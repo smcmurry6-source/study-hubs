@@ -57,6 +57,8 @@ jobs:
         run: node tools/build-boards.js --check
       - name: Syntax and merge markers
         run: node tools/ci/syntax.js
+      - name: Chairside game core tests
+        run: node tools/ci/game-core-test.js
       - name: Boards plan logic
         if: ${{ !cancelled() }}
         run: node tools/ci/boards-plan.test.js
