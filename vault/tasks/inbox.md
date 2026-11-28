@@ -158,12 +158,12 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   After Mock 1 (Thu Dec 3, noon), read its exam check-ins (which courses felt heavy, what surprised people) and, before Mock 2
   (Dec 10), move the blueprint toward that, and add High likelihood topics for what the check-ins say came up
   ([hub note](../hubs/review-of-systems.md)).
-- [ ] **Review of Systems: report #87's reply, once `et-ada-16`'s fix is live** (2026-11-28, the lessons refresh's PR; Sam, 2026-11-24:
+- [ ] **Review of Systems: report #87's reply, once `et-ada-16`'s fix is live** (2026-11-28, #579; Sam, 2026-11-24:
   replies go once the fix is on the site). Draft, Sam picks the wording: "Thanks for flagging this. It was an EXCEPT question, so the
   answer was the one ethical choice, and the wording made that easy to miss. It now says 'each of the following is unethical EXCEPT
   one. Which one is allowed?', and the right answer no longer spells out that the ads aren't misleading." Resolve with it
   ([reply-to-reports](../how-to/reply-to-reports.md)) after the merge's After merge run.
-- [ ] **Review of Systems: a notice before Mock 1? Sam's call** (2026-11-28, the lessons refresh): five days out, nobody had opened
+- [ ] **Review of Systems: a notice before Mock 1? Sam's call** (2026-11-28, #579): five days out, nobody had opened
   the hub's 200-question timed mock, and Cardio & Respiratory, Renal, Heme & Endo and MSK & GI had under 3% of the class's answers
   (58 of the mock's 200 by the hub's guessed blueprint). Draft, only on Sam's yes: title "Mock 1 is Thursday: try the timed mock",
   message "The Review of Systems hub has a 200-question, 200-minute mock over all 14 courses (Questions, Mock exam). The systems
