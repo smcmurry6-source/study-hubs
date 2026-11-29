@@ -158,10 +158,22 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   After Mock 1 (Thu Dec 3, noon), read its exam check-ins (which courses felt heavy, what surprised people) and, before Mock 2
   (Dec 10), move the blueprint toward that, and add High likelihood topics for what the check-ins say came up
   ([hub note](../hubs/review-of-systems.md)).
+- [ ] **Review of Systems: report #87's reply, once `et-ada-16`'s fix is live** (2026-11-28, #579; Sam, 2026-11-24:
+  replies go once the fix is on the site). Draft, Sam picks the wording: "Thanks for flagging this. It was an EXCEPT question, so the
+  answer was the one ethical choice, and the wording made that easy to miss. It now says 'each of the following is unethical EXCEPT
+  one. Which one is allowed?', and the right answer no longer spells out that the ads aren't misleading." Resolve with it
+  ([reply-to-reports](../how-to/reply-to-reports.md)) after the merge's After merge run.
+- [ ] **Review of Systems: a notice before Mock 1? Sam's call** (2026-11-28, #579): five days out, nobody had opened
+  the hub's 200-question timed mock, and Cardio & Respiratory, Renal, Heme & Endo and MSK & GI had under 3% of the class's answers
+  (58 of the mock's 200 by the hub's guessed blueprint). Draft, only on Sam's yes: title "Mock 1 is Thursday: try the timed mock",
+  message "The Review of Systems hub has a 200-question, 200-minute mock over all 14 courses (Questions, Mock exam). The systems
+  courses (Cardio & Respiratory, Renal, Heme & Endo, MSK & GI) have had the least practice so far: the course list's Only button
+  opens one at a time." Send with `insert into site_notices (hub, title, message)` ([reply-to-reports](../how-to/reply-to-reports.md)).
 - [ ] **The lessons audit after Review of Systems' Mock 1** (2026-11-26, the lessons audit): read the shop's prices again (Sam,
   2026-11-24: "prices are good for now", to be read after Mock 1; Thanksgiving week's long days put the cheapest Epic at 2.8
-  median study days, under the yardstick's 3, at the same crowns an hour), the course spread (a week out, 81% of the answers were
-  in the first three of the 14 courses), and `hn-neck-10`'s first tries since its notes were fixed (1 of 12 before). The numbers
+  median study days on 11-26 and 2.4 on 11-28, under the yardstick's 3, at the same crowns an hour), the course spread (a week out,
+  81% of the answers were in the first three of the 14 courses; 70% on 11-28, and the four systems courses under 3%), whether anyone
+  took the hub's mock (nobody had by 11-28), and `hn-neck-10`'s first tries since its notes were fixed (1 of 12 before, 0 of 2 by 11-28). The numbers
   are in `LESSONS.md`'s Live signals; totals only ([learner-data-privacy](../rules/learner-data-privacy.md)).
 - [x] **Retest BUG-197 a day after #524 merges** (2026-11-21): count `select count(*) from question_events where qid like 'pq-%'` (read-only, under `statement_timeout = '5s'`); 0 means the guard proxy holds: set BUG-197 to retested. Any rows: add a data fix like `tools/data-fixes/2026-11-20-quiet-test-rows.sql` and look for the path the guard missed. Done 2026-11-24 (#544): 2 rows, both from 12 minutes before #524 merged, none since; BUG-197 retested, and `tools/data-fixes/2026-11-24-bug-197-last-rows.sql` takes the two after the merge.
 - [ ] **The smoke test's game-layer wiring check runs again on the next hub with an arcade** (2026-11-20, Exam 3's page down):
