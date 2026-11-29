@@ -346,9 +346,20 @@ export function pack(T){
     return s;
   }
   /* a pile of popped corn in screen space, inside the case's front, from (x0, y0) to (x1, y1) along its bottom edge */
-  function corn(x, y, R){
-    return circ(x, y, 1.9, "#FFF4D2", .7) + circ(x + 1.1, y - .9, 1.2, "#FFFDF2", 0) + circ(x - .6, y + .5, .6, "#E9B84A", 0);
+  /* popcorn: each kernel a little cluster of three puffs; a heap of them shares one outline (all their ink first, then all
+     their fills), so it reads as one fluffy pile, not a heap of rings; a few hulls show yellow, a crease here and there */
+  function cornPile(list){
+    var ink = "", fill = "", top = "";
+    list.forEach(function(q, i){
+      var x = q[0], y = q[1];
+      [[x, y, 1.5], [x + 1.25, y - .7, 1.15], [x - .85, y - .95, 1.05]].forEach(function(c){ ink += circ(c[0], c[1], c[2] + .75, INK); fill += circ(c[0], c[1], c[2], "#FFF4D2"); });
+      top += circ(x + 1, y - 1.1, .55, "#FFFDF2");
+      if (i % 3 === 0) top += circ(x - .4, y + .5, .5, "#E9B84A");
+      if (i % 2 === 1) top += L("M" + f(x - 1.3) + " " + f(y + .2) + " q.7 .9 1.8 .5", .5, INK, .35);
+    });
+    return ink + fill + top;
   }
+  function corn(x, y){ return cornPile([[x, y]]); }
   /* the batting cage's frame and the scoreboard's legs: one green */
   var CAGE = { a: .25, b: 3.25, c: .55, d: 2.6, h: 2.3 };
   function cageNet(face, pl, u0, u1, v0, v1, op, step){
@@ -405,12 +416,12 @@ export function pack(T){
         s += L(D([[a, c, zb + .55], [b, c, zb + .55]], true) + D([[a, c, zb + .55], [a, d, zb + .55]], true), 1, GOLD[0], .8);
         var R = T.rng(17), pile = [];
         for (var xx = a + .1; xx < b - .05; xx += .17) for (var yy = c + .1; yy < d - .05; yy += .19){ var hh = .12 + .14 * Math.sin((xx - a) / (b - a) * Math.PI) + R() * .06; pile.push([xx + (R() - .5) * .06, yy + (R() - .5) * .06, zb + hh * R()]); pile.push([xx, yy, zb + hh]); }
-        pile.sort(function(m1, m2){ return m1[0] + m1[1] + m1[2] * .5 - (m2[0] + m2[1] + m2[2] * .5); }).forEach(function(t){ var c2 = P(t[0], t[1], t[2]); s += corn(c2[0], c2[1]); });
+        s += cornPile(pile.sort(function(m1, m2){ return m1[0] + m1[1] + m1[2] * .5 - (m2[0] + m2[1] + m2[2] * .5); }).map(function(t){ return P(t[0], t[1], t[2]); }));
         /* the kettle on its rod, tipped a little, popcorn spilling */
         var kt = P(1.8, 1.62, 2.36);
         s += L("M" + m(kt[0] - 7, kt[1] - 7.4) + " L" + m(kt[0] + 7, kt[1] - 3.4), 1.4, "#8E98A3");
         s += '<g transform="translate(' + m(kt[0], kt[1]) + ') rotate(18)">' + FO("M-5 -3.6 L-4.2 3 Q0 5 4.2 3 L5 -3.6 Z", "#D9DFE5", 1.2) + ell(0, -3.6, 5, 1.6, "#A9B3BE", 1) + F("M2 -3 L4.2 3 Q3 4 2 4.2 Z", "#A9B3BE") + L("M-5 -2.4 h-2.2", 1.4) + "</g>";
-        s += corn(kt[0] + 6, kt[1] + 2) + corn(kt[0] + 7.4, kt[1] + 5.4);
+        s += cornPile([[kt[0] + 6, kt[1] + 2], [kt[0] + 7.4, kt[1] + 5.4]]);
         s += F(D([[a, d, zb], [b, d, zb], [b, d, zt], [a, d, zt]]), "#DDF3FF", .2) + F(D([[b, c, zb], [b, d, zb], [b, d, zt], [b, c, zt]]), "#DDF3FF", .26);
         if (!n) s += L(D([[a + .18, d, zb + .55], [a + .42, d, zb + .95]], true) + D([[b, c + .2, zb + .5], [b, c + .38, zb + .85]], true), 1.2, "#FFFFFF", .75);
         [[a, d], [b, d], [b, c]].forEach(function(t){ s += rod(D([[t[0], t[1], zb], [t[0], t[1], zt]], true), 1.1, RED[0]); });
