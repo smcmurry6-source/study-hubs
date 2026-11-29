@@ -157,20 +157,23 @@ export function pack(T){
         s += L(rc, 3.4) + L(rc, 1.5, sn ? "#FFFFFF" : TRIM[2]);
         s += FO(D([[ex0, ey1, ze], [ex1, ey1, ze], [ex1, ey1, ze - .18], [ex0, ey1, ze - .18]]), TRIM[0], 1.2) + FO(D([[ex1, ey0, ze], [ex1, ey1, ze], [ex1, ey1, ze - .18], [ex1, ey0, ze - .18]]), TRIM[1], 1.2);
         /* the front gable over the door: the station clock in it (ticks, no numerals), a gold tooth on its peak */
-        var Y = ey1 + .02, gx0 = 4.1, gx1 = 6.9, zg = 5.45, gy = Y + .12, gt = zg + .14, ge = ze - .1;
-        var gs = (gt - ge) / 1.55, vx = 5.5 + (gt - ze) / gs, gb = ey1 - (gt - ze) / sl;
-        s += FO(D([[5.5, gy, gt], [gx1 + .15, gy, ge], [vx, ey1, ze], [5.5, gb, gt]]), rf[2], 1.5);
+        /* a cross gable, a little steeper than 45 degrees so its far slope stays hidden: its near slope runs back from the
+           gable to where its ridge meets the main roof, and the valley between them is a plain line (only ridges are capped) */
+        var Y = ey1 + .02, gx0 = 4.0, gx1 = 7.0, zg = 5.2, gy = Y + .12, gt = zg + .14, ge = ze - .1;
+        var gs = (gt - ge) / (gx1 + .15 - 5.5), vx = 5.5 + (gt - ze) / gs, gb = ey1 - (gt - ze) / sl;
+        var gsl = [[5.5, gy, gt], [gx1 + .15, gy, ge], [vx, ey1, ze], [5.5, gb, gt]];
+        s += F(D(gsl), rf[2]);
         var gc = "";
         [.3, .55, .8].forEach(function(t){ var xx = gx1 + .15 + (5.5 - gx1 - .15) * t, z2 = ge + (gt - ge) * t; gc += D([[xx, gy, z2], [xx, Math.min(gy, ey1 - (z2 - ze) / sl), z2]], true); });
-        s += L(gc, .8, INK, .3);
-        var gr = D([[5.5, gy, gt], [5.5, gb, gt]], true) + D([[vx, ey1, ze], [5.5, gb, gt]], true);
-        s += L(gr, 3.2) + L(gr, 1.4, sn ? "#FFFFFF" : TRIM[2]);
+        s += L(gc, .8, INK, .3) + O(D(gsl), 1.5);
+        var gr = D([[5.5, gy, gt], [5.5, gb, gt]], true);
+        s += L(gr, 3.4) + L(gr, 1.5, sn ? "#FFFFFF" : TRIM[2]);
         s += FO(D([[gx0, Y, ze], [gx1, Y, ze], [5.5, Y, zg]]), "#FFF1D0", 1.4);
-        var cz = 4.25, ck = function(r){ return D(ringY(Y + .01, 5.5, cz, r, 24)); }, tk = "", hd;
-        for (i = 0; i < 12; i++){ var th = i * Math.PI / 6, r0 = i % 3 ? .3 : .24; tk += D([[5.5 + Math.sin(th) * r0, Y + .01, cz + Math.cos(th) * r0], [5.5 + Math.sin(th) * .35, Y + .01, cz + Math.cos(th) * .35]], true); }
-        hd = D([[5.5, Y + .01, cz], [5.5 + Math.sin(-Math.PI / 3) * .19, Y + .01, cz + Math.cos(-Math.PI / 3) * .19]], true) + D([[5.5, Y + .01, cz], [5.5 + Math.sin(Math.PI / 3) * .29, Y + .01, cz + Math.cos(Math.PI / 3) * .29]], true);
-        var face = FO(ck(.4), n ? K.litHot : "#FFFDF6", 1) + L(tk, .8) + L(hd, 1.3), cc = P(5.5, Y, cz);
-        s += FO(ck(.5), TRIM[1], 1.3) + face + circ(cc[0], cc[1], .9, INK);
+        var cz = 4.16, ck = function(r){ return D(ringY(Y + .01, 5.5, cz, r, 24)); }, tk = "", hd;
+        for (i = 0; i < 12; i++){ var th = i * Math.PI / 6, r0 = i % 3 ? .28 : .22; tk += D([[5.5 + Math.sin(th) * r0, Y + .01, cz + Math.cos(th) * r0], [5.5 + Math.sin(th) * .33, Y + .01, cz + Math.cos(th) * .33]], true); }
+        hd = D([[5.5, Y + .01, cz], [5.5 + Math.sin(-Math.PI / 3) * .18, Y + .01, cz + Math.cos(-Math.PI / 3) * .18]], true) + D([[5.5, Y + .01, cz], [5.5 + Math.sin(Math.PI / 3) * .27, Y + .01, cz + Math.cos(Math.PI / 3) * .27]], true);
+        var face = FO(ck(.38), n ? K.litHot : "#FFFDF6", 1) + L(tk, .8) + L(hd, 1.3), cc = P(5.5, Y, cz);
+        s += FO(ck(.47), TRIM[1], 1.3) + face + circ(cc[0], cc[1], .9, INK);
         if (n) lights += T.glowAt(cc[0], cc[1], 9) + face + circ(cc[0], cc[1], .9, INK);
         s += FO(D([[gx0 - .15, gy, ge], [5.5, gy, gt], [gx1 + .15, gy, ge], [gx1 + .15, gy, ge - .24], [5.5, gy, gt - .26], [gx0 - .15, gy, ge - .24]]), TRIM[0], 1.3);
         if (sn) s += L(D([[gx0 - .1, gy, ge + .04], [5.5, gy, gt + .06], [gx1 + .1, gy, ge + .04]], true), 1.6, "#FFFFFF");
