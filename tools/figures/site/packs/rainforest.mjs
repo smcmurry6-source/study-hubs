@@ -642,10 +642,10 @@ export function pack(T){
     },
     "toucan-hat": {
       note: "A toucan perched on his head: black with a white bib, a blue eye and a huge orange-and-yellow bill",
+      /* the tail down his back, red under its base: behind him, so it shows only above his crown */
+      back: p("M80 28 C74 34 68 42 64 52 L74 55 C76 46 80 38 88 32 Z", "#2B2230", O3) + p("M80 30 C76 34 74 38 72 42 L82 40 C84 36 86 34 88 32 Z", "#E5484D", O2),
       top: (function(){
         var s = "";
-        /* the tail down his back, red under its base */
-        s += p("M80 28 C74 34 68 42 64 52 L74 55 C76 46 80 38 88 32 Z", "#2B2230", O3) + p("M80 30 C76 34 74 38 72 42 L82 40 C84 36 86 34 88 32 Z", "#E5484D", O2);
         /* the body, the folded wing, the white bib */
         s += p("M74 34 C66 18 72 -4 92 -10 C106 -14 120 -8 124 4 C128 18 120 34 106 40 C94 44 80 42 74 34 Z", "#2B2230") +
           '<path d="M80 6 C78 18 82 30 92 36 C86 26 86 14 92 2 Z" fill="#43384A"/><path d="M84 14 Q88 24 96 30" fill="none" stroke="#5A4E62" stroke-width="2" stroke-linecap="round"/>' +
