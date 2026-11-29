@@ -1,6 +1,6 @@
 ---
 type: task
-status: in-progress
+status: done
 hub: widget
 created: 2026-11-29
 requested-by: Sam
@@ -15,21 +15,21 @@ pr: https://github.com/smcmurry6-source/study-hubs/pull/581
 ## Goal
 
 Sam, 2026-11-29: "Lets make 5 more collections for timmy". Five more year-round collections like the first six
-([more cosmetics](done/2026-11-18-more-cosmetics.md)): eight pieces each, in the everyday rotation all year, and each its
+([more cosmetics](2026-11-18-more-cosmetics.md)): eight pieces each, in the everyday rotation all year, and each its
 own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for finishing it
-([collections](done/2026-11-19-shop-collections.md)).
+([collections](2026-11-19-shop-collections.md)).
 
 ## Context
 
-- How collections are drawn and listed: [draw-a-seasonal-set](../how-to/draw-a-seasonal-set.md) (`COLLECTIONS` in
+- How collections are drawn and listed: [draw-a-seasonal-set](../../how-to/draw-a-seasonal-set.md) (`COLLECTIONS` in
   `tools/figures/site/sets.mjs`, one pack each in `tools/figures/site/packs/`); the server side:
-  [game-server](../reference/game-server.md) ("Shiny Gold Crowns and the shop" and "Collections (migration_v75)").
-- Rules: [every-hub-gets-its-own-art](../rules/every-hub-gets-its-own-art.md) (the house style),
-  [earn-rates-stay-enjoyable](../rules/earn-rates-stay-enjoyable.md) (prices in their rarity bands, the bonus),
-  [about-page](../rules/about-page.md), [preview-and-release-test](../rules/preview-and-release-test.md) (Sam looks at the
+  [game-server](../../reference/game-server.md) ("Shiny Gold Crowns and the shop" and "Collections (migration_v75)").
+- Rules: [every-hub-gets-its-own-art](../../rules/every-hub-gets-its-own-art.md) (the house style),
+  [earn-rates-stay-enjoyable](../../rules/earn-rates-stay-enjoyable.md) (prices in their rarity bands, the bonus),
+  [about-page](../../rules/about-page.md), [preview-and-release-test](../../rules/preview-and-release-test.md) (Sam looks at the
   contact sheets before it merges).
 
-## The plan (the agent's, from Sam's one line; [decisions](../decisions.md))
+## The plan (the agent's, from Sam's one line; [decisions](../../decisions.md))
 
 - **The themes**, picked to overlap nothing already in the shop (the everyday Treehouse, Hammock, Aviator cap, Graduation
   cap and "Above the clouds" ruled out an airfield, a jungle treehouse and a campus): **Railroad** (`railroad`),
@@ -49,11 +49,11 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
 - [x] A second agent's polish pass over all five packs once they're drawn (Sam: "have a second agent go over all the art to
   polish and refine when all collections finish")
 - [x] `node tools/figures/site/build.mjs` and `--check`; the generated files committed
-- [ ] `migration_v104.sql` tested on a throwaway copy (`node tools/release/xp.js`), the fast checks and the smoke test pass
-- [ ] Contact sheets of all five sent to Sam; Sam's look and "merge"
-- [ ] After the merge, once the drawings are live: `migration_v104.sql` applied through the connector, appended to
+- [x] `migration_v104.sql` tested on a throwaway copy (`node tools/release/xp.js`), the fast checks and the smoke test pass
+- [x] Contact sheets of all five sent to Sam; Sam's look and "merge"
+- [x] After the merge, once the drawings are live: `migration_v104.sql` applied through the connector, appended to
   `supabase/schema.sql` and its line taken out of `supabase/pending-migrations.txt` (a small follow-up PR)
-- [ ] About page, Ask Timmy's site help, game-server, `DEPLOY_NOTES.md`, the changelog line, this note's Outcome
+- [x] About page, Ask Timmy's site help, game-server, `DEPLOY_NOTES.md`, the changelog line, this note's Outcome
 
 ## Log
 
@@ -70,3 +70,20 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
   the jeep's tent straps as bands, the macaws' tails tapered, the cliff's moss and both waterfalls' lips redrawn, the stilt
   house given a snow cap (it turned white all over), the toucan's tail moved behind Timmy's head, and round ink joins on the
   outfits that threw sharp corners. Every pack passes `--pack <k> --dry`; the full build, `--check` and the kit committed.
+- 2026-11-29: the smoke test's Collections count went from 21 to 26 (14 sets, 11 year-round, the costumes) once the kit was
+  built; `node tools/release/xp.js` (845 checks), the fast checks and the smoke test passed, and CI was green on 1dfef61. The
+  contact sheets of all five, light and dark, went to Sam. Sam asked what happened to "the jurrasic one": nothing, it is Dino
+  valley, one of the first six, still in the shop with all eight pieces; its sheet went to Sam. Sam: "Merge".
+- 2026-11-29: [#581](https://github.com/smcmurry6-source/study-hubs/pull/581) merged (dc97e59). Once the site served the five
+  set files and `sw.js` sh-v83, `migration_v104.sql` was applied through the connector in one call at about 11:53 UTC (5:53 am
+  Central): none of the 40 ids there before; after, 308 catalog rows, eleven collections of 8, `shop_items_collection_check`
+  valid with the eleven keys, and `sh_collections` lists 26 collections, 25 that pay, for a made-up visitor id. Appended to
+  `supabase/schema.sql` and taken off `supabase/pending-migrations.txt` in a small follow-up PR.
+
+## Outcome
+
+Shipped in [#581](https://github.com/smcmurry6-source/study-hubs/pull/581) and live with `migration_v104.sql` (2026-11-29):
+five more year-round collections in Timmy's shop, Railroad, Safari, Rainforest, Toyland and Ballpark, eight pieces each in
+the everyday rotation, each its own card in Collections with the 1,000 XP and 1,000 crowns bonus. Each pack was drawn by its
+own agent and polished by a second (Sam's ask), the stilt house's roof fixed on Sam's word. Collections now lists 26 (25 that
+pay).

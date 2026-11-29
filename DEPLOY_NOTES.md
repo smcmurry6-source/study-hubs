@@ -32,14 +32,20 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-11-29 (migration_v104 applied, Claude Code)** — At about 11:53 UTC (5:53 am Central), through the connector in one call,
+  from the file at dc97e59, once the site served #581's five set files and `sw.js` sh-v83, so no daily pick shows a piece before
+  its drawing. None of the 40 ids were there before; after, 308 catalog rows, eleven collections of 8 (12,670-14,020 crowns for
+  the five new ones), `shop_items_collection_check` valid with the eleven keys, and `sh_collections` lists 26 collections, 25
+  that pay, for a made-up visitor id. Appended to `supabase/schema.sql`, off `supabase/pending-migrations.txt`; [the
+  task](vault/tasks/done/2026-11-29-five-more-collections.md) done.
 - **2026-11-29 (Timmy's shop: five more collections, Claude Code, #581)** — Sam: "Lets make 5 more collections for timmy"
-  ([the task](vault/tasks/2026-11-29-five-more-collections.md)). **Railroad, Safari, Rainforest, Toyland and Ballpark**
+  ([the task](vault/tasks/done/2026-11-29-five-more-collections.md)). **Railroad, Safari, Rainforest, Toyland and Ballpark**
   (`COLLECTIONS` in `tools/figures/site/sets.mjs`, one pack each in `tools/figures/site/packs/`, built into
   `widget/hub-art/place/<k>.js`, fetched only where a place shows one), eight pieces each like the first six, in the everyday
   rotation, 12,670-14,020 crowns a collection. **The server:** `migration_v104.sql`, 40 rows in `shop_items` with their
   `collection`, and `shop_items_collection_check` widened to the eleven keys; no function changes, so the Collections view
-  (26 collections now, 25 that pay), the shop, the customizer and the mystery box take them as they are. Pending until the
-  drawings are live. Tests: `tools/release/xp.js` (88 collection rows in 11 collections), `tools/ci/smoke.js` (the five new
+  (26 collections now, 25 that pay), the shop, the customizer and the mystery box take them as they are. Applied after the
+  merge, once the drawings were live (the entry above). Tests: `tools/release/xp.js` (88 collection rows in 11 collections), `tools/ci/smoke.js` (the five new
   set files mustn't load for the desert check). `sw.js` sh-v83; the About page's shop and Collections entries and Ask Timmy's
   site help. **The art:** each pack drawn by its own agent, then a second agent's polish pass over all five (Sam: "have a
   second agent go over all the art to polish and refine"): the stilt house's roof lost its stray line (Sam: "The rainforest hut
