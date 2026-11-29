@@ -219,8 +219,9 @@ export function pack(T){
     puffs.forEach(function(q){ ink += circ(x + q[0] * k, y + q[1] * k, q[2] * k + 1.3, INK); });
     puffs.forEach(function(q){ s += circ(x + q[0] * k, y + q[1] * k, q[2] * k, c[0]); });
     s += F("M" + f(x - 14 * k) + " " + f(y + 6 * k) + " Q" + f(x) + " " + f(y + 12 * k) + " " + f(x + 16 * k) + " " + f(y + 6 * k) + " Q" + f(x + 4 * k) + " " + f(y + 8 * k) + " " + f(x - 14 * k) + " " + f(y + 6 * k) + " Z", c[1]);
-    [[-19, 1, -4, -1], [20, 2, 4, 1], [-8, -11, -2, -3], [9, -9, 3, -3]].forEach(function(q){ fib += "M" + f(x + q[0] * k) + " " + f(y + q[1] * k) + " l" + f(q[2] * k) + " " + f(q[3] * k) + " "; });
-    return G("tp-cloud", ink + s + L(fib, .8, INK, .6));
+    /* the fibers: soft wisps in the cloud's own shade off its two ends (ink ticks read as stray marks) */
+    [[-18.4, 2.6, -5, -.6, -7.4, 1.2], [19.4, 3.4, 4.6, -.8, 7, .6]].forEach(function(q){ fib += "M" + f(x + q[0] * k) + " " + f(y + q[1] * k) + " q" + f(q[2] * k) + " " + f(q[3] * k) + " " + f(q[4] * k) + " " + f(q[5] * k) + " "; });
+    return G("tp-cloud", ink + s + '<path d="' + fib + '" fill="none" stroke="' + c[1] + '" stroke-width="' + f(2.6 * k + .6) + '" stroke-linecap="round"/>');
   }
   /* the mobile: a wooden bar on a string from the top of the sky, a star, the moon and a cloud hanging from it */
   function mobile(o){
@@ -228,7 +229,7 @@ export function pack(T){
     s += L("M" + c[0] + " -4 V" + c[1], 1, "#D9D4EF", .9) + L("M" + bar[0].join(" ") + " L" + bar[1].join(" "), 3.6) + L("M" + bar[0].join(" ") + " L" + bar[1].join(" "), 2, K.woodLight) + circ(c[0], c[1], 2, "#F5C842", .9);
     s += L("M262 16 V32 M344 12 V27", 1, "#D9D4EF", .9);
     s += '<g class="tp-float">' + T.star5(262, 39, 7, "#FFE27A") + "</g>" + '<g class="tp-float">' + cotton(344, 33, .5, ["#F4F1FF", "#D9D4EF"]) + "</g>";
-    s += L("M303 14 V30", 1, "#D9D4EF", .9) + T.moon(303, 42);
+    s += L("M303 14 V24", 1, "#D9D4EF", .9) + T.moon(303, 36);
     return s;
   }
   /* a glow-in-the-dark star sticker */
@@ -304,7 +305,8 @@ export function pack(T){
         /* the stacking-ring tower on the left, the block towers on the right, their feet behind the hill */
         var rc = n ? [["#8A4A64", "#6E3A50"], ["#9A6A48", "#7A5238"], ["#9A8A4E", "#7A6C3C"], ["#4E7E5A", "#3C6446"], ["#4A6A9A", "#3A5480"]]
           : [["#E5484D", "#B8323A"], ["#F59A4E", "#C96A2A"], ["#F5C842", "#CC9A1E"], ["#52BF5C", "#2F8F44"], ["#3FA2E0", "#2675B0"]];
-        s += '<g opacity="' + (n ? ".92" : ".95") + '">' + rings(122, 118, .95, rc, n ? ["#7A5A9A", "#5E4480"] : ["#9B7BE0", "#6E50B8"], n ? "#8A7458" : K.woodLight, sn);
+        /* (opaque: at any less, the kite's tail and string and the stars behind them show through as ghost lines) */
+        s += "<g>" + rings(122, 118, .95, rc, n ? ["#7A5A9A", "#5E4480"] : ["#9B7BE0", "#6E50B8"], n ? "#8A7458" : K.woodLight, sn);
         /* the block towers on the right, a little snow on their tops when it snows */
         var tc = function(c){ return n ? { top: "#6E78A0", left: "#5C6690", right: "#46507A" } : sn ? { top: "#FFFFFF", left: c.left, right: c.right } : c; }, dk = n ? "#8E98C0" : "";
         s += cube(296, 138, 17, tc(BL.yellow), ["star", dk || "#E5484D"]) + cube(298, 121, 17, tc(BL.blue), ["circle", dk || "#FFFDF6"]) + cube(294, 104, 17, tc(BL.red), ["heart", dk || "#F5C842"]);
