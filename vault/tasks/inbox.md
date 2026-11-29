@@ -158,7 +158,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   After Mock 1 (Thu Dec 3, noon), read its exam check-ins (which courses felt heavy, what surprised people) and, before Mock 2
   (Dec 10), move the blueprint toward that, and add High likelihood topics for what the check-ins say came up
   ([hub note](../hubs/review-of-systems.md)).
-- [ ] **Review of Systems: report #87's reply, once `et-ada-16`'s fix is live** (2026-11-28, #579; Sam, 2026-11-24:
+- [x] **Review of Systems: report #87's reply, once `et-ada-16`'s fix is live** (sent 2026-11-29 at 00:34 UTC, after #579's After merge run passed, Sam: "Merge and send replies"; the follow-up PR) (2026-11-28, #579; Sam, 2026-11-24:
   replies go once the fix is on the site). Draft, Sam picks the wording: "Thanks for flagging this. It was an EXCEPT question, so the
   answer was the one ethical choice, and the wording made that easy to miss. It now says 'each of the following is unethical EXCEPT
   one. Which one is allowed?', and the right answer no longer spells out that the ads aren't misleading." Resolve with it
