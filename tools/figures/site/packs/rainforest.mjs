@@ -636,7 +636,8 @@ export function pack(T){
         [[58, 50, -60], [80, 43, -100], [116, 43, -80], [142, 50, -120]].forEach(function(q, i){ s += rot(q[0], q[1], q[2], p("M0 0 Q6 -4.6 13 0 Q6 4.6 0 0 Z", i % 2 ? "#4FA84A" : "#6CC45A", O2.replace("2.2", "1.6"))); });
         s += '<g transform="translate(134 48)">' + [0, 1, 2, 3, 4].map(function(i){ var a = rad(-90 + i * 72); return '<ellipse cx="' + f(Math.cos(a) * 6) + '" cy="' + f(Math.sin(a) * 6) + '" rx="5" ry="5" fill="#FFB3D9" ' + O2.replace("2.2", "1.6") + "/>"; }).join("") +
           '<circle cx="0" cy="1.4" r="3.6" fill="#E0559A" ' + O2.replace("2.2", "1.4") + '/><circle cx="0" cy="0" r="1.4" fill="#FFE27A"/></g>';
-        return s;
+        /* round joins: the leaf slits, the bill and the toes would otherwise throw sharp ink spikes */
+        return '<g stroke-linejoin="round">' + s + "</g>";
       })(),
       say: ["A crown of leaves. Rainforest royalty, at your service.", "Monstera leaves come with holes. My enamel doesn't. Let's keep it that way.", "Leaf me alone, I'm studying."]
     },
@@ -662,7 +663,8 @@ export function pack(T){
         /* the eye: blue skin round it, a dark eye with a glint */
         s += '<circle cx="114" cy="-16" r="6.4" fill="#6FB8F0" ' + O2 + '/><circle cx="114" cy="-16" r="3.2" fill="#2B2230"/><circle cx="112.8" cy="-17.2" r="1.2" fill="#FFFFFF"/>' +
           '<path d="M100 -24 Q106 -30 114 -30" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>';
-        return s;
+        /* round joins: the leaf slits, the bill and the toes would otherwise throw sharp ink spikes */
+        return '<g stroke-linejoin="round">' + s + "</g>";
       })(),
       say: ["A toucan on my head. That bill is mostly air inside. Mine is all business.", "Toucans toss fruit up and catch it. I just rinse.", "Two can study better than one."]
     },
@@ -693,7 +695,8 @@ export function pack(T){
           [[-6, 14], [2, 16], [9, 11]].forEach(function(t){ var ex = x + t[0] * d, ey = y + t[1];
             s += '<path d="M' + x + " " + y + " L" + ex + " " + ey + '" stroke="' + INK + '" stroke-width="6.4" stroke-linecap="round"/><path d="M' + x + " " + y + " L" + ex + " " + ey + '" stroke="#F7922E" stroke-width="3" stroke-linecap="round"/><circle cx="' + ex + '" cy="' + ey + '" r="3.6" fill="#FFB24D" ' + O2.replace("2.2", "1.8") + "/>"; });
         });
-        return s;
+        /* round joins: the leaf slits, the bill and the toes would otherwise throw sharp ink spikes */
+        return '<g stroke-linejoin="round">' + s + "</g>";
       })(),
       say: ["Red eyes, orange toes, one happy tooth. Ribbit.", "Most frogs have tiny teeth on top and none on the bottom. Easy to floss.", "Sticky toes help tree frogs climb. Floss helps you."]
     }
