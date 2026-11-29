@@ -160,6 +160,11 @@ export function pack(T){
         var Y = ey1 + .02, gx0 = 4.1, gx1 = 6.9, zg = 5.45, gy = Y + .12, gt = zg + .14, ge = ze - .1;
         var gs = (gt - ge) / 1.55, vx = 5.5 + (gt - ze) / gs, gb = ey1 - (gt - ze) / sl;
         s += FO(D([[5.5, gy, gt], [gx1 + .15, gy, ge], [vx, ey1, ze], [5.5, gb, gt]]), rf[2], 1.5);
+        var gc = "";
+        [.3, .55, .8].forEach(function(t){ var xx = gx1 + .15 + (5.5 - gx1 - .15) * t, z2 = ge + (gt - ge) * t; gc += D([[xx, gy, z2], [xx, Math.min(gy, ey1 - (z2 - ze) / sl), z2]], true); });
+        s += L(gc, .8, INK, .3);
+        var gr = D([[5.5, gy, gt], [5.5, gb, gt]], true) + D([[vx, ey1, ze], [5.5, gb, gt]], true);
+        s += L(gr, 3.2) + L(gr, 1.4, sn ? "#FFFFFF" : TRIM[2]);
         s += FO(D([[gx0, Y, ze], [gx1, Y, ze], [5.5, Y, zg]]), "#FFF1D0", 1.4);
         var cz = 4.25, ck = function(r){ return D(ringY(Y + .01, 5.5, cz, r, 24)); }, tk = "", hd;
         for (i = 0; i < 12; i++){ var th = i * Math.PI / 6, r0 = i % 3 ? .3 : .24; tk += D([[5.5 + Math.sin(th) * r0, Y + .01, cz + Math.cos(th) * r0], [5.5 + Math.sin(th) * .35, Y + .01, cz + Math.cos(th) * .35]], true); }
@@ -240,8 +245,9 @@ export function pack(T){
       s += wheel(c0 + 4, 1.6) + wheel(c0 + 16, 1.6);
     }
     if (n){
-      s += F("M" + f(x + 4.4) + " " + f(y - 12) + " L" + f(x - 24) + " " + f(y - 18) + " L" + f(x - 24) + " " + f(y - 6) + " Z", "#FFF3C4", .22) + circ(x + 5.4, y - 12, 5, "#FFE08A", 0).replace("/>", ' opacity=".4"/>');
-      s += circ(x + 46, y - 8, 14, K.glow, 0).replace("/>", ' opacity=".16"/>') + circ(x + 68, y - 8, 14, K.glow, 0).replace("/>", ' opacity=".16"/>') + lit;
+      s += F("M" + f(x + 4.4) + " " + f(y - 12) + " L" + f(x - 24) + " " + f(y - 18) + " L" + f(x - 24) + " " + f(y - 6) + " Z", "#FFF3C4", .22) + circ(x + 5.4, y - 12, 4, "#FFE08A", 0).replace("/>", ' opacity=".4"/>');
+      for (var c2 = 0; c2 < 2; c2++) s += F("M" + f(x + 37 + c2 * 22) + " " + f(y - 11.4) + " H" + f(x + 55 + c2 * 22) + " V" + f(y - 5.4) + " H" + f(x + 37 + c2 * 22) + " Z", K.glow, .22);
+      s += lit;
     }
     /* the steam, drifting back over the coaches */
     var puff = n ? ["#B9B4CF", "#9C96B6"] : o.snow ? ["#FFFFFF", "#E3ECF4"] : ["#FFFFFF", "#E6E6EE"], pf = [[x + 7, y - 21, 3.4, 5], [x + 11.4, y - 27, 4.4, 7], [x + 18.6, y - 31.6, 5.4, 9], [x + 28.6, y - 34.4, 6.2, 11]];
@@ -366,25 +372,28 @@ export function pack(T){
   var WHEEL = ["#2D2C36", "#D9483B", "#7E2620", "#F2C94C"];
   /* the crossing's lamp: a black backplate, a red lens (lit while the egg plays), a hood over it */
   function xLamp(ux, Y, z, lit){
-    return FO(D(ringY(Y, ux, z, .3, 18)), "#2B2732", 1.2) + FO(D(ringY(Y + .02, ux, z, .17, 14)), lit ? "#FF5A4E" : "#8E2E30", .9) + L(D(ringY(Y + .06, ux, z, .23, 8, 18, 162), true), 2.4, "#2B2732");
+    var c = P(ux, Y + .02, z);
+    return FO(D(ringY(Y, ux, z, .32, 18)), "#2B2732", 1.2) + FO(D(ringY(Y + .02, ux, z, .19, 14)), lit ? "#FF5A4E" : "#C2403E", .9) + (lit ? "" : circ(c[0] - .9, c[1] - 1.1, .7, "#FFFFFF")) + L(D(ringY(Y + .06, ux, z, .25, 8, 18, 162), true), 2.4, "#2B2732");
   }
   /* the crossbuck: two white boards crossed, on a plane y = Y */
   function crossbuck(xc, Y, zc){
     var s = "";
     [-34, 34].forEach(function(dg){
-      var a = dg * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a), Lh = .82, W = .11;
+      var a = dg * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a), Lh = 1.0, W = .14;
       var q = function(l, w){ return [xc + c * l - sn * w, zc + sn * l + c * w]; };
       s += FO(D(onY(Y, [q(-Lh, -W), q(Lh, -W), q(Lh, W), q(-Lh, W)])), "#FFFFFF", 1.2) + L(D(onY(Y + .01, [q(-Lh + .07, -W + .045), q(Lh - .07, -W + .045), q(Lh - .07, W - .045), q(-Lh + .07, W - .045)])), .6, "#2B2230", .55);
     });
     var c0 = P(xc, Y, zc);
     return s + circ(c0[0], c0[1], 1.1, "#8E98A3", .7);
   }
-  function bellAt(){ var b = P(1.7, 2.0, 3.78); return b; }
+  function bellAt(){ var b = P(1.7, 2.0, 3.9); return b; }
   /* the handcar's handle: a see-saw beam with a bar at each end, rocking on the A-frame's top while the egg plays */
   function pumpBeam(){
-    var pv = P(1.8, 1.8, 1.66), e0 = P(.8, 1.8, 1.66), e1 = P(2.8, 1.8, 1.66), bar = function(x){ return D([[x, 1.3, 1.66], [x, 2.3, 1.66]], true); };
-    var grip = function(x){ return D([[x, 1.3, 1.66], [x, 1.44, 1.66]], true) + D([[x, 2.16, 1.66], [x, 2.3, 1.66]], true); };
-    var s = inked(T.seg(e0, e1), 2.2, K.wood) + inked(bar(.8) + bar(2.8), 1.6, K.woodLight) + L(grip(.8) + grip(2.8), 2.2, "#3B3442") + circ(pv[0], pv[1], 1.6, "#8E98A3", .9);
+    /* at rest it leans, the far end up, as a handcar's handle does */
+    var t = .3, z0 = 1.7 + t, z1 = 1.7 - t, pv = P(1.8, 1.8, 1.7), e0 = P(.8, 1.8, z0), e1 = P(2.8, 1.8, z1);
+    var bar = function(x, z){ return D([[x, 1.22, z], [x, 2.38, z]], true); };
+    var grip = function(x, z){ return D([[x, 1.22, z], [x, 1.42, z]], true) + D([[x, 2.18, z], [x, 2.38, z]], true); };
+    var s = inked(T.seg(e0, e1), 2.8, K.wood) + L(T.seg(lerp2(e0, e1, .06), lerp2(e0, e1, .94)), .9, K.woodLight) + inked(bar(.8, z0) + bar(2.8, z1), 1.8, K.woodLight) + L(grip(.8, z0) + grip(2.8, z1), 2.4, "#3B3442") + circ(pv[0], pv[1], 1.8, "#8E98A3", .9);
     return '<g class="tp-pump" style="transform-box:fill-box;transform-origin:50% 50%">' + s + "</g>";
   }
   var yard = {
@@ -395,20 +404,20 @@ export function pack(T){
       draw: function(o){
         var n = o.night, sn = o.snow, s = ell.apply(null, P(1.85, 1.95, 0).concat([26, 10, "#1B2A3A", 0, .1]));
         s += trackX(.05, 3.55, .82, .66, o);
-        /* the relay case on its pad */
-        s += box(2.4, 2.25, 0, .62, .5, .12, CONC, { sw: 1.2, si: .7 }) + box(2.46, 2.3, .12, .5, .4, .82, STEEL, { sw: 1.4, si: .9 });
-        s += L(D(onY(2.7, rectUV(2.56, 2.86, .22, .84))), .9, INK, .6);
-        var hk = P(2.82, 2.7, .52); s += circ(hk[0], hk[1], .8, "#59647A", .5);
-        s += box(2.42, 2.26, .94, .58, .48, .08, { top: sn ? "#FFFFFF" : "#8E98A3", left: "#C9D2DA", right: "#8E98A3" }, { sw: 1.1, si: .7 });
         /* the mast on its footing */
         s += box(1.42, 1.72, 0, .56, .56, .2, CONC, { sw: 1.3, si: .8 });
-        var mb = P(1.7, 2.0, .2), mt = P(1.7, 2.0, 3.78);
+        var mb = P(1.7, 2.0, .2), mt = P(1.7, 2.0, 3.9);
         s += inked(T.seg(mb, mt), 2.2, n ? "#C9CED6" : "#E3E8EC") + L("M" + f(mb[0] + .7) + " " + f(mb[1] - 2) + " V" + f(mt[1] + 2), .8, "#A9B3BE");
+        /* the relay case on its pad, off to the side */
+        s += box(2.62, 1.86, 0, .62, .5, .12, CONC, { sw: 1.2, si: .7 }) + box(2.68, 1.91, .12, .5, .4, .8, STEEL, { sw: 1.4, si: .9 });
+        s += L(D(onY(2.31, rectUV(2.78, 3.08, .22, .82))), .9, INK, .6);
+        var hk = P(3.04, 2.31, .5); s += circ(hk[0], hk[1], .8, "#59647A", .5);
+        s += box(2.64, 1.87, .92, .58, .48, .08, { top: sn ? "#FFFFFF" : "#8E98A3", left: "#C9D2DA", right: "#8E98A3" }, { sw: 1.1, si: .7 });
         /* the lamps on their crossarm */
-        s += inked(D([[1.0, 2.1, 2.3], [2.4, 2.1, 2.3]], true), 1.6, "#3B3442") + xLamp(1.12, 2.14, 2.3, false) + xLamp(2.28, 2.14, 2.3, false);
+        s += inked(D([[.98, 2.1, 2.12], [2.42, 2.1, 2.12]], true), 1.6, "#3B3442") + xLamp(1.1, 2.14, 2.12, false) + xLamp(2.3, 2.14, 2.12, false);
         /* the crossbuck */
-        s += crossbuck(1.7, 2.18, 3.18);
-        if (sn) s += L(D([[1.08, 2.19, 3.62], [1.36, 2.19, 3.43]], true) + D([[2.04, 2.19, 3.43], [2.32, 2.19, 3.62]], true), 1.4, "#DCEAF6");
+        s += crossbuck(1.7, 2.18, 3.25);
+        if (sn) s += L(D([[.92, 2.19, 3.82], [1.26, 2.19, 3.6]], true) + D([[2.14, 2.19, 3.6], [2.48, 2.19, 3.82]], true), 1.4, "#DCEAF6");
         /* the bell on top: it swings while it rings */
         var b = bellAt(), bx = b[0], by = b[1];
         var bell = inked("M" + f(bx) + " " + f(by) + " v-2.6", 1.3, "#59647A") + FO("M" + f(bx - 5.2) + " " + f(by - 2.6) + " Q" + f(bx - 5) + " " + f(by - 9.6) + " " + f(bx) + " " + f(by - 9.8) + " Q" + f(bx + 5) + " " + f(by - 9.6) + " " + f(bx + 5.2) + " " + f(by - 2.6) + " Z", GOLD[0], 1.3) +
@@ -418,9 +427,9 @@ export function pack(T){
       },
       bits: function(){
         var s = "";
-        [[1.12, "0s"], [2.28, "-.45s"]].forEach(function(q){
-          var c = P(q[0], 2.16, 2.3);
-          s += '<g class="tp-twinkle" style="animation-duration:.9s;animation-timing-function:steps(1,end);animation-delay:' + q[1] + '">' + circ(c[0], c[1], 8, "#FF5A4E", 0).replace("/>", ' opacity=".32"/>') + xLamp(q[0], 2.14, 2.3, true) + circ(c[0] - .8, c[1] - 1, .8, "#FFFFFF") + "</g>";
+        [[1.1, "0s"], [2.3, "-.45s"]].forEach(function(q){
+          var c = P(q[0], 2.16, 2.12);
+          s += '<g class="tp-twinkle" style="animation-duration:.9s;animation-timing-function:steps(1,end);animation-delay:' + q[1] + '">' + circ(c[0], c[1], 8, "#FF5A4E", 0).replace("/>", ' opacity=".32"/>') + xLamp(q[0], 2.14, 2.12, true) + circ(c[0] - .8, c[1] - 1, .8, "#FFFFFF") + "</g>";
         });
         var b = bellAt(), x = b[0], y = b[1] - 6;
         s += '<g class="tp-twinkle" style="animation-duration:.45s">' + L("M" + f(x - 8) + " " + f(y - 3) + " q-2.4 3 0 6 M" + f(x - 11) + " " + f(y - 5) + " q-3.4 5 0 10 M" + f(x + 8) + " " + f(y - 3) + " q2.4 3 0 6 M" + f(x + 11) + " " + f(y - 5) + " q3.4 5 0 10", 1.3) + "</g>";
@@ -441,25 +450,24 @@ export function pack(T){
         s += box(.7, 1.15, .58, 2.2, 1.3, .13, { top: sn ? "#F4F8FC" : K.woodLight, left: K.wood, right: K.woodShade });
         var pk = ""; for (var x = .975; x < 2.85; x += .275) pk += D([[x, 1.15, .71], [x, 2.45, .71]], true);
         s += L(pk, .7, INK, .35);
-        /* the far A-frame, the gearbox, the handle, the near A-frame */
-        var frame = function(y, c){ return inked(D([[1.3, y, .71], [1.8, y, 1.62], [2.3, y, .71]], true), 1.7, c) + inked(D([[1.53, y, 1.1], [2.07, y, 1.1]], true), 1.1, c); };
-        s += frame(1.5, K.woodShade);
-        s += box(1.6, 1.6, .71, .4, .4, .3, { top: "#8E98A3", left: "#6E7884", right: "#59647A" }, { sw: 1.2, si: .7 });
+        /* the A-frame the handle rocks on: two legs and a brace, with an iron cap at the top */
+        var fr = D([[1.28, 1.8, .71], [1.8, 1.8, 1.62], [2.32, 1.8, .71]], true);
+        s += L(fr, 4.8) + L(fr, 2.6, K.woodShade) + L(fr, 1, K.woodLight, .7) + inked(D([[1.52, 1.8, 1.12], [2.08, 1.8, 1.12]], true), 1.4, K.wood);
+        s += box(1.68, 1.7, .71, .24, .2, .1, { top: "#8E98A3", left: "#6E7884", right: "#59647A" }, { sw: 1.1, si: .7 }) + box(1.7, 1.72, 1.56, .2, .16, .1, { top: "#8E98A3", left: "#6E7884", right: "#59647A" }, { sw: 1.1, si: .7 });
         s += pumpBeam();
-        s += frame(2.1, K.wood);
-        /* a red lantern on the front corner */
-        var lq = P(2.78, 2.3, .71), lx = lq[0], ly = lq[1];
-        s += FO("M" + f(lx - 2) + " " + f(ly) + " h4 v-4.6 h-4 z", n ? K.lit : "#FFD9A8", 1) + L("M" + f(lx - 2.4) + " " + f(ly - 4.6) + " h4.8 M" + f(lx - 2.4) + " " + f(ly) + " h4.8", 1.6, K.red) + L("M" + f(lx - 1.6) + " " + f(ly - 4.6) + " q1.6 -2.6 3.2 0", .9);
+        /* a red lantern on a short post at the front corner */
+        var lb = P(2.8, 2.36, .71), lq = P(2.8, 2.36, 1.02), lx = lq[0], ly = lq[1];
+        s += inked(T.seg(lb, lq), 1, "#3B3442") + FO("M" + f(lx - 1.7) + " " + f(ly) + " h3.4 v-3.8 h-3.4 z", n ? K.lit : "#FFD9A8", .9) + L("M" + f(lx - 2.1) + " " + f(ly - 3.8) + " h4.2 M" + f(lx - 2.1) + " " + f(ly) + " h4.2", 1.5, K.red) + L("M" + f(lx - 1.3) + " " + f(ly - 3.8) + " q1.3 -2.2 2.6 0", .8);
         if (sn) s += ell.apply(null, P(1.2, 1.8, .72).concat([6, 1.8, "#FFFFFF", 0]));
         return s;
       },
-      lights: function(){ var lq = P(2.78, 2.3, .71); return T.glowAt(lq[0], lq[1] - 2.4, 7); },
+      lights: function(){ var lq = P(2.8, 2.36, 1.02); return T.glowAt(lq[0], lq[1] - 2, 7); },
       bits: function(){
         var s = "", sp = "";
         [[.95, -.1], [1.3, .1], [1.62, -.05]].forEach(function(q){ var a = P(.5, 2.5, q[0]), b = P(-.25 + q[1], 2.5, q[0]); sp += T.seg(a, b) + " "; });
         s += L(sp, 1.3, INK, .7);
         [[1.05, 2.45], [2.55, 2.45], [.4, 2.5]].forEach(function(q, i){ var c = P(q[0], q[1], .1); s += circ(c[0] - 3, c[1] - 1, 2 + i * .4, "#EDE6DA", .7) + circ(c[0] - 6, c[1] - 2.4, 1.4 + i * .3, "#EDE6DA", .6); });
-        var e0 = P(.8, 1.3, 2.0), e1 = P(2.8, 2.3, 2.0);
+        var e0 = P(.8, 1.3, 2.3), e1 = P(2.8, 2.3, 1.7);
         return s + T.dmStar(e0[0] - 2, e0[1] - 6, 3, "#FFFFFF", "") + T.dmStar(e1[0] + 4, e1[1] - 8, 2.6, "#FFF3C4", "");
       }
     },

@@ -45,6 +45,9 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
 
 - [ ] The five packs drawn, each checked (`node tools/figures/site/build.mjs --pack <k> --dry`) and looked at on its
   contact sheet, light and dark
+- [ ] The stilt house's roof fixed (Sam: "The rainforest hut roof looks wonky. Theres a weird line.")
+- [ ] A second agent's polish pass over all five packs once they're drawn (Sam: "have a second agent go over all the art to
+  polish and refine when all collections finish")
 - [ ] `node tools/figures/site/build.mjs` and `--check`; the generated files committed
 - [ ] `migration_v104.sql` tested on a throwaway copy (`node tools/release/xp.js`), the fast checks and the smoke test pass
 - [ ] Contact sheets of all five sent to Sam; Sam's look and "merge"
@@ -56,3 +59,7 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
 
 - 2026-11-29: planned and started (Claude Code): `sets.mjs`, `migration_v104.sql` and the tests first; the five packs
   drawn in parallel, each by its own agent.
+- 2026-11-29: Ballpark, Toyland, Rainforest and Safari drawn and looked at; Toyland's plank path redrawn as puzzle pieces (it
+  read as train tracks), Safari's lion mane made to read as a lion (it read as a sunflower). Sam, on the Rainforest sheet:
+  "The rainforest hut roof looks wonky. Theres a weird line. Also have a second agent go over all the art to polish and
+  refine when all collections finish". The roof went back to its drawer; the polish pass waits for Railroad.
