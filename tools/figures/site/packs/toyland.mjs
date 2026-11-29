@@ -10,7 +10,7 @@
    - scene:   toy-town, a playroom world at toy scale: far hills sewn from quilt patches, a giant stacking-ring tower and
               towers of building blocks on the skyline, a kite and cotton-ball clouds by day; at night a star-and-moon
               mobile hangs from the top of the sky and glow-in-the-dark star stickers come out. Wooden toy trees, tumbled
-              blocks and toy balls on the felt-green ground, a plank road.
+              blocks and toy balls on the felt-green ground, and a path of foam puzzle pieces in the toy colors.
    - yard:    spinning-top (Uncommon), jack-in-the-box (Rare), rocking-horse (Epic).
    - outfits: propeller-beanie (Common), windup-key (Uncommon), teddy-hood (Rare).
    No letters or numbers on any block (shapes only), no toy trains (that's the railroad's), nothing scary, never sugar
@@ -248,11 +248,41 @@ export function pack(T){
     s += F("M" + f(x + r * .3) + " " + f(y - r * .95) + " Q" + f(x + r * 1.0) + " " + f(y) + " " + f(x + r * .3) + " " + f(y + r * .95) + " A" + f(r) + " " + f(r) + " 0 0 0 " + f(x + r * .3) + " " + f(y - r * .95) + " Z", cols[2]);
     return s + O("M" + f(x) + " " + f(y) + " m" + f(-r) + " 0 a" + f(r) + " " + f(r) + " 0 1 0 " + f(2 * r) + " 0 a" + f(r) + " " + f(r) + " 0 1 0 " + f(-2 * r) + " 0", 1.2) + L("M" + f(x - r * .3) + " " + f(y - r * .95) + " Q" + f(x + r * .5) + " " + f(y) + " " + f(x - r * .3) + " " + f(y + r * .95) + " M" + f(x + r * .3) + " " + f(y - r * .95) + " Q" + f(x + r * 1.0) + " " + f(y) + " " + f(x + r * .3) + " " + f(y + r * .95), .9) + circ(x - r * .45, y - r * .4, r * .2, "#FFFFFF", 0).replace("/>", ' opacity=".7"/>');
   }
+  /* the path: foam puzzle pieces fitted end to end, in the toy colors, each one's knob in the next one's socket. The kit
+     lays its stepping stones (the scene's path: "stones") from whatever home's door; these lie over them, drawn first of
+     everything standing (so every home, lamp, toy and Timmy stands on them), from behind the furthest-back door to where
+     the ground runs out, so they cover the stones whichever home is up. */
+  var PZ = { x0: 4.8, x1: 6.2, y: 7.3, len: 1.4, end: 27.6 };
+  function pzEdge(a, b, n, sig){
+    var Lg = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / Lg, uy = (b[1] - a[1]) / Lg;
+    var at = function(t, s){ return [a[0] + ux * t + n[0] * s, a[1] + uy * t + n[1] * s, 0]; };
+    if (!sig) return [at(0, 0)];
+    var pts = [at(0, 0), at(.36 * Lg, 0)];
+    for (var k = 0; k <= 12; k++){ var th = (225 - k * 22.5) * Math.PI / 180; pts.push(at(.5 * Lg + Math.cos(th) * .19, sig * (.2 + Math.sin(th) * .19))); }
+    return pts.concat([at(.64 * Lg, 0)]);
+  }
+  function toyPath(o){
+    var n = o.night, sn = o.snow, cols = [BL.red, BL.yellow, BL.blue, BL.green, BL.purple], sides = "", tops = "";
+    for (var i = 0, y = PZ.y; y < PZ.end; i++, y += PZ.len){
+      var x0 = PZ.x0, x1 = PZ.x1, y1 = y + PZ.len, c = cols[i % cols.length];
+      var pts = [].concat(
+        pzEdge([x0, y], [x1, y], [0, -1], i ? -1 : 0),
+        pzEdge([x1, y], [x1, y1], [1, 0], i % 2 ? 1 : 0),
+        pzEdge([x1, y1], [x0, y1], [0, 1], 1),
+        pzEdge([x0, y1], [x0, y], [-1, 0], i % 2 ? 0 : 1));
+      var d = D(pts), m = P(5.5, y + PZ.len / 2, 0);
+      sides += '<path d="' + d + '" transform="translate(0 2.2)" fill="' + c.right + '" stroke="' + INK + '" stroke-width="1.2"/>';
+      tops += FO(d, sn ? c.left : n ? c.left : c.top, 1.2);
+      if (sn) tops += ell(m[0] - .6, m[1] - .2, 8.6, 3.8, "#FFFFFF", 0) + ell(m[0] + 2.6, m[1] + .8, 3, 1.2, "#DDE8F2", 0);
+      else tops += T.HI(D([[x0 + .22, y + .3, 0], [x0 + .22, y + .85, 0]], true), 1.3);
+    }
+    return '<g class="tp-pz">' + sides + tops + "</g>";
+  }
   var QTOP = function(x){ return 112 - 10 * Math.sin(x / 58 + .3) - 4 * Math.sin(x / 21 + 1.1); };
   var scenes = {
     "toy-town": T.hillScene({
-      note: "A playroom world at toy scale: quilt-patch hills, a giant stacking-ring tower and block towers on the skyline, a kite and cotton-ball clouds",
-      path: "boards", lamp: "post", skirt: "grass", grade: ["#FFE0C2", .05],
+      note: "A playroom world at toy scale: quilt-patch hills, a giant stacking-ring tower and block towers on the skyline, a kite and cotton-ball clouds, a path of puzzle pieces",
+      path: "stones", lamp: "post", skirt: "grass", grade: ["#FFE0C2", .05],
       tree: function(b, o){
         var n = o.night, c = o.snow ? ["#F4F8FB", "#C9D9E6"] : n ? ["#3F7A55", "#2F6044"] : ["#5CC46A", "#3E9A52"], wood = n ? ["#A0825E", "#7A6248"] : [K.woodLight, K.wood];
         var s = toyTree(b[0], b[1], 1.45, c, wood);
@@ -304,7 +334,7 @@ export function pack(T){
           else if (k === 3) s = ell(sx + 1, sy, 9, 2.6, "#000", 0, .12) + cube(sx, sy + 1, 9, cc(BL.green), ["tri", "#FFFDF6"]) + T.tuft(sx - 7, sy + 1, n ? "#3E7A50" : "#6CB060", .9);
           else s = ell(sx, sy, 10, 3, "#000", 0, .12) + rings(sx, sy, .42, n ? [["#8A4A64", "#6E3A50"], ["#9A8A4E", "#7A6C3C"], ["#4E7E5A", "#3C6446"], ["#4A6A9A", "#3A5480"]] : [["#E5484D", "#B8323A"], ["#F5C842", "#CC9A1E"], ["#52BF5C", "#2F8F44"], ["#3FA2E0", "#2675B0"]], n ? ["#7A5A9A", "#5E4480"] : ["#9B7BE0", "#6E50B8"], n ? "#8A7458" : K.woodLight) + (sn ? ell(sx, sy - 17, 3, 1.1, "#FFFFFF", 0) : "");
           return { x: x, y: y, s: s };
-        });
+        }).concat([{ x: -60, y: -60, s: toyPath(o) }]);
       },
       fg: function(o){ return o.night ? T.firefly(90, 200, .4) + T.firefly(316, 214, 1.5) + T.firefly(262, 178, 2.6) : ""; }
     })

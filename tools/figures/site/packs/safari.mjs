@@ -4,15 +4,18 @@
    that draw it, so it may use nothing from outside itself but T. Structure: packs/thanksgiving.mjs.
 
    - home:    safari-lodge, a canvas tent lodge on a raised wooden deck under a tall thatched hip roof on timber poles:
-              steps up to the deck, the door's flaps tied back, the window flaps rolled up over their screens, a camp
-              chair on the side porch, hurricane lanterns on the front poles and a tooth carved on top of the ridge.
+              steps up to the deck, the door's flaps tied back, the window flaps rolled up over their screens, clay
+              water jars on the side porch, hurricane lanterns on the front poles and a tooth carved on top of the ridge.
+              It stands on posts, so no skirt runs along its foot (its base sits in the doorway's gap): dry grass at
+              its corner posts instead.
    - scene:   golden-savanna, golden grass, flat-topped acacias (one of them the yard's tree), kopje rocks, a termite
-              mound and a grazing zebra; on the skyline giraffes, an elephant and a far snow-capped mountain with a
+              mound and a grazing zebra; on the skyline giraffes, elephants and a far snow-capped mountain with a
               wisp of cloud, under a big warm sun; at night the moon and the stars.
    - yard:    watering-hole (Uncommon: a pond with reeds, rocks, lily pads and an egret; a hippo surfaces), safari-jeep
               (Rare: an open-top jeep, a roof rack and a spare wheel on the back; it bounces and blinks its lights),
               baobab-tree (Epic: a fat bottle trunk, stubby branches and hanging fruit; a giraffe peeks out).
-   - outfits: safari-camera (Common), bush-hat (Uncommon: one side of the brim pinned up), lion-mane (Rare: a mane hood).
+   - outfits: safari-camera (Common), bush-hat (Uncommon: one side of the brim pinned up), lion-mane (Rare: a mane hood,
+              the big mane behind him so his arms show, a tufted ring round his face, round ears and a tail).
    The savanna is drawn by its land and its animals, all of them calm. Never sugar (Timmy is a tooth).
    No ids, gradients, filters, text, images or emoji: flat fills and ink outlines. */
 export function pack(T){
@@ -150,8 +153,8 @@ export function pack(T){
         var pa = P(4.5, 8.55, dz);
         s += FO("M" + f(pa[0] - 3.4) + " " + f(pa[1] - 5.4) + " h6.8 l-1 5.2 q-2.4 1.2 -4.8 0 z", "#C9603E", 1.1);
         [[-5, -9], [-2.4, -12], [0, -13], [2.6, -12], [5, -9]].forEach(function(q){ s += FO("M" + f(pa[0] - 1) + " " + f(pa[1] - 5) + " L" + f(pa[0] + q[0]) + " " + f(pa[1] + q[1]) + " L" + f(pa[0] + 1) + " " + f(pa[1] - 5) + " Z", "#7FA88A", .8); });
-        /* on the side porch, by the front corner: two clay water jars, a big one and a small one */
-        [[8.22, 7.42, .18, .46], [8.24, 6.98, .13, .32]].forEach(function(q){
+        /* on the side porch, by the back corner: two clay water jars, a big one and a small one */
+        [[8.2, 4.5, .18, .46], [8.22, 4.02, .13, .32]].forEach(function(q){
           s += cyl(q[0], q[1], dz, q[2] * .8, dz + q[3], q[2] * .62, "#C9744A", "#A65A36", "#5E3A2A", { sw: 1.1, si: .6 });
           s += L(D([[q[0] + q[2] * .7, q[1] + q[2] * .5, dz + q[3] * .55], [q[0] - q[2] * .2, q[1] + q[2] * .8, dz + q[3] * .55]], true), .8, "#F0C9A0", .8);
         });
@@ -205,7 +208,7 @@ export function pack(T){
         s += L("M" + f(tp[0]) + " " + f(tp[1]) + " v-6", 3.6) + L("M" + f(tp[0]) + " " + f(tp[1]) + " v-6", 1.8, K.wood) + T.tinyTooth(tp[0], tp[1] - 10, .9, "#FFFDF6");
         if (u.flag) s += T.flagOn(R1[0] - .05, R1[1], R1[2] - .05, 2.0);
         /* dry grass round the deck's corner posts (the lodge stands on posts, so no skirt runs along its foot) */
-        [[2.62, 9.08, .8], [8.78, 4.3, .75], [8.8, 7.9, .6]].forEach(function(q){ var a = P(q[0], q[1], 0); s += grassClump(a[0], a[1], q[2], straw(o)); });
+        [[2.62, 9.08, .8], [8.8, 5.9, .75], [8.8, 7.9, .6]].forEach(function(q){ var a = P(q[0], q[1], 0); s += grassClump(a[0], a[1], q[2], straw(o)); });
         if (o.night) lights += T.firefly(132, 140, .3) + T.firefly(272, 128, 1.5);
         return { body: s, lights: lights };
       }
@@ -311,7 +314,7 @@ export function pack(T){
         var fc = sn ? ["#DCE6F0", "#B9C9DA", "#A4B4C6"] : n ? ["#2E3E40", "#263436", "#1E2A2C"] : ["#B9B070", "#9A9258", "#868048"];
         s += acacia(282, 101, 14, 13, fc, ink, 71, .7) + acacia(352, 104, 12, 11, fc, ink, 73, .7);
         var gc = sn ? ["#CDBFAE", "#A8988A"] : n ? ["#2A2944", "#1E1D34"] : ["#D9A464", "#A8703C"];
-        s += giraffe(57, 110.4, .9, gc, ink) + giraffe(70, 111.6, .5, gc, ink) + giraffe(83, 107.8, .76, gc, ink, true);
+        s += giraffe(62, 110.6, .9, gc, ink) + giraffe(75, 111.4, .5, gc, ink) + giraffe(88, 108, .76, gc, ink, true);
         s += elephant(322, 103, .9, [mt[0] === "#B9A8C2" ? "#A3949C" : dark[0], n ? "#1C1B30" : "#8A7C86", n ? "#8E8AA6" : "#FFFBEF"], n ? ink : "#6E6270") + elephant(337, 103.6, .5, [mt[0] === "#B9A8C2" ? "#A3949C" : dark[0], n ? "#1C1B30" : "#8A7C86", n ? "#8E8AA6" : "#FFFBEF"], n ? ink : "#6E6270");
         s += F("M0 150 Q70 134 140 142 Q230 130 300 146 Q360 136 404 144 V300 H0 Z", plain[1]);
         return s;
@@ -526,6 +529,21 @@ export function pack(T){
     }
     return d + " Z";
   }
+  /* a shaggy ring of rounded locks round (cx, cy): n of them, unevenly spaced and of uneven length, each swept a little
+     to one side, the hollows between them at 1 - dep of the radii (a mane, not petals) */
+  function shag(cx, cy, rx, ry, n, dep, seed, a0){
+    var R = rng(seed), v = [], i, d = "";
+    for (i = 0; i < n; i++) v.push(a0 + (i + (R() - .5) * .55) / n * Math.PI * 2);
+    v.push(v[0] + Math.PI * 2);
+    var at = function(a, k){ return f(cx + Math.cos(a) * rx * k) + " " + f(cy + Math.sin(a) * ry * k); };
+    d = "M" + at(v[0], 1 - dep);
+    for (i = 0; i < n; i++){
+      var a = v[i], b = v[i + 1], sp = b - a, k = 1.02 + R() * .12 - (i % 3 === 1 ? .08 : 0);
+      d += " C" + at(a + sp * .08, k) + " " + at(a + sp * .78, k + .04) + " " + at(b, 1 - dep);
+    }
+    return d + " Z";
+  }
+  var LION = { dark: "#5E3A1E", mid: "#7E4E26", warm: "#9A6430", tawny: "#B7803F", rim: "#D2A060", ear: "#C48A48", inner: "#4E3020" };
   var outfits = {
     "safari-camera": {
       note: "A camera with a long lens on a leather strap round his neck",
@@ -560,21 +578,31 @@ export function pack(T){
     },
     "lion-mane": {
       note: "A big round lion's mane framing his face, little round ears on top and a tufted tail behind",
-      back: /* the mane's outer tufts, behind him, so his arms show in front; then the tail with its dark tuft */
-        p(tufts(100, 86, 86, 80, 20, .82, -Math.PI / 2), MANE[0], O4) + '<path d="' + tufts(100, 87, 77, 71, 18, .8, -Math.PI / 2 + .17) + '" fill="' + MANE[1] + '"/>' +
-        '<path d="M150 200 C174 202 190 190 190 168 C190 154 196 146 202 142" fill="none" stroke="' + INK + '" stroke-width="9.4" stroke-linecap="round"/>' +
-        '<path d="M150 200 C174 202 190 190 190 168 C190 154 196 146 202 142" fill="none" stroke="' + FUR[1] + '" stroke-width="5" stroke-linecap="round"/>' +
-        p("M200 146 C194 140 194 128 202 124 C204 116 214 118 212 126 C220 128 218 140 210 142 C208 148 202 150 200 146 Z", MANE[0], O3) + '<path d="M201 138 Q205 132 210 132" fill="none" stroke="' + MANE[1] + '" stroke-width="2" stroke-linecap="round"/>',
-      top: /* the mane's inner ring of tufts round his face (evenodd: his face shows through), a band of light fur at its
-              edge, strands, the ears and a forelock */
-        '<path fill-rule="evenodd" d="' + tufts(100, 90, 68, 63, 18, .86, -Math.PI / 2) + ' M49 92 A51 40 0 1 0 151 92 A51 40 0 1 0 49 92 Z" fill="' + MANE[1] + '" ' + O4 + "/>" +
-        '<path d="M150 62 Q164 82 160 110 Q156 128 140 142 Q150 120 151 92 Q151 76 150 62 Z" fill="' + MANE[0] + '" opacity=".55"/>' +
-        '<path fill-rule="evenodd" d="M44.4 92 A55.6 44.6 0 1 0 155.6 92 A55.6 44.6 0 1 0 44.4 92 Z M49 92 A51 40 0 1 0 151 92 A51 40 0 1 0 49 92 Z" fill="' + FUR[0] + '" stroke="' + INK + '" stroke-width="2.6"/>' +
-        '<path d="M58 66 q-8 -6 -10 -14 M50 84 q-9 -2 -14 -8 M50 104 q-9 2 -14 8 M58 122 q-6 6 -8 13 M142 66 q8 -6 10 -14 M150 84 q9 -2 14 -8 M150 104 q9 2 14 8 M142 122 q6 6 8 13" fill="none" stroke="' + MANE[0] + '" stroke-width="2" stroke-linecap="round"/>' +
-        '<circle cx="66" cy="33" r="11.4" fill="' + FUR[0] + '" ' + O4 + '/><circle cx="66" cy="34" r="5.6" fill="' + MANE[0] + '"/>' +
-        '<circle cx="134" cy="33" r="11.4" fill="' + FUR[0] + '" ' + O4 + '/><circle cx="134" cy="34" r="5.6" fill="' + MANE[0] + '"/>' +
-        p("M84 38 Q88 24 98 20 Q96 28 100 32 Q104 22 114 20 Q110 30 114 38 Q106 44 99 44 Q91 44 84 38 Z", MANE[2], O3) + '<path d="M92 34 Q95 28 98 26 M106 34 Q107 28 110 25" fill="none" stroke="' + MANE[1] + '" stroke-width="1.6" stroke-linecap="round"/>' +
-        '<path d="M50 70 Q58 50 76 40" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".4"/>',
+      back: /* the mane behind him, so his arms show in front: shaggy locks in two layers of dark brown; then the tail */
+        '<path d="' + shag(100, 88, 90, 84, 13, .17, 7, -Math.PI / 2 + .1) + '" fill="' + LION.dark + '" ' + O4 + "/>" +
+        '<path d="' + shag(100, 89, 79, 73, 12, .16, 12, -Math.PI / 2 + .35) + '" fill="' + LION.mid + '"/>' +
+        '<path d="M150 200 C172 204 189 192 187 172 C186 160 185 150 185 144" fill="none" stroke="' + INK + '" stroke-width="9.4" stroke-linecap="round"/>' +
+        '<path d="M150 200 C172 204 189 192 187 172 C186 160 185 150 185 144" fill="none" stroke="' + FUR[1] + '" stroke-width="5" stroke-linecap="round"/>' +
+        p("M182 146 C176 140 176 128 184 124 C186 116 196 118 194 126 C202 128 200 140 192 142 C190 148 184 150 182 146 Z", MANE[0], O3) + '<path d="M183 138 Q187 132 192 132" fill="none" stroke="' + MANE[1] + '" stroke-width="2" stroke-linecap="round"/>',
+      top: /* the mane's inner ring of locks round his face (evenodd: his face shows through), a few strands, a band of
+              tawny fur at its edge, a shaggy forelock, and the ears on top of the mane, tawny with dark insides */
+        '<path fill-rule="evenodd" d="' + shag(100, 90, 68, 62, 11, .15, 5, -Math.PI / 2 + .2) + ' M49 92 A51 40 0 1 0 151 92 A51 40 0 1 0 49 92 Z" fill="' + LION.warm + '" ' + O4 + "/>" +
+        (function(){
+          var st = "";
+          [[-2.5, .08], [-2.05, -.06], [-1.45, .05], [-.95, -.05], [-.35, .06], [.25, -.05], [.75, .07], [1.3, -.04], [1.85, .06], [2.6, -.05], [3.1, .05]].forEach(function(q){
+            var a = q[0], b = a + q[1] * 4, p0 = [100 + Math.cos(a) * 58, 90 + Math.sin(a) * 47.6], p1 = [100 + Math.cos(b) * 64, 90 + Math.sin(b) * 57];
+            st += "M" + f(p0[0]) + " " + f(p0[1]) + " Q" + f((p0[0] + p1[0]) / 2 + Math.sin(a) * 1.6) + " " + f((p0[1] + p1[1]) / 2 - Math.cos(a) * 1.6) + " " + f(p1[0]) + " " + f(p1[1]) + " ";
+          });
+          return '<path d="' + st + '" fill="none" stroke="' + LION.mid + '" stroke-width="1.8" stroke-linecap="round"/>';
+        })() +
+        '<path fill-rule="evenodd" d="M44.4 92 A55.6 44.6 0 1 0 155.6 92 A55.6 44.6 0 1 0 44.4 92 Z M49 92 A51 40 0 1 0 151 92 A51 40 0 1 0 49 92 Z" fill="' + LION.rim + '" stroke="' + INK + '" stroke-width="2.6"/>' +
+        '<path d="M118 49 Q140 56 151 78" fill="none" stroke="' + LION.tawny + '" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>' +
+        p("M82 44 C80 34 86 26 94 27 C96 21 104 20 108 25 C116 24 121 32 118 40 C113 46 105 47.4 99 47.4 C92 47.4 86 47 82 44 Z", LION.tawny, O3) +
+        '<path d="M91 40 Q93 33 98 31 M103 40 Q105 33 110 31" fill="none" stroke="' + LION.mid + '" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<circle cx="60" cy="15" r="12.6" fill="' + LION.ear + '" ' + O4 + '/><circle cx="61.6" cy="17" r="6.4" fill="' + LION.inner + '"/>' +
+        '<circle cx="140" cy="15" r="12.6" fill="' + LION.ear + '" ' + O4 + '/><circle cx="138.4" cy="17" r="6.4" fill="' + LION.inner + '"/>' +
+        '<path d="M52 9 Q56 5 61 5 M132 7 Q136 5 141 5.4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".45"/>' +
+        '<path d="M80 52 Q90 47.6 102 47.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>',
       say: ["Roar! A lion's canine is about as long as your finger.", "King of the savanna, and the prince of plaque control.", "My mane is fluffy and my enamel is shiny. Rawr."]
     }
   };
