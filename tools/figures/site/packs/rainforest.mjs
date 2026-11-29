@@ -273,7 +273,8 @@ export function pack(T){
         var ze = 3.42, zr = 7.4, ex0 = 2.6, ex1 = 8.4, ey0 = 2.7, ey1 = 8.0, rx0 = 4.75, rx1 = 6.25, ym = 5.35;
         var FQ = [[ex0, ey1, ze], [ex1, ey1, ze], [rx1, ym, zr], [rx0, ym, zr]], RT = [[ex1, ey0, ze], [ex1, ey1, ze], [rx1, ym, zr]];
         var BQ = [[ex0, ey0, ze], [ex1, ey0, ze], [rx1, ym, zr], [rx0, ym, zr]], LT = [[ex0, ey0, ze], [ex0, ey1, ze], [rx0, ym, zr]];
-        var th = sn ? ["#F7FBFF", "#DCEAF6", "#C4D6E6", "#A9BDD0"] : THATCH;
+        /* in snow the thatch only pales (the safari lodge's frosted straw), so the white cap over it reads as snow */
+        var th = sn ? ["#E9D9A6", "#C9B27A", "#A8904E", "#8A6A2E"] : THATCH;
         s += F(D(BQ), th[3]) + F(D(LT), th[3]);
         s += F(D(FQ), th[0]) + F(D(RT), th[1]);
         /* a row of leaves hanging below the line a-b: its ragged lower edge inked */
@@ -293,15 +294,22 @@ export function pack(T){
         s += L(straw(FQ[0], FQ[1], FQ[3], FQ[2], 18), .7, th[3], .45) + L(straw(RT[0], RT[1], RT[2], RT[2], 11), .7, th[3], .45);
         /* the eaves: a long shaggy fringe hanging off the front and the side, meeting at the near corner */
         s += fringe([ex0, ey1, ze], [ex1, ey1, ze], 5.4, 31, th[2], 1.1) + fringe([ex1, ey0, ze], [ex1, ey1, ze], 5, 33, th[3], 1.1);
-        /* snow: a cap over the upper half of both faces, its lower edge lumpy */
+        /* snow: a cap over the upper half of both faces, its lower edge in soft scallops, inked (as on the safari lodge) */
+        var fa = lerp(FQ[0], FQ[3], .5), fb = lerp(FQ[1], FQ[2], .5), ra = lerp(RT[0], RT[2], .5);
         if (sn){
-          var fa = lerp(FQ[0], FQ[3], .5), fb = lerp(FQ[1], FQ[2], .5), ra = lerp(RT[0], RT[2], .5);
-          s += F(D([fa, fb, FQ[2], FQ[3]]), "#FFFFFF") + F(D([ra, fb, RT[2]]), "#F2F7FC") + fringe(fa, fb, 3, 41, "#FFFFFF", .9) + fringe(ra, fb, 3, 43, "#F2F7FC", .9);
+          var drift = function(a, b, up, nn, col){
+            var A = P.apply(null, a), B = P.apply(null, b), edge = "M" + q2(A);
+            for (var j = 1; j <= nn; j++){ var t = j / nn, tm = t - .5 / nn; edge += " Q" + f(A[0] + (B[0] - A[0]) * tm) + " " + f(A[1] + (B[1] - A[1]) * tm + (j % 2 ? 3.4 : 2.2)) + " " + f(A[0] + (B[0] - A[0]) * t) + " " + f(A[1] + (B[1] - A[1]) * t); }
+            return F(edge + up.map(function(v){ return " L" + q2(P.apply(null, v)); }).join("") + " Z", col) + L(edge, 1.1, INK, .85);
+          };
+          s += drift(fa, fb, [FQ[2], FQ[3]], 9, "#FFFFFF") + drift(ra, fb, [RT[2]], 5, "#EEF4FA");
         }
         /* the outline along the top (left hip, ridge, back right hip), then the caps of bundled leaves: the two outer hips,
            the near hip from the ridge down to the eave corner, and the ridge over them */
         s += O(D([FQ[0], FQ[3], FQ[2], RT[0]], true), 1.8);
         s += tube(D([FQ[0], FQ[3]], true), 2.2, th[0]) + tube(D([FQ[2], RT[0]], true), 2.2, th[2]) + tube(D([FQ[1], FQ[2]], true), 2.6, th[1]) + tube(D([FQ[3], FQ[2]], true), 3.4, th[2]);
+        /* in snow the caps are white as far down as the snow lies */
+        if (sn) s += L(D([fa, FQ[3]], true), 2.2, "#FFFFFF") + L(D([FQ[2], ra], true), 2.2, "#EEF4FA") + L(D([fb, FQ[2]], true), 2.6, "#FFFFFF") + L(D([FQ[3], FQ[2]], true), 3.4, "#FFFFFF");
         /* the ridge: a carved wooden tooth on a post, or the flag */
         var rp = P(5.5, ym, zr);
         if (u.flag) s += T.flagOn(5.5, ym, zr - .05, 2.3);
