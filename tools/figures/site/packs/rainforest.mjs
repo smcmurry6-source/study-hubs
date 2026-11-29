@@ -261,12 +261,11 @@ export function pack(T){
             for (var j = 0; j < 3; j++){ var t = q[0] + (q[1] - q[0]) * (j + .5) / 3, fp = P.apply(null, q[2] === "y" ? [t, y1 + .2, bz + .5] : [x1 + .2, t, bz + .5]); s += strap(fp[0], fp[1] + 1.6, 4.4, -150 + j * 50, 1.6, c[1], .6) + orchid(fp[0], fp[1] - 1, 1.3, j % 2 ? ["#F7A6E0", "#C2489E"] : ["#FFFFFF", "#E0559A"]); }
           });
         }
-        /* the door: planks in a bamboo frame, a little tooth carved over it */
+        /* the door: planks in a bamboo frame (its top tucked under the eave) */
         var dq = [[4.98, y1, DZ], [6.02, y1, DZ], [6.02, y1, DZ + 1.78], [4.98, y1, DZ + 1.78]];
         s += FO(D([[4.88, y1, DZ], [6.12, y1, DZ], [6.12, y1, DZ + 1.88], [4.88, y1, DZ + 1.88]]), BAMBOO[2], 1.4) + FO(D(dq), "#A86E40", 1.4);
         for (i = 1; i < 4; i++) s += L(D([[4.98 + i * .26, y1, DZ + .05], [4.98 + i * .26, y1, DZ + 1.74]], true), .8, "#7A4A28", .8);
         var kn = P(5.8, y1, DZ + .85); s += circ(kn[0], kn[1], 1.2, INK);
-        var ct = P(5.5, y1, DZ + 2.12); s += T.tinyTooth(ct[0], ct[1], .55, "#FFFDF6");
         if (n){ var dc = P(5.5, y1, DZ + 1.0); lights += T.glowAt(dc[0], dc[1] + 4, 9); }
         /* the roof: a steep hip roof thatched with palm leaves in shaggy courses. From the front corner only its two near
            faces show, the front (lit) and the right end (shaded), meeting at one hip from the ridge down to the near eave
@@ -319,8 +318,8 @@ export function pack(T){
           var rz = DZ + .7;
           s += rail([2.5, 8.9, rz], [4.95, 8.9, rz]) + rail([6.05, 8.9, rz], [8.7, 8.9, rz]) + rail([8.7, 8.9, rz], [8.7, 2.8, rz]);
           [[2.5, 8.9], [3.3, 8.9], [4.15, 8.9], [4.95, 8.9], [6.05, 8.9], [6.95, 8.9], [7.85, 8.9], [8.7, 8.9], [8.7, 7.4], [8.7, 5.9], [8.7, 4.4], [8.7, 2.8]].forEach(function(q){ s += L(D([[q[0], q[1], DZ], [q[0], q[1], rz]], true), 2.2) + L(D([[q[0], q[1], DZ], [q[0], q[1], rz]], true), 1, BAMBOO[0]); });
-          /* a lantern hanging from the eave by the door */
-          var lh = P(4.35, 7.95, ze - .5), lb = "M" + f(lh[0] - 2.6) + " " + f(lh[1] + 6) + " h5.2 v6.6 h-5.2 z";
+          /* a lantern hanging from the eave just right of the door, clear of the window and the brush */
+          var lh = P(6.75, 7.95, ze - .5), lb = "M" + f(lh[0] - 2.6) + " " + f(lh[1] + 6) + " h5.2 v6.6 h-5.2 z";
           s += L("M" + q2(lh) + " v6", .9) + FO(lb, n ? K.lit : "#FFE9A8", 1.1) + L("M" + f(lh[0] - 3.2) + " " + f(lh[1] + 6) + " h6.4 M" + f(lh[0] - 3.2) + " " + f(lh[1] + 12.6) + " h6.4", 1.4);
           if (n) lights += T.glowAt(lh[0], lh[1] + 9, 12) + FO(lb, K.litHot, 1.1);
         }
