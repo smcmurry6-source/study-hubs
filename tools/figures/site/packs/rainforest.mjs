@@ -158,11 +158,20 @@ export function pack(T){
     [[-150, -40, 1], [-30, 40, 1], [-120, -50, 0], [-60, 50, 0], [-95, -20, 0]].forEach(function(q){ s += frond(x, y, 17 * k, q[0], q[1], 4 * k, q[2] ? [c[1], c[3]] : [c[0], c[2]], .8, 6); });
     return s;
   }
+  /* a macaw's long tail, tapering to a point: side a runs from the body out to the tip and side b back (each a cubic,
+     four [x, y]), scaled by k; from t0 of the way out the tip feathers take the second color, and a faint shaft line
+     runs down its middle between the two long central feathers */
+  function cut3(p, t){ var ab = lerp(p[0], p[1], t), bc = lerp(p[1], p[2], t), cd = lerp(p[2], p[3], t), abc = lerp(ab, bc, t), bcd = lerp(bc, cd, t), m = lerp(abc, bcd, t); return [[p[0], ab, abc, m], [m, bcd, cd, p[3]]]; }
+  function longTail(k, a, b, t0){
+    var s = function(v){ return f(v[0] * k) + " " + f(v[1] * k); }, C = function(p){ return " C" + s(p[1]) + " " + s(p[2]) + " " + s(p[3]); };
+    var ta = cut3(a, t0)[1], tb = cut3(b, 1 - t0)[0], mid = cut3([0, 1, 2, 3].map(function(i){ return lerp(a[i], b[3 - i], .5); }), .86)[0];
+    return { d: "M" + s(a[0]) + C(a) + C(b) + " Z", tip: "M" + s(ta[0]) + C(ta) + C(tb) + " Z", shaft: "M" + s(mid[0]) + C(mid) };
+  }
   /* a macaw perched, facing right, its feet on the perch at 0 0; col: body, wing [shoulder, band, flight], tail [base,
      tip], chest, face, beak [upper, lower] */
   function macaw(k, col){
     var q = function(a, b){ return f(a * k) + " " + f(b * k); };
-    var tail = "M" + q(-1.4, -4) + " L" + q(-10, 19) + " L" + q(-6.6, 20.4) + " L" + q(2, -1.6) + " Z";
+    var tl = longTail(k, [[-1.4, -4], [-4.4, 4], [-7.4, 13], [-9.6, 21.8]], [[-9.6, 21.8], [-4.8, 14.6], [-.6, 6.2], [2, -1.6]], .62), tail = tl.d;
     var body = "M" + q(-3.4, -2.4) + " C" + q(-5.4, -9) + " " + q(-3.4, -16.4) + " " + q(2, -17.4) + " C" + q(6.6, -17.6) + " " + q(7.6, -9.4) + " " + q(4.4, -2.6) + " Q" + q(.4, -.6) + " " + q(-3.4, -2.4) + " Z";
     var head = "M" + q(-.6, -18) + " C" + q(-1, -23.4) + " " + q(6.4, -25.4) + " " + q(8, -20.4) + " C" + q(8.4, -17.6) + " " + q(5, -15.6) + " " + q(1.4, -15.6) + " C" + q(.4, -15.6) + " " + q(-.4, -16.6) + " " + q(-.6, -18) + " Z";
     var up = "M" + q(6.2, -22.4) + " C" + q(10, -23.2) + " " + q(12.2, -19.6) + " " + q(10.4, -15.4) + " C" + q(9.6, -17.4) + " " + q(8.2, -18.2) + " " + q(6.6, -18.2) + " Z";
@@ -171,7 +180,7 @@ export function pack(T){
     var s = sil([[tail, col.tail[0]], [body, col.body], [head, col.body], [up, col.beak[0]], [lo, col.beak[1]], [wing, col.wing[0]]], INK, .9 * Math.max(1, k * .9));
     s += F("M" + q(-6.6, 3.4) + " L" + q(-2.4, 1.4) + " C" + q(-.6, -1) + " " + q(.4, -3) + " " + q(1, -5.4) + " C" + q(-1.6, -5) + " " + q(-4, -3) + " " + q(-6.6, 3.4) + " Z", col.wing[2]);
     s += F("M" + q(-5.2, -4.4) + " C" + q(-3.4, -6.4) + " " + q(-.6, -7.4) + " " + q(1.4, -7.2) + " C" + q(1.2, -9.4) + " " + q(-1.8, -9.4) + " " + q(-4.6, -7.6) + " Z", col.wing[1]);
-    s += F("M" + q(-8.4, 13) + " L" + q(-10, 19) + " L" + q(-6.6, 20.4) + " L" + q(-5.4, 14.4) + " Z", col.tail[1]);
+    s += F(tl.tip, col.tail[1]) + L(tl.shaft, .55 * k, INK, .25);
     if (col.chest) s += F("M" + q(4.4, -2.6) + " C" + q(7.4, -9.4) + " " + q(6.4, -15.4) + " " + q(3.6, -16.6) + " C" + q(4.6, -12) + " " + q(3.4, -6.4) + " " + q(1.4, -2) + " Z", col.chest);
     if (col.cap) s += F("M" + q(1, -21.6) + " C" + q(2.6, -23.6) + " " + q(5.4, -23.8) + " " + q(6.8, -22.2) + " C" + q(4.6, -22) + " " + q(2.6, -21.4) + " " + q(1, -21.6) + " Z", col.cap);
     s += FO("M" + q(4.2, -21.4) + " C" + q(6.2, -21.6) + " " + q(6.8, -18.6) + " " + q(6, -17) + " C" + q(4.6, -17.4) + " " + q(3.4, -19) + " " + q(4.2, -21.4) + " Z", col.face, .6 * Math.max(1, k * .8));
@@ -189,11 +198,11 @@ export function pack(T){
     var body = "M" + q(-4, 1) + " C" + q(-2, -2.4) + " " + q(4, -2.6) + " " + q(7, -.6) + " C" + q(5, 2) + " " + q(-1, 3) + " " + q(-4, 1) + " Z";
     var head = "M" + q(6, -2) + " C" + q(8, -4.4) + " " + q(11.4, -3) + " " + q(11.4, -.6) + " C" + q(10, .6) + " " + q(7.6, .6) + " " + q(6, -.2) + " Z";
     var beak = "M" + q(11, -2) + " Q" + q(13.6, -1.6) + " " + q(12.6, .8) + " Q" + q(12, -.4) + " " + q(10.8, -.4) + " Z";
-    var tail = "M" + q(-3.4, .4) + " L" + q(-19, 6) + " L" + q(-18, 8) + " L" + q(-3, 2.4) + " Z";
+    var tl = longTail(k, [[-3.4, -.4], [-8.6, .2], [-14.6, 2.6], [-22, 6.6]], [[-22, 6.6], [-15, 6], [-8.8, 4.4], [-2.8, 3]], .64), tail = tl.d;
     var s = sil([[tail, col.tail[0]], [wl, col.wing[0]], [wr, col.wing[0]], [body, col.body], [head, col.body], [beak, col.beak[0]]], INK, .7);
     s += F("M" + q(-14, -9.6) + " C" + q(-18, -10) + " " + q(-21, -9.2) + " " + q(-24, -8) + " C" + q(-21, -6.4) + " " + q(-18, -5) + " " + q(-15, -3.6) + " Z", col.wing[2]) + F("M" + q(-9, -8) + " C" + q(-11, -9) + " " + q(-13, -9.6) + " " + q(-14, -9.6) + " L" + q(-15, -3.6) + " C" + q(-13, -2.6) + " " + q(-11, -1.6) + " " + q(-9.6, -.8) + " Z", col.wing[1]);
     s += F("M" + q(13, -8.6) + " C" + q(16, -9.6) + " " + q(19, -9.6) + " " + q(21, -9.4) + " C" + q(18, -7) + " " + q(15.6, -5.4) + " " + q(13.4, -4.2) + " Z", col.wing[2]) + F("M" + q(9, -7.4) + " C" + q(10.4, -8) + " " + q(12, -8.6) + " " + q(13, -8.6) + " L" + q(13.4, -4.2) + " C" + q(11.6, -3.4) + " " + q(10.4, -2.6) + " " + q(9.4, -2) + " Z", col.wing[1]);
-    s += F("M" + q(-15, 4.6) + " L" + q(-19, 6) + " L" + q(-18, 8) + " L" + q(-14.4, 6.4) + " Z", col.tail[1]) + circ(x * 0 + 9.2 * k, -1.8 * k, .55 * k, INK);
+    s += F(tl.tip, col.tail[1]) + L(tl.shaft, .5, INK, .25) + circ(9.2 * k, -1.8 * k, .55 * k, INK);
     return '<g transform="translate(' + f(x) + " " + f(y) + ")" + (flip ? " scale(-1 1)" : "") + '">' + s + "</g>";
   }
 
@@ -384,7 +393,7 @@ export function pack(T){
       sky: function(o){
         if (o.night) return T.bands(["#13233F", "#18304C", "#1F3B58", "#284866", "#305470"], 0, 150) + T.moon(98, 38) + T.starField(29, 24, 100);
         return T.bands(["#BFE6DF", "#C9EBE1", "#D3EFE2", "#DDF2E3", "#E7F5E4"], 0, 150) + T.sun(98, 36) + T.cloud(226, 22, .6) +
-          G("tp-float", macawFlying(166, 30, .95, SCARLET) + macawFlying(134, 16, .8, BLUEGOLD));
+          G("tp-float", macawFlying(166, 30, .95, SCARLET) + macawFlying(136, 15, .8, BLUEGOLD));
       },
       far: function(o){
         var n = o.night, s = "";
@@ -410,7 +419,7 @@ export function pack(T){
         /* moss over the top and down the sides: clumps hanging over the cliff's edge, so each has its own edge where it
            meets the sky */
         s += FO(T.lumps(268, 82, 7, 7, 7, .6), moss, 1) + FO(T.lumps(372, 84, 7, 8, 7, .6), moss, 1) + FO(T.lumps(290, 63, 16, 3, 9, .42), moss, 1.2) + FO(T.lumps(351, 61, 17, 4, 9, .4), moss, 1.2);
-        s += FO(T.lumps(284.6, 89.6, 3.4, 9, 6, .55), fall[2], .8);
+        s += sil([[T.lumps(282.6, 90.2, 3, 9, 6, .6), fall[2]], [T.lumps(286.9, 90.5, 3.2, 10, 6, .6), fall[2]]], INK, .5);
         s += frond(270, 116, 9, -150, -60, 2.4, [lv[1], lv[3]], .6, 5) + frond(372, 106, 9, -110, -20, 2.4, [lv[1], lv[3]], .6, 5) + frond(286, 136, 8, -140, -50, 2.2, [lv[0], lv[3]], .6, 5) + bromeliad(358, 124, .55, [lv[0], lv[1]], n ? "#B0505E" : "#E5484D");
         /* vines hanging off the top */
         s += vine("M276 66 Q273 78 277 90", [[275, 74, 160], [276, 84, 20]], lv, .7) + vine("M362 64 Q366 76 362 88 Q360 96 364 102", [[365, 72, 30], [363, 84, 200], [362, 96, 20]], lv, .7);
@@ -581,7 +590,7 @@ export function pack(T){
     /* ferns behind the rocks */
     s += frond(cx - 22, cy - 18, 20, -130, -40, 4.4, [c[1], c[3]], .9, 7) + frond(cx + 20, cy - 16, 18, -50, 40, 4.2, [c[1], c[3]], .9, 7);
     /* the rock outcrop: boulders stacked, lit on the left, moss on their tops */
-    var rocks = [[cx - 14, cy - 22, 14, 21], [cx + 14, cy - 18, 12, 23], [cx - 4, cy - 34, 10, 25], [cx + 6, cy - 36, 8, 27], [cx - 20, cy - 8, 9, 29], [cx + 20, cy - 6, 9, 31]];
+    var rocks = [[cx - 14, cy - 22, 14, 21], [cx + 14, cy - 18, 12, 23], [cx - 4, cy - 34, 10, 25], [cx + 7.6, cy - 35.4, 7.6, 27], [cx - 20, cy - 8, 9, 29], [cx + 20, cy - 6, 9, 31]];
     rocks.forEach(function(b, i){
       var d = T.lumps(b[0], b[1], b[2], b[3], 8, .8);
       s += F(d, i % 2 ? rk[1] : rk[0]) + F(T.lumps(b[0] + b[2] * .25, b[1] + b[2] * .25, b[2] * .66, b[3] + 3, 7, .7), rk[2], .5) + O(d, 1.4);
@@ -591,7 +600,9 @@ export function pack(T){
     var wf = "M" + f(cx - .6) + " " + f(cy - 40) + " L" + f(cx + 5.6) + " " + f(cy - 40) + " Q" + f(cx + 7.6) + " " + f(cy - 20) + " " + f(cx + 9.4) + " " + f(cy - 3) + " L" + f(cx - 2.4) + " " + f(cy - 3) + " Q" + f(cx - 1) + " " + f(cy - 20) + " " + f(cx - .6) + " " + f(cy - 40) + " Z";
     s += FO(wf, n ? "#9CC0DC" : "#D6F2F6", 1.2) + F("M" + f(cx + 3.4) + " " + f(cy - 40) + " L" + f(cx + 5.6) + " " + f(cy - 40) + " Q" + f(cx + 7.6) + " " + f(cy - 20) + " " + f(cx + 9.4) + " " + f(cy - 3) + " L" + f(cx + 5.6) + " " + f(cy - 3) + " Q" + f(cx + 4.6) + " " + f(cy - 20) + " " + f(cx + 3.4) + " " + f(cy - 40) + " Z", n ? "#7FA6C8" : "#A9DDE8", .85);
     s += G("tp-water", L("M" + f(cx + 1) + " " + f(cy - 37) + " Q" + f(cx + 1.6) + " " + f(cy - 20) + " " + f(cx + .8) + " " + f(cy - 6) + " M" + f(cx + 4.4) + " " + f(cy - 36) + " Q" + f(cx + 5.4) + " " + f(cy - 20) + " " + f(cx + 6.4) + " " + f(cy - 6), 1.1, "#FFFFFF", .9));
-    s += FO("M" + f(cx - 2) + " " + f(cy - 40) + " Q" + f(cx + 2.5) + " " + f(cy - 43) + " " + f(cx + 7) + " " + f(cy - 40) + " Q" + f(cx + 2.5) + " " + f(cy - 38.4) + " " + f(cx - 2) + " " + f(cy - 40) + " Z", "#FFFFFF", .8);
+    /* the lip: white water breaking over the edge, inked only along its crest so it runs on into the falls */
+    var lip = "M" + f(cx - .8) + " " + f(cy - 40) + " Q" + f(cx + 2.5) + " " + f(cy - 43.2) + " " + f(cx + 5.8) + " " + f(cy - 40);
+    s += F(lip + " Q" + f(cx + 4.2) + " " + f(cy - 38.2) + " " + f(cx + 2.5) + " " + f(cy - 38.8) + " Q" + f(cx + .8) + " " + f(cy - 38.2) + " " + f(cx - .8) + " " + f(cy - 40) + " Z", n ? "#C9D6E6" : "#FFFFFF") + L(lip, 1.2);
     /* the pool: a ring of stones round still water, ripples where the falls come down */
     var pool = T.lumps(cx + 3, cy + 3, 20, 41, 10, .42);
     s += FO(T.lumps(cx + 3, cy + 3.6, 24, 43, 11, .44), rk[1], 1.4) + FO(pool, wa[0], 1.2) + F(T.lumps(cx + 5, cy + 4.6, 14, 45, 8, .4), wa[1], .5);
