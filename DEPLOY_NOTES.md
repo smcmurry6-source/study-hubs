@@ -41,7 +41,11 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   (26 collections now, 25 that pay), the shop, the customizer and the mystery box take them as they are. Pending until the
   drawings are live. Tests: `tools/release/xp.js` (88 collection rows in 11 collections), `tools/ci/smoke.js` (the five new
   set files mustn't load for the desert check). `sw.js` sh-v83; the About page's shop and Collections entries and Ask Timmy's
-  site help.
+  site help. **The art:** each pack drawn by its own agent, then a second agent's polish pass over all five (Sam: "have a
+  second agent go over all the art to polish and refine"): the stilt house's roof lost its stray line (Sam: "The rainforest hut
+  roof looks wonky"; the top outline ran across both front faces and a vine carried the hip line down the wall), the depot's
+  front gable is one slope, the rocking horse has a proper head, the popcorn reads as kernels, the macaws' tails taper, the
+  waterfalls' lips run into the water, the stilt house takes a snow cap, and the outfits' sharp ink corners are rounded.
 - **2026-11-28 (Lessons refresh, Claude Code)** — Read 5 to 6:30 pm Central (the Saturday after Thanksgiving), five days before
   Review of Systems' Mock 1. **The 52 keys fixed on 11-24 held** (first tries since 11-26 52% of 111, Head & Neck's other items 55%);
   `hn-neck-10`'s notes fix has too few first tries to read. Every hard item and question-health flag was read against the notes: all

@@ -7,7 +7,7 @@ requested-by: Sam
 due:
 waiting-on:
 agent: Claude Code
-pr:
+pr: https://github.com/smcmurry6-source/study-hubs/pull/581
 ---
 
 # Five more year-round collections for Timmy: Railroad, Safari, Rainforest, Toyland and Ballpark
@@ -43,12 +43,12 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
 
 ## Done when
 
-- [ ] The five packs drawn, each checked (`node tools/figures/site/build.mjs --pack <k> --dry`) and looked at on its
+- [x] The five packs drawn, each checked (`node tools/figures/site/build.mjs --pack <k> --dry`) and looked at on its
   contact sheet, light and dark
-- [ ] The stilt house's roof fixed (Sam: "The rainforest hut roof looks wonky. Theres a weird line.")
-- [ ] A second agent's polish pass over all five packs once they're drawn (Sam: "have a second agent go over all the art to
+- [x] The stilt house's roof fixed (Sam: "The rainforest hut roof looks wonky. Theres a weird line.")
+- [x] A second agent's polish pass over all five packs once they're drawn (Sam: "have a second agent go over all the art to
   polish and refine when all collections finish")
-- [ ] `node tools/figures/site/build.mjs` and `--check`; the generated files committed
+- [x] `node tools/figures/site/build.mjs` and `--check`; the generated files committed
 - [ ] `migration_v104.sql` tested on a throwaway copy (`node tools/release/xp.js`), the fast checks and the smoke test pass
 - [ ] Contact sheets of all five sent to Sam; Sam's look and "merge"
 - [ ] After the merge, once the drawings are live: `migration_v104.sql` applied through the connector, appended to
@@ -63,3 +63,10 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
   read as train tracks), Safari's lion mane made to read as a lion (it read as a sunflower). Sam, on the Rainforest sheet:
   "The rainforest hut roof looks wonky. Theres a weird line. Also have a second agent go over all the art to polish and
   refine when all collections finish". The roof went back to its drawer; the polish pass waits for Railroad.
+- 2026-11-29: the roof fixed (the top outline ran across both front faces; a vine carried the hip line down the wall).
+  Railroad drawn. A second agent polished all five, keeping every piece's id, idea and look: the depot's front gable made one
+  slope (its far slope drew a bold V), the overall straps and the coat's sleeves fitted, the rocking horse's head redrawn
+  with its eye showing, the cotton cloud's ink ticks softened, the mobile's moon clear of the blocks, the popcorn as kernels,
+  the jeep's tent straps as bands, the macaws' tails tapered, the cliff's moss and both waterfalls' lips redrawn, the stilt
+  house given a snow cap (it turned white all over), the toucan's tail moved behind Timmy's head, and round ink joins on the
+  outfits that threw sharp corners. Every pack passes `--pack <k> --dry`; the full build, `--check` and the kit committed.
