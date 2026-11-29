@@ -643,7 +643,7 @@ export function pack(T){
     "toucan-hat": {
       note: "A toucan perched on his head: black with a white bib, a blue eye and a huge orange-and-yellow bill",
       /* the tail down his back, red under its base: behind him, so it shows only above his crown */
-      back: p("M80 28 C74 34 68 42 64 52 L74 55 C76 46 80 38 88 32 Z", "#2B2230", O3) + p("M80 30 C76 34 74 38 72 42 L82 40 C84 36 86 34 88 32 Z", "#E5484D", O2),
+      back: p("M80 26 C70 30 58 36 47 43 C49 46.6 51 48.6 54 50 C62 44 74 38 86 33 Z", "#2B2230", O3 + ' stroke-linejoin="round"') + p("M80 28 C76 30 73 32 70 34 L78 38 C80 36 83 34 86 33 Z", "#E5484D", O2),
       top: (function(){
         var s = "";
         /* the body, the folded wing, the white bib */
