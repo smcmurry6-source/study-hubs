@@ -62,7 +62,7 @@ export function pack(T){
     "train-depot": {
       note: "A little wooden depot: deep eaves on carved brackets, a platform along the front and side, the ticket office's bay window, a station clock in the gable and a gold tooth on its peak",
       ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the ridge", paint: "Siding paint" },
-      door: [5.5, 8.5], brush: [9.6, 9.3], statue: [3.15, 9.6], spots: { door: [6.45, 10.3] }, h: 8.0,
+      door: [5.5, 8.5], brush: [7.6, 9.2], statue: [3.15, 9.6], spots: { door: [6.45, 10.3] }, h: 8.0,
       eaves: [[1.75, 8.85, 3.5], [9.25, 8.85, 3.5]], foot: [2.2, 3.3, 9.4, 9.0], base: [[2.2, 9.0], [9.4, 9.0], [9.4, 3.3]], block: [2.0, 3.0, 9.6, 9.2],
       draw: function(o){
         var u = o.up || {}, n = o.night, sn = o.snow, pt = o.paint && o.paint !== "cream" && T.PAINTS[o.paint], sd = pt ? { c: pt.c, s: pt.s } : SIDING, s = "", lights = "", i, w;
@@ -108,8 +108,8 @@ export function pack(T){
         for (dd = 3.65; dd < y1; dd += .42) bd += D([[x1, dd, zp], [9.4, dd, zp]], true);
         s += L(bd, .7, INK, .3) + L(D([[2.2, 8.9, zp], [9.3, 8.9, zp], [9.3, 3.3, zp]], true), 1.3, sn ? "#C9D9E6" : "#F2C94C");
         s += box(4.85, 9.0, 0, 1.3, .36, .16, { top: wood[0], left: wood[1], right: wood[2] }, { sw: 1.3, si: .9 });
-        /* the ticket office's bay window, right of the door */
-        var bay = [[6.35, y1], [6.86, 8.58], [7.54, 8.58], [8.05, y1]], bz = 2.52;
+        /* the ticket office's bay window, right of the door (clear of the toothbrush in front of it) */
+        var bay = [[6.75, y1], [7.25, 8.58], [7.95, 8.58], [8.45, y1]], bz = 2.52;
         var bq = function(a, b, z0, z1){ return D([[a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1]]); };
         for (i = 0; i < 3; i++){
           var a = bay[i], b = bay[i + 1], sh = i === 2, g0 = lerp2(a, b, .15), g1 = lerp2(a, b, .85), gm = lerp2(a, b, .5), gl = bq(g0, g1, 1.34, 2.34);
@@ -119,12 +119,12 @@ export function pack(T){
           if (!n && !sh) s += T.HI(D([lerp3([g0[0], g0[1], 2.2], [g1[0], g1[1], 2.2], .1), lerp3([g0[0], g0[1], 1.9], [g1[0], g1[1], 1.9], .3)], true), 1.2);
           if (n) lights += FO(gl, K.lit, 1) + L(bars, .9);
         }
-        if (n){ var bc = P(7.2, 8.58, 1.8); lights = T.glowAt(bc[0], bc[1], 13) + lights; }
-        var cap = [[6.26, y1], [6.83, 8.66], [7.57, 8.66], [8.14, y1]];
+        if (n){ var bc = P(7.6, 8.58, 1.8); lights = T.glowAt(bc[0], bc[1], 13) + lights; }
+        var cap = [[6.66, y1], [7.22, 8.66], [7.98, 8.66], [8.54, y1]];
         for (i = 0; i < 3; i++) s += FO(bq(cap[i], cap[i + 1], bz, bz + .14), i === 2 ? TRIM[1] : TRIM[0], 1.1);
         s += FO(D(cap.map(function(q){ return [q[0], q[1], bz + .14]; })), sn ? "#FFFFFF" : TRIM[2], 1.1);
         /* the brackets under the eaves */
-        [2.62, 4.5, 6.2, 8.4].forEach(function(xx){ s += bracket("y", xx, y1, ey1, 2.45, ze); });
+        [2.62, 4.5, 6.45, 8.5].forEach(function(xx){ s += bracket("y", xx, y1, ey1, 2.45, ze); });
         [3.82, 6.22, 7.98].forEach(function(yy){ s += bracket("x", yy, x1, ex1, 2.45, ze); });
         /* a baggage cart on the side platform: a trunk and a suitcase */
         s += FO(D(ringX(9.36, 6.86, .46, .15, 12)), "#3B3A46", 1) + FO(D(ringX(9.36, 7.62, .46, .15, 12)), "#3B3A46", 1);
@@ -488,27 +488,26 @@ export function pack(T){
         s += xCyl(2.6, 3.06, 2.3, .55, .17, [GRN.left, GRN.right, GRN.right], 1.2);
         s += inked(T.seg(P(2.6, 2.34, .55), crank(2.3)), .9, "#C9D2DA") + inked(T.seg(crank(1.0), crank(2.3)), 1.2, "#C9D2DA");
         drv.forEach(function(x){ var c = crank(x); s += circ(c[0], c[1], 1, "#8E98A3", .6); });
+        /* the cab, behind the boiler: a window in its side, round windows in its front, a little roof */
+        s += box(.42, 1.22, .84, .88, 1.16, 1.3, GRN);
+        var cw = D(onY(2.38, T.archUV(.58, 1.14, 1.38, 1.96)));
+        s += FO(cw, n ? K.lit : "#2B2A34", 1.1) + L(D(onY(2.38, rectUV(.5, 1.22, .92, 2.06))), .8, GOLD[0]);
+        [1.5, 2.1].forEach(function(y){ s += FO(D(ringX(1.3, y, 1.98, .13, 14)), GOLD[0], .9) + FO(D(ringX(1.3, y, 1.98, .085, 12)), n ? K.lit : K.glass, .7); });
+        s += box(.34, 1.12, 2.14, 1.04, 1.36, .1, { top: sn ? "#FFFFFF" : "#6E6C7C", left: CHR.left, right: CHR.right }, { sw: 1.4, si: .8 });
         /* the far side tank, the boiler with its bands, the saddle and the smokebox, then the near tank */
-        s += box(1.42, 1.22, .84, 1.16, .38, .6, GRN, { sw: 1.4, si: .9 });
-        s += xCyl(1.42, 2.66, 1.8, 1.34, .44, [GRN.left, GRN.right, GRN.right]) + band(1.9, 1.8, 1.34, .44) + band(2.4, 1.8, 1.34, .44);
+        s += box(1.3, 1.22, .84, 1.2, .38, .44, GRN, { sw: 1.4, si: .9 });
+        s += xCyl(1.3, 2.66, 1.8, 1.34, .44, [GRN.left, GRN.right, GRN.right]) + band(1.8, 1.8, 1.34, .44) + band(2.32, 1.8, 1.34, .44);
         s += box(2.66, 1.42, .84, .44, .76, .42, CHR, { sw: 1.3, si: .8 });
         s += xCyl(2.66, 3.12, 1.8, 1.34, .47, [CHR.left, CHR.right, CHR.right]);
         s += FO(D(ringX(3.12, 1.8, 1.32, .31, 20)), "#26252E", 1.1) + L(D([[3.12, 1.54, 1.42], [3.12, 2.06, 1.42]], true) + D([[3.12, 1.54, 1.22], [3.12, 2.06, 1.22]], true), .9, "#59647A");
         var sm = P(3.12, 1.8, 1.32); s += T.tinyTooth(sm[0], sm[1] + .4, .62, GOLD[0]);
-        s += box(1.42, 2.0, .84, 1.16, .38, .6, GRN, { sw: 1.4, si: .9 });
-        s += L(D(onY(2.38, rectUV(1.52, 2.48, .94, 1.34))), .9, GOLD[0]);
-        var tm = P(2.0, 2.38, 1.14); s += T.tinyTooth(tm[0], tm[1] + .3, .7, "#FFFDF6");
-        /* the cab: a window in its side, round windows in its front, a little roof */
-        s += box(.42, 1.22, .84, 1.0, 1.16, 1.42, GRN);
-        var cw = D(onY(2.38, T.archUV(.62, 1.2, 1.46, 2.1)));
-        s += FO(cw, n ? K.lit : "#2B2A34", 1.1) + L(D(onY(2.38, rectUV(.52, 1.32, .94, 2.18))), .8, GOLD[0]);
-        [1.52, 2.08].forEach(function(y){ s += FO(D(ringX(1.42, y, 1.98, .15, 14)), GOLD[0], .9) + FO(D(ringX(1.42, y, 1.98, .1, 12)), n ? K.lit : K.glass, .7); });
-        s += box(.32, 1.12, 2.26, 1.2, 1.36, .1, CHR, { sw: 1.4, si: .8 });
-        if (sn) s += F(D([[.36, 1.16, 2.37], [1.48, 1.16, 2.37], [1.48, 2.44, 2.37], [.36, 2.44, 2.37]]), "#FFFFFF");
+        s += box(1.3, 2.0, .84, 1.2, .38, .44, GRN, { sw: 1.4, si: .9 });
+        s += L(D(onY(2.38, rectUV(1.4, 2.4, .93, 1.2))), .9, GOLD[0]);
+        var tm = P(1.9, 2.38, 1.06); s += T.tinyTooth(tm[0], tm[1] + .3, .5, GOLD[0]);
         /* the whistle, the dome, the stack, the headlamp */
-        var wb = P(1.58, 1.8, 1.74), wt = P(1.58, 1.8, 2.06);
+        var wb = P(1.46, 1.8, 1.74), wt = P(1.46, 1.8, 2.04);
         s += inked(T.seg(wb, wt), 1.4, GOLD[0]) + FO("M" + f(wt[0] - 1.6) + " " + f(wt[1]) + " h3.2 l-.6 -3 h-2 z", GOLD[0], .8);
-        s += cyl(2.05, 1.8, 1.62, .17, 1.92, .17, GOLD[0], GOLD[1], GOLD[0], { sw: 1.3, si: .8 }) + T.dome(2.05, 1.8, 1.92, .17, .14, GOLD[0], GOLD[1], { sw: 1.3 });
+        s += cyl(2.06, 1.8, 1.62, .17, 1.92, .17, GOLD[0], GOLD[1], GOLD[0], { sw: 1.3, si: .8 }) + T.dome(2.06, 1.8, 1.92, .17, .14, GOLD[0], GOLD[1], { sw: 1.3 });
         s += cyl(2.92, 1.8, 1.7, .12, 2.36, .16, CHR.left, CHR.right, "#1E1D26", { sw: 1.4, si: .8 }) + cyl(2.92, 1.8, 2.36, .21, 2.48, .21, CHR.left, CHR.right, "#1E1D26", { sw: 1.4, si: .8 });
         var stk = P(2.92, 1.8, 2.48); s += T.smoke(stk[0] + 1, stk[1] - 5);
         s += box(3.0, 1.68, 1.79, .18, .24, .22, STEEL, { sw: 1.1, si: .7 }) + FO(D(ringX(3.18, 1.8, 1.9, .075, 12)), n ? K.litHot : "#FFF3C4", .8);
@@ -522,11 +521,11 @@ export function pack(T){
         return s;
       },
       lights: function(){
-        var h = P(3.18, 1.8, 1.9), c = P(.91, 2.38, 1.8), a = P(5.2, 1.2, 1.3), b = P(5.2, 2.4, 2.5);
+        var h = P(3.18, 1.8, 1.9), c = P(.86, 2.38, 1.67), a = P(5.2, 1.2, 1.3), b = P(5.2, 2.4, 2.5);
         return F("M" + f(h[0]) + " " + f(h[1]) + " L" + f(a[0]) + " " + f(a[1]) + " L" + f(b[0]) + " " + f(b[1]) + " Z", "#FFF3C4", .2) + T.glowAt(h[0], h[1], 9) + T.glowAt(c[0], c[1], 8);
       },
       bits: function(){
-        var st = P(2.92, 1.8, 2.48), w = P(1.58, 1.8, 2.36), pf = [[1, -8, 5.4, 31], [-4, -15, 6.6, 33], [5, -21, 7.6, 35], [-2, -29, 8.4, 37]], wp = [[-3, -3, 2.6, 41], [-6.4, -7, 3.4, 43]];
+        var st = P(2.92, 1.8, 2.48), w = P(1.46, 1.8, 2.34), pf = [[1, -8, 5.4, 31], [-4, -15, 6.6, 33], [5, -21, 7.6, 35], [-2, -29, 8.4, 37]], wp = [[-3, -3, 2.6, 41], [-6.4, -7, 3.4, 43]];
         var all = pf.map(function(q){ return [T.lumps(st[0] + q[0], st[1] + q[1], q[2], q[3], 8), "#FFFFFF"]; }).concat(wp.map(function(q){ return [T.lumps(w[0] + q[0], w[1] + q[1], q[2], q[3], 7), "#FFFFFF"]; }));
         var s = sil(all, INK, .6) + pf.map(function(q){ return F(T.lumps(st[0] + q[0] + q[2] * .22, st[1] + q[1] + q[2] * .3, q[2] * .6, q[3] + 1, 7, .7), "#E6E6EE", .8); }).join("");
         return s + L("M" + f(w[0] - 12) + " " + f(w[1] - 2) + " q-2.4 3 0 6 M" + f(w[0] - 15.4) + " " + f(w[1] - 4) + " q-3.4 5 0 10", 1.3);
@@ -553,6 +552,10 @@ export function pack(T){
     s += '<path d="' + d + '" fill="' + HK[0] + '"/>' + ln(lines, HK[1], sw) + '<path d="' + d + '" fill="none" ' + (st || O3) + "/>";
     return s;
   }
+  /* the engineer's cap's crown: a round top over a band that dips at the front */
+  var capTop = function(x){ var u = (x - 100) / 48; return 50 - 45 * Math.sqrt(Math.max(0, 1 - u * u)); };
+  var capBot = function(x){ var u = (x - 100) / 48; return 50 + 9 * (1 - u * u); };
+  var range = function(a, b, n){ var out = []; for (var i = 0; i <= n; i++) out.push(a + (b - a) * i / n); return out; };
   var hemY = function(x){ return 157 - .0114 * (x - 100) * (x - 100); };
   /* the winged wheel on the conductor's cap */
   var wing = function(m){ var x = function(v){ return f(100 + v * m); }; return p("M" + x(7) + " 27 Q" + x(14) + " 17.6 " + x(30) + " 18.6 Q" + x(24) + " 22 " + x(25.4) + " 24 Q" + x(19) + " 25 " + x(20) + " 28.4 Q" + x(14) + " 29.6 " + x(8) + " 31.4 Z", GOLD[0], O14) + ln("M" + x(12) + " 25 Q" + x(18) + " 22 " + x(24) + " 21.6", GOLD[1], 1); };
@@ -591,13 +594,12 @@ export function pack(T){
         ln("M176 116 L193 96", INK, 4.4) + ln("M176 116 L193 96", "#A9B3BE", 2) +
         p("M164 133 Q163 122 168 119 L180 119 Q185 122 184 133 Q174 136 164 133 Z", "#E2B44A", O3) + ln("M179 121 Q182.4 124 182 132", "#C4932E", 2.6) +
         p("M169 119 L171 114.4 H177 L179 119 Z", "#C4932E", O2) + ln("M164.6 123.4 Q157.4 124.6 158.4 130 Q160.4 133.4 165 131", INK, 2.6) + ln("M168 124 Q168 128 169.4 131", "#FFFFFF", 1.6, .6),
-      top: /* the striped engineer's cap: a soft crown gathered to a button, a short brim */
-        p("M54 50 C46 30 60 6 100 5 C140 6 154 30 146 50 Q100 60 54 50 Z", HK[0], 'stroke="none"') +
-        (function(){ var d = ""; for (var x = 60; x <= 140.5; x += 6.7){ var t = (146 - x) / 92, yb = 50 + 20 * t * (1 - t) - 2; d += "M100 9 L" + f(x) + " " + f(yb) + " "; } return ln(d, HK[1], 2.3); })() +
-        '<path d="M118 7.4 C140 10 152 30 146 50 Q136 54 126 56 C134 36 130 18 118 7.4 Z" fill="#1E3A7A" opacity=".16"/>' +
-        '<path d="M54 50 C46 30 60 6 100 5 C140 6 154 30 146 50 Q100 60 54 50 Z" fill="none" ' + O4 + "/>" + ln("M55 44 Q100 54 145 44", INK, 1.4, .5) +
+      top: /* the striped engineer's cap: a soft round crown in straight stripes, gathered to a button, a short brim */
+        striped(capTop, capBot, 52.2, 147.8, 6.2, 2.3, O4) +
+        F(polyD(range(124, 147.8, 12).map(function(x){ return [x, capTop(x)]; }).concat(range(147.8, 128, 8).map(function(x){ return [x, capBot(x)]; }))), "#1E3A7A", .16) +
+        ln("M56.4 44.6 Q100 54 143.6 44.6", INK, 1.4, .5) +
         striped(function(x){ var t = (x - 62) / 76; return 49 + 22 * t * (1 - t); }, function(x){ var t = (x - 62) / 76; return 49 + 60 * t * (1 - t); }, 62, 138, 5.6, 2) +
-        '<circle cx="100" cy="7.4" r="3.6" fill="' + HK[1] + '" ' + O2.replace("2.2", "1.6") + "/>" + ln("M66 22 Q74 12 88 9", "#FFFFFF", 2.6, .55),
+        '<circle cx="100" cy="6.4" r="3.6" fill="' + HK[1] + '" ' + O2.replace("2.2", "1.6") + "/>" + ln("M64 26 Q71 14 86 9.4", "#FFFFFF", 2.6, .55),
       say: ["Full steam ahead! Two minutes of brushing, right on time.", "An engineer keeps every part clean and oiled. I keep my enamel shining.", "Oil can for the wheels, floss for the gaps."]
     },
     "conductor-coat": {
