@@ -232,6 +232,8 @@ export function pack(T){
         if (!sn) s += G("tp-water", L(D([[8.9, 4.0, 0], [9.2, 4.6, 0]], true) + D([[9.0, 6.2, 0], [9.2, 6.7, 0]], true) + D([[8.3, 7.4, 0], [8.7, 7.7, 0]], true), 1.1, wa[2]));
         /* a banana plant behind the back corner, its leaves showing past the roof */
         var bp = P(2.0, 3.4, 0); s += bananaPlant(bp[0], bp[1], 40, 1.15, c);
+        /* a monstera at the left side, half behind the house */
+        var mc = P(1.35, 7.1, 0); s += mClump(mc[0], mc[1], 1.0, c, 7);
         /* the stilts, back to front, each with a ring of ripples where it stands in the pond */
         var posts = [[2.7, 3.0], [5.6, 3.0], [8.5, 3.0], [2.7, 6.0], [5.6, 6.0], [8.5, 6.0], [2.7, 8.7], [4.6, 8.7], [6.6, 8.7], [8.5, 8.7], [8.5, 4.5], [8.5, 7.4]];
         posts.sort(function(a, b){ return a[0] + a[1] - b[0] - b[1]; }).forEach(function(q){
@@ -266,40 +268,50 @@ export function pack(T){
         var kn = P(5.8, y1, DZ + .85); s += circ(kn[0], kn[1], 1.2, INK);
         var ct = P(5.5, y1, DZ + 2.12); s += T.tinyTooth(ct[0], ct[1], .55, "#FFFDF6");
         if (n){ var dc = P(5.5, y1, DZ + 1.0); lights += T.glowAt(dc[0], dc[1] + 4, 9); }
-        /* the roof: a steep hip roof thatched with palm leaves in shaggy courses */
-        var ze = 3.3 + .12, zr = 7.4, ex0 = 2.6, ex1 = 8.4, ey0 = 2.7, ey1 = 8.0, rx0 = 4.75, rx1 = 6.25, ym = 5.35;
+        /* the roof: a steep hip roof thatched with palm leaves in shaggy courses. From the front corner only its two near
+           faces show, the front (lit) and the right end (shaded), meeting at one hip from the ridge down to the near eave
+           corner; the far faces go down first, under them (at this pitch they're hidden) */
+        var ze = 3.42, zr = 7.4, ex0 = 2.6, ex1 = 8.4, ey0 = 2.7, ey1 = 8.0, rx0 = 4.75, rx1 = 6.25, ym = 5.35;
         var FQ = [[ex0, ey1, ze], [ex1, ey1, ze], [rx1, ym, zr], [rx0, ym, zr]], RT = [[ex1, ey0, ze], [ex1, ey1, ze], [rx1, ym, zr]];
+        var BQ = [[ex0, ey0, ze], [ex1, ey0, ze], [rx1, ym, zr], [rx0, ym, zr]], LT = [[ex0, ey0, ze], [ex0, ey1, ze], [rx0, ym, zr]];
         var th = sn ? ["#F7FBFF", "#DCEAF6", "#C4D6E6", "#A9BDD0"] : THATCH;
+        s += F(D(BQ), th[3]) + F(D(LT), th[3]);
         s += F(D(FQ), th[0]) + F(D(RT), th[1]);
-        /* the courses: each row of leaves overlaps the one below, its ragged edge in a slightly deeper tone */
+        /* a row of leaves hanging below the line a-b: its ragged lower edge inked */
         var fringe = function(a, b, dn, seed, col, sw){
-          var A = P.apply(null, a), B = P.apply(null, b), m = Math.max(4, Math.round(Math.abs(B[0] - A[0]) / 4.2)), R = T.rng(seed), top = "M" + q2(A) + " L" + q2(B), edge = "";
+          var A = P.apply(null, a), B = P.apply(null, b), m = Math.max(4, Math.round(Math.abs(B[0] - A[0]) / 4.2)), R = T.rng(seed), top = "M" + q2(A) + " L" + q2(B);
           var pts = [];
           for (var j = 0; j <= m; j++){ var t = j / m, x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t; pts.push([x, y + (j % 2 ? dn * (.75 + R() * .5) : dn * .15)]); }
-          edge = D2(pts, true);
-          return F(top + " L" + pts.slice().reverse().map(q2).join(" L") + " Z", col) + L(edge, sw || .9, INK, .8);
+          return F(top + " L" + pts.slice().reverse().map(q2).join(" L") + " Z", col) + L(D2(pts, true), sw || .9, INK, .8);
         };
+        /* the courses, each face's own: a level row of leaves across it at each height, the row above overlapping it */
         [.2, .38, .56, .74, .9].forEach(function(t, k){
           s += fringe(lerp(FQ[0], FQ[3], t), lerp(FQ[1], FQ[2], t), 3.6, 11 + k, k % 2 ? th[1] : mix(th[0], th[1], .4), .8);
           s += fringe(lerp(RT[0], RT[2], t), lerp(RT[1], RT[2], t), 3.4, 21 + k, k % 2 ? th[2] : mix(th[1], th[2], .4), .8);
         });
-        /* straw strokes down the slopes */
-        var st = ""; for (i = 1; i < 18; i++){ var tt = i / 18, a0 = lerp(FQ[0], FQ[1], tt), a1 = lerp(FQ[3], FQ[2], tt); for (var r0 = .04; r0 < .9; r0 += .18){ var pa = P.apply(null, lerp(a0, a1, r0 + (i % 3) * .03)), pb = P.apply(null, lerp(a0, a1, r0 + .1 + (i % 3) * .03)); st += "M" + q2(pa) + " L" + q2(pb) + " "; } }
-        s += L(st, .7, th[3], .45);
-        /* the eaves: a long shaggy fringe hanging off the front and the side */
+        /* straw strokes down each face, eave to ridge */
+        var straw = function(e0, e1, r0p, r1p, nn){ var st = ""; for (var ii = 1; ii < nn; ii++){ var tt = ii / nn, a0 = lerp(e0, e1, tt), a1 = lerp(r0p, r1p, tt); for (var r0 = .04; r0 < .9; r0 += .18){ var pa = P.apply(null, lerp(a0, a1, r0 + (ii % 3) * .03)), pb = P.apply(null, lerp(a0, a1, r0 + .1 + (ii % 3) * .03)); st += "M" + q2(pa) + " L" + q2(pb) + " "; } } return st; };
+        s += L(straw(FQ[0], FQ[1], FQ[3], FQ[2], 18), .7, th[3], .45) + L(straw(RT[0], RT[1], RT[2], RT[2], 11), .7, th[3], .45);
+        /* the eaves: a long shaggy fringe hanging off the front and the side, meeting at the near corner */
         s += fringe([ex0, ey1, ze], [ex1, ey1, ze], 5.4, 31, th[2], 1.1) + fringe([ex1, ey0, ze], [ex1, ey1, ze], 5, 33, th[3], 1.1);
-        /* the hips and the ridge, capped with bundled leaves */
-        s += O(D(FQ.slice(0, 1).concat([FQ[3], FQ[2], RT[0]])), 1.8) + tube(D([FQ[1], FQ[2]], true), 2.6, th[1]) + tube(D([FQ[0], FQ[3]], true), 2.6, th[0]) + tube(D([FQ[3], FQ[2]], true), 3.4, th[2]);
-        if (sn){ var snq = [lerp(FQ[0], FQ[3], .45), lerp(FQ[1], FQ[2], .45), FQ[2], FQ[3]]; s += FO(D(snq), "#FFFFFF", 1.1); }
+        /* snow: a cap over the upper half of both faces, its lower edge lumpy */
+        if (sn){
+          var fa = lerp(FQ[0], FQ[3], .5), fb = lerp(FQ[1], FQ[2], .5), ra = lerp(RT[0], RT[2], .5);
+          s += F(D([fa, fb, FQ[2], FQ[3]]), "#FFFFFF") + F(D([ra, fb, RT[2]]), "#F2F7FC") + fringe(fa, fb, 3, 41, "#FFFFFF", .9) + fringe(ra, fb, 3, 43, "#F2F7FC", .9);
+        }
+        /* the outline along the top (left hip, ridge, back right hip), then the caps of bundled leaves: the two outer hips,
+           the near hip from the ridge down to the eave corner, and the ridge over them */
+        s += O(D([FQ[0], FQ[3], FQ[2], RT[0]], true), 1.8);
+        s += tube(D([FQ[0], FQ[3]], true), 2.2, th[0]) + tube(D([FQ[2], RT[0]], true), 2.2, th[2]) + tube(D([FQ[1], FQ[2]], true), 2.6, th[1]) + tube(D([FQ[3], FQ[2]], true), 3.4, th[2]);
         /* the ridge: a carved wooden tooth on a post, or the flag */
         var rp = P(5.5, ym, zr);
         if (u.flag) s += T.flagOn(5.5, ym, zr - .05, 2.3);
         else s += L("M" + q2(rp) + " v-7", 3.6) + L("M" + q2(rp) + " v-7", 1.8, K.wood) + T.tinyTooth(rp[0], rp[1] - 11.4, 1.0, "#FFFDF6");
-        /* vines: down the front left corner of the roof and up the front right stilt */
+        /* vines hanging from the eaves to the deck: at the front left corner, and at the back of the side veranda */
         var vl = P(2.75, 8.05, ze - .1), vb = P(2.75, 8.75, DZ + .1);
         s += vine("M" + q2(vl) + " Q" + f(vl[0] - 3) + " " + f((vl[1] + vb[1]) / 2) + " " + f(vb[0] + 1) + " " + f(vb[1]), [[vl[0] - 1, vl[1] + 6, 160], [vl[0] - 2.4, vl[1] + 12, 20], [vl[0] - 1.8, vl[1] + 19, 170], [vb[0], vb[1] - 4, 30]], c);
-        var vr = P(8.5, 8.7, 0), vt = P(8.4, 8.0, ze - .2);
-        s += vine("M" + q2(vr) + " Q" + f(vr[0] + 4) + " " + f((vr[1] + vt[1]) / 2 + 4) + " " + f(vt[0]) + " " + f(vt[1]), [[vr[0] + 2, vr[1] - 6, -30], [vr[0] + 3, vr[1] - 14, 200], [vr[0] + 2, vr[1] - 22, -40], [vt[0] + 1, vt[1] + 6, 210]], c);
+        var vt = P(8.45, 3.55, ze - .1), vd = P(8.55, 3.9, DZ + .05);
+        s += vine("M" + q2(vt) + " Q" + f(vt[0] + 3) + " " + f((vt[1] + vd[1]) / 2) + " " + f(vd[0] - .5) + " " + f(vd[1]), [[vt[0] + 1.2, vt[1] + 6, 20], [vt[0] + 2.6, vt[1] + 12, 160], [vt[0] + 1.6, vt[1] + 18, 30]], c);
         /* the steps down to the ground */
         for (var k2 = 0; k2 < 2; k2++) s += box(4.95, 8.9 + k2 * .46, 0, 1.1, .46, DZ * (1 - k2 / 2.4) - .24 - k2 * .02, wood, { sw: 1.3, si: .8 });
         if (u.porch){
@@ -308,7 +320,7 @@ export function pack(T){
           s += rail([2.5, 8.9, rz], [4.95, 8.9, rz]) + rail([6.05, 8.9, rz], [8.7, 8.9, rz]) + rail([8.7, 8.9, rz], [8.7, 2.8, rz]);
           [[2.5, 8.9], [3.3, 8.9], [4.15, 8.9], [4.95, 8.9], [6.05, 8.9], [6.95, 8.9], [7.85, 8.9], [8.7, 8.9], [8.7, 7.4], [8.7, 5.9], [8.7, 4.4], [8.7, 2.8]].forEach(function(q){ s += L(D([[q[0], q[1], DZ], [q[0], q[1], rz]], true), 2.2) + L(D([[q[0], q[1], DZ], [q[0], q[1], rz]], true), 1, BAMBOO[0]); });
           /* a lantern hanging from the eave by the door */
-          var lh = P(4.35, 8.0, ze - .3), lb = "M" + f(lh[0] - 2.6) + " " + f(lh[1] + 6) + " h5.2 v6.6 h-5.2 z";
+          var lh = P(4.35, 7.95, ze - .5), lb = "M" + f(lh[0] - 2.6) + " " + f(lh[1] + 6) + " h5.2 v6.6 h-5.2 z";
           s += L("M" + q2(lh) + " v6", .9) + FO(lb, n ? K.lit : "#FFE9A8", 1.1) + L("M" + f(lh[0] - 3.2) + " " + f(lh[1] + 6) + " h6.4 M" + f(lh[0] - 3.2) + " " + f(lh[1] + 12.6) + " h6.4", 1.4);
           if (n) lights += T.glowAt(lh[0], lh[1] + 9, 12) + FO(lb, K.litHot, 1.1);
         }
@@ -317,7 +329,6 @@ export function pack(T){
           [[9.25, 5.0, 3.6], [8.95, 6.9, 3], [9.15, 3.6, 2.6]].forEach(function(q, k){ var lp = P(q[0], q[1], 0); s += FO("M" + f(lp[0]) + " " + f(lp[1]) + " L" + f(lp[0] + q[2] * .9) + " " + f(lp[1] - q[2] * .3) + " A" + f(q[2]) + " " + f(q[2] * .5) + " 0 1 1 " + f(lp[0] + q[2] * .9) + " " + f(lp[1] + q[2] * .2) + " Z", n ? "#3E7A5A" : "#6FBE5A", .9); if (k === 0) s += orchid(lp[0] - .6, lp[1] - 1.2, 1.3, n ? ["#C9A8C8", "#9A6E9A"] : ["#FFC2DC", "#F07AB0"]); });
           var rd = P(9.45, 7.9, 0); s += L("M" + f(rd[0] - 2) + " " + f(rd[1]) + " q-1 -9 -3 -14 M" + f(rd[0]) + " " + f(rd[1]) + " q0 -10 1 -17 M" + f(rd[0] + 2) + " " + f(rd[1]) + " q2 -8 4 -12", 2.8) + L("M" + f(rd[0] - 2) + " " + f(rd[1]) + " q-1 -9 -3 -14 M" + f(rd[0]) + " " + f(rd[1]) + " q0 -10 1 -17 M" + f(rd[0] + 2) + " " + f(rd[1]) + " q2 -8 4 -12", 1.2, c[1]);
         }
-        var mc = P(1.5, 7.5, 0); s += mClump(mc[0], mc[1], 1.05, c, 7);
         if (n) lights += T.firefly(132, 150, .3) + T.firefly(272, 136, 1.2) + T.firefly(246, 172, 2.1);
         return { body: s, lights: lights };
       }
