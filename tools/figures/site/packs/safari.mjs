@@ -15,7 +15,8 @@
               (Rare: an open-top jeep, a roof rack and a spare wheel on the back; it bounces and blinks its lights),
               baobab-tree (Epic: a fat bottle trunk, stubby branches and hanging fruit; a giraffe peeks out).
    - outfits: safari-camera (Common), bush-hat (Uncommon: one side of the brim pinned up), lion-mane (Rare: a mane hood,
-              the big mane behind him so his arms show, a tufted ring round his face, round ears and a tail).
+              the big shaggy mane behind him so his arms show, a ring of tawny locks round his face, round
+              ears on top and a tail).
    The savanna is drawn by its land and its animals, all of them calm. Never sugar (Timmy is a tooth).
    No ids, gradients, filters, text, images or emoji: flat fills and ink outlines. */
 export function pack(T){
@@ -518,17 +519,6 @@ export function pack(T){
 
   /* ------------------------------------------------------------------ the outfits ----------------------------------- */
   var KH = ["#D2B97E", "#B89D62", "#9A7F48"], MANE = ["#B8621E", "#D9852E", "#F0A848"], FUR = ["#EDBB66", "#D9A04E", "#B97F36"];
-  /* a ring of fluffy pointed tufts round (cx, cy): n tips at radii rx, ry, the valleys at k of them */
-  function tufts(cx, cy, rx, ry, n, k, a0){
-    var d = "";
-    for (var i = 0; i <= n; i++){
-      var a = (a0 || 0) + i / n * Math.PI * 2, am = a - Math.PI / n, tx = cx + Math.cos(a) * rx, ty = cy + Math.sin(a) * ry, vx = cx + Math.cos(am) * rx * k, vy = cy + Math.sin(am) * ry * k;
-      var c1x = cx + Math.cos(am + Math.PI / n * .2) * rx * (k + .12), c1y = cy + Math.sin(am + Math.PI / n * .2) * ry * (k + .12);
-      d += (i ? " Q" + f(c1x) + " " + f(c1y) + " " + f(tx) + " " + f(ty) : "M" + f(tx) + " " + f(ty));
-      if (i < n){ var an = a + Math.PI / n, wx = cx + Math.cos(an) * rx * k, wy = cy + Math.sin(an) * ry * k, c2x = cx + Math.cos(a + Math.PI / n * .55) * rx * (k + .2), c2y = cy + Math.sin(a + Math.PI / n * .55) * ry * (k + .2); d += " Q" + f(c2x) + " " + f(c2y) + " " + f(wx) + " " + f(wy); }
-    }
-    return d + " Z";
-  }
   /* a shaggy ring of rounded locks round (cx, cy): n of them, unevenly spaced and of uneven length, each swept a little
      to one side, the hollows between them at 1 - dep of the radii (a mane, not petals) */
   function shag(cx, cy, rx, ry, n, dep, seed, a0){
@@ -538,12 +528,12 @@ export function pack(T){
     var at = function(a, k){ return f(cx + Math.cos(a) * rx * k) + " " + f(cy + Math.sin(a) * ry * k); };
     d = "M" + at(v[0], 1 - dep);
     for (i = 0; i < n; i++){
-      var a = v[i], b = v[i + 1], sp = b - a, k = 1.02 + R() * .12 - (i % 3 === 1 ? .08 : 0);
-      d += " C" + at(a + sp * .08, k) + " " + at(a + sp * .78, k + .04) + " " + at(b, 1 - dep);
+      var a = v[i], b = v[i + 1], sp = b - a, k = 1 + R() * .1 - (i % 3 === 1 ? .06 : 0);
+      d += " C" + at(a + sp * .22, k - .02) + " " + at(a + sp * 1.06, k + .07) + " " + at(b, 1 - dep);
     }
     return d + " Z";
   }
-  var LION = { dark: "#5E3A1E", mid: "#7E4E26", warm: "#9A6430", tawny: "#B7803F", rim: "#D2A060", ear: "#C48A48", inner: "#4E3020" };
+  var LION = { dark: "#8A5226", mid: "#A4672E", warm: "#C08038", tawny: "#D19A4E", rim: "#E2B26A", ear: "#D39C55", inner: "#5A3820" };
   var outfits = {
     "safari-camera": {
       note: "A camera with a long lens on a leather strap round his neck",
@@ -579,26 +569,23 @@ export function pack(T){
     "lion-mane": {
       note: "A big round lion's mane framing his face, little round ears on top and a tufted tail behind",
       back: /* the mane behind him, so his arms show in front: shaggy locks in two layers of dark brown; then the tail */
-        '<path d="' + shag(100, 88, 90, 84, 13, .17, 7, -Math.PI / 2 + .1) + '" fill="' + LION.dark + '" ' + O4 + "/>" +
-        '<path d="' + shag(100, 89, 79, 73, 12, .16, 12, -Math.PI / 2 + .35) + '" fill="' + LION.mid + '"/>' +
+        '<path d="' + shag(100, 88, 90, 84, 19, .13, 7, -Math.PI / 2 + .1) + '" fill="' + LION.dark + '" ' + O4 + "/>" +
+        '<path d="' + shag(100, 89, 80, 74, 17, .12, 12, -Math.PI / 2 + .3) + '" fill="' + LION.mid + '"/>' +
         '<path d="M150 200 C172 204 189 192 187 172 C186 160 185 150 185 144" fill="none" stroke="' + INK + '" stroke-width="9.4" stroke-linecap="round"/>' +
         '<path d="M150 200 C172 204 189 192 187 172 C186 160 185 150 185 144" fill="none" stroke="' + FUR[1] + '" stroke-width="5" stroke-linecap="round"/>' +
         p("M182 146 C176 140 176 128 184 124 C186 116 196 118 194 126 C202 128 200 140 192 142 C190 148 184 150 182 146 Z", MANE[0], O3) + '<path d="M183 138 Q187 132 192 132" fill="none" stroke="' + MANE[1] + '" stroke-width="2" stroke-linecap="round"/>',
       top: /* the mane's inner ring of locks round his face (evenodd: his face shows through), a few strands, a band of
-              tawny fur at its edge, a shaggy forelock, and the ears on top of the mane, tawny with dark insides */
-        '<path fill-rule="evenodd" d="' + shag(100, 90, 68, 62, 11, .15, 5, -Math.PI / 2 + .2) + ' M49 92 A51 40 0 1 0 151 92 A51 40 0 1 0 49 92 Z" fill="' + LION.warm + '" ' + O4 + "/>" +
+              tawny fur at its edge, and the ears on top of the mane, tawny with dark insides */
+        '<path fill-rule="evenodd" d="' + shag(100, 90, 68, 62, 16, .12, 5, -Math.PI / 2 + .2) + ' M49 92 A51 40 0 1 0 151 92 A51 40 0 1 0 49 92 Z" fill="' + LION.warm + '" ' + O4 + "/>" +
         (function(){
           var st = "";
           [[-2.5, .08], [-2.05, -.06], [-1.45, .05], [-.95, -.05], [-.35, .06], [.25, -.05], [.75, .07], [1.3, -.04], [1.85, .06], [2.6, -.05], [3.1, .05]].forEach(function(q){
-            var a = q[0], b = a + q[1] * 4, p0 = [100 + Math.cos(a) * 58, 90 + Math.sin(a) * 47.6], p1 = [100 + Math.cos(b) * 64, 90 + Math.sin(b) * 57];
+            var a = q[0], b = a + q[1] * 4, p0 = [100 + Math.cos(a) * 58, 90 + Math.sin(a) * 47.6], p1 = [100 + Math.cos(b) * 61.6, 90 + Math.sin(b) * 53.6];
             st += "M" + f(p0[0]) + " " + f(p0[1]) + " Q" + f((p0[0] + p1[0]) / 2 + Math.sin(a) * 1.6) + " " + f((p0[1] + p1[1]) / 2 - Math.cos(a) * 1.6) + " " + f(p1[0]) + " " + f(p1[1]) + " ";
           });
-          return '<path d="' + st + '" fill="none" stroke="' + LION.mid + '" stroke-width="1.8" stroke-linecap="round"/>';
+          return '<path d="' + st + '" fill="none" stroke="' + LION.mid + '" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>';
         })() +
         '<path fill-rule="evenodd" d="M44.4 92 A55.6 44.6 0 1 0 155.6 92 A55.6 44.6 0 1 0 44.4 92 Z M49 92 A51 40 0 1 0 151 92 A51 40 0 1 0 49 92 Z" fill="' + LION.rim + '" stroke="' + INK + '" stroke-width="2.6"/>' +
-        '<path d="M118 49 Q140 56 151 78" fill="none" stroke="' + LION.tawny + '" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>' +
-        p("M82 44 C80 34 86 26 94 27 C96 21 104 20 108 25 C116 24 121 32 118 40 C113 46 105 47.4 99 47.4 C92 47.4 86 47 82 44 Z", LION.tawny, O3) +
-        '<path d="M91 40 Q93 33 98 31 M103 40 Q105 33 110 31" fill="none" stroke="' + LION.mid + '" stroke-width="1.6" stroke-linecap="round"/>' +
         '<circle cx="60" cy="15" r="12.6" fill="' + LION.ear + '" ' + O4 + '/><circle cx="61.6" cy="17" r="6.4" fill="' + LION.inner + '"/>' +
         '<circle cx="140" cy="15" r="12.6" fill="' + LION.ear + '" ' + O4 + '/><circle cx="138.4" cy="17" r="6.4" fill="' + LION.inner + '"/>' +
         '<path d="M52 9 Q56 5 61 5 M132 7 Q136 5 141 5.4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".45"/>' +
