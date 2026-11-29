@@ -405,18 +405,21 @@ export function pack(T){
           for (var j = 0; j < 4; j++){ var t = (j + .4) / 4.2, mx = (1 - t) * (1 - t) * l[0][0] + 2 * t * (1 - t) * l[1][0] + t * t * l[2][0], my = (1 - t) * (1 - t) * l[0][1] + 2 * t * (1 - t) * l[1][1] + t * t * l[2][1]; s += F(T.lumps(mx, my - 1.2, 3.4 + (j % 2) * 1.2, 70 + i * 5 + j, 6, .5), j % 2 ? moss : mossD); }
         });
         s += L("M270 100 l2 8 M290 98 l-1 10 M276 124 l1 8 M292 126 l2 7 M346 92 l-1 9 M364 94 l2 8 M350 114 l1 9 M370 116 l-2 8", 1, rock[2], .7);
-        s += F(T.lumps(290, 63, 16, 3, 9, .42), moss) + F(T.lumps(351, 61, 17, 4, 9, .4), moss) + F(T.lumps(268, 82, 7, 7, 7, .6), moss, .9) + F(T.lumps(372, 84, 7, 8, 7, .6), moss, .9);
+        /* a thin second fall down the left face, out from under the moss on top and foaming where it lands on the ledge */
+        s += FO("M283 66 Q284 78 281.8 89.4 L287.6 89.4 Q286.8 78 287 66 Z", fall[0], .9) + G("tp-water", L("M285 70 L284.8 87", .8, fall[2]));
+        /* moss over the top and down the sides: clumps hanging over the cliff's edge, so each has its own edge where it
+           meets the sky */
+        s += FO(T.lumps(268, 82, 7, 7, 7, .6), moss, 1) + FO(T.lumps(372, 84, 7, 8, 7, .6), moss, 1) + FO(T.lumps(290, 63, 16, 3, 9, .42), moss, 1.2) + FO(T.lumps(351, 61, 17, 4, 9, .4), moss, 1.2);
+        s += FO(T.lumps(284.6, 89.6, 3.4, 9, 6, .55), fall[2], .8);
         s += frond(270, 116, 9, -150, -60, 2.4, [lv[1], lv[3]], .6, 5) + frond(372, 106, 9, -110, -20, 2.4, [lv[1], lv[3]], .6, 5) + frond(286, 136, 8, -140, -50, 2.2, [lv[0], lv[3]], .6, 5) + bromeliad(358, 124, .55, [lv[0], lv[1]], n ? "#B0505E" : "#E5484D");
         /* vines hanging off the top */
         s += vine("M276 66 Q273 78 277 90", [[275, 74, 160], [276, 84, 20]], lv, .7) + vine("M362 64 Q366 76 362 88 Q360 96 364 102", [[365, 72, 30], [363, 84, 200], [362, 96, 20]], lv, .7);
-        /* a thin second fall down the left face, foaming where it lands on the ledge */
-        s += FO("M283 66 Q284 78 282 89 L286 89 Q287 78 287 66 Z", fall[0], .9) + G("tp-water", L("M285 68 L285 88", .8, fall[2]));
         /* the main falls */
         var wf = "M303 63 Q318 56 333 63 Q336 80 335 100 Q336 126 341 150 L297 150 Q300 126 301 100 Q302 80 303 63 Z";
         s += FO(wf, fall[0], 1.2) + F("M324 61 Q329 61 333 63 Q336 80 335 100 Q336 126 341 150 L328 150 Q326 126 326 100 Q326 80 324 61 Z", fall[1], .8);
         s += G("tp-water", L("M309 66 Q307 100 304 146 M315 64 Q314 100 313 146 M321 64 Q322 100 322 146 M329 66 Q331 100 334 146", 1.2, fall[2], .9) + L("M312 80 v8 M318 104 v10 M326 88 v8 M308 120 v10 M331 118 v9", 1.6, fall[2], .7));
         /* the lip: the water bulging over the edge, white where it breaks */
-        s += FO("M301 64 Q318 53 335 64 Q326 62 318 63 Q310 62 301 64 Z", fall[2], .9);
+        s += F("M302.6 63.6 Q318 54.4 333.4 63.6 Q328 67.4 323 66 Q318 68.6 313 66 Q307.6 67.6 302.6 63.6 Z", fall[2]) + L("M302.6 63.6 Q318 54.4 333.4 63.6", 1.2);
         /* the canopy in front of the falls' foot, dipping there so the mist shows */
         s += F(crowns(function(x){ var dd = (x - 318) / 34; return 132 + 12 * Math.exp(-dd * dd) + 4 * Math.sin(x / 23); }, 9, 9, 16), mid[0]) + L(crowns(function(x){ var dd = (x - 318) / 34; return 132 + 12 * Math.exp(-dd * dd) + 4 * Math.sin(x / 23); }, 9, 9, 16).replace(/^M0 300 L/, "M").replace(/ L400 300 Z$/, ""), 1.1, INK, .35);
         var mist = n ? ["#B9CCE0", "#9DB4CC"] : ["#FFFFFF", "#E6F4F2"];
