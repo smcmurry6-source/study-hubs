@@ -146,7 +146,28 @@ export const COLLECTIONS = [
   { k: "rockshow", n: "Rock show", note: "A record shop, a festival field and a stage with the lights up", items: collection(
     ["record-shop", "Record shop", 6000], ["festival-field", "Festival field", 2400],
     [["band-tee", "Band tee", 120], ["leather-jacket", "Leather jacket", 450], ["electric-guitar", "Electric guitar", 1000]],
-    [["amp-stack", "Amp stack", 400], ["drum-kit", "Drum kit", 1000], ["tour-stage", "Little stage and lights", 2400]]) }
+    [["amp-stack", "Amp stack", 400], ["drum-kit", "Drum kit", 1000], ["tour-stage", "Little stage and lights", 2400]]) },
+  /* five more (Sam, 2026-11-29: "Lets make 5 more collections for timmy"; migration_v104.sql) */
+  { k: "railroad", n: "Railroad", note: "A little depot, a steam train on the viaduct and a crossing bell that rings", items: collection(
+    ["train-depot", "Train depot", 6000], ["mountain-railway", "Mountain railway", 2400],
+    [["conductor-cap", "Conductor's cap", 150], ["engineer-overalls", "Engineer's striped overalls", 350], ["conductor-coat", "Conductor's coat and pocket watch", 900]],
+    [["crossing-signal", "Railroad crossing signal", 400], ["handcar", "Handcar on a track", 900], ["steam-engine", "Little steam engine", 2200]]) },
+  { k: "safari", n: "Safari", note: "Golden grass, a baobab, and giraffes on the skyline at sunset", items: collection(
+    ["safari-lodge", "Safari lodge", 6000], ["golden-savanna", "Golden savanna", 2400],
+    [["safari-camera", "Safari camera", 150], ["bush-hat", "Bush hat", 300], ["lion-mane", "Lion mane hood", 900]],
+    [["watering-hole", "Watering hole", 400], ["safari-jeep", "Safari jeep", 1000], ["baobab-tree", "Baobab tree", 2000]]) },
+  { k: "rainforest", n: "Rainforest", note: "A stilt house by the river, a waterfall in the mist and parrots in the vines", items: collection(
+    ["stilt-house", "Rainforest stilt house", 6500], ["rainforest-falls", "Rainforest falls", 2600],
+    [["leaf-crown", "Leaf crown", 120], ["toucan-hat", "Toucan hat", 400], ["frog-hood", "Tree frog hood", 950]],
+    [["sloth-swing", "Sleepy sloth", 350], ["parrot-perch", "Parrot perch", 900], ["jungle-waterfall", "Waterfall and rock pool", 2200]]) },
+  { k: "toyland", n: "Toyland", note: "Building blocks, a wind-up key and toys as big as the house", items: collection(
+    ["block-house", "Toy block house", 6000], ["toy-town", "Toy town", 2400],
+    [["propeller-beanie", "Propeller beanie", 150], ["windup-key", "Wind-up key", 350], ["teddy-hood", "Teddy bear hood", 900]],
+    [["spinning-top", "Spinning top", 300], ["jack-in-the-box", "Jack-in-the-box", 900], ["rocking-horse", "Rocking horse", 2200]]) },
+  { k: "ballpark", n: "Ballpark", note: "A brick clubhouse, the lights on over the outfield and a home run to hit", items: collection(
+    ["clubhouse", "Ballpark clubhouse", 5500], ["ballpark-lights", "Ballpark under the lights", 2400],
+    [["baseball-cap", "Baseball cap", 120], ["catchers-mitt", "Catcher's mitt", 300], ["pinstripes", "Pinstripe uniform", 850]],
+    [["popcorn-cart", "Popcorn cart", 400], ["batting-cage", "Batting cage", 900], ["scoreboard", "Old scoreboard", 2200]]) }
 ];
 
 /* The rare costumes (Sam, 2026-11-12: five at the release; "Go crazy", 2026-11-18: five more). Drawn in place.mjs's

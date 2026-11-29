@@ -32,6 +32,20 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-11-29 (Timmy's shop: five more collections, Claude Code, #581)** — Sam: "Lets make 5 more collections for timmy"
+  ([the task](vault/tasks/2026-11-29-five-more-collections.md)). **Railroad, Safari, Rainforest, Toyland and Ballpark**
+  (`COLLECTIONS` in `tools/figures/site/sets.mjs`, one pack each in `tools/figures/site/packs/`, built into
+  `widget/hub-art/place/<k>.js`, fetched only where a place shows one), eight pieces each like the first six, in the everyday
+  rotation, 12,670-14,020 crowns a collection. **The server:** `migration_v104.sql`, 40 rows in `shop_items` with their
+  `collection`, and `shop_items_collection_check` widened to the eleven keys; no function changes, so the Collections view
+  (26 collections now, 25 that pay), the shop, the customizer and the mystery box take them as they are. Pending until the
+  drawings are live. Tests: `tools/release/xp.js` (88 collection rows in 11 collections), `tools/ci/smoke.js` (the five new
+  set files mustn't load for the desert check). `sw.js` sh-v83; the About page's shop and Collections entries and Ask Timmy's
+  site help. **The art:** each pack drawn by its own agent, then a second agent's polish pass over all five (Sam: "have a
+  second agent go over all the art to polish and refine"): the stilt house's roof lost its stray line (Sam: "The rainforest hut
+  roof looks wonky"; the top outline ran across both front faces and a vine carried the hip line down the wall), the depot's
+  front gable is one slope, the rocking horse has a proper head, the popcorn reads as kernels, the macaws' tails taper, the
+  waterfalls' lips run into the water, the stilt house takes a snow cap, and the outfits' sharp ink corners are rounded.
 - **2026-11-28 (Lessons refresh, Claude Code)** — Read 5 to 6:30 pm Central (the Saturday after Thanksgiving), five days before
   Review of Systems' Mock 1. **The 52 keys fixed on 11-24 held** (first tries since 11-26 52% of 111, Head & Neck's other items 55%);
   `hn-neck-10`'s notes fix has too few first tries to read. Every hard item and question-health flag was read against the notes: all
