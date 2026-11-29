@@ -1604,7 +1604,7 @@ try {
     eq([C('').error, claim('x'.repeat(81)).error], ['bad', 'bad'], 'a bad visitor id is refused');
     for (const f of [`sh_collections('xp-CL')`, `sh_collections_json('xp-CL')`]) raises(() => anon(`select ${f}`), '42501', `anon runs ${f.split('(')[0]}`);
     ok(!/xp-/.test(JSON.stringify(C('xp-CL'))) && !/xp-/.test(JSON.stringify(claim('xp-CL'))), 'neither reply carries a visitor id');
-    notes.push('collections (migration_v75): 21 (14 sets, 6 year-round, the costumes), a finished one 1,000 XP and crowns once, Halloween\'s gift never, two at once, the rebuild and Link my devices');
+    notes.push('collections (migration_v75): 26 (14 sets, 11 year-round, the costumes), a finished one 1,000 XP and crowns once, Halloween\'s gift never, two at once, the rebuild and Link my devices');
   }
 
   /* ---------- 14e. more ways to earn crowns (migration_v92; Sam, 2026-11-20: "Yes and backpay"): the first Tooth Fairy
