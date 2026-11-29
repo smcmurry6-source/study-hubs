@@ -542,7 +542,7 @@ export function pack(T){
   var HEM = "Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 100 157 Q80 156 65 143 Q60 132 53.4 131 Q50.4 121 50.6 110";
   var NV = ["#2E3D6B", "#24325A", "#3D4E82"], HK = ["#EAF0F9", "#3D64B2"];
   var ln = function(d, col, w, op){ return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (op ? ' opacity="' + op + '"' : "") + "/>"; };
-  var O14 = O2.replace("2.2", "1.4");
+  var O14 = O2.replace("2.2", "1.4"), RJ = ' stroke-linejoin="round"', O3r = O3 + RJ, O4r = O4 + RJ;
   function polyD(pts){ return "M" + pts.map(function(q){ return f(q[0]) + " " + f(q[1]); }).join(" L") + " Z"; }
   /* a striped panel between a top edge and a bottom edge (functions of x), from x0 to x1: its base, its stripes inside
      it (straight, so they never leave it), its outline */
@@ -552,7 +552,7 @@ export function pack(T){
     for (i = N; i >= 0; i--){ x = x0 + (x1 - x0) * i / N; pts.push([x, bot(x)]); }
     var d = polyD(pts), lines = "";
     for (x = x0 + step / 2; x < x1; x += step){ var a = top(x) + .9, b = bot(x) - .9; if (b > a + .4) lines += "M" + f(x) + " " + f(a) + " V" + f(b) + " "; }
-    s += '<path d="' + d + '" fill="' + HK[0] + '"/>' + ln(lines, HK[1], sw) + '<path d="' + d + '" fill="none" ' + (st || O3) + "/>";
+    s += '<path d="' + d + '" fill="' + HK[0] + '"/>' + ln(lines, HK[1], sw) + '<path d="' + d + '" fill="none" ' + (st || O3) + RJ + "/>";
     return s;
   }
   /* the engineer's cap's crown: a round top over a band that dips at the front */
@@ -575,17 +575,17 @@ export function pack(T){
     "conductor-cap": {
       note: "A navy conductor's cap: a stiff crown, a gold band and cord, a glossy black visor and a gold winged-wheel badge",
       top: p("M58 50 L61 14 Q100 3 139 14 L142 50 Q100 60 58 50 Z", NV[0]) + '<path d="M120 8.6 Q132 10.6 139 14 L142 50 Q134 54 124 56 Q129 30 120 8.6 Z" fill="' + NV[1] + '"/>' + '<path d="M58 50 L61 14 Q100 3 139 14 L142 50 Q100 60 58 50 Z" fill="none" ' + O4 + "/>" +
-        p("M61 14 Q100 3 139 14 Q100 25 61 14 Z", NV[2], O3) + ln("M70 15 Q84 10 98 9.6", "#FFFFFF", 2.2, .4) +
-        p("M59 39 Q100 49 141 39 L142 50 Q100 60 58 50 Z", GOLD[0], O3) + ln("M59.6 44.4 Q100 54.4 141.4 44.4", GOLD[1], 1.6) +
-        p("M62 49 Q100 62 138 49 Q136 62 100 65 Q64 62 62 49 Z", "#1E2230", O3) + ln("M74 57 Q100 63 126 57", "#FFFFFF", 2.2, .4) +
+        p("M61 14 Q100 3 139 14 Q100 25 61 14 Z", NV[2], O3r) + ln("M70 15 Q84 10 98 9.6", "#FFFFFF", 2.2, .4) +
+        p("M59 39 Q100 49 141 39 L142 50 Q100 60 58 50 Z", GOLD[0], O3r) + ln("M59.6 44.4 Q100 54.4 141.4 44.4", GOLD[1], 1.6) +
+        p("M62 49 Q100 62 138 49 Q136 62 100 65 Q64 62 62 49 Z", "#1E2230", O3r) + ln("M74 57 Q100 63 126 57", "#FFFFFF", 2.2, .4) +
         '<circle cx="62" cy="48" r="3.2" fill="' + GOLD[0] + '" ' + O14 + '/><circle cx="138" cy="48" r="3.2" fill="' + GOLD[0] + '" ' + O14 + "/>" + wheelBadge,
       say: ["All aboard! Next stop: a sparkling smile.", "Tickets, please. Plaque doesn't get a seat on this train.", "Conductor Timmy, right on schedule. Like your next checkup."]
     },
     "engineer-overalls": {
       note: "Blue-and-white hickory-striped overalls and the striped engineer's cap, a red kerchief and an oil can",
       face: /* the straps, the pants, the bib, brass buttons, the kerchief knotted at the side, the oil can in his right hand */
-        p("M55.4 104.6 L64 102.4 L84.4 127 L76.4 128.4 Z", HK[0], O3) + ln("M59.8 103.6 L80.4 127.6", HK[1], 2) +
-        p("M144.6 104.6 L136 102.4 L115.6 127 L123.6 128.4 Z", HK[0], O3) + ln("M140.2 103.6 L119.6 127.6", HK[1], 2) +
+        p("M50.8 109.4 L51.4 100.8 L84.4 127 L76.4 128.4 Z", HK[0], O3r) + ln("M52.6 105.4 L80.4 127.6", HK[1], 2) +
+        p("M149.2 109.4 L148.6 100.8 L115.6 127 L123.6 128.4 Z", HK[0], O3r) + ln("M147.4 105.4 L119.6 127.6", HK[1], 2) +
         striped(function(){ return 132; }, hemY, 53.6, 146.4, 6, 2.2) +
         '<path d="M120 132 H146.4 Q140.4 140 135 143 Q126 151 116 154 Q122 144 120 132 Z" fill="#1E3A7A" opacity=".14"/>' +
         striped(function(){ return 121; }, function(){ return 134; }, 75, 125, 6, 2.2) +
@@ -608,11 +608,11 @@ export function pack(T){
     "conductor-coat": {
       note: "A navy double-breasted conductor's coat with brass buttons and gold cuff rings, and a pocket watch on a gold chain",
       face: /* the sleeves down his arms, gold rings on the cuffs */
-        p("M58 100 C46 94 34 98 31 108 C30 114 32 120 36 125 C44 123 51 121 58 120 Z", NV[0], O3) + p("M142 100 C154 94 166 98 169 108 C170 114 168 120 164 125 C156 123 149 121 142 120 Z", NV[1], O3) +
-        ln("M33.4 117 L38.6 116 M32.8 112 L37.8 111.2", GOLD[0], 1.4) + ln("M166.6 117 L161.4 116 M167.2 112 L162.2 111.2", GOLD[0], 1.4) + ln("M40 103 Q46 99.6 53 100.4", "#FFFFFF", 2.2, .4) +
+        p("M57 103.4 C44 100 32.4 105.4 28.4 114.6 C25.2 122.4 31 129 38.4 125.8 C43.4 122.6 48.4 118.8 57 118.8 Z", NV[0], O3r) + p("M143 103.4 C156 100 167.6 105.4 171.6 114.6 C174.8 122.4 169 129 161.6 125.8 C156.6 122.6 151.6 118.8 143 118.8 Z", NV[1], O3r) +
+        ln("M38.8 106 Q34.4 115.4 37.6 124.4 M42.4 104.8 Q38.4 113.6 41.8 122.4", GOLD[0], 1.5) + ln("M161.2 106 Q165.6 115.4 162.4 124.4 M157.6 104.8 Q161.6 113.6 158.2 122.4", GOLD[0], 1.5) + ln("M44.6 105.6 Q49 103.4 54 103.6", "#FFFFFF", 2.2, .4) +
         /* the coat, the right half in shade */
-        p("M50.6 110 Q100 126 149.4 110 " + HEM + " Z", NV[0], O3) + '<path d="M101 122 Q126 118 149.4 110 Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 98 157 Q101 140 101 122 Z" fill="' + NV[1] + '"/>' +
-        '<path d="M50.6 110 Q100 126 149.4 110 ' + HEM + ' Z" fill="none" ' + O3 + "/>" +
+        p("M50.6 110 Q100 126 149.4 110 " + HEM + " Z", NV[0], O3r) + '<path d="M101 122 Q126 118 149.4 110 Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 98 157 Q101 140 101 122 Z" fill="' + NV[1] + '"/>' +
+        '<path d="M50.6 110 Q100 126 149.4 110 ' + HEM + ' Z" fill="none" ' + O3r + "/>" +
         /* the shirt and tie in the V, the lapels, the edge where the fronts overlap */
         p("M81 113.6 Q100 122 119 113.6 L100 135 Z", "#FFFFFF", O2) + p("M97.4 118.6 h5.2 l-.8 3 1.6 9.4 -3.4 3.6 -3.4 -3.6 1.6 -9.4 z", "#B8323A", O14) +
         p("M79 112 L100 135 L92.6 137.6 L70 120.4 L74.4 116.4 Z", NV[2], O2) + p("M121 112 L100 135 L107.4 137.6 L130 120.4 L125.6 116.4 Z", NV[2], O2) +
