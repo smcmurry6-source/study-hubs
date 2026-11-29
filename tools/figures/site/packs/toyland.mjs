@@ -398,25 +398,31 @@ export function pack(T){
   /* the body (a barrel) and the neck and head, as one silhouette: their ink first, then their fills, so the seam between
      them doesn't show; off is how far the far side sits behind the near one (its own pixels) */
   var BARREL = "M-13 -19.6 C-13.6 -24.4 -9 -26.6 -4 -26.2 L6 -26 C10 -26 13.6 -24 13.6 -20.4 C13.4 -16 7 -14.4 0 -14.4 C-7.4 -14.4 -12.6 -15.4 -13 -19.6 Z";
-  var NECK = "M3.6 -23.6 C7 -30 11 -38 15.2 -41.2 L15.6 -46.2 L18.4 -42.4 C20.6 -41.4 23 -38.4 24.6 -35.6 C25.6 -33.6 25 -31.6 23.2 -31.2 C21.6 -30.8 20 -31.4 18.6 -32.6 C17 -29.4 15.2 -25 14 -20.6 Z";
+  /* the neck up to the poll, a pointed ear, the forehead rounding into the face, a tapered muzzle with a round nose, the
+     chin, the jaw back to a rounded jowl, the throat down to the chest */
+  var NECK = "M3.6 -23.6 C7 -30 11 -38 15.2 -41.2 C14.8 -43.4 14.8 -45.8 15.6 -47.2 C16.8 -46.2 17.8 -44.6 18 -42.6 C20.6 -41.8 22.8 -39.6 24 -37.2 C25 -35.4 26 -34.4 26 -32.8 C26 -31 24.4 -30.4 22.8 -30.8 C20.6 -31 18.6 -30.2 17.2 -30.6 C16 -30.9 15.4 -29.4 15 -27.6 C14.6 -25.4 14.2 -23 14 -20.6 Z";
   var SADDLE = "M-7.6 -26 C-8 -29.2 -6 -29.6 -4.6 -27.6 C-2.6 -26.8 .6 -26.8 2.2 -27.8 C3.6 -30 5.4 -29 4.8 -26 C3 -24 -5.6 -24 -7.6 -26 Z";
   function horseSil(fill, off){
     var tr = function(d, k){ return k ? ' transform="translate(' + f(off * k) + " " + f(-off * k) + ')"' : ""; };
-    return '<path d="' + BARREL + '"' + tr(BARREL, 1) + ' fill="' + INK + '" stroke="' + INK + '" stroke-width="3"/><path d="' + NECK + '"' + tr(NECK, .5) + ' fill="' + INK + '" stroke="' + INK + '" stroke-width="3"/>' +
-      '<path d="' + BARREL + '"' + tr(BARREL, 1) + ' fill="' + fill + '"/><path d="' + NECK + '"' + tr(NECK, .5) + ' fill="' + fill + '"/>';
+    return '<path d="' + BARREL + '"' + tr(BARREL, 1) + ' fill="' + INK + '" stroke="' + INK + '" stroke-width="3"/><path d="' + NECK + '"' + tr(NECK, .3) + ' fill="' + INK + '" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="' + BARREL + '"' + tr(BARREL, 1) + ' fill="' + fill + '"/><path d="' + NECK + '"' + tr(NECK, .3) + ' fill="' + fill + '"/>';
   }
   function horseBody(c, near){
     if (!near) return horseSil(c[0], 5) + '<path d="' + SADDLE + '" transform="translate(5 -5)" fill="#B8323A" stroke="' + INK + '" stroke-width="1.3"/>';
     var s = horseSil(c[0], 0);
-    s += '<path d="M-12 -17.4 C-6 -15 6 -15 12.8 -18 C11.4 -15.6 6.6 -14.4 0 -14.4 C-7 -14.4 -11.4 -15.2 -12 -17.4 Z" fill="' + c[1] + '" opacity=".85"/><path d="M14 -20.6 C15.2 -25 17 -29.4 18.6 -32.6 C17.8 -28 16.6 -24.6 15.6 -21.4 Z" fill="' + c[1] + '" opacity=".8"/>';
+    s += '<path d="M-12 -17.4 C-6 -15 6 -15 12.8 -18 C11.4 -15.6 6.6 -14.4 0 -14.4 C-7 -14.4 -11.4 -15.2 -12 -17.4 Z" fill="' + c[1] + '" opacity=".85"/><path d="M14 -20.6 C14.2 -23 14.6 -25.4 15 -27.6 C15.4 -29.4 16 -30.9 17.2 -30.6 C15.6 -30.4 14.4 -29 13.9 -27.4 C13.5 -25.6 13.2 -23.2 13 -21 Z" fill="' + c[1] + '" opacity=".8"/>';
     [[-8.6, -21, 1.7], [-4, -18.4, 1.4], [2.4, -18.2, 1.6], [7.6, -20.4, 1.3], [-1.4, -22.2, 1.1], [-10.6, -17.8, 1], [5, -23, 1], [10.2, -27.6, 1.2], [13, -33, 1]].forEach(function(q){ s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + q[2] + '" fill="' + c[2] + '"/>'; });
     /* the muzzle, the eye, the nostril; the round end of the wooden handle through its head */
-    s += '<path d="M22.2 -37.4 C23.6 -36 24.8 -34.6 24.8 -33.2 C24.8 -31.6 23.4 -31 22 -31.4 C20.8 -31.8 20 -32.6 19.6 -33.4 Z" fill="' + c[3] + '"/>';
-    s += '<circle cx="19" cy="-38.6" r="1.1" fill="' + INK + '"/><circle cx="19.3" cy="-38.9" r=".35" fill="#FFFFFF"/><path d="M23.6 -33.6 l.9 .3" stroke="' + INK + '" stroke-width="1" stroke-linecap="round"/>';
-    s += '<circle cx="15.6" cy="-36.8" r="1.9" fill="#E6BD8A" stroke="' + INK + '" stroke-width="1.1"/><circle cx="15.6" cy="-36.8" r=".8" fill="#B98A57"/>';
-    /* the bridle and its reins back to the saddle */
-    s += '<path d="M21.8 -37.4 L20.8 -31.4 M21.3 -34.6 L17.2 -40.4" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/><path d="M21.8 -37.4 L20.8 -31.4 M21.3 -34.6 L17.2 -40.4" fill="none" stroke="#E5484D" stroke-width="1.2" stroke-linecap="round"/>';
-    s += '<path d="M21 -34 Q11 -27.4 3.6 -26.4" fill="none" stroke="#B8323A" stroke-width="1"/><circle cx="21.3" cy="-34.6" r=".9" fill="#F2C94C" stroke="' + INK + '" stroke-width=".6"/>';
+    s += '<path d="M22.7 -39.2 C23.3 -38.4 23.7 -37.8 24 -37.2 C25 -35.4 26 -34.4 26 -32.8 C26 -31 24.4 -30.4 22.8 -30.8 C22.4 -30.9 22 -30.9 21.6 -30.95 Q22.2 -35 22.7 -39.2 Z" fill="' + c[3] + '"/>';
+    s += '<circle cx="19.9" cy="-38.3" r="1.25" fill="' + INK + '"/><circle cx="20.3" cy="-38.7" r=".42" fill="#FFFFFF"/><path d="M24.5 -34.1 l1 .35 M25.1 -31.5 q-.9 .3 -1.7 -.1" fill="none" stroke="' + INK + '" stroke-width="1" stroke-linecap="round"/>';
+    /* the handle: a wooden peg through the head, its end sticking out toward you */
+    s += '<path d="M15.8 -37 L14.4 -35.6" stroke="' + INK + '" stroke-width="4.6" stroke-linecap="round"/><path d="M15.8 -37 L14.4 -35.6" stroke="#B98A57" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<ellipse cx="14.3" cy="-35.5" rx="1.25" ry="1.5" transform="rotate(-45 14.3 -35.5)" fill="#E6BD8A" stroke="' + INK + '" stroke-width="1"/>';
+    /* the bridle: a noseband where the muzzle starts, a cheek strap from the ring at the mouth up behind the eye to the poll,
+       and the reins back to the saddle */
+    var brd = "M22.5 -39.1 L21.6 -31.1 M21.7 -32 L15.6 -41";
+    s += '<path d="' + brd + '" fill="none" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/><path d="' + brd + '" fill="none" stroke="#E5484D" stroke-width="1.05" stroke-linecap="round"/>';
+    s += '<path d="M21.4 -32 Q11.4 -27.4 3.6 -26.4" fill="none" stroke="#B8323A" stroke-width="1"/><circle cx="21.7" cy="-32" r=".9" fill="#F2C94C" stroke="' + INK + '" stroke-width=".6"/>';
     /* the saddle on its blanket, a stirrup hanging */
     s += '<path d="M-8.6 -25.6 L4.4 -25.8 L4 -19.4 L-8.2 -19.4 Z" fill="#3FA2E0" stroke="' + INK + '" stroke-width="1.2"/><path d="M-8 -21 h11.6" stroke="#FFFDF6" stroke-width="1" stroke-dasharray="1.6 1.6"/>';
     s += '<path d="' + SADDLE + '" fill="#E5484D" stroke="' + INK + '" stroke-width="1.3"/>';
@@ -431,7 +437,7 @@ export function pack(T){
     mane = "M" + f(a[0]) + " " + f(a[1]);
     for (i = 1; i <= 7; i++){ var t = 1 - i * .11, b = B(t), vx = b[0] - a[0], vy = b[1] - a[1], l = Math.sqrt(vx * vx + vy * vy) || 1, nx = -vy / l, ny = vx / l;
       mane += " Q" + f((a[0] + b[0]) / 2 + nx * 3.6) + " " + f((a[1] + b[1]) / 2 + ny * 3.6) + " " + f(b[0]) + " " + f(b[1]); a = b; }
-    mane += " M15.6 -43.4 q2.6 -.8 3.6 1.6 q-1.4 .2 -1.6 1.6";
+    mane += " M16.2 -42.6 q2.4 -.8 3.4 1.2 q-1.2 .1 -1.6 1.2";
     var tail = "M-12.6 -22 q-4 -1 -5.4 2.4 q-1.6 3.6 -.4 6.8 M-12.8 -20.6 q-3 1 -3.4 4.4 q-.2 3 1 5 M-12.4 -19 q-1.6 2 -1.2 5";
     var st = function(d, w){ return '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (w + 2.2) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + c[0] + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + c[1] + '" stroke-width=".7" stroke-linecap="round" opacity=".85"/>'; };
     return st(mane, 2.2) + st(tail, 2);
