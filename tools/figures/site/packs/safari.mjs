@@ -450,7 +450,7 @@ export function pack(T){
         /* two straps round the roll: only the half that faces you shows, so they read as bands, not rings */
         [J.y0 + .45, J.y1 - .45].forEach(function(y){
           var band = []; for (var k = 0; k <= 10; k++){ var t = (-45 + 180 * k / 10) * Math.PI / 180; band.push(P(1.7 + Math.cos(t) * .215, y, tz + Math.sin(t) * .215)); }
-          s += L(D2(band, true), 3) + L(D2(band, true), 1.5, "#8A6440");
+          s += L(D2(band, true), 2.4) + L(D2(band, true), 1.1, "#8A6440");
         });
         /* the front: the grille, the headlights, the bumper and a little winch hook */
         var fx = J.x1 + .01;
