@@ -293,7 +293,7 @@ export function pack(T){
       ground: function(o){ return o.snow ? ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"] : o.night ? ["#4F8A62", "#457E57", "#3B714D", "#2E5C3E"] : ["#A6D684", "#96CB74", "#82BC64", "#62A04E"]; },
       sky: function(o){
         if (o.night) return T.bands(["#1A2152", "#212B62", "#2A3670", "#34417D", "#3F4C88", "#4A5792"], 0, 150) + T.moon(80, 40) + T.starField(41, 26, 100);
-        return T.bands(["#9ED3F2", "#AEDAF2", "#BFE2F2", "#CFE9F1", "#DEEFEE", "#ECF4E8"], 0, 150) + T.sun(74, 42) + T.cloud(176, 20, .7) + T.cloud(338, 34, .6);
+        return T.bands(["#9ED3F2", "#AEDAF2", "#BFE2F2", "#CFE9F1", "#DEEFEE", "#ECF4E8"], 0, 150) + T.sun(74, 36) + T.cloud(176, 20, .7) + T.cloud(338, 34, .6);
       },
       far: function(o){
         var n = o.night, sn = o.snow, s = "";
@@ -304,7 +304,7 @@ export function pack(T){
         /* the pine ridge on the left, rising to the viaduct's end */
         var rl = "M0 116 Q46 98 98 104 Q152 92 204 96 Q232 90 252 88";
         s += F(rl + " L260 96 Q264 130 266 190 H0 Z", rg[0]) + L(rl + " L260 96", 1.3, INK, .45);
-        [[58, 104, 18], [70, 102, 22], [84, 104, 16], [136, 96, 18], [148, 94, 22], [212, 94, 16], [226, 91, 20]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], pc, sn); });
+        [[58, 104, 18], [70, 102, 20], [84, 104, 16], [136, 96, 18], [148, 94, 22], [212, 94, 16], [226, 91, 20]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], pc, sn); });
         /* the viaduct and the train on it */
         s += viaduct(o, 250, 410, 90) + train(262, 90, o);
         s += T.pine(244, 92, 18, pc, sn) + T.pine(254, 96, 13, pc, sn);

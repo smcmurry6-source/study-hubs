@@ -447,7 +447,11 @@ export function pack(T){
         s += box(.72, J.y0 + .18, J.zr, .4, .56, .38, { top: "#5E8A4A", left: "#4E7A3E", right: "#3E6432" }, { sw: 1.2, si: .7 }) + L(D(T.onY(J.y0 + .74, [[.76, J.zr + .04], [1.08, J.zr + .34]]), true) + D(T.onY(J.y0 + .74, [[.76, J.zr + .34], [1.08, J.zr + .04]]), true), .8, "#2E4A26");
         var tz = J.zr + .2, ta = yRing(1.7, J.y0 + .12, tz, .2, 14), tb = yRing(1.7, J.y1 - .12, tz, .2, 14);
         s += FO(D2(hull(ta.concat(tb))), o.night ? "#8A8A6A" : "#C9B98A", 1.3) + FO(D2(tb), o.night ? "#7A7A5A" : "#B5A576", 1.1) + L("M" + f(P(1.7, J.y1 - .12, tz)[0] - 1.6) + " " + f(P(1.7, J.y1 - .12, tz)[1]) + " a1.6 1.6 0 1 1 1.6 1.6", .8, "#8A7A52");
-        [J.y0 + .45, J.y1 - .45].forEach(function(y){ s += L(D2(yRing(1.7, y, tz, .21, 12)), 1.2, "#6B4A2B"); });
+        /* two straps round the roll: only the half that faces you shows, so they read as bands, not rings */
+        [J.y0 + .45, J.y1 - .45].forEach(function(y){
+          var band = []; for (var k = 0; k <= 10; k++){ var t = (-45 + 180 * k / 10) * Math.PI / 180; band.push(P(1.7 + Math.cos(t) * .215, y, tz + Math.sin(t) * .215)); }
+          s += L(D2(band, true), 3) + L(D2(band, true), 1.5, "#8A6440");
+        });
         /* the front: the grille, the headlights, the bumper and a little winch hook */
         var fx = J.x1 + .01;
         s += FO(D(T.onX(fx, T.rectUV(J.y0 + .5, J.y1 - .5, J.zb + .14, J.zt - .1))), "#3B3540", 1.1);
