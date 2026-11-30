@@ -135,9 +135,9 @@ leaderboards, the streak stats and the arcade board have `_v2` versions with the
   `equip_item` and `get_my_shop` already handle any active row by its kind and slot. It is applied once its PR is live
   (`supabase/pending-migrations.txt` until then), so the daily picks never show a piece before its drawing ships.
   **`migration_v104.sql` adds 40 more** (Sam, 2026-11-29: "Lets make 5 more collections for timmy";
-  [the task](../tasks/2026-11-29-five-more-collections.md)), to 308: five more year-round collections built the same way,
+  [the task](../tasks/done/2026-11-29-five-more-collections.md)), to 308: five more year-round collections built the same way,
   **Railroad, Safari, Rainforest, Toyland and Ballpark** (`collection` set on each row, and `shop_items_collection_check`
-  widened to name them). No function changed. It is applied once its PR is live, like v65.
+  widened to name them). No function changed. Applied on 2026-11-29, once #581's drawings were live.
 - **Whether the rates and prices are healthy**: every lessons audit reads them in study days (`tools/economy.sql`)
   against [earn-rates-stay-enjoyable](../rules/earn-rates-stay-enjoyable.md), Sam's standing rule (2026-11-18); read it
   before changing a rate, a prize or a price.
