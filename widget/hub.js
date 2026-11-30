@@ -520,7 +520,19 @@
     document.documentElement.classList.remove("hx-fz-open");
     if (z.btn && z.btn.isConnected) z.btn.focus({ preventScroll: true });
   }
-  function needsFig(q){ return !!(q && (q.img || q.pimg || q.pcase)); }
+  /* a case set (core.json's cases: { id, box, items[, title, pcase, stim] }; vault/tasks/2026-11-22-boards-onto-the-engine.md,
+     T-10): 2-6 questions on one patient, sharing one box. A question in one carries its id as `case`. Looked up by id,
+     built again if the content was read again */
+  var CASEBY = null, CASEOF = null;
+  function caseBy(id){
+    if (!CORE || !Array.isArray(CORE.cases) || !id) return null;
+    if (CASEOF !== CORE) { CASEOF = CORE; CASEBY = {}; CORE.cases.forEach(function(c){ if (c && c.id) CASEBY[c.id] = c; }); }
+    return CASEBY[id] || null;
+  }
+  function hasCases(){ return !!(CORE && Array.isArray(CORE.cases) && CORE.cases.length); }
+  /* a case's drawings: its dental kit chart (pcase) or its figures (stim) need the hub's figures loaded */
+  function caseFig(q){ var c = q && q.case ? caseBy(q.case) : null; return !!(c && (c.pcase || (c.stim && c.stim.length))); }
+  function needsFig(q){ return !!(q && (q.img || q.pimg || q.pcase || caseFig(q))); }
 
   /* ---------- the frame: the bar (top on a laptop, bottom on a phone, Timmy on it), the views ---------- */
   var VIEWS = [["home", "Home"], ["notes", "Notes"], ["questions", "Questions"], ["more", "More"]];
@@ -617,10 +629,12 @@
     if (view === "home") return "home/dashboard";
     if (view === "notes") return /\/sheet$/.test(sub) ? "compendium/cram/sheet" : "compendium/notes";   // a lecture's sheet counts with the cram sheet (sh_surface)
     if (view === "questions") {
-      var p = HX.presetOf(), how = p !== "mock" && HX.qview ? HX.qview() : "questions";
-      /* studied as Learn or Flashcards (the bank's "Study as", on any set but the mock): its own section, so time in each
+      var p = HX.presetOf(), how = p !== "mock" && p !== "cases" && HX.qview ? HX.qview() : "questions";
+      /* studied as Learn or Flashcards (the bank's "Study as", on any set but the mock and Cases): its own section, so time in each
          is told apart from the bank's (sh_surface() in migration_v59: `learn`, `cards`) */
       if (how === "learn" || how === "cards") return "compendium/" + how;
+      /* the Cases set: the bank's surface (sh_surface: compendium/bank/...), told apart by the section itself */
+      if (p === "cases") return "compendium/bank/cases";
       return "compendium/" + (p === "mock" ? "mock" : p === "weak" ? "weak" : p === "drill" ? "drill" : p === "misses" ? "misses" : "bank");
     }
     if (view === "more") {
@@ -2076,7 +2090,7 @@
     lecLabel: lecLabel, shortTitle: shortTitle, lecName: lecName, lecGroups: lecGroups, LCOL: LCOL, lc: lc, lecDot: lecDot,
     lecChip: lecChip, lecHead: lecHead, isRead: isRead, isExamLec: isExamLec, isReview: isReview,
     hasReview: hasReview, needQuestions: needQuestions, needVariants: needVariants, needFacts: needFacts, refsHTML: refsHTML, notesRefs: notesRefs, worded: worded, hasVersions: hasVersions, needNotes: needNotes, needStudy: needStudy,
-    needFigures: needFigures, needsFig: needsFig, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
+    needFigures: needFigures, needsFig: needsFig, caseBy: caseBy, hasCases: hasCases, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
     go: go, section: section, lecStat: lecStat, lecProgress: lecProgress, srsMisses: srsMisses,
     offlineHTML: offlineHTML, tip: tip, whenWidget: whenWidget, lecBadge: lecBadge, lecListHTML: lecListHTML, wireLecPick: wireLecPick, wireLecLinks: wireLecLinks,
     followBtn: followBtn, wireFollow: wireFollow, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName, hyOff: hyOff

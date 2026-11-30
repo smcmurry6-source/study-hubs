@@ -260,6 +260,18 @@ ok(!T.quoteIn("Final: 2026", "Final: 2026-11-19") && !T.quoteIn("Final", "Final:
   await T.handle(Object.assign({}, base, { hub: "dashboard", hubs: [HUB], ask: { qid: Q1.id, picks: [0], right: true } }), deps(m, fakeDb({ answered: true })));
   ok(!m.calls[0].messages[0].content.includes("<answered_question>"), "never a question on the dashboard");
 }
+// a question in a case set: its case's shared box goes in ahead of the question's own rows
+{
+  const box = [["Patient", "Male, 58 years old"], ["Chief complaint", "\"My gums bleed\" (2 weeks)"]];
+  const cq = Object.assign({}, Q1, { case: "c-test-1", pbox: [["At this visit", "BP 150/95"]] });
+  const hub = Object.assign({}, FLAT[HUB], { core: Object.assign({}, FLAT[HUB].core, { cases: [{ id: "c-test-1", box, items: [Q1.id] }] }) });
+  eq(T.withCaseBox(cq, hub).pbox, box.concat(cq.pbox), "a case item: the case's box, then its own rows");
+  eq(T.withCaseBox(Object.assign({}, Q1, { case: "nope" }), hub).pbox, Q1.pbox, "a case that isn't there: the question as it is");
+  const m = fakeModel(answer([{ text: "x", cites: [] }]));
+  await T.handle(Object.assign({}, base, { ask: { qid: Q1.id, picks: [1], right: false } }), deps(m, fakeDb({ answered: true }), {
+    loadHub: async h => h === HUB ? hub : FLAT[h] || null, loadQuestions: async h => h === HUB ? QS[h].map(x => x.id === Q1.id ? cq : x) : QS[h] || null }));
+  ok(m.calls[0].messages[0].content.includes("Case: Patient: Male, 58 years old; Chief complaint:"), "a case item's question names the case's patient");
+}
 // the dashboard: every live hub the page sent that has content, in a fixed order, ids with their hub
 {
   const m = fakeModel(answer([{ text: "x", cites: [{ id: `${HUB}:${realUnit.id}`, quote: realQuote }] }]));

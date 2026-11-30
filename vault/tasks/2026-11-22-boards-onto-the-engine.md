@@ -7,7 +7,7 @@ requested-by: Sam
 due:
 waiting-on:
 agent: Claude Code
-pr: https://github.com/smcmurry6-source/study-hubs/pull/532 (the plan), https://github.com/smcmurry6-source/study-hubs/pull/562 (T-07), both merged into claude/boards-hub; https://github.com/smcmurry6-source/study-hubs/pull/586 (T-08, into main)
+pr: https://github.com/smcmurry6-source/study-hubs/pull/532 (the plan), https://github.com/smcmurry6-source/study-hubs/pull/562 (T-07), both merged into claude/boards-hub; https://github.com/smcmurry6-source/study-hubs/pull/586 (T-08, into main), https://github.com/smcmurry6-source/study-hubs/pull/590 (T-10, into main)
 ---
 
 # Move the boards hub onto the engine
@@ -102,6 +102,18 @@ engine reach it without a second copy.
 - 2026-11-30: **T-11 into `main`** (#587), off by default (source chips from `refs` and the notes' `data-ref` with
   `content/facts.json`; the card's `fixed`, `pin`, NOT/LEAST and `cue` after a miss; Ask Timmy reads `fixed` and `pin`; the
   answer keys unchanged, tested). Its new check is `node tools/ci/card.js`. Left for T-15: the box above.
+- 2026-11-30: **T-10 (case sets) into `main`** (#590), off by default: a hub shows them only with `cases` in its
+  `core.json`, and none on `main` has any.
+  - A case's question shows the case's box and "Same patient · n of m" on any card (`pboxHTML` in `widget/hub-bank.js`).
+  - The bank's **Cases** set (`#questions/cases`, `widget/case-sets.js` + `.css`) asks a case's questions in order with no
+    feedback, keeps each pick and where you are (`STATE.cases`), and records every answer at Finish (`ctx` `case`, one
+    answered event each). Then the score and the questions in order with their explanations; a done case can be reviewed
+    (records nothing) or done again.
+  - On a phone the box folds to one line from question 2, and the filter panel is off while a case is open (#81's
+    1,300 px).
+  - Also: `checkCases()` in `tools/hub-next/build.mjs`, the box in Ask Timmy's context (`withCaseBox`), question health
+    leaves held cards alone, and `tools/ci/smoke.js` walks a case (a made-up one on the first hub until a hub has its own).
+  - Left: ticking T-10 in `docs/boards/` on `claude/boards-hub` (the inbox). Next: T-14 (mock case blocks) can start.
 
 ## Outcome
 

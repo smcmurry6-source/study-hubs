@@ -101,6 +101,14 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
   `minmax(0, 1fr)`, a size from `vw` is from the stage. `tools/ci/smoke.js` opens and starts every game at that size
   and fails on sideways scroll, and checks a visit from the game-over board.
 - **Patient Box cases** go in `core.json`'s `pcases` ([draw-a-patient-box-case](draw-a-patient-box-case.md)).
+- **Case sets** (INBDE-style: one patient, two to six questions in order, feedback after the last; since 2026-11-30) go in
+  `core.json`'s `cases`: `{ "id": "c-…", "box": [["Patient", "Male, 58 years old"], ["Chief complaint", "…"], …], "items":
+  ["<qid>", …] }`, with an optional `title`, `stim` (figure keys drawn under the box) and `pcase` (a drawn Patient Box case
+  from `pcases`, whose rows and figures come first). Each item carries `"case": "<case id>"`, is multiple choice or
+  select-all, and is in one case only; its own `pbox` rows, if any, show under the case's box as "This question adds".
+  `node tools/hub-next/build.mjs` refuses a case that breaks any of that (`checkCases()`). With cases, the bank shows a
+  **Cases** set (`widget/case-sets.js`), and Practice and the other sets show a case's question with its box and "Same
+  patient · 2 of 3"; the mock still draws them one by one, as any question (case blocks are the boards brief T-14).
 
 ## Wire it into the site, in the same PR
 

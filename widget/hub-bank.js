@@ -18,7 +18,7 @@
     LBY = HX.LBY, lecLabel = HX.lecLabel, lecName = HX.lecName, lc = HX.lc, lecDot = HX.lecDot, lecChip = HX.lecChip,
     isExamLec = HX.isExamLec, isReview = HX.isReview, needQuestions = HX.needQuestions, needFigures = HX.needFigures,
     needsFig = HX.needsFig, parse = HX.parse, go = HX.go, lecProgress = HX.lecProgress, srsMisses = HX.srsMisses,
-    offlineHTML = HX.offlineHTML, tip = HX.tip, whenWidget = HX.whenWidget;
+    offlineHTML = HX.offlineHTML, tip = HX.tip, whenWidget = HX.whenWidget, caseBy = HX.caseBy, hasCases = HX.hasCases;
 
   /* ======================= the question card ======================= */
   var RETRY_GAP = 5, uid = 0;
@@ -104,7 +104,28 @@
     while ((m = re.exec(s))) at = m.index;
     return at < 0 ? s : s.slice(0, at) + w + s.slice(at + w.length);
   }
-  function pboxHTML(q){
+  /* a case set's shared box (core.json's cases, T-10): its rows (a drawn case's from its record first, through
+     shCases.boxRows, then the case's own), and its drawings: the dental kit's chart and views for a pcase, the hub's
+     figures for stim. pfig: a question's own pick of the drawn case's views */
+  function caseRows(c){ return c.pcase && HX.CORE.pcases && window.shCases && window.shCases.boxRows ? window.shCases.boxRows({ pcase: c.pcase, pbox: c.box || [] }, HX.CORE.pcases) : (c.box || []); }
+  function caseFigsHTML(c, pfig){
+    var kit = c.pcase && HX.CORE.pcases && window.shCases ? window.shCases.pboxFigures({ pcase: c.pcase, pfig: pfig }, HX.CORE.pcases) : "";
+    var figs = HX.FIG ? (c.stim || []).map(function(k){ var f = HX.FIG.FIGS[k]; return f ? '<figure class="qfig" aria-label="' + esc(f.title) + '">' + f.svg + "</figure>" : ""; }).join("") : "";
+    return kit + (figs ? '<div class="pbox-img">' + figs + "</div>" : "");
+  }
+  function rowsHTML(rows){ return "<dl>" + rows.map(function(r){ return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>"; }
+  /* a question in a case set: the case's box with "Same patient · n of m" (its place in the visit), then the question's
+     own rows. own: only what the question adds (the Cases set shows the box once, above its questions) */
+  function caseBoxHTML(q, c, own){
+    var at = c.items.indexOf(q.id), rows = (own ? [] : caseRows(c)).concat(q.pbox || []);
+    var figs = own ? (q.pfig && c.pcase ? caseFigsHTML({ pcase: c.pcase }, q.pfig) : "") : caseFigsHTML(c, q.pfig);
+    if (!rows.length && !figs) return "";
+    return '<div class="pbox' + (own ? " pbox-own" : "") + '"><p class="pbox-head">' + icon("notes", 18) + "<span>" + (own ? "This question adds" : "Patient box") + "</span>" +
+      (!own && c.items.length > 1 && at > -1 ? '<span class="note">Same patient · ' + (at + 1) + " of " + c.items.length + "</span>" : "") + "</p>" + (rows.length ? rowsHTML(rows) : "") + figs + "</div>";
+  }
+  function pboxHTML(q, own){
+    var cs = q && q.case ? caseBy(q.case) : null;
+    if (cs) return caseBoxHTML(q, cs, own);
     /* a drawn case's rows come from its record (shCases.boxRows: the case's box, or its age, smoking, HbA1c and teeth), then the question's own */
     var rows = q.pcase && HX.CORE.pcases && window.shCases && window.shCases.boxRows ? window.shCases.boxRows(q, HX.CORE.pcases) : q.pbox;
     if (!rows || !rows.length) return "";
@@ -125,13 +146,19 @@
     /* the version for this try (HX.worded, widget/hub.js: A/B, the first by device, then alternating), its letter in the
        card's top line (verTag); choice k is choice k reworded, so the key and the server's grading are the original's.
        data-wording (0 = A, 1 = B) goes to question health and a report */
-    q = HX.worded ? HX.worded(q) : q;
+    /* the Cases set (widget/case-sets.js) holds a case's answers until its last question (o.hold: a pick is only marked,
+       el.__picks() and el.__fix say what was picked and how the card was shown), then plays each one back on a card shown
+       the same way (o.fix: { w, perm, order }, o.replay: the pick), which records it through the one answer path; o.review
+       draws a done case's card the same way without recording anything. o.quiet: no reward of its own (the set pays it
+       out once); o.own: the case's box is drawn above the card, so the card shows only what the question adds */
+    var F = o.fix || null, play = o.replay != null || !!o.review;
+    q = HX.worded ? HX.worded(q, null, F ? F.w : null) : q;
     var seen = ansOf(q.id);
-    q = later(q, seen ? seen.n || 0 : o.retry ? 1 : 0);
+    q = F ? (F.perm && window.shStatements ? window.shStatements.reorder(q, { perm: F.perm }) : q) : later(q, seen ? seen.n || 0 : o.retry ? 1 : 0);
     var id = "q" + (++uid), multi = q.type === "multi", tf = q.fmt === "tf";
-    var status = o.retry ? "" : o.note ? '<span class="qc-flag">' + esc(o.note) + "</span>" :
+    var status = o.retry || play ? "" : o.note ? '<span class="qc-flag">' + esc(o.note) + "</span>" :
       seen ? '<span class="qc-last ' + (seen.last ? "ok" : "no") + '">Last time: ' + (seen.last ? "right" : "missed") + (q._perm ? " · new order" : "") + "</span>" : "";
-    var el = h('<article class="qcard qc' + lc(q.lec) + (o.retry ? " is-retry" : "") + '"' + (o.retry ? ' data-try="' + (+o.retry || 2) + '"' : "") + ' data-qid="' + esc(q.id) + '"' + (q._base ? ' data-wording="' + (q._w || 0) + '"' : "") + (q._perm ? ' data-order="' + q._perm.join("") + '"' : "") + ' data-qtype="' + q.type + '" data-fmt="' + esc(q.fmt || q.type) + '" data-ctx="' + esc(o.ctx || "bank") + '" aria-labelledby="' + (o.num ? id + "n " : "") + id + 'h"></article>');
+    var el = h('<article class="qcard qc' + lc(q.lec) + (o.retry ? " is-retry" : "") + '"' + (o.retry ? ' data-try="' + (+o.retry || 2) + '"' : "") + ' data-qid="' + esc(q.id) + '"' + (q._base ? ' data-wording="' + (q._w || 0) + '"' : "") + (q._perm ? ' data-order="' + q._perm.join("") + '"' : "") + ' data-qtype="' + q.type + '" data-fmt="' + esc(q.fmt || q.type) + '" data-ctx="' + esc(o.ctx || "bank") + '"' + (o.hold ? " data-hold" : "") + ' aria-labelledby="' + (o.num ? id + "n " : "") + id + 'h"></article>');
     /* o.num, o.of: the card's place in the set ("Question 12 of 84"), so you can see how many are left (a classmate's
        ask, from the idea board, 2026-11-15) */
     var head = '<header class="qc-head"><span class="qc-meta">' + (o.num ? qNum(o.num, o.of, id + "n") : "") + verTag(q) + '<span class="qc-lec" id="' + id + 'h">' + lecChip(q.lec) + "</span>" + likelyTag(q) + status + '</span><span class="qcard-top qc-tools"></span></header>';
@@ -146,12 +173,15 @@
         '<p class="note qc-typed-n">Small typos are fine.</p></form><div class="qc-typed-res" data-typedres hidden aria-live="polite"></div>';
     } else if (q.type === "mcq" || multi) {
       var order = multi ? arranged(q) : choiceOrder(q);
+      if (F && Array.isArray(F.order) && F.order.length === q.choices.length && F.order.slice().sort(function(a, b){ return a - b; }).every(function(v, i){ return v === i; })) order = F.order.slice();
+      el.__fix = { w: q._w || 0, perm: q._perm ? q._perm.slice() : null, order: order.slice() };
       /* Learn's second step (widget/study-modes.js): the stem alone first, then the choices on request, still graded by the key */
       body = (hide ? '<div class="qc-go qc-think" data-thinkrow><button class="btn btn-primary" type="button" data-showch>' + icon("questions", 18) + 'Show the choices</button><span class="note">Think of your answer first, then show the choices.</span></div>' : "") +
         '<ul class="qc-choices' + (tf ? " qc-tf" : "") + '"' + (hide ? " hidden" : "") + '>' + order.map(function(i){
         return '<li><button class="ch' + (multi ? " has-box" : "") + '" type="button" data-i="' + i + '" aria-pressed="false">' + (multi ? mark("box") : "") + '<span class="txt">' + esc(q.choices[i]) + '</span><span class="pct num" aria-hidden="true"></span><span class="st-ic" aria-hidden="true"></span><span class="share" aria-hidden="true"></span></button></li>';
       }).join("") + "</ul>" +
-      (multi ? '<div class="qc-go"><button class="btn btn-primary" type="button" data-check disabled>Check my answer</button><span class="note">Select every right answer, then check. Partial credit.</span></div>' : "");
+      (multi && o.hold ? '<p class="note qc-hint">Select every right answer. Partial credit.</p>' :
+       multi ? '<div class="qc-go"><button class="btn btn-primary" type="button" data-check disabled>Check my answer</button><span class="note">Select every right answer, then check. Partial credit.</span></div>' : "");
     } else if (q.type === "sequence") {
       body = '<p class="note qc-hint">Tap the steps in order, first to last.</p><ul class="qc-choices qc-seq">' + shuffled(q.steps.map(function(s, i){ return i; })).map(function(i){
         return '<li><button class="ch" type="button" data-step="' + i + '">' + '<span class="ord num" aria-hidden="true"></span><span class="txt">' + esc(q.steps[i]) + "</span></button></li>"; }).join("") + "</ul>" +
@@ -168,7 +198,7 @@
     /* a missed question back a few cards later (Sam, 2026-11-17: "a different way to mark retries"): a band across the top
        says which try it is, and the card is tinted with a dashed edge, so it can't be taken for a new one */
     if (o.retry) { var tryN = +o.retry || 2; head = '<p class="qc-retry">' + icon("retry", 18) + "<span><b>" + (tryN === 2 ? "Second try" : tryN === 3 ? "Third try" : "Try " + tryN) + "</b> · You missed this " + (tryN === 2 ? "a few questions ago" : "again") + ". Take another shot.</span></p>" + head; }
-    el.innerHTML = head + figHTML(q) + pboxHTML(q) + stemHTML(q) + body + '<section class="qc-result qcard-explain" data-role="explain" hidden aria-live="polite"></section>';
+    el.innerHTML = head + figHTML(q) + pboxHTML(q, !!o.own) + stemHTML(q) + body + '<section class="qc-result qcard-explain" data-role="explain" hidden aria-live="polite"></section>';
     wireCard(el, q, o);
     likelyWire(el, q);
     return el;
@@ -200,11 +230,14 @@
       var b = e.target.closest("button"); if (!b || !el.contains(b) || el.classList.contains("is-answered")) return;
       if (b.hasAttribute("data-i")) {
         var i = +b.getAttribute("data-i");
+        if (o.replay != null || o.review) return;
         if (multi) {
           var k = picked.indexOf(i); if (k > -1) picked.splice(k, 1); else picked.push(i);
           b.setAttribute("aria-pressed", k > -1 ? "false" : "true");
+          if (o.hold) { if (o.onPick) o.onPick(picked.slice()); return; }
           $("[data-check]", el).disabled = !picked.length; return;
         }
+        if (o.hold) { $$("[data-i]", el).forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); }); picked = [i]; if (o.onPick) o.onPick(picked.slice()); return; }
         picked = [i]; b.setAttribute("aria-pressed", "true"); answer(b); return;
       }
       if (b.hasAttribute("data-check")) { if (picked.length) answer(b); return; }
@@ -237,6 +270,17 @@
         else { match.err++; b.classList.remove("is-shake"); void b.offsetWidth; b.classList.add("is-shake"); }
       }
     });
+    /* the Cases set: what's picked on a held card, and a case's answer played back (or a done case shown) on its own card */
+    if (o.hold) el.__picks = function(){ return picked.slice(); };
+    if ((o.replay != null || o.review) && (q.type === "mcq" || multi)) el.__play = function(){
+      if (el.classList.contains("is-answered")) return;
+      var p = o.review ? o.review.p : o.replay;
+      picked = (Array.isArray(p) ? p : [p]).filter(function(v){ return typeof v === "number" && v >= 0 && v < q.choices.length; });
+      $$("[data-i]", el).forEach(function(x){ x.setAttribute("aria-pressed", String(picked.indexOf(+x.getAttribute("data-i")) > -1)); });
+      answer($('[data-i][aria-pressed="true"]', el) || $("[data-i]", el));
+    };
+    /* a done case's card records nothing: its result was recorded when the case was finished */
+    var record = o.review ? function(){ return { xp: 0, met: false, dayBonus: false, mult: 1 }; } : HX.recordAnswer;
     function answer(from){
       el.classList.add("is-answered");
       var right = false, score = 0, partial = "", rec;
@@ -248,37 +292,37 @@
         var tr = $("[data-typedres]", el); if (tr) tr.remove();
         typedF.classList.remove("is-asking"); typedF.classList.add(right ? "is-right" : "is-wrong");
         el.__typed = typedHow;
-        rec = HX.recordAnswer(q.id, q.lec, right, "typed", typedHow === "match" ? q.answer : null, null, { self: typedHow === "self" });
+        rec = record(q.id, q.lec, right, "typed", typedHow === "match" ? q.answer : null, null, { self: typedHow === "self" });
       } else if (q.type === "mcq") {
         right = picked[0] === q.answer;
         $$(".ch", el).forEach(function(b){ var i = +b.getAttribute("data-i"), st = i === q.answer ? "right" : i === picked[0] ? "wrong" : ""; paintChoice(b, st, i === picked[0], "ring"); });
-        rec = HX.recordAnswer(q.id, q.lec, right, o.ctx, picked[0]);
+        rec = record(q.id, q.lec, right, o.ctx, picked[0]);
       } else if (multi) {
         var hits = picked.filter(function(i){ return q.correct.indexOf(i) > -1; }).length;
         score = Math.max(0, (hits - (picked.length - hits)) / q.correct.length); right = score === 1;
         $$(".ch", el).forEach(function(b){ var i = +b.getAttribute("data-i"), good = q.correct.indexOf(i) > -1, pk = picked.indexOf(i) > -1; paintChoice(b, good && pk ? "right" : pk ? "wrong" : good ? "missed" : "", pk, "box"); });
         if (!right && score > 0) partial = "Partly right: " + Math.round(score * 100) + "% credit";
         $(".qc-go", el).hidden = true;
-        rec = HX.recordAnswer(q.id, q.lec, right, o.ctx, null, picked);
+        rec = record(q.id, q.lec, right, o.ctx, null, picked);
       } else if (q.type === "sequence") {
         var inPlace = seqP.filter(function(v, i){ return v === i; }).length; right = inPlace === q.steps.length;
         $$("[data-step]", el).forEach(function(b){ var i = +b.getAttribute("data-step"); b.classList.remove("is-on"); b.classList.add(seqP.indexOf(i) === i ? "is-right" : "is-wrong"); });
         if (!right) partial = "Not quite: " + inPlace + " of " + q.steps.length + " in the right spot";
         $("[data-seqtools]", el).hidden = true;
-        rec = HX.recordAnswer(q.id, q.lec, right, o.ctx, null, null, { order: seqP });   // the server grades the order as placed
+        rec = record(q.id, q.lec, right, o.ctx, null, null, { order: seqP });   // the server grades the order as placed
       } else if (q.type === "recall") {
         right = self; if (!right) partial = "You marked it missed";
-        rec = HX.recordAnswer(q.id, q.lec, right, o.ctx);
+        rec = record(q.id, q.lec, right, o.ctx);
       } else {
         right = match.err === 0; if (!right) partial = "Matched, with " + pl(match.err, "wrong try", "wrong tries");
         /* the server grades a matching item by each row's first pick, as it grades an order (2026-11-17: it was paid as a
            self-graded card, a flat 2 XP) */
-        rec = HX.recordAnswer(q.id, q.lec, right, o.ctx, null, null, { order: q.pairs.map(function(x, k){ return match.first[k] == null ? k : match.first[k]; }) });
+        rec = record(q.id, q.lec, right, o.ctx, null, null, { order: q.pairs.map(function(x, k){ return match.first[k] == null ? k : match.first[k]; }) });
       }
       result(el, q, right, partial, rec.xp, picked, o);
-      if (o.onAnswer) o.onAnswer(el, q, right);
-      HX.reward(from, right, rec);
-      if (!typedHow) classPicks(el, q, picked);
+      if (o.onAnswer && !o.review) o.onAnswer(el, q, right, rec);
+      if (!o.quiet && !o.review) HX.reward(from, right, rec);
+      if (!typedHow) classPicks(el, q, picked, !!o.review);
     }
   }
   function paintChoice(b, st, isPick, kind){
@@ -310,9 +354,11 @@
   function result(el, q, right, partial, xp, picks, o){
     o = o || {};
     var res = $(".qc-result", el);
-    var verdict = right ? '<p class="verdict ok">' + icon("check", 26) + 'Right<span class="xp num">+' + xp + " XP</span></p>"
-      : partial ? '<p class="verdict part">' + icon("goal", 26) + esc(partial) + '<span class="xp num">+' + xp + " XP</span></p>"
-      : '<p class="verdict no">' + icon("cross", 26) + 'Not quite<span class="xp num">+' + xp + " XP</span></p>";
+    /* a done case's card (the Cases set's review) was paid when the case was finished: no XP on it now */
+    var xpT = o.review ? "" : '<span class="xp num">+' + xp + " XP</span>";
+    var verdict = right ? '<p class="verdict ok">' + icon("check", 26) + "Right" + xpT + "</p>"
+      : partial ? '<p class="verdict part">' + icon("goal", 26) + esc(partial) + xpT + "</p>"
+      : '<p class="verdict no">' + icon("cross", 26) + "Not quite" + xpT + "</p>";
     var order = q.type === "sequence" ? '<ol class="qc-order">' + q.steps.map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" : "";
     var pairs = q.type === "match" ? '<dl class="qc-pairs">' + q.pairs.map(function(p){ return "<div><dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("") + "</dl>" : "";
     /* Learn's typed answer: the right choice in words, and "Why each choice" with the right one marked, as on a flashcard */
@@ -338,13 +384,15 @@
     if (HX.FIG && HX.FIG.ANIMA) { try { HX.FIG.ANIMA.mount(res); } catch (e) {} }
   }
   /* the class's picks beside each choice (question_choices through the widget's shGetClassStats; from 2 answers) */
-  function classPicks(el, q, picks){
+  /* sent: the answer is already in the class's numbers (a done case's review), so it isn't added to them again */
+  function classPicks(el, q, picks, sent){
     if ((q.type !== "mcq" && q.type !== "multi") || !window.shGetClassStats) return;
+    if (sent) picks = [];
     window.shGetClassStats([q.id], function(by){
       var r = by[q.id]; if (!r || !r.choices || !el.isConnected) return;
       var multi = q.type === "multi", counts = {}, sum = 0, max = 0;
       q.choices.forEach(function(c, i){ counts[i] = (+r.choices[i] || 0) + (picks.indexOf(i) > -1 ? 1 : 0); sum += counts[i]; max = Math.max(max, counts[i]); });
-      var total = multi ? Math.max((+r.total || 0) + 1, max) : sum;
+      var total = multi ? Math.max((+r.total || 0) + (sent ? 0 : 1), max) : sum;
       if (total < 2) return;
       $$(".ch", el).forEach(function(b){
         var i = +b.getAttribute("data-i"), p = Math.round(100 * counts[i] / total);
@@ -401,17 +449,20 @@
      that sets the other filters clears it */
   function bankReset(){ STATE.ui.qset = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; STATE.ui.qstatus = "all"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; STATE.ui.qsecT = ""; }
   var SETS = [["drill", "Daily drill"], ["misses", "Yesterday's misses"], ["weak", "Weak spots"], ["mock", "Mock exam"]];
+  /* a hub with case sets (core.json's cases, T-10) has a fifth set, Cases, before the mock: none, and the bank is as it was */
+  function sets(){ return hasCases() ? SETS.slice(0, 3).concat([["cases", "Cases"]], SETS.slice(3)) : SETS; }
   var FMTS = [["recall", "Recall (self-graded)"], ["2stmt", "Two statements"], ["tf", "True or false"], ["numbered", "Numbered statements"], ["which", "Which statement is true"], ["whichf", "Which statement is false"], ["except", "EXCEPT / NOT"], ["pbox", "Patient Box cases"], ["img", "Diagram questions"], ["multi", "Select all that apply"], ["match", "Matching"], ["sequence", "Put in order"]];
   var PAGE = 50, bankSearch = "";
   /* how many questions at a time (Sam, 2026-11-15: "an option by the filters with how many questions to show at a time.
      50/100/200/all"), STATE.ui.qsize; 100 to start, as Sam first asked ("intervals of 100") */
   var SIZES = [[50, "50"], [100, "100"], [200, "200"], ["all", "All"]];
   function qsize(){ var v = STATE.ui.qsize; return v === 50 || v === 100 || v === 200 || v === "all" ? v : 100; }
-  function isFmt(q, fm){ return fm === "pbox" ? !!q.pbox : fm === "img" ? !!q.img : (fm === "multi" || fm === "match" || fm === "sequence" || fm === "recall") ? q.type === fm : fm === "except" ? !!NEG[q.fmt] : q.fmt === fm; }
+  function isFmt(q, fm){ return fm === "pbox" ? !!(q.pbox || q.case) : fm === "img" ? !!q.img : (fm === "multi" || fm === "match" || fm === "sequence" || fm === "recall") ? q.type === fm : fm === "except" ? !!NEG[q.fmt] : q.fmt === fm; }
   /* the type list's names: the EXCEPT chip says LEAST too on a hub that has a LEAST question (the boards hub) */
   function fmtList(){ var least = (HX.QS || []).some(function(q){ return q.fmt === "least"; }); return FMTS.map(function(f){ return f[0] === "except" && least ? ["except", "EXCEPT / NOT / LEAST"] : f; }); }
   function labelOf(list, k){ for (var i = 0; i < list.length; i++) if (list[i][0] === k) return list[i][1]; return k; }
-  function presetOf(){ var s = parse()[1]; return SETS.some(function(x){ return x[0] === s; }) ? s : s === "missed" ? "" : ""; }
+  /* #questions/cases/<case> is the Cases set too, opened on that case */
+  function presetOf(){ var s = parse()[1].split("/")[0]; return sets().some(function(x){ return x[0] === s; }) ? s : s === "missed" ? "" : ""; }
   function pins(){ try { return window.shPins ? window.shPins.list() : JSON.parse(ls("sh_pins_" + HUB) || "[]"); } catch (e) { return []; } }
   /* the bank's default lectures ("all"): every lecture but the review-only ones */
   function bankAll(){ return HX.LECS.filter(function(l){ return !isReview(l.id); }).map(function(l){ return l.id; }); }
@@ -454,7 +505,7 @@
       var seen = ansOf(q.id);
       if (st === "unseen" && seen) return false;
       if (st === "missed" && !(seen && seen.last === false)) return false;
-      if (s) { var hay = (q.stem + " " + (q.choices || q.steps || []).join(" ") + " " + (q.pairs ? q.pairs.map(function(p){ return p.join(" "); }).join(" ") : "") + " " + q.ex + " " + (q.pbox ? q.pbox.map(function(r){ return r.join(" "); }).join(" ") : "")).toLowerCase(); if (hay.indexOf(s) === -1) return false; }
+      if (s) { var hay = (q.stem + " " + (q.choices || q.steps || []).join(" ") + " " + (q.pairs ? q.pairs.map(function(p){ return p.join(" "); }).join(" ") : "") + " " + q.ex + " " + (q.pbox ? q.pbox.map(function(r){ return r.join(" "); }).join(" ") : "") + (q.case && caseBy(q.case) ? " " + (caseBy(q.case).box || []).map(function(r){ return r.join(" "); }).join(" ") : "")).toLowerCase(); if (hay.indexOf(s) === -1) return false; }
       return true;
     });
   }
@@ -467,7 +518,9 @@
     if (s === "missed") { STATE.ui.qset = ""; STATE.ui.qstatus = "missed"; STATE.ui.qlikely = ""; STATE.ui.qlec = "all"; saveState(); history.replaceState(null, "", "#questions"); s = ""; }
     if (HX.SESSION.hp0 === null) HX.SESSION.hp0 = HX.petHp();
     el.innerHTML = '<div class="hx-page bank"><p class="note loading">Loading the questions…</p></div>';
-    Promise.all([needQuestions(), HX.needVariants ? HX.needVariants() : null]).then(function(){ if (HX.view === "questions") drawQuestions(el, s); }).catch(function(){ el.innerHTML = offlineHTML("the questions"); });
+    /* a set's route may name more (#questions/cases/<case>); Cases is a set only on a hub with case sets */
+    var set = String(s || "").split("/")[0]; if (set === "cases" && !hasCases()) set = "";
+    Promise.all([needQuestions(), HX.needVariants ? HX.needVariants() : null]).then(function(){ if (HX.view === "questions") drawQuestions(el, set); }).catch(function(){ el.innerHTML = offlineHTML("the questions"); });
   }
   var LIST = null;
   /* ---------- Study as: Questions, Learn or Flashcards (vault/tasks/2026-11-06-redesign-learn-and-flashcards.md). The
@@ -482,19 +535,24 @@
       VIEWS.map(function(x){ return '<button type="button" data-qview="' + x[0] + '" aria-pressed="' + (v === x[0]) + '">' + icon(x[2], 18) + "<span>" + x[1] + "</span></button>"; }).join("") + "</span></div>";
   }
   function drawQuestions(el, preset){
-    var title = preset ? labelOf(SETS, preset) : "Questions", studying = preset !== "mock" && qview() !== "questions",
+    /* the mock and Cases are always questions: no "Study as" toggle on them */
+    var always = preset === "mock" || preset === "cases";
+    /* a case open in Cases: no filter panel above it (it filters nothing there, and on a phone it put the case's first
+       question a screen and a half down; #81's finding). The list of cases keeps it, for the other sets */
+    var caseOpen = preset === "cases" && !!parse()[1].split("/")[1];
+    var title = preset ? labelOf(sets(), preset) : "Questions", studying = !always && qview() !== "questions",
       cuspGame = !preset && !studying && !!(C.bank && C.bank.cuspGame);
     el.innerHTML = '<div class="hx-page bank"><div class="bank-head"><h1>' + esc(title) + "</h1></div>" +
       /* Learn and Flashcards: their launcher first (how far along, Start), then which questions (Sam, 2026-11-13) */
-      '<div class="bank-grid"><div class="bank-main' + (studying ? " is-study" : "") + '">' + (preset === "mock" ? "" : viewHTML()) +
+      '<div class="bank-grid"><div class="bank-main' + (studying ? " is-study" : "") + '">' + (always ? "" : viewHTML()) +
         (cuspGame ? '<div class="cg-host" data-cusp-game></div>' : "") +
         (studying ? '<div class="qsum" aria-live="polite"></div><div class="qlist" id="qlist"></div><h2 class="bank-which">Which questions</h2>' + panelHTML(preset)
-          : panelHTML(preset) + '<div class="qsum" aria-live="polite"></div><nav class="qsets" aria-label="Which questions" hidden></nav><div class="qlist" id="qlist"></div>') + "</div>" +
+          : (caseOpen ? "" : panelHTML(preset)) + '<div class="qsum" aria-live="polite"></div><nav class="qsets" aria-label="Which questions" hidden></nav><div class="qlist" id="qlist"></div>') + "</div>" +
       '<aside class="bank-side" aria-label="Today">' + HX.todayPanel() +
         /* on an exam's eve, the Midnight Plaque under Today while you answer (widget/eggs.js fills it; not in a mock) */
         (preset === "mock" ? "" : '<div class="eve-slot" data-eveslot="side" hidden></div>') + "</aside></div></div>";
     if (preset !== "mock" && window.shEggs && window.shEggs.eveSlot) window.shEggs.eveSlot();
-    wirePanel(el, preset);
+    if (!caseOpen) wirePanel(el, preset);
     if (cuspGame) {
       var cgHost = $("[data-cusp-game]", el);
       needFigures().then(function(fig){
@@ -508,6 +566,7 @@
       var nb = $('[data-qview="' + v + '"]', el); if (nb) nb.focus();
     }); });
     if (preset === "mock") { drawMock($("#qlist", el), el); return; }
+    if (preset === "cases") { drawCases($("#qlist", el), el); return; }
     fill(el, preset);
     var v = qview();
     if (v === "learn") tip(el, "learn", "Pick the questions below, then Start: Learn asks each one until you get it right twice. Your progress is saved.");
@@ -542,6 +601,28 @@
       $("[data-qview-back]", L.host).addEventListener("click", function(){ STATE.ui.qview = "questions"; saveState(); drawQuestions(L.el, L.preset); });
     });
   }
+  /* ---------- Cases (T-10): a case set at a time, its answers held until its last question, then its feedback in order.
+     widget/case-sets.js and .css, fetched the first time Cases opens (a hub without case sets never shows the set) ---------- */
+  var CS = null, csLoad = null;
+  function drawCases(host, el){
+    LIST = null;
+    var id = parse()[1].split("/")[1] || "";
+    try { id = decodeURIComponent(id); } catch (e) { id = ""; }
+    host.innerHTML = '<p class="note loading">Getting the cases ready…</p>';
+    if (!csLoad) csLoad = Promise.all([HX.loadScript(HX.WIDGET + "case-sets.js"), cssReady(HX.WIDGET + "case-sets.css")]).then(function(){
+      if (!CS && window.SH_CASESETS) CS = window.SH_CASESETS(HX);
+      if (!CS) throw new Error("case-sets.js");
+      return CS;
+    });
+    csLoad.then(function(M){
+      if (!host.isConnected) return;
+      var draw = (HX.CORE.cases || []).some(function(c){ return c.pcase || (c.stim && c.stim.length); });
+      return (draw ? needFigures() : Promise.resolve()).then(function(){ if (host.isConnected) M.draw(host, el, id); });
+    }).catch(function(){
+      csLoad = null;
+      if (host.isConnected) host.innerHTML = emptyHTML("The cases couldn't open", "Check the connection and try again, or practice the questions one at a time.", '<a class="btn btn-primary" href="#questions" data-cs="bank">Practice questions</a>');
+    });
+  }
   /* a flashcard rating or Learn step still waiting on the device (the page closed during a rating's Undo, or while
      offline) goes out from the hub's next page even if Learn and Flashcards aren't opened: the module is fetched for it
      then, and only then, and sends it with its first request id, so it is paid once. Not in a quiet spell (window.shDb) */
@@ -564,8 +645,8 @@
     normShow();
     var lkChip = function(k, lab){ var on = !preset && STATE.ui.qlikely === k; return '<button class="chip chip-tog" type="button" data-lk="' + k + '" aria-pressed="' + on + '"><span class="box" aria-hidden="true">' + icon("check", 14) + "</span>" + esc(lab) + ' <span class="n num">' + filtered({ lk: k }).length + "</span></button>"; };
     var showChip = function(k, lab){ var n = filtered({ st: k }).length; return '<button class="chip" type="button" data-show="' + k + '" aria-pressed="' + (!preset && (STATE.ui.qstatus || "all") === k) + '">' + esc(lab) + ' <span class="n num">' + n + "</span></button>"; };
-    var setCount = { drill: "", misses: srsMisses().length, weak: weakList().length, mock: mockTotal() };
-    var setChip = function(k, lab){ return '<a class="chip" href="#questions/' + k + '" data-set="' + k + '"' + (preset === k ? ' aria-current="page"' : "") + ">" + icon(k === "misses" ? "misses" : k, 16) + esc(lab) + (setCount[k] !== "" ? ' <span class="n num">' + setCount[k] + "</span>" : "") + "</a>"; };
+    var setCount = { drill: "", misses: srsMisses().length, weak: weakList().length, mock: mockTotal(), cases: hasCases() ? HX.CORE.cases.length : "" };
+    var setChip = function(k, lab){ return '<a class="chip" href="#questions/' + k + '" data-set="' + k + '"' + (preset === k ? ' aria-current="page"' : "") + ">" + icon(k === "cases" ? "notes" : k, 16) + esc(lab) + (setCount[k] !== "" ? ' <span class="n num">' + setCount[k] + "</span>" : "") + "</a>"; };
     var fmts = fmtList().filter(function(f){ return HX.QS.some(function(q){ return isFmt(q, f[0]); }); });
     var srcs = Object.keys(HX.CORE.srcLabel || {}).filter(function(k){ return HX.QS.some(function(q){ return q.src === k; }); });
     var more = (STATE.ui.qfmt && STATE.ui.qfmt !== "all" ? 1 : 0) + (STATE.ui.qsrc && STATE.ui.qsrc !== "all" ? 1 : 0);
@@ -583,7 +664,7 @@
       "</div>" +
       '<div class="qbar-row chips"><span class="lab">Show</span><span class="chipset">' + SHOW.map(function(x){ return showChip(x[0], x[1]); }).join("") + "</span></div>" +
       (lkList().length ? '<div class="qbar-row chips only"><span class="lab">Only</span><span class="chipset" role="group" aria-label="Only">' + lkList().map(function(x){ return lkChip(x[0], x[0] === "likely" ? likelyName() : x[1]); }).join("") + "</span></div>" : "") +
-      '<div class="qbar-row chips"><span class="lab">Sets</span><span class="chipset">' + SETS.map(function(x){ return setChip(x[0], x[1]); }).join("") + "</span></div>" +
+      '<div class="qbar-row chips"><span class="lab">Sets</span><span class="chipset">' + sets().map(function(x){ return setChip(x[0], x[1]); }).join("") + "</span></div>" +
       '<div class="qbar-row">' + (qview() === "questions" ? '<span class="lab">Order</span><span class="seg" role="group" aria-label="Order"><button type="button" data-order="in" aria-pressed="' + (STATE.ui.qorder !== "random") + '">In order</button><button type="button" data-order="random" aria-pressed="' + (STATE.ui.qorder === "random") + '">' + icon("shuffle", 16) + "Random</button></span>" +
           '<span class="lab" id="qzL">At a time</span><span class="seg seg-size" role="group" aria-labelledby="qzL">' + SIZES.map(function(x){ return '<button type="button" data-qsize="' + x[0] + '" aria-pressed="' + (qsize() === x[0]) + '"' + (x[0] === "all" ? ' aria-label="All at once"' : ' aria-label="' + x[1] + ' at a time"') + ">" + x[1] + "</button>"; }).join("") + "</span>" : "") +
         '<details class="morefil"' + (STATE.ui.qmore ? " open" : "") + '><summary class="btn btn-text">' + icon("filter", 16) + "More filters" + (more ? ' <span class="badge num">' + more + " on</span>" : "") + "</summary>" +
@@ -1033,7 +1114,9 @@
   /* what the other files call from here */
   HX.figKeyHTML = figKeyHTML; HX.card = card; HX.bankReset = bankReset; HX.presetOf = presetOf;
   /* for Learn and Flashcards (widget/study-modes.js): the card's parts, the bank's order and the bank to redraw */
-  HX.qParts = { choiceOrder: choiceOrder, arranged: arranged, stemHTML: stemHTML, pboxHTML: pboxHTML, figHTML: figHTML, figAfterHTML: figAfterHTML, whyHTML: whyHTML, likelyTag: likelyTag, verTag: verTag, likelyWire: likelyWire, later: later, emptyHTML: emptyHTML };
+  HX.qParts = { choiceOrder: choiceOrder, arranged: arranged, stemHTML: stemHTML, pboxHTML: pboxHTML, figHTML: figHTML, figAfterHTML: figAfterHTML, whyHTML: whyHTML, likelyTag: likelyTag, verTag: verTag, likelyWire: likelyWire, later: later, emptyHTML: emptyHTML,
+    /* for the Cases set (widget/case-sets.js): a case's box rows and drawings */
+    caseRows: caseRows, caseFigsHTML: caseFigsHTML, rowsHTML: rowsHTML };
   HX.drawQuestions = drawQuestions; HX.qview = qview;
   HX.lecValue = lecValue; HX.filtered = filtered; HX.renderQuestions = renderQuestions; HX.mockTotal = mockTotal;
   Object.defineProperty(HX, "bankSearch", { get: function(){ return bankSearch; }, set: function(v){ bankSearch = v; }, enumerable: true });

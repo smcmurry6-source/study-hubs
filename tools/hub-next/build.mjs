@@ -108,6 +108,43 @@ export function checkVariants(questions, V){
   return bad;
 }
 
+/* Case sets (core.json's cases, the engine's Cases set: widget/case-sets.js; T-10 on claude/boards-hub): each
+   { id, box: [[label, value], ...], items: [qid, ...] }, optionally title, pcase (a drawn dental case in core.json's
+   pcases) and stim (figure keys); 2 to 6 questions on one patient, in the order of the visit, each carrying the case's id
+   as `case` and answered by a pick (multiple choice or select all), so the set can hold its answers until the last one.
+   A question is in one case at most, and a question that names a case is in it. Returns the problems. */
+export function checkCases(core, questions){
+  const cases = core.cases, bad = [];
+  if (cases === undefined) { questions.filter((q) => q.case).forEach((q) => bad.push(`${q.id}: names the case "${q.case}", and core.json has no cases`)); return bad; }
+  if (!Array.isArray(cases)) return ["cases is not a list"];
+  const byQ = new Map(questions.map((q) => [q.id, q])), ids = new Set(), inCase = new Map();
+  const str = (v) => typeof v === "string" && v.trim().length > 0;
+  for (const [k, c] of cases.entries()) {
+    const at = `case ${c && c.id ? c.id : "#" + (k + 1)}`;
+    if (!c || typeof c !== "object") { bad.push(`${at}: not an object`); continue; }
+    if (!/^[a-z0-9][a-z0-9_-]{0,63}$/i.test(String(c.id || ""))) bad.push(`${at}: its id is letters, digits, - and _ (it goes in the page's address)`);
+    if (ids.has(c.id)) bad.push(`${at}: two cases have this id`); ids.add(c.id);
+    if (c.title !== undefined && !str(c.title)) bad.push(`${at}: an empty title`);
+    const box = c.box === undefined ? [] : c.box;
+    if (!Array.isArray(box) || box.some((r) => !Array.isArray(r) || r.length !== 2 || !str(r[0]) || typeof r[1] !== "string")) bad.push(`${at}: box is a list of [label, value] rows`);
+    else if (!box.length && !c.pcase) bad.push(`${at}: an empty box (a case shares its patient box)`);
+    if (c.pcase !== undefined && !(core.pcases && core.pcases[c.pcase])) bad.push(`${at}: pcase "${c.pcase}" is not in core.json's pcases`);
+    if (c.stim !== undefined && (!Array.isArray(c.stim) || c.stim.some((s) => !str(s)))) bad.push(`${at}: stim is a list of figure keys`);
+    if (!Array.isArray(c.items)) { bad.push(`${at}: items is a list of question ids`); continue; }
+    if (c.items.length < 2 || c.items.length > 6) bad.push(`${at}: 2 to 6 questions (items), not ${c.items.length}`);
+    if (new Set(c.items).size !== c.items.length) bad.push(`${at}: a question twice`);
+    for (const id of c.items) {
+      const q = byQ.get(id);
+      if (!q) { bad.push(`${at}: ${id} is not a question`); continue; }
+      if (inCase.has(id) && inCase.get(id) !== c.id) bad.push(`${at}: ${id} is in the case ${inCase.get(id)} too`); inCase.set(id, c.id);
+      if (q.case !== c.id) bad.push(`${at}: ${id} says its case is ${q.case ? `"${q.case}"` : "none"} (a question in a case carries its id as case)`);
+      if (q.type !== "mcq" && q.type !== "multi") bad.push(`${at}: ${id} is ${q.type}; a case's questions are multiple choice or select all`);
+    }
+  }
+  questions.filter((q) => q.case && !inCase.has(q.id)).forEach((q) => bad.push(`${q.id}: names the case "${q.case}", which doesn't list it`));
+  return bad;
+}
+
 const FILES = ["core.json", "questions.json", "notes.json", "study.json"];
 function build(hub){
   const dir = join(ROOT, "hubs", hub, "content");
@@ -162,6 +199,9 @@ export function buildFrom(hub, D){
     if (bad.length) throw new Error(`hubs/${hub}/content/variants.json:\n  ` + bad.join("\n  "));
     core.variants = Object.keys(D["variants.json"]).length;
   } else delete core.variants;
+  /* the case sets: checked (the engine draws them as they are) */
+  const badCases = checkCases(core, questions);
+  if (badCases.length) throw new Error(`hubs/${hub}/content/core.json's cases:\n  ` + badCases.join("\n  "));
   /* the question index: [id, lecture, High likelihood, source] */
   core.index = questions.map((q) => [q.id, q.lec, q.likely ? 1 : 0, q.src || ""]);
   /* High yield, the third reading level: each lecture's predicted topics with the paragraphs of its notes that teach them */

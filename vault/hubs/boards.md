@@ -10,7 +10,7 @@ status: building
 A hub for the INBDE licensure exam (roughly August 2028; INBDE only since 2026-11-26, Sam: "Lets do inbde only"): notes, a large question bank written for this site,
 and a game built around the questions (Chairside). It is being built on its own branch, `claude/boards-hub`, in draft
 PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Last worked on
-2026-11-30 (T-09 on `main`: the exam card without dates).
+2026-11-30 (T-09 and T-10 on `main`: the exam card without dates, and case sets).
 
 ## Before you work on it
 
@@ -52,8 +52,14 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   chips from `content/facts.json` (the shape the converter writes) and a notes `data-ref` the same way, keeps `fixed` and
   `pin` in the card's order, files `fmt` `not`/`least` with EXCEPT and shows `cue` under the verdict after a miss
   (`node tools/ci/card.js` tests them); `claude/boards-hub` gets it when it next brings `main` in. T-15's `sw.js` entry
-  should precache `facts.json` with the other content files. Still to come: the coming units, the case box on a card
-  (T-10), and its art, `hubs.js` (`"exams": []` and the note), `sw.js` and the dashboard (T-15).
+  should precache `facts.json` with the other content files. Still to come: the coming units, and its art, `hubs.js`
+  (`"exams": []` and the note), `sw.js` and the dashboard (T-15).
+  **Case sets are on `main` since T-10** (2026-11-30, off by default: only a hub whose `core.json` has `cases`
+  shows them): the converter's `cases` (`id`, `box`, `stim`, `items`) are what the engine reads, `tools/hub-next/build.mjs`
+  checks them (`checkCases()`: 2 to 6 multiple-choice or select-all items, each pointing back, in one case only), and the
+  bank's **Cases** set (`widget/case-sets.js`) asks a case's questions in order with no feedback until the last. The mock
+  still draws case items one by one (its case blocks are T-14). The `units` field is left for the converter; the engine
+  doesn't read it. The format: [build-a-hub](../how-to/build-a-hub.md).
 - **T-08's engine settings are on `main`** (2026-11-30, #586, with T-07's shared-tool changes, `buildFrom()` and `firstHub`): `SH_HUB.notes.levels`, `core.json`'s `"hy": false`
   and a question's `sec` with "Practice this section" ([build-a-hub](../how-to/build-a-hub.md)). **The next merge of `main`
   into this branch** switches them on for boards: `notes: { levels: { plain: "Core", full: "Deep dive" } }` in

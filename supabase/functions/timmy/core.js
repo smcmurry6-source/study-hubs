@@ -485,6 +485,12 @@ export function inOrder(q, o){
   if (q.ex) c.ex = re(q.ex);
   return c;
 }
+/* a question in a case set (core.json's cases, the engine's Cases set): the case's shared patient box goes ahead of the
+   question's own rows, so Timmy reads the patient the student saw */
+export function withCaseBox(q, hub){
+  const c = hub && hub.core && Array.isArray(hub.core.cases) ? hub.core.cases.find(x => x && x.id === q.case) : null;
+  return c && Array.isArray(c.box) && c.box.length ? { ...q, pbox: c.box.concat(Array.isArray(q.pbox) ? q.pbox : []) } : q;
+}
 /* the answered question, from the hub's own questions.json (never from the browser): stem, choices, key, whys, picks */
 export function questionText(q, ask){
   const lines = [`Question ${q.id} (${q.type})${q.lec ? " on lecture " + q.lec : ""}: ${clean(q.stem)}`];
@@ -824,7 +830,7 @@ export async function handle(body, deps){
   // the answered question, only if the database has this visitor's answer to it
   let question = null, qUnits = null, qLec = null;
   if (input.ask && b.answered) {
-    try { const qs = await deps.loadQuestions(input.hub); let q = (qs || []).find(x => x && x.id === input.ask.qid); if (q && q.lec) qLec = String(q.lec); if (q && input.ask.w && deps.loadVariants) q = wordingOf(q, await deps.loadVariants(input.hub), input.ask.w); if (q && input.ask.o) q = inOrder(q, input.ask.o); if (q) question = questionText(q, input.ask).replace(/<(?=[A-Za-z\/!?])/g, "< "); }
+    try { const qs = await deps.loadQuestions(input.hub); let q = (qs || []).find(x => x && x.id === input.ask.qid); if (q && q.lec) qLec = String(q.lec); if (q && input.ask.w && deps.loadVariants) q = wordingOf(q, await deps.loadVariants(input.hub), input.ask.w); if (q && input.ask.o) q = inOrder(q, input.ask.o); if (q && q.case) q = withCaseBox(q, await deps.loadHub(input.hub)); if (q) question = questionText(q, input.ask).replace(/<(?=[A-Za-z\/!?])/g, "< "); }
     catch (e) { log("questions", { error: String(e && e.message || e) }); }
     if (question) qUnits = { id: "Q", hub: input.hub, kind: "question", lec: "", text: question, go: { v: "bank", q: input.ask.qid }, label: "This question" };
   }
