@@ -37,6 +37,16 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   **Could be better, not wrong:** `em-cardiac-17`'s INR choices (2.4 against 4.6, 5.2, 6.0) never test the 3.5 line;
   `ns-sens-14`'s distractors are easy; `da-tmj-16` nearly repeats `da-anomalies-11`; three Dental Anatomy explanations
   mention a class guide that disagrees.
+- [ ] **Review of Systems: Ethics and Evidence-Based Dentistry are the thinnest courses for their mock weight now**
+  (2026-11-30, #592): 36 questions each for 10 mock slots (3.6 a slot), against about 5 to 13 for the other courses since
+  Oral Micro and Radiology went to 85 and 84 (about 6). Bring each to about 60, as the site evaluation's "Depth follows
+  what sources there were" box asked for Oral Micro and Radiology ([the note](2026-11-27-site-evaluation.md)), with
+  build-a-hub's key read before it ships.
+- [ ] **Review of Systems: five Radiology items follow a classmate's practice test closely. Sam's call** (2026-11-30, found
+  drafting #592): `rd-physics-05`, `-06`, `-07`, `-12` and `rd-biosafety-07`, written when the hub was built, are close to
+  items in a classmate's practice test in Sam's Drive. It is a classmate's study material, not a graded quiz, so no rule is
+  broken, but the hub's sources are meant to give topics, not items. Reword them in new wording (ids and keys kept), or
+  leave them?
 - [x] **The dashboard's progress ring reads only this device's copy of the hub** (2026-11-24, found fixing BUG-107; done
   in #564: the bootstrap brought no answers to the dashboard, which asked for no hub, so it now asks for the open tab's hub
   when this device has none of it, and draws the ring from those answers):

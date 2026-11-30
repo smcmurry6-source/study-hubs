@@ -69,8 +69,10 @@ edge logs without one failed request.
 - [ ] **About a third of the bank is in formats the INBDE doesn't use** (true/false, two-statement, numbered,
       which-statement), enforced per course by CI because past professors' exams used them. For this hub, loosen the
       minimums and turn true/false items into vignettes.
-- [ ] **Depth follows what sources there were, not the mock's weight:** Fundamentals I has about 12 questions per mock
-      slot, Oral Micro and Radiology about 3, so the thin courses repeat by the second mock.
+- [x] **Depth follows what sources there were, not the mock's weight:** Fundamentals I has about 12 questions per mock
+      slot, Oral Micro and Radiology about 3, so the thin courses repeat by the second mock. (Oral Micro 40 → 85 and
+      Radiology 44 → 84, about 6 a slot, in #592. Ethics and Evidence-Based Dentistry, 3.6 a slot, are the thinnest now:
+      [the inbox](inbox.md).)
 - [ ] **Half the courses rest on classmates' study guides, drafted and vetted by agents.** 52 wrong keys were fixed in
       the live bank on 11-24, five days after it opened. Where the hub follows a current guideline against the lecture
       (the wait after an MI, the INR limit, choking), say both on the question: the mock is written by faculty. One human
@@ -84,7 +86,9 @@ edge logs without one failed request.
       `rd-geometry-02`), throwaway true/false (`rd-anatomy-08`, `rn-disease-09`, `em-airway-15`), weak distractors
       (`em-cardiac-17`, `hn-itf-13`), near-duplicates (`hn-skull-09` and `ns-anat-13`, `da-tmj-16` and
       `da-anomalies-11`), and two to check against current guidance (`rd-biosafety-08` thyroid collars,
-      `om-caries-08`). No wrong key was found in the sample.
+      `om-caries-08`). No wrong key was found in the sample. (Radiology's and Oral Micro's four, `rd-geometry-02`,
+      `rd-anatomy-08`, `rd-biosafety-08` and `om-caries-08`, fixed in #592 with the ADA's 2024 advice on thyroid collars
+      and fluoride's effect on lactobacilli; the rest are open.)
 
 ### 3. The hubs against the real exams
 
@@ -153,5 +157,6 @@ edge logs without one failed request.
 ## Log
 
 - 2026-11-27: written by the session that ran the evaluation (Claude Code). Vault only; no code changed.
+- 2026-11-30: Oral Micro and Radiology deepened and their four flawed items fixed (#592, Claude Code, from `/backlog`).
 
 ## Outcome
