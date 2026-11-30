@@ -142,6 +142,9 @@ jobs:
       - name: The database's quiet spell (a failed answer save holds the page's answers and analytics, then saves them in order)
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/quiet.js
+      - name: The question card's fields on a made-up hub (source chips, fixed and pinned choices, NOT/LEAST, the cue after a miss; the answer keys unchanged)
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/card.js
 
   # The one result to read: passes when the fast checks passed and both smoke halves passed (or kept an earlier green
   # result because only notes changed).

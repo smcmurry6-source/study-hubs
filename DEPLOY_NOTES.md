@@ -50,6 +50,65 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   `bank:case-*` ([event-taxonomy](vault/reference/event-taxonomy.md)). `tools/ci/smoke.js` walks a case (a made-up one on
   the first hub until one has its own); the About page has a Cases entry. No migration: `record_answer_v2` took `case`
   already. T-14 (the mock's case blocks) can start.
+- **2026-11-30 (the question card: source chips, fixed and pinned choices, NOT/LEAST, the cue; boards T-11, Claude Code, #587)** —
+  The boards engine plan's T-11 (`docs/boards/tasks/T-11.md` on `claude/boards-hub`), into `main`, off by default: a hub
+  whose questions don't use the fields draws exactly as before (Review of Systems uses none). **Source chips:** a question's
+  `refs` (fact ids or `https://` links) show under its explanation as chips, the source's short name and year, each a link
+  that opens a new tab (the card, the mock's review, Learn and Flashcards); an element of the notes with `data-ref` gets the
+  same chip, inside a `data-sh-noread` part so Listen, the highlighter and the folds read the notes as before.
+  `content/facts.json` (optional, the shape `tools/build-boards.js` writes, or a plain `{ id: { name, url, date } }`) is
+  fetched only when something cites a fact (`needFacts()`, `refsHTML()`, `notesRefs()` in `widget/hub.js`); a tap counts as
+  `src=card` or `src=notes`, never by source. **The card's order** (`arranged()` in `widget/hub-bank.js`): `fixed: true`
+  keeps the authored order, `pin: [i]` keeps those choices last; one-choice and select-all cards, the mock, Flashcards and the
+  arcade's dealer (`widget/games.js`). The recorded pick is still the authored index, so the answer keys don't change
+  (`tools/xp/keys.js`, tested). **NOT and LEAST** (`fmt: "not"`, `"least"`) work like EXCEPT: the bank's type filter
+  files them under its EXCEPT chip ("EXCEPT / NOT / LEAST" on a hub with a LEAST question) and a stem with the word only in
+  lower case gets its last one capitalized. **The cue** ("Remember it") moved from under the explanation to right under the
+  verdict, after a miss only, and shows in the mock's review too. **Ask Timmy** says when the choices are in a fixed order or
+  one stays last (`questionText()`, tested in `tools/timmy/test.mjs`). **New check:** `node tools/ci/card.js` (in "Check
+  hubs", the desktop smoke job): a made-up hub served from memory, chips, 20 renders of the order, NOT/LEAST, the cue after a
+  miss only, and Review of Systems with no `facts.json` fetched. Bundles rebuilt.
+- **2026-11-30 (Boards T-08 on `main`: the reading levels' names, High yield off, Practice this section, #586, Claude Code)** —
+  The boards plan's first engine brief (`docs/boards/tasks/T-08.md` on `claude/boards-hub`), into `main` and off by default
+  (the plan's question 1), with T-07's shared-tool changes merged by hand (the inbox line). **Three opt-in settings, each a
+  no-op without it:** `SH_HUB.notes.levels` names the reading levels and orders them, a new reader opening on the first
+  (boards: Core, then Deep dive); `core.json`'s `"hy": false` turns High yield off (`tools/hub-next/build.mjs` writes no `hy`
+  or `hyAudio` and refuses `likelyTopics`; the page offers no High yield button, High likelihood toggle or "Most likely
+  questions"); and a notes `<section>` or h2 to h4 whose id is a question's `sec` ends with **Practice this section (n)**,
+  which opens the bank on that section's questions through the panel's own filters (`STATE.ui.qsec`, a removable tag;
+  `notes:practice-section`). **From T-07:** `buildFrom()` in `tools/hub-next/build.mjs` (and a hub with no taught lecture
+  may have no questions), `firstHub` and the SH_EXPORT and Ask Timmy guards in `tools/ci/smoke.js`, a published hub in
+  `tools/timmy/test.mjs`; `LIKELY_SKIP` and `lintBoards` stay on the boards branch (`"hy": false` replaces `LIKELY_SKIP` on
+  `main`). `tools/ci/smoke.js` walks a fixture made from Review of Systems with all three on and checks the button on any
+  hub that has one. Review of Systems draws the same as before (10 screens compared with `main`, the class's data stubbed,
+  time and randomness pinned). Bundles rebuilt; the About page's Notes entry; Ask Timmy's site help rebuilt. Left: the
+  boards side, at the branch's next merge of `main` ([the task](vault/tasks/2026-11-22-boards-onto-the-engine.md)).
+- **2026-11-30 (Review of Systems: Oral Micro and Radiology deepened, Claude Code, #592)** — from `/backlog`, the site
+  evaluation's "Depth follows what sources there were" ([the note](vault/tasks/2026-11-27-site-evaluation.md)). **85 new
+  questions**: Oral Microbiology 40 → 85 (`om-caries-16..30`, `om-perendo-14..28`, `om-viral-13..27`) and Radiology 44 → 84
+  (`rd-physics-14..23`, `rd-biosafety-12..21`, `rd-geometry-10..19`, `rd-anatomy-12..21`), mostly patient boxes with a
+  why for every choice, about 40% High yield (`core.json`'s `likelyTopics`; two topics renamed for the new facts). **Four
+  flawed items fixed in place** (ids and keys kept, no recount): `rd-geometry-02`, `rd-anatomy-08`, `rd-biosafety-08`,
+  `om-caries-08`, and `rd-geometry-07`'s ring choice and `rd-biosafety-10`'s explanation. **Notes, cram lines and
+  questions per current references:** the ADA's 2024 advice against routine thyroid collars and aprons (beside the older
+  teaching), fluoride inhibits lactobacilli's enolase, EBV's ALL link out, the panoramic spine-over-rami error is too far
+  forward, the coronoid moves down and forward on opening, the aiming ring and the PID; and what the new items need
+  (herpetic gingivostomatitis, hairy leukoplakia, 16S sequencing, the bisecting angle's uses, the PSP leftover image, the
+  tube shift, hemin). Key read: two agents, 91 items, no wrong key; one why fixed (`om-perendo-19`). Smoke, the fast
+  checks and Ask Timmy's tests passed; no narration (the hub has none).
+- **2026-11-30 (Review of Systems: the weak items the reads found, Claude Code, #584)** — the backlog's package from the
+  site evaluation (#578) and the full read's "could be better, not wrong" (#560). 17 questions changed, no id added,
+  renamed or retired. **Rewritten:** `em-prevent-09` (the hazardous attitudes, from a list with the professor's name to a
+  dentist's words to name), `em-loc-05` (from how the lecture grades an HbA1c of 11.2% to what to do about it), the
+  throwaway `rn-disease-09` (now bladder-outlet obstruction and both kidneys; `rn-disease-16` already asks the commonest
+  stone) and `em-airway-15` (now the oxygen reserve and the 88-90% cliff, both false), `em-cardiac-17` (the highest INR by
+  current guidance, over 2.5, 3.0, 3.5 and 4.5), `hn-itf-13` and `ns-sens-14` (harder distractors), and the near-duplicates
+  `hn-skull-09` (now the accessory nerve; `ns-anat-13` keeps the uvula) and `da-tmj-16` (now toothbrush abrasion;
+  `da-anomalies-11` keeps bulimia erosion). **Explanations:** `da-numbering-08`, `-15` and `da-anomalies-12` no longer cite
+  a class guide; and where the hub follows a current guideline against a lecture they now give both (`em-prevent-01`,
+  `cr-bp-11`: the wait after an MI; `em-cardiac-17`, `cr-blood-01`: the INR limit; `em-airway-01`, `-02`: choking): the
+  [hub note](vault/hubs/review-of-systems.md). Every changed key was read against its explanation and reasons, and the nine
+  rewritten items were answered cold by a second reader (no key changed from it; two wordings did). Notes unchanged.
 - **2026-11-30 (Boards T-09 on `main`: an exam with no date yet, Claude Code, #585)** — From the boards engine plan
   (`docs/boards/tasks/T-09.md` on `claude/boards-hub`), shared code, off by default: no hub on the site changes. An exam in
   `core.json`'s `exams` without `date`, with the hub's `examNote` ("INBDE ~Aug 2028"), shows the note and "Dates aren't

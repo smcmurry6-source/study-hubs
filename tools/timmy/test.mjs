@@ -97,6 +97,8 @@ for (const c of corpora) {
   const kinds = {}; for (const u of c.units.values()) kinds[u.kind] = (kinds[u.kind] || 0) + 1;
   /* hints come from a professor's recordings; a hub built from few (Review of Systems: only Medical Emergencies had them, 18) has fewer than 21 to send */
   const nHints = ((DATA[c.hub].study || {}).hints || []).length;
+  /* a hub on the engine with nothing published yet (Boards, until its first unit is taught) has only its exams to send */
+  if (!list.length) { notes.push(`${c.hub}: nothing published yet, so only its exams (${JSON.stringify(kinds)})`); continue; }
   ok(kinds.notes > 100 && kinds.review > 10 && kinds.cram > 50 && (kinds.hint || 0) >= Math.min(21, nHints) && kinds.likely > 10 && kinds.exam >= 1, `${c.hub}: every kind of content is there (${JSON.stringify(kinds)})`);
   ok([...c.units.keys()].every(id => /^(N\d+\.\d+|N\d+t\d+|R\d+\.\d+|C\d+\.\d+|H\d+|K\d+|X\d+)$/.test(id)), `${c.hub}: every unit id has the documented shape`);
   /* a guard against content that runs away, not the model's limit (1M tokens). 110,000 until 2026-11-20, when the Review of
@@ -129,7 +131,10 @@ const siteText = JSON.stringify(SITE);
 ok(!/class="spoil"/.test(siteText), "no spoiler markup in the site help");
 
 /* ====================================================================== 3. one turn, with fakes */
-const HUB = HUBS.includes("perio") ? "perio" : HUBS[0];
+/* a hub with published notes and questions (Boards is on the engine with nothing published until its first unit is) */
+const published = h => { const c = corpora.find(x => x.hub === h), q = read(h, "questions");
+  return [...c.units.values()].some(u => u.kind === "notes" && u.text.split(" ").length > 30) && (Array.isArray(q) ? q : q.questions).length > 0; };
+const HUB = HUBS.includes("perio") ? "perio" : HUBS.find(published);
 const C = corpora.find(c => c.hub === HUB);
 const realUnit = [...C.units.values()].find(u => u.kind === "notes" && u.text.split(" ").length > 30);
 const words = realUnit.text.split(" ");
@@ -554,6 +559,23 @@ notes.forEach(n => console.log("  " + n));
   eq([t.stem, t.choices[2], t.choices[3], t.why[0]], ["Read the two statements.\n1. Y\n2. X", "Statement 1 is false; statement 2 is true", "Statement 1 is true; statement 2 is false", "Statement 1 is false."], "inOrder: a two-statement item swapped, its choices relabeled");
   eq(T.readInput(Object.assign({}, base, { ask: { qid: "q", o: "4123" } })).ask.o, "4123", "the order on screen is read");
   eq(T.readInput(Object.assign({}, base, { ask: { qid: "q", o: "41a3" } })).ask.o, undefined, "an order that isn't digits 1-5 is dropped");
+}
+/* the card's order (widget/hub-bank.js arranged(), the boards engine plan's T-11): fixed keeps the authored order and pin keeps
+   those choices last, so the question Timmy is sent says so, and lists the choices that way; a question with neither is as before */
+{
+  const q = { id: "f1", type: "mcq", stem: "Which dose?", choices: ["Low", "Middle", "High", "None of these"], answer: 1, why: ["a", "b", "c", "d"] };
+  const list = t => t.split("\n").filter(l => l.startsWith("- ")).map(l => /^- "([^"]*)"/.exec(l)[1]);
+  const plain = T.questionText(q, null);
+  ok(plain.includes("Choices (the student sees them shuffled, with no letters):"), "questionText: no fixed or pin, shuffled as before");
+  eq(list(plain), ["Low", "Middle", "High", "None of these"], "questionText: no fixed or pin, the authored order as before");
+  const fx = T.questionText({ ...q, fixed: true, pin: [3] }, null);
+  ok(fx.includes("in this order") && !fx.includes("shuffled"), "questionText: fixed says the order is the one shown");
+  eq(list(fx), ["Low", "Middle", "High", "None of these"], "questionText: fixed, the authored order with the pinned one last");
+  const pn = T.questionText({ ...q, pin: [0] }, { picks: [1], right: true });
+  ok(/shuffled, except the last one, which stays last/.test(pn), "questionText: pin says the pinned choice stays last");
+  eq(list(pn), ["Middle", "High", "None of these", "Low"], "questionText: pin, the pinned choice listed last");
+  ok(/"Middle" \[correct\] \[the student's pick\]/.test(pn), "questionText: the key and the pick stay on their own choice when it moves");
+  eq(list(T.questionText({ ...q, pin: [9, 2, 2] }, null)), ["Low", "Middle", "None of these", "High"], "questionText: a pin out of range or repeated is ignored");
 }
 console.log(`  ${checks} checks`);
 if (problems.length) { console.error(`\n✗ Ask Timmy's function: ${problems.length} problem(s):\n` + problems.map(p => "  - " + p).join("\n")); process.exit(1); }
