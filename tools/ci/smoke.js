@@ -1637,6 +1637,126 @@ function lint(hub, A){
       notes.push(`${name} (${label}): two questions typed, one matched and one marked "I had it"`);
       await p2.close();
     }
+    /* Cases (widget/case-sets.js + .css, the boards brief T-10, 2026-11-30): a case is one patient box shared by two to six
+       questions, answered in order with no feedback until the last. The first hub with cases in its core.json is walked as
+       it is; until one is on main, the first hub gets one made up here from three multiple-choice questions of one lecture
+       (its own content, routed into this page only). A hub without cases shows no Cases chip; nothing of Cases loads before
+       the set opens; while a case is open the filter panel is gone (#81: on a phone question 1 was 1,300 px down) and the box
+       is drawn once, folded on a phone from question 2; nothing is recorded until Finish, then one answered event per question
+       with ctx "case", in the case's order; a reload resumes at the question you left; the feedback shows every verdict and
+       no "Try it again"; a done case's review records nothing; Practice shows a case's question with the box and stays in
+       Practice; every button Cases draws carries a fixed data-* name (click counts). */
+    {
+      const readJ = (h, f) => JSON.parse(fs.readFileSync(content(h, f), 'utf8'));
+      /* a lecture with three multiple-choice questions in no case, for the made-up case (boards has none while its units are coming) */
+      const three = h => { const c = readJ(h, 'core.json'), Q = readJ(h, 'questions.json'); return (c.lectures || []).find(l => Q.filter(q => q.lec === l.id && q.type === 'mcq' && !q.case).length >= 3); };
+      const real = engineHubs.find(h => (readJ(h, 'core.json').cases || []).length), hub = real || engineHubs.find(three);
+      if (!hub && engineHubs.length) notes.push(`Cases (${label}): no hub has cases or a lecture with three multiple-choice questions to make one from, not walked`);
+      if (hub) {
+        const name = `${hub}, Cases`, core = readJ(hub, 'core.json'), Q = readJ(hub, 'questions.json');
+        const page = await context.newPage(); const errs = [], asked = [];
+        page.on('pageerror', e => errs.push(e.message));
+        page.on('request', r => { if (/\/widget\/case-sets\.(js|css)/.test(r.url())) asked.push(r.url().replace(/^.*\/widget\//, '')); });
+        const evt = (/answeredEvent:\s*"([^"]+)"/.exec(fs.readFileSync(path.join(root, 'hubs', hub, 'index.html'), 'utf8')) || [])[1] || `${hub}:answered`;
+        await page.addInitScript(e => { window.__csAns = []; document.addEventListener(e, ev => window.__csAns.push(ev.detail || {})); }, evt);
+        if (!real) {
+          await page.goto(BASE() + `hubs/${hub}/index.html#questions`); await page.waitForSelector('#qlist .qcard', { timeout: 15000 }).catch(() => null);
+          if (await page.$('[data-set="cases"]')) problems.push(`${name} (${label}): a hub without cases shows a Cases chip`);
+          const lec = three(hub);
+          const items = lec ? Q.filter(q => q.lec === lec.id && q.type === 'mcq' && !q.case).slice(0, 3).map(q => q.id) : [];
+          core.cases = [{ id: 'c-smoke-1', box: [['Patient', 'Female, 41 years old'], ['Chief complaint', 'A made-up case for the smoke test'], ['Findings', 'Nothing of note']], items }];
+          Q.forEach(q => { if (items.includes(q.id)) q.case = 'c-smoke-1'; });
+          await page.route(new RegExp(`/hubs/${hub}/content/core\\.json`), r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(core) }));
+          await page.route(new RegExp(`/hubs/${hub}/content/questions\\.json`), r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(Q) }));
+        }
+        const cs = core.cases.find(c => c.items.length >= 2) || core.cases[0], n = cs.items.length;
+        await page.goto(BASE() + `hubs/${hub}/index.html#questions`); await page.waitForSelector('#qlist .qcard', { timeout: 15000 }).catch(() => null);
+        if (asked.length) problems.push(`${name} (${label}): Cases' files loaded with the bank, before the set was opened (${asked.join(', ')}): they load on first use`);
+        /* Practice's place (its set, STATE.ui.qpage) is its own: moved to the second set here, it is still there after the case */
+        const place = () => page.evaluate(() => { try { return JSON.stringify((JSON.parse(localStorage.getItem(window.SH_HUB.stateKey) || '{}').ui || {}).qpage || null); } catch (e) { return 'x'; } });
+        const step = await page.$('#qlist [data-setstep="1"]:not(:disabled), .bank-main [data-setstep="1"]:not(:disabled)');
+        if (step) { await step.click(); await page.waitForTimeout(500); }
+        const place0 = await place();
+        const chip = await page.$('[data-set="cases"]');
+        if (!chip) problems.push(`${name} (${label}): a hub with cases shows no Cases chip among the bank's sets`);
+        else {
+          await chip.click();
+          const li = await page.waitForSelector(`.cs-list .cs-item[data-case="${cs.id}"] [data-cs="start"]`, { timeout: 15000 }).catch(() => null);
+          if (!li) problems.push(`${name} (${label}): the Cases list has no "Start the case" for ${cs.id}`); else await li.click();
+          const st0 = li && await page.waitForSelector('.cs [data-csq] .qcard', { timeout: 15000 }).catch(() => null);
+          if (!asked.includes('case-sets.js') || !asked.includes('case-sets.css')) problems.push(`${name} (${label}): Cases opened without case-sets.js and case-sets.css (${asked.join(', ')})`);
+          if (!st0) problems.push(`${name} (${label}): opening a case drew no question`);
+          else {
+            for (let i = 0; i < n; i++) {
+              const st = await page.evaluate(() => { const c = document.querySelector('.cs [data-csq] .qcard'), b = document.querySelector('.cs [data-csbox]');
+                return { n: c ? (c.querySelector('.qc-n') || {}).textContent : '', box: document.querySelectorAll('.cs [data-csbox]').length, open: !!(b && b.open), own: !!(c && c.querySelector('.pbox:not(.pbox-own)')),
+                  panel: !!document.querySelector('.bank-main .qbar'), ans: window.__csAns.length, verdict: !!document.querySelector('.cs .verdict'), go: !!document.querySelector('.cs [data-cs=next]:disabled, .cs [data-cs=finish]:disabled'),
+                  y: c ? Math.round(c.getBoundingClientRect().top + scrollY) : -1, w: document.documentElement.scrollWidth - innerWidth }; });
+              const bad = [];
+              if (!new RegExp(`\\b${i + 1} of ${n}\\b`).test(st.n || '')) bad.push(`it says "${st.n}"`);
+              if (st.box !== 1 || st.own) bad.push('the box should be drawn once, above the card, not inside it');
+              if (st.panel) bad.push('the filter panel is drawn above the case');
+              if (st.ans || st.verdict) bad.push('an answer was recorded or shown before the last question');
+              if (!st.go) bad.push('Next (or Finish) should wait for an answer');
+              if (vp.isMobile && i > 0 && st.open) bad.push('on a phone the box should be folded from question 2');
+              if (vp.isMobile && i === 0 && st.y > 1000) bad.push(`question 1 starts ${st.y}px down`);
+              if (st.w > 1) bad.push(`the page scrolls sideways by ${st.w}px`);
+              if (bad.length) problems.push(`${name} (${label}): question ${i + 1} of the case: ${bad.join('; ')}`);
+              await page.click('.cs [data-csq] .qcard .ch >> nth=0'); await page.waitForTimeout(150);
+              if (i === 1 && n > 2) {
+                await page.reload(); await page.waitForSelector('.cs [data-csq] .qcard', { timeout: 15000 }).catch(() => null);
+                const back = await page.evaluate(() => (document.querySelector('.cs [data-csq] .qcard .qc-n') || {}).textContent || '');
+                if (!new RegExp(`\\b2 of ${n}\\b`).test(back)) problems.push(`${name} (${label}): after a reload on question 2 the case opened at "${back}", not question 2`);
+                await page.click('.cs [data-csq] .qcard .ch >> nth=0'); await page.waitForTimeout(150);
+              }
+              await page.click('.cs [data-cs=next], .cs [data-cs=finish]'); await page.waitForTimeout(500);
+            }
+            await page.waitForSelector('.cs [data-csres] .verdict', { timeout: 10000 }).catch(() => null);
+            const res = await page.evaluate(() => ({ ans: window.__csAns.map(a => [a.qid, a.ctx]), verdicts: document.querySelectorAll('.cs [data-csres] .verdict').length,
+              again: document.querySelectorAll('.cs [data-csres] [data-again]').length, score: !!document.querySelector('.cs [data-csscore] .cs-score-n'), w: document.documentElement.scrollWidth - innerWidth }));
+            const want = cs.items.map(id => [id, 'case']);
+            if (JSON.stringify(res.ans) !== JSON.stringify(want)) problems.push(`${name} (${label}): Finish should record each question once, in order, with ctx "case" (got ${JSON.stringify(res.ans)}, want ${JSON.stringify(want)})`);
+            if (res.verdicts !== n || res.again || !res.score) problems.push(`${name} (${label}): the feedback should show the score and all ${n} verdicts, with no "Try it again" (${JSON.stringify(res)})`);
+            if (res.w > 1) problems.push(`${name} (${label}): the case's feedback scrolls sideways by ${res.w}px`);
+            const unnamed = await page.$$eval('.cs button', bs => bs.filter(b => !b.closest('.qcard') && ![...b.attributes].some(a => /^data-/.test(a.name))).map(b => (b.textContent || '').trim().slice(0, 30)));
+            if (unnamed.length) problems.push(`${name} (${label}): button(s) in Cases without a fixed data-* name (click counts): ${unnamed.join(', ')}`);
+            /* the list says it's done; its review records nothing and pays nothing */
+            await page.click('.cs [data-cs="list"]'); await page.waitForSelector('.cs-list [data-cs="review"]', { timeout: 10000 }).catch(() => null);
+            const before = await page.evaluate(() => window.__csAns.length);
+            const rv = await page.$(`.cs-item[data-case="${cs.id}"] [data-cs="review"]`);
+            if (!rv) problems.push(`${name} (${label}): a finished case has no "See how you did" in the list`);
+            else {
+              await rv.click(); await page.waitForSelector('.cs [data-csres] .verdict', { timeout: 10000 }).catch(() => null);
+              const r2 = await page.evaluate(() => ({ ans: window.__csAns.length, verdicts: document.querySelectorAll('.cs [data-csres] .verdict').length, xp: document.querySelectorAll('.cs [data-csres] .xp').length }));
+              if (r2.ans !== before || r2.verdicts !== n || r2.xp) problems.push(`${name} (${label}): a done case's review should show its ${n} verdicts and record and pay nothing (${JSON.stringify(r2)})`);
+            }
+            /* Practice: back where it was, then a case's question with the case's box, answered where it is */
+            await page.evaluate(() => { location.hash = 'questions'; }); await page.waitForTimeout(900);
+            const place1 = await place();
+            if (place1 !== place0) problems.push(`${name} (${label}): a case moved Practice's place (its set was ${place0}, now ${place1})`);
+            const back1 = await page.$('#qlist [data-setstep="-1"]:not(:disabled), .bank-main [data-setstep="-1"]:not(:disabled)');
+            if (step && back1) { await back1.click(); await page.waitForTimeout(500); }
+            const ids = JSON.stringify(cs.items);
+            const pr = await page.evaluate(ids => { const c = [...document.querySelectorAll('#qlist .qcard')].find(x => JSON.parse(ids).includes(x.getAttribute('data-qid')));
+              return c ? { qid: c.getAttribute('data-qid'), box: !!c.querySelector('.pbox'), note: ((c.querySelector('.pbox .note') || {}).textContent || '') } : null; }, ids);
+            if (!pr) notes.push(`${name} (${label}): none of the case's questions is on Practice's first page, not checked there`);
+            else {
+              if (!pr.box || !/Same patient/.test(pr.note)) problems.push(`${name} (${label}): in Practice, a case's question should show the case's box and "Same patient" (${JSON.stringify(pr)})`);
+              const n0 = await page.evaluate(() => window.__csAns.length);
+              await page.click(`#qlist .qcard[data-qid="${pr.qid}"] .ch >> nth=0`); await page.waitForTimeout(300);
+              const k = await page.$(`#qlist .qcard[data-qid="${pr.qid}"] [data-check]`); if (k && !(await k.isDisabled())) { await k.click(); await page.waitForTimeout(300); }
+              const pa = await page.evaluate(n0 => ({ hash: location.hash, ev: window.__csAns.slice(n0).map(a => a.ctx) }), n0);
+              if (pa.hash !== '#questions' || pa.ev.length !== 1 || pa.ev[0] === 'case') problems.push(`${name} (${label}): answering a case's question in Practice should record it once, not as "case", and stay in Practice (${JSON.stringify(pa)})`);
+            }
+          }
+        }
+        /* leave the bank as the next checks expect it: the case's progress cleared */
+        await page.evaluate(id => { try { const k = window.SH_HUB.stateKey, s = JSON.parse(localStorage.getItem(k) || '{}'); if (s.cases) { delete s.cases[id]; localStorage.setItem(k, JSON.stringify(s)); } } catch (e) {} }, cs.id);
+        errs.forEach(e => problems.push(`${name} (${label}): JavaScript error: ${e}`));
+        notes.push(`${name} (${label}): ${real ? 'its case' : 'a made-up case'} "${cs.id}" walked: ${n} questions held, a reload on question 2, recorded at Finish, reviewed, and one in Practice`);
+        await page.close();
+      }
+    }
     /* the dashboard's "you" card: the place is drawn over a blank frame (the old house picture's spot). The page is at its
        request budget, so nothing of the place loads with it; the place draws on first use and keeps a still, and the
        next visit shows that still at once, still without a request. */

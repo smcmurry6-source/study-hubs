@@ -10,7 +10,7 @@ status: building
 A hub for the INBDE licensure exam (roughly August 2028; INBDE only since 2026-11-26, Sam: "Lets do inbde only"): notes, a large question bank written for this site,
 and a game built around the questions (Chairside). It is being built on its own branch, `claude/boards-hub`, in draft
 PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Last worked on
-2026-11-26 (INBDE only and the Foundation knowledge group).
+2026-11-30 (T-10, case sets, on `main`).
 
 ## Before you work on it
 
@@ -43,8 +43,13 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   physio, micro, gpath; Sam, 2026-11-26: "Group name is okay"; `GROUPS` in `src/boards/config.js`); pharm and medcx are listed as
   coming, since the engine draws Home and Notes only with a lecture, and nothing is published until a unit's items are
   checked. Its narration is off (`"audio": "off"`). Still to come: the levels' names and the coming units (T-08, T-09),
-  the exam card without dates (T-09), the case box on a card (T-10), and its art, `hubs.js`, `sw.js` and the dashboard
-  (T-15).
+  the exam card without dates (T-09), and its art, `hubs.js`, `sw.js` and the dashboard
+  (T-15). **Case sets are on `main` since T-10** (2026-11-30, off by default: only a hub whose `core.json` has `cases`
+  shows them): the converter's `cases` (`id`, `box`, `stim`, `items`) are what the engine reads, `tools/hub-next/build.mjs`
+  checks them (`checkCases()`: 2 to 6 multiple-choice or select-all items, each pointing back, in one case only), and the
+  bank's **Cases** set (`widget/case-sets.js`) asks a case's questions in order with no feedback until the last. The mock
+  still draws case items one by one (its case blocks are T-14). The `units` field is left for the converter; the engine
+  doesn't read it. The format: [build-a-hub](../how-to/build-a-hub.md).
 - **Its storage grows with people × items, not with time** (Sam, 2026-11-22, [decisions](../decisions.md); package 3 of
   [the sustainability task](../tasks/2026-11-22-sustainable-for-years.md)): boards stays live until about August 2028, and
   keeping every attempt for good the way other hubs do could fill the free database on its own. It keeps each person's

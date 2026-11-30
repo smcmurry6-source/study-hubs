@@ -32,6 +32,24 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-11-30 (the engine: case sets, the boards brief T-10, Claude Code, #NNN)** — INBDE-style case sets on the hub
+  engine, **off by default**: only a hub whose `core.json` has `cases` shows them, and no hub on `main` does yet (the
+  boards hub will be the first; [the task](vault/tasks/2026-11-22-boards-onto-the-engine.md)). A case is one patient box
+  (`box` rows, optional `stim` figures or a drawn `pcase`) and two to six questions that carry `case`
+  ([build-a-hub](vault/how-to/build-a-hub.md); `checkCases()` in `tools/hub-next/build.mjs` refuses a broken one).
+  **On any card** a case's question shows the case's box and "Same patient · n of m" (`pboxHTML` in `widget/hub-bank.js`).
+  **The Cases set** (`#questions/cases`, `widget/case-sets.js` + `.css`, fetched when it first opens, precached by `sw.js`,
+  `VERSION` sh-v84): a list of cases, then one at a time, in order. The card is held (`hold`: a pick, no answer, no
+  feedback), the pick and the card's shown wording, statement order and choice order are kept in `STATE.cases`, and Finish
+  replays every pick through the one answer path (`ctx` `case`, one answered event each, nothing heard or shown before),
+  then shows the score, XP and each question with its explanation. A done case's review records nothing; Do it again starts
+  it fresh. On a phone the box folds to one line from question 2, and the filter panel is off while a case is open (#81's
+  question 1 at 1,300 px is now at about 620). Question health leaves held cards alone and gives a case's answer the held
+  card's reading time (`widget/qhealth.js`); Ask Timmy gets the case's box with the question (`withCaseBox` in
+  `supabase/functions/timmy/core.js`); the section is `compendium/bank/cases` (`sh_surface`: `bank`) and the events
+  `bank:case-*` ([event-taxonomy](vault/reference/event-taxonomy.md)). `tools/ci/smoke.js` walks a case (a made-up one on
+  the first hub until one has its own); the About page has a Cases entry. No migration: `record_answer_v2` took `case`
+  already. T-14 (the mock's case blocks) can start.
 - **2026-11-29 (migration_v104 applied, Claude Code)** — At about 11:53 UTC (5:53 am Central), through the connector in one call,
   from the file at dc97e59, once the site served #581's five set files and `sw.js` sh-v83, so no daily pick shows a piece before
   its drawing. None of the 40 ids were there before; after, 308 catalog rows, eleven collections of 8 (12,670-14,020 crowns for

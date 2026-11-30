@@ -72,6 +72,18 @@ engine reach it without a second copy.
   - Left: the four foundation units' component (Sam's call), the T-06 brief's `--out` command, and the shared-tool changes
     to bring to `main` (the inbox).
   - Next: T-08 to T-12 and T-14.
+- 2026-11-30: **T-10 (case sets) into `main`** (#NNN), off by default: a hub shows them only with `cases` in its
+  `core.json`, and none on `main` has any.
+  - A case's question shows the case's box and "Same patient · n of m" on any card (`pboxHTML` in `widget/hub-bank.js`).
+  - The bank's **Cases** set (`#questions/cases`, `widget/case-sets.js` + `.css`) asks a case's questions in order with no
+    feedback, keeps each pick and where you are (`STATE.cases`), and records every answer at Finish (`ctx` `case`, one
+    answered event each). Then the score and the questions in order with their explanations; a done case can be reviewed
+    (records nothing) or done again.
+  - On a phone the box folds to one line from question 2, and the filter panel is off while a case is open (#81's
+    1,300 px).
+  - Also: `checkCases()` in `tools/hub-next/build.mjs`, the box in Ask Timmy's context (`withCaseBox`), question health
+    leaves held cards alone, and `tools/ci/smoke.js` walks a case (a made-up one on the first hub until a hub has its own).
+  - Left: ticking T-10 in `docs/boards/` on `claude/boards-hub` (the inbox). Next: T-14 (mock case blocks) can start.
 
 ## Outcome
 
