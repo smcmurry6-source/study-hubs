@@ -581,36 +581,24 @@
   var EVE = { data: null, at: 0, skew: 0, pend: [], el: null, hidden: false, timer: 0, asking: false, done: false, test: false };
   function bossId(){ var c = centralParts(); return HUB + "|" + c.day + "|" + Math.floor(c.hour / 2); }
   function bossDown(id){ return ls("sh_egg_boss_down") === id; }
-  /* The boss docks as a slim strip at the bottom of the hub's sticky top bar, so it never sits over a question (Sam,
-     2026-10-28: the floating card at the bottom of the screen covered answer choices). A page without one floats it.
-     On the redesign's hubs (2026-11-15) it is a band of its own under the top bar (#hxBar, a laptop or tablet) or under
-     the top strip (#hxStrip, a phone, where the bar is the tab bar at the bottom): the bar is one row of buttons, and the
-     boss put inside it squeezed the tabs to slivers on a phone and ran off the screen on a laptop. */
+  /* The boss never sits over a question (Sam, 2026-10-28: the floating card at the bottom of the screen covered answer
+     choices): it is a band of its own under the hub's top bar (#hxBar, a laptop or tablet) or under the top strip
+     (#hxStrip, a phone, where the bar is the tab bar at the bottom), since 2026-11-15; the bar is one row of buttons, and
+     the boss put inside it squeezed the tabs to slivers on a phone and ran off the screen on a laptop. A page without the
+     bar floats it at the bottom. (The old single-file hubs' sticky header, which it docked into, came down with them.) */
   function bossDock(){
-    var bar = document.getElementById("hxBar");
-    if (bar) { var strip = document.getElementById("hxStrip"); return strip && getComputedStyle(strip).position === "sticky" ? strip : bar; }
-    var h = document.querySelector("header.hub-header") || document.querySelector("header");
-    if (!h) return null;
-    var pos = getComputedStyle(h).position;
-    return pos === "sticky" || pos === "fixed" ? h : null;
+    var bar = document.getElementById("hxBar"); if (!bar) return null;
+    var strip = document.getElementById("hxStrip");
+    return strip && getComputedStyle(strip).position === "sticky" ? strip : bar;
   }
-  /* bleed the docked band to the top bar's edges and flush with its bottom border, whatever padding the hub gives it */
-  function fitDock(el){
-    var p = el && el.parentNode; if (!p || !el.classList.contains("is-docked")) return;
-    var cs = getComputedStyle(p);
-    el.style.marginLeft = "-" + cs.paddingLeft; el.style.marginRight = "-" + cs.paddingRight; el.style.marginBottom = "-" + cs.paddingBottom;
-    el.style.paddingLeft = cs.paddingLeft; el.style.paddingRight = cs.paddingRight;
-  }
-  /* put the boss where it goes now (a phone turned sideways moves the redesign's band from under the strip to under the bar) */
+  /* put the boss where it goes now (a phone turned sideways moves the band from under the strip to under the bar) */
   function placeBoss(el){
-    var dock = bossDock(), band = !!(dock && (dock.id === "hxBar" || dock.id === "hxStrip"));
-    el.classList.toggle("is-band", band);
-    el.classList.toggle("is-docked", !!dock && !band);
-    if (band) {
+    var dock = bossDock();
+    el.classList.toggle("is-band", !!dock);
+    if (dock) {
       if (dock.nextElementSibling !== el) dock.parentNode.insertBefore(el, dock.nextSibling);
       el.style.top = dock.getBoundingClientRect().height + "px";   /* sticks right under it (both stick at the top) */
-    } else if (el.parentNode !== (dock || document.body)) (dock || document.body).appendChild(el);
-    if (dock && !band) fitDock(el);
+    } else if (el.parentNode !== document.body) document.body.appendChild(el);
   }
   /* while the band is up, hub.css moves what sticks under the bar (the lecture list, the bank's side panel, the mock's
      clock, a pinned figure) down by its height */

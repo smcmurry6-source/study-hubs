@@ -32,6 +32,27 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-11-30 (Widget tidy-up and small bugs, Claude Code, #PRNUM)** — The package from the to-do list. **Link my devices**
+  (`widget/linkask.js`, and Class stats' rank card in `widget/ranks-hub.js`) tells a call that failed (anon's 3 s, a busy spell,
+  no signal) from a code the server said no to: the first says "The server was slow just now, so nothing changed. Try the
+  same code again in a minute." and counts as `link:busy` / `link-ask:busy` (the whole redeem rolls back, so the code still
+  works); only the second says "That code didn't work". **The old pages' parts out of the rest of the widget:**
+  `widget/tour.js` 483 to 278 lines (the old single-file hub's steps and their helpers, the launcher, the mode and Compendium
+  tab restore, and the question on arrival with its note at the Tour button, which only the old pages asked: Sam cut it on
+  2026-11-05, so `sh_tour` / `sh_tour_hub` are no longer written; both pages' own steps and the hub's tab restore stay),
+  `widget/linkask.js`'s wait for the drill dialog, `widget/clicks.js`'s `#shstat-settingspanel` root and its `state:music`
+  snapshot, `widget/eggs.js`'s dock in an old hub's `header.hub-header` (the boss's band under `#hxBar` / `#hxStrip` is all
+  that's left). Both tours, laptop and phone, step by step on `main` and the branch: the same titles, counts, spotlights,
+  pages and end state. **Small bugs from the evaluation (#578):** `#notes/constructor` (or `toString`, `__proto__`) drew a
+  "Lundefined" lecture: `widget/hub.js`'s lookups by id have no prototype now, so it opens your last lecture, like any
+  unknown id; the hub search's snippet escaped first and marked after, so "gt" or "39" showed `&gt;` and `&#39;`: it marks
+  the words in the text and escapes each piece (`widget/v3.js`); five dialogs that said `aria-modal` let Tab walk out
+  (Link my devices and "Is this your other device?", the inbox, the name window, Timmy's checkup, the mastery medals):
+  each keeps Tab and Shift+Tab on its own controls, takes focus when it opens and gives it back when it closes, and
+  Timmy's checkup is named by its heading. Bundles rebuilt, `sw.js` `sh-v84`, the About page's Link my devices entry and
+  Ask Timmy's site help. Left, in [the inbox](vault/tasks/inbox.md): two more dialogs with the same bug (the dashboard's
+  name window and Settings, Ask Timmy on a phone), focus after a tour, `#more/arcade` on a hub without one, and ticking
+  the evaluation's box once #578 merges.
 - **2026-11-29 (migration_v104 applied, Claude Code)** — At about 11:53 UTC (5:53 am Central), through the connector in one call,
   from the file at dc97e59, once the site served #581's five set files and `sw.js` sh-v83, so no daily pick shows a piece before
   its drawing. None of the 40 ids were there before; after, 308 catalog rows, eleven collections of 8 (12,670-14,020 crowns for

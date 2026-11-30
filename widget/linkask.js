@@ -14,8 +14,10 @@
    still works, from this card on the other device or Link my devices (Settings, beside the name).
    Link my devices itself is here too, as one card (shLinkAsk.link): every place a name can be changed has a button
    for it beside the name one (Sam, 2026-11-18: "link my device is nowhere to be found"): the dashboard's You card,
-   name window and Settings; a hub's More → Settings, its name window, the idea board's and Timmy Time's "Posting as";
-   an old hub's Stats and Settings name boxes and its rank card.
+   name window and Settings; a hub's More → Settings, its name window, the idea board's and Timmy Time's "Posting as".
+   (A hub's Class stats has its own, in the rank card: widget/ranks-hub.js.)
+   A call the server didn't answer (anon's 3 s limit, a busy spell, no signal) says so and keeps the code: the whole
+   redeem rolls back, so the same code still works. Only an answer of "no such code" says the code didn't work.
    Used by widget/v3.js (hubs) and the dashboard:
      shLinkAsk.start({ sb: supabaseClient, hub: "perio" | "dashboard", section: fn })   // the once-a-day check
      shLinkAsk.check(name)                                                              // right after a name is saved
@@ -38,13 +40,15 @@
   function visitor(){ return ls("sh_visitor_id") || ""; }
   function norm(n){ return String(n || "").trim().toLowerCase(); }
   function noList(){ try { return JSON.parse(ls(NO_KEY) || "[]") || []; } catch (e) { return []; } }
-  function rpc(fn, args){
+  /* { ok, data }: ok is false when the call failed (the server stopped it, a busy spell, no signal), as against an answer */
+  function call(fn, args){
     /* before start() (a button tapped as the page loads), a hub's client is already on the page */
-    var sb = C.sb || window.shSupabase || null;
-    if (!sb) return Promise.resolve(null);
-    try { return sb.rpc(fn, args).then(function(r){ return r && !r.error ? r.data : null; }, function(){ return null; }); }
-    catch (e) { return Promise.resolve(null); }
+    var sb = C.sb || window.shSupabase || null, failed = { ok: false, data: null };
+    if (!sb) return Promise.resolve(failed);
+    try { return sb.rpc(fn, args).then(function(r){ return r && !r.error ? { ok: true, data: r.data } : failed; }, function(){ return failed; }); }
+    catch (e) { return Promise.resolve(failed); }
   }
+  function rpc(fn, args){ return call(fn, args).then(function(r){ return r.data; }); }
   function blocked(){
     return !!(window.shAutomated || navigator.webdriver) || /mock/.test(String(C.section() || "")) ||
       document.documentElement.classList.contains("sh-touring");
@@ -91,22 +95,42 @@
     var st = document.createElement("style"); st.id = "sh-la-css"; st.textContent = CSS; document.head.appendChild(st);
   }
 
-  var back = null, escKey = null;   /* where focus goes when the Link my devices card closes; its Escape key */
+  var back = null, escKey = null;   /* where focus goes when a card closes; its Escape key */
   function close(){
     if (card) { card.remove(); card = null; }
     if (escKey) { document.removeEventListener("keydown", escKey, true); escKey = null; }
+    document.removeEventListener("keydown", holdTab, true);
     var b = back; back = null;
     try { if (b && b.isConnected) b.focus(); } catch (e) {}
   }
-  /* redeem a code on this device: the same as an old hub's Stats → Link my devices (widget/ranks.js) */
+  /* the card says aria-modal, so Tab and Shift+Tab go round its own controls; on the page, not the card, since its
+     buttons are drawn again (Yes, No) and one turns off while a code is made, and focus leaves the card */
+  function controls(){
+    return card ? [].filter.call(card.querySelectorAll("button, a[href], input"), function(x){ return !x.disabled && x.getClientRects().length; }) : [];
+  }
+  function holdTab(e){
+    if (e.key !== "Tab" || !card) return;
+    var f = controls(), a = document.activeElement, inside = card.contains(a);
+    if (!f.length) { e.preventDefault(); return; }
+    if (!inside || (e.shiftKey ? a === f[0] : a === f[f.length - 1])) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+  }
+  /* after the card's buttons are drawn again: focus on the first one there is */
+  function focusIn(sel){
+    setTimeout(function(){ try { var f = card && (card.querySelector(sel || "") || controls()[0]); if (f) f.focus(); } catch (e) {} }, 30);
+  }
+  /* the server didn't answer in time: the redeem rolled back, the code with it (Sam's inbox line, 2026-11-25) */
+  var SLOW = "The server was slow just now, so nothing changed. Try the same code again in a minute.";
+  /* redeem a code on this device: the same as a hub's Class stats → Link my devices (widget/ranks-hub.js) */
   function redeem(code, msg, tr){
     tr = tr || track;
     code = String(code || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
     if (code.length !== 6) { msg.textContent = "Codes are 6 letters and numbers."; return; }
     if (redeem.busy) return;
     redeem.busy = true; msg.textContent = "Linking…";
-    rpc("redeem_link_code", { p_code: code, p_visitor: visitor() }).then(function(id){
+    call("redeem_link_code", { p_code: code, p_visitor: visitor() }).then(function(r){
+      var id = r.data;
       redeem.busy = false;
+      if (!r.ok) { tr("busy"); msg.textContent = SLOW; return; }
       if (!id) { tr("fail"); msg.textContent = "That code didn’t work. Codes last 10 minutes; make a fresh one and try again."; return; }
       if (id === visitor()) { msg.textContent = "This device is already linked to that one."; return; }
       tr("linked");
@@ -121,11 +145,13 @@
   }
   function shell(title, html){
     css();
+    if (!back) back = document.activeElement || null;
     card = document.createElement("div");
     card.className = "sh-la";
     card.innerHTML = '<div class="sh-la-card" role="dialog" aria-modal="true" aria-labelledby="sh-la-h">' +
       '<button class="sh-la-x" type="button" aria-label="Close">&times;</button><h3 id="sh-la-h">' + title + '</h3><div class="sh-la-body">' + html + '</div></div>';
     document.body.appendChild(card);
+    document.addEventListener("keydown", holdTab, true);
     return card.querySelector(".sh-la-body");
   }
   /* typing a code links as soon as it has 6 characters */
@@ -145,11 +171,14 @@
       '<p>This links this device to the one that sent the link, so they share one rank, streak, trophy case and question progress. Whatever this device has done so far moves over too.</p>' +
       '<div class="sh-la-row"><button type="button" class="sh-la-btn is-main" data-la="url-go">Link this device</button><button type="button" class="sh-la-btn" data-la="url-no">Not this device</button></div>' +
       '<div class="sh-la-msg" aria-live="polite"></div>');
+    escKey = function(e){ if (e.key === "Escape") { e.stopPropagation(); close(); } };
+    document.addEventListener("keydown", escKey, true);
     card.addEventListener("click", function(e){
       var b = e.target.closest("[data-la]"), a = b && b.getAttribute("data-la");
       if (e.target === card || e.target.closest(".sh-la-x") || a === "url-no") { close(); return; }
       if (a === "url-go") redeem(code, body.querySelector(".sh-la-msg"));
     });
+    focusIn('[data-la="url-go"]');
   }
   function share(code, out, fromCard){
     var url = ROOT + "?link=" + code;
@@ -171,6 +200,7 @@
       '<div class="sh-la-step sh-la-first"><b>Have a code from your other device?</b>' + ENTER + '<div class="sh-la-msg" aria-live="polite"></div></div>' +
       '<button type="button" class="sh-la-later" data-la="later">Not now</button>');
     wireEnter();
+    focusIn('[data-la="yes"]');
     /* on the page, not the card: after Yes the card's buttons are drawn again and focus leaves it */
     escKey = function(e){ if (e.key === "Escape") { e.stopPropagation(); ls(LATER_KEY, String(Date.now())); close(); } };
     document.addEventListener("keydown", escKey, true);
@@ -182,6 +212,7 @@
         ls(NO_KEY, JSON.stringify(l.slice(-20))); track("no");
         body.innerHTML = '<p>Got it. You both show as <b>' + esc(name) + '</b> on the leaderboards; you can pick a different name any time by tapping your name.</p>' +
           '<div class="sh-la-row"><button type="button" class="sh-la-btn is-main" data-la="done">OK</button></div>';
+        focusIn('[data-la="done"]');
         return;
       }
       if (a === "done") { close(); return; }
@@ -200,6 +231,8 @@
           track("code");
           big.textContent = c.slice(0, 3) + " " + c.slice(3);
           btn.disabled = false; btn.setAttribute("data-code", c);
+          /* the Yes button is gone; a button, not the code box, so a phone's keyboard doesn't cover the code */
+          if (!card.contains(document.activeElement)) try { btn.focus(); } catch (err) {}
         });
         return;
       }
@@ -217,7 +250,7 @@
     if (!fromSave) {
       if (Date.now() - (+ls(LATER_KEY) || 0) < 3 * 864e5) return;
       /* a survey, check-in or the Inbox is up: try again in a while instead of stacking on top */
-      if (document.querySelector(".survey, .sh-inbox, .sh-name-dlg, .name-dlg, #sh-drill:not([hidden])")) { setTimeout(function(){ check(name, false); }, 30000); return; }
+      if (document.querySelector(".survey, .sh-inbox, .sh-name-dlg, .name-dlg")) { setTimeout(function(){ check(name, false); }, 30000); return; }
       ls(DAY_KEY, today());
     }
     /* a save reaches the server first; give it a moment so the check sees the new name */

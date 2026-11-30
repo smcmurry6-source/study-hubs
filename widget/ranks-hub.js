@@ -25,6 +25,8 @@
     ls("sh_pref_accent", null);
     if (!SB) return;
     function rpc(name, args){ return SB.rpc(name, args).then(function(r){ return r && !r.error ? r.data : null; }, function(){ return null; }); }
+    /* { ok, data }: tells a call that failed (the server stopped it, a busy spell, no signal) from an answer */
+    function call(name, args){ return SB.rpc(name, args).then(function(r){ return r && !r.error ? { ok: true, data: r.data } : { ok: false, data: null }; }, function(){ return { ok: false, data: null }; }); }
     var profile = null, mastery = null;
 
     var panel = H.statsPanel();
@@ -292,7 +294,10 @@
         var code = (inp.value || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
         if (code.length !== 6) { msg.textContent = "Codes are 6 letters and numbers."; return; }
         msg.textContent = "Linking…";
-        rpc("redeem_link_code", { p_code: code, p_visitor: H.visitor }).then(function(id){
+        call("redeem_link_code", { p_code: code, p_visitor: H.visitor }).then(function(r){
+          var id = r.data;
+          /* the server didn't answer in time: the whole redeem rolled back, the code with it, so the same code still works */
+          if (!r.ok) { linkTrack("busy"); msg.textContent = "The server was slow just now, so nothing changed. Try the same code again in a minute."; return; }
           if (!id) { linkTrack("fail"); msg.textContent = "That code didn’t work. Codes last 10 minutes; make a fresh one and try again."; return; }
           if (id === H.visitor) { msg.textContent = "This device already uses that code’s account."; return; }
           linkTrack("linked");

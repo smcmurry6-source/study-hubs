@@ -27,7 +27,7 @@ if (window.shClicks) return;
 var SKIP = /^data-(qid|q|idx|i|pick|choice|choice-idx|answer|opt|n|key|k|id|flag|sh-flag|seq|match|pair|step|card|lec-q)$/;
 function clean(t){ return String(t || "").replace(/\s+/g, " ").trim().slice(0, 48); }
 function nameOf(el){
-var root = el.closest("#shstat-root, .sh-egg, #shstat-panel, #shstat-searchpanel, #shstat-settingspanel, #shstat-flagpanel, #shstat-suggestpanel");
+var root = el.closest("#shstat-root, .sh-egg, #shstat-panel, #shstat-searchpanel, #shstat-flagpanel, #shstat-suggestpanel");
 var prefix = root ? "widget:" : "";
 if (el.id && !/\d{3,}/.test(el.id)) return prefix + "#" + el.id;
 for (var i = 0; i < el.attributes.length; i++){
@@ -64,7 +64,7 @@ function snapshot(hub){
 var day = new Date().toISOString().slice(0, 10), key = "sh_state_sent_" + hub;
 if (ls(key) === day) return;
 try { localStorage.setItem(key, day); } catch (e) {}
-var S = { theme: ls("sh_theme") || "auto", pet: ls("sh_pref_pet") || "on", eggs: ls("sh_pref_eggs") || "on", music: ls("sh_pref_music") || "off",
+var S = { theme: ls("sh_theme") || "auto", pet: ls("sh_pref_pet") || "on", eggs: ls("sh_pref_eggs") || "on",
 size: ls("sh_pref_size") || "default",
 nuke: ls("sh_pref_nuke") || (ls("sh_pref_nuke_alerts") === "off" ? "mine" : "on"), boss: ls("sh_pref_boss") || "on", fairy: ls("sh_pref_fairy") || "on",
 probe: ls("sh_pref_probe") || "on", celebrate: ls("sh_pref_celebrate") || "on", cheers: ls("sh_pref_cheers") || "on",
@@ -423,7 +423,14 @@ wrap.innerHTML = '<div class="sh-inbox-card" role="dialog" aria-modal="true" ari
 '<div class="sh-inbox-list"><div class="sh-inbox-empty">Loading…</div></div></div>';
 document.body.appendChild(wrap);
 function close(){ wrap.remove(); document.removeEventListener("keydown", onKey); try { if (opener && opener.focus) opener.focus(); } catch (e) {} }
-function onKey(e){ if (e.key === "Escape") close(); }
+function onKey(e){
+if (e.key === "Escape") { close(); return; }
+if (e.key !== "Tab") return;
+var card = wrap.querySelector(".sh-inbox-card"), a = document.activeElement;
+var f = [].filter.call(card.querySelectorAll("button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])"), function(x){ return !x.disabled && x.getClientRects().length; });
+if (!f.length) return;
+if (!card.contains(a) || (e.shiftKey ? a === f[0] : a === f[f.length - 1])) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+}
 document.addEventListener("keydown", onKey);
 wrap.addEventListener("click", function(e){ if (e.target === wrap) close(); });
 wrap.querySelector(".sh-reply-x").addEventListener("click", close);
@@ -488,12 +495,13 @@ function today(){ var d = new Date(); return d.getFullYear() + "-" + (d.getMonth
 function visitor(){ return ls("sh_visitor_id") || ""; }
 function norm(n){ return String(n || "").trim().toLowerCase(); }
 function noList(){ try { return JSON.parse(ls(NO_KEY) || "[]") || []; } catch (e) { return []; } }
-function rpc(fn, args){
-var sb = C.sb || window.shSupabase || null;
-if (!sb) return Promise.resolve(null);
-try { return sb.rpc(fn, args).then(function(r){ return r && !r.error ? r.data : null; }, function(){ return null; }); }
-catch (e) { return Promise.resolve(null); }
+function call(fn, args){
+var sb = C.sb || window.shSupabase || null, failed = { ok: false, data: null };
+if (!sb) return Promise.resolve(failed);
+try { return sb.rpc(fn, args).then(function(r){ return r && !r.error ? { ok: true, data: r.data } : failed; }, function(){ return failed; }); }
+catch (e) { return Promise.resolve(failed); }
 }
+function rpc(fn, args){ return call(fn, args).then(function(r){ return r.data; }); }
 function blocked(){
 return !!(window.shAutomated || navigator.webdriver) || /mock/.test(String(C.section() || "")) ||
 document.documentElement.classList.contains("sh-touring");
@@ -540,17 +548,33 @@ var back = null, escKey = null;
 function close(){
 if (card) { card.remove(); card = null; }
 if (escKey) { document.removeEventListener("keydown", escKey, true); escKey = null; }
+document.removeEventListener("keydown", holdTab, true);
 var b = back; back = null;
 try { if (b && b.isConnected) b.focus(); } catch (e) {}
 }
+function controls(){
+return card ? [].filter.call(card.querySelectorAll("button, a[href], input"), function(x){ return !x.disabled && x.getClientRects().length; }) : [];
+}
+function holdTab(e){
+if (e.key !== "Tab" || !card) return;
+var f = controls(), a = document.activeElement, inside = card.contains(a);
+if (!f.length) { e.preventDefault(); return; }
+if (!inside || (e.shiftKey ? a === f[0] : a === f[f.length - 1])) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+}
+function focusIn(sel){
+setTimeout(function(){ try { var f = card && (card.querySelector(sel || "") || controls()[0]); if (f) f.focus(); } catch (e) {} }, 30);
+}
+var SLOW = "The server was slow just now, so nothing changed. Try the same code again in a minute.";
 function redeem(code, msg, tr){
 tr = tr || track;
 code = String(code || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
 if (code.length !== 6) { msg.textContent = "Codes are 6 letters and numbers."; return; }
 if (redeem.busy) return;
 redeem.busy = true; msg.textContent = "Linking…";
-rpc("redeem_link_code", { p_code: code, p_visitor: visitor() }).then(function(id){
+call("redeem_link_code", { p_code: code, p_visitor: visitor() }).then(function(r){
+var id = r.data;
 redeem.busy = false;
+if (!r.ok) { tr("busy"); msg.textContent = SLOW; return; }
 if (!id) { tr("fail"); msg.textContent = "That code didn’t work. Codes last 10 minutes; make a fresh one and try again."; return; }
 if (id === visitor()) { msg.textContent = "This device is already linked to that one."; return; }
 tr("linked");
@@ -565,11 +589,13 @@ setTimeout(function(){ location.reload(); }, 900);
 }
 function shell(title, html){
 css();
+if (!back) back = document.activeElement || null;
 card = document.createElement("div");
 card.className = "sh-la";
 card.innerHTML = '<div class="sh-la-card" role="dialog" aria-modal="true" aria-labelledby="sh-la-h">' +
 '<button class="sh-la-x" type="button" aria-label="Close">&times;</button><h3 id="sh-la-h">' + title + '</h3><div class="sh-la-body">' + html + '</div></div>';
 document.body.appendChild(card);
+document.addEventListener("keydown", holdTab, true);
 return card.querySelector(".sh-la-body");
 }
 function wireEnter(tr){
@@ -587,11 +613,14 @@ var body = shell("Link this device?",
 '<p>This links this device to the one that sent the link, so they share one rank, streak, trophy case and question progress. Whatever this device has done so far moves over too.</p>' +
 '<div class="sh-la-row"><button type="button" class="sh-la-btn is-main" data-la="url-go">Link this device</button><button type="button" class="sh-la-btn" data-la="url-no">Not this device</button></div>' +
 '<div class="sh-la-msg" aria-live="polite"></div>');
+escKey = function(e){ if (e.key === "Escape") { e.stopPropagation(); close(); } };
+document.addEventListener("keydown", escKey, true);
 card.addEventListener("click", function(e){
 var b = e.target.closest("[data-la]"), a = b && b.getAttribute("data-la");
 if (e.target === card || e.target.closest(".sh-la-x") || a === "url-no") { close(); return; }
 if (a === "url-go") redeem(code, body.querySelector(".sh-la-msg"));
 });
+focusIn('[data-la="url-go"]');
 }
 function share(code, out, fromCard){
 var url = ROOT + "?link=" + code;
@@ -613,6 +642,7 @@ var body = shell("Is this your other device?",
 '<div class="sh-la-step sh-la-first"><b>Have a code from your other device?</b>' + ENTER + '<div class="sh-la-msg" aria-live="polite"></div></div>' +
 '<button type="button" class="sh-la-later" data-la="later">Not now</button>');
 wireEnter();
+focusIn('[data-la="yes"]');
 escKey = function(e){ if (e.key === "Escape") { e.stopPropagation(); ls(LATER_KEY, String(Date.now())); close(); } };
 document.addEventListener("keydown", escKey, true);
 card.addEventListener("click", function(e){
@@ -623,6 +653,7 @@ var l = noList(); if (l.indexOf(norm(name)) < 0) l.push(norm(name));
 ls(NO_KEY, JSON.stringify(l.slice(-20))); track("no");
 body.innerHTML = '<p>Got it. You both show as <b>' + esc(name) + '</b> on the leaderboards; you can pick a different name any time by tapping your name.</p>' +
 '<div class="sh-la-row"><button type="button" class="sh-la-btn is-main" data-la="done">OK</button></div>';
+focusIn('[data-la="done"]');
 return;
 }
 if (a === "done") { close(); return; }
@@ -641,6 +672,7 @@ if (!c) { big.textContent = "—"; card.querySelector(".sh-la-out").textContent 
 track("code");
 big.textContent = c.slice(0, 3) + " " + c.slice(3);
 btn.disabled = false; btn.setAttribute("data-code", c);
+if (!card.contains(document.activeElement)) try { btn.focus(); } catch (err) {}
 });
 return;
 }
@@ -655,7 +687,7 @@ if (!name || !v || !C.sb || card || blocked()) return;
 if (noList().indexOf(norm(name)) >= 0) return;
 if (!fromSave) {
 if (Date.now() - (+ls(LATER_KEY) || 0) < 3 * 864e5) return;
-if (document.querySelector(".survey, .sh-inbox, .sh-name-dlg, .name-dlg, #sh-drill:not([hidden])")) { setTimeout(function(){ check(name, false); }, 30000); return; }
+if (document.querySelector(".survey, .sh-inbox, .sh-name-dlg, .name-dlg")) { setTimeout(function(){ check(name, false); }, 30000); return; }
 ls(DAY_KEY, today());
 }
 setTimeout(function(){
@@ -1185,7 +1217,10 @@ pop.innerHTML = '<div class="sh-flair-card" role="dialog" aria-modal="true" aria
 list.map(function(x){ return '<li><span class="sh-flair-m">' + medalSvg(x.lvl, 40, x.hub) + '</span><span><b>' + esc(hubName(x.hub)) + '</b><small>' + MASTERY[x.lvl - 1].n + ' mastery · ' + Math.round(MASTERY[x.lvl - 1].pct * 100) + '%</small></span></li>'; }).join("") +
 '</ul><button type="button" class="sh-flair-x">Close</button></div>';
 function close(){ pop.remove(); document.removeEventListener("keydown", key, true); try { if (back && back.focus) back.focus(); } catch (e) {} }
-function key(e){ if (e.key === "Escape") { e.stopPropagation(); close(); } }
+function key(e){
+if (e.key === "Escape") { e.stopPropagation(); close(); return; }
+if (e.key === "Tab") { var x = pop.querySelector(".sh-flair-x"); if (x) { e.preventDefault(); x.focus(); } }
+}
 pop.addEventListener("click", function(e){ if (e.target === pop || e.target.closest(".sh-flair-x")) close(); });
 document.addEventListener("keydown", key, true);
 document.body.appendChild(pop);
@@ -3566,13 +3601,21 @@ talk(fill(deal("long", LONG_SESSION), { m: mins }), "do-wave", 8000);
 }, 60000);
 }
 function dialog(html, cls){
-var d = document.createElement("div");
+var d = document.createElement("div"), back = document.activeElement;
 d.className = "shpet shpet-dlg" + (cls ? " " + cls : "");
 d.innerHTML = '<div class="shpet-card" role="dialog" aria-modal="true">' + html + '</div>';
+var h = d.querySelector("h3"); if (h) { h.id = "shpet-dlg-h"; d.firstChild.setAttribute("aria-labelledby", h.id); }
 document.body.appendChild(d);
-d.addEventListener("keydown", function(e){ if (e.key === "Escape") d.remove(); });
-d.addEventListener("click", function(e){ if (e.target === d || e.target.closest(".shpet-x")) d.remove(); });
-setTimeout(function(){ var f = d.querySelector("input, .shpet-go"); if (f) try { f.focus(); } catch (e) {} }, 40);
+d.close = function(){ d.remove(); try { if (back && back.isConnected && back.focus) back.focus(); } catch (e) {} };
+d.addEventListener("keydown", function(e){
+if (e.key === "Escape") { d.close(); return; }
+if (e.key !== "Tab") return;
+var f = [].filter.call(d.querySelectorAll("button, a[href], input"), function(x){ return !x.disabled && x.getClientRects().length; });
+if (!f.length) return;
+if (e.shiftKey ? document.activeElement === f[0] : document.activeElement === f[f.length - 1]) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+});
+d.addEventListener("click", function(e){ if (e.target === d || e.target.closest(".shpet-x")) d.close(); });
+setTimeout(function(){ var f = d.querySelector("input, .shpet-go") || d.querySelector(".shpet-x, button"); if (f) try { f.focus(); } catch (e) {} }, 40);
 return d;
 }
 function track(k){ try { if (window.shTrack) window.shTrack(k); } catch (e) {} }
@@ -3594,7 +3637,7 @@ var d = dialog('<button class="shpet-x" type="button" aria-label="Close">&times;
 d.addEventListener("click", function(e){
 var b = e.target.closest("[data-p]");
 if (b) { setPref(b.getAttribute("data-p")); d.querySelectorAll("[data-p]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); }); return; }
-if (e.target.closest("[data-off]")) { d.remove(); setPref("off"); return; }
+if (e.target.closest("[data-off]")) { d.close(); setPref("off"); return; }
 });
 }
 function setPref(v){

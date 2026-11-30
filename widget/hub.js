@@ -191,7 +191,9 @@
 
   /* ---------- the content ---------- */
   var AUDIO_OFF = false;   // core.json's "audio": "off" (setCore)
-  var CORE = null, QS = null, QBY = {}, QBL = {}, LECS = [], LBY = {}, GROUPS = null, IDX = [], NOTES = null, STUDY = null, FIG = null, ARC = null;
+  /* the lookups by id take ids from the address too (#notes/<lecture>): with no prototype, so "constructor" or "toString"
+     there finds nothing, as a made-up id does, instead of Object's own functions (2026-11-30) */
+  var CORE = null, QS = null, QBY = Object.create(null), QBL = Object.create(null), LECS = [], LBY = Object.create(null), GROUPS = null, IDX = [], NOTES = null, STUDY = null, FIG = null, ARC = null;
   var EXAM = null, EXAM_LECS = {}, REVIEW = {};
   var memo = {};
   function getJSON(name){

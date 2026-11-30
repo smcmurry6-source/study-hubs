@@ -529,7 +529,11 @@
       list.map(function(x){ return '<li><span class="sh-flair-m">' + medalSvg(x.lvl, 40, x.hub) + '</span><span><b>' + esc(hubName(x.hub)) + '</b><small>' + MASTERY[x.lvl - 1].n + ' mastery · ' + Math.round(MASTERY[x.lvl - 1].pct * 100) + '%</small></span></li>'; }).join("") +
       '</ul><button type="button" class="sh-flair-x">Close</button></div>';
     function close(){ pop.remove(); document.removeEventListener("keydown", key, true); try { if (back && back.focus) back.focus(); } catch (e) {} }
-    function key(e){ if (e.key === "Escape") { e.stopPropagation(); close(); } }
+    function key(e){
+      if (e.key === "Escape") { e.stopPropagation(); close(); return; }
+      /* it says aria-modal: Tab stays on its Close button, its one control */
+      if (e.key === "Tab") { var x = pop.querySelector(".sh-flair-x"); if (x) { e.preventDefault(); x.focus(); } }
+    }
     pop.addEventListener("click", function(e){ if (e.target === pop || e.target.closest(".sh-flair-x")) close(); });
     document.addEventListener("keydown", key, true);
     document.body.appendChild(pop);
