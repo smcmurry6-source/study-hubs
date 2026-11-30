@@ -32,7 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
-- **2026-11-30 (the engine: case sets, the boards brief T-10, Claude Code, #NNN)** — INBDE-style case sets on the hub
+- **2026-11-30 (the engine: case sets, the boards brief T-10, Claude Code, #590)** — INBDE-style case sets on the hub
   engine, **off by default**: only a hub whose `core.json` has `cases` shows them, and no hub on `main` does yet (the
   boards hub will be the first; [the task](vault/tasks/2026-11-22-boards-onto-the-engine.md)). A case is one patient box
   (`box` rows, optional `stim` figures or a drawn `pcase`) and two to six questions that carry `case`

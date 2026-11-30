@@ -282,7 +282,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [x] **Boards: the T-06 brief's `--out` command** (2026-11-25, T-07, #562): `docs/boards/tasks/T-06.md` on `claude/boards-hub`
   still says `--out /tmp/boards-medcx/index.html`; since T-07, `--out` takes a folder (`--out /tmp/boards-medcx`, which gets
   `content/` and `game/`). Fix it in the next PR that touches that brief. Fixed with the INBDE-only change (#574).
-- [ ] **Boards: T-10 (case sets) is on `main`** (2026-11-30, #NNN): when `main` is next merged into `claude/boards-hub`,
+- [ ] **Boards: T-10 (case sets) is on `main`** (2026-11-30, #590): when `main` is next merged into `claude/boards-hub`,
   mark T-10 done in `docs/boards/` there (its brief and `NEXT.md`); merge `tools/ci/smoke.js`'s Cases walk with that
   branch's `firstHub` by hand (the walk already picks the first hub with cases, else one with a lecture of three
   multiple-choice questions); and once a unit is published with cases, check that `node tools/build-boards.js` passes the

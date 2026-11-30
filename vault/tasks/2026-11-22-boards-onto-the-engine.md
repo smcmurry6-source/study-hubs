@@ -72,7 +72,7 @@ engine reach it without a second copy.
   - Left: the four foundation units' component (Sam's call), the T-06 brief's `--out` command, and the shared-tool changes
     to bring to `main` (the inbox).
   - Next: T-08 to T-12 and T-14.
-- 2026-11-30: **T-10 (case sets) into `main`** (#NNN), off by default: a hub shows them only with `cases` in its
+- 2026-11-30: **T-10 (case sets) into `main`** (#590), off by default: a hub shows them only with `cases` in its
   `core.json`, and none on `main` has any.
   - A case's question shows the case's box and "Same patient · n of m" on any card (`pboxHTML` in `widget/hub-bank.js`).
   - The bank's **Cases** set (`#questions/cases`, `widget/case-sets.js` + `.css`) asks a case's questions in order with no
