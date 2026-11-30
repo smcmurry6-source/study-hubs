@@ -1696,7 +1696,7 @@ function lint(hub, A){
                   panel: !!document.querySelector('.bank-main .qbar'), ans: window.__csAns.length, verdict: !!document.querySelector('.cs .verdict'), go: !!document.querySelector('.cs [data-cs=next]:disabled, .cs [data-cs=finish]:disabled'),
                   y: c ? Math.round(c.getBoundingClientRect().top + scrollY) : -1, w: document.documentElement.scrollWidth - innerWidth }; });
               const bad = [];
-              if (!new RegExp(`\\b${i + 1} of ${n}\\b`).test(st.n || '')) bad.push(`it says "${st.n}"`);
+              if (!new RegExp(`\\b${i + 1}\\s+of\\s+${n}\\b`).test(st.n || '')) bad.push(`it says "${st.n}"`);
               if (st.box !== 1 || st.own) bad.push('the box should be drawn once, above the card, not inside it');
               if (st.panel) bad.push('the filter panel is drawn above the case');
               if (st.ans || st.verdict) bad.push('an answer was recorded or shown before the last question');
@@ -1709,7 +1709,7 @@ function lint(hub, A){
               if (i === 1 && n > 2) {
                 await page.reload(); await page.waitForSelector('.cs [data-csq] .qcard', { timeout: 15000 }).catch(() => null);
                 const back = await page.evaluate(() => (document.querySelector('.cs [data-csq] .qcard .qc-n') || {}).textContent || '');
-                if (!new RegExp(`\\b2 of ${n}\\b`).test(back)) problems.push(`${name} (${label}): after a reload on question 2 the case opened at "${back}", not question 2`);
+                if (!new RegExp(`\\b2\\s+of\\s+${n}\\b`).test(back)) problems.push(`${name} (${label}): after a reload on question 2 the case opened at "${back}", not question 2`);
                 await page.click('.cs [data-csq] .qcard .ch >> nth=0'); await page.waitForTimeout(150);
               }
               await page.click('.cs [data-cs=next], .cs [data-cs=finish]'); await page.waitForTimeout(500);
