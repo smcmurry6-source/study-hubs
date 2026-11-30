@@ -304,3 +304,24 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [ ] **Ask Timmy: an exam with no date yet says its note** (2026-11-30, T-09, #585): `supabase/functions/timmy/core.js`'s
   exam facts write "INBDE: date not set" for an exam without `date`; with `core.json`'s `examNote` they could say "INBDE
   ~Aug 2028". Before boards goes live (T-15). A change there redeploys Ask Timmy after its merge (`tools/timmy/test.mjs`).
+- [ ] **Apply `migration_v105.sql`, the rolling answer store** (2026-11-30, T-13, #PR_NUM): after the merge, at 1-5 am Central,
+  by the session handling the merging ([run-sql-on-the-live-database](../how-to/run-sql-on-the-live-database.md)): three
+  tables, three new functions, a trigger and fourteen replacements, nothing read or rewritten. Check the fourteen bodies
+  before (against `supabase/schema.sql`) and after (against the file), that the three tables have RLS on and no anon access,
+  and `select sh_retention_run()->'counts'->>'answers_folded'` (0: boards isn't on the site). Then, in that PR: append it to
+  `supabase/schema.sql`, take it off `supabase/pending-migrations.txt`, and tick package 3's box in
+  [the plan for years](2026-11-22-sustainable-for-years.md) and its box in [the engine task](2026-11-22-boards-onto-the-engine.md).
+- [ ] **Boards: after T-13, on `claude/boards-hub`** (2026-11-30, #PR_NUM): mark T-13 done in `docs/boards/NEXT.md`, with
+  its one change from `docs/boards/tasks/T-13.md`: the answer save reads `item_state` and doesn't write it on every answer
+  (the nightly fold writes it; [game-server](../reference/game-server.md)). Nothing in the branch's files needs to change
+  for it: `rolling_hubs` already lists `boards`.
+- [ ] **A rolling hub's whole history for `get_my_answers`** (2026-11-30, T-13, #PR_NUM): `get_my_answers` still returns only
+  the answers kept (the last 30 days on boards), so Ask Timmy's "What should I study tonight?" on the dashboard
+  (`widget/ask.js`'s `serverSeen`) misses boards' older tries on a device that hasn't opened the hub, and so does
+  `widget/v3.js`'s fallback (only when `get_my_answers_since` is missing, which it isn't on the live database). Before boards
+  goes live (T-15): read `get_my_answers_since` with no cursor there and add its `items`, as `widget/v3.js` does.
+- [ ] **Boards' page coming down** (about August 2028; 2026-11-30, T-13, #PR_NUM): a rolling hub is never packed as a down hub
+  (`sh_pack_answers` refuses it), and the recap and retrospective (`get_hub_recap`, `tools/retro.sql`) read its answers, which
+  hold 30 days. First make the recap and run the retrospective with the folded part added (`xp_daily`, `item_state`), then
+  take it off `rolling_hubs` and pack it: `answers_packed` from `item_state` and `xp_daily`, the `roll:` rows renamed
+  `pack:`, as `migration_v96` packs a hub ([game-server](../reference/game-server.md)).

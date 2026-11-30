@@ -36,7 +36,9 @@
 --   - Linking devices moves both tables (a trigger on visitor_links, which redeem_link_code inserts into before its one
 --     rebuild): counts added, the later answer and the later day's schedule kept (on the same day, the linked device's:
 --     >=, not >, so a same-day change isn't dropped; #97's bug). Its 'roll:' award rows move with the other awards (distinct
---     keys).
+--     keys). A question both devices first got right in their folded answers pays its 10 once, as a link before the fold
+--     replays it: the later first right answer is paid again as a repeat (2 for 10, with its boost), taken off a 'roll:' row
+--     (item_state keeps each question's first right try: when, its base and its XP).
 --   - Not added (they read the last 30 days of a rolling hub, which is what they're for): question health (qh_report,
 --     question_events), the retries report (sh_insight_retries), yesterday's misses, the eve boss, the ring, a mock's finish.
 --     get_my_answers (the dashboard's ring, Ask Timmy's page) is the last 30 days too: a to-do in vault/tasks/inbox.md.
@@ -45,6 +47,10 @@
 --   - Rows that cross the fold's line (midnight 30 days back): the replay's 2-second rule and 30-a-minute count see only
 --     the answers left, so a rebuild could pay a wrong answer sent within 2 seconds after midnight that the live call didn't;
 --     a page answers one question at a time, and nothing else crosses a day.
+--   - Link my devices after the fold, on a day both devices studied the hub more than 30 days back: a link before the fold
+--     replays the two devices' answers together, so a day on which neither reached 20 answers but both together did pays
+--     its 20th-answer award, and two answers from different devices within 2 seconds of each other count as fast. After the
+--     fold the folded days keep what each device's answers paid (as a packed hub's do, migration_v96).
 --
 --   1. rolling_hubs, item_state, xp_daily (admin-only, no policies, like every per-person table).
 --   2. sh_roll_due(hub, before day) and sh_roll_fold(hub, before day, max, apply): folds the hub's answers on Central days
