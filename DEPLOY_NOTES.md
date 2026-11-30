@@ -51,8 +51,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   each keeps Tab and Shift+Tab on its own controls, takes focus when it opens and gives it back when it closes, and
   Timmy's checkup is named by its heading. Bundles rebuilt, `sw.js` `sh-v84`, the About page's Link my devices entry and
   Ask Timmy's site help. Left, in [the inbox](vault/tasks/inbox.md): two more dialogs with the same bug (the dashboard's
-  name window and Settings, Ask Timmy on a phone), focus after a tour, `#more/arcade` on a hub without one, and ticking
-  the evaluation's box once #578 merges.
+  name window and Settings, Ask Timmy on a phone), focus after a tour and `#more/arcade` on a hub without one; in [the
+  evaluation](vault/tasks/2026-11-27-site-evaluation.md), its other two small bugs.
 - **2026-11-29 (migration_v104 applied, Claude Code)** — At about 11:53 UTC (5:53 am Central), through the connector in one call,
   from the file at dc97e59, once the site served #581's five set files and `sw.js` sh-v83, so no daily pick shows a piece before
   its drawing. None of the 40 ids were there before; after, 308 catalog rows, eleven collections of 8 (12,670-14,020 crowns for

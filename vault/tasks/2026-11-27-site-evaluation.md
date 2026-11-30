@@ -139,10 +139,12 @@ edge logs without one failed request.
       refreshes behind it), so a corrected key needs two loads, and "A newer version is live, Reload" reloads the old
       copy. Pages wait for the network to fail before using the cache on a weak signal. A first hub visit moves about
       1.6 MB compressed, the notes and questions whole.
-- [ ] Small bugs seen: `#notes/constructor` ends in the offline message; searching "amp", "lt" or "quot" shows broken
-      entities; `admin_cache` still keeps two down hubs' question health; the old-hub `ANSWERED` branches in
-      `widget/hub.js` are dead; five dialogs say `aria-modal` without holding focus (`replies.js`, `v3.js`,
-      `linkask.js`, `pet.js`, `ranks.js`).
+- [x] Small bugs seen: `#notes/constructor` ends in the offline message; searching "amp", "lt" or "quot" shows broken
+      entities; five dialogs say `aria-modal` without holding focus (`replies.js`, `v3.js`, `linkask.js`, `pet.js`,
+      `ranks.js`). (#PRNUM: the id lookups have no prototype, the search marks before it escapes, and the five dialogs keep
+      Tab inside and give focus back; two more with the same bug went in [the inbox](inbox.md).)
+- [ ] Small bugs seen: `admin_cache` still keeps two down hubs' question health; the old-hub `ANSWERED` branches in
+      `widget/hub.js` are dead.
 
 ### 7. If Sam steps away
 
@@ -153,5 +155,7 @@ edge logs without one failed request.
 ## Log
 
 - 2026-11-27: written by the session that ran the evaluation (Claude Code). Vault only; no code changed.
+- 2026-11-30: section 6's small-bugs box split; three of its five fixed in #PRNUM (the package "Widget tidy-up and small
+  bugs"), `admin_cache`'s two down hubs and the dead `ANSWERED` branches left open.
 
 ## Outcome

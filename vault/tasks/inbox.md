@@ -133,10 +133,6 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [ ] **`#more/arcade` on a hub without an arcade says "Couldn't load the arcade. Check your connection."** (2026-11-30, seen in
   #PRNUM): Review of Systems has no `content/arcade.js`, so a typed or old link to its arcade blames the connection. Send it
   to More, as an unknown `#more/<page>` does.
-- [ ] **When #578 merges: mark three of the evaluation's small bugs done** (2026-11-30): its section 6's last box
-  (`vault/tasks/2026-11-27-site-evaluation.md`, on #578's branch until then) lists five; #PRNUM fixed `#notes/constructor`, the
-  search's broken entities and the five `aria-modal` dialogs. Split the box: those three ticked with #PRNUM, `admin_cache`'s two
-  down hubs and the dead `ANSWERED` branches in `widget/hub.js` left open.
 - [ ] **Read Link my devices' times a week after `migration_v103` is applied** (2026-11-25, #563): before it, the 7 links
   that finished from 2026-11-18 took 2.0 s on average (2.7 s at most) and the logs held 24 timeouts. A week after: the
   week's calls and mean time (`select calls, total_exec_time, max_exec_time from extensions.pg_stat_statements where
