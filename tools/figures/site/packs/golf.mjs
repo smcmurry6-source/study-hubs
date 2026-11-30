@@ -98,7 +98,7 @@ export function pack(T){
         var DK = { top: sn ? "#F4F8FC" : K.woodLight, left: K.wood, right: K.woodShade }, yd = 8.45;
         s += box(X0, Y1, 0, X1 - X0, yd - Y1, dz, DK, { sw: 1.6, si: 1 });
         if (!sn) for (i = 1; i < 13; i++) s += L(D([[X0 + i * .446, Y1, dz], [X0 + i * .446, yd, dz]], true), .6, K.woodShade, .7);
-        s += box(4.85, yd, 0, 1.3, .26, .19, DK, { sw: 1.3, si: .8 }) + box(4.85, yd + .26, 0, 1.3, .24, .1, DK, { sw: 1.3, si: .8 });
+        s += box(4.7, yd, 0, 1.6, .26, .19, DK, { sw: 1.3, si: .8 }) + box(4.7, yd + .26, 0, 1.6, .24, .1, DK, { sw: 1.3, si: .8 });
         /* the front wall under the veranda: the door, with its two lights and a tooth for a knocker */
         s += FO(wy(4.77, 6.03, dz, dz + 2.53), WHT, 1.3) + FO(wy(4.85, 5.95, dz, dz + 2.45), tr.c, 1.5);
         var glass = wy(4.98, 5.34, dz + 1.38, dz + 2.24) + wy(5.46, 5.82, dz + 1.38, dz + 2.24);
@@ -121,14 +121,13 @@ export function pack(T){
         /* the railings: balusters between a top and a bottom rail, open at the steps; flower boxes hang on the outer bays */
         var py = 8.33, rail = function(a, b){
           var g = "", bal = "";
-          for (var x = a + .2; x < b - .05; x += .2) bal += D([[x, py, dz + .1], [x, py, dz + .78]], true);
+          for (var x = a + .22; x < b - .08; x += .22) bal += D([[x, py, dz + .1], [x, py, dz + .78]], true);
           g += L(bal, 1.9) + L(bal, .9, WHT);
           return g + rod(D([[a, py, dz + .8], [b, py, dz + .8]], true), 1.5, WHT) + rod(D([[a, py, dz + .12], [b, py, dz + .12]], true), 1.1, WHT);
         };
         var sideBal = ""; for (i = 1; i < 4; i++) sideBal += D([[X1 - .07, Y1 + i * .21, dz + .1], [X1 - .07, Y1 + i * .21, dz + .78]], true);
         s += L(sideBal, 1.9) + L(sideBal, .9, WSH) + rod(D([[X1 - .07, Y1, dz + .8], [X1 - .07, py, dz + .8]], true), 1.5, WSH);
-        s += rail(2.72, 4.05) + rail(4.05, 4.8) + rail(6.2, 7.05) + rail(7.05, 8.28);
-        [[4.8, .9], [6.2, .9]].forEach(function(t){ s += box(t[0] - .06, py - .06, dz, .12, .12, t[1], { top: WHT, left: WHT, right: WSH }, { sw: 1.2, si: .7 }); q = P(t[0], py, dz + t[1]); s += circ(q[0], q[1] - 1.2, 1.5, WHT, .8); });
+        s += rail(2.72, 4.05) + rail(7.05, 8.28);
         var fl = ["#FF8FB1", "#FFE27A", "#B08CFF", "#FF7A5C", "#FFFFFF"];
         [[2.92, 3.86], [7.24, 8.1]].forEach(function(t, k){
           s += box(t[0], py + .08, dz + .4, t[1] - t[0], .2, .24, { top: K.soilShade, left: tr.c, right: tr.s }, { sw: 1.2, si: .7 });
@@ -174,7 +173,7 @@ export function pack(T){
         s += T.tinyTooth(q[0], q[1] - 16.6, .86, GOLD[0]) + L("M" + m(q[0] - 2.2, q[1] - 19.4) + " q.5 -1.2 1.6 -1.4", .8, "#FFFFFF", .85);
         if (u.flag) s += T.flagOn(2.75, ym, zr - .05, 2);
         /* tee markers by the foot of the steps: a white ball on a peg each side */
-        [[4.62, 9.02], [6.38, 9.02]].forEach(function(t){ q = P(t[0], t[1], 0); s += L("M" + m(q[0], q[1]) + " v-4.4", 2.6) + L("M" + m(q[0], q[1]) + " v-4.4", 1.1, RED[0]) + ball(q[0], q[1] - 6, 2.3, .8); });
+        [[4.48, 9.05], [6.52, 9.05]].forEach(function(t){ q = P(t[0], t[1], 0); s += L("M" + m(q[0], q[1]) + " v-4.4", 2.6) + L("M" + m(q[0], q[1]) + " v-4.4", 1.1, RED[0]) + ball(q[0], q[1] - 6, 2.3, .8); });
         if (n) lights += T.firefly(128, 152, .3) + T.firefly(284, 134, 1.4);
         return { body: s, lights: lights };
       }
@@ -274,7 +273,7 @@ export function pack(T){
         /* set by hand round the yard: [x, y on the plot, what, size] */
         var out = [];
         [[-3.1, 8.5, "tree", 1], [-2.2, 12.6, "bunker", .9], [12.6, -2.1, "pines", 1], [17.2, 2.4, "tree", .9], [18.6, 7.4, "green", 1], [16.8, 15.9, "rake", 1], [9, 19.5, "pond", 1], [3.3, 17.6, "tree", .8],
-          [20.6, 12.2, "pines", .9], [13.2, 19.3, "bunker", .7], [-2.6, 15.8, "pines", .8]].forEach(function(q, i){
+          [20.6, 12.2, "pines", .9], [13.2, 19.3, "bunker", .7]].forEach(function(q, i){
           var a = P(q[0], q[1], 0), sx = a[0], sy = a[1], k = q[3], s;
           if (!on(sx, sy, q[0], q[1])) return;
           if (q[2] === "tree") s = roundTree(sx, sy, k, o, 50 + i);
@@ -297,16 +296,18 @@ export function pack(T){
   function kidney(k, dx, dy){
     var out = [];
     for (var i = 0; i < 40; i++){
-      var th = i / 40 * Math.PI * 2, dd = Math.atan2(Math.sin(th - .5), Math.cos(th - .5)), r = 1.36 * k * (1 - .36 * Math.exp(-dd * dd / .3));
-      out.push([1.72 + (dx || 0) + Math.cos(th) * r * 1.16, 1.75 + (dy || 0) + Math.sin(th) * r, 0]);
+      var th = i / 40 * Math.PI * 2, dd = Math.atan2(Math.sin(th - .5), Math.cos(th - .5)), r = 1.42 * k * (1 - .46 * Math.exp(-dd * dd / .2));
+      out.push([1.72 + (dx || 0) + Math.cos(th) * r * 1.12, 1.75 + (dy || 0) + Math.sin(th) * r, 0]);
     }
     return out;
   }
   function blob(cx, cy, rx, ry, n){ var out = []; for (var i = 0; i < (n || 20); i++){ var th = i / (n || 20) * Math.PI * 2; out.push([cx + Math.cos(th) * rx * (1 + .12 * Math.sin(th * 3 + 1)), cy + Math.sin(th) * ry * (1 + .1 * Math.cos(th * 2)), 0]); } return out; }
-  var PG = { cup: [1.02, 1.5], ball: [1.6, 2.15], bk: [3.02, 2.42] };
+  var PG = { cup: [1.0, 1.42], ball: [1.55, 2.1], bk: [3.0, 2.56] };
   function greens(o){ return o.snow ? ["#9CC6A0", "#C9E6C4", "#7FAE86"] : o.night ? ["#4E8E54", "#74B870", "#3C7446"] : ["#62B25C", "#B4E89C", "#4A9652"]; }
   /* the golf cart: its body, its roof and its wheels */
   var GC = { x0: .62, x1: 3.0, y0: 1.1, y1: 2.4, zb: .36, zt: .94, zr: 2.6, wr: .3, ax: [1.05, 2.52], cx0: 2.48, zc: 1.16, zn: .9 };
+  /* drawn a fifth bigger than its measures, about the middle of its patch of ground */
+  function cartT(s){ var c = P(1.8, 1.72, 0); return '<g transform="translate(' + m(c[0], c[1]) + ") scale(1.2) translate(" + m(-c[0], -c[1]) + ')">' + s + "</g>"; }
   function cartLamps(){ return [P(GC.x1 + .02, GC.y0 + .28, .68), P(GC.x1 + .02, GC.y1 - .28, .68)]; }
   function cartWheel(x, y, far){
     var C = GC, s = FO(D(ring("y", y - .18, x, C.wr, C.wr, 20)), "#2B2630", 1.2) + FO(D(ring("y", y, x, C.wr, C.wr, 20)), "#3B3644", 1.4);
@@ -376,12 +377,12 @@ export function pack(T){
       draw: function(o){
         var g = greens(o), sn = o.snow, c = sn ? ["#F7FBFF", "#DCE8F2", "#B9CCDD"] : o.night ? ["#BCAC84", "#9A8A66", "#7E704E"] : SAND, s = "", q, i;
         /* the collar of longer grass, then the green itself, a few mower lines on it */
-        s += FO(D(kidney(1.14)), g[0], 1.5) + FO(D(kidney(.94)), g[1], .8);
+        s += FO(D(kidney(1.12)), g[0], 1.5) + FO(D(kidney(.9)), g[1], .8);
         s += L(D([[.5, 1.15, 0], [1.5, .75, 0]], true) + D([[.42, 1.75, 0], [2.3, 1, 0]], true) + D([[.6, 2.35, 0], [1.9, 1.84, 0]], true) + D([[1.2, 2.72, 0], [2.3, 2.3, 0]], true), 2.4, g[0], .28);
         /* the bunker tucked into the dent: sand, its far lip in shade, rake lines, the rake on its edge */
-        s += FO(D(blob(PG.bk[0], PG.bk[1], .64, .52)), c[1], 1.4) + F(D(blob(PG.bk[0] + .07, PG.bk[1] + .07, .53, .42)), c[0]);
+        s += FO(D(blob(PG.bk[0], PG.bk[1], .56, .46)), c[1], 1.4) + F(D(blob(PG.bk[0] + .07, PG.bk[1] + .07, .46, .37)), c[0]);
         q = P(PG.bk[0] + .08, PG.bk[1] + .1, 0); s += L("M" + m(q[0] - 5, q[1]) + " q2.4 -1.4 4.8 0 q2.4 1.4 4.8 0 M" + m(q[0] - 2.4, q[1] + 2.4) + " q2.2 -1.2 4.4 0", .8, c[2], .8);
-        var ra = P(3.3, 2.9, .04), rb = P(2.2, 3.35, .04), hd = "M" + m(ra[0] - 1.2, ra[1] - 3) + " L" + m(ra[0] + 1.4, ra[1] + 2.6);
+        var ra = P(3.3, 3.05, .04), rb = P(2.2, 3.42, .04), hd = "M" + m(ra[0] - 1.2, ra[1] - 3) + " L" + m(ra[0] + 1.4, ra[1] + 2.6);
         s += rod("M" + m(ra[0], ra[1]) + " L" + m(rb[0], rb[1]), 1.1, TAN[1]) + L(hd, 2.8) + L(hd, 1.3, STEEL[1]) + L("M" + m(ra[0] - 1, ra[1] - 2.4) + " l1.8 -.8 M" + m(ra[0] - .2, ra[1] - .6) + " l1.8 -.8 M" + m(ra[0] + .8, ra[1] + 1.4) + " l1.8 -.8", .9);
         /* the cup, the pin and its pennant */
         q = P(PG.cup[0], PG.cup[1], 0);
@@ -391,7 +392,7 @@ export function pack(T){
         q = P(PG.ball[0], PG.ball[1], 0); s += ell(q[0] + .7, q[1] + .4, 2.6, 1, "#1B2A3A", 0, .2) + ball(q[0], q[1] - 1.5, 2.1, .8);
         q = P(.62, 2.72, 0); s += ell(q[0] + .7, q[1] + .4, 2.4, .9, "#1B2A3A", 0, .2) + ball(q[0], q[1] - 1.4, 1.9, .8);
         /* tufts round the collar */
-        [[.2, 2.25], [1.5, 3.42], [2.2, .28], [3.42, 1.25]].forEach(function(t){ q = P(t[0], t[1], 0); s += T.tuft(q[0], q[1], g[2], .7); });
+        [[.12, 2.3], [1.3, 3.46], [2.2, .2], [3.44, 1.2]].forEach(function(t){ q = P(t[0], t[1], 0); s += T.tuft(q[0], q[1], g[2], .7); });
         return s;
       },
       bits: function(o){
@@ -431,7 +432,7 @@ export function pack(T){
         s += post(1.12, C.y0 + .05, C.zt, C.zr) + post(2.54, C.y0 + .05, C.zc, C.zr);
         /* the two bags on the back, a rail behind them */
         s += rod(D([[C.x0 + .02, C.y0 + .1, 1.36], [C.x0 + .02, C.y1 - .1, 1.36]], true) + D([[C.x0 + .02, C.y0 + .1, C.zt], [C.x0 + .02, C.y0 + .1, 1.36]], true) + D([[C.x0 + .02, C.y1 - .1, C.zt], [C.x0 + .02, C.y1 - .1, 1.36]], true), 1.1, STEEL[1]);
-        s += cartBag(1.44, NAVY, [[-4.6, -6.4, "i", true], [.4, -9, "w", true], [4.4, -6, "i"]]) + cartBag(2.1, RED, [[-4.4, -7, "c", true], [.8, -9.6, "i"], [4.8, -5.6, "i"]]);
+        s += cartBag(1.36, ["#4F86C6", "#3A6AA4"], [[-4.6, -6.4, "i", true], [.4, -9, "w", true], [4.4, -6, "i"]]) + cartBag(2.14, RED, [[-4.4, -7, "c", true], [.8, -9.6, "i"], [4.8, -5.6, "i"]]);
         /* the bench: its back, then the cushion, a seam down the middle of each */
         s += box(1.12, C.y0 + .06, C.zt, .16, wd - .12, .8, seat, { sw: 1.3, si: .8 }) + box(1.26, C.y0 + .06, C.zt, .56, wd - .12, .17, seat, { sw: 1.3, si: .8 });
         s += L(D([[1.28, C.y0 + wd / 2, C.zt + .17], [1.82, C.y0 + wd / 2, C.zt + .17]], true) + D([[1.28, C.y0 + wd / 2, C.zt + .17], [1.28, C.y0 + wd / 2, C.zt + .8]], true), .8, TAN[2]);
@@ -456,13 +457,13 @@ export function pack(T){
           var fd = ring("y", C.y1 + .03, x, C.wr, C.wr + .11, 10, 0, 180);
           s += cartWheel(x, C.y1 + .2) + L(D(fd, true), 4.4) + L(D(fd, true), 2.4, CREAM[1]);
         });
-        return s;
+        return cartT(s);
       },
-      lights: function(){ return cartLamps().map(function(h){ return T.glowAt(h[0], h[1], 8); }).join(""); },
+      lights: function(){ return cartT(cartLamps().map(function(h){ return T.glowAt(h[0], h[1], 8); }).join("")); },
       bits: function(){
         var C = GC, s = "", h = P(C.x1 + .15, C.y1 + .2, 1.5);
         [C.y0 + .28, C.y1 - .28].forEach(function(y){ var a = P(C.x1 + .05, y, .68), b = P(C.x1 + 1.4, y - .42, 0), c = P(C.x1 + 1.4, y + .42, 0); s += F("M" + m(a[0], a[1]) + " L" + m(b[0], b[1]) + " L" + m(c[0], c[1]) + " Z", "#FFF3C4", .55) + circ(a[0], a[1], 3.2, "#FFFBE0", .8); });
-        return G("tp-hlite", s) + L("M" + m(h[0], h[1]) + " l4 -3 M" + m(h[0] + 1.6, h[1] + 3.4) + " l5 -.8 M" + m(h[0] - 2.4, h[1] - 3) + " l2 -4.4", 1.3, "#FFFFFF", .95);
+        return cartT(G("tp-hlite", s) + L("M" + m(h[0], h[1]) + " l4 -3 M" + m(h[0] + 1.6, h[1] + 3.4) + " l5 -.8 M" + m(h[0] - 2.4, h[1] - 3) + " l2 -4.4", 1.3, "#FFFFFF", .95));
       }
     }
   };
@@ -535,9 +536,9 @@ export function pack(T){
       note: "A white sun visor with a green band and a little tooth badge, his crown showing over the top",
       top: /* the band round his head, a green stripe on it, then the bill out over his eyes and the green under it */
         pr("M45.5 50 Q100 37.6 154.5 50 L155 61 Q100 49 45 61 Z", "#FFFFFF", 3.4) + ln("M46 56.2 Q100 44 154 56.2", GREEN.c, 4) +
-        pr("M46 59.6 Q100 47.6 154 59.6 Q163 64 158.4 68.6 Q100 79.4 41.6 68.6 Q37 64 46 59.6 Z", "#FFFFFF", 3.4) +
-        '<path d="M41.6 68.6 Q100 79.4 158.4 68.6 Q157 72.6 151 72.6 Q100 82.6 49 72.6 Q43 72.6 41.6 68.6 Z" fill="' + GREEN.s + '" stroke="' + INK + '" stroke-width="2.2"' + RJ + "/>" +
-        ln("M54 63.4 Q100 53 146 63.4", "#C9D1D9", 1.2, .9, "3 3") + ln("M58 66 Q76 61 94 59.6", "#FFFFFF", 2.2, .0) +
+        pr("M45 58.6 Q100 46.6 155 58.6 Q171 63 165 69 Q100 82 35 69 Q29 63 45 58.6 Z", "#FFFFFF", 3.4) +
+        '<path d="M35 69 Q100 82 165 69 Q163 73.4 156 73.4 Q100 84.6 44 73.4 Q37 73.4 35 69 Z" fill="' + GREEN.s + '" stroke="' + INK + '" stroke-width="2.2"' + RJ + "/>" +
+        ln("M50 63.6 Q100 53 150 63.6", "#C9D1D9", 1.2, .9, "3 3") + fl("M124 55.4 Q142 58 155 58.6 Q171 63 165 69 Q146 73 126 75 Q132 66 124 55.4 Z", "#1B2A3A", .08) +
         '<circle cx="100" cy="49.6" r="6.4" fill="' + GREEN.c + '" stroke="' + INK + '" stroke-width="2"/>' + T.tinyTooth(100, 49.9, .72, "#FFFFFF") +
         ln("M52 53 Q64 49.6 76 47.6", "#FFFFFF", 1.6, .6),
       say: ["Visor down, eye on the ball. Same focus I bring to flashcards.", "A visor shades my face. Enamel is tough, but it isn't sunscreen.", "Fore! That's golf for heads up. Mine is open wide."]
@@ -548,7 +549,7 @@ export function pack(T){
         /* the argyle: a row of diamonds, half ones under the shoulders, stitch lines through their middles */
         fl(diamond(67, 138, 11, 13, 1.6), GOLD[0]) + fl(diamond(89, 138, 11, 13, 1.6), CREAM[0]) + fl(diamond(111, 138, 11, 13, 1.6), CREAM[0]) + fl(diamond(133, 138, 11, 13, 1.6), GOLD[0]) +
         fl(diamond(67, 112, 11, 13, 1.6), CREAM[0]) + fl(diamond(133, 112, 11, 13, 1.6), CREAM[0]) +
-        ln([45, 67, 89, 111, 133, 155].map(function(c){ return raker(c, 1) + raker(c, -1); }).join(""), NAVY[1], 1.1, 0, "2.4 1.8") +
+        ln([45, 67, 89, 111, 133, 155].map(function(c){ return raker(c, 1) + raker(c, -1); }).join(""), NAVY[1], .9, .85, "2.2 2") +
         fl("M118 120 Q134 118 149.4 110 Q149.6 121 146.6 131 Q140 132 135 143 Q126 151 116 155 Z", "#1B2A3A", .14) +
         /* the ribbed waistband, the shirt in the V, the V's ribbing, the collar's two wings and a button */
         ln("M56.4 133 Q61.4 134.6 66.6 141.4 Q81 152.4 100 153.6 Q119 152.4 133.4 141.4 Q138.6 134.6 143.6 133", VG[1], 5.6) + ln("M56.4 133 Q61.4 134.6 66.6 141.4 Q81 152.4 100 153.6 Q119 152.4 133.4 141.4 Q138.6 134.6 143.6 133", VG[0], 5, 0, "1.3 3") +

@@ -333,7 +333,7 @@ export function pack(T){
     return s;
   }
   /* the drive-in's screen (a board in the plane y = DS.y) and its picture: a sunset over the hills, the tooth hero on one */
-  var DS = { a: .1, b: 3.5, y: 1.0, z0: 1.15, z1: 3.35, pad: .15 };
+  var DS = { a: .1, b: 3.5, y: 1.0, z0: 1.15, z1: 3.5, pad: .24 };
   function feature(w, h){
     var s = R(0, 0, w, h * .3, "#F2735E") + R(0, h * .28, w, h * .24, "#F7935A") + R(0, h * .5, w, h * .22, "#FDBA58") + R(0, h * .7, w, h * .3, "#FFE08A");
     s += circ(w * .3, h * .76, h * .27, "#FFF6CF");
@@ -509,7 +509,6 @@ export function pack(T){
         return p("M49 72 L40 68 L40 80 L49 86 Z", "#EFEADC", O2r) + p("M151 72 L160 68 L160 80 L151 86 Z", "#DCD6C6", O2r) +
           '<path d="' + lL + '" fill="#E5484D" fill-opacity=".58"/><path d="' + lR + '" fill="#22B8DC" fill-opacity=".58"/>' +
           '<path fill-rule="evenodd" d="' + frame + " " + lL + " " + lR + '" fill="#FFFDF6" ' + O3r + "/>" +
-          '<path d="M118 98 L147 98 Q152 97 152 91 L152 74 Q147 90 118 98 Z" fill="#E6E0D2" opacity=".7"/>' +
           ln("M62 77 l7 -3.4 M111 77 l7 -3.4", "#FFFFFF", 2.6, .85) + ln("M49 72 V86 M151 72 V86", INK, 1.2, .5) + T.tinyTooth(100, 73.4, .62, "#FFFFFF");
       })(),
       say: ["Whoa! It's all coming right at me. Good thing it's only plain popcorn.", "Red lens, blue lens, and not one cavity in any dimension.", "Everything pops in 3D. Even my cusps."]
@@ -517,7 +516,7 @@ export function pack(T){
     "directors-megaphone": {
       note: "A tweed flat cap worn backward and a megaphone in his hand",
       face: /* the megaphone: a cone with red bands, a grip under it, held up and out */
-        '<g transform="translate(161 123) rotate(-50)">' +
+        '<g transform="translate(157 125) rotate(-49) scale(1.22)">' +
         ln("M9 5 Q11 17 22 11", INK, 6) + ln("M9 5 Q11 17 22 11", "#3B3442", 2.8) +
         p("M0 -4.4 L37 -14 Q41 0 37 14 L0 4.4 Q-2.6 0 0 -4.4 Z", "#F4ECD8", O3r) + '<path d="M0 1 L37 6 Q39 10 37 14 L0 4.4 Q-1.6 2.6 0 1 Z" fill="#DCD0B4"/>' +
         '<path d="M26.6 -11.3 L32.4 -12.8 Q35.6 0 32.4 12.8 L26.6 11.3 Q29.4 0 26.6 -11.3 Z" fill="' + RED.c + '"/><path d="M5 -5.7 L9 -6.7 Q10.6 0 9 6.7 L5 5.7 Q6.2 0 5 -5.7 Z" fill="' + RED.c + '"/>' +
@@ -526,7 +525,7 @@ export function pack(T){
         p("M-4.4 -3.6 Q-7.4 0 -4.4 3.6 L0 4.4 Q-2.6 0 0 -4.4 Z", RED.s, O2r) + ln("M8 -8.4 L24 -12.4", "#FFFFFF", 2.2, .7) + "</g>",
       top: '<g transform="rotate(-6 100 44)">' +
         /* the bill, pointing back, shows past the crown; then the low wide crown in eight panels, its band and its button */
-        p("M124 20 C138 2 160 2 170 16 C160 20 150 28 144 38 Z", TW[1], O3r) + ln("M138 16 Q152 8 163 13", TW[3], 2, .7) +
+        p("M130 27 C146 13 164 15 172 27 C162 29 152 34 146 43 Z", TW[1], O3r) + ln("M142 24 Q154 18 164 22", TW[3], 2, .7) +
         p("M44 54 C36 32 58 10 100 8 C142 10 164 32 156 54 Q100 42 44 54 Z", TW[0]) +
         '<path d="M100 8 C142 10 164 32 156 54 Q134 49 118 47.4 C124 32 118 16 100 8 Z" fill="' + TW[1] + '"/>' +
         ln("M100 9 C86 20 80 34 82 47 M100 9 C114 20 120 34 118 47 M100 9 C74 14 58 30 54 51 M100 9 C126 14 142 30 146 51", INK, 1.6, .55) +
@@ -559,7 +558,7 @@ export function pack(T){
         '<g transform="translate(34.6 121) rotate(99)">' + p("M-15 -3.8 H5 L8.4 -6.8 H13.6 V6.8 H8.4 L5 3.8 H-15 Q-17.4 0 -15 -3.8 Z", "#4A5368", O3r) + '<path d="M-14 1 H5.4 L8.6 3.4 V6 L5 3.8 H-15 Q-16 2.4 -14 1 Z" fill="#363E52"/>' +
         '<ellipse cx="13.8" cy="0" rx="2.4" ry="6.8" fill="#FFF3B0" ' + O2 + "/>" + p("M-6 -5.6 h6 v2.4 h-6 z", UR[0], O14) + ln("M-11 -1.6 H2", "#8E98AC", 1.6, .8) + "</g>",
       top: /* the chin strap first, then the pillbox: its flat top, its gold band, a loop of braid and a button on top */
-        ln("M63 44 C50 76 58 106 100 120.4 C142 106 150 76 137 44", INK, 3.8) + ln("M63 44 C50 76 58 106 100 120.4 C142 106 150 76 137 44", "#3B3442", 1.6) +
+        ln("M67 46 C59 80 71 108 100 119.6 C129 108 141 80 133 46", INK, 2.4) +
         '<g transform="rotate(-7 100 40)">' +
         p("M64 48 L67 15 Q100 6 133 15 L136 48 Q100 58 64 48 Z", UR[0]) + '<path d="M118 9.6 Q127 11.6 133 15 L136 48 Q128 52 120 53.6 Q124 30 118 9.6 Z" fill="' + UR[1] + '"/>' +
         '<path d="M64 48 L67 15 Q100 6 133 15 L136 48 Q100 58 64 48 Z" fill="none" ' + O4r + "/>" +
