@@ -1228,7 +1228,12 @@ isExamLec = HX.isExamLec, isReview = HX.isReview, needQuestions = HX.needQuestio
 needsFig = HX.needsFig, parse = HX.parse, go = HX.go, lecProgress = HX.lecProgress, srsMisses = HX.srsMisses,
 offlineHTML = HX.offlineHTML, tip = HX.tip, whenWidget = HX.whenWidget;
 var RETRY_GAP = 5, uid = 0;
-function choiceOrder(q){ if (q._ord) return q._ord.slice(); var idx = q.choices.map(function(c, i){ return i; }); return q.fmt === "2stmt" || q.fmt === "tf" || q.fmt === "numbered" ? idx : shuffled(idx); }
+function choiceOrder(q){ if (q._ord) return q._ord.slice(); return q.fmt === "2stmt" || q.fmt === "tf" || q.fmt === "numbered" ? q.choices.map(function(c, i){ return i; }) : arranged(q); }
+function arranged(q){
+var n = q.choices.length, pins = (Array.isArray(q.pin) ? q.pin : []).filter(function(i, k, a){ return i === Math.floor(i) && i >= 0 && i < n && a.indexOf(i) === k; }), rest = [];
+for (var i = 0; i < n; i++) if (pins.indexOf(i) < 0) rest.push(i);
+return (q.fixed ? rest : shuffled(rest)).concat(pins);
+}
 function later(q, n){ return n > 0 && window.shStatements ? window.shStatements.reorder(q, { fresh: n === 1 }) : q; }
 function srcLabel(q){ return (HX.CORE.srcLabel || {})[q.src] || q.src || ""; }
 function verTag(q){
@@ -1279,7 +1284,14 @@ var lines = s.split("\n"), lead = [], stm = [];
 lines.forEach(function(L){ var m = /^\s*(\d+)\.\s+(.*)$/.exec(L); if (m) stm.push([m[1], m[2]]); else if (!stm.length) lead.push(L); else if (stm.length) stm[stm.length - 1][1] += " " + L; });
 return '<p class="qc-stem">' + esc(lead.join(" ").trim()) + '</p><ol class="qc-stmts">' + stm.map(function(x){ return "<li><b>" + x[0] + "</b><span>" + esc(x[1]) + "</span></li>"; }).join("") + "</ol>";
 }
-return '<p class="qc-stem">' + esc(s) + "</p>";
+return '<p class="qc-stem">' + esc(negStem(q, s)) + "</p>";
+}
+var NEG = { except: "EXCEPT", not: "NOT", least: "LEAST" };
+function negStem(q, s){
+var w = NEG[q.fmt]; if (!w || new RegExp("\\b" + w + "\\b").test(s)) return s;
+var re = new RegExp("\\b" + w + "\\b", "gi"), at = -1, m;
+while ((m = re.exec(s))) at = m.index;
+return at < 0 ? s : s.slice(0, at) + w + s.slice(at + w.length);
 }
 function pboxHTML(q){
 var rows = q.pcase && HX.CORE.pcases && window.shCases && window.shCases.boxRows ? window.shCases.boxRows(q, HX.CORE.pcases) : q.pbox;
@@ -1311,7 +1323,7 @@ body = '<form class="qc-typed" data-typed novalidate autocomplete="off"><label c
 '<button class="btn btn-primary" type="submit" data-typecheck disabled>Check</button></div>' +
 '<p class="note qc-typed-n">Small typos are fine.</p></form><div class="qc-typed-res" data-typedres hidden aria-live="polite"></div>';
 } else if (q.type === "mcq" || multi) {
-var order = multi ? shuffled(q.choices.map(function(c, i){ return i; })) : choiceOrder(q);
+var order = multi ? arranged(q) : choiceOrder(q);
 body = (hide ? '<div class="qc-go qc-think" data-thinkrow><button class="btn btn-primary" type="button" data-showch>' + icon("questions", 18) + 'Show the choices</button><span class="note">Think of your answer first, then show the choices.</span></div>' : "") +
 '<ul class="qc-choices' + (tf ? " qc-tf" : "") + '"' + (hide ? " hidden" : "") + '>' + order.map(function(i){
 return '<li><button class="ch' + (multi ? " has-box" : "") + '" type="button" data-i="' + i + '" aria-pressed="false">' + (multi ? mark("box") : "") + '<span class="txt">' + esc(q.choices[i]) + '</span><span class="pct num" aria-hidden="true"></span><span class="st-ic" aria-hidden="true"></span><span class="share" aria-hidden="true"></span></button></li>';
@@ -1444,6 +1456,7 @@ var said = st === "right" ? (isPick ? "right, your pick" : "right") : st === "wr
 if (said) b.querySelector(".txt").insertAdjacentHTML("beforeend", '<span class="sr">, ' + said + "</span>");
 b.setAttribute("aria-disabled", "true");
 }
+function cueHTML(q){ return q.cue ? '<p class="qc-cue">' + icon("hints", 18) + "<span><b>Remember it:</b> " + esc(q.cue) + "</span></p>" : ""; }
 function whyHTML(q, picks, opened, plain){
 if (!q.why || !q.choices) return "";
 var multi = q.type === "multi", ok = function(i){ return multi ? q.correct.indexOf(i) > -1 : i === q.answer; };
@@ -1466,8 +1479,7 @@ var verdict = right ? '<p class="verdict ok">' + icon("check", 26) + 'Right<span
 var order = q.type === "sequence" ? '<ol class="qc-order">' + q.steps.map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" : "";
 var pairs = q.type === "match" ? '<dl class="qc-pairs">' + q.pairs.map(function(p){ return "<div><dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("") + "</dl>" : "";
 var typed = el.__typed, said = typed ? '<p class="qc-ans qc-typed-ans"><b>Answer:</b> ' + esc(q.choices[q.answer]) + "</p>" : "";
-res.innerHTML = verdict + said + figAfterHTML(q) + order + pairs + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" +
-(q.cue && !right ? '<p class="qc-cue">' + icon("hints", 18) + "<span><b>Remember it:</b> " + esc(q.cue) + "</span></p>" : "") +
+res.innerHTML = verdict + said + (right ? "" : cueHTML(q)) + figAfterHTML(q) + order + pairs + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" + HX.refsHTML(q.refs, "card") +
 (q.ref && window.shCases && window.shCases.refHTML ? window.shCases.refHTML(q) : "") +
 (typed ? whyHTML(q, null, null, true) : whyHTML(q, q.type === "mcq" || q.type === "multi" ? picks : null)) +
 '<p class="qc-class note" data-classnote hidden></p>' +
@@ -1529,7 +1541,8 @@ var FMTS = [["recall", "Recall (self-graded)"], ["2stmt", "Two statements"], ["t
 var PAGE = 50, bankSearch = "";
 var SIZES = [[50, "50"], [100, "100"], [200, "200"], ["all", "All"]];
 function qsize(){ var v = STATE.ui.qsize; return v === 50 || v === 100 || v === 200 || v === "all" ? v : 100; }
-function isFmt(q, fm){ return fm === "pbox" ? !!q.pbox : fm === "img" ? !!q.img : (fm === "multi" || fm === "match" || fm === "sequence" || fm === "recall") ? q.type === fm : q.fmt === fm; }
+function isFmt(q, fm){ return fm === "pbox" ? !!q.pbox : fm === "img" ? !!q.img : (fm === "multi" || fm === "match" || fm === "sequence" || fm === "recall") ? q.type === fm : fm === "except" ? !!NEG[q.fmt] : q.fmt === fm; }
+function fmtList(){ var least = (HX.QS || []).some(function(q){ return q.fmt === "least"; }); return FMTS.map(function(f){ return f[0] === "except" && least ? ["except", "EXCEPT / NOT / LEAST"] : f; }); }
 function labelOf(list, k){ for (var i = 0; i < list.length; i++) if (list[i][0] === k) return list[i][1]; return k; }
 function presetOf(){ var s = parse()[1]; return SETS.some(function(x){ return x[0] === s; }) ? s : s === "missed" ? "" : ""; }
 function pins(){ try { return window.shPins ? window.shPins.list() : JSON.parse(ls("sh_pins_" + HUB) || "[]"); } catch (e) { return []; } }
@@ -1672,7 +1685,7 @@ var lkChip = function(k, lab){ var on = !preset && STATE.ui.qlikely === k; retur
 var showChip = function(k, lab){ var n = filtered({ st: k }).length; return '<button class="chip" type="button" data-show="' + k + '" aria-pressed="' + (!preset && (STATE.ui.qstatus || "all") === k) + '">' + esc(lab) + ' <span class="n num">' + n + "</span></button>"; };
 var setCount = { drill: "", misses: srsMisses().length, weak: weakList().length, mock: mockTotal() };
 var setChip = function(k, lab){ return '<a class="chip" href="#questions/' + k + '" data-set="' + k + '"' + (preset === k ? ' aria-current="page"' : "") + ">" + icon(k === "misses" ? "misses" : k, 16) + esc(lab) + (setCount[k] !== "" ? ' <span class="n num">' + setCount[k] + "</span>" : "") + "</a>"; };
-var fmts = FMTS.filter(function(f){ return HX.QS.some(function(q){ return isFmt(q, f[0]); }); });
+var fmts = fmtList().filter(function(f){ return HX.QS.some(function(q){ return isFmt(q, f[0]); }); });
 var srcs = Object.keys(HX.CORE.srcLabel || {}).filter(function(k){ return HX.QS.some(function(q){ return q.src === k; }); });
 var more = (STATE.ui.qfmt && STATE.ui.qfmt !== "all" ? 1 : 0) + (STATE.ui.qsrc && STATE.ui.qsrc !== "all" ? 1 : 0);
 return '<div class="qbar panel' + (preset ? " is-set" : "") + '" role="search" aria-label="Filter the questions">' +
@@ -1775,7 +1788,7 @@ var nRev = list.filter(function(q){ return isReview(q.lec); }).length, n = list.
 if (!isDefaultLecs(picked)) tags.push(["lec", picked.length === 1 ? lecName(picked[0]) : picked.length === HX.LECS.length && R.tag ? R.tag : picked.length + " lectures"]);
 if (STATE.ui.qstatus && STATE.ui.qstatus !== "all") tags.push(["show", labelOf(SHOW, STATE.ui.qstatus)]);
 if (STATE.ui.qlikely) tags.push(["lk", lkName(STATE.ui.qlikely)]);
-if (STATE.ui.qfmt && STATE.ui.qfmt !== "all") tags.push(["fmt", labelOf(FMTS, STATE.ui.qfmt)]);
+if (STATE.ui.qfmt && STATE.ui.qfmt !== "all") tags.push(["fmt", labelOf(fmtList(), STATE.ui.qfmt)]);
 if (STATE.ui.qsrc && STATE.ui.qsrc !== "all") tags.push(["src", (HX.CORE.srcLabel || {})[STATE.ui.qsrc] || STATE.ui.qsrc]);
 if (bankSearch.trim()) tags.push(["search", "“" + bankSearch.trim() + "”"]);
 var line = !n && nRev ? 'Showing <b class="num">' + nRev + "</b> " + esc(R.count || "review") + " question" + (nRev === 1 ? "" : "s") :
@@ -1927,7 +1940,7 @@ var mc = draw(all.filter(function(q){ return q.type === "mcq" && !q.pbox; }), f.
 var order = {}, oc = {}, ro = {};
 ma.forEach(function(q){ var ix = q.pairs.map(function(x, k){ return k; }); order[q.id] = shuffled(ix); ro[q.id] = shuffled(ix); });
 pb.concat(mc).forEach(function(q){ order[q.id] = choiceOrder(q); });
-mu.forEach(function(q){ order[q.id] = shuffled(q.choices.map(function(c, k){ return k; })); });
+mu.forEach(function(q){ order[q.id] = arranged(q); });
 od.forEach(function(q){
 var key = function(a){ return a.join(" → "); }, right = key(q.steps), seen = {}, alts = []; seen[right] = 1;
 shuffled(q.steps.slice(0, -1).map(function(x, i){ var a = q.steps.slice(); a[i] = q.steps[i + 1]; a[i + 1] = q.steps[i]; return a; }).concat([q.steps.slice().reverse()]))
@@ -2013,8 +2026,8 @@ em.innerHTML = '<header class="qc-head"><span class="qc-meta">' + qNum(i + 1, m.
 var ok = matched(q, k);
 return '<label class="mk-row' + (m.submitted ? (ok ? " is-right" : " is-wrong") : "") + '"><span class="txt">' + esc(q.pairs[k][0]) + '</span><span class="mk-pick"><select data-mock-match="' + k + '"' + (m.submitted ? " disabled" : "") + '><option value="">Choose…</option>' +
 opts.map(function(r){ return '<option value="' + r + '"' + (mp[k] === r ? " selected" : "") + ">" + esc(q.pairs[r][1]) + "</option>"; }).join("") + '</select><span class="st-ic" aria-hidden="true">' + (m.submitted ? icon(ok ? "check" : "cross", 20) : "") + "</span></span></label>"; }).join("") + "</div>" +
-(m.submitted ? '<section class="qc-result qcard-explain" data-role="explain"><p class="verdict ' + (mnone ? "no" : m.res[id] ? "ok" : mpp > 0 ? "part" : "no") + '">' + icon(m.res[id] ? "check" : mpp > 0 ? "goal" : "cross", 26) + (mnone ? "Not answered" : m.res[id] ? "Right" : mpp > 0 ? "Partly right: " + Math.round(mpp * 100) + "% credit" : "Missed") + "</p>" + figAfterHTML(q) +
-'<dl class="qc-pairs">' + q.pairs.map(function(p){ return "<div><dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("") + '</dl><p class="qc-ex">' + esc(q.ex || "") + "</p></section>" : '<section class="qcard-explain" data-role="explain" hidden></section>');
+(m.submitted ? '<section class="qc-result qcard-explain" data-role="explain"><p class="verdict ' + (mnone ? "no" : m.res[id] ? "ok" : mpp > 0 ? "part" : "no") + '">' + icon(m.res[id] ? "check" : mpp > 0 ? "goal" : "cross", 26) + (mnone ? "Not answered" : m.res[id] ? "Right" : mpp > 0 ? "Partly right: " + Math.round(mpp * 100) + "% credit" : "Missed") + "</p>" + (m.res[id] ? "" : cueHTML(q)) + figAfterHTML(q) +
+'<dl class="qc-pairs">' + q.pairs.map(function(p){ return "<div><dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("") + '</dl><p class="qc-ex">' + esc(q.ex || "") + "</p>" + HX.refsHTML(q.refs, "card") + "</section>" : '<section class="qcard-explain" data-role="explain" hidden></section>');
 host.appendChild(em);
 return;
 }
@@ -2027,8 +2040,8 @@ el2.innerHTML = '<header class="qc-head"><span class="qc-meta">' + qNum(i + 1, m
 var on = multi ? picks.indexOf(k) > -1 : k === pick, good = multi ? q.correct.indexOf(k) > -1 : k === ans;
 var st = m.submitted ? (good && (on || !multi) ? "right" : on ? "wrong" : good ? "missed" : "") : "";
 return '<li><button class="ch' + (multi ? " has-box" : "") + (st === "right" ? " is-right" : st === "wrong" ? " is-wrong" : st === "missed" ? " is-missed" : "") + '" type="button" data-mock-pick="' + k + '" aria-pressed="' + on + '"' + (m.submitted ? ' aria-disabled="true"' : "") + ">" + (multi ? mark("box", m.submitted ? (st === "missed" ? "missed" : st) : "") : "") + '<span class="txt">' + esc(choices[k]) + '</span><span class="st-ic" aria-hidden="true">' + (st && !multi ? icon(st === "wrong" ? "cross" : "check", 20) : "") + "</span></button></li>"; }).join("") + "</ul>" +
-(m.submitted ? '<section class="qc-result qcard-explain" data-role="explain"><p class="verdict ' + (none ? "no" : m.res[id] ? "ok" : F && pp > 0 ? "part" : "no") + '">' + icon(m.res[id] ? "check" : F && pp > 0 ? "goal" : "cross", 26) + (none ? "Not answered" : m.res[id] ? "Right" : F && pp > 0 ? "Partly right: " + Math.round(pp * 100) + "% credit" : "Missed") + "</p>" + figAfterHTML(q) +
-(o2 ? '<ol class="qc-order">' + q.steps.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : "") + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" + (o2 ? "" : whyHTML(q, multi ? picks : none ? [] : [pick])) + "</section>" : '<section class="qcard-explain" data-role="explain" hidden></section>');
+(m.submitted ? '<section class="qc-result qcard-explain" data-role="explain"><p class="verdict ' + (none ? "no" : m.res[id] ? "ok" : F && pp > 0 ? "part" : "no") + '">' + icon(m.res[id] ? "check" : F && pp > 0 ? "goal" : "cross", 26) + (none ? "Not answered" : m.res[id] ? "Right" : F && pp > 0 ? "Partly right: " + Math.round(pp * 100) + "% credit" : "Missed") + "</p>" + (m.res[id] ? "" : cueHTML(q)) + figAfterHTML(q) +
+(o2 ? '<ol class="qc-order">' + q.steps.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : "") + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" + HX.refsHTML(q.refs, "card") + (o2 ? "" : whyHTML(q, multi ? picks : none ? [] : [pick])) + "</section>" : '<section class="qcard-explain" data-role="explain" hidden></section>');
 host.appendChild(el2);
 });
 if (!m.submitted) host.appendChild(h('<div class="mock-foot panel"><span class="num" data-prog>' + picked + " of " + m.ids.length + ' answered</span><button class="btn btn-primary" type="button" data-submit>Submit the exam</button></div>'));
@@ -2086,7 +2099,7 @@ tick(); if (!m.submitted) mockTimer = setInterval(tick, 1000);
 if (HX.FIG && HX.FIG.ANIMA) { try { HX.FIG.ANIMA.mount(host); } catch (e) {} }
 }
 HX.figKeyHTML = figKeyHTML; HX.card = card; HX.bankReset = bankReset; HX.presetOf = presetOf;
-HX.qParts = { choiceOrder: choiceOrder, stemHTML: stemHTML, pboxHTML: pboxHTML, figHTML: figHTML, figAfterHTML: figAfterHTML, whyHTML: whyHTML, likelyTag: likelyTag, verTag: verTag, likelyWire: likelyWire, later: later, emptyHTML: emptyHTML };
+HX.qParts = { choiceOrder: choiceOrder, arranged: arranged, stemHTML: stemHTML, pboxHTML: pboxHTML, figHTML: figHTML, figAfterHTML: figAfterHTML, whyHTML: whyHTML, likelyTag: likelyTag, verTag: verTag, likelyWire: likelyWire, later: later, emptyHTML: emptyHTML };
 HX.drawQuestions = drawQuestions; HX.qview = qview;
 HX.lecValue = lecValue; HX.filtered = filtered; HX.renderQuestions = renderQuestions; HX.mockTotal = mockTotal;
 Object.defineProperty(HX, "bankSearch", { get: function(){ return bankSearch; }, set: function(v){ bankSearch = v; }, enumerable: true });
@@ -2314,9 +2327,64 @@ return getJSON("questions.json").then(function(q){
 if (!QS) {
 QS = q; QS.forEach(function(x){ QBY[x.id] = x; });
 exportQuestions();
+if (QS.some(function(x){ return [].concat(x.refs || []).some(function(r){ return !isURL(r); }); })) needFacts();
 }
 return QS;
 });
+}
+var FACTS = null, factsAsk = null;
+function isURL(r){ return /^https:\/\//.test(String(r || "")); }
+function needFacts(){
+return factsAsk || (factsAsk = getJSON("facts.json").then(function(f){ FACTS = factsOf(f); return FACTS; }, function(){ FACTS = {}; return FACTS; }));
+}
+function factsOf(f){
+var out = {}, src = function(s, k){ return s && isURL(s.url) ? { key: k, url: s.url, name: s.name || "", org: s.org || "", date: s.date || "" } : null; };
+if (!f || typeof f !== "object") return out;
+if (f.facts && f.sources && typeof f.facts === "object") Object.keys(f.facts).forEach(function(id){ out[id] = [].concat(f.facts[id] || []).map(function(k){ return src(f.sources[k], k); }).filter(Boolean); });
+else Object.keys(f).forEach(function(id){ var s = src(f[id], id); out[id] = s ? [s] : []; });
+return out;
+}
+function urlSource(u){
+var m = /^https:\/\/(?:www\.)?([^\/?#]+)[^#]*(?:#(.*))?$/.exec(u), at = m && m[2] || "";
+try { at = decodeURIComponent(at); } catch (e) {}
+return { key: u, url: u, name: m ? m[1] : u, org: "", date: "", at: at.length <= 32 ? at : "" };
+}
+function sourcesOf(refs){
+var seen = {}, out = [], wait = false;
+[].concat(refs || []).forEach(function(r){
+r = String(r || "").trim(); if (!r) return;
+var list = isURL(r) ? [urlSource(r)] : FACTS ? FACTS[r] || [] : (wait = true, []);
+list.forEach(function(s){ if (!seen[s.url]) { seen[s.url] = 1; out.push(s); } });
+});
+return { list: out, wait: wait };
+}
+function yearOf(d){ var m = /\b(19|20)\d\d\b/.exec(String(d || "")); return m ? m[0] : ""; }
+function srcChip(s, where){
+var short = s.org || s.name, y = yearOf(s.date), full = (s.name || short) + (y ? ", " + y : "") + (s.at ? ", " + s.at : "");
+return '<a class="src-chip" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" data-src="' + where + '" title="' + esc(full) + '" aria-label="Source: ' + esc(full) + ' (opens in a new tab)">' +
+"<span>" + esc(short) + "</span>" + (y ? ' <span class="num">' + y + "</span>" : "") + (s.at ? " <span>" + esc(s.at) + "</span>" : "") + "</a>";
+}
+function refsHTML(refs, where){
+var r = [].concat(refs || []).filter(Boolean); if (!r.length) return "";
+var S = sourcesOf(r);
+if (S.wait) { needFacts().then(fillRefs); return '<p class="src-chips" data-src-wait="' + esc(JSON.stringify(r)) + '" data-src-in="' + esc(where || "card") + '" hidden></p>'; }
+return S.list.length ? '<p class="src-chips"><span class="lab">' + (S.list.length > 1 ? "Sources" : "Source") + "</span>" + S.list.map(function(s){ return srcChip(s, where || "card"); }).join("") + "</p>" : "";
+}
+function fillRefs(){
+$$("[data-src-wait]").forEach(function(p){
+var r = []; try { r = JSON.parse(p.getAttribute("data-src-wait")); } catch (e) {}
+var html = refsHTML(r, p.getAttribute("data-src-in"));
+if (html) p.outerHTML = html; else p.parentNode.removeChild(p);
+});
+}
+function notesRefs(root){
+var els = $$("[data-ref]", root); if (!els.length) return;
+var draw = function(){ els.forEach(function(e){
+if (!e.isConnected || $(".src-refs", e)) return;
+var S = sourcesOf([e.getAttribute("data-ref")]);
+if (S.list.length) e.insertAdjacentHTML("beforeend", '<span class="src-refs" data-sh-noread>' + S.list.map(function(s){ return srcChip(s, "notes"); }).join("") + "</span>");
+}); };
+if (FACTS || els.every(function(e){ return isURL(e.getAttribute("data-ref")); })) draw(); else needFacts().then(draw);
 }
 var VARS = null;
 function needVariants(){
@@ -2755,6 +2823,7 @@ footNavHTML(lec) +
 el.innerHTML = '<div class="hx-page notes"><div class="notes-grid">' + list + art + "</div></div>";
 var prose = $(".reading-prose", el), needF = (CORE.figByLec || {})[lec.id] && CORE.figByLec[lec.id].length;
 foldTopics(prose, lec, el);
+notesRefs(prose);
 if (needF || (group && !hy)) needFigures().then(function(){ if (!prose.isConnected) return; placeFigs(prose, lec.id, hy ? "full" : level, hy ? null : $(".lec-figs", el)); $$(".charts [data-figs]", el).forEach(function(b){ b.innerHTML = b.getAttribute("data-figs").split(",").map(figCardHTML).join(""); }); try { FIG.wireCuspMaps(el); FIG.ANIMA.mount(el); } catch (e) {} }).catch(function(){});
 checkYourself($("[data-check]", el), lec);
 $$("[data-level]", el).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.level = b.getAttribute("data-level"); saveState(); track("notes:level=" + STATE.ui.level); drawNotes(el, lec); }); });
@@ -3732,7 +3801,7 @@ studyDayList: studyDayList, achMap: achMap, putAnswer: putAnswer, saveNow: saveN
 QBY: QBY, QBL: QBL, LBY: LBY, EXAM_LECS: EXAM_LECS, REVIEW: REVIEW, loadScript: loadScript, loadCss: loadCss,
 lecLabel: lecLabel, shortTitle: shortTitle, lecName: lecName, lecGroups: lecGroups, LCOL: LCOL, lc: lc, lecDot: lecDot,
 lecChip: lecChip, lecHead: lecHead, isRead: isRead, isExamLec: isExamLec, isReview: isReview,
-hasReview: hasReview, needQuestions: needQuestions, needVariants: needVariants, worded: worded, hasVersions: hasVersions, needNotes: needNotes, needStudy: needStudy,
+hasReview: hasReview, needQuestions: needQuestions, needVariants: needVariants, needFacts: needFacts, refsHTML: refsHTML, notesRefs: notesRefs, worded: worded, hasVersions: hasVersions, needNotes: needNotes, needStudy: needStudy,
 needFigures: needFigures, needsFig: needsFig, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
 go: go, section: section, lecStat: lecStat, lecProgress: lecProgress, srsMisses: srsMisses,
 offlineHTML: offlineHTML, tip: tip, whenWidget: whenWidget, lecBadge: lecBadge, lecListHTML: lecListHTML, wireLecPick: wireLecPick, wireLecLinks: wireLecLinks,

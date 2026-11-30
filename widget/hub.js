@@ -303,9 +303,77 @@
       if (!QS) {
         QS = q; QS.forEach(function(x){ QBY[x.id] = x; });
         exportQuestions();
+        if (QS.some(function(x){ return [].concat(x.refs || []).some(function(r){ return !isURL(r); }); })) needFacts();
       }
       return QS;
     });
+  }
+  /* ---------- sources (the boards engine plan, T-11; any hub may use them) ----------
+     A question's refs (fact ids or https:// links) show as chips under its explanation, and an element of the notes with
+     data-ref (boards writes <span class="ref" data-ref="IE-5"></span> after the sentence it supports) gets the same chip:
+     the source's name and year, a link that opens in a new tab. content/facts.json holds the public part of each cited
+     fact, as tools/build-boards.js writes it ({ facts: { id: [source keys] }, sources: { key: { name, org, url, date } } })
+     or as a plain map ({ id: { name, url, date } }). It is fetched only when the questions or the notes cite a fact (with
+     the bank, in the background after the first screen, or when the notes open); a hub without refs fetches nothing. */
+  var FACTS = null, factsAsk = null;
+  function isURL(r){ return /^https:\/\//.test(String(r || "")); }
+  function needFacts(){
+    return factsAsk || (factsAsk = getJSON("facts.json").then(function(f){ FACTS = factsOf(f); return FACTS; }, function(){ FACTS = {}; return FACTS; }));
+  }
+  function factsOf(f){
+    var out = {}, src = function(s, k){ return s && isURL(s.url) ? { key: k, url: s.url, name: s.name || "", org: s.org || "", date: s.date || "" } : null; };
+    if (!f || typeof f !== "object") return out;
+    if (f.facts && f.sources && typeof f.facts === "object") Object.keys(f.facts).forEach(function(id){ out[id] = [].concat(f.facts[id] || []).map(function(k){ return src(f.sources[k], k); }).filter(Boolean); });
+    else Object.keys(f).forEach(function(id){ var s = src(f[id], id); out[id] = s ? [s] : []; });
+    return out;
+  }
+  /* a link cited as it is: its site's name, and the place in it after # ("#Table 5") when that is short */
+  function urlSource(u){
+    var m = /^https:\/\/(?:www\.)?([^\/?#]+)[^#]*(?:#(.*))?$/.exec(u), at = m && m[2] || "";
+    try { at = decodeURIComponent(at); } catch (e) {}
+    return { key: u, url: u, name: m ? m[1] : u, org: "", date: "", at: at.length <= 32 ? at : "" };
+  }
+  /* the sources of a list of refs, each once (two facts from one guideline are one chip); wait: a fact id, before facts.json is in */
+  function sourcesOf(refs){
+    var seen = {}, out = [], wait = false;
+    [].concat(refs || []).forEach(function(r){
+      r = String(r || "").trim(); if (!r) return;
+      var list = isURL(r) ? [urlSource(r)] : FACTS ? FACTS[r] || [] : (wait = true, []);
+      list.forEach(function(s){ if (!seen[s.url]) { seen[s.url] = 1; out.push(s); } });
+    });
+    return { list: out, wait: wait };
+  }
+  function yearOf(d){ var m = /\b(19|20)\d\d\b/.exec(String(d || "")); return m ? m[0] : ""; }
+  /* where: "card" or "notes", the chip's only data attribute, so a tap is counted as src=card or src=notes, never by source */
+  function srcChip(s, where){
+    var short = s.org || s.name, y = yearOf(s.date), full = (s.name || short) + (y ? ", " + y : "") + (s.at ? ", " + s.at : "");
+    return '<a class="src-chip" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" data-src="' + where + '" title="' + esc(full) + '" aria-label="Source: ' + esc(full) + ' (opens in a new tab)">' +
+      "<span>" + esc(short) + "</span>" + (y ? ' <span class="num">' + y + "</span>" : "") + (s.at ? " <span>" + esc(s.at) + "</span>" : "") + "</a>";
+  }
+  function refsHTML(refs, where){
+    var r = [].concat(refs || []).filter(Boolean); if (!r.length) return "";
+    var S = sourcesOf(r);
+    if (S.wait) { needFacts().then(fillRefs); return '<p class="src-chips" data-src-wait="' + esc(JSON.stringify(r)) + '" data-src-in="' + esc(where || "card") + '" hidden></p>'; }
+    return S.list.length ? '<p class="src-chips"><span class="lab">' + (S.list.length > 1 ? "Sources" : "Source") + "</span>" + S.list.map(function(s){ return srcChip(s, where || "card"); }).join("") + "</p>" : "";
+  }
+  /* the chips drawn before facts.json was in: each waiting line drawn again now, or taken out when it cites nothing known */
+  function fillRefs(){
+    $$("[data-src-wait]").forEach(function(p){
+      var r = []; try { r = JSON.parse(p.getAttribute("data-src-wait")); } catch (e) {}
+      var html = refsHTML(r, p.getAttribute("data-src-in"));
+      if (html) p.outerHTML = html; else p.parentNode.removeChild(p);
+    });
+  }
+  /* the notes' citations: the chips go inside each [data-ref], in a part Listen, the highlighter, Follow along and a topic's
+     fold leave out (data-sh-noread), so the notes' own text, and the highlights kept by it, stay as they were */
+  function notesRefs(root){
+    var els = $$("[data-ref]", root); if (!els.length) return;
+    var draw = function(){ els.forEach(function(e){
+      if (!e.isConnected || $(".src-refs", e)) return;
+      var S = sourcesOf([e.getAttribute("data-ref")]);
+      if (S.list.length) e.insertAdjacentHTML("beforeend", '<span class="src-refs" data-sh-noread>' + S.list.map(function(s){ return srcChip(s, "notes"); }).join("") + "</span>");
+    }); };
+    if (FACTS || els.every(function(e){ return isURL(e.getAttribute("data-ref")); })) draw(); else needFacts().then(draw);
   }
   /* a question's other wordings (content/variants.json, { id: { stem, choices, why[, ex] } or a list of them), fetched the
      first time the bank, the mock, the drill or a bank game opens, never with Home or the notes (CORE.variants says the hub
@@ -820,6 +888,7 @@
     /* figures: in the notes next to the paragraph they explain, the rest under them (the live hub's FIG_PLACE) */
     var prose = $(".reading-prose", el), needF = (CORE.figByLec || {})[lec.id] && CORE.figByLec[lec.id].length;
     foldTopics(prose, lec, el);   // before the figures: placeFigs() looks inside the topics
+    notesRefs(prose);
     /* in High yield, only the figures that go with a paragraph it shows (placed by As taught's anchors), none left over */
     if (needF || (group && !hy)) needFigures().then(function(){ if (!prose.isConnected) return; placeFigs(prose, lec.id, hy ? "full" : level, hy ? null : $(".lec-figs", el)); $$(".charts [data-figs]", el).forEach(function(b){ b.innerHTML = b.getAttribute("data-figs").split(",").map(figCardHTML).join(""); }); try { FIG.wireCuspMaps(el); FIG.ANIMA.mount(el); } catch (e) {} }).catch(function(){});
     checkYourself($("[data-check]", el), lec);
@@ -1963,7 +2032,7 @@
     QBY: QBY, QBL: QBL, LBY: LBY, EXAM_LECS: EXAM_LECS, REVIEW: REVIEW, loadScript: loadScript, loadCss: loadCss,
     lecLabel: lecLabel, shortTitle: shortTitle, lecName: lecName, lecGroups: lecGroups, LCOL: LCOL, lc: lc, lecDot: lecDot,
     lecChip: lecChip, lecHead: lecHead, isRead: isRead, isExamLec: isExamLec, isReview: isReview,
-    hasReview: hasReview, needQuestions: needQuestions, needVariants: needVariants, worded: worded, hasVersions: hasVersions, needNotes: needNotes, needStudy: needStudy,
+    hasReview: hasReview, needQuestions: needQuestions, needVariants: needVariants, needFacts: needFacts, refsHTML: refsHTML, notesRefs: notesRefs, worded: worded, hasVersions: hasVersions, needNotes: needNotes, needStudy: needStudy,
     needFigures: needFigures, needsFig: needsFig, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
     go: go, section: section, lecStat: lecStat, lecProgress: lecProgress, srsMisses: srsMisses,
     offlineHTML: offlineHTML, tip: tip, whenWidget: whenWidget, lecBadge: lecBadge, lecListHTML: lecListHTML, wireLecPick: wireLecPick, wireLecLinks: wireLecLinks,

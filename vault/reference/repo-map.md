@@ -56,7 +56,7 @@ tags: [map]
 - `hubs/<hub-id>/` — **a hub on the engine** (every hub built since the redesign's release, Review of Systems today; Occlusion and Perio were ones until their pages came down, 2026-11-19, and Heme & Endo Exam 3 until 2026-11-20):
   `index.html`, a small page of settings (`window.SH_HUB`), and `content/`, its content as JSON, **which is where the
   hub is edited** (`core.json`, `questions.json`, `notes.json`, `study.json`, plus `figures.js/css` and
-  `arcade.js/css`). `node tools/hub-next/build.mjs` rebuilds what is worked out from the rest (the question index, each
+  `arcade.js/css`, and `facts.json` where questions or notes cite sources: the chips, `refsHTML()` in `widget/hub.js`). `node tools/hub-next/build.mjs` rebuilds what is worked out from the rest (the question index, each
   lecture's High yield) and lays the files out a question or a lecture to a line; CI's `--check` fails on a stale one
   ([build-a-hub](../how-to/build-a-hub.md)). `audio/` holds its Kokoro narration (`<lecture>-full.mp3`, `-plain.mp3`,
   `-hy.mp3`, each with its `.words.json` for Follow along). The engine is four scripts, with `widget/hub.css`:

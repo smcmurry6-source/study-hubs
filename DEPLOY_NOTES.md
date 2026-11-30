@@ -32,6 +32,24 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-11-30 (the question card: source chips, fixed and pinned choices, NOT/LEAST, the cue; boards T-11, Claude Code)** —
+  The boards engine plan's T-11 (`docs/boards/tasks/T-11.md` on `claude/boards-hub`), into `main`, off by default: a hub
+  whose questions don't use the fields draws exactly as before (Review of Systems uses none). **Source chips:** a question's
+  `refs` (fact ids or `https://` links) show under its explanation as chips, the source's short name and year, each a link
+  that opens a new tab (the card, the mock's review, Learn and Flashcards); an element of the notes with `data-ref` gets the
+  same chip, inside a `data-sh-noread` part so Listen, the highlighter and the folds read the notes as before.
+  `content/facts.json` (optional, the shape `tools/build-boards.js` writes, or a plain `{ id: { name, url, date } }`) is
+  fetched only when something cites a fact (`needFacts()`, `refsHTML()`, `notesRefs()` in `widget/hub.js`); a tap counts as
+  `src=card` or `src=notes`, never by source. **The card's order** (`arranged()` in `widget/hub-bank.js`): `fixed: true`
+  keeps the authored order, `pin: [i]` keeps those choices last; one-choice and select-all cards, the mock, Flashcards and the
+  arcade's dealer (`widget/games.js`). The recorded pick is still the authored index, so the answer keys don't change
+  (`tools/xp/keys.js`, tested). **NOT and LEAST** (`fmt: "not"`, `"least"`) work like EXCEPT: the bank's type filter
+  files them under its EXCEPT chip ("EXCEPT / NOT / LEAST" on a hub with a LEAST question) and a stem with the word only in
+  lower case gets its last one capitalized. **The cue** ("Remember it") moved from under the explanation to right under the
+  verdict, after a miss only, and shows in the mock's review too. **Ask Timmy** says when the choices are in a fixed order or
+  one stays last (`questionText()`, tested in `tools/timmy/test.mjs`). **New check:** `node tools/ci/card.js` (in "Check
+  hubs", the desktop smoke job): a made-up hub served from memory, chips, 20 renders of the order, NOT/LEAST, the cue after a
+  miss only, and Review of Systems with no `facts.json` fetched. Bundles rebuilt.
 - **2026-11-29 (Timmy's shop: five more collections, Claude Code, #581)** — Sam: "Lets make 5 more collections for timmy"
   ([the task](vault/tasks/2026-11-29-five-more-collections.md)). **Railroad, Safari, Rainforest, Toyland and Ballpark**
   (`COLLECTIONS` in `tools/figures/site/sets.mjs`, one pack each in `tools/figures/site/packs/`, built into

@@ -23,7 +23,16 @@
   /* ======================= the question card ======================= */
   var RETRY_GAP = 5, uid = 0;
   /* a statement item in a new order (later(), below) brings its own canonical order: _ord */
-  function choiceOrder(q){ if (q._ord) return q._ord.slice(); var idx = q.choices.map(function(c, i){ return i; }); return q.fmt === "2stmt" || q.fmt === "tf" || q.fmt === "numbered" ? idx : shuffled(idx); }
+  function choiceOrder(q){ if (q._ord) return q._ord.slice(); return q.fmt === "2stmt" || q.fmt === "tf" || q.fmt === "numbered" ? q.choices.map(function(c, i){ return i; }) : arranged(q); }
+  /* the order a one-choice or select-all card shows its choices in (the boards engine plan, T-11; any hub may use them):
+     shuffled, unless the question says otherwise. fixed: true keeps the authored order (choices that read as a scale, ages or
+     doses in order); pin: [i, ...] keeps those choices last, in that order ("None of these"). The recorded pick is still the
+     authored index, so the key, the server's grading and the class's picks don't change */
+  function arranged(q){
+    var n = q.choices.length, pins = (Array.isArray(q.pin) ? q.pin : []).filter(function(i, k, a){ return i === Math.floor(i) && i >= 0 && i < n && a.indexOf(i) === k; }), rest = [];
+    for (var i = 0; i < n; i++) if (pins.indexOf(i) < 0) rest.push(i);
+    return (q.fixed ? rest : shuffled(rest)).concat(pins);
+  }
   /* a numbered-statement or two-statement item on a later try (Sam, 2026-11-18: "yes to the two ideas"; Perio reports
      #55/#56): its statements shuffled and renumbered, each choice relabeled to the same statements (widget/statements.js),
      so "the answer was 1, 2 and 4" can't be remembered. n: the tries so far. The first try after the first always shows a
@@ -84,7 +93,16 @@
       lines.forEach(function(L){ var m = /^\s*(\d+)\.\s+(.*)$/.exec(L); if (m) stm.push([m[1], m[2]]); else if (!stm.length) lead.push(L); else if (stm.length) stm[stm.length - 1][1] += " " + L; });
       return '<p class="qc-stem">' + esc(lead.join(" ").trim()) + '</p><ol class="qc-stmts">' + stm.map(function(x){ return "<li><b>" + x[0] + "</b><span>" + esc(x[1]) + "</span></li>"; }).join("") + "</ol>";
     }
-    return '<p class="qc-stem">' + esc(s) + "</p>";
+    return '<p class="qc-stem">' + esc(negStem(q, s)) + "</p>";
+  }
+  /* EXCEPT, NOT and LEAST questions (fmt "except", "not" or "least"): the word that turns the question around is in
+     capitals, as the questions are written; a stem that has it only in lower case gets its last one capitalized */
+  var NEG = { except: "EXCEPT", not: "NOT", least: "LEAST" };
+  function negStem(q, s){
+    var w = NEG[q.fmt]; if (!w || new RegExp("\\b" + w + "\\b").test(s)) return s;
+    var re = new RegExp("\\b" + w + "\\b", "gi"), at = -1, m;
+    while ((m = re.exec(s))) at = m.index;
+    return at < 0 ? s : s.slice(0, at) + w + s.slice(at + w.length);
   }
   function pboxHTML(q){
     /* a drawn case's rows come from its record (shCases.boxRows: the case's box, or its age, smoking, HbA1c and teeth), then the question's own */
@@ -127,7 +145,7 @@
         '<button class="btn btn-primary" type="submit" data-typecheck disabled>Check</button></div>' +
         '<p class="note qc-typed-n">Small typos are fine.</p></form><div class="qc-typed-res" data-typedres hidden aria-live="polite"></div>';
     } else if (q.type === "mcq" || multi) {
-      var order = multi ? shuffled(q.choices.map(function(c, i){ return i; })) : choiceOrder(q);
+      var order = multi ? arranged(q) : choiceOrder(q);
       /* Learn's second step (widget/study-modes.js): the stem alone first, then the choices on request, still graded by the key */
       body = (hide ? '<div class="qc-go qc-think" data-thinkrow><button class="btn btn-primary" type="button" data-showch>' + icon("questions", 18) + 'Show the choices</button><span class="note">Think of your answer first, then show the choices.</span></div>' : "") +
         '<ul class="qc-choices' + (tf ? " qc-tf" : "") + '"' + (hide ? " hidden" : "") + '>' + order.map(function(i){
@@ -271,6 +289,9 @@
     if (said) b.querySelector(".txt").insertAdjacentHTML("beforeend", '<span class="sr">, ' + said + "</span>");
     b.setAttribute("aria-disabled", "true");
   }
+  /* a question's memory cue ("Remember it"): under the verdict after a miss, on the card and in the mock's review (Learn and
+     Flashcards show it with the answer) */
+  function cueHTML(q){ return q.cue ? '<p class="qc-cue">' + icon("hints", 18) + "<span><b>Remember it:</b> " + esc(q.cue) + "</span></p>" : ""; }
   /* plain: a flashcard's back (widget/study-modes.js), where nothing was picked: the right ones marked, no "Your pick" */
   function whyHTML(q, picks, opened, plain){
     if (!q.why || !q.choices) return "";
@@ -296,8 +317,8 @@
     var pairs = q.type === "match" ? '<dl class="qc-pairs">' + q.pairs.map(function(p){ return "<div><dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("") + "</dl>" : "";
     /* Learn's typed answer: the right choice in words, and "Why each choice" with the right one marked, as on a flashcard */
     var typed = el.__typed, said = typed ? '<p class="qc-ans qc-typed-ans"><b>Answer:</b> ' + esc(q.choices[q.answer]) + "</p>" : "";
-    res.innerHTML = verdict + said + figAfterHTML(q) + order + pairs + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" +
-      (q.cue && !right ? '<p class="qc-cue">' + icon("hints", 18) + "<span><b>Remember it:</b> " + esc(q.cue) + "</span></p>" : "") +
+    /* after a miss, the question's memory cue right under the verdict (cue); its sources under the explanation (refs) */
+    res.innerHTML = verdict + said + (right ? "" : cueHTML(q)) + figAfterHTML(q) + order + pairs + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" + HX.refsHTML(q.refs, "card") +
       (q.ref && window.shCases && window.shCases.refHTML ? window.shCases.refHTML(q) : "") +
       (typed ? whyHTML(q, null, null, true) : whyHTML(q, q.type === "mcq" || q.type === "multi" ? picks : null)) +
       '<p class="qc-class note" data-classnote hidden></p>' +
@@ -379,7 +400,9 @@
      50/100/200/all"), STATE.ui.qsize; 100 to start, as Sam first asked ("intervals of 100") */
   var SIZES = [[50, "50"], [100, "100"], [200, "200"], ["all", "All"]];
   function qsize(){ var v = STATE.ui.qsize; return v === 50 || v === 100 || v === 200 || v === "all" ? v : 100; }
-  function isFmt(q, fm){ return fm === "pbox" ? !!q.pbox : fm === "img" ? !!q.img : (fm === "multi" || fm === "match" || fm === "sequence" || fm === "recall") ? q.type === fm : q.fmt === fm; }
+  function isFmt(q, fm){ return fm === "pbox" ? !!q.pbox : fm === "img" ? !!q.img : (fm === "multi" || fm === "match" || fm === "sequence" || fm === "recall") ? q.type === fm : fm === "except" ? !!NEG[q.fmt] : q.fmt === fm; }
+  /* the type list's names: the EXCEPT chip says LEAST too on a hub that has a LEAST question (the boards hub) */
+  function fmtList(){ var least = (HX.QS || []).some(function(q){ return q.fmt === "least"; }); return FMTS.map(function(f){ return f[0] === "except" && least ? ["except", "EXCEPT / NOT / LEAST"] : f; }); }
   function labelOf(list, k){ for (var i = 0; i < list.length; i++) if (list[i][0] === k) return list[i][1]; return k; }
   function presetOf(){ var s = parse()[1]; return SETS.some(function(x){ return x[0] === s; }) ? s : s === "missed" ? "" : ""; }
   function pins(){ try { return window.shPins ? window.shPins.list() : JSON.parse(ls("sh_pins_" + HUB) || "[]"); } catch (e) { return []; } }
@@ -535,7 +558,7 @@
     var showChip = function(k, lab){ var n = filtered({ st: k }).length; return '<button class="chip" type="button" data-show="' + k + '" aria-pressed="' + (!preset && (STATE.ui.qstatus || "all") === k) + '">' + esc(lab) + ' <span class="n num">' + n + "</span></button>"; };
     var setCount = { drill: "", misses: srsMisses().length, weak: weakList().length, mock: mockTotal() };
     var setChip = function(k, lab){ return '<a class="chip" href="#questions/' + k + '" data-set="' + k + '"' + (preset === k ? ' aria-current="page"' : "") + ">" + icon(k === "misses" ? "misses" : k, 16) + esc(lab) + (setCount[k] !== "" ? ' <span class="n num">' + setCount[k] + "</span>" : "") + "</a>"; };
-    var fmts = FMTS.filter(function(f){ return HX.QS.some(function(q){ return isFmt(q, f[0]); }); });
+    var fmts = fmtList().filter(function(f){ return HX.QS.some(function(q){ return isFmt(q, f[0]); }); });
     var srcs = Object.keys(HX.CORE.srcLabel || {}).filter(function(k){ return HX.QS.some(function(q){ return q.src === k; }); });
     var more = (STATE.ui.qfmt && STATE.ui.qfmt !== "all" ? 1 : 0) + (STATE.ui.qsrc && STATE.ui.qsrc !== "all" ? 1 : 0);
     return '<div class="qbar panel' + (preset ? " is-set" : "") + '" role="search" aria-label="Filter the questions">' +
@@ -642,7 +665,7 @@
     if (!isDefaultLecs(picked)) tags.push(["lec", picked.length === 1 ? lecName(picked[0]) : picked.length === HX.LECS.length && R.tag ? R.tag : picked.length + " lectures"]);
     if (STATE.ui.qstatus && STATE.ui.qstatus !== "all") tags.push(["show", labelOf(SHOW, STATE.ui.qstatus)]);
     if (STATE.ui.qlikely) tags.push(["lk", lkName(STATE.ui.qlikely)]);
-    if (STATE.ui.qfmt && STATE.ui.qfmt !== "all") tags.push(["fmt", labelOf(FMTS, STATE.ui.qfmt)]);
+    if (STATE.ui.qfmt && STATE.ui.qfmt !== "all") tags.push(["fmt", labelOf(fmtList(), STATE.ui.qfmt)]);
     if (STATE.ui.qsrc && STATE.ui.qsrc !== "all") tags.push(["src", (HX.CORE.srcLabel || {})[STATE.ui.qsrc] || STATE.ui.qsrc]);
     if (bankSearch.trim()) tags.push(["search", "“" + bankSearch.trim() + "”"]);
     var line = !n && nRev ? 'Showing <b class="num">' + nRev + "</b> " + esc(R.count || "review") + " question" + (nRev === 1 ? "" : "s") :
@@ -821,7 +844,7 @@
     /* a matching item: the order of its rows, and one order of the answers for every row's list */
     ma.forEach(function(q){ var ix = q.pairs.map(function(x, k){ return k; }); order[q.id] = shuffled(ix); ro[q.id] = shuffled(ix); });
     pb.concat(mc).forEach(function(q){ order[q.id] = choiceOrder(q); });
-    mu.forEach(function(q){ order[q.id] = shuffled(q.choices.map(function(c, k){ return k; })); });
+    mu.forEach(function(q){ order[q.id] = arranged(q); });
     /* the exam's ordering item: one pick among orderings, near misses (two neighbors swapped, the reverse) beside the right one */
     od.forEach(function(q){
       var key = function(a){ return a.join(" → "); }, right = key(q.steps), seen = {}, alts = []; seen[right] = 1;
@@ -920,8 +943,8 @@
             var ok = matched(q, k);
             return '<label class="mk-row' + (m.submitted ? (ok ? " is-right" : " is-wrong") : "") + '"><span class="txt">' + esc(q.pairs[k][0]) + '</span><span class="mk-pick"><select data-mock-match="' + k + '"' + (m.submitted ? " disabled" : "") + '><option value="">Choose…</option>' +
               opts.map(function(r){ return '<option value="' + r + '"' + (mp[k] === r ? " selected" : "") + ">" + esc(q.pairs[r][1]) + "</option>"; }).join("") + '</select><span class="st-ic" aria-hidden="true">' + (m.submitted ? icon(ok ? "check" : "cross", 20) : "") + "</span></span></label>"; }).join("") + "</div>" +
-          (m.submitted ? '<section class="qc-result qcard-explain" data-role="explain"><p class="verdict ' + (mnone ? "no" : m.res[id] ? "ok" : mpp > 0 ? "part" : "no") + '">' + icon(m.res[id] ? "check" : mpp > 0 ? "goal" : "cross", 26) + (mnone ? "Not answered" : m.res[id] ? "Right" : mpp > 0 ? "Partly right: " + Math.round(mpp * 100) + "% credit" : "Missed") + "</p>" + figAfterHTML(q) +
-            '<dl class="qc-pairs">' + q.pairs.map(function(p){ return "<div><dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("") + '</dl><p class="qc-ex">' + esc(q.ex || "") + "</p></section>" : '<section class="qcard-explain" data-role="explain" hidden></section>');
+          (m.submitted ? '<section class="qc-result qcard-explain" data-role="explain"><p class="verdict ' + (mnone ? "no" : m.res[id] ? "ok" : mpp > 0 ? "part" : "no") + '">' + icon(m.res[id] ? "check" : mpp > 0 ? "goal" : "cross", 26) + (mnone ? "Not answered" : m.res[id] ? "Right" : mpp > 0 ? "Partly right: " + Math.round(mpp * 100) + "% credit" : "Missed") + "</p>" + (m.res[id] ? "" : cueHTML(q)) + figAfterHTML(q) +
+            '<dl class="qc-pairs">' + q.pairs.map(function(p){ return "<div><dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("") + '</dl><p class="qc-ex">' + esc(q.ex || "") + "</p>" + HX.refsHTML(q.refs, "card") + "</section>" : '<section class="qcard-explain" data-role="explain" hidden></section>');
         host.appendChild(em);
         return;
       }
@@ -934,8 +957,8 @@
           var on = multi ? picks.indexOf(k) > -1 : k === pick, good = multi ? q.correct.indexOf(k) > -1 : k === ans;
           var st = m.submitted ? (good && (on || !multi) ? "right" : on ? "wrong" : good ? "missed" : "") : "";
           return '<li><button class="ch' + (multi ? " has-box" : "") + (st === "right" ? " is-right" : st === "wrong" ? " is-wrong" : st === "missed" ? " is-missed" : "") + '" type="button" data-mock-pick="' + k + '" aria-pressed="' + on + '"' + (m.submitted ? ' aria-disabled="true"' : "") + ">" + (multi ? mark("box", m.submitted ? (st === "missed" ? "missed" : st) : "") : "") + '<span class="txt">' + esc(choices[k]) + '</span><span class="st-ic" aria-hidden="true">' + (st && !multi ? icon(st === "wrong" ? "cross" : "check", 20) : "") + "</span></button></li>"; }).join("") + "</ul>" +
-        (m.submitted ? '<section class="qc-result qcard-explain" data-role="explain"><p class="verdict ' + (none ? "no" : m.res[id] ? "ok" : F && pp > 0 ? "part" : "no") + '">' + icon(m.res[id] ? "check" : F && pp > 0 ? "goal" : "cross", 26) + (none ? "Not answered" : m.res[id] ? "Right" : F && pp > 0 ? "Partly right: " + Math.round(pp * 100) + "% credit" : "Missed") + "</p>" + figAfterHTML(q) +
-          (o2 ? '<ol class="qc-order">' + q.steps.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : "") + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" + (o2 ? "" : whyHTML(q, multi ? picks : none ? [] : [pick])) + "</section>" : '<section class="qcard-explain" data-role="explain" hidden></section>');
+        (m.submitted ? '<section class="qc-result qcard-explain" data-role="explain"><p class="verdict ' + (none ? "no" : m.res[id] ? "ok" : F && pp > 0 ? "part" : "no") + '">' + icon(m.res[id] ? "check" : F && pp > 0 ? "goal" : "cross", 26) + (none ? "Not answered" : m.res[id] ? "Right" : F && pp > 0 ? "Partly right: " + Math.round(pp * 100) + "% credit" : "Missed") + "</p>" + (m.res[id] ? "" : cueHTML(q)) + figAfterHTML(q) +
+          (o2 ? '<ol class="qc-order">' + q.steps.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : "") + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" + HX.refsHTML(q.refs, "card") + (o2 ? "" : whyHTML(q, multi ? picks : none ? [] : [pick])) + "</section>" : '<section class="qcard-explain" data-role="explain" hidden></section>');
       host.appendChild(el2);
     });
     if (!m.submitted) host.appendChild(h('<div class="mock-foot panel"><span class="num" data-prog>' + picked + " of " + m.ids.length + ' answered</span><button class="btn btn-primary" type="button" data-submit>Submit the exam</button></div>'));
@@ -1001,7 +1024,7 @@
   /* what the other files call from here */
   HX.figKeyHTML = figKeyHTML; HX.card = card; HX.bankReset = bankReset; HX.presetOf = presetOf;
   /* for Learn and Flashcards (widget/study-modes.js): the card's parts, the bank's order and the bank to redraw */
-  HX.qParts = { choiceOrder: choiceOrder, stemHTML: stemHTML, pboxHTML: pboxHTML, figHTML: figHTML, figAfterHTML: figAfterHTML, whyHTML: whyHTML, likelyTag: likelyTag, verTag: verTag, likelyWire: likelyWire, later: later, emptyHTML: emptyHTML };
+  HX.qParts = { choiceOrder: choiceOrder, arranged: arranged, stemHTML: stemHTML, pboxHTML: pboxHTML, figHTML: figHTML, figAfterHTML: figAfterHTML, whyHTML: whyHTML, likelyTag: likelyTag, verTag: verTag, likelyWire: likelyWire, later: later, emptyHTML: emptyHTML };
   HX.drawQuestions = drawQuestions; HX.qview = qview;
   HX.lecValue = lecValue; HX.filtered = filtered; HX.renderQuestions = renderQuestions; HX.mockTotal = mockTotal;
   Object.defineProperty(HX, "bankSearch", { get: function(){ return bankSearch; }, set: function(v){ bankSearch = v; }, enumerable: true });

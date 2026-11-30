@@ -44,7 +44,11 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   coming, since the engine draws Home and Notes only with a lecture, and nothing is published until a unit's items are
   checked. Its narration is off (`"audio": "off"`). Still to come: the levels' names and the coming units (T-08, T-09),
   the exam card without dates (T-09), the case box on a card (T-10), and its art, `hubs.js`, `sw.js` and the dashboard
-  (T-15).
+  (T-15). **T-11 is on `main`** (2026-11-30): the engine draws an item's `refs` as source chips from `content/facts.json`
+  (the shape the converter writes) and a notes `data-ref` the same way, keeps `fixed` and `pin` in the card's order, files
+  `fmt` `not`/`least` with EXCEPT and shows `cue` under the verdict after a miss (`node tools/ci/card.js` tests them);
+  `claude/boards-hub` gets it when it next brings `main` in. T-15's `sw.js` entry should precache `facts.json` with the
+  other content files.
 - **Its storage grows with people × items, not with time** (Sam, 2026-11-22, [decisions](../decisions.md); package 3 of
   [the sustainability task](../tasks/2026-11-22-sustainable-for-years.md)): boards stays live until about August 2028, and
   keeping every attempt for good the way other hubs do could fill the free database on its own. It keeps each person's

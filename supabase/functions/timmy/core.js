@@ -493,8 +493,13 @@ export function questionText(q, ask){
   const picks = ask && Array.isArray(q.choices) ? new Set(ask.picks) : new Set();
   if (Array.isArray(q.choices)) {   // no letters: the card shuffles the choices and shows none, so Timmy names a choice by its words
     const key = new Set(Array.isArray(q.correct) ? q.correct : Number.isInteger(q.answer) ? [q.answer] : []);
-    lines.push("Choices (the student sees them shuffled, with no letters):");
-    q.choices.forEach((c, i) => lines.push(`- "${clean(c)}"${key.has(i) ? " [correct]" : ""}${picks.has(i) ? " [the student's pick]" : ""}${why[i] ? " Why: " + clean(why[i]) : ""}`));
+    // the card's order (widget/hub-bank.js arranged()): fixed keeps the authored order, pin keeps those choices last
+    const n = q.choices.length, pins = (Array.isArray(q.pin) ? q.pin : []).filter((i, k, a) => Number.isInteger(i) && i >= 0 && i < n && a.indexOf(i) === k);
+    const rest = q.choices.map((c, i) => i).filter(i => !pins.includes(i)), shown = q.fixed || pins.length ? rest.concat(pins) : rest;
+    lines.push(q.fixed ? "Choices (the student sees them in this order, with no letters):"
+      : pins.length ? `Choices (the student sees them shuffled, except the last ${pins.length === 1 ? "one" : pins.length}, which ${pins.length === 1 ? "stays" : "stay"} last; no letters):`
+      : "Choices (the student sees them shuffled, with no letters):");
+    shown.forEach(i => lines.push(`- "${clean(q.choices[i])}"${key.has(i) ? " [correct]" : ""}${picks.has(i) ? " [the student's pick]" : ""}${why[i] ? " Why: " + clean(why[i]) : ""}`));
   }
   if (Array.isArray(q.steps)) lines.push("The right order: " + q.steps.map((s, i) => `${i + 1}. ${clean(s)}`).join(" "));
   if (Array.isArray(q.pairs)) lines.push("The right matches: " + q.pairs.map(p => p.join(" = ")).join("; "));

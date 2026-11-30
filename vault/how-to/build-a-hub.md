@@ -32,9 +32,14 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
   slides / upcoming, `tag`, and `from` when the lecture's line under its title shouldn't read "recording and slides" or
   "slides only", e.g. "recording only" for a lecture whose slides couldn't be read; `examInfo`, `courseDates`, `likelyTopics`, the mock blueprint (and, if you want it, `mock.likelyShare`, 0-1:
   about that share of each lecture's mock questions from its High likelihood ones; Occlusion's final used 0.75), `examCounts` if counts per
-  lecture were announced, the podcast), `questions.json` (every question, each with `src` and its `why`),
-  `notes.json` (`full` and `plain`), `study.json` (hints quoted from the recordings, the cram sheet, the Side by side
-  tables and processes, the arcade's sort sets), `figures.js/css` and `arcade.js/css`. **The JSON is the source**: edit
+  lecture were announced, the podcast), `questions.json` (every question, each with `src` and its `why`; optional, for
+  any hub since 2026-11-30: `cue`, a memory hook shown under the verdict after a miss; `fixed: true`, the choices in the
+  order written; `pin: [i]`, those choices always last; `fmt` `"not"` or `"least"`, filed and drawn like `"except"`, the
+  word in capitals; `refs`, fact ids or `https://` links shown as source chips under the explanation),
+  `notes.json` (`full` and `plain`; an element with `data-ref` gets the same chip), `study.json` (hints quoted from the
+  recordings, the cram sheet, the Side by side tables and processes, the arcade's sort sets), `facts.json` (optional:
+  the public part of each cited fact, its source's name, link and date, fetched only when something cites one; the
+  boards converter writes it), `figures.js/css` and `arcade.js/css`. **The JSON is the source**: edit
   it by hand or with a script, then run `node tools/hub-next/build.mjs`, which rebuilds the question index and each
   lecture's High yield and writes the files in one layout (CI's `--check` fails on a stale one). Its header lists every
   file.

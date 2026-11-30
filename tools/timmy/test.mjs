@@ -535,6 +535,23 @@ notes.forEach(n => console.log("  " + n));
   eq(T.readInput(Object.assign({}, base, { ask: { qid: "q", o: "4123" } })).ask.o, "4123", "the order on screen is read");
   eq(T.readInput(Object.assign({}, base, { ask: { qid: "q", o: "41a3" } })).ask.o, undefined, "an order that isn't digits 1-5 is dropped");
 }
+/* the card's order (widget/hub-bank.js arranged(), the boards engine plan's T-11): fixed keeps the authored order and pin keeps
+   those choices last, so the question Timmy is sent says so, and lists the choices that way; a question with neither is as before */
+{
+  const q = { id: "f1", type: "mcq", stem: "Which dose?", choices: ["Low", "Middle", "High", "None of these"], answer: 1, why: ["a", "b", "c", "d"] };
+  const list = t => t.split("\n").filter(l => l.startsWith("- ")).map(l => /^- "([^"]*)"/.exec(l)[1]);
+  const plain = T.questionText(q, null);
+  ok(plain.includes("Choices (the student sees them shuffled, with no letters):"), "questionText: no fixed or pin, shuffled as before");
+  eq(list(plain), ["Low", "Middle", "High", "None of these"], "questionText: no fixed or pin, the authored order as before");
+  const fx = T.questionText({ ...q, fixed: true, pin: [3] }, null);
+  ok(fx.includes("in this order") && !fx.includes("shuffled"), "questionText: fixed says the order is the one shown");
+  eq(list(fx), ["Low", "Middle", "High", "None of these"], "questionText: fixed, the authored order with the pinned one last");
+  const pn = T.questionText({ ...q, pin: [0] }, { picks: [1], right: true });
+  ok(/shuffled, except the last one, which stays last/.test(pn), "questionText: pin says the pinned choice stays last");
+  eq(list(pn), ["Middle", "High", "None of these", "Low"], "questionText: pin, the pinned choice listed last");
+  ok(/"Middle" \[correct\] \[the student's pick\]/.test(pn), "questionText: the key and the pick stay on their own choice when it moves");
+  eq(list(T.questionText({ ...q, pin: [9, 2, 2] }, null)), ["Low", "Middle", "None of these", "High"], "questionText: a pin out of range or repeated is ignored");
+}
 console.log(`  ${checks} checks`);
 if (problems.length) { console.error(`\n✗ Ask Timmy's function: ${problems.length} problem(s):\n` + problems.map(p => "  - " + p).join("\n")); process.exit(1); }
 console.log(pw ? "\n✓ Ask Timmy's function (core.js with a fake model and database) passed" : "\n✓ Ask Timmy's function passed (paragraph addresses against Chromium blocked: no Playwright)");
