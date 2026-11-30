@@ -72,19 +72,23 @@ edge logs without one failed request.
 - [ ] **Depth follows what sources there were, not the mock's weight:** Fundamentals I has about 12 questions per mock
       slot, Oral Micro and Radiology about 3, so the thin courses repeat by the second mock.
 - [ ] **Half the courses rest on classmates' study guides, drafted and vetted by agents.** 52 wrong keys were fixed in
-      the live bank on 11-24, five days after it opened. Where the hub follows a current guideline against the lecture
-      (the wait after an MI, the INR limit, choking), say both on the question: the mock is written by faculty. One human
-      spot-check per guide-sourced course.
+      the live bank on 11-24, five days after it opened. One human spot-check per guide-sourced course.
+  - [x] Where the hub follows a current guideline against the lecture (the wait after an MI, the INR limit, choking), say
+        both on the question: the mock is written by faculty. Done in #584: `em-prevent-01` and `cr-bp-11` (the wait
+        after an MI), `em-cardiac-17` and `cr-blood-01` (the INR limit), `em-airway-01` and `-02` (choking) give the
+        lecture's version next to the current one ([decisions](../decisions.md), 2026-11-30).
 - [ ] **No readiness number.** Home and the medals count "right on the latest try", which Retry flips in a minute; the
       class is right on about 70% of all its answers and about 61% of its first tries. First-try percent by course against the pass line.
 - [ ] **The spaced review exists and almost nobody reaches it** (Daily drill and Learn: about an hour each of the hub's
       first week, against over 20 hours each in the bank and the notes). Put due and missed items at the front of the
       default queue.
-- [ ] Item flaws from the sample of about 60: professor or school trivia (`em-prevent-09`, `em-loc-05`,
-      `rd-geometry-02`), throwaway true/false (`rd-anatomy-08`, `rn-disease-09`, `em-airway-15`), weak distractors
-      (`em-cardiac-17`, `hn-itf-13`), near-duplicates (`hn-skull-09` and `ns-anat-13`, `da-tmj-16` and
-      `da-anomalies-11`), and two to check against current guidance (`rd-biosafety-08` thyroid collars,
+- [ ] Item flaws from the sample of about 60, still open: professor or school trivia (`rd-geometry-02`), throwaway
+      true/false (`rd-anatomy-08`), and two to check against current guidance (`rd-biosafety-08` thyroid collars,
       `om-caries-08`). No wrong key was found in the sample.
+  - [x] Done in #584: professor or school trivia (`em-prevent-09`, `em-loc-05`, now cases), throwaway true/false
+        (`rn-disease-09`, `em-airway-15`), weak distractors (`em-cardiac-17`, `hn-itf-13`), near-duplicates
+        (`hn-skull-09` moved off `ns-anat-13`'s uvula to the accessory nerve, `da-tmj-16` off `da-anomalies-11`'s
+        erosion to toothbrush abrasion).
 
 ### 3. The hubs against the real exams
 
@@ -153,5 +157,8 @@ edge logs without one failed request.
 ## Log
 
 - 2026-11-27: written by the session that ran the evaluation (Claude Code). Vault only; no code changed.
+- 2026-11-30: #584 (the backlog's package "Review of Systems: fix the weak items the reads found") did the sample's
+  Review of Systems items outside Radiology and Oral Micro, and the "say both" part of the study-guides box. Left open
+  in those two boxes: the Radiology and Oral Micro items and the human spot-check.
 
 ## Outcome
