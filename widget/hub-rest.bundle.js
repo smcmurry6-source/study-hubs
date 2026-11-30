@@ -3732,9 +3732,14 @@ if (!sent) { delete data.answers; ansDrop(); return data; }
 var all = sent.a.concat(data.answers), idx = all.map(function(r, i){ return i; });
 idx.sort(function(x, y){ return ((all[x] && all[x][1]) - (all[y] && all[y][1])) || x - y; });
 data.answers = idx.map(function(i){ return all[i]; }).slice(-5000);
+if (Array.isArray(sent.s)) { data.items = sent.s; data.item_days = Array.isArray(sent.sd) ? sent.sd : []; }
 }
 if (data.answers_id != null && isFinite(data.answers_id) && isFinite(data.answers_n)) {
-try { localStorage.setItem(ANS_KEY, JSON.stringify({ v: VISITOR_ID, id: Number(data.answers_id), n: Number(data.answers_n), a: data.answers })); }
+try {
+var keep = { v: VISITOR_ID, id: Number(data.answers_id), n: Number(data.answers_n), a: data.answers };
+if (Array.isArray(data.items)) { keep.s = data.items; keep.sd = Array.isArray(data.item_days) ? data.item_days : []; }
+localStorage.setItem(ANS_KEY, JSON.stringify(keep));
+}
 catch (e) { ansDrop(); }
 }
 return data;
@@ -4428,8 +4433,16 @@ var qhHist = null;
 document.addEventListener(ANSWERED_EVENT, function(e){ var q = e && e.detail && e.detail.qid; if (q && syncBusy) syncAnsweredNow[String(q)] = 1; });
 function localDay(ms){ var d = new Date(ms); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
 function addDays(day, n){ var p = day.split("-").map(Number), d = new Date(p[0], p[1] - 1, p[2] + n); return localDay(d.getTime()); }
-function applySync(rows){
-var byQid = {}, hist = {}, daySet = {};
+function applySync(rows, items, itemDays){
+var byQid = {}, hist = {}, daySet = {}, base = {};
+(Array.isArray(items) ? items : []).forEach(function(r){
+if (!Array.isArray(r) || r.length < 7) return;
+var q = String(r[0]), n = Number(r[1]) || 0, ms = Number(r[4]) * 1000, day = String(r[6] || "");
+if (!q || n <= 0) return;
+byQid[q] = { n: n, c: Number(r[2]) || 0, last: r[3] === 1 || r[3] === true, t: isFinite(ms) ? ms : 0 };
+if (/^\d{4}-\d{2}-\d{2}$/.test(day)) base[q] = { b: Math.min(Math.max(Number(r[5]) || 0, 0), SRS_STEPS.length), t: day };
+});
+(Array.isArray(itemDays) ? itemDays : []).forEach(function(d){ if (/^\d{4}-\d{2}-\d{2}$/.test(String(d))) daySet[String(d)] = 1; });
 rows.forEach(function(r){
 if (!Array.isArray(r) || r.length < 3) return;
 var q = String(r[0]), ms = Number(r[1]) * 1000, ok = r[2] === 1 || r[2] === true;
@@ -4443,10 +4456,10 @@ qhHist = {}; Object.keys(byQid).forEach(function(q){ qhHist[q] = byQid[q]; });
 try {
 var all = srsLoad(), eve = srsExamEve(), changed = false, known = null;
 if (window.SH_EXPORT && Array.isArray(window.SH_EXPORT.questions)) { known = {}; window.SH_EXPORT.questions.forEach(function(x){ if (x && x.id) known[x.id] = 1; }); }
-Object.keys(hist).forEach(function(q){
+Object.keys(hist).concat(Object.keys(base).filter(function(q){ return !hist[q]; })).forEach(function(q){
 if (syncAnsweredNow[q] || (known && !known[q])) return;
-var r = { b: 0 };
-hist[q].forEach(function(h){
+var r = base[q] ? { b: base[q].b, t: base[q].t } : { b: 0 };
+(hist[q] || []).forEach(function(h){
 if (h[1]) { if (r.t === h[0] && r.b) return; r.b = Math.min(r.b + 1, SRS_STEPS.length); } else r.b = 0;
 r.t = h[0];
 });
@@ -4464,9 +4477,9 @@ Object.keys(syncAnsweredNow).forEach(function(q){ delete byQid[q]; });
 try { sync.merge(byQid, Object.keys(daySet).sort()); } catch (e) { if (window.console) console.warn("SH_SYNC.merge failed", e); }
 }
 }
-function finishProgressSync(rows){
+function finishProgressSync(rows, items, itemDays){
 syncBusy = false;
-if (Array.isArray(rows)) { if (rows.length) applySync(rows); else if (!qhHist) qhHist = {}; }
+if (Array.isArray(rows)) { if (rows.length || (Array.isArray(items) && items.length)) applySync(rows, items, itemDays); else if (!qhHist) qhHist = {}; }
 }
 function syncProgressRemote(){
 window.shPins.sync();
@@ -4476,7 +4489,7 @@ try {
 supabase.rpc("get_my_answers_since", { p_visitor: VISITOR_ID, p_hub: HUB, p_after: kept.id, p_n: kept.n }).then(function(res){
 if (rpcMissing(res)) { ansOff = true; ansDrop(); return syncAllAnswers(); }
 var d = res && !res.error ? ansAbsorb(res.data, kept) : null;
-finishProgressSync(d && Array.isArray(d.answers) ? d.answers : null);
+finishProgressSync(d && Array.isArray(d.answers) ? d.answers : null, d && d.items, d && d.item_days);
 }, function(){ finishProgressSync(null); });
 } catch (e) { finishProgressSync(null); }
 return;
@@ -4498,7 +4511,7 @@ bootstrapSyncPending = false;
 bootstrap.ready.then(function(data){
 if (data && Array.isArray(data.answers)) {
 if (Array.isArray(data.pins)) window.shPins.sync(data.pins); else window.shPins.sync();
-finishProgressSync(data.answers);
+finishProgressSync(data.answers, data.items, data.item_days);
 } else syncProgressRemote();
 }, syncProgressRemote);
 return;

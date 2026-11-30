@@ -97,6 +97,32 @@ the home of the details: read `migration_v54.sql` (its sections are numbered as 
   a replay would have differed). `first_seen` (the class name's order) and `get_hub_mastery` read the summary too; the
   delete trigger skips the rebuild while `sh.packing` is on. `tools/release/xp.js` section 16 checks every made-up visitor's
   totals, the boards and the admin page's numbers before and after, a rebuild, a second run, and Link my devices.
+- **A rolling hub keeps 30 days of answers** (migration_v105, Sam's E of 2026-11-22, package 3 of
+  [the plan for years](../tasks/2026-11-22-sustainable-for-years.md); the boards build's T-13): a hub in `rolling_hubs`
+  (boards, live about two years) never gets packed as a down hub (`sh_pack_answers` refuses it). Instead, every night the
+  retention job (`sh_roll_fold`, at most about 30,000 answers a night) folds each person's answers on it from Central days
+  more than 30 days back into **`item_state`** (a row a person a question: tries, right, first and latest try right, the
+  latest try's time, spaced review's right-in-a-row and day, and the first right try's time and pay) and **`xp_daily`** (a
+  row a person a day: answers, right, what they paid), with one award row a person keyed `roll:<hub>:<id>` (`src` `answer`,
+  the same base and paid XP), then deletes the answers (`answer_xp` with them). `xp_seen`, `xp_visitors` and `xp_days`
+  aren't touched. The answer save doesn't write `item_state`: it only reads it, so a first right answer pays 10 once
+  across the folded part too (`sh_answer`'s count of right tries adds `item_state.correct`, two index lookups on a rolling
+  hub and none elsewhere), and the medal check and `get_hub_mastery` take a question's latest try from `item_state` when
+  its recent tries are gone. `sh_xp_rebuild` and `sh_xp_replay` add the folded part (`xp_seen` from `item_state`, the
+  folded days in `xp_days`, the `roll:` rows and each folded day's `goal20` kept), and so do `first_seen`,
+  `get_personal_stats`, the history read (below), the admin page's Insights, check-ins and drift check, and Timmy's
+  "answered" check. **Link my devices** moves both tables (the `visitor_links_rolling` trigger): counts add up, the
+  latest try and spaced review are the later day's (`>=`), and a question both devices first got right in their folded
+  answers is paid again as a repeat (its 10 back to 2), as a link before the fold would have replayed it. **The history
+  read** (`sh_answers_since`, the v2 bootstrap's `answers`) counts the folded tries in `answers_n`, and a whole read adds
+  `items` (`[qid, tries, right, latest right 1/0, latest time, right in a row, its day]`) and `item_days`; `widget/v3.js`
+  starts each question's counts and spaced review from them, adds the last 30 days on top (the later day wins, as with
+  another device), and keeps them with its copy (`sh_answers_hist:<hub>`'s `s` and `sd`). A partial read (a device with a
+  cursor) is unchanged. What reads only the last 30 days of a rolling hub, by design: question health, the retries
+  report, yesterday's misses, the eve boss, the ring and `get_my_answers` (the dashboard's ring, Ask Timmy's page:
+  [the inbox](../tasks/inbox.md)). `tools/release/xp.js` section 22 and `tools/release/retention.js` check every total, the
+  boards, the admin page, a device's history and the answer save the same before and after, a rebuild, a second run and
+  Link my devices.
 
 ## The ladder
 
