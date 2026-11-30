@@ -1,0 +1,70 @@
+// Radiology, Radiographic Anatomy: a periapical of the right maxillary molars (as mounted: the patient's right on your left,
+// so distal is to the left) with the posterior maxilla's landmarks from the notes' table: the maxillary sinus, the
+// zygomatic process of the maxilla (J or U) with the zygoma running back from it, the tuberosity, the hamulus below and
+// behind it, and the mandible's coronoid process over the tuberosity. Drawn, not a real film.
+// Sources (where each sits and how it looks; nothing copied): White and Pharoah's Oral Radiology, "Normal radiographic
+// anatomy" (the zygomatic process a U-shaped radiopacity over the first and second molar apices, its lower border the
+// zygoma running posteriorly; the coronoid process a triangular radiopacity, apex up and forward, over the tuberosity
+// region, moving down as the mouth opens; the hamulus a thin hook just behind the tuberosity; the sinus floor a thin
+// radiopaque line that dips between the roots); the teeth from the tooth library (widget/teeth.js).
+import { svg, film, filmTooth, bone, label, note, D, smooth } from "./shared.mjs";
+
+export default function(){
+  const W = 290, H = 220, k = 7, cej = 138, fx = 52, fy = 10;
+  /* mesial to the right: #5 (cut by the film's edge), #4, #3, #2 */
+  const t5 = filmTooth("maxP1", 286, cej - 2, k, { upper: true, mirror: true });
+  const t4 = filmTooth("maxP2", 236, cej - 1, k, { upper: true, mirror: true });
+  const t3 = filmTooth("maxM1", 176, cej, k, { upper: true, mirror: true });
+  const t2 = filmTooth("maxM2", 110, cej + 1, k, { upper: true, mirror: true });
+  const crest = cej - 1.5 * k;
+  /* the bone above the crest, ending distally in the tuberosity's rounded bulge (its cortex drawn after) */
+  const tubOut = [[78, crest + 2], [62, crest + 6], [44, crest + 4], [30, crest - 8], [22, crest - 26], [20, crest - 50]];
+  const bonePath = `M20 -10H${W + 10}V${crest + 6}` + `C${W - 10} ${crest + 6} 262 ${crest + 9} 258 ${crest}` +
+    `C254 ${crest + 9} 216 ${crest + 9} 212 ${crest}` + `C206 ${crest + 9} 146 ${crest + 9} 142 ${crest}` +
+    `C136 ${crest + 9} 84 ${crest + 9} 78 ${crest + 2}` + smooth(tubOut).replace(/^M[^L]*L/, "L") + "L20 -10Z";
+  /* the sinus: dark over the roots, its floor a thin cortex dipping between the first molar's roots */
+  const floorPts = [[70, 16], [96, 34], [122, 42], [146, 44], [162, 52], [180, 45], [206, 38], [234, 30], [262, 26], [W + 10, 24]];
+  const sinus = smooth(floorPts.concat([[W + 10, -10], [70, -10], [62, 0]]), true);
+  const sinusFloor = smooth(floorPts);
+  /* the zygomatic process: a U of cortex over the first molar, the zygoma's lower border running back (left) from it */
+  const U = smooth([[140, -10], [146, 18], [160, 40], [176, 44], [192, 34], [202, 12], [206, -10]]);
+  const zyg = `<path d="M-10 6C40 10 100 16 142 4L140 -10H-10Z" fill="#a3a3a3" opacity=".75"/>` +
+    `<path d="M-10 6C40 10 100 16 142 4" fill="none" stroke="${D.cortex}" stroke-width="3"/>`;
+  /* the hamulus: a thin hook just behind and below the tuberosity */
+  const ham = `<path d="M16 ${crest - 62}C14 ${crest - 40} 15 ${crest - 22} 22 ${crest - 6}C25 ${crest - 1} 21 ${crest + 2} 17 ${crest - 4}C11 ${crest - 22} 10 ${crest - 44} 12 ${crest - 62}Z" fill="${D.cortex}" opacity=".9"/>`;
+  /* the coronoid process: a triangle, apex up and forward, from below the film over the tuberosity */
+  const cor = `<path d="M-6 ${H + 6}L4 ${H - 40}C18 ${H - 74} 40 ${H - 98} 66 ${H - 112}C62 ${H - 84} 60 ${H - 40} 64 ${H + 6}Z" fill="#9a9a9a" opacity=".62"/>` +
+    `<path d="M4 ${H - 40}C18 ${H - 74} 40 ${H - 98} 66 ${H - 112}C62 ${H - 84} 60 ${H - 40} 64 ${H + 6}" fill="none" stroke="#c4c4c4" stroke-width="1.6" opacity=".8"/>`;
+  const inner =
+    `<rect width="${W}" height="${H}" fill="${D.soft}"/><path d="M0 ${H - 16}H${W}V${H}H0Z" fill="${D.air}"/>` +
+    bone(bonePath, [0, -10, W, crest + 12], 427) +
+    `<path d="${smooth(tubOut)}" fill="none" stroke="${D.cortex}" stroke-width="2.6"/>` +
+    `<path d="${sinus}" fill="${D.sinus}" opacity=".92"/><path d="${sinusFloor}" fill="none" stroke="${D.cortex}" stroke-width="2.2"/>` +
+    zyg + `<path d="${U}" fill="none" stroke="${D.cortex}" stroke-width="5"/>` + ham +
+    t5.svg + t4.svg + t3.svg + t2.svg + cor;
+  const g = (x, y) => [fx + x, fy + y];
+  const lab = (L, p, t) => label(L, p[0], p[1], t[0], t[1], { film: true });
+  const body = film(fx, fy, W, H, inner, { n: 1 }) +
+    lab("A", g(244, 22), [fx + W + 28, fy + 22]) +
+    lab("B", g(191, 36), [fx + W + 28, fy + 74]) +
+    lab("C", g(66, 10), [fx - 28, fy + 14]) +
+    lab("D", g(34, crest - 22), [fx - 28, fy + 100]) +
+    lab("E", g(16, crest - 40), [fx - 28, fy + 56]) +
+    lab("F", g(50, H - 60), [fx - 28, fy + H - 40]) +
+    note(fx + 2, fy + H + 18, "← Distal", { anchor: "start" }) + note(fx + W / 2, fy + H + 18, "Right maxilla", { anchor: "middle" }) +
+    note(fx + W - 2, fy + H + 18, "Mesial →", { anchor: "end" });
+  return {
+    id: "rdMaxMolar", lec: "rd-anatomy",
+    title: "Maxillary molar periapical",
+    caption: "Radiographic Anatomy: the posterior maxilla on a drawn periapical of the right molars (distal on the left), six landmarks lettered. Drawn, not a real film.",
+    svg: svg(394, 256, "A drawn periapical radiograph of the right maxillary premolars and molars, crowns down, distal on the left, with six structures lettered A to F.", body),
+    key: [
+      ["A", "Maxillary sinus: a large radiolucency above the premolar and molar roots, its floor a thin radiopaque line"],
+      ["B", "Zygomatic process of the maxilla: a J- or U-shaped radiopacity above the molar roots"],
+      ["C", "Zygoma: the radiopaque band running posteriorly from the zygomatic process"],
+      ["D", "Maxillary tuberosity: the radiopaque bulge distal to the last molar"],
+      ["E", "Pterygoid hamulus: a thin radiopaque hook behind and below the tuberosity"],
+      ["F", "Coronoid process of the mandible: a triangular radiopacity over the tuberosity on a maxillary molar film"],
+    ],
+  };
+}
