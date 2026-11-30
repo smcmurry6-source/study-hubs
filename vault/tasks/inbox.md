@@ -34,9 +34,18 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   references say days); HPV in "more than 30%" of oropharyngeal cancers (`f2-virology-14`; about 70% in the United States);
   "partial agonists" for butorphanol, nalbuphine and pentazocine (`f2-painrx-19`; boards say mixed agonist-antagonists);
   HbA1c control on two scales (Heme & Endo: above 7% poor; Emergencies' lecture: 7 good, 8.5-10 fair, over 10 poor).
-  **Could be better, not wrong:** `em-cardiac-17`'s INR choices (2.4 against 4.6, 5.2, 6.0) never test the 3.5 line;
-  `ns-sens-14`'s distractors are easy; `da-tmj-16` nearly repeats `da-anomalies-11`; three Dental Anatomy explanations
-  mention a class guide that disagrees.
+  **A middle way for any of the changed ones** (2026-11-30, #584): keep the current fact and name the course's version in
+  the explanation, as #584 did for the wait after an MI, the INR limit and choking (`em-airway-01`, `-02`) and for HbA1c's
+  two scales (`em-loc-05`). The "could be better, not wrong" part of this line was done in #584 (the line below).
+- [x] **Review of Systems: the full read's "could be better, not wrong"** (#584): `em-cardiac-17` now asks for the highest
+  INR by current guidance over 2.5, 3.0, 3.5 and 4.5, the lecture's 2.5 and 3 among them; `ns-sens-14`'s distractors are the
+  pain pathway's own stops (VPL, the postcentral gyrus) and the dorsal column nuclei; `da-tmj-16` is a toothbrush-abrasion
+  case, no longer a second bulimia erosion case; `da-numbering-08`, `-15` and `da-anomalies-12` teach the fact without the
+  class guide.
+- [x] **The site evaluation's two Review of Systems boxes, once #578 is on `main`** (2026-11-30, #584): #578 merged
+  first, so #584 ticked its part in the note (`2026-11-27-site-evaluation.md`, section 2) itself. Still open there, as
+  boxes of that note: `rd-geometry-02` and `rd-anatomy-08` (Radiology), `rd-biosafety-08` and `om-caries-08` against
+  current guidance (those four done in #592), and one human spot-check per guide-sourced course.
 - [ ] **Review of Systems: Ethics and Evidence-Based Dentistry are the thinnest courses for their mock weight now**
   (2026-11-30, #592): 36 questions each for 10 mock slots (3.6 a slot), against about 5 to 13 for the other courses since
   Oral Micro and Radiology went to 85 and 84 (about 6). Bring each to about 60, as the site evaluation's "Depth follows
@@ -297,3 +306,11 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   one-hub checks from the first hub with questions (`firstHub`); `tools/timmy/test.mjs` picks a hub with published content.
   Each keeps Review of Systems the same. They come to `main` with the boards merge, or sooner in their own PR. Either way,
   merge them by hand, not by taking one side.
+- [ ] **Boards: after T-09, on `claude/boards-hub`** (2026-11-30, #585): once `main` is merged into the branch,
+  `hubs/boards/index.html`'s `home.when` ("About August 2028 · dates aren't announced yet") repeats what Home's card now
+  says under the note ("Dates aren't announced yet"): drop it, or say something else there. Mark T-09 done in
+  `docs/boards/NEXT.md`. The smoke test's new "an exam with no date yet" check takes the first hub (`engineHubs[0]`): on the
+  branch take `firstHub` there too, as T-07's checks do, when the merge brings it in (by hand, not by taking one side).
+- [ ] **Ask Timmy: an exam with no date yet says its note** (2026-11-30, T-09, #585): `supabase/functions/timmy/core.js`'s
+  exam facts write "INBDE: date not set" for an exam without `date`; with `core.json`'s `examNote` they could say "INBDE
+  ~Aug 2028". Before boards goes live (T-15). A change there redeploys Ask Timmy after its merge (`tools/timmy/test.mjs`).
