@@ -42,12 +42,10 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   pain pathway's own stops (VPL, the postcentral gyrus) and the dorsal column nuclei; `da-tmj-16` is a toothbrush-abrasion
   case, no longer a second bulimia erosion case; `da-numbering-08`, `-15` and `da-anomalies-12` teach the fact without the
   class guide.
-- [ ] **The site evaluation's two Review of Systems boxes, once #578 is on `main`** (2026-11-30, #584): the note
-  (`2026-11-27-site-evaluation.md`) is only on #578's branch, so #584 couldn't tick it. In its section 2, mark done in #584:
-  the sample's `em-prevent-09`, `em-loc-05`, `rn-disease-09`, `em-airway-15`, `em-cardiac-17`, `hn-itf-13`, `hn-skull-09`
-  (no longer repeats `ns-anat-13`) and `da-tmj-16` (no longer repeats `da-anomalies-11`); and "say both" for the MI wait, the
-  INR limit and choking. Still open there: `rd-geometry-02` and `rd-anatomy-08` (Radiology), `rd-biosafety-08` and
-  `om-caries-08` against current guidance, and one human spot-check per guide-sourced course.
+- [x] **The site evaluation's two Review of Systems boxes, once #578 is on `main`** (2026-11-30, #584): #578 merged
+  first, so #584 ticked its part in the note (`2026-11-27-site-evaluation.md`, section 2) itself. Still open there, as
+  boxes of that note: `rd-geometry-02` and `rd-anatomy-08` (Radiology), `rd-biosafety-08` and `om-caries-08` against
+  current guidance, and one human spot-check per guide-sourced course.
 - [x] **The dashboard's progress ring reads only this device's copy of the hub** (2026-11-24, found fixing BUG-107; done
   in #564: the bootstrap brought no answers to the dashboard, which asked for no hub, so it now asks for the open tab's hub
   when this device has none of it, and draws the ring from those answers):
@@ -99,7 +97,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   `sh-eve-boss` that night (any over a second, any failed). If it fell before 6 pm (from 3 pm, the past eves' middle one would have fallen about 8 pm) or got away with over a quarter left,
   tell Sam and suggest a new HP for Dec 9 (`eveBoss: <hp>` on mock2 in `hubs.js`, which the After merge step writes before
   the eve). Totals only, over 5 or more people ([learner-data-privacy](../rules/learner-data-privacy.md)).
-- [ ] **Review of Systems: the first Midnight Plaque's HP? Sam's call, before 3 pm on Wed Dec 2** (2026-11-29, the lessons audit):
+- [x] **Review of Systems: the first Midnight Plaque's HP? Sam's call, before 3 pm on Wed Dec 2** (2026-11-29, the lessons audit; **decided 2026-11-29, Sam: "keep plaque hp"**: it stays at 3,000, no `eveBoss` on `mock1`, [decisions](../decisions.md), #588):
   Mock 1's eve boss is seeded at 3,000 HP (every right answer in the hub from 3 pm to midnight is a hit; it pays only if it falls).
   The hub's best 3 pm-to-midnight so far was 423 right answers (11-28, 14 people), so 3,000 needs about seven times that. Earlier
   eves brought many times their week's crowd (Heme & Endo Exam 3: 76 people and 8,623 answers on its eve), but this is a pass/fail
@@ -181,7 +179,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   answer was the one ethical choice, and the wording made that easy to miss. It now says 'each of the following is unethical EXCEPT
   one. Which one is allowed?', and the right answer no longer spells out that the ads aren't misleading." Resolve with it
   ([reply-to-reports](../how-to/reply-to-reports.md)) after the merge's After merge run.
-- [ ] **Review of Systems: a notice before Mock 1? Sam's call** (2026-11-28, #579): five days out, nobody had opened
+- [x] ~~**Review of Systems: a notice before Mock 1? Sam's call**~~ (dropped 2026-11-29, Sam: "Dont sent mock notice": the draft below is not sent, [decisions](../decisions.md), #588) (2026-11-28, #579): five days out, nobody had opened
   the hub's 200-question timed mock, and Cardio & Respiratory, Renal, Heme & Endo and MSK & GI had under 3% of the class's answers
   (58 of the mock's 200 by the hub's guessed blueprint). Draft, only on Sam's yes: title "Mock 1 is Thursday: try the timed mock",
   message "The Review of Systems hub has a 200-question, 200-minute mock over all 14 courses (Questions, Mock exam). The systems
@@ -235,14 +233,30 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   numbers, which totals can't give, are kept per hub (`insight_cards_kept`) by the nightly job the night a hub's first day is
   collapsed, and the Insights tab reads them from there ([insights-dashboard](../reference/insights-dashboard.md)). The migration
   is applied after the merge, at 1-5 am Central (`supabase/pending-migrations.txt` until it is).
-- [ ] **A week after `migration_v85` is applied (2026-11-19), so on 2026-11-26, check what the part saved** (2026-11-19): the admin page's Ask Timmy tab (cost by
+- [x] **A week after `migration_v85` is applied (2026-11-19), so on 2026-11-26, check what the part saved** (2026-11-19): the admin page's Ask Timmy tab (cost by
   day against 11-14 to 11-18's) and the edge logs' `turn` lines (`content`: `part`, `part+full`, `full`). In the eval, 16 of 50
   first questions were asked again with the whole content; if real students' share is much higher, the part costs more than it
   saves: send more with it (another lecture, the review tables) or turn it off (`WARM_MS` in `supabase/functions/timmy/core.js`).
-- [ ] **Ask Timmy's quote check fails a table cell under three words** (2026-11-19, the eval's pe-02 on the whole content):
+  **Done** (2026-11-27, #576): 23 turns from about 15 people took the part (Perio, Heme & Endo Exam 3, Review of Systems
+  before its course path); 2 were asked again with the whole content, about 1 in 10 against the eval's 16 in 50, so it saves
+  and stays as it is. Numbers in [ask-timmy](../reference/ask-timmy.md). The course path's read is the line below.
+- [x] **Ask Timmy's quote check fails a table cell under three words** (2026-11-19, the eval's pe-02 on the whole content):
   he cited R1.3 with "≥10 cigarettes/day", which is in the table, but `quoteIn` wants at least three words or the whole unit, so
   the link was dropped and the eval failed. Either accept a whole table cell (the text between two ` · `) as a quote, or say in
   `RULES` that a table quote takes the row's label with it.
+  **Done** (2026-11-27, #576): `quoteIn` accepts the whole of one table cell in the unit the model cited (not when it points a
+  link at another unit, where a short cell could match many rows); `RULES` unchanged, so the prompt cache stays. Tests in
+  `tools/timmy/test.mjs`. Deployed by the After merge workflow.
+- [ ] **Ask Timmy's course path, a week into the next hub of courses or once 5 people have used it** (2026-11-27, from the v85
+  read above): Review of Systems answers every question from one course's part (`content` `course` or `course+full` in the
+  edge logs' `turn` lines, `course` names it, `none` for every course's cram sheet). In its first days (11-23 to 11-24) only a
+  few people asked, all `course`, none asked again: too few to judge. Read the share of `course+full` and the cost per first
+  question; if many are asked again, send more with the part (`COURSE_NOTE` in `supabase/functions/timmy/core.js`).
+  The v85 part (`part`, `part+full`) comes back with the next hub that isn't one of courses: read it again in its first week.
+- [ ] **"Is this your other device?": the new Yes screen, once it's used** (2026-11-27, BUG-193's retest): in the week after
+  v87 the card was shown about once, and nobody tapped Yes, so no `link-ask:yes` → `link-ask:linked` from the new screen has
+  been seen live. At the next lessons audit, read `feature_events` for `link-ask:%` since 2026-11-20; if people tap Yes and
+  don't link, reopen BUG-193.
 - [ ] **A "Delete my data" button, only if Sam asks** (2026-11-04, left unticked in [the retention task](done/2026-11-04-analytics-retention.md),
   moved here 2026-11-20): a button in Settings that deletes every row for this browser's id, and the id shown in Stats so a
   deletion request can be honored ([analytics-retention](../reference/analytics-retention.md)). Not asked for; build it only
