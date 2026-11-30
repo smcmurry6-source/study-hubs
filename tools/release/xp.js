@@ -796,12 +796,13 @@ try {
   const setDiff = [...new Set([...Object.keys(wantSets), ...Object.keys(gotSets)])].filter(id => wantSets[id] !== gotSets[id]).sort();
   ok(setDiff.length === 0 && SETS.items.length === 152, `the catalog's seasonal and rank rows are exactly allSetItems() of tools/figures/site/sets.mjs (${SETS.items.length} items; ${setDiff.length} differ${setDiff.length ? ': ' + setDiff.slice(0, 5).map(id => `${id} ${gotSets[id] || 'missing'} vs ${wantSets[id] || 'not in sets.mjs'}`).join('; ') : ''})`);
   // the year-round collections (migration_v65; Sam, 2026-11-18: "Go crazy"; five more in migration_v104, 2026-11-29: "Lets make
-  // 5 more collections for timmy"): exactly allCollectionItems(), every one in
+  // 5 more collections for timmy"; nine more in migration_v105, 2026-11-30: "Add 9 more timmy collections"): exactly
+  // allCollectionItems(), every one in
   // the everyday rotation (season null, rotates), none a gift or a rank piece; and the ten rare costumes, as COSTUMES says
   const wantColl = byId(SETS.coll.map(i => ({ id: i.id, name: i.n, kind: i.kind, rarity: i.rarity, price: i.price, season: null, gift: false, rank_tier: null, rotates: true, shelf: false })));
   const gotColl = byId(rows(`select id, name, kind, rarity, price, season, gift, rank_tier, rotates, shelf from shop_items where id in (${SETS.coll.map(i => "'" + i.id + "'").join(', ')})`));
   const collDiff = Object.keys(wantColl).filter(id => wantColl[id] !== gotColl[id]).sort();
-  ok(collDiff.length === 0 && SETS.coll.length === 88 && SETS.colls.length === 11, `the catalog's collection rows are exactly allCollectionItems() of sets.mjs, all in the rotation (${SETS.coll.length} items in ${SETS.colls.length} collections; ${collDiff.length} differ${collDiff.length ? ': ' + collDiff.slice(0, 5).map(id => `${id} ${gotColl[id] || 'missing'} vs ${wantColl[id]}`).join('; ') : ''})`);
+  ok(collDiff.length === 0 && SETS.coll.length === 160 && SETS.colls.length === 20, `the catalog's collection rows are exactly allCollectionItems() of sets.mjs, all in the rotation (${SETS.coll.length} items in ${SETS.colls.length} collections; ${collDiff.length} differ${collDiff.length ? ': ' + collDiff.slice(0, 5).map(id => `${id} ${gotColl[id] || 'missing'} vs ${wantColl[id]}`).join('; ') : ''})`);
   eq(rows(`select id, name, rarity, price from shop_items where kind = 'costume' order by id`), SETS.costumes.slice().sort((a, b) => a.id < b.id ? -1 : 1), 'the catalog\'s rare costumes are exactly COSTUMES of sets.mjs (ten, with their names, rarities and prices)');
   eq(num(`select count(*) from shop_items where id <> 'lab-goggles'`), 68 + SETS.coll.length + SETS.items.length, `the catalog has ${68 + SETS.coll.length + SETS.items.length} rows: 68 everyday ones (the rotation, the always-shelf, the ten rare costumes), ${SETS.coll.length} in the ${SETS.colls.length} collections, 112 seasonal and ${SETS.items.length - 112} rank`);
   const perSeason = rows(`select season, count(*)::int as n, count(*) filter (where kind = 'home' and rarity = 'legendary')::int as h, count(*) filter (where kind = 'scene' and rarity = 'legendary')::int as s,
@@ -1558,7 +1559,7 @@ try {
     const wantC = Object.fromEntries(SETS.coll.map(i => [i.id, i.collection]));
     const gotC = Object.fromEntries(rows(`select id, collection from shop_items where collection is not null`).map(r => [r.id, r.collection]));
     const cDiff = [...new Set([...Object.keys(wantC), ...Object.keys(gotC)])].filter(id => wantC[id] !== gotC[id]);
-    ok(cDiff.length === 0 && Object.keys(gotC).length === 88, `shop_items.collection is exactly allCollectionItems() of sets.mjs (${Object.keys(gotC).length} rows; ${cDiff.length} differ${cDiff.length ? ': ' + cDiff.slice(0, 5).join(', ') : ''})`);
+    ok(cDiff.length === 0 && Object.keys(gotC).length === 160, `shop_items.collection is exactly allCollectionItems() of sets.mjs (${Object.keys(gotC).length} rows; ${cDiff.length} differ${cDiff.length ? ': ' + cDiff.slice(0, 5).join(', ') : ''})`);
     raises(() => sql(`update shop_items set collection = 'dino' where id = 'pirate'`), '23514', 'a costume can\'t also be in a year-round collection');
     raises(() => sql(`update shop_items set collection = 'dino' where id = 'haunted-manor'`), '23514', 'a season\'s piece can\'t also be in a year-round collection');
     const C = v => anonJson(`get_my_collections(${q(v)})`), claim = v => anonJson(`claim_collections_v2(${q(v)})`);
@@ -1604,7 +1605,7 @@ try {
     eq([C('').error, claim('x'.repeat(81)).error], ['bad', 'bad'], 'a bad visitor id is refused');
     for (const f of [`sh_collections('xp-CL')`, `sh_collections_json('xp-CL')`]) raises(() => anon(`select ${f}`), '42501', `anon runs ${f.split('(')[0]}`);
     ok(!/xp-/.test(JSON.stringify(C('xp-CL'))) && !/xp-/.test(JSON.stringify(claim('xp-CL'))), 'neither reply carries a visitor id');
-    notes.push('collections (migration_v75): 26 (14 sets, 11 year-round, the costumes), a finished one 1,000 XP and crowns once, Halloween\'s gift never, two at once, the rebuild and Link my devices');
+    notes.push('collections (migration_v75): 35 (14 sets, 20 year-round, the costumes), a finished one 1,000 XP and crowns once, Halloween\'s gift never, two at once, the rebuild and Link my devices');
   }
 
   /* ---------- 14e. more ways to earn crowns (migration_v92; Sam, 2026-11-20: "Yes and backpay"): the first Tooth Fairy
