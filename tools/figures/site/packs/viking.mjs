@@ -203,12 +203,13 @@ export function pack(T){
       ground: function(o){ return o.snow ? ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"] : o.night ? ["#467F6C", "#3D7362", "#346657", "#285247"] : ["#A2D29C", "#92C68E", "#7DB67F", "#5E9A6A"]; },
       sky: function(o){
         if (o.night){
-          /* the northern lights: two curtains, each a bright hem with its rays fading up from it */
-          var hem = function(a){ return 30 - 13 * Math.sin((a - 60) / 34) - (a - 60) * .05; }, au = "", ry = "", a;
-          for (a = 64; a <= 276; a += 7){ var h2 = 9 + 7 * Math.abs(Math.sin(a / 23)); ry += "M" + a + " " + f(hem(a)) + " v" + f(-h2) + " "; }
-          au += L(ry, 4.6, "#7DF2C4", .2) + L(T.D2(T.trace(hem, 62, 278, 6), true), 3, "#9DFAD2", .6);
-          ry = ""; for (a = 150; a <= 286; a += 7){ var h3 = 6 + 5 * Math.abs(Math.sin(a / 17)); ry += "M" + a + " " + f(hem(a) + 16) + " v" + f(-h3) + " "; }
-          au += L(ry, 4.2, "#8FE8FF", .16) + L(T.D2(T.trace(function(v){ return hem(v) + 16; }, 148, 288, 6), true), 2.2, "#A9EEFF", .45);
+          /* the northern lights: two curtains, each a bright wavy hem with its glow fading up from it */
+          var hem = function(a){ return 31 - 12 * Math.sin((a - 60) / 34) - (a - 60) * .05; }, top = function(a){ return hem(a) - 12 - 8 * Math.abs(Math.sin(a / 23)); }, au = "";
+          var sheet = function(x0, x1, dy, k){ return T.D2(T.trace(function(v){ return hem(v) + dy; }, x0, x1, 6).concat(T.trace(function(v){ return dy + hem(v) + (top(v) - hem(v)) * k; }, x0, x1, 6).reverse())); };
+          [1, .62, .3].forEach(function(k){ au += F(sheet(62, 280, 0, k), "#6FF0C0", .15); });
+          au += L(T.D2(T.trace(hem, 62, 280, 6), true), 2.4, "#A6FBD6", .7);
+          [.6, .3].forEach(function(k){ au += F(sheet(150, 290, 17, k), "#8FE8FF", .14); });
+          au += L(T.D2(T.trace(function(v){ return hem(v) + 17; }, 150, 290, 6), true), 1.8, "#A9EEFF", .5);
           return T.bands(["#141C44", "#192452", "#1F2E60", "#25396C", "#2C4476", "#34507E"], 0, 150) + '<g class="tp-twinkle" style="animation-duration:7s">' + au + "</g>" + T.moon(302, 26) + T.starField(63, 24, 96);
         }
         return T.bands(["#A6D6E0", "#B6DFE5", "#C6E8E9", "#D6EFEC", "#E3F4EE", "#EEF8F1"], 0, 150) + T.sun(300, 23) + T.cloud(148, 20, .7) + T.cloud(240, 10, .5);
@@ -220,7 +221,7 @@ export function pack(T){
         var mid = sn ? ["#D9E6EC", "#C2D3DE"] : n ? ["#35586C", "#2B4A5E"] : ["#9CBDC2", "#84A9B0"];
         var cl = sn ? ["#8AA2AC", "#70899A", "#5A7384"] : n ? ["#2B4656", "#213947", "#182C38"] : ["#5F8388", "#496B72", "#39575E"];
         var lit = mix(cl[0], "#FFFFFF", n ? .08 : .16), cap = sn ? "#FFFFFF" : n ? "#3F7566" : "#8DC48A";
-        var pc = sn ? ["#F7FBFF", "#DCEAF6"] : n ? ["#1F4038", "#17332C"] : ["#3F7F62", "#2F6A50"];
+        var pc = n ? ["#1F4038", "#17332C"] : sn ? ["#8FBBAA", "#76A594"] : ["#3F7F62", "#2F6A50"];
         /* the far snow peaks */
         s += peak(264, 32, 30, HZ + 2, pk) + peak(212, 14, 46, HZ + 2, pk);
         /* the still water */
@@ -229,7 +230,7 @@ export function pack(T){
         var hl = "M118 62 L130 46 Q140 38 152 42 L166 39 Q178 43 184 52 L198 62 Z", hr = "M232 62 L244 50 Q254 44 266 46 L282 41 L302 44 V62 Z";
         s += F("M118 62 H198 Q172 71 150 68 Q130 70 118 62 Z", wat[1], .75) + F("M232 62 H302 Q276 70 256 67 Q240 68 232 62 Z", wat[1], .75);
         s += FO(hl, mid[0], 1.2) + F("M166 39 Q178 43 184 52 L198 62 H176 Q174 48 166 39 Z", mid[1]) + FO(hr, mid[0], 1.2) + F("M282 41 L302 44 V62 H290 Q290 50 282 41 Z", mid[1]);
-        [[134, 44, 7], [142, 41, 9], [158, 41, 7], [250, 48, 7], [262, 46, 8], [276, 44, 7]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], [mix(pc[0], mid[0], .45), mix(pc[1], mid[0], .45)], sn).replace(/stroke-width="1.6"/g, 'stroke-width=".8"'); });
+        [[134, 44, 7], [142, 41, 9], [158, 41, 7], [250, 48, 7], [262, 46, 8], [276, 44, 7]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], [mix(pc[0], mid[0], .45), mix(pc[1], mid[0], .45)], false).replace(/stroke-width="1.6"/g, 'stroke-width=".8"'); });
         /* the little sail, far off */
         s += '<g opacity="' + (n ? ".8" : "1") + '">' + L("M239 70.6 h22", 1, "#FFFFFF", .7) + FO("M243 68.6 q7 3.6 14 0 l1 -2 q-8 2.2 -16 0 z", POST[0], .8) + L("M250 67 v-9.6", 1) +
           FO("M245.4 57.8 h9.2 q1.3 3.6 0 6.8 h-9.2 q-1.3 -3.4 0 -6.8 z", CREAM, .8) + raw("M248.3 58.2 v6 M251.7 58.2 v6", 1.3, RED) + "</g>";
@@ -242,17 +243,17 @@ export function pack(T){
         s += FO("M-10 30 L18 26 L44 29 L60 22 L82 24 L95 29 L97 34 L82 30 L62 28 L44 35 L18 32 L-10 36 Z", cap, 1.2);
         var fall = "M90 27 L96 29 Q102 43 100 55 Q108 68 111 82 L117 93 L107 93 Q104 76 96 58 Q98 42 90 27 Z";
         s += FO(fall, "#FFFFFF", 1) + G("tp-twinkle", L("M94 32 Q99 44 98 56 M101 62 Q106 74 108 88 M104 70 Q108 80 111 90", 1, n ? "#9CC3D8" : "#8FCBE0", .9));
-        [[50, 27, 15], [66, 23, 20], [79, 25, 14], [30, 27, 13]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], pc, sn); });
+        [[50, 27, 15], [66, 23, 20], [79, 25, 14], [30, 27, 13]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], pc); });
         /* the nearer shoulder of the left cliff */
         s += FO("M-10 300 V66 L30 62 L52 66 L64 76 L70 94 L80 114 L92 142 V300 Z", cl[1], 1.4) + F("M52 66 L64 76 L70 94 L80 114 L92 142 V300 H70 L66 110 L58 84 Z", cl[2]) +
-          FO("M-10 66 L30 62 L52 66 L56 71 L30 68 L-10 72 Z", cap, 1.1) + T.pine(40, 65, 17, pc, sn);
+          FO("M-10 66 L30 62 L52 66 L56 71 L30 68 L-10 72 Z", cap, 1.1) + T.pine(40, 65, 17, pc);
         /* the cliff on the right: its face to the fjord takes the light */
         var rcl = "M410 300 V54 L374 51 L350 55 L328 52 L308 58 L293 56 L287 65 L291 75 L282 83 L280 92 L270 99 V300 Z";
         s += FO(rcl, cl[0], 1.5) + F("M308 58 L293 56 L287 65 L291 75 L282 83 L280 92 L270 99 V300 H300 L302 96 L306 76 Z", lit);
         s += L("M312 74 q16 -3 34 1 M306 94 q18 -3 36 2 M318 114 q12 -2 22 1", 1, cl[2], .7);
         s += FO("M410 54 L374 51 L350 55 L328 52 L308 58 L293 56 L291 61 L308 63 L328 58 L350 61 L374 57 L410 60 Z", cap, 1.2);
-        [[304, 57, 11], [322, 54, 14], [338, 54, 12], [354, 55, 16]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], pc, sn); });
-        s += FO("M410 300 V84 L372 80 L352 86 L342 98 L336 118 L324 146 V300 Z", cl[1], 1.4) + FO("M410 84 L372 80 L352 86 L349 91 L372 86 L410 90 Z", cap, 1.1) + T.pine(366, 82, 16, pc, sn);
+        [[304, 57, 11], [322, 54, 14], [338, 54, 12], [354, 55, 16]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], pc); });
+        s += FO("M410 300 V84 L372 80 L352 86 L342 98 L336 118 L324 146 V300 Z", cl[1], 1.4) + FO("M410 84 L372 80 L352 86 L349 91 L372 86 L410 90 Z", cap, 1.1) + T.pine(366, 82, 16, pc);
         /* mist at the cliffs' feet, where the fall lands, and the water's quiet lines */
         s += G("tp-wave", L("M190 72 h12 M214 78 h16 M176 80 h8 M262 78 h10 M146 76 h10", 1.1, "#FFFFFF", .6));
         s += G("tp-cloud", F("M98 88 q10 -8 24 -3 q14 -5 28 2 q8 3 4 7 q-30 4 -56 0 q-4 -3 0 -6 Z", "#FFFFFF", n ? .4 : .8) + F("M232 86 q14 -7 30 -2 q12 -4 22 3 q4 4 -2 6 q-28 3 -48 -1 q-6 -3 -2 -6 Z", "#FFFFFF", n ? .35 : .7));
@@ -321,7 +322,7 @@ export function pack(T){
   function coalsAt(){ return P(1.15, 1.42, 1.0); }
   /* the longship's oars: each swings from its port while the egg plays */
   function oar(x, y){
-    var d = "M" + f(x) + " " + f(y) + " L" + f(x - 6.4) + " " + f(y + 9.6), b = "M" + f(x - 5) + " " + f(y + 7.5) + " L" + f(x - 6.8) + " " + f(y + 10.2);
+    var d = "M" + f(x) + " " + f(y) + " L" + f(x - 6.6) + " " + f(y + 10.4), b = "M" + f(x - 5) + " " + f(y + 7.9) + " L" + f(x - 7) + " " + f(y + 11);
     return '<g class="tp-oar" style="transform-box:fill-box;transform-origin:100% 0%">' + L(d, 2.6) + L(d, 1.1, K.woodLight) + L(b, 3.8) + L(b, 2.2, K.woodLight) + "</g>";
   }
   var yard = {
@@ -438,16 +439,16 @@ export function pack(T){
         var strake = function(t){ var out = []; for (var b = -24; b <= 24; b += 3){ var top = rail(b), low = 3.6 - 10.4 * Math.pow(Math.abs(b) / 25, 2.6); out.push([x + b, y + top + (low - top) * t]); } return curve(out); };
         s += F(T.D2(pts.slice(0, 21).concat((function(){ var out = []; for (var b = 25; b >= -25; b -= 2.5){ var top = rail(b), low = 3.6 - 10.4 * Math.pow(Math.abs(b) / 25, 2.6); out.push([x + b, y + top + (low - top) * .3]); } return out; })())), hw[1]);
         s += L(strake(.3), .9, hw[3], .9) + L(strake(.56), .9, hw[2], .9) + L(strake(.8), .9, hw[2], .9) + O(T.D2(pts), 1.5);
-        /* the oars out through their ports, then the shields hung along the rail */
-        [-17, -10.2, -3.4, 3.4, 10.2, 17].forEach(function(b, k){ if (k < 5) s += oar(x + b + 3.4, y + rail(b + 3.4) + 5.6); });
-        [-17, -10.2, -3.4, 3.4, 10.2, 17].forEach(function(b, k){
-          var cy = y + rail(b) + 2.4;
-          s += circ(x + b, cy, 3.3, sh[k], 1.1) + (k % 2 ? L("M" + f(x + b - 2.3) + " " + f(cy - 2.3) + " l4.6 4.6", 1.3, k === 3 ? RED : CREAM) : circ(x + b, cy, 1.9, "none", 0).replace('fill="none"', 'fill="none" stroke="' + (k === 2 ? CREAM : INK) + '" stroke-width=".6" opacity=".7"')) + circ(x + b, cy, 1.05, IRON[3], .6);
-        });
         /* the water round the hull */
         var wl = "M" + q(-21, 1.2) + " q3.4 -2.2 7 0 q3.4 2 7 0 q3.4 -2.2 7 0 q3.4 2 7 0 q3.4 -2.2 7 0 q3.4 2 7 0";
         s += F(wl + " L" + q(17, 5) + " Q" + q(0, 7.4) + " " + q(-17, 5) + " Z", wa[0]) + G("tp-foam", L(wl, 1.3, wa[2]));
         s += G("tp-wave", L("M" + q(-27, 6) + " h7 M" + q(22, 7) + " h8 M" + q(-8, 9.6) + " h10", 1.1, wa[2], .9));
+        /* the oars out through their ports, then the shields hung along the rail */
+        [-17, -10.2, -3.4, 3.4, 10.2, 17].forEach(function(b, k){ if (k < 5) s += oar(x + b + 3.4, y + rail(b + 3.4) + 5.2); });
+        [-17, -10.2, -3.4, 3.4, 10.2, 17].forEach(function(b, k){
+          var cy = y + rail(b) + 2.4;
+          s += circ(x + b, cy, 3.3, sh[k], 1.1) + (k % 2 ? L("M" + f(x + b - 2.3) + " " + f(cy - 2.3) + " l4.6 4.6", 1.3, k === 3 ? RED : CREAM) : circ(x + b, cy, 1.9, "none", 0).replace('fill="none"', 'fill="none" stroke="' + (k === 2 ? CREAM : INK) + '" stroke-width=".6" opacity=".7"')) + circ(x + b, cy, 1.05, IRON[3], .6);
+        });
         return s;
       },
       lights: function(){ var g = P(1.8, 1.95, 0); return T.glowAt(g[0] - 23.4, g[1] - 15, 8); },
