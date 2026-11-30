@@ -185,21 +185,24 @@ export function pack(T){
         for (uu = mx0 + .15; uu < mx1; uu += .3) mb.push(P(uu, my1, mz0 + .11), P(uu, my1, mz1 - .11));
         for (uu = y1 + .2; uu < my1 - .05; uu += .3) mb.push(P(mx1, uu, mz0 + .11), P(mx1, uu, mz1 - .11));
         s += bulbs(mb, false);
-        /* the blade sign standing on the marquee: blank light panels up its face, bulbs up its edges, a gold tooth on top */
-        var bx0 = 5.28, bx1 = 5.72, bz0 = mz1, bz1 = 8.4, cells = "", nb = 6, ch = (bz1 - bz0 - .5) / nb, bb = [];
-        s += box(bx0, y1, bz0, bx1 - bx0, my1 - y1, bz1 - bz0, { top: tr.c, left: tr.c, right: tr.s });
-        for (i = 0; i < nb; i++){ v = bz0 + .25 + i * ch; cells += D(onX(bx1, rectUV(y1 + .27, my1 - .27, v + .08, v + ch - .08))); }
+        /* a stepped tier on the marquee, and the blade sign rising from it against the front: blank light panels up its face,
+           bulbs up its edges and its side, a stepped cap and a gold tooth on top */
+        s += box(4.35, y1, mz1, 2.3, .66, .24, { top: sn ? "#FFFFFF" : "#F4E9D2", left: WALL.c, right: WALL.s }, { sw: 1.3, si: .8 }) + L(D(onY(y1 + .66, [[4.4, mz1 + .12], [6.6, mz1 + .12]]), true), 1.1, TEAL[0]);
+        var bx0 = 4.88, bx1 = 6.12, by1 = y1 + .36, bz0 = mz1 + .24, bz1 = 8.3, cells = "", nb = 6, ch = (bz1 - bz0 - .44) / nb, bb = [];
+        s += box(bx0, y1, bz0, bx1 - bx0, by1 - y1, bz1 - bz0, { top: tr.c, left: tr.c, right: tr.s });
+        for (i = 0; i < nb; i++){ v = bz0 + .22 + i * ch; cells += D(onY(by1, rectUV(bx0 + .27, bx1 - .27, v + .07, v + ch - .07))); }
         s += FO(cells, n ? K.lit : "#FFF6DC", .8);
-        for (v = bz0 + .2; v < bz1 - .08; v += .3) bb.push(P(bx1, y1 + .12, v), P(bx1, my1 - .12, v));
-        for (v = bz0 + .26; v < bz1 - .08; v += .36) bb.push(P(5.5, my1, v));
+        for (v = bz0 + .18; v < bz1 - .06; v += .3) bb.push(P(bx0 + .12, by1, v), P(bx1 - .12, by1, v));
+        for (v = bz0 + .26; v < bz1 - .06; v += .36) bb.push(P(bx1, y1 + .18, v));
         s += bulbs(bb, false);
-        s += box(bx0 - .07, y1 + .14, bz1, bx1 - bx0 + .14, my1 - y1 - .28, .2, { top: sn ? "#FFFFFF" : GOLD[2], left: GOLD[0], right: GOLD[1] }, { sw: 1.2, si: .8 });
-        q = P(5.5, 9.1, bz1 + .2);
+        s += box(bx0 + .16, y1, bz1, bx1 - bx0 - .32, by1 - y1, .26, { top: tr.c, left: tr.c, right: tr.s }, { sw: 1.3, si: .8 });
+        s += box(bx0 + .36, y1 + .02, bz1 + .26, bx1 - bx0 - .72, by1 - y1 - .04, .22, { top: sn ? "#FFFFFF" : GOLD[2], left: GOLD[0], right: GOLD[1] }, { sw: 1.2, si: .8 });
+        q = P(5.5, y1 + .18, bz1 + .48);
         s += rod("M" + m(q[0], q[1]) + " v-3.4", 1.2, GOLD[1]) + T.tinyTooth(q[0], q[1] - 3 - 5.1 * 1.3, 1.3, GOLD[0]) + L("M" + m(q[0] - 3.2, q[1] - 12.4) + " q.6 -1.8 2.2 -2", 1, "#FFFFFF", .85);
         if (n){
           var mq = P(5.5, my1, 3.85);
           lights += T.glowAt(mq[0], mq[1], 17) + board(true) + bulbs(mb, true) + FO(cells, K.lit, .8) + bulbs(bb, true) + T.glowAt(q[0], q[1] - 9, 8);
-          mq = P(bx1, 9.1, 6.3); lights += circ(mq[0], mq[1], 13, K.glow, 0).replace("/>", ' opacity=".16"/>');
+          mq = P(5.5, by1, 6.4); lights += circ(mq[0], mq[1], 13, K.glow, 0).replace("/>", ' opacity=".16"/>');
         }
         /* the red carpet at the door, between brass posts and velvet ropes */
         s += FO(D([[4.8, y1, 0], [6.2, y1, 0], [6.2, 10.05, 0], [4.8, 10.05, 0]]), CARPET[0], 1.1) + L(D([[4.93, y1, 0], [4.93, 10.05, 0]], true) + D([[6.07, y1, 0], [6.07, 10.05, 0]], true), .9, GOLD[0]);
@@ -559,7 +562,7 @@ export function pack(T){
         '<path d="M64 48 L67 15 Q100 6 133 15 L136 48 Q100 58 64 48 Z" fill="none" ' + O4r + "/>" +
         p("M67 15 Q100 5 133 15 Q100 26 67 15 Z", UR[2], O3r) +
         p("M64.8 38 Q100 48 135.2 38 L136 48 Q100 58 64 48 Z", GOLD[0], O3r) + ln("M65.4 43 Q100 53 134.6 43", GOLD[1], 1.5) +
-        ln("M90 37 Q84 27 92 24 Q100 22 100 30 Q100 22 108 24 Q116 27 110 37", GOLD[0], 2) +
+        T.tinyTooth(100, 30.4, 1.25, "#FFFFFF") +
         '<circle cx="100" cy="14.6" r="4" fill="' + GOLD[0] + '" ' + O2 + "/>" + ln("M72 32 Q72 22 76 18", "#FFFFFF", 2.6, .45) + "</g>",
       say: ["Right this way. Watch your step, and mind your molars.", "Shh! The feature is starting. No talking, only flossing.", "Row F, on the aisle. I'll light the way."]
     }
