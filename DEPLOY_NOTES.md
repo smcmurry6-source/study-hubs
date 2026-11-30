@@ -50,6 +50,17 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   `bank:case-*` ([event-taxonomy](vault/reference/event-taxonomy.md)). `tools/ci/smoke.js` walks a case (a made-up one on
   the first hub until one has its own); the About page has a Cases entry. No migration: `record_answer_v2` took `case`
   already. T-14 (the mock's case blocks) can start.
+- **2026-11-30 (Boards T-09 on `main`: an exam with no date yet, Claude Code, #585)** — From the boards engine plan
+  (`docs/boards/tasks/T-09.md` on `claude/boards-hub`), shared code, off by default: no hub on the site changes. An exam in
+  `core.json`'s `exams` without `date`, with the hub's `examNote` ("INBDE ~Aug 2028"), shows the note and "Dates aren't
+  announced yet" on Home's card in place of the countdown, with no date line, timer, check-in or exam-eve cap (`widget/v3.js`'s
+  spaced review and `widget/study-modes.js` already skipped an undated exam), and the notes' exam line reads the note.
+  Home leaves the Course timeline out when `core.json` has no `courseDates`, and its progress takes the row
+  (`.home .lecs.is-wide`). The dashboard: a hub in `hubs.js` with `"exams": []` and `examNote` has the note on its tab and on
+  its card, where "No exam ahead in this hub" was (`widget/dash.js`, `.dx-count-note`); a hub whose exams are all undated no
+  longer reads "Exams finished". `widget/archive.js` already never archived it: `tools/ci/archive.js` now tests both shapes
+  through 2029. The smoke test has a check of its own ("an exam with no date yet"): the first hub with its exam's date taken
+  out, on desktop and phone, then the dashboard. Review of Systems looks the same. Bundles rebuilt.
 - **2026-11-29 (migration_v104 applied, Claude Code)** — At about 11:53 UTC (5:53 am Central), through the connector in one call,
   from the file at dc97e59, once the site served #581's five set files and `sw.js` sh-v83, so no daily pick shows a piece before
   its drawing. None of the 40 ids were there before; after, 308 catalog rows, eleven collections of 8 (12,670-14,020 crowns for

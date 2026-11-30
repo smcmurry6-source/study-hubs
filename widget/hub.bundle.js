@@ -2352,7 +2352,7 @@ function isRead(id){ return !!(STATE.read || {})[id]; }
 function isExamLec(id){ return !!EXAM_LECS[id]; }
 function isReview(id){ return !!REVIEW[id]; }
 function hasReview(){ return Object.keys(REVIEW).length > 0; }
-function examOver(x){ var p = String(x.date).split("-").map(Number), t = String(x.closes || "23:59").split(":").map(Number); return Date.now() > new Date(p[0], p[1] - 1, p[2], t[0] || 0, t[1] || 0).getTime(); }
+function examOver(x){ if (!x.date) return false; var p = String(x.date).split("-").map(Number), t = String(x.closes || "23:59").split(":").map(Number); return Date.now() > new Date(p[0], p[1] - 1, p[2], t[0] || 0, t[1] || 0).getTime(); }
 function setCore(c){
 AUDIO_OFF = c.audio === "off";
 if (AUDIO_OFF && c.podcast) { c = Object.assign({}, c); delete c.podcast; }
@@ -2601,10 +2601,12 @@ return "more/" + (sub || "menu");
 }
 return view;
 }
+function undated(){ return !!EXAM && !EXAM.date; }
 function examStart(){ return EXAM && EXAM.time ? new Date(EXAM.date + "T" + EXAM.time + ":00") : EXAM ? new Date(EXAM.date + "T00:00:00") : null; }
 function examEnd(){ return EXAM && EXAM.closes ? new Date(EXAM.date + "T" + EXAM.closes + ":00") : EXAM ? new Date(EXAM.date + "T23:59:00") : null; }
 function countHTML(){
 if (!EXAM) return '<p class="count"><b>Soon</b><span>the countdown starts once the date is set</span></p>';
+if (undated()) return '<p class="count is-undated"><b>' + esc(CORE.examNote || EXAM.label || "The exam") + "</b><span>Dates aren't announced yet</span></p>";
 var now = new Date(), s = examStart(), e = examEnd(), d = calDays(EXAM.date);
 if (now >= e) return '<p class="count"><b>Done</b><span>Tell the class how it went with Check in on the dashboard.</span></p>';
 if (now >= s) return '<p class="count is-live"><b>On now</b><span>Good luck! It closes at ' + esc(timeLabel(EXAM.closes)) + ".</span></p>";
@@ -2657,15 +2659,16 @@ HP = {};
 var X = Object.assign({}, C.home || {}, ((C.home || {}).byExam || {})[EXAM && EXAM.id] || {}), rows = LECS.map(lecProgress), fin = rows.filter(function(r){ return isExamLec(r.l.id); });
 var total = fin.reduce(function(n, r){ return n + r.total; }, 0), right = fin.reduce(function(n, r){ return n + r.right; }, 0);
 var left = IDX.filter(function(q){ return !ansOf(q.id) && isExamLec(q.lec); }).length;
-var cont = LBY[STATE.ui.lec] || LECS[0], d = EXAM ? calDays(EXAM.date) : null, M = AH.masthead || { body: "", label: "" };
+var cont = LBY[STATE.ui.lec] || LECS[0], d = EXAM && EXAM.date ? calDays(EXAM.date) : null, M = AH.masthead || { body: "", label: "" };
 var mis = srsMisses().length, examWeek = d !== null && d >= 0 && d <= 7;
+var when = X.when || (EXAM && EXAM.date ? dateLabel(EXAM.date, { weekday: "long", month: "long", day: "numeric" }) + (EXAM.time ? " · " + timeLabel(EXAM.time) + (EXAM.closes ? " to " + timeLabel(EXAM.closes) : "") : "") : "");
 var pod = CORE.podcast, today = HX.todayPanel();
 var q = function(href, ic, title, sub, cls){ return '<a class="ql' + (cls ? " " + cls : "") + '" href="' + href + '"' + (cls === "is-primary" ? " data-home-practice" : "") + ">" + icon(ic, 22) + "<span><b>" + esc(title) + "</b><small>" + esc(sub) + "</small></span></a>"; };
 var html = '<div class="hx-page home">' +
 '<div class="home-top">' +
 '<figure class="mast">' + img(M.body, M.label, "", "0 0 600 200") + "</figure>" +
 '<div class="examcard">' +
-'<p class="exam-when">' + esc(X.when || (EXAM ? dateLabel(EXAM.date, { weekday: "long", month: "long", day: "numeric" }) + (EXAM.time ? " · " + timeLabel(EXAM.time) + (EXAM.closes ? " to " + timeLabel(EXAM.closes) : "") : "") : "")) + "</p>" +
+(when ? '<p class="exam-when">' + esc(when) + "</p>" : "") +
 "<h1>" + esc(X.title || C.name) + "</h1>" +
 '<div id="hxCount">' + countHTML() + "</div>" +
 '<p class="live-line" data-liveline></p>' +
@@ -2687,10 +2690,10 @@ q("#more/cram", "cram", "Cram sheet", "Every lecture on one page") +
 '<div class="home-grid">' +
 hp("next", '<section class="panel next" aria-labelledby="hnH" data-hp="next"><h2 id="hnH">Where to next</h2>' + nextHTML(rows, mis, examWeek) + "</section>") +
 today +
-'<section class="panel lecs" aria-labelledby="hlH"><h2 id="hlH">Your progress by lecture</h2>' + hp("lecs-note", '<p class="note" data-hp="lecs-note">How much of each lecture\'s bank you\'ve tried; the solid part is right on your latest try. ' + right + " of " + total + " for the exam right so far.</p>") + lecsHTML(fin.concat(rows.filter(function(r){ return !isExamLec(r.l.id); }))) + "</section>" +
-'<div class="home-side">' +
+'<section class="panel lecs' + ((CORE.courseDates || []).length ? "" : " is-wide") + '" aria-labelledby="hlH"><h2 id="hlH">Your progress by lecture</h2>' + hp("lecs-note", '<p class="note" data-hp="lecs-note">How much of each lecture\'s bank you\'ve tried; the solid part is right on your latest try. ' + right + " of " + total + " for the exam right so far.</p>") + lecsHTML(fin.concat(rows.filter(function(r){ return !isExamLec(r.l.id); }))) + "</section>" +
+((CORE.courseDates || []).length ? '<div class="home-side">' +
 '<section class="panel" aria-labelledby="htH"><h2 id="htH">Course timeline</h2>' + timelineHTML() + "</section>" +
-"</div>" +
+"</div>" : "") +
 "</div></div>";
 HOME_HP = { parts: HP, page: null }; HP = null;
 if (redraw) return redraw();
@@ -2779,7 +2782,7 @@ return '<li class="grp grp-on grp-c"><b>' + esc(x.g.title) + "</b><span>" + esc(
 }) : groups.map(function(g){
 var on = g[0] === "on";
 return '<li class="grp grp-' + g[0] + '"><b>' + esc(on ? (X.onExam || "On the exam") : (X.offExam || "Earlier lectures")) + "</b><span>" +
-esc(on ? (EXAM ? (EXAM.label || "The exam") + ", " + dateLabel(EXAM.date, { weekday: "long", month: "long", day: "numeric" }) : "") : (X.offNote || "For review")) + "</span></li>" + g[1].map(function(l){ return lecItemHTML(l, !onGuide && l.id === lec.id); }).join("");
+esc(on ? (EXAM ? (EXAM.date ? (EXAM.label || "The exam") + ", " + dateLabel(EXAM.date, { weekday: "long", month: "long", day: "numeric" }) : CORE.examNote || (EXAM.label || "The exam") + ", date not announced yet") : "") : (X.offNote || "For review")) + "</span></li>" + g[1].map(function(l){ return lecItemHTML(l, !onGuide && l.id === lec.id); }).join("");
 })).join("") + "</ul></nav>";
 }
 function drawNotes(el, lec){

@@ -603,7 +603,7 @@ var dark = docEl.getAttribute("data-theme") === "dark" || (!themeNow() && window
 var t = dark ? "light" : "dark"; lsSet("sh_theme", t); applyTheme(t); paintTheme(); track("pref:theme=" + t);
 });
 function tabSub(o){
-if (!o.exam) return (o.hub.exams || []).length ? "Exams finished" : "No exam date yet";
+if (!o.exam) return lastExam(o.hub) ? "Exams finished" : o.hub.examNote || "No exam date yet";
 return (o.exam.label || "Exam") + " " + daysText(o.d);
 }
 function renderTabs(){
@@ -978,6 +978,7 @@ return '<button type="button" class="btn dx-checkin" data-checkin="' + esc(hub.i
 function renderPanel(){
 var hub = HUBS.filter(function(h){ return h.id === selected; })[0], el = $("hubPanel"); if (!hub) return;
 var x = nextExam(hub), d = x ? daysUntil(x.date) : null, cls = CLASSES[hub.cls] || {}, p = ringProgress(hub);
+var note = !x && !lastExam(hub) && hub.examNote ? hub.examNote : "";
 var others = (hub.exams || []).filter(function(e){ return e !== x && e.date; });
 var opened = LAST && LAST.id === hub.id ? relDay(new Date(LAST.t)) : null, checks = checkinButtonsHTML(hub);
 el.className = "dx-hub tinted"; el.setAttribute("style", tintVars(hub.id));
@@ -991,6 +992,7 @@ el.innerHTML =
 '<h3 class="dx-title">' + esc(x ? x.name : hub.title) + "</h3>" +
 '<div class="dx-countrow">' +
 (x ? '<p class="dx-count"><b class="num flap" data-flap="' + (d === 0 ? "Today" : d) + '">' + (d === 0 ? "Today" : d) + "</b>" + (d === 0 ? "" : " <span>" + (d === 1 ? "day to go" : "days to go") + "</span>") + "</p>"
+: note ? '<p class="dx-count dx-count-note"><b>' + esc(note) + "</b> <span>Dates aren't announced yet</span></p>"
 : '<p class="dx-count dx-count-none"><span>' + esc(opened ? "You last opened this " + opened : "No exam ahead in this hub") + "</span></p>") +
 trackHTML(hub, x, d) +
 "</div>" +

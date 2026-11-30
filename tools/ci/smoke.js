@@ -961,6 +961,73 @@ function lint(hub, A){
       notes.push(`${name} (${label}): clicked through ${screens} screens, ${n} questions`);
       await page.close();
     }
+    /* an exam with no date yet (T-09: boards' INBDE, about August 2028): the first hub with its exams' dates taken out of
+       core.json, an examNote and no course dates. Home's card reads the note and "Dates aren't announced yet" where the
+       countdown was, with no timer, no date line, no check-in and no Course timeline (its progress takes the row), spaced
+       review has no exam-eve cap, and the notes' exam line reads the note. Then the dashboard, with the hub's hubs.js entry
+       at "exams": [] and the note: its tab and its card read the note. The hub as it is (above) keeps its countdown. */
+    for (const hub of engineHubs.slice(0, 1)) {
+      const page = await context.newPage(); const errs = [], name = `${hub}, an exam with no date yet`, NOTE = 'INBDE ~Aug 2028';
+      page.on('pageerror', e => errs.push(e.message));
+      const core = JSON.parse(fs.readFileSync(content(hub, 'core.json'), 'utf8'));
+      core.exams = (core.exams || []).slice(0, 1).map(x => ({ id: x.id, label: x.label }));
+      core.examNote = NOTE; delete core.courseDates;
+      await page.route(new RegExp(`/hubs/${hub}/content/core\\.json(\\?|$)`), route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(core) }));
+      /* the page's own words for the exam (SH_HUB.home.when, byExam) stand over the engine's: out, as for a hub without them */
+      await page.addInitScript(() => { let v; Object.defineProperty(window, 'SH_HUB', { configurable: true, get(){ return v; }, set(x){ if (x && x.home) { delete x.home.when; delete x.home.byExam; } v = x; } }); });
+      await page.goto(BASE() + `hubs/${hub}/index.html#home`);
+      await page.waitForSelector('#hxCount', { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const h = await page.evaluate(() => {
+        const c = document.querySelector('#hxCount'), home = document.querySelector('.hx-page.home'), t = home ? home.textContent : '';
+        return { count: c ? c.textContent.replace(/\s+/g, ' ').trim() : '', timer: !!document.querySelector('#hxCount [role="timer"]'), when: !!document.querySelector('.examcard .exam-when'),
+          timeline: !!document.querySelector('#htH'), wide: !!document.querySelector('.home .lecs.is-wide'), odd: (t.match(/NaN|Invalid Date|undefined/) || [''])[0],
+          checkin: /Check in/.test(t), w: document.documentElement.scrollWidth - innerWidth, dated: ((window.SH_EXPORT || {}).exams || []).filter(x => x && x.date).length };
+      });
+      if (!h.count.includes(NOTE) || !/Dates aren't announced yet/.test(h.count)) problems.push(`${name} (${label}): Home's exam card should read "${NOTE}" and "Dates aren't announced yet", not "${h.count}"`);
+      if (h.timer) problems.push(`${name} (${label}): Home's exam card has a countdown (role="timer") for an exam with no date`);
+      if (h.when) problems.push(`${name} (${label}): Home's exam card has a date line for an exam with no date`);
+      if (h.timeline || !h.wide) problems.push(`${name} (${label}): with no course dates, Home should leave the Course timeline out and give its progress the row (timeline ${h.timeline}, wide ${h.wide})`);
+      if (h.odd) problems.push(`${name} (${label}): Home shows "${h.odd}" for an exam with no date`);
+      if (h.checkin) problems.push(`${name} (${label}): Home offers a check-in for an exam with no date`);
+      if (h.dated) problems.push(`${name} (${label}): SH_EXPORT.exams gives the widget a date for an exam that has none`);
+      if (h.w > 1) problems.push(`${name} (${label}): Home scrolls sideways by ${h.w}px`);
+      /* spaced review (widget/v3.js): a right answer on a question three in a row comes back in 7 days, with no exam eve to stop at */
+      const srs = await page.evaluate(() => { const H = window.shEggHooks; if (!H) return null;
+        const key = 'sh_srs_' + H.hub, qid = 'smoke-undated-srs', was = localStorage.getItem(key);
+        localStorage.setItem(key, JSON.stringify({ [qid]: { b: 3, due: H.day(0), t: H.day(-1) } }));
+        document.dispatchEvent(new CustomEvent(H.answeredEvent, { detail: { qid, correct: true, smoke: true } }));
+        const r = H.srs()[qid] || {}; if (was === null) localStorage.removeItem(key); else localStorage.setItem(key, was);
+        return { due: r.due, want: H.day(7) }; });
+      if (!srs || srs.due !== srs.want) problems.push(`${name} (${label}): spaced review should send a question three right in a row to ${srs && srs.want} with no exam eve to cap it, not ${srs && srs.due}`);
+      /* the notes' list names the exam by its note where a date would be (a hub without groups; with groups each course is named) */
+      if (!(core.groups || []).length) {
+        await page.evaluate(() => { location.hash = 'notes'; }); await page.waitForTimeout(800);
+        const g = await page.evaluate(() => { const x = document.querySelector('.lec-list .grp-on span'); return x ? x.textContent : ''; });
+        if (g !== NOTE) problems.push(`${name} (${label}): the notes' exam line reads "${g}", not the note`);
+      }
+      /* the dashboard: the hub's entry with no exams and the note (hubs.js's way for an exam with no date) */
+      const w = {}; Function('window', fs.readFileSync(path.join(root, 'hubs.js'), 'utf8'))(w);
+      const D = w.SH_DASH_DATA, entry = (D.hubs || []).find(x => x.id === hub);
+      if (entry) {
+        entry.exams = []; entry.examNote = NOTE; delete entry.archiveOn; delete entry.hideCardOn;
+        await page.route(/\/hubs\.js(\?|$)/, route => route.fulfill({ status: 200, contentType: 'application/javascript', body: 'window.SH_DASH_DATA = ' + JSON.stringify(D) + ';' }));
+        await page.goto(BASE() + 'index.html');
+        await page.waitForSelector(`#hubTabs [data-tab="${hub}"]`, { timeout: 15000 }).catch(() => {});
+        if (!(await page.$(`#hubTabs [data-tab="${hub}"]`))) problems.push(`${name} (${label}): the dashboard has no tab for a hub with no exam date yet (it shouldn't archive)`);
+        else {
+          if ((await page.getAttribute(`#hubTabs [data-tab="${hub}"]`, 'aria-selected')) !== 'true') { await page.click(`#hubTabs [data-tab="${hub}"]`); await page.waitForTimeout(500); }
+          const d = await page.evaluate(h => { const tab = document.querySelector(`#hubTabs [data-tab="${h}"] small`), c = document.querySelector('#hubPanel .dx-count');
+            return { tab: tab ? tab.textContent : '', count: c ? c.textContent.replace(/\s+/g, ' ').trim() : '', note: !!document.querySelector('#hubPanel .dx-count-note'), w: document.documentElement.scrollWidth - innerWidth }; }, hub);
+          if (d.tab !== NOTE) problems.push(`${name} (${label}): the dashboard's tab reads "${d.tab}", not the note`);
+          if (!d.note || !d.count.includes(NOTE) || !/Dates aren't announced yet/.test(d.count)) problems.push(`${name} (${label}): the dashboard's card should read "${NOTE}" and "Dates aren't announced yet", not "${d.count}"`);
+          if (d.w > 1) problems.push(`${name} (${label}): the dashboard scrolls sideways by ${d.w}px`);
+        }
+      }
+      errs.forEach(e => problems.push(`${name} (${label}): JavaScript error: ${e}`));
+      notes.push(`${name} (${label}): Home's card reads the note, no countdown, no timeline, no exam-eve cap${entry ? ', and the dashboard reads the note' : ''}`);
+      await page.close();
+    }
     /* the game layer on a redesigned hub (migration_v54, at the release; widget/v3.js data-game="v2"): the page asks for
        the v2 bootstrap, and with a rank past the Handpiece in it the pill names the journey and draws its object (the
        drawings load on first use), double XP shows as a chip, More's Stats has the road ahead, and the hand-off plays
