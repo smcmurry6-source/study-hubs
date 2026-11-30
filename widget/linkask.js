@@ -116,9 +116,9 @@
   }
   /* after the card's buttons are drawn again: focus on the first one there is */
   function focusIn(sel){
-    setTimeout(function(){ try { var f = card && (card.querySelector(sel || "") || controls()[0]); if (f) f.focus(); } catch (e) {} }, 30);
+    setTimeout(function(){ try { var f = card && ((sel && card.querySelector(sel)) || controls()[0]); if (f) f.focus(); } catch (e) {} }, 30);
   }
-  /* the server didn't answer in time: the redeem rolled back, the code with it (Sam's inbox line, 2026-11-25) */
+  /* the server didn't answer in time: the redeem rolled back, the code with it (the inbox line of 2026-11-25, from #563) */
   var SLOW = "The server was slow just now, so nothing changed. Try the same code again in a minute.";
   /* redeem a code on this device: the same as a hub's Class stats → Link my devices (widget/ranks-hub.js) */
   function redeem(code, msg, tr){

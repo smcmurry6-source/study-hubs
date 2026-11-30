@@ -562,7 +562,7 @@ if (!f.length) { e.preventDefault(); return; }
 if (!inside || (e.shiftKey ? a === f[0] : a === f[f.length - 1])) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
 }
 function focusIn(sel){
-setTimeout(function(){ try { var f = card && (card.querySelector(sel || "") || controls()[0]); if (f) f.focus(); } catch (e) {} }, 30);
+setTimeout(function(){ try { var f = card && ((sel && card.querySelector(sel)) || controls()[0]); if (f) f.focus(); } catch (e) {} }, 30);
 }
 var SLOW = "The server was slow just now, so nothing changed. Try the same code again in a minute.";
 function redeem(code, msg, tr){
