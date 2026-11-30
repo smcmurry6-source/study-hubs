@@ -45,8 +45,7 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   checked. Its narration is off (`"audio": "off"`). Still to come: the coming units (T-09),
   the exam card without dates (T-09), the case box on a card (T-10), and its art, `hubs.js`, `sw.js` and the dashboard
   (T-15).
-- **T-08's engine settings are on `main`** (2026-11-30, the PR in [the task](../tasks/2026-11-22-boards-onto-the-engine.md)'s
-  log, with T-07's shared-tool changes, `buildFrom()` and `firstHub`): `SH_HUB.notes.levels`, `core.json`'s `"hy": false`
+- **T-08's engine settings are on `main`** (2026-11-30, #586, with T-07's shared-tool changes, `buildFrom()` and `firstHub`): `SH_HUB.notes.levels`, `core.json`'s `"hy": false`
   and a question's `sec` with "Practice this section" ([build-a-hub](../how-to/build-a-hub.md)). **The next merge of `main`
   into this branch** switches them on for boards: `notes: { levels: { plain: "Core", full: "Deep dive" } }` in
   `hubs/boards/index.html`, `"hy": false` in the `core.json` `tools/build-boards.js` writes (then no `likelyTopics` key, or

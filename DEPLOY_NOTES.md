@@ -32,7 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
-- **2026-11-30 (Boards T-08 on `main`: the reading levels' names, High yield off, Practice this section, Claude Code)** —
+- **2026-11-30 (Boards T-08 on `main`: the reading levels' names, High yield off, Practice this section, #586, Claude Code)** —
   The boards plan's first engine brief (`docs/boards/tasks/T-08.md` on `claude/boards-hub`), into `main` and off by default
   (the plan's question 1), with T-07's shared-tool changes merged by hand (the inbox line). **Three opt-in settings, each a
   no-op without it:** `SH_HUB.notes.levels` names the reading levels and orders them, a new reader opening on the first

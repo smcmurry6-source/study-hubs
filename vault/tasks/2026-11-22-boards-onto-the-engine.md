@@ -7,7 +7,7 @@ requested-by: Sam
 due:
 waiting-on:
 agent: Claude Code
-pr: https://github.com/smcmurry6-source/study-hubs/pull/532 (the plan), https://github.com/smcmurry6-source/study-hubs/pull/562 (T-07), both merged into claude/boards-hub
+pr: https://github.com/smcmurry6-source/study-hubs/pull/532 (the plan), https://github.com/smcmurry6-source/study-hubs/pull/562 (T-07), both merged into claude/boards-hub; https://github.com/smcmurry6-source/study-hubs/pull/586 (T-08, into main)
 ---
 
 # Move the boards hub onto the engine
@@ -51,7 +51,7 @@ engine reach it without a second copy.
 - [ ] The build, brief by brief, into `claude/boards-hub` (the engine's briefs, T-08 to T-14, into `main`: the plan's
       question 1).
 - [x] T-08 on `main`: the reading levels' names, High yield off, Practice this section, with T-07's shared-tool changes
-      (2026-11-30, the PR in the log).
+      (2026-11-30, #586).
 - [ ] T-08's boards side, at the next merge of `main` into `claude/boards-hub`: `notes.levels` (`{ plain: "Core", full:
       "Deep dive" }`) in `hubs/boards/index.html`, `"hy": false` in the converter's `core.json`, `LIKELY_SKIP` out of
       `tools/ci/smoke.js`, the old `data-practice` buttons out of the converted notes, and the brief
@@ -79,7 +79,7 @@ engine reach it without a second copy.
   - Left: the four foundation units' component (Sam's call), the T-06 brief's `--out` command, and the shared-tool changes
     to bring to `main` (the inbox).
   - Next: T-08 to T-12 and T-14.
-- 2026-11-30: **T-08 into `main`**, off by default, with T-07's shared-tool changes merged by hand (the inbox line):
+- 2026-11-30: **T-08 into `main`** (#586), off by default, with T-07's shared-tool changes merged by hand (the inbox line):
   - `tools/hub-next/build.mjs`'s `buildFrom()` and a hub with no taught lecture allowed no questions; `tools/ci/smoke.js`'s
     `firstHub` (the one-hub checks take the first hub with questions; the Learn's typed answer check, newer than T-07, too)
     and the SH_EXPORT and Ask Timmy guards; `tools/timmy/test.mjs`'s published hub. `LIKELY_SKIP` and `lintBoards` stay on
