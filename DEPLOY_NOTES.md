@@ -47,14 +47,20 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   hub that has one. Review of Systems draws the same as before (10 screens compared with `main`, the class's data stubbed,
   time and randomness pinned). Bundles rebuilt; the About page's Notes entry; Ask Timmy's site help rebuilt. Left: the
   boards side, at the branch's next merge of `main` ([the task](vault/tasks/2026-11-22-boards-onto-the-engine.md)).
+- **2026-11-29 (migration_v104 applied, Claude Code)** — At about 11:53 UTC (5:53 am Central), through the connector in one call,
+  from the file at dc97e59, once the site served #581's five set files and `sw.js` sh-v83, so no daily pick shows a piece before
+  its drawing. None of the 40 ids were there before; after, 308 catalog rows, eleven collections of 8 (12,670-14,020 crowns for
+  the five new ones), `shop_items_collection_check` valid with the eleven keys, and `sh_collections` lists 26 collections, 25
+  that pay, for a made-up visitor id. Appended to `supabase/schema.sql`, off `supabase/pending-migrations.txt`; [the
+  task](vault/tasks/done/2026-11-29-five-more-collections.md) done.
 - **2026-11-29 (Timmy's shop: five more collections, Claude Code, #581)** — Sam: "Lets make 5 more collections for timmy"
-  ([the task](vault/tasks/2026-11-29-five-more-collections.md)). **Railroad, Safari, Rainforest, Toyland and Ballpark**
+  ([the task](vault/tasks/done/2026-11-29-five-more-collections.md)). **Railroad, Safari, Rainforest, Toyland and Ballpark**
   (`COLLECTIONS` in `tools/figures/site/sets.mjs`, one pack each in `tools/figures/site/packs/`, built into
   `widget/hub-art/place/<k>.js`, fetched only where a place shows one), eight pieces each like the first six, in the everyday
   rotation, 12,670-14,020 crowns a collection. **The server:** `migration_v104.sql`, 40 rows in `shop_items` with their
   `collection`, and `shop_items_collection_check` widened to the eleven keys; no function changes, so the Collections view
-  (26 collections now, 25 that pay), the shop, the customizer and the mystery box take them as they are. Pending until the
-  drawings are live. Tests: `tools/release/xp.js` (88 collection rows in 11 collections), `tools/ci/smoke.js` (the five new
+  (26 collections now, 25 that pay), the shop, the customizer and the mystery box take them as they are. Applied after the
+  merge, once the drawings were live (the entry above). Tests: `tools/release/xp.js` (88 collection rows in 11 collections), `tools/ci/smoke.js` (the five new
   set files mustn't load for the desert check). `sw.js` sh-v83; the About page's shop and Collections entries and Ask Timmy's
   site help. **The art:** each pack drawn by its own agent, then a second agent's polish pass over all five (Sam: "have a
   second agent go over all the art to polish and refine"): the stilt house's roof lost its stray line (Sam: "The rainforest hut
@@ -71,6 +77,14 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   changed (nothing to narrate). `LESSONS.md`: Live signals rewritten (the bank overtook the notes; the systems courses still barely
   practiced; nobody has opened the mock; the economy); two standing points (the bank leads from about five days out; an EXCEPT over a
   negative reads backwards). Inbox: report #87's reply after the merge, and Sam's call on a notice before Mock 1.
+- **2026-11-27 (the week-after reads, and a table cell as a quote, #576, Claude Code)** — Three to-dos. (1) What
+  `migration_v85`'s part saved: 23 turns from about 15 people took it before the hubs it served came down (19 `part`, 2
+  `part+full`, 2 `full`), about 1 in 10 asked again against the eval's 16 in 50, so it stays as it is
+  ([ask-timmy](vault/reference/ask-timmy.md)); Review of Systems' course path had too few people to judge, so its read waits
+  for the next hub (inbox). (2) BUG-193 retested: since v87 the "Is this your other device?" card was shown about once in a
+  week (22 times to 8 people the two weeks before); nobody reached the new Yes screen yet (inbox). (3) Ask Timmy's quote check
+  accepts the whole of one review-table cell ("≥10 cigarettes/day") in the unit cited, so such a cite stays a link
+  (`quoteIn` in `supabase/functions/timmy/core.js`, tests in `tools/timmy/test.mjs`); the After merge workflow deploys it.
 - **2026-11-26 (Lessons refresh, Claude Code)** — Read 6 to 8 pm Central (Thanksgiving), a week before Review of Systems'
   Mock 1. **The last audit's 52 fixed keys worked**: their first tries went 17% → 64% (154), level with the rest of the bank,
   and the "keyed wrong" reports stopped. Every hard item and question-health flag was read against the notes: all keys hold.
