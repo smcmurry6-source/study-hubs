@@ -145,14 +145,15 @@ export function pack(T){
         s += L(gr, .9, GOLD[1]) + hole;
         s += box(2.88, y1, .78, 1.44, .24, .08, { top: cap, left: "#FBF1DC", right: "#E3D3B0" }, { sw: 1.1, si: .7 });
         q = P(3.9, y1 + .12, .86); s += '<g transform="translate(' + m(q[0], q[1] - 1.1) + ') rotate(-22)">' + ticket(4.4, 2.3, GOLD[0]) + "</g>";
-        if (n){ q = P(3.6, y1, 1.6); lights += T.glowAt(q[0], q[1], 8) + FO(tw, K.lit, 1) + L(gr, .9, GOLD[1]) + hole; }
+        /* (its light and the doors' stay in the picture, not in the lights drawn over everything: Timmy stands in front of them) */
+        if (n){ q = P(3.35, y1, 1.7); lights += T.glowAt(q[0], q[1], 7); }
         /* the doors: a cream surround, two leaves with a round window each, brass push bars and kick plates */
         s += FO(wy(4.6, 6.4, 0, 2.62), "#FBF1DC", 1.3) + FO(wy(4.72, 6.28, 0, 2.5), tr.c, 1.2) + L(ly([[5.5, .02], [5.5, 2.5]]), 1.1);
         var dw = "";
         [5.11, 5.89].forEach(function(c){ dw += FO(D(ring("y", y1 + .005, c, 1.74, .25, 14)), GOLD[0], .9) + FO(D(ring("y", y1 + .01, c, 1.74, .17, 12)), n ? K.lit : K.glassDay, .7); });
         s += dw + F(wy(4.77, 5.45, .05, .32), GOLD[1]) + F(wy(5.55, 6.23, .05, .32), GOLD[1]) + rod(ly([[5.36, .78], [5.36, 1.3]]) + ly([[5.64, .78], [5.64, 1.3]]), .9, GOLD[0]);
         s += L(ly([[4.72, 2.28], [5.5, 2.42], [6.28, 2.28]]) + ly([[4.72, 2.08], [5.5, 2.22], [6.28, 2.08]]), .8, GOLD[2], .9);
-        if (n){ q = P(5.5, 9.2, 1.5); lights += T.glowAt(q[0], q[1], 15) + dw; }
+        if (n){ q = P(4.9, 9.3, 3.0); lights += T.glowAt(q[0], q[1], 9); }
         /* a fan sconce and a poster right of the doors */
         var sc = function(lit){ return onWall("y", y1, 6.78, 1.95, FO("M-2.4 1.6 Q0 3 2.4 1.6 L3.6 -3.2 Q0 -5.2 -3.6 -3.2 Z", lit ? K.litHot : "#FFE9A8", .8) + L("M0 2 V-4 M-1.2 1.9 L-2 -3.6 M1.2 1.9 L2 -3.6", .5, GOLD[1])); };
         s += sc(n);
@@ -161,7 +162,9 @@ export function pack(T){
         /* the roof: the back parapets, a searchlight (its beam sweeps at night), the flag */
         var par = { top: cap, left: WALL.c, right: WALL.s }, po = { sw: 1.3, si: .8 };
         s += box(x0, y0, zw, .28, y1 - y0, .35, par, po) + box(x0, y0, zw, x1 - x0, .28, .35, par, po);
-        if (sn) s += ell.apply(null, P(5.4, 5.6, zw).concat([15, 4.4, "#FFFFFF", 0]));
+        if (!sn) s += L(D([[x0 + .7, y0 + .7, zw], [x1 - .7, y0 + .7, zw], [x1 - .7, y1 - .8, zw], [x0 + .7, y1 - .8, zw]]), .8, "#8A90A4", .7);
+        s += box(4.3, 4.3, zw, 1.1, .9, .22, { top: sn ? "#FFFFFF" : "#8FD0CC", left: "#9AA1B4", right: "#7C8398" }, { sw: 1.2, si: .8 }) + L(D([[4.85, 4.3, zw + .22], [4.85, 5.2, zw + .22]], true) + D([[4.3, 4.75, zw + .22], [5.4, 4.75, zw + .22]], true), .7, INK, .5);
+        if (sn) s += ell.apply(null, P(5.6, 6.6, zw).concat([13, 3.6, "#FFFFFF", 0]));
         q = P(7.2, 4.4, zw); s += klieg(q[0], q[1], { night: false, snow: sn }, .9);
         if (n) lights += G("tp-fronds", F("M" + m(q[0] + 1.6, q[1] - 15) + " L" + m(q[0] + 20, q[1] - 74) + " L" + m(q[0] + 50, q[1] - 62) + " L" + m(q[0] + 6.4, q[1] - 10) + " Z", "#FFF3C4", .2)) + circ(q[0] + 4, q[1] - 14.6, 3.2, "#FFF3C4", 0);
         if (u.flag) s += T.flagOn(3.4, 3.5, zw, 2.6);
