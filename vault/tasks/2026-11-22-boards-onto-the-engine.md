@@ -52,7 +52,7 @@ engine reach it without a second copy.
 - [x] `tools/ci/smoke.js` and the bank lint walk boards as an engine hub (its separate walk comes out), and the hub note
       says it's on the engine (T-07, #562; the hub note 2026-11-25).
 - [ ] [Package 3](2026-11-22-sustainable-for-years.md)'s box ticked when the storage bound is built.
-- [ ] T-15 (boards' wiring) also brings in what T-11 left for it: `sw.js` precaches `hubs/boards/content/facts.json` with
+- [ ] T-15 (boards' wiring) also brings in what T-11 (#587) left for it: `sw.js` precaches `hubs/boards/content/facts.json` with
       the hub's other content (`HUBS` precaches only core, questions, notes and study), and the About page's entry for
       boards names the source chips under an explanation and in the notes, and "Question types" says EXCEPT / NOT / LEAST
       (nothing live uses them before boards ships, so the About page has no entry yet).
@@ -76,7 +76,7 @@ engine reach it without a second copy.
   - Left: the four foundation units' component (Sam's call), the T-06 brief's `--out` command, and the shared-tool changes
     to bring to `main` (the inbox).
   - Next: T-08 to T-12 and T-14.
-- 2026-11-30: **T-11 into `main`**, off by default (source chips from `refs` and the notes' `data-ref` with
+- 2026-11-30: **T-11 into `main`** (#587), off by default (source chips from `refs` and the notes' `data-ref` with
   `content/facts.json`; the card's `fixed`, `pin`, NOT/LEAST and `cue` after a miss; Ask Timmy reads `fixed` and `pin`; the
   answer keys unchanged, tested). Its new check is `node tools/ci/card.js`. Left for T-15: the box above.
 
