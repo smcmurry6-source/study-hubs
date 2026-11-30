@@ -288,3 +288,11 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   Each keeps Review of Systems the same. They come to `main` with the boards merge, or sooner in their own PR. Either way,
   merge them by hand, not by taking one side. (#586, with T-08: merged by hand; `LIKELY_SKIP` and `lintBoards` stay on the
   boards branch, where `"hy": false` takes `LIKELY_SKIP`'s place at its next merge of `main`.)
+- [ ] **Boards: after T-09, on `claude/boards-hub`** (2026-11-30, #585): once `main` is merged into the branch,
+  `hubs/boards/index.html`'s `home.when` ("About August 2028 · dates aren't announced yet") repeats what Home's card now
+  says under the note ("Dates aren't announced yet"): drop it, or say something else there. Mark T-09 done in
+  `docs/boards/NEXT.md`. The smoke test's new "an exam with no date yet" check takes `firstHub` on `main` since #586, as T-07's
+  checks do: keep it so when the merge brings it in (by hand, not by taking one side).
+- [ ] **Ask Timmy: an exam with no date yet says its note** (2026-11-30, T-09, #585): `supabase/functions/timmy/core.js`'s
+  exam facts write "INBDE: date not set" for an exam without `date`; with `core.json`'s `examNote` they could say "INBDE
+  ~Aug 2028". Before boards goes live (T-15). A change there redeploys Ask Timmy after its merge (`tools/timmy/test.mjs`).

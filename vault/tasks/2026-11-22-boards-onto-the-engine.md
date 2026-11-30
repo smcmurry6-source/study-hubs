@@ -79,6 +79,11 @@ engine reach it without a second copy.
   - Left: the four foundation units' component (Sam's call), the T-06 brief's `--out` command, and the shared-tool changes
     to bring to `main` (the inbox).
   - Next: T-08 to T-12 and T-14.
+- 2026-11-30: **T-09 into `main`** (#585, shared code, off by default): an exam in `core.json` without `date` and the hub's
+  `examNote` show the note and "Dates aren't announced yet" on Home in place of the countdown (no check-in, no exam-eve cap,
+  no Course timeline without `courseDates`), and `hubs.js`'s `"exams": []` with `examNote` reads the note on the dashboard's
+  tab and card; `widget/archive.js` already never archived it (now a test case in `tools/ci/archive.js`). Left: the inbox's
+  two lines (boards' `home.when` and NEXT.md on the branch; Ask Timmy's exam facts).
 - 2026-11-30: **T-08 into `main`** (#586), off by default, with T-07's shared-tool changes merged by hand (the inbox line):
   - `tools/hub-next/build.mjs`'s `buildFrom()` and a hub with no taught lecture allowed no questions; `tools/ci/smoke.js`'s
     `firstHub` (the one-hub checks take the first hub with questions; the Learn's typed answer check, newer than T-07, too)
