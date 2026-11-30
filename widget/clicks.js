@@ -17,7 +17,7 @@
   var SKIP = /^data-(qid|q|idx|i|pick|choice|choice-idx|answer|opt|n|key|k|id|flag|sh-flag|seq|match|pair|step|card|lec-q)$/;
   function clean(t){ return String(t || "").replace(/\s+/g, " ").trim().slice(0, 48); }
   function nameOf(el){
-    var root = el.closest("#shstat-root, .sh-egg, #shstat-panel, #shstat-searchpanel, #shstat-settingspanel, #shstat-flagpanel, #shstat-suggestpanel");
+    var root = el.closest("#shstat-root, .sh-egg, #shstat-panel, #shstat-searchpanel, #shstat-flagpanel, #shstat-suggestpanel");
     var prefix = root ? "widget:" : "";
     if (el.id && !/\d{3,}/.test(el.id)) return prefix + "#" + el.id;
     for (var i = 0; i < el.attributes.length; i++){
@@ -52,12 +52,13 @@
     var f = el.closest("figure"), h = f && f.querySelector("h4, figcaption, [data-corner=title]");
     return h ? slug(h.textContent) : "";
   }
-  /* settings people actually have, once a day per page (e.g. how many studying today have Timmy Tooth off) */
+  /* settings people actually have, once a day per page (e.g. how many studying today have Timmy Tooth off). Not the
+     ones nothing changes any more: the font (2026-11-24) and the background music (sh_pref_music, 2026-11-30). */
   function snapshot(hub){
     var day = new Date().toISOString().slice(0, 10), key = "sh_state_sent_" + hub;
     if (ls(key) === day) return;
     try { localStorage.setItem(key, day); } catch (e) {}
-    var S = { theme: ls("sh_theme") || "auto", pet: ls("sh_pref_pet") || "on", eggs: ls("sh_pref_eggs") || "on", music: ls("sh_pref_music") || "off",
+    var S = { theme: ls("sh_theme") || "auto", pet: ls("sh_pref_pet") || "on", eggs: ls("sh_pref_eggs") || "on",
       size: ls("sh_pref_size") || "default",
       nuke: ls("sh_pref_nuke") || (ls("sh_pref_nuke_alerts") === "off" ? "mine" : "on"), boss: ls("sh_pref_boss") || "on", fairy: ls("sh_pref_fairy") || "on",
       probe: ls("sh_pref_probe") || "on", celebrate: ls("sh_pref_celebrate") || "on", cheers: ls("sh_pref_cheers") || "on",

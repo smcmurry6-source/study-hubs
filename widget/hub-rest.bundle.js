@@ -49,6 +49,7 @@ if (SB) TS.sb = SB;
 ls("sh_pref_accent", null);
 if (!SB) return;
 function rpc(name, args){ return SB.rpc(name, args).then(function(r){ return r && !r.error ? r.data : null; }, function(){ return null; }); }
+function call(name, args){ return SB.rpc(name, args).then(function(r){ return r && !r.error ? { ok: true, data: r.data } : { ok: false, data: null }; }, function(){ return { ok: false, data: null }; }); }
 var profile = null, mastery = null;
 var panel = H.statsPanel();
 var sec = document.createElement("div");
@@ -279,7 +280,9 @@ var inp = sec.querySelector(".sh-link-enter input"), msg = sec.querySelector(".s
 var code = (inp.value || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
 if (code.length !== 6) { msg.textContent = "Codes are 6 letters and numbers."; return; }
 msg.textContent = "Linking…";
-rpc("redeem_link_code", { p_code: code, p_visitor: H.visitor }).then(function(id){
+call("redeem_link_code", { p_code: code, p_visitor: H.visitor }).then(function(r){
+var id = r.data;
+if (!r.ok) { linkTrack("busy"); msg.textContent = "The server was slow just now, so nothing changed. Try the same code again in a minute."; return; }
 if (!id) { linkTrack("fail"); msg.textContent = "That code didn’t work. Codes last 10 minutes; make a fresh one and try again."; return; }
 if (id === H.visitor) { msg.textContent = "This device already uses that code’s account."; return; }
 linkTrack("linked");
@@ -820,28 +823,17 @@ var EVE = { data: null, at: 0, skew: 0, pend: [], el: null, hidden: false, timer
 function bossId(){ var c = centralParts(); return HUB + "|" + c.day + "|" + Math.floor(c.hour / 2); }
 function bossDown(id){ return ls("sh_egg_boss_down") === id; }
 function bossDock(){
-var bar = document.getElementById("hxBar");
-if (bar) { var strip = document.getElementById("hxStrip"); return strip && getComputedStyle(strip).position === "sticky" ? strip : bar; }
-var h = document.querySelector("header.hub-header") || document.querySelector("header");
-if (!h) return null;
-var pos = getComputedStyle(h).position;
-return pos === "sticky" || pos === "fixed" ? h : null;
-}
-function fitDock(el){
-var p = el && el.parentNode; if (!p || !el.classList.contains("is-docked")) return;
-var cs = getComputedStyle(p);
-el.style.marginLeft = "-" + cs.paddingLeft; el.style.marginRight = "-" + cs.paddingRight; el.style.marginBottom = "-" + cs.paddingBottom;
-el.style.paddingLeft = cs.paddingLeft; el.style.paddingRight = cs.paddingRight;
+var bar = document.getElementById("hxBar"); if (!bar) return null;
+var strip = document.getElementById("hxStrip");
+return strip && getComputedStyle(strip).position === "sticky" ? strip : bar;
 }
 function placeBoss(el){
-var dock = bossDock(), band = !!(dock && (dock.id === "hxBar" || dock.id === "hxStrip"));
-el.classList.toggle("is-band", band);
-el.classList.toggle("is-docked", !!dock && !band);
-if (band) {
+var dock = bossDock();
+el.classList.toggle("is-band", !!dock);
+if (dock) {
 if (dock.nextElementSibling !== el) dock.parentNode.insertBefore(el, dock.nextSibling);
 el.style.top = dock.getBoundingClientRect().height + "px";
-} else if (el.parentNode !== (dock || document.body)) (dock || document.body).appendChild(el);
-if (dock && !band) fitDock(el);
+} else if (el.parentNode !== document.body) document.body.appendChild(el);
 }
 function bossSpace(){
 var el = EVE.el && EVE.el.classList.contains("is-shown") ? EVE.el : boss && boss.el, up = !!(el && el.isConnected && el.classList.contains("is-band") && el.classList.contains("is-shown"));
@@ -3576,7 +3568,12 @@ syncNameInputs();
 try { document.dispatchEvent(new CustomEvent("sh:name", { detail: { name: "" } })); } catch (e) {}
 }
 var nameDlg = null, nameBack = null;
-function closeNameEditor(){ if (nameDlg) { nameDlg.remove(); nameDlg = null; } }
+function closeNameEditor(){
+if (!nameDlg) return;
+var had = nameDlg.contains(document.activeElement);
+nameDlg.remove(); nameDlg = null;
+try { if (had && nameBack && nameBack.isConnected) nameBack.focus(); } catch (e) {}
+}
 function openNameEditor(){
 closeNameEditor();
 nameBack = document.activeElement;
@@ -3601,7 +3598,13 @@ nameDlg.addEventListener("click", function(e){
 if (e.target === nameDlg || e.target.closest(".sh-name-x")) { closeNameEditor(); return; }
 if (e.target.closest(".sh-name-reset")) { resetName(); closeNameEditor(); }
 });
-nameDlg.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNameEditor(); });
+nameDlg.addEventListener("keydown", function(e){
+if (e.key === "Escape") { closeNameEditor(); return; }
+if (e.key !== "Tab") return;
+var f = [].filter.call(nameDlg.querySelectorAll("button, input"), function(x){ return !x.disabled && x.getClientRects().length; });
+if (!f.length) return;
+if (e.shiftKey ? document.activeElement === f[0] : document.activeElement === f[f.length - 1]) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+});
 nameDlg.querySelector("form").addEventListener("submit", function(e){
 e.preventDefault();
 var v = input.value.trim();
@@ -5045,9 +5048,11 @@ var t = String(text || ""), low = t.toLowerCase(), at = -1;
 terms.forEach(function(w){ var k = low.indexOf(w); if (k !== -1 && (at === -1 || k < at)) at = k; });
 var start = Math.max(0, at - 60), out = t.slice(start, start + 170);
 out = (start > 0 ? "…" : "") + out + (start + 170 < t.length ? "…" : "");
-var html = esc(out);
-terms.forEach(function(w){ if (w.length > 1) html = html.replace(new RegExp("(" + reEsc(esc(w)) + ")", "ig"), "<mark>$1</mark>"); });
-return html;
+var ws = terms.filter(function(w){ return w.length > 1; }).sort(function(a, b){ return b.length - a.length; });
+if (!ws.length) return esc(out);
+return out.split(new RegExp("(" + ws.map(reEsc).join("|") + ")", "i")).map(function(part, i){
+return i % 2 ? "<mark>" + esc(part) + "</mark>" : esc(part);
+}).join("");
 }
 function runSearch(query){
 var raw = (query || "").trim();

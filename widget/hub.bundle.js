@@ -2310,7 +2310,7 @@ function saveState(){ clearTimeout(saveT); saveT = setTimeout(saveNow, 250); }
 addEventListener("pagehide", saveNow);
 document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") saveNow(); });
 var AUDIO_OFF = false;
-var CORE = null, QS = null, QBY = {}, QBL = {}, LECS = [], LBY = {}, GROUPS = null, IDX = [], NOTES = null, STUDY = null, FIG = null, ARC = null;
+var CORE = null, QS = null, QBY = Object.create(null), QBL = Object.create(null), LECS = [], LBY = Object.create(null), GROUPS = null, IDX = [], NOTES = null, STUDY = null, FIG = null, ARC = null;
 var EXAM = null, EXAM_LECS = {}, REVIEW = {};
 var memo = {};
 function getJSON(name){
