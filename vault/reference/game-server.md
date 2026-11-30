@@ -134,6 +134,10 @@ leaderboards, the streak stats and the arcade board have `_v2` versions with the
   (`COSTUMES` in `sets.mjs`, ten in all) and six more **paints**. No function changed: the rotation, `buy_item`,
   `equip_item` and `get_my_shop` already handle any active row by its kind and slot. It is applied once its PR is live
   (`supabase/pending-migrations.txt` until then), so the daily picks never show a piece before its drawing ships.
+  **`migration_v104.sql` adds 40 more** (Sam, 2026-11-29: "Lets make 5 more collections for timmy";
+  [the task](../tasks/done/2026-11-29-five-more-collections.md)), to 308: five more year-round collections built the same way,
+  **Railroad, Safari, Rainforest, Toyland and Ballpark** (`collection` set on each row, and `shop_items_collection_check`
+  widened to name them). No function changed. Applied on 2026-11-29, once #581's drawings were live.
 - **Whether the rates and prices are healthy**: every lessons audit reads them in study days (`tools/economy.sql`)
   against [earn-rates-stay-enjoyable](../rules/earn-rates-stay-enjoyable.md), Sam's standing rule (2026-11-18); read it
   before changing a rate, a prize or a price.
@@ -503,9 +507,11 @@ shop. holiday collections and other things. you can see your progress and all an
 server says what's finished and pays the bonus.
 
 - **What a collection is** (the calls are in [decisions](../decisions.md)): each season's set (`shop_items.season`, 14),
-  each year-round collection (the new `shop_items.collection`, 6: `dino`, `moonbase`, `reef`, `desert`, `arcade`,
-  `rockshow`, the same 48 rows as `COLLECTIONS` in `sets.mjs`; a check keeps it off snacks, boosts, costumes, rank pieces
-  and seasonal rows) and the ten rare costumes as one (`costumes`): 21. Only active rows count, and rank pieces are never
+  each year-round collection (the new `shop_items.collection`, 11: `dino`, `moonbase`, `reef`, `desert`, `arcade`,
+  `rockshow`, and since migration_v104 `railroad`, `safari`, `rainforest`, `toyland`, `ballpark`; the same 88 rows as
+  `COLLECTIONS` in `sets.mjs`; `shop_items_collection_check` names the keys, so a new collection widens it, and a second
+  check keeps it off snacks, boosts, costumes, rank pieces and seasonal rows) and the ten rare costumes as one
+  (`costumes`): 26. Only active rows count, and rank pieces are never
   one (earned, not bought). A collection whose every piece is a gift (Halloween 2026's) is finished for everyone and pays
   nothing (`pays` false).
 - **`sh_collections(visitor)`** (internal): each collection's pieces and how many the visitor owns (`sh_owned`, so a
@@ -520,8 +526,8 @@ server says what's finished and pays the bonus.
   and the rebuild (prize rows stay) never pay it again. Selling a piece is impossible, so a finished collection stays
   finished; a piece added to a collection later makes it unfinished again, and its bonus stays paid.
 - **The economy** ([earn-rates-stay-enjoyable](../rules/earn-rates-stay-enjoyable.md)): a season's set costs about 25,000
-  crowns, a year-round collection 12,000-14,500 and the costumes 24,500, so the bonus gives back 4-8% of what it took.
-  All 20 that pay make 20,000 XP and crowns at most.
+  crowns, a year-round collection 12,000-14,500 (v104's five 12,670-14,020) and the costumes 24,500, so the bonus gives
+  back 4-8% of what it took. All 25 that pay make 25,000 XP and crowns at most.
 
 ## The exam-eve boss (migration_v97)
 
