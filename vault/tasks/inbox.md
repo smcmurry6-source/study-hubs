@@ -88,7 +88,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   `sh-eve-boss` that night (any over a second, any failed). If it fell before 6 pm (from 3 pm, the past eves' middle one would have fallen about 8 pm) or got away with over a quarter left,
   tell Sam and suggest a new HP for Dec 9 (`eveBoss: <hp>` on mock2 in `hubs.js`, which the After merge step writes before
   the eve). Totals only, over 5 or more people ([learner-data-privacy](../rules/learner-data-privacy.md)).
-- [ ] **Review of Systems: the first Midnight Plaque's HP? Sam's call, before 3 pm on Wed Dec 2** (2026-11-29, the lessons audit):
+- [x] **Review of Systems: the first Midnight Plaque's HP? Sam's call, before 3 pm on Wed Dec 2** (2026-11-29, the lessons audit; **decided 2026-11-29, Sam: "keep plaque hp"**: it stays at 3,000, no `eveBoss` on `mock1`, [decisions](../decisions.md), #PRNUM):
   Mock 1's eve boss is seeded at 3,000 HP (every right answer in the hub from 3 pm to midnight is a hit; it pays only if it falls).
   The hub's best 3 pm-to-midnight so far was 423 right answers (11-28, 14 people), so 3,000 needs about seven times that. Earlier
   eves brought many times their week's crowd (Heme & Endo Exam 3: 76 people and 8,623 answers on its eve), but this is a pass/fail
@@ -170,7 +170,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   answer was the one ethical choice, and the wording made that easy to miss. It now says 'each of the following is unethical EXCEPT
   one. Which one is allowed?', and the right answer no longer spells out that the ads aren't misleading." Resolve with it
   ([reply-to-reports](../how-to/reply-to-reports.md)) after the merge's After merge run.
-- [ ] **Review of Systems: a notice before Mock 1? Sam's call** (2026-11-28, #579): five days out, nobody had opened
+- [x] ~~**Review of Systems: a notice before Mock 1? Sam's call**~~ (dropped 2026-11-29, Sam: "Dont sent mock notice": the draft below is not sent, [decisions](../decisions.md), #PRNUM) (2026-11-28, #579): five days out, nobody had opened
   the hub's 200-question timed mock, and Cardio & Respiratory, Renal, Heme & Endo and MSK & GI had under 3% of the class's answers
   (58 of the mock's 200 by the hub's guessed blueprint). Draft, only on Sam's yes: title "Mock 1 is Thursday: try the timed mock",
   message "The Review of Systems hub has a 200-question, 200-minute mock over all 14 courses (Questions, Mock exam). The systems
