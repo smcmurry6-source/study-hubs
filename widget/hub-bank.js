@@ -388,11 +388,18 @@
     STATE.ui.qlikely = k;
     if (sp && sp.lec && LBY[sp.lec] && lecIds().indexOf(sp.lec) === -1) { STATE.ui.qlec = lecValue(lecIds().concat([sp.lec])); STATE.ui.qE1auto = true; }
   }
+  /* a hub with High yield off (core.json's "hy": false; widget/hub.js hyOff) has no High likelihood questions, so no toggle
+     for them (its own SH_HUB.bank.only toggles stay) */
+  function hyOff(){ return !!(HX.hyOff && HX.hyOff()); }
+  function lkList(){ return hyOff() ? LIKELY.filter(function(x){ return x[0] !== "likely"; }) : LIKELY; }
   function normShow(){
     if (isLk(STATE.ui.qstatus)) { STATE.ui.qlikely = STATE.ui.qstatus; STATE.ui.qstatus = "all"; }
-    if (STATE.ui.qlikely && !isLk(STATE.ui.qlikely)) STATE.ui.qlikely = "";
+    if (STATE.ui.qlikely && (!isLk(STATE.ui.qlikely) || (STATE.ui.qlikely === "likely" && hyOff()))) STATE.ui.qlikely = "";
   }
-  function bankReset(){ STATE.ui.qset = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; STATE.ui.qstatus = "all"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; }
+  /* the section filter (STATE.ui.qsec, its title in qsecT): the questions whose sec is that section's id, set by a notes
+     section's "Practice this section" (widget/hub.js practiceSections) and shown as a removable tag; every way into the bank
+     that sets the other filters clears it */
+  function bankReset(){ STATE.ui.qset = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; STATE.ui.qstatus = "all"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; STATE.ui.qsecT = ""; }
   var SETS = [["drill", "Daily drill"], ["misses", "Yesterday's misses"], ["weak", "Weak spots"], ["mock", "Mock exam"]];
   var FMTS = [["recall", "Recall (self-graded)"], ["2stmt", "Two statements"], ["tf", "True or false"], ["numbered", "Numbered statements"], ["which", "Which statement is true"], ["whichf", "Which statement is false"], ["except", "EXCEPT / NOT"], ["pbox", "Patient Box cases"], ["img", "Diagram questions"], ["multi", "Select all that apply"], ["match", "Matching"], ["sequence", "Put in order"]];
   var PAGE = 50, bankSearch = "";
@@ -433,7 +440,7 @@
     o = o || {};
     var s = (o.search != null ? o.search : bankSearch).toLowerCase().trim(), on = {}, pin = {};
     normShow();
-    var st = o.st || STATE.ui.qstatus || "all", lk = "lk" in o ? o.lk : STATE.ui.qlikely || "", fm = o.fm || STATE.ui.qfmt || "all", src = o.src || STATE.ui.qsrc || "all";
+    var st = o.st || STATE.ui.qstatus || "all", lk = "lk" in o ? o.lk : STATE.ui.qlikely || "", fm = o.fm || STATE.ui.qfmt || "all", src = o.src || STATE.ui.qsrc || "all", sec = STATE.ui.qsec || "";
     lecIds().forEach(function(id){ on[id] = 1; });
     var sp = "lk" in o && o.lk ? lkSpec(o.lk) : null; if (sp && sp.lec) on[sp.lec] = 1; /* a toggle's count: tapping it ticks its lecture */
     if (st === "pinned") pins().forEach(function(id){ pin[id] = 1; });
@@ -442,6 +449,7 @@
       if (st === "pinned" && !pin[q.id]) return false;
       if (lk && !lkHas(q, lk)) return false;
       if (src !== "all" && q.src !== src) return false;
+      if (sec && q.sec !== sec) return false;
       if (fm !== "all" && !isFmt(q, fm)) return false;
       var seen = ansOf(q.id);
       if (st === "unseen" && seen) return false;
@@ -574,7 +582,7 @@
         '<label class="search"><span class="sr">Search the questions</span>' + icon("search", 18) + '<input type="search" placeholder="Search the questions" value="' + esc(bankSearch) + '" data-search></label>' +
       "</div>" +
       '<div class="qbar-row chips"><span class="lab">Show</span><span class="chipset">' + SHOW.map(function(x){ return showChip(x[0], x[1]); }).join("") + "</span></div>" +
-      '<div class="qbar-row chips only"><span class="lab">Only</span><span class="chipset" role="group" aria-label="Only">' + LIKELY.map(function(x){ return lkChip(x[0], x[0] === "likely" ? likelyName() : x[1]); }).join("") + "</span></div>" +
+      (lkList().length ? '<div class="qbar-row chips only"><span class="lab">Only</span><span class="chipset" role="group" aria-label="Only">' + lkList().map(function(x){ return lkChip(x[0], x[0] === "likely" ? likelyName() : x[1]); }).join("") + "</span></div>" : "") +
       '<div class="qbar-row chips"><span class="lab">Sets</span><span class="chipset">' + SETS.map(function(x){ return setChip(x[0], x[1]); }).join("") + "</span></div>" +
       '<div class="qbar-row">' + (qview() === "questions" ? '<span class="lab">Order</span><span class="seg" role="group" aria-label="Order"><button type="button" data-order="in" aria-pressed="' + (STATE.ui.qorder !== "random") + '">In order</button><button type="button" data-order="random" aria-pressed="' + (STATE.ui.qorder === "random") + '">' + icon("shuffle", 16) + "Random</button></span>" +
           '<span class="lab" id="qzL">At a time</span><span class="seg seg-size" role="group" aria-labelledby="qzL">' + SIZES.map(function(x){ return '<button type="button" data-qsize="' + x[0] + '" aria-pressed="' + (qsize() === x[0]) + '"' + (x[0] === "all" ? ' aria-label="All at once"' : ' aria-label="' + x[1] + ' at a time"') + ">" + x[1] + "</button>"; }).join("") + "</span>" : "") +
@@ -653,7 +661,7 @@
     var all = HX.QS.filter(function(q){ return !isReview(q.lec); }).length, list = ordered(filtered());
     LIST.items = list; LIST.all = all;
     sumEl.innerHTML = summaryHTML(list, all);
-    $$("[data-tagoff]", sumEl).forEach(function(b){ b.addEventListener("click", function(){ var k = b.getAttribute("data-tagoff"); if (k === "lec") { STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; } if (k === "show") STATE.ui.qstatus = "all"; if (k === "lk") setLk(""); if (k === "fmt") STATE.ui.qfmt = "all"; if (k === "src") STATE.ui.qsrc = "all"; if (k === "search") bankSearch = ""; saveState(); track("bank:tag-off=" + k); drawQuestions(el, ""); }); });
+    $$("[data-tagoff]", sumEl).forEach(function(b){ b.addEventListener("click", function(){ var k = b.getAttribute("data-tagoff"); if (k === "lec") { STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; } if (k === "show") STATE.ui.qstatus = "all"; if (k === "lk") setLk(""); if (k === "fmt") STATE.ui.qfmt = "all"; if (k === "src") STATE.ui.qsrc = "all"; if (k === "sec") { STATE.ui.qsec = ""; STATE.ui.qsecT = ""; } if (k === "search") bankSearch = ""; saveState(); track("bank:tag-off=" + k); drawQuestions(el, ""); }); });
     var ca = $("[data-clearall]", sumEl); if (ca) ca.addEventListener("click", function(){ bankReset(); bankSearch = ""; saveState(); track("bank:clear"); drawQuestions(el, ""); });
     if (!list.length) { host.innerHTML = emptyHTML("Nothing matches", emptyWhy(), '<button class="btn btn-primary" type="button" data-clearall>Show all ' + all + " questions</button>"); $("[data-clearall]", host).addEventListener("click", function(){ bankReset(); bankSearch = ""; saveState(); track("bank:clear"); drawQuestions(el, ""); }); return; }
     show();
@@ -667,6 +675,7 @@
     if (STATE.ui.qlikely) tags.push(["lk", lkName(STATE.ui.qlikely)]);
     if (STATE.ui.qfmt && STATE.ui.qfmt !== "all") tags.push(["fmt", labelOf(fmtList(), STATE.ui.qfmt)]);
     if (STATE.ui.qsrc && STATE.ui.qsrc !== "all") tags.push(["src", (HX.CORE.srcLabel || {})[STATE.ui.qsrc] || STATE.ui.qsrc]);
+    if (STATE.ui.qsec) tags.push(["sec", STATE.ui.qsecT || "One section"]);
     if (bankSearch.trim()) tags.push(["search", "“" + bankSearch.trim() + "”"]);
     var line = !n && nRev ? 'Showing <b class="num">' + nRev + "</b> " + esc(R.count || "review") + " question" + (nRev === 1 ? "" : "s") :
       'Showing <b class="num">' + n + "</b> of " + all + " questions" + (nRev ? ' + <b class="num">' + nRev + "</b> " + esc(R.count || "review") : "");
@@ -676,7 +685,7 @@
   /* what's in the way when the bank shows nothing, in the live hubs' words */
   function emptyWhy(){
     var st = STATE.ui.qstatus || "all", lk = STATE.ui.qlikely ? lkName(STATE.ui.qlikely) + " " : "";
-    var only = !(STATE.ui.qfmt && STATE.ui.qfmt !== "all") && !(STATE.ui.qsrc && STATE.ui.qsrc !== "all") && !bankSearch.trim();
+    var only = !(STATE.ui.qfmt && STATE.ui.qfmt !== "all") && !(STATE.ui.qsrc && STATE.ui.qsrc !== "all") && !STATE.ui.qsec && !bankSearch.trim();
     if (!lecIds().length) return "No lectures are ticked, so there is nothing to show.";
     var sp = lkSpec(STATE.ui.qlikely); if (sp && sp.lec && LBY[sp.lec] && lecIds().indexOf(sp.lec) === -1) return lkName(STATE.ui.qlikely) + " questions are in " + lecName(sp.lec) + ", which isn't ticked under Lectures.";
     if (st === "pinned" && !pins().length) return "No pinned questions yet. Tap Pin on any question to save it here.";
@@ -685,7 +694,7 @@
     return "Those filters together leave no questions.";
   }
   function emptyHTML(t, p, act){ return '<div class="empty panel"><h2>' + esc(t) + "</h2><p>" + esc(p) + "</p>" + (act || "") + "</div>"; }
-  function wireEmpty(el){ $$("[data-showset]", el).forEach(function(a){ a.addEventListener("click", function(){ STATE.ui.qstatus = a.getAttribute("data-showset"); STATE.ui.qlikely = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; saveState(); }); }); }
+  function wireEmpty(el){ $$("[data-showset]", el).forEach(function(a){ a.addEventListener("click", function(){ STATE.ui.qstatus = a.getAttribute("data-showset"); STATE.ui.qlikely = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; STATE.ui.qsec = ""; saveState(); }); }); }
   /* A list is shown a set at a time (Sam, 2026-11-15: "I want the questions to be shown in intervals of 100 unless there are
      less questions than that in the filter. Showing all 844 feels unmanageable", then 50, 100, 200 or All by the filters:
      qsize()), each card numbered in its set: "Question 12 of 100", or of what a shorter set or list has; All is one set. Inside a set the cards come fifty at a time and the next
@@ -698,7 +707,7 @@
   function setSize(L, k){ return Math.min(L.size, setTotal(L) - k * L.size); }
   function setKey(){
     var st = STATE.ui.qstatus || "all";
-    return st === "unseen" || st === "missed" ? "" : JSON.stringify([STATE.ui.qlec, st, STATE.ui.qlikely || "", STATE.ui.qfmt || "all", STATE.ui.qsrc || "all", STATE.ui.qorder === "random" ? STATE.ui.qseed || 1 : 0, bankSearch.trim()]);
+    return st === "unseen" || st === "missed" ? "" : JSON.stringify([STATE.ui.qlec, st, STATE.ui.qlikely || "", STATE.ui.qfmt || "all", STATE.ui.qsrc || "all", STATE.ui.qorder === "random" ? STATE.ui.qseed || 1 : 0, bankSearch.trim()].concat(STATE.ui.qsec ? [STATE.ui.qsec] : []));
   }
   function firstSet(L){
     var last = setsOf(L) - 1;

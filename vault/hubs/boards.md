@@ -52,9 +52,15 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   chips from `content/facts.json` (the shape the converter writes) and a notes `data-ref` the same way, keeps `fixed` and
   `pin` in the card's order, files `fmt` `not`/`least` with EXCEPT and shows `cue` under the verdict after a miss
   (`node tools/ci/card.js` tests them); `claude/boards-hub` gets it when it next brings `main` in. T-15's `sw.js` entry
-  should precache `facts.json` with the other content files. Still to come: the levels' names and the coming units
-  (T-08), the case box on a card (T-10), and its art, `hubs.js` (`"exams": []` and the note), `sw.js` and the dashboard
-  (T-15).
+  should precache `facts.json` with the other content files. Still to come: the coming units, the case box on a card
+  (T-10), and its art, `hubs.js` (`"exams": []` and the note), `sw.js` and the dashboard (T-15).
+- **T-08's engine settings are on `main`** (2026-11-30, #586, with T-07's shared-tool changes, `buildFrom()` and `firstHub`): `SH_HUB.notes.levels`, `core.json`'s `"hy": false`
+  and a question's `sec` with "Practice this section" ([build-a-hub](../how-to/build-a-hub.md)). **The next merge of `main`
+  into this branch** switches them on for boards: `notes: { levels: { plain: "Core", full: "Deep dive" } }` in
+  `hubs/boards/index.html`, `"hy": false` in the `core.json` `tools/build-boards.js` writes (then no `likelyTopics` key, or
+  an empty one, and no `hy` in `notes.json`), and `LIKELY_SKIP` out of `tools/ci/smoke.js` (`"hy": false` does its job;
+  `main`'s line reads it), and the converter drops the old app's `<button class="practice" data-practice="...">` from the
+  notes, since the engine draws its own button (the box in [the task](../tasks/2026-11-22-boards-onto-the-engine.md)).
 - **Its storage grows with people × items, not with time** (Sam, 2026-11-22, [decisions](../decisions.md); package 3 of
   [the sustainability task](../tasks/2026-11-22-sustainable-for-years.md)): boards stays live until about August 2028, and
   keeping every attempt for good the way other hubs do could fill the free database on its own. It keeps each person's
@@ -64,7 +70,7 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
 - **No High Likelihood for now** (Sam, 2026-11-21: "I have no idea so maybe just take it out for now", asked what should rank a
   board exam's topics; [decisions](../decisions.md), [high-likelihood-topics](../rules/high-likelihood-topics.md)): the build writes
   `"likelyTopics": []` into `core.json`, and nothing on the page shows High Likelihood. `tools/ci/smoke.js`'s check for a lecture
-  with questions but no topics skips boards (`LIKELY_SKIP`, since T-07).
+  with questions but no topics skips boards (`LIKELY_SKIP`, since T-07; on `main` since 2026-11-30, any hub with `"hy": false`).
 - **The open PRs into this branch** (16 from 2026-10-13/14, left open on 2026-11-20 by Sam; their reviews are
   `docs/boards/reviews/session-7.md` and `session-7b.md`) go the way section 6 of `docs/boards/ENGINE_PLAN.md` (on
   `claude/boards-hub`) says: #81, #97, #100 and #102 were closed as replaced by the engine (2026-11-22); #95 and #101 (Chairside) land

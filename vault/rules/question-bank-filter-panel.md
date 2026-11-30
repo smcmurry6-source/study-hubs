@@ -34,6 +34,11 @@ it, and adds only its own toggles (`SH_HUB.bank.only`). The single-file hubs arc
   order until Random is tapped again). **No "Likely first"** (Sam, 2026-11-03): High likelihood is a filter, either those questions or the whole bank.
 - **More filters** (folded, with a "n on" badge): question type (`STATE.ui.qfmt`, only the formats the bank has, each with its count) and
   where it's from (`STATE.ui.qsrc`).
+- **A section** (2026-11-30, for the boards hub): a notes section's **Practice this section** opens the bank on that lecture with
+  `STATE.ui.qsec` set (its title in `qsecT`), the questions whose `sec` is the section's id. It has no control in the panel,
+  only its tag under it; every way into the bank that sets the other filters (Clear all, Home's and the notes' buttons, Exam
+  hints, the recap) clears it. A hub with High yield off (`core.json`'s `"hy": false`) has no High likelihood toggle, and its
+  "Only" row shows only its own toggles, or none.
 - Under the panel, `.qsum` says "Showing n of N questions" with a **removable tag for every filter that's on** and **Clear all**; when
   nothing matches it names the filter in the way and offers "Show all N questions". The bank opens with the filters and order used last
   time (saved in `STATE.ui`; Perio `STATE.ui.qbank`), which is why the tags matter: a saved filter is never hidden.

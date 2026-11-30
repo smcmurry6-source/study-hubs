@@ -599,6 +599,7 @@ html.hx-still .ql-pod *, html.hx-still .pod-x *, html.hx-still .teeth .tooth { a
 .reading-prose h4 { margin-top: 26px; font-size: 18px; line-height: 1.35; font-weight: var(--w-head); }
 .reading-prose ul, .reading-prose ol { padding-left: 22px; }
 .reading-prose ul { list-style: disc; } .reading-prose ol { list-style: decimal; }
+.reading-prose .sec-prac { margin-top: 16px; }   /* a section's "Practice this section" (widget/hub.js practiceSections) */
 .reading-prose li + li { margin-top: 6px; }
 .reading-prose li::marker { color: var(--hub-text); }
 .reading-prose b, .reading-prose strong { font-weight: var(--w-strong); }
