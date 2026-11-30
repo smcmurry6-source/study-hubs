@@ -32,7 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
-- **2026-11-30 (Boards T-09 on `main`: an exam with no date yet, Claude Code, #PRNUM)** — From the boards engine plan
+- **2026-11-30 (Boards T-09 on `main`: an exam with no date yet, Claude Code, #585)** — From the boards engine plan
   (`docs/boards/tasks/T-09.md` on `claude/boards-hub`), shared code, off by default: no hub on the site changes. An exam in
   `core.json`'s `exams` without `date`, with the hub's `examNote` ("INBDE ~Aug 2028"), shows the note and "Dates aren't
   announced yet" on Home's card in place of the countdown, with no date line, timer, check-in or exam-eve cap (`widget/v3.js`'s

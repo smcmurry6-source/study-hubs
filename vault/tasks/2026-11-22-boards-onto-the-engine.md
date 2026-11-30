@@ -72,7 +72,7 @@ engine reach it without a second copy.
   - Left: the four foundation units' component (Sam's call), the T-06 brief's `--out` command, and the shared-tool changes
     to bring to `main` (the inbox).
   - Next: T-08 to T-12 and T-14.
-- 2026-11-30: **T-09 into `main`** (#PRNUM, shared code, off by default): an exam in `core.json` without `date` and the hub's
+- 2026-11-30: **T-09 into `main`** (#585, shared code, off by default): an exam in `core.json` without `date` and the hub's
   `examNote` show the note and "Dates aren't announced yet" on Home in place of the countdown (no check-in, no exam-eve cap,
   no Course timeline without `courseDates`), and `hubs.js`'s `"exams": []` with `examNote` reads the note on the dashboard's
   tab and card; `widget/archive.js` already never archived it (now a test case in `tools/ci/archive.js`). Left: the inbox's
