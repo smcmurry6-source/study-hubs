@@ -1670,7 +1670,10 @@ function lint(hub, A){
           await page.route(new RegExp(`/hubs/${hub}/content/questions\\.json`), r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(Q) }));
         }
         const cs = core.cases.find(c => c.items.length >= 2) || core.cases[0], n = cs.items.length;
-        await page.goto(BASE() + `hubs/${hub}/index.html#questions`); await page.waitForSelector('#qlist .qcard', { timeout: 15000 }).catch(() => null);
+        let walked = false;
+        /* with the made-up case, the same address again is only a hash change: reload, so the routed content is fetched */
+        if (real) await page.goto(BASE() + `hubs/${hub}/index.html#questions`); else await page.reload();
+        await page.waitForSelector('#qlist .qcard', { timeout: 15000 }).catch(() => null);
         if (asked.length) problems.push(`${name} (${label}): Cases' files loaded with the bank, before the set was opened (${asked.join(', ')}): they load on first use`);
         /* Practice's place (its set, STATE.ui.qpage) is its own: moved to the second set here, it is still there after the case */
         const place = () => page.evaluate(() => { try { return JSON.stringify((JSON.parse(localStorage.getItem(window.SH_HUB.stateKey) || '{}').ui || {}).qpage || null); } catch (e) { return 'x'; } });
@@ -1712,6 +1715,7 @@ function lint(hub, A){
               await page.click('.cs [data-cs=next], .cs [data-cs=finish]'); await page.waitForTimeout(500);
             }
             await page.waitForSelector('.cs [data-csres] .verdict', { timeout: 10000 }).catch(() => null);
+            walked = true;
             const res = await page.evaluate(() => ({ ans: window.__csAns.map(a => [a.qid, a.ctx]), verdicts: document.querySelectorAll('.cs [data-csres] .verdict').length,
               again: document.querySelectorAll('.cs [data-csres] [data-again]').length, score: !!document.querySelector('.cs [data-csscore] .cs-score-n'), w: document.documentElement.scrollWidth - innerWidth }));
             const want = cs.items.map(id => [id, 'case']);
@@ -1753,7 +1757,7 @@ function lint(hub, A){
         /* leave the bank as the next checks expect it: the case's progress cleared */
         await page.evaluate(id => { try { const k = window.SH_HUB.stateKey, s = JSON.parse(localStorage.getItem(k) || '{}'); if (s.cases) { delete s.cases[id]; localStorage.setItem(k, JSON.stringify(s)); } } catch (e) {} }, cs.id);
         errs.forEach(e => problems.push(`${name} (${label}): JavaScript error: ${e}`));
-        notes.push(`${name} (${label}): ${real ? 'its case' : 'a made-up case'} "${cs.id}" walked: ${n} questions held, a reload on question 2, recorded at Finish, reviewed, and one in Practice`);
+        if (walked) notes.push(`${name} (${label}): ${real ? 'its case' : 'a made-up case'} "${cs.id}" walked: ${n} questions held, a reload on question 2, recorded at Finish, reviewed, and one in Practice`);
         await page.close();
       }
     }
