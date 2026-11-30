@@ -4,7 +4,8 @@
 //   - with no override, any hub in hubs.js (hubs and archived) gets a different state than the dashboard gave
 //     it before overrides existed (a frozen copy of that logic is below), at every hour from Sep 1 to Dec 31 2026;
 //   - an override in force doesn't win, or still wins after it is cleared or its end time passes;
-//   - a bad override (unknown state, a past end time) changes anything.
+//   - a bad override (unknown state, a past end time) changes anything;
+//   - a hub whose exam has no date yet (no exams, or an exam without "date", and an examNote) ever archives by the dates.
 //   node tools/ci/archive.js
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -66,6 +67,17 @@ eq(A.resolve(card, null, at(2026, 10, 21, 0, 0), OPT).state, 'hidden', 'auto: hi
 const none = { id: 'test-none', exams: [] };
 eq(A.resolve(none, null, at(2027, 6, 1), OPT).state, 'live', 'auto: no exam date stays live');
 eq(A.resolve(none, null, at(2027, 6, 1), OPT, true).state, 'hidden', 'auto: listed archived with no card date');
+/* an exam with no date yet (T-09: boards' INBDE, about August 2028; hubs.js says "exams": [] and an examNote, its
+   core.json has the exam without "date"): no last exam, so the dates never archive it, through the guessed month and after */
+const noteOnly = { id: 'test-note', exams: [], examNote: 'INBDE ~Aug 2028' };
+const undated = { id: 'test-undated', exams: [{ id: 'inbde', label: 'INBDE' }], examNote: 'INBDE ~Aug 2028' };
+for (const h of [noteOnly, undated]) {
+  eq(A.lastExam(h), null, `${h.id}: no last exam`);
+  eq(A.archiveAt(h, OPT), null, `${h.id}: no archive time`);
+  eq(A.cardGoneAt(h, OPT), null, `${h.id}: no card-removal time`);
+  for (const now of [at(2026, 11, 30, 23), at(2028, 8, 15, 22), at(2028, 8, 31, 23, 59), at(2029, 1, 1)]) eq(A.resolve(h, null, now, OPT).state, 'live', `${h.id}: live at ${now.toISOString()}`);
+  eq(A.resolve(h, { state: 'archived', until: null }, at(2028, 9, 1), OPT).state, 'archived', `${h.id}: an override still archives it`);
+}
 
 const before = at(2026, 11, 10, 12), after = at(2026, 11, 20, 9), later = at(2026, 12, 15, 9);
 for (const [now, label] of [[before, 'before its exam'], [after, 'archived by date'], [later, 'hidden by date']]) {
