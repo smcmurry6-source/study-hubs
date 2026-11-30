@@ -909,7 +909,7 @@ $$("[data-count]", node).forEach(function(n){ var to = +n.getAttribute("data-cou
 (function step(t){ var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); n.textContent = (plus ? "+" : "") + Math.round(to * e); if (k < 1) requestAnimationFrame(step); })(t0); });
 node.addEventListener("click", function(e){
 var b = e.target.closest("[data-recap]"); if (!b) return;
-if (b.getAttribute("data-recap") === "miss") { STATE.ui.qset = ""; STATE.ui.qlec = b.getAttribute("data-lecs").split(","); STATE.ui.qstatus = "missed"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; saveState(); track("recap:misses"); go("questions"); }
+if (b.getAttribute("data-recap") === "miss") { STATE.ui.qset = ""; STATE.ui.qlec = b.getAttribute("data-lecs").split(","); STATE.ui.qstatus = "missed"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; saveState(); track("recap:misses"); go("questions"); }
 else { node.remove(); track("recap:keep"); }
 });
 }
@@ -1519,11 +1519,13 @@ if (STATE.ui.qE1auto && was && was.lec && (!sp || sp.lec !== was.lec)) { STATE.u
 STATE.ui.qlikely = k;
 if (sp && sp.lec && LBY[sp.lec] && lecIds().indexOf(sp.lec) === -1) { STATE.ui.qlec = lecValue(lecIds().concat([sp.lec])); STATE.ui.qE1auto = true; }
 }
+function hyOff(){ return !!(HX.hyOff && HX.hyOff()); }
+function lkList(){ return hyOff() ? LIKELY.filter(function(x){ return x[0] !== "likely"; }) : LIKELY; }
 function normShow(){
 if (isLk(STATE.ui.qstatus)) { STATE.ui.qlikely = STATE.ui.qstatus; STATE.ui.qstatus = "all"; }
-if (STATE.ui.qlikely && !isLk(STATE.ui.qlikely)) STATE.ui.qlikely = "";
+if (STATE.ui.qlikely && (!isLk(STATE.ui.qlikely) || (STATE.ui.qlikely === "likely" && hyOff()))) STATE.ui.qlikely = "";
 }
-function bankReset(){ STATE.ui.qset = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; STATE.ui.qstatus = "all"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; }
+function bankReset(){ STATE.ui.qset = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; STATE.ui.qstatus = "all"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; STATE.ui.qsecT = ""; }
 var SETS = [["drill", "Daily drill"], ["misses", "Yesterday's misses"], ["weak", "Weak spots"], ["mock", "Mock exam"]];
 var FMTS = [["recall", "Recall (self-graded)"], ["2stmt", "Two statements"], ["tf", "True or false"], ["numbered", "Numbered statements"], ["which", "Which statement is true"], ["whichf", "Which statement is false"], ["except", "EXCEPT / NOT"], ["pbox", "Patient Box cases"], ["img", "Diagram questions"], ["multi", "Select all that apply"], ["match", "Matching"], ["sequence", "Put in order"]];
 var PAGE = 50, bankSearch = "";
@@ -1558,7 +1560,7 @@ function filtered(o){
 o = o || {};
 var s = (o.search != null ? o.search : bankSearch).toLowerCase().trim(), on = {}, pin = {};
 normShow();
-var st = o.st || STATE.ui.qstatus || "all", lk = "lk" in o ? o.lk : STATE.ui.qlikely || "", fm = o.fm || STATE.ui.qfmt || "all", src = o.src || STATE.ui.qsrc || "all";
+var st = o.st || STATE.ui.qstatus || "all", lk = "lk" in o ? o.lk : STATE.ui.qlikely || "", fm = o.fm || STATE.ui.qfmt || "all", src = o.src || STATE.ui.qsrc || "all", sec = STATE.ui.qsec || "";
 lecIds().forEach(function(id){ on[id] = 1; });
 var sp = "lk" in o && o.lk ? lkSpec(o.lk) : null; if (sp && sp.lec) on[sp.lec] = 1;
 if (st === "pinned") pins().forEach(function(id){ pin[id] = 1; });
@@ -1567,6 +1569,7 @@ if (!on[q.lec]) return false;
 if (st === "pinned" && !pin[q.id]) return false;
 if (lk && !lkHas(q, lk)) return false;
 if (src !== "all" && q.src !== src) return false;
+if (sec && q.sec !== sec) return false;
 if (fm !== "all" && !isFmt(q, fm)) return false;
 var seen = ansOf(q.id);
 if (st === "unseen" && seen) return false;
@@ -1687,7 +1690,7 @@ x.lecs.map(function(l){ var on = picked.indexOf(l.id) > -1; return '<li><label><
 '<label class="search"><span class="sr">Search the questions</span>' + icon("search", 18) + '<input type="search" placeholder="Search the questions" value="' + esc(bankSearch) + '" data-search></label>' +
 "</div>" +
 '<div class="qbar-row chips"><span class="lab">Show</span><span class="chipset">' + SHOW.map(function(x){ return showChip(x[0], x[1]); }).join("") + "</span></div>" +
-'<div class="qbar-row chips only"><span class="lab">Only</span><span class="chipset" role="group" aria-label="Only">' + LIKELY.map(function(x){ return lkChip(x[0], x[0] === "likely" ? likelyName() : x[1]); }).join("") + "</span></div>" +
+(lkList().length ? '<div class="qbar-row chips only"><span class="lab">Only</span><span class="chipset" role="group" aria-label="Only">' + lkList().map(function(x){ return lkChip(x[0], x[0] === "likely" ? likelyName() : x[1]); }).join("") + "</span></div>" : "") +
 '<div class="qbar-row chips"><span class="lab">Sets</span><span class="chipset">' + SETS.map(function(x){ return setChip(x[0], x[1]); }).join("") + "</span></div>" +
 '<div class="qbar-row">' + (qview() === "questions" ? '<span class="lab">Order</span><span class="seg" role="group" aria-label="Order"><button type="button" data-order="in" aria-pressed="' + (STATE.ui.qorder !== "random") + '">In order</button><button type="button" data-order="random" aria-pressed="' + (STATE.ui.qorder === "random") + '">' + icon("shuffle", 16) + "Random</button></span>" +
 '<span class="lab" id="qzL">At a time</span><span class="seg seg-size" role="group" aria-labelledby="qzL">' + SIZES.map(function(x){ return '<button type="button" data-qsize="' + x[0] + '" aria-pressed="' + (qsize() === x[0]) + '"' + (x[0] === "all" ? ' aria-label="All at once"' : ' aria-label="' + x[1] + ' at a time"') + ">" + x[1] + "</button>"; }).join("") + "</span>" : "") +
@@ -1764,7 +1767,7 @@ show(); return;
 var all = HX.QS.filter(function(q){ return !isReview(q.lec); }).length, list = ordered(filtered());
 LIST.items = list; LIST.all = all;
 sumEl.innerHTML = summaryHTML(list, all);
-$$("[data-tagoff]", sumEl).forEach(function(b){ b.addEventListener("click", function(){ var k = b.getAttribute("data-tagoff"); if (k === "lec") { STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; } if (k === "show") STATE.ui.qstatus = "all"; if (k === "lk") setLk(""); if (k === "fmt") STATE.ui.qfmt = "all"; if (k === "src") STATE.ui.qsrc = "all"; if (k === "search") bankSearch = ""; saveState(); track("bank:tag-off=" + k); drawQuestions(el, ""); }); });
+$$("[data-tagoff]", sumEl).forEach(function(b){ b.addEventListener("click", function(){ var k = b.getAttribute("data-tagoff"); if (k === "lec") { STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; } if (k === "show") STATE.ui.qstatus = "all"; if (k === "lk") setLk(""); if (k === "fmt") STATE.ui.qfmt = "all"; if (k === "src") STATE.ui.qsrc = "all"; if (k === "sec") { STATE.ui.qsec = ""; STATE.ui.qsecT = ""; } if (k === "search") bankSearch = ""; saveState(); track("bank:tag-off=" + k); drawQuestions(el, ""); }); });
 var ca = $("[data-clearall]", sumEl); if (ca) ca.addEventListener("click", function(){ bankReset(); bankSearch = ""; saveState(); track("bank:clear"); drawQuestions(el, ""); });
 if (!list.length) { host.innerHTML = emptyHTML("Nothing matches", emptyWhy(), '<button class="btn btn-primary" type="button" data-clearall>Show all ' + all + " questions</button>"); $("[data-clearall]", host).addEventListener("click", function(){ bankReset(); bankSearch = ""; saveState(); track("bank:clear"); drawQuestions(el, ""); }); return; }
 show();
@@ -1777,6 +1780,7 @@ if (STATE.ui.qstatus && STATE.ui.qstatus !== "all") tags.push(["show", labelOf(S
 if (STATE.ui.qlikely) tags.push(["lk", lkName(STATE.ui.qlikely)]);
 if (STATE.ui.qfmt && STATE.ui.qfmt !== "all") tags.push(["fmt", labelOf(FMTS, STATE.ui.qfmt)]);
 if (STATE.ui.qsrc && STATE.ui.qsrc !== "all") tags.push(["src", (HX.CORE.srcLabel || {})[STATE.ui.qsrc] || STATE.ui.qsrc]);
+if (STATE.ui.qsec) tags.push(["sec", STATE.ui.qsecT || "One section"]);
 if (bankSearch.trim()) tags.push(["search", "“" + bankSearch.trim() + "”"]);
 var line = !n && nRev ? 'Showing <b class="num">' + nRev + "</b> " + esc(R.count || "review") + " question" + (nRev === 1 ? "" : "s") :
 'Showing <b class="num">' + n + "</b> of " + all + " questions" + (nRev ? ' + <b class="num">' + nRev + "</b> " + esc(R.count || "review") : "");
@@ -1785,7 +1789,7 @@ return '<p class="sumline">' + line + (STATE.ui.qorder === "random" ? ", in rand
 }
 function emptyWhy(){
 var st = STATE.ui.qstatus || "all", lk = STATE.ui.qlikely ? lkName(STATE.ui.qlikely) + " " : "";
-var only = !(STATE.ui.qfmt && STATE.ui.qfmt !== "all") && !(STATE.ui.qsrc && STATE.ui.qsrc !== "all") && !bankSearch.trim();
+var only = !(STATE.ui.qfmt && STATE.ui.qfmt !== "all") && !(STATE.ui.qsrc && STATE.ui.qsrc !== "all") && !STATE.ui.qsec && !bankSearch.trim();
 if (!lecIds().length) return "No lectures are ticked, so there is nothing to show.";
 var sp = lkSpec(STATE.ui.qlikely); if (sp && sp.lec && LBY[sp.lec] && lecIds().indexOf(sp.lec) === -1) return lkName(STATE.ui.qlikely) + " questions are in " + lecName(sp.lec) + ", which isn't ticked under Lectures.";
 if (st === "pinned" && !pins().length) return "No pinned questions yet. Tap Pin on any question to save it here.";
@@ -1794,14 +1798,14 @@ if (st === "unseen" && only) return "You have answered every " + lk + "question 
 return "Those filters together leave no questions.";
 }
 function emptyHTML(t, p, act){ return '<div class="empty panel"><h2>' + esc(t) + "</h2><p>" + esc(p) + "</p>" + (act || "") + "</div>"; }
-function wireEmpty(el){ $$("[data-showset]", el).forEach(function(a){ a.addEventListener("click", function(){ STATE.ui.qstatus = a.getAttribute("data-showset"); STATE.ui.qlikely = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; saveState(); }); }); }
+function wireEmpty(el){ $$("[data-showset]", el).forEach(function(a){ a.addEventListener("click", function(){ STATE.ui.qstatus = a.getAttribute("data-showset"); STATE.ui.qlikely = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; STATE.ui.qsec = ""; saveState(); }); }); }
 var io = null;
 function setTotal(L){ return L.base + L.items.length; }
 function setsOf(L){ return Math.max(1, Math.ceil(setTotal(L) / L.size)); }
 function setSize(L, k){ return Math.min(L.size, setTotal(L) - k * L.size); }
 function setKey(){
 var st = STATE.ui.qstatus || "all";
-return st === "unseen" || st === "missed" ? "" : JSON.stringify([STATE.ui.qlec, st, STATE.ui.qlikely || "", STATE.ui.qfmt || "all", STATE.ui.qsrc || "all", STATE.ui.qorder === "random" ? STATE.ui.qseed || 1 : 0, bankSearch.trim()]);
+return st === "unseen" || st === "missed" ? "" : JSON.stringify([STATE.ui.qlec, st, STATE.ui.qlikely || "", STATE.ui.qfmt || "all", STATE.ui.qsrc || "all", STATE.ui.qorder === "random" ? STATE.ui.qseed || 1 : 0, bankSearch.trim()].concat(STATE.ui.qsec ? [STATE.ui.qsec] : []));
 }
 function firstSet(L){
 var last = setsOf(L) - 1;
@@ -2162,12 +2166,15 @@ return o + '<path d="' + BOX + '" fill="none" stroke="currentColor" stroke-width
 }
 var STATE_KEY = C.stateKey;
 var ANSWERED = C.stateShape === "answered";
+var LEVEL_NAMES = { full: "As taught", plain: "Plain English", hy: "High yield" }, LEVEL_SET = (C.notes || {}).levels || {};
+var LEVELS = Object.keys(LEVEL_SET).concat(["full", "plain", "hy"]).filter(function(k, i, a){ return LEVEL_NAMES[k] && a.indexOf(k) === i; });
+function levelName(k){ return LEVEL_SET[k] || LEVEL_NAMES[k]; }
 function defaultState(){
 if (ANSWERED) return { answered: {}, streak: 0, bestStreak: 0, totalCorrect: 0, totalSeen: 0, achievements: {}, theme: null, lastActiveDate: null, activeDates: {},
-ui: { mode: "home", view: "lecture-notes", lec: C.firstLec || "", review: "all", level: "full", sub: "notes", group: "", recall: false, qlec: "all", qsrc: "all", qstatus: "all", qlikely: "" },
+ui: { mode: "home", view: "lecture-notes", lec: C.firstLec || "", review: "all", level: LEVELS[0], sub: "notes", group: "", recall: false, qlec: "all", qsrc: "all", qstatus: "all", qlikely: "" },
 arcade: { best: {}, plays: {}, muted: false } };
 return { v: 1, seen: {}, streak: 0, bestStreak: 0, totalCorrect: 0, totalAnswered: 0, lecStats: {}, days: [], ach: {}, read: {},
-ui: { mode: "home", sub: "notes", lec: C.firstLec || "", level: "full", group: "", recall: false, qlec: "all", qsrc: "all", qstatus: "all", qlikely: "" },
+ui: { mode: "home", sub: "notes", lec: C.firstLec || "", level: LEVELS[0], group: "", recall: false, qlec: "all", qsrc: "all", qstatus: "all", qlikely: "" },
 arcade: { best: { sort: 0, board: 0, escape: 0, cloze: 0, smile: 0, cross: 0 }, plays: { sort: 0, board: 0, escape: 0, cloze: 0, smile: 0, cross: 0 }, muted: false, scope: "all", sortSet: "mix", snakeLec: "all", stackSet: "mix", matchSet: "mix", hangLec: "all", blastLec: "all", searchLec: "all", whackSet: "mix" } };
 }
 function loadState(){
@@ -2715,7 +2722,7 @@ esc(on ? (EXAM ? (EXAM.label || "The exam") + ", " + dateLabel(EXAM.date, { week
 }
 function drawNotes(el, lec){
 if (view !== "notes") return;
-var X = C.notes || {}, hasPlain = !!(NOTES.plain || {})[lec.id], hasHy = !!(NOTES.hy || {})[lec.id];
+var X = C.notes || {}, hasPlain = !!(NOTES.plain || {})[lec.id], hasHy = !hyOff() && !!(NOTES.hy || {})[lec.id], has = { full: true, plain: hasPlain, hy: hasHy };
 var level = hasPlain && STATE.ui.level === "plain" ? "plain" : hasHy && STATE.ui.level === "hy" ? "hy" : "full", hy = level === "hy";
 var text = (level === "plain" ? NOTES.plain : hy ? NOTES.hy : NOTES.full)[lec.id], nq = (QBL[lec.id] || []).length;
 var nTopics = hy ? (CORE.likelyTopics || []).filter(function(t){ return t.lec === lec.id; }).length : 0;
@@ -2731,9 +2738,7 @@ var art = '<article class="reading' + lc(lec.id) + '" id="lec-' + esc(lec.id) + 
 '<div class="toolbar" role="toolbar" aria-label="Notes tools">' +
 (text ? '<button type="button" class="btn sh-tts-btn" id="sh-tts-btn"' + (mp3 ? ' data-sh-tts-audio="1"' : ' title="Read aloud in your device\'s voice"') + ' aria-label="Listen to these notes">' + icon("listen", 18) + '<span class="sh-tts-label-play">Listen</span><span class="sh-tts-label-pause">Pause</span></button>' +
 followBtn() : "") +
-(hasPlain || hasHy ? '<span class="seg" role="group" aria-label="Reading level"><button type="button" data-level="full" aria-pressed="' + (level === "full") + '">As taught</button>' +
-(hasPlain ? '<button type="button" data-level="plain" aria-pressed="' + (level === "plain") + '">Plain English</button>' : "") +
-(hasHy ? '<button type="button" data-level="hy" aria-pressed="' + hy + '">High yield</button>' : "") + "</span>" : "") +
+(hasPlain || hasHy ? '<span class="seg" role="group" aria-label="Reading level">' + LEVELS.filter(function(k){ return has[k]; }).map(function(k){ return '<button type="button" data-level="' + k + '" aria-pressed="' + (level === k) + '">' + esc(levelName(k)) + "</button>"; }).join("") + "</span>" : "") +
 foldBtn() +
 '<button type="button" class="btn" data-mmap aria-expanded="false">' + icon("mindmap", 18) + "Mind map</button>" +
 sheetBtn(lec.id, "notes") +
@@ -2741,7 +2746,7 @@ sheetBtn(lec.id, "notes") +
 '<span class="note tool-tip">' + icon("highlight", 18) + "Select text to highlight it</span>" +
 "</div>" +
 '<div class="mmap" hidden></div>' +
-(hy ? '<p class="note hy-intro">' + icon("hints", 18) + "<span>" + (courses() ? "Only what the courses stressed most: " + pl(nTopics, "high-yield topic") : "Only what's most likely on the exam: " + pl(nTopics, "predicted topic")) + ", strongest evidence first, each with the part of the notes that teaches it. <b>As taught</b> has everything.</span></p>" : "") +
+(hy ? '<p class="note hy-intro">' + icon("hints", 18) + "<span>" + (courses() ? "Only what the courses stressed most: " + pl(nTopics, "high-yield topic") : "Only what's most likely on the exam: " + pl(nTopics, "predicted topic")) + ", strongest evidence first, each with the part of the notes that teaches it. <b>" + esc(levelName("full")) + "</b> has everything.</span></p>" : "") +
 '<div class="reading-prose' + (hy ? " hy" : "") + '">' + (text || "<p>Notes coming soon.</p>") + "</div>" +
 '<section class="lec-figs" hidden aria-labelledby="lfH"><h2 id="lfH">Diagrams</h2><div class="fig-grid"></div></section>' +
 (group && !hy ? '<section class="charts" aria-labelledby="lcH"><h2 id="lcH">Charts for this lecture</h2><p class="note">' + esc(group.blurb || "") + "</p>" + group.sections.map(function(sec, i){ return (sec.part ? '<h3 class="part">' + esc(sec.part) + "</h3>" : "") + sectionHTML(sec); }).join("") + "</section>" : "") +
@@ -2754,6 +2759,7 @@ footNavHTML(lec) +
 "</article>";
 el.innerHTML = '<div class="hx-page notes"><div class="notes-grid">' + list + art + "</div></div>";
 var prose = $(".reading-prose", el), needF = (CORE.figByLec || {})[lec.id] && CORE.figByLec[lec.id].length;
+practiceSections(prose, lec);
 foldTopics(prose, lec, el);
 if (needF || (group && !hy)) needFigures().then(function(){ if (!prose.isConnected) return; placeFigs(prose, lec.id, hy ? "full" : level, hy ? null : $(".lec-figs", el)); $$(".charts [data-figs]", el).forEach(function(b){ b.innerHTML = b.getAttribute("data-figs").split(",").map(figCardHTML).join(""); }); try { FIG.wireCuspMaps(el); FIG.ANIMA.mount(el); } catch (e) {} }).catch(function(){});
 checkYourself($("[data-check]", el), lec);
@@ -2774,6 +2780,24 @@ $$("[data-lecnav]", el).forEach(function(a){ a.addEventListener("click", functio
 wireLecLinks(el);
 wireRead(el, lec, hy);
 tip(el, "notes", "Select any words in the notes to highlight them; they stay on this device.", $(".reading > .toolbar", el));
+}
+function practiceSections(prose, lec){
+var n = {};
+(QBL[lec.id] || []).forEach(function(r){ var q = QBY[r.id]; if (q && q.sec) n[q.sec] = (n[q.sec] || 0) + 1; });
+if (!Object.keys(n).length) return;
+$$("section[id], h2[id], h3[id], h4[id]", prose).forEach(function(x){
+if (!n[x.id]) return;
+var h = /^H[2-4]$/.test(x.tagName) ? x : x.querySelector("h2, h3, h4"), t = h ? h.textContent.replace(/\s+/g, " ").trim() : "";
+var b = '<p class="sec-prac" data-sh-noread><a class="btn" href="#questions" data-secq="' + esc(x.id) + '" data-sect="' + esc(t) + '">' + icon("questions", 18) + "Practice this section (" + n[x.id] + ")</a></p>";
+if (!h || x !== h) { x.insertAdjacentHTML("beforeend", b); return; }
+var lv = +x.tagName.charAt(1), y = x.nextElementSibling;
+while (y && !(/^H[1-6]$/.test(y.tagName) && +y.tagName.charAt(1) <= lv)) y = y.nextElementSibling;
+if (y) y.insertAdjacentHTML("beforebegin", b); else x.parentNode.insertAdjacentHTML("beforeend", b);
+});
+$$("[data-secq]", prose).forEach(function(a){ a.addEventListener("click", function(){
+var U = STATE.ui; U.qset = ""; U.qlec = lec.id; U.qsec = a.getAttribute("data-secq"); U.qsecT = a.getAttribute("data-sect"); U.qE1auto = false;
+U.qstatus = "all"; U.qlikely = ""; U.qfmt = "all"; U.qsrc = "all"; HX.bankSearch = ""; saveState(); track("notes:practice-section");
+}); });
 }
 var FOLD = "sh_fold:" + HUB, FOLDS = null;
 function foldGet(){ try { var v = JSON.parse(ls(FOLD) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
@@ -3196,11 +3220,12 @@ var need = pick.some(needsFig);
 (need ? needFigures() : Promise.resolve()).then(function(){ if (!host.isConnected) return; pick.forEach(function(q){ host.appendChild(HX.card(q, { ctx: "check" })); }); });
 }
 function wireLecLinks(el){
-$$("[data-lecq]", el).forEach(function(a){ a.addEventListener("click", function(){ var lk = a.hasAttribute("data-lqlk") ? a.getAttribute("data-lqlk") || "likely" : ""; STATE.ui.qset = ""; STATE.ui.qlec = a.getAttribute("data-lecq"); STATE.ui.qstatus = "all"; STATE.ui.qlikely = lk; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; saveState(); track("notes:practice" + (lk ? "-" + lk : "")); }); });
+$$("[data-lecq]", el).forEach(function(a){ a.addEventListener("click", function(){ var lk = a.hasAttribute("data-lqlk") ? a.getAttribute("data-lqlk") || "likely" : ""; STATE.ui.qset = ""; STATE.ui.qlec = a.getAttribute("data-lecq"); STATE.ui.qstatus = "all"; STATE.ui.qlikely = lk; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; saveState(); track("notes:practice" + (lk ? "-" + lk : "")); }); });
 $$("[data-cram]", el).forEach(function(a){ a.addEventListener("click", function(){ setTimeout(function(){ var c = document.getElementById("cram-" + a.getAttribute("data-cram")); if (c) c.scrollIntoView({ block: "start" }); }, 80); }); });
 }
 function courses(){ return !!(CORE && CORE.hintsFrom === "courses"); }
 function hintsName(){ return courses() ? "High-yield points" : "Exam hints"; }
+function hyOff(){ return !!CORE && CORE.hy === false; }
 function likelyName(){ return courses() ? "High yield" : "High likelihood"; }
 function moreList(){ return courses() ? MORE.map(function(m){ return m[0] === "hints" ? ["hints", "hints", hintsName(), "What each course stressed, and its highest-yield topics"] : m; }) : MORE; }
 var MORE = [
@@ -3229,7 +3254,7 @@ function moreMeta(k){
 var pod = CORE.podcast, X = C.arcade || {}, x = HX.rankXp();
 return ({
 timmy: pod ? Math.round((pod.duration || 0) / 60) + " min" + (pod.chapters ? " · " + pl(pod.chapters.length, "chapter") : "") : "",
-hints: pl((CORE.likelyTopics || []).length, courses() ? "high-yield topic" : "likely topic"),
+hints: hyOff() ? "" : pl((CORE.likelyTopics || []).length, courses() ? "high-yield topic" : "likely topic"),
 cram: pl(LECS.length, "lecture"),
 side: "Across every lecture",
 arcade: pl((X.games || []).length, "game"),
@@ -3323,14 +3348,14 @@ document.addEventListener(t, function(e){ var x = e.target; if (x && x.classList
 function moreHints(body){
 needStudy().then(function(){ needQuestions().then(function(){
 var X = C.hints || {}, hints = STUDY.hints || [];
-var html = (X.banner ? '<p class="notice">' + icon("clock", 20) + "<span>" + esc(X.banner) + "</span></p>" : "") + likelyHTML(X) +
+var html = (X.banner ? '<p class="notice">' + icon("clock", 20) + "<span>" + esc(X.banner) + "</span></p>" : "") + (hyOff() ? "" : likelyHTML(X)) +
 '<section class="panel" aria-labelledby="hqH"><h2 id="hqH">' + esc(X.words || "In " + (X.prof || "the professor") + "'s words") + "</h2><p class=\"note\">" + esc(X.wordsNote || "Direct quotes from the recordings where something was flagged to know, or waved off.") + "</p>" +
 LECS.map(function(l){ var items = hints.filter(function(x){ return x.lec === l.id; }); if (!items.length) return "";
 return '<div class="hint-group' + lc(l.id) + '"><h3>' + lecHead(l) + ' <a class="btn btn-text" href="#notes/' + esc(l.id) + '">Notes</a></h3>' + items.map(function(x){
 var said = x.kind !== "focus";
 return '<figure class="hint' + (said ? "" : " is-focus") + '"><blockquote>' + (said ? "“" : "") + esc(x.quote) + (said ? "”" : "") + '</blockquote><figcaption><span class="kind ' + esc(x.kind) + '">' + (x.kind === "deemphasize" ? (courses() ? "Said not needed" : "Less likely") : x.kind === "focus" ? "Focus list" : "Know this") + "</span>" + esc(x.take) + "</figcaption></figure>"; }).join("") + "</div>"; }).join("") + "</section>";
 body.innerHTML = html;
-$$("[data-likely]", body).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.qset = ""; STATE.ui.qlec = b.getAttribute("data-likely"); STATE.ui.qstatus = "all"; STATE.ui.qlikely = "likely"; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; saveState(); track("hints:likely-practice"); go("questions"); }); });
+$$("[data-likely]", body).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.qset = ""; STATE.ui.qlec = b.getAttribute("data-likely"); STATE.ui.qstatus = "all"; STATE.ui.qlikely = "likely"; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; saveState(); track("hints:likely-practice"); go("questions"); }); });
 }); }).catch(function(){ body.innerHTML = "<p>Couldn't load the hints. Check your connection.</p>"; });
 }
 function likelyHTML(X){
@@ -3736,7 +3761,7 @@ hasReview: hasReview, needQuestions: needQuestions, needVariants: needVariants, 
 needFigures: needFigures, needsFig: needsFig, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
 go: go, section: section, lecStat: lecStat, lecProgress: lecProgress, srsMisses: srsMisses,
 offlineHTML: offlineHTML, tip: tip, whenWidget: whenWidget, lecBadge: lecBadge, lecListHTML: lecListHTML, wireLecPick: wireLecPick, wireLecLinks: wireLecLinks,
-followBtn: followBtn, wireFollow: wireFollow, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName
+followBtn: followBtn, wireFollow: wireFollow, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName, hyOff: hyOff
 };
 [["CORE", function(){ return CORE; }], ["QS", function(){ return QS; }], ["LECS", function(){ return LECS; }], ["GROUPS", function(){ return GROUPS; }],
 ["IDX", function(){ return IDX; }], ["NOTES", function(){ return NOTES; }], ["AUDIO_OFF", function(){ return AUDIO_OFF; }],
