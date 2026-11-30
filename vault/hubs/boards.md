@@ -10,7 +10,7 @@ status: building
 A hub for the INBDE licensure exam (roughly August 2028; INBDE only since 2026-11-26, Sam: "Lets do inbde only"): notes, a large question bank written for this site,
 and a game built around the questions (Chairside). It is being built on its own branch, `claude/boards-hub`, in draft
 PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Last worked on
-2026-11-26 (INBDE only and the Foundation knowledge group).
+2026-11-30 (T-09 on `main`: the exam card without dates).
 
 ## Before you work on it
 
@@ -42,9 +42,14 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   lectures, grouped by the INBDE's three components and Foundation knowledge, the four units with no home CC (anat,
   physio, micro, gpath; Sam, 2026-11-26: "Group name is okay"; `GROUPS` in `src/boards/config.js`); pharm and medcx are listed as
   coming, since the engine draws Home and Notes only with a lecture, and nothing is published until a unit's items are
-  checked. Its narration is off (`"audio": "off"`). Still to come: the levels' names and the coming units (T-08, T-09),
-  the exam card without dates (T-09), the case box on a card (T-10), and its art, `hubs.js`, `sw.js` and the dashboard
-  (T-15).
+  checked. Its narration is off (`"audio": "off"`). **The exam card without dates is on `main`** (T-09, 2026-11-30): an
+  exam in `core.json` without `date` (boards' `inbde`) and `examNote` ("INBDE ~Aug 2028", which the converter already
+  writes) show the note and "Dates aren't announced yet" in place of the countdown, with no check-in, no exam-eve cap and
+  no Course timeline, and `hubs.js`'s `"exams": []` with `examNote` reads the note on the dashboard and never archives
+  (`widget/hub.js`, `widget/dash.js`, `tools/ci/archive.js`, the smoke test's "an exam with no date yet"). Once `main` is
+  merged into the branch, `hubs/boards/index.html`'s `home.when` ("About August 2028 · dates aren't announced yet") repeats
+  the card's line: drop it (the inbox). Still to come: the levels' names and the coming units (T-08), the case box on a
+  card (T-10), and its art, `hubs.js` (`"exams": []` and the note), `sw.js` and the dashboard (T-15).
 - **Its storage grows with people × items, not with time** (Sam, 2026-11-22, [decisions](../decisions.md); package 3 of
   [the sustainability task](../tasks/2026-11-22-sustainable-for-years.md)): boards stays live until about August 2028, and
   keeping every attempt for good the way other hubs do could fill the free database on its own. It keeps each person's
