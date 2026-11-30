@@ -122,6 +122,16 @@ check-in hours: its entry in `hubs.js`.
   evaluation's weak items (trivia, throwaway true/false, easy distractors, two near-duplicates): `hn-skull-09` is now the
   accessory nerve and `da-tmj-16` a toothbrush-abrasion case, so the uvula is `ns-anat-13`'s and bulimia erosion
   `da-anomalies-11`'s.
+- **Oral Micro and Radiology deepened on 2026-11-30** (#592, the site evaluation's "Depth follows what sources there
+  were"): 40 → 85 and 44 → 84 questions, about 6 for each of their 14 mock slots (Fundamentals I has about 12, Ethics and
+  Evidence-Based Dentistry 3.6, the thinnest now: [the inbox](../tasks/inbox.md)). The new items are patient boxes from
+  the classmates' guides in the two course folders, checked against White & Pharoah, Iannucci & Howerton, Lamont and
+  Sherris; build-a-hub's key read found no wrong key. **Two facts follow current guidance, not the guides:** thyroid
+  collars and lead aprons are no longer advised routinely (the ADA, February 2024; the notes give the older teaching beside
+  it, and no key depends on either), and fluoride does inhibit lactobacilli's enolase (they are only less sensitive than
+  *S. mutans*). Ramsay Hunt is keyed as varicella-zoster (two guides list it under EBV), and EBV's link to childhood ALL
+  came out of the notes. A drafted question can repeat an existing one in another part (an angled-anode item in Geometry
+  repeated `rd-physics-19`): check each draft against the whole course, not only its own part.
 
 - **The exam-eve boss** (2026-11-22, idea board #4, migration_v97: [game-server](../reference/game-server.md)): the Midnight
   Plaque comes up 3 pm to midnight on Wed Dec 2 and Wed Dec 9, the eves of the two mocks, at 3,000 HP each (Sam can set

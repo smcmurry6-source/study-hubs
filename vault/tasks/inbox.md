@@ -45,7 +45,17 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [x] **The site evaluation's two Review of Systems boxes, once #578 is on `main`** (2026-11-30, #584): #578 merged
   first, so #584 ticked its part in the note (`2026-11-27-site-evaluation.md`, section 2) itself. Still open there, as
   boxes of that note: `rd-geometry-02` and `rd-anatomy-08` (Radiology), `rd-biosafety-08` and `om-caries-08` against
-  current guidance, and one human spot-check per guide-sourced course.
+  current guidance (those four done in #592), and one human spot-check per guide-sourced course.
+- [ ] **Review of Systems: Ethics and Evidence-Based Dentistry are the thinnest courses for their mock weight now**
+  (2026-11-30, #592): 36 questions each for 10 mock slots (3.6 a slot), against about 5 to 13 for the other courses since
+  Oral Micro and Radiology went to 85 and 84 (about 6). Bring each to about 60, as the site evaluation's "Depth follows
+  what sources there were" box asked for Oral Micro and Radiology ([the note](2026-11-27-site-evaluation.md)), with
+  build-a-hub's key read before it ships.
+- [ ] **Review of Systems: five Radiology items follow a classmate's practice test closely. Sam's call** (2026-11-30, found
+  drafting #592): `rd-physics-05`, `-06`, `-07`, `-12` and `rd-biosafety-07`, written when the hub was built, are close to
+  items in a classmate's practice test in Sam's Drive. It is a classmate's study material, not a graded quiz, so no rule is
+  broken, but the hub's sources are meant to give topics, not items. Reword them in new wording (ids and keys kept), or
+  leave them?
 - [x] **The dashboard's progress ring reads only this device's copy of the hub** (2026-11-24, found fixing BUG-107; done
   in #564: the bootstrap brought no answers to the dashboard, which asked for no hub, so it now asks for the open tab's hub
   when this device has none of it, and draws the ring from those answers):

@@ -69,8 +69,10 @@ edge logs without one failed request.
 - [ ] **About a third of the bank is in formats the INBDE doesn't use** (true/false, two-statement, numbered,
       which-statement), enforced per course by CI because past professors' exams used them. For this hub, loosen the
       minimums and turn true/false items into vignettes.
-- [ ] **Depth follows what sources there were, not the mock's weight:** Fundamentals I has about 12 questions per mock
-      slot, Oral Micro and Radiology about 3, so the thin courses repeat by the second mock.
+- [x] **Depth follows what sources there were, not the mock's weight:** Fundamentals I has about 12 questions per mock
+      slot, Oral Micro and Radiology about 3, so the thin courses repeat by the second mock. (Oral Micro 40 → 85 and
+      Radiology 44 → 84, about 6 a slot, in #592. Ethics and Evidence-Based Dentistry, 3.6 a slot, are the thinnest now:
+      [the inbox](inbox.md).)
 - [ ] **Half the courses rest on classmates' study guides, drafted and vetted by agents.** 52 wrong keys were fixed in
       the live bank on 11-24, five days after it opened. One human spot-check per guide-sourced course.
   - [x] Where the hub follows a current guideline against the lecture (the wait after an MI, the INR limit, choking), say
@@ -82,13 +84,15 @@ edge logs without one failed request.
 - [ ] **The spaced review exists and almost nobody reaches it** (Daily drill and Learn: about an hour each of the hub's
       first week, against over 20 hours each in the bank and the notes). Put due and missed items at the front of the
       default queue.
-- [ ] Item flaws from the sample of about 60, still open: professor or school trivia (`rd-geometry-02`), throwaway
-      true/false (`rd-anatomy-08`), and two to check against current guidance (`rd-biosafety-08` thyroid collars,
-      `om-caries-08`). No wrong key was found in the sample.
+- [x] Item flaws from the sample of about 60, all done (no wrong key was found in the sample):
   - [x] Done in #584: professor or school trivia (`em-prevent-09`, `em-loc-05`, now cases), throwaway true/false
         (`rn-disease-09`, `em-airway-15`), weak distractors (`em-cardiac-17`, `hn-itf-13`), near-duplicates
         (`hn-skull-09` moved off `ns-anat-13`'s uvula to the accessory nerve, `da-tmj-16` off `da-anomalies-11`'s
         erosion to toothbrush abrasion).
+  - [x] Done in #592: professor or school trivia (`rd-geometry-02`, now why paralleling needs a long cone), throwaway
+        true/false (`rd-anatomy-08`, now a tube-shift case), and the two checked against current guidance
+        (`rd-biosafety-08`: the ADA's 2024 advice against routine thyroid collars and aprons; `om-caries-08`: fluoride
+        does inhibit lactobacilli's enolase, they are only less sensitive than *S. mutans*).
 
 ### 3. The hubs against the real exams
 
@@ -160,5 +164,7 @@ edge logs without one failed request.
 - 2026-11-30: #584 (the backlog's package "Review of Systems: fix the weak items the reads found") did the sample's
   Review of Systems items outside Radiology and Oral Micro, and the "say both" part of the study-guides box. Left open
   in those two boxes: the Radiology and Oral Micro items and the human spot-check.
+- 2026-11-30: Oral Micro and Radiology deepened (the "Depth follows" box) and their four flawed items fixed, which
+  finishes the "Item flaws" box (#592, Claude Code, from `/backlog`).
 
 ## Outcome
