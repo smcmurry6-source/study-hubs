@@ -77,7 +77,7 @@ engine reach it without a second copy.
   no Course timeline without `courseDates`), and `hubs.js`'s `"exams": []` with `examNote` reads the note on the dashboard's
   tab and card; `widget/archive.js` already never archived it (now a test case in `tools/ci/archive.js`). Left: the inbox's
   two lines (boards' `home.when` and NEXT.md on the branch; Ask Timmy's exam facts).
-- 2026-11-30: **T-13 into `main`** (#PR_NUM, the database; package 3 of [the plan for years](2026-11-22-sustainable-for-years.md)):
+- 2026-11-30: **T-13 into `main`** (#593, the database; package 3 of [the plan for years](2026-11-22-sustainable-for-years.md)):
   `migration_v105.sql`, the rolling answer store (`rolling_hubs` with boards, `item_state`, `xp_daily`, the nightly fold),
   and `widget/v3.js` starting a question's spaced review from the server's `items`. One change from the brief: the answer
   save reads `item_state` and doesn't write it on every answer (the nightly fold writes it), so an answer costs nothing more

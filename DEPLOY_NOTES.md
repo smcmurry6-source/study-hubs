@@ -32,7 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
-- **2026-11-30 (Boards T-13: the rolling answer store, Claude Code, #PR_NUM)** — package 3 of the plan for years
+- **2026-11-30 (Boards T-13: the rolling answer store, Claude Code, #593)** — package 3 of the plan for years
   (`vault/tasks/2026-11-22-sustainable-for-years.md`), so boards' storage grows with people × items, not with time.
   `migration_v105.sql` (pending until applied at 1-5 am Central): `rolling_hubs` (boards), `item_state` (a row a person a
   question), `xp_daily` (a row a person a day), `sh_roll_due`/`sh_roll_fold` (the nightly job's new fold step, after the
