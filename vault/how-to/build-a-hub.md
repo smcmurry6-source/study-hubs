@@ -30,7 +30,11 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
   `widget/hub.bundle.js`. Nothing else goes in the page.
 - **The content**, `hubs/<hub-id>/content/`: `core.json` (lectures with `id`, `num`, `title`, `who`, `status` taught /
   slides / upcoming, `tag`, and `from` when the lecture's line under its title shouldn't read "recording and slides" or
-  "slides only", e.g. "recording only" for a lecture whose slides couldn't be read; `examInfo`, `courseDates`, `likelyTopics`, the mock blueprint (and, if you want it, `mock.likelyShare`, 0-1:
+  "slides only", e.g. "recording only" for a lecture whose slides couldn't be read; `exams` (each with `id`, `label`, `date`,
+  `time`, `closes`; an exam whose date isn't announced yet leaves `date` out, and the hub's `examNote`, such as boards'
+  "INBDE ~Aug 2028", shows on Home's card in place of the countdown, with "Dates aren't announced yet": no check-in, no
+  exam-eve cap in spaced review, and the dates never archive it); `examInfo`, `courseDates` (without any, Home leaves the
+  Course timeline out), `likelyTopics`, the mock blueprint (and, if you want it, `mock.likelyShare`, 0-1:
   about that share of each lecture's mock questions from its High likelihood ones; Occlusion's final used 0.75), `examCounts` if counts per
   lecture were announced, the podcast), `questions.json` (every question, each with `src` and its `why`; optional, for
   any hub since 2026-11-30: `cue`, a memory hook shown under the verdict after a miss; `fixed: true`, the choices in the
@@ -93,7 +97,8 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
 ## Wire it into the site, in the same PR
 
 - `hubs.js` (the dashboard's hubs, edited by hand): the hub's entry under `hubs` (its class, title, exams and dates,
-  what it covers; `checkinHour` / `archiveHour` when an exam closes late), its class under `classes` if it's new, and
+  what it covers; `checkinHour` / `archiveHour` when an exam closes late; an exam with no date yet: `"exams": []` and
+  `examNote`, which its tab and card read), its class under `classes` if it's new, and
   its short name under `labels`.
 - `sw.js`: the hub in `HUBS`, and bump `VERSION` (`node tools/ci/syntax.js` fails a live engine hub that isn't there).
 - `review/index.html`: `HUB_LABEL`, `HUB_COLOR`, `HUB_TITLE`. `tools/publish-recap.js`: `HUB_COLOR`, `HUB_TITLE`.
