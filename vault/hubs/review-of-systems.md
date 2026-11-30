@@ -113,7 +113,7 @@ check-in hours: its entry in `hubs.js`.
   q.o.d. (the notes had mcg and q.a.d.); the cystic risk for renal cell carcinoma is the acquired cystic disease of
   dialysis. What the read left as it is, for Sam: [the inbox](../tasks/inbox.md).
 
-- **Where the hub follows a current guideline against a lecture, the explanation says both** (2026-11-30, #TBD, from the
+- **Where the hub follows a current guideline against a lecture, the explanation says both** (2026-11-30, #584, from the
   site evaluation: faculty write the mocks): the wait after an MI (`em-prevent-01`, `cr-bp-11`: about 6 weeks, about 6 months
   after a drug-eluting stent; Medical Emergencies' 3 to 6 months and some slides' flat 6), the INR limit (`em-cardiac-17`,
   `cr-blood-01`: 3.5; Medical Emergencies' under 2.5, up to 3) and choking (`em-airway-01`, `-02`: back blows and thrusts;

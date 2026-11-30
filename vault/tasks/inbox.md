@@ -34,16 +34,16 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   references say days); HPV in "more than 30%" of oropharyngeal cancers (`f2-virology-14`; about 70% in the United States);
   "partial agonists" for butorphanol, nalbuphine and pentazocine (`f2-painrx-19`; boards say mixed agonist-antagonists);
   HbA1c control on two scales (Heme & Endo: above 7% poor; Emergencies' lecture: 7 good, 8.5-10 fair, over 10 poor).
-  **A middle way for any of the changed ones** (2026-11-30, #TBD): keep the current fact and name the course's version in
-  the explanation, as #TBD did for the wait after an MI, the INR limit and choking (`em-airway-01`, `-02`) and for HbA1c's
-  two scales (`em-loc-05`). The "could be better, not wrong" part of this line was done in #TBD (the line below).
-- [x] **Review of Systems: the full read's "could be better, not wrong"** (#TBD): `em-cardiac-17` now asks for the highest
+  **A middle way for any of the changed ones** (2026-11-30, #584): keep the current fact and name the course's version in
+  the explanation, as #584 did for the wait after an MI, the INR limit and choking (`em-airway-01`, `-02`) and for HbA1c's
+  two scales (`em-loc-05`). The "could be better, not wrong" part of this line was done in #584 (the line below).
+- [x] **Review of Systems: the full read's "could be better, not wrong"** (#584): `em-cardiac-17` now asks for the highest
   INR by current guidance over 2.5, 3.0, 3.5 and 4.5, the lecture's 2.5 and 3 among them; `ns-sens-14`'s distractors are the
   pain pathway's own stops (VPL, the postcentral gyrus) and the dorsal column nuclei; `da-tmj-16` is a toothbrush-abrasion
   case, no longer a second bulimia erosion case; `da-numbering-08`, `-15` and `da-anomalies-12` teach the fact without the
   class guide.
-- [ ] **The site evaluation's two Review of Systems boxes, once #578 is on `main`** (2026-11-30, #TBD): the note
-  (`2026-11-27-site-evaluation.md`) is only on #578's branch, so #TBD couldn't tick it. In its section 2, mark done in #TBD:
+- [ ] **The site evaluation's two Review of Systems boxes, once #578 is on `main`** (2026-11-30, #584): the note
+  (`2026-11-27-site-evaluation.md`) is only on #578's branch, so #584 couldn't tick it. In its section 2, mark done in #584:
   the sample's `em-prevent-09`, `em-loc-05`, `rn-disease-09`, `em-airway-15`, `em-cardiac-17`, `hn-itf-13`, `hn-skull-09`
   (no longer repeats `ns-anat-13`) and `da-tmj-16` (no longer repeats `da-anomalies-11`); and "say both" for the MI wait, the
   INR limit and choking. Still open there: `rd-geometry-02` and `rd-anatomy-08` (Radiology), `rd-biosafety-08` and

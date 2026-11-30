@@ -32,7 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
-- **2026-11-30 (Review of Systems: the weak items the reads found, Claude Code, #TBD)** — the backlog's package from the
+- **2026-11-30 (Review of Systems: the weak items the reads found, Claude Code, #584)** — the backlog's package from the
   site evaluation (#578) and the full read's "could be better, not wrong" (#560). 17 questions changed, no id added,
   renamed or retired. **Rewritten:** `em-prevent-09` (the hazardous attitudes, from a list with the professor's name to a
   dentist's words to name), `em-loc-05` (from how the lecture grades an HbA1c of 11.2% to what to do about it), the
