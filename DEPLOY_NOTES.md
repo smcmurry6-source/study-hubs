@@ -47,6 +47,19 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   hub that has one. Review of Systems draws the same as before (10 screens compared with `main`, the class's data stubbed,
   time and randomness pinned). Bundles rebuilt; the About page's Notes entry; Ask Timmy's site help rebuilt. Left: the
   boards side, at the branch's next merge of `main` ([the task](vault/tasks/2026-11-22-boards-onto-the-engine.md)).
+- **2026-11-30 (Review of Systems: Oral Micro and Radiology deepened, Claude Code, #592)** — from `/backlog`, the site
+  evaluation's "Depth follows what sources there were" ([the note](vault/tasks/2026-11-27-site-evaluation.md)). **85 new
+  questions**: Oral Microbiology 40 → 85 (`om-caries-16..30`, `om-perendo-14..28`, `om-viral-13..27`) and Radiology 44 → 84
+  (`rd-physics-14..23`, `rd-biosafety-12..21`, `rd-geometry-10..19`, `rd-anatomy-12..21`), mostly patient boxes with a
+  why for every choice, about 40% High yield (`core.json`'s `likelyTopics`; two topics renamed for the new facts). **Four
+  flawed items fixed in place** (ids and keys kept, no recount): `rd-geometry-02`, `rd-anatomy-08`, `rd-biosafety-08`,
+  `om-caries-08`, and `rd-geometry-07`'s ring choice and `rd-biosafety-10`'s explanation. **Notes, cram lines and
+  questions per current references:** the ADA's 2024 advice against routine thyroid collars and aprons (beside the older
+  teaching), fluoride inhibits lactobacilli's enolase, EBV's ALL link out, the panoramic spine-over-rami error is too far
+  forward, the coronoid moves down and forward on opening, the aiming ring and the PID; and what the new items need
+  (herpetic gingivostomatitis, hairy leukoplakia, 16S sequencing, the bisecting angle's uses, the PSP leftover image, the
+  tube shift, hemin). Key read: two agents, 91 items, no wrong key; one why fixed (`om-perendo-19`). Smoke, the fast
+  checks and Ask Timmy's tests passed; no narration (the hub has none).
 - **2026-11-30 (Review of Systems: the weak items the reads found, Claude Code, #584)** — the backlog's package from the
   site evaluation (#578) and the full read's "could be better, not wrong" (#560). 17 questions changed, no id added,
   renamed or retired. **Rewritten:** `em-prevent-09` (the hazardous attitudes, from a list with the professor's name to a
