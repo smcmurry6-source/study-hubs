@@ -48,8 +48,12 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   no Course timeline, and `hubs.js`'s `"exams": []` with `examNote` reads the note on the dashboard and never archives
   (`widget/hub.js`, `widget/dash.js`, `tools/ci/archive.js`, the smoke test's "an exam with no date yet"). Once `main` is
   merged into the branch, `hubs/boards/index.html`'s `home.when` ("About August 2028 · dates aren't announced yet") repeats
-  the card's line: drop it (the inbox). Still to come: the coming units, the case box on a
-  card (T-10), and its art, `hubs.js` (`"exams": []` and the note), `sw.js` and the dashboard (T-15).
+  the card's line: drop it (the inbox). **T-11 is on `main`** (2026-11-30): the engine draws an item's `refs` as source
+  chips from `content/facts.json` (the shape the converter writes) and a notes `data-ref` the same way, keeps `fixed` and
+  `pin` in the card's order, files `fmt` `not`/`least` with EXCEPT and shows `cue` under the verdict after a miss
+  (`node tools/ci/card.js` tests them); `claude/boards-hub` gets it when it next brings `main` in. T-15's `sw.js` entry
+  should precache `facts.json` with the other content files. Still to come: the coming units, the case box on a card
+  (T-10), and its art, `hubs.js` (`"exams": []` and the note), `sw.js` and the dashboard (T-15).
 - **T-08's engine settings are on `main`** (2026-11-30, #586, with T-07's shared-tool changes, `buildFrom()` and `firstHub`): `SH_HUB.notes.levels`, `core.json`'s `"hy": false`
   and a question's `sec` with "Practice this section" ([build-a-hub](../how-to/build-a-hub.md)). **The next merge of `main`
   into this branch** switches them on for boards: `notes: { levels: { plain: "Core", full: "Deep dive" } }` in

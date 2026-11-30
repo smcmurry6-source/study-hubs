@@ -72,6 +72,10 @@
     if (window.shHub && window.shHub.worded) q = window.shHub.worded(q);
     var wrong = shuffled(q.choices.map(function(c, i){ return i; }).filter(function(i){ return i !== q.answer; })).slice(0, (n || 4) - 1);
     var order = shuffled([q.answer].concat(wrong));
+    /* the card's rule (widget/hub-bank.js arranged()): fixed deals the choices in their authored order, and a pinned one dealt stays last */
+    if (q.fixed) order.sort(function(a, b){ return a - b; });
+    var pins = Array.isArray(q.pin) ? q.pin : [];
+    if (pins.length) order = order.filter(function(i){ return pins.indexOf(i) < 0; }).concat(pins.filter(function(i){ return order.indexOf(i) > -1; }));
     return { q:q, opts:order.map(function(i){ return { text:q.choices[i], idx:i }; }), right:order.indexOf(q.answer) };
   }
   function stillMounted(root){ return root && document.body.contains(root); }

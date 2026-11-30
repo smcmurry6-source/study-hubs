@@ -31,7 +31,9 @@ then save them one at a time in order with the same request ids; needs Playwrigh
 `node tools/ci/statements.js` (every numbered-statement and two-statement item, renumbered in every order on a later
 try, still agrees with its key, and Ask Timmy's copy renumbers it the same way) and
 `node tools/ci/cases.js` (every drawn Patient Box case, in an engine hub's `core.json` or an old hub's page, has realistic numbers that agree with its key,
-[how-to](draw-a-patient-box-case.md)), and
+[how-to](draw-a-patient-box-case.md)) and, since 2026-11-30, `node tools/ci/card.js` (the question card's `refs` chips,
+`fixed`, `pin`, NOT/LEAST and `cue` on a made-up hub served from memory, and the answer keys unchanged by them; needs
+Playwright, under a minute; `--shots <dir>` saves pictures of it), and
 a second workflow, "Release tests", runs accessibility, performance and the device matrix when a PR changes shared code
 (the dashboard, `widget/`, the service worker, the admin page, the database...) or has the `full-tests` label (since
 2026-11-06: hub content and notes skip it; the label is only for when someone wants them anyway, and no change needs it
