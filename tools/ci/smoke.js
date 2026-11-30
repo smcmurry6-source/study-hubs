@@ -50,8 +50,13 @@ if (PART && !['desktop', 'phone'].includes(PART)) { console.error(`SMOKE_PART mu
 console.log(`Smoke test: ${hubsWhy}${PART ? `, the ${PART} half` : ''}`);
 /* Every hub is on the engine (widget/hub.js: its page is settings, its content is in hubs/<id>/content/). The old
    single-file hub pages came down 2026-11-19, and their walk and checks with them. */
-const engineHubs = hubs;
 const content = (h, f) => path.join(root, 'hubs', h, 'content', f);
+const engineHubs = hubs.filter(h => fs.existsSync(content(h, 'core.json')));
+/* The checks below that walk one hub in depth (the game layer, the place, the shop, bowling, Learn and Flashcards...) take
+   the first hub with questions: a hub with none published yet is walked with the others but never picked for them (the
+   Boards hub, on the claude/boards-hub branch, until its first unit is taught). */
+const qCount = h => { try { return JSON.parse(fs.readFileSync(content(h, 'questions.json'), 'utf8')).length; } catch (e) { return 0; } };
+const firstHub = engineHubs.filter(qCount).slice(0, 1);
 /* The dashboard and the engine's hubs load bundles (tools/bundle/build.mjs, tools/bundle/bundles.json): the engine as
    one deferred script with the page, the shared widgets and a hub's own widget layer once it is drawn, and one
    stylesheet. A page that asks for a file one of its bundles carries has lost the bundle. */
@@ -402,6 +407,36 @@ async function visitCheck(context, hub, label){
   errs.forEach(e => problems.push(`${name} (${label}): JavaScript error: ${e}`));
   await page.close();
 }
+/* "Practice this section" (widget/hub.js practiceSections): on the notes page on screen, every section or heading with an
+   id that is one of the lecture's questions' sec has the button, with that section's count, inside a data-sh-noread line,
+   and nothing else has one; the first opens the Question Bank on exactly that section's questions, with a removable tag
+   named for the section; taking the tag off widens it to the lecture, and Clear all puts the bank back. Returns how many
+   buttons it saw. */
+async function sectionCheck(page, name, lec, Q){
+  const secs = {}; Q.forEach(q => { if (q.lec === lec && q.sec) secs[q.sec] = (secs[q.sec] || 0) + 1; });
+  const r = await page.evaluate(secs => { const p = document.querySelector('.reading .reading-prose'); if (!p) return null;
+    const want = [...p.querySelectorAll('section[id], h2[id], h3[id], h4[id]')].filter(x => secs[x.id]).map(x => x.id), bs = [...p.querySelectorAll('[data-secq]')];
+    return { want, got: bs.map(a => a.getAttribute('data-secq')), text: bs.map(a => a.textContent), noread: bs.every(a => a.closest('[data-sh-noread]')) }; }, secs);
+  if (!r) { problems.push(`${name}: notes/${lec} drew no notes`); return 0; }
+  if (r.want.join() !== r.got.join()) problems.push(`${name}: notes/${lec}'s "Practice this section" buttons are on ${r.got.join(', ') || 'nothing'}, its sections with questions are ${r.want.join(', ') || 'none'}`);
+  r.got.forEach((id, i) => { if (!r.text[i].includes(`Practice this section (${secs[id]})`)) problems.push(`${name}: notes/${lec}'s button for ${id} reads "${r.text[i].trim()}", not "Practice this section (${secs[id]})"`); });
+  if (!r.noread) problems.push(`${name}: a "Practice this section" button isn't inside data-sh-noread (Listen, Follow along and highlights would read it)`);
+  if (!r.got.length) return 0;
+  const sec = r.got[0], ids = Q.filter(q => q.lec === lec && q.sec === sec).map(q => q.id).sort();
+  await page.click(`.reading-prose [data-secq="${sec}"]`);
+  await page.waitForSelector('#qlist .qcard', { timeout: 10000 }).catch(() => {}); await page.waitForTimeout(400);
+  const bank = () => page.evaluate(() => ({ hash: location.hash, ids: [...document.querySelectorAll('#qlist .qcard')].map(c => c.getAttribute('data-qid')).sort(), tag: (document.querySelector('.qsum [data-tagoff="sec"]') || {}).textContent || '' }));
+  const b = await bank();
+  if (b.hash !== '#questions' || b.ids.join() !== ids.join()) problems.push(`${name}: "Practice this section" (${sec}) landed on ${b.hash} with ${b.ids.length} questions (${b.ids.slice(0, 4).join(', ')}), not the section's ${ids.length} (${ids.slice(0, 4).join(', ')})`);
+  if (!b.tag.trim()) problems.push(`${name}: the bank shows no tag for the section filter, so it can't be taken off`);
+  else {
+    await page.click('.qsum [data-tagoff="sec"]'); await page.waitForTimeout(500);
+    const w = await bank(), all = Q.filter(q => q.lec === lec).length;
+    if (w.tag || w.ids.length < Math.min(all, 50)) problems.push(`${name}: with the section's tag taken off the bank shows ${w.ids.length} questions${w.tag ? ' and still the tag' : ''}, not the lecture's ${all}`);
+    const ca = await page.$('.qsum [data-clearall]'); if (ca) { await ca.click(); await page.waitForTimeout(300); }
+  }
+  return r.got.length;
+}
 async function stub(context){
   await noLeaks(context);   /* a closing page's last requests skip routing: answered in the page instead */
   await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => {
@@ -549,7 +584,9 @@ function lint(hub, A){
       T.forEach(t => (t.ids || []).forEach(id => { const q = byId.get(id);
         if (!q) problems.push(`${hub}: LIKELY_TOPICS "${t.t}" lists unknown question ${id}`);
         else if (q.lec !== t.lec) problems.push(`${hub}: LIKELY_TOPICS "${t.t}" (${t.lec}) lists ${id}, which is in ${q.lec}`); }));
-      L.forEach(l => { if (!Q.some(q => q.lec === l.id)) return;
+      /* a hub with High yield off (core.json's "hy": false) has no High Likelihood topics on purpose (the boards hub: Sam,
+         2026-11-21, asked what should rank a board exam's topics: "I have no idea so maybe just take it out for now") */
+      L.forEach(l => { if ((A.CORE || {}).hy === false || !Q.some(q => q.lec === l.id)) return;
         if (!T.some(t => t.lec === l.id && (t.ids || []).length)) problems.push(`${hub}: lecture ${l.id} has no High Likelihood topics (add its LIKELY_TOPICS entries, ranked by hints and reviews)`); });
     }
   }
@@ -600,7 +637,7 @@ function lint(hub, A){
     if (left.length) problems.push(`${hub}: its ${A.CORE ? 'core.json says "audio": "off"' : 'widget tag says data-audio="off"'} but audio/ still holds ${left.length} file(s) (${left.slice(0, 3).join(', ')}): take them out, or drop the switch`);
     if (A.NOTES && (A.NOTES.hyAudio || []).length) problems.push(`${hub}: audio is off but notes.json's hyAudio still lists ${A.NOTES.hyAudio.join(', ')} (node tools/hub-next/build.mjs --hub ${hub})`);
     if (A.NOTES && A.NOTES.guideAudio) problems.push(`${hub}: audio is off but notes.json's guideAudio is still true (node tools/hub-next/build.mjs --hub ${hub})`);
-    notes.push(`${hub}: audio off (archived; Listen uses the device's voice, no Timmy Time)`);
+    notes.push(`${hub}: audio off (archived, or no recordings yet; Listen uses the device's voice, no Timmy Time)`);
   } else if (fs.existsSync(audioDir)) L.forEach(l => {
     if (A.READINGS[l.id] && !fs.existsSync(path.join(audioDir, `${l.id}-full.mp3`))) problems.push(`${hub}: missing narration audio/${l.id}-full.mp3`);
     if (A.READINGS_PLAIN[l.id] && !fs.existsSync(path.join(audioDir, `${l.id}-plain.mp3`))) problems.push(`${hub}: missing narration audio/${l.id}-plain.mp3`);
@@ -799,12 +836,13 @@ function lint(hub, A){
       const modes = await page.$$eval('#modeSwitch [data-mode]', bs => bs.map(b => b.getAttribute('data-mode')));
       if (modes.join() !== 'home,notes,questions,more') problems.push(`${name} (${label}): the views are ${modes.join(', ') || 'missing'}, not Home, Notes, Questions and More`);
       const n = await page.evaluate(() => window.SH_EXPORT && window.SH_EXPORT.questions ? window.SH_EXPORT.questions.length : 0);
-      if (!n) problems.push(`${name} (${label}): window.SH_EXPORT has no questions (the widget's search, stats and question health read it)`);
+      const nq = qCount(hub);   /* a hub with none published yet (boards) has none to export */
+      if (nq && !n) problems.push(`${name} (${label}): window.SH_EXPORT has no questions (the widget's search, stats and question health read it)`);
       /* the bundles: the engine with the page, the shared widgets and the hub's own layer once it is drawn (they come
          when the browser is idle, after the notes), one stylesheet, and nothing they carry fetched by itself */
       await page.waitForFunction(() => window.shBootstrap && window.SH_BUNDLE && window.shRanks && window.shPet, null, { timeout: 15000 }).catch(() => {});
       const bun = await bundleCheck(page, name, label, 'hub', askedFiles);
-      if (hub === engineHubs[0]) notes.push(`${name} (${label}): the page asked for ${[...new Set(askedFiles)].length} widget files (${[...new Set(askedFiles)].join(', ')}) and links ${bun.links} stylesheet${bun.links === 1 ? '' : 's'}`);
+      if (hub === firstHub[0]) notes.push(`${name} (${label}): the page asked for ${[...new Set(askedFiles)].length} widget files (${[...new Set(askedFiles)].join(', ')}) and links ${bun.links} stylesheet${bun.links === 1 ? '' : 's'}`);
       let screens = 0;
       const routes = [...modes, 'questions/drill', 'questions/misses', 'questions/weak', 'questions/mock',
         'more/timmy', 'more/hints', 'more/cram', 'more/side', 'more/arcade', 'more/stats', 'more/settings', 'more/ideas'];
@@ -897,6 +935,17 @@ function lint(hub, A){
         }
         if (drawn && !vp.isMobile) notes.push(`${name} (${label}): ${drawn} one-page sheets, each with all its cram lines`);
       }
+      /* "Practice this section" on a hub whose questions name a section (sec; the boards hub's): the first such lecture's
+         notes, at the level they open on (sectionCheck) */
+      {
+        let Q = []; try { Q = JSON.parse(fs.readFileSync(content(hub, 'questions.json'), 'utf8')); } catch (e) {}
+        const lec = (Q.find(q => q.sec) || {}).lec;
+        if (lec) {
+          await page.evaluate(h => { location.hash = h; }, 'notes/' + lec); await page.waitForTimeout(800); screens++;
+          const k = await sectionCheck(page, `${name} (${label})`, lec, Q);
+          notes.push(`${name} (${label}): notes/${lec} has ${k} "Practice this section" button${k === 1 ? '' : 's'}`);
+        }
+      }
       /* Ask Timmy (widget/ask.js): everyone has Timmy, so the Ask icon is in his corner only while he's turned off (Settings;
          put back after); the chat, then "Ask Timmy" on an answered question, which sends that question with the next
          message; no Ask icon during a mock */
@@ -917,7 +966,8 @@ function lint(hub, A){
         await page.evaluate(() => { location.hash = 'questions'; }); await page.waitForTimeout(800);
         const ch = await page.$('#qlist .qcard:not(.is-answered) .ch'); if (ch) { await ch.click(); await page.waitForTimeout(500); }
         const ab = await page.$('#qlist .qcard.is-answered [data-ask-q]');
-        if (!ab) problems.push(`${name} (${label}): an answered question has no Ask Timmy button`);
+        if (!ab && !nq) notes.push(`${name} (${label}): no questions published yet, so no Ask Timmy on a question`);
+        else if (!ab) problems.push(`${name} (${label}): an answered question has no Ask Timmy button`);
         else {
           const qid = await ab.evaluate(x => x.closest('.qcard').getAttribute('data-qid'));
           await ab.click(); await page.waitForSelector('.ska.is-on', { timeout: 5000 }).catch(() => {});
@@ -938,7 +988,7 @@ function lint(hub, A){
       await page.evaluate(() => localStorage.removeItem('sh_pref_pet'));
       /* the 8-bit code's pixel face is the site's own file here, fetched only now (a live hub's comes from Google Fonts) */
       if (askedFonts.some(u => /vt323/.test(u))) problems.push(`${name} (${label}): the pixel face was fetched before anyone did the 8-bit code`);
-      if (!vp.isMobile && hub === engineHubs[0]) {
+      if (!vp.isMobile && hub === firstHub[0]) {
         await page.evaluate(() => { location.hash = 'home'; }); await page.waitForTimeout(400);
         const e8 = await eightBit(page);
         if (!e8.on || e8.tag || !e8.face || !askedFonts.some(u => /assets\/fonts\/vt323\.woff2/.test(u)))
@@ -961,12 +1011,128 @@ function lint(hub, A){
       notes.push(`${name} (${label}): clicked through ${screens} screens, ${n} questions`);
       await page.close();
     }
+    /* The engine's three opt-in settings for a hub's notes (T-08 of the boards plan, docs/boards/ENGINE_PLAN.md on
+       claude/boards-hub; the boards hub is the first to use them): SH_HUB.notes.levels names the reading levels and puts them
+       in its order, a new reader opening on the first; core.json's "hy": false leaves out High yield and the likely topics;
+       a notes section whose id is some question's sec gets "Practice this section". No hub on main has them, so this walks a
+       fixture: the first hub with questions, its page and content rewritten on the way here (in this test only, in a context
+       of its own), with { plain: "Core", full: "Deep dive" }, "hy": false, and in one lecture a heading and a <section>
+       with ids that its questions name (the heading in As taught only, the section in both levels). */
+    if (!vp.isMobile && firstHub.length) {
+      const hub = firstHub[0], name = `${hub} as a fixture with notes.levels, "hy": false and sections (${label})`;
+      const rd = f => JSON.parse(fs.readFileSync(content(hub, f), 'utf8'));
+      const core = rd('core.json'), Q = rd('questions.json'), N = rd('notes.json');
+      const L = (core.lectures || []).find(l => (N.plain || {})[l.id] && /<h4\b/.test((N.full || {})[l.id] || '') && Q.filter(q => q.lec === l.id).length >= 3);
+      if (!L) problems.push(`${name}: no lecture with Plain English notes, an h4 and 3 questions to build the fixture from`);
+      else {
+        const lq = Q.filter(q => q.lec === L.id);
+        core.hy = false; core.likelyTopics = []; core.index = (core.index || []).map(x => [x[0], x[1], 0, x[3]]);
+        Q.forEach(q => { delete q.likely; });
+        lq[0].sec = lq[1].sec = 'smoke-sec-h'; lq[2].sec = 'smoke-sec-s';
+        const box = '<section id="smoke-sec-s"><h3>Smoke section</h3><p>A made-up section for the test.</p></section>';
+        N.full[L.id] = N.full[L.id].replace(/<h4\b/, '<h4 id="smoke-sec-h"') + box; N.plain[L.id] += box; delete N.hy; delete N.hyAudio;
+        const body = { 'core.json': core, 'questions.json': Q, 'notes.json': N };
+        const html = fs.readFileSync(path.join(root, 'hubs', hub, 'index.html'), 'utf8'), at = '<script src="../../widget/hub.bundle.js"';
+        if (!html.includes(at)) problems.push(`${name}: hubs/${hub}/index.html has no ${at}> to put the setting before`);
+        const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, serviceWorkers: 'block' });
+        await stub(ctx);
+        await ctx.route(new RegExp(`/hubs/${hub}/content/(core|questions|notes)\\.json(\\?.*)?$`), route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body[/content\/(\w+\.json)/.exec(route.request().url())[1]]) }));
+        await ctx.route(new RegExp(`/hubs/${hub}/(index\\.html)?(\\?.*)?$`), route => route.fulfill({ status: 200, contentType: 'text/html',
+          body: html.replace(at, '<script>window.SH_HUB.notes = Object.assign(window.SH_HUB.notes || {}, { levels: { plain: "Core", full: "Deep dive" } });</script>\n' + at) }));
+        const page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
+        await page.goto(BASE() + `hubs/${hub}/index.html`); await page.waitForTimeout(1200);
+        const toNotes = async () => { await page.evaluate(h => { location.hash = h; }, 'notes/' + L.id); await page.waitForSelector(`#lec-${L.id} .reading-prose`, { timeout: 10000 }).catch(() => {}); await page.waitForTimeout(500); };
+        await toNotes();
+        const lv = await page.evaluate(() => [...document.querySelectorAll('.reading [data-level]')].map(b => [b.getAttribute('data-level'), b.textContent, b.getAttribute('aria-pressed')]));
+        if (JSON.stringify(lv) !== JSON.stringify([['plain', 'Core', 'true'], ['full', 'Deep dive', 'false']])) problems.push(`${name}: notes/${L.id}'s reading levels are ${JSON.stringify(lv)}, not Core (first, and on for a new reader) then Deep dive`);
+        if (await page.$('[data-level="hy"]')) problems.push(`${name}: a hub with "hy": false shows a High yield button`);
+        const inCore = await sectionCheck(page, name + ', Core', L.id, Q);
+        if (await page.$('.qbar [data-lk="likely"]')) problems.push(`${name}: a hub with "hy": false has a High likelihood toggle in the bank's panel`);
+        await toNotes(); await page.click('.reading [data-level="full"]'); await page.waitForTimeout(500);
+        const inDeep = await sectionCheck(page, name + ', Deep dive', L.id, Q);
+        if (inCore !== 1 || inDeep !== 2) problems.push(`${name}: ${inCore} "Practice this section" button(s) in Core and ${inDeep} in Deep dive, not 1 and 2`);
+        for (const r of ['home', 'more/hints', 'questions/drill', 'questions/mock']) {
+          await page.evaluate(h => { location.hash = h; }, r); await page.waitForTimeout(600);
+          if (r === 'more/hints' && await page.$('.more-body .likely-box')) problems.push(`${name}: a hub with "hy": false shows "Most likely questions" in More, Exam hints`);
+        }
+        errs.forEach(e => problems.push(`${name}: JavaScript error: ${e}`));
+        notes.push(`${name}: Core then Deep dive, Core first; no High yield or High likelihood toggle; Practice this section on ${inCore} section in Core and ${inDeep} in Deep dive, each opening the bank on its own questions`);
+        await ctx.close();
+      }
+    }
+    /* an exam with no date yet (T-09: boards' INBDE, about August 2028): the first hub with its exams' dates taken out of
+       core.json, an examNote and no course dates. Home's card reads the note and "Dates aren't announced yet" where the
+       countdown was, with no timer, no date line, no check-in and no Course timeline (its progress takes the row), spaced
+       review has no exam-eve cap, and the notes' exam line reads the note. Then the dashboard, with the hub's hubs.js entry
+       at "exams": [] and the note: its tab and its card read the note. The hub as it is (above) keeps its countdown. */
+    for (const hub of firstHub) {
+      const page = await context.newPage(); const errs = [], name = `${hub}, an exam with no date yet`, NOTE = 'INBDE ~Aug 2028';
+      page.on('pageerror', e => errs.push(e.message));
+      const core = JSON.parse(fs.readFileSync(content(hub, 'core.json'), 'utf8'));
+      core.exams = (core.exams || []).slice(0, 1).map(x => ({ id: x.id, label: x.label }));
+      core.examNote = NOTE; delete core.courseDates;
+      await page.route(new RegExp(`/hubs/${hub}/content/core\\.json(\\?|$)`), route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(core) }));
+      /* the page's own words for the exam (SH_HUB.home.when, byExam) stand over the engine's: out, as for a hub without them */
+      await page.addInitScript(() => { let v; Object.defineProperty(window, 'SH_HUB', { configurable: true, get(){ return v; }, set(x){ if (x && x.home) { delete x.home.when; delete x.home.byExam; } v = x; } }); });
+      await page.goto(BASE() + `hubs/${hub}/index.html#home`);
+      await page.waitForSelector('#hxCount', { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const h = await page.evaluate(() => {
+        const c = document.querySelector('#hxCount'), home = document.querySelector('.hx-page.home'), t = home ? home.textContent : '';
+        return { count: c ? c.textContent.replace(/\s+/g, ' ').trim() : '', timer: !!document.querySelector('#hxCount [role="timer"]'), when: !!document.querySelector('.examcard .exam-when'),
+          timeline: !!document.querySelector('#htH'), wide: !!document.querySelector('.home .lecs.is-wide'), odd: (t.match(/NaN|Invalid Date|undefined/) || [''])[0],
+          checkin: /Check in/.test(t), w: document.documentElement.scrollWidth - innerWidth, dated: ((window.SH_EXPORT || {}).exams || []).filter(x => x && x.date).length };
+      });
+      if (!h.count.includes(NOTE) || !/Dates aren't announced yet/.test(h.count)) problems.push(`${name} (${label}): Home's exam card should read "${NOTE}" and "Dates aren't announced yet", not "${h.count}"`);
+      if (h.timer) problems.push(`${name} (${label}): Home's exam card has a countdown (role="timer") for an exam with no date`);
+      if (h.when) problems.push(`${name} (${label}): Home's exam card has a date line for an exam with no date`);
+      if (h.timeline || !h.wide) problems.push(`${name} (${label}): with no course dates, Home should leave the Course timeline out and give its progress the row (timeline ${h.timeline}, wide ${h.wide})`);
+      if (h.odd) problems.push(`${name} (${label}): Home shows "${h.odd}" for an exam with no date`);
+      if (h.checkin) problems.push(`${name} (${label}): Home offers a check-in for an exam with no date`);
+      if (h.dated) problems.push(`${name} (${label}): SH_EXPORT.exams gives the widget a date for an exam that has none`);
+      if (h.w > 1) problems.push(`${name} (${label}): Home scrolls sideways by ${h.w}px`);
+      /* spaced review (widget/v3.js): a right answer on a question three in a row comes back in 7 days, with no exam eve to stop at */
+      const srs = await page.evaluate(() => { const H = window.shEggHooks; if (!H) return null;
+        const key = 'sh_srs_' + H.hub, qid = 'smoke-undated-srs', was = localStorage.getItem(key);
+        localStorage.setItem(key, JSON.stringify({ [qid]: { b: 3, due: H.day(0), t: H.day(-1) } }));
+        document.dispatchEvent(new CustomEvent(H.answeredEvent, { detail: { qid, correct: true, smoke: true } }));
+        const r = H.srs()[qid] || {}; if (was === null) localStorage.removeItem(key); else localStorage.setItem(key, was);
+        return { due: r.due, want: H.day(7) }; });
+      if (!srs || srs.due !== srs.want) problems.push(`${name} (${label}): spaced review should send a question three right in a row to ${srs && srs.want} with no exam eve to cap it, not ${srs && srs.due}`);
+      /* the notes' list names the exam by its note where a date would be (a hub without groups; with groups each course is named) */
+      if (!(core.groups || []).length) {
+        await page.evaluate(() => { location.hash = 'notes'; }); await page.waitForTimeout(800);
+        const g = await page.evaluate(() => { const x = document.querySelector('.lec-list .grp-on span'); return x ? x.textContent : ''; });
+        if (g !== NOTE) problems.push(`${name} (${label}): the notes' exam line reads "${g}", not the note`);
+      }
+      /* the dashboard: the hub's entry with no exams and the note (hubs.js's way for an exam with no date) */
+      const w = {}; Function('window', fs.readFileSync(path.join(root, 'hubs.js'), 'utf8'))(w);
+      const D = w.SH_DASH_DATA, entry = (D.hubs || []).find(x => x.id === hub);
+      if (entry) {
+        entry.exams = []; entry.examNote = NOTE; delete entry.archiveOn; delete entry.hideCardOn;
+        await page.route(/\/hubs\.js(\?|$)/, route => route.fulfill({ status: 200, contentType: 'application/javascript', body: 'window.SH_DASH_DATA = ' + JSON.stringify(D) + ';' }));
+        await page.goto(BASE() + 'index.html');
+        await page.waitForSelector(`#hubTabs [data-tab="${hub}"]`, { timeout: 15000 }).catch(() => {});
+        if (!(await page.$(`#hubTabs [data-tab="${hub}"]`))) problems.push(`${name} (${label}): the dashboard has no tab for a hub with no exam date yet (it shouldn't archive)`);
+        else {
+          if ((await page.getAttribute(`#hubTabs [data-tab="${hub}"]`, 'aria-selected')) !== 'true') { await page.click(`#hubTabs [data-tab="${hub}"]`); await page.waitForTimeout(500); }
+          const d = await page.evaluate(h => { const tab = document.querySelector(`#hubTabs [data-tab="${h}"] small`), c = document.querySelector('#hubPanel .dx-count');
+            return { tab: tab ? tab.textContent : '', count: c ? c.textContent.replace(/\s+/g, ' ').trim() : '', note: !!document.querySelector('#hubPanel .dx-count-note'), w: document.documentElement.scrollWidth - innerWidth }; }, hub);
+          if (d.tab !== NOTE) problems.push(`${name} (${label}): the dashboard's tab reads "${d.tab}", not the note`);
+          if (!d.note || !d.count.includes(NOTE) || !/Dates aren't announced yet/.test(d.count)) problems.push(`${name} (${label}): the dashboard's card should read "${NOTE}" and "Dates aren't announced yet", not "${d.count}"`);
+          if (d.w > 1) problems.push(`${name} (${label}): the dashboard scrolls sideways by ${d.w}px`);
+        }
+      }
+      errs.forEach(e => problems.push(`${name} (${label}): JavaScript error: ${e}`));
+      notes.push(`${name} (${label}): Home's card reads the note, no countdown, no timeline, no exam-eve cap${entry ? ', and the dashboard reads the note' : ''}`);
+      await page.close();
+    }
     /* the game layer on a redesigned hub (migration_v54, at the release; widget/v3.js data-game="v2"): the page asks for
        the v2 bootstrap, and with a rank past the Handpiece in it the pill names the journey and draws its object (the
        drawings load on first use), double XP shows as a chip, More's Stats has the road ahead, and the hand-off plays
        for a device that last saw the Handpiece: a dialog that Escape closes. The stub above answers every other call
        with [], so nothing is recorded; a page without the switch (every live hub) never makes the v2 call. */
-    for (const hub of engineHubs.slice(0, 1)) {
+    for (const hub of firstHub) {
       const page = await context.newPage(); const errs = [], name = `${hub}, game layer`; let asked = 0;
       page.on('pageerror', e => errs.push(e.message));
       await page.addInitScript(() => { try { localStorage.setItem('sh_rank_g', '20'); localStorage.setItem('sh_rank_tier', '6'); localStorage.setItem('sh_rank_step', '20'); } catch (e) {} });
@@ -1015,7 +1181,7 @@ function lint(hub, A){
        loads with the page, the card draws, the full view is a dialog, Timmy answers a tap, Customize puts a piece in
        the yard through equip_item (stubbed here; nothing is recorded), the bowling lane takes the side yard and the
        front corner, and Escape closes it. */
-    for (const hub of engineHubs.slice(0, 1)) {
+    for (const hub of firstHub) {
       const page = await context.newPage(); const errs = [], name = `${hub}, Timmy's place`, asked = [], calls = [];
       page.on('pageerror', e => errs.push(e.message));
       page.on('request', r => { if (/\/widget\/(place\.(js|css)|hub-art\/place)/.test(r.url())) asked.push(r.url().replace(/^.*\/widget\//, '')); });
@@ -1194,7 +1360,7 @@ function lint(hub, A){
        again; Escape closes a clip; nothing plays (or counts) in the mock, with the eggs off or in Focus mode; reduced
        motion shows the clip's still and its word. At Timmy's place a tap on the bowling lane plays a clip inside the full
        view, and with the eggs off the lane keeps its own surprise. A live hub has no counter and fetches neither file. */
-    for (const hub of engineHubs.slice(0, 1)) {
+    for (const hub of firstHub) {
       const BOWL_KEYS = ['panic', 'conga', 'floss', 'rocket', 'sweep', 'neighbor', 'turkey', 'spare'];
       const fresh = async (opts) => {
         const page = await context.newPage(), errs = [], asked = [];
@@ -1334,7 +1500,7 @@ function lint(hub, A){
        retry sends the same id, a refusal says why and changes nothing, a snack can't be bought while Timmy is at 100 HP
        (the bootstrap's pet_days carry the snack's hp, read by widget/pet.js), every button names its click by data-shop
        alone, and an item's name is never drawn as markup. */
-    for (const hub of engineHubs.slice(0, 1)) {
+    for (const hub of firstHub) {
       const page = await context.newPage(); const errs = [], name = `${hub}, Timmy's shop`, asked = [], buys = [];
       page.on('pageerror', e => errs.push(e.message));
       page.on('request', r => { if (/\/widget\/(shop\.(js|css)|hub-art\/shop\.js)/.test(r.url())) asked.push(r.url().replace(/^.*\/widget\//, '')); });
@@ -1494,7 +1660,7 @@ function lint(hub, A){
        alone), turns over to its answer and four ratings, and a rating brings the next card; every button they draw carries
        a fixed data-* name; the mock has no toggle. The stub answers get_my_cards with [], and the page sends no rating
        under a test browser, so nothing is recorded. The bank is put back on Questions at the end. */
-    for (const hub of engineHubs.slice(0, 1)) {
+    for (const hub of firstHub) {
       const page = await context.newPage(); const errs = [], name = `${hub}, Learn and Flashcards`, asked = [];
       page.on('pageerror', e => errs.push(e.message));
       page.on('request', r => { if (/\/widget\/study-modes\.(js|css)/.test(r.url())) asked.push(r.url().replace(/^.*\/widget\//, '')); });
@@ -1589,7 +1755,7 @@ function lint(hub, A){
     /* Learn's typed answer (Sam, 2026-11-24): two questions Learn types, put at their second step in the saved state before
        the page loads, come first in a round as a box to type in. The right answer typed in capitals is right by itself
        (Mastered, no class picks); words that don't match show the answer and "I had it" / "I missed it". */
-    for (const hub of engineHubs.slice(0, 1)) {
+    for (const hub of firstHub) {
       const qf = path.join(root, 'hubs', hub, 'content/questions.json'); if (!fs.existsSync(qf)) continue;
       const vm = require('vm'), sb = { window: {} }; vm.createContext(sb);
       vm.runInContext(fs.readFileSync(path.join(root, 'widget/study-modes.js'), 'utf8'), sb);
@@ -1636,6 +1802,130 @@ function lint(hub, A){
       errs.forEach(e => problems.push(`${name} (${label}): JavaScript error: ${e}`));
       notes.push(`${name} (${label}): two questions typed, one matched and one marked "I had it"`);
       await p2.close();
+    }
+    /* Cases (widget/case-sets.js + .css, the boards brief T-10, 2026-11-30): a case is one patient box shared by two to six
+       questions, answered in order with no feedback until the last. The first hub with cases in its core.json is walked as
+       it is; until one is on main, the first hub gets one made up here from three multiple-choice questions of one lecture
+       (its own content, routed into this page only). A hub without cases shows no Cases chip; nothing of Cases loads before
+       the set opens; while a case is open the filter panel is gone (#81: on a phone question 1 was 1,300 px down) and the box
+       is drawn once, folded on a phone from question 2; nothing is recorded until Finish, then one answered event per question
+       with ctx "case", in the case's order; a reload resumes at the question you left; the feedback shows every verdict and
+       no "Try it again"; a done case's review records nothing; Practice shows a case's question with the box and stays in
+       Practice; every button Cases draws carries a fixed data-* name (click counts). */
+    {
+      const readJ = (h, f) => JSON.parse(fs.readFileSync(content(h, f), 'utf8'));
+      /* a lecture with three multiple-choice questions in no case, for the made-up case (boards has none while its units are coming) */
+      const three = h => { const c = readJ(h, 'core.json'), Q = readJ(h, 'questions.json'); return (c.lectures || []).find(l => Q.filter(q => q.lec === l.id && q.type === 'mcq' && !q.case).length >= 3); };
+      const real = engineHubs.find(h => (readJ(h, 'core.json').cases || []).length), hub = real || engineHubs.find(three);
+      if (!hub && engineHubs.length) notes.push(`Cases (${label}): no hub has cases or a lecture with three multiple-choice questions to make one from, not walked`);
+      if (hub) {
+        const name = `${hub}, Cases`, core = readJ(hub, 'core.json'), Q = readJ(hub, 'questions.json');
+        const page = await context.newPage(); const errs = [], asked = [];
+        page.on('pageerror', e => errs.push(e.message));
+        page.on('request', r => { if (/\/widget\/case-sets\.(js|css)/.test(r.url())) asked.push(r.url().replace(/^.*\/widget\//, '')); });
+        const evt = (/answeredEvent:\s*"([^"]+)"/.exec(fs.readFileSync(path.join(root, 'hubs', hub, 'index.html'), 'utf8')) || [])[1] || `${hub}:answered`;
+        await page.addInitScript(e => { window.__csAns = []; document.addEventListener(e, ev => window.__csAns.push(ev.detail || {})); }, evt);
+        if (!real) {
+          await page.goto(BASE() + `hubs/${hub}/index.html#questions`); await page.waitForSelector('#qlist .qcard', { timeout: 15000 }).catch(() => null);
+          if (await page.$('[data-set="cases"]')) problems.push(`${name} (${label}): a hub without cases shows a Cases chip`);
+          const lec = three(hub);
+          const items = lec ? Q.filter(q => q.lec === lec.id && q.type === 'mcq' && !q.case).slice(0, 3).map(q => q.id) : [];
+          core.cases = [{ id: 'c-smoke-1', box: [['Patient', 'Female, 41 years old'], ['Chief complaint', 'A made-up case for the smoke test'], ['Findings', 'Nothing of note']], items }];
+          Q.forEach(q => { if (items.includes(q.id)) q.case = 'c-smoke-1'; });
+          await page.route(new RegExp(`/hubs/${hub}/content/core\\.json`), r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(core) }));
+          await page.route(new RegExp(`/hubs/${hub}/content/questions\\.json`), r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(Q) }));
+        }
+        const cs = core.cases.find(c => c.items.length >= 2) || core.cases[0], n = cs.items.length;
+        let walked = false;
+        /* with the made-up case, the same address again is only a hash change: reload, so the routed content is fetched */
+        if (real) await page.goto(BASE() + `hubs/${hub}/index.html#questions`); else await page.reload();
+        await page.waitForSelector('#qlist .qcard', { timeout: 15000 }).catch(() => null);
+        if (asked.length) problems.push(`${name} (${label}): Cases' files loaded with the bank, before the set was opened (${asked.join(', ')}): they load on first use`);
+        /* Practice's place (its set, STATE.ui.qpage) is its own: moved to the second set here, it is still there after the case */
+        const place = () => page.evaluate(() => { try { return JSON.stringify((JSON.parse(localStorage.getItem(window.SH_HUB.stateKey) || '{}').ui || {}).qpage || null); } catch (e) { return 'x'; } });
+        const step = await page.$('#qlist [data-setstep="1"]:not(:disabled), .bank-main [data-setstep="1"]:not(:disabled)');
+        if (step) { await step.click(); await page.waitForTimeout(500); }
+        const place0 = await place();
+        const chip = await page.$('[data-set="cases"]');
+        if (!chip) problems.push(`${name} (${label}): a hub with cases shows no Cases chip among the bank's sets`);
+        else {
+          await chip.click();
+          const li = await page.waitForSelector(`.cs-list .cs-item[data-case="${cs.id}"] [data-cs="start"]`, { timeout: 15000 }).catch(() => null);
+          if (!li) problems.push(`${name} (${label}): the Cases list has no "Start the case" for ${cs.id}`); else await li.click();
+          const st0 = li && await page.waitForSelector('.cs [data-csq] .qcard', { timeout: 15000 }).catch(() => null);
+          if (!asked.includes('case-sets.js') || !asked.includes('case-sets.css')) problems.push(`${name} (${label}): Cases opened without case-sets.js and case-sets.css (${asked.join(', ')})`);
+          if (!st0) problems.push(`${name} (${label}): opening a case drew no question`);
+          else {
+            for (let i = 0; i < n; i++) {
+              const st = await page.evaluate(() => { const c = document.querySelector('.cs [data-csq] .qcard'), b = document.querySelector('.cs [data-csbox]');
+                return { n: c ? (c.querySelector('.qc-n') || {}).textContent : '', box: document.querySelectorAll('.cs [data-csbox]').length, open: !!(b && b.open), own: !!(c && c.querySelector('.pbox:not(.pbox-own)')),
+                  panel: !!document.querySelector('.bank-main .qbar'), ans: window.__csAns.length, verdict: !!document.querySelector('.cs .verdict'), go: !!document.querySelector('.cs [data-cs=next]:disabled, .cs [data-cs=finish]:disabled'),
+                  y: c ? Math.round(c.getBoundingClientRect().top + scrollY) : -1, w: document.documentElement.scrollWidth - innerWidth }; });
+              const bad = [];
+              if (!new RegExp(`\\b${i + 1}\\s+of\\s+${n}\\b`).test(st.n || '')) bad.push(`it says "${st.n}"`);
+              if (st.box !== 1 || st.own) bad.push('the box should be drawn once, above the card, not inside it');
+              if (st.panel) bad.push('the filter panel is drawn above the case');
+              if (st.ans || st.verdict) bad.push('an answer was recorded or shown before the last question');
+              if (!st.go) bad.push('Next (or Finish) should wait for an answer');
+              if (vp.isMobile && i > 0 && st.open) bad.push('on a phone the box should be folded from question 2');
+              if (vp.isMobile && i === 0 && st.y > 1000) bad.push(`question 1 starts ${st.y}px down`);
+              if (st.w > 1) bad.push(`the page scrolls sideways by ${st.w}px`);
+              if (bad.length) problems.push(`${name} (${label}): question ${i + 1} of the case: ${bad.join('; ')}`);
+              await page.click('.cs [data-csq] .qcard .ch >> nth=0'); await page.waitForTimeout(150);
+              if (i === 1 && n > 2) {
+                await page.reload(); await page.waitForSelector('.cs [data-csq] .qcard', { timeout: 15000 }).catch(() => null);
+                const back = await page.evaluate(() => (document.querySelector('.cs [data-csq] .qcard .qc-n') || {}).textContent || '');
+                if (!new RegExp(`\\b2\\s+of\\s+${n}\\b`).test(back)) problems.push(`${name} (${label}): after a reload on question 2 the case opened at "${back}", not question 2`);
+                await page.click('.cs [data-csq] .qcard .ch >> nth=0'); await page.waitForTimeout(150);
+              }
+              await page.click('.cs [data-cs=next], .cs [data-cs=finish]'); await page.waitForTimeout(500);
+            }
+            await page.waitForSelector('.cs [data-csres] .verdict', { timeout: 10000 }).catch(() => null);
+            walked = true;
+            const res = await page.evaluate(() => ({ ans: window.__csAns.map(a => [a.qid, a.ctx]), verdicts: document.querySelectorAll('.cs [data-csres] .verdict').length,
+              again: document.querySelectorAll('.cs [data-csres] [data-again]').length, score: !!document.querySelector('.cs [data-csscore] .cs-score-n'), w: document.documentElement.scrollWidth - innerWidth }));
+            const want = cs.items.map(id => [id, 'case']);
+            if (JSON.stringify(res.ans) !== JSON.stringify(want)) problems.push(`${name} (${label}): Finish should record each question once, in order, with ctx "case" (got ${JSON.stringify(res.ans)}, want ${JSON.stringify(want)})`);
+            if (res.verdicts !== n || res.again || !res.score) problems.push(`${name} (${label}): the feedback should show the score and all ${n} verdicts, with no "Try it again" (${JSON.stringify(res)})`);
+            if (res.w > 1) problems.push(`${name} (${label}): the case's feedback scrolls sideways by ${res.w}px`);
+            const unnamed = await page.$$eval('.cs button', bs => bs.filter(b => !b.closest('.qcard') && ![...b.attributes].some(a => /^data-/.test(a.name))).map(b => (b.textContent || '').trim().slice(0, 30)));
+            if (unnamed.length) problems.push(`${name} (${label}): button(s) in Cases without a fixed data-* name (click counts): ${unnamed.join(', ')}`);
+            /* the list says it's done; its review records nothing and pays nothing */
+            await page.click('.cs [data-cs="list"]'); await page.waitForSelector('.cs-list [data-cs="review"]', { timeout: 10000 }).catch(() => null);
+            const before = await page.evaluate(() => window.__csAns.length);
+            const rv = await page.$(`.cs-item[data-case="${cs.id}"] [data-cs="review"]`);
+            if (!rv) problems.push(`${name} (${label}): a finished case has no "See how you did" in the list`);
+            else {
+              await rv.click(); await page.waitForSelector('.cs [data-csres] .verdict', { timeout: 10000 }).catch(() => null);
+              const r2 = await page.evaluate(() => ({ ans: window.__csAns.length, verdicts: document.querySelectorAll('.cs [data-csres] .verdict').length, xp: document.querySelectorAll('.cs [data-csres] .xp').length }));
+              if (r2.ans !== before || r2.verdicts !== n || r2.xp) problems.push(`${name} (${label}): a done case's review should show its ${n} verdicts and record and pay nothing (${JSON.stringify(r2)})`);
+            }
+            /* Practice: back where it was, then a case's question with the case's box, answered where it is */
+            await page.evaluate(() => { location.hash = 'questions'; }); await page.waitForTimeout(900);
+            const place1 = await place();
+            if (place1 !== place0) problems.push(`${name} (${label}): a case moved Practice's place (its set was ${place0}, now ${place1})`);
+            const back1 = await page.$('#qlist [data-setstep="-1"]:not(:disabled), .bank-main [data-setstep="-1"]:not(:disabled)');
+            if (step && back1) { await back1.click(); await page.waitForTimeout(500); }
+            const ids = JSON.stringify(cs.items);
+            const pr = await page.evaluate(ids => { const c = [...document.querySelectorAll('#qlist .qcard')].find(x => JSON.parse(ids).includes(x.getAttribute('data-qid')));
+              return c ? { qid: c.getAttribute('data-qid'), box: !!c.querySelector('.pbox'), note: ((c.querySelector('.pbox .note') || {}).textContent || '') } : null; }, ids);
+            if (!pr) notes.push(`${name} (${label}): none of the case's questions is on Practice's first page, not checked there`);
+            else {
+              if (!pr.box || !/Same patient/.test(pr.note)) problems.push(`${name} (${label}): in Practice, a case's question should show the case's box and "Same patient" (${JSON.stringify(pr)})`);
+              const n0 = await page.evaluate(() => window.__csAns.length);
+              await page.click(`#qlist .qcard[data-qid="${pr.qid}"] .ch >> nth=0`); await page.waitForTimeout(300);
+              const k = await page.$(`#qlist .qcard[data-qid="${pr.qid}"] [data-check]`); if (k && !(await k.isDisabled())) { await k.click(); await page.waitForTimeout(300); }
+              const pa = await page.evaluate(n0 => ({ hash: location.hash, ev: window.__csAns.slice(n0).map(a => a.ctx) }), n0);
+              if (pa.hash !== '#questions' || pa.ev.length !== 1 || pa.ev[0] === 'case') problems.push(`${name} (${label}): answering a case's question in Practice should record it once, not as "case", and stay in Practice (${JSON.stringify(pa)})`);
+            }
+          }
+        }
+        /* leave the bank as the next checks expect it: the case's progress cleared */
+        await page.evaluate(id => { try { const k = window.SH_HUB.stateKey, s = JSON.parse(localStorage.getItem(k) || '{}'); if (s.cases) { delete s.cases[id]; localStorage.setItem(k, JSON.stringify(s)); } } catch (e) {} }, cs.id);
+        errs.forEach(e => problems.push(`${name} (${label}): JavaScript error: ${e}`));
+        if (walked) notes.push(`${name} (${label}): ${real ? 'its case' : 'a made-up case'} "${cs.id}" walked: ${n} questions held, a reload on question 2, recorded at Finish, reviewed, and one in Practice`);
+        await page.close();
+      }
     }
     /* the dashboard's "you" card: the place is drawn over a blank frame (the old house picture's spot). The page is at its
        request budget, so nothing of the place loads with it; the place draws on first use and keeps a still, and the
@@ -1972,7 +2262,7 @@ function lint(hub, A){
           kept, born: localStorage.getItem('sh_pet_born'), on: document.documentElement.classList.contains('sh-pet-on'),
           intro: !!document.querySelector('.shpet-dlg'), perch: !!document.querySelector('.shpet-perch, #petPerch, .dx-porch'), say: (document.querySelector('.shpet-say') || {}).textContent || '' };
       }, sel);
-      for (const hub of engineHubs.slice(0, 1)) {
+      for (const hub of firstHub) {
         const page = await context.newPage(), errs = [], adopts = [], asked = [], name = `${hub}, everyone has Timmy`;
         page.on('pageerror', e => errs.push(e.message));
         await game(page, adopts, asked);
@@ -2076,7 +2366,7 @@ function lint(hub, A){
       /* n right answers, as the hub's widget hears them */
       const answer = (page, n) => page.evaluate(n => { const t = document.querySelector('script[data-answered-event]'), e = t && t.getAttribute('data-answered-event');
         for (let i = 0; e && i < n; i++) document.dispatchEvent(new CustomEvent(e, { detail: { correct: true, qid: 'smoke-' + i } })); return !!e; }, n);
-      for (const hub of engineHubs.slice(0, 1)) {
+      for (const hub of firstHub) {
         const name = `${hub}, the trophy case`;
         let { page, got, errs } = await tpage(['answers-100', 'run-25', 'fairy', 'golden', 'fullarch:' + hub], null);
         await page.goto(BASE() + `hubs/${hub}/index.html`); await page.waitForTimeout(3000);

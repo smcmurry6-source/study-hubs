@@ -473,7 +473,7 @@
         track("learn:dont-know");
         paintProg(); paintRound();
         var res = $(".qc-result", el);
-        if (res) { res.innerHTML = '<p class="verdict part">' + icon("hints", 26) + "Here\u2019s the answer</p>" + P.figAfterHTML(q) + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" +
+        if (res) { res.innerHTML = '<p class="verdict part">' + icon("hints", 26) + "Here\u2019s the answer</p>" + P.figAfterHTML(q) + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" + (HX.refsHTML ? HX.refsHTML(q.refs, "card") : "") +
           (q.cue ? '<p class="qc-cue">' + icon("hints", 18) + "<span><b>Remember it:</b> " + esc(q.cue) + "</span></p>" : "") + P.whyHTML(q, null, null, true); res.hidden = false; }
         nextRow(el, q, false, 0);
       }
@@ -750,7 +750,7 @@
       function frontChoices(q, hide){
         var idx = (q.choices || []).map(function(x, i){ return i; });
         if (q.type === "mcq" || q.type === "multi") {
-          var order = q.type === "multi" ? shuffled(idx) : P.choiceOrder(q);
+          var order = q.type === "multi" ? (P.arranged ? P.arranged(q) : shuffled(idx)) : P.choiceOrder(q);
           return (q.type === "multi" ? '<p class="note fc-hint">Select all that apply.</p>' : "") +
             '<ul class="fc-choices' + (q.fmt === "tf" ? " is-tf" : "") + '"' + (hide ? " hidden" : "") + ">" + order.map(function(i){ return '<li data-i="' + i + '">' + esc(q.choices[i]) + "</li>"; }).join("") + "</ul>" +
             (hide ? '<button class="btn btn-text fc-showch" type="button" data-sm="choices">' + icon("chevron", 16) + "Show the choices</button>" : "");
@@ -798,7 +798,7 @@
             $$("li", ul).forEach(function(li){ var i = +li.getAttribute("data-i"), key = q.type === "multi" ? q.correct.indexOf(i) > -1 : i === q.answer; if (key) { li.classList.add("is-key"); li.insertAdjacentHTML("afterbegin", icon("check", 18)); li.insertAdjacentHTML("beforeend", '<span class="sr"> (right)</span>'); } });
           } else if (ul) ul.classList.add("is-answered");
           var back = $("[data-back]", el);
-          back.innerHTML = answerHTML(q) + '<section class="qcard-explain fc-ex" data-role="explain">' + P.figAfterHTML(q) + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" +
+          back.innerHTML = answerHTML(q) + '<section class="qcard-explain fc-ex" data-role="explain">' + P.figAfterHTML(q) + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" + (HX.refsHTML ? HX.refsHTML(q.refs, "card") : "") +
             (q.cue ? '<p class="qc-cue">' + icon("hints", 18) + "<span><b>Remember it:</b> " + esc(q.cue) + "</span></p>" : "") +
             (q.ref && window.shCases && window.shCases.refHTML ? window.shCases.refHTML(q) : "") + P.whyHTML(q, null, null, true) + "</section>";
           back.hidden = false;

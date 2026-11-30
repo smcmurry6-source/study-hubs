@@ -113,6 +113,26 @@ check-in hours: its entry in `hubs.js`.
   q.o.d. (the notes had mcg and q.a.d.); the cystic risk for renal cell carcinoma is the acquired cystic disease of
   dialysis. What the read left as it is, for Sam: [the inbox](../tasks/inbox.md).
 
+- **Where the hub follows a current guideline against a lecture, the explanation says both** (2026-11-30, #584, from the
+  site evaluation: faculty write the mocks): the wait after an MI (`em-prevent-01`, `cr-bp-11`: about 6 weeks, about 6 months
+  after a drug-eluting stent; Medical Emergencies' 3 to 6 months and some slides' flat 6), the INR limit (`em-cardiac-17`,
+  `cr-blood-01`: 3.5; Medical Emergencies' under 2.5, up to 3) and choking (`em-airway-01`, `-02`: back blows and thrusts;
+  the lecture's thrusts alone). The key keeps the current fact; the lecture's version is named, never as a prediction of the
+  mock. Do the same for any such fact you edit. The notes keep one fact (the 11-23 call). The same PR rewrote the
+  evaluation's weak items (trivia, throwaway true/false, easy distractors, two near-duplicates): `hn-skull-09` is now the
+  accessory nerve and `da-tmj-16` a toothbrush-abrasion case, so the uvula is `ns-anat-13`'s and bulimia erosion
+  `da-anomalies-11`'s.
+- **Oral Micro and Radiology deepened on 2026-11-30** (#592, the site evaluation's "Depth follows what sources there
+  were"): 40 → 85 and 44 → 84 questions, about 6 for each of their 14 mock slots (Fundamentals I has about 12, Ethics and
+  Evidence-Based Dentistry 3.6, the thinnest now: [the inbox](../tasks/inbox.md)). The new items are patient boxes from
+  the classmates' guides in the two course folders, checked against White & Pharoah, Iannucci & Howerton, Lamont and
+  Sherris; build-a-hub's key read found no wrong key. **Two facts follow current guidance, not the guides:** thyroid
+  collars and lead aprons are no longer advised routinely (the ADA, February 2024; the notes give the older teaching beside
+  it, and no key depends on either), and fluoride does inhibit lactobacilli's enolase (they are only less sensitive than
+  *S. mutans*). Ramsay Hunt is keyed as varicella-zoster (two guides list it under EBV), and EBV's link to childhood ALL
+  came out of the notes. A drafted question can repeat an existing one in another part (an angled-anode item in Geometry
+  repeated `rd-physics-19`): check each draft against the whole course, not only its own part.
+
 - **The exam-eve boss** (2026-11-22, idea board #4, migration_v97: [game-server](../reference/game-server.md)): the Midnight
   Plaque comes up 3 pm to midnight on Wed Dec 2 and Wed Dec 9, the eves of the two mocks, at 3,000 HP each (Sam can set
   either with `eveBoss` on its exam in `hubs.js`), on Home, in the band and, on a wide screen, under Today in the Question Bank. Read how the first went the morning after (inbox).

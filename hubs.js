@@ -2,7 +2,9 @@
    classes     each class's name and the line its drawn scene says when tapped
    hubs        every hub with a card: its class, title, exams (name, label, date, the check-in's hours and extra questions,
                and askAgain: a round, "yyyy-mm-dd", that shows the check-in pop-up once more to every device that showed it
-               and never sent it; seeing it after the round is set counts as that round's showing), its "updated" date, what it covers, and any archiveOn / hideCardOn override
+               and never sent it; seeing it after the round is set counts as that round's showing), its "updated" date, what it covers, and any archiveOn / hideCardOn override;
+               a hub whose exam has no date yet has "exams": [] and an examNote ("INBDE ~Aug 2028"), which its tab and card
+               read, and the dates never archive it
    archived    hubs kept only for their recaps
    checkinHour, archiveHour, cardDays, debriefDays   when "Check in" shows on exam day, when a hub archives itself (10 pm
                on its last exam day), how many days it then counts as archived before hidden (the dashboard draws no card for

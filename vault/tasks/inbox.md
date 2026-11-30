@@ -34,9 +34,28 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   references say days); HPV in "more than 30%" of oropharyngeal cancers (`f2-virology-14`; about 70% in the United States);
   "partial agonists" for butorphanol, nalbuphine and pentazocine (`f2-painrx-19`; boards say mixed agonist-antagonists);
   HbA1c control on two scales (Heme & Endo: above 7% poor; Emergencies' lecture: 7 good, 8.5-10 fair, over 10 poor).
-  **Could be better, not wrong:** `em-cardiac-17`'s INR choices (2.4 against 4.6, 5.2, 6.0) never test the 3.5 line;
-  `ns-sens-14`'s distractors are easy; `da-tmj-16` nearly repeats `da-anomalies-11`; three Dental Anatomy explanations
-  mention a class guide that disagrees.
+  **A middle way for any of the changed ones** (2026-11-30, #584): keep the current fact and name the course's version in
+  the explanation, as #584 did for the wait after an MI, the INR limit and choking (`em-airway-01`, `-02`) and for HbA1c's
+  two scales (`em-loc-05`). The "could be better, not wrong" part of this line was done in #584 (the line below).
+- [x] **Review of Systems: the full read's "could be better, not wrong"** (#584): `em-cardiac-17` now asks for the highest
+  INR by current guidance over 2.5, 3.0, 3.5 and 4.5, the lecture's 2.5 and 3 among them; `ns-sens-14`'s distractors are the
+  pain pathway's own stops (VPL, the postcentral gyrus) and the dorsal column nuclei; `da-tmj-16` is a toothbrush-abrasion
+  case, no longer a second bulimia erosion case; `da-numbering-08`, `-15` and `da-anomalies-12` teach the fact without the
+  class guide.
+- [x] **The site evaluation's two Review of Systems boxes, once #578 is on `main`** (2026-11-30, #584): #578 merged
+  first, so #584 ticked its part in the note (`2026-11-27-site-evaluation.md`, section 2) itself. Still open there, as
+  boxes of that note: `rd-geometry-02` and `rd-anatomy-08` (Radiology), `rd-biosafety-08` and `om-caries-08` against
+  current guidance (those four done in #592), and one human spot-check per guide-sourced course.
+- [ ] **Review of Systems: Ethics and Evidence-Based Dentistry are the thinnest courses for their mock weight now**
+  (2026-11-30, #592): 36 questions each for 10 mock slots (3.6 a slot), against about 5 to 13 for the other courses since
+  Oral Micro and Radiology went to 85 and 84 (about 6). Bring each to about 60, as the site evaluation's "Depth follows
+  what sources there were" box asked for Oral Micro and Radiology ([the note](2026-11-27-site-evaluation.md)), with
+  build-a-hub's key read before it ships.
+- [ ] **Review of Systems: five Radiology items follow a classmate's practice test closely. Sam's call** (2026-11-30, found
+  drafting #592): `rd-physics-05`, `-06`, `-07`, `-12` and `rd-biosafety-07`, written when the hub was built, are close to
+  items in a classmate's practice test in Sam's Drive. It is a classmate's study material, not a graded quiz, so no rule is
+  broken, but the hub's sources are meant to give topics, not items. Reword them in new wording (ids and keys kept), or
+  leave them?
 - [x] **The dashboard's progress ring reads only this device's copy of the hub** (2026-11-24, found fixing BUG-107; done
   in #564: the bootstrap brought no answers to the dashboard, which asked for no hub, so it now asks for the open tab's hub
   when this device has none of it, and draws the ring from those answers):
@@ -293,8 +312,23 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [x] **Boards: the T-06 brief's `--out` command** (2026-11-25, T-07, #562): `docs/boards/tasks/T-06.md` on `claude/boards-hub`
   still says `--out /tmp/boards-medcx/index.html`; since T-07, `--out` takes a folder (`--out /tmp/boards-medcx`, which gets
   `content/` and `game/`). Fix it in the next PR that touches that brief. Fixed with the INBDE-only change (#574).
-- [ ] **Boards: bring T-07's shared-tool changes to `main`** (2026-11-25, #562): on `claude/boards-hub`, `tools/hub-next/build.mjs`
+- [ ] **Boards: T-10 (case sets) is on `main`** (2026-11-30, #590): when `main` is next merged into `claude/boards-hub`,
+  mark T-10 done in `docs/boards/` there (its brief and `NEXT.md`); check that `tools/ci/smoke.js`'s Cases walk comes
+  through that branch's merge whole (it picks the first hub with cases, else one with a lecture of three
+  multiple-choice questions); and once a unit is published with cases, check that `node tools/build-boards.js` passes the
+  engine's `checkCases()` and that the smoke test walks a real boards case. T-14 (mock case blocks) can start now
+  ([boards](../hubs/boards.md)).
+- [x] **Boards: bring T-07's shared-tool changes to `main`** (2026-11-25, #562): on `claude/boards-hub`, `tools/hub-next/build.mjs`
   exports `buildFrom()` and lets a hub whose lectures are all still coming have no questions; `tools/ci/smoke.js` takes its
   one-hub checks from the first hub with questions (`firstHub`); `tools/timmy/test.mjs` picks a hub with published content.
   Each keeps Review of Systems the same. They come to `main` with the boards merge, or sooner in their own PR. Either way,
-  merge them by hand, not by taking one side.
+  merge them by hand, not by taking one side. (#586, with T-08: merged by hand; `LIKELY_SKIP` and `lintBoards` stay on the
+  boards branch, where `"hy": false` takes `LIKELY_SKIP`'s place at its next merge of `main`.)
+- [ ] **Boards: after T-09, on `claude/boards-hub`** (2026-11-30, #585): once `main` is merged into the branch,
+  `hubs/boards/index.html`'s `home.when` ("About August 2028 · dates aren't announced yet") repeats what Home's card now
+  says under the note ("Dates aren't announced yet"): drop it, or say something else there. Mark T-09 done in
+  `docs/boards/NEXT.md`. The smoke test's new "an exam with no date yet" check takes `firstHub` on `main` since #586, as T-07's
+  checks do: keep it so when the merge brings it in (by hand, not by taking one side).
+- [ ] **Ask Timmy: an exam with no date yet says its note** (2026-11-30, T-09, #585): `supabase/functions/timmy/core.js`'s
+  exam facts write "INBDE: date not set" for an exam without `date`; with `core.json`'s `examNote` they could say "INBDE
+  ~Aug 2028". Before boards goes live (T-15). A change there redeploys Ask Timmy after its merge (`tools/timmy/test.mjs`).
