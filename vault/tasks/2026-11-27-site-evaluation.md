@@ -141,7 +141,7 @@ edge logs without one failed request.
       1.6 MB compressed, the notes and questions whole.
 - [x] Small bugs seen: `#notes/constructor` ends in the offline message; searching "amp", "lt" or "quot" shows broken
       entities; five dialogs say `aria-modal` without holding focus (`replies.js`, `v3.js`, `linkask.js`, `pet.js`,
-      `ranks.js`). (#PRNUM: the id lookups have no prototype, the search marks before it escapes, and the five dialogs keep
+      `ranks.js`). (#589: the id lookups have no prototype, the search marks before it escapes, and the five dialogs keep
       Tab inside and give focus back; two more with the same bug went in [the inbox](inbox.md).)
 - [ ] Small bugs seen: `admin_cache` still keeps two down hubs' question health; the old-hub `ANSWERED` branches in
       `widget/hub.js` are dead.
@@ -155,7 +155,7 @@ edge logs without one failed request.
 ## Log
 
 - 2026-11-27: written by the session that ran the evaluation (Claude Code). Vault only; no code changed.
-- 2026-11-30: section 6's small-bugs box split; three of its five fixed in #PRNUM (the package "Widget tidy-up and small
+- 2026-11-30: section 6's small-bugs box split; three of its five fixed in #589 (the package "Widget tidy-up and small
   bugs"), `admin_cache`'s two down hubs and the dead `ANSWERED` branches left open.
 
 ## Outcome
