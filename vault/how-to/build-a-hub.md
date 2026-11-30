@@ -42,6 +42,14 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
   it by hand or with a script, then run `node tools/hub-next/build.mjs`, which rebuilds the question index and each
   lecture's High yield and writes the files in one layout (CI's `--check` fails on a stale one). Its header lists every
   file.
+- **Three opt-in settings for the notes** (2026-11-30, for the boards hub, its plan's T-08; a hub without them draws as
+  before): `SH_HUB.notes.levels` names the reading levels and orders them (`{ plain: "Core", full: "Deep dive" }`: the
+  levels it names come first, in its order, and a new reader opens on the first); `"hy": false` in `core.json` turns High
+  yield off (no `likelyTopics`, which the build then refuses; no third level in `notes.json`; no High likelihood toggle or
+  "Most likely questions"; the smoke test asks for no topics); and a question's `sec`, naming a notes section's id (a
+  `<section id>` or an h2 to h4 with an id), gives that section a **Practice this section** button into the bank, filtered
+  to the section (`STATE.ui.qsec`). `tools/ci/smoke.js` checks all three on a fixture made from the first hub, and the
+  button on any hub whose questions have a `sec`.
 - **The engine owns** the frame, Home ([hub-home-page](../rules/hub-home-page.md)), the question card, the bank and its
   filter panel ([question-bank-filter-panel](../rules/question-bank-filter-panel.md)), Learn and Flashcards, the rewards,
   the mock, More and the settings. A hub never copies or patches them: a change for every hub goes in the engine (the

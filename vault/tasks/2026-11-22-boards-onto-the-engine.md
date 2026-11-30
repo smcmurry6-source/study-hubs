@@ -7,7 +7,7 @@ requested-by: Sam
 due:
 waiting-on:
 agent: Claude Code
-pr: https://github.com/smcmurry6-source/study-hubs/pull/532 (the plan), https://github.com/smcmurry6-source/study-hubs/pull/562 (T-07), both merged into claude/boards-hub
+pr: https://github.com/smcmurry6-source/study-hubs/pull/532 (the plan), https://github.com/smcmurry6-source/study-hubs/pull/562 (T-07), both merged into claude/boards-hub; https://github.com/smcmurry6-source/study-hubs/pull/586 (T-08, into main)
 ---
 
 # Move the boards hub onto the engine
@@ -48,7 +48,14 @@ engine reach it without a second copy.
       how package 3's storage bound fits the answer path, and the order of the build as task briefs
       (`docs/boards/tasks/T-NN.md`), each one PR. Sam's questions in one message.
 - [x] Sam approves the plan (2026-11-22, keeping Chairside).
-- [ ] The build, brief by brief, into `claude/boards-hub`.
+- [ ] The build, brief by brief, into `claude/boards-hub` (the engine's briefs, T-08 to T-14, into `main`: the plan's
+      question 1).
+- [x] T-08 on `main`: the reading levels' names, High yield off, Practice this section, with T-07's shared-tool changes
+      (2026-11-30, #586).
+- [ ] T-08's boards side, at the next merge of `main` into `claude/boards-hub`: `notes.levels` (`{ plain: "Core", full:
+      "Deep dive" }`) in `hubs/boards/index.html`, `"hy": false` in the converter's `core.json`, `LIKELY_SKIP` out of
+      `tools/ci/smoke.js`, the old `data-practice` buttons out of the converted notes, and the brief
+      `docs/boards/tasks/T-08.md` marked done ([the hub note](../hubs/boards.md)).
 - [x] `tools/ci/smoke.js` and the bank lint walk boards as an engine hub (its separate walk comes out), and the hub note
       says it's on the engine (T-07, #562; the hub note 2026-11-25).
 - [ ] [Package 3](2026-11-22-sustainable-for-years.md)'s box ticked when the storage bound is built.
@@ -77,6 +84,17 @@ engine reach it without a second copy.
   no Course timeline without `courseDates`), and `hubs.js`'s `"exams": []` with `examNote` reads the note on the dashboard's
   tab and card; `widget/archive.js` already never archived it (now a test case in `tools/ci/archive.js`). Left: the inbox's
   two lines (boards' `home.when` and NEXT.md on the branch; Ask Timmy's exam facts).
+- 2026-11-30: **T-08 into `main`** (#586), off by default, with T-07's shared-tool changes merged by hand (the inbox line):
+  - `tools/hub-next/build.mjs`'s `buildFrom()` and a hub with no taught lecture allowed no questions; `tools/ci/smoke.js`'s
+    `firstHub` (the one-hub checks take the first hub with questions; the Learn's typed answer check, newer than T-07, too)
+    and the SH_EXPORT and Ask Timmy guards; `tools/timmy/test.mjs`'s published hub. `LIKELY_SKIP` and `lintBoards` stay on
+    `claude/boards-hub` (boards' own); on `main` the High Likelihood check skips any hub with `"hy": false`.
+  - The engine: `SH_HUB.notes.levels` (names and order, a new reader on the first), `core.json`'s `"hy": false` (the build
+    writes no `hy` and refuses `likelyTopics`; no High yield button, High likelihood toggle or "Most likely questions"), and
+    "Practice this section" for a `<section>` or h2 to h4 with an id that a question's `sec` names (the bank's
+    `STATE.ui.qsec`, a removable tag). `tools/ci/smoke.js` walks a fixture made from Review of Systems with all three on,
+    and checks the button on any hub that has one; Review of Systems drew the same as on `main` on all 10 screens checked.
+  - Left: the boards side (the box above).
 
 ## Outcome
 
