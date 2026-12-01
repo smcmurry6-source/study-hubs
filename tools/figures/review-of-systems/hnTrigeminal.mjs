@@ -52,7 +52,7 @@ export default function(){
     `<path class="rsf-paper" d="${ear}" opacity=".35"/><path class="rsf-ink" d="${ear}"/><path class="rsf-thin" d="${concha}"/>` +
     eye + brow + nostril + mouth + jaw + holes +
     `<path class="rsf-ink" d="${headD}"/>` +
-    note(14, 18, "Right side, facing left", { anchor: "start" });
+    note(14, 18, "Left side, facing left", { anchor: "start" });
   const labels =
     label("A", 200, 80, 200, 80, { noLead: true }) +
     label("B", 172, 196, 172, 196, { noLead: true }) +

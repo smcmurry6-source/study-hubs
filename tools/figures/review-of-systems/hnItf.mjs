@@ -82,7 +82,7 @@ export default function(){
     nerve(buccal) + `<path class="rsf-nerve" style="stroke-width:1.6" d="${buccalFan}"/>` +
     `<path class="rsf-nerve" d="${canal}" stroke-dasharray="5 4"/>` + `<path class="rsf-nerve" style="stroke-width:1.6" d="${mental}"/>` +
     `<circle class="rsf-paper" cx="137" cy="199" r="4"/><circle class="rsf-thin" cx="137" cy="199" r="4"/>` +
-    note(14, 18, "Right side, facing left", { anchor: "start" });
+    note(14, 18, "Left side, facing left", { anchor: "start" });
   const labels =
     label("A", 222, 135, 52, 112) +
     label("B", 129, 177, 52, 170) +

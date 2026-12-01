@@ -43,7 +43,16 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   start). **`hnSkullBase`**: the petrous ridge turned back to the transverse-sigmoid turn, the meatus behind it, the jugular
   foramen at the groove's end, the ovale smaller. **`hnTrigeminal`**: the great auricular takes the lower ear and lobe, V3 the
   tragus and front of the helix, V3 stops at the jaw's border, V2/V3 part at the mouth's corner. **`hnNeck`**: the anterior
-  digastric reaches the jaw; the digastric and omohyoid drawn under the SCM. **Films**: the incisive foramen between the apices
+  digastric reaches the jaw; the digastric and omohyoid drawn under the SCM. **Then redrawn for looks** (Sam: "they still just do
+  not look very good... the cranial base... better visualization of the nerves other than a circle blob... the triangles of the
+  neck look really bad too... hard to orient yourself"): `hnSkullBase` now draws the cranial nerves cut where they left the brain
+  and running into their openings (I to XII, the trigeminal ganglion with V1-V3, the chiasm), the carotid, vertebral and middle
+  meningeal arteries, the sinuses in their grooves and the bone's depth; above a question's stem those contents are hidden
+  (`rsf-contents`, so a nerve count can't answer hn-skull-52/-53), the notes and the explanation show them. `hnNeck` is a whole
+  left-side head and neck (the face, the ear, the V3 figure's mandible with its teeth, down to the clavicle), the muscles with
+  their fibers and the triangles' floors. The kit gained `tube()` (nerves and vessels as shaded tubes with cut ends) and skin,
+  cartilage and bone-depth colors. The three profile views now say "Left side" (a face to the left shows the left side; they
+  said right). **Films**: the incisive foramen between the apices
   and the film 41 mm long (`rdMaxAnt`); the zygomatic U over M1-M2, the zygoma's border running back from it, the hamulus apart
   from the tuberosity (`rdMaxMolar`); a 2.3 mm canal and a 3 mm mental foramen (`rdMand`); the cone cut at a round PID's 70 mm
   (`rdErrors`); the palate, air band and ghosting on the panoramics (`rdPano`). **Teeth**: in `widget/teeth.js` (shared: it

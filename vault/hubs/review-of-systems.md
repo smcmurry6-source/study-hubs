@@ -55,6 +55,12 @@ check-in hours: its entry in `hubs.js`.
   `hnItf` is drawn to scale (2.4 px a mm, the teeth's): the ovale is meant to sit just in front of the condyle, so the
   branches crowd there; keep that, and don't move the foramen forward again for room. Where a source disagrees with the
   notes the figure follows the notes and the PR says so (the panoramic condyle signs are Sam's call, on the inbox).
+  **Redrawn for looks the same day** (Sam: the cranial base needed "better visualization of the nerves other than a circle
+  blob", and the neck was "hard to orient yourself"): nerves and vessels are `tube()` in `shared.mjs`. What passes through
+  the skull base's openings is in `<g class="rsf-contents">`, which `figures.css` hides while the figure sits above a
+  question's stem (`.qfig:not(.qfig-after)`), so counting the nerves at an opening never answers a picture question; any
+  figure whose contents would give an answer away can use the same class. `hnNeck` borrows `hnItf`'s mandible (scaled and
+  turned, with its teeth), so a change to that jaw's shape shows in both. A profile with the face to the left is the left side.
 - **Art, its own** ([every-hub-gets-its-own-art](../rules/every-hub-gets-its-own-art.md)), in `tools/figures/site/`: violet
   (`#6b46a8`, a hue no other hub has); the emblem is a checklist on a clipboard with a molar in front; the masthead is a desk
   with a heart chart and a lungs chart on the wall, a lightbox holding a periapical film, books, a molar model, a stethoscope,
