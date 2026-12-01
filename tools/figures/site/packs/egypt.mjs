@@ -5,7 +5,7 @@
 
    - home:    pyramid-house, a smooth sandstone pyramid on a low plinth, its courses of blocks showing, a gold capstone,
               small windows cut into the slopes (lit at night) and a porch let into the front: a blue door between two
-              painted columns under a striped cornice, and two masts with streamers on the plinth.
+              painted columns under a striped cornice, and a mast flying two streamers beside it.
    - scene:   nile-sunset, a rose and gold sunset over the river: the three pyramids far off on the right, a sailboat
               and a reed skiff on the water, palms on the far bank; on the hill date palms, papyrus, fallen blocks,
               water jars and a camel. The tree spot is a date palm.
@@ -129,7 +129,7 @@ export function pack(T){
       note: "A sandstone pyramid to live in: a gold capstone, little windows cut into the slopes, and a blue door between two painted columns",
       ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the capstone", paint: "The casing stones' color" },
       door: [5.5, 9.3], brush: [7.75, 9.4], statue: [3.15, 9.6], spots: { door: [6.45, 10.3] }, h: 7.2,
-      eaves: [[3.95, 8.92, 4.2], [8.3, 8.92, 4.2], 11], foot: [2.2, 2.7, 8.8, 9.0], base: [[2.2, 9.0], [8.8, 9.0], [8.8, 2.7]], block: [2.0, 2.5, 9.0, 9.2],
+      eaves: [[3.95, 8.92, 4.5], [6.64, 9.0, 3.0], 4], foot: [2.2, 2.7, 8.8, 9.0], base: [[2.2, 9.0], [8.8, 9.0], [8.8, 2.7]], block: [2.0, 2.5, 9.0, 9.2],
       draw: function(o){
         var u = o.up || {}, n = o.night, sn = o.snow, pt = o.paint && o.paint !== "cream" && T.PAINTS[o.paint], s = "", lights = "", i, t;
         var st = pt ? { c: mix(pt.c, STONE.c, .3), s: mix(pt.s, STONE.s, .3) } : STONE, joint = mix(st.s, "#7A5A34", .4);
@@ -208,15 +208,15 @@ export function pack(T){
         s += L(D(onY(ly, [[lx0, zl + .08], [lx1, zl + .08]]), true), .8, GOLD[1]) + O(D(onY(ly, rectUV(lx0, lx1, zl, zt))), 1.4);
         /* the steps down from the plinth */
         s += box(4.85, 9.0, 0, 1.3, .3, .19, { top: STONE.top, left: STONE.c, right: STONE.s }, { sw: 1.3, si: .8 });
-        /* two masts on the plinth, a long streamer flying from each: one by the porch, one at the front corner, clear of
-           the toothbrush that stands between them */
-        [[3.95, 8.92, RED[0]], [8.3, 8.92, TURQ[0]]].forEach(function(m){
-          var b = P(m[0], m[1], zp), tp = P(m[0], m[1], 4.8), x = tp[0], y = tp[1];
-          s += box(m[0] - .12, m[1] - .12, zp, .24, .24, .16, { top: STONE.top, left: STONE.c, right: STONE.s }, { sw: 1.1, si: .6 });
-          s += L(seg(b, tp), 3.4) + L(seg(b, tp), 1.7, o.night ? "#A07850" : K.wood) + circ(x, y - 1, 2, GOLD[0], 1);
-          s += G("tp-flag", FO("M" + f(x + .8) + " " + f(y + 1.4) + " Q" + f(x + 9) + " " + f(y - 1.4) + " " + f(x + 18) + " " + f(y + 2) + " L" + f(x + 14) + " " + f(y + 4.4) + " L" + f(x + 18) + " " + f(y + 7) + " Q" + f(x + 9) + " " + f(y + 4.4) + " " + f(x + .8) + " " + f(y + 7.2) + " Z", m[2], 1.2) +
-            L("M" + f(x + 2) + " " + f(y + 4.2) + " Q" + f(x + 8) + " " + f(y + 1.8) + " " + f(x + 13.4) + " " + f(y + 4.3), 1, GOLD[0]));
-        });
+        /* one tall mast beside the porch, on the side away from the toothbrush, flying two long streamers */
+        var mb = P(3.95, 8.92, zp), mt = P(3.95, 8.92, 5.2), mx = mt[0], my = mt[1];
+        var streamer = function(x, y, k, col){
+          return G("tp-flag", FO("M" + f(x + .8) + " " + f(y + 1.4) + " Q" + f(x + 9 * k) + " " + f(y - 1.4) + " " + f(x + 18 * k) + " " + f(y + 2) + " L" + f(x + 14 * k) + " " + f(y + 4.4) + " L" + f(x + 18 * k) + " " + f(y + 7) + " Q" + f(x + 9 * k) + " " + f(y + 4.4) + " " + f(x + .8) + " " + f(y + 7.2) + " Z", col, 1.2) +
+            L("M" + f(x + 2) + " " + f(y + 4.2) + " Q" + f(x + 8 * k) + " " + f(y + 1.8) + " " + f(x + 13.4 * k) + " " + f(y + 4.3), 1, GOLD[0]));
+        };
+        s += box(3.83, 8.8, zp, .24, .24, .16, { top: STONE.top, left: STONE.c, right: STONE.s }, { sw: 1.1, si: .6 });
+        s += L(seg(mb, mt), 3.4) + L(seg(mb, mt), 1.7, o.night ? "#A07850" : K.wood) + circ(mx, my - 1, 2, GOLD[0], 1);
+        s += streamer(mx, my, 1, RED[0]) + streamer(mx, my + 9.6, .78, TURQ[0]);
         if (n) lights += T.firefly(128, 146, .3) + T.firefly(280, 130, 1.5);
         return { body: s, lights: lights };
       }
