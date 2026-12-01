@@ -2373,9 +2373,13 @@ function isExamLec(id){ return !!EXAM_LECS[id]; }
 function isReview(id){ return !!REVIEW[id]; }
 function hasReview(){ return Object.keys(REVIEW).length > 0; }
 function examOver(x){ if (!x.date) return false; var p = String(x.date).split("-").map(Number), t = String(x.closes || "23:59").split(":").map(Number); return Date.now() > new Date(p[0], p[1] - 1, p[2], t[0] || 0, t[1] || 0).getTime(); }
+function recURL(key){
+var f = !AUDIO_OFF && NOTES && NOTES.rec && Object.prototype.hasOwnProperty.call(NOTES.rec, key) ? NOTES.rec[key] : "";
+return f && NOTES.recBase ? NOTES.recBase + f + ".mp3" : "";
+}
 function setCore(c){
 AUDIO_OFF = c.audio === "off";
-if (AUDIO_OFF && c.podcast) { c = Object.assign({}, c); delete c.podcast; }
+if (c.podcast && (AUDIO_OFF || !c.podcast.src)) { c = Object.assign({}, c); delete c.podcast; }
 CORE = c; LECS = c.lectures || []; LECS.forEach(function(l){ LBY[l.id] = l; QBL[l.id] = []; });
 IDX = (c.index || []).map(function(r){ return { id: r[0], lec: r[1], likely: !!r[2], src: r[3] || "" }; });
 IDX.forEach(function(r){ (QBL[r.lec] = QBL[r.lec] || []).push(r); });
@@ -2867,7 +2871,7 @@ var level = hasPlain && STATE.ui.level === "plain" ? "plain" : hasHy && STATE.ui
 var text = (level === "plain" ? NOTES.plain : hy ? NOTES.hy : NOTES.full)[lec.id], nq = (QBL[lec.id] || []).length;
 var nTopics = hy ? (CORE.likelyTopics || []).filter(function(t){ return t.lec === lec.id; }).length : 0;
 var nLikely = (QBL[lec.id] || []).filter(function(r){ return r.likely; }).length;
-var mp3 = AUDIO_OFF ? "" : !hy ? ASSETS + "audio/" + lec.id + "-" + level + ".mp3" : (NOTES.hyAudio || []).indexOf(lec.id) >= 0 ? ASSETS + "audio/" + lec.id + "-hy.mp3" : "";
+var mp3 = recURL(lec.id + "-" + level);
 var list = lecListHTML(lec);
 var sub = String(lec.title).split(":").slice(1).join(":").trim();
 var group = (STUDY.review || []).filter(function(g){ return g.lec === lec.id; })[0];
@@ -3880,7 +3884,7 @@ getJSON("core.json").then(function(c){
 setCore(c);
 window.SH_EXPORT = { lectures: LECS.map(function(l){ return { id: l.id, title: lecLabel(l) + " " + l.title, who: l.who, status: l.status }; }), exams: (c.exams || []).map(function(x){ return { label: x.label, date: x.date }; }), sections: [], hints: [] };
 if (hasReview()) window.SH_EXPORT.uncounted = function(){ var n = 0, right = 0; IDX.forEach(function(q){ if (!isReview(q.lec)) return; n++; var s = ansOf(q.id); if (s && s.last) right++; }); return { n: n, right: right }; };
-if (CORE.podcast) window.SH_PODCAST = Object.assign({}, CORE.podcast, { src: ASSETS + CORE.podcast.src });
+if (CORE.podcast) window.SH_PODCAST = Object.assign({}, CORE.podcast, { src: new URL(CORE.podcast.src, new URL(ASSETS, location.href)).href });
 route();
 var idle = window.requestIdleCallback || function(f){ setTimeout(f, 300); };
 idle(function(){
@@ -3903,7 +3907,7 @@ hasReview: hasReview, needQuestions: needQuestions, needVariants: needVariants, 
 needFigures: needFigures, needsFig: needsFig, caseBy: caseBy, hasCases: hasCases, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
 go: go, section: section, lecStat: lecStat, lecProgress: lecProgress, srsMisses: srsMisses,
 offlineHTML: offlineHTML, tip: tip, whenWidget: whenWidget, lecBadge: lecBadge, lecListHTML: lecListHTML, wireLecPick: wireLecPick, wireLecLinks: wireLecLinks,
-followBtn: followBtn, wireFollow: wireFollow, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName, hyOff: hyOff
+followBtn: followBtn, wireFollow: wireFollow, recURL: recURL, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName, hyOff: hyOff
 };
 [["CORE", function(){ return CORE; }], ["QS", function(){ return QS; }], ["LECS", function(){ return LECS; }], ["GROUPS", function(){ return GROUPS; }],
 ["IDX", function(){ return IDX; }], ["NOTES", function(){ return NOTES; }], ["AUDIO_OFF", function(){ return AUDIO_OFF; }],

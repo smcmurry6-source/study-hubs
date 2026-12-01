@@ -624,7 +624,8 @@
       }
       stop();
       /* feature events (widget/clicks.js, migration_v37): who starts narration, at which level, for which lecture */
-      var file = audioUrl ? String(audioUrl).split("/").pop().replace(/\.mp3.*$/, "") : "";
+      /* a recording on the audio site carries its content's hash (L3-plain.1a2b3c4d5e.mp3): the events name the lecture and level */
+      var file = audioUrl ? String(audioUrl).split("/").pop().replace(/\.mp3.*$/, "").replace(/\.[0-9a-f]{10}$/, "") : "";
       shTrackSafe("tts:start-" + (!audioUrl ? "voice" : /-plain$/.test(file) ? "plain" : "full"));
       if (file) shTrackSafe("tts:lec=" + file);
       if (audioUrl) { playAudioFile(container, btn, audioUrl); return; }

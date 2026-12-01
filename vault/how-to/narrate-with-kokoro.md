@@ -7,9 +7,10 @@ tags: [audio]
 
 Why this matters: [text-and-audio-never-drift](../rules/text-and-audio-never-drift.md).
 
-**Don't commit what it writes** (Sam, 2026-11-22: [no-narration-in-the-repo](../rules/no-narration-in-the-repo.md)): until
-the audio repo exists ([the task](../tasks/2026-11-22-sustainable-for-years.md), package 5), a hub ships without
-recordings.
+**Don't commit what it writes** (Sam, 2026-11-22: [no-narration-in-the-repo](../rules/no-narration-in-the-repo.md)): it goes
+to the hub's `hubs/<hub>/audio/`, which git ignores, and from there to the audio site with `node tools/audio/push.mjs <hub>
+--wait` ([publish-recordings](publish-recordings.md), since 2026-12-01). The hub's `content/audio.json` is what you
+commit.
 
 **Kokoro installs itself.** `tools/narrate.py` and `tools/podcast/render_podcast.py` run `tools/kokoro-setup.sh`
 the first time they find it missing: `pip install kokoro-onnx soundfile`, then the model files into `/tmp/kokoro`
@@ -47,13 +48,13 @@ content build, so record it after that build and run the build again after recor
 ```bash
 python3 tools/narrate.py occlusion --level hy --jobs 4             # every lecture with High yield
 python3 tools/narrate.py occlusion --level hy --lec nccl --force   # one, again
-node tools/hub-next/build.mjs --hub occlusion                     # then always this
+node tools/audio/push.mjs occlusion --wait                       # then publish them (it runs the build)
 ```
 
 It writes `audio/<lecture>-hy.mp3` and its words file, which records which text it was spoken from (`"h"`, the first 12
-hex digits of the SHA-1 of the lecture's High yield HTML). The build lists the lectures whose recording matches today's
-High yield in `notes.json`'s `hyAudio`, and only those get the recording (and Follow along) on the page; the rest read in
-the device's voice. A topic number is read "Topic 2." and the "·" in "A professor's hint · 4 questions in the bank" as a
+hex digits of the SHA-1 of the lecture's High yield HTML; every level's words file has it). The build names the
+recordings that match today's text in `notes.json`'s `rec`, and only those get the recording (and Follow along) on the
+page; the rest read in the device's voice. A topic number is read "Topic 2." and the "·" in "A professor's hint · 4 questions in the bank" as a
 pause. High yield changes whenever the lecture's notes, predicted topics, hints or questions do, so record it again then
 ([text-and-audio-never-drift](../rules/text-and-audio-never-drift.md)); the smoke lint names a lecture whose recording no
 longer matches. One lecture on a 4-core machine speaks about 50 characters a second (10,000 characters in about 3
@@ -68,7 +69,7 @@ not the badges, the question counts or the buttons, so a new question doesn't ch
 ```bash
 python3 tools/narrate.py <hub> --level guide --text   # what it will say
 python3 tools/narrate.py <hub> --level guide --force
-node tools/hub-next/build.mjs --hub <hub>        # then always this (notes.json's guideAudio)
+node tools/audio/push.mjs <hub> --only guide --wait   # then publish it (notes.json's rec names it)
 ```
 
 Its words file says which text it was spoken from (`h`), as High yield's does. Exam 3's first guide (90,000 characters) took 26 minutes on 4 cores and
@@ -94,6 +95,6 @@ prints how many words start on speech (about 99.5% when they line up); under 97%
 which is exact wherever they say the same words, and it names any minutes of the recording that **don't** say today's notes.
 Those minutes mean the notes changed after the narration was made: regenerate it with `narrate.py`
 ([text-and-audio-never-drift](../rules/text-and-audio-never-drift.md)). That is how Perio Session 5's drift was found
-(2026-11-12). The smoke test's lint
-fails when a redesigned hub's narration has no words file or one made from another recording of it, so a regenerated mp3
-needs its words file in the same PR; `narrate.py` already did it.
+(2026-11-12). `tools/audio/push.mjs`
+refuses a recording with no words file or one made from another recording of it, so a regenerated mp3 goes up with its
+words file; `narrate.py` already wrote it.

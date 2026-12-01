@@ -101,7 +101,7 @@ function changesBetween(from, to){
 }
 function episode(sha, hub){
   const b = show(sha, `hubs/${hub}/content/core.json`); if (!b) return null;
-  try { const c = JSON.parse(b), p = c.podcast; if (!p || !p.id || c.audio === 'off') return null; return { id: p.id, seconds: Math.round(+p.duration || 0) }; }
+  try { const c = JSON.parse(b), p = c.podcast; if (!p || !p.id || !p.src || c.audio === 'off') return null;   /* src: the episode is on the audio site (tools/audio/push.mjs) */ return { id: p.id, seconds: Math.round(+p.duration || 0) }; }
   catch (e) { return null; }
 }
 function addedLines(from, to){

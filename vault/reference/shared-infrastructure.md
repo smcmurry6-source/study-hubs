@@ -167,6 +167,12 @@ tags: [widget, supabase]
   The mp3s are nearly all of it, 100-180 MB a hub, so an archived hub's narration and Timmy Time come off the site
   ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md); 958 → 589 MB on 2026-11-12).
   `node tools/ci/size.js` (in "Check hubs") prints the size, warns from 750 MB and fails from 900 MB.
+- **The audio site** (since 2026-12-01): the hubs' narration and Timmy Time play from the Pages site of a second repo,
+  [smcmurry6-source/study-hubs-audio](https://github.com/smcmurry6-source/study-hubs-audio)
+  (`https://smcmurry6-source.github.io/study-hubs-audio/`, the same origin as the hubs). Its `audio` branch is always one
+  commit with no parent, rewritten by its Publish workflow, so its history never grows; Publish also takes an archived
+  hub's folder off and refuses a site over 950 MB. A hub's `content/audio.json` names its recordings by their content's
+  hash, and the build offers the page only those spoken from today's text: [publish-recordings](../how-to/publish-recordings.md).
 - **Kokoro model files** — re-hosted as release `kokoro-model-v1.0` on this repo
   (`kokoro-v1.0.onnx`, `voices-v1.0.bin`), because Claude Code cloud sessions can
   only download release files from repos attached to the session.

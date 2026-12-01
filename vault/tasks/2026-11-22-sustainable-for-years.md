@@ -102,8 +102,15 @@ they can.
 - [x] CI fails a change that adds a narration or Timmy Time recording (a file under `hubs/<hub>/audio/`, or
       `timmy-time.mp3` anywhere); the widget's fixed sounds stay allowed. Done: `tools/release/secrets.js` (CI's public-repo check)
       fails any tracked file under `hubs/<hub>/audio/` or named `timmy-time.mp3`, and `.gitignore` leaves both out.
-- [ ] When narration comes back: the audio repo the rule describes, `tools/narrate.py` and `tools/podcast/` writing to it,
-      the engine fetching from it, and a way to wipe its history at each archiving.
+- [x] When narration comes back: the audio repo the rule describes, `tools/narrate.py` and `tools/podcast/` writing to it,
+      the engine fetching from it, and a way to wipe its history at each archiving. Built 2026-12-01 (Sam: "i want to make
+      another repo for audio"): [smcmurry6-source/study-hubs-audio](https://github.com/smcmurry6-source/study-hubs-audio),
+      whose `audio` branch is always one commit and whose Publish workflow prunes an archived hub's folder that night;
+      `node tools/audio/push.mjs <hub> --wait` publishes what `narrate.py` and `tools/podcast/` write, and the engine plays
+      what the hub's `content/audio.json` names ([publish-recordings](../how-to/publish-recordings.md)).
+- [ ] **Sam:** make `study-hubs-audio` public (Settings, General, Danger Zone, Change visibility) and set Settings, Pages,
+      Source to "GitHub Actions"; then a session runs its Publish once and checks
+      `https://smcmurry6-source.github.io/study-hubs-audio/` shows the (empty) list of hubs.
 - [x] `DEPLOY_NOTES.md` trimmed: entries older than about a month move to a dated archive file next to it, so a session
       reads a few KB, not 200 (it costs every session about 50k tokens today). Done with a week, not a month: the file was 593 KB and
       November alone 414 KB, so a month would have left 457 KB. `node tools/deploy-notes/trim.mjs` moved 309 entries older
@@ -181,6 +188,13 @@ they can.
   2026-12-31, for the next open box: package 2's compaction once the nightly job has packed the hubs that come due about
   2026-12-19 (about 224,000 answers at 20,000 a night, so until about the end of December). Packages 3 (boards, with the
   boards build's T-13), 4 (parked) and 5's audio repo (when narration comes back) have no date.
+- 2026-12-01: package 5's audio repo built (Claude Code; Sam: "i want to make another repo for audio and a second supabase
+  like you suggested"). The session created `smcmurry6-source/study-hubs-audio` private (all it can make; Sam makes it
+  public), pushed its Publish workflow to `main`, and the first run made the one-commit `audio` branch (its Pages step
+  fails until the repo is public). A real upload from this session's branch went through: Publish folded it in, pruned it
+  at once (the live Review of Systems says `"audio": "off"`) and deleted the branch, leaving `audio` one commit. Here: the
+  manifest, the build's `rec`, the engine, the smoke lint, `tools/audio/check.mjs` in "Check hubs", the notes. Package 4
+  (study-hubs-2) is the next PR: Sam picked "Analytics only" (clicks and feature events; [decisions](../decisions.md)).
 - 2026-11-30: package 3 written (Claude Code, the boards build's T-13, #593): `migration_v105.sql`. One answer path
   for every hub; a hub in `rolling_hubs` (boards) keeps 30 days of answers whole, and the nightly job (`sh_roll_fold`, after
   the pack, about 30,000 answers a night) folds each person's older days into `item_state` (a row a person a question:

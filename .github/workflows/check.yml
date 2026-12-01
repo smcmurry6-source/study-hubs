@@ -90,6 +90,9 @@ jobs:
       - name: Site size (GitHub Pages stops at 1 GB; warns at 750 MB, fails at 900 MB)
         if: ${{ !cancelled() }}
         run: node tools/ci/size.js
+      - name: Recordings on the audio site (every one a hub's content/audio.json names is there)
+        if: ${{ !cancelled() }}
+        run: node tools/audio/check.mjs
       - name: Drawn Patient Box cases (realistic numbers, keys agree)
         if: ${{ !cancelled() }}
         run: node tools/ci/cases.js

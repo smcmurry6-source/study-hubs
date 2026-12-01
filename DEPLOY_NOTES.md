@@ -32,6 +32,22 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-01 (The audio site: a second repo for the recordings, Claude Code)** — Sam: "i want to make another repo for
+  audio and a second supabase like you suggested" (the sustainability task's package 5). **The repo:**
+  [smcmurry6-source/study-hubs-audio](https://github.com/smcmurry6-source/study-hubs-audio), created from the session at
+  Sam's OK ("You create it, I flip it"); its `audio` branch is always one commit with no parent, and its Publish workflow
+  (`tools/publish.mjs` there) folds in upload branches, prunes what the live hubs no longer use (an `"audio": "off"` hub's
+  folder that night, an unnamed file after 14 nights, a vanished hub after 30), refuses a site over 950 MB, and deploys it
+  with GitHub Pages at `smcmurry6-source.github.io/study-hubs-audio/`. Tested on a stand-in remote and once for real (a
+  made-up Review of Systems upload, folded in and pruned at once since the hub is off). Waits on Sam making it public and
+  Pages' source "GitHub Actions". **Here:** `tools/audio/` (`site.mjs`, `push.mjs`, `check.mjs` in "Check hubs"); a hub's
+  `content/audio.json` names its recordings by their content's hash with the text hash each was spoken from; the build
+  writes `notes.json`'s `rec` and `recBase` (replacing `hyAudio` and `guideAudio`) with only the recordings that match
+  today's text, for every level (As taught and Plain English are now checked too), and `core.json`'s `podcast.src`;
+  `widget/hub.js` (`recURL`) and `widget/guide.js` play only those, and Timmy Time only with a `src`; `widget/v3.js`'s
+  Listen events drop the hash from the file name; the smoke lint checks the manifest against the text; After merge
+  registers an episode only once it has a `src`. Nothing changes for students today (no hub has recordings). How:
+  [publish-recordings](vault/how-to/publish-recordings.md).
 - **2026-12-01 (Lessons refresh, Claude Code)** — Two days before Review of Systems' Mock 1. **Review of Systems, wording only, no key,
   choice or id changed** (so the class's picks need no data fix): `f2-virology-25`'s stem (report #88) now asks "Which statement about
   human papillomavirus (HPV) is true?" (it named the vaccine when two of its four statements are about HPV's types); `da-posterior-02`'s

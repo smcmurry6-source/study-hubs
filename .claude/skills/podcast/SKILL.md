@@ -95,9 +95,12 @@ result: `ffprobe` duration under the limit Sam gave, `<mp3>.json` chapters in or
 
 ## 5. Wire it in
 
-- **Hub** (on the engine): `"podcast": { id, show: "Timmy Time", title, src: "audio/timmy-time.mp3", duration, blurb,
-  chapters, fans }` in `hubs/<hub-id>/content/core.json` (copy `duration` and `chapters` from the json; chapter titles are
-  the `##` titles without numbers), then `node tools/hub-next/build.mjs --hub <hub-id>`. `fans` is the episode's lore
+- **Hub** (on the engine): `"podcast": { id, show: "Timmy Time", title, duration, blurb, chapters, fans }` in
+  `hubs/<hub-id>/content/core.json` (copy `duration` and `chapters` from the json; chapter titles are the `##` titles
+  without numbers), then publish the episode to the audio site: `node tools/audio/push.mjs <hub-id> --only timmy-time
+  --wait` (`vault/how-to/publish-recordings.md`). It writes `content/audio.json` and runs the build, which sets
+  `podcast.src` to the episode's address there; without it the hub shows no Timmy Time. Commit `content/audio.json`, never
+  the mp3. `fans` is the episode's lore
   comments (`vault/rules/podcast-reactions.md`): roll 1-3 at random, write each in character about this episode, from
   `LORE.md`'s characters (or a new one added there). The engine draws the rest itself: the animated Timmy Time card among
   Home's quick links, the big tile in More (`#more/timmy`) and the player with its likes, dislikes and comments

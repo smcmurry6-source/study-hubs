@@ -3276,7 +3276,7 @@ return;
 if (vs && vs.btn === btn) { if (vs.paused) resumeVoice(vs); else pauseVoice(vs); return; }
 }
 stop();
-var file = audioUrl ? String(audioUrl).split("/").pop().replace(/\.mp3.*$/, "") : "";
+var file = audioUrl ? String(audioUrl).split("/").pop().replace(/\.mp3.*$/, "").replace(/\.[0-9a-f]{10}$/, "") : "";
 shTrackSafe("tts:start-" + (!audioUrl ? "voice" : /-plain$/.test(file) ? "plain" : "full"));
 if (file) shTrackSafe("tts:lec=" + file);
 if (audioUrl) { playAudioFile(container, btn, audioUrl); return; }
