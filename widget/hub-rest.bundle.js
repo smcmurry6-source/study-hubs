@@ -819,7 +819,7 @@ toast(row(fairyArt(v), v.rare ? "You caught the Golden Tooth Fairy!" : "You caug
 });
 }
 var boss = null, bossHidden = false, lastHitSend = 0;
-var EVE = { data: null, at: 0, skew: 0, pend: [], el: null, hidden: false, timer: 0, asking: false, done: false, test: false };
+var EVE = { data: null, at: 0, skew: 0, pend: [], el: null, hidden: false, timer: 0, due: 0, asking: false, done: false, test: false };
 function bossId(){ var c = centralParts(); return HUB + "|" + c.day + "|" + Math.floor(c.hour / 2); }
 function bossDown(id){ return ls("sh_egg_boss_down") === id; }
 function bossDock(){
@@ -1090,7 +1090,7 @@ var s = eveState();
 if (s && (s.state === "down" || s.state === "lost")) { EVE.done = true; eveLoadArt().then(function(){ eveMoment(s, was); eveDraw(); }); }
 eveDraw();
 }
-function eveNext(ms){ clearTimeout(EVE.timer); EVE.timer = setTimeout(function(){ EVE.timer = 0; eveAsk(); }, Math.max(1000, ms)); }
+function eveNext(ms){ ms = Math.max(1000, ms); clearTimeout(EVE.timer); EVE.due = Date.now() + ms; EVE.timer = setTimeout(function(){ EVE.timer = 0; eveAsk(); }, ms); }
 function eveAsk(){
 if (EVE.test || EVE.done || EVE.asking || !SB || !eveDay()) return;
 if (!feat("boss") || document.hidden) return;
@@ -1116,7 +1116,7 @@ var pop = document.createElement("span"); pop.className = "sh-egg-boss-dmg"; pop
 pop.style.left = (18 + Math.random() * 16) + "px"; el.appendChild(pop); setTimeout(function(){ pop.remove(); }, 900);
 }
 eveDraw();
-if (s.left <= 1 && !EVE.asking) eveNext(4000);
+if (s.left <= 1 && !EVE.asking && !(EVE.timer && EVE.due - Date.now() <= 4000)) eveNext(4000);
 }
 if (eveDay()) {
 setTimeout(eveAsk, 3000 + Math.random() * 5000);
