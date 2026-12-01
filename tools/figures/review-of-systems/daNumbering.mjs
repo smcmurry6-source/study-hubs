@@ -21,14 +21,14 @@ const PRIM = {
 
 /* an occlusal outline, in the tooth's own frame: x along the arch (mesiodistal), y across it (buccolingual); symmetric, so
    it reads the same turned either way */
-function outline(type, md, bl){
+function outline(type, md, bl, flat){
   const a = md / 2, b = bl / 2, pts = [];
   for (let i = 0; i < 48; i++){
     const t = i / 48 * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
     const pw = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), 2 / e);
     if (type === "m") pts.push([a * pw(c, 4), b * pw(s, 4)]);                        // a rounded square
     else if (type === "c") pts.push([a * pw(c, 1.7), b * pw(s, 1.7)]);               // a blunt diamond
-    else if (type === "i") pts.push([a * c, b * 0.8 * s]);                           // a flat oval
+    else if (type === "i") pts.push([a * c, b * (flat ? 0.8 : 1) * s]);             // an oval, flatter for a maxillary incisor
     else pts.push([a * c, b * s]);                                                   // an oval (premolar)
   }
   return pts;
@@ -51,7 +51,7 @@ function arch(list, ox, oy, s, o, dir){
     for (const side of [-1, 1]) {                       // -1: the patient's right, drawn on your left
       const cx = ox + side * p.x * s, cy = oy + dir * p.y * s;
       const ang = Math.atan2(dir * p.ty, side * p.tx) * 180 / Math.PI;
-      const pts = outline(type, md, bl).map(([x, y]) => [x * s, y * s]);
+      const pts = outline(type, md, bl, dir === 1).map(([x, y]) => [x * s, y * s]);
       out += `<g transform="translate(${r1(cx)} ${r1(cy)}) rotate(${r1(ang)})"><path data-t="${side < 0 ? "R" : "L"}${i}" class="rsf-paper" d="${P(pts)}"/><path class="rsf-ink" d="${P(pts)}"/></g>`;
       (side < 0 ? where.R : where.L)[i] = [cx, cy];
     }
@@ -73,7 +73,7 @@ export default function(){
     pm + pn + qm + qn +
     `<path class="rsf-thin rsf-dash" d="M226 26V312"/>` +
     note(112, 18, "Permanent", { anchor: "middle", cls: "rsf-note-ink" }) + note(338, 18, "Primary", { anchor: "middle", cls: "rsf-note-ink" }) +
-    note(112, 100, "Maxillary", { anchor: "middle" }) + note(112, 274, "Mandibular", { anchor: "middle" }) +
+    note(112, 100, "Maxillary", { anchor: "middle" }) + note(112, 250, "Mandibular", { anchor: "middle" }) +
     note(338, 54, "Maxillary", { anchor: "middle" }) + note(338, 296, "Mandibular", { anchor: "middle" }) +
     note(6, 330, "← Patient's right", { anchor: "start" }) + note(434, 330, "Patient's left →", { anchor: "end" }) +
     label("A", ...W(pMax, "R", 5), 18, 98) +
@@ -85,7 +85,7 @@ export default function(){
   return {
     id: "daNumbering", lec: "da-numbering",
     title: "Two arch charts",
-    caption: "Numbering, Eruption and the Primary Dentition: the permanent and primary dentitions charted as you face the patient (the patient's right on your left), six teeth lettered. Occlusal outlines, schematic.",
+    caption: "Numbering, Eruption and the Primary Dentition: the permanent and primary dentitions charted as you face the patient (the patient's right on your left), six teeth lettered. Occlusal outlines, schematic; the primary arch is drawn larger than the permanent one so it can be read (its teeth are smaller).",
     svg: svg(440, 338, "Two dental arch charts, permanent on the left and primary on the right, each with the maxillary arch above the mandibular, six teeth shaded and lettered A to F.", body),
     key: [
       ["A", "Permanent maxillary right first molar: #3 Universal, 6 upper right Palmer, 16 FDI"],

@@ -5,11 +5,14 @@
 // radiographic anatomy" (the incisive foramen projected between the central incisor roots, usually at their middle and
 // apical thirds; the anterior nasal spine V-shaped, in the midline about 1.5-2 cm above the alveolar crest, where the septum
 // meets the nasal floor; the intermaxillary suture a thin radiolucent line between the centrals, bordered by thin cortex);
-// the teeth from the tooth library (widget/teeth.js: Wheeler's crown and root lengths).
+// the teeth from the tooth library (widget/teeth.js: Wheeler's crown and root lengths). Refined 2026-12-01: the incisive
+// foramen between the central incisors' apices (dentalcare CE601, "Normal anatomical landmarks"; VCU's dental radiology
+// course pages) and about 3.5 by 4.3 mm (CBCT studies: a mean width of about 3.6 mm); the film about 41 mm long, as a real one.
 import { svg, film, filmTooth, bone, label, note, D, smooth, P } from "./shared.mjs";
 
 export default function(){
-  const W = 200, H = 350, k = 7.5, mx = 100, cej = 256, fx = 66, fy = 10;
+  /* dy: the film's top edge sits this far below the drawing's top, so the film is about 41 mm long (a real film's length) */
+  const W = 200, H = 305, dy = 45, k = 7.5, mx = 100, cej = 256, fx = 66, fy = 10;
   /* the teeth: #8 left of the midline and #9 right (as mounted, facing the patient), the laterals at the film's edges */
   const half = (8.5 / 2) * k, lat = (8.5 / 2 + 6.5 / 2) * k;
   const t8 = filmTooth("maxI1", mx - half, cej, k, { upper: true, mirror: true });
@@ -33,14 +36,14 @@ export default function(){
   const septum = smooth([[mx - 5, -10], [mx - 6, 20], [mx - 4, 45], [mx - 6, 70], [mx - 4, floor - 2], [mx + 4, floor - 2], [mx + 6, 70], [mx + 4, 45], [mx + 6, 20], [mx + 5, -10]], true);
   /* the anterior nasal spine: V-shaped, at the midline of the floor */
   const spine = `M${mx - 15} ${floor - 6}L${mx} ${floor + 9}L${mx + 15} ${floor - 6}L${mx + 7} ${floor - 6}L${mx} ${floor + 1}L${mx - 7} ${floor - 6}Z`;
-  /* the incisive foramen: an ovoid radiolucency between the roots, in their middle and apical thirds */
-  const forY = t8.apexY + 22;
-  const foramen = `<ellipse cx="${mx}" cy="${forY}" rx="10" ry="13.5" fill="#2a2a2a"/><ellipse cx="${mx}" cy="${forY}" rx="10" ry="13.5" fill="none" stroke="#9a9a9a" stroke-width="1.3" opacity=".7"/>`;
+  /* the incisive foramen: an ovoid radiolucency between the central incisors' apices (about 3.5 by 4.3 mm) */
+  const forY = t8.apexY - 6;
+  const foramen = `<ellipse cx="${mx}" cy="${forY}" rx="13" ry="16" fill="#2a2a2a"/><ellipse cx="${mx}" cy="${forY}" rx="13" ry="16" fill="none" stroke="#9a9a9a" stroke-width="1.3" opacity=".7"/>`;
   /* the intermaxillary suture: a thin radiolucent line, thin cortex on each side, from the crest to the floor */
   const sut = smooth([[mx, crest + 2], [mx + 1, crest - 30], [mx - 1, forY + 10], [mx, forY - 12], [mx + 1, floor + 30], [mx, floor + 8]]);
   const inner =
     `<rect width="${W}" height="${H}" fill="${D.soft}"/>` +
-    `<path d="M0 ${H - 26}H${W}V${H}H0Z" fill="${D.air}"/>` +
+    `<path d="M0 ${H - 26}H${W}V${H}H0Z" fill="${D.air}"/><g transform="translate(0 ${-dy})">` +
     bone(bonePath, [0, 0, W, crest + 12], 811) +
     `<path d="${fossaL}" fill="${D.sinus}"/><path d="${fossaR}" fill="${D.sinus}"/>` +
     `<path d="${floorL}" fill="none" stroke="${D.cortex}" stroke-width="3.2"/><path d="${floorR}" fill="none" stroke="${D.cortex}" stroke-width="3.2"/>` +
@@ -48,21 +51,21 @@ export default function(){
     `<path d="${spine}" fill="${D.cortex}"/>` +
     `<path d="${sut}" fill="none" stroke="#bdbdbd" stroke-width="4.2" opacity=".55"/><path d="${sut}" fill="none" stroke="#1c1c1c" stroke-width="2"/>` +
     foramen +
-    t7.svg + t10.svg + t8.svg + t9.svg;
-  const g = (x, y) => [fx + x, fy + y];
+    t7.svg + t10.svg + t8.svg + t9.svg + `</g>`;
+  const g = (x, y) => [fx + x, fy + y - dy];
   const lab = (L, p, t) => label(L, p[0], p[1], t[0], t[1], { film: true });
   const body = film(fx, fy, W, H, inner, { n: 1 }) +
-    lab("A", g(mx + 0.5, crest - 14), [fx + W + 32, fy + crest - 14]) +
-    lab("B", g(mx + 7, forY + 2), [fx + W + 32, fy + forY - 30]) +
-    lab("C", g(mx - 9, floor - 1), [fx - 32, fy + floor + 26]) +
-    lab("D", g(mx - 3, 40), [fx - 32, fy + 40]) +
-    lab("E", g(mx + 50, 60), [fx + W + 32, fy + 60]) +
+    lab("A", g(mx + 0.5, crest - 14), [fx + W + 32, fy + crest - 14 - dy]) +
+    lab("B", g(mx + 9, forY + 2), [fx + W + 32, fy + forY - 30 - dy]) +
+    lab("C", g(mx - 9, floor - 1), [fx - 32, fy + floor + 26 - dy]) +
+    lab("D", g(mx - 3, 78), [fx - 32, fy + 78 - dy]) +
+    lab("E", g(mx + 50, 88), [fx + W + 32, fy + 88 - dy]) +
     note(fx + W / 2, fy + H + 18, "Maxillary central incisor periapical", { anchor: "middle" });
   return {
     id: "rdMaxAnt", lec: "rd-anatomy",
     title: "Maxillary incisor periapical",
     caption: "Radiographic Anatomy: the midline of the anterior maxilla on a drawn periapical of the central incisors, five landmarks lettered. Drawn, not a real film.",
-    svg: svg(332, 386, "A drawn periapical radiograph of the maxillary central and lateral incisors, crowns down, with five midline structures lettered A to E.", body),
+    svg: svg(332, 341, "A drawn periapical radiograph of the maxillary central and lateral incisors, crowns down, with five midline structures lettered A to E.", body),
     key: [
       ["A", "Intermaxillary (median) suture: a thin radiolucent line between the central incisors"],
       ["B", "Incisive (nasopalatine) foramen: a round or ovoid radiolucency between the central incisor roots"],

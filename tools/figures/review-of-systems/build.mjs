@@ -67,8 +67,8 @@ if (process.argv.includes("--check")) {
 }
 
 if (process.argv.includes("--preview")) {
-  /* a contact sheet on the engine's stylesheet: each figure as a question shows it (440 wide) and as a phone does (330),
-     its key open, in both themes */
+  /* a contact sheet on the engine's stylesheet: each figure as a question shows it above the stem (440 wide) and as the
+     explanation shows it after answering, at a phone's width (330), its key open, in both themes */
   mkdirSync(join(HERE, "dist"), { recursive: true });
   const only = process.argv.find((a) => a.startsWith("--only="));
   const ids = only ? only.slice(7).split(",") : null;
@@ -77,7 +77,7 @@ if (process.argv.includes("--preview")) {
     const cards = FIGURES.filter((f) => !ids || ids.includes(f.id)).map((f) => {
       const one = () => f.svg.replace(/__U__/g, "p" + (++n) + "-");
       return `<section class="sheet" id="${f.id}"><h2>${esc(f.title)} <small>${f.id} · ${f.lec}</small></h2><p class="cap">${esc(f.caption)}</p>` +
-        `<div class="row"><figure class="qfig">${one()}</figure><figure class="qfig phone">${one()}</figure></div>` +
+        `<div class="row"><figure class="qfig">${one()}</figure><figure class="qfig qfig-after phone">${one()}</figure></div>` +
         `<dl class="key">${f.key.map((k) => `<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`).join("")}</dl></section>`;
     }).join("");
     writeFileSync(join(HERE, "dist", `sheet-${theme}.html`), `<!doctype html><html lang="en" class="shx" data-hx-hub="review-of-systems" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review of Systems figures</title><link rel="stylesheet" href="../../../../widget/site.bundle.css"><style>
