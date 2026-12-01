@@ -33,7 +33,7 @@
     ".sh-tour-dim{position:fixed; inset:0; z-index:20000; background:rgba(8,14,18,.55); pointer-events:none; transition:clip-path .3s ease;}",
     ".sh-tour-dim[hidden]{display:none;}",
     "html.sh-tour-follow .sh-tour-dim, html.sh-tour-follow .sh-tour-spot, html.sh-tour-follow .sh-tour{transition:none;}",   /* while the page scrolls: stick to the part, don't trail it */
-    "html.sh-touring .survey, html.sh-touring .sh-reply{visibility:hidden;}",     /* an open survey or reply card steps aside */
+    "html.sh-touring .survey, html.sh-touring .sh-reply, html.sh-touring .sh-reply-scrim{visibility:hidden;}",     /* an open survey or reply card steps aside */
     ".sh-tour-spot{position:fixed; z-index:20001; border-radius:14px; pointer-events:none; box-shadow:0 0 0 2px var(--focus, var(--accent,#2F6FD6));",
     "  transition:left .3s ease, top .3s ease, width .3s ease, height .3s ease, opacity .2s;}",
     ".sh-tour-spot[hidden]{display:block; opacity:0;}",

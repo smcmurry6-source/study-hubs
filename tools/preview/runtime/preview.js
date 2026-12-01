@@ -1246,6 +1246,16 @@
     }
     return null;
   }
+  /* the bootstrap's ideas_new (migration_v107, sh_ideas_new): the newest three on the board from the last 14 days that
+     someone else posted, for the new-idea notice (widget/replies.js). A device's first look only notes them, as on the
+     live site, so a preview shows the notice once sh_idea_seen leaves one out (in the console:
+     localStorage.setItem("sh_idea_seen", "[]"), then reload). */
+  function ideaNew(v, t){
+    return ideaAll(t).filter(function(r){ return !r.hidden && r.source !== "starter" && ["open", "considering", "planned"].indexOf(r.status) >= 0 &&
+        t - Date.parse(r.at) < 14 * 864e5 && !(v && r.visitor === v); })
+      .sort(function(x, y){ return x.at < y.at ? 1 : x.at > y.at ? -1 : y.id - x.id; }).slice(0, 3)
+      .map(function(r){ return { id: r.id, title: r.title, body: r.body, name: r.name, hub: r.hub, category: r.category, source: r.source, status: r.status, at: r.at }; });
+  }
   function ideaNotes(v){ ideaDb(); return v === db.visitor ? db.ideaNotes.map(function(n){ return { kind: "idea", id: n.id, hub: n.hub, title: n.title, note: n.status, message: n.note, at: n.at, seen: !!n.seen, expires_at: null, outcome: null }; }) : []; }
   /* the admin page's Idea board: every idea with its votes and reports, hide and restore, a status with one line on why */
   function ideaAdmin(fn, a, t){
@@ -1603,6 +1613,7 @@
         if (!r.is_me && FAKE_FLAIR[r.display_name]) o2.flair = FAKE_FLAIR[r.display_name];
         return o2; });
       else if (d2 && d2.rank) { d2.rank = profile2(v); if (Array.isArray(d2.inbox)) d2.inbox = d2.inbox.concat(ideaNotes(v)); d2.shop = shop2(v);
+        if (fn === "get_widget_bootstrap_v2") d2.ideas_new = ideaNew(v, t);
         if (Array.isArray(d2.pet_days)) d2.pet_days = petDays2(t); }
       return { data: d2 };
     }

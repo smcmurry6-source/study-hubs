@@ -40,6 +40,31 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   Dental Anatomy explanations). `LESSONS.md` refreshed (the class's Monday, the 52 fixed keys still holding, the bank-order lean back
   with 19 newcomers, still no mock taken, the game economy with 112 new pieces); two inbox lines: the notes' own tables aren't read by
   search or "Open this in the notes" and have no Cover the answers (Sam's call), and a plain question beside `hn-itf-15`.
+- **2026-12-01 (The new-idea notice, Claude Code, #598, `migration_v107.sql` applied)** — Sam: "If someone posts a new idea on the
+  idea board, it should send a notice to every user the first time that they come back ... show the idea, and also a button
+  to jump to the idea board. Have the pop up match current styles." **The server** (`migration_v107.sql`, applied at 14:34 UTC through the connector
+  just before the merge, md5-checked before and after, in `supabase/schema.sql`): `sh_ideas_new(p_visitor)`, a helper anon can't run, lists the newest three ideas of the
+  last 14 days on the board (not hidden, not a starter, not shipped or not being built) that someone else posted (linked
+  devices are the poster), and `get_widget_bootstrap_v2` carries it as `ideas_new` (v94's body, one key added); no new call,
+  nothing written. **The pop-up** is the notice card every page already has (`widget/replies.js`), after the replies and
+  notices, **in the middle of the screen over a dimmed page** when it has a new idea (Sam, on the first screenshots: "Id
+  rather it be centered on screen"; a modal then: the focus goes in and Tab stays in, a tap on the dimmed page closes it;
+  replies and notices alone stay bottom-right): the board's bulb on its sunny disc, "New on the idea board", the idea drawn as the board's pinned note in its
+  kind's color (`shIdeas.note()`, new in `widget/ideas.js`, styles in `widget/ideas.css`), "1 of n" when there are more,
+  **Got it** / Next and **See the idea board**, which opens the board's New tab on every hub's ideas with that idea lit (a
+  gold ring that fades) and focused: the dashboard's `#ideas` (`shIdeas.show()`), or a hub's `#more/ideas` (the board opens
+  on it when it mounts; `window.shLoadIdeas` in `widget/hub.js` shares the hub's one fetch). Once per device: `sh_idea_seen`
+  on the device; a device's first look only notes what's there, so it's for coming back after an idea is posted (a new
+  device, cleared data or a private window gets none, nor do the performance and accessibility runs). Not in the Inbox. On a
+  hub the pop-up fetches the board's drawings (`widget/hub-art/board.js`, 5 KB) only when it has an idea to show; `ideas.js`
+  is already in `rest.bundle.js`. The dashboard's check-in or survey, which waits for this pop-up, waits for the next visit
+  after someone goes to the board from it (`shReplies.toBoard`, `widget/dash.js`). Board fix on the way: its drawings
+  arriving no longer redraw a board that already has them (`wantArt`). Counts `ideas:popup` and `ideas:popup-board`
+  ([event-taxonomy](vault/reference/event-taxonomy.md)). Tests: `tools/release/xp.js` (ideas_new: newest first, not your
+  own or a linked device's, not hidden, not being built, not past 14 days, no ids; the bootstrap's key list), the RLS
+  expectations (`sh_ideas_new` in `anonNoRun`), `tools/ci/smoke.js` (`ideaNoticeCheck`: first look, the pop-up, escaping,
+  fixed button names, the jump on the dashboard and on a hub, the next visit), the preview's made-up `ideas_new`. Bundles
+  rebuilt, `sw.js` `sh-v88` (#594 took v87), the About page's Idea board entry and Ask Timmy's site help.
 - **2026-12-01 (a bug hunt: the mock's 200 answers at once, and two small ones, Claude Code, #597)** — Sam: "Go bug hunting and fix
   what you find". Looked at: the live database's logs for a day (no errors from pages), every route of Review of Systems and
   the dashboard in a scripted browser, the clock walked through both mocks, the archiving and the new year, the 200-question
