@@ -32,7 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
-- **2026-12-01 (Review of Systems' figures refined, Claude Code)** — Sam: "Use textbooks and outside sources to refine all images and
+- **2026-12-01 (Review of Systems' figures refined, Claude Code, #601)** — Sam: "Use textbooks and outside sources to refine all images and
   figures for accuracy". All 14 figures (#594) were checked against Gray's, Netter's, White and Pharoah's, Wheeler's and other
   sources (dentalcare's radiography courses, Radiopaedia, CBCT and dry-skull studies, cephalometric norms), each build file's header
   now citing what it settled, and 13 were redrawn where they were off. **`hnItf` redone to scale**: the foramen ovale medial to the

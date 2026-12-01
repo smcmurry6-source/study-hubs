@@ -50,7 +50,7 @@ check-in hours: its entry in `hubs.js`.
   ([#594](https://github.com/smcmurry6-source/study-hubs/pull/594)): Radiology `rdErrors`, `rdMaxAnt`, `rdMaxMolar`, `rdMand`,
   `rdPano`; Dental Anatomy `daNumbering`, `daAnomalies`, `daAngle`, `daOcclusal`; Head & Neck `hnSkullBase`, `hnTongue`,
   `hnTrigeminal`, `hnItf`, `hnNeck`. What could come next is on the inbox (Review of Systems' figures, after the first set).
-  **Refined against outside sources on 2026-12-01** (Sam: "Use textbooks and outside sources to refine all images and figures
+  **Refined against outside sources on 2026-12-01** ([#601](https://github.com/smcmurry6-source/study-hubs/pull/601); Sam: "Use textbooks and outside sources to refine all images and figures
   for accuracy"): each build file's header cites its sources and what each settled, so check there before moving a part.
   `hnItf` is drawn to scale (2.4 px a mm, the teeth's): the ovale is meant to sit just in front of the condyle, so the
   branches crowd there; keep that, and don't move the foramen forward again for room. Where a source disagrees with the
