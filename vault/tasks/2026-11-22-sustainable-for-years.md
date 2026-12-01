@@ -100,10 +100,12 @@ they can.
       hash; the widget, the dashboard and the admin page send and read them there, and `migration_v108.sql` passes on what
       older cached pages send, links devices there too and moves the old rows by itself at night
       ([analytics-database](../reference/analytics-database.md)).
-- [ ] Apply `migration_v108.sql` to the class's database once the pull request merges (any hour: it rewrites nothing, and the
+- [x] Apply `migration_v108.sql` to the class's database once the pull request merges (any hour: it rewrites nothing, and the
       move waits for 1 am by itself), then put the `class-db` key's hash on study-hubs-2 before 1 am Central
       ([analytics-database](../reference/analytics-database.md), "The keys"), and in that PR append v108 to
-      `supabase/schema.sql` and take its line out of `supabase/pending-migrations.txt`.
+      `supabase/schema.sql` and take its line out of `supabase/pending-migrations.txt`. Done 2026-12-01 at about 21:48 UTC
+      (3:48 pm Central), after #602 merged: the six bodies md5-checked against the file, the `class-db` hash on study-hubs-2, and
+      both directions tried through the real pg_net (a test event and a key check, both 204).
 - [ ] The morning after: the move finished (`analytics_moves` all done, the five tables empty, `sh-analytics-move` gone),
       study-hubs-2's totals match what the class database held, and the class database's size after (about 50 MB less).
 
