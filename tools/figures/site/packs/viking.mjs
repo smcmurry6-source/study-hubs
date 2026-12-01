@@ -391,12 +391,12 @@ export function pack(T){
         av += FO(D(prof.map(function(q){ return [q[0], yb, az + q[1]]; })), IRON[0], 1.4) + L(D([[2.04, yb, az + .68], [2.88, yb, az + .68]], true), .9, "#FFFFFF", .6) + F(D([[2.1, yb, az], [2.9, yb, az], [2.9, yb, az + .16], [2.1, yb, az + .16]]), IRON[1], .7);
         /* the hammer lying on its face, its handle out over the heel */
         av += inked(D([[1.5, 2.66, az + .86], [2.5, 2.66, az + .86]], true), 1.7, K.woodLight) + box(2.42, 2.5, az + .78, .26, .34, .26, { top: IRON[1], left: IRON[2], right: "#434B56" }, { sw: 1.3, si: .8 });
-        s += T.at(.12, -.05, 0, av);
+        s += T.at(.12, .1, 0, av);
         return s;
       },
       lights: function(){ var c = coalsAt(); return T.glowAt(c[0], c[1] - 2, 13); },
       bits: function(){
-        var c = coalsAt(), x = c[0], y = c[1], a = P(2.57, 2.67, 1.4), s = "";
+        var c = coalsAt(), x = c[0], y = c[1], a = P(2.57, 2.82, 1.4), s = "";
         s += FO("M" + f(x - 5) + " " + f(y - 1) + " q-3.4 -6.4 1.6 -12 q.6 3.4 3 4.6 q.2 -5 3.6 -8 q5 7.4 1.6 15.4 z", "#FF9A3F", .9) + F("M" + f(x - 1.6) + " " + f(y - 1.6) + " q-1.6 -4 1.4 -7.4 q3 3.6 .8 7.4 z", "#FFE27A");
         [[-7, -14, "#FFD23F"], [5, -18, "#FFFFFF"], [-2, -22, "#FFB23F"], [9, -11, "#FFD23F"]].forEach(function(q){ s += T.dmStar(x + q[0], y + q[1], 2.2, q[2], ""); });
         return s + L("M" + f(a[0] + 6) + " " + f(a[1] - 8) + " l3 -3 M" + f(a[0] + 8.4) + " " + f(a[1] - 4.4) + " l4 -1 M" + f(a[0] + 2.4) + " " + f(a[1] - 10) + " l.8 -4", 1.3) + T.dmStar(a[0] + 3, a[1] - 4, 2.6, "#FFFFFF", "");
