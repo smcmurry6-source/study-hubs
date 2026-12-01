@@ -3,7 +3,7 @@
    pastes its source into the files that draw it, so it may use nothing from outside itself but T. Structure:
    packs/thanksgiving.mjs.
 
-   - home:    book-house, a house built of giant hardbacks: four courses of books laid flat and turned crosswise, so each
+   - home:    book-house, a house built of giant hardbacks: three thick courses of books laid flat and turned crosswise, so each
               wall shows colored spines (raised bands, a blank label) in one course and page edges between their covers
               in the next; the door is a book cover with gold corners, a round window and a ribbon bookmark for a pull;
               the roof is one big book laid open, face down, its pages showing at the eaves and across the gable end,
@@ -84,7 +84,7 @@ export function pack(T){
     var nrm = function(k){ var a = c[k], b = c[(k + 1) % 4], ex = b[0] - a[0], ey = b[1] - a[1], l = Math.sqrt(ex * ex + ey * ey); return [ey / l, -ex / l]; };
     var n0 = nrm(0), spine = n0[0] + n0[1] > 0 ? 0 : 2;
     for (i = 0; i < 4; i++){
-      var n = nrm(i); if (n[0] + n[1] <= .03) continue;
+      var n = nrm(i); if (n[0] + n[1] <= .14) continue;
       var a = c[i], b = c[(i + 1) % 4], t = Math.max(0, Math.min(1, .5 + (n[0] - n[1]) * .5)), cc = mix(col.c, col.s, t);
       var pt = function(q, v){ return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q, z + h * v]; }, quad = function(q0, q1, v0, v1){ return D([pt(q0, v0), pt(q1, v0), pt(q1, v1), pt(q0, v1)]); };
       if (i === spine && !pagesOut){
@@ -342,9 +342,10 @@ export function pack(T){
   /* the globe: its middle on the picture, its radius, its tilt */
   var GL = { z: 2.32, r: 15.5, tilt: 23.5 };
   /* the tower of books, bottom to top: length, depth, height, cloth, what's on the spine, fore-edge out */
-  var TW = [[2.5, 1.75, .5, "red", 1], [2.35, 1.7, .42, "mustard", 2], [2.3, 1.6, .46, "blue", 3], [2.15, 1.6, .4, "green", 1, 1], [2.1, 1.5, .46, "purple", 2],
-    [2.0, 1.5, .38, "orange", 3], [1.9, 1.4, .42, "teal", 1], [1.8, 1.35, .4, "pink", 2, 1], [1.7, 1.3, .42, "blue", 1], [1.55, 1.2, .38, "mustard", 3]];
-  function towerAt(i){ var z = 0; for (var k = 0; k < i; k++) z += TW[k][2]; return { x: 1.62 + .05 * i + Math.sin(i * 2.1) * .04, y: 1.85 - .05 * i + Math.cos(i * 1.7) * .04, z: z, a: (-24 + i * 27) * Math.PI / 180 }; }
+  var TW = [[2.5, 1.75, .5, "red", 1], [2.35, 1.7, .42, "mustard", 2], [2.3, 1.6, .46, "blue", 3], [2.15, 1.6, .4, "green", 1], [2.1, 1.5, .46, "purple", 2, 1],
+    [2.0, 1.5, .38, "orange", 3], [1.9, 1.4, .42, "teal", 1], [1.8, 1.35, .4, "pink", 2], [1.7, 1.3, .42, "blue", 1], [1.55, 1.2, .38, "mustard", 3]];
+  var TWA = [-30, -16, -2, 12, 25, 36, 55, 67, 80, 93];
+  function towerAt(i){ var z = 0; for (var k = 0; k < i; k++) z += TW[k][2]; return { x: 1.62 + .05 * i + Math.sin(i * 2.1) * .03, y: 1.85 - .05 * i + Math.cos(i * 1.7) * .03, z: z, a: TWA[i] * Math.PI / 180 }; }
   function owl(x, y, night, snow){
     var b = ["#A9764A", "#855A36", "#F5E6C8"], s = "";
     s += L("M" + f(x - 3) + " " + f(y) + " v2 M" + f(x + 3) + " " + f(y) + " v2", 1.6, "#F59A3E");
@@ -461,11 +462,11 @@ export function pack(T){
         /* two books that never made it onto the pile */
         s += abook(.1, 2.5, 0, .9, .64, .22, BK.teal, "y", 0) + abook(.16, 2.54, .22, .78, .58, .2, BK.orange, "x", 0);
         for (i = 0; i < TW.length; i++){ q = towerAt(i); s += rbook(q.x, q.y, q.z, TW[i][0], TW[i][1], TW[i][2], q.a, BK[TW[i][3]], TW[i][4], TW[i][5], i === TW.length - 1); }
-        /* the ribbon bookmark out of the seventh */
-        q = towerAt(6); var rb = P(q.x + .5, q.y + .62, q.z + .06);
+        /* the ribbon bookmark out of the pages of the eighth, on the end turned left */
+        q = towerAt(7); var rb = P(q.x + TW[7][0] / 2 * Math.cos(q.a) + .02, q.y + TW[7][0] / 2 * Math.sin(q.a) + .02, q.z + TW[7][2] * .55);
         s += FO("M" + f(rb[0] - 1.9) + " " + f(rb[1]) + " h3.8 v13 l-1.9 -2.4 l-1.9 2.4 z", "#E5484D", .9) + L("M" + f(rb[0] - .6) + " " + f(rb[1] + 1) + " v8.6", .7, "#FFB3B5", .9);
-        /* the ladder against it */
-        var top = towerAt(8), la = [[2.66, 3.5, 0], [top.x + .28, top.y + 1.04, top.z - .1]], lb = [[3.4, 2.98, 0], [top.x + 1.02, top.y + .52, top.z - .1]];
+        /* the ladder leans on its right flank, so the spiral shows whole */
+        var top = towerAt(8), la = [[3.5, 1.92, 0], [top.x + .7, top.y + .32, top.z + .2]], lb = [[3.5, 1.32, 0], [top.x + .62, top.y - .28, top.z + .2]];
         var at = function(l, t){ return P(l[0][0] + (l[1][0] - l[0][0]) * t, l[0][1] + (l[1][1] - l[0][1]) * t, l[0][2] + (l[1][2] - l[0][2]) * t); };
         var rails = T.seg(at(la, 0), at(la, 1.06)) + " " + T.seg(at(lb, 0), at(lb, 1.06)), rungs = "";
         for (i = 1; i <= 8; i++) rungs += T.seg(at(la, i / 8.6), at(lb, i / 8.6)) + " ";
