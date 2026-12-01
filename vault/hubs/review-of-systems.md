@@ -50,6 +50,11 @@ check-in hours: its entry in `hubs.js`.
   ([#594](https://github.com/smcmurry6-source/study-hubs/pull/594)): Radiology `rdErrors`, `rdMaxAnt`, `rdMaxMolar`, `rdMand`,
   `rdPano`; Dental Anatomy `daNumbering`, `daAnomalies`, `daAngle`, `daOcclusal`; Head & Neck `hnSkullBase`, `hnTongue`,
   `hnTrigeminal`, `hnItf`, `hnNeck`. What could come next is on the inbox (Review of Systems' figures, after the first set).
+  **Refined against outside sources on 2026-12-01** (Sam: "Use textbooks and outside sources to refine all images and figures
+  for accuracy"): each build file's header cites its sources and what each settled, so check there before moving a part.
+  `hnItf` is drawn to scale (2.4 px a mm, the teeth's): the ovale is meant to sit just in front of the condyle, so the
+  branches crowd there; keep that, and don't move the foramen forward again for room. Where a source disagrees with the
+  notes the figure follows the notes and the PR says so (the panoramic condyle signs are Sam's call, on the inbox).
 - **Art, its own** ([every-hub-gets-its-own-art](../rules/every-hub-gets-its-own-art.md)), in `tools/figures/site/`: violet
   (`#6b46a8`, a hue no other hub has); the emblem is a checklist on a clipboard with a molar in front; the masthead is a desk
   with a heart chart and a lungs chart on the wall, a lightbox holding a periapical film, books, a molar model, a stethoscope,

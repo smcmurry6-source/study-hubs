@@ -70,10 +70,20 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [ ] **Check hubs could fail a change log line over 400 characters** (2026-12-01): After merge skips such a line with only a
   warning (`tools/after-merge/run.js`), so #594's Review of Systems line was never logged and the hub's "Updated" label
   didn't move until a follow-up shortened it. A check in "Check hubs" (next to `tools/after-merge/test.js`) would catch it before the merge.
+- [ ] **Review of Systems: the panoramic condyle signs, Sam's call** (2026-12-01, found refining the figures against outside
+  sources): the notes say chin up makes the condyles ride high or off the film and chin down crowds them toward the edges;
+  dentalcare's panoramic course (CE589) and Peretz 2012 (PMC3296161) say the reverse (chin down: the condyles high or off the
+  top; chin up: off the sides). `rdPano` and `rd-anatomy-57`/`-58` follow the notes, by the rule. If Sam says the sources are
+  right: the notes' table rows, the two questions' explanations and why-lines, `rdPano`'s condyles and its key, in one PR.
+  The other places a source differs from the notes, left as the notes have them unless Sam says otherwise: dilaceration as
+  "about 90° or more" (sources: any sharp bend, often 20° or more); the nerve to the mylohyoid "just before" the foramen (a
+  review: 13-15 mm above it); the mental foramen "below the second premolar" in the face key (Gray's: between the premolars,
+  which the radiology notes also say); the auriculotemporal's territory.
 - [ ] **Review of Systems' figures, after the first set** (2026-12-01, the figures PR): the figures show only under a lecture's
   notes (`figByLec`); none sits inline next to its paragraph yet (`FIG_PLACE`, `PLACE` in
   `tools/figures/review-of-systems/index.mjs`). Each figure has about two picture questions; more could use the same
-  drawings (each has three to eight lettered parts). The anomalies figure's molar pulps are thin. The Y line of Ennis and
+  drawings (each has three to eight lettered parts). ~~The anomalies figure's molar pulps are thin.~~ (widened with the
+  refinement, 2026-12-01) The Y line of Ennis and
   paralleling against bisecting aren't drawn. The figures aren't anima figures, so the engine's Zoom button doesn't
   reach them: the three molar relationships are small at 390 px.
 - [x] **The dashboard's progress ring reads only this device's copy of the hub** (2026-11-24, found fixing BUG-107; done
