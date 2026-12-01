@@ -225,6 +225,8 @@ async function ideaNoticeCheck(context, where, label){
   if (!(await popup())) problems.push(`${name}: no pop-up for an idea this device wasn't told about`);
   else {
     await page.waitForSelector('.sh-reply .shi-card.shi-pop .shi-pin svg', { timeout: 8000 }).catch(() => {});
+    /* measured once its slide-in (10px, .28s) has finished */
+    await page.evaluate(() => Promise.all(document.querySelector('.sh-reply').getAnimations().map(a => a.finished)).catch(() => {}));
     const pop = await page.evaluate(() => { const r = document.querySelector('.sh-reply'), n = r.querySelector('.shi-card.shi-pop');
       return { label: r.getAttribute('aria-label'), note: !!n, pin: !!(n && n.querySelector('.shi-pin svg')), title: n ? (n.querySelector('.shi-title') || {}).textContent : '',
         markup: r.querySelectorAll('.shi-pop img, .shi-pop .shi-body b, .shi-pop i').length + (window.__idea ? 1 : 0),
