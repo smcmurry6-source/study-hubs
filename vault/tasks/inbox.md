@@ -339,7 +339,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [ ] **Ask Timmy: an exam with no date yet says its note** (2026-11-30, T-09, #585): `supabase/functions/timmy/core.js`'s
   exam facts write "INBDE: date not set" for an exam without `date`; with `core.json`'s `examNote` they could say "INBDE
   ~Aug 2028". Before boards goes live (T-15). A change there redeploys Ask Timmy after its merge (`tools/timmy/test.mjs`).
-- [ ] **Apply `migration_v105.sql`, the rolling answer store** (2026-11-30, T-13, #593): after the merge, at 1-5 am Central,
+- [x] **Apply `migration_v105.sql`, the rolling answer store** (applied 2026-12-01 at about 08:48 UTC, 2:48 am Central, every check below passed, #595) (2026-11-30, T-13, #593): after the merge, at 1-5 am Central,
   by the session handling the merging ([run-sql-on-the-live-database](../how-to/run-sql-on-the-live-database.md)): three
   tables, three new functions, a trigger and fourteen replacements, nothing read or rewritten. Check the fourteen bodies
   before (against `supabase/schema.sql`) and after (against the file), that the three tables have RLS on and no anon access,
