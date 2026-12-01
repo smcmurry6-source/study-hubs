@@ -34,9 +34,28 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   references say days); HPV in "more than 30%" of oropharyngeal cancers (`f2-virology-14`; about 70% in the United States);
   "partial agonists" for butorphanol, nalbuphine and pentazocine (`f2-painrx-19`; boards say mixed agonist-antagonists);
   HbA1c control on two scales (Heme & Endo: above 7% poor; Emergencies' lecture: 7 good, 8.5-10 fair, over 10 poor).
-  **Could be better, not wrong:** `em-cardiac-17`'s INR choices (2.4 against 4.6, 5.2, 6.0) never test the 3.5 line;
-  `ns-sens-14`'s distractors are easy; `da-tmj-16` nearly repeats `da-anomalies-11`; three Dental Anatomy explanations
-  mention a class guide that disagrees.
+  **A middle way for any of the changed ones** (2026-11-30, #584): keep the current fact and name the course's version in
+  the explanation, as #584 did for the wait after an MI, the INR limit and choking (`em-airway-01`, `-02`) and for HbA1c's
+  two scales (`em-loc-05`). The "could be better, not wrong" part of this line was done in #584 (the line below).
+- [x] **Review of Systems: the full read's "could be better, not wrong"** (#584): `em-cardiac-17` now asks for the highest
+  INR by current guidance over 2.5, 3.0, 3.5 and 4.5, the lecture's 2.5 and 3 among them; `ns-sens-14`'s distractors are the
+  pain pathway's own stops (VPL, the postcentral gyrus) and the dorsal column nuclei; `da-tmj-16` is a toothbrush-abrasion
+  case, no longer a second bulimia erosion case; `da-numbering-08`, `-15` and `da-anomalies-12` teach the fact without the
+  class guide.
+- [x] **The site evaluation's two Review of Systems boxes, once #578 is on `main`** (2026-11-30, #584): #578 merged
+  first, so #584 ticked its part in the note (`2026-11-27-site-evaluation.md`, section 2) itself. Still open there, as
+  boxes of that note: `rd-geometry-02` and `rd-anatomy-08` (Radiology), `rd-biosafety-08` and `om-caries-08` against
+  current guidance (those four done in #592), and one human spot-check per guide-sourced course.
+- [ ] **Review of Systems: Ethics and Evidence-Based Dentistry are the thinnest courses for their mock weight now**
+  (2026-11-30, #592): 36 questions each for 10 mock slots (3.6 a slot), against about 5 to 13 for the other courses since
+  Oral Micro and Radiology went to 85 and 84 (about 6). Bring each to about 60, as the site evaluation's "Depth follows
+  what sources there were" box asked for Oral Micro and Radiology ([the note](2026-11-27-site-evaluation.md)), with
+  build-a-hub's key read before it ships.
+- [ ] **Review of Systems: five Radiology items follow a classmate's practice test closely. Sam's call** (2026-11-30, found
+  drafting #592): `rd-physics-05`, `-06`, `-07`, `-12` and `rd-biosafety-07`, written when the hub was built, are close to
+  items in a classmate's practice test in Sam's Drive. It is a classmate's study material, not a graded quiz, so no rule is
+  broken, but the hub's sources are meant to give topics, not items. Reword them in new wording (ids and keys kept), or
+  leave them?
 - [x] **The dashboard's progress ring reads only this device's copy of the hub** (2026-11-24, found fixing BUG-107; done
   in #564: the bootstrap brought no answers to the dashboard, which asked for no hub, so it now asks for the open tab's hub
   when this device has none of it, and draws the ring from those answers):
@@ -116,12 +135,23 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   `redeem_link_code` runs a rebuild under anon's 3 s `statement_timeout`, so time one rebuild of a heavy visitor (read-only:
   inside a transaction that rolls back, under `set local statement_timeout`, while the class is quiet) or look for
   `redeem_link_code` timeouts in the Postgres logs. A lead, not a confirmed bug.
-- [ ] **Link my devices says "That code didn't work" when the server ran out of time** (2026-11-25, found in #563): both
+- [x] **Link my devices says "That code didn't work" when the server ran out of time** (2026-11-25, found in #563; done in #589: a failed call says "The server was slow just now, so nothing changed. Try the same code again in a minute." and counts as `busy`): both
   callers (`widget/ranks-hub.js`'s Link my devices and `widget/linkask.js`'s "Is this your other device?") turn a failed
   call into null, so a call the database stopped (anon's 3 s, a busy spell) reads as a wrong code and the person makes a
   fresh one. After a timeout the code still works (the whole call rolls back, the code's delete with it). Tell the two
   apart: on an error, something like "The server was slow just now. Try the same code again in a minute.", and a
   `link:busy` / `link-ask:busy` event instead of `fail` ([event-taxonomy](../reference/event-taxonomy.md)'s `link` row too).
+- [ ] **Two more dialogs say `aria-modal` without holding focus** (2026-11-30, found in #589, which fixed the five the evaluation
+  named): the dashboard's name window and Settings (`dialog()` in `widget/dash.js`: focus goes in and comes back, but Tab
+  walks out to the page) and Ask Timmy on a phone (`widget/ask.js` sets `aria-modal` true under 640 px, and nothing keeps
+  Tab in the panel). The same few lines as #589's (Tab and Shift+Tab go round the dialog's own controls).
+- [ ] **After a tour, focus lands on the page, not on "Take the tour"** (2026-11-30, seen in #589, the same on `main`): a hub's
+  tour gives focus back to More's "Take the tour", which is gone by then (putting the hub back on More draws the page
+  again), and the dashboard's tour to `#tourBtn`, hidden in the closed menu. A keyboard user starts again from the top.
+  Focus the redrawn button (`[data-tour]`) or the menu button (`#menuBtn`).
+- [ ] **`#more/arcade` on a hub without an arcade says "Couldn't load the arcade. Check your connection."** (2026-11-30, seen in
+  #589): Review of Systems has no `content/arcade.js`, so a typed or old link to its arcade blames the connection. Send it
+  to More, as an unknown `#more/<page>` does.
 - [ ] **Read Link my devices' times a week after `migration_v103` is applied** (2026-11-25, #563): before it, the 7 links
   that finished from 2026-11-18 took 2.0 s on average (2.7 s at most) and the logs held 24 timeouts. A week after: the
   week's calls and mean time (`select calls, total_exec_time, max_exec_time from extensions.pg_stat_statements where
@@ -212,7 +242,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   ever, none since 11-24).
 - [x] **Cut `widget/v3.css` to the rules a hub on the engine draws** (2026-11-21, left from #525's restyle fix): about 20 ms of putting the sheet in is still matching its 789 rules against the page, and much of it styled the old single-file pages. A static check finds almost nothing dead yet, because `widget/v3.js` still draws those old parts; once the game layer's last fallbacks are out of `widget/v3.js` (another session, 2026-11-21), find the rules nothing left can draw, drop them, and diff every element's computed style before and after as #525 did. Small gain: do it with the next v3.js cleanup, not on its own. Done (#548): cut to the rules for something a hub on the engine draws: the old pages' launcher, menu, phone bar and More sheet, Settings panel, name badge, top bars, update banner, streak toast, Daily Drill dialog, inbox ribbon, countdown pill, accent swatches, docked boss, lecture pager, class picks and answer marks came out. 107 to 72 KB, 826 to 543 style rules (928 to 616 selectors), 46 to 31 `@keyframes` (every one left is used); nothing new on `:root`. Putting the sheet in on the slow phone (CPU 4x, median of 8): about 22 to about 15 ms. Computed styles of every element (and its `::before`, `::after`), 130 states (Home, Notes, Questions after an answer, More and its Settings and Stats, the class stats panel, the name editor, search, Suggest, Report, the inbox; laptop and phone; light, dark by the system and dark set on the page; 130 with a pair meant to add an accent metal, which turned out not to turn it on, because the stubbed data has no rank, so the stored tier fell to 0 and the metal was refused; the metal is gone since, the line after next), about 2.67 million compared: the only differences on anything drawn are what two copies of `main` also differ by (running animations), plus two races of the test itself (the notes' three random check questions, and a "+XP" flight its snapshot cancels), neither from CSS (the trimmed copy against itself: none). Everything else that changed is inside what the engine always hides (the Settings panel, the menu, the launcher row, the name badge and the old ribbon's Inbox and Tour buttons). Left: `widget/v3.js` still builds those parts (the next line), and Sam's call on the accent metal (the line after it).
 - [x] **Take the old pages' parts out of `widget/v3.js`** (2026-11-24, left from the line above, #548): v3.js still builds parts that a hub on the engine hides for good or never opens, and since #548 they have no styles. They are the desktop launcher and its menu (`#shstat-menu`, `.shstat-launchrow`), the name badge (`#shname-badge`), the inbox ribbon and its tour button (`body > .sh-ribbon-inbox`), the old Settings panel (`#shstat-settingspanel`) and the Daily Drill dialog (`widget/drill.js`'s `.sh-drill`; `#drill` goes to `#questions/drill`). It also keeps paths for the old pages: the top-bar fitter for `header.hub-header`, the class picks' paint (`.sh-cp`), the lecture pager, `reserveTopClearance` and `#sh-topbar`, and the streak toast and update banner for a page without `shToast`. `widget/fx.js`'s answer marks (`.qcard-choice`) and countdown pill (`#countdownPill`) look for old markup too. `widget/hub.js` clicks three of the hidden launcher pills to open their panels (`#shstat-search-pill`, `#shstat-stats-pill`, `#shstat-suggest-pill`), so give it a direct call first. Then `widget/hub.css`'s rules that hide those parts (`#shstat-menu, .shstat-launchrow, #sh-topbar, #shname-badge, body > .sh-ribbon-inbox`) and its other selectors for parts that are gone (`.sh-update-toast`, `.shstat-streaktoast`) can go too. Diff every element's computed style before and after, as #548 did. Sam, 2026-11-24: "The cleanup sounds good" ([decisions](../decisions.md)). (#568: all of it, with the hub's Search, Class stats and Suggest called straight (`window.shWidgetPanel`) and the stats panel's rank loaded on `sh:stats-open`; the computed styles of every element on the dashboard and the hub's Home, Notes, Questions, an answered question, the drill, More, Settings, Stats, Search, Suggest, Report and the boards, light, dark and the device's dark, phone and laptop, matched `main`'s, apart from what two runs of `main` differ by, the removed `--sh-head-h` (0px) and the rank pictures' gradient ids. Fixed on the way: the mock card's "See what I missed", BUG-202.)
-- [ ] **Take the old pages' parts out of the rest of the widget** (2026-11-25, left from #568): with v3.js's old parts gone, a few other files still look for them and find nothing, so nothing breaks, but the code is dead. `widget/tour.js` keeps the old single-file hub's steps and their helpers (`launcherOpen()`, the steps for `#sh-ribbon-name`, `.sh-ribbon-inbox` and `#shstat-menu`, `pointAtButton()`'s `#shstat-more-pill`, `#shstat-launch` and `.sh-ribbon-tour`, the `.sh-drill` check), though a hub on the engine gives its own steps (`window.SH_TOUR.steps()`); `widget/linkask.js` waits while `#sh-drill:not([hidden])` is open; `widget/clicks.js` lists `#shstat-settingspanel` among the widget's roots; `widget/eggs.js` looks for `header.hub-header`. `widget/clicks.js`'s daily settings snapshot still records `music` (`sh_pref_music`), a setting nothing has been able to change since 2026-11-05 and nothing plays since #568 (its loops were deleted 2026-11-26); take it out like the font and the metal (its `state:music=…` events; the `state` row in [event-taxonomy](../reference/event-taxonomy.md) names no setting, so it stays as it is). Take them out and check the dashboard's and a hub's tours still run the same, step by step.
+- [x] **Take the old pages' parts out of the rest of the widget** (2026-11-25, left from #568; done in #589, with the arrival question the old pages asked, which no page asks since Sam cut it on 2026-11-05; both tours run the same, step by step): with v3.js's old parts gone, a few other files still look for them and find nothing, so nothing breaks, but the code is dead. `widget/tour.js` keeps the old single-file hub's steps and their helpers (`launcherOpen()`, the steps for `#sh-ribbon-name`, `.sh-ribbon-inbox` and `#shstat-menu`, `pointAtButton()`'s `#shstat-more-pill`, `#shstat-launch` and `.sh-ribbon-tour`, the `.sh-drill` check), though a hub on the engine gives its own steps (`window.SH_TOUR.steps()`); `widget/linkask.js` waits while `#sh-drill:not([hidden])` is open; `widget/clicks.js` lists `#shstat-settingspanel` among the widget's roots; `widget/eggs.js` looks for `header.hub-header`. `widget/clicks.js`'s daily settings snapshot still records `music` (`sh_pref_music`), a setting nothing has been able to change since 2026-11-05 and nothing plays since #568 (its loops were deleted 2026-11-26); take it out like the font and the metal (its `state:music=…` events; the `state` row in [event-taxonomy](../reference/event-taxonomy.md) names no setting, so it stays as it is). Take them out and check the dashboard's and a hub's tours still run the same, step by step.
 - [x] **Sam's call: the study-music loops** (2026-11-25, found in #568): `widget/audio/` (cafe, lo-fi, piano, rain and waves, 9.7 MB) was played only by the old Settings panel's background music, cut from Settings on 2026-11-05 and out of `widget/v3.js` since #568; nothing loads them now. [no-narration-in-the-repo](../rules/no-narration-in-the-repo.md) keeps them as fixed sounds. Delete them (git keeps them, the published site drops 9.7 MB), or keep them for a comeback? Done (#572; Sam, 2026-11-26: "Delete study music loops", [decisions](../decisions.md)): the five loops are deleted, and the public-repo check (`tools/release/secrets.js`) no longer allows media in `widget/audio/`. Git keeps them: `git checkout f5daf2d0 -- widget/audio`.
 - [x] **Sam's call: the accent metal still shows for whoever picked one** (2026-11-24, found in #548): the accent-metal setting was cut on 2026-11-05 ([decisions](../decisions.md)), but `widget/ranks-hub.js` still applies a metal saved on the device before then (`sh_pref_accent`): the hub's accent color in that metal, and its texture on the progress bars. Nothing on a hub can change or clear it now. Keep it as something they earned (the release said the accent metals "come with you"), or stop applying it? #548 kept its rules for what a hub still draws (the progress bars, the archived notice's button). Done (#548; Sam, 2026-11-24: "Accent metal should stop being applied", [decisions](../decisions.md)): nothing applies a metal now, and a hub clears a saved one; `widget/ranks.js`'s metals (`ACCENTS`, `applyAccent`, the texture code), their textures (`assets/tex/`), `tools/make-accent-tex.js`, the swatches in the old Settings panel, v3.css's accent rules and the metal in the daily settings snapshot (`widget/clicks.js`) came out.
 - [x] **Sam's call: a saved font choice still applies** (2026-11-24, found in #548): Font was cut from Settings with the accent metal on 2026-11-05, but `applyFontPref()` in `widget/v3.js` still sets `--font-body` from a font saved on the device before then (`sh_pref_font`), on every hub, and nothing on a hub can change it. Stop it like the metal (clear the saved one)? Background music doesn't come back the same way: it resumes only when the old Settings panel opens, which a hub never does. Done (Sam, 2026-11-24: "For font, stop applying"; [decisions](../decisions.md)): `applyFontPref()` now clears the saved font and leaves `--font-body` to the page, and the font is out of the daily settings snapshot (`widget/clicks.js`).
@@ -282,8 +312,44 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [x] **Boards: the T-06 brief's `--out` command** (2026-11-25, T-07, #562): `docs/boards/tasks/T-06.md` on `claude/boards-hub`
   still says `--out /tmp/boards-medcx/index.html`; since T-07, `--out` takes a folder (`--out /tmp/boards-medcx`, which gets
   `content/` and `game/`). Fix it in the next PR that touches that brief. Fixed with the INBDE-only change (#574).
-- [ ] **Boards: bring T-07's shared-tool changes to `main`** (2026-11-25, #562): on `claude/boards-hub`, `tools/hub-next/build.mjs`
+- [ ] **Boards: T-10 (case sets) is on `main`** (2026-11-30, #590): when `main` is next merged into `claude/boards-hub`,
+  mark T-10 done in `docs/boards/` there (its brief and `NEXT.md`); check that `tools/ci/smoke.js`'s Cases walk comes
+  through that branch's merge whole (it picks the first hub with cases, else one with a lecture of three
+  multiple-choice questions); and once a unit is published with cases, check that `node tools/build-boards.js` passes the
+  engine's `checkCases()` and that the smoke test walks a real boards case. T-14 (mock case blocks) can start now
+  ([boards](../hubs/boards.md)).
+- [x] **Boards: bring T-07's shared-tool changes to `main`** (2026-11-25, #562): on `claude/boards-hub`, `tools/hub-next/build.mjs`
   exports `buildFrom()` and lets a hub whose lectures are all still coming have no questions; `tools/ci/smoke.js` takes its
   one-hub checks from the first hub with questions (`firstHub`); `tools/timmy/test.mjs` picks a hub with published content.
   Each keeps Review of Systems the same. They come to `main` with the boards merge, or sooner in their own PR. Either way,
-  merge them by hand, not by taking one side.
+  merge them by hand, not by taking one side. (#586, with T-08: merged by hand; `LIKELY_SKIP` and `lintBoards` stay on the
+  boards branch, where `"hy": false` takes `LIKELY_SKIP`'s place at its next merge of `main`.)
+- [ ] **Boards: after T-09, on `claude/boards-hub`** (2026-11-30, #585): once `main` is merged into the branch,
+  `hubs/boards/index.html`'s `home.when` ("About August 2028 · dates aren't announced yet") repeats what Home's card now
+  says under the note ("Dates aren't announced yet"): drop it, or say something else there. Mark T-09 done in
+  `docs/boards/NEXT.md`. The smoke test's new "an exam with no date yet" check takes `firstHub` on `main` since #586, as T-07's
+  checks do: keep it so when the merge brings it in (by hand, not by taking one side).
+- [ ] **Ask Timmy: an exam with no date yet says its note** (2026-11-30, T-09, #585): `supabase/functions/timmy/core.js`'s
+  exam facts write "INBDE: date not set" for an exam without `date`; with `core.json`'s `examNote` they could say "INBDE
+  ~Aug 2028". Before boards goes live (T-15). A change there redeploys Ask Timmy after its merge (`tools/timmy/test.mjs`).
+- [ ] **Apply `migration_v105.sql`, the rolling answer store** (2026-11-30, T-13, #593): after the merge, at 1-5 am Central,
+  by the session handling the merging ([run-sql-on-the-live-database](../how-to/run-sql-on-the-live-database.md)): three
+  tables, three new functions, a trigger and fourteen replacements, nothing read or rewritten. Check the fourteen bodies
+  before (against `supabase/schema.sql`) and after (against the file), that the three tables have RLS on and no anon access,
+  and `select sh_retention_run()->'counts'->>'answers_folded'` (0: boards isn't on the site). Then, in that PR: append it to
+  `supabase/schema.sql`, take it off `supabase/pending-migrations.txt`, and tick package 3's box in
+  [the plan for years](2026-11-22-sustainable-for-years.md) and its box in [the engine task](2026-11-22-boards-onto-the-engine.md).
+- [ ] **Boards: after T-13, on `claude/boards-hub`** (2026-11-30, #593): mark T-13 done in `docs/boards/NEXT.md`, with
+  its one change from `docs/boards/tasks/T-13.md`: the answer save reads `item_state` and doesn't write it on every answer
+  (the nightly fold writes it; [game-server](../reference/game-server.md)). Nothing in the branch's files needs to change
+  for it: `rolling_hubs` already lists `boards`.
+- [ ] **A rolling hub's whole history for `get_my_answers`** (2026-11-30, T-13, #593): `get_my_answers` still returns only
+  the answers kept (the last 30 days on boards), so Ask Timmy's "What should I study tonight?" on the dashboard
+  (`widget/ask.js`'s `serverSeen`) misses boards' older tries on a device that hasn't opened the hub, and so does
+  `widget/v3.js`'s fallback (only when `get_my_answers_since` is missing, which it isn't on the live database). Before boards
+  goes live (T-15): read `get_my_answers_since` with no cursor there and add its `items`, as `widget/v3.js` does.
+- [ ] **Boards' page coming down** (about August 2028; 2026-11-30, T-13, #593): a rolling hub is never packed as a down hub
+  (`sh_pack_answers` refuses it), and the recap and retrospective (`get_hub_recap`, `tools/retro.sql`) read its answers, which
+  hold 30 days. First make the recap and run the retrospective with the folded part added (`xp_daily`, `item_state`), then
+  take it off `rolling_hubs` and pack it: `answers_packed` from `item_state` and `xp_daily`, the `roll:` rows renamed
+  `pack:`, as `migration_v96` packs a hub ([game-server](../reference/game-server.md)).

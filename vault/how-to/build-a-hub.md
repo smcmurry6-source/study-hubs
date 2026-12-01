@@ -30,14 +30,31 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
   `widget/hub.bundle.js`. Nothing else goes in the page.
 - **The content**, `hubs/<hub-id>/content/`: `core.json` (lectures with `id`, `num`, `title`, `who`, `status` taught /
   slides / upcoming, `tag`, and `from` when the lecture's line under its title shouldn't read "recording and slides" or
-  "slides only", e.g. "recording only" for a lecture whose slides couldn't be read; `examInfo`, `courseDates`, `likelyTopics`, the mock blueprint (and, if you want it, `mock.likelyShare`, 0-1:
+  "slides only", e.g. "recording only" for a lecture whose slides couldn't be read; `exams` (each with `id`, `label`, `date`,
+  `time`, `closes`; an exam whose date isn't announced yet leaves `date` out, and the hub's `examNote`, such as boards'
+  "INBDE ~Aug 2028", shows on Home's card in place of the countdown, with "Dates aren't announced yet": no check-in, no
+  exam-eve cap in spaced review, and the dates never archive it); `examInfo`, `courseDates` (without any, Home leaves the
+  Course timeline out), `likelyTopics`, the mock blueprint (and, if you want it, `mock.likelyShare`, 0-1:
   about that share of each lecture's mock questions from its High likelihood ones; Occlusion's final used 0.75), `examCounts` if counts per
-  lecture were announced, the podcast), `questions.json` (every question, each with `src` and its `why`),
-  `notes.json` (`full` and `plain`), `study.json` (hints quoted from the recordings, the cram sheet, the Side by side
-  tables and processes, the arcade's sort sets), `figures.js/css` and `arcade.js/css`. **The JSON is the source**: edit
+  lecture were announced, the podcast), `questions.json` (every question, each with `src` and its `why`; optional, for
+  any hub since 2026-11-30: `cue`, a memory hook shown under the verdict after a miss; `fixed: true`, the choices in the
+  order written; `pin: [i]`, those choices always last; `fmt` `"not"` or `"least"`, filed and drawn like `"except"`, the
+  word in capitals; `refs`, fact ids or `https://` links shown as source chips under the explanation),
+  `notes.json` (`full` and `plain`; an element with `data-ref` gets the same chip), `study.json` (hints quoted from the
+  recordings, the cram sheet, the Side by side tables and processes, the arcade's sort sets), `facts.json` (optional:
+  the public part of each cited fact, its source's name, link and date, fetched only when something cites one; the
+  boards converter writes it), `figures.js/css` and `arcade.js/css`. **The JSON is the source**: edit
   it by hand or with a script, then run `node tools/hub-next/build.mjs`, which rebuilds the question index and each
   lecture's High yield and writes the files in one layout (CI's `--check` fails on a stale one). Its header lists every
   file.
+- **Three opt-in settings for the notes** (2026-11-30, for the boards hub, its plan's T-08; a hub without them draws as
+  before): `SH_HUB.notes.levels` names the reading levels and orders them (`{ plain: "Core", full: "Deep dive" }`: the
+  levels it names come first, in its order, and a new reader opens on the first); `"hy": false` in `core.json` turns High
+  yield off (no `likelyTopics`, which the build then refuses; no third level in `notes.json`; no High likelihood toggle or
+  "Most likely questions"; the smoke test asks for no topics); and a question's `sec`, naming a notes section's id (a
+  `<section id>` or an h2 to h4 with an id), gives that section a **Practice this section** button into the bank, filtered
+  to the section (`STATE.ui.qsec`). `tools/ci/smoke.js` checks all three on a fixture made from the first hub, and the
+  button on any hub whose questions have a `sec`.
 - **The engine owns** the frame, Home ([hub-home-page](../rules/hub-home-page.md)), the question card, the bank and its
   filter panel ([question-bank-filter-panel](../rules/question-bank-filter-panel.md)), Learn and Flashcards, the rewards,
   the mock, More and the settings. A hub never copies or patches them: a change for every hub goes in the engine (the
@@ -84,11 +101,20 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
   `minmax(0, 1fr)`, a size from `vw` is from the stage. `tools/ci/smoke.js` opens and starts every game at that size
   and fails on sideways scroll, and checks a visit from the game-over board.
 - **Patient Box cases** go in `core.json`'s `pcases` ([draw-a-patient-box-case](draw-a-patient-box-case.md)).
+- **Case sets** (INBDE-style: one patient, two to six questions in order, feedback after the last; since 2026-11-30) go in
+  `core.json`'s `cases`: `{ "id": "c-…", "box": [["Patient", "Male, 58 years old"], ["Chief complaint", "…"], …], "items":
+  ["<qid>", …] }`, with an optional `title`, `stim` (figure keys drawn under the box) and `pcase` (a drawn Patient Box case
+  from `pcases`, whose rows and figures come first). Each item carries `"case": "<case id>"`, is multiple choice or
+  select-all, and is in one case only; its own `pbox` rows, if any, show under the case's box as "This question adds".
+  `node tools/hub-next/build.mjs` refuses a case that breaks any of that (`checkCases()`). With cases, the bank shows a
+  **Cases** set (`widget/case-sets.js`), and Practice and the other sets show a case's question with its box and "Same
+  patient · 2 of 3"; the mock still draws them one by one, as any question (case blocks are the boards brief T-14).
 
 ## Wire it into the site, in the same PR
 
 - `hubs.js` (the dashboard's hubs, edited by hand): the hub's entry under `hubs` (its class, title, exams and dates,
-  what it covers; `checkinHour` / `archiveHour` when an exam closes late), its class under `classes` if it's new, and
+  what it covers; `checkinHour` / `archiveHour` when an exam closes late; an exam with no date yet: `"exams": []` and
+  `examNote`, which its tab and card read), its class under `classes` if it's new, and
   its short name under `labels`.
 - `sw.js`: the hub in `HUBS`, and bump `VERSION` (`node tools/ci/syntax.js` fails a live engine hub that isn't there).
 - `review/index.html`: `HUB_LABEL`, `HUB_COLOR`, `HUB_TITLE`. `tools/publish-recap.js`: `HUB_COLOR`, `HUB_TITLE`.

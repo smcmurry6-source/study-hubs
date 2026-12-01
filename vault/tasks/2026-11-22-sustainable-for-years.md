@@ -88,6 +88,8 @@ they can.
       days, for question health and paying once), so its storage grows with people × items (about 40 MB at most), not
       with time. The boards build picks how: a boards-only answer path, or folding old attempts into per-item state for
       every hub. Written in [the boards hub note](../hubs/boards.md).
+      Built in #593 (`migration_v105.sql`, T-13): one answer path, and a rolling hub's answers over 30 days old folded
+      into `item_state` and `xp_daily` every night (the Log, 2026-11-30). Ticked in the PR that applies it.
 
 ### 4. The second free database
 
@@ -179,6 +181,21 @@ they can.
   2026-12-31, for the next open box: package 2's compaction once the nightly job has packed the hubs that come due about
   2026-12-19 (about 224,000 answers at 20,000 a night, so until about the end of December). Packages 3 (boards, with the
   boards build's T-13), 4 (parked) and 5's audio repo (when narration comes back) have no date.
+- 2026-11-30: package 3 written (Claude Code, the boards build's T-13, #593): `migration_v105.sql`. One answer path
+  for every hub; a hub in `rolling_hubs` (boards) keeps 30 days of answers whole, and the nightly job (`sh_roll_fold`, after
+  the pack, about 30,000 answers a night) folds each person's older days into `item_state` (a row a person a question:
+  tries, right, first and latest try right, spaced review's run and day, the first right try's pay) and `xp_daily` (a row a
+  person a day), with one `roll:` award row a person, then deletes them. The answer save reads `item_state` rather than
+  writing it (no cost per answer; a first right answer pays 10 once); fourteen readers add the folded part (the migration's
+  header lists them and what still reads 30 days); Link my devices moves both and pays a question both devices first got
+  right once; the history read hands a new phone `items` and `item_days`, which `widget/v3.js` starts spaced review from.
+  On the copy (`tools/release/xp.js` section 22, `retention.js`): every made-up person's numbers, the boards, the admin
+  page, what a device rebuilds from its history and the answer save were the same after the fold, after a rebuild and a
+  second run; Link my devices after the fold gave what it gave before. Measured on a copy with the same 22,000-answer
+  history on two hubs, one rolling: an answer 3.1 ms on the rolling hub against 3.6 ms (fewer rows to count), a rebuild
+  0.13 s against 0.75 s; the fold of 20,000 answers 38 s in one call (the nightly job takes about 30,000 a night). Size:
+  about 35 MB for `item_state` and 10 MB for `xp_daily` at most for boards' class. Applying it (no hub is rolling on the
+  site yet, so the first fold has nothing to do) is the session handling the merging's, at 1-5 am Central.
 
 ## Outcome
 

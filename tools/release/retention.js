@@ -190,7 +190,30 @@ try {
       (select string_agg(row(m.*)::text, ',' order by m.hub) from get_hub_mastery('${v}') m),
       (select string_agg(row(d.*)::text, ',' order by d.d) from get_pet_days_v2('${v}') d),
       (select string_agg(src || ':' || base || ':' || xp, ',' order by src) from xp_award_totals where visitor_id = '${v}'))`);
-  const pack0 = ['pk-G', 'pk-H', 'pk-K'].map(packView);
+  /* v105: a rolling hub ('ret-roll', on rolling_hubs as boards is): rl-M's answers 40, 31, 30 and 5 days back (Central noons),
+     rl-N's 35 days back only; the job folds the days more than 30 back (40 and 31, and all of rl-N's) and keeps the rest */
+  const ROLL = one(`select to_regclass('public.item_state') is not null`) === 't';
+  let roll0 = [], rollDue = 0;
+  if (ROLL) {
+    sql(`
+      insert into rolling_hubs (hub, note) values ('ret-roll', 'retention.js');
+      insert into personal_answers (visitor_id, hub, qid, correct, answered_at)
+        select 'rl-M', 'ret-roll', 'r' || (g % 4), g % 3 <> 0, ${noonCT(40)} + g * interval '30 seconds' from generate_series(1, 22) g;
+      insert into personal_answers (visitor_id, hub, qid, correct, answered_at)
+        select 'rl-M', 'ret-roll', 'r' || (g % 5), g % 2 = 0, ${noonCT(31)} + g * interval '30 seconds' from generate_series(1, 6) g;
+      insert into personal_answers (visitor_id, hub, qid, correct, answered_at)
+        select 'rl-M', 'ret-roll', 'r' || (g % 5), true, ${noonCT(30)} + g * interval '30 seconds' from generate_series(1, 4) g;
+      insert into personal_answers (visitor_id, hub, qid, correct, answered_at)
+        select 'rl-M', 'ret-roll', 'r' || g, g % 2 = 1, ${noonCT(5)} + g * interval '30 seconds' from generate_series(1, 3) g;
+      insert into personal_answers (visitor_id, hub, qid, correct, answered_at)
+        select 'rl-N', 'ret-roll', 'r' || (g % 3), g <> 2, ${noonCT(35)} + g * interval '30 seconds' from generate_series(1, 5) g;
+      insert into answer_xp (answer_id, ctx, kind) select id, 'bank', 'one' from personal_answers where visitor_id in ('rl-M', 'rl-N');
+      select sh_xp_rebuild(array['rl-M', 'rl-N']);
+    `);
+    roll0 = ['rl-M', 'rl-N'].map(packView);
+    rollDue = 22 + 6 + 5;
+  }
+  const pack0 = ['pk-G', 'pk-H', 'pk-K'].map(packView);   /* after every made-up person is in: a rank says "of" how many */
   const wallets = () => one(`select string_agg(v || ':' || sh_wallet(v)::text, ' | ' order by v) from unnest(array['ret-A', 'ret-B', 'yr-C', 'yr-D', 'dn-E', 'dn-F']) v`);
   const wallets0 = wallets();
   const crowns = () => one(`select sh_time_crowns('yr-C') || '/' || sh_time_crowns('yr-D')`);
@@ -212,6 +235,7 @@ try {
   const want = { activity_pings: 430, ui_click_reach: 4, feature_events: 4, activity_hourly_test: testHours, ui_clicks_test: 0, question_flags_ids: 1,
     hub_suggestions_ids: 1, exam_debriefs_ids: 1, survey_declines: 1, survey_answer_ids: 1, ideas_hidden: 1, link_attempts: 1,
     activity_hourly_year: 4, activity_visits_year: 2, question_events_year: 4, insight_cards_kept: 1, question_events_down: 5, answers_packed: 64 };
+  if (ROLL) Object.assign(want, { answers_folded: rollDue, answers_folded_people: 2 });
   for (const k of Object.keys(want)) expect(`dry run counts ${k}`, dry.counts[k], want[k]);
   expect('dry run left the raw pings', one(`select count(*) from activity_pings`), 610);
   expect('dry run logged nothing', one(`select count(*) from retention_runs`), 0);
@@ -316,6 +340,22 @@ try {
   try { sql(`select sh_pack_answers('ret-live', now() - interval '30 days', 100, true)`); } catch (e) { refusedPack = e.message; }
   expect('packing a hub whose page is up is refused', /is not in hubs_down/.test(refusedPack), true);
   notes.push(`packed ${done.counts.answers_packed} answers of a hub down 40 days into ${done.counts.answers_packed_people} summaries (a person with an answer under 30 days old waits); XP, crowns, rank, names, mastery and Timmy's days the same, and after a rebuild`);
+
+  /* v105: the rolling hub's answers more than 30 days old folded; nobody's numbers move; a rebuild gives the same */
+  if (ROLL) {
+    expect('the rolling hub: answers kept (rl-M\'s 30 and 5 days back)', one(`select string_agg(distinct visitor_id, ',') || '/' || count(*) from personal_answers where hub = 'ret-roll'`), 'rl-M/7');
+    expect('item_state and xp_daily hold the folded answers', one(`select (select sum(answers) from item_state where hub = 'ret-roll') || '/' || (select sum(n) || '/' || count(*) from xp_daily where hub = 'ret-roll')`), `${rollDue}/${rollDue}/3`);
+    expect('one award row a person for them', one(`select string_agg(visitor_id || ':' || key, ',' order by visitor_id) from xp_awards where src = 'answer' and hub = 'ret-roll' and key like 'roll:%'`), 'rl-M:roll:ret-roll:rl-M,rl-N:roll:ret-roll:rl-N');
+    ['rl-M', 'rl-N'].forEach((v, i) => expect(`${v}: XP, crowns, rank, first answer, name, mastery, Timmy's days, award totals the same after the fold`, packView(v), roll0[i]));
+    sql(`select sh_xp_rebuild(array['rl-M', 'rl-N'])`);
+    ['rl-M', 'rl-N'].forEach((v, i) => expect(`${v}: the same after a rebuild too`, packView(v), roll0[i]));
+    expect('the rolling hub is never packed as a down hub, and its question health is kept', one(`select count(*) from answers_packed where hub = 'ret-roll'`), 0);
+    for (const t of ['rolling_hubs', 'item_state', 'xp_daily']) {
+      expect(`${t} has row-level security`, one(`select relrowsecurity from pg_class where oid = 'public.${t}'::regclass`), 't');
+      expect(`anon can't read ${t}`, one(`select has_table_privilege('anon', 'public.${t}', 'select')`), 'f');
+    }
+    notes.push(`folded ${done.counts.answers_folded} answers of a rolling hub, ${done.counts.answers_folded_people} people's days more than 30 days back; XP, crowns, rank, mastery and Timmy's days the same, and after a rebuild`);
+  } else problems.push('migration_v105 (the rolling answer store) is not in the schema or the pending list');
 
   /* a second run removes nothing */
   const again = JSON.parse(one(`select sh_retention_run(true)::text`));

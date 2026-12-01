@@ -40,7 +40,7 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
   and **Tea party** (`teaparty`; no sugar in it, Timmy is a tooth).
 - **Each one** like the first eleven: a Legendary home, an Epic scene, outfits Common / Uncommon / Rare, yard pieces
   Uncommon / Rare / Epic, priced inside the bands at 12,350-14,100 crowns a collection (the first eleven: 12,000-14,500).
-- **The server:** `migration_v105.sql`, 72 rows into `shop_items` with their `collection`, generated from
+- **The server:** `migration_v106.sql`, 72 rows into `shop_items` with their `collection`, generated from
   `allCollectionItems()`, and `shop_items_collection_check` widened to the twenty keys. No function changes. Applied after
   the merge, once the site has published the drawings.
 - **The client:** nothing but the built kit. The Collections view, the customizer and the shop read the kit's list.
@@ -54,15 +54,15 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
 - [ ] A second agent's polish pass over all nine packs (Sam: "Have subagent do a second pass for polishing and perfecting
   the art")
 - [ ] `node tools/figures/site/build.mjs` and `--check`; the generated files committed
-- [ ] `migration_v105.sql` tested on a throwaway copy (`node tools/release/xp.js`), the fast checks and the smoke test pass
+- [ ] `migration_v106.sql` tested on a throwaway copy (`node tools/release/xp.js`), the fast checks and the smoke test pass
 - [ ] Contact sheets of all nine sent to Sam; Sam's look and "merge"
-- [ ] After the merge, once the drawings are live: `migration_v105.sql` applied through the connector, appended to
+- [ ] After the merge, once the drawings are live: `migration_v106.sql` applied through the connector, appended to
   `supabase/schema.sql` and its line taken out of `supabase/pending-migrations.txt` (a small follow-up PR)
 - [ ] About page, Ask Timmy's site help, game-server, `DEPLOY_NOTES.md`, the changelog line, this note's Outcome
 
 ## Log
 
-- 2026-11-30: planned and started (Claude Code): `sets.mjs`, `migration_v105.sql` and the tests first; the nine packs
+- 2026-11-30: planned and started (Claude Code): `sets.mjs`, `migration_v106.sql` and the tests first; the nine packs
   drawn in parallel, each by its own agent.
 
 ## Outcome

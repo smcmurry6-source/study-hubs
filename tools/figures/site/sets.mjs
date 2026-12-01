@@ -168,7 +168,7 @@ export const COLLECTIONS = [
     ["clubhouse", "Ballpark clubhouse", 5500], ["ballpark-lights", "Ballpark under the lights", 2400],
     [["baseball-cap", "Baseball cap", 120], ["catchers-mitt", "Catcher's mitt", 300], ["pinstripes", "Pinstripe uniform", 850]],
     [["popcorn-cart", "Popcorn cart", 400], ["batting-cage", "Batting cage", 900], ["scoreboard", "Old scoreboard", 2200]]) },
-  /* nine more (Sam, 2026-11-30: "Add 9 more timmy collections"; migration_v105.sql) */
+  /* nine more (Sam, 2026-11-30: "Add 9 more timmy collections"; migration_v106.sql) */
   { k: "egypt", n: "Ancient Egypt", note: "A pyramid to live in, the Nile at sunset and a sphinx with a perfect smile", items: collection(
     ["pyramid-house", "Pyramid house", 6500], ["nile-sunset", "The Nile at sunset", 2400],
     [["scarab-collar", "Scarab collar", 150], ["pharaoh-headdress", "Pharaoh's headdress", 400], ["pharaoh-robes", "Pharaoh's crown, crook and flail", 950]],

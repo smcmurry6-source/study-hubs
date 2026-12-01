@@ -319,7 +319,15 @@
         '<div class="sh-inbox-list"><div class="sh-inbox-empty">Loading…</div></div></div>';
       document.body.appendChild(wrap);
       function close(){ wrap.remove(); document.removeEventListener("keydown", onKey); try { if (opener && opener.focus) opener.focus(); } catch (e) {} }
-      function onKey(e){ if (e.key === "Escape") close(); }
+      function onKey(e){
+        if (e.key === "Escape") { close(); return; }
+        /* it says aria-modal: Tab and Shift+Tab go round its own controls (a survey in it has its own) */
+        if (e.key !== "Tab") return;
+        var card = wrap.querySelector(".sh-inbox-card"), a = document.activeElement;
+        var f = [].filter.call(card.querySelectorAll("button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])"), function(x){ return !x.disabled && x.getClientRects().length; });
+        if (!f.length) return;
+        if (!card.contains(a) || (e.shiftKey ? a === f[0] : a === f[f.length - 1])) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+      }
       document.addEventListener("keydown", onKey);
       wrap.addEventListener("click", function(e){ if (e.target === wrap) close(); });
       wrap.querySelector(".sh-reply-x").addEventListener("click", close);

@@ -29,7 +29,7 @@ collection on a card. To add one: add it to `COLLECTIONS`, its rows to a migrati
 `tools/release/xp.js` checks, and its counts of rows and collections go up with it), and draw its pack. The rows name their
 collection (`shop_items.collection`), and `shop_items_collection_check` lists every key, so the migration drops and adds it
 with the new key in; `migration_v104.sql` (five at once, 2026-11-29) is the example
-(`migration_v105.sql`, nine at once, was generated from `allCollectionItems()` the same way). Add the key to the smoke test's list of
+(`migration_v106.sql`, nine at once, was generated from `allCollectionItems()` the same way). Add the key to the smoke test's list of
 set files that mustn't load (`tools/ci/smoke.js`, the desert check) too. The Collections view and the customizer read the
 kit's list, so no page code changes. A pack outfit that covers Timmy's eyes says `noLoupes: true`.
 **A rare costume** is in `COSTUMES` (`sets.mjs`), drawn in `place.mjs`'s `OUTFITS` (`costume: true`, three lines), and named
