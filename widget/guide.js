@@ -87,7 +87,7 @@
         track("notes:report"); if (window.shOpenFlag) window.shOpenFlag({ lec: "guide", label: I.title }); else toast("The report form is still loading. Try again in a moment.", "wait");
       }); });
       HX.wireLecLinks(el);
-      $$("[data-gdall]", el).forEach(function(a){ a.addEventListener("click", function(){ var U = STATE.ui; U.qset = ""; U.qlec = "all"; U.qstatus = "all"; U.qlikely = GT[0]; U.qfmt = "all"; U.qsrc = "all"; HX.saveState(); track("notes:practice-guide-all"); }); });
+      $$("[data-gdall]", el).forEach(function(a){ a.addEventListener("click", function(){ var U = STATE.ui; U.qset = ""; U.qlec = "all"; U.qstatus = "all"; U.qlikely = GT[0]; U.qfmt = "all"; U.qsrc = "all"; U.qsec = ""; HX.saveState(); track("notes:practice-guide-all"); }); });
       track("notes:guide");
     }
     return { ready: ready, entry: entry, pick: pick, draw: draw };

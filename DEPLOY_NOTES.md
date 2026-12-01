@@ -45,7 +45,78 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   kept with the device's copy. Tests: `tools/release/xp.js` section 22, `tools/release/retention.js`. Docs: game-server,
   analytics-retention, the boards hub note, the About page's "What the hubs record" (and Ask Timmy's site help), the lessons
   audit's check-in query (adds `xp_daily`). Nothing changes for students until boards goes live.
-
+- **2026-11-30 (Widget tidy-up and small bugs, Claude Code, #589)** — The package from the to-do list. **Link my devices**
+  (`widget/linkask.js`, and Class stats' rank card in `widget/ranks-hub.js`) tells a call that failed (anon's 3 s, a busy spell,
+  no signal) from a code the server said no to: the first says "The server was slow just now, so nothing changed. Try the
+  same code again in a minute." and counts as `link:busy` / `link-ask:busy` (the whole redeem rolls back, so the code still
+  works); only the second says "That code didn't work". **The old pages' parts out of the rest of the widget:**
+  `widget/tour.js` 483 to 278 lines (the old single-file hub's steps and their helpers, the launcher, the mode and Compendium
+  tab restore, and the question on arrival with its note at the Tour button, which only the old pages asked: Sam cut it on
+  2026-11-05, so `sh_tour` / `sh_tour_hub` are no longer written; both pages' own steps and the hub's tab restore stay),
+  `widget/linkask.js`'s wait for the drill dialog, `widget/clicks.js`'s `#shstat-settingspanel` root and its `state:music`
+  snapshot, `widget/eggs.js`'s dock in an old hub's `header.hub-header` (the boss's band under `#hxBar` / `#hxStrip` is all
+  that's left). Both tours, laptop and phone, step by step on `main` and the branch: the same titles, counts, spotlights,
+  pages and end state. **Small bugs from the evaluation (#578):** `#notes/constructor` (or `toString`, `__proto__`) drew a
+  "Lundefined" lecture: `widget/hub.js`'s lookups by id have no prototype now, so it opens your last lecture, like any
+  unknown id; the hub search's snippet escaped first and marked after, so "gt" or "39" showed `&gt;` and `&#39;`: it marks
+  the words in the text and escapes each piece (`widget/v3.js`); five dialogs that said `aria-modal` let Tab walk out
+  (Link my devices and "Is this your other device?", the inbox, the name window, Timmy's checkup, the mastery medals):
+  each keeps Tab and Shift+Tab on its own controls, takes focus when it opens and gives it back when it closes, and
+  Timmy's checkup is named by its heading. Bundles rebuilt, `sw.js` `sh-v85` (#590 took v84), the About page's Link my devices entry and
+  Ask Timmy's site help. Left, in [the inbox](vault/tasks/inbox.md): two more dialogs with the same bug (the dashboard's
+  name window and Settings, Ask Timmy on a phone), focus after a tour and `#more/arcade` on a hub without one; in [the
+  evaluation](vault/tasks/2026-11-27-site-evaluation.md), its other two small bugs.
+- **2026-11-30 (the engine: case sets, the boards brief T-10, Claude Code, #590)** — INBDE-style case sets on the hub
+  engine, **off by default**: only a hub whose `core.json` has `cases` shows them, and no hub on `main` does yet (the
+  boards hub will be the first; [the task](vault/tasks/2026-11-22-boards-onto-the-engine.md)). A case is one patient box
+  (`box` rows, optional `stim` figures or a drawn `pcase`) and two to six questions that carry `case`
+  ([build-a-hub](vault/how-to/build-a-hub.md); `checkCases()` in `tools/hub-next/build.mjs` refuses a broken one).
+  **On any card** a case's question shows the case's box and "Same patient · n of m" (`pboxHTML` in `widget/hub-bank.js`).
+  **The Cases set** (`#questions/cases`, `widget/case-sets.js` + `.css`, fetched when it first opens, precached by `sw.js`,
+  `VERSION` sh-v84): a list of cases, then one at a time, in order. The card is held (`hold`: a pick, no answer, no
+  feedback), the pick and the card's shown wording, statement order and choice order are kept in `STATE.cases`, and Finish
+  replays every pick through the one answer path (`ctx` `case`, one answered event each, nothing heard or shown before),
+  then shows the score, XP and each question with its explanation. A done case's review records nothing; Do it again starts
+  it fresh. On a phone the box folds to one line from question 2, and the filter panel is off while a case is open (#81's
+  question 1 at 1,300 px is now at about 620). Question health leaves held cards alone and gives a case's answer the held
+  card's reading time (`widget/qhealth.js`); Ask Timmy gets the case's box with the question (`withCaseBox` in
+  `supabase/functions/timmy/core.js`); the section is `compendium/bank/cases` (`sh_surface`: `bank`) and the events
+  `bank:case-*` ([event-taxonomy](vault/reference/event-taxonomy.md)). `tools/ci/smoke.js` walks a case (a made-up one on
+  the first hub until one has its own); the About page has a Cases entry. No migration: `record_answer_v2` took `case`
+  already. T-14 (the mock's case blocks) can start.
+- **2026-11-30 (the question card: source chips, fixed and pinned choices, NOT/LEAST, the cue; boards T-11, Claude Code, #587)** —
+  The boards engine plan's T-11 (`docs/boards/tasks/T-11.md` on `claude/boards-hub`), into `main`, off by default: a hub
+  whose questions don't use the fields draws exactly as before (Review of Systems uses none). **Source chips:** a question's
+  `refs` (fact ids or `https://` links) show under its explanation as chips, the source's short name and year, each a link
+  that opens a new tab (the card, the mock's review, Learn and Flashcards); an element of the notes with `data-ref` gets the
+  same chip, inside a `data-sh-noread` part so Listen, the highlighter and the folds read the notes as before.
+  `content/facts.json` (optional, the shape `tools/build-boards.js` writes, or a plain `{ id: { name, url, date } }`) is
+  fetched only when something cites a fact (`needFacts()`, `refsHTML()`, `notesRefs()` in `widget/hub.js`); a tap counts as
+  `src=card` or `src=notes`, never by source. **The card's order** (`arranged()` in `widget/hub-bank.js`): `fixed: true`
+  keeps the authored order, `pin: [i]` keeps those choices last; one-choice and select-all cards, the mock, Flashcards and the
+  arcade's dealer (`widget/games.js`). The recorded pick is still the authored index, so the answer keys don't change
+  (`tools/xp/keys.js`, tested). **NOT and LEAST** (`fmt: "not"`, `"least"`) work like EXCEPT: the bank's type filter
+  files them under its EXCEPT chip ("EXCEPT / NOT / LEAST" on a hub with a LEAST question) and a stem with the word only in
+  lower case gets its last one capitalized. **The cue** ("Remember it") moved from under the explanation to right under the
+  verdict, after a miss only, and shows in the mock's review too. **Ask Timmy** says when the choices are in a fixed order or
+  one stays last (`questionText()`, tested in `tools/timmy/test.mjs`). **New check:** `node tools/ci/card.js` (in "Check
+  hubs", the desktop smoke job): a made-up hub served from memory, chips, 20 renders of the order, NOT/LEAST, the cue after a
+  miss only, and Review of Systems with no `facts.json` fetched. Bundles rebuilt.
+- **2026-11-30 (Boards T-08 on `main`: the reading levels' names, High yield off, Practice this section, #586, Claude Code)** —
+  The boards plan's first engine brief (`docs/boards/tasks/T-08.md` on `claude/boards-hub`), into `main` and off by default
+  (the plan's question 1), with T-07's shared-tool changes merged by hand (the inbox line). **Three opt-in settings, each a
+  no-op without it:** `SH_HUB.notes.levels` names the reading levels and orders them, a new reader opening on the first
+  (boards: Core, then Deep dive); `core.json`'s `"hy": false` turns High yield off (`tools/hub-next/build.mjs` writes no `hy`
+  or `hyAudio` and refuses `likelyTopics`; the page offers no High yield button, High likelihood toggle or "Most likely
+  questions"); and a notes `<section>` or h2 to h4 whose id is a question's `sec` ends with **Practice this section (n)**,
+  which opens the bank on that section's questions through the panel's own filters (`STATE.ui.qsec`, a removable tag;
+  `notes:practice-section`). **From T-07:** `buildFrom()` in `tools/hub-next/build.mjs` (and a hub with no taught lecture
+  may have no questions), `firstHub` and the SH_EXPORT and Ask Timmy guards in `tools/ci/smoke.js`, a published hub in
+  `tools/timmy/test.mjs`; `LIKELY_SKIP` and `lintBoards` stay on the boards branch (`"hy": false` replaces `LIKELY_SKIP` on
+  `main`). `tools/ci/smoke.js` walks a fixture made from Review of Systems with all three on and checks the button on any
+  hub that has one. Review of Systems draws the same as before (10 screens compared with `main`, the class's data stubbed,
+  time and randomness pinned). Bundles rebuilt; the About page's Notes entry; Ask Timmy's site help rebuilt. Left: the
+  boards side, at the branch's next merge of `main` ([the task](vault/tasks/2026-11-22-boards-onto-the-engine.md)).
 - **2026-11-30 (Review of Systems: Oral Micro and Radiology deepened, Claude Code, #592)** — from `/backlog`, the site
   evaluation's "Depth follows what sources there were" ([the note](vault/tasks/2026-11-27-site-evaluation.md)). **85 new
   questions**: Oral Microbiology 40 → 85 (`om-caries-16..30`, `om-perendo-14..28`, `om-viral-13..27`) and Radiology 44 → 84

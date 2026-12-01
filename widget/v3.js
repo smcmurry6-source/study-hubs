@@ -987,7 +987,13 @@
     try { document.dispatchEvent(new CustomEvent("sh:name", { detail: { name: "" } })); } catch (e) {}
   }
   var nameDlg = null, nameBack = null;
-  function closeNameEditor(){ if (nameDlg) { nameDlg.remove(); nameDlg = null; } }
+  /* back to what opened it, unless focus already went somewhere else (Link my devices takes it from the name window) */
+  function closeNameEditor(){
+    if (!nameDlg) return;
+    var had = nameDlg.contains(document.activeElement);
+    nameDlg.remove(); nameDlg = null;
+    try { if (had && nameBack && nameBack.isConnected) nameBack.focus(); } catch (e) {}
+  }
   function openNameEditor(){
     closeNameEditor();
     nameBack = document.activeElement;
@@ -1012,7 +1018,14 @@
       if (e.target === nameDlg || e.target.closest(".sh-name-x")) { closeNameEditor(); return; }
       if (e.target.closest(".sh-name-reset")) { resetName(); closeNameEditor(); }
     });
-    nameDlg.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNameEditor(); });
+    nameDlg.addEventListener("keydown", function(e){
+      if (e.key === "Escape") { closeNameEditor(); return; }
+      /* it says aria-modal: Tab and Shift+Tab go round its own controls */
+      if (e.key !== "Tab") return;
+      var f = [].filter.call(nameDlg.querySelectorAll("button, input"), function(x){ return !x.disabled && x.getClientRects().length; });
+      if (!f.length) return;
+      if (e.shiftKey ? document.activeElement === f[0] : document.activeElement === f[f.length - 1]) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    });
     nameDlg.querySelector("form").addEventListener("submit", function(e){
       e.preventDefault();
       var v = input.value.trim();
@@ -2826,9 +2839,13 @@
     terms.forEach(function(w){ var k = low.indexOf(w); if (k !== -1 && (at === -1 || k < at)) at = k; });
     var start = Math.max(0, at - 60), out = t.slice(start, start + 170);
     out = (start > 0 ? "…" : "") + out + (start + 170 < t.length ? "…" : "");
-    var html = esc(out);
-    terms.forEach(function(w){ if (w.length > 1) html = html.replace(new RegExp("(" + reEsc(esc(w)) + ")", "ig"), "<mark>$1</mark>"); });
-    return html;
+    /* the words are found in the text and each piece escaped after, so a word that is part of an escape ("amp", "lt",
+       "quot", "39") is never marked inside one (2026-11-30); the longest word first, where two overlap */
+    var ws = terms.filter(function(w){ return w.length > 1; }).sort(function(a, b){ return b.length - a.length; });
+    if (!ws.length) return esc(out);
+    return out.split(new RegExp("(" + ws.map(reEsc).join("|") + ")", "i")).map(function(part, i){
+      return i % 2 ? "<mark>" + esc(part) + "</mark>" : esc(part);
+    }).join("");
   }
   function runSearch(query){
     var raw = (query || "").trim();

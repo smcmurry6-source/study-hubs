@@ -485,6 +485,12 @@ export function inOrder(q, o){
   if (q.ex) c.ex = re(q.ex);
   return c;
 }
+/* a question in a case set (core.json's cases, the engine's Cases set): the case's shared patient box goes ahead of the
+   question's own rows, so Timmy reads the patient the student saw */
+export function withCaseBox(q, hub){
+  const c = hub && hub.core && Array.isArray(hub.core.cases) ? hub.core.cases.find(x => x && x.id === q.case) : null;
+  return c && Array.isArray(c.box) && c.box.length ? { ...q, pbox: c.box.concat(Array.isArray(q.pbox) ? q.pbox : []) } : q;
+}
 /* the answered question, from the hub's own questions.json (never from the browser): stem, choices, key, whys, picks */
 export function questionText(q, ask){
   const lines = [`Question ${q.id} (${q.type})${q.lec ? " on lecture " + q.lec : ""}: ${clean(q.stem)}`];
@@ -493,8 +499,13 @@ export function questionText(q, ask){
   const picks = ask && Array.isArray(q.choices) ? new Set(ask.picks) : new Set();
   if (Array.isArray(q.choices)) {   // no letters: the card shuffles the choices and shows none, so Timmy names a choice by its words
     const key = new Set(Array.isArray(q.correct) ? q.correct : Number.isInteger(q.answer) ? [q.answer] : []);
-    lines.push("Choices (the student sees them shuffled, with no letters):");
-    q.choices.forEach((c, i) => lines.push(`- "${clean(c)}"${key.has(i) ? " [correct]" : ""}${picks.has(i) ? " [the student's pick]" : ""}${why[i] ? " Why: " + clean(why[i]) : ""}`));
+    // the card's order (widget/hub-bank.js arranged()): fixed keeps the authored order, pin keeps those choices last
+    const n = q.choices.length, pins = (Array.isArray(q.pin) ? q.pin : []).filter((i, k, a) => Number.isInteger(i) && i >= 0 && i < n && a.indexOf(i) === k);
+    const rest = q.choices.map((c, i) => i).filter(i => !pins.includes(i)), shown = q.fixed || pins.length ? rest.concat(pins) : rest;
+    lines.push(q.fixed ? "Choices (the student sees them in this order, with no letters):"
+      : pins.length ? `Choices (the student sees them shuffled, except the last ${pins.length === 1 ? "one" : pins.length}, which ${pins.length === 1 ? "stays" : "stay"} last; no letters):`
+      : "Choices (the student sees them shuffled, with no letters):");
+    shown.forEach(i => lines.push(`- "${clean(q.choices[i])}"${key.has(i) ? " [correct]" : ""}${picks.has(i) ? " [the student's pick]" : ""}${why[i] ? " Why: " + clean(why[i]) : ""}`));
   }
   if (Array.isArray(q.steps)) lines.push("The right order: " + q.steps.map((s, i) => `${i + 1}. ${clean(s)}`).join(" "));
   if (Array.isArray(q.pairs)) lines.push("The right matches: " + q.pairs.map(p => p.join(" = ")).join("; "));
@@ -819,7 +830,7 @@ export async function handle(body, deps){
   // the answered question, only if the database has this visitor's answer to it
   let question = null, qUnits = null, qLec = null;
   if (input.ask && b.answered) {
-    try { const qs = await deps.loadQuestions(input.hub); let q = (qs || []).find(x => x && x.id === input.ask.qid); if (q && q.lec) qLec = String(q.lec); if (q && input.ask.w && deps.loadVariants) q = wordingOf(q, await deps.loadVariants(input.hub), input.ask.w); if (q && input.ask.o) q = inOrder(q, input.ask.o); if (q) question = questionText(q, input.ask).replace(/<(?=[A-Za-z\/!?])/g, "< "); }
+    try { const qs = await deps.loadQuestions(input.hub); let q = (qs || []).find(x => x && x.id === input.ask.qid); if (q && q.lec) qLec = String(q.lec); if (q && input.ask.w && deps.loadVariants) q = wordingOf(q, await deps.loadVariants(input.hub), input.ask.w); if (q && input.ask.o) q = inOrder(q, input.ask.o); if (q && q.case) q = withCaseBox(q, await deps.loadHub(input.hub)); if (q) question = questionText(q, input.ask).replace(/<(?=[A-Za-z\/!?])/g, "< "); }
     catch (e) { log("questions", { error: String(e && e.message || e) }); }
     if (question) qUnits = { id: "Q", hub: input.hub, kind: "question", lec: "", text: question, go: { v: "bank", q: input.ask.qid }, label: "This question" };
   }

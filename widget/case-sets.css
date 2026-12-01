@@ -1,0 +1,57 @@
+/* ============ The Cases set's look (widget/case-sets.css, with widget/case-sets.js) ============
+   Fetched with the module the first time Cases opens, never with the page. The hub engine's tokens (widget/hub.css): the
+   cases are panels, the box is the bank's Patient box (.pbox) in a fold, a question is the bank's own card (.qcard).
+   Its rules start :root (the page root), which outweighs the shared widget's own. ============ */
+
+/* ---------- the list ---------- */
+:root .cs-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+:root .cs-item { display: grid; gap: 8px; }
+:root .cs-item-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+:root .cs-item-h h3 { margin: 0; font-size: var(--fs-card); font-weight: var(--w-head); }
+:root .cs-item-l { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+:root .cs-item-m { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+:root .cs-item .qc-go { margin-top: 4px; }
+:root .cs-st { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-label); color: var(--muted); font-variant-numeric: tabular-nums; }
+:root .cs-st.is-on { color: var(--hub-text); font-weight: var(--w-strong); }
+:root .cs-st.is-done { color: var(--right-ink); font-weight: var(--w-strong); }
+:root[data-theme="dark"] .cs-st.is-done { color: var(--right); }
+
+/* ---------- one case ---------- */
+:root .cs { display: grid; gap: 14px; min-width: 0; }
+:root .cs-head { display: grid; gap: 2px; justify-items: start; }
+:root .cs-back { margin-left: -12px; }
+:root .cs-title { margin: 4px 0 0; font-size: var(--fs-section); font-weight: var(--w-head); }
+:root .cs-what { margin: 0; }
+/* the box, once: open, or folded to its first line (a phone from question 2 on) */
+:root .cs-box { border: 1px solid var(--border); border-radius: var(--r-row); background: var(--row); min-width: 0; }
+:root .cs-box > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 16px; cursor: pointer; list-style: none; border-radius: var(--r-row); }
+:root .cs-box > summary::-webkit-details-marker { display: none; }
+:root .cs-box > summary:focus-visible { outline: 3px solid var(--hub-text); outline-offset: 2px; }
+:root .cs-box-t { display: inline-flex; align-items: center; gap: 8px; color: var(--hub-text); font-size: var(--fs-label); white-space: nowrap; }
+:root .cs-box-s { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root .cs-box[open] .cs-box-s { visibility: hidden; }
+:root .cs-box .chev { display: inline-flex; color: var(--muted); }
+:root .cs-box .chev .ic { transition: transform var(--t-ui) var(--ease-out); }
+:root .cs-box[open] > summary .chev .ic { transform: rotate(90deg); }
+:root .cs-box > .pbox { margin: 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0 0 var(--r-row) var(--r-row); }
+/* a question's own rows, under the box (the card's "This question adds") */
+:root .cs .pbox-own { margin-top: 10px; }
+:root .cs-go { flex-wrap: wrap; }
+:root .cs-go .note { flex: 1 1 220px; }
+
+/* ---------- the feedback ---------- */
+:root .cs-score { display: grid; gap: 4px; }
+:root .cs-score:focus { outline: none; }
+:root .cs-score-n { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: var(--fs-section); }
+:root .cs-score-n b { font-weight: var(--w-head); color: var(--hub-text); }
+:root .cs-score-n .xp { font-size: var(--fs-label); font-weight: var(--w-strong); color: var(--gold-ink); }
+:root[data-theme="dark"] .cs-score-n .xp { color: var(--gold); }
+:root .cs-score .note { margin: 0; }
+:root .cs-res { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+:root .cs-end { justify-content: flex-start; }
+
+@media (max-width: 639px) {
+  :root .cs-box > summary { padding: 8px 12px; }
+  :root .cs-box > .pbox { padding: 8px 12px 4px; }
+}
+@media (prefers-reduced-motion: reduce) { :root .cs-box .chev .ic { transition: none; } }

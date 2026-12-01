@@ -56,7 +56,7 @@ tags: [map]
 - `hubs/<hub-id>/` — **a hub on the engine** (every hub built since the redesign's release, Review of Systems today; Occlusion and Perio were ones until their pages came down, 2026-11-19, and Heme & Endo Exam 3 until 2026-11-20):
   `index.html`, a small page of settings (`window.SH_HUB`), and `content/`, its content as JSON, **which is where the
   hub is edited** (`core.json`, `questions.json`, `notes.json`, `study.json`, plus `figures.js/css` and
-  `arcade.js/css`). `node tools/hub-next/build.mjs` rebuilds what is worked out from the rest (the question index, each
+  `arcade.js/css`, and `facts.json` where questions or notes cite sources: the chips, `refsHTML()` in `widget/hub.js`). `node tools/hub-next/build.mjs` rebuilds what is worked out from the rest (the question index, each
   lecture's High yield) and lays the files out a question or a lecture to a line; CI's `--check` fails on a stale one
   ([build-a-hub](../how-to/build-a-hub.md)). `audio/` holds its Kokoro narration (`<lecture>-full.mp3`, `-plain.mp3`,
   `-hy.mp3`, each with its `.words.json` for Follow along). The engine is four scripts, with `widget/hub.css`:
@@ -79,6 +79,10 @@ tags: [map]
   the slim database client `widget/vendor/supabase-lite-2.117.2.js`. The old single-file hub pages don't load any of it. The Question Bank's Learn and Flashcards are
   `widget/study-modes.js` + `widget/study-modes.css`, fetched by `hub-bank.js` the first time either is opened
   ([the task](../tasks/done/2026-11-06-redesign-learn-and-flashcards.md); their server part is `migration_v56.sql`).
+  The bank's **Cases** set (`#questions/cases`, on a hub whose `core.json` has `cases`: one patient box shared by two to
+  six questions, no feedback until the last; 2026-11-30, the boards brief T-10) is `widget/case-sets.js` +
+  `widget/case-sets.css` (`window.SH_CASESETS`), fetched by `hub-bank.js` the first time the set opens; a case's box on a
+  card anywhere else is `pboxHTML()` in `hub-bank.js` ([build-a-hub](../how-to/build-a-hub.md) has the format).
   A professor's study guide (`#notes/guide`, first in the notes' list) is `widget/guide.js` + `widget/guide.css`
   (`window.SH_GUIDE`), fetched by `hub.js` the first time Notes opens on a hub whose `content/study.json` has a `guide`, so
   no other hub downloads it (its search entries stay in `hub.js`; the first was Heme & Endo Exam 3's, whose page came down 2026-11-20: [the hub note](../hubs/heme-endo-exam3.md)).

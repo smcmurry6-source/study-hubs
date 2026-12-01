@@ -1587,14 +1587,24 @@
     }, 60000);
   }
   /* ---------- dialogs ---------- */
+  /* it says aria-modal, so it holds focus: in when it opens (its field or main button, else Close), Tab and Shift+Tab
+     round its own controls, and back to what opened it when it closes (d.close()) */
   function dialog(html, cls){
-    var d = document.createElement("div");
+    var d = document.createElement("div"), back = document.activeElement;
     d.className = "shpet shpet-dlg" + (cls ? " " + cls : "");
     d.innerHTML = '<div class="shpet-card" role="dialog" aria-modal="true">' + html + '</div>';
+    var h = d.querySelector("h3"); if (h) { h.id = "shpet-dlg-h"; d.firstChild.setAttribute("aria-labelledby", h.id); }
     document.body.appendChild(d);
-    d.addEventListener("keydown", function(e){ if (e.key === "Escape") d.remove(); });
-    d.addEventListener("click", function(e){ if (e.target === d || e.target.closest(".shpet-x")) d.remove(); });
-    setTimeout(function(){ var f = d.querySelector("input, .shpet-go"); if (f) try { f.focus(); } catch (e) {} }, 40);
+    d.close = function(){ d.remove(); try { if (back && back.isConnected && back.focus) back.focus(); } catch (e) {} };
+    d.addEventListener("keydown", function(e){
+      if (e.key === "Escape") { d.close(); return; }
+      if (e.key !== "Tab") return;
+      var f = [].filter.call(d.querySelectorAll("button, a[href], input"), function(x){ return !x.disabled && x.getClientRects().length; });
+      if (!f.length) return;
+      if (e.shiftKey ? document.activeElement === f[0] : document.activeElement === f[f.length - 1]) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    });
+    d.addEventListener("click", function(e){ if (e.target === d || e.target.closest(".shpet-x")) d.close(); });
+    setTimeout(function(){ var f = d.querySelector("input, .shpet-go") || d.querySelector(".shpet-x, button"); if (f) try { f.focus(); } catch (e) {} }, 40);
     return d;
   }
   /* feature events (widget/clicks.js, migration_v37) */
@@ -1619,7 +1629,7 @@
     d.addEventListener("click", function(e){
       var b = e.target.closest("[data-p]");
       if (b) { setPref(b.getAttribute("data-p")); d.querySelectorAll("[data-p]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); }); return; }
-      if (e.target.closest("[data-off]")) { d.remove(); setPref("off"); return; }
+      if (e.target.closest("[data-off]")) { d.close(); setPref("off"); return; }
     });
   }
   function setPref(v){
