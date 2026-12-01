@@ -819,7 +819,7 @@ toast(row(fairyArt(v), v.rare ? "You caught the Golden Tooth Fairy!" : "You caug
 });
 }
 var boss = null, bossHidden = false, lastHitSend = 0;
-var EVE = { data: null, at: 0, skew: 0, pend: [], el: null, hidden: false, timer: 0, asking: false, done: false, test: false };
+var EVE = { data: null, at: 0, skew: 0, pend: [], el: null, hidden: false, timer: 0, due: 0, asking: false, done: false, test: false };
 function bossId(){ var c = centralParts(); return HUB + "|" + c.day + "|" + Math.floor(c.hour / 2); }
 function bossDown(id){ return ls("sh_egg_boss_down") === id; }
 function bossDock(){
@@ -1090,7 +1090,7 @@ var s = eveState();
 if (s && (s.state === "down" || s.state === "lost")) { EVE.done = true; eveLoadArt().then(function(){ eveMoment(s, was); eveDraw(); }); }
 eveDraw();
 }
-function eveNext(ms){ clearTimeout(EVE.timer); EVE.timer = setTimeout(function(){ EVE.timer = 0; eveAsk(); }, Math.max(1000, ms)); }
+function eveNext(ms){ ms = Math.max(1000, ms); clearTimeout(EVE.timer); EVE.due = Date.now() + ms; EVE.timer = setTimeout(function(){ EVE.timer = 0; eveAsk(); }, ms); }
 function eveAsk(){
 if (EVE.test || EVE.done || EVE.asking || !SB || !eveDay()) return;
 if (!feat("boss") || document.hidden) return;
@@ -1116,7 +1116,7 @@ var pop = document.createElement("span"); pop.className = "sh-egg-boss-dmg"; pop
 pop.style.left = (18 + Math.random() * 16) + "px"; el.appendChild(pop); setTimeout(function(){ pop.remove(); }, 900);
 }
 eveDraw();
-if (s.left <= 1 && !EVE.asking) eveNext(4000);
+if (s.left <= 1 && !EVE.asking && !(EVE.timer && EVE.due - Date.now() <= 4000)) eveNext(4000);
 }
 if (eveDay()) {
 setTimeout(eveAsk, 3000 + Math.random() * 5000);
@@ -4174,21 +4174,41 @@ p_ctx: d.ctx || null, p_request: gameId(), p_session: d.session || null, p_claim
 var slim = { qid: qid, ctx: d.ctx || "", choice: args.p_choice, picks: Array.isArray(d.picks) && d.picks.length ? d.picks : null };
 if (d.session) {
 slim.session = d.session;
-var tries = 0, waits = [4000, 10000], job = { args: args, d: slim, c: isCorrect, at: Date.now(), seq: ++lineSeq, tries: 0, n: 0 };
-var go = function(){
-return sendAnswer(job).then(function(again){
-if (!again) return;
-job.n++;
-if (tries >= waits.length) { lineAdd(job); return; }
-var ms = Math.round(waits[tries++] * (0.75 + Math.random() * 0.5));
-return new Promise(function(ok){ setTimeout(ok, ms); }).then(go);
-});
-};
-(gamePending[d.session] = gamePending[d.session] || []).push(go());
+var job = { args: args, d: slim, c: isCorrect, at: Date.now(), seq: ++lineSeq, tries: 0, n: 0 };
+(gamePending[d.session] = gamePending[d.session] || []).push(new Promise(function(done){ sessionQ.push({ job: job, tries: 0, done: done }); }));
+sessionPump();
 return;
 }
 answerLine.push({ args: args, d: slim, c: isCorrect, at: Date.now(), tries: 0, n: 0 });
 lineNext();
+}
+var sessionQ = [], sessionWait = [], sessionOut = 0, SESSION_AT_ONCE = 6, SESSION_WAITS = [4000, 10000];
+function sessionPump(){
+while (sessionOut < SESSION_AT_ONCE && sessionQ.length) sessionSend(sessionQ.shift());
+}
+function sessionSend(it){
+sessionOut++;
+sendAnswer(it.job).then(null, function(){ return false; }).then(function(again){
+sessionOut--;
+if (!again) it.done();
+else {
+it.job.n++;
+if (it.tries >= SESSION_WAITS.length) { lineAdd(it.job); it.done(); sessionToLine(false); }
+else {
+sessionWait.push(it);
+it.timer = setTimeout(function(){
+var i = sessionWait.indexOf(it); if (i < 0) return;
+sessionWait.splice(i, 1); sessionQ.unshift(it); sessionPump();
+}, Math.round(SESSION_WAITS[it.tries++] * (0.75 + Math.random() * 0.5)));
+}
+}
+sessionPump();
+});
+}
+function sessionToLine(all){
+var q = sessionQ; sessionQ = [];
+if (all) { sessionWait.forEach(function(it){ clearTimeout(it.timer); }); q = q.concat(sessionWait); sessionWait = []; }
+q.forEach(function(it){ lineAdd(it.job); it.done(); });
 }
 function lineAdd(job){
 var i = answerLine.length, min = lineSent && answerLine[0] === lineSent ? 1 : 0;
@@ -4277,6 +4297,7 @@ job.kept = false;
 }
 function keepLine(){
 if (!keepOn()) return;
+sessionToLine(true);
 var jobs = answerLine.filter(function(j){ return !j.gone; });
 if (!jobs.length) return;
 var list = keptOthers(keepRead(), jobs).concat(jobs.map(keepEntry)).sort(function(x, y){ return x.at - y.at; });
@@ -4404,6 +4425,7 @@ function sessionHold(args, info){
 var a = {}, k; for (k in args) a[k] = args[k];
 a.p_request = gameId();
 answerLine.push({ f: 1, args: a, d: { session: a.p_session, kind: info.kind || "mock", game: info.game || null }, c: false, at: Date.now(), tries: 0, n: 0 });
+if (document.visibilityState === "hidden") keepLine();
 lineNext();
 }
 function sendFinish(job){

@@ -14,6 +14,13 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   `widget/replies.js` still lists the hubs of September (MSK Exam 3, Perio, GI...), so a reply to a report, a notice for a
   hub or an idea's status note from Review of Systems is labeled `review-of-systems`. Use the page's own names instead (on
   a hub `SH_HUB.name`, on the dashboard `SH_DASH_ART`'s, as `hubLabel()` in `widget/ideas.js` does) and drop the list.
+- [ ] **Read how the first 200-question mocks arrived** (2026-12-01, BUG-207's retest; any day from Wed Dec 2, once a few
+  people have handed in Review of Systems' mock): a session's answers now go six at a time (`sessionPump` in
+  `widget/v3.js`), so a mock of 200 should take about 7 s to arrive and none should time out. One query, alone, under
+  `set local statement_timeout = '5s'` (totals only):
+  `select count(*) mocks, round(avg(n)) answers, percentile_cont(0.5) within group (order by spread) median_s, max(spread) max_s from (select x.session_id, count(*) n, extract(epoch from max(a.answered_at) - min(a.answered_at)) spread from answer_xp x join personal_answers a on a.id = x.answer_id where x.ctx = 'mock' and x.session_id is not null and a.answered_at > '2026-12-01' group by 1 having count(*) >= 100) s`.
+  Before the fix the 31 mocks of 40 to 89 answers took a median of 1.2 to 2.1 s (3 s at most). A spread of minutes means
+  retries: look for `record_answer_v2` statement timeouts in the Postgres logs that evening, and say so in the bug log's row.
 - [ ] **Timmy's place, after the quicker Customize** (2026-11-25): the design system page's customizer mock
   (`tools/preview/design/design.js`) still shows the old dock and drawer; a home, scene or yard pick still draws the whole
   stage once after the tap's frame (the kit could swap the one piece, as an outfit swaps only Timmy:
@@ -60,6 +67,9 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   items in a classmate's practice test in Sam's Drive. It is a classmate's study material, not a graded quiz, so no rule is
   broken, but the hub's sources are meant to give topics, not items. Reword them in new wording (ids and keys kept), or
   leave them?
+- [ ] **Check hubs could fail a change log line over 400 characters** (2026-12-01): After merge skips such a line with only a
+  warning (`tools/after-merge/run.js`), so #594's Review of Systems line was never logged and the hub's "Updated" label
+  didn't move until a follow-up shortened it. A check in "Check hubs" (next to `tools/after-merge/test.js`) would catch it before the merge.
 - [ ] **Review of Systems' figures, after the first set** (2026-12-01, the figures PR): the figures show only under a lecture's
   notes (`figByLec`); none sits inline next to its paragraph yet (`FIG_PLACE`, `PLACE` in
   `tools/figures/review-of-systems/index.mjs`). Each figure has about two picture questions; more could use the same

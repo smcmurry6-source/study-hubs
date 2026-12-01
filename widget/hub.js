@@ -921,7 +921,10 @@
     foldTopics(prose, lec, el);   // before the figures: placeFigs() looks inside the topics
     notesRefs(prose);
     /* in High yield, only the figures that go with a paragraph it shows (placed by As taught's anchors), none left over */
-    if (needF || (group && !hy)) needFigures().then(function(){ if (!prose.isConnected) return; placeFigs(prose, lec.id, hy ? "full" : level, hy ? null : $(".lec-figs", el)); $$(".charts [data-figs]", el).forEach(function(b){ b.innerHTML = b.getAttribute("data-figs").split(",").map(figCardHTML).join(""); }); try { FIG.wireCuspMaps(el); FIG.ANIMA.mount(el); } catch (e) {} }).catch(function(){});
+    /* a lecture's charts may hold figures (data-figs, cusp maps, anima), so its figures load with them: not on a hub that
+       says it has none (SH_HUB.figures: false, Review of Systems), where every lecture opened asked for a figures.js and
+       a figures.css that aren't there (2026-12-01) */
+    if (needF || (group && !hy && C.figures !== false)) needFigures().then(function(){ if (!prose.isConnected) return; placeFigs(prose, lec.id, hy ? "full" : level, hy ? null : $(".lec-figs", el)); $$(".charts [data-figs]", el).forEach(function(b){ b.innerHTML = b.getAttribute("data-figs").split(",").map(figCardHTML).join(""); }); try { FIG.wireCuspMaps(el); FIG.ANIMA.mount(el); } catch (e) {} }).catch(function(){});
     checkYourself($("[data-check]", el), lec);
     $$("[data-level]", el).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.level = b.getAttribute("data-level"); saveState(); track("notes:level=" + STATE.ui.level); drawNotes(el, lec); }); });
     wireLecPick(el);
