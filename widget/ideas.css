@@ -113,10 +113,11 @@
 @media (prefers-reduced-motion: reduce) { .shi-list.is-fresh .shi-card, .shi-list.is-fresh .shi-pin, .shi-card.is-new, .shi-bulb .shb-rays { animation: none; } }
 /* the note the new-idea notice opened the board on: a gold ring that fades (it stays, still, with reduced motion), and the
    focus, with the board's ink ring for a keyboard only */
-.shi-card.is-lit { animation: shi-in 1.6s var(--ease-out, ease-out), shi-lit 2.6s var(--ease-out, ease-out) both; }
+/* .shi-list in front: it outranks the board's slide-in (.shi-list.is-fresh .shi-card), which would hide the ring. */
+.shi-list .shi-card.is-lit { animation: shi-in 1.6s var(--ease-out, ease-out), shi-lit 2.6s var(--ease-out, ease-out) both; }
 @keyframes shi-lit { 0%, 45% { box-shadow: 0 0 0 6px #F2C14E; } 100% { box-shadow: 0 0 0 0 rgba(242, 193, 78, 0); } }
-@media (prefers-reduced-motion: reduce) { .shi-card.is-lit { animation: none; box-shadow: 0 0 0 4px #F2C14E; } }
-html.hx-still .shi-card.is-lit { animation: none; box-shadow: 0 0 0 4px #F2C14E; }
+@media (prefers-reduced-motion: reduce) { .shi-list .shi-card.is-lit { animation: none; box-shadow: 0 0 0 4px #F2C14E; } }
+html.hx-still .shi-list .shi-card.is-lit { animation: none; box-shadow: 0 0 0 4px #F2C14E; }
 .shi-card[tabindex="-1"]:focus { outline: none; }
 .shi-card[tabindex="-1"]:focus-visible { outline: 3px solid #3B2E3A; outline-offset: 4px; }
 
