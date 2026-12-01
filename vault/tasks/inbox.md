@@ -86,6 +86,11 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   refinement, #601) The Y line of Ennis and
   paralleling against bisecting aren't drawn. The figures aren't anima figures, so the engine's Zoom button doesn't
   reach them: the three molar relationships are small at 390 px.
+- [ ] **Review of Systems' figures: two calls for Sam after the redraw** (2026-12-01, #601; Sam on the redrawn neck: "Looks
+  better"). (1) The same redraw for looks for the rest (the tongue, the face's nerve map, V3, the films and the teeth): the
+  cranial base and the neck got nerves as tubes, a faint skull, fibered muscles and true bone shapes; the others are still
+  flat line drawings. (2) Whether the cranial base shows its nerves above a question's stem too: today `rsf-contents` hides
+  them there, because counting nerves at G and H answers hn-skull-52 and -53, so showing them means rewriting those two.
 - [x] **The dashboard's progress ring reads only this device's copy of the hub** (2026-11-24, found fixing BUG-107; done
   in #564: the bootstrap brought no answers to the dashboard, which asked for no hub, so it now asks for the open tab's hub
   when this device has none of it, and draws the ring from those answers):
