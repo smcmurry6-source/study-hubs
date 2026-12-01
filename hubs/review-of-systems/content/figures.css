@@ -1,0 +1,41 @@
+/* Built by tools/figures/review-of-systems/build.mjs from the figures in tools/figures/review-of-systems/. Do not edit: change those and rebuild. */
+
+.rsf{display:block;width:100%;height:auto;font-family:var(--font);
+  --rsf-ink:#3b2e3a;--rsf-mute:#7d6f7a;--rsf-paper:#ffffff;--rsf-fill:#f3eef2;--rsf-line:#cbbfc8;
+  --rsf-lab:#6b46a8;--rsf-lab-ink:#ffffff;
+  --rsf-a:#d9ecff;--rsf-b:#ffe6c9;--rsf-c:#dcf3e3;--rsf-d:#f8dbe6;--rsf-e:#ece3fb;--rsf-f:#fff3c4;
+  --rsf-bone:#efe6d4;--rsf-bone-line:#b8a988;--rsf-nerve:#d6a316;--rsf-art:#c4242a;--rsf-vein:#2f6fb8;--rsf-musc:#e7b5ae;--rsf-musc-line:#b6786f;--rsf-gland:#f1d48a}
+:root[data-theme="dark"] .rsf{--rsf-ink:#f5f2f4;--rsf-mute:#b8b0b6;--rsf-paper:#262426;--rsf-fill:#2f2c2f;--rsf-line:#5d575c;
+  --rsf-lab:#b9a2ec;--rsf-lab-ink:#111111;
+  --rsf-a:#1f3550;--rsf-b:#4a3420;--rsf-c:#1d3a29;--rsf-d:#4a2333;--rsf-e:#352a4f;--rsf-f:#4a3f18;
+  --rsf-bone:#4a4436;--rsf-bone-line:#8f8466;--rsf-nerve:#f2c14e;--rsf-art:#f0727a;--rsf-vein:#7fb2ef;--rsf-musc:#6e3f39;--rsf-musc-line:#c98b81;--rsf-gland:#7a6420}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rsf{--rsf-ink:#f5f2f4;--rsf-mute:#b8b0b6;--rsf-paper:#262426;--rsf-fill:#2f2c2f;--rsf-line:#5d575c;
+  --rsf-lab:#b9a2ec;--rsf-lab-ink:#111111;
+  --rsf-a:#1f3550;--rsf-b:#4a3420;--rsf-c:#1d3a29;--rsf-d:#4a2333;--rsf-e:#352a4f;--rsf-f:#4a3f18;
+  --rsf-bone:#4a4436;--rsf-bone-line:#8f8466;--rsf-nerve:#f2c14e;--rsf-art:#f0727a;--rsf-vein:#7fb2ef;--rsf-musc:#6e3f39;--rsf-musc-line:#c98b81;--rsf-gland:#7a6420}}
+.rsf .rsf-ink{fill:none;stroke:var(--rsf-ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.rsf .rsf-thin{fill:none;stroke:var(--rsf-ink);stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+.rsf .rsf-dash{fill:none;stroke:var(--rsf-mute);stroke-width:1.2;stroke-dasharray:4 3;stroke-linecap:round}
+.rsf .rsf-paper{fill:var(--rsf-paper)}
+.rsf .rsf-soft{fill:var(--rsf-fill)}
+.rsf .rsf-r-a{fill:var(--rsf-a)}.rsf .rsf-r-b{fill:var(--rsf-b)}.rsf .rsf-r-c{fill:var(--rsf-c)}
+.rsf .rsf-r-d{fill:var(--rsf-d)}.rsf .rsf-r-e{fill:var(--rsf-e)}.rsf .rsf-r-f{fill:var(--rsf-f)}
+.rsf .rsf-bone{fill:var(--rsf-bone);stroke:var(--rsf-bone-line);stroke-width:1.3;stroke-linejoin:round}
+.rsf .rsf-musc{fill:var(--rsf-musc);stroke:var(--rsf-musc-line);stroke-width:1.1;stroke-linejoin:round}
+.rsf .rsf-gland{fill:var(--rsf-gland);stroke:var(--rsf-bone-line);stroke-width:1.1}
+.rsf .rsf-nerve{fill:none;stroke:var(--rsf-nerve);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rsf .rsf-art{fill:none;stroke:var(--rsf-art);stroke-width:2.6;stroke-linecap:round}
+.rsf .rsf-hole{fill:var(--rsf-ink);opacity:.82}
+.rsf .rsf-note{fill:var(--rsf-mute);font-size:12px;font-weight:700;letter-spacing:.02em}
+.rsf .rsf-note.rsf-note-ink{fill:var(--rsf-ink)}
+.rsf .rsf-lab .rsf-disc{fill:var(--rsf-lab)}
+.rsf .rsf-lab text{fill:var(--rsf-lab-ink);font-size:14px;font-weight:800;text-anchor:middle}
+.rsf .rsf-lab .rsf-lead{fill:none;stroke:var(--rsf-lab);stroke-width:1.5}
+.rsf .rsf-lab .rsf-dot{fill:var(--rsf-lab)}
+.rsf .rsf-lab-film .rsf-disc{fill:#f6f6f6;stroke:#111;stroke-width:1.2}
+.rsf .rsf-lab-film text{fill:#111}
+.rsf .rsf-lab-film .rsf-lead{stroke:#f6f6f6;stroke-width:1.4;paint-order:stroke}
+.rsf .rsf-lab-film .rsf-dot{fill:#f6f6f6;stroke:#111;stroke-width:.8}
+.rsf .rsf-film-edge{fill:none;stroke:var(--rsf-line);stroke-width:1.2}
+.fig-card .rsf{margin:10px auto 0}
+.qfig .rsf{margin:0 auto}

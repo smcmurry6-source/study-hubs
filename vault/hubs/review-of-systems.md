@@ -35,11 +35,21 @@ check-in hours: its entry in `hubs.js`.
   announced no per-course counts. `likelyShare` 0.5.
 - **No narration** (`"audio": "off"`; Sam: "if we need to we can cut the lecture reading for this hub"): Listen reads in the
   device's voice. Narrating it later, from a separate audio repo, waits for Sam (2026-11-26: "we can handle the review
-  of systems recordings later"; [decisions](../decisions.md), the inbox). **No figures** (Sam: "i dont think we do any figures"), so no diagram review. **No arcade** (Sam, 2026-11-20:
+  of systems recordings later"; [decisions](../decisions.md), the inbox). **No arcade** (Sam, 2026-11-20:
   "No arcade", [decisions](../decisions.md)): More hides its tile while `SH_HUB.arcade` has no games. No Timmy Time. In `sw.js`
-  it is in `HUBS` and in `TEXT_ONLY` (no figures or arcade files to keep for offline), and its page says `figures: false`
-  in `SH_HUB` (2026-12-01, BUG-208: without it every lecture opened asked for a `content/figures.js` that isn't there; take
-  the line out if the hub ever gets figures, `node tools/ci/syntax.js` says so).
+  it is in `HUBS` and in `NO_ARCADE` (no arcade files to keep for offline; its figures.js/css are kept).
+- **Figures, since 2026-11-30** (at the build Sam said "i dont think we do any figures"; picking the figures package on
+  2026-11-29 was the yes, and Sam approved each candidate in the diagram review, [decisions](../decisions.md)): still SVGs
+  with lettered parts and a key, the kind of picture an INBDE item shows, built by `tools/figures/review-of-systems/`
+  (`shared.mjs` the kit: drawn films and line drawings, the teeth from `widget/teeth.js`; one `<id>.mjs` per figure;
+  `node tools/figures/review-of-systems/build.mjs` writes `content/figures.js` and `figures.css`, `--check` in CI,
+  `--preview` a contact sheet in `dist/`, `shoot.mjs` its screenshots). `core.json`'s `figByLec` puts each under its part's
+  notes, and each has picture questions (`img`, ids 51 and up in their part) that show it above the stem with its key
+  after the answer. A figure's title is read aloud, so it never names an answer; letters only in the drawing. The films
+  are drawn, never real radiographs (no course material). The first set, 14 figures and 34 picture questions
+  ([#594](https://github.com/smcmurry6-source/study-hubs/pull/594)): Radiology `rdErrors`, `rdMaxAnt`, `rdMaxMolar`, `rdMand`,
+  `rdPano`; Dental Anatomy `daNumbering`, `daAnomalies`, `daAngle`, `daOcclusal`; Head & Neck `hnSkullBase`, `hnTongue`,
+  `hnTrigeminal`, `hnItf`, `hnNeck`. What could come next is on the inbox (Review of Systems' figures, after the first set).
 - **Art, its own** ([every-hub-gets-its-own-art](../rules/every-hub-gets-its-own-art.md)), in `tools/figures/site/`: violet
   (`#6b46a8`, a hue no other hub has); the emblem is a checklist on a clipboard with a molar in front; the masthead is a desk
   with a heart chart and a lungs chart on the wall, a lightbox holding a periapical film, books, a molar model, a stethoscope,
