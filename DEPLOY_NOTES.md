@@ -32,6 +32,14 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-01 (Lessons refresh, Claude Code)** — Two days before Review of Systems' Mock 1. **Review of Systems, wording only, no key,
+  choice or id changed** (so the class's picks need no data fix): `f2-virology-25`'s stem (report #88) now asks "Which statement about
+  human papillomavirus (HPV) is true?" (it named the vaccine when two of its four statements are about HPV's types); `da-posterior-02`'s
+  explanation ranks the three maxillary molar roots and names the distobuccal (the favorite wrong answer) instead of citing "one student
+  answer key"; `eb-ask-04`'s why lines say "the order taught" for "the class guide lists" (the pattern #584 cleaned up in three
+  Dental Anatomy explanations). `LESSONS.md` refreshed (the class's Monday, the 52 fixed keys still holding, the bank-order lean back
+  with 19 newcomers, still no mock taken, the game economy with 112 new pieces); two inbox lines: the notes' own tables aren't read by
+  search or "Open this in the notes" and have no Cover the answers (Sam's call), and a plain question beside `hn-itf-15`.
 - **2026-12-01 (migration_v106 applied, Claude Code, #596)** — At about 09:00 UTC (3:00 am Central), through the connector in one
   call (`v106_nine_more_collections`, from the file at 426cd6a), once the site served #591's nine set files and `sw.js`
   sh-v86: none of the 72 ids there before; after, **380 catalog rows, twenty year-round collections of 8**, the new rows'
@@ -513,164 +521,6 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   boards PRs' line and the boards hub note rewritten to section 6 of `docs/boards/ENGINE_PLAN.md` (#81, #97, #100, #102
   closed as replaced; #95, #101 through T-16 and T-17; ten finished as they are). **The sustainability task's** `due` moves
   from 2026-12-02 (packages 1 and 2, done) to 2026-12-31, its next open box (the compaction after the December packs).
-- **2026-11-23 (Crowns given by hand, migration_v100, Claude Code)** — Sam: "Give [one account, by its leaderboard name]
-  50,000 crowns". Every way to crowns until now pays XP too (a prize pays as many crowns as XP) or is worked out from XP and
-  rank, so a new kind: `crown_gifts`, one row a gift, which `sh_wallet` adds to what was earned (`gifts` in its answer) and
-  nothing else reads; `sh_gift_crowns(visitor, key, crowns, note)` gives one once per key, to the id that remains when
-  devices are linked, and updates the Crowns board row at once; a trigger moves a linked device's gifts. Closed to visitors:
-  only an agent (through the connector, when Sam asks) or Sam (the SQL editor) gives one. Applied live at about 7:03 pm
-  Central on 2026-11-22 (md5-checked before and after), then the 50,000 given: the balance went up 50,000, XP and rank
-  stayed. `tools/economy.sql` E3 leaves gifts out of the share spent. `tools/release/xp.js` section 19 tests it. How:
-  [game-server](vault/reference/game-server.md).
-- **2026-11-22 (Smoother scrolling, and nothing you can see pauses, Claude Code)** — Sam: "Is there a way that we can make the
-  performance better for the dashboard when scrolling and in timmys shop and such?", then "I also hate that animations
-  pause". The 2026-11-14 fix (BUG-147) made the drawings rest: 8 s of motion, frozen while scrolling or touching, the shop's
-  frames 6 s at a time, the place's stage holding while its window scrolled. Measured on a slowed browser, the resting
-  was most of the jitter left: each rest and wake restyled every shape in a drawing (`.is-rest svg *`, up to 3,700 shapes,
-  40-150 ms each time). Now **nothing on screen pauses**; only a part off the screen, or behind a window that covers it,
-  stops, through a rule that names the moving classes (`.is-away :is(...)` in `widget/dash.css`; `lifeWatch` in
-  `widget/dash.js`, which now also notices a window that opens after it loads). The **stage** is two stills with its
-  beams and sparkles between them and its crown and confetti over them, each in a box the compositor moves (`fx()` and
-  `stage({ part })` in `tools/figures/site/stage.mjs`; `stageSvg`/`stageFx` in `widget/dash.js`). The **shop's** frames,
-  storefront and mystery box are drawn in the page, not as moving images (`live()`/`watch()` in `widget/shop.js`; `shopLife` is
-  gone). The **place card's** moving picture is its own layer (`widget/place.css`), the place's stage no longer holds
-  (`stageLife` is gone), and the hot-air balloon lost an empty moving group that redrew the page on every frame
-  (`tools/figures/site/place.mjs`; the art build now fails on one). Under a 4x slower processor a second scroll of the
-  dashboard with everything moving takes about what `main` took with everything frozen (20/24 ms a frame on phone/laptop,
-  `main` 19/20). This cloud browser has no graphics card, so the compositor's share couldn't be measured: check on a real
-  phone. [motion-cost](vault/reference/motion-cost.md), [decisions](vault/decisions.md).
-- **2026-11-22 (Review of Systems against the professors' slides and recordings; Ask Timmy reads one course, Claude Code)** —
-  Sam uploaded the courses' slides and some recordings' transcripts. One reviewer per part checked it and wrote a proposal
-  (exact edits, new questions, hints, retirements, calls for Sam), merged in order, slides before recordings:
-  Cardio & Respiratory (CR-1 to CR-5), Renal (RN-1 to RN-5, with Dr. Herr's recordings), MSK & GI's GI parts (MG-1 to MG-3),
-  Fundamentals I (F1-1 to F1-9) and Fundamentals II (F2-1 to F2-8) ([the task](vault/tasks/done/2026-11-22-review-of-systems-from-the-slides.md);
-  ten decks were too big or too old to read: on 2026-11-23 Sam gave three as PDFs (the heart anatomy deck, Dr. Herr's
-  foregut and abdominal wall decks), F1's endocrinology and Histology 4 were checked against the Heme & Endo and MSK hubs,
-  and the rest are left to the study guides). 1,126 questions to 1,369, High-yield points 18 to 169 (all what a professor
-  said to know), High yield topics 316 to 383, 554 questions now on the slides.
-  Errors fixed against the slides, gaps filled at both note levels with cram lines, new questions with every choice's why,
-  the professors' "know this" as High-yield points with their words, what they said to skip left out with nothing saying so
-  (Sam, 2026-11-23: "dont include a note saying 'dont memorize'"; the 50 deemphasize points the reviewers wrote came out and
-  [the rule](vault/rules/dont-ask-what-professors-skip.md) changed), the twelve conflicts settled from current references
-  (Sam: "use outside sources to decide the content calls": [decisions](vault/decisions.md)), sources
-  named in each part's `from` and questions' `src`. Questions only added, none retired (ids in
-  `tools/question-ids/review-of-systems.txt`). Content grew to about 245k tokens for Ask Timmy, past his 200k limit; Sam: "I
-  dont want to sacrifice the quality of the material just so we can have ask timmy", then "have Timmy only read the course
-  the student is in". **Ask Timmy's course mode** (`supabase/functions/timmy/core.js`): on a hub with `groups`, every
-  question gets one course's notes, tables, cram sheet, High-yield points and topics (`COURSE_NOTE`,
-  `part(lecs, { scoped: true })`; no course known, every course's cram sheet, `CRAM_NOTE`), about 36-87k tokens with the rules and site help (under the 100k prompt where Haiku 5.5's
-  price goes up fivefold), cached an hour per course, the whole content only on "not covered". The course is the answered
-  question's, the lecture on screen's, or what the page names (`context.course`, `askCourse()` in `widget/hub-timmy.js`:
-  the Question Bank's course when one is picked, else the notes last opened). `tools/timmy/test.mjs` checks each course's
-  prompt under 95,000 and the mode itself; the smoke test checks the chat names the course; the eval has 8 `rs-` cases.
-  Deploys itself after the merge (After merge: Ask Timmy's function changed). The page's download budget
-  (`tools/release/budgets.json`) went from 1,500 to 1,800 KB (Sam: "a budget raise is fine"): about 1,605 KB with the slides, drawn by about 2.7 s. The
-  real-model eval wasn't run (Sam: "dont worry about the eval, its a waste").
-- **2026-11-22 (The exam-eve boss, the Midnight Plaque, idea board #4, Claude Code)** — Sam set the idea Planned ("This could
-  be fun. Maybe have an xp + gold crowns reward"), then, on the PR's numbers: "open it from 3pm to midntight, hp is good, pay
-  is good, he can also have a card below the today card on the question bank". The night before every exam in `hubs.js`, 3 pm to midnight Central, one
-  boss per hub with 3,000 HP: every right answer anyone gives in the hub is a hit; if it falls before midnight, everyone who
-  landed a hit gets 250 + 25 a hit, up to 1,000, XP and crowns (one `xp_awards` row, key `eve:<hub>:<day>`, src `boss`).
-  **`migration_v97.sql`** (applied by the merging session on 2026-11-22 at about 11:46 am Central; **replaces no function**): the table `eve_bosses`
-  (closed to anon), `get_eve_boss`, the count (`sh_eve_count`: the answers `record_answer_v2` already writes, from an id
-  found by a binary search on the primary key, at most once every 20 s, under a try-lock: no hot row and nothing new in the
-  answer save) and pg_cron's `sh-eve-boss` every 10 minutes, which settles it after midnight. Seeded with Review of
-  Systems' Dec 2 and Dec 9; after that the After merge workflow's new **`eves`** step writes each exam's eve on every push
-  that changes `hubs.js` (`eveBoss: false` skips one, `eveBoss: <hp>` sets its HP). The page (`widget/eggs.js`): asks only
-  on an eve (and the exam's morning, for the result), every 30-38 s while it's up and in view, never in a mock, with the
-  boss switch off (Focus mode) or in a quiet spell; a band under the bar (the regular boss stays away that night), a card on
-  Home (`[data-eveslot]`, `widget/hub.js`) and a smaller one under Today in the Question Bank's side column
-  (`[data-eveslot="side"]`, `widget/hub-bank.js`; the column now scrolls on its own when it's taller than the window), the win's confetti and reward card (`sh:prize` src `eve`) or the loss's toast; a
-  line on the dashboard's hub panel from the dates alone (`widget/dash.js`). New art: `tools/figures/site/eveboss.mjs` (six
-  states, the Santa hat; `eveboss-sheet.mjs` draws its contact sheet) built into `widget/hub-art/eveboss.js`, fetched on
-  first use. About page, the Extras switch's line, [game-server](vault/reference/game-server.md),
-  [after-a-merge](vault/how-to/after-a-merge.md), the hub note and two inbox lines (check the rows once applied; read the
-  first eve's result on Dec 3). `tools/release/xp.js` section 14f, `rls.js` and `tools/after-merge/test.js` cover it.
-- **2026-11-22 (The weekly pennant: idea board #6, `migration_v98.sql`, applied, Claude Code)** — Answer 100 questions from
-  Monday to Sunday (Central), in any hub and any part of it (xp_days.n: practice, drill, mock, arcade, Learn; not
-  flashcards), and Timmy gets that week's pennant, with `week` 500 XP and as many crowns (Sam: "lets do 100, the rest looks good"; the idea said 50). Server:
-  `week_pennants` (a row per person per week, made once), `claim_week_v2` (the page asks after the 100th answer's reply; the
-  server counts again), `get_my_week_v2` (this week, the class count from 5, the pennants earned), `sh_week_sweep` (pg_cron
-  `sh-week-pennants`, Mondays 1:17 am Central: the ones the page didn't claim), a `visitor_links` trigger; `sh_prizes`,
-  `sh_is_prize` and the `xp_awards` src check gain `week`. Nothing in the answer path changes. Page: the count is
-  `shPet.week()` in `widget/pet.js` (Timmy's days, so no request), the server read at most every 30 minutes (`sh_week` on
-  the device); Home's Today card (`weekRow`, `widget/hub-rewards.js`), the dashboard's You card (`pennantStat`, asked only
-  after the first scroll or tap), the reward card's pennant badge, and Timmy's place (`widget/place.js`): the newest flies
-  from the lamp post (own place only, never a visit), a Pennants view, a panel row. Art: `tools/figures/site/pennant.mjs`
-  (`window.SH_PENNANT` in `widget/hub-art.js`: the month's felt and badge, the week of the month as stars, the school year's
-  sleeve; 209 Mondays checked by the build; `pennant-sheet.mjs` draws a contact sheet), the lamp's pennant in `place.mjs`.
-  Linked devices are one person: the claim, the read and the sweep count and pay under the main id. Every function is
-  PL/pgSQL. Tested: `tools/release/xp.js` 14g, `rls.js`. About page entry. The merging session applied the migration on 2026-11-22 at about 11:15 am Central.
-- **2026-11-22 (No printing on the one-page sheet, Sam, Claude Code)** — Sam: "lets take away the print/pdf download option".
-  `widget/sheet.js` draws the sheet on screen only: the Print or save as PDF button, its "Fits on one sheet of paper" line, the
-  printed copy (`body > .shp`, `fit()`, `sheet:print`) and `widget/sheet.css`'s `@page` and print rules are gone; Practice is
-  now the sheet's main button, the toolbar's One-page sheet button has the cram sheet's icon (the `print` icon is out of
-  `tools/figures/site/icons.mjs`), and More's wording no longer says "to print". `tools/ci/smoke.js` checks every sheet's cram
-  lines on screen and fails if printing comes back. About page and Ask Timmy's site help, event taxonomy, retention, repo
-  map, hub note and [decisions](vault/decisions.md). Same PR as Review of Systems' violet (#537).
-- **2026-11-22 (Review of Systems in its own violet, BUG-198, Claude Code)** — the hub had drawn in the engine's default
-  grey-purple (`--hub: #6b5a68`) since it was built: `widget/hub.css` never had its tint line, and #523 had taken out the
-  archived hubs' lines. One line adds it (ink `#6b46a8`, mid `#a58ad6`, light `#e8e0f5`, dark `#b9a2ec`, as in
-  `tools/figures/site/style.mjs`): buttons, the active tab, the countdown, icons, course headings and the one-page sheet's
-  accent are violet, as its emblem, masthead and dashboard card already were. Contrast: ink 5.35:1 on its light, dark 7.72:1
-  on the dark panel. `widget/site.bundle.css` rebuilt; no `sw.js` bump (styles are network-first). Found while building #536;
-  shown to Sam before and after (Home, Notes, a sheet, light and dark). [build-a-hub](vault/how-to/build-a-hub.md) and the hub note say a new engine hub needs
-  its own line.
-- **2026-11-22 (a mystery box in Timmy's shop, Studying now to visit, and the Crowns board, idea board #9, Claude Code)** — From the idea board's "Drip for Timmy", which Sam set Planned. **The box** (`migration_v99.sql`, applied live by the merging session at about 16:45 UTC that day and appended to `supabase/schema.sql`): `get_mystery_box` and `open_mystery_box` (one call, idempotent on its request id, under the per-visitor lock); 750 crowns for a random piece you don't have from the everyday rotation, up to 3 a Central day, the odds by rarity on the box before you open it (40/30/18/9/3, a finished rarity's share shared out over the rest), nothing charged when nothing is left. It writes a `pet_purchases` row of kind `box`, so the wallet is unchanged. `widget/shop.js` draws it above Today's picks with its odds, a sheet with the odds table, and the opening (the box shakes, the lid comes off, the piece and its rarity's burst); new art in `tools/figures/site/shop.mjs` (contact sheet from `shop-sheets.mjs`). **Studying now**: `get_studying_now` (a ping in the last 3 minutes, any hub; only people who picked their own name for the boards; name, visit key, rank and medals; a count of the rest; about 2 ms a call) behind a third leaderboard tab on the dashboard (refreshed every minute while shown) and a list under Timmy's place in a hub's More; a visit from either goes through the list with the place's arrows. **The Crowns board** (Sam: "Replace study streaks with crowns balance"): the dashboard leaderboard's Study streaks tab is now Crowns, the top 10 by Shiny Gold Crowns on hand; `get_crowns_board_v2` reads a new cache, `crowns_board`, filled by the pg_cron job `sh-crowns-board` (every 2 minutes, `sh_crowns_refresh(8)`, at most 2 s a run; the whole class in about 45 minutes after the migration), and works out the caller's own balance live. No function replaced. Smoke checks for all three, `tools/release/xp.js` section 18, the preview's fake server, the About page, the event taxonomy (`shop:box:<rarity>`, `dash:board=now|crowns`) and [game-server](vault/reference/game-server.md). Sam approved the price, the odds, the limit, the tail and who shows as built.
-- **2026-11-22 (A one-page sheet for every lecture, idea board #5, #536, Claude Code)** — Sam's note on the idea ("do you actually
-  want to print this or just have the cram sheet and likely topics/hints all together?") is answered with one thing that does
-  both. **`#notes/<lecture>/sheet`** on every hub on the engine: the lecture's cram lines, its High likelihood topics
-  (strongest evidence first, with each `basis`) and its Exam hints (a "You can skip" part for `deemphasize` ones), word for
-  word from `study.json`'s `cram` and `hints` and `core.json`'s `likelyTopics`; on a hub of courses (`hintsFrom: "courses"`,
-  Review of Systems) High-yield topics, High-yield points and "Said not needed". **Print or save as PDF** calls the browser's
-  own print window: the printed copy is its own block (`body > .shp`), Letter in two columns with half-inch margins, and
-  `fit()` sets its type from 10.5 pt down to 7 pt until it measures one page against a 10-inch ruler inside it (so the text
-  size setting's zoom doesn't change the answer), at draw time, once the fonts are in and on `beforeprint`; the print rules
-  hide the rest of the page and force light colors in dark mode. All 70 Review of Systems sheets fit at 10.5 pt; a made-up
-  lecture with 48 cram lines fits at 8.25 pt, and 72 goes to two pages at 7 pt, each matching a Letter PDF's page count.
-  **Not High yield:** High yield is the notes' third reading level, the paragraphs that teach each topic (about 6,000
-  characters a lecture, two printed pages or more); the sheet is the list that fits one page, and links to High yield for the
-  why. New files `widget/sheet.js` + `widget/sheet.css`, fetched the first time a sheet opens (precached in `sw.js`, `VERSION`
-  sh-v73); `widget/hub.js` keeps the route, the button in the notes' toolbar and under each lecture on More → Cram sheet (its
-  tile's line too), and `section()` sends `compendium/cram/sheet` (`sh_surface` → `cram`; no migration); time on a sheet
-  doesn't count toward the notes' "read it through" timer for Notes done. A printer icon in `tools/figures/site/icons.mjs`.
-  Events `sheet:open`, `sheet:print` (on `beforeprint`, so the browser's own Print counts too) and `sheet:hy`. Search is
-  unchanged: every line on a sheet was already in it. `tools/ci/smoke.js` checks every lecture's sheet on the laptop (its
-  cram lines all on the printed copy, no sideways scroll, gone after leaving) and prints the one with the smallest type to a
-  Letter PDF, which must be one page; a sheet that needs two even at 7 pt is a note. About page, Ask Timmy's site help.
-  Found on the way: Review of Systems' violet tint was never added to `widget/hub.css` (BUG-198, not fixed here).
-- **2026-11-22 (no new recordings; the change log split by month, Claude Code)** — Package 5 of
-  [the sustainability task](vault/tasks/2026-11-22-sustainable-for-years.md). `tools/release/secrets.js` (CI's public-repo
-  check) now fails any tracked file under `hubs/<hub>/audio/` or named `timmy-time.mp3`, and `.gitignore` leaves both out
-  ([no-narration-in-the-repo](vault/rules/no-narration-in-the-repo.md)); the widget's own sounds (`widget/audio/`,
-  `widget/sfx/`) are still allowed. This file now keeps a week: `node tools/deploy-notes/trim.mjs` moved the 309 entries
-  dated before 2026-11-15, unchanged and in order, to `DEPLOY_NOTES-2026-11.md`, `DEPLOY_NOTES-2026-10.md` and
-  `DEPLOY_NOTES-2026-09.md` (593 KB → 192 KB here). Grep `DEPLOY_NOTES*.md` for the whole log; every note that said to grep
-  this file says so now. The lessons audit runs the trim again.
-- **2026-11-22 (An archived hub's answers packed away, `migration_v96.sql`, Claude Code)** — Package 2 of
-  [the plan for years](vault/tasks/2026-11-22-sustainable-for-years.md) (Sam's D). 30 days after a hub's page comes down
-  (`hubs_down`), the nightly retention job (`sh_pack_answers`, about 20,000 answers a night, oldest hub first) replaces each
-  person's `personal_answers`, `answer_xp`, per-answer `xp_awards` and `xp_seen` rows for it with one `answers_packed` row
-  (answers, right, questions, first tries right, latest right, days, first and last answer, medal, XP and crowns, each
-  day's share, the retries report's counts) and one award row `pack:<hub>:<id>` with the same XP. A person's answers on a
-  hub go together, once the newest is over 30 days old. Nobody's XP, crowns, rank, trophies, medals or board place moves:
-  `sh_xp_rebuild` adds the packed days and keeps the pack rows and their days' 20th-answer awards; `first_seen` (the class
-  name), `get_hub_mastery` and the admin page's Insights, retries, drift check and check-ins read the summary; Link my
-  devices moves it (a trigger on `visitor_links`). Tested in `tools/release/xp.js` section 16 (every made-up visitor
-  before and after, a rebuild, a second run, a link) and `retention.js`. About page: what is kept. Applied 2026-11-22 (8:20 pm
-  Central on 2026-11-21, Sam's call), md5-checked, with trials on the live data first; Genetics (1,907 answers) and
-  Hepatobiliary (9,974) packed, then compacted: the database 293 MB, `personal_answers` 84 → 69 MB, `xp_awards` 27 → 19 MB
-  (the task's Log). Most hubs come due about 2026-12-19; their compaction is a box in the task.
-- **2026-11-22 (Shorter windows for the analytics, `migration_v95.sql`, Claude Code)** — Package 1 of
-  [the plan for years](vault/tasks/2026-11-22-sustainable-for-years.md) (Sam: "Okay all that is good to me"). `hubs_down`
-  (hub, the Central day its page came down) is written by the After merge workflow's `down` step (`tools/after-merge/run.js`;
-  a page added back takes its row out) and filled in for the 12 hubs already down. The nightly retention job now rolls a
-  down hub's question health into `question_events_daily` (`sh_retention_hub_down`, a hub at a time), keeps who tapped what
-  30 days (90 before) with a daily roll-up first (`ui_click_reach_daily`, people, no ids), and rolls feature events up at 60
-  days (180 before). `tools/retro.sql` and `tools/lessons-daily.sql` read the roll-ups; `tools/release/retention.js` checks
-  every step (XP and crowns the same before and after); the About page's "How long it's kept" says the new windows. Applied
-  2026-11-22 at 01:03 UTC (7 pm Central, Sam's call with nobody studying) by the session handling the merging: its first
-  run rolled up 129,939 question-health rows and 19,358 click rows, then the tables were compacted (360 MB → 319 MB).
 
 This list is intentionally short — it's an orientation aid, not a full
 changelog (that's the Supabase `changelog` table / dashboard "What's New"

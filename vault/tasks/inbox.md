@@ -209,13 +209,29 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   **Still true on 11-29** (the lessons audit, four days out): nobody has opened the mock, the four systems courses have 173 of 5,630
   answers (3%), and nobody has ever tapped Only on Cardio & Respiratory, Renal or Heme & Endo. With the title's day still right, the
   draft can go any time before Thursday.
+- [ ] **The notes' own tables: search, "Open this in the notes" and Cover the answers. Sam's call** (2026-12-01, the lessons audit):
+  the engine's search reads a lecture's paragraphs, lists and headings (`exportSections()` in `widget/hub.js`: `p, li, h3, h4`), not
+  the tables written into the notes, so "isoelectric" (only in Cardiac physiology's ECG table) found nothing; Review of Systems'
+  notes hold 1,486 table rows against 2,485 paragraphs and list items. "Open this in the notes" (`njBest()` in `widget/v3.js`)
+  matches from the same list, and the jump (`g.k`, the same selector in `widget/hub.js`) counts the same elements, so both would
+  change together. Cover the answers (`coverSection()`) is on the charts drawn under the notes (Review of Systems' 40), not on
+  these tables; a late Perio final check-in asked for chart covering "back". Proposal: index each body row (`tbody tr`, its cells
+  joined with " · ") as a Notes entry, with the jump's selector to match, and give the notes' tables the same Cover button.
+  Shared code: check the slowed phone's blocking time (Review of Systems' search index is most of it) and that "Open this in the
+  notes" still lands on the right passage.
+- [ ] **Review of Systems: a plain question on the infratemporal crest** (2026-12-01, the lessons audit): `hn-itf-15`, a true/false
+  whose false word is "pterygopalatine" (the crest divides the temporal and infratemporal fossae), was 1 of 9 on first tries, the
+  one-word-swap trap (`LESSONS.md`, "A false half that swaps one word"); the bank has no plain item on the crest beside it. Write
+  one in `hn-itf` (a new id, the key read of [build-a-hub](../how-to/build-a-hub.md)), or leave it: the item is fair and taught.
 - [ ] **The lessons audit after Review of Systems' Mock 1** (2026-11-26, the lessons audit): read the shop's prices again (Sam,
   2026-11-24: "prices are good for now", to be read after Mock 1; Thanksgiving week's long days put the cheapest Epic at 2.8
   median study days on 11-26 and 2.4 on 11-28, under the yardstick's 3, at the same crowns an hour), the course spread (a week out,
   81% of the answers were in the first three of the 14 courses; 70% on 11-28, and the four systems courses under 3%), whether anyone
   took the hub's mock (nobody had by 11-28 or 11-29), `hn-neck-10`'s first tries since its notes were fixed (1 of 12 before, 0 of 2 by 11-28,
   1 of 4 by 11-29) and `et-ada-16`'s since its rewording (none by 11-29). On 11-29 the cheapest Epic was 2.5 median study days and the
-  first three courses held 66% of the answers. The numbers
+  first three courses held 66% of the answers. On 12-01 (two days out): the cheapest Epic 2.8 median study days, the first three courses 67% of all answers and
+  70% of those since 11-29 (19 new people), still no mock taken, `hn-neck-10` 3 of 11 first tries since its fix and `et-ada-16` one;
+  also read `f2-virology-25`'s first tries (its stem reworded on 12-01, report #88). The numbers
   are in `LESSONS.md`'s Live signals; totals only ([learner-data-privacy](../rules/learner-data-privacy.md)).
 - [x] **Retest BUG-197 a day after #524 merges** (2026-11-21): count `select count(*) from question_events where qid like 'pq-%'` (read-only, under `statement_timeout = '5s'`); 0 means the guard proxy holds: set BUG-197 to retested. Any rows: add a data fix like `tools/data-fixes/2026-11-20-quiet-test-rows.sql` and look for the path the guard missed. Done 2026-11-24 (#544): 2 rows, both from 12 minutes before #524 merged, none since; BUG-197 retested, and `tools/data-fixes/2026-11-24-bug-197-last-rows.sql` takes the two after the merge.
 - [ ] **The smoke test's game-layer wiring check runs again on the next hub with an arcade** (2026-11-20, Exam 3's page down):
