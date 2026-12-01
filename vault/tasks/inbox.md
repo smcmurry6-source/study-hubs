@@ -265,7 +265,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   1 of 4 by 11-29) and `et-ada-16`'s since its rewording (none by 11-29). On 11-29 the cheapest Epic was 2.5 median study days and the
   first three courses held 66% of the answers. On 12-01 (two days out): the cheapest Epic 2.8 median study days, the first three courses 67% of all answers and
   70% of those since 11-29 (19 new people), still no mock taken, `hn-neck-10` 3 of 11 first tries since its fix and `et-ada-16` one;
-  also read `f2-virology-25`'s first tries (its stem reworded on 12-01, report #88). The numbers
+  also read `f2-virology-25`'s first tries (its stem reworded on 12-01, report #88). That afternoon: the cheapest Epic 2.6 median study days, the first three courses 46% of the answers since the morning (a few people reached Cardio & Respiratory and Oral Micro), still no mock, and `hn-itf-09`'s why line fixed (read its retries too). The numbers
   are in `LESSONS.md`'s Live signals; totals only ([learner-data-privacy](../rules/learner-data-privacy.md)).
 - [x] **Retest BUG-197 a day after #524 merges** (2026-11-21): count `select count(*) from question_events where qid like 'pq-%'` (read-only, under `statement_timeout = '5s'`); 0 means the guard proxy holds: set BUG-197 to retested. Any rows: add a data fix like `tools/data-fixes/2026-11-20-quiet-test-rows.sql` and look for the path the guard missed. Done 2026-11-24 (#544): 2 rows, both from 12 minutes before #524 merged, none since; BUG-197 retested, and `tools/data-fixes/2026-11-24-bug-197-last-rows.sql` takes the two after the merge.
 - [ ] **The smoke test's game-layer wiring check runs again on the next hub with an arcade** (2026-11-20, Exam 3's page down):
