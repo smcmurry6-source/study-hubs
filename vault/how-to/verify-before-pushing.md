@@ -7,7 +7,8 @@ tags: [shipping, ci]
 
 GitHub Actions runs `.github/workflows/check.yml` on every PR: `node tools/ci/syntax.js`
 (every inline script parses, no conflict markers, and the service worker's precache list names files that exist and
-every live hub on the engine), `node tools/ci/vault.js` (vault links resolve, task notes and
+every live hub on the engine, and, since 2026-12-01, a hub's `figures: false` setting agrees with whether it has a
+`content/figures.js`), `node tools/ci/vault.js` (vault links resolve, task notes and
 rule notes in order; see [repo-is-the-vault](../rules/repo-is-the-vault.md)) and `node tools/ci/smoke.js` (headless click-through
 of the dashboard and, since 2026-11-06, only the hubs your change touches: every hub when a shared file changes
 (`widget/`, the dashboard, `sw.js`, assets, a workflow, the test itself), on `main`, or with `--all`; notes, tools, SQL
@@ -27,7 +28,7 @@ shop and the idea board; all four database suites apply `supabase/pending-migrat
 rules against the old date logic), `node tools/ci/size.js` (the published site against GitHub Pages' 1 GB limit: warns
 from 750 MB, fails from 900 MB, and lists the hubs still carrying audio; [archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md)), `node tools/ci/preview.js` (the preview never reaches production; needs Playwright), `node tools/ci/quiet.js` (since
 2026-11-18: a fake database fails an answer save, and the page must hold its answers and analytics for the quiet spell,
-then save them one at a time in order with the same request ids; needs Playwright, about a minute) and
+then save them one at a time in order with the same request ids, and a mock's answers go six at a time; needs Playwright, about a minute) and
 `node tools/ci/statements.js` (every numbered-statement and two-statement item, renumbered in every order on a later
 try, still agrees with its key, and Ask Timmy's copy renumbers it the same way) and
 `node tools/ci/cases.js` (every drawn Patient Box case, in an engine hub's `core.json` or an old hub's page, has realistic numbers that agree with its key,

@@ -300,12 +300,16 @@ false until the first reply, and the card guessed by the old 600-a-day cap, "+0 
 (`widget/ranks.js`), Timmy Time's minutes (`widget/podcast.js`), Timmy's HP days (`widget/pet.js`, `get_pet_days_v2`) and
 the Inbox (`widget/replies.js`, `get_my_inbox_v2`; a hub passes it `v2`, the dashboard its own) ask the same, and the last two
 fall back to today's call when the database doesn't have the v2 one.
-**A mock's or a game's answers in a busy minute** (2026-11-19): they go at once and try twice more (4 and 10 s); one that
+**A mock's or a game's answers in a busy minute** (2026-11-19): they skip the line and go straight away, **six at a time**
+(`sessionPump`, 2026-12-01: a 200-question mock handed in used to send 200 calls at once, and the server, which saves one
+person's answers one after another and stops a call after 3 s, would have timed the back half out; BUG-207), and try twice
+more (4 and 10 s); one that
 fails all three joins the answer line with its session (8 tries, kept on the device like any other), and `finishSession`
 then answers `{ ok: true, held: true }` and puts the finish in the line behind them (`sessionHold` in `widget/v3.js`), kept
 with them, so `xp_session_finish` counts every answer (the score, the mock's +50 from 10). The page that sends it says what
 it paid (`sh:session-paid`, with `kind` and `game` for a page that never ran the game). The server takes a session's
-answers and its finish for 6 hours after it started. `tools/ci/quiet.js` checks it.
+answers and its finish for 6 hours after it started. When the page is hidden, the answers not sent yet go to the line too,
+so they are kept on the device with it. `tools/ci/quiet.js` checks it (`mock()`, `mockBurst()`).
 - **The arcade** (`widget/games.js`): `shGames.played(game, name)` at a game's start calls
   `shGame.startSession("arcade", game)`; `shGames.over(game, score, today)` at its end calls `finishSession(id, score)`
   (the score whole, 0 to 200000) in place of `submit_arcade_score`, and falls back to `today()` when there is no session

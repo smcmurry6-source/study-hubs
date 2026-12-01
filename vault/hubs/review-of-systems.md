@@ -37,7 +37,9 @@ check-in hours: its entry in `hubs.js`.
   device's voice. Narrating it later, from a separate audio repo, waits for Sam (2026-11-26: "we can handle the review
   of systems recordings later"; [decisions](../decisions.md), the inbox). **No figures** (Sam: "i dont think we do any figures"), so no diagram review. **No arcade** (Sam, 2026-11-20:
   "No arcade", [decisions](../decisions.md)): More hides its tile while `SH_HUB.arcade` has no games. No Timmy Time. In `sw.js`
-  it is in `HUBS` and in `TEXT_ONLY` (no figures or arcade files to keep for offline).
+  it is in `HUBS` and in `TEXT_ONLY` (no figures or arcade files to keep for offline), and its page says `figures: false`
+  in `SH_HUB` (2026-12-01, BUG-208: without it every lecture opened asked for a `content/figures.js` that isn't there; take
+  the line out if the hub ever gets figures, `node tools/ci/syntax.js` says so).
 - **Art, its own** ([every-hub-gets-its-own-art](../rules/every-hub-gets-its-own-art.md)), in `tools/figures/site/`: violet
   (`#6b46a8`, a hue no other hub has); the emblem is a checklist on a clipboard with a molar in front; the masthead is a desk
   with a heart chart and a lungs chart on the wall, a lightbox holding a periapical film, books, a molar model, a stethoscope,
