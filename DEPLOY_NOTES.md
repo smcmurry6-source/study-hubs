@@ -39,7 +39,9 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   last 14 days on the board (not hidden, not a starter, not shipped or not being built) that someone else posted (linked
   devices are the poster), and `get_widget_bootstrap_v2` carries it as `ideas_new` (v94's body, one key added); no new call,
   nothing written. **The pop-up** is the notice card every page already has (`widget/replies.js`), after the replies and
-  notices: the board's bulb on its sunny disc, "New on the idea board", the idea drawn as the board's pinned note in its
+  notices, **in the middle of the screen over a dimmed page** when it has a new idea (Sam, on the first screenshots: "Id
+  rather it be centered on screen"; a modal then: the focus goes in and Tab stays in, a tap on the dimmed page closes it;
+  replies and notices alone stay bottom-right): the board's bulb on its sunny disc, "New on the idea board", the idea drawn as the board's pinned note in its
   kind's color (`shIdeas.note()`, new in `widget/ideas.js`, styles in `widget/ideas.css`), "1 of n" when there are more,
   **Got it** / Next and **See the idea board**, which opens the board's New tab on every hub's ideas with that idea lit (a
   gold ring that fades) and focused: the dashboard's `#ideas` (`shIdeas.show()`), or a hub's `#more/ideas` (the board opens

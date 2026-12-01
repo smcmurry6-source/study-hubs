@@ -228,15 +228,19 @@ async function ideaNoticeCheck(context, where, label){
     const pop = await page.evaluate(() => { const r = document.querySelector('.sh-reply'), n = r.querySelector('.shi-card.shi-pop');
       return { label: r.getAttribute('aria-label'), note: !!n, pin: !!(n && n.querySelector('.shi-pin svg')), title: n ? (n.querySelector('.shi-title') || {}).textContent : '',
         markup: r.querySelectorAll('.shi-pop img, .shi-pop .shi-body b, .shi-pop i').length + (window.__idea ? 1 : 0),
-        unnamed: [...r.querySelectorAll('.sh-reply-row button')].filter(b => !b.getAttribute('data-shr')).length, board: !!r.querySelector('[data-shr="idea-board"]') }; });
+        unnamed: [...r.querySelectorAll('.sh-reply-row button')].filter(b => !b.getAttribute('data-shr')).length, board: !!r.querySelector('[data-shr="idea-board"]'),
+        /* in the middle of the screen, over the dimmed page, as a modal with the focus in it (Sam, 2026-12-01) */
+        off: (rc => Math.max(Math.abs(rc.left - (innerWidth - rc.right)), Math.abs(rc.top - (innerHeight - rc.bottom))))(r.getBoundingClientRect()),
+        modal: r.getAttribute('aria-modal') === 'true' && !!document.querySelector('.sh-reply-scrim') && r.contains(document.activeElement) }; });
     if (pop.label !== 'New on the idea board' || !pop.note || !pop.pin || pop.title !== IDEA_NEW[0].title || !pop.board) problems.push(`${name}: the pop-up should name itself, draw the idea as the board's note with its pin and title, and have "See the idea board" (${JSON.stringify(pop)})`);
     if (pop.markup) problems.push(`${name}: the idea's words were drawn as markup`);
+    if (pop.off > 2 || !pop.modal) problems.push(`${name}: the pop-up should sit in the middle of the screen, over the dimmed page, with the focus in it (${pop.off}px off center, modal ${pop.modal})`);
     if (pop.unnamed) problems.push(`${name}: ${pop.unnamed} pop-up button(s) have no fixed data-shr name, so click counts would record their text`);
     await page.click('[data-shr="idea-board"]');
     await page.waitForFunction(i => { const li = document.querySelector(`[data-idea="${i}"]`); return li && li.classList.contains('is-lit') && document.activeElement === li; }, id, { timeout: 15000 }).catch(() => {});
     const b = await page.evaluate(i => { const li = document.querySelector(`[data-idea="${i}"]`), tab = document.querySelector('[data-shi-tab][aria-pressed="true"]');
       return { hash: location.hash, lit: !!li && li.classList.contains('is-lit'), focus: !!li && document.activeElement === li, tab: tab && tab.getAttribute('data-shi-tab'),
-        hub: (document.querySelector('[data-shi-filter="hub"]') || {}).value, popup: !!document.querySelector('.sh-reply'), seen: localStorage.getItem('sh_idea_seen') }; }, id);
+        hub: (document.querySelector('[data-shi-filter="hub"]') || {}).value, popup: !!document.querySelector('.sh-reply, .sh-reply-scrim'), seen: localStorage.getItem('sh_idea_seen') }; }, id);
     if (!b.lit || !b.focus || b.tab !== 'new' || b.hub !== '*' || b.popup || (where !== 'dashboard' && b.hash !== '#more/ideas') || b.seen !== JSON.stringify([String(id)]))
       problems.push(`${name}: "See the idea board" should close the pop-up, note the idea and open the board's New tab on every hub's ideas with it lit and focused (${JSON.stringify(b)})`);
     await page.reload();

@@ -58,6 +58,12 @@
     ".sh-reply-idea .sh-reply-msg{margin:0;}" +
     ".sh-reply-later{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;background:transparent;color:var(--r-ink2);}" +
     ".sh-reply-later:hover{background:var(--r-bg2);color:var(--r-ink);}" +
+    /* with a new idea in it, the pop-up sits in the middle of the screen over the Inbox's dimmed page (Sam, 2026-12-01:
+       "Id rather it be centered on screen"); a tap on the dimmed page closes it, as the x does */
+    ".sh-reply-scrim{position:fixed;inset:0;z-index:10001;background:rgba(10,14,18,.45);animation:shInboxFade .2s ease-out;}" +
+    ".sh-reply.is-center{top:16px;right:16px;bottom:16px;left:16px;margin:auto;width:min(420px,calc(var(--r-vw,100vw) - 32px));" +
+    "height:-webkit-fit-content;height:fit-content;max-height:calc(var(--r-vh,100vh) - 32px);border-radius:18px;}" +
+    ".sh-reply.is-center:focus{outline:none;}" +
     /* inbox: centered sheet on desktop, bottom sheet on phones */
     ".sh-inbox{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:16px;" +
     "background:rgba(10,14,18,.45);animation:shInboxFade .2s ease-out;}" +
@@ -78,7 +84,7 @@
     ".sh-inbox-empty{padding:28px 4px;color:var(--r-ink2);text-align:center;}" +
     "@media (max-width:560px){.sh-inbox{align-items:flex-end;padding:0;}" +
     ".sh-inbox-card{width:100%;max-height:88%;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);}}" +
-    "@media (prefers-reduced-motion:reduce){.sh-reply,.sh-inbox{animation:none;}}" +
+    "@media (prefers-reduced-motion:reduce){.sh-reply,.sh-inbox,.sh-reply-scrim{animation:none;}}" +
     ".sh-inbox-badge[hidden]{display:none !important;}" +
     /* the survey, answered inside the Inbox */
     ".sh-sv-q{margin:12px 0 0;}.sh-sv-q p{margin:0 0 7px;font-weight:600;font-size:14px;}" +
@@ -354,12 +360,32 @@
       var i = 0;
       var box = document.createElement("div");
       box.className = "sh-reply"; box.setAttribute("role", "dialog"); box.setAttribute("aria-live", "polite");
+      /* a new idea in it: in the middle of the screen, over a dimmed page, so it's a modal: focus goes in, Tab stays in,
+         and comes back where it was on closing (unless the board takes it) */
+      var center = rows.some(function(r){ return r.kind === "newidea"; }), scrim = null, opener = document.activeElement;
+      if (center) {
+        scrim = document.createElement("div"); scrim.className = "sh-reply-scrim";
+        scrim.addEventListener("click", function(){ markSeen(rows[i]); close(); });
+        document.body.appendChild(scrim);
+        box.classList.add("is-center"); box.setAttribute("aria-modal", "true"); box.tabIndex = -1;
+      }
       document.body.appendChild(box);
       fitViewport(box);
       function refit(){ fitViewport(box); }
       window.addEventListener("resize", refit);
-      function close(){ box.remove(); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", refit); }
-      function onKey(e){ if (e.key === "Escape") { markSeen(rows[i]); close(); } }
+      function close(){
+        box.remove(); if (scrim) scrim.remove();
+        document.removeEventListener("keydown", onKey); window.removeEventListener("resize", refit);
+        if (center) try { if (opener && opener.focus && document.contains(opener)) opener.focus({ preventScroll: true }); } catch (e) {}
+      }
+      function onKey(e){
+        if (e.key === "Escape") { markSeen(rows[i]); close(); return; }
+        if (!center || e.key !== "Tab") return;
+        var f = [].slice.call(box.querySelectorAll("button, a[href], input, textarea, select, [tabindex]:not([tabindex=\"-1\"])")).filter(function(x){ return !x.disabled && x.offsetParent; });
+        if (!f.length) return;
+        var a = document.activeElement;
+        if (!box.contains(a) || a === box || (e.shiftKey ? a === f[0] : a === f[f.length - 1])) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+      }
       document.addEventListener("keydown", onKey);
       function render(){
         var idea = rows[i].kind === "newidea";
@@ -390,6 +416,7 @@
         box.querySelector(".sh-reply-x").addEventListener("click", function(){ markSeen(rows[i]); close(); });
       }
       render();
+      if (center) try { box.focus({ preventScroll: true }); } catch (e) {}
     }
 
     /* ---------- inbox ---------- */
@@ -398,6 +425,7 @@
       if (window.shCloseWidgetPanels) try { window.shCloseWidgetPanels(); } catch (e) {}
       var prev = document.querySelector(".sh-inbox"); if (prev) prev.remove();
       var pop = document.querySelector(".sh-reply"); if (pop) pop.remove();
+      var dim = document.querySelector(".sh-reply-scrim"); if (dim) dim.remove();
       var opener = document.activeElement;
       var wrap = document.createElement("div");
       wrap.className = "sh-inbox";

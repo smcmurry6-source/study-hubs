@@ -291,7 +291,8 @@ neighbors, no visitor).
 can't run) is the newest three ideas of the last 14 days on the board (not hidden, not a starter, not shipped or not being
 built) that someone else posted (linked devices count as the poster). `widget/replies.js` pops up the ones this device
 hasn't been told about (`sh_idea_seen`, on the device; a device's first look only notes what's there), after the replies
-and notices, drawn by `shIdeas.note()`; "See the idea board" opens the board's New tab on it (`shIdeas.show()`: the
+and notices, drawn by `shIdeas.note()`, in the middle of the screen over a dimmed page (`.sh-reply.is-center`, a modal; Sam:
+"Id rather it be centered on screen"); "See the idea board" opens the board's New tab on it (`shIdeas.show()`: the
 dashboard's `#ideas`, or a hub's `#more/ideas` through `window.shLoadIdeas`). Nothing is written on the server.
 
 **The answer call, the ladder and mock sessions have their pages since 2026-11-12** (phase 4, part A,
