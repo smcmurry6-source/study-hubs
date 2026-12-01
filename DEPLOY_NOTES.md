@@ -32,6 +32,23 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-01 (The analytics database, study-hubs-2: clicks and feature events move off the class's database, Claude Code)** — Sam: "a second supabase like you suggested", then "Analytics only" (package 4 of the sustainability task). The second free project, `cvqlahxphvexsjrrygjm`, has its own schema, `supabase/analytics/migration_a1.sql` (applied through the connector the same day: the five click and event tables, their writers, the admin readers behind the same secret, held there only as its sha256, `link_visitor` and `import_rows` for the class's database, and its own nightly job). `widget/v3.js` sends a page's clicks and events there (its own back-off; the class database's quiet spell no longer holds them) and question health to the class's; `widget/dash.js` the same; the admin page (`review/`) reads Clicks and features, Insights' features and Data quality's click and event checks there, with a row for study-hubs-2 itself. `migration_v108.sql` (pending: apply it after the merge, then the `class-db` key's hash) gives the class's database pg_net: `record_clicks` and `record_events` pass on what older cached pages send and keep nothing, a trigger on `visitor_links` links devices there too, and `sh_analytics_move` (pg_cron, every minute, sends only 1:00 to 3:05 am Central) moves the old rows a (table, day, hub) at a time, deleting each batch only after a 200, then empties the five tables (about 50 MB) and takes its own job off. Tests: `tools/release/analytics.js` (new, in "Check hubs": both databases on throwaway copies, the move end to end through a stand-in pg_net), `tools/ci/quiet.js` (clicks go to study-hubs-2 during the class database's quiet spell, question health waits), the preview rewrites the new host too. Notes: [analytics-database](vault/reference/analytics-database.md) (new), the taxonomy, retention, usage-data, shared-infrastructure and repo-map notes, the audit SQL's `[study-hubs-2]` marks, the About page's "What the hubs record".
+- **2026-12-01 (The audio site: a second repo for the recordings, Claude Code)** — Sam: "i want to make another repo for
+  audio and a second supabase like you suggested" (the sustainability task's package 5). **The repo:**
+  [smcmurry6-source/study-hubs-audio](https://github.com/smcmurry6-source/study-hubs-audio), created from the session at
+  Sam's OK ("You create it, I flip it"); its `audio` branch is always one commit with no parent, and its Publish workflow
+  (`tools/publish.mjs` there) folds in upload branches, prunes what the live hubs no longer use (an `"audio": "off"` hub's
+  folder that night, an unnamed file after 14 nights, a vanished hub after 30), refuses a site over 950 MB, and deploys it
+  with GitHub Pages at `smcmurry6-source.github.io/study-hubs-audio/`. Tested on a stand-in remote and once for real (a
+  made-up Review of Systems upload, folded in and pruned at once since the hub is off). Waits on Sam making it public and
+  Pages' source "GitHub Actions". **Here:** `tools/audio/` (`site.mjs`, `push.mjs`, `check.mjs` in "Check hubs"); a hub's
+  `content/audio.json` names its recordings by their content's hash with the text hash each was spoken from; the build
+  writes `notes.json`'s `rec` and `recBase` (replacing `hyAudio` and `guideAudio`) with only the recordings that match
+  today's text, for every level (As taught and Plain English are now checked too), and `core.json`'s `podcast.src`;
+  `widget/hub.js` (`recURL`) and `widget/guide.js` play only those, and Timmy Time only with a `src`; `widget/v3.js`'s
+  Listen events drop the hash from the file name; the smoke lint checks the manifest against the text; After merge
+  registers an episode only once it has a `src`. Nothing changes for students today (no hub has recordings). How:
+  [publish-recordings](vault/how-to/publish-recordings.md).
 - **2026-12-01 (Review of Systems' figures refined, Claude Code, #601)** — Sam: "Use textbooks and outside sources to refine all images and
   figures for accuracy". All 14 figures (#594) were checked against Gray's, Netter's, White and Pharoah's, Wheeler's and other
   sources (dentalcare's radiography courses, Radiopaedia, CBCT and dry-skull studies, cephalometric norms), each build file's header

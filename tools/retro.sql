@@ -40,6 +40,8 @@ select coalesce(nullif(section, ''), '(none)') section, sum(n)::bigint * 25 / 60
   select section, n, visitor_id, null::int people_day from activity_hourly where hub = :hub
   union all select section, n, null, people from activity_daily where hub = :hub) t
 group by 1 order by 2 desc limit 40;
+-- [study-hubs-2] the click queries below (down to 3b) run on the analytics database, study-hubs-2 (project cvqlahxphvexsjrrygjm), since 2026-12-01
+-- (vault/reference/analytics-database.md); for a hub archived before then they were moved there the same week.
 -- clicks per button/tab/link and distinct people (tracked from 2026-09-25; perio and msk-exam3 are the first hubs with
 -- full click data). Lots of time + few clicks = being read; nobody clicks it = candidate to cut or move.
 -- (The people are counted in one pass over the hub's reach, not once a row: 0.3 s to 0.03 s on a throwaway copy, the same list.)
@@ -68,7 +70,7 @@ select count(*) answerers, percentile_cont(0.5) within group (order by n) median
   sum((days >= 2)::int) came_back from a;
 select mode, opens from mode_stats where hub = :hub order by opens desc;
 
--- 3c. Lecture notes: which lectures were opened, reading level (Plain English vs As taught), Listen, mind maps.
+-- 3c. Lecture notes: which lectures were opened, reading level (Plain English vs As taught), Listen, mind maps. [study-hubs-2]
 --     Targets look like lec=<id> / goto-lecture=<id>, level=plain|full, #sh-tts-btn, #sh-mmap-toggle.
 select target, sum(clicks) clicks from ui_clicks where hub = :hub
   and (target ~ '^(lec|goto-lecture|level|practice)=' or target in ('#sh-tts-btn', '#sh-mmap-toggle'))

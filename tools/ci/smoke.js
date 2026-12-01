@@ -676,57 +676,40 @@ function lint(hub, A){
   const pct = mc.length ? Math.round(100 * longest / mc.length) : 0;
   notes.push(`${hub}: ${Q.length} questions, ${L.length} lectures; correct answer is the longest choice in ${pct}% of MCQs`);
   if (pct > 40) problems.push(`${hub}: the correct answer is the longest choice in ${pct}% of MCQs (keep it under 40%; chance is ~25%)`);
-  const audioDir = path.join(root, 'hubs', hub, 'audio');
-  /* an archived hub whose audio came off the site says data-audio="off" on its widget tag
-     (vault/rules/archived-hubs-drop-their-audio.md): no narration is expected, and none may be left behind */
+  /* The recordings (vault/how-to/publish-recordings.md): on the audio site, never in this repo
+     (vault/rules/no-narration-in-the-repo.md), named by content/audio.json (tools/audio/push.mjs). Each must still have been
+     spoken from today's text, "h" (tools/narrate.py's text_hash; vault/rules/text-and-audio-never-drift.md): a stale one
+     fails until it's recorded again, and the build offers the page exactly the ones that match (notes.json's rec). A
+     lecture or a study guide with no recording is allowed (Listen reads it in the device's voice) and named. An archived
+     hub says "audio": "off" in core.json (an old single-file hub, data-audio="off" on its widget tag): nothing is offered. */
   const audioOff = A.CORE ? A.CORE.audio === 'off' : (() => { try { return /<script[^>]*widget\/v3\.js"[^>]*\bdata-audio="off"/.test(fs.readFileSync(path.join(root, 'hubs', hub, 'index.html'), 'utf8')); } catch (e) { return false; } })();
+  const NN = A.NOTES || {}, REC = NN.rec || {}, build = `node tools/hub-next/build.mjs --hub ${hub}`;
+  let MAN = null;
+  try { MAN = JSON.parse(fs.readFileSync(path.join(root, 'hubs', hub, 'content', 'audio.json'), 'utf8')); } catch (e) { if (e.code !== 'ENOENT') problems.push(`${hub}: content/audio.json can't be read (${e.message})`); }
   if (audioOff) {
-    const left = fs.existsSync(audioDir) ? fs.readdirSync(audioDir).filter(f => /\.(mp3|words\.json)$/.test(f)) : [];
-    if (left.length) problems.push(`${hub}: its ${A.CORE ? 'core.json says "audio": "off"' : 'widget tag says data-audio="off"'} but audio/ still holds ${left.length} file(s) (${left.slice(0, 3).join(', ')}): take them out, or drop the switch`);
-    if (A.NOTES && (A.NOTES.hyAudio || []).length) problems.push(`${hub}: audio is off but notes.json's hyAudio still lists ${A.NOTES.hyAudio.join(', ')} (node tools/hub-next/build.mjs --hub ${hub})`);
-    if (A.NOTES && A.NOTES.guideAudio) problems.push(`${hub}: audio is off but notes.json's guideAudio is still true (node tools/hub-next/build.mjs --hub ${hub})`);
+    if (Object.keys(REC).length) problems.push(`${hub}: audio is off but notes.json's rec still names ${Object.keys(REC).join(', ')} (${build})`);
     notes.push(`${hub}: audio off (archived, or no recordings yet; Listen uses the device's voice, no Timmy Time)`);
-  } else if (fs.existsSync(audioDir)) L.forEach(l => {
-    if (A.READINGS[l.id] && !fs.existsSync(path.join(audioDir, `${l.id}-full.mp3`))) problems.push(`${hub}: missing narration audio/${l.id}-full.mp3`);
-    if (A.READINGS_PLAIN[l.id] && !fs.existsSync(path.join(audioDir, `${l.id}-plain.mp3`))) problems.push(`${hub}: missing narration audio/${l.id}-plain.mp3`);
-  });
-  /* Follow along (widget/hub.js): the narration of a hub on the engine has its word timings beside it, made from that
-     very mp3 (tools/narration_words.py; tools/narrate.py writes them whenever it renders one) */
-  if (!audioOff && fs.existsSync(audioDir) && A.NOTES) {
-    const NN = A.NOTES;
-    const unrecorded = [];
-    ['full', 'plain', 'hy'].forEach(level => Object.keys(NN[level] || {}).forEach(id => {
-      const mp3 = path.join(audioDir, `${id}-${level}.mp3`), wf = mp3.replace(/\.mp3$/, '.words.json'), fix = `python3 tools/narration_words.py ${hub} --lec ${id} --level ${level}`;
-      if (!fs.existsSync(mp3)) { if (level === 'hy') unrecorded.push(id); return; }
-      if (!fs.existsSync(wf)) { problems.push(`${hub}: no word timings for audio/${id}-${level}.mp3 (${fix})`); return; }
-      let d = null; try { d = JSON.parse(fs.readFileSync(wf, 'utf8')); } catch (e) {}
-      if (!d || d.v !== 1) problems.push(`${hub}: audio/${id}-${level}.words.json can't be read (${fix})`);
-      else if (d.bytes !== fs.statSync(mp3).size) problems.push(`${hub}: audio/${id}-${level}.words.json was made from another recording of it (${fix})`);
-      else if (!d.w || !Array.isArray(d.t) || 2 * d.w.split(' ').length !== d.t.length) problems.push(`${hub}: audio/${id}-${level}.words.json has ${d.w ? d.w.split(' ').length : 0} words but ${(d.t || []).length / 2} times (${fix})`);
-      /* High yield is rebuilt whenever the notes, predicted topics, hints or questions change (tools/hub-next/high-yield.mjs),
-         so its recording says which text it was spoken from ("h", tools/narrate.py's text_hash) and must still match it
-         (vault/rules/text-and-audio-never-drift.md); the build then offers it to the page (notes.json's hyAudio) */
-      else if (level === 'hy' && d.h !== crypto.createHash('sha1').update(NN.hy[id], 'utf8').digest('hex').slice(0, 12))
-        problems.push(`${hub}: audio/${id}-hy.mp3 was spoken from another version of ${id}'s High yield: record it again (python3 tools/narrate.py ${hub} --level hy --lec ${id} --force, then node tools/hub-next/build.mjs --hub ${hub})`);
-    }));
-    /* a lecture with High yield and no recording of it is allowed (Listen reads it in the device's voice), and named */
-    if (unrecorded.length) notes.push(`${hub}: High yield not narrated for ${unrecorded.join(', ')} (Listen uses the device's voice there)`);
-    const offered = (NN.hyAudio || []).filter(id => !fs.existsSync(path.join(audioDir, `${id}-hy.mp3`)));
-    if (offered.length) problems.push(`${hub}: notes.json's hyAudio lists ${offered.join(', ')} with no audio/<lecture>-hy.mp3 (node tools/hub-next/build.mjs --hub ${hub})`);
-    /* a professor's study guide (widget/guide.js): its recording, audio/guide.mp3, says which text it was spoken from, the page's
-       readable part as tools/hub-next/guide.mjs writes it, and must still match it, like High yield's */
-    const gmp3 = path.join(audioDir, 'guide.mp3'), gwf = gmp3.replace(/\.mp3$/, '.words.json'), again = `python3 tools/narrate.py ${hub} --level guide --force, then node tools/hub-next/build.mjs --hub ${hub}`;
-    const ghtml = require('child_process').execFileSync('node', [path.join(root, 'tools', 'hub-next', 'guide.mjs'), hub], { cwd: root, encoding: 'utf8' });
-    if (!ghtml) { if (fs.existsSync(gmp3)) problems.push(`${hub}: audio/guide.mp3 is there but study.json has no guide (git rm it, then node tools/hub-next/build.mjs --hub ${hub})`); }
-    else if (!fs.existsSync(gmp3)) { notes.push(`${hub}: the study guide isn't narrated (Listen uses the device's voice there)`); if (NN.guideAudio) problems.push(`${hub}: notes.json's guideAudio is true with no audio/guide.mp3 (node tools/hub-next/build.mjs --hub ${hub})`); }
+  } else if (A.CORE && A.NOTES) {
+    const files = (MAN && MAN.files) || {}, hash = html => crypto.createHash('sha1').update(html, 'utf8').digest('hex').slice(0, 12);
+    const texts = {};
+    ['full', 'plain', 'hy'].forEach(level => Object.keys(NN[level] || {}).forEach(id => { texts[`${id}-${level}`] = NN[level][id]; }));
+    if ((A.STUDY && (A.STUDY.guide || []).length) || files.guide) texts.guide = require('child_process').execFileSync('node', [path.join(root, 'tools', 'hub-next', 'guide.mjs'), hub], { cwd: root, encoding: 'utf8' });
+    if (!texts.guide) delete texts.guide;
+    const again = key => key === 'guide' ? `python3 tools/narrate.py ${hub} --level guide --force` : `python3 tools/narrate.py ${hub} --level ${key.split('-').pop()} --lec ${key.split('-').slice(0, -1).join('-')} --force`;
+    Object.entries(files).forEach(([key, r]) => {
+      if (!r || !/^[A-Za-z0-9_-]+\.[0-9a-f]{10}$/.test(r.file || '') || r.file.slice(0, -11) !== key) { problems.push(`${hub}: content/audio.json's ${key} names no file of its own (${JSON.stringify(r && r.file)}; tools/audio/push.mjs writes it)`); return; }
+      if (key === 'timmy-time') { if (!A.CORE.podcast) problems.push(`${hub}: content/audio.json has a Timmy Time episode but core.json has no podcast`); return; }
+      if (!(key in texts)) { problems.push(`${hub}: content/audio.json names ${key}, which the hub doesn't have (node tools/audio/push.mjs ${hub} --drop ${key})`); return; }
+      if (r.h !== hash(texts[key])) problems.push(`${hub}: ${key}'s recording was spoken from another version of its text: record it again (${again(key)}, then node tools/audio/push.mjs ${hub} --wait and ${build})`);
+      else if (REC[key] !== r.file) problems.push(`${hub}: ${key}'s recording matches its text but notes.json's rec ${REC[key] ? 'names another file' : "doesn't name it"} (${build})`);
+    });
+    Object.keys(REC).filter(k => !files[k]).forEach(k => problems.push(`${hub}: notes.json's rec names ${k}, which content/audio.json doesn't (${build})`));
+    if (A.CORE.podcast && A.CORE.podcast.src && !files['timmy-time']) problems.push(`${hub}: core.json's podcast has a src but content/audio.json names no episode (${build})`);
+    const none = Object.keys(texts).filter(k => !files[k]);
+    if (!MAN) notes.push(`${hub}: no recordings (Listen uses the device's voice${A.CORE.podcast ? ', no Timmy Time' : ''})`);
     else {
-      let d = null; try { d = JSON.parse(fs.readFileSync(gwf, 'utf8')); } catch (e) {}
-      if (!d || d.v !== 1) problems.push(`${hub}: audio/guide.mp3 has no readable words file beside it (${again})`);
-      else if (d.bytes !== fs.statSync(gmp3).size) problems.push(`${hub}: audio/guide.words.json was made from another recording of it (${again})`);
-      else if (!d.w || !Array.isArray(d.t) || 2 * d.w.split(' ').length !== d.t.length) problems.push(`${hub}: audio/guide.words.json has ${d.w ? d.w.split(' ').length : 0} words but ${(d.t || []).length / 2} times (${again})`);
-      else if (d.h !== crypto.createHash('sha1').update(ghtml, 'utf8').digest('hex').slice(0, 12)) problems.push(`${hub}: audio/guide.mp3 was spoken from another version of the study guide: record it again (${again})`);
-      else if (NN.guideAudio !== true) problems.push(`${hub}: audio/guide.mp3 matches the study guide but notes.json's guideAudio isn't true (node tools/hub-next/build.mjs --hub ${hub})`);
-      else notes.push(`${hub}: the study guide is narrated (audio/guide.mp3, ${Math.round(d.dur / 60)} min)`);
+      const byLevel = {}; none.forEach(k => { const l = k === 'guide' ? 'the study guide' : k.split('-').pop(); byLevel[l] = (byLevel[l] || 0) + 1; });
+      notes.push(`${hub}: ${Object.keys(REC).length} recording(s) offered${files['timmy-time'] ? ' and Timmy Time' : ''}` + (none.length ? `; not narrated (the device's voice): ${Object.entries(byLevel).map(([l, n]) => l === 'the study guide' ? l : `${n} ${l}`).join(', ')}` : ''));
     }
   }
 }
@@ -871,7 +854,7 @@ function lint(hub, A){
       if (!vp.isMobile) {
         try {
           const rd = f => JSON.parse(fs.readFileSync(content(hub, f), 'utf8')), core = rd('core.json'), nts = rd('notes.json');
-          lint(hub, { QUESTIONS: rd('questions.json'), LECTURES: core.lectures || [], READINGS: nts.full || {}, READINGS_PLAIN: nts.plain || {}, LIKELY_TOPICS: core.likelyTopics, CORE: core, NOTES: nts });
+          lint(hub, { QUESTIONS: rd('questions.json'), LECTURES: core.lectures || [], READINGS: nts.full || {}, READINGS_PLAIN: nts.plain || {}, LIKELY_TOPICS: core.likelyTopics, CORE: core, NOTES: nts, STUDY: rd('study.json') });
           /* a hub's other wordings (content/variants.json, shown on later tries): the build checks their shape
              (tools/hub-next/build.mjs checkVariants); here each wording gets the bank's own per-question lint */
           if (fs.existsSync(content(hub, 'variants.json'))) lintWordings(hub, rd('questions.json'), rd('variants.json'), core);
@@ -923,17 +906,17 @@ function lint(hub, A){
           await hb.click(); await page.waitForTimeout(600); screens++;
           const st = await page.evaluate(() => ({ t: document.querySelectorAll('.reading-prose.hy .hy-t').length, on: !!document.querySelector('[data-level="hy"][aria-pressed="true"]'), w: document.documentElement.scrollWidth - innerWidth }));
           if (!st.on || !st.t) problems.push(`${name} (${label}): High yield for ${hyLec} shows ${st.t} topics`);
-          /* its Listen offers the recording exactly when the build listed it (notes.json's hyAudio), else the device's voice */
-          const rec = (() => { try { return (JSON.parse(fs.readFileSync(content(hub, 'notes.json'), 'utf8')).hyAudio || []).includes(hyLec); } catch (e) { return false; } })();
+          /* its Listen offers the recording exactly when the build named it (notes.json's rec), else the device's voice */
+          const rec = (() => { try { return !!(JSON.parse(fs.readFileSync(content(hub, 'notes.json'), 'utf8')).rec || {})[hyLec + '-hy']; } catch (e) { return false; } })();
           const offers = await page.evaluate(() => { const b = document.querySelector('.reading #sh-tts-btn'); return b ? b.getAttribute('data-sh-tts-audio') === '1' : null; });
-          if (offers !== rec) problems.push(`${name} (${label}): High yield for ${hyLec}: Listen ${offers ? 'offers' : 'does not offer'} its recording, but notes.json's hyAudio ${rec ? 'lists' : "doesn't list"} it`);
+          if (offers !== rec) problems.push(`${name} (${label}): High yield for ${hyLec}: Listen ${offers ? 'offers' : 'does not offer'} its recording, but notes.json's rec ${rec ? 'names' : "doesn't name"} it`);
           if (st.w > 1) problems.push(`${name} (${label}): High yield for ${hyLec} scrolls sideways by ${st.w}px`);
           const back = await page.$('[data-level="full"]'); if (back) { await back.click(); await page.waitForTimeout(300); }
         }
       }
       /* a professor's study guide (#notes/guide, widget/guide.js): it draws every lecture on it, its readable part says exactly
          what its recording was spoken from (tools/hub-next/guide.mjs: change one and the other changes with it, or Follow
-         along loses its place), and Listen offers the recording exactly when the build says it matches (notes.json's guideAudio) */
+         along loses its place), and Listen offers the recording exactly when the build says it matches (notes.json's rec) */
       const nGuide = (() => { try { return (JSON.parse(fs.readFileSync(content(hub, 'study.json'), 'utf8')).guide || []).length; } catch (e) { return 0; } })();
       if (nGuide) {
         await page.evaluate(() => { location.hash = 'notes/guide'; }); await page.waitForTimeout(1500); screens++;
@@ -946,12 +929,12 @@ function lint(hub, A){
           const k = s => s.toLowerCase().replace(/[^0-9a-z]/g, ''), b = document.querySelector('.reading.guide #sh-tts-btn');
           return { secs: prose.querySelectorAll('.gd-lec').length, page: k(read.join(' ')), said: k(d.textContent), offers: b ? b.getAttribute('data-sh-tts-audio') === '1' : null, follow: !!document.querySelector('.reading.guide [data-follow]'), w: document.documentElement.scrollWidth - innerWidth };
         }, ghtml);
-        const grec = (() => { try { return JSON.parse(fs.readFileSync(content(hub, 'notes.json'), 'utf8')).guideAudio === true; } catch (e) { return false; } })();
+        const grec = (() => { try { return !!(JSON.parse(fs.readFileSync(content(hub, 'notes.json'), 'utf8')).rec || {}).guide; } catch (e) { return false; } })();
         if (!gs) problems.push(`${name} (${label}): notes/guide draws no study guide`);
         else {
           if (gs.secs !== nGuide) problems.push(`${name} (${label}): the study guide draws ${gs.secs} of its ${nGuide} lectures`);
           if (gs.page !== gs.said) { let i = 0; while (i < gs.page.length && gs.page[i] === gs.said[i]) i++; problems.push(`${name} (${label}): the study guide's page and its narration text differ (widget/guide.js vs tools/hub-next/guide.mjs) from "...${gs.page.slice(Math.max(0, i - 30), i + 30)}" vs "...${gs.said.slice(Math.max(0, i - 30), i + 30)}"`); }
-          if (gs.offers !== grec) problems.push(`${name} (${label}): the study guide's Listen ${gs.offers ? 'offers' : 'does not offer'} its recording, but notes.json's guideAudio is ${grec}`);
+          if (gs.offers !== grec) problems.push(`${name} (${label}): the study guide's Listen ${gs.offers ? 'offers' : 'does not offer'} its recording, but notes.json's rec ${grec ? 'names' : "doesn't name"} it`);
           if (!gs.follow) problems.push(`${name} (${label}): the study guide has no Follow along toggle`);
           if (gs.w > 1) problems.push(`${name} (${label}): the study guide scrolls sideways by ${gs.w}px`);
         }
@@ -1078,7 +1061,7 @@ function lint(hub, A){
         Q.forEach(q => { delete q.likely; });
         lq[0].sec = lq[1].sec = 'smoke-sec-h'; lq[2].sec = 'smoke-sec-s';
         const box = '<section id="smoke-sec-s"><h3>Smoke section</h3><p>A made-up section for the test.</p></section>';
-        N.full[L.id] = N.full[L.id].replace(/<h4\b/, '<h4 id="smoke-sec-h"') + box; N.plain[L.id] += box; delete N.hy; delete N.hyAudio;
+        N.full[L.id] = N.full[L.id].replace(/<h4\b/, '<h4 id="smoke-sec-h"') + box; N.plain[L.id] += box; delete N.hy; delete N.rec;
         const body = { 'core.json': core, 'questions.json': Q, 'notes.json': N };
         const html = fs.readFileSync(path.join(root, 'hubs', hub, 'index.html'), 'utf8'), at = '<script src="../../widget/hub.bundle.js"';
         if (!html.includes(at)) problems.push(`${name}: hubs/${hub}/index.html has no ${at}> to put the setting before`);

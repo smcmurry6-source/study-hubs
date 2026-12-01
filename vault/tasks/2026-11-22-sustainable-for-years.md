@@ -93,8 +93,19 @@ they can.
 
 ### 4. The second free database
 
-- [ ] The parked line in [the inbox](inbox.md): the analytics move to their own free project. After packages 1 and 2
-      it's about load (about a third of the requests) more than room.
+- [x] The parked line in [the inbox](inbox.md): the analytics move to their own free project. After packages 1 and 2
+      it's about load (about a third of the requests) more than room. Built 2026-12-01 (Sam: "a second supabase like you
+      suggested", then "Analytics only": clicks and feature events, [decisions](../decisions.md)): study-hubs-2
+      (`cvqlahxphvexsjrrygjm`) has its schema (`supabase/analytics/migration_a1.sql`, applied that day) and the admin secret's
+      hash; the widget, the dashboard and the admin page send and read them there, and `migration_v108.sql` passes on what
+      older cached pages send, links devices there too and moves the old rows by itself at night
+      ([analytics-database](../reference/analytics-database.md)).
+- [ ] Apply `migration_v108.sql` to the class's database once the pull request merges (any hour: it rewrites nothing, and the
+      move waits for 1 am by itself), then put the `class-db` key's hash on study-hubs-2 before 1 am Central
+      ([analytics-database](../reference/analytics-database.md), "The keys"), and in that PR append v108 to
+      `supabase/schema.sql` and take its line out of `supabase/pending-migrations.txt`.
+- [ ] The morning after: the move finished (`analytics_moves` all done, the five tables empty, `sh-analytics-move` gone),
+      study-hubs-2's totals match what the class database held, and the class database's size after (about 50 MB less).
 
 ### 5. The repo
 
@@ -102,8 +113,15 @@ they can.
 - [x] CI fails a change that adds a narration or Timmy Time recording (a file under `hubs/<hub>/audio/`, or
       `timmy-time.mp3` anywhere); the widget's fixed sounds stay allowed. Done: `tools/release/secrets.js` (CI's public-repo check)
       fails any tracked file under `hubs/<hub>/audio/` or named `timmy-time.mp3`, and `.gitignore` leaves both out.
-- [ ] When narration comes back: the audio repo the rule describes, `tools/narrate.py` and `tools/podcast/` writing to it,
-      the engine fetching from it, and a way to wipe its history at each archiving.
+- [x] When narration comes back: the audio repo the rule describes, `tools/narrate.py` and `tools/podcast/` writing to it,
+      the engine fetching from it, and a way to wipe its history at each archiving. Built 2026-12-01 (Sam: "i want to make
+      another repo for audio"): [smcmurry6-source/study-hubs-audio](https://github.com/smcmurry6-source/study-hubs-audio),
+      whose `audio` branch is always one commit and whose Publish workflow prunes an archived hub's folder that night;
+      `node tools/audio/push.mjs <hub> --wait` publishes what `narrate.py` and `tools/podcast/` write, and the engine plays
+      what the hub's `content/audio.json` names ([publish-recordings](../how-to/publish-recordings.md)).
+- [ ] **Sam:** make `study-hubs-audio` public (Settings, General, Danger Zone, Change visibility) and set Settings, Pages,
+      Source to "GitHub Actions"; then a session runs its Publish once and checks
+      `https://smcmurry6-source.github.io/study-hubs-audio/` shows the (empty) list of hubs.
 - [x] `DEPLOY_NOTES.md` trimmed: entries older than about a month move to a dated archive file next to it, so a session
       reads a few KB, not 200 (it costs every session about 50k tokens today). Done with a week, not a month: the file was 593 KB and
       November alone 414 KB, so a month would have left 457 KB. `node tools/deploy-notes/trim.mjs` moved 309 entries older
@@ -176,11 +194,27 @@ they can.
 - 2026-11-22: package 5's CI check and change-log trim (Claude Code). The trim kept a week, not a month (above), and is
   rerun by every lessons audit. The podcast skill and `tools/podcast/README.md` said to commit the episode's mp3; they now
   say never to. The third box (the audio repo) stays open.
+- 2026-12-01: package 4 built (Claude Code, the same session as the audio repo). Sam had made the project
+  (`cvqlahxphvexsjrrygjm`, us-east-1) and renamed it study-hubs-2; `supabase/analytics/migration_a1.sql` went on it through
+  the connector (8 tables, visitors read none and can call 9 functions; its nightly job scheduled), then the admin secret's
+  sha256, worked out on the class's database from `sh_admin_ok`'s own text so the secret was never read out. A probe over the
+  web: a write answered 204, a wrong secret 403, a table read 401 (its test rows deleted). The class database held 95,640
+  who-tapped-what rows, 71,038 feature events, 40,030 click rows and 5,603 daily totals (about 50 MB) to move.
+  Moved: clicks and feature events only, not pings or question health (both read with the answers).
+  `node tools/release/analytics.js` builds both databases on throwaway copies and runs the move end to end through a
+  stand-in for pg_net (14 batches, one refused and sent again, the five tables emptied, the totals equal).
 - 2026-11-24 (Claude Code, the housekeeping package, #544): the `due: 2026-12-02` was for packages 1 and 2, before the free
   database ran out of room and before Review of Systems' mocks; both are done (their Log lines above, 2026-11-22). `due` is now
   2026-12-31, for the next open box: package 2's compaction once the nightly job has packed the hubs that come due about
   2026-12-19 (about 224,000 answers at 20,000 a night, so until about the end of December). Packages 3 (boards, with the
   boards build's T-13), 4 (parked) and 5's audio repo (when narration comes back) have no date.
+- 2026-12-01: package 5's audio repo built (Claude Code; Sam: "i want to make another repo for audio and a second supabase
+  like you suggested"). The session created `smcmurry6-source/study-hubs-audio` private (all it can make; Sam makes it
+  public), pushed its Publish workflow to `main`, and the first run made the one-commit `audio` branch (its Pages step
+  fails until the repo is public). A real upload from this session's branch went through: Publish folded it in, pruned it
+  at once (the live Review of Systems says `"audio": "off"`) and deleted the branch, leaving `audio` one commit. Here: the
+  manifest, the build's `rec`, the engine, the smoke lint, `tools/audio/check.mjs` in "Check hubs", the notes. Package 4
+  (study-hubs-2) is the next PR: Sam picked "Analytics only" (clicks and feature events; [decisions](../decisions.md)).
 - 2026-11-30: package 3 written (Claude Code, the boards build's T-13, #593): `migration_v105.sql`. One answer path
   for every hub; a hub in `rolling_hubs` (boards) keeps 30 days of answers whole, and the nightly job (`sh_roll_fold`, after
   the pack, about 30,000 answers a night) folds each person's older days into `item_state` (a row a person a question:

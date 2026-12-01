@@ -58,8 +58,8 @@ tags: [map]
   hub is edited** (`core.json`, `questions.json`, `notes.json`, `study.json`, plus `figures.js/css` and
   `arcade.js/css`, and `facts.json` where questions or notes cite sources: the chips, `refsHTML()` in `widget/hub.js`). `node tools/hub-next/build.mjs` rebuilds what is worked out from the rest (the question index, each
   lecture's High yield) and lays the files out a question or a lecture to a line; CI's `--check` fails on a stale one
-  ([build-a-hub](../how-to/build-a-hub.md)). `audio/` holds its Kokoro narration (`<lecture>-full.mp3`, `-plain.mp3`,
-  `-hy.mp3`, each with its `.words.json` for Follow along). The engine is four scripts, with `widget/hub.css`:
+  ([build-a-hub](../how-to/build-a-hub.md)). Its Kokoro narration (`<lecture>-full`, `-plain`, `-hy`, each mp3
+  with its `.words.json` for Follow along) is on the audio site, named by `content/audio.json` (next entry but one). The engine is four scripts, with `widget/hub.css`:
   `widget/hub-rewards.js` (the answer path, XP, rank, the recap), `widget/hub-timmy.js` (Timmy), `widget/hub-bank.js`
   (the question card, the bank, the mock), then the core, `widget/hub.js` (its top says how they fit together), with
   `widget/statements.js` ahead of them (`window.shStatements`: a numbered-statement or two-statement item renumbered on a
@@ -86,8 +86,8 @@ tags: [map]
   A professor's study guide (`#notes/guide`, first in the notes' list) is `widget/guide.js` + `widget/guide.css`
   (`window.SH_GUIDE`), fetched by `hub.js` the first time Notes opens on a hub whose `content/study.json` has a `guide`, so
   no other hub downloads it (its search entries stay in `hub.js`; the first was Heme & Endo Exam 3's, whose page came down 2026-11-20: [the hub note](../hubs/heme-endo-exam3.md)).
-  Its narration is `hubs/<hub>/audio/guide.mp3`, spoken from the page's readable part as `tools/hub-next/guide.mjs` writes it
-  (`python3 tools/narrate.py <hub> --level guide`), offered while `notes.json`'s `guideAudio` says it matches.
+  Its narration is `guide.<hash>.mp3` on the audio site, spoken from the page's readable part as `tools/hub-next/guide.mjs`
+  writes it (`python3 tools/narrate.py <hub> --level guide`), offered while `notes.json`'s `rec` names it.
   A lecture's one-page sheet (`#notes/<lecture>/sheet`: its cram lines, High likelihood topics and Exam hints together, on
   screen; 2026-11-22, its printing taken out the same day by Sam) is `widget/sheet.js` + `widget/sheet.css`
   (`window.SH_SHEET`), fetched by `hub.js` the first time one opens.
@@ -122,9 +122,14 @@ tags: [map]
 - `tools/question-ids/<hub>.txt` — every question id each hub has ever shipped (`<id> retired` for deleted ones), checked by
   `tools/ci/smoke.js` ([question-ids-are-permanent](../rules/question-ids-are-permanent.md)).
 - `tools/podcast/` — Timmy Time, a hub's audio review episode hosted by Timmy Tooth: the script (`<hub>/script.md`),
-  Kokoro voice with a pronunciation lexicon, synthesized music and mastering (its `README.md`). The mp3 goes in
-  `hubs/<hub-id>/audio/timmy-time.mp3`; the hub names it in `content/core.json`'s `podcast` (an old single-file hub: `window.SH_PODCAST`).
-  Like narration, the episode must not drift from the notes: fix both in the same PR.
+  Kokoro voice with a pronunciation lexicon, synthesized music and mastering (its `README.md`). The mp3 is written to
+  `hubs/<hub-id>/audio/timmy-time.mp3` (gitignored) and published to the audio site (below); the hub describes it in
+  `content/core.json`'s `podcast`. Like narration, the episode must not drift from the notes: fix both in the same PR.
+- `tools/audio/` — the audio site (since 2026-12-01): every hub's recordings are on the Pages site of a second repo,
+  `smcmurry6-source/study-hubs-audio`, whose `audio` branch is always one commit ([publish-recordings](../how-to/publish-recordings.md)).
+  `site.mjs` (its address, and `recordings()`: what the build offers the page), `push.mjs` (publishes a hub's new
+  recordings and writes its `content/audio.json`, the manifest that is committed), `check.mjs` (CI: every file a manifest
+  names is on the site).
 - `supabase/functions/timmy/` — Ask Timmy's server, the Supabase Edge Function `timmy`:
   `core.js` (the logic, run under Node by the tests), `index.ts` (the Deno wrapper), `site.json` (the site help, built from
   the About page by `tools/timmy/build.mjs`; rebuild it when `about/index.html` changes). Its tests and eval are in
@@ -156,6 +161,9 @@ tags: [map]
   from 10 pm and still reaches first visits up to 60 days after (`debriefDays`). The hub's page itself stays up until
   someone removes it, so the retrospective and cleanup are still manual; its narration and Timmy Time come off the site then
   ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md)); moving the entry into `archived` in `hubs.js` then is optional. Read the check-ins as late as you can.
+- `supabase/analytics/migration_a*.sql` — the analytics database's schema (study-hubs-2, `cvqlahxphvexsjrrygjm`, since
+  2026-12-01: the clicks and feature events), run there alone and tested by `tools/release/analytics.js`, never on the class's
+  database ([analytics-database](analytics-database.md)).
 - `migration_v*.sql` — Supabase schema history (project `thytmzsgymydbzcqdnix`). **Fetch `main` before you number one, before you
   apply it and before you merge**, and take the next free number if it was used meanwhile: two sessions both wrote a v64 on
   2026-11-17, and the second, applied later, undid part of the first; the next day the same PR's v66 and v67 were taken

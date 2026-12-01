@@ -30,9 +30,16 @@ python tools/podcast/produce.py /tmp/stems hubs/msk-exam4/audio/timmy-time.mp3 \
   --script tools/podcast/msk-exam4/script.md --title "Timmy Time: MSK Exam 4"
 ```
 
-Then copy `duration` and `chapters` from `timmy-time.mp3.json` into the hub's `window.SH_PODCAST` (don't commit the json).
+Then copy `duration` and `chapters` from `timmy-time.mp3.json` into the hub's `podcast` in `content/core.json` (don't commit
+the json), and publish the episode to the audio site, which sets `podcast.src` (it runs the content build):
+
+```bash
+node tools/audio/push.mjs msk-exam4 --only timmy-time --wait
+```
+
 The mp3 itself is never committed (Sam, 2026-11-22, [no-narration-in-the-repo](../../vault/rules/no-narration-in-the-repo.md)):
-`.gitignore` leaves it out and CI's public-repo check fails one added anyway.
+`.gitignore` leaves it out and CI's public-repo check fails one added anyway. It plays from the audio site
+([publish-recordings](../../vault/how-to/publish-recordings.md)); commit the hub's `content/audio.json`.
 Stems are cached: after editing one segment, re-render it with `--only N --force` and run `produce.py` again.
 
 ## The sound

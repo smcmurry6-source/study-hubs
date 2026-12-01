@@ -28,7 +28,8 @@ applies here too, except where a note says how a Claude Code session does it dif
 
 - Cloud sessions can only push their own `claude/...` branch: push it and open a draft PR. When Sam says "merge", merge it
   (mark it ready, wait for checks still running, fix a failing one first); Sam can also merge it.
-- Connectors: Supabase (project `thytmzsgymydbzcqdnix`; read-only SQL for data; every Supabase tool pre-approved in `.claude/settings.json`
+- Connectors: Supabase (project `thytmzsgymydbzcqdnix`, and since 2026-12-01 the analytics database study-hubs-2,
+  `cvqlahxphvexsjrrygjm`, with the clicks and feature events: [analytics-database](vault/reference/analytics-database.md); read-only SQL for data; every Supabase tool pre-approved in `.claude/settings.json`
   except pausing the project and creating a project or branch; the connector's own "are you sure?" questions, such as
   `apply_migration`'s for destructive SQL, are answered yes by the Elicitation hook `.claude/hooks/supabase-confirm.js`,
   Sam's standing OK of 2026-11-18, because the Claude app may never show them; in some cloud sessions the connector is named

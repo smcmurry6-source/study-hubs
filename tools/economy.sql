@@ -91,6 +91,8 @@ select json_build_object(
       from pet_purchases p left join shop_items s on s.id = p.item_id where p.day >= :since::date group by 1, 2 order by 5 desc) x),
   'by_day', (select json_agg(x) from (select day, count(*) n, count(distinct visitor_id) people, sum(price) crowns
       from pet_purchases where day >= :since::date group by 1 order by 1) x),
+  -- 'reach' reads feature_events, on the analytics database since 2026-12-01 (empty here): run it there alone,
+  -- [study-hubs-2] study-hubs-2 (project cvqlahxphvexsjrrygjm): select kind, count(distinct visitor_id) people, sum(n) n from feature_events where ...
   'reach', (select json_agg(x) from (select kind, count(distinct visitor_id) people, sum(n) n from feature_events
       where day >= :since::date and (kind like 'shop%' or kind in ('place:open', 'place:visit')) group by 1 order by 2 desc) x),
   'customized', (select count(distinct visitor_id) from pet_equipped));

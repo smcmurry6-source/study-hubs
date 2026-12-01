@@ -30,6 +30,10 @@
   function rpcMissing(r){ var e = r && r.error; return !!e && (e.code === "PGRST202" || e.code === "42883" || r.status === 404 || /could not find the function|does not exist/i.test(e.message || "")); }
   var SB_URL = "https://thytmzsgymydbzcqdnix.supabase.co";
   var SB_KEY = "sb_publishable_6s_2KEdBVkEfEZH3qn8ouw_w7b8WcMS";
+  /* the analytics database, study-hubs-2 (2026-12-01; vault/reference/analytics-database.md): clicks and feature events
+     go there, never to the class's database above (shAnalytics below) */
+  var AN_URL = "https://cvqlahxphvexsjrrygjm.supabase.co";
+  var AN_KEY = "sb_publishable_R_TUtbycqGxrzI8XG2zu2g_JHkbd85F";
 
   var supabase = null;
   /* ?sh_export=1: the admin page loads a hub in a hidden frame only to read SH_EXPORT.
@@ -624,7 +628,8 @@
       }
       stop();
       /* feature events (widget/clicks.js, migration_v37): who starts narration, at which level, for which lecture */
-      var file = audioUrl ? String(audioUrl).split("/").pop().replace(/\.mp3.*$/, "") : "";
+      /* a recording on the audio site carries its content's hash (L3-plain.1a2b3c4d5e.mp3): the events name the lecture and level */
+      var file = audioUrl ? String(audioUrl).split("/").pop().replace(/\.mp3.*$/, "").replace(/\.[0-9a-f]{10}$/, "") : "";
       shTrackSafe("tts:start-" + (!audioUrl ? "voice" : /-plain$/.test(file) ? "plain" : "full"));
       if (file) shTrackSafe("tts:lec=" + file);
       if (audioUrl) { playAudioFile(container, btn, audioUrl); return; }
@@ -1273,9 +1278,12 @@
      due (its timer, its size, the page being hidden), the others hand over what they hold too, so a page makes one call
      where it made up to three (the three were 14.8% of every request). The rows are the same. The quiet spell holds them
      as before. A database without record_analytics gets the three calls; a page that is leaving (hidden or closed) sends
-     with keepalive, the three calls until this device has seen record_analytics work (sh_rpc_analytics). */
+     with keepalive, the three calls until this device has seen record_analytics work (sh_rpc_analytics).
+     Since 2026-12-01 the clicks and events go to the analytics database (AN_URL, its own record_analytics, migration_a1)
+     and only question health to the class's: the class database's quiet spell no longer holds them, and a call that fails
+     there holds them a minute (doubling to ten) without starting it. */
   (function(){
-    var jobs = {}, timer = null, out = { qh: [], clicks: [], events: [] }, postT = null, gathering = false, one = null;
+    var jobs = {}, timer = null, out = { qh: [], clicks: [], events: [] }, postT = null, gathering = false, one = null, an = { until: 0, wait: 60000 };
     try { if (localStorage.getItem("sh_rpc_analytics") === "1") one = true; } catch (e) {}
     function now(){ return Date.now(); }
     /* leaving: the page is being hidden or closed (each job's leave(), when it has one, then one call with keepalive) */
@@ -1294,6 +1302,7 @@
     function send(kind, items, leaving){
       if (!out[kind] || !items || !items.length) return;
       Array.prototype.push.apply(out[kind], items);
+      if (kind !== "qh" && out[kind].length > 600) out[kind].splice(0, out[kind].length - 600);   /* the oldest go while the analytics database is away */
       if (gathering) return;
       if (leaving) { run(true, true); return; }
       if (!postT) postT = setTimeout(function(){ postT = null; run(true, false); }, 0);
@@ -1302,6 +1311,18 @@
     function beacon(fn, args){
       var body = JSON.stringify(args);
       try { fetch(SB_URL + "/rest/v1/rpc/" + fn, { method: "POST", keepalive: body.length < 60000, headers: headers(), body: body }).catch(function(){}); } catch (e) {}
+    }
+    /* clicks and events, to the analytics database: a failure there holds them, and never the class database's answers */
+    function anPost(a, leaving){
+      var body = JSON.stringify(a), req;
+      try { req = fetch(AN_URL + "/rest/v1/rpc/record_analytics", { method: "POST", keepalive: !!leaving && body.length < 60000,
+        headers: { apikey: AN_KEY, "Content-Type": "application/json" }, body: body }); } catch (e) { return; }
+      function back(){
+        an.until = now() + an.wait; an.wait = Math.min(an.wait * 2, 600000);
+        if (leaving) return;
+        Array.prototype.push.apply(out.clicks, a.p_clicks); Array.prototype.push.apply(out.events, a.p_events);
+      }
+      req.then(function(r){ if (r.ok) an.wait = 60000; else if (r.status >= 500 || r.status === 429) back(); }, back);
     }
     /* the three calls of before (a database without record_analytics, or a page leaving before it knows) */
     function apart(a, leaving){
@@ -1318,10 +1339,15 @@
       if (postT && leaving) { clearTimeout(postT); postT = null; }
       if (!held()) return;
       if (!supabase || AUTOMATED) { out = { qh: [], clicks: [], events: [] }; return; }
+      /* clicks and events: to the analytics database, each call as much as its functions take; held while it is away */
+      if (out.clicks.length + out.events.length && window.fetch && (leaving || now() >= an.until)) {
+        while (out.clicks.length + out.events.length) anPost({ p_hub: HUB, p_visitor: VISITOR_ID, p_clicks: out.clicks.splice(0, 80), p_events: out.events.splice(0, 40) }, leaving);
+      }
+      if (!out.qh.length) return;
       if (!leaving && dbBusy()) return;   /* held until the spell is over; a page leaving sends what it was handed (question health's rows, as before) */
-      while (held()) {
-        /* each part as much as its function takes in one call */
-        var a = { p_hub: HUB, p_visitor: VISITOR_ID, p_visit: VISIT_ID, p_qh: out.qh.splice(0, 60), p_clicks: out.clicks.splice(0, 80), p_events: out.events.splice(0, 40) };
+      while (out.qh.length) {
+        /* question health, to the class's database, as much as record_qh takes in one call */
+        var a = { p_hub: HUB, p_visitor: VISITOR_ID, p_visit: VISIT_ID, p_qh: out.qh.splice(0, 60), p_clicks: [], p_events: [] };
         if (one === false || (one === null && leaving)) { apart(a, leaving); continue; }
         if (leaving && window.fetch) { beacon("record_analytics", a); continue; }
         (function(a){
@@ -3465,9 +3491,9 @@
     if (document.body) soon(); else document.addEventListener("DOMContentLoaded", soon);
   })();
   /* click analytics (widget/clicks.js): what people use, for improving each hub */
-  /* the clicks and events go with question health's rows in one call (shAnalytics.send, migration_v82): widget/clicks.js
-     sends through the client it is given, and here that client hands its two calls to the batch. (clicks.js itself is
-     unchanged: it goes to the dashboard too, which still makes its two calls; its page budget had no room.) */
+  /* the clicks and events go to the batch (shAnalytics.send), which sends them to the analytics database: widget/clicks.js
+     sends through the client it is given, and here that client hands its two calls to the batch. (clicks.js goes to the
+     dashboard too, which sends them there itself, widget/dash.js.) */
   var clicksSb = !supabase ? null : { rpc: function(fn, a){
     if ((fn === "record_clicks" || fn === "record_events") && a && Array.isArray(a.p_items)) { window.shAnalytics.send(fn === "record_clicks" ? "clicks" : "events", a.p_items); return Promise.resolve({ data: null, error: null }); }
     return supabase.rpc(fn, a);

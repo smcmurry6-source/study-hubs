@@ -28,11 +28,10 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   but hasn't been recorded again to check it.
 - [ ] **Review of Systems' narration, when Sam asks** (2026-11-26, Sam: "we can handle the review of systems recordings later"):
   the hub has no recordings (`"audio": "off"`), and none can go in this repo ([no-narration-in-the-repo](../rules/no-narration-in-the-repo.md)).
-  When Sam asks: Sam creates an empty public repo for the audio with Pages on `main` (for example `study-hubs-audio`, served
-  from the same address), then one session builds what [the sustainability task](2026-11-22-sustainable-for-years.md)'s
-  "When narration comes back" box says (narrate.py writing there, the engine fetching from it, wiping its history at each
-  archiving) and records the levels Sam picks (the recommendation: Plain English and High yield, which High yield's build
-  keeps in step with the notes). Not before Sam says so ([decisions](../decisions.md)).
+  **The audio site is built** (2026-12-01: `smcmurry6-source/study-hubs-audio`, [publish-recordings](../how-to/publish-recordings.md)),
+  so when Sam asks it is only the recording: take `"audio": "off"` out, record the levels Sam picks (the recommendation:
+  Plain English and High yield, which High yield's build keeps in step with the notes) and publish them with
+  `node tools/audio/push.mjs review-of-systems --wait`. Not before Sam says so ([decisions](../decisions.md)).
 - [ ] **Review of Systems: Sam's calls from the full read of the bank** (2026-11-24, every question vetted). **Changed from
   current references, say if the course's own wording should come back:** choking is back blows and abdominal thrusts (AHA
   2025; the lecture: abdominal thrusts); the do-not-use list is µg and q.o.d. (the notes had mcg and q.a.d.); `om-caries-15`
@@ -333,14 +332,16 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   moved here 2026-11-20): a button in Settings that deletes every row for this browser's id, and the id shown in Stats so a
   deletion request can be honored ([analytics-retention](../reference/analytics-retention.md)). Not asked for; build it only
   when Sam asks.
-- [ ] **Parked: a second free Supabase project for the analytics, when it's needed** (Sam, 2026-11-18: "i think adding the
+- [x] **Parked: a second free Supabase project for the analytics, when it's needed** (Sam, 2026-11-18: "i think adding the
   second database may be necessary at some point"; "Not now"; moved here from [the database-load task](done/2026-11-18-database-load.md),
   2026-11-20): pings, clicks, feature events and question health (about a third of the requests, over half the storage) move
   to their own free project; answers, XP and the shop stay. Due once the database nears about 420 MB of its 500 MB (every
   lessons audit reads the size, `tools/lessons-refresh.md` step 1; 323 MB on 2026-11-19).
   **2026-11-22:** Sam plans to make it; it is package 4 of [the sustainability task](2026-11-22-sustainable-for-years.md),
   and after packages 1 and 2 (shorter analytics windows, archived hubs' answers packed away) it's about load more than room
-  (359 MB on 2026-11-21).
+  (359 MB on 2026-11-21). **Done 2026-12-01** as study-hubs-2, with the clicks and feature events only (Sam: "Analytics
+  only"; pings and question health stay with the answers): [analytics-database](../reference/analytics-database.md). What's
+  left (applying `migration_v108.sql`, the key's hash, the morning-after check) is in package 4 of the task.
 - [ ] **The open boards PRs, as the engine plan splits them** (2026-11-20; rewritten 2026-11-24 to section 6 of
   [the engine plan](https://github.com/smcmurry6-source/study-hubs/blob/claude/boards-hub/docs/boards/ENGINE_PLAN.md), on
   `claude/boards-hub`, which says each one's step): **#81, #97, #100 and #102 are closed as replaced** (2026-11-22: the

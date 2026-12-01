@@ -2775,6 +2775,8 @@ var GAME = { on: null, boost: null };
 function rpcMissing(r){ var e = r && r.error; return !!e && (e.code === "PGRST202" || e.code === "42883" || r.status === 404 || /could not find the function|does not exist/i.test(e.message || "")); }
 var SB_URL = "https://thytmzsgymydbzcqdnix.supabase.co";
 var SB_KEY = "sb_publishable_6s_2KEdBVkEfEZH3qn8ouw_w7b8WcMS";
+var AN_URL = "https://cvqlahxphvexsjrrygjm.supabase.co";
+var AN_KEY = "sb_publishable_R_TUtbycqGxrzI8XG2zu2g_JHkbd85F";
 var supabase = null;
 var EXPORT_ONLY = /[?&]sh_export=1\b/.test(location.search);
 try {
@@ -3276,7 +3278,7 @@ return;
 if (vs && vs.btn === btn) { if (vs.paused) resumeVoice(vs); else pauseVoice(vs); return; }
 }
 stop();
-var file = audioUrl ? String(audioUrl).split("/").pop().replace(/\.mp3.*$/, "") : "";
+var file = audioUrl ? String(audioUrl).split("/").pop().replace(/\.mp3.*$/, "").replace(/\.[0-9a-f]{10}$/, "") : "";
 shTrackSafe("tts:start-" + (!audioUrl ? "voice" : /-plain$/.test(file) ? "plain" : "full"));
 if (file) shTrackSafe("tts:lec=" + file);
 if (audioUrl) { playAudioFile(container, btn, audioUrl); return; }
@@ -3787,7 +3789,7 @@ return bootstrap.data;
 }
 window.shBootstrap = bootstrap;
 (function(){
-var jobs = {}, timer = null, out = { qh: [], clicks: [], events: [] }, postT = null, gathering = false, one = null;
+var jobs = {}, timer = null, out = { qh: [], clicks: [], events: [] }, postT = null, gathering = false, one = null, an = { until: 0, wait: 60000 };
 try { if (localStorage.getItem("sh_rpc_analytics") === "1") one = true; } catch (e) {}
 function now(){ return Date.now(); }
 function run(force, leaving){
@@ -3804,6 +3806,7 @@ function held(){ return out.qh.length + out.clicks.length + out.events.length > 
 function send(kind, items, leaving){
 if (!out[kind] || !items || !items.length) return;
 Array.prototype.push.apply(out[kind], items);
+if (kind !== "qh" && out[kind].length > 600) out[kind].splice(0, out[kind].length - 600);
 if (gathering) return;
 if (leaving) { run(true, true); return; }
 if (!postT) postT = setTimeout(function(){ postT = null; run(true, false); }, 0);
@@ -3812,6 +3815,17 @@ function headers(){ return { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, 
 function beacon(fn, args){
 var body = JSON.stringify(args);
 try { fetch(SB_URL + "/rest/v1/rpc/" + fn, { method: "POST", keepalive: body.length < 60000, headers: headers(), body: body }).catch(function(){}); } catch (e) {}
+}
+function anPost(a, leaving){
+var body = JSON.stringify(a), req;
+try { req = fetch(AN_URL + "/rest/v1/rpc/record_analytics", { method: "POST", keepalive: !!leaving && body.length < 60000,
+headers: { apikey: AN_KEY, "Content-Type": "application/json" }, body: body }); } catch (e) { return; }
+function back(){
+an.until = now() + an.wait; an.wait = Math.min(an.wait * 2, 600000);
+if (leaving) return;
+Array.prototype.push.apply(out.clicks, a.p_clicks); Array.prototype.push.apply(out.events, a.p_events);
+}
+req.then(function(r){ if (r.ok) an.wait = 60000; else if (r.status >= 500 || r.status === 429) back(); }, back);
 }
 function apart(a, leaving){
 var calls = [];
@@ -3827,9 +3841,13 @@ function post(leaving){
 if (postT && leaving) { clearTimeout(postT); postT = null; }
 if (!held()) return;
 if (!supabase || AUTOMATED) { out = { qh: [], clicks: [], events: [] }; return; }
+if (out.clicks.length + out.events.length && window.fetch && (leaving || now() >= an.until)) {
+while (out.clicks.length + out.events.length) anPost({ p_hub: HUB, p_visitor: VISITOR_ID, p_clicks: out.clicks.splice(0, 80), p_events: out.events.splice(0, 40) }, leaving);
+}
+if (!out.qh.length) return;
 if (!leaving && dbBusy()) return;
-while (held()) {
-var a = { p_hub: HUB, p_visitor: VISITOR_ID, p_visit: VISIT_ID, p_qh: out.qh.splice(0, 60), p_clicks: out.clicks.splice(0, 80), p_events: out.events.splice(0, 40) };
+while (out.qh.length) {
+var a = { p_hub: HUB, p_visitor: VISITOR_ID, p_visit: VISIT_ID, p_qh: out.qh.splice(0, 60), p_clicks: [], p_events: [] };
 if (one === false || (one === null && leaving)) { apart(a, leaving); continue; }
 if (leaving && window.fetch) { beacon("record_analytics", a); continue; }
 (function(a){

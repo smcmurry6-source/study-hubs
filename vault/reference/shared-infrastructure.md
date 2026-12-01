@@ -144,6 +144,11 @@ tags: [widget, supabase]
   minutes while the page is in use, hourly while the class is busy, one read a minute; `migration_v83.sql`)
   ([admin-operations](admin-operations.md)), and `widget/v3.js` holds a failed answer and sends it again with the same
   request id (the quiet spell above). What's still to do: [the task](../tasks/done/2026-11-18-database-load.md).
+- **The analytics database, study-hubs-2** (`cvqlahxphvexsjrrygjm`, a second free Supabase project, since 2026-12-01): the
+  clicks and feature events (`ui_clicks`, `ui_click_reach`, `feature_events` and their daily totals), which only the admin page
+  and the lessons audit read, so they cost the class's database nothing. `widget/v3.js` and `widget/dash.js` send them there
+  (`AN_URL`, with its own back-off, outside the quiet spell); the admin page reads them there (`anRpc`); its schema is
+  `supabase/analytics/migration_a<N>.sql`. How it fits, its keys and the one-time move: [analytics-database](analytics-database.md).
 - **GitHub Pages deploy** — `github.com/smcmurry6-source/study-hubs`, branch
   `main`, served at `smcmurry6-source.github.io/study-hubs/`. Deploy via the
   GitHub Git Data API (blob → tree → commit → ref update); a GitHub PAT is
@@ -167,6 +172,12 @@ tags: [widget, supabase]
   The mp3s are nearly all of it, 100-180 MB a hub, so an archived hub's narration and Timmy Time come off the site
   ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md); 958 → 589 MB on 2026-11-12).
   `node tools/ci/size.js` (in "Check hubs") prints the size, warns from 750 MB and fails from 900 MB.
+- **The audio site** (since 2026-12-01): the hubs' narration and Timmy Time play from the Pages site of a second repo,
+  [smcmurry6-source/study-hubs-audio](https://github.com/smcmurry6-source/study-hubs-audio)
+  (`https://smcmurry6-source.github.io/study-hubs-audio/`, the same origin as the hubs). Its `audio` branch is always one
+  commit with no parent, rewritten by its Publish workflow, so its history never grows; Publish also takes an archived
+  hub's folder off and refuses a site over 950 MB. A hub's `content/audio.json` names its recordings by their content's
+  hash, and the build offers the page only those spoken from today's text: [publish-recordings](../how-to/publish-recordings.md).
 - **Kokoro model files** — re-hosted as release `kokoro-model-v1.0` on this repo
   (`kokoro-v1.0.onnx`, `voices-v1.0.bin`), because Claude Code cloud sessions can
   only download release files from repos attached to the session.

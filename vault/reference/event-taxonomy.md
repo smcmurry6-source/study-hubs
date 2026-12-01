@@ -39,6 +39,10 @@ Every analytics row the site writes, where it comes from, what one row means and
 
 Grain = what one row is. "Visitor" = the row carries a `visitor_id` (pseudonymous, never leaves the database; see the
 privacy rule). Written by = the RPC and the client file that calls it.
+**Since 2026-12-01 the five click and event tables** (`ui_clicks`, `ui_click_reach`, `ui_click_reach_daily`, `feature_events`,
+`feature_daily`) **are on the analytics database, study-hubs-2**, with the same columns, writers and windows; the page sends
+them there itself, and the class database's `record_clicks` and `record_events` pass on what older cached pages send
+([analytics-database](analytics-database.md)). Everything else here is on the class's database.
 
 ### Time and navigation
 

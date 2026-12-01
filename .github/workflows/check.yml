@@ -75,6 +75,9 @@ jobs:
       - name: XP and the game layer on fixtures (migration_v54 waiting for its release; a replayed call, a double tap, a linked device)
         if: ${{ !cancelled() }}
         run: node tools/release/xp.js
+      - name: The analytics database on fixtures (study-hubs-2's schema; the class database's move to it, migration_v108)
+        if: ${{ !cancelled() }}
+        run: node tools/release/analytics.js
       - name: Ask Timmy's database on fixtures (migration_v55 waiting for its release; the limits, own chats only, admin reads)
         if: ${{ !cancelled() }}
         run: node tools/release/timmy.js
@@ -90,6 +93,9 @@ jobs:
       - name: Site size (GitHub Pages stops at 1 GB; warns at 750 MB, fails at 900 MB)
         if: ${{ !cancelled() }}
         run: node tools/ci/size.js
+      - name: Recordings on the audio site (every one a hub's content/audio.json names is there)
+        if: ${{ !cancelled() }}
+        run: node tools/audio/check.mjs
       - name: Drawn Patient Box cases (realistic numbers, keys agree)
         if: ${{ !cancelled() }}
         run: node tools/ci/cases.js

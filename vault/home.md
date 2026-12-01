@@ -82,6 +82,7 @@ Hub building
 - [Draw a seasonal set or a rank set for Timmy's place](how-to/draw-a-seasonal-set.md): one list (`sets.mjs`), a pack per
   set, the catalog and the build that checks them.
 - [Narrate with Kokoro](how-to/narrate-with-kokoro.md)
+- [Publish a hub's recordings](how-to/publish-recordings.md): the audio site, a second repo whose history stays one commit
 - [Package the to-do list into sessions](how-to/package-the-to-dos.md): every open item in numbered packages, one PR each
   (a really big item alone), and the prompt that starts the one Sam picks (Claude Code: `/backlog`).
 - [Read usage data and run surveys](how-to/read-usage-data.md)
@@ -109,7 +110,8 @@ Hub building
   overrides (what wins over the dates, the audit log) and newest-first check-ins.
 - [Analytics governance](reference/analytics-governance.md): how usage data is collected, checked, kept and used. Its
   notes: [event taxonomy](reference/event-taxonomy.md) · [data quality](reference/analytics-data-quality.md) ·
-  [retention](reference/analytics-retention.md) · [Insights dashboard](reference/insights-dashboard.md).
+  [retention](reference/analytics-retention.md) · [Insights dashboard](reference/insights-dashboard.md) ·
+  [the analytics database](reference/analytics-database.md) (study-hubs-2: the clicks and feature events, since 2026-12-01).
 - [Question health](reference/question-health.md): stable ids, versions, what's tracked per question, the flags and how to act on them.
 - [What moving pictures cost](reference/motion-cost.md): why the drawn pictures move when you arrive and rest
   otherwise, which animations are free, and how to measure a page before adding one.

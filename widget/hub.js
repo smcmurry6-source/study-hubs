@@ -284,12 +284,20 @@
   /* an exam is over once its closing time (or the end of its day) has passed on the device's clock; one with no date yet
      (core.json's exams without "date": boards' INBDE, about 2028) is never over */
   function examOver(x){ if (!x.date) return false; var p = String(x.date).split("-").map(Number), t = String(x.closes || "23:59").split(":").map(Number); return Date.now() > new Date(p[0], p[1] - 1, p[2], t[0] || 0, t[1] || 0).getTime(); }
+  /* a recording's address on the audio site (smcmurry6-source/study-hubs-audio's Pages, the same origin as the hubs on the
+     live site; vault/how-to/publish-recordings.md): notes.json's rec names the file by its content's hash, so a page always
+     plays the recording its own notes were narrated from. "" when there is none (Listen uses the device's voice). */
+  function recURL(key){
+    var f = !AUDIO_OFF && NOTES && NOTES.rec && Object.prototype.hasOwnProperty.call(NOTES.rec, key) ? NOTES.rec[key] : "";
+    return f && NOTES.recBase ? NOTES.recBase + f + ".mp3" : "";
+  }
   function setCore(c){
     /* an archived hub whose narration and Timmy Time came off the site (core.json's "audio": "off";
        vault/rules/archived-hubs-drop-their-audio.md): no Timmy Time on Home or in More, Listen reads in the device's
        voice, nothing asks for an mp3 or a words file, and the shared widget is told the same (startWidget) */
     AUDIO_OFF = c.audio === "off";
-    if (AUDIO_OFF && c.podcast) { c = Object.assign({}, c); delete c.podcast; }
+    /* Timmy Time plays from the audio site (podcast.src, which the build sets while content/audio.json names an episode) */
+    if (c.podcast && (AUDIO_OFF || !c.podcast.src)) { c = Object.assign({}, c); delete c.podcast; }
     CORE = c; LECS = c.lectures || []; LECS.forEach(function(l){ LBY[l.id] = l; QBL[l.id] = []; });
     IDX = (c.index || []).map(function(r){ return { id: r[0], lec: r[1], likely: !!r[2], src: r[3] || "" }; });
     IDX.forEach(function(r){ (QBL[r.lec] = QBL[r.lec] || []).push(r); });
@@ -881,10 +889,10 @@
     var text = (level === "plain" ? NOTES.plain : hy ? NOTES.hy : NOTES.full)[lec.id], nq = (QBL[lec.id] || []).length;
     var nTopics = hy ? (CORE.likelyTopics || []).filter(function(t){ return t.lec === lec.id; }).length : 0;
     var nLikely = (QBL[lec.id] || []).filter(function(r){ return r.likely; }).length;
-    /* High yield's narration (<lecture>-hy.mp3) is offered only where notes.json's hyAudio lists the lecture: the build lists
-       it while the recording was spoken from today's High yield (tools/hub-next/build.mjs, hyRecorded). Anywhere else
-       Listen reads it in the device's voice, which can't drift from the text. */
-    var mp3 = AUDIO_OFF ? "" : !hy ? ASSETS + "audio/" + lec.id + "-" + level + ".mp3" : (NOTES.hyAudio || []).indexOf(lec.id) >= 0 ? ASSETS + "audio/" + lec.id + "-hy.mp3" : "";
+    /* a level's recording is offered only where notes.json's rec names it: the build names it while it was spoken from
+       today's text (tools/hub-next/build.mjs, tools/audio/site.mjs). Anywhere else Listen reads it in the device's voice,
+       which can't drift from the text. */
+    var mp3 = recURL(lec.id + "-" + level);
     var list = lecListHTML(lec);
     var sub = String(lec.title).split(":").slice(1).join(":").trim();
     var group = (STUDY.review || []).filter(function(g){ return g.lec === lec.id; })[0];
@@ -2069,7 +2077,7 @@
       window.SH_EXPORT = { lectures: LECS.map(function(l){ return { id: l.id, title: lecLabel(l) + " " + l.title, who: l.who, status: l.status }; }), exams: (c.exams || []).map(function(x){ return { label: x.label, date: x.date }; }), sections: [], hints: [] };
       /* review-only questions left out of the mastery medal (widget/ranks.js), as on the live hub */
       if (hasReview()) window.SH_EXPORT.uncounted = function(){ var n = 0, right = 0; IDX.forEach(function(q){ if (!isReview(q.lec)) return; n++; var s = ansOf(q.id); if (s && s.last) right++; }); return { n: n, right: right }; };
-      if (CORE.podcast) window.SH_PODCAST = Object.assign({}, CORE.podcast, { src: ASSETS + CORE.podcast.src });
+      if (CORE.podcast) window.SH_PODCAST = Object.assign({}, CORE.podcast, { src: new URL(CORE.podcast.src, new URL(ASSETS, location.href)).href });
       route();
       /* the rest of the content in the background, then the shared widget (it needs the notes for its search and eggs) */
       var idle = window.requestIdleCallback || function(f){ setTimeout(f, 300); };
@@ -2101,7 +2109,7 @@
     needFigures: needFigures, needsFig: needsFig, caseBy: caseBy, hasCases: hasCases, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
     go: go, section: section, lecStat: lecStat, lecProgress: lecProgress, srsMisses: srsMisses,
     offlineHTML: offlineHTML, tip: tip, whenWidget: whenWidget, lecBadge: lecBadge, lecListHTML: lecListHTML, wireLecPick: wireLecPick, wireLecLinks: wireLecLinks,
-    followBtn: followBtn, wireFollow: wireFollow, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName, hyOff: hyOff
+    followBtn: followBtn, wireFollow: wireFollow, recURL: recURL, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName, hyOff: hyOff
   };
   [["CORE", function(){ return CORE; }], ["QS", function(){ return QS; }], ["LECS", function(){ return LECS; }], ["GROUPS", function(){ return GROUPS; }],
     ["IDX", function(){ return IDX; }], ["NOTES", function(){ return NOTES; }], ["AUDIO_OFF", function(){ return AUDIO_OFF; }],
