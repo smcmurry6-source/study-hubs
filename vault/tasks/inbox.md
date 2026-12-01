@@ -10,6 +10,13 @@ this folder (deleting the line: the note carries it) or just does it, if it's sm
 (`- [x] ... (#123)`); ticked lines are cleared the next time someone goes through the inbox. Anything left to do from a chat
 lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the-vault.md)). See [README](README.md).
 
+- [ ] **Read how the first 200-question mocks arrived** (2026-12-01, BUG-207's retest; any day from Wed Dec 2, once a few
+  people have handed in Review of Systems' mock): a session's answers now go six at a time (`sessionPump` in
+  `widget/v3.js`), so a mock of 200 should take about 7 s to arrive and none should time out. One query, alone, under
+  `set local statement_timeout = '5s'` (totals only):
+  `select count(*) mocks, round(avg(n)) answers, percentile_cont(0.5) within group (order by spread) median_s, max(spread) max_s from (select x.session_id, count(*) n, extract(epoch from max(a.answered_at) - min(a.answered_at)) spread from answer_xp x join personal_answers a on a.id = x.answer_id where x.ctx = 'mock' and x.session_id is not null and a.answered_at > '2026-12-01' group by 1 having count(*) >= 100) s`.
+  Before the fix the 31 mocks of 40 to 89 answers took a median of 1.2 to 2.1 s (3 s at most). A spread of minutes means
+  retries: look for `record_answer_v2` statement timeouts in the Postgres logs that evening, and say so in the bug log's row.
 - [ ] **Timmy's place, after the quicker Customize** (2026-11-25): the design system page's customizer mock
   (`tools/preview/design/design.js`) still shows the old dock and drawer; a home, scene or yard pick still draws the whole
   stage once after the tap's frame (the kit could swap the one piece, as an outfit swaps only Timmy:

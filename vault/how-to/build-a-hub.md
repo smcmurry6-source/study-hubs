@@ -82,7 +82,9 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
 - **Diagrams:** a diagram review, each candidate put to Sam separately before anything is drawn
   ([diagram-review](../rules/diagram-review.md)); approved figures are built in `tools/figures/<hub-id>/`
   ([diagrams-anima](../rules/diagrams-anima.md)), which writes `content/figures.js` and `figures.css`. Figure text is
-  11 px at the smallest.
+  11 px at the smallest. **A hub with no figures** (Review of Systems until its figures came, 2026-11-30) says so in its page's settings,
+  `figures: false` in `SH_HUB`, so the notes don't ask for files that aren't there; `node tools/ci/syntax.js` fails a hub
+  whose setting and `content/figures.js` disagree.
 - **Arcade:** the games list is `SH_HUB.arcade.games`, the hub's pick `arcade.first`, and its skin `content/arcade.js`
   and `arcade.css`, with the hub's own names, story and art ([arcade-skins](../rules/arcade-skins.md)).
   Starting from Exam 3's `content/arcade.js` (git, `b0057d1`): **leave out its own lobby**, which the engine never shows

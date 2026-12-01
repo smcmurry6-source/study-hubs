@@ -39,6 +39,16 @@ try {
   const st = hubStatus();
   for (const h of Object.keys(st).filter(h => st[h] === 'live' && !P.HUBS.includes(h))) { failed = true; console.error(`✗ sw.js: ${h} is a live hub and isn't in HUBS (its page and content wouldn't be kept for offline)`); }
 } catch (e) { failed = true; console.error('✗ sw.js: its lists could not be read: ' + e.message); }
+/* a hub's page says whether it has drawn figures (SH_HUB.figures: false when content/ has no figures.js): without it the
+   engine asks for content/figures.js and .css every time a lecture with charts opens, and gets a 404 (2026-12-01); and a
+   hub that says false while it has the file would never draw its charts' figures */
+for (const h of fs.existsSync(path.join(root, 'hubs')) ? fs.readdirSync(path.join(root, 'hubs')) : []) {
+  const page = path.join(root, 'hubs', h, 'index.html'), dir = path.join(root, 'hubs', h, 'content');
+  if (!fs.existsSync(page) || !fs.existsSync(path.join(dir, 'core.json'))) continue;
+  const off = /^\s*figures:\s*false\b/m.test(fs.readFileSync(page, 'utf8')), has = fs.existsSync(path.join(dir, 'figures.js'));
+  if (!has && !off) { failed = true; console.error(`✗ hubs/${h}/index.html: no content/figures.js, so SH_HUB needs "figures: false" (or the notes ask for a file that isn't there)`); }
+  if (has && off) { failed = true; console.error(`✗ hubs/${h}/index.html: SH_HUB says "figures: false", but content/figures.js is there (its charts' figures wouldn't load)`); }
+}
 /* the engine reads its big content files a few lines at a time (parseSteps in widget/hub.js): on every engine hub's files it
    must build what JSON.parse builds, a line a step (a clock that runs out on every line) */
 const steps = [];
