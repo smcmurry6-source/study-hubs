@@ -946,7 +946,7 @@
   /* the arcade games submit_arcade_score (and so xp_session_start) takes */
   var ARC_GAMES = ["sort", "snake", "stack", "match", "hangman", "fact", "blaster", "search", "whack", "flappy", "crusher", "probe", "quadrants",
     "perdle", "planer", "smile", "sweeper", "cross", "board", "cloze", "escape"];
-  var ADMIN_FNS = /^(admin_|get_reports$|get_visitor_|get_nuke_(summary|by_hub|recent|unlocks)$|get_click_summary$|get_survey_results$|get_exam_debriefs$|get_search_terms$|get_feature_events$|set_report_resolved$|get_reports_v2$|get_hub_recap$|get_insights$|get_insight_retries$|get_data_quality$|get_question_health$|get_ab_summary$|get_admin_cache_status$)/;
+  var ADMIN_FNS = /^(admin_|get_reports$|get_visitor_|get_nuke_(summary|by_hub|recent|unlocks)$|get_click_summary$|get_survey_results$|get_exam_debriefs$|get_search_terms$|get_feature_events$|set_report_resolved$|get_reports_v2$|get_hub_recap$|get_insights$|get_insights_features$|get_insight_retries$|get_data_quality$|get_question_health$|get_ab_summary$|get_admin_cache_status$)/;
   function unauthorized(){ return { error: { status: 401, code: "28000", message: "unauthorized" } }; }
   /* the admin page's reads worked out ahead (migration_v83): each worked out 7 minutes ago; one asked for again (Refresh)
      is on its way for 45 seconds, then worked out, as the database's job does within a minute or two */
@@ -1029,6 +1029,8 @@
       case "get_nuke_unlocks": return [{ hub: "occlusion", unlocks: 15, unused: 6 }, { hub: "perio", unlocks: 7, unused: 3 }];
       case "get_nuke_recent": return FAKE_NAMES.slice(0, 4).map(function(n, i){ return { display_name: n, hub: i % 2 ? "perio" : "occlusion", launched_at: iso(t - (i + 1) * 5 * 36e5) }; });
       case "get_insights": case "get_insight_retries": case "get_data_quality": return synthInsights(fn, t, d);
+      /* the analytics database's (study-hubs-2, 2026-12-01): the same features Insights shows */
+      case "get_insights_features": return (synthInsights("get_insights", t, d) || {}).features || [];
       case "get_ab_summary": return abFixture(t);
       default: return [];
     }

@@ -1,6 +1,9 @@
 -- Daily lessons refresh: what changed across ALL hubs since the last refresh (Supabase connector, execute_sql, read-only).
 -- Replace every :since with the "Last refreshed" date from LESSONS.md in quotes, e.g. '2026-09-29'.
 -- Read with tools/lessons-refresh.md. For a full per-hub retrospective use tools/retro.sql instead.
+-- Clicks and feature events (ui_clicks, ui_click_reach, feature_events and their daily totals) are on the analytics
+-- database since 2026-12-01: run the queries marked [study-hubs-2] on study-hubs-2 (project cvqlahxphvexsjrrygjm), the rest on the class's
+-- (vault/reference/analytics-database.md).
 -- Time: each activity ping = 25 s of active time. Dates are Central time.
 -- Running them (vault/how-to/run-sql-on-the-live-database.md): each query is its own execute_sql call, starting with
 -- `set local statement_timeout = '5s';` (the connector itself allows 2 minutes, and a call returns only its last result),
@@ -35,7 +38,7 @@ select hub, coalesce(nullif(section, ''), '(none)') section, sum(n)::bigint * 25
   select hub, section, visitor_id, n, null::int people from activity_hourly where h >= :since::date
   union all select hub, section, null, n, people from activity_daily where day >= :since::date) t
 group by 1, 2 order by 1, 3 desc;
--- features found by fewer than 3 people in the last 7 days
+-- features found by fewer than 3 people in the last 7 days [study-hubs-2]
 select hub, target, count(distinct visitor_id) people from ui_click_reach
 where day >= current_date - 7 group by 1, 2 having count(distinct visitor_id) < 3 order by 1, 2 limit 80;
 

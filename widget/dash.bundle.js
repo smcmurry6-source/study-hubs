@@ -313,6 +313,8 @@ var C = window.SH_DASH || {}, A = window.SH_HUB_ART || { icons: {}, flame: {}, s
 var ROOT = C.root || "./", WIDGET = C.widget || (ROOT + "widget/");
 var SB_URL = "https://thytmzsgymydbzcqdnix.supabase.co";
 var SB_KEY = "sb_publishable_6s_2KEdBVkEfEZH3qn8ouw_w7b8WcMS";
+var AN_URL = "https://cvqlahxphvexsjrrygjm.supabase.co";
+var AN_KEY = "sb_publishable_R_TUtbycqGxrzI8XG2zu2g_JHkbd85F";
 var docEl = document.documentElement;
 docEl.classList.add("shx", "sh-dash");
 var CLASSES = D.classes, HUBS = D.hubs.slice(), ARCHIVED_HUBS = D.archived.slice(), HUB_LABEL = D.labels || {};
@@ -2534,11 +2536,11 @@ ch.subscribe();
 }catch(e){}
 });
 setTimeout(function(){ if ($("liveCount").textContent === "–") paintNow(); }, 6000);
-var anOut = null, anOne = true;
+var anOut = null;
 function anSend(a){
-function no(){}
-if (!anOne) { if (a.p_events) sb.rpc("record_events", { p_hub: a.p_hub, p_visitor: a.p_visitor, p_items: a.p_events }).then(no, no); if (a.p_clicks) sb.rpc("record_clicks", { p_hub: a.p_hub, p_visitor: a.p_visitor, p_items: a.p_clicks }).then(no, no); return; }
-sb.rpc("record_analytics", a).then(function(r){ var e = r && r.error; if (e && (e.code === "PGRST202" || /could not find the function/i.test(e.message || ""))) { anOne = false; anSend(a); } }, no);
+var body = JSON.stringify(a);
+try { fetch(AN_URL + "/rest/v1/rpc/record_analytics", { method: "POST", keepalive: body.length < 60000,
+headers: { apikey: AN_KEY, "Content-Type": "application/json" }, body: body }).catch(function(){}); } catch (e) {}
 }
 var anSb = { rpc: function(fn, a){
 var k = fn === "record_clicks" ? "p_clicks" : fn === "record_events" ? "p_events" : "";

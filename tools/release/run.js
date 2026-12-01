@@ -24,6 +24,7 @@ const SUITES = [
   ['admin', 'Admin operations on fixtures (live presence privacy, archive overrides, order)', 'tools/release/admin-ops.js'],
   ['retention', 'Analytics retention on fixtures (deletes, kept hours, device linking, recap)', 'tools/release/retention.js'],
   ['xp', 'XP and the game layer on fixtures (replayed calls, double taps, linked devices, the shop, the idea board)', 'tools/release/xp.js'],
+  ['analytics', 'The analytics database on fixtures (study-hubs-2, and the class database\'s move to it)', 'tools/release/analytics.js'],
   ['timmy', 'Ask Timmy\'s database on fixtures (limits, the daily spend, own chats only, admin reads, linked devices)', 'tools/release/timmy.js'],
   ['timmyfn', 'Ask Timmy\'s function with a fake model (paragraph links against the engine, quotes, offers, limits, HTTP)', 'tools/timmy/test.mjs'],
   ['timmyset', 'Ask Timmy\'s test set checks itself (every case answerable, "not covered" really not covered; fake model, free)', 'tools/timmy/eval.mjs', ['--dry']],

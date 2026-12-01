@@ -161,6 +161,9 @@ tags: [map]
   from 10 pm and still reaches first visits up to 60 days after (`debriefDays`). The hub's page itself stays up until
   someone removes it, so the retrospective and cleanup are still manual; its narration and Timmy Time come off the site then
   ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md)); moving the entry into `archived` in `hubs.js` then is optional. Read the check-ins as late as you can.
+- `supabase/analytics/migration_a*.sql` — the analytics database's schema (study-hubs-2, `cvqlahxphvexsjrrygjm`, since
+  2026-12-01: the clicks and feature events), run there alone and tested by `tools/release/analytics.js`, never on the class's
+  database ([analytics-database](analytics-database.md)).
 - `migration_v*.sql` — Supabase schema history (project `thytmzsgymydbzcqdnix`). **Fetch `main` before you number one, before you
   apply it and before you merge**, and take the next free number if it was used meanwhile: two sessions both wrote a v64 on
   2026-11-17, and the second, applied later, undid part of the first; the next day the same PR's v66 and v67 were taken

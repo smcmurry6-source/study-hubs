@@ -5,6 +5,8 @@
 // { beforeRelease: true } stops at schema.sql's "the redesign's release" marker (migration_v54 to v58 come after it):
 // the database as it was before the release, for tools/release/xp.js to put made-up history in; applyRelease() then
 // loads the rest, the way the live project met those migrations.
+// { analytics: true }: the analytics database instead (study-hubs-2: supabase/analytics/migration_a*.sql in order, which is
+// its whole schema; tools/release/analytics.js), with no pending migrations.
 // (tools/release/rls.js and retention.js have their own copy of the same setup.)
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync, spawnSync } = require('child_process');
@@ -51,6 +53,10 @@ function throwaway(secret, opts){
        alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
        alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
        alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;`);
+  if (opts.analytics) {
+    analyticsFiles().forEach(f => { try { sql('begin;\n' + fs.readFileSync(f, 'utf8') + '\ncommit;'); } catch (e) { e.message = `${path.relative(ROOT, f)}: ${e.message}`; throw e; } });
+    return { dir, port: PORT, bin: BIN, sql, stop, applyPending(){ return []; }, applyRelease(){}, pending: [], q: s => "'" + String(s).replace(/'/g, "''") + "'" };
+  }
   const whole = fs.readFileSync(path.join(ROOT, 'supabase', 'schema.sql'), 'utf8').split('<ADMIN_SECRET>').join(secret);
   const cut = whole.indexOf(RELEASE_MARK);
   if (opts.beforeRelease && cut < 0) throw new Error(`supabase/schema.sql has no "${RELEASE_MARK}" line (tools/release/pg.js)`);
@@ -64,4 +70,10 @@ function throwaway(secret, opts){
   return { dir, port: PORT, bin: BIN, sql, stop, applyPending, applyRelease, pending: waiting.map(m => m.file), q: s => "'" + String(s).replace(/'/g, "''") + "'" };
 }
 
-module.exports = { throwaway, pgBin };
+/* the analytics database's schema: its migrations, a1, a2, ... in order */
+function analyticsFiles(){
+  const d = path.join(ROOT, 'supabase', 'analytics');
+  return fs.readdirSync(d).filter(f => /^migration_a\d+\.sql$/.test(f)).sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0])).map(f => path.join(d, f));
+}
+
+module.exports = { throwaway, pgBin, analyticsFiles };

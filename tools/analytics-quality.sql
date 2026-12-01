@@ -1,6 +1,9 @@
 -- Analytics data quality and cross-hub insights (Supabase connector, execute_sql, read-only).
 -- What each check means and what to do about it: vault/reference/analytics-data-quality.md.
 -- The cards that use these: vault/reference/insights-dashboard.md (admin page review/ -> Insights).
+-- Clicks and feature events are on the analytics database since 2026-12-01, study-hubs-2 (project cvqlahxphvexsjrrygjm): its get_data_quality and
+-- get_insights_features (with the admin secret) are what the admin page puts in place of the class database's parts
+-- (vault/reference/analytics-database.md).
 -- Results are about the class: only totals over 5+ people go into the repo (vault/rules/learner-data-privacy.md).
 -- Running them (vault/how-to/run-sql-on-the-live-database.md): each query is its own execute_sql call, starting with
 -- `set local statement_timeout = '5s';`, one call at a time, never several at once. sh_data_quality, sh_insights and
@@ -45,7 +48,8 @@ from activity_hourly group by 1 order by 4 desc;
 --    prints accuracy by lecture, type, format (tf, 2stmt, numbered, except, mcq, multi, match, sequence) and source, and the
 --    stats rows whose question id is no longer in the bank (renamed or removed questions).
 
--- 6. Index use on the big tables (an index nobody reads is storage the free plan pays for).
+-- 6. Index use on the big tables (an index nobody reads is storage the free plan pays for). ui_click_reach and
+--    feature_events are on the analytics database since 2026-12-01 (study-hubs-2 (project cvqlahxphvexsjrrygjm)): run it there for those two.
 select relname, indexrelname, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) size
 from pg_stat_user_indexes where relname in ('activity_pings', 'personal_answers', 'xp_seen', 'ui_click_reach', 'feature_events')
 order by pg_relation_size(indexrelid) desc;

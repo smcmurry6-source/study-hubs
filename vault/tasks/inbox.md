@@ -317,14 +317,16 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   moved here 2026-11-20): a button in Settings that deletes every row for this browser's id, and the id shown in Stats so a
   deletion request can be honored ([analytics-retention](../reference/analytics-retention.md)). Not asked for; build it only
   when Sam asks.
-- [ ] **Parked: a second free Supabase project for the analytics, when it's needed** (Sam, 2026-11-18: "i think adding the
+- [x] **Parked: a second free Supabase project for the analytics, when it's needed** (Sam, 2026-11-18: "i think adding the
   second database may be necessary at some point"; "Not now"; moved here from [the database-load task](done/2026-11-18-database-load.md),
   2026-11-20): pings, clicks, feature events and question health (about a third of the requests, over half the storage) move
   to their own free project; answers, XP and the shop stay. Due once the database nears about 420 MB of its 500 MB (every
   lessons audit reads the size, `tools/lessons-refresh.md` step 1; 323 MB on 2026-11-19).
   **2026-11-22:** Sam plans to make it; it is package 4 of [the sustainability task](2026-11-22-sustainable-for-years.md),
   and after packages 1 and 2 (shorter analytics windows, archived hubs' answers packed away) it's about load more than room
-  (359 MB on 2026-11-21).
+  (359 MB on 2026-11-21). **Done 2026-12-01** as study-hubs-2, with the clicks and feature events only (Sam: "Analytics
+  only"; pings and question health stay with the answers): [analytics-database](../reference/analytics-database.md). What's
+  left (applying `migration_v108.sql`, the key's hash, the morning-after check) is in package 4 of the task.
 - [ ] **The open boards PRs, as the engine plan splits them** (2026-11-20; rewritten 2026-11-24 to section 6 of
   [the engine plan](https://github.com/smcmurry6-source/study-hubs/blob/claude/boards-hub/docs/boards/ENGINE_PLAN.md), on
   `claude/boards-hub`, which says each one's step): **#81, #97, #100 and #102 are closed as replaced** (2026-11-22: the

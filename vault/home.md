@@ -110,7 +110,8 @@ Hub building
   overrides (what wins over the dates, the audit log) and newest-first check-ins.
 - [Analytics governance](reference/analytics-governance.md): how usage data is collected, checked, kept and used. Its
   notes: [event taxonomy](reference/event-taxonomy.md) · [data quality](reference/analytics-data-quality.md) ·
-  [retention](reference/analytics-retention.md) · [Insights dashboard](reference/insights-dashboard.md).
+  [retention](reference/analytics-retention.md) · [Insights dashboard](reference/insights-dashboard.md) ·
+  [the analytics database](reference/analytics-database.md) (study-hubs-2: the clicks and feature events, since 2026-12-01).
 - [Question health](reference/question-health.md): stable ids, versions, what's tracked per question, the flags and how to act on them.
 - [What moving pictures cost](reference/motion-cost.md): why the drawn pictures move when you arrive and rest
   otherwise, which animations are free, and how to measure a page before adding one.

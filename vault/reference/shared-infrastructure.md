@@ -144,6 +144,11 @@ tags: [widget, supabase]
   minutes while the page is in use, hourly while the class is busy, one read a minute; `migration_v83.sql`)
   ([admin-operations](admin-operations.md)), and `widget/v3.js` holds a failed answer and sends it again with the same
   request id (the quiet spell above). What's still to do: [the task](../tasks/done/2026-11-18-database-load.md).
+- **The analytics database, study-hubs-2** (`cvqlahxphvexsjrrygjm`, a second free Supabase project, since 2026-12-01): the
+  clicks and feature events (`ui_clicks`, `ui_click_reach`, `feature_events` and their daily totals), which only the admin page
+  and the lessons audit read, so they cost the class's database nothing. `widget/v3.js` and `widget/dash.js` send them there
+  (`AN_URL`, with its own back-off, outside the quiet spell); the admin page reads them there (`anRpc`); its schema is
+  `supabase/analytics/migration_a<N>.sql`. How it fits, its keys and the one-time move: [analytics-database](analytics-database.md).
 - **GitHub Pages deploy** — `github.com/smcmurry6-source/study-hubs`, branch
   `main`, served at `smcmurry6-source.github.io/study-hubs/`. Deploy via the
   GitHub Git Data API (blob → tree → commit → ref update); a GitHub PAT is

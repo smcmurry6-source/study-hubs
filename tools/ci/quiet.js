@@ -1,6 +1,7 @@
 // node tools/ci/quiet.js. The quiet spell (widget/v3.js, 2026-11-18): a fake database fails the first answer save; the page should hold every answer
 // (one line, nothing sent during the spell), then save them one at a time in order with the same request ids, and hold
-// its click batch meanwhile. Then a page whose database works: three quick answers all saved within a few seconds.
+// its click batch away from it meanwhile (since 2026-12-01 clicks and events go to the analytics database, study-hubs-2,
+// which the class database's quiet spell doesn't hold). Then a page whose database works: three quick answers all saved within a few seconds.
 // And the answers kept on the device (2026-11-19): a page whose saves fail is hidden, shown, hidden again; a second page
 // of the hub opens on a working database and sends them, in order, spaced as answered, with the same ids; the first page,
 // shown again, finds them taken and sends nothing more.
@@ -25,6 +26,7 @@ const server = http.createServer((req, res) => {
 }).listen(0, '127.0.0.1');
 const BASE = () => `http://127.0.0.1:${server.address().port}/`;
 const problems = [];
+const AN = /cvqlahxphvexsjrrygjm\.supabase\.co/;   // the analytics database (study-hubs-2): clicks and feature events
 const rank = { xp: 2400, journey: 0, tier: 1, level: 2, step: 4, gtier: 1, step_at: 2000, next_at: 3000, tier_at: 1500, steps: 63, answers: 300, correct: 220, days: 12, badges: [], dark_seen: [], boost: null };
 
 async function run(browser, failFirst){
@@ -36,7 +38,7 @@ async function run(browser, failFirst){
     const u = route.request().url(), fn = (/\/rpc\/([a-z0-9_]+)/.exec(u) || [])[1] || (/\/rest\/v1\/([a-z_]+)/.exec(u) || [])[1] || '';
     if (!/supabase\.co/.test(u)) return route.fulfill({ status: 204, body: '' });
     let a = {}; try { a = JSON.parse(route.request().postData() || '{}'); } catch (e) {}
-    log.push({ t: Date.now() - t0, fn, req: a.p_request, qid: a.p_qid });
+    log.push({ t: Date.now() - t0, fn, req: a.p_request, qid: a.p_qid, an: AN.test(u) });
     const json = (b, s) => route.fulfill({ status: s || 200, contentType: 'application/json', body: JSON.stringify(b) });
     if (fn === 'get_widget_bootstrap_v2') return json({ rank, mastery: [] });
     if (fn === 'get_rank_profile_v2') return json(rank);
@@ -74,9 +76,15 @@ async function run(browser, failFirst){
     const early = ans();
     if (!busy) problems.push('failing database: no quiet spell after the failed save');
     if (early.length !== 1) problems.push(`failing database: during the quiet spell only the first (failed) save should have gone, got ${early.length}`);
-    // a click in the spell: its batch should wait
-    await page.mouse.click(10, 10); await page.evaluate(() => window.shClicks && window.shClicks.flush && window.shClicks.flush());
-    const clicksInSpell = log.slice(from).filter(c => c.fn === 'record_clicks' || c.fn === 'record_events' || c.fn === 'record_analytics').length;
+    // a click in the spell: its batch goes to the analytics database, never the class's (which is in its quiet spell)
+    await page.evaluate(() => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Quiet spell check'; document.body.appendChild(b); b.click(); b.remove();
+      if (window.shTrack) window.shTrack('ci:quiet');
+      if (window.shClicks && window.shClicks.flush) window.shClicks.flush();
+    });
+    await page.waitForTimeout(1000);
+    const inSpell = log.slice(from).filter(c => c.fn === 'record_clicks' || c.fn === 'record_events' || c.fn === 'record_analytics');
+    const clicksInSpell = inSpell.filter(c => !c.an).length, clicksAway = inSpell.filter(c => c.an).length;
     for (let i = 0; i < 100 && ans().length < 4; i++) await page.waitForTimeout(500);
     const a = ans();
     console.log('failing database:', a.map(c => `${c.qid}@${Math.round(c.t / 1000)}s`).join(', '), '| most in flight at once:', maxInflight, '| clicks sent in the spell:', clicksInSpell);
@@ -87,7 +95,8 @@ async function run(browser, failFirst){
       if (a[1].t - a[0].t < 20000) problems.push(`failing database: the retry came ${a[1].t - a[0].t} ms after the failure, inside the quiet spell (22-37 s)`);
     }
     if (maxInflight > 1) problems.push(`failing database: ${maxInflight} saves in flight at once`);
-    if (clicksInSpell) problems.push(`failing database: ${clicksInSpell} click/event batches sent during the quiet spell`);
+    if (clicksInSpell) problems.push(`failing database: ${clicksInSpell} click/event batches sent to the class's database during the quiet spell`);
+    if (!clicksAway) problems.push('failing database: the click batch should have gone to the analytics database during the class database\'s quiet spell');
     if (await page.evaluate(() => window.shDb.busy())) problems.push('failing database: still in a quiet spell after a save worked');
   }
   if (errs.length) problems.push(`page errors: ${errs.join(' | ')}`);
@@ -232,8 +241,9 @@ async function pings(browser, missing){
 }
 
 // Fewer calls from the page (2026-11-19, the database optimization pass, phase 2, migration_v82): a card's class numbers in
-// one get_class_numbers call (not the question_stats and question_choices reads); question health's rows, the clicks and the
-// events in one record_analytics call (not three); and on the game layer the tenth answer worked out on the page, with no
+// one get_class_numbers call (not the question_stats and question_choices reads); question health's rows in one
+// record_analytics call to the class's database, and the clicks and the events in one to the analytics database (since
+// 2026-12-01; until then all three went in one call); and on the game layer the tenth answer worked out on the page, with no
 // get_rank_profile_v2 or get_hub_mastery, its XP from the replies and this hub's mastery from each question's last try, until
 // something the page can't count happens (a trophy sent: the next tenth answer reads both). A database without
 // migration_v82 gets the old reads and calls, and isn't asked for the missing ones again.
@@ -247,13 +257,14 @@ async function phase2(browser, missing){
     const u = route.request().url(), fn = (/\/rpc\/([a-z0-9_]+)/.exec(u) || [])[1] || (/\/rest\/v1\/([a-z_]+)/.exec(u) || [])[1] || '';
     if (!/supabase\.co/.test(u)) return route.fulfill({ status: 204, body: '' });
     let a = {}; try { a = JSON.parse(route.request().postData() || '{}'); } catch (e) {}
-    log.push({ fn, a });
+    const an = AN.test(u);
+    log.push({ fn, a, an });
     const json = (b, s) => route.fulfill({ status: s || 200, contentType: 'application/json', body: JSON.stringify(b) });
     if (fn === 'get_widget_bootstrap_v2') return json({ rank: Object.assign({}, rank, { best_run: 30 }), mastery: [{ hub: 'review-of-systems', latest_correct: 5, seen: 8 }],
       answers: [['pq-1', 1763500000, 0], ['pq-2', 1763500100, 1]] });
     if (fn === 'get_rank_profile_v2') return json(Object.assign({}, rank, { best_run: 30 }));
     if (fn === 'get_hub_mastery') return json([{ hub: 'review-of-systems', latest_correct: 5, seen: 8 }]);
-    if (missing && (fn === 'get_class_numbers' || fn === 'record_analytics')) return json(gone, 404);
+    if (missing && (fn === 'get_class_numbers' || (fn === 'record_analytics' && !an))) return json(gone, 404);
     if (fn === 'get_class_numbers') return json({ stats: [{ qid: 'pq-1', attempts: 9, correct: 4 }], choices: [{ qid: 'pq-1', choice: 2, picks: 3 }] });
     if (fn === 'question_stats') return json([{ qid: 'pq-1', attempts: 9, correct: 4 }]);
     if (fn === 'question_choices') return json([{ qid: 'pq-1', choice: 2, picks: 3 }]);
@@ -289,19 +300,30 @@ async function phase2(browser, missing){
     window.shTrack('ci:phase2');
     window.shAnalytics.send('qh', [{ q: 'pq-1', v: 'ci' }]);
   }).then(() => page.waitForTimeout(1500));
+  const onMain = (from, name) => log.slice(from).filter(c => !c.an && c.fn === name);
+  // the click and the event: one record_analytics call to the analytics database, nothing else there, none to the class's
+  const away = (from) => {
+    const there = log.slice(from).filter(c => c.an), b = there[0] && there[0].a;
+    if (there.length !== 1 || there[0].fn !== 'record_analytics' || !b || !(b.p_clicks || []).length || !(b.p_events || []).some(e => e.k === 'ci:phase2') || (b.p_qh || []).length)
+      problems.push(`${what}: the click and the event should go in one record_analytics call to the analytics database (${JSON.stringify(there.map(c => [c.fn, c.a]))})`);
+    const strays = log.slice(from).filter(c => !c.an && (c.fn === 'record_clicks' || c.fn === 'record_events' || ((c.a.p_clicks || []).length + (c.a.p_events || []).length)));
+    if (strays.length) problems.push(`${what}: clicks or events went to the class's database (${strays.map(c => c.fn).join(', ')})`);
+  };
   from = log.length; await flushOnce();
-  const one = log.slice(from).filter(c => c.fn === 'record_analytics'), old = ['record_qh', 'record_clicks', 'record_events'].map(f => count(from, f));
+  away(from);
+  const one = onMain(from, 'record_analytics'), qh = onMain(from, 'record_qh').length;
   if (!missing) {
     const a = one[0] && one[0].a;
-    if (one.length !== 1 || !a || !(a.p_qh || []).length || !(a.p_clicks || []).length || !(a.p_events || []).some(e => e.k === 'ci:phase2'))
-      problems.push(`${what}: a click, an event and a question-health row should go in one record_analytics call (${one.length} calls: ${JSON.stringify(one.map(c => c.a))})`);
-    if (old.some(x => x)) problems.push(`${what}: old analytics calls beside record_analytics (record_qh ${old[0]}, record_clicks ${old[1]}, record_events ${old[2]})`);
+    if (one.length !== 1 || !a || !(a.p_qh || []).length)
+      problems.push(`${what}: the question-health row should go in one record_analytics call to the class's database (${one.length} calls: ${JSON.stringify(one.map(c => c.a))})`);
+    if (qh) problems.push(`${what}: record_qh beside record_analytics (${qh})`);
   } else {
     if (one.length > 1) problems.push(`${what}: ${one.length} record_analytics calls (the missing one should be asked once)`);
-    if (old.some(x => x !== 1)) problems.push(`${what}: the three old calls should follow (record_qh ${old[0]}, record_clicks ${old[1]}, record_events ${old[2]})`);
+    if (qh !== 1) problems.push(`${what}: record_qh should follow the missing record_analytics (${qh})`);
     from = log.length; await flushOnce();
-    if (count(from, 'record_analytics')) problems.push(`${what}: asked for the missing record_analytics again`);
-    if (['record_qh', 'record_clicks', 'record_events'].some(f => count(from, f) !== 1)) problems.push(`${what}: the next batches should go the old way`);
+    away(from);
+    if (onMain(from, 'record_analytics').length) problems.push(`${what}: asked for the missing record_analytics again`);
+    if (onMain(from, 'record_qh').length !== 1) problems.push(`${what}: the next question-health batch should go the old way`);
   }
   if (!missing) {
     // the tenth answer, on the page: nine quick answers, then a tenth once they are saved

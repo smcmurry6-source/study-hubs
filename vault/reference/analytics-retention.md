@@ -31,6 +31,11 @@ nothing else. A new kind of delete needs Sam's OK first.
 
 ## The schedule
 
+**Clicks and feature events are on the analytics database since 2026-12-01** ([analytics-database](analytics-database.md)):
+`ui_click_reach`, `ui_clicks`' test rows and `feature_events` below are deleted there, by its own nightly job (also
+`sh-retention-nightly`, 3:23 am Central, `supabase/analytics/migration_a1.sql`) with the same windows; the class database's
+job still runs those steps, on tables that are empty once the move is done.
+
 **The shorter windows Sam approved on 2026-11-22** ([the task](../tasks/2026-11-22-sustainable-for-years.md), package 1;
 [decisions](../decisions.md)) are `migration_v95.sql`: `question_events` roll up when the hub's page comes down (not after the
 year), `ui_click_reach` 30 days with a daily roll-up, `feature_events` at 60 days. The rows below say so. Applied on 2026-11-22

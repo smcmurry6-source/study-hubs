@@ -93,8 +93,19 @@ they can.
 
 ### 4. The second free database
 
-- [ ] The parked line in [the inbox](inbox.md): the analytics move to their own free project. After packages 1 and 2
-      it's about load (about a third of the requests) more than room.
+- [x] The parked line in [the inbox](inbox.md): the analytics move to their own free project. After packages 1 and 2
+      it's about load (about a third of the requests) more than room. Built 2026-12-01 (Sam: "a second supabase like you
+      suggested", then "Analytics only": clicks and feature events, [decisions](../decisions.md)): study-hubs-2
+      (`cvqlahxphvexsjrrygjm`) has its schema (`supabase/analytics/migration_a1.sql`, applied that day) and the admin secret's
+      hash; the widget, the dashboard and the admin page send and read them there, and `migration_v108.sql` passes on what
+      older cached pages send, links devices there too and moves the old rows by itself at night
+      ([analytics-database](../reference/analytics-database.md)).
+- [ ] Apply `migration_v108.sql` to the class's database once the pull request merges (any hour: it rewrites nothing, and the
+      move waits for 1 am by itself), then put the `class-db` key's hash on study-hubs-2 before 1 am Central
+      ([analytics-database](../reference/analytics-database.md), "The keys"), and in that PR append v108 to
+      `supabase/schema.sql` and take its line out of `supabase/pending-migrations.txt`.
+- [ ] The morning after: the move finished (`analytics_moves` all done, the five tables empty, `sh-analytics-move` gone),
+      study-hubs-2's totals match what the class database held, and the class database's size after (about 50 MB less).
 
 ### 5. The repo
 
@@ -183,6 +194,15 @@ they can.
 - 2026-11-22: package 5's CI check and change-log trim (Claude Code). The trim kept a week, not a month (above), and is
   rerun by every lessons audit. The podcast skill and `tools/podcast/README.md` said to commit the episode's mp3; they now
   say never to. The third box (the audio repo) stays open.
+- 2026-12-01: package 4 built (Claude Code, the same session as the audio repo). Sam had made the project
+  (`cvqlahxphvexsjrrygjm`, us-east-1) and renamed it study-hubs-2; `supabase/analytics/migration_a1.sql` went on it through
+  the connector (8 tables, visitors read none and can call 9 functions; its nightly job scheduled), then the admin secret's
+  sha256, worked out on the class's database from `sh_admin_ok`'s own text so the secret was never read out. A probe over the
+  web: a write answered 204, a wrong secret 403, a table read 401 (its test rows deleted). The class database held 95,640
+  who-tapped-what rows, 71,038 feature events, 40,030 click rows and 5,603 daily totals (about 50 MB) to move.
+  Moved: clicks and feature events only, not pings or question health (both read with the answers).
+  `node tools/release/analytics.js` builds both databases on throwaway copies and runs the move end to end through a
+  stand-in for pg_net (14 batches, one refused and sent again, the five tables emptied, the totals equal).
 - 2026-11-24 (Claude Code, the housekeeping package, #544): the `due: 2026-12-02` was for packages 1 and 2, before the free
   database ran out of room and before Review of Systems' mocks; both are done (their Log lines above, 2026-11-22). `due` is now
   2026-12-31, for the next open box: package 2's compaction once the nightly job has packed the hubs that come due about
