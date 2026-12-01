@@ -62,7 +62,7 @@ export function pack(T){
   }
   /* the page edges between a book's two covers; spineAt: which end of the face the spine's own thickness shows at */
   function pagesFace(face, plane, u0, u1, v0, v1, col, spineAt){
-    var lit = face === "y", c = lit ? col.c : col.s, h = v1 - v0, ct = Math.min(.1, h * .16), s = F(fq(face, plane, u0, u1, v0, v1), lit ? PG.c : PG.s), i;
+    var lit = face === "y", c = lit ? col.c : col.s, h = v1 - v0, ct = Math.min(.14, h * .16), s = F(fq(face, plane, u0, u1, v0, v1), lit ? PG.c : PG.s), i;
     for (i = 1; i <= 3; i++) s += L(fl(face, plane, [[u0 + .04, v0 + ct + (h - 2 * ct) * i / 4], [u1 - .04, v0 + ct + (h - 2 * ct) * i / 4]]), .7, PG.l, .9);
     s += F(fq(face, plane, u0, u1, v0, v0 + ct), c) + F(fq(face, plane, u0, u1, v1 - ct, v1), c);
     if (spineAt === "hi") s += F(fq(face, plane, u1 - Math.min(.16, (u1 - u0) * .2), u1, v0, v1), c);
@@ -121,20 +121,19 @@ export function pack(T){
       draw: function(o){
         var u = o.up || {}, n = o.night, snow = o.snow, s = "", lights = "", w, i;
         var rf = (o.paint && o.paint !== "cream" && T.BOLD[o.paint]) || { c: "#C9463F", s: "#9E3232" };
-        var x0 = 2.6, x1 = 8.4, y0 = 3.0, y1 = 8.6, ch = .8, zw = 3.2, xm = 5.5, ov = .3, xe = x1 + ov, xl = x0 - ov, ze = 3.6, run = xe - xm, rise = 3.3, zr = ze + rise, ry0 = y0 - ov, ry1 = y1 + ov, pt = .42;
+        var x0 = 2.6, x1 = 8.4, y0 = 3.0, y1 = 8.6, zw = 3.2, ch = zw / 3, xm = 5.5, ov = .3, xe = x1 + ov, xl = x0 - ov, ze = 3.6, run = xe - xm, rise = 3.3, zr = ze + rise, ry0 = y0 - ov, ry1 = y1 + ov, pt = .72;
         var sl = function(y, t){ return [xm + t * run, y, zr - t * rise]; };
         /* the chimney: four books stacked behind the roof's spine, the top one smoking */
         var cz = zr - 1.65, chim = [[3.95, 4.25, .95, BK.blue, "y", 0], [3.9, 4.2, 1.05, BK.mustard, "x", 0], [3.98, 4.28, .9, BK.green, "y", 2], [3.92, 4.22, 1.0, BK.purple, "x", 0]];
         chim.forEach(function(b, k){ s += abook(b[0], b[1], cz + k * .6, b[2], b[2], .6, b[3], b[4], b[5]); });
         var ct = P(4.42, 4.72, cz + 2.4);
         s += ell(ct[0], ct[1], RX(.25), RY(.25), "#3B3150", 1) + (snow ? ell(ct[0] - 2.4, ct[1] - 1.6, 4.4, 1.6, "#FFFFFF", 0) : "") + T.smoke(ct[0] + 1, ct[1] - 7);
-        /* the walls: four courses of books, turned crosswise course by course. A course with its spines on the front
-           shows the last book's page edges on the side, and the other way round */
+        /* the walls: three courses of thick books, turned crosswise course by course. A course with its spines on the
+           side wall shows the last book's page edges on the front, and the other way round */
         var courses = [
-          { sp: "y", b: [[x0, 5.5, BK.red, 1], [5.5, x1, BK.mustard, 2]] },
-          { sp: "x", b: [[y0, 4.5, BK.blue, 1], [4.5, 5.9, BK.teal, 0], [5.9, y1, BK.pink, 3]] },
-          { sp: "y", b: [[x0, 3.95, BK.purple, 2], [3.95, 5.5, BK.teal, 0], [5.5, x1, BK.orange, 1]] },
-          { sp: "x", b: [[y0, 5.75, BK.green, 3], [5.75, y1, BK.blue, 2]] }
+          { sp: "x", b: [[y0, 5.9, BK.blue, 1], [5.9, y1, BK.green, 3]] },
+          { sp: "y", b: [[x0, 4.2, BK.mustard, 2], [4.2, 6.8, BK.purple, 0], [6.8, x1, BK.red, 3]] },
+          { sp: "x", b: [[y0, 4.7, BK.orange, 2], [4.7, y1, BK.purple, 1]] }
         ];
         courses.forEach(function(c, k){
           var z = k * ch, last = c.b[c.b.length - 1];
@@ -147,7 +146,7 @@ export function pack(T){
           }
         });
         /* the window in the side wall, in a cream frame */
-        s += FO(fq("x", x1, 4.5, 5.9, .9, 2.3), PG.c, 1.3);
+        s += FO(fq("x", x1, 4.48, 5.92, .92, 2.28), BK.teal.c, 1.3);
         w = T.win("x", x1, 4.62, 5.78, 1.02, 2.18, { night: n }); s += w.s; lights += w.lights;
         /* the door: a book cover in its frame, gold corners, a round window, its spine down the hinge side and a ribbon
            bookmark for a pull */
@@ -174,8 +173,10 @@ export function pack(T){
         var len = Math.sqrt(run * run + rise * rise);
         s += flat(sl((ry0 + ry1) / 2, .56), [0, -1, 0], [run / len, 0, -rise / len], '<path d="' + toothD(8.6) + '" fill="' + (snow ? "#E8C96A" : GOLD) + '" stroke="' + INK + '" stroke-width="1"/><path d="M-3.6 -5.4 q.6 -2 2.6 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".8"/>');
         /* the pages under the cover, along the eave */
-        var ev = [[xe, ry0, ze], [xe, ry1, ze], [xe - .06, ry1, ze - .36], [xe - .06, ry0, ze - .36]];
-        s += F(D(ev), PG.s) + L(D([[xe - .02, ry0, ze - .12], [xe - .02, ry1, ze - .12]], true) + D([[xe - .04, ry0, ze - .24], [xe - .04, ry1, ze - .24]], true), .7, PG.l) + O(D(ev), 1.3);
+        var ev = [[xe, ry0, ze], [xe, ry1, ze], [xe - .08, ry1, ze - pt], [xe - .08, ry0, ze - pt]];
+        s += F(D(ev), PG.s);
+        [.26, .46, .66, .84].forEach(function(t){ s += L(D([[xe - .08 * t, ry0, ze - pt * t], [xe - .08 * t, ry1, ze - pt * t]], true), .7, PG.l); });
+        s += O(D(ev), 1.3);
         if (snow){
           var cap = [[xm, ry0, zr + .03], [xm, ry1, zr + .03]];
           for (i = 0; i <= 6; i++){ var yy = ry1 - (ry1 - ry0) * i / 6, dd = i % 2 ? .34 : .25; cap.push(sl(yy, dd)); }
@@ -183,7 +184,8 @@ export function pack(T){
         }
         /* the gable end of the roof: both covers and the pages under them, cut across */
         var vee = function(d0, d1){ return fl("y", ry1, [[xl, ze - d0], [xm, zr - d0], [xe, ze - d0], [xe, ze - d1], [xm, zr - d1], [xl, ze - d1]], true); };
-        s += F(vee(0, pt), PG.c) + L(fl("y", ry1, [[xl, ze - .2], [xm, zr - .2], [xe, ze - .2]]) + fl("y", ry1, [[xl, ze - .31], [xm, zr - .31], [xe, ze - .31]]), .7, PG.l);
+        s += F(vee(0, pt), PG.c);
+        [.26, .41, .56].forEach(function(d){ s += L(fl("y", ry1, [[xl, ze - d], [xm, zr - d], [xe, ze - d]]), .7, PG.l); });
         s += FO(vee(0, .1), snow ? "#FFFFFF" : rf.c, .9) + O(vee(0, pt), 1.5);
         var ap = P(xm, ry1, zr - .06); s += circ(ap[0], ap[1], 2.7, mix(rf.c, "#1B1030", .25), 1.1);
         /* a ribbon bookmark hanging from the spine */
@@ -522,7 +524,7 @@ export function pack(T){
     },
     "bookworm": {
       note: "A small book worn open on his head like a tent, a ribbon hanging from it, and a friendly green worm in tiny glasses poking out of the cover",
-      back: '<path d="M100 12 L50 56 L150 56 Z" fill="#3B3150"/>',
+      back: '<path d="M100 12 L50 56 L150 56 Z" fill="#B9A886"/><path d="M100 20 L62 54 M100 20 L138 54 M100 29 L72 54 M100 29 L128 54" fill="none" stroke="#9C8B6A" stroke-width="1.6"/>',
       top: /* the worm first, out of its hole in the far side of the cover; then the two covers, the pages under them, the spine */
         '<ellipse cx="127" cy="19" rx="8" ry="5" fill="#2B2230" transform="rotate(38 127 19)"/>' +
         '<path d="M127 20 C133 6 124 -4 136 -13" fill="none" stroke="' + INK + '" stroke-width="15"' + RJ + '/><path d="M127 20 C133 6 124 -4 136 -13" fill="none" stroke="#7BC65A" stroke-width="11"' + RJ + "/>" +

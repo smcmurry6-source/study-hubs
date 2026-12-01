@@ -46,16 +46,18 @@ export function pack(T){
     return s;
   }
   /* a teacup on its saucer, k times life size (life size: a saucer 2 across): c = { body, shade, rim, in, sau, sauS },
-     o.h: which side the handle is on, o.deco(S, z0, z1): what is painted on it, o.tea: it is full */
+     o.h: which side the handle is on, o.deco(S, z0, z1): what is painted on it, o.tea: it is full; o.ch, rb, rr: the
+     cup's height and its radius at the foot and the rim, o.sb, sr: the saucer's, o.hk: the handle's size */
   function teacup(x, y, z, k, c, o){
     o = o || {};
-    var zs = z + .11 * k, zr = zs + .72 * k, hs = o.h || 1, px = k * U, s = "";
-    var SS = { x: x, y: y, rf: function(q){ return (.56 + Math.max(0, Math.min(1, (q - z) / (.11 * k))) * .48) * k; } };
-    var S = { x: x, y: y, rf: function(q){ var t = Math.max(0, Math.min(1, (q - zs) / (zr - zs))); return (.34 + .5 * Math.pow(Math.sin(Math.PI / 2 * t), .7)) * k; } };
+    var ch = o.ch || .72, rb = o.rb || .34, rr = o.rr || .84, sb = o.sb || .56, sr = o.sr || 1.04, hk = o.hk || 1;
+    var zs = z + .11 * k, zr = zs + ch * k, hs = o.h || 1, px = k * U, s = "";
+    var SS = { x: x, y: y, rf: function(q){ return (sb + Math.max(0, Math.min(1, (q - z) / (.11 * k))) * (sr - sb)) * k; } };
+    var S = { x: x, y: y, rf: function(q){ var t = Math.max(0, Math.min(1, (q - zs) / (zr - zs))); return (rb + (rr - rb) * Math.pow(Math.sin(Math.PI / 2 * t), .7)) * k; } };
     s += turned(SS, z, zs, [c.sau || c.body, c.sauS || c.shade, c.sau || c.body], { n: 2, sw: 1.3, si: .9 });
     var w = lv(SS, zs); s += ell(w.x, w.y, w.rx * .7, w.ry * .7, c.sauS || c.shade, 0, .55);
-    var m = lv(S, zs + .44 * k), hx = m.x + hs * (m.rx - .08 * px);
-    s += tube("M" + f(hx) + " " + f(m.y - .26 * px) + " c" + f(hs * .62 * px) + " " + f(-.16 * px) + " " + f(hs * .62 * px) + " " + f(.6 * px) + " " + f(hs * -.04 * px) + " " + f(.52 * px), .17 * px, c.body, 2.2);
+    var m = lv(S, zs + ch * .61 * k), hx = m.x + hs * (m.rx - .08 * px), hp = px * hk;
+    s += tube("M" + f(hx) + " " + f(m.y - .26 * hp) + " c" + f(hs * .62 * hp) + " " + f(-.16 * hp) + " " + f(hs * .62 * hp) + " " + f(.6 * hp) + " " + f(hs * -.04 * hp) + " " + f(.52 * hp), .17 * hp, c.body, 2.2);
     s += turned(S, zs, zr, [c.body, c.shade, c.rim || c.body], { n: 8, sw: 1.4, si: 1, mid: o.deco ? o.deco(S, zs, zr) : "" });
     var t = lv(S, zr); s += ell(t.x, t.y + .03 * px, t.rx * .84, t.ry * .84, o.tea ? TEA[0] : c.inn || c.shade, .9);
     if (o.tea) s += L("M" + f(t.x - t.rx * .5) + " " + f(t.y) + " q" + f(t.rx * .3) + " " + f(-t.ry * .5) + " " + f(t.rx * .7) + " " + f(-t.ry * .3), 1, "#FFFFFF", .6);
@@ -126,9 +128,9 @@ export function pack(T){
         s += T.HI("M" + f(hiA[0] + 5) + " " + f(hiA[1]) + " Q" + f(hiB[0] + 3) + " " + f(hiB[1]) + " " + f(hiC[0] + 5) + " " + f(hiC[1]), 2.4);
         /* the foot ring */
         s += cyl(5.5, 5.5, 0, 2.58, .24, 2.52, gz.c, gz.s, gz.c, { open: true, sw: 1.6 });
-        /* the round windows: one in front, one round the side */
-        w = potWin(84, 2.05, .6, n); s += w.s; lights += w.lights;
-        w = potWin(42, 2.0, .62, n); s += w.s; lights += w.lights;
+        /* the round windows, round the side: the toothbrush leans on the front of the belly, so none there */
+        w = potWin(60, 2.05, .62, n); s += w.s; lights += w.lights;
+        w = potWin(27, 2.0, .62, n); s += w.s; lights += w.lights;
         /* the round door, on a saucer for a doorstep */
         var st = P(6.05, 8.5, 0);
         s += ell(st[0], st[1] + 1.2, 12.4, 4.7, PORC[1], 1.2) + ell(st[0], st[1], 12.4, 4.7, PORC[0], 1.2) + ell(st[0], st[1], 8.2, 2.9, "none", 0).replace('fill="none"', 'fill="none" stroke="' + gz.c + '" stroke-width="1.1"');
@@ -281,26 +283,29 @@ export function pack(T){
   function cupBand(col, a, b){ return function(S, z0, z1){ return F(bandD(S, z0 + (z1 - z0) * a, z0 + (z1 - z0) * b), col); }; }
   function cupDots(col, r){ return function(S, z0, z1){ var s = ""; [[28, .58], [62, .34], [96, .6], [128, .36], [156, .62]].forEach(function(q){ var c = spt(S, q[0], z0 + (z1 - z0) * q[1]); s += ell(c[0], c[1], r * Math.max(.5, Math.sin(q[0] * Math.PI / 180)), r, col, 0); }); return s; }; }
   function cupBoth(a, b){ return function(S, z0, z1){ return a(S, z0, z1) + b(S, z0, z1); }; }
-  /* the stack: five cups that don't match, each a little off the one under it (every cup turns with the ones below) */
+  /* the stack: four cups that don't match, each a little off the one under it (every cup turns with the ones below).
+     In a stack a squat cup hides under the saucer above it and the pile reads as rings, so these are tall and narrow,
+     on small saucers, with big handles that stick out either side in turn */
+  var CUP = { ch: .98, rb: .32, rr: .72, sb: .5, sr: .93, hk: 1.4 }, RISE = 1.05;
   var STACK = [
-    { k: 1.2, a: -3, dx: 0, h: 1, c: { body: TEAL[0], shade: TEAL[1], rim: TEAL[2], sau: TEAL[0], sauS: TEAL[1] }, deco: cupDots("#FFFDF6", 1.7) },
-    { k: 1.1, a: 7, dx: .1, h: -1, c: { body: PORC[0], shade: PORC[1], rim: "#FFFFFF", sau: PORC[0], sauS: PORC[1] }, deco: cupBand(PLUM[0], .56, .8) },
-    { k: 1.04, a: -8, dx: -.08, h: 1, c: { body: MUST[0], shade: MUST[1], rim: MUST[2], sau: MUST[0], sauS: MUST[1] }, deco: cupBand("#FFFDF6", .2, .34) },
-    { k: .96, a: 7, dx: .1, h: -1, c: { body: ROSE[0], shade: ROSE[1], rim: ROSE[2], sau: PORC[0], sauS: PORC[1] }, deco: cupDots(ROSE[2], 1.5) },
-    { k: .88, a: -6, dx: -.06, h: 1, c: { body: PLUM[0], shade: PLUM[1], rim: PLUM[2], sau: PLUM[0], sauS: PLUM[1] }, deco: cupBoth(cupBand(MUST[0], .62, .8), cupDots(PLUM[2], 1.2)) }
+    { k: 1.16, a: -3, dx: 0, h: 1, c: { body: TEAL[0], shade: TEAL[1], rim: TEAL[2], sau: TEAL[0], sauS: TEAL[1] }, deco: cupDots("#FFFDF6", 1.9) },
+    { k: 1.06, a: 7, dx: .1, h: -1, c: { body: PORC[0], shade: PORC[1], rim: "#FFFFFF", sau: PORC[0], sauS: PORC[1] }, deco: cupBand(PLUM[0], .52, .78) },
+    { k: .98, a: -8, dx: -.08, h: 1, c: { body: MUST[0], shade: MUST[1], rim: MUST[2], sau: PLUM[0], sauS: PLUM[1] }, deco: cupBand("#FFFDF6", .2, .36) },
+    { k: .9, a: 7, dx: .1, h: -1, c: { body: ROSE[0], shade: ROSE[1], rim: ROSE[2], sau: PORC[0], sauS: PORC[1] }, deco: cupDots("#FFFDF6", 1.5) }
   ];
-  function stackTop(){ var z = 0, x = 1.8; STACK.forEach(function(q){ z += .83 * q.k; x += q.dx; }); return P(x, 1.8, z); }
+  function stackTop(){ var z = 0, x = 1.8; STACK.forEach(function(q){ z += RISE * q.k; x += q.dx; }); return P(x, 1.8, z); }
   function cupStack(o){
     var build = function(i, x, z){
       if (i >= STACK.length) return "";
-      var q = STACK[i], b = P(x + q.dx, 1.8, z), last = i === STACK.length - 1, s = teacup(x + q.dx, 1.8, z, q.k, q.c, { h: q.h, deco: q.deco, tea: last });
+      var q = STACK[i], b = P(x + q.dx, 1.8, z), last = i === STACK.length - 1;
+      var s = teacup(x + q.dx, 1.8, z, q.k, q.c, { h: q.h, deco: q.deco, tea: last, ch: CUP.ch, rb: CUP.rb, rr: CUP.rr, sb: CUP.sb, sr: CUP.sr, hk: CUP.hk });
       if (last){
-        var t = P(x + q.dx, 1.8, z + .83 * q.k);
+        var t = P(x + q.dx, 1.8, z + (CUP.ch + .11) * q.k);
         /* the spoon standing in the top cup, and its steam */
-        s += L("M" + f(t[0] + 2) + " " + f(t[1] + 1) + " L" + f(t[0] + 8.6) + " " + f(t[1] - 12.6), 3.4) + L("M" + f(t[0] + 2) + " " + f(t[1] + 1) + " L" + f(t[0] + 8.6) + " " + f(t[1] - 12.6), 1.6, "#D9DFE5") + ell(t[0] + 9.2, t[1] - 14, 1.9, 2.5, "#D9DFE5", .9);
-        s += o.snow ? ell(t[0] - 2, t[1] - .6, 5, 1.8, "#FFFFFF", 0) : steam(t[0] - 3, t[1] - 5, .9);
+        s += L("M" + f(t[0] + 1.6) + " " + f(t[1] + 1) + " L" + f(t[0] + 8.2) + " " + f(t[1] - 13), 3.4) + L("M" + f(t[0] + 1.6) + " " + f(t[1] + 1) + " L" + f(t[0] + 8.2) + " " + f(t[1] - 13), 1.6, "#D9DFE5") + ell(t[0] + 8.8, t[1] - 14.4, 1.9, 2.5, "#D9DFE5", .9);
+        s += o.snow ? ell(t[0] - 2, t[1] - .6, 4.4, 1.6, "#FFFFFF", 0) : steam(t[0] - 3, t[1] - 5, .9);
       }
-      return '<g transform="rotate(' + q.a + " " + f(b[0]) + " " + f(b[1]) + ')">' + s + build(i + 1, x + q.dx, z + .83 * q.k) + "</g>";
+      return '<g transform="rotate(' + q.a + " " + f(b[0]) + " " + f(b[1]) + ')">' + s + build(i + 1, x + q.dx, z + RISE * q.k) + "</g>";
     };
     return build(0, 1.8, 0);
   }
@@ -352,10 +357,10 @@ export function pack(T){
 
   var yard = {
     "teacup-stack": {
-      note: "Five teacups that don't match, stacked on their saucers and not quite straight, a spoon in the top one", spot: [3.4, 3.4],
-      egg: { n: "The stack of teacups", does: "it wobbles, and a drop of tea jumps out", say: "Whoa, steady! Not a drop of sugar in any of them. My kind of tea." }, anim: "tp-jump 1.5s",
+      note: "Four teacups that don't match, stacked on their saucers and not quite straight, a spoon in the top one", spot: [3.4, 3.4],
+      egg: { n: "The stack of teacups", does: "it wobbles, and a drop of tea jumps out", say: "Whoa, steady! Not a drop spilled. Okay, a few drops." }, anim: "tp-jump 1.5s",
       move: { "": "tp-wiggle 1.5s ease-in-out" },
-      draw: function(o){ var c = P(1.8, 1.8, 0); return ell(c[0] + 2, c[1] + 1, 19, 6.6, "#1B2A3A", 0, .12) + cupStack(o); },
+      draw: function(o){ var c = P(1.8, 1.8, 0); return ell(c[0] + 2, c[1] + 1, 17, 6.2, "#1B2A3A", 0, .12) + cupStack(o); },
       bits: function(){
         var t = stackTop(), s = "";
         [[-7, -7, 1.1], [6, -11, .9], [-1, -15, 1.2], [11, -4, .8]].forEach(function(d){ s += FO("M" + f(t[0] + d[0]) + " " + f(t[1] + d[1] - 3.4 * d[2]) + " q" + f(2.6 * d[2]) + " " + f(3.2 * d[2]) + " 0 " + f(4.6 * d[2]) + " q" + f(-2.6 * d[2]) + " " + f(-1.4 * d[2]) + " 0 " + f(-4.6 * d[2]) + " z", TEA[0], .8); });
@@ -364,7 +369,7 @@ export function pack(T){
     },
     "tea-table": {
       note: "A round garden table under a cloth: a teapot, two cups and a tiered stand of sandwiches, fruit and cheese, a chair either side", spot: [3.45, 3.45],
-      egg: { n: "The garden tea table", does: "steam curls up and a butterfly comes for the fruit", say: "Tea for two! Cucumber sandwiches, fruit and cheese. No sugar, thanks. I'm sweet enough." }, anim: "tp-sparks 2.4s ease-out",
+      egg: { n: "The garden tea table", does: "steam curls up and a butterfly comes for the fruit", say: "Tea for two! Cucumber sandwiches, fruit and cheese. Pull up a chair." }, anim: "tp-sparks 2.4s ease-out",
       draw: function(o){
         var n = o.night, sn = o.snow, c0 = P(TB.x, TB.y, 0), s = ell(c0[0], c0[1] + 1, 31, 11, "#1B2A3A", 0, .11), i;
         var cl = n ? ["#EDE6DA", "#CFC6B6"] : ["#FFF9EC", "#E6DCC8"];
@@ -475,12 +480,12 @@ export function pack(T){
     var cols = [PLUM[0], "#FFF6E3", TEAL[0], MUST[0]], lines = [PLUM[2], "#E6D8BC", TEAL[2], MUST[2]], bounds = [2, 19, 34, 49, 64, 79, 94, 108, 120], s = "", i;
     for (i = 0; i < bounds.length - 1; i++){
       var va = bounds[i], vb = bounds[i + 1], vm = (va + vb) / 2, c = cols[i % 4];
-      s += '<path d="' + piece(va, vb, -1) + " " + piece(va, vb, 1) + '" fill="' + c + '"/>';
+      s += '<path d="' + piece(va, vb, -1) + '" fill="' + c + '"/><path d="' + piece(va, vb, 1) + '" fill="' + c + '"/>';
       /* a row of stitches along the middle of the stripe, either side of the hole */
       [-1, 1].forEach(function(sg){ if (W(vm) - inner(vm) > 12) s += '<path d="M' + across(100 + sg * (W(vm) - 5), 100 + sg * (Math.max(0, inner(vm)) + (inner(vm) > 0 ? 8 : 0)), vm).join(" L") + '" fill="none" stroke="' + lines[i % 4] + '" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 6.4"/>'; });
     }
     /* the ribbed hem, the shaded side */
-    s += '<path d="' + piece(120, 129, -1) + " " + piece(120, 129, 1) + '" fill="#FFF6E3"/>' + '<path d="M' + across(100 - W(124.5) + 3, 100 + W(124.5) - 3, 124.5).join(" L") + '" fill="none" stroke="#D9C7A4" stroke-width="7" stroke-linecap="butt" stroke-dasharray="1.6 4.6"/>';
+    s += '<path d="' + piece(120, 129, -1) + '" fill="#FFF6E3"/><path d="' + piece(120, 129, 1) + '" fill="#FFF6E3"/>' + '<path d="M' + across(100 - W(124.5) + 3, 100 + W(124.5) - 3, 124.5).join(" L") + '" fill="none" stroke="#D9C7A4" stroke-width="7" stroke-linecap="butt" stroke-dasharray="1.6 4.6"/>';
     s += ln("M" + across(100 - W(120), 100 + W(120), 120).join(" L"), INK, 2.2);
     var shd = []; for (i = 0; i <= 12; i++){ var v = 12 + (129 - 12) * i / 12; shd.push(pt(100 + W(v), v)); } for (i = 12; i >= 0; i--){ var v2 = 12 + (129 - 12) * i / 12; shd.push(pt(100 + W(v2) * .74, v2)); }
     s += '<path d="M' + shd.join(" L") + ' Z" fill="#4A2F5E" opacity=".17"/>';

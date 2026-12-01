@@ -89,7 +89,9 @@ export function pack(T){
         var lineY = function(list){ return D(onY(y1, list), true); }, lineX = function(list){ return D(onX(x1, list), true); };
         /* the carved beams crossed over a gable (in the plane x = X): each runs up its slope, past the peak, to a dragon head */
         var beams = function(X){
-          var t = .5, a = [X, ym - t, zr + t * sl], b = [X, ym + t, zr + t * sl], pa = P.apply(null, a), pb = P.apply(null, b);
+          /* the arm toward the back runs steep on the picture and the one toward the front shallow: unequal lengths in the
+             model make the two heads sit level and as far from the crossing as each other */
+          var ta = .34, tb = .62, a = [X, ym - ta, zr + ta * sl], b = [X, ym + tb, zr + tb * sl], pa = P.apply(null, a), pb = P.apply(null, b);
           return inked(D([[X, ym + .55, zr - .55 * sl], a], true), 1.9, POST[0]) + inked(D([[X, ym - .55, zr - .55 * sl], b], true), 1.9, POST[0]) +
             dragon(pa[0], pa[1] + 1, 1, .9, [POST[2], POST[1]]) + dragon(pb[0], pb[1] + 1, -1, .9, [POST[2], POST[1]]);
         };
@@ -246,14 +248,14 @@ export function pack(T){
         [[50, 27, 15], [66, 23, 20], [79, 25, 14], [30, 27, 13]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], pc); });
         /* the nearer shoulder of the left cliff */
         s += FO("M-10 300 V66 L30 62 L52 66 L64 76 L70 94 L80 114 L92 142 V300 Z", cl[1], 1.4) + F("M52 66 L64 76 L70 94 L80 114 L92 142 V300 H70 L66 110 L58 84 Z", cl[2]) +
-          FO("M-10 66 L30 62 L52 66 L56 71 L30 68 L-10 72 Z", cap, 1.1) + T.pine(40, 65, 17, pc);
+          FO("M-10 66 L30 62 L52 66 L56 71 L30 68 L-10 72 Z", cap, 1.1) + T.pine(40, 65, 17, pc) + L("M4 92 q14 -3 28 1 q8 2 16 0 M2 118 q16 -3 32 2", 1, cl[2], .6);
         /* the cliff on the right: its face to the fjord takes the light */
         var rcl = "M410 300 V54 L374 51 L350 55 L328 52 L308 58 L293 56 L287 65 L291 75 L282 83 L280 92 L270 99 V300 Z";
         s += FO(rcl, cl[0], 1.5) + F("M308 58 L293 56 L287 65 L291 75 L282 83 L280 92 L270 99 V300 H300 L302 96 L306 76 Z", lit);
         s += L("M312 74 q16 -3 34 1 M306 94 q18 -3 36 2 M318 114 q12 -2 22 1", 1, cl[2], .7);
         s += FO("M410 54 L374 51 L350 55 L328 52 L308 58 L293 56 L291 61 L308 63 L328 58 L350 61 L374 57 L410 60 Z", cap, 1.2);
         [[304, 57, 11], [322, 54, 14], [338, 54, 12], [354, 55, 16]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], pc); });
-        s += FO("M410 300 V84 L372 80 L352 86 L342 98 L336 118 L324 146 V300 Z", cl[1], 1.4) + FO("M410 84 L372 80 L352 86 L349 91 L372 86 L410 90 Z", cap, 1.1) + T.pine(366, 82, 16, pc);
+        s += FO("M410 300 V84 L372 80 L352 86 L342 98 L336 118 L324 146 V300 Z", cl[1], 1.4) + F("M352 86 L342 98 L336 118 L324 146 V300 H346 L350 140 L356 112 Z", lit, .55) + L("M362 106 q14 -3 30 1 M356 128 q16 -3 34 2", 1, cl[2], .6) + FO("M410 84 L372 80 L352 86 L349 91 L372 86 L410 90 Z", cap, 1.1) + T.pine(366, 82, 16, pc) + T.pine(388, 82, 12, pc);
         /* mist at the cliffs' feet, where the fall lands, and the water's quiet lines */
         s += G("tp-wave", L("M190 72 h12 M214 78 h16 M176 80 h8 M262 78 h10 M146 76 h10", 1.1, "#FFFFFF", .6));
         s += G("tp-cloud", F("M98 88 q10 -8 24 -3 q14 -5 28 2 q8 3 4 7 q-30 4 -56 0 q-4 -3 0 -6 Z", "#FFFFFF", n ? .4 : .8) + F("M232 86 q14 -7 30 -2 q12 -4 22 3 q4 4 -2 6 q-28 3 -48 -1 q-6 -3 -2 -6 Z", "#FFFFFF", n ? .35 : .7));
@@ -304,26 +306,27 @@ export function pack(T){
   var SHAPE = [[-10.4, 0], [-12.6, -8], [-12.8, -18], [-11.6, -27], [-9.6, -35], [-5.6, -41], [-1.4, -43.6], [3, -41.6], [6.4, -36], [8.4, -32.6], [11, -29], [12.4, -20], [13.2, -9], [11.6, 0], [0, 1.6]];
   /* the forge's bellows: two boards hinged at the nozzle, pleated leather between, a handle; it squeezes while the egg plays */
   function bellows(){
-    var cx = 2.98, cy = 1.24, r = .42, tip = [2.2, cy], zb = .6, zt = function(u){ return .86 + (u - 2.2) * .46; }, out = [], i, s = "";
+    var cx = 2.74, cy = 1.24, r = .52, tip = [1.9, cy], zb = .55, zt = function(u){ return .8 + (u - 1.9) * .52; }, out = [], i, s = "";
     for (i = 0; i <= 16; i++){ var a = (-118 + 236 * i / 16) * Math.PI / 180; out.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
     out.push(tip);
     var topP = out.map(function(q){ return [q[0], q[1], zt(q[0])]; }), botP = out.map(function(q){ return [q[0], q[1], zb]; });
     /* the leather between the boards, pleated; the lower board's edge; the upper board with its seam */
+    s += inked(D([[cx + r - .06, cy, zb + .03], [cx + r + .3, cy, zb + .03]], true), 1.6, K.wood);
     s += FO(T.D2(hull(topP.concat(botP).map(function(q){ return P(q[0], q[1], q[2]); }))), "#9C4A34", 1.3);
     var front = out.slice(5, 17).concat([tip]);
-    [.34, .67].forEach(function(t){ s += L(D(front.map(function(q){ return [q[0], q[1], zb + (zt(q[0]) - zb) * t]; }), true), .9, "#6B2E22"); });
+    [.25, .5, .75].forEach(function(t){ s += L(D(front.map(function(q){ return [q[0], q[1], zb + (zt(q[0]) - zb) * t]; }), true), 1, "#6B2E22"); });
     s += L(D(front.map(function(q){ return [q[0], q[1], zb + .03]; }), true), 1.8, K.wood);
-    s += FO(D(topP), K.woodLight, 1.3) + L(D([[2.42, cy, zt(2.42)], [3.26, cy, zt(3.26)]], true), .8, K.wood, .9);
-    [[2.86, cy - .24], [2.86, cy + .24]].forEach(function(q){ var c = P(q[0], q[1], zt(q[0])); s += circ(c[0], c[1], .7, IRON[2]); });
+    s += FO(D(topP), K.woodLight, 1.3) + L(D([[tip[0] + .24, cy, zt(tip[0] + .24)], [cx + r - .14, cy, zt(cx + r - .14)]], true), .8, K.wood, .9);
+    [[cx - .1, cy - .3], [cx - .1, cy + .3]].forEach(function(q){ var c = P(q[0], q[1], zt(q[0])); s += circ(c[0], c[1], .7, IRON[2]); });
     s += inked(D([[cx + r - .04, cy, zt(cx + r) - .01], [cx + r + .3, cy, zt(cx + r + .3)]], true), 1.6, K.wood);
-    s += inked(D([[2.24, cy, .74], [2.0, cy, .84]], true), 1.6, IRON[2]);
+    s += inked(D([[tip[0] + .06, cy, .7], [tip[0] - .16, cy, .74]], true), 1.8, IRON[2]);
     return '<g class="tp-bel" style="transform-box:fill-box;transform-origin:0% 100%">' + s + "</g>";
   }
-  function coalsAt(){ return P(1.15, 1.42, 1.0); }
+  function coalsAt(){ return P(1.05, 1.38, 1.0); }
   /* the longship's oars: each swings from its port while the egg plays */
   function oar(x, y){
-    var d = "M" + f(x) + " " + f(y) + " L" + f(x - 6.6) + " " + f(y + 10.4), b = "M" + f(x - 5) + " " + f(y + 7.9) + " L" + f(x - 7) + " " + f(y + 11);
-    return '<g class="tp-oar" style="transform-box:fill-box;transform-origin:100% 0%">' + L(d, 2.6) + L(d, 1.1, K.woodLight) + L(b, 3.8) + L(b, 2.2, K.woodLight) + "</g>";
+    var d = "M" + f(x) + " " + f(y) + " L" + f(x - 6.6) + " " + f(y + 10.4), b = "M" + f(x - 4.5) + " " + f(y + 7.1) + " L" + f(x - 6.9) + " " + f(y + 10.9);
+    return '<g class="tp-oar" style="transform-box:fill-box;transform-origin:100% 0%">' + L(d, 2.3) + L(d, .9, K.woodLight) + L(b, 3.3) + L(b, 1.7, K.woodLight) + "</g>";
   }
   var yard = {
     "rune-stone": {
@@ -357,27 +360,28 @@ export function pack(T){
         var n = o.night, sn = o.snow, s = ell.apply(null, P(1.9, 1.95, 0).concat([31, 11, "#1B2A3A", 0, .1])), i;
         var SC = { top: STONE[0], left: STONE[0], right: STONE[1] }, wood = { top: K.woodLight, left: K.wood, right: K.woodShade };
         /* the back wall and its chimney, then the hearth in front of it */
-        s += box(.3, .46, 0, 1.75, .36, 2.0, SC) + box(.82, .46, 2.0, .7, .36, .62, { top: "#3B2E3A", left: STONE[0], right: STONE[1] }, { sw: 1.5, si: .9 });
-        var ch = P(1.17, .64, 2.62); s += T.smoke(ch[0], ch[1] - 5);
-        if (sn) s += ell.apply(null, P(.52, .64, 2.02).concat([4, 1.4, "#FFFFFF", 0])) + ell.apply(null, P(1.8, .64, 2.02).concat([4, 1.4, "#FFFFFF", 0]));
-        s += box(.3, .82, 0, 1.75, 1.2, 1.0, SC);
+        var hx1 = 1.8, hy1 = 1.9;
+        s += box(.3, .46, 0, hx1 - .3, .36, 2.0, SC) + box(.72, .46, 2.0, .66, .36, .62, { top: "#3B2E3A", left: STONE[0], right: STONE[1] }, { sw: 1.5, si: .9 });
+        var ch = P(1.05, .64, 2.62); s += T.smoke(ch[0], ch[1] - 5);
+        if (sn) s += ell.apply(null, P(.48, .64, 2.02).concat([3.4, 1.3, "#FFFFFF", 0])) + ell.apply(null, P(1.6, .64, 2.02).concat([3.4, 1.3, "#FFFFFF", 0]));
+        s += box(.3, .82, 0, hx1 - .3, hy1 - .82, 1.0, SC);
         var jt = "";
-        [[.3, .9, .34], [.3, 1.5, .34], [.3, .5, .68], [.3, 1.2, .68]].forEach(function(q){ jt += D([[q[0] + q[1], 2.02, q[2] - .34], [q[0] + q[1], 2.02, q[2]]], true); });
-        jt += D([[.3, 2.02, .34], [2.05, 2.02, .34]], true) + D([[.3, 2.02, .68], [2.05, 2.02, .68]], true) + D([[2.05, .82, .34], [2.05, 2.02, .34]], true) + D([[2.05, .82, .68], [2.05, 2.02, .68]], true) + D([[2.05, 1.4, 0], [2.05, 1.4, .34]], true) + D([[2.05, 1.1, .34], [2.05, 1.1, .68]], true) + D([[2.05, 1.66, .68], [2.05, 1.66, 1.0]], true);
-        [[.7, 1.2], [1.3, 1.62], [.6, 1.84]].forEach(function(q){ jt += D([[.3, .46, q[1]], [2.05, .46, q[1]]].map(function(v){ return [v[0], .82, v[2]]; }), true) + D([[q[0], .82, q[1] - .3], [q[0], .82, q[1]]], true); });
+        [[1.1, .34], [1.55, .34], [.8, .68], [1.35, .68], [1.15, 1.02]].forEach(function(q){ jt += D([[q[0], hy1, q[1] - .34], [q[0], hy1, q[1]]], true); });
+        jt += D([[.3, hy1, .34], [hx1, hy1, .34]], true) + D([[.3, hy1, .68], [hx1, hy1, .68]], true) + D([[hx1, .82, .34], [hx1, hy1, .34]], true) + D([[hx1, .82, .68], [hx1, hy1, .68]], true) + D([[hx1, 1.4, 0], [hx1, 1.4, .34]], true) + D([[hx1, 1.1, .34], [hx1, 1.1, .68]], true) + D([[hx1, 1.6, .68], [hx1, 1.6, 1.0]], true);
+        [[.7, 1.2], [1.3, 1.62], [.6, 1.84]].forEach(function(q){ jt += D([[.3, .82, q[1]], [hx1, .82, q[1]]], true) + D([[q[0], .82, q[1] - .3], [q[0], .82, q[1]]], true); });
         s += L(jt, .8, STONE[2], .9);
         /* the fire pit: dark ash, a heap of coals, a flame or two */
-        s += FO(D([[.5, 1.0, 1.0], [1.85, 1.0, 1.0], [1.85, 1.86, 1.0], [.5, 1.86, 1.0]]), "#4A3C44", 1.1);
+        s += FO(D([[.5, 1.0, 1.0], [hx1 - .2, 1.0, 1.0], [hx1 - .2, hy1 - .16, 1.0], [.5, hy1 - .16, 1.0]]), "#4A3C44", 1.1);
         var c = coalsAt(), cx = c[0], cy = c[1];
         s += FO(T.lumps(cx, cy - .6, 7.4, 21, 8, .5), "#3B2E3A", 1) + circ(cx - 3.6, cy - .8, 2, "#E5484D", .6) + circ(cx + .4, cy - 2, 2.4, "#F28C28", .6) + circ(cx + 4, cy - .6, 1.9, "#E5484D", .6) + circ(cx - .8, cy + .6, 1.6, "#FFD23F", .5) + circ(cx + 2.4, cy + 1, 1.3, "#F28C28", .5);
         s += G("tp-twinkle", FO("M" + f(cx - 2.4) + " " + f(cy - 2.4) + " q-1.8 -3.4 1 -6.4 q.4 2 1.8 2.6 q.2 -2.6 2 -4 q2.6 3.8 .6 7.8 z", "#FFB23F", .8) + F("M" + f(cx - .4) + " " + f(cy - 2.6) + " q-.8 -2 .8 -3.6 q1.4 1.8 .2 3.6 z", "#FFE27A"));
         /* the bellows on its stand, blowing into the hearth's side */
-        s += box(2.52, 1.0, 0, .16, .48, .6, wood, { sw: 1.1, si: .7 }) + box(3.02, 1.0, 0, .16, .48, .6, wood, { sw: 1.1, si: .7 }) + bellows();
-        /* the quench bucket by the bellows: water, two iron hoops, a rope handle */
-        s += cyl(3.14, 2.76, 0, .3, .62, .37, K.wood, K.woodShade, sn ? "#EAF6FA" : K.water, { sw: 1.4, si: .9 });
-        [.16, .44].forEach(function(z, k){ var b = P(3.14, 2.76, z), r = .31 + k * .035; s += L("M" + f(b[0] - T.RX(r)) + " " + f(b[1]) + " A" + f(T.RX(r)) + " " + f(T.RY(r)) + " 0 0 0 " + f(b[0] + T.RX(r)) + " " + f(b[1]), 1.2, IRON[2]); });
-        var bt = P(3.14, 2.76, .62); s += L("M" + f(bt[0] - 4.4) + " " + f(bt[1]) + " Q" + f(bt[0]) + " " + f(bt[1] - 8.4) + " " + f(bt[0] + 4.4) + " " + f(bt[1]), 1.1) + (sn ? "" : L("M" + f(bt[0] - 1.8) + " " + f(bt[1] + .2) + " h3", .9, "#FFFFFF", .8));
-        /* the anvil on its stump, out in front: the horn to the right */
+        s += box(2.28, 1.0, 0, .16, .48, .55, wood, { sw: 1.1, si: .7 }) + box(2.9, 1.0, 0, .16, .48, .55, wood, { sw: 1.1, si: .7 }) + bellows();
+        /* the quench bucket at the hearth's front corner: water, two iron hoops, a rope handle */
+        s += cyl(.8, 2.86, 0, .3, .62, .37, K.wood, K.woodShade, sn ? "#EAF6FA" : K.water, { sw: 1.4, si: .9 });
+        [.16, .44].forEach(function(z, k){ var b = P(.8, 2.86, z), r = .31 + k * .035; s += L("M" + f(b[0] - T.RX(r)) + " " + f(b[1]) + " A" + f(T.RX(r)) + " " + f(T.RY(r)) + " 0 0 0 " + f(b[0] + T.RX(r)) + " " + f(b[1]), 1.2, IRON[2]); });
+        var bt = P(.8, 2.86, .62); s += L("M" + f(bt[0] - 4.4) + " " + f(bt[1]) + " Q" + f(bt[0]) + " " + f(bt[1] - 8.4) + " " + f(bt[0] + 4.4) + " " + f(bt[1]), 1.1) + (sn ? "" : L("M" + f(bt[0] - 1.8) + " " + f(bt[1] + .2) + " h3", .9, "#FFFFFF", .8));
+        /* the anvil on its stump, out in front and clear of the hearth: the horn to the right */
         var av = "";
         av += cyl(2.5, 2.72, 0, .5, .56, .46, K.wood, K.woodShade, "#E8C79A", { sw: 1.4, si: .9 });
         var st = P(2.5, 2.72, .56); av += ell(st[0], st[1], T.RX(.26), T.RY(.26), "none", 0).replace('fill="none"', 'fill="none" stroke="' + K.wood + '" stroke-width=".8"');
@@ -387,12 +391,12 @@ export function pack(T){
         av += FO(D(prof.map(function(q){ return [q[0], yb, az + q[1]]; })), IRON[0], 1.4) + L(D([[2.04, yb, az + .68], [2.88, yb, az + .68]], true), .9, "#FFFFFF", .6) + F(D([[2.1, yb, az], [2.9, yb, az], [2.9, yb, az + .16], [2.1, yb, az + .16]]), IRON[1], .7);
         /* the hammer lying on its face, its handle out over the heel */
         av += inked(D([[1.5, 2.66, az + .86], [2.5, 2.66, az + .86]], true), 1.7, K.woodLight) + box(2.42, 2.5, az + .78, .26, .34, .26, { top: IRON[1], left: IRON[2], right: "#434B56" }, { sw: 1.3, si: .8 });
-        s += T.at(-.72, .16, 0, av);
+        s += T.at(.12, -.05, 0, av);
         return s;
       },
       lights: function(){ var c = coalsAt(); return T.glowAt(c[0], c[1] - 2, 13); },
       bits: function(){
-        var c = coalsAt(), x = c[0], y = c[1], a = P(1.88, 2.88, 1.4), s = "";
+        var c = coalsAt(), x = c[0], y = c[1], a = P(2.57, 2.67, 1.4), s = "";
         s += FO("M" + f(x - 5) + " " + f(y - 1) + " q-3.4 -6.4 1.6 -12 q.6 3.4 3 4.6 q.2 -5 3.6 -8 q5 7.4 1.6 15.4 z", "#FF9A3F", .9) + F("M" + f(x - 1.6) + " " + f(y - 1.6) + " q-1.6 -4 1.4 -7.4 q3 3.6 .8 7.4 z", "#FFE27A");
         [[-7, -14, "#FFD23F"], [5, -18, "#FFFFFF"], [-2, -22, "#FFB23F"], [9, -11, "#FFD23F"]].forEach(function(q){ s += T.dmStar(x + q[0], y + q[1], 2.2, q[2], ""); });
         return s + L("M" + f(a[0] + 6) + " " + f(a[1] - 8) + " l3 -3 M" + f(a[0] + 8.4) + " " + f(a[1] - 4.4) + " l4 -1 M" + f(a[0] + 2.4) + " " + f(a[1] - 10) + " l.8 -4", 1.3) + T.dmStar(a[0] + 3, a[1] - 4, 2.6, "#FFFFFF", "");
@@ -408,7 +412,7 @@ export function pack(T){
         var wa = sn ? ["#DCEEF6", "#C4DDEA", "#FFFFFF"] : n ? ["#2E5E7E", "#254C68", "#6FA6C4"] : ["#7FCBE6", "#5FB4D6", "#D6F1FA"];
         var hw = ["#C08650", "#9A6438", "#7A4E2C", "#5E3A20"], sh = [RED, GOLD[0], BLUE, CREAM, GREENP, RED];
         /* the strip of water */
-        s += FO(T.lumps(x, y + 3, 32, 51, 11, .3), wa[0], 1.3) + F(T.lumps(x + 2, y + 4.6, 24, 55, 9, .24), wa[1], .7);
+        s += FO(T.lumps(x, y + 3, 29.5, 51, 11, .3), wa[0], 1.3) + F(T.lumps(x + 2, y + 4.6, 22, 55, 9, .24), wa[1], .7);
         var rail = function(a){ return -7.2 - 5.2 * Math.pow(Math.abs(a) / 25, 2.4); };
         /* the stern post, curled like a tail, and the prow: a dragon's neck and head */
         var stern = "M" + q(-23.4, -9) + " C" + q(-30, -12) + " " + q(-32.6, -21) + " " + q(-28.4, -27.4) + " C" + q(-25.6, -31) + " " + q(-21, -29) + " " + q(-22, -25.4) + " C" + q(-22.8, -23) + " " + q(-25.6, -23.6) + " " + q(-25, -25.6);
@@ -546,7 +550,8 @@ export function pack(T){
     },
     "fur-cloak": {
       note: "A shaggy fur cloak clasped with a gold brooch, a painted round shield on his arm and a winged helmet",
-      back: p("M44 100 C30 112 20 134 18 160 L32 154 L40 166 L52 156 L60 100 Z", FUR[1], O4r) + p("M156 100 C170 112 180 134 182 160 L168 154 L160 166 L148 156 L140 100 Z", FUR[1], O4r),
+      back: p("M46 98 C29 108 17 132 15 158 L23 154 L29 164 L37 156 L44 166 L53 156 L62 100 Z", FUR[0], O4r) + furTicks([[30, 124], [26, 140], [38, 132], [36, 146], [46, 142]], FUR[1]) +
+        p("M154 98 C171 108 183 132 185 158 L177 154 L171 164 L163 156 L156 166 L147 156 L138 100 Z", FUR[0], O4r) + furTicks([[170, 124, 1.4], [174, 140, 1.4], [162, 132, 1.4]], FUR[1]),
       face: /* the mantle over his shoulders and chest, its hem in shaggy points */
         p("M42 105 C38 112 37 122 39.4 130" + shag(39.4, 130, 160.6, 130, 23, 18, 5.4) + " C163 122 162 112 158 105 C142 114 124 119.6 100 120 C76 119.6 58 114 42 105 Z", FUR[0], O4r) +
         '<path d="M158 105 C162 112 163 122 160.6 130 L154 141 L147 140 L140 149 L133 146 C138 136 141 124 140.6 113.6 C147 111.4 153 108.6 158 105 Z" fill="' + FUR[1] + '" opacity=".6"/>' +
