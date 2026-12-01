@@ -57,6 +57,14 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   expectations (`sh_ideas_new` in `anonNoRun`), `tools/ci/smoke.js` (`ideaNoticeCheck`: first look, the pop-up, escaping,
   fixed button names, the jump on the dashboard and on a hub, the next visit), the preview's made-up `ideas_new`. Bundles
   rebuilt, `sw.js` `sh-v87` (#591 has v86), the About page's Idea board entry and Ask Timmy's site help.
+- **2026-12-01 (migration_v106 applied, Claude Code, #596)** — At about 09:00 UTC (3:00 am Central), through the connector in one
+  call (`v106_nine_more_collections`, from the file at 426cd6a), once the site served #591's nine set files and `sw.js`
+  sh-v86: none of the 72 ids there before; after, **380 catalog rows, twenty year-round collections of 8**, the new rows'
+  checksum equal to the file's, `shop_items_collection_check` valid with the twenty keys, `sh_collections` listing 35
+  collections (34 that pay). The nine new collections can now turn up in the shop's daily and weekly picks and the mystery
+  box. Appended to `supabase/schema.sql` (after `migration_v105.sql`, applied twelve minutes earlier by its own session),
+  off `supabase/pending-migrations.txt`, which lists nothing waiting now;
+  [the task](vault/tasks/done/2026-11-30-nine-more-collections.md) is done.
 - **2026-12-01 (migration_v105 applied, Claude Code)** — At about 08:48 UTC (2:48 am Central), in one call from the file at
   914d4b5 (#593's merge), through Supabase's Management API, which the connector uses, so the file went as committed. Before: the fourteen
   functions it replaces were md5-identical to `supabase/schema.sql`'s newest copies, and none of `rolling_hubs`, `item_state`,
@@ -67,7 +75,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   [the plan for years](vault/tasks/2026-11-22-sustainable-for-years.md) and its box in
   [the engine task](vault/tasks/2026-11-22-boards-onto-the-engine.md) ticked.
 - **2026-12-01 (Timmy's shop: nine more collections, Claude Code, #591)** — Sam: "Add 9 more timmy collections. Have subagent
-  do a second pass for polishing and perfecting the art" ([the task](vault/tasks/2026-11-30-nine-more-collections.md)).
+  do a second pass for polishing and perfecting the art" ([the task](vault/tasks/done/2026-11-30-nine-more-collections.md)).
   **Ancient Egypt, Viking fjord, South Pole, Building site, Movie night, Library, Raceway, Golf course and Tea party**
   (`COLLECTIONS` in `tools/figures/site/sets.mjs`, one pack each in `tools/figures/site/packs/`: `egypt`, `viking`, `southpole`,
   `buildsite`, `movies`, `library`, `raceway`, `golf`, `teaparty`, built into `widget/hub-art/place/<k>.js`): a Legendary
