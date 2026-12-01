@@ -534,6 +534,11 @@ async function mockBurst(browser, hideFirst){
     /* the finish is held once the answers on their way are back, and kept with the answers */
     let k = k0; for (let i = 0; i < 30 && !(Array.isArray(k) && k.some(e => e.f)); i++) { await a.waitForTimeout(100); k = await kept(a); }
     if (!(Array.isArray(k) && k.some(e => e.f))) problems.push(`${what}: the finish, held after the page was hidden, should be kept on the device with its answers`);
+    /* the page stops here, as a locked phone's does: its next saves never leave it (they stay kept), and the one on its
+       way gets its reply. Without this the page goes on sending as it closes, and tools/ci/no-leaks.js answers a closing
+       page's request itself, with a reply the page takes for a save: an answer the server never saw, dropped from the list */
+    await a.route(/supabase\.co\/rest\/v1\/rpc\/(record_answer_v2|xp_session_finish)/, () => {});
+    await a.waitForTimeout(400);
     await a.close();
     page = await open();
     if (!page) { problems.push(`${what}: the second page didn't come up`); await context.close(); return; }
@@ -542,7 +547,8 @@ async function mockBurst(browser, hideFirst){
   await page.waitForTimeout(600);
   const ans = log.filter(c => c.fn === 'record_answer_v2'), ids = new Set(ans.map(c => c.qid)), fins = log.filter(c => c.fn === 'xp_session_finish');
   console.log(`${what}: ${ans.length} answer calls for ${ids.size} questions, at most ${maxInflight} at a time, ${fins.length} finish`);
-  if (maxInflight > 6) problems.push(`${what}: ${maxInflight} answer saves were on their way at once (at most 6)`);
+  /* hidden: the six on their way, and the line's one */
+  if (maxInflight > (hideFirst ? 7 : 6)) problems.push(`${what}: ${maxInflight} answer saves were on their way at once (at most ${hideFirst ? 7 : 6})`);
   if (!hideFirst && maxInflight < 2) problems.push(`${what}: the answers went one at a time (a few at once, so the results don't wait)`);
   if (ids.size !== N) problems.push(`${what}: ${ids.size} of ${N} answers reached the server`);
   if (!hideFirst && ans.length !== N) problems.push(`${what}: ${ans.length} answer calls for ${N} answers (each should be sent once)`);
