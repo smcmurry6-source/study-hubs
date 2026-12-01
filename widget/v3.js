@@ -1771,28 +1771,61 @@
       p_ctx: d.ctx || null, p_request: gameId(), p_session: d.session || null, p_claim: isCorrect
     };
     var slim = { qid: qid, ctx: d.ctx || "", choice: args.p_choice, picks: Array.isArray(d.picks) && d.picks.length ? d.picks : null };
-    /* a mock's or a game's answers hold up its results, so they go at once and try twice, soon; its session is finished
-       only once they have all arrived (finishSession). One that fails all three (a busy minute) joins the line below like
-       any other answer, with its session (2026-11-19: until then it was lost, and with it the mock's score, its +50 and
-       the answers' XP), and the session's finish waits behind it in the line (sessionHold) */
+    /* a mock's or a game's answers hold up its results, so they don't wait in the line: they go straight away, a few at
+       a time (sessionPump below), and try twice more, soon; its session is finished only once they have all arrived
+       (finishSession). One that fails all three (a busy minute) joins the line below like any other answer, with its
+       session (2026-11-19: until then it was lost, and with it the mock's score, its +50 and the answers' XP), and the
+       session's finish waits behind it in the line (sessionHold) */
     if (d.session) {
       slim.session = d.session;
-      var tries = 0, waits = [4000, 10000], job = { args: args, d: slim, c: isCorrect, at: Date.now(), seq: ++lineSeq, tries: 0, n: 0 };
-      var go = function(){
-        return sendAnswer(job).then(function(again){
-          if (!again) return;
-          job.n++;
-          if (tries >= waits.length) { lineAdd(job); return; }
-          var ms = Math.round(waits[tries++] * (0.75 + Math.random() * 0.5));
-          return new Promise(function(ok){ setTimeout(ok, ms); }).then(go);
-        });
-      };
-      (gamePending[d.session] = gamePending[d.session] || []).push(go());
+      var job = { args: args, d: slim, c: isCorrect, at: Date.now(), seq: ++lineSeq, tries: 0, n: 0 };
+      (gamePending[d.session] = gamePending[d.session] || []).push(new Promise(function(done){ sessionQ.push({ job: job, tries: 0, done: done }); }));
+      sessionPump();
       return;
     }
     /* every other answer joins the line (below) */
     answerLine.push({ args: args, d: slim, c: isCorrect, at: Date.now(), tries: 0, n: 0 });
     lineNext();
+  }
+  /* A session's answers, SESSION_AT_ONCE at a time (2026-11-30). A mock hands in every answer at the same moment, and
+     until now each went as its own call at once: fine for the 40 to 90 questions of the earlier hubs (all saved within
+     3 s), not for Review of Systems' 200. The server saves one person's answers one after another (sh_answer's lock on
+     the visitor), about 35 ms each, and stops a call that has waited 3 s (anon's statement_timeout), so the back half of
+     a 200-question mock timed out on its first try, started a quiet spell and came again in two more bursts, with every
+     one of the page's 200 calls holding a place in the database's queue ahead of the class's. Six at a time take as
+     long in all (the server's one-after-another is the limit either way) and none of them waits. A failed one gives
+     its place up while it waits for its next try. Once one is out of quick tries (the database has failed this page
+     for 14 s or more), the ones not sent yet go straight to the line, which sends one at a time after the quiet spell;
+     and when the page is hidden they go to the line too, so they are kept on the device with it (keepLine). */
+  var sessionQ = [], sessionWait = [], sessionOut = 0, SESSION_AT_ONCE = 6, SESSION_WAITS = [4000, 10000];
+  function sessionPump(){
+    while (sessionOut < SESSION_AT_ONCE && sessionQ.length) sessionSend(sessionQ.shift());
+  }
+  function sessionSend(it){
+    sessionOut++;
+    sendAnswer(it.job).then(null, function(){ return false; }).then(function(again){
+      sessionOut--;
+      if (!again) it.done();
+      else {
+        it.job.n++;
+        if (it.tries >= SESSION_WAITS.length) { lineAdd(it.job); it.done(); sessionToLine(false); }
+        else {
+          sessionWait.push(it);
+          it.timer = setTimeout(function(){
+            var i = sessionWait.indexOf(it); if (i < 0) return;
+            sessionWait.splice(i, 1); sessionQ.unshift(it); sessionPump();
+          }, Math.round(SESSION_WAITS[it.tries++] * (0.75 + Math.random() * 0.5)));
+        }
+      }
+      sessionPump();
+    });
+  }
+  /* the answers not sent yet go into the line, as answered; `all` (the page is hidden): with the ones waiting for
+     their next quick try, which keep their tries when the database has only just failed them */
+  function sessionToLine(all){
+    var q = sessionQ; sessionQ = [];
+    if (all) { sessionWait.forEach(function(it){ clearTimeout(it.timer); }); q = q.concat(sessionWait); sessionWait = []; }
+    q.forEach(function(it){ lineAdd(it.job); it.done(); });
   }
   /* a mock's or a game's answer out of its quick tries: into the line in the order it was answered (not ahead of the one
      being sent) */
@@ -1913,6 +1946,7 @@
   /* the page goes out of sight: the answers still waiting, onto the device */
   function keepLine(){
     if (!keepOn()) return;
+    sessionToLine(true);   /* a mock's answers not sent yet: into the line, so they are kept with it */
     var jobs = answerLine.filter(function(j){ return !j.gone; });
     if (!jobs.length) return;
     var list = keptOthers(keepRead(), jobs).concat(jobs.map(keepEntry)).sort(function(x, y){ return x.at - y.at; });
@@ -2073,6 +2107,9 @@
     var a = {}, k; for (k in args) a[k] = args[k];
     a.p_request = gameId();   /* the job's own id, for the device's list; not sent */
     answerLine.push({ f: 1, args: a, d: { session: a.p_session, kind: info.kind || "mock", game: info.game || null }, c: false, at: Date.now(), tries: 0, n: 0 });
+    /* held after the page went out of sight (a mock handed in, then the phone locked while its answers were going):
+       the device's list was written before this finish existed, so write it again with the finish in */
+    if (document.visibilityState === "hidden") keepLine();
     lineNext();
   }
   function sendFinish(job){

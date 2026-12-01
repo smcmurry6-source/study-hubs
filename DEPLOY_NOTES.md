@@ -32,6 +32,22 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-01 (a bug hunt: the mock's 200 answers at once, and two small ones, Claude Code, #597)** — Sam: "Go bug hunting and fix
+  what you find". Looked at: the live database's logs for a day (no errors from pages), every route of Review of Systems and
+  the dashboard in a scripted browser, the clock walked through both mocks, the archiving and the new year, the 200-question
+  mock sat end to end, the exam-eve boss's page code against a faked server (it had no browser test), the answer keys on the
+  server against the content (1,454, identical) and tomorrow's Midnight Plaque (seeded, its job running).
+  **BUG-207, the one that matters:** handing in the 200-question mock sent 200 `record_answer_v2` calls at the same moment.
+  The server saves one person's answers one after another and stops a call after 3 s; the earlier hubs' mocks (89 answers at
+  most) just fit, and nobody had opened this one yet. `widget/v3.js` now keeps at most six of a session's answers on their
+  way (`sessionPump`); the unsent ones go to the answer line, and so onto the device, when the page is hidden, and a finish
+  held on a hidden page is kept with them. `tools/ci/quiet.js` `mockBurst()` checks both. **BUG-208:** every lecture opened
+  in Review of Systems asked for a `content/figures.js` and `figures.css` it didn't have. #594 gave the hub figures while
+  this waited to merge, which ends it there; what stays is for the next hub without any: `figures: false` in its `SH_HUB`
+  (`widget/hub.js`), and `node tools/ci/syntax.js` fails a hub whose setting and files disagree (**a new hub without
+  figures needs the line**: [build-a-hub](vault/how-to/build-a-hub.md)). **BUG-209:** at the Midnight Plaque's last HP, each right answer put
+  off the page's "has it fallen?" ask (`widget/eggs.js`). Nothing students would notice, so no changelog line. Left on the
+  inbox: read how the first real 200-question mocks arrived.
 - **2026-12-01 (Review of Systems: figures, Claude Code, #594)** — The backlog's package "pictures for an exam 'with images & patient boxes'" (the site evaluation's "No picture anywhere"). Sam's yes to figures for this hub, then "Build" for each candidate in the diagram review ([decisions](vault/decisions.md)). 14 still SVGs (5 Radiology, 4 Dental Anatomy, 5 Head & Neck) with lettered parts and a key, and 34 picture questions, built by `tools/figures/review-of-systems/` into `content/figures.js` and `figures.css` (`build.mjs`, `--check` in "Check hubs", `--preview` and `shoot.mjs` for a contact sheet): drawn films (the teeth from `widget/teeth.js`) and line drawings. `core.json`'s `figByLec` shows each under its part's notes; picture questions (`img`, ids 51 up) show it above the stem and with its key after the answer. `sw.js` (`sh-v87`): `TEXT_ONLY` became `NO_ARCADE` and `NO_FIGURES`, so the hub's figures are kept offline. The hub note says how to add one.
 - **2026-12-01 (migration_v106 applied, Claude Code, #596)** — At about 09:00 UTC (3:00 am Central), through the connector in one
   call (`v106_nine_more_collections`, from the file at 426cd6a), once the site served #591's nine set files and `sw.js`
