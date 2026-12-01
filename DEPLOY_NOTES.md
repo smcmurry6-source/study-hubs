@@ -32,7 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
-- **2026-12-01 (a bug hunt: the mock's 200 answers at once, and two small ones, Claude Code)** — Sam: "Go bug hunting and fix
+- **2026-12-01 (a bug hunt: the mock's 200 answers at once, and two small ones, Claude Code, #597)** — Sam: "Go bug hunting and fix
   what you find". Looked at: the live database's logs for a day (no errors from pages), every route of Review of Systems and
   the dashboard in a scripted browser, the clock walked through both mocks, the archiving and the new year, the 200-question
   mock sat end to end, the exam-eve boss's page code against a faked server (it had no browser test), the answer keys on the
