@@ -2,13 +2,16 @@
 // three molar relationships, lettered, the maxillary first molar's mesiobuccal cusp tip dotted and the mandibular first
 // molar's mesiobuccal groove marked so the relation can be read. The key names the class. Positions follow the notes'
 // "Angle classes" table: Class I, the MB cusp over the buccal groove; Class II, the maxillary MB cusp mesial of the groove
-// (drawn 4 mm mesial, which puts it at the mandibular second premolar and first molar's embrasure and the mandibular MB
-// cusp under the maxillary first molar's central fossa, as the notes say); Class III, the MB cusp over the embrasure
+// (a full cusp: drawn at the mandibular second premolar and first molar's embrasure, which puts the mandibular MB cusp
+// under the maxillary first molar's central fossa, as the notes say); Class III, the MB cusp over the embrasure
 // between the mandibular first and second molars. The buccal groove is the mesiobuccal one (the tooth library has both).
 // Drawn: the premolars and molars, the mandibular teeth fixed and the maxillary ones moved. Sources: the teeth from the tooth library (widget/teeth.js: Wheeler's crown outlines, cusp tips and the mandibular
 // first molar's two buccal grooves, so the cusp and the groove sit where they are on the real teeth); Angle EH, "Treatment
 // of malocclusion of the teeth" (1907), and Wheeler's chapter on occlusion for the classes. Crowns with a short stub of
-// root; the vertical overlap is about 1 mm, schematic.
+// root; the vertical overlap is about 1 mm, schematic. Refined 2026-12-01: the library's mandibular first molar now has its
+// buccal cusps about 4.6, 4.2 and 2.2 mm wide (MB, DB, distal; MB and DB together about 80% of the crown: University of
+// Al-Mustaqbal's mandibular molar lecture) and the maxillary molar's MB cusp broader than its DB (King Saud University's RDS
+// 110 lecture), so the groove sits 4.6 mm from the mesial and the shifts are worked out from it.
 import { svg, lineTooth, label, note, r1, TEETH } from "./shared.mjs";
 
 const k = 4.4, PW = 140, PH = 118, ROOT = 3.6;
@@ -44,7 +47,10 @@ function panel(shift){
   return low + up + mk;
 }
 export default function(){
-  const shifts = [4.0, -7.0, 0];                 // A: Class II, B: Class III, C: Class I (mm, maxillary relative to mandibular)
+  /* A: Class II, a full cusp (the MB cusp at the mandibular second premolar and first molar's embrasure); B: Class III (at the
+     first and second molars' embrasure); C: Class I. In mm, maxillary relative to mandibular, from the library's own groove. */
+  const gx0 = TEETH.buccalGroovesMM(TEETH.XT.manM1)[0][0][0], half = TEETH.XT.manM1.cw / 2;
+  const shifts = [half + gx0, -(half - gx0), 0];
   const L = ["A", "B", "C"], gx = [6, 152, 298], gy = 30;
   let body = "";
   shifts.forEach((s, i) => {

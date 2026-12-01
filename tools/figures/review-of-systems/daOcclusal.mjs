@@ -9,6 +9,10 @@
 // Sources: crown sizes (mesiodistal by buccolingual, mm) and occlusal outlines from Wheeler's Dental Anatomy, Physiology
 // and Occlusion (the tables and the occlusal-aspect chapters of each tooth); groove and cusp positions from the same
 // chapters, drawn anew and simplified: supplemental grooves and the minor ridges are left out, and outlines are smoothed.
+// Refined 2026-12-01: the maxillary first molar wider lingually than buccally, its mesiolingual cusp about 3/5 of the lingual and
+// the distolingual 2/5 (the lingual groove from near the middle of the lingual, curving distally: King Saud University's RDS 110
+// lecture on maxillary molars); the mandibular first premolar's buccal tip mesial of center (its mesial cusp ridge the shorter)
+// and the three-cusp second premolar's mesiolingual cusp clearly the larger (University of Al-Mustaqbal's premolar lectures).
 import { svg, label, note, smooth, r1 } from "./shared.mjs";
 
 /* each tooth in mm: x mesiodistal (mesial negative), y buccolingual (buccal negative). out: the outline; tips: cusp tips;
@@ -23,8 +27,8 @@ const T = {
   },
   manP1: {
     out: [[-3.5, -0.6], [-2.6, -2.7], [-0.8, -3.9], [1.0, -3.9], [2.8, -2.7], [3.6, -0.5], [2.9, 1.5], [1.6, 2.9], [0.4, 3.5], [-0.8, 3.1], [-1.7, 2.3], [-2.0, 1.95], [-2.8, 1.2]],
-    tips: [[0, -1.9], [0.35, 2.4]],
-    ridges: [[[0, -1.8], [0.35, 2.3], 0.5]],
+    tips: [[-0.4, -1.9], [0, 2.4]],
+    ridges: [[[-0.4, -1.8], [0, 2.3], 0.5]],
     fossae: [[-1.5, 0.35, 0.85, 1.0], [1.65, 0.35, 1.0, 1.15]],
     grooves: [[[-1.5, 0.4], [-1.85, 2.1]]],
     pits: [[-1.5, 0.35], [1.65, 0.35]],
@@ -32,20 +36,20 @@ const T = {
   },
   manP2: {
     out: [[-3.4, -1.4], [-2.6, -3.4], [-0.4, -4.0], [1.8, -3.8], [3.3, -2.4], [3.6, 0.2], [3.2, 2.6], [1.8, 3.9], [0.2, 4.0], [-1.8, 3.9], [-3.2, 2.8], [-3.6, 0.8]],
-    tips: [[0, -2.4], [-1.6, 2.2], [1.9, 2.5]],
-    grooves: [[[-2.2, -0.2], [-0.8, 0.3], [0.35, 0.6], [1.3, 0.3], [2.3, -0.2]], [[0.35, 0.6], [0.5, 2.2], [0.65, 3.95]]],
+    tips: [[0, -2.4], [-1.4, 2.2], [2.2, 2.5]],
+    grooves: [[[-2.2, -0.2], [-0.8, 0.3], [0.35, 0.6], [1.3, 0.3], [2.3, -0.2]], [[0.35, 0.6], [0.75, 2.2], [0.95, 3.95]]],
     pits: [[-2.2, -0.2], [0.35, 0.6], [2.3, -0.2]],
     marg: [[[-2.8, -1.6], [-2.9, 1.4]], [[2.9, -1.6], [2.9, 1.4]]],
   },
   maxM1: {
-    out: [[-5.2, -4.9], [-2.4, -5.5], [1.0, -5.5], [3.6, -5.1], [4.5, -3.6], [5.0, 0], [5.6, 3.6], [4.6, 5.1], [1.4, 5.5], [-0.8, 5.6], [-1.8, 6.15], [-3.1, 5.9], [-3.8, 4.7], [-4.5, 2.2], [-5.0, -1.4]],
-    tips: [[-2.5, -3.0], [2.3, -3.2], [-1.7, 2.8], [3.1, 3.3]],
+    out: [[-5.2, -4.9], [-2.4, -5.5], [1.0, -5.5], [3.6, -5.1], [4.5, -3.6], [5.1, 0], [6.0, 3.6], [5.0, 5.2], [1.6, 5.6], [-0.6, 5.7], [-1.7, 6.25], [-3.2, 6.05], [-4.2, 4.8], [-4.8, 2.2], [-5.1, -1.4]],
+    tips: [[-2.5, -3.0], [2.3, -3.2], [-1.6, 2.8], [3.8, 3.1]],
     ridges: [[[2.2, -2.9], [-1.6, 2.5], 0.55]],
     grooves: [[[-3.3, -0.5], [-1.8, -0.7], [-0.5, -0.7]], [[-0.5, -0.7], [-0.3, -3.2], [-0.15, -5.6]], [[-0.5, -0.7], [0.6, 0.0], [1.4, 0.6]],
-      [[3.3, 0.6], [2.4, 1.4], [1.3, 3.0], [0.7, 4.2], [0.5, 5.6]], [[1.4, 0.6], [2.4, 0.7], [3.3, 0.6]]],
+      [[3.3, 0.6], [2.7, 1.6], [2.2, 3.0], [1.8, 4.2], [1.7, 5.6]], [[1.4, 0.6], [2.4, 0.7], [3.3, 0.6]]],
     pits: [[-0.5, -0.7], [3.3, 0.6], [-3.3, -0.5]],
-    marg: [[[-4.1, -3.4], [-4.2, 1.8]], [[4.2, -2.6], [4.4, 2.6]]],
-    carabelli: [[-0.95, 5.5], [-1.9, 5.3], [-2.9, 5.1], [-3.6, 4.75]],
+    marg: [[[-4.1, -3.4], [-4.3, 1.8]], [[4.3, -2.6], [4.9, 2.6]]],
+    carabelli: [[-0.75, 5.55], [-1.8, 5.4], [-2.9, 5.2], [-3.9, 4.85]],
   },
   manM1: {
     out: [[-5.5, -1.2], [-5.0, -4.0], [-2.4, -5.2], [1.0, -5.4], [3.8, -4.4], [5.3, -2.2], [5.6, 0.4], [5.1, 3.2], [3.0, 4.8], [-0.4, 5.0], [-3.4, 4.6], [-5.1, 3.0]],

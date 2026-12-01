@@ -6,7 +6,10 @@
 // bound them are drawn, not lettered; nothing inside the triangles is drawn (the questions ask what lies there).
 // Sources: Gray's Anatomy (41st ed.) and Netter's Atlas of Human Anatomy, the triangles of the neck (the SCM from the
 // mastoid to the manubrium and the clavicle's medial third, the digastric's two bellies meeting at the hyoid, the
-// omohyoid's tendon under the SCM, the trapezius to the clavicle's lateral third); proportions schematic.
+// omohyoid's tendon under the SCM, the trapezius to the clavicle's lateral third); proportions schematic. Refined
+// 2026-12-01: the digastric's anterior belly runs up to the mandible (its digastric fossa beside the symphysis), so the
+// submandibular and submental triangles reach the jaw, and the digastric and omohyoid are drawn under the SCM, which
+// covers them (Gray's; Netter's).
 import { svg, label, note, smooth, r1 } from "./shared.mjs";
 
 const poly = (pts) => "M" + pts.map((p) => r1(p[0]) + " " + r1(p[1])).join("L") + "Z";
@@ -28,8 +31,8 @@ export default function(){
     [110, 196], [116, 160], [106, 120], [94, 92]];
   const neckD = smooth(neck, true);
   /* the triangles */
-  const A = [[100, 84], [150, 74], [220, 74], [262, 66], [282, 80], [264, 98], [230, 116], [196, 134], [176, 145], [150, 126], [124, 106]];
-  const B = [[96, 92], [124, 108], [150, 128], [174, 148], [150, 154], [128, 156], [112, 150], [104, 118]];
+  const A = [[98, 66], [150, 74], [220, 74], [262, 66], [282, 80], [264, 98], [230, 116], [196, 134], [176, 145], [150, 122], [124, 96], [106, 76]];
+  const B = [[90, 64], [104, 77], [124, 98], [150, 124], [174, 148], [150, 154], [128, 156], [112, 150], [104, 118], [94, 92]];
   const C = [[266, 104], [244, 140], [222, 178], [200, 217], [184, 196], [168, 176], [158, 158], [176, 152], [200, 140], [236, 120]];
   const D = [[150, 160], [166, 182], [184, 204], [199, 222], [180, 254], [160, 288], [136, 322], [120, 300], [116, 250], [112, 196], [118, 162]];
   const E = [[318, 70], [288, 150], [262, 206], [236, 258], [300, 270], [366, 282], [362, 210], [356, 140], [350, 52], [334, 40]];
@@ -46,15 +49,17 @@ export default function(){
   const muscles =
     /* trapezius, from the back of the neck to the clavicle's lateral third */
     `<path class="rsf-musc" d="${poly([[350, 46], [356, 140], [362, 210], [366, 282], [376, 306], [400, 302], [400, 20], [344, 20]])}"/>` +
-    /* SCM: sternal and clavicular heads */
-    `<path class="rsf-musc" d="${poly([[288, 62], [266, 104], [244, 140], [222, 178], [200, 217], [180, 254], [160, 288], [136, 324], [158, 326], [200, 322], [210, 320], [224, 290], [236, 262], [262, 206], [288, 150], [318, 70], [306, 56]])}"/>` +
-    `<path class="rsf-thin" d="M168 322L230 214" opacity=".5"/>` +
-    /* the digastric: the posterior belly from the mastoid notch, the tendon at the hyoid, the anterior belly to the chin */
+    /* the digastric (deep to the SCM): the posterior belly from the mastoid notch, the tendon at the hyoid, the anterior
+       belly up to the digastric fossa on the mandible beside the midline */
     `<path class="rsf-musc" d="${band([[294, 80], [262, 98], [228, 116], [196, 134], [176, 148]], 6)}"/>` +
-    `<path class="rsf-musc" d="${band([[174, 148], [148, 126], [122, 106], [98, 88]], 5.5)}"/>` +
-    /* the omohyoid: the superior belly from the hyoid down under the SCM, the inferior belly from behind it to the trapezius */
+    `<path class="rsf-musc" d="${band([[174, 148], [150, 124], [124, 98], [104, 76], [94, 64]], 5.5)}"/>` +
+    /* the omohyoid (deep to the SCM): the superior belly from the hyoid down under the SCM, the inferior belly from behind
+       it to the trapezius */
     `<path class="rsf-musc" d="${band([[152, 160], [168, 180], [186, 204], [202, 222]], 5)}"/>` +
-    `<path class="rsf-musc" d="${band([[234, 266], [300, 276], [368, 288]], 5)}"/>`;
+    `<path class="rsf-musc" d="${band([[234, 266], [300, 276], [368, 288]], 5)}"/>` +
+    /* SCM: sternal and clavicular heads, over the others */
+    `<path class="rsf-musc" d="${poly([[288, 62], [266, 104], [244, 140], [222, 178], [200, 217], [180, 254], [160, 288], [136, 324], [158, 326], [200, 322], [210, 320], [224, 290], [236, 262], [262, 206], [288, 150], [318, 70], [306, 56]])}"/>` +
+    `<path class="rsf-thin" d="M168 322L230 214" opacity=".5"/>`;
   const body =
     `<clipPath id="__U__n"><path d="${neckD}"/></clipPath>` +
     `<g clip-path="url(#__U__n)"><path class="rsf-soft" d="${neckD}"/>` +

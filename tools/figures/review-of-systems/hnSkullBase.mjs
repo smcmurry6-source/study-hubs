@@ -8,6 +8,11 @@
 // Netter's Atlas of Human Anatomy, the cranial base from above (where each opening sits against the sella, the clinoids,
 // the petrous ridge and the foramen magnum, and the foramen magnum about 35 mm long and 30 mm wide); every size is
 // schematic, drawn from an origin at the hypophyseal fossa in millimeters. Only the notes' openings and contents are named.
+// Refined 2026-12-01: the petrous ridge turned back about 9° so it meets the side wall where the transverse sinus turns into
+// the sigmoid (Gray's: the superior petrosal sinus along the ridge drains into that junction), the internal acoustic meatus
+// on the petrous bone's posterior face behind the ridge and the jugular foramen at the sigmoid groove's end (Gray's;
+// Rhoton's microsurgical anatomy of the posterior fossa), and the foramen ovale about 7.5 by 4 mm (CT and dry-skull
+// studies: a mean of about 7 by 3.5-4 mm).
 import { svg, label, note, P, smooth, r1, TEETH } from "./shared.mjs";
 
 const k = 2.45, OX = 200, OY = 172;                     // px a millimeter; the sella's center on the page
@@ -20,8 +25,9 @@ const mir = (pts) => pts.map(([x, y]) => [-x, y]);
 const SKULL = [[0, -62], [20, -59], [37, -50], [50, -36], [59, -17], [63.5, 4], [64, 26], [60, 48], [51, 68], [36, 83], [18, 92], [0, 95]];
 /* the lesser wing's free edge (the sphenoidal ridge), from the anterior clinoid out to the side wall */
 const RIDGE = [[11, -3], [19, -8.5], [31, -13.5], [43, -17.5], [53, -19.5], [59.5, -16]];
-/* the petrous ridge, from its apex beside the dorsum sellae out to the side wall */
-const PETROUS = [[15, 12.5], [22.5, 15.6], [33, 21.5], [45, 29.5], [55, 37.5], [60.5, 45]];
+/* the petrous ridge, from its apex beside the dorsum sellae back and out to the side wall, where the transverse sinus turns
+   down into the sigmoid */
+const PETROUS = [[15, 12.5], [21.9, 16.7], [31.4, 24.2], [42, 34], [50.6, 43.4], [56.6, 55.2]];
 
 const dense = (pts) => TEETH.dense(pts, false, 8);
 const RIDGE_D = dense(RIDGE), PETROUS_D = dense(PETROUS);
@@ -39,15 +45,15 @@ export default function(){
   /* the foramen magnum */
   const fm = (() => { const out = []; for (let i = 0; i < 40; i++) { const t = i / 40 * Math.PI * 2; out.push([15 * Math.sin(t), 52 - 18 * Math.cos(t)]); } return out.map(pt); })();
   /* the grooves for the transverse and sigmoid sinuses, from the internal occipital protuberance to the jugular foramen */
-  const groove = (sg) => smooth([[0, 86.5], [22, 84], [41, 78], [53, 63], [55, 52], [47, 44.5], [36, 40], [31, 38]].map(([x, y]) => pt([sg * x, y])));
+  const groove = (sg) => smooth([[0, 86.5], [22, 84], [41, 78], [52, 66], [56, 56], [50, 47], [39, 42.5], [32, 40]].map(([x, y]) => pt([sg * x, y])));
   /* the cribriform plates either side of the crista galli */
   const crib = (sg) => smooth([[2.2, -44], [5.6, -41], [7, -33], [6, -24], [3.4, -22.5], [2, -30]].map(([x, y]) => pt([sg * x, y])), true);
   const galli = P([[0, -49], [1.5, -42], [1.2, -35], [0, -32], [-1.2, -35], [-1.5, -42]].map(pt));
   /* the openings, drawn on both sides: [cx, cy, rx, ry, rotation°] in mm */
   const holes = {
-    optic: [7.6, -8.4, 2.6, 2, -35], rotundum: [15.8, 0.6, 2.2, 2.2, 0], ovale: [21.4, 9, 4.6, 2.8, 32],
-    spinosum: [28, 14.8, 1.8, 1.8, 0], lacerum: [11.4, 12.2, 3, 2.3, 30], iam: [28, 25.5, 2.8, 3.8, -30],
-    jugular: [31, 37.5, 5.6, 3.3, 32], hypoglossal: [18.2, 42, 2, 2, 0],
+    optic: [7.6, -8.4, 2.6, 2, -35], rotundum: [15.8, 0.6, 2.2, 2.2, 0], ovale: [21.4, 9, 3.9, 2, 32],
+    spinosum: [28, 14.8, 1.8, 1.8, 0], lacerum: [11.4, 12.2, 3, 2.3, 30], iam: [28.5, 30.5, 2.8, 3.8, -30],
+    jugular: [32, 40, 5.6, 3.3, 32], hypoglossal: [18.2, 42, 2, 2, 0],
   };
   const ell = (h, sg) => { const [cx, cy, rx, ry, a] = h; return `<ellipse class="rsf-hole" cx="${r1(X(sg * cx))}" cy="${r1(Y(cy))}" rx="${r1(rx * k)}" ry="${r1(ry * k)}" transform="rotate(${sg * a} ${r1(X(sg * cx))} ${r1(Y(cy))})"/>`; };
   /* the superior orbital fissure: a curved slit just behind the lesser wing, wide medially, narrowing to the side */
@@ -87,8 +93,8 @@ export default function(){
     label("D", ...at("rotundum", 1), RX, Y(0.5)) +
     label("E", ...at("ovale", -1), LX, Y(4)) +
     label("F", ...at("spinosum", 1), RX, Y(14)) +
-    label("G", ...at("iam", -1), LX, Y(24)) +
-    label("H", ...at("jugular", 1, 1.4, -0.4), RX, Y(34)) +
+    label("G", ...at("iam", -1), LX, Y(29)) +
+    label("H", ...at("jugular", 1, 1.4, -0.4), RX, Y(37)) +
     label("I", ...at("hypoglossal", -1), LX, Y(54)) +
     label("J", X(-11.5), Y(63.5), LX, Y(76));
   return {

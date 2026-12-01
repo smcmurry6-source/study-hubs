@@ -5,7 +5,9 @@
 // "Quality assurance" (too much vertical angulation shortens the image, too little lengthens it; a horizontal angle off
 // the contacts overlaps them, the overlap denser; a cone cut is a clear, unexposed area with a curved edge from a round
 // collimator; the receptor placed too far apically misses the crowns; any motion blurs and doubles the edges); the teeth
-// from the tooth library (widget/teeth.js), at a size 2 film's scale (31 by 41 mm).
+// from the tooth library (widget/teeth.js), at a size 2 film's scale (31 by 41 mm). Refined 2026-12-01: the cone cut's
+// curve drawn at a round PID's true size, 2.75 in (about 70 mm) across (dentalcare CE559, "Intraoral Radiographic
+// Technique"; the US federal performance standard, 21 CFR 1020.31, caps an intraoral beam at 7 cm across at the skin).
 import { svg, film, filmTooth, bone, label, note, D, smooth } from "./shared.mjs";
 
 const W = 132, H = 96, k = 3.1;
@@ -28,8 +30,9 @@ function pm(o = {}){
 }
 export default function(){
   const gx = [6, 154, 302], gy = [24, 154];
-  /* a cone cut: the round collimator's edge across the film, the part outside it unexposed and clear */
-  const cut = `<path d="M-2 -2H${W + 2}V${H + 2}H-2Z M-54 30a84 84 0 1 0 168 0a84 84 0 1 0 -168 0Z" fill="#ededed" fill-rule="evenodd"/>`;
+  /* a cone cut: the round collimator's edge across the film, the part outside it unexposed and clear. The beam is drawn
+     at the size of a round PID's (2.75 in, about 70 mm across: a radius of 35 mm at this film's scale) */
+  const cut = `<path d="M-2 -2H${W + 2}V${H + 2}H-2Z M-102 30a108 108 0 1 0 216 0a108 108 0 1 0 -216 0Z" fill="#ededed" fill-rule="evenodd"/>`;
   const films = [
     pm({ sy: 0.62, cej: 66, seed: 1 }),                 // A foreshortened
     pm({ sy: 1.42, cej: 50, seed: 2 }),                 // B elongated

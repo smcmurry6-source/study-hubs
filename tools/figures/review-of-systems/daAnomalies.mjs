@@ -7,7 +7,10 @@
 // often a groove between them; concrescence two formed teeth joined by cementum alone, usually maxillary molars;
 // taurodontism a tall pulp chamber with the furcation moved apically and little cervical constriction; dilaceration an
 // abrupt bend in the root; dens invaginatus an enamel-lined fold entering through the cingulum pit of a maxillary
-// lateral, seen as a teardrop of enamel inside the tooth); Wheeler's for the teeth's proportions.
+// lateral, seen as a teardrop of enamel inside the tooth); Wheeler's for the teeth's proportions. Refined 2026-12-01 from
+// dentalcare CE651, "Dens invaginatus" (a lucent teardrop with an opaque, enamel outline from the cingulum pit, a space
+// open to the mouth rather than pulp) and Wheeler's root proportions (each root's points set along its own length, so the
+// taurodont's short roots end cleanly; molar canals about 1 mm wide near the chamber).
 import { svg, label, note, P, TEETH } from "./shared.mjs";
 
 const sm = (pts) => TEETH.dense(pts, true, 8);
@@ -18,7 +21,7 @@ function tooth(t, ox, oy, k, o = {}){
   const outer = sm(t.crown.concat(t.root)).map(M);
   const enamel = sm(t.crown.concat(t.dej.slice().reverse())).map(M);
   let s = `<path class="rsf-r-f" d="${P(outer)}"/>` + `<path class="rsf-paper" d="${P(enamel)}"/><path class="rsf-thin" d="${P(enamel)}"/>`;
-  for (const p of t.pulps) { const q = sm(p).map(M); s += `<path class="rsf-r-d" d="${P(q)}"/><path class="rsf-thin" d="${P(q)}"/>`; }
+  for (const p of t.pulps) { const q = sm(p).map(M); s += `<path class="rsf-r-d" d="${P(q)}"/><path class="rsf-thin" d="${P(q)}" opacity=".45"/>`; }
   if (t.extra) s += t.extra(M);
   return s + `<path class="rsf-ink" d="${P(outer)}"/>`;
 }
@@ -26,14 +29,16 @@ function tooth(t, ox, oy, k, o = {}){
 /* a two-rooted molar from the facial: trunk = how far below the CEJ the roots split, cerv = half its width at the CEJ */
 function molar(o = {}){
   const trunk = o.trunk || 3.6, cerv = o.cerv || 4.1, rl = o.rl || 12.5, ch = o.ch || 7, floor = o.floor || 2.2;
+  /* the roots' points as fractions of their own length below the trunk (L), so a short-rooted taurodont's walls stay in order */
+  const L = rl - trunk, at = (f) => trunk + f * L;
   return {
     crown: [[-cerv, 0], [-5, -3], [-5, -5.4], [-3.6, -ch], [-1.5, -6.3], [0, -5.7], [1.5, -6.3], [3.6, -ch], [5, -5.4], [5, -3], [cerv, 0]],
-    root: [[cerv + 0.1, trunk * 0.6], [4.1, trunk + 3], [3.8, rl - 2], [3.2, rl], [2.4, rl - 0.2], [1.8, rl - 3], [1.4, trunk + 1.4], [0, trunk],
-      [-1.4, trunk + 1.4], [-1.8, rl - 3], [-2.4, rl - 0.2], [-3.2, rl], [-3.8, rl - 2], [-4.1, trunk + 3], [-cerv - 0.1, trunk * 0.6]],
+    root: [[cerv + 0.1, trunk * 0.6], [4.1, at(0.35)], [3.8, at(0.8)], [3.2, rl], [2.4, rl - 0.2], [1.8, at(0.55)], [1.4, at(0.2)], [0, trunk],
+      [-1.4, at(0.2)], [-1.8, at(0.55)], [-2.4, rl - 0.2], [-3.2, rl], [-3.8, at(0.8)], [-4.1, at(0.35)], [-cerv - 0.1, trunk * 0.6]],
     dej: [[-cerv + 0.1, 0], [-4, -3], [-3.9, -4.9], [-3.1, -5.5], [-1.3, -4.9], [0, -4.4], [1.3, -4.9], [3.1, -5.5], [3.9, -4.9], [4, -3], [cerv - 0.1, 0]],
-    pulps: [[[-2.5, -3.9], [-1, -3.2], [0, -3.1], [1, -3.2], [2.5, -3.9], [2.7, -1.5], [2.6, floor], [2.9, trunk + 3], [2.8, rl - 0.8], [2.55, rl - 0.8],
-      [2.3, trunk + 3], [1.8, floor + 0.6], [0, floor + 0.3], [-1.8, floor + 0.6], [-2.3, trunk + 3], [-2.55, rl - 0.8], [-2.8, rl - 0.8], [-2.9, trunk + 3],
-      [-2.6, floor], [-2.7, -1.5]]],
+    pulps: [[[-2.5, -3.9], [-1, -3.2], [0, -3.1], [1, -3.2], [2.5, -3.9], [2.7, -1.5], [2.75, floor], [3.3, at(0.35)], [3.05, rl - 0.8], [2.55, rl - 0.8],
+      [2.3, at(0.35)], [1.8, floor + 0.6], [0, floor + 0.3], [-1.8, floor + 0.6], [-2.3, at(0.35)], [-2.55, rl - 0.8], [-3.05, rl - 0.8], [-3.3, at(0.35)],
+      [-2.75, floor], [-2.7, -1.5]]],
   };
 }
 /* the same tooth with the furcation moved apically, the chamber tall and the cervix barely narrowed */
@@ -82,15 +87,16 @@ function fused(){
   };
 }
 /* dens in dente: a maxillary lateral with an enamel-lined fold entering through the cingulum pit (seen through the tooth
-   as a teardrop of enamel inside the crown) and the pulp pushed around it */
+   as a teardrop of enamel inside the crown, its top at the pit's level in the cervical third, its space open to the mouth,
+   not pulp) and the pulp pushed around it */
 function invaginated(){
   const t = anterior({ cw: 3.3, ch: 9, cerv: 2.8, rl: 13 });
   t.pulps = [[[-1.9, -4.4], [-1.2, -4.8], [-1.1, -1.5], [-0.9, 3.6], [-0.4, 6.4], [0, 12.4], [-0.3, 12.4], [-1.3, 6.4], [-1.9, 1.2]],
     [[1.2, -4.8], [1.9, -4.4], [1.9, 1.2], [1.3, 6.4], [0.3, 12.4], [0, 12.4], [0.4, 6.4], [0.9, 3.6], [1.1, -1.5]]];
   t.extra = (M) => {
-    const fold = sm([[0, -7.6], [0.9, -6.4], [1.1, -2], [0.8, 2.4], [0, 4.4], [-0.8, 2.4], [-1.1, -2], [-0.9, -6.4]]).map(M);
-    const lumen = sm([[0, -6.9], [0.35, -5.6], [0.45, -2], [0.3, 1.6], [0, 2.8], [-0.3, 1.6], [-0.45, -2], [-0.35, -5.6]]).map(M);
-    return `<path class="rsf-paper" d="${P(fold)}"/><path class="rsf-thin" d="${P(fold)}"/><path class="rsf-r-d" d="${P(lumen)}" opacity=".55"/><path class="rsf-thin" d="${P(lumen)}"/>`;
+    const fold = sm([[0, -4.8], [0.95, -3.9], [1.15, -1.0], [0.8, 2.6], [0, 4.6], [-0.8, 2.6], [-1.15, -1.0], [-0.95, -3.9]]).map(M);
+    const lumen = sm([[0, -4.2], [0.4, -3.5], [0.5, -1.0], [0.3, 1.8], [0, 3.0], [-0.3, 1.8], [-0.5, -1.0], [-0.4, -3.5]]).map(M);
+    return `<path class="rsf-paper" d="${P(fold)}"/><path class="rsf-thin" d="${P(fold)}"/><path class="rsf-soft" d="${P(lumen)}"/><path class="rsf-thin" d="${P(lumen)}"/>`;
   };
   return t;
 }

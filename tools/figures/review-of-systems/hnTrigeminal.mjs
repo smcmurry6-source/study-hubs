@@ -9,7 +9,10 @@
 // between the divisions: along the side of the nose and the lid fissure for V1 and V2, from the corner of the mouth up over
 // the cheek to the temple for V2 and V3, the lower border of the mandible, and the great auricular area over the angle and
 // the parotid, sparing the V3 strip in front of the ear); the profile is drawn freehand, the borders schematic (they
-// overlap in life).
+// overlap in life). Refined 2026-12-01: the great auricular's area now takes the lower ear and the whole lobe, up to just below
+// the concha, and the skin over the mastoid; V3's covers the tragus and the front of the helix (the auriculotemporal
+// nerve) and stops at the jaw's lower border; the V2-V3 border starts at the corner of the mouth (Gray's; Netter's; the
+// auricle's innervation map in Peuker and Filler 2002, Clinical Anatomy).
 import { svg, label, note, smooth, r1 } from "./shared.mjs";
 
 export default function(){
@@ -22,9 +25,13 @@ export default function(){
   /* the borders, drawn as regions (clipped to the head): each region a polygon that runs past the head's edge */
   const lidY = 157;                                                    // the palpebral fissure
   const V1 = [[60, 0], [252, 0], [250, 70], [236, 104], [214, 128], [190, 146], [176, lidY], [148, lidY - 1], [141, 164], [124, 196], [108, 214], [60, 214]];
-  const V2 = [[108, 214], [124, 196], [141, 164], [148, lidY - 1], [176, lidY], [190, 146], [214, 128], [236, 104], [240, 126], [226, 150], [208, 176], [186, 204], [160, 232], [134, 252], [60, 252], [60, 214]];
-  const V3 = [[60, 252], [134, 252], [160, 232], [186, 204], [208, 176], [226, 150], [240, 126], [236, 104], [250, 70], [266, 76], [276, 128], [272, 168], [268, 198], [264, 226], [258, 250], [244, 272], [226, 292], [200, 310], [172, 322], [60, 330]];
-  const GA = [[264, 226], [272, 236], [286, 244], [296, 256], [296, 286], [280, 312], [254, 324], [226, 322], [204, 316], [226, 292], [244, 272], [258, 250]];
+  /* V2 and V3 part at the corner of the mouth (the upper lip V2, the lower lip V3) and up over the cheek to the temple */
+  const V2 = [[108, 214], [124, 196], [141, 164], [148, lidY - 1], [176, lidY], [190, 146], [214, 128], [236, 104], [240, 126], [226, 150], [208, 176], [186, 204], [162, 230], [148, 249], [130, 252], [60, 252], [60, 214]];
+  /* V3: over the tragus and the front of the helix, then down in front of the great auricular's area to the jaw's lower
+     border, and forward along it (the skin below the jaw is the neck's) */
+  const V3 = [[60, 252], [130, 252], [148, 249], [162, 230], [186, 204], [208, 176], [226, 150], [240, 126], [236, 104], [250, 70], [266, 76], [276, 128], [280, 156], [288, 162], [290, 190], [289, 214], [276, 226], [262, 246], [248, 270], [236, 293], [198, 303.5], [146, 312], [60, 316]];
+  /* the great auricular nerve: the lower ear and the lobe, the skin over the parotid and the angle, back over the mastoid */
+  const GA = [[289, 214], [318, 214], [322, 240], [322, 272], [316, 296], [300, 312], [276, 320], [252, 318], [238, 306], [236, 293], [248, 270], [262, 246], [276, 226]];
   /* the ear: helix, the concha, the lobe; the tragus in front */
   const ear = smooth([[276, 168], [286, 156], [302, 154], [314, 166], [316, 188], [310, 212], [302, 228], [298, 244], [288, 250], [280, 242], [278, 228], [272, 212], [272, 196], [268, 186]], true);
   const concha = smooth([[282, 190], [292, 180], [302, 186], [302, 204], [294, 218], [284, 212]], true);
@@ -50,7 +57,7 @@ export default function(){
     label("A", 200, 80, 200, 80, { noLead: true }) +
     label("B", 172, 196, 172, 196, { noLead: true }) +
     label("C", 220, 244, 220, 244, { noLead: true }) +
-    label("D", 270, 294, 270, 294, { noLead: true }) +
+    label("D", 288, 282, 288, 282, { noLead: true }) +
     label("E", ...fo.so, 60, 128) +
     label("F", ...fo.io, 60, 226) +
     label("G", ...fo.me, 60, 290);
