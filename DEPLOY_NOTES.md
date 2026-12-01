@@ -32,8 +32,15 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-01 (migration_v106 applied, Claude Code)** — At about 09:00 UTC (3:00 am Central), through the connector in one
+  call (`v106_nine_more_collections`, from the file at 426cd6a), once the site served #591's nine set files and `sw.js`
+  sh-v86: none of the 72 ids there before; after, **380 catalog rows, twenty year-round collections of 8**, the new rows'
+  checksum equal to the file's, `shop_items_collection_check` valid with the twenty keys, `sh_collections` listing 35
+  collections (34 that pay). The nine new collections can now turn up in the shop's daily and weekly picks and the mystery
+  box. Appended to `supabase/schema.sql`, off `supabase/pending-migrations.txt` (`migration_v105.sql`, Boards T-13's, still
+  waits there); [the task](vault/tasks/done/2026-11-30-nine-more-collections.md) is done.
 - **2026-12-01 (Timmy's shop: nine more collections, Claude Code, #591)** — Sam: "Add 9 more timmy collections. Have subagent
-  do a second pass for polishing and perfecting the art" ([the task](vault/tasks/2026-11-30-nine-more-collections.md)).
+  do a second pass for polishing and perfecting the art" ([the task](vault/tasks/done/2026-11-30-nine-more-collections.md)).
   **Ancient Egypt, Viking fjord, South Pole, Building site, Movie night, Library, Raceway, Golf course and Tea party**
   (`COLLECTIONS` in `tools/figures/site/sets.mjs`, one pack each in `tools/figures/site/packs/`: `egypt`, `viking`, `southpole`,
   `buildsite`, `movies`, `library`, `raceway`, `golf`, `teaparty`, built into `widget/hub-art/place/<k>.js`): a Legendary

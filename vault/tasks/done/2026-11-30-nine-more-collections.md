@@ -1,6 +1,6 @@
 ---
 type: task
-status: in-progress
+status: done
 hub: widget
 created: 2026-11-30
 requested-by: Sam
@@ -15,22 +15,22 @@ pr: https://github.com/smcmurry6-source/study-hubs/pull/591
 ## Goal
 
 Sam, 2026-11-30: "Add 9 more timmy collections. Have subagent do a second pass for polishing and perfecting the art".
-Nine more year-round collections like the first eleven ([more cosmetics](done/2026-11-18-more-cosmetics.md),
-[five more](done/2026-11-29-five-more-collections.md)): eight pieces each, in the everyday rotation all year, and each its
+Nine more year-round collections like the first eleven ([more cosmetics](2026-11-18-more-cosmetics.md),
+[five more](2026-11-29-five-more-collections.md)): eight pieces each, in the everyday rotation all year, and each its
 own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for finishing it
-([collections](done/2026-11-19-shop-collections.md)).
+([collections](2026-11-19-shop-collections.md)).
 
 ## Context
 
-- How collections are drawn and listed: [draw-a-seasonal-set](../how-to/draw-a-seasonal-set.md) (`COLLECTIONS` in
+- How collections are drawn and listed: [draw-a-seasonal-set](../../how-to/draw-a-seasonal-set.md) (`COLLECTIONS` in
   `tools/figures/site/sets.mjs`, one pack each in `tools/figures/site/packs/`); the server side:
-  [game-server](../reference/game-server.md) ("Shiny Gold Crowns and the shop" and "Collections (migration_v75)").
-- Rules: [every-hub-gets-its-own-art](../rules/every-hub-gets-its-own-art.md) (the house style),
-  [earn-rates-stay-enjoyable](../rules/earn-rates-stay-enjoyable.md) (prices in their rarity bands, the bonus),
-  [about-page](../rules/about-page.md), [preview-and-release-test](../rules/preview-and-release-test.md) (Sam looks at the
+  [game-server](../../reference/game-server.md) ("Shiny Gold Crowns and the shop" and "Collections (migration_v75)").
+- Rules: [every-hub-gets-its-own-art](../../rules/every-hub-gets-its-own-art.md) (the house style),
+  [earn-rates-stay-enjoyable](../../rules/earn-rates-stay-enjoyable.md) (prices in their rarity bands, the bonus),
+  [about-page](../../rules/about-page.md), [preview-and-release-test](../../rules/preview-and-release-test.md) (Sam looks at the
   contact sheets before it merges).
 
-## The plan (the agent's, from Sam's one line; [decisions](../decisions.md))
+## The plan (the agent's, from Sam's one line; [decisions](../../decisions.md))
 
 - **The themes**, picked to overlap nothing already in the shop (ruled out: a castle or knights, the everyday Castle and
   the Silver knight's helm; a circus, July 4th's Fairgrounds and Ferris wheel; a ski lodge, the winter set; a pirate cove,
@@ -53,12 +53,12 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
   contact sheet, light and dark
 - [x] A second agent's polish pass over all nine packs (Sam: "Have subagent do a second pass for polishing and perfecting
   the art")
-- [ ] `node tools/figures/site/build.mjs` and `--check`; the generated files committed
-- [ ] `migration_v106.sql` tested on a throwaway copy (`node tools/release/xp.js`), the fast checks and the smoke test pass
-- [ ] Contact sheets of all nine sent to Sam; Sam's look and "merge"
-- [ ] After the merge, once the drawings are live: `migration_v106.sql` applied through the connector, appended to
+- [x] `node tools/figures/site/build.mjs` and `--check`; the generated files committed
+- [x] `migration_v106.sql` tested on a throwaway copy (`node tools/release/xp.js`), the fast checks and the smoke test pass
+- [x] Contact sheets of all nine sent to Sam; Sam's look and "merge"
+- [x] After the merge, once the drawings are live: `migration_v106.sql` applied through the connector, appended to
   `supabase/schema.sql` and its line taken out of `supabase/pending-migrations.txt` (a small follow-up PR)
-- [ ] About page, Ask Timmy's site help, game-server, `DEPLOY_NOTES.md`, the changelog line, this note's Outcome
+- [x] About page, Ask Timmy's site help, game-server, `DEPLOY_NOTES.md`, the changelog line, this note's Outcome
 
 ## Log
 
@@ -76,5 +76,24 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
   sugar (as something Timmy refuses) taken out, and the garden table redrawn when it read as a frosted cake on the sheet.
 - 2026-12-01: `main` had taken `migration_v105` meanwhile (Boards T-13), so this one became `migration_v106.sql`; `sw.js`
   sh-v86 after the merge.
+- 2026-12-01: the contact sheets of all nine went to Sam, light and dark, with what was still weakest in each said
+  plainly. Sam: "Looks good. Merge". #591 merged with every check green (the database suite and the every-hub smoke test
+  had passed here too, once, on the final code). At about 09:00 UTC (3:00 am Central), once the site served the nine set
+  files and `sw.js` sh-v86, `migration_v106.sql` went in through the connector in one call (from the file at 426cd6a): none
+  of the 72 ids there before; after, 380 catalog rows, twenty collections of 8, the 72 new rows' checksum equal to the
+  file's, `shop_items_collection_check` valid with the twenty keys, and `sh_collections` listing 35 collections, 34 that
+  pay. Appended to `supabase/schema.sql` and off the pending list in the follow-up PR.
 
 ## Outcome
+
+Shipped in [#591](https://github.com/smcmurry6-source/study-hubs/pull/591) and live with `migration_v106.sql` (2026-12-01):
+nine more year-round collections in Timmy's shop, Ancient Egypt, Viking fjord, South Pole, Building site, Movie night,
+Library, Raceway, Golf course and Tea party, eight pieces each in the everyday rotation, each its own card in Collections
+with the 1,000 XP and 1,000 crowns bonus. Each pack was drawn by its own agent and polished by a second one that hadn't
+drawn it (Sam's ask). Collections now lists 35 (34 that pay); the shop's catalog is 380 rows.
+
+What the polish pass left less than perfect, as told to Sam with the sheets (Sam: "Looks good"): the sphinx's body is
+blocky, the Viking forge is busy, the snow tractor is stubby, the racing suit is modest and the go-kart the least crisp of
+the Raceway's pieces, the Golf lodge reads as golf mostly in its own scene, and the yard pieces' egg animations and the
+homes' snow variants were checked by the build, not looked at one by one. Any of them can be redrawn in its pack
+(`tools/figures/site/packs/<k>.mjs`) without touching the server.

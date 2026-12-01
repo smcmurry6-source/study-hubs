@@ -165,10 +165,10 @@ leaderboards, the streak stats and the arcade board have `_v2` versions with the
   **Railroad, Safari, Rainforest, Toyland and Ballpark** (`collection` set on each row, and `shop_items_collection_check`
   widened to name them). No function changed. Applied on 2026-11-29, once #581's drawings were live.
   **`migration_v106.sql` adds 72 more** (Sam, 2026-11-30: "Add 9 more timmy collections";
-  [the task](../tasks/2026-11-30-nine-more-collections.md)), to 380: nine more year-round collections built the same way,
+  [the task](../tasks/done/2026-11-30-nine-more-collections.md)), to 380: nine more year-round collections built the same way,
   **Ancient Egypt, Viking fjord, South Pole, Building site, Movie night, Library, Raceway, Golf course and Tea party**
   (`egypt`, `viking`, `southpole`, `buildsite`, `movies`, `library`, `raceway`, `golf`, `teaparty`). No function changed.
-  It is applied once its PR is live, like v65 and v104.
+  Applied on 2026-12-01, once #591's drawings were live.
 - **Whether the rates and prices are healthy**: every lessons audit reads them in study days (`tools/economy.sql`)
   against [earn-rates-stay-enjoyable](../rules/earn-rates-stay-enjoyable.md), Sam's standing rule (2026-11-18); read it
   before changing a rate, a prize or a price.
