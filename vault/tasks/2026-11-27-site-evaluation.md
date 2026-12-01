@@ -58,10 +58,12 @@ edge logs without one failed request.
 
 ### 2. Review of Systems, before Mock 1 on Dec 3
 
-- [ ] **No picture anywhere, for an exam the course describes as "with images & patient boxes"**
+- [x] **No picture anywhere, for an exam the course describes as "with images & patient boxes"**
       ([the hub note](../hubs/review-of-systems.md); Sam's call at the build: "i dont think we do any figures"). No
       question has a figure, there are no drawn cases, and Radiology's 44 questions name the landmark in words. A small
       set for Radiology, Dental Anatomy and Head & Neck would reverse that call.
+      Done 2026-12-01 (PR pending, branch `claude/ros-figures`): Sam said yes to figures; drawn Radiology, Dental
+      Anatomy and Head & Neck figures with picture questions ([the hub note](../hubs/review-of-systems.md)).
 - [ ] **Practice doesn't match the exam's spread.** The bank opens "In order", and by `LESSONS.md`'s last refresh four
       fifths of the answers were in the first 3 of 14 courses, with nobody having sat the hub's mock. A mixed default
       order, or "20 mixed questions you haven't seen" on Home, and a short timed block (the only timed mode is 200
