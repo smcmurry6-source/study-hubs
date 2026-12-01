@@ -67,7 +67,7 @@ export function pack(T){
     "golf-lodge": {
       note: "A white clapboard lodge under a green roof: a veranda on posts, clubs by the door, flower boxes, and a gold tooth over a golf pennant on the cupola",
       ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the ridge", paint: "Roof paint: both roofs, the shutters and the door" },
-      door: [5.5, 8.5], brush: [7.6, 9.2], statue: [3.15, 9.6], spots: { door: [6.45, 10.25] }, h: 8.8,
+      door: [5.5, 8.5], brush: [7.95, 9.23], statue: [3.15, 9.6], spots: { door: [6.45, 10.25] }, h: 8.8,
       eaves: [[2.4, 8.62, 3.66], [8.6, 8.62, 3.66]], foot: [2.6, 3.2, 8.4, 8.5], base: [[2.6, 8.5], [8.4, 8.5], [8.4, 3.2]], block: [2.4, 2.9, 8.8, 8.95],
       draw: function(o){
         var u = o.up || {}, n = o.night, sn = o.snow, s = "", lights = "", i, q, w, z;
@@ -307,8 +307,8 @@ export function pack(T){
   function greens(o){ return o.snow ? ["#9CC6A0", "#C9E6C4", "#7FAE86"] : o.night ? ["#4E8E54", "#74B870", "#3C7446"] : ["#62B25C", "#B4E89C", "#4A9652"]; }
   /* the golf cart: its body, its roof and its wheels */
   var GC = { x0: .62, x1: 3.0, y0: 1.1, y1: 2.4, zb: .36, zt: .94, zr: 2.3, wr: .3, ax: [1.05, 2.52], cx0: 2.48, zc: 1.16, zn: .9 };
-  /* drawn a fifth bigger than its measures, about the middle of its patch of ground */
-  function cartT(s){ var c = P(1.8, 1.72, 0); return '<g transform="translate(' + m(c[0], c[1]) + ") scale(1.2) translate(" + m(-c[0], -c[1]) + ')">' + s + "</g>"; }
+  /* drawn three tenths bigger than its measures, about the middle of its patch of ground */
+  function cartT(s){ var c = P(1.8, 1.72, 0); return '<g transform="translate(' + m(c[0], c[1]) + ") scale(1.3) translate(" + m(-c[0], -c[1]) + ')">' + s + "</g>"; }
   function cartLamps(){ return [P(GC.x1 + .02, GC.y0 + .28, .68), P(GC.x1 + .02, GC.y1 - .28, .68)]; }
   function cartWheel(x, y, far){
     var C = GC, s = FO(D(ring("y", y - .18, x, C.wr, C.wr, 20)), "#2B2630", 1.2) + FO(D(ring("y", y, x, C.wr, C.wr, 20)), "#3B3644", 1.4);
@@ -331,7 +331,7 @@ export function pack(T){
       note: "A red golf bag standing on the grass: woods and irons, a knit cover on one, a towel on its ring and a pail of balls", spot: [3.3, 3.45],
       egg: { n: "The golf bag", does: "balls hop out of the pail", say: "Fore! Fourteen clubs in the bag, thirty-two teeth in a smile. I count both before I leave." }, anim: "tp-jump 1.8s",
       draw: function(o){
-        var B = BG, sn = o.snow, b = P(B.x, B.y, 0), x = b[0], y = b[1], W = B.W, top = y - B.H, s = ell.apply(null, P(1.85, 1.9, 0).concat([29, 10, "#1B2A3A", 0, .1])), i, q;
+        var B = BG, sn = o.snow, b = P(B.x, B.y, 0), x = b[0], y = b[1], W = B.W, top = y - B.H, s0 = ell.apply(null, P(1.85, 1.9, 0).concat([27, 9.4, "#1B2A3A", 0, .1])), s = "", i, q;
         /* the bag: a tall tube, its right side in shade, a dark foot and a cream collar */
         var body = "M" + m(x - W, top) + " L" + m(x - W * .88, y - 2.6) + " A" + m(W * .88, W * .4) + " 0 0 0 " + m(x + W * .88, y - 2.6) + " L" + m(x + W, top) + " A" + m(W, W * .42) + " 0 0 1 " + m(x - W, top) + " Z";
         s += F(body, RED[0]) + F("M" + m(x + W * .36, top + W * .39) + " L" + m(x + W * .32, y - 2.6 + W * .37) + " A" + m(W * .88, W * .4) + " 0 0 0 " + m(x + W * .88, y - 2.6) + " L" + m(x + W, top) + " A" + m(W, W * .42) + " 0 0 1 " + m(x + W * .36, top + W * .39) + " Z", RED[1]);
@@ -355,6 +355,7 @@ export function pack(T){
         s += circ(tx + 1.4, ty - .6, 1.8, "none", 0).replace('fill="none"', 'fill="none" stroke="' + INK + '" stroke-width="2.2"') + circ(tx + 1.4, ty - .6, 1.8, "none", 0).replace('fill="none"', 'fill="none" stroke="' + GOLD[0] + '" stroke-width="1"');
         s += FO("M" + m(tx - 3.2, ty) + " L" + m(tx + 3.4, ty + .8) + " L" + m(tx + 4, ty + 14) + " Q" + m(tx + .4, ty + 15.8) + " " + m(tx - 3.8, ty + 13.2) + " Z", "#FFFFFF", 1.1) + L("M" + m(tx - 3.6, ty + 9.6) + " L" + m(tx + 3.8, ty + 10.6) + " M" + m(tx - 3.7, ty + 11.8) + " L" + m(tx + 3.9, ty + 12.6), 1.2, GREEN.c) + L("M" + m(tx, ty + 1.2) + " L" + m(tx + .4, ty + 8), .7, INK, .3);
         if (sn) s += ell(x - 6.6, top - 27.6, 3.6, 1.4, "#FFFFFF", .6);
+        s = s0 + '<g transform="translate(' + m(x, y) + ") scale(.8) translate(" + m(-x, -y) + ')">' + s + "</g>";
         /* the pail of range balls, a couple spilled, a tee in the grass */
         s += cyl(B.px, B.py, 0, .33, .66, .45, STEEL[0], STEEL[1], "#59647A", { sw: 1.5, si: 1 });
         q = P(B.px, B.py, .34); s += L("M" + m(q[0] - T.RX(.39), q[1]) + " a" + m(T.RX(.39), T.RY(.39)) + " 0 0 0 " + m(T.RX(.39) * 2, 0), 2, RED[0]);
@@ -415,7 +416,7 @@ export function pack(T){
       egg: { n: "The golf cart", does: "it beeps and rolls out for a spin, wheels turning and lamps blinking", say: "Beep beep! Next stop, the driving range. That's the only drill I enjoy." }, anim: "tp-pop 2.4s",
       move: { "": "tp-rove 2.4s ease-in-out", ".tp-spin": "tp-spin .8s linear 3", ".tp-hlite": "tp-tw .5s ease-in-out 4" },
       draw: function(o){
-        var C = GC, n = o.night, sn = o.snow, s = ell.apply(null, P(1.85, 1.95, 0).concat([33, 11, "#1B2A3A", 0, .12])), i, q;
+        var C = GC, n = o.night, sn = o.snow, s = ell.apply(null, P(1.85, 1.95, 0).concat([21.5, 7.4, "#1B2A3A", 0, .12])), i, q;
         var bd = { top: WHT, left: CREAM[0], right: CREAM[1] }, seat = { top: TAN[0], left: TAN[1], right: TAN[2] }, wd = C.y1 - C.y0;
         var post = function(x, y, z0, z1){ var d = D([[x, y, z0], [x, y, z1]], true); return L(d, 3.4) + L(d, 1.6, WHT); };
         /* the far wheels */
