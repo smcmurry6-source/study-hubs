@@ -1,4 +1,4 @@
-// Head & Neck Anatomy, Skull, Cranial Fossae and Cranial Nerves: the internal surface of the cranial base seen from
+// Head & Neck Anatomy, Skull, cranial cavity and cranial nerves: the internal surface of the cranial base seen from
 // above, anterior at the top, the three cranial fossae shaded, ten of the openings in the notes' table lettered (each
 // lettered on one side; the same opening is drawn on both). The key names each with what passes through it, in the
 // notes' words. The petrous ridges, the lesser wings' free edges, the sella and the grooves for the transverse and
@@ -94,7 +94,7 @@ export default function(){
   return {
     id: "hnSkullBase", lec: "hn-skull",
     title: "The cranial base from above",
-    caption: "Skull, Cranial Fossae and Cranial Nerves: the inside of the cranial base seen from above, anterior at the top, the anterior, middle and posterior fossae shaded (front to back). Each lettered opening is on both sides; it is lettered on one. Schematic.",
+    caption: "Skull, cranial cavity and cranial nerves: the inside of the cranial base seen from above, anterior at the top, the anterior, middle and posterior fossae shaded (front to back). Each lettered opening is on both sides; it is lettered on one. Schematic.",
     svg: svg(400, 420, "A drawing of the inside of the skull's base from above, its three fossae shaded, with ten openings lettered A to J.", body + labels),
     key: [
       ["A", "Cribriform plate (ethmoid, anterior fossa): the olfactory nerve fibers (CN I)"],

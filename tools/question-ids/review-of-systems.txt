@@ -1496,3 +1496,6 @@ rd-anatomy-58
 hn-skull-51
 hn-skull-52
 hn-skull-53
+hn-oral-51
+hn-oral-52
+hn-oral-53
