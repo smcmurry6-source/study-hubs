@@ -1298,7 +1298,7 @@ function lint(hub, A){
                 tabs: (() => { const t = document.querySelector('dialog.tpv .tpv-cats'); return t ? Math.round(t.getBoundingClientRect().right - t.parentElement.getBoundingClientRect().right) : 0; })(), w: (() => { const d = document.querySelector('dialog.tpv'); return d.scrollWidth - d.clientWidth; })() }; });
             if (!coll.hat) problems.push(`${name} (${label}): an owned collection piece should be in the list under its collection's name (${coll.head.join(' | ')})`);
             if (coll.tabs > 1 || coll.w > 1) problems.push(`${name} (${label}): the four tabs run ${coll.tabs}px past their panel (the view scrolls sideways by ${coll.w}px)`);
-            if (!asked.includes('hub-art/place/desert.js') || asked.some(u => /hub-art\/place\/(dino|moonbase|reef|arcade|rockshow|railroad|safari|rainforest|toyland|ballpark)\.js/.test(u))) problems.push(`${name} (${label}): only the owned collection's drawings should load (${asked.join(', ')})`);
+            if (!asked.includes('hub-art/place/desert.js') || asked.some(u => /hub-art\/place\/(dino|moonbase|reef|arcade|rockshow|railroad|safari|rainforest|toyland|ballpark|egypt|viking|southpole|buildsite|movies|library|raceway|golf|teaparty)\.js/.test(u))) problems.push(`${name} (${label}): only the owned collection's drawings should load (${asked.join(', ')})`);
             const lk = await page.evaluate(() => [...document.querySelectorAll('dialog.tpv .tpv-pane:not([hidden]) .tpv-card.is-locked')].map(l => l.textContent).join(' | '));
             if (!/Reach Bronze/.test(lk)) problems.push(`${name} (${label}): a rank outfit not reached yet should show locked, with the rank that gives it (${lk})`);
             /* a later journey's piece (migration_v91) names its journey: "Reach ModuPro Gold" */
@@ -1332,7 +1332,7 @@ function lint(hub, A){
                   desert: d ? d.querySelector('.tco-prog').textContent : '', own: d ? d.querySelectorAll('.tco-p.is-own').length : 0, claim: !!(d && d.querySelector('[data-tp="coll-claim"]')),
                   art: !!(d && d.querySelector('.tco-pic img')), w: box.scrollWidth - box.clientWidth, x: (document.querySelector('[data-tp="over-close"]') || {}).getAttribute && document.querySelector('[data-tp="over-close"]').getAttribute('aria-label'),
                   names: [...ov.querySelectorAll('button')].filter(b => !(b.getAttribute('aria-label') || b.textContent || '').trim()).length }; });
-              if (cv.n !== 26 || cv.kinds.join('|') !== 'Holidays and seasons|Year-round collections|Rare costumes') problems.push(`${name} (${label}): Collections should list 26 (14 sets, 11 year-round, the costumes) under three headings (${JSON.stringify(cv)})`);
+              if (cv.n !== 35 || cv.kinds.join('|') !== 'Holidays and seasons|Year-round collections|Rare costumes') problems.push(`${name} (${label}): Collections should list 35 (14 sets, 20 year-round, the costumes) under three headings (${JSON.stringify(cv)})`);
               if (!/8 of 8/.test(cv.desert) || cv.own !== 8 || !cv.claim) problems.push(`${name} (${label}): a finished collection should show 8 of 8 and offer its bonus (${JSON.stringify(cv)})`);
               if (cv.w > 1) problems.push(`${name} (${label}): Collections scrolls sideways by ${cv.w}px`);
               if (cv.names) problems.push(`${name} (${label}): ${cv.names} button(s) in Collections have no name`);
