@@ -331,7 +331,7 @@ export function pack(T){
   function berry(x, y){ return FO("M" + f(x - 1.7) + " " + f(y - 2.4) + " q1.7 -1.2 3.4 0 q.2 2.6 -1.7 3.6 q-1.9 -1 -1.7 -3.6 z", "#E5484D", .6) + L("M" + f(x - 1) + " " + f(y - 2.8) + " h2", 1.1, "#4F9A52"); }
   function grapes(x, y){ return circ(x - 1.3, y - 1.4, 1.2, "#8E5BB0", .5) + circ(x + 1.1, y - 1.5, 1.2, "#8E5BB0", .5) + circ(x - .1, y - .3, 1.2, "#7A4A9C", .5); }
   function orange(x, y){ return FO("M" + f(x - 2.2) + " " + f(y) + " a2.2 2.2 0 0 1 4.4 0 z", "#F59A3A", .6) + L("M" + f(x) + " " + f(y) + " v-1.8 M" + f(x) + " " + f(y) + " l-1.3 -1.3 M" + f(x) + " " + f(y) + " l1.3 -1.3", .5, "#FFE0B0"); }
-  var TB = { x: 1.9, y: 1.9, r: 1.24, z: 1.12 };
+  var TB = { x: 1.9, y: 1.9, r: 1.1, z: 1.25 };
   var CLOTH = { x: TB.x, y: TB.y, rf: function(z){ return TB.r + .04 + (TB.z - z) * .12; } };
   /* the ride */
   var RD = { x: 1.8, y: 1.8, r: 1.66, zp: .34 };
@@ -365,26 +365,39 @@ export function pack(T){
       }
     },
     "tea-table": {
-      note: "A round garden table under a cloth: a teapot, two cups and a tiered stand of sandwiches, fruit and cheese, a chair either side", spot: [3.45, 3.45],
+      note: "A round garden table on four legs under a gingham cloth: a teapot, two cups and a two-plate stand of sandwiches, fruit and cheese, a chair either side", spot: [3.45, 3.45],
       egg: { n: "The garden tea table", does: "steam curls up and a butterfly comes for the fruit", say: "Tea for two! Cucumber sandwiches, fruit and cheese. Pull up a chair." }, anim: "tp-sparks 2.4s ease-out",
       draw: function(o){
         var n = o.night, sn = o.snow, c0 = P(TB.x, TB.y, 0), s = ell(c0[0], c0[1] + 1, 31, 11, "#1B2A3A", 0, .11), i;
         var cl = n ? ["#EDE6DA", "#CFC6B6"] : ["#FFF9EC", "#E6DCC8"];
         s += chair(.12, 2.5, "x", o) + chair(2.5, .12, "y", o);
-        /* the table: a foot, a leg, the cloth hanging to a scalloped hem, a band of dots above it */
-        s += cyl(TB.x, TB.y, 0, .56, .1, .5, "#FFFDF6", "#E6DDCD", "#FFFDF6", { sw: 1.3 }) + cyl(TB.x, TB.y, .1, .13, .6, .13, "#FFFDF6", "#E6DDCD", "#FFFDF6", { sw: 1.3, open: true });
-        var hem = lv(CLOTH, .52), sc = "M" + f(hem.x - hem.rx) + " " + f(hem.y), m = 11;
-        for (i = 1; i <= m; i++){ var a = Math.PI * (1 - i / m), am = Math.PI * (1 - (i - .5) / m); sc += " Q" + f(hem.x + Math.cos(am) * (hem.rx + .6)) + " " + f(hem.y + Math.sin(am) * hem.ry + 3.4) + " " + f(hem.x + Math.cos(a) * hem.rx) + " " + f(hem.y + Math.sin(a) * hem.ry); }
-        s += FO(sc + " Z", cl[1], 1.2);
-        var dots = ""; [20, 42, 64, 86, 108, 130, 152].forEach(function(a){ var q = spt(CLOTH, a, .74); dots += ell(q[0], q[1], 1.5 * Math.max(.5, Math.sin(a * Math.PI / 180)), 1.5, PLUM[0], 0); });
-        s += turned(CLOTH, .52, TB.z, [cl[0], cl[1], cl[0]], { n: 4, sw: 1.5, mid: F(bandD(CLOTH, .6, .88), PLUM[2]) + dots });
-        var tt = lv(CLOTH, TB.z); s += ell(tt.x, tt.y, tt.rx * .8, tt.ry * .8, "none", 0).replace('fill="none"', 'fill="none" stroke="' + TEAL[0] + '" stroke-width="1.2"');
-        if (sn) s += ell(tt.x - 5, tt.y - 1.6, 8, 2.6, "#FFFFFF", 0, .95);
+        /* the table: four legs you can see, a flat round top, and a square gingham cloth laid over it: a short drop all
+           round, its corners hanging at the front and either side (no scallops, no dots: a drum with a trim reads as a cake) */
+        var wh = n ? "#D9D4E0" : "#FFFDF6", zt = TB.z, tp = lv(CLOTH, zt), g = P(TB.x, TB.y, 0);
+        var tleg = function(deg){ var a = deg * Math.PI / 180, d = "M" + f(g[0] + Math.cos(a) * RX(.84)) + " " + f(g[1] + Math.sin(a) * RY(.84)) + " v" + f(-(zt - .1) * U); return L(d, 4.2) + L(d, 2.2, wh); };
+        s += tleg(232) + tleg(308) + tleg(128) + tleg(52);
+        s += turned(CLOTH, zt - .14, zt, [cl[0], cl[1], cl[0]], { n: 2, sw: 1.4, open: true });
+        var corner = function(A, h, drop, fill, check){
+          var pl = spt(CLOTH, A + h, zt), pq = spt(CLOTH, A - h, zt), tip = spt(CLOTH, A, zt - drop), out;
+          out = FO("M" + f(pl[0]) + " " + f(pl[1]) + " A" + f(tp.rx) + " " + f(tp.ry) + " 0 0 0 " + f(pq[0]) + " " + f(pq[1]) + " Q" + f((pq[0] + tip[0]) / 2) + " " + f((pq[1] + tip[1]) / 2 + 1) + " " + f(tip[0]) + " " + f(tip[1]) + " Q" + f((pl[0] + tip[0]) / 2) + " " + f((pl[1] + tip[1]) / 2 + 1) + " " + f(pl[0]) + " " + f(pl[1]) + " Z", fill, 1.4);
+          if (check){
+            var mix = function(u, v, t){ return [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t]; }, la = "", lb = "";
+            [.3, .6].forEach(function(t){ la += T.seg(mix(pl, pq, t), mix(pl, tip, t)) + " "; lb += T.seg(mix(pq, pl, t), mix(pq, tip, t)) + " "; });
+            out += L(la, 1.5, TEAL[0], .55) + L(lb, 1.5, TEAL[0], .55);
+          }
+          return out;
+        };
+        s += corner(180, 34, .4, cl[0]) + corner(0, 34, .4, cl[1]) + corner(90, 40, .45, cl[0], true);
+        s += ell(tp.x, tp.y, tp.rx, tp.ry, cl[0], 1.5);
+        var ga = "", gb = "", Rg = CLOTH.rf(zt) - .07;
+        [-.84, -.5, -.17, .17, .5, .84].forEach(function(dd){ var hh = Math.sqrt(Rg * Rg - dd * dd); ga += T.seg(P(TB.x - hh, TB.y + dd, zt), P(TB.x + hh, TB.y + dd, zt)) + " "; gb += T.seg(P(TB.x + dd, TB.y - hh, zt), P(TB.x + dd, TB.y + hh, zt)) + " "; });
+        s += L(ga, 1.7, TEAL[0], .5) + L(gb, 1.7, TEAL[0], .5);
+        if (sn) s += ell(tp.x - 5, tp.y - 1.6, 8, 2.6, "#FFFFFF", 0, .95);
         /* on it: the teapot at the back, a cup by each chair, the tiered stand in front */
         s += miniPot(1.5, 1.42, TB.z, 1.08, [ROSE[0], ROSE[1], ROSE[0], K.gold]);
-        s += teacup(1.08, 2.1, TB.z, .36, { body: PORC[0], shade: PORC[1], rim: "#FFFFFF", sau: TEAL[0], sauS: TEAL[1] }, { h: -1, tea: true });
-        s += teacup(2.42, 1.2, TB.z, .36, { body: PORC[0], shade: PORC[1], rim: "#FFFFFF", sau: TEAL[0], sauS: TEAL[1] }, { h: 1, tea: true });
-        var SX = 2.28, SY = 2.28, tiers = [[TB.z + .12, .6], [TB.z + .74, .4]], top = P(SX, SY, TB.z + 1.24);
+        s += teacup(1.34, 2.2, TB.z, .36, { body: PORC[0], shade: PORC[1], rim: "#FFFFFF", sau: TEAL[0], sauS: TEAL[1] }, { h: -1, tea: true });
+        s += teacup(2.34, 1.36, TB.z, .36, { body: PORC[0], shade: PORC[1], rim: "#FFFFFF", sau: TEAL[0], sauS: TEAL[1] }, { h: 1, tea: true });
+        var SX = 2.2, SY = 2.2, tiers = [[TB.z + .12, .54], [TB.z + .74, .38]], top = P(SX, SY, TB.z + 1.24);
         s += L(T.seg(P(SX, SY, TB.z), top), 2.8) + L(T.seg(P(SX, SY, TB.z), top), 1.2, K.gold);
         tiers.forEach(function(q, j){
           var c = P(SX, SY, q[0]), rx = RX(q[1]), ry = RY(q[1]);
@@ -396,7 +409,7 @@ export function pack(T){
         return s;
       },
       bits: function(){
-        var a = P(1.5, 1.42, TB.z + .8), b = P(2.28, 2.28, TB.z + 1.3), s = steam(a[0] + 8, a[1] - 6, .8);
+        var a = P(1.5, 1.42, TB.z + .8), b = P(2.2, 2.2, TB.z + 1.3), s = steam(a[0] + 8, a[1] - 6, .8);
         /* the butterfly */
         s += FO("M" + f(b[0] + 9) + " " + f(b[1] - 6) + " q-6.4 -6 -7 .4 q.6 4 7 -.4 z M" + f(b[0] + 9) + " " + f(b[1] - 6) + " q6.4 -6 7 .4 q-.6 4 -7 -.4 z", MUST[0], .9) + L("M" + f(b[0] + 9) + " " + f(b[1] - 8) + " v4.4", 1.3);
         return s;
