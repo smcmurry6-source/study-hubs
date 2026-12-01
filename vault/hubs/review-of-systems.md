@@ -46,7 +46,10 @@ check-in hours: its entry in `hubs.js`.
   `--preview` a contact sheet in `dist/`, `shoot.mjs` its screenshots). `core.json`'s `figByLec` puts each under its part's
   notes, and each has picture questions (`img`, ids 51 and up in their part) that show it above the stem with its key
   after the answer. A figure's title is read aloud, so it never names an answer; letters only in the drawing. The films
-  are drawn, never real radiographs (no course material).
+  are drawn, never real radiographs (no course material). The first set, 14 figures and 34 picture questions
+  ([#594](https://github.com/smcmurry6-source/study-hubs/pull/594)): Radiology `rdErrors`, `rdMaxAnt`, `rdMaxMolar`, `rdMand`,
+  `rdPano`; Dental Anatomy `daNumbering`, `daAnomalies`, `daAngle`, `daOcclusal`; Head & Neck `hnSkullBase`, `hnTongue`,
+  `hnTrigeminal`, `hnItf`, `hnNeck`. What could come next is on the inbox (Review of Systems' figures, after the first set).
 - **Art, its own** ([every-hub-gets-its-own-art](../rules/every-hub-gets-its-own-art.md)), in `tools/figures/site/`: violet
   (`#6b46a8`, a hue no other hub has); the emblem is a checklist on a clipboard with a molar in front; the masthead is a desk
   with a heart chart and a lungs chart on the wall, a lightbox holding a periapical film, books, a molar model, a stethoscope,
