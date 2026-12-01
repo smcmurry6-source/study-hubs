@@ -58,7 +58,7 @@ engine reach it without a second copy.
       `docs/boards/tasks/T-08.md` marked done ([the hub note](../hubs/boards.md)).
 - [x] `tools/ci/smoke.js` and the bank lint walk boards as an engine hub (its separate walk comes out), and the hub note
       says it's on the engine (T-07, #562; the hub note 2026-11-25).
-- [x] [Package 3](2026-11-22-sustainable-for-years.md)'s box ticked when the storage bound is built (`migration_v105.sql` applied 2026-12-01 at about 08:48 UTC, 2:48 am Central, PR NNN).
+- [x] [Package 3](2026-11-22-sustainable-for-years.md)'s box ticked when the storage bound is built (`migration_v105.sql` applied 2026-12-01 at about 08:48 UTC, 2:48 am Central, #595).
 - [ ] T-15 (boards' wiring) also brings in what T-11 (#587) left for it: `sw.js` precaches `hubs/boards/content/facts.json` with
       the hub's other content (`HUBS` precaches only core, questions, notes and study), and the About page's entry for
       boards names the source chips under an explanation and in the notes, and "Question types" says EXCEPT / NOT / LEAST
@@ -119,7 +119,7 @@ engine reach it without a second copy.
   and `widget/v3.js` starting a question's spaced review from the server's `items`. One change from the brief: the answer
   save reads `item_state` and doesn't write it on every answer (the nightly fold writes it), so an answer costs nothing more
   and nothing has to be kept in step; [game-server](../reference/game-server.md) says how. Package 3's box above is ticked: the
-  migration was applied 2026-12-01 at about 08:48 UTC, 2:48 am Central (PR NNN). Left: the inbox's lines (T-13 on the branch's NEXT.md, `get_my_answers` for a rolling hub,
+  migration was applied 2026-12-01 at about 08:48 UTC, 2:48 am Central (#595). Left: the inbox's lines (T-13 on the branch's NEXT.md, `get_my_answers` for a rolling hub,
   boards' recap and pack when its page comes down).
 
 ## Outcome

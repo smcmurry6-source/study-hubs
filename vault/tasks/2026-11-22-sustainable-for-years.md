@@ -89,7 +89,7 @@ they can.
       with time. The boards build picks how: a boards-only answer path, or folding old attempts into per-item state for
       every hub. Written in [the boards hub note](../hubs/boards.md).
       Built in #593 (`migration_v105.sql`, T-13): one answer path, and a rolling hub's answers over 30 days old folded
-      into `item_state` and `xp_daily` every night (the Log, 2026-11-30). Applied 2026-12-01 at about 08:48 UTC, 2:48 am Central (PR NNN).
+      into `item_state` and `xp_daily` every night (the Log, 2026-11-30). Applied 2026-12-01 at about 08:48 UTC, 2:48 am Central (#595).
 
 ### 4. The second free database
 
