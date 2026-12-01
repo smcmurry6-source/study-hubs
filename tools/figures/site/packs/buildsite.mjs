@@ -198,8 +198,8 @@ export function pack(T){
         s += tube([si, sy[0], zd[1] + .95], [so, sy[0], zd[1] + .95], 1) + deck(zd[1]);
         s += brickStack(si + .06, 4.25, zd[1] + .09, .46, .62, .28, sn) + cyl(si + .34, 5.5, zd[1] + .09, .13, zd[1] + .36, .16, "#5FB6E0", "#3F8FC0", "#8E98A3", { sw: 1.1, si: .7 });
         sy.forEach(function(y){ s += tube([si, y, zd[1] + .09], [si, y, zt]); });
-        zd.forEach(function(dz){ s += tube([si, sy[3], dz + .5], [so, sy[3], dz + .5], 1) + tube([si, sy[3], dz + .95], [so, sy[3], dz + .95], 1); });
-        zd.forEach(function(dz){ s += tube([so, sy[0], dz - .06], [so, sy[3], dz - .06], 1.1) + tube([so, sy[0], dz + .5], [so, sy[3], dz + .5], .9) + tube([so, sy[0], dz + .95], [so, sy[3], dz + .95], 1.1); });
+        zd.forEach(function(dz){ s += tube([si, sy[3], dz + .95], [so, sy[3], dz + .95], 1); });
+        zd.forEach(function(dz){ s += tube([so, sy[0], dz - .06], [so, sy[3], dz - .06], 1.1) + tube([so, sy[0], dz + .95], [so, sy[3], dz + .95], 1.1); });
         s += tube([so, sy[0], .12], [so, sy[1], zd[0] - .12], .9) + tube([so, sy[2], zd[0] - .12], [so, sy[3], .12], .9) + tube([so, sy[1], zd[0] + .12], [so, sy[2], zd[1] - .12], .9);
         sy.forEach(function(y){ s += tube([so, y, 0], [so, y, zt], 1.4); });
         sy.forEach(function(y){ [zd[0] - .06, zd[0] + .95, zd[1] - .06, zd[1] + .95].forEach(function(cz){ var c = P(so, y, cz); s += circ(c[0], c[1], 1.15, K.orange, .6); }); });
@@ -219,10 +219,10 @@ export function pack(T){
         var lf = function(x, t){ return [x, 9.04 - .6 * t, 2.55 * t]; }, rg = "";
         for (i = 1; i < 8; i++) rg += seg3(lf(8.5, i / 8), lf(8.94, i / 8)) + " ";
         s += inked(rg, .8, WOOD[1]) + inked(seg3(lf(8.5, 0), lf(8.5, 1)) + " " + seg3(lf(8.94, 0), lf(8.94, 1)), 1.3, WOOD[0]);
-        /* the topping-out: a little fir with ribbons on the peak, or the Timmy flag */
+        /* the topping-out: a little fir with a red ribbon on the peak, or the Timmy flag */
         q = P(ex1, ym, zr);
         if (u.flag) s += T.flagOn(ex1 - .04, ym, zr - .05, 2.1);
-        else s += L("M" + m(q[0], q[1]) + " v-4", 1.6) + T.pine(q[0], q[1] - 2.4, 13, ["#4F9A66", "#3A7F52"], sn) + G("tp-flag", L("M" + m(q[0], q[1] - 9) + " q4 1 6 4.4", 1.6, K.red) + L("M" + m(q[0], q[1] - 7) + " q4 2 4.6 6", 1.6, K.yellow));
+        else s += L("M" + m(q[0], q[1]) + " v-4", 1.6) + T.pine(q[0], q[1] - 2.4, 13, ["#4F9A66", "#3A7F52"], sn) + G("tp-flag", L("M" + m(q[0], q[1] - 9.4) + " q4.4 .6 6.4 4.2", 2.8) + L("M" + m(q[0], q[1] - 9.4) + " q4.4 .6 6.4 4.2", 1.4, K.red));
         if (n) lights += T.firefly(128, 150, .3) + T.firefly(286, 138, 1.4);
         return { body: s, lights: lights };
       }
@@ -384,7 +384,7 @@ export function pack(T){
   };
 
   /* ------------------------------------------------------------------ the yard -------------------------------------- */
-  var LAMP = [2.86, 1.3, 1.34], DRUM = [1.72, 1.25, 1.5], PIV = [1.98, 1.16, 1.2];
+  var LAMP = [2.86, 1.3, 1.34], DRUM = [2.27, .9, 1.5], PIV = [1.98, 1.16, 1.2];
   /* the mixer's drum, in screen units round its middle, its mouth up and to the left */
   function drumArt(o){
     var s = "", c = ["#FF9A3D", "#E06A12", "#FFC08A"];
@@ -399,21 +399,21 @@ export function pack(T){
   /* the digger's boom, stick and bucket, in the plane of the boom (ya to yb), with its rams */
   function boomArt(o){
     var s = "", ya = 1.0, yb = 1.3, ba = .8, bb = 1.52, sv = o.night ? "#AEB8C6" : "#DCE2E8", i;
-    var ram = function(p0, p1, y){ var a = P(p0[0], y, p0[1]), b = P(p1[0], y, p1[1]), md = lerp2(a, b, .56); return inked(T.seg(a, b), 1.1, sv) + inked(T.seg(a, md), 2.2, "#4A4754"); };
+    var ram = function(p0, p1, y){ var a = P(p0[0], y, p0[1]), b = P(p1[0], y, p1[1]), md = lerp2(a, b, .56); return inked(T.seg(a, b), .8, sv) + inked(T.seg(a, md), 1.5, o.night ? "#6E7884" : "#8E98A3"); };
     /* the boom's ram, behind it; the boom; the stick's ram on its back */
     s += ram([2.28, .96], [2.5, 1.98], yb - .34);
     s += slabY([[1.84, 1.12], [2.16, 1.0], [2.6, 2.34], [3.02, 2.72], [2.92, 2.98], [2.26, 2.62]], ya, yb, YEL, 1.5);
     s += ram([2.36, 2.82], [2.82, 3.14], yb - .1);
     /* the stick, reaching forward and down */
-    s += slabY([[2.72, 3.18], [2.98, 3.06], [3.34, 1.52], [3.12, 1.46]], ya + .03, yb - .03, YEL, 1.5);
-    s += ram([3.06, 2.74], [3.38, 1.72], yb - .02);
+    s += slabY([[2.72, 3.18], [2.98, 3.06], [3.52, 1.56], [3.3, 1.48]], ya + .03, yb - .03, YEL, 1.5);
+    s += ram([3.14, 2.86], [3.52, 1.84], yb - .02);
     /* the bucket, open to the front: its shell, the dark inside, four white teeth on its lip */
-    var bk = [[3.5, 1.36], [3.02, 1.56], [2.82, 1.18], [2.9, .8], [3.34, .58]];
+    var bk = [[3.68, 1.36], [3.2, 1.56], [3.0, 1.18], [3.08, .8], [3.52, .58]];
     s += slabY(bk, ba, bb, YEL, 1.5);
-    s += FO(D([[3.49, ba + .06, 1.3], [3.49, bb - .06, 1.3], [3.345, bb - .06, .64], [3.345, ba + .06, .64]]), "#3B3442", 1);
-    for (i = 0; i < 4; i++){ var ty = ba + .1 + (bb - ba - .2) * (i + .5) / 4; s += FO(D([[3.34, ty - .075, .6], [3.34, ty + .075, .6], [3.6, ty, .36]]), "#FFFFFF", .9); }
+    s += FO(D([[3.67, ba + .06, 1.3], [3.67, bb - .06, 1.3], [3.525, bb - .06, .64], [3.525, ba + .06, .64]]), "#3B3442", 1);
+    for (i = 0; i < 4; i++){ var ty = ba + .1 + (bb - ba - .2) * (i + .5) / 4; s += FO(D([[3.52, ty - .075, .6], [3.52, ty + .075, .6], [3.76, ty, .36]]), "#FFFFFF", .9); }
     /* the pins */
-    [[2.0, 1.16, yb], [2.9, 2.88, yb], [3.2, 1.52, bb], [3.06, 3.06, yb - .03]].forEach(function(pn){ var c = P(pn[0], pn[2], pn[1]); s += circ(c[0], c[1], 1.3, "#59647A", .7); });
+    [[2.0, 1.16, yb], [2.9, 2.88, yb], [3.38, 1.52, bb]].forEach(function(pn){ var c = P(pn[0], pn[2], pn[1]); s += circ(c[0], c[1], 1.3, "#59647A", .7); });
     if (o.snow) s += L(D([[2.3, ya + .1, 2.66], [2.9, ya + .1, 2.99]], true), 1.4, "#FFFFFF");
     return s;
   }
@@ -455,36 +455,40 @@ export function pack(T){
       egg: { n: "The cement mixer", does: "the drum rattles round and blobs of cement fly out", say: "Round and round for two minutes. Sounds like brushing to me." }, anim: "tp-sparks 2.2s ease-out",
       move: { ".tp-drum": "tp-shake .28s linear 8" },
       draw: function(o){
-        var n = o.night, sn = o.snow, s = ell.apply(null, P(1.85, 1.95, 0).concat([31, 11, "#1B2A3A", 0, .1])), tire = ["#3B3442", "#59647A"], gy = n ? "#AEB8C6" : STEEL, c;
+        var n = o.night, sn = o.snow, s = ell.apply(null, P(1.85, 1.95, 0).concat([31, 11, "#1B2A3A", 0, .1])), tire = ["#3B3442", "#59647A"], gy = n ? "#AEB8C6" : STEEL, c, mx = .55, my = -.35;
         var wheel = function(x, Y, zc, r, hub){ var h = P(x, Y, zc); return FO(D(ringY(Y, x, zc, r, 18)), tire[0], 1.2) + FO(D(ringY(Y, x, zc, r * .52, 12)), hub, .8) + circ(h[0], h[1], .9, INK); };
-        /* the mixer: its far wheel, the frame and the stand, the motor box, the yoke, the drum, the tilting wheel */
-        s += wheel(.92, .82, .3, .3, ORG.left);
-        s += inked(seg3([2.46, .98, .38], [2.6, .9, 0]) + " " + seg3([2.46, 1.52, .38], [2.6, 1.6, 0]), 1.6, gy);
-        s += box(1.2, 1.06, .3, 1.3, .38, .12, { top: "#6E7884", left: "#59647A", right: "#3E4756" }, { sw: 1.2, si: .7 });
-        s += inked(seg3([1.72, .78, .4], [1.72, .78, 1.42]), 1.8, gy);
-        s += box(.62, .92, .34, .66, .66, .66, ORG, { sw: 1.4, si: .9 }) + L(D(onY(1.58, [[.72, .5], [1.18, .5]]), true) + D(onY(1.58, [[.72, .64], [1.18, .64]]), true) + D(onY(1.58, [[.72, .78], [1.18, .78]]), true), .9, INK, .55);
-        s += wheel(.92, 1.7, .3, .3, ORG.left);
+        var M = function(x, y, z){ return [x + mx, y + my, z]; };
+        /* the mixer, at the back: its far wheel, the frame and the stand, the motor box, the yoke, the drum, the hand wheel
+           that tips it */
+        s += wheel(.92 + mx, .82 + my, .3, .3, ORG.left);
+        s += inked(seg3(M(2.46, .98, .38), M(2.6, .9, 0)) + " " + seg3(M(2.46, 1.52, .38), M(2.6, 1.6, 0)), 1.6, gy);
+        s += box(1.2 + mx, 1.06 + my, .3, 1.3, .38, .12, { top: "#6E7884", left: "#59647A", right: "#3E4756" }, { sw: 1.2, si: .7 });
+        s += inked(seg3(M(1.72, .78, .4), M(1.72, .78, 1.42)), 1.8, gy);
+        s += box(.62 + mx, .92 + my, .34, .66, .66, .66, ORG, { sw: 1.4, si: .9 }) + L(D(onY(1.58 + my, [[.72 + mx, .5], [1.18 + mx, .5]]), true) + D(onY(1.58 + my, [[.72 + mx, .64], [1.18 + mx, .64]]), true) + D(onY(1.58 + my, [[.72 + mx, .78], [1.18 + mx, .78]]), true), .9, INK, .55);
+        s += wheel(.92 + mx, 1.7 + my, .3, .3, ORG.left);
         c = q3(DRUM);
         s += '<g class="tp-drum" style="transform-origin:' + f(c[0]) + "px " + f(c[1]) + 'px"><g transform="translate(' + m(c[0], c[1]) + ') rotate(-34)">' + drumArt(o) + "</g></g>";
-        s += inked(seg3([1.72, 1.74, .4], [1.72, 1.74, 1.42]), 1.8, gy);
-        var hw = P(1.72, 1.76, 1.42); s += circ(hw[0], hw[1], 1.5, "#59647A", .8);
-        s += L(D(ringY(1.8, 2.18, 1.22, .3, 14)), 3) + L(D(ringY(1.8, 2.18, 1.22, .3, 14)), 1.3, gy) + L(seg3([1.76, 1.8, 1.4], [2.18, 1.8, 1.22]) + " " + seg3([2.18, 1.8, .92], [2.18, 1.8, 1.52]) + " " + seg3([1.88, 1.8, 1.22], [2.48, 1.8, 1.22]), 1, INK, .8);
+        s += inked(seg3(M(1.72, 1.74, .4), M(1.72, 1.74, 1.42)), 1.8, gy);
+        var hr = D(ringY(1.8 + my, 1.72 + mx, 1.42, .25, 14)), hw = P(1.72 + mx, 1.8 + my, 1.42);
+        s += L(hr, 2.8) + L(hr, 1.2, gy) + L(seg3(M(1.47, 1.8, 1.42), M(1.97, 1.8, 1.42)) + " " + seg3(M(1.72, 1.8, 1.17), M(1.72, 1.8, 1.67)), .8, INK, .8) + circ(hw[0], hw[1], 1.2, "#59647A", .7);
         /* the sand pile, a shovel standing in it */
-        var sd = sn ? ["#F7FBFF", "#DCEAF6"] : n ? ["#C9B88E", "#A8966C"] : ["#F3DDA6", "#D9BC7C"], sp = P(.86, 2.78, 0), x = sp[0], y = sp[1];
+        var sd = sn ? ["#F7FBFF", "#DCEAF6"] : n ? ["#C9B88E", "#A8966C"] : ["#F3DDA6", "#D9BC7C"], sp = P(.7, 2.75, 0), x = sp[0], y = sp[1];
         s += FO("M" + m(x - 11, y + .6) + " Q" + m(x - 6, y - 9) + " " + m(x - .6, y - 10.4) + " Q" + m(x + 6, y - 9) + " " + m(x + 11, y + .6) + " Q" + m(x, y + 5) + " " + m(x - 11, y + .6) + " Z", sd[0], 1.4);
         s += F("M" + m(x - .6, y - 10.4) + " Q" + m(x + 6, y - 9) + " " + m(x + 11, y + .6) + " Q" + m(x + 6, y + 2.6) + " " + m(x + 3, y + 3) + " Q" + m(x + 4, y - 5) + " " + m(x - .6, y - 10.4) + " Z", sd[1], .8);
         s += L("M" + m(x - 6, y - 2) + " h1.2 M" + m(x - 3, y - 6) + " h1.2 M" + m(x - 4, y + 1.4) + " h1.2 M" + m(x + 1, y - 1.6) + " h1.2", 1.1, sd[1]);
         s += inked("M" + m(x - 3.4, y - 7.4) + " L" + m(x - 8.6, y - 22.6), 1.5, WOOD[1]) + inked("M" + m(x - 11.4, y - 23.2) + " l5 -1.8", 1.5, WOOD[1]) + FO("M" + m(x - 5.6, y - 9.2) + " l4.6 -1.6 l1 5 q-2.2 2 -4.4 1.4 z", n ? "#8E98A8" : "#B9C2CC", 1);
-        /* the wheelbarrow: its wheel in front, a green tray of gray mix, two legs and two wooden handles */
-        var gn = { top: "#6CC08A", left: "#4FA36A", right: "#35804E" }, tx0 = 2.02, tx1 = 3.02, ty0 = 2.42, ty1 = 3.08, zt = .86, zb = .44;
-        s += inked(seg3([2.2, ty0 + .08, zb], [2.14, ty0 + .04, 0]), 1.3, gy);
-        s += wheel(3.26, 2.78, .27, .27, gy) + inked(seg3([2.86, 2.76, zb], [3.26, 2.8, .27]), 1.3, gy);
-        s += inked(seg3([tx0 + .1, ty0 + .06, zt - .08], [1.5, ty0 - .02, .98]), 1.4, WOOD[1]);
-        s += FO(D([[tx1, ty0, zt], [tx1, ty1, zt], [tx1 - .16, ty1 - .12, zb], [tx1 - .16, ty0 + .12, zb]]), gn.right, 1.3) + FO(D([[tx0, ty1, zt], [tx1, ty1, zt], [tx1 - .16, ty1 - .12, zb], [tx0 + .2, ty1 - .12, zb]]), gn.left, 1.3);
+        /* the wheelbarrow, side on: a deep green tray of gray mix, its wheel out in front, two legs under the back and two
+           wooden handles with dark grips */
+        var gn = { top: "#8FD6A6", left: "#4FA36A", right: "#35804E" }, tx0 = 1.8, tx1 = 3.05, ty0 = 2.2, ty1 = 2.96, zt = 1.02, zb = .44, bx0 = 2.1, bx1 = 2.8, by0 = 2.35, by1 = 2.81, HND = "#C98A4B", wy = (ty0 + ty1) / 2;
+        s += inked(seg3([bx0 + .06, by0, zb], [bx0 - .06, by0 - .05, 0]), 1.4, gy);
+        s += inked(seg3([tx0 + .08, ty0 + .05, zt - .08], [1.22, ty0 + .02, 1.1]), 1.6, HND);
+        s += FO(D([[tx1, ty0, zt], [tx1, ty1, zt], [bx1, by1, zb], [bx1, by0, zb]]), gn.right, 1.3) + FO(D([[tx0, ty1, zt], [tx1, ty1, zt], [bx1, by1, zb], [bx0, by1, zb]]), gn.left, 1.3);
+        s += inked(seg3([bx1 - .04, wy, zb], [3.22, wy, .35]), 1.5, gy) + wheel(3.22, wy, .35, .35, "#EEF2F6");
         s += FO(D([[tx0, ty0, zt], [tx1, ty0, zt], [tx1, ty1, zt], [tx0, ty1, zt]]), gn.top, 1.3);
-        var mx = P((tx0 + tx1) / 2, (ty0 + ty1) / 2, zt); s += FO("M" + m(mx[0] - 7.6, mx[1] + .4) + " Q" + m(mx[0] - 4, mx[1] - 6) + " " + m(mx[0], mx[1] - 6.2) + " Q" + m(mx[0] + 4.4, mx[1] - 6) + " " + m(mx[0] + 7.6, mx[1] + .4) + " Q" + m(mx[0], mx[1] + 4.4) + " " + m(mx[0] - 7.6, mx[1] + .4) + " Z", sn ? "#F4F8FC" : "#B9BEC6", 1.1) + L("M" + m(mx[0] - 3, mx[1] - 3) + " q2 -1.4 4 0", .9, "#FFFFFF", .8);
-        s += inked(seg3([2.2, ty1 - .08, zb], [2.14, ty1 - .02, 0]), 1.3, gy);
-        s += inked(seg3([tx0 + .1, ty1 - .04, zt - .08], [1.5, ty1 + .04, .98]), 1.4, WOOD[1]) + L(seg3([1.62, ty1 + .03, .96], [1.5, ty1 + .04, .98]) + " " + seg3([1.62, ty0 - .01, .96], [1.5, ty0 - .02, .98]), 3, "#3B3442");
+        var ml = P(tx0 + .13, ty1 - .09, zt), mr = P(tx1 - .13, ty0 + .09, zt), mn = P(tx1 - .1, ty1 - .07, zt), mc = P((tx0 + tx1) / 2, wy, zt);
+        s += FO("M" + m(ml[0], ml[1]) + " Q" + m(mc[0] - .6, mc[1] - 8.6) + " " + m(mr[0], mr[1]) + " Q" + m(mn[0], mn[1]) + " " + m(ml[0], ml[1]) + " Z", sn ? "#F4F8FC" : n ? "#9A9FA8" : "#B9BEC6", 1.1) + L("M" + m(mc[0] - 3.2, mc[1] - 2.4) + " q2.2 -1.8 4.6 -.6", .9, "#FFFFFF", .8);
+        s += inked(seg3([bx0 + .06, by1, zb], [bx0 - .06, by1 + .05, 0]), 1.4, gy);
+        s += inked(seg3([tx0 + .08, ty1 - .05, zt - .08], [1.22, ty1 - .02, 1.1]), 1.6, HND) + L(seg3([1.3, ty1 - .02, 1.085], [1.22, ty1 - .02, 1.1]) + " " + seg3([1.3, ty0 + .02, 1.085], [1.22, ty0 + .02, 1.1]), 3.2, "#3B3442");
         return s;
       },
       bits: function(){
@@ -511,13 +515,12 @@ export function pack(T){
           return g;
         };
         /* a little dirt where the bucket will bite */
-        c = P(3.2, 1.2, 0); s += FO(T.lumps(c[0], c[1], 8, 7, 7, .5), dirt[1], 1.1);
+        c = P(3.36, 1.2, 0); s += FO(T.lumps(c[0], c[1], 8, 7, 7, .5), dirt[1], 1.1);
         /* the undercarriage: the far track, the turntable, the near track */
         s += track(.68, 1.04) + box(.8, 1.04, .2, 1.1, .9, .3, DBOX, { sw: 1.3, si: .8 }) + cyl(1.36, 1.48, .5, .44, .72, .44, "#6E7884", "#59647A", "#8E98A3", { sw: 1.3, si: .8 }) + track(1.94, 2.3);
         /* the house: the engine cover and counterweight behind, the deck the boom stands on */
         s += box(.22, .8, .72, 1.08, 1.4, .82, YBOX);
         s += FO(D(onY(2.2, rectUV(.3, 1.22, .84, 1.04))), "#3B3442", .9) + L(D(onY(2.2, [[.36, 1.24], [1.14, 1.24]]), true) + D(onY(2.2, [[.36, 1.36], [1.14, 1.36]]), true), .9, INK, .5);
-        c = P(.76, 2.2, 1.19); s += circ(c[0], c[1], 0, "none");
         c = P(.76, 2.2, .94); s += T.tinyTooth(c[0], c[1] - .1, .34, "#FFFFFF");
         s += L(D([[.3, .8, 1.54], [1.3, .8, 1.54]], true), 1, INK, .35);
         s += cyl(.56, 1.14, 1.54, .075, 2.0, .075, "#59647A", "#3E4756", "#26252E", { sw: 1.2, si: .7 }) + cyl(.56, 1.14, 2.0, .11, 2.07, .11, "#59647A", "#3E4756", "#26252E", { sw: 1.1, si: .7 });
@@ -547,7 +550,7 @@ export function pack(T){
         return T.glowAt(w[0], w[1], 10) + T.glowAt(b[0], b[1], 6);
       },
       bits: function(){
-        var bk = P(3.45, 1.16, .5), ex = P(.56, 1.14, 2.1), bc = P(1.62, 1.8, 2.26), s = "";
+        var bk = P(3.62, 1.16, .5), ex = P(.56, 1.14, 2.1), bc = P(1.62, 1.8, 2.26), s = "";
         [[2, 3, 2], [7, -2, 1.6], [-4, 5, 1.5], [10, 4, 1.3], [4, -7, 1.3], [-8, 0, 1.2]].forEach(function(d){ s += circ(bk[0] + d[0], bk[1] + d[1], d[2], "#96683F", .7); });
         s += FO(T.lumps(ex[0] - 1, ex[1] - 6, 3.6, 21, 7), "#FFFFFF", .9) + FO(T.lumps(ex[0] - 4, ex[1] - 13, 4.6, 23, 7), "#FFFFFF", .9) + FO(T.lumps(ex[0] + 1, ex[1] - 21, 5.4, 25, 8), "#FFFFFF", .9);
         return s + '<g class="tp-twinkle" style="animation-duration:.5s;animation-timing-function:steps(1,end)">' + circ(bc[0], bc[1], 6.4, "#FFB020", 0).replace("/>", ' opacity=".4"/>') + "</g>";
@@ -605,7 +608,7 @@ export function pack(T){
         /* the wrench, standing in the left pouch */
         s += tool("M71 138 L68.6 117", "#C9D2DA", 3.4) + p("M62.4 117.4 Q61 108.4 67 106.6 L67.6 111.6 L71.4 111.2 L70.8 106.2 Q76.6 107 76 116 Q69 119.4 62.4 117.4 Z", "#C9D2DA", O2r);
         /* the hammer through its loop on the right: the head above the belt, the handle hanging down */
-        s += tool("M137.4 124 L141.6 160", "#D9AE6E", 3.6) + p("M127 117.6 Q125.4 112 131 111.4 L146 110 L147.4 119.4 L140 120.2 L139.6 117 L134 117.6 Q133 121.6 128.6 121 Z", "#8E98A3", O2r) + ln("M130 114 L144 112.6", "#FFFFFF", 1.2, .6);
+        s += tool("M137.4 124 L140.6 151", "#D9AE6E", 3.6) + p("M127 117.6 Q125.4 112 131 111.4 L146 110 L147.4 119.4 L140 120.2 L139.6 117 L134 117.6 Q133 121.6 128.6 121 Z", "#8E98A3", O2r) + ln("M130 114 L144 112.6", "#FFFFFF", 1.2, .6);
         /* the belt, a pouch each side of the buckle */
         s += p("M52 121.6 Q100 138.6 148 121.6 L147.6 130.6 Q100 148 52.4 130.6 Z", LE[0], O3r) + ln("M54.6 124.4 Q100 141 145.4 124.4", LE[2], 1, .9);
         s += p("M61 131.4 L84 138.6 L82.6 153 Q73 152 66.4 144.6 Q62 139 61 131.4 Z", LE[1], O2r) + p("M60.4 130.6 L84.6 138 L84 143.4 L61.6 136.4 Z", LE[0], O14) + '<circle cx="72.6" cy="138.4" r="1.5" fill="#F2C94C" ' + O14.replace("1.4", "1") + "/>";

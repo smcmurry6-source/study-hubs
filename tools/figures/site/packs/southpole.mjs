@@ -5,16 +5,16 @@
 
    - home:    polar-station, a bright red research module raised on steel legs with cross braces: round porthole
               windows, metal steps up to its door, a white roof carrying a radome, a lattice radio mast with a red
-              beacon, a solar panel, a weather vane and a windsock (the Timmy flag takes its pole), fuel drums and a
-              crate by its side. Boxy, colorful and on legs: nothing like the igloo or the moon base's dome.
+              beacon, a solar panel and a windsock (the Timmy flag takes its pole), fuel drums and a crate by its
+              side. Boxy, colorful and on legs: nothing like the igloo or the moon base's dome.
    - scene:   iceberg-bay, a pale polar sky over dark blue water: a tall pinnacled iceberg, a flat-topped one with a
               cave at its waterline, a far ice shelf and peaks on the horizon, a floe with a line of penguins and a
               whale's tail. Snow all year: penguins, a seal, ice blocks and marker flags round the yard, and a striped
               pole with a mirrored ball where the tree stands. Daylight ice and sea; a faint aurora at night.
    - yard:    ice-fishing (Uncommon: a round hole in the ice, a rod on a forked stick, a stool, a bucket and the catch;
               a penguin pops up with a fish), penguin-slide (Rare: an ice ramp, a penguin on top, one sliding down on
-              its belly, one cheering at the bottom with a chick), snowcat (Epic: an orange tracked snow tractor with a
-              cab, a roof light bar and a beacon, towing a sled with a crate and a penguin on it; it drives and flashes).
+              its belly, one cheering at the bottom, a chick looking on), snowcat (Epic: an orange tracked snow tractor
+              with a cab, a roof light bar and a beacon, a penguin riding on its back deck; it drives and flashes).
    - outfits: earmuffs (Common), parka (Uncommon: an orange parka, its fur-trimmed hood framing his face, a zipper and
               mittens), penguin-suit (Rare: a black hood with the penguin's eyes and beak over his own face, a white
               belly, flipper sleeves and orange feet).
@@ -121,7 +121,7 @@ export function pack(T){
   }
   var homes = {
     "polar-station": {
-      note: "A bright red research module on steel legs: porthole windows, metal steps to the door, and a radome, a radio mast, a solar panel and a weather vane on its white roof",
+      note: "A bright red research module on steel legs: porthole windows, metal steps to the door, and a radome, a radio mast and a solar panel on its white roof",
       ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the roof", paint: "Module paint" },
       door: [5.5, 9.1], brush: [8.0, 9.4], statue: [3.15, 9.55], spots: { door: [6.5, 10.3] }, h: 8.0,
       eaves: [[ST.x0, ST.y1 + .14, ST.zt + .12], [ST.x1, ST.y1 + .14, ST.zt + .12], 4], foot: [ST.x0, ST.y0, ST.x1 + .4, ST.y1], base: [[5.2, 8.95], [5.8, 8.95]], block: [2.5, 3.1, 9.4, 9.2],
@@ -213,10 +213,6 @@ export function pack(T){
         for (i = 1; i < 5; i++) pg += D([[5.0 + i * .31, 7.45, zr + .12], [5.0 + i * .31, 6.75, zr + .86]], true) + " ";
         s += L(pg + D([[5.0, 7.1, zr + .49], [6.55, 7.1, zr + .49]], true), .7, "#BFE0F7", .75) + (n ? "" : T.HI(D([[5.12, 7.3, zr + .28], [5.4, 6.95, zr + .65]], true), 1.2));
         if (sn) s += L(D([[5.0, 6.75, zr + .88], [6.55, 6.75, zr + .88]], true), 2, "#FFFFFF");
-        /* the weather vane: an anemometer's three cups over a red arrow */
-        var vb = P(7.75, 7.5, zr), vx = vb[0], vy = vb[1];
-        s += inked("M" + f(vx) + " " + f(vy) + " V" + f(vy - 13), 1.2, steel) + inked("M" + f(vx - 5) + " " + f(vy - 6.4) + " h9", 1, K.red) + FO("M" + f(vx + 3.6) + " " + f(vy - 8.6) + " l4 2.2 -4 2.2 z", K.red, .7) + FO("M" + f(vx - 4.6) + " " + f(vy - 6.4) + " l-3 -2.6 v5.2 z", K.red, .7);
-        s += L("M" + f(vx - 5) + " " + f(vy - 13) + " h10", 2.4) + L("M" + f(vx - 5) + " " + f(vy - 13) + " h10", 1, steel) + circ(vx - 5.4, vy - 13, 1.7, "#F4F7FA", .9) + circ(vx + 5.4, vy - 13, 1.7, "#F4F7FA", .9) + circ(vx, vy - 14.2, 1.7, "#F4F7FA", .9);
         return { body: s, lights: lights };
       }
     }
@@ -277,7 +273,7 @@ export function pack(T){
         s += L("M0 66 H400", 1, INK, .35);
         s += G("tp-water", L("M112 73 h7 M150 75 h6 M226 74 h8 M262 72 h6 M92 81 h8 M286 80 h7 M62 99 h8 M328 92 h8 M54 116 h7 M338 110 h7", 1.1, sea[2], .9));
         /* small bergs out in the bay */
-        s += FO("M114 77 L118 70 L124 67.6 L129 72 L133 77 Z", c.lit, 1) + F("M124 67.6 L129 72 L133 77 L125 77 Z", c.sh) + FO("M272 76 L276 71 L281 69.6 L288 76 Z", c.lit, 1) + F("M281 69.6 L288 76 L281 76 Z", c.sh);
+        s += FO("M272 76 L276 71 L281 69.6 L288 76 Z", c.lit, 1) + F("M281 69.6 L288 76 L281 76 Z", c.sh);
         /* the tall pinnacled iceberg on the left: lit faces to the left, blue ones to the right, a glow where it goes under */
         s += F("M42 94 Q75 101 110 94 L106 99 Q75 106 46 99 Z", n ? "#3A6E9C" : "#7FD0E6", .85) + F("M52 99 L66 114 L76 122 L88 110 L100 99 Z", sea[2], .3);
         var berg = "M44 94 L50 75 L58 69 L63 47 L74 31 L83 41 L87 57 L95 50 L101 67 L108 94 Z";
@@ -292,8 +288,8 @@ export function pack(T){
         s += FO("M303 91 Q304 79 311 78.6 Q318 79 319 91 Z", c.deep, 1) + F("M307 91 Q308 83 311 82.6 Q314 83 315 91 Z", sea[0], .8);
         s += O(tab, 1.4) + L("M293 57 L338 52.6 L366 47 M338 52.6 V91", 1, INK, .6) + L("M290 91 H366", 1.1, c.ln);
         /* a floe with a line of penguins, and a whale's tail going down */
-        s += FO("M43 110 Q58 105.6 73 108 L75 110.4 Q58 113.4 43 113 Z", c.top, 1) + F("M43 111.6 Q58 112.6 75 110.4 Q58 113.4 43 113 Z", c.sh);
-        [[49, 108.6, 1.05, 1], [55, 107.8, 1.2, 1], [61, 107.6, 1, -1], [66.6, 108, 1.15, 1]].forEach(function(q){ s += tinyPeng(q[0], q[1], q[2], q[3], n); });
+        s += F("M112 80.4 Q131 83 152 80 L151 82.2 Q131 85 113 82.4 Z", n ? "#3A6E9C" : "#7FD0E6", .7) + FO("M110 77.6 Q130 74.4 151 76.4 L153 78.8 Q131 81.6 110 80.6 Z", c.top, 1) + F("M110 79.4 Q131 80.6 153 78.8 Q131 81.6 110 80.6 Z", c.sh);
+        [[116.6, 77.2, 1.1, 1], [123.6, 76.5, 1.25, 1], [130.6, 76.2, 1.1, 1], [137.4, 76.4, 1.3, -1], [144.6, 76.8, 1.15, 1]].forEach(function(q){ s += tinyPeng(q[0], q[1], q[2], q[3], n); });
         var wh = n ? "#22304E" : "#35506E";
         s += op(ell(334, 103.6, 9, 2.4, "#FFFFFF", 0), .5) + FO("M331.4 103.6 C332.4 98 332 95 325.4 92 C330 89.6 334 92 335 96 C336 92 340 89.6 344.6 92 C338 95 337.6 98 338.6 103.6 Z", wh, 1.1) + L("M329 94 q3 .4 5 3.4", .8, n ? "#4A5E82" : "#6E8CAE", .8) + L("M327 104 q3 -1.6 6 0 M337 104.4 q3 -1.6 6 0", 1, "#FFFFFF", .8);
         return s;
@@ -326,9 +322,9 @@ export function pack(T){
 
   /* ------------------------------------------------------------------ the yard -------------------------------------- */
   /* the fishing hole's middle on the screen */
-  function holeAt(){ var c = P(1.7, 1.8, 0); return [c[0] - 4, c[1] - 1]; }
+  function holeAt(){ var c = P(1.8, 1.8, 0); return [c[0] - 5, c[1] + 2.5]; }
   /* the slide: a tower of ice at the back, a curved chute down to the front right */
-  var SL = { y0: 1.15, y1: 2.45, tx0: .2, tx1: 1.0, zt: 1.75, xe: 3.05, x1: 3.3 };
+  var SL = { y0: 1.1, y1: 2.5, tx0: .15, tx1: 1.0, zt: 1.95, xe: 3.05, x1: 3.3 };
   function slideZ(x){ var t = Math.max(0, Math.min(1, (x - SL.tx1) / (SL.xe - SL.tx1))); return .12 + (SL.zt - .37) * Math.pow(1 - t, 1.8); }
   function slideAng(x){ var a = P(x - .1, 1.8, slideZ(x - .1)), b = P(x + .1, 1.8, slideZ(x + .1)); return Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; }
   /* the snow tractor: along x, its front (windshield, headlights) facing +x; a sled on a tow bar behind it */
@@ -349,36 +345,39 @@ export function pack(T){
     return s;
   }
   var CAT = { top: "#FFA552", left: "#F5852E", right: "#D4671C", dark: "#A94E12" };
-  function catLamps(){ return [1.5, 1.7, 1.9, 2.1].map(function(y){ return P(SC.cx1 + .07, y, SC.zc + .24); }); }
+  function catLamps(){ return [1.46, 1.8, 2.14].map(function(y){ return P(SC.cx1 + .07, y, SC.zc + .25); }); }
   function catHeads(){ return [P(SC.hx1 + .02, 1.55, .78), P(SC.hx1 + .02, 2.05, .78)]; }
+  /* the tractor is drawn at the size its numbers give, then set larger in the middle of its footprint */
+  function catWrap(s){ var a = P(2.25, 1.8, 0), b = P(1.85, 1.85, 0); return '<g transform="translate(' + f(b[0]) + " " + f(b[1]) + ") scale(1.24) translate(" + f(-a[0]) + " " + f(-a[1]) + ')">' + s + "</g>"; }
   var yard = {
     "ice-fishing": {
-      note: "A round hole cut in the ice, a short rod propped on a forked stick, a stool, a bucket and the catch beside it", spot: [3.35, 3.4],
+      note: "A round hole cut in the ice, a short rod propped on a forked stick with its handle on a stool, a bucket and the catch laid out beside it", spot: [3.35, 3.4],
       egg: { n: "The ice fishing hole", does: "a penguin pops up out of the hole with a fish in its beak", say: "Hey, that was my catch! Oh well. Fish is good for teeth, yours too." }, anim: "tp-peek 2.6s",
       draw: function(o){
-        var n = o.night, c = P(1.7, 1.8, 0), x = c[0], y = c[1], s = "", ice = n ? ["#9DBEDD", "#86AAD0", "#6E94BE"] : ["#D3ECF8", "#B9DDF1", "#8FC3E2"], h = holeAt(), hx = h[0], hy = h[1];
-        /* the ice: a pale blue sheet, swept clear, a few cracks in it */
-        s += FO(lumps(x, y + 1, 32, 17, 11, .5), ice[0], 1.4) + F(lumps(x + 4, y + 3.4, 25, 23, 10, .46), ice[1], .5);
-        s += L("M" + f(x - 24) + " " + f(y + 3) + " l7 2 4 -1.6 M" + f(x + 8) + " " + f(y + 11) + " l6 -2.4 5 1.4 M" + f(x + 12) + " " + f(y - 10) + " l5 2", .9, ice[2], .8) + L("M" + f(x - 20) + " " + f(y - 4) + " q5 -3 11 -3.4 M" + f(x - 6) + " " + f(y + 12) + " q6 1 11 -.6", 1.1, "#FFFFFF", .9);
+        var n = o.night, c = P(1.8, 1.8, 0), x = c[0], y = c[1], s = "", ice = n ? ["#9DBEDD", "#86AAD0", "#6E94BE"] : ["#D3ECF8", "#B9DDF1", "#8FC3E2"], h = holeAt(), hx = h[0], hy = h[1];
+        var fc = n ? ["#9FB0C4", "#DCE4EE"] : ["#B9C8D6", "#F4F8FB"];
+        /* the ice: a pale blue sheet inside the footprint, swept clear, a few cracks in it */
+        s += FO(lumps(x + 1, y + 2.4, 28.5, 17, 11, .52), ice[0], 1.5) + F(lumps(x + 3, y + 4, 21, 23, 10, .46), ice[1], .5);
+        s += L("M" + f(x - 21) + " " + f(y - 1) + " l5 1.6 3 -1.2 M" + f(x + 9) + " " + f(y + 10) + " l5 -2 4 1.2", .9, ice[2], .8) + L("M" + f(x - 12) + " " + f(y - 7) + " q5 -2.4 10 -2.6 M" + f(x + 13) + " " + f(y + 5) + " q4 .6 7 -.8", 1.1, "#FFFFFF", .9);
+        /* the bucket at the back, the first catch's tail sticking out of it */
+        s += cyl(.4, 2.5, 0, .27, .58, .36, n ? "#4A86B8" : "#5DA9DD", n ? "#356A98" : "#3F86BC", n ? "#27507A" : "#2F6FA8", { sw: 1.4, si: .8 });
+        var bk = P(.4, 2.5, .58);
+        s += L("M" + f(bk[0] - 4.2) + " " + f(bk[1]) + " Q" + f(bk[0]) + " " + f(bk[1] - 9.4) + " " + f(bk[0] + 4.2) + " " + f(bk[1]), 1.2) + FO("M" + f(bk[0] - 1.6) + " " + f(bk[1] + .6) + " l-1.6 -5 l2.8 1.5 l2.4 -2.6 l.2 5.9 z", fc[0], .9);
         /* the hole: its rim of chipped ice, the wall of the ice, dark water */
-        s += ell(hx, hy, 12, 6.2, "#FFFFFF", 1.2) + ell(hx, hy + .3, 9.8, 4.9, n ? "#7FA6CC" : "#9FD2EC", .9) + ell(hx, hy + 1.7, 8.5, 3.5, n ? "#1F4470" : "#2C6CA6", .8);
-        s += G("tp-water", L("M" + f(hx - 4.6) + " " + f(hy + 1.2) + " q2.4 -1.2 4.8 0 M" + f(hx + .4) + " " + f(hy + 3) + " q2 -1 4 0", 1, "#A9E1F7", .9));
-        [[-13, 3, 2.6], [-9.6, 6.4, 2], [-15, -.6, 1.8], [10, 6, 1.7]].forEach(function(q){ s += FO(lumps(hx + q[0], hy + q[1], q[2], 9 + q[2] * 3, 6, .7), "#FFFFFF", .8); });
-        /* the rod: propped on a forked stick, its line down into the hole, a red and white float on the water */
-        s += L("M" + f(hx + 1) + " " + f(hy - 15) + " V" + f(hy + 1), .7, INK, .8) + circ(hx + 1, hy + .6, 1.9, "#FFFFFF", .8) + F("M" + f(hx - .9) + " " + f(hy + .6) + " a1.9 1.9 0 0 1 3.8 0 z", K.red);
-        s += inked("M" + f(hx + 15) + " " + f(hy + 2) + " V" + f(hy - 7.6) + " M" + f(hx + 15) + " " + f(hy - 7.4) + " l-2.6 -4 M" + f(hx + 15) + " " + f(hy - 7.4) + " l2.6 -4", 1.4, K.wood);
-        s += L("M" + f(hx + 1) + " " + f(hy - 15) + " L" + f(hx + 28) + " " + f(hy - 4.4), 3) + L("M" + f(hx + 1) + " " + f(hy - 15) + " L" + f(hx + 28) + " " + f(hy - 4.4), 1.3, "#D9B36A") + L("M" + f(hx + 20) + " " + f(hy - 7.6) + " L" + f(hx + 28) + " " + f(hy - 4.4), 2.2, "#3B3540");
-        s += circ(hx + 21.4, hy - 5.4, 2.2, K.red, 1) + circ(hx + 21.4, hy - 5.4, .8, "#FFFFFF");
-        /* the bucket, with the first catch in it, and two more fish on the ice */
-        s += cyl(.72, 2.5, 0, .25, .52, .33, n ? "#4A86B8" : "#5DA9DD", n ? "#356A98" : "#3F86BC", n ? "#27507A" : "#2F6FA8", { sw: 1.3, si: .8 });
-        var bk = P(.72, 2.5, .52), fc = n ? ["#9FB0C4", "#DCE4EE"] : ["#B9C8D6", "#F4F8FB"];
-        s += L("M" + f(bk[0] - 4) + " " + f(bk[1]) + " Q" + f(bk[0]) + " " + f(bk[1] - 9) + " " + f(bk[0] + 4) + " " + f(bk[1]), 1.1) + FO("M" + f(bk[0] - 1.6) + " " + f(bk[1] + .6) + " l-1.4 -4.6 l2.6 1.4 l2.2 -2.4 l.2 5.4 z", fc[0], .8);
-        var fa = P(1.5, 3.1, 0), fb = P(2.15, 3.2, 0);
-        s += fish(fa[0], fa[1] - 1.6, 1.05, -14, fc) + fish(fb[0], fb[1] - 1.4, .85, 12, [n ? "#8FA8C0" : "#A9C3D9", fc[1]]);
-        /* the stool and a flask beside it */
-        var sl = P(2.72, 2.55, .5), lg = "M" + f(sl[0] - 2.6) + " " + f(sl[1] + 1) + " l-1.6 5.6 M" + f(sl[0] + 2.6) + " " + f(sl[1] + 1) + " l1.6 5.6 M" + f(sl[0]) + " " + f(sl[1] + 1.6) + " v6.4";
-        s += ell(sl[0] + 1, sl[1] + 7.4, 6, 2, "#1B2A3A", 0, .12) + inked(lg, 1.4, K.wood) + cyl(2.72, 2.55, .5, .36, .62, .36, K.woodLight, K.wood, sn(o) ? "#FFFFFF" : K.woodLight, { sw: 1.3, si: .8 });
-        s += cyl(3.2, 2.05, 0, .1, .4, .1, K.red, "#B8323A", K.red, { sw: 1.1, si: .6 }) + cyl(3.2, 2.05, .4, .08, .5, .08, "#D9DFE5", "#A9B3BE", "#EEF2F6", { sw: 1, si: .6 });
+        s += ell(hx, hy, 12, 6.2, "#FFFFFF", 1.4) + ell(hx, hy + .3, 9.8, 4.9, n ? "#7FA6CC" : "#9FD2EC", .9) + ell(hx, hy + 1.6, 8.5, 3.5, n ? "#1F4470" : "#2C6CA6", .8);
+        s += G("tp-water", L("M" + f(hx - 5.4) + " " + f(hy + 1.2) + " q2.2 -1.2 4.4 0 M" + f(hx + 1.6) + " " + f(hy + 3) + " q1.8 -1 3.6 0", 1, "#A9E1F7", .9));
+        [[-14, -1.6, 2.2], [12.6, 3.6, 1.9], [-11.6, 5.4, 1.6]].forEach(function(q){ s += FO(lumps(hx + q[0], hy + q[1], q[2], 9 + q[2] * 3, 6, .7), "#FFFFFF", .8); });
+        /* the stool behind the hole */
+        var sl = P(3.05, 1.0, .5), lg = "M" + f(sl[0] - 2.8) + " " + f(sl[1] + 1) + " l-1.6 5.4 M" + f(sl[0] + 2.8) + " " + f(sl[1] + 1) + " l1.6 5.4 M" + f(sl[0]) + " " + f(sl[1] + 1.6) + " v6";
+        s += ell(sl[0] + 1, sl[1] + 7.2, 6, 2, "#1B2A3A", 0, .12) + inked(lg, 1.5, K.wood) + cyl(3.05, 1.0, .5, .38, .62, .38, K.woodLight, K.wood, sn(o) ? "#FFFFFF" : K.woodLight, { sw: 1.4, si: .8 });
+        /* the rod: its handle on the stool, propped on a forked stick, the line down to a red and white float in the hole */
+        var tip = [hx + 1, hy - 15.5], butt = [sl[0] + .4, sl[1] - 2.2], fk = [hx + 13, hy - 10.4], rod = seg(tip, butt);
+        s += L("M" + f(tip[0]) + " " + f(tip[1]) + " V" + f(hy + 1), .8, INK, .8) + circ(hx + 1, hy + .8, 2.1, "#FFFFFF", .9) + F("M" + f(hx - 1.1) + " " + f(hy + .8) + " a2.1 2.1 0 0 1 4.2 0 z", K.red);
+        s += inked("M" + f(fk[0]) + " " + f(hy + 1.6) + " V" + f(fk[1] + 3.4) + " M" + f(fk[0]) + " " + f(fk[1] + 3.6) + " l-2.6 -4.2 M" + f(fk[0]) + " " + f(fk[1] + 3.6) + " l2.6 -4.2", 1.5, K.wood);
+        s += L(rod, 3.2) + L(rod, 1.4, "#D9B36A") + L(seg([tip[0] + (butt[0] - tip[0]) * .72, tip[1] + (butt[1] - tip[1]) * .72], butt), 2.4, "#3B3540");
+        s += circ(tip[0] + (butt[0] - tip[0]) * .7, tip[1] + (butt[1] - tip[1]) * .7 + 1.8, 2.3, K.red, 1) + circ(tip[0] + (butt[0] - tip[0]) * .7, tip[1] + (butt[1] - tip[1]) * .7 + 1.8, .8, "#FFFFFF");
+        /* the catch, laid out on the ice in front */
+        s += fish(x - 15.5, y + 9.6, 1.05, -12, fc) + fish(x - 6, y + 12.4, .85, 10, [n ? "#8FA8C0" : "#A9C3D9", fc[1]]);
         return s;
       },
       bits: function(o){
@@ -391,11 +390,14 @@ export function pack(T){
       }
     },
     "penguin-slide": {
-      note: "A little ramp of blue ice: one penguin waits on top, one slides down on its belly, one cheers at the bottom with a chick", spot: [3.4, 3.45],
+      note: "A ramp built of blue ice blocks: one penguin waits on top, one slides down on its belly, one cheers at the bottom and a chick looks on", spot: [3.4, 3.45],
       egg: { n: "The penguin slide", does: "the penguin on top does a wiggle and another shoots off the end in a puff of snow", say: "Wheee! Belly first. Penguins have no teeth, but they have style." }, anim: "tp-pop 2.6s",
       move: { ".tp-pw": "tp-wiggle .7s ease 3" },
       draw: function(o){
-        var n = o.night, c = iceC(o), s = ell.apply(null, P(1.9, 1.95, 0).concat([32, 11, "#1B2A3A", 0, .1])), i, x, far = [], near = [], prof = [[SL.tx0, 0], [SL.tx0, SL.zt], [SL.tx1, SL.zt]];
+        var n = o.night, c = iceC(o), s = ell.apply(null, P(1.9, 1.95, 0).concat([32, 11, "#1B2A3A", 0, .1])), i, x, far = [], near = [], prof = [[SL.tx0, 0], [SL.tx0, SL.zt], [SL.tx1, SL.zt]], side = mix(c.lit, c.sh, .5);
+        /* a penguin behind the end of the chute, flippers up, cheering the slider on */
+        var pb = P(3.2, .45, 0);
+        s += ell(pb[0], pb[1] + .6, 6.4, 2, "#1B2A3A", 0, .12) + penguin(pb[0], pb[1], .95, { dir: -1, up: true, night: n });
         for (i = 0; i <= 14; i++){ x = SL.tx1 + (SL.x1 - SL.tx1) * i / 14; far.push([x, SL.y0, slideZ(x)]); near.push([x, SL.y1, slideZ(x)]); prof.push([x, slideZ(x)]); }
         prof.push([SL.x1, 0]);
         /* the tower's top and the step down to the chute, the chute's shining floor, the end, then the near side */
@@ -403,52 +405,41 @@ export function pack(T){
         s += FO(D(far.concat(near.slice().reverse())), n ? "#B4C6E0" : "#F0F9FE", 1.3) + FO(D(onX(SL.x1, rectUV(SL.y0, SL.y1, 0, .12))), c.sh, 1);
         var mid = function(yy, a, b){ var out = []; for (var k = a; k <= b; k++) out.push([far[k][0], yy, far[k][2] + .01]); return D(out, true); };
         s += L(mid(1.45, 1, 13) + " " + mid(2.15, 2, 12), 1.2, c.sh, .9) + L(mid(1.75, 1, 8), 2, "#FFFFFF", .95) + L(mid(1.95, 5, 13), 1.4, "#FFFFFF", .9);
-        s += FO(D(onY(SL.y1, prof)), c.lit, 1.5);
+        s += FO(D(onY(SL.y1, prof)), side, 1.6);
         /* the side is built of blocks: courses and joints, stopped at the chute's curve */
         var jt = "";
-        [.45, .9, 1.35].forEach(function(z, k){
+        [.5, 1.0, 1.5].forEach(function(z, k){
           var xe = SL.tx1; while (xe < SL.x1 && slideZ(xe + .02) > z) xe += .02;
           jt += D(onY(SL.y1, [[SL.tx0, z], [xe, z]]), true) + " ";
-          for (var jx = SL.tx0 + (k % 2 ? .3 : .6); jx < xe - .12; jx += .6) jt += D(onY(SL.y1, [[jx, z - .45], [jx, z]]), true) + " ";
+          for (var jx = SL.tx0 + (k % 2 ? .3 : .6); jx < xe - .12; jx += .6) jt += D(onY(SL.y1, [[jx, z - .5], [jx, z]]), true) + " ";
         });
-        s += L(jt + D(onY(SL.y1, [[.6, 1.35], [.6, SL.zt]]), true), .9, c.ln, .8) + L(D(onY(SL.y1, [[SL.tx0 + .08, SL.zt - .08], [SL.tx1 - .06, SL.zt - .08]]), true), 1.4, "#FFFFFF", .9);
+        s += L(jt + D(onY(SL.y1, [[.6, 1.5], [.6, SL.zt]]), true), 1, c.ln, .9) + L(D(onY(SL.y1, [[SL.tx0 + .08, SL.zt - .08], [SL.tx1 - .06, SL.zt - .08]]), true), 1.4, "#FFFFFF", .9);
         /* the chute's near rim, a rounded lip of snow */
         var rim = D(near.map(function(q){ return [q[0], q[1], q[2] + .05]; }), true);
         s += L(rim, 4.2) + L(rim, 2.4, n ? "#D3DBEC" : "#FFFFFF");
-        /* a pennant on the tower's back corner */
-        var fb = P(SL.tx0 + .14, SL.y0 + .16, SL.zt);
-        s += L("M" + f(fb[0]) + " " + f(fb[1]) + " v-15", 2.6) + L("M" + f(fb[0]) + " " + f(fb[1]) + " v-15", 1.1, "#D9B36A") + G("tp-flag", FO("M" + f(fb[0]) + " " + f(fb[1] - 15) + " l9 3 -9 3.4 z", "#F5852E", 1));
         /* the penguins: one on top, waiting its turn; one on its belly halfway down; one at the bottom, flippers up, and a chick */
-        var pt = P(.6, 1.8, SL.zt), ps = P(2.0, 1.8, slideZ(2.0) + .06), pb = P(3.2, 3.1, 0), pc = P(2.45, 3.3, 0);
-        s += '<g class="tp-pw" style="transform-box:fill-box;transform-origin:50% 100%">' + penguin(pt[0], pt[1] + .6, 1.1, { dir: 1, night: n }) + "</g>";
-        s += pengSlide(ps[0], ps[1] - 3, 1.12, slideAng(2.0), n) + L("M" + f(ps[0] - 9) + " " + f(ps[1] - 15) + " l-3.4 -4.6 M" + f(ps[0] - 13) + " " + f(ps[1] - 11) + " l-3 -4", 1.1, n ? "#8496B8" : "#8FC3E2");
+        var pt = P(.58, 1.8, SL.zt), ps = P(2.1, 1.8, slideZ(2.1) + .06), pc = P(2.5, 3.35, 0);
+        s += '<g class="tp-pw" style="transform-box:fill-box;transform-origin:50% 100%">' + penguin(pt[0], pt[1] + .6, .95, { dir: 1, night: n }) + "</g>";
+        s += pengSlide(ps[0], ps[1] - 2.6, .92, slideAng(2.1), n) + L("M" + f(ps[0] - 4) + " " + f(ps[1] - 13) + " l-3 -4.2 M" + f(ps[0] + 1) + " " + f(ps[1] - 11) + " l-2.6 -3.6", 1.1, n ? "#8496B8" : "#8FC3E2");
         var snow = P(3.5, 1.8, 0);
         s += FO(lumps(snow[0], snow[1] - 1.6, 7, 51, 8, .5), "#FFFFFF", 1) + F(lumps(snow[0] + 2, snow[1] - .6, 4.4, 53, 7, .5), n ? "#B1C1DC" : "#DDEAF5", .8);
-        s += ell(pb[0], pb[1] + .6, 7, 2.2, "#1B2A3A", 0, .12) + penguin(pb[0], pb[1], 1.12, { dir: -1, up: true, night: n }) + chick(pc[0], pc[1], .85, n);
+        s += ell(pc[0], pc[1] + .5, 5, 1.6, "#1B2A3A", 0, .12) + chick(pc[0], pc[1], .9, n);
         return s;
       },
       bits: function(o){
         /* one more penguin, off the end of the chute and across the snow, in a burst of powder */
         var n = o && o.night, e = P(3.75, 1.8, 0), x = e[0], y = e[1], s = "";
         [[-9, -5, 3.4], [-12, -1, 2.6], [-6, -9, 2.4], [9, 6, 2.6], [-3, 4, 2.2]].forEach(function(q){ s += circ(x + q[0], y + q[1], q[2], "#FFFFFF", .8); });
-        s += pengSlide(x + 2, y - 2.6, 1.12, 30, n) + L("M" + f(x - 12) + " " + f(y - 12) + " l-5 -3.6 M" + f(x - 15) + " " + f(y - 7) + " l-5.4 -2.6", 1.3, n ? "#8496B8" : "#8FC3E2");
+        s += pengSlide(x + 2, y - 2.6, .92, 30, n) + L("M" + f(x - 12) + " " + f(y - 12) + " l-5 -3.6 M" + f(x - 15) + " " + f(y - 7) + " l-5.4 -2.6", 1.3, n ? "#8496B8" : "#8FC3E2");
         return s + T.dmStar(x + 13, y - 9, 3, "#FFFFFF", "") + T.dmStar(x - 2, y - 14, 2.4, "#FFF3C4", "");
       }
     },
     "snowcat": {
-      note: "An orange snow tractor on two caterpillar tracks: a cab with big windows, a light bar and a beacon on its roof, and a sled on a tow bar with a crate and a penguin riding on it", spot: [3.4, 3.5],
+      note: "An orange snow tractor on two caterpillar tracks: a cab with big windows, a light bar and a beacon on its roof, and a penguin riding on the back deck", spot: [3.4, 3.5],
       egg: { n: "The snow tractor", does: "it rumbles forward and back on its tracks, the wheels turning and the roof lights flashing", say: "Vroom! Next stop, the South Pole. Did everybody pack a toothbrush?" }, anim: "tp-pop 2.6s",
       move: { "": "tp-rove 2.6s ease-in-out", ".tp-spin": "tp-spin .8s linear 3" },
       draw: function(o){
-        var n = o.night, sn = o.snow, C = SC, s = ell.apply(null, P(1.85, 1.9, 0).concat([34, 12, "#1B2A3A", 0, .12])), i, glass = n ? K.lit : K.glassDay;
-        /* the sled: two runners turned up at the front, a deck, a roped crate, and a penguin riding on it */
-        var runner = function(y){ var d = D([[.02, y, .05], [.7, y, .05], [.86, y, .12], [.94, y, .3]], true); return L(d, 3.4) + L(d, 1.6, K.woodLight); };
-        s += runner(1.5) + L(D([[.2, 1.5, .05], [.2, 1.5, .22]], true) + D([[.62, 1.5, .05], [.62, 1.5, .22]], true) + D([[.2, 2.1, .05], [.2, 2.1, .22]], true) + D([[.62, 2.1, .05], [.62, 2.1, .22]], true), 2.2);
-        s += box(.06, 1.42, .2, .76, .76, .08, WOOD, { sw: 1.3, si: .8 }) + runner(2.1);
-        s += box(.14, 1.5, .28, .5, .56, .42, WOOD, { sw: 1.3, si: .8 }) + L(D([[.39, 1.5, .7], [.39, 2.06, .7], [.39, 2.06, .28]], true) + D([[.14, 1.78, .7], [.64, 1.78, .7], [.64, 1.78, .28]], true), 1, "#F4EBD8");
-        var rp = P(.39, 1.78, .7);
-        s += penguin(rp[0], rp[1] + .4, .82, { dir: 1, night: n });
-        s += inked(D([[.82, 1.8, .26], [1.12, 1.8, .46]], true), 1.4, "#8E98A3");
+        var n = o.night, sn = o.snow, C = SC, s = "", glass = n ? K.lit : "#A9DDF6";
         /* the far track, the hull between the tracks, then the near track */
         s += track(C.ty0, C.ty0 + C.tw, o);
         s += box(C.hx0, C.hy0, .46, C.hx1 - C.hx0, C.hy1 - C.hy0, C.zh - .46, { top: CAT.top, left: CAT.left, right: CAT.right }, { sw: 1.6, si: 1 });
@@ -457,39 +448,35 @@ export function pack(T){
         catHeads().forEach(function(h){ s += circ(h[0], h[1], 2.5, "#C9D1D9", 1) + circ(h[0], h[1], 1.5, n ? K.litHot : "#FFF3C4", .7); });
         s += box(C.hx1, C.hy0 - .04, .4, .1, C.hy1 - C.hy0 + .08, .14, IRON, { sw: 1.2, si: .6 });
         s += track(C.ty1 - C.tw, C.ty1, o);
-        if (sn) s += L(D([[1.5, C.ty1 - .19, .7], [2.7, C.ty1 - .19, .79]], true), 2, "#FFFFFF", .9);
         s += L(D([[C.hx0, C.hy1, C.zh - .1], [C.hx1, C.hy1, C.zh - .1]], true), 1.2, "#FFE3B8", .9);
-        /* the rear deck: a fuel drum lying down, strapped, and the exhaust stack */
-        var da = ringX(1.2, 1.8, C.zh + .24, .24, 16).map(function(q){ return P(q[0], q[1], q[2]); }), db = ringX(1.72, 1.8, C.zh + .24, .24, 16).map(function(q){ return P(q[0], q[1], q[2]); });
-        s += FO(D2(hull(da.concat(db))), n ? "#3F78A8" : "#4F93C9", 1.3) + FO(D2(db), n ? "#2F5E88" : "#3A76A8", 1.1);
-        [1.36, 1.56].forEach(function(xx){ var bn = []; for (var k = 0; k <= 8; k++){ var t = (-45 + 180 * k / 8) * Math.PI / 180; bn.push(P(xx, 1.8 + Math.cos(t) * .245, C.zh + .24 + Math.sin(t) * .245)); } s += L(D2(bn, true), 2.2) + L(D2(bn, true), 1, "#F2C230"); });
+        /* the rear deck: the exhaust stack, and a penguin riding along */
         s += cyl(1.82, 1.46, C.zh, .07, 2.3, .07, "#8E98A3", "#5E6A76", "#3B3540", { sw: 1.2, si: .7 }) + cyl(1.82, 1.46, 2.3, .1, 2.4, .1, "#5E6A76", "#4A5560", "#2E2A34", { sw: 1.1, si: .7 });
-        /* the cab: big windows in the side and the front, a tooth on its door, a white roof */
+        var rp = P(1.36, 2.02, C.zh);
+        s += penguin(rp[0], rp[1] + .4, .64, { night: n });
+        /* the cab: big windows in the side and the front, a tooth on its door, a roof in its own orange */
         s += box(C.cx0, C.hy0, C.zh, C.cx1 - C.cx0, C.hy1 - C.hy0, C.zc - C.zh, { top: CAT.top, left: CAT.left, right: CAT.right }, { sw: 1.6, si: 1 });
-        var sw1 = D(onY(C.hy1, rectUV(2.07, 2.52, 1.42, 1.92))), sw2 = D(onY(C.hy1, rectUV(2.62, 3.1, 1.42, 1.92))), ws = D(onX(C.cx1, rectUV(1.42, 2.18, 1.4, 1.92)));
-        s += FO(sw1, glass, 1.3) + FO(sw2, glass, 1.3) + FO(ws, n ? K.lit : K.glass, 1.3);
-        if (!n) s += T.HI(D(onY(C.hy1, [[2.14, 1.84], [2.3, 1.56]]), true), 1.3) + T.HI(D(onY(C.hy1, [[2.7, 1.84], [2.86, 1.56]]), true), 1.3) + L(D(onX(C.cx1, [[1.56, 1.84], [1.76, 1.5]]), true), 1.2, "#FFFFFF", .8);
-        s += L(D(onX(C.cx1 + .01, [[1.62, 1.42], [1.9, 1.62]]), true) + D(onX(C.cx1 + .01, [[2.0, 1.42], [2.14, 1.58]]), true), 1, INK, .7);
-        s += L(D(onY(C.hy1, [[2.57, 1.06], [2.57, 1.98]]), true), .9, CAT.dark) + L(D(onY(C.hy1, [[2.66, 1.3], [2.8, 1.3]]), true), 1.6);
-        s += T.tinyTooth.apply(null, P(2.3, C.hy1, 1.2).concat([.72, "#FFFDF6"]));
-        s += box(C.cx0 - .08, C.hy0 - .1, C.zc, C.cx1 - C.cx0 + .2, C.hy1 - C.hy0 + .2, .1, { top: sn ? "#FFFFFF" : "#F4F7FA", left: "#F4F7FA", right: "#C9D2DA" }, { sw: 1.5, si: .9 });
-        /* on the roof: the beacon, a whip aerial with a pennant, and the light bar at the front */
+        var sw1 = D(onY(C.hy1, rectUV(2.07, 2.5, 1.5, 1.92))), sw2 = D(onY(C.hy1, rectUV(2.64, 3.1, 1.5, 1.92))), ws = D(onX(C.cx1, rectUV(1.42, 2.18, 1.46, 1.92)));
+        s += FO(sw1, glass, 1.3) + FO(sw2, glass, 1.3) + FO(ws, n ? K.lit : "#8CCBEE", 1.3);
+        if (!n) s += T.HI(D(onY(C.hy1, [[2.14, 1.86], [2.28, 1.6]]), true), 1.3) + T.HI(D(onY(C.hy1, [[2.72, 1.86], [2.86, 1.6]]), true), 1.3) + L(D(onX(C.cx1, [[1.56, 1.84], [1.76, 1.5]]), true), 1.2, "#FFFFFF", .8);
+        s += L(D(onX(C.cx1 + .01, [[1.62, 1.46], [1.9, 1.66]]), true) + D(onX(C.cx1 + .01, [[2.0, 1.46], [2.14, 1.62]]), true), 1, INK, .7);
+        s += L(D(onY(C.hy1, [[2.57, 1.06], [2.57, 1.98]]), true), .9, CAT.dark) + L(D(onY(C.hy1, [[2.68, 1.3], [2.84, 1.3]]), true), 1.6);
+        s += T.tinyTooth.apply(null, P(2.29, C.hy1, 1.24).concat([.44, "#FFFDF6"]));
+        s += box(C.cx0 - .08, C.hy0 - .1, C.zc, C.cx1 - C.cx0 + .2, C.hy1 - C.hy0 + .2, .1, { top: "#FFB86E", left: CAT.left, right: CAT.right }, { sw: 1.5, si: .9 });
+        /* on the roof: the beacon and the light bar at the front; snow lies along its back edge */
         var zb = C.zc + .1, bc = P(2.35, 1.8, zb + .12);
         s += cyl(2.35, 1.8, zb, .13, zb + .07, .13, "#5E6A76", "#4A5560", "#5E6A76", { sw: 1, si: .6 }) + T.dome(2.35, 1.8, zb + .07, .12, .17, "#F5A623", "#D4821A", { sw: 1.1 });
-        var ab = P(2.08, 1.42, zb);
-        s += L("M" + f(ab[0]) + " " + f(ab[1]) + " l-1.4 -15", 1.1) + G("tp-flag", FO("M" + f(ab[0] - 1.4) + " " + f(ab[1] - 15) + " l6.4 2 -6 2.4 z", K.red, .8));
-        s += box(C.cx1 - .06, 1.38, zb, .12, .84, .08, IRON, { sw: 1.1, si: .6 });
-        catLamps().forEach(function(q){ s += circ(q[0], q[1], 2.4, "#3B3540", .9) + circ(q[0] + .2, q[1], 1.5, n ? K.litHot : "#FFF3C4", .6); });
-        if (sn) s += ell.apply(null, P(2.75, 1.9, zb + .02).concat([6, 2.2, "#FFFFFF", 0])).replace("/>", ' opacity=".0"/>');
-        void bc; void i;
-        return s;
+        s += box(C.cx1 - .06, 1.34, zb, .12, .92, .1, IRON, { sw: 1.1, si: .6 });
+        catLamps().forEach(function(q){ s += circ(q[0], q[1], 2.2, "#3B3540", .9) + circ(q[0] + .2, q[1], 1.35, n ? K.litHot : "#FFF3C4", .6); });
+        if (sn) s += L(D([[C.cx0 + .06, C.hy0 + .1, zb + .01], [C.cx0 + .06, C.hy1 - .02, zb + .01]], true), 2.2, "#FFFFFF");
+        void bc;
+        return ell.apply(null, P(1.85, 1.95, 0).concat([36, 12.6, "#1B2A3A", 0, .12])) + catWrap(s);
       },
       lights: function(){
         var s = "";
         catHeads().forEach(function(h, k){ var y = k ? 2.05 : 1.55, b = P(SC.hx1 + 1.5, y - .4, 0), c = P(SC.hx1 + 1.5, y + .4, 0); s += F("M" + f(h[0]) + " " + f(h[1]) + " L" + f(b[0]) + " " + f(b[1]) + " L" + f(c[0]) + " " + f(c[1]) + " Z", "#FFF3C4", .2) + T.glowAt(h[0], h[1], 7); });
         catLamps().forEach(function(q){ s += T.glowAt(q[0], q[1], 5); });
         var w = P(2.6, SC.hy1, 1.67);
-        return s + T.glowAt(w[0], w[1], 9);
+        return catWrap(s + T.glowAt(w[0], w[1], 9));
       },
       bits: function(){
         /* the roof lamps flash in turn, the beacon glows, the stack puffs and powder flies up behind the tracks */
@@ -498,7 +485,7 @@ export function pack(T){
         s += '<g class="tp-twinkle" style="animation-duration:.7s">' + op(circ(bc[0], bc[1], 7, "#F5A623", 0), .45) + circ(bc[0], bc[1], 2, "#FFD27A", .6) + "</g>";
         [[-2, -5, 3], [-6, -11, 3.8], [-3, -18, 4.6]].forEach(function(q){ s += FO(lumps(st[0] + q[0], st[1] + q[1], q[2], 61 + q[2] * 2, 7), "#EEF2F6", .8); });
         [[-4, -2, 2.8], [-9, -5, 2.2], [-7, 2, 2], [-13, -1, 1.6]].forEach(function(q){ s += circ(sp[0] + q[0], sp[1] + q[1], q[2], "#FFFFFF", .8); });
-        return s;
+        return catWrap(s);
       }
     }
   };
@@ -581,7 +568,7 @@ export function pack(T){
         p("M58 100.6 C44 94 26 102 19 119 C14.6 131 21 143 31 138 C40 132 48 123 58 122 Z", SUIT.c, O3r) + p("M142 100.6 C156 94 174 102 181 119 C185.4 131 179 143 169 138 C160 132 152 123 142 122 Z", SUIT.c, O3r) +
         ln("M28 116 Q23 126 27 134", SUIT.hi, 2, .9) + ln("M172 116 Q177 126 173 134", SUIT.hi, 2, .5) +
         p("M50.6 107 Q100 128 149.4 107 L149.4 110 " + HEM + " Z", SUIT.c, O3r) +
-        p("M70 129 Q100 121 130 129 Q135.6 141 123 150 Q100 157 77 150 Q64.4 141 70 129 Z", "#FFFFFF", O2r) + '<path d="M112 124.6 Q122 126.4 130 129 Q135.6 141 123 150 Q116 152.6 108 154 Q120 142 112 124.6 Z" fill="#DCE8F2"/>' +
+        p("M70 129 Q100 121 130 129 Q135.6 141 123 150 Q100 157 77 150 Q64.4 141 70 129 Z", "#FFFFFF", O2r) + '<path d="M112 124.6 Q122 126.4 130 129 Q135.6 141 123 150 Q116 152.6 108 154 Q120 142 112 124.6 Z" fill="#E6EEF5"/>' +
         '<path d="M80 126.6 Q100 121.6 120 126.6 Q100 133 80 126.6 Z" fill="#FFD766" opacity=".8"/>' +
         foot(76) + foot(124),
       top: /* the hood: his face shows in its opening, the penguin's beak sits on the opening's peak, its eyes above */

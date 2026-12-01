@@ -5,7 +5,7 @@
 
    - home:    pyramid-house, a smooth sandstone pyramid on a low plinth, its courses of blocks showing, a gold capstone,
               small windows cut into the slopes (lit at night) and a porch let into the front: a blue door between two
-              painted columns under a striped cornice, two masts with streamers beside it.
+              painted columns under a striped cornice, and two masts with streamers on the plinth.
    - scene:   nile-sunset, a rose and gold sunset over the river: the three pyramids far off on the right, a sailboat
               and a reed skiff on the water, palms on the far bank; on the hill date palms, papyrus, fallen blocks,
               water jars and a camel. The tree spot is a date palm.
@@ -129,7 +129,7 @@ export function pack(T){
       note: "A sandstone pyramid to live in: a gold capstone, little windows cut into the slopes, and a blue door between two painted columns",
       ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the capstone", paint: "The casing stones' color" },
       door: [5.5, 9.3], brush: [7.75, 9.4], statue: [3.15, 9.6], spots: { door: [6.45, 10.3] }, h: 7.2,
-      eaves: [[3.95, 8.92, 4.3], [7.05, 8.92, 4.3], 9], foot: [2.2, 2.7, 8.8, 9.0], base: [[2.2, 9.0], [8.8, 9.0], [8.8, 2.7]], block: [2.0, 2.5, 9.0, 9.2],
+      eaves: [[3.95, 8.92, 4.2], [8.3, 8.92, 4.2], 11], foot: [2.2, 2.7, 8.8, 9.0], base: [[2.2, 9.0], [8.8, 9.0], [8.8, 2.7]], block: [2.0, 2.5, 9.0, 9.2],
       draw: function(o){
         var u = o.up || {}, n = o.night, sn = o.snow, pt = o.paint && o.paint !== "cream" && T.PAINTS[o.paint], s = "", lights = "", i, t;
         var st = pt ? { c: mix(pt.c, STONE.c, .3), s: mix(pt.s, STONE.s, .3) } : STONE, joint = mix(st.s, "#7A5A34", .4);
@@ -208,9 +208,10 @@ export function pack(T){
         s += L(D(onY(ly, [[lx0, zl + .08], [lx1, zl + .08]]), true), .8, GOLD[1]) + O(D(onY(ly, rectUV(lx0, lx1, zl, zt))), 1.4);
         /* the steps down from the plinth */
         s += box(4.85, 9.0, 0, 1.3, .3, .19, { top: STONE.top, left: STONE.c, right: STONE.s }, { sw: 1.3, si: .8 });
-        /* two masts beside the porch, a long streamer flying from each */
-        [[3.95, 8.92, RED[0]], [7.05, 8.92, TURQ[0]]].forEach(function(m){
-          var b = P(m[0], m[1], zp), tp = P(m[0], m[1], 5.0), x = tp[0], y = tp[1];
+        /* two masts on the plinth, a long streamer flying from each: one by the porch, one at the front corner, clear of
+           the toothbrush that stands between them */
+        [[3.95, 8.92, RED[0]], [8.3, 8.92, TURQ[0]]].forEach(function(m){
+          var b = P(m[0], m[1], zp), tp = P(m[0], m[1], 4.8), x = tp[0], y = tp[1];
           s += box(m[0] - .12, m[1] - .12, zp, .24, .24, .16, { top: STONE.top, left: STONE.c, right: STONE.s }, { sw: 1.1, si: .6 });
           s += L(seg(b, tp), 3.4) + L(seg(b, tp), 1.7, o.night ? "#A07850" : K.wood) + circ(x, y - 1, 2, GOLD[0], 1);
           s += G("tp-flag", FO("M" + f(x + .8) + " " + f(y + 1.4) + " Q" + f(x + 9) + " " + f(y - 1.4) + " " + f(x + 18) + " " + f(y + 2) + " L" + f(x + 14) + " " + f(y + 4.4) + " L" + f(x + 18) + " " + f(y + 7) + " Q" + f(x + 9) + " " + f(y + 4.4) + " " + f(x + .8) + " " + f(y + 7.2) + " Z", m[2], 1.2) +
@@ -224,8 +225,8 @@ export function pack(T){
 
   /* ------------------------------------------------------------------ the scene: the Nile at sunset ---------------- */
   /* farLift 0: the backdrop is drawn where it shows, over the hill's crest (y 128 at the picture's edges, 78 in the
-     middle): the river from y 88 down, the far bank along it, the pyramids beyond on the right, the sun on the left */
-  var HZ = 88;
+     middle): the river from y 83 down, the far bank along it, the pyramids beyond on the right, the sun on the left */
+  var HZ = 83;
   function farPyramid(cx, hw, h, c, ink){
     var by = HZ - 2, d = "M" + f(cx - hw) + " " + f(by) + " L" + f(cx) + " " + f(by - h) + " L" + f(cx + hw) + " " + f(by) + " L" + f(cx + hw * .34) + " " + f(by + hw * .1) + " Z";
     var s = F(d, c[0]) + F("M" + f(cx) + " " + f(by - h) + " L" + f(cx + hw) + " " + f(by) + " L" + f(cx + hw * .34) + " " + f(by + hw * .1) + " Z", c[1]), cr = "";
@@ -283,16 +284,16 @@ export function pack(T){
         var water = n ? ["#263E6E", "#30508A", "#C9D2F0"] : ["#5FA9C4", "#86C4D2", "#FFE2A6"];
         /* the desert beyond the river, low on the horizon, and the three pyramids */
         s += F("M0 " + (HZ - 5) + " Q50 " + (HZ - 10) + " 104 " + (HZ - 6) + " Q160 " + (HZ - 11) + " 214 " + (HZ - 6) + " Q262 " + (HZ - 3) + " 300 " + (HZ - 5) + " Q360 " + (HZ - 9) + " 404 " + (HZ - 5) + " V" + (HZ + 3) + " H0 Z", dune);
-        s += farPyramid(346, 13, 19, pyr, ink) + farPyramid(316, 25, 37, pyr, ink) + farPyramid(281, 18, 26, pyr, ink);
+        s += farPyramid(331, 11, 17, pyr, ink) + farPyramid(305, 23, 35, pyr, ink) + farPyramid(275, 16, 24, pyr, ink);
         /* the river: the sky's last light along the far side, ripples, and the sun's (or the moon's) path across it */
         s += F("M0 " + HZ + " H404 V176 H0 Z", water[0]) + F("M0 " + HZ + " H404 V" + (HZ + 7) + " H0 Z", n ? water[1] : "#F3B98C", n ? .6 : .75) + F("M0 " + (HZ + 7) + " H404 V" + (HZ + 14) + " H0 Z", water[1], .6);
-        s += G("tp-water", L("M72 94 h26 M80 99 h18 M68 104 h22 M84 109 h12 M74 114 h14", 1.6, water[2], .9));
-        s += L("M48 97 h10 M108 96 h12 M292 99 h12 M352 96 h10 M318 110 h10 M300 105 h7 M362 108 h8 M46 112 h8", 1, n ? "#7F96C8" : "#D6F0F4", .7);
+        s += G("tp-water", L("M70 89 h26 M78 94 h18 M66 99 h22 M82 104 h12 M72 109 h14", 1.6, water[2], .9));
+        s += L("M54 93 h8 M104 91 h10 M288 92 h10 M338 104 h7 M314 103 h9 M302 97 h7 M56 107 h8 M100 101 h8", 1, n ? "#7F96C8" : "#D6F0F4", .7);
         /* the far bank: a strip of green, date palms in ones and twos */
         s += F("M0 " + (HZ - 3) + " Q60 " + (HZ - 5) + " 120 " + (HZ - 3) + " Q200 " + (HZ - 5) + " 270 " + (HZ - 2.6) + " Q340 " + (HZ - 4.6) + " 404 " + (HZ - 3) + " V" + (HZ + 1.4) + " H0 Z", bank[0]) + L("M0 " + (HZ + 1.4) + " H404", 1, bank[1], .9);
-        [[52, 1.1], [60, .8], [120, .9], [133, 1.2], [146, .8], [262, .9], [364, 1.1], [373, .8]].forEach(function(q){ s += farPalm(q[0], HZ - 2, q[1], bank); });
+        [[57, 1.1], [65, .8], [120, .9], [133, 1.2], [146, .8], [256, .9], [337, 1], [344, .75]].forEach(function(q){ s += farPalm(q[0], HZ - 2, q[1], bank); });
         /* a sailboat under the sun, a far sail, and a reed skiff on the right */
-        s += sailboat(62, 104, 1, o) + FO("M298 94 l4.6 -9 l1.4 8.6 z", n ? "#C9C4D6" : "#FFF6E0", .8) + L("M295 95 h10", 1.6, n ? "#5E4638" : "#8A5A3A") + skiff(336, 104, .9, o);
+        s += sailboat(76, HZ + 14, 1.05, o) + FO("M299 " + (HZ + 4) + " l4.6 -9 l1.4 8.6 z", n ? "#C9C4D6" : "#FFF6E0", .8) + L("M296 " + (HZ + 5) + " h10", 1.6, n ? "#5E4638" : "#8A5A3A") + skiff(329, HZ + 11, .9, o);
         return s;
       },
       flat: function(o, on){
@@ -305,10 +306,11 @@ export function pack(T){
       props: function(o, on){
         /* set by hand round the yard: [x, y on the plot, what, size] */
         var out = [];
-        [[-3.2, 12.6, 0, 1], [17.4, 4.2, 0, 1.12], [12.4, 19.6, 0, .95], [13.6, -2.4, 0, .74], [19.6, 11.4, 2], [-2.8, 8.6, 1, 1], [16.4, 15.6, 3], [3.2, 17.4, 4],
+        [[-3.2, 12.6, -1, 1], [17.4, 4.2, 0, 1.12], [12.4, 19.6, 0, .95], [13.6, -2.4, 0, .74], [19.6, 11.4, 2], [-2.8, 8.6, -1, 1], [16.4, 15.6, 3], [3.2, 17.4, 4],
           [18.4, 8.4, 1, 1.1], [8.2, 19.6, 2], [21, 6.4, 3], [16.4, .6, 1, .8], [5.6, 19.4, 1, .9]].forEach(function(q, i){
           var a = P(q[0], q[1], 0), sx = a[0], sy = a[1], k = q[2], s;
-          if (!on(sx, sy, q[0], q[1])) return;
+          /* -1: a spot left empty, so the river and its sailboat show at the left */
+          if (k < 0 || !on(sx, sy, q[0], q[1])) return;
           if (k === 0) s = ell(sx + 2, sy + .8, 11 * q[3], 2.8, "#1B2A3A", 0, .1) + datePalm(sx, sy, 40 * q[3], i % 2 ? 7 : -6, q[3], o) + papyrus(sx + 9, sy + 2, .5, o, 20 + i);
           else if (k === 1) s = ell(sx, sy + .6, 9 * q[3], 2.4, "#1B2A3A", 0, .08) + papyrus(sx, sy, q[3], o, 30 + i) + papyrus(sx + 8 * q[3], sy + 2, q[3] * .7, o, 40 + i);
           else if (k === 2) s = ell(sx + 2, sy + 1.6, 12, 3, "#1B2A3A", 0, .1) + block(q[0] - .5, q[1] - .4, 1.0, .8, .6, o) + block(q[0] + .55, q[1] + .1, .7, .7, .42, o) + (o.snow ? "" : T.tuft(sx - 9, sy + 2, o.night ? "#56704E" : "#9DB45E", 1));
@@ -324,17 +326,18 @@ export function pack(T){
 
   /* ------------------------------------------------------------------ the yard -------------------------------------- */
   /* the obelisk: a square shaft tapering to its gold tip, half as wide as w(z) at height z */
-  var OB = { c: [1.8, 1.8], z0: .62, z1: 4.75, zt: 5.4, w0: .5, w1: .3 };
+  var OB = { c: [1.8, 1.8], z0: .62, z1: 4.75, zt: 5.45, w0: .56, w1: .35 };
   function obW(z){ return OB.w0 + (OB.w1 - OB.w0) * (z - OB.z0) / (OB.z1 - OB.z0); }
   /* a point on the obelisk's front face (turned left) or its side (turned right): u across, z up */
   function obPt(face, u, z){ var w = obW(z); return face === "L" ? P(OB.c[0] + u, OB.c[1] + w, z) : P(OB.c[0] + w, OB.c[1] - u, z); }
   function obPath(face, pts, zc, k, open){ return "M" + pts.map(function(q){ return S2(obPt(face, q[0] * k, zc + q[1] * k)); }).join(" L") + (open ? "" : " Z"); }
-  /* the four pictures carved on it, drawn in a face's own plane: a bird, an eye, a wave and a tooth */
+  /* the four pictures carved on it, drawn in a face's own plane as plain lines (the face is half a unit wide: anything
+     finer turns to a blot): a sun, an eye, a wave and a tooth. Each fits in a square of -.6 to .6 */
   var GLYPH = {
-    bird: [[-.3, -.04], [-.14, .08], [.02, .12], [.1, .26], [.22, .27], [.33, .17], [.21, .14], [.17, -.02], [.02, -.14], [-.14, -.12]],
-    eye: [[-.32, 0], [-.16, .12], [0, .16], [.16, .12], [.32, 0], [.16, -.1], [0, -.13], [-.16, -.1]],
-    wave: [[-.32, -.06], [-.2, .1], [-.08, -.06], [.04, .1], [.16, -.06], [.28, .1]],
-    tooth: [[-.22, .2], [-.1, .25], [0, .18], [.1, .25], [.22, .2], [.24, .02], [.15, -.26], [.06, -.24], [0, -.06], [-.06, -.24], [-.15, -.26], [-.24, .02]]
+    sun: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function(i){ var a = i * Math.PI / 5; return [Math.cos(a) * .5, Math.sin(a) * .5]; }),
+    eye: [[-.62, 0], [-.3, .3], [0, .38], [.3, .3], [.62, 0], [.3, -.24], [0, -.3], [-.3, -.24]],
+    wave: [[-.6, -.14], [-.36, .14], [-.12, -.14], [.12, .14], [.36, -.14], [.6, .14]],
+    tooth: [[-.5, .42], [-.25, .54], [0, .42], [.25, .54], [.5, .42], [.54, .04], [.36, -.6], [.15, -.54], [0, -.1], [-.15, -.54], [-.36, -.6], [-.54, .04]]
   };
   function sphinxAt(){ return { z0: .52, X0: 1.08, X1: 2.52 }; }
   var yard = {
@@ -355,7 +358,7 @@ export function pack(T){
         /* papyrus at the left of it, stones and a water jar on the right */
         var pp = P(.5, 3.0, 0); s += papyrus(pp[0], pp[1], .85, o, 5);
         [[3.2, 2.75, 4.4, 3.2], [2.55, 3.35, 3.4, 2.4]].forEach(function(r, k){ var q = P(r[0], r[1], 0), d = lumps(q[0], q[1] - r[3] * .6, r[2], 40 + k, 8, r[3] / r[2]); s += F(d, o.night ? "#A69A86" : "#E6D6B4") + F(lumps(q[0] + r[2] * .3, q[1] - r[3] * .4, r[2] * .62, 44 + k, 7, r[3] / r[2]), o.night ? "#84786A" : "#C4B08C", .9) + O(d, 1.2) + (o.snow ? F(lumps(q[0] - 1, q[1] - r[3] * 1.1, r[2] * .7, 48 + k, 7, .3), "#FFFFFF") : ""); });
-        s += jar(3.25, 1.75, 1.25, o);
+        s += jar(3.5, .8, 1.25, o);
         return s;
       },
       bits: function(o){
@@ -372,8 +375,8 @@ export function pack(T){
       }
     },
     "obelisk": {
-      note: "A tall obelisk of rose granite on a stepped base, a gold tip and four carved pictures: a bird, an eye, a wave and a tooth", spot: [3.35, 3.4],
-      egg: { n: "The obelisk", does: "its gold tip catches the light and sparkles", say: "Four carvings: a bird, an eye, a wave and a tooth. The tooth was my idea." }, anim: "tp-pop 2.4s",
+      note: "A tall obelisk of rose granite on a stepped base, a gold tip and four carved pictures: a sun, an eye, a wave and a tooth", spot: [3.35, 3.4],
+      egg: { n: "The obelisk", does: "its gold tip catches the light and sparkles", say: "Four carvings: a sun, an eye, a wave and a tooth. The tooth was my idea." }, anim: "tp-pop 2.4s",
       draw: function(o){
         var n = o.night, s = ell.apply(null, P(2.0, 2.0, 0).concat([27, 10, "#1B2A3A", 0, .12])), cx = OB.c[0], cy = OB.c[1], i;
         var base = o.snow ? { top: "#FFFFFF", left: STONE.c, right: STONE.s } : { top: STONE.top, left: STONE.c, right: STONE.s };
@@ -384,19 +387,17 @@ export function pack(T){
         var w0 = OB.w0, w1 = OB.w1, z0 = OB.z0, z1 = OB.z1;
         var fl = [[cx - w0, cy + w0, z0], [cx + w0, cy + w0, z0], [cx + w1, cy + w1, z1], [cx - w1, cy + w1, z1]], fr = [[cx + w0, cy + w0, z0], [cx + w0, cy - w0, z0], [cx + w1, cy - w1, z1], [cx + w1, cy + w1, z1]];
         s += F(D(fl), gr[0]) + F(D(fr), gr[1]);
-        var R = rng(12), fk = ""; for (i = 0; i < 14; i++){ var q = obPt(i % 2 ? "L" : "R", (R() - .5) * .5, z0 + .2 + R() * 3.8); fk += "M" + S2(q) + " h.01 "; }
-        s += L(fk, 1.1, gr[2], .35);
-        /* the carvings, cut dark into the stone and touched with gold */
-        var cut = function(face, name, zc, k){
-          var g = GLYPH[name], c = face === "L" ? gr[2] : mix(gr[2], "#3B2A30", .25);
-          if (name === "wave") return L(obPath(face, g, zc + .13, k, true) + " " + obPath(face, g, zc - .13, k, true), 1.3, c);
-          var out = F(obPath(face, g, zc, k), c);
-          if (name === "eye"){ var e = obPt(face, 0, zc + .01); out += circ(e[0], e[1], 1.5 * k, face === "L" ? gr[0] : gr[1]) + circ(e[0], e[1], .8 * k, c); }
-          if (name === "bird"){ var l0 = obPt(face, -.04 * k, zc - .12 * k), l1 = obPt(face, -.04 * k, zc - .32 * k); out += L(seg(l0, l1), 1, c); }
-          return out;
+        /* the carvings, cut dark into the stone; the tooth is inlaid in ivory */
+        var RJ0 = ' stroke-linejoin="round" stroke-linecap="round"/>';
+        var cut = function(face, name, zc){
+          var g = GLYPH[name], k = obW(zc) * .86, c = face === "L" ? gr[2] : mix(gr[2], "#3B2A30", .3), out, e = obPt(face, 0, zc);
+          if (name === "wave") out = L(obPath(face, g, zc + .2 * k, k, true) + " " + obPath(face, g, zc - .34 * k, k, true), 1, c);
+          else if (name === "tooth") out = F(obPath(face, g, zc, k), n ? "#E8DCC8" : face === "L" ? "#FFF8E8" : "#F1E2CC") + L(obPath(face, g, zc, k), .9, c);
+          else out = L(obPath(face, g, zc, k), 1, c) + circ(e[0], e[1], name === "sun" ? .55 : .85, c);
+          return out.replace(/\/>/g, RJ0);
         };
-        s += cut("L", "bird", 3.95, .82) + cut("L", "eye", 3.1, .98) + cut("L", "wave", 2.25, 1.1) + cut("L", "tooth", 1.35, 1.3);
-        s += cut("R", "wave", 3.9, .8) + cut("R", "tooth", 3.05, .95) + cut("R", "bird", 2.2, 1.1) + cut("R", "eye", 1.35, 1.2);
+        s += cut("L", "sun", 3.98) + cut("L", "eye", 3.14) + cut("L", "wave", 2.3) + cut("L", "tooth", 1.42);
+        s += cut("R", "eye", 3.98) + cut("R", "wave", 3.14) + cut("R", "tooth", 2.3) + cut("R", "sun", 1.42);
         s += L(D([[cx + w0, cy + w0, z0], [cx + w1, cy + w1, z1]], true), 1.2) + O(D([fl[0], fl[1], fr[1], fr[2], fl[2], fl[3]]), 1.7);
         /* the gold tip */
         var tp = [cx, cy, OB.zt];
@@ -419,7 +420,7 @@ export function pack(T){
       egg: { n: "The smiling sphinx", does: "its perfect teeth sparkle and it winks", say: "The sphinx asked me a riddle: what has a crown and roots, but isn't a king or a tree? Me!" }, anim: "tp-pop 2.6s",
       draw: function(o){
         var n = o.night, M = sphinxAt(), z0 = M.z0, X0 = M.X0, X1 = M.X1, s = ell.apply(null, P(2.0, 2.0, 0).concat([33, 12, "#1B2A3A", 0, .12])), i;
-        var st = n ? { c: "#D9BE84", s: "#B39A66", top: "#E8D09A", d: "#8E764A" } : { c: "#EFD193", s: "#CDA868", top: "#F9E3AE", d: "#A9853F" };
+        var st = n ? { c: "#CFAE72", s: "#A88A54", top: "#E2C88E", d: "#7E663C" } : { c: "#EBC376", s: "#C79A52", top: "#F8DC98", d: "#9C7430" };
         var pl = { top: o.snow ? "#FFFFFF" : STONE.top, left: STONE.c, right: STONE.s };
         /* the plinth: a low step, the block, a painted band along its front */
         s += box(.3, .08, 0, 3.0, 3.5, .16, pl, { sw: 1.5, si: .9 }) + box(.5, .25, .16, 2.6, 3.17, z0 - .16, pl, { sw: 1.5, si: .9 });
@@ -439,7 +440,7 @@ export function pack(T){
         s += FO(D(prof.concat([[2.42, z0]]).map(function(q){ return [X1, q[0], q[1]]; })), st.s, 1.6);
         /* the haunch: a round thigh on the flank, the hind paw lying along the plinth */
         var th = []; for (i = 0; i <= 12; i++){ var a = (-8 + i * 11) * Math.PI / 180; th.push([X1, 1.02 + Math.cos(a) * .62, z0 + .08 + Math.sin(a) * .86]); }
-        s += L(D(th, true), 1.2, INK, .55) + L(D([[X1, 1.9, z0 + .9], [X1, 2.0, z0 + .2]], true), 1, INK, .3);
+        s += F(D(th.concat([[X1, th[12][1], z0]])), mix(st.c, st.s, .4)) + L(D(th, true), 1.2) + L(D([[X1, 1.9, z0 + .9], [X1, 2.0, z0 + .2]], true), 1, INK, .3);
         s += box(X1, 1.05, z0, .3, .95, .25, { top: st.top, left: st.c, right: st.s }, { sw: 1.3, si: .8 }) + L(D([[X1 + .1, 2.0, z0 + .04], [X1 + .1, 2.0, z0 + .2]], true) + D([[X1 + .2, 2.0, z0 + .04], [X1 + .2, 2.0, z0 + .2]], true), .8, INK, .5);
         if (o.snow) s += F(D([[X0 + .2, .8, zTop(.8) + .02], [X1 - .2, .8, zTop(.8) + .02], [X1 - .2, 1.9, zTop(1.9) + .02], [X0 + .2, 1.9, zTop(1.9) + .02]]), "#FFFFFF", .9);
         /* the chest, and the two forelegs stretched out in front, toes cut into the paws */
@@ -451,15 +452,16 @@ export function pack(T){
         /* the head, big and friendly, in screen space over the chest: the headcloth behind, its lappets on the chest,
            the face, the brow band, and the smile */
         var h = P((X0 + X1) / 2, 2.5, z0 + 1.0), hx = h[0] - 1.5, hy = h[1] - 1, X = function(a){ return f(hx + a); }, Y = function(b){ return f(hy + b); };
+        var wingR = " C" + X(12.6) + " " + Y(-10) + " " + X(15) + " " + Y(-5) + " " + X(16.2) + " " + Y(.6) + " L" + X(12) + " " + Y(2.4) + " L" + X(11) + " " + Y(5.6);
         var cloth = "M" + X(-9) + " " + Y(-17) + " C" + X(-10) + " " + Y(-27) + " " + X(-4) + " " + Y(-31) + " " + X(1) + " " + Y(-31) + " C" + X(7) + " " + Y(-31) + " " + X(12) + " " + Y(-27) + " " + X(11) + " " + Y(-17) +
-          " C" + X(13) + " " + Y(-10) + " " + X(17) + " " + Y(-5) + " " + X(19) + " " + Y(1) + " L" + X(12) + " " + Y(3) + " L" + X(11) + " " + Y(10) + " Q" + X(8.4) + " " + Y(12) + " " + X(6) + " " + Y(10) + " L" + X(6) + " " + Y(1) +
-          " L" + X(-5) + " " + Y(.4) + " L" + X(-5.4) + " " + Y(9) + " Q" + X(-8) + " " + Y(11) + " " + X(-10.4) + " " + Y(9) + " L" + X(-11) + " " + Y(2) + " L" + X(-17) + " " + Y(-1) + " C" + X(-15) + " " + Y(-7) + " " + X(-11) + " " + Y(-11) + " " + X(-9) + " " + Y(-17) + " Z";
+          wingR + " Q" + X(8.4) + " " + Y(7.6) + " " + X(6) + " " + Y(5.6) + " L" + X(6) + " " + Y(1) +
+          " L" + X(-5) + " " + Y(.4) + " L" + X(-5.4) + " " + Y(5) + " Q" + X(-8) + " " + Y(7) + " " + X(-10.4) + " " + Y(5) + " L" + X(-11) + " " + Y(1.6) + " L" + X(-14.4) + " " + Y(-.8) + " C" + X(-13.2) + " " + Y(-7) + " " + X(-10.6) + " " + Y(-11) + " " + X(-9) + " " + Y(-17) + " Z";
         s += FO(cloth, LAPIS[0], 1.6);
-        var sg = "M" + X(-15.6) + " " + Y(-3.6) + " L" + X(-9) + " " + Y(-1.4) + " M" + X(-13.6) + " " + Y(-7.4) + " L" + X(-8) + " " + Y(-5.4) + " M" + X(-11) + " " + Y(-11.6) + " L" + X(-7) + " " + Y(-10) +
-          " M" + X(17.4) + " " + Y(-2) + " L" + X(10) + " " + Y(-.6) + " M" + X(15) + " " + Y(-6.4) + " L" + X(9.4) + " " + Y(-5) + " M" + X(12.6) + " " + Y(-11) + " L" + X(8.6) + " " + Y(-9.8) +
-          " M" + X(-10.4) + " " + Y(3.6) + " h5 M" + X(-10.2) + " " + Y(6.6) + " h4.8 M" + X(6.2) + " " + Y(4.4) + " h5.4 M" + X(6.2) + " " + Y(7.4) + " h5";
+        var sg = "M" + X(-13.4) + " " + Y(-3.4) + " L" + X(-8) + " " + Y(-1.6) + " M" + X(-12.2) + " " + Y(-7.4) + " L" + X(-8) + " " + Y(-5.8) + " M" + X(-10.6) + " " + Y(-11.6) + " L" + X(-7) + " " + Y(-10.2) +
+          " M" + X(15) + " " + Y(-2.2) + " L" + X(9) + " " + Y(-1) + " M" + X(13.6) + " " + Y(-6.4) + " L" + X(9.4) + " " + Y(-5.2) + " M" + X(12) + " " + Y(-11) + " L" + X(8.6) + " " + Y(-9.8) +
+          " M" + X(-10.5) + " " + Y(3.2) + " h5 M" + X(6.2) + " " + Y(3.6) + " h5.2";
         s += L(sg, 1.7, GOLD[0]) + L("M" + X(-7.6) + " " + Y(-25) + " Q" + X(1) + " " + Y(-30.4) + " " + X(9.6) + " " + Y(-25) + " M" + X(-5) + " " + Y(-28.4) + " Q" + X(1) + " " + Y(-31.6) + " " + X(7) + " " + Y(-28.4), 1.6, GOLD[0]);
-        s += F("M" + X(11) + " " + Y(-17) + " C" + X(13) + " " + Y(-10) + " " + X(17) + " " + Y(-5) + " " + X(19) + " " + Y(1) + " L" + X(12) + " " + Y(3) + " L" + X(11) + " " + Y(10) + " Q" + X(9.6) + " " + Y(11.2) + " " + X(8.4) + " " + Y(11) + " L" + X(8.6) + " " + Y(-16) + " Z", INK, .16) + O(cloth, 1.6);
+        s += F("M" + X(11) + " " + Y(-17) + wingR + " Q" + X(9.6) + " " + Y(6.8) + " " + X(8.4) + " " + Y(6.6) + " L" + X(8.6) + " " + Y(-16) + " Z", INK, .16) + O(cloth, 1.6);
         /* the face */
         var face = "M" + X(-9) + " " + Y(-15) + " C" + X(-9.4) + " " + Y(-23) + " " + X(-4) + " " + Y(-24) + " " + X(.6) + " " + Y(-24) + " C" + X(6) + " " + Y(-24) + " " + X(10.6) + " " + Y(-23) + " " + X(10) + " " + Y(-15) +
           " C" + X(9.6) + " " + Y(-7) + " " + X(5.4) + " " + Y(-2.4) + " " + X(.4) + " " + Y(-2.4) + " C" + X(-4.6) + " " + Y(-2.4) + " " + X(-8.6) + " " + Y(-7) + " " + X(-9) + " " + Y(-15) + " Z";
@@ -478,7 +480,7 @@ export function pack(T){
       },
       bits: function(o){
         /* a wink, and the sparkle off its teeth */
-        var M = sphinxAt(), h = P((M.X0 + M.X1) / 2, 2.5, M.z0 + 1.0), hx = h[0] - 1.5, hy = h[1] - 1, top = o && o.night ? "#E8D09A" : "#F9E3AE";
+        var M = sphinxAt(), h = P((M.X0 + M.X1) / 2, 2.5, M.z0 + 1.0), hx = h[0] - 1.5, hy = h[1] - 1, top = o && o.night ? "#E2C88E" : "#F8DC98";
         var s = ell(hx + 4.6, hy - 14.4, 2, 2.5, top, 0) + L("M" + f(hx + 2.8) + " " + f(hy - 14.6) + " q1.8 1.8 3.6 0", 1.1);
         s += T.dmStar(hx + 5, hy - 7, 6.4, "#FFFFFF", "") + T.dmStar(hx - 9, hy - 5, 3, "#FFE27A", "") + T.dmStar(hx + 13, hy - 14, 3.2, "#FFFFFF", "") + L("M" + f(hx + 10.6) + " " + f(hy - 3.4) + " l3 1.6 M" + f(hx + 11.6) + " " + f(hy - 8) + " l3.4 -.6", 1.2, "#FFE27A");
         return s;
