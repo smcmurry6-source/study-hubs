@@ -32,9 +32,18 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-01 (migration_v105 applied, Claude Code)** — At about 08:48 UTC (2:48 am Central), in one call from the file at
+  914d4b5 (#593's merge), through Supabase's Management API, which the connector uses, so the file went as committed. Before: the fourteen
+  functions it replaces were md5-identical to `supabase/schema.sql`'s newest copies, and none of `rolling_hubs`, `item_state`,
+  `xp_daily` or the three new functions existed. After: all seventeen bodies md5-identical to the file, the three tables with
+  RLS on, no policies and no anon or authenticated access, `rolling_hubs` holding boards alone, the `visitor_links_rolling`
+  trigger in place, and `sh_retention_run()`'s dry run folding 0 answers (boards isn't on the site). Nobody was answering at
+  that hour. Appended to `supabase/schema.sql`, off `supabase/pending-migrations.txt`; package 3 of
+  [the plan for years](vault/tasks/2026-11-22-sustainable-for-years.md) and its box in
+  [the engine task](vault/tasks/2026-11-22-boards-onto-the-engine.md) ticked.
 - **2026-11-30 (Boards T-13: the rolling answer store, Claude Code, #593)** — package 3 of the plan for years
   (`vault/tasks/2026-11-22-sustainable-for-years.md`), so boards' storage grows with people × items, not with time.
-  `migration_v105.sql` (pending until applied at 1-5 am Central): `rolling_hubs` (boards), `item_state` (a row a person a
+  `migration_v105.sql` (applied 2026-12-01: the entry above): `rolling_hubs` (boards), `item_state` (a row a person a
   question), `xp_daily` (a row a person a day), `sh_roll_due`/`sh_roll_fold` (the nightly job's new fold step, after the
   pack: a rolling hub's answers from Central days more than 30 back folded, with one `roll:<hub>:<id>` award row a person,
   then deleted), the `visitor_links_rolling` trigger, and fourteen readers with the folded part (`sh_answer`,

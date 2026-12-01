@@ -84,12 +84,12 @@ they can.
 
 ### 3. Boards' storage stays bounded (Sam's E)
 
-- [ ] The boards hub keeps each person's latest state on each item, daily totals for XP, and recent attempts (about 30
+- [x] The boards hub keeps each person's latest state on each item, daily totals for XP, and recent attempts (about 30
       days, for question health and paying once), so its storage grows with people × items (about 40 MB at most), not
       with time. The boards build picks how: a boards-only answer path, or folding old attempts into per-item state for
       every hub. Written in [the boards hub note](../hubs/boards.md).
       Built in #593 (`migration_v105.sql`, T-13): one answer path, and a rolling hub's answers over 30 days old folded
-      into `item_state` and `xp_daily` every night (the Log, 2026-11-30). Ticked in the PR that applies it.
+      into `item_state` and `xp_daily` every night (the Log, 2026-11-30). Applied 2026-12-01 at about 08:48 UTC, 2:48 am Central (PR NNN).
 
 ### 4. The second free database
 
