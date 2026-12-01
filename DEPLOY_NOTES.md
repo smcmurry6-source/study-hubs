@@ -32,6 +32,19 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-11-30 (Boards T-13: the rolling answer store, Claude Code, #593)** — package 3 of the plan for years
+  (`vault/tasks/2026-11-22-sustainable-for-years.md`), so boards' storage grows with people × items, not with time.
+  `migration_v105.sql` (pending until applied at 1-5 am Central): `rolling_hubs` (boards), `item_state` (a row a person a
+  question), `xp_daily` (a row a person a day), `sh_roll_due`/`sh_roll_fold` (the nightly job's new fold step, after the
+  pack: a rolling hub's answers from Central days more than 30 back folded, with one `roll:<hub>:<id>` award row a person,
+  then deleted), the `visitor_links_rolling` trigger, and fourteen readers with the folded part (`sh_answer`,
+  `sh_medal_check`, `get_hub_mastery`, `sh_xp_rebuild`, `sh_xp_replay`, `first_seen`, `get_personal_stats`,
+  `sh_answers_since`, `sh_insights`, `sh_exam_debriefs`, `sh_data_quality`, `timmy_begin`, `sh_pack_answers` refusing a
+  rolling hub, `sh_retention_run`). For every other hub each one answers as before. `widget/v3.js` (and
+  `widget/hub-rest.bundle.js`): a whole history read's `items` and `item_days` start each question's counts and spaced review,
+  kept with the device's copy. Tests: `tools/release/xp.js` section 22, `tools/release/retention.js`. Docs: game-server,
+  analytics-retention, the boards hub note, the About page's "What the hubs record" (and Ask Timmy's site help), the lessons
+  audit's check-in query (adds `xp_daily`). Nothing changes for students until boards goes live.
 - **2026-11-30 (Widget tidy-up and small bugs, Claude Code, #589)** — The package from the to-do list. **Link my devices**
   (`widget/linkask.js`, and Class stats' rank card in `widget/ranks-hub.js`) tells a call that failed (anon's 3 s, a busy spell,
   no signal) from a code the server said no to: the first says "The server was slow just now, so nothing changed. Try the

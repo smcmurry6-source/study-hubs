@@ -2306,6 +2306,171 @@ try {
     notes.push('Learn\'s typed answer (migration_v102): a match is graded from the key and paid as an answer, "I had it" / "I missed it" as a recall card, none of it in the class\'s numbers');
   } else problems.push('migration_v102 (Learn\'s typed answer) is not in the schema or the pending list');
 
+  /* ---------- 22. the rolling answer store (migration_v105; Sam's E, 2026-11-22, package 3 of the plan for years; the boards
+     build's T-13): a hub on rolling_hubs keeps the last 30 days of answers whole, and the nightly job folds the older ones
+     into item_state (a row a person a question) and xp_daily (a row a person a day), with one award row a person. Every
+     number a page, a board or the admin page shows is the same after the fold, after a rebuild and after a second run, and
+     so is what a device rebuilds from its history (the counts, the days, spaced review); an answer after the fold pays what
+     it would have (a first right answer 10 XP once, inside or after the 30 days); Link my devices moves both tables ---------- */
+  if (one(`select to_regclass('public.item_state') is not null`) === 't') {
+    const HUB = 'xrl', OTHER = 'xro', VS = ['xr-A', 'xr-B', 'xr-C', 'xr-D'];
+    const TODAY = one(`select (now() at time zone 'America/Chicago')::date::text`), CUT = `('${TODAY}'::date - 30)`;
+    const keys = Array.from({ length: 12 }, (_, i) => ({ id: 'r' + (i + 1), kind: 'one', answer: [0] }));
+    eq(anonJson(`admin_load_question_keys(${S}, ${q(HUB)}, ${q(JSON.stringify(keys))}::jsonb)`).loaded, 12, 'twelve keys for the rolling hub');
+    anonJson(`admin_load_question_keys(${S}, ${q(OTHER)}, ${q(JSON.stringify(keys.slice(0, 4)))}::jsonb)`);
+    eq(rows(`select hub from rolling_hubs order by hub`).map(r => r.hub), ['boards'], 'rolling_hubs starts with boards alone');
+    sql(`insert into rolling_hubs (hub, note) values (${q(HUB)}, 'xp.js')`);
+    // Central noon `ago` days before today, plus s seconds; every answer through the real answer save, in time order
+    const at = (ago, s) => `((('${TODAY}'::date - ${ago}) + time '12:00') at time zone 'America/Chicago') + make_interval(secs => ${s})`;
+    const calls = [], put = (v, hub, qid, right, ago, s) =>
+      calls.push(`select sh_answer(${at(ago, s)}, ${q(v)}, ${q(hub)}, ${q(qid)}, ${right ? 0 : 1}, null, null, null, 'bank', null, null, null);`);
+    // A: every other day for 58 days, 25 answers a day on the rolling hub (the 20th-answer award, medals and their double
+    // XP, a few under 2 seconds apart) and 3 on another hub
+    let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    for (let ago = 58; ago >= 2; ago -= 2) {
+      let s = 0;
+      for (let i = 0; i < 25; i++) { s += rnd() < 0.08 ? 1 : 5; put('xr-A', HUB, 'r' + (1 + Math.floor(rnd() * 12)), rnd() < 0.75, ago, s); }
+      for (let i = 0; i < 3; i++) { s += 5; put('xr-A', OTHER, 'r' + (1 + i), rnd() < 0.6, ago, s); }
+    }
+    // B and C (linked later): the same questions on folded and recent days; B across the fold's midnight
+    [[45, ['r1', 1], ['r2', 0], ['r3', 1], ['r1', 1]], [40, ['r2', 1], ['r1', 1], ['r4', 0]], [33, ['r4', 1], ['r1', 0], ['r5', 1]],
+     [20, ['r1', 1], ['r6', 1]], [10, ['r2', 0], ['r2', 1], ['r7', 1]], [2, ['r1', 1], ['r4', 1]]]
+      .forEach(([ago, ...qs]) => qs.forEach(([qid, r], i) => put('xr-B', HUB, qid, r, ago, 10 * i)));
+    put('xr-B', HUB, 'r8', true, 31, 43190); put('xr-B', HUB, 'r8', false, 30, -43195);   // 23:59:50, then 00:00:05
+    [[50, ['r1', 0], ['r9', 1]], [35, ['r1', 1], ['r2', 0], ['r9', 0]], [31, ['r10', 1]], [12, ['r1', 1], ['r9', 1]]]
+      .forEach(([ago, ...qs]) => qs.forEach(([qid, r], i) => put('xr-C', HUB, qid, r, ago, 10 * i)));
+    // D: only answers over 30 days old, so all of them fold; r1 right, r2 wrong, r3 right then wrong
+    [[55, ['r1', 1], ['r2', 0]], [50, ['r3', 1], ['r1', 1]], [44, ['r3', 0], ['r2', 0]]]
+      .forEach(([ago, ...qs]) => qs.forEach(([qid, r], i) => put('xr-D', HUB, qid, r, ago, 10 * i)));
+    sql(calls.join('\n'));
+    sql(`insert into exam_debriefs (hub, exam, visitor_id, answers) values ('xrl', '2030-03-01', 'xr-A', '{}'), ('xrl', '2030-03-01', 'xr-D', '{}')`);
+    const nAll = num(`select count(*) from personal_answers where hub = ${q(HUB)}`), nDue = num(`select count(*) from personal_answers where hub = ${q(HUB)} and (answered_at at time zone 'America/Chicago')::date < ${CUT}`);
+    ok(nAll > 700 && nDue > 300 && nAll > nDue, `made-up history on the rolling hub: ${nAll} answers, ${nDue} of them on days more than 30 days ago`);
+    ok(num(`select count(*) from achievements where visitor_id = 'xr-A' and hub = ${q(HUB)}`) >= 1 && num(`select count(*) from xp_awards where visitor_id = 'xr-A' and src = 'goal20'`) > 20
+      && num(`select count(*) from xp_awards where visitor_id = 'xr-A' and src = 'answer' and xp > base`) > 0, 'A reached a medal, the 20th answer most days and double XP');
+
+    const one4 = `(select json_agg(json_build_object('v', v,
+        'xp', (select row_to_json(x) from xp_visitors x where x.visitor_id = v),
+        'wallet', sh_wallet(v), 'rank', get_rank_profile_v2(v), 'first', first_seen(v), 'name', anon_name(v),
+        'mastery', (select json_agg(m order by m.hub) from get_hub_mastery(v) m),
+        'pet', (select json_agg(d order by d.d) from get_pet_days_v2(v) d where d.d > '${TODAY}'::date - 61),
+        'stats', (select json_agg(s order by s.answer_date) from get_personal_stats(v, ${q(HUB)}) s),
+        'medals', (select json_agg(a.kind order by a.kind) from achievements a where a.visitor_id = v),
+        'awards', (select json_agg(json_build_array(t.src, t.base, t.xp) order by t.src) from xp_award_totals t
+                   where t.visitor_id = v and (t.base <> 0 or t.xp <> 0))) order by v) from unnest(array[${VS.map(q).join(',')}]) v)`;
+    const boardsSql = `json_build_array((select json_agg(r) from get_rank_board_v2(null, 500) r), (select json_agg(r) from get_leaderboard_v2(500) r),
+        (select json_agg(r) from get_correct_streak_stats_v2() r), (select json_agg(r order by r::text) from get_trophy_stats_v2() r))`;
+    const snap = () => json(`json_build_object('people', ${one4}, 'boards', ${boardsSql})`);
+    // a transaction that is rolled back, whose last statement is its only one with rows (one row of JSON)
+    const txn = body => JSON.parse(sql(`begin; ${body}; rollback;`).map(r => r.join('')).join(''));
+    const rebuilt = () => txn(`do $$ begin perform sh_xp_rebuild(array[${VS.map(q).join(',')}]); end $$; select (json_build_object('people', ${one4}, 'boards', ${boardsSql}))::text`);
+    const admin = () => json(`json_build_array(sh_insights('{}'::jsonb) - 'generated_at', sh_data_quality()->'stats_drift', sh_exam_debriefs())`);
+    // what a device works out from its history (widget/v3.js applySync): each question's tries, right, latest, the days, and
+    // spaced review (right in a row, capped at 4, a day's first right one counted; Central days, as the server counts them)
+    const cday = s => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date(s * 1000));
+    const compose = d => {
+      const by = {}, srs = {}, days = {};
+      (d.items || []).forEach(r => { by[r[0]] = { n: r[1], c: r[2], last: r[3] === 1, t: r[4] }; srs[r[0]] = { b: Math.min(r[5], 4), t: r[6] }; });
+      (d.item_days || []).forEach(x => { days[x] = 1; });
+      d.answers.forEach(([qid, t, c]) => {
+        const s = by[qid] || (by[qid] = { n: 0, c: 0, last: null, t: 0 }), day = cday(t), r = srs[qid] || (srs[qid] = { b: 0 });
+        s.n++; if (c) s.c++; s.last = c === 1; s.t = t; days[day] = 1;
+        if (c) { if (r.t === day && r.b) return; r.b = Math.min(r.b + 1, 4); } else r.b = 0;
+        r.t = day;
+      });
+      const sorted = o => Object.keys(o).sort().reduce((a, k) => (a[k] = o[k], a), {});
+      return { n: d.answers_n, by: sorted(by), srs: sorted(srs), days: Object.keys(days).sort() };
+    };
+    const devices = () => VS.map(v => compose(json(`sh_answers_since(${q(v)}, ${q(HUB)}, null, null)`)));
+    // answers after the fold, as the answer save pays them: rolled back, so the same calls can be made before and after
+    const probeSql = [['xr-D', 'r1', 1], ['xr-D', 'r2', 1], ['xr-D', 'r4', 1], ['xr-D', 'r3', 1], ['xr-C', 'r10', 1], ['xr-C', 'r1', 0],
+      ['xr-B', 'r8', 1], ['xr-B', 'r5', 1], ['xr-A', 'r1', 1], ['xr-A', 'r2', 0], ['xr-A', 'r3', 1]].map(([v, qid, r], i) =>
+      `insert into sh_probe select ${i}, jsonb_build_array(x->'correct', x->'xp', x->'base', x->'mult', x->'first', x->'why', x->'bonus', x->'medal') from sh_answer(${at(0, 3600 + 10 * i)}, ${q(v)}, ${q(HUB)}, ${q(qid)}, ${r ? 0 : 1}, null, null, null, 'bank', null, null, null) x`);
+    const probes = () => txn(`create temp table sh_probe (i int, r jsonb); ${probeSql.join('; ')}; select (select json_agg(r order by i) from sh_probe)::text`);
+    // Link my devices (B keeps, C joins), rolled back: the numbers and the history the kept id ends with
+    const linkSql = `do $$ begin perform redeem_link_code(create_link_code('xr-B'), 'xr-C'); end $$;
+      select (json_build_object('people', ${one4}, 'hist', sh_answers_since('xr-B', ${q(HUB)}, null, null)))::text`;
+    const linked = () => { const r = txn(linkSql); return { people: r.people.filter(x => x.v === 'xr-B'), hist: compose(r.hist) }; };
+
+    const s0 = snap(), r0 = rebuilt(), a0 = admin(), d0 = devices(), p0 = probes(), l0 = linked();
+    const seen0 = num(`select count(*) from xp_seen where hub = ${q(HUB)}`), other0 = num(`select count(*) from personal_answers where hub <> ${q(HUB)}`);
+    const cur0 = rows(`select v, (sh_answers_since(v, ${q(HUB)}, null, null) - 'answers') h from unnest(array['xr-A', 'xr-B']) v`);
+    eq(p0.slice(0, 4).map(p => [p[1], p[4]]), [[2, false], [10, true], [10, true], [2, false]],
+      'before the fold: D\'s r1 and r3 were right before (2 XP), r2 and r4 never (10, a first)');
+
+    // the fold, a dry run first, then in small batches
+    const dry = json(`sh_roll_fold(${q(HUB)}, ${CUT}, 1000000, false)`);
+    eq([dry.answers, dry.people, num(`select count(*) from personal_answers where hub = ${q(HUB)}`)], [nDue, 4, nAll], `a dry run counts the ${nDue} answers due (4 people) and folds nothing`);
+    let calls2 = 0;
+    for (let left = 1; left > 0 && calls2 < 50; calls2++) left = json(`sh_roll_fold(${q(HUB)}, ${CUT}, 50, true)`).left;
+    eq([num(`select count(*) from personal_answers where hub = ${q(HUB)}`), num(`select count(*) from personal_answers where hub = ${q(HUB)} and (answered_at at time zone 'America/Chicago')::date < ${CUT}`)],
+      [nAll - nDue, 0], `every answer on a day more than 30 days ago folded, the last 30 days' kept (${calls2} calls)`);
+    eq([num(`select coalesce(sum(answers), 0) from item_state where hub = ${q(HUB)}`), num(`select coalesce(sum(n), 0) from xp_daily where hub = ${q(HUB)}`)], [nDue, nDue],
+      'item_state and xp_daily each hold every folded answer');
+    eq([num(`select count(*) from personal_answers where hub <> ${q(HUB)}`), num(`select count(*) from xp_seen where hub = ${q(HUB)}`)], [other0, seen0],
+      'the other hub\'s answers (same people, same days) and xp_seen are untouched');
+    eq(rows(`select visitor_id, count(*)::int n from xp_awards where src = 'answer' and key like 'roll:%' group by 1 order by 1`).map(r => [r.visitor_id, r.n]),
+      [['xr-A', 1], ['xr-B', 1], ['xr-C', 1], ['xr-D', 1]], 'one award row a person for the folded answers\' XP');
+    eq(num(`select count(*) from xp_awards w where w.src = 'answer' and w.key like 'a:%' and not exists (select 1 from personal_answers a where 'a:' || a.id = w.key)`), 0,
+      'no answer award is left without its answer');
+    eq(rows(`select qid, answers, correct, first_ok, last_ok, streak, sday::text from item_state where visitor_id = 'xr-D' order by qid`).map(r => [r.qid, r.answers, r.correct, r.first_ok, r.last_ok, r.streak, r.sday]),
+      [['r1', 2, 2, true, true, 2, one(`select (${CUT} - 20)::text`)], ['r2', 2, 0, false, false, 0, one(`select (${CUT} - 14)::text`)], ['r3', 2, 1, true, false, 0, one(`select (${CUT} - 14)::text`)]],
+      'D\'s questions: answers, right, first and latest right, and spaced review (r1 right on two days: 2 in a row; r3 right then wrong: 0)');
+    eq(rows(`select qid, answers, last_ok from item_state where visitor_id = 'xr-B' and qid = 'r8'`), [{ qid: 'r8', answers: 1, last_ok: true }],
+      'B\'s r8: the answer at 23:59:50 on the 31st day back folded, the one at 00:00:05 on the 30th kept');
+
+    const s1 = snap(), a1 = admin(), d1 = devices(), p1 = probes();
+    const diff = (a, b) => a.people.filter((p, i) => JSON.stringify(p) !== JSON.stringify(b.people[i])).map(p => p.v);
+    eq(diff(s0, s1), [], 'for each of them: XP, days, answers, best run, crowns, rank, first answer and class name, mastery, Timmy\'s days, Class stats\' own numbers, medals and the award totals the same after the fold');
+    eq(s1.boards, s0.boards, 'the boards (rank, leaderboard, right in a row, trophies) the same after the fold');
+    ['the Insights tab', 'the drift check', 'the check-ins against each person\'s answers'].forEach((w, i) => eq(a1[i], a0[i], `the admin page's numbers the same after the fold: ${w}`));
+    VS.forEach((v, i) => eq(d1[i], d0[i], `${v}: what a device works out from its history (tries, right, latest, days, spaced review) the same after the fold`));
+    eq(p1, p0, 'the answer save pays the same after the fold: a first right answer 10 once (D\'s r1 and r3 pay 2), the medals, the 20th answer, the double XP');
+    const cur1 = rows(`select v, (sh_answers_since(v, ${q(HUB)}, null, null) - 'answers') h from unnest(array['xr-A', 'xr-B']) v`);
+    eq(cur1.map(r => r.h.answers_n), cur0.map(r => r.h.answers_n), 'the history\'s count includes the folded answers, so it doesn\'t move');
+    ok(cur1.every(r => Array.isArray(r.h.items) && r.h.items.length && Array.isArray(r.h.item_days) && r.h.item_days.length) && cur0.every(r => r.h.items && !r.h.items.length),
+      'a whole read hands over the folded questions and days (none before the fold)');
+    const part = json(`sh_answers_since('xr-A', ${q(HUB)}, ${cur0[0].h.answers_id}, ${cur0[0].h.answers_n})`);
+    eq([part.answers_part, part.answers.length, part.items], [true, 0, undefined], 'a device with the cursor from before the fold goes on reading only what is new');
+    const bootD = anonJson(`get_widget_bootstrap_v2('xr-D', ${q(HUB)})`);
+    eq([bootD.answers.length, bootD.items.length, bootD.item_days.length, bootD.answers_n], [0, 3, 3, 6], 'D, all folded: the bootstrap hands a new phone the 3 questions and 3 days, 6 answers in the count');
+    eq(Object.keys(anonJson(`get_widget_bootstrap_v2('xp-Q', 'xh')`)).filter(k => /^item/.test(k)), [], 'a hub not on the list: no items in the bootstrap');
+
+    const r1 = rebuilt();
+    eq(diff(r0, r1), [], 'rebuilding them after the fold (Link my devices, a corrected answer) gives what a rebuild gave before it');
+    eq(r1.boards, r0.boards, 'and the boards');
+    sql(`select sh_xp_rebuild(array[${VS.map(q).join(',')}])`);
+    eq(num(`select count(*) from xp_seen where hub = ${q(HUB)}`), seen0, 'a rebuild puts the folded questions back in xp_seen');
+    eq(diff(s0, snap()), [], 'and leaves every number as it was');
+    eq([json(`sh_roll_fold(${q(HUB)}, ${CUT}, 1000000, true)`).answers, json(`sh_roll_fold(${q(HUB)}, ${CUT} - 5, 1000000, true)`).answers], [0, 0], 'a second run folds nothing');
+    eq(diff(s0, snap()), [], 'and changes nothing');
+    eq(num(`select count(*) from (select visitor_id, src, count(*) n, sum(base) b, sum(xp) x from xp_awards group by 1, 2) s
+      full join (select * from xp_award_totals where n <> 0 or base <> 0 or xp <> 0) t using (visitor_id, src)
+      where s.n is distinct from t.n or s.b is distinct from t.base or s.x is distinct from t.xp`), 0, 'the awards\' running totals still equal their sums');
+
+    // Link my devices after the fold: the same numbers as linking before it, the same tries, right and days; spaced review
+    // as the later day's: r1's is B's (its last folded answer 33 days back, C's 35), r2's is C's (35 days back, B's 40)
+    const l1 = linked();
+    eq(l1.people, l0.people, 'Link my devices after the fold: the same XP, crowns, rank, mastery and award totals as before it');
+    eq([l1.hist.n, l1.hist.by, l1.hist.days], [l0.hist.n, l0.hist.by, l0.hist.days], 'and the same tries, right, latest and days in the kept id\'s history');
+    one(`select redeem_link_code(create_link_code('xr-B'), 'xr-C')`);
+    eq([num(`select count(*) from item_state where visitor_id = 'xr-C'`), num(`select count(*) from xp_daily where visitor_id = 'xr-C'`),
+        num(`select count(*) from xp_awards where visitor_id = 'xr-B' and key like 'roll:%'`)], [0, 0, 2], 'the linked device\'s folded questions and days moved to the kept id; both award rows kept');
+    eq(rows(`select qid, answers, correct, last_ok, streak, sday::text from item_state where visitor_id = 'xr-B' and qid in ('r1', 'r2') order by qid`).map(r => [r.qid, r.answers, r.correct, r.last_ok, r.streak, r.sday]),
+      [['r1', 6, 4, false, 0, one(`select (${CUT} - 3)::text`)], ['r2', 3, 1, false, 0, one(`select (${CUT} - 5)::text`)]],
+      'counts added; the latest answer and spaced review the later day\'s: r1 B\'s (a miss 33 days back), r2 C\'s (a miss 35 days back, over B\'s right one 40 days back)');
+
+    // the guards
+    const refusal = t => { try { sql(t); return ''; } catch (e) { return e.message; } };
+    [[/is not in rolling_hubs/, `select sh_roll_fold('xh', ${CUT}, 10, true)`, 'a hub not on rolling_hubs is refused'],
+     [/inside the last 30 days/, `select sh_roll_fold(${q(HUB)}, '${TODAY}'::date - 29, 10, true)`, 'a day inside the last 30 is refused'],
+     [/is a rolling hub/, `begin; insert into hubs_down (hub, day) values (${q(HUB)}, '2000-01-01') on conflict (hub) do nothing; select sh_pack_answers(${q(HUB)}, now(), 10, false); rollback;`,
+      'packing a rolling hub as a down hub is refused']].forEach(([re, t, what]) => { const m = refusal(t); ok(re.test(m), `${what} (${m.split('\n')[0] || 'no error'})`); });
+    for (const f of [`sh_roll_fold('xrl', current_date - 40, 1, false)`, `sh_roll_due('xrl', current_date - 40)`]) raises(() => anon(`select ${f}`), '42501', `anon runs ${f.split('(')[0]}`);
+    for (const t of ['rolling_hubs', 'item_state', 'xp_daily']) raises(() => anon(`select count(*) from public.${t}`), '42501', `anon reads ${t} directly`);
+    notes.push(`the rolling answer store (migration_v105): ${nDue} of ${nAll} answers folded into ${num(`select count(*) from item_state where hub = ${q(HUB)}`)} question rows and ${num(`select count(*) from xp_daily where hub = ${q(HUB)}`)} day rows; every number, a device's history and the answer save the same after, a rebuild and a second run too; Link my devices moves both`);
+  } else problems.push('migration_v105 (the rolling answer store) is not in the schema or the pending list');
+
   /* ---------- 15. the private parts stay private ---------- */
   for (const t of ['xp_awards', 'xp_award_totals', 'xp_boosts', 'xp_sessions', 'answer_xp', 'question_keys', 'game_baseline', 'pet_purchases', 'pet_inventory', 'pet_equipped', 'ideas', 'idea_votes', 'shop_items', 'visit_secret', 'card_reviews'])
     raises(() => anon(`select count(*) from public.${t}`), '42501', `anon reads ${t} directly`);

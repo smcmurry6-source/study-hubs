@@ -71,7 +71,14 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   [the sustainability task](../tasks/2026-11-22-sustainable-for-years.md)): boards stays live until about August 2028, and
   keeping every attempt for good the way other hubs do could fill the free database on its own. It keeps each person's
   latest state on each item, daily totals for XP, and recent attempts (about 30 days, for question health and paying once).
-  The build picks how (a boards-only answer path, or folding old attempts into per-item state for every hub). **No
+  **Built (T-13, `migration_v105.sql`, on `main`; applied after its merge):** one answer path for every hub, and a list,
+  `rolling_hubs` (boards alone), whose answers over 30 days old the nightly job folds into `item_state` (a row a person an
+  item) and `xp_daily` (a row a person a day), then deletes. Every number stays the same, the answer save still pays a first
+  right answer once, and a new phone gets each item's spaced review from the bootstrap's `items`. How it works and what
+  reads only the last 30 days: [game-server](../reference/game-server.md); the windows:
+  [analytics-retention](../reference/analytics-retention.md). The hub needs nothing of its own for it: the row in
+  `rolling_hubs` is already there when its page goes up. When its page comes down (about August 2028), it is packed by
+  hand first ([the inbox](../tasks/inbox.md)). **No
   narration or Timmy Time recording in this repo** ([no-narration-in-the-repo](../rules/no-narration-in-the-repo.md)).
 - **No High Likelihood for now** (Sam, 2026-11-21: "I have no idea so maybe just take it out for now", asked what should rank a
   board exam's topics; [decisions](../decisions.md), [high-likelihood-topics](../rules/high-likelihood-topics.md)): the build writes

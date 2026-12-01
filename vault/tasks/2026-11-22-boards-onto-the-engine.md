@@ -114,6 +114,13 @@ engine reach it without a second copy.
   - Also: `checkCases()` in `tools/hub-next/build.mjs`, the box in Ask Timmy's context (`withCaseBox`), question health
     leaves held cards alone, and `tools/ci/smoke.js` walks a case (a made-up one on the first hub until a hub has its own).
   - Left: ticking T-10 in `docs/boards/` on `claude/boards-hub` (the inbox). Next: T-14 (mock case blocks) can start.
+- 2026-11-30: **T-13 into `main`** (#593, the database; package 3 of [the plan for years](2026-11-22-sustainable-for-years.md)):
+  `migration_v105.sql`, the rolling answer store (`rolling_hubs` with boards, `item_state`, `xp_daily`, the nightly fold),
+  and `widget/v3.js` starting a question's spaced review from the server's `items`. One change from the brief: the answer
+  save reads `item_state` and doesn't write it on every answer (the nightly fold writes it), so an answer costs nothing more
+  and nothing has to be kept in step; [game-server](../reference/game-server.md) says how. Package 3's box above is ticked when
+  the migration is applied. Left: the inbox's lines (T-13 on the branch's NEXT.md, `get_my_answers` for a rolling hub,
+  boards' recap and pack when its page comes down).
 
 ## Outcome
 
