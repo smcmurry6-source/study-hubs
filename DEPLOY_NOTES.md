@@ -32,10 +32,10 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
-- **2026-12-01 (The new-idea notice, Claude Code, `migration_v107.sql`, pending)** — Sam: "If someone posts a new idea on the
+- **2026-12-01 (The new-idea notice, Claude Code, #598, `migration_v107.sql` applied)** — Sam: "If someone posts a new idea on the
   idea board, it should send a notice to every user the first time that they come back ... show the idea, and also a button
-  to jump to the idea board. Have the pop up match current styles." **The server** (`migration_v107.sql`, not applied yet:
-  `supabase/pending-migrations.txt`): `sh_ideas_new(p_visitor)`, a helper anon can't run, lists the newest three ideas of the
+  to jump to the idea board. Have the pop up match current styles." **The server** (`migration_v107.sql`, applied at 14:34 UTC through the connector
+  just before the merge, md5-checked before and after, in `supabase/schema.sql`): `sh_ideas_new(p_visitor)`, a helper anon can't run, lists the newest three ideas of the
   last 14 days on the board (not hidden, not a starter, not shipped or not being built) that someone else posted (linked
   devices are the poster), and `get_widget_bootstrap_v2` carries it as `ideas_new` (v94's body, one key added); no new call,
   nothing written. **The pop-up** is the notice card every page already has (`widget/replies.js`), after the replies and
