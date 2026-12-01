@@ -171,7 +171,7 @@ export function pack(T){
       if (i) lines += arc(a) + " ";
       var m = at((i + .55) / n); if (m.w > 6) rows += "M" + f(m.x - m.w * .9) + " " + f(m.y + m.d * .2) + " A" + f(m.w) + " " + f(m.d) + " 0 0 0 " + f(m.x + m.w * .9) + " " + f(m.y + m.d * .2) + " ";
     }
-    s += L(lines, 1.1, c[2], .9) + '<path d="' + rows + '" fill="none" stroke="' + c[3] + '" stroke-width="1.7" stroke-dasharray="0.1 3.4"/>';
+    s += L(lines, 1.3, c[2], .9) + '<path d="' + rows + '" fill="none" stroke="' + c[3] + '" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="0.1 3.8"/>';
     return s + L("M" + side(0, 1, -1) + " L" + side(1, 0, 1), 1.3, INK, .55);
   }
   /* a shade tree: a flat, spreading crown on a thin trunk */
@@ -232,21 +232,22 @@ export function pack(T){
       far: function(o){
         var n = o.night, sn = o.snow, s = "";
         var haze = sn ? ["#EEF4FA", "#E3ECF5"] : n ? ["#2F4C62", "#365A66"] : ["#D3E8E4", "#BFDCCF"];
-        var c = sn ? ["#F4F8FB", "#E3ECF5", "#B9CCDD", "#FFFFFF"] : n ? ["#3F7560", "#366853", "#294F41", "#5C9478"] : ["#A5D68C", "#8CC679", "#5E9E5C", "#CDEDB0"];
+        var c = sn ? ["#F4F8FB", "#E3ECF5", "#B9CCDD", "#C3D5E6"] : n ? ["#3F7560", "#366853", "#294F41", "#27503F"] : ["#B4E096", "#92CE7A", "#5E9E5C", "#4E9A55"];
         var tr = sn ? ["#F7FBFF", "#DCEAF6", "#8E98A3"] : n ? ["#2C5A46", "#234A3A", "#3A3A44"] : ["#4F9A58", "#3C7F48", "#6A5248"];
         var mo = n ? .28 : .78;
         /* the far ranges, pale in the haze, and the mist lying in front of them */
         s += F("M0 150 Q34 104 72 118 Q104 92 142 114 Q176 100 204 112 Q244 92 282 108 Q322 90 362 108 Q386 100 400 110 V300 H0 Z", haze[0], .85);
         s += F("M0 156 Q50 122 108 132 Q160 112 214 126 Q270 110 330 126 Q370 116 400 126 V300 H0 Z", haze[1], .9);
         s += mist(204, 130, 60, 31, mo) + mist(64, 136, 44, 32, mo);
-        /* the right hill, low, with the pavilion on its top; the left hill, tall, with a picker's hut and shade trees */
-        s += terrHill(322, 176, 96, 62, 5, c, -8) + pavilion(314, 115.4, o);
-        s += shadeTree(356, 139, .62, tr, sn) + shadeTree(282, 146, .56, tr, sn) + shadeTree(340, 126.4, .5, tr, sn);
+        /* only the two top corners of the backdrop show past the hilltop, so both hills stand tall there: the right one
+           with the pavilion on its top (clear of the sun and the moon), the left one with a picker's hut and shade trees */
+        s += terrHill(334, 176, 96, 84, 6, c, -8) + pavilion(326, 93.4, o);
+        s += shadeTree(353, 119, .55, tr, sn) + shadeTree(300, 125, .5, tr, sn) + shadeTree(346, 105.4, .45, tr, sn);
         s += terrHill(88, 182, 112, 96, 7, c, 12);
         s += shadeTree(100, 86.6, .56, tr, sn) + shadeTree(58, 128, .66, tr, sn) + shadeTree(140, 121, .6, tr, sn) + shadeTree(118, 104, .5, tr, sn);
         s += FO("M70 113.6 h10 v-5 h-10 z", n ? "#8A7A60" : "#E9D3A4", .9) + FO("M67.6 108.8 l7.4 -5.4 l7.4 5.4 z", sn ? "#FFFFFF" : n ? "#6E5A44" : "#C9A066", .9) + F("M73.4 113.4 v-3.4 h3.2 v3.4 z", n ? K.lit : "#7A5A44");
-        /* mist in the valleys at the hills' feet */
-        s += mist(26, 152, 46, 33, mo) + mist(200, 150, 70, 34, mo) + mist(378, 150, 44, 35, mo) + mist(250, 138, 30, 36, mo * .8);
+        /* mist lying across the hills' lower steps, where it still shows above the hilltop */
+        s += mist(60, 123, 34, 33, mo) + mist(354, 137, 30, 35, mo) + mist(312, 131, 20, 36, mo * .8) + mist(200, 150, 70, 34, mo);
         return s;
       },
       landExtra: function(o){
@@ -271,8 +272,8 @@ export function pack(T){
           else s = ell(sx, sy + .6, 8, 2.6, "#000", 0, .12) + FO(T.lumps(sx, sy - 4.6, 6.4, 50 + i, 8, .8), bush[0], 1.2) + F(T.lumps(sx + 1.6, sy - 3.4, 4.2, 60 + i, 7, .8), bush[1], .8) + (sn ? "" : circ(sx - 2, sy - 6.4, 1.3, "#FFFFFF", .6));
           return { x: x, y: y, s: s };
         });
-        /* the rows stand in front of everything in the yard */
-        return list.concat([{ x: 20, y: 20, s: hedges(o) }]);
+        /* the rows stand in front of everything in the yard, and behind what grows below them on the slope */
+        return list.concat([{ x: 16.6, y: 16.6, s: hedges(o) }]);
       },
       fg: function(o){ return o.night ? T.firefly(96, 206, .4) + T.firefly(310, 212, 1.6) + T.firefly(250, 180, 2.6) : ""; }
     })
@@ -324,8 +325,8 @@ export function pack(T){
     if (o.snow) s += F(D([[x0 + .1, y0 + .1, zs + .12], [x0 + w - .1, y0 + .1, zs + .12], [x0 + w - .1, y0 + w - .1, zs + .12], [x0 + .1, y0 + w - .1, zs + .12]]), "#FFFFFF", .95);
     return s + leg(x0 + w - .07, y0 + w - .07);
   }
-  /* what is on the tiered stand, drawn small: a sandwich cut in a triangle, a wedge of cheese, a strawberry, grapes, an orange slice */
-  function sandwich(x, y){ return FO("M" + f(x - 2.8) + " " + f(y) + " l2.8 -4 l2.8 4 z", "#FFF6DC", .7) + L("M" + f(x - 1.9) + " " + f(y - 1.2) + " h3.8", .9, "#6CBA5A") + L("M" + f(x - 1.2) + " " + f(y - 2.2) + " h2.4", .7, ROSE[0]); }
+  /* what is on the tiered stand, drawn small: a sandwich cut in a triangle, a wedge of cheese, a strawberry, grapes, an orange slice (two plates: three read as a tiered cake) */
+  function sandwich(x, y){ return FO("M" + f(x - 3.3) + " " + f(y) + " l3.3 -4.8 l3.3 4.8 z", "#FFF6DC", .7) + L("M" + f(x - 2.2) + " " + f(y - 1.4) + " h4.4", 1, "#6CBA5A") + L("M" + f(x - 1.4) + " " + f(y - 2.7) + " h2.8", .8, ROSE[0]); }
   function cheese(x, y){ return FO("M" + f(x - 2.6) + " " + f(y) + " l5.2 -1.4 v-2.2 l-5.2 1.6 z", "#F5C842", .7) + circ(x + .6, y - 1.4, .5, "#C9971C"); }
   function berry(x, y){ return FO("M" + f(x - 1.7) + " " + f(y - 2.4) + " q1.7 -1.2 3.4 0 q.2 2.6 -1.7 3.6 q-1.9 -1 -1.7 -3.6 z", "#E5484D", .6) + L("M" + f(x - 1) + " " + f(y - 2.8) + " h2", 1.1, "#4F9A52"); }
   function grapes(x, y){ return circ(x - 1.3, y - 1.4, 1.2, "#8E5BB0", .5) + circ(x + 1.1, y - 1.5, 1.2, "#8E5BB0", .5) + circ(x - .1, y - .3, 1.2, "#7A4A9C", .5); }
@@ -333,26 +334,22 @@ export function pack(T){
   var TB = { x: 1.9, y: 1.9, r: 1.24, z: 1.12 };
   var CLOTH = { x: TB.x, y: TB.y, rf: function(z){ return TB.r + .04 + (TB.z - z) * .12; } };
   /* the ride */
-  var RD = { x: 1.8, y: 1.8, r: 1.62, zp: .34 };
+  var RD = { x: 1.8, y: 1.8, r: 1.66, zp: .34 };
   function rpt(r, deg, z){ var c = P(RD.x, RD.y, z || 0), a = deg * Math.PI / 180; return [c[0] + Math.cos(a) * RX(r), c[1] + Math.sin(a) * RY(r)]; }
-  function rideCup(deg, c, hs, deco){
-    var a = (deg - 45) * Math.PI / 180, x = RD.x + Math.cos(a) * .98, y = RD.y + Math.sin(a) * .98, z = RD.zp, b = P(x, y, z), s = "";
-    var S = { x: x, y: y, rf: function(q){ var t = Math.max(0, Math.min(1, (q - z - .07) / .62)); return .3 + .32 * Math.pow(Math.sin(Math.PI / 2 * t), .7); } };
-    s += cyl(x, y, z, .48, z + .07, .48, c[2], c[1], c[2], { sw: 1.1, si: .8 });
-    var m = lv(S, z + .42), hx = m.x + hs * (m.rx - .8);
-    s += tube("M" + f(hx) + " " + f(m.y - 2.8) + " c" + f(hs * 6.6) + " -1.6 " + f(hs * 6.6) + " 6.2 " + f(hs * -.2) + " 5.4", 1.9, c[0], 2.2);
-    s += turned(S, z + .07, z + .69, [c[0], c[1], c[2]], { n: 8, sw: 1.4, si: 1, mid: deco ? deco(S, z + .07, z + .69) : "" });
-    var t = lv(S, z + .69);
-    s += ell(t.x, t.y + .5, t.rx * .82, t.ry * .82, c[3], .9);
-    /* the wheel you turn it with */
-    s += L("M" + f(t.x) + " " + f(t.y + 1.6) + " v-3", 2.6) + L("M" + f(t.x) + " " + f(t.y + 1.6) + " v-3", 1.1, "#D9DFE5") + ell(t.x, t.y - 1.8, 2.9, 1.6, MUST[0], .9);
+  /* one of its cups, big enough to sit in: c = [body, shade, rim, inside], hs: the handle's side, tooth: a tooth painted on its front */
+  function rideCup(deg, c, hs, deco, tooth){
+    var a = (deg - 45) * Math.PI / 180, x = RD.x + Math.cos(a) * 1.0, y = RD.y + Math.sin(a) * 1.0, z = RD.zp, zt = z + .8, b = P(x, y, z), s = "";
+    var S = { x: x, y: y, rf: function(q){ var t = Math.max(0, Math.min(1, (q - z - .07) / .73)); return .3 + .37 * Math.pow(Math.sin(Math.PI / 2 * t), .7); } };
+    s += cyl(x, y, z, .46, z + .07, .46, c[2], c[1], c[2], { sw: 1.1, si: .8 });
+    var m = lv(S, z + .5), hx = m.x + hs * (m.rx - 1);
+    s += tube("M" + f(hx) + " " + f(m.y - 3) + " c" + f(hs * 7.6) + " -1.8 " + f(hs * 7.6) + " 7 " + f(hs * -.2) + " 6", 2.1, c[0], 2.2);
+    s += turned(S, z + .07, zt, [c[0], c[1], c[2]], { n: 8, sw: 1.5, si: 1.1, mid: deco ? deco(S, z + .07, zt) : "" });
+    if (tooth){ var tc = spt(S, 90, z + .5); s += T.tinyTooth(tc[0], tc[1] + .6, .62, "#FFFDF6"); }
+    var t = lv(S, zt);
+    /* inside: the far wall, the floor in its shadow, and the wheel you turn it with */
+    s += ell(t.x, t.y + .5, t.rx * .82, t.ry * .82, c[1], .9) + ell(t.x, t.y + 1.5, t.rx * .56, t.ry * .5, c[3], 0);
+    s += L("M" + f(t.x) + " " + f(t.y + 2) + " v-3.6", 2.8) + L("M" + f(t.x) + " " + f(t.y + 2) + " v-3.6", 1.2, "#D9DFE5") + ell(t.x, t.y - 2, 3.1, 1.6, "#FFFDF6", .9);
     return '<g class="tp-cup" style="transform-origin:' + f(b[0]) + "px " + f(b[1]) + 'px">' + s + "</g>";
-  }
-  /* a string of pennants from the top of the pole (a) to a post (b) */
-  function bunting(a, b, sag){
-    var m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + sag], s = L("M" + f(a[0]) + " " + f(a[1]) + " Q" + f(m[0]) + " " + f(m[1]) + " " + f(b[0]) + " " + f(b[1]), .9, INK, .8), cols = [TEAL[0], MUST[0], ROSE[0], PLUM[0], MUST[0]];
-    [.16, .33, .5, .67, .84].forEach(function(t, i){ var u = 1 - t, x = u * u * a[0] + 2 * u * t * m[0] + t * t * b[0], y = u * u * a[1] + 2 * u * t * m[1] + t * t * b[1]; s += FO("M" + f(x - 2) + " " + f(y) + " h4 l-2 4.6 z", cols[i], .7); });
-    return s;
   }
 
   var yard = {
@@ -387,73 +384,60 @@ export function pack(T){
         s += miniPot(1.5, 1.42, TB.z, 1.08, [ROSE[0], ROSE[1], ROSE[0], K.gold]);
         s += teacup(1.08, 2.1, TB.z, .36, { body: PORC[0], shade: PORC[1], rim: "#FFFFFF", sau: TEAL[0], sauS: TEAL[1] }, { h: -1, tea: true });
         s += teacup(2.42, 1.2, TB.z, .36, { body: PORC[0], shade: PORC[1], rim: "#FFFFFF", sau: TEAL[0], sauS: TEAL[1] }, { h: 1, tea: true });
-        var SX = 2.28, SY = 2.28, tiers = [[TB.z + .1, .56], [TB.z + .56, .42], [TB.z + .98, .29]], top = P(SX, SY, TB.z + 1.42);
+        var SX = 2.28, SY = 2.28, tiers = [[TB.z + .12, .6], [TB.z + .74, .4]], top = P(SX, SY, TB.z + 1.24);
         s += L(T.seg(P(SX, SY, TB.z), top), 2.8) + L(T.seg(P(SX, SY, TB.z), top), 1.2, K.gold);
         tiers.forEach(function(q, j){
           var c = P(SX, SY, q[0]), rx = RX(q[1]), ry = RY(q[1]);
           s += ell(c[0], c[1] + 1.1, rx, ry, K.goldShade, 1) + ell(c[0], c[1], rx, ry, "#FFFDF6", 1) + ell(c[0], c[1], rx * .72, ry * .72, "#F1E9DA", 0);
-          if (j === 0) s += sandwich(c[0] - 4.4, c[1] + 1.2) + sandwich(c[0] + .4, c[1] + 2.8) + sandwich(c[0] + 4.6, c[1] + .8) + cheese(c[0] - .6, c[1] - 1.2);
-          else if (j === 1) s += cheese(c[0] - 2.8, c[1] + 1.4) + grapes(c[0] + 1.6, c[1] + 2) + orange(c[0] + 3, c[1] - .4);
-          else s += berry(c[0] - 1.5, c[1] + 2) + berry(c[0] + 1.7, c[1] + 1.6);
+          if (j === 0) s += sandwich(c[0] - 4.2, c[1] + 1.4) + sandwich(c[0] + 4.4, c[1] + 1.2) + berry(c[0] + .2, c[1] + 4.4);
+          else s += cheese(c[0] - 1.5, c[1] + 1.6) + grapes(c[0] + 2.4, c[1] + 1.4) + orange(c[0] + .4, c[1] - .6);
         });
         s += L("M" + f(top[0]) + " " + f(top[1]) + " m-2 -2.2 a2 2.2 0 1 0 4 0 a2 2.2 0 1 0 -4 0", 2.6) + L("M" + f(top[0]) + " " + f(top[1]) + " m-2 -2.2 a2 2.2 0 1 0 4 0 a2 2.2 0 1 0 -4 0", 1.1, K.gold);
         return s;
       },
       bits: function(){
-        var a = P(1.5, 1.42, TB.z + .8), b = P(2.28, 2.28, TB.z + 1.5), s = steam(a[0] + 8, a[1] - 6, .8);
+        var a = P(1.5, 1.42, TB.z + .8), b = P(2.28, 2.28, TB.z + 1.3), s = steam(a[0] + 8, a[1] - 6, .8);
         /* the butterfly */
         s += FO("M" + f(b[0] + 9) + " " + f(b[1] - 6) + " q-6.4 -6 -7 .4 q.6 4 7 -.4 z M" + f(b[0] + 9) + " " + f(b[1] - 6) + " q6.4 -6 7 .4 q-.6 4 -7 -.4 z", MUST[0], .9) + L("M" + f(b[0] + 9) + " " + f(b[1] - 8) + " v4.4", 1.3);
         return s;
       }
     },
     "teacup-ride": {
-      note: "A little fairground ride: three giant teacups on a striped turntable, a teapot on top of the pole, pennants and a gate", spot: [3.5, 3.5],
+      note: "A little fairground ride: three giant teacups on a striped turntable, a teapot on top of the pole, and a little gate", spot: [3.5, 3.5],
       egg: { n: "The spinning teacup ride", does: "the turntable spins and the cups whirl", say: "Round and round! I only get dizzy when I skip flossing." }, anim: "tp-pop 3.2s",
       move: { ".tp-spin": "tp-spin 1.6s linear 2", ".tp-cup": "tp-wiggle 1.6s ease-in-out 2" },
       draw: function(o){
         var n = o.night, sn = o.snow, c0 = P(RD.x, RD.y, 0), s = ell(c0[0] + 2, c0[1] + 1.4, RX(RD.r) + 5, RY(RD.r) + 2.4, "#1B2A3A", 0, .12), i;
         var cream = n ? "#EDE6DA" : "#FFF9EC";
-        /* the turntable: its skirt with a mustard line, its top striped in wedges (they turn) */
+        /* the turntable: its skirt trimmed with little pennants, its top striped in wedges (they turn) */
         s += cyl(RD.x, RD.y, 0, RD.r, RD.zp, RD.r, PLUM[0], PLUM[1], cream, { sw: 1.8 });
-        var sk = P(RD.x, RD.y, RD.zp * .5); s += L("M" + f(sk[0] - RX(RD.r)) + " " + f(sk[1]) + " A" + f(RX(RD.r)) + " " + f(RY(RD.r)) + " 0 0 0 " + f(sk[0] + RX(RD.r)) + " " + f(sk[1]), 1.4, MUST[0]);
+        for (i = 0; i < 13; i++){ var dg = 12 + i * 13; s += F(D2([rpt(RD.r, dg - 5, RD.zp - .03), rpt(RD.r, dg + 5, RD.zp - .03), rpt(RD.r, dg, .06)]), i % 2 ? cream : MUST[0]); }
         var wedges = "", R0 = RD.r - .1;
         for (i = 0; i < 12; i++){ var a0 = i * Math.PI / 6, a1 = (i + 1) * Math.PI / 6; wedges += '<path d="M0 0 L' + f3(Math.cos(a0) * R0) + " " + f3(Math.sin(a0) * R0) + " A" + R0 + " " + R0 + " 0 0 1 " + f3(Math.cos(a1) * R0) + " " + f3(Math.sin(a1) * R0) + ' Z" fill="' + (i % 2 ? cream : TEAL[0]) + '" stroke="' + INK + '" stroke-width=".6"/>'; }
         s += T.spinner([RD.x, RD.y, RD.zp], [1, 0, 0], [0, 1, 0], wedges + '<circle cx="0" cy="0" r="' + R0 + '" fill="none" stroke="' + INK + '" stroke-width="1"/>');
-        if (sn) s += ell.apply(null, P(RD.x - .5, RD.y - .5, RD.zp).concat([9, 3.2, "#FFFFFF", 0, .95]));
+        if (sn) s += ell.apply(null, P(RD.x + .9, RD.y + .2, RD.zp).concat([6, 2.2, "#FFFFFF", 0, .95]));
         /* the two cups at the back */
-        s += rideCup(214, [MUST[0], MUST[1], MUST[2], "#8A6418"], -1, cupBand("#FFFDF6", .52, .74));
-        s += rideCup(326, [ROSE[0], ROSE[1], ROSE[2], "#9A4A62"], 1, cupDots("#FFFDF6", 1.5));
+        s += rideCup(214, [MUST[0], MUST[1], MUST[2], "#8A6418"], -1, cupBand("#FFFDF6", .5, .74));
+        s += rideCup(326, [ROSE[0], ROSE[1], ROSE[2], "#9A4A62"], 1, cupDots("#FFFDF6", 1.7));
         /* the hub, the striped pole, the teapot on top */
-        s += cyl(RD.x, RD.y, RD.zp, .44, RD.zp + .2, .36, MUST[0], MUST[1], MUST[2], { sw: 1.3 });
-        s += cyl(RD.x, RD.y, RD.zp + .2, .14, 2.5, .14, cream, "#D9CDB8", cream, { sw: 1.4, open: true });
+        s += cyl(RD.x, RD.y, RD.zp, .4, RD.zp + .2, .32, MUST[0], MUST[1], MUST[2], { sw: 1.3 });
+        s += cyl(RD.x, RD.y, RD.zp + .2, .15, 2.5, .15, cream, "#D9CDB8", cream, { sw: 1.4, open: true });
         var pb = P(RD.x, RD.y, RD.zp + .2), ptp = P(RD.x, RD.y, 2.5), st = "", yy;
-        for (yy = pb[1] - 2.4; yy > ptp[1] + 2; yy -= 4.6) st += "M" + f(pb[0] - 1.9) + " " + f(yy) + " l3.8 -2.2 ";
+        for (yy = pb[1] - 2.4; yy > ptp[1] + 2; yy -= 4.6) st += "M" + f(pb[0] - 2) + " " + f(yy) + " l4 -2.2 ";
         s += L(st, 1.7, PLUM[0]);
-        s += cyl(RD.x, RD.y, 2.46, .4, 2.56, .4, MUST[0], MUST[1], MUST[2], { sw: 1.2 }) + miniPot(RD.x, RD.y, 2.56, 1.35, [TEAL[0], TEAL[1], TEAL[0], K.gold]);
-        var pt = P(RD.x, RD.y, 2.56 + .62 * 1.35); if (sn) s += ell(pt[0], pt[1] - 4.6, 3.6, 1.3, "#FFFFFF", 0); else s += steam(pt[0] + 9.4, pt[1] - 3, .62);
-        /* a post either side, pennants strung to them from the pole */
-        [180, 0].forEach(function(dg){
-          var a = rpt(1.5, dg, RD.zp), b = [a[0], a[1] - 1.5 * U];
-          s += L(T.seg(a, b), 3.4) + L(T.seg(a, b), 1.6, cream) + circ(b[0], b[1] - 1.6, 2.3, n ? K.litHot : MUST[0], 1) + bunting([ptp[0], ptp[1] - 1], [b[0], b[1] + .6], 7);
-        });
-        /* the cup in front */
-        s += rideCup(90, [TEAL[0], TEAL[1], TEAL[2], "#256E68"], 1, cupBoth(cupBand(PLUM[0], .56, .78), cupDots("#FFFDF6", 1.2)));
-        /* the rail on the right, and the gate on the left under its arch, a stone step below it */
-        var rail = [-6, 18, 42, 64], rd = "";
-        rail.forEach(function(dg){ var a = rpt(1.52, dg, RD.zp), b = rpt(1.52, dg, RD.zp + .56); s += L(T.seg(a, b), 2.8) + L(T.seg(a, b), 1.2, cream); });
-        var r0 = rpt(1.52, rail[0], RD.zp + .56), r1 = rpt(1.52, rail[3], RD.zp + .56);
-        rd = "M" + f(r0[0]) + " " + f(r0[1]) + " A" + f(RX(1.52)) + " " + f(RY(1.52)) + " 0 0 1 " + f(r1[0]) + " " + f(r1[1]);
-        s += tube(rd, 1.4, MUST[0], 1.8);
-        var g0 = rpt(1.52, 118, RD.zp), g1 = rpt(1.52, 154, RD.zp), h0 = [g0[0], g0[1] - .78 * U], h1 = [g1[0], g1[1] - .78 * U];
-        s += FO(D2([rpt(1.7, 120, 0), rpt(1.7, 152, 0), rpt(2.08, 148, 0), rpt(2.08, 124, 0)]), "#B9B2A6", 1.1) + FO(D2([rpt(1.7, 120, .13), rpt(1.7, 152, .13), rpt(2.08, 148, .13), rpt(2.08, 124, .13)]), sn ? "#FFFFFF" : "#E7DCC8", 1.1);
-        var pk = ""; [.2, .4, .6, .8].forEach(function(t){ var x = g0[0] + (g1[0] - g0[0]) * t, y = g0[1] + (g1[1] - g0[1]) * t; pk += "M" + f(x) + " " + f(y - .8) + " v-5.4 "; });
-        s += L(pk, 2.6) + L(pk, 1.1, cream) + tube("M" + f(g0[0]) + " " + f(g0[1] - 4.6) + " L" + f(g1[0]) + " " + f(g1[1] - 4.6), 1.1, cream, 1.6);
-        s += L(T.seg(g0, h0), 3.6) + L(T.seg(g0, h0), 1.8, PLUM[0]) + L(T.seg(g1, h1), 3.6) + L(T.seg(g1, h1), 1.8, PLUM[0]);
-        s += tube("M" + f(h0[0]) + " " + f(h0[1]) + " Q" + f((h0[0] + h1[0]) / 2) + " " + f((h0[1] + h1[1]) / 2 - 10) + " " + f(h1[0]) + " " + f(h1[1]), 1.8, PLUM[0], 2);
-        s += T.tinyTooth((h0[0] + h1[0]) / 2, (h0[1] + h1[1]) / 2 - 7.4, .5, "#FFFDF6");
+        s += cyl(RD.x, RD.y, 2.46, .42, 2.56, .42, MUST[0], MUST[1], MUST[2], { sw: 1.2 }) + miniPot(RD.x, RD.y, 2.56, 1.4, [TEAL[0], TEAL[1], TEAL[0], K.gold]);
+        var pt = P(RD.x, RD.y, 2.56 + .62 * 1.4); if (sn) s += ell(pt[0], pt[1] - 4.6, 3.6, 1.3, "#FFFFFF", 0); else s += steam(pt[0] + 9.8, pt[1] - 3, .62);
+        /* the cup in front, a tooth painted on it */
+        s += rideCup(90, [TEAL[0], TEAL[1], TEAL[2], "#256E68"], 1, cupBand(PLUM[0], .22, .84), true);
+        /* the little gate, on the ground at the front left: a stone step, two posts with a lamp on each, a picket gate */
+        var g0 = rpt(1.76, 121, 0), g1 = rpt(1.76, 151, 0), gh = .8 * U;
+        s += FO(D2([rpt(1.6, 118, 0), rpt(1.6, 154, 0), rpt(1.84, 152, 0), rpt(1.84, 120, 0)]), sn ? "#FFFFFF" : "#E7DCC8", 1.1);
+        var pk = ""; [.25, .5, .75].forEach(function(t){ var x = g0[0] + (g1[0] - g0[0]) * t, y = g0[1] + (g1[1] - g0[1]) * t; pk += "M" + f(x) + " " + f(y - 1) + " v-5.2 "; });
+        s += L(pk, 2.8) + L(pk, 1.3, cream) + tube("M" + f(g0[0]) + " " + f(g0[1] - 4.6) + " L" + f(g1[0]) + " " + f(g1[1] - 4.6), 1.2, cream, 1.6);
+        [g0, g1].forEach(function(g){ s += L("M" + f(g[0]) + " " + f(g[1]) + " v" + f(-gh), 4) + L("M" + f(g[0]) + " " + f(g[1]) + " v" + f(-gh), 2.2, PLUM[0]) + circ(g[0], g[1] - gh - 1.8, 2.4, n ? K.litHot : MUST[0], 1); });
         return s;
       },
-      lights: function(){ var a = rpt(1.5, 180, RD.zp), b = rpt(1.5, 0, RD.zp); return T.glowAt(a[0], a[1] - 1.5 * U - 1.6, 8) + T.glowAt(b[0], b[1] - 1.5 * U - 1.6, 8); },
+      lights: function(){ var a = rpt(1.76, 121, 0), b = rpt(1.76, 151, 0), gh = .8 * U; return T.glowAt(a[0], a[1] - gh - 1.8, 7) + T.glowAt(b[0], b[1] - gh - 1.8, 7); },
       bits: function(){
         var c = P(RD.x, RD.y, 1.0), w = "M" + f(c[0] - 27) + " " + f(c[1] - 4) + " q-5 7 2 13 M" + f(c[0] - 32) + " " + f(c[1] - 8) + " q-7 11 3 20 M" + f(c[0] + 27) + " " + f(c[1] + 3) + " q5 -7 -2 -13 M" + f(c[0] + 32) + " " + f(c[1] + 7) + " q7 -11 -3 -20";
         return L(w, 1.8, "#FFFFFF", .95) + L(w, .7, INK, .5) + T.dmStar(c[0] - 20, c[1] - 24, 3, "#FFF3C4", "") + T.dmStar(c[0] + 22, c[1] - 30, 2.6, "#FFFFFF", "");
@@ -520,7 +504,7 @@ export function pack(T){
         "</g>" +
         /* a wisp of steam */
         ln("M92 -24 q-4 -4.6 0 -9.2 q4 -4.6 0 -9.2", "#DCE8F0", 3.2, .9) + ln("M106 -22 q-3.4 -4 0 -8 q3.4 -4 0 -8", "#DCE8F0", 2.8, .9),
-      say: ["One lump or two? Neither. I'm a tooth.", "A cup on my head keeps my thoughts warm.", "Pinkies up! Well. I don't have pinkies."]
+      say: ["Tea's ready! I'm wearing it.", "A cup on my head keeps my thoughts warm.", "Pinkies up! Well. I don't have pinkies."]
     },
     "tea-cozy": {
       note: "A knitted tea cozy worn as a sweater and a hat in one: plum, cream, teal and mustard stripes, a pom-pom on top, his face through the hole",
