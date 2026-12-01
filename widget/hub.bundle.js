@@ -3431,6 +3431,7 @@ if (k === "suggest") loadScript(WIDGET + "ideas.js").then(open, open); else open
 }); });
 var t = $("[data-tour]", el); t.addEventListener("click", function(){ track("more:tour"); startTour(); });
 }
+window.shLoadIdeas = function(){ return loadScript(WIDGET + "ideas.js"); };
 function moreIdeas(body){
 var shut = function(){ body.innerHTML = '<p class="note">The idea board isn\'t open yet. For now, <b>Suggest something</b> (under More) reaches Sam.</p>'; };
 loadScript(WIDGET + "ideas.js").then(function(){

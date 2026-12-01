@@ -1546,7 +1546,10 @@
     var t = $("[data-tour]", el); t.addEventListener("click", function(){ track("more:tour"); startTour(); });
   }
   /* the idea board (widget/ideas.js, the same board as the dashboard's): it opens on this hub's ideas and the ones for
-     all hubs, and a new idea starts on this hub. Its server comes with the redesign's release (migration_v54). */
+     all hubs, and a new idea starts on this hub. Its server comes with the redesign's release (migration_v54). The
+     new-idea notice (widget/replies.js) fetches the same file through window.shLoadIdeas, so it comes once; its "See
+     the idea board" goes to #more/ideas, and the board opens on that idea (shIdeas.show). */
+  window.shLoadIdeas = function(){ return loadScript(WIDGET + "ideas.js"); };
   function moreIdeas(body){
     var shut = function(){ body.innerHTML = '<p class="note">The idea board isn\'t open yet. For now, <b>Suggest something</b> (under More) reaches Sam.</p>'; };
     loadScript(WIDGET + "ideas.js").then(function(){

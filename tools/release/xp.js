@@ -756,7 +756,28 @@ try {
   const si = num(`select admin_post_starter_idea(${S}, 'Number thirty-one', 'Build my own mock', 'Pick the lectures, how many and the time.', null, 'feature')`);
   const sn = anonJson(`get_ideas(null, 'new', null, null)`).ideas.find(x => x.id === si);
   ok(sn && sn.name === 'Number thirty-one' && sn.source === 'starter' && num(`select count(*) from ideas where id = ${si} and visitor_id is null`) === 1, 'a starter idea by Timmy\'s neighbor, with no visitor');
-  notes.push('the idea board: names, limits, filters and counts, votes, reports, statuses with Inbox notes, an author\'s delete that removes it completely, starter ideas');
+  /* the new-idea notice (migration_v107): the bootstrap's ideas_new, the newest three someone else posted in 14 days */
+  const fresh = v => (json(`get_widget_bootstrap_v2(${q(v)}, 'xh')`).ideas_new || []).map(x => x.title);
+  eq(fresh('idea-vis-3'), ['A sixth idea', 'Exam dates in my calendar', 'Another idea'],
+    'ideas_new: the newest three on the board, newest first; not the starter, the shipped one or the deleted ones');
+  eq(fresh('idea-vis-1'), ['Exam dates in my calendar'], 'not your own ideas');
+  sql(`insert into visitor_links (alias_id, primary_id) values ('idea-vis-1b', 'idea-vis-1') on conflict (alias_id) do update set primary_id = excluded.primary_id`);
+  eq(fresh('idea-vis-1b'), ['Exam dates in my calendar'], 'nor the ones from your linked device');
+  const nw = json(`get_widget_bootstrap_v2('idea-vis-3', 'xh')`).ideas_new;
+  ok(nw.length === 3 && nw.every(x => x.id && x.name && x.category && x.at && 'hub' in x && 'body' in x) && !/idea-vis-|visitor/.test(JSON.stringify(nw)),
+    'each with what the board shows everyone (id, title, details, name, hub, kind, when), never a visitor id');
+  const ed = num(`select id from ideas where title = 'Exam dates in my calendar'`);
+  anon(`select admin_set_idea(${S}, ${ed}, 'hide')`);
+  eq(fresh('idea-vis-1'), [], 'a hidden idea leaves it');
+  anon(`select admin_set_idea(${S}, ${ed}, 'restore')`);
+  anon(`select admin_set_idea(${S}, ${ed}, 'status', 'not-doing', 'Not this term')`);
+  eq(fresh('idea-vis-1'), [], 'so does one that won\'t be built');
+  anon(`select admin_set_idea(${S}, ${ed}, 'status', 'open', null)`);
+  sql(`update ideas set created_at = created_at - interval '15 days' where title = 'Another idea'`);
+  eq(fresh('idea-vis-3'), ['A sixth idea', 'Exam dates in my calendar'], 'and one more than 14 days old');
+  sql(`update ideas set created_at = created_at + interval '15 days' where title = 'Another idea'`);
+  raises(() => anon(`select sh_ideas_new('idea-vis-3')`), '42501', 'anon can\'t run sh_ideas_new');
+  notes.push('the idea board: names, limits, filters and counts, votes, reports, statuses with Inbox notes, an author\'s delete that removes it completely, starter ideas, the new-idea notice\'s list');
 
   /* ---------- 12. the bootstrap, the Dark Matter unlock and the boards ---------- */
   const b2v = json(`get_widget_bootstrap_v2('xp-B', 'xh')`);
@@ -1910,12 +1931,14 @@ try {
     const drop = (o, ks) => { const c = Object.assign({}, o); ks.forEach(k => delete c[k]); return c; };
     for (const [v, h] of [['xp-B', 'xh'], ['xp-L1', 'xm'], ['xp-none', 'xh']]) {
       const b1 = json(`get_widget_bootstrap(${q(v)}, ${q(h)})`), b2 = json(`get_widget_bootstrap_v2(${q(v)}, ${q(h)})`);
-      eq(Object.keys(b2).sort(), Object.keys(b1).concat(['shop', 'answers_id', 'answers_n', 'answers_part', 'name_custom']).filter((k, i, a) => a.indexOf(k) === i).sort(), `the bootstrap v2 for ${v} has v1's keys and the shop`);
-      eq(JSON.stringify(drop(b2, ['rank', 'pet_days', 'inbox', 'shop', 'answers_id', 'answers_n', 'answers_part', 'name_custom'])), JSON.stringify(drop(b1, ['rank', 'pet_days', 'inbox'])), `the bootstrap v2 for ${v}: v1's parts, the same values`);
+      eq(Object.keys(b2).sort(), Object.keys(b1).concat(['shop', 'answers_id', 'answers_n', 'answers_part', 'name_custom', 'ideas_new']).filter((k, i, a) => a.indexOf(k) === i).sort(), `the bootstrap v2 for ${v} has v1's keys and the shop`);
+      eq(JSON.stringify(drop(b2, ['rank', 'pet_days', 'inbox', 'shop', 'answers_id', 'answers_n', 'answers_part', 'name_custom', 'ideas_new'])), JSON.stringify(drop(b1, ['rank', 'pet_days', 'inbox'])), `the bootstrap v2 for ${v}: v1's parts, the same values`);
       // migration_v94: whether the name is one someone picked (visitor_names), so a linked device can drop its copy
       eq(b2.name_custom, num(`select count(*) from visitor_names where visitor_id = ${q(v)}`) > 0, `the bootstrap v2 for ${v} says whether its name was picked`);
       eq([b2.rank, b2.pet_days, b2.inbox], [json(`get_rank_profile_v2(${q(v)})`), json(`coalesce((select jsonb_agg(to_jsonb(pd) order by pd.d) from get_pet_days_v2(${q(v)}) pd), '[]'::jsonb)`),
         json(`coalesce((select jsonb_agg(to_jsonb(i) order by i.at desc) from get_my_inbox_v2(${q(v)}) i), '[]'::jsonb)`)], `the bootstrap v2 for ${v}: the v2 rank, Timmy's days and Inbox`);
+      // migration_v107: the new ideas for the new-idea notice
+      eq(b2.ideas_new, json(`sh_ideas_new(${q(v)})`), `the bootstrap v2 for ${v}: the new ideas (migration_v107)`);
     }
     // v94: a name picked, then "Go back to a random name": the linked device reads name_custom false and the random name
     anon(`select set_display_name('xp-NC', 'Count Plaqula')`);

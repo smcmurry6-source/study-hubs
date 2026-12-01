@@ -10,6 +10,10 @@ this folder (deleting the line: the note carries it) or just does it, if it's sm
 (`- [x] ... (#123)`); ticked lines are cleared the next time someone goes through the inbox. Anything left to do from a chat
 lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the-vault.md)). See [README](README.md).
 
+- [ ] **The Inbox's hub names are out of date** (2026-12-01, found building the new-idea notice): `HUB_NAME` in
+  `widget/replies.js` still lists the hubs of September (MSK Exam 3, Perio, GI...), so a reply to a report, a notice for a
+  hub or an idea's status note from Review of Systems is labeled `review-of-systems`. Use the page's own names instead (on
+  a hub `SH_HUB.name`, on the dashboard `SH_DASH_ART`'s, as `hubLabel()` in `widget/ideas.js` does) and drop the list.
 - [ ] **Read how the first 200-question mocks arrived** (2026-12-01, BUG-207's retest; any day from Wed Dec 2, once a few
   people have handed in Review of Systems' mock): a session's answers now go six at a time (`sessionPump` in
   `widget/v3.js`), so a mock of 200 should take about 7 s to arrive and none should time out. One query, alone, under
