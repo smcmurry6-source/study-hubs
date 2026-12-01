@@ -71,7 +71,7 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   [the sustainability task](../tasks/2026-11-22-sustainable-for-years.md)): boards stays live until about August 2028, and
   keeping every attempt for good the way other hubs do could fill the free database on its own. It keeps each person's
   latest state on each item, daily totals for XP, and recent attempts (about 30 days, for question health and paying once).
-  **Built (T-13, `migration_v105.sql`, on `main`; applied after its merge):** one answer path for every hub, and a list,
+  **Built (T-13, `migration_v105.sql`, on `main`; applied 2026-12-01):** one answer path for every hub, and a list,
   `rolling_hubs` (boards alone), whose answers over 30 days old the nightly job folds into `item_state` (a row a person an
   item) and `xp_daily` (a row a person a day), then deletes. Every number stays the same, the answer save still pays a first
   right answer once, and a new phone gets each item's spaced review from the bootstrap's `items`. How it works and what
