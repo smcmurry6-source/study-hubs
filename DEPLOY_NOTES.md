@@ -52,7 +52,11 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   left-side head and neck (the face, the ear, the V3 figure's mandible with its teeth, down to the clavicle), the muscles with
   their fibers and the triangles' floors. The kit gained `tube()` (nerves and vessels as shaded tubes with cut ends) and skin,
   cartilage and bone-depth colors. The three profile views now say "Left side" (a face to the left shows the left side; they
-  said right). **Films**: the incisive foramen between the apices
+  said right). **Then the neck's bones** (Sam: "still looks wonky. Particularly the shape and positioning of the bones"): the
+  clavicle shorter and S-curved, its sternal end on the manubrium, ending at the acromion and the scapula's spine over the
+  shoulder (the trapezius's front edge on its lateral third, its fibers down that edge); the hyoid's body, greater and lesser
+  horns; the mastoid behind the ear; the skull drawn faintly (`--rsf-ghost`), so the condyle sits in its fossa under the
+  zygomatic arch; the upper teeth in a Class I occlusion; the larynx's cartilages and the trachea under the straps. **Films**: the incisive foramen between the apices
   and the film 41 mm long (`rdMaxAnt`); the zygomatic U over M1-M2, the zygoma's border running back from it, the hamulus apart
   from the tuberosity (`rdMaxMolar`); a 2.3 mm canal and a 3 mm mental foramen (`rdMand`); the cone cut at a round PID's 70 mm
   (`rdErrors`); the palate, air band and ghosting on the panoramics (`rdPano`). **Teeth**: in `widget/teeth.js` (shared: it

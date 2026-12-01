@@ -61,6 +61,11 @@ check-in hours: its entry in `hubs.js`.
   question's stem (`.qfig:not(.qfig-after)`), so counting the nerves at an opening never answers a picture question; any
   figure whose contents would give an answer away can use the same class. `hnNeck` borrows `hnItf`'s mandible (scaled and
   turned, with its teeth), so a change to that jaw's shape shows in both. A profile with the face to the left is the left side.
+  Its bones were redrawn again the same day (Sam: "still looks wonky. Particularly the shape and positioning of the bones"):
+  the skull behind the face is a faint "ghost" (`--rsf-ghost` in `shared.mjs`, lighter in dark mode), placed by hand around
+  the drawn face and the mandible's condyle, not measured; the maxillary teeth are set from the mandibular ones
+  (`teethRows()`), so moving the jaw moves both rows. The clavicle is drawn the textbooks' way, the shoulder turned a little
+  toward us so the posterior triangle's base shows; a true side view would shorten it to a few centimeters.
 - **Art, its own** ([every-hub-gets-its-own-art](../rules/every-hub-gets-its-own-art.md)), in `tools/figures/site/`: violet
   (`#6b46a8`, a hue no other hub has); the emblem is a checklist on a clipboard with a molar in front; the masthead is a desk
   with a heart chart and a lungs chart on the wall, a lightbox holding a periapical film, books, a molar model, a stethoscope,

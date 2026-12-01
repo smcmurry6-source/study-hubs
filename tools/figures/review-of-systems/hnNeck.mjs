@@ -2,21 +2,39 @@
 // the viewer's left), the skin and platysma taken off the neck, with its triangles shaded and lettered as the notes bound
 // them. The anterior triangle (the midline, the mandible's lower border, the SCM's front edge) split by the digastric and
 // the omohyoid's superior belly into the submandibular, submental, carotid and muscular triangles; the posterior triangle
-// (the SCM's back edge, the trapezius's front edge, the clavicle) split by the omohyoid's inferior belly into the occipital
-// and supraclavicular triangles. The face, the ear and the mandible (drawn as if seen through the cheek) are there to
-// orient by; the muscles and bones that bound the triangles are drawn, not lettered; inside the triangles only the muscles
-// of their floors are drawn, under the tint (nothing the questions ask about: no gland, vessel or nerve).
+// (the SCM's back edge, the trapezius's front edge, the clavicle's middle third) split by the omohyoid's inferior belly into
+// the occipital and supraclavicular triangles. The face, the ear and the skull and jaw (drawn as if seen through the skin)
+// are there to orient by; the muscles and bones that bound the triangles are drawn, not lettered; inside the triangles only
+// the muscles of their floors and the larynx and trachea under the strap muscles are drawn, under the tint (nothing the
+// questions ask about: no gland, vessel or nerve).
 // Sources: Gray's Anatomy (41st ed.) and Netter's Atlas of Human Anatomy, the triangles of the neck and the muscles of the
-// neck in lateral view (the SCM from the mastoid to the manubrium and the clavicle's medial third, the digastric's two
-// bellies meeting at the hyoid, the posterior belly from the mastoid notch, the anterior to the digastric fossa beside the
-// symphysis, the omohyoid's tendon under the SCM at about the cricoid, its inferior belly across the lower posterior
-// triangle to the scapula, the trapezius to the clavicle's lateral third; the floors: the mylohyoid and hyoglossus, the
-// thyrohyoid and the constrictors, the infrahyoid strap muscles over the larynx, the splenius, levator scapulae and
-// scalenes); the mandible's shape and the condyle in front of the tragus from the same; proportions schematic. Refined
-// 2026-12-01: the digastric's anterior belly runs up to the mandible, so the submandibular and submental triangles reach
-// the jaw, and the digastric and omohyoid are drawn under the SCM, which covers them (Gray's; Netter's). Redrawn
+// neck in lateral view (the SCM from the mastoid process and the superior nuchal line's lateral half to the manubrium and
+// the clavicle's medial third, by a rounded sternal and a broad clavicular head; the trapezius from the superior nuchal
+// line and the external occipital protuberance to the clavicle's lateral third, the acromion and the scapula's spine, its
+// front edge meeting the SCM's back edge at the occiput; the digastric's posterior belly from the mastoid notch, passing
+// just below the angle of the mandible, to its tendon held to the hyoid where the body meets the greater horn, the
+// anterior belly to the digastric fossa beside the symphysis; the omohyoid's superior belly from the hyoid's body, its
+// tendon under the SCM at about the cricoid, its inferior belly across the posterior triangle a couple of centimeters
+// above the clavicle and under the trapezius to the scapula; the floors: the mylohyoid and hyoglossus, the thyrohyoid and
+// the constrictors, the infrahyoid strap muscles over the larynx, the splenius, levator scapulae and scalenes); Gray's,
+// osteology, for the bones' shapes: the hyoid's body, greater horn ending in a tubercle and lesser horn at their junction,
+// its greater horn's tip in the carotid triangle; the clavicle's enlarged sternal end, its shaft, its flattened acromial end
+// with the conoid tubercle beneath, the acromioclavicular joint, the acromion and the spine of the scapula; the skull's side
+// (norma lateralis): the zygomatic arch over the coronoid process, from the zygoma back to the articular eminence and the
+// glenoid fossa that holds the condyle in front of the ear, the mastoid process behind and below the ear canal, the external
+// occipital protuberance; the mandible's mental foramen below the second premolar and its oblique line; the levels from the
+// notes (the hyoid at C3, the thyroid cartilage at C4-C5, the cricoid at C6). The mandible is the V3 figure's (hnItf.mjs:
+// an adult's, the ramus about 60 mm, the gonial angle about 120°), the teeth from the tooth library (widget/teeth.js) in a
+// Class I occlusion (the maxillary canine in the embrasure between the mandibular canine and first premolar). The view is
+// the textbooks' side view, the shoulder turned a little toward us so the clavicle shows its length; proportions schematic.
+// Refined 2026-12-01: the digastric's anterior belly runs up to the mandible, so the submandibular and submental triangles
+// reach the jaw, and the digastric and omohyoid are drawn under the SCM, which covers them (Gray's; Netter's). Redrawn
 // 2026-12-01 (Sam: "hard to orient yourself"): the whole head and neck in profile, the face, the ear and the mandible, the
-// muscles drawn with their fibers.
+// muscles drawn with their fibers. Redrawn again the same day (Sam: "still looks wonky. Particularly the shape and
+// positioning of the bones"): the bones to their real shapes and places (the clavicle shorter, S-curved, ending at the
+// acromion over the shoulder; the hyoid's body and horns; the mastoid behind the ear; the skull faintly, so the condyle
+// sits in its fossa under the zygomatic arch; the upper teeth in occlusion; the manubrium), the trapezius's fibers running
+// down its front edge, the larynx's cartilages and the trachea under the strap muscles.
 import { svg, label, note, smooth, P, r1, TEETH, lineTooth } from "./shared.mjs";
 
 /* a muscle as a band: a center line and a half-width (a number, or a function of 0..1 along it) */
@@ -55,94 +73,186 @@ function muscle(d, o = {}){
 }
 
 /* the mandible: the V3 figure's adult mandible (hnItf.mjs: the ramus about 60 mm, the gonial angle about 120°, drawn at
-   2.4 px a mm), brought to this figure's 1.3 px a mm and turned 6.6° about the condyle, as the head is held a little
-   extended; its teeth from the tooth library, the canine back to the third molar */
+   2.4 px a mm), brought to this figure's 1.3 px a mm and turned 6.6° about the condyle, so its occlusal plane lies level;
+   its teeth from the tooth library, the canine back to the third molar, the maxillary ones in a Class I occlusion */
 const MAND_ITF = [[80, 166], [72, 184], [66, 206], [70, 224], [86, 238], [130, 237], [180, 232], [226, 224], [250, 219], [268, 214],
   [281, 205], [287, 192], [292, 172], [298, 150], [304, 130], [310, 110], [316, 94], [322, 84], [336, 78], [342, 68], [338, 60],
   [330, 58], [322, 60], [318, 68], [314, 80], [302, 90], [292, 95], [278, 92], [266, 82], [255, 67], [249, 84], [244, 106],
   [240, 128], [236, 146], [229, 158], [220, 162], [180, 163], [130, 163], [92, 164]];
-const MS = 0.558, MA = -6.6, MC = [334, 58], MT = [212, 56];
+const MS = 0.558, MA = -6.6, MC = [334, 58], MT = [212, 56], K = 2.4;
 const mXf = ([x, y]) => { const t = MA * Math.PI / 180, dx = (x - MC[0]) * MS, dy = (y - MC[1]) * MS;
   return [MT[0] + dx * Math.cos(t) - dy * Math.sin(t), MT[1] + dx * Math.sin(t) + dy * Math.cos(t)]; };
+const IN_MAND = `translate(${MT[0]} ${MT[1]}) rotate(${MA}) scale(${MS}) translate(${-MC[0]} ${-MC[1]})`;
+
+/* the teeth, in the V3 figure's frame: the mandibular ones on the crest (their necks at y 162), the maxillary ones moved
+   distally half a tooth (the canine over the mandibular canine and first premolar's embrasure), their cusps reaching about
+   a millimeter past the mandibular ones' */
+function teethRows(){
+  const low = ["manM3", "manM2", "manM1", "manP2", "manP1", "manC"], XT = TEETH.XT, lows = [];
+  let x = 208;
+  low.forEach((t, i) => { if (i) x -= (XT[low[i - 1]].cw + XT[t].cw) / 2 * K; lows.push([t, x, 162 - XT[t].ch * K]); });
+  /* the mandibular cusp line, mesial to distal, to read the occlusal level under each maxillary tooth */
+  const line = lows.slice().reverse();
+  const tipAt = (cx) => { for (let i = 0; i < line.length - 1; i++) { const [, x0, y0] = line[i], [, x1, y1] = line[i + 1];
+    if (cx <= x1) return y0 + (y1 - y0) * Math.max(0, (cx - x0) / (x1 - x0)); } return line[line.length - 1][2]; };
+  let out = "";
+  const crest = [];
+  for (const [t, cx] of lows) out += lineTooth(t, cx, 162, K, { root: 3 }).svg;
+  let ux = line[0][1] + XT.manC.cw / 2 * K;               // the maxillary canine over the mandibular C-P1 embrasure
+  const ups = [];
+  ["maxC", "maxP1", "maxP2", "maxM1", "maxM2", "maxM3"].forEach((t, i, a) => { if (i) ux += (XT[a[i - 1]].cw + XT[t].cw) / 2 * K; ups.push([t, ux]); });
+  for (const [t, cx] of ups) {
+    const cej = tipAt(cx) + 1.1 * K - XT[t].ch * K;
+    out += lineTooth(t, cx, cej, K, { upper: true, root: 3 }).svg;
+    crest.push([cx, cej - 1.5 * K]);
+  }
+  return { svg: out, crest, last: ups[ups.length - 1] };
+}
 
 export default function(){
   CLIPS = 0;
   /* the outline of the head, neck and shoulder in profile, the face to the left (the top of the head runs off the page) */
   const skin = smooth([[86, -4], [80, 8], [82, 18], [70, 38], [56, 58], [42, 74], [44, 81], [52, 85], [64, 88], [61, 100],
     [64, 112], [60, 122], [66, 133], [60, 150], [64, 166], [78, 178], [98, 194], [116, 204], [128, 210], [132, 224], [133, 236],
-    [136, 250], [139, 280], [142, 320], [140, 360], [136, 424], [404, 424], [404, 292], [370, 276], [342, 246], [326, 200],
-    [318, 150], [320, 118], [332, 92], [342, 62], [342, 30], [328, 0], [316, -4]], true);
-  /* the neck's window, the skin taken off: under the mandible from the chin to the angle, behind the ear to the mastoid,
-     along the skull's base to the nape, down the back of the neck and the shoulder, along the clavicle, up the front */
-  const win = smooth([[80, 176], [110, 168], [138, 162], [163, 155], [185, 147], [193, 140], [214, 122], [240, 108], [266, 100],
-    [300, 98], [321, 112], [318, 150], [326, 200], [342, 246], [370, 276], [404, 292], [404, 300], [380, 293], [344, 299],
-    [300, 306], [250, 312], [200, 318], [152, 324], [142, 320], [139, 280], [136, 250], [133, 236], [132, 224], [128, 210],
-    [116, 204], [98, 194]], true);
-  const mand = smooth(MAND_ITF.map(mXf), true);
-  const teethTypes = ["manM3", "manM2", "manM1", "manP2", "manP1", "manC"];
-  let tx = 208, teeth = "";
-  teethTypes.forEach((t, i) => { if (i) tx -= (TEETH.XT[teethTypes[i - 1]].cw + TEETH.XT[t].cw) / 2 * 2.4; teeth += lineTooth(t, tx, 162, 2.4, { root: 3 }).svg; });
-  teeth = `<g transform="translate(${MT[0]} ${MT[1]}) rotate(${MA}) scale(${MS}) translate(${-MC[0]} ${-MC[1]})">${teeth}</g>`;
-  const mastoid = smooth([[236, 82], [250, 84], [254, 98], [248, 110], [240, 102]], true);
-  const clav = smooth([[150, 319], [200, 312], [250, 306], [300, 300], [344, 293], [380, 285], [384, 293], [346, 304], [302, 311], [252, 317], [202, 323], [152, 330]], true);
-  const hyoid = smooth([[138, 202], [158, 200], [178, 192], [181, 197], [160, 208], [140, 211]], true);
-  /* the larynx under the strap muscles: the thyroid cartilage's lamina and prominence, the cricoid */
-  const thyroid = smooth([[134, 222], [152, 218], [170, 220], [174, 234], [168, 248], [140, 252], [135, 240]], true);
-  const cricoid = smooth([[139, 256], [160, 256], [168, 264], [142, 266]], true);
+    [136, 250], [139, 280], [142, 320], [140, 360], [136, 424], [398, 424], [386, 356], [372, 316], [354, 284], [337, 250],
+    [325, 200], [319, 150], [321, 118], [332, 92], [342, 62], [342, 30], [328, 0], [316, -4]], true);
 
-  /* the muscles that bound the triangles */
-  const scm = smooth([[232, 106], [222, 140], [210, 178], [194, 218], [178, 256], [162, 290], [150, 320], [162, 322], [168, 300],
-    [172, 318], [202, 316], [204, 296], [216, 266], [230, 226], [244, 184], [254, 140], [258, 102], [246, 98]], true);
-  const trap = smooth([[278, 98], [296, 140], [310, 186], [322, 232], [332, 270], [338, 294], [380, 286], [404, 290], [404, 284],
-    [370, 274], [342, 244], [326, 198], [318, 150], [321, 112], [300, 98]], true);
-  const digPost = [[238, 114], [218, 138], [196, 160], [176, 182], [162, 194]];
-  const digAnt = [[146, 197], [122, 186], [102, 176], [90, 170]];
-  const omoSup = [[144, 212], [156, 227], [168, 242], [182, 258]];
-  const omoInf = [[212, 262], [256, 268], [298, 275], [342, 285]];
-  const wPost = (t) => 3 + 3.2 * Math.sin(Math.PI * t), wAnt = (t) => 2.4 + 2.8 * Math.sin(Math.PI * t), wInf = (t) => 3.6 + 1.4 * Math.sin(Math.PI * t);
-  const dPost = P(bandPts(digPost, wPost)), dAnt = P(bandPts(digAnt, wAnt)), oSup = P(bandPts(omoSup, 4.2)), oInf = P(bandPts(omoInf, wInf));
-  /* the digastric's intermediate tendon, held to the hyoid by its fibrous loop */
-  const tdn = "M163 193Q154 200 145 197";
+  /* the teeth and the maxilla's alveolar crest over them (into this figure's frame) */
+  const T = teethRows();
+  const crest = T.crest.map(mXf), tub = mXf([T.last[1] + TEETH.XT.maxM3.cw / 2 * K + 10, T.crest[5][1] + 6]);
+  /* the skull, faint, as if seen through the skin: the forehead, the nasal bones and the nose's bony opening, the maxilla
+     down to the crest over the teeth and its tuberosity, up to the zygoma; under the zygomatic arch the infratemporal fossa;
+     the articular eminence, the glenoid fossa over the condyle, the ear canal's floor, the mastoid process, the occipital
+     bone's underside to the external occipital protuberance, and the back of the skull */
+  const skull = smooth([[96, -12], [92, -2], [87, 7], [90, 19], [84, 29], [74, 40], [81, 46], [86, 56], [88, 68], [86, 78], [80, 85],
+    [76, 88], [81, 91], [83, 98], [86, 102], ...crest.map((p) => [p[0], p[1] - 0.6]), tub, [160, 98], [156, 88], [150, 80],
+    [158, 72], [176, 66], [192, 61], [198, 58], [204, 51], [211, 50], [217, 54], [221, 60], [228, 63], [234, 68], [240, 80],
+    [245, 92], [249, 96], [254, 92], [261, 80], [268, 72], [284, 73], [304, 72], [318, 68], [329, 62], [335, 44], [335, 24],
+    [331, 6], [324, -12]], true);
+  /* the orbit's opening, in front of the lateral orbital rim */
+  const orbit = smooth([[95, 4], [108, -1], [120, 1], [125, 12], [125, 24], [121, 33], [112, 39], [101, 39], [94, 33], [91, 22], [92, 12]], true);
+  /* the zygoma and the zygomatic arch: the frontal process up the orbit's lateral rim, the body under the orbit, the arch
+     back to its root over the articular eminence (over the coronoid process, which passes under it) */
+  const zyg = smooth([[121, -2], [126, 10], [126, 23], [121, 33], [112, 39], [106, 41], [110, 51], [118, 63], [126, 74], [138, 76],
+    [150, 71], [168, 65], [186, 61], [197, 58], [201, 53], [196, 50], [176, 50], [154, 48], [145, 40], [139, 26], [134, 12], [130, 0]], true);
+  /* the window under the arch into the infratemporal fossa, between the coronoid and the condyle */
+  const itf = smooth([[171, 66], [186, 62], [197, 59], [205, 63], [206, 72], [201, 81], [190, 85], [178, 80], [171, 72]], true);
+
+  const mand = smooth(MAND_ITF.map(mXf), true);
+  const mentalF = mXf([137, 199]);
+  const oblique = smooth([[236, 150], [228, 168], [214, 184], [192, 194], [168, 199]].map(mXf));
+  const mastoid = smooth([[236, 64], [242, 78], [246, 90], [249, 97], [254, 94], [260, 82], [266, 70], [258, 63]], true);
+
+  /* the hyoid: its body at the front, the greater horn back and up to its tubercle, the lesser horn at their junction */
+  const hyoid = smooth([[140, 197], [137.5, 205], [139, 212], [146, 214.5], [154, 211], [162, 205.5], [172, 200.5], [181, 196],
+    [187, 193], [191.5, 190.5], [193.5, 187], [191.5, 183.5], [187.5, 183], [184, 185], [177, 189], [168, 193.5], [159, 196.5],
+    [150, 197], [144, 196]], true);
+  const lesser = smooth([[151, 197.5], [152.5, 191.5], [155.5, 190.5], [157, 196.5]], true);
+  /* the clavicle: the enlarged sternal end, the shaft, the flattened acromial end with the conoid tubercle beneath; past the
+     acromioclavicular joint the acromion and the spine of the scapula running back under the trapezius; the manubrium */
+  const clav = smooth([[150, 308], [158, 302.5], [170, 301.5], [184, 303], [200, 300.5], [222, 297], [246, 293], [268, 288.5],
+    [284, 284.5], [295, 281], [300, 282], [301, 289], [299, 295.5], [289, 298], [280, 300.5], [274, 303], [268, 302], [250, 306.5],
+    [226, 310.5], [204, 314.5], [188, 318.5], [176, 324], [164, 326.5], [153, 323.5], [148, 316]], true);
+  const acrom = smooth([[303.5, 281.5], [316, 278.5], [330, 281], [338, 287], [352, 294], [364, 301], [366, 307], [360, 309],
+    [346, 302.5], [334, 298], [322, 299], [306, 297], [303, 290]], true);
+  const manub = smooth([[147, 321], [156, 319], [166, 319], [166, 340], [163, 360], [146, 360], [147, 340]], true);
+  /* the larynx and trachea under the strap muscles: the thyroid cartilage (its lamina, the prominence in front, the
+     superior horn up toward the hyoid's, the inferior horn on the cricoid), the cricoid (its narrow arch in front, its
+     lamina behind), the tracheal rings */
+  const thyroid = smooth([[136, 219], [148, 216.5], [162, 216], [170, 213.5], [176, 205], [179, 199], [182.5, 200], [180.5, 208],
+    [177, 217], [175, 234], [173, 250], [171.5, 259], [168, 258.5], [166, 252.5], [153, 250.5], [141, 252], [136.5, 244],
+    [134, 232], [133.5, 224]], true);
+  const cricoid = smooth([[139, 255], [152, 254], [162, 250], [167, 241], [176, 240], [178.5, 252], [176.5, 267], [161, 269.5],
+    [148, 265.5], [140, 262]], true);
+  let rings = "";
+  for (let i = 0; i < 6; i++) { const y = 274 + i * 8.2, x0 = 141.5 + (y - 270) * 0.22;
+    rings += `<rect class="rsf-cart" x="${r1(x0)}" y="${r1(y)}" width="27" height="5.2" rx="2.6"/>`; }
+
+  /* the window, the skin taken off the neck: under the mandible from the chin to the angle, up behind the ramus to the ear
+     lobe and the mastoid, along the skull's base to the nape, down the back of the neck, along the scapula's spine, the
+     acromion and the clavicle, over the manubrium, up the front */
+  const win = smooth([[80, 176], [110, 168], [138, 162], [163, 155], [185, 146], [193, 139], [206, 122], [222, 108], [236, 100],
+    [249, 96], [262, 81], [272, 74], [290, 74], [312, 70], [330, 64], [352, 70], [352, 150], [362, 250], [380, 296], [372, 306],
+    [346, 299], [322, 290], [300, 288], [272, 294], [240, 300], [200, 307], [168, 312], [152, 318], [140, 322], [139, 280],
+    [136, 250], [133, 236], [132, 224], [128, 210], [116, 204], [98, 194]], true);
+
+  /* the muscles that bound the triangles: the SCM (from the mastoid and the nuchal line to the manubrium by its rounded
+     sternal head and to the clavicle's medial third by its broad clavicular head), the trapezius (its front edge from the
+     occiput to the clavicle's lateral third, behind it to the acromion, the spine and the back of the neck) */
+  const scm = smooth([[248, 95], [256, 85], [264, 75], [276, 73], [285, 75], [275, 110], [263, 148], [249, 186], [236, 222],
+    [223, 256], [212, 284], [205, 302], [190, 305], [177, 308], [174, 297], [170, 289], [165, 300], [159, 315], [150, 321],
+    [153, 300], [160, 278], [168, 258], [184, 222], [200, 186], [214, 152], [226, 124], [236, 104]], true);
+  const trap = smooth([[289, 74], [293, 110], [292, 160], [287, 210], [279, 250], [270, 280], [263, 294], [280, 289],
+    [300, 284], [324, 285], [350, 296], [372, 306], [390, 300], [372, 200], [356, 100], [346, 64], [330, 63], [312, 69]], true);
+  const digPost = [[240, 97], [223, 116], [205, 139], [186, 164], [168, 190]];
+  const digAnt = [[160, 195], [138, 189], [114, 180], [90, 172]];
+  const omoSup = [[146, 214], [160, 228], [174, 242], [190, 254], [204, 259]];
+  const omoInf = [[206, 259], [226, 259], [246, 264], [264, 272], [282, 285]];
+  const wPost = (t) => 3 + 3.4 * Math.sin(Math.PI * t), wAnt = (t) => 2.4 + 2.8 * Math.sin(Math.PI * t), wInf = (t) => 3.4 + 1.4 * Math.sin(Math.PI * t);
+  const dPost = P(bandPts(digPost, wPost)), dAnt = P(bandPts(digAnt, wAnt)), oSup = P(bandPts(omoSup, 4)), oInf = P(bandPts(omoInf, wInf));
+  /* the digastric's intermediate tendon, held to the hyoid by its fibrous loop where the body meets the greater horn */
+  const tdn = "M166 192Q157 196 150 194";
   const tendon = `<path d="${tdn}" fill="none" stroke="var(--rsf-musc-line)" stroke-width="3.4" stroke-linecap="round"/>` +
-    `<path d="${tdn}" fill="none" stroke="var(--rsf-bone-hi)" stroke-width="2" stroke-linecap="round"/>`;
+    `<path d="${tdn}" fill="none" stroke="var(--rsf-bone-hi)" stroke-width="2" stroke-linecap="round"/>` +
+    `<path d="M153.5 191.5Q151 196.5 154.5 199" fill="none" stroke="var(--rsf-musc-line)" stroke-width="1"/>`;
 
   /* the triangles (each drawn under its boundary muscles, which hide its edges) */
-  const A = [[88, 174], [138, 163], [176, 152], [192, 142], [210, 130], [226, 122], [214, 138], [194, 160], [176, 180], [164, 190], [150, 194], [126, 184], [104, 176]];
-  const B = [[72, 176], [92, 176], [110, 184], [132, 196], [148, 202], [136, 208], [128, 210], [116, 204], [98, 194]];
-  const C = [[224, 130], [214, 160], [204, 192], [192, 224], [180, 252], [168, 240], [158, 226], [148, 212], [156, 202], [170, 190], [190, 170], [208, 150]];
-  const D = [[132, 214], [146, 216], [160, 232], [176, 254], [180, 258], [170, 276], [160, 298], [150, 322], [142, 320], [139, 280], [136, 250], [133, 236], [132, 224]];
-  const E = [[262, 98], [254, 140], [244, 184], [230, 226], [218, 256], [212, 258], [256, 264], [298, 270], [340, 279], [332, 266], [322, 232], [310, 186], [296, 140], [278, 98]];
-  const F = [[212, 266], [206, 290], [202, 318], [250, 311], [300, 305], [344, 298], [340, 289], [298, 280], [256, 273]];
+  const A = [[84, 172], [110, 166], [140, 158], [166, 150], [190, 138], [208, 130], [205, 138], [186, 164], [168, 190], [160, 195],
+    [138, 189], [114, 180], [90, 172]];
+  const B = [[70, 172], [90, 172], [114, 180], [138, 189], [158, 197], [146, 205], [124, 214], [96, 200], [72, 184]];
+  const C = [[230, 110], [205, 139], [186, 164], [168, 190], [158, 199], [148, 212], [160, 228], [174, 242], [190, 254], [204, 259],
+    [212, 236], [226, 196], [238, 156], [244, 118]];
+  const D = [[124, 212], [146, 213], [160, 228], [174, 242], [190, 254], [204, 259], [192, 290], [170, 314], [156, 324], [136, 330],
+    [132, 280], [128, 240]];
+  const E = [[272, 78], [298, 76], [300, 130], [296, 190], [288, 240], [281, 278], [264, 272], [246, 264], [226, 259], [212, 262],
+    [222, 226], [236, 186], [250, 140], [262, 100]];
+  const F = [[212, 262], [226, 259], [246, 264], [264, 272], [282, 285], [278, 296], [262, 296], [232, 301], [204, 306], [198, 298], [206, 280]];
 
   /* the floors of the triangles: the mylohyoid and hyoglossus, the thyrohyoid and constrictors, the strap muscles over the
-     larynx, the splenius, levator scapulae and scalenes */
+     larynx and trachea, the splenius, levator scapulae and scalenes */
   const floor = (pts, angle, gap) => muscle(smooth(pts, true), { angle, gap, op: 0.6, noEdge: true });
   const floors =
-    floor([[80, 176], [140, 162], [192, 142], [226, 120], [206, 152], [168, 196], [130, 198], [90, 186]], 54, 5) +
-    floor([[150, 208], [196, 160], [228, 124], [220, 170], [202, 224], [186, 258], [160, 228]], 4, 5) +
-    `<path class="rsf-cart" d="${thyroid}"/><path class="rsf-cart" d="${cricoid}"/>` +
-    floor([[126, 214], [148, 212], [170, 244], [184, 260], [166, 294], [154, 326], [140, 300], [132, 246]], 86, 4.5) +
+    floor([[78, 174], [140, 158], [192, 136], [212, 128], [200, 150], [172, 192], [130, 200], [86, 188]], 54, 5) +
+    floor([[150, 208], [190, 168], [232, 108], [244, 118], [222, 190], [204, 262], [160, 232]], 4, 5) +
+    `<path class="rsf-cart" d="${cricoid}"/><path class="rsf-cart" d="${thyroid}"/>` +
+    `<path d="${smooth([[169, 219], [160, 233], [150, 247]])}" fill="none" stroke="var(--rsf-cart-line)" stroke-width="1" stroke-linecap="round"/>` + rings +
+    floor([[124, 212], [148, 212], [176, 244], [206, 262], [190, 300], [160, 330], [136, 330], [130, 246]], 86, 4.5) +
     /* the posterior triangle's floor, one sheet: the splenius above, the levator scapulae and the scalenes below */
-    floor([[262, 100], [300, 98], [312, 166], [324, 226], [330, 246], [344, 300], [300, 310], [244, 316], [198, 322], [214, 250], [236, 200], [254, 150]], 108, 5);
+    floor([[258, 90], [290, 74], [304, 120], [298, 200], [288, 262], [276, 304], [200, 312], [214, 262], [236, 200], [252, 140]], 108, 5);
 
   const defs = `<clipPath id="__U__win"><path d="${win}"/></clipPath><clipPath id="__U__skin"><path d="${skin}"/></clipPath>`;
+  const ghost = `<g style="opacity:var(--rsf-ghost)"><path class="rsf-bone" d="${skull}" stroke-width="1.1"/>` +
+    `<path class="rsf-bone-lo" d="${orbit}" opacity=".7"/><path d="${orbit}" fill="none" stroke="var(--rsf-bone-line)" stroke-width="1"/>` +
+    `<path class="rsf-pit" d="${itf}" opacity=".32"/></g>`;
+  const zygoma = `<path class="rsf-bone" d="${zyg}" style="opacity:var(--rsf-ghost)" stroke="none"/><path d="${zyg}" fill="none" stroke="var(--rsf-bone-line)" stroke-width="1.1" stroke-linejoin="round" opacity=".8"/>` +
+    `<path d="${smooth([[201, 51], [222, 48], [242, 53]])}" fill="none" stroke="var(--rsf-bone-line)" stroke-width="1" style="opacity:var(--rsf-ghost)" stroke-linecap="round"/>`;
   const body = defs +
     `<path class="rsf-skin" d="${skin}"/>` +
-    `<g clip-path="url(#__U__skin)"><g clip-path="url(#__U__win)"><path d="${win}" fill="var(--rsf-fill)"/>` + floors +
+    `<g clip-path="url(#__U__skin)">` + ghost +
+    `<g clip-path="url(#__U__win)"><path d="${win}" fill="var(--rsf-fill)"/>` + floors +
     /* the tints, over the floors */
     `<g opacity=".72"><path class="rsf-r-a" d="${P(A)}"/><path class="rsf-r-e" d="${P(B)}"/><path class="rsf-r-d" d="${P(C)}"/>` +
     `<path class="rsf-r-b" d="${P(D)}"/><path class="rsf-r-c" d="${P(E)}"/><path class="rsf-r-f" d="${P(F)}"/></g>` +
-    /* the boundary muscles: the trapezius behind, the digastric and omohyoid under the SCM */
-    muscle(trap, { angle: 64, gap: 4.5 }) +
+    /* the boundary muscles: the digastric and omohyoid under the trapezius and the SCM */
     muscle(dPost, { along: [digPost, wPost], n: 3 }) + muscle(dAnt, { along: [digAnt, wAnt], n: 3 }) + tendon +
-    muscle(oSup, { along: [omoSup, 4.2], n: 3 }) + muscle(oInf, { along: [omoInf, wInf], n: 3 }) +
-    muscle(scm, { angle: 112, gap: 4 }) +
-    `<path d="${smooth([[162, 322], [168, 300], [172, 318]])}" fill="none" stroke="var(--rsf-musc-line)" stroke-width="1.1"/>` +
-    `</g></g>` +
-    `<path d="${win}" fill="none" stroke="var(--rsf-skin-line)" stroke-width="1.4" clip-path="url(#__U__skin)"/>` +
-    /* the bones: the clavicle, the hyoid, the mastoid behind the ear, the mandible and its teeth through the cheek */
-    `<path class="rsf-bone" d="${clav}"/><path class="rsf-bone" d="${hyoid}"/><path class="rsf-bone" d="${mastoid}"/>` +
-    `<path class="rsf-bone" d="${mand}"/>` + teeth +
+    muscle(oSup, { along: [omoSup, 4], n: 3 }) + muscle(oInf, { along: [omoInf, wInf], n: 3 }) +
+    muscle(trap, { angle: 96, gap: 4.5 }) +
+    muscle(scm, { angle: 111, gap: 4 }) +
+    `<path d="${smooth([[177, 308], [174, 297], [170, 289], [165, 300], [159, 315]])}" fill="none" stroke="var(--rsf-musc-line)" stroke-width="1.1"/>` +
+    `</g>` +
+    `<path d="${win}" fill="none" stroke="var(--rsf-skin-line)" stroke-width="1.4"/>` +
+    /* the shoulder under the skin: the deltoid's front and back edges below the clavicle, the acromion and the spine */
+    `<path d="${smooth([[272, 305], [275, 330], [281, 356]])}" fill="none" stroke="var(--rsf-skin-line)" stroke-width="1.2" stroke-linecap="round"/>` +
+    `<path d="${smooth([[352, 307], [349, 331], [343, 356]])}" fill="none" stroke="var(--rsf-skin-line)" stroke-width="1.2" stroke-linecap="round"/>` +
+    /* the bones that bound the triangles: the manubrium, the clavicle and acromion, the hyoid, the mastoid, the mandible
+       with its teeth, the zygoma and its arch over the coronoid */
+    `<path class="rsf-bone" d="${manub}"/><path class="rsf-bone" d="${acrom}"/><path class="rsf-bone" d="${clav}"/>` +
+    `<path class="rsf-bone" d="${hyoid}"/><path class="rsf-bone" d="${lesser}"/>` + tendon +
+    `<path class="rsf-bone" d="${mastoid}"/>` +
+    `<path class="rsf-bone" d="${mand}"/>` +
+    `<path d="${oblique}" fill="none" stroke="var(--rsf-bone-line)" stroke-width="1" stroke-linecap="round"/>` +
+    `<ellipse class="rsf-pit" cx="${r1(mentalF[0])}" cy="${r1(mentalF[1])}" rx="2.4" ry="1.8" opacity=".75"/>` +
+    `<g transform="${IN_MAND}">${T.svg}</g>` + zygoma + `</g>` +
     /* the face: the ear (the canal behind the tragus), the eye and brow, the nostril and the lips */
     `<path class="rsf-skin" d="${smooth([[218, 34], [226, 16], [244, 10], [260, 18], [266, 36], [264, 56], [256, 74], [248, 88], [242, 100], [232, 102], [226, 94], [224, 82], [218, 70], [216, 52]], true)}"/>` +
     `<path d="${smooth([[230, 26], [246, 20], [256, 34], [254, 54], [246, 72], [236, 84]])}" fill="none" stroke="var(--rsf-skin-line)" stroke-width="1.3" stroke-linecap="round"/>` +
@@ -156,16 +266,16 @@ export default function(){
     `<path class="rsf-ink" d="${skin}" stroke-width="1.4"/>` +
     note(14, 18, "Left side", { anchor: "start" });
   const labels =
-    label("A", 150, 175, 150, 175, { noLead: true }) +
-    label("B", 108, 190, 50, 222) +
-    label("C", 184, 216, 184, 216, { noLead: true }) +
-    label("D", 156, 266, 156, 266, { noLead: true }) +
-    label("E", 280, 196, 280, 196, { noLead: true }) +
-    label("F", 262, 290, 262, 290, { noLead: true });
+    label("A", 144, 172, 144, 172, { noLead: true }) +
+    label("B", 108, 188, 50, 222) +
+    label("C", 171, 222, 171, 222, { noLead: true }) +
+    label("D", 151, 250, 151, 250, { noLead: true }) +
+    label("E", 268, 196, 268, 196, { noLead: true }) +
+    label("F", 236, 285, 236, 285, { noLead: true });
   return {
     id: "hnNeck", lec: "hn-neck",
     title: "The triangles of the neck",
-    caption: "The neck: triangles, root, viscera and autonomics: the left side of the head and neck, facing left, the skin and platysma taken off the neck, its triangles shaded between the muscles and bones that bound them (the SCM, the trapezius, the digastric, the omohyoid, the mandible, the hyoid and the clavicle). Schematic.",
+    caption: "The neck: triangles, root, viscera and autonomics: the left side of the head and neck, facing left, the skin and platysma taken off the neck, its triangles shaded between the muscles and bones that bound them (the SCM, the trapezius, the digastric, the omohyoid, the mandible, the hyoid and the clavicle); the skull and jaw drawn as if seen through the skin. Schematic.",
     svg: svg(400, 356, "A side view of the head and neck, the face to the left, with the neck's muscles drawn and six triangles between them shaded and lettered A to F.", body + labels),
     key: [
       ["A", "Submandibular triangle: between the mandible and the digastric's two bellies (the submandibular gland, the facial artery and vein, nodes)"],
