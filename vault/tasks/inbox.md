@@ -60,6 +60,12 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   items in a classmate's practice test in Sam's Drive. It is a classmate's study material, not a graded quiz, so no rule is
   broken, but the hub's sources are meant to give topics, not items. Reword them in new wording (ids and keys kept), or
   leave them?
+- [ ] **Review of Systems' figures, after the first set** (2026-12-01, the figures PR): the figures show only under a lecture's
+  notes (`figByLec`); none sits inline next to its paragraph yet (`FIG_PLACE`, `PLACE` in
+  `tools/figures/review-of-systems/index.mjs`). Each figure has about two picture questions; more could use the same
+  drawings (each has three to eight lettered parts). The anomalies figure's molar pulps are thin. The Y line of Ennis and
+  paralleling against bisecting aren't drawn. The figures aren't anima figures, so the engine's Zoom button doesn't
+  reach them: the three molar relationships are small at 390 px.
 - [x] **The dashboard's progress ring reads only this device's copy of the hub** (2026-11-24, found fixing BUG-107; done
   in #564: the bootstrap brought no answers to the dashboard, which asked for no hub, so it now asks for the open tab's hub
   when this device has none of it, and draws the ring from those answers):
