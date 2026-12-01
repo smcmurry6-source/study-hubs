@@ -8,7 +8,10 @@
 // over a root; the canal a dark band between two thin radiopaque lines, below the molar apices, running forward to the
 // mental foramen; the external oblique ridge running down and forward from the ramus, higher on the film than the
 // mylohyoid ridge, which runs down and forward near the molar apices; the submandibular fossa a sparse, darker area below
-// the mylohyoid ridge); the teeth from the tooth library (widget/teeth.js).
+// the mylohyoid ridge); the teeth from the tooth library (widget/teeth.js). Refined 2026-12-01: the canal drawn about 2.3 mm
+// wide inside its cortical lines (CBCT studies of the canal: about 2-3 mm across) and a little lower, below the molar
+// apices; the mental foramen about 3.3 by 3 mm, between the premolars (radiographic studies: a mean of about 3-4 mm, most
+// often below the second premolar or between the two; the notes say "below or between the premolars").
 import { svg, film, filmTooth, bone, label, note, D, smooth } from "./shared.mjs";
 
 export default function(){
@@ -44,14 +47,14 @@ export default function(){
   /* the ridges and the canal */
   const eor = smooth([[-10, 50], [14, 66], [40, 82], [76, 96], [112, 108], [140, 116]]);
   const mhr = smooth([[-10, 114], [40, 126], [90, 140], [140, 156], [170, 166]]);
-  const canalMid = [[-10, 150], [40, 160], [90, 170], [140, 176], [176, 178], [196, 176]];
+  const canalMid = [[-10, 157], [40, 167], [90, 177], [140, 183], [176, 184], [196, 180]];
   const canal = smooth(canalMid);
-  const mf = { x: 199, y: 175 };
+  const mf = { x: 199, y: 177 };
   const mol = `<rect width="${W2}" height="${H}" fill="${D.soft}"/><path d="M0 0H${W2}V10H0Z" fill="${D.air}"/>` +
     bone(boneM, [-10, crest - 10, W2 + 10, H + 10], 3011) +
     `<path d="${fossa}" fill="#141414" opacity=".5"/>` +
-    `<path d="${canal}" fill="none" stroke="#c4c4c4" stroke-width="10" opacity=".75"/><path d="${canal}" fill="none" stroke="#262626" stroke-width="7"/>` +
-    `<ellipse cx="${mf.x}" cy="${mf.y}" rx="8" ry="7" fill="#232323"/>` +
+    `<path d="${canal}" fill="none" stroke="#c4c4c4" stroke-width="19" opacity=".75"/><path d="${canal}" fill="none" stroke="#2c2c2c" stroke-width="15" opacity=".88"/>` +
+    `<ellipse cx="${mf.x}" cy="${mf.y}" rx="11" ry="10" fill="#232323"/>` +
     p28.svg + p29.svg + m30.svg + m31.svg +
     /* the ridges over the roots: on a film densities add, so a ridge shows where it crosses a root too */
     `<path d="${eor}" fill="none" stroke="#e2e2e2" stroke-width="6" opacity=".55"/>` +
@@ -61,11 +64,11 @@ export default function(){
   const body = film(x1, top, W1, H, inc, { n: 1 }) + film(x2, top, W2, H, mol, { n: 2 }) +
     lab("A", x1, [gt.x - 8, gt.y + 6], [x1 + 30, yB]) +
     lab("B", x1, [gt.x, gt.y], [x1 + 88, yB]) +
-    lab("C", x2, [mf.x + 4, mf.y + 3], [x2 + 214, yB]) +
-    lab("D", x2, [60, 163], [x2 + 70, yB]) +
+    lab("C", x2, [mf.x + 5, mf.y + 4], [x2 + 214, yB]) +
+    lab("D", x2, [60, 171], [x2 + 70, yB]) +
     lab("E", x2, [16, 67], [x2 + 34, yT]) +
     lab("F", x2, [150, 159], [x2 + 150, yB]) +
-    lab("G", x2, [26, 168], [x2 + 18, yB]) +
+    lab("G", x2, [14, 187], [x2 + 18, yB]) +
     note(x1 + W1 / 2, top - 8, "Incisors", { anchor: "middle" }) +
     note(x2 + W2 - 2, top - 8, "Right molars · mesial →", { anchor: "end" });
   return {

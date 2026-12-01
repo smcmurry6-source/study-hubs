@@ -51,6 +51,41 @@ export function note(x, y, text, o = {}){
   return `<text class="rsf-note${o.cls ? " " + o.cls : ""}" x="${r1(x)}" y="${r1(y)}"${o.anchor ? ` text-anchor="${o.anchor}"` : ""}>${esc(text)}</text>`;
 }
 
+/* ---------- nerves and vessels as tubes ----------
+   tube(pts, w, o): a nerve (o.kind "nv", the default), an artery ("ar") or a vein ("vn") along a smooth path through pts
+   (px), w px wide: its fill edged in a darker line, with a thin highlight along the side toward the light (the top left), so
+   it reads as round. o.taper: the width at the end, as a fraction of w. o.cut: "start", "end" or "both": that end is cut
+   across and shows its cross-section (a nerve cut where it left the brain, a stump); other ends are rounded. */
+export function tube(pts, w, o = {}){
+  const kind = o.kind || "nv", c = TEETH.dense(pts, false, 8), n = c.length;
+  const len = [0]; for (let i = 1; i < n; i++) len.push(len[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]));
+  const tot = len[n - 1] || 1, w1 = w * (o.taper == null ? 1 : o.taper);
+  const cutS = o.cut === "start" || o.cut === "both", cutE = o.cut === "end" || o.cut === "both";
+  const L = [], R = [], H = [], T = [], N = [], HW = [];
+  for (let i = 0; i < n; i++) {
+    const a = c[Math.max(0, i - 1)], b = c[Math.min(n - 1, i + 1)];
+    let dx = b[0] - a[0], dy = b[1] - a[1]; const m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
+    const hw = (w + (w1 - w) * len[i] / tot) / 2, nx = -dy, ny = dx;
+    T.push([dx, dy]); N.push([nx, ny]); HW.push(hw);
+    L.push([c[i][0] + nx * hw, c[i][1] + ny * hw]); R.push([c[i][0] - nx * hw, c[i][1] - ny * hw]);
+    const s = nx + ny < 0 ? 1 : -1;                     /* the side facing up and left */
+    H.push([c[i][0] + s * nx * hw * 0.42, c[i][1] + s * ny * hw * 0.42]);
+  }
+  /* a rounded end: a half circle from one side to the other around the end's point (dir 1 the end, -1 the start) */
+  const cap = (i, dir) => { const out = [], p = c[i], [tx, ty] = T[i], [nx, ny] = N[i], hw = HW[i];
+    for (let j = 1; j < 8; j++) { const t = Math.PI * j / 8, cs = Math.cos(t), sn = Math.sin(t);
+      out.push([p[0] + dir * (nx * cs + tx * sn) * hw, p[1] + dir * (ny * cs + ty * sn) * hw]); }
+    return out; };
+  /* the outline: down the left side, around the end, back up the right side, around the start */
+  const endCap = cutE ? [] : cap(n - 1, 1), startCap = cutS ? [] : cap(0, -1);
+  const outline = L.concat(endCap, R.slice().reverse(), startCap);
+  const ell = (i) => { const [tx, ty] = T[i], a = Math.atan2(ty, tx) * 180 / Math.PI;
+    return `<ellipse class="rsf-${kind}-cut" cx="${r1(c[i][0])}" cy="${r1(c[i][1])}" rx="${r1(Math.max(0.6, HW[i] * 0.42))}" ry="${r1(HW[i])}" transform="rotate(${r1(a)} ${r1(c[i][0])} ${r1(c[i][1])})"/>`; };
+  const i0 = Math.round(n * 0.12), i1 = Math.max(i0 + 2, Math.round(n * 0.88));
+  const hi = w >= 2.2 ? `<path class="rsf-tube-hi" stroke-width="${r1(Math.max(0.5, w * 0.2))}" d="${P(H.slice(i0, i1), true)}"/>` : "";
+  return `<path class="rsf-${kind}" d="${P(outline)}"/>` + hi + (cutS ? ell(0) : "") + (cutE ? ell(n - 1) : "");
+}
+
 /* ---------- the film ---------- */
 /* film(x, y, w, h, inner): a film's window, rounded, dark, with its contents softened. inner is drawn in the film's own
    coordinates (0,0 at its top left) and clipped to it. A dot marks the embossed identification dot's corner when asked. */
@@ -120,15 +155,24 @@ export function baseCss(){
   --rsf-ink:#3b2e3a;--rsf-mute:#7d6f7a;--rsf-paper:#ffffff;--rsf-fill:#f3eef2;--rsf-line:#cbbfc8;
   --rsf-lab:#6b46a8;--rsf-lab-ink:#ffffff;
   --rsf-a:#d9ecff;--rsf-b:#ffe6c9;--rsf-c:#dcf3e3;--rsf-d:#f8dbe6;--rsf-e:#ece3fb;--rsf-f:#fff3c4;
-  --rsf-bone:#efe6d4;--rsf-bone-line:#b8a988;--rsf-nerve:#d6a316;--rsf-art:#c4242a;--rsf-vein:#2f6fb8;--rsf-musc:#e7b5ae;--rsf-musc-line:#b6786f;--rsf-gland:#f1d48a}
+  --rsf-bone:#efe6d4;--rsf-bone-line:#b8a988;--rsf-nerve:#d6a316;--rsf-art:#c4242a;--rsf-vein:#2f6fb8;--rsf-musc:#e7b5ae;--rsf-musc-line:#b6786f;--rsf-gland:#f1d48a;
+  --rsf-nerve-line:#8a6408;--rsf-nerve-cut:#f5dc86;--rsf-art-line:#7c1015;--rsf-art-cut:#ec9a9c;--rsf-vein-line:#1c4a80;
+  --rsf-bone-hi:#fbf7ee;--rsf-bone-lo:#d9cbab;--rsf-hole-ink:#1f181b;--rsf-skin:#f6e2d4;--rsf-skin-line:#c49a84;
+  --rsf-cart:#e2eaf0;--rsf-cart-line:#8fa2b2;--rsf-neural:#f4ede6;--rsf-hi:.55;--rsf-ghost:.5}
 :root[data-theme="dark"] .rsf{--rsf-ink:#f5f2f4;--rsf-mute:#b8b0b6;--rsf-paper:#262426;--rsf-fill:#2f2c2f;--rsf-line:#5d575c;
   --rsf-lab:#b9a2ec;--rsf-lab-ink:#111111;
   --rsf-a:#1f3550;--rsf-b:#4a3420;--rsf-c:#1d3a29;--rsf-d:#4a2333;--rsf-e:#352a4f;--rsf-f:#4a3f18;
-  --rsf-bone:#4a4436;--rsf-bone-line:#8f8466;--rsf-nerve:#f2c14e;--rsf-art:#f0727a;--rsf-vein:#7fb2ef;--rsf-musc:#6e3f39;--rsf-musc-line:#c98b81;--rsf-gland:#7a6420}
+  --rsf-bone:#4a4436;--rsf-bone-line:#8f8466;--rsf-nerve:#f2c14e;--rsf-art:#f0727a;--rsf-vein:#7fb2ef;--rsf-musc:#6e3f39;--rsf-musc-line:#c98b81;--rsf-gland:#7a6420;
+  --rsf-nerve-line:#9a7414;--rsf-nerve-cut:#fde6a4;--rsf-art-line:#a33a41;--rsf-art-cut:#f8b8bb;--rsf-vein-line:#3d6fa8;
+  --rsf-bone-hi:#5e5746;--rsf-bone-lo:#3a3529;--rsf-hole-ink:#141012;--rsf-skin:#4d3b33;--rsf-skin-line:#a07e6c;
+  --rsf-cart:#3b4752;--rsf-cart-line:#8798a8;--rsf-neural:#5c5552;--rsf-hi:.3;--rsf-ghost:.36}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rsf{--rsf-ink:#f5f2f4;--rsf-mute:#b8b0b6;--rsf-paper:#262426;--rsf-fill:#2f2c2f;--rsf-line:#5d575c;
   --rsf-lab:#b9a2ec;--rsf-lab-ink:#111111;
   --rsf-a:#1f3550;--rsf-b:#4a3420;--rsf-c:#1d3a29;--rsf-d:#4a2333;--rsf-e:#352a4f;--rsf-f:#4a3f18;
-  --rsf-bone:#4a4436;--rsf-bone-line:#8f8466;--rsf-nerve:#f2c14e;--rsf-art:#f0727a;--rsf-vein:#7fb2ef;--rsf-musc:#6e3f39;--rsf-musc-line:#c98b81;--rsf-gland:#7a6420}}
+  --rsf-bone:#4a4436;--rsf-bone-line:#8f8466;--rsf-nerve:#f2c14e;--rsf-art:#f0727a;--rsf-vein:#7fb2ef;--rsf-musc:#6e3f39;--rsf-musc-line:#c98b81;--rsf-gland:#7a6420;
+  --rsf-nerve-line:#9a7414;--rsf-nerve-cut:#fde6a4;--rsf-art-line:#a33a41;--rsf-art-cut:#f8b8bb;--rsf-vein-line:#3d6fa8;
+  --rsf-bone-hi:#5e5746;--rsf-bone-lo:#3a3529;--rsf-hole-ink:#141012;--rsf-skin:#4d3b33;--rsf-skin-line:#a07e6c;
+  --rsf-cart:#3b4752;--rsf-cart-line:#8798a8;--rsf-neural:#5c5552;--rsf-hi:.3;--rsf-ghost:.36}}
 .rsf .rsf-ink{fill:none;stroke:var(--rsf-ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .rsf .rsf-thin{fill:none;stroke:var(--rsf-ink);stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
 .rsf .rsf-dash{fill:none;stroke:var(--rsf-mute);stroke-width:1.2;stroke-dasharray:4 3;stroke-linecap:round}
@@ -142,6 +186,19 @@ export function baseCss(){
 .rsf .rsf-nerve{fill:none;stroke:var(--rsf-nerve);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .rsf .rsf-art{fill:none;stroke:var(--rsf-art);stroke-width:2.6;stroke-linecap:round}
 .rsf .rsf-hole{fill:var(--rsf-ink);opacity:.82}
+.rsf .rsf-pit{fill:var(--rsf-hole-ink)}
+.rsf .rsf-nv{fill:var(--rsf-nerve);stroke:var(--rsf-nerve-line);stroke-width:.9;stroke-linejoin:round}
+.rsf .rsf-nv-cut{fill:var(--rsf-nerve-cut);stroke:var(--rsf-nerve-line);stroke-width:.8}
+.rsf .rsf-ar{fill:var(--rsf-art);stroke:var(--rsf-art-line);stroke-width:.9;stroke-linejoin:round}
+.rsf .rsf-ar-cut{fill:var(--rsf-art-cut);stroke:var(--rsf-art-line);stroke-width:.8}
+.rsf .rsf-vn{fill:var(--rsf-vein);stroke:var(--rsf-vein-line);stroke-width:.9;stroke-linejoin:round}
+.rsf .rsf-vn-cut{fill:var(--rsf-vein);stroke:var(--rsf-vein-line);stroke-width:.8}
+.rsf .rsf-tube-hi{fill:none;stroke:#ffffff;stroke-linecap:round;opacity:var(--rsf-hi)}
+.rsf .rsf-skin{fill:var(--rsf-skin);stroke:var(--rsf-skin-line);stroke-width:1.3;stroke-linejoin:round}
+.rsf .rsf-cart{fill:var(--rsf-cart);stroke:var(--rsf-cart-line);stroke-width:1.1;stroke-linejoin:round}
+.rsf .rsf-neural{fill:var(--rsf-neural);stroke:var(--rsf-mute);stroke-width:1}
+.rsf .rsf-fiber{fill:none;stroke:var(--rsf-musc-line);stroke-width:.7;stroke-linecap:round;opacity:.5}
+.rsf .rsf-bone-hi{fill:var(--rsf-bone-hi)}.rsf .rsf-bone-lo{fill:var(--rsf-bone-lo)}
 .rsf .rsf-note{fill:var(--rsf-mute);font-size:12px;font-weight:700;letter-spacing:.02em}
 .rsf .rsf-note.rsf-note-ink{fill:var(--rsf-ink)}
 .rsf .rsf-lab .rsf-disc{fill:var(--rsf-lab)}
@@ -153,6 +210,9 @@ export function baseCss(){
 .rsf .rsf-lab-film .rsf-lead{stroke:#f6f6f6;stroke-width:1.4;paint-order:stroke}
 .rsf .rsf-lab-film .rsf-dot{fill:#f6f6f6;stroke:#111;stroke-width:.8}
 .rsf .rsf-film-edge{fill:none;stroke:var(--rsf-line);stroke-width:1.2}
+/* what passes through a figure's openings (its nerves and vessels), hidden while the figure sits above a question's stem so
+   it can't answer the question; shown under the notes and in the explanation after answering */
+.qfig:not(.qfig-after) .rsf .rsf-contents{display:none}
 `;
 }
 

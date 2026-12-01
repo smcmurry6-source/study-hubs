@@ -6,7 +6,10 @@
 // anatomy" (the zygomatic process a U-shaped radiopacity over the first and second molar apices, its lower border the
 // zygoma running posteriorly; the coronoid process a triangular radiopacity, apex up and forward, over the tuberosity
 // region, moving down as the mouth opens; the hamulus a thin hook just behind the tuberosity; the sinus floor a thin
-// radiopaque line that dips between the roots); the teeth from the tooth library (widget/teeth.js).
+// radiopaque line that dips between the roots); the teeth from the tooth library (widget/teeth.js). Refined 2026-12-01:
+// the U moved back over the first and second molars and the zygoma's lower border now runs back and up from the U's
+// distal arm (dentalcare CE601, "Normal anatomical landmarks"; Radiopaedia, "Maxillary sinus"); the hamulus drawn apart
+// from the tuberosity, with soft tissue between (dentalcare CE601).
 import { svg, film, filmTooth, bone, label, note, D, smooth } from "./shared.mjs";
 
 export default function(){
@@ -18,18 +21,20 @@ export default function(){
   const t2 = filmTooth("maxM2", 110, cej + 1, k, { upper: true, mirror: true });
   const crest = cej - 1.5 * k;
   /* the bone above the crest, ending distally in the tuberosity's rounded bulge (its cortex drawn after) */
-  const tubOut = [[78, crest + 2], [62, crest + 6], [44, crest + 4], [30, crest - 8], [22, crest - 26], [20, crest - 50]];
-  const bonePath = `M20 -10H${W + 10}V${crest + 6}` + `C${W - 10} ${crest + 6} 262 ${crest + 9} 258 ${crest}` +
+  const tubOut = [[78, crest + 2], [62, crest + 6], [48, crest + 4], [40, crest - 8], [32, crest - 26], [30, crest - 50]];
+  const bonePath = `M30 -10H${W + 10}V${crest + 6}` + `C${W - 10} ${crest + 6} 262 ${crest + 9} 258 ${crest}` +
     `C254 ${crest + 9} 216 ${crest + 9} 212 ${crest}` + `C206 ${crest + 9} 146 ${crest + 9} 142 ${crest}` +
-    `C136 ${crest + 9} 84 ${crest + 9} 78 ${crest + 2}` + smooth(tubOut).replace(/^M[^L]*L/, "L") + "L20 -10Z";
+    `C136 ${crest + 9} 84 ${crest + 9} 78 ${crest + 2}` + smooth(tubOut).replace(/^M[^L]*L/, "L") + "L30 -10Z";
   /* the sinus: dark over the roots, its floor a thin cortex dipping between the first molar's roots */
   const floorPts = [[70, 16], [96, 34], [122, 42], [146, 44], [162, 52], [180, 45], [206, 38], [234, 30], [262, 26], [W + 10, 24]];
   const sinus = smooth(floorPts.concat([[W + 10, -10], [70, -10], [62, 0]]), true);
   const sinusFloor = smooth(floorPts);
-  /* the zygomatic process: a U of cortex over the first molar, the zygoma's lower border running back (left) from it */
-  const U = smooth([[140, -10], [146, 18], [160, 40], [176, 44], [192, 34], [202, 12], [206, -10]]);
-  const zyg = `<path d="M-10 6C40 10 100 16 142 4L140 -10H-10Z" fill="#a3a3a3" opacity=".75"/>` +
-    `<path d="M-10 6C40 10 100 16 142 4" fill="none" stroke="${D.cortex}" stroke-width="3"/>`;
+  /* the zygomatic process: a U of cortex over the first and second molars, the zygoma's lower border running back (left)
+     and up from the U's distal arm, a broad opacity above it */
+  const U = smooth([[115, -10], [121, 18], [135, 40], [151, 44], [167, 34], [177, 12], [181, -10]]);
+  const zygB = "M126 32C96 27 40 20 -10 16";
+  const zyg = `<path d="${zygB}L-10 -10H122Z" fill="#a3a3a3" opacity=".72"/>` +
+    `<path d="${zygB}" fill="none" stroke="${D.cortex}" stroke-width="3"/>`;
   /* the hamulus: a thin hook just behind and below the tuberosity */
   const ham = `<path d="M16 ${crest - 62}C14 ${crest - 40} 15 ${crest - 22} 22 ${crest - 6}C25 ${crest - 1} 21 ${crest + 2} 17 ${crest - 4}C11 ${crest - 22} 10 ${crest - 44} 12 ${crest - 62}Z" fill="${D.cortex}" opacity=".9"/>`;
   /* the coronoid process: a triangle, apex up and forward, from below the film over the tuberosity */
@@ -46,9 +51,9 @@ export default function(){
   const lab = (L, p, t) => label(L, p[0], p[1], t[0], t[1], { film: true });
   const body = film(fx, fy, W, H, inner, { n: 1 }) +
     lab("A", g(244, 22), [fx + W + 28, fy + 22]) +
-    lab("B", g(191, 36), [fx + W + 28, fy + 74]) +
-    lab("C", g(66, 10), [fx - 28, fy + 14]) +
-    lab("D", g(34, crest - 22), [fx - 28, fy + 100]) +
+    lab("B", g(166, 36), [fx + W + 28, fy + 74]) +
+    lab("C", g(80, 26), [fx - 28, fy + 14]) +
+    lab("D", g(44, crest - 22), [fx - 28, fy + 100]) +
     lab("E", g(16, crest - 40), [fx - 28, fy + 56]) +
     lab("F", g(50, H - 60), [fx - 28, fy + H - 40]) +
     note(fx + 2, fy + H + 18, "← Distal", { anchor: "start" }) + note(fx + W / 2, fy + H + 18, "Right maxilla", { anchor: "middle" }) +

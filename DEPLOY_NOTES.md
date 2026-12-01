@@ -49,6 +49,41 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   Listen events drop the hash from the file name; the smoke lint checks the manifest against the text; After merge
   registers an episode only once it has a `src`. Nothing changes for students today (no hub has recordings). How:
   [publish-recordings](vault/how-to/publish-recordings.md).
+- **2026-12-01 (Review of Systems' figures refined, Claude Code, #601)** — Sam: "Use textbooks and outside sources to refine all images and
+  figures for accuracy". All 14 figures (#594) were checked against Gray's, Netter's, White and Pharoah's, Wheeler's and other
+  sources (dentalcare's radiography courses, Radiopaedia, CBCT and dry-skull studies, cephalometric norms), each build file's header
+  now citing what it settled, and 13 were redrawn where they were off. **`hnItf` redone to scale**: the foramen ovale medial to the
+  articular eminence, about a centimeter in front of the condyle (it was 3 cm ahead), an adult mandible (ramus about 60 mm, gonial
+  angle about 120°, the condyle in a fossa with its eminence and postglenoid process), the nerve to the mylohyoid down and forward
+  below the canal (it ran backward), the chorda joining the lingual about 2 cm below the base, the auriculotemporal's roots
+  around the middle meningeal artery, the mental foramen under P2, the masseteric nerve dropped (unlettered, it crowded V3's
+  start). **`hnSkullBase`**: the petrous ridge turned back to the transverse-sigmoid turn, the meatus behind it, the jugular
+  foramen at the groove's end, the ovale smaller. **`hnTrigeminal`**: the great auricular takes the lower ear and lobe, V3 the
+  tragus and front of the helix, V3 stops at the jaw's border, V2/V3 part at the mouth's corner. **`hnNeck`**: the anterior
+  digastric reaches the jaw; the digastric and omohyoid drawn under the SCM. **Then redrawn for looks** (Sam: "they still just do
+  not look very good... the cranial base... better visualization of the nerves other than a circle blob... the triangles of the
+  neck look really bad too... hard to orient yourself"): `hnSkullBase` now draws the cranial nerves cut where they left the brain
+  and running into their openings (I to XII, the trigeminal ganglion with V1-V3, the chiasm), the carotid, vertebral and middle
+  meningeal arteries, the sinuses in their grooves and the bone's depth; above a question's stem those contents are hidden
+  (`rsf-contents`, so a nerve count can't answer hn-skull-52/-53), the notes and the explanation show them. `hnNeck` is a whole
+  left-side head and neck (the face, the ear, the V3 figure's mandible with its teeth, down to the clavicle), the muscles with
+  their fibers and the triangles' floors. The kit gained `tube()` (nerves and vessels as shaded tubes with cut ends) and skin,
+  cartilage and bone-depth colors. The three profile views now say "Left side" (a face to the left shows the left side; they
+  said right). **Then the neck's bones** (Sam: "still looks wonky. Particularly the shape and positioning of the bones"): the
+  clavicle shorter and S-curved, its sternal end on the manubrium, ending at the acromion and the scapula's spine over the
+  shoulder (the trapezius's front edge on its lateral third, its fibers down that edge); the hyoid's body, greater and lesser
+  horns; the mastoid behind the ear; the skull drawn faintly (`--rsf-ghost`), so the condyle sits in its fossa under the
+  zygomatic arch; the upper teeth in a Class I occlusion; the larynx's cartilages and the trachea under the straps. **Films**: the incisive foramen between the apices
+  and the film 41 mm long (`rdMaxAnt`); the zygomatic U over M1-M2, the zygoma's border running back from it, the hamulus apart
+  from the tuberosity (`rdMaxMolar`); a 2.3 mm canal and a 3 mm mental foramen (`rdMand`); the cone cut at a round PID's 70 mm
+  (`rdErrors`); the palate, air band and ghosting on the panoramics (`rdPano`). **Teeth**: in `widget/teeth.js` (shared: it
+  rebuilt `tools/preview/design/art.js`; `tools/ci/cases.js` passes) the mandibular first molar's buccal grooves and the
+  maxillary molar's buccal notch moved (`daAngle`'s Class II/III shifts now read them); the anomalies' molar roots and canals
+  widened, the dens fold lowered; the occlusal crowns' cusp tips and grooves (`daOcclusal`); the primary arch drawn larger,
+  said in the caption (`daNumbering`). Text: `rd-anatomy-53`'s stem says "the first and second molars' roots", `rd-anatomy-55`'s
+  why-line "between the premolar apices" (the notes: "below or between the premolars"); ids and keys unchanged. Where a source
+  disagrees with the notes the figure follows the notes (the panoramic condyle signs, Sam's call on the inbox).
+
 - **2026-12-01 (Lessons refresh, Claude Code)** — Two days before Review of Systems' Mock 1. **Review of Systems, wording only, no key,
   choice or id changed** (so the class's picks need no data fix): `f2-virology-25`'s stem (report #88) now asks "Which statement about
   human papillomavirus (HPV) is true?" (it named the vaccine when two of its four statements are about HPV's types); `da-posterior-02`'s
