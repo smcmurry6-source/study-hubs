@@ -400,7 +400,7 @@ export function pack(T){
   /* the kart: its wheels (hub x, hub z, radius), far side then near side */
   var KW = { rear: [.85, .34, .34], front: [2.58, .29, .29], far: 1.14, near: 2.76, w: .3 };
   /* the podium: its three steps (x0, x1, height, the medal on its front) */
-  var PD = { y0: 1.55, y1: 2.6, steps: [[.42, 1.4, .72, ["#D5DBE1", "#8E98A3"]], [1.4, 2.4, 1.12, [GOLD[0], GOLD[1]]], [2.4, 3.38, .48, ["#D89A5E", "#A46A34"]]] };
+  var PD = { y0: 1.55, y1: 2.6, steps: [[.42, 1.4, .9, ["#E3E8EC", "#8E98A3"], 2.7], [1.4, 2.4, 1.36, [GOLD[0], GOLD[1]], 3.3], [2.4, 3.38, .62, ["#E0A268", "#A46A34"], 2.2]], top: 1.36 };
   /* a trophy cup in screen units: its foot at (x, y), k its size */
   function cup(x, y, k){
     var q = function(a, b){ return m(x + a * k, y - b * k); }, s = "";
@@ -416,10 +416,8 @@ export function pack(T){
     s += L("M" + q(-4.6, 15) + " C" + q(-4.6, 11.6) + " " + q(-3.8, 9.4) + " " + q(-2.4, 8), 1.5, "#FFFFFF", .85);
     return s + T.tinyTooth(x + .4 * k, y - 11.6 * k, .46 * k, "#FFFDF6");
   }
-  /* a medal on a step's front: a disc with a rim and a tooth, a short ribbon over it */
-  function medal(c){
-    return FO("M-2.6 -7.4 h5.2 v4 h-5.2 z", RED[0], .7) + F("M-.7 -7.4 h1.4 v4 h-1.4 z", "#FFFFFF") + circ(0, 0, 4.3, c[0], 1) + circ(0, 0, 2.9, c[1], 0) + T.tinyTooth(0, .1, .42, "#FFFDF6");
-  }
+  /* a medal on a step's front: a plain disc with a rim, gold, silver or bronze (no numbers on the steps) */
+  function medal(c, r){ return circ(0, 0, r, c[0], .9) + circ(0, 0, r * .52, c[1], 0); }
   var CONF = [RED[0], YEL, TEAM.c, "#5FD08A", "#B08CFF", "#FF8FB1", "#FFFFFF"];
   var yard = {
     "tire-stack": {
@@ -441,8 +439,8 @@ export function pack(T){
         q = P(1.05, 2.73, .6); s += circ(q[0], q[1], 1.5, GOLD[0], .7);
         /* the jack: a low red frame on little wheels, a yellow lifting pad, a long handle with a grip */
         s += box(2.15, 2.45, .1, 1.15, .5, .15, { top: RED[2], left: RED[0], right: RED[1] }, { sw: 1.3, si: .8 });
-        [[2.32, 2.96], [3.12, 2.96]].forEach(function(t){ s += FO(D(ring("y", t[1], t[0], .11, .11, 10)), DARK, .8); });
-        s += box(2.22, 2.53, .25, .36, .34, .12, { top: YEL, left: YEL, right: "#D9A91E" }, { sw: 1.1, si: .7 });
+        [[2.34, 2.96], [3.1, 2.96]].forEach(function(t){ s += FO(D(ring("y", t[1], t[0], .13, .13, 10)), DARK, .8); });
+        s += box(2.22, 2.53, .25, .36, .34, .12, { top: STEEL[0], left: STEEL[0], right: STEEL[1] }, { sw: 1.1, si: .7 });
         var h0 = P(2.95, 2.7, .25), h1 = P(3.36, 2.7, 1.5);
         s += rod(T.seg(h0, h1), 1.5, STEEL[0]) + rod(D([[3.36, 2.42, 1.5], [3.36, 2.98, 1.5]], true), 2, DARK);
         return s;
@@ -463,46 +461,46 @@ export function pack(T){
       move: { "": "tp-rove 2.4s ease-in-out", ".tp-spin": "tp-spin .6s linear 4" },
       draw: function(o){
         var sn = o.snow, n = o.night, s = ell.apply(null, P(1.85, 1.95, 0).concat([27, 10, "#1B2A3A", 0, .12])), q, i, c0 = P(1.85, 1.95, 0);
-        var red = { top: RED[2], left: RED[0], right: RED[1] }, dk = { top: "#4C4654", left: "#3B3644", right: DARK }, thin = { sw: 1.2, si: .8 };
+        var red = { top: "#EE5F64", left: RED[0], right: RED[1] }, pad = { top: WHT, left: "#E6E1D8", right: "#D5CEC0" }, thin = { sw: 1.2, si: .8 };
         /* the far wheels, the axles, the back bumper */
-        s += wheelY(KW.far, KW.w, KW.rear[0], KW.rear[1], KW.rear[2], YEL) + wheelY(KW.far, KW.w, KW.front[0], KW.front[1], KW.front[2], YEL);
+        s += wheelY(KW.far, KW.w, KW.rear[0], KW.rear[1], KW.rear[2], TIRE[2], YEL) + wheelY(KW.far, KW.w, KW.front[0], KW.front[1], KW.front[2], TIRE[2], YEL);
         s += rod(D([[KW.rear[0], KW.far, KW.rear[1]], [KW.rear[0], KW.near - KW.w, KW.rear[1]]], true) + D([[KW.front[0], KW.far, KW.front[1]], [KW.front[0], KW.near - KW.w, KW.front[1]]], true), 1.1, STEEL[1]);
         s += rod(D([[.7, 1.5, .3], [.38, 1.5, .34], [.38, 2.3, .34], [.7, 2.3, .3]], true), 1.5, STEEL[0]);
         /* the floor pan, the far side pod, the engine behind the seat */
         s += box(.7, 1.36, .2, 2.0, 1.1, .1, { top: STEEL[0], left: STEEL[1], right: STEEL[2] }, thin);
         s += box(1.32, 1.24, .22, .86, .2, .3, red, thin);
         s += box(.5, 1.46, .3, .38, .5, .44, { top: STEEL[0], left: STEEL[0], right: STEEL[1] }, thin) + L(D([[.88, 1.56, .4], [.88, 1.86, .4]], true) + D([[.88, 1.56, .54], [.88, 1.86, .54]], true), .8, INK, .6);
-        q = P(.68, 1.72, .74); s += ell(q[0], q[1] - 1.2, 3, 2.2, DARK, 1) + ell(q[0], q[1] - 1.6, 1.6, 1.1, STEEL[1], 0);
-        /* the bucket seat: its tall back, the bolsters, the cushion */
-        s += box(.92, 1.58, .3, .16, .68, 1.0, { top: RED[2], left: RED[0], right: "#3B3644" }, { sw: 1.4, si: .9 });
-        s += box(1.08, 1.58, .3, .56, .1, .46, red, thin) + box(1.08, 1.68, .3, .56, .48, .16, dk, thin) + box(1.08, 2.16, .3, .56, .1, .46, red, thin);
-        q = P(1.09, 1.92, .98); s += L(D([[1.09, 1.74, .74], [1.09, 1.74, 1.2]], true) + D([[1.09, 2.1, .74], [1.09, 2.1, 1.2]], true), .8, "#6B6472");
+        q = P(.68, 1.72, .74); s += ell(q[0], q[1] - 1.2, 3, 2.2, STEEL[1], 1) + ell(q[0], q[1] - 1.6, 1.5, 1, YEL, 0);
+        /* the bucket seat: a red shell with a cream pad, the bolsters, the cushion */
+        s += box(.92, 1.58, .3, .16, .68, 1.0, { top: "#EE5F64", left: RED[0], right: RED[1] }, { sw: 1.4, si: .9 });
+        s += FO(D(onX(1.085, rectUV(1.67, 2.17, .52, 1.2))), WHT, .9);
+        s += box(1.08, 1.58, .3, .56, .1, .46, red, thin) + box(1.08, 1.68, .3, .56, .48, .16, pad, thin) + box(1.08, 2.16, .3, .56, .1, .46, red, thin);
         if (sn) s += ell.apply(null, P(1.36, 1.92, .47).concat([4.4, 1.6, "#FFFFFF", 0]));
         /* the steering column and the wheel */
-        s += rod(D([[2.28, 1.92, .5], [1.9, 1.92, .98]], true), 1.2, STEEL[1]);
-        var sw = D(ring("x", 1.9, 1.92, 1.02, .3, 18));
-        s += L(sw, 3.4) + L(sw, 1.7, "#4C4654") + L(D([[1.9, 1.64, 1.02], [1.9, 2.2, 1.02]], true) + D([[1.9, 1.92, 1.02], [1.9, 1.92, .74]], true), 1.2);
-        q = P(1.9, 1.92, 1.02); s += circ(q[0], q[1], 1.3, RED[0], .7);
+        s += rod(D([[2.28, 1.92, .5], [1.9, 1.92, 1.08]], true), 1.2, STEEL[1]);
+        var sw = D(ring("x", 1.9, 1.92, 1.12, .31, 18));
+        s += L(sw, 3.6) + L(sw, 1.8, WHT) + L(D([[1.9, 1.63, 1.12], [1.9, 2.21, 1.12]], true) + D([[1.9, 1.92, 1.12], [1.9, 1.92, .83]], true), 1.2);
+        q = P(1.9, 1.92, 1.12); s += circ(q[0], q[1], 1.3, YEL, .7);
         /* the nose: a red fairing, the yellow number plate on it with a tooth where a number would be */
         s += FO(D([[2.2, 2.3, .22], [3.0, 2.2, .22], [3.0, 2.2, .34], [2.2, 2.3, .66]]), RED[0], 1.2) + FO(D([[3.0, 1.64, .22], [3.0, 2.2, .22], [3.0, 2.2, .34], [3.0, 1.64, .34]]), RED[1], 1.2);
-        s += FO(D([[2.2, 1.54, .66], [2.2, 2.3, .66], [3.0, 2.2, .34], [3.0, 1.64, .34]]), RED[2], 1.2);
-        s += FO(D(onX(2.34, [[1.58, .64], [2.26, .64], [2.26, 1.14], [2.18, 1.22], [1.66, 1.22], [1.58, 1.14]])), YEL, 1.2);
-        s += onWall("x", 2.35, 1.92, .92, T.tinyTooth(0, 0, .5, "#FFFDF6"));
+        s += FO(D([[2.2, 1.54, .66], [2.2, 2.3, .66], [3.0, 2.2, .34], [3.0, 1.64, .34]]), "#EE5F64", 1.2);
+        s += FO(D(onX(2.34, [[1.62, .6], [2.22, .6], [2.22, .96], [2.14, 1.04], [1.7, 1.04], [1.62, .96]])), YEL, 1.1);
+        s += onWall("x", 2.35, 1.92, .81, T.tinyTooth(0, 0, .44, "#FFFDF6"));
         /* the near side pod, with a star on its plate */
         s += box(1.32, 2.5, .22, .86, .2, .3, red, thin);
         s += onWall("y", 2.71, 1.75, .37, ell(0, 0, 3.2, 2.2, "#FFFFFF", .7) + T.star5(0, .1, 1.7, YEL));
         /* the front bumper */
         s += rod(D([[2.9, 1.5, .28], [3.14, 1.5, .28], [3.14, 2.34, .28], [2.9, 2.34, .28]], true), 1.5, STEEL[0]);
         /* the near wheels: they turn */
-        s += wheelY(KW.near, KW.w, KW.rear[0], KW.rear[1], KW.rear[2], YEL, null, true) + wheelSpin(KW.near, KW.rear[0], KW.rear[1], KW.rear[2], YEL);
-        s += wheelY(KW.near, KW.w, KW.front[0], KW.front[1], KW.front[2], YEL, null, true) + wheelSpin(KW.near, KW.front[0], KW.front[1], KW.front[2], YEL);
+        s += wheelY(KW.near, KW.w, KW.rear[0], KW.rear[1], KW.rear[2], YEL, null, true) + wheelSpin(KW.near, KW.rear[0], KW.rear[1], KW.rear[2], TIRE[2], YEL);
+        s += wheelY(KW.near, KW.w, KW.front[0], KW.front[1], KW.front[2], YEL, null, true) + wheelSpin(KW.near, KW.front[0], KW.front[1], KW.front[2], TIRE[2], YEL);
         if (n){ q = P(3.14, 1.92, .3); s += circ(q[0], q[1], 1.2, K.litHot, .5); }
         /* drawn a little larger than it was laid out */
-        return '<g transform="translate(' + m(c0[0], c0[1]) + ") scale(1.16) translate(" + m(-c0[0], -c0[1]) + ')">' + s + "</g>";
+        return '<g transform="translate(' + m(c0[0], c0[1]) + ") scale(1.3) translate(" + m(-c0[0], -c0[1]) + ')">' + s + "</g>";
       },
-      lights: function(){ var q = P(3.3, 1.92, .3); return T.glowAt(q[0], q[1], 6); },
+      lights: function(){ var q = P(3.5, 1.9, .3); return T.glowAt(q[0], q[1], 6); },
       bits: function(){
-        var q = P(.2, 1.9, .5), s = "";
+        var q = P(-.1, 1.9, .5), s = "";
         [[0, 0, 3.4], [-5, -3, 4.4], [-11, -5, 5.2]].forEach(function(t){ s += circ(q[0] + t[0], q[1] + t[1], t[2], "#FFFFFF", .9); });
         s += L("M" + m(q[0] - 2, q[1] + 8) + " h-9 M" + m(q[0] + 3, q[1] + 12) + " h-11 M" + m(q[0] + 8, q[1] + 16) + " h-9", 1.3, "#FFFFFF", .9);
         return s;
@@ -513,13 +511,13 @@ export function pack(T){
       egg: { n: "The winner's podium", does: "confetti and streamers rain down and the cup gleams", say: "First place! I'd like to thank my toothbrush, my floss and two minutes, twice a day." }, anim: "tp-pop 3s",
       draw: function(o){
         var n = o.night, sn = o.snow, s = ell.apply(null, P(1.9, 2.0, 0).concat([31, 11, "#1B2A3A", 0, .1])), i, q;
-        var by = 1.18, bx0 = .2, bx1 = 3.4, bz0 = .3, bz1 = 2.22, bzt = 2.72;
+        var by = 1.18, bx0 = .2, bx1 = 3.4, bz0 = .3, bz1 = 2.4, bzt = 2.9;
         /* the backdrop: two posts, a checkered board, a blue header with a gold tooth between two stars */
         s += rod(D([[bx0 + .2, by - .07, 0], [bx0 + .2, by - .07, bz0]], true) + D([[bx1 - .2, by - .07, 0], [bx1 - .2, by - .07, bz0]], true), 1.6, STEEL[1]);
         s += box(bx0, by - .14, bz0, bx1 - bx0, .14, bzt - bz0, { top: sn ? "#FFFFFF" : STEEL[0], left: "#FFFFFF", right: STEEL[1] });
-        s += F(checks(onY, by, bx0, bx1, bz0, bz1, 10, 6), DARK) + L(D(onY(by, [[bx0, bz1], [bx1, bz1]]), true), 1);
+        s += F(checks(onY, by, bx0, bx1, bz0, bz1, 8, 5), DARK) + L(D(onY(by, [[bx0, bz1], [bx1, bz1]]), true), 1);
         s += F(D(onY(by, rectUV(bx0 + .03, bx1 - .03, bz1 + .02, bzt - .03))), RED[0]) + L(D(onY(by, [[bx0 + .12, bzt - .12], [bx1 - .12, bzt - .12]]), true), .8, "#FFFFFF", .6);
-        s += onWall("y", by + .01, 1.8, 2.47, T.tinyTooth(0, 0, .42, GOLD[0])) + onWall("y", by + .01, 1.0, 2.47, T.star5(0, 0, 2.2, GOLD[0])) + onWall("y", by + .01, 2.6, 2.47, T.star5(0, 0, 2.2, GOLD[0]));
+        s += onWall("y", by + .01, .8, 2.65, T.tinyTooth(0, 0, .42, GOLD[0])) + onWall("y", by + .01, 2.8, 2.65, T.tinyTooth(0, 0, .42, GOLD[0]));
         /* the flags at its ends */
         s += plainFlag(P(bx0 + .06, by - .07, bzt), 13, RED[0], "#FFFFFF") + plainFlag(P(bx1 - .06, by - .07, bzt), 13, YEL, TEAM.c);
         /* a red carpet up to the top step */
@@ -530,21 +528,21 @@ export function pack(T){
           s += F(D(onY(PD.y1, rectUV(t[0], t[1], t[2] - .15, t[2]))), "#FFFFFF") + F(D(onX(t[1], rectUV(PD.y0, PD.y1, t[2] - .15, t[2]))), "#DDE2E8");
           s += L(D(onY(PD.y1, [[t[0], t[2] - .15], [t[1], t[2] - .15]]), true) + D(onX(t[1], [[PD.y0, t[2] - .15], [PD.y1, t[2] - .15]]), true), .8);
           s += O(D([[t[0], PD.y1, 0], [t[1], PD.y1, 0], [t[1], PD.y0, 0], [t[1], PD.y0, t[2]], [t[0], PD.y0, t[2]], [t[0], PD.y1, t[2]]]), 2) + L(D([[t[0], PD.y1, t[2]], [t[1], PD.y1, t[2]], [t[1], PD.y0, t[2]]], true) + D([[t[1], PD.y1, t[2]], [t[1], PD.y1, 0]], true), 1.3);
-          s += onWall("y", PD.y1 + .01, (t[0] + t[1]) / 2, t[2] * .5 - .04, medal(t[3]), t[2] > 1 ? 1.15 : t[2] > .6 ? .95 : .72);
+          s += onWall("y", PD.y1 + .01, (t[0] + t[1]) / 2, (t[2] - .15) / 2, medal(t[3], t[4]));
           if (sn) s += ell.apply(null, P((t[0] + t[1]) / 2, 2.05, t[2]).concat([6, 2, "#F4F8FC", 0]));
         });
         /* the cup on the top step */
-        q = P(1.9, 2.08, 1.12); s += ell(q[0], q[1] + .4, 7, 2.4, "#1B2A3A", 0, .16) + cup(q[0], q[1], 1.12);
+        q = P(1.9, 2.08, PD.top); s += ell(q[0], q[1] + .4, 7, 2.4, "#1B2A3A", 0, .16) + cup(q[0], q[1], 1.12);
         /* confetti where it fell */
-        [[.8, 2.1, .72, 0], [2.9, 2.0, .48, 1], [.6, 3.0, 0, 1], [1.2, 3.25, 0, 5], [2.7, 3.1, 0, 2], [3.2, 2.85, 0, 0], [2.0, 3.2, 0, 6], [.25, 2.3, 0, 3]].forEach(function(t, k){
+        [[.6, 3.0, 0, 1], [1.15, 3.3, 0, 5], [2.7, 3.1, 0, 2], [3.2, 2.85, 0, 0], [.25, 2.4, 0, 3]].forEach(function(t, k){
           q = P(t[0], t[1], t[2]);
           s += '<path d="M' + m(q[0], q[1]) + ' l2.4 .8 -.8 2 -2.4 -.8 z" fill="' + CONF[t[3]] + '" stroke="' + INK + '" stroke-width=".5" transform="rotate(' + (k * 47 % 90) + " " + m(q[0], q[1]) + ')"/>';
         });
         return s;
       },
-      lights: function(){ var q = P(1.9, 2.08, 1.9); return T.glowAt(q[0], q[1], 13); },
+      lights: function(){ var q = P(1.9, 2.08, PD.top + .8); return T.glowAt(q[0], q[1], 13); },
       bits: function(){
-        var c = P(1.9, 2.0, 3.4), s = "", R = T.rng(88), i;
+        var c = P(1.9, 2.0, 3.6), s = "", R = T.rng(88), i;
         /* confetti falling over the whole podium */
         for (i = 0; i < 26; i++){
           var x = c[0] - 30 + R() * 60, y = c[1] - 6 + R() * 30;
@@ -555,7 +553,7 @@ export function pack(T){
           var sx = c[0] + t[0], d = "M" + m(sx, c[1] + 2) + " q" + f(5 * t[2]) + " 4 0 9 q" + f(-5 * t[2]) + " 5 0 10 q" + f(5 * t[2]) + " 5 0 10";
           s += L(d, 2.6) + L(d, 1.2, t[1]);
         });
-        var q = P(1.9, 2.08, 1.12);
+        var q = P(1.9, 2.08, PD.top);
         return s + T.dmStar(q[0] - 7, q[1] - 21, 4.4, "#FFFFFF", "") + T.dmStar(q[0] + 8, q[1] - 14, 3.2, "#FFF3B0", "", .4);
       }
     }
@@ -589,15 +587,15 @@ export function pack(T){
   var SHELL = "M46 124 C39 100 33 62 44 36 C56 8 80 -3 100 -3 C120 -3 144 8 156 36 C167 62 161 100 154 124 Q128 141 100 141 Q72 141 46 124 Z";
   var PORT = "M61 71 Q100 61 139 71 C146 85 146 104 138 116 Q100 127 62 116 C54 104 54 85 61 71 Z";
   var VISOR = "M42 70 C43 42 68 19 100 19 C132 19 157 42 158 70 L147 67 C144 52 126 41 100 41 C74 41 56 52 53 67 Z";
-  /* the suit's checkered waist: two rows of squares that follow his hem */
+  /* the suit's checkered waist: one row of squares that follows his hem */
   var waist = (function(){
-    var d = "", x0 = 58, x1 = 142, n = 14, w = (x1 - x0) / n, i, j;
-    for (i = 0; i < n; i++) for (j = 0; j < 2; j++) if ((i + j) % 2 === 0){
-      var a = x0 + i * w, b = a + w, o0 = 11.4 - j * 4.2, o1 = o0 - 4.2;
+    var d = "", x0 = 58, x1 = 142, n = 12, w = (x1 - x0) / n, i, j;
+    for (i = 0; i < n; i++) for (j = 0; j < 1; j++) if ((i + j) % 2 === 0){
+      var a = x0 + i * w, b = a + w, o0 = 11.4, o1 = 4.2;
       d += polyD([[a, hemY(a) - o0], [b, hemY(b) - o0], [b, hemY(b) - o1], [a, hemY(a) - o1]]);
     }
     var top = [], bot = [];
-    for (i = 0; i <= n; i++){ var x = x0 + i * w; top.push([x, hemY(x) - 11.4]); bot.unshift([x, hemY(x) - 3]); }
+    for (i = 0; i <= n; i++){ var x = x0 + i * w; top.push([x, hemY(x) - 11.4]); bot.unshift([x, hemY(x) - 4.2]); }
     return '<path d="' + polyD(top.concat(bot)) + '" fill="#FFFFFF"/><path d="' + d + '" fill="' + DARK + '"/><path d="' + polyD(top.concat(bot)) + '" fill="none" ' + O14 + "/>";
   })();
   var outfits = {
@@ -629,7 +627,7 @@ export function pack(T){
       face: /* the sleeves down his arms, two white stripes on each, the gloves and their yellow cuffs */
         p("M57 103.4 C44 100 32.4 105.4 28.4 114.6 C25.2 122.4 31 129 38.4 125.8 C43.4 122.6 48.4 118.8 57 118.8 Z", RED[0], O3r) + p("M143 103.4 C156 100 167.6 105.4 171.6 114.6 C174.8 122.4 169 129 161.6 125.8 C156.6 122.6 151.6 118.8 143 118.8 Z", RED[1], O3r) +
         ln("M56 107 C50.6 104.6 45.4 104.8 40.4 106.6 M56 112.6 C51 111.8 46 112.8 42 115", "#FFFFFF", 2.2) + ln("M144 107 C149.4 104.6 154.6 104.8 159.6 106.6 M144 112.6 C149 111.8 154 112.8 158 115", "#FFFFFF", 2.2) +
-        p("M37.4 105 C33 106.8 30 110.4 28.4 114.6 C25.2 122.4 31 129 38.4 125.8 C39.4 125.3 40.3 124.7 41.2 124.1 Z", NAVY[0], O3r) + p("M162.6 105 C167 106.8 170 110.4 171.6 114.6 C174.8 122.4 169 129 161.6 125.8 C160.6 125.3 159.7 124.7 158.8 124.1 Z", NAVY[1], O3r) +
+        p("M37.4 105 C33 106.8 30 110.4 28.4 114.6 C25.2 122.4 31 129 38.4 125.8 C39.4 125.3 40.3 124.7 41.2 124.1 Z", TEAM.c, O3r) + p("M162.6 105 C167 106.8 170 110.4 171.6 114.6 C174.8 122.4 169 129 161.6 125.8 C160.6 125.3 159.7 124.7 158.8 124.1 Z", TEAM.s, O3r) +
         ln("M38 106 L41 123", YEL, 2.4) + ln("M162 106 L159 123", YEL, 2.4) +
         /* the suit, its right half in shade, white side panels */
         p("M50.6 110 Q100 126 149.4 110 " + HEM + " Z", RED[0], O3r) + '<path d="M101 122 Q126 118 149.4 110 Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 99 157 Q101 140 101 122 Z" fill="' + RED[1] + '"/>' +
@@ -639,7 +637,7 @@ export function pack(T){
         waist + ln("M100 124 V146", INK, 1.6, .8) +
         '<path d="M50.6 110 Q100 126 149.4 110 ' + HEM + ' Z" fill="none" ' + O3r + "/>" +
         /* blank patches: shapes where a sponsor's name would go */
-        p("M66 123 h12.4 v7.4 h-12.4 z", "#FFFFFF", O14) + '<circle cx="69.8" cy="126.7" r="2.2" fill="' + TEAM.c + '"/>' + ln("M73.4 125.4 h3.4 M73.4 128 h2.4", TEAM.c, 1.2) +
+        p("M66.4 122.6 h11.6 q1.4 0 1.4 1.4 v5.4 q0 1.4 -1.4 1.4 h-11.6 q-1.4 0 -1.4 -1.4 v-5.4 q0 -1.4 1.4 -1.4 z", "#FFFFFF", O14) + T.star5(72.2, 127, 3.1, TEAM.c).replace('stroke-width="1.2"', 'stroke-width=".8" stroke-linejoin="round"') +
         '<ellipse cx="127.6" cy="126.8" rx="6.6" ry="4" fill="' + YEL + '" ' + O14 + "/>" + p("M127.6 124 l2.6 2.8 -2.6 2.8 -2.6 -2.8 z", RED[0], O14.replace("1.4", ".8")) +
         /* the collar */
         p("M50.2 108.8 Q100 125.4 149.8 108.8 L149.4 114.2 Q100 130.8 50.6 114.2 Z", NAVY[0], O2r) + ln("M100 117.6 V122.6", INK, 1.6) + ln("M57 112.2 Q78 119.4 95 120.6", "#FFFFFF", 1.1, .5) +

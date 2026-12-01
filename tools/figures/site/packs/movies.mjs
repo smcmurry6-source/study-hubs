@@ -191,9 +191,9 @@ export function pack(T){
         /* a stepped tier on the marquee, and the blade sign rising from it against the front: blank light panels up its face,
            bulbs up its edges and its side, a stepped cap and a gold tooth on top */
         s += box(4.35, y1, mz1, 2.3, .66, .24, { top: sn ? "#FFFFFF" : "#F4E9D2", left: WALL.c, right: WALL.s }, { sw: 1.3, si: .8 }) + L(D(onY(y1 + .66, [[4.4, mz1 + .12], [6.6, mz1 + .12]]), true), 1.1, TEAL[0]);
-        var bx0 = 4.88, bx1 = 6.12, by1 = y1 + .36, bz0 = mz1 + .24, bz1 = 8.3, cells = "", nb = 6, ch = (bz1 - bz0 - .44) / nb, bb = [];
+        var bx0 = 4.88, bx1 = 6.12, by1 = y1 + .36, bz0 = mz1 + .24, bz1 = 8.3, cells = "", nb = 4, ch = (bz1 - bz0 - .44) / nb, bb = [];
         s += box(bx0, y1, bz0, bx1 - bx0, by1 - y1, bz1 - bz0, { top: tr.c, left: tr.c, right: tr.s });
-        for (i = 0; i < nb; i++){ v = bz0 + .22 + i * ch; cells += D(onY(by1, rectUV(bx0 + .27, bx1 - .27, v + .07, v + ch - .07))); }
+        for (i = 0; i < nb; i++){ v = bz0 + .22 + i * ch; cells += D(onY(by1, rectUV(bx0 + .27, bx1 - .27, v + .1, v + ch - .1))); }
         s += FO(cells, n ? K.lit : "#FFF6DC", .8);
         for (v = bz0 + .18; v < bz1 - .06; v += .3) bb.push(P(bx0 + .12, by1, v), P(bx1 - .12, by1, v));
         for (v = bz0 + .26; v < bz1 - .06; v += .36) bb.push(P(bx1, y1 + .18, v));
@@ -313,12 +313,14 @@ export function pack(T){
 
   /* ------------------------------------------------------------------ the yard -------------------------------------- */
   /* the clapperboard: it stands in the plane y = CL.y; its top stick is hinged at its left end */
-  var CL = { a: .4, b: 1.72, y: 2.95, z: .9 };
+  var CL = { a: .62, b: 1.94, y: 2.9, z: .9, lean: .2 };
+  /* points on the board: it leans back, its foot at y = CL.y */
+  function cw(d, list){ return list.map(function(q){ return [q[0], CL.y + d - q[1] * CL.lean, q[1]]; }); }
   function clapStick(open){
     var h = [CL.a, CL.z + .2], c = Math.cos(open * Math.PI / 180), sn = Math.sin(open * Math.PI / 180), w = CL.b - CL.a, s = "";
     var q = function(du, dv){ return [h[0] + du * c - dv * sn, h[1] + du * sn + dv * c]; };
-    s += FO(D(onY(CL.y + .01, [q(0, 0), q(w, 0), q(w, .2), q(0, .2)])), "#FFFFFF", 1.1);
-    for (var i = 0; i < 4; i++){ var a = .08 + i * .33; s += F(D(onY(CL.y + .02, [q(a, .02), q(a + .16, .02), q(a + .3, .18), q(a + .14, .18)])), DARK); }
+    s += FO(D(cw(.01, [q(0, 0), q(w, 0), q(w, .2), q(0, .2)])), "#FFFFFF", 1.1);
+    for (var i = 0; i < 4; i++){ var a = .08 + i * .33; s += F(D(cw(.02, [q(a, .02), q(a + .16, .02), q(a + .3, .18), q(a + .14, .18)])), DARK); }
     return s;
   }
   /* a film reel standing in the plane x = xc, th thick: the wound film at its rim, a flange whose holes turn, a hub */
@@ -356,8 +358,8 @@ export function pack(T){
       egg: { n: "The director's chair", does: "the clapperboard claps", say: "And... action! Scene one, take two minutes: Timmy brushes his teeth." }, anim: "tp-pop 1.7s",
       move: { ".tp-clap": "tp-wiggle .5s ease-in-out 3" },
       draw: function(o){
-        var sn = o.snow, s = ell.apply(null, P(1.75, 1.95, 0).concat([26, 10, "#1B2A3A", 0, .1])), W = [K.woodLight, K.wood, K.woodShade], q;
-        var xa = 1.05, xb = 2.65, ya = 1.0, yb = 2.2, zs = 1.35, za = 2.05, zt = 3.1, CAN = RED;
+        var sn = o.snow, s = ell.apply(null, P(1.9, 1.9, 0).concat([26, 10, "#1B2A3A", 0, .1])), W = [K.woodLight, K.wood, K.woodShade], q;
+        var xa = 1.3, xb = 2.9, ya = .85, yb = 2.05, zs = 1.35, za = 2.05, zt = 3.1, CAN = RED;
         /* the back cross and the far side: its two posts and its foot rail */
         s += rod(D([[xa, ya, .08], [xb, ya, zs]], true) + D([[xb, ya, .08], [xa, ya, zs]], true), 1.5, W[1]);
         s += rod(D([[xa, ya, 0], [xa, ya, zt]], true) + D([[xa, yb, 0], [xa, yb, za]], true) + D([[xa, ya, .08], [xa, yb, .08]], true), 1.7, W[0]);
@@ -376,12 +378,12 @@ export function pack(T){
         [P(xa, ya, zt), P(xb, ya, zt)].forEach(function(t){ s += circ(t[0], t[1] - .6, 1.3, GOLD[0], .7); });
         /* the clapperboard: the slate with its blank lines, the striped sticks, the top one lifted */
         var C = CL, cy = C.y;
-        s += FO(D(onY(cy, rectUV(C.a, C.b, .04, C.z))), DARK, 1.3);
-        s += L(D(onY(cy + .01, [[C.a + .1, .62], [C.b - .1, .62]]), true) + D(onY(cy + .01, [[C.a + .1, .34], [C.b - .1, .34]]), true) + D(onY(cy + .01, [[C.a + .56, .34], [C.a + .56, .62]]), true) + D(onY(cy + .01, [[C.a + .96, .08], [C.a + .96, .62]]), true), .7, "#FFFFFF", .85);
-        s += L(D(onY(cy + .01, [[C.a + .16, .76], [C.a + .7, .76]]), true) + D(onY(cy + .01, [[C.a + .9, .76], [C.b - .16, .76]]), true) + D(onY(cy + .01, [[C.a + .14, .2], [C.a + .8, .2]]), true), 1.1, "#FFFFFF", .7);
-        s += FO(D(onY(cy, rectUV(C.a, C.b, C.z, C.z + .2))), "#FFFFFF", 1.1);
-        for (var i = 0; i < 4; i++){ var a = C.a + .1 + i * .33; s += F(D(onY(cy + .01, [[a + .14, C.z + .02], [a + .3, C.z + .02], [a + .16, C.z + .18], [a, C.z + .18]])), DARK); }
-        var hg = P(C.a, cy, C.z + .2);
+        s += FO(D(cw(0, rectUV(C.a, C.b, .04, C.z))), DARK, 1.3);
+        s += L(D(cw(.01, [[C.a + .1, .62], [C.b - .1, .62]]), true) + D(cw(.01, [[C.a + .1, .34], [C.b - .1, .34]]), true) + D(cw(.01, [[C.a + .56, .34], [C.a + .56, .62]]), true) + D(cw(.01, [[C.a + .96, .08], [C.a + .96, .62]]), true), .7, "#FFFFFF", .85);
+        s += L(D(cw(.01, [[C.a + .16, .76], [C.a + .7, .76]]), true) + D(cw(.01, [[C.a + .9, .76], [C.b - .16, .76]]), true) + D(cw(.01, [[C.a + .14, .2], [C.a + .8, .2]]), true), 1.1, "#FFFFFF", .7);
+        s += FO(D(cw(0, rectUV(C.a, C.b, C.z, C.z + .2))), "#FFFFFF", 1.1);
+        for (var i = 0; i < 4; i++){ var a = C.a + .1 + i * .33; s += F(D(cw(.01, [[a + .14, C.z + .02], [a + .3, C.z + .02], [a + .16, C.z + .18], [a, C.z + .18]])), DARK); }
+        var hg = P(C.a, cy - (C.z + .2) * C.lean, C.z + .2);
         s += '<g class="tp-clap" style="transform-origin:' + f(hg[0]) + "px " + f(hg[1]) + 'px">' + clapStick(17) + "</g>" + circ(hg[0] + .6, hg[1] + .2, 1.2, STEEL[1], .7);
         return s;
       },
@@ -404,7 +406,7 @@ export function pack(T){
         });
         s += cyl(hd[0], hd[1], hd[2] - .1, .3, hd[2] + .14, .3, STEEL[0], STEEL[1], "#EEF2F6", { sw: 1.3, si: .8 });
         /* the body, its lens out the front, a door and a crank on its side */
-        var bx = 1.28, by = 1.2, bz = 1.86, bw = .94, bd = 1.12, bh = .82;
+        var bx = 1.2, by = 1.1, bz = 1.86, bw = 1.1, bd = 1.3, bh = .95;
         s += box(bx, by, bz, bw, bd, bh, BODY);
         s += L(D(onX(bx + bw, rectUV(by + .12, by + bd - .12, bz + .1, bz + bh - .1))), .8, "#8E98AC", .8) + L(D(onY(by + bd, rectUV(bx + .08, bx + bw - .08, bz + .08, bz + bh - .08))), .8, "#8E98AC", .8);
         var lc = [bx + bw / 2, bz + bh / 2 - .02], l0 = ring("y", by + bd, lc[0], lc[1], .26, 16), l1 = ring("y", by + bd + .42, lc[0], lc[1], .3, 16);
@@ -414,9 +416,9 @@ export function pack(T){
         s += circ(q[0], q[1], 1.4, STEEL[1], .7) + rod("M" + m(q[0], q[1]) + " l3.4 3 M" + m(q[0] + 3.4, q[1] + 3) + " l2.6 -1.2", .9, STEEL[0]) + circ(q[0] + 6.2, q[1] + 1.6, 1.3, RED.c, .7);
         q = P(bx + bw, by + bd - .22, bz + bh - .16); s += circ(q[0], q[1], .9, n ? "#FF6A5E" : "#B5382E", .5);
         /* the two reels on top, the film running between them */
-        var rx = bx + bw / 2, rz = bz + bh + .4;
-        s += rod(D([[rx + .15, by + .25, rz - .36], [rx + .15, by + bd - .25, rz - .36]], true), 1.2, DARK);
-        s += reel(rx, .3, by + .24, rz, .4, sn) + reel(rx, .3, by + bd - .24, rz, .4, sn);
+        var rx = bx + bw / 2, rz = bz + bh + .46;
+        s += rod(D([[rx + .15, by + .25, rz - .42], [rx + .15, by + bd - .25, rz - .42]], true), 1.2, DARK);
+        s += reel(rx, .3, by + .22, rz, .46, sn) + reel(rx, .3, by + bd - .22, rz, .46, sn);
         /* a film can on the grass, its lid off, a curl of film out of it */
         s += cyl(.72, 3.08, 0, .44, .15, .44, STEEL[0], STEEL[1], sn ? "#FFFFFF" : "#EEF2F6", { sw: 1.3, si: .8 });
         q = P(.72, 3.08, .15); s += ell(q[0], q[1], 3.4, 1.9, "#3B3644", .8) + circ(q[0], q[1], .9, GOLD[0], .5);
@@ -424,9 +426,9 @@ export function pack(T){
         s += L(fd, 3.6) + L(fd, 2.2, "#4A4458") + L(fd, .7, "#FFFFFF", .8).replace("/>", ' stroke-dasharray="1 1.5"/>');
         return s;
       },
-      lights: function(){ var q = P(2.22, 2.1, 2.52); return T.glowAt(q[0], q[1], 5); },
+      lights: function(){ var q = P(2.3, 2.18, 2.65); return T.glowAt(q[0], q[1], 5); },
       bits: function(){
-        var q = P(1.75, 2.76, 2.25), x = q[0], y = q[1], s = "", t = P(1.75, 1.76, 3.55);
+        var q = P(1.75, 2.86, 2.3), x = q[0], y = q[1], s = "", t = P(1.75, 1.76, 3.85);
         s += T.dmStar(x - 4, y + 1, 6.4, "#FFF6CF", "") + T.dmStar(x - 11, y - 6, 3, "#FFFFFF", "") + T.dmStar(x - 10, y + 8, 2.6, "#FFE27A", "");
         /* frames of film flying off the reels */
         [[-9, -6, -14], [1, -12, 8], [11, -5, 22]].forEach(function(a){
@@ -443,7 +445,7 @@ export function pack(T){
         var n = o.night, sn = o.snow, B = DS, C = CAR, s = ell.apply(null, P(1.85, 1.9, 0).concat([32, 12, "#1B2A3A", 0, .1])), i, q;
         var st = n ? ["#A9B3C4", "#7C8698", "#59647A"] : STEEL, yb = B.y - .12, posts = [.4, 1.33, 2.27, 3.2];
         /* the frame: struts down the back, the posts and their braces under the board */
-        [.4, 3.2].forEach(function(x){ s += rod(D([[x, yb, 2.5], [x, yb - .8, 0]], true), 1.2, st[1]); });
+        [.4, 3.2].forEach(function(x){ s += rod(D([[x, yb, 2.5], [x, yb - .55, 0]], true), 1.2, st[1]); });
         posts.forEach(function(x){ s += box(x - .1, yb - .16, 0, .2, .2, .1, { top: "#E6E1EA", left: K.stone, right: K.stoneShade }, { sw: 1, si: .6 }) + rod(D([[x, yb - .06, .1], [x, yb - .06, B.z0]], true), 1.5, st[0]); });
         var br = ""; for (i = 0; i < 3; i++) br += D([[posts[i], yb - .05, .14], [posts[i + 1], yb - .05, B.z0 - .06]], true) + D([[posts[i + 1], yb - .05, .14], [posts[i], yb - .05, B.z0 - .06]], true);
         s += L(br, 1, st[2]) + rod(D([[.4, yb - .05, .62], [3.2, yb - .05, .62]], true), 1, st[1]);
@@ -451,7 +453,7 @@ export function pack(T){
         s += box(B.a, yb, B.z0, B.b - B.a, .12, B.z1 - B.z0, { top: sn ? "#FFFFFF" : "#E3E7EB", left: "#FBF9F2", right: "#C9CFD6" });
         s += screenArt(n);
         /* the gravel where the cars park, a speaker post on each side */
-        if (!sn) s += ell.apply(null, P(1.75, 2.85, 0).concat([21, 9, n ? "#8E8778" : "#D9CFBA", 0, .85]));
+        if (!sn) s += ell.apply(null, P(1.8, 2.8, 0).concat([16, 7, n ? "#8E8778" : "#D9CFBA", 0, .85]));
         var spk = function(x, y){
           var t = P(x, y, 1.0), g = rod(T.seg(P(x, y, 0), t), 1.3, st[0]) + ell.apply(null, P(x, y, 0).concat([2.4, 1.1, st[2], .7]));
           return g + box(x - .13, y - .1, .92, .26, .2, .34, { top: "#C9D1D9", left: "#8E98A3", right: "#6E7A88" }, { sw: 1.1, si: .7 }) + L(D(onY(y + .1, [[x - .07, 1.0], [x + .07, 1.0]]), true) + D(onY(y + .1, [[x - .07, 1.1], [x + .07, 1.1]]), true) + D(onY(y + .1, [[x - .07, 1.2], [x + .07, 1.2]]), true), .6, DARK);
@@ -459,10 +461,10 @@ export function pack(T){
         s += spk(.6, 2.5);
         /* the car, its back to us: the body, the cabin and its cream roof, windows, fins, tail lights, a chrome bumper */
         var cb = n ? ["#3E9E98", "#2F8882", "#226C68"] : ["#5CCBC2", "#3DB0A8", "#2A8C86"], gl = n ? "#FFE9A8" : K.glassDay;
-        [C.c + .34, C.d - .34].forEach(function(y){ s += FO(D(ring("x", C.b + .02, y, .25, .26, 14)), DARK, 1.1) + FO(D(ring("x", C.b + .03, y, .25, .11, 10)), STEEL[0], .6); });
         s += F(D(onY(C.d - .04, rectUV(C.a + .08, C.a + .32, 0, .24))), DARK);
         s += box(C.a, C.c, .2, C.b - C.a, C.d - C.c, .5, { top: cb[0], left: cb[1], right: cb[2] });
         s += FO(D([[C.a, C.d - .56, .7], [C.a, C.d, .7], [C.a, C.d, .92]]), cb[1], 1) + FO(D([[C.b, C.d - .56, .7], [C.b, C.d, .7], [C.b, C.d, .92]]), cb[2], 1);
+        [C.c + .36, C.d - .36].forEach(function(y){ s += FO(D(ring("x", C.b + .02, y, .25, .27, 14)), DARK, 1.1) + FO(D(ring("x", C.b + .03, y, .25, .11, 10)), STEEL[0], .6); });
         var k0 = C.c + .36, k1 = C.d - .3;
         s += box(C.a + .1, k0, .7, C.b - C.a - .2, k1 - k0, .42, { top: sn ? "#FFFFFF" : "#FBF1DC", left: cb[1], right: cb[2] }, { sw: 1.5, si: .9 });
         s += FO(D(onY(k1, rectUV(C.a + .2, C.b - .2, .77, 1.04))), gl, .8) + FO(D(onX(C.b - .1, rectUV(k0 + .08, k0 + .38, .77, 1.04))), gl, .8) + FO(D(onX(C.b - .1, rectUV(k0 + .46, k1 - .08, .77, 1.04))), gl, .8);
@@ -516,7 +518,7 @@ export function pack(T){
     "directors-megaphone": {
       note: "A tweed flat cap worn backward and a megaphone in his hand",
       face: /* the megaphone: a cone with red bands, a grip under it, held up and out */
-        '<g transform="translate(157 125) rotate(-49) scale(1.22)">' +
+        '<g transform="translate(155 130) rotate(-58) scale(1.4)">' +
         ln("M9 5 Q11 17 22 11", INK, 6) + ln("M9 5 Q11 17 22 11", "#3B3442", 2.8) +
         p("M0 -4.4 L37 -14 Q41 0 37 14 L0 4.4 Q-2.6 0 0 -4.4 Z", "#F4ECD8", O3r) + '<path d="M0 1 L37 6 Q39 10 37 14 L0 4.4 Q-1.6 2.6 0 1 Z" fill="#DCD0B4"/>' +
         '<path d="M26.6 -11.3 L32.4 -12.8 Q35.6 0 32.4 12.8 L26.6 11.3 Q29.4 0 26.6 -11.3 Z" fill="' + RED.c + '"/><path d="M5 -5.7 L9 -6.7 Q10.6 0 9 6.7 L5 5.7 Q6.2 0 5 -5.7 Z" fill="' + RED.c + '"/>' +
@@ -558,7 +560,7 @@ export function pack(T){
         '<g transform="translate(34.6 121) rotate(99)">' + p("M-15 -3.8 H5 L8.4 -6.8 H13.6 V6.8 H8.4 L5 3.8 H-15 Q-17.4 0 -15 -3.8 Z", "#4A5368", O3r) + '<path d="M-14 1 H5.4 L8.6 3.4 V6 L5 3.8 H-15 Q-16 2.4 -14 1 Z" fill="#363E52"/>' +
         '<ellipse cx="13.8" cy="0" rx="2.4" ry="6.8" fill="#FFF3B0" ' + O2 + "/>" + p("M-6 -5.6 h6 v2.4 h-6 z", UR[0], O14) + ln("M-11 -1.6 H2", "#8E98AC", 1.6, .8) + "</g>",
       top: /* the chin strap first, then the pillbox: its flat top, its gold band, a loop of braid and a button on top */
-        ln("M67 46 C59 80 71 108 100 119.6 C129 108 141 80 133 46", INK, 2.4) +
+        ln("M66 46 C57 80 69 109 100 121 C131 109 143 80 134 46", INK, 4) + ln("M66 46 C57 80 69 109 100 121 C131 109 143 80 134 46", GOLD[0], 1.8) +
         '<g transform="rotate(-7 100 40)">' +
         p("M64 48 L67 15 Q100 6 133 15 L136 48 Q100 58 64 48 Z", UR[0]) + '<path d="M118 9.6 Q127 11.6 133 15 L136 48 Q128 52 120 53.6 Q124 30 118 9.6 Z" fill="' + UR[1] + '"/>' +
         '<path d="M64 48 L67 15 Q100 6 133 15 L136 48 Q100 58 64 48 Z" fill="none" ' + O4r + "/>" +

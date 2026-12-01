@@ -110,19 +110,20 @@ export function pack(T){
         [[6.36, 7.16], [7.58, 8.24]].forEach(function(t){ w = T.win("y", Y1, t[0], t[1], dz + 1.2, dz + 2.42, { night: n, box: true }); s += w.s; lights += w.lights; });
         /* the club rack by the door: a wooden frame, three irons, a wood and a putter leaning in it */
         var ry = Y1 + .14, rk = function(a){ return D(onY(ry, a), true); };
-        s += rod(rk([[3.48, dz], [3.48, dz + 1.2]]) + rk([[4.62, dz], [4.62, dz + 1.2]]), 1.5, TAN[1]) + rod(rk([[3.48, dz + 1.1], [4.62, dz + 1.1]]) + rk([[3.48, dz + .32], [4.62, dz + .32]]), 1.3, TAN[0]);
+        s += FO(wy(3.42, 4.66, dz + .1, dz + 2.2), K.woodLight, 1.2);
         [[3.66, 3.6, "i"], [3.9, 3.88, "w"], [4.14, 4.18, "i"], [4.4, 4.48, "p"]].forEach(function(c){
-          var a = P(c[0], ry + .05, dz + .04), b = P(c[1], ry + .05, dz + 2);
-          s += rod("M" + m(a[0], a[1]) + " L" + m(b[0], b[1]), .9, STEEL[0]) + L("M" + m(a[0], a[1]) + " L" + m(a[0] + (b[0] - a[0]) * .28, a[1] + (b[1] - a[1]) * .28), 1.9, "#3B3540") + clubHead(b[0], b[1], c[2], .78);
+          var a = P(c[0], ry + .05, dz + .14), b = P(c[1], ry + .05, dz + 1.72);
+          s += rod("M" + m(a[0], a[1]) + " L" + m(b[0], b[1]), .9, STEEL[0]) + L("M" + m(a[0], a[1]) + " L" + m(a[0] + (b[0] - a[0]) * .28, a[1] + (b[1] - a[1]) * .28), 1.9, "#3B3540") + clubHead(b[0], b[1], c[2], .9);
         });
+        s += rod(rk([[3.42, dz + 1.3], [4.66, dz + 1.3]]) + rk([[3.42, dz + .5], [4.66, dz + .5]]), 1.2, TAN[2]);
         /* a lantern on the wall left of the rack */
         q = P(2.92, Y1, dz + 1.9); s += L("M" + m(q[0], q[1] - 3.4) + " v2", 1.2) + FO("M" + m(q[0] - 2.2, q[1] - 1.6) + " h4.4 l-.6 5.4 h-3.2 z", n ? K.lit : "#FFF3C4", .9) + FO("M" + m(q[0] - 2.8, q[1] - 1.4) + " l2.8 -2.2 l2.8 2.2 z", "#3B3540", .8);
         if (n) lights += T.glowAt(q[0], q[1] + 1, 8);
         /* the railings: balusters between a top and a bottom rail, open at the steps; flower boxes hang on the outer bays */
         var py = 8.33, rail = function(a, b){
           var g = "", bal = "";
-          for (var x = a + .22; x < b - .08; x += .22) bal += D([[x, py, dz + .1], [x, py, dz + .78]], true);
-          g += L(bal, 1.9) + L(bal, .9, WHT);
+          for (var j = 1; j < 5; j++){ var x = a + (b - a) * j / 5; bal += D([[x, py, dz + .1], [x, py, dz + .78]], true); }
+          g += L(bal, 1.7) + L(bal, .8, WHT);
           return g + rod(D([[a, py, dz + .8], [b, py, dz + .8]], true), 1.5, WHT) + rod(D([[a, py, dz + .12], [b, py, dz + .12]], true), 1.1, WHT);
         };
         var sideBal = ""; for (i = 1; i < 4; i++) sideBal += D([[X1 - .07, Y1 + i * .21, dz + .1], [X1 - .07, Y1 + i * .21, dz + .78]], true);
@@ -260,7 +261,7 @@ export function pack(T){
         [[324, 77, 12], [334, 74, 15], [344.6, 72, 14], [354, 71, 16]].forEach(function(t){ s += T.pine(t[0], t[1], t[2], pineC(o), sn).replace(/stroke-width="1.6"/g, 'stroke-width="1"'); });
         s += ell(312, 84.4, 5.4, 1.8, sand, .8);
         /* a little sailboat out on the water */
-        s += FO("M66 108 h13 l-2.6 3.2 h-7.8 z", n ? "#C9C4D0" : WHT, .9) + L("M73 108 V96", 1) + FO("M73.8 106.6 V96.6 L80 105.6 Z", n ? "#C9C4D0" : "#FFFFFF", .8) + FO("M72.2 106.6 V99 L68 105.8 Z", n ? "#A8726A" : RED[0], .8);
+        s += '<g transform="translate(-13 2.5)">' + FO("M66 108 h13 l-2.6 3.2 h-7.8 z", n ? "#C9C4D0" : WHT, .9) + L("M73 108 V96", 1) + FO("M73.8 106.6 V96.6 L80 105.6 Z", n ? "#C9C4D0" : "#FFFFFF", .8) + FO("M72.2 106.6 V99 L68 105.8 Z", n ? "#A8726A" : RED[0], .8) + "</g>";
         return s;
       },
       flat: function(o, on){
@@ -305,7 +306,7 @@ export function pack(T){
   var PG = { cup: [1.0, 1.42], ball: [1.55, 2.1], bk: [3.0, 2.56] };
   function greens(o){ return o.snow ? ["#9CC6A0", "#C9E6C4", "#7FAE86"] : o.night ? ["#4E8E54", "#74B870", "#3C7446"] : ["#62B25C", "#B4E89C", "#4A9652"]; }
   /* the golf cart: its body, its roof and its wheels */
-  var GC = { x0: .62, x1: 3.0, y0: 1.1, y1: 2.4, zb: .36, zt: .94, zr: 2.6, wr: .3, ax: [1.05, 2.52], cx0: 2.48, zc: 1.16, zn: .9 };
+  var GC = { x0: .62, x1: 3.0, y0: 1.1, y1: 2.4, zb: .36, zt: .94, zr: 2.3, wr: .3, ax: [1.05, 2.52], cx0: 2.48, zc: 1.16, zn: .9 };
   /* drawn a fifth bigger than its measures, about the middle of its patch of ground */
   function cartT(s){ var c = P(1.8, 1.72, 0); return '<g transform="translate(' + m(c[0], c[1]) + ") scale(1.2) translate(" + m(-c[0], -c[1]) + ')">' + s + "</g>"; }
   function cartLamps(){ return [P(GC.x1 + .02, GC.y0 + .28, .68), P(GC.x1 + .02, GC.y1 - .28, .68)]; }
@@ -328,7 +329,7 @@ export function pack(T){
   var yard = {
     "golf-bag": {
       note: "A red golf bag standing on the grass: woods and irons, a knit cover on one, a towel on its ring and a pail of balls", spot: [3.3, 3.45],
-      egg: { n: "The golf bag", does: "balls hop out of the pail", say: "Fore! Fourteen clubs in the bag, thirty-two teeth in my class. I count both before I leave." }, anim: "tp-jump 1.8s",
+      egg: { n: "The golf bag", does: "balls hop out of the pail", say: "Fore! Fourteen clubs in the bag, thirty-two teeth in a smile. I count both before I leave." }, anim: "tp-jump 1.8s",
       draw: function(o){
         var B = BG, sn = o.snow, b = P(B.x, B.y, 0), x = b[0], y = b[1], W = B.W, top = y - B.H, s = ell.apply(null, P(1.85, 1.9, 0).concat([29, 10, "#1B2A3A", 0, .1])), i, q;
         /* the bag: a tall tube, its right side in shade, a dark foot and a cream collar */
@@ -432,7 +433,7 @@ export function pack(T){
         s += post(1.12, C.y0 + .05, C.zt, C.zr) + post(2.54, C.y0 + .05, C.zc, C.zr);
         /* the two bags on the back, a rail behind them */
         s += rod(D([[C.x0 + .02, C.y0 + .1, 1.36], [C.x0 + .02, C.y1 - .1, 1.36]], true) + D([[C.x0 + .02, C.y0 + .1, C.zt], [C.x0 + .02, C.y0 + .1, 1.36]], true) + D([[C.x0 + .02, C.y1 - .1, C.zt], [C.x0 + .02, C.y1 - .1, 1.36]], true), 1.1, STEEL[1]);
-        s += cartBag(1.36, ["#4F86C6", "#3A6AA4"], [[-4.6, -6.4, "i", true], [.4, -9, "w", true], [4.4, -6, "i"]]) + cartBag(2.14, RED, [[-4.4, -7, "c", true], [.8, -9.6, "i"], [4.8, -5.6, "i"]]);
+        s += cartBag(1.36, ["#4F86C6", "#3A6AA4"], [[-4.6, -6.4, "i", true], [.4, -9, "w", true], [4.4, -6, "i"]]) + cartBag(2.14, RED, [[-4.4, -7, "w", true], [.8, -9.6, "i"], [4.8, -5.6, "i"]]);
         /* the bench: its back, then the cushion, a seam down the middle of each */
         s += box(1.12, C.y0 + .06, C.zt, .16, wd - .12, .8, seat, { sw: 1.3, si: .8 }) + box(1.26, C.y0 + .06, C.zt, .56, wd - .12, .17, seat, { sw: 1.3, si: .8 });
         s += L(D([[1.28, C.y0 + wd / 2, C.zt + .17], [1.82, C.y0 + wd / 2, C.zt + .17]], true) + D([[1.28, C.y0 + wd / 2, C.zt + .17], [1.28, C.y0 + wd / 2, C.zt + .8]], true), .8, TAN[2]);
@@ -535,13 +536,13 @@ export function pack(T){
     "golf-visor": {
       note: "A white sun visor with a green band and a little tooth badge, his crown showing over the top",
       top: /* the band round his head, a green stripe on it, then the bill out over his eyes and the green under it */
-        pr("M45.5 50 Q100 37.6 154.5 50 L155 61 Q100 49 45 61 Z", "#FFFFFF", 3.4) + ln("M46 56.2 Q100 44 154 56.2", GREEN.c, 4) +
-        pr("M45 58.6 Q100 46.6 155 58.6 Q171 63 165 69 Q100 82 35 69 Q29 63 45 58.6 Z", "#FFFFFF", 3.4) +
-        '<path d="M35 69 Q100 82 165 69 Q163 73.4 156 73.4 Q100 84.6 44 73.4 Q37 73.4 35 69 Z" fill="' + GREEN.s + '" stroke="' + INK + '" stroke-width="2.2"' + RJ + "/>" +
-        ln("M50 63.6 Q100 53 150 63.6", "#C9D1D9", 1.2, .9, "3 3") + fl("M124 55.4 Q142 58 155 58.6 Q171 63 165 69 Q146 73 126 75 Q132 66 124 55.4 Z", "#1B2A3A", .08) +
-        '<circle cx="100" cy="49.6" r="6.4" fill="' + GREEN.c + '" stroke="' + INK + '" stroke-width="2"/>' + T.tinyTooth(100, 49.9, .72, "#FFFFFF") +
-        ln("M52 53 Q64 49.6 76 47.6", "#FFFFFF", 1.6, .6),
-      say: ["Visor down, eye on the ball. Same focus I bring to flashcards.", "A visor shades my face. Enamel is tough, but it isn't sunscreen.", "Fore! That's golf for heads up. Mine is open wide."]
+        pr("M45.5 43 Q100 30.6 154.5 43 L155 54 Q100 42 45 54 Z", "#FFFFFF", 3.4) + ln("M46 49.2 Q100 37 154 49.2", GREEN.c, 4) +
+        pr("M45 51.6 Q100 39.6 155 51.6 Q170 55.6 165 60 Q100 68 35 60 Q30 55.6 45 51.6 Z", "#FFFFFF", 3.4) +
+        '<path d="M35 60 Q100 68 165 60 Q163 64 156 64 Q100 71 44 64 Q37 64 35 60 Z" fill="' + GREEN.s + '" stroke="' + INK + '" stroke-width="2.2"' + RJ + "/>" +
+        ln("M50 56.4 Q100 46 150 56.4", "#C9D1D9", 1.2, .9, "3 3") + fl("M124 48.4 Q142 51 155 51.6 Q170 55.6 165 60 Q146 62 126 63 Q132 56 124 48.4 Z", "#1B2A3A", .08) +
+        '<circle cx="100" cy="42.6" r="6.4" fill="' + GREEN.c + '" stroke="' + INK + '" stroke-width="2"/>' + T.tinyTooth(100, 42.9, .72, "#FFFFFF") +
+        ln("M52 46 Q64 42.6 76 40.6", "#FFFFFF", 1.6, .6),
+      say: ["Visor down, eye on the ball. Same focus I bring to flashcards.", "A visor shades my face. Enamel is tough, but it isn't sunscreen.", "Fore! That's golf for heads up. Here's mine: floss tonight."]
     },
     "argyle-vest": {
       note: "A green sweater vest in cream and gold argyle, ribbed at the neck and the waist, a white collar out over the V",
@@ -581,7 +582,6 @@ export function pack(T){
         pr("M33 37 C27 15 60 -2 104 -2 C150 -2 180 20 174 42 C170 55 144 57 104 52 C68 51 39 50 33 37 Z", RED[0], 3.6) +
         fl("M174 42 C170 55 144 57 104 52 C132 51 158 46 166 28 C173 31 175 37 174 42 Z", RED[1], .85) +
         ln("M105 14 L36 34 M105 14 L52 46 M105 14 L84 50.6 M105 14 L122 52.6 M105 14 L156 51 M105 14 L172 36 M105 14 L152 9 M105 14 L62 8", RED[1], 1.5, .9) +
-        '<ellipse cx="104" cy="22" rx="43" ry="14.4" fill="none" stroke="' + GREEN.s + '" stroke-width="3"/><ellipse cx="104" cy="22" rx="43" ry="14.4" fill="none" stroke="' + GOLD[0] + '" stroke-width="1" stroke-dasharray="3 3"/>' +
         ln("M48 22 Q64 8 88 3.6", "#FFFFFF", 3, .45) +
         pr(lumps(105, 5, 10, 5, 9, 1), "#FFF7E6", 3) + ln("M100 2 q2 -2.6 5 -3 M104 9 q3 1 5.6 -.6 M98.6 7 q1 -2 3 -2.6", "#D9C9A6", 1.3),
       say: ["Plus-fours: four extra inches of trouser, and room for a long putt.", "Old-time golf dress. The tam keeps my crown warm.", "I read the green, then I sink it. Reading first works for exams, too."]
