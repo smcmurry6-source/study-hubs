@@ -1499,3 +1499,6 @@ hn-skull-53
 hn-oral-51
 hn-oral-52
 hn-oral-53
+hn-face-51
+hn-face-52
+hn-face-53
