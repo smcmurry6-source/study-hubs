@@ -49,9 +49,9 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
 
 ## Done when
 
-- [ ] The nine packs drawn, each checked (`node tools/figures/site/build.mjs --pack <k> --dry`) and looked at on its
+- [x] The nine packs drawn, each checked (`node tools/figures/site/build.mjs --pack <k> --dry`) and looked at on its
   contact sheet, light and dark
-- [ ] A second agent's polish pass over all nine packs (Sam: "Have subagent do a second pass for polishing and perfecting
+- [x] A second agent's polish pass over all nine packs (Sam: "Have subagent do a second pass for polishing and perfecting
   the art")
 - [ ] `node tools/figures/site/build.mjs` and `--check`; the generated files committed
 - [ ] `migration_v106.sql` tested on a throwaway copy (`node tools/release/xp.js`), the fast checks and the smoke test pass
@@ -64,5 +64,17 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
 
 - 2026-11-30: planned and started (Claude Code): `sets.mjs`, `migration_v106.sql` and the tests first; the nine packs
   drawn in parallel, each by its own agent.
+- 2026-11-30 to 2026-12-01: the account's usage limit stopped the agents three times (twice the 5-hour limit, once the
+  weekly one); each pack is saved as it is written, so they picked up where they stopped. All nine drawn and passing
+  `--pack <k> --dry`. The polish pass ran three packs at a time, one fresh agent a pack. What it changed most: Viking's
+  forge laid out again and the gable's dragon heads leveled; the Library's house redrawn with fewer, thicker books and its
+  tower made a steady spiral; South Pole's three yard pieces opened up (the snow tractor larger, a penguin riding on it);
+  Building site's cement mixer and wheelbarrow redrawn, the digger's arm opened; Egypt's Nile given open water and the
+  sailboat moved into the sun's path, the obelisk's carvings made clean lines, the sphinx warmer stone with a haunch;
+  Movie night's blade sign, camera and megaphone enlarged; Raceway's go-kart and podium simplified; Golf's visor lifted off
+  Timmy's eyes, the cart lowered and enlarged; Tea party's teacup stack and teacup ride redrawn, three lines that mentioned
+  sugar (as something Timmy refuses) taken out, and the garden table redrawn when it read as a frosted cake on the sheet.
+- 2026-12-01: `main` had taken `migration_v105` meanwhile (Boards T-13), so this one became `migration_v106.sql`; `sw.js`
+  sh-v86 after the merge.
 
 ## Outcome

@@ -32,6 +32,19 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-01 (Timmy's shop: nine more collections, Claude Code, #591)** — Sam: "Add 9 more timmy collections. Have subagent
+  do a second pass for polishing and perfecting the art" ([the task](vault/tasks/2026-11-30-nine-more-collections.md)).
+  **Ancient Egypt, Viking fjord, South Pole, Building site, Movie night, Library, Raceway, Golf course and Tea party**
+  (`COLLECTIONS` in `tools/figures/site/sets.mjs`, one pack each in `tools/figures/site/packs/`: `egypt`, `viking`, `southpole`,
+  `buildsite`, `movies`, `library`, `raceway`, `golf`, `teaparty`, built into `widget/hub-art/place/<k>.js`): a Legendary
+  home, an Epic scene, outfits Common / Uncommon / Rare and yard pieces Uncommon / Rare / Epic each, in the everyday
+  rotation, 12,350-14,100 crowns a collection. Each pack was drawn by its own agent and then polished by a second one that
+  hadn't drawn it. **The server:** `migration_v106.sql` (written as v105, renumbered when Boards T-13 took that number on
+  `main`), 72 rows in `shop_items` with their `collection`, and `shop_items_collection_check` widened to the twenty keys; no
+  function changes, so the Collections view (35 collections now, 34 that pay), the shop, the customizer and the mystery box
+  take them as they are. Pending until the drawings are live. Tests: `tools/release/xp.js` (160 collection rows in 20
+  collections), `tools/ci/smoke.js` (the nine new set files mustn't load for the desert check; Collections lists 35).
+  `sw.js` sh-v86; the About page's shop and Collections entries and Ask Timmy's site help.
 - **2026-11-30 (Boards T-13: the rolling answer store, Claude Code, #593)** — package 3 of the plan for years
   (`vault/tasks/2026-11-22-sustainable-for-years.md`), so boards' storage grows with people × items, not with time.
   `migration_v105.sql` (pending until applied at 1-5 am Central): `rolling_hubs` (boards), `item_state` (a row a person a
