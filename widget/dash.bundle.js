@@ -2553,6 +2553,7 @@ if (window.shLinkAsk) window.shLinkAsk.start({ sb: sb, hub: "dashboard", bootstr
 var held = 0;
 function askNext(){
 if (q(".sh-reply") && held++ < 200) { setTimeout(askNext, 1500); return; }
+if (window.shReplies && window.shReplies.toBoard) return;
 tourIdle(function(){ whenUncovered(function(){ if (!autoDebrief()) startSurvey(sb, bootstrap.ready); }); });
 }
 setTimeout(askNext, 4000);

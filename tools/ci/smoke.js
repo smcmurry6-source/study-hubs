@@ -204,6 +204,48 @@ async function askCheck(page, name, o){
       on this device: one pod_minute_v2 (minute 0), its stubbed 10 XP on the pill, the minute kept as taken.
    (Until the redesign's release this also played an old hub with this branch's widget/games.js and podcast.js and with
    main's, to prove the live pages' calls hadn't changed; those pages were replaced at the release.) */
+/* the new-idea notice (widget/replies.js; migration_v107, the bootstrap's ideas_new): a device's first look shows nothing
+   and notes what's on the board; a device that wasn't told about an idea gets the pop-up, the idea drawn as the board's
+   note (its pin, its words as text) with its buttons named by fixed data-shr values (click counts never pick up anyone's
+   words); "See the idea board" opens the board's New tab on every hub's ideas with that idea lit and focused (the
+   dashboard's #ideas, a hub's #more/ideas), and the next page load shows nothing. The made-up idea is the board's markup one. */
+const IDEA_NEW = [IDEAS.ideas[1]].map(i => ({ id: i.id, title: i.title, body: i.body, name: i.name, hub: i.hub, category: i.category, source: i.source, status: i.status, at: i.at }));
+async function ideaNoticeCheck(context, where, label){
+  const name = `the new-idea notice on ${where === 'dashboard' ? 'the dashboard' : where} (${label})`, id = IDEA_NEW[0].id;
+  const page = await context.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
+  await page.route(/supabase\.co\/rest\/v1\/rpc\/get_widget_bootstrap_v2(\?|$)/, route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ inbox: [], survey: [], ideas_new: IDEA_NEW }) }));
+  const popup = () => page.waitForSelector('.sh-reply', { timeout: 15000 }).then(() => true, () => false);
+  await page.goto(BASE() + (where === 'dashboard' ? 'index.html' : `hubs/${where}/`));
+  await page.waitForFunction(() => localStorage.getItem('sh_idea_seen') != null, null, { timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(1000);
+  const first = { shown: !!(await page.$('.sh-reply')), noted: await page.evaluate(() => localStorage.getItem('sh_idea_seen')) };
+  if (first.shown || first.noted !== JSON.stringify([String(id)])) problems.push(`${name}: a device's first look should show nothing and note the ideas (${JSON.stringify(first)})`);
+  await page.evaluate(() => localStorage.setItem('sh_idea_seen', '[]'));
+  await page.reload();
+  if (!(await popup())) problems.push(`${name}: no pop-up for an idea this device wasn't told about`);
+  else {
+    await page.waitForSelector('.sh-reply .shi-card.shi-pop .shi-pin svg', { timeout: 8000 }).catch(() => {});
+    const pop = await page.evaluate(() => { const r = document.querySelector('.sh-reply'), n = r.querySelector('.shi-card.shi-pop');
+      return { label: r.getAttribute('aria-label'), note: !!n, pin: !!(n && n.querySelector('.shi-pin svg')), title: n ? (n.querySelector('.shi-title') || {}).textContent : '',
+        markup: r.querySelectorAll('.shi-pop img, .shi-pop .shi-body b, .shi-pop i').length + (window.__idea ? 1 : 0),
+        unnamed: [...r.querySelectorAll('.sh-reply-row button')].filter(b => !b.getAttribute('data-shr')).length, board: !!r.querySelector('[data-shr="idea-board"]') }; });
+    if (pop.label !== 'New on the idea board' || !pop.note || !pop.pin || pop.title !== IDEA_NEW[0].title || !pop.board) problems.push(`${name}: the pop-up should name itself, draw the idea as the board's note with its pin and title, and have "See the idea board" (${JSON.stringify(pop)})`);
+    if (pop.markup) problems.push(`${name}: the idea's words were drawn as markup`);
+    if (pop.unnamed) problems.push(`${name}: ${pop.unnamed} pop-up button(s) have no fixed data-shr name, so click counts would record their text`);
+    await page.click('[data-shr="idea-board"]');
+    await page.waitForFunction(i => { const li = document.querySelector(`[data-idea="${i}"]`); return li && li.classList.contains('is-lit') && document.activeElement === li; }, id, { timeout: 15000 }).catch(() => {});
+    const b = await page.evaluate(i => { const li = document.querySelector(`[data-idea="${i}"]`), tab = document.querySelector('[data-shi-tab][aria-pressed="true"]');
+      return { hash: location.hash, lit: !!li && li.classList.contains('is-lit'), focus: !!li && document.activeElement === li, tab: tab && tab.getAttribute('data-shi-tab'),
+        hub: (document.querySelector('[data-shi-filter="hub"]') || {}).value, popup: !!document.querySelector('.sh-reply'), seen: localStorage.getItem('sh_idea_seen') }; }, id);
+    if (!b.lit || !b.focus || b.tab !== 'new' || b.hub !== '*' || b.popup || (where !== 'dashboard' && b.hash !== '#more/ideas') || b.seen !== JSON.stringify([String(id)]))
+      problems.push(`${name}: "See the idea board" should close the pop-up, note the idea and open the board's New tab on every hub's ideas with it lit and focused (${JSON.stringify(b)})`);
+    await page.reload();
+    await page.waitForTimeout(5000);
+    if (await page.$('.sh-reply')) problems.push(`${name}: the pop-up came back on the next page load`);
+  }
+  if (errs.length) problems.push(`${name}: page errors: ${errs.slice(0, 3).join(' | ')}`);
+  await page.close();
+}
 async function wiringCheck(context, hub, label){
   const QS0 = JSON.parse(fs.readFileSync(content(hub, 'questions.json'), 'utf8'));
   /* a hub with A/B versions (content/variants.json): a question may be shown in either, the first one picked by device;
@@ -1060,6 +1102,8 @@ function lint(hub, A){
         await ctx.close();
       }
     }
+    /* the new-idea notice: the dashboard on a laptop, the first hub on a phone */
+    { const where = vp.isMobile ? firstHub[0] : 'dashboard'; if (where) await ideaNoticeCheck(context, where, label); }
     /* an exam with no date yet (T-09: boards' INBDE, about August 2028): the first hub with its exams' dates taken out of
        core.json, an examNote and no course dates. Home's card reads the note and "Dates aren't announced yet" where the
        countdown was, with no timer, no date line, no check-in and no Course timeline (its progress takes the row), spaced

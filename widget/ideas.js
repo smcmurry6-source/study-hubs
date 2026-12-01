@@ -168,13 +168,15 @@
      heading (false when the page already has the title), level (the cards' heading level), page (cards per "Show more"),
      editName() (opens the name editor), nameHint() (the name the boards show for this person now), onReady(ok) }
      ==================================================================== */
-  var boards = [], UID = 0;
+  var boards = [], UID = 0, showNext = null;
   function mount(el, o){
     if (!el) return null;
     o = o || {}; css();
     var sb = o.sb || window.shSupabase || null, here = o.hub || null, uid = "shi" + (++UID);
     var PAGE = o.page || 6, HN = o.level || "h3";
-    var S = { tab: "top", hub: here || "*", cat: "", data: null, shown: PAGE, form: false, busy: false, ready: false, focus: null };
+    var S = { tab: "top", hub: here || "*", cat: "", data: null, shown: PAGE, form: false, busy: false, ready: false, focus: null, lit: false };
+    /* opened from the new-idea notice (show(), below): the New tab, every hub's ideas, that idea lit */
+    if (showNext != null) { S.tab = "new"; S.hub = "*"; S.focus = showNext; S.lit = true; showNext = null; }
     function liveHubs(){ var a = []; try { a = (typeof o.hubs === "function" ? o.hubs() : o.hubs) || []; } catch (e) {} return a.filter(function(h){ return h && h.id; }); }
     function label(id){ var m = liveHubs().filter(function(h){ return h.id === id; })[0]; return (m && m.name) || hubLabel(id, o); }
 
@@ -212,7 +214,7 @@
     }
     /* the drawings are fetched when the board is about to come into view, not with the page: on the dashboard it is
        several screens down, and a page's first load has a request budget (tools/release/budgets.json) */
-    function wantArt(){ loadArt().then(function(){ if (A() && el.isConnected) { decorate(); if (S.data) paint(); } }); }
+    function wantArt(){ loadArt().then(function(){ if (A() && el.isConnected && !el.classList.contains("has-art")) { decorate(); if (S.data) paint(); } }); }
     if (A()) decorate();
     else if (window.IntersectionObserver) {
       var artIO = new IntersectionObserver(function(es){
@@ -297,8 +299,18 @@
         : (S.hub !== "*" || S.cat) ? "No ideas match these filters yet." : "No ideas yet. Post the first one.";
       more.hidden = d.ideas.length <= S.shown;
       if (S.focus != null) {
-        var li = list.querySelector('[data-idea="' + S.focus + '"]'); S.focus = null;
-        if (li) { li.classList.add("is-new"); try { li.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+        var li = list.querySelector('[data-idea="' + S.focus + '"]'), lit = S.lit; S.focus = null; S.lit = false;
+        if (li && lit) {
+          /* from the notice: after the board's section is shown (onReady runs after this paint), the note is brought to the
+             middle of the screen and takes the focus, so a keyboard or a screen reader lands on it */
+          li.classList.add("is-new", "is-lit"); li.setAttribute("tabindex", "-1");
+          setTimeout(function(){
+            if (!li.isConnected) return;
+            var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+            try { li.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }); } catch (e) { li.scrollIntoView(); }
+            try { li.focus({ preventScroll: true }); } catch (e) {}
+          }, 0);
+        } else if (li) { li.classList.add("is-new"); try { li.scrollIntoView({ block: "nearest" }); } catch (e) {} }
       }
     }
     function load(){
@@ -425,7 +437,15 @@
     function onName(){ if (S.form && form.querySelector(".shi-as, [data-shi-f=name]")) { var keep = {}; ["title", "body", "hub"].forEach(function(k){ var x = form.querySelector('[data-shi-f="' + k + '"]'); keep[k] = x ? x.value : ""; }); var c = form.querySelector('input[type="radio"]:checked'); form.innerHTML = formHTML(); ["title", "body", "hub"].forEach(function(k){ var x = form.querySelector('[data-shi-f="' + k + '"]'); if (x) x.value = keep[k]; }); if (c) { var rc = form.querySelector('input[value="' + c.value + '"]'); if (rc) rc.checked = true; } } }
     document.addEventListener("sh:name", onName);
 
-    var api = { el: el, reload: function(){ return S.ready && S.data ? load() : Promise.resolve(false); }, state: function(){ return { tab: S.tab, hub: S.hub, cat: S.cat }; } };
+    var api = { el: el, reload: function(){ return S.ready && S.data ? load() : Promise.resolve(false); }, state: function(){ return { tab: S.tab, hub: S.hub, cat: S.cat }; },
+      /* the notice's "See the idea board" on a page that already has this board: the same as a board opened from it */
+      show: function(id){
+        S.tab = "new"; S.hub = "*"; S.cat = ""; S.shown = PAGE; S.focus = id; S.lit = true; paintTabs(); tell("");
+        /* the notice fetched the drawings: put them on now, so they don't redraw the board (and the lit note) as it scrolls in */
+        if (A()) decorate();
+        if (!el.hidden) { var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; try { el.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }); } catch (e) {} }
+        load();
+      } };
     boards = boards.filter(function(b){ return b.el.isConnected && b.el !== el; }); boards.push(api);
     load();
     return api;
@@ -529,5 +549,33 @@
     });
   }
 
-  window.shIdeas = { mount: mount, tick: tick, up: up, post: post, cats: CATS.map(function(c){ return { id: c[0], name: c[1], hint: c[2] }; }), statuses: STATUS };
+  /* ====================================================================
+     THE NEW-IDEA NOTICE (widget/replies.js shows it, once, to everyone coming back after a classmate posts an idea;
+     its list is the bootstrap's ideas_new, migration_v107)
+     note(it): one idea as a note of its own, the board's paper in its kind's color with its pin, the picture of its kind,
+       the title and details, its hub and kind, and who posted it when. No buttons: votes are on the board.
+     art(): fetches the board's drawings (the pin and the kinds) once; resolves when they're there, or couldn't come.
+     show(id): "See the idea board": a board on this page opens its New tab on every hub's ideas, with that idea lit;
+       with none on the page (a hub's board is a page of More), the next board that mounts opens so, and it says false.
+     ==================================================================== */
+  function note(it){
+    it = it || {};
+    var a = A(), cat = CAT_NAME[it.category] ? it.category : "other", em = it.hub ? emblemOf(it.hub) : "";
+    return '<div class="shi-card shi-pop is-k-' + cat + '">' +
+      (a ? '<span class="shi-pin" aria-hidden="true">' + a.pin(tintOf(it.hub), 26) + "</span>" : "") +
+      '<div class="shi-top">' + (a ? '<span class="shi-kindart" aria-hidden="true">' + a.kind(cat, 40) + "</span>" : "") +
+        '<div class="shi-text"><p class="shi-title">' + esc(it.title) + "</p>" + (it.body ? '<p class="shi-body">' + esc(it.body) + "</p>" : "") + "</div></div>" +
+      '<p class="shi-tags">' + (it.hub ? '<span class="shi-tag is-hub' + (em ? " has-emb" : "") + '">' + em + esc(hubLabel(it.hub)) + "</span>" : '<span class="shi-tag is-hub">All hubs</span>') +
+        '<span class="shi-tag">' + esc(CAT_NAME[cat]) + "</span></p>" +
+      '<p class="shi-meta"><span><b>' + esc(it.name || "A classmate") + "</b>" + (ago(it.at) ? " · " + esc(ago(it.at)) : "") + "</span></p></div>";
+  }
+  function art(){ css(); return loadArt(); }
+  function show(id){
+    /* not one left in a hub's hidden view (More kept from before): going to #more/ideas draws a fresh one */
+    var b = boards.filter(function(x){ return x.el.isConnected && !x.el.closest(".hx-view[hidden]"); })[0];
+    if (!b) { showNext = id; return false; }
+    b.show(id); return true;
+  }
+
+  window.shIdeas = { mount: mount, tick: tick, up: up, post: post, note: note, art: art, show: show, cats: CATS.map(function(c){ return { id: c[0], name: c[1], hint: c[2] }; }), statuses: STATUS };
 })();

@@ -10,6 +10,10 @@ this folder (deleting the line: the note carries it) or just does it, if it's sm
 (`- [x] ... (#123)`); ticked lines are cleared the next time someone goes through the inbox. Anything left to do from a chat
 lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the-vault.md)). See [README](README.md).
 
+- [ ] **The Inbox's hub names are out of date** (2026-12-01, found building the new-idea notice): `HUB_NAME` in
+  `widget/replies.js` still lists the hubs of September (MSK Exam 3, Perio, GI...), so a reply to a report, a notice for a
+  hub or an idea's status note from Review of Systems is labeled `review-of-systems`. Use the page's own names instead (on
+  a hub `SH_HUB.name`, on the dashboard `SH_DASH_ART`'s, as `hubLabel()` in `widget/ideas.js` does) and drop the list.
 - [ ] **Timmy's place, after the quicker Customize** (2026-11-25): the design system page's customizer mock
   (`tools/preview/design/design.js`) still shows the old dock and drawer; a home, scene or yard pick still draws the whole
   stage once after the tap's frame (the kit could swap the one piece, as an outfit swaps only Timmy:

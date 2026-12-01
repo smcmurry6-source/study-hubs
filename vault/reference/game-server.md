@@ -287,6 +287,13 @@ Sam's side, behind the secret: `admin_ideas`, `admin_set_idea` (hide, restore, a
 every up-voter get an Inbox note, `get_my_inbox_v2`, `mark_idea_note_seen`) and `admin_post_starter_idea` (Timmy and his
 neighbors, no visitor).
 
+**The new-idea notice** (Sam, 2026-12-01, `migration_v107.sql`): the bootstrap's `ideas_new` (`sh_ideas_new`, a helper anon
+can't run) is the newest three ideas of the last 14 days on the board (not hidden, not a starter, not shipped or not being
+built) that someone else posted (linked devices count as the poster). `widget/replies.js` pops up the ones this device
+hasn't been told about (`sh_idea_seen`, on the device; a device's first look only notes what's there), after the replies
+and notices, drawn by `shIdeas.note()`; "See the idea board" opens the board's New tab on it (`shIdeas.show()`: the
+dashboard's `#ideas`, or a hub's `#more/ideas` through `window.shLoadIdeas`). Nothing is written on the server.
+
 **The answer call, the ladder and mock sessions have their pages since 2026-11-12** (phase 4, part A,
 [the journeys](../tasks/done/2026-11-06-redesign-progression-journeys.md)): a new hub's widget tag carries `data-game="v2"`,
 and `widget/v3.js` then asks for `get_widget_bootstrap_v2`, sends each answer as one `record_answer_v2` (falling back
@@ -351,7 +358,8 @@ page's Inbox, "Idea board" (`admin_ideas`, `admin_set_idea`). The preview answer
 ## The bootstrap
 
 `get_widget_bootstrap_v2` takes today's arguments and returns today's bootstrap plus the v2 rank, Timmy's days with snack HP,
-the Inbox with idea notes and the visitor's shop. With no visitor it carries today's shop and nothing of anyone's.
+the Inbox with idea notes and the visitor's shop. With no visitor it carries today's shop and nothing of anyone's. Since
+`migration_v107.sql` it also carries `ideas_new` (the idea board, above).
 
 ## Calls made while building it, for Sam to confirm before the release
 
