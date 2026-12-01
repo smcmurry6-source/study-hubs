@@ -13,7 +13,7 @@
    single-file hubs' pages and the separate widget files they load by name are cached as they are used.
    Not here on purpose: widget/hub-art/outfits.js and the set files in widget/hub-art/place/ (fetched
    only when that outfit or set is drawn). */
-var VERSION = 'sh-v86';
+var VERSION = 'sh-v87';
 var HUBS = ['review-of-systems'];
 /* the hubs above with no arcade (Review of Systems, Sam, 2026-11-19): no arcade.js/css to keep. Its drawn figures came
    with Sam's yes to them (2026-11-29), so its figures.js/css are kept. A hub with neither goes in both lists. */
