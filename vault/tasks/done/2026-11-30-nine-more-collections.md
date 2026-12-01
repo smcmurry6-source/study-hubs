@@ -82,7 +82,7 @@ own card in the Collections view with the 1,000 XP and 1,000 crowns bonus for fi
   files and `sw.js` sh-v86, `migration_v106.sql` went in through the connector in one call (from the file at 426cd6a): none
   of the 72 ids there before; after, 380 catalog rows, twenty collections of 8, the 72 new rows' checksum equal to the
   file's, `shop_items_collection_check` valid with the twenty keys, and `sh_collections` listing 35 collections, 34 that
-  pay. Appended to `supabase/schema.sql` and off the pending list in the follow-up PR.
+  pay. Appended to `supabase/schema.sql` and off the pending list in the follow-up PR, [#596](https://github.com/smcmurry6-source/study-hubs/pull/596).
 
 ## Outcome
 
