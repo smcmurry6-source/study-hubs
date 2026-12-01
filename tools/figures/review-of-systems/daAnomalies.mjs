@@ -103,7 +103,7 @@ function concrescence(ox, oy, k){
 }
 
 export default function(){
-  const cw = 146, chh = 126, gx = [0, 147, 294], gy = [22, 168];
+  const cw = 146, chh = 126, gx = [0, 147, 294], gy = [4, 136];
   const cells = [
     (x, y) => tooth(geminated(), x + 73, y + 52, 3.5),                              // A gemination
     (x, y) => tooth(fused(), x + 73, y + 52, 3.5),                                  // B fusion
@@ -119,7 +119,7 @@ export default function(){
     body += `<rect class="rsf-soft" x="${x + 2}" y="${y}" width="${cw - 4}" height="${chh}" rx="10"/>` + f(x, y) +
       label(L[i], x + 15, y + 15, x + 15, y + 15, { noLead: true, r: 9.5 });
   });
-  const ky = 306;
+  const ky = 284;
   body += `<rect class="rsf-paper" x="24" y="${ky - 10}" width="12" height="10" rx="2"/><rect class="rsf-thin" x="24" y="${ky - 10}" width="12" height="10" rx="2"/>` + note(40, ky, "enamel") +
     `<rect class="rsf-r-f" x="98" y="${ky - 10}" width="12" height="10" rx="2"/><rect class="rsf-thin" x="98" y="${ky - 10}" width="12" height="10" rx="2"/>` + note(114, ky, "dentin") +
     `<rect class="rsf-r-d" x="170" y="${ky - 10}" width="12" height="10" rx="2"/><rect class="rsf-thin" x="170" y="${ky - 10}" width="12" height="10" rx="2"/>` + note(186, ky, "pulp") +
@@ -129,7 +129,7 @@ export default function(){
     id: "daAnomalies", lec: "da-anomalies",
     title: "Six teeth in section",
     caption: "Dental Anomalies: six teeth drawn in section, crown up, each with one shape or root anomaly the part teaches. Schematic, not to one scale.",
-    svg: svg(440, 314, "Six schematic tooth sections, lettered A to F, each shaped differently, with enamel, dentin, pulp and cementum shaded.", body),
+    svg: svg(440, 292, "Six schematic tooth sections, lettered A to F, each shaped differently, with enamel, dentin, pulp and cementum shaded.", body),
     key: [
       ["A", "Gemination: one bud tried to split; a notched crown over one root and one canal (the tooth count is normal)"],
       ["B", "Fusion: two buds joined through dentin; two canals (the count is one short)"],
