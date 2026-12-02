@@ -52,7 +52,7 @@ const cns = `<path d="M24 74 Q14 46 26 28 Q44 12 62 28 Q74 46 64 74 Q58 84 58 96
 
 /* the sympathetic chain: a cord of ganglia beside the spine */
 const chain = `<path d="M${XC} 128 L${XC} 382" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M${XC} 128 L${XC} 382" stroke="${GANG}" stroke-width="4" stroke-linecap="round"/>` +
-  ganglion(XC, 128, 10, 12) + ganglion(XC, 300, 11, 14);
+  ganglion(XC, 128, 10, 12) + ganglion(XC, 214, 11, 14);
 
 /* targets */
 const salivary = (() => {
@@ -66,7 +66,7 @@ const arteriole = (y) => `<path d="M${XT + 10} ${y - 15} L530 ${y - 15} L530 ${y
   `<path d="M${XT + 18} ${y + 9} L524 ${y + 9}" stroke="${EPI_D}" stroke-width="4" stroke-linecap="round"/>` +
   `<path d="M${XT + 18} ${y - 9} L500 ${y - 9}" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>` +
   `<ellipse cx="530" cy="${y}" rx="8" ry="15" fill="#F2A2A5" stroke="${INK}" stroke-width="2.6"/><ellipse cx="531" cy="${y}" rx="3.6" ry="8" fill="#7C1015"/>` +
-  [0, 1, 2, 3].map((k) => `<path d="M${XT + 26 + k * 16} ${y - 15} Q${XT + 31 + k * 16} ${y} ${XT + 26 + k * 16} ${y + 15}" stroke="#B93036" stroke-width="2" fill="none"/>`).join("");
+  [0, 1, 2].map((k) => `<path d="M${XT + 30 + k * 20} ${y - 15} Q${XT + 36 + k * 20} ${y} ${XT + 30 + k * 20} ${y + 15}" stroke="#B93036" stroke-width="1.8" fill="none" opacity=".8"/>`).join("");
 const adrenal = (x, y) => `<path d="M${x - 44} ${y + 26} Q${x - 46} ${y + 6} ${x - 28} ${y - 14} Q${x - 10} ${y - 34} ${x + 2} ${y - 32} Q${x + 16} ${y - 28} ${x + 32} ${y - 4} Q${x + 46} ${y + 14} ${x + 44} ${y + 26} Q${x} ${y + 34} ${x - 44} ${y + 26} Z" fill="#F1D48A" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` +
   `<path d="M${x + 22} ${y + 27} Q${x + 40} ${y + 22} ${x + 38} ${y + 12}" stroke="#D7B25A" stroke-width="4" fill="none" stroke-linecap="round"/>` +
   `<path d="M${x - 24} ${y + 18} Q${x - 24} ${y + 2} ${x - 12} ${y - 10} Q${x} ${y - 20} ${x + 8} ${y - 16} Q${x + 20} ${y - 6} ${x + 26} ${y + 8} Q${x + 28} ${y + 18} ${x + 24} ${y + 20} Q${x} ${y + 24} ${x - 24} ${y + 18} Z" fill="#C9774F" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>` +
@@ -80,7 +80,7 @@ const sweat = (y) => {
   const cx = XT + 52, cy = b - 14;
   s += `<path d="M${cx} ${t + 4} Q${cx - 5} ${t + 20} ${cx + 2} ${t + 30} Q${cx + 7} ${t + 38} ${cx} ${cy - 10}" stroke="${INK}" stroke-width="7.5" fill="none" stroke-linecap="round"/>`;
   s += `<path d="M${cx} ${t + 4} Q${cx - 5} ${t + 20} ${cx + 2} ${t + 30} Q${cx + 7} ${t + 38} ${cx} ${cy - 10}" stroke="#9FD3F2" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
-  const coil = `M${cx} ${cy - 10} q-14 -2 -14 6 q0 9 12 8 q14 -1 14 -9 q0 -9 -10 -6 q-12 4 -8 12 q4 7 16 2`;
+  const coil = `M${cx} ${cy - 10} C${cx - 20} ${cy - 12} ${cx - 22} ${cy + 6} ${cx - 8} ${cy + 6} C${cx + 4} ${cy + 6} ${cx + 2} ${cy - 8} ${cx - 8} ${cy - 6} C${cx - 18} ${cy - 4} ${cx - 10} ${cy + 12} ${cx + 4} ${cy + 9} C${cx + 18} ${cy + 6} ${cx + 18} ${cy - 10} ${cx + 6} ${cy - 8} C${cx - 2} ${cy - 6} ${cx + 2} ${cy + 4} ${cx + 12} ${cy + 2}`;
   s += `<path d="${coil}" stroke="${INK}" stroke-width="7.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${coil}" stroke="#9FD3F2" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   return s;
 };
@@ -90,13 +90,13 @@ const para = soma(XS, Y1, ACH_L) +
   axon(`M${XS + 9} ${Y1} L${XP - 22} ${Y1}`, ACH, [XP - 22, Y1]) +
   ganglion(XP, Y1, 24, 20) + soma(XP + 3, Y1, ACH_L) +
   axon(`M${XP + 12} ${Y1} L${XT - 6} ${Y1}`, ACH, [XT - 6, Y1]) +
-  salivary + badge(XT - 14, Y1 + 28, "M", ACH_L) + badge(XP - 30, Y1 - 26, "N", GANG) +
+  salivary + badge(XT - 14, Y1 + 28, "M", ACH_L) + badge(XP - 42, Y1 - 26, "N", GANG) +
   tag(270, Y1 - 12, "ACh", ACH_D) + tag(XT - 30, Y1 - 12, "ACh", ACH_D);
 
 const symp = soma(XS, Y2, ACH_L) + axon(`M${XS + 9} ${Y2} L${XC - 14} ${Y2}`, ACH, [XC - 14, Y2]) +
   ganglion(XC, Y2, 19, 23) + soma(XC + 3, Y2, NE_L) +
   axon(`M${XC + 12} ${Y2} L${XT + 2} ${Y2}`, NE, [XT + 2, Y2]) +
-  arteriole(Y2) + badge(XT - 18, Y2 + 28, "α β", NE_L, 44) + badge(XC - 30, Y2 - 26, "N", GANG) +
+  arteriole(Y2) + badge(XT - 18, Y2 + 28, "α β", NE_L, 44) + badge(XC + 32, Y2 + 26, "N", GANG) +
   tag(320, Y2 - 12, "NE", NE_D);
 
 const XA = 316;
@@ -104,18 +104,20 @@ const adr = soma(XS, Y3, ACH_L) + axon(`M${XS + 9} ${Y3} L${XA - 8} ${Y3}`, ACH,
   adrenal(XA, Y3) + badge(XA - 8, Y3 + 1, "N", GANG) +
   `<path d="M${XA + 40} ${Y3 + 10} L${XT + 8} ${Y3 + 10} L${XT + 8} ${Y3 + 36} L${XA + 36} ${Y3 + 36} Z" fill="none"/>` +
   (() => { // a vein carrying epinephrine away into the blood
-    const y = Y3 + 2, x0 = XA + 44, x1 = 536;
-    let s = `<path d="M${x0} ${y - 13} L${x1} ${y - 13} L${x1} ${y + 13} L${x0} ${y + 13} Z" fill="#F7B9BB" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>`;
-    s += `<path d="M${x0 + 8} ${y + 8} L${x1 - 4} ${y + 8}" stroke="#E7898D" stroke-width="3.4" stroke-linecap="round"/>`;
-    for (let x = x0 + 18; x < x1 - 30; x += 30) s += `<circle cx="${x}" cy="${y}" r="5" fill="${EPI}" stroke="${INK}" stroke-width="1.8"/>`;
-    s += `<path d="M${x1 - 24} ${y - 6} L${x1 - 12} ${y} L${x1 - 24} ${y + 6}" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const y = Y3, x0 = XA + 42, x1 = 528;
+    let s = `<path d="M${x0} ${y - 14} L${x1} ${y - 14} L${x1} ${y + 14} L${x0} ${y + 14} Z" fill="#F4A9AC" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>`;
+    s += `<path d="M${x0 + 6} ${y + 8} L${x1 - 4} ${y + 8}" stroke="#E0858A" stroke-width="4" stroke-linecap="round"/>`;
+    s += `<path d="M${x0 + 8} ${y - 8} L${x0 + 60} ${y - 8}" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>`;
+    for (let x = x0 + 22; x < x1 - 10; x += 27) s += `<circle cx="${x}" cy="${y}" r="5" fill="${EPI}" stroke="${INK}" stroke-width="1.8"/>`;
+    s += `<ellipse cx="${x1}" cy="${y}" rx="7.5" ry="14" fill="#F9C9CB" stroke="${INK}" stroke-width="2.6"/><ellipse cx="${x1 + 1}" cy="${y}" rx="3.4" ry="8" fill="#A3242A"/>`;
+    s += `<path d="M${x1 + 14} ${y} L${x1 + 30} ${y} M${x1 + 23} ${y - 7} L${x1 + 31} ${y} L${x1 + 23} ${y + 7}" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
     return s;
   })() + tag(450, Y3 - 20, "Epi", EPI_D);
 
 const swt = soma(XS, Y4, ACH_L) + axon(`M${XS + 9} ${Y4} L${XC - 14} ${Y4}`, ACH, [XC - 14, Y4]) +
   ganglion(XC, Y4, 19, 23) + soma(XC + 3, Y4, ACH_L) +
   axon(`M${XC + 12} ${Y4} L${XT + 4} ${Y4}`, ACH, [XT + 4, Y4]) +
-  sweat(Y4) + badge(XT - 14, Y4 + 28, "M", ACH_L) + badge(XC - 30, Y4 - 26, "N", GANG) +
+  sweat(Y4) + badge(XT - 14, Y4 + 28, "M", ACH_L) + badge(XC + 32, Y4 + 26, "N", GANG) +
   tag(320, Y4 - 12, "ACh", ACH_D);
 
 const svg = `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="Autonomic chains: parasympathetic, sympathetic, adrenal medulla and sweat gland, with their transmitters and receptors">
@@ -123,10 +125,10 @@ ${cns}${chain}
 ${para}${symp}${adr}${swt}
 <text class="rsf-note mute" x="70" y="${Y1 - 14}">Brainstem, sacral</text>
 <text class="rsf-note mute" x="68" y="${Y2 - 14}">T1–L2</text>
-${lab("A", XP + 40, 30, XP + 14, Y1 - 16)}
+${lab("A", XP + 2, 26, XP + 2, Y1 - 20)}
 <g class="rsf-lab"><path class="rsf-lead" d="M 262 125 L ${XP - 14} ${Y1 + 15} M 262 125 L ${XC + 14} ${Y2 - 14}"/><circle class="rsf-dot" cx="${XP - 14}" cy="${Y1 + 15}" r="4"/><circle class="rsf-dot" cx="${XC + 14}" cy="${Y2 - 14}" r="4"/><circle class="rsf-disc" cx="262" cy="125" r="17"/><text x="262" y="133">B</text></g>
 ${lab("C", 572, 80, 545, 80)}
-${lab("D", 112, 300, 155, 300)}
+${lab("D", 112, 214, 155, 214)}
 ${lab("E", 572, Y2, 538, Y2)}
 ${lab("F", XA, 204, XA, 228)}
 ${lab("G", 572, Y4, 542, Y4)}
