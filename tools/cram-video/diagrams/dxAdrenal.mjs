@@ -34,11 +34,10 @@ const jit = (a) => (rnd() - 0.5) * 2 * a;
 const COL = { cap: "#EADFE7", capLine: "#B9A8B5", zg: "#FFF3C4", zf: "#F4D584", zr: "#E7AE6E", med: "#D9A3AB", medCell: "#C98692", sin: "#F0A9A9" };
 
 /* ---- the whole gland, cut open, on the kidney ---- */
-const G = "M 46 238 C 44 192 66 130 100 82 C 112 66 128 62 140 74 C 176 114 200 178 204 232 C 162 216 92 218 46 238 Z";
-const MED = "M 98 214 C 102 180 112 146 122 128 C 127 120 133 120 137 128 C 148 150 156 182 158 210 C 140 205 116 206 98 214 Z";
+const G = "M 50 252 C 46 206 72 138 106 92 C 118 76 134 72 146 84 C 180 122 204 190 206 248 C 207 256 202 259 196 253 C 178 237 156 228 130 228 C 102 228 76 238 60 254 C 54 260 50 258 50 252 Z";
+const MED = "M 104 206 C 108 176 116 150 126 132 C 131 124 137 124 141 132 C 152 154 158 180 160 204 C 142 198 120 198 104 206 Z";
 const KID = "M 128 222 C 82 220 54 258 58 304 C 62 350 92 384 132 382 C 168 380 192 356 190 330 C 172 324 168 296 186 288 C 190 250 170 224 128 222 Z";
 const gland = `
-  <path d="M 62 300 L 30 300" fill="none" stroke="var(--rsf-art)" stroke-width="6" stroke-linecap="round" opacity="0"/>
   <path d="M 186 296 L 214 292" fill="none" stroke="var(--rsf-art)" stroke-width="6.5" stroke-linecap="round"/>
   <path d="M 186 310 L 214 312" fill="none" stroke="var(--rsf-vein)" stroke-width="6.5" stroke-linecap="round"/>
   <path d="M 180 326 C 198 340 202 356 200 372" fill="none" stroke="var(--rsf-line)" stroke-width="6" stroke-linecap="round"/>
@@ -49,17 +48,16 @@ const gland = `
   <g clip-path="url(#__U__g)">
     <path d="${G}" fill="none" stroke="${COL.zg}" stroke-width="34"/>
     <path d="${G}" fill="none" stroke="${COL.cap}" stroke-width="12"/>
-    <path d="${G}" fill="none" stroke="${COL.capLine}" stroke-width="13" stroke-dasharray="1 0" opacity="0"/>
   </g>
   <path d="${MED}" fill="none" stroke="${COL.zr}" stroke-width="18" stroke-linejoin="round"/>
   <path d="${MED}" fill="${COL.med}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M 128 206 C 128 186 130 166 130 150" fill="none" stroke="var(--rsf-vein)" stroke-width="5" stroke-linecap="round"/>
-  <path d="M 196 228 C 192 200 182 170 168 140 C 178 174 186 204 190 230 Z" fill="${INK}" opacity=".08"/>
+  <path d="M 132 150 C 132 172 131 196 131 226" fill="none" stroke="var(--rsf-vein)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 202 250 C 198 210 188 172 172 140 C 186 178 194 214 196 246 Z" fill="${INK}" opacity=".1"/>
   <path d="${G}" fill="none" stroke-width="3.2" ${O}/>
-  <path d="M 64 186 C 72 150 86 116 102 92" ${HI}/>`;
+  <path d="M 64 200 C 72 160 88 124 106 100" ${HI}/>`;
 
 /* the box at the apex that the column magnifies */
-const BX = 110, BY = 58, BW = 40, BH = 82;
+const BX = 114, BY = 70, BW = 40, BH = 82;
 const box = `<rect x="${BX}" y="${BY}" width="${BW}" height="${BH}" rx="6" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
 
 /* ---- the magnified column ---- */
@@ -160,7 +158,7 @@ const labels = [
   lab("C", LX, 166, EX, 166),
   lab("D", LX, 268, EX, 266),
   lab("E", LX, 344, EX, 336),
-  lab("F", 34, 116, 72, 148)
+  lab("F", 38, 136, 84, 184)
 ].join("");
 
 export default {
