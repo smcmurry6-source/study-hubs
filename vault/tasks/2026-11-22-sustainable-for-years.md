@@ -106,8 +106,12 @@ they can.
       `supabase/schema.sql` and take its line out of `supabase/pending-migrations.txt`. Done 2026-12-01 at about 21:48 UTC
       (3:48 pm Central), after #602 merged: the six bodies md5-checked against the file, the `class-db` hash on study-hubs-2, and
       both directions tried through the real pg_net (a test event and a key check, both 204).
-- [ ] The morning after: the move finished (`analytics_moves` all done, the five tables empty, `sh-analytics-move` gone),
+- [x] The morning after: the move finished (`analytics_moves` all done, the five tables empty, `sh-analytics-move` gone),
       study-hubs-2's totals match what the class database held, and the class database's size after (about 50 MB less).
+      Checked 2026-12-02 at 6 am Central: 766 batches, every one on its first try, 1:00 to 2:04 am Central, 213,255 rows
+      (40,329 click rows, 96,176 who-tapped-what, 5,603 daily totals, 71,147 feature events); study-hubs-2's `import_batches`
+      count the same batches and rows; the five tables empty (72 kB), the job gone; the class database 268 MB (about 312 MB the
+      day before), study-hubs-2 64 MB, with that day's clicks arriving and its nightly job run.
 
 ### 5. The repo
 
@@ -121,9 +125,12 @@ they can.
       whose `audio` branch is always one commit and whose Publish workflow prunes an archived hub's folder that night;
       `node tools/audio/push.mjs <hub> --wait` publishes what `narrate.py` and `tools/podcast/` write, and the engine plays
       what the hub's `content/audio.json` names ([publish-recordings](../how-to/publish-recordings.md)).
-- [ ] **Sam:** make `study-hubs-audio` public (Settings, General, Danger Zone, Change visibility) and set Settings, Pages,
+- [x] **Sam:** make `study-hubs-audio` public (Settings, General, Danger Zone, Change visibility) and set Settings, Pages,
       Source to "GitHub Actions"; then a session runs its Publish once and checks
-      `https://smcmurry6-source.github.io/study-hubs-audio/` shows the (empty) list of hubs.
+      `https://smcmurry6-source.github.io/study-hubs-audio/` shows the (empty) list of hubs. Sam did it 2026-12-02 ("i
+      changed the github settings"); the first Publish's deploy failed with GitHub's "Deployment failed, try again later",
+      a re-run of it can't deploy (a second `github-pages` artifact), and a new run deployed: the site and its
+      `manifest.json` answer 200, with no hubs yet, and `node tools/audio/check.mjs` passes.
 - [x] `DEPLOY_NOTES.md` trimmed: entries older than about a month move to a dated archive file next to it, so a session
       reads a few KB, not 200 (it costs every session about 50k tokens today). Done with a week, not a month: the file was 593 KB and
       November alone 414 KB, so a month would have left 457 KB. `node tools/deploy-notes/trim.mjs` moved 309 entries older
@@ -196,6 +203,9 @@ they can.
 - 2026-11-22: package 5's CI check and change-log trim (Claude Code). The trim kept a week, not a month (above), and is
   rerun by every lessons audit. The podcast skill and `tools/podcast/README.md` said to commit the episode's mp3; they now
   say never to. The third box (the audio repo) stays open.
+- 2026-12-02: the move ran by itself, 1:00 to 2:04 am Central, and finished (package 4's last box, with the numbers); the
+  class database went from about 312 MB to 268 MB. The audio site went live once Sam made its repo public. Package 4 and
+  package 5 are done; packages 2 (the compaction), 3 and 6 still have open boxes.
 - 2026-12-01: package 4 built (Claude Code, the same session as the audio repo). Sam had made the project
   (`cvqlahxphvexsjrrygjm`, us-east-1) and renamed it study-hubs-2; `supabase/analytics/migration_a1.sql` went on it through
   the connector (8 tables, visitors read none and can call 9 functions; its nightly job scheduled), then the admin secret's
