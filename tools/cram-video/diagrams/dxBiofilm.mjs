@@ -4,14 +4,14 @@
    Sources (what each settled; the drawing is new, not copied):
    - Kolenbrander et al., Nat Rev Microbiol 2010;8:471 (Oral multispecies biofilm development and the key role of
      cell-cell distance) and Kolenbrander et al., Microbiol Mol Biol Rev 2002;66:486 (Communication among oral
-     bacteria): the spatiotemporal model, which this drawing follows: the acquired pellicle on the tooth, early
+     bacteria), with the PMC reviews of the model checked for this drawing: the spatiotemporal model, which this drawing follows: the acquired pellicle on the tooth, early
      colonizers (streptococci, with Actinomyces) bound to it, F. nucleatum coaggregating with nearly every early and late
      genus as the bridge, late colonizers (P. gingivalis, T. forsythia, T. denticola) on top of it.
    - Socransky et al., J Clin Periodontol 1998;25:134 (Microbial complexes in subgingival plaque): the red complex is
      P. gingivalis, T. forsythia and T. denticola, found in deep pockets with bleeding on probing; the orange complex
      (F. nucleatum) comes before it.
    - OpenStax Microbiology, 24.2 (Microbial diseases of the mouth and oral cavity) and the organisms' standard
-     descriptions: streptococci are Gram-positive cocci in chains, Actinomyces Gram-positive rods, F. nucleatum a long
+     descriptions (from the standard references, not re-read for this drawing): streptococci are Gram-positive cocci in chains, Actinomyces Gram-positive rods, F. nucleatum a long
      spindle-shaped (fusiform) Gram-negative rod, P. gingivalis a Gram-negative coccobacillus with black-pigmented
      colonies, T. forsythia a Gram-negative fusiform rod, T. denticola a spirochete.
    - The course notes (out/src/om.md, OM-1 and OM-2) decide what is named: the pellicle in minutes with Gp340, the

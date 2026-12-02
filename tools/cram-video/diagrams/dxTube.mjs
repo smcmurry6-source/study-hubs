@@ -3,14 +3,16 @@
 
    Sources (what each settled; the drawing is new, not copied):
    - White and Pharoah's Oral Radiology, chapter 1 (Physics: the x-ray machine), and Iannucci and Howerton, Dental
-     Radiography, chapter 2 (The x-ray machine): a sealed metal tube head holds the x-ray tube in insulating oil; the
+     Radiography, chapter 2 (The x-ray machine), from the standard texts (not re-read for this drawing): a sealed metal tube head holds the x-ray tube in insulating oil; the
      cathode is a coiled tungsten filament in a molybdenum focusing cup that aims the electrons at the focal spot; the
      anode is a tungsten target set in a copper stem that carries the heat away; the target face is angled about 20
      degrees from the central ray so the beam leaves downward through the tube's unleaded glass window; the beam then
      passes the aluminum filter (removes low-energy photons), the lead collimator (restricts its size) and the
      position-indicating device that aims it.
-   - Eastern Ontario pressbook DE115 Radiography 2.2 (The x-ray machine and the x-ray tube) and the uomus lecture on the
-     x-ray machine: the same parts and roles, the stationary anode of dental units.
+   - eCampusOntario pressbook DE115 Dental Radiography, 2.2 (The x-ray machine and the x-ray tube), checked through a
+     search summary (the page itself refused the fetch): tungsten filament, molybdenum focusing cup, tungsten target on
+     a copper stem that carries heat away, a stationary anode in dental units, the window, the aluminum filter and the
+     lead collimator in a sealed, oil-filled tube head.
    - The course notes (out/src/rd.md, RD-1) decide what is named: the cathode makes the electrons, the tungsten anode
      turns over 99% of their energy to heat and about 1% to x-rays (mostly bremsstrahlung), mA and time set quantity,
      kVp sets quality, filtration strips low-energy photons, collimation restricts the beam and cuts scatter and dose.

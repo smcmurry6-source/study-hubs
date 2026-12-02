@@ -2,15 +2,16 @@
    the pharynx, then tilted with the chin lifted, the genioglossus drawing the tongue forward and the airway open.
 
    Sources (what each settled; the drawing is new, not copied):
-   - AHA Guidelines for CPR and ECC, Part 5 (Adult basic life support) and the BLS provider course: head tilt-chin lift
+   - AHA Guidelines for CPR and ECC, Part 5 (Adult basic life support) and the BLS provider course, from the standard
+     guideline (not re-read for this drawing): head tilt-chin lift
      opens the airway of an unresponsive patient (one hand on the forehead tilts the head back, the fingertips of the
      other lift the bony chin); jaw thrust instead when a neck injury is suspected.
    - StatPearls, Airway management (NBK470198) and Bag-valve-mask ventilation, and the Merck Manual Professional, How to
-     do head tilt-chin lift and jaw-thrust maneuvers: in the unconscious patient the tongue falls back against the
+     do head tilt-chin lift and jaw-thrust maneuvers (checked for this drawing): in the unconscious patient the tongue falls back against the
      pharynx and obstructs it; lifting the mandible (not the soft tissue under it) lifts the tongue away from the
      posterior pharyngeal wall.
-   - OpenStax Anatomy and Physiology 2e, 11.3 (Axial muscles of the head, neck and back): the genioglossus arises on the
-     inner surface of the mandible (the genial tubercles) and runs back into the tongue, drawing it forward; the
+   - OpenStax Anatomy and Physiology 2e, 11.3 (Axial muscles of the head, neck and back), from the standard text: the
+     genioglossus arises on the inner surface of the mandible (the genial tubercles) and runs back into the tongue, drawing it forward; the
      midline relations of palate, tongue, epiglottis, larynx and trachea in front of the esophagus and cervical spine.
    - The course notes (out/src/em.md, EM-1) decide what is named: "That's probably one for the test": head tilt-chin
      lift opens the airway because lifting the mandible pulls the genioglossus, and with it the tongue, off the back of

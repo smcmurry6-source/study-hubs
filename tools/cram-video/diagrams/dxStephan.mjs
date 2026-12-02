@@ -2,17 +2,17 @@
 
    Sources (what each settled; the drawing is new, not copied):
    - Stephan, J Dent Res 1944;23:257 (Intra-oral hydrogen-ion concentrations associated with dental caries activity),
-     as summarized by Bowen, Odontology 2013;101:2 (The Stephan curve revisited): plaque pH falls within minutes of a
+     and Bowen, Odontology 2013;101:2 (The Stephan curve revisited), its abstract checked for this drawing, the timings
+     from the standard cariology texts: plaque pH falls within minutes of a
      sugar rinse, bottoms out within about 5 to 10 minutes, and climbs back to its resting level (near neutral, about
      6.5 to 7) over the next 30 to 60 minutes as saliva clears and buffers the acid.
-   - Dentalcare (P&G) CE 713, The Stephan curve, and the cariology texts it cites: the critical pH is generally 5.5;
+   - Dentalcare (P&G) CE 713, The Stephan curve (read for this drawing): the critical pH is generally 5.5;
      below it enamel demineralizes, above it remineralization can occur.
    - The course notes (out/src/om.md, OM-1) decide what is named: below 5.5 in minutes, enamel dissolves, saliva's
      bicarbonate buffers it back over 30 to 60 minutes, and frequent exposures keep plaque acidic longer, so how often
      matters more than how much.
    Schematic: a smooth curve with its low point near pH 4.7 at about 7 minutes, under 5.5 for about 20 minutes and
-   nearly back to rest by 45 to 60 minutes;
-   real curves vary with the person, the plaque and the food, and the resting pH and the low point are drawn, not
+   nearly back to rest by 45 to 60 minutes; real curves vary with the person, the plaque and the food, and the resting pH and the low point are drawn, not
    labeled. */
 
 const INK = "#3B2E3A", MUTE = "#7d6f7a";

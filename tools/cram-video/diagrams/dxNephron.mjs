@@ -38,10 +38,10 @@ const lab = (L, x1, y1, x2, y2) => `<g class="rsf-lab">${x2 !== undefined ? `<pa
    the color bands end square at a joint so one segment never bulges over the next, and the outlines go down first so
    the tube reads as one. */
 const PCT = "M210 112 C194 112 192 86 178 82 C160 74 152 108 132 108 C110 108 116 62 94 60 C70 58 62 96 74 114 C86 132 116 132 138 132 C162 132 182 134 188 156 L192 200";
-const LOOP = "M192 200 L228 332 C234 358 272 358 276 332 L285 290";
-const TAL = "M285 290 L310 160 C314 130 310 100 305 82";
-const DCT = "M305 82 C301 64 320 58 336 68 C354 80 346 118 364 130 C384 144 406 120 396 96 C388 76 410 56 430 64 C452 72 446 110 454 128 C462 146 488 138 493 118 C496 106 498 98 500 96";
-const CD = "M502 52 L502 324";
+const LOOP = "M192 200 L226 320 C232 344 268 344 272 320 L284 280";
+const TAL = "M284 280 L310 160 C314 130 310 100 305 82";
+const DCT = "M305 82 C301 64 320 58 336 68 C354 80 346 118 364 130 C384 144 406 120 396 96 C388 76 410 56 430 64 C452 72 446 110 454 128 C462 146 484 138 486 120 C487 108 488 100 492 96";
+const CD = "M494 52 L494 312";
 const SEG = [
   [[LOOP, 10, "#B3DAF7", "#7DB6E4", true]],                       // the thin limbs first: the thick parts end over them
   [[PCT, 20, "#A7E2BC", "#6FC394", true]],
@@ -84,26 +84,26 @@ const ground = `
 const moves = [
   arrow(102, 142, 102, 198, "#A7E2BC"),                     // PCT: bulk reabsorption
   arrow(201, 266, 160, 266, "#B3DAF7"), arrow(212, 306, 171, 306, "#B3DAF7"),   // thin descending: water out
-  arrow(303, 250, 362, 250, "#FAC478"),                     // TAL: Na-K-2Cl out
+  arrow(303, 244, 350, 244, "#FAC478"),                     // TAL: Na-K-2Cl out
   arrow(394, 146, 394, 200, "#CEC1F3"),                     // DCT: NaCl out
-  arrow(518, 238, 568, 238, "#FFE68A"),                     // collecting duct: Na+ out to the blood (ENaC)
-  arrow(487, 282, 443, 282, "#B3DAF7"), arrow(487, 316, 443, 316, "#B3DAF7"),   // collecting duct: water out, with ADH
-  arrow(572, 300, 522, 300, "#F7A3BA")                      // ADH on the duct
+  arrow(510, 236, 560, 236, "#FFE68A"),                     // collecting duct: Na+ out to the blood (ENaC)
+  arrow(479, 270, 435, 270, "#B3DAF7"), arrow(479, 302, 435, 302, "#B3DAF7"),   // collecting duct: water out, with ADH
+  arrow(564, 294, 514, 294, "#F7A3BA")                      // ADH on the duct
 ].join("");
 const words = [
-  note(26, 39, "Cortex", "start", "mute"), note(28, 230, "Medulla", "start", "mute"),
+  note(50, 39, "Cortex", "start", "mute"), note(50, 230, "Medulla", "start", "mute"),
   note(116, 170, "Na⁺", "start"), note(116, 192, "H₂O", "start"),
   note(152, 292, "H₂O", "end"),
-  note(370, 257, "Na⁺ K⁺ 2Cl⁻", "start"),
-  note(408, 190, "NaCl", "start"),
-  note(546, 216, "Na⁺", "middle"),
-  note(437, 306, "H₂O", "end"),
-  note(547, 286, "ADH", "middle"),
-  note(62, 359, "Diuretic site", "start", "mute"),
-  note(486, 354, "Urine", "end", "mute")
+  note(356, 251, "Na⁺ K⁺ 2Cl⁻", "start"),
+  note(377, 190, "NaCl", "end"),
+  note(538, 214, "Na⁺", "middle"),
+  note(429, 293, "H₂O", "end"),
+  note(539, 272, "ADH", "middle"),
+  note(62, 343, "Diuretic site", "start", "mute"),
+  note(478, 338, "Urine", "end", "mute")
 ].join("");
-const blocks = [block(102, 158), block(328, 250), block(394, 162), block(533, 238), block(40, 352)].join("");
-const urine = arrow(502, 332, 502, 356, "#FFE68A", 9, 20, 11);
+const blocks = [block(102, 158), block(325, 244), block(394, 162), block(525, 236), block(40, 336)].join("");
+const urine = arrow(494, 320, 494, 344, "#FFE68A", 9, 20, 11);
 
 export default {
   id: "dxNephron",
@@ -119,6 +119,6 @@ export default {
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="A nephron drawn as one tube from the glomerulus in the cortex, down the loop into the medulla, back up to the distal tubule beside its own glomerulus, and into the collecting duct, with the diuretics' sites marked.">
   ${ground}
   ${moves}${urine}${tubes}${corpuscle}${blocks}${words}
-  ${lab("A", 244, 178, 244, 148)}${lab("B", 46, 158, 66, 126)}${lab("C", 160, 232, 199, 232)}${lab("D", 252, 226, 293, 238)}${lab("E", 472, 38, 440, 66)}${lab("F", 556, 150, 518, 150)}
+  ${lab("A", 244, 178, 244, 148)}${lab("B", 46, 158, 66, 126)}${lab("C", 160, 232, 199, 232)}${lab("D", 252, 226, 293, 238)}${lab("E", 440, 182, 459, 149)}${lab("F", 548, 150, 510, 150)}
 </svg>`
 };

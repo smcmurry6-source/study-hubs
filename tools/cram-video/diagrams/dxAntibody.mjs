@@ -1,12 +1,13 @@
 /* IgG, the antibody monomer: two heavy and two light chains, their variable and constant domains, the hinge, Fab and Fc.
 
    Sources (what each settled; the drawing is new, not copied):
-   - OpenStax Microbiology, 18.1 (Overview of specific adaptive immunity), and Kaiser, Microbiology (LibreTexts),
-     13.1B Antibody structure: four chains held by disulfide (S-S) bonds; two identical heavy and two identical light
+   - OpenStax Microbiology, 18.1 (Overview of specific adaptive immunity, through a search summary), and Kaiser,
+     Microbiology (LibreTexts), 13.1B Antibody structure (read for this drawing): four chains held by disulfide (S-S) bonds; two identical heavy and two identical light
      chains (kappa or lambda); each arm is a Fab, whose far end holds the variable domains that bind antigen; the hinge
      is where the top of the Y joins the stem; the stem (the heavy chains' C-terminal halves) is the Fc, which binds
      receptors on phagocytes and NK cells and starts the classical complement pathway.
-   - Vidarsson, Dekkers and Rispens, Front Immunol 2014;5:520 (IgG subclasses and allotypes): the domain order (VL-CL on
+   - Vidarsson, Dekkers and Rispens, Front Immunol 2014;5:520 (IgG subclasses and allotypes; PMC4202688, its summary
+     checked, the domain details from the standard immunology texts): the domain order (VL-CL on
      the light chain; VH-CH1-hinge-CH2-CH3 on the heavy chain), the light chain paired along the outer side of each arm,
      the heavy-heavy disulfides in the hinge, Fc-gamma receptors and C1q binding at the lower hinge and CH2, FcRn at the
      CH2-CH3 junction.
