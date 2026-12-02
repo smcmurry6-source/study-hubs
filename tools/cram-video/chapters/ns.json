@@ -4,31 +4,24 @@
   "intro": "Neuroscience. Tracts, strokes, local anesthetics, the senses, and disease in the chair.",
   "scenes": [
     {
-      "type": "cards",
+      "type": "figure",
       "kicker": "NS-2 · Pathways and motor control",
-      "title": "Two sensory highways",
-      "cards": [
-        {
-          "head": "Dorsal columns",
-          "body": "Fine touch, vibration, proprioception. Cross in the **medulla** → medial lemniscus → VPL"
-        },
-        {
-          "head": "Spinothalamic",
-          "body": "Pain, temperature, crude touch. Cross in the **cord** (anterior white commissure) → VPL"
-        },
-        {
-          "head": "Brown-Séquard",
-          "body": "Hemisection: same-side weakness and touch loss; **opposite** pain and temperature, 1–2 levels down"
-        },
-        {
-          "head": "Anterior spinal artery",
-          "body": "Occlusion takes motor and pain paths, **spares the dorsal columns**"
-        }
+      "title": "Where the pathways cross",
+      "fig": "dxSpinal",
+      "items": [
+        "A: Dorsal columns: touch, vibration; up the same side, **cross in the medulla**",
+        "B: Spinothalamic: pain, temperature; **crosses in the cord** within 1–2 segments",
+        "C: Corticospinal: **crosses at the pyramids**; a cord lesion weakens the same side",
+        "D: Hemisection, Brown-Séquard: same-side weakness and touch loss; **opposite pain**",
+        "E: Anterior spinal artery: front two-thirds; **spares the dorsal columns**"
       ],
       "trick": "Pain can't wait: it crosses in the cord. Touch waits for the medulla.",
       "say": [
-        "[>] Dorsal columns: fine touch and vibration, crossing in the medulla. [>] Spinothalamic: pain and temperature, crossing in the cord. [*] Pain can't wait.",
-        "[>] So Brown-Séquard: same-side weakness and touch loss, opposite pain loss. [>] An anterior spinal artery stroke spares the dorsal columns."
+        "[>] Dorsal columns: touch and vibration, up the same side, crossing in the medulla.",
+        "[>] Spinothalamic: pain and temperature, crossing in the cord within a segment or two. [*] Pain can't wait.",
+        "[>] Corticospinal crosses at the pyramids.",
+        "[>] So Brown-Séquard: same-side weakness and touch loss, opposite pain loss.",
+        "[>] An anterior spinal artery stroke spares the dorsal columns."
       ]
     },
     {
@@ -132,41 +125,23 @@
       ]
     },
     {
-      "type": "table",
+      "type": "figure",
       "kicker": "NS-3 · Neurophysiology and anesthetics",
-      "title": "Local anesthetics: onset, potency, duration",
-      "heads": [
-        "Property",
-        "Sets",
-        "Rule"
-      ],
-      "rows": [
-        [
-          "pKa",
-          "**Onset**",
-          "Closer to 7.4 → more base → faster"
-        ],
-        [
-          "Lipid solubility",
-          "**Potency**",
-          "And toxicity: bupivacaine, tetracaine"
-        ],
-        [
-          "Protein binding",
-          "**Duration**",
-          "Long: bupivacaine, ropivacaine"
-        ],
-        [
-          "Inflamed, acidic tissue",
-          "Block fails",
-          "Drug trapped as the cation outside"
-        ]
+      "title": "How a local anesthetic gets in",
+      "fig": "dxAnesthetic",
+      "items": [
+        "A: pKa near tissue pH, 7.4: more base outside → **faster onset**",
+        "B: Uncharged base: crosses the membrane; more lipid-soluble → **more potent**, more toxic",
+        "C: Inside: takes up H⁺ again, back to the **cation**",
+        "D: The cation: blocks the Na⁺ channel **from inside**; more protein binding → **longer**",
+        "E: Inflamed, acidic tissue: drug trapped outside as the cation → **block fails**"
       ],
       "trick": "pKa picks the pace, lipids give power, proteins hold on",
       "say": [
-        "The uncharged base crosses; the cation blocks the sodium channel from inside.",
-        "[>] A P-K-A near tissue P-H: faster onset. [>] Lipid solubility: potency, and toxicity. [>] Protein binding: duration.",
-        "[>] Inflamed tissue: the block fails. [*] P-K-A picks the pace, lipids give power, proteins hold on."
+        "[>] A P-K-A near tissue P-H leaves more base outside: faster onset.",
+        "[>] The base crosses the membrane: lipids give potency, and toxicity.",
+        "[>] Inside, it takes a proton back, [>] and the cation blocks the sodium channel from inside. Protein binding: duration.",
+        "[>] Inflamed tissue traps it outside: the block fails. [*] P-K-A picks the pace, lipids give power, proteins hold on."
       ]
     },
     {
@@ -286,7 +261,7 @@
       ],
       "say": [
         "[>] Phenytoin overgrows the gingiva. [>] Carbamazepine: agranulocytosis. [>] Valproate: bleeding and the liver.",
-        "[>] A seizure in the chair past five minutes: call E-M-S and give a benzodiazepine, like midazolam. Nothing goes in the mouth."
+        "[>] A seizure in the chair past five minutes: call E-M-S and give a benzodiazepine, midazolam. Nothing goes in the mouth."
       ]
     },
     {
@@ -334,7 +309,7 @@
       "why": "Low pH shifts the drug to its charged cation, which can't cross the nerve membrane, so less reaches the Na⁺ channel inside.",
       "say": [
         "Lightning round. Lidocaine won't take at a hot, abscessed tooth. Why?",
-        "The acid. More drug sits as the charged cation outside the nerve and can't get in to the sodium channel."
+        "The acid traps it outside as the cation, away from the sodium channel."
       ]
     },
     {

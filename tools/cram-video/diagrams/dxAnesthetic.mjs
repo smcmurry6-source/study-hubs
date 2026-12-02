@@ -127,11 +127,11 @@ export default {
   id: "dxAnesthetic",
   title: "How a local anesthetic blocks the nerve",
   key: [
-    ["A", "pKa near tissue pH (7.4): more base outside → faster onset"],
-    ["B", "Uncharged base crosses the membrane; more lipid-soluble = more potent"],
-    ["C", "Inside, it takes up H⁺ again: the cation"],
-    ["D", "The cation blocks the Na⁺ channel from inside"],
-    ["E", "Abscess: acid traps it outside as the cation → the block fails"]
+    ["A", "pKa near tissue pH, 7.4: more base outside → faster onset"],
+    ["B", "Uncharged base: crosses the membrane; more lipid-soluble → more potent, more toxic"],
+    ["C", "Inside: takes up H⁺ again, back to the cation"],
+    ["D", "The cation: blocks the Na⁺ channel from inside; more protein binding → longer"],
+    ["E", "Inflamed, acidic tissue: drug trapped outside as the cation → block fails"]
   ],
   svg
 };

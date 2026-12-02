@@ -161,10 +161,10 @@ export default {
   id: "dxGram",
   title: "Gram-positive versus gram-negative envelopes",
   key: [
-    ["A", "Thick peptidoglycan: holds the crystal violet → purple"],
+    ["A", "Thick peptidoglycan: keeps the crystal violet through the alcohol → purple"],
     ["B", "Teichoic acids: gram-positive only"],
-    ["C", "Cytoplasmic membrane: both"],
-    ["D", "Thin peptidoglycan in the periplasm: alcohol washes the violet out → pink"],
+    ["C", "Cytoplasmic membrane: both have one"],
+    ["D", "Thin peptidoglycan, in the periplasm: alcohol washes the violet out → pink"],
     ["E", "Outer membrane: gram-negative only"],
     ["F", "LPS, outer leaflet: lipid A = endotoxin"]
   ],

@@ -40,13 +40,20 @@ professional, and accurate."
   (`tools/cram-video/diagrams/`)
 - [ ] Timmy's narration, the music and the sound effects, mastered
 - [ ] The video rendered and sent to Sam
+- [ ] **On the hub** (Sam, asked how the class gets a 45-minute video: "Im not sure how i would send people a 45 min
+  video. Dont think groupme would let me"; Sam picked "On the hub"): the audio site carries a hub's video
+  ([study-hubs-audio#1](https://github.com/smcmurry6-source/study-hubs-audio/pull/1), merged by Sam), one file per chapter is
+  published there (`tools/cram-video/publish.mjs`), and More, Cram Session (`widget/video.js`) plays it, with a Home link and
+  an About page entry
 - [ ] `DEPLOY_NOTES.md`, this note's Outcome, and the note moved to `done/`
 
 ## Log
 
 - 2026-12-02 (Claude Code). Built the format, the renderer and the sound; 14 chapters written in parallel from
   `extract.mjs`'s per-course text and checked (quiz keys, doses, tricks against the notes); diagrams added on Sam's
-  ask; 29 words the voice misread added to the Timmy Time lexicon (`tools/podcast/lexicon.json`).
+  ask; 29 words the voice misread added to the Timmy Time lexicon (`tools/podcast/lexicon.json`). Sam chose to put it on
+  the hub: the audio site's Publish learned to carry a hub's video (study-hubs-audio#1), and the hub got its Cram Session
+  page.
 
 ## Outcome
 

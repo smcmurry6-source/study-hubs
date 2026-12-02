@@ -139,11 +139,11 @@ export default {
   title: "The autonomic chains and their receptors",
   key: [
     ["A", "Parasympathetic: long preganglionic, ganglion near the organ"],
-    ["B", "Every ganglion: ACh on nicotinic receptors"],
+    ["B", "Every ganglion: ACh on nicotinic"],
     ["C", "Parasympathetic target: ACh on muscarinic"],
-    ["D", "Sympathetic: short preganglionic to the chain (T1–L2)"],
+    ["D", "Sympathetic: short preganglionic to the chain, T1–L2"],
     ["E", "Sympathetic target: norepinephrine on α and β"],
-    ["F", "Adrenal medulla: preganglionic straight in; epinephrine into blood"],
+    ["F", "Adrenal medulla: preganglionic straight in; epinephrine into the blood"],
     ["G", "Sweat glands: sympathetic, but ACh on muscarinic"]
   ],
   svg

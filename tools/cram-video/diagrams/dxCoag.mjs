@@ -53,40 +53,39 @@ const zones = `
 
 const cascade = [
   arrow("M86 84 L114 84", 120, 84, 0), arrow("M166 84 L194 84", 200, 84, 0),
-  arrow("M240 104 C262 126 274 140 286 152", 291, 157, 45),
-  arrow("M470 104 C420 128 360 142 322 156", 316, 159, 160),
-  arrow("M300 184 L300 206", 300, 212, 90),
-  arrow("M300 244 L300 266", 300, 272, 90), arrow("M210 256 C240 256 264 256 292 256", 296, 256, 0, "#7D6F7A"),
-  arrow("M300 306 L300 326", 300, 332, 90), arrow("M210 320 C240 320 264 320 292 320", 296, 320, 0, "#7D6F7A")
+  arrow("M244 128 C256 144 262 154 266 160", 269, 165, 60),
+  arrow("M464 104 C450 140 380 158 338 162", 332, 163, 175),
+  arrow("M300 178 L300 194", 300, 200, 90),
+  arrow("M300 236 L300 268", 300, 274, 90), arrow("M212 255 L292 255", 297, 255, 0, "#7D6F7A"),
+  arrow("M300 310 L300 334", 300, 340, 90), arrow("M236 324 L292 324", 297, 324, 0, "#7D6F7A")
 ].join("");
 const inhib = [
-  inhibit("M150 268 C190 268 220 240 258 230", 262, 229, -15),
-  inhibit("M150 280 C190 286 228 290 256 290", 262, 290, 0)
+  inhibit("M416 232 C390 228 364 222 342 220", 338, 220, 180),
+  inhibit("M424 252 C396 262 366 282 342 290", 338, 291, 160)
 ].join("");
 const factors = [
   pill(60, 84, "XII", 52, "#fff"), pill(140, 84, "XI", 52, "#fff"), pill(226, 84, "IX", 52, "#fff", true), pill(226, 118, "+ VIII", 70, "#F3EEF2", false, true),
-  pill(408, 84, "Tissue factor", 140, "#fff"), pill(520, 84, "VII", 56, "#fff", true),
-  pill(300, 166, "X", 56, "#fff", true),
-  pill(300, 226, "Xa", 64, "#BDE7CB"), pill(370, 226, "+ V", 52, "#F3EEF2", false, true),
-  pill(168, 256, "II", 52, "#fff", true),
-  pill(300, 290, "IIa", 64, "#BDE7CB"),
-  pill(148, 320, "Fibrinogen", 120, "#fff"),
-  pill(96, 274, "Antithrombin", 128, "#CFEFE6")
+  pill(400, 84, "Tissue factor", 140, "#fff"), note(485, 91, "+", "middle"), pill(526, 84, "VII", 56, "#fff", true),
+  pill(300, 160, "X", 56, "#fff", true),
+  pill(300, 218, "Xa", 64, "#BDE7CB"),
+  pill(186, 255, "II", 52, "#fff", true),
+  pill(300, 292, "IIa", 64, "#BDE7CB"),
+  pill(176, 324, "Fibrinogen", 120, "#fff"),
+  pill(482, 240, "Antithrombin", 132, "#CFEFE6")
 ].join("");
 
 /* the clot: fibrin strands binding a platelet plug */
-const plate = (x, y, r, rot) => `<g transform="rotate(${rot} ${x} ${y})"><path d="M${x - r} ${y} C${x - r} ${y - r * .7} ${x - r * .4} ${y - r * .85} ${x} ${y - r * .8} C${x + r * .5} ${y - r * .9} ${x + r} ${y - r * .6} ${x + r} ${y} C${x + r} ${y + r * .6} ${x + r * .4} ${y + r * .85} ${x} ${y + r * .8} C${x - r * .5} ${y + r * .9} ${x - r} ${y + r * .6} ${x - r} ${y} Z" fill="#D7CBF4" stroke="${INK}" stroke-width="2.6"/><circle cx="${x - r * .25}" cy="${y - r * .1}" r="${r * .18}" fill="#A895E0"/><circle cx="${x + r * .3}" cy="${y + r * .15}" r="${r * .14}" fill="#A895E0"/></g>`;
+const plate = (x, y, r, rot) => `<g transform="rotate(${rot} ${x} ${y})"><path d="M${x - r} ${y} C${x - r} ${y - r * .7} ${x - r * .4} ${y - r * .85} ${x} ${y - r * .8} C${x + r * .5} ${y - r * .9} ${x + r} ${y - r * .6} ${x + r} ${y} C${x + r} ${y + r * .6} ${x + r * .4} ${y + r * .85} ${x} ${y + r * .8} C${x - r * .5} ${y + r * .9} ${x - r} ${y + r * .6} ${x - r} ${y} Z" fill="#D7CBF4" stroke="${INK}" stroke-width="2.6"/><circle cx="${f(x - r * .25)}" cy="${f(y - r * .1)}" r="${f(r * .18)}" fill="#A895E0"/><circle cx="${f(x + r * .3)}" cy="${f(y + r * .15)}" r="${f(r * .14)}" fill="#A895E0"/></g>`;
+const STRANDS = "M338 362 C380 370 410 360 446 352 M336 352 C372 344 400 330 432 318 M420 300 C446 328 476 356 520 372 M470 302 C474 332 500 352 548 350 M410 374 C452 360 510 334 566 318 M450 296 C490 300 530 320 560 344";
 const clot = `
-  <g fill="none" stroke="#E9B949" stroke-width="5" stroke-linecap="round">
-    <path d="M334 354 C380 344 420 322 470 318 M340 362 C390 366 430 352 470 360 M420 300 C440 330 470 360 520 368 M470 296 C470 330 490 352 540 340 M400 372 C440 352 500 330 556 312"/>
-  </g>
-  <g fill="none" stroke="${INK}" stroke-width="1.2" opacity=".35"><path d="M334 354 C380 344 420 322 470 318 M340 362 C390 366 430 352 470 360 M420 300 C440 330 470 360 520 368 M470 296 C470 330 490 352 540 340 M400 372 C440 352 500 330 556 312"/></g>
-  ${plate(450, 330, 22, -10)}${plate(500, 314, 20, 20)}${plate(528, 352, 21, -25)}${plate(468, 370, 17, 8)}
-  ${pill(300, 356, "Fibrin", 78, "#FBE7A8")}`;
+  <path d="${STRANDS}" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+  <path d="${STRANDS}" fill="none" stroke="#F2C94C" stroke-width="5" stroke-linecap="round"/>
+  ${plate(456, 330, 22, -10)}${plate(510, 312, 20, 20)}${plate(530, 354, 21, -25)}${plate(474, 368, 16, 8)}
+  ${pill(300, 358, "Fibrin", 78, "#FBE7A8")}`;
 
-const legend = `${kbadge(36, 346)}${note(54, 352, "Vitamin K–made", "start", "mute")}${block(36, 372)}${note(54, 378, "Drug target", "start", "mute")}`;
+const legend = `${kbadge(38, 198)}${note(56, 204, "Vitamin K–made", "start", "mute")}${block(38, 226)}${note(56, 232, "Drug target", "start", "mute")}`;
 const words = [note(30, 40, "Intrinsic · aPTT"), note(328, 40, "Extrinsic · PT/INR"), note(30, 172, "Common")].join("");
-const blocks = [block(334, 210), block(334, 274), block(510, 300)].join("");
+const blocks = [block(268, 218), block(268, 292), block(512, 294)].join("");
 
 export default {
   id: "dxCoag",
@@ -100,6 +99,6 @@ export default {
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="The clotting cascade: the intrinsic arm (XII, XI, IX with VIII) and the extrinsic arm (tissue factor with VII) meet at factor X; Xa makes thrombin from prothrombin, thrombin makes fibrin from fibrinogen, and fibrin binds the platelet plug. Vitamin K factors, antithrombin, Xa, thrombin and platelets are marked as drug targets.">
   ${zones}${words}${cascade}${inhib}${clot}${factors}${blocks}${legend}
-  ${lab("A", 568, 46, 554, 66)}${lab("B", 40, 226, 60, 262)}${lab("C", 234, 196, 270, 220)}${lab("D", 386, 290, 334, 290)}${lab("E", 566, 274, 528, 300)}
+  ${lab("A", 568, 132, 556, 70)}${lab("B", 482, 190, 482, 222)}${lab("C", 386, 182, 330, 206)}${lab("D", 386, 318, 330, 302)}${lab("E", 566, 278, 528, 302)}
 </svg>`
 };

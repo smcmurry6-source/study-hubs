@@ -185,8 +185,8 @@ export default {
   key: [
     ["A", "Dorsal columns: touch, vibration; up the same side, cross in the medulla"],
     ["B", "Spinothalamic: pain, temperature; crosses in the cord within 1–2 segments"],
-    ["C", "Corticospinal: crosses at the pyramids, then down the same side"],
-    ["D", "Hemisection (Brown-Séquard): same-side weakness and touch loss, opposite pain loss"],
+    ["C", "Corticospinal: crosses at the pyramids; a cord lesion weakens the same side"],
+    ["D", "Hemisection, Brown-Séquard: same-side weakness and touch loss; opposite pain"],
     ["E", "Anterior spinal artery: front two-thirds; spares the dorsal columns"]
   ],
   svg
