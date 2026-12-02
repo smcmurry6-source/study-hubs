@@ -6,7 +6,9 @@
 //   node tools/ci/card.js --shots <dir>    also save pictures of the made-up hub's card after a miss and its notes (for a PR)
 // 1. In Node: the answer keys (tools/xp/keys.js) don't change for fixed or pin, since a key is the authored index and the
 //    page records the authored index; nor for refs, cue or a NOT/LEAST fmt. And Review of Systems' content has nothing that
-//    would draw differently: every EXCEPT stem has the word in capitals, and no question has fixed, pin or refs.
+//    would draw differently: every EXCEPT stem has the word in capitals, and no question has pin or refs. Its only fixed
+//    questions are statement-and-reason items (the Alternate review questions, 2026-12-02), whose five choices read in a
+//    set order and so keep the authored one.
 // 2. In a browser: a made-up hub (hubs/card-fixture/, served from memory beside the real site, never written to disk).
 //    Its chips link to the right sources; fixed and pin hold over 20 renders while the other choices still shuffle; NOT and
 //    LEAST show in capitals; the cue shows after a miss, right under the verdict, and never after a right answer. Then
@@ -36,7 +38,11 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const NEG = { except: 'EXCEPT', not: 'NOT', least: 'LEAST' };
   const neg = ros.filter(q => NEG[q.fmt]);
   ok(neg.length > 0 && neg.every(q => new RegExp(`\\b${NEG[q.fmt]}\\b`).test(q.stem)), `Review of Systems: an EXCEPT/NOT/LEAST stem without its word in capitals would now be capitalized: ${neg.filter(q => !new RegExp(`\\b${NEG[q.fmt]}\\b`).test(q.stem)).map(q => q.id).join(', ')}`);
-  ok(!ros.some(q => q.fixed || q.pin || q.refs || q.fmt === 'least'), 'Review of Systems: a question has fixed, pin, refs or fmt "least" (this check assumes it draws as before)');
+  ok(!ros.some(q => q.pin || q.refs || q.fmt === 'least'), 'Review of Systems: a question has pin, refs or fmt "least" (this check assumes it draws as before)');
+  /* fixed only where the choices read in a set order: the statement-and-reason items' five */
+  const REASON = /^(Both the statement and the reason|The statement is|Neither the statement)/;
+  const oddFixed = ros.filter(q => q.fixed && !(q.choices.length === 5 && q.choices.every(c => REASON.test(c))));
+  ok(oddFixed.length === 0, `Review of Systems: fixed on a question that isn't a statement-and-reason item (its choices would stop shuffling): ${oddFixed.map(q => q.id).join(', ')}`);
 }
 
 /* ---------- 2. the made-up hub ---------- */

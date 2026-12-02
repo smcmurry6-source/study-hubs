@@ -60,7 +60,13 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   (2026-11-30, #592): 36 questions each for 10 mock slots (3.6 a slot), against about 5 to 13 for the other courses since
   Oral Micro and Radiology went to 85 and 84 (about 6). Bring each to about 60, as the site evaluation's "Depth follows
   what sources there were" box asked for Oral Micro and Radiology ([the note](2026-11-27-site-evaluation.md)), with
-  build-a-hub's key read before it ships.
+  build-a-hub's key read before it ships. **Evidence-Based Dentistry is at 66 since 2026-12-02** (30 Alternate review
+  questions, [#608](https://github.com/smcmurry6-source/study-hubs/pull/608)), so only Ethics (36) is left: the practice session's sets had no ethics items.
+- [ ] **Review of Systems: Ask Timmy's course prompt is near its limit** (2026-12-02, the Alternate review questions,
+  [#608](https://github.com/smcmurry6-source/study-hubs/pull/608)): the biggest course's prompt is about 93,000 tokens, against the 95,000 `tools/timmy/test.mjs` allows
+  ([ask-timmy](../reference/ask-timmy.md)). Before adding more to a big course (Fundamentals II, Cardio & Respiratory),
+  look at what the course prompt carries (the 311 "From the alternate review questions" notes lines are in it) or how
+  it is cut.
 - [ ] **Review of Systems: five Radiology items follow a classmate's practice test closely. Sam's call** (2026-11-30, found
   drafting #592): `rd-physics-05`, `-06`, `-07`, `-12` and `rd-biosafety-07`, written when the hub was built, are close to
   items in a classmate's practice test in Sam's Drive. It is a classmate's study material, not a graded quiz, so no rule is
