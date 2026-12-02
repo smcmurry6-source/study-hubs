@@ -1,17 +1,19 @@
 // Radiology, Radiographic Anatomy & Panoramic: four schematic panoramics of one patient, three with a positioning error from
-// the notes' panoramic table (chin tipped down: an exaggerated smile; chin tipped up: a flat or reverse smile with the hard
-// palate over the maxillary roots and the condyles high; the tongue not on the palate: a dark air shadow over the maxillary
-// apices) and one positioned correctly. Schematic: the teeth are simple shapes, the jaws outlines; what's drawn to be read
+// the notes' panoramic table (chin tipped down: an exaggerated smile and the condyles high; chin tipped up: a flat or reverse
+// smile with the hard palate over the maxillary roots and the condyles out to the sides; the tongue not on the palate: a dark
+// air shadow over the maxillary apices) and one positioned correctly. Schematic: the teeth are simple shapes, the jaws outlines; what's drawn to be read
 // is the occlusal plane's curve, the palate's shadow, the air shadow and where the condyles sit (still true of the
 // redrawing below: the anatomy around them is drawn for realism, not to be read).
 // Sources (how each error looks; nothing copied): White and Pharoah's Oral Radiology, "Panoramic imaging" (the occlusal
-// plane a gentle smile when the Frankfort plane is right; chin down exaggerates it and crowds the condyles toward the
-// edges; chin up flattens or reverses it, lays the palate's shadow over the maxillary apices and pushes the condyles up;
-// the tongue off the palate leaves an air space that reads dark over the maxillary apices). Refined 2026-12-01 from
-// dentalcare CE589, "Panoramic radiography: technique and errors", and Peretz et al. 2012 (PMC3296161): the correct film's
+// plane a gentle smile when the Frankfort plane is right; chin down exaggerates it; chin up flattens or reverses it and
+// lays the palate's shadow over the maxillary apices; the tongue off the palate leaves an air space that reads dark over
+// the maxillary apices). Refined 2026-12-01 from dentalcare CE589, "Panoramic radiography: technique and errors", and Peretz et al. 2012 (PMC3296161): the correct film's
 // maxillary roots in bone (no dark band, which is the tongue's sign); the tongue's air shadow a radiolucent band over the
-// apices; chin down's mandibular anteriors blurred and foreshortened, its rami of normal height. Both sources put the
-// condyles the other way from the notes (chin down high or off the top; chin up off the sides): drawn as the notes have them.
+// apices; chin down's mandibular anteriors blurred and foreshortened. The condyles as dentalcare has them (chin down:
+// "positioned higher and often are projected off the top of the image"; chin up: "pushed posteriorly and often are projected
+// off the sides of the image"; Peretz agrees): until 2026-12-02 the notes had them the other way round and the figure followed
+// the notes; that day Sam said "The sources are right on the condyle signs, fix them", and the notes, the two questions and
+// this figure changed together.
 // Redrawn 2026-12-02 to look like a panoramic (the cranial base's and the neck's treatment), from the same sources and
 // White and Pharoah's normal panoramic anatomy: every tooth from the tooth library on a film (enamel, dentin, pulp, the
 // PDL and lamina dura) at about 0.9 px a mm, set along the occlusal plane's curve; the maxilla's and mandible's bone
@@ -147,9 +149,9 @@ function pano(o, n){
 }
 export default function(){
   const views = [
-    { c: 0.0052, pal: 19, cx: 10, cy: 14, blurFront: true },  // A chin tipped down: exaggerated smile, anteriors blurred, condyles to the edges
+    { c: 0.0052, pal: 19, cx: 16, cy: 3, blurFront: true },   // A chin tipped down: exaggerated smile, anteriors blurred, condyles high, at the top
     { c: 0.0016, pal: 21, cx: 17, cy: 16 },                   // B positioned right
-    { c: -0.0007, pal: 31, cx: 19, cy: 5, palOver: true },    // C chin tipped up: flat or reverse, palate over the roots, condyles high
+    { c: -0.0007, pal: 31, cx: 5, cy: 15, palOver: true },    // C chin tipped up: flat or reverse, palate over the roots, condyles out at the sides
     { c: 0.0016, pal: 21, cx: 17, cy: 16, air: true },        // D tongue not on the palate
   ];
   const L = ["A", "B", "C", "D"], gx = [8, 232], gy = [26, 160];
@@ -168,9 +170,9 @@ export default function(){
     caption: "Panoramic imaging: four schematic panoramics of the same patient. Three show a positioning error the part teaches; one is positioned correctly. Schematic: read the curve of the occlusal plane, the palate's shadow, any air shadow and where the condyles sit.",
     svg: svg(440, 294, "Four small schematic panoramic radiographs of the same patient, lettered A to D, each positioned differently.", body),
     key: [
-      ["A", "Chin tipped down: an exaggerated smile curve, the anterior teeth blurred, the condyles crowding the edges"],
+      ["A", "Chin tipped down: an exaggerated smile curve, the anterior teeth blurred, the condyles high, at the top of the film"],
       ["B", "Positioned correctly: a gentle smile curve with the teeth in the focal trough"],
-      ["C", "Chin tipped up: a flat or reverse smile line, the hard palate over the maxillary roots, the condyles riding high"],
+      ["C", "Chin tipped up: a flat or reverse smile line, the hard palate over the maxillary roots, the condyles out at the film's sides"],
       ["D", "Tongue not on the palate: a dark air shadow over the maxillary apices"],
     ],
   };

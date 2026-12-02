@@ -54,7 +54,7 @@ check-in hours: its entry in `hubs.js`.
   for accuracy"): each build file's header cites its sources and what each settled, so check there before moving a part.
   `hnItf` is drawn to scale (2.4 px a mm, the teeth's): the ovale is meant to sit just in front of the condyle, so the
   branches crowd there; keep that, and don't move the foramen forward again for room. Where a source disagrees with the
-  notes the figure follows the notes and the PR says so (the panoramic condyle signs are Sam's call, on the inbox).
+  notes the figure follows the notes and the PR says so. The panoramic condyle signs were one, until Sam's call on 2026-12-02 ("The sources are right"): chin down's condyles high or off the top, chin up's off the sides, in the notes, the questions and `rdPano` ([decisions](../decisions.md)).
   **Redrawn for looks the same day** (Sam: the cranial base needed "better visualization of the nerves other than a circle
   blob", and the neck was "hard to orient yourself"): nerves and vessels are `tube()` in `shared.mjs`. What passes through
   the skull base's openings is in `<g class="rsf-contents">`, which `figures.css` hides while the figure sits above a
