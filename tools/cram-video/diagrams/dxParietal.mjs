@@ -134,11 +134,11 @@ export default {
   id: "dxParietal",
   title: "The parietal cell: Acid Gets Higher",
   key: [
-    ["A", "M3: acetylcholine from the vagus (Ca²⁺)"],
-    ["B", "CCK-B: gastrin from G cells (Ca²⁺)"],
-    ["C", "H2: histamine from ECL cells (cAMP); H2 blockers"],
-    ["D", "H⁺/K⁺ ATPase: H⁺ out, K⁺ in; PPIs block it"],
-    ["E", "Intrinsic factor: B12 absorbed in the terminal ileum"]
+    ["A", "M3: acetylcholine from the vagus (Ca²⁺); the cephalic phase is vagal"],
+    ["B", "CCK-B: gastrin from antral G cells, through the blood (Ca²⁺)"],
+    ["C", "H2: histamine from ECL cells (cAMP); boosts the other two. H2 blockers"],
+    ["D", "H⁺/K⁺ ATPase: the pump, H⁺ out for K⁺; PPIs block it, whatever the stimulus"],
+    ["E", "Intrinsic factor: from the same cell; needed for B12 in the terminal ileum"]
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="A gastric parietal cell between the blood and the stomach lumen: acetylcholine, gastrin and histamine bind M3, CCK-B and H2 receptors on the blood side and turn on the proton pumps of the canaliculus; the pump sends H+ out for K+; intrinsic factor leaves for the lumen and binds B12; a PPI blocks the pump and an H2 blocker the H2 receptor.">
   <defs>${mk("g", "#2BA866")}${mk("o", "#D97F0E")}${mk("o2", "#D97F0E", 4)}${mk("b", "#2B8BC6")}${mk("k", INK, 3.4)}</defs>

@@ -20,17 +20,19 @@
       ]
     },
     {
-      "type": "mnemonic", "kicker": "MG-1 · Gastric acid", "title": "What turns the parietal cell on",
-      "word": "AGH",
+      "type": "figure", "kicker": "MG-1 · Gastric acid", "title": "What turns the parietal cell on",
+      "fig": "dxParietal",
       "items": [
-        "ACh: vagus, M3 (the cephalic phase is vagal)",
-        "Gastrin: G cells, CCK-B receptor",
-        "Histamine: H2, cAMP; potentiates the other two"
+        "A: M3: **acetylcholine** from the vagus (Ca²⁺); the cephalic phase is vagal",
+        "B: CCK-B: **gastrin** from antral G cells, through the blood (Ca²⁺)",
+        "C: H2: **histamine** from ECL cells (cAMP); boosts the other two. **H2 blockers**",
+        "D: H⁺/K⁺ ATPase: the pump, H⁺ out for K⁺; **PPIs** block it, whatever the stimulus",
+        "E: Intrinsic factor: from the same cell; needed for **B12** in the terminal ileum"
       ],
-      "phrase": "Acid Gets Higher",
+      "trick": "Acid Gets Higher: Acetylcholine, Gastrin, Histamine",
       "say": [
-        "[>] Acetylcholine, [>] gastrin and [>] histamine turn on the acid pump; histamine boosts the other two. [*] Acid gets higher.",
-        "A P-P-I blocks the pump itself."
+        "[>] Acetylcholine on M-three, [>] gastrin on C-C-K-B, [>] histamine on H-two, which boosts the others. [*] Acid gets higher.",
+        "[>] A P-P-I blocks the pump itself. [>] The same cell makes intrinsic factor, for B-twelve."
       ]
     },
     {
@@ -142,16 +144,20 @@
       ]
     },
     {
-      "type": "cards", "kicker": "MG-4 · Bone drugs", "title": "Bone drugs and MRONJ",
-      "cards": [
-        { "head": "Bisphosphonates", "body": "Bind bone; block **FPP synthase**; the osteoclast dies. Stay for years. Oral: upright 30 min" },
-        { "head": "Denosumab", "body": "Antibody to **RANKL**; wears off, so stopping it brings rebound bone loss" },
-        { "head": "Teriparatide", "body": "Intermittent PTH: **anabolic**; the osteoporosis drug **not linked to MRONJ**" },
-        { "head": "RANKL and OPG", "body": "Osteoblasts make RANKL; OPG is its decoy. PTH acts through osteoblasts (osteoclasts lack its receptor)" }
+      "type": "figure", "kicker": "MG-4 · Bone drugs", "title": "RANKL, OPG and the MRONJ drugs",
+      "fig": "dxBone",
+      "items": [
+        "A: Osteoblast: makes **RANKL**; PTH acts here. Teriparatide: anabolic, **no MRONJ**",
+        "B: RANK: on the precursor; RANKL binding makes an osteoclast",
+        "C: OPG: the osteoblast's **decoy**, soaking up RANKL",
+        "D: Osteoclast: ruffled border; acid and cathepsin K dig **Howship's lacuna**",
+        "E: Bisphosphonate: in bone for **years**; the osteoclast takes it up and dies. MRONJ",
+        "F: Denosumab: antibody to **RANKL**; MRONJ too. Wears off: rebound loss on stopping"
       ],
       "say": [
-        "[>] Bisphosphonates kill osteoclasts and stay in bone for years. [>] Denosumab blocks rank ligand and wears off. [>] Teriparatide builds bone, with no jaw osteonecrosis link.",
-        "[>] Osteoblasts make rank ligand, and P-T-H works through them."
+        "[>] Osteoblasts make rank ligand; P-T-H works through them. [>] It binds rank on a precursor, making an osteoclast. [>] O-P-G is the decoy.",
+        "[>] The osteoclast digs with acid. [>] Bisphosphonates sit in bone for years; the osteoclast eats them and dies. [>] Denosumab blocks rank ligand, and wears off.",
+        "Teriparatide: no osteonecrosis link."
       ]
     },
     {

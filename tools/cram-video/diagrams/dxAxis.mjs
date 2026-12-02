@@ -155,11 +155,11 @@ export default {
   id: "dxAxis",
   title: "The HPA axis and adrenal suppression",
   key: [
-    ["A", "Hypothalamus: CRH, down the stalk's portal vessels"],
+    ["A", "Hypothalamus: CRH, down the pituitary stalk's portal vessels"],
     ["B", "Anterior pituitary: ACTH, out into the blood"],
     ["C", "Adrenal cortex: cortisol"],
     ["D", "Negative feedback: cortisol shuts off CRH and ACTH"],
-    ["E", "Outside steroids: the same brake, so the axis sleeps"]
+    ["E", "Outside steroids: the same brake; the axis sleeps, the cortex rests. Taper"]
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="The hypothalamic-pituitary-adrenal axis: the hypothalamus sends CRH down the pituitary stalk to the anterior pituitary, which sends ACTH in the blood to the adrenal cortex on top of the kidney; cortisol feeds back to shut off both, and an outside steroid pill does the same.">
   <defs>

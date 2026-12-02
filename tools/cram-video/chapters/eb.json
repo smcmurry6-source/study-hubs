@@ -140,30 +140,22 @@
       ]
     },
     {
-      "type": "cards",
+      "type": "figure",
       "kicker": "EB-2 · Diagnostic tests",
-      "title": "Sensitivity and specificity",
-      "big": true,
-      "cards": [
-        {
-          "head": "TP ÷ (TP + FN)",
-          "body": "**Sensitivity**: of those with the disease, the share who test positive. For **screening**"
-        },
-        {
-          "head": "TN ÷ (TN + FP)",
-          "body": "**Specificity**: of those without it, the share who test negative. To **confirm**, e.g. before extracting"
-        },
-        {
-          "head": "Prevalence ↓",
-          "body": "**PPV ↓, NPV ↑**. Sensitivity and specificity don't change"
-        }
+      "title": "Sensitivity, specificity, predictive values",
+      "fig": "dx2x2",
+      "items": [
+        "A: Sensitivity: TP ÷ (TP + FN), down the disease column. **Screen** with it",
+        "B: Specificity: TN ÷ (TN + FP), down the no-disease column. **Confirm** with it",
+        "C: PPV: TP ÷ (TP + FP), across the positive row. **Falls** when disease is rarer",
+        "D: NPV: TN ÷ (TN + FN), across the negative row. **Rises**. Sn, Sp don't change"
       ],
       "trick": "SnNout: Sensitive test, Negative result, rules OUT · SpPin: Specific, Positive, rules IN",
       "say": [
-        "[>] Sensitivity: true positives over true positives plus false negatives. Screen with it.",
-        "[>] Specificity: true negatives over true negatives plus false positives. Confirm with it.",
-        "[*] Snout and spin: sensitive, negative, rules out; specific, positive, rules in.",
-        "[>] Rarer disease: positive predictive value falls, negative rises."
+        "[>] Sensitivity runs down the disease column: true positives over all with it. For screening.",
+        "[>] Specificity runs down the healthy column: true negatives over all without it. For confirming.",
+        "[*] Snout: sensitive, negative, rules out. Spin: specific, positive, rules in.",
+        "[>] Positive predictive value runs across the top row, [>] negative the bottom. Rarer disease: positive falls, negative rises."
       ]
     },
     {

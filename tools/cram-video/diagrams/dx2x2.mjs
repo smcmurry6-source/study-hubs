@@ -103,10 +103,10 @@ export default {
   id: "dx2x2",
   title: "The 2 by 2 table",
   key: [
-    ["A", "Sensitivity: TP ÷ (TP + FN), down the disease column. Screen"],
-    ["B", "Specificity: TN ÷ (TN + FP), down the no-disease column. Confirm"],
-    ["C", "PPV: TP ÷ (TP + FP), across the positive row"],
-    ["D", "NPV: TN ÷ (TN + FN), across the negative row"]
+    ["A", "Sensitivity: TP ÷ (TP + FN), down the disease column. Screen with it"],
+    ["B", "Specificity: TN ÷ (TN + FP), down the no-disease column. Confirm with it"],
+    ["C", "PPV: TP ÷ (TP + FP), across the positive row. Falls when disease is rarer"],
+    ["D", "NPV: TN ÷ (TN + FN), across the negative row. Rises. Sn, Sp don't change"]
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="A 2 by 2 table: disease and no disease across the top, test positive and negative down the side; true positives, false positives, false negatives and true negatives in the cells; sensitivity and specificity read down the columns, the predictive values across the rows.">
   ${heads}

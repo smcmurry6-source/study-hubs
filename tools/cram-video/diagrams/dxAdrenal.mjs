@@ -165,12 +165,12 @@ export default {
   id: "dxAdrenal",
   title: "The adrenal, outside in",
   key: [
-    ["A", "Capsule"],
-    ["B", "Zona glomerulosa: aldosterone (salt)"],
-    ["C", "Zona fasciculata: cortisol (sugar)"],
-    ["D", "Zona reticularis: androgens (sex)"],
+    ["A", "Capsule: under it, the cortex makes steroids from cholesterol"],
+    ["B", "Glomerulosa: aldosterone, salt. Conn: aldosterone ↑, renin ↓, K⁺ ↓"],
+    ["C", "Fasciculata: cortisol, sugar. Cushing: ACTH ↑ pituitary, ectopic; ↓ tumor, pills"],
+    ["D", "Reticularis: androgens, sex"],
     ["E", "Medulla: 80% epinephrine, plus norepinephrine"],
-    ["F", "Cortex: Addison destroys it; pituitary failure spares aldosterone"]
+    ["F", "Cortex: Addison: ACTH ↑, oral pigment, Na⁺ ↓, K⁺ ↑. Pituitary failure: no pigment"]
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="The adrenal gland on the kidney, cut open, and a magnified column from the capsule through the zona glomerulosa, the thick zona fasciculata and the zona reticularis to the medulla.">
   <defs>

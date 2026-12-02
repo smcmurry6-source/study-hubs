@@ -146,12 +146,12 @@ export default {
   id: "dxBone",
   title: "RANKL, OPG and the bone drugs",
   key: [
-    ["A", "Osteoblast: makes RANKL; PTH acts here"],
-    ["B", "RANK: RANKL binds it on the precursor, making an osteoclast"],
-    ["C", "OPG: the decoy that soaks up RANKL"],
-    ["D", "Osteoclast: ruffled border, acid; Howship's lacuna"],
-    ["E", "Bisphosphonate: binds bone; the osteoclast takes it up, dies"],
-    ["F", "Denosumab: antibody to RANKL; wears off"]
+    ["A", "Osteoblast: makes RANKL; PTH acts here. Teriparatide: anabolic, no MRONJ"],
+    ["B", "RANK: on the precursor; RANKL binding makes an osteoclast"],
+    ["C", "OPG: the osteoblast's decoy, soaking up RANKL"],
+    ["D", "Osteoclast: ruffled border; acid and cathepsin K dig Howship's lacuna"],
+    ["E", "Bisphosphonate: in bone for years; the osteoclast takes it up and dies. MRONJ"],
+    ["F", "Denosumab: antibody to RANKL; MRONJ too. Wears off: rebound loss on stopping"]
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="Bone remodeling: an osteoblast's RANKL binds RANK on an osteoclast precursor, which fuses into a multinucleated osteoclast that resorbs a pit in the bone; OPG and the antibody denosumab hold RANKL; bisphosphonate in the bone is taken up by the osteoclast.">
   <defs>${mk("k", INK, 3.6)}<clipPath id="__U__bone"><path d="${BONE}"/></clipPath></defs>

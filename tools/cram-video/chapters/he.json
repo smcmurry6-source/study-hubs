@@ -4,19 +4,21 @@
   "intro": "Heme and endo. The adrenal, thyroid and parathyroid, diabetes drugs, reproduction and the blood cancers.",
   "scenes": [
     {
-      "type": "flow",
+      "type": "figure",
       "kicker": "HE-1 · Axes and feedback",
-      "title": "Negative feedback, and reading the labs",
-      "layout": "cycle",
-      "steps": [
-        "Hypothalamus: CRH",
-        "Anterior pituitary: ACTH",
-        "Adrenal cortex: cortisol",
-        "Cortisol shuts off CRH and ACTH"
+      "title": "The HPA axis, and steroids' brake",
+      "fig": "dxAxis",
+      "items": [
+        "A: Hypothalamus: **CRH**, down the pituitary stalk's portal vessels",
+        "B: Anterior pituitary: **ACTH**, out into the blood",
+        "C: Adrenal cortex: **cortisol**",
+        "D: Negative feedback: cortisol shuts off CRH and ACTH",
+        "E: Outside steroids: the same brake; the axis sleeps, the cortex rests. **Taper**"
       ],
       "trick": "Gland fails: the two hormones move Opposite. Pituitary fails: the Same way.",
       "say": [
-        "[>] C-R-H, [>] then A-C-T-H, [>] then cortisol, [>] which shuts the top down.",
+        "[>] The hypothalamus sends C-R-H, [>] the anterior pituitary A-C-T-H, [>] the adrenal cortex cortisol, [>] which shuts both off.",
+        "[>] Steroid pills pull the same brake, and the axis sleeps. So we taper.",
         "[*] Gland fails: the two hormones move opposite. Pituitary fails: the same way."
       ]
     },
@@ -45,46 +47,25 @@
       ]
     },
     {
-      "type": "table",
+      "type": "figure",
       "kicker": "HE-1 · The adrenal",
-      "title": "Cushing, Addison, Conn",
-      "heads": [
-        "Disorder",
-        "Labs",
-        "Clue"
-      ],
-      "rows": [
-        [
-          "Cushing, ACTH high",
-          "Pituitary adenoma or ectopic (small cell)",
-          "Moon face, striae, high glucose"
-        ],
-        [
-          "Cushing, ACTH low",
-          "Adrenal tumor or steroid pills",
-          "Pills: the commonest cause"
-        ],
-        [
-          "Addison (primary)",
-          "Cortisol, aldosterone ↓; ACTH ↑",
-          "Skin and **oral pigment**; Na⁺ ↓, K⁺ ↑"
-        ],
-        [
-          "Secondary insufficiency",
-          "ACTH ↓; aldosterone spared",
-          "No pigmentation"
-        ],
-        [
-          "Conn",
-          "Aldosterone ↑, renin ↓",
-          "Hypertension, low K⁺"
-        ]
+      "title": "Adrenal, outside in: Cushing, Addison, Conn",
+      "fig": "dxAdrenal",
+      "items": [
+        "A: Capsule: under it, the cortex makes steroids from cholesterol",
+        "B: Glomerulosa: **aldosterone**, salt. Conn: aldosterone ↑, renin ↓, K⁺ ↓",
+        "C: Fasciculata: **cortisol**, sugar. Cushing: ACTH ↑ pituitary, ectopic; ↓ tumor, pills",
+        "D: Reticularis: **androgens**, sex",
+        "E: Medulla: **80% epinephrine**, plus norepinephrine",
+        "F: Cortex: Addison: ACTH ↑, **oral pigment**, Na⁺ ↓, K⁺ ↑. Pituitary failure: no pigment"
       ],
       "trick": "Cortex, outside in, G-F-R: Glomerulosa salt, Fasciculata sugar, Reticularis sex.",
       "say": [
-        "[>] Cushing with high A-C-T-H: pituitary or ectopic. [>] With low: an adrenal tumor, or steroid pills, the usual cause.",
-        "[>] Addison: high A-C-T-H and pigmented gums. [>] Pituitary failure: no pigment. [>] Conn: high aldosterone, low renin.",
-        "[*] And the cortex, outside in: salt, sugar, sex."
+        "Outside in: [>] the capsule, [>] then the glomerulosa, aldosterone. Too much is Conn: low renin.",
+        "[>] The fasciculata, cortisol. Cushing with high A-C-T-H: pituitary or ectopic. Low: a tumor, or steroid pills, the usual cause.",
+        "[>] The reticularis, androgens. [>] The medulla, mostly epinephrine.",
+        "[>] Addison wipes out the cortex: high A-C-T-H and pigmented gums. Pituitary failure: no pigment.",
+        "[*] Salt, sugar, sex."
       ]
     },
     {
