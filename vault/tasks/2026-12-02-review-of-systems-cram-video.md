@@ -30,7 +30,8 @@ professional, and accurate."
   studio) and Timmy Time's voice and instruments (`tools/podcast/`).
 - Like the trailer, nothing is on the site and the video is never committed: it is a file for Sam.
 - Defaults taken without asking, with the exam the next morning: wide 16:9 at 1080p, one chapter per course weighted by
-  the mock's blueprint (`core.json` `mock.blueprint`), about 50 minutes, chapter marks and soft captions in the file.
+  the mock's blueprint (`core.json` `mock.blueprint`), chapter marks and soft captions in the file. It came out at about 65
+  minutes (the narration about 48, with the scene changes, countdowns and chapter cards around it).
 
 ## Done when
 

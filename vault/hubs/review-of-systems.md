@@ -38,6 +38,13 @@ check-in hours: its entry in `hubs.js`.
   of systems recordings later"; [decisions](../decisions.md), the inbox). **No arcade** (Sam, 2026-11-20:
   "No arcade", [decisions](../decisions.md)): More hides its tile while `SH_HUB.arcade` has no games. No Timmy Time. In `sw.js`
   it is in `HUBS` and in `NO_ARCADE` (no arcade files to keep for offline; its figures.js/css are kept).
+- **The cram video, Cram Session (2026-12-02, the eve of Mock 1)**: Timmy's video review of all 14 courses, one chapter each
+  (about 65 minutes), made by `tools/cram-video/` (its `README.md`; [the task](../tasks/2026-12-02-review-of-systems-cram-video.md)).
+  It plays from More, Cram Session (`widget/video.js`; Home links to it), one file per chapter on the audio site, named by
+  `core.json`'s `video`. The hub's `"audio": "off"` stays: the audio site now takes only a hub's audio folder for it
+  (study-hubs-audio#1). **At archiving (Dec 10)** take `video` out of `core.json` with the rest
+  ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md)). A change to a chapter means a new cut and a
+  new upload (`node tools/cram-video/publish.mjs --wait`): the notes changing don't change the video by themselves.
 - **Figures, since 2026-11-30** (at the build Sam said "i dont think we do any figures"; picking the figures package on
   2026-11-29 was the yes, and Sam approved each candidate in the diagram review, [decisions](../decisions.md)): still SVGs
   with lettered parts and a key, the kind of picture an INBDE item shows, built by `tools/figures/review-of-systems/`

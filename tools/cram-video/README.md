@@ -4,7 +4,8 @@ A high-yield cram video for the Review of Systems mock boards, one chapter per c
 order of the hub's `core.json` `groups`), narrated by Timmy in the Timmy Time voice. Each chapter is a run of scenes
 (lists, cards, tables, flows, curves, a pyramid, the hub's drawn figures and the video's own diagrams, memory tricks
 on sticky notes, mnemonics whose letters flip as he says them) and a lightning round of new board-style questions with a
-four-second countdown. About 50 minutes, 1920 x 1080, 30 fps, with chapter marks and captions.
+four-second countdown. About 65 minutes (3 to 7 a course), 1920 x 1080, 30 fps, with chapter marks and captions. The class
+watches it on the hub (More, Cram Session), one file per chapter on the audio site.
 [The task](../../vault/tasks/2026-12-02-review-of-systems-cram-video.md) has Sam's asks.
 
 **Nothing here is on the site.** The video and its working files (`out/`) are never committed (`.gitignore`): the site
@@ -24,7 +25,8 @@ is the script and the tools that make it again.
 | `voice.py` | Speaks every line in Timmy Time's voice (Kokoro, the show's blend and lexicon, `tools/podcast/`) with Kokoro's own word timings, so each `[>]` lands on its word. Keeps a line's recording while its words and lexicon entries are the same. |
 | `audio.py` | Lays out the timeline (`out/timeline.json`: every line, scene, step, card), synthesizes the music (a lo-fi bed for each course in its own key, from the show's instruments) and the sound effects, ducks them under the voice and masters to -16 LUFS (`out/audio.wav`); writes the captions (`.srt`, `.vtt`) and the chapter marks. |
 | `stage.mjs`, `stage.js`, `stage.css` | The picture: one page that draws any moment of the video from the timeline alone (`draw(t)`), in the site's ink style, with Timmy (`widget/pet.js`, in the studio of `tools/trailer/studio.mjs`) in a booth cam, talking. |
-| `render.mjs` | Draws every frame in parallel pages, captures a frame only when something moved, pipes them to ffmpeg, and puts the picture, the sound, the chapters and the captions together: `out/cram-session.mp4`. |
+| `render.mjs` | Draws every frame in parallel pages, captures a frame only when something moved, pipes them to ffmpeg, and puts the picture, the sound, the chapters and the captions together: `out/cram-session.mp4`, and one file per chapter with its captions and poster (`out/parts/`). |
+| `publish.mjs` | Sends the chapter files to the audio site (an upload branch and its Publish, as `tools/audio/push.mjs` does) and writes the hub's `core.json` `video`, which `widget/video.js` plays. |
 
 ## Make it again
 
@@ -36,7 +38,8 @@ node tools/cram-video/check.mjs              # every chapter OK, and its length
 python3 tools/cram-video/voice.py            # the lines (about 20 minutes on 4 cores the first time; only new lines after)
 python3 tools/cram-video/audio.py            # the timeline, the music, the mix (a minute or two)
 node tools/cram-video/render.mjs --sheet     # a contact sheet of every scene, to look at (out/sheet-*.jpg)
-node tools/cram-video/render.mjs             # the video (about 45 minutes on 4 cores)
+node tools/cram-video/render.mjs             # the video and one file per chapter (about 70 minutes on 4 cores)
+node tools/cram-video/publish.mjs --wait     # the chapters to the audio site, and the hub's core.json video
 ```
 
 `render.mjs --at 120,300.5` draws single frames to `out/stills/`; `--from 60 --to 90` renders a stretch with its sound
