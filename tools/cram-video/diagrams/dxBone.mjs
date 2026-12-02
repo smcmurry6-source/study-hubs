@@ -134,7 +134,7 @@ const fuse = `<path d="M ${r1(PX + PR - 2)} ${r1(PY - 16)} C ${r1(PX + PR + 22)}
 
 const labels = [
   lab("A", 36, 214, 66, 214),
-  lab("B", 214, 88, R3.head[0] + R3.u[0] * 12, R3.head[1] + R3.u[1] * 12),
+  lab("B", 202, 80, R3.head[0] + R3.u[0] * 12, R3.head[1] + R3.u[1] * 12),
   lab("C", 166, 66, R2.head[0], R2.head[1] - 28),
   lab("D", 452, 70, 452, 122),
   lab("E", 566, 210, 556, S + 3),

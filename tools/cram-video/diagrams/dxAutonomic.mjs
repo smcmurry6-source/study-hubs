@@ -125,13 +125,13 @@ ${cns}${chain}
 ${para}${symp}${adr}${swt}
 <text class="rsf-note mute" x="70" y="${Y1 - 14}">Brainstem, sacral</text>
 <text class="rsf-note mute" x="68" y="${Y2 - 14}">T1–L2</text>
-${lab("A", XP + 2, 26, XP + 2, Y1 - 20)}
+${lab("A", XP + 2, 32, XP + 2, Y1 - 20)}
 <g class="rsf-lab"><path class="rsf-lead" d="M 262 125 L ${XP - 44} ${Y1 + 30} M 262 125 L ${XC + 46} ${Y2 - 27}"/><circle class="rsf-dot" cx="${XP - 44}" cy="${Y1 + 30}" r="4"/><circle class="rsf-dot" cx="${XC + 46}" cy="${Y2 - 27}" r="4"/><circle class="rsf-disc" cx="262" cy="125" r="17"/><text x="262" y="133">B</text></g>
-${lab("C", 572, 80, 545, 80)}
+${lab("C", 568, 80, 546, 80)}
 ${lab("D", 112, 214, 155, 214)}
-${lab("E", 572, Y2, 538, Y2)}
+${lab("E", 568, Y2, 539, Y2)}
 ${lab("F", XA, 204, XA, 228)}
-${lab("G", 572, Y4, 542, Y4)}
+${lab("G", 568, Y4, 541, Y4)}
 </svg>`;
 
 export default {
