@@ -76,7 +76,9 @@ nothing is left it empties the five tables (truncate, which gives their space ba
 `select tbl, count(*), count(done_at), sum(rows), max(tries) from analytics_moves group by 1` on the class's database. A
 batch refused six times stops; once the cause is fixed, `update analytics_moves set tries = 0 where done_at is null`.
 
-Until the move is done, the admin page's Clicks and features show only what came in since the switch.
+**It ran on 2026-12-02**, 1:00 to 2:04 am Central: 766 batches, every one on its first try, 213,255 rows, the same counts in
+study-hubs-2's `import_batches`; the five tables emptied and the job took itself off. The class database went from about
+312 MB to 268 MB. The admin page's Clicks and features cover the whole 30- and 60-day windows again from then on.
 
 ## Limits
 

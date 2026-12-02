@@ -63,11 +63,14 @@ two weeks after that merges. **Archiving a hub:** `"audio": "off"` in its `core.
 
 - **Publish failed:** the audio repo's Actions, Publish, the run's first step names the upload and why (one that
   touches anything but `hubs/<hub>/audio/*.mp3` or `.words.json` is never published; delete that branch). A failed
-  deploy leaves the last good site up; the next run deploys again.
+  deploy leaves the last good site up; the next run deploys again. **Start a new run** (Actions, Publish, Run workflow), never
+  "Re-run failed jobs": a re-run uploads a second `github-pages` artifact and its deploy fails ("Multiple artifacts named
+  github-pages"). GitHub's own "Deployment failed, try again later" (the very first deploy, 2026-12-02) went through on the
+  next new run.
 - **The site's size:** Publish refuses a site over 950 MB and warns from 750 MB (GitHub Pages stops at 1 GB). Its
   `index.html` lists each hub's size.
 - **Pages needs the repo public** (a free account) with Settings, Pages, Source "GitHub Actions": Sam's one-time setup,
-  in the audio repo's README.
+  in the audio repo's README, done 2026-12-02. If the repo ever goes private, the site goes down.
 
 Related: [narrate-with-kokoro](narrate-with-kokoro.md) · [no-narration-in-the-repo](../rules/no-narration-in-the-repo.md) ·
 [text-and-audio-never-drift](../rules/text-and-audio-never-drift.md) ·
