@@ -45,13 +45,13 @@ const CD = "M502 52 L502 336";
 const SEG = [
   [[LOOP, 10, "#B3DAF7", "#7DB6E4", true]],                       // the thin limbs first: the thick parts end over them
   [[PCT, 20, "#A7E2BC", "#6FC394", true]],
-  [[TAL, 19, "#FAC478", "#E59A3C"], [DCT, 18, "#CEC1F3", "#A08ADF"], [CD, 28, "#FFE68A", "#EDC24A", true]]
+  [[TAL, 19, "#FAC478", "#E59A3C", true], [DCT, 18, "#CEC1F3", "#A08ADF", false, DCT.slice(0, DCT.indexOf(" C462"))], [CD, 28, "#FFE68A", "#EDC24A", true]]
 ];
 const band = (d, w, c, k, cap, dx = 0) => `<path d="${d}"${dx ? ` transform="translate(${-dx} ${-dx})"` : ""} fill="none" stroke="${c}" stroke-width="${f(w * k)}" stroke-linecap="${cap ? "round" : "butt"}" stroke-linejoin="round"/>`;
 const tubes = SEG.map((layer) =>
   layer.map(([d, w]) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 6}" stroke-linecap="round" stroke-linejoin="round"/>`).join("") +
   layer.map(([d, w, c, sh, cap]) => band(d, w, sh, 1, cap) + band(d, w, c, 0.66, cap, f(w * 0.12))).join("") +
-  layer.filter(([, w]) => w >= 17).map(([d, w]) => `<path d="${d}" transform="translate(${-f(w * 0.2)} ${-f(w * 0.2)})" fill="none" stroke="#fff" stroke-width="${f(w * 0.14)}" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>`).join("")
+  layer.filter(([, w]) => w >= 17).map(([d, w, , , , hi]) => `<path d="${hi || d}" transform="translate(${-f(w * 0.2)} ${-f(w * 0.2)})" fill="none" stroke="#fff" stroke-width="${f(w * 0.14)}" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>`).join("")
 ).join("");
 
 /* the corpuscle: Bowman's capsule round its glomerulus; the vascular pole at its upper right, where the afferent
@@ -118,7 +118,7 @@ export default {
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="A nephron drawn as one tube from the glomerulus in the cortex, down the loop into the medulla, back up to the distal tubule beside its own glomerulus, and into the collecting duct, with the diuretics' sites marked.">
   ${ground}
-  ${tubes}${corpuscle}${urine}${moves}${blocks}${words}
+  ${moves}${urine}${tubes}${corpuscle}${blocks}${words}
   ${lab("A", 244, 178, 244, 148)}${lab("B", 46, 158, 66, 126)}${lab("C", 160, 232, 199, 232)}${lab("D", 252, 226, 293, 238)}${lab("E", 472, 38, 440, 66)}${lab("F", 556, 150, 518, 150)}
 </svg>`
 };

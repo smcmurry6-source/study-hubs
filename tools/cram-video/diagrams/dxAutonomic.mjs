@@ -23,9 +23,9 @@ const EPI = "#E5484D", EPI_D = "#A3242A";                         // epinephrine
 const GANG = "#FFF0B3", GANG_D = "#E9CF6A";                       // ganglia
 const CNS = "#ECE3FB", CNS_D = "#D3C3F2";
 
-const Y1 = 80, Y2 = 172, Y3 = 262, Y4 = 352;   // rows: parasympathetic, sympathetic, adrenal, sweat
+const Y1 = 80, Y2 = 170, Y3 = 258, Y4 = 344;   // rows: parasympathetic, sympathetic, adrenal, sweat
 const XS = 44;                                  // cell bodies in the CNS
-const XC = 150;                                 // the sympathetic chain
+const XC = 168;                                 // the sympathetic chain
 const XP = 384;                                 // the parasympathetic ganglion, near the organ
 const XT = 452;                                 // where the targets start
 
@@ -51,8 +51,8 @@ const cns = `<path d="M24 74 Q14 46 26 28 Q44 12 62 28 Q74 46 64 74 Q58 84 58 96
   `<path d="M28 40 Q34 28 46 25" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>`;
 
 /* the sympathetic chain: a cord of ganglia beside the spine */
-const chain = `<path d="M${XC} 122 L${XC} 384" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M${XC} 122 L${XC} 384" stroke="${GANG}" stroke-width="4.5" stroke-linecap="round"/>` +
-  ganglion(XC, 216, 13, 16) + ganglion(XC, 306, 13, 16);
+const chain = `<path d="M${XC} 128 L${XC} 382" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M${XC} 128 L${XC} 382" stroke="${GANG}" stroke-width="4" stroke-linecap="round"/>` +
+  ganglion(XC, 128, 10, 12) + ganglion(XC, 300, 11, 14);
 
 /* targets */
 const salivary = (() => {
@@ -90,14 +90,14 @@ const para = soma(XS, Y1, ACH_L) +
   axon(`M${XS + 9} ${Y1} L${XP - 22} ${Y1}`, ACH, [XP - 22, Y1]) +
   ganglion(XP, Y1, 24, 20) + soma(XP + 3, Y1, ACH_L) +
   axon(`M${XP + 12} ${Y1} L${XT - 6} ${Y1}`, ACH, [XT - 6, Y1]) +
-  salivary + badge(XT - 2, Y1 + 26, "M", ACH_L) + badge(XP - 22, Y1 + 30, "N", GANG) +
-  tag(300, Y1 - 12, "ACh", ACH_D) + tag(XT - 26, Y1 - 12, "ACh", ACH_D);
+  salivary + badge(XT - 14, Y1 + 28, "M", ACH_L) + badge(XP - 30, Y1 - 26, "N", GANG) +
+  tag(270, Y1 - 12, "ACh", ACH_D) + tag(XT - 30, Y1 - 12, "ACh", ACH_D);
 
 const symp = soma(XS, Y2, ACH_L) + axon(`M${XS + 9} ${Y2} L${XC - 14} ${Y2}`, ACH, [XC - 14, Y2]) +
   ganglion(XC, Y2, 19, 23) + soma(XC + 3, Y2, NE_L) +
   axon(`M${XC + 12} ${Y2} L${XT + 2} ${Y2}`, NE, [XT + 2, Y2]) +
-  arteriole(Y2) + badge(XT + 2, Y2 + 30, "α β", NE_L, 44) + badge(XC - 14, Y2 + 36, "N", GANG) +
-  tag(300, Y2 - 12, "NE", NE_D);
+  arteriole(Y2) + badge(XT - 18, Y2 + 28, "α β", NE_L, 44) + badge(XC - 30, Y2 - 26, "N", GANG) +
+  tag(320, Y2 - 12, "NE", NE_D);
 
 const XA = 316;
 const adr = soma(XS, Y3, ACH_L) + axon(`M${XS + 9} ${Y3} L${XA - 8} ${Y3}`, ACH, [XA - 8, Y3]) +
@@ -115,20 +115,20 @@ const adr = soma(XS, Y3, ACH_L) + axon(`M${XS + 9} ${Y3} L${XA - 8} ${Y3}`, ACH,
 const swt = soma(XS, Y4, ACH_L) + axon(`M${XS + 9} ${Y4} L${XC - 14} ${Y4}`, ACH, [XC - 14, Y4]) +
   ganglion(XC, Y4, 19, 23) + soma(XC + 3, Y4, ACH_L) +
   axon(`M${XC + 12} ${Y4} L${XT + 4} ${Y4}`, ACH, [XT + 4, Y4]) +
-  sweat(Y4) + badge(XT + 4, Y4 + 28, "M", ACH_L) + badge(XC - 14, Y4 + 36, "N", GANG) +
-  tag(300, Y4 - 12, "ACh", ACH_D);
+  sweat(Y4) + badge(XT - 14, Y4 + 28, "M", ACH_L) + badge(XC - 30, Y4 - 26, "N", GANG) +
+  tag(320, Y4 - 12, "ACh", ACH_D);
 
 const svg = `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="Autonomic chains: parasympathetic, sympathetic, adrenal medulla and sweat gland, with their transmitters and receptors">
 ${cns}${chain}
 ${para}${symp}${adr}${swt}
-<text class="rsf-note mute" x="76" y="${Y1 - 14}">Brainstem, sacral</text>
-<text class="rsf-note mute" x="76" y="${Y2 - 14}">T1–L2</text>
-${lab("A", XP, 30, XP, Y1 - 20)}
-<g class="rsf-lab"><path class="rsf-lead" d="M 250 124 L ${XP - 26} ${Y1 + 6} M 250 124 L ${XC - 12} ${Y2 - 6}"/><circle class="rsf-dot" cx="${XP - 26}" cy="${Y1 + 6}" r="4"/><circle class="rsf-dot" cx="${XC - 12}" cy="${Y2 - 6}" r="4"/><circle class="rsf-disc" cx="250" cy="124" r="17"/><text x="250" y="132">B</text></g>
+<text class="rsf-note mute" x="70" y="${Y1 - 14}">Brainstem, sacral</text>
+<text class="rsf-note mute" x="68" y="${Y2 - 14}">T1–L2</text>
+${lab("A", XP + 40, 30, XP + 14, Y1 - 16)}
+<g class="rsf-lab"><path class="rsf-lead" d="M 262 125 L ${XP - 14} ${Y1 + 15} M 262 125 L ${XC + 14} ${Y2 - 14}"/><circle class="rsf-dot" cx="${XP - 14}" cy="${Y1 + 15}" r="4"/><circle class="rsf-dot" cx="${XC + 14}" cy="${Y2 - 14}" r="4"/><circle class="rsf-disc" cx="262" cy="125" r="17"/><text x="262" y="133">B</text></g>
 ${lab("C", 572, 80, 545, 80)}
-${lab("D", 100, 216, 136, 216)}
+${lab("D", 112, 300, 155, 300)}
 ${lab("E", 572, Y2, 538, Y2)}
-${lab("F", XA, 210, XA, 232)}
+${lab("F", XA, 204, XA, 228)}
 ${lab("G", 572, Y4, 542, Y4)}
 </svg>`;
 
