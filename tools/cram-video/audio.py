@@ -188,6 +188,21 @@ def captions(tl):
         b = marks[i + 1][0] if i + 1 < len(marks) else tl["dur"]
         meta += f"\n[CHAPTER]\nTIMEBASE=1/1000\nSTART={int(a * 1000)}\nEND={int(b * 1000)}\ntitle={name}\n"
     open(os.path.join(OUT, "chapters.txt"), "w").write(meta)
+    # the video as the hub plays it: one file per chapter (render.mjs cuts them at these frames), each with its captions
+    outro = next(b for b in tl["blocks"] if b["kind"] == "outro")
+    parts = [{"id": "intro", "title": "Start here", "code": "Go", "t0": 0.0, "t1": tl["cards"][0]["t0"]}]
+    for i, c in enumerate(tl["cards"]):
+        parts.append({"id": c["ch"], "title": c["title"], "code": c["code"], "t0": c["t0"], "t1": tl["cards"][i + 1]["t0"] if i + 1 < len(tl["cards"]) else outro["t0"]})
+    parts.append({"id": "signoff", "title": "Sign-off", "code": "End", "t0": outro["t0"], "t1": tl["dur"]})
+    pdir = os.path.join(OUT, "parts")
+    os.makedirs(pdir, exist_ok=True)
+    for p in parts:
+        p["f0"], p["f1"] = int(round(p["t0"] * FPS)), int(round(p["t1"] * FPS))
+        a0 = p["f0"] / FPS
+        mine = [(x - a0, y - a0, t) for x, y, t in cues if p["t0"] <= x < p["t1"]]
+        open(os.path.join(pdir, p["id"] + ".vtt"), "w").write("WEBVTT\n\n" + "".join(f"{stamp(x, '.')} --> {stamp(min(y, p['t1'] - a0), '.')}\n{t}\n\n" for x, y, t in mine))
+    json.dump(parts, open(os.path.join(pdir, "parts.json"), "w"), indent=1)
+    tl["parts"] = parts
     return marks
 
 

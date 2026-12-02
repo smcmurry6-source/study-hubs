@@ -76,8 +76,13 @@ const from = arg("--from") ? Math.floor(+arg("--from") * FPS) : 0, to = arg("--t
 const JOBS = +(arg("--jobs") || Math.max(1, Math.min(4, os.cpus().length))), CH = Math.round(+(arg("--chunk") || 90) * FPS);
 const segDir = path.join(out, "seg");
 fs.mkdirSync(segDir, { recursive: true });
+const preview = has("--preview") || from > 0 || to < N;
+/* the full render is cut at the chapters (out/parts/parts.json, from audio.py): every chapter starts a stretch of its own,
+   so each chapter's file is its stretches joined, and the whole video all of them */
+const PARTS = preview ? null : JSON.parse(fs.readFileSync(path.join(out, "parts", "parts.json"), "utf8"));
 const jobs = [];
-for (let f = from; f < to; f += CH) jobs.push({ a: f, b: Math.min(to, f + CH), file: path.join(segDir, `s${String(jobs.length).padStart(3, "0")}.mp4`) });
+if (PARTS) PARTS.forEach((p, pi) => { const b = pi === PARTS.length - 1 ? N : p.f1; for (let f = p.f0, k = 0; f < b; f += CH, k++) jobs.push({ a: f, b: Math.min(b, f + CH), part: pi, file: path.join(segDir, `p${String(pi).padStart(2, "0")}-${String(k).padStart(2, "0")}.mp4`) }); });
+else for (let f = from; f < to; f += CH) jobs.push({ a: f, b: Math.min(to, f + CH), file: path.join(segDir, `s${String(jobs.length).padStart(3, "0")}.mp4`) });
 const t0 = Date.now();
 let done = 0, shots = 0;
 async function work(){
@@ -110,7 +115,32 @@ await Promise.all(Array.from({ length: JOBS }, work));
 await browser.close();
 const list = path.join(segDir, "list.txt");
 fs.writeFileSync(list, jobs.map((j) => `file '${path.basename(j.file)}'\n`).join(""));
-const preview = has("--preview") || from > 0 || to < N;
+if (PARTS) {
+  /* one file per chapter, for the hub (tools/cram-video/publish.mjs): its stretches, its slice of the sound, faststart so a
+     phone plays while it loads; and a poster, the chapter's card */
+  const pdir = path.join(out, "parts");
+  for (const [pi, p] of PARTS.entries()) {
+    const mine = jobs.filter((j) => j.part === pi), pl = path.join(segDir, `list-${pi}.txt`);
+    fs.writeFileSync(pl, mine.map((j) => `file '${path.basename(j.file)}'\n`).join(""));
+    const a0 = (p.f0 / FPS).toFixed(3), d = ((mine[mine.length - 1].b - p.f0) / FPS).toFixed(3);
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", pl, "-ss", a0, "-t", d, "-i", path.join(out, "audio.wav"),
+      "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", "-shortest",
+      "-metadata", `title=Cram Session: ${p.title}`, path.join(pdir, p.id + ".mp4")], { stdio: "inherit" });
+  }
+  const b2 = await pw.chromium.launch({ args: ["--disable-gpu"] });
+  const pg = await b2.newPage({ viewport: { width: 1920, height: 1080 } });
+  await pg.goto(pathToFileURL(file).href); await pg.evaluate(() => document.fonts.ready);
+  const card = (p) => p.id === "intro" ? tl.blocks.find((b) => b.kind === "title").t0 + 2.4 : p.id === "signoff" ? tl.blocks.find((b) => b.kind === "end").t0 + 3.2 : tl.cards.find((c) => c.ch === p.id).t0 + 2.2;
+  for (const p of PARTS) {
+    await pg.evaluate((x) => { window.draw(x); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, card(p));
+    const big = path.join(pdir, p.id + ".full.png");
+    await pg.screenshot({ path: big });
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", big, "-vf", "scale=1280:720", "-q:v", "4", path.join(pdir, p.id + ".jpg")]);
+    fs.rmSync(big);
+  }
+  await b2.close();
+  console.log(`${PARTS.length} chapter files in ${pdir}`);
+}
 const final = path.join(out, preview ? "preview.mp4" : "cram-session.mp4");
 const ss = (from / FPS).toFixed(3), dur = ((to - from) / FPS).toFixed(3);
 const audio = ["-ss", ss, "-t", dur, "-i", path.join(out, "audio.wav")];
