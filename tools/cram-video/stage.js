@@ -271,6 +271,16 @@
     if (s.trickH) keys.style.paddingBottom = s.trickH + "px";
     var n = d.items.length;
     fitFs(s.el, keys, n <= 3 ? 42 : n <= 5 ? 37 : 33, 22);
+    /* a key that still doesn't fit (a long key under the trick's note): the picture gives up some width, then the note's
+       words shrink, so no item is ever under the note */
+    if (keys.scrollHeight > keys.clientHeight + 2) {
+      $(".pic", box).style.width = "44%";
+      var tk = $(".trick", s.el);
+      if (tk && s.trickH) tk.style.left = (64 + Math.round((s.el.querySelector(".card").clientWidth - 128) * 0.44) + 40) + "px";
+      fitFs(s.el, keys, n <= 3 ? 42 : n <= 5 ? 37 : 33, 22);
+      var tx2 = tk && $(".tx", tk), f2 = tx2 ? parseFloat(getComputedStyle(tx2).fontSize) : 0, g3 = 0;
+      while (tk && s.trickH && keys.scrollHeight > keys.clientHeight + 2 && f2 > 22 && g3++ < 12) { f2 -= 2; tx2.style.fontSize = f2 + "px"; s.trickH = tk.offsetHeight + 30; keys.style.paddingBottom = s.trickH + "px"; }
+    }
     var pic = $(".pic", box), zoom = $(".zoom", box), pr = pic.getBoundingClientRect();
     var labs = {};
     $$(".rsf-lab", pic).forEach(function(g){ var tx = $("text", g); if (tx) labs[tx.textContent.trim()] = g; });
