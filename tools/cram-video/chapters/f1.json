@@ -144,7 +144,7 @@
       ],
       "trick": "RNA Pol I, II, III make rRNA, mRNA, tRNA: R-M-T, one-two-three",
       "say": [
-        "[>] Chargaff: adenine matches thymine, guanine matches cytosine, so thirty percent adenine leaves twenty percent guanine. [>] The lac operon runs full with lactose and no glucose.",
+        "[>] Chargaff: adenine matches thymine, guanine cytosine, so thirty percent adenine leaves twenty percent guanine. [>] The lac operon runs full with lactose and no glucose.",
         "[>] [*] R-N-A polymerases one, two and three make R, M and T: ribosomal, messenger, transfer."
       ]
     },
@@ -291,7 +291,7 @@
       "trick": "PDH's five coenzymes: Tender Loving Care For Nancy = TPP, lipoic acid, CoA, FAD, NAD⁺",
       "say": [
         "[>] Glycolysis nets two A-T-P, paced by P-F-K-one. [>] Per cycle turn: three N-A-D-H, one F-A-D-H-two, one G-T-P.",
-        "[>] Each N-A-D-H is worth two and a half; F-A-D-H-two, one and a half. [>] About thirty-two a glucose.",
+        "[>] N-A-D-H is worth two and a half; F-A-D-H-two, one and a half. [>] About thirty-two a glucose.",
         "[*] P-D-H's coenzymes: tender loving care for Nancy."
       ]
     },
@@ -322,7 +322,7 @@
         }
       ],
       "say": [
-        "[>] All three pathways meet at C-three. [>] C-three-b opsonizes. [>] C-three-a and C-five-a inflame.",
+        "[>] All pathways meet at C-three. [>] C-three-b opsonizes. [>] C-three-a and C-five-a inflame.",
         "[>] C-five to nine punch holes; missing them, think Neisseria. [>] No C-one inhibitor: hereditary angioedema, swelling after dental work."
       ]
     },
@@ -350,17 +350,17 @@
       "title": "IgG: two heavy chains, two light",
       "fig": "dxAntibody",
       "items": [
-        "A: Antigen-binding site: VH + VL at each tip; **one B cell, one specificity**",
-        "B: Light chain: κ or λ; its genes join **V + J** only",
-        "C: Heavy chain: **V + D + J**; its constant part sets the class: IgM first, IgA in saliva",
-        "D: Fab: binds antigen; class switching **never** changes it",
+        "A: Antigen-binding site: VH + VL; **one B cell, one specificity**",
+        "B: Light chain: κ or λ; genes join **V + J**",
+        "C: Heavy chain: **V + D + J**; sets the class: IgM first, IgA in saliva",
+        "D: Fab: binds antigen; switching **never** changes it",
         "E: Hinge: flexible; **disulfide bonds** join the heavy chains",
-        "F: Fc: Fc receptors (opsonizing, **ADCC**), **C1q**; **FcRn** → placenta"
+        "F: Fc: Fc receptors (**ADCC**), **C1q**; **FcRn** → placenta"
       ],
       "trick": "Fab grabs the antigen; Fc calls for help: phagocytes, NK cells, complement",
       "say": [
         "[>] Each tip binds antigen: one B cell, one specificity.",
-        "[>] Light chains: V and J; [>] heavy: V, D and J.",
+        "[>] Light chains join V-J; [>] heavy chains, V-D-J.",
         "[>] The Fab grabs. [>] The hinge flexes. [>] [*] The F-C calls for help, and ferries I-G-G across the placenta."
       ]
     },

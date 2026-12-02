@@ -112,11 +112,11 @@ export default {
   id: "dxHeart",
   title: "The heart's conduction system",
   key: [
-    ["A", "SA node: the pacemaker, in the right atrium's wall by the SVC"],
-    ["B", "AV node: the slowest, at the bottom of the interatrial septum"],
+    ["A", "SA node: the pacemaker, in the right atrium's wall at the SVC"],
+    ["B", "AV node: the slowest, low in the interatrial septum"],
     ["C", "Bundle of His: through the top of the septum"],
-    ["D", "Bundle branches: down each side of the septum"],
-    ["E", "Purkinje fibers: the fastest, up the ventricular walls"]
+    ["D", "Bundle branches: down both sides; the right one rides the moderator band"],
+    ["E", "Purkinje fibers: the fastest, from the apex up the walls"]
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="The heart in frontal section: the four chambers and valves, and the conduction system from the SA node through the AV node, the bundle of His and the bundle branches to the Purkinje fibers.">
   ${vessels}${heart}${valves}${moderator}${flows}${conduction}${words}

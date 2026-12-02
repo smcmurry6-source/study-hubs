@@ -109,12 +109,12 @@ export default {
   id: "dxNephron",
   title: "The nephron and its diuretics",
   key: [
-    ["A", "Glomerulus in Bowman's capsule: filtration"],
-    ["B", "Proximal tubule: ~65% of Na⁺ and water · acetazolamide"],
+    ["A", "Glomerulus: filtration into Bowman's capsule"],
+    ["B", "Proximal tubule: ~65% of Na⁺ and water · acetazolamide, flozins"],
     ["C", "Thin descending limb: water out, no NaCl"],
     ["D", "Thick ascending limb: NKCC2, no water · loop diuretics"],
     ["E", "Distal convoluted tubule: NCC · thiazides"],
-    ["F", "Collecting duct: ENaC, ADH water · K⁺-sparing"]
+    ["F", "Collecting duct: ENaC, ADH water channels · K⁺-sparing"]
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="A nephron drawn as one tube from the glomerulus in the cortex, down the loop into the medulla, back up to the distal tubule beside its own glomerulus, and into the collecting duct, with the diuretics' sites marked.">
   ${ground}

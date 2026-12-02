@@ -9,12 +9,12 @@
       "title": "How plaque matures",
       "fig": "dxBiofilm",
       "items": [
-        "A: Acquired pellicle: salivary film in minutes; **Gp340** is the key receptor",
-        "B: Pioneers: Gram-positive **streptococci**; weak hold first, then adhesins",
-        "C: F. nucleatum: the **bridge**, coaggregating early with late colonizers",
-        "D: P. gingivalis: Gram-negative anaerobe as oxygen falls; the **keystone**",
-        "E: T. forsythia: red complex, in the **subgingival** pocket",
-        "F: T. denticola: red complex; a **spirochete**"
+        "A: Acquired pellicle: in minutes; **Gp340** receptor",
+        "B: Pioneers: Gram-positive **streptococci**",
+        "C: F. nucleatum: the **bridge** to late colonizers",
+        "D: P. gingivalis: the **keystone** anaerobe",
+        "E: T. forsythia: red complex, **subgingival**",
+        "F: T. denticola: red complex **spirochete**"
       ],
       "trick": "Fuso fuses: F. nucleatum links early streptococci to late Gram-negatives",
       "say": [

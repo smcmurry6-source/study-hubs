@@ -132,7 +132,7 @@
       ],
       "say": [
         "[>] Chest pain: stop, sit up, oxygen. [>] Nitroglycerin.",
-        "[>] No relief: call nine one one, [>] and have them chew an aspirin."
+        "[>] No relief: call nine one one; [>] they chew an aspirin."
       ]
     },
     {
@@ -165,7 +165,7 @@
       "say": [
         "[>] Elective care waits six weeks after a heart attack, [>] [*] six months after a drug-eluting stent or a stroke.",
         "[>] Never stop a blood thinner yourself. [>] Folded gauze, firm pressure, ten to fifteen minutes.",
-        "[>] One eighty over one twenty with organ damage: the emergency room."
+        "[>] One eighty over one twenty with organ damage: the E-R."
       ],
       "trick": "Six and six: 6 weeks after an MI or bare-metal stent, 6 months after a drug-eluting one."
     },

@@ -42,7 +42,7 @@ function arrow(d, x2, y2, ang, color = INK){
 function inhibit(d, x2, y2, ang, color = "#2E8B72"){
   const a = ang * Math.PI / 180, W = 10;
   const p = (dx, dy) => f(x2 + dx * Math.cos(a) - dy * Math.sin(a)) + " " + f(y2 + dx * Math.sin(a) + dy * Math.cos(a));
-  return `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="1 0"/><path d="M${p(0, -W)} L${p(0, W)}" stroke="${color}" stroke-width="5" stroke-linecap="round"/>`;
+  return `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.6" stroke-linecap="round"/><path d="M${p(0, -W)} L${p(0, W)}" stroke="${color}" stroke-width="5" stroke-linecap="round"/>`;
 }
 
 const IN = "#D9ECFB", EX = "#FFE6CF", CO = "#E4F5E9";
@@ -76,7 +76,7 @@ const factors = [
 
 /* the clot: fibrin strands binding a platelet plug */
 const plate = (x, y, r, rot) => `<g transform="rotate(${rot} ${x} ${y})"><path d="M${x - r} ${y} C${x - r} ${y - r * .7} ${x - r * .4} ${y - r * .85} ${x} ${y - r * .8} C${x + r * .5} ${y - r * .9} ${x + r} ${y - r * .6} ${x + r} ${y} C${x + r} ${y + r * .6} ${x + r * .4} ${y + r * .85} ${x} ${y + r * .8} C${x - r * .5} ${y + r * .9} ${x - r} ${y + r * .6} ${x - r} ${y} Z" fill="#D7CBF4" stroke="${INK}" stroke-width="2.6"/><circle cx="${f(x - r * .25)}" cy="${f(y - r * .1)}" r="${f(r * .18)}" fill="#A895E0"/><circle cx="${f(x + r * .3)}" cy="${f(y + r * .15)}" r="${f(r * .14)}" fill="#A895E0"/></g>`;
-const STRANDS = "M338 352 C380 358 410 348 446 340 M336 342 C372 334 400 320 432 308 M420 290 C446 318 476 344 520 358 M470 292 C474 322 500 342 548 340 M410 362 C452 350 510 324 566 308 M450 286 C490 290 530 310 560 334";
+const STRANDS = "M338 352 C380 358 410 348 446 340 M336 342 C376 340 404 330 436 318 M420 290 C446 318 476 344 520 358 M470 292 C474 322 500 342 548 340 M410 362 C452 350 510 324 566 308 M450 286 C490 290 530 310 560 334";
 const clot = `
   <path d="${STRANDS}" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" opacity=".55"/>
   <path d="${STRANDS}" fill="none" stroke="#F2C94C" stroke-width="5" stroke-linecap="round"/>
@@ -91,14 +91,14 @@ export default {
   id: "dxCoag",
   title: "The clotting cascade and its drugs",
   key: [
-    ["A", "Vitamin K factors II, VII, IX, X: warfarin"],
-    ["B", "Antithrombin: heparin's partner, on Xa and thrombin"],
+    ["A", "Vitamin K factors (II, VII, IX, X): warfarin"],
+    ["B", "Antithrombin: heparin boosts it against Xa and thrombin"],
     ["C", "Factor Xa: the -xabans"],
     ["D", "Thrombin (IIa): dabigatran"],
-    ["E", "Platelets: aspirin (COX-1), P2Y12 blockers"]
+    ["E", "Platelets: aspirin blocks COX-1"]
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="The clotting cascade: the intrinsic arm (XII, XI, IX with VIII) and the extrinsic arm (tissue factor with VII) meet at factor X; Xa makes thrombin from prothrombin, thrombin makes fibrin from fibrinogen, and fibrin binds the platelet plug. Vitamin K factors, antithrombin, Xa, thrombin and platelets are marked as drug targets.">
   ${zones}${words}${cascade}${inhib}${clot}${factors}${blocks}${legend}
-  ${lab("A", 300, 38, 251, 59)}${lab("B", 488, 190, 488, 222)}${lab("C", 386, 182, 330, 206)}${lab("D", 390, 310, 331, 300)}${lab("E", 566, 262, 528, 292)}
+  ${lab("A", 300, 38, 251, 59)}${lab("B", 488, 190, 488, 222)}${lab("C", 386, 182, 330, 206)}${lab("D", 390, 308, 318, 306)}${lab("E", 566, 300, 529, 296)}
 </svg>`
 };
