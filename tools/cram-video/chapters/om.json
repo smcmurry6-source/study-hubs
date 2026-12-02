@@ -1,0 +1,340 @@
+{
+  "id": "om",
+  "title": "Oral Microbiology",
+  "intro": "Oral microbiology. Plaque and caries, the periodontal and pulp bugs, viruses and cancer.",
+  "scenes": [
+    {
+      "type": "flow",
+      "kicker": "OM-1 · Biofilm and caries",
+      "title": "How plaque forms",
+      "layout": "col",
+      "steps": [
+        "Acquired pellicle in minutes: **Gp340**",
+        "Reversible attachment: weak van der Waals",
+        "Pioneers adhere: Gram-positive streptococci",
+        "Coaggregation: **F. nucleatum** is the bridge",
+        "Maturation: anaerobes such as P. gingivalis",
+        "Dispersal: cells detach, seed new sites"
+      ],
+      "trick": "Fuso fuses: F. nucleatum links early streptococci to late Gram-negatives",
+      "say": [
+        "[>] The pellicle forms in minutes; G-P-three-forty is the key receptor. [>] Bacteria drift in, held weakly, [>] then streptococci stick for good.",
+        "[>] [*] Fusobacterium is the bridge [>] to late anaerobes like porphyromonas gingivalis. [>] Then cells disperse."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "OM-1 · Biofilm and caries",
+      "title": "S. mutans and sucrose",
+      "cards": [
+        {
+          "head": "Adhesion",
+          "body": "Binds pellicle **Gp340** by sortase-anchored proteins: sucrose-independent"
+        },
+        {
+          "head": "Sucrose",
+          "body": "Its high-energy bond lets **GTFs** build glucans; glucose + fructose alone can't"
+        },
+        {
+          "head": "α1,3 glucan",
+          "body": "**Insoluble**, sticky, cariogenic (GtfB; GtfC makes both)"
+        },
+        {
+          "head": "α1,6 glucan",
+          "body": "**Soluble**, storage (GtfD)"
+        }
+      ],
+      "trick": "α1,6: Six = Soluble (storage). α1,3 is the insoluble, sticky, cariogenic one",
+      "say": [
+        "[>] Mutans sticks to the pellicle with or without sugar. [>] But only sucrose's high-energy bond lets its glucosyltransferases build glucans.",
+        "[>] Alpha one three glucan is insoluble and sticky. [>] [*] Alpha one six: six, soluble."
+      ]
+    },
+    {
+      "type": "flow",
+      "kicker": "OM-1 · Biofilm and caries",
+      "title": "The Stephan curve",
+      "layout": "cycle",
+      "steps": [
+        "Sugar in: plaque bacteria make acid",
+        "pH below **5.5** in minutes: enamel dissolves",
+        "Saliva's **bicarbonate** buffers",
+        "pH climbs back over 30–60 minutes"
+      ],
+      "trick": "Above 5.5, enamel survives. Frequent sugar picks acid-lovers: ecological plaque hypothesis",
+      "say": [
+        "[>] Sugar in, acid out. [>] In minutes plaque drops below P-H five and a half, and enamel dissolves.",
+        "[>] Saliva's bicarbonate buffers it; [>] it recovers in thirty to sixty minutes.",
+        "[*] Frequent sugar selects the acid-lovers. How often beats how much."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "OM-1 · Biofilm and caries",
+      "title": "Which bug, which lesion",
+      "heads": [
+        "Lesion",
+        "Organism"
+      ],
+      "rows": [
+        [
+          "Enamel caries, the start",
+          "**S. mutans**"
+        ],
+        [
+          "Deep dentin caries",
+          "**Lactobacillus**"
+        ],
+        [
+          "Root caries",
+          "**Actinomyces**"
+        ],
+        [
+          "Early childhood caries",
+          "S. mutans + **Candida**"
+        ]
+      ],
+      "say": [
+        "[>] Mutans starts enamel caries. [>] Lactobacillus works deep in dentin. [>] Actinomyces takes the roots. [>] Early childhood caries: mutans plus candida."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "OM-1 · Biofilm and caries",
+      "title": "Fluoride's three actions",
+      "cards": [
+        {
+          "head": "Fluorapatite",
+          "body": "Resists acid: critical pH about **4.5**"
+        },
+        {
+          "head": "Remineralization",
+          "body": "Of incipient, **noncavitated** lesions"
+        },
+        {
+          "head": "Enolase",
+          "body": "Bacterial glycolysis blocked → less acid, less energy; lactobacilli less sensitive than S. mutans"
+        }
+      ],
+      "say": [
+        "[>] Fluorapatite holds out to about P-H four and a half. [>] Fluoride remineralizes early lesions, [>] and it blocks the bacterial enzyme enolase."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "OM-2 · Periodontal and endodontic",
+      "title": "The red complex and the keystone",
+      "items": [
+        "Red complex: **P. gingivalis, T. forsythia, T. denticola**",
+        "Tracks **pocket depth** and **bleeding on probing**",
+        "Keystone: scarce P. gingivalis subverts complement → dysbiosis; needs commensals",
+        "Bone loss: **RANKL** ↑ over OPG, the decoy → osteoclasts"
+      ],
+      "trick": "Red complex: one P, two T's. And it bleeds red: deep pockets, bleeding on probing",
+      "say": [
+        "[>] [*] The red complex: one P, two T's. Gingivalis, forsythia, denticola. [>] It tracks deep pockets and bleeding.",
+        "[>] Gingivalis is the keystone: scarce, yet it tips the whole community. Without commensals, it can't. [>] Bone goes when rank-L outruns O-P-G."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "OM-2 · Periodontal and endodontic",
+      "title": "P. gingivalis versus A. a.",
+      "heads": [
+        "Trait",
+        "P. gingivalis",
+        "A. actinomycetemcomitans"
+      ],
+      "rows": [
+        [
+          "Type",
+          "Gram-negative rod, **obligate anaerobe**",
+          "Gram-negative coccobacillus, facultative"
+        ],
+        [
+          "Clues",
+          "Black colonies; needs iron; asaccharolytic",
+          "Capnophilic: likes CO₂"
+        ],
+        [
+          "Disease",
+          "Chronic periodontitis",
+          "**Molar-incisor** pattern, teens"
+        ],
+        [
+          "Weapon",
+          "**Gingipains**",
+          "**Leukotoxin**: kills neutrophils"
+        ]
+      ],
+      "say": [
+        "[>] Gingivalis is a strict anaerobe; A-A is facultative. [>] Gingivalis grows black and needs iron, from a bleeding pocket.",
+        "[>] A-A causes the molar-incisor pattern in teenagers. [>] Gingivalis cuts with gingipains; A-A kills neutrophils with leukotoxin."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "OM-2 · Periodontal and endodontic",
+      "title": "Pulp infection",
+      "items": [
+        "Main route: **dentinal tubules** (0.9–2.5 µm; bacteria 0.2–0.7 µm)",
+        "Also lateral or apical foramina, and the blood (anachoresis)",
+        "Established canal → **obligate anaerobes**",
+        "**E. faecalis**: persistent or failed root canals; survives Ca(OH)₂"
+      ],
+      "trick": "E. F. = Endo Failure: E. faecalis in the persistent or failed root canal",
+      "say": [
+        "[>] Bacteria reach the pulp mainly through dentinal tubules, which are wider than they are. [>] Also through the foramina, or the blood.",
+        "[>] An established canal: obligate anaerobes. [>] [*] Enterococcus faecalis means endo failure; it survives calcium hydroxide."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "OM-3 · Viruses and cancer",
+      "title": "Herpesviruses: where they hide",
+      "heads": [
+        "Virus",
+        "Latent in",
+        "Picture"
+      ],
+      "rows": [
+        [
+          "HSV-1",
+          "**Trigeminal ganglion**",
+          "Gingivostomatitis; cold sores; whitlow"
+        ],
+        [
+          "VZV",
+          "Sensory ganglia",
+          "Shingles: one side, **stops at midline**"
+        ],
+        [
+          "EBV",
+          "B cells",
+          "Mono, hairy leukoplakia, Burkitt, NPC"
+        ],
+        [
+          "CMV",
+          "Monocytes, salivary gland",
+          "Congenital: **enamel hypoplasia**"
+        ],
+        [
+          "HHV-8",
+          "B cells",
+          "**Kaposi sarcoma**, hard–soft palate"
+        ]
+      ],
+      "say": [
+        "[>] H-S-V-one hides in the trigeminal ganglion: cold sores. [>] Varicella returns as shingles, stopping at the midline.",
+        "[>] E-B-V: mono, hairy leukoplakia, Burkitt. [>] Congenital C-M-V: enamel hypoplasia. [>] H-H-V-eight: Kaposi sarcoma at the hard-soft palate junction."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "OM-3 · Viruses and cancer",
+      "title": "HPV, coxsackie and cancer risk",
+      "cards": [
+        {
+          "head": "HPV-16 and 18",
+          "body": "Oropharyngeal cancer (tonsil, base of tongue): **E6 degrades p53, E7 inactivates Rb**"
+        },
+        {
+          "head": "Coxsackie",
+          "body": "Herpangina: vesicles on the **soft palate and pillars**; hand, foot and mouth"
+        },
+        {
+          "head": "Tobacco",
+          "body": "About **85%** of head and neck cancers; alcohol and HPV next. F. nucleatum (FadA) in tumors"
+        }
+      ],
+      "trick": "E6 → p53, E7 → Rb: six before seven, P before R",
+      "say": [
+        "[>] H-P-V sixteen and eighteen: oropharyngeal cancer. [*] E-six takes P fifty-three, E-seven takes R-B: six before seven, P before R.",
+        "[>] Coxsackie's herpangina: the back of the mouth. [>] Tobacco: about eighty-five percent of head and neck cancer."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "OM-3 · Viruses and cancer",
+      "title": "Culture media",
+      "heads": [
+        "Medium",
+        "Type",
+        "Grows"
+      ],
+      "rows": [
+        [
+          "Blood agar",
+          "Nonselective",
+          "Total cultivable bacteria"
+        ],
+        [
+          "Rogosa SL",
+          "Selective, low pH",
+          "**Lactobacilli**"
+        ],
+        [
+          "Mitis-salivarius",
+          "Selective",
+          "Total **streptococci**"
+        ],
+        [
+          "Gold's",
+          "MS + sucrose + bacitracin",
+          "**Mutans** streptococci"
+        ]
+      ],
+      "say": [
+        "[>] Blood agar grows everything. [>] Rogosa, acidic: lactobacilli. [>] Mitis-salivarius: streptococci. [>] Gold's, with sucrose and bacitracin: the mutans streptococci."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A 15-year-old has deep bone loss at the first molars and incisors with very little plaque. Which organism and virulence factor fit best?",
+      "choices": [
+        "P. gingivalis, gingipains",
+        "A. actinomycetemcomitans, leukotoxin",
+        "S. mutans, glucosyltransferases",
+        "E. faecalis, survival in calcium hydroxide"
+      ],
+      "answer": 1,
+      "why": "The molar-incisor pattern in teens is A. actinomycetemcomitans; its leukotoxin kills neutrophils and monocytes.",
+      "say": [
+        "Lightning round. A fifteen-year-old with bone loss at the first molars and incisors, and little plaque. Which organism and weapon?",
+        "A-A and its leukotoxin. Gingipains belong to gingivalis and chronic periodontitis."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A child has fever, fiery red swollen gingiva and clusters of ulcers on the gingiva, lips and front of the tongue. Where does the virus go latent?",
+      "choices": [
+        "Trigeminal ganglion",
+        "B cells",
+        "Geniculate ganglion",
+        "Salivary glands"
+      ],
+      "answer": 0,
+      "why": "Primary herpetic gingivostomatitis is HSV-1, latent in the trigeminal ganglion. Herpangina's vesicles stay at the back of the mouth.",
+      "say": [
+        "Fever, fiery red gums, ulcers on the gingiva, lips and front of the tongue. Where is the virus latent? Is it the trigeminal ganglion, B cells, the geniculate ganglion or the salivary glands?",
+        "The trigeminal ganglion: H-S-V-one."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "Only low levels of fluoride stay in plaque after brushing. What is fluoride's main benefit against caries?",
+      "choices": [
+        "Killing S. mutans in plaque",
+        "Less demineralization and more remineralization of enamel",
+        "Blocking lactobacilli in deep, cavitated lesions",
+        "Raising saliva's bicarbonate"
+      ],
+      "answer": 1,
+      "why": "At plaque levels its antibacterial effect is small. It works on the enamel, so it helps most before a lesion cavitates.",
+      "say": [
+        "Fluoride's main benefit against caries. Is it killing mutans, protecting the enamel, blocking lactobacilli in deep lesions, or raising bicarbonate?",
+        "The enamel: less demineralization, more remineralization. That's why it matters most before cavitation."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "id": "rd",
+  "title": "Radiology",
+  "intro": "Radiology: physics, safety, technique, landmarks and the panoramic.",
+  "scenes": [
+    {
+      "type": "cards",
+      "kicker": "RD-1 · Physics and image quality",
+      "title": "Making x-rays",
+      "cards": [
+        {
+          "head": "Cathode (−)",
+          "body": "Makes the electrons"
+        },
+        {
+          "head": "Anode (+)",
+          "body": "Tungsten target: **> 99% heat**, about 1% x-rays"
+        },
+        {
+          "head": "Bremsstrahlung",
+          "body": "Braking radiation: the **primary source**, a continuous spectrum"
+        },
+        {
+          "head": "Characteristic",
+          "body": "Inner-shell vacancy refilled: minor, discrete energies"
+        }
+      ],
+      "trick": "Bremsstrahlung means braking: electrons brake by a nucleus and shed photons.",
+      "say": [
+        "[>] The cathode makes electrons. [>] At the tungsten anode, over ninety-nine percent becomes heat; about one percent, x-rays.",
+        "[>] Bremsstrahlung is the main source. [*] Braking radiation: electrons brake by a nucleus and shed photons. [>] Characteristic is minor."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "RD-1 · Physics and image quality",
+      "title": "Quantity versus quality",
+      "heads": [
+        "Setting",
+        "Controls"
+      ],
+      "rows": [
+        [
+          "Exposure time",
+          "**Quantity** only"
+        ],
+        [
+          "Tube current, mA",
+          "**Quantity**, directly"
+        ],
+        [
+          "Tube voltage, kVp",
+          "**Quality**: energy; also more photons"
+        ],
+        [
+          "Intraoral",
+          "About 7–10 mA, 65–70 kVp"
+        ]
+      ],
+      "trick": "mA counts the photons; kVp kicks them harder.",
+      "say": [
+        "[>] Time [>] and milliamps set how many photons. [>] Kilovolts set their energy: beam quality.",
+        "[*] Milliamps count; kilovolts kick. [>] Intraoral: seven to ten milliamps, sixty-five to seventy kilovolts."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "RD-1 · Physics and image quality",
+      "title": "Shaping the beam",
+      "cards": [
+        {
+          "head": "Filtration",
+          "body": "Removes **low-energy** photons: less dose, higher mean energy"
+        },
+        {
+          "head": "Collimation",
+          "body": "Restricts the beam: less **scatter** and dose"
+        },
+        {
+          "head": "Inverse square",
+          "body": "**2× the distance → ¼ the intensity**"
+        }
+      ],
+      "say": [
+        "[>] Filtration strips low-energy photons that only add dose. [>] Collimation restricts the beam, cutting scatter and dose.",
+        "[>] Inverse square: double the distance, a quarter the intensity."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "RD-1 · Physics and image quality",
+      "title": "What the beam does in tissue",
+      "big": true,
+      "cards": [
+        {
+          "head": "57%",
+          "body": "**Compton** scatter: most common, adds fog, lowers contrast"
+        },
+        {
+          "head": "27%",
+          "body": "**Photoelectric** absorption: makes the image; ∝ Z³, bone ~6.5× soft tissue"
+        },
+        {
+          "head": "7%",
+          "body": "**Coherent** scatter"
+        },
+        {
+          "head": "9%",
+          "body": "Pass through untouched"
+        }
+      ],
+      "trick": "Photoelectric paints the picture; Compton clouds it.",
+      "say": [
+        "[>] Compton, fifty-seven percent: fog. [>] Photoelectric, twenty-seven: the image.",
+        "Bone absorbs about six and a half times more: that's contrast. [*] Photoelectric paints; Compton clouds.",
+        "[>] Coherent, seven. [>] Nine pass straight through."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "RD-2 · Radiation biology and safety",
+      "title": "Deterministic versus stochastic",
+      "heads": [
+        "Feature",
+        "Deterministic",
+        "Stochastic"
+      ],
+      "rows": [
+        [
+          "Threshold",
+          "**Yes**",
+          "**None**"
+        ],
+        [
+          "Dose raises",
+          "**Severity**",
+          "**Probability**"
+        ],
+        [
+          "Examples",
+          "Xerostomia, ORN, cataracts",
+          "Cancer, heritable effects"
+        ]
+      ],
+      "trick": "Stochastic is a lottery: more dose buys more tickets, but the prize is the same.",
+      "say": [
+        "[>] Deterministic has a threshold; stochastic has none. [>] Dose raises severity in one, probability in the other.",
+        "[*] Stochastic is a lottery: more dose, more tickets, same prize. [>] Deterministic: xerostomia, osteoradionecrosis, cataracts. Stochastic: cancer."
+      ]
+    },
+    {
+      "type": "flow",
+      "kicker": "RD-2 · Radiation biology and safety",
+      "title": "Direct and indirect action",
+      "layout": "row",
+      "steps": [
+        "Photon hits water",
+        "Free radicals: **H· and OH·**",
+        "Radicals attack DNA",
+        "**Double-strand break**"
+      ],
+      "say": [
+        "Direct action hits the D-N-A itself. Indirect is the main one: [>] the photon splits water [>] into free radicals, [>] which attack the D-N-A.",
+        "[>] The critical lesion: the double-strand break."
+      ]
+    },
+    {
+      "type": "pyramid",
+      "kicker": "RD-2 · Radiation biology and safety",
+      "title": "Radiosensitivity",
+      "build": "up",
+      "levels": [
+        "Low: neurons, muscle cells",
+        "Middle: fibroblasts, salivary glands",
+        "High: marrow, basal mucosa, lymphoid"
+      ],
+      "say": [
+        "Fast-dividing, undifferentiated cells suffer most. [>] Most sensitive: marrow and basal mucosa. [>] Connective tissue sits in the middle. [>] Nerve and muscle barely notice."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "RD-2 · Radiation biology and safety",
+      "title": "Protection",
+      "items": [
+        "**Justification**: selection criteria, not routine timing",
+        "**Optimization** (ALARA): rectangular collimation, fast receptors",
+        "**Dose limits**: for staff, not patients",
+        "Operator ≥ **6 ft**, 90–135° to the beam; dosimeter if > 1 mSv/yr",
+        "ADA 2024: no routine thyroid collar or lead apron"
+      ],
+      "say": [
+        "[>] Justification: selection criteria. [>] Optimization: A-L-A-R-A. [>] Dose limits: staff, not patients.",
+        "[>] Stand six feet back, at ninety to one thirty-five degrees to the beam. [>] No routine thyroid collar or apron."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "RD-3 · Projection geometry",
+      "title": "Periapical errors",
+      "fig": "rdErrors",
+      "items": [
+        "A: Foreshortening, too short: **excessive** vertical angle",
+        "B: Elongation, too long: **insufficient** vertical angle",
+        "C: Overlapped contacts: wrong **horizontal** angle",
+        "D: Cone cut: beam not centered on the receptor",
+        "E: Crowns missing: receptor too **apical**",
+        "F: Blur: patient, tube head or receptor **moved**"
+      ],
+      "trick": "Too steep, too short. Too flat, too long.",
+      "say": [
+        "[>] Too much vertical angle foreshortens. [>] Too little elongates. [*] Too steep, too short; too flat, too long.",
+        "[>] Overlap: horizontal angle. [>] Cone cut: an off-center beam. [>] Missing crowns: receptor too apical. [>] Blur: motion."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "RD-3 · Projection geometry",
+      "title": "Paralleling versus bisecting",
+      "heads": [
+        "Technique",
+        "Setup",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Paralleling (UABSOD)",
+          "Receptor ∥ tooth, beam ⟂ both",
+          "**Least distortion**; long cone"
+        ],
+        [
+          "Bisecting angle",
+          "Beam ⟂ the bisector",
+          "True length; **crestal bone distorts**"
+        ],
+        [
+          "XCP holders",
+          "**Yellow** posterior, **blue** anterior",
+          "**Red** bitewing, **green** endo"
+        ]
+      ],
+      "say": [
+        "[>] Paralleling, the U-A-B way: receptor parallel to the tooth, beam perpendicular. Least distortion.",
+        "[>] Bisecting gives true length, but distorts the crestal bone. [>] Holders: yellow back, blue front, red bitewing, green endo."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "RD-4 · Anatomy and panoramic",
+      "title": "Maxillary anterior landmarks",
+      "fig": "rdMaxAnt",
+      "items": [
+        "C: Anterior nasal spine: **V-shaped radiopacity** at the midline",
+        "B: Incisive foramen: ovoid **radiolucency** between the central roots"
+      ],
+      "say": [
+        "[>] The anterior nasal spine: a white V at the midline. [>] The incisive foramen: a dark oval between the centrals."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "RD-4 · Anatomy and panoramic",
+      "title": "Maxillary molar landmarks",
+      "fig": "rdMaxMolar",
+      "items": [
+        "B: Zygomatic process: **J- or U-shaped** radiopacity over the molar roots",
+        "A: Maxillary sinus: radiolucency; its anterior wall + nasal floor = **Y line of Ennis**"
+      ],
+      "say": [
+        "[>] A white J or U over the molar roots: the zygomatic process. [>] Where the sinus wall meets the nasal floor: the Y line of Ennis."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "RD-4 · Anatomy and panoramic",
+      "title": "Mandibular landmarks",
+      "fig": "rdMand",
+      "items": [
+        "C: Mental foramen: radiolucency by the premolar apices; **intact lamina dura** = normal",
+        "A: Genial tubercles: radiopaque ring, lingual foramen in the middle",
+        "D: Mandibular canal: radiolucent band, two radiopaque borders"
+      ],
+      "say": [
+        "[>] The mental foramen can mimic a premolar lesion; an intact lamina dura says normal.",
+        "[>] Genial tubercles: a white ring. [>] The canal: a dark band, two white borders. Curved edges look whiter: the egg-shell effect."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "RD-4 · Anatomy and panoramic",
+      "title": "Panoramic errors",
+      "fig": "rdPano",
+      "items": [
+        "A: Chin down: **exaggerated smile**, front teeth blurred",
+        "C: Chin up: **flat or reverse** smile, palate over the roots",
+        "D: Tongue off the palate: **dark air shadow** over the maxillary apices"
+      ],
+      "trick": "Chin down, big smile. Chin up, frown.",
+      "say": [
+        "[>] Chin down: an exaggerated smile. [>] Chin up: flat or reverse. [*] Chin down, big smile; chin up, frown.",
+        "[>] Tongue off the palate: a dark shadow over the upper apices. Ghost images land opposite and higher."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A periapical shows the premolars much too short. What went wrong?",
+      "choices": [
+        "Too much vertical angulation",
+        "Too little vertical angulation",
+        "Wrong horizontal angulation",
+        "Receptor placed too apically"
+      ],
+      "answer": 0,
+      "why": "Excessive vertical angulation foreshortens. Too little elongates.",
+      "say": [
+        "Lightning round. The premolars look much too short. What went wrong?",
+        "Too much vertical angle. Too steep, too short."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "Which radiation effect has no threshold dose?",
+      "choices": [
+        "Xerostomia",
+        "Cataract",
+        "Osteoradionecrosis",
+        "Thyroid cancer"
+      ],
+      "answer": 3,
+      "why": "Cancer is stochastic: no threshold, and dose raises the probability, not the severity.",
+      "say": [
+        "Which effect has no threshold? Xerostomia, cataract, osteoradionecrosis, or thyroid cancer?",
+        "Thyroid cancer. It's stochastic; the other three are deterministic."
+      ]
+    }
+  ],
+  "outro": "That's radiology."
+}

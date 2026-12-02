@@ -1,0 +1,487 @@
+{
+  "id": "f1",
+  "title": "Fundamentals I",
+  "intro": "Fundamentals one. Proteins, membranes, genes, enzymes, hormones, fuel, immunity and tissues.",
+  "scenes": [
+    {
+      "type": "curves",
+      "kicker": "F1-1 · Biomolecules",
+      "title": "Oxygen curves: myoglobin versus hemoglobin",
+      "x": "pO₂ (mmHg)",
+      "y": "O₂ saturation (%)",
+      "curves": [
+        {
+          "label": "Myoglobin: one chain, hyperbolic",
+          "kind": "hyperbola",
+          "a": 5,
+          "b": 97
+        },
+        {
+          "label": "HbA: cooperative T → R, sigmoid",
+          "kind": "sigmoid",
+          "a": 26,
+          "b": 5
+        },
+        {
+          "label": "Right: ↑ H⁺, CO₂, 2,3-BPG, heat",
+          "kind": "sigmoid",
+          "a": 42,
+          "b": 5
+        },
+        {
+          "label": "Left: HbF, CO, cold, alkalosis",
+          "kind": "sigmoid",
+          "a": 14,
+          "b": 5
+        }
+      ],
+      "marks": [
+        {
+          "x": 26,
+          "label": "P50 of HbA: 26 mmHg"
+        }
+      ],
+      "trick": "Right shift = Release O₂ (lower affinity). Left shift = Latch on (higher affinity).",
+      "say": [
+        "[>] Myoglobin: a hyperbola. [>] Hemoglobin, cooperative: a sigmoid.",
+        "[>] Acid, carbon dioxide, B-P-G and heat shift it right. [>] Fetal hemoglobin, carbon monoxide and cold, left.",
+        "[*] Right means release; left, latch on."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "F1-1 · Biomolecules",
+      "title": "Collagen, from glycine to disease",
+      "cards": [
+        {
+          "head": "Gly-X-Y",
+          "body": "**Glycine** every third residue; three left-handed chains, one right-handed triple helix"
+        },
+        {
+          "head": "Vitamin C",
+          "body": "Prolyl and lysyl hydroxylases in the RER. None → **scurvy**: bleeding gums, poor healing"
+        },
+        {
+          "head": "Osteogenesis imperfecta",
+          "body": "Faulty **type I** collagen: fractures, blue sclerae, hearing loss, dentinogenesis imperfecta"
+        },
+        {
+          "head": "Types",
+          "body": "I bone, dentin, PDL (over 90%) · II cartilage · III reticular · IV basement membrane"
+        }
+      ],
+      "trick": "Type I = bONE · Type II = carTWOlage · Type IV = under the floor: the basement membrane",
+      "say": [
+        "[>] Collagen: glycine every third residue. [>] Its hydroxylases need vitamin C; without it, scurvy.",
+        "[>] Faulty type one collagen: osteogenesis imperfecta, blue sclerae, dentinogenesis imperfecta.",
+        "[>] [*] Type one, bone. Type four, under the floor: basement membrane."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "F1-2 · Cells and membranes",
+      "title": "Potassium runs the resting potential",
+      "items": [
+        "Nernst: **60 mV** per tenfold gradient (monovalent ion, 37 °C)",
+        "Rest ≈ −70 mV, near E(K⁺): the **K⁺ leak**; the pump adds only a few mV",
+        "Mild ↑ K⁺ → nearer threshold; **enough** → Na⁺ channels locked inactivated",
+        "↓ K⁺ → hyperpolarized, less excitable"
+      ],
+      "say": [
+        "[>] A tenfold gradient: sixty millivolts. [>] Rest sits near potassium's equilibrium potential, because potassium leaks; the pump adds little.",
+        "[>] The trap: a little extra potassium nears threshold, but enough locks the sodium channels inactivated, and muscles weaken. [>] Low potassium hyperpolarizes."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "F1-3 · Molecular biology and genetics",
+      "title": "Pedigrees and cancer genes",
+      "heads": [
+        "Pattern",
+        "Clue",
+        "Examples"
+      ],
+      "rows": [
+        [
+          "Autosomal dominant",
+          "Every generation; 50% per child",
+          "Huntington, Marfan"
+        ],
+        [
+          "Autosomal recessive",
+          "Skips; unaffected sib = carrier 2/3",
+          "Sickle cell, cystic fibrosis"
+        ],
+        [
+          "X-linked recessive",
+          "Males; **never father to son**",
+          "Hemophilia A, Duchenne"
+        ],
+        [
+          "Oncogene",
+          "**One hit**: the gas pedal",
+          "HER2, RAS, BCR-ABL"
+        ],
+        [
+          "Tumor suppressor",
+          "**Two hits**: the brakes",
+          "RB, p53, APC"
+        ]
+      ],
+      "say": [
+        "[>] Dominant: every generation. [>] Recessive skips; a healthy sibling of an affected child is a carrier two in three. [>] Ex-linked recessive: never father to son.",
+        "[>] Oncogenes need one hit. [>] Tumor suppressors, like R-B and P fifty-three, need two."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "F1-3 · Molecular biology and genetics",
+      "title": "DNA, the lac operon, the polymerases",
+      "items": [
+        "Chargaff: **A = T, G = C** (30% A → 30% T, 20% G, 20% C)",
+        "Lac operon fully on: **lactose there, glucose absent** (CAP–cAMP on)",
+        "Pol I rRNA · **Pol II mRNA** (α-amanitin) · Pol III tRNA, 5S"
+      ],
+      "trick": "RNA Pol I, II, III make rRNA, mRNA, tRNA: R-M-T, one-two-three",
+      "say": [
+        "[>] Chargaff: adenine matches thymine, guanine matches cytosine, so thirty percent adenine leaves twenty percent guanine. [>] The lac operon runs full with lactose and no glucose.",
+        "[>] [*] R-N-A polymerases one, two and three make R, M and T: ribosomal, messenger, transfer."
+      ]
+    },
+    {
+      "type": "curves",
+      "kicker": "F1-4 · Enzymes and hormones",
+      "title": "Michaelis-Menten and the inhibitors",
+      "x": "[Substrate]",
+      "y": "Velocity",
+      "curves": [
+        {
+          "label": "No inhibitor",
+          "kind": "hyperbola",
+          "a": 14,
+          "b": 90
+        },
+        {
+          "label": "Competitive: Km ↑, Vmax same",
+          "kind": "hyperbola",
+          "a": 40,
+          "b": 90
+        },
+        {
+          "label": "Noncompetitive: Vmax ↓, Km same",
+          "kind": "hyperbola",
+          "a": 14,
+          "b": 50
+        },
+        {
+          "label": "Uncompetitive: both ↓ (lithium)",
+          "kind": "hyperbola",
+          "a": 7,
+          "b": 50
+        }
+      ],
+      "marks": [
+        {
+          "x": 14,
+          "label": "Km = [S] at ½ Vmax"
+        }
+      ],
+      "trick": "Competitive: outnumber it with substrate and Vmax comes back; only Km rises",
+      "say": [
+        "[>] K-M: the substrate level at half V-max. Low K-M, tight binding.",
+        "[>] Competitive inhibitors, like malonate, raise K-M; [*] swamp them with substrate and V-max returns. [>] Noncompetitive cuts V-max. [>] Uncompetitive lithium cuts both.",
+        "Enzymes lower the activation energy, never delta G."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "F1-4 · Enzymes and hormones",
+      "title": "Receptors and second messengers",
+      "heads": [
+        "Receptor",
+        "Signal",
+        "Note"
+      ],
+      "rows": [
+        [
+          "Gs",
+          "Adenylyl cyclase → cAMP → PKA",
+          "Glucagon, epinephrine, ADH"
+        ],
+        [
+          "Gq",
+          "PLC → IP3 + DAG",
+          "IP3 frees ER Ca²⁺; DAG → PKC"
+        ],
+        [
+          "Tyrosine kinase",
+          "Insulin → **GLUT4** to the membrane",
+          "Muscle and fat"
+        ],
+        [
+          "JAK-STAT",
+          "Growth hormone, prolactin",
+          "Unlike insulin's receptor kinase"
+        ],
+        [
+          "Intracellular",
+          "Steroids, thyroid hormone",
+          "Change transcription"
+        ]
+      ],
+      "say": [
+        "[>] G-S raises cyclic A-M-P for protein kinase A. [>] G-Q makes I-P-three and D-A-G.",
+        "[>] Insulin: a tyrosine kinase. [>] Growth hormone: jack-stat. [>] Steroids and thyroid hormone: receptors inside the cell."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "F1-4 · Enzymes and hormones",
+      "title": "Steroids and the adrenal disorders",
+      "heads": [
+        "Disorder",
+        "Hormone",
+        "Clue"
+      ],
+      "rows": [
+        [
+          "Cushing",
+          "Cortisol ↑",
+          "Most often **iatrogenic**; moon face"
+        ],
+        [
+          "Conn",
+          "Aldosterone ↑",
+          "Hypertension, **low K⁺**"
+        ],
+        [
+          "Addison",
+          "Both ↓ (usually autoimmune)",
+          "ACTH ↑ → **oral pigmentation**"
+        ]
+      ],
+      "say": [
+        "Steroids begin in mitochondria: a P-four-fifty, with N-A-D-P-H and oxygen, cleaves cholesterol's side chain to make pregnenolone, the rate-limiting step.",
+        "[>] Too much cortisol, Cushing: usually iatrogenic. [>] Too much aldosterone, Conn: high pressure, low potassium. [>] Too little, Addison: high A-C-T-H darkens the mouth."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "F1-5 · Glucose and energy metabolism",
+      "title": "ATP bookkeeping",
+      "big": true,
+      "cards": [
+        {
+          "head": "2",
+          "body": "Net ATP from glycolysis (+ 2 NADH). Rate-limiting: **PFK-1** (on: AMP, fructose 2,6-BP)"
+        },
+        {
+          "head": "3 · 1 · 1",
+          "body": "NADH · FADH₂ · GTP per turn. Rate-limiting: **isocitrate dehydrogenase**"
+        },
+        {
+          "head": "2.5 · 1.5",
+          "body": "ATP per NADH · per FADH₂ (Complex II pumps no protons)"
+        },
+        {
+          "head": "32",
+          "body": "ATP per glucose; 30 with the glycerol 3-phosphate shuttle. Cyanide blocks Complex IV"
+        }
+      ],
+      "trick": "PDH's five coenzymes: Tender Loving Care For Nancy = TPP, lipoic acid, CoA, FAD, NAD⁺",
+      "say": [
+        "[>] Glycolysis nets two A-T-P, paced by P-F-K-one. [>] Per cycle turn: three N-A-D-H, one F-A-D-H-two, one G-T-P.",
+        "[>] Each N-A-D-H is worth two and a half; F-A-D-H-two, one and a half. [>] About thirty-two a glucose.",
+        "[*] P-D-H's coenzymes: tender loving care for Nancy."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "F1-6 · Innate immunity",
+      "title": "Complement meets at C3",
+      "cards": [
+        {
+          "head": "C3",
+          "body": "All three pathways meet here: alternative (usually first), lectin, classical"
+        },
+        {
+          "head": "C3b",
+          "body": "**Opsonizes**; builds the C5 convertase"
+        },
+        {
+          "head": "C3a, C5a",
+          "body": "Anaphylatoxins: leaky vessels, mast cells; **C5a calls neutrophils**"
+        },
+        {
+          "head": "C5b–C9",
+          "body": "Membrane attack complex. Missing C5–C9 → recurrent **Neisseria**"
+        },
+        {
+          "head": "C1 inhibitor missing",
+          "body": "**Hereditary angioedema**: low C4, bradykinin, swelling after dental work; antihistamines fail"
+        }
+      ],
+      "say": [
+        "[>] Every complement pathway meets at C-three. [>] C-three-b opsonizes. [>] C-three-a and C-five-a inflame.",
+        "[>] C-five to nine punch holes; missing them, think Neisseria. [>] No C-one inhibitor: hereditary angioedema, swelling after dental work."
+      ]
+    },
+    {
+      "type": "flow",
+      "kicker": "F1-6 · Innate immunity",
+      "title": "Leukocyte extravasation",
+      "layout": "row",
+      "steps": [
+        "Rolling: selectins",
+        "Activation: chemokines (CXCL8)",
+        "Tight binding: LFA-1 → ICAM-1",
+        "Diapedesis",
+        "Chemotaxis"
+      ],
+      "trick": "Selectins Slow them; Integrins Immobilize them. Neutrophils arrive first.",
+      "say": [
+        "[>] Selectins roll, [>] chemokines activate, [>] integrins stick: L-F-A-one grabs I-CAM-one.",
+        "[>] Squeeze through, [>] follow the gradient. [*] Selectins slow, integrins immobilize."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "F1-7 · Adaptive immunity",
+      "title": "CD4 helper subsets",
+      "heads": [
+        "Subset",
+        "Made under",
+        "Secretes",
+        "Job"
+      ],
+      "rows": [
+        [
+          "Th1",
+          "IL-12",
+          "**IFN-γ**",
+          "Macrophages, CD8 T cells"
+        ],
+        [
+          "Th2",
+          "IL-4",
+          "IL-4, IL-5, IL-13",
+          "IgE, eosinophils: helminths"
+        ],
+        [
+          "Th17",
+          "TGF-β + IL-6 (IL-23)",
+          "**IL-17**",
+          "Neutrophils: bacteria, fungi"
+        ],
+        [
+          "Treg",
+          "TGF-β + IL-2; **FoxP3**",
+          "TGF-β, IL-10",
+          "Tolerance"
+        ],
+        [
+          "Tfh",
+          "IL-6, IL-21",
+          "IL-21, IL-6",
+          "Germinal centers, antibody"
+        ]
+      ],
+      "say": [
+        "Know this chart. [>] T-H-one: interferon gamma, for macrophages. [>] T-H-two: I-L-four, five and thirteen, for I-G-E and eosinophils.",
+        "[>] T-H-seventeen: I-L-seventeen, for neutrophils. [>] T-regs need fox-P-three and make T-G-F beta and I-L-ten. [>] T-F-H run germinal centers."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "F1-7 · Adaptive immunity",
+      "title": "MHC, signal two and the isotypes",
+      "cards": [
+        {
+          "head": "MHC I → CD8",
+          "body": "All nucleated cells; cytosolic peptides: proteasome → **TAP** → ER"
+        },
+        {
+          "head": "MHC II → CD4",
+          "body": "APCs; engulfed peptides: invariant chain → **CLIP** → HLA-DM swaps it"
+        },
+        {
+          "head": "Signal 2",
+          "body": "**B7–CD28**, after TCR + peptide–MHC; IL-2 is signal 3. No signal 2 = anergy"
+        },
+        {
+          "head": "Isotypes",
+          "body": "IgM pentamer, first · **IgG crosses the placenta** · secretory IgA dimer in saliva"
+        }
+      ],
+      "trick": "Rule of 8: MHC I × CD8 = 8, MHC II × CD4 = 8",
+      "say": [
+        "[>] M-H-C one shows inside peptides to C-D-eight. [>] M-H-C two shows engulfed ones to C-D-four, once H-L-A-D-M swaps out CLIP. [*] One times eight, two times four.",
+        "[>] No B-seven on C-D-twenty-eight: anergy. [>] Only I-G-G crosses the placenta."
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "kicker": "F1-8 · Tolerance and hypersensitivity",
+      "title": "Hypersensitivity, types I to IV",
+      "word": "ACID",
+      "items": [
+        "Anaphylactic (I): IgE, mast cells, minutes; latex",
+        "Cytotoxic (II): IgG on cells; Rh disease, pemphigus",
+        "Immune complex (III): SLE, serum sickness, Arthus",
+        "Delayed (IV): T cells, 24–72 h; nickel, glove accelerators"
+      ],
+      "say": [
+        "[>] Anaphylactic: I-G-E on mast cells, minutes; latex. [>] Cytotoxic: antibody on cells; R-H disease, pemphigus.",
+        "[>] Immune complex: lupus, serum sickness. [>] Delayed: T cells, days; nickel. Penicillin does all four."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "F1-9 · Human tissues",
+      "title": "Junctions, oral epithelium, salivary ducts",
+      "items": [
+        "Desmosome: keratin spot weld, cell to cell → **pemphigus**",
+        "Hemidesmosome: cell to basal lamina → **pemphigoid**",
+        "Attached gingiva, hard palate: **keratinized**; cheek, floor of mouth: not",
+        "Striated duct reabsorbs Na⁺, Cl⁻ → saliva leaves **hypotonic**"
+      ],
+      "trick": "Hemi = half a desmosome: one cell, bolted down to the basal lamina",
+      "say": [
+        "[>] Desmosomes weld cell to cell: pemphigus. [>] [*] Hemidesmosomes, half a weld, bolt cells to the basal lamina: pemphigoid.",
+        "[>] Gingiva and hard palate: keratinized. The cheek: not. [>] Striated ducts pull out salt, so saliva leaves hypotonic."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "Equal concentrations, each impermeant unless noted. Which draws the most water across a cell membrane?",
+      "choices": [
+        "Glucose",
+        "NaCl",
+        "MgCl₂",
+        "A solute with a reflection coefficient of 0"
+      ],
+      "answer": 2,
+      "why": "Osmotic pressure counts particles: MgCl₂ gives 3, NaCl 2, glucose 1. A reflection coefficient of 0 crosses freely and pulls no water.",
+      "say": [
+        "Lightning round. Which pulls the most water: glucose, sodium chloride, magnesium chloride, or a solute with a reflection coefficient of zero?",
+        "Magnesium chloride, three particles. A freely crossing solute pulls nothing."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "An Rh-negative mother carries her second Rh-positive baby, whose red cells are being destroyed. Which antibody crossed the placenta?",
+      "choices": [
+        "IgM",
+        "IgG",
+        "IgA",
+        "IgE"
+      ],
+      "answer": 1,
+      "why": "Her first anti-RhD was IgM, which can't cross. Memory B cells switched to IgG, which can. RhoGAM prevents the first sensitization.",
+      "say": [
+        "R-H negative mother, second R-H positive baby, fetal red cells breaking down. Which antibody crossed? Is it I-G-M, I-G-G, I-G-A or I-G-E?",
+        "I-G-G. Her first anti-D was I-G-M, which can't cross. Rho-gam prevents it."
+      ]
+    }
+  ]
+}

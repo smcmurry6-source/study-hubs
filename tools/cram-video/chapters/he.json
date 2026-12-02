@@ -1,0 +1,434 @@
+{
+  "id": "he",
+  "title": "Heme & Endo",
+  "intro": "Heme and endo. The adrenal, thyroid and parathyroid, diabetes drugs, reproduction and the blood cancers.",
+  "scenes": [
+    {
+      "type": "flow",
+      "kicker": "HE-1 · Axes and feedback",
+      "title": "Negative feedback, and reading the labs",
+      "layout": "cycle",
+      "steps": [
+        "Hypothalamus: CRH",
+        "Anterior pituitary: ACTH",
+        "Adrenal cortex: cortisol",
+        "Cortisol shuts off CRH and ACTH"
+      ],
+      "trick": "Gland fails: the two hormones move Opposite. Pituitary fails: the Same way.",
+      "say": [
+        "[>] C-R-H, [>] then A-C-T-H, [>] then cortisol, [>] which shuts the top down.",
+        "[*] Gland fails: the two hormones move opposite. Pituitary fails: the same way."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "HE-1 · Steroids in the chair",
+      "title": "Long-term steroids, adrenal crisis",
+      "big": true,
+      "cards": [
+        {
+          "head": "20 mg × 3 wk",
+          "body": "Prednisone at about this or more: assume a **suppressed axis**. Usual morning dose, morning visit"
+        },
+        {
+          "head": "Crisis",
+          "body": "After a long surgery, infection or missed dose: hypotension, confusion, abdominal pain, shock"
+        },
+        {
+          "head": "100 mg",
+          "body": "**Hydrocortisone** IV or IM; call 911, supine with legs up, oxygen, vitals"
+        }
+      ],
+      "say": [
+        "[>] Twenty milligrams of prednisone a day for three weeks: assume a sleeping axis.",
+        "[>] Stress or a missed dose brings a crisis: low pressure, confusion, shock. [>] Lay them flat, legs up, oxygen, nine-one-one, and one hundred milligrams of hydrocortisone."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "HE-1 · The adrenal",
+      "title": "Cushing, Addison, Conn",
+      "heads": [
+        "Disorder",
+        "Labs",
+        "Clue"
+      ],
+      "rows": [
+        [
+          "Cushing, ACTH high",
+          "Pituitary adenoma or ectopic (small cell)",
+          "Moon face, striae, high glucose"
+        ],
+        [
+          "Cushing, ACTH low",
+          "Adrenal tumor or steroid pills",
+          "Pills: the commonest cause"
+        ],
+        [
+          "Addison (primary)",
+          "Cortisol, aldosterone ↓; ACTH ↑",
+          "Skin and **oral pigment**; Na⁺ ↓, K⁺ ↑"
+        ],
+        [
+          "Secondary insufficiency",
+          "ACTH ↓; aldosterone spared",
+          "No pigmentation"
+        ],
+        [
+          "Conn",
+          "Aldosterone ↑, renin ↓",
+          "Hypertension, low K⁺"
+        ]
+      ],
+      "trick": "Cortex, outside in, G-F-R: Glomerulosa salt, Fasciculata sugar, Reticularis sex.",
+      "say": [
+        "[>] Cushing with high A-C-T-H: pituitary or ectopic. [>] With low: an adrenal tumor, or steroid pills, the usual cause.",
+        "[>] Addison: high A-C-T-H and pigmented gums. [>] Pituitary failure: no pigment. [>] Conn: high aldosterone, low renin.",
+        "[*] And the cortex, outside in: salt, sugar, sex."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "HE-1 · Pituitary",
+      "title": "Growth hormone and the pituitary",
+      "items": [
+        "GH → **IGF-1** (liver); excess after the plates fuse = acromegaly",
+        "Acromegaly: **Class III** jaw, new diastemas, macroglossia",
+        "Confirm: GH **fails to fall** after an oral glucose load",
+        "Prolactinoma: most common functioning adenoma → dopamine agonist",
+        "Macroadenoma on the optic chiasm → **bitemporal hemianopsia**"
+      ],
+      "say": [
+        "[>] Too much growth hormone in an adult is acromegaly: [>] a Class Three jaw, new gaps, a big tongue. [>] Confirm: it won't fall after glucose.",
+        "[>] Prolactinoma is the commonest functioning adenoma. [>] A big one on the chiasm: bitemporal hemianopsia."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "HE-2 · Thyroid",
+      "title": "Graves versus Hashimoto",
+      "heads": [
+        "Feature",
+        "Graves (hyper)",
+        "Hashimoto (hypo)"
+      ],
+      "rows": [
+        [
+          "Antibody",
+          "Stimulates the TSH receptor",
+          "Anti-TPO, lymphocytes"
+        ],
+        [
+          "Labs",
+          "TSH ↓, free T4 ↑",
+          "TSH ↑, free T4 ↓"
+        ],
+        [
+          "Mouth",
+          "Early eruption",
+          "Macroglossia; slow eruption and healing"
+        ],
+        [
+          "In the chair",
+          "Go easy on epinephrine; thyroid storm",
+          "Sensitive to sedatives, opioids"
+        ]
+      ],
+      "say": [
+        "[>] Graves stimulates the T-S-H receptor; Hashimoto destroys the gland. [>] Graves: T-S-H low, T-four high; Hashimoto, the reverse.",
+        "[>] Hypothyroid: a big tongue, slow healing. [>] Uncontrolled hyperthyroid: easy on the epinephrine; watch for storm."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "HE-2 · Thyroid drugs",
+      "title": "Thyroid drugs",
+      "cards": [
+        {
+          "head": "Levothyroxine",
+          "body": "Empty stomach, apart from calcium and iron. TSH still high = dose too low. Raises warfarin's effect"
+        },
+        {
+          "head": "Methimazole",
+          "body": "First line; blocks TPO. **Agranulocytosis**: fever, sore throat, mouth ulcers → stop, blood count"
+        },
+        {
+          "head": "Propylthiouracil",
+          "body": "First trimester and thyroid storm; also blocks T4 → T3. Liver failure warning"
+        },
+        {
+          "head": "Radioactive iodine",
+          "body": "**Never in pregnancy**; hypothyroidism usually follows"
+        }
+      ],
+      "trick": "PTU for the Pregnant first Trimester (and the storm); methimazole for the rest.",
+      "say": [
+        "[>] Levothyroxine: empty stomach, away from calcium and iron; titrate by T-S-H. [>] Methimazole is first line; fever and a sore throat mean agranulocytosis.",
+        "[>] [*] P-T-U for the first trimester and storm. [>] Radioactive iodine: never in pregnancy."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "HE-2 · Parathyroid",
+      "title": "Parathyroid by the labs",
+      "heads": [
+        "Disorder",
+        "Ca²⁺ / PO₄ / PTH",
+        "Clue"
+      ],
+      "rows": [
+        [
+          "Primary hyperparathyroidism",
+          "↑ / ↓ / ↑",
+          "Adenoma; lost lamina dura, brown tumors"
+        ],
+        [
+          "Secondary hyperparathyroidism",
+          "↓ or normal / ↑ / ↑",
+          "Chronic kidney disease"
+        ],
+        [
+          "Hypoparathyroidism",
+          "↓ / ↑ / ↓",
+          "After thyroidectomy; Chvostek, Trousseau"
+        ],
+        [
+          "Pseudohypoparathyroidism",
+          "↓ / ↑ / ↑",
+          "PTH resistance; short 4th, 5th metacarpals"
+        ]
+      ],
+      "trick": "Primary hyperparathyroidism: stones, bones, groans.",
+      "say": [
+        "[>] Primary: calcium high, phosphate low, P-T-H high, usually one adenoma. [*] Stones, bones, groans, and no lamina dura.",
+        "[>] Secondary: kidney failure. [>] After thyroid surgery, calcium and P-T-H both fall. [>] Pseudo: P-T-H high, but ignored."
+      ]
+    },
+    {
+      "type": "flow",
+      "kicker": "HE-3 · The pancreas",
+      "title": "How glucose releases insulin",
+      "layout": "row",
+      "steps": [
+        "Glucose in (GLUT2)",
+        "ATP rises",
+        "K-ATP channel shuts",
+        "Depolarization: Ca²⁺ in",
+        "Insulin out"
+      ],
+      "say": [
+        "[>] Glucose enters, [>] A-T-P rises, [>] the potassium channel shuts, [>] calcium rushes in, [>] and insulin comes out.",
+        "C-peptide marks your own insulin: low in type one."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "HE-3 · Diabetes drugs",
+      "title": "Diabetes drugs by what they do",
+      "heads": [
+        "Class",
+        "Lows alone?",
+        "Know"
+      ],
+      "rows": [
+        [
+          "Metformin",
+          "No",
+          "First line; B12 ↓, lactic acidosis"
+        ],
+        [
+          "Sulfonylureas, meglitinides",
+          "Yes",
+          "Close K-ATP; weight gain"
+        ],
+        [
+          "Insulin",
+          "Yes",
+          "Weight gain, low K⁺"
+        ],
+        [
+          "GLP-1 agonists",
+          "No",
+          "Weight loss; thyroid C-cell warning"
+        ],
+        [
+          "SGLT2 inhibitors",
+          "No",
+          "Genital yeast infections, UTIs"
+        ],
+        [
+          "Thiazolidinediones",
+          "No",
+          "Edema, **heart failure**"
+        ]
+      ],
+      "trick": "Adds or releases insulin → lows and weight gain. Everything else: no lows alone.",
+      "say": [
+        "[>] Metformin: first line, no lows, watch B-twelve. [>] Sulfonylureas and [>] insulin: [*] lows and weight gain.",
+        "[>] G-L-P-one agonists: weight loss, a thyroid C-cell warning. [>] S-G-L-T-two inhibitors: yeast infections. [>] Thiazolidinediones: heart failure."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "HE-3 · Diabetes in the chair",
+      "title": "Diabetes numbers",
+      "big": true,
+      "cards": [
+        {
+          "head": "6.5%",
+          "body": "HbA1c for diabetes (fasting 126, OGTT 200); prediabetes 5.7–6.4%"
+        },
+        {
+          "head": "< 7%",
+          "body": "HbA1c goal. Periodontitis link runs both ways; poor control → more implant failure"
+        },
+        {
+          "head": "15–20 g",
+          "body": "Fast sugar by mouth for a low if awake (glucose, not table sugar, on acarbose)"
+        },
+        {
+          "head": "1 mg",
+          "body": "**Glucagon** IM or subcutaneously if unconscious; nothing by mouth; call 911"
+        }
+      ],
+      "say": [
+        "[>] Diabetes is an A-one-C of six point five or more; [>] control, under seven.",
+        "The classic setup: insulin or a sulfonylurea, and no breakfast. [>] Awake: fifteen to twenty grams of sugar by mouth. [>] Out cold: one milligram of glucagon, and nine-one-one."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "HE-4 · Reproduction",
+      "title": "Reproductive hormones and drugs",
+      "cards": [
+        {
+          "head": "hCG",
+          "body": "Rescues the corpus luteum. Placenta makes hCG, hPL, progesterone, estriol: **not oxytocin**"
+        },
+        {
+          "head": "Prolactin vs oxytocin",
+          "body": "Prolactin makes milk; oxytocin ejects it (myoepithelial cells)"
+        },
+        {
+          "head": "Two cells",
+          "body": "LH → theca → androgens; FSH → granulosa → aromatase → estradiol"
+        },
+        {
+          "head": "Tamoxifen vs raloxifene",
+          "body": "Both block breast and raise clot risk. Tamoxifen stimulates the uterus; raloxifene builds bone"
+        },
+        {
+          "head": "Leuprolide, finasteride",
+          "body": "Continuous GnRH shuts LH and FSH down; finasteride blocks DHT (BPH)"
+        },
+        {
+          "head": "Mouth and prostate",
+          "body": "Pregnancy: gingivitis, pyogenic granuloma. BPH: transition zone; cancer: peripheral zone, PSA"
+        }
+      ],
+      "trick": "Prolactin Produces the milk; Oxytocin sends it Out.",
+      "say": [
+        "[>] H-C-G rescues the corpus luteum; the placenta never makes oxytocin. [>] [*] Prolactin produces milk; oxytocin sends it out.",
+        "[>] L-H drives theca, F-S-H drives granulosa aromatase. [>] Tamoxifen and raloxifene both clot; only tamoxifen stimulates the uterus. [>] Continuous leuprolide shuts the gonads down.",
+        "[>] Pregnancy: gingivitis and pyogenic granuloma."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "HE-5 · Leukemias",
+      "title": "The four leukemias",
+      "heads": [
+        "Type",
+        "Who",
+        "Hallmark"
+      ],
+      "rows": [
+        [
+          "AML",
+          "Adults",
+          "Auer rods; APL t(15;17): DIC, ATRA"
+        ],
+        [
+          "ALL",
+          "Children",
+          "Lymphoblasts, never Auer rods"
+        ],
+        [
+          "CML",
+          "Adults",
+          "t(9;22) BCR-ABL1 → imatinib"
+        ],
+        [
+          "CLL",
+          "Over 70",
+          "Small B cells, smudge cells"
+        ]
+      ],
+      "say": [
+        "Acute means twenty percent or more blasts. [>] A-M-L: adults, Auer rods; A-P-L brings D-I-C. [>] A-L-L: children, never Auer rods.",
+        "[>] C-M-L: nine twenty-two, imatinib. [>] C-L-L: over seventy, smudge cells."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "HE-5 · Lymphomas and myeloma",
+      "title": "Lymphomas and myeloma",
+      "cards": [
+        {
+          "head": "Hodgkin",
+          "body": "Reed-Sternberg cells; central nodes, spreads contiguously; curable"
+        },
+        {
+          "head": "Burkitt",
+          "body": "t(8;14) MYC, starry sky; endemic African **jaw** tumor of children, EBV"
+        },
+        {
+          "head": "MALT lymphoma",
+          "body": "Chronic inflammation: H. pylori, **Sjögren**, Hashimoto. The one dentists see most"
+        },
+        {
+          "head": "Myeloma: CRAB",
+          "body": "Calcium ↑, Renal damage, Anemia, Bone: **punched-out** skull and jaws; M-spike"
+        }
+      ],
+      "trick": "Myeloma is a CRAB: Calcium, Renal, Anemia, Bone.",
+      "say": [
+        "[>] Hodgkin: Reed-Sternberg cells, spreading node to node. [>] Burkitt: eight fourteen, starry sky, a child's jaw. [>] Malt lymphoma follows Sjögren.",
+        "[>] [*] Myeloma is a crab: calcium, renal, anemia, bone, punched out in the jaws."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A smooth, beefy red, painful tongue, numb feet and a macrocytic anemia with hypersegmented neutrophils. Which deficiency is most likely?",
+      "choices": [
+        "Iron",
+        "Folate",
+        "Vitamin B12",
+        "Vitamin C"
+      ],
+      "answer": 2,
+      "why": "Macrocytic plus numbness: B12, often pernicious anemia. Folate spares the nerves; iron deficiency is microcytic.",
+      "say": [
+        "Lightning round. A beefy red, sore tongue, numb feet, big red cells. Which deficiency?",
+        "B-twelve, often pernicious anemia. Folate spares the nerves, and iron deficiency is microcytic."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "New spongy gingival enlargement that bleeds easily, palatal petechiae and pale mucosa. What is the best next step?",
+      "choices": [
+        "Scaling and root planing, recheck in a month",
+        "Chlorhexidine rinse and better home care",
+        "CBC with differential and prompt referral",
+        "Gingivectomy"
+      ],
+      "answer": 2,
+      "why": "Marrow failure plus infiltration: think leukemia. A dentist may be the first to notice.",
+      "say": [
+        "Swollen, bleeding gums, palatal petechiae, pale mucosa. What's your next step?",
+        "A C-B-C with differential, and refer. Think leukemia."
+      ]
+    }
+  ],
+  "outro": "Keep your feedback negative."
+}

@@ -1,0 +1,238 @@
+{
+  "id": "mg",
+  "title": "MSK & GI",
+  "intro": "M-S-K and G-I. Gut hormones and anatomy, the liver patient, bone, joints and skin.",
+  "scenes": [
+    {
+      "type": "table", "kicker": "MG-1 · GI physiology", "title": "The GI hormones",
+      "heads": ["Hormone", "Cell · trigger", "Does"],
+      "rows": [
+        ["Gastrin", "G cells (antrum) · peptides, stretch", "↑ Acid; shut off by acid (somatostatin)"],
+        ["CCK", "I cells · fat, protein", "GB contracts, ↑ enzymes, slows emptying"],
+        ["Secretin", "S cells · duodenal pH < 4.5", "Pancreatic **HCO₃⁻** (CFTR); ↓ acid"],
+        ["GIP, GLP-1", "K, L cells · glucose, fat, amino acids", "↑ Insulin; GLP-1 slows emptying, appetite"],
+        ["Motilin", "M cells · fasting, every ~90 min", "Drives the MMC; erythromycin mimics it"]
+      ],
+      "trick": "Secretin = baking soda (HCO₃⁻); CCK = gallbladder squeeze; Motilin = moves the fasting gut",
+      "say": [
+        "[>] Gastrin drives acid. [>] C-C-K squeezes the gallbladder. [>] [*] Secretin sends bicarbonate, like baking soda.",
+        "[>] G-I-P and G-L-P-one raise insulin. [>] Motilin sweeps the fasting gut."
+      ]
+    },
+    {
+      "type": "mnemonic", "kicker": "MG-1 · Gastric acid", "title": "What turns the parietal cell on",
+      "word": "AGH",
+      "items": [
+        "ACh: vagus, M3 (the cephalic phase is vagal)",
+        "Gastrin: G cells, CCK-B receptor",
+        "Histamine: H2, cAMP; potentiates the other two"
+      ],
+      "phrase": "Acid Gets Higher",
+      "say": [
+        "[>] Acetylcholine, [>] gastrin and [>] histamine turn on the acid pump; histamine boosts the other two. [*] Acid gets higher.",
+        "A P-P-I blocks the pump itself."
+      ]
+    },
+    {
+      "type": "bullets", "kicker": "MG-1 · Motility, absorption, secretion", "title": "Moving, absorbing, secreting",
+      "items": [
+        "Segmentation squeezes **mid-bolus** and mixes; peristalsis propels",
+        "Meissner = secretion; Auerbach (between muscle layers) = motility",
+        "Villi: small intestine only. Long-chain fat → chylomicrons → **lymph**",
+        "Saliva: isotonic → **hypotonic**; nerves only, both divisions stimulate",
+        "Vomiting: hypochloremic **alkalosis**; diarrhea: hyperchloremic **acidosis**",
+        "Liver makes albumin and clotting factors, **not factor VIII**"
+      ],
+      "trick": "Meissner = Mucosal (secretion); Auerbach = Action (motility).",
+      "say": [
+        "[>] Segmentation mixes; peristalsis propels. [>] [*] Meissner, mucosal; Auerbach, action. [>] Only the small intestine has villi.",
+        "[>] Saliva leaves hypotonic, under nerves alone. [>] Vomiting brings alkalosis, diarrhea acidosis. [>] The liver makes no factor eight."
+      ]
+    },
+    {
+      "type": "table", "kicker": "MG-2 · GI anatomy", "title": "Foregut, midgut, hindgut",
+      "heads": ["Region", "Artery", "Extent", "Pain"],
+      "rows": [
+        ["Foregut", "Celiac", "Esophagus → major duodenal papilla", "Epigastric"],
+        ["Midgut", "SMA", "→ proximal ⅔ of transverse colon", "Umbilical (T10)"],
+        ["Hindgut", "IMA", "→ anal canal above pectinate line", "Suprapubic"]
+      ],
+      "say": [
+        "[>] Celiac: foregut, to the major papilla. [>] S-M-A: midgut, umbilical pain. [>] I-M-A: hindgut, suprapubic.",
+        "Appendicitis starts at the umbilicus, then moves to McBurney's point."
+      ]
+    },
+    {
+      "type": "cards", "kicker": "MG-2 · Anastomoses", "title": "Arterial links and portal-caval shunts",
+      "cards": [
+        { "head": "Celiac ↔ SMA", "body": "Pancreaticoduodenal arteries around the pancreatic head: the **only** link" },
+        { "head": "SMA ↔ IMA", "body": "Marginal artery; the **splenic flexure** is the watershed, first to go ischemic" },
+        { "head": "Esophagus", "body": "Left gastric ↔ esophageal veins to the azygos: **esophageal varices**" },
+        { "head": "Umbilicus", "body": "Paraumbilical ↔ superficial epigastric: **caput medusae**" },
+        { "head": "Rectum", "body": "Superior rectal ↔ middle and inferior rectal: rectal varices. Portal vein lies in front of the IVC" }
+      ],
+      "say": [
+        "[>] The pancreaticoduodenals: the only celiac to S-M-A link. [>] The marginal artery: S-M-A to I-M-A; the splenic flexure is the watershed.",
+        "Portal hypertension opens [>] esophageal varices, [>] caput medusae [>] and rectal varices."
+      ]
+    },
+    {
+      "type": "flow", "kicker": "MG-2 · The biliary tree", "title": "Where the gallstone sits", "layout": "col",
+      "steps": ["Cystic duct: colic, cholecystitis, no jaundice", "Common bile duct: obstructive jaundice", "Ampulla of Vater: jaundice + pancreatitis"],
+      "say": [
+        "[>] A cystic duct stone: no jaundice. [>] Common bile duct: jaundice. [>] At the ampulla: jaundice and pancreatitis."
+      ]
+    },
+    {
+      "type": "bullets", "kicker": "MG-2 · Abdominal wall", "title": "Abdominal wall and diaphragm",
+      "items": [
+        "Below the **arcuate line**: only transversalis fascia behind the rectus",
+        "Direct hernia: **medial** to the inferior epigastrics (Hesselbach triangle)",
+        "Indirect hernia: **lateral**, through the deep ring (congenital)",
+        "Dermatomes: T10 = **umbilicus**",
+        "IVC T8 · esophagus T10 · aorta T12"
+      ],
+      "trick": "I 8, 10 Eggs, At 12: IVC T8, Esophagus T10, Aorta T12",
+      "say": [
+        "[>] Below the arcuate line, only transversalis fascia backs the rectus. [>] Medial is direct, [>] lateral indirect: M-Ds don't lie.",
+        "[>] T-ten, the umbilicus. [>] [*] And the diaphragm: I ate ten eggs at twelve."
+      ]
+    },
+    {
+      "type": "cards", "kicker": "MG-3 · The liver patient in the chair", "title": "Liver disease in the chair",
+      "cards": [
+        { "head": "Look", "body": "Jaundice (soft palate, sclera), petechiae, fetor hepaticus, smooth tongue. **Lichen planus**: ask about hep C" },
+        { "head": "Before surgery", "body": "Check **PT/INR** (clotting factors) and **platelets** (the spleen holds them); local hemostasis" },
+        { "head": "Drugs", "body": "Lower doses of what the liver clears (amides, sedatives). Avoid erythromycin, tetracyclines, NSAIDs" },
+        { "head": "Acetaminophen", "body": "~46% of acute liver failure. ≤ 2 g/day in cirrhosis; N-acetylcysteine best within 8–10 h" }
+      ],
+      "say": [
+        "[>] Lichen planus? Ask about hepatitis C. [>] Before surgery, check the I-N-R and platelets.",
+        "[>] Lower doses; no erythromycin or tetracyclines. [>] Acetaminophen, the one to fear: two grams a day at most."
+      ]
+    },
+    {
+      "type": "table", "kicker": "MG-3 · Viral hepatitis", "title": "Hepatitis A to E",
+      "heads": ["Virus", "Spread", "Chronic?", "Know"],
+      "rows": [
+        ["A", "Fecal-oral", "No", "Vaccine; clears in weeks"],
+        ["B", "Blood, sex, birth", "Adults 4–10%", "Vaccine; ~1.5% of dental patients"],
+        ["C", "Blood (IV drugs)", "Most (75–85%)", "No vaccine; curable; lichen planus"],
+        ["D", "Blood", "Only with B", "Needs HBsAg; B vaccine prevents it"],
+        ["E", "Fecal-oral (water)", "No", "Up to 25% die in pregnancy"]
+      ],
+      "trick": "The vowels hit the bowels: A and E spread fecal-oral, and never go chronic.",
+      "say": [
+        "[>] A: fecal-oral. [>] B: blood; vaccinate the whole team. [>] C: mostly chronic, no vaccine. [>] D needs B. [>] E: deadly in pregnancy.",
+        "[*] The vowels hit the bowels."
+      ]
+    },
+    {
+      "type": "bullets", "kicker": "MG-3 · GI drugs and disease", "title": "Acid drugs, antiemetics, reflux, Crohn",
+      "items": [
+        "PPIs block the pump: 30 min before a meal; long-term **B12** and Mg ↓",
+        "Antacids **chelate** tetracyclines: 4 h before or 2 h after",
+        "D2 blockers: **extrapyramidal** effects, NMS; ondansetron: long QT",
+        "GERD: erosion of the **palatal** surfaces of maxillary teeth",
+        "Crohn: transmural, skip lesions; oral **cobblestoning** may come first"
+      ],
+      "say": [
+        "[>] P-P-Is before meals. [>] Antacids bind tetracyclines. [>] Dopamine-blocking antiemetics bring dystonia; ondansetron, a long Q-T.",
+        "[>] Reflux erodes the palatal surfaces of upper teeth. [>] Crohn's cobblestoning can come before gut symptoms."
+      ]
+    },
+    {
+      "type": "cards", "kicker": "MG-4 · Bone drugs", "title": "Bone drugs and MRONJ",
+      "cards": [
+        { "head": "Bisphosphonates", "body": "Bind bone; block **FPP synthase**; the osteoclast dies. Stay for years. Oral: upright 30 min" },
+        { "head": "Denosumab", "body": "Antibody to **RANKL**; wears off, so stopping it brings rebound bone loss" },
+        { "head": "Teriparatide", "body": "Intermittent PTH: **anabolic**; the osteoporosis drug **not linked to MRONJ**" },
+        { "head": "RANKL and OPG", "body": "Osteoblasts make RANKL; OPG is its decoy. PTH acts through osteoblasts (osteoclasts lack its receptor)" }
+      ],
+      "say": [
+        "[>] Bisphosphonates kill osteoclasts and stay in bone for years. [>] Denosumab blocks rank ligand and wears off. [>] Teriparatide builds bone, with no jaw osteonecrosis link.",
+        "[>] Osteoblasts make rank ligand, and P-T-H works through them."
+      ]
+    },
+    {
+      "type": "table", "kicker": "MG-4 · Bone disorders", "title": "Bone disorders with oral signs",
+      "heads": ["Disorder", "Defect", "Mouth and more"],
+      "rows": [
+        ["Osteogenesis imperfecta", "Type I collagen", "Blue sclerae, dentinogenesis imperfecta"],
+        ["Achondroplasia", "FGFR3 gain", "Short limbs; endochondral growth fails"],
+        ["Osteopetrosis", "Osteoclasts can't acidify", "Dense, brittle; jaw osteomyelitis"],
+        ["Cleidocranial dysplasia", "RUNX2", "No clavicles; supernumerary teeth"],
+        ["Paget disease", "Chaotic remodeling", "Alk phos ↑, cotton wool, hypercementosis"]
+      ],
+      "say": [
+        "[>] Osteogenesis imperfecta: blue sclerae, dentinogenesis imperfecta. [>] Achondroplasia: F-G-F-R-three. [>] Osteopetrosis: jaw osteomyelitis after extractions.",
+        "[>] Cleidocranial: extra unerupted teeth. [>] Paget: cotton wool and hypercementosis."
+      ]
+    },
+    {
+      "type": "bullets", "kicker": "MG-5 · Joints and autoimmunity", "title": "Joints and autoimmune disease",
+      "items": [
+        "OA: weight-bearing joints, **Heberden** (DIP) & Bouchard (PIP), normal labs",
+        "RA: symmetric MCP/PIP, **pannus**, RF & anti-CCP; TMJ → anterior open bite",
+        "Gout: urate needles, first MTP; allopurinol prevents",
+        "HLA-B27: ankylosing spondylitis, better with exercise",
+        "**Sjögren**: anti-SS-A/SS-B, rampant caries, lip biopsy, MALT lymphoma",
+        "Lupus: anti-dsDNA, anti-Smith. Scleroderma: microstomia, wide PDL"
+      ],
+      "say": [
+        "[>] Osteoarthritis: Heberden nodes, normal labs. [>] Rheumatoid: pannus, anti-C-C-P, and an anterior open bite. [>] Gout: urate needles.",
+        "[>] H-L-A-B-twenty-seven: ankylosing spondylitis. [>] Sjögren: rampant caries, lip biopsy, lymphoma risk. [>] Lupus: anti double-stranded D-N-A."
+      ]
+    },
+    {
+      "type": "table", "kicker": "MG-6 · Skin", "title": "Pemphigus versus pemphigoid",
+      "heads": ["Feature", "Pemphigus vulgaris", "Pemphigoid"],
+      "rows": [
+        ["Target", "Desmoglein: **desmosomes**", "BP180, BP230: **hemidesmosomes**"],
+        ["Split", "Intraepidermal, suprabasal", "Subepidermal"],
+        ["Bullae", "Flaccid; Nikolsky +", "Tense; Nikolsky −"],
+        ["Mouth", "Oral lesions usually first", "Desquamative gingivitis"]
+      ],
+      "say": [
+        "[>] Pemphigus targets desmosomes; pemphigoid, hemidesmosomes. [>] So pemphigus splits inside the epidermis.",
+        "[>] Its blisters are flaccid, Nikolsky positive, [>] and start in the mouth."
+      ]
+    },
+    {
+      "type": "bullets", "kicker": "MG-6 · Skin cancer and muscle", "title": "Skin cancers, muscle, the NMJ",
+      "items": [
+        "BCC: most common; **upper lip**; almost never spreads",
+        "Melanoma: ABCDE; **Breslow thickness** = prognosis",
+        "ATP binding **releases** myosin from actin (no ATP: rigor)",
+        "Succinylcholine: pseudocholinesterase; ↑ K⁺; malignant hyperthermia",
+        "Malignant hyperthermia: RyR1; masseter rigidity → **dantrolene**"
+      ],
+      "say": [
+        "[>] Basal cell: most common, rarely spreads. [>] Melanoma: Breslow thickness.",
+        "[>] A-T-P lets myosin go. [>] Succinylcholine: pseudocholinesterase. [>] Malignant hyperthermia: dantrolene."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A dental student's hepatitis B labs: HBsAg negative, anti-HBc negative, anti-HBs positive. What do they mean?",
+      "choices": ["Acute hepatitis B", "Chronic hepatitis B", "Immune from vaccination", "Recovered from a past infection"],
+      "answer": 2,
+      "why": "Anti-HBs alone = vaccine immunity. Recovery adds IgG anti-HBc; HBsAg means infected.",
+      "say": [
+        "Lightning round. Surface antibody positive; surface antigen and core antibody negative. What's the status?",
+        "Vaccinated. Surface antibody alone is vaccine immunity; recovery adds core antibody."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "Which patient has the highest risk of MRONJ after an extraction?",
+      "choices": ["Oral alendronate for osteoporosis", "IV zoledronic acid for bone metastases", "Teriparatide for osteoporosis", "Raloxifene for osteoporosis"],
+      "answer": 1,
+      "why": "High-dose IV antiresorptive cancer therapy plus an extraction: the top risk. Do the dental work before it starts.",
+      "say": [
+        "Who's at highest risk of jaw osteonecrosis after an extraction?",
+        "I-V zoledronic acid for cancer. Do the dental work before it starts."
+      ]
+    }
+  ]
+}

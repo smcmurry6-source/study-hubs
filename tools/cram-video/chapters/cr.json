@@ -1,0 +1,459 @@
+{
+  "id": "cr",
+  "title": "Cardio & Respiratory",
+  "intro": "Cardio and respiratory: the heart, its drugs, clotting, and the lungs.",
+  "scenes": [
+    {
+      "type": "cards",
+      "big": true,
+      "kicker": "CR-1 · Cardiac physiology",
+      "title": "The heart's arithmetic",
+      "cards": [
+        {
+          "head": "CO = HR × SV",
+          "body": "SV rises with preload (Frank–Starling) and contractility, falls with afterload"
+        },
+        {
+          "head": "SV = EDV − ESV",
+          "body": "What the ventricle fills with, minus what it keeps"
+        },
+        {
+          "head": "EF = SV ÷ EDV",
+          "body": "Normal **55–70%**"
+        },
+        {
+          "head": "MAP ≈ DBP + ⅓ PP",
+          "body": "And MAP = CO × TPR"
+        }
+      ],
+      "say": [
+        "[>] Output: rate times stroke volume. [>] Stroke volume: end-diastolic minus end-systolic.",
+        "[>] Ejection fraction: stroke volume over end-diastolic, fifty-five to seventy percent.",
+        "[>] Mean pressure: diastolic plus a third of the pulse pressure."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "CR-1 · Cardiac physiology",
+      "title": "Filaments, walls and wiring",
+      "items": [
+        "Contraction: filaments **slide**; I and H bands narrow, the **A band stays**",
+        "Arteries: thick **tunica media**. Veins: thin media, thickest **tunica externa**",
+        "Poiseuille: R ∝ 1/r⁴, so **half the radius = 16× the resistance**",
+        "SA → **AV node (slowest)** → His → bundle branches → **Purkinje (fastest)**",
+        "SA node: phase 4 **funny current** (Na⁺); phase 0 L-type Ca²⁺: CCBs slow it"
+      ],
+      "trick": "\"HI\" shrinks, A stays: the H and I bands narrow; the A band keeps its length.",
+      "say": [
+        "[>] Filaments slide, never shorten: [*] the H-band and I-band narrow, the A-band stays.",
+        "[>] Arteries: thick media. Veins: thickest externa.",
+        "[>] Half the radius, sixteen times the resistance.",
+        "[>] The A-V node is slowest, Purkinje fastest.",
+        "[>] The S-A node fires on calcium, so calcium blockers slow it."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "CR-1 · Heart anatomy",
+      "title": "Coronaries and the infarct",
+      "cards": [
+        {
+          "head": "Right-dominant",
+          "body": "Most hearts: the **PDA** comes off the **right coronary** (left-dominant: the circumflex)"
+        },
+        {
+          "head": "Inferior MI",
+          "body": "**Right coronary**. Anterior MI: the **LAD**"
+        },
+        {
+          "head": "Days 3–10",
+          "body": "**Free wall rupture** (tamponade), septum or papillary muscle: the infarct is softest"
+        }
+      ],
+      "say": [
+        "[>] Most hearts are right-dominant: the P-D-A comes off the right coronary.",
+        "[>] Inferior infarct: right coronary. Anterior: the L-A-D.",
+        "[>] Rupture: days three to ten, when the infarct is softest."
+      ]
+    },
+    {
+      "type": "flow",
+      "layout": "row",
+      "kicker": "CR-2 · Heart disease",
+      "title": "Atherosclerosis, step by step",
+      "steps": [
+        "Endothelial injury",
+        "LDL enters the intima, oxidizes",
+        "Macrophages → foam cells: fatty streak",
+        "Fibrous cap over a lipid core",
+        "Rupture → thrombus: MI or stroke"
+      ],
+      "say": [
+        "[>] Injured endothelium [>] lets L-D-L in to oxidize.",
+        "[>] Macrophages become foam cells, the fatty streak. [>] A fibrous cap forms,",
+        "[>] and its rupture brings the clot: heart attack or stroke."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "CR-2 · Blood pressure and shock",
+      "title": "Pressure control and shock",
+      "cards": [
+        {
+          "head": "Baroreceptors",
+          "body": "Carotid sinus → **CN IX**; aortic arch → **CN X**. Low pressure: less firing, more sympathetic"
+        },
+        {
+          "head": "Renin → aldosterone",
+          "body": "Renin from **JG cells**; ACE in the lungs makes angiotensin II; aldosterone keeps Na⁺, loses K⁺"
+        },
+        {
+          "head": "Cold shock",
+          "body": "Hypovolemic, cardiogenic: low output, **high SVR**, cold clammy skin"
+        },
+        {
+          "head": "Warm shock",
+          "body": "Distributive, the most common type, usually septic: high output early, **low SVR**, warm skin"
+        },
+        {
+          "head": "Hypertension",
+          "body": "Stage 1: 130–139/80–89. **Stage 2: 140/90** or higher. The silent killer"
+        }
+      ],
+      "trick": "The vagus wanders farthest: CN X reaches the aortic arch; CN IX stops at the carotid.",
+      "say": [
+        "[>] Carotid sinus: cranial nerve nine. Aortic arch: ten. [*] The vagus wanders farther.",
+        "[>] Renin: juxtaglomerular cells. Aldosterone keeps sodium, dumps potassium.",
+        "[>] Bleeding or a failing pump: cold, clamped down.",
+        "[>] Sepsis: warm and wide open.",
+        "[>] Stage two: one forty over ninety."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "CR-2 · Endocarditis",
+      "title": "Endocarditis prophylaxis",
+      "cards": [
+        {
+          "head": "Viridans strep",
+          "body": "Seeds damaged valves after bleeding dental care; the mitral valve most often"
+        },
+        {
+          "head": "Who gets it",
+          "body": "Prosthetic valve or repair material, **past IE**, certain congenital disease, transplant with valve disease"
+        },
+        {
+          "head": "Who doesn't",
+          "body": "Mitral valve prolapse, rheumatic heart disease, a murmur alone, stents, pacemakers"
+        },
+        {
+          "head": "Amoxicillin 2 g",
+          "body": "By mouth **30–60 min before**. Allergy: azithro- or clarithromycin 500 mg, doxycycline 100 mg"
+        }
+      ],
+      "say": [
+        "[>] After dental bleeding: viridans streptococci.",
+        "[>] Prophylaxis is only for the highest risk: prosthetic valves, past endocarditis, some congenital disease, transplants with valve disease.",
+        "[>] Not prolapse, rheumatic disease or a murmur.",
+        "[>] Amoxicillin, two grams, thirty to sixty minutes before."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "CR-3 · Cardiovascular drugs",
+      "title": "Heart drugs in the dental chair",
+      "heads": [
+        "Drug",
+        "Know"
+      ],
+      "rows": [
+        [
+          "ACE inhibitor (-pril)",
+          "**Dry cough, angioedema**; ARBs rarely"
+        ],
+        [
+          "ACE inhibitor, ARB",
+          "High K⁺, kidney injury, harm to the fetus"
+        ],
+        [
+          "Calcium channel blocker",
+          "**Gingival overgrowth**, nifedipine most"
+        ],
+        [
+          "Nonselective β-blocker",
+          "+ epinephrine → BP up, reflex slow pulse"
+        ],
+        [
+          "Digoxin",
+          "Toxic with low K⁺: nausea, yellow halos"
+        ],
+        [
+          "Amiodarone (class III)",
+          "Lung fibrosis, thyroid, blue-gray skin"
+        ],
+        [
+          "Statin",
+          "Myopathy with clarithro- or erythromycin"
+        ]
+      ],
+      "trick": "Rough guide: β-blockers A–M are β1-selective (atenolol, metoprolol); N–Z aren't.",
+      "say": [
+        "[>] A-C-E inhibitors: cough and angioedema. [>] With A-R-Bs: high potassium, fetal harm.",
+        "[>] Calcium blockers grow the gums.",
+        "[>] Nonselective beta-blocker plus epinephrine: pressure up, pulse down. [*] Roughly, A-to-M are selective.",
+        "[>] Low potassium: digoxin toxicity. [>] Amiodarone: lungs, thyroid. [>] A statin plus clarithromycin: myopathy."
+      ]
+    },
+    {
+      "type": "cards",
+      "big": true,
+      "kicker": "CR-3 · Epinephrine limits",
+      "title": "How much epinephrine",
+      "cards": [
+        {
+          "head": "0.018 mg",
+          "body": "One 1.8 mL cartridge of 1:100,000"
+        },
+        {
+          "head": "0.04 mg",
+          "body": "Significant heart disease: about **two cartridges**"
+        },
+        {
+          "head": "0.2 mg",
+          "body": "Healthy adult ceiling"
+        }
+      ],
+      "say": [
+        "[>] One cartridge of one to one hundred thousand: zero point zero one eight milligrams.",
+        "[>] The cardiac limit: zero point zero four, about two. [>] Healthy: zero point two."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "CR-4 · Hemostasis",
+      "title": "Platelet bleed or factor bleed",
+      "cards": [
+        {
+          "head": "Platelet or vessel",
+          "body": "Mucosal oozing, petechiae, small cuts: von Willebrand disease, low platelets, aspirin"
+        },
+        {
+          "head": "Clotting factor",
+          "body": "**Deep, joint, delayed** bleeding: hemophilia, warfarin, liver disease"
+        },
+        {
+          "head": "Bernard–Soulier",
+          "body": "No **GpIb** (can't bind vWF): **giant platelets**, no ristocetin response"
+        },
+        {
+          "head": "Glanzmann",
+          "body": "No **GpIIb/IIIa** (can't bind fibrinogen): normal-sized platelets"
+        },
+        {
+          "head": "Clots, not bleeding",
+          "body": "Factor V Leiden, prothrombin G20210A, low protein C, protein S or antithrombin"
+        }
+      ],
+      "trick": "Platelets bleed shallow and soon; factors bleed deep and delayed.",
+      "say": [
+        "[>] Platelets: surface oozing, petechiae. [>] Factors: deep, joints, late. [*]",
+        "[>] Bernard-Soulier: no one-B, giant platelets. [>] Glanzmann: no two-B three-A.",
+        "[>] Factor five Leiden, or low protein C, S or antithrombin: clots."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "CR-4 · Anticoagulants",
+      "title": "Blood thinners: test and reversal",
+      "heads": [
+        "Drug",
+        "Test",
+        "Reversal"
+      ],
+      "rows": [
+        [
+          "Warfarin: II, VII, IX, X, C, S",
+          "PT/INR",
+          "Vitamin K; PCC for speed"
+        ],
+        [
+          "Heparin (via antithrombin)",
+          "aPTT",
+          "Protamine"
+        ],
+        [
+          "Dabigatran (thrombin)",
+          "None routinely",
+          "Idarucizumab"
+        ],
+        [
+          "-xabans (factor Xa)",
+          "None routinely",
+          "Andexanet alfa or 4-factor PCC"
+        ],
+        [
+          "Extraction on warfarin",
+          "**INR ≤ 3.5**",
+          "Go ahead, local measures"
+        ]
+      ],
+      "trick": "Vitamin K factors: 2 + 7 = 9, then 10. Plus proteins C and S.",
+      "say": [
+        "[>] Warfarin: P-T and I-N-R, reversed by vitamin K. [*] Its factors: two plus seven is nine, then ten.",
+        "[>] Heparin: protamine. [>] Dabigatran: idarucizumab. [>] Xabans: andexanet.",
+        "[>] On warfarin, extract at an I-N-R of three point five or less."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "CR-5 · Respiratory",
+      "title": "Obstructive or restrictive",
+      "heads": [
+        "Feature",
+        "Obstructive",
+        "Restrictive"
+      ],
+      "rows": [
+        [
+          "FEV1/FVC",
+          "**Low, under 0.7**",
+          "Normal or high"
+        ],
+        [
+          "TLC and RV",
+          "High: air trapping",
+          "**Low**"
+        ],
+        [
+          "Examples",
+          "Asthma (reversible), COPD",
+          "Fibrosis, sarcoidosis, obesity"
+        ]
+      ],
+      "say": [
+        "[>] Obstructive: F-E-V-one over F-V-C below zero point seven. Restrictive: normal or high.",
+        "[>] Trapped air raises lung volumes; restriction shrinks them.",
+        "[>] Asthma reverses with a bronchodilator. C-O-P-D doesn't."
+      ]
+    },
+    {
+      "type": "curves",
+      "kicker": "CR-5 · Gas transport",
+      "title": "The oxyhemoglobin curve",
+      "x": "PO₂ (mmHg)",
+      "y": "Hb saturation (%)",
+      "curves": [
+        {
+          "label": "Normal",
+          "kind": "sigmoid",
+          "a": 27,
+          "b": 5
+        },
+        {
+          "label": "Right: CO₂, H⁺, 2,3-BPG, exercise, heat",
+          "kind": "sigmoid",
+          "a": 38,
+          "b": 5
+        },
+        {
+          "label": "Left: carbon monoxide",
+          "kind": "sigmoid",
+          "a": 18,
+          "b": 5
+        }
+      ],
+      "marks": [
+        {
+          "x": 27,
+          "label": "P50"
+        }
+      ],
+      "trick": "CADET, face right: CO₂, Acid, 2,3-DPG (BPG), Exercise, Temperature.",
+      "say": [
+        "[>] Hemoglobin loads oxygen on an S-shaped curve.",
+        "[>] Carbon dioxide, acid, two three B-P-G, exercise and heat shift it right, to unload. [*] Cadet, face right.",
+        "[>] Carbon monoxide shifts it left."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "CR-5 · Respiratory",
+      "title": "Breathing, the chair and the chest",
+      "items": [
+        "Halve alveolar ventilation → **PaCO₂ doubles** (40 → 80)",
+        "RV, FRC, TLC: **not measurable by spirometry** (helium, plethysmography)",
+        "V/Q **highest at the apex**, lowest at the base; a shunt barely answers 100% O₂",
+        "Inhaled steroids → **oral candidiasis**: spacer, rinse and spit",
+        "Aspirin-sensitive asthma, nasal polyps: **acetaminophen**, no NSAIDs",
+        "Dermatomes: T2 sternal angle, **T4 nipple**, **T10 umbilicus**"
+      ],
+      "trick": "T10 sits at the belly butTEN.",
+      "say": [
+        "[>] Halve the ventilation, double the carbon dioxide.",
+        "[>] Residual volume hides from spirometry.",
+        "[>] The V-Q ratio peaks at the apex.",
+        "[>] Inhaled steroids bring thrush: rinse and spit.",
+        "[>] Aspirin-sensitive asthma gets acetaminophen.",
+        "[>] T-four, the nipple. [*] T-ten, the belly button."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "CR-5 · Granulomatous disease",
+      "title": "Granulomas with oral signs",
+      "cards": [
+        {
+          "head": "Sarcoidosis",
+          "body": "**Noncaseating** granulomas, **high ACE and calcium**; young adults, African American women"
+        },
+        {
+          "head": "Heerfordt syndrome",
+          "body": "Parotid enlargement + uveitis + facial nerve palsy"
+        },
+        {
+          "head": "GPA",
+          "body": "**Strawberry gingivitis** + sinusitis + kidney disease: biopsy and refer, don't treat as perio"
+        }
+      ],
+      "say": [
+        "[>] Sarcoidosis: noncaseating granulomas, high A-C-E and calcium.",
+        "[>] Swollen parotids, uveitis, facial palsy: Heerfordt.",
+        "[>] Strawberry gums, sinusitis, sick kidneys: granulomatosis with polyangiitis. Biopsy and refer."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A patient on warfarin for atrial fibrillation has an INR of 3.1 this morning and needs a single extraction. Best plan?",
+      "choices": [
+        "Stop warfarin for 5 days, then extract",
+        "Extract today with local hemostatic measures",
+        "Give vitamin K first",
+        "Switch to heparin",
+        "Wait until the INR is 1.0"
+      ],
+      "answer": 1,
+      "why": "At an INR of 3.5 or less, most office extractions go ahead on warfarin with local measures. Stopping it is the prescriber's call.",
+      "say": [
+        "Lightning round. Warfarin, an I-N-R of three point one, one extraction. The plan?",
+        "Extract today, with local measures. Stopping it is the prescriber's call."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A patient has heart failure with a reduced ejection fraction. Which of these drugs lowers mortality?",
+      "choices": [
+        "Digoxin",
+        "Furosemide",
+        "Spironolactone",
+        "Verapamil",
+        "Nitroglycerin"
+      ],
+      "answer": 2,
+      "why": "Mortality falls with an ACE inhibitor, ARB or sacubitril–valsartan, select β-blockers, aldosterone antagonists, SGLT2 inhibitors.",
+      "say": [
+        "Heart failure, low ejection fraction. Which lowers mortality? Digoxin, furosemide, spironolactone, verapamil, or nitroglycerin?",
+        "Spironolactone, an aldosterone antagonist. Digoxin may help symptoms, but it doesn't lower mortality."
+      ]
+    }
+  ]
+}
