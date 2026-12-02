@@ -8,6 +8,8 @@
 // the teeth from the tooth library (widget/teeth.js: Wheeler's crown and root lengths). Refined 2026-12-01: the incisive
 // foramen between the central incisors' apices (dentalcare CE601, "Normal anatomical landmarks"; VCU's dental radiology
 // course pages) and about 3.5 by 4.3 mm (CBCT studies: a mean width of about 3.6 mm); the film about 41 mm long, as a real one.
+// Redrawn 2026-12-02 to look like a periapical: the anterior maxilla's trabeculae fine and granular (White and Pharoah), the nasal
+// fossae a little less than black (the soft tissue over them), each root darker at its edges, the film grained.
 import { svg, film, filmTooth, bone, label, note, D, smooth, P } from "./shared.mjs";
 
 export default function(){
@@ -44,8 +46,8 @@ export default function(){
   const inner =
     `<rect width="${W}" height="${H}" fill="${D.soft}"/>` +
     `<path d="M0 ${H - 26}H${W}V${H}H0Z" fill="${D.air}"/><g transform="translate(0 ${-dy})">` +
-    bone(bonePath, [0, 0, W, crest + 12], 811) +
-    `<path d="${fossaL}" fill="${D.sinus}"/><path d="${fossaR}" fill="${D.sinus}"/>` +
+    bone(bonePath, [0, 0, W, crest + 12], 811, { dens: 40, op: 0.5, thin: 1.5 }) +
+    `<path d="${fossaL}" fill="${D.sinus}" opacity=".82"/><path d="${fossaR}" fill="${D.sinus}" opacity=".82"/>` +
     `<path d="${floorL}" fill="none" stroke="${D.cortex}" stroke-width="3.2"/><path d="${floorR}" fill="none" stroke="${D.cortex}" stroke-width="3.2"/>` +
     `<path d="${septum}" fill="#9d9d9d"/>` +
     `<path d="${spine}" fill="${D.cortex}"/>` +

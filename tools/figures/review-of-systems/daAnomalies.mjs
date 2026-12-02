@@ -11,19 +11,28 @@
 // dentalcare CE651, "Dens invaginatus" (a lucent teardrop with an opaque, enamel outline from the cingulum pit, a space
 // open to the mouth rather than pulp) and Wheeler's root proportions (each root's points set along its own length, so the
 // taurodont's short roots end cleanly; molar canals about 1 mm wide near the chamber).
-import { svg, label, note, P, TEETH } from "./shared.mjs";
+// Redrawn 2026-12-02 for depth: the dentin shaded round, a thin layer of cementum over every root (Nanci's Ten Cate's Oral
+// Histology: cementum covers the whole root, thickest at the apex), the enamel glossy, the pulp deeper red in its middle;
+// the four tissues in colors of their own that stay light in the dark theme.
+import { svg, label, note, P, r1, TEETH } from "./shared.mjs";
 
 const sm = (pts) => TEETH.dense(pts, true, 8);
 /* a tooth in mm (x across, y down from the CEJ, the crown up at negative y): crown over the top from the left CEJ to the
    right, root down from the right CEJ back to the left, the DEJ inside the crown from left to right, and its pulps */
+/* shaded (Redrawn 2026-12-02): the dentin darker toward the tooth's sides (it is round), a thin layer of cementum over every
+   root (thicker toward the apex), the enamel glossy toward the occlusal, the pulp deeper red in its middle (its vessels) */
+let NT = 0;
 function tooth(t, ox, oy, k, o = {}){
   const M = (p) => [ox + p[0] * k, oy + p[1] * k];
-  const outer = sm(t.crown.concat(t.root)).map(M);
+  const outer = sm(t.crown.concat(t.root)).map(M), clip = `__U__ac${++NT}`;
   const enamel = sm(t.crown.concat(t.dej.slice().reverse())).map(M);
-  let s = `<path class="rsf-r-f" d="${P(outer)}"/>` + `<path class="rsf-paper" d="${P(enamel)}"/><path class="rsf-thin" d="${P(enamel)}"/>`;
-  for (const p of t.pulps) { const q = sm(p).map(M); s += `<path class="rsf-r-d" d="${P(q)}"/><path class="rsf-thin" d="${P(q)}" opacity=".45"/>`; }
+  const root = TEETH.dense(t.root, false, 8).map(M);
+  let s = `<clipPath id="${clip}"><path d="${P(outer)}"/></clipPath><path class="rsf-dentin" d="${P(outer)}"/><g clip-path="url(#${clip})">` +
+    `<path d="${P(outer)}" fill="url(#__U__aH)"/><path d="${P(root, true)}" fill="none" stroke="var(--rsf-cem)" stroke-width="${r1(0.9 * k)}"/></g>` +
+    `<path class="rsf-enamel" d="${P(enamel)}"/><path d="${P(enamel)}" fill="url(#__U__aE)"/><path class="rsf-tooth" style="stroke-width:1" d="${P(enamel)}"/>`;
+  for (const p of t.pulps) { const q = sm(p).map(M); s += `<path class="rsf-pulp" d="${P(q)}"/><path d="${P(q)}" fill="url(#__U__aP)"/><path class="rsf-tooth" style="stroke-width:1" d="${P(q)}" opacity=".45"/>`; }
   if (t.extra) s += t.extra(M);
-  return s + `<path class="rsf-ink" d="${P(outer)}"/>`;
+  return s + `<path class="rsf-tooth" style="stroke-width:1.6" d="${P(outer)}"/>`;
 }
 
 /* a two-rooted molar from the facial: trunk = how far below the CEJ the roots split, cerv = half its width at the CEJ */
@@ -96,7 +105,7 @@ function invaginated(){
   t.extra = (M) => {
     const fold = sm([[0, -4.8], [0.95, -3.9], [1.15, -1.0], [0.8, 2.6], [0, 4.6], [-0.8, 2.6], [-1.15, -1.0], [-0.95, -3.9]]).map(M);
     const lumen = sm([[0, -4.2], [0.4, -3.5], [0.5, -1.0], [0.3, 1.8], [0, 3.0], [-0.3, 1.8], [-0.5, -1.0], [-0.4, -3.5]]).map(M);
-    return `<path class="rsf-paper" d="${P(fold)}"/><path class="rsf-thin" d="${P(fold)}"/><path class="rsf-soft" d="${P(lumen)}"/><path class="rsf-thin" d="${P(lumen)}"/>`;
+    return `<path class="rsf-enamel" d="${P(fold)}"/><path class="rsf-tooth" style="stroke-width:1" d="${P(fold)}"/><path class="rsf-soft" d="${P(lumen)}"/><path class="rsf-tooth" style="stroke-width:1" d="${P(lumen)}"/>`;
   };
   return t;
 }
@@ -104,8 +113,8 @@ function invaginated(){
 function concrescence(ox, oy, k){
   const a = molar(), b = molar({ rl: 12 });
   const cem = sm([[3.3, 3.2], [5.2, 2.6], [6.8, 3.2], [7.3, 7.6], [7, 11.4], [5.2, 12.2], [3.6, 11.2], [3.4, 7]]).map((p) => [ox + p[0] * k, oy + p[1] * k]);
-  return `<path class="rsf-r-b" d="${P(cem)}"/><path class="rsf-thin" d="${P(cem)}"/>` + tooth(a, ox, oy, k) + tooth(b, ox + 10.4 * k, oy, k) +
-    `<path class="rsf-r-b" d="${P(cem)}" opacity=".85"/><path class="rsf-thin" d="${P(cem)}"/>`;
+  return `<path class="rsf-cem" d="${P(cem)}"/><path class="rsf-tooth" style="stroke-width:1" d="${P(cem)}"/>` + tooth(a, ox, oy, k) + tooth(b, ox + 10.4 * k, oy, k) +
+    `<path class="rsf-cem" d="${P(cem)}" opacity=".85"/><path class="rsf-tooth" style="stroke-width:1" d="${P(cem)}"/>`;
 }
 
 export default function(){
@@ -119,17 +128,20 @@ export default function(){
     (x, y) => tooth(invaginated(), x + 73, y + 50, 4.4),                            // F dens in dente
   ];
   const L = ["A", "B", "C", "D", "E", "F"];
-  let body = "";
+  let body = `<linearGradient id="__U__aH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3a10" stop-opacity=".26"/><stop offset=".3" stop-color="#5a3a10" stop-opacity="0"/>` +
+    `<stop offset=".7" stop-color="#5a3a10" stop-opacity="0"/><stop offset="1" stop-color="#5a3a10" stop-opacity=".26"/></linearGradient>` +
+    `<linearGradient id="__U__aE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#6a5a40" stop-opacity=".12"/></linearGradient>` +
+    `<radialGradient id="__U__aP" r=".6"><stop offset="0" stop-color="var(--rsf-art)" stop-opacity=".32"/><stop offset="1" stop-color="var(--rsf-art)" stop-opacity="0"/></radialGradient>`;
   cells.forEach((f, i) => {
     const x = gx[i % 3], y = gy[i > 2 ? 1 : 0];
     body += `<rect class="rsf-soft" x="${x + 2}" y="${y}" width="${cw - 4}" height="${chh}" rx="10"/>` + f(x, y) +
       label(L[i], x + 15, y + 15, x + 15, y + 15, { noLead: true, r: 9.5 });
   });
   const ky = 284;
-  body += `<rect class="rsf-paper" x="24" y="${ky - 10}" width="12" height="10" rx="2"/><rect class="rsf-thin" x="24" y="${ky - 10}" width="12" height="10" rx="2"/>` + note(40, ky, "enamel") +
-    `<rect class="rsf-r-f" x="98" y="${ky - 10}" width="12" height="10" rx="2"/><rect class="rsf-thin" x="98" y="${ky - 10}" width="12" height="10" rx="2"/>` + note(114, ky, "dentin") +
-    `<rect class="rsf-r-d" x="170" y="${ky - 10}" width="12" height="10" rx="2"/><rect class="rsf-thin" x="170" y="${ky - 10}" width="12" height="10" rx="2"/>` + note(186, ky, "pulp") +
-    `<rect class="rsf-r-b" x="232" y="${ky - 10}" width="12" height="10" rx="2"/><rect class="rsf-thin" x="232" y="${ky - 10}" width="12" height="10" rx="2"/>` + note(248, ky, "cementum") +
+  body += `<rect class="rsf-enamel" x="24" y="${ky - 10}" width="12" height="10" rx="2"/><rect class="rsf-thin" x="24" y="${ky - 10}" width="12" height="10" rx="2"/>` + note(40, ky, "enamel") +
+    `<rect class="rsf-dentin" x="98" y="${ky - 10}" width="12" height="10" rx="2"/><rect class="rsf-thin" x="98" y="${ky - 10}" width="12" height="10" rx="2"/>` + note(114, ky, "dentin") +
+    `<rect class="rsf-pulp" x="170" y="${ky - 10}" width="12" height="10" rx="2"/><rect class="rsf-thin" x="170" y="${ky - 10}" width="12" height="10" rx="2"/>` + note(186, ky, "pulp") +
+    `<rect class="rsf-cem" x="232" y="${ky - 10}" width="12" height="10" rx="2"/><rect class="rsf-thin" x="232" y="${ky - 10}" width="12" height="10" rx="2"/>` + note(248, ky, "cementum") +
     note(436, ky, "Sections, crown up", { anchor: "end" });
   return {
     id: "daAnomalies", lec: "da-anomalies",

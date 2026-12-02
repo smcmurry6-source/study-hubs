@@ -66,6 +66,15 @@ check-in hours: its entry in `hubs.js`.
   the drawn face and the mandible's condyle, not measured; the maxillary teeth are set from the mandibular ones
   (`teethRows()`), so moving the jaw moves both rows. The clavicle is drawn the textbooks' way, the shoulder turned a little
   toward us so the posterior triangle's base shows; a true side view would shorten it to a few centimeters.
+  **The other twelve redrawn the same way on 2026-12-02** (Sam: "Give the other figures the same treatment"): the head in
+  profile is `head.mjs` (not a figure: `index.mjs` skips it), shared by `hnItf`, `hnNeck` and `hnTrigeminal`, so a change to
+  the jaw, the skin's outline or the ear shows in all three. The teeth drawn as teeth (not films) are shaded with
+  `shadeTooth()` and the gingiva over them with `gumRow()` (papillae in the embrasures, the mucosa darker beyond), both
+  needing `toothDefs()` once in the figure's body; the tooth and gum colors are `--rsf-enamel`, `--rsf-dentin`,
+  `--rsf-pulp`, `--rsf-cem`, `--rsf-gum*` and `--rsf-mouth` in `baseCss()`, with their own dark values. The films' bone
+  is `bone()` with `thin` (finer trabeculae) and `stretch` (long marrow spaces, the mandible's) set per site. The four
+  panoramics draw each tooth once in `<defs>` and place it with `<use>` (without that `figures.js` grew to 2.5 MB; it is
+  1.76 MB, 311 KB gzipped, smaller than before the redraw): a tooth's look changes in `once()` in `rdPano.mjs`.
 - **Art, its own** ([every-hub-gets-its-own-art](../rules/every-hub-gets-its-own-art.md)), in `tools/figures/site/`: violet
   (`#6b46a8`, a hue no other hub has); the emblem is a checklist on a clipboard with a molar in front; the masthead is a desk
   with a heart chart and a lungs chart on the wall, a lightbox holding a periapical film, books, a molar model, a stethoscope,

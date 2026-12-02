@@ -12,7 +12,10 @@
 // buccal cusps about 4.6, 4.2 and 2.2 mm wide (MB, DB, distal; MB and DB together about 80% of the crown: University of
 // Al-Mustaqbal's mandibular molar lecture) and the maxillary molar's MB cusp broader than its DB (King Saud University's RDS
 // 110 lecture), so the groove sits 4.6 mm from the mesial and the shifts are worked out from it.
-import { svg, lineTooth, label, note, r1, TEETH } from "./shared.mjs";
+// Redrawn 2026-12-02 for depth (the cranial base's and the neck's treatment): the crowns shaded round in enamel (shadeTooth),
+// the gingiva over their necks with the papillae in the embrasures and the mucosa darker beyond the attached gingiva
+// (gumRow; Lindhe's Clinical Periodontology), the mouth dark behind the occlusal embrasures, the first molars tinted violet.
+import { svg, shadeTooth, gumRow, toothDefs, label, note, r1, TEETH } from "./shared.mjs";
 
 const k = 4.4, PW = 140, PH = 118, ROOT = 3.6;
 /* mesial to the right (the right side seen from the buccal); contacts touch: each tooth's center is half of its width
@@ -32,19 +35,24 @@ function panel(shift){
   const cxM1 = cxm1 + (-g[0][0] + cusp[0]) * k + shift * k;   // Class I: the cusp tip straight over the groove
   const maxAll = [["maxM2", cxM1 - (TEETH.XT.maxM1.cw + TEETH.XT.maxM2.cw) / 2 * k]].concat(row(["maxM1", "maxP2", "maxP1"], cxM1));
   let low = "", up = "", mk = "";
+  const gl = [], gu = [];
   for (const [type, cx] of mand) {
     const d = TEETH.XT[type], cej = yo + d.ch * k;
-    const t = lineTooth(type, cx, cej, k, { mirror: true, root: ROOT, cls: type === "manM1" ? "rsf-r-e" : null });
-    low += t.svg;
+    const t = shadeTooth(type, cx, cej, k, { mirror: true, hi: type === "manM1" });
+    low += t.svg; gl.push({ cx, cej, cv: d.cv, w: d.cw, upper: false });
     if (type === "manM1") mk += `<path d="M${r1(t.X(g[0][0]))} ${r1(t.Y(g[0][1]) - 1)}L${r1(t.X(g[1][0]))} ${r1(t.Y(g[1][1]))}" fill="none" stroke="var(--rsf-lab)" stroke-width="2.6" stroke-linecap="round"/>`;
   }
   for (const [type, cx] of maxAll) {
     const d = TEETH.XT[type], cej = yo + 1.1 * k - d.ch * k;   // the buccal cusps overlap the mandibular crowns about 1 mm
-    const t = lineTooth(type, cx, cej, k, { mirror: true, upper: true, root: ROOT, cls: type === "maxM1" ? "rsf-r-e" : null });
-    up += t.svg;
+    const t = shadeTooth(type, cx, cej, k, { mirror: true, upper: true, hi: type === "maxM1" });
+    up += t.svg; gu.push({ cx, cej, cv: d.cv, w: d.cw, upper: true });
     if (type === "maxM1") mk += `<circle cx="${r1(t.X(cusp[0]))}" cy="${r1(t.Y(cusp[1]))}" r="3.4" fill="var(--rsf-lab)" stroke="var(--rsf-paper)" stroke-width="1.2"/>`;
   }
-  return low + up + mk;
+  /* sorted along the row (the gums run mesial to distal across the panel) */
+  const byX = (a, b) => a.cx - b.cx;
+  /* the mouth behind the teeth (dark in the embrasures), the crowns, then the gingiva over their necks */
+  return `<rect class="rsf-mouth" x="-10" y="${yo - 26}" width="${PW + 20}" height="52"/>` + low + up +
+    gumRow(gl.sort(byX), k, PH + 4, -6, PW + 6) + gumRow(gu.sort(byX), k, -4, -6, PW + 6) + mk;
 }
 export default function(){
   /* A: Class II, a full cusp (the MB cusp at the mandibular second premolar and first molar's embrasure); B: Class III (at the
@@ -52,7 +60,7 @@ export default function(){
   const gx0 = TEETH.buccalGroovesMM(TEETH.XT.manM1)[0][0][0], half = TEETH.XT.manM1.cw / 2;
   const shifts = [half + gx0, -(half - gx0), 0];
   const L = ["A", "B", "C"], gx = [6, 152, 298], gy = 30;
-  let body = "";
+  let body = toothDefs();
   shifts.forEach((s, i) => {
     const x = gx[i], id = `__U__p${i}`;
     body += `<clipPath id="${id}"><rect width="${PW}" height="${PH}" rx="10"/></clipPath>` +

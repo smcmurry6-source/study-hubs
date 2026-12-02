@@ -8,6 +8,9 @@
 // from the tooth library (widget/teeth.js), at a size 2 film's scale (31 by 41 mm). Refined 2026-12-01: the cone cut's
 // curve drawn at a round PID's true size, 2.75 in (about 70 mm) across (dentalcare CE559, "Intraoral Radiographic
 // Technique"; the US federal performance standard, 21 CFR 1020.31, caps an intraoral beam at 7 cm across at the skin).
+// Redrawn 2026-12-02 to look like periapicals (the cranial base's and the neck's treatment): the maxilla's trabeculae fine and
+// granular (White and Pharoah, "Normal radiographic anatomy"), the alveolar crest scalloped into interdental septa about
+// 1.5 mm above the CEJs with a thin crestal cortex, each root darker at its edges, the film grained and its corners darker.
 import { svg, film, filmTooth, bone, label, note, D, smooth } from "./shared.mjs";
 
 const W = 132, H = 96, k = 3.1;
@@ -19,13 +22,20 @@ function pm(o = {}){
   const t = (type, x, dy, extra = {}) => filmTooth(type, x, cej + dy, k, Object.assign({ upper: true, mirror: true, sy }, extra));
   const m1 = t("maxM1", 28, 1), p2 = t("maxP2", 56.5, 0), p1 = t("maxP1", 78.5 - sh, -1), c = t("maxC", 101.5 - sh * 1.6, -2), i2 = t("maxI2", 124 - sh * 1.6, -1);
   const crest = cej - 1.5 * k * sy;
-  const bonePath = `M-10 -10H${W + 10}V${crest + 4}C${W - 20} ${crest + 6} 20 ${crest + 6} -10 ${crest + 4}Z`;
+  /* the alveolar bone, its crest scalloped: a septum peaking 1.5 mm above the CEJs between each two teeth, its edge a
+     thin cortex (the crestal lamina dura) */
+  const xs = [28, 56.5, 78.5 - sh, 101.5 - sh * 1.6, 124 - sh * 1.6], dip = crest - 3 * k * sy, edgePts = [[W + 10, crest - 5]];
+  for (let i = xs.length - 1; i >= 0; i--) { edgePts.push([xs[i], dip]); if (i) edgePts.push([(xs[i] + xs[i - 1]) / 2, crest]); }
+  edgePts.push([xs[0] - 17, crest], [-10, crest - 2 * k * sy]);   // the septum distal to the first molar, at the film's edge
+  const edge = smooth(edgePts);
+  const bonePath = `M-10 -10H${W + 10}L${edge.slice(1)}Z`;
   const sinus = smooth([[-10, cej - 44 * sy], [30, cej - 41 * sy], [60, cej - 47 * sy], [80, cej - 50 * sy], [96, cej - 58 * sy], [100, -10], [-10, -10]], true);
   const sinusLine = smooth([[-10, cej - 44 * sy], [30, cej - 41 * sy], [60, cej - 47 * sy], [80, cej - 50 * sy], [96, cej - 58 * sy], [102, -10]]);
   const over = o.shift ? `<g style="mix-blend-mode:screen">${p1.svg}${c.svg}</g>` : p1.svg + c.svg;
   return `<rect width="${W}" height="${H}" fill="${D.soft}"/>` +
-    bone(bonePath, [-10, -10, W + 10, crest + 6], 77 + (o.seed || 0), { dens: 34, min: 0.6, max: 1.3 }) +
-    `<path d="${sinus}" fill="${D.sinus}" opacity=".9"/><path d="${sinusLine}" fill="none" stroke="${D.cortex}" stroke-width="1.6"/>` +
+    bone(bonePath, [-10, -10, W + 10, crest + 6], 77 + (o.seed || 0), { dens: 110, op: 0.5, thin: 1.3 }) +
+    `<path d="${edge}" fill="none" stroke="${D.cortex}" stroke-width="1.1" opacity=".7"/>` +
+    `<path d="${sinus}" fill="${D.sinus}" opacity=".8"/><path d="${sinusLine}" fill="none" stroke="${D.cortex}" stroke-width="1.6"/>` +
     m1.svg + p2.svg + i2.svg + over + (o.after || "");
 }
 export default function(){
