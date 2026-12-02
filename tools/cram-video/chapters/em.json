@@ -29,7 +29,25 @@
       "say": [
         "[>] Life support is C-A-B: compressions first.",
         "[>] Check breathing and pulse, ten seconds at most.",
-        "[>] Push at a rate of one hundred to one hundred twenty, at least two inches deep, [>] thirty to two."
+        "[>] Push one hundred to one hundred twenty a minute, at least two inches deep, [>] thirty to two."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "EM-1 · Probably one for the test",
+      "title": "Head tilt-chin lift",
+      "fig": "dxAirway",
+      "items": [
+        "A: Unconscious: the tongue falls back onto the **pharynx** and blocks it",
+        "B: Head tilt: a hand on the forehead tips the head back",
+        "C: Chin lift: fingertips lift the **mandible**",
+        "D: Genioglossus: genial tubercles → tongue; lifting the jaw pulls it **forward**",
+        "E: Open airway: the tongue is off the back of the throat"
+      ],
+      "trick": "Lift the chin, lift the tongue: the genioglossus ties the tongue to the jaw",
+      "say": [
+        "[>] Out cold, the tongue falls back onto the pharynx.",
+        "[>] Tilt the head, [>] lift the chin, [>] [*] and the genioglossus, tied to the jaw, pulls the tongue forward. [>] Airway open."
       ]
     },
     {
@@ -189,11 +207,11 @@
       ],
       "trick": "Rule of twos: 20 mg hydrocortisone a day, for 2 weeks or more, within 2 years.",
       "say": [
-        "[>] Fainting: flat, legs up, and they come back fast.",
+        "[>] Fainting: flat, legs up; they recover fast.",
         "[>] Low sugar: juice if awake. Unconscious: glucagon, one milligram, intramuscular.",
         "[>] Adrenal crisis: hydrocortisone, one hundred milligrams. [*] Rule of twos: twenty milligrams a day, two weeks, within two years.",
         "[>] Severe anesthetic toxicity: intravenous lipid emulsion, twenty percent.",
-        "[>] Nasal cannula: one to five liters. No more than five."
+        "[>] Nasal cannula: one to five liters."
       ]
     },
     {
@@ -231,5 +249,5 @@
       ]
     }
   ],
-  "outro": "As the lecture put it: it's never wrong to call E-M-S early."
+  "outro": "It's never wrong to call E-M-S early."
 }

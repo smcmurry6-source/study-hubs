@@ -38,10 +38,10 @@ const lab = (L, x1, y1, x2, y2) => `<g class="rsf-lab">${x2 !== undefined ? `<pa
    the color bands end square at a joint so one segment never bulges over the next, and the outlines go down first so
    the tube reads as one. */
 const PCT = "M210 112 C194 112 192 86 178 82 C160 74 152 108 132 108 C110 108 116 62 94 60 C70 58 62 96 74 114 C86 132 116 132 138 132 C162 132 182 134 188 156 L192 200";
-const LOOP = "M192 200 L230 340 C236 368 274 368 278 340 L285 300";
-const TAL = "M285 300 L310 160 C314 130 310 100 305 82";
+const LOOP = "M192 200 L228 332 C234 358 272 358 276 332 L285 290";
+const TAL = "M285 290 L310 160 C314 130 310 100 305 82";
 const DCT = "M305 82 C301 64 320 58 336 68 C354 80 346 118 364 130 C384 144 406 120 396 96 C388 76 410 56 430 64 C452 72 446 110 454 128 C462 146 488 138 493 118 C496 106 498 98 500 96";
-const CD = "M502 52 L502 336";
+const CD = "M502 52 L502 324";
 const SEG = [
   [[LOOP, 10, "#B3DAF7", "#7DB6E4", true]],                       // the thin limbs first: the thick parts end over them
   [[PCT, 20, "#A7E2BC", "#6FC394", true]],
@@ -87,8 +87,8 @@ const moves = [
   arrow(303, 250, 362, 250, "#FAC478"),                     // TAL: Na-K-2Cl out
   arrow(394, 146, 394, 200, "#CEC1F3"),                     // DCT: NaCl out
   arrow(518, 238, 568, 238, "#FFE68A"),                     // collecting duct: Na+ out to the blood (ENaC)
-  arrow(487, 296, 443, 296, "#B3DAF7"), arrow(487, 336, 443, 336, "#B3DAF7"),   // collecting duct: water out, with ADH
-  arrow(572, 316, 522, 316, "#F7A3BA")                      // ADH on the duct
+  arrow(487, 282, 443, 282, "#B3DAF7"), arrow(487, 316, 443, 316, "#B3DAF7"),   // collecting duct: water out, with ADH
+  arrow(572, 300, 522, 300, "#F7A3BA")                      // ADH on the duct
 ].join("");
 const words = [
   note(26, 39, "Cortex", "start", "mute"), note(28, 230, "Medulla", "start", "mute"),
@@ -97,13 +97,13 @@ const words = [
   note(370, 257, "Na⁺ K⁺ 2Cl⁻", "start"),
   note(408, 190, "NaCl", "start"),
   note(546, 216, "Na⁺", "middle"),
-  note(437, 322, "H₂O", "end"),
-  note(547, 302, "ADH", "middle"),
-  note(62, 369, "Diuretic site", "start", "mute"),
-  note(484, 366, "Urine", "end", "mute")
+  note(437, 306, "H₂O", "end"),
+  note(547, 286, "ADH", "middle"),
+  note(62, 359, "Diuretic site", "start", "mute"),
+  note(486, 354, "Urine", "end", "mute")
 ].join("");
-const blocks = [block(102, 158), block(328, 250), block(394, 162), block(533, 238), block(40, 362)].join("");
-const urine = arrow(502, 344, 502, 368, "#FFE68A", 9, 20, 11);
+const blocks = [block(102, 158), block(328, 250), block(394, 162), block(533, 238), block(40, 352)].join("");
+const urine = arrow(502, 332, 502, 356, "#FFE68A", 9, 20, 11);
 
 export default {
   id: "dxNephron",

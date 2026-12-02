@@ -4,22 +4,22 @@
   "intro": "Oral microbiology. Plaque and caries, the periodontal and pulp bugs, viruses and cancer.",
   "scenes": [
     {
-      "type": "flow",
+      "type": "figure",
       "kicker": "OM-1 · Biofilm and caries",
-      "title": "How plaque forms",
-      "layout": "col",
-      "steps": [
-        "Acquired pellicle in minutes: **Gp340**",
-        "Reversible attachment: weak van der Waals",
-        "Pioneers adhere: Gram-positive streptococci",
-        "Coaggregation: **F. nucleatum** is the bridge",
-        "Maturation: anaerobes such as P. gingivalis",
-        "Dispersal: cells detach, seed new sites"
+      "title": "How plaque matures",
+      "fig": "dxBiofilm",
+      "items": [
+        "A: Acquired pellicle: salivary film in minutes; **Gp340** is the key receptor",
+        "B: Pioneers: Gram-positive **streptococci**; weak hold first, then adhesins",
+        "C: F. nucleatum: the **bridge**, coaggregating early with late colonizers",
+        "D: P. gingivalis: Gram-negative anaerobe as oxygen falls; the **keystone**",
+        "E: T. forsythia: red complex, in the **subgingival** pocket",
+        "F: T. denticola: red complex; a **spirochete**"
       ],
       "trick": "Fuso fuses: F. nucleatum links early streptococci to late Gram-negatives",
       "say": [
-        "[>] The pellicle forms in minutes; G-P-three-forty is the key receptor. [>] Bacteria drift in, held weakly, [>] then streptococci stick for good.",
-        "[>] [*] Fusobacterium is the bridge [>] to late anaerobes like porphyromonas gingivalis. [>] Then cells disperse."
+        "[>] The pellicle forms in minutes; G-P-three-forty is the key receptor. [>] Streptococci drift in, held weakly, then stick for good.",
+        "[>] [*] Fusobacterium is the bridge to the late anaerobes under the gum: [>] porphyromonas gingivalis, [>] tannerella forsythia [>] and treponema denticola. Then cells disperse."
       ]
     },
     {
@@ -51,21 +51,22 @@
       ]
     },
     {
-      "type": "flow",
+      "type": "figure",
       "kicker": "OM-1 · Biofilm and caries",
       "title": "The Stephan curve",
-      "layout": "cycle",
-      "steps": [
-        "Sugar in: plaque bacteria make acid",
-        "pH below **5.5** in minutes: enamel dissolves",
-        "Saliva's **bicarbonate** buffers",
-        "pH climbs back over 30–60 minutes"
+      "fig": "dxStephan",
+      "items": [
+        "A: Sugar in: plaque bacteria make acid; pH falls **within minutes**",
+        "B: Critical pH: **5.5**",
+        "C: Below 5.5: enamel **demineralizes**",
+        "D: Recovery: saliva's **bicarbonate** buffers it over **30–60 minutes**",
+        "E: Sugar again: another attack; frequent sugar selects **acid-tolerant** bacteria"
       ],
-      "trick": "Above 5.5, enamel survives. Frequent sugar picks acid-lovers: ecological plaque hypothesis",
+      "trick": "Above 5.5, enamel survives. How often beats how much: ecological plaque hypothesis",
       "say": [
-        "[>] Sugar in, acid out. [>] In minutes plaque drops below P-H five and a half, and enamel dissolves.",
-        "[>] Saliva's bicarbonate buffers it; [>] it recovers in thirty to sixty minutes.",
-        "[*] Frequent sugar selects the acid-lovers. How often beats how much."
+        "[>] Sugar in, acid out: within minutes plaque falls [>] below P-H five and a half, [>] and enamel dissolves.",
+        "[>] Saliva's bicarbonate buffers it back over thirty to sixty minutes.",
+        "[>] Every new sugar starts it again, and frequent sugar selects the acid-lovers. [*] How often beats how much."
       ]
     },
     {
@@ -132,7 +133,7 @@
       ],
       "trick": "Red complex: one P, two T's. And it bleeds red: deep pockets, bleeding on probing",
       "say": [
-        "[>] [*] The red complex: one P, two T's. Gingivalis, forsythia, denticola. [>] It tracks deep pockets and bleeding.",
+        "[>] [*] The red complex: one P, two T's. [>] It tracks deep pockets and bleeding.",
         "[>] Gingivalis is the keystone: scarce, yet it tips the whole community. Without commensals, it can't. [>] Bone goes when rank-L outruns O-P-G."
       ]
     },

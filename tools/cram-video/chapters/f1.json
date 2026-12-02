@@ -89,7 +89,7 @@
       ],
       "say": [
         "[>] A tenfold gradient: sixty millivolts. [>] Rest sits near potassium's equilibrium potential, because potassium leaks; the pump adds little.",
-        "[>] The trap: a little extra potassium nears threshold, but enough locks the sodium channels inactivated, and muscles weaken. [>] Low potassium hyperpolarizes."
+        "[>] The trap: a little extra potassium nears threshold; enough locks the sodium channels inactivated, and muscles weaken. [>] Low potassium hyperpolarizes."
       ]
     },
     {
@@ -129,7 +129,7 @@
         ]
       ],
       "say": [
-        "[>] Dominant: every generation. [>] Recessive skips; a healthy sibling of an affected child is a carrier two in three. [>] Ex-linked recessive: never father to son.",
+        "[>] Dominant: every generation. [>] Recessive skips; an unaffected sibling is a carrier two in three. [>] Ex-linked recessive: never father to son.",
         "[>] Oncogenes need one hit. [>] Tumor suppressors, like R-B and P fifty-three, need two."
       ]
     },
@@ -322,7 +322,7 @@
         }
       ],
       "say": [
-        "[>] Every complement pathway meets at C-three. [>] C-three-b opsonizes. [>] C-three-a and C-five-a inflame.",
+        "[>] All three pathways meet at C-three. [>] C-three-b opsonizes. [>] C-three-a and C-five-a inflame.",
         "[>] C-five to nine punch holes; missing them, think Neisseria. [>] No C-one inhibitor: hereditary angioedema, swelling after dental work."
       ]
     },
@@ -342,6 +342,26 @@
       "say": [
         "[>] Selectins roll, [>] chemokines activate, [>] integrins stick: L-F-A-one grabs I-CAM-one.",
         "[>] Squeeze through, [>] follow the gradient. [*] Selectins slow, integrins immobilize."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "F1-7 · Adaptive immunity",
+      "title": "IgG: two heavy chains, two light",
+      "fig": "dxAntibody",
+      "items": [
+        "A: Antigen-binding site: VH + VL at each tip; **one B cell, one specificity**",
+        "B: Light chain: κ or λ; its genes join **V + J** only",
+        "C: Heavy chain: **V + D + J**; its constant part sets the class: IgM first, IgA in saliva",
+        "D: Fab: binds antigen; class switching **never** changes it",
+        "E: Hinge: flexible; **disulfide bonds** join the heavy chains",
+        "F: Fc: Fc receptors (opsonizing, **ADCC**), **C1q**; **FcRn** → placenta"
+      ],
+      "trick": "Fab grabs the antigen; Fc calls for help: phagocytes, NK cells, complement",
+      "say": [
+        "[>] Each tip binds antigen: one B cell, one specificity.",
+        "[>] Light chains: V and J; [>] heavy: V, D and J.",
+        "[>] The Fab grabs. [>] The hinge flexes. [>] [*] The F-C calls for help, and ferries I-G-G across the placenta."
       ]
     },
     {
@@ -394,7 +414,7 @@
     {
       "type": "cards",
       "kicker": "F1-7 · Adaptive immunity",
-      "title": "MHC, signal two and the isotypes",
+      "title": "MHC and signal two",
       "cards": [
         {
           "head": "MHC I → CD8",
@@ -407,16 +427,12 @@
         {
           "head": "Signal 2",
           "body": "**B7–CD28**, after TCR + peptide–MHC; IL-2 is signal 3. No signal 2 = anergy"
-        },
-        {
-          "head": "Isotypes",
-          "body": "IgM pentamer, first · **IgG crosses the placenta** · secretory IgA dimer in saliva"
         }
       ],
       "trick": "Rule of 8: MHC I × CD8 = 8, MHC II × CD4 = 8",
       "say": [
         "[>] M-H-C one shows inside peptides to C-D-eight. [>] M-H-C two shows engulfed ones to C-D-four, once H-L-A-D-M swaps out CLIP. [*] One times eight, two times four.",
-        "[>] No B-seven on C-D-twenty-eight: anergy. [>] Only I-G-G crosses the placenta."
+        "[>] No B-seven on C-D-twenty-eight: anergy."
       ]
     },
     {

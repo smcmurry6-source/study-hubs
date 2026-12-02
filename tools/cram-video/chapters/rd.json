@@ -4,31 +4,25 @@
   "intro": "Radiology: physics, safety, technique, landmarks and the panoramic.",
   "scenes": [
     {
-      "type": "cards",
+      "type": "figure",
       "kicker": "RD-1 · Physics and image quality",
-      "title": "Making x-rays",
-      "cards": [
-        {
-          "head": "Cathode (−)",
-          "body": "Makes the electrons"
-        },
-        {
-          "head": "Anode (+)",
-          "body": "Tungsten target: **> 99% heat**, about 1% x-rays"
-        },
-        {
-          "head": "Bremsstrahlung",
-          "body": "Braking radiation: the **primary source**, a continuous spectrum"
-        },
-        {
-          "head": "Characteristic",
-          "body": "Inner-shell vacancy refilled: minor, discrete energies"
-        }
+      "title": "Making x-rays: the tube head",
+      "fig": "dxTube",
+      "items": [
+        "A: Cathode (−): tungsten filament in a molybdenum cup; **mA** heats it, freeing electrons",
+        "B: Electron stream: **kVp** accelerates them across the vacuum",
+        "C: Anode (+): tungsten target on copper: **> 99% heat**, about 1% x-rays",
+        "D: X-ray beam: mostly **bremsstrahlung**; characteristic is minor",
+        "E: Aluminum filter: strips **low-energy** photons",
+        "F: Lead collimator: restricts the beam: less **scatter** and dose",
+        "G: PID: aims the beam at the receptor"
       ],
       "trick": "Bremsstrahlung means braking: electrons brake by a nucleus and shed photons.",
       "say": [
-        "[>] The cathode makes electrons. [>] At the tungsten anode, over ninety-nine percent becomes heat; about one percent, x-rays.",
-        "[>] Bremsstrahlung is the main source. [*] Braking radiation: electrons brake by a nucleus and shed photons. [>] Characteristic is minor."
+        "[>] Milliamps heat the cathode's tungsten filament, in its molybdenum cup, to free electrons. [>] Kilovolts fling them across the vacuum",
+        "[>] to the tungsten target on copper: over ninety-nine percent heat, about one percent x-rays.",
+        "[>] Mostly bremsstrahlung: [*] electrons braking by a nucleus. Characteristic is minor.",
+        "Out through [>] the aluminum filter, [>] the lead collimator [>] and the P-I-D."
       ]
     },
     {
@@ -82,7 +76,7 @@
         }
       ],
       "say": [
-        "[>] Filtration strips low-energy photons that only add dose. [>] Collimation restricts the beam, cutting scatter and dose.",
+        "[>] Filtration strips the weak photons that only add dose. [>] Collimation cuts scatter and dose.",
         "[>] Inverse square: double the distance, a quarter the intensity."
       ]
     },

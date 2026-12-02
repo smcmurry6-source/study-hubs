@@ -167,7 +167,7 @@ export default {
   title: "The adrenal, outside in",
   key: [
     ["A", "Capsule: under it, the cortex makes steroids from cholesterol"],
-    ["B", "Glomerulosa: aldosterone, salt. Conn: aldosterone ↑, renin ↓, K⁺ ↓"],
+    ["B", "Glomerulosa: aldosterone, salt; spared in pituitary failure. Conn: renin ↓, K⁺ ↓"],
     ["C", "Fasciculata: cortisol, sugar. Cushing: ACTH ↑ pituitary, ectopic; ↓ tumor, pills"],
     ["D", "Reticularis: androgens, sex"],
     ["E", "Medulla: 80% epinephrine, plus norepinephrine"],

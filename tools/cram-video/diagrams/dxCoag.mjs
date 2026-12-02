@@ -57,7 +57,7 @@ const cascade = [
   arrow("M486 104 C476 142 390 158 338 162", 332, 163, 176),
   arrow("M300 178 L300 194", 300, 200, 90),
   arrow("M300 236 L300 268", 300, 274, 90), arrow("M212 255 L292 255", 297, 255, 0, "#7D6F7A"),
-  arrow("M300 310 L300 334", 300, 340, 90), arrow("M236 324 L292 324", 297, 324, 0, "#7D6F7A")
+  arrow("M300 310 L300 324", 300, 330, 90), arrow("M238 316 L292 316", 297, 316, 0, "#7D6F7A")
 ].join("");
 const inhib = [
   inhibit("M413 232 C390 228 364 222 342 220", 338, 220, 180),
@@ -70,22 +70,22 @@ const factors = [
   pill(300, 218, "Xa", 64, "#BDE7CB"),
   pill(186, 255, "II", 52, "#fff", true),
   pill(300, 292, "IIa", 64, "#BDE7CB"),
-  pill(172, 324, "Fibrinogen", 130, "#fff"),
+  pill(172, 316, "Fibrinogen", 130, "#fff"),
   pill(488, 240, "Antithrombin", 150, "#CFEFE6")
 ].join("");
 
 /* the clot: fibrin strands binding a platelet plug */
 const plate = (x, y, r, rot) => `<g transform="rotate(${rot} ${x} ${y})"><path d="M${x - r} ${y} C${x - r} ${y - r * .7} ${x - r * .4} ${y - r * .85} ${x} ${y - r * .8} C${x + r * .5} ${y - r * .9} ${x + r} ${y - r * .6} ${x + r} ${y} C${x + r} ${y + r * .6} ${x + r * .4} ${y + r * .85} ${x} ${y + r * .8} C${x - r * .5} ${y + r * .9} ${x - r} ${y + r * .6} ${x - r} ${y} Z" fill="#D7CBF4" stroke="${INK}" stroke-width="2.6"/><circle cx="${f(x - r * .25)}" cy="${f(y - r * .1)}" r="${f(r * .18)}" fill="#A895E0"/><circle cx="${f(x + r * .3)}" cy="${f(y + r * .15)}" r="${f(r * .14)}" fill="#A895E0"/></g>`;
-const STRANDS = "M338 362 C380 370 410 360 446 352 M336 352 C372 344 400 330 432 318 M420 300 C446 328 476 356 520 372 M470 302 C474 332 500 352 548 350 M410 374 C452 360 510 334 566 318 M450 296 C490 300 530 320 560 344";
+const STRANDS = "M338 352 C380 358 410 348 446 340 M336 342 C372 334 400 320 432 308 M420 290 C446 318 476 344 520 358 M470 292 C474 322 500 342 548 340 M410 362 C452 350 510 324 566 308 M450 286 C490 290 530 310 560 334";
 const clot = `
   <path d="${STRANDS}" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" opacity=".55"/>
   <path d="${STRANDS}" fill="none" stroke="#F2C94C" stroke-width="5" stroke-linecap="round"/>
-  ${plate(456, 330, 22, -10)}${plate(510, 312, 20, 20)}${plate(530, 354, 21, -25)}${plate(474, 368, 16, 8)}
-  ${pill(300, 358, "Fibrin", 78, "#FBE7A8")}`;
+  ${plate(456, 320, 22, -10)}${plate(510, 302, 20, 20)}${plate(530, 342, 21, -25)}${plate(474, 354, 16, 8)}
+  ${pill(300, 348, "Fibrin", 78, "#FBE7A8")}`;
 
 const legend = `${kbadge(38, 198)}${note(56, 204, "Needs vitamin K", "start", "mute")}${block(38, 226)}${note(56, 232, "Drug target", "start", "mute")}`;
 const words = [note(30, 40, "Intrinsic · aPTT"), note(328, 40, "Extrinsic · PT/INR"), note(30, 172, "Common")].join("");
-const blocks = [block(268, 218), block(268, 292), block(512, 294)].join("");
+const blocks = [block(268, 218), block(268, 292), block(512, 284)].join("");
 
 export default {
   id: "dxCoag",
@@ -99,6 +99,6 @@ export default {
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="The clotting cascade: the intrinsic arm (XII, XI, IX with VIII) and the extrinsic arm (tissue factor with VII) meet at factor X; Xa makes thrombin from prothrombin, thrombin makes fibrin from fibrinogen, and fibrin binds the platelet plug. Vitamin K factors, antithrombin, Xa, thrombin and platelets are marked as drug targets.">
   ${zones}${words}${cascade}${inhib}${clot}${factors}${blocks}${legend}
-  ${lab("A", 566, 40, 553, 59)}${lab("B", 488, 190, 488, 222)}${lab("C", 386, 182, 330, 206)}${lab("D", 390, 310, 331, 300)}${lab("E", 566, 278, 528, 302)}
+  ${lab("A", 300, 38, 251, 59)}${lab("B", 488, 190, 488, 222)}${lab("C", 386, 182, 330, 206)}${lab("D", 390, 310, 331, 300)}${lab("E", 566, 262, 528, 292)}
 </svg>`
 };

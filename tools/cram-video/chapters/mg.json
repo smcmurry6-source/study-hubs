@@ -151,8 +151,8 @@
         "B: RANK: on the precursor; RANKL binding makes an osteoclast",
         "C: OPG: the osteoblast's **decoy**, soaking up RANKL",
         "D: Osteoclast: ruffled border; acid and cathepsin K dig **Howship's lacuna**",
-        "E: Bisphosphonate: in bone for **years**; the osteoclast takes it up and dies. MRONJ",
-        "F: Denosumab: antibody to **RANKL**; MRONJ too. Wears off: rebound loss on stopping"
+        "E: Bisphosphonate: years in bone; blocks **FPP synthase**, osteoclast dies. Upright 30 min",
+        "F: Denosumab: antibody to **RANKL**, also MRONJ; wears off: rebound loss on stopping"
       ],
       "say": [
         "[>] Osteoblasts make rank ligand; P-T-H works through them. [>] It binds rank on a precursor, making an osteoclast. [>] O-P-G is the decoy.",
