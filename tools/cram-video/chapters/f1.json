@@ -350,12 +350,12 @@
       "title": "IgG: two heavy chains, two light",
       "fig": "dxAntibody",
       "items": [
-        "A: Antigen-binding site: VH + VL; **one B cell, one specificity**",
+        "A: Antigen-binding site: **one B cell, one specificity**",
         "B: Light chain: κ or λ; genes join **V + J**",
-        "C: Heavy chain: **V + D + J**; sets the class: IgM first, IgA in saliva",
+        "C: Heavy chain: **V + D + J**; class: IgM first, IgA in saliva",
         "D: Fab: binds antigen; switching **never** changes it",
-        "E: Hinge: flexible; **disulfide bonds** join the heavy chains",
-        "F: Fc: Fc receptors (**ADCC**), **C1q**; **FcRn** → placenta"
+        "E: Hinge: flexible; **disulfide bonds**",
+        "F: Fc: Fc receptors, **C1q**; **FcRn** → placenta"
       ],
       "trick": "Fab grabs the antigen; Fc calls for help: phagocytes, NK cells, complement",
       "say": [
