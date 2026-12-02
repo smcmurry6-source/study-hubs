@@ -2753,6 +2753,7 @@ var html = '<div class="hx-page home">' +
 '<p class="live-line" data-liveline></p>' +
 (X.chips ? '<p class="exam-facts">' + X.chips.map(esc).join(" · ") + "</p>" : "") +
 "</div>" +
+(CORE.video && (CORE.video.parts || []).length ? hp("video", vidCardHTML(CORE.video)) : "") +
 hp("quick", '<nav class="quick' + (pod ? " has-pod" : "") + '" aria-label="Start studying" data-hp="quick">' +
 q("#questions", "questions", "Practice questions", pl(left, "question") + " for the exam you haven't tried", "is-primary") +
 q("#questions/drill", "drill", "Daily drill", "Misses and high-yield, a few minutes") +
@@ -2827,6 +2828,21 @@ return '<li class="tl-' + when + (e.kind ? " tl-" + e.kind : "") + '"><span clas
 }).join("") + "</ol>";
 }
 var POD_COL = { tint: "#F2C94C", light: "#FFFFFF", line: "#F2C94C" };
+function vidCardHTML(V){
+var parts = V.parts || [], base = String(V.base || "").replace(/\/?$/, "/");
+var secs = parts.reduce(function(n, p){ return n + (p.dur || 0); }, 0), min = Math.round(secs / 60);
+var courses = parts.filter(function(p){ return p.id !== "intro" && p.id !== "signoff"; }).length;
+var was = null; try { was = JSON.parse(localStorage.getItem("sh_video:" + HUB) || "null"); } catch (e) {}
+var at = was && parts[was.i] && (was.i > 0 || was.t > 5) ? parts[was.i] : null;
+var mmss = function(s){ s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+return '<a class="vidcard" href="#more/video" data-hp="video">' +
+'<span class="vc-art" aria-hidden="true"><img src="' + esc(base + parts[0].file + ".jpg") + '" alt="" decoding="async"><span class="vc-play">' + icon("play", 34) + "</span>" +
+'<span class="vc-len num">' + (min >= 55 && min <= 75 ? "About an hour" : min + " min") + "</span></span>" +
+'<span class="vc-text"><span class="vc-new">New · Video</span><b class="vc-title">' + esc(V.title || "Video") + "</b>" +
+'<span class="vc-sub">Timmy\'s video review of all ' + courses + " courses: the high-yield points with diagrams, the memory tricks, and a lightning round at the end of each.</span>" +
+'<span class="vc-meta">' + pl(parts.length, "chapter") + " · pick a course or watch straight through · captions</span>" +
+'<span class="vc-btn">' + icon("play", 18) + (at ? "Resume: " + esc(at.title) + (was.t > 5 ? " at " + mmss(was.t) : "") : "Watch") + "</span></span></a>";
+}
 function podMiniHTML(pod){
 var min = pod.duration ? Math.round(pod.duration / 60) : 0;
 var G = window.shGame, mins = pod.duration ? Math.ceil(pod.duration / 60) : 0, earn = mins && G && G.live && G.live() ? '<span class="pm-earn">Up to +' + fmt(mins * 10 + 100) + " XP and " + fmt(mins * 5 + 100) + " crowns</span>" : "";

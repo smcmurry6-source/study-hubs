@@ -326,6 +326,22 @@ transition: background var(--t-hover) var(--ease-out), transform var(--t-press) 
 .ql.ql-wide:hover { background: var(--active); }
 .quick.has-pod .ql.is-primary { grid-column: auto; }
 .quick.has-pod .ql-pod { grid-column: 4; grid-row: 1 / span 2; }
+.hx .vidcard { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: stretch; border-radius: var(--r-panel); overflow: hidden; background: var(--hub); color: #fff; text-decoration: none; box-shadow: 0 6px 0 rgba(20,10,40,.18); }
+.hx .vidcard:hover { filter: brightness(1.06); }
+.vidcard:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.vidcard .vc-art { position: relative; aspect-ratio: 16 / 9; background: #1b1330; overflow: hidden; }
+.vidcard .vc-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vidcard .vc-play { position: absolute; left: 14px; bottom: 14px; width: 66px; height: 66px; border-radius: 50%; background: #fff; color: var(--hub); display: grid; place-items: center; box-shadow: 0 6px 0 rgba(0,0,0,.28), 0 0 0 8px rgba(255,255,255,.28); }
+.vidcard .vc-play .ic { margin-left: 4px; }
+.vidcard .vc-len { position: absolute; right: 12px; top: 12px; padding: 4px 10px; border-radius: 8px; background: rgba(10,6,24,.78); color: #fff; font-size: .85rem; font-weight: 800; }
+.vidcard .vc-text { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 22px 26px; min-width: 0; }
+.vidcard .vc-new { font-size: .78rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: #FFE27A; }
+.vidcard .vc-title { font-size: 1.7rem; line-height: 1.08; color: #fff; }
+.vidcard .vc-sub { color: #fff; line-height: 1.35; }
+.vidcard .vc-meta { color: #fff; opacity: .9; font-size: .9rem; }
+.vidcard .vc-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 18px; border-radius: 999px; background: #fff; color: var(--hub); font-weight: 900; max-width: 100%; }
+.vidcard .vc-btn .ic { flex: none; }
+@media (max-width: 720px) { .hx .vidcard { grid-template-columns: 1fr; } .vidcard .vc-text { padding: 16px 18px 18px; } .vidcard .vc-title { font-size: 1.45rem; } }
 .hx .ql-pod { position: relative; overflow: hidden; align-items: stretch; padding: 14px 16px; background: var(--hub); color: #fff; }
 .hx .ql-pod:hover { background: var(--hub); filter: brightness(1.08); }
 .ql-pod:focus-visible { outline-color: var(--text); }
