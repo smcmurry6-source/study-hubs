@@ -111,11 +111,15 @@ b { font-weight: 900; color: var(--cd); }
 
 /* curves */
 .cv { position: absolute; inset: 0; }
-.cv svg { width: 100%; height: 100%; overflow: visible; }
+.cv svg { height: 100%; overflow: visible; }
 .cv .ax { stroke: var(--ink); stroke-width: 5; fill: none; stroke-linecap: round; }
 .cv .gr { stroke: #ebe3ea; stroke-width: 2; }
 .cv .lab { font: 800 30px "Nunito Sans"; fill: #6e5f6c; }
-.cv .cl { font: 900 30px "Nunito Sans"; }
+.cv { display: flex; gap: 30px; align-items: center; }
+.cv svg { flex: none; }
+.cv .cvl { flex: none; display: flex; flex-direction: column; gap: 22px; }
+.cv .cvl .li { display: flex; gap: 16px; align-items: flex-start; font-size: 30px; font-weight: 750; line-height: 1.2; }
+.cv .cvl .sw { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 4px solid var(--ink); color: #fff; font-weight: 1000; font-size: 21px; display: grid; place-items: center; }
 .cv .mk { stroke: #9d8f9b; stroke-width: 3; stroke-dasharray: 10 10; }
 .cv .mkl { font: 900 26px "Nunito Sans"; fill: #6e5f6c; }
 

@@ -270,16 +270,18 @@
     var keys = $(".keys", box);
     if (s.trickH) keys.style.paddingBottom = s.trickH + "px";
     var n = d.items.length;
-    fitFs(s.el, keys, n <= 3 ? 42 : n <= 5 ? 37 : 33, 22);
-    /* a key that still doesn't fit (a long key under the trick's note): the picture gives up some width, then the note's
-       words shrink, so no item is ever under the note */
-    if (keys.scrollHeight > keys.clientHeight + 2) {
+    /* the key fits above the trick's note, measured from its last item (a column's scroll height misses what runs into
+       its padding): the type shrinks, then the picture gives up some width, then the note's words shrink */
+    var over = function(){ var kr = keys.getBoundingClientRect(), last = $$(".ky", keys).pop(); return !!last && last.getBoundingClientRect().bottom > kr.bottom - (parseFloat(keys.style.paddingBottom) || 0) + 2; };
+    var fitKeys = function(){ var f = n <= 3 ? 42 : n <= 5 ? 37 : 33, g = 0; s.el.style.setProperty("--fs", f + "px"); while (g++ < 40 && f > 22 && over()) { f -= 1.5; s.el.style.setProperty("--fs", f + "px"); } };
+    fitKeys();
+    if (over()) {
       $(".pic", box).style.width = "44%";
       var tk = $(".trick", s.el);
-      if (tk && s.trickH) tk.style.left = (64 + Math.round((s.el.querySelector(".card").clientWidth - 128) * 0.44) + 40) + "px";
-      fitFs(s.el, keys, n <= 3 ? 42 : n <= 5 ? 37 : 33, 22);
+      if (tk && s.trickH) { tk.style.left = (64 + Math.round((s.el.querySelector(".card").clientWidth - 128) * 0.44) + 40) + "px"; s.trickH = tk.offsetHeight + 30; keys.style.paddingBottom = s.trickH + "px"; }
+      fitKeys();
       var tx2 = tk && $(".tx", tk), f2 = tx2 ? parseFloat(getComputedStyle(tx2).fontSize) : 0, g3 = 0;
-      while (tk && s.trickH && keys.scrollHeight > keys.clientHeight + 2 && f2 > 22 && g3++ < 12) { f2 -= 2; tx2.style.fontSize = f2 + "px"; s.trickH = tk.offsetHeight + 30; keys.style.paddingBottom = s.trickH + "px"; }
+      while (tk && s.trickH && over() && f2 > 22 && g3++ < 12) { f2 -= 2; tx2.style.fontSize = f2 + "px"; s.trickH = tk.offsetHeight + 30; keys.style.paddingBottom = s.trickH + "px"; }
     }
     var pic = $(".pic", box), zoom = $(".zoom", box), pr = pic.getBoundingClientRect();
     var labs = {};
@@ -319,7 +321,8 @@
   };
   B.curves = function(s, d, body){
     var Wb = body.clientWidth, Hb = body.clientHeight, svgNS = "http://www.w3.org/2000/svg";
-    var L = 120, R = 330, Tp = 30, Bt = 96, pw = Wb - L - R, ph = Hb - Tp - Bt;
+    var LG = Math.round(Wb * 0.34), Wp = Wb - LG - 30;
+    var L = 120, R = 40, Tp = 30, Bt = 96, pw = Wp - L - R, ph = Hb - Tp - Bt;
     var X = function(x){ return L + pw * x / 100; }, Y = function(y){ return Tp + ph * (1 - clamp(y, 0, 100) / 100); };
     var cols = [getComputedStyle(s.el).getPropertyValue("--cd").trim() || "#6b46a8", "#3B2E3A", "#E64D72", "#3D9BE0"];
     var fn = function(c, x){
@@ -328,12 +331,12 @@
       if (c.kind === "line") return c.a * x + c.b;
       return c.b * Math.pow(0.5, x / c.a);
     };
-    var h = '<svg viewBox="0 0 ' + Wb + " " + Hb + '"><defs><marker id="ax' + s.id + '" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3B2E3A"/></marker></defs>';
+    var h = '<svg viewBox="0 0 ' + Wp + " " + Hb + '" style="width:' + Wp + 'px"><defs><marker id="ax' + s.id + '" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3B2E3A"/></marker></defs>';
     [25, 50, 75].forEach(function(g){ h += '<line class="gr" x1="' + X(0) + '" x2="' + X(100) + '" y1="' + Y(g) + '" y2="' + Y(g) + '"/><line class="gr" y1="' + Y(0) + '" y2="' + Y(100) + '" x1="' + X(g) + '" x2="' + X(g) + '"/>'; });
     h += '<path class="ax" d="M' + X(0) + " " + Y(0) + " L" + (X(100) + 30) + " " + Y(0) + '" marker-end="url(#ax' + s.id + ')"/><path class="ax" d="M' + X(0) + " " + Y(0) + " L" + X(0) + " " + (Y(100) - 24) + '" marker-end="url(#ax' + s.id + ')"/>';
     h += '<text class="lab" x="' + (X(50)) + '" y="' + (Y(0) + 64) + '" text-anchor="middle">' + esc(d.x) + "</text>";
     h += '<text class="lab" transform="translate(' + (L - 54) + " " + Y(50) + ') rotate(-90)" text-anchor="middle">' + esc(d.y) + "</text>";
-    (d.marks || []).forEach(function(m, i){ h += '<g class="mkg" data-i="' + i + '"><line class="mk" x1="' + X(m.x) + '" x2="' + X(m.x) + '" y1="' + Y(0) + '" y2="' + Y(100) + '"/><text class="mkl" x="' + (X(m.x) + 12) + '" y="' + (Y(96) + i * 30) + '">' + esc(m.label) + "</text></g>"; });
+    (d.marks || []).forEach(function(m, i){ h += '<g class="mkg" data-i="' + i + '"><line class="mk" x1="' + X(m.x) + '" x2="' + X(m.x) + '" y1="' + Y(0) + '" y2="' + Y(100) + '"/><text class="mkl" x="' + (X(m.x) + 8) + '" y="' + (Tp - 8 - i * 28) + '">' + esc(m.label) + "</text></g>"; });
     var ends = [];
     d.curves.forEach(function(c, i){
       var pts = [], last = null;
@@ -341,16 +344,16 @@
       h += '<path class="cu" data-i="' + i + '" d="M' + pts.join(" L") + '" fill="none" stroke="' + cols[i % 4] + '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"' + (i === 1 ? ' stroke-dasharray="1 0"' : "") + "/>";
       ends.push([X(last[0]), Y(last[1]), cols[i % 4], c.label]);
     });
-    /* the curves' names at their ends, kept apart */
-    ends.sort(function(a, b){ return a[1] - b[1]; }).forEach(function(e, i, arr){ if (i && e[1] - arr[i - 1][1] < 40) e[1] = arr[i - 1][1] + 40; });
-    ends.forEach(function(e){ h += '<text class="cl" data-l="' + esc(e[3]) + '" x="' + (e[0] + 18) + '" y="' + (e[1] + 10) + '" fill="' + e[2] + '">' + esc(e[3]) + "</text>"; });
+    /* each curve's end gets a numbered dot; the names are a legend beside the plot, where they wrap */
+    ends.forEach(function(e, i){ h += '<g class="cl"><circle cx="' + e[0].toFixed(1) + '" cy="' + e[1].toFixed(1) + '" r="17" fill="' + e[2] + '" stroke="#3B2E3A" stroke-width="4"/><text x="' + e[0].toFixed(1) + '" y="' + (e[1] + 8).toFixed(1) + '" text-anchor="middle" font-size="22" font-weight="1000" fill="#fff" font-family="Nunito Sans">' + (i + 1) + "</text></g>"; });
     h += "</svg>";
+    h += '<div class="cvl" style="width:' + LG + 'px">' + d.curves.map(function(c, i){ return '<div class="li"><span class="sw" style="background:' + cols[i % 4] + '">' + (i + 1) + '</span><span class="tx">' + fmt(c.label) + "</span></div>"; }).join("") + "</div>";
     var box = div("cv", h);
     body.appendChild(box);
-    var cus = $$(".cu", box), cls = d.curves.map(function(c){ return $$(".cl", box).filter(function(x){ return x.getAttribute("data-l") === c.label; })[0]; }), mks = $$(".mkg", box);
+    var cus = $$(".cu", box), cls = $$(".cl", box), lis = $$(".cvl .li", box), mks = $$(".mkg", box);
     var lens = cus.map(function(p){ var Lx = p.getTotalLength(); p.style.strokeDasharray = Lx + " " + Lx; return Lx; });
     return function(t){
-      cus.forEach(function(p, k){ var u = eout(seen(s.steps[k], t, 1.0)); S(p, "strokeDashoffset", String(Math.round(lens[k] * (1 - u)))); S(p, "opacity", u > 0 ? "1" : "0"); if (cls[k]) S(cls[k], "opacity", String(r2(clamp((u - 0.7) * 3.3)))); });
+      cus.forEach(function(p, k){ var u = eout(seen(s.steps[k], t, 1.0)); S(p, "strokeDashoffset", String(Math.round(lens[k] * (1 - u)))); S(p, "opacity", u > 0 ? "1" : "0"); if (cls[k]) S(cls[k], "opacity", String(r2(clamp((u - 0.7) * 3.3)))); if (lis[k]) reveal(lis[k], seen(s.steps[k], t, 0.42), 0, 30); });
       mks.forEach(function(m){ S(m, "opacity", String(r2(seen(s.t0 + 0.7, t, 0.5)))); });
     };
   };
