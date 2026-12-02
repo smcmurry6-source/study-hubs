@@ -5,14 +5,16 @@
    repo's `audio` commit, then its Publish workflow. Then it writes the hub's core.json `video` (the parts in order, each
    with its file name and length), which widget/video.js plays, and runs the content build.
 
-     node tools/cram-video/publish.mjs [--hub review-of-systems] [--wait] [--dry] [--branch <name>]
+     node tools/cram-video/publish.mjs [--hub review-of-systems] [--wait] [--dry] [--branch <name>] [--replace]
+
+   --replace takes the hub's earlier cut off the audio site in the same upload: only while no live page names it.
 
    The file names carry their content's hash, so a new cut is a new file: the live page keeps playing the one its own
    core.json names until the pull request that names the new one merges, and the audio site drops a file two weeks after
    the live core.json stops naming it. Commit core.json (never the video) in the pull request. */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync, statSync, mkdirSync, copyFileSync, rmSync, mkdtempSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, statSync, mkdirSync, copyFileSync, rmSync, mkdtempSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -62,6 +64,9 @@ try {
   run("git", ["clone", "-q", "--depth", "1", "--single-branch", "--branch", "audio", REPO_URL, dir], { stdio: "inherit" });
   g(["checkout", "-q", "-B", "up"]);
   const to = join(dir, "hubs", hub, "video"); mkdirSync(to, { recursive: true });
+  /* --replace: take the hub's earlier cut off at once (only while no live page names it, as before the pull request that
+     first names a video merges); otherwise it stays until two weeks after the live core.json stops naming it */
+  if (has("--replace")) for (const f of readdirSync(to)) if (!up.some((u) => f.startsWith(u.file + "."))) rmSync(join(to, f));
   for (const u of up) for (const x of [".mp4", ".vtt", ".jpg"]) copyFileSync(u.f(x), join(to, u.file + x));
   g(["add", "-A"]);
   const who = ["-c", `user.name=${tryRun("git", ["-C", ROOT, "config", "user.name"]) || "study hubs"}`, "-c", `user.email=${tryRun("git", ["-C", ROOT, "config", "user.email"]) || "noreply@github.com"}`];

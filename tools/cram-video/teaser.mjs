@@ -67,7 +67,9 @@ execFileSync("ffmpeg", ["-y", "-loglevel", "error",
   `[0:v]scale=1280:720,fps=30,format=yuv420p,setsar=1[v0];[1:v]scale=1280:720,fps=30,format=yuv420p,setsar=1[v1];` +
   `[v0][v1]xfade=transition=fade:duration=0.6:offset=${T.toFixed(3)}[v];` +
   `[0:a]atrim=0:${(T + 0.6).toFixed(3)},afade=t=out:st=${(T - 0.4).toFixed(3)}:d=1[a0];[2:a]afade=t=in:d=0.3,afade=t=out:st=${CARD - 1.5}:d=1.5[a1];[a0][a1]acrossfade=d=0.6[a]`,
-  "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+  /* only the picture and the sound: the full video's chapter marks (a chapter track running 64 minutes) made a phone show
+     the preview as over an hour long, black after the cut (Sam, on the first preview) */
+  "-map", "[v]", "-map", "[a]", "-map_chapters", "-1", "-map_metadata", "-1", "-dn", "-sn", "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
   "-movflags", "+faststart", "-metadata", "title=Cram Session: a preview", dst], { stdio: "inherit" });
 fs.rmSync(page); fs.rmSync(png);
 const mb = fs.statSync(dst).size / 1048576;

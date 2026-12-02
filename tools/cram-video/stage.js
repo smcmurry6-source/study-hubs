@@ -59,17 +59,19 @@
   function mouthAt(t){ var f = Math.floor(t * FPS); f -= f % 2; return Math.round((TL.mouth[clamp(f, 0, TL.mouth.length - 1)] || 0) * 10) / 10; }
   function blinkAt(t){ var f = Math.floor(t * FPS); f -= f % 2; var tt = f / FPS; for (var i = 0; i < BLINKS.length; i++) { var d = tt - BLINKS[i]; if (d >= 0 && d < 0.14) return 0.12; if (d < 0) break; } return 1; }
   function talk(root, t, opt){
-    /* his mouth, eyes, a little bob and the arm, on twos (15 drawings a second, the way a cartoon is animated) */
+    /* his mouth and eyes on twos (15 drawings a second, the way a cartoon is animated). His body only breathes, slowly
+       and smoothly, and his arm stays still: a bob and an arm that followed his voice jumped every two frames (Sam, on the
+       first cut: "It looks jittery") */
     opt = opt || {};
     var o = opt.shut ? 0 : mouthAt(t), f = Math.floor(t * FPS); f -= f % 2;
-    var wob = Math.round(Math.sin(f * 0.9) * 10) / 10;
+    var tt = f / FPS, wob = Math.round(Math.sin(tt * 1.9) * 10) / 10;
     $$(".tm-mouth", root).forEach(function(m){ T(m, mouthSvg(o, wob, G.INK)); });
     var bl = blinkAt(t);
     $$(".shpet-eye", root).forEach(function(e){ S(e, "transform", "scaleY(" + bl + ")"); });
     var tim = $(".tm-timmy", root);
-    if (tim) S(tim, "transform", "translateY(" + r1(-o * 3 + (opt.bob ? Math.sin(f / FPS * 2.2) * 2 : 0)) + "px)");
+    if (tim) S(tim, "transform", "translateY(" + r1(Math.sin(tt * 1.4) * (opt.bob ? 2 : 1)) + "px)");
     var arm = $(".tm-arm-r", root);
-    if (arm) S(arm, "transform", "rotate(" + r1(opt.wave != null ? opt.wave : -o * 7) + "deg)");
+    if (arm) S(arm, "transform", "rotate(" + r1(opt.wave != null ? opt.wave : 0) + "deg)");
   }
   function prepTimmy(root){
     $$(".shpet-eye", root).forEach(function(e){ e.style.transformBox = "fill-box"; e.style.transformOrigin = "50% 55%"; });
@@ -590,8 +592,7 @@
     var tp = back(seen(E0 + 0.5, t, 0.6));
     S(eTim, "transform", "translateY(" + r1((1 - tp) * 520) + "px)");
     confetti(eConf, Math.max(0, u - 0.02) / 2.6, 1);
-    var f = Math.floor(t * FPS); f -= f % 2;
-    talk(endc, t, { shut: true, wave: -26 + 22 * Math.sin(f / FPS * 7) });
+    talk(endc, t, { shut: true, wave: -26 + 22 * Math.sin(u * 5) });
   }
 
   /* ---------- a frame ---------- */
