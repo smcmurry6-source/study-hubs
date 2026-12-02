@@ -39,7 +39,7 @@ check-in hours: its entry in `hubs.js`.
   "No arcade", [decisions](../decisions.md)): More hides its tile while `SH_HUB.arcade` has no games. No Timmy Time. In `sw.js`
   it is in `HUBS` and in `NO_ARCADE` (no arcade files to keep for offline; its figures.js/css are kept).
 - **The cram video, Cram Session (2026-12-02, the eve of Mock 1)**: Timmy's video review of all 14 courses, one chapter each
-  (about 65 minutes), made by `tools/cram-video/` (its `README.md`; [the task](../tasks/2026-12-02-review-of-systems-cram-video.md)).
+  (about 65 minutes), made by `tools/cram-video/` (its `README.md`; [the task](../tasks/done/2026-12-02-review-of-systems-cram-video.md)).
   It plays from More, Cram Session (`widget/video.js`; Home links to it), one file per chapter on the audio site, named by
   `core.json`'s `video`. The hub's `"audio": "off"` stays: the audio site now takes only a hub's audio folder for it
   (study-hubs-audio#1). **At archiving (Dec 10)** take `video` out of `core.json` with the rest

@@ -6,7 +6,7 @@ order of the hub's `core.json` `groups`), narrated by Timmy in the Timmy Time vo
 on sticky notes, mnemonics whose letters flip as he says them) and a lightning round of new board-style questions with a
 four-second countdown. About 65 minutes (3 to 7 a course), 1920 x 1080, 30 fps, with chapter marks and captions. The class
 watches it on the hub (More, Cram Session), one file per chapter on the audio site.
-[The task](../../vault/tasks/2026-12-02-review-of-systems-cram-video.md) has Sam's asks.
+[The task](../../vault/tasks/done/2026-12-02-review-of-systems-cram-video.md) has Sam's asks.
 
 **Nothing here is on the site.** The video and its working files (`out/`) are never committed (`.gitignore`): the site
 publishes every file in `main`, and recordings stay out of the repo
