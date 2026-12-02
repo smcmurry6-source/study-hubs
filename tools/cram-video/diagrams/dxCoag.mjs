@@ -54,24 +54,24 @@ const zones = `
 const cascade = [
   arrow("M86 84 L114 84", 120, 84, 0), arrow("M166 84 L194 84", 200, 84, 0),
   arrow("M244 128 C256 144 262 154 266 160", 269, 165, 60),
-  arrow("M464 104 C450 140 380 158 338 162", 332, 163, 175),
+  arrow("M486 104 C476 142 390 158 338 162", 332, 163, 176),
   arrow("M300 178 L300 194", 300, 200, 90),
   arrow("M300 236 L300 268", 300, 274, 90), arrow("M212 255 L292 255", 297, 255, 0, "#7D6F7A"),
   arrow("M300 310 L300 334", 300, 340, 90), arrow("M236 324 L292 324", 297, 324, 0, "#7D6F7A")
 ].join("");
 const inhib = [
-  inhibit("M416 232 C390 228 364 222 342 220", 338, 220, 180),
-  inhibit("M424 252 C396 262 366 282 342 290", 338, 291, 160)
+  inhibit("M413 232 C390 228 364 222 342 220", 338, 220, 180),
+  inhibit("M420 254 C396 264 366 282 342 290", 338, 291, 160)
 ].join("");
 const factors = [
   pill(60, 84, "XII", 52, "#fff"), pill(140, 84, "XI", 52, "#fff"), pill(226, 84, "IX", 52, "#fff", true), pill(226, 118, "+ VIII", 70, "#F3EEF2", false, true),
-  pill(400, 84, "Tissue factor", 140, "#fff"), note(485, 91, "+", "middle"), pill(526, 84, "VII", 56, "#fff", true),
+  pill(398, 84, "Tissue factor", 148, "#fff"), note(485, 91, "+", "middle"), pill(526, 84, "VII", 56, "#fff", true),
   pill(300, 160, "X", 56, "#fff", true),
   pill(300, 218, "Xa", 64, "#BDE7CB"),
   pill(186, 255, "II", 52, "#fff", true),
   pill(300, 292, "IIa", 64, "#BDE7CB"),
-  pill(176, 324, "Fibrinogen", 120, "#fff"),
-  pill(482, 240, "Antithrombin", 132, "#CFEFE6")
+  pill(172, 324, "Fibrinogen", 130, "#fff"),
+  pill(488, 240, "Antithrombin", 150, "#CFEFE6")
 ].join("");
 
 /* the clot: fibrin strands binding a platelet plug */
@@ -83,7 +83,7 @@ const clot = `
   ${plate(456, 330, 22, -10)}${plate(510, 312, 20, 20)}${plate(530, 354, 21, -25)}${plate(474, 368, 16, 8)}
   ${pill(300, 358, "Fibrin", 78, "#FBE7A8")}`;
 
-const legend = `${kbadge(38, 198)}${note(56, 204, "Vitamin K–made", "start", "mute")}${block(38, 226)}${note(56, 232, "Drug target", "start", "mute")}`;
+const legend = `${kbadge(38, 198)}${note(56, 204, "Vitamin K–dependent", "start", "mute")}${block(38, 226)}${note(56, 232, "Drug target", "start", "mute")}`;
 const words = [note(30, 40, "Intrinsic · aPTT"), note(328, 40, "Extrinsic · PT/INR"), note(30, 172, "Common")].join("");
 const blocks = [block(268, 218), block(268, 292), block(512, 294)].join("");
 
@@ -99,6 +99,6 @@ export default {
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="The clotting cascade: the intrinsic arm (XII, XI, IX with VIII) and the extrinsic arm (tissue factor with VII) meet at factor X; Xa makes thrombin from prothrombin, thrombin makes fibrin from fibrinogen, and fibrin binds the platelet plug. Vitamin K factors, antithrombin, Xa, thrombin and platelets are marked as drug targets.">
   ${zones}${words}${cascade}${inhib}${clot}${factors}${blocks}${legend}
-  ${lab("A", 568, 132, 556, 70)}${lab("B", 482, 190, 482, 222)}${lab("C", 386, 182, 330, 206)}${lab("D", 386, 318, 330, 302)}${lab("E", 566, 278, 528, 302)}
+  ${lab("A", 566, 40, 553, 59)}${lab("B", 488, 190, 488, 222)}${lab("C", 386, 182, 330, 206)}${lab("D", 390, 310, 331, 300)}${lab("E", 566, 278, 528, 302)}
 </svg>`
 };
