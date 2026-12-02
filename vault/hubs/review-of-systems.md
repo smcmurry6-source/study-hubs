@@ -184,7 +184,7 @@ check-in hours: its entry in `hubs.js`.
   courses** (Sam: "do not include the topics that were not in the original list ... so oral surgery and operative and pedo
   and such"): about 250 practice items on oral histology and tooth development, operative dentistry and dental materials,
   prosthodontics, endodontics and trauma, clinical periodontics, pediatric dentistry, oral surgery, oral pathology and
-  infection control got no question (the list is in the PR, PR_LINK).
+  infection control got no question (the list is in the PR, [#608](https://github.com/smcmurry6-source/study-hubs/pull/608)).
   **Where a practice key was wrong or dated, the new question keys the right fact** (about 35 items: the AV node is
   slowest, cross-allergy is 1-2%, HSV-1 sleeps in the trigeminal ganglion, Turcot is mostly dominant...; the PR lists them).
   Two test points a course said not to learn, kept at Sam's word ("Keep them": the practice session asks them):
