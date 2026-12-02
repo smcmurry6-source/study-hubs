@@ -41,8 +41,9 @@ const S = 262;                                     // the bone surface
 const PIT = [384, 526];                            // Howship's lacuna under the osteoclast
 const pitY = (x) => { const t = (x - PIT[0]) / (PIT[1] - PIT[0]); return S + (38 + 12 * Math.abs(Math.sin(3 * Math.PI * t))) * Math.pow(Math.sin(Math.PI * t), 0.75); };
 const pitPath = (() => { let d = ""; for (let x = PIT[0]; x <= PIT[1]; x += 3) d += ` L ${x} ${r1(pitY(x))}`; return d + ` L ${PIT[1]} ${S}`; })();
-const BONE = `M 16 ${S} L ${PIT[0]} ${S}${pitPath} L 584 ${S} L 584 366 C 584 377 578 384 566 384 L 34 384 C 22 384 16 377 16 366 Z`;
-const lamellae = [298, 320, 342, 364].map((y, i) => {
+const BOT = 402;                                   // the slab's foot (the whole scene is drawn 18 units low, then moved up)
+const BONE = `M 16 ${S} L ${PIT[0]} ${S}${pitPath} L 584 ${S} L 584 ${BOT - 18} C 584 ${BOT - 7} 578 ${BOT} 566 ${BOT} L 34 ${BOT} C 22 ${BOT} 16 ${BOT - 7} 16 ${BOT - 18} Z`;
+const lamellae = [298, 320, 342, 364, 386].map((y, i) => {
   let d = `M 10 ${y}`; for (let x = 10; x < 590; x += 40) d += ` q 10 ${i % 2 ? 3 : -3} 20 0 t 20 0`;
   return `<path d="${d}" fill="none" stroke="var(--rsf-bone-line)" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>`;
 }).join("");
@@ -52,7 +53,7 @@ const diamond = (x, y, s = 1) => `<path d="M ${r1(x)} ${r1(y - 8 * s)} L ${r1(x 
 const bone = `
   <path d="${BONE}" fill="var(--rsf-bone)"/>
   <g clip-path="url(#__U__bone)">${lamellae}
-    ${osteocyte(110, 340)}${osteocyte(250, 326)}${osteocyte(340, 356)}${osteocyte(462, 352)}${osteocyte(552, 324)}
+    ${osteocyte(110, 340)}${osteocyte(250, 326)}${osteocyte(340, 360)}${osteocyte(462, 356)}${osteocyte(552, 326)}${osteocyte(196, 378)}${osteocyte(40, 372)}
   </g>
   <path d="${BONE}" fill="none" stroke="var(--rsf-bone-line)" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M 68 ${S} L 202 ${S} L 202 ${S + 8} C 160 ${S + 10} 110 ${S + 10} 68 ${S + 8} Z" fill="#F2C9C0" stroke="var(--rsf-bone-line)" stroke-width="1.4"/>
@@ -155,6 +156,7 @@ export default {
   ],
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="Bone remodeling: an osteoblast's RANKL binds RANK on an osteoclast precursor, which fuses into a multinucleated osteoclast that resorbs a pit in the bone; OPG and the antibody denosumab hold RANKL; bisphosphonate in the bone is taken up by the osteoclast.">
   <defs>${mk("k", INK, 3.6)}<clipPath id="__U__bone"><path d="${BONE}"/></clipPath></defs>
+  <g transform="translate(0 -18)">
   ${bone}
   ${osteoblast}
   ${osteoclast}
@@ -162,5 +164,6 @@ export default {
   ${precursor}
   ${molecules}
   ${labels}
+  </g>
 </svg>`
 };

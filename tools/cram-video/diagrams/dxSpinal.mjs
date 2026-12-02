@@ -82,15 +82,15 @@ const neuraxis = (() => {
 const pathways = (() => {
   let s = "";
   // corticospinal: down the pyramid, across at the decussation, down the far side to the ventral horn, out to muscle
-  s += path(`M${xPY} 12 L${xPY} 116 C${xPY} 132 ${xCS} 138 ${xCS} 158 L${xCS} ${yMot}`, CS);
+  s += path(`M${xPY} 16 L${xPY} 116 C${xPY} 132 ${xCS} 138 ${xCS} 158 L${xCS} ${yMot}`, CS);
   s += path(`M${xCS} ${yMot} L${CL - 4} ${yMot} L76 ${yMot}`, CS, 4);
   // dorsal columns: in from the DRG, up the same side, synapse in the medulla, cross, up as the medial lemniscus
   s += path(`M28 ${yIn} L${CL - 2} ${yIn} Q${xDC} ${yIn} ${xDC} ${yIn - 30} L${xDC} 104`, DC);
-  s += path(`M${xDC} 104 C${xDC + 4} 88 ${xML - 6} 94 ${xML} 80 L${xML} 14`, DC);
+  s += path(`M${xDC} 104 C${xDC + 4} 88 ${xML - 6} 94 ${xML} 80 L${xML} 18`, DC);
   // spinothalamic: in from the other DRG, synapse in the dorsal horn, cross within a segment or two, up the far side
   s += path(`M382 ${yInR} L${CR + 2} ${yInR} L250 ${yInR}`, ST);
-  s += path(`M${STC[0].join(" ")} C${STC.slice(1).map((q) => q.join(" ")).join(" ")} Q${xST} ${yInR - 36} ${xST} ${yInR - 48} L${xST} 14`, ST);
-  s += arrowUp(xST, 12, ST) + arrowUp(xML, 12, DC);
+  s += path(`M${STC[0].join(" ")} C${STC.slice(1).map((q) => q.join(" ")).join(" ")} Q${xST} ${yInR - 36} ${xST} ${yInR - 48} L${xST} 18`, ST);
+  s += arrowUp(xST, 16, ST) + arrowUp(xML, 16, DC);
   s += syn(xDC, 104, DC) + syn(250, yInR, ST);
   // ganglia (dorsal root) and the motor neuron
   s += `<ellipse cx="96" cy="${yIn}" rx="13" ry="10" fill="#FFF0B3" stroke="${INK}" stroke-width="2.6"/><circle cx="96" cy="${yIn}" r="4.5" fill="${DC}" stroke="${INK}" stroke-width="1.8"/>`;

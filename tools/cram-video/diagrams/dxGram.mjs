@@ -142,8 +142,8 @@ const svg = `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="Gr
   <clipPath id="__U__cl"><rect x="${L0}" y="${T}" width="${L1 - L0}" height="${B - T}" rx="18"/></clipPath>
   <clipPath id="__U__cr"><rect x="${R0}" y="${T}" width="${R1 - R0}" height="${B - T}" rx="18"/></clipPath>
 </defs>
-${pill((L0 + L1) / 2, 14, 196, PG, "Gram-positive", "#fff")}
-${pill((R0 + R1) / 2, 14, 196, "#F7A3BA", "Gram-negative", INK)}
+${pill((L0 + L1) / 2, 16, 196, PG, "Gram-positive", "#fff")}
+${pill((R0 + R1) / 2, 16, 196, "#F7A3BA", "Gram-negative", INK)}
 <g clip-path="url(#__U__cl)">${gramPos()}</g>
 <g clip-path="url(#__U__cr)">${gramNeg()}</g>
 ${frame(L0, L1)}${frame(R0, R1)}
