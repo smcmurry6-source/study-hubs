@@ -9,7 +9,7 @@
    test-positive row; c, d on the test-negative row), PPV falling and NPV rising as prevalence falls.
    Sources (checked 2026-12-02; drawn anew, nothing copied):
    - StatPearls, "Diagnostic Testing Accuracy: Sensitivity, Specificity, Predictive Values and Likelihood Ratios"
-     (NBK557491): results in a 2x2 table, sensitivity as true positives over everyone with the disease, specificity as
+     (NBK557491; read in search excerpts): results in a 2x2 table, sensitivity as true positives over everyone with the disease, specificity as
      true negatives over everyone without it, PPV as true positives over all positive results, A and B on the positive
      row. Settled the cells' places and the four fractions.
    - A published 2 x 2 accuracy table (PMC5714089, table 2): the test result in the rows and the disease status in the

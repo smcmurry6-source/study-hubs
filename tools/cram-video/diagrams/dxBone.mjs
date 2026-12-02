@@ -11,15 +11,15 @@
    bone and killing the osteoclast, denosumab the anti-RANKL antibody that wears off, teriparatide anabolic, MRONJ.
    Sources (checked 2026-12-02; drawn anew, nothing copied):
    - Boyce and Xing, "Functions of RANKL/RANK/OPG in bone modeling and remodeling", Arch Biochem Biophys 2008
-     (PMC2528846), and reviews of denosumab (e.g. PMC3382669, PMC3010170): RANKL from osteoblast-lineage cells binds RANK
+     (PMC2528846), and reviews of denosumab (e.g. PMC3382669, PMC3010170), read in search excerpts: RANKL from osteoblast-lineage cells binds RANK
      on precursors, driving their fusion into multinucleated osteoclasts and their activity and survival; OPG is the
      decoy that binds RANKL; denosumab, a human monoclonal antibody to RANKL, blocks it the way OPG does. Settled the
      three binders on the osteoblast's RANKL and the precursor-to-osteoclast arrow.
-   - Russell, "Bisphosphonates: the first 40 years", Bone 2011, and Russell et al. (PMC2667901): pyrophosphate analogs
+   - Russell, "Bisphosphonates: the first 40 years", Bone 2011, and Russell et al. (PMC2667901), in excerpts: pyrophosphate analogs
      that bind hydroxyapatite, are taken up by resorbing osteoclasts and, for the nitrogen-containing ones, block farnesyl
      pyrophosphate synthase, so the osteoclast loses function and dies. Settled the drug in the mineral, in the pit and
      inside the osteoclast.
-   - OpenStax Anatomy & Physiology 2e, 6.3 Bone Structure, and the Leeds and Digital Histology atlases: osteoclasts from
+   - OpenStax Anatomy & Physiology 2e, 6.3 Bone Structure, and the Leeds and Digital Histology atlases (in excerpts): osteoclasts from
      the monocyte-macrophage line, multinucleated, with a ruffled border facing the bone and Howship's lacunae under them;
      osteoblasts cuboidal on the surface over a seam of osteoid; osteocytes in lacunae with canaliculi. Settled the cells'
      shapes and the bone's texture.                                                                                   */

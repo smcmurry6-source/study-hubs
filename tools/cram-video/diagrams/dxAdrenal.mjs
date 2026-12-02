@@ -9,13 +9,14 @@
    What the labels and key say follows the course notes (out/src/he.md, HE-1): glomerulosa aldosterone, fasciculata
    cortisol, reticularis androgens, medulla mostly (80%) epinephrine; Cushing, Addison and Conn by the labs.
    Sources (checked 2026-12-02; drawn anew, nothing copied):
-   - OpenStax Anatomy & Physiology 2e, 17.6 The Adrenal Glands: the gland on top of the kidney in a fibrous capsule; the
+   - OpenStax Anatomy & Physiology 2e, 17.6 The Adrenal Glands (read): the gland on top of the kidney in a fibrous capsule; the
      cortex's three zones from the outside in (glomerulosa: mineralocorticoids, aldosterone; fasciculata: glucocorticoids,
      cortisol; reticularis: androgens); the medulla, neuroendocrine tissue of postganglionic sympathetic neurons, making
      epinephrine and norepinephrine at about 4 to 1. Settled the order of the layers and the medulla's nerve supply.
-   - NIEHS/NTP Atlas of Nonneoplastic Lesions, adrenal gland (2025): the capsule of fibroblasts and collagen, a thin
+   - NIEHS/NTP Atlas of Nonneoplastic Lesions, adrenal gland (2025; read in search excerpts): the capsule of fibroblasts and collagen, a thin
      glomerulosa, a thicker fasciculata, the reticularis against the medulla. Settled the relative depths drawn.
-   - StatPearls (adrenal insufficiency) and a review of glucocorticoid-induced adrenal insufficiency (PMC10257969): the
+   - StatPearls (adrenal insufficiency) and a review of glucocorticoid-induced adrenal insufficiency (PMC10257969), read
+     in search excerpts: the
      glomerulosa doesn't depend on ACTH, which is why pituitary failure spares aldosterone; ACTH drives the fasciculata
      and reticularis. Settled the key's line on secondary insufficiency.                                             */
 

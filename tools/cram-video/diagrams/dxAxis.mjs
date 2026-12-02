@@ -5,15 +5,16 @@
    What the labels and key say follows the course notes (out/src/he.md, HE-1): CRH, ACTH, cortisol, feedback on CRH and
    ACTH, and the suppressed axis of long-term steroids.
    Sources (checked 2026-12-02; drawn anew, nothing copied):
-   - OpenStax Anatomy & Physiology 2e, 17.3 The Pituitary Gland and Hypothalamus: the pituitary in the sphenoid's
+   - OpenStax Anatomy & Physiology 2e, 17.3 The Pituitary Gland and Hypothalamus (read): the pituitary in the sphenoid's
      cradle (the sella) under the hypothalamus on its stalk, the infundibulum; the anterior lobe glandular, the posterior
      lobe neural tissue continuous with the hypothalamus; the portal capillaries in the stalk carrying releasing hormones
      (CRH) to the anterior lobe without entering the systemic circulation; ACTH released under CRH. Settled the inset
      (hypothalamus above, stalk, the posterior lobe behind, the anterior lobe in front, toward the face) and CRH's path.
-   - OpenStax A&P 2e, 17.6 The Adrenal Glands: the adrenal on top of the kidney in its capsule; ACTH drives the cortex
+   - OpenStax A&P 2e, 17.6 The Adrenal Glands (read): the adrenal on top of the kidney in its capsule; ACTH drives the cortex
      to make cortisol. Settled the adrenal as a cap on the kidney's upper pole, a yellow cortex around a darker medulla.
    - NCBI Bookshelf on glucocorticoid therapy and adrenal insufficiency (NBK279047), StatPearls (adrenal insufficiency;
-     corticosteroids) and a review of glucocorticoid-induced adrenal insufficiency (PMC10257969): outside glucocorticoids
+     corticosteroids) and a review of glucocorticoid-induced adrenal insufficiency (PMC10257969), read in search
+     excerpts: outside glucocorticoids
      lower CRH and ACTH by the same negative feedback, and long use leaves the ACTH-dependent cortex atrophic. Settled
      that the pill joins cortisol's own feedback line, which ends on both the hypothalamus and the anterior pituitary.  */
 

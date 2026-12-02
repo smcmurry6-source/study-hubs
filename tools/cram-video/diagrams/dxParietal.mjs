@@ -10,14 +10,14 @@
    CCK-B, histamine H2 (potentiates the other two), the H+/K+ ATPase, intrinsic factor for B12, PPIs block the pump,
    H2 blockers the H2 receptor.
    Sources (checked 2026-12-02; drawn anew, nothing copied):
-   - Engevik, Kaji and Goldenring, "The Physiology of the Gastric Parietal Cell", Physiol Rev 2020 (PMC7327232): the
+   - Engevik, Kaji and Goldenring, "The Physiology of the Gastric Parietal Cell", Physiol Rev 2020 (PMC7327232, read): the
      H+,K+-ATPase moves from tubulovesicles to the apical secretory canaliculus, which ramifies inside the cell and opens to
      the lumen; K+ leaves through luminal channels; CCK2 (CCK-B) receptors on the basolateral membrane; Gs-coupled H2
      receptors; histamine from ECL cells, through which much of gastrin's effect runs; many mitochondria. Settled the
      canaliculus, the pump's place, the receptors' side and the ECL cell beside the parietal cell.
-   - StatPearls, Physiology, Gastric Acid / parietal cell (statpearls.com 36732, NBK535425): the receptors on the
-     basal side controlling the pump on the luminal side, one H+ out for each K+ in, Cl- following; a HCO3- out across
-     the basolateral membrane for each H+ secreted (not drawn: the lecture's key doesn't name it).
+   - StatPearls on the parietal cell and gastric acid (statpearls.com 36732; read in search excerpts): the pump moved
+     to the canaliculi of the luminal membrane on stimulation, one H+ out for each K+ in, Cl- following; a HCO3- out
+     across the basolateral membrane for each H+ (not drawn: the lecture's key doesn't name it).
    - Standard pharmacology (the notes' own drug table): PPIs, weak-base prodrugs activated in the acid canaliculus,
      irreversibly block the pump; H2 blockers block histamine at the parietal H2 receptor. Settled where the two pills
      sit.                                                                                                              */
