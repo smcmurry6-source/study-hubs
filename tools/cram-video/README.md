@@ -26,6 +26,7 @@ is the script and the tools that make it again.
 | `audio.py` | Lays out the timeline (`out/timeline.json`: every line, scene, step, card), synthesizes the music (a lo-fi bed for each course in its own key, from the show's instruments) and the sound effects, ducks them under the voice and masters to -16 LUFS (`out/audio.wav`); writes the captions (`.srt`, `.vtt`) and the chapter marks. |
 | `stage.mjs`, `stage.js`, `stage.css` | The picture: one page that draws any moment of the video from the timeline alone (`draw(t)`), in the site's ink style, with Timmy (`widget/pet.js`, in the studio of `tools/trailer/studio.mjs`) in a booth cam, talking. |
 | `render.mjs` | Draws every frame in parallel pages, captures a frame only when something moved, pipes them to ffmpeg, and puts the picture, the sound, the chapters and the captions together: `out/cram-session.mp4`, and one file per chapter with its captions and poster (`out/parts/`). |
+| `teaser.mjs` | A short preview to share in a group chat: the first few minutes, cut at a scene's end, and a card that says where the rest is (`out/cram-session-preview.mp4`, 720p). |
 | `publish.mjs` | Sends the chapter files to the audio site (an upload branch and its Publish, as `tools/audio/push.mjs` does) and writes the hub's `core.json` `video`, which `widget/video.js` plays. |
 
 ## Make it again
