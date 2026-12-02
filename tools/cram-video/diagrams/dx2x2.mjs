@@ -37,7 +37,7 @@ const molar = (x, y, decayed) => `<g transform="translate(${x} ${y})">
   <path d="M -16 -14 C -18 -22 -10 -26 -5 -22 C -2 -20 2 -20 5 -22 C 10 -26 18 -22 16 -14 C 15 -6 14 0 12 6 C 11 12 9 20 6 20 C 3 20 3 12 1 8 C 0 6 0 6 -1 8 C -3 12 -3 20 -6 20 C -9 20 -11 12 -12 6 C -14 0 -15 -6 -16 -14 Z"
     fill="var(--rsf-enamel)" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
   ${decayed ? `<path d="M -6 -19 C -2 -16 3 -16 6 -19 C 7 -12 3 -8 0 -8 C -3 -8 -7 -12 -6 -19 Z" fill="#6B4A3A" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`
-    : `<path d="M -11 -14 C -11 -18 -8 -20 -5 -19" ${HI}/><path d="M 20 -24 L 20 -16 M 16 -20 L 24 -20" stroke="#F2C94C" stroke-width="2.6" stroke-linecap="round"/>`}
+    : `<path d="M -11 -14 C -11 -18 -8 -20 -5 -19" ${HI}/>`}
 </g>`;
 const cassette = (x, y, pos) => `<g transform="translate(${x} ${y})">
   <rect x="-30" y="-12" width="60" height="24" rx="8" fill="var(--rsf-paper)" stroke="${INK}" stroke-width="2.6"/>
@@ -84,7 +84,7 @@ const frac = (x, y, top, a, b, col) => `
 const under = (c, col) => { const [x0, x1] = COL[c], y = 310; return `<path d="M ${x0 + 8} ${y - 4} L ${x0 + 8} ${y} L ${x1 - 8} ${y} L ${x1 - 8} ${y - 4} M ${(x0 + x1) / 2} ${y} L ${(x0 + x1) / 2} ${y + 6}" fill="none" stroke="${col}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`; };
 const beside = (r, col) => { const [y0, y1] = ROW[r], x = 444; return `<path d="M ${x - 4} ${y0 + 8} L ${x} ${y0 + 8} L ${x} ${y1 - 8} L ${x - 4} ${y1 - 8} M ${x} ${(y0 + y1) / 2} L ${x + 6} ${(y0 + y1) / 2}" fill="none" stroke="${col}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`; };
 
-const FY = 350, FX = [cx(0) + 14, cx(1) + 14], RX = 526;
+const FY = 350, FX = [cx(0) + 14, cx(1) + 14], RX = 530;
 const measures = `
   ${under(0, VIO)}${under(1, VIO)}${beside(0, ORA)}${beside(1, ORA)}
   ${frac(FX[0], FY, "TP", "TP", "FN", VIO)}
@@ -95,8 +95,8 @@ const measures = `
 const labels = [
   lab("A", COL[0][0] + 12, FY),
   lab("B", COL[1][0] + 12, FY),
-  lab("C", RX, cy(0) - 34),
-  lab("D", RX, cy(1) - 34)
+  lab("C", RX - 50, cy(0) - 14),
+  lab("D", RX - 50, cy(1) - 14)
 ].join("");
 
 export default {

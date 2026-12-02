@@ -83,7 +83,7 @@ const clot = `
   ${plate(456, 330, 22, -10)}${plate(510, 312, 20, 20)}${plate(530, 354, 21, -25)}${plate(474, 368, 16, 8)}
   ${pill(300, 358, "Fibrin", 78, "#FBE7A8")}`;
 
-const legend = `${kbadge(38, 198)}${note(56, 204, "Vitamin K–dependent", "start", "mute")}${block(38, 226)}${note(56, 232, "Drug target", "start", "mute")}`;
+const legend = `${kbadge(38, 198)}${note(56, 204, "Needs vitamin K", "start", "mute")}${block(38, 226)}${note(56, 232, "Drug target", "start", "mute")}`;
 const words = [note(30, 40, "Intrinsic · aPTT"), note(328, 40, "Extrinsic · PT/INR"), note(30, 172, "Common")].join("");
 const blocks = [block(268, 218), block(268, 292), block(512, 294)].join("");
 
