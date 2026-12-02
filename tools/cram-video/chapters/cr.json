@@ -280,8 +280,8 @@
       "title": "Where the blood thinners hit",
       "fig": "dxCoag",
       "items": [
-        "A: Vitamin K factors II, VII, IX, X: **warfarin** · PT/INR · extract at **INR ≤ 3.5**",
-        "B: Antithrombin: **heparin** drives it onto Xa and thrombin · aPTT · protamine",
+        "A: Vitamin K factors: **warfarin** · INR · vitamin K reverses · extract at **INR ≤ 3.5**",
+        "B: Antithrombin: **heparin** boosts it against Xa and thrombin · aPTT · protamine",
         "C: Factor Xa: the **-xabans** · andexanet alfa or 4-factor PCC",
         "D: Thrombin (IIa): **dabigatran** · idarucizumab",
         "E: Platelets: **aspirin** blocks COX-1 for their 7–10-day life"

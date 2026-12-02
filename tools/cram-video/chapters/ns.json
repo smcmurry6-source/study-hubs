@@ -127,7 +127,7 @@
     {
       "type": "figure",
       "kicker": "NS-3 · Neurophysiology and anesthetics",
-      "title": "How a local anesthetic gets in",
+      "title": "How the nerve block works",
       "fig": "dxAnesthetic",
       "items": [
         "A: pKa near tissue pH, 7.4: more base outside → **faster onset**",
