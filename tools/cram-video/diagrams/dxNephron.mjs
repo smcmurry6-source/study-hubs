@@ -40,16 +40,19 @@ const lab = (L, x1, y1, x2, y2) => `<g class="rsf-lab">${x2 !== undefined ? `<pa
 const PCT = "M210 112 C194 112 192 86 178 82 C160 74 152 108 132 108 C110 108 116 62 94 60 C70 58 62 96 74 114 C86 132 116 132 138 132 C162 132 182 134 188 156 L192 200";
 const LOOP = "M192 200 L230 340 C236 368 274 368 278 340 L285 300";
 const TAL = "M285 300 L310 160 C314 130 310 100 305 82";
-const DCT = "M305 82 C301 64 320 58 336 68 C354 80 346 118 364 130 C384 144 406 120 396 96 C388 76 410 56 430 64 C452 72 446 110 454 128 C462 146 488 138 493 118 C496 106 500 98 506 96";
-const CD = "M508 52 L508 336";
+const DCT = "M305 82 C301 64 320 58 336 68 C354 80 346 118 364 130 C384 144 406 120 396 96 C388 76 410 56 430 64 C452 72 446 110 454 128 C462 146 488 138 493 118 C496 106 498 98 500 96";
+const CD = "M502 52 L502 336";
 const SEG = [
-  [PCT, 20, "#A7E2BC", "#6FC394"], [LOOP, 10, "#B3DAF7", "#7DB6E4"], [TAL, 19, "#FAC478", "#E59A3C"],
-  [DCT, 18, "#CEC1F3", "#A08ADF"], [CD, 28, "#FFE68A", "#EDC24A", true]
+  [[LOOP, 10, "#B3DAF7", "#7DB6E4", true]],                       // the thin limbs first: the thick parts end over them
+  [[PCT, 20, "#A7E2BC", "#6FC394", true]],
+  [[TAL, 19, "#FAC478", "#E59A3C"], [DCT, 18, "#CEC1F3", "#A08ADF"], [CD, 28, "#FFE68A", "#EDC24A", true]]
 ];
 const band = (d, w, c, k, cap, dx = 0) => `<path d="${d}"${dx ? ` transform="translate(${-dx} ${-dx})"` : ""} fill="none" stroke="${c}" stroke-width="${f(w * k)}" stroke-linecap="${cap ? "round" : "butt"}" stroke-linejoin="round"/>`;
-const tubes = SEG.map(([d, w]) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 6}" stroke-linecap="round" stroke-linejoin="round"/>`).join("") +
-  SEG.map(([d, w, c, sh, cap]) => band(d, w, sh, 1, cap) + band(d, w, c, 0.66, cap, f(w * 0.12))).join("") +
-  SEG.filter(([, w]) => w >= 17).map(([d, w]) => `<path d="${d}" transform="translate(${-f(w * 0.2)} ${-f(w * 0.2)})" fill="none" stroke="#fff" stroke-width="${f(w * 0.14)}" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>`).join("");
+const tubes = SEG.map((layer) =>
+  layer.map(([d, w]) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 6}" stroke-linecap="round" stroke-linejoin="round"/>`).join("") +
+  layer.map(([d, w, c, sh, cap]) => band(d, w, sh, 1, cap) + band(d, w, c, 0.66, cap, f(w * 0.12))).join("") +
+  layer.filter(([, w]) => w >= 17).map(([d, w]) => `<path d="${d}" transform="translate(${-f(w * 0.2)} ${-f(w * 0.2)})" fill="none" stroke="#fff" stroke-width="${f(w * 0.14)}" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>`).join("")
+).join("");
 
 /* the corpuscle: Bowman's capsule round its glomerulus; the vascular pole at its upper right, where the afferent
    arteriole comes in and the efferent leaves, and where the tubule's own macula densa touches the afferent */
@@ -83,24 +86,24 @@ const moves = [
   arrow(201, 266, 160, 266, "#B3DAF7"), arrow(212, 306, 171, 306, "#B3DAF7"),   // thin descending: water out
   arrow(303, 250, 362, 250, "#FAC478"),                     // TAL: Na-K-2Cl out
   arrow(394, 146, 394, 200, "#CEC1F3"),                     // DCT: NaCl out
-  arrow(524, 236, 574, 236, "#FFE68A"),                     // collecting duct: Na+ out to the blood (ENaC)
-  arrow(493, 296, 449, 296, "#B3DAF7"), arrow(493, 336, 449, 336, "#B3DAF7"),   // collecting duct: water out, with ADH
-  arrow(578, 316, 528, 316, "#F7A3BA")                      // ADH on the duct
+  arrow(518, 238, 568, 238, "#FFE68A"),                     // collecting duct: Na+ out to the blood (ENaC)
+  arrow(487, 296, 443, 296, "#B3DAF7"), arrow(487, 336, 443, 336, "#B3DAF7"),   // collecting duct: water out, with ADH
+  arrow(572, 316, 522, 316, "#F7A3BA")                      // ADH on the duct
 ].join("");
 const words = [
-  note(28, 44, "Cortex", "start", "mute"), note(28, 230, "Medulla", "start", "mute"),
+  note(26, 39, "Cortex", "start", "mute"), note(28, 230, "Medulla", "start", "mute"),
   note(116, 170, "Na⁺", "start"), note(116, 192, "H₂O", "start"),
   note(152, 292, "H₂O", "end"),
   note(370, 257, "Na⁺ K⁺ 2Cl⁻", "start"),
   note(408, 190, "NaCl", "start"),
-  note(550, 222, "Na⁺", "middle"),
-  note(443, 322, "H₂O", "end"),
-  note(553, 302, "ADH", "middle"),
+  note(546, 216, "Na⁺", "middle"),
+  note(437, 322, "H₂O", "end"),
+  note(547, 302, "ADH", "middle"),
   note(62, 369, "Diuretic site", "start", "mute"),
-  note(490, 366, "Urine", "end", "mute")
+  note(484, 366, "Urine", "end", "mute")
 ].join("");
-const blocks = [block(102, 158), block(328, 250), block(394, 162), block(540, 236), block(40, 362)].join("");
-const urine = arrow(508, 344, 508, 368, "#FFE68A", 9, 20, 11);
+const blocks = [block(102, 158), block(328, 250), block(394, 162), block(533, 238), block(40, 362)].join("");
+const urine = arrow(502, 344, 502, 368, "#FFE68A", 9, 20, 11);
 
 export default {
   id: "dxNephron",
@@ -116,6 +119,6 @@ export default {
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="A nephron drawn as one tube from the glomerulus in the cortex, down the loop into the medulla, back up to the distal tubule beside its own glomerulus, and into the collecting duct, with the diuretics' sites marked.">
   ${ground}
   ${tubes}${corpuscle}${urine}${moves}${blocks}${words}
-  ${lab("A", 244, 178, 244, 148)}${lab("B", 46, 158, 66, 126)}${lab("C", 160, 232, 199, 232)}${lab("D", 252, 226, 293, 238)}${lab("E", 472, 38, 440, 66)}${lab("F", 560, 150, 524, 150)}
+  ${lab("A", 244, 178, 244, 148)}${lab("B", 46, 158, 66, 126)}${lab("C", 160, 232, 199, 232)}${lab("D", 252, 226, 293, 238)}${lab("E", 472, 38, 440, 66)}${lab("F", 556, 150, 518, 150)}
 </svg>`
 };

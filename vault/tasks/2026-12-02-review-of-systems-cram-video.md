@@ -7,7 +7,7 @@ requested-by: Sam
 due: 2026-12-03
 waiting-on:
 agent: Claude Code
-pr:
+pr: https://github.com/smcmurry6-source/study-hubs/pull/609
 ---
 
 # A cram video for the Review of Systems mocks, narrated by Timmy

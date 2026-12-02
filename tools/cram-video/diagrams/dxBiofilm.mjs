@@ -26,8 +26,8 @@ const f = (n) => Math.round(n * 10) / 10;
 const GP = ["#A996E6", "#7F69C4"];        // Gram-positive (violet)
 const FN = ["#F7A3BA", "#DD7E9B"];        // F. nucleatum (pink)
 const PG = ["#6A4B63", "#4A3346"];        // P. gingivalis (dark: black-pigmented)
-const TF = ["#F28A8E", "#D2646B"];        // T. forsythia (coral)
-const TD = "#E5484D";                     // T. denticola (red)
+const TF = ["#E5484D", "#B8323A"];        // T. forsythia (red)
+const TD = "#C4242A";                     // T. denticola (deep red)
 
 /* a coccus: flat fill, a shade on the lower right, a highlight, the ink outline */
 const coccus = (x, y, r, c) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${c[0]}"/>` +
@@ -57,68 +57,71 @@ function rod(x, y, len, w, a, c, spindle){
 }
 /* a spirochete: a tight wave, ink under red */
 function spiro(x, y, len, a, waves = 5){
-  const amp = 4.5, n = waves * 8;
+  const amp = 5.5, n = Math.round(waves * 10);
   let d = "";
   for (let i = 0; i <= n; i++) { const t = i / n, px = -len / 2 + t * len, py = Math.sin(t * waves * 2 * Math.PI) * amp; d += (i ? " L " : "M ") + f(px) + " " + f(py); }
-  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${a})"><path d="${d}" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${TD}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${a})"><path d="${d}" fill="none" stroke="${INK}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${TD}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 }
 
 /* the tooth (laid on its side) and the pellicle on it */
-const TY = 346;                               // the pellicle's top
+const TY = 348;                               // the pellicle's top
 const tooth = `<path d="M 16 ${TY + 8} L 584 ${TY + 8} L 584 384 L 16 384 Z" fill="#FFFDF6"/>` +
-  `<path d="M 16 ${TY + 30} L 584 ${TY + 30} L 584 384 L 16 384 Z" fill="#FDEEBD"/>` +
-  Array.from({ length: 28 }, (_, i) => `<path d="M ${f(30 + i * 20.4)} ${TY + 13} L ${f(27 + i * 20.4)} ${TY + 26}" stroke="#E9DFCC" stroke-width="2" stroke-linecap="round"/>`).join("") +
-  `<path d="M 16 ${TY + 30} L 584 ${TY + 30}" stroke="#C9B98E" stroke-width="2"/>` +
+  `<path d="M 16 ${TY + 28} L 584 ${TY + 28} L 584 384 L 16 384 Z" fill="#FDEEBD"/>` +
+  Array.from({ length: 28 }, (_, i) => `<path d="M ${f(30 + i * 20.4)} ${TY + 13} L ${f(27 + i * 20.4)} ${TY + 24}" stroke="#E9DFCC" stroke-width="2" stroke-linecap="round"/>`).join("") +
+  `<path d="M 16 ${TY + 28} L 584 ${TY + 28}" stroke="#C9B98E" stroke-width="2"/>` +
   `<path d="M 16 ${TY + 8} L 584 ${TY + 8} L 584 384 M 16 384 L 16 ${TY + 8}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
 const pellicle = `<path d="M 16 ${TY} L 584 ${TY} L 584 ${TY + 8} L 16 ${TY + 8} Z" fill="#CDBDF2" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
 
-/* the gingiva over the pocket, its free margin at x = 392 */
-const GX = 392;
-const gum = `<path d="M ${GX + 40} 16 L 584 16 L 584 86 Q 540 96 500 90 Q 460 84 430 92 Q ${GX + 6} 98 ${GX} 74 Q ${GX - 6} 44 ${GX + 40} 16 Z" fill="#F78FA8"/>` +
-  `<path d="M 584 66 Q 540 76 500 70 Q 460 64 430 72 Q ${GX + 18} 76 ${GX + 12} 60 L ${GX + 14} 66 Q ${GX + 20} 88 432 84 Q 462 76 500 82 Q 540 88 584 78 Z" fill="#E07090"/>` +
-  `<path d="M ${GX + 14} 50 Q ${GX + 14} 32 ${GX + 40} 24" stroke="#FFC0CD" stroke-width="3" stroke-linecap="round" fill="none"/>` +
-  `<path d="M 584 86 Q 540 96 500 90 Q 460 84 430 92 Q ${GX + 6} 98 ${GX} 74 Q ${GX - 6} 44 ${GX + 40} 16" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+/* the gingiva over the pocket, its free margin at x = GX */
+const GX = 396, GB = 70;                      // the margin; the gingiva's underside (the pocket's soft wall)
+const gumEdge = `M 584 ${GB} Q 548 ${GB + 8} 512 ${GB + 3} Q 474 ${GB - 2} 444 ${GB + 5} Q ${GX + 8} ${GB + 12} ${GX} ${GB - 10} Q ${GX - 5} 34 ${GX + 34} 16`;
+const gum = `<path d="${gumEdge} L 584 16 Z" fill="#F78FA8"/>` +
+  `<path d="M 584 ${GB - 16} Q 548 ${GB - 8} 512 ${GB - 13} Q 474 ${GB - 18} 444 ${GB - 11} Q ${GX + 20} ${GB - 6} ${GX + 12} ${GB - 22} L ${GX + 13} ${GB - 14} Q ${GX + 18} ${GB + 6} 444 ${GB} Q 474 ${GB - 7} 512 ${GB - 2} Q 548 ${GB + 3} 584 ${GB - 5} Z" fill="#E07090"/>` +
+  `<path d="M ${GX + 13} ${GB - 30} Q ${GX + 12} 32 ${GX + 36} 23" stroke="#FFC0CD" stroke-width="3.5" stroke-linecap="round" fill="none"/>` +
+  `<path d="${gumEdge}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
 
 /* the matrix: thin where the plaque is young (left), thick in the pocket (right) */
-const matrix = `<path d="M 40 ${TY} C 60 ${TY - 18}, 110 ${TY - 26}, 160 ${TY - 46} C 200 ${TY - 70}, 260 ${TY - 92}, 330 ${TY - 100} C 372 ${TY - 106}, 384 ${TY - 150}, 398 ${TY - 214} C 404 ${TY - 236}, 420 ${TY - 246}, 450 ${TY - 244} L 584 ${TY - 244} L 584 ${TY} Z" fill="#FFF6D8" stroke="#EADFAF" stroke-width="2.5" stroke-linejoin="round"/>`;
+const matrix = `<path d="M 34 ${TY} C 56 ${TY - 20}, 104 ${TY - 34}, 150 ${TY - 62} C 196 ${TY - 96}, 250 ${TY - 126}, 316 ${TY - 136} C 360 ${TY - 142}, 380 ${TY - 170}, 388 ${TY - 230} C 392 ${TY - 262}, 404 ${GB + 14}, 440 ${GB + 14} L 584 ${GB + 14} L 584 ${TY} Z" fill="#FFF6D8" stroke="#EADFAF" stroke-width="2.5" stroke-linejoin="round"/>`;
 
 /* early colonizers: a few pioneers at the left, then dense chains of streptococci with a few Actinomyces */
+const R0 = 10.5, base = TY - R0 - 1;
 const early = [
-  coccus(64, TY - 9, 8.5, GP), chain(104, TY - 9, 2, -96, 6), chain(140, TY - 9, 3, -84, -8), chain(176, TY - 9, 3, -100, 10),
-  chain(206, TY - 9, 4, -80, -6), rod(232, TY - 26, 34, 13, 72, GP), chain(258, TY - 9, 4, -96, 8), chain(284, TY - 9, 5, -86, -5),
-  chain(310, TY - 9, 4, -100, 6), chain(336, TY - 9, 5, -82, -6), rod(358, TY - 30, 36, 13, 104, GP), chain(382, TY - 9, 5, -94, 5),
-  chain(408, TY - 9, 5, -84, -6), chain(434, TY - 9, 4, -98, 7), rod(456, TY - 24, 34, 13, 78, GP), chain(480, TY - 9, 5, -88, -5),
-  chain(506, TY - 9, 4, -100, 6), chain(530, TY - 9, 5, -84, -4), chain(556, TY - 9, 4, -96, 6), coccus(575, TY - 9, 8.5, GP)
+  coccus(58, base, R0, GP), chain(96, base, 2, -100, 10, R0), chain(134, base, 3, -84, -12, R0), rod(166, TY - 13, 40, 15, 4, GP),
+  chain(176, base - 22, 2, -70, -10, R0), chain(204, base, 4, -98, 12, R0), chain(232, base, 5, -82, -10, R0), rod(258, TY - 40, 42, 15, 70, GP),
+  chain(270, base, 4, -104, 14, R0), chain(298, base, 6, -86, -8, R0), chain(326, base, 5, -96, 10, R0), chain(352, base, 6, -80, -9, R0),
+  rod(374, TY - 50, 42, 15, 106, GP), chain(392, base, 6, -98, 8, R0), chain(420, base, 6, -84, -10, R0), chain(448, base, 5, -100, 12, R0),
+  rod(470, TY - 36, 42, 15, 78, GP), chain(484, base, 6, -88, -8, R0), chain(512, base, 5, -102, 10, R0), chain(540, base, 6, -84, -9, R0),
+  chain(568, base, 5, -96, 8, R0)
 ].join("");
 
 /* F. nucleatum: lying on the streptococci in the middle, standing as bridges under the gingiva */
 const fuso = [
-  rod(250, TY - 98, 74, 13, -8, FN, true), rod(318, TY - 110, 74, 13, 10, FN, true),
-  rod(392, TY - 138, 78, 13, -62, FN, true), rod(430, TY - 122, 80, 13, -104, FN, true), rod(470, TY - 130, 80, 13, -72, FN, true),
-  rod(512, TY - 118, 80, 13, -112, FN, true), rod(548, TY - 132, 78, 13, -76, FN, true)
+  rod(236, TY - 116, 92, 16, -12, FN, true), rod(318, TY - 136, 92, 16, 8, FN, true),
+  rod(412, TY - 186, 96, 16, -66, FN, true), rod(452, TY - 178, 96, 16, -104, FN, true), rod(494, TY - 184, 96, 16, -74, FN, true),
+  rod(534, TY - 176, 96, 16, -108, FN, true), rod(568, TY - 186, 92, 16, -80, FN, true)
 ].join("");
 
-/* the red complex in the pocket: P. gingivalis, T. forsythia, T. denticola, mixed, loosely packed near the gingiva */
+/* the red complex in the pocket, mixed and loosely packed by the gingiva */
 const red = [
-  rod(426, 122, 24, 15, 20, PG), rod(452, 108, 24, 15, -30, PG), rod(482, 124, 24, 15, 10, PG), rod(548, 112, 24, 15, -14, PG), rod(520, 182, 24, 15, 40, PG),
-  rod(430, 166, 40, 12, -12, TF, true), rod(494, 160, 40, 12, 28, TF, true), rod(560, 158, 40, 12, -40, TF, true), rod(462, 196, 38, 12, 8, TF, true),
-  spiro(432, 206, 52, -6), spiro(516, 136, 50, 72), spiro(552, 204, 50, -20), spiro(488, 92, 46, 6)
+  rod(432, 104, 30, 19, 18, PG), rod(470, 98, 30, 19, -24, PG), rod(526, 102, 30, 19, 12, PG), rod(560, 128, 30, 19, -40, PG), rod(500, 148, 30, 19, 34, PG),
+  rod(440, 146, 50, 17, -10, TF, true), rod(540, 156, 50, 17, -6, TF, true), rod(470, 128, 46, 16, 40, TF, true),
+  spiro(436, 182, 62, -8, 5), spiro(500, 120, 58, 4, 5), spiro(560, 92, 40, 0, 3.5)
 ].join("");
 
 const lab = (L, d, p) => `<g class="rsf-lab">${p ? `<path class="rsf-lead" d="M ${d[0]} ${d[1]} L ${p[0]} ${p[1]}"/><circle class="rsf-dot" cx="${p[0]}" cy="${p[1]}" r="4"/>` : ""}<circle class="rsf-disc" cx="${d[0]}" cy="${d[1]}" r="17"/><text x="${d[0]}" y="${d[1] + 8}">${L}</text></g>`;
 
 const svg = `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="Dental plaque maturing on a tooth surface: the pellicle, chains of streptococci, spindle-shaped Fusobacterium nucleatum bridging up to the red complex, which lives under the gingiva in the pocket">
 ${matrix}${tooth}${pellicle}${early}${fuso}${red}${gum}
-<text class="rsf-note mute" x="40" y="${TY + 30}" dy="-1">Tooth</text>
-<text class="rsf-note" x="470" y="50" fill="#fff" style="fill:#fff">Gingiva</text>
-${coccus(36, 34, 8.5, GP)}<text class="rsf-note mute" x="52" y="41">Gram +</text>
-${rod(38, 70, 30, 12, 0, FN, true)}<text class="rsf-note mute" x="60" y="77">Gram −</text>
-${lab("A", [56, 290], [72, TY + 3])}
-${lab("B", [120, 230], [140, TY - 40])}
-${lab("C", [228, 188], [246, TY - 98])}
-${lab("D", [350, 112], [414, 120])}
-${lab("E", [350, 160], [412, 167])}
-${lab("F", [350, 208], [408, 207])}
+<text class="rsf-note mute" x="40" y="${TY + 25}">Tooth</text>
+<text class="rsf-note" x="476" y="44" style="fill:#fff">Gingiva</text>
+${coccus(38, 38, 10.5, GP)}<text class="rsf-note mute" x="58" y="45">Gram +</text>
+${rod(40, 76, 34, 14, 0, FN, true)}<text class="rsf-note mute" x="64" y="83">Gram −</text>
+${lab("A", [52, 296], [66, TY + 4])}
+${lab("B", [112, 226], [134, TY - 52])}
+${lab("C", [222, 168], [236, TY - 114])}
+${lab("D", [344, 96], [418, 104])}
+${lab("E", [344, 146], [416, 146])}
+${lab("F", [344, 196], [408, 182])}
 </svg>`;
 
 export default {
