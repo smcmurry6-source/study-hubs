@@ -10,6 +10,9 @@
 // the U moved back over the first and second molars and the zygoma's lower border now runs back and up from the U's
 // distal arm (dentalcare CE601, "Normal anatomical landmarks"; Radiopaedia, "Maxillary sinus"); the hamulus drawn apart
 // from the tuberosity, with soft tissue between (dentalcare CE601).
+// Redrawn 2026-12-02 to look like a periapical: the maxilla's trabeculae fine and granular, the zygoma drawn as bone (its own
+// trabeculae), the coronoid process denser toward its anterior border, the sinus a little less than black (White and
+// Pharoah); each root darker at its edges, the film grained.
 import { svg, film, filmTooth, bone, label, note, D, smooth } from "./shared.mjs";
 
 export default function(){
@@ -33,18 +36,20 @@ export default function(){
      and up from the U's distal arm, a broad opacity above it */
   const U = smooth([[115, -10], [121, 18], [135, 40], [151, 44], [167, 34], [177, 12], [181, -10]]);
   const zygB = "M126 32C96 27 40 20 -10 16";
-  const zyg = `<path d="${zygB}L-10 -10H122Z" fill="#a3a3a3" opacity=".72"/>` +
+  const zyg = `<g opacity=".78">${bone(`${zygB}L-10 -10H122Z`, [-10, -10, 130, 40], 431, { fill: "#999999", dens: 40, op: 0.4, thin: 1.5 })}</g>` +
     `<path d="${zygB}" fill="none" stroke="${D.cortex}" stroke-width="3"/>`;
   /* the hamulus: a thin hook just behind and below the tuberosity */
   const ham = `<path d="M16 ${crest - 62}C14 ${crest - 40} 15 ${crest - 22} 22 ${crest - 6}C25 ${crest - 1} 21 ${crest + 2} 17 ${crest - 4}C11 ${crest - 22} 10 ${crest - 44} 12 ${crest - 62}Z" fill="${D.cortex}" opacity=".9"/>`;
   /* the coronoid process: a triangle, apex up and forward, from below the film over the tuberosity */
-  const cor = `<path d="M-6 ${H + 6}L4 ${H - 40}C18 ${H - 74} 40 ${H - 98} 66 ${H - 112}C62 ${H - 84} 60 ${H - 40} 64 ${H + 6}Z" fill="#9a9a9a" opacity=".62"/>` +
+  const corP = `M-6 ${H + 6}L4 ${H - 40}C18 ${H - 74} 40 ${H - 98} 66 ${H - 112}C62 ${H - 84} 60 ${H - 40} 64 ${H + 6}Z`;
+  const cor = `<linearGradient id="__U__cg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8c8c8c"/><stop offset=".75" stop-color="#a2a2a2"/><stop offset="1" stop-color="#b4b4b4"/></linearGradient>` +
+    `<path d="${corP}" fill="url(#__U__cg)" opacity=".6"/>` +
     `<path d="M4 ${H - 40}C18 ${H - 74} 40 ${H - 98} 66 ${H - 112}C62 ${H - 84} 60 ${H - 40} 64 ${H + 6}" fill="none" stroke="#c4c4c4" stroke-width="1.6" opacity=".8"/>`;
   const inner =
     `<rect width="${W}" height="${H}" fill="${D.soft}"/><path d="M0 ${H - 16}H${W}V${H}H0Z" fill="${D.air}"/>` +
-    bone(bonePath, [0, -10, W, crest + 12], 427) +
+    bone(bonePath, [0, -10, W, crest + 12], 427, { dens: 40, op: 0.5, thin: 1.5 }) +
     `<path d="${smooth(tubOut)}" fill="none" stroke="${D.cortex}" stroke-width="2.6"/>` +
-    `<path d="${sinus}" fill="${D.sinus}" opacity=".92"/><path d="${sinusFloor}" fill="none" stroke="${D.cortex}" stroke-width="2.2"/>` +
+    `<path d="${sinus}" fill="${D.sinus}" opacity=".82"/><path d="${sinusFloor}" fill="none" stroke="${D.cortex}" stroke-width="2.2"/>` +
     zyg + `<path d="${U}" fill="none" stroke="${D.cortex}" stroke-width="5"/>` + ham +
     t5.svg + t4.svg + t3.svg + t2.svg + cor;
   const g = (x, y) => [fx + x, fy + y];

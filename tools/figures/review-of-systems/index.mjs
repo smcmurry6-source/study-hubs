@@ -5,7 +5,7 @@ import { readdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
-const NOT = new Set(["shared", "build", "index", "shoot"]);
+const NOT = new Set(["shared", "build", "index", "shoot", "head"]);
 export const ORDER = [];
 const names = readdirSync(HERE).filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4)).filter((n) => !NOT.has(n))
   .sort((a, b) => ((ORDER.indexOf(a) + 1 || 999) - (ORDER.indexOf(b) + 1 || 999)) || a.localeCompare(b));

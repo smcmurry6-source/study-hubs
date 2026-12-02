@@ -86,15 +86,61 @@ export function tube(pts, w, o = {}){
   return `<path class="rsf-${kind}" d="${P(outline)}"/>` + hi + (cutS ? ell(0) : "") + (cutE ? ell(n - 1) : "");
 }
 
+/* ---------- muscles ----------
+   bandPts(pts, w): a band along a center line, w its half-width (a number, or a function of 0..1 along it), as points.
+   muscles(): a muscle drawer for one figure (its clip ids counted from 1 each time the figure is drawn): muscle(d, o) fills
+   the outline d, draws its fibers clipped to it (o.along: [pts, w] lines running the length of a band, o.n of them; or
+   straight lines at o.angle degrees, o.gap apart) and its edge (o.noEdge: none; o.op: an opacity). */
+export function bandPts(pts, w){
+  const L = [], R = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1;
+    const hw = typeof w === "function" ? w(i / (pts.length - 1)) : w;
+    L.push([pts[i][0] - dy / n * hw, pts[i][1] + dx / n * hw]); R.push([pts[i][0] + dy / n * hw, pts[i][1] - dx / n * hw]);
+  }
+  return L.concat(R.reverse());
+}
+export function muscles(){
+  let clips = 0;
+  return function muscle(d, o = {}){
+    const id = "__U__m" + (++clips);
+    let fib = "";
+    if (o.along) {
+      const [pts, w] = o.along, n = o.n || 4, W = typeof w === "function" ? w : () => w;
+      for (let j = 0; j < n; j++) {
+        const f = -0.7 + 1.4 * j / (n - 1);
+        const line = pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1, hw = W(i / (pts.length - 1)) * f;
+          return [p[0] - dy / m * hw, p[1] + dx / m * hw]; });
+        fib += `<path class="rsf-fiber" d="${smooth(line)}"/>`;
+      }
+    } else {
+      const a = (o.angle || 0) * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), sp = o.gap || 5;
+      for (let t = -420; t <= 420; t += sp) {
+        const cx = 200 - uy * t, cy = 210 + ux * t;
+        fib += `<path class="rsf-fiber" d="M${r1(cx - ux * 420)} ${r1(cy - uy * 420)}L${r1(cx + ux * 420)} ${r1(cy + uy * 420)}"/>`;
+      }
+    }
+    return `<clipPath id="${id}"><path d="${d}"/></clipPath><path class="rsf-musc"${o.op ? ` opacity="${o.op}"` : ""} d="${d}"${o.noEdge ? ` stroke="none"` : ""}/>` +
+      `<g clip-path="url(#${id})"${o.op ? ` opacity="${o.op}"` : ""}>${fib}</g>` + (o.noEdge ? "" : `<path d="${d}" fill="none" stroke="var(--rsf-musc-line)" stroke-width="1.1" stroke-linejoin="round"/>`);
+  };
+}
+
 /* ---------- the film ---------- */
 /* film(x, y, w, h, inner): a film's window, rounded, dark, with its contents softened. inner is drawn in the film's own
-   coordinates (0,0 at its top left) and clipped to it. A dot marks the embossed identification dot's corner when asked. */
+   coordinates (0,0 at its top left) and clipped to it. A dot marks the embossed identification dot's corner when asked.
+   Redrawn 2026-12-02 to look like a radiograph: the contents softened as the film's blur is (o.soft), a fine grain over it
+   (the film's own noise) and a slight falloff toward the corners (the beam's edge), the same in both themes. */
 export function film(x, y, w, h, inner, o = {}){
   const id = "__U__f" + (o.n || 0);
   const dot = o.dot ? `<circle cx="${o.dot[0]}" cy="${o.dot[1]}" r="2.6" fill="#0d0d0d" opacity=".9"/>` : "";
+  const grain = o.grain === false ? "" :
+    `<filter id="${id}g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="${(o.n || 0) + 3}"/>` +
+    `<feColorMatrix values="0 0 0 0 .55 0 0 0 0 .55 0 0 0 0 .55 1.1 0 0 0 -.45"/></filter><rect width="${w}" height="${h}" filter="url(#${id}g)" opacity=".42"/>`;
+  const vig = `<radialGradient id="${id}v" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>` +
+    `<rect width="${w}" height="${h}" fill="url(#${id}v)"/>`;
   return `<g transform="translate(${r1(x)} ${r1(y)})"><clipPath id="${id}c"><rect width="${w}" height="${h}" rx="7"/></clipPath>` +
-    `<filter id="${id}s" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${o.soft == null ? 0.65 : o.soft}"/></filter>` +
-    `<g clip-path="url(#${id}c)"><rect width="${w}" height="${h}" fill="#101010"/><g filter="url(#${id}s)">${inner}</g>${dot}</g>` +
+    `<filter id="${id}s" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${o.soft == null ? 0.85 : o.soft}"/></filter>` +
+    `<g clip-path="url(#${id}c)"><rect width="${w}" height="${h}" fill="#101010"/><g filter="url(#${id}s)">${inner}</g>${grain}${vig}${dot}</g>` +
     `<rect class="rsf-film-edge" width="${w}" height="${h}" rx="7"/></g>`;
 }
 
@@ -105,25 +151,34 @@ export const D = {
   enamel: "#f4f4f4", dentin: "#c7c7c7", pulp: "#3b3b3b", pdl: "#202020", lamina: "#e8e8e8", metal: "#ffffff",
 };
 
-/* bone with a trabecular pattern: a gray field holding many dark marrow spaces, clipped to the bone's outline (a path).
-   box = [x0, y0, x1, y1] to scatter over; dens: marrow spaces per 1000 px². */
+/* bone with a trabecular pattern, clipped to the bone's outline (a path): the marrow a darker gray and the trabeculae a
+   web of lighter struts over it, from a turbulence noise's low lines (seeded, so it draws the same every build), denser
+   toward the box's top (the alveolar crest). box = [x0, y0, x1, y1] to cover; dens: how fine the web is (26 the usual;
+   more is finer), o.fill: the bone's overall gray (the marrow is drawn a little darker, the struts lighter), o.op: how
+   strongly the struts show (0.7), o.thin: how thin the struts are (1 the usual; more is thinner), o.stretch: the web
+   stretched sideways (more than 1, the posterior mandible's horizontal trabeculae) or up and down (less than 1, the
+   anterior mandible's ladder between the incisor roots). */
+const shade = (hex, d) => "#" + [1, 3, 5].map((i) => Math.max(0, Math.min(255, parseInt(hex.slice(i, i + 2), 16) + d)).toString(16).padStart(2, "0")).join("");
 export function bone(path, box, seed, o = {}){
-  const id = "__U__b" + seed, R = rnd(seed), [x0, y0, x1, y1] = box;
-  const n = Math.round((x1 - x0) * (y1 - y0) / 1000 * (o.dens || 26));
-  let marrow = "";
-  for (let i = 0; i < n; i++){
-    const cx = x0 + R() * (x1 - x0), cy = y0 + R() * (y1 - y0);
-    const rx = (o.min || 0.9) + R() * (o.max || 1.9), ry = rx * (0.55 + R() * 0.6), a = Math.round(R() * 180);
-    marrow += `<ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(rx)}" ry="${r1(ry)}" transform="rotate(${a} ${r1(cx)} ${r1(cy)})" opacity="${(0.22 + R() * 0.3).toFixed(2)}"/>`;
-  }
-  return `<clipPath id="${id}"><path d="${path}"/></clipPath><g clip-path="url(#${id})"><path d="${path}" fill="${o.fill || D.bone}"/>` +
-    `<g fill="#151515">${marrow}</g></g>`;
+  const id = "__U__b" + seed, [x0, y0, x1, y1] = box, base = o.fill || D.bone;
+  const fr = 0.16 * Math.sqrt((o.dens || 26) / 26), st = o.stretch || 1, th = o.thin || 1;
+  const fxy = st === 1 ? fr.toFixed(3) : `${(fr / Math.sqrt(st)).toFixed(3)} ${(fr * Math.sqrt(st)).toFixed(3)}`;
+  const web = shade(base, 62), marrow = shade(base, -30);
+  const [wr, wg, wb] = [1, 3, 5].map((i) => (parseInt(web.slice(i, i + 2), 16) / 255).toFixed(3));
+  return `<clipPath id="${id}"><path d="${path}"/></clipPath>` +
+    `<filter id="${id}t" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency="${fxy}" numOctaves="2" seed="${seed % 997}"/>` +
+    `<feColorMatrix values="0 0 0 0 ${wr} 0 0 0 0 ${wg} 0 0 0 0 ${wb} ${(-5.6 * th).toFixed(2)} 0 0 0 ${(1 + 0.5 * th).toFixed(2)}"/></filter>` +
+    `<linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
+    `<g clip-path="url(#${id})"><path d="${path}" fill="${marrow}"/>` +
+    `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" filter="url(#${id}t)" opacity="${o.op || 0.7}"/>` +
+    `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="url(#${id}d)"/></g>`;
 }
 
 /* one tooth on a film, from the tooth library, at k px a millimeter: its CEJ at (cx, cej), the crown up (a mandibular
    tooth as mounted) or down (upper: a maxillary tooth), mesial toward -x (the library's way) unless mirror. sy stretches or squashes the
    image along the tooth's length about the CEJ (an elongated or foreshortened film). Returns the SVG and the points a
    figure needs (the apex, the crown's tip). */
+let TOOTHS = 0;
 export function filmTooth(type, cx, cej, k, o = {}){
   const d = TEETH.XT[type], sg = o.mirror ? -1 : 1, X = (x) => cx + sg * x * k;
   const roots = TEETH.mkRoots(d, X, k, cej);
@@ -139,9 +194,17 @@ export function filmTooth(type, cx, cej, k, o = {}){
   const lam = o.noLamina ? "" : all.map((q) => `<path d="${P(q)}" fill="none" stroke="${D.lamina}" stroke-width="${r1(k * 0.75)}" stroke-linejoin="round"/>`).join("");
   const pdl = o.noLamina ? "" : all.map((q) => `<path d="${P(q)}" fill="none" stroke="${D.pdl}" stroke-width="${r1(k * 0.42)}" stroke-linejoin="round"/>`).join("");
   const rootFill = all.map((q) => `<path d="${P(q)}" fill="${D.dentin}"/>`).join("") + (trunk ? `<path d="${P(trunk)}" fill="${D.dentin}"/>` : "");
+  /* the tooth's edges darker than its middle (the beam crosses less of it there), and the cervical burnout: the dark
+     wedges at the neck's sides between the enamel and the bone crest (Redrawn 2026-12-02; White and Pharoah) */
+  const n = ++TOOTHS, cid = "__U__tc" + n, gid = "__U__tg" + n;
+  const edge = `<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".42"/>` +
+    `<stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>` +
+    all.map((q) => `<path d="${P(q)}" fill="url(#${gid})"/>`).join("") +
+    (o.noBurnout ? "" : `<clipPath id="${cid}">${all.concat([crown]).concat(trunk ? [trunk] : []).map((q) => `<path d="${P(q)}"/>`).join("")}</clipPath>` +
+      `<g clip-path="url(#${cid})">` + [-1, 1].map((sd) => `<ellipse cx="${r1(X(sd * (d.cv / 2 - 0.35)))}" cy="${r1(cej + 0.9 * k)}" rx="${r1(0.5 * k)}" ry="${r1(1.1 * k)}" fill="#262626" opacity=".38"/>`).join("") + `</g>`);
   const body = lam + pdl + rootFill + (backO ? `<path d="${P(backO)}" fill="#d6d6d6" opacity=".35"/>` : "") +
     `<path d="${P(crown)}" fill="${D.enamel}"/><path d="${P(dentin)}" fill="${D.dentin}"/>` +
-    pulp.map((q) => `<path d="${P(q)}" fill="${D.pulp}"/>`).join("") + (o.extra || "");
+    pulp.map((q) => `<path d="${P(q)}" fill="${D.pulp}"/>`).join("") + edge + (o.extra || "");
   const sy = o.sy || 1, flip = o.upper ? -1 : 1;
   const tf = (flip !== 1 || sy !== 1) ? ` transform="translate(0 ${r1(cej)}) scale(1 ${flip * sy}) translate(0 ${r1(-cej)})"` : "";
   const apexY = cej + flip * sy * d.rl * k, tipY = cej - flip * sy * d.ch * k;
@@ -158,21 +221,27 @@ export function baseCss(){
   --rsf-bone:#efe6d4;--rsf-bone-line:#b8a988;--rsf-nerve:#d6a316;--rsf-art:#c4242a;--rsf-vein:#2f6fb8;--rsf-musc:#e7b5ae;--rsf-musc-line:#b6786f;--rsf-gland:#f1d48a;
   --rsf-nerve-line:#8a6408;--rsf-nerve-cut:#f5dc86;--rsf-art-line:#7c1015;--rsf-art-cut:#ec9a9c;--rsf-vein-line:#1c4a80;
   --rsf-bone-hi:#fbf7ee;--rsf-bone-lo:#d9cbab;--rsf-hole-ink:#1f181b;--rsf-skin:#f6e2d4;--rsf-skin-line:#c49a84;
-  --rsf-cart:#e2eaf0;--rsf-cart-line:#8fa2b2;--rsf-neural:#f4ede6;--rsf-hi:.55;--rsf-ghost:.5}
+  --rsf-cart:#e2eaf0;--rsf-cart-line:#8fa2b2;--rsf-neural:#f4ede6;--rsf-hi:.55;--rsf-ghost:.5;
+  --rsf-enamel:#fbf7ee;--rsf-tooth-line:#4a3b45;--rsf-gum:#eeaaa8;--rsf-gum-lo:#d77f89;--rsf-gum-line:#b9646c;--rsf-mouth:#5b3138;
+  --rsf-dentin:#fdeebd;--rsf-pulp:#f6c9d6;--rsf-cem:#efcb98}
 :root[data-theme="dark"] .rsf{--rsf-ink:#f5f2f4;--rsf-mute:#b8b0b6;--rsf-paper:#262426;--rsf-fill:#2f2c2f;--rsf-line:#5d575c;
   --rsf-lab:#b9a2ec;--rsf-lab-ink:#111111;
   --rsf-a:#1f3550;--rsf-b:#4a3420;--rsf-c:#1d3a29;--rsf-d:#4a2333;--rsf-e:#352a4f;--rsf-f:#4a3f18;
   --rsf-bone:#4a4436;--rsf-bone-line:#8f8466;--rsf-nerve:#f2c14e;--rsf-art:#f0727a;--rsf-vein:#7fb2ef;--rsf-musc:#6e3f39;--rsf-musc-line:#c98b81;--rsf-gland:#7a6420;
   --rsf-nerve-line:#9a7414;--rsf-nerve-cut:#fde6a4;--rsf-art-line:#a33a41;--rsf-art-cut:#f8b8bb;--rsf-vein-line:#3d6fa8;
   --rsf-bone-hi:#5e5746;--rsf-bone-lo:#3a3529;--rsf-hole-ink:#141012;--rsf-skin:#4d3b33;--rsf-skin-line:#a07e6c;
-  --rsf-cart:#3b4752;--rsf-cart-line:#8798a8;--rsf-neural:#5c5552;--rsf-hi:.3;--rsf-ghost:.36}
+  --rsf-cart:#3b4752;--rsf-cart-line:#8798a8;--rsf-neural:#5c5552;--rsf-hi:.3;--rsf-ghost:.36;
+  --rsf-enamel:#e2dbcc;--rsf-tooth-line:#2a2226;--rsf-gum:#a8616a;--rsf-gum-lo:#874552;--rsf-gum-line:#d0878f;--rsf-mouth:#140b0e;
+  --rsf-dentin:#bfac74;--rsf-pulp:#a35a70;--rsf-cem:#9a7a4c}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rsf{--rsf-ink:#f5f2f4;--rsf-mute:#b8b0b6;--rsf-paper:#262426;--rsf-fill:#2f2c2f;--rsf-line:#5d575c;
   --rsf-lab:#b9a2ec;--rsf-lab-ink:#111111;
   --rsf-a:#1f3550;--rsf-b:#4a3420;--rsf-c:#1d3a29;--rsf-d:#4a2333;--rsf-e:#352a4f;--rsf-f:#4a3f18;
   --rsf-bone:#4a4436;--rsf-bone-line:#8f8466;--rsf-nerve:#f2c14e;--rsf-art:#f0727a;--rsf-vein:#7fb2ef;--rsf-musc:#6e3f39;--rsf-musc-line:#c98b81;--rsf-gland:#7a6420;
   --rsf-nerve-line:#9a7414;--rsf-nerve-cut:#fde6a4;--rsf-art-line:#a33a41;--rsf-art-cut:#f8b8bb;--rsf-vein-line:#3d6fa8;
   --rsf-bone-hi:#5e5746;--rsf-bone-lo:#3a3529;--rsf-hole-ink:#141012;--rsf-skin:#4d3b33;--rsf-skin-line:#a07e6c;
-  --rsf-cart:#3b4752;--rsf-cart-line:#8798a8;--rsf-neural:#5c5552;--rsf-hi:.3;--rsf-ghost:.36}}
+  --rsf-cart:#3b4752;--rsf-cart-line:#8798a8;--rsf-neural:#5c5552;--rsf-hi:.3;--rsf-ghost:.36;
+  --rsf-enamel:#e2dbcc;--rsf-tooth-line:#2a2226;--rsf-gum:#a8616a;--rsf-gum-lo:#874552;--rsf-gum-line:#d0878f;--rsf-mouth:#140b0e;
+  --rsf-dentin:#bfac74;--rsf-pulp:#a35a70;--rsf-cem:#9a7a4c}}
 .rsf .rsf-ink{fill:none;stroke:var(--rsf-ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .rsf .rsf-thin{fill:none;stroke:var(--rsf-ink);stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
 .rsf .rsf-dash{fill:none;stroke:var(--rsf-mute);stroke-width:1.2;stroke-dasharray:4 3;stroke-linecap:round}
@@ -199,6 +268,9 @@ export function baseCss(){
 .rsf .rsf-neural{fill:var(--rsf-neural);stroke:var(--rsf-mute);stroke-width:1}
 .rsf .rsf-fiber{fill:none;stroke:var(--rsf-musc-line);stroke-width:.7;stroke-linecap:round;opacity:.5}
 .rsf .rsf-bone-hi{fill:var(--rsf-bone-hi)}.rsf .rsf-bone-lo{fill:var(--rsf-bone-lo)}
+.rsf .rsf-enamel{fill:var(--rsf-enamel)}.rsf .rsf-dentin{fill:var(--rsf-dentin)}.rsf .rsf-pulp{fill:var(--rsf-pulp)}.rsf .rsf-cem{fill:var(--rsf-cem)}.rsf .rsf-mouth{fill:var(--rsf-mouth)}.rsf .rsf-gum{fill:var(--rsf-gum)}
+.rsf .rsf-tooth{fill:none;stroke:var(--rsf-tooth-line);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.rsf .rsf-gum-line{fill:none;stroke:var(--rsf-gum-line);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
 .rsf .rsf-note{fill:var(--rsf-mute);font-size:12px;font-weight:700;letter-spacing:.02em}
 .rsf .rsf-note.rsf-note-ink{fill:var(--rsf-ink)}
 .rsf .rsf-lab .rsf-disc{fill:var(--rsf-lab)}
@@ -214,6 +286,63 @@ export function baseCss(){
    it can't answer the question; shown under the notes and in the explanation after answering */
 .qfig:not(.qfig-after) .rsf .rsf-contents{display:none}
 `;
+}
+
+/* ---------- teeth with depth (the dental anatomy figures; Redrawn 2026-12-02) ----------
+   toothDefs(): the gradients the shaded teeth share, once per figure. shadeTooth(type, cx, cej, k, o): a crown from the
+   facial, from the tooth library: enamel shaded round (darker at the proximal edges, lighter at the height of contour, the
+   occlusal third a little translucent, the cervical third warmer where the dentin shows through), its buccal grooves, the
+   outline; o.upper, o.mirror as lineTooth's; o.hi tints it the labels' violet (a highlighted tooth). gumRow(teeth, k, edge):
+   the gingiva over a row of such teeth, its margin following each tooth's CEJ about 1 mm coronal of it, the papillae
+   filling the embrasures to about 3 mm above the CEJs, out to y = edge (the panel's top or bottom); the attached gingiva
+   paler than the mucosa beyond it, and the root eminences faintly raised. Sources: Wheeler's (the facial CEJ curving
+   apically at the middle of each tooth, the contacts and embrasures), Lindhe's Clinical Periodontology (the margin about
+   1 mm coronal of the CEJ, the papilla filling the embrasure under the contact). */
+export function toothDefs(){
+  return `<linearGradient id="__U__tH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2a20" stop-opacity=".3"/><stop offset=".2" stop-color="#3a2a20" stop-opacity="0"/>` +
+    `<stop offset=".78" stop-color="#3a2a20" stop-opacity="0"/><stop offset="1" stop-color="#3a2a20" stop-opacity=".32"/></linearGradient>` +
+    `<linearGradient id="__U__tVd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ee" stop-opacity=".5"/><stop offset=".28" stop-color="#cfe0ee" stop-opacity="0"/>` +
+    `<stop offset=".7" stop-color="#c79a52" stop-opacity="0"/><stop offset="1" stop-color="#c79a52" stop-opacity=".38"/></linearGradient>` +
+    `<linearGradient id="__U__tVu" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cfe0ee" stop-opacity=".5"/><stop offset=".28" stop-color="#cfe0ee" stop-opacity="0"/>` +
+    `<stop offset=".7" stop-color="#c79a52" stop-opacity="0"/><stop offset="1" stop-color="#c79a52" stop-opacity=".38"/></linearGradient>` +
+    `<radialGradient id="__U__tHl"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
+    `<linearGradient id="__U__gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#7a1f35" stop-opacity=".35"/></linearGradient>` +
+    `<linearGradient id="__U__gU" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#7a1f35" stop-opacity=".35"/></linearGradient>`;
+}
+export function shadeTooth(type, cx, cej, k, o = {}){
+  const d = TEETH.XT[type], sg = o.mirror ? -1 : 1, up = o.upper ? -1 : 1;
+  const X = (x) => cx + sg * x * k, Y = (y) => cej - up * y * k;
+  const crown = TEETH.dense(TEETH.crownMM(d), true, 6).map((p) => [X(p[0]), Y(p[1])]);
+  const c = P(crown);
+  const grooves = TEETH.buccalGroovesMM(d).map((g) => `<path class="rsf-tooth" style="stroke-width:.9" d="M${r1(X(g[0][0]))} ${r1(Y(g[0][1]))}L${r1(X(g[1][0]))} ${r1(Y(g[1][1]))}"/>`).join("");
+  const hx = X(-0.08 * d.cw), hy = Y(0.58 * d.ch);
+  return { X, Y, d, crown,
+    svg: `<path class="rsf-enamel" d="${c}"/>` + (o.hi ? `<path d="${c}" fill="var(--rsf-lab)" opacity=".3"/>` : "") +
+      `<path d="${c}" fill="url(#__U__tH)"/><path d="${c}" fill="url(#__U__${o.upper ? "tVu" : "tVd"})"/>` +
+      `<ellipse cx="${r1(hx)}" cy="${r1(hy)}" rx="${r1(0.2 * d.cw * k)}" ry="${r1(0.24 * d.ch * k)}" fill="url(#__U__tHl)" style="opacity:var(--rsf-hi)"/>` +
+      grooves + `<path class="rsf-tooth" d="${c}"/>` };
+}
+export function gumRow(teeth, k, edge, x0 = -1e9, x1 = 1e9){
+  /* teeth: [{ cx, cej, cv, w, upper }] in order along the row; the margin's y is measured toward the crowns (toward = -1 for
+     a mandibular row, whose crowns are up) */
+  const tw = (t) => t.upper ? 1 : -1, pts = [];
+  teeth.forEach((t, i) => {
+    const o = tw(t), half = t.cv / 2 * k;
+    if (i === 0) pts.push([Math.max(x0, t.cx - t.w / 2 * k - 12 * k), t.cej + o * 2 * k], [t.cx - t.w / 2 * k - 0.4 * k, t.cej + o * 2.6 * k]);
+    pts.push([t.cx - half, t.cej + o * 1.3 * k], [t.cx, t.cej + o * 0.5 * k], [t.cx + half, t.cej + o * 1.3 * k]);
+    const n = teeth[i + 1];
+    if (n) pts.push([(t.cx + t.w / 2 * k + n.cx - n.w / 2 * k) / 2, (t.cej + n.cej) / 2 + o * 3 * k]);
+    else pts.push([t.cx + t.w / 2 * k + 0.4 * k, t.cej + o * 2.6 * k], [Math.min(x1, t.cx + t.w / 2 * k + 12 * k), t.cej + o * 2 * k]);
+  });
+  const margin = TEETH.dense(pts, false, 8);
+  const first = margin[0], last = margin[margin.length - 1];
+  const area = P(margin, true) + `L${r1(last[0])} ${edge}L${r1(first[0])} ${edge}Z`;
+  const upper = teeth[0].upper, grad = upper ? "gU" : "gD";
+  /* the root eminences: a faint light ridge over each root, from the margin outward */
+  const em = teeth.map((t) => { const o = upper ? -1 : 1;
+    return `<ellipse cx="${r1(t.cx)}" cy="${r1(t.cej + o * 5.5 * k)}" rx="${r1(t.cv * 0.32 * k)}" ry="${r1(5 * k)}" fill="url(#__U__tHl)" style="opacity:calc(var(--rsf-hi) * .4)"/>`; }).join("");
+  return `<path class="rsf-gum" d="${area}"/>` + em + `<path d="${area}" fill="url(#__U__${grad})"/>` +
+    `<path class="rsf-gum-line" d="${P(margin, true)}"/>`;
 }
 
 /* ---------- a tooth as a line drawing (facial view), from the tooth library ----------

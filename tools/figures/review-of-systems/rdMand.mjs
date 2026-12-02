@@ -12,6 +12,9 @@
 // wide inside its cortical lines (CBCT studies of the canal: about 2-3 mm across) and a little lower, below the molar
 // apices; the mental foramen about 3.3 by 3 mm, between the premolars (radiographic studies: a mean of about 3-4 mm, most
 // often below the second premolar or between the two; the notes say "below or between the premolars").
+// Redrawn 2026-12-02 to look like periapicals: the trabeculae of the anterior mandible thin and running up and down between the
+// incisor roots (a "ladder"), those of the posterior mandible coarser, with larger marrow spaces, running mostly across
+// (White and Pharoah, "Normal radiographic anatomy"); each root darker at its edges, the film grained.
 import { svg, film, filmTooth, bone, label, note, D, smooth } from "./shared.mjs";
 
 export default function(){
@@ -29,7 +32,7 @@ export default function(){
     `C${mx + halfI + latI / 2 + 4} ${crestI + 4} ${W1 - 10} ${crestI + 6} ${W1 + 10} ${crestI + 6}V${H + 10}H-10Z`;
   const gt = { x: mx, y: i24.apexY + 26 };
   const inc = `<rect width="${W1}" height="${H}" fill="${D.soft}"/><path d="M0 0H${W1}V12H0Z" fill="${D.air}"/>` +
-    bone(boneI, [-10, crestI - 10, W1 + 10, H + 10], 233) +
+    bone(boneI, [-10, crestI - 10, W1 + 10, H + 10], 233, { dens: 34, stretch: 0.5, op: 0.55, thin: 1.4 }) +
     `<circle cx="${gt.x}" cy="${gt.y}" r="10.5" fill="none" stroke="${D.cortex}" stroke-width="6"/><circle cx="${gt.x}" cy="${gt.y}" r="2.8" fill="#151515"/>` +
     i26.svg + i23.svg + i24.svg + i25.svg;
   /* the molar film: landscape, the right premolars and molars, mesial to the right */
@@ -51,7 +54,7 @@ export default function(){
   const canal = smooth(canalMid);
   const mf = { x: 199, y: 177 };
   const mol = `<rect width="${W2}" height="${H}" fill="${D.soft}"/><path d="M0 0H${W2}V10H0Z" fill="${D.air}"/>` +
-    bone(boneM, [-10, crest - 10, W2 + 10, H + 10], 3011) +
+    bone(boneM, [-10, crest - 10, W2 + 10, H + 10], 3011, { dens: 22, stretch: 2.2, op: 0.6, thin: 1.2 }) +
     `<path d="${fossa}" fill="#141414" opacity=".5"/>` +
     `<path d="${canal}" fill="none" stroke="#c4c4c4" stroke-width="19" opacity=".75"/><path d="${canal}" fill="none" stroke="#2c2c2c" stroke-width="15" opacity=".88"/>` +
     `<ellipse cx="${mf.x}" cy="${mf.y}" rx="11" ry="10" fill="#232323"/>` +
