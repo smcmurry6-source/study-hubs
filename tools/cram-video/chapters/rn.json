@@ -133,22 +133,23 @@
       ]
     },
     {
-      "type": "flow",
+      "type": "figure",
       "kicker": "RN-2 · Tubule segments",
       "title": "Down the nephron, with its diuretics",
-      "layout": "col",
-      "steps": [
-        "PT: ~65% Na⁺ & water · acetazolamide, flozins",
-        "Thin descending: water out, no NaCl",
-        "Thick ascending: NKCC2, no water · loops",
-        "DCT: NCC · thiazides",
-        "Collecting duct: ENaC, ADH · K⁺-sparing"
+      "fig": "dxNephron",
+      "items": [
+        "A: Glomerulus: filtration into Bowman's capsule",
+        "B: Proximal tubule: ~**65%** of Na⁺ & water · **acetazolamide**, flozins",
+        "C: Thin descending limb: water out, no NaCl",
+        "D: Thick ascending limb: NKCC2, no water · **loops**",
+        "E: Distal convoluted tubule: NCC · **thiazides**",
+        "F: Collecting duct: ENaC, ADH water channels · **K⁺-sparing**"
       ],
       "trick": "Down the tube: A Little Thirsty Kidney = Acetazolamide, Loop, Thiazide, K⁺-sparing",
       "say": [
-        "[>] The proximal tubule takes back two-thirds of the salt and water.",
+        "[>] Plasma filters at the glomerulus. [>] The proximal tubule takes back two-thirds of the salt and water; acetazolamide works here.",
         "[>] The thin descending limb lets water out, not salt. [>] The thick ascending limb moves salt, not water; loops block it.",
-        "[>] Thiazides block N-C-C in the distal tubule. [>] Potassium sparers act on the collecting duct.",
+        "[>] Thiazides block N-C-C in the distal tubule. [>] In the collecting duct, A-D-H adds water channels, and the potassium sparers act.",
         "[*] A little thirsty kidney: acetazolamide, loop, thiazide, potassium-sparing."
       ]
     },

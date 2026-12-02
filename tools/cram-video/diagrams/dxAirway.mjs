@@ -22,10 +22,9 @@ const INK = "#3B2E3A";
 const f = (n) => Math.round(n * 10) / 10;
 const SKIN = ["#F6E2D4", "#E8C7B3"], BONE = ["#EFE6D4", "#D9CBAB"], AIR = "#CFEAF8";
 const TONGUE = ["#F49AAC", "#DE7890"], GG = "#C24E68", MUSC = "#E7B5AE", CART = "#E2EAF0";
-const S = 0.9;                                      // the figure's scale in each panel
 
 /* a panel: local points (x, y, w), w = how much the point moves with the head; returns global [x, y] */
-function panel(ox, oy, tilt, pivot){
+function panel(ox, oy, S, tilt, pivot){
   const a = tilt * Math.PI / 180;
   return (x, y, w = 1, dx = 0, dy = 0) => {
     x += dx * w; y += dy * w;
@@ -112,7 +111,7 @@ function figure(T, lift, tongue, fan, epi){
 /* panel 1: unconscious, the tongue back on the pharynx; panel 2: the head tilted back 22 degrees about the top of the
    neck and the mandible lifted forward, the tongue with it */
 const PIV = [96, 204];
-const P1 = panel(10, 30, 0, PIV), P2 = panel(318, 30, -22, PIV);
+const P1 = panel(6, 56, 0.78, 0, PIV), P2 = panel(266, 34, 0.9, -22, PIV);
 const LIFT = [9, -3];
 const fig1 = figure(P1, [0, 0], TONGUE1, FAN1, [[152, 290, .45], [138, 272, .6], [124, 262, .7]]);
 const fig2 = figure(P2, LIFT, TONGUE2, FAN2, [[152, 290, .45], [144, 272, .6], [140, 256, .7]]);
@@ -133,7 +132,7 @@ const hand = (d) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="11" 
 const tiltEnd = (() => { const r = Math.hypot(fh[0] - C2[0], fh[1] - C2[1]) + 18, a0 = Math.atan2(fh[1] - C2[1], fh[0] - C2[0]) + 0.12; return [f(C2[0] + r * Math.cos(a0)), f(C2[1] + r * Math.sin(a0))]; })();
 
 const lab = (L, d, p) => `<g class="rsf-lab">${p ? `<path class="rsf-lead" d="M ${d[0]} ${d[1]} L ${p[0]} ${p[1]}"/><circle class="rsf-dot" cx="${p[0]}" cy="${p[1]}" r="4"/>` : ""}<circle class="rsf-disc" cx="${d[0]}" cy="${d[1]}" r="17"/><text x="${d[0]}" y="${d[1] + 8}">${L}</text></g>`;
-const ggDot = P2(178, 230, 1, LIFT[0] * .6, LIFT[1] * .6), tgDot = P1(160, 228), airDot = P2(125, 236, .78);
+const ggDot = P2(184, 236, 1, LIFT[0] * .6, LIFT[1] * .6), tgDot = P1(160, 228), airDot = P2(148, 356, 0);
 
 const svg = `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="Head tilt-chin lift in two midline sections of the head and neck: unconscious, the tongue has fallen back against the pharynx and blocks it; with the head tilted back and the chin lifted, the genioglossus draws the tongue forward and air passes into the trachea">
 <defs><marker id="__U__air" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#2F6FB8"/></marker>
@@ -141,14 +140,14 @@ const svg = `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="He
 ${fig1}${fig2}
 ${arrow(air1)}${stop}${arrow(air2)}
 ${hand(tiltArc)}${hand(liftD)}
-<path d="M 300 24 L 300 376" stroke="#E2D9E0" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>
+<path d="M 256 24 L 256 376" stroke="#E2D9E0" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>
 <text class="rsf-note mute" x="20" y="30">Unconscious</text>
-<text class="rsf-note mute" x="314" y="30">Tilt + lift</text>
-${lab("A", [272, 300], tgDot)}
-${lab("B", [f(tiltEnd[0] + 26), f(tiltEnd[1] + 10)], null)}
-${lab("C", [f(men[0] + 36), f(men[1] + 50)], null)}
-${lab("D", [570, 236], ggDot)}
-${lab("E", [334, 360], airDot)}
+<text class="rsf-note mute" x="272" y="30">Tilt + lift</text>
+${lab("A", [228, 300], tgDot)}
+${lab("B", [f(tiltEnd[0] + 28), f(tiltEnd[1] + 10)], null)}
+${lab("C", [534, 262], null)}
+${lab("D", [506, 314], ggDot)}
+${lab("E", [556, 356], airDot)}
 </svg>`;
 
 export const _pts = { men, ggDot, airDot, tiltEnd, tgDot, gt2: P2(213, 238, 1, LIFT[0], LIFT[1]), throat2: P2(178, 300, .2) };

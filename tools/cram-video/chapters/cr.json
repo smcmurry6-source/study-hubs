@@ -35,21 +35,34 @@
     {
       "type": "bullets",
       "kicker": "CR-1 · Cardiac physiology",
-      "title": "Filaments, walls and wiring",
+      "title": "Filaments, walls and resistance",
       "items": [
         "Contraction: filaments **slide**; I and H bands narrow, the **A band stays**",
         "Arteries: thick **tunica media**. Veins: thin media, thickest **tunica externa**",
-        "Poiseuille: R ∝ 1/r⁴, so **half the radius = 16× the resistance**",
-        "SA → **AV node (slowest)** → His → bundle branches → **Purkinje (fastest)**",
-        "SA node: phase 4 **funny current** (Na⁺); phase 0 L-type Ca²⁺: CCBs slow it"
+        "Poiseuille: R ∝ 1/r⁴, so **half the radius = 16× the resistance**"
       ],
       "trick": "\"HI\" shrinks, A stays: the H and I bands narrow; the A band keeps its length.",
       "say": [
         "[>] Filaments slide, never shorten: [*] the H-band and I-band narrow, the A-band stays.",
         "[>] Arteries: thick media. Veins: thickest externa.",
-        "[>] Half the radius, sixteen times the resistance.",
-        "[>] The A-V node is slowest, Purkinje fastest.",
-        "[>] The S-A node fires on calcium, so calcium blockers slow it."
+        "[>] Half the radius, sixteen times the resistance."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "CR-1 · Conduction",
+      "title": "The heart's wiring, in order",
+      "fig": "dxHeart",
+      "items": [
+        "A: SA node: the pacemaker · phase 4 **funny current** (Na⁺), phase 0 L-type Ca²⁺",
+        "B: AV node: the **slowest**, low in the interatrial septum",
+        "C: Bundle of His: through the top of the septum",
+        "D: Bundle branches: down both sides; the right one rides the moderator band",
+        "E: Purkinje fibers: the **fastest**, from the apex up the walls"
+      ],
+      "say": [
+        "[>] The S-A node: a funny sodium current, then calcium, so calcium blockers slow it.",
+        "[>] The A-V node is slowest. [>] Then the bundle of His, [>] the branches, [>] and Purkinje, fastest."
       ]
     },
     {
@@ -262,46 +275,23 @@
       ]
     },
     {
-      "type": "table",
+      "type": "figure",
       "kicker": "CR-4 · Anticoagulants",
-      "title": "Blood thinners: test and reversal",
-      "heads": [
-        "Drug",
-        "Test",
-        "Reversal"
-      ],
-      "rows": [
-        [
-          "Warfarin: II, VII, IX, X, C, S",
-          "PT/INR",
-          "Vitamin K; PCC for speed"
-        ],
-        [
-          "Heparin (via antithrombin)",
-          "aPTT",
-          "Protamine"
-        ],
-        [
-          "Dabigatran (thrombin)",
-          "None routinely",
-          "Idarucizumab"
-        ],
-        [
-          "-xabans (factor Xa)",
-          "None routinely",
-          "Andexanet alfa or 4-factor PCC"
-        ],
-        [
-          "Extraction on warfarin",
-          "**INR ≤ 3.5**",
-          "Go ahead, local measures"
-        ]
+      "title": "Where the blood thinners hit",
+      "fig": "dxCoag",
+      "items": [
+        "A: Vitamin K factors II, VII, IX, X: **warfarin** · PT/INR · extract at **INR ≤ 3.5**",
+        "B: Antithrombin: **heparin** drives it onto Xa and thrombin · aPTT · protamine",
+        "C: Factor Xa: the **-xabans** · andexanet alfa or 4-factor PCC",
+        "D: Thrombin (IIa): **dabigatran** · idarucizumab",
+        "E: Platelets: **aspirin** blocks COX-1 for their 7–10-day life"
       ],
       "trick": "Vitamin K factors: 2 + 7 = 9, then 10. Plus proteins C and S.",
       "say": [
-        "[>] Warfarin: P-T and I-N-R, reversed by vitamin K. [*] Its factors: two plus seven is nine, then ten.",
-        "[>] Heparin: protamine. [>] Dabigatran: idarucizumab. [>] Xabans: andexanet.",
-        "[>] On warfarin, extract at an I-N-R of three point five or less."
+        "[>] Warfarin blocks the vitamin K factors: [*] two plus seven is nine, then ten. Vitamin K reverses it.",
+        "[>] Heparin, through antithrombin: protamine. [>] Xabans, on ten-A: andexanet. [>] Dabigatran, on thrombin: idarucizumab.",
+        "[>] Aspirin silences platelets for their whole life.",
+        "Warfarin? Extract up to an I-N-R of three point five."
       ]
     },
     {
