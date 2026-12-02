@@ -104,6 +104,8 @@ check-in hours: its entry in `hubs.js`.
   items, with the special formats. Ids are `<part id>-NN` and permanent (`tools/question-ids/review-of-systems.txt`).
   High likelihood is about 40% of each part's questions: each topic keeps its most direct questions.
 - **Scope:** only the intro deck's list (Sam: "None: stick to the list"): no oral histology, dental anesthesia or operative.
+  Sam said it again for the practice session's questions (2026-12-02: "do not include the topics that were not in the
+  original list"): no clinical dentistry course, even where the practice sets ask it.
 - **Not exam hints, High yield** (Sam, 2026-11-20, [decisions](../decisions.md)): the quotes and the topics come from the courses this hub reviews, said
   about those courses' own exams, so they mark high-yield content and never predict the mocks. `core.json`'s `hintsFrom: "courses"` makes the engine
   say **High-yield points** for Exam hints (Home, More, search) and **High yield** for High likelihood (the bank's toggle, the card's tag and its why,
@@ -169,6 +171,29 @@ check-in hours: its entry in `hubs.js`.
   *S. mutans*). Ramsay Hunt is keyed as varicella-zoster (two guides list it under EBV), and EBV's link to childhood ALL
   came out of the notes. A drafted question can repeat an existing one in another part (an angled-anode item in Geometry
   repeated `rd-physics-19`): check each draft against the whole course, not only its own part.
+- **Alternate review questions, since 2026-12-02** (Sam: the class's mock board practice session's questions "are not
+  graded content and are okay to use. Use them to create new questions and create a filter in the question bank for
+  them", then "Name the filter \"Alternate review questions\""): **722 questions**, each written new from one item of the
+  ten practice sets in Sam's Drive folder "hubs ros quizlet" (similar, never the same; the sets themselves are never
+  committed). They carry `pq: true` and `src: "practice"`; the bank's toggle is `SH_HUB.bank.only` in `index.html`
+  (`[["pq", "Alternate review questions"]]`), and `core.json`'s `srcLabel` names the source in More filters. Ids are 71 and
+  up in each part (131 and up where a second writer took the same part). By course: Fundamentals II 189, Cardio &
+  Respiratory 131, Fundamentals I 97, Dental Anatomy 58, Head & Neck 52, MSK & GI 41, Heme & Endo 39, Oral Micro 31,
+  Evidence-Based Dentistry 30, Neuroscience 23, Radiology 18, Renal 7, Emergencies 6, Ethics 0 (the sets had none). They
+  aren't High likelihood (no topic lists them) and the mock draws them like any other question. **Only the hub's 14
+  courses** (Sam: "do not include the topics that were not in the original list ... so oral surgery and operative and pedo
+  and such"): about 250 practice items on oral histology and tooth development, operative dentistry and dental materials,
+  prosthodontics, endodontics and trauma, clinical periodontics, pediatric dentistry, oral surgery, oral pathology and
+  infection control got no question (the list is in the PR, PR_LINK).
+  **Where a practice key was wrong or dated, the new question keys the right fact** (about 35 items: the AV node is
+  slowest, cross-allergy is 1-2%, HSV-1 sleeps in the trigeminal ganglion, Turcot is mostly dominant...; the PR lists them).
+  Two test points a course said not to learn, kept at Sam's word ("Keep them": the practice session asks them):
+  `rd-physics-73` (contrast and grayscale) and `cr-cardiac-92` (the U wave). The facts the new questions test that the
+  notes didn't teach are 311 lines under **"From the alternate review questions"** at the end of 58 parts' As taught notes
+  (not Plain English). Every batch had build-a-hub's key read by a second agent: no wrong key; about 25 explanations and
+  stems fixed. **Size:** the bank went from 1,488 to 2,210 questions and the page's first visit from about 1.7 to 1.9 MB
+  (its budget in `tools/release/budgets.json` raised to 2,000 KB in the same PR); Ask Timmy's biggest course prompt is
+  about 93,000 tokens, close to `tools/timmy/test.mjs`'s 95,000 limit, so a course that grows again needs that looked at.
 
 - **The exam-eve boss** (2026-11-22, idea board #4, migration_v97: [game-server](../reference/game-server.md)): the Midnight
   Plaque comes up 3 pm to midnight on Wed Dec 2 and Wed Dec 9, the eves of the two mocks, at 3,000 HP each (Sam can set
