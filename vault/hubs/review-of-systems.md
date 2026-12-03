@@ -20,6 +20,13 @@ check-in hours: its entry in `hubs.js`.
 - **Source of truth:** `hubs/review-of-systems/content/` (edit the JSON, then `node tools/hub-next/build.mjs --hub
   review-of-systems`), and `index.html`'s `SH_HUB` for the hub's own words (Home, hints, the mock). On the engine from the
   start ([build-a-hub](../how-to/build-a-hub.md)).
+- **Closed during a mock** (Sam, 2026-12-03: "turn the hub off at 8am and back on at noon. kick anyone off that is on it at 8am"):
+  `index.html`'s `SH_HUB.closed` lists the windows (`{ from, to, why }`, times with their offset, `-06:00` for Central in
+  December). In one, the page draws only a "closed" card and loads no content and no shared widget; a page open when it starts
+  reloads into the card (checked every 10 s and when the page comes back into view) and the card reloads into the hub when it
+  ends (`closedNow()`, `drawClosed()`, `closedWatch()` in `widget/hub.js`). It never applies on 127.0.0.1 or localhost, so the
+  smoke test and previews are unaffected. Set for Mock Board 1 only (Dec 3, 8:00 to noon). A page opened before the change
+  shipped runs the old code and isn't sent off; the dashboard's Ask Timmy isn't covered by it (his own switch, `timmy_config`).
 - **A hub of courses, the first** (the engine's course groups, 2026-11-19; Sam: "a section for each course tested and then sub
   sections to make it more manageable", then "Course, then subsection pages"): `core.json`'s `groups` are the 14 courses (`id`,
   `title`, `code`), and each lecture is one **part** of a course, with its `group`, labeled `<code>-<n>` (HN-1, F2-3). The notes'
