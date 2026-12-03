@@ -10,6 +10,7 @@ this folder (deleting the line: the note carries it) or just does it, if it's sm
 (`- [x] ... (#123)`); ticked lines are cleared the next time someone goes through the inbox. Anything left to do from a chat
 lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the-vault.md)). See [README](README.md).
 
+- [ ] **The Cram Session video's diagram slides name only the letters Timmy talks through** (2026-12-03, Sam's call): the Study guide lists every letter since 2026-12-03 (`fullKey()` in `tools/cram-video/sheet.mjs`), but the video's slides for nine of the hub's figures (Head & Neck's four, tooth numbering, Radiology's four) still leave some letters unexplained. If Sam wants the video to match, the slide could show the rest of the key dimmed while Timmy names his, and the hn, da and rd chapters be rendered and published again (`tools/cram-video/README.md`).
 - [ ] **The Inbox's hub names are out of date** (2026-12-01, found building the new-idea notice): `HUB_NAME` in
   `widget/replies.js` still lists the hubs of September (MSK Exam 3, Perio, GI...), so a reply to a report, a notice for a
   hub or an idea's status note from Review of Systems is labeled `review-of-systems`. Use the page's own names instead (on
