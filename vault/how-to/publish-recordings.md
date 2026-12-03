@@ -67,7 +67,8 @@ session, one mp4 per chapter with its `.vtt` captions and `.jpg` poster, each na
 the hub's `core.json` `video` (`base` and `parts`), which `widget/video.js` plays from More, Cram Session
 (`tools/cram-video/README.md`). The site keeps a video file while the live `core.json` names it, and drops it two weeks
 after it stops (archiving takes `video` out: [archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md));
-`"audio": "off"` takes only a hub's audio folder.
+`"audio": "off"` takes only a hub's audio folder. The video's Study guide isn't on the audio site: it's the hub's own
+`content/cram.json`, drawn as a page (`tools/cram-video/sheet.mjs`).
 
 ## When something goes wrong
 

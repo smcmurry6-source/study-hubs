@@ -27,6 +27,7 @@ is the script and the tools that make it again.
 | `stage.mjs`, `stage.js`, `stage.css` | The picture: one page that draws any moment of the video from the timeline alone (`draw(t)`), in the site's ink style, with Timmy (`widget/pet.js`, in the studio of `tools/trailer/studio.mjs`) in a booth cam, talking. |
 | `render.mjs` | Draws every frame in parallel pages, captures a frame only when something moved, pipes them to ffmpeg, and puts the picture, the sound, the chapters and the captions together: `out/cram-session.mp4`, and one file per chapter with its captions and poster (`out/parts/`). |
 | `teaser.mjs` | A short preview to share in a group chat: the first few minutes, cut at a scene's end, and a card that says where the rest is (`out/cram-session-preview.mp4`, 720p). It keeps only its picture and sound: with the full video's chapter track, phones read it as an hour long and showed black after the cut. |
+| `sheet.mjs` | The Study guide (Sam: "is there a way to condense the information into maybe 15 pages", then "dont make the button a pdf download, but it should open a page for this"): writes the hub's `content/cram.json` from the chapters (every slide without Timmy's lines, each course's colors and lightning round, the video's own diagrams), which `widget/cram-sheet.js` draws as the page More, Cram Session, Study guide (`#more/video/sheet`). `--check` fails a stale one (CI). `--pdf` also prints it through the same renderer as a 15-page PDF (`out/cram-sheet.pdf`): a cover with the contents, then a page a course, fitted in the browser (three or two columns, the type shrinking to 8.4px at the least; a course too big takes two pages, and the lightest neighbors share one while it's over 15). The PDF isn't published: hand it out by hand. |
 | `publish.mjs` | Sends the chapter files to the audio site (an upload branch and its Publish, as `tools/audio/push.mjs` does) and writes the hub's `core.json` `video`, which `widget/video.js` plays. |
 
 ## Make it again
@@ -40,6 +41,7 @@ python3 tools/cram-video/voice.py            # the lines (about 20 minutes on 4 
 python3 tools/cram-video/audio.py            # the timeline, the music, the mix (a minute or two)
 node tools/cram-video/render.mjs --sheet     # a contact sheet of every scene, to look at (out/sheet-*.jpg)
 node tools/cram-video/render.mjs             # the video and one file per chapter (about 70 minutes on 4 cores)
+node tools/cram-video/sheet.mjs              # the Study guide's data (content/cram.json); --pdf for the 15-page PDF
 node tools/cram-video/publish.mjs --wait     # the chapters to the audio site, and the hub's core.json video
                                              # (--replace also takes off an earlier cut no live page names yet)
 ```

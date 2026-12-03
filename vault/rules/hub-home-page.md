@@ -18,7 +18,9 @@ Sam's rule, 2026-10-27, as the engine draws it since the redesign's release (202
 - **A hub with a video** (`core.json`'s `video`, the Review of Systems cram session) shows it as a card the width of Home
   right under the exam card, above the quick links (Sam, 2026-12-02: "The review video should be a large card on the hub home
   page so you cant miss it"): its poster with a play button, what it is, and Watch or Resume (`vidCardHTML()` in
-  `widget/hub.js`). It goes when archiving takes `video` out of `core.json`.
+  `widget/hub.js`), with a **Study guide** button beside it when `video.sheet` names the written guide, which opens its page
+  (`#more/video/sheet`), never a download (Sam, 2026-12-03: "dont make the button a pdf download, but it should open a page for this").
+  It goes when archiving takes `video` out of `core.json`.
 - Then **Where to next** (at most three rows: yesterday's misses in exam week, the weakest lecture, a lecture not
   started), **Today** (the goal as a ring of 20 teeth that fill in as you answer, the streak, XP today, right today,
   Timmy's HP; **no "last 14 days"**, Sam, 2026-11-06), progress by lecture (Notes / Questions per row) and the course
