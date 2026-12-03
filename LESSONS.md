@@ -133,7 +133,7 @@ rest of the bank. **The 34 picture questions** (#594): 44 of 50 first tries righ
 (2:50 pm and 8:07 pm) and none handed in by 9:30 pm (the second could still be running): still no score, and BUG-207's retest waits.
 **The eve boss** (the Midnight Plaque, up from 3 pm at 3,000 HP, Sam's call of 11-29): **623 of 3,000 HP from 15 people at 9:22 pm**,
 about 100 right answers an hour, so it will most likely still stand at midnight, with under 1,000 down. Read whether it settled the morning
-after; the numbers for Mock 2's eve are in the PR for Sam.
+after. Mock 2's eve keeps 3,000 too (Sam, 12-03: "keep boss hp").
 
 **Did the last refresh work? Too soon:** 12-01 morning's fixes (live 9:24 am): `f2-virology-25` (report #88's stem) 2 of 3 first tries
 since, `da-posterior-02` 2 of 3 (3 of 10 before), `eb-ask-04` none. The afternoon's `hn-itf-09` never went live (#604 open): 0 of 2 first
