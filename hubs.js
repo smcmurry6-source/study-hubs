@@ -61,7 +61,29 @@ window.SH_DASH_DATA = {
      "date": "2026-12-03",
      "code": "Review of Systems · Mock 1",
      "checkinHour": 12,
-     "promptHour": 12
+     "promptHour": 12,
+     "extraQs": [
+      {
+       "id": "video",
+       "kind": "scale",
+       "prompt": "How helpful was the Cram Session video?",
+       "ends": [
+        "Not helpful",
+        "Very helpful"
+       ],
+       "none": "I didn't watch it"
+      },
+      {
+       "id": "guide",
+       "kind": "scale",
+       "prompt": "How helpful was the Cram Session's Study guide?",
+       "ends": [
+        "Not helpful",
+        "Very helpful"
+       ],
+       "none": "I didn't use it"
+      }
+     ]
     },
     {
      "name": "Review of Systems Mock Board 2",
@@ -69,7 +91,29 @@ window.SH_DASH_DATA = {
      "date": "2026-12-10",
      "code": "Review of Systems · Mock 2",
      "checkinHour": 12,
-     "promptHour": 12
+     "promptHour": 12,
+     "extraQs": [
+      {
+       "id": "video",
+       "kind": "scale",
+       "prompt": "How helpful was the Cram Session video?",
+       "ends": [
+        "Not helpful",
+        "Very helpful"
+       ],
+       "none": "I didn't watch it"
+      },
+      {
+       "id": "guide",
+       "kind": "scale",
+       "prompt": "How helpful was the Cram Session's Study guide?",
+       "ends": [
+        "Not helpful",
+        "Very helpful"
+       ],
+       "none": "I didn't use it"
+      }
+     ]
     }
    ],
    "updated": "2026-11-20",
