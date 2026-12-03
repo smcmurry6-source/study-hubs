@@ -44,7 +44,7 @@
       '<div class="shv-stage"><video controls playsinline preload="metadata"></video></div>' +
       '<div class="shv-now" aria-live="polite"><b></b><small></small></div>' +
       '<div class="shv-bar"><button type="button" class="btn btn-ghost" data-shv="prev">Previous</button><button type="button" class="btn btn-ghost" data-shv="next">Next</button>' +
-        (V.pdf ? '<a class="btn btn-ghost" data-shv="pdf" href="' + esc(base + V.pdf + ".pdf") + '" target="_blank" rel="noopener">PDF version</a>' : "") +
+        (V.sheet ? '<a class="btn btn-ghost" data-shv="sheet" href="#more/video/sheet">Study guide</a>' : "") +
         '<label class="shv-auto"><input type="checkbox" data-shv="auto" checked> Play the next chapter</label></div>' +
       '<ol class="shv-list" aria-label="Chapters">' + parts.map(function(p, i){ return '<li><button type="button" data-shv="part" data-i="' + i + '"><span class="c">' + esc(p.code || i + 1) + '</span><span class="t">' + esc(p.title) + '</span><span class="d">' + mmss(p.dur) + "</span></button></li>"; }).join("") + "</ol>" +
       '<p class="shv-note">' + parts.length + " chapters, " + Math.round(total / 60) + " minutes in all. Captions are on; turn them off in the player. Your place is kept on this device.</p>" +

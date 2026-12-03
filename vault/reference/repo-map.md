@@ -140,8 +140,10 @@ tags: [map]
   a timeline in one page, with the video's own diagrams in `diagrams/` (its `README.md`). The video is never committed:
   `publish.mjs` puts one file per chapter on the audio site and writes the hub's `core.json` `video`, which
   `widget/video.js` plays from More, Cram Session (`#more/video`; the hub's Home links to it), fetched on first use.
-  `guide.mjs` makes its PDF version (every slide on paper, Timmy's lines written out), which goes beside the chapters on the
-  audio site and is named in `core.json`'s `video.pdf` (the "PDF version" buttons); PDFs never go in this repo.
+  Its **Study guide** (`#more/video/sheet`, 2026-12-03) is every slide written out: `sheet.mjs` builds the hub's
+  `content/cram.json` from the chapters (named by `core.json`'s `video.sheet`; CI runs its `--check`), and
+  `widget/cram-sheet.js` (`window.shCramSheet`, fetched on first use) draws it; `sheet.mjs --pdf` prints the same through
+  the same renderer as a 15-page PDF, never committed or published.
 - `tools/trailer/` — the redesign's launch trailer, narrated by Timmy from the Timmy Time studio
   ([the task](../tasks/done/2026-11-13-launch-trailer.md), its `README.md`): the script, the voice (the show's), a new music
   cue, the drawn studio, the feature shots recorded from a preview, and the cut. It makes a file to send the class;

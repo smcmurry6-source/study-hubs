@@ -841,16 +841,17 @@
     var was = null; try { was = JSON.parse(localStorage.getItem("sh_video:" + HUB) || "null"); } catch (e) {}
     var at = was && parts[was.i] && (was.i > 0 || was.t > 5) ? parts[was.i] : null;
     var mmss = function(s){ s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-    /* a box, not one link: its poster and Watch open the video, and "PDF version" (V.pdf, the written guide on the audio site,
-       tools/cram-video/guide.mjs; Sam, 2026-12-03: "have that as a button next to the video") opens the PDF */
-    var pdf = V.pdf ? '<a class="vc-btn vc-pdf" href="' + esc(base + V.pdf + ".pdf") + '" target="_blank" rel="noopener" data-vc="pdf">' + icon("notes", 18) + "PDF version</a>" : "";
+    /* a box, not one link: its poster and Watch open the video, and "Study guide" (V.sheet, the video written out; Sam,
+       2026-12-03: "have that as a button next to the video", then "dont make the button a pdf download, but it should open
+       a page for this") opens its page, #more/video/sheet */
+    var guide = V.sheet ? '<a class="vc-btn vc-alt" href="#more/video/sheet" data-vc="sheet">' + icon("notes", 18) + "Study guide</a>" : "";
     return '<div class="vidcard" data-hp="video">' +
       '<a class="vc-art" href="#more/video" tabindex="-1" aria-hidden="true"><img src="' + esc(base + parts[0].file + ".jpg") + '" alt="" decoding="async"><span class="vc-play">' + icon("play", 34) + "</span>" +
         '<span class="vc-len num">' + (min >= 55 && min <= 75 ? "About an hour" : min + " min") + "</span></a>" +
       '<span class="vc-text"><span class="vc-new">New · Video</span><b class="vc-title">' + esc(V.title || "Video") + "</b>" +
         '<span class="vc-sub">Timmy\'s video review of all ' + courses + " courses: the high-yield points with diagrams, the memory tricks, and a lightning round at the end of each.</span>" +
         '<span class="vc-meta">' + pl(parts.length, "chapter") + " · pick a course or watch straight through · captions</span>" +
-        '<span class="vc-btns"><a class="vc-btn" href="#more/video">' + icon("play", 18) + (at ? "Resume: " + esc(at.title) + (was.t > 5 ? " at " + mmss(was.t) : "") : "Watch") + "</a>" + pdf + "</span></span></div>";
+        '<span class="vc-btns"><a class="vc-btn" href="#more/video">' + icon("play", 18) + (at ? "Resume: " + esc(at.title) + (was.t > 5 ? " at " + mmss(was.t) : "") : "Watch") + "</a>" + guide + "</span></span></div>";
   }
   function podMiniHTML(pod){
     var min = pod.duration ? Math.round(pod.duration / 60) : 0;
@@ -1600,16 +1601,34 @@
       });
     }, shut);
   }
-  /* the hub's video: widget/video.js, fetched the first time this page opens (no other page loads it) */
-  function moreVideo(body){
+  /* the hub's video: widget/video.js, fetched the first time this page opens (no other page loads it); #more/video/sheet is
+     its study guide */
+  function moreVideo(body, what){
     var V = CORE.video;
     if (!V || !(V.parts || []).length) { body.innerHTML = "<p>No video for this hub yet.</p>"; return; }
+    if (what === "sheet" && V.sheet) { moreSheet(body, V); return; }
     if (V.sub) body.insertAdjacentHTML("beforebegin", '<p class="more-lede">' + esc(V.sub) + "</p>");
     loadScript(WIDGET + "video.js").then(function(){
       if (!body.isConnected || !window.shVideo) return;
       body.innerHTML = "<div></div>";
       window.shVideo.mount(body.firstChild, V, { key: HUB, track: track });
     }, function(){ body.innerHTML = '<p class="note">The video couldn\'t load. Check your connection and open it again.</p>'; });
+  }
+  /* the video's study guide (Sam, 2026-12-03: "is there a way to condense the information into maybe 15 pages", then "dont
+     make the button a pdf download, but it should open a page for this"): every slide written out, a course at a time, with
+     each lightning round's answers behind a tap. Its data is content/<V.sheet> (cram.json, from tools/cram-video/sheet.mjs),
+     drawn by widget/cram-sheet.js with the hub's own figures; both are fetched the first time it opens. */
+  function moreSheet(body, V){
+    var pg = body.parentNode, h = $("h1", pg), back = $(".back", pg);
+    if (h) h.textContent = "Study guide";
+    if (back) { back.setAttribute("href", "#more/video"); back.innerHTML = icon("chevron", 18, "flip") + "Cram Session"; }
+    Promise.all([getJSON(V.sheet), loadScript(WIDGET + "cram-sheet.js"), needFigures().catch(function(){ return null; })]).then(function(r){
+      if (!body.isConnected || !window.shCramSheet) return;
+      var data = r[0], F = r[2], n = 0;
+      body.innerHTML = "<div></div>";
+      window.shCramSheet.mount(body.firstChild, data, { track: track,
+        fig: function(k){ var f = F && F.FIGS && F.FIGS[k]; if (f) return f.svg; var d = data.dx && data.dx[k]; return d ? d.replace(/__U__/g, "cs" + (++n) + "-") : ""; } });
+    }, function(){ body.innerHTML = '<p class="note">The study guide couldn\'t load. Check your connection and open it again.</p>'; });
   }
   function moreTimmy(body){
     if (!CORE.podcast) { body.innerHTML = "<p>No episode for this hub yet.</p>"; return; }

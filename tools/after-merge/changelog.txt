@@ -127,4 +127,4 @@ review-of-systems | The rest of the pictures were redrawn the same way as the cr
 review-of-systems | Panoramic positioning: the notes, two picture questions and the four panoramics now have the condyles where textbooks put them: chin tipped down sends them high or off the top of the image, chin tipped up pushes them off the sides. The answers are the same.
 review-of-systems | 731 new Alternate review questions, written like the mock board practice session's (similar, never the same) across the hub's courses, with their own filter: Questions, Only, Alternate review questions. Facts they test that the notes didn't have are at the end of each part's notes.
 review-of-systems | Cram Session: Timmy's video review of all 14 courses, a chapter each with diagrams, memory tricks and a lightning round. In More, and linked from Home.
-review-of-systems | The Cram Session has a PDF version: every slide with everything Timmy says written out, from the button beside Watch
+review-of-systems | The Cram Session has a Study guide: every slide written out, a course at a time, with each lightning round's answers. The button beside Watch.

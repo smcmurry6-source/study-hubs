@@ -41,11 +41,12 @@ check-in hours: its entry in `hubs.js`.
 - **The cram video, Cram Session (2026-12-02, the eve of Mock 1)**: Timmy's video review of all 14 courses, one chapter each
   (about 65 minutes), made by `tools/cram-video/` (its `README.md`; [the task](../tasks/done/2026-12-02-review-of-systems-cram-video.md)).
   It plays from More, Cram Session (`widget/video.js`; Home links to it), one file per chapter on the audio site, named by
-  `core.json`'s `video`. Its **PDF version** (2026-12-03, Sam: "also give me a pdf study guide in the same style as the video but with everything written out. have that as a button next to the video to as a 'PDF version'"): `tools/cram-video/guide.mjs` draws every
-  slide on paper with Timmy's lines written out (`out/cram-guide.pdf`, about 120 pages), `publish.mjs` puts it beside the
-  chapters and names it in `video.pdf`, and the Home card and the Cram Session page show the button; the PDF is rebuilt
-  with the video (a new cut means a new PDF). The hub's `"audio": "off"` stays: the audio site now takes only a hub's audio folder for it
-  (study-hubs-audio#1). **At archiving (Dec 10)** take `video` out of `core.json` with the rest
+  `core.json`'s `video`. Its **Study guide** (2026-12-03, Sam: "is there a way to condense the information into maybe 15 pages", then "dont make the button a pdf download, but it should open a page for this") is a page in the hub, More, Cram
+  Session, Study guide (`#more/video/sheet`; a button beside Watch on the Home card and on the Cram Session page): every
+  slide written out, drawn by `widget/cram-sheet.js` from `content/cram.json`, which `node tools/cram-video/sheet.mjs`
+  builds from the chapters (rebuild and commit it when a chapter changes; CI's `--check` fails a stale one), named by
+  `video.sheet`. `sheet.mjs --pdf` prints the same as a 15-page PDF (`out/cram-sheet.pdf`) to hand out; it isn't on the site. The hub's `"audio": "off"` stays: the audio site now takes only a hub's audio folder for it
+  (study-hubs-audio#1). **At archiving (Dec 10)** take `video` out of `core.json` with the rest (the Study guide goes with it; `content/cram.json` can be deleted then)
   ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md)). A change to a chapter means a new cut and a
   new upload (`node tools/cram-video/publish.mjs --wait`): the notes changing don't change the video by themselves.
 - **Figures, since 2026-11-30** (at the build Sam said "i dont think we do any figures"; picking the figures package on
