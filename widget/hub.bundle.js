@@ -3917,8 +3917,47 @@ whenWidget("shPet", function(){ setTimeout(function(){ if (HX.SESSION.hp0 === nu
 };
 document.body.appendChild(rest); document.body.appendChild(s);
 }
+var CLOSED = /^(localhost|127\.|\[::1\]|0\.0\.0\.0$)/.test(location.hostname) || location.protocol === "file:" ? [] :
+(C.closed || []).map(function(w){ return { from: Date.parse(w.from), to: Date.parse(w.to), why: w.why || "the exam" }; })
+.filter(function(w){ return w.from < w.to; });
+function closedNow(){ var t = Date.now(); return CLOSED.filter(function(w){ return t >= w.from && t < w.to; })[0] || null; }
+function closedLeft(w){
+var m = Math.max(1, Math.ceil((w.to - Date.now()) / 6e4)), hr = Math.floor(m / 60);
+return [hr ? hr + " h" : "", m % 60 ? (m % 60) + " min" : ""].filter(Boolean).join(" ");
+}
+function closedAt(w){
+var t = new Date(w.to).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" });
+return t === "12:00 PM" ? "noon" : t.replace(" AM", " am").replace(" PM", " pm");
+}
+function drawClosed(w){
+document.title = "Closed · " + (C.name || "Study hub");
+document.body.innerHTML = '<main class="hx-closed"><div class="hx-closed-card">' + emblem("hx-closed-emblem") +
+"<h1>" + esc(C.name || "This hub") + " is closed during " + esc(w.why) + "</h1>" +
+'<p>It opens again at ' + esc(closedAt(w)) + ', <span class="hx-closed-left">in ' + esc(closedLeft(w)) + "</span>. This page opens it by itself. Your progress is saved.</p>" +
+'<p class="hx-closed-luck">Good luck!</p>' +
+'<a class="hx-closed-go" href="' + esc(C.back || "../../") + '">Go to the dashboard</a></div></main>';
+}
+function closedWatch(isClosed){
+if (!CLOSED.some(function(w){ return w.to > Date.now(); })) return;
+var done = false;
+function check(){
+if (done) return;
+var w = closedNow();
+if (!!w === isClosed) { var left = w && document.querySelector(".hx-closed-left"); if (left) left.textContent = "in " + closedLeft(w); return; }
+done = true;
+try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+try { document.querySelectorAll("audio, video").forEach(function(m){ m.pause(); }); } catch (e) {}
+location.reload();
+}
+setInterval(check, 10000);
+document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") check(); });
+window.addEventListener("focus", check);
+}
 function boot(){
 applyTheme(ls("sh_theme") || "");
+var shut = closedNow();
+if (shut) { drawClosed(shut); closedWatch(true); return; }
+closedWatch(false);
 var z = (SIZES.filter(function(s){ return s[0] === (ls("sh_pref_size") || "default"); })[0] || [0, 0, 1])[2]; if (z !== 1) docEl.style.zoom = z;
 if (location.hash === "#drill") history.replaceState(null, "", "#questions/drill");
 buildShell();
