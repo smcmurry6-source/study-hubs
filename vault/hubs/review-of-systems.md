@@ -45,7 +45,9 @@ check-in hours: its entry in `hubs.js`.
   Session, Study guide (`#more/video/sheet`; a button beside Watch on the Home card and on the Cram Session page): every
   slide written out, drawn by `widget/cram-sheet.js` from `content/cram.json`, which `node tools/cram-video/sheet.mjs`
   builds from the chapters (rebuild and commit it when a chapter changes; CI's `--check` fails a stale one), named by
-  `video.sheet`. `sheet.mjs --pdf` prints the same as a 15-page PDF (`out/cram-sheet.pdf`) to hand out; it isn't on the site. The hub's `"audio": "off"` stays: the audio site now takes only a hub's audio folder for it
+  `video.sheet`. Each diagram slide's key lists every letter its figure draws (Sam, 2026-12-03: "not all of them seem to
+  have listed what the letters mean"): the slide's words where the video names the letter, the figure's own key where it
+  doesn't (`fullKey()` in `sheet.mjs`), so a figure's key in `tools/figures/review-of-systems/` reaches the guide too. `sheet.mjs --pdf` prints the same as a 15-page PDF (`out/cram-sheet.pdf`) to hand out; it isn't on the site. The hub's `"audio": "off"` stays: the audio site now takes only a hub's audio folder for it
   (study-hubs-audio#1). **At archiving (Dec 10)** take `video` out of `core.json` with the rest (the Study guide goes with it; `content/cram.json` can be deleted then)
   ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md)). A change to a chapter means a new cut and a
   new upload (`node tools/cram-video/publish.mjs --wait`): the notes changing don't change the video by themselves.

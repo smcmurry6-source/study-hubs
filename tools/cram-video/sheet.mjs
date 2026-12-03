@@ -42,10 +42,25 @@ const figSrc = fs.readFileSync(path.join(HUB, "figures.js"), "utf8");
 const RAW = JSON.parse(figSrc.match(/var RAW = (\{.*?\});\n/s)[1]);
 const DX = await diagrams();
 const strip = (s) => { const o = Object.assign({}, s); delete o.say; return o; };
+/* A figure's key, every letter of it (Sam, 2026-12-03: "not all of them seem to have listed what the letters mean"): the
+   video names only the letters Timmy talks through, so the guide lists each letter the drawing has, in order, in the
+   slide's words where the slide has it and in the figure's own key where it doesn't, then the figure's legend (a note
+   on what isn't a lettered part, like the autonomic diagram's N and M badges). */
+const fullKey = (s) => {
+  if (s.type !== "figure") return s;
+  const F = RAW[s.fig] || DX[s.fig];
+  if (!F) return s;
+  const said = new Map(), rest = [];
+  for (const x of s.items) { const m = x.match(/^([A-Z]):\s*/); if (m) said.set(m[1], x); else rest.push(x); }
+  const key = F.key || [];
+  const odd = [...said.keys()].filter((L) => !key.some((k) => k[0] === L));
+  if (odd.length) throw new Error(`${s.fig}: the slide names ${odd.join(", ")}, which its figure's key doesn't have`);
+  return Object.assign({}, s, { items: key.map(([L, t]) => said.get(L) || L + ": " + t).concat(rest, F.legend || []) });
+};
 const courses = core.groups.filter((g) => fs.existsSync(path.join(here, "chapters", g.id + ".json"))).map((g) => {
   const ch = JSON.parse(fs.readFileSync(path.join(here, "chapters", g.id + ".json"), "utf8"));
   return { id: ch.id, code: g.code, title: ch.title, c: col(ch.id),
-    scenes: ch.scenes.filter((s) => s.type !== "quiz" && s.type !== "timmy").map(strip),
+    scenes: ch.scenes.filter((s) => s.type !== "quiz" && s.type !== "timmy").map(strip).map(fullKey),
     quiz: ch.scenes.filter((s) => s.type === "quiz").map((q) => ({ stem: q.stem, choices: q.choices, answer: q.answer, why: q.why })) };
 });
 const figs = [...new Set(courses.flatMap((c) => c.scenes.filter((s) => s.type === "figure").map((s) => s.fig)))];
@@ -141,9 +156,9 @@ b { font-weight: 900; color: var(--cs-cd); }
 .cs-ar { font-weight: 1000; color: var(--cs-cd); display: inline-flex; align-items: baseline; gap: 0.2em; }
 .cs-fl em { font-style: italic; font-weight: 700; font-size: 0.86em; color: #7d6f7a; }
 .cs-fig { text-align: center; margin: 0.2em 0 0.3em; }
-.cs-fig svg { display: inline-block; width: auto !important; height: calc(var(--fs) * 13); max-width: 100%; }
-.cs-ky { display: flex; gap: 0.4em; margin: 0 0 0.14em; align-items: baseline; }
-.cs-ky i { flex: none; font-style: normal; font-weight: 1000; font-size: 0.86em; color: #fff; background: #6b46a8; border-radius: 50%; width: 1.5em; height: 1.5em; display: grid; place-items: center; transform: translateY(0.1em); }
+.cs-fig svg { display: inline-block; width: auto !important; height: calc(var(--fs) * 11.5); max-width: 100%; }
+.cs-ky { display: flex; gap: 0.4em; margin: 0 0 0.06em; align-items: baseline; line-height: 1.22; }
+.cs-ky i { flex: none; font-style: normal; font-weight: 1000; font-size: 0.86em; color: #fff; background: #6b46a8; border-radius: 50%; width: 1.36em; height: 1.36em; display: grid; place-items: center; transform: translateY(0.1em); }
 .cs-cv { display: block; width: 100%; height: auto; font-family: "Nunito Sans"; }
 .cs-cv .gr { stroke: #ece4ea; stroke-width: 1; } .cs-cv .ax { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .cs-cv .cu { fill: none; stroke-width: 2.6; stroke-linecap: round; } .cs-cv .mk { stroke: #7d6f7a; stroke-dasharray: 3 3; }

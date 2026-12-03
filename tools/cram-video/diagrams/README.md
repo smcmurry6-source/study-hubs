@@ -12,6 +12,7 @@ export default {
   id: "dxNephron",                       // the file's name
   title: "The nephron and its diuretics", // what it is (not shown in the video; for the preview and the key)
   key: [["A", "Proximal tubule: ..."], ["B", "..."]],   // every letter in the drawing, A, B, C... in order, and what it is
+  legend: ["The badges: **N** nicotinic, **M** muscarinic"],   // optional: what the drawing marks that isn't a lettered part (the Study guide lists it under the key)
   svg: `<svg class="rsf dx" viewBox="0 0 600 400" role="img" aria-label="...">...</svg>`
 };
 ```

@@ -146,5 +146,7 @@ export default {
     ["F", "Adrenal medulla: preganglionic straight in; epinephrine into the blood"],
     ["G", "Sweat glands: sympathetic, but ACh on muscarinic"]
   ],
+  /* the receptor badges, which aren't lettered parts: the study guide lists this under the key */
+  legend: ["The badges on the receptors: **N** nicotinic, **M** muscarinic"],
   svg
 };
