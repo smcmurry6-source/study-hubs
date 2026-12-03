@@ -84,7 +84,9 @@ core.video = {
   title: show.title,
   sub: "Timmy's video review of the mocks' 14 courses: the high-yield points, the tricks to keep them, and a lightning round at the end of each. Pick a course, or play it straight through.",
   base: BASE,
-  parts: up.map((u) => ({ id: u.p.id, title: u.p.title, code: u.p.code, file: u.file, dur: u.dur }))
+  parts: up.map((u) => ({ id: u.p.id, title: u.p.title, code: u.p.code, file: u.file, dur: u.dur })),
+  /* the study guide's data (content/cram.json, sheet.mjs) stays named */
+  ...(core.video && core.video.sheet ? { sheet: core.video.sheet } : {})
 };
 writeFileSync(corePath, JSON.stringify(core));
 console.log(run("node", [join(ROOT, "tools", "hub-next", "build.mjs"), "--hub", hub]));
