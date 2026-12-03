@@ -25,8 +25,10 @@ check-in hours: its entry in `hubs.js`.
   December). In one, the page draws only a "closed" card and loads no content and no shared widget; a page open when it starts
   reloads into the card (checked every 10 s and when the page comes back into view) and the card reloads into the hub when it
   ends (`closedNow()`, `drawClosed()`, `closedWatch()` in `widget/hub.js`). It never applies on 127.0.0.1 or localhost, so the
-  smoke test and previews are unaffected. Set for Mock Board 1 only (Dec 3, 8:00 to noon). A page opened before the change
-  shipped runs the old code and isn't sent off; the dashboard's Ask Timmy isn't covered by it (his own switch, `timmy_config`).
+  smoke test and previews are unaffected. Set for both mocks (Dec 3 and Dec 10, 8:00 to noon; Sam: "Yea to both"). A page
+  opened before the change shipped runs the old code and isn't sent off. Ask Timmy, whose switch is `timmy_config.enabled`,
+  is off for the same hours by two pg_cron jobs, `sh-timmy-mock-off` and `sh-timmy-mock-on` (`migration_v109.sql`), which
+  come off after Dec 10 (the inbox line).
 - **A hub of courses, the first** (the engine's course groups, 2026-11-19; Sam: "a section for each course tested and then sub
   sections to make it more manageable", then "Course, then subsection pages"): `core.json`'s `groups` are the 14 courses (`id`,
   `title`, `code`), and each lecture is one **part** of a course, with its `group`, labeled `<code>-<n>` (HN-1, F2-3). The notes'
