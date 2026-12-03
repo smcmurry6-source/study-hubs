@@ -538,7 +538,10 @@
   /* ---------- the studio ---------- */
   var cam = $("#studio .cam"), dark = $("#studio .tm-dark"), lampOn = $("#studio .tm-lamp-on"), glow = $("#studio .tm-glow"), spill = $("#studio .tm-spill"), keyL = $("#studio .tm-key"), shaft = $("#studio .tm-shaft");
   var segs = $$("#studio .tm-seg"), motes = $$("#studio .tm-mote"), steam = $("#studio .tm-steam"), clouds = $$("#studio .tm-cloud"), sblk = $("#studio .blk");
-  function camAt(sc, fx, fy, sx, sy){ return "translate(" + r1(sx - fx * sc) + "px," + r1(sy - fy * sc) + "px) scale(" + r2(sc) + ")"; }
+  /* the camera glides: its scale to four places and its offset worked out from that same scale. Rounded to two places, the
+     32-second zoom-out stepped every half second, and the offset, worked out from the unrounded scale, put Timmy's face up
+     to 5 px off between steps, so the whole studio shook (Sam: "The jittering is just in the intro as it zooms out") */
+  function camAt(sc, fx, fy, sx, sy){ sc = Math.round(sc * 10000) / 10000; return "translate(" + r2(sx - fx * sc) + "px," + r2(sy - fy * sc) + "px) scale(" + sc + ")"; }
   function drawStudio(t, mode){
     var F = G.FACE, I = BL.intro, O = BL.outro;
     var lamp = 1, lights = 1, camS, camY;
