@@ -136,6 +136,10 @@ tags: [map]
   `tools/timmy/` (`test.mjs`, `test-set.json`, `eval.mjs`; `deploy.mjs` deploys the function), its database suite is `tools/release/timmy.js`, its tables are
   `migration_v55.sql`. Its chat is `widget/ask.js` + `widget/ask.css` (`window.shAsk`), loaded only by the
   dashboard (through `widget/dash.js`) and the hubs on the engine (through `widget/hub-timmy.js`): [ask-timmy](ask-timmy.md).
+- `tools/cram-video/` — the Review of Systems cram session (2026-12-02): Timmy narrates one chapter per course, drawn from
+  a timeline in one page, with the video's own diagrams in `diagrams/` (its `README.md`). The video is never committed:
+  `publish.mjs` puts one file per chapter on the audio site and writes the hub's `core.json` `video`, which
+  `widget/video.js` plays from More, Cram Session (`#more/video`; the hub's Home links to it), fetched on first use.
 - `tools/trailer/` — the redesign's launch trailer, narrated by Timmy from the Timmy Time studio
   ([the task](../tasks/done/2026-11-13-launch-trailer.md), its `README.md`): the script, the voice (the show's), a new music
   cue, the drawn studio, the feature shots recorded from a preview, and the cut. It makes a file to send the class;

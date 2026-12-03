@@ -35,3 +35,6 @@ __pycache__/
 # file in main), and neither is the list of leaderboard names its footage may show (learner-data-privacy)
 tools/trailer/out/
 tools/trailer/names.local.json
+
+# The cram video (tools/cram-video/): its working files, recordings and the video are never committed
+tools/cram-video/out/

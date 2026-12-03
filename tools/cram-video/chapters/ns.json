@@ -1,0 +1,333 @@
+{
+  "id": "ns",
+  "title": "Neuroscience",
+  "intro": "Neuroscience. Tracts, strokes, local anesthetics, the senses, and disease in the chair.",
+  "scenes": [
+    {
+      "type": "figure",
+      "kicker": "NS-2 · Pathways and motor control",
+      "title": "Where the pathways cross",
+      "fig": "dxSpinal",
+      "items": [
+        "A: Dorsal columns: touch, vibration; up the same side, **cross in the medulla**",
+        "B: Spinothalamic: pain, temperature; **crosses in the cord** within 1–2 segments",
+        "C: Corticospinal: **crosses at the pyramids**; a cord lesion weakens the same side",
+        "D: Hemisection, Brown-Séquard: same-side weakness and touch loss; **opposite pain**",
+        "E: Anterior spinal artery: front two-thirds; **spares the dorsal columns**"
+      ],
+      "trick": "Pain can't wait: it crosses in the cord. Touch waits for the medulla.",
+      "say": [
+        "[>] Dorsal columns: touch and vibration, up the same side, crossing in the medulla.",
+        "[>] Spinothalamic: pain and temperature, crossing in the cord within a segment or two. [*] Pain can't wait.",
+        "[>] Corticospinal crosses at the pyramids.",
+        "[>] So Brown-Séquard: same-side weakness and touch loss, opposite pain loss.",
+        "[>] An anterior spinal artery stroke spares the dorsal columns."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "NS-2 · Pathways and motor control",
+      "title": "Stroke territories",
+      "heads": [
+        "Artery",
+        "Deficit (contralateral)"
+      ],
+      "rows": [
+        [
+          "ACA",
+          "**Leg**"
+        ],
+        [
+          "MCA, most common",
+          "**Face and arm**; aphasia L, neglect R"
+        ],
+        [
+          "PCA",
+          "Homonymous hemianopia, **macular sparing**"
+        ],
+        [
+          "Lenticulostriate",
+          "Lacunar: **pure motor or pure sensory**"
+        ],
+        [
+          "Basilar",
+          "Both sides: locked-in; vertical gaze kept"
+        ]
+      ],
+      "say": [
+        "[>] A-C-A: the opposite leg. [>] M-C-A, the most common: face and arm, with aphasia on the left, neglect on the right.",
+        "[>] P-C-A: a field cut that spares the macula. [>] Lacunar: pure motor or pure sensory, from hypertension. [>] Basilar: locked in."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "NS-2 · Pathways and motor control",
+      "title": "Upper versus lower motor neuron",
+      "heads": [
+        "Sign",
+        "Upper motor neuron",
+        "Lower motor neuron"
+      ],
+      "rows": [
+        [
+          "Tone",
+          "**Spastic**",
+          "**Flaccid**"
+        ],
+        [
+          "Reflexes",
+          "Hyperreflexia, clonus",
+          "Hypo- or areflexia"
+        ],
+        [
+          "Babinski",
+          "Present: big toe up",
+          "Absent"
+        ],
+        [
+          "Muscle",
+          "Mild disuse atrophy",
+          "Marked atrophy, **fasciculations**"
+        ]
+      ],
+      "trick": "Upper = Up: tone up, reflexes up, big toe up",
+      "say": [
+        "[>] Upper motor neuron: spastic. Lower: flaccid. [>] Reflexes up versus down. [>] Babinski: upper. [>] Wasting and fasciculations: lower.",
+        "[*] Upper means up: tone, reflexes, big toe."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "NS-2 · Pathways and motor control",
+      "title": "The trigeminal sensory nuclei",
+      "cards": [
+        {
+          "head": "Principal sensory",
+          "body": "Fine touch of the face → **VPM**"
+        },
+        {
+          "head": "Spinal trigeminal",
+          "body": "Pain and temperature → **VPM**"
+        },
+        {
+          "head": "Mesencephalic",
+          "body": "Jaw muscle and **PDL** proprioception: the only primary sensory cell bodies inside the CNS"
+        },
+        {
+          "head": "Reflexes",
+          "body": "Jaw jerk: mesencephalic → motor V, monosynaptic. Corneal: **V1 in, VII out**"
+        }
+      ],
+      "say": [
+        "[>] Principal nucleus: touch. [>] Spinal nucleus: pain and temperature; both to V-P-M.",
+        "[>] Mesencephalic: proprioception from the jaw muscles and the periodontal ligament, the only primary sensory cell bodies in the C-N-S. My ligament has a direct line.",
+        "[>] Corneal reflex: V-one in, seven out."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "NS-3 · Neurophysiology and anesthetics",
+      "title": "How the nerve block works",
+      "fig": "dxAnesthetic",
+      "items": [
+        "A: pKa near tissue pH, 7.4: more base outside → **faster onset**",
+        "B: Uncharged base: crosses the membrane; more lipid-soluble → **more potent**, more toxic",
+        "C: Inside: takes up H⁺ again, back to the **cation**",
+        "D: The cation: blocks the Na⁺ channel **from inside**; more protein binding → **longer**",
+        "E: Inflamed, acidic tissue: drug trapped outside as the cation → **block fails**"
+      ],
+      "trick": "pKa picks the pace, lipids give power, proteins hold on",
+      "say": [
+        "[>] A P-K-A near tissue P-H leaves more base outside: faster onset.",
+        "[>] The base crosses the membrane: lipids give potency, and toxicity.",
+        "[>] Inside, it takes a proton back, [>] and the cation blocks the sodium channel from inside. Protein binding: duration.",
+        "[>] Inflamed tissue traps it outside: the block fails. [*] P-K-A picks the pace, lipids give power, proteins hold on."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "NS-3 · Neurophysiology and anesthetics",
+      "title": "Esters, amides, toxicity, nitrous",
+      "cards": [
+        {
+          "head": "Amides",
+          "body": "An **i** before -caine: lidocaine, prilocaine, bupivacaine. Liver CYP450 (articaine: mostly plasma)"
+        },
+        {
+          "head": "Esters",
+          "body": "Plasma pseudocholinesterase; **PABA** allergy. No cross-allergy with amides"
+        },
+        {
+          "head": "Prilocaine",
+          "body": "**Methemoglobinemia**"
+        },
+        {
+          "head": "Bupivacaine",
+          "body": "**Most cardiotoxic** (R isomer); ropivacaine is pure S"
+        },
+        {
+          "head": "LAST",
+          "body": "CNS first: numb lips, tinnitus, **seizures**; then the heart. Treat: **20% lipid emulsion**"
+        },
+        {
+          "head": "Nitrous oxide",
+          "body": "MAC **over 100%**: sedation, not anesthesia alone; 100% O₂ after (diffusion hypoxia)"
+        }
+      ],
+      "trick": "Amides have an i before -caine (lidocaine, articaine); esters don't (procaine, benzocaine)",
+      "say": [
+        "[>] [*] Amides have an i before caine; the liver clears them. [>] Esters go in plasma, with P-A-B-A allergy.",
+        "[>] Prilocaine: methemoglobinemia. [>] Bupivacaine: the most cardiotoxic. [>] Toxicity hits the brain first, then the heart: lipid emulsion.",
+        "[>] And nitrous oxide's MAC tops a hundred percent: sedation only."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "NS-4 · Special senses and pain",
+      "title": "Visual field defects",
+      "heads": [
+        "Lesion",
+        "Defect"
+      ],
+      "rows": [
+        [
+          "Optic nerve",
+          "That eye blind"
+        ],
+        [
+          "Chiasm (pituitary adenoma)",
+          "**Bitemporal** hemianopia"
+        ],
+        [
+          "Optic tract",
+          "Contralateral homonymous hemianopia"
+        ],
+        [
+          "Meyer loop (temporal lobe)",
+          "Superior quadrantanopia: pie in the sky"
+        ],
+        [
+          "Occipital cortex (PCA)",
+          "Hemianopia with **macular sparing**"
+        ]
+      ],
+      "trick": "Meyer loop runs in the temporal lobe: pie in the sky, the upper quadrant",
+      "say": [
+        "[>] Optic nerve: one blind eye. [>] Chiasm, think pituitary adenoma: bitemporal hemianopia. [>] Optic tract: the opposite half-field in both eyes.",
+        "[>] Meyer loop, in the temporal lobe: [*] pie in the sky. [>] Occipital cortex: the macula is spared."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "NS-4 · Special senses and pain",
+      "title": "Pain fibers and facial pain",
+      "items": [
+        "**Aδ**: fast, sharp. **C**: slow, burning",
+        "Gate control: Aβ touch damps pain; rub the bumped elbow",
+        "Trigeminal neuralgia: V2/V3 electric pain, trigger zones; **carbamazepine**",
+        "Under 40 or both sides → think **MS**",
+        "Lower-half facial pain: **dental** first, then TMD"
+      ],
+      "say": [
+        "[>] A-delta: fast and sharp. C: slow and burning. [>] Rubbing a bump closes the gate.",
+        "[>] Trigeminal neuralgia: electric bursts, trigger zones, carbamazepine first. [>] Under forty, or both sides? Think multiple sclerosis. [>] Lower-face pain is most often a tooth."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "NS-5 · Disease, drugs and behavior",
+      "title": "Antiseizure drugs and the chair",
+      "heads": [
+        "Drug or event",
+        "Watch for"
+      ],
+      "rows": [
+        [
+          "Phenytoin",
+          "**Gingival overgrowth**"
+        ],
+        [
+          "Carbamazepine",
+          "Agranulocytosis"
+        ],
+        [
+          "Valproate",
+          "Bleeding; liver"
+        ],
+        [
+          "Seizure ≥ 5 minutes",
+          "EMS + **benzodiazepine** (midazolam)"
+        ]
+      ],
+      "say": [
+        "[>] Phenytoin overgrows the gingiva. [>] Carbamazepine: agranulocytosis. [>] Valproate: bleeding and the liver.",
+        "[>] A seizure in the chair past five minutes: call E-M-S and give a benzodiazepine, midazolam. Nothing goes in the mouth."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "NS-5 · Disease, drugs and behavior",
+      "title": "Brain disease in the dental chair",
+      "cards": [
+        {
+          "head": "Multiple sclerosis",
+          "body": "Young women; dissemination in **time and space**; **oligoclonal bands**"
+        },
+        {
+          "head": "Alzheimer",
+          "body": "**Amyloid plaques** outside, **tau tangles** inside; ACh loss; APOE ε4"
+        },
+        {
+          "head": "Parkinson",
+          "body": "Nigral dopamine loss, Lewy bodies. Chair: **orthostatic hypotension**, dry mouth; limit epinephrine"
+        },
+        {
+          "head": "Sleep apnea",
+          "body": "**CPAP** first; mandibular advancement for mild–moderate, or when CPAP isn't tolerated"
+        },
+        {
+          "head": "Cocaine",
+          "body": "Blocks dopamine reuptake. **No epinephrine within 24 h** of use"
+        }
+      ],
+      "trick": "Alzheimer: amyloid plaques Around the neuron, Tau tangles Trapped inside",
+      "say": [
+        "[>] M-S: young women, lesions spread in time and space, oligoclonal bands. [>] Alzheimer: [*] plaques around the neuron, tangles trapped inside.",
+        "[>] Parkinson: watch for orthostatic hypotension. [>] Sleep apnea: C-PAP first; an advancement appliance if it's mild to moderate, or C-PAP fails. [>] Cocaine in the last day: no epinephrine."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "Lidocaine works poorly at a tooth with an acute abscess. Why?",
+      "choices": [
+        "Pus breaks down amides",
+        "Acidic tissue traps more drug as the cation outside the nerve",
+        "Inflammation raises lidocaine's pKa",
+        "The abscess raises protein binding"
+      ],
+      "answer": 1,
+      "why": "Low pH shifts the drug to its charged cation, which can't cross the nerve membrane, so less reaches the Na⁺ channel inside.",
+      "say": [
+        "Lightning round. Lidocaine won't take at a hot, abscessed tooth. Why?",
+        "The acid traps it outside as the cation, away from the sodium channel."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A patient loses pain and temperature on the left face and the right body, with a left Horner syndrome and hoarseness. Which artery is blocked?",
+      "choices": [
+        "Anterior spinal artery",
+        "Posterior inferior cerebellar artery",
+        "Basilar artery",
+        "Middle cerebral artery",
+        "Lenticulostriate arteries"
+      ],
+      "answer": 1,
+      "why": "Lateral medullary (Wallenberg) syndrome: crossed pain loss, same-side Horner, and hoarseness from nucleus ambiguus.",
+      "say": [
+        "The left face and the right body lose pain and temperature, with a left Horner and hoarseness. Which artery?",
+        "Posterior inferior cerebellar: the lateral medullary syndrome."
+      ]
+    }
+  ]
+}

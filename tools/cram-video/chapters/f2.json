@@ -1,0 +1,633 @@
+{
+  "id": "f2",
+  "title": "Fundamentals II",
+  "intro": "Fundamentals two. Pathology, the bugs, and the drugs.",
+  "scenes": [
+    {
+      "type": "table",
+      "kicker": "F2-1 · General pathology",
+      "title": "Necrosis: pattern and place",
+      "heads": [
+        "Pattern",
+        "Looks like",
+        "Where"
+      ],
+      "rows": [
+        [
+          "**Coagulative**",
+          "Outlines kept, cells with no nuclei",
+          "Infarcts, **except the brain**"
+        ],
+        [
+          "**Liquefactive**",
+          "Digested to fluid: pus",
+          "Brain infarct, abscess"
+        ],
+        [
+          "**Caseous**",
+          "Cheesy center of a granuloma",
+          "Tuberculosis"
+        ],
+        [
+          "**Fat**",
+          "Chalky saponification (lipases)",
+          "Acute pancreatitis"
+        ],
+        [
+          "**Fibrinoid**",
+          "Pink fibrin in the vessel wall",
+          "Immune complexes, vasculitis"
+        ]
+      ],
+      "say": [
+        "[>] Coagulative keeps the outlines: infarcts, except the brain.",
+        "[>] The brain liquefies, like an abscess.",
+        "[>] Caseous is T-B. [>] Fat necrosis, the pancreas. [>] Fibrinoid, vessel walls."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "F2-1 · General pathology",
+      "title": "Injury, death and tumors",
+      "cards": [
+        {
+          "head": "Reversible",
+          "body": "First sign: **cell swelling** (the Na⁺ pump fails, water follows)"
+        },
+        {
+          "head": "Irreversible",
+          "body": "Pyknosis, **karyorrhexis**, **karyolysis**; ruptured membrane; necrosis with inflammation"
+        },
+        {
+          "head": "Apoptosis",
+          "body": "**No inflammation**; physiologic (endometrial shedding) or pathologic. Necrosis: always pathologic"
+        },
+        {
+          "head": "Two roads to caspases",
+          "body": "Intrinsic: **cytochrome c** leaks out. Extrinsic: **Fas ligand** on a T cell binds Fas"
+        },
+        {
+          "head": "Free radicals",
+          "body": "Respiration, respiratory burst, reperfusion, radiation. Cleared by **SOD, catalase, glutathione peroxidase**"
+        },
+        {
+          "head": "Neoplasms",
+          "body": "Benign vs malignant sets the treatment; **metastasis** is malignancy's hallmark. **Stage beats grade**"
+        }
+      ],
+      "say": [
+        "[>] Swelling comes first: reversible.",
+        "[>] A broken nucleus or a burst membrane: dead.",
+        "[>] Apoptosis: no inflammation. [>] Cytochrome c or Fas, then caspases.",
+        "[>] Radicals: superoxide dismutase, catalase, glutathione peroxidase.",
+        "[>] Tumors: metastasis means malignant, and stage beats grade."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "F2-1 · Inflammation",
+      "title": "Acute, chronic and the patterns",
+      "cards": [
+        {
+          "head": "Recruitment",
+          "body": "**Selectins** roll → **integrins** stick → PECAM-1 crosses → chemokines steer"
+        },
+        {
+          "head": "Acute",
+          "body": "**Neutrophils**: first, fast, 1–2 days in tissue; edema; tissue preserved, can resolve"
+        },
+        {
+          "head": "Chronic",
+          "body": "**Macrophages** (slower: new gene transcription), lymphocytes, plasma cells; fibrosis, lost function"
+        },
+        {
+          "head": "Patterns",
+          "body": "**Serous**: a blister. Fibrinous: pericardium, pleura. Purulent: pus; walled off = abscess"
+        },
+        {
+          "head": "Granulomas",
+          "body": "**Caseating**: TB. Noncaseating: sarcoidosis, Crohn. Foreign body: sutures, talc"
+        }
+      ],
+      "say": [
+        "[>] Selectins roll, integrins stick, chemokines steer.",
+        "[>] Acute: neutrophils, first and fast. [>] Chronic: macrophages, lymphocytes, plasma cells, scarring.",
+        "[>] A blister is serous. [>] A caseating granuloma means T-B."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "F2-1 · Adaptation and repair",
+      "title": "Adapt, calcify, heal",
+      "cards": [
+        {
+          "head": "Atrophy",
+          "body": "Immobilized skeletal muscle"
+        },
+        {
+          "head": "Hypertrophy",
+          "body": "The heart in hypertension"
+        },
+        {
+          "head": "Hyperplasia",
+          "body": "More cells: the prostate"
+        },
+        {
+          "head": "Metaplasia",
+          "body": "Columnar → **squamous** in a smoker's bronchus"
+        },
+        {
+          "head": "Calcification",
+          "body": "**Dystrophic**: normal Ca²⁺, damaged tissue. **Metastatic**: high Ca²⁺, normal tissue"
+        },
+        {
+          "head": "Keloid",
+          "body": "Grows **past the edges**, doesn't regress. Hypertrophic scar stays inside. Collagen = strength"
+        }
+      ],
+      "trick": "Dystrophic = Damaged tissue. Metastatic = More calcium in the blood.",
+      "say": [
+        "[>] Atrophy: an immobilized muscle. [>] Hypertrophy: the hypertensive heart.",
+        "[>] Hyperplasia: the prostate. [>] Metaplasia: a smoker's bronchus.",
+        "[>] Dystrophic calcium hits damaged tissue. [*] Metastatic: high blood calcium, normal tissue.",
+        "[>] Keloids spill past the edges and don't regress."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "F2-2 · Virology",
+      "title": "Herpesviruses and where they hide",
+      "heads": [
+        "Virus",
+        "Disease",
+        "Latent in"
+      ],
+      "rows": [
+        [
+          "HSV-1",
+          "Gingivostomatitis, herpes labialis",
+          "**Trigeminal ganglion**"
+        ],
+        [
+          "HSV-2",
+          "Genital and neonatal herpes",
+          "Sacral ganglia"
+        ],
+        [
+          "VZV",
+          "Chickenpox; shingles, one dermatome",
+          "Dorsal root, cranial ganglia"
+        ],
+        [
+          "EBV",
+          "Mono, **oral hairy leukoplakia**, Burkitt",
+          "**B cells**"
+        ],
+        [
+          "HHV-8",
+          "**Kaposi sarcoma** (palate, gingiva)",
+          "B cells"
+        ]
+      ],
+      "say": [
+        "[>] H-S-V one: the trigeminal ganglion. [>] Type two: sacral.",
+        "[>] Varicella: dorsal roots. [>] Epstein-Barr: B cells and hairy leukoplakia. [>] H-H-V eight: Kaposi sarcoma."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "F2-2 · Virology",
+      "title": "Hepatitis A to E",
+      "heads": [
+        "Virus",
+        "Spread",
+        "Chronic?"
+      ],
+      "rows": [
+        [
+          "HAV",
+          "**Fecal-oral**",
+          "Never; worse in adults"
+        ],
+        [
+          "HBV",
+          "Blood, sex, birth",
+          "**90% of infants**, about 5% of adults"
+        ],
+        [
+          "HCV",
+          "Blood",
+          "**About 80%**; antivirals cure; no vaccine"
+        ],
+        [
+          "HDV",
+          "Blood; needs **HBsAg**",
+          "Yes; worst as a superinfection"
+        ],
+        [
+          "HEV",
+          "**Fecal-oral**; deadly in pregnancy",
+          "Only if immunocompromised"
+        ]
+      ],
+      "trick": "The vowels hit the bowels: hepatitis A and E are fecal-oral.",
+      "say": [
+        "[>] H-A-V: fecal-oral, never chronic.",
+        "[>] H-B-V: chronic in ninety percent of infants.",
+        "[>] H-C-V: eighty percent chronic, but curable.",
+        "[>] H-D-V needs hepatitis B. [>] H-E-V: deadly in pregnancy. [*] The vowels hit the bowels."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "F2-2 · Virology",
+      "title": "Hepatitis B tests, HIV, HPV, flu",
+      "cards": [
+        {
+          "head": "Anti-HBs alone",
+          "body": "**Vaccinated**. HBsAg + IgM anti-HBc: acute. HBsAg past 6 months: chronic"
+        },
+        {
+          "head": "HIV",
+          "body": "gp120 binds **CD4** + CCR5 or CXCR4. **AIDS: CD4 < 200**. Plasma RNA is the most sensitive test"
+        },
+        {
+          "head": "HPV 16 and 18",
+          "body": "**E6 destroys p53**, **E7 binds Rb**: oropharyngeal cancer. Gardasil (L1 VLP) prevents it"
+        },
+        {
+          "head": "Drift vs shift",
+          "body": "Drift: point mutations, all strains, yearly. **Shift**: segments swap, **influenza A only**, pandemics"
+        }
+      ],
+      "trick": "Drift drips mutations; shift swaps whole segments, and only type A swaps.",
+      "say": [
+        "[>] Surface antibody alone: vaccinated.",
+        "[>] H-I-V grabs C-D-four. Under two hundred is AIDS.",
+        "[>] H-P-V: E-six destroys P-fifty-three, E-seven binds R-B.",
+        "[>] Drift drips. [*] Shift swaps segments, in influenza type-A only."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "F2-3 · Bacteria",
+      "title": "Why the gram stain works",
+      "fig": "dxGram",
+      "items": [
+        "A: Thick peptidoglycan: keeps the crystal violet through the alcohol → **purple**",
+        "B: Teichoic acids: gram-positive only",
+        "C: Cytoplasmic membrane: both have one",
+        "D: Thin peptidoglycan, in the periplasm: alcohol washes the violet out → **pink**",
+        "E: Outer membrane: gram-negative only",
+        "F: LPS, outer leaflet: **lipid A = endotoxin**"
+      ],
+      "trick": "Come In And Stain: Crystal violet, Iodine, Alcohol, Safranin.",
+      "say": [
+        "Crystal violet, iodine, alcohol, safranin: [*] come in and stain.",
+        "[>] Thick peptidoglycan keeps the violet: purple. [>] Teichoic acids, gram-positive only.",
+        "[>] Both have a cytoplasmic membrane.",
+        "[>] A thin wall loses the violet to alcohol: pink, gram-negative.",
+        "[>] Then an outer membrane. [>] Its L-P-S holds lipid A, the endotoxin."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "F2-3 · Bacteria",
+      "title": "How bacteria live and swap genes",
+      "items": [
+        "Obligate anaerobes **lack SOD and catalase**: oxygen's radicals kill them",
+        "Growth: lag → **log (drugs work best)** → stationary → death",
+        "ATP per glucose: aerobic **38**; anaerobic respiration less; fermentation **2**",
+        "Transformation: naked DNA · Transduction: **phage** · Conjugation: **sex pilus**",
+        "MRSA: **mecA → PBP2a**, so vancomycin. An abscess must be drained",
+        "Red complex: P. gingivalis, T. forsythia, T. denticola. Aa: localized aggressive"
+      ],
+      "say": [
+        "[>] Anaerobes lack superoxide dismutase and catalase: oxygen kills them.",
+        "[>] Drugs work best in the log phase.",
+        "[>] With oxygen, thirty-eight A-T-P; fermentation, two.",
+        "[>] Naked D-N-A transforms, a phage transduces, a pilus conjugates.",
+        "[>] M-R-S-A: vancomycin. [>] The red complex: periodontitis."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "F2-4 · Mycobacteria and fungi",
+      "title": "Tuberculosis, fungi and the lab",
+      "cards": [
+        {
+          "head": "Acid-fast",
+          "body": "M. tuberculosis is **not gram-positive**: mycolic acid. Caseating granuloma"
+        },
+        {
+          "head": "IGRA",
+          "body": "**Not positive from BCG**; one visit, 24 h. PPD skin test = delayed hypersensitivity"
+        },
+        {
+          "head": "2 + 4 months",
+          "body": "Isoniazid, rifampin, pyrazinamide, ethambutol for 2; isoniazid + rifampin for 4. **Never one drug**"
+        },
+        {
+          "head": "Ergosterol",
+          "body": "In the **membrane, not the wall**: polyenes bind it; azoles, terbinafine block its synthesis"
+        },
+        {
+          "head": "Dimorphic",
+          "body": "Histoplasma, Blastomyces, Coccidioides: **mold in the soil, yeast in the body**"
+        },
+        {
+          "head": "Lab match",
+          "body": "India ink: **Cryptococcus**. Dark-field: **T. pallidum**. KOH, PAS, silver: fungi. PCR: chlamydia, gonorrhea"
+        }
+      ],
+      "trick": "Mold in the cold, yeast in the heat: the true pathogens switch at body temperature.",
+      "say": [
+        "[>] T-B is acid-fast, not gram-positive.",
+        "[>] The blood test ignores an old B-C-G.",
+        "[>] Four drugs for two months, two for four more.",
+        "[>] Ergosterol: membrane, not wall.",
+        "[>] True pathogens are dimorphic: [*] mold in the cold, yeast in the heat.",
+        "[>] India ink finds Cryptococcus; dark-field finds syphilis."
+      ]
+    },
+    {
+      "type": "curves",
+      "kicker": "F2-5 · Pharmacodynamics",
+      "title": "Potency versus efficacy",
+      "x": "Log dose",
+      "y": "Response (% of maximum)",
+      "curves": [
+        {
+          "label": "Drug A: lower EC50, more potent",
+          "kind": "sigmoid",
+          "a": 32,
+          "b": 5
+        },
+        {
+          "label": "Drug B, or A + a competitive antagonist",
+          "kind": "sigmoid",
+          "a": 60,
+          "b": 5
+        }
+      ],
+      "marks": [
+        {
+          "x": 32,
+          "label": "EC50 A"
+        },
+        {
+          "x": 60,
+          "label": "EC50 B"
+        }
+      ],
+      "trick": "Potency is where the curve sits (left wins). Efficacy is how high it climbs.",
+      "say": [
+        "[>] Further left: more potent.",
+        "[>] Same height: same efficacy. [*] Potency is where; efficacy is how high.",
+        "Partial agonists and irreversible antagonists lower the ceiling."
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "kicker": "F2-5 · Drug interactions",
+      "title": "CYP450 inducers",
+      "word": "SPARC",
+      "items": [
+        "St. John's wort, smoking",
+        "Phenytoin, phenobarbital",
+        "Alcohol, chronic",
+        "Rifampin",
+        "Carbamazepine"
+      ],
+      "say": [
+        "Think spark: inducers spark more enzyme; warfarin and the pill fail.",
+        "[>] Saint John's wort and smoking, [>] phenytoin, [>] chronic alcohol, [>] rifampin, [>] carbamazepine.",
+        "Inhibitors push levels up: clarithromycin, azoles, ritonavir, grapefruit."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "F2-6 · Autonomic drugs",
+      "title": "The autonomic receptor map",
+      "fig": "dxAutonomic",
+      "items": [
+        "A: Parasympathetic: long preganglionic, ganglion **near the organ**",
+        "B: Every ganglion: ACh on **nicotinic**",
+        "C: Parasympathetic target: ACh on **muscarinic**",
+        "D: Sympathetic: short preganglionic to the chain, **T1–L2**",
+        "E: Sympathetic target: **norepinephrine** on α and β",
+        "F: Adrenal medulla: preganglionic straight in; **epinephrine** into the blood",
+        "G: Sweat glands: sympathetic, but **ACh on muscarinic**"
+      ],
+      "say": [
+        "[>] Parasympathetic: long first neuron, ganglion at the organ. [>] Every ganglion: acetylcholine on nicotinic. [>] The target: muscarinic.",
+        "[>] Sympathetic: short hop to the chain, [>] then norepinephrine, alpha and beta.",
+        "[>] The adrenal medulla is the ganglion: epinephrine into the blood.",
+        "[>] The trap: sweat glands are sympathetic, but muscarinic."
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "kicker": "F2-6 · Autonomic drugs",
+      "title": "Too much acetylcholine",
+      "word": "DUMBBELSS",
+      "items": [
+        "Diarrhea",
+        "Urination",
+        "Miosis",
+        "Bradycardia",
+        "Bronchospasm",
+        "Emesis",
+        "Lacrimation",
+        "Salivation",
+        "Sweating"
+      ],
+      "say": [
+        "Organophosphates block cholinesterase:",
+        "[>] diarrhea, [>] urination, [>] miosis, [>] bradycardia, [>] bronchospasm, [>] emesis, [>] lacrimation, [>] salivation, [>] sweating.",
+        "Atropine, plus pralidoxime before the bond ages."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "F2-7 · Toxidromes",
+      "title": "Toxidromes",
+      "heads": [
+        "Toxidrome",
+        "Pupils, skin",
+        "Clue, treatment"
+      ],
+      "rows": [
+        [
+          "Opioid",
+          "**Pinpoint**",
+          "Slow breathing, stupor: naloxone"
+        ],
+        [
+          "Cholinergic",
+          "Pinpoint; wet",
+          "DUMBBELSS: atropine + pralidoxime"
+        ],
+        [
+          "Antimuscarinic",
+          "**Big; hot, dry**, flushed",
+          "Diphenhydramine, tricyclics, jimson weed"
+        ],
+        [
+          "Sympathomimetic",
+          "**Big; sweaty**",
+          "Cocaine, amphetamines"
+        ],
+        [
+          "Serotonin syndrome",
+          "Sweaty, feverish",
+          "Clonus, brisk reflexes; 2–72 h"
+        ]
+      ],
+      "trick": "Big pupils? Dry skin = antimuscarinic. Sweaty skin = sympathomimetic.",
+      "say": [
+        "[>] Opioids: pinpoint pupils, slow breathing.",
+        "[>] Organophosphates: pinpoint, and wet.",
+        "[>] Big pupils, dry skin: antimuscarinic. [*] [>] Big and sweaty: sympathomimetic.",
+        "[>] Serotonin syndrome: clonus, after tramadol meets an S-S-R-I."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "F2-7 · Pain drugs and prescriptions",
+      "title": "Pain drugs and the prescription",
+      "cards": [
+        {
+          "head": "Aspirin",
+          "body": "Acetylates platelet **COX-1 for good**: lasts the platelet's 7–10 days"
+        },
+        {
+          "head": "Celecoxib (COX-2)",
+          "body": "Fewer ulcers, no antiplatelet effect, **more MI and stroke**, same kidney risk"
+        },
+        {
+          "head": "Acetaminophen",
+          "body": "Pain and fever, not inflammation. Overdose → **NAPQI** → **N-acetylcysteine**. ≤ 4 g/day"
+        },
+        {
+          "head": "Buprenorphine",
+          "body": "**Partial** mu agonist: ceiling on respiratory depression; can bring on withdrawal"
+        },
+        {
+          "head": "Naloxone",
+          "body": "Lasts 30–120 min, shorter than many opioids: **redose**"
+        },
+        {
+          "head": "Prescriptions",
+          "body": "Leading zero: **0.5 mg**. No trailing zero: 5, not 5.0. Schedule II: no refills; III–IV: 5 in 6 months"
+        }
+      ],
+      "say": [
+        "[>] Aspirin blocks platelet cox-one for good.",
+        "[>] Celecoxib spares the stomach, not the heart.",
+        "[>] Acetaminophen's antidote: N-acetylcysteine.",
+        "[>] Buprenorphine: a partial agonist. [>] Naloxone wears off first.",
+        "[>] Leading zero, no trailing zero. Schedule two: no refills."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "F2-8 · Anti-infectives",
+      "title": "Anti-infectives: the signature",
+      "heads": [
+        "Drug",
+        "Signature"
+      ],
+      "rows": [
+        [
+          "Tetracyclines",
+          "Stain teeth: not in pregnancy or under 8"
+        ],
+        [
+          "Clindamycin",
+          "**C. difficile**: oral vanc or fidaxomicin"
+        ],
+        [
+          "Clarithro-, erythromycin",
+          "Inhibit **CYP3A4** (azithromycin doesn't)"
+        ],
+        [
+          "Metronidazole",
+          "Anaerobes; **no alcohol**; raises the INR"
+        ],
+        [
+          "RIPE for TB",
+          "R orange · I neuropathy · P gout · E eyes"
+        ],
+        [
+          "Oseltamivir",
+          "Within **48 h** of symptoms; 5-day course"
+        ],
+        [
+          "Ritonavir (HIV PI)",
+          "CYP3A4: no triazolam or oral midazolam"
+        ]
+      ],
+      "trick": "RIPE harms: Red-orange fluids, Injured nerves (give B6), Painful gout, Eyes.",
+      "say": [
+        "[>] Tetracyclines stain developing teeth.",
+        "[>] Clindamycin: C-diff.",
+        "[>] Clarithromycin and erythromycin inhibit C-Y-P three-A-four; azithromycin doesn't.",
+        "[>] Metronidazole: no alcohol.",
+        "[>] [*] Rifampin turns fluids orange, isoniazid needs B-six, ethambutol hits the eyes.",
+        "[>] Oseltamivir within forty-eight hours. [>] Ritonavir: no triazolam."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A drug with a half-life of 6 hours is started on a regular schedule. About when does it reach steady state?",
+      "choices": [
+        "6 hours",
+        "12 hours",
+        "About 24–30 hours",
+        "About 3 days",
+        "About 1 week"
+      ],
+      "answer": 2,
+      "why": "Steady state takes about 4–5 half-lives: 4–5 × 6 h. Washout after stopping takes the same.",
+      "say": [
+        "Lightning round. A six-hour half-life, dosed on schedule: when is steady state?",
+        "About a day: four to five half-lives. Washout takes as long."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "At rest, what mainly sets the tone of most blood vessels?",
+      "choices": [
+        "Parasympathetic M3 receptors",
+        "Sympathetic α1 receptors",
+        "Sympathetic β2 receptors",
+        "Circulating epinephrine on β1",
+        "Presynaptic α2 receptors"
+      ],
+      "answer": 1,
+      "why": "Most vessels have sympathetic nerves only, so resting tone is α1 vasoconstriction. Endothelial M3 isn't innervated.",
+      "say": [
+        "At rest, what sets the tone of most blood vessels?",
+        "Sympathetic alpha-one. Most vessels get sympathetic nerves only."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "Months after chemotherapy, a patient has pulmonary fibrosis. Which drug is the most likely cause?",
+      "choices": [
+        "Doxorubicin",
+        "Bleomycin",
+        "Cisplatin",
+        "Cyclophosphamide",
+        "Vincristine"
+      ],
+      "answer": 1,
+      "why": "Bleomycin and busulfan scar the lungs; doxorubicin hits the heart, cisplatin kidneys and ears, cyclophosphamide the bladder.",
+      "say": [
+        "Chemotherapy, then scarred lungs. Which drug?",
+        "Bleomycin. Doxorubicin is the heart, cisplatin the kidneys and ears, cyclophosphamide the bladder."
+      ]
+    }
+  ]
+}

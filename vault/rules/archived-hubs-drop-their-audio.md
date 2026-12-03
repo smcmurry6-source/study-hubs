@@ -35,7 +35,9 @@ that sees an archived hub in `size.js`'s list does it too. No need to ask Sam.
    <hub>` (it empties `notes.json`'s `rec` and drops `core.json`'s `podcast.src`). The audio site takes the hub's folder off
    that night (its Publish reads the live `core.json`); leave `content/audio.json` as it is. The engine then offers no recording (Listen reads in the device's voice), no Follow
    along and no Timmy Time (Home's card and More's tile go), and tells `widget/v3.js` the same.
-   Leave `core.json`'s `podcast` and `tools/podcast/<hub>/` as they are. Take the hub out of `HUBS` in `sw.js` too (and
+   Leave `core.json`'s `podcast` and `tools/podcast/<hub>/` as they are. **A hub with a video** (`core.json`'s `video`, the
+   cram session, since 2026-12-02): take `video` out of `core.json` in the same change; its files leave the audio site two
+   weeks after that merges (the audio site keeps a hub's video only while the live `core.json` names it). Take the hub out of `HUBS` in `sw.js` too (and
    bump `VERSION`), so nobody's device keeps precaching an archived hub.
    **An old single-file hub:** add `data-audio="off"` to its `<script ... src="../../widget/v3.js" ...>` tag. `widget/v3.js`
    then sends Listen to the device's voice instead of the missing files, doesn't load Timmy Time, and `widget/v3.css`

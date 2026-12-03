@@ -1,0 +1,352 @@
+{
+  "id": "da",
+  "title": "Dental Anatomy & Occlusion",
+  "intro": "Dental anatomy and occlusion. Numbers, eruption, the teeth, anomalies, Angle classes and the joint.",
+  "scenes": [
+    {
+      "type": "figure",
+      "kicker": "DA-1 · Numbering and eruption",
+      "title": "Universal, Palmer, FDI",
+      "fig": "daNumbering",
+      "items": [
+        "C: #19 = **36** FDI (lower left 6, Palmer)",
+        "E: Primary I = **64** FDI (upper left D, Palmer)",
+        "F: Primary R = **83** FDI (lower right C, Palmer)"
+      ],
+      "trick": "Number thirty, Timmy himself, is 46 in FDI.",
+      "say": [
+        "F-D-I: quadrant first. Upper right one, upper left two, lower left three, lower right four. Primary, five to eight.",
+        "From the midline: [>] nineteen is three-six. [*] Thirty, that's me, is four-six.",
+        "[>] Primary I, six-four. [>] Primary R, eight-three."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "DA-1 · Numbering and eruption",
+      "title": "Eruption order",
+      "cards": [
+        {
+          "head": "Primary",
+          "body": "Central, lateral, **first molar**, canine, second molar; all in by about 2–2½ yr"
+        },
+        {
+          "head": "Maxillary permanent",
+          "body": "**6-1-2-4-5-3-7-8**: the canine after both premolars"
+        },
+        {
+          "head": "Mandibular permanent",
+          "body": "**6-1-2-3-4-5-7-8**: in order"
+        },
+        {
+          "head": "First succedaneous",
+          "body": "**Mandibular central incisor**, 6–7 yr"
+        }
+      ],
+      "trick": "The lower arch erupts in order; the upper canine waits for both premolars.",
+      "say": [
+        "[>] Primary: central, lateral, first molar, canine, second molar.",
+        "[>] Upper permanent: six, one, two, four, five, three, seven, eight. [>] Lower: six, one, two, three, four, five, seven, eight.",
+        "[*] Lower goes in order; the upper canine waits. [>] First succedaneous: the lower central."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "DA-1 · Numbering and eruption",
+      "title": "Primary versus permanent",
+      "items": [
+        "Thin enamel; **large pulps**, high MB horns → a shallow prep can expose",
+        "Marked **CEJ constriction**, cervical ridges; flared molar roots",
+        "Calcify **in utero** (4–6 mo); permanent M1 starts at birth",
+        "Primary M2 looks like the **permanent M1** of the same arch"
+      ],
+      "trick": "Baby second molar = grown-up first molar, same arch.",
+      "say": [
+        "[>] Primary teeth: thin enamel, big pulps, high horns. [>] A tight neck, flared molar roots.",
+        "[>] They start calcifying before birth; the permanent first molar, at birth.",
+        "[>] [*] A primary second molar copies the permanent first molar."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "DA-2 · Contours and anterior teeth",
+      "title": "Heights of contour and contacts",
+      "cards": [
+        {
+          "head": "Facial",
+          "body": "**Cervical third**, every tooth"
+        },
+        {
+          "head": "Lingual",
+          "body": "Cervical third anterior; **middle third** posterior"
+        },
+        {
+          "head": "Over vs under",
+          "body": "Over: food skips the gingiva, plaque collects. Under: food packs into the sulcus"
+        },
+        {
+          "head": "Contacts",
+          "body": "Distal more cervical than mesial. Not: mand central (level), mand PM1, primary max canine"
+        }
+      ],
+      "trick": "Facial heights of contour? Nothing to learn: they're all cervical.",
+      "say": [
+        "[>] Facial height of contour: [*] all cervical. [>] Lingual: cervical in front, middle in back.",
+        "[>] Too much contour, food skips the gingiva. Too little, food packs in.",
+        "[>] Distal contacts are more cervical, except the lower central, lower first premolar and primary upper canine."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "DA-2 · Contours and anterior teeth",
+      "title": "Maxillary versus mandibular canine",
+      "heads": [
+        "Feature",
+        "Maxillary",
+        "Mandibular"
+      ],
+      "rows": [
+        [
+          "Record",
+          "**Longest tooth** and root",
+          "**Longest crown**"
+        ],
+        [
+          "Cusp ridges",
+          "Mesial shorter than distal",
+          "Distal about 2× mesial"
+        ],
+        [
+          "Lingual",
+          "Big centered cingulum, lingual ridge",
+          "Faint cingulum, no pits"
+        ],
+        [
+          "Root",
+          "Canine eminence",
+          "May be **bifid**: labial + lingual"
+        ]
+      ],
+      "say": [
+        "[>] The maxillary canine is the longest tooth; the mandibular has the longest crown.",
+        "[>] Upper: mesial cusp ridge shorter. Lower: distal twice the mesial. [>] Upper: a big cingulum. [>] Lower: may split its root."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "DA-3 · Premolars and molars",
+      "title": "Posterior crowns",
+      "fig": "daOcclusal",
+      "items": [
+        "E: Max PM1: **two roots**, mesial crown concavity, mesial marginal ridge groove",
+        "C: Mand PM1: canine-like, tiny lingual cusp, **mesiolingual groove**",
+        "A: Mand PM2, Y form: three cusps, the only premolar with a **central pit**",
+        "B: Max M1: **oblique ridge** DB to ML; Carabelli on ML, the largest cusp",
+        "F: Mand M1: **five cusps**, two buccal grooves; D smallest, ML tallest",
+        "D: Mand M2: four cusps, **+** grooves"
+      ],
+      "say": [
+        "[>] Upper first premolar: two roots, a mesial concavity. [>] Lower first: canine-like, a tiny lingual cusp. [>] Lower second: the Y, a central pit.",
+        "[>] Upper first molar: oblique ridge, Carabelli. [>] Lower first: five cusps. [>] Second: four, in a plus."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "DA-3 · Premolars and molars",
+      "title": "Roots and canals",
+      "cards": [
+        {
+          "head": "Maxillary molar roots",
+          "body": "**Palatal > MB > DB**; MB2 → usually **four canals**"
+        },
+        {
+          "head": "Furcations",
+          "body": "Maxillary molar: mesial most coronal, distal most apical"
+        },
+        {
+          "head": "Mandibular molars",
+          "body": "Mesial root broad, curved, **two canals**; distal straighter"
+        },
+        {
+          "head": "Going back",
+          "body": "Root trunks lengthen, roots converge, M1 → M3"
+        }
+      ],
+      "say": [
+        "[>] Upper molar roots: palatal, mesiobuccal, distobuccal. The mesiobuccal often holds an M-B-two: four canals.",
+        "[>] Mesial furcation most coronal. [>] Lower molars: a curved mesial root, two canals. [>] Going back, roots converge."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "DA-4 · Anomalies",
+      "title": "Shape anomalies",
+      "fig": "daAnomalies",
+      "items": [
+        "A: Gemination: one bud splits; **count normal**",
+        "B: Fusion: two buds joined by dentin; **count one short**",
+        "C: Concrescence: two teeth joined by **cementum only**",
+        "D: Taurodontism: tall pulp chamber, low furcation",
+        "E: Dilaceration: root bend of **90° or more**",
+        "F: Dens in dente: usually a **maxillary lateral**"
+      ],
+      "trick": "Count the teeth: a split tooth counts normal, a fused pair leaves you one short.",
+      "say": [
+        "[>] Gemination: one bud splits, count normal. [>] Fusion: two buds join, one short. [>] Concrescence: cementum only. [*] Count the teeth.",
+        "[>] Taurodontism: a tall pulp. [>] Dilaceration: a bent root. [>] Dens in dente: a maxillary lateral."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "DA-4 · Anomalies",
+      "title": "Enamel and dentin defects",
+      "heads": [
+        "Condition",
+        "Cause",
+        "Look"
+      ],
+      "rows": [
+        [
+          "Amelogenesis imperfecta",
+          "Hereditary; enamel",
+          "Thin, pitted enamel; **normal pulps**"
+        ],
+        [
+          "Dentinogenesis imperfecta",
+          "Hereditary; dentin",
+          "Blue-gray; **obliterated pulps**"
+        ],
+        [
+          "Fluorosis",
+          "Excess fluoride",
+          "Mottled, **caries-resistant**"
+        ],
+        [
+          "Tetracycline",
+          "Drug while teeth form",
+          "Gray-brown **bands** in dentin"
+        ],
+        [
+          "Turner tooth",
+          "Infected or hurt primary",
+          "**One** hypoplastic permanent tooth"
+        ]
+      ],
+      "say": [
+        "[>] Amelogenesis imperfecta: enamel only, pulps normal. [>] Dentinogenesis imperfecta: blue-gray, pulps obliterated. Both hereditary.",
+        "[>] Fluorosis mottles but resists caries. [>] Tetracycline leaves bands. [>] Turner: one bad tooth, from an infected or injured baby tooth."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "DA-5 · Occlusion",
+      "title": "Angle classes",
+      "fig": "daAngle",
+      "items": [
+        "C: Class I: max M1 **MB cusp in the mand M1 buccal groove**",
+        "A: Class II: mandible **distal**. Div 1: proclined, overjet. Div 2: retroclined, deep bite",
+        "B: Class III: mandible **mesial**; anterior crossbite or edge to edge"
+      ],
+      "trick": "Division one flares out; division two tips back into a deep bite.",
+      "say": [
+        "[>] Class one: the upper molar's mesiobuccal cusp in the lower buccal groove.",
+        "[>] Class two: mandible distal. [*] Division one flares out; division two tips back, deep bite.",
+        "[>] Class three: mandible mesial."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "DA-5 · Occlusion",
+      "title": "Guidance and centric",
+      "cards": [
+        {
+          "head": "Canine guidance",
+          "body": "Only canines touch in excursions: long roots, dense bone, fewer elevators fire"
+        },
+        {
+          "head": "Worst interference",
+          "body": "**Nonworking-side** contacts; balanced occlusion is for dentures"
+        },
+        {
+          "head": "CR → MIP",
+          "body": "CR: condyles anterosuperior, set by the joints. ~90% slide ~1 mm into MIP"
+        },
+        {
+          "head": "Centric cusps",
+          "body": "**Max lingual + mand buccal**: hold the vertical dimension"
+        }
+      ],
+      "trick": "Non-centric cusps are BULL: Buccal of Upper, Lingual of Lower.",
+      "say": [
+        "[>] Canine guidance: only the canines touch. [>] The worst interference: the nonworking side.",
+        "[>] Centric relation is set by the joints. Most slide about a millimeter into M-I-P.",
+        "[>] Centric cusps: upper lingual, lower buccal. [*] The rest spell bull: buccal upper, lingual lower."
+      ]
+    },
+    {
+      "type": "flow",
+      "kicker": "DA-6 · TMJ and jaw movement",
+      "title": "Opening, step by step",
+      "layout": "col",
+      "steps": [
+        "Lower compartment: **rotation**, the hinge",
+        "At **20–25 mm** the outer TM ligament is taut",
+        "Upper compartment: **translation**, the glide",
+        "Maximum opening **40–60 mm**"
+      ],
+      "trick": "Bottom up, A to Z: Rotation (lower) comes before Translation (upper).",
+      "say": [
+        "[>] Opening starts in the lower compartment: rotation. [>] At twenty to twenty-five millimeters the ligament goes taut, [>] and the upper compartment translates, [>] out to forty to sixty.",
+        "[*] Bottom up, R before T. To move right, the left pterygoids push."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A child's mandibular second premolar erupts with a hypoplastic, stained crown. Its primary predecessor had an abscess. The other teeth are normal. Diagnosis?",
+      "choices": [
+        "Amelogenesis imperfecta",
+        "Turner tooth",
+        "Fluorosis",
+        "Tetracycline staining"
+      ],
+      "answer": 1,
+      "why": "One hypoplastic permanent tooth after infection or trauma of its primary predecessor. Hereditary defects affect both dentitions.",
+      "say": [
+        "Lightning round. One premolar comes in hypoplastic, after its baby tooth had an abscess. Amelogenesis imperfecta, Turner tooth, fluorosis, or tetracycline?",
+        "Turner tooth. One tooth, one infected predecessor."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "In a right lateral excursion, which contact is the most damaging interference?",
+      "choices": [
+        "Right canines",
+        "Right premolars",
+        "Left molars",
+        "Maxillary incisors"
+      ],
+      "answer": 2,
+      "why": "The left side is the nonworking side here, and nonworking contacts are the most damaging interference.",
+      "say": [
+        "Moving right, which contact does the most damage? Right canines, right premolars, left molars, or upper incisors?",
+        "The left molars. That's the nonworking side."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "Universal letter K is which tooth?",
+      "choices": [
+        "Primary maxillary left second molar",
+        "Primary mandibular left second molar",
+        "Primary mandibular right second molar",
+        "Primary mandibular left canine"
+      ],
+      "answer": 1,
+      "why": "A to J cross the top from right to left; K starts the bottom at the left second molar. FDI 75.",
+      "say": [
+        "Universal letter K. Which tooth?",
+        "The primary mandibular left second molar. A to J cross the top; K starts the bottom on the left."
+      ]
+    }
+  ],
+  "outro": "That's dental anatomy."
+}

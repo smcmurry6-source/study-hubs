@@ -745,6 +745,7 @@
           '<p class="live-line" data-liveline></p>' +
           (X.chips ? '<p class="exam-facts">' + X.chips.map(esc).join(" · ") + "</p>" : "") +
         "</div>" +
+        (CORE.video && (CORE.video.parts || []).length ? hp("video", vidCardHTML(CORE.video)) : "") +
         hp("quick", '<nav class="quick' + (pod ? " has-pod" : "") + '" aria-label="Start studying" data-hp="quick">' +
           q("#questions", "questions", "Practice questions", pl(left, "question") + " for the exam you haven't tried", "is-primary") +
           q("#questions/drill", "drill", "Daily drill", "Misses and high-yield, a few minutes") +
@@ -756,7 +757,7 @@
         "</nav>") +
         /* a hub's own links under the quick starts (SH_HUB.home.links: { href, icon, title, sub }), a row of their own so
            the grid above keeps its shape; Perio's Stage & Grade game (2026-11-17) */
-        (X.links && X.links.length ? '<nav class="quick-more" aria-label="More to do">' + X.links.map(function(l){ return q(l.href, l.icon || "arcade", l.title, l.sub || "", "ql-wide"); }).join("") + "</nav>" : "") +
+        (X.links && X.links.filter(linkOn).length ? '<nav class="quick-more" aria-label="More to do">' + X.links.filter(linkOn).map(function(l){ return q(l.href, l.icon || "arcade", l.title, l.sub || "", "ql-wide"); }).join("") + "</nav>" : "") +
       "</div>" +
       /* the exam-eve boss's card (widget/eggs.js fills it on an exam's eve; migration_v97). Not a part: a redraw leaves it be */
       '<div class="eve-slot" data-eveslot hidden></div>' +
@@ -781,6 +782,8 @@
     homeTimer = setInterval(function(){ var c = $("#hxCount"); if (!c || !c.isConnected || view !== "home") { clearInterval(homeTimer); return; } c.innerHTML = countHTML(); }, 30000);
     tip(el, "home", "Your daily goal is the ring in the bar: " + HX.goal() + " questions a day. The flame counts the days in a row you study. Change the goal in More, Settings.");
   }
+  /* a Home link to the hub's video shows while core.json has one (archiving takes it out) */
+  function linkOn(l){ return l.href !== "#more/video" || !!(CORE.video && (CORE.video.parts || []).length); }
   /* flashcards due now (widget/study-modes.js keeps each card's schedule in STATE.cards: d, when it's due), for Home */
   function cardsDue(){
     var c = STATE.cards, now = Date.now(), n = 0;
@@ -828,6 +831,24 @@
      without scrolling down"): the hub's color, Timmy in headphones bobbing to the music (spots.mjs), the notes drifting up
      and a little equalizer. Still when motion is off (reduced motion, Answer animations off, Focus mode). */
   var POD_COL = { tint: "#F2C94C", light: "#FFFFFF", line: "#F2C94C" };
+  /* a hub's video on Home (Sam, 2026-12-02: "a large card on the hub home page so you cant miss it"): the whole width under
+     the exam card, its poster (the video's title card, on the audio site) with a play button, what it is, and Watch, or
+     Resume where widget/video.js left off (sh_video:<hub>, kept on the device) */
+  function vidCardHTML(V){
+    var parts = V.parts || [], base = String(V.base || "").replace(/\/?$/, "/");
+    var secs = parts.reduce(function(n, p){ return n + (p.dur || 0); }, 0), min = Math.round(secs / 60);
+    var courses = parts.filter(function(p){ return p.id !== "intro" && p.id !== "signoff"; }).length;
+    var was = null; try { was = JSON.parse(localStorage.getItem("sh_video:" + HUB) || "null"); } catch (e) {}
+    var at = was && parts[was.i] && (was.i > 0 || was.t > 5) ? parts[was.i] : null;
+    var mmss = function(s){ s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+    return '<a class="vidcard" href="#more/video" data-hp="video">' +
+      '<span class="vc-art" aria-hidden="true"><img src="' + esc(base + parts[0].file + ".jpg") + '" alt="" decoding="async"><span class="vc-play">' + icon("play", 34) + "</span>" +
+        '<span class="vc-len num">' + (min >= 55 && min <= 75 ? "About an hour" : min + " min") + "</span></span>" +
+      '<span class="vc-text"><span class="vc-new">New · Video</span><b class="vc-title">' + esc(V.title || "Video") + "</b>" +
+        '<span class="vc-sub">Timmy\'s video review of all ' + courses + " courses: the high-yield points with diagrams, the memory tricks, and a lightning round at the end of each.</span>" +
+        '<span class="vc-meta">' + pl(parts.length, "chapter") + " · pick a course or watch straight through · captions</span>" +
+        '<span class="vc-btn">' + icon("play", 18) + (at ? "Resume: " + esc(at.title) + (was.t > 5 ? " at " + mmss(was.t) : "") : "Watch") + "</span></span></a>";
+  }
   function podMiniHTML(pod){
     var min = pod.duration ? Math.round(pod.duration / 60) : 0;
     /* what a first listen pays (Sam, 2026-11-17: "visibly add crowns available to be earned on cards like timmy time"): 10 XP
@@ -1488,6 +1509,8 @@
   function moreList(){ return courses() ? MORE.map(function(m){ return m[0] === "hints" ? ["hints", "hints", hintsName(), "What each course stressed, and its highest-yield topics"] : m; }) : MORE; }
   var MORE = [
     ["timmy", "podcast", "Timmy Time", "The audio review, with likes and comments"],
+    /* a hub's video (core.json's video: the Review of Systems cram session, 2026-12-02), played by widget/video.js */
+    ["video", "play", "Cram Session", "Timmy's video review of every course, a chapter each, with captions"],
     ["hints", "hints", "Exam hints", "What the professor said would be tested, and the most likely questions"],
     ["cram", "cram", "Cram sheet", "Every lecture's bullets, and a one-page sheet of each"],
     ["side", "sidebyside", "Side by side", "The charts that compare across lectures"],
@@ -1507,15 +1530,16 @@
     var back = '<a class="btn btn-text back" href="#more">' + icon("chevron", 18, "flip") + "More</a>";
     el.innerHTML = '<div class="hx-page more-page">' + back + "<h1>" + esc(page[2]) + '</h1><div class="more-body"><p class="note loading">Loading…</p></div></div>';
     var body = $(".more-body", el);
-    ({ timmy: moreTimmy, hints: moreHints, cram: moreCram, side: moreSide, arcade: moreArcade, place: HX.morePlace, shop: HX.moreShop, stats: moreStats, settings: moreSettings, ideas: moreIdeas })[s](body, what);
+    ({ timmy: moreTimmy, video: moreVideo, hints: moreHints, cram: moreCram, side: moreSide, arcade: moreArcade, place: HX.morePlace, shop: HX.moreShop, stats: moreStats, settings: moreSettings, ideas: moreIdeas })[s](body, what);
   }
   /* More (Sam, 2026-11-06: "can use a spice up"): one tile per part, each on its own field of color with its drawing and
      a line of what's in it; Timmy Time is the big one, its host in headphones. Talk to us stays a list. */
-  var MORE_FIELD = { timmy: "hub", hints: "sun", cram: "mint", side: "lilac", arcade: "peach", place: "mint", shop: "sun", stats: "sun", settings: "plain" };
+  var MORE_FIELD = { timmy: "hub", video: "hub", hints: "sun", cram: "mint", side: "lilac", arcade: "peach", place: "mint", shop: "sun", stats: "sun", settings: "plain" };
   function moreMeta(k){
     var pod = CORE.podcast, X = C.arcade || {}, x = HX.rankXp();
     return ({
       timmy: pod ? Math.round((pod.duration || 0) / 60) + " min" + (pod.chapters ? " · " + pl(pod.chapters.length, "chapter") : "") : "",
+      video: CORE.video ? Math.round((CORE.video.parts || []).reduce(function(n, p){ return n + (p.dur || 0); }, 0) / 60) + " min · " + pl((CORE.video.parts || []).length, "chapter") : "",
       hints: hyOff() ? "" : pl((CORE.likelyTopics || []).length, courses() ? "high-yield topic" : "likely topic"),
       cram: pl(LECS.length, "lecture"),
       side: "Across every lecture",
@@ -1535,7 +1559,7 @@
         '<span class="mt-meta num">' + esc(moreMeta(m[0])) + "</span></span>" + icon("chevron", 20) + "</a></li>";
     };
     el.innerHTML = '<div class="hx-page more"><h1>More</h1><p class="more-lede">Everything past the notes and the questions: the review, the games, your stats and your settings.</p>' +
-      '<nav aria-label="Study and play"><ul class="more-tiles">' + moreList().filter(function(m){ return (m[0] !== "timmy" || pod) && (m[0] !== "side" || !CORE.noSide) && (m[0] !== "shop" || HX.hasShop()) && (m[0] !== "arcade" || ((C.arcade || {}).games || []).length); }).map(tile).join("") + "</ul></nav>" +
+      '<nav aria-label="Study and play"><ul class="more-tiles">' + moreList().filter(function(m){ return (m[0] !== "timmy" || pod) && (m[0] !== "video" || (CORE.video && (CORE.video.parts || []).length)) && (m[0] !== "side" || !CORE.noSide) && (m[0] !== "shop" || HX.hasShop()) && (m[0] !== "arcade" || ((C.arcade || {}).games || []).length); }).map(tile).join("") + "</ul></nav>" +
       '<section class="panel menu talk" aria-labelledby="mwH"><h2 id="mwH">Talk to us</h2><ul class="rows">' +
         MORE_ROWS.map(function(m){ return '<li><a href="#more/' + m[0] + '">' + icon(m[1], 22) + "<span><b>" + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small></span>" + icon("chevron", 18) + "</a></li>"; }).join("") +
         '<li><button type="button" data-sh-inbox>' + icon("inbox", 22) + "<span><b>Inbox</b><small>Replies to what you report or suggest, and notices to the class</small></span>" + icon("chevron", 18) + "</button></li>" +
@@ -1572,6 +1596,17 @@
           onReady: function(ok){ if (!ok && body.isConnected) shut(); } });
       });
     }, shut);
+  }
+  /* the hub's video: widget/video.js, fetched the first time this page opens (no other page loads it) */
+  function moreVideo(body){
+    var V = CORE.video;
+    if (!V || !(V.parts || []).length) { body.innerHTML = "<p>No video for this hub yet.</p>"; return; }
+    if (V.sub) body.insertAdjacentHTML("beforebegin", '<p class="more-lede">' + esc(V.sub) + "</p>");
+    loadScript(WIDGET + "video.js").then(function(){
+      if (!body.isConnected || !window.shVideo) return;
+      body.innerHTML = "<div></div>";
+      window.shVideo.mount(body.firstChild, V, { key: HUB, track: track });
+    }, function(){ body.innerHTML = '<p class="note">The video couldn\'t load. Check your connection and open it again.</p>'; });
   }
   function moreTimmy(body){
     if (!CORE.podcast) { body.innerHTML = "<p>No episode for this hub yet.</p>"; return; }
