@@ -35,6 +35,11 @@ check-in hours: its entry in `hubs.js`.
   list, Home's progress and the Question Bank's lecture picker (with an **Only** button per course) list the parts under their
   course, and each course has one color. On a hub with `groups` the smoke test counts the two-statement, true/false, numbered
   and which-statement minimums **per course**, not per part (Sam: the special formats per course).
+- **The mocks' check-ins ask two more questions** (2026-12-03, Sam, the morning of Mock 1: "Be sure to ask if people thought the review
+  video or sheet were helpful"): each mock's `extraQs` in `hubs.js` add `video` and `guide` (how helpful the Cram Session video and its Study guide were, with "I didn't
+  watch it" / "I didn't use it"), six steps in all. The admin page's check-in view tallies them by itself. Sam turned down a
+  tick-any "which courses had more questions than you expected?" the same morning ("Dont ask which course had more
+  questions than expected").
 - **Two mocks, one countdown:** `core.json`'s `exams` are `mock1` and `mock2`. The engine counts down to the first that
   hasn't closed (noon), so Home moves to Mock 2 on the afternoon of December 3; `SH_HUB.home.byExam.mock2` gives Home its title
   and time for the second. The dashboard's check-in shows from noon on each mock day (`checkinHour` 12), and the hub archives
