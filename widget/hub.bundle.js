@@ -2835,13 +2835,14 @@ var courses = parts.filter(function(p){ return p.id !== "intro" && p.id !== "sig
 var was = null; try { was = JSON.parse(localStorage.getItem("sh_video:" + HUB) || "null"); } catch (e) {}
 var at = was && parts[was.i] && (was.i > 0 || was.t > 5) ? parts[was.i] : null;
 var mmss = function(s){ s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-return '<a class="vidcard" href="#more/video" data-hp="video">' +
-'<span class="vc-art" aria-hidden="true"><img src="' + esc(base + parts[0].file + ".jpg") + '" alt="" decoding="async"><span class="vc-play">' + icon("play", 34) + "</span>" +
-'<span class="vc-len num">' + (min >= 55 && min <= 75 ? "About an hour" : min + " min") + "</span></span>" +
+var pdf = V.pdf ? '<a class="vc-btn vc-pdf" href="' + esc(base + V.pdf + ".pdf") + '" target="_blank" rel="noopener" data-vc="pdf">' + icon("notes", 18) + "PDF version</a>" : "";
+return '<div class="vidcard" data-hp="video">' +
+'<a class="vc-art" href="#more/video" tabindex="-1" aria-hidden="true"><img src="' + esc(base + parts[0].file + ".jpg") + '" alt="" decoding="async"><span class="vc-play">' + icon("play", 34) + "</span>" +
+'<span class="vc-len num">' + (min >= 55 && min <= 75 ? "About an hour" : min + " min") + "</span></a>" +
 '<span class="vc-text"><span class="vc-new">New · Video</span><b class="vc-title">' + esc(V.title || "Video") + "</b>" +
 '<span class="vc-sub">Timmy\'s video review of all ' + courses + " courses: the high-yield points with diagrams, the memory tricks, and a lightning round at the end of each.</span>" +
 '<span class="vc-meta">' + pl(parts.length, "chapter") + " · pick a course or watch straight through · captions</span>" +
-'<span class="vc-btn">' + icon("play", 18) + (at ? "Resume: " + esc(at.title) + (was.t > 5 ? " at " + mmss(was.t) : "") : "Watch") + "</span></span></a>";
+'<span class="vc-btns"><a class="vc-btn" href="#more/video">' + icon("play", 18) + (at ? "Resume: " + esc(at.title) + (was.t > 5 ? " at " + mmss(was.t) : "") : "Watch") + "</a>" + pdf + "</span></span></div>";
 }
 function podMiniHTML(pod){
 var min = pod.duration ? Math.round(pod.duration / 60) : 0;

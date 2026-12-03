@@ -8,6 +8,8 @@
      node tools/cram-video/publish.mjs [--hub review-of-systems] [--wait] [--dry] [--branch <name>] [--replace]
 
    --replace takes the hub's earlier cut off the audio site in the same upload: only while no live page names it.
+   The written guide (out/cram-guide.pdf, from guide.mjs) goes with them when it's there, as cram-guide.<hash>.pdf, and the
+   hub's core.json names it in video.pdf (the "PDF version" buttons).
 
    The file names carry their content's hash, so a new cut is a new file: the live page keeps playing the one its own
    core.json names until the pull request that names the new one merges, and the audio site drops a file two weeks after
@@ -46,6 +48,10 @@ const up = parts.map((p) => {
   const dur = Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f(".mp4")]));
   return { p, f, file: `cram-${p.id}.${h.digest("hex").slice(0, 10)}`, dur: Math.round(dur * 10) / 10, bytes: statSync(f(".mp4")).size };
 });
+const guide = join(here, "out", "cram-guide.pdf");
+const pdf = existsSync(guide) ? { path: guide, file: `cram-guide.${createHash("sha1").update(readFileSync(guide)).digest("hex").slice(0, 10)}`, bytes: statSync(guide).size } : null;
+if (pdf) console.log(`the written guide: ${pdf.file}.pdf, ${(pdf.bytes / 1048576).toFixed(1)} MB`);
+else console.log("no out/cram-guide.pdf (guide.mjs): the video goes without its written guide");
 const MB = up.reduce((s, u) => s + u.bytes, 0) / 1048576;
 console.log(`${up.length} chapters, ${MB.toFixed(0)} MB: ${up.map((u) => u.file).join(", ")}`);
 const big = up.filter((u) => u.bytes > 95 * 1048576);
@@ -66,8 +72,9 @@ try {
   const to = join(dir, "hubs", hub, "video"); mkdirSync(to, { recursive: true });
   /* --replace: take the hub's earlier cut off at once (only while no live page names it, as before the pull request that
      first names a video merges); otherwise it stays until two weeks after the live core.json stops naming it */
-  if (has("--replace")) for (const f of readdirSync(to)) if (!up.some((u) => f.startsWith(u.file + "."))) rmSync(join(to, f));
+  if (has("--replace")) for (const f of readdirSync(to)) if (!up.some((u) => f.startsWith(u.file + ".")) && !(pdf && f === pdf.file + ".pdf")) rmSync(join(to, f));
   for (const u of up) for (const x of [".mp4", ".vtt", ".jpg"]) copyFileSync(u.f(x), join(to, u.file + x));
+  if (pdf) copyFileSync(pdf.path, join(to, pdf.file + ".pdf"));
   g(["add", "-A"]);
   const who = ["-c", `user.name=${tryRun("git", ["-C", ROOT, "config", "user.name"]) || "study hubs"}`, "-c", `user.email=${tryRun("git", ["-C", ROOT, "config", "user.email"]) || "noreply@github.com"}`];
   g([...who, "commit", "-q", "-m", `${hub}: the cram video, ${up.length} chapters`]);
@@ -84,7 +91,8 @@ core.video = {
   title: show.title,
   sub: "Timmy's video review of the mocks' 14 courses: the high-yield points, the tricks to keep them, and a lightning round at the end of each. Pick a course, or play it straight through.",
   base: BASE,
-  parts: up.map((u) => ({ id: u.p.id, title: u.p.title, code: u.p.code, file: u.file, dur: u.dur }))
+  parts: up.map((u) => ({ id: u.p.id, title: u.p.title, code: u.p.code, file: u.file, dur: u.dur })),
+  ...(pdf ? { pdf: pdf.file } : (core.video && core.video.pdf ? { pdf: core.video.pdf } : {}))
 };
 writeFileSync(corePath, JSON.stringify(core));
 console.log(run("node", [join(ROOT, "tools", "hub-next", "build.mjs"), "--hub", hub]));
@@ -105,11 +113,11 @@ if (dispatched && has("--wait")) {
   }
   if (!info || info.status !== "completed") die(`Publish hasn't finished after 20 minutes${info ? ` (${info.url})` : ""}`);
   if (info.conclusion !== "success") die(`Publish ended "${info.conclusion}": ${info.url}`);
-  let missing = up;
+  let missing = pdf ? [...up, { file: pdf.file, x: ".pdf", bytes: pdf.bytes }] : up;
   for (let i = 0; i < 16 && missing.length; i++) {
     const m = tryRun("curl", ["-fsS", `${AUDIO_SITE}manifest.json?t=${Date.now()}`]);
     let site = null; try { site = JSON.parse(m).files; } catch (e) {}
-    if (site) missing = missing.filter((u) => site[`hubs/${hub}/video/${u.file}.mp4`] !== u.bytes);
+    if (site) missing = missing.filter((u) => site[`hubs/${hub}/video/${u.file}${u.x || ".mp4"}`] !== u.bytes);
     if (missing.length) await sleep(15000);
   }
   if (missing.length) die(`Publish passed but the site doesn't list ${missing.map((u) => u.file).join(", ")} yet: look again in a few minutes`);

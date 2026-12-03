@@ -41,7 +41,10 @@ check-in hours: its entry in `hubs.js`.
 - **The cram video, Cram Session (2026-12-02, the eve of Mock 1)**: Timmy's video review of all 14 courses, one chapter each
   (about 65 minutes), made by `tools/cram-video/` (its `README.md`; [the task](../tasks/done/2026-12-02-review-of-systems-cram-video.md)).
   It plays from More, Cram Session (`widget/video.js`; Home links to it), one file per chapter on the audio site, named by
-  `core.json`'s `video`. The hub's `"audio": "off"` stays: the audio site now takes only a hub's audio folder for it
+  `core.json`'s `video`. Its **PDF version** (2026-12-03, Sam: "also give me a pdf study guide in the same style as the video but with everything written out. have that as a button next to the video to as a 'PDF version'"): `tools/cram-video/guide.mjs` draws every
+  slide on paper with Timmy's lines written out (`out/cram-guide.pdf`, about 120 pages), `publish.mjs` puts it beside the
+  chapters and names it in `video.pdf`, and the Home card and the Cram Session page show the button; the PDF is rebuilt
+  with the video (a new cut means a new PDF). The hub's `"audio": "off"` stays: the audio site now takes only a hub's audio folder for it
   (study-hubs-audio#1). **At archiving (Dec 10)** take `video` out of `core.json` with the rest
   ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md)). A change to a chapter means a new cut and a
   new upload (`node tools/cram-video/publish.mjs --wait`): the notes changing don't change the video by themselves.

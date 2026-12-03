@@ -140,6 +140,8 @@ tags: [map]
   a timeline in one page, with the video's own diagrams in `diagrams/` (its `README.md`). The video is never committed:
   `publish.mjs` puts one file per chapter on the audio site and writes the hub's `core.json` `video`, which
   `widget/video.js` plays from More, Cram Session (`#more/video`; the hub's Home links to it), fetched on first use.
+  `guide.mjs` makes its PDF version (every slide on paper, Timmy's lines written out), which goes beside the chapters on the
+  audio site and is named in `core.json`'s `video.pdf` (the "PDF version" buttons); PDFs never go in this repo.
 - `tools/trailer/` — the redesign's launch trailer, narrated by Timmy from the Timmy Time studio
   ([the task](../tasks/done/2026-11-13-launch-trailer.md), its `README.md`): the script, the voice (the show's), a new music
   cue, the drawn studio, the feature shots recorded from a preview, and the cut. It makes a file to send the class;
