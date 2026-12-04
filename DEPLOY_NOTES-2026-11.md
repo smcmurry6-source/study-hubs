@@ -6,6 +6,24 @@ Entries of [DEPLOY_NOTES.md](DEPLOY_NOTES.md)'s "Recent major changes" dated Nov
 
 ## Entries
 
+- **2026-11-26 (Lessons refresh, Claude Code)** — Read 6 to 8 pm Central (Thanksgiving), a week before Review of Systems'
+  Mock 1. **The last audit's 52 fixed keys worked**: their first tries went 17% → 64% (154), level with the rest of the bank,
+  and the "keyed wrong" reports stopped. Every hard item and question-health flag was read against the notes: all keys hold.
+  **Review of Systems: one fix.** `hn-neck-10` (the great auricular nerve after a facelift) was 1 of 12 on first tries, half
+  picking the auriculotemporal, because the notes gave the auricle to the auriculotemporal and only the angle of the jaw to the
+  great auricular; the Head & Neck notes (As taught, Plain English, the cram line; High yield rebuilt) now say the great
+  auricular covers the lower ear and earlobe and the auriculotemporal the upper front of the ear, and `hn-neck-10`'s explanation
+  and why and `hn-neck-09`'s explanation name the favorite wrong answer. No choice moved, so the class's picks stay right; the
+  hub has no recordings, so nothing to narrate again. `LESSONS.md`: Live signals rewritten (use, the course spread, check-ins,
+  the economy); two standing points (the key fix's outcome; a clue in the stem must be in the key's notes). A line for the audit
+  after Mock 1 is on [the inbox](vault/tasks/inbox.md).
+- **2026-11-26 (the study-music loops deleted, #572, Claude Code)** — Sam: "Delete study music loops". The five loops in
+  `widget/audio/` (cafe, lo-fi, piano, rain and waves, 9.7 MB) are gone from the site: only the old Settings panel's
+  background music played them, and that came out of `widget/v3.js` in #568, so nothing students see changes (no changelog
+  line). The public-repo check (`tools/release/secrets.js`) no longer allows media in `widget/audio/`; the nuke egg's
+  `widget/sfx/` and `widget/vid/` (2.7 MB) stay ([no-narration-in-the-repo](vault/rules/no-narration-in-the-repo.md), fixed
+  to say so). Git keeps them: `git checkout f5daf2d0 -- widget/audio`, and put `audio` back in `MEDIA_OK`. Left on the
+  inbox: `widget/clicks.js`'s daily settings snapshot still records the music setting.
 - **2026-11-25 (migration_v101 and v103 applied, Claude Code)** — At 2:10 and 2:13 am Central, through the connector in one
   call each, with the class asleep. **v101** (#545: the year-spanning readers read the totals; `insight_cards_kept`,
   `sh_insights`, `get_hub_recap`, `sh_retention_run`): nothing changes until the first collapse (about 2027-09-13); the three
