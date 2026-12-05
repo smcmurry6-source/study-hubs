@@ -5,9 +5,10 @@ When documents disagree, the order is: `DECISIONS.md` (Sam's decisions) > this f
 `design/GAME.md` > `research/architecture.md`. Research files (`research/*.md`) stay as the evidence; facts of record
 (`research/facts-*.md`) stay the only place keyed facts come from.
 
-**2026-12-05 (Sam, on the audit; `DECISIONS.md`):** release 1 launches medcx, pharm and perio together; items keep to the INBDE's
-own format (`"itemStyle": "inbde"`, 4.1); a share of reasoning items (4.3); an image record (4.8); the release order and
-dates re-based on UAB's INBDE window, August 3 to October 11 (8.3); Claude-only checking (section 7 stands, run by Claude agents).
+**2026-12-05 (Sam, on the audit, then "launch all 19 at once with chairside"; `DECISIONS.md`):** one launch with every unit
+and Chairside (8.3; where this spec says R1 to R7, read "before the launch"); items keep to the INBDE's own format
+(`"itemStyle": "inbde"`, 4.1); a share of reasoning items (4.3); an image record (4.8); UAB's INBDE window is August 3 to
+October 11, 2028; Claude-only checking (section 7 stands, run by Claude agents).
 
 **2026-11-26: INBDE only** (Sam: "Lets do inbde only"; `DECISIONS.md`). The hub prepares for one exam. Units, items and
 cases carry no `exam` tags, an item's `ov` is `{inbde:'DoD2018/CG2026'}`, section 4.2 (the ADEX and DLOSCE formats) and the
@@ -950,26 +951,32 @@ first) rather than any verification. Order is deliberate: notes and the bank wer
 (lesson 1), so the hub ships useful before the game exists, and the game arrives with 180 verified items and ~24 cases
 to serve.
 
-### 8.3 Later releases (about one per 6-10 weeks, each ~2.5-4M; order to be matched to UAB's course calendar)
+### 8.3 One launch (Sam, 2026-12-05: "launch all 19 at once with chairside")
 
-**Re-based 2026-12-05** (Sam: "yes" to the audit). UAB's D4s take the INBDE between August 3 and October 11 (the 2026-27
-calendar), so every unit is published by about May 2028 (the end of D3), with June for the full-length simulation and a
-summer of review. That is about **one unit a month** from the launch. The order follows the class's courses where it can
-(question 1 below, still open); the earlier table is in git.
+**Re-planned 2026-12-05.** The hub goes live once, with every unit at its size in 3.1 (1,200 items, about 493 in cases,
+every one checked) and Chairside (6.1-6.2, on T-12's daily plan), with T-14's exam blocks and the full-length simulation.
+UAB's D4s take the INBDE between August 3 and October 11 (the 2026-27 calendar), so the page stays up through October
+2028. The earlier release-by-release tables are in git.
 
-| Release | Units / features | When (approx.) |
+| Work | Units / features | Sessions (about 1M tokens each) |
 |---|---|---|
-| R1 | **medcx, pharm, perio, launched together** (the hub on the dashboard, T-15) | Feb 2027 |
-| — | after the launch: T-12 (long spaced review, Today's 12, readiness), T-14 (mock case blocks) | Feb-Mar 2027 |
-| R2 | **infect, prof, pubh** (U17-U19: Practice and Profession, 21.8% of the exam, FK9 and FK10 20.4%) | Mar-Jun 2027 |
-| — | Chairside slices 1 and 2 (T-16, T-17), once the three R1 units are live | spring-summer 2027 |
-| R3 | endo, anes, opath (opath with its first real images, 4.8) | Jul-Sep 2027 (D3) |
-| R4 | rad, oper; top up medcx, pharm, perio to 84 with sibling items | Oct-Nov 2027 |
-| R5 | pros, oms, peds, ortho | Dec 2027 - Mar 2028 |
-| R6 | anat, physio, micro, gpath (Foundation knowledge) | Mar-May 2028 |
-| R7 | full-length INBDE simulation in the mock (300 standalone + 200 in cases); final quota balancing | Jun 2028 |
-| Exam | the window (expected): Aug 3 - Oct 11, 2028; the page stays up through October 2028 | |
+| The October PRs | #87, #103, #104, #106, #110, #111, #94, #98, #99 (`ENGINE_PLAN.md` 6) | 2-3 |
+| Release-1 units to 60 | medcx (T-20), pharm (T-18), perio (T-19) | 3 |
+| The other 16 units | T-21, part A (facts, notes, blueprint) and part B (items and checks) each | about 32 (fewer for the small units) |
+| Top-ups | medcx, pharm, perio from 60 to 84 (T-21 part B) | 2 |
+| Engine | T-12 (spaced review, Today's 12, readiness), T-14 (exam blocks, full-length simulation) | 2 |
+| Chairside | T-16 (the shift loop, with #95 and #101), T-17 (the full shift and the two-year frame) | 3-4 |
+| The launch | Sam's spot check (190 items), T-15 (art and wiring), the database backup, PR #70 | 1-2 |
+| **Total** | | **about 45 sessions, about 25M tokens (±30%)** |
+
+At about 4M tokens a week (8.2), that is six to seven weeks of the whole budget; with about half of it, a launch around
+**March 2027** (an estimate). Order matters only for dependencies: units with facts first, opath and rad after the image
+record (4.8), T-12 before Chairside.
+
+| Later | What | When |
+|---|---|---|
 | Yearly | outline re-check by `ov`; JCNDE update list | every Aug + on changes |
+| Exam | the window (expected): Aug 3 - Oct 11, 2028; the page stays up through October 2028 | |
 
 Before each release: `LESSONS.md` refresh check (CLAUDE.md), read the boards Live signals, and route the drill toward
 the new unit for its first two weeks (lesson 18).

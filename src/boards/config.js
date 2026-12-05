@@ -12,8 +12,9 @@ module.exports = {
   STATE_KEY: 'boards-state-v1',                    // core.json's stateKey (and SH_HUB's)
 
   // Units in teaching order. A listed unit is a lecture on the hub: a 'preview' one shows as coming (its title only),
-  // a 'taught' one has its notes, and its items and cases once verification has set `checked`. Release 1: pharm, medcx,
-  // perio. The engine draws Home and Notes only with a lecture, so pharm and medcx are listed while still 'preview'.
+  // a 'taught' one has its notes, and its items and cases once verification has set `checked`. All 19 launch together,
+  // with Chairside (Sam, 2026-12-05; DECISIONS.md); each unit is added here when its notes land. The engine draws Home and
+  // Notes only with a lecture, so pharm and medcx are listed while still 'preview'.
   UNITS: ['pharm', 'medcx'],
 
   // The groups of units in Notes, the bank's panel and Home's progress (core.json's groups): the INBDE's three

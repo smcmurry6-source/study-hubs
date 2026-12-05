@@ -83,17 +83,17 @@ read before writing a fact from it.
 | Xerostomia (Dry Mouth) (xerostomia) | U15 pharm, U16 medcx | CC8, CC23 | high | the drug labels the facts cite (pilocarpine, cevimeline) | in use (`ada-xerostomia`) |
 | X-Rays/Radiographs (x-rays-radiographs) | U6 rad | CC6, CC10 | high | ADA/FDA selection criteria (2012; already a source); NCRP Report 177 (2019) | partly (RAD-* facts) |
 
-## By release
+## By unit (everything launches together, 2026-12-05)
 
-- **R1 (the launch: medcx, pharm, perio):** the 19 in use. Before the medcx and pharm items are checked, read the in-use
-  pages' dates against the live pages; MRONJ (two pages) against the AAOMS 2022 paper.
-- **R2 (infect, prof, pubh):** Infection Control and Sterilization, Dental Unit Waterlines, OSHA, Amalgam Separators,
+- **medcx, pharm, perio:** the 19 in use. Before their items are checked, read the in-use pages' dates against the live
+  pages; MRONJ (two pages) against the AAOMS 2022 paper. Perio's prevention items (CC52) may use Floss, Toothbrushes,
+  Home Oral Care and Mouthrinse.
+- **infect, prof, pubh:** Infection Control and Sterilization, Dental Unit Waterlines, OSHA, Amalgam Separators,
   Latex Allergy, Hepatitis and Tuberculosis (infection-control side), Fluoride (community water fluoridation), Forensic
   Dentistry, Tobacco (public health side).
-- **R3 (endo, anes, opath):** Anesthesia and Sedation, Nitrous Oxide; Cancer (Head and Neck), Sjögren, Celiac,
+- **endo, anes, opath:** Anesthesia and Sedation, Nitrous Oxide; Cancer (Head and Neck), Sjögren, Celiac,
   Hypophosphatasia, Genetics, Salivary Diagnostics, Oral Piercing.
-- **R4 (rad, oper):** X-Rays/Radiographs; Caries Risk, Fluoride, Sealants, SDF, Amalgam, Direct and Indirect Materials,
+- **rad, oper:** X-Rays/Radiographs; Caries Risk, Fluoride, Sealants, SDF, Amalgam, Direct and Indirect Materials,
   Erosion, Curing Lights, Whitening, Bisphenol A, Nutrition, Toothpastes, Chewing Gum.
-- **R5 (pros, oms, peds, ortho):** Denture Care, Indirect Materials; Athletic Mouth Protectors, Sealants and Fluoride (the
+- **pros, oms, peds, ortho:** Denture Care, Indirect Materials; Athletic Mouth Protectors, Sealants and Fluoride (the
   pediatric side); Sleep Apnea (oral appliances).
-- **With perio (R1) or its top-up (R4):** Floss, Toothbrushes, Home Oral Care, Mouthrinse.
