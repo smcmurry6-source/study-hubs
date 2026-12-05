@@ -15,13 +15,14 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
 ## Before you work on it
 
 - **The audit of 2026-12-05 and Sam's answers** ([the task](../tasks/2026-12-05-boards-audit.md), [decisions](../decisions.md)):
-  Sam: "launch all at once. yes to all other recomendations". So the **first release goes live with medcx, pharm and perio
-  together**; boards keeps to **the INBDE's own formats** (multiple choice, 3 to 5 options, one best answer; negatives as
+  Sam: "launch all at once. yes to all other recomendations", then "launch all 19 at once with chairside". So **the hub
+  goes live once, with all 19 units and Chairside** (about 1,200 checked questions; T-12's daily plan and T-14's exam
+  blocks with it); boards keeps to **the INBDE's own formats** (multiple choice, 3 to 5 options, one best answer; negatives as
   EXCEPT, NOT, LEAST), with `"itemStyle": "inbde"` in its `core.json`, which exempts it from the site's true/false,
   two-statement, numbered and "which is false" minimums and fails those formats ([build-a-hub](../how-to/build-a-hub.md));
   the exam window is **August to October 2028** (UAB's 2026-27 calendar has D4s take the INBDE from August 3 to October 11),
-  and the page stays up through October 2028; U17-U19 move up to the spring and summer of 2027; **Claude-only** is the
-  standing pipeline; **Chairside comes after the three units are live**. The launch's steps and what's left: the task.
+  and the page stays up through October 2028; **Claude-only** is the standing pipeline. The launch's steps and what's
+  left: the task.
 - **Where:** branch `claude/boards-hub`, not `main`. Its files: `src/boards/` (the hub's sources and the fact records),
   `tools/boards/` (scripts), `tools/build-boards.js` (writes the hub's content, `hubs/boards/content/*.json`, from
   `src/boards/`: edit the sources, never the JSON), `hubs/boards/index.html` (the engine's settings page, written by hand)
