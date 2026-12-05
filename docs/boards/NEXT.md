@@ -48,6 +48,11 @@ gone); T-09's `home.when` out; `figures: false` on the settings page; the exam n
 
 **After the launch:** the recovery code and the handover page (on `main`), the yearly outline re-check.
 
+**Starting a brief on Sam's computer** (#98): `node tools/boards/task.mjs T-NN` (`--dry-run` first to see the commands)
+fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for a Claude Code session;
+`--finish` runs the fast checks, pushes and opens the draft PR, for an agent that can't. A cloud session needs only the
+prompt (it pushes its own branch).
+
 
 ## First: the move onto the engine (2026-11-22)
 
@@ -78,13 +83,6 @@ lose it when next edited.
 What follows is the earlier handoff (2026-10-14, after Session 7); where it talks about rebuilding
 `hubs/boards/index.html`, the generated page, read it as rebuilding `hubs/boards/content/` (T-07).
 
-
-## How Sam starts a task
-
-From a clean checkout on a branch other than `main`, run `node tools/boards/task.mjs T-NN` (add `--dry-run` to preview
-the commands). Paste the printed prompt into Codex. After the task is committed, run
-`node tools/boards/task.mjs T-NN --finish` to run the fast checks, push the branch, and open a draft PR into
-`claude/boards-hub`.
 
 Start here. Branch `claude/boards-hub`, draft PR #70. Read, in order: `DECISIONS.md`, `PLAN_V2.md` (approved), then
 only the parts of `BUILD_SPEC.md` and `research/*.md` the current step needs (grep headings; never read big files

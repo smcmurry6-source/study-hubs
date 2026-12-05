@@ -1,8 +1,14 @@
 #!/usr/bin/env node
-// Start or finish one boards task from its brief.
+// Start or finish one boards task from its brief, on Sam's own computer.
 //
 //   node tools/boards/task.mjs T-06 [--base claude/boards-hub] [--dry-run]
 //   node tools/boards/task.mjs T-06 [--base claude/boards-hub] --finish [--dry-run]
+//
+// Start: fetches the base, creates claude/boards-<task and title words> from it, and prints the prompt for the agent
+// (a Claude Code session since 2026-12-05, when Claude-only became the standing pipeline; any agent that reads
+// AGENTS.md can take it). A cloud session works on its own branch instead, so it needs only the prompt.
+// Finish (for an agent that can't push): runs the fast checks, pushes, and opens a draft PR into the base with the
+// last commit's body as the self-report (the GitHub CLI's gh pr create).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,14 +17,20 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DEFAULT_BASE = 'claude/boards-hub';
+const BRANCH_PREFIX = 'claude/boards-';
+const SLUG_MAX = 40;
 
-export function slugifyTitle(title) {
-  return title.normalize('NFKD')
+export function slugifyTitle(title, max = SLUG_MAX) {
+  const slug = title.normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/&/g, ' and ')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
+  if (slug.length <= max) return slug;
+  // Whole words only, so a long brief title still makes a readable branch name.
+  const cut = slug.slice(0, max + 1);
+  return cut.slice(0, cut.lastIndexOf('-') > 0 ? cut.lastIndexOf('-') : max).replace(/-+$/, '');
 }
 
 export function assertSafeWorkspace({ branch, dirty }) {
@@ -77,7 +89,7 @@ function readBrief(task) {
   const title = heading[1].trim();
   const slug = slugifyTitle(title);
   if (!slug) throw new Error(`Could not make a branch slug from the title in ${briefPath}`);
-  return { briefPath, title, branch: `codex/boards-${slug}` };
+  return { briefPath, title, branch: `${BRANCH_PREFIX}${slug}` };
 }
 
 function preflight(base) {
@@ -89,8 +101,9 @@ function preflight(base) {
   return branch;
 }
 
-function promptFor(briefPath, base) {
-  return `Read AGENTS.md first. Complete the task in ${briefPath}. Open a draft PR into ${base}.`;
+export function promptFor(briefPath, base) {
+  return `Read AGENTS.md, vault/hubs/boards.md and docs/boards/NEXT.md first. Complete the task in ${briefPath}, ` +
+    `touching only the files it names. Open a draft PR into ${base}, never into main.`;
 }
 
 function startTask({ briefPath, branch, base, dryRun }) {
@@ -107,7 +120,7 @@ function startTask({ briefPath, branch, base, dryRun }) {
   } else {
     for (const [command, args] of commands) run(command, args);
   }
-  console.log('\nPrompt to paste into Codex:');
+  console.log('\nPrompt for the agent (paste it into a Claude Code session started on this branch):');
   console.log(promptFor(briefPath, base));
 }
 
@@ -116,10 +129,13 @@ function finishTask({ title, branch, currentBranch, base, dryRun }) {
   const commitBody = run('git', ['log', '-1', '--format=%b'], { capture: true });
   if (!commitBody) throw new Error('The last commit has no body to use as the PR self-report.');
   const prBody = `## What changed\n\n${title}\n\n## Self-report\n\n${commitBody}`;
+  // The boards checks CI runs fast, in the order a failure is easiest to read; the smoke test is CI's.
   const checks = [
-    ['node', ['tools/build-boards.js', '--check']],
-    ['node', ['tools/ci/syntax.js']],
     ['node', ['tools/boards/lint-items.mjs']],
+    ['node', ['tools/build-boards.js', '--check']],
+    ['node', ['tools/ci/boards-plan.test.js']],
+    ['node', ['tools/ci/syntax.js']],
+    ['node', ['tools/ci/vault.js']],
   ];
   const publish = [
     ['git', ['push', '--set-upstream', 'origin', branch]],
