@@ -30,7 +30,9 @@ gone); T-09's `home.when` out; `figures: false` on the settings page; the exam n
 1. **The October PRs** (`ENGINE_PLAN.md` section 6): #87 (perio notes and blueprint: its one fix from
    `reviews/session-7.md`), #103, #104, #106 (facts: `check-quotes.mjs --dir` and one verifier pass), #110, #111, #94, #98,
    #99 (their fixes from `reviews/session-7b.md`). Each brings `claude/boards-hub` in by a merge and reruns the build.
-   Merging into this branch: Sam's OK per PR (Session 7b), or a standing OK if Sam gives one.
+   Merging into this branch: **a standing OK** (Sam, 2026-12-05: "Standing merge is good"): when CI is green, the session
+   that opened a PR into `claude/boards-hub` merges it (a merge commit, not a squash, when it brings `main` in). `main`
+   and PR #70 still wait for Sam's "merge".
 2. **T-20** (finish medcx: #91), **T-18** (pharm items), **T-19** (perio items; needs #87): one unit a session.
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks): endo and
    anes first (their facts exist), opath and rad after the image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and

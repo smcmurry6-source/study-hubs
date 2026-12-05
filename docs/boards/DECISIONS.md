@@ -94,3 +94,6 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   (`research/ada-oral-health-topics.md`); each key still traces to the primary source the topic page summarizes.
 - Dropped: the class's spring courses (`BUILD_SPEC.md` 10, question 1): with one release, the build order changes
   nothing students get.
+- **A standing OK to merge into `claude/boards-hub`** (Sam: "Standing merge is good"): a PR into this branch merges when
+  its CI is green, without asking (Session 7b's per-PR OK is lifted). Use a merge commit for a PR that brings `main` in,
+  so the next merge of `main` finds the right base. `main`, and PR #70 (the launch), still need Sam's "merge".
