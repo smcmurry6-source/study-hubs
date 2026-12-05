@@ -31,6 +31,8 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
 - **Start at** `docs/boards/NEXT.md` on that branch (the handoff), then `docs/boards/DECISIONS.md` (Sam's boards
   decisions) and `docs/boards/PLAN_V2.md` (the plan Sam approved on 2026-10-11).
 - **Branches and PRs:** branch from `claude/boards-hub` and open the PR into `claude/boards-hub`, never into `main`.
+  It merges once its CI is green, without asking (Sam's standing OK, 2026-12-05; a merge commit when it brings `main`
+  in); PR #70, the launch, still waits for Sam's "merge".
   A task brief is `docs/boards/tasks/T-NN.md`; touch only the files your brief names.
 - **Checks**, on top of the repo's: `node tools/boards/lint-items.mjs` on the item files you changed; every fact id
   you cite exists in `src/boards/facts/`; `node tools/build-boards.js --check` (the content matches its sources, laid out
