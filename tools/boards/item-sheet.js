@@ -1,9 +1,13 @@
 #!/usr/bin/env node
-// Compact review sheet for a unit's question items and the facts they cite.
+// Compact review sheet for a unit's question items and the facts they cite: what a human reviewer (Sam's spot check
+// of 10 items a unit) or a fresh-context checker reads.
 //
-//   node tools/boards/item-sheet.js <unit> [--ids a,b] [--changed-since <git ref>]
+//   node tools/boards/item-sheet.js <unit> [--ids a,b] [--changed-since <git ref>] [--sample <n> [--seed <text>]]
 //       [--items <file>] [--out <dir>]
-//   Writes <dir>/<unit>.md, or numbered files of 20 items for large units.
+//   Writes <dir>/<unit>.md, or numbered files of 20 items for large units (default dir: .cache/item-sheet/<unit>/).
+//   Under each item: its fact ids with their status; every cited fact is printed once, in full, in the file's
+//   "Facts" appendix (claim, status, risk, conditions, stem names, every quote and its source).
+//   --sample <n> picks n items at random, the same ones every time for the same --seed (default: the unit's id).
 'use strict';
 
 const fs = require('node:fs');
@@ -12,7 +16,7 @@ const { execFileSync, spawnSync } = require('node:child_process');
 const { createRequire } = require('node:module');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const usage = 'usage: node tools/boards/item-sheet.js <unit> [--ids a,b] [--changed-since <git ref>] [--items <file>] [--out <dir>]';
+const usage = 'usage: node tools/boards/item-sheet.js <unit> [--ids a,b] [--changed-since <git ref>] [--sample <n> [--seed <text>]] [--items <file>] [--out <dir>]';
 
 function parseArgs(argv) {
   const options = {};
@@ -25,13 +29,15 @@ function parseArgs(argv) {
     }
     if (arg.startsWith('--')) {
       const key = arg.slice(2);
-      if (!['ids', 'changed-since', 'items', 'out'].includes(key)) throw new Error(`unknown option: ${arg}`);
+      if (!['ids', 'changed-since', 'sample', 'seed', 'items', 'out'].includes(key)) throw new Error(`unknown option: ${arg}`);
       if (i + 1 >= argv.length || argv[i + 1].startsWith('--')) throw new Error(`${arg} needs a value`);
       options[key] = argv[++i];
     } else if (!unit) unit = arg;
     else throw new Error(`unexpected argument: ${arg}`);
   }
   if (!unit) throw new Error(usage);
+  if (options.sample !== undefined && !/^[1-9]\d*$/.test(options.sample)) throw new Error('--sample needs a positive whole number');
+  if (options.seed !== undefined && options.sample === undefined) throw new Error('--seed goes with --sample');
   if (!/^[a-z0-9][a-z0-9_-]*$/i.test(unit)) throw new Error(`invalid unit name: ${unit}`);
   return { unit, options };
 }
@@ -106,7 +112,8 @@ function formatValue(value) {
 }
 
 function tagsFor(item) {
-  const keys = ['lec', 'exam', 'ov', 'cc', 'cc2', 'fk', 'fk2', 'cog', 'diff', 'phase', 'concept', 'sec'];
+  // exam and ov are left out: boards is INBDE only (2026-11-26) and the outline version doesn't help a reviewer.
+  const keys = ['lec', 'cc', 'cc2', 'fk', 'fk2', 'cog', 'diff', 'phase', 'fmt', 'concept', 'sec'];
   const tags = keys.filter(key => item[key] !== undefined && item[key] !== null && item[key] !== '')
     .map(key => `${key}=${formatValue(item[key])}`);
   if (item.tags !== undefined && item.tags !== null && item.tags !== '') tags.unshift(`tags=${formatValue(item.tags)}`);
@@ -133,19 +140,16 @@ function choiceLabel(index) {
   return label;
 }
 
-function explanationSentences(text) {
-  if (!text || !text.trim()) return [];
-  const marker = '\uE000';
-  const protectedText = text
-    .replace(/\b(?:e\.g|i\.e|Mr|Mrs|Ms|Dr|Prof|vs|etc)\./gi, value => value.replace(/\./g, marker))
-    .replace(/\b(?:[A-Z]\.){2,}/g, value => value.replace(/\./g, marker))
-    .replace(/(\d)\.(\d)/g, `$1${marker}$2`);
-  return protectedText.split(/(?<=[.!?])\s+/).map(s => s.replaceAll(marker, '.').trim()).filter(Boolean);
+function hasText(value) {
+  if (value === undefined || value === null) return false;
+  if (Array.isArray(value)) return value.some(hasText);
+  return String(value).trim() !== '';
 }
 
-function renderItem(item, factsDb, caseDef) {
+// Citations live in the item's refs (BUILD_SPEC 4.3), not inline in the explanation, so the flags are about the refs.
+function renderItem(item, factsDb, caseDef, cited) {
   let flags = 0;
-  const flag = message => { flags++; return `!! ${message}\n`; };
+  const flag = message => { flags++; return `!! ${message}`; };
   const lines = [`## ${item.id}`, '', `**Type:** ${item.type || '—'}  `, `**Tags:** ${tagsFor(item)}`, ''];
   if (!caseDef && item.pbox) lines.push(...boxLines(item.pbox), '');
   lines.push(`**Stem:** ${item.stem || '—'}`, '');
@@ -160,43 +164,91 @@ function renderItem(item, factsDb, caseDef) {
     lines.push(`- ${label}. ${choice}${keyMark}`);
     const reason = typeof why[index] === 'string' ? why[index].trim() : '';
     lines.push(`  Why: ${reason || '—'}`);
-    if (!reason) lines.push(flag(`Choice ${label} has an empty why line.`).trimEnd());
+    if (!reason) lines.push(flag(`Choice ${label} has an empty why line.`));
   });
-  if (answer < 0 && choices.length) lines.push(flag('Key answer index is missing or invalid.').trimEnd());
-  if (longest) lines.push(flag(`Key choice ${choiceLabel(answer)} is the longest choice (${lengths[answer]} characters).`).trimEnd());
+  if (why.length !== choices.length) lines.push(flag(`${why.length} why ${why.length === 1 ? 'line' : 'lines'} for ${choices.length} choices.`));
+  if (answer < 0 && choices.length) lines.push(flag('Key answer index is missing or invalid.'));
+  if (longest) lines.push(flag(`Key choice ${choiceLabel(answer)} is the longest choice (${lengths[answer]} characters).`));
   lines.push('', `**Cue:** ${item.cue || '—'}`, '', `**Explanation:** ${item.ex || '—'}`);
-  const refs = Array.isArray(item.refs) ? item.refs : [];
-  explanationSentences(item.ex || '').forEach((sentence, index) => {
-    const inlineIds = [...sentence.matchAll(/\b([A-Z]{1,6}-\d+)\b/g)].map(match => match[1]);
-    if (!inlineIds.length) lines.push(flag(`Explanation sentence ${index + 1} has no inline fact citation.`).trimEnd());
-    else for (const id of inlineIds) if (!refs.includes(id)) lines.push(flag(`Explanation sentence ${index + 1} mentions ${id}, which is not listed in refs.`).trimEnd());
-  });
 
-  lines.push('', '**Facts:**');
-  if (!refs.length) lines.push('- None cited.');
-  for (const id of [...new Set(refs)]) {
+  const refs = [...new Set(Array.isArray(item.refs) ? item.refs : [])];
+  for (const id of new Set([...String(item.ex || '').matchAll(/\b([A-Z]{1,6}-\d+)\b/g)].map(match => match[1]))) {
+    if (!refs.includes(id)) lines.push(flag(`The explanation names ${id}, which is not in refs.`));
+  }
+  const shown = refs.map(id => {
     const fact = factsDb.facts.get(id);
-    if (!fact) {
-      lines.push(`- **${id}** — MISSING`);
-      lines.push(flag(`Cited fact ${id} is missing.`).trimEnd());
-      continue;
-    }
-    lines.push(`- **${id}:** ${fact.claim || 'No statement recorded.'}`);
-    lines.push(`  Conditions: ${fact.conditions || '—'}`);
-    if (fact.status !== 'verified') lines.push(flag(`Cited fact ${id} has status ${fact.status || 'missing'}, not verified.`).trimEnd());
-    const cites = Array.isArray(fact.cites) ? fact.cites : [];
-    if (!cites.length) lines.push('  - No source citations recorded.');
-    for (const cite of cites) {
-      const source = factsDb.sources[cite.src] || {};
-      const sourceTitle = source.title || cite.src || 'Unknown source';
-      const sourceUrl = source.url || 'URL not recorded';
-      lines.push(`  - Source: ${sourceTitle} — ${sourceUrl}${cite.loc ? ` (${cite.loc})` : ''}`);
-      if (cite.quote) lines.push(`    > ${cite.quote}`);
-      else lines.push('    > [No verbatim quote recorded]');
-      if (!factsDb.sources[cite.src]) lines.push(flag(`Source ${cite.src || '(unknown)'} for fact ${id} is missing from sources.json.`).trimEnd());
-    }
+    if (!fact) return `${id} (MISSING)`;
+    cited.add(id);
+    return `${id} (${[fact.status || 'no status', fact.risk ? `${fact.risk} risk` : ''].filter(Boolean).join(', ')})`;
+  });
+  lines.push('', `**Facts:** ${shown.length ? shown.join(' · ') : 'none cited'}`);
+  if (!refs.length) lines.push(flag('No facts cited in refs.'));
+  for (const id of refs) {
+    const fact = factsDb.facts.get(id);
+    if (!fact) lines.push(flag(`Cited fact ${id} is missing.`));
+    else if (fact.status === 'unverified') lines.push(flag(`Cited fact ${id} is unverified (never key an item on it).`));
+  }
+  const known = refs.map(id => factsDb.facts.get(id)).filter(Boolean);
+  if (known.length && !known.some(fact => fact.status === 'verified')) {
+    lines.push(flag(`None of its facts is verified (${known.map(fact => `${fact.id} ${fact.status || 'no status'}`).join(', ')}).`));
   }
   return { markdown: lines.join('\n') + '\n', flags };
+}
+
+// Every cited fact once, in full (never truncated), then every source once: the same title and URL used to follow
+// each quote, which made the source lines the biggest part of a sheet.
+function renderFacts(ids, factsDb) {
+  if (!ids.length) return [];
+  const lines = ['# Facts', ''], sourceNo = new Map();
+  const label = key => {
+    if (!sourceNo.has(key)) sourceNo.set(key, sourceNo.size + 1);
+    return `S${sourceNo.get(key)}`;
+  };
+  for (const id of [...ids].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))) {
+    const fact = factsDb.facts.get(id);
+    lines.push(`### ${id} · ${fact.status || 'no status'}${fact.risk ? ` · ${fact.risk} risk` : ''}`, '', `${fact.claim || 'No claim recorded.'}`, '');
+    if (hasText(fact.conditions)) lines.push(`Conditions: ${formatValue(fact.conditions)}`);
+    if (hasText(fact.stem_names)) lines.push(`The stem must name: ${formatValue(fact.stem_names)}`);
+    if (hasText(fact.conditions) || hasText(fact.stem_names)) lines.push('');
+    const cites = Array.isArray(fact.cites) ? fact.cites : [];
+    if (!cites.length) lines.push('- No source citations recorded.');
+    for (const cite of cites) {
+      const where = `[${label(cite.src || '(unknown)')}]${cite.loc ? ` ${cite.loc}` : ''}`;
+      lines.push(`- ${where}: ${cite.quote ? `"${cite.quote}"` : '[no verbatim quote recorded]'}`);
+    }
+    lines.push('');
+  }
+  lines.push('# Sources', '');
+  for (const [key, n] of sourceNo) {
+    const source = factsDb.sources[key];
+    if (!source) lines.push(`- [S${n}] ${key} !! not in sources.json`);
+    else lines.push(`- [S${n}] ${source.title || key}${source.org ? ` (${source.org})` : ''}, ${source.url || 'URL not recorded'}`);
+  }
+  lines.push('');
+  return lines;
+}
+
+// A small seeded generator, so --sample picks the same items for the same seed on every machine.
+function seededRandom(seed) {
+  let h = 2166136261;
+  for (const ch of String(seed)) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
+  return () => {
+    h = (h + 0x6D2B79F5) >>> 0;
+    let t = h;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function sampleItems(items, n, seed) {
+  const random = seededRandom(seed), pool = items.slice();
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const picked = new Set(pool.slice(0, n).map(item => item.id));
+  return items.filter(item => picked.has(item.id));
 }
 
 function buildBlocks(items, cases) {
@@ -250,6 +302,8 @@ function main() {
     });
   }
 
+  if (options.sample) items = sampleItems(items, Number(options.sample), options.seed || unit);
+
   const includedIds = new Set(items.map(item => item.id));
   const cases = current.cases.filter(caseDef => (caseDef.items || []).some(id => includedIds.has(id)) || items.some(item => item.case === caseDef.id));
   const blocks = buildBlocks(items, cases);
@@ -280,16 +334,19 @@ function main() {
     const itemCount = chunk.reduce((sum, block) => sum + block.items.length, 0);
     const first = chunks.slice(0, index).reduce((sum, prior) => sum + prior.reduce((n, block) => n + block.items.length, 0), 0) + 1;
     const last = first + itemCount - 1;
-    const lines = [`# ${unit} item review${totalItems > 20 ? ` (${first}-${last})` : ''}`, ''];
+    const title = options.sample ? `${unit} spot check, ${totalItems} of the unit's items (seed ${options.seed || unit})` : `${unit} item review`;
+    const lines = [`# ${title}${totalItems > 20 ? ` (${first}-${last})` : ''}`, ''];
+    const cited = new Set();
     for (const block of chunk) {
       if (block.caseDef) lines.push(`## Case box: ${block.caseDef.id}`, '', ...boxLines(block.caseDef.box), '');
       for (const item of block.items) {
-        const rendered = renderItem(item, factsDb, block.caseDef);
+        const rendered = renderItem(item, factsDb, block.caseDef, cited);
         count += rendered.flags;
         lines.push(rendered.markdown.trimEnd(), '');
       }
     }
-    lines.push(`Summary: ${itemCount} ${itemCount === 1 ? 'item' : 'items'}; ${count} review flags.`, '');
+    lines.push(`Summary: ${itemCount} ${itemCount === 1 ? 'item' : 'items'}; ${count} review flags; ${cited.size} ${cited.size === 1 ? 'fact' : 'facts'} below.`, '');
+    lines.push(...renderFacts([...cited], factsDb));
     const filename = totalItems > 20 ? `${unit}-${String(index + 1).padStart(2, '0')}.md` : `${unit}.md`;
     fs.writeFileSync(path.join(outputDir, filename), lines.join('\n'));
     filenames.push(filename);
