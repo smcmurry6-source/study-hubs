@@ -25,11 +25,37 @@ gone); T-09's `home.when` out; `figures: false` on the settings page; the exam n
 4.3 (level shares), 4.8 (the image record) and 8.3 (the single launch); the ADA's Oral Health Topics mapped in
 `research/ada-oral-health-topics.md`; briefs T-18 to T-21.
 
+**Landed 2026-12-05, the October tooling** (launch step 3's tooling half; one PR from `claude/boards-october-tooling`,
+which merged #111, #110, #94, #98 and #99 with their commits, then their fixes from `reviews/session-7b.md`):
+
+- **#111** (T-05): the plan core clears a final-review mark when a plan runs while the item is below the last step
+  (`finalClear`), with the climb-back test Session 7b asked for. Its old generated page was dropped (the settings page is
+  hand-written since T-07). T-12 carries the core into `widget/plan.js`, and its brief now also drops the mark on a miss
+  in the answer path.
+- **#110**: the Deep notes' "rampant caries, often called meth mouth" (pharm), and the Session 7 history notes.
+- **#94, the review sheets**: `node tools/boards/item-sheet.js <unit>` (default output `.cache/item-sheet/<unit>/`):
+  under each item its fact ids and their status; every cited fact once per file, in full, in a Facts appendix with a
+  numbered Sources list; flags for a missing or unverified ref, an item with no verified ref, a why-line count that
+  doesn't match, an empty why line and a key that is the longest choice. On #91's 60 medcx items: 129 flags became 8 and
+  298 KB became 230 KB (the review's 120 KB target can't be met without cutting claims or quotes, which it also forbids).
+  **For Sam's spot check:** `node tools/boards/item-sheet.js <unit> --sample 10` (the same 10 every time; `--seed` for
+  another draw): one file, about 40 KB.
+- **#98, the task helper**: below ("Starting a brief on Sam's computer").
+- **#99, the checker**, for the Claude-only loop, no key needed:
+  `node tools/boards/check-items.mjs --unit <unit> --passes 2` (or `--ids <changed>` for stage 4b) runs `lint-items`
+  first, then writes batches of about 10 and one `prompt-*.md` per batch to `.cache/boards-check/<unit>-<run>/`; give each
+  prompt to its own fresh-context checker agent (it reads only its batch and writes only its verdicts file), then
+  `node tools/boards/check-items.mjs --collect <dir>` validates and merges the verdicts into `summary.json` (keep that in
+  the PR, under `docs/boards/verify/`). `--bench` does the same on the run-1 benchmark and now scores "flagged the planted
+  defect" apart from "flagged anything". With `OPENROUTER_API_KEY` and a `--model` OpenRouter lists, it sends the batches
+  to that model itself (no default model; the id is checked against OpenRouter's list first).
+- CI's fast job runs the checker, item sheet and task helper tests ("Boards tools").
+
 **Next (each one PR into `claude/boards-hub`; sessions on different units can run at once):**
 
 1. **The October PRs** (`ENGINE_PLAN.md` section 6): #87 (perio notes and blueprint: its one fix from
-   `reviews/session-7.md`), #103, #104, #106 (facts: `check-quotes.mjs --dir` and one verifier pass), #110, #111, #94, #98,
-   #99 (their fixes from `reviews/session-7b.md`). Each brings `claude/boards-hub` in by a merge and reruns the build.
+   `reviews/session-7.md`), #103, #104, #106 (facts: `check-quotes.mjs --dir` and one verifier pass). (#110, #111, #94,
+   #98 and #99 landed 2026-12-05, above.) Each brings `claude/boards-hub` in by a merge and reruns the build.
    Merging into this branch: **a standing OK** (Sam, 2026-12-05: "Standing merge is good"): when CI is green, the session
    that opened a PR into `claude/boards-hub` merges it (a merge commit, not a squash, when it brings `main` in). `main`
    and PR #70 still wait for Sam's "merge".
@@ -39,7 +65,7 @@ gone); T-09's `home.when` out; `figures: false` on the settings page; the exam n
    perio grow to 84.
 4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
    is in), then **Chairside**: T-16 (with #95 and #101) and T-17.
-5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets.
+5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.
 6. **T-15, the wiring**, last (the art shown to Sam first): `hubs.js`, `sw.js` (with `facts.json`), `widget/ranks.js`,
    `review/`, `tools/publish-recap.js`, the budgets, Ask Timmy's exam note, the About page (the hub, Chairside, its source
    chips, EXCEPT / NOT / LEAST, and the line that the hub isn't affiliated with the ADA or the JCNDE and is written with AI
