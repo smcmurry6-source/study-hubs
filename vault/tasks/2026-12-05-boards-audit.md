@@ -1,11 +1,11 @@
 ---
 type: task
-status: blocked
+status: in-progress
 hub: boards
 created: 2026-12-05
 requested-by: Sam
 due:
-waiting-on: Sam picks which proposals become work (the questions at the end)
+waiting-on:
 agent: Claude Code
 pr:
 ---
@@ -150,7 +150,7 @@ proposal Sam can approve, change or drop.
     (site evaluation, section 7). On the About page and the hub's Home.
 18. **A handover page** (site evaluation, section 7): boards will outlast the courses that fund Sam's attention now.
 
-## Proposed launch, after Review of Systems (Mock 2 is Thu Dec 10)
+## The first proposal (superseded: Sam chose all three units at once, below)
 
 **A first release with one unit, live before spring term starts (Mon Jan 4, 2027),** earlier in the break if the art and
 the checking go quickly. In order:
@@ -168,24 +168,73 @@ Not at launch: T-12 (the engine's 1/2/4/7-day review works until it lands; aim f
 published), Chairside T-16 and T-17 (after three units: the arcades took about 1% of study minutes on past hubs, so the
 bank and notes come first, as `BUILD_SPEC.md` 8.2 already ordered).
 
-## Done when (Sam picks; unticked means not decided)
+## Sam's answers (2026-12-05)
 
-- [ ] Sam answers the questions below.
+**"merge, launch all at once. yes to all other recomendations"** ([decisions](../decisions.md)). Read as:
+
+1. **Launch all at once:** the first release goes live with all three release-1 units (medcx, pharm, perio) together,
+   each with its notes, questions and cases, not medcx first. The launch moves from "before Jan 4" to when the third unit
+   passes its checks (aim: February 2027, before spring break on March 8; an estimate).
+2. **Formats:** INBDE formats only. `core.json`'s `"itemStyle": "inbde"` (on `main` from this note's second PR) skips the
+   special-format minimums and fails true/false, two-statement, numbered-statement and "which is false" items.
+3. **Exam window:** "INBDE · Aug–Oct 2028 (expected)", and the page stays up through October 2028.
+4. **Order:** U17 (infection control), U18 (behavioral science, ethics, practice management) and U19 (research,
+   biostatistics, community health) move up to the spring and summer of 2027.
+5. **Pipeline:** Claude-only is the standing mode: fresh-context checker agents (two passes on high-risk items), code
+   checks first, Sam's 10-item spot check per unit.
+6. **Chairside:** after the three units are live.
+7. **Spring courses:** not answered yet (it was a question, not a recommendation). Ask again when the unit order after
+   U17-U19 is set.
+
+And the other proposals: at least 20% of each unit's items at cognitive level 3 (reasoning) and at most 20% at level 1
+(the project's target; JCNDE publishes no shares), an image license record before U5 and U6, the ADA topics map, a
+database backup, a recovery code, the not-affiliated line and a handover page.
+
+## The launch, all at once (each step one PR)
+
+1. [x] Sam's answers recorded, and the `"itemStyle": "inbde"` check on `main` (this note's second PR).
+2. [ ] `main` into `claude/boards-hub`, with the boards side: T-08's levels and `"hy": false`, T-09's `home.when` out,
+   `"itemStyle": "inbde"` and the new exam note in the converter, `docs/boards/` brought up to date (`DECISIONS.md`,
+   `NEXT.md`, `PLAN_V2.md`'s pipeline, `BUILD_SPEC.md` 4.3's level shares and 8.3's order and dates, the briefs T-08 to
+   T-11 and T-13 marked done), the ADA topics map in `docs/boards/research/`, and PR #70's title without ADEX.
+3. [ ] The October PRs finished as `ENGINE_PLAN.md` section 6 says: #87 (perio notes, its one fix), #103, #104 and #106
+   (quote check and a verifier pass), #110, #111, #94, #98 and #99.
+4. [ ] medcx (#91, T-06): reasoning-level rewrites to the shares above, the leftover `exam` fields out, stage 4b (two
+   fresh checker passes on every changed item), `checked` set. The 20 verified benchmark items move into their units with
+   new ids if they still pass.
+5. [ ] pharm items (T-18): 60 items, about 27 in 7 cases, from the merged blueprint, through stages 3 to 5 and 4b.
+6. [ ] perio items (T-19): 60 items, about 30 in 8 cases, from #87's blueprint, the same way.
+7. [ ] Sam's spot check: 10 random items a unit, from the review sheets (#94).
+8. [ ] T-15, trimmed: the art (emblem, masthead, medals, tint; shown to Sam), `hubs.js` (`"exams": []` and the note),
+   `sw.js` (with `facts.json`), `widget/ranks.js`'s names and medal, `review/`, `tools/publish-recap.js`, the budgets, Ask
+   Timmy's exam note (the inbox line), the About page (the hub, its source chips, EXCEPT / NOT / LEAST, and the
+   not-affiliated line), `DEPLOY_NOTES.md` and a changelog line.
+9. [ ] The database backup (the site evaluation's first box), before the class's progress starts building up on boards.
+10. [ ] PR #70 out of draft; Sam says "merge"; the hub is live.
+
+After launch: T-12 (long spaced review, Today's 12, readiness), U17-U19, T-14 (mock case blocks), then Chairside (T-16,
+T-17), the recovery code and the handover page.
+
+## Done when
+
+- [x] Sam answers the questions below (2026-12-05; question 7, the spring courses, still open).
 - [ ] The exam window: `config.EXAM_NOTE`, the hub note, `DECISIONS.md` and the storage plan's page-down date say
       August to October 2028 (finding 1).
 - [ ] ADEX wording out of PR #70's title, the engine task's Goal and #91's items; the fact records' `exam` tags dropped as
       they're next edited (finding 2).
-- [ ] The format rule for boards decided and in `tools/ci/smoke.js` and the rule notes (finding 3).
+- [x] The format rule for boards decided and in `tools/ci/smoke.js` and the rule notes (finding 3; `"itemStyle": "inbde"`,
+      2026-12-05).
 - [ ] A share of reasoning-level items set in `BUILD_SPEC.md` 4.3 and the lint, and #91 meets it (finding 4).
 - [ ] An image record format and the first openly licensed radiographs before U5 and U6 (finding 6).
 - [ ] The unit order and release dates in `BUILD_SPEC.md` 8.3 re-based on the window, with U17-U19 earlier (findings 7-9).
 - [ ] The pipeline decided and written into `PLAN_V2.md` and `NEXT.md` (finding 11).
 - [ ] The ADA topics table in `docs/boards/research/` on the branch, each topic with its unit, CC and primary source to
       read (finding 13).
-- [ ] The launch steps above, each in its own PR; the hub live.
-- [ ] A backup and a recovery code before or soon after launch (findings 15, 16): the site evaluation's boxes.
+- [ ] The launch steps above (all three units at once), each in its own PR; the hub live.
+- [ ] A backup before launch and a recovery code soon after (findings 15, 16): the site evaluation's boxes.
+- [ ] The not-affiliated line on the About page and the hub's Home (finding 17), and a handover page (finding 18).
 
-## Questions for Sam
+## Questions for Sam (answered 2026-12-05, above)
 
 1. **Launch:** a first release with medcx (about 60 to 70 checked questions, 8 cases) and the pharm and medcx notes,
    live before Jan 4, then a unit a month? Or wait for pharm and perio too (late January or February)?
@@ -205,5 +254,8 @@ bank and notes come first, as `BUILD_SPEC.md` 8.2 already ordered).
 - 2026-12-05: written from the audit Sam asked for (Claude Code). Read: the branch's plan, decisions, engine plan, build
   spec and INBDE research, every open boards PR, the tasks and inbox on `main`, the Drive "Boards" folder, UAB's 2026-27
   calendar, the candidate guide's item formats (p. 12) and the ADA's Oral Health Topics index.
+- 2026-12-05: #616 merged. Sam: "merge, launch all at once. yes to all other recomendations". Answers and the launch
+  steps above; `"itemStyle": "inbde"` in `tools/ci/smoke.js`, the rule notes, [decisions](../decisions.md) and the hub
+  note (this note's second PR).
 
 ## Outcome

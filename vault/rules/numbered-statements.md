@@ -9,7 +9,7 @@ tags: [questions]
 Sam's rule, 2026-10-28: **every lecture's questions also include numbered-statement items**: "Which ... are true?" over 4-5
 numbered statements, answered with a combination ("1 and 3 only", "1, 2 and 4"), the format Dr. Givan's Occlusion midterm used
 and the check-ins asked for. Aim for about 3-5 per lecture; CI fails a taught lecture with fewer than 2 (`FORMAT_MIN.numbered` in
-`tools/ci/smoke.js`; archived hubs and perio S1-S5 are exempt, as for the other formats).
+`tools/ci/smoke.js`; archived hubs and perio S1-S5 are exempt, as for the other formats). **A hub with `"itemStyle": "inbde"` in its `core.json` is exempt** (the boards hub; Sam, 2026-12-05): it keeps to the INBDE's own formats, 3 to 5 options and one best answer, so the smoke test skips this minimum and fails a true/false, two-statement, numbered-statement or "which statement is false" item there (`inbdeProblems()`).
 - Build them with Occlusion's `nums(id, lec, src, lead, stmts, truth, wrong, ex, reasons)` (copy `numList()`, `numLabel()` and
   `nums()` into a hub that lacks them; Heme & Endo's were written by hand with `mcq()` and `{fmt:'numbered'}`). `truth` says which
   statements are true, `wrong` gives three wrong combinations, and `reasons` one line per statement, written to read after

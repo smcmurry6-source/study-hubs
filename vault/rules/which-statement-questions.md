@@ -17,7 +17,7 @@ lecture that goes from slides-only to taught.
   and three true.
 - Aim for about 2 of each per lecture; CI fails a taught lecture with fewer than 1 of each (`WHICH_MIN` in
   `tools/ci/smoke.js`). Hubs archived before the rule are exempt (`WHICH_EXEMPT`), and so are lectures already taught then
-  (`WHICH_GRANDFATHERED`: Occlusion's midterm lectures, Heme & Endo Exam 2's Exam 1 Refresher, Perio through Session 9).
+  (`WHICH_GRANDFATHERED`: Occlusion's midterm lectures, Heme & Endo Exam 2's Exam 1 Refresher, Perio through Session 9). **A hub with `"itemStyle": "inbde"` in its `core.json` is exempt** (the boards hub; Sam, 2026-12-05): it keeps to the INBDE's own formats, so neither minimum applies there; a "which statement is true" item is still welcome (an ordinary four-option item), and a "which statement is false" one fails (`inbdeProblems()`): write the negative the INBDE's way, with EXCEPT, NOT or LEAST in capitals.
 - Build them with `which(id, lec, src, stem, pairs, ex, extra)` and `whichf(...)`: `pairs` is four `[statement, why]` rows,
   the key first (Heme & Endo Exam 2 and Occlusion have them; copy them, and `mq()` where a hub lacks it). The choices
   shuffle like any multiple-choice item, and the Question Bank's type filter has both formats.
