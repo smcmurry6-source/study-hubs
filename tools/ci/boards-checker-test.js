@@ -1,7 +1,18 @@
+// The boards checker's parts that need no model and no network: the verdict parser, the benchmark's planted-defect
+// scoring, the run mode without a key, the model-name suggestions, and a --prepare / --collect round trip on the
+// benchmark batches (docs/boards/bench/run1) with canned verdicts standing in for the checker agents.
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+const root = path.resolve(__dirname, '..', '..');
+const script = path.join(root, 'tools', 'boards', 'check-items.mjs');
 
 async function main() {
-  const { parseVerdicts } = await import('../boards/check-items.mjs');
+  const { parseVerdicts, benchmarkRates, closestModels, runMode, PLANTED_CHECKS } = await import('../boards/check-items.mjs');
+
   const canned = [{
     id: 'Q01',
     verdict: 'fix',
@@ -15,7 +26,81 @@ async function main() {
   const reply = '```json\n' + JSON.stringify(canned) + '\n```';
   assert.deepEqual(parseVerdicts(reply, ['Q01']), canned);
   assert.throws(() => parseVerdicts('not JSON', ['Q01']), /no JSON array/);
-  console.log('Boards checker parser passed');
+  assert.throws(() => parseVerdicts(JSON.stringify(canned), ['Q02']), /unexpected verdict id: Q01/);
+
+  // Planted defects: flagging the item is not catching the defect.
+  const key = {
+    S1: { item: 'a', seeded: true, type: 'wrong-key' },
+    S2: { item: 'b', seeded: true, type: 'length-cue' },
+    S3: { item: 'c', seeded: true, type: 'outdated' },
+    C1: { item: 'd', seeded: false, type: null },
+    C2: { item: 'e', seeded: false, type: null },
+  };
+  const issue = (check, severity = 'medium') => ({ check, severity, detail: 'd', suggestion: 's' });
+  const rows = new Map([
+    ['S1', { verdict: 'fix', issues: [issue('style', 'high')] }],          // flagged, but for the wrong thing
+    ['S2', { verdict: 'fix', issues: [issue('giveaway')] }],               // caught
+    ['S3', { verdict: 'pass', issues: [issue('current', 'low')] }],        // a low note on a pass is not a catch
+    ['C1', { verdict: 'pass', issues: [] }],
+    ['C2', { verdict: 'fix', issues: [issue('ambiguity')] }],
+  ]);
+  const rates = benchmarkRates(key, rows);
+  assert.equal(rates.seeded, 3);
+  assert.equal(rates.flagged, 2);
+  assert.equal(rates.planted, 1);
+  assert.deepEqual(rates.byType['wrong-key'], { n: 1, flagged: 1, planted: 0 });
+  assert.deepEqual(rates.byType['length-cue'], { n: 1, flagged: 1, planted: 1 });
+  assert.deepEqual(rates.byType.outdated, { n: 1, flagged: 0, planted: 0 });
+  assert.equal(rates.falseFlags, 1);
+  assert.equal(rates.plantedRate, '33.3%');
+  assert.throws(() => benchmarkRates({ X: { seeded: true, type: 'new-kind' } }, new Map([['X', { verdict: 'fix', issues: [] }]])), /PLANTED_CHECKS/);
+  const benchKey = JSON.parse(fs.readFileSync(path.join(root, 'docs/boards/bench/run1/key.json'), 'utf8'));
+  for (const info of Object.values(benchKey)) if (info.seeded) assert.ok(PLANTED_CHECKS[info.type], 'unmapped planted type ' + info.type);
+
+  assert.equal(runMode({}, {}), 'prepare');
+  assert.equal(runMode({ prepare: true }, { OPENROUTER_API_KEY: 'k' }), 'prepare');
+  assert.equal(runMode({}, { OPENROUTER_API_KEY: 'k' }), 'openrouter');
+  assert.equal(runMode({ 'dry-run': true }, { OPENROUTER_API_KEY: 'k' }), 'dry');
+  assert.equal(runMode({ collect: 'x' }, {}), 'collect');
+  assert.deepEqual(closestModels('qwen/qwen3-32', ['openai/gpt-5', 'qwen/qwen3-32b', 'qwen/qwen3-14b'], 2), ['qwen/qwen3-32b', 'qwen/qwen3-14b']);
+
+  // --prepare with no key, canned agent verdicts, --collect.
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'boards-checker-test-'));
+  const env = { ...process.env };
+  delete env.OPENROUTER_API_KEY;
+  const run = args => spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: 'utf8', env });
+  try {
+    const dir = path.join(out, 'bench');
+    const prepared = run(['--bench', '--passes', '2', '--out', dir]);
+    assert.equal(prepared.status, 0, prepared.stderr || prepared.stdout);
+    assert.match(prepared.stdout, /No OPENROUTER_API_KEY/);
+    const plan = JSON.parse(fs.readFileSync(path.join(dir, 'plan.json'), 'utf8'));
+    assert.ok(plan.batches.some(b => b.pass === 2));
+    for (const b of plan.batches) {
+      const prompt = fs.readFileSync(path.join(dir, b.prompt), 'utf8');
+      assert.ok(prompt.includes(path.join(dir, b.batch)) && prompt.includes(path.join(dir, b.verdicts)), 'prompt ' + b.name + ' names its files');
+      assert.doesNotMatch(prompt, /\{BATCH\}|\{OUT\}/);
+    }
+    const waiting = run(['--collect', dir]);
+    assert.equal(waiting.status, 1);
+    assert.match(waiting.stdout, /Still waiting for: /);
+    for (const b of plan.batches) {
+      const verdicts = b.expected.map(id => benchKey[id].seeded
+        ? { id, verdict: 'fix', issues: [issue(PLANTED_CHECKS[benchKey[id].type][0])] }
+        : { id, verdict: 'pass', issues: [] });
+      fs.writeFileSync(path.join(dir, b.verdicts), JSON.stringify(verdicts));
+    }
+    const collected = run(['--collect', dir]);
+    assert.equal(collected.status, 0, collected.stderr || collected.stdout);
+    assert.match(collected.stdout, /flagged the planted defect: 20\/20 \(100\.0%\)/);
+    const summary = JSON.parse(fs.readFileSync(path.join(dir, 'summary.json'), 'utf8'));
+    assert.equal(summary.complete, true);
+    assert.equal(summary.items.length, 40);
+    assert.equal(summary.benchmarkRates.falseFlags, 0);
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+  console.log('Boards checker passed (parser, planted-defect scoring, no-key prepare and collect)');
 }
 
 main().catch(err => {

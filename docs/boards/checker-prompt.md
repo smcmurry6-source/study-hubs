@@ -2,7 +2,9 @@
 
 Used for every model check of boards items: benchmark run 1 (2026-10-11) and stage 4b re-checks. Replace `{BATCH}`
 with the batch file (made by `tools/boards/bench.mjs build|render`) and `{OUT}` with the verdicts path. The checker
-gets nothing else: no repo, no web, no writer context. A scripted OpenRouter checker should send the same text.
+gets nothing else: no repo, no web, no writer context. `node tools/boards/check-items.mjs --unit <unit> [--passes 2]`
+renders the batches and fills this in once per checker agent (`prompt-*.md`), and `--collect <dir>` merges their verdicts;
+with an OpenRouter key it can send the same text to a non-Anthropic model itself.
 
 ---
 

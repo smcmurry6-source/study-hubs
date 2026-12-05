@@ -1,6 +1,16 @@
 #!/usr/bin/env node
-// Scripted adversarial checker for Boards Hub questions. It uses the prompt in
-// docs/boards/checker-prompt.md and bench.mjs render so item formatting stays shared.
+// The boards adversarial checker's batches and verdicts (PLAN_V2 item 4), with the prompt in
+// docs/boards/checker-prompt.md and bench.mjs render, so item formatting stays shared.
+//
+// The standing pipeline is Claude-only (Sam, 2026-12-05), so the main use needs no key and calls no model:
+//   --prepare   runs the code checks (lint-items) first, then renders batches of about 10 items (case sets kept
+//               together) with a filled-in prompt for each: one fresh-context Claude checker agent per prompt file,
+//               which reads only its batch and writes its verdicts file. --passes 2 adds a second, reshuffled batch
+//               for every item citing a high-risk fact. Without OPENROUTER_API_KEY this is what a run does.
+//   --collect   reads those verdict files, validates each against its batch, merges the passes (a union of issues,
+//               the worst verdict) and writes summary.json; on the benchmark it also scores the planted defects.
+// With OPENROUTER_API_KEY set and a --model that OpenRouter lists, it can instead send each batch to a non-Anthropic
+// model itself (the cross-family checker PLAN_V2 hoped for; no key has been set so far).
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -15,7 +25,20 @@ const BENCH = path.join(ROOT, 'tools/boards/bench.mjs');
 const PROMPT_FILE = path.join(ROOT, 'docs/boards/checker-prompt.md');
 const RUN1 = path.join(ROOT, 'docs/boards/bench/run1');
 const FACTS_DIR = path.join(ROOT, 'src/boards/facts');
-const DEFAULT_MODEL = 'qwen/qwen3.8-flash';
+const OPENROUTER_MODELS = 'https://openrouter.ai/api/v1/models';
+
+// What counts as catching a planted defect on the benchmark (docs/boards/bench/run1/key.json's `type`): the checker
+// must flag the item (fix or reject) with a medium or high issue in one of these checks, the categories of
+// checker-prompt.md. REPORT.md counted "caught for the planted defect" by hand; this is the scripted proxy, so read
+// the per-type lines before trusting a number (A06 in run 1 was flagged under `key` for a side effect of its seed).
+export const PLANTED_CHECKS = {
+  'wrong-key': ['key'],
+  'defensible-distractor': ['distractor', 'ambiguity'],
+  'missing-qualifier': ['ambiguity', 'key', 'current', 'rationale'],
+  'rationale-contradicts-key': ['rationale'],
+  'length-cue': ['giveaway'],
+  'outdated': ['current'],
+};
 const CHECKS = new Set(['key', 'distractor', 'current', 'giveaway', 'ambiguity', 'rationale', 'citation', 'copy', 'style', 'tags']);
 const SEVERITIES = new Set(['high', 'medium', 'low']);
 const VERDICTS = new Set(['pass', 'fix', 'reject']);
@@ -76,29 +99,34 @@ export function parseVerdicts(reply, expectedIds) {
 function helpText() {
   return [
     'Usage:',
-    '  node tools/boards/check-items.mjs --unit <unit> [--ids a,b] [--model <openrouter id>] [--passes 1|2] [--batch 10] [--out <dir>] [--max-usd 2] [--dry-run]',
-    '  node tools/boards/check-items.mjs --bench [--model <openrouter id>] [--passes 1|2] [--batch 10] [--out <dir>] [--max-usd 2] [--dry-run]',
+    '  node tools/boards/check-items.mjs --unit <unit> [--items <file>] [--ids a,b] [--passes 1|2] [--batch 10] [--out <dir>] [--prepare | --dry-run]',
+    '  node tools/boards/check-items.mjs --bench [--passes 1|2] [--batch 10] [--out <dir>] [--prepare | --dry-run]',
+    '  node tools/boards/check-items.mjs --collect <dir>',
+    '  node tools/boards/check-items.mjs --unit <unit> | --bench  --model <openrouter id> [--max-usd 2]   (needs OPENROUTER_API_KEY)',
     '',
     'Options:',
-    '  --unit        Source unit directory under src/boards/units; expects items.js.',
+    '  --unit        Source unit under src/boards/units; reads its items.js (or --items).',
+    '  --items       Another item file for --unit, e.g. a draft (module.exports = { items, cases }).',
     '  --ids         Comma-separated item IDs. Case-set siblings are included for context.',
     '  --bench       Check the planted-error batches from docs/boards/bench/run1.',
-    '  --model       OpenRouter model ID (default: ' + DEFAULT_MODEL + '). Anthropic models are rejected.',
     '  --passes      1 or 2. Pass 2 independently checks items citing high-risk facts.',
-    '  --batch       Maximum items per API request (default: 10; case sets stay together).',
-    '  --out         Output directory (default: docs/boards/verify/<unit-or-bench>-<run>).',
-    '  --max-usd     Stop before another request once usage cost reaches this cap (default: 2).',
-    '  --dry-run     Render requests and print character/token estimates without calling OpenRouter.',
+    '  --batch       Maximum items per batch (default: 10; case sets stay together).',
+    '  --out         Output directory (default: .cache/boards-check/<unit-or-bench>-<run> to prepare, docs/boards/verify/... for OpenRouter).',
+    '  --prepare     Write the batches and a prompt file per checker agent; call no model (the default without a key).',
+    '  --collect     Validate and merge the verdict files the agents wrote into <dir>; write <dir>/summary.json.',
+    '  --model       OpenRouter model ID, checked against OpenRouter\'s list. Anthropic models are rejected.',
+    '  --max-usd     OpenRouter only: stop before another request once usage cost reaches this cap (default: 2).',
+    '  --dry-run     Render the batches and print their size; write and call nothing.',
     '  --help        Show this help.',
     '',
-    'Requires Node 22 and OPENROUTER_API_KEY in the environment for non-dry runs.',
+    'Node 22. Unit runs start with the code checks (tools/boards/lint-items.mjs): fix their errors first, they cost no tokens.',
   ].join('\n');
 }
 
 function parseArgs(argv) {
   const options = {};
-  const booleans = new Set(['help', 'bench', 'dry-run']);
-  const known = new Set(['help', 'bench', 'dry-run', 'unit', 'ids', 'model', 'passes', 'batch', 'out', 'max-usd']);
+  const booleans = new Set(['help', 'bench', 'dry-run', 'prepare']);
+  const known = new Set(['help', 'bench', 'dry-run', 'prepare', 'collect', 'unit', 'items', 'ids', 'model', 'passes', 'batch', 'out', 'max-usd']);
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (!arg.startsWith('--')) throw new Error('unexpected argument: ' + arg);
@@ -111,25 +139,44 @@ function parseArgs(argv) {
   return options;
 }
 
+// Which run this is: collect, dry (sizes only), prepare (batches and prompts for checker agents) or openrouter.
+export function runMode(o, env = process.env) {
+  if (o.collect) return 'collect';
+  if (o['dry-run']) return 'dry';
+  if (o.prepare || !env.OPENROUTER_API_KEY) return 'prepare';
+  return 'openrouter';
+}
+
 function validateOptions(o) {
   if (o.help) return;
+  if (o.collect) {
+    const extra = Object.keys(o).filter(k => k !== 'collect');
+    if (extra.length) throw new Error('--collect <dir> takes no other option (it reads the plan.json --prepare wrote)');
+    return;
+  }
   if (!!o.bench === !!o.unit) throw new Error('choose exactly one of --bench or --unit <unit>');
+  if (o.prepare && o['dry-run']) throw new Error('choose one of --prepare or --dry-run');
   o.passes = o.passes === undefined ? 1 : Number(o.passes);
   o.batch = o.batch === undefined ? 10 : Number(o.batch);
   o['max-usd'] = o['max-usd'] === undefined ? 2 : Number(o['max-usd']);
-  o.model = o.model || DEFAULT_MODEL;
   if (![1, 2].includes(o.passes)) throw new Error('--passes must be 1 or 2');
   if (!Number.isInteger(o.batch) || o.batch < 1) throw new Error('--batch must be a positive integer');
   if (!Number.isFinite(o['max-usd']) || o['max-usd'] < 0) throw new Error('--max-usd must be a nonnegative number');
-  if (/anthropic/i.test(o.model)) throw new Error('--model must name a non-Anthropic model');
+  if (o.model && /anthropic|claude/i.test(o.model)) throw new Error('--model must name a non-Anthropic model (Claude checkers run as agents: use --prepare)');
+  if (runMode(o) === 'openrouter' && !o.model) {
+    throw new Error('--model is required with OPENROUTER_API_KEY: pick one OpenRouter lists (the run checks it), or use --prepare for Claude checker agents');
+  }
   if (o.unit && !/^[a-z0-9][a-z0-9_-]*$/i.test(o.unit)) throw new Error('--unit must be a simple unit name');
-  if (o.bench && o.ids) throw new Error('--ids applies to --unit, not --bench');
+  if (o.bench && (o.ids || o.items)) throw new Error('--ids and --items apply to --unit, not --bench');
 }
 
+// Prepared batches (about 50 KB each, regenerated at will) go to the git-ignored .cache; an OpenRouter run writes only
+// verdicts and a summary, kept with the work in docs/boards/verify. Keep a prepared run's summary.json the same way.
 function outputPath(o) {
   if (o.out) return path.resolve(o.out);
   const run = new Date().toISOString().replace(/[:.]/g, '-').replace('T', '-').replace('Z', '') + '-' + process.pid;
-  return path.join(ROOT, 'docs/boards/verify', (o.unit || 'bench') + '-' + run);
+  const base = runMode(o) === 'prepare' ? '.cache/boards-check' : 'docs/boards/verify';
+  return path.join(ROOT, base, (o.unit || 'bench') + '-' + run);
 }
 
 function prepareOutput(dir) {
@@ -137,8 +184,8 @@ function prepareOutput(dir) {
   fs.mkdirSync(dir, { recursive: true });
 }
 
-function loadUnitData(unit) {
-  const file = path.join(ROOT, 'src/boards/units', unit, 'items.js');
+function loadUnitData(unit, itemsFile) {
+  const file = itemsFile ? path.resolve(itemsFile) : path.join(ROOT, 'src/boards/units', unit, 'items.js');
   if (!fs.existsSync(file)) throw new Error('item file not found: ' + file);
   const data = require(file);
   if (!data || !Array.isArray(data.items) || !Array.isArray(data.cases)) {
@@ -281,8 +328,8 @@ function chunkBenchmarkText(header, groups, maxItems) {
   }));
 }
 
-function buildUnitPlan(unit, idsArg, facts, maxItems) {
-  const { file, data } = loadUnitData(unit);
+function buildUnitPlan(unit, idsArg, facts, maxItems, itemsFile) {
+  const { file, data } = loadUnitData(unit, itemsFile);
   const selected = idsArg ? idsArg.split(',').map(x => x.trim()).filter(Boolean) : data.items.map(x => x.id);
   if (new Set(selected).size !== selected.length) throw new Error('--ids contains duplicate IDs');
   const groups = sourceGroups(data, selected);
@@ -596,21 +643,220 @@ async function runBench(options, state, plan) {
   }
 }
 
-function benchmarkRates(state, plan) {
-  let seeded = 0, seededCaught = 0, clean = 0, falseFlags = 0;
-  const results = new Map([...state.items.values()].map(row => [row.benchmarkId, row]));
-  for (const [id, item] of Object.entries(plan.key)) {
-    const row = results.get(id);
-    if (item.seeded) {
-      seeded++;
-      if (row && row.verdict !== 'pass') seededCaught++;
-    } else {
-      clean++;
-      if (row && row.verdict !== 'pass') falseFlags++;
+// rows: benchmark id (A01...) -> { verdict, issues } (the merged verdict over the passes).
+export function benchmarkRates(key, rows) {
+  const pct = (n, d) => d ? (100 * n / d).toFixed(1) + '%' : 'n/a';
+  const out = { seeded: 0, flagged: 0, planted: 0, clean: 0, falseFlags: 0, missing: [], byType: {} };
+  for (const [id, info] of Object.entries(key)) {
+    const row = rows.get(id);
+    if (!row) { out.missing.push(id); continue; }
+    const flagged = row.verdict !== 'pass';
+    if (!info.seeded) {
+      out.clean++;
+      if (flagged) out.falseFlags++;
+      continue;
+    }
+    const checks = PLANTED_CHECKS[info.type];
+    if (!checks) throw new Error('no checks mapped for planted type "' + info.type + '": add it to PLANTED_CHECKS');
+    const planted = flagged && (row.issues || []).some(issue => checks.includes(issue.check) && issue.severity !== 'low');
+    const t = out.byType[info.type] ||= { n: 0, flagged: 0, planted: 0 };
+    out.seeded++; t.n++;
+    if (flagged) { out.flagged++; t.flagged++; }
+    if (planted) { out.planted++; t.planted++; }
+  }
+  out.flaggedRate = pct(out.flagged, out.seeded);
+  out.plantedRate = pct(out.planted, out.seeded);
+  out.falseFlagRate = pct(out.falseFlags, out.clean);
+  return out;
+}
+
+function stateRows(state) {
+  return new Map([...state.items.values()].map(row => [row.benchmarkId, row]));
+}
+
+function printBenchRates(rates) {
+  const types = Object.entries(rates.byType);
+  console.log('Benchmark, flagged anything: ' + rates.flagged + '/' + rates.seeded + ' seeded items (' + rates.flaggedRate + '): ' +
+    types.map(([t, r]) => t + ' ' + r.flagged + '/' + r.n).join(', '));
+  console.log('Benchmark, flagged the planted defect: ' + rates.planted + '/' + rates.seeded + ' (' + rates.plantedRate + '): ' +
+    types.map(([t, r]) => t + ' ' + r.planted + '/' + r.n).join(', '));
+  console.log('  (a catch is a fix or reject with a medium or high issue in the check its type maps to, PLANTED_CHECKS;' +
+    ' adjudicate the flags by hand, as docs/boards/bench/REPORT.md did, before trusting the number)');
+  console.log('Benchmark, flags on clean items: ' + rates.falseFlags + '/' + rates.clean + ' (' + rates.falseFlagRate +
+    '; each one is a real defect or a false alarm: adjudicate)');
+  if (rates.missing.length) console.log('Benchmark, no verdict for: ' + rates.missing.join(', '));
+}
+
+// The 5 listed ids nearest to a wanted one, for a clear error when --model isn't on OpenRouter's list.
+export function closestModels(wanted, ids, n = 5) {
+  const dist = (a, b) => {
+    const prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      let last = prev[0]; prev[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const here = prev[j];
+        prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, last + (a[i - 1] === b[j - 1] ? 0 : 1));
+        last = here;
+      }
+    }
+    return prev[b.length];
+  };
+  const w = wanted.toLowerCase();
+  return ids.map(id => ({ id, d: dist(w, id.toLowerCase()) - (id.toLowerCase().includes(w.split('/').pop()) ? 5 : 0) }))
+    .sort((a, b) => a.d - b.d || a.id.localeCompare(b.id)).slice(0, n).map(x => x.id);
+}
+
+async function checkModel(model) {
+  let payload;
+  try {
+    const response = await fetch(OPENROUTER_MODELS, { signal: AbortSignal.timeout(30000) });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    payload = await response.json();
+  } catch (err) {
+    throw new Error('could not read OpenRouter\'s model list (' + err.message + '); the run checks --model against it before spending anything');
+  }
+  const models = Array.isArray(payload?.data) ? payload.data : [];
+  const found = models.find(m => m.id === model);
+  if (!found) {
+    throw new Error('OpenRouter does not list --model ' + model + '. Closest: ' + closestModels(model, models.map(m => m.id)).join(', '));
+  }
+  const perMillion = v => Number.isFinite(Number(v)) ? '$' + (Number(v) * 1e6).toFixed(2) : 'unknown';
+  console.log('Model ' + model + ': ' + perMillion(found.pricing?.prompt) + ' per million input tokens, ' +
+    perMillion(found.pricing?.completion) + ' per million output tokens.');
+}
+
+// Code checks first: never spend a checker on what a script can prove (PLAN_V2 item 9).
+function lintFirst(file) {
+  try {
+    execFileSync(process.execPath, [path.join(ROOT, 'tools/boards/lint-items.mjs'), file, '--quiet'], { cwd: ROOT, stdio: 'pipe' });
+  } catch (err) {
+    const detail = [err.stdout, err.stderr].map(x => (x ? String(x).trim() : '')).filter(Boolean).join('\n');
+    throw new Error('the code checks failed on ' + rel(file) + ' (fix these first; they cost no tokens):\n' + detail);
+  }
+}
+
+// Repository-relative when inside it (what a prompt or a committed plan.json should say), absolute otherwise.
+function rel(file) {
+  const r = path.relative(ROOT, path.resolve(file));
+  return !r || r.startsWith('..') || path.isAbsolute(r) ? path.resolve(file) : r.split(path.sep).join('/');
+}
+
+// The checker prompt with its batch and verdicts paths filled in (repository-relative: run the agents from the root).
+function agentPrompt(template, batchFile, verdictsFile) {
+  const tick = String.fromCharCode(96);
+  for (const mark of ['{BATCH}', '{OUT}']) {
+    if (!template.includes(tick + mark + tick)) throw new Error('checker prompt is missing its ' + mark + ' placeholder');
+  }
+  const body = template.slice(template.indexOf('\n---\n') >= 0 ? template.indexOf('\n---\n') + 5 : 0).trim();
+  return body.split(tick + '{BATCH}' + tick).join(tick + rel(batchFile) + tick)
+    .split(tick + '{OUT}' + tick).join(tick + rel(verdictsFile) + tick) + '\n';
+}
+
+function renderTo(outDir, itemsFile, ids, name, seed) {
+  try {
+    execFileSync(process.execPath, [
+      BENCH, 'render', '--items', itemsFile, '--ids', ids.join(','), '--out', outDir, '--name', name, '--rng', String(seed),
+    ], { cwd: ROOT, stdio: 'pipe' });
+  } catch (err) {
+    throw new Error('bench.mjs render failed: ' + (err.stderr ? String(err.stderr).trim() : err.message));
+  }
+  return JSON.parse(fs.readFileSync(path.join(outDir, 'key-' + name + '.json'), 'utf8'));
+}
+
+function writePrompt(outDir, template, entry) {
+  fs.writeFileSync(path.join(outDir, entry.prompt), agentPrompt(template, path.join(outDir, entry.batch), path.join(outDir, entry.verdicts)));
+}
+
+function prepareUnit(options, plan, template, outDir) {
+  const batches = [];
+  const add = (name, pass, ids, seed) => {
+    const key = renderTo(outDir, plan.file, ids, name, seed);
+    const entry = {
+      name, pass, batch: 'batch-' + name + '.md', key: 'key-' + name + '.json', prompt: 'prompt-' + name + '.md',
+      verdicts: 'verdicts-' + name + '.json', items: Object.keys(key).length,
+      // pass 2 counts only the high-risk items it was rendered for; their case siblings come along as context
+      targets: pass === 2 ? Object.values(key).filter(k => k.changed).map(k => k.item) : null,
+    };
+    writePrompt(outDir, template, entry);
+    batches.push(entry);
+  };
+  plan.pass1Chunks.forEach((chunk, i) => add('B' + String(i + 1).padStart(2, '0'), 1, flattenGroups(chunk), 7));
+  if (options.passes === 2) {
+    chunkGroups(plan.pass2Groups, options.batch).forEach((chunk, i) => add('P' + String(i + 1).padStart(2, '0'), 2, flattenGroups(chunk), 11));
+  }
+  return { kind: 'unit', unit: plan.unit, itemsFile: rel(plan.file), highRisk: [...plan.highRiskIds], batches };
+}
+
+function prepareBench(options, plan, template, outDir) {
+  fs.copyFileSync(plan.keyFile, path.join(outDir, 'key.json'));
+  const batches = [];
+  const add = (name, pass, request) => {
+    const entry = {
+      name, pass, batch: 'batch-' + name + '.md', key: 'key.json', prompt: 'prompt-' + name + '.md', verdicts: 'verdicts-' + name + '.json',
+      expected: request.ids, targets: pass === 2 ? request.targetIds : null, items: request.ids.length,
+    };
+    fs.writeFileSync(path.join(outDir, entry.batch), request.text);
+    writePrompt(outDir, template, entry);
+    batches.push(entry);
+  };
+  for (const side of ['A', 'B']) {
+    const batch = plan.batches[side];
+    for (const request of batch.pass1Chunks) add(side + String(request.chunkNumber).padStart(2, '0'), 1, request);
+    if (options.passes === 2) {
+      for (const request of chunkBenchmarkText(batch.pass2Header, batch.pass2Groups, options.batch)) {
+        add(side + 'P' + String(request.chunkNumber).padStart(2, '0'), 2, request);
+      }
     }
   }
-  const pct = (n, d) => d ? (100 * n / d).toFixed(1) + '%' : 'n/a';
-  return { seeded, seededCaught, catchRate: pct(seededCaught, seeded), clean, falseFlags, falseFlagRate: pct(falseFlags, clean) };
+  return { kind: 'bench', highRisk: [...plan.highRiskIds], batches };
+}
+
+function collect(dir) {
+  const outDir = path.resolve(dir);
+  const planFile = path.join(outDir, 'plan.json');
+  if (!fs.existsSync(planFile)) throw new Error('no plan.json in ' + outDir + ' (run --prepare first)');
+  const plan = JSON.parse(fs.readFileSync(planFile, 'utf8'));
+  const state = initialState({ model: 'checker agents (--prepare)', unit: plan.unit, bench: plan.kind === 'bench', passes: plan.passes, batch: plan.batchSize, 'max-usd': 0 }, outDir, '');
+  const highRisk = new Set(plan.highRisk || []);
+  const benchKey = plan.kind === 'bench' ? JSON.parse(fs.readFileSync(path.join(outDir, 'key.json'), 'utf8')) : null;
+  const missing = [], bad = [];
+  for (const b of plan.batches) {
+    const file = path.join(outDir, b.verdicts);
+    if (!fs.existsSync(file)) { missing.push(b.name); continue; }
+    let verdicts;
+    try {
+      if (benchKey) verdicts = parseVerdicts(fs.readFileSync(file, 'utf8'), b.expected);
+      else {
+        const key = JSON.parse(fs.readFileSync(path.join(outDir, b.key), 'utf8'));
+        verdicts = parseVerdicts(fs.readFileSync(file, 'utf8'), Object.keys(key));
+        addRenderedResults(state, { key }, verdicts, b.pass, b.targets, highRisk);
+        continue;
+      }
+    } catch (err) { bad.push(b.name + ': ' + err.message); continue; }
+    const targets = b.targets ? new Set(b.targets) : null;
+    for (const v of verdicts) {
+      if (targets && !targets.has(v.id)) continue;
+      addItemVerdict(state, v.id, v, b.pass, { itemId: benchKey[v.id].item, highRisk: highRisk.has(v.id), benchmarkId: v.id });
+    }
+  }
+  state.complete = !missing.length && !bad.length;
+  if (missing.length) state.stopReason = 'no verdicts file yet for ' + missing.join(', ');
+  if (bad.length) state.stopReason = [state.stopReason, 'unreadable verdicts: ' + bad.join('; ')].filter(Boolean).join('; ');
+  const summary = summaryData(state);
+  delete summary.usage;
+  delete summary.maxUsd;
+  if (benchKey) summary.benchmarkRates = benchmarkRates(benchKey, stateRows(state));
+  writeJson(path.join(outDir, 'summary.json'), summary);
+
+  const rows = summary.items, count = v => rows.filter(r => r.verdict === v).length;
+  const high = rows.filter(r => r.issues.some(i => i.severity === 'high')).length;
+  console.log('Collected ' + (plan.batches.length - missing.length - bad.length) + '/' + plan.batches.length + ' batches: ' +
+    rows.length + ' items, ' + count('pass') + ' pass, ' + count('fix') + ' fix, ' + count('reject') + ' reject; ' +
+    high + ' with a high issue. Wrote ' + rel(path.join(outDir, 'summary.json')) + '.');
+  for (const line of bad) console.log('Unreadable: ' + line);
+  if (missing.length) console.log('Still waiting for: ' + missing.join(', '));
+  if (summary.benchmarkRates) printBenchRates(summary.benchmarkRates);
+  return state.complete;
 }
 
 function printTotals(state) {
@@ -658,20 +904,46 @@ async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help || process.argv.length <= 2) { console.log(helpText()); return; }
   validateOptions(options);
+  const mode = runMode(options);
+  if (mode === 'collect') {
+    if (!collect(options.collect)) process.exitCode = 1;
+    return;
+  }
 
   const promptTemplate = fs.readFileSync(PROMPT_FILE, 'utf8');
   const outDir = outputPath(options);
   const facts = loadFacts();
-  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), options['dry-run'] ? 'boards-checker-dry-' : 'boards-checker-'));
+  const unitPlan = () => {
+    const plan = buildUnitPlan(options.unit, options.ids, facts, options.batch, options.items);
+    if (mode !== 'dry') lintFirst(plan.file);
+    return plan;
+  };
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), mode === 'dry' ? 'boards-checker-dry-' : 'boards-checker-'));
 
   try {
-    if (options['dry-run']) {
+    if (mode === 'dry') {
       if (options.bench) printBenchDryRun(options, readBenchPlan(facts, options.batch), promptTemplate);
-      else printUnitDryRun(options, buildUnitPlan(options.unit, options.ids, facts, options.batch), promptTemplate, tempRoot);
+      else printUnitDryRun(options, unitPlan(), promptTemplate, tempRoot);
       return;
     }
 
-    if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY is not set in the environment');
+    if (mode === 'prepare') {
+      if (!options.prepare) console.log('No OPENROUTER_API_KEY, so this prepares the batches for Claude checker agents (the standing pipeline) and calls no model.');
+      const plan = options.bench ? readBenchPlan(facts, options.batch) : unitPlan();
+      prepareOutput(outDir);
+      const manifest = options.bench ? prepareBench(options, plan, promptTemplate, outDir) : prepareUnit(options, plan, promptTemplate, outDir);
+      Object.assign(manifest, { passes: options.passes, batchSize: options.batch, prepared: new Date().toISOString().slice(0, 10) });
+      writeJson(path.join(outDir, 'plan.json'), manifest);
+      const pass2 = manifest.batches.filter(b => b.pass === 2).length;
+      console.log('Wrote ' + manifest.batches.length + ' batches to ' + rel(outDir) + ' (' + (manifest.batches.length - pass2) + ' first-pass' +
+        (options.passes === 2 ? ', ' + pass2 + ' second-pass for the high-risk items' : '') + ').');
+      console.log('Next: give each prompt-*.md to its own fresh-context checker agent, run from the repository root, with');
+      console.log('no other context (it reads only its batch and writes only its verdicts file). Then:');
+      console.log('  node tools/boards/check-items.mjs --collect ' + rel(outDir));
+      return;
+    }
+
+    await checkModel(options.model);
     prepareOutput(outDir);
     const state = initialState(options, outDir, promptTemplate);
     let plan = null, failure = null;
@@ -680,7 +952,7 @@ async function main() {
         plan = readBenchPlan(facts, options.batch);
         await runBench(options, state, plan);
       } else {
-        plan = buildUnitPlan(options.unit, options.ids, facts, options.batch);
+        plan = unitPlan();
         await runUnit(options, state, plan, tempRoot);
       }
     } catch (err) {
@@ -688,23 +960,14 @@ async function main() {
       state.complete = false;
       state.stopReason = err.message;
     } finally {
-      if (options.bench && plan) {
-        const summary = summaryData(state);
-        summary.benchmarkRates = benchmarkRates(state, plan);
-        writeJson(path.join(outDir, 'summary.json'), summary);
-      } else {
-        writeJson(path.join(outDir, 'summary.json'), summaryData(state));
-      }
+      const summary = summaryData(state);
+      if (options.bench && plan) summary.benchmarkRates = benchmarkRates(plan.key, stateRows(state));
+      writeJson(path.join(outDir, 'summary.json'), summary);
       printTotals(state);
     }
 
     if (failure) throw failure;
-    if (options.bench && state.complete) {
-      const rates = benchmarkRates(state, plan);
-      console.log('Benchmark catch rate: ' + rates.seededCaught + '/' + rates.seeded + ' (' + rates.catchRate + ')');
-      console.log('Benchmark false-flag rate: ' + rates.falseFlags + '/' + rates.clean +
-        ' clean items (' + rates.falseFlagRate + ')');
-    }
+    if (options.bench && state.complete) printBenchRates(benchmarkRates(plan.key, stateRows(state)));
     if (!state.complete) console.log('Stopped: ' + state.stopReason);
     else console.log('Wrote results to ' + outDir);
   } finally {
