@@ -2,7 +2,7 @@
 // Checks tools/after-merge/run.js's plan (what a push needs after it merges) on made-up pushes, with nothing sent
 // anywhere. Run by "Check hubs" (the fast job).   node tools/after-merge/test.js
 'use strict';
-const { plan, checkHub, closedCheckins, closedCheckinsSql, coverFrom } = require('./run.js');
+const { plan, checkHub, closedCheckins, closedCheckinsSql, examEves, examEvesSql, downSql, upSql, coverFrom } = require('./run.js');
 const fails = [];
 const eq = (name, got, want) => { const g = JSON.stringify(got), w = JSON.stringify(want); if (g !== w) fails.push(`${name}: got ${g}, want ${w}`); };
 const ch = (...a) => a.map(s => ({ status: s[0], path: s.slice(2) }));
@@ -55,6 +55,19 @@ p = plan({ ...base, changes: [], added: ['# a comment', '', 'occlusion | Four qu
 eq('changelog', p.changelog, [{ hub: 'occlusion', message: 'Four questions fixed.' }, { hub: 'all', message: 'The bank shows more at a time.' }]);
 eq('changelog warnings', p.warnings.length, 2);
 
+// a hub's page coming down deletes its "Good question?" thumbs (Sam, 2026-11-21); an edit or another deleted file doesn't
+eq('down when a hub page is deleted', plan({ ...base, changes: ch('D hubs/perio/index.html', 'D hubs/perio/content/notes.json', 'D hubs/occlusion/audio/x.mp3') }).down, ['perio']);
+eq('no down for an edited page', plan({ ...base, changes: ch('M hubs/perio/index.html') }).down, []);
+eq('no down for a page not directly in a hub', plan({ ...base, changes: ch('D hubs/perio/old/index.html') }).down, []);
+// the day it came down goes in hubs_down (migration_v95), the first day kept; a page added back takes its row out
+eq('no up for a deleted page', plan({ ...base, changes: ch('D hubs/perio/index.html') }).up, []);
+eq('up when a hub page is added', plan({ ...base, changes: ch('A hubs/perio/index.html', 'M hubs/occlusion/index.html') }).up, ['perio']);
+eq('down records the Central day and keeps the first', /insert into hubs_down \(hub, day\) values \('perio', \(now\(\) at time zone 'America\/Chicago'\)::date\) on conflict \(hub\) do nothing/.test(downSql('perio')), true);
+eq('down still deletes the thumbs', /delete from question_feedback where hub = 'perio'/.test(downSql('perio')), true);
+eq('up deletes the row', upSql('perio'), "delete from hubs_down where hub = 'perio'");
+let threwDown = false; try { downSql("x'; drop table y; --"); } catch (e) { threwDown = true; }
+eq('a hub id with a quote is refused', threwDown, true);
+
 // the closed check-ins follow hubs.js whenever it changes (migration_v86); its every closed exam, live hubs and archived
 eq('checkins when hubs.js changes', plan({ ...base, changes: ch('M hubs.js') }).checkins, true);
 eq('no checkins otherwise', plan({ ...base, changes: ch('M widget/dash.js') }).checkins, false);
@@ -67,6 +80,23 @@ threw = false; try { closedCheckins(undefined); } catch (e) { threw = true; }
 eq('no hubs.js data: nothing is reopened', threw, true);
 eq('the SQL', /values \('hepatobiliary', '2026-09-18'::date\), \('occlusion', '2026-10-21'::date\)/.test(closedCheckinsSql(closedCheckins(hd))), true);
 eq('none closed', closedCheckinsSql([]), 'delete from exam_checkins_closed');
+
+// the exam-eve bosses follow hubs.js's exams too (migration_v97): the day before each live hub's exam, across a month's end
+eq('eves when hubs.js changes', plan({ ...base, changes: ch('M hubs.js') }).eves, true);
+eq('no eves otherwise', plan({ ...base, changes: ch('M widget/eggs.js') }).eves, false);
+const he = { hubs: [{ id: 'review-of-systems', exams: [{ date: '2026-12-03' }, { date: '2026-12-10', eveBoss: 4000 }] }, { id: 'perio', exams: [{ date: '2026-12-01' }, { date: '2026-12-01' }, { date: '2026-12-05', eveBoss: false }] }],
+  archived: [{ id: 'hepatobiliary', exams: [{ date: '2026-12-04' }] }] };
+eq('exam eves', examEves(he), [{ hub: 'perio', day: '2026-11-30', exam: '2026-12-01', hp: null }, { hub: 'review-of-systems', day: '2026-12-02', exam: '2026-12-03', hp: null },
+  { hub: 'review-of-systems', day: '2026-12-09', exam: '2026-12-10', hp: 4000 }]);
+threw = false; try { examEves({ hubs: [{ id: 'perio', exams: [{ date: '2026-12-01', eveBoss: 'lots' }] }] }); } catch (e) { threw = true; }
+eq('an eveBoss that isn\'t an HP is refused', threw, true);
+threw = false; try { examEves({ hubs: [{ id: "x'); drop table y; --", exams: [{ date: '2026-12-01' }] }] }); } catch (e) { threw = true; }
+eq('an odd hub id never reaches the eves\' SQL', threw, true);
+const es = examEvesSql(examEves(he));
+eq('the eves\' SQL: future ones only, a started boss never moved', [/values \('perio', '2026-11-30'::date, '2026-12-01'::date, null::int\)/.test(es), /4000\)/.test(es),
+  /where v\.day >= \(now\(\) at time zone 'America\/Chicago'\)::date/.test(es), /e\.start_id is null and e\.settled_at is null/.test(es), /where eve_bosses\.start_id is null and eve_bosses\.settled_at is null/.test(es)], [true, true, true, true, true]);
+eq('no eves: only the ones to come come out', [/delete from eve_bosses e where e\.day >= \(now\(\) at time zone 'America\/Chicago'\)::date and e\.start_id is null and e\.settled_at is null;/.test(examEvesSql([])), /insert/.test(examEvesSql([]))], [true, false]);
+eq('nothing happens before migration_v97 is applied', [/^do \$eves\$ begin\n  if to_regclass\('public\.eve_bosses'\) is null then raise notice [^;]+; return; end if;/.test(es), /end \$eves\$$/.test(es)], [true, true]);
 
 // a canceled run's push is covered by the next push run: it starts where the last run that wasn't canceled ended
 // (#467's, 2026-11-19: waiting behind #469's, canceled when #472 merged). Commits a < b < c < d on main.

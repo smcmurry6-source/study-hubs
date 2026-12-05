@@ -82,14 +82,30 @@ export const SEASONS = [
 
 /* The rank sets (Sam: "timmy outfit and a decoration only. Do rank only"): one per full rank-up, in the rank's material.
    gtier is the server's global tier (sh_rank: 1 Antique ... 6 Dark Matter of the Handpiece; 7-13 the ModuPro; 14-20 the
-   Loupes). The Handpiece's six are drawn; the later journeys' sets come before anyone reaches them. */
+   Loupes). All twenty are drawn (the later two journeys' fourteen on 2026-11-20, migration_v91). */
 export const RANKS = [
   { gtier: 1, rank: "Antique", outfit: ["rank-antique-outfit", "Brass monocle and bowler", R], yard: ["rank-antique-yard", "Treadle dental engine", R] },
   { gtier: 2, rank: "Bronze", outfit: ["rank-bronze-outfit", "Bronze gladiator helmet", R], yard: ["rank-bronze-yard", "Bronze bell", R] },
   { gtier: 3, rank: "Silver", outfit: ["rank-silver-outfit", "Silver knight's helm", E], yard: ["rank-silver-yard", "Silver trophy cup", E] },
   { gtier: 4, rank: "Gold", outfit: ["rank-gold-outfit", "Golden laurels and toga", E], yard: ["rank-gold-yard", "Golden tooth statue", E] },
   { gtier: 5, rank: "Diamond", outfit: ["rank-diamond-outfit", "Diamond shades and ice cape", L], yard: ["rank-diamond-yard", "Diamond geode", L] },
-  { gtier: 6, rank: "Dark Matter", outfit: ["rank-dark-outfit", "Dark Matter cloak", L], yard: ["rank-dark-yard", "Dark Matter orb", L] }
+  { gtier: 6, rank: "Dark Matter", outfit: ["rank-dark-outfit", "Dark Matter cloak", L], yard: ["rank-dark-yard", "Dark Matter orb", L] },
+  /* the ModuPro (gtier 7-13: Stone to Dark Matter again): the sim lab, a dental material or tool in each rank's material */
+  { gtier: 7, rank: "ModuPro Stone", outfit: ["rank-modu-stone-outfit", "Sculptor's beret and smock", E], yard: ["rank-modu-stone-yard", "Half-carved stone molar", E] },
+  { gtier: 8, rank: "ModuPro Antique", outfit: ["rank-modu-antique-outfit", "Lab visor and brass-buttoned coat", E], yard: ["rank-modu-antique-yard", "Brass articulator", E] },
+  { gtier: 9, rank: "ModuPro Bronze", outfit: ["rank-modu-bronze-outfit", "Foundry cap and casting tongs", E], yard: ["rank-modu-bronze-yard", "Bronze casting machine", E] },
+  { gtier: 10, rank: "ModuPro Silver", outfit: ["rank-modu-silver-outfit", "Head mirror and scrub cap", E], yard: ["rank-modu-silver-yard", "Silver instrument tray", E] },
+  { gtier: 11, rank: "ModuPro Gold", outfit: ["rank-modu-gold-outfit", "Gold crown and velvet cape", L], yard: ["rank-modu-gold-yard", "Golden dental chair", L] },
+  { gtier: 12, rank: "ModuPro Diamond", outfit: ["rank-modu-diamond-outfit", "Crystal face shield and diamond bur", L], yard: ["rank-modu-diamond-yard", "Giant diamond bur", L] },
+  { gtier: 13, rank: "ModuPro Dark Matter", outfit: ["rank-modu-dark-outfit", "Nebula cape and ringed planet", L], yard: ["rank-modu-dark-yard", "Nebula in a bell jar", L] },
+  /* the Loupes (gtier 14-20): light and sight. Timmy wears his loupes, so these outfits keep off his face */
+  { gtier: 14, rank: "Loupes Stone", outfit: ["rank-loupes-stone-outfit", "Explorer's pith helmet", L], yard: ["rank-loupes-stone-yard", "Stone sundial", L] },
+  { gtier: 15, rank: "Loupes Antique", outfit: ["rank-loupes-antique-outfit", "Navigator's tricorn and spyglass", L], yard: ["rank-loupes-antique-yard", "Brass telescope", L] },
+  { gtier: 16, rank: "Loupes Bronze", outfit: ["rank-loupes-bronze-outfit", "Lamplighter's cap and lantern", L], yard: ["rank-loupes-bronze-yard", "Bronze armillary sphere", L] },
+  { gtier: 17, rank: "Loupes Silver", outfit: ["rank-loupes-silver-outfit", "Bobble hat and binoculars", L], yard: ["rank-loupes-silver-yard", "Silver microscope", L] },
+  { gtier: 18, rank: "Loupes Gold", outfit: ["rank-loupes-gold-outfit", "Sun crown and golden sash", L], yard: ["rank-loupes-gold-yard", "Golden lighthouse", L] },
+  { gtier: 19, rank: "Loupes Diamond", outfit: ["rank-loupes-diamond-outfit", "Prism cape", L], yard: ["rank-loupes-diamond-yard", "Crystal prism", L] },
+  { gtier: 20, rank: "Loupes Dark Matter", outfit: ["rank-loupes-dark-outfit", "Constellation robe and crescent moon", L], yard: ["rank-loupes-dark-yard", "Dark Matter observatory", L] }
 ];
 
 /* The year-round collections (Sam, 2026-11-18: "Lets work on timmy outfits and place cosmetics. Go crazy"): eight pieces
@@ -130,7 +146,65 @@ export const COLLECTIONS = [
   { k: "rockshow", n: "Rock show", note: "A record shop, a festival field and a stage with the lights up", items: collection(
     ["record-shop", "Record shop", 6000], ["festival-field", "Festival field", 2400],
     [["band-tee", "Band tee", 120], ["leather-jacket", "Leather jacket", 450], ["electric-guitar", "Electric guitar", 1000]],
-    [["amp-stack", "Amp stack", 400], ["drum-kit", "Drum kit", 1000], ["tour-stage", "Little stage and lights", 2400]]) }
+    [["amp-stack", "Amp stack", 400], ["drum-kit", "Drum kit", 1000], ["tour-stage", "Little stage and lights", 2400]]) },
+  /* five more (Sam, 2026-11-29: "Lets make 5 more collections for timmy"; migration_v104.sql) */
+  { k: "railroad", n: "Railroad", note: "A little depot, a steam train on the viaduct and a crossing bell that rings", items: collection(
+    ["train-depot", "Train depot", 6000], ["mountain-railway", "Mountain railway", 2400],
+    [["conductor-cap", "Conductor's cap", 150], ["engineer-overalls", "Engineer's striped overalls", 350], ["conductor-coat", "Conductor's coat and pocket watch", 900]],
+    [["crossing-signal", "Railroad crossing signal", 400], ["handcar", "Handcar on a track", 900], ["steam-engine", "Little steam engine", 2200]]) },
+  { k: "safari", n: "Safari", note: "Golden grass, a baobab, and giraffes on the skyline at sunset", items: collection(
+    ["safari-lodge", "Safari lodge", 6000], ["golden-savanna", "Golden savanna", 2400],
+    [["safari-camera", "Safari camera", 150], ["bush-hat", "Bush hat", 300], ["lion-mane", "Lion mane hood", 900]],
+    [["watering-hole", "Watering hole", 400], ["safari-jeep", "Safari jeep", 1000], ["baobab-tree", "Baobab tree", 2000]]) },
+  { k: "rainforest", n: "Rainforest", note: "A stilt house by the river, a waterfall in the mist and parrots in the vines", items: collection(
+    ["stilt-house", "Rainforest stilt house", 6500], ["rainforest-falls", "Rainforest falls", 2600],
+    [["leaf-crown", "Leaf crown", 120], ["toucan-hat", "Toucan hat", 400], ["frog-hood", "Tree frog hood", 950]],
+    [["sloth-swing", "Sleepy sloth", 350], ["parrot-perch", "Parrot perch", 900], ["jungle-waterfall", "Waterfall and rock pool", 2200]]) },
+  { k: "toyland", n: "Toyland", note: "Building blocks, a wind-up key and toys as big as the house", items: collection(
+    ["block-house", "Toy block house", 6000], ["toy-town", "Toy town", 2400],
+    [["propeller-beanie", "Propeller beanie", 150], ["windup-key", "Wind-up key", 350], ["teddy-hood", "Teddy bear hood", 900]],
+    [["spinning-top", "Spinning top", 300], ["jack-in-the-box", "Jack-in-the-box", 900], ["rocking-horse", "Rocking horse", 2200]]) },
+  { k: "ballpark", n: "Ballpark", note: "A brick clubhouse, the lights on over the outfield and a home run to hit", items: collection(
+    ["clubhouse", "Ballpark clubhouse", 5500], ["ballpark-lights", "Ballpark under the lights", 2400],
+    [["baseball-cap", "Baseball cap", 120], ["catchers-mitt", "Catcher's mitt", 300], ["pinstripes", "Pinstripe uniform", 850]],
+    [["popcorn-cart", "Popcorn cart", 400], ["batting-cage", "Batting cage", 900], ["scoreboard", "Old scoreboard", 2200]]) },
+  /* nine more (Sam, 2026-11-30: "Add 9 more timmy collections"; migration_v106.sql) */
+  { k: "egypt", n: "Ancient Egypt", note: "A pyramid to live in, the Nile at sunset and a sphinx with a perfect smile", items: collection(
+    ["pyramid-house", "Pyramid house", 6500], ["nile-sunset", "The Nile at sunset", 2400],
+    [["scarab-collar", "Scarab collar", 150], ["pharaoh-headdress", "Pharaoh's headdress", 400], ["pharaoh-robes", "Pharaoh's crown, crook and flail", 950]],
+    [["palm-oasis", "Date palm oasis", 350], ["obelisk", "Obelisk", 900], ["sphinx", "Smiling sphinx", 2200]]) },
+  { k: "viking", n: "Viking fjord", note: "A turf-roofed longhouse, a fjord under tall cliffs and a longship ready to row", items: collection(
+    ["longhouse", "Viking longhouse", 6000], ["misty-fjord", "Misty fjord", 2600],
+    [["braided-beard", "Braided beard", 150], ["horned-helmet", "Horned helmet", 400], ["fur-cloak", "Fur cloak and round shield", 950]],
+    [["rune-stone", "Rune stone", 350], ["forge", "Forge and anvil", 900], ["longship", "Dragon-prow longship", 2400]]) },
+  { k: "southpole", n: "South Pole", note: "A research station on the ice, icebergs in a cold blue bay and penguins everywhere", items: collection(
+    ["polar-station", "Polar research station", 6000], ["iceberg-bay", "Iceberg bay", 2400],
+    [["earmuffs", "Earmuffs", 120], ["parka", "Expedition parka", 400], ["penguin-suit", "Penguin suit", 950]],
+    [["ice-fishing", "Ice fishing hole", 350], ["penguin-slide", "Penguin slide", 900], ["snowcat", "Snow tractor", 2200]]) },
+  { k: "buildsite", n: "Building site", note: "A house with the scaffolding still up, cranes on the skyline and a digger to drive", items: collection(
+    ["scaffold-house", "House under construction", 5500], ["crane-skyline", "Cranes on the skyline", 2200],
+    [["hard-hat", "Hard hat", 150], ["hi-vis-vest", "Hi-vis vest", 300], ["tool-belt", "Tool belt and blueprint", 800]],
+    [["traffic-cones", "Traffic cones and barrier", 300], ["cement-mixer", "Cement mixer", 900], ["digger", "Yellow digger", 2200]]) },
+  { k: "movies", n: "Movie night", note: "A picture palace with the marquee lit, searchlights over the hills and a seat in the director's chair", items: collection(
+    ["movie-palace", "Movie palace", 6500], ["premiere-night", "Premiere night", 2400],
+    [["three-d-glasses", "3D glasses", 150], ["directors-megaphone", "Director's cap and megaphone", 400], ["usher-uniform", "Usher's uniform and flashlight", 900]],
+    [["directors-chair", "Director's chair", 350], ["movie-camera", "Movie camera", 1000], ["drive-in-screen", "Drive-in screen", 2400]]) },
+  { k: "library", n: "Library", note: "A house built of books, a pop-up storybook valley and a lamp to read by", items: collection(
+    ["book-house", "House of books", 6000], ["popup-valley", "Pop-up book valley", 2400],
+    [["reading-glasses", "Reading glasses", 120], ["bookworm", "Bookworm", 350], ["owl-hood", "Wise owl hood", 900]],
+    [["reading-chair", "Reading lamp and armchair", 400], ["globe", "Spinning globe", 900], ["book-tower", "Tower of books", 2000]]) },
+  { k: "raceway", n: "Raceway", note: "A pit garage, the grandstand at the last corner and a checkered flag waiting", items: collection(
+    ["pit-garage", "Pit-lane garage", 6000], ["race-circuit", "Race day circuit", 2400],
+    [["checkered-flag", "Checkered flag", 150], ["racing-helmet", "Racing helmet", 450], ["racing-suit", "Driver's racing suit", 1000]],
+    [["tire-stack", "Tire stack", 300], ["go-kart", "Go-kart", 1000], ["podium", "Winner's podium", 2000]]) },
+  { k: "golf", n: "Golf course", note: "A lodge on the hill, fairways rolling down to the sea and a putt for birdie", items: collection(
+    ["golf-lodge", "Golf lodge", 5500], ["rolling-fairways", "Rolling fairways", 2200],
+    [["golf-visor", "Golf visor", 120], ["argyle-vest", "Argyle sweater vest", 350], ["plus-fours", "Plus-fours and a putter", 850]],
+    [["golf-bag", "Golf bag", 350], ["putting-green", "Putting green", 900], ["golf-cart", "Golf cart", 2200]]) },
+  { k: "teaparty", n: "Tea party", note: "A teapot to live in, tea terraces up the hillside and a cup big enough to sit in", items: collection(
+    ["teapot-house", "Teapot house", 6500], ["tea-terraces", "Tea terraces", 2400],
+    [["teacup-hat", "Teacup hat", 150], ["tea-cozy", "Tea cozy", 350], ["hatter-hat", "Hatter's top hat and bow tie", 900]],
+    [["teacup-stack", "Stack of teacups", 350], ["tea-table", "Garden tea table", 900], ["teacup-ride", "Spinning teacup ride", 2200]]) }
 ];
 
 /* The rare costumes (Sam, 2026-11-12: five at the release; "Go crazy", 2026-11-18: five more). Drawn in place.mjs's

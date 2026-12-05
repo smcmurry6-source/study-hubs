@@ -21,14 +21,19 @@
      isn't mounted, and v3.css hides the hub's Timmy Time links (html.sh-audio-off). */
   var AUDIO_OFF = ds.audio === "off";
   if (AUDIO_OFF) try { document.documentElement.classList.add("sh-audio-off"); } catch (e) {}
-  /* data-game="v2": the redesign's hubs (widget/hub.js writes it) use the game layer's server once the database has it
-     (migration_v54, applied at the redesign's release; vault/reference/game-server.md): one call per answer that the
-     server grades and pays, the journeys' rank profile, mock sessions. Until the functions exist, and on every live hub,
-     everything below works as it does today. on: null until the page knows, then true or false. */
-  var GAME = { want: ds.game === "v2", on: null, boost: null };
+  /* The game layer's server (migration_v54, applied at the redesign's release; vault/reference/game-server.md): one call
+     per answer that the server grades and pays, the journeys' rank profile, mock sessions. Every page that loads this file
+     is a hub on the engine (widget/hub.js still writes data-game="v2" on the tag), so it is always asked for: the
+     fallbacks to the calls from before it came out on 2026-11-21, with the last old single-file hub pages gone
+     (2026-11-19). on: null until the bootstrap shows the journeys' rank, then true. */
+  var GAME = { on: null, boost: null };
   function rpcMissing(r){ var e = r && r.error; return !!e && (e.code === "PGRST202" || e.code === "42883" || r.status === 404 || /could not find the function|does not exist/i.test(e.message || "")); }
   var SB_URL = "https://thytmzsgymydbzcqdnix.supabase.co";
   var SB_KEY = "sb_publishable_6s_2KEdBVkEfEZH3qn8ouw_w7b8WcMS";
+  /* the analytics database, study-hubs-2 (2026-12-01; vault/reference/analytics-database.md): clicks and feature events
+     go there, never to the class's database above (shAnalytics below) */
+  var AN_URL = "https://cvqlahxphvexsjrrygjm.supabase.co";
+  var AN_KEY = "sb_publishable_R_TUtbycqGxrzI8XG2zu2g_JHkbd85F";
 
   var supabase = null;
   /* ?sh_export=1: the admin page loads a hub in a hidden frame only to read SH_EXPORT.
@@ -46,94 +51,14 @@
   /* shared with the hubs' own arcades so a page never builds a second client */
   window.shSupabase = supabase;
 
-  /* ---------- back-to-index button ----------
-     Prefers a slot each hub's own sticky header/ribbon markup provides
-     (#sh-ribbon-back) so the button sits inline with content that's already
-     there, instead of a second fixed bar stacked above it -- that separate
-     bar pushed every hub's own header down by its own height just to show
-     one link. Falls back to the old fixed #sh-topbar bar (plus the
-     reserveTopClearance dance below) for any hub that hasn't added the slot
-     yet, so nothing breaks if one is ever added without it. ---------- */
+  /* ---------- back to the dashboard: the hub's bar has the slot (#sh-ribbon-back, widget/hub.js); this draws its arrow.
+     The old pages' fixed top bar (#sh-topbar) and the clearance it reserved came out on 2026-11-25. ---------- */
   var BACK_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3"/><path d="M7 4 3 8l4 4"/></svg>';
   var ribbonBack = document.getElementById("sh-ribbon-back");
-  var usingRibbon = !!ribbonBack;
-  if (usingRibbon) {
+  if (ribbonBack) {
     ribbonBack.innerHTML = BACK_ICON;
     if (!ribbonBack.getAttribute("href")) ribbonBack.setAttribute("href", "../../index.html");
-  } else {
-    var topbar = document.createElement("div");
-    topbar.id = "sh-topbar";
-    document.body.appendChild(topbar);
-    (function(){
-      var a = document.createElement("a");
-      a.id = "shhome-pill";
-      a.href = "../../index.html";
-      a.innerHTML = BACK_ICON + '<span>All hubs</span>';
-      topbar.appendChild(a);
-    })();
   }
-
-  /* ---------- reserve top clearance so the fixed "All hubs" pill / name badge
-     never sits on top of each hub's own sticky header/title. Every hub uses
-     exactly one <header> element for its top bar (position:sticky;top:0), so
-     that's the one hub-agnostic anchor point we push down + re-pin, rather
-     than hand-tuning per-hub CSS. Re-measured on resize (mobile breakpoint
-     changes pill size) and whenever the name badge's visibility changes.
-
-     Pushing the header's sticky offset down opens up a plain top:0..clearance
-     band that the header's own box no longer covers. Once the header is
-     actually stuck (scrolled), whatever page content is passing underneath
-     keeps painting through that band behind the fixed pill/badge — a solid
-     backdrop the same color as the page fixes it, so it reads as one
-     continuous bar instead of scrolled content bleeding through above the
-     header. ---------- */
-  function reserveTopClearance(){
-    if (usingRibbon) return; // back button + name badge live in the hub's own ribbon -- nothing fixed to reserve space for
-    try{
-      var bar = document.getElementById("sh-topbar");
-      if(!bar) return;
-      var bottom = bar.getBoundingClientRect().bottom;
-      if(bottom <= 0) return;
-      var clearance = Math.ceil(bottom + 10);
-      var styleEl = document.getElementById("sh-top-clearance-style");
-      if(!styleEl){
-        styleEl = document.createElement("style");
-        styleEl.id = "sh-top-clearance-style";
-        document.head.appendChild(styleEl);
-      }
-      var header = document.querySelector("header");
-      var headerRule = "";
-      if(header && getComputedStyle(header).position === "sticky"){
-        headerRule = "header{top:" + clearance + "px !important;}";
-      }
-      styleEl.textContent = "body{padding-top:" + clearance + "px;}" + headerRule;
-
-      var backdrop = document.getElementById("sh-top-backdrop");
-      if(!backdrop){
-        backdrop = document.createElement("div");
-        backdrop.id = "sh-top-backdrop";
-        document.body.appendChild(backdrop);
-      }
-      var pageBg = getComputedStyle(document.body).backgroundColor;
-      backdrop.style.cssText = "position:fixed;top:0;left:0;right:0;height:" + clearance +
-        "px;background:" + pageBg + ";z-index:9998;pointer-events:none;";
-    }catch(e){ /* purely cosmetic, never block the hub */ }
-  }
-  window.shReserveTopClearance = reserveTopClearance;
-  reserveTopClearance();
-  window.addEventListener("resize", (function(){
-    var t = null;
-    return function(){ clearTimeout(t); t = setTimeout(reserveTopClearance, 150); };
-  })());
-  /* a light/dark ("nightshift") toggle flips a class on <body> in every hub;
-     re-measure so the backdrop color picks up the new background instead of
-     staying stuck on whatever theme was active on page load. */
-  try{
-    new MutationObserver((function(){
-      var t = null;
-      return function(){ clearTimeout(t); t = setTimeout(reserveTopClearance, 50); };
-    })()).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  }catch(e){}
 
   /* ---------- text-to-speech (lecture reading panels) — independent of Supabase,
      so it still works even if the stats layer fails to init. Each hub's own
@@ -164,6 +89,10 @@
     var bestVoice = null;
     var VOICE_PREF_KEY = "sh_tts_voice_name";
     var pickers = [];
+    /* one speed for both readers: the recording player's select and the device voice's (BUG-199), saved as sh_tts_rate */
+    var RATE_KEY = "sh_tts_rate", RATES = [1, 1.25, 1.5, 1.75, 2];
+    var RATE_OPTS = RATES.map(function(r){ return '<option value="' + r + '">' + r + "×</option>"; }).join("");
+    function rateNow(){ var r = parseFloat(prefGetSafe(RATE_KEY)); return RATES.indexOf(r) >= 0 ? r : 1; }
 
     function scoreVoice(v){
       var n = v.name || "";
@@ -243,14 +172,25 @@
         if (!chosen) return;
         saveVoiceName(chosen.name);
         bestVoice = chosen;
-        if (activeBtn === btn && activeWords) {
-          var resumeIdx = Math.max(wordCursor, 0);
-          if (synth) { try { synth.cancel(); } catch (e) {} }
-          speakFrom(activeWords, resumeIdx, btn);
-        }
+        if (vs && vs.btn === btn) { vs.voice = chosen; vs.retried = false; if (!vs.paused) again(vs); }
       });
       btn.insertAdjacentElement("afterend", select);
       pickers.push(select);
+      /* the device voice's speed (BUG-199): the recording player's 1x to 2x select, as the utterance's rate. A change
+         takes effect at once: the voice starts again from the word it reached, at the new speed. */
+      var rate = document.createElement("select");
+      rate.className = "sh-tts-rate sh-tts-voice-rate";
+      rate.title = "Reading speed";
+      rate.setAttribute("aria-label", "Reading speed");
+      rate.innerHTML = RATE_OPTS;
+      rate.value = String(rateNow());
+      rate.addEventListener("click", function(ev){ ev.stopPropagation(); });
+      rate.addEventListener("change", function(){
+        var r = parseFloat(rate.value) || 1;
+        try { localStorage.setItem(RATE_KEY, String(r)); } catch (e) {}
+        if (vs && vs.btn === btn && !vs.paused) again(vs);
+      });
+      select.insertAdjacentElement("afterend", rate);
     }
     function scanForButtons(){
       var btns = document.querySelectorAll(".sh-tts-btn");
@@ -291,7 +231,8 @@
         try { activeAudioEl.pause(); } catch (e) {}
         activeAudioEl = null;
       }
-      if (synth) { try { synth.cancel(); } catch (e) {} }
+      if (vs) { drop(vs); vs = null; }
+      hush();
       if (activeBtn) setState(activeBtn, "idle");
       clearHighlight();
       activeBtn = null; activeWords = null; wordCursor = -1;
@@ -333,47 +274,144 @@
       return words;
     }
 
-    function speakFrom(words, startIdx, btn, voiceOverride){
+    /* The device's voice (BUG-199, 2026-11-24): a hub without recordings reads with the browser's speech synthesis.
+       It speaks a sentence or so at a time, one piece after another. One utterance for a whole part (Review of Systems'
+       As taught runs to 27,000 characters) is what Chrome's network voices cut off or fail on, and a short first piece
+       starts sooner after a tapped word. Pause cancels and Resume speaks again from the word it reached (Android's
+       pause() doesn't hold, and pause/resume across pieces would be ours anyway). A speak() right after a cancel()
+       waits a moment, which iOS Safari can otherwise drop. An error tries the piece once more on a plain local voice,
+       then moves on to the next piece; three in a row, or one that never starts, stop it with a toast that says so.
+       Speed is the recording player's select (rateNow(), the utterance's rate). Logged: tts:voice-error=<code> and
+       tts:secs (seconds spoken, times the speed, as a recording's are content seconds), tts:end at the last word. */
+    var vs = null, hushAt = 0, litEl = null;   // the voice's session; when we last cut speech off; the word lit now
+    var SOFT = 120, HARD = 200;   // a piece's length in characters: it ends at a comma past SOFT, anywhere past HARD (about 12 s at 1x)
+    var ABBR = /^(?:[a-z]\.){1,3}$|^(?:e\.g|i\.e|vs|cf|dr|mr|mrs|ms|st|fig|figs|approx|no)\.$/i;
+    var BLOCKS = "p,li,h1,h2,h3,h4,h5,h6,td,th,dt,dd,blockquote,figcaption,caption,summary,pre,div,section,article";
+    var START_MS = 7000;   // a piece that hasn't started by then counts as an error ("no-start")
+    function hush(){
       if (!synth) return;
-      var text = words.slice(startIdx).map(function(w){ return w.text; }).join(" ").replace(/\s+/g, " ").trim();
-      if (!text) return;
-      var u = new SpeechSynthesisUtterance(text);
-      u.rate = 1; u.pitch = 1;
-      var chosenVoice = voiceOverride !== undefined ? voiceOverride : bestVoice;
-      if (chosenVoice) u.voice = chosenVoice;
-      wordCursor = startIdx - 1;
-      var handledError = false;
-      u.onboundary = function(ev){
-        if (ev.name && ev.name !== "word") return;
-        wordCursor++;
-        clearHighlight();
-        var w = words[wordCursor];
-        if (w) w.el.classList.add("sh-tts-active");
+      try { if (synth.speaking || synth.pending || synth.paused) hushAt = Date.now(); synth.cancel(); } catch (e) {}
+    }
+    function blockOf(w){ if (!("blk" in w)) w.blk = w.el.closest ? w.el.closest(BLOCKS) : null; return w.blk; }
+    /* where the piece starting at word s ends (exclusive): a sentence's end, a block's end (a heading, a list item, a
+       table cell), or a comma, colon, semicolon or dash once it's long */
+    function pieceEnd(words, s){
+      var len = 0, j = s;
+      for (; j < words.length - 1; j++) {
+        var t = words[j].text; len += t.length + 1;
+        if (/[.!?]["'”’)\]]*$/.test(t) && !ABBR.test(t)) break;
+        if (blockOf(words[j]) !== blockOf(words[j + 1])) break;
+        if (len >= HARD || (len >= SOFT && /[,;:–—]["'”’)\]]*$/.test(t))) break;
+      }
+      return j + 1;
+    }
+    function lastAtOrBefore(offs, c){ var lo = 0, hi = offs.length - 1; while (lo < hi) { var m = (lo + hi + 1) >> 1; if (offs[m] <= c) lo = m; else hi = m - 1; } return lo; }
+    function mark(sess, i){
+      wordCursor = i;
+      if (litEl) litEl.classList.remove("sh-tts-active");
+      var w = sess.words[i];
+      litEl = w ? w.el : null;
+      if (w) {
+        w.el.classList.add("sh-tts-active");
         /* a folded topic of the notes opens as the voice reaches it (widget/hub.js foldTopics) */
-        if (w && w.el.closest && w.el.closest("[hidden]")) { try { w.el.dispatchEvent(new CustomEvent("sh:reveal", { bubbles: true })); } catch (e) {} }
-        dockProgress(words.length ? (wordCursor + 1) / words.length : 0, "");
+        if (w.el.closest && w.el.closest("[hidden]")) { try { w.el.dispatchEvent(new CustomEvent("sh:reveal", { bubbles: true })); } catch (e) {} }
+      }
+      dockProgress(sess.words.length ? (i + 1) / sess.words.length : 0, "");
+    }
+    /* seconds heard on this piece so far (feature events: tts:secs, at 1x like a recording's) */
+    function heard(sess){
+      if (!sess.t0) return;
+      var secs = (Date.now() - sess.t0) / 1000;
+      sess.t0 = 0;
+      var n = Math.round(secs * (sess.rate || 1) * 10) / 10;
+      if (n > 0 && secs < 120) shTrackSafe("tts:secs", n);   // never a 0: shTrack counts it as 1
+    }
+    /* let go of the piece being spoken: its events are ignored from here on */
+    function drop(sess){ heard(sess); clearTimeout(sess.timer); sess.u = null; }
+    /* the word the voice is on, or the piece's first if it hasn't said one yet */
+    function here(sess){ return wordCursor >= sess.at && wordCursor < sess.end ? wordCursor : sess.at; }
+    function again(sess){ sess.at = here(sess); drop(sess); hush(); speakPiece(sess); }
+    function speakPiece(sess){
+      if (vs !== sess || sess.paused) return;
+      var words = sess.words, s = sess.at, e, text, offs;
+      for (;;) {
+        if (s >= words.length) { endVoice(sess); return; }
+        e = pieceEnd(words, s); text = ""; offs = [];
+        for (var k = s; k < e; k++) { if (text) text += " "; offs.push(text.length); text += words[k].text; }
+        if (/[0-9A-Za-z\u00C0-\u024F\u0370-\u03FF]/.test(text)) break;   // a piece of only bullets or dashes is skipped
+        s = e;
+      }
+      sess.at = s; sess.end = e; sess.rate = rateNow();
+      var u = new SpeechSynthesisUtterance(text), started = false;
+      u.rate = sess.rate; u.pitch = 1;
+      if (sess.voice) { u.voice = sess.voice; if (sess.voice.lang) u.lang = sess.voice.lang; }
+      sess.u = u;   // held here, or Chrome can collect it before its end event
+      function mine(){ return vs === sess && sess.u === u; }
+      u.onstart = function(){
+        if (!mine()) return;
+        started = true; sess.fails = 0; sess.t0 = Date.now(); clearTimeout(sess.timer);
+        mark(sess, s);
+      };
+      u.onboundary = function(ev){
+        if (!mine() || (ev.name && ev.name !== "word")) return;
+        var i = typeof ev.charIndex === "number" ? lastAtOrBefore(offs, ev.charIndex) : wordCursor - s + 1;
+        mark(sess, s + Math.max(0, Math.min(i, e - s - 1)));
       };
       u.onend = function(){
-        if (handledError) return;
-        if (activeBtn === btn) { setState(btn, "idle"); activeBtn = null; clearHighlight(); dockSync(); }
+        if (!mine()) return;
+        drop(sess);
+        sess.at = e; speakPiece(sess);
       };
-      // Some cloud-backed voices ("Online"/"Natural") can silently fail if
-      // their network call doesn't go through. Rather than going dead with
-      // no sound and no feedback, retry once on a plain local voice so
-      // something is always audible.
-      u.onerror = function(){
-        handledError = true;
-        var fallback = pickFallbackVoice();
-        if (fallback && (!chosenVoice || chosenVoice.name !== fallback.name)) {
-          speakFrom(words, startIdx, btn, fallback);
-          return;
-        }
-        if (activeBtn === btn) { setState(btn, "idle"); activeBtn = null; clearHighlight(); }
+      u.onerror = function(ev){
+        if (!mine()) return;
+        drop(sess);
+        failed(sess, ev && ev.error);
       };
-      activeBtn = btn;
-      activeWords = words;
+      mark(sess, s);
+      function go(){
+        if (!mine()) return;
+        try { if (synth.paused) synth.resume(); synth.speak(u); } catch (er) { drop(sess); failed(sess, "speak"); return; }
+        sess.timer = setTimeout(function(){ if (mine() && !started) { drop(sess); hush(); failed(sess, "no-start"); } }, START_MS);
+      }
+      /* straight away when nothing was just cut off (iOS lets the first speak() through only inside the tap) */
+      var wait = 150 - (Date.now() - hushAt);
+      if (wait > 0) setTimeout(go, wait); else go();
+    }
+    function failed(sess, code){
+      code = String(code || "unknown").toLowerCase().replace(/[^a-z-]+/g, "").slice(0, 24) || "unknown";
+      shTrackSafe("tts:voice-error=" + code);
+      /* not ours (ours are dropped before they arrive): another app took the audio, or the browser wants a tap */
+      if (code === "interrupted" || code === "canceled" || code === "not-allowed") { pauseVoice(sess); return; }
+      sess.fails++;
+      var fb = pickFallbackVoice();
+      if (!sess.retried && fb && (!sess.voice || sess.voice.name !== fb.name)) { sess.retried = true; sess.voice = fb; speakPiece(sess); return; }
+      if (sess.fails >= 3 || code === "no-start") { endVoice(sess, true); return; }
+      sess.at = sess.end; speakPiece(sess);   // move on to the next piece
+    }
+    function pauseVoice(sess){
+      sess.at = here(sess); drop(sess); sess.paused = true; hush();
+      if (activeBtn === sess.btn) setState(sess.btn, "paused");
+    }
+    function resumeVoice(sess){
+      sess.paused = false; sess.fails = 0;
+      if (activeBtn === sess.btn) setState(sess.btn, "playing");
+      speakPiece(sess);
+    }
+    function endVoice(sess, broke){
+      drop(sess);
+      if (vs === sess) vs = null;
+      if (!broke) shTrackSafe("tts:end");
+      if (activeBtn === sess.btn) { setState(sess.btn, "idle"); activeBtn = null; clearHighlight(); activeWords = null; wordCursor = -1; dockSync(); }
+      if (broke) try { if (window.shToast) window.shToast("Your device's voice didn't read this. Pick another voice in the list next to Listen and try again.", { kind: "err", title: "Couldn't read aloud" }); } catch (e) {}
+    }
+    function speakFrom(words, startIdx, btn){
+      if (!synth) return;
+      if (vs) drop(vs);
+      hush();
+      var sess = vs = { words: words, btn: btn, at: Math.max(0, startIdx || 0), end: 0, voice: bestVoice, fails: 0, retried: false, paused: false, u: null, t0: 0, timer: 0, rate: 1 };
+      activeBtn = btn; activeWords = words; wordCursor = sess.at - 1;
       setState(btn, "playing");
-      synth.speak(u);
+      speakPiece(sess);
     }
 
     function speakWithSynth(container, btn){
@@ -385,10 +423,8 @@
       words.forEach(function(w, i){
         if (w.el.__shTTSWired) return;
         w.el.__shTTSWired = true;
-        w.el.addEventListener("click", function(){
-          if (synth) { try { synth.cancel(); } catch (e) {} }
-          speakFrom(words, i, btn);
-        });
+        /* a tapped word: the voice starts again from it */
+        w.el.addEventListener("click", function(){ speakFrom(words, i, btn); });
       });
       speakFrom(words, 0, btn);
     }
@@ -402,7 +438,7 @@
     /* Player strip for pre-generated narration: seek bar, 15 s back / forward, speed, and the
        position remembered per file (localStorage) so a long lecture resumes where you stopped.
        Lock-screen / headphone controls come from the Media Session API where supported. */
-    var RATE_KEY = "sh_tts_rate", POS_PREFIX = "sh_tts_pos:";
+    var POS_PREFIX = "sh_tts_pos:";
     function fmtTime(sec){ sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }
     function savedPos(url){ try { return parseFloat(localStorage.getItem(POS_PREFIX + url)) || 0; } catch (e) { return 0; } }
     function savePos(url, t){ try { if (t > 0) localStorage.setItem(POS_PREFIX + url, String(Math.floor(t))); else localStorage.removeItem(POS_PREFIX + url); } catch (e) {} }
@@ -415,7 +451,7 @@
         '<input type="range" class="sh-tts-seek" min="0" max="1000" value="0" step="1" aria-label="Position in the narration">' +
         '<button type="button" class="sh-tts-skip" data-skip="15" aria-label="Forward 15 seconds">+15</button>' +
         '<span class="sh-tts-time">0:00</span>' +
-        '<select class="sh-tts-rate" aria-label="Playback speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select>';
+        '<select class="sh-tts-rate" aria-label="Playback speed">' + RATE_OPTS + "</select>";
       var row = btn.parentNode;
       (row && row.parentNode ? row.parentNode : btn.parentNode).insertBefore(el, row && row.nextSibling);
       btn.__shPlayer = el;
@@ -588,14 +624,12 @@
           else { activeAudioEl.pause(); setState(btn, "paused"); }
           return;
         }
-        if (synth && activeWords) {
-          if (synth.speaking && !synth.paused) { synth.pause(); setState(btn, "paused"); return; }
-          if (synth.paused) { synth.resume(); setState(btn, "playing"); return; }
-        }
+        if (vs && vs.btn === btn) { if (vs.paused) resumeVoice(vs); else pauseVoice(vs); return; }
       }
       stop();
       /* feature events (widget/clicks.js, migration_v37): who starts narration, at which level, for which lecture */
-      var file = audioUrl ? String(audioUrl).split("/").pop().replace(/\.mp3.*$/, "") : "";
+      /* a recording on the audio site carries its content's hash (L3-plain.1a2b3c4d5e.mp3): the events name the lecture and level */
+      var file = audioUrl ? String(audioUrl).split("/").pop().replace(/\.mp3.*$/, "").replace(/\.[0-9a-f]{10}$/, "") : "";
       shTrackSafe("tts:start-" + (!audioUrl ? "voice" : /-plain$/.test(file) ? "plain" : "full"));
       if (file) shTrackSafe("tts:lec=" + file);
       if (audioUrl) { playAudioFile(container, btn, audioUrl); return; }
@@ -603,22 +637,16 @@
     }
 
     /* true while a lecture is being read aloud (pre-recorded narration or the browser voice) */
-    function listening(){ return !!(activeAudioEl && !activeAudioEl.paused && !activeAudioEl.ended) || !!(synth && synth.speaking && !synth.paused); }
+    function listening(){ return !!(activeAudioEl && !activeAudioEl.paused && !activeAudioEl.ended) || !!(vs && !vs.paused); }
     /* the narration file playing now, if any (read-only: the read-along highlight in widget/hub.js reads its time) */
     function audioEl(){ return activeAudioEl; }
     return { supported: !!synth, speak: speak, stop: stop, listening: listening, audio: audioEl };
   })();
 
-  /* ---------- universal settings: font, text size, screen name — applied
-     immediately (independent of Supabase) so a returning visitor's choices
-     take effect on load, not just after opening the Settings panel. Each hub
-     already exposes --font-body/--font-display/--font-mono as root CSS custom
-     properties (the shared design-token pattern), so remapping --font-body
-     here reaches every hub without touching their own stylesheets. ---------- */
+  /* ---------- the settings this file still applies: text size and the screen name, on load (the hub's Settings page,
+     widget/hub.js, changes them; the old Settings panel, with its font and background music, came out on 2026-11-25) ---------- */
   var SH_FONT_KEY = "sh_pref_font";
   var SH_SIZE_KEY = "sh_pref_size";
-  var SH_MUSIC_KEY = "sh_pref_music";
-  var SH_VOLUME_KEY = "sh_pref_volume";
   var SH_NAME_KEY = "sh_display_name";
   var SH_VISITS_KEY = "sh_visit_count";
   var SH_NUKE_PREF_KEY = "sh_pref_nuke";   // on | mine (no classmates' strikes) | off (was sh_pref_nuke_alerts on/off)
@@ -629,10 +657,6 @@
   var NUKE_VID_BASE = (function(){
     try { return new URL("vid/", thisScript.src).href; } catch (e) { return "vid/"; }
   })();
-  var FONT_STACKS = {
-    serif: "Georgia, 'Iowan Old Style', 'Times New Roman', serif",
-    sans: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-  };
   var SIZE_ZOOM = { small: 0.9, "default": 1, large: 1.15, xlarge: 1.3, xxlarge: 1.45 };
 
   function prefGet(key, fallback){
@@ -644,23 +668,9 @@
     try { document.dispatchEvent(new CustomEvent("sh:pref", { detail: { key: key, val: val } })); } catch (e) {}
   }
 
-  /* ---------- Extras: everything optional, each with its own switch in Settings, plus All on / All off.
-     The dashboard's Settings (index.html, EXTRAS) keeps the same list and keys; keep the two in step.
-     sh_pref_eggs ("Hidden secrets") now covers only the easter eggs that have no switch of their own. ---------- */
-  var EXTRAS = [
-    { key: "sh_pref_boss", label: "Plaque bosses", hint: "A boss the whole class fights with right answers when 5+ people are online." },
-    { key: "sh_pref_fairy", label: "Tooth Fairy", hint: "Flies across the page now and then. Catch her for the fairy board." },
-    { key: "sh_pref_probe", label: "Golden Probe", hint: "One question a day is golden. First to get it right wins." },
-    { key: "sh_pref_nuke", label: "Tactical nukes", opts: [["on", "On"], ["mine", "Mine only"], ["off", "Off"]],
-      hint: "100 right in a row unlocks a strike. Mine only: you won't see classmates' strikes." },
-    { key: "sh_pref_celebrate", label: "Rank-up and trophy cards", hint: "The rank-up cutscene, level-up, trophy and medal cards." },
-    { key: "sh_pref_cheers", label: "Streak cheers", hint: "Confetti and a toast every 5 right in a row." },
-    { key: "sh_pref_flame", label: "Streak flame", hint: "The flame that counts your run from 3 in a row." },
-    { key: "sh_pref_fx", label: "Answer animations", hint: "Pops, shakes, sweeps and fades. Off keeps the check and X marks." },
-    { key: "sh_pref_pet", label: "Timmy Tooth", opts: [["on", "Everywhere"], ["dash", "Dashboard only"], ["off", "Off"]],
-      hint: "Your cartoon tooth buddy. He hides during mock exams." },
-    { key: "sh_pref_eggs", label: "Hidden secrets", hint: "Holidays, magic words and the other easter eggs. Clues are in the trophy case." }
-  ];
+  /* ---------- Extras: everything optional, each with its own switch on the hub's Settings page (widget/hub.js, EXTRAS) and
+     the dashboard's (widget/dash.js, EXTRAS), with the same keys. sh_pref_eggs ("Hidden secrets") now covers only the easter
+     eggs that have no switch of their own. ---------- */
   /* one time: Surprises off used to hide the bosses, fairy, probe, flame and the celebration cards, and
      nuke alerts off meant "mine only"; carry both over to the new switches */
   (function(){
@@ -674,24 +684,14 @@
       localStorage.setItem("sh_pref_extras_v", "1");
     } catch (e) {}
   })();
-  function extrasHTML(){
-    function seg(key, opts){
-      return '<div class="shset-seg" data-key="' + key + '">' + opts.map(function(o){ return '<button type="button" data-val="' + o[0] + '">' + o[1] + '</button>'; }).join("") + '</div>';
-    }
-    return '<div class="shset-extras"><div class="shset-xhead"><label>Extras</label>' +
-      '<div class="shset-seg" data-extras-all><button type="button" data-val="on">All on</button><button type="button" data-val="off">All off</button></div></div>' +
-      '<div class="shset-hint">The fun stuff that isn\'t studying. Switch it all off here, or one at a time below. None of it shows during a mock exam.</div>' +
-      EXTRAS.map(function(x){
-        return '<div class="shset-x"><div class="shset-xtxt"><b>' + x.label + '</b><small>' + x.hint + '</small></div>' + seg(x.key, x.opts || [["on", "On"], ["off", "Off"]]) + '</div>';
-      }).join("") + '</div>';
-  }
   function extraOn(key){ return prefGet(key, "on") !== "off"; }
   function nukePref(){ return prefGet(SH_NUKE_PREF_KEY, "on"); }
 
+  /* Font was cut from Settings on 2026-11-05, and a font saved before then is no longer applied (Sam, 2026-11-24: "For font,
+     stop applying"): forget a saved one, as ranks-hub.js does the accent metal, and leave --font-body to the page */
   function applyFontPref(){
-    var stack = FONT_STACKS[prefGet(SH_FONT_KEY, "default")];
-    if (stack) document.documentElement.style.setProperty("--font-body", stack);
-    else document.documentElement.style.removeProperty("--font-body");
+    try { localStorage.removeItem(SH_FONT_KEY); } catch (e) {}
+    document.documentElement.style.removeProperty("--font-body");
   }
   function applySizePref(){
     var z = SIZE_ZOOM[prefGet(SH_SIZE_KEY, "default")] || 1;
@@ -773,22 +773,10 @@
   };
 
   /* ---------- class performance stats (aggregate, anonymous, batched) ----------
-     A hub's "X% of the class got this right" placeholder (every hub that
-     has one just says "Loading class data..." forever and nothing ever
-     fills it in -- there was no code anywhere that fetched it). Two-part
-     API so each hub keeps its own card markup/classnames:
-
-     - window.shGetClassStats(qids, cb, withChoices) -- low-level: cb receives a
-       {qid: {total, correct}} map (plus choices: {authored index: picks}
-       with withChoices). Calls made within a short window all
-       get coalesced into one get_question_class_stats RPC instead of one
-       round trip per question.
-     - window.shWireClassStats(cardSelector) -- high-level: pass the CSS
-       selector for a hub's own question-card wrapper (must carry
-       data-qid) and this finds every [data-role="classdata-result"]
-       inside matching cards -- present ones now, future ones via a
-       MutationObserver so it keeps working as more cards render (quiz
-       bank, search results, wherever) -- and fills each in. ---------- */
+     window.shGetClassStats(qids, cb, withChoices): cb receives a {qid: {total, correct}} map (plus choices: {authored
+     index: picks} with withChoices). Calls made within a short window are coalesced into one request instead of one round
+     trip per question. The engine draws the class's % and the picks beside each choice from it (widget/hub-bank.js,
+     classPicks); the old pages' own painting of them came out on 2026-11-25. ---------- */
   var classStatsPending = [];
   var classStatsCallbacks = [];
   var classChoicesPending = [];
@@ -855,91 +843,6 @@
     clearTimeout(classStatsTimer);
     classStatsTimer = setTimeout(flushClassStats, 150);
   };
-  /* ---------- class picks on each choice (Sam, 2026-11-04): once a question card is answered, every choice shows the
-     share of the class that picked it, as a percentage and a light fill behind the choice, so the most common picks
-     (and the most common wrong answer) stand out. Reads question_choices (record_choice / record_choices, by authored
-     index) through shGetClassStats(..., true), so hubs need no changes: their choice buttons already carry the
-     authored index in one of CP_ATTRS.
-     - A card drawn unanswered fetches the counts as it renders; when it's answered (the hub's answered event, sent
-       with the pick) your own pick is added locally, so the numbers include you without racing record_choice.
-     - A card drawn already answered (mock exam results) waits a moment so the picks just sent are counted, then uses
-       the server's numbers as they are.
-     - Multiple choice: picks of a choice / all picks. Select-all: how often a choice was ticked / answers to the
-       question (question_stats.attempts, never below the most-ticked choice).
-     - Shown from 2 answers (you and one other); the note under the explanation gives the count. ---------- */
-  var CP_ATTRS = ["data-idx", "data-multi-idx", "data-mock-pick", "data-mock-multi", "data-exam-choice"];
-  var CP_MIN = 2;
-  function cpIdx(b){
-    for (var i = 0; i < CP_ATTRS.length; i++) { var v = b.getAttribute(CP_ATTRS[i]); if (v !== null && v !== "" && !isNaN(+v)) return +v; }
-    return null;
-  }
-  function cpButtons(card){ return Array.prototype.filter.call(card.querySelectorAll(".qcard-choice"), function(b){ return cpIdx(b) !== null; }); }
-  function cpIsMulti(card, btns){
-    if (card.getAttribute("data-qtype") === "multi") return true;
-    return btns.some(function(b){ return b.hasAttribute("data-multi-idx") || b.hasAttribute("data-mock-multi"); });
-  }
-  /* the card shows its answer: the hub has marked a choice right or wrong (perio marks data-state) */
-  function cpRevealed(card){
-    return card.classList.contains("is-answered") ||
-      !!card.querySelector(".qcard-choice.is-correct, .qcard-choice.is-wrong, .qcard-choice.is-missed-right, .qcard-choice[data-state]");
-  }
-  function cpPaint(card){
-    var s = card.__shCp;
-    if (!s || s.done || !s.r || !card.isConnected) return;
-    var btns = cpButtons(card);
-    if (!btns.length || !s.r.choices) return;
-    s.done = true;
-    var multi = cpIsMulti(card, btns), own = s.late ? [] : (s.own || []), counts = {}, sum = 0, max = 0;
-    btns.forEach(function(b){ var i = cpIdx(b); counts[i] = +s.r.choices[i] || 0; });
-    own.forEach(function(i){ if (i in counts) counts[i]++; });
-    Object.keys(counts).forEach(function(k){ sum += counts[k]; if (counts[k] > max) max = counts[k]; });
-    var total = multi ? Math.max((+s.r.total || 0) + (own.length ? 1 : 0), max) : sum;
-    if (total < CP_MIN) return;
-    var still = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || extraPref("sh_pref_fx") === "off";
-    btns.forEach(function(b){
-      var c = counts[cpIdx(b)], p = Math.round(100 * c / total);
-      b.classList.add("sh-cp");
-      if (c === max && c > 0) b.classList.add("sh-cp-top");
-      /* inline, so it layers over whatever background the hub gives a right / wrong / selected choice */
-      b.style.backgroundImage = "linear-gradient(var(--sh-cp-fill), var(--sh-cp-fill))";
-      b.style.backgroundRepeat = "no-repeat";
-      b.style.backgroundPosition = "0 0";
-      b.style.backgroundSize = (still ? p : 0) + "% 100%";
-      var lab = document.createElement("span");
-      lab.className = "sh-cp-pct";
-      lab.innerHTML = '<span class="sh-cp-sr">, picked by </span>' + p + '%<span class="sh-cp-sr"> of the class</span>';
-      b.appendChild(lab);
-      if (!still) requestAnimationFrame(function(){ requestAnimationFrame(function(){
-        b.style.transition = "background-size .7s cubic-bezier(.22,.8,.3,1)";
-        b.style.backgroundSize = p + "% 100%";
-      }); });
-    });
-    var row = card.querySelector(".qcard-classdata-row") || card.querySelector('[data-role="explain"]');
-    if (row && !row.querySelector(".sh-cp-note")) {
-      var note = document.createElement("div");
-      note.className = "sh-cp-note";
-      note.textContent = "The % on each choice is how often the class " + (multi ? "ticked" : "picked") + " it (" + total + " answer" + (total === 1 ? "" : "s") + (own.length ? ", yours included" : "") + ").";
-      row.appendChild(note);
-    }
-  }
-  function extraPref(k){ try { return localStorage.getItem(k) || "on"; } catch (e) { return "on"; } }
-  /* the hub's answered event carries the pick: find the card it came from (answered, not painted yet) and paint it */
-  document.addEventListener(ANSWERED_EVENT, function(e){
-    var d = (e && e.detail) || {}, qid = String(d.qid || "");
-    if (!qid) return;
-    var own = typeof d.choice === "number" ? [d.choice] : Array.isArray(d.picks) ? d.picks.filter(function(x){ return typeof x === "number"; }) : [];
-    setTimeout(function(){
-      var sel = '.qcard[data-qid="' + (window.CSS && CSS.escape ? CSS.escape(qid) : qid.replace(/"/g, '\\"')) + '"]';
-      try {
-        document.querySelectorAll(sel).forEach(function(card){
-          var s = card.__shCp;
-          if (!s || s.late || s.own || !cpRevealed(card)) return;
-          s.own = own;
-          cpPaint(card);
-        });
-      } catch (err) {}
-    }, 0);
-  });
   /* a small Report button on every question card; it opens the flag panel already
      tagged with that question's id, so reports arrive with context */
   var FLAG_ICON_SM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4.5c3.5-2 6.5 2 10 0v8c-3.5 2-6.5-2-10 0"/></svg>';
@@ -947,7 +850,7 @@
   function addFlagButton(card){
     if (card.__shFlagBtn) return; card.__shFlagBtn = true;
     var qid = card.getAttribute("data-qid"); if (!qid) return;
-    var top = card.querySelector(".qcard-top") || card;
+    var top = card.querySelector(".qcard-top") || card;   /* the card's tools (hub-bank.js, .qc-tools.qcard-top) */
     var b = document.createElement("button");
     b.type = "button"; b.className = "sh-qflag"; b.innerHTML = FLAG_ICON_SM + "Report";
     b.setAttribute("aria-label", "Report a problem with this question");
@@ -1025,138 +928,77 @@
     b.addEventListener("click", function(ev){ ev.stopPropagation(); window.shPins.toggle(qid); });
     top.appendChild(b);
   }
+  /* Report and Pin on every question card (cardSelector: ".qcard[data-qid]", widget/hub.js): the cards on the page now,
+     and every one drawn later. The name is from when it also filled in the old pages' class numbers. */
   window.shWireClassStats = function(cardSelector){
-    // Dedup key is the *element*, not the qid: the same question re-appears
-    // in fresh card instances all the time (switching a filter, revisiting a
-    // tab, the same question turning up again in the game) since most views
-    // replace a container's innerHTML wholesale rather than reusing nodes.
-    // Keying "seen" on qid alone marked the question done forever after its
-    // very first render anywhere on the page, so every later re-render of
-    // that same question got silently skipped and sat stuck on
-    // "Loading class data..." -- which is exactly what was reported.
-    function handleCard(card){
-      addFlagButton(card);
-      var qid = card.getAttribute("data-qid");
-      if (!qid) return;
-      var el = card.querySelector('[data-role="classdata-result"]');
-      var wantText = !!(el && !el.__shClassDataWired);
-      /* class picks on each choice (above): cards with choice buttons, once per card element */
-      var wantPicks = !card.__shCp && cpButtons(card).length > 0;
-      if (!wantText && !wantPicks) return;
-      if (wantText) el.__shClassDataWired = true;
-      var late = wantPicks && cpRevealed(card);
-      if (wantPicks) card.__shCp = { late: late, r: null, own: null, done: false };
-      var loaded = false, revealObserver = null, lineObserver = null;
-      function load(){
-        if (loaded) return;
-        loaded = true;
-        if (revealObserver) revealObserver.disconnect();
-        if (lineObserver) lineObserver.disconnect();
-        window.shGetClassStats([qid], function(byQid){
-          var r = byQid[qid];
-          if (wantPicks) { card.__shCp.r = r || { total: 0, correct: 0 }; if (late || card.__shCp.own) cpPaint(card); }
-          if (!wantText) return;
-          if (!r || !r.total) { el.textContent = "Not enough class data yet"; return; }
-          var pct = Math.round((r.correct / r.total) * 100);
-          el.textContent = pct + "% of the class got this right (n=" + r.total + ")";
-          el.classList.remove("is-ok", "is-bad");
-          if (pct >= 70) el.classList.add("is-ok");
-          else if (pct < 50) el.classList.add("is-bad");
-        }, wantPicks);
-      }
-      /* drawn already answered (mock results right after Submit): give the picks just sent a moment to land */
-      if (late) setTimeout(load, 1200);
-      else {
-        /* The class percentage lives inside the explanation. Do not fetch it
-           for every unopened question at page load; begin when it is revealed:
-           a choice is marked (the picks), or the class line itself comes into
-           view (cards with no choices to mark, such as Perio's "Show answer"
-           recall cards, would otherwise sit on "Loading class data..."). */
-        if (wantPicks) {
-          revealObserver = new MutationObserver(function(){ if (cpRevealed(card)) load(); });
-          revealObserver.observe(card, { attributes:true, subtree:true, attributeFilter:["class", "data-state"] });
-        }
-        if (wantText) {
-          if (window.IntersectionObserver) {
-            lineObserver = new IntersectionObserver(function(entries){ if (entries.some(function(x){ return x.isIntersecting; })) load(); });
-            lineObserver.observe(el);
-          } else if (!wantPicks) load();
-        }
-        if (wantPicks && cpRevealed(card)) load();
-      }
-    }
     try {
-      document.querySelectorAll(cardSelector).forEach(handleCard);
+      document.querySelectorAll(cardSelector).forEach(addFlagButton);
       new MutationObserver(function(muts){
         muts.forEach(function(m){
           (m.addedNodes || []).forEach(function(node){
             if (node.nodeType !== 1) return;
-            if (node.matches && node.matches(cardSelector)) handleCard(node);
-            if (node.querySelectorAll) node.querySelectorAll(cardSelector).forEach(handleCard);
+            if (node.matches && node.matches(cardSelector)) addFlagButton(node);
+            if (node.querySelectorAll) node.querySelectorAll(cardSelector).forEach(addFlagButton);
           });
         });
       }).observe(document.body, { childList: true, subtree: true });
     } catch (e) { /* cosmetic-only feature, never block the hub */ }
   };
 
-  /* ---------- your name: always shown in the top bar (custom, or the random class name such as
-     "Gleaming Molar"), with a pencil. Tapping it opens a small editor right there; the Settings and
-     Stats name boxes use the same save/reset code. ---------- */
-  var nameBadge = document.getElementById("sh-ribbon-name");
-  if (!nameBadge) {
-    nameBadge = document.createElement("button");
-    nameBadge.id = "shname-badge";
-    nameBadge.type = "button";
-    nameBadge.hidden = true;
-    (document.getElementById("sh-topbar") || document.body).appendChild(nameBadge);
-  }
-  nameBadge.classList.add("sh-name-edit");
-  var PENCIL_SVG = '<svg class="sh-name-pencil" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
-  function renderNameBadge(){
-    var n = currentName() || resolvedAnonName;
-    if (n) {
-      nameBadge.innerHTML = '<span class="sh-name-text">' + esc(n) + '</span>' + PENCIL_SVG;
-      nameBadge.title = "Change the name classmates see on the leaderboards";
-      nameBadge.setAttribute("aria-label", "Your name: " + n + ". Change it");
-      nameBadge.hidden = false;
-    } else { nameBadge.hidden = true; }
-    if (window.shReserveTopClearance) window.shReserveTopClearance();
-  }
+  /* ---------- your name: the custom one, or the random class name such as "Gleaming Molar". The hub's Settings page and
+     the Class stats panel change it (window.shEditName opens the small editor; the Stats panel's box saves through the
+     same code). The old pages' name badge in their top bar came out on 2026-11-25. ---------- */
+  /* the Class stats panel's name box */
   function syncNameInputs(){
-    var n = currentName();
-    ["shset-name-input", "shstat-name-input"].forEach(function(id){
-      var el = document.getElementById(id); if (!el) return;
-      el.value = n;
-      if (resolvedAnonName) el.placeholder = "Right now you're " + resolvedAnonName;
-    });
+    var el = document.getElementById("shstat-name-input"); if (!el) return;
+    el.value = currentName();
+    if (resolvedAnonName) el.placeholder = "Right now you're " + resolvedAnonName;
+  }
+  /* The server keeps one name for linked devices (they share an id), and each device keeps a copy (sh_display_name).
+     A name picked here is marked unsaved (sh_name_unsaved) until the server has answered, so a page that loads while it
+     isn't saved sends it again, instead of taking the server's older one (nameFromServer, below). */
+  var SH_NAME_UNSAVED = "sh_name_unsaved";
+  function sendName(name){
+    try { localStorage.setItem(SH_NAME_UNSAVED, name); } catch (e) {}
+    function answered(){ try { if (localStorage.getItem(SH_NAME_UNSAVED) === name) localStorage.removeItem(SH_NAME_UNSAVED); } catch (e) {} }
+    function old(){
+      if (!supabase) return;
+      try { supabase.rpc("set_display_name", { p_visitor: VISITOR_ID, p_name: name }).then(function(res){ if (dbFailed(res)) dbFail(); else answered(); }, function(){ dbFail(); }); } catch (e) {}
+    }
+    /* the first name chosen pays 500 XP and crowns (set_display_name_v2, migration_v68); the old call otherwise */
+    claimPrize("set_display_name_v2", { p_visitor: VISITOR_ID, p_name: name }, "name").then(function(r){ if (!r || r.missing) old(); else answered(); });
   }
   function saveName(name){
     name = String(name || "").trim().slice(0, 24);
     if (!name) return false;
-    /* the first name chosen pays 500 XP and crowns (set_display_name_v2, migration_v68); the old call otherwise */
-    if (GAME.want && GAME.on !== false) claimPrize("set_display_name_v2", { p_visitor: VISITOR_ID, p_name: name }, "name").then(function(r){ if (!r || r.missing) safeRpc("set_display_name", { p_visitor: VISITOR_ID, p_name: name }); });
-    else safeRpc("set_display_name", { p_visitor: VISITOR_ID, p_name: name });
+    sendName(name);
     shTrackSafe("name:set");
     prefSet(SH_NAME_KEY, name);
-    renderNameBadge(); syncNameInputs();
+    syncNameInputs();
     try { document.dispatchEvent(new CustomEvent("sh:name", { detail: { name: name } })); } catch (e) {}
     /* another, unlinked device already uses this name: ask whether it's theirs (widget/linkask.js) */
     if (window.shLinkAsk) window.shLinkAsk.check(name);
     return true;
   }
   function resetName(){
-    try { localStorage.removeItem(SH_NAME_KEY); } catch (e) {}
+    try { localStorage.removeItem(SH_NAME_KEY); localStorage.removeItem(SH_NAME_UNSAVED); } catch (e) {}
     shTrackSafe("name:reset");
     if (supabase) try {
       supabase.rpc("clear_display_name", { p_visitor: VISITOR_ID }).then(function(res){
-        if (res && !res.error && res.data) { resolvedAnonName = res.data; renderNameBadge(); syncNameInputs(); }
+        if (res && !res.error && res.data) { resolvedAnonName = res.data; syncNameInputs(); }
       }, function(){});
     } catch (e) {}
-    renderNameBadge(); syncNameInputs();
+    syncNameInputs();
     try { document.dispatchEvent(new CustomEvent("sh:name", { detail: { name: "" } })); } catch (e) {}
   }
   var nameDlg = null, nameBack = null;
-  function closeNameEditor(){ if (nameDlg) { nameDlg.remove(); nameDlg = null; } }
+  /* back to what opened it, unless focus already went somewhere else (Link my devices takes it from the name window) */
+  function closeNameEditor(){
+    if (!nameDlg) return;
+    var had = nameDlg.contains(document.activeElement);
+    nameDlg.remove(); nameDlg = null;
+    try { if (had && nameBack && nameBack.isConnected) nameBack.focus(); } catch (e) {}
+  }
   function openNameEditor(){
     closeNameEditor();
     nameBack = document.activeElement;
@@ -1166,7 +1008,7 @@
     nameDlg.innerHTML = '<div class="sh-name-card" role="dialog" aria-modal="true" aria-labelledby="sh-name-h">' +
       '<button class="sh-name-x" type="button" aria-label="Close">&times;</button>' +
       '<h4 id="sh-name-h">Your name</h4>' +
-      '<p>This is how classmates see you on the leaderboards, streak boards and ranks, in every hub.' +
+      '<p>This is how classmates see you on the leaderboards, streak boards and ranks, in every hub. A name you picked also shows under Studying now while you have a hub open; a random one doesn’t.' +
       (custom ? '' : (resolvedAnonName ? ' Right now you have a random one: <b>' + esc(resolvedAnonName) + '</b>.' : '')) + '</p>' +
       '<form class="sh-name-form"><input type="text" maxlength="24" autocomplete="nickname" enterkeyhint="done" placeholder="Pick a name" value="' + esc(custom) + '">' +
       '<button type="submit">Save</button></form>' +
@@ -1181,7 +1023,14 @@
       if (e.target === nameDlg || e.target.closest(".sh-name-x")) { closeNameEditor(); return; }
       if (e.target.closest(".sh-name-reset")) { resetName(); closeNameEditor(); }
     });
-    nameDlg.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNameEditor(); });
+    nameDlg.addEventListener("keydown", function(e){
+      if (e.key === "Escape") { closeNameEditor(); return; }
+      /* it says aria-modal: Tab and Shift+Tab go round its own controls */
+      if (e.key !== "Tab") return;
+      var f = [].filter.call(nameDlg.querySelectorAll("button, input"), function(x){ return !x.disabled && x.getClientRects().length; });
+      if (!f.length) return;
+      if (e.shiftKey ? document.activeElement === f[0] : document.activeElement === f[f.length - 1]) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    });
     nameDlg.querySelector("form").addEventListener("submit", function(e){
       e.preventDefault();
       var v = input.value.trim();
@@ -1199,7 +1048,7 @@
   document.addEventListener("click", function(e){
     var b = e.target && e.target.closest && e.target.closest("[data-sh-link]"); if (!b) return;
     var from = b.getAttribute("data-sh-link") || "", back = b;
-    if (nameDlg && nameDlg.contains(b)) { back = (nameBack && nameBack.isConnected) ? nameBack : nameBadge; closeNameEditor(); }
+    if (nameDlg && nameDlg.contains(b)) { back = (nameBack && nameBack.isConnected) ? nameBack : null; closeNameEditor(); }
     var t0 = Date.now();
     (function go(){
       if (window.shLinkAsk && window.shLinkAsk.link) { window.shLinkAsk.link({ back: back, from: from }); return; }
@@ -1207,76 +1056,27 @@
       setTimeout(go, 200);
     })();
   });
-  renderNameBadge();
-  nameBadge.addEventListener("click", openNameEditor);
 
   // Welcome-back toast for a returning, named visitor — once per page load,
   // a beat after load so it doesn't collide with anything else appearing.
+  // It waits for the bootstrap (at most 3 s), which brings a name changed on a linked device.
   (function(){
     var visits = (parseInt(prefGet(SH_VISITS_KEY, "0"), 10) || 0) + 1;
     prefSet(SH_VISITS_KEY, String(visits));
-    var n = currentName();
-    if (visits > 1 && n) {
-      setTimeout(function(){ if (window.shToast) showStreakToast("Good to see you, " + n + ".", null, { kind: "hi", ms: 3400 }); else showStreakToast("Welcome back, " + n); }, 900);
+    if (visits < 2 || !currentName()) return;
+    var t0 = Date.now(), said = false;
+    function say(){
+      if (said) return; said = true;
+      setTimeout(function(){
+        var n = currentName(); if (!n) return;
+        showStreakToast("Good to see you, " + n + ".", null, { kind: "hi", ms: 3400 });
+      }, Math.max(0, 900 - (Date.now() - t0)));
     }
+    /* the bootstrap is asked for further down this file: wait a tick, so nameFromServer runs first */
+    setTimeout(function(){ if (bootstrap && bootstrap.ready) bootstrap.ready.then(say, say); setTimeout(say, 3000); }, 0);
   })();
 
-  /* ---------- background music (procedural — no external audio files, so
-     there's nothing to host or license. Web Audio only starts from a real
-     user gesture per browser autoplay rules, so this only ever plays when
-     triggered from a click — see the Settings panel wiring below. ---------- */
-  var shMusic = (function(){
-    // Real recorded tracks (widget/audio/*.mp3) played through <audio> elements,
-    // replacing the earlier oscillator-synthesized options. AUDIO_BASE is derived
-    // from this script's own resolved URL (not the hub page's URL) so it works
-    // the same from every hub regardless of folder depth.
-    var AUDIO_BASE = (function(){
-      try { return new URL("audio/", thisScript.src).href; } catch (e) { return "audio/"; }
-    })();
-    var TRACKS = {
-      rain: "rain.mp3",
-      waves: "waves.mp3",
-      cafe: "cafe.mp3",
-      lofi: "lofi.mp3",
-      piano: "piano.mp3"
-    };
-    var els = {}; // one <audio> element per track, created lazily and reused
-    var current = null;
-    var volume = (parseInt(prefGet(SH_VOLUME_KEY, "35"), 10) / 100) * 0.85;
-    function elFor(track){
-      if (els[track]) return els[track];
-      var a = new Audio(AUDIO_BASE + TRACKS[track]);
-      a.loop = true;
-      a.preload = "none";
-      a.volume = volume;
-      els[track] = a;
-      return a;
-    }
-    function stopAll(){
-      Object.keys(els).forEach(function(t){
-        try { els[t].pause(); els[t].currentTime = 0; } catch (e) {}
-      });
-      current = null;
-    }
-    function setTrack(track){
-      if (track === "off" || !TRACKS[track]) { stopAll(); return; }
-      if (current === track && !els[track].paused) return;
-      stopAll();
-      var a = elFor(track);
-      try { a.currentTime = 0; } catch (e) {}
-      var p = a.play();
-      if (p && p.catch) p.catch(function(){}); // autoplay-policy rejection is fine -- setTrack always runs inside a user gesture here, so the next click retries cleanly
-      current = track;
-    }
-    function setVolume(v){
-      volume = v * 0.85;
-      Object.keys(els).forEach(function(t){ els[t].volume = volume; });
-    }
-    return { setTrack: setTrack, setVolume: setVolume };
-  })();
-
-  /* ---------- tactical-nuke sound effects (widget/sfx/*.mp3) — same
-     script-relative-URL pattern as the background-music tracks above, so it
+  /* ---------- tactical-nuke sound effects (widget/sfx/*.mp3), from a URL relative to this script, so it
      works from every hub regardless of folder depth. One-shot clips, not
      loops: each play() call rewinds and re-triggers so a rapid re-arm still
      sounds right. ---------- */
@@ -1307,7 +1107,7 @@
     return { play: play, stop: stop, preload: function(name){ try { elFor(name).load(); } catch (e) {} } };
   })();
 
-  /* ---------- update-available banner — raw fetch (not the supabase client),
+  /* ---------- update-available notice — raw fetch (not the supabase client),
      so it still works even if createClient/realtime failed above. Every deploy
      logs a changelog row, so a fresh row appearing after this page loaded IS
      "an update was pushed" — piggybacks on that instead of a separate version file. ---------- */
@@ -1316,19 +1116,9 @@
     /* The newest row's time is kept on the device for half an hour (2026-11-19, the database optimization pass), shared
        by every tab, hub and the dashboard (widget/dash.js reads and writes the same key): the page still looks every
        four minutes, but asks the database only when what the device has is older than that. This read was 5% of every
-       request the class made. The banner comes at most half an hour after a deploy instead of four minutes. */
+       request the class made. The notice comes at most half an hour after a deploy instead of four minutes. */
     var KEEP_MS = 30 * 60 * 1000, KEEP_KEY = "sh_changelog_seen";
     var baseline = null, toastEl = null;
-    function ensureToast(){
-      if (toastEl) return toastEl;
-      toastEl = document.createElement("div");
-      toastEl.className = "sh-update-toast";
-      toastEl.innerHTML = '<span>This hub has been updated.</span><button type="button" class="sh-update-reload">Reload</button><button type="button" class="sh-update-dismiss" aria-label="Dismiss">&times;</button>';
-      document.body.appendChild(toastEl);
-      toastEl.querySelector(".sh-update-reload").addEventListener("click", function(){ location.reload(); });
-      toastEl.querySelector(".sh-update-dismiss").addEventListener("click", function(){ toastEl.classList.remove("is-shown"); });
-      return toastEl;
-    }
     function kept(){
       try {
         var k = JSON.parse(localStorage.getItem(KEEP_KEY) || "null"), now = Date.now();
@@ -1338,9 +1128,8 @@
     function take(latest){
       if (baseline === null) { baseline = latest; return; }
       if (!(new Date(latest) > new Date(baseline))) return;
-      /* the redesign's pages: a sticker toast that stays until it's closed (widget/toast.js); an old page: the bar */
-      if (window.shToast) { if (!toastEl) toastEl = window.shToast("This hub has been updated.", { kind: "update", sticky: true, action: { label: "Reload", run: function(){ location.reload(); } } }); }
-      else ensureToast().classList.add("is-shown");
+      /* a sticker toast that stays until it's closed (widget/toast.js, in the engine's bundle); once per page */
+      if (window.shToast && !toastEl) toastEl = window.shToast("This hub has been updated.", { kind: "update", sticky: true, action: { label: "Reload", run: function(){ location.reload(); } } });
     }
     function check(){
       var have = kept();
@@ -1361,7 +1150,7 @@
     setInterval(check, POLL_MS);
   })();
 
-  /* No early return here when supabase-js is missing (CDN blocked, offline): search, settings,
+  /* No early return here when supabase-js is missing (CDN blocked, offline): search,
      mind maps and the panels below are local and must keep working. Every network call
      below checks `supabase` itself. */
 
@@ -1412,7 +1201,10 @@
   /* this hub's answer history kept on the device (migration_v84): {v: visitor, id: the newest answer's id, n: how many the
      server had, a: [[qid, seconds, 1 or 0], ...], the newest 5,000, oldest first}. Written only from a reply that carries
      answers_id, so a database without v84 is never sent the cursor. The device sends id and n and gets only the answers
-     after id (answers_part); when the count doesn't add up (Link my devices moved older answers in), the whole history. */
+     after id (answers_part); when the count doesn't add up (Link my devices moved older answers in), the whole history.
+     On a rolling hub (migration_v105: boards), answers over 30 days old are folded on the server into one row a question,
+     still counted in n; a whole read hands those rows over too (items, item_days), kept here as s and sd, so a partial read
+     goes on adding to the copy they came with. */
   var ANS_KEY = "sh_answers_hist:" + HUB, ansOff = false;
   function ansLoad(){
     if (ansOff) return null;
@@ -1433,9 +1225,14 @@
       var all = sent.a.concat(data.answers), idx = all.map(function(r, i){ return i; });
       idx.sort(function(x, y){ return ((all[x] && all[x][1]) - (all[y] && all[y][1])) || x - y; });
       data.answers = idx.map(function(i){ return all[i]; }).slice(-5000);
+      if (Array.isArray(sent.s)) { data.items = sent.s; data.item_days = Array.isArray(sent.sd) ? sent.sd : []; }
     }
     if (data.answers_id != null && isFinite(data.answers_id) && isFinite(data.answers_n)) {
-      try { localStorage.setItem(ANS_KEY, JSON.stringify({ v: VISITOR_ID, id: Number(data.answers_id), n: Number(data.answers_n), a: data.answers })); }
+      try {
+        var keep = { v: VISITOR_ID, id: Number(data.answers_id), n: Number(data.answers_n), a: data.answers };
+        if (Array.isArray(data.items)) { keep.s = data.items; keep.sd = Array.isArray(data.item_days) ? data.item_days : []; }
+        localStorage.setItem(ANS_KEY, JSON.stringify(keep));
+      }
       catch (e) { ansDrop(); }
     }
     return data;
@@ -1450,27 +1247,21 @@
         p_include_pins: !!window.SH_PINS,
         p_link_name: bootstrap.linkName || null
       };
-      /* a page on the game layer asks for the v2 bootstrap (today's, with the journeys' rank) and falls back to
-         today's when the database doesn't have it yet */
-      var ansSent = GAME.want ? ansLoad() : null, v2Args = bootArgs;
+      /* the v2 bootstrap (with the journeys' rank and the answers saved since the device's newest) */
+      var ansSent = ansLoad(), v2Args = bootArgs;
       if (ansSent) v2Args = Object.assign({ p_answers_after: ansSent.id, p_answers_n: ansSent.n }, bootArgs);
       function bootV2(args){
         return supabase.rpc("get_widget_bootstrap_v2", args).then(function(res){
-          /* a database without v84 doesn't know the cursor: ask again without it, then today's */
+          /* a database without v84 doesn't know the cursor: ask again without it */
           if (rpcMissing(res) && args !== bootArgs) { ansSent = null; ansOff = true; ansDrop(); return bootV2(bootArgs); }
-          if (rpcMissing(res)) { GAME.on = false; return supabase.rpc("get_widget_bootstrap", bootArgs); }
           return res;
         });
       }
-      var bootCall = !GAME.want ? supabase.rpc("get_widget_bootstrap", bootArgs) : bootV2(v2Args);
-      bootstrap.ready = bootCall.then(function(res){
+      bootstrap.ready = bootV2(v2Args).then(function(res){
         if (!res || res.error || !res.data || typeof res.data !== "object") return null;
         bootstrap.data = ansAbsorb(res.data, ansSent);
-        if (GAME.want && GAME.on === null) {
-          var rk = res.data.rank;
-          GAME.on = !!(rk && rk.journey != null);
-          if (GAME.on) GAME.boost = rk.boost || null;
-        }
+        var rk = res.data.rank;
+        if (GAME.on === null && rk && rk.journey != null) { GAME.on = true; GAME.boost = rk.boost || null; }
         return bootstrap.data;
       }, function(){ return null; });
     } catch (e) { bootstrap.ready = Promise.resolve(null); }
@@ -1487,9 +1278,12 @@
      due (its timer, its size, the page being hidden), the others hand over what they hold too, so a page makes one call
      where it made up to three (the three were 14.8% of every request). The rows are the same. The quiet spell holds them
      as before. A database without record_analytics gets the three calls; a page that is leaving (hidden or closed) sends
-     with keepalive, the three calls until this device has seen record_analytics work (sh_rpc_analytics). */
+     with keepalive, the three calls until this device has seen record_analytics work (sh_rpc_analytics).
+     Since 2026-12-01 the clicks and events go to the analytics database (AN_URL, its own record_analytics, migration_a1)
+     and only question health to the class's: the class database's quiet spell no longer holds them, and a call that fails
+     there holds them a minute (doubling to ten) without starting it. */
   (function(){
-    var jobs = {}, timer = null, out = { qh: [], clicks: [], events: [] }, postT = null, gathering = false, one = null;
+    var jobs = {}, timer = null, out = { qh: [], clicks: [], events: [] }, postT = null, gathering = false, one = null, an = { until: 0, wait: 60000 };
     try { if (localStorage.getItem("sh_rpc_analytics") === "1") one = true; } catch (e) {}
     function now(){ return Date.now(); }
     /* leaving: the page is being hidden or closed (each job's leave(), when it has one, then one call with keepalive) */
@@ -1508,6 +1302,7 @@
     function send(kind, items, leaving){
       if (!out[kind] || !items || !items.length) return;
       Array.prototype.push.apply(out[kind], items);
+      if (kind !== "qh" && out[kind].length > 600) out[kind].splice(0, out[kind].length - 600);   /* the oldest go while the analytics database is away */
       if (gathering) return;
       if (leaving) { run(true, true); return; }
       if (!postT) postT = setTimeout(function(){ postT = null; run(true, false); }, 0);
@@ -1516,6 +1311,18 @@
     function beacon(fn, args){
       var body = JSON.stringify(args);
       try { fetch(SB_URL + "/rest/v1/rpc/" + fn, { method: "POST", keepalive: body.length < 60000, headers: headers(), body: body }).catch(function(){}); } catch (e) {}
+    }
+    /* clicks and events, to the analytics database: a failure there holds them, and never the class database's answers */
+    function anPost(a, leaving){
+      var body = JSON.stringify(a), req;
+      try { req = fetch(AN_URL + "/rest/v1/rpc/record_analytics", { method: "POST", keepalive: !!leaving && body.length < 60000,
+        headers: { apikey: AN_KEY, "Content-Type": "application/json" }, body: body }); } catch (e) { return; }
+      function back(){
+        an.until = now() + an.wait; an.wait = Math.min(an.wait * 2, 600000);
+        if (leaving) return;
+        Array.prototype.push.apply(out.clicks, a.p_clicks); Array.prototype.push.apply(out.events, a.p_events);
+      }
+      req.then(function(r){ if (r.ok) an.wait = 60000; else if (r.status >= 500 || r.status === 429) back(); }, back);
     }
     /* the three calls of before (a database without record_analytics, or a page leaving before it knows) */
     function apart(a, leaving){
@@ -1532,10 +1339,15 @@
       if (postT && leaving) { clearTimeout(postT); postT = null; }
       if (!held()) return;
       if (!supabase || AUTOMATED) { out = { qh: [], clicks: [], events: [] }; return; }
+      /* clicks and events: to the analytics database, each call as much as its functions take; held while it is away */
+      if (out.clicks.length + out.events.length && window.fetch && (leaving || now() >= an.until)) {
+        while (out.clicks.length + out.events.length) anPost({ p_hub: HUB, p_visitor: VISITOR_ID, p_clicks: out.clicks.splice(0, 80), p_events: out.events.splice(0, 40) }, leaving);
+      }
+      if (!out.qh.length) return;
       if (!leaving && dbBusy()) return;   /* held until the spell is over; a page leaving sends what it was handed (question health's rows, as before) */
-      while (held()) {
-        /* each part as much as its function takes in one call */
-        var a = { p_hub: HUB, p_visitor: VISITOR_ID, p_visit: VISIT_ID, p_qh: out.qh.splice(0, 60), p_clicks: out.clicks.splice(0, 80), p_events: out.events.splice(0, 40) };
+      while (out.qh.length) {
+        /* question health, to the class's database, as much as record_qh takes in one call */
+        var a = { p_hub: HUB, p_visitor: VISITOR_ID, p_visit: VISIT_ID, p_qh: out.qh.splice(0, 60), p_clicks: [], p_events: [] };
         if (one === false || (one === null && leaving)) { apart(a, leaving); continue; }
         if (leaving && window.fetch) { beacon("record_analytics", a); continue; }
         (function(a){
@@ -1573,12 +1385,32 @@
      instead of the generic word "Someone". Always resolves well before
      NUKE_STREAK_THRESHOLD correct answers could realistically happen. ---------- */
   var resolvedAnonName = "";
+  /* A name changed on a linked device (Sam, 2026-11-21: "it's still saying welcome Count Plaqula"): linked devices share
+     an id, so the server's name (the bootstrap's display_name) is theirs, and a device that has a name of its own takes
+     the server's when they differ. Not when this device's own rename hasn't reached the server (sh_name_unsaved: it is
+     sent again) or was made after the bootstrap was asked. A device with no name of its own keeps showing the server's
+     as it always has. When the server's is the random one (the bootstrap's name_custom false, migration_v94: the linked
+     device went back to a random name), this device drops its copy too. Returns the name taken ("" for the random one),
+     or null when this device keeps its own. */
+  function nameFromServer(server, asked, custom){
+    server = String(server || "").trim().slice(0, 24);
+    var mine = currentName(), unsaved = null;
+    if (!server || !mine || mine !== (asked || "")) return null;
+    try { unsaved = localStorage.getItem(SH_NAME_UNSAVED); } catch (e) {}
+    if (unsaved === mine && server !== mine) { sendName(mine); return null; }
+    if (unsaved !== null) try { localStorage.removeItem(SH_NAME_UNSAVED); } catch (e) {}
+    if (custom === false) { try { localStorage.removeItem(SH_NAME_KEY); } catch (e) {} return ""; }
+    if (server === mine) return null;
+    try { localStorage.setItem(SH_NAME_KEY, server); } catch (e) {}
+    return server;
+  }
   bootstrap.ready.then(function(data){
-    if (data && data.display_name) { resolvedAnonName = data.display_name; renderNameBadge(); syncNameInputs(); try { document.dispatchEvent(new CustomEvent("sh:name", { detail: {} })); } catch (e) {} return; }
+    var took = data ? nameFromServer(data.display_name, bootstrap.linkName, data.name_custom) : null;
+    if (data && data.display_name) { resolvedAnonName = data.display_name; syncNameInputs(); try { document.dispatchEvent(new CustomEvent("sh:name", { detail: took !== null ? { name: took } : {} })); } catch (e) {} return; }
     /* Compatibility while the migration is being deployed; current schemas use
        the bootstrap field above and make no second eager read. */
     if (supabase) try { supabase.rpc("get_display_name", { p_visitor: VISITOR_ID }).then(function(res){
-      if (res && !res.error && res.data) { resolvedAnonName = res.data; renderNameBadge(); syncNameInputs(); try { document.dispatchEvent(new CustomEvent("sh:name", { detail: {} })); } catch (e) {} }
+      if (res && !res.error && res.data) { resolvedAnonName = res.data; syncNameInputs(); try { document.dispatchEvent(new CustomEvent("sh:name", { detail: {} })); } catch (e) {} }
     }, function(){}); } catch (e) {}
   });
   function displayName(){ return currentName() || resolvedAnonName || "Someone"; }
@@ -1741,7 +1573,6 @@
   }
   function currentSection(){
     try {
-      if (window.shDrill && window.shDrill.isOpen()) return "drill/daily";
       if (window.shPodcast && window.shPodcast.playing()) return "podcast/" + window.shPodcast.id();
       if (typeof window.SH_SECTION === "function") {
         var custom = window.SH_SECTION();
@@ -1929,12 +1760,15 @@
 
   /* an answer, recorded the way every live hub does it: the class's stats, the class's picks, your answers, your run */
   function answerToday(d, isCorrect){
-    safeRpc("record_answer", { p_hub: HUB, p_qid: String(d.qid || ""), p_correct: isCorrect });
-    /* which option was picked (its authored index, 0 = the key), for the admin page's
-       "most popular wrong answer"; hubs send it for bank and mock-exam MCQs */
-    if (typeof d.choice === "number") safeRpc("record_choice", { p_hub: HUB, p_qid: String(d.qid || ""), p_choice: d.choice });
-    /* select-all questions: every option ticked (authored indexes), one row per option in question_choices */
-    else if (Array.isArray(d.picks) && d.picks.length) safeRpc("record_choices", { p_hub: HUB, p_qid: String(d.qid || ""), p_choices: d.picks });
+    /* Learn's typed answer is yours only: never the class's stats or picks (migration_v102 does the same on the server) */
+    if (d.ctx !== "typed") {
+      safeRpc("record_answer", { p_hub: HUB, p_qid: String(d.qid || ""), p_correct: isCorrect });
+      /* which option was picked (its authored index, 0 = the key), for the admin page's
+         "most popular wrong answer"; hubs send it for bank and mock-exam MCQs */
+      if (typeof d.choice === "number") safeRpc("record_choice", { p_hub: HUB, p_qid: String(d.qid || ""), p_choice: d.choice });
+      /* select-all questions: every option ticked (authored indexes), one row per option in question_choices */
+      else if (Array.isArray(d.picks) && d.picks.length) safeRpc("record_choices", { p_hub: HUB, p_qid: String(d.qid || ""), p_choices: d.picks });
+    }
     safeRpc("record_personal_answer", { p_visitor: VISITOR_ID, p_hub: HUB, p_qid: String(d.qid || ""), p_correct: isCorrect });
     safeRpc("record_correct_streak", { p_visitor: VISITOR_ID, p_correct: isCorrect });
   }
@@ -1942,9 +1776,8 @@
      server's key and pays it. The page sends what was picked (a choice, the ticked choices, the order as placed, or
      the student's own grade), the question's version, where it was answered and a random id, so a retried call
      records and pays once. What comes back goes out as sh:answer-paid for the engine (widget/hub-rewards.js): the XP
-     paid, the day's bonuses, a new medal and its double XP, the total. The answer falls back to today's calls when
-     the database doesn't have the function yet, or when the server can't grade what was sent (a one-choice question
-     with no pick index: an older arcade game). Automated browsers record nothing, as today. */
+     paid, the day's bonuses, a new medal and its double XP, the total. The answer goes by the old calls only when the
+     server can't grade what was sent (a one-choice question with no pick index: an older arcade game). Automated browsers record nothing, as today. */
   var gamePending = {}, sessionInfo = {}, lineSeq = 0;
   function gameId(){
     var a = new Uint8Array(16), out = "", abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -1964,28 +1797,61 @@
       p_ctx: d.ctx || null, p_request: gameId(), p_session: d.session || null, p_claim: isCorrect
     };
     var slim = { qid: qid, ctx: d.ctx || "", choice: args.p_choice, picks: Array.isArray(d.picks) && d.picks.length ? d.picks : null };
-    /* a mock's or a game's answers hold up its results, so they go at once and try twice, soon; its session is finished
-       only once they have all arrived (finishSession). One that fails all three (a busy minute) joins the line below like
-       any other answer, with its session (2026-11-19: until then it was lost, and with it the mock's score, its +50 and
-       the answers' XP), and the session's finish waits behind it in the line (sessionHold) */
+    /* a mock's or a game's answers hold up its results, so they don't wait in the line: they go straight away, a few at
+       a time (sessionPump below), and try twice more, soon; its session is finished only once they have all arrived
+       (finishSession). One that fails all three (a busy minute) joins the line below like any other answer, with its
+       session (2026-11-19: until then it was lost, and with it the mock's score, its +50 and the answers' XP), and the
+       session's finish waits behind it in the line (sessionHold) */
     if (d.session) {
       slim.session = d.session;
-      var tries = 0, waits = [4000, 10000], job = { args: args, d: slim, c: isCorrect, at: Date.now(), seq: ++lineSeq, tries: 0, n: 0 };
-      var go = function(){
-        return sendAnswer(job).then(function(again){
-          if (!again) return;
-          job.n++;
-          if (tries >= waits.length) { lineAdd(job); return; }
-          var ms = Math.round(waits[tries++] * (0.75 + Math.random() * 0.5));
-          return new Promise(function(ok){ setTimeout(ok, ms); }).then(go);
-        });
-      };
-      (gamePending[d.session] = gamePending[d.session] || []).push(go());
+      var job = { args: args, d: slim, c: isCorrect, at: Date.now(), seq: ++lineSeq, tries: 0, n: 0 };
+      (gamePending[d.session] = gamePending[d.session] || []).push(new Promise(function(done){ sessionQ.push({ job: job, tries: 0, done: done }); }));
+      sessionPump();
       return;
     }
     /* every other answer joins the line (below) */
     answerLine.push({ args: args, d: slim, c: isCorrect, at: Date.now(), tries: 0, n: 0 });
     lineNext();
+  }
+  /* A session's answers, SESSION_AT_ONCE at a time (2026-11-30). A mock hands in every answer at the same moment, and
+     until now each went as its own call at once: fine for the 40 to 90 questions of the earlier hubs (all saved within
+     3 s), not for Review of Systems' 200. The server saves one person's answers one after another (sh_answer's lock on
+     the visitor), about 35 ms each, and stops a call that has waited 3 s (anon's statement_timeout), so the back half of
+     a 200-question mock timed out on its first try, started a quiet spell and came again in two more bursts, with every
+     one of the page's 200 calls holding a place in the database's queue ahead of the class's. Six at a time take as
+     long in all (the server's one-after-another is the limit either way) and none of them waits. A failed one gives
+     its place up while it waits for its next try. Once one is out of quick tries (the database has failed this page
+     for 14 s or more), the ones not sent yet go straight to the line, which sends one at a time after the quiet spell;
+     and when the page is hidden they go to the line too, so they are kept on the device with it (keepLine). */
+  var sessionQ = [], sessionWait = [], sessionOut = 0, SESSION_AT_ONCE = 6, SESSION_WAITS = [4000, 10000];
+  function sessionPump(){
+    while (sessionOut < SESSION_AT_ONCE && sessionQ.length) sessionSend(sessionQ.shift());
+  }
+  function sessionSend(it){
+    sessionOut++;
+    sendAnswer(it.job).then(null, function(){ return false; }).then(function(again){
+      sessionOut--;
+      if (!again) it.done();
+      else {
+        it.job.n++;
+        if (it.tries >= SESSION_WAITS.length) { lineAdd(it.job); it.done(); sessionToLine(false); }
+        else {
+          sessionWait.push(it);
+          it.timer = setTimeout(function(){
+            var i = sessionWait.indexOf(it); if (i < 0) return;
+            sessionWait.splice(i, 1); sessionQ.unshift(it); sessionPump();
+          }, Math.round(SESSION_WAITS[it.tries++] * (0.75 + Math.random() * 0.5)));
+        }
+      }
+      sessionPump();
+    });
+  }
+  /* the answers not sent yet go into the line, as answered; `all` (the page is hidden): with the ones waiting for
+     their next quick try, which keep their tries when the database has only just failed them */
+  function sessionToLine(all){
+    var q = sessionQ; sessionQ = [];
+    if (all) { sessionWait.forEach(function(it){ clearTimeout(it.timer); }); q = q.concat(sessionWait); sessionWait = []; }
+    q.forEach(function(it){ lineAdd(it.job); it.done(); });
   }
   /* a mock's or a game's answer out of its quick tries: into the line in the order it was answered (not ahead of the one
      being sent) */
@@ -2009,7 +1875,6 @@
     var call;
     try { call = supabase.rpc("record_answer_v2", job.args); } catch (e) { return Promise.resolve(false); }
     return call.then(function(res){
-      if (rpcMissing(res)) { GAME.on = false; answerToday(job.d, job.c); return false; }
       if (res && res.error) {
         if (dbFailed(res)) { dbFail(); return true; }
         return false;
@@ -2071,7 +1936,7 @@
      server takes a session's answers and its finish for 6 hours after it started). Nothing is kept on a page off the
      game layer. */
   var KEEP_KEY = "sh_answers_kept:" + HUB, KEEP_MS = 3 * 864e5, KEEP_TRIES = 24, KEEP_MAX = 300;
-  function keepOn(){ return !!supabase && !AUTOMATED && GAME.want && GAME.on !== false && !!HUB; }
+  function keepOn(){ return !!supabase && !AUTOMATED && !!HUB; }
   function keepRead(){
     var a = null;
     try { a = JSON.parse(localStorage.getItem(KEEP_KEY) || "null"); } catch (e) {}
@@ -2107,6 +1972,7 @@
   /* the page goes out of sight: the answers still waiting, onto the device */
   function keepLine(){
     if (!keepOn()) return;
+    sessionToLine(true);   /* a mock's answers not sent yet: into the line, so they are kept with it */
     var jobs = answerLine.filter(function(j){ return !j.gone; });
     if (!jobs.length) return;
     var list = keptOthers(keepRead(), jobs).concat(jobs.map(keepEntry)).sort(function(x, y){ return x.at - y.at; });
@@ -2139,7 +2005,7 @@
   window.addEventListener("pagehide", keepLine);
   window.addEventListener("pageshow", function(e){ if (e && e.persisted) keepClaim(); });
   /* a new page: once its bootstrap has answered (or not), it sends what an earlier page kept */
-  if (supabase && !AUTOMATED && GAME.want && HUB) bootstrap.ready.then(function(){ setTimeout(keepClaim, 2500); }, function(){ setTimeout(keepClaim, 2500); });
+  if (supabase && !AUTOMATED && HUB) bootstrap.ready.then(function(){ setTimeout(keepClaim, 2500); }, function(){ setTimeout(keepClaim, 2500); });
   /* the bowling egg's secret trophy: widget/bowling.js keeps it on the device that saw all eight clips (sh_bowl_trophy);
      the server takes the kind since migration_v63, so it is sent once, when it is won or at the next page load (the
      trophy then pays its 25 crowns and counts in the class's share). sh_bowl_trophy_sent marks it sent. */
@@ -2157,7 +2023,7 @@
      What each prize pays in XP, with as many Shiny Gold Crowns (study XP pays 5 crowns per 10). The server's sh_prizes()
      says the same and tools/release/xp.js checks the two match. ring is per question of the daily goal; streak and row
      are [reached, pays]; medal is Bronze to Crown. The cards that offer a prize read it from here (window.shGame.prizes). */
-  var PRIZES = { name: 500, ring: 5, boss: 500, nuke: 10000, alltime: 20000, notes: 50, trophy: 200, visit: 50, game: 100, pb: 50, top: 250, report: 100, collection: 1000, dark: 5000, modupro: 20000, loupes: 30000, streak: [[3, 100], [7, 300], [14, 700], [30, 1500], [60, 3000], [100, 5000]], row: [[10, 25], [25, 100], [50, 250]], medal: [250, 500, 750, 1000] };
+  var PRIZES = { name: 500, ring: 5, boss: 500, nuke: 10000, alltime: 20000, notes: 50, trophy: 200, visit: 50, game: 100, pb: 50, top: 250, report: 100, collection: 1000, dark: 5000, modupro: 20000, loupes: 30000, fairy: 250, goldfairy: 500, probe: 300, perfect: 750, misses: 100, idea: 500, back: 200, week: 500, streak: [[3, 100], [7, 300], [14, 700], [30, 1500], [60, 3000], [100, 5000]], row: [[10, 25], [25, 100], [50, 250]], medal: [250, 500, 750, 1000] };
   function fmtN(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   /* what a prize is called ("Daily goal done"), for the engine's reward card (widget/hub-rewards.js), and what it says
      when it's paid: "Daily goal done: +100 XP and 100 crowns" */
@@ -2168,7 +2034,10 @@
       alltime: "New all-time record, " + (d.n || "") + " right in a row", notes: "Notes read to the end", trophy: won > 1 ? won + " new trophies" : "New trophy",
       visit: "Visiting a classmate's Timmy", game: "First game today", pb: "New personal best", top: "Top score in this hub", report: "Report fixed",
       row: (d.n || "") + " right in a row", streak: (d.n || "") + " days in a row", medal: "Hub medal", "pod-done": "Timmy Time finished",
-      collection: won > 1 ? won + " collections finished" : "Collection finished" }[src] || "Bonus";
+      collection: won > 1 ? won + " collections finished" : "Collection finished",
+      fairy: "First Tooth Fairy caught", goldfairy: "First Golden Tooth Fairy caught", probe: "Today's Golden Probe", perfect: "A perfect mock",
+      misses: "Yesterday's misses, all right", idea: "Your idea shipped", back: "Welcome back", week: "This week's pennant",
+      eve: "The class beat the Midnight Plaque" + (d.n ? ": your " + d.n + (d.n === 1 ? " hit" : " hits") : "") }[src] || "Bonus";
   }
   function prizeText(src, xp, d){
     return prizeName(src, d) + ": +" + fmtN(xp) + " XP and " + fmtN(xp) + (xp === 1 ? " crown" : " crowns");
@@ -2190,7 +2059,7 @@
      (after `delay` ms, for the nuke's countdown), the balance as sh:crowns. Answers { missing: true } when the database
      doesn't have the function yet, so a caller can do what it did before; null when it couldn't be asked. */
   function claimPrize(fn, args, src, delay){
-    if (!supabase || AUTOMATED || !GAME.want || GAME.on === false) return Promise.resolve(null);
+    if (!supabase || AUTOMATED) return Promise.resolve(null);
     var call; try { call = supabase.rpc(fn, args); } catch (e) { return Promise.resolve(null); }
     return call.then(function(res){
       if (rpcMissing(res)) return { missing: true };
@@ -2205,23 +2074,22 @@
      answers and its +50 only inside one, and saves the mock's score itself when it is finished) */
   window.shGame = {
     prizes: PRIZES, prizeText: prizeText, prizeName: prizeName, claim: claimPrize, setCrowns: setCrowns, crowns: function(){ return CROWNS; },
-    /* whether to offer prizes on the page: the game layer is wanted and hasn't been found missing (before the bootstrap
-       answers, v2() is still false; a card drawn then still says what it pays) */
-    live: function(){ return GAME.want && GAME.on !== false; },
+    /* whether to offer prizes on the page: always, since every page is on the game layer (before the bootstrap answers,
+       v2() is still false; a card drawn then still says what it pays) */
+    live: function(){ return true; },
     /* a plain rpc that answers a value (notes_start_v2's read id), or null */
     ask: function(fn, args){
-      if (!supabase || AUTOMATED || !GAME.want || GAME.on === false) return Promise.resolve(null);
+      if (!supabase || AUTOMATED) return Promise.resolve(null);
       try { return supabase.rpc(fn, args).then(function(res){ return res && !res.error ? res.data : null; }, function(){ return null; }); } catch (e) { return Promise.resolve(null); }
     },
-    want: GAME.want,
+    want: true,
     v2: function(){ return GAME.on === true; },
     boost: function(){ var b = GAME.boost; return b && b.until && new Date(b.until).getTime() > Date.now() ? b : null; },
     setBoost: function(b){ GAME.boost = b || null; },
     startSession: function(kind, game){
-      if (!supabase || AUTOMATED || !GAME.want || GAME.on === false) return Promise.resolve(null);
+      if (!supabase || AUTOMATED) return Promise.resolve(null);
       try {
         return supabase.rpc("xp_session_start", { p_visitor: VISITOR_ID, p_hub: HUB, p_kind: kind, p_game: game || null }).then(function(res){
-          if (rpcMissing(res)) { GAME.on = false; return null; }
           var id = res && !res.error && typeof res.data === "string" ? res.data : null;
           if (id) sessionInfo[id] = { kind: kind, game: game || null };
           return id;
@@ -2251,7 +2119,7 @@
   function finishPaid(id, info, r){
     if (!r || !r.ok) return;
     try { document.dispatchEvent(new CustomEvent("sh:session-paid", { detail: { session: id, kind: info.kind || "mock", game: info.game || null, res: r } })); } catch (e) {}
-    setCrowns(r.crowns); prizeWon("game", r.game, r); prizeWon("pb", r.pb, r); prizeWon("top", r.top, r);
+    setCrowns(r.crowns); prizeWon("game", r.game, r); prizeWon("pb", r.pb, r); prizeWon("top", r.top, r); prizeWon("perfect", r.perfect, r);
   }
   /* ---------- a session's finish held behind its answers (2026-11-19) ----------
      The server counts a mock's answers when it is finished (its score, and its +50 from 10 answers), so a finish must
@@ -2265,6 +2133,9 @@
     var a = {}, k; for (k in args) a[k] = args[k];
     a.p_request = gameId();   /* the job's own id, for the device's list; not sent */
     answerLine.push({ f: 1, args: a, d: { session: a.p_session, kind: info.kind || "mock", game: info.game || null }, c: false, at: Date.now(), tries: 0, n: 0 });
+    /* held after the page went out of sight (a mock handed in, then the phone locked while its answers were going):
+       the device's list was written before this finish existed, so write it again with the finish in */
+    if (document.visibilityState === "hidden") keepLine();
     lineNext();
   }
   function sendFinish(job){
@@ -2285,7 +2156,7 @@
     var d = (e && e.detail) || {};
     var isCorrect = !!d.correct;
     srsRecord(String(d.qid || ""), isCorrect);
-    if (GAME.want && GAME.on !== false) answerV2(d, isCorrect); else answerToday(d, isCorrect);
+    answerV2(d, isCorrect);
     var prevStreak = sessionCorrectStreak;
     if (isCorrect) {
       sessionCorrectStreak++;
@@ -2312,7 +2183,11 @@
        1. hands each question's totals to the hub's window.SH_SYNC.merge(byQid, days) to fold into its own
           saved progress (the hub keeps whichever copy has more tries, so nothing local is lost), and
        2. replays the history into spaced review (sh_srs_<hub>), so the Daily Drill sees misses from every device.
-     byQid = { qid: { n: tries, c: right, last: latest try right?, t: latest try (ms) } }; days = local dates. */
+     byQid = { qid: { n: tries, c: right, last: latest try right?, t: latest try (ms) } }; days = local dates.
+     items and itemDays (migration_v105, a rolling hub such as boards): what the answers over 30 days old left on the server,
+     [[qid, tries, right, latest right 1 | 0, latest (seconds), spaced review's right in a row, its day], ...] and the days
+     they were on. The answers are counted on top of them and spaced review carries on from them, so a new phone keeps the
+     schedule; the device's own copy of a question still wins when its day is later. */
   var syncAnsweredNow = {}, lastSync = 0, syncBusy = false, bootstrapSyncPending = true;
   /* the server history as of the last sync, for question health (widget/qhealth.js): {qid: {n, c, last, t}}; null until a
      sync has come back, so a try is never called a first try just because the history hadn't arrived */
@@ -2320,8 +2195,16 @@
   document.addEventListener(ANSWERED_EVENT, function(e){ var q = e && e.detail && e.detail.qid; if (q && syncBusy) syncAnsweredNow[String(q)] = 1; });
   function localDay(ms){ var d = new Date(ms); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
   function addDays(day, n){ var p = day.split("-").map(Number), d = new Date(p[0], p[1] - 1, p[2] + n); return localDay(d.getTime()); }
-  function applySync(rows){
-    var byQid = {}, hist = {}, daySet = {};
+  function applySync(rows, items, itemDays){
+    var byQid = {}, hist = {}, daySet = {}, base = {};
+    (Array.isArray(items) ? items : []).forEach(function(r){
+      if (!Array.isArray(r) || r.length < 7) return;
+      var q = String(r[0]), n = Number(r[1]) || 0, ms = Number(r[4]) * 1000, day = String(r[6] || "");
+      if (!q || n <= 0) return;
+      byQid[q] = { n: n, c: Number(r[2]) || 0, last: r[3] === 1 || r[3] === true, t: isFinite(ms) ? ms : 0 };
+      if (/^\d{4}-\d{2}-\d{2}$/.test(day)) base[q] = { b: Math.min(Math.max(Number(r[5]) || 0, 0), SRS_STEPS.length), t: day };
+    });
+    (Array.isArray(itemDays) ? itemDays : []).forEach(function(d){ if (/^\d{4}-\d{2}-\d{2}$/.test(String(d))) daySet[String(d)] = 1; });
     rows.forEach(function(r){
       if (!Array.isArray(r) || r.length < 3) return;
       var q = String(r[0]), ms = Number(r[1]) * 1000, ok = r[2] === 1 || r[2] === true;
@@ -2336,10 +2219,10 @@
     try {
       var all = srsLoad(), eve = srsExamEve(), changed = false, known = null;
       if (window.SH_EXPORT && Array.isArray(window.SH_EXPORT.questions)) { known = {}; window.SH_EXPORT.questions.forEach(function(x){ if (x && x.id) known[x.id] = 1; }); }
-      Object.keys(hist).forEach(function(q){
+      Object.keys(hist).concat(Object.keys(base).filter(function(q){ return !hist[q]; })).forEach(function(q){
         if (syncAnsweredNow[q] || (known && !known[q])) return;
-        var r = { b: 0 };
-        hist[q].forEach(function(h){
+        var r = base[q] ? { b: base[q].b, t: base[q].t } : { b: 0 };
+        (hist[q] || []).forEach(function(h){
           if (h[1]) { if (r.t === h[0] && r.b) return; r.b = Math.min(r.b + 1, SRS_STEPS.length); } else r.b = 0;
           r.t = h[0];
         });
@@ -2357,9 +2240,9 @@
       try { sync.merge(byQid, Object.keys(daySet).sort()); } catch (e) { if (window.console) console.warn("SH_SYNC.merge failed", e); }
     }
   }
-  function finishProgressSync(rows){
+  function finishProgressSync(rows, items, itemDays){
     syncBusy = false;
-    if (Array.isArray(rows)) { if (rows.length) applySync(rows); else if (!qhHist) qhHist = {}; }
+    if (Array.isArray(rows)) { if (rows.length || (Array.isArray(items) && items.length)) applySync(rows, items, itemDays); else if (!qhHist) qhHist = {}; }
   }
   function syncProgressRemote(){
     window.shPins.sync();
@@ -2370,7 +2253,7 @@
         supabase.rpc("get_my_answers_since", { p_visitor: VISITOR_ID, p_hub: HUB, p_after: kept.id, p_n: kept.n }).then(function(res){
           if (rpcMissing(res)) { ansOff = true; ansDrop(); return syncAllAnswers(); }
           var d = res && !res.error ? ansAbsorb(res.data, kept) : null;
-          finishProgressSync(d && Array.isArray(d.answers) ? d.answers : null);
+          finishProgressSync(d && Array.isArray(d.answers) ? d.answers : null, d && d.items, d && d.item_days);
         }, function(){ finishProgressSync(null); });
       } catch (e) { finishProgressSync(null); }
       return;
@@ -2392,7 +2275,7 @@
       bootstrap.ready.then(function(data){
         if (data && Array.isArray(data.answers)) {
           if (Array.isArray(data.pins)) window.shPins.sync(data.pins); else window.shPins.sync();
-          finishProgressSync(data.answers);
+          finishProgressSync(data.answers, data.items, data.item_days);
         } else syncProgressRemote();
       }, syncProgressRemote);
       return;
@@ -2414,24 +2297,12 @@
   safeRpc("record_mode_open", { p_hub: HUB, p_mode: DEFAULT_MODE });
 
   /* ---------- confetti + streak toast ---------- */
-  /* on the redesign's pages it's the sticker toast (widget/toast.js, window.shToast; 2026-11-20): showStreakToast(text, icon,
-     { kind, title }); an old single-file page keeps the dark pill below */
+  /* the sticker toast (widget/toast.js, window.shToast, which runs first in the engine's bundle; 2026-11-20):
+     showStreakToast(text, icon, { kind, title, ms }). The old pages' dark pill came out on 2026-11-25. */
   function showStreakToast(text, iconHTML, o){
-    if (window.shToast) {
-      o = o || {};
-      window.shToast(text, { kind: o.kind, title: o.title, icon: iconHTML || undefined, ms: o.ms });
-      return;
-    }
-    var t = document.createElement("div");
-    t.className = "shstat-streaktoast";
-    t.textContent = text;
-    if (iconHTML) t.insertAdjacentHTML("afterbegin", '<span class="shstat-toast-ic">' + iconHTML + '</span>');
-    document.body.appendChild(t);
-    requestAnimationFrame(function(){ t.classList.add("is-shown"); });
-    setTimeout(function(){
-      t.classList.remove("is-shown");
-      setTimeout(function(){ t.remove(); }, 300);
-    }, 1600);
+    if (!window.shToast) return;
+    o = o || {};
+    window.shToast(text, { kind: o.kind, title: o.title, icon: iconHTML || undefined, ms: o.ms });
   }
   function fireConfetti(){
     /* a holiday (widget/eggs.js) swaps the colors and the paper strips for little shapes (candy corn, leaves, snow...) */
@@ -2492,7 +2363,7 @@
     nukeBadgeEl = document.createElement("button");
     nukeBadgeEl.type = "button";
     nukeBadgeEl.id = "sh-nuke-badge";
-    var prize = GAME.want && GAME.on !== false ? fmtN(PRIZES.nuke) : "";
+    var prize = fmtN(PRIZES.nuke);
     nukeBadgeEl.innerHTML = '<span class="sh-nuke-icon sh-nuke-icon-md" aria-hidden="true"></span><span class="sh-nuke-badge-label">Tactical Nuke Ready</span>' +
       (prize ? '<span class="sh-nuke-badge-prize" aria-hidden="true">+' + prize + "<i> XP and crowns</i></span>" : "");
     nukeBadgeEl.setAttribute("aria-label", "Tactical nuke ready" + (prize ? ", worth " + prize + " XP and " + prize + " crowns" : "") + " -- tap to call it in");
@@ -2720,85 +2591,12 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---------- floating widget ---------- */
+  /* ---------- the widget's panels: Search, Suggest, Report and Class stats ----------
+     They open from the hub's own buttons (widget/hub.js: the bar's search button, More, Stats and trophies) through
+     window.shWidgetPanel and window.shOpenFlag. The old pages' launcher and its menu, the phone bar and its More sheet, the
+     inbox and tour buttons in their top bar, the top-bar fitter and the old Settings panel came out on 2026-11-25. */
   /* drawn to match the hubs' own icon sets: 24px grid, 1.8 stroke, round caps */
   function shIcon(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
-  var ICON_SEARCH = shIcon('<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>');
-  var ICON_STATS = shIcon('<rect x="4" y="12" width="4" height="8" rx="1.2"/><rect x="10" y="5" width="4" height="15" rx="1.2"/><rect x="16" y="9" width="4" height="11" rx="1.2"/>');
-  var ICON_BULB = shIcon('<path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V15h0a2 2 0 0 1-2-2z"/><path d="M12 7.5v5M9.5 10h5"/>');
-  var ICON_COMPASS = shIcon('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>');
-  var ICON_INBOX = shIcon('<path d="M3.5 13.5 6 5.5A2 2 0 0 1 7.9 4h8.2A2 2 0 0 1 18 5.5l2.5 8"/><path d="M3.5 13.5V18a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4.5H15a3 3 0 0 1-6 0z"/>');
-  /* the inbox also sits in the hub's top bar, beside your name, so it's one tap away on every page (widget/replies.js opens it) */
-  (function(){
-    if (!nameBadge || !nameBadge.parentNode) return;
-    var btn = document.createElement("button");
-    btn.type = "button"; btn.className = "sh-ribbon-inbox"; btn.setAttribute("data-sh-inbox", "");
-    btn.setAttribute("aria-label", "Inbox"); btn.title = "Inbox";
-    btn.innerHTML = ICON_INBOX + '<span class="sh-inbox-badge sh-inbox-dot" hidden></span>';
-    var theme = document.getElementById("themeBtn");
-    if (theme && theme.parentNode === nameBadge.parentNode) theme.parentNode.insertBefore(btn, theme);
-    else nameBadge.parentNode.insertBefore(btn, nameBadge.nextSibling);
-    /* and the guided tour (widget/tour.js) beside it; on phones it lives in the More sheet instead */
-    var tour = document.createElement("button");
-    tour.type = "button"; tour.className = "sh-ribbon-inbox sh-ribbon-tour"; tour.setAttribute("data-sh-tour", "");
-    tour.setAttribute("aria-label", "Take the tour"); tour.title = "Take the tour of this hub";
-    tour.innerHTML = ICON_COMPASS;
-    btn.parentNode.insertBefore(tour, btn);
-  })();
-  /* ---------- the hub top bar fits its content, measured, not guessed from the screen width (2026-11-04).
-     Whether the bar fits depends on what's in it (the hub's name, your name and rank, the countdown's wording, the
-     streak and tour buttons, the font, the text-size setting, which zooms <html> where media queries can't see it), so
-     the old width breakpoints left the mode tabs clipped behind an invisible scrollbar or past the screen's edge. The
-     widget tries each layout in order and keeps the first that fits (v3.css draws them):
-       data-sh-head  row    : title, tabs and the rest on one line, every tab at full size
-                     stack  : title and the rest on top, the tabs on their own full-width row
-                     stack3 : the title (and the small buttons) on top, your name and the pills on a row of their own, then the tabs
-       data-sh-tabs  inline : icon beside label   tall : icon over label   grid : two columns
-     No tab ever hides its label, shrinks out of sight or scrolls. ---------- */
-  if (!EXPORT_ONLY) (function(){
-    var head = document.querySelector("header.hub-header");
-    var top = head && head.querySelector(".hub-header-top");
-    var tabs = head && head.querySelector("#modeSwitch");
-    if (!top || !tabs) return;
-    var title = top.querySelector(".hub-title"), meta = top.querySelector(".hub-meta");
-    var docEl = document.documentElement, lastW = -1, queued = false;
-    function over(el){ return !!el && el.scrollWidth > el.clientWidth + 1; }
-    function tabsOver(){
-      if (over(tabs)) return true;
-      var bs = tabs.querySelectorAll("button");
-      for (var i = 0; i < bs.length; i++) if (bs[i].offsetParent && over(bs[i])) return true;
-      return false;
-    }
-    function set(h, t){ head.setAttribute("data-sh-head", h); head.setAttribute("data-sh-tabs", t); }
-    function wrapped(a, b){ return !!(a && b) && b.offsetParent !== null && b.offsetTop > a.offsetTop + a.offsetHeight / 2; }
-    function fit(){
-      queued = false;
-      lastW = top.clientWidth;
-      set("row", "inline");
-      if (!over(top) && !over(meta) && !tabsOver()) return done();
-      set("stack", "inline");
-      if (wrapped(title, meta) || over(meta)) set("stack3", "inline");
-      var h = head.getAttribute("data-sh-head");
-      if (tabsOver()) { set(h, "tall"); if (tabsOver()) set(h, "grid"); }
-      done();
-    }
-    function done(){ docEl.style.setProperty("--sh-head-h", head.offsetHeight + "px"); }
-    function queue(){ if (!queued) { queued = true; requestAnimationFrame(fit); } }
-    fit();
-    if (window.ResizeObserver) new ResizeObserver(function(){ if (top.clientWidth !== lastW) queue(); }).observe(top);
-    window.addEventListener("resize", queue);
-    /* names, ranks, the countdown and the streak fill in after load; a hidden pill can appear */
-    new MutationObserver(queue).observe(top, { childList: true, subtree: true, characterData: true, attributeFilter: ["hidden"] });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
-    window.addEventListener("load", queue);
-  })();
-  var ICON_FLAG = shIcon('<path d="M6 21V4"/><path d="M6 4.5c3.5-2 6.5 2 10 0v8c-3.5 2-6.5-2-10 0"/>');
-  var ICON_GEAR = shIcon('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>');
-  var ICON_MORE = shIcon('<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>');
-  /* the site's mark: the four class ring bands, as on the dashboard wordmark */
-  var ICON_MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="3" height="14" rx="1.5" fill="#C28A2E"/><rect x="8.6" y="5" width="3" height="14" rx="1.5" fill="#C85A7C"/><rect x="13.2" y="5" width="3" height="14" rx="1.5" fill="#2E8A80"/><rect x="17.8" y="5" width="3" height="14" rx="1.5" fill="#C06544"/></svg>';
-  var ICON_BOLT = shIcon('<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>');
-  var ICON_HEADPHONES = shIcon('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/>');
   var ICON_FLAME = shIcon('<path d="M12 21c3.6 0 6-2.4 6-5.6 0-3.4-2.4-5.3-3.4-8.4-.4 1.9-1.4 3.1-2.6 3.7.2-2.7-.9-5.3-3.2-6.7.3 3.1-2.8 5.4-2.8 9.3C6 18.6 8.4 21 12 21z"/>');
 
   var backdrop = document.createElement("div");
@@ -2835,74 +2633,11 @@
     '<div class="shstat-sec"><h5>Toughest questions (class-wide)</h5><div id="shstat-tough"><div class="shstat-empty">Loading…</div></div></div>' +
     '<div class="shstat-sec"><h5>Most opened</h5><div id="shstat-modes"><div class="shstat-empty">Loading…</div></div></div>' +
     '<div class="shstat-sec"><h5>Busiest times</h5><div id="shstat-hist-wrap"><div class="shstat-empty">Loading…</div></div></div>' +
-    '</div>' +
-    '<div id="shstat-settingspanel"><button class="shstat-close" type="button" aria-label="Close">&times;</button>' +
-    '<h5>Settings</h5>' +
-    '<div class="shset-row"><label>Screen name</label>' +
-    '<div class="shstat-name-row"><input type="text" id="shset-name-input" maxlength="24" placeholder="What should we call you?"><button id="shset-name-save" type="button">Save</button></div>' +
-    '<div class="shstat-namemsg" id="shset-name-msg"></div>' +
-    '<button type="button" class="sh-name-linkbtn shstat-linkbtn" data-sh-link="settings">Link my devices</button></div>' +
-    '<div class="shset-row"><label>Reading font</label>' +
-    '<div class="shset-seg" data-pref="font">' +
-    '<button type="button" data-val="default">Default</button>' +
-    '<button type="button" data-val="serif">Serif</button>' +
-    '<button type="button" data-val="sans">Sans</button>' +
-    '</div></div>' +
-    '<div class="shset-row"><label>Text size</label>' +
-    '<div class="shset-seg" data-pref="size">' +
-    '<button type="button" data-val="small">Small</button>' +
-    '<button type="button" data-val="default">Default</button>' +
-    '<button type="button" data-val="large">Large</button>' +
-    '<button type="button" data-val="xlarge">X-Large</button>' +
-    '<button type="button" data-val="xxlarge">XX-Large</button>' +
-    '</div></div>' +
-    '<div class="shset-row"><label>Background music</label>' +
-    '<div class="shset-seg" data-pref="music">' +
-    '<button type="button" data-val="off">Off</button>' +
-    '<button type="button" data-val="rain">Soft rain</button>' +
-    '<button type="button" data-val="waves">Ocean waves</button>' +
-    '<button type="button" data-val="cafe">Coffee shop</button>' +
-    '<button type="button" data-val="lofi">Lo-fi keys</button>' +
-    '<button type="button" data-val="piano">Piano</button>' +
-    '</div>' +
-    '<input type="range" id="shset-volume" min="0" max="100" aria-label="Music volume">' +
-    '<div class="shset-hint">Browsers block audio from autoplaying — reopen Settings each visit to resume it.</div>' +
-    '</div>' +
-    extrasHTML() +
-    '</div>' +
-    /* Desktop: one launcher button that opens this menu. Phones: the menu is a three-item
-       bottom bar (Search, Stats, More) and More opens the rest as a small sheet. */
-    '<div class="shstat-pillrow" id="shstat-menu">' +
-      '<button class="shstat-pill shm-primary" id="shstat-search-pill" type="button"><span class="shstat-pill-icon">' + ICON_SEARCH + '</span><span class="shstat-pill-label">Search</span></button>' +
-      '<button class="shstat-pill shm-primary" id="shstat-drill-pill" type="button" data-sh-drill hidden><span class="shstat-pill-icon">' + ICON_BOLT + '</span><span class="shstat-pill-label"><span class="spl-full">Daily drill</span><span class="spl-short">Drill</span></span><span class="shd-badge" hidden></span></button>' +
-      '<button class="shstat-pill shm-primary" id="shstat-stats-pill" type="button"><span class="shstat-pill-icon">' + ICON_STATS + '</span><span class="shstat-pill-label"><span class="spl-full">Class stats</span><span class="spl-short">Stats</span></span></button>' +
-      '<button class="shstat-pill shm-more" id="shstat-more-pill" type="button" aria-expanded="false"><span class="shstat-pill-icon">' + ICON_MORE + '</span><span class="shstat-pill-label">More</span><span class="sh-inbox-badge sh-inbox-dot" hidden></span></button>' +
-      '<div class="shm-group">' +
-        '<div class="shm-live" id="shstat-online-pill"><span class="shstat-dot"></span><span><b id="shstat-online-n">1</b> studying now</span></div>' +
-        '<button class="shstat-pill" id="shstat-podcast-pill" type="button" data-sh-podcast-open hidden><span class="shstat-pill-icon">' + ICON_HEADPHONES + '</span><span class="shstat-pill-label">Timmy Time</span></button>' +
-        '<button class="shstat-pill" id="shstat-inbox-pill" type="button" data-sh-inbox><span class="shstat-pill-icon">' + ICON_INBOX + '</span><span class="shstat-pill-label">Inbox</span><span class="shd-badge sh-inbox-badge" hidden></span></button>' +
-        '<button class="shstat-pill" id="shstat-settings-pill" type="button"><span class="shstat-pill-icon">' + ICON_GEAR + '</span><span class="shstat-pill-label">Settings</span></button>' +
-        '<button class="shstat-pill" id="shstat-suggest-pill" type="button"><span class="shstat-pill-icon">' + ICON_BULB + '</span><span class="shstat-pill-label">Suggest something</span></button>' +
-        '<button class="shstat-pill" id="shstat-flag-pill" type="button"><span class="shstat-pill-icon">' + ICON_FLAG + '</span><span class="shstat-pill-label">Report an issue</span></button>' +
-        '<button class="shstat-pill" id="shstat-tour-pill" type="button" data-sh-tour><span class="shstat-pill-icon">' + ICON_COMPASS + '</span><span class="shstat-pill-label">Take the tour</span></button>' +
-      '</div>' +
-    '</div>' +
-    /* desktop: today's drill sits beside the launcher until it's done (widget/drill.js fills it in) */
-    '<div class="shstat-launchrow">' +
-      '<button class="sh-drill-chip" id="sh-drill-chip" type="button" data-sh-drill hidden>' + ICON_BOLT + '<span>Daily drill</span><span class="shd-chip-sub"></span></button>' +
-      '<button class="shstat-launch" id="shstat-launch" type="button" aria-expanded="false" aria-controls="shstat-menu" aria-label="1 studying now. Study tools: search, daily drill, class stats, inbox, settings">' + ICON_MARK + '<span class="shl-live"><span class="shstat-dot"></span><span id="shstat-launch-n">1</span></span><span class="sh-inbox-badge sh-inbox-dot" hidden></span></button>' +
     '</div>';
   document.body.appendChild(root);
 
   function renderOnline(){
-    var n = document.getElementById("shstat-online-n");
-    if (n) n.textContent = onlineCount;
-    var n2 = document.getElementById("shstat-launch-n");
-    if (n2) n2.textContent = onlineCount;
-    /* the button shows the count, so its spoken name starts with it (voice control: say what you see; BUG-003) */
-    var lb = document.getElementById("shstat-launch");
-    if (lb) lb.setAttribute("aria-label", onlineCount + " studying now. Study tools: search, daily drill, class stats, inbox, settings");
-    /* the redesigned hubs (widget/hub.js) show the count in their own bar */
+    /* the hub shows the count in its own bar (widget/hub.js) */
     try { document.dispatchEvent(new CustomEvent("sh:online", { detail: { n: onlineCount } })); } catch (e) {}
   }
 
@@ -3049,12 +2784,10 @@
     wrap.querySelector(".sh-nj-open").addEventListener("click", function(ev){
       ev.stopPropagation();
       shTrackSafe("notes-jump:open");
-      try { if (window.shDrill && window.shDrill.isOpen && window.shDrill.isOpen()) window.shDrill.close(); } catch (e) {}
       try { if (window.shCloseWidgetPanels) window.shCloseWidgetPanels(); } catch (e) {}
       try { window.SH_GOTO(m.s.go); } catch (e) {}
     });
-    var row = ex.querySelector(".qcard-classdata-row");
-    if (row && row.parentNode === ex) ex.insertBefore(wrap, row); else ex.appendChild(wrap);
+    ex.appendChild(wrap);
     shTrackSafe("notes-jump:shown");
   }
   /* the card the student last tapped or typed in; answering a card fires the hub's answered event inside that tap */
@@ -3169,9 +2902,13 @@
     terms.forEach(function(w){ var k = low.indexOf(w); if (k !== -1 && (at === -1 || k < at)) at = k; });
     var start = Math.max(0, at - 60), out = t.slice(start, start + 170);
     out = (start > 0 ? "…" : "") + out + (start + 170 < t.length ? "…" : "");
-    var html = esc(out);
-    terms.forEach(function(w){ if (w.length > 1) html = html.replace(new RegExp("(" + reEsc(esc(w)) + ")", "ig"), "<mark>$1</mark>"); });
-    return html;
+    /* the words are found in the text and each piece escaped after, so a word that is part of an escape ("amp", "lt",
+       "quot", "39") is never marked inside one (2026-11-30); the longest word first, where two overlap */
+    var ws = terms.filter(function(w){ return w.length > 1; }).sort(function(a, b){ return b.length - a.length; });
+    if (!ws.length) return esc(out);
+    return out.split(new RegExp("(" + ws.map(reEsc).join("|") + ")", "i")).map(function(part, i){
+      return i % 2 ? "<mark>" + esc(part) + "</mark>" : esc(part);
+    }).join("");
   }
   function runSearch(query){
     var raw = (query || "").trim();
@@ -3245,53 +2982,53 @@
   var flagPanel = document.getElementById("shstat-flagpanel");
   var suggestPanel = document.getElementById("shstat-suggestpanel");
   var searchPanel = document.getElementById("shstat-searchpanel");
-  var settingsPanel = document.getElementById("shstat-settingspanel");
   function closeOtherPanels(keep){
     if (keep !== panel) panel.classList.remove("is-open");
     if (keep !== flagPanel) flagPanel.classList.remove("is-open");
     if (keep !== suggestPanel) suggestPanel.classList.remove("is-open");
     if (keep !== searchPanel) searchPanel.classList.remove("is-open");
-    if (keep !== settingsPanel) settingsPanel.classList.remove("is-open");
   }
   function updateSheetState(){
     var open = panel.classList.contains("is-open") || flagPanel.classList.contains("is-open") ||
-      suggestPanel.classList.contains("is-open") || searchPanel.classList.contains("is-open") ||
-      settingsPanel.classList.contains("is-open");
+      suggestPanel.classList.contains("is-open") || searchPanel.classList.contains("is-open");
     document.body.classList.toggle("sh-sheet-open", open);
   }
-  /* launcher (desktop) and More (phones) */
-  var launchBtn = document.getElementById("shstat-launch"), moreBtn = document.getElementById("shstat-more-pill");
-  function setMenu(open){ root.classList.toggle("is-menu-open", open); launchBtn.setAttribute("aria-expanded", String(open)); if (!open) setMore(false); }
-  function setMore(open){ root.classList.toggle("is-more-open", open); document.body.classList.toggle("sh-more-open", open); moreBtn.setAttribute("aria-expanded", String(open)); }
-  launchBtn.addEventListener("click", function(){ var open = !root.classList.contains("is-menu-open"); if (open) { closeOtherPanels(null); updateSheetState(); } setMenu(open); });
-  moreBtn.addEventListener("click", function(){ setMore(!root.classList.contains("is-more-open")); });
-  /* picking a tool closes the menu; its panel opens in its place */
-  root.querySelectorAll("#shstat-menu .shstat-pill:not(.shm-more)").forEach(function(b){ b.addEventListener("click", function(){ setMenu(false); }); });
-  document.addEventListener("click", function(e){ if (!root.contains(e.target)) setMenu(false); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape") { setMenu(false); closeOtherPanels(null); updateSheetState(); } });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") { closeOtherPanels(null); updateSheetState(); } });
 
   backdrop.addEventListener("click", function(){
-    setMenu(false);
     closeOtherPanels(null);
     updateSheetState();
   });
-  /* the daily drill opens full screen, so the menu and any panel close first */
-  window.shCloseWidgetPanels = function(){ setMenu(false); closeOtherPanels(null); updateSheetState(); };
-  document.getElementById("shstat-stats-pill").addEventListener("click", function(){
-    closeOtherPanels(panel);
-    var open = panel.classList.toggle("is-open");
-    if (open) { loadStats(); loadPersonalStats(); loadBusiestTimes(); }
-    updateSheetState();
-  });
+  /* the Inbox, the tour and "Open this in the notes" close any panel first */
+  window.shCloseWidgetPanels = function(){ closeOtherPanels(null); updateSheetState(); };
+  /* window.shWidgetPanel("search" | "stats" | "suggest"): the hub's buttons open a panel with it (widget/hub.js). It opens
+     the panel, or closes it if it's open, as the old launcher's buttons did; until 2026-11-25 the hub clicked those
+     (hidden) buttons. Opening Class stats reads its numbers and tells widget/ranks-hub.js (sh:stats-open), which draws the
+     rank in it. */
+  var PANEL_OPEN = {
+    stats: function(){
+      closeOtherPanels(panel);
+      var open = panel.classList.toggle("is-open");
+      if (open) { loadStats(); loadPersonalStats(); loadBusiestTimes(); }
+      updateSheetState();
+      if (open) try { document.dispatchEvent(new CustomEvent("sh:stats-open")); } catch (e) {}
+    },
+    search: function(){
+      closeOtherPanels(searchPanel);
+      var open = searchPanel.classList.toggle("is-open");
+      if (open && searchInput) searchInput.focus();
+      updateSheetState();
+    },
+    suggest: function(){
+      closeOtherPanels(suggestPanel);
+      suggestPanel.classList.toggle("is-open");
+      updateSheetState();
+      var tk = suggestTickNow(); if (tk) tk.sync(document.getElementById("shstat-suggest-text").value);
+    }
+  };
+  window.shWidgetPanel = function(k){ if (PANEL_OPEN[k]) PANEL_OPEN[k](); };
   document.querySelector("#shstat-panel .shstat-close").addEventListener("click", function(){
     panel.classList.remove("is-open");
-    updateSheetState();
-  });
-
-  document.getElementById("shstat-search-pill").addEventListener("click", function(){
-    closeOtherPanels(searchPanel);
-    var open = searchPanel.classList.toggle("is-open");
-    if (open && searchInput) searchInput.focus();
     updateSheetState();
   });
   document.querySelector("#shstat-searchpanel .shstat-close").addEventListener("click", function(){
@@ -3324,12 +3061,6 @@
     updateSheetState();
     var ta = document.getElementById("shstat-flag-text"); if (ta) ta.focus();
   };
-  document.getElementById("shstat-flag-pill").addEventListener("click", function(){
-    setFlagContext(null);
-    closeOtherPanels(flagPanel);
-    flagPanel.classList.toggle("is-open");
-    updateSheetState();
-  });
   document.querySelector("#shstat-flagpanel .shstat-close").addEventListener("click", function(){
     flagPanel.classList.remove("is-open");
     updateSheetState();
@@ -3368,12 +3099,6 @@
     return suggestTick;
   }
   document.getElementById("shstat-suggest-text").addEventListener("input", function(e){ var tk = suggestTickNow(); if (tk) tk.sync(e.target.value); });
-  document.getElementById("shstat-suggest-pill").addEventListener("click", function(){
-    closeOtherPanels(suggestPanel);
-    suggestPanel.classList.toggle("is-open");
-    updateSheetState();
-    var tk = suggestTickNow(); if (tk) tk.sync(document.getElementById("shstat-suggest-text").value);
-  });
   document.querySelector("#shstat-suggestpanel .shstat-close").addEventListener("click", function(){
     suggestPanel.classList.remove("is-open");
     updateSheetState();
@@ -3403,34 +3128,6 @@
     }, function(){ btn.disabled = false; msg.textContent = "Couldn't send — try again later."; });
   });
 
-  /* ---------- settings panel ---------- */
-  var SEG_PREF_MAP = {
-    font: { key: SH_FONT_KEY, def: "default" },
-    size: { key: SH_SIZE_KEY, def: "default" },
-    music: { key: SH_MUSIC_KEY, def: "off" }
-  };
-  function syncSettingsSegUI(){
-    document.querySelectorAll(".shset-seg").forEach(function(seg){
-      var pref = seg.getAttribute("data-pref"), key = seg.getAttribute("data-key");
-      var map = key ? { key: key, def: "on" } : SEG_PREF_MAP[pref];
-      var cur = map ? prefGet(map.key, map.def) : seg.hasAttribute("data-extras-all") ? extrasAll() : null;
-      if (cur === null) return;
-      seg.querySelectorAll("button").forEach(function(b){
-        b.classList.toggle("is-active", b.getAttribute("data-val") === cur);
-      });
-    });
-    var volEl = document.getElementById("shset-volume");
-    if (volEl) volEl.value = prefGet(SH_VOLUME_KEY, "35");
-  }
-  /* "on" or "off" when every extra is, else "" (a mix: neither All button lit) */
-  function extrasAll(){
-    var v = EXTRAS.map(function(x){ return prefGet(x.key, "on"); });
-    return v.every(function(x){ return x === "on"; }) ? "on" : v.every(function(x){ return x === "off"; }) ? "off" : "";
-  }
-  function syncSettingsUI(){
-    syncNameInputs();
-    syncSettingsSegUI();
-  }
   /* ====================================================================
      MIND MAP -- a generic, data-driven hierarchical diagram renderer
      shared by every hub. A hub supplies a plain tree of
@@ -3537,57 +3234,6 @@
     }
   };
 
-  window.shOpenSettings = function(){
-    closeOtherPanels(settingsPanel);
-    settingsPanel.classList.add("is-open");
-    updateSheetState();
-    syncSettingsUI();
-    var savedTrack = prefGet(SH_MUSIC_KEY, "off");
-    if (savedTrack !== "off") shMusic.setTrack(savedTrack); // resume within this click's user-gesture window
-  };
-  document.getElementById("shstat-settings-pill").addEventListener("click", function(){
-    if (settingsPanel.classList.contains("is-open")) {
-      settingsPanel.classList.remove("is-open");
-      updateSheetState();
-    } else {
-      window.shOpenSettings();
-    }
-  });
-  document.querySelector("#shstat-settingspanel .shstat-close").addEventListener("click", function(){
-    settingsPanel.classList.remove("is-open");
-    updateSheetState();
-  });
-  document.querySelectorAll(".shset-seg").forEach(function(seg){
-    seg.addEventListener("click", function(e){
-      var btn = e.target.closest("button[data-val]");
-      if (!btn) return;
-      var pref = seg.getAttribute("data-pref"), key = seg.getAttribute("data-key");
-      var val = btn.getAttribute("data-val");
-      if (key) prefSet(key, val);
-      else if (seg.hasAttribute("data-extras-all")) EXTRAS.forEach(function(x){ prefSet(x.key, val); });
-      else if (pref === "font") { prefSet(SH_FONT_KEY, val); applyFontPref(); }
-      else if (pref === "size") { prefSet(SH_SIZE_KEY, val); applySizePref(); }
-      else if (pref === "music") { prefSet(SH_MUSIC_KEY, val); shMusic.setTrack(val); }
-      syncSettingsSegUI();
-    });
-  });
-  var settingsVolumeEl = document.getElementById("shset-volume");
-  if (settingsVolumeEl) {
-    settingsVolumeEl.addEventListener("input", function(){
-      prefSet(SH_VOLUME_KEY, settingsVolumeEl.value);
-      shMusic.setVolume(parseInt(settingsVolumeEl.value, 10) / 100);
-    });
-  }
-  var setNameSaveBtn = document.getElementById("shset-name-save");
-  if (setNameSaveBtn) {
-    setNameSaveBtn.addEventListener("click", function(){
-      var nameInput = document.getElementById("shset-name-input");
-      var nameMsg = document.getElementById("shset-name-msg");
-      var name = (nameInput.value || "").trim();
-      if (!saveName(name)) { nameMsg.textContent = "Type a name first."; return; }
-      nameMsg.textContent = "Saved. Hi, " + name + "!";
-    });
-  }
   /* ---------- the rank and mastery after every tenth answer, worked out on the page (2026-11-19) ----------
      The database optimization pass, phase 2. widget/ranks.js read get_rank_profile_v2 and get_hub_mastery again after
      every tenth answer: two reads every ten answers, from every student. On the game layer each answer's reply carries
@@ -3652,9 +3298,9 @@
   window.shEggHooks = {
     hub: HUB, answeredEvent: ANSWERED_EVENT, visitor: VISITOR_ID, supabase: supabase, bootstrap: bootstrap.ready,
     v2: function(){ return GAME.on === true; },
-    /* the game layer is wanted and hasn't been found missing (shGame.live): true before the page knows, as when its
-       bootstrap timed out in a busy minute */
-    live: function(){ return GAME.want && GAME.on !== false; },
+    /* always true (shGame.live): every page is on the game layer, also before the page knows, as when its bootstrap
+       timed out in a busy minute */
+    live: function(){ return true; },
     send: function(payload){ try { if (channel) channel.send({ type: "broadcast", event: "egg", payload: payload }); } catch (e) {} },
     name: displayName, section: currentSection, online: function(){ return onlineCount; },
     toast: showStreakToast, confetti: fireConfetti, prefGet: prefGet, prefSet: prefSet, esc: esc,
@@ -3705,8 +3351,9 @@
     if (window.shQH) window.shQH.mount({ hub: HUB, answeredEvent: ANSWERED_EVENT, visitor: VISITOR_ID, visit: VISIT_ID, supabase: supabase,
       sbUrl: supabase ? SB_URL : "", sbKey: SB_KEY, automated: AUTOMATED, hist: function(){ return qhHist; } });
   });
-  /* guided tour (widget/tour.js): asked once on a first hub visit; the Tour button and "Take the tour" start it any time.
-     A hub that never asks on arrival (SH_TOUR.prompt === false: the redesigned hubs) loads it when the tour is started. */
+  /* guided tour (widget/tour.js): a hub that never asks on arrival (SH_TOUR.prompt === false: every hub on the engine) loads
+     it when the tour is started (window.shLoadTour, from More's "Take the tour"). The old pages' Tour buttons
+     ([data-sh-tour]) came out on 2026-11-25. */
   var tourLoading = false;
   function loadTour(then){
     if (window.shTour) { if (then) then(); return; }
@@ -3717,11 +3364,8 @@
   }
   window.shLoadTour = loadTour;
   if (!EXPORT_ONLY && !(window.SH_TOUR && window.SH_TOUR.prompt === false)) loadTour();
-  document.addEventListener("click", function(e){
-    var b = e.target.closest && e.target.closest("[data-sh-tour]");
-    if (b) setTimeout(function(){ loadTour(function(){ if (window.shTour) window.shTour.start(); }); }, 0);    /* after the menu has closed */
-  });
-  /* daily drill (widget/drill.js): a short set each day from what you missed + high-yield questions */
+  /* daily drill (widget/drill.js): today's set, from what you missed, what's due and high-yield questions, which the hub
+     shows as a set of its Question Bank (#questions/drill) */
   if (!EXPORT_ONLY) widgetFile("drill.js", function(){ if (window.shDrill) window.shDrill.mount(window.shEggHooks); });
   /* archived notice: the dashboard archives a hub at 10 pm on the day of its last exam (index.html, ARCHIVE_HOUR; an exam's
      archiveHour overrides it, e.g. 24 for one due at 11:59 pm; SH_EXPORT.archiveOn can override the date for a temporary reopen);
@@ -3772,8 +3416,7 @@
         else decide(cached());
       }
       function fallback(){
-        /* Compatibility only while a database migration is rolling out. On a
-           current schema the initial overrides come from get_widget_bootstrap. */
+        /* when the bootstrap (get_widget_bootstrap_v2, which carries them) didn't answer, as in a busy minute */
         try { supabase.rpc("get_hub_overrides").then(function(r){ useRows(r && !r.error ? r.data : null); }, function(){ useRows(null); }); } catch (e) { useRows(null); }
       }
       bootstrap.ready.then(function(data){
@@ -3794,81 +3437,19 @@
       document.body.appendChild(box);
     }
   })();
-  /* ---------- lecture notes: a lecture list that scrolls on its own, Previous / Next and Report under each lecture's notes,
-     and drawn figures that fit on screen with their controls (Sam, 2026-11-03). Works on any hub whose notes are a
-     .notes-layout with a .lec-nav of buttons (the active one .is-active or aria-current="true") and an article.reading.
-     The hub's own nav buttons do the switching: Previous / Next just click them.
-     --sh-head-h (the sticky top bar) and --sh-vh (the screen height in the page's zoomed px; the text-size setting zooms
-     <html>, where 100vh overshoots) let v3.css size the list and the figures. ---------- */
+  /* ---------- lecture notes: drawn figures that fit on screen with their controls (Sam, 2026-11-03). --sh-vh (the screen
+     height in the page's zoomed px; the text-size setting zooms <html>, where 100vh overshoots) lets widget/hub.css and
+     v3.css size the figures and the notes' lecture list. The old pages' lecture pager (Previous / Next and Report under
+     their .notes-layout) and its measuring of their top bar came out on 2026-11-25: the engine draws its own
+     (widget/hub.js). ---------- */
   if (!EXPORT_ONLY) (function(){
     var root = document.documentElement;
     function zoom(){ try { return parseFloat(getComputedStyle(root).zoom) || parseFloat(root.style.zoom) || 1; } catch (e) { return 1; } }
-    function headH(){ var h = document.querySelector("header.hub-header, .hub-header"); return h ? h.offsetHeight : 0; }
-    /* measure first, then write, and only what changed: writing --sh-vh before measuring the bar made the browser lay the
-       whole page out twice on every call (a slow phone felt it after Home, 2026-11-20) */
+    /* write only what changed: a write makes the browser lay the page out again (a slow phone felt it after Home, 2026-11-20) */
     function setVar(k, v){ if (root.style.getPropertyValue(k) !== v) root.style.setProperty(k, v); }
     function fit(){
-      var vh = (window.innerHeight / zoom()) + "px", hh = headH() + "px";
-      setVar("--sh-vh", vh);
-      setVar("--sh-head-h", hh);
+      setVar("--sh-vh", (window.innerHeight / zoom()) + "px");
       fitFigs();
-    }
-    function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-    function navBtns(nav){ return Array.prototype.slice.call(nav.querySelectorAll("button")).filter(function(b){ return !b.closest(".sh-lec-pager"); }); }
-    function isCur(b){ return b.classList.contains("is-active") || b.getAttribute("aria-current") === "true"; }
-    function lecId(b){ return b.getAttribute("data-lec") || b.getAttribute("data-goto-lecture") || b.getAttribute("data-id") || ""; }
-    function info(b){
-      var num = b.querySelector(".lec-num, .snum"), t = b.querySelector(".t");
-      var n = num ? num.textContent.trim() : "", title = t ? t.textContent.trim() : b.textContent.trim();
-      return { id: lecId(b), num: n, title: title, label: (n ? n + " · " : "") + title };
-    }
-    var FLAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
-    function side(dir, x){
-      return '<button type="button" class="sh-lec-pg sh-lec-pg-' + dir + '" data-sh-pager="' + dir + '">' +
-        '<span class="sh-lec-pg-k">' + (dir === "prev" ? "&larr; Previous" : "Next &rarr;") + '</span>' +
-        '<span class="sh-lec-pg-t">' + esc(x.label) + '</span></button>';
-    }
-    function go(lay, i){
-      var b = navBtns(lay.querySelector(".lec-nav"))[i]; if (!b) return;
-      b.click();
-      setTimeout(function(){
-        var nl = document.querySelector(".notes-layout"); if (!nl) return;
-        var top = nl.getBoundingClientRect().top + window.pageYOffset - headH() - 10;
-        window.scrollTo(0, Math.max(0, top));
-      }, 40);
-    }
-    function decorate(lay){
-      var nav = lay.querySelector(":scope > .lec-nav"), art = lay.querySelector("article.reading");
-      if (!nav || !art) return;
-      var btns = navBtns(nav), cur = -1;
-      btns.forEach(function(b, i){ if (cur < 0 && isCur(b)) cur = i; });
-      if (cur < 0) return;
-      /* keep the open lecture in view in the list (down the side on wide screens, across the top on phones) */
-      if (!nav.__shSeen) {
-        nav.__shSeen = 1;
-        var b = btns[cur], nr = nav.getBoundingClientRect(), br = b.getBoundingClientRect();
-        if (nav.scrollHeight > nav.clientHeight + 2 && (br.bottom > nr.bottom || br.top < nr.top)) nav.scrollTop += br.top - nr.top - nav.clientHeight / 2 + br.height / 2;
-        if (nav.scrollWidth > nav.clientWidth + 2 && (br.right > nr.right || br.left < nr.left)) nav.scrollLeft += br.left - nr.left - 12;
-      }
-      if (art.querySelector(":scope > .sh-lec-pager")) return;
-      var me = info(btns[cur]), prev = btns[cur - 1], next = btns[cur + 1];
-      var bar = document.createElement("nav");
-      bar.className = "sh-lec-pager"; bar.setAttribute("aria-label", "Other lectures"); bar.setAttribute("data-sh-noread", "");
-      bar.innerHTML = (prev ? side("prev", info(prev)) : '<span class="sh-lec-pg-gap"></span>') +
-        '<button type="button" class="sh-lec-flag" data-sh-lecflag="1" title="Something wrong or confusing in these notes? Tell us.">' + FLAG + '<span>Report a problem with these notes</span></button>' +
-        (next ? side("next", info(next)) : '<span class="sh-lec-pg-gap"></span>');
-      bar.addEventListener("click", function(e){
-        var t = e.target.closest("button"); if (!t) return;
-        if (t.hasAttribute("data-sh-lecflag")) {
-          if (window.shTrack) window.shTrack("notes:report");
-          if (window.shOpenFlag) window.shOpenFlag({ lec: me.id, label: me.label });
-          return;
-        }
-        var dir = t.getAttribute("data-sh-pager");
-        if (window.shTrack) window.shTrack("notes:" + dir);
-        go(lay, dir === "prev" ? cur - 1 : cur + 1);
-      });
-      art.appendChild(bar);
     }
     /* A drawn figure with controls (.anima: figure.iso-figure, then .am-controls and readouts) stays pinned under the top bar
        while its controls and explanation scroll up beside it, so the picture and what you change are on screen together.
@@ -3876,7 +3457,7 @@
     function fitFigs(){
       var all = document.querySelectorAll(".anima"); if (!all.length) return;
       var wide = window.matchMedia("(min-width: 861px)").matches;
-      var room = window.innerHeight / zoom() - headH();
+      var room = window.innerHeight / zoom();
       all.forEach(function(a){
         var figs = a.querySelectorAll(":scope > figure.iso-figure"), ctl = a.querySelector(":scope > .am-controls");
         var f = figs.length === 1 && ctl ? figs[0] : null;
@@ -3890,7 +3471,6 @@
     var queued = false, lastFigs = [];
     function scan(){
       queued = false;
-      document.querySelectorAll(".notes-layout").forEach(decorate);
       /* re-measure figures only when the set on the page changed (the page changes a lot: clocks, timers, animations) */
       var figs = Array.prototype.slice.call(document.querySelectorAll(".anima"));
       if (figs.length !== lastFigs.length || figs.some(function(f, i){ return f !== lastFigs[i]; })) { lastFigs = figs; fitFigs(); }
@@ -3898,35 +3478,29 @@
     function queue(){ if (!queued) { queued = true; requestAnimationFrame(scan); } }
     function start(){
       fit(); scan();
-      new MutationObserver(function(muts){
-        for (var i = 0; i < muts.length; i++) {
-          var t = muts[i].target;
-          if (t.nodeType === 1 && t.closest && t.closest(".sh-lec-pager")) continue;
-          queue(); return;
-        }
-      }).observe(document.body, { childList: true, subtree: true });
+      new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
       window.addEventListener("resize", fit);
       /* a tab or mode switch can show figures that were already on the page, hidden */
       document.addEventListener("click", function(){ setTimeout(fitFigs, 80); }, true);
-      var h = document.querySelector("header.hub-header, .hub-header");
-      if (h && window.ResizeObserver) new ResizeObserver(fit).observe(h);
       document.addEventListener("sh:pref", function(){ setTimeout(fit, 30); });
     }
-    if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+    /* in the next frame, not in the script that loads the widget: fit() measures, and with v3.css just put in that laid the
+       whole page out inside this script (about 65 ms of its 190 on perf.js's slow phone, 2026-11-20); in a frame the browser
+       lays the page out once anyway (a tab opened in the background runs it when it's first shown) */
+    function soon(){ if (window.requestAnimationFrame) requestAnimationFrame(start); else start(); }
+    if (document.body) soon(); else document.addEventListener("DOMContentLoaded", soon);
   })();
   /* click analytics (widget/clicks.js): what people use, for improving each hub */
-  /* the clicks and events go with question health's rows in one call (shAnalytics.send, migration_v82): widget/clicks.js
-     sends through the client it is given, and here that client hands its two calls to the batch. (clicks.js itself is
-     unchanged: it goes to the dashboard too, which still makes its two calls; its page budget had no room.) */
+  /* the clicks and events go to the batch (shAnalytics.send), which sends them to the analytics database: widget/clicks.js
+     sends through the client it is given, and here that client hands its two calls to the batch. (clicks.js goes to the
+     dashboard too, which sends them there itself, widget/dash.js.) */
   var clicksSb = !supabase ? null : { rpc: function(fn, a){
     if ((fn === "record_clicks" || fn === "record_events") && a && Array.isArray(a.p_items)) { window.shAnalytics.send(fn === "record_clicks" ? "clicks" : "events", a.p_items); return Promise.resolve({ data: null, error: null }); }
     return supabase.rpc(fn, a);
   } };
   if (!EXPORT_ONLY && supabase) widgetFile("clicks.js", function(){ if (window.shClicks) window.shClicks.start({ sb: clicksSb, hub: HUB, visitor: VISITOR_ID, section: currentSection }); });
   /* replies (widget/replies.js): tells someone once when their report or suggestion has been dealt with, plus notices to everyone */
-  if (!EXPORT_ONLY && supabase) widgetFile("replies.js", function(){ if (window.shReplies) window.shReplies.start({ sb: supabase, visitor: VISITOR_ID, hub: HUB, bootstrap: bootstrap.ready,
-    /* the game layer's Inbox (the idea board's notes) on a page that wants it, whether or not its bootstrap answered */
-    v2: function(){ return GAME.want && GAME.on !== false; } }); });
+  if (!EXPORT_ONLY && supabase) widgetFile("replies.js", function(){ if (window.shReplies) window.shReplies.start({ sb: supabase, visitor: VISITOR_ID, hub: HUB, bootstrap: bootstrap.ready }); });
   /* "Is this your other device?" (widget/linkask.js): offers to link devices that use the same name */
   if (!EXPORT_ONLY && supabase) widgetFile("linkask.js", function(){ if (window.shLinkAsk) window.shLinkAsk.start({ sb: supabase, hub: HUB, section: currentSection, bootstrap: bootstrap.ready, bootstrapName: bootstrap.linkName }); });
 })();

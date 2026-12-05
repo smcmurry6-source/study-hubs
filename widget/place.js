@@ -7,14 +7,16 @@
 
    The drawings are a kit, widget/hub-art/place.js (window.SH_PLACE, built from tools/figures/site/place.mjs), fetched
    here the first time a place is drawn; each seasonal set and the rank sets are a file of their own
-   (widget/hub-art/place/<set>.js), fetched only when a piece of that set stands at the place or is in the drawer.
+   (widget/hub-art/place/<set>.js), fetched only when a piece of that set stands at the place or is in Customize's list.
 
    What it shows:
      - the card (shPlace.card): the place as a picture with Timmy at the door; tapping it opens the full view;
      - the full view (shPlace.open): Timmy hops between spots on the ground, waves, talks from a bubble over his head,
        and looks, moves and behaves as his HP says (the kit's HEALTH table); tapping things plays their eggs; the medal
        board opens the big view of every hub's medal;
-     - the customizer: what stands where, from what you own, saved at once through equip_item;
+     - the customizer: what stands where, from what you own, saved at once through equip_item. Four tabs (Timmy, Home,
+       Scene, Yard, with the yard's five spots under its tab) over one list of what you own of that kind, newest first;
+       a tap answers at once and redraws only what changed (Sam, 2026-11-24, "Customize" below);
      - Collections (open({ collections: true }), or its button by Customize and Shop): every season's set, every
        year-round collection and the rare costumes, with what you own of each, and the bonus a finished one pays
        (migration_v75: get_my_collections, claim_collections_v2).
@@ -76,11 +78,12 @@
   function byK(list, k){ for (var i = 0; i < list.length; i++) if (list[i].k === k) return list[i]; return null; }
 
   /* ---------- what the place knows: whose it is, what's owned, what stands where, the rank and the medals ---------- */
-  var S = { sb: null, visitor: null, game: false, eq: {}, own: {}, locked: [], seasons: [], coll: null, collPays: 0, profile: null, flair: null, tints: null, asked: false };
+  var S = { sb: null, visitor: null, game: false, eq: {}, own: {}, at: {}, locked: [], seasons: [], coll: null, collPays: 0, profile: null, flair: null, tints: null, asked: false };
   var YARD_SLOTS = ["left", "front", "corner", "side", "right"], UPS = ["windows", "porch", "chimney", "flag"];
   function takeShop(sh){
     if (!sh || typeof sh !== "object" || !sh.inventory) return false;
-    S.game = true; S.eq = copy(sh.equipped); S.own = {}; (sh.inventory || []).forEach(function(x){ if (x && x.id) S.own[x.id] = x.how || "bought"; });
+    S.game = true; S.eq = copy(sh.equipped); S.own = {}; S.at = {};
+    (sh.inventory || []).forEach(function(x){ if (x && x.id) { S.own[x.id] = x.how || "bought"; var t = x.at ? Date.parse(x.at) : NaN; if (t === t) S.at[x.id] = t; } });
     S.locked = (sh.locked || []).filter(function(x){ return x && x.id; });
     S.seasons = Array.isArray(sh.seasons) ? sh.seasons.slice() : [];
     return true;
@@ -145,8 +148,17 @@
     var lane = o.yard.side && (byK(TP.YARD, o.yard.side) || {}).wide; if (lane) delete o.yard.corner;
     UPS.forEach(function(u){ if (e[u]) o.up[u] = true; });
     if (!byK(TP.PAINTS, o.paint)) o.paint = "cream";
+    /* your newest weekly pennant flies from the lamp post (widget/pet.js's shPet.week, drawn by window.SH_PENNANT); a
+       visit shows none: get_place says nothing about which weeks someone studied */
+    if (!m.visiting) { var pw = pennants(); if (pw.list[0]) o.pennant = W.SH_PENNANT.flag(pw.list[0], { edge: true }); }
     if (extra) Object.keys(extra).forEach(function(k){ o[k] = extra[k]; });
     return o;
+  }
+  /* the weekly pennants earned (newest first) and where this week stands, or nothing without widget/pet.js or the art */
+  function pennants(ask){
+    var P = W.shPet, K = W.SH_PENNANT, w = null;
+    try { w = P && P.week && K ? P.week(ask) : null; } catch (e) { w = null; }
+    return w ? { w: w, list: w.pennants || [], K: K } : { w: null, list: [], K: null };
   }
   /* Timmy, as widget/pet.js draws him at this HP, in what he has on at his place, and nothing when nothing is on (Sam,
      2026-11-12: "if someone doesnt have a costume applied, they are naked. What you put wins"): never a holiday's
@@ -200,9 +212,9 @@
            as a bare picture it carries the description itself */
         /* the picture is a still, with the moving one drawn over it in its own shadow root (as the full view's stage
            is). It was one image that moved inside, which a browser draws again whole on every frame: a drawing in the
-           page costs a third of that and can be taken away. A page that wants it quiet (the dashboard, while it
-           scrolls or rests) puts .is-rest on the moving one (.tpc-live), which place.css then doesn't draw: every
-           moving shape in it is a layer to the browser. It starts that way inside anything that is .is-rest */
+           page costs a third of that and can be taken away. A page puts .is-away on the moving one (.tpc-live) while
+           the card is off the screen (the dashboard, lifeWatch), and place.css then doesn't draw it: every moving shape
+           in it is a layer to the browser. It starts that way inside anything that is .is-away */
         btn.innerHTML = img(svg, opt.label === false ? "" : sceneAlt(m) + ". Open it.") + (moving ? '<span class="tpc-live" aria-hidden="true"></span>' : "") +
           (opt.label === false ? "" : '<span class="tpc-foot"><b>Timmy’s place</b><span>' + esc(cardName(byK(TP.HOMES, optsOf(m).home).n)) + " · " + esc(lowerFirst(byK(TP.SCENES, optsOf(m).scene).n)) + "</span></span>");
         if (opt.label === false) btn.setAttribute("aria-label", sceneAlt(m) + ". Open it"); else btn.removeAttribute("aria-label");
@@ -211,7 +223,7 @@
           live.attachShadow({ mode: "open" }).innerHTML = "<style>" + TP.CSS.replace(/\.tp-still[^\n]*/, "") +
             /* the stars and sparkles hold still on the card: each one that twinkles is a layer (25 on a night sky) */
             "svg{display:block;width:100%;height:auto}.tp-star,.tp-twinkle{animation:none!important}</style>" + svg;
-          if (btn.closest(".is-rest")) live.classList.add("is-rest");
+          if (btn.closest(".is-away")) live.classList.add("is-away");
         }
         btn.classList.add("is-live");
         if (svg.length < 240000) { lsSet(STILL, /xmlns=/.test(svg) ? svg : svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"')); lsSet(STILL + "_at", art.at ? art.at.join(",") : null); }
@@ -230,7 +242,6 @@
   /* the stage's own rules, inside its shadow root with the kit's: the tap areas, the bubble over Timmy's head, his wave,
      and how he stands at each health level (as on the design page) */
   var STAGE_CSS = [
-    ":host(.is-rest) *{animation:none!important}",
     ":host{display:block}.tp-box{position:relative;line-height:0}.tp-box>svg.tp-scene{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}",
     ".tp-egg{outline:none}.tp-egg:focus-visible{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}.tp-timmy{cursor:pointer}",
     ".tp-hit{position:absolute;inset:0;width:100%;height:100%}.tp-hitarea{fill:transparent;stroke:transparent;stroke-width:2;cursor:pointer;outline:none;transition:fill .15s}",
@@ -347,7 +358,8 @@
      With reduced motion there are no clouds.
      A random trip (Sam, 2026-11-13: "i want random to be for the whole class") also has more(), which asks the server for
      someone else and resolves to their place in the list: the list is the trip so far, Previous goes back through it (not
-     past the first), and Next past the last rolls the die again. ---------- */
+     past the first), and Next past the last rolls the die again.
+     nav.what names the list in the line under the place ("Place 2 of 5 studying now"; "on the board" without it). ---------- */
   var HOME_SVG = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 9.5L10 3.5l7 6M5 8.5V16.5h10V8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var NAV_SVG = { prev: '<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     next: '<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true" focusable="false"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
@@ -399,22 +411,15 @@
       '<div class="tpv-body"><div class="tpv-stagewrap"><div class="tpv-frame"><div class="tpv-stage"></div>' +
       '<button type="button" class="tpv-chip tpv-zoom" data-tp="zoom" aria-pressed="true" hidden>' + ICON.zoom + "<span>Close-up</span></button></div>" + navHTML(nav) + '<p class="tpv-wait" role="status">Opening the door…</p></div><div class="tpv-side"></div></div><div class="tpv-over" hidden></div></div>';
     D.body.appendChild(dlg);
-    V = { dlg: dlg, m: o.place ? theirs(o.place) : mine(), mode: "play", pick: /^(home|scene|timmy|left|front|corner|side|right)$/.test(o.pick || "") ? o.pick : "home", wide: false, src: {}, at: "door", pos: null, dir: 1, busy: false, next: null, raf: 0, camRaf: 0, cam: null, bub: null,
+    V = { dlg: dlg, m: o.place ? theirs(o.place) : mine(), mode: "play", pick: "home", cat: "", spot: "", ask: /^(home|scene|timmy|left|front|corner|side|right)$/.test(o.pick || "") ? o.pick : "", wide: false, at: "door", pos: null, dir: 1, busy: false, next: null, raf: 0, camRaf: 0, cam: null, bub: null,
       lastTap: 0, wander: 0, visible: true, back: o.back !== undefined ? o.back : D.activeElement, onClose: o.onClose || null, nav: nav };
     dlg.addEventListener("close", function(){ if (V && V.dlg === dlg) shut(); });   /* only this window: on a tour the next one may be open already */
-    /* nothing on the stage moves while something in the window scrolls (scroll events don't bubble: caught on the way down) */
-    dlg.addEventListener("scroll", function(){
-      if (!V || V.dlg !== dlg) return;
-      if (!V.scrolling) { V.scrolling = true; stageRest(true); }
-      clearTimeout(V.scT); V.scT = setTimeout(function(){ if (V && V.dlg === dlg) { V.scrolling = false; stageLife(); } }, 260);
-    }, { capture: true, passive: true });
-    $(".tpv-stage", dlg).addEventListener("mouseenter", function(){ stageLife(); });
     dlg.addEventListener("cancel", function(e){ if (!$(".tpv-over", dlg).hidden) { e.preventDefault(); overClose(); } });
     dlg.addEventListener("click", function(e){ if (e.target === dlg) close(); });
     $('[data-tp="close"]', dlg).addEventListener("click", close);
     $('[data-tp="play"]', dlg).addEventListener("click", function(){ setMode("play"); });
     $('[data-tp="customize"]', dlg).addEventListener("click", function(){ setMode("customize"); });
-    $('[data-tp="zoom"]', dlg).addEventListener("click", function(){ V.wide = !V.wide; build(); });
+    $('[data-tp="zoom"]', dlg).addEventListener("click", function(){ V.wide = !V.wide; stageFocus(); });
     if (nav) {
       $('[data-tp="visit-home"]', dlg).addEventListener("click", function(){ hop("home"); });
       ["prev", "next"].forEach(function(k){ var b = $('[data-tp="visit-' + k + '"]', dlg); if (b) b.addEventListener("click", function(){ hop(k === "prev" ? navPrev(nav) : navNext(nav), k); }); });
@@ -429,9 +434,14 @@
     first.then(function(){ if (V && !V.m.visiting) V.m = mine(); return ready(V && V.m); }).then(function(){
       if (!V) return;
       $(".tpv-wait", dlg).hidden = true;
-      build({ hello: !o.collections });
-      if (o.customize && canChange()) setMode("customize");
-      else if (o.collections && !V.m.visiting && S.game) openCollections({ only: true });
+      /* straight into Customize (the shop's "Put it on", coming back from the shop): drawn once, already in it */
+      if (o.customize && canChange()) { V.mode = "customize"; czStart(); build({ now: true }); czLoad(); }
+      else {
+        build({ hello: !o.collections && !o.pennants });
+        if (canChange()) czWarm();
+        if (o.collections && !V.m.visiting && S.game) openCollections({ only: true });
+        else if (o.pennants && !V.m.visiting) openPennants({ only: true });
+      }
       tripOut(dlg);
     }, function(){ if (V) { tripGone(dlg); var w = $(".tpv-wait", dlg); w.hidden = false; w.textContent = "Timmy’s place couldn’t be opened just now. Try again in a moment."; } });
     return api;
@@ -441,34 +451,34 @@
     if (!V) return;
     var v = V; V = null;
     cancelAnimationFrame(v.raf); cancelAnimationFrame(v.camRaf); clearInterval(v.wander); clearTimeout(v.sayT); clearTimeout(v.waveT); clearTimeout(v.mt);
-    if (v.io) v.io.disconnect();
+    if (v.panes) Object.keys(v.panes).forEach(function(k){ if (v.panes[k].io) v.panes[k].io.disconnect(); });
     if (W.shBowl && W.shBowl.showing()) W.shBowl.close();
+    if (v.mode === "customize") czSeen();
     if (v.dlg.parentNode) v.dlg.parentNode.removeChild(v.dlg);
     D.documentElement.classList.remove("tpv-open");
+    /* the cards on the page behind (and the still kept for the dashboard) are drawn again once, now, not at every pick */
+    if (v.dirty) repaintCards();
     try { if (v.back && v.back.isConnected && v.back.focus) v.back.focus(); } catch (e) {}
     clearTimeout(v.navT);
     if (v.onClose) v.onClose(v.nav ? v.nav.at : undefined);   /* a tour says which place it ended at, for the focus */
   }
-  /* The stage's life (2026-11-14, Sam: "scrolling and things are kind of sluggish and jittery"). What moves on the stage
-     is drawn again on every frame, which a phone can't do while it also scrolls a list. So the stage holds still
-     while anything in the window scrolls, and in Customize it moves for a few seconds after each change (and under a
-     mouse), then rests. In Visit it is the show and keeps moving. */
-  function stageRest(on){ var h = V && $(".tpv-stage", V.dlg); if (h) h.classList.toggle("is-rest", !!on); }
-  function stageLife(){
-    if (!V) return;
-    clearTimeout(V.restT);
-    if (V.scrolling) { stageRest(true); return; }
-    stageRest(false);
-    if (V.mode === "customize") V.restT = setTimeout(function(){ stageRest(true); }, 5000);
-  }
+  /* The stage keeps moving all the time, in Visit and in Customize, while the list beside it scrolls too (Sam,
+     2026-11-22: "I also hate that animations pause"). Until then it held still while anything in the window scrolled
+     and rested 5 s after a change in Customize, and each of those restyled every shape on the stage (:host(.is-rest) *),
+     which cost more than the motion it saved. */
+  /* Customize opens at once: the panel is drawn from what's already here, and a piece whose set's drawing is still on its
+     way shows its frame and name until it comes (czLoad). Until 2026-11-25 it waited for every owned set's file and the
+     shop's frames first ("Getting Timmy's things out…": about a second on a slowed phone) */
   function setMode(mode){
-    if (!V || (mode === "customize" && !canChange())) return;
+    if (!V || (mode === "customize" && !canChange()) || V.mode === mode) return;
+    var was = V.mode;
     V.mode = mode;
-    if (mode !== "customize") { build(); return; }
-    /* the drawer shows everything owned, and the rank pieces still to earn: fetch those sets' drawings first */
-    V.loading = true; build();
-    var done = function(){ if (V) { V.loading = false; build(); } };
-    Promise.all([needPacks(Object.keys(S.own).concat(S.locked.map(function(x){ return x.id; }))), shopArt()]).then(done, done);
+    if (was === "customize") czSeen();
+    if (mode === "customize") czStart();
+    /* the panel now, and the stage (its tap areas on or off) once that is on the screen */
+    chrome(); side();
+    czAfter({ stage: true });
+    if (mode === "customize") czLoad();
   }
 
   /* the camera: in Customize the view moves in on what's being changed (the home, a yard spot, Timmy), and back out for
@@ -498,14 +508,22 @@
     V.camRaf = requestAnimationFrame(step);
   }
 
-  /* draw the stage (the scene inline, in a shadow root so the kit's CSS stays with it) and the panel beside it */
+  /* draw the stage and the panel beside it */
   function build(opt){
+    if (!V || !TP) return;
+    stage(opt);
+    side(V.o);
+  }
+  /* the stage: the scene inline, in a shadow root so the kit's CSS stays with it. In Customize it carries a tap area for
+     each yard spot, the house and Timmy (on top, following him), and the empty spots are dashed, whatever is being
+     changed: picking another spot or tab moves the camera and the highlight (czFocus) and never draws the scene again */
+  function stage(opt){
     if (!V || !TP) return;
     opt = opt || {};
     var dlg = V.dlg, host = $(".tpv-stage", dlg), m = V.m, custom = V.mode === "customize" && canChange();
     if (!custom) V.mode = "play";
     if (!host.shadowRoot) host.attachShadow({ mode: "open" });
-    var sr = host.shadowRoot, still = isStill(), o = optsOf(m, { marks: custom && V.pick !== "timmy" && V.pick !== "home" && V.pick !== "scene" }), L = TP.layout(o), vb = TP.VIEWBOX;
+    var sr = host.shadowRoot, still = isStill(), o = optsOf(m, { marks: custom }), L = TP.layout(o), vb = TP.VIEWBOX;
     cancelAnimationFrame(V.raf); V.busy = false; V.next = null; V.bub = null;
     if (!L.spots[V.at]) V.at = "door";
     var H = HL(); if (H.stay) V.at = "door";
@@ -514,13 +532,14 @@
     var hits = !custom ? "" : '<svg class="tp-hit" viewBox="' + vb.join(" ") + '" aria-label="Spots you can change">' +
       Object.keys(r.slots).map(function(k){ var it = o.yard[k], name = byK(TP.SLOTS, k).n;
         return '<path class="tp-hitarea' + (V.pick === k ? " on" : "") + '" data-pick="' + k + '" d="' + r.slots[k] + '" tabindex="0" role="button" aria-label="' + esc(name + ": " + (it ? byK(TP.YARD, it).n : "empty") + ". Change it") + '"/>'; }).join("") +
-      '<path class="tp-hitarea tp-hithome' + (V.pick === "home" ? " on" : "") + '" data-pick="home" d="' + r.homeHit + '" tabindex="0" role="button" aria-label="' + esc(home.n + ". Change it") + '"/></svg>';
+      '<path class="tp-hitarea tp-hithome' + (V.pick === "home" ? " on" : "") + '" data-pick="home" d="' + r.homeHit + '" tabindex="0" role="button" aria-label="' + esc(home.n + ". Change it") + '"/>' +
+      (g ? '<rect class="tp-hitarea tp-hittimmy' + (V.pick === "timmy" ? " on" : "") + '" data-pick="timmy" width="34" height="48" rx="10" tabindex="0" role="button" aria-label="' + esc(czTimmyName() + ". Change his outfit") + '"/>' : "") + "</svg>";
     host.classList.toggle("is-night", !!(o.night || sc.alwaysNight));
     sr.innerHTML = "<style>" + TP.CSS + "\n" + STAGE_CSS + "</style>" + '<div class="tp-box' + (still ? " tp-still" : "") + '">' +
       r.svg.replace(' aria-hidden="true" focusable="false"', ' role="group" aria-label="' + esc(sceneAlt(m)) + '"') + hits + '<div class="tp-bubble" role="status" aria-live="polite"></div></div>';
-    V.sr = sr; V.layout = L; V.o = o; V.depth = $(".tp-depth", sr); V.tg = $(".tp-timmy", sr); V.tw = V.tg && V.tg.parentNode; V.face = V.tg && $(".tp-tface", V.tg);
+    V.sr = sr; V.layout = L; V.o = o; V.depth = $(".tp-depth", sr); V.tg = $(".tp-timmy", sr); V.tw = V.tg && V.tg.parentNode; V.face = V.tg && $(".tp-tface", V.tg); V.th = $(".tp-hittimmy", sr);
     V.pos = L.spots[V.at].slice(); setTimmy(V.pos, 0, 1, 1);
-    camTo($$("svg.tp-scene, svg.tp-hit", sr), camFor(o), still || opt.hello);
+    camTo($$("svg.tp-scene, svg.tp-hit", sr), camFor(o), still || opt.hello || opt.now);
     if (V.tg) {
       V.tg.setAttribute("role", "button"); V.tg.setAttribute("tabindex", "0"); V.tg.setAttribute("data-tp", "timmy");
       V.tg.setAttribute("aria-label", m.visiting ? "Timmy. Tap him and he waves" : "Timmy, " + H.n.toLowerCase() + ", " + hpOf(m) + " HP. Tap him and he waves");
@@ -535,7 +554,7 @@
       keyed(n, function(){ playEgg(n); });
     });
     $$(".tp-hitarea", sr).forEach(function(p){
-      var go = function(){ V.pick = p.dataset.pick; build(); var n = V && V.sr && $('.tp-hitarea[data-pick="' + V.pick + '"]', V.sr); if (n) n.focus(); };
+      var go = function(){ czGo(p.dataset.pick); };
       p.addEventListener("click", function(e){ e.stopPropagation(); go(); }); keyed(p, go);
     });
     /* the top bar and the panel */
@@ -543,17 +562,12 @@
     /* a top-ten visit: the number badge after the name (gold, silver and bronze for the first three), read out as words */
     $("#tpvT", dlg).innerHTML = m.visiting && m.name ? esc(m.name + "’s place") + (m.top ? ' <span class="tpv-num t' + (m.top <= 3 ? m.top : "x") + '" title="Number ' + m.top + ' on the leaderboard">' +
       '<span aria-hidden="true"><i>#</i>' + m.top + '</span><span class="tpv-sr">, number ' + m.top + " on the leaderboard</span></span>" : "") : "Timmy’s place";
-    var seg = $(".tpv-seg", dlg); seg.hidden = !canChange();
-    $('[data-tp="play"]', dlg).setAttribute("aria-pressed", String(!custom)); $('[data-tp="customize"]', dlg).setAttribute("aria-pressed", String(custom));
-    var zb = $(".tpv-zoom", dlg); zb.hidden = !custom || V.pick === "scene"; zb.setAttribute("aria-pressed", String(!V.wide));
-    dlg.classList.toggle("is-custom", custom);
-    side(o);
+    chrome(true);
     if (opt.burst && !still) burstAt(opt.burst, o);
     if (opt.burst && opt.burst !== "home" && L.spots[opt.burst]) setTimeout(function(){ if (V) goTo(opt.burst); }, still ? 0 : 450);
     if (opt.say) say(opt.say);
     else if (opt.hello && !custom) say(m.visiting ? "Hi! Welcome. Have a look around." : hpLine(H.hello[0]));
     wanderOn();
-    stageLife();
   }
 
   /* ---------- Timmy on the stage: the bubble, the hops, the wave, the flip, the wandering (the reference is the design
@@ -608,6 +622,7 @@
     if (k === "lane" && !eggsOff()) playLane(line); else say(line);
     V.lastTap = Date.now();
     if (k === "mastery") { clearTimeout(V.mt); V.mt = setTimeout(function(){ if (V) openMastery(); }, isStill() ? 0 : 650); }
+    if (k === "pennant") { clearTimeout(V.mt); V.mt = setTimeout(function(){ if (V) openPennants(); }, isStill() ? 0 : 650); }
     if (isStill()) return;
     var target = spotFor(n);
     if (H.stay) { lookAt(target); return; }
@@ -624,7 +639,7 @@
   function spotFor(n){
     var it = n.closest(".tp-item"), k = n.dataset.egg, sp = V.layout.spots;
     if (it && sp[it.dataset.slot]) return it.dataset.slot;
-    if (k === "home" || k === "statue" || k === "brush" || k === "mastery") return sp.deck && Math.random() < .4 ? "deck" : "door";
+    if (k === "home" || k === "statue" || k === "brush" || k === "mastery" || k === "pennant") return sp.deck && Math.random() < .4 ? "deck" : "door";
     var b; try { b = n.getBBox(); } catch (x) { return null; }
     var q = TP.unproject(b.x + b.width / 2, b.y + b.height);
     if (!(q[0] > -2 && q[1] > -2 && q[0] < 16.5 && q[1] < 16.5)) return null;
@@ -636,6 +651,7 @@
     var q = TP.project(p[0], p[1], p[2] || 0);
     V.tg.setAttribute("transform", "translate(" + q[0].toFixed(1) + " " + (q[1] - arc).toFixed(1) + ")");
     V.face.setAttribute("transform", "scale(" + (V.dir * kx).toFixed(3) + " " + ky.toFixed(3) + ")");
+    if (V.th) { V.th.setAttribute("x", (q[0] - 17).toFixed(1)); V.th.setAttribute("y", (q[1] - arc - 47).toFixed(1)); }
     /* drawn in the scene's depth order: in front of what's behind him, behind what's in front */
     var z = TP.timmyZ ? TP.timmyZ(V.layout, p) : p[0] + p[1] + .3, c = V.depth.firstChild;
     while (c && (c === V.tw || +c.getAttribute("data-z") <= z)) c = c.nextSibling;
@@ -758,6 +774,37 @@
       (list.length ? '<ul class="tpv-mgrid">' + list.map(function(x, i){ return '<li class="tpv-mcard lvl-' + x.lvl + '" style="--i:' + i + '">' + medal(x, 72) + "<b>" + esc(name(x.hub)) + '</b><span>' + TP.MEDALS[x.lvl] + "</span></li>"; }).join("") + "</ul>" : "") +
       '<p class="tpv-note">These are the medals each hub gives, the same ones that pop up when one is earned. The board by the house hangs the best twenty.</p>');
   }
+  /* ---------- the weekly pennants (idea board #6, migration_v98): this week's, as far as it's got, and every one earned,
+     newest first. 100 questions from Monday to Sunday (Central), in any hub, earn the week's; the newest flies from the
+     lamp post. Asked of the server when it opens (shPet.week(true): at most every 30 minutes), and drawn again when
+     its answer comes (sh:week). ---------- */
+  function pennantsHTML(){
+    var p = pennants(), w = p.w, K = p.K; if (!w || !K) return "";
+    var d = K.design(w.week), got = w.done, left = Math.max(0, w.goal - w.n), pct = Math.round(Math.min(1, w.n / w.goal) * 100);
+    var day = function(k, o){ var q = String(k).split("-"); return new Date(+q[0], +q[1] - 1, +q[2], 12).toLocaleDateString("en-US", o || { month: "short", day: "numeric", year: "numeric" }); };
+    var now = '<div class="tpn-now' + (got ? " is-got" : "") + '">' + K.svg(w.week, 92, { dim: !got }) + '<div class="tpn-nowt"><p class="tpv-gk">This week, ' + esc(day(w.week, { month: "short", day: "numeric" })) + " to " + esc(day(w.ends, { month: "short", day: "numeric" })) + "</p>" +
+      "<b>" + (got ? "Yours! It’s flying by the path." : w.n >= w.goal ? "A hundred! Your pennant is on its way." : esc(Math.min(w.n, 999) + " of " + w.goal + " questions")) + "</b>" +
+      (got ? "" : '<div class="tpv-meter" aria-hidden="true"><i style="width:' + pct + '%"></i></div>') +
+      "<span>" + (got ? esc((d ? d.name + "’s, with " + d.badge : "This week’s") + ".") : esc(left ? left + " more by Sunday night, in any hub" + (w.pays ? ", for this pennant and +" + w.pays.toLocaleString() + " XP and crowns." : ", for this pennant.") : "")) + "</span>" +
+      (w.cls ? '<span class="tpn-class">' + w.cls.toLocaleString() + " in the class have theirs this week</span>" : "") + "</div></div>";
+    var list = p.list.map(function(k, i){ var g = K.design(k); return '<li class="tpv-mcard tpn-card" style="--i:' + i + '">' + K.svg(k, 64) + "<b>" + esc(day(k, { month: "short", day: "numeric" })) + "</b><span>" + esc(g ? g.name + " #" + g.nth : "") + "</span></li>"; }).join("");
+    return '<div class="tpv-mhead"><h3 id="tpvO">Your weekly pennants</h3><p>' + (p.list.length ? p.list.length + (p.list.length === 1 ? " pennant" : " pennants") + " earned" : "None yet: your first one flies by the path") + "</p></div>" + now +
+      (list ? '<ul class="tpv-mgrid tpn-grid">' + list + "</ul>" : "") +
+      '<p class="tpv-note">Answer 100 questions from Monday to Sunday, in any hub, and Timmy gets that week’s pennant. Each one is new: the felt and its badge are the month’s, the stars count which week of the month it is, and the sleeve is the school year’s color.</p>';
+  }
+  function openPennants(o){
+    if (!V || V.m.visiting) return;
+    o = o || {};
+    track("place:pennants");
+    pennants(true);
+    overOpen(pennantsHTML(), "is-pennants", o.only ? "Close pennants" : "Back to the place");
+    V.overOnly = !!o.only; V.penOpen = true;
+  }
+  D.addEventListener("sh:week", function(){
+    var ov = V && V.penOpen && $(".tpv-over", V.dlg), box = ov && !ov.hidden && $(".tpv-overin.is-pennants", ov); if (!box) return;
+    var x = $(".tpv-ox", box); Array.prototype.slice.call(box.childNodes).forEach(function(n){ if (n !== x) n.remove(); });
+    box.insertAdjacentHTML("beforeend", pennantsHTML());
+  });
   function overOpen(html, cls, xLabel){
     var ov = $(".tpv-over", V.dlg);
     ov.innerHTML = '<div class="tpv-overin' + (cls ? " " + cls : "") + '" role="dialog" aria-modal="true" aria-labelledby="tpvO"><button type="button" class="tpv-x tpv-ox" data-tp="over-close" aria-label="' + esc(xLabel || "Back to the place") + '">' + X_SVG + "</button>" + html + "</div>";
@@ -768,6 +815,7 @@
   function overClose(){
     if (!V) return;
     if (V.collIO) { V.collIO.disconnect(); V.collIO = null; }
+    V.penOpen = false;
     if (V.overOnly) { V.overOnly = false; close(); return; }   /* opened for Collections alone (the dashboard's button): closing it closes the place */
     var ov = $(".tpv-over", V.dlg); ov.hidden = true; ov.innerHTML = "";
     var b = V.overBack || $('[data-tp="close"]', V.dlg); try { b.focus(); } catch (e) {}
@@ -959,34 +1007,38 @@
     if (parts && o && o.say) parts.say = o.say;
     try { P.setOutfit(id, parts); } catch (e) {}
   }
+  /* the bar's Timmy follows once you stop trying things on, not at every one */
+  var followT = 0;
+  function follow(){ clearTimeout(followT); followT = setTimeout(function(){ needPacks(equippedIds({ eq: S.eq })).then(barFollow, barFollow); }, 350); }
   var chain = Promise.resolve(), pending = 0;
   function equip(slot, id, fx){
     if (!canChange()) return;
-    S.eq = applied(S.eq, slot, id || null); V.m = mine();
+    S.eq = applied(S.eq, slot, id || null); V.m = mine(); V.dirty = true;
     track("place:equip:" + slot);
-    if (slot === "outfit") needPacks([id]).then(barFollow, barFollow);
-    if (fx !== false) { needPacks([id]).then(function(){ if (V) build(fx || {}); repaintCards(); }); }
+    if (slot === "outfit") follow();
+    if (fx !== false) czAfter(slot === "outfit" ? { timmy: true, fx: fx || {} } : { stage: true, fx: fx || {} });
     pending++;
     chain = chain.then(function(){ return S.sb.rpc("equip_item", { p_visitor: S.visitor, p_slot: slot, p_item: id || null }); }).then(function(r){ pending--; return r; }, function(){ pending--; return null; }).then(function(r){
       var d = r && r.data;
       if (!r || r.error || !d || !d.ok) throw new Error("refused");
-      if (!pending && JSON.stringify(sorted(d.equipped || {})) !== JSON.stringify(sorted(S.eq))) { S.eq = copy(d.equipped); if (V && !V.m.visiting) { V.m = mine(); build(); } repaintCards(); if (slot === "outfit") needPacks(equippedIds({ eq: S.eq })).then(barFollow, barFollow); }
+      if (!pending && JSON.stringify(sorted(d.equipped || {})) !== JSON.stringify(sorted(S.eq))) { S.eq = copy(d.equipped); if (V && !V.m.visiting) { V.m = mine(); V.dirty = true; czMarks(); czAfter({ stage: true }); } else repaintCards(); follow(); }
     }).then(null, function(){
       /* it didn't save: show what the server has, and say so */
       return S.sb.rpc("get_my_shop", { p_visitor: S.visitor }).then(function(r){ if (r && !r.error) takeShop(r.data); }, function(){}).then(function(){
-        if (slot === "outfit") needPacks(equippedIds({ eq: S.eq })).then(barFollow, barFollow);
-        if (V && !V.m.visiting) { V.m = mine(); needPacks(equippedIds(V.m)).then(function(){ if (V) build({ say: "That didn’t save, so I put it back." }); }); }
-        repaintCards();
+        if (slot === "outfit") follow();
+        if (V && !V.m.visiting) { V.m = mine(); V.dirty = true; czMarks(); czAfter({ stage: true, fx: { say: "That didn’t save, so I put it back." } }); }
+        else repaintCards();
       });
     });
   }
   function sorted(o){ var c = {}; Object.keys(o).sort().forEach(function(k){ c[k] = o[k]; }); return c; }
   function repaintCards(){ CARDS = CARDS.filter(function(x){ return x.host.isConnected; }); CARDS.forEach(function(x){ x.paint(); }); }
 
-  /* ---------- the panel beside the stage: Visit (his health, the medals) or Customize (the dock and the drawer) ---------- */
-  var DOCK_N = { right: "Back", side: "Side", left: "Path, left", front: "Path, right", corner: "Front" };
-  var DRAWER = { home: ["Homes", "The cottage is every Timmy’s first home."], scene: ["Scenes", "Where the whole place stands."], timmy: ["Timmy’s wardrobe", "Pick an outfit off the rail."] };
-  var RANKS = ["", "Antique", "Bronze", "Silver", "Gold", "Diamond", "Dark Matter"];
+  /* ---------- the panel beside the stage: Visit (his health, the medals) or Customize (below) ---------- */
+  /* what a locked rank piece says it needs, by the server's gtier: the Handpiece's names alone, the later journeys' with
+     the journey first ("Reach ModuPro Gold"), as widget/ranks.js nameOf() names them */
+  var RANKS = (function(){ var m = ["Stone", "Antique", "Bronze", "Silver", "Gold", "Diamond", "Dark Matter"], out = [""].concat(m.slice(1));
+    ["ModuPro", "Loupes"].forEach(function(j){ m.forEach(function(n){ out.push(j + " " + n); }); }); return out; })();
   var THUMBS = {};
   function thumb(kind, k, o){
     var id = kind + ":" + k + ":" + JSON.stringify(o || {});
@@ -1011,7 +1063,7 @@
         : '<p class="tpv-gnone">No hub medals yet</p>') + "</div>" +
       '<p class="tpv-gtip">Tap Timmy and he waves. The sun, the house and the things in the yard each do something too.</p>' +
       (V.nav && V.nav.more ? '<p class="tpv-gnav">Picked at random from the class<span>Next: ' + (navNext(V.nav) === "more" ? "someone else at random" : esc(V.nav.list[navNext(V.nav)].name)) + "</span></p>"
-        : V.nav && V.nav.list.length > 1 ? '<p class="tpv-gnav">Place ' + (V.nav.at + 1) + " of " + V.nav.list.length + " on the board<span>Next: " + esc(V.nav.list[navStep(V.nav, 1)].name) + "</span></p>" : "") + "</div>";
+        : V.nav && V.nav.list.length > 1 ? '<p class="tpv-gnav">Place ' + (V.nav.at + 1) + " of " + V.nav.list.length + " " + esc(V.nav.what || "on the board") + "<span>Next: " + esc(V.nav.list[navStep(V.nav, 1)].name) + "</span></p>" : "") + "</div>";
     var mb = $('[data-tp="mastery"]', el); if (mb) mb.addEventListener("click", openMastery);
   }
   /* your own place's panel (Sam, 2026-11-14: "way more epic and better buttons/ui"): Timmy as he is today with his
@@ -1033,12 +1085,20 @@
       '<div class="tpv-gmedals"><p class="tpv-gk">Hub mastery</p>' + (fl.length
         ? '<ul class="tpv-gml">' + fl.slice(0, 8).map(function(x){ var n = hub(x.hub); return '<li title="' + esc(n) + '"><span aria-hidden="true">' + medal(x) + '</span><span class="tpv-gmn">' + esc(n) + "</span></li>"; }).join("") + "</ul>" +
           '<div class="tpv-row"><button type="button" class="tpv-btn" data-tp="mastery">' + ICON.medal + "<span>See the medals</span></button></div>"
-        : '<p class="tpv-gnone">No hub medals yet: your first one hangs on the board by the house.</p>') + "</div>" +
+        : '<p class="tpv-gnone">No hub medals yet: your first one hangs on the board by the house.</p>') + "</div>" + pennantCard() +
       '<p class="tpv-gtip">Tap Timmy and he waves; tap him again while he’s waving. The sun, the house and the things in the yard each do something too.</p></div>';
     var mb = $('[data-tp="mastery"]', el); if (mb) mb.addEventListener("click", openMastery);
     var cb = $('[data-tp="customize2"]', el); if (cb) cb.addEventListener("click", function(){ setMode("customize"); });
     var sb = $('[data-tp="shop"]', el); if (sb) sb.addEventListener("click", toShop);
     var lb = $('[data-tp="collections"]', el); if (lb) lb.addEventListener("click", function(){ openCollections(); });
+    var pb = $('[data-tp="pennants"]', el); if (pb) pb.addEventListener("click", function(){ openPennants(); });
+  }
+  /* the panel's pennant row: this week's (dimmed until it's earned), how far along, and the button to all of them */
+  function pennantCard(){
+    var p = pennants(), w = p.w; if (!w) return "";
+    return '<div class="tpv-gmedals tpn-side"><p class="tpv-gk">Weekly pennant</p><div class="tpn-row">' + p.K.svg(w.week, 52, { dim: !w.done }) +
+      "<p><b>" + (w.done ? "This week’s is yours" : esc(Math.min(w.n, 999) + " of " + w.goal + " this week")) + "</b>" + (p.list.length ? p.list.length + " earned in all" : "100 questions by Sunday earns it") + "</p></div>" +
+      '<div class="tpv-row"><button type="button" class="tpv-btn" data-tp="pennants">' + ICON.medal + "<span>See the pennants</span></button></div></div>";
   }
   /* the customizer's cards sit in their rarity's frame, the shop's own card art (widget/hub-art/shop.js, SH_SHOP_ART.frame;
      Sam, 2026-11-14: "the things you have should reuse the rarity art instead of just having 'legendary' in yellow").
@@ -1051,7 +1111,7 @@
   function rarOf(r){ r = String(r || "common").toLowerCase(); return r.charAt(0).toUpperCase() + r.slice(1); }
   function rframe(r){
     if (!SA) return "";
-    /* the frames hold still here (in the shop they move): a drawer has dozens of them, each an image, and an image
+    /* the frames hold still here (in the shop they move): Customize's list has dozens of them, each an image, and an image
        that moves inside is drawn again on every frame, which made the list jitter as it scrolled (2026-11-14) */
     var key = rarOf(r);
     if (!FRAMES[key]) FRAMES[key] = img(SA.frame(key), "", "tpv-rframe");
@@ -1060,88 +1120,306 @@
   function rarTag(r){ return '<i class="tpv-rar r-' + String(r || "free").toLowerCase() + '">' + esc(r || "Default") + "</i>"; }
   function owned(x){ return !x.id || !!S.own[x.id]; }
   function howTag(x){ var how = x.id ? S.own[x.id] : ""; return how === "gift" ? "A gift" : how === "rank" ? (x.rankName || "Rank") + " rank" : ""; }
-  function side(o){
-    var el = $(".tpv-side", V.dlg), m = V.m, H = HL();
-    if (V.mode !== "customize" && m.visiting) { guestCard(el, m); return; }
-    if (V.mode !== "customize") { hostCard(el, m, H); return; }
-    if (V.loading) { el.innerHTML = '<p class="tpv-note" role="status">Getting Timmy’s things out…</p>'; return; }
-    var pick = V.pick, h = byK(TP.HOMES, o.home), lane = !!(o.yard.side && byK(TP.YARD, o.yard.side).wide), e = S.eq;
-    if (pick === "corner" && lane) pick = V.pick = "side";
-    /* the dock: what's in every spot right now, as pictures */
-    var tile = function(k, label, pic, full, small){ return '<button type="button" class="tpv-tile' + (small ? " is-slot" : "") + (pick === k ? " on" : "") + (pic ? "" : " is-empty") + '" data-tp="pick-' + k + '" data-pick="' + k + '" aria-pressed="' + (pick === k) + '" aria-label="' + esc(full) + '"><span class="tpv-tpic">' +
-      (pic || '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>') + "</span><span>" + esc(label) + "</span></button>"; };
-    var curOut = byK(TP.OUTFITS, key("outfit", e.outfit)), sc = byK(TP.SCENES, o.scene);
-    var dock = '<div class="tpv-dock" role="group" aria-label="What to change"><div class="tpv-dmain">' +
-      tile("home", "Home", thumb("home", o.home, { scene: o.scene }), "Home: " + h.n) + tile("scene", "Scene", thumb("scene", o.scene), "Scene: " + sc.n) + tile("timmy", "Timmy", thumb("outfit", curOut ? curOut.k : ""), "Timmy: " + (curOut ? curOut.n : "no outfit")) + "</div>" +
-      '<div class="tpv-dyard"><span class="tpv-dlab">The yard</span>' + TP.SLOTS.filter(function(q){ return !(q.k === "corner" && lane); }).map(function(q){ var it = byK(TP.YARD, o.yard[q.k] || "");
-        return tile(q.k, DOCK_N[q.k] || q.n, it ? thumb("yard", it.k, { scene: o.scene }) : "", q.n + ": " + (it ? it.n : "empty"), true); }).join("") + "</div></div>";
-    /* the drawer: one kind of thing, what you own of it, in up to four tabs (the classics, the year-round collections,
-       the seasonal sets, the rank rewards). A collection's piece carries coll (sets.mjs COLLECTIONS). */
-    var kind = pick === "home" || pick === "scene" ? pick : pick === "timmy" ? "outfit" : "yard", sl = kind === "yard" ? byK(TP.SLOTS, pick) : null;
-    var all = kind === "home" ? TP.HOMES : kind === "scene" ? TP.SCENES : kind === "outfit" ? TP.OUTFITS : TP.YARD.filter(function(y){ return !y.wide || pick === "side" || pick === "corner"; });
-    var curK = kind === "home" ? o.home : kind === "scene" ? o.scene : kind === "outfit" ? (curOut ? curOut.k : "") : o.yard[pick] || "";
-    var mineOf = all.filter(owned), cur = byK(all, curK);
-    var lockedOf = S.locked.filter(function(x){ return x.kind === kind; }).map(function(x){ var q = byK(all, key(kind, x.id)) || { k: x.id, n: (TP.setInfo(x.id) || {}).n || x.name, rarity: "" }; return { x: q, tier: x.rank_tier }; });
-    var groups = [["classic", "Classics", mineOf.filter(function(x){ return !x.set; })], ["coll", "Collections", mineOf.filter(function(x){ return x.coll; })], ["sets", "Seasonal", mineOf.filter(function(x){ return x.set && x.set !== "rank" && !x.coll; })], ["rank", "Rank", mineOf.filter(function(x){ return x.set === "rank"; })]]
-      .filter(function(g){ return g[2].length || g[0] === "classic" || (g[0] === "rank" && lockedOf.length); });
-    var src = V.src[kind]; if (!src || V.srcFor !== pick + ":" + curK) src = cur && cur.coll ? "coll" : cur && cur.set && cur.set !== "rank" ? "sets" : cur && cur.set === "rank" ? "rank" : src || "classic";
-    if (!groups.some(function(g){ return g[0] === src; })) src = groups[0][0];
-    V.src[kind] = src; V.srcFor = pick + ":" + curK;
-    var tabs = groups.length < 2 ? "" : '<div class="tpv-seg tpv-tabs" role="group" aria-label="Which pieces">' + groups.map(function(g){ return '<button type="button" data-tp="src-' + g[0] + '" data-src="' + g[0] + '" aria-pressed="' + (g[0] === src) + '">' + g[1] + ' <span class="num">' + (g[2].length + (g[0] === "rank" ? lockedOf.length : 0)) + "</span></button>"; }).join("") + "</div>";
-    var pic = function(x){ return kind === "outfit" ? thumb("outfit", x.k) : kind === "scene" ? thumb("scene", x.k) : thumb(kind, x.k, { scene: o.scene }); };
-    var SEP = '<span class="tpv-sr">, </span>', framed = !!SA, kc = kind === "scene" ? " k-scene" : "";
-    var face = function(r, picHtml, name, tag, how){ return rframe(r) + '<span class="tpv-cpic' + kc + '">' + picHtml + '</span><span class="tpv-ctext"><span class="tpv-cname">' + esc(name) + "</span>" + SEP + '<span class="tpv-cmeta">' + tag + "</span></span>" +
-      (how ? SEP + '<span class="tpv-how">' + esc(how) + "</span>" : ""); };
-    var cardOf = function(x, on, tag){
-      if (framed) return '<button type="button" class="tpv-card is-framed' + (on ? " on" : "") + '" data-tp="piece" data-item="' + esc(x.id || "") + '" aria-pressed="' + !!on + '">' + face(x.rarity, pic(x), cardName(x.n), tag || rarTag(x.rarity), howTag(x)) + "</button>";
-      return '<button type="button" class="tpv-card' + (on ? " on" : "") + '" data-tp="piece" data-item="' + esc(x.id || "") + '" aria-pressed="' + !!on + '"><span class="tpv-cpic">' + pic(x) + '</span><span class="tpv-cname">' + esc(cardName(x.n)) + "</span>" + (tag || rarTag(x.rarity)) + (howTag(x) ? '<span class="tpv-how">' + esc(howTag(x)) + "</span>" : "") + "</button>"; };
-    var lockCard = function(q){
-      if (framed) return '<span class="tpv-card is-framed is-locked">' + face(q.x.rarity, byK(all, q.x.k) ? pic(q.x) : "", cardName(q.x.n), q.x.rarity ? rarTag(q.x.rarity) : "", "Reach " + (RANKS[q.tier] || "the next rank")) + "</span>";
-      return '<span class="tpv-card is-locked"><span class="tpv-cpic">' + (byK(all, q.x.k) ? pic(q.x) : "") + '</span><span class="tpv-cname">' + esc(cardName(q.x.n)) + '</span><span class="tpv-how">Reach ' + esc(RANKS[q.tier] || "the next rank") + "</span></span>"; };
-    var bare = function(){ var on = !curK;
-      if (framed) return '<button type="button" class="tpv-card is-framed' + (on ? " on" : "") + '" data-tp="piece" data-item="" aria-pressed="' + on + '">' + face("", thumb("outfit", ""), "Just Timmy", rarTag(""), "") + "</button>";
-      return '<button type="button" class="tpv-card' + (on ? " on" : "") + '" data-tp="piece" data-item="" aria-pressed="' + on + '"><span class="tpv-cpic">' + thumb("outfit", "") + '</span><span class="tpv-cname">Just Timmy</span>' + rarTag("") + "</button>"; };
-    var shown = (groups.filter(function(g){ return g[0] === src; })[0] || groups[0])[2], cards;
-    if (src === "sets" || src === "coll") cards = ((TP.SETS ? (src === "coll" ? TP.SETS.collections : TP.SETS.seasons) : null) || []).map(function(se){ var got = shown.filter(function(x){ return x.set === se.k; }); return got.length ? '<h4 class="tpv-seth">' + esc(se.n) + '</h4><div class="tpv-cards">' + got.map(function(x){ return cardOf(x, x.k === curK); }).join("") + "</div>" : ""; }).join("");
-    else cards = '<div class="tpv-cards">' +
-      (src === "classic" && kind === "outfit" ? bare() : "") +
-      shown.map(function(x){ return cardOf(x, x.k === curK); }).join("") + (src === "rank" ? lockedOf.map(lockCard).join("") : "") + "</div>" +
-      (src === "rank" ? '<p class="tpv-note">Rank pieces are earned, never sold: an outfit and a yard piece at every full rank-up.</p>' : "");
-    var head = sl ? [sl.n, cur ? "Here now: " + lowerFirst(cur.n) + "." : "Nothing here yet. Pick something for it."]
-      : [DRAWER[pick][0], pick === "timmy" ? (cur ? "Wearing " + lowerFirst(cur.n) + "." : DRAWER.timmy[1]) : (cur ? "Now: " + lowerFirst(cur.n) + ". " : "") + DRAWER[pick][1]];
-    var body = '<div class="tpv-dhead"><div><h3>' + esc(head[0]) + "</h3><p>" + esc(head[1]) + "</p></div>" + (sl && cur ? '<button type="button" class="tpv-btn" data-tp="clear" data-item="">Clear this spot</button>' : "") + "</div>" + tabs + '<div class="tpv-dcards' + (framed ? " is-framed" : "") + '">' + cards + "</div>";
-    if (kind === "home") {
-      var ups = TP.UPGRADES.filter(function(u){ return h.ups.indexOf(u.k) >= 0 && S.own[u.id]; }), paints = h.ups.indexOf("paint") < 0 ? [] : TP.PAINTS.filter(function(p){ return !p.id || S.own[p.id]; });
-      if (ups.length) body += '<div class="tpv-extra"><h4>Upgrades for ' + esc(lowerFirst(h.n)) + '</h4><div class="tpv-opts">' + ups.map(function(u){
-        var on = !!o.up[u.k], ownName = h.upn && h.upn[u.k], same = cardName(ownName).toLowerCase() === cardName(u.n).toLowerCase();
-        return '<button type="button" class="tpv-upg' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-tp="up-' + u.k + '" data-up="' + u.k + '"><b>' + esc(cardName(u.n)) + "</b>" + (same || !ownName ? "" : "<small>" + esc(ownName) + "</small>") + "</button>"; }).join("") + "</div></div>";
-      if (paints.length > 1) body += '<div class="tpv-extra"><h4>' + esc(h.upn && h.upn.paint || "Paint") + '</h4><div class="tpv-opts tpv-paints">' + paints.map(function(p){ var bold = /mushroom|castle|lighthouse/.test(o.home) || !!h.set, c = h.set && p.k === "cream" ? "#F4EFE6" : bold ? p.bold : p.c, nm = bold ? p.boldName : p.n;
-        return '<button type="button" class="tpv-swatch' + (o.paint === p.k ? " on" : "") + '" data-tp="paint" data-paint="' + p.k + '" aria-pressed="' + (o.paint === p.k) + '" aria-label="' + esc(nm) + '" title="' + esc(nm) + '" style="--sw:' + c + '"></button>'; }).join("") + "</div></div>";
-    }
-    if (kind === "yard" && (pick === "side" || pick === "corner") && mineOf.some(function(y){ return y.wide; })) body += '<p class="tpv-note">The bowling lane is long: it takes the side yard and the front corner together.</p>';
-    body += '<div class="tpv-row tpv-foot"><button type="button" class="tpv-btn" data-tp="surprise">' + ICON.dice + '<span>Surprise me</span></button><button type="button" class="tpv-btn" data-tp="shop" aria-label="Get more in the shop">' + ICON.bag + "<span>Shop</span></button>" +
-      '<button type="button" class="tpv-btn tpv-gold tpv-done" data-tp="done">' + ICON.check + "<span>Done</span></button></div>";
-    var keep = $(".tpv-dcards", el), top = keep && V.kept === kind + src ? keep.scrollTop : 0; V.kept = kind + src;
-    el.innerHTML = dock + '<div class="tpv-drawer d-' + kind + '">' + body + "</div>";
-    if (top) $(".tpv-dcards", el).scrollTop = top;
-    $$("[data-src]", el).forEach(function(b){ b.addEventListener("click", function(){ V.src[kind] = b.dataset.src; V.srcFor = pick + ":" + curK; side(o); var n = $('[data-src="' + b.dataset.src + '"]', el); if (n) n.focus(); }); });
-    $$("[data-pick]", el).forEach(function(b){ b.addEventListener("click", function(){ V.pick = b.dataset.pick; build(); var n = V && $('.tpv-tile[data-pick="' + V.pick + '"]', V.dlg); if (n) n.focus({ preventScroll: true }); }); });
-    $$("[data-item]", el).forEach(function(b){ b.addEventListener("click", function(){
-      var id = b.dataset.item || null, x = id ? byK(all, key(kind, id)) : null;
-      if (kind === "home") { if ((e.home || null) === id) return; equip("home", id, { burst: "home", say: (x ? x.n : "The cottage") + ". Home sweet home." }); }
-      else if (kind === "scene") { if ((e.scene || null) === id) return; equip("scene", id, { say: (x ? x.n : "The hill") + ". Let’s look around." }); }
-      else if (kind === "outfit") { if ((e.outfit || null) === id) return; equip("outfit", id, { say: x && x.say && x.say[0] ? x.say[0] : x ? "How do I look?" : "Back to just me." }); if (!isStill()) setTimeout(function(){ if (V) flip(true); }, 400); }
-      else {
-        var slot = x && x.wide ? "side" : pick; if (x && x.wide) V.pick = "side";
-        if ((e["yard-" + slot] || null) === id) return;
-        equip("yard-" + slot, id, id ? { burst: slot, say: "New: " + lowerFirst(x.n) + "." } : {});
-      }
-    }); });
-    $$("[data-up]", el).forEach(function(b){ b.addEventListener("click", function(){ var u = byK(TP.UPGRADES, b.dataset.up), on = !e[u.k]; equip(u.k, on ? u.id : null, on ? { burst: "home" } : {}); }); });
-    $$("[data-paint]", el).forEach(function(b){ b.addEventListener("click", function(){ var p = byK(TP.PAINTS, b.dataset.paint); equip("paint", p.id || null, {}); }); });
-    var su = $('[data-tp="surprise"]', el); if (su) su.addEventListener("click", surprise);
-    var sh = $('[data-tp="shop"]', el); if (sh) sh.addEventListener("click", toShop);
-    var dn = $('[data-tp="done"]', el); if (dn) dn.addEventListener("click", function(){ setMode("play"); var n = V && $('[data-tp="customize2"]', V.dlg); if (n) n.focus(); });
+  /* ---------- Customize (Sam, 2026-11-24: "I also want a better way to do the customization for Timmys place. Its
+     clunky and inefficient"). One panel: four tabs, Timmy, Home, Scene and Yard (the yard's five spots in a row under
+     its tab), over one list of what you own of that kind: what came since you last looked first, marked New, then the
+     classics, each collection and season under its own name, and the rank rewards with the ones still to earn. A tap
+     answers in the frame it was made in (the card it pressed, the line under the heading, the spot's picture), and the
+     stage follows once that frame is on the screen, drawing again only what changed (Timmy alone for an outfit);
+     another tab or spot only moves the camera. The stage's own tap areas (each spot, the house, Timmy) pick too. Every
+     pick still saves at once through equip_item, in order (equip, above). Until 2026-11-25 the panel was a dock of
+     eight tiles over a drawer with up to four tabs by where a piece came from, both drawn again whole with the stage at
+     every tap, after every owned set's file had come: vault/reference/motion-cost.md has the numbers. ---------- */
+  var SPOT_N = { right: "Back", side: "Side", left: "Path, left", front: "Path, right", corner: "Front" };
+  var CATS = [["timmy", "Timmy"], ["home", "Home"], ["scene", "Scene"], ["yard", "Yard"]], FIRST_EMPTY = ["front", "left", "right", "side", "corner"];
+  var SEP = '<span class="tpv-sr">, </span>';
+  var PLUS = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  function kindOf(cat){ return cat === "timmy" ? "outfit" : cat; }
+  function kindList(kind){ return kind === "home" ? TP.HOMES : kind === "scene" ? TP.SCENES : kind === "outfit" ? TP.OUTFITS : TP.YARD; }
+  function slotOf(){ return V.cat === "timmy" ? "outfit" : V.cat === "yard" ? "yard-" + V.spot : V.cat; }
+  function laneOn(){ var s = S.eq["yard-side"]; return !!(s && isWide(s)); }
+  function kindById(id){ var r = "", i = TP.setInfo(id); if (i) return i.kind;
+    [["home", TP.HOMES], ["scene", TP.SCENES], ["outfit", TP.OUTFITS], ["yard", TP.YARD]].some(function(p){ if (p[1].some(function(x){ return x.id === id; })) { r = p[0]; return true; } return false; }); return r; }
+  function czName(kind, id){
+    if (!id) return kind === "home" ? (byK(TP.HOMES, "cottage") || {}).n || "The cottage" : kind === "scene" ? (byK(TP.SCENES, "hill") || {}).n || "The hill" : "";
+    var x = byK(kindList(kind), key(kind, id)); return x ? x.n : (TP.setInfo(id) || {}).n || id;
+  }
+  function czTimmyName(){ var id = S.eq.outfit; return id ? "Timmy, wearing " + lowerFirst(czName("outfit", id)) : "Timmy"; }
+  function czScene(){ return key("scene", S.eq.scene) || "hill"; }
+  /* what you own of a kind: the kit's pieces, and a set's piece whose file isn't here yet (the kit names every set piece
+     before its drawing comes: setInfo), drawn as its frame and name until it does */
+  function ownedOf(kind){
+    var have = {}, out = kindList(kind).filter(function(x){ if (x.id) have[x.id] = 1; return owned(x); });
+    Object.keys(S.own).forEach(function(id){ var i = !have[id] && TP.setInfo(id);
+      if (i && i.kind === kind) out.push({ k: id, id: id, n: i.n, rarity: i.rarity, set: i.set, coll: !!i.coll, rank: i.rank, rankName: i.rankName, later: true }); });
+    return out;
+  }
+  /* New: what came (bought, a gift, a rank's reward) since you last left Customize, by the server's own times, so a
+     device's clock can't hide one. A first visit counts the last three days */
+  function seenAt(){ var t = Date.parse(ls("sh_place_seen") || ""); return t === t ? t : Date.now() - 3 * 864e5; }
+  function isNew(x){ var t = x.id && S.at[x.id]; return !!t && t > V.seen; }
+  function czSeen(){ var t = 0; Object.keys(S.at).forEach(function(id){ if (S.at[id] > t) t = S.at[id]; }); lsSet("sh_place_seen", new Date(t || Date.now()).toISOString()); }
+  /* where Customize opens: what was asked for (the shop's "Put it on"), else the newest piece you haven't seen, else where
+     you were last time, else Timmy; in the yard, the spot asked for or the first empty one */
+  function czWhich(){
+    var ask = V.ask, last = String(ls("sh_place_cz") || "").split(":"), seen = seenAt(), nw = "", kind = "";
+    if (!ask) Object.keys(S.at).forEach(function(id){ var kd = S.at[id] > seen && kindById(id); if (kd && (!nw || S.at[id] > S.at[nw])) { nw = id; kind = kd; } });
+    var inYard = YARD_SLOTS.indexOf(ask) >= 0;
+    var cat = ask ? (inYard ? "yard" : ask) : kind ? (kind === "outfit" ? "timmy" : kind) : /^(timmy|home|scene|yard)$/.test(last[0]) ? last[0] : "timmy";
+    var spot = inYard ? ask : !kind && last[0] === "yard" && YARD_SLOTS.indexOf(last[1]) >= 0 ? last[1] : "";
+    if (!spot) spot = FIRST_EMPTY.filter(function(k){ return !S.eq["yard-" + k] && !(k === "corner" && laneOn()); })[0] || "front";
+    return { cat: cat, spot: spot };
+  }
+  function czStart(){ var w = czWhich(); V.ask = ""; V.seen = seenAt(); czSet(w.cat, w.spot); }
+  function czSet(cat, spot){
+    if (spot) V.spot = spot;
+    if (cat === "yard" && V.spot === "corner" && laneOn()) V.spot = "side";
+    V.cat = cat; V.pick = cat === "yard" ? V.spot : cat;
+    lsSet("sh_place_cz", cat + (cat === "yard" ? ":" + V.spot : ""));
+  }
+  /* a tab, a spot, or a tap area on the stage */
+  function czGo(pick){
+    if (!V || V.mode !== "customize") return;
+    var was = V.pick, cat = YARD_SLOTS.indexOf(pick) >= 0 ? "yard" : pick;
+    if (!/^(timmy|home|scene|yard)$/.test(cat)) return;
+    if (cat === V.cat && (pick === "yard" || pick === V.spot || cat !== "yard")) { if (pick === "timmy" && was === "timmy") tapTimmy(); return; }
+    czSet(cat, cat === "yard" && pick !== "yard" ? pick : "");
+    czSync(); czLoad();
+    czAfter({ focus: true });
+  }
+  /* the stage's part of a tap waits until the panel's answer is on the screen: a frame, then the next task (a frame's own
+     callback runs before its paint). Taps in between fold into one, so the stage is drawn once, for the last of them */
+  function czAfter(job){
+    var q = V.job || (V.job = {}), v = V;
+    Object.keys(job).forEach(function(k){ q[k] = job[k]; });
+    if (V.jobT) return;
+    V.jobT = 1;
+    requestAnimationFrame(function(){ setTimeout(function(){ if (V !== v) return; v.jobT = 0; var j = v.job; v.job = null; if (j) czRun(j); }, 0); });
+  }
+  function czRun(j){
+    var fx = j.fx || {};
+    if (!j.stage && !j.timmy) { stageFocus(); return; }
+    needPacks(equippedIds(V.m)).then(function(){
+      if (!V) return;
+      if (j.stage || !swapTimmy()) { var was = V.wide; if (fx.wide) V.wide = true; stage(fx); V.wide = was; chrome(); }
+      else { if (fx.say) say(fx.say); if (j.focus) stageFocus(); }
+      if (fx.flip && !isStill()) setTimeout(function(){ if (V) flip(true); }, fx.burst ? 500 : 400);
+    });
+  }
+  /* a new outfit: only Timmy is drawn again, where he stands */
+  function swapTimmy(){
+    if (!V || !V.tg || !V.tg.isConnected) return false;
+    var g = timmyG(V.m); if (!g) return false;
+    V.tg.innerHTML = g; V.face = $(".tp-tface", V.tg);
+    setTimmy(V.pos || V.layout.spots[V.at], 0, 1, 1);
+    if (V.th) V.th.setAttribute("aria-label", czTimmyName() + ". Change his outfit");
+    return true;
+  }
+  /* another tab or spot: the camera moves in on it and its tap area lights up; nothing on the stage is drawn again */
+  function stageFocus(){
+    if (!V || !V.sr || !V.o) return;
+    $$(".tp-hitarea", V.sr).forEach(function(p){ p.classList.toggle("on", p.dataset.pick === V.pick); });
+    camTo($$("svg.tp-scene, svg.tp-hit", V.sr), camFor(V.o), isStill());
+    chrome();
+  }
+  /* the top bar's Visit | Customize and the Close-up chip; with the stage (withStage), the window's own mode too, which
+     sizes the stage: so a tap on Customize paints the panel first and the stage's new size comes with its new drawing */
+  function chrome(withStage){
+    var dlg = V.dlg, custom = V.mode === "customize";
+    $(".tpv-seg", dlg).hidden = !canChange();
+    $('[data-tp="play"]', dlg).setAttribute("aria-pressed", String(!custom)); $('[data-tp="customize"]', dlg).setAttribute("aria-pressed", String(custom));
+    var zb = $(".tpv-zoom", dlg); zb.hidden = !custom || V.pick === "scene"; zb.setAttribute("aria-pressed", String(!V.wide));
+    if (withStage) dlg.classList.toggle("is-custom", custom);
+  }
+  /* what the open tab needs, fetched as it's wanted: the shop's frames, and the files of the sets you own pieces of
+     this kind from (and the rank pieces still to earn). Each is drawn in where it goes as it comes */
+  function czLoad(){
+    var v = V, kind = kindOf(V.cat);
+    var ids = Object.keys(S.own).concat(S.locked.filter(function(x){ return x.kind === kind; }).map(function(x){ return x.id; })).filter(function(id){ var i = TP.setInfo(id); return i && i.kind === kind; });
+    if (!SA && memo.shopArt !== 0) shopArt().then(function(){ if (V === v && SA) czFrames(); });
+    needPacks(ids).then(function(){ if (V === v && V.mode === "customize" && kindOf(V.cat) === kind) czSync(); });
+  }
+  /* while you look around in Visit, what Customize shows first comes in the background */
+  function czWarm(){
+    var v = V;
+    setTimeout(function(){
+      var go = function(){
+        if (V !== v || !canChange() || V.mode === "customize") return;
+        var kind = kindOf(czWhich().cat);
+        shopArt(); needPacks(Object.keys(S.own).filter(function(id){ var i = TP.setInfo(id); return i && i.kind === kind; }));
+      };
+      if (W.requestIdleCallback) W.requestIdleCallback(go, { timeout: 2500 }); else go();
+    }, 1500);
+  }
+  function czFrames(){ $$(".tpv-cz .tpv-rf", V.dlg).forEach(function(n){ if (!n.firstChild) n.innerHTML = rframe(n.getAttribute("data-r")); }); }
+
+  /* the panel: drawn once when Customize opens, then changed in place */
+  function czShell(el){
+    el.classList.add("is-cz");
+    el.innerHTML = '<div class="tpv-cz">' +
+      '<div class="tpv-cats" role="group" aria-label="What to change">' + CATS.map(function(c){ return '<button type="button" class="tpv-cat" data-tp="pick-' + c[0] + '" data-pick="' + c[0] + '" aria-pressed="false">' + c[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="tpv-spots" role="group" aria-label="The yard’s spots" hidden></div>' +
+      '<div class="tpv-czhead"><h3 id="tpvCzH"></h3><p class="tpv-now" role="status"></p></div>' +
+      '<div class="tpv-list" role="group" aria-labelledby="tpvCzH"></div>' +
+      '<div class="tpv-row tpv-foot"><button type="button" class="tpv-btn" data-tp="surprise">' + ICON.dice + '<span>Surprise me</span></button><button type="button" class="tpv-btn" data-tp="shop" aria-label="Get more in the shop">' + ICON.bag + "<span>Shop</span></button>" +
+      '<button type="button" class="tpv-btn tpv-gold tpv-done" data-tp="done">' + ICON.check + "<span>Done</span></button></div></div>";
+    czDrop(); V.panes = {}; V.czKind = ""; V.lt = 0;
+    var ls = $(".tpv-list", el); ls.addEventListener("scroll", function(){ V.lt = ls.scrollTop; }, { passive: true });
+    $(".tpv-cz", el).addEventListener("click", czClick);
+  }
+  function czClick(e){
+    var b = e.target.closest("button"); if (!b || !V || b.disabled) return;
+    var tp = b.getAttribute("data-tp");
+    if (b.hasAttribute("data-pick")) czGo(b.getAttribute("data-pick"));
+    else if (b.hasAttribute("data-item")) czPick(b.getAttribute("data-item") || null);
+    else if (b.hasAttribute("data-up")) czUp(b.getAttribute("data-up"));
+    else if (b.hasAttribute("data-paint")) czPaint(b.getAttribute("data-paint"));
+    else if (tp === "surprise") surprise();
+    else if (tp === "shop") toShop();
+    else if (tp === "done") { setMode("play"); var n = V && $('[data-tp="customize2"]', V.dlg); if (n) n.focus(); }
+  }
+  /* each kind's list is drawn the first time its tab opens and kept (with where it was scrolled to), so going back to a
+     tab only shows it again; it is drawn again only when what it shows changed (czSig: what you own, a set's drawing
+     come, the scene a home or yard piece is drawn on, what's New). In the yard, the spots the long lane can't take hide
+     it (is-narrow). Everything else is marked in place. Where the list is scrolled to is kept from its scroll events (V.lt),
+     so a tap reads no layout, and the list is scrolled only when the pane's place differs */
+  function czSig(kind){ var mine = ownedOf(kind); return [mine.length, mine.filter(function(x){ return x.later; }).length, S.locked.length, V.seen, kind === "home" || kind === "yard" ? czScene() : ""].join("|"); }
+  function czSync(){
+    var el = $(".tpv-cz", V.dlg); if (!el) return;
+    $$(".tpv-cat", el).forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.pick === V.cat)); });
+    var list = $(".tpv-list", el), kind = kindOf(V.cat), P = V.panes || (V.panes = {}), cur = P[kind], sig = czSig(kind), moved = V.czKind !== kind;
+    if (moved && P[V.czKind]) { P[V.czKind].top = V.lt || 0; P[V.czKind].el.hidden = true; }
+    var top = moved ? (cur && cur.top) || 0 : V.lt || 0, drawn = !cur || cur.sig !== sig;
+    if (!cur) { cur = P[kind] = { el: D.createElement("div"), top: 0 }; cur.el.className = "tpv-pane"; list.appendChild(cur.el); }
+    if (drawn) { czList(cur, kind); cur.sig = sig; }
+    cur.el.hidden = false;
+    cur.el.classList.toggle("is-narrow", kind === "yard" && V.spot !== "side" && V.spot !== "corner");
+    if ((moved || drawn) && top !== (V.lt || 0)) { list.scrollTop = top; V.lt = list.scrollTop; }
+    V.czKind = kind;
+    czMarks();
+  }
+  function czPane(){ var p = V && V.panes && V.panes[kindOf(V.cat)]; return p ? p.el : null; }
+  function czDrop(){ if (V && V.panes) Object.keys(V.panes).forEach(function(k){ if (V.panes[k].io) V.panes[k].io.disconnect(); }); if (V) V.panes = null; }
+  function czMarks(){
+    var el = V && $(".tpv-cz", V.dlg), pane = czPane(); if (!el) return;
+    var cur = S.eq[slotOf()] || "", sp = $(".tpv-spots", el);
+    if (pane) $$("button[data-item]", pane).forEach(function(b){ var on = (b.getAttribute("data-item") || "") === cur; if (b.classList.contains("on") !== on) { b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); } });
+    sp.hidden = V.cat !== "yard"; if (V.cat === "yard") czSpots(sp);
+    czHead(el);
+    var ex = pane && $(".tpv-extras", pane); if (ex) keepFocus(ex, function(){ ex.innerHTML = czExtras(); });
+  }
+  /* the yard's spots: what stands in each, as a picture, and which one you're changing */
+  function czSpots(sp){
+    var lane = laneOn(), list = TP.SLOTS.filter(function(q){ return !(q.k === "corner" && lane); }), sc = czScene();
+    if (sp.childElementCount !== list.length) sp.innerHTML = list.map(function(q){ return '<button type="button" class="tpv-spot" data-tp="pick-' + q.k + '" data-pick="' + q.k + '" aria-pressed="false"><span class="tpv-spic" aria-hidden="true"></span><span class="tpv-sname">' + esc(SPOT_N[q.k] || q.n) + "</span></button>"; }).join("");
+    list.forEach(function(q){
+      var b = $('[data-pick="' + q.k + '"]', sp); if (!b) return;
+      var id = S.eq["yard-" + q.k] || "", it = id ? byK(TP.YARD, key("yard", id)) : null, nm = id ? czName("yard", id) : "", on = V.spot === q.k, s = id + "|" + sc + "|" + !!it;
+      if (b.classList.contains("on") !== on) { b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }
+      b.classList.toggle("is-empty", !id);
+      b.setAttribute("aria-label", q.n + ": " + (nm ? lowerFirst(nm) : "empty"));
+      if (b._s !== s) { b._s = s; b.firstChild.innerHTML = it ? thumb("yard", it.k, { scene: sc }) : id ? "" : PLUS; }
+    });
+  }
+  function czHead(el){
+    var kind = kindOf(V.cat), id = S.eq[slotOf()] || "", nm = lowerFirst(czName(kind, id)), h = $("#tpvCzH", el), p = $(".tpv-now", el);
+    var t = V.cat === "timmy" ? ["Timmy’s outfit", id ? "Wearing " + nm + "." : "Just Timmy, nothing on."]
+      : V.cat === "home" ? ["Home", "Now: " + nm + "."]
+      : V.cat === "scene" ? ["Scene", "Now: " + nm + ". It’s where the whole place stands."]
+      : [(byK(TP.SLOTS, V.spot) || {}).n || "The yard", id ? "Here now: " + nm + "." : "Empty. Pick something for it."];
+    if (h.textContent !== t[0]) h.textContent = t[0];
+    if (p.textContent !== t[1]) p.textContent = t[1];
+  }
+  /* the list: New first, then the classics, each collection, each season, the rank rewards. Pictures already drawn come
+     at once; the rest are drawn as they near the screen, a few at a time (czPics) */
+  function czList(pane, kind){
+    var el = pane.el, mine = ownedOf(kind), fresh = mine.filter(isNew).sort(function(a, b){ return S.at[b.id] - S.at[a.id]; }), rest = mine.filter(function(x){ return !isNew(x); });
+    var locked = S.locked.filter(function(x){ return x.kind === kind; }), done = {}, html = "";
+    var group = function(title, list, extra, locks, cls){
+      var cards = extra + list.map(function(x){ done[x.id || x.k] = 1; return czCard(kind, x, cls === "is-new"); }).join("") + (locks || []).map(function(q){ return czLock(kind, q); }).join("");
+      return cards ? '<div class="tpv-grp' + (cls ? " " + cls : "") + '"><h4 class="tpv-seth">' + esc(title) + '</h4><div class="tpv-cards">' + cards + "</div></div>" : "";
+    };
+    if (fresh.length) html += group("New since you last looked", fresh, "", null, "is-new");
+    html += group("Classics", rest.filter(function(x){ return !x.set; }), kind === "outfit" ? czCard(kind, { k: "", id: "", n: "Just Timmy", rarity: "" }) : kind === "yard" ? czClear() : "");
+    var sets = TP.SETS || {};
+    (sets.collections || []).concat(sets.seasons || []).forEach(function(se){ html += group(se.n, rest.filter(function(x){ return x.set === se.k; }), ""); });
+    var rk = rest.filter(function(x){ return x.set === "rank"; });
+    if (rk.length || locked.length) html += group("Rank rewards", rk, "", locked) + '<p class="tpv-note">Rank pieces are earned, never sold: an outfit and a yard piece at every full rank-up.</p>';
+    var left = rest.filter(function(x){ return !done[x.id || x.k]; }); if (left.length) html += group("More", left, "");
+    if (kind === "home") html += '<div class="tpv-extras">' + czExtras() + "</div>";
+    if (kind === "yard" && mine.some(function(y){ return y.wide; })) html += '<p class="tpv-note tpv-lanenote">The bowling lane is long: it takes the side yard and the front corner together.</p>';
+    el.innerHTML = html;
+    czPics(pane, kind);
+  }
+  function picOf(kind, k){ return kind === "outfit" ? thumb("outfit", k) : kind === "scene" ? thumb("scene", k) : thumb(kind, k, { scene: czScene() }); }
+  function picReady(kind, k){ var o = kind === "outfit" || kind === "scene" ? null : { scene: czScene() }; return THUMBS[kind + ":" + k + ":" + JSON.stringify(o || {})]; }
+  function czCard(kind, x, fresh){
+    var id = x.id || "", on = id === (S.eq[slotOf()] || ""), r = x.rarity || "", pic = x.later ? "" : picReady(kind, x.k), how = fresh ? "" : howTag(x);
+    return '<button type="button" class="tpv-card' + (on ? " on" : "") + (x.later ? " is-later" : "") + (x.wide ? " is-wide" : "") + '" data-tp="piece" data-item="' + esc(id) + '" aria-pressed="' + on + '">' +
+      '<span class="tpv-rf" data-r="' + rarOf(r) + '">' + (SA ? rframe(r) : "") + "</span>" +
+      '<span class="tpv-cpic' + (kind === "scene" ? " k-scene" : "") + '"' + (pic || x.later ? "" : ' data-want="' + esc(x.k) + '"') + ">" + (pic || "") + "</span>" +
+      '<span class="tpv-ctext"><span class="tpv-cname">' + esc(cardName(x.n)) + "</span>" + SEP + '<span class="tpv-cmeta">' + rarTag(r) + "</span></span>" +
+      (fresh ? SEP + '<span class="tpv-stamp is-new">New</span>' : how ? SEP + '<span class="tpv-stamp">' + esc(how) + "</span>" : "") + "</button>";
+  }
+  function czClear(){
+    var on = !S.eq[slotOf()];
+    return '<button type="button" class="tpv-card is-clear' + (on ? " on" : "") + '" data-tp="clear" data-item="" aria-pressed="' + on + '"><span class="tpv-rf" data-r="Common"></span><span class="tpv-cpic">' + PLUS + '</span><span class="tpv-ctext"><span class="tpv-cname">Leave it empty</span></span></button>';
+  }
+  function czLock(kind, q){
+    var x = byK(kindList(kind), key(kind, q.id)), i = TP.setInfo(q.id) || {}, n = x ? x.n : i.n || q.name || "", r = (x && x.rarity) || i.rarity || "", pic = x ? picReady(kind, x.k) : "";
+    return '<span class="tpv-card is-locked' + (x ? "" : " is-later") + '"><span class="tpv-rf" data-r="' + rarOf(r) + '">' + (SA ? rframe(r) : "") + "</span>" +
+      '<span class="tpv-cpic"' + (x && !pic ? ' data-want="' + esc(x.k) + '"' : "") + ">" + (pic || "") + "</span>" +
+      '<span class="tpv-ctext"><span class="tpv-cname">' + esc(cardName(n)) + "</span>" + SEP + '<span class="tpv-cmeta">' + (r ? rarTag(r) : "") + "</span></span>" +
+      SEP + '<span class="tpv-stamp">Reach ' + esc(RANKS[q.rank_tier] || "the next rank") + "</span></span>";
+  }
+  /* a card's picture is drawn when it nears the screen, in slices of a frame so a long list never holds a tap up */
+  function czPics(pane, kind){
+    if (pane.io) pane.io.disconnect();
+    var el = pane.el, want = $$(".tpv-cpic[data-want]", el); if (!want.length) return;
+    var fill = function(n){ var k = n.getAttribute("data-want"); if (!n.isConnected || k == null) return; n.removeAttribute("data-want"); n.innerHTML = picOf(kind, k); };
+    if (!W.IntersectionObserver) { want.forEach(fill); return; }
+    var q = [], run = 0, v = V;
+    var pump = function(){ if (V !== v) return; var t = performance.now(); while (q.length && performance.now() - t < 8) fill(q.shift()); if (q.length) requestAnimationFrame(pump); else run = 0; };
+    var io = pane.io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { io.unobserve(e.target); q.push(e.target); } }); if (q.length && !run) { run = 1; requestAnimationFrame(pump); } }, { root: el.parentNode, rootMargin: "320px 0px" });
+    want.forEach(function(n){ io.observe(n); });
+  }
+  /* the home's upgrades and paint, under the homes */
+  function czExtras(){
+    var hk = key("home", S.eq.home) || (S.eq.home ? "" : "cottage"), h = hk && byK(TP.HOMES, hk); if (!h || !h.ups) return "";
+    var out = "", paint = S.eq.paint ? String(S.eq.paint).replace(/^paint-/, "") : "cream";
+    var ups = TP.UPGRADES.filter(function(u){ return h.ups.indexOf(u.k) >= 0 && S.own[u.id]; }), paints = h.ups.indexOf("paint") < 0 ? [] : TP.PAINTS.filter(function(p){ return !p.id || S.own[p.id]; });
+    if (ups.length) out += '<div class="tpv-extra"><h4>Upgrades for ' + esc(lowerFirst(h.n)) + '</h4><div class="tpv-opts">' + ups.map(function(u){
+      var on = !!S.eq[u.k], ownName = h.upn && h.upn[u.k], same = cardName(ownName).toLowerCase() === cardName(u.n).toLowerCase();
+      return '<button type="button" class="tpv-upg' + (on ? " on" : "") + '" data-tp="up-' + u.k + '" data-up="' + u.k + '" aria-pressed="' + on + '"><b>' + esc(cardName(u.n)) + "</b>" + (same || !ownName ? "" : "<small>" + esc(ownName) + "</small>") + "</button>"; }).join("") + "</div></div>";
+    if (paints.length > 1) out += '<div class="tpv-extra"><h4>' + esc(h.upn && h.upn.paint || "Paint") + '</h4><div class="tpv-opts tpv-paints">' + paints.map(function(p){ var bold = /mushroom|castle|lighthouse/.test(hk) || !!h.set, c = h.set && p.k === "cream" ? "#F4EFE6" : bold ? p.bold : p.c, nm = bold ? p.boldName : p.n;
+      return '<button type="button" class="tpv-swatch' + (paint === p.k ? " on" : "") + '" data-tp="paint" data-paint="' + p.k + '" aria-pressed="' + (paint === p.k) + '" aria-label="' + esc(nm) + '" title="' + esc(nm) + '" style="--sw:' + c + '"></button>'; }).join("") + "</div></div>";
+    return out;
+  }
+  function keepFocus(box, fn){
+    var a = D.activeElement, sel = a && box.contains(a) ? (a.dataset.up ? '[data-up="' + a.dataset.up + '"]' : a.dataset.paint ? '[data-paint="' + a.dataset.paint + '"]' : "") : "";
+    fn(); if (sel) { var n = $(sel, box); if (n) try { n.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  /* a pick: marked on the panel now, saved, and the stage follows after this frame */
+  function czPick(id){
+    if (!canChange()) return;
+    var kind = kindOf(V.cat), x = id ? byK(kindList(kind), key(kind, id)) : null, nm = id ? czName(kind, id) : "";
+    if (kind === "yard" && x && x.wide && V.spot !== "side") czSet("yard", "side");
+    var slot = slotOf();
+    if ((S.eq[slot] || null) === (id || null)) return;
+    var fx = kind === "home" ? { burst: "home", say: (nm || "The cottage") + ". Home sweet home." }
+      : kind === "scene" ? { say: (nm || "The hill") + ". Let’s look around." }
+      : kind === "outfit" ? { say: x && x.say && x.say[0] ? x.say[0] : id ? "How do I look?" : "Back to just me.", flip: true }
+      : id ? { burst: V.spot, say: "New: " + lowerFirst(nm) + "." } : {};
+    equip(slot, id, fx);
+    czSync();
+  }
+  function czUp(k){ var u = byK(TP.UPGRADES, k); if (!u) return; var on = !S.eq[u.k]; equip(u.k, on ? u.id : null, on ? { burst: "home" } : {}); czMarks(); }
+  function czPaint(k){ var p = byK(TP.PAINTS, k); if (!p) return; var cur = S.eq.paint ? String(S.eq.paint).replace(/^paint-/, "") : "cream"; if (cur === p.k) return; equip("paint", p.id || null, {}); czMarks(); }
+  function side(){
+    var el = $(".tpv-side", V.dlg), m = V.m;
+    if (V.mode !== "customize") { czDrop(); el.classList.remove("is-cz"); if (m.visiting) guestCard(el, m); else hostCard(el, m, HL()); return; }
+    if (!$(".tpv-cz", el)) czShell(el);
+    czSync();
   }
   /* Timmy's shop (widget/shop.js, phase 4 part B), fetched the first time it's wanted; it opens over the place, and what
      you buy there is handed back here (setup({ shop }) and repaint()) */
@@ -1166,8 +1444,8 @@
     var todo = Object.keys(want).filter(function(sl){ return (S.eq[sl] || null) !== want[sl]; });
     if (!todo.length) { say("I like it the way it is."); return; }
     todo.forEach(function(sl){ equip(sl, want[sl], false); });
-    var was = V.wide; V.wide = true;
-    needPacks(equippedIds(V.m)).then(function(){ if (!V) return; build({ burst: "home", say: "A whole new look! What do you think?" }); V.wide = was; repaintCards(); if (!isStill()) setTimeout(function(){ if (V) flip(true); }, 500); });
+    czMarks();
+    czAfter({ stage: true, fx: { burst: "home", say: "A whole new look! What do you think?", flip: true, wide: true } });
   }
 
   var api = W.shPlace = { setup: setup, card: card, open: open, close: close, ready: ready, repaint: repaint, seasonOn: seasonOn, STILL: STILL,
@@ -1175,6 +1453,6 @@
        names what was finished (collName(k)) */
     claimCollections: claimColl, collName: collName,
     /* for the tests: what stands where, and whether the customizer can be used */
-    state: function(){ var oc = V && $(".tpv-over", V.dlg); return { game: S.game, equipped: copy(S.eq), owned: Object.keys(S.own).length, locked: S.locked.length, open: !!V, mode: V ? V.mode : "", at: V ? V.at : "",
+    state: function(){ var oc = V && $(".tpv-over", V.dlg); return { game: S.game, equipped: copy(S.eq), owned: Object.keys(S.own).length, locked: S.locked.length, open: !!V, mode: V ? V.mode : "", at: V ? V.at : "", cat: V ? V.cat : "", spot: V ? V.spot : "",
       collections: oc && !oc.hidden ? $$(".tco", oc).length : 0, collPaid: S.coll ? Object.keys(S.coll).filter(function(k){ return S.coll[k].paid; }).length : null }; } };
 })();

@@ -2,6 +2,125 @@
    widget/hub.bundle.js = widget/hub-art.js + widget/toast.js + widget/statements.js + widget/prize.js + widget/hub-rewards.js + widget/hub-timmy.js + widget/hub-bank.js + widget/hub.js */
 /* ---- widget/hub-art.js ---- */
 window.SH_HUB_ART = {"ink":"#3B2E3A","icons":{"home":{"label":"Home","body":"<path d=\"M3.4 11.6C6 9 8.9 6.2 11.4 4.2c.4-.3.9-.3 1.2 0 2.5 2 5.4 4.8 8 7.4\"/><path d=\"M5.7 10.2v8.6c0 1 .6 1.6 1.6 1.6h9.4c1 0 1.6-.6 1.6-1.6v-8.6\"/><path d=\"M10 20.3v-3.9c0-1.2.9-2.1 2-2.1s2 .9 2 2.1v3.9\"/><path d=\"M15.6 6.6V4.5\"/><circle cx=\"12\" cy=\"8.3\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/>"},"notes":{"label":"Notes","body":"<path d=\"M12 6.7C9.9 5.2 7.1 4.7 3.8 5.1c-.5.1-.8.4-.8.9v11.6c0 .5.4.8.9.8 3.1-.3 5.8.2 8.1 1.8 2.3-1.6 5-2.1 8.1-1.8.5 0 .9-.3.9-.8V6c0-.5-.3-.8-.8-.9-3.3-.4-6.1.1-8.2 1.6z\"/><path d=\"M12 6.8v12.3\"/><path d=\"M6 9.4c1.4-.1 2.6.1 3.6.6M6 12.6c1.4-.1 2.6.1 3.6.6\"/>"},"questions":{"label":"Questions","body":"<path d=\"M6.7 3.2c3.5-.3 7-.3 10.5 0 1.3.1 2.1.9 2.2 2.2.3 4.5.3 8.8 0 13.3-.1 1.3-.9 2.1-2.2 2.2-3.5.3-7 .3-10.5 0-1.3-.1-2.1-.9-2.2-2.2-.3-4.5-.3-8.8 0-13.3.1-1.3.9-2.1 2.2-2.2z\"/><path d=\"M9.3 9.2c0-1.7 1.2-2.8 2.8-2.8 1.5 0 2.7 1 2.7 2.5 0 1.5-1.2 2-2 2.6-.6.5-.8 1-.8 1.8\"/><circle cx=\"12\" cy=\"16.6\" r=\"1.35\" fill=\"currentColor\" stroke=\"none\"/>"},"more":{"label":"More","body":"<circle cx=\"5.5\" cy=\"12\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18.5\" cy=\"12\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/>"},"drill":{"label":"Daily drill","body":"<g transform=\"rotate(-38 12 12)\"><path d=\"M9.2 12h5.6\"/><path d=\"M6.6 6.6c1.3 0 2.2.9 2.2 2.2v6.4c0 1.3-.9 2.2-2.2 2.2s-2.2-.9-2.2-2.2V8.8c0-1.3.9-2.2 2.2-2.2zM17.4 6.6c1.3 0 2.2.9 2.2 2.2v6.4c0 1.3-.9 2.2-2.2 2.2s-2.2-.9-2.2-2.2V8.8c0-1.3.9-2.2 2.2-2.2z\"/><path d=\"M3.1 10.6v2.8M20.9 10.6v2.8\"/></g>"},"misses":{"label":"Yesterday's misses","body":"<path d=\"M4.6 8.6A8.3 8.3 0 1 1 3.7 13\"/><path d=\"M3.6 4.9l.6 4.3 4.3-.6\"/><path d=\"M10 10.2l4 4M14 10.2l-4 4\"/>"},"weak":{"label":"Weak spots","body":"<g transform=\"rotate(-42 12 12)\"><path d=\"M5.4 8.3h13.2c2 0 3.5 1.6 3.5 3.7s-1.5 3.7-3.5 3.7H5.4c-2 0-3.5-1.6-3.5-3.7s1.5-3.7 3.5-3.7z\"/><path d=\"M9.2 8.4v7.2M14.8 8.4v7.2\"/></g><circle cx=\"11.1\" cy=\"11.2\" r=\"0.85\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.9\" cy=\"12.8\" r=\"0.85\" fill=\"currentColor\" stroke=\"none\"/>"},"mock":{"label":"Mock exam","body":"<path d=\"M12 6.4c4.1 0 7.3 3.2 7.3 7.3S16.1 21 12 21s-7.3-3.2-7.3-7.3S7.9 6.4 12 6.4z\"/><path d=\"M10.8 2.6h2.4c.5 0 .8.3.8.8v.5c0 .5-.3.8-.8.8h-2.4c-.5 0-.8-.3-.8-.8v-.5c0-.5.3-.8.8-.8zM12 4.8v1.6\"/><path d=\"M18.1 7.2l1.3-1.3\"/><path d=\"M12 13.7V10M12 13.7l2.6 1.5\"/>"},"podcast":{"label":"Timmy Time","body":"<path d=\"M12 2.8c1.8 0 3.1 1.3 3.1 3.1v5c0 1.8-1.3 3.2-3.1 3.2S8.9 12.7 8.9 10.9v-5c0-1.8 1.3-3.1 3.1-3.1z\"/><path d=\"M5.8 10.6c0 3.6 2.7 6.3 6.2 6.3s6.2-2.7 6.2-6.3\"/><path d=\"M12 17v3.4M8.9 20.8c2-.3 4.1-.3 6.2 0\"/><path d=\"M10.9 5.4v2.2\"/>"},"hints":{"label":"Exam hints","body":"<path d=\"M8.8 15.3C7.1 14 6.1 12.2 6.1 10 6.1 6.6 8.7 3.8 12 3.8s5.9 2.8 5.9 6.2c0 2.2-1 4-2.7 5.3-.4.3-.6.8-.6 1.3v.8H9.4v-.8c0-.5-.2-1-.6-1.3z\"/><path d=\"M9.7 20.3c1.5.3 3.1.3 4.6 0\"/><path d=\"M10.3 11.5l1.7 1.6 1.7-1.6M12 13.2v3.4\"/><path d=\"M8.6 8.4c.4-1.1 1.2-1.9 2.3-2.2\"/>"},"cram":{"label":"Cram sheet","body":"<path d=\"M8.3 6.2l.3-1.4c.2-1 1-1.5 2-1.3l9.1 1.9c1 .2 1.5 1 1.3 2l-1.7 8.2c-.2 1-1 1.5-2 1.3l-.4-.1\"/><path d=\"M4.8 7.4h10.5c1.1 0 1.8.7 1.8 1.8v9.3c0 1.1-.7 1.8-1.8 1.8H4.8c-1.1 0-1.8-.7-1.8-1.8V9.2c0-1.1.7-1.8 1.8-1.8z\"/><path d=\"M6.2 11.6h7.6M6.2 15h5\"/>"},"sidebyside":{"label":"Side by side","body":"<path d=\"M4.9 4h4.8c1 0 1.7.7 1.7 1.7v12.6c0 1-.7 1.7-1.7 1.7H4.9c-1 0-1.7-.7-1.7-1.7V5.7c0-1 .7-1.7 1.7-1.7z\"/><path d=\"M14.3 4h4.8c1 0 1.7.7 1.7 1.7v12.6c0 1-.7 1.7-1.7 1.7h-4.8c-1 0-1.7-.7-1.7-1.7V5.7c0-1 .7-1.7 1.7-1.7z\"/><path d=\"M5.6 8.2h3.4M5.6 11.6h2.6M15 8.2h3.4M15 11.6h2.6\"/>"},"arcade":{"label":"Arcade","body":"<path d=\"M7.4 7.4h9.2c2.7 0 4.3 2 4.7 5l.5 3.7c.3 2-1.1 3.4-2.8 3.1-1.2-.2-1.9-1.2-2.6-2.3l-.8-1.2H8.4l-.8 1.2c-.7 1.1-1.4 2.1-2.6 2.3-1.7.3-3.1-1.1-2.8-3.1l.5-3.7c.4-3 2-5 4.7-5z\"/><path d=\"M7.7 10.4v3.6M5.9 12.2h3.6\"/><circle cx=\"15.4\" cy=\"11\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"17.6\" cy=\"13.3\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/>"},"stats":{"label":"Stats","body":"<path d=\"M5.9 12.4c.9 0 1.5.6 1.5 1.5v5c0 .9-.6 1.5-1.5 1.5s-1.5-.6-1.5-1.5v-5c0-.9.6-1.5 1.5-1.5z\"/><path d=\"M12 6.4c.9 0 1.5.6 1.5 1.5v11c0 .9-.6 1.5-1.5 1.5s-1.5-.6-1.5-1.5v-11c0-.9.6-1.5 1.5-1.5z\"/><path d=\"M18.1 3.6c.9 0 1.5.6 1.5 1.5v13.8c0 .9-.6 1.5-1.5 1.5s-1.5-.6-1.5-1.5V5.1c0-.9.6-1.5 1.5-1.5z\"/>"},"trophy":{"label":"Trophies","body":"<path d=\"M7.4 3.9h9.2v4.9c0 2.9-2 5-4.6 5s-4.6-2.1-4.6-5V3.9z\"/><path d=\"M7.4 5.8H5.5c-1 0-1.6.7-1.5 1.7.2 1.9 1.6 3.2 3.7 3.3M16.6 5.8h1.9c1 0 1.6.7 1.5 1.7-.2 1.9-1.6 3.2-3.7 3.3\"/><path d=\"M12 13.9v3\"/><path d=\"M9.6 6.4v2.4\"/><path d=\"M8.4 20.4c0-2 1.6-3.4 3.6-3.4s3.6 1.4 3.6 3.4H8.4z\"/>"},"settings":{"label":"Settings","body":"<path d=\"M3.6 7h4.6M12.6 7h7.8M3.6 12.1h9.6M17.6 12.1h2.8M3.6 17.2h2M10 17.2h10.4\"/><path d=\"M10.4 4.9c1.2 0 2.1.9 2.1 2.1s-.9 2.1-2.1 2.1-2.1-.9-2.1-2.1.9-2.1 2.1-2.1zM15.4 10c1.2 0 2.1.9 2.1 2.1s-.9 2.1-2.1 2.1-2.1-.9-2.1-2.1.9-2.1 2.1-2.1zM7.8 15.1c1.2 0 2.1.9 2.1 2.1s-.9 2.1-2.1 2.1-2.1-.9-2.1-2.1.9-2.1 2.1-2.1z\"/>"},"inbox":{"label":"Inbox","body":"<path d=\"M3.4 13.4l2.3-7.1c.3-.9 1-1.4 1.9-1.4h8.8c.9 0 1.6.5 1.9 1.4l2.3 7.1v4.7c0 1.2-.8 2-2 2H5.4c-1.2 0-2-.8-2-2v-4.7z\"/><path d=\"M3.6 13.5H8l1.3 2.3h5.4l1.3-2.3h4.4\"/>"},"about":{"label":"About","body":"<path d=\"M12 3.2c4.9 0 8.7 3.9 8.7 8.8s-3.8 8.8-8.7 8.8-8.7-3.9-8.7-8.8S7.1 3.2 12 3.2z\"/><path d=\"M12 11v5.8M10.6 11.1H12\"/><circle cx=\"12\" cy=\"7.7\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/>"},"tour":{"label":"Tour","body":"<path d=\"M12 3v18M9.2 20.9c1.9-.3 3.7-.3 5.6 0\"/><path d=\"M12 5h6.1c.4 0 .7.1 1 .4l1.8 1.8-1.8 1.8c-.3.3-.6.4-1 .4H12\"/><path d=\"M12 11.6H5.9c-.4 0-.7.1-1 .4l-1.8 1.8 1.8 1.8c.3.3.6.4 1 .4H12\"/>"},"search":{"label":"Search","body":"<path d=\"M10.4 3.8c3.7 0 6.6 2.9 6.6 6.6s-2.9 6.6-6.6 6.6-6.6-2.9-6.6-6.6 2.9-6.6 6.6-6.6z\"/><path d=\"M15.3 15.3l5.2 5.2\"/><path d=\"M7.6 9c.5-1.1 1.4-1.8 2.6-2\"/>"},"pin":{"label":"Pin","body":"<g transform=\"rotate(32 12 12)\"><path d=\"M8.6 3.4h6.8M9.6 3.6l-.5 5L6.6 11.4c-.3.3-.4.6-.4 1v.6h11.6v-.6c0-.4-.1-.7-.4-1l-2.5-2.8-.5-5\"/><path d=\"M12 13.1v7.7\"/></g>"},"report":{"label":"Report","body":"<path d=\"M5.4 21V3.6\"/><path d=\"M5.4 4.6c2.6-1.5 5-.8 7.1.3 2 1 4.2 1.5 6.5.3v8.6c-2.3 1.2-4.5.7-6.5-.3-2.1-1.1-4.5-1.8-7.1-.3\"/>"},"listen":{"label":"Listen","body":"<path d=\"M4.1 9.2h2.8l4.4-3.9c.5-.4 1.3-.1 1.3.6v12.2c0 .7-.8 1-1.3.6l-4.4-3.9H4.1c-.6 0-1.1-.5-1.1-1.1V10.3c0-.6.5-1.1 1.1-1.1z\"/><path d=\"M15.9 9c.9.8 1.4 1.9 1.4 3s-.5 2.2-1.4 3\"/><path d=\"M18.4 6.3c1.7 1.5 2.6 3.5 2.6 5.7s-.9 4.2-2.6 5.7\"/>"},"mindmap":{"label":"Mind map","body":"<path d=\"M12 9.3c1.6 0 2.8 1.2 2.8 2.7s-1.2 2.7-2.8 2.7-2.8-1.2-2.8-2.7 1.2-2.7 2.8-2.7z\"/><path d=\"M5.2 3.6c1.1 0 1.9.8 1.9 1.9s-.8 1.9-1.9 1.9-1.9-.8-1.9-1.9.8-1.9 1.9-1.9zM18.8 4.4c1.1 0 1.9.8 1.9 1.9s-.8 1.9-1.9 1.9-1.9-.8-1.9-1.9.8-1.9 1.9-1.9zM17.6 16.6c1.1 0 1.9.8 1.9 1.9s-.8 1.9-1.9 1.9-1.9-.8-1.9-1.9.8-1.9 1.9-1.9zM5.6 16c1.1 0 1.9.8 1.9 1.9s-.8 1.9-1.9 1.9-1.9-.8-1.9-1.9.8-1.9 1.9-1.9z\"/><path d=\"M6.6 6.9l3.2 3.1M17.3 7.6l-2.9 2.8M14.4 13.5l1.9 3.1M9.7 13.6l-2.8 2.7\"/>"},"highlight":{"label":"Highlighter","body":"<path d=\"M14.9 3.9l5.2 5.2-8.2 8.2-5.2-5.2 8.2-8.2z\"/><path d=\"M6.7 12.1l-1.2 3.8 2.6 2.6 3.8-1.2\"/><path d=\"M5.5 15.9l-2.2 2.2 1.9.5\"/><path d=\"M12.4 20.6c2.6-.3 5.2-.3 7.8 0\"/>"},"retry":{"label":"Try it again","body":"<path d=\"M19.3 12.4c-.2 4-3.4 7.2-7.4 7.2-4.2 0-7.5-3.4-7.5-7.6s3.3-7.6 7.5-7.6c2.4 0 4.6 1.1 6 2.9\"/><path d=\"M18.6 3.4l-.2 4.4-4.3-.4\"/>"},"findnotes":{"label":"Find this in the notes","body":"<path d=\"M9.4 6.3C7.8 5.1 5.8 4.7 3.4 5c-.4 0-.6.3-.6.7v9.6c0 .4.3.6.7.6 2.3-.2 4.3.2 5.9 1.4\"/><path d=\"M9.4 6.3c1.6-1.2 3.6-1.6 6-1.3.4 0 .6.3.6.7v4.4\"/><path d=\"M9.4 6.3v11\"/><path d=\"M16.1 11.6c2.1 0 3.7 1.6 3.7 3.7s-1.6 3.7-3.7 3.7-3.7-1.6-3.7-3.7 1.6-3.7 3.7-3.7z\"/><path d=\"M18.8 18l2.4 2.5\"/>"},"filter":{"label":"Filters","body":"<path d=\"M4.1 4.8h15.8c.7 0 1 .8.6 1.3l-6.1 7v5.4c0 .4-.2.7-.5.9l-2.5 1.4c-.6.3-1.2-.1-1.2-.7v-7L3.5 6.1c-.4-.5-.1-1.3.6-1.3z\"/>"},"shuffle":{"label":"Random order","body":"<path d=\"M3.4 7.6h3c2.1 0 3.5 1.1 4.7 3l1.8 2.9c1.2 1.9 2.6 3 4.8 3h2.6\"/><path d=\"M3.4 16.5h3c1.6 0 2.7-.5 3.7-1.5M13.9 9c1-1 2.2-1.5 3.8-1.5h2.6\"/><path d=\"M18.1 5.2l2.4 2.3-2.4 2.3M18.1 14.2l2.4 2.3-2.4 2.3\"/>"},"order":{"label":"In order","body":"<path d=\"M5.4 4.2v15M3.1 16.9l2.3 2.4 2.3-2.4\"/><path d=\"M10.4 6.2c3.2-.2 6.5-.2 9.8 0M10.4 12c2.5-.2 5-.2 7.6 0M10.4 17.8c1.8-.1 3.5-.1 5.2 0\"/>"},"learn":{"label":"Learn","body":"<path d=\"M2.9 20.5c6.1-.2 12.1-.2 18.2 0\"/><path d=\"M3.2 20.3v-4.6c1.7-.1 3.5-.1 5.2 0v-4.6c1.7-.1 3.5-.1 5.2 0V6.5c1.7-.1 3.5-.1 5.2 0v13.8\"/><path d=\"M3.9 8l2.2 2.2 4.1-4.6\"/>"},"cards":{"label":"Flashcards","body":"<path d=\"M7.6 17.9H5.4c-1 0-1.6-.6-1.6-1.6V4.6c0-1 .6-1.6 1.6-1.6h8.6c1 0 1.6.6 1.6 1.6v1.3\"/><path d=\"M9.7 6.1c2.9-.2 5.8-.2 8.7 0 1 .1 1.6.7 1.7 1.7.2 3.9.2 7.9 0 11.8-.1 1-.7 1.6-1.7 1.7-2.9.2-5.8.2-8.7 0-1-.1-1.6-.7-1.7-1.7-.2-3.9-.2-7.9 0-11.8.1-1 .7-1.6 1.7-1.7z\"/><path d=\"M11 15.8c.1-2.4 1.8-4 4-3.9 1 0 1.8.4 2.4 1.1\"/><path d=\"M17.8 11.2l-.3 2.1-2.1-.4\"/>"},"sun":{"label":"Light theme","body":"<path d=\"M12 7.6c2.5 0 4.4 1.9 4.4 4.4s-1.9 4.4-4.4 4.4-4.4-1.9-4.4-4.4 1.9-4.4 4.4-4.4z\"/><path d=\"M12 2.8v1.9M12 19.3v1.9M2.8 12h1.9M19.3 12h1.9M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4\"/>"},"moon":{"label":"Dark theme","body":"<path d=\"M19.6 14.4A8 8 0 1 1 9.6 4.4c.4-.1.6.3.4.7a6.4 6.4 0 0 0 8.9 8.9c.4-.2.8 0 .7.4z\"/><path d=\"M16.4 3.6v2.8M15 5h2.8\"/>"},"textsize":{"label":"Text size","body":"<path d=\"M2.9 19.2L7.8 5.4c.1-.4.7-.4.8 0l4.9 13.8M4.9 14.4h6.4\"/><path d=\"M17.8 12.4c-1.7 0-2.9 1.3-2.9 3.1s1.2 3.1 2.9 3.1 2.9-1.3 2.9-3.1-1.2-3.1-2.9-3.1zM20.7 12.5v6.7\"/>"},"tooth":{"label":"Timmy","body":"<path d=\"M7.3 3.9C4.9 3.9 3.5 5.9 3.7 8.5c.2 2 1.3 3.4 1.7 5.4.5 2.6.9 6.1 2.4 6.1 1.4 0 1.6-2.6 1.9-4 .2-1 .8-1.6 2.3-1.6s2.1.6 2.3 1.6c.3 1.4.5 4 1.9 4 1.5 0 1.9-3.5 2.4-6.1.4-2 1.5-3.4 1.7-5.4.2-2.6-1.2-4.6-3.6-4.6-1.9 0-2.7 1.2-4.7 1.2S9.2 3.9 7.3 3.9z\"/><path d=\"M7 8.6c.3-.9.9-1.5 1.7-1.7\"/>"},"flame":{"label":"Streak","body":"<path d=\"M12 21.2c-3.9 0-6.6-2.7-6.6-6.3 0-2.8 1.6-4.6 3-6.2 1-1.1 1.7-2.4 1.6-4.4 0-.4.4-.7.8-.5 2.6 1.4 4 3.6 4.1 6.1.6-.5 1-1.2 1.1-2 .1-.4.5-.6.8-.3 1.2 1.3 1.9 3.1 1.9 5.3 0 4.1-2.8 6.3-6.7 6.3z\"/><path d=\"M12 18.5c-1.4 0-2.4-.9-2.4-2.3 0-1.5 1.1-2.3 1.9-3.4.9 1 2.9 1.9 2.9 3.4 0 1.4-1 2.3-2.4 2.3z\"/>"},"xp":{"label":"XP","body":"<path d=\"M10.8 3.2c.6 3.6 2.2 5.8 6.3 6.9.6.2.6 1 0 1.1-4.1 1.1-5.7 3.3-6.3 6.9-.1.6-.9.6-1 0-.6-3.6-2.2-5.8-6.3-6.9-.6-.1-.6-.9 0-1.1 4.1-1.1 5.7-3.3 6.3-6.9.1-.6.9-.6 1 0z\"/><path d=\"M18.6 15.4v5M16.1 17.9h5\"/>"},"goal":{"label":"Daily goal","body":"<path d=\"M12 3.3c4.8 0 8.7 3.9 8.7 8.7s-3.9 8.7-8.7 8.7-8.7-3.9-8.7-8.7c0-2.4 1-4.6 2.6-6.2\"/><path d=\"M8.3 12.3l2.6 2.6 4.9-5.1\"/>"},"calendar":{"label":"Course timeline","body":"<path d=\"M6 4.6c4-.2 8-.2 12 0 1.2.1 2 .8 2.1 2 .2 4.1.2 8.1 0 12.2-.1 1.2-.9 1.9-2.1 2-4 .2-8 .2-12 0-1.2-.1-2-.8-2.1-2-.2-4.1-.2-8.1 0-12.2.1-1.2.9-1.9 2.1-2z\"/><path d=\"M4.2 9.6c5.2-.2 10.4-.2 15.6 0M8.4 3v3.2M15.6 3v3.2\"/><circle cx=\"8.2\" cy=\"13.4\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"13.4\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.8\" cy=\"13.4\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"8.2\" cy=\"17\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"17\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>"},"clock":{"label":"Countdown","body":"<path d=\"M6.3 3.4c3.8-.3 7.6-.3 11.4 0M6.3 20.6c3.8.3 7.6.3 11.4 0\"/><path d=\"M7.8 3.7c0 4 1.6 6 4.2 8.3-2.6 2.3-4.2 4.3-4.2 8.3M16.2 3.7c0 4-1.6 6-4.2 8.3 2.6 2.3 4.2 4.3 4.2 8.3\"/><path d=\"M9.4 19.3c.4-1.7 1.2-2.7 2.6-3.6 1.4.9 2.2 1.9 2.6 3.6z\" fill=\"currentColor\" stroke-width=\"1.2\"/>"},"check":{"label":"Right","body":"<path d=\"M4.4 12.9l4.4 4.3c.3.3.8.3 1.1 0L19.7 7\"/>"},"cross":{"label":"Wrong","body":"<path d=\"M6.1 6.5c3.7 3.3 7.9 7.6 11.6 11.2M17.7 6.2c-3.6 3.6-7.8 7.8-11.4 11.6\"/>"},"chevron":{"label":"Open","body":"<path d=\"M9.2 5.4l6.1 6.1c.3.3.3.7 0 1l-6.1 6.1\"/>"},"close":{"label":"Close","body":"<path d=\"M7 7l10 10M17 7L7 17\"/>"},"play":{"label":"Play","body":"<path d=\"M7.6 5.5c0-.9.9-1.4 1.7-1l9.1 5.8c.7.5.7 1.4 0 1.9l-9.1 5.8c-.8.5-1.7-.1-1.7-1V5.5z\"/>"},"pause":{"label":"Pause","body":"<path d=\"M8.2 4.8c.9 0 1.6.7 1.6 1.6v11.2c0 .9-.7 1.6-1.6 1.6s-1.6-.7-1.6-1.6V6.4c0-.9.7-1.6 1.6-1.6zM15.8 4.8c.9 0 1.6.7 1.6 1.6v11.2c0 .9-.7 1.6-1.6 1.6s-1.6-.7-1.6-1.6V6.4c0-.9.7-1.6 1.6-1.6z\"/>"},"thumbup":{"label":"Good question","body":"<path d=\"M3.6 10.9h3.6v9.2H3.6c-.4 0-.6-.3-.6-.6v-8c0-.4.2-.6.6-.6z\"/><path d=\"M7.2 11l3.6-6.3c.4-.7 1.2-1 2-.8 1 .3 1.5 1.3 1.2 2.3l-.8 3.1h4.7c1.3 0 2.2 1.2 1.9 2.4l-1.6 6.7c-.2.9-1 1.6-1.9 1.6H7.2\"/>"},"thumbdown":{"label":"Not a good question","body":"<g transform=\"rotate(180 12 12)\"><path d=\"M3.6 10.9h3.6v9.2H3.6c-.4 0-.6-.3-.6-.6v-8c0-.4.2-.6.6-.6z\"/><path d=\"M7.2 11l3.6-6.3c.4-.7 1.2-1 2-.8 1 .3 1.5 1.3 1.2 2.3l-.8 3.1h4.7c1.3 0 2.2 1.2 1.9 2.4l-1.6 6.7c-.2.9-1 1.6-1.9 1.6H7.2\"/></g>"},"comment":{"label":"Comments","body":"<path d=\"M12 4c4.7 0 8.4 3 8.4 6.9s-3.7 6.9-8.4 6.9c-.9 0-1.8-.1-2.6-.3l-4.2 2c-.5.2-1-.2-.8-.7l1.1-2.8C4.3 14.8 3.6 13 3.6 10.9 3.6 7 7.3 4 12 4z\"/><circle cx=\"8.6\" cy=\"11\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"11\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.4\" cy=\"11\" r=\"1.1\" fill=\"currentColor\" stroke=\"none\"/>"},"menu":{"label":"Menu","body":"<path d=\"M4.4 6.8c5-.4 10.1-.3 15.2 0M4.4 12h15.2M4.4 17.2c5 .3 10.1.2 15.2 0\"/>"}},"flame":{"1":"<g class=\"fl-out\"><path d=\"M20 18 C22.6 23.4 28 26.8 28 34 C28 40 24.4 44 20 44 C15.6 44 12 40.4 12 35 C12 31 14.2 28.4 16.2 26 C16.4 29 17.6 30.6 19.2 31 C18.2 26.6 18.4 21.8 20 18 Z\" fill=\"#F59A1E\" stroke=\"#3B2E3A\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g class=\"fl-in\"><path d=\"M20.2 30 C22 32.6 24.4 34.4 24.2 37.6 C24 40.4 22.4 42 20.2 42 C17.8 42 16.2 40.4 16.4 37.8 C16.6 35.8 17.8 34.6 18.6 33.2 C19 34.4 19.6 35 20.4 35.2 C19.8 33.6 19.8 31.6 20.2 30 Z\" fill=\"#FFE27A\"/></g><path d=\"M15.4 33.6 C15.6 31.4 16.6 29.8 17.6 28.6\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\" opacity=\".7\"/>","2":"<g class=\"fl-out\"><path d=\"M20 3.5 C23.6 11 33.5 16.4 33.8 28.6 C34 38.4 27.8 45 20 45 C12.2 45 6 38.8 6.2 30 C6.4 23.6 9.6 19.2 13 15.2 C12.6 20.4 14.6 24 17.6 25.2 C16.4 17.6 16.6 9.8 20 3.5 Z\" fill=\"#F59A1E\" stroke=\"#3B2E3A\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g class=\"fl-in\"><path d=\"M20.4 21.6 C23.4 26.6 27.6 29.8 27.4 35.2 C27.2 40 24 42.6 20.2 42.6 C16.2 42.6 13 40 13.2 35.6 C13.4 31.6 15.8 29.6 17.4 26.6 C18 29.2 19.2 30.4 20.6 30.6 C19.6 27.6 19.6 24.6 20.4 21.6 Z\" fill=\"#FFE27A\"/></g><path d=\"M10.4 30.6 C10.6 26.8 12.2 23.6 14 21.4\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" opacity=\".7\"/>","3":"<g class=\"fl-spark\"><path d=\"M5 12 l1.2 2.6 2.6 1.2 -2.6 1.2 -1.2 2.6 -1.2 -2.6 -2.6 -1.2 2.6 -1.2 Z\" fill=\"#FFE27A\" stroke=\"#3B2E3A\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><circle cx=\"35\" cy=\"9\" r=\"1.8\" fill=\"#F59A1E\" stroke=\"#3B2E3A\" stroke-width=\"1.1\"/></g><g class=\"fl-out\"><path d=\"M28.6 13.2 C31.2 16.6 34.6 18 35.6 22.6 C34.2 21.4 32.6 20.8 31 20.8\" fill=\"#E5484D\" stroke=\"#3B2E3A\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 3.5 C23.6 11 33.5 16.4 33.8 28.6 C34 38.4 27.8 45 20 45 C12.2 45 6 38.8 6.2 30 C6.4 23.6 9.6 19.2 13 15.2 C12.6 20.4 14.6 24 17.6 25.2 C16.4 17.6 16.6 9.8 20 3.5 Z\" fill=\"#E5484D\" stroke=\"#3B2E3A\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g class=\"fl-in\"><path d=\"M20.2 13.6 C24 20 30.4 23.4 30.2 31.8 C30 39.2 25.6 43.4 20 43.4 C14.4 43.4 10 39.6 10.2 33.2 C10.4 28.6 13 25.8 15.2 22.6 C15.6 26 17 27.8 18.8 28.4 C17.8 23.2 18.2 18 20.2 13.6 Z\" fill=\"#F59A1E\"/><path d=\"M20.4 21.6 C23.4 26.6 27.6 29.8 27.4 35.2 C27.2 40 24 42.6 20.2 42.6 C16.2 42.6 13 40 13.2 35.6 C13.4 31.6 15.8 29.6 17.4 26.6 C18 29.2 19.2 30.4 20.6 30.6 C19.6 27.6 19.6 24.6 20.4 21.6 Z\" fill=\"#FFE27A\"/></g><path d=\"M10.4 30.6 C10.6 26.8 12.2 23.6 14 21.4\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" opacity=\".7\"/>","4":"<g class=\"fl-spark\"><path d=\"M5 12 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2 Z\" fill=\"#BFEAFF\" stroke=\"#3B2E3A\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><circle cx=\"35\" cy=\"9\" r=\"1.8\" fill=\"#57C2F2\" stroke=\"#3B2E3A\" stroke-width=\"1.1\"/></g><g class=\"fl-out\"><path d=\"M28.6 13.2 C31.2 16.6 34.6 18 35.6 22.6 C34.2 21.4 32.6 20.8 31 20.8\" fill=\"#2D7FE0\" stroke=\"#3B2E3A\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 3.5 C23.6 11 33.5 16.4 33.8 28.6 C34 38.4 27.8 45 20 45 C12.2 45 6 38.8 6.2 30 C6.4 23.6 9.6 19.2 13 15.2 C12.6 20.4 14.6 24 17.6 25.2 C16.4 17.6 16.6 9.8 20 3.5 Z\" fill=\"#2D7FE0\" stroke=\"#3B2E3A\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g class=\"fl-in\"><path d=\"M20.2 13.6 C24 20 30.4 23.4 30.2 31.8 C30 39.2 25.6 43.4 20 43.4 C14.4 43.4 10 39.6 10.2 33.2 C10.4 28.6 13 25.8 15.2 22.6 C15.6 26 17 27.8 18.8 28.4 C17.8 23.2 18.2 18 20.2 13.6 Z\" fill=\"#57C2F2\"/><path d=\"M20.4 21.6 C23.4 26.6 27.6 29.8 27.4 35.2 C27.2 40 24 42.6 20.2 42.6 C16.2 42.6 13 40 13.2 35.6 C13.4 31.6 15.8 29.6 17.4 26.6 C18 29.2 19.2 30.4 20.6 30.6 C19.6 27.6 19.6 24.6 20.4 21.6 Z\" fill=\"#E4F8FF\"/></g><path d=\"M10.4 30.6 C10.6 26.8 12.2 23.6 14 21.4\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" opacity=\".7\"/>","5":"<g class=\"fl-spark\"><path d=\"M5 12 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2 Z\" fill=\"#7FF0D2\" stroke=\"#3B2E3A\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><circle cx=\"35\" cy=\"9\" r=\"1.8\" fill=\"#B57BFF\" stroke=\"#3B2E3A\" stroke-width=\"1.1\"/></g><g class=\"fl-out\"><path d=\"M28.6 13.2 C31.2 16.6 34.6 18 35.6 22.6 C34.2 21.4 32.6 20.8 31 20.8\" fill=\"#2A0F5C\" stroke=\"#3B2E3A\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 3.5 C23.6 11 33.5 16.4 33.8 28.6 C34 38.4 27.8 45 20 45 C12.2 45 6 38.8 6.2 30 C6.4 23.6 9.6 19.2 13 15.2 C12.6 20.4 14.6 24 17.6 25.2 C16.4 17.6 16.6 9.8 20 3.5 Z\" fill=\"#2A0F5C\" stroke=\"#3B2E3A\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g class=\"fl-in\"><path d=\"M20.2 13.6 C24 20 30.4 23.4 30.2 31.8 C30 39.2 25.6 43.4 20 43.4 C14.4 43.4 10 39.6 10.2 33.2 C10.4 28.6 13 25.8 15.2 22.6 C15.6 26 17 27.8 18.8 28.4 C17.8 23.2 18.2 18 20.2 13.6 Z\" fill=\"#7A3CFF\"/><path d=\"M20.4 21.6 C23.4 26.6 27.6 29.8 27.4 35.2 C27.2 40 24 42.6 20.2 42.6 C16.2 42.6 13 40 13.2 35.6 C13.4 31.6 15.8 29.6 17.4 26.6 C18 29.2 19.2 30.4 20.6 30.6 C19.6 27.6 19.6 24.6 20.4 21.6 Z\" fill=\"#7FF0D2\"/><path d=\"M15.6 34.199999999999996 l0.66 1.54 1.54 0.66 -1.54 0.66 -0.66 1.54 -0.66 -1.54 -1.54 -0.66 1.54 -0.66 Z\" fill=\"#fff\"/><path d=\"M24.4 29 l0.48 1.1199999999999999 1.1199999999999999 0.48 -1.1199999999999999 0.48 -0.48 1.1199999999999999 -0.48 -1.1199999999999999 -1.1199999999999999 -0.48 1.1199999999999999 -0.48 Z\" fill=\"#fff\"/><circle cx=\"21.4\" cy=\"38.8\" r=\".9\" fill=\"#fff\"/></g><path d=\"M10.4 30.6 C10.6 26.8 12.2 23.6 14 21.4\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\" opacity=\".7\"/><g class=\"fl-spark\"><path d=\"M33.4 31.4 l0.78 1.8199999999999998 1.8199999999999998 0.78 -1.8199999999999998 0.78 -0.78 1.8199999999999998 -0.78 -1.8199999999999998 -1.8199999999999998 -0.78 1.8199999999999998 -0.78 Z\" fill=\"#B57BFF\" stroke=\"#3B2E3A\" stroke-width=\"1.1\" stroke-linejoin=\"round\"/></g>"},"xp":"<path d=\"M12 1.8 C12.9 7.6 15.6 10.6 22.2 12 C15.6 13.4 12.9 16.4 12 22.2 C11.1 16.4 8.4 13.4 1.8 12 C8.4 10.6 11.1 7.6 12 1.8 Z\" fill=\"#F2C94C\" stroke=\"#3B2E3A\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M10.2 8.4 C10.8 7.4 11.2 6.4 11.5 5.4\" stroke=\"#fff\" stroke-width=\"1.3\" stroke-linecap=\"round\" fill=\"none\" opacity=\".8\"/>","spots":{"timmyTime":{"vb":"0 -30 200 262","body":"<defs><linearGradient id=\"shxtt-en\" x1=\".15\" y1=\"0\" x2=\".85\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\".5\" stop-color=\"#FBF7EE\"/><stop offset=\"1\" stop-color=\"#E6DCC8\"/></linearGradient><radialGradient id=\"shxtt-hi\" cx=\".33\" cy=\".25\" r=\".45\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".95\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"shxtt-de\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#F7E6BE\"/><stop offset=\"1\" stop-color=\"#DDBB7E\"/></linearGradient><linearGradient id=\"shxtt-gum\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFC0CD\"/><stop offset=\".45\" stop-color=\"#F78FA8\"/><stop offset=\"1\" stop-color=\"#E07090\"/></linearGradient><radialGradient id=\"shxtt-pl\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#E4CF5C\" stop-opacity=\".85\"/><stop offset=\".7\" stop-color=\"#E9D97A\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#EEE09A\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"shxtt-st\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#8A5527\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#9B6634\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"shxtt-ca\" cx=\".45\" cy=\".42\" r=\".55\"><stop offset=\"0\" stop-color=\"#140B06\"/><stop offset=\".55\" stop-color=\"#3A2010\"/><stop offset=\".8\" stop-color=\"#6E4219\"/><stop offset=\"1\" stop-color=\"#9A6A33\" stop-opacity=\"0\"/></radialGradient><clipPath id=\"shxtt-cl\"><path d=\"M48 86 C42 56 56 34 78 34 C90 34 94 44 100 44 C106 44 110 34 122 34 C144 34 158 56 152 86 C149 106 146 122 144 140 C142 166 138 192 130 210 C126 218 116 218 114 208 C111 190 108 172 100 168 C92 172 89 190 86 208 C84 218 74 218 70 210 C62 192 58 166 56 140 C54 122 51 106 48 86 Z\"/></clipPath><clipPath id=\"shxtt-root\"><path d=\"M0 154 C60 166 140 166 200 154 L200 260 L0 260 Z\"/></clipPath></defs><g class=\"shpet-bob\"><g class=\"shpet-wobble\"><ellipse cx=\"100\" cy=\"226\" rx=\"78\" ry=\"7\" fill=\"#000\" opacity=\".13\"/><g class=\"shpet-arm shpet-arm-l\"><path d=\"M56 104 C44 101 33 106 29 115 C26 122 31 128 38 125 C43 122 48 118 56 118\" fill=\"url(#shxtt-en)\" stroke=\"#3B2E3A\" stroke-width=\"4.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g class=\"shpet-arm shpet-arm-r\"><path d=\"M144 104 C156 101 167 106 171 115 C174 122 169 128 162 125 C157 122 152 118 144 118\" fill=\"url(#shxtt-en)\" stroke=\"#3B2E3A\" stroke-width=\"4.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g><path d=\"M48 86 C42 56 56 34 78 34 C90 34 94 44 100 44 C106 44 110 34 122 34 C144 34 158 56 152 86 C149 106 146 122 144 140 C142 166 138 192 130 210 C126 218 116 218 114 208 C111 190 108 172 100 168 C92 172 89 190 86 208 C84 218 74 218 70 210 C62 192 58 166 56 140 C54 122 51 106 48 86 Z\" fill=\"url(#shxtt-en)\"/><g clip-path=\"url(#shxtt-cl)\"><path d=\"M48 86 C42 56 56 34 78 34 C90 34 94 44 100 44 C106 44 110 34 122 34 C144 34 158 56 152 86 C149 106 146 122 144 140 C142 166 138 192 130 210 C126 218 116 218 114 208 C111 190 108 172 100 168 C92 172 89 190 86 208 C84 218 74 218 70 210 C62 192 58 166 56 140 C54 122 51 106 48 86 Z\" fill=\"url(#shxtt-de)\" clip-path=\"url(#shxtt-root)\"/><path d=\"M50 155 C80 164 120 164 150 155\" fill=\"none\" stroke=\"#C9A86A\" stroke-width=\"1.6\" opacity=\".7\"/><ellipse cx=\"160\" cy=\"96\" rx=\"40\" ry=\"70\" fill=\"#B7A68A\" opacity=\".2\"/><ellipse cx=\"100\" cy=\"46\" rx=\"14\" ry=\"5\" fill=\"#C9B998\" opacity=\".35\"/><rect x=\"20\" y=\"20\" width=\"160\" height=\"130\" fill=\"url(#shxtt-hi)\"/></g><path d=\"M48 86 C42 56 56 34 78 34 C90 34 94 44 100 44 C106 44 110 34 122 34 C144 34 158 56 152 86 C149 106 146 122 144 140 C142 166 138 192 130 210 C126 218 116 218 114 208 C111 190 108 172 100 168 C92 172 89 190 86 208 C84 218 74 218 70 210 C62 192 58 166 56 140 C54 122 51 106 48 86 Z\" fill=\"none\" stroke=\"#3B2E3A\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><path d=\"M60 60 C61 50 68 43 77 42\" stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".95\"/><circle cx=\"58\" cy=\"70\" r=\"3\" fill=\"#fff\" opacity=\".95\"/></g><g class=\"shpet-face\"><ellipse cx=\"66\" cy=\"101\" rx=\"8.5\" ry=\"4.8\" fill=\"#FF8FA3\" opacity=\".55\"/><ellipse cx=\"134\" cy=\"101\" rx=\"8.5\" ry=\"4.8\" fill=\"#FF8FA3\" opacity=\".55\"/><g class=\"shpet-eyes\"><g class=\"shpet-eye\"><ellipse cx=\"80\" cy=\"84\" rx=\"7.6\" ry=\"10\" fill=\"#2B2230\"/><circle cx=\"82.6\" cy=\"79.6\" r=\"3.1\" fill=\"#fff\"/><circle cx=\"77.6\" cy=\"89\" r=\"1.4\" fill=\"#fff\" opacity=\".9\"/></g><g class=\"shpet-eye\"><ellipse cx=\"120\" cy=\"84\" rx=\"7.6\" ry=\"10\" fill=\"#2B2230\"/><circle cx=\"122.6\" cy=\"79.6\" r=\"3.1\" fill=\"#fff\"/><circle cx=\"117.6\" cy=\"89\" r=\"1.4\" fill=\"#fff\" opacity=\".9\"/></g></g><path d=\"M86 101 Q100 121 114 101 Z\" fill=\"#6B2B3A\" stroke=\"#3B2E3A\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M93 111 Q100 106 107 111 Q104 116 100 116 Q96 116 93 111 Z\" fill=\"#FF7A8E\"/></g></g><path d=\"M12 202 C10 168 28 142.0 48 133.0 C56 129.0 63 137.0 66 146.0 C77 156.0 89 159.0 100 159.0 C111 159.0 123 156.0 134 146.0 C137 137.0 144 129.0 152 133.0 C172 142.0 190 168 188 202 C187 220 160 226 100 226 C40 226 13 220 12 202 Z\" fill=\"url(#shxtt-gum)\" stroke=\"#A8384F\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M24 196 C24 162 32 148 44 139\" stroke=\"#fff\" stroke-width=\"3.4\" fill=\"none\" opacity=\".5\" stroke-linecap=\"round\"/><path d=\"M40 214 C70 222 130 222 160 214\" stroke=\"#000\" stroke-width=\"5\" fill=\"none\" opacity=\".08\" stroke-linecap=\"round\"/><g fill=\"#fff\" opacity=\".25\"><circle cx=\"36\" cy=\"196\" r=\"1.6\"/><circle cx=\"52\" cy=\"208\" r=\"1.3\"/><circle cx=\"148\" cy=\"200\" r=\"1.6\"/><circle cx=\"164\" cy=\"190\" r=\"1.3\"/><circle cx=\"100\" cy=\"212\" r=\"1.4\"/><circle cx=\"76\" cy=\"200\" r=\"1.2\"/><circle cx=\"126\" cy=\"206\" r=\"1.2\"/></g><g class=\"shpet-sparkles\" fill=\"#fff\" stroke=\"#E8C45A\" stroke-width=\"1.4\" stroke-linejoin=\"round\"><path class=\"shpet-sp shpet-sp1\" d=\"M36 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z\"/><path class=\"shpet-sp shpet-sp2\" d=\"M168 58 l2.4 5.6 5.6 2.4 -5.6 2.4 -2.4 5.6 -2.4 -5.6 -5.6 -2.4 5.6 -2.4z\"/><path class=\"shpet-sp shpet-sp3\" d=\"M152 18 l2 4.6 4.6 2 -4.6 2 -2 4.6 -2 -4.6 -4.6 -2 4.6 -2z\"/></g></g><path d=\"M38 104 C30 52 60 16 98 15 C138 14 168 50 158 104\" fill=\"none\" stroke=\"#3B2E3A\" stroke-width=\"11\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 104 C30 52 60 16 98 15 C138 14 168 50 158 104\" fill=\"none\" class=\"sp-tint-line\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M60 34 C70 26 82 22 94 21\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\" opacity=\".6\"/><path d=\"M24 86 C24 76 30 72 38 72 L44 72 C48 72 50 75 50 79 L50 113 C50 117 48 120 44 120 L38 120 C30 120 24 116 24 106 Z\" class=\"sp-tint\" stroke=\"#3B2E3A\" stroke-width=\"4.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 84 C30 80 32 78 35 78\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\" opacity=\".6\"/><path d=\"M44 76 L50 76 L50 116 L44 116 Z\" fill=\"#6B5A68\" stroke=\"#3B2E3A\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M172 86 C172 76 166 72 158 72 L152 72 C148 72 146 75 146 79 L146 113 C146 117 148 120 152 120 L158 120 C166 120 172 116 172 106 Z\" class=\"sp-tint\" stroke=\"#3B2E3A\" stroke-width=\"4.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M152 76 L146 76 L146 116 L152 116 Z\" fill=\"#6B5A68\" stroke=\"#3B2E3A\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M166 84 C166 80 164 78 161 78\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\" opacity=\".6\"/>"},"notes":{"vb":"0 0 120 110","body":"<path d=\"M30 40 C30 40 30 78 30 80\" fill=\"none\" stroke=\"#3B2E3A\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 32 L62 72\" fill=\"none\" stroke=\"#3B2E3A\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M30 40 C40 36 52 34 62 32 L62 42 C52 44 40 46 30 50 Z\" fill=\"#F2C94C\" stroke=\"#3B2E3A\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 84 C18 77 24 74 30 76 C34 77 35 82 33 86 C30 91 18 92 18 84 Z\" fill=\"#F2C94C\" stroke=\"#3B2E3A\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 76 C50 69 56 66 62 68 C66 69 67 74 65 78 C62 83 50 84 50 76 Z\" fill=\"#F2C94C\" stroke=\"#3B2E3A\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 82 C22 80 24 79 26 79\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\" opacity=\".6\"/><path d=\"M94 62 L94 92\" fill=\"none\" stroke=\"#3B2E3A\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M94 62 C100 64 104 68 106 74\" fill=\"none\" stroke=\"#3B2E3A\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M82 96 C82 89 88 86 94 88 C98 89 99 94 97 98 C94 103 82 104 82 96 Z\" class=\"sp-tint-light\" stroke=\"#3B2E3A\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 30 C86 24 86 16 80 10\" fill=\"none\" class=\"sp-tint-line\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M90 36 C100 26 100 12 90 2\" fill=\"none\" class=\"sp-tint-line\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".6\"/>"},"today":{"vb":"0 0 96 96","body":"<path d=\"M14 24 C14 18 18 15 24 15 L72 15 C78 15 82 18 82 24 L82 80 C82 86 78 89 72 89 L24 89 C18 89 14 86 14 80 Z\" fill=\"#FFFFFF\" stroke=\"#3B2E3A\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 22 L74 82 C74 85 72 86 70 86 L78 86 C80 85 82 83 82 80 L82 24 C82 21 80 19 78 18 Z\" fill=\"#ECE6EA\"/><path d=\"M14 24 C14 18 18 15 24 15 L72 15 C78 15 82 18 82 24 L82 36 L14 36 Z\" class=\"sp-tint\" stroke=\"#3B2E3A\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 22 C24 20 26 19 30 19\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\" opacity=\".6\"/><path d=\"M30 8 L30 22 M48 8 L48 22 M66 8 L66 22\" fill=\"none\" stroke=\"#8E98A3\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M30 8 L30 22 M48 8 L48 22 M66 8 L66 22\" fill=\"none\" stroke=\"#D5DBE1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M30 60 C35 65 39 69 42 72 C50 60 58 52 68 46\" fill=\"none\" class=\"sp-tint-line\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"}}};
+window.SH_PENNANT = (function pennantKit(INK, C){
+"use strict";
+var SW = 1.6, SI = 1;
+function f(n){ return Math.round(n * 10) / 10; }
+function P(d, fill, sw){ return '<path d="' + d + '" fill="' + (fill || "none") + '" stroke="' + INK + '" stroke-width="' + (sw || SW) + '" stroke-linejoin="round" stroke-linecap="round"/>'; }
+function F(d, fill, op){ return '<path d="' + d + '" fill="' + fill + '"' + (op != null ? ' opacity="' + op + '"' : "") + "/>"; }
+function L(d, sw, col, op){ return '<path d="' + d + '" fill="none" stroke="' + (col || INK) + '" stroke-width="' + (sw || SI) + '" stroke-linecap="round" stroke-linejoin="round"' + (op != null ? ' opacity="' + op + '"' : "") + "/>"; }
+function circ(x, y, r, fill, sw){ return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="' + fill + '"' + (sw ? ' stroke="' + INK + '" stroke-width="' + sw + '"' : "") + "/>"; }
+var WHITE = C.enamel, HIW = "#FFFFFF";
+function snowflake(){
+var s = "", d = "", i;
+for (i = 0; i < 6; i++){
+var a = i * Math.PI / 3, c = Math.cos(a), sn = Math.sin(a), x = c * 6.2, y = sn * 6.2, bx = c * 3.6, by = sn * 3.6;
+d += "M0 0 L" + f(x) + " " + f(y) + " M" + f(bx) + " " + f(by) + " L" + f(bx + Math.cos(a + .9) * 2.2) + " " + f(by + Math.sin(a + .9) * 2.2) +
+" M" + f(bx) + " " + f(by) + " L" + f(bx + Math.cos(a - .9) * 2.2) + " " + f(by + Math.sin(a - .9) * 2.2);
+}
+s += L(d, 3.2) + L(d, 1.5, WHITE) + circ(0, 0, 1.4, WHITE, .8);
+return s;
+}
+function tooth(){
+var d = "M-5.4 -2.6C-6 -6.6 -3.8 -7.6 -2 -6.8C-.9 -6.3 .9 -6.3 2 -6.8C3.8 -7.6 6 -6.6 5.4 -2.6C5.1 0 4.3 2.2 3.5 5.6C3 7.6 1.6 8 1.1 5.9L.5 3C.2 2.3 -.2 2.3 -.5 3L-1.1 5.9C-1.6 8 -3 7.6 -3.5 5.6C-4.3 2.2 -5.1 0 -5.4 -2.6Z";
+return P(d, WHITE, 1.3) + L("M-3.4 -4.8C-3 -5.8 -2 -6.1 -1.2 -5.8", 1, HIW, .9) + circ(-1.9, -1.4, .7, INK) + circ(1.9, -1.4, .7, INK) + L("M-1.3 .6 Q0 1.6 1.3 .6", .9);
+}
+function clover(){
+var leaf = function(a){ var x = Math.cos(a) * 3.1, y = Math.sin(a) * 3.1 - 1.4; return circ(x, y, 3, WHITE, 1.2); };
+return L("M0 1 Q.6 4.6 2.6 6.8", 2.6) + L("M0 1 Q.6 4.6 2.6 6.8", 1.2, WHITE) + leaf(-Math.PI / 2) + leaf(Math.PI / 6) + leaf(5 * Math.PI / 6) + circ(0, -1.2, 1.3, WHITE);
+}
+function raindrop(){
+return P("M0 -7C2.6 -3.4 5 -.6 5 2.4C5 5.4 2.8 7.2 0 7.2C-2.8 7.2 -5 5.4 -5 2.4C-5 -.6 -2.6 -3.4 0 -7Z", WHITE, 1.3) + L("M-2.6 2.2C-2.6 3.8 -1.6 4.8 -.4 5", 1.1, "#8FD3F5");
+}
+function daisy(){
+var s = "", i; for (i = 0; i < 8; i++){ var a = i * Math.PI / 4, x = Math.cos(a) * 4.3, y = Math.sin(a) * 4.3; s += '<ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="2.6" ry="1.6" transform="rotate(' + f(a * 180 / Math.PI) + " " + f(x) + " " + f(y) + ')" fill="' + WHITE + '" stroke="' + INK + '" stroke-width="1"/>'; }
+return s + circ(0, 0, 2.4, C.yellow, 1.1);
+}
+function sun(){
+var d = "", i; for (i = 0; i < 8; i++){ var a = i * Math.PI / 4 + Math.PI / 8; d += "M" + f(Math.cos(a) * 4.6) + " " + f(Math.sin(a) * 4.6) + " L" + f(Math.cos(a) * 7) + " " + f(Math.sin(a) * 7) + " "; }
+return L(d, 3) + L(d, 1.4, C.yellow) + circ(0, 0, 3.8, C.yellow, 1.3) + L("M-2 -1.6 A2.6 2.6 0 0 1 -.4 -2.6", 1, HIW, .9);
+}
+function burst(){
+var d = "", s = "", i; for (i = 0; i < 8; i++){ var a = i * Math.PI / 4, c = Math.cos(a), sn = Math.sin(a); d += "M" + f(c * 1.8) + " " + f(sn * 1.8) + " L" + f(c * 5.2) + " " + f(sn * 5.2) + " "; s += circ(c * 6.6, sn * 6.6, 1.05, i % 2 ? C.yellow : WHITE, .7); }
+return L(d, 2.8) + L(d, 1.3, WHITE) + s + circ(0, 0, 1.5, C.yellow, .8);
+}
+function pencil(){
+return '<g transform="rotate(-40)">' + P("M-7 -2.2 H3.4 L7.6 0 L3.4 2.2 H-7 Z", C.yellow, 1.2) + P("M3.4 -2.2 L7.6 0 L3.4 2.2 Z", "#F2D8B2", 1) +
+F("M6.4 -.6 L7.6 0 L6.4 .6 Z", INK) + P("M-7 -2.2 H-9.2 Q-10 0 -9.2 2.2 H-7 Z", C.gumLight, 1) + L("M-7 0 H2.6", .8, "#C9971C") + "</g>";
+}
+function apple(){
+return P("M0 -3.2C-2.2 -5.2 -6 -4.4 -6 -.4C-6 3.6 -3.4 7 -1.4 6.6C-.6 6.4 .6 6.4 1.4 6.6C3.4 7 6 3.6 6 -.4C6 -4.4 2.2 -5.2 0 -3.2Z", C.red, 1.3) +
+L("M0 -3.2 Q.2 -5.4 1.4 -6.6", 1.3) + P("M.9 -4.6C1.8 -6.4 4 -6.8 4.8 -6.2C4 -4.6 2.2 -4 .9 -4.6Z", C.green, 1) + L("M-3.8 -1.6 Q-3.4 -3 -2.2 -3.2", 1.1, HIW, .85);
+}
+function moon(){
+return P("M2.6 -6.6C-1.6 -6.6 -5.4 -3.4 -5.4 .6C-5.4 4.6 -2.2 7.2 1.6 7.2C3.6 7.2 5.2 6.4 6.2 5.2C2 5.6 -1 2.6 -1 -.6C-1 -3.4 .6 -5.6 2.6 -6.6Z", "#FFF3C4", 1.3) +
+'<path d="M5 -4.6 L5.5 -3.2 L6.9 -2.7 L5.5 -2.2 L5 -.8 L4.5 -2.2 L3.1 -2.7 L4.5 -3.2 Z" fill="' + WHITE + '" stroke="' + INK + '" stroke-width=".7"/>';
+}
+function leaf(){
+return P("M-6 5.6C-6.4 -.6 -2.4 -5.8 5.8 -6.4C6.4 1.8 1.6 6.4 -6 5.6Z", C.gold, 1.3) + L("M-6 5.6 L3.2 -3.6 M-2.4 2 L-2.6 -1.6 M-.2 -.2 L2.4 .2", 1) + L("M-7.6 7.2 L-5.4 5", 1.4);
+}
+function pine(){
+return P("M0 -7.4 L4 -2.6 H2 L5.2 1.4 H2.6 L6 5.4 H-6 L-2.6 1.4 H-5.2 L-2 -2.6 H-4 Z", "#4FAE6A", 1.2) + P("M-1.2 5.4 H1.2 V7.6 H-1.2 Z", C.wood, 1) +
+L("M-2.6 -2.2 L1.2 -3 M-3.6 1.8 L2.4 .8", 1.1, WHITE) + '<path d="M0 -9.6 L.5 -8.4 L1.7 -8.2 L.8 -7.4 L1 -6.2 L0 -6.8 L-1 -6.2 L-.8 -7.4 L-1.7 -8.2 L-.5 -8.4 Z" fill="' + C.yellow + '" stroke="' + INK + '" stroke-width=".7"/>';
+}
+var MONTHS = [
+{ name: "January",   badge: "a snowflake",    felt: "#5B8DEF", shade: "#3F6CC8", draw: snowflake },
+{ name: "February",  badge: "a tooth",        felt: "#E26A9A", shade: "#B84874", draw: tooth },
+{ name: "March",     badge: "a clover",       felt: "#2FA866", shade: "#1F7F4A", draw: clover },
+{ name: "April",     badge: "a raindrop",     felt: "#3FA7E0", shade: "#2A82B8", draw: raindrop },
+{ name: "May",       badge: "a daisy",        felt: "#9B7BE0", shade: "#7458BC", draw: daisy },
+{ name: "June",      badge: "the sun",        felt: "#F2A93B", shade: "#C9821C", draw: sun },
+{ name: "July",      badge: "a firework",     felt: "#E5484D", shade: "#B8323A", draw: burst },
+{ name: "August",    badge: "a pencil",       felt: "#2FA8A8", shade: "#1F7F80", draw: pencil },
+{ name: "September", badge: "an apple",       felt: "#7A9A2E", shade: "#5A7620", draw: apple },
+{ name: "October",   badge: "a crescent moon", felt: "#E8833D", shade: "#C0612A", draw: moon },
+{ name: "November",  badge: "an oak leaf",    felt: "#9A6A3A", shade: "#74502A", draw: leaf },
+{ name: "December",  badge: "a pine",         felt: "#2E4A7D", shade: "#20365E", draw: pine }
+];
+var SLEEVES = [["#F2C94C", "#C9971C"], ["#D9DFE5", "#8E98A3"], ["#F7A3BA", "#D9758F"], ["#A7DE93", "#6CBB68"]];
+function design(monday){
+var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(monday || "")); if (!m) return null;
+var y = +m[1], mo = +m[2], d = +m[3]; if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+var M = MONTHS[mo - 1], school = mo >= 8 ? y : y - 1, sl = SLEEVES[(((school - 2026) % 4) + 4) % 4];
+return { k: m[1] + "-" + m[2] + "-" + m[3], month: mo, nth: Math.min(5, Math.ceil(d / 7)), year: school, name: M.name, badge: M.badge,
+felt: M.felt, shade: M.shade, sleeve: sl[0], sleeveShade: sl[1] };
+}
+function star(x, y, r, fill){
+var d = "", i; for (i = 0; i < 10; i++){ var a = Math.PI / 5 * i - Math.PI / 2, q = i % 2 ? r * .46 : r; d += (i ? " L" : "M") + f(x + q * Math.cos(a)) + " " + f(y + q * Math.sin(a)); }
+return '<path d="' + d + ' Z" fill="' + fill + '" stroke="' + INK + '" stroke-width=".75" stroke-linejoin="round"/>';
+}
+var FELT = "M6 .8 C20 -1.4 34 8 60 18 C36 25 22 38.4 6 35.2 Z";
+var FELT_SHADE = "M6 24 C22 26 38 21.4 60 18 C36 25 22 38.4 6 35.2 Z";
+function flag(monday, o){
+var g = design(monday); if (!g) return "";
+var M = MONTHS[g.month - 1], s = "";
+if (o && o.edge) s += '<path d="' + FELT + ' M-.6 -1.2 H7.6 V37.2 H-.6 Z" fill="' + WHITE + '" stroke="' + WHITE + '" stroke-width="5.2" stroke-linejoin="round"/>';
+s += F(FELT, g.felt) + F(FELT_SHADE, g.shade) + P(FELT, "none", SW);
+s += L("M9.4 4.2 C19 3 27 6.4 36 10.2", 1.4, HIW, .55);
+s += circ(18, 17.6, 9.2, g.shade, 1.1) + '<g transform="translate(18 17.6)">' + M.draw() + "</g>";
+for (var i = 0; i < g.nth; i++) s += star(31.6 + i * 4.7, 17.4 + (i % 2 ? .4 : -.4), i === g.nth - 1 ? 2.3 : 2, i === g.nth - 1 ? C.yellow : WHITE);
+s += P("M0 -.6 H7 C7.6 12 7.6 24 7 36.6 H0 C.6 24 .6 12 0 -.6 Z", g.sleeve, SW) + F("M4.2 -.6 H7 C7.6 12 7.6 24 7 36.6 H4.2 C4.8 24 4.8 12 4.2 -.6 Z", g.sleeveShade, .55) +
+L("M3.5 3 V7 M3.5 11 V15 M3.5 19 V23 M3.5 27 V31", .8, INK, .5);
+return s;
+}
+function svg(monday, px, o){
+o = o || {};
+var inner = flag(monday); if (!inner) return "";
+var pole = P("M1.4 -6 H5.6 V42 H1.4 Z", C.wood, 1.3) + F("M4 -6 H5.6 V42 H4 Z", C.woodShade, .6) + circ(3.5, -7.4, 3.2, C.gold, 1.3) + L("M2.2 -8.6 A1.8 1.8 0 0 1 3.4 -9.6", .9, HIW, .9);
+var body = '<g transform="translate(2 0)">' + inner + "</g>";
+var all = o.dim ? '<g opacity=".28">' + pole + body + "</g>" : pole + body;
+return '<svg class="shpn" viewBox="-2 -12 66 56"' + (px ? ' width="' + f(px) + '" height="' + f(px * 56 / 66) + '"' : "") +
+' xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' + all + "</svg>";
+}
+function mondays(from, to){
+var out = [], t = Date.parse(String(from).slice(0, 10) + "T12:00:00Z"), end = Date.parse(String(to).slice(0, 10) + "T12:00:00Z");
+if (isNaN(t) || isNaN(end)) return out;
+while (new Date(t).getUTCDay() !== 1) t += 864e5;
+for (; t <= end && out.length < 400; t += 7 * 864e5) out.push(new Date(t).toISOString().slice(0, 10));
+return out;
+}
+return { design: design, flag: flag, svg: svg, mondays: mondays, MONTHS: MONTHS.map(function(m){ return { name: m.name, badge: m.badge, felt: m.felt }; }), GOAL: 100 };
+})("#3B2E3A", {"enamel":"#FFFDF6","enamelShade":"#E9DFCC","gum":"#F78FA8","gumShade":"#E07090","gumLight":"#FFC0CD","pink":"#F7A3BA","metal":"#D5DBE1","metalShade":"#8E98A3","metalLight":"#EEF2F5","gold":"#F2C94C","goldShade":"#C9971C","goldLight":"#FFF0B3","bronze":"#D08A52","bronzeShade":"#9A5A2A","bronzeLight":"#F2C49A","silver":"#D9DFE5","silverShade":"#8E98A3","silverLight":"#F6F8FA","paper":"#FFFFFF","paperShade":"#ECE6EA","wood":"#C4915F","woodShade":"#8A5A3A","sky":"#CFEAF8","grass":"#A7DE93","grassShade":"#6CBB68","red":"#E5484D","blue":"#3FA7E0","yellow":"#FFE27A","green":"#3ECF7E","orange":"#F59A1E","plum":"#6B5A68","plumLight":"#ECE6EA"});
 ;
 /* ---- widget/toast.js ---- */
 (function(){
@@ -248,8 +367,8 @@ var PRIZE_CSS =
 ".hxp-burst i{position:absolute;left:-4px;top:-6px;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:hxp-bit var(--t) var(--d) cubic-bezier(.2,.7,.4,1) both}" +
 ".hxp-burst i.is-art{left:-9px;top:-9px;width:18px;height:18px;background:none}.hxp-burst i svg{display:block;width:100%;height:100%}" +
 ".hxp-fly{position:fixed;z-index:60;left:0;top:0;width:24px;height:24px;pointer-events:none}.hxp-fly svg{display:block;width:100%;height:100%}" +
-"html.shx[data-theme=dark] .hxp-card{box-shadow:0 4px 0 #120d12,0 0 0 1px rgba(242,193,78,.5),0 16px 44px rgba(242,193,78,.28)}" +
-"@media (prefers-color-scheme:dark){html.shx:not([data-theme=light]) .hxp-card{box-shadow:0 4px 0 #120d12,0 0 0 1px rgba(242,193,78,.5),0 16px 44px rgba(242,193,78,.28)}}" +
+":root[data-theme=dark] .hxp-card{box-shadow:0 4px 0 #120d12,0 0 0 1px rgba(242,193,78,.5),0 16px 44px rgba(242,193,78,.28)}" +
+"@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hxp-card{box-shadow:0 4px 0 #120d12,0 0 0 1px rgba(242,193,78,.5),0 16px 44px rgba(242,193,78,.28)}}" +
 "@keyframes hxp-in{0%{opacity:0;transform:translateY(var(--hxp-y)) scale(.86) rotate(-2deg)}100%{opacity:1;transform:none}}" +
 "@keyframes hxp-out{to{opacity:0;transform:translateY(calc(var(--hxp-y) * .4)) scale(.95)}}" +
 "@keyframes hxp-shine{to{left:130%}}" +
@@ -395,7 +514,7 @@ return base * (b ? b.mult || 2 : 1);
 }
 function arcSession(){ var G = window.shGames; return G && G.session ? G.session() : null; }
 function recordAnswer(qid, lecId, correct, ctx, choice, picks, more){
-var qq = QBY[qid], kind = qq ? KIND[qq.type] || "" : "", game = v2();
+var qq = QBY[qid], kind = more && more.self ? "self" : qq ? KIND[qq.type] || "" : "", game = v2();
 var xp = xpFor(qid, correct, kind === "self"), t = todayRec(), first = !t.n, mult = game && boost() ? 2 : 1;
 putAnswer(qid, lecId, correct);
 t.n++; if (correct) t.r++; t.xp += xp;
@@ -495,8 +614,12 @@ if (d.src === "ring") {
 ringShown = Date.now();
 if (goalWait) { clearTimeout(goalWait); goalWait = 0; }
 prizeCard([{ t: "Today's goal met", xp: d.xp, c: d.xp, src: "ring" }], { sub: goalSub(), kind: "goal" });
+} else if (d.src === "week") {
+var wr = d.res || {}, wc = wr["class"] >= 5 ? " · " + fmt(wr["class"]) + " in the class have theirs" : "";
+prizeCard([{ t: "This week’s pennant", xp: d.xp, c: d.xp, src: "week", sub: fmt(wr.n || 100) + " questions since Monday. It’s flying at Timmy’s place" + wc }]);
+HX.say("A new pennant for my place!", "do-hop");
 } else prizeCard([{ t: prizeName(d.src, d.res || {}), xp: d.xp, c: d.xp, src: d.src }]);
-if (d.src === "nuke" || d.src === "boss" || d.src === "top") HX.say(d.src === "nuke" ? "Ten thousand! Go spend it." : "Nice hit!", "do-hop");
+if (d.src === "nuke" || d.src === "boss" || d.src === "eve" || d.src === "top") HX.say(d.src === "nuke" ? "Ten thousand! Go spend it." : "Nice hit!", "do-hop");
 paintMeters();
 });
 function calmNow(){ return reduced || document.documentElement.classList.contains("hx-still"); }
@@ -504,6 +627,7 @@ function starSvg(){ return artSvg(A.xp || "", "0 0 24 24", "", ""); }
 function coinSvg(){ return HX.shopCoin ? HX.shopCoin(26) : starSvg(); }
 function badgeArt(kind, c){
 if (kind === "streak") return flame(Math.max(3, streakDays()), "");
+if (kind === "week" && window.SH_PENNANT) return window.SH_PENNANT.svg(weekNow().week, 38) || starSvg();
 return c > 0 ? coinSvg() : starSvg();
 }
 var prizeBatch = null, ringShown = 0, goalWait = 0;
@@ -653,18 +777,26 @@ paintMeters();
 if (d.kind === "handoff") HX.say(name ? "The " + name + "! A whole new climb." : "A whole new climb!", "do-hop");
 else if (d.kind === "dark") HX.say("Dark Matter. You earned that one.", "do-hop");
 });
+function put(n, html){ if (n._hxH !== html) { n.innerHTML = html; n._hxH = html; } }
 function paintMeters(){
 if (!HX.shell) return;
 var n = streakDays(), t = todayRec(), g = goal();
-$$("[data-streakm]").forEach(function(m){ m.innerHTML = flame(n) + '<span class="num" aria-hidden="true">' + (n ? n + '<span class="fold"> ' + (n === 1 ? "day" : "days") + "</span>" : '<span class="fold">No streak</span><span class="unfold">0</span>') + '</span><span class="sr">' + (n ? pl(n, "day") + " in a row studied" : "No streak yet") + "</span>"; });
+$$("[data-streakm]").forEach(function(m){ put(m, flame(n) + '<span class="num" aria-hidden="true">' + (n ? n + '<span class="fold"> ' + (n === 1 ? "day" : "days") + "</span>" : '<span class="fold">No streak</span><span class="unfold">0</span>') + '</span><span class="sr">' + (n ? pl(n, "day") + " in a row studied" : "No streak yet") + "</span>"); });
 var dn = doneToday(t), what = t.k ? " questions and flashcards today" : " questions today";
-$$("[data-goalm]").forEach(function(m){ m.innerHTML = ring(dn, g) + '<span class="num" aria-hidden="true">' + Math.min(dn, 999) + '<span class="fold"> of </span><span class="unfold">/</span>' + g + '</span><span class="sr">' + Math.min(dn, 999) + " of " + g + what + "</span>"; });
+$$("[data-goalm]").forEach(function(m){ put(m, ring(dn, g) + '<span class="num" aria-hidden="true">' + Math.min(dn, 999) + '<span class="fold"> of </span><span class="unfold">/</span>' + g + '</span><span class="sr">' + Math.min(dn, 999) + " of " + g + what + "</span>"); });
 var x = rankXp(), rk = $("#hxRank"), chip = boostChip();
 var nm = rankName(), R = window.shRanks, jn = RANK.p && RANK.p.journey > 0 && R && R.JOURNEYS ? (R.JOURNEYS[RANK.p.journey | 0] || "") + " " : "";
 var nameHTML = jn.length > 1 && nm.indexOf(jn) === 0 ? '<span class="jn">' + esc(jn) + "</span>" + esc(nm.slice(jn.length)) : esc(nm);
-if (rk) rk.innerHTML = '<span class="hp" aria-hidden="true">' + rankArt() + '</span><span class="sr">Your rank: </span><b>' + nameHTML + '</b><span class="sr">, </span><span class="xpn num"><span data-xp>' + (x === null ? "+" + fmt(t.xp) : fmt(x)) + "</span> XP" + (x === null ? " today" : "") + '</span><span class="sr">. </span>' + chip + '<span class="sr">Open your stats</span>';
-$$("[data-xpm]").forEach(function(m){ m.innerHTML = artSvg(A.xp || "", "0 0 24 24", "xpi") + '<span class="num"><span data-xp>' + (x === null ? "+" + fmt(t.xp) : fmt(x)) + '</span><span class="fold-xp"> XP</span></span>' + (boostShown ? '<i class="x2" aria-hidden="true">2x</i><span class="sr">Double XP is on</span>' : ""); });
-$$("[data-today]").forEach(function(p){ p.outerHTML = todayPanel(); });
+if (rk) put(rk, '<span class="hp" aria-hidden="true">' + rankArt() + '</span><span class="sr">Your rank: </span><b>' + nameHTML + '</b><span class="sr">, </span><span class="xpn num"><span data-xp>' + (x === null ? "+" + fmt(t.xp) : fmt(x)) + "</span> XP" + (x === null ? " today" : "") + '</span><span class="sr">. </span>' + chip + '<span class="sr">Open your stats</span>');
+$$("[data-xpm]").forEach(function(m){ put(m, artSvg(A.xp || "", "0 0 24 24", "xpi") + '<span class="num"><span data-xp>' + (x === null ? "+" + fmt(t.xp) : fmt(x)) + '</span><span class="fold-xp"> XP</span></span>' + (boostShown ? '<i class="x2" aria-hidden="true">2x</i><span class="sr">Double XP is on</span>' : "")); });
+var tp = null;
+$$("[data-today]").forEach(function(p){
+if (tp === null) tp = todayPanel();
+if (p._hxH === tp) return;
+var t = document.createElement("template"); t.innerHTML = tp; var nw = t.content.firstElementChild;
+if (!nw) { p.outerHTML = tp; return; }
+nw._hxH = tp; p.replaceWith(nw);
+});
 fitSoon();
 $$("[data-rankart]").forEach(function(n){ n.innerHTML = rankArt(+n.getAttribute("data-rankart") || 30); });
 paintLive();
@@ -724,6 +856,21 @@ return '<svg class="teeth' + (of && done >= of ? " is-met" : "") + '" viewBox="0
 '<circle class="t-track" cx="60" cy="60" r="' + r + '"/><circle class="t-arc" cx="60" cy="60" r="' + r + '" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + (c * (1 - (of ? Math.min(1, done / of) : 0))).toFixed(2) + '"/>' +
 out + "</svg>";
 }
+function weekNow(){ var P = window.shPet; return P && P.week ? P.week() : { week: day(0), n: 0, goal: 100, done: false, cls: null, pennants: [], pays: 0, ends: day(0) }; }
+document.addEventListener("sh:week", function(){ paintMeters(); });
+function weekRow(){
+var P = window.shPet, K = window.SH_PENNANT; if (!P || !P.week || !K) return "";
+var w = P.week(true), g = w.goal, n = Math.min(w.n, 999), got = w.done, left = Math.max(0, g - w.n), d = K.design(w.week);
+var ends = dateLabel(w.ends, { weekday: "long" }), pct = Math.round(Math.min(1, w.n / g) * 100);
+var head = got ? "This week’s pennant is yours" : w.n >= g ? "Your pennant is on its way" : fmt(n) + " of " + g + " this week";
+var sub = got ? fmt(n) + " questions since Monday. It’s flying at Timmy’s place." :
+w.n >= g ? fmt(n) + " questions since Monday." :
+left + " more by " + ends + " for " + (d ? d.name + "’s " : "this week’s ") + "pennant" + (w.pays ? ", +" + fmt(w.pays) + " XP and crowns." : ".");
+var cls = w.cls ? '<small class="tw-class">' + fmt(w.cls) + " in the class have theirs this week</small>" : "";
+return '<a class="today-week' + (got ? " is-got" : "") + '" href="#more/place" data-tw>' + K.svg(w.week, 44, { dim: !got }) +
+'<span class="tw-txt"><b class="num">' + esc(head) + "</b><small>" + esc(sub) + "</small>" +
+(got ? "" : '<span class="tw-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>') + cls + "</span></a>";
+}
 function todayPanel(){
 var t = todayRec(), g = goal(), n = streakDays(), dn = doneToday(t), left = Math.max(0, g - dn), hp = HX.petHp(), T = AH.tint || { ink: "#6B5A68", light: "#ECE6EA" }, w = HX.wallet ? HX.wallet() : null;
 var cap = dn >= g ? "Goal met for today." : left === g ? "Your goal today: " + g + " questions or flashcards. One keeps your streak going." : left + " more meets today's goal.";
@@ -739,7 +886,7 @@ spot("today", { tint: T.ink, light: T.light, line: T.ink }, "today-art") + "</di
 (t.k ? '<li class="ts-cards">' + icon("cards", 26) + '<span><b class="num">' + fmt(t.k) + "</b><small>" + (t.k === 1 ? "Flashcard" : "Flashcards") + " today</small></span></li>" : "") +
 (w ? '<li class="ts-crowns"><a href="#more/shop"' + (w.earned ? ' title="' + fmt(w.earned) + ' Shiny Gold Crowns earned in all"' : "") + ">" + HX.shopCoin(30) + '<span><b class="num">' + fmt(w.balance) + "</b><small>" + (w.balance === 1 ? "Gold crown" : "Gold crowns") + '<span class="sr"> to spend in Timmy’s shop</span></small>' +
 (t.c > 0 ? '<small class="ts-plus">+' + fmt(t.c) + " today</small>" : "") + "</span></a></li>" : "") +
-"</ul>" +
+"</ul>" + weekRow() +
 (hp !== null ? '<p class="today-pet">' + icon("tooth", 18) + "<span>Timmy has <b class=\"num\">" + hp + " HP</b></span></p>" : "") + "</div>";
 }
 function recapDue(){ var n = SESSION.n - SESSION.since, k = SESSION.k - SESSION.kSince; return n + k >= 5 ? { n: n, r: SESSION.r - (SESSION.rAt || 0), xp: SESSION.xp - (SESSION.xpAt || 0), miss: Object.assign({}, SESSION.miss), k: k, again: SESSION.again - SESSION.againAt } : null; }
@@ -762,7 +909,7 @@ $$("[data-count]", node).forEach(function(n){ var to = +n.getAttribute("data-cou
 (function step(t){ var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); n.textContent = (plus ? "+" : "") + Math.round(to * e); if (k < 1) requestAnimationFrame(step); })(t0); });
 node.addEventListener("click", function(e){
 var b = e.target.closest("[data-recap]"); if (!b) return;
-if (b.getAttribute("data-recap") === "miss") { STATE.ui.qset = ""; STATE.ui.qlec = b.getAttribute("data-lecs").split(","); STATE.ui.qstatus = "missed"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; saveState(); track("recap:misses"); go("questions"); }
+if (b.getAttribute("data-recap") === "miss") { STATE.ui.qset = ""; STATE.ui.qlec = b.getAttribute("data-lecs").split(","); STATE.ui.qstatus = "missed"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; saveState(); track("recap:misses"); go("questions"); }
 else { node.remove(); track("recap:keep"); }
 });
 }
@@ -806,8 +953,10 @@ var draw = function(d){
 if (!body.isConnected) return;
 P.setup({ sb: sb, visitor: ls("sh_visitor_id"), shop: d && d.shop, profile: HX.RANK.p });
 body.innerHTML = '<div class="place-card"></div><p class="note">Tap the picture to step in. Timmy hops over to what you tap, and his health shows in how he moves.</p>' +
-(d && d.shop ? '<p><button type="button" class="btn" data-place-coll>Your collections</button></p>' : "");
+(d && d.shop ? '<p><button type="button" class="btn" data-place-coll>Your collections</button></p>' : "") +
+'<section class="hx-now" aria-labelledby="hxNowH" hidden></section>';
 P.card(body.firstChild, { onFail: shut });
+moreNow(body.querySelector(".hx-now"), sb);
 var cb = body.querySelector("[data-place-coll]");
 if (cb) cb.addEventListener("click", function(){ P.open({ collections: true, onClose: function(){ if (cb.isConnected) cb.focus(); } }); });
 };
@@ -817,7 +966,7 @@ if (window.shPet) go(); else { if (window.shLoadPet) window.shLoadPet(); whenWid
 });
 }, shut);
 }
-var VISIT_RE = /^[0-9a-f]{24}$/, visiting = false;
+var VISIT_RE = /^[0-9a-f]{24}$/, visiting = false, NOW = [];
 function placeOf(d){
 if (!d || typeof d !== "object" || Array.isArray(d)) return null;
 var eq = {}, e = d.equipped && typeof d.equipped === "object" ? d.equipped : {}, rk = d.rank && typeof d.rank === "object" ? d.rank : null;
@@ -840,7 +989,7 @@ visiting = false;
 var P = window.shPlace, boot = window.shBootstrap, d = boot && boot.data;
 if (!a[0] || !a[1] || !P) return false;
 P.setup({ sb: sb, visitor: ls("sh_visitor_id"), shop: d && d.shop, profile: HX.RANK && HX.RANK.p });
-P.open({ place: a[0], onClose: opt.onClose });
+P.open({ place: a[0], onClose: opt.onClose, nav: opt.nav || null });
 visitPaid(key);
 return true;
 });
@@ -852,12 +1001,39 @@ ls("sh_visit_paid", day);
 G.claim("claim_visit_v2", { p_visitor: me, p_key: key }, "visit").then(function(r){ if (!r || r.missing || r.ok === false) ls("sh_visit_paid", null); }, function(){ ls("sh_visit_paid", null); });
 }
 window.shVisitPlace = visitPlace;
+function moreNow(host, sb){
+if (!host || !sb) return;
+sb.rpc("get_studying_now", { p_visitor: ls("sh_visitor_id") || null }).then(function(res){
+var d = res && !res.error ? res.data : null, R = window.shRanks, esc = HX.esc;
+if (!host.isConnected || !d || typeof d !== "object" || Array.isArray(d)) return;
+NOW = (Array.isArray(d.people) ? d.people : []).filter(function(p){ return p && typeof p.name === "string" && p.name && VISIT_RE.test(p.visit || ""); }).map(function(p){
+var rk = p.rank && typeof p.rank === "object" ? p.rank : {};
+return { name: p.name, key: p.visit, rank: { journey: +rk.journey || 0, tier: Math.max(0, Math.min(6, +rk.tier || 0)), level: +rk.level || 1 }, flair: typeof p.flair === "string" ? p.flair : "" };
+});
+var others = Math.max(0, Math.floor(+d.others || 0)), more = Math.max(0, others - NOW.length);
+var mini = function(p){ try { return R ? (R.miniOf && p.rank.journey > 0 ? R.miniOf(p.rank.journey, p.rank.tier, p.rank.level) : R.mini ? R.mini(p.rank.tier, p.rank.level) : "") : ""; } catch (e) { return ""; } };
+var row = function(p){ var f = R && R.flair ? R.flair(p.flair, { who: p.name }) : "";
+return '<li><button type="button" class="hx-nowbtn" data-sh-now="row" data-sh-visit data-key="' + p.key + '"><i class="hx-nowdot" aria-hidden="true"></i><span class="hx-nowrk" aria-hidden="true">' + mini(p) + "</span>" +
+'<span class="hx-nownm">' + esc(p.name) + '</span><span class="hx-nowgo">Visit</span></button>' + f + "</li>"; };
+host.innerHTML = '<h2 id="hxNowH">Studying now</h2>' +
+(NOW.length ? '<p class="note">Classmates with a hub open right now, under the names they chose for the boards. Tap one to visit their Timmy.</p><ul class="hx-nowlist">' + NOW.map(row).join("") + "</ul>" +
+(more ? '<p class="note">And ' + (more === 1 ? "1 more person" : more + " more people") + " without a name on the boards.</p>" : "")
+: '<p class="note">' + (others ? (others === 1 ? "1 person is" : others + " people are") + " studying right now, none of them under a name on the boards." : "Nobody else is studying right now. Check back in a bit.") + "</p>");
+host.hidden = false;
+}, function(){});
+}
+function nowNav(key){
+var keys = NOW.map(function(p){ return p.key; }), at = keys.indexOf(key), sb = window.shSupabase;
+if (at < 0 || keys.length < 2 || !sb) return null;
+return { at: at, what: "studying now", list: NOW.map(function(p){ return { name: p.name, rank: p.rank }; }),
+load: function(i){ return keys[i] ? sb.rpc("get_place", { p_key: keys[i] }).then(function(res){ var p = res && !res.error ? placeOf(res.data) : null; if (!p) throw new Error("place"); return p; }) : Promise.reject(new Error("key")); } };
+}
 document.addEventListener("click", function(e){
 var b = e.target.closest && e.target.closest("button[data-sh-visit]"); if (!b) return;
 var key = b.getAttribute("data-key") || "", row = b.closest("li") || b.parentNode, old = row && row.querySelector(".sh-visit-msg");
 if (old) old.parentNode.removeChild(old);
 b.setAttribute("aria-busy", "true");
-visitPlace(key, { onClose: function(){ if (b.isConnected) try { b.focus(); } catch (x) {} } }).then(function(ok){
+visitPlace(key, { nav: b.hasAttribute("data-sh-now") ? nowNav(key) : null, onClose: function(){ if (b.isConnected) try { b.focus(); } catch (x) {} } }).then(function(ok){
 b.removeAttribute("aria-busy");
 if (ok !== false || !row || !b.isConnected) return;
 var line = document.createElement("span"); line.className = "sh-visit-msg"; line.setAttribute("role", "status"); row.appendChild(line);
@@ -981,9 +1157,16 @@ core: function(){ return HX.CORE; }, state: function(){ return STATE; },
 go: askGo, archived: askArchived, sb: function(){ return window.shSupabase || null; } });
 }
 function askStart(){ askReady().catch(function(){}); }
+function askCourse(){
+if (!HX.GROUPS) return "";
+var v = STATE.ui.qlec, picked = Array.isArray(v) ? v : v && v !== "all" && HX.LBY[v] ? [v] : [], g = "";
+for (var i = 0; i < picked.length; i++) { var l = HX.LBY[picked[i]]; if (!l || !l.group || (g && l.group !== g)) { g = ""; break; } g = l.group; }
+return (HX.view === "questions" && g) || ((HX.LBY[STATE.ui.lec] || {}).group || "");
+}
 function askPlace(){
-if (HX.view !== "notes" || HX.sub === "guide") return null;
-var lec = HX.LBY[HX.sub] ? HX.sub : STATE.ui.lec; if (!HX.LBY[lec]) return null;
+var course = askCourse();
+if (HX.view !== "notes" || HX.sub === "guide") return course ? { course: course } : null;
+var lec = HX.LBY[HX.sub] ? HX.sub : STATE.ui.lec; if (!HX.LBY[lec]) return course ? { course: course } : null;
 var out = { lec: lec };
 if ((STATE.ui.level || "full") !== "full") return out;
 var prose = $(".reading-prose"); if (!prose || !prose.closest("#lec-" + lec)) return out;
@@ -1043,9 +1226,14 @@ STATE = HX.STATE, ansOf = HX.ansOf, saveNow = HX.saveNow, saveState = HX.saveSta
 LBY = HX.LBY, lecLabel = HX.lecLabel, lecName = HX.lecName, lc = HX.lc, lecDot = HX.lecDot, lecChip = HX.lecChip,
 isExamLec = HX.isExamLec, isReview = HX.isReview, needQuestions = HX.needQuestions, needFigures = HX.needFigures,
 needsFig = HX.needsFig, parse = HX.parse, go = HX.go, lecProgress = HX.lecProgress, srsMisses = HX.srsMisses,
-offlineHTML = HX.offlineHTML, tip = HX.tip, whenWidget = HX.whenWidget;
+offlineHTML = HX.offlineHTML, tip = HX.tip, whenWidget = HX.whenWidget, caseBy = HX.caseBy, hasCases = HX.hasCases;
 var RETRY_GAP = 5, uid = 0;
-function choiceOrder(q){ if (q._ord) return q._ord.slice(); var idx = q.choices.map(function(c, i){ return i; }); return q.fmt === "2stmt" || q.fmt === "tf" || q.fmt === "numbered" ? idx : shuffled(idx); }
+function choiceOrder(q){ if (q._ord) return q._ord.slice(); return q.fmt === "2stmt" || q.fmt === "tf" || q.fmt === "numbered" ? q.choices.map(function(c, i){ return i; }) : arranged(q); }
+function arranged(q){
+var n = q.choices.length, pins = (Array.isArray(q.pin) ? q.pin : []).filter(function(i, k, a){ return i === Math.floor(i) && i >= 0 && i < n && a.indexOf(i) === k; }), rest = [];
+for (var i = 0; i < n; i++) if (pins.indexOf(i) < 0) rest.push(i);
+return (q.fixed ? rest : shuffled(rest)).concat(pins);
+}
 function later(q, n){ return n > 0 && window.shStatements ? window.shStatements.reorder(q, { fresh: n === 1 }) : q; }
 function srcLabel(q){ return (HX.CORE.srcLabel || {})[q.src] || q.src || ""; }
 function verTag(q){
@@ -1096,14 +1284,38 @@ var lines = s.split("\n"), lead = [], stm = [];
 lines.forEach(function(L){ var m = /^\s*(\d+)\.\s+(.*)$/.exec(L); if (m) stm.push([m[1], m[2]]); else if (!stm.length) lead.push(L); else if (stm.length) stm[stm.length - 1][1] += " " + L; });
 return '<p class="qc-stem">' + esc(lead.join(" ").trim()) + '</p><ol class="qc-stmts">' + stm.map(function(x){ return "<li><b>" + x[0] + "</b><span>" + esc(x[1]) + "</span></li>"; }).join("") + "</ol>";
 }
-return '<p class="qc-stem">' + esc(s) + "</p>";
+return '<p class="qc-stem">' + esc(negStem(q, s)) + "</p>";
 }
-function pboxHTML(q){
-if (!q.pbox) return "";
+var NEG = { except: "EXCEPT", not: "NOT", least: "LEAST" };
+function negStem(q, s){
+var w = NEG[q.fmt]; if (!w || new RegExp("\\b" + w + "\\b").test(s)) return s;
+var re = new RegExp("\\b" + w + "\\b", "gi"), at = -1, m;
+while ((m = re.exec(s))) at = m.index;
+return at < 0 ? s : s.slice(0, at) + w + s.slice(at + w.length);
+}
+function caseRows(c){ return c.pcase && HX.CORE.pcases && window.shCases && window.shCases.boxRows ? window.shCases.boxRows({ pcase: c.pcase, pbox: c.box || [] }, HX.CORE.pcases) : (c.box || []); }
+function caseFigsHTML(c, pfig){
+var kit = c.pcase && HX.CORE.pcases && window.shCases ? window.shCases.pboxFigures({ pcase: c.pcase, pfig: pfig }, HX.CORE.pcases) : "";
+var figs = HX.FIG ? (c.stim || []).map(function(k){ var f = HX.FIG.FIGS[k]; return f ? '<figure class="qfig" aria-label="' + esc(f.title) + '">' + f.svg + "</figure>" : ""; }).join("") : "";
+return kit + (figs ? '<div class="pbox-img">' + figs + "</div>" : "");
+}
+function rowsHTML(rows){ return "<dl>" + rows.map(function(r){ return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>"; }
+function caseBoxHTML(q, c, own){
+var at = c.items.indexOf(q.id), rows = (own ? [] : caseRows(c)).concat(q.pbox || []);
+var figs = own ? (q.pfig && c.pcase ? caseFigsHTML({ pcase: c.pcase }, q.pfig) : "") : caseFigsHTML(c, q.pfig);
+if (!rows.length && !figs) return "";
+return '<div class="pbox' + (own ? " pbox-own" : "") + '"><p class="pbox-head">' + icon("notes", 18) + "<span>" + (own ? "This question adds" : "Patient box") + "</span>" +
+(!own && c.items.length > 1 && at > -1 ? '<span class="note">Same patient · ' + (at + 1) + " of " + c.items.length + "</span>" : "") + "</p>" + (rows.length ? rowsHTML(rows) : "") + figs + "</div>";
+}
+function pboxHTML(q, own){
+var cs = q && q.case ? caseBy(q.case) : null;
+if (cs) return caseBoxHTML(q, cs, own);
+var rows = q.pcase && HX.CORE.pcases && window.shCases && window.shCases.boxRows ? window.shCases.boxRows(q, HX.CORE.pcases) : q.pbox;
+if (!rows || !rows.length) return "";
 var set = q.pcase ? HX.IDX.filter(function(r){ return QBY[r.id] && QBY[r.id].pcase === q.pcase; }) : [];
 var at = set.map(function(r){ return r.id; }).indexOf(q.id);
 return '<div class="pbox"><p class="pbox-head">' + icon("notes", 18) + "<span>Patient box</span>" + (set.length > 1 ? '<span class="note">Same patient · ' + (at + 1) + " of " + set.length + "</span>" : "") + "</p><dl>" +
-q.pbox.map(function(r){ return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>" + (HX.FIG && q.pimg ? '<div class="pbox-img">' + HX.FIG.caseImgHTML(q) + "</div>" : "") +
+rows.map(function(r){ return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>" + (HX.FIG && q.pimg ? '<div class="pbox-img">' + HX.FIG.caseImgHTML(q) + "</div>" : "") +
 (q.pcase && HX.CORE.pcases && window.shCases ? window.shCases.pboxFigures(q, HX.CORE.pcases) : "") + "</div>";
 }
 function figHTML(q){ var f = HX.FIG && q.img && !q.imgAfter && HX.FIG.FIGS[q.img]; return f ? '<figure class="qfig" aria-label="' + esc(f.title) + '">' + f.svg + "</figure>" : ""; }
@@ -1112,22 +1324,31 @@ function figAfterHTML(q){ var f = HX.FIG && q.img && HX.FIG.FIGS[q.img]; return 
 function qNum(n, of, id){ return '<span class="qc-n num" id="' + id + '">Question&nbsp;' + n + (of ? " of&nbsp;" + of : "") + "</span>"; }
 function card(q, o){
 o = o || {};
-q = HX.worded ? HX.worded(q) : q;
+var F = o.fix || null, play = o.replay != null || !!o.review;
+q = HX.worded ? HX.worded(q, null, F ? F.w : null) : q;
 var seen = ansOf(q.id);
-q = later(q, seen ? seen.n || 0 : o.retry ? 1 : 0);
+q = F ? (F.perm && window.shStatements ? window.shStatements.reorder(q, { perm: F.perm }) : q) : later(q, seen ? seen.n || 0 : o.retry ? 1 : 0);
 var id = "q" + (++uid), multi = q.type === "multi", tf = q.fmt === "tf";
-var status = o.retry ? "" : o.note ? '<span class="qc-flag">' + esc(o.note) + "</span>" :
+var status = o.retry || play ? "" : o.note ? '<span class="qc-flag">' + esc(o.note) + "</span>" :
 seen ? '<span class="qc-last ' + (seen.last ? "ok" : "no") + '">Last time: ' + (seen.last ? "right" : "missed") + (q._perm ? " · new order" : "") + "</span>" : "";
-var el = h('<article class="qcard qc' + lc(q.lec) + (o.retry ? " is-retry" : "") + '"' + (o.retry ? ' data-try="' + (+o.retry || 2) + '"' : "") + ' data-qid="' + esc(q.id) + '"' + (q._base ? ' data-wording="' + (q._w || 0) + '"' : "") + (q._perm ? ' data-order="' + q._perm.join("") + '"' : "") + ' data-qtype="' + q.type + '" data-fmt="' + esc(q.fmt || q.type) + '" data-ctx="' + esc(o.ctx || "bank") + '" aria-labelledby="' + (o.num ? id + "n " : "") + id + 'h"></article>');
+var el = h('<article class="qcard qc' + lc(q.lec) + (o.retry ? " is-retry" : "") + '"' + (o.retry ? ' data-try="' + (+o.retry || 2) + '"' : "") + ' data-qid="' + esc(q.id) + '"' + (q._base ? ' data-wording="' + (q._w || 0) + '"' : "") + (q._perm ? ' data-order="' + q._perm.join("") + '"' : "") + ' data-qtype="' + q.type + '" data-fmt="' + esc(q.fmt || q.type) + '" data-ctx="' + esc(o.ctx || "bank") + '"' + (o.hold ? " data-hold" : "") + ' aria-labelledby="' + (o.num ? id + "n " : "") + id + 'h"></article>');
 var head = '<header class="qc-head"><span class="qc-meta">' + (o.num ? qNum(o.num, o.of, id + "n") : "") + verTag(q) + '<span class="qc-lec" id="' + id + 'h">' + lecChip(q.lec) + "</span>" + likelyTag(q) + status + '</span><span class="qcard-top qc-tools"></span></header>';
-var body = "", hide = !!o.hide && q.type === "mcq";
-if (q.type === "mcq" || multi) {
-var order = multi ? shuffled(q.choices.map(function(c, i){ return i; })) : choiceOrder(q);
+var body = "", typed = !!o.typed && q.type === "mcq", hide = !!o.hide && q.type === "mcq";
+if (typed) {
+body = '<form class="qc-typed" data-typed novalidate autocomplete="off"><label class="qc-typed-l" for="' + id + 't">Type the answer</label>' +
+'<div class="qc-typed-row"><input class="qc-typed-in" id="' + id + 't" type="text" data-typein maxlength="160" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">' +
+'<button class="btn btn-primary" type="submit" data-typecheck disabled>Check</button></div>' +
+'<p class="note qc-typed-n">Small typos are fine.</p></form><div class="qc-typed-res" data-typedres hidden aria-live="polite"></div>';
+} else if (q.type === "mcq" || multi) {
+var order = multi ? arranged(q) : choiceOrder(q);
+if (F && Array.isArray(F.order) && F.order.length === q.choices.length && F.order.slice().sort(function(a, b){ return a - b; }).every(function(v, i){ return v === i; })) order = F.order.slice();
+el.__fix = { w: q._w || 0, perm: q._perm ? q._perm.slice() : null, order: order.slice() };
 body = (hide ? '<div class="qc-go qc-think" data-thinkrow><button class="btn btn-primary" type="button" data-showch>' + icon("questions", 18) + 'Show the choices</button><span class="note">Think of your answer first, then show the choices.</span></div>' : "") +
 '<ul class="qc-choices' + (tf ? " qc-tf" : "") + '"' + (hide ? " hidden" : "") + '>' + order.map(function(i){
 return '<li><button class="ch' + (multi ? " has-box" : "") + '" type="button" data-i="' + i + '" aria-pressed="false">' + (multi ? mark("box") : "") + '<span class="txt">' + esc(q.choices[i]) + '</span><span class="pct num" aria-hidden="true"></span><span class="st-ic" aria-hidden="true"></span><span class="share" aria-hidden="true"></span></button></li>';
 }).join("") + "</ul>" +
-(multi ? '<div class="qc-go"><button class="btn btn-primary" type="button" data-check disabled>Check my answer</button><span class="note">Select every right answer, then check. Partial credit.</span></div>' : "");
+(multi && o.hold ? '<p class="note qc-hint">Select every right answer. Partial credit.</p>' :
+multi ? '<div class="qc-go"><button class="btn btn-primary" type="button" data-check disabled>Check my answer</button><span class="note">Select every right answer, then check. Partial credit.</span></div>' : "");
 } else if (q.type === "sequence") {
 body = '<p class="note qc-hint">Tap the steps in order, first to last.</p><ul class="qc-choices qc-seq">' + shuffled(q.steps.map(function(s, i){ return i; })).map(function(i){
 return '<li><button class="ch" type="button" data-step="' + i + '">' + '<span class="ord num" aria-hidden="true"></span><span class="txt">' + esc(q.steps[i]) + "</span></button></li>"; }).join("") + "</ul>" +
@@ -1141,28 +1362,52 @@ body = '<p class="note qc-hint">Tap an item on the left, then its partner on the
 "</ul><ul>" + R.map(function(i){ return '<li><button class="ch" type="button" data-side="r" data-pair="' + i + '"><span class="txt">' + esc(q.pairs[i][1]) + "</span></button></li>"; }).join("") + "</ul></div>";
 }
 if (o.retry) { var tryN = +o.retry || 2; head = '<p class="qc-retry">' + icon("retry", 18) + "<span><b>" + (tryN === 2 ? "Second try" : tryN === 3 ? "Third try" : "Try " + tryN) + "</b> · You missed this " + (tryN === 2 ? "a few questions ago" : "again") + ". Take another shot.</span></p>" + head; }
-el.innerHTML = head + figHTML(q) + pboxHTML(q) + stemHTML(q) + body + '<section class="qc-result qcard-explain" data-role="explain" hidden aria-live="polite"></section>';
+el.innerHTML = head + figHTML(q) + pboxHTML(q, !!o.own) + stemHTML(q) + body + '<section class="qc-result qcard-explain" data-role="explain" hidden aria-live="polite"></section>';
 wireCard(el, q, o);
 likelyWire(el, q);
 return el;
 }
 function wireCard(el, q, o){
 var multi = q.type === "multi", picked = [], seqP = [], match = { sel: null, done: 0, err: 0, first: [] }, self = false;
+var typedF = $("[data-typed]", el), typedHow = "";
+if (typedF) {
+var tin = $("[data-typein]", typedF), tchk = $("[data-typecheck]", typedF);
+tin.addEventListener("input", function(){ tchk.disabled = !tin.value.trim(); });
+typedF.addEventListener("submit", function(e){
+e.preventDefault();
+var v = tin.value.trim();
+if (!v || tin.readOnly || el.classList.contains("is-answered") || el.classList.contains("is-skipped")) return;
+tin.readOnly = true; tchk.hidden = true; $(".qc-typed-n", typedF).hidden = true;
+var m = o.typed && o.typed.match ? o.typed.match(v, q) : { right: false };
+if (m.right) { typedHow = "match"; answer(tchk); return; }
+typedF.classList.add("is-asking");
+var res = $("[data-typedres]", el);
+res.innerHTML = '<p class="qc-ans"><b>Answer:</b> ' + esc(q.choices[q.answer]) + "</p>" +
+'<p class="note">' + (m.other ? "That\u2019s one of the other choices." : "Not an exact match.") + " Did you have it?</p>" +
+'<div class="qc-go" data-grade-row><button class="btn" type="button" data-tgrade="1">' + icon("check", 18) + 'I had it</button><button class="btn" type="button" data-tgrade="0">' + icon("cross", 18) + "I missed it</button></div>";
+res.hidden = false;
+var g = $("[data-tgrade]", res); if (g) g.focus();
+});
+}
 el.addEventListener("click", function(e){
 var b = e.target.closest("button"); if (!b || !el.contains(b) || el.classList.contains("is-answered")) return;
 if (b.hasAttribute("data-i")) {
 var i = +b.getAttribute("data-i");
+if (o.replay != null || o.review) return;
 if (multi) {
 var k = picked.indexOf(i); if (k > -1) picked.splice(k, 1); else picked.push(i);
 b.setAttribute("aria-pressed", k > -1 ? "false" : "true");
+if (o.hold) { if (o.onPick) o.onPick(picked.slice()); return; }
 $("[data-check]", el).disabled = !picked.length; return;
 }
+if (o.hold) { $$("[data-i]", el).forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); }); picked = [i]; if (o.onPick) o.onPick(picked.slice()); return; }
 picked = [i]; b.setAttribute("aria-pressed", "true"); answer(b); return;
 }
 if (b.hasAttribute("data-check")) { if (picked.length) answer(b); return; }
 if (b.hasAttribute("data-showch")) { var row = $("[data-thinkrow]", el), ul = $(".qc-choices", el); if (ul) ul.hidden = false; if (row) row.remove(); var f0 = $(".ch", el); if (f0) f0.focus(); return; }
 if (b.hasAttribute("data-reveal")) { $(".qc-ans", el).hidden = false; $("[data-reveal-row]", el).hidden = true; $("[data-grade-row]", el).hidden = false; var g = $("[data-grade]", el); if (g) g.focus(); return; }
 if (b.hasAttribute("data-grade")) { self = b.getAttribute("data-grade") === "1"; $("[data-grade-row]", el).hidden = true; answer(b); return; }
+if (b.hasAttribute("data-tgrade")) { self = b.getAttribute("data-tgrade") === "1"; typedHow = "self"; answer(b); return; }
 if (b.hasAttribute("data-step")) {
 var si = +b.getAttribute("data-step"); seqP.push(si); b.disabled = true; b.classList.add("is-on"); $(".ord", b).textContent = seqP.length;
 $("[data-seqtools]", el).hidden = false;
@@ -1186,37 +1431,53 @@ if (same) { [b, left].forEach(function(x){ x.classList.add("is-matched"); x.disa
 else { match.err++; b.classList.remove("is-shake"); void b.offsetWidth; b.classList.add("is-shake"); }
 }
 });
+if (o.hold) el.__picks = function(){ return picked.slice(); };
+if ((o.replay != null || o.review) && (q.type === "mcq" || multi)) el.__play = function(){
+if (el.classList.contains("is-answered")) return;
+var p = o.review ? o.review.p : o.replay;
+picked = (Array.isArray(p) ? p : [p]).filter(function(v){ return typeof v === "number" && v >= 0 && v < q.choices.length; });
+$$("[data-i]", el).forEach(function(x){ x.setAttribute("aria-pressed", String(picked.indexOf(+x.getAttribute("data-i")) > -1)); });
+answer($('[data-i][aria-pressed="true"]', el) || $("[data-i]", el));
+};
+var record = o.review ? function(){ return { xp: 0, met: false, dayBonus: false, mult: 1 }; } : HX.recordAnswer;
 function answer(from){
 el.classList.add("is-answered");
 var right = false, score = 0, partial = "", rec;
-if (q.type === "mcq") {
+if (typedHow) {
+right = typedHow === "match" || self;
+if (!right) partial = "You marked it missed";
+var tr = $("[data-typedres]", el); if (tr) tr.remove();
+typedF.classList.remove("is-asking"); typedF.classList.add(right ? "is-right" : "is-wrong");
+el.__typed = typedHow;
+rec = record(q.id, q.lec, right, "typed", typedHow === "match" ? q.answer : null, null, { self: typedHow === "self" });
+} else if (q.type === "mcq") {
 right = picked[0] === q.answer;
 $$(".ch", el).forEach(function(b){ var i = +b.getAttribute("data-i"), st = i === q.answer ? "right" : i === picked[0] ? "wrong" : ""; paintChoice(b, st, i === picked[0], "ring"); });
-rec = HX.recordAnswer(q.id, q.lec, right, o.ctx, picked[0]);
+rec = record(q.id, q.lec, right, o.ctx, picked[0]);
 } else if (multi) {
 var hits = picked.filter(function(i){ return q.correct.indexOf(i) > -1; }).length;
 score = Math.max(0, (hits - (picked.length - hits)) / q.correct.length); right = score === 1;
 $$(".ch", el).forEach(function(b){ var i = +b.getAttribute("data-i"), good = q.correct.indexOf(i) > -1, pk = picked.indexOf(i) > -1; paintChoice(b, good && pk ? "right" : pk ? "wrong" : good ? "missed" : "", pk, "box"); });
 if (!right && score > 0) partial = "Partly right: " + Math.round(score * 100) + "% credit";
 $(".qc-go", el).hidden = true;
-rec = HX.recordAnswer(q.id, q.lec, right, o.ctx, null, picked);
+rec = record(q.id, q.lec, right, o.ctx, null, picked);
 } else if (q.type === "sequence") {
 var inPlace = seqP.filter(function(v, i){ return v === i; }).length; right = inPlace === q.steps.length;
 $$("[data-step]", el).forEach(function(b){ var i = +b.getAttribute("data-step"); b.classList.remove("is-on"); b.classList.add(seqP.indexOf(i) === i ? "is-right" : "is-wrong"); });
 if (!right) partial = "Not quite: " + inPlace + " of " + q.steps.length + " in the right spot";
 $("[data-seqtools]", el).hidden = true;
-rec = HX.recordAnswer(q.id, q.lec, right, o.ctx, null, null, { order: seqP });
+rec = record(q.id, q.lec, right, o.ctx, null, null, { order: seqP });
 } else if (q.type === "recall") {
 right = self; if (!right) partial = "You marked it missed";
-rec = HX.recordAnswer(q.id, q.lec, right, o.ctx);
+rec = record(q.id, q.lec, right, o.ctx);
 } else {
 right = match.err === 0; if (!right) partial = "Matched, with " + pl(match.err, "wrong try", "wrong tries");
-rec = HX.recordAnswer(q.id, q.lec, right, o.ctx, null, null, { order: q.pairs.map(function(x, k){ return match.first[k] == null ? k : match.first[k]; }) });
+rec = record(q.id, q.lec, right, o.ctx, null, null, { order: q.pairs.map(function(x, k){ return match.first[k] == null ? k : match.first[k]; }) });
 }
 result(el, q, right, partial, rec.xp, picked, o);
-if (o.onAnswer) o.onAnswer(el, q, right);
-HX.reward(from, right, rec);
-classPicks(el, q, picked);
+if (o.onAnswer && !o.review) o.onAnswer(el, q, right, rec);
+if (!o.quiet && !o.review) HX.reward(from, right, rec);
+if (!typedHow) classPicks(el, q, picked, !!o.review);
 }
 }
 function paintChoice(b, st, isPick, kind){
@@ -1227,6 +1488,7 @@ var said = st === "right" ? (isPick ? "right, your pick" : "right") : st === "wr
 if (said) b.querySelector(".txt").insertAdjacentHTML("beforeend", '<span class="sr">, ' + said + "</span>");
 b.setAttribute("aria-disabled", "true");
 }
+function cueHTML(q){ return q.cue ? '<p class="qc-cue">' + icon("hints", 18) + "<span><b>Remember it:</b> " + esc(q.cue) + "</span></p>" : ""; }
 function whyHTML(q, picks, opened, plain){
 if (!q.why || !q.choices) return "";
 var multi = q.type === "multi", ok = function(i){ return multi ? q.correct.indexOf(i) > -1 : i === q.answer; };
@@ -1243,15 +1505,16 @@ return "<details" + (open[i] ? " open" : "") + '><summary><span class="tick ' + 
 function result(el, q, right, partial, xp, picks, o){
 o = o || {};
 var res = $(".qc-result", el);
-var verdict = right ? '<p class="verdict ok">' + icon("check", 26) + 'Right<span class="xp num">+' + xp + " XP</span></p>"
-: partial ? '<p class="verdict part">' + icon("goal", 26) + esc(partial) + '<span class="xp num">+' + xp + " XP</span></p>"
-: '<p class="verdict no">' + icon("cross", 26) + 'Not quite<span class="xp num">+' + xp + " XP</span></p>";
+var xpT = o.review ? "" : '<span class="xp num">+' + xp + " XP</span>";
+var verdict = right ? '<p class="verdict ok">' + icon("check", 26) + "Right" + xpT + "</p>"
+: partial ? '<p class="verdict part">' + icon("goal", 26) + esc(partial) + xpT + "</p>"
+: '<p class="verdict no">' + icon("cross", 26) + "Not quite" + xpT + "</p>";
 var order = q.type === "sequence" ? '<ol class="qc-order">' + q.steps.map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" : "";
 var pairs = q.type === "match" ? '<dl class="qc-pairs">' + q.pairs.map(function(p){ return "<div><dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("") + "</dl>" : "";
-res.innerHTML = verdict + figAfterHTML(q) + order + pairs + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" +
-(q.cue && !right ? '<p class="qc-cue">' + icon("hints", 18) + "<span><b>Remember it:</b> " + esc(q.cue) + "</span></p>" : "") +
+var typed = el.__typed, said = typed ? '<p class="qc-ans qc-typed-ans"><b>Answer:</b> ' + esc(q.choices[q.answer]) + "</p>" : "";
+res.innerHTML = verdict + said + (right ? "" : cueHTML(q)) + figAfterHTML(q) + order + pairs + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" + HX.refsHTML(q.refs, "card") +
 (q.ref && window.shCases && window.shCases.refHTML ? window.shCases.refHTML(q) : "") +
-whyHTML(q, q.type === "mcq" || q.type === "multi" ? picks : null) +
+(typed ? whyHTML(q, null, null, true) : whyHTML(q, q.type === "mcq" || q.type === "multi" ? picks : null)) +
 '<p class="qc-class note" data-classnote hidden></p>' +
 '<div class="qc-after">' + (o.noAgain ? "" : '<button class="btn" type="button" data-again>' + icon("retry", 18) + '<span class="l-long">Try it again</span><span class="l-short">Retry</span></button>') +
 (HX.askOn && HX.askOn() ? '<button class="btn" type="button" data-ask-q="card">' + icon("comment", 18) + "<span>" + esc(HX.askLabel()) + "</span></button>" : "") + "</div>";
@@ -1264,13 +1527,14 @@ var ag = $("[data-again]", res); if (ag) ag.addEventListener("click", function()
 var ak = $("[data-ask-q]", res); if (ak) ak.addEventListener("click", function(){ HX.askAbout(q, right, picks); });
 if (HX.FIG && HX.FIG.ANIMA) { try { HX.FIG.ANIMA.mount(res); } catch (e) {} }
 }
-function classPicks(el, q, picks){
+function classPicks(el, q, picks, sent){
 if ((q.type !== "mcq" && q.type !== "multi") || !window.shGetClassStats) return;
+if (sent) picks = [];
 window.shGetClassStats([q.id], function(by){
 var r = by[q.id]; if (!r || !r.choices || !el.isConnected) return;
 var multi = q.type === "multi", counts = {}, sum = 0, max = 0;
 q.choices.forEach(function(c, i){ counts[i] = (+r.choices[i] || 0) + (picks.indexOf(i) > -1 ? 1 : 0); sum += counts[i]; max = Math.max(max, counts[i]); });
-var total = multi ? Math.max((+r.total || 0) + 1, max) : sum;
+var total = multi ? Math.max((+r.total || 0) + (sent ? 0 : 1), max) : sum;
 if (total < 2) return;
 $$(".ch", el).forEach(function(b){
 var i = +b.getAttribute("data-i"), p = Math.round(100 * counts[i] / total);
@@ -1301,19 +1565,23 @@ if (STATE.ui.qE1auto && was && was.lec && (!sp || sp.lec !== was.lec)) { STATE.u
 STATE.ui.qlikely = k;
 if (sp && sp.lec && LBY[sp.lec] && lecIds().indexOf(sp.lec) === -1) { STATE.ui.qlec = lecValue(lecIds().concat([sp.lec])); STATE.ui.qE1auto = true; }
 }
+function hyOff(){ return !!(HX.hyOff && HX.hyOff()); }
+function lkList(){ return hyOff() ? LIKELY.filter(function(x){ return x[0] !== "likely"; }) : LIKELY; }
 function normShow(){
 if (isLk(STATE.ui.qstatus)) { STATE.ui.qlikely = STATE.ui.qstatus; STATE.ui.qstatus = "all"; }
-if (STATE.ui.qlikely && !isLk(STATE.ui.qlikely)) STATE.ui.qlikely = "";
+if (STATE.ui.qlikely && (!isLk(STATE.ui.qlikely) || (STATE.ui.qlikely === "likely" && hyOff()))) STATE.ui.qlikely = "";
 }
-function bankReset(){ STATE.ui.qset = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; STATE.ui.qstatus = "all"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; }
+function bankReset(){ STATE.ui.qset = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; STATE.ui.qstatus = "all"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; STATE.ui.qsecT = ""; }
 var SETS = [["drill", "Daily drill"], ["misses", "Yesterday's misses"], ["weak", "Weak spots"], ["mock", "Mock exam"]];
+function sets(){ return hasCases() ? SETS.slice(0, 3).concat([["cases", "Cases"]], SETS.slice(3)) : SETS; }
 var FMTS = [["recall", "Recall (self-graded)"], ["2stmt", "Two statements"], ["tf", "True or false"], ["numbered", "Numbered statements"], ["which", "Which statement is true"], ["whichf", "Which statement is false"], ["except", "EXCEPT / NOT"], ["pbox", "Patient Box cases"], ["img", "Diagram questions"], ["multi", "Select all that apply"], ["match", "Matching"], ["sequence", "Put in order"]];
 var PAGE = 50, bankSearch = "";
 var SIZES = [[50, "50"], [100, "100"], [200, "200"], ["all", "All"]];
 function qsize(){ var v = STATE.ui.qsize; return v === 50 || v === 100 || v === 200 || v === "all" ? v : 100; }
-function isFmt(q, fm){ return fm === "pbox" ? !!q.pbox : fm === "img" ? !!q.img : (fm === "multi" || fm === "match" || fm === "sequence" || fm === "recall") ? q.type === fm : q.fmt === fm; }
+function isFmt(q, fm){ return fm === "pbox" ? !!(q.pbox || q.case) : fm === "img" ? !!q.img : (fm === "multi" || fm === "match" || fm === "sequence" || fm === "recall") ? q.type === fm : fm === "except" ? !!NEG[q.fmt] : q.fmt === fm; }
+function fmtList(){ var least = (HX.QS || []).some(function(q){ return q.fmt === "least"; }); return FMTS.map(function(f){ return f[0] === "except" && least ? ["except", "EXCEPT / NOT / LEAST"] : f; }); }
 function labelOf(list, k){ for (var i = 0; i < list.length; i++) if (list[i][0] === k) return list[i][1]; return k; }
-function presetOf(){ var s = parse()[1]; return SETS.some(function(x){ return x[0] === s; }) ? s : s === "missed" ? "" : ""; }
+function presetOf(){ var s = parse()[1].split("/")[0]; return sets().some(function(x){ return x[0] === s; }) ? s : s === "missed" ? "" : ""; }
 function pins(){ try { return window.shPins ? window.shPins.list() : JSON.parse(ls("sh_pins_" + HUB) || "[]"); } catch (e) { return []; } }
 function bankAll(){ return HX.LECS.filter(function(l){ return !isReview(l.id); }).map(function(l){ return l.id; }); }
 function isDefaultLecs(ids){ var d = bankAll(); return ids.length === d.length && d.every(function(id){ return ids.indexOf(id) > -1; }); }
@@ -1340,7 +1608,7 @@ function filtered(o){
 o = o || {};
 var s = (o.search != null ? o.search : bankSearch).toLowerCase().trim(), on = {}, pin = {};
 normShow();
-var st = o.st || STATE.ui.qstatus || "all", lk = "lk" in o ? o.lk : STATE.ui.qlikely || "", fm = o.fm || STATE.ui.qfmt || "all", src = o.src || STATE.ui.qsrc || "all";
+var st = o.st || STATE.ui.qstatus || "all", lk = "lk" in o ? o.lk : STATE.ui.qlikely || "", fm = o.fm || STATE.ui.qfmt || "all", src = o.src || STATE.ui.qsrc || "all", sec = STATE.ui.qsec || "";
 lecIds().forEach(function(id){ on[id] = 1; });
 var sp = "lk" in o && o.lk ? lkSpec(o.lk) : null; if (sp && sp.lec) on[sp.lec] = 1;
 if (st === "pinned") pins().forEach(function(id){ pin[id] = 1; });
@@ -1349,11 +1617,12 @@ if (!on[q.lec]) return false;
 if (st === "pinned" && !pin[q.id]) return false;
 if (lk && !lkHas(q, lk)) return false;
 if (src !== "all" && q.src !== src) return false;
+if (sec && q.sec !== sec) return false;
 if (fm !== "all" && !isFmt(q, fm)) return false;
 var seen = ansOf(q.id);
 if (st === "unseen" && seen) return false;
 if (st === "missed" && !(seen && seen.last === false)) return false;
-if (s) { var hay = (q.stem + " " + (q.choices || q.steps || []).join(" ") + " " + (q.pairs ? q.pairs.map(function(p){ return p.join(" "); }).join(" ") : "") + " " + q.ex + " " + (q.pbox ? q.pbox.map(function(r){ return r.join(" "); }).join(" ") : "")).toLowerCase(); if (hay.indexOf(s) === -1) return false; }
+if (s) { var hay = (q.stem + " " + (q.choices || q.steps || []).join(" ") + " " + (q.pairs ? q.pairs.map(function(p){ return p.join(" "); }).join(" ") : "") + " " + q.ex + " " + (q.pbox ? q.pbox.map(function(r){ return r.join(" "); }).join(" ") : "") + (q.case && caseBy(q.case) ? " " + (caseBy(q.case).box || []).map(function(r){ return r.join(" "); }).join(" ") : "")).toLowerCase(); if (hay.indexOf(s) === -1) return false; }
 return true;
 });
 }
@@ -1366,7 +1635,8 @@ function renderQuestions(el, s){
 if (s === "missed") { STATE.ui.qset = ""; STATE.ui.qstatus = "missed"; STATE.ui.qlikely = ""; STATE.ui.qlec = "all"; saveState(); history.replaceState(null, "", "#questions"); s = ""; }
 if (HX.SESSION.hp0 === null) HX.SESSION.hp0 = HX.petHp();
 el.innerHTML = '<div class="hx-page bank"><p class="note loading">Loading the questions…</p></div>';
-Promise.all([needQuestions(), HX.needVariants ? HX.needVariants() : null]).then(function(){ if (HX.view === "questions") drawQuestions(el, s); }).catch(function(){ el.innerHTML = offlineHTML("the questions"); });
+var set = String(s || "").split("/")[0]; if (set === "cases" && !hasCases()) set = "";
+Promise.all([needQuestions(), HX.needVariants ? HX.needVariants() : null]).then(function(){ if (HX.view === "questions") drawQuestions(el, set); }).catch(function(){ el.innerHTML = offlineHTML("the questions"); });
 }
 var LIST = null;
 var VIEWS = [["questions", "Questions", "questions"], ["learn", "Learn", "learn"], ["cards", "Flashcards", "cards"]];
@@ -1377,15 +1647,19 @@ return '<div class="studyas" role="group" aria-labelledby="saL"><span class="lab
 VIEWS.map(function(x){ return '<button type="button" data-qview="' + x[0] + '" aria-pressed="' + (v === x[0]) + '">' + icon(x[2], 18) + "<span>" + x[1] + "</span></button>"; }).join("") + "</span></div>";
 }
 function drawQuestions(el, preset){
-var title = preset ? labelOf(SETS, preset) : "Questions", studying = preset !== "mock" && qview() !== "questions",
+var always = preset === "mock" || preset === "cases";
+var caseOpen = preset === "cases" && !!parse()[1].split("/")[1];
+var title = preset ? labelOf(sets(), preset) : "Questions", studying = !always && qview() !== "questions",
 cuspGame = !preset && !studying && !!(C.bank && C.bank.cuspGame);
 el.innerHTML = '<div class="hx-page bank"><div class="bank-head"><h1>' + esc(title) + "</h1></div>" +
-'<div class="bank-grid"><div class="bank-main' + (studying ? " is-study" : "") + '">' + (preset === "mock" ? "" : viewHTML()) +
+'<div class="bank-grid"><div class="bank-main' + (studying ? " is-study" : "") + '">' + (always ? "" : viewHTML()) +
 (cuspGame ? '<div class="cg-host" data-cusp-game></div>' : "") +
 (studying ? '<div class="qsum" aria-live="polite"></div><div class="qlist" id="qlist"></div><h2 class="bank-which">Which questions</h2>' + panelHTML(preset)
-: panelHTML(preset) + '<div class="qsum" aria-live="polite"></div><nav class="qsets" aria-label="Which questions" hidden></nav><div class="qlist" id="qlist"></div>') + "</div>" +
-'<aside class="bank-side" aria-label="Today">' + HX.todayPanel() + "</aside></div></div>";
-wirePanel(el, preset);
+: (caseOpen ? "" : panelHTML(preset)) + '<div class="qsum" aria-live="polite"></div><nav class="qsets" aria-label="Which questions" hidden></nav><div class="qlist" id="qlist"></div>') + "</div>" +
+'<aside class="bank-side" aria-label="Today">' + HX.todayPanel() +
+(preset === "mock" ? "" : '<div class="eve-slot" data-eveslot="side" hidden></div>') + "</aside></div></div>";
+if (preset !== "mock" && window.shEggs && window.shEggs.eveSlot) window.shEggs.eveSlot();
+if (!caseOpen) wirePanel(el, preset);
 if (cuspGame) {
 var cgHost = $("[data-cusp-game]", el);
 needFigures().then(function(fig){
@@ -1399,6 +1673,7 @@ STATE.ui.qview = v; saveState(); track("bank:view=" + v); drawQuestions(el, pres
 var nb = $('[data-qview="' + v + '"]', el); if (nb) nb.focus();
 }); });
 if (preset === "mock") { drawMock($("#qlist", el), el); return; }
+if (preset === "cases") { drawCases($("#qlist", el), el); return; }
 fill(el, preset);
 var v = qview();
 if (v === "learn") tip(el, "learn", "Pick the questions below, then Start: Learn asks each one until you get it right twice. Your progress is saved.");
@@ -1432,6 +1707,34 @@ L.host.innerHTML = emptyHTML(kind === "learn" ? "Learn couldn't open" : "Flashca
 $("[data-qview-back]", L.host).addEventListener("click", function(){ STATE.ui.qview = "questions"; saveState(); drawQuestions(L.el, L.preset); });
 });
 }
+var CS = null, csLoad = null;
+function drawCases(host, el){
+LIST = null;
+var id = parse()[1].split("/")[1] || "";
+try { id = decodeURIComponent(id); } catch (e) { id = ""; }
+host.innerHTML = '<p class="note loading">Getting the cases ready…</p>';
+if (!csLoad) csLoad = Promise.all([HX.loadScript(HX.WIDGET + "case-sets.js"), cssReady(HX.WIDGET + "case-sets.css")]).then(function(){
+if (!CS && window.SH_CASESETS) CS = window.SH_CASESETS(HX);
+if (!CS) throw new Error("case-sets.js");
+return CS;
+});
+csLoad.then(function(M){
+if (!host.isConnected) return;
+var draw = (HX.CORE.cases || []).some(function(c){ return c.pcase || (c.stim && c.stim.length); });
+return (draw ? needFigures() : Promise.resolve()).then(function(){ if (host.isConnected) M.draw(host, el, id); });
+}).catch(function(){
+csLoad = null;
+if (host.isConnected) host.innerHTML = emptyHTML("The cases couldn't open", "Check the connection and try again, or practice the questions one at a time.", '<a class="btn btn-primary" href="#questions" data-cs="bank">Practice questions</a>');
+});
+}
+(function kick(n){
+setTimeout(function(){
+if (SM || smLoad || !Array.isArray(STATE.cardq) || !STATE.cardq.length) return;
+try { if (navigator.webdriver) return; } catch (e) {}
+if (window.shDb && window.shDb.busy && window.shDb.busy()) { if (n < 5) kick(n + 1); return; }
+HX.loadScript(HX.WIDGET + "study-modes.js").then(function(){ if (!SM && window.SH_STUDY) SM = window.SH_STUDY(HX); }, function(){});
+}, n ? 60000 : 8000);
+})(0);
 function show(){
 if (qview() !== "questions") { study(); return; }
 var z = qsize(); LIST.size = z === "all" ? Math.max(1, setTotal(LIST)) : z;
@@ -1442,9 +1745,9 @@ var picked = lecIds(), sum = lecSummary(picked);
 normShow();
 var lkChip = function(k, lab){ var on = !preset && STATE.ui.qlikely === k; return '<button class="chip chip-tog" type="button" data-lk="' + k + '" aria-pressed="' + on + '"><span class="box" aria-hidden="true">' + icon("check", 14) + "</span>" + esc(lab) + ' <span class="n num">' + filtered({ lk: k }).length + "</span></button>"; };
 var showChip = function(k, lab){ var n = filtered({ st: k }).length; return '<button class="chip" type="button" data-show="' + k + '" aria-pressed="' + (!preset && (STATE.ui.qstatus || "all") === k) + '">' + esc(lab) + ' <span class="n num">' + n + "</span></button>"; };
-var setCount = { drill: "", misses: srsMisses().length, weak: weakList().length, mock: mockTotal() };
-var setChip = function(k, lab){ return '<a class="chip" href="#questions/' + k + '" data-set="' + k + '"' + (preset === k ? ' aria-current="page"' : "") + ">" + icon(k === "misses" ? "misses" : k, 16) + esc(lab) + (setCount[k] !== "" ? ' <span class="n num">' + setCount[k] + "</span>" : "") + "</a>"; };
-var fmts = FMTS.filter(function(f){ return HX.QS.some(function(q){ return isFmt(q, f[0]); }); });
+var setCount = { drill: "", misses: srsMisses().length, weak: weakList().length, mock: mockTotal(), cases: hasCases() ? HX.CORE.cases.length : "" };
+var setChip = function(k, lab){ return '<a class="chip" href="#questions/' + k + '" data-set="' + k + '"' + (preset === k ? ' aria-current="page"' : "") + ">" + icon(k === "cases" ? "notes" : k, 16) + esc(lab) + (setCount[k] !== "" ? ' <span class="n num">' + setCount[k] + "</span>" : "") + "</a>"; };
+var fmts = fmtList().filter(function(f){ return HX.QS.some(function(q){ return isFmt(q, f[0]); }); });
 var srcs = Object.keys(HX.CORE.srcLabel || {}).filter(function(k){ return HX.QS.some(function(q){ return q.src === k; }); });
 var more = (STATE.ui.qfmt && STATE.ui.qfmt !== "all" ? 1 : 0) + (STATE.ui.qsrc && STATE.ui.qsrc !== "all" ? 1 : 0);
 return '<div class="qbar panel' + (preset ? " is-set" : "") + '" role="search" aria-label="Filter the questions">' +
@@ -1459,8 +1762,8 @@ x.lecs.map(function(l){ var on = picked.indexOf(l.id) > -1; return '<li><label><
 '<label class="search"><span class="sr">Search the questions</span>' + icon("search", 18) + '<input type="search" placeholder="Search the questions" value="' + esc(bankSearch) + '" data-search></label>' +
 "</div>" +
 '<div class="qbar-row chips"><span class="lab">Show</span><span class="chipset">' + SHOW.map(function(x){ return showChip(x[0], x[1]); }).join("") + "</span></div>" +
-'<div class="qbar-row chips only"><span class="lab">Only</span><span class="chipset" role="group" aria-label="Only">' + LIKELY.map(function(x){ return lkChip(x[0], x[0] === "likely" ? likelyName() : x[1]); }).join("") + "</span></div>" +
-'<div class="qbar-row chips"><span class="lab">Sets</span><span class="chipset">' + SETS.map(function(x){ return setChip(x[0], x[1]); }).join("") + "</span></div>" +
+(lkList().length ? '<div class="qbar-row chips only"><span class="lab">Only</span><span class="chipset" role="group" aria-label="Only">' + lkList().map(function(x){ return lkChip(x[0], x[0] === "likely" ? likelyName() : x[1]); }).join("") + "</span></div>" : "") +
+'<div class="qbar-row chips"><span class="lab">Sets</span><span class="chipset">' + sets().map(function(x){ return setChip(x[0], x[1]); }).join("") + "</span></div>" +
 '<div class="qbar-row">' + (qview() === "questions" ? '<span class="lab">Order</span><span class="seg" role="group" aria-label="Order"><button type="button" data-order="in" aria-pressed="' + (STATE.ui.qorder !== "random") + '">In order</button><button type="button" data-order="random" aria-pressed="' + (STATE.ui.qorder === "random") + '">' + icon("shuffle", 16) + "Random</button></span>" +
 '<span class="lab" id="qzL">At a time</span><span class="seg seg-size" role="group" aria-labelledby="qzL">' + SIZES.map(function(x){ return '<button type="button" data-qsize="' + x[0] + '" aria-pressed="' + (qsize() === x[0]) + '"' + (x[0] === "all" ? ' aria-label="All at once"' : ' aria-label="' + x[1] + ' at a time"') + ">" + x[1] + "</button>"; }).join("") + "</span>" : "") +
 '<details class="morefil"' + (STATE.ui.qmore ? " open" : "") + '><summary class="btn btn-text">' + icon("filter", 16) + "More filters" + (more ? ' <span class="badge num">' + more + " on</span>" : "") + "</summary>" +
@@ -1536,7 +1839,7 @@ show(); return;
 var all = HX.QS.filter(function(q){ return !isReview(q.lec); }).length, list = ordered(filtered());
 LIST.items = list; LIST.all = all;
 sumEl.innerHTML = summaryHTML(list, all);
-$$("[data-tagoff]", sumEl).forEach(function(b){ b.addEventListener("click", function(){ var k = b.getAttribute("data-tagoff"); if (k === "lec") { STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; } if (k === "show") STATE.ui.qstatus = "all"; if (k === "lk") setLk(""); if (k === "fmt") STATE.ui.qfmt = "all"; if (k === "src") STATE.ui.qsrc = "all"; if (k === "search") bankSearch = ""; saveState(); track("bank:tag-off=" + k); drawQuestions(el, ""); }); });
+$$("[data-tagoff]", sumEl).forEach(function(b){ b.addEventListener("click", function(){ var k = b.getAttribute("data-tagoff"); if (k === "lec") { STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; } if (k === "show") STATE.ui.qstatus = "all"; if (k === "lk") setLk(""); if (k === "fmt") STATE.ui.qfmt = "all"; if (k === "src") STATE.ui.qsrc = "all"; if (k === "sec") { STATE.ui.qsec = ""; STATE.ui.qsecT = ""; } if (k === "search") bankSearch = ""; saveState(); track("bank:tag-off=" + k); drawQuestions(el, ""); }); });
 var ca = $("[data-clearall]", sumEl); if (ca) ca.addEventListener("click", function(){ bankReset(); bankSearch = ""; saveState(); track("bank:clear"); drawQuestions(el, ""); });
 if (!list.length) { host.innerHTML = emptyHTML("Nothing matches", emptyWhy(), '<button class="btn btn-primary" type="button" data-clearall>Show all ' + all + " questions</button>"); $("[data-clearall]", host).addEventListener("click", function(){ bankReset(); bankSearch = ""; saveState(); track("bank:clear"); drawQuestions(el, ""); }); return; }
 show();
@@ -1547,8 +1850,9 @@ var nRev = list.filter(function(q){ return isReview(q.lec); }).length, n = list.
 if (!isDefaultLecs(picked)) tags.push(["lec", picked.length === 1 ? lecName(picked[0]) : picked.length === HX.LECS.length && R.tag ? R.tag : picked.length + " lectures"]);
 if (STATE.ui.qstatus && STATE.ui.qstatus !== "all") tags.push(["show", labelOf(SHOW, STATE.ui.qstatus)]);
 if (STATE.ui.qlikely) tags.push(["lk", lkName(STATE.ui.qlikely)]);
-if (STATE.ui.qfmt && STATE.ui.qfmt !== "all") tags.push(["fmt", labelOf(FMTS, STATE.ui.qfmt)]);
+if (STATE.ui.qfmt && STATE.ui.qfmt !== "all") tags.push(["fmt", labelOf(fmtList(), STATE.ui.qfmt)]);
 if (STATE.ui.qsrc && STATE.ui.qsrc !== "all") tags.push(["src", (HX.CORE.srcLabel || {})[STATE.ui.qsrc] || STATE.ui.qsrc]);
+if (STATE.ui.qsec) tags.push(["sec", STATE.ui.qsecT || "One section"]);
 if (bankSearch.trim()) tags.push(["search", "“" + bankSearch.trim() + "”"]);
 var line = !n && nRev ? 'Showing <b class="num">' + nRev + "</b> " + esc(R.count || "review") + " question" + (nRev === 1 ? "" : "s") :
 'Showing <b class="num">' + n + "</b> of " + all + " questions" + (nRev ? ' + <b class="num">' + nRev + "</b> " + esc(R.count || "review") : "");
@@ -1557,7 +1861,7 @@ return '<p class="sumline">' + line + (STATE.ui.qorder === "random" ? ", in rand
 }
 function emptyWhy(){
 var st = STATE.ui.qstatus || "all", lk = STATE.ui.qlikely ? lkName(STATE.ui.qlikely) + " " : "";
-var only = !(STATE.ui.qfmt && STATE.ui.qfmt !== "all") && !(STATE.ui.qsrc && STATE.ui.qsrc !== "all") && !bankSearch.trim();
+var only = !(STATE.ui.qfmt && STATE.ui.qfmt !== "all") && !(STATE.ui.qsrc && STATE.ui.qsrc !== "all") && !STATE.ui.qsec && !bankSearch.trim();
 if (!lecIds().length) return "No lectures are ticked, so there is nothing to show.";
 var sp = lkSpec(STATE.ui.qlikely); if (sp && sp.lec && LBY[sp.lec] && lecIds().indexOf(sp.lec) === -1) return lkName(STATE.ui.qlikely) + " questions are in " + lecName(sp.lec) + ", which isn't ticked under Lectures.";
 if (st === "pinned" && !pins().length) return "No pinned questions yet. Tap Pin on any question to save it here.";
@@ -1566,14 +1870,14 @@ if (st === "unseen" && only) return "You have answered every " + lk + "question 
 return "Those filters together leave no questions.";
 }
 function emptyHTML(t, p, act){ return '<div class="empty panel"><h2>' + esc(t) + "</h2><p>" + esc(p) + "</p>" + (act || "") + "</div>"; }
-function wireEmpty(el){ $$("[data-showset]", el).forEach(function(a){ a.addEventListener("click", function(){ STATE.ui.qstatus = a.getAttribute("data-showset"); STATE.ui.qlikely = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; saveState(); }); }); }
+function wireEmpty(el){ $$("[data-showset]", el).forEach(function(a){ a.addEventListener("click", function(){ STATE.ui.qstatus = a.getAttribute("data-showset"); STATE.ui.qlikely = ""; STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; STATE.ui.qsec = ""; saveState(); }); }); }
 var io = null;
 function setTotal(L){ return L.base + L.items.length; }
 function setsOf(L){ return Math.max(1, Math.ceil(setTotal(L) / L.size)); }
 function setSize(L, k){ return Math.min(L.size, setTotal(L) - k * L.size); }
 function setKey(){
 var st = STATE.ui.qstatus || "all";
-return st === "unseen" || st === "missed" ? "" : JSON.stringify([STATE.ui.qlec, st, STATE.ui.qlikely || "", STATE.ui.qfmt || "all", STATE.ui.qsrc || "all", STATE.ui.qorder === "random" ? STATE.ui.qseed || 1 : 0, bankSearch.trim()]);
+return st === "unseen" || st === "missed" ? "" : JSON.stringify([STATE.ui.qlec, st, STATE.ui.qlikely || "", STATE.ui.qfmt || "all", STATE.ui.qsrc || "all", STATE.ui.qorder === "random" ? STATE.ui.qseed || 1 : 0, bankSearch.trim()].concat(STATE.ui.qsec ? [STATE.ui.qsec] : []));
 }
 function firstSet(L){
 var last = setsOf(L) - 1;
@@ -1647,6 +1951,15 @@ track("bank:retry-shown");
 }
 }
 if (cardEl.classList.contains("is-retry")) track("bank:retry-" + (right ? "right" : "missed"));
+if (L.ctx === "misses" && right) {
+L.right = L.right || {}; L.right[q.id] = 1;
+var G = window.shGame;
+if (!L.claimed && L.items.length >= 3 && L.items.every(function(x){ return L.right[x.id]; }) && G && G.live && G.live()) {
+L.claimed = true;
+var ask = function(again){ G.claim("claim_misses_v2", { p_visitor: ls("sh_visitor_id"), p_hub: HUB }, "misses").then(function(r){ if (again && r && r.ok && r.left > 0) setTimeout(function(){ ask(false); }, 8000); }); };
+setTimeout(function(){ ask(true); }, 2500);
+}
+}
 if (L.ctx === "drill") {
 setTimeout(function(){
 var D = window.shDrill; if (!D || !D.set) return;
@@ -1690,7 +2003,7 @@ var mc = draw(all.filter(function(q){ return q.type === "mcq" && !q.pbox; }), f.
 var order = {}, oc = {}, ro = {};
 ma.forEach(function(q){ var ix = q.pairs.map(function(x, k){ return k; }); order[q.id] = shuffled(ix); ro[q.id] = shuffled(ix); });
 pb.concat(mc).forEach(function(q){ order[q.id] = choiceOrder(q); });
-mu.forEach(function(q){ order[q.id] = shuffled(q.choices.map(function(c, k){ return k; })); });
+mu.forEach(function(q){ order[q.id] = arranged(q); });
 od.forEach(function(q){
 var key = function(a){ return a.join(" → "); }, right = key(q.steps), seen = {}, alts = []; seen[right] = 1;
 shuffled(q.steps.slice(0, -1).map(function(x, i){ var a = q.steps.slice(); a[i] = q.steps[i + 1]; a[i + 1] = q.steps[i]; return a; }).concat([q.steps.slice().reverse()]))
@@ -1776,8 +2089,8 @@ em.innerHTML = '<header class="qc-head"><span class="qc-meta">' + qNum(i + 1, m.
 var ok = matched(q, k);
 return '<label class="mk-row' + (m.submitted ? (ok ? " is-right" : " is-wrong") : "") + '"><span class="txt">' + esc(q.pairs[k][0]) + '</span><span class="mk-pick"><select data-mock-match="' + k + '"' + (m.submitted ? " disabled" : "") + '><option value="">Choose…</option>' +
 opts.map(function(r){ return '<option value="' + r + '"' + (mp[k] === r ? " selected" : "") + ">" + esc(q.pairs[r][1]) + "</option>"; }).join("") + '</select><span class="st-ic" aria-hidden="true">' + (m.submitted ? icon(ok ? "check" : "cross", 20) : "") + "</span></span></label>"; }).join("") + "</div>" +
-(m.submitted ? '<section class="qc-result qcard-explain" data-role="explain"><p class="verdict ' + (mnone ? "no" : m.res[id] ? "ok" : mpp > 0 ? "part" : "no") + '">' + icon(m.res[id] ? "check" : mpp > 0 ? "goal" : "cross", 26) + (mnone ? "Not answered" : m.res[id] ? "Right" : mpp > 0 ? "Partly right: " + Math.round(mpp * 100) + "% credit" : "Missed") + "</p>" + figAfterHTML(q) +
-'<dl class="qc-pairs">' + q.pairs.map(function(p){ return "<div><dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("") + '</dl><p class="qc-ex">' + esc(q.ex || "") + "</p></section>" : '<section class="qcard-explain" data-role="explain" hidden></section>');
+(m.submitted ? '<section class="qc-result qcard-explain" data-role="explain"><p class="verdict ' + (mnone ? "no" : m.res[id] ? "ok" : mpp > 0 ? "part" : "no") + '">' + icon(m.res[id] ? "check" : mpp > 0 ? "goal" : "cross", 26) + (mnone ? "Not answered" : m.res[id] ? "Right" : mpp > 0 ? "Partly right: " + Math.round(mpp * 100) + "% credit" : "Missed") + "</p>" + (m.res[id] ? "" : cueHTML(q)) + figAfterHTML(q) +
+'<dl class="qc-pairs">' + q.pairs.map(function(p){ return "<div><dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd></div>"; }).join("") + '</dl><p class="qc-ex">' + esc(q.ex || "") + "</p>" + HX.refsHTML(q.refs, "card") + "</section>" : '<section class="qcard-explain" data-role="explain" hidden></section>');
 host.appendChild(em);
 return;
 }
@@ -1790,8 +2103,8 @@ el2.innerHTML = '<header class="qc-head"><span class="qc-meta">' + qNum(i + 1, m
 var on = multi ? picks.indexOf(k) > -1 : k === pick, good = multi ? q.correct.indexOf(k) > -1 : k === ans;
 var st = m.submitted ? (good && (on || !multi) ? "right" : on ? "wrong" : good ? "missed" : "") : "";
 return '<li><button class="ch' + (multi ? " has-box" : "") + (st === "right" ? " is-right" : st === "wrong" ? " is-wrong" : st === "missed" ? " is-missed" : "") + '" type="button" data-mock-pick="' + k + '" aria-pressed="' + on + '"' + (m.submitted ? ' aria-disabled="true"' : "") + ">" + (multi ? mark("box", m.submitted ? (st === "missed" ? "missed" : st) : "") : "") + '<span class="txt">' + esc(choices[k]) + '</span><span class="st-ic" aria-hidden="true">' + (st && !multi ? icon(st === "wrong" ? "cross" : "check", 20) : "") + "</span></button></li>"; }).join("") + "</ul>" +
-(m.submitted ? '<section class="qc-result qcard-explain" data-role="explain"><p class="verdict ' + (none ? "no" : m.res[id] ? "ok" : F && pp > 0 ? "part" : "no") + '">' + icon(m.res[id] ? "check" : F && pp > 0 ? "goal" : "cross", 26) + (none ? "Not answered" : m.res[id] ? "Right" : F && pp > 0 ? "Partly right: " + Math.round(pp * 100) + "% credit" : "Missed") + "</p>" + figAfterHTML(q) +
-(o2 ? '<ol class="qc-order">' + q.steps.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : "") + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" + (o2 ? "" : whyHTML(q, multi ? picks : none ? [] : [pick])) + "</section>" : '<section class="qcard-explain" data-role="explain" hidden></section>');
+(m.submitted ? '<section class="qc-result qcard-explain" data-role="explain"><p class="verdict ' + (none ? "no" : m.res[id] ? "ok" : F && pp > 0 ? "part" : "no") + '">' + icon(m.res[id] ? "check" : F && pp > 0 ? "goal" : "cross", 26) + (none ? "Not answered" : m.res[id] ? "Right" : F && pp > 0 ? "Partly right: " + Math.round(pp * 100) + "% credit" : "Missed") + "</p>" + (m.res[id] ? "" : cueHTML(q)) + figAfterHTML(q) +
+(o2 ? '<ol class="qc-order">' + q.steps.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : "") + '<p class="qc-ex">' + esc(q.ex || "") + "</p>" + HX.refsHTML(q.refs, "card") + (o2 ? "" : whyHTML(q, multi ? picks : none ? [] : [pick])) + "</section>" : '<section class="qcard-explain" data-role="explain" hidden></section>');
 host.appendChild(el2);
 });
 if (!m.submitted) host.appendChild(h('<div class="mock-foot panel"><span class="num" data-prog>' + picked + " of " + m.ids.length + ' answered</span><button class="btn btn-primary" type="button" data-submit>Submit the exam</button></div>'));
@@ -1849,7 +2162,8 @@ tick(); if (!m.submitted) mockTimer = setInterval(tick, 1000);
 if (HX.FIG && HX.FIG.ANIMA) { try { HX.FIG.ANIMA.mount(host); } catch (e) {} }
 }
 HX.figKeyHTML = figKeyHTML; HX.card = card; HX.bankReset = bankReset; HX.presetOf = presetOf;
-HX.qParts = { choiceOrder: choiceOrder, stemHTML: stemHTML, pboxHTML: pboxHTML, figHTML: figHTML, figAfterHTML: figAfterHTML, whyHTML: whyHTML, likelyTag: likelyTag, verTag: verTag, likelyWire: likelyWire, later: later, emptyHTML: emptyHTML };
+HX.qParts = { choiceOrder: choiceOrder, arranged: arranged, stemHTML: stemHTML, pboxHTML: pboxHTML, figHTML: figHTML, figAfterHTML: figAfterHTML, whyHTML: whyHTML, likelyTag: likelyTag, verTag: verTag, likelyWire: likelyWire, later: later, emptyHTML: emptyHTML,
+caseRows: caseRows, caseFigsHTML: caseFigsHTML, rowsHTML: rowsHTML };
 HX.drawQuestions = drawQuestions; HX.qview = qview;
 HX.lecValue = lecValue; HX.filtered = filtered; HX.renderQuestions = renderQuestions; HX.mockTotal = mockTotal;
 Object.defineProperty(HX, "bankSearch", { get: function(){ return bankSearch; }, set: function(v){ bankSearch = v; }, enumerable: true });
@@ -1925,12 +2239,15 @@ return o + '<path d="' + BOX + '" fill="none" stroke="currentColor" stroke-width
 }
 var STATE_KEY = C.stateKey;
 var ANSWERED = C.stateShape === "answered";
+var LEVEL_NAMES = { full: "As taught", plain: "Plain English", hy: "High yield" }, LEVEL_SET = (C.notes || {}).levels || {};
+var LEVELS = Object.keys(LEVEL_SET).concat(["full", "plain", "hy"]).filter(function(k, i, a){ return LEVEL_NAMES[k] && a.indexOf(k) === i; });
+function levelName(k){ return LEVEL_SET[k] || LEVEL_NAMES[k]; }
 function defaultState(){
 if (ANSWERED) return { answered: {}, streak: 0, bestStreak: 0, totalCorrect: 0, totalSeen: 0, achievements: {}, theme: null, lastActiveDate: null, activeDates: {},
-ui: { mode: "home", view: "lecture-notes", lec: C.firstLec || "", review: "all", level: "full", sub: "notes", group: "", recall: false, qlec: "all", qsrc: "all", qstatus: "all", qlikely: "" },
+ui: { mode: "home", view: "lecture-notes", lec: C.firstLec || "", review: "all", level: LEVELS[0], sub: "notes", group: "", recall: false, qlec: "all", qsrc: "all", qstatus: "all", qlikely: "" },
 arcade: { best: {}, plays: {}, muted: false } };
 return { v: 1, seen: {}, streak: 0, bestStreak: 0, totalCorrect: 0, totalAnswered: 0, lecStats: {}, days: [], ach: {}, read: {},
-ui: { mode: "home", sub: "notes", lec: C.firstLec || "", level: "full", group: "", recall: false, qlec: "all", qsrc: "all", qstatus: "all", qlikely: "" },
+ui: { mode: "home", sub: "notes", lec: C.firstLec || "", level: LEVELS[0], group: "", recall: false, qlec: "all", qsrc: "all", qstatus: "all", qlikely: "" },
 arcade: { best: { sort: 0, board: 0, escape: 0, cloze: 0, smile: 0, cross: 0 }, plays: { sort: 0, board: 0, escape: 0, cloze: 0, smile: 0, cross: 0 }, muted: false, scope: "all", sortSet: "mix", snakeLec: "all", stackSet: "mix", matchSet: "mix", hangLec: "all", blastLec: "all", searchLec: "all", whackSet: "mix" } };
 }
 function loadState(){
@@ -1993,12 +2310,46 @@ function saveState(){ clearTimeout(saveT); saveT = setTimeout(saveNow, 250); }
 addEventListener("pagehide", saveNow);
 document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") saveNow(); });
 var AUDIO_OFF = false;
-var CORE = null, QS = null, QBY = {}, QBL = {}, LECS = [], LBY = {}, GROUPS = null, IDX = [], NOTES = null, STUDY = null, FIG = null, ARC = null;
+var CORE = null, QS = null, QBY = Object.create(null), QBL = Object.create(null), LECS = [], LBY = Object.create(null), GROUPS = null, IDX = [], NOTES = null, STUDY = null, FIG = null, ARC = null;
 var EXAM = null, EXAM_LECS = {}, REVIEW = {};
 var memo = {};
 function getJSON(name){
-return memo[name] || (memo[name] = fetch(BASE + name).then(function(r){ if (!r.ok) throw new Error(name + " " + r.status); return r.json(); })
+return memo[name] || (memo[name] = fetch(BASE + name).then(function(r){ if (!r.ok) throw new Error(name + " " + r.status); return STEPPED[name] ? r.text().then(function(t){ return parseSteps(t); }) : r.json(); })
 .catch(function(e){ delete memo[name]; throw e; }));
+}
+var STEPPED = { "notes.json": 1, "questions.json": 1, "variants.json": 1 };
+function parseSteps(text, pace){
+pace = pace || function(f){ setTimeout(f, 0); };
+var P = window.performance, now = P && P.now ? function(){ return P.now(); } : Date.now;
+return new Promise(function(done, fail){
+var at = 0, stack = [], root, have = false, KEY = /^"((?:[^"\\]|\\.)*)"\s*:\s*/;
+function put(v, k){
+var top = stack[stack.length - 1];
+if (!top) { if (have) throw 0; root = v; have = true; return; }
+if (Array.isArray(top.v)) { if (k !== null) throw 0; top.v.push(v); }
+else { if (k === null || k === "__proto__" || Object.prototype.hasOwnProperty.call(top.v, k)) throw 0; top.v[k] = v; }
+}
+function whole(){ try { done(JSON.parse(text)); } catch (e) { fail(e); } }
+function step(){
+var end = now() + 15;
+try {
+for (var first = at; at < text.length;) {
+if (at > first && now() > end) { pace(step); return; }
+var nl = text.indexOf("\n", at); if (nl < 0) nl = text.length;
+var t = text.slice(at, nl).trim(); at = nl + 1; if (!t) continue;
+if (t.charAt(t.length - 1) === ",") t = t.slice(0, -1);
+var k = null, top = stack[stack.length - 1], m = top && !Array.isArray(top.v) && KEY.exec(t);
+if (m) { k = JSON.parse('"' + m[1] + '"'); t = t.slice(m[0].length); }
+if (t === "{" || t === "[") { if (have && !stack.length) throw 0; stack.push({ v: t === "{" ? {} : [], k: k }); continue; }
+if ((t === "}" || t === "]") && k === null) { var c = stack.pop(); if (!c || (t === "]") !== Array.isArray(c.v)) throw 0; put(c.v, c.k); continue; }
+put(JSON.parse(t), k);
+}
+if (stack.length || !have) throw 0;
+} catch (e) { whole(); return; }
+done(root);
+}
+pace(step);
+});
 }
 function loadScript(src){
 return memo[src] || (memo[src] = new Promise(function(res, rej){
@@ -2021,10 +2372,14 @@ function isRead(id){ return !!(STATE.read || {})[id]; }
 function isExamLec(id){ return !!EXAM_LECS[id]; }
 function isReview(id){ return !!REVIEW[id]; }
 function hasReview(){ return Object.keys(REVIEW).length > 0; }
-function examOver(x){ var p = String(x.date).split("-").map(Number), t = String(x.closes || "23:59").split(":").map(Number); return Date.now() > new Date(p[0], p[1] - 1, p[2], t[0] || 0, t[1] || 0).getTime(); }
+function examOver(x){ if (!x.date) return false; var p = String(x.date).split("-").map(Number), t = String(x.closes || "23:59").split(":").map(Number); return Date.now() > new Date(p[0], p[1] - 1, p[2], t[0] || 0, t[1] || 0).getTime(); }
+function recURL(key){
+var f = !AUDIO_OFF && NOTES && NOTES.rec && Object.prototype.hasOwnProperty.call(NOTES.rec, key) ? NOTES.rec[key] : "";
+return f && NOTES.recBase ? NOTES.recBase + f + ".mp3" : "";
+}
 function setCore(c){
 AUDIO_OFF = c.audio === "off";
-if (AUDIO_OFF && c.podcast) { c = Object.assign({}, c); delete c.podcast; }
+if (c.podcast && (AUDIO_OFF || !c.podcast.src)) { c = Object.assign({}, c); delete c.podcast; }
 CORE = c; LECS = c.lectures || []; LECS.forEach(function(l){ LBY[l.id] = l; QBL[l.id] = []; });
 IDX = (c.index || []).map(function(r){ return { id: r[0], lec: r[1], likely: !!r[2], src: r[3] || "" }; });
 IDX.forEach(function(r){ (QBL[r.lec] = QBL[r.lec] || []).push(r); });
@@ -2043,9 +2398,64 @@ return getJSON("questions.json").then(function(q){
 if (!QS) {
 QS = q; QS.forEach(function(x){ QBY[x.id] = x; });
 exportQuestions();
+if (QS.some(function(x){ return [].concat(x.refs || []).some(function(r){ return !isURL(r); }); })) needFacts();
 }
 return QS;
 });
+}
+var FACTS = null, factsAsk = null;
+function isURL(r){ return /^https:\/\//.test(String(r || "")); }
+function needFacts(){
+return factsAsk || (factsAsk = getJSON("facts.json").then(function(f){ FACTS = factsOf(f); return FACTS; }, function(){ FACTS = {}; return FACTS; }));
+}
+function factsOf(f){
+var out = {}, src = function(s, k){ return s && isURL(s.url) ? { key: k, url: s.url, name: s.name || "", org: s.org || "", date: s.date || "" } : null; };
+if (!f || typeof f !== "object") return out;
+if (f.facts && f.sources && typeof f.facts === "object") Object.keys(f.facts).forEach(function(id){ out[id] = [].concat(f.facts[id] || []).map(function(k){ return src(f.sources[k], k); }).filter(Boolean); });
+else Object.keys(f).forEach(function(id){ var s = src(f[id], id); out[id] = s ? [s] : []; });
+return out;
+}
+function urlSource(u){
+var m = /^https:\/\/(?:www\.)?([^\/?#]+)[^#]*(?:#(.*))?$/.exec(u), at = m && m[2] || "";
+try { at = decodeURIComponent(at); } catch (e) {}
+return { key: u, url: u, name: m ? m[1] : u, org: "", date: "", at: at.length <= 32 ? at : "" };
+}
+function sourcesOf(refs){
+var seen = {}, out = [], wait = false;
+[].concat(refs || []).forEach(function(r){
+r = String(r || "").trim(); if (!r) return;
+var list = isURL(r) ? [urlSource(r)] : FACTS ? FACTS[r] || [] : (wait = true, []);
+list.forEach(function(s){ if (!seen[s.url]) { seen[s.url] = 1; out.push(s); } });
+});
+return { list: out, wait: wait };
+}
+function yearOf(d){ var m = /\b(19|20)\d\d\b/.exec(String(d || "")); return m ? m[0] : ""; }
+function srcChip(s, where){
+var short = s.org || s.name, y = yearOf(s.date), full = (s.name || short) + (y ? ", " + y : "") + (s.at ? ", " + s.at : "");
+return '<a class="src-chip" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" data-src="' + where + '" title="' + esc(full) + '" aria-label="Source: ' + esc(full) + ' (opens in a new tab)">' +
+"<span>" + esc(short) + "</span>" + (y ? ' <span class="num">' + y + "</span>" : "") + (s.at ? " <span>" + esc(s.at) + "</span>" : "") + "</a>";
+}
+function refsHTML(refs, where){
+var r = [].concat(refs || []).filter(Boolean); if (!r.length) return "";
+var S = sourcesOf(r);
+if (S.wait) { needFacts().then(fillRefs); return '<p class="src-chips" data-src-wait="' + esc(JSON.stringify(r)) + '" data-src-in="' + esc(where || "card") + '" hidden></p>'; }
+return S.list.length ? '<p class="src-chips"><span class="lab">' + (S.list.length > 1 ? "Sources" : "Source") + "</span>" + S.list.map(function(s){ return srcChip(s, where || "card"); }).join("") + "</p>" : "";
+}
+function fillRefs(){
+$$("[data-src-wait]").forEach(function(p){
+var r = []; try { r = JSON.parse(p.getAttribute("data-src-wait")); } catch (e) {}
+var html = refsHTML(r, p.getAttribute("data-src-in"));
+if (html) p.outerHTML = html; else p.parentNode.removeChild(p);
+});
+}
+function notesRefs(root){
+var els = $$("[data-ref]", root); if (!els.length) return;
+var draw = function(){ els.forEach(function(e){
+if (!e.isConnected || $(".src-refs", e)) return;
+var S = sourcesOf([e.getAttribute("data-ref")]);
+if (S.list.length) e.insertAdjacentHTML("beforeend", '<span class="src-refs" data-sh-noread>' + S.list.map(function(s){ return srcChip(s, "notes"); }).join("") + "</span>");
+}); };
+if (FACTS || els.every(function(e){ return isURL(e.getAttribute("data-ref")); })) draw(); else needFacts().then(draw);
 }
 var VARS = null;
 function needVariants(){
@@ -2078,12 +2488,100 @@ function needStudy(){ return getJSON("study.json").then(function(s){ STUDY = s; 
 function needFigures(){
 loadCss(BASE + "figures.css");
 if (CORE.pcases) loadCss(WIDGET + "cases.css");
-return Promise.all([loadScript(BASE + "figures.js"), CORE.pcases ? loadScript(WIDGET + "cases.js") : null]).then(function(){
-if (!FIG && window.SH_FIGURES) FIG = window.SH_FIGURES({ esc: esc, shuffled: shuffled, save: saveState, state: STATE });
+return Promise.all([loadScript(BASE + "figures.js"), CORE.pcases ? loadScript(WIDGET + "teeth.js").then(function(){ return loadScript(WIDGET + "cases.js"); }) : null]).then(function(){
+if (!FIG && window.SH_FIGURES) { FIG = window.SH_FIGURES({ esc: esc, shuffled: shuffled, save: saveState, state: STATE }); figZoomWrap(FIG); }
 return FIG;
 });
 }
-function needsFig(q){ return !!(q && (q.img || q.pimg || q.pcase)); }
+var FZ = null, fzT = 0;
+function figZoomWrap(F){
+if (!F || !F.ANIMA || F.ANIMA._fz) return;
+var m = F.ANIMA.mount; F.ANIMA._fz = 1;
+F.ANIMA.mount = function(root){ var r = m.apply(this, arguments); try { figZoomAdd(root); } catch (e) {} return r; };
+window.addEventListener("resize", function(){ clearTimeout(fzT); fzT = setTimeout(function(){ $$(".anima[data-fz]").forEach(figZoomFit); }, 200); });
+}
+function figZoomW(an){ var s = $(".am-svg svg", an), vb = s && s.viewBox && s.viewBox.baseVal; return vb && vb.width ? vb.width : 0; }
+function figZoomFit(an){
+var b = $(".hx-fz-btn", an), s = $(".am-svg svg", an), w = figZoomW(an);
+if (!b || !s || an.closest(".hx-figzoom")) return;
+var shown = s.getBoundingClientRect().width;
+b.hidden = !(w && shown && shown < w * 0.85);
+}
+function figZoomAdd(root){
+$$(".anima", root || document).forEach(function(an){
+var svg = $(".am-svg", an);
+if (!svg || an.hasAttribute("data-fz")) return;
+an.setAttribute("data-fz", "");
+var b = document.createElement("button"), t = $('[data-corner="title"]', an);
+b.type = "button"; b.className = "hx-fz-btn"; b.hidden = true;
+b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17M8.5 6v5M6 8.5h5"/></svg>Zoom';
+b.setAttribute("aria-label", "Zoom in on the figure" + (t ? ": " + t.textContent.trim() : ""));
+b.addEventListener("click", function(){ figZoomOpen(an, b); });
+svg.parentNode.insertBefore(b, svg.nextSibling);
+figZoomFit(an);
+});
+}
+function figZoomOpen(an, btn){
+if (FZ) figZoomClose();
+var w = figZoomW(an); if (!w) return;
+var t = $('[data-corner="title"]', an), ph = document.createComment("fz"), dlg = document.createElement("div");
+an.parentNode.insertBefore(ph, an);
+dlg.className = "hx-figzoom"; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true");
+dlg.setAttribute("aria-label", (t ? t.textContent.trim() : "Figure") + ", zoomed in");
+dlg.innerHTML = '<div class="hx-fz-bar"><span class="hx-fz-t"></span>' +
+'<button type="button" data-fz="out" aria-label="Zoom out">−</button><button type="button" data-fz="fit">Fit</button>' +
+'<button type="button" data-fz="in" aria-label="Zoom in">+</button><button type="button" data-fz="close" class="hx-fz-x">Close</button></div>' +
+'<div class="hx-fz-body"><p class="hx-fz-tip">Scroll the drawing sideways, or turn your phone.</p></div>';
+$(".hx-fz-t", dlg).textContent = t ? t.textContent.trim() : "";
+$(".hx-fz-body", dlg).appendChild(an);
+document.body.appendChild(dlg);
+document.documentElement.classList.add("hx-fz-open");
+var steps = [0, 1, 1.5, 2], i = 1;
+function set(k){
+i = Math.max(0, Math.min(steps.length - 1, k));
+an.style.setProperty("--fz-w", steps[i] ? Math.round(w * steps[i]) + "px" : "100%");
+$('[data-fz="out"]', dlg).disabled = i === 0; $('[data-fz="in"]', dlg).disabled = i === steps.length - 1;
+$('[data-fz="fit"]', dlg).setAttribute("aria-pressed", i === 0 ? "true" : "false");
+}
+set(1);
+function key(e){
+if (e.key === "Escape") { e.preventDefault(); figZoomClose(); return; }
+if (e.key !== "Tab") return;
+var f = $$('button:not([disabled]), input, select, a[href], [tabindex]:not([tabindex="-1"])', dlg).filter(function(x){ return x.offsetParent !== null; });
+if (!f.length) return;
+if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+}
+dlg.addEventListener("click", function(e){
+var c = e.target.closest && e.target.closest("[data-fz]"); if (!c || !dlg.contains(c)) return;
+var k = c.getAttribute("data-fz");
+if (k === "close") figZoomClose(); else if (k === "in") set(i + 1); else if (k === "out") set(i - 1); else if (k === "fit") set(0);
+});
+document.addEventListener("keydown", key, true);
+FZ = { an: an, ph: ph, dlg: dlg, btn: btn, key: key };
+$('[data-fz="close"]', dlg).focus();
+track("fig-zoom:" + (an.getAttribute("data-anima") || "figure"));
+}
+function figZoomClose(){
+if (!FZ) return;
+var z = FZ; FZ = null;
+document.removeEventListener("keydown", z.key, true);
+z.an.style.removeProperty("--fz-w");
+var p = $(".iso-plate", z.an); if (p) p.scrollLeft = 0;
+if (z.ph.parentNode) z.ph.parentNode.replaceChild(z.an, z.ph);
+if (z.dlg.parentNode) z.dlg.parentNode.removeChild(z.dlg);
+document.documentElement.classList.remove("hx-fz-open");
+if (z.btn && z.btn.isConnected) z.btn.focus({ preventScroll: true });
+}
+var CASEBY = null, CASEOF = null;
+function caseBy(id){
+if (!CORE || !Array.isArray(CORE.cases) || !id) return null;
+if (CASEOF !== CORE) { CASEOF = CORE; CASEBY = {}; CORE.cases.forEach(function(c){ if (c && c.id) CASEBY[c.id] = c; }); }
+return CASEBY[id] || null;
+}
+function hasCases(){ return !!(CORE && Array.isArray(CORE.cases) && CORE.cases.length); }
+function caseFig(q){ var c = q && q.case ? caseBy(q.case) : null; return !!(c && (c.pcase || (c.stim && c.stim.length))); }
+function needsFig(q){ return !!(q && (q.img || q.pimg || q.pcase || caseFig(q))); }
 var VIEWS = [["home", "Home"], ["notes", "Notes"], ["questions", "Questions"], ["more", "More"]];
 var shell = null, view = "", sub = "";
 function buildShell(){
@@ -2112,8 +2610,7 @@ return '<a class="hx-tab" href="#' + v[0] + '" data-mode="' + v[0] + '">' + icon
 document.body.appendChild(shell);
 shell.addEventListener("click", function(e){
 if (!e.target.closest("[data-search-open]")) return;
-var p = document.getElementById("shstat-search-pill");
-if (p) { p.click(); track("bar:search"); } else toast("Search is still loading. Try again in a moment.", "wait");
+if (window.shWidgetPanel) { window.shWidgetPanel("search"); track("bar:search"); } else toast("Search is still loading. Try again in a moment.", "wait");
 });
 HX.paintMeters();
 }
@@ -2168,10 +2665,11 @@ if (!keep) window.scrollTo(0, 0);
 window.addEventListener("hashchange", function(){ route(); window.scrollTo(0, 0); });
 function section(){
 if (view === "home") return "home/dashboard";
-if (view === "notes") return "compendium/notes";
+if (view === "notes") return /\/sheet$/.test(sub) ? "compendium/cram/sheet" : "compendium/notes";
 if (view === "questions") {
-var p = HX.presetOf(), how = p !== "mock" && HX.qview ? HX.qview() : "questions";
+var p = HX.presetOf(), how = p !== "mock" && p !== "cases" && HX.qview ? HX.qview() : "questions";
 if (how === "learn" || how === "cards") return "compendium/" + how;
+if (p === "cases") return "compendium/bank/cases";
 return "compendium/" + (p === "mock" ? "mock" : p === "weak" ? "weak" : p === "drill" ? "drill" : p === "misses" ? "misses" : "bank");
 }
 if (view === "more") {
@@ -2182,10 +2680,12 @@ return "more/" + (sub || "menu");
 }
 return view;
 }
+function undated(){ return !!EXAM && !EXAM.date; }
 function examStart(){ return EXAM && EXAM.time ? new Date(EXAM.date + "T" + EXAM.time + ":00") : EXAM ? new Date(EXAM.date + "T00:00:00") : null; }
 function examEnd(){ return EXAM && EXAM.closes ? new Date(EXAM.date + "T" + EXAM.closes + ":00") : EXAM ? new Date(EXAM.date + "T23:59:00") : null; }
 function countHTML(){
 if (!EXAM) return '<p class="count"><b>Soon</b><span>the countdown starts once the date is set</span></p>';
+if (undated()) return '<p class="count is-undated"><b>' + esc(CORE.examNote || EXAM.label || "The exam") + "</b><span>Dates aren't announced yet</span></p>";
 var now = new Date(), s = examStart(), e = examEnd(), d = calDays(EXAM.date);
 if (now >= e) return '<p class="count"><b>Done</b><span>Tell the class how it went with Check in on the dashboard.</span></p>';
 if (now >= s) return '<p class="count is-live"><b>On now</b><span>Good luck! It closes at ' + esc(timeLabel(EXAM.closes)) + ".</span></p>";
@@ -2210,26 +2710,51 @@ var all = {}; try { all = JSON.parse(ls("sh_srs_" + HUB) || "{}") || {}; } catch
 var y = day(-1); return Object.keys(all).filter(function(id){ var r = all[id]; return r && r.t === y && !r.b && QBL[(IDX.filter(function(x){ return x.id === id; })[0] || {}).lec]; });
 }
 var homeTimer = 0;
-function renderHome(el){
-clearInterval(homeTimer);
+function wireHome(root){
+$$("[data-cardsdue]", root).forEach(function(a){ a.addEventListener("click", function(){ HX.bankReset(); HX.bankSearch = ""; STATE.ui.qview = "cards"; saveState(); track("home:cards-due"); }); });
+$$("[data-home-practice]", root).forEach(function(a){ a.addEventListener("click", function(){ var ex = LECS.filter(function(l){ return isExamLec(l.id); }).map(function(l){ return l.id; }); HX.bankReset(); STATE.ui.qlec = ex.length ? HX.lecValue(ex) : "all"; STATE.ui.qstatus = "unseen"; HX.bankSearch = ""; saveState(); }); });
+}
+var HOME_HP = null, HP = null;
+function hp(k, html){ if (HP) HP[k] = html; return html; }
+function refreshHome(el){
+var page = el && el.firstElementChild, was = HOME_HP;
+if (!was || !page || page !== was.page) return route();
+renderHome(el, function(){
+var next = HOME_HP, keys = Object.keys(next.parts), live = {};
+if (keys.join("|") !== Object.keys(was.parts).join("|")) { HOME_HP = null; route(); return; }
+next.page = page;
+var changed = keys.filter(function(k){ return next.parts[k] !== was.parts[k]; });
+if (!changed.length) return;
+var t = document.createElement("template"), made = {};
+t.innerHTML = changed.map(function(k){ return next.parts[k]; }).join("");
+$$("[data-hp]", t.content).forEach(function(n){ made[n.getAttribute("data-hp")] = n; });
+$$("[data-hp]", page).forEach(function(n){ live[n.getAttribute("data-hp")] = n; });
+changed.forEach(function(k){ var o = live[k], n = made[k]; if (!o || !n) return; o.replaceWith(n); wireHome(n); });
+});
+}
+function renderHome(el, redraw){
+if (!redraw) clearInterval(homeTimer);
+HP = {};
 var X = Object.assign({}, C.home || {}, ((C.home || {}).byExam || {})[EXAM && EXAM.id] || {}), rows = LECS.map(lecProgress), fin = rows.filter(function(r){ return isExamLec(r.l.id); });
 var total = fin.reduce(function(n, r){ return n + r.total; }, 0), right = fin.reduce(function(n, r){ return n + r.right; }, 0);
 var left = IDX.filter(function(q){ return !ansOf(q.id) && isExamLec(q.lec); }).length;
-var cont = LBY[STATE.ui.lec] || LECS[0], d = EXAM ? calDays(EXAM.date) : null, M = AH.masthead || { body: "", label: "" };
+var cont = LBY[STATE.ui.lec] || LECS[0], d = EXAM && EXAM.date ? calDays(EXAM.date) : null, M = AH.masthead || { body: "", label: "" };
 var mis = srsMisses().length, examWeek = d !== null && d >= 0 && d <= 7;
-var pod = CORE.podcast;
+var when = X.when || (EXAM && EXAM.date ? dateLabel(EXAM.date, { weekday: "long", month: "long", day: "numeric" }) + (EXAM.time ? " · " + timeLabel(EXAM.time) + (EXAM.closes ? " to " + timeLabel(EXAM.closes) : "") : "") : "");
+var pod = CORE.podcast, today = HX.todayPanel();
 var q = function(href, ic, title, sub, cls){ return '<a class="ql' + (cls ? " " + cls : "") + '" href="' + href + '"' + (cls === "is-primary" ? " data-home-practice" : "") + ">" + icon(ic, 22) + "<span><b>" + esc(title) + "</b><small>" + esc(sub) + "</small></span></a>"; };
 var html = '<div class="hx-page home">' +
 '<div class="home-top">' +
 '<figure class="mast">' + img(M.body, M.label, "", "0 0 600 200") + "</figure>" +
 '<div class="examcard">' +
-'<p class="exam-when">' + esc(X.when || (EXAM ? dateLabel(EXAM.date, { weekday: "long", month: "long", day: "numeric" }) + (EXAM.time ? " · " + timeLabel(EXAM.time) + (EXAM.closes ? " to " + timeLabel(EXAM.closes) : "") : "") : "")) + "</p>" +
+(when ? '<p class="exam-when">' + esc(when) + "</p>" : "") +
 "<h1>" + esc(X.title || C.name) + "</h1>" +
 '<div id="hxCount">' + countHTML() + "</div>" +
 '<p class="live-line" data-liveline></p>' +
 (X.chips ? '<p class="exam-facts">' + X.chips.map(esc).join(" · ") + "</p>" : "") +
 "</div>" +
-'<nav class="quick' + (pod ? " has-pod" : "") + '" aria-label="Start studying">' +
+(CORE.video && (CORE.video.parts || []).length ? hp("video", vidCardHTML(CORE.video)) : "") +
+hp("quick", '<nav class="quick' + (pod ? " has-pod" : "") + '" aria-label="Start studying" data-hp="quick">' +
 q("#questions", "questions", "Practice questions", pl(left, "question") + " for the exam you haven't tried", "is-primary") +
 q("#questions/drill", "drill", "Daily drill", "Misses and high-yield, a few minutes") +
 q("#notes/" + esc(cont.id), "notes", "Notes", lecLabel(cont) + " " + shortTitle(cont)) +
@@ -2237,25 +2762,30 @@ q("#questions/mock", "mock", "Mock exam", pl(HX.mockTotal(), "question") + ", ti
 q("#more/hints", "hints", hintsName(), courses() ? "What each course stressed most" : "What " + (X.prof || "the professor") + " said to know") +
 q("#more/cram", "cram", "Cram sheet", "Every lecture on one page") +
 (pod ? podMiniHTML(pod) : "") +
-"</nav>" +
-(X.links && X.links.length ? '<nav class="quick-more" aria-label="More to do">' + X.links.map(function(l){ return q(l.href, l.icon || "arcade", l.title, l.sub || "", "ql-wide"); }).join("") + "</nav>" : "") +
+"</nav>") +
+(X.links && X.links.filter(linkOn).length ? '<nav class="quick-more" aria-label="More to do">' + X.links.filter(linkOn).map(function(l){ return q(l.href, l.icon || "arcade", l.title, l.sub || "", "ql-wide"); }).join("") + "</nav>" : "") +
 "</div>" +
+'<div class="eve-slot" data-eveslot hidden></div>' +
 (X.notice ? '<p class="notice">' + icon("notes", 20) + "<span><b>" + esc(X.notice[0]) + "</b> " + esc(X.notice[1]) + "</span></p>" : "") +
 '<div class="home-grid">' +
-'<section class="panel next" aria-labelledby="hnH"><h2 id="hnH">Where to next</h2>' + nextHTML(rows, mis, examWeek) + "</section>" +
-HX.todayPanel() +
-'<section class="panel lecs" aria-labelledby="hlH"><h2 id="hlH">Your progress by lecture</h2><p class="note">How much of each lecture\'s bank you\'ve tried; the solid part is right on your latest try. ' + right + " of " + total + " for the exam right so far.</p>" + lecsHTML(fin.concat(rows.filter(function(r){ return !isExamLec(r.l.id); }))) + "</section>" +
-'<div class="home-side">' +
+hp("next", '<section class="panel next" aria-labelledby="hnH" data-hp="next"><h2 id="hnH">Where to next</h2>' + nextHTML(rows, mis, examWeek) + "</section>") +
+today +
+'<section class="panel lecs' + ((CORE.courseDates || []).length ? "" : " is-wide") + '" aria-labelledby="hlH"><h2 id="hlH">Your progress by lecture</h2>' + hp("lecs-note", '<p class="note" data-hp="lecs-note">How much of each lecture\'s bank you\'ve tried; the solid part is right on your latest try. ' + right + " of " + total + " for the exam right so far.</p>") + lecsHTML(fin.concat(rows.filter(function(r){ return !isExamLec(r.l.id); }))) + "</section>" +
+((CORE.courseDates || []).length ? '<div class="home-side">' +
 '<section class="panel" aria-labelledby="htH"><h2 id="htH">Course timeline</h2>' + timelineHTML() + "</section>" +
-"</div>" +
+"</div>" : "") +
 "</div></div>";
-el.innerHTML = html;
-$$("[data-cardsdue]", el).forEach(function(a){ a.addEventListener("click", function(){ HX.bankReset(); HX.bankSearch = ""; STATE.ui.qview = "cards"; saveState(); track("home:cards-due"); }); });
-$$("[data-home-practice]", el).forEach(function(a){ a.addEventListener("click", function(){ var ex = LECS.filter(function(l){ return isExamLec(l.id); }).map(function(l){ return l.id; }); HX.bankReset(); STATE.ui.qlec = ex.length ? HX.lecValue(ex) : "all"; STATE.ui.qstatus = "unseen"; HX.bankSearch = ""; saveState(); }); });
+HOME_HP = { parts: HP, page: null }; HP = null;
+if (redraw) return redraw();
+el.innerHTML = html; HOME_HP.page = el.firstElementChild;
+var tp = $("[data-today]", el); if (tp) tp._hxH = today;
+wireHome(el);
 paintLive();
+if (window.shEggs && window.shEggs.eveSlot) window.shEggs.eveSlot();
 homeTimer = setInterval(function(){ var c = $("#hxCount"); if (!c || !c.isConnected || view !== "home") { clearInterval(homeTimer); return; } c.innerHTML = countHTML(); }, 30000);
 tip(el, "home", "Your daily goal is the ring in the bar: " + HX.goal() + " questions a day. The flame counts the days in a row you study. Change the goal in More, Settings.");
 }
+function linkOn(l){ return l.href !== "#more/video" || !!(CORE.video && (CORE.video.parts || []).length); }
 function cardsDue(){
 var c = STATE.cards, now = Date.now(), n = 0;
 if (!c || typeof c !== "object") return 0;
@@ -2285,9 +2815,9 @@ if (grp !== last) {
 var gt = GROUPS ? (GROUPS.filter(function(g){ return g.id === grp; })[0] || {}).title || "" : grp === "on" ? (X.onExam || "On the exam") : (X.offExam || "Earlier lectures");
 head = '<li class="grp' + (GROUPS ? " grp-c" : "") + '">' + esc(gt) + "</li>"; last = grp;
 }
-return head + '<li class="' + lc(r.l.id).trim() + '">' + lecBadge(r.l, "lb-s") + '<div class="lr-main"><p><b><span class="sr">' + esc(lecLabel(r.l)) + " · </span>" + esc(shortTitle(r.l)) + "</b>" + (isRead(r.l.id) ? ' <span class="read-tag">' + icon("check", 14) + "Notes done</span>" : "") + '</p><span class="bar" role="img" aria-label="' + r.tried + " of " + r.total + " tried, " + r.right + ' right"><i class="tried" style="width:' + tw + '%"></i><i class="right" style="width:' + rw + '%"></i></span>' +
+return head + hp("lec:" + r.l.id, '<li class="' + lc(r.l.id).trim() + '" data-hp="lec:' + esc(r.l.id) + '">' + lecBadge(r.l, "lb-s") + '<div class="lr-main"><p><b><span class="sr">' + esc(lecLabel(r.l)) + " · </span>" + esc(shortTitle(r.l)) + "</b>" + (isRead(r.l.id) ? ' <span class="read-tag">' + icon("check", 14) + "Notes done</span>" : "") + '</p><span class="bar" role="img" aria-label="' + r.tried + " of " + r.total + " tried, " + r.right + ' right"><i class="tried" style="width:' + tw + '%"></i><i class="right" style="width:' + rw + '%"></i></span>' +
 '<p class="note num">' + r.tried + " of " + r.total + " tried" + (r.pct !== null ? " · " + r.pct + "% of answers right" : "") + "</p></div>" +
-'<span class="lr-acts"><a class="btn btn-text" href="#notes/' + esc(r.l.id) + '" aria-label="Notes for ' + esc(lecLabel(r.l)) + (isRead(r.l.id) ? ", done" : "") + '">Notes</a><a class="btn btn-text" href="#questions" data-lecq="' + esc(r.l.id) + '" aria-label="Questions for ' + esc(lecLabel(r.l)) + '">Questions</a></span></li>';
+'<span class="lr-acts"><a class="btn btn-text" href="#notes/' + esc(r.l.id) + '" aria-label="Notes for ' + esc(lecLabel(r.l)) + (isRead(r.l.id) ? ", done" : "") + '">Notes</a><a class="btn btn-text" href="#questions" data-lecq="' + esc(r.l.id) + '" aria-label="Questions for ' + esc(lecLabel(r.l)) + '">Questions</a></span></li>');
 }).join("") + "</ul>";
 }
 function timelineHTML(){
@@ -2298,6 +2828,22 @@ return '<li class="tl-' + when + (e.kind ? " tl-" + e.kind : "") + '"><span clas
 }).join("") + "</ol>";
 }
 var POD_COL = { tint: "#F2C94C", light: "#FFFFFF", line: "#F2C94C" };
+function vidCardHTML(V){
+var parts = V.parts || [], base = String(V.base || "").replace(/\/?$/, "/");
+var secs = parts.reduce(function(n, p){ return n + (p.dur || 0); }, 0), min = Math.round(secs / 60);
+var courses = parts.filter(function(p){ return p.id !== "intro" && p.id !== "signoff"; }).length;
+var was = null; try { was = JSON.parse(localStorage.getItem("sh_video:" + HUB) || "null"); } catch (e) {}
+var at = was && parts[was.i] && (was.i > 0 || was.t > 5) ? parts[was.i] : null;
+var mmss = function(s){ s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+var guide = V.sheet ? '<a class="vc-btn vc-alt" href="#more/video/sheet" data-vc="sheet">' + icon("notes", 18) + "Study guide</a>" : "";
+return '<div class="vidcard" data-hp="video">' +
+'<a class="vc-art" href="#more/video" tabindex="-1" aria-hidden="true"><img src="' + esc(base + parts[0].file + ".jpg") + '" alt="" decoding="async"><span class="vc-play">' + icon("play", 34) + "</span>" +
+'<span class="vc-len num">' + (min >= 55 && min <= 75 ? "About an hour" : min + " min") + "</span></a>" +
+'<span class="vc-text"><span class="vc-new">New · Video</span><b class="vc-title">' + esc(V.title || "Video") + "</b>" +
+'<span class="vc-sub">Timmy\'s video review of all ' + courses + " courses: the high-yield points with diagrams, the memory tricks, and a lightning round at the end of each.</span>" +
+'<span class="vc-meta">' + pl(parts.length, "chapter") + " · pick a course or watch straight through · captions</span>" +
+'<span class="vc-btns"><a class="vc-btn" href="#more/video">' + icon("play", 18) + (at ? "Resume: " + esc(at.title) + (was.t > 5 ? " at " + mmss(was.t) : "") : "Watch") + "</a>" + guide + "</span></span></div>";
+}
 function podMiniHTML(pod){
 var min = pod.duration ? Math.round(pod.duration / 60) : 0;
 var G = window.shGame, mins = pod.duration ? Math.ceil(pod.duration / 60) : 0, earn = mins && G && G.live && G.live() ? '<span class="pm-earn">Up to +' + fmt(mins * 10 + 100) + " XP and " + fmt(mins * 5 + 100) + " crowns</span>" : "";
@@ -2307,11 +2853,18 @@ return '<a class="ql ql-pod" href="#more/timmy">' +
 '<span class="pm-art" aria-hidden="true">' + spot("notes", POD_COL, "pm-notes") + spot("timmyTime", POD_COL, "pm-timmy") + "</span></a>";
 }
 function renderNotes(el, s){
-var lec = LBY[s] || LBY[STATE.ui.lec] || LECS[0];
+var bits = String(s || "").split("/"), lec = LBY[bits[0]] || LBY[STATE.ui.lec] || LECS[0], sheet = bits[1] === "sheet";
 if (s !== "guide") { STATE.ui.lec = lec.id; saveState(); }
 el.innerHTML = '<div class="hx-page notes"><p class="note loading">Loading the notes…</p></div>';
-Promise.all([needNotes(), needStudy(), needQuestions()]).then(needGuide).then(function(){ if (s === "guide" && GD) GD.draw(el); else drawNotes(el, lec); }).catch(function(){ el.innerHTML = offlineHTML("the notes"); });
+Promise.all([needNotes(), needStudy(), needQuestions()]).then(needGuide).then(function(){
+if (sheet) return needSheet().then(function(){ SHT.draw(el, lec); }, function(){ el.innerHTML = offlineHTML("this lecture's sheet"); });
+if (s === "guide" && GD) GD.draw(el); else drawNotes(el, lec);
+}).catch(function(){ el.innerHTML = offlineHTML("the notes"); });
 }
+var SHT = null;
+function needSheet(){ return SHT ? SHT.ready : loadScript(WIDGET + "sheet.js").then(function(){ SHT = window.SH_SHEET(HX); return SHT.ready; }); }
+function hasSheet(id){ return !!(((STUDY || {}).cram || {})[id] || []).length || (CORE.likelyTopics || []).some(function(t){ return t.lec === id; }); }
+function sheetBtn(id, where, cls){ return hasSheet(id) ? '<a class="btn' + (cls ? " " + cls : "") + '" href="#notes/' + esc(id) + '/sheet" data-sheet-open="' + where + '">' + icon("cram", 18) + "One-page sheet</a>" : ""; }
 var GD = null;
 function needGuide(){ return GD || !(STUDY.guide || []).length ? 0 : loadScript(WIDGET + "guide.js").then(function(){ GD = window.SH_GUIDE(HX); return GD.ready; }).catch(function(){}); }
 function offlineHTML(what){ return '<div class="hx-page"><h1>Not loaded yet</h1><p>Couldn\'t load ' + esc(what) + '. Check your connection, then <a href="">reload</a>.</p></div>'; }
@@ -2326,17 +2879,17 @@ return '<li class="grp grp-on grp-c"><b>' + esc(x.g.title) + "</b><span>" + esc(
 }) : groups.map(function(g){
 var on = g[0] === "on";
 return '<li class="grp grp-' + g[0] + '"><b>' + esc(on ? (X.onExam || "On the exam") : (X.offExam || "Earlier lectures")) + "</b><span>" +
-esc(on ? (EXAM ? (EXAM.label || "The exam") + ", " + dateLabel(EXAM.date, { weekday: "long", month: "long", day: "numeric" }) : "") : (X.offNote || "For review")) + "</span></li>" + g[1].map(function(l){ return lecItemHTML(l, !onGuide && l.id === lec.id); }).join("");
+esc(on ? (EXAM ? (EXAM.date ? (EXAM.label || "The exam") + ", " + dateLabel(EXAM.date, { weekday: "long", month: "long", day: "numeric" }) : CORE.examNote || (EXAM.label || "The exam") + ", date not announced yet") : "") : (X.offNote || "For review")) + "</span></li>" + g[1].map(function(l){ return lecItemHTML(l, !onGuide && l.id === lec.id); }).join("");
 })).join("") + "</ul></nav>";
 }
 function drawNotes(el, lec){
 if (view !== "notes") return;
-var X = C.notes || {}, hasPlain = !!(NOTES.plain || {})[lec.id], hasHy = !!(NOTES.hy || {})[lec.id];
+var X = C.notes || {}, hasPlain = !!(NOTES.plain || {})[lec.id], hasHy = !hyOff() && !!(NOTES.hy || {})[lec.id], has = { full: true, plain: hasPlain, hy: hasHy };
 var level = hasPlain && STATE.ui.level === "plain" ? "plain" : hasHy && STATE.ui.level === "hy" ? "hy" : "full", hy = level === "hy";
 var text = (level === "plain" ? NOTES.plain : hy ? NOTES.hy : NOTES.full)[lec.id], nq = (QBL[lec.id] || []).length;
 var nTopics = hy ? (CORE.likelyTopics || []).filter(function(t){ return t.lec === lec.id; }).length : 0;
 var nLikely = (QBL[lec.id] || []).filter(function(r){ return r.likely; }).length;
-var mp3 = AUDIO_OFF ? "" : !hy ? ASSETS + "audio/" + lec.id + "-" + level + ".mp3" : (NOTES.hyAudio || []).indexOf(lec.id) >= 0 ? ASSETS + "audio/" + lec.id + "-hy.mp3" : "";
+var mp3 = recURL(lec.id + "-" + level);
 var list = lecListHTML(lec);
 var sub = String(lec.title).split(":").slice(1).join(":").trim();
 var group = (STUDY.review || []).filter(function(g){ return g.lec === lec.id; })[0];
@@ -2347,16 +2900,15 @@ var art = '<article class="reading' + lc(lec.id) + '" id="lec-' + esc(lec.id) + 
 '<div class="toolbar" role="toolbar" aria-label="Notes tools">' +
 (text ? '<button type="button" class="btn sh-tts-btn" id="sh-tts-btn"' + (mp3 ? ' data-sh-tts-audio="1"' : ' title="Read aloud in your device\'s voice"') + ' aria-label="Listen to these notes">' + icon("listen", 18) + '<span class="sh-tts-label-play">Listen</span><span class="sh-tts-label-pause">Pause</span></button>' +
 followBtn() : "") +
-(hasPlain || hasHy ? '<span class="seg" role="group" aria-label="Reading level"><button type="button" data-level="full" aria-pressed="' + (level === "full") + '">As taught</button>' +
-(hasPlain ? '<button type="button" data-level="plain" aria-pressed="' + (level === "plain") + '">Plain English</button>' : "") +
-(hasHy ? '<button type="button" data-level="hy" aria-pressed="' + hy + '">High yield</button>' : "") + "</span>" : "") +
+(hasPlain || hasHy ? '<span class="seg" role="group" aria-label="Reading level">' + LEVELS.filter(function(k){ return has[k]; }).map(function(k){ return '<button type="button" data-level="' + k + '" aria-pressed="' + (level === k) + '">' + esc(levelName(k)) + "</button>"; }).join("") + "</span>" : "") +
 foldBtn() +
 '<button type="button" class="btn" data-mmap aria-expanded="false">' + icon("mindmap", 18) + "Mind map</button>" +
+sheetBtn(lec.id, "notes") +
 '<button type="button" class="btn btn-text" data-report-notes>' + icon("report", 18) + "Report a mistake</button>" +
 '<span class="note tool-tip">' + icon("highlight", 18) + "Select text to highlight it</span>" +
 "</div>" +
 '<div class="mmap" hidden></div>' +
-(hy ? '<p class="note hy-intro">' + icon("hints", 18) + "<span>" + (courses() ? "Only what the courses stressed most: " + pl(nTopics, "high-yield topic") : "Only what's most likely on the exam: " + pl(nTopics, "predicted topic")) + ", strongest evidence first, each with the part of the notes that teaches it. <b>As taught</b> has everything.</span></p>" : "") +
+(hy ? '<p class="note hy-intro">' + icon("hints", 18) + "<span>" + (courses() ? "Only what the courses stressed most: " + pl(nTopics, "high-yield topic") : "Only what's most likely on the exam: " + pl(nTopics, "predicted topic")) + ", strongest evidence first, each with the part of the notes that teaches it. <b>" + esc(levelName("full")) + "</b> has everything.</span></p>" : "") +
 '<div class="reading-prose' + (hy ? " hy" : "") + '">' + (text || "<p>Notes coming soon.</p>") + "</div>" +
 '<section class="lec-figs" hidden aria-labelledby="lfH"><h2 id="lfH">Diagrams</h2><div class="fig-grid"></div></section>' +
 (group && !hy ? '<section class="charts" aria-labelledby="lcH"><h2 id="lcH">Charts for this lecture</h2><p class="note">' + esc(group.blurb || "") + "</p>" + group.sections.map(function(sec, i){ return (sec.part ? '<h3 class="part">' + esc(sec.part) + "</h3>" : "") + sectionHTML(sec); }).join("") + "</section>" : "") +
@@ -2369,8 +2921,10 @@ footNavHTML(lec) +
 "</article>";
 el.innerHTML = '<div class="hx-page notes"><div class="notes-grid">' + list + art + "</div></div>";
 var prose = $(".reading-prose", el), needF = (CORE.figByLec || {})[lec.id] && CORE.figByLec[lec.id].length;
+practiceSections(prose, lec);
 foldTopics(prose, lec, el);
-if (needF || (group && !hy)) needFigures().then(function(){ if (!prose.isConnected) return; placeFigs(prose, lec.id, hy ? "full" : level, hy ? null : $(".lec-figs", el)); $$(".charts [data-figs]", el).forEach(function(b){ b.innerHTML = b.getAttribute("data-figs").split(",").map(figCardHTML).join(""); }); try { FIG.wireCuspMaps(el); FIG.ANIMA.mount(el); } catch (e) {} }).catch(function(){});
+notesRefs(prose);
+if (needF || (group && !hy && C.figures !== false)) needFigures().then(function(){ if (!prose.isConnected) return; placeFigs(prose, lec.id, hy ? "full" : level, hy ? null : $(".lec-figs", el)); $$(".charts [data-figs]", el).forEach(function(b){ b.innerHTML = b.getAttribute("data-figs").split(",").map(figCardHTML).join(""); }); try { FIG.wireCuspMaps(el); FIG.ANIMA.mount(el); } catch (e) {} }).catch(function(){});
 checkYourself($("[data-check]", el), lec);
 $$("[data-level]", el).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.level = b.getAttribute("data-level"); saveState(); track("notes:level=" + STATE.ui.level); drawNotes(el, lec); }); });
 wireLecPick(el);
@@ -2389,6 +2943,24 @@ $$("[data-lecnav]", el).forEach(function(a){ a.addEventListener("click", functio
 wireLecLinks(el);
 wireRead(el, lec, hy);
 tip(el, "notes", "Select any words in the notes to highlight them; they stay on this device.", $(".reading > .toolbar", el));
+}
+function practiceSections(prose, lec){
+var n = {};
+(QBL[lec.id] || []).forEach(function(r){ var q = QBY[r.id]; if (q && q.sec) n[q.sec] = (n[q.sec] || 0) + 1; });
+if (!Object.keys(n).length) return;
+$$("section[id], h2[id], h3[id], h4[id]", prose).forEach(function(x){
+if (!n[x.id]) return;
+var h = /^H[2-4]$/.test(x.tagName) ? x : x.querySelector("h2, h3, h4"), t = h ? h.textContent.replace(/\s+/g, " ").trim() : "";
+var b = '<p class="sec-prac" data-sh-noread><a class="btn" href="#questions" data-secq="' + esc(x.id) + '" data-sect="' + esc(t) + '">' + icon("questions", 18) + "Practice this section (" + n[x.id] + ")</a></p>";
+if (!h || x !== h) { x.insertAdjacentHTML("beforeend", b); return; }
+var lv = +x.tagName.charAt(1), y = x.nextElementSibling;
+while (y && !(/^H[1-6]$/.test(y.tagName) && +y.tagName.charAt(1) <= lv)) y = y.nextElementSibling;
+if (y) y.insertAdjacentHTML("beforebegin", b); else x.parentNode.insertAdjacentHTML("beforeend", b);
+});
+$$("[data-secq]", prose).forEach(function(a){ a.addEventListener("click", function(){
+var U = STATE.ui; U.qset = ""; U.qlec = lec.id; U.qsec = a.getAttribute("data-secq"); U.qsecT = a.getAttribute("data-sect"); U.qE1auto = false;
+U.qstatus = "all"; U.qlikely = ""; U.qfmt = "all"; U.qsrc = "all"; HX.bankSearch = ""; saveState(); track("notes:practice-section");
+}); });
 }
 var FOLD = "sh_fold:" + HUB, FOLDS = null;
 function foldGet(){ try { var v = JSON.parse(ls(FOLD) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
@@ -2676,7 +3248,7 @@ G.ask("notes_start_v2", { p_visitor: ls("sh_visitor_id"), p_hub: HUB, p_lec: lec
 }
 setInterval(function(){
 var r = READ, now = Date.now(); if (!r) return;
-if (view === "notes" && STATE.ui.lec === r.lec && document.visibilityState === "visible") r.active += Math.min(now - r.last, 6000);
+if (view === "notes" && !/\/sheet$/.test(sub) && STATE.ui.lec === r.lec && document.visibilityState === "visible") r.active += Math.min(now - r.last, 6000);
 r.last = now;
 if (r.wait && r.active >= r.need && isRead(r.lec)) { if (LBY[r.lec]) readClaim(LBY[r.lec]); }
 }, 5000);
@@ -2811,17 +3383,19 @@ var need = pick.some(needsFig);
 (need ? needFigures() : Promise.resolve()).then(function(){ if (!host.isConnected) return; pick.forEach(function(q){ host.appendChild(HX.card(q, { ctx: "check" })); }); });
 }
 function wireLecLinks(el){
-$$("[data-lecq]", el).forEach(function(a){ a.addEventListener("click", function(){ var lk = a.hasAttribute("data-lqlk") ? a.getAttribute("data-lqlk") || "likely" : ""; STATE.ui.qset = ""; STATE.ui.qlec = a.getAttribute("data-lecq"); STATE.ui.qstatus = "all"; STATE.ui.qlikely = lk; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; saveState(); track("notes:practice" + (lk ? "-" + lk : "")); }); });
+$$("[data-lecq]", el).forEach(function(a){ a.addEventListener("click", function(){ var lk = a.hasAttribute("data-lqlk") ? a.getAttribute("data-lqlk") || "likely" : ""; STATE.ui.qset = ""; STATE.ui.qlec = a.getAttribute("data-lecq"); STATE.ui.qstatus = "all"; STATE.ui.qlikely = lk; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; saveState(); track("notes:practice" + (lk ? "-" + lk : "")); }); });
 $$("[data-cram]", el).forEach(function(a){ a.addEventListener("click", function(){ setTimeout(function(){ var c = document.getElementById("cram-" + a.getAttribute("data-cram")); if (c) c.scrollIntoView({ block: "start" }); }, 80); }); });
 }
 function courses(){ return !!(CORE && CORE.hintsFrom === "courses"); }
 function hintsName(){ return courses() ? "High-yield points" : "Exam hints"; }
+function hyOff(){ return !!CORE && CORE.hy === false; }
 function likelyName(){ return courses() ? "High yield" : "High likelihood"; }
 function moreList(){ return courses() ? MORE.map(function(m){ return m[0] === "hints" ? ["hints", "hints", hintsName(), "What each course stressed, and its highest-yield topics"] : m; }) : MORE; }
 var MORE = [
 ["timmy", "podcast", "Timmy Time", "The audio review, with likes and comments"],
+["video", "play", "Cram Session", "Timmy's video review of every course, a chapter each, with captions"],
 ["hints", "hints", "Exam hints", "What the professor said would be tested, and the most likely questions"],
-["cram", "cram", "Cram sheet", "Every lecture on one page, for the night before"],
+["cram", "cram", "Cram sheet", "Every lecture's bullets, and a one-page sheet of each"],
 ["side", "sidebyside", "Side by side", "The charts that compare across lectures"],
 ["arcade", "arcade", "Arcade", "Games built on the material, with class high scores"],
 ["place", "home", "Timmy’s place", "His home and yard, the medals you’ve earned, and what he wears"],
@@ -2837,14 +3411,15 @@ if (!page) { drawMoreMenu(el); return; }
 var back = '<a class="btn btn-text back" href="#more">' + icon("chevron", 18, "flip") + "More</a>";
 el.innerHTML = '<div class="hx-page more-page">' + back + "<h1>" + esc(page[2]) + '</h1><div class="more-body"><p class="note loading">Loading…</p></div></div>';
 var body = $(".more-body", el);
-({ timmy: moreTimmy, hints: moreHints, cram: moreCram, side: moreSide, arcade: moreArcade, place: HX.morePlace, shop: HX.moreShop, stats: moreStats, settings: moreSettings, ideas: moreIdeas })[s](body, what);
+({ timmy: moreTimmy, video: moreVideo, hints: moreHints, cram: moreCram, side: moreSide, arcade: moreArcade, place: HX.morePlace, shop: HX.moreShop, stats: moreStats, settings: moreSettings, ideas: moreIdeas })[s](body, what);
 }
-var MORE_FIELD = { timmy: "hub", hints: "sun", cram: "mint", side: "lilac", arcade: "peach", place: "mint", shop: "sun", stats: "sun", settings: "plain" };
+var MORE_FIELD = { timmy: "hub", video: "hub", hints: "sun", cram: "mint", side: "lilac", arcade: "peach", place: "mint", shop: "sun", stats: "sun", settings: "plain" };
 function moreMeta(k){
 var pod = CORE.podcast, X = C.arcade || {}, x = HX.rankXp();
 return ({
 timmy: pod ? Math.round((pod.duration || 0) / 60) + " min" + (pod.chapters ? " · " + pl(pod.chapters.length, "chapter") : "") : "",
-hints: pl((CORE.likelyTopics || []).length, courses() ? "high-yield topic" : "likely topic"),
+video: CORE.video ? Math.round((CORE.video.parts || []).reduce(function(n, p){ return n + (p.dur || 0); }, 0) / 60) + " min · " + pl((CORE.video.parts || []).length, "chapter") : "",
+hints: hyOff() ? "" : pl((CORE.likelyTopics || []).length, courses() ? "high-yield topic" : "likely topic"),
 cram: pl(LECS.length, "lecture"),
 side: "Across every lecture",
 arcade: pl((X.games || []).length, "game"),
@@ -2863,7 +3438,7 @@ return '<li class="mt f-' + f + (big ? " is-big" : "") + '"><a href="#more/' + m
 '<span class="mt-meta num">' + esc(moreMeta(m[0])) + "</span></span>" + icon("chevron", 20) + "</a></li>";
 };
 el.innerHTML = '<div class="hx-page more"><h1>More</h1><p class="more-lede">Everything past the notes and the questions: the review, the games, your stats and your settings.</p>' +
-'<nav aria-label="Study and play"><ul class="more-tiles">' + moreList().filter(function(m){ return (m[0] !== "timmy" || pod) && (m[0] !== "side" || !CORE.noSide) && (m[0] !== "shop" || HX.hasShop()) && (m[0] !== "arcade" || ((C.arcade || {}).games || []).length); }).map(tile).join("") + "</ul></nav>" +
+'<nav aria-label="Study and play"><ul class="more-tiles">' + moreList().filter(function(m){ return (m[0] !== "timmy" || pod) && (m[0] !== "video" || (CORE.video && (CORE.video.parts || []).length)) && (m[0] !== "side" || !CORE.noSide) && (m[0] !== "shop" || HX.hasShop()) && (m[0] !== "arcade" || ((C.arcade || {}).games || []).length); }).map(tile).join("") + "</ul></nav>" +
 '<section class="panel menu talk" aria-labelledby="mwH"><h2 id="mwH">Talk to us</h2><ul class="rows">' +
 MORE_ROWS.map(function(m){ return '<li><a href="#more/' + m[0] + '">' + icon(m[1], 22) + "<span><b>" + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small></span>" + icon("chevron", 18) + "</a></li>"; }).join("") +
 '<li><button type="button" data-sh-inbox>' + icon("inbox", 22) + "<span><b>Inbox</b><small>Replies to what you report or suggest, and notices to the class</small></span>" + icon("chevron", 18) + "</button></li>" +
@@ -2875,11 +3450,12 @@ MORE_ROWS.map(function(m){ return '<li><a href="#more/' + m[0] + '">' + icon(m[1
 "</ul></section></div>";
 $$("[data-open]", el).forEach(function(b){ b.addEventListener("click", function(){
 var k = b.getAttribute("data-open"); if (k === "flag" && window.shOpenFlag) { window.shOpenFlag(); return; }
-var open = function(){ var p = document.getElementById("shstat-" + k + "-pill"); if (p) p.click(); };
+var open = function(){ if (window.shWidgetPanel) window.shWidgetPanel(k); };
 if (k === "suggest") loadScript(WIDGET + "ideas.js").then(open, open); else open();
 }); });
 var t = $("[data-tour]", el); t.addEventListener("click", function(){ track("more:tour"); startTour(); });
 }
+window.shLoadIdeas = function(){ return loadScript(WIDGET + "ideas.js"); };
 function moreIdeas(body){
 var shut = function(){ body.innerHTML = '<p class="note">The idea board isn\'t open yet. For now, <b>Suggest something</b> (under More) reaches Sam.</p>'; };
 loadScript(WIDGET + "ideas.js").then(function(){
@@ -2894,6 +3470,29 @@ editName: function(){ if (window.shEditName) window.shEditName(); },
 onReady: function(ok){ if (!ok && body.isConnected) shut(); } });
 });
 }, shut);
+}
+function moreVideo(body, what){
+var V = CORE.video;
+if (!V || !(V.parts || []).length) { body.innerHTML = "<p>No video for this hub yet.</p>"; return; }
+if (what === "sheet" && V.sheet) { moreSheet(body, V); return; }
+if (V.sub) body.insertAdjacentHTML("beforebegin", '<p class="more-lede">' + esc(V.sub) + "</p>");
+loadScript(WIDGET + "video.js").then(function(){
+if (!body.isConnected || !window.shVideo) return;
+body.innerHTML = "<div></div>";
+window.shVideo.mount(body.firstChild, V, { key: HUB, track: track });
+}, function(){ body.innerHTML = '<p class="note">The video couldn\'t load. Check your connection and open it again.</p>'; });
+}
+function moreSheet(body, V){
+var pg = body.parentNode, h = $("h1", pg), back = $(".back", pg);
+if (h) h.textContent = "Study guide";
+if (back) { back.setAttribute("href", "#more/video"); back.innerHTML = icon("chevron", 18, "flip") + "Cram Session"; }
+Promise.all([getJSON(V.sheet), loadScript(WIDGET + "cram-sheet.js"), needFigures().catch(function(){ return null; })]).then(function(r){
+if (!body.isConnected || !window.shCramSheet) return;
+var data = r[0], F = r[2], n = 0;
+body.innerHTML = "<div></div>";
+window.shCramSheet.mount(body.firstChild, data, { track: track,
+fig: function(k){ var f = F && F.FIGS && F.FIGS[k]; if (f) return f.svg; var d = data.dx && data.dx[k]; return d ? d.replace(/__U__/g, "cs" + (++n) + "-") : ""; } });
+}, function(){ body.innerHTML = '<p class="note">The study guide couldn\'t load. Check your connection and open it again.</p>'; });
 }
 function moreTimmy(body){
 if (!CORE.podcast) { body.innerHTML = "<p>No episode for this hub yet.</p>"; return; }
@@ -2938,14 +3537,14 @@ document.addEventListener(t, function(e){ var x = e.target; if (x && x.classList
 function moreHints(body){
 needStudy().then(function(){ needQuestions().then(function(){
 var X = C.hints || {}, hints = STUDY.hints || [];
-var html = (X.banner ? '<p class="notice">' + icon("clock", 20) + "<span>" + esc(X.banner) + "</span></p>" : "") + likelyHTML(X) +
+var html = (X.banner ? '<p class="notice">' + icon("clock", 20) + "<span>" + esc(X.banner) + "</span></p>" : "") + (hyOff() ? "" : likelyHTML(X)) +
 '<section class="panel" aria-labelledby="hqH"><h2 id="hqH">' + esc(X.words || "In " + (X.prof || "the professor") + "'s words") + "</h2><p class=\"note\">" + esc(X.wordsNote || "Direct quotes from the recordings where something was flagged to know, or waved off.") + "</p>" +
 LECS.map(function(l){ var items = hints.filter(function(x){ return x.lec === l.id; }); if (!items.length) return "";
 return '<div class="hint-group' + lc(l.id) + '"><h3>' + lecHead(l) + ' <a class="btn btn-text" href="#notes/' + esc(l.id) + '">Notes</a></h3>' + items.map(function(x){
 var said = x.kind !== "focus";
 return '<figure class="hint' + (said ? "" : " is-focus") + '"><blockquote>' + (said ? "“" : "") + esc(x.quote) + (said ? "”" : "") + '</blockquote><figcaption><span class="kind ' + esc(x.kind) + '">' + (x.kind === "deemphasize" ? (courses() ? "Said not needed" : "Less likely") : x.kind === "focus" ? "Focus list" : "Know this") + "</span>" + esc(x.take) + "</figcaption></figure>"; }).join("") + "</div>"; }).join("") + "</section>";
 body.innerHTML = html;
-$$("[data-likely]", body).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.qset = ""; STATE.ui.qlec = b.getAttribute("data-likely"); STATE.ui.qstatus = "all"; STATE.ui.qlikely = "likely"; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; saveState(); track("hints:likely-practice"); go("questions"); }); });
+$$("[data-likely]", body).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.qset = ""; STATE.ui.qlec = b.getAttribute("data-likely"); STATE.ui.qstatus = "all"; STATE.ui.qlikely = "likely"; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; saveState(); track("hints:likely-practice"); go("questions"); }); });
 }); }).catch(function(){ body.innerHTML = "<p>Couldn't load the hints. Check your connection.</p>"; });
 }
 function likelyHTML(X){
@@ -2961,8 +3560,10 @@ ts.map(function(t){ return "<li>" + esc(t.t) + ' <span class="note">' + esc(t.ba
 }
 function moreCram(body){
 needStudy().then(function(){
-body.innerHTML = '<div class="cram-grid">' + LECS.map(function(l){ var c = (STUDY.cram || {})[l.id] || []; if (!c.length) return "";
-return '<section class="panel cram' + lc(l.id) + '" id="cram-' + esc(l.id) + '" aria-labelledby="cr' + esc(l.id) + '"><h2 id="cr' + esc(l.id) + '">' + lecHead(l) + "</h2><ul>" + c.map(function(b){ return "<li>" + esc(b) + "</li>"; }).join("") + "</ul></section>"; }).join("") + "</div>";
+body.innerHTML = '<p class="note cram-lede">Each lecture also has a <b>one-page sheet</b>: its lines with its ' + (courses() ? "high-yield topics and points" : "High likelihood topics and Exam hints") + ", all on one page.</p>" +
+'<div class="cram-grid">' + LECS.map(function(l){ var c = (STUDY.cram || {})[l.id] || []; if (!c.length) return "";
+return '<section class="panel cram' + lc(l.id) + '" id="cram-' + esc(l.id) + '" aria-labelledby="cr' + esc(l.id) + '"><h2 id="cr' + esc(l.id) + '">' + lecHead(l) + "</h2><ul>" + c.map(function(b){ return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
+'<p class="cram-sheet">' + sheetBtn(l.id, "cram", "btn-text") + "</p></section>"; }).join("") + "</div>";
 }).catch(function(){ body.innerHTML = "<p>Couldn't load the cram sheet.</p>"; });
 }
 function moreSide(body){
@@ -3028,7 +3629,7 @@ var grid = '<div class="stats-grid">' + rankPanel +
 rows.map(function(r){ return '<tr><th scope="row">' + lecDot(r.l.id) + esc(lecName(r.l.id)) + '</th><td class="r num">' + r.tried + " of " + r.total + '</td><td class="r num">' + r.right + '</td><td class="r num">' + (r.pct === null ? "–" : r.pct + "%") + "</td></tr>"; }).join("") + "</tbody></table></div></section>" +
 '<section class="panel wide" aria-labelledby="saH"><h2 id="saH">Achievements</h2><ul class="ach">' + (CORE.achievements || []).map(function(a){ var got = achMap()[a.id]; return '<li class="' + (got ? "got" : "") + '">' + icon(got ? "check" : "goal", 20) + "<span><b>" + esc(a.name) + "</b><small>" + esc(a.desc) + (typeof got === "string" ? " · " + esc(dateLabel(got)) : "") + "</small></span></li>"; }).join("") + "</ul></section>" +
 "</div>";
-function boards(){ var b = document.getElementById("shstat-stats-pill"); if (b) b.click(); track("more:trophies"); }
+function boards(){ if (window.shWidgetPanel) window.shWidgetPanel("stats"); track("more:trophies"); }
 if (useCase) {
 grid = '<div class="stats-grid stx" style="visibility:hidden">' + statsEpic(rows, answered, rightN, acc, days) + "</div>";
 if (host) $(".stats-grid", body).outerHTML = grid;
@@ -3095,7 +3696,7 @@ return h;
 var EXTRAS = [
 ["sh_pref_pet", "Timmy Tooth", "Your cartoon tooth buddy, on the bar: tap him to ask about the notes. He hides during mock exams. Off, an Ask button takes his place.", [["on", "On"], ["dash", "Dashboard only"], ["off", "Off"]]],
 ["sh_pref_eggs", "Hidden secrets", "Holidays, magic words and the other easter eggs. Clues are in the trophy case."],
-["sh_pref_boss", "Plaque bosses", "A boss the whole class fights with right answers when 5+ people are online."],
+["sh_pref_boss", "Plaque bosses", "A boss the whole class fights with right answers when 5+ people are online, and the Midnight Plaque on an exam's eve, 3 pm to midnight."],
 ["sh_pref_fairy", "Tooth Fairy", "Flies across the page now and then. Catch her for the fairy board."],
 ["sh_pref_probe", "Golden Probe", "One question a day is golden. First to get it right wins."],
 ["sh_pref_nuke", "Tactical nukes", "100 right in a row unlocks a strike. Mine only: you won't see classmates' strikes.", [["on", "On"], ["mine", "Mine only"], ["off", "Off"]]],
@@ -3270,12 +3871,12 @@ else if (STATE.days.indexOf(d) === -1) { STATE.days.push(d); changed = true; }
 if (!changed) return;
 if (!ANSWERED) STATE.days.sort(); HX.achievements(true); saveNow(); HX.paintMeters();
 if (added) toast(pl(added, "question") + " from your other devices", "sync");
-if (Date.now() - LOADED < 8000 && (view === "home" || (view === "questions" && !HX.SESSION.n && !parse()[1] && !(document.activeElement && document.activeElement.matches("input, textarea"))))) route();
+if (Date.now() - LOADED < 8000 && view === "home") setTimeout(function(){ if (view === "home") refreshHome($('.hx-view[data-view="home"]')); }, 0);
+else if (Date.now() - LOADED < 8000 && view === "questions" && !HX.SESSION.n && !parse()[1] && !(document.activeElement && document.activeElement.matches("input, textarea"))) route();
 }
 };
 window.SH_DRILL = {
-pool: function(){ return IDX.filter(function(q){ return isExamLec(q.lec) || isReview(q.lec); }).map(function(q){ var s = ansOf(q.id); return { id: q.id, lec: q.lec, last: s ? !!s.last : null, hy: (CORE.drillHy || {})[q.src] || "" }; }); },
-render: function(el, qid){ var q = QBY[qid]; if (!q) return false; el.innerHTML = ""; el.appendChild(HX.card(q, { ctx: "drill" })); return true; }
+pool: function(){ return IDX.filter(function(q){ return isExamLec(q.lec) || isReview(q.lec); }).map(function(q){ var s = ansOf(q.id); return { id: q.id, lec: q.lec, last: s ? !!s.last : null, hy: (CORE.drillHy || {})[q.src] || "" }; }); }
 };
 window.SH_PINS = true;
 window.SH_SECTION = section;
@@ -3316,8 +3917,47 @@ whenWidget("shPet", function(){ setTimeout(function(){ if (HX.SESSION.hp0 === nu
 };
 document.body.appendChild(rest); document.body.appendChild(s);
 }
+var CLOSED = /^(localhost|127\.|\[::1\]|0\.0\.0\.0$)/.test(location.hostname) || location.protocol === "file:" ? [] :
+(C.closed || []).map(function(w){ return { from: Date.parse(w.from), to: Date.parse(w.to), why: w.why || "the exam" }; })
+.filter(function(w){ return w.from < w.to; });
+function closedNow(){ var t = Date.now(); return CLOSED.filter(function(w){ return t >= w.from && t < w.to; })[0] || null; }
+function closedLeft(w){
+var m = Math.max(1, Math.ceil((w.to - Date.now()) / 6e4)), hr = Math.floor(m / 60);
+return [hr ? hr + " h" : "", m % 60 ? (m % 60) + " min" : ""].filter(Boolean).join(" ");
+}
+function closedAt(w){
+var t = new Date(w.to).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" });
+return t === "12:00 PM" ? "noon" : t.replace(" AM", " am").replace(" PM", " pm");
+}
+function drawClosed(w){
+document.title = "Closed · " + (C.name || "Study hub");
+document.body.innerHTML = '<main class="hx-closed"><div class="hx-closed-card">' + emblem("hx-closed-emblem") +
+"<h1>" + esc(C.name || "This hub") + " is closed during " + esc(w.why) + "</h1>" +
+'<p>It opens again at ' + esc(closedAt(w)) + ', <span class="hx-closed-left">in ' + esc(closedLeft(w)) + "</span>. This page opens it by itself. Your progress is saved.</p>" +
+'<p class="hx-closed-luck">Good luck!</p>' +
+'<a class="hx-closed-go" href="' + esc(C.back || "../../") + '">Go to the dashboard</a></div></main>';
+}
+function closedWatch(isClosed){
+if (!CLOSED.some(function(w){ return w.to > Date.now(); })) return;
+var done = false;
+function check(){
+if (done) return;
+var w = closedNow();
+if (!!w === isClosed) { var left = w && document.querySelector(".hx-closed-left"); if (left) left.textContent = "in " + closedLeft(w); return; }
+done = true;
+try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+try { document.querySelectorAll("audio, video").forEach(function(m){ m.pause(); }); } catch (e) {}
+location.reload();
+}
+setInterval(check, 10000);
+document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") check(); });
+window.addEventListener("focus", check);
+}
 function boot(){
 applyTheme(ls("sh_theme") || "");
+var shut = closedNow();
+if (shut) { drawClosed(shut); closedWatch(true); return; }
+closedWatch(false);
 var z = (SIZES.filter(function(s){ return s[0] === (ls("sh_pref_size") || "default"); })[0] || [0, 0, 1])[2]; if (z !== 1) docEl.style.zoom = z;
 if (location.hash === "#drill") history.replaceState(null, "", "#questions/drill");
 buildShell();
@@ -3326,7 +3966,7 @@ getJSON("core.json").then(function(c){
 setCore(c);
 window.SH_EXPORT = { lectures: LECS.map(function(l){ return { id: l.id, title: lecLabel(l) + " " + l.title, who: l.who, status: l.status }; }), exams: (c.exams || []).map(function(x){ return { label: x.label, date: x.date }; }), sections: [], hints: [] };
 if (hasReview()) window.SH_EXPORT.uncounted = function(){ var n = 0, right = 0; IDX.forEach(function(q){ if (!isReview(q.lec)) return; n++; var s = ansOf(q.id); if (s && s.last) right++; }); return { n: n, right: right }; };
-if (CORE.podcast) window.SH_PODCAST = Object.assign({}, CORE.podcast, { src: ASSETS + CORE.podcast.src });
+if (CORE.podcast) window.SH_PODCAST = Object.assign({}, CORE.podcast, { src: new URL(CORE.podcast.src, new URL(ASSETS, location.href)).href });
 route();
 var idle = window.requestIdleCallback || function(f){ setTimeout(f, 300); };
 idle(function(){
@@ -3345,11 +3985,11 @@ studyDayList: studyDayList, achMap: achMap, putAnswer: putAnswer, saveNow: saveN
 QBY: QBY, QBL: QBL, LBY: LBY, EXAM_LECS: EXAM_LECS, REVIEW: REVIEW, loadScript: loadScript, loadCss: loadCss,
 lecLabel: lecLabel, shortTitle: shortTitle, lecName: lecName, lecGroups: lecGroups, LCOL: LCOL, lc: lc, lecDot: lecDot,
 lecChip: lecChip, lecHead: lecHead, isRead: isRead, isExamLec: isExamLec, isReview: isReview,
-hasReview: hasReview, needQuestions: needQuestions, needVariants: needVariants, worded: worded, hasVersions: hasVersions, needNotes: needNotes, needStudy: needStudy,
-needFigures: needFigures, needsFig: needsFig, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
+hasReview: hasReview, needQuestions: needQuestions, needVariants: needVariants, needFacts: needFacts, refsHTML: refsHTML, notesRefs: notesRefs, worded: worded, hasVersions: hasVersions, needNotes: needNotes, needStudy: needStudy,
+needFigures: needFigures, needsFig: needsFig, caseBy: caseBy, hasCases: hasCases, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
 go: go, section: section, lecStat: lecStat, lecProgress: lecProgress, srsMisses: srsMisses,
 offlineHTML: offlineHTML, tip: tip, whenWidget: whenWidget, lecBadge: lecBadge, lecListHTML: lecListHTML, wireLecPick: wireLecPick, wireLecLinks: wireLecLinks,
-followBtn: followBtn, wireFollow: wireFollow, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName
+followBtn: followBtn, wireFollow: wireFollow, recURL: recURL, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName, hyOff: hyOff
 };
 [["CORE", function(){ return CORE; }], ["QS", function(){ return QS; }], ["LECS", function(){ return LECS; }], ["GROUPS", function(){ return GROUPS; }],
 ["IDX", function(){ return IDX; }], ["NOTES", function(){ return NOTES; }], ["AUDIO_OFF", function(){ return AUDIO_OFF; }],

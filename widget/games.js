@@ -72,6 +72,10 @@
     if (window.shHub && window.shHub.worded) q = window.shHub.worded(q);
     var wrong = shuffled(q.choices.map(function(c, i){ return i; }).filter(function(i){ return i !== q.answer; })).slice(0, (n || 4) - 1);
     var order = shuffled([q.answer].concat(wrong));
+    /* the card's rule (widget/hub-bank.js arranged()): fixed deals the choices in their authored order, and a pinned one dealt stays last */
+    if (q.fixed) order.sort(function(a, b){ return a - b; });
+    var pins = Array.isArray(q.pin) ? q.pin : [];
+    if (pins.length) order = order.filter(function(i){ return pins.indexOf(i) < 0; }).concat(pins.filter(function(i){ return order.indexOf(i) > -1; }));
     return { q:q, opts:order.map(function(i){ return { text:q.choices[i], idx:i }; }), right:order.indexOf(q.answer) };
   }
   function stillMounted(root){ return root && document.body.contains(root); }
@@ -252,7 +256,9 @@
       stopTimer(); S.view = "board";
       var n = S.cols.length, h = (K.bg ? '<div class="sg-stage" style="background-image:url(&quot;' + esc(K.bg) + '&quot;)">' : "") +
         '<div class="sg-board" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">';
-      S.cols.forEach(function(c){ h += '<div class="sg-cat">' + esc(c.name) + "</div>"; });
+      /* a lecture's column reads "L18 · Estrogens": on a small phone only its tag shows (the full name stays as its title) */
+      S.cols.forEach(function(c){ var nm = String(c.name), at = nm.indexOf(" · ");
+        h += '<div class="sg-cat" title="' + esc(nm) + '">' + (at > 0 && at < 8 ? '<span class="sg-cat-tag">' + esc(nm.slice(0, at)) + '</span><span class="sg-cat-rest"> · ' + esc(nm.slice(at + 3)) + "</span>" : esc(nm)) + "</div>"; });
       for (var r = 0; r < 5; r++) for (var ci = 0; ci < n; ci++){
         var t = S.tiles[ci][r];
         h += t.done ? '<div class="sg-tile done ' + (t.ok ? "ok" : "bad") + '" aria-label="answered"><span>' + (t.ok ? "✓" : "✗") + "</span></div>"

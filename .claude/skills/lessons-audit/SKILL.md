@@ -59,10 +59,17 @@ source, and the hardest questions with their favorite wrong answer.
 ```sql
 select d.hub, d.exam, d.answers->>'ready' ready, d.answers->>'went' went, d.answers->>'match' match, d.answers->>'missed' missed,
   (select sum(p.n) * 25 / 60 from activity_hourly p where p.hub = d.hub and p.visitor_id = d.visitor_id) mins,
-  (select count(*) from personal_answers a where a.hub = d.hub and a.visitor_id = d.visitor_id) answers,
-  (select round(100.0 * avg(a.correct::int)) from personal_answers a where a.hub = d.hub and a.visitor_id = d.visitor_id) pct
-from exam_debriefs d order by d.hub, d.created_at;
+  t.n answers, round(100.0 * t.c / nullif(t.n, 0)) pct
+from exam_debriefs d
+cross join lateral (select sum(u.n)::int n, sum(u.c)::int c from (
+    select count(*) n, count(*) filter (where a.correct) c from personal_answers a where a.hub = d.hub and a.visitor_id = d.visitor_id
+    union all select p.answers, p.correct from answers_packed p where p.hub = d.hub and p.visitor_id = d.visitor_id
+    union all select x.n, x.c from xp_daily x where x.hub = d.hub and x.visitor_id = d.visitor_id) u) t
+order by d.hub, d.created_at;
 ```
+
+(A hub whose page has been down 30 days has its answers packed into `answers_packed`, migration_v96; a rolling hub's
+answers over 30 days old are folded into `xp_daily`, migration_v105: the query adds both.)
 
 Group by `match` and `ready`: do the people who say "Hub was easier" or "Exam asked different things" study less, or
 the same? (First read, GI Exam 2: the three "About right" studied 631-980 min, the two "Hub was easier" 166-176 min;
@@ -75,7 +82,8 @@ a `missed` answer only as a topic, a format or a feature request. If one quotes 
 Also pull, for the live hubs: people/minutes/bounce (< 5 min) all-time and since, per day; time by section; click
 targets and reach for anything the last refresh changed (e.g. `practice=midterm`, `sh-drill=quick`); mocks
 (`mock_scores`) and drill (`drill/%` sections) per day. Time comes from `activity_hourly` (`sum(n) * 25 / 60` minutes):
-raw `activity_pings` are kept 3 days only (`vault/reference/analytics-retention.md`).
+raw `activity_pings` are kept 3 days only (`vault/reference/analytics-retention.md`), and from about 2027-09-13 a day past
+the school year is only in `activity_daily` (no ids; `tools/retro.sql` reads both).
 
 ## 1b. The game economy: XP, crowns and the shop's prices
 
@@ -163,7 +171,8 @@ For each item under ~45% with 12+ tries, read the stem, choices, key and explana
 - `LESSONS.md`: "Last refreshed" = today (Central); rewrite **Live signals** (replace, don't append): last refresh's
   results, then per live hub the numbers that matter and what to do; fold anything durable into **Standing lessons**
   or the reports section, with the evidence. Use they/them for students and for Sam.
-- `DEPLOY_NOTES.md` "Recent major changes": one entry if live hubs changed.
+- `DEPLOY_NOTES.md` "Recent major changes": one entry if live hubs changed; then `node tools/deploy-notes/trim.mjs`, which
+  moves the entries more than a week old to `DEPLOY_NOTES-<yyyy-mm>.md` unchanged (`tools/lessons-refresh.md`).
 - The vault ([repo-is-the-vault](../../../vault/rules/repo-is-the-vault.md)): a call Sam made goes in
   `vault/decisions.md`; a proposal Sam approves becomes a task note in `vault/tasks/`; a hub archived and retrospected
   moves to Archived in `vault/home.md`, and its hub note links its retrospective; a quirk the next agent needs goes in

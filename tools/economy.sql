@@ -71,7 +71,8 @@ select count(*) people,
   count(*) filter (where (w->>'balance')::int >= 700) a_rare, count(*) filter (where (w->>'balance')::int >= 1800) an_epic,
   count(*) filter (where (w->>'balance')::int >= 5000) a_legendary, count(*) filter (where (w->>'balance')::int >= 8000) anything,
   count(*) filter (where (w->>'spent')::int > 0) ever_bought,
-  round(100.0 * sum((w->>'spent')::int) / nullif(sum((w->>'earned')::int), 0)) pct_of_earned_spent
+  -- the crowns Sam gave by hand (crown_gifts, migration_v100) weren't earned by studying: left out of the share spent
+  round(100.0 * sum((w->>'spent')::int) / nullif(sum((w->>'earned')::int - coalesce((w->>'gifts')::int, 0)), 0)) pct_of_earned_spent
 from w;
 
 -- E4. The price ladder in study days: each band's price against E1's median and 75th-percentile day (paste E1's two
@@ -83,11 +84,15 @@ select rarity, lo, hi, round(lo / 700.0, 1) lo_median_days, round(hi / 700.0, 1)
 from b order by lo;
 
 -- E5. Spending: what sells (kind and rarity), by day, and how many people open the shop and the place
+-- (a mystery box, migration_v99, is a purchase of kind 'box' at the box's price, with the piece it gave as item_id, so its
+-- rarity here is the piece's; shop:box:<rarity> in the reach counts the openings)
 select json_build_object(
   'by_kind', (select json_agg(x) from (select p.kind, s.rarity, count(*) n, count(distinct p.visitor_id) people, sum(p.price) crowns
       from pet_purchases p left join shop_items s on s.id = p.item_id where p.day >= :since::date group by 1, 2 order by 5 desc) x),
   'by_day', (select json_agg(x) from (select day, count(*) n, count(distinct visitor_id) people, sum(price) crowns
       from pet_purchases where day >= :since::date group by 1 order by 1) x),
+  -- 'reach' reads feature_events, on the analytics database since 2026-12-01 (empty here): run it there alone,
+  -- [study-hubs-2] study-hubs-2 (project cvqlahxphvexsjrrygjm): select kind, count(distinct visitor_id) people, sum(n) n from feature_events where ...
   'reach', (select json_agg(x) from (select kind, count(distinct visitor_id) people, sum(n) n from feature_events
       where day >= :since::date and (kind like 'shop%' or kind in ('place:open', 'place:visit')) group by 1 order by 2 desc) x),
   'customized', (select count(distinct visitor_id) from pet_equipped));

@@ -1,0 +1,22 @@
+/* ============ a lecture's one-page sheet (widget/sheet.js): fetched with it, the first time a sheet opens ============
+   .sheet-page is the page on screen, in the engine's design system (hub.css's panels, the cram sheet's list and the hints'
+   quotes). On screen only: its printed copy and print styles came out on 2026-11-22 (Sam, vault/decisions.md). */
+.sheet-page .back { margin: -6px 0 8px -10px; }
+.sheet .sht-kick { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: var(--fs-label); font-weight: var(--w-strong); color: var(--hub-text); }
+.sheet .rd-title + .sub { margin-top: 4px; color: var(--muted); }
+.sheet > .note { margin-top: 6px; }
+.sheet .sht-bar { margin-bottom: 0; }
+.sheet .sht-from { margin-top: 12px; max-width: 72ch; }
+/* the parts: one column on a phone, two from a laptop's width, each kept whole */
+.sheet .sht-cols { margin-top: 20px; columns: 2 400px; column-gap: var(--gap); }
+.sheet .sht-cols > .panel { break-inside: avoid; margin-bottom: var(--gap); }
+.sheet .sht-cols > .panel:last-child { margin-bottom: 0; }
+.sheet.lc .sht-cols > .panel { box-shadow: inset 0 4px 0 var(--lc); }
+.sheet.lc .cram li::marker { color: var(--lc); }
+.sheet .sht-topics ol { margin-top: 10px; padding-left: 22px !important; list-style: decimal !important; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; overflow-wrap: anywhere; }
+.sheet .sht-topics li::marker { color: var(--lc, var(--hub-text)); font-weight: var(--w-head); }
+.sheet .sht-topics li .note { display: block; }
+.sheet .sht-hints .hint:first-of-type, .sheet .sht-skip .hint:first-of-type { margin-top: 12px; }
+.sheet .notice { margin-top: 20px; }
+.sheet .sht-nav { margin-top: 28px; }
+

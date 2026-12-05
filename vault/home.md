@@ -65,6 +65,8 @@ Hub building
 - [Earning XP and crowns stays enjoyable](rules/earn-rates-stay-enjoyable.md): every lessons audit reads the earn rates against the shop's prices, in study days *(on demand)*.
 - [An archived hub's audio comes off the site](rules/archived-hubs-drop-their-audio.md): narration and Timmy Time, to stay under
   GitHub Pages' 1 GB limit; the page stays and Listen uses the device's voice.
+- [No narration or Timmy Time in this repo](rules/no-narration-in-the-repo.md): git keeps every mp3 for good; when narration
+  comes back it lives in a second repo served from the same address.
 
 ## How-tos
 
@@ -74,11 +76,13 @@ Hub building
 - [Preview a change](how-to/preview-a-change.md): the site from a branch, on made-up data, with test accounts and time
   travel · [Roll back a release](how-to/roll-back-a-release.md)
 - [Build a hub, or add a lecture to one](how-to/build-a-hub.md): the checklist, and every file a new hub touches.
-- [Draw a Patient Box case from its numbers](how-to/draw-a-patient-box-case.md): the shared case kit (chart, radiograph,
-  drawn view and the diagnosis from one set of numbers) every hub's Patient Box questions use.
+- [Draw a Patient Box case from its numbers](how-to/draw-a-patient-box-case.md): the shared case kit (chart, radiographs,
+  bitewings, odontogram, drawn view and the diagnosis from one record built from modules) every hub's Patient Box questions
+  use, and the tooth library (`widget/teeth.js`) it shares with the figure builds.
 - [Draw a seasonal set or a rank set for Timmy's place](how-to/draw-a-seasonal-set.md): one list (`sets.mjs`), a pack per
   set, the catalog and the build that checks them.
 - [Narrate with Kokoro](how-to/narrate-with-kokoro.md)
+- [Publish a hub's recordings](how-to/publish-recordings.md): the audio site, a second repo whose history stays one commit
 - [Package the to-do list into sessions](how-to/package-the-to-dos.md): every open item in numbered packages, one PR each
   (a really big item alone), and the prompt that starts the one Sam picks (Claude Code: `/backlog`).
 - [Read usage data and run surveys](how-to/read-usage-data.md)
@@ -106,7 +110,8 @@ Hub building
   overrides (what wins over the dates, the audit log) and newest-first check-ins.
 - [Analytics governance](reference/analytics-governance.md): how usage data is collected, checked, kept and used. Its
   notes: [event taxonomy](reference/event-taxonomy.md) · [data quality](reference/analytics-data-quality.md) ·
-  [retention](reference/analytics-retention.md) · [Insights dashboard](reference/insights-dashboard.md).
+  [retention](reference/analytics-retention.md) · [Insights dashboard](reference/insights-dashboard.md) ·
+  [the analytics database](reference/analytics-database.md) (study-hubs-2: the clicks and feature events, since 2026-12-01).
 - [Question health](reference/question-health.md): stable ids, versions, what's tracked per question, the flags and how to act on them.
 - [What moving pictures cost](reference/motion-cost.md): why the drawn pictures move when you arrive and rest
   otherwise, which animations are free, and how to measure a page before adding one.
@@ -117,7 +122,8 @@ Hub building
 - [Ask Timmy's server](reference/ask-timmy.md): the `timmy` Edge Function, how a question is answered from a hub's content
   with every quote checked, the limits and cost, the Report button, the eval (migration_v55, applied at the redesign's release).
 - `LESSONS.md`: what the data and archived hubs taught. Read it before building or restructuring a hub.
-- `DEPLOY_NOTES.md`: the change log, newest first. Grep it for a hub or feature.
+- `DEPLOY_NOTES.md`: the change log, newest first, the last week of it; older entries in `DEPLOY_NOTES-<yyyy-mm>.md`. Grep
+  `DEPLOY_NOTES*.md` for a hub or feature.
 - `supabase/schema.sql` and `migration_v*.sql`: the database; `supabase/pending-migrations.txt` lists the ones written and
   tested but not applied yet.
 
@@ -134,7 +140,7 @@ Archived
   GI Exam 2 (`hepatobiliary`), Genetics, Fixed Pros.
 
 Being built on its own branch
-- [Boards (INBDE + ADEX)](hubs/boards.md): on `claude/boards-hub`, not on `main` yet.
+- [Boards (INBDE)](hubs/boards.md): on `claude/boards-hub`, not on `main` yet.
 
 Which hubs are live, and every exam date, comes from `hubs.js`: if this list disagrees, the code is right
 and this list needs fixing. A new hub gets a note from [the hub template](templates/hub.md).

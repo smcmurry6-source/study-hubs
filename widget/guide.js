@@ -9,8 +9,8 @@
    It is #notes/guide, first in the notes' lecture list. widget/hub.js fetches this file the first time Notes opens on a hub
    whose study.json has a guide, so no other hub downloads it (Sam, 2026-11-19: "the study guide is only for this particular
    heme test"); the core keeps only the loader, the route, the search entries (exportSections) and their jump (SH_GOTO).
-   Listen plays its Kokoro recording, audio/guide.mp3 (Sam, 2026-11-19: "add kokoro"), with Follow along, while notes.json's
-   guideAudio says it was spoken from today's guide (tools/hub-next/build.mjs; the text is tools/hub-next/guide.mjs, the
+   Listen plays its Kokoro recording (guide.<hash>.mp3 on the audio site; Sam, 2026-11-19: "add kokoro"), with Follow along, while notes.json's
+   rec names it, spoken from today's guide (tools/hub-next/build.mjs; the text is tools/hub-next/guide.mjs, the
    readable part of this page: what is marked data-sh-noread isn't in it); otherwise it reads the page in the device's
    voice, so it never drifts from the text. The highlighter works on it as on any notes. ============ */
 (function(){
@@ -39,7 +39,7 @@
     function draw(el){
       if (HX.view !== "notes") return;
       var I = info(), S = secs(), counts = HX.CORE.examCounts || {};
-      var mp3 = !HX.AUDIO_OFF && (HX.NOTES || {}).guideAudio ? HX.ASSETS + "audio/guide.mp3" : "";
+      var mp3 = HX.recURL ? HX.recURL("guide") : "";
       /* the bank's study guide toggle, when the hub has one (SH_HUB.bank.only with basis "study guide"; Sam, 2026-11-20): each
          lecture's Practice button, and one for the whole guide, open the bank with it on, so only the guide's questions show */
       var GT = ((HX.C.bank || {}).only || []).filter(function(x){ return x[2] && /study guide/i.test(x[2].basis || ""); })[0];
@@ -87,7 +87,7 @@
         track("notes:report"); if (window.shOpenFlag) window.shOpenFlag({ lec: "guide", label: I.title }); else toast("The report form is still loading. Try again in a moment.", "wait");
       }); });
       HX.wireLecLinks(el);
-      $$("[data-gdall]", el).forEach(function(a){ a.addEventListener("click", function(){ var U = STATE.ui; U.qset = ""; U.qlec = "all"; U.qstatus = "all"; U.qlikely = GT[0]; U.qfmt = "all"; U.qsrc = "all"; HX.saveState(); track("notes:practice-guide-all"); }); });
+      $$("[data-gdall]", el).forEach(function(a){ a.addEventListener("click", function(){ var U = STATE.ui; U.qset = ""; U.qlec = "all"; U.qstatus = "all"; U.qlikely = GT[0]; U.qfmt = "all"; U.qsrc = "all"; U.qsec = ""; HX.saveState(); track("notes:practice-guide-all"); }); });
       track("notes:guide");
     }
     return { ready: ready, entry: entry, pick: pick, draw: draw };

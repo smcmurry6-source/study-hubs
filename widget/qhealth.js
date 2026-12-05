@@ -82,6 +82,9 @@
     return (card.__shQh = {
       qid: qid, type: card.getAttribute("data-qtype") || "",
       ctx: mock ? "mock" : card.getAttribute("data-ctx") || (card.closest(".shd-panel") ? "drill" : ""),
+      /* a held card (a case set's question, widget/case-sets.js): answered later, on a card of its own, when the case is
+         finished, so time on it isn't a card left unanswered */
+      held: card.hasAttribute("data-hold"),
       pre: 0, seg: 0, answered: false, at: 0, expl: 0, acts: 0, rec: null, away: 0
     });
   }
@@ -152,10 +155,20 @@
     if (focus) leave(focus, false);
     focus = f;
   }
+  /* a case set's question is read on a held card and answered on another one when the case is finished (widget/case-sets.js),
+     so its time before answering is the held card's, kept here when that card goes (in memory: a reload mid-case loses it) */
+  var heldMs = {};
+  function heldPre(qid){
+    var best = heldMs[qid] || 0;
+    tracked.forEach(function(c){ var s = c.__shQh; if (s && s.held && s.qid === qid && s.pre > best) best = s.pre; });
+    delete heldMs[qid];
+    return best;
+  }
   /* the reader moved off a card: an unanswered stretch of 3 s or more is a 'view' row */
   function leave(card, gone){
     var s = card.__shQh; if (!s) return;
-    if (!s.answered && s.seg >= VIEW_MIN) push(ab({ q: s.qid, v: verOf(s.qid), k: "v", c: s.ctx, t: kindOf(qOf(s.qid), s.type), ms: Math.round(s.seg) }, card));
+    if (s.held && s.pre > (heldMs[s.qid] || 0)) heldMs[s.qid] = s.pre;
+    if (!s.answered && !s.held && s.seg >= VIEW_MIN) push(ab({ q: s.qid, v: verOf(s.qid), k: "v", c: s.ctx, t: kindOf(qOf(s.qid), s.type), ms: Math.round(s.seg) }, card));
     s.seg = 0;
     if (gone && s.rec) finish(card);
   }
@@ -184,12 +197,17 @@
       card = cands.indexOf(focus) >= 0 ? focus : cands.sort(function(a, b){ return st(b).pre - st(a).pre; })[0] || null;
       var s = card ? st(card) : null, q = qOf(qid);
       var ctx = String(d.ctx || (s && s.ctx) || "").toLowerCase();
+      /* Learn's typed answer: no row (nobody saw the choices, the time is typing time, and a self-mark is the student's
+         word), but "Good question?" under it as on any card */
+      if (ctx === "typed") { if (card) { s.answered = true; addRating(card); } return; }
       var rec = ab({ q: qid, v: verOf(qid), k: "a", c: ctx, t: kindOf(q, (s && s.type) || ""), ok: d.correct ? 1 : 0 }, card);
       if (prior) { rec.n = prior.n + 1; if (prior.n) { rec.p = prior.last ? 1 : 0; rec.g = Math.round((t - prior.t) / 60000); } }
       if (typeof d.choice === "number") rec.ch = d.choice;
       if (q && Array.isArray(q.choices)) rec.nch = q.choices.length;
       if (q && typeof q.answer === "number") rec.key = q.answer;
-      if (s && ctx !== "mock" && s.pre >= 500) rec.ms = Math.round(s.pre);
+      var pre = s ? s.pre : 0;
+      if (ctx === "case" && pre < 500) pre = heldPre(qid);
+      if (ctx !== "mock" && pre >= 500) rec.ms = Math.round(pre);
       if (!card || ctx === "mock") { push(rec); if (card) { s.answered = true; addRating(card); } return; }
       if (s.rec) finish(card);
       s.answered = true; s.at = now(); s.expl = 0; s.acts = 0; s.away = 0; s.seg = 0; s.rec = rec;

@@ -74,6 +74,7 @@ function check(dir){
     const s = fs.readFileSync(path.join(dir, f), 'utf8');
     if (s.includes(T.PROD_HOST)) problems.push(`${f}: still names the production Supabase host`);
     if (s.includes(T.PROD_KEY)) problems.push(`${f}: still carries the production publishable key`);
+    if (s.includes(T.AN_HOST) || s.includes(T.AN_KEY)) problems.push(`${f}: still names the analytics database (study-hubs-2) or its key`);
     if (f.endsWith('.html')) {
       if (!/<meta name="robots" content="noindex/.test(s)) problems.push(`${f}: no noindex robots meta tag`);
       if (!/<meta http-equiv="Content-Security-Policy" content="connect-src [^"]*; img-src [^"]*; media-src [^"]*"/.test(s)) problems.push(`${f}: no connect-src/img-src/media-src Content-Security-Policy`);

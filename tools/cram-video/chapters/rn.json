@@ -1,0 +1,290 @@
+{
+  "id": "rn",
+  "title": "Renal",
+  "intro": "Renal. G-F-R, fluid shifts, the nephron's diuretics, A-D-H, blood gases and the kidney patient.",
+  "scenes": [
+    {
+      "type": "table",
+      "kicker": "RN-1 · Filtration",
+      "title": "What changes GFR",
+      "heads": [
+        "Change",
+        "RPF",
+        "GFR"
+      ],
+      "rows": [
+        [
+          "Afferent constricts (α1, adenosine)",
+          "↓",
+          "↓"
+        ],
+        [
+          "Efferent constricts (angiotensin II)",
+          "↓",
+          "↑"
+        ],
+        [
+          "Efferent dilates (ACE inhibitor, ARB)",
+          "↑",
+          "↓"
+        ],
+        [
+          "Ureter stone",
+          "–",
+          "↓"
+        ],
+        [
+          "Plasma protein ↑ (myeloma)",
+          "–",
+          "↓"
+        ],
+        [
+          "Plasma protein ↓ (nephrotic)",
+          "–",
+          "↑"
+        ]
+      ],
+      "trick": "Pinch the inlet: everything falls. Pinch the outlet: pressure backs up, GFR rises.",
+      "say": [
+        "[>] Afferent constriction drops flow and G-F-R. [>] Efferent constriction, angiotensin two, drops flow but raises G-F-R. [>] An A-C-E inhibitor does the reverse.",
+        "[>] A ureter stone or [>] high plasma protein lowers G-F-R; [>] low protein raises it.",
+        "[*] Pinch the inlet, everything falls. Pinch the outlet, pressure backs up."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "RN-1 · Body fluids, 60–40–20",
+      "title": "Darrow-Yannet: what moves where",
+      "heads": [
+        "Event",
+        "ECF volume",
+        "Osmolarity",
+        "ICF volume"
+      ],
+      "rows": [
+        [
+          "Diarrhea (isotonic loss)",
+          "↓",
+          "Same",
+          "Same"
+        ],
+        [
+          "Sweating",
+          "↓",
+          "↑",
+          "↓"
+        ],
+        [
+          "Adrenal insufficiency",
+          "↓",
+          "↓",
+          "↑"
+        ],
+        [
+          "0.9% saline",
+          "↑",
+          "Same",
+          "Same"
+        ],
+        [
+          "Salt intake",
+          "↑",
+          "↑",
+          "↓"
+        ],
+        [
+          "SIADH",
+          "↑",
+          "↓",
+          "↑"
+        ]
+      ],
+      "say": [
+        "The E-C-F changes first; then water follows osmolarity.",
+        "[>] Diarrhea shrinks the E-C-F, same osmolarity. [>] Sweating shrinks both and concentrates them. [>] Adrenal insufficiency shrinks the E-C-F and swells the cells.",
+        "[>] Saline grows only the E-C-F. [>] Salt pulls water out of cells. [>] S-I-A-D-H swells both, diluted."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "RN-1 · Clearance",
+      "title": "Clearance markers",
+      "cards": [
+        {
+          "head": "Inulin = GFR",
+          "body": "Filtered, never reabsorbed or secreted: the gold standard (it has to be infused)"
+        },
+        {
+          "head": "PAH = RPF",
+          "body": "Filtered and secreted: the highest clearance possible. RBF = RPF ÷ (1 − Hct)"
+        },
+        {
+          "head": "Creatinine ≈ GFR",
+          "body": "Plasma creatinine **doubles** when GFR halves; a little is secreted, so it slightly overestimates GFR"
+        },
+        {
+          "head": "Clearance = 0",
+          "body": "Albumin (not filtered); glucose (all reabsorbed until ~**200 mg/dL**; every SGLT2 full at ~350, Tm)"
+        }
+      ],
+      "say": [
+        "[>] Inulin clearance is G-F-R. [>] P-A-H clearance is renal plasma flow. [>] Double the plasma creatinine, and G-F-R has halved.",
+        "[>] Zero clearance: albumin, and glucose, until it spills at about two hundred."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "RN-2 · Tubule segments",
+      "title": "Down the nephron, with its diuretics",
+      "fig": "dxNephron",
+      "items": [
+        "A: Glomerulus: filtration into Bowman's capsule",
+        "B: Proximal tubule: ~**65%** of Na⁺ & water · **acetazolamide**, flozins",
+        "C: Thin descending limb: water out, no NaCl",
+        "D: Thick ascending limb: NKCC2, no water · **loops**",
+        "E: Distal convoluted tubule: NCC · **thiazides**",
+        "F: Collecting duct: ENaC, ADH water channels · **K⁺-sparing**"
+      ],
+      "trick": "Down the tube: A Little Thirsty Kidney = Acetazolamide, Loop, Thiazide, K⁺-sparing",
+      "say": [
+        "[>] Plasma filters at the glomerulus. [>] The proximal tubule takes back two-thirds of the salt and water; acetazolamide works here.",
+        "[>] The thin descending limb lets water out, not salt. [>] The thick ascending limb moves salt, not water; loops block it.",
+        "[>] Thiazides block N-C-C in the distal tubule. [>] In the collecting duct, A-D-H adds water channels, and the potassium sparers act.",
+        "[*] A little thirsty kidney: acetazolamide, loop, thiazide, potassium-sparing."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "RN-3 · ADH: supraoptic, paraventricular",
+      "title": "ADH gone wrong",
+      "heads": [
+        "Disorder",
+        "ADH",
+        "Plasma Na⁺",
+        "Fix"
+      ],
+      "rows": [
+        [
+          "SIADH (small cell lung)",
+          "High, unregulated",
+          "Low; urine too concentrated",
+          "Fluid restriction"
+        ],
+        [
+          "Central DI",
+          "Low",
+          "High; dilute urine",
+          "Desmopressin"
+        ],
+        [
+          "Nephrogenic DI (lithium)",
+          "No effect",
+          "High; no desmopressin response",
+          "Thiazide, amiloride"
+        ]
+      ],
+      "say": [
+        "A-D-H comes from the supraoptic and paraventricular nuclei.",
+        "[>] In S-I-A-D-H, A-D-H stays high: water kept, sodium low. [>] Central diabetes insipidus: no A-D-H, so give desmopressin. [>] Nephrogenic: the kidney ignores it, most often from lithium."
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "kicker": "RN-3 · Acid-base",
+      "title": "Reading a blood gas",
+      "word": "ROME",
+      "items": [
+        "Respiratory: PCO₂ is the primary change",
+        "Opposite: PCO₂ and HCO₃⁻ move against the pH",
+        "Metabolic: HCO₃⁻ is the primary change",
+        "Equal: PCO₂ and HCO₃⁻ move the same way as the pH"
+      ],
+      "phrase": "Respiratory Opposite, Metabolic Equal",
+      "say": [
+        "[>] Respiratory, [>] opposite: the arrows run against the P-H. [>] Metabolic, [>] equal: they run with it.",
+        "[*] Rome. And a vomiting alkalosis lasts until you replace the volume."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "RN-3 · Electrolytes and RAAS",
+      "title": "Calcium, potassium, renin, ANP",
+      "items": [
+        "Loops waste **Ca²⁺** & Mg²⁺ (TAL loses its + voltage); thiazides keep Ca²⁺",
+        "Aldosterone adds ENaC → lumen more negative → more **K⁺ secreted**",
+        "Renin: ↓ afferent pressure, sympathetic **β1**, ↓ macula densa NaCl",
+        "NSAIDs block those prostaglandins → renin, aldo ↓ → **hyperkalemia** in CKD",
+        "ANP **inhibits**: renin, aldosterone, ADH, collecting duct Na⁺ reabsorption"
+      ],
+      "trick": "Loops Lose calcium; thiazides hold on to it.",
+      "say": [
+        "[>] [*] Loops lose calcium; thiazides keep it. [>] Aldosterone adds sodium channels, and more potassium is secreted.",
+        "[>] Renin answers low pressure, sympathetic beta-one and low macula densa salt. [>] Ibuprofen blocks that prostaglandin signal, so in kidney disease potassium climbs.",
+        "[>] A-N-P? Put your money on inhibition."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "RN-5 · The kidney patient in the chair",
+      "title": "Kidney disease in the chair",
+      "cards": [
+        {
+          "head": "Day after dialysis",
+          "body": "Heparin worn off; fluid and electrolytes at their best. No BP cuff or IV on the **fistula arm**"
+        },
+        {
+          "head": "No NSAIDs",
+          "body": "**Acetaminophen** first; opioids at the lowest dose. Amoxicillin, cephalexin: longer intervals"
+        },
+        {
+          "head": "Bleeding",
+          "body": "Uremic platelets bleed even with a normal count: plan local hemostasis"
+        },
+        {
+          "head": "Mouth and jaws",
+          "body": "Ammonia breath, uremic stomatitis, pale mucosa, petechiae; lost lamina dura, brown tumors"
+        },
+        {
+          "head": "On diuretics",
+          "body": "Orthostatic hypotension (sit up slowly), dry mouth, bathroom breaks, cramps"
+        }
+      ],
+      "say": [
+        "[>] On dialysis? Keep cuffs and needles off the fistula arm. [>] No ibuprofen: acetaminophen instead.",
+        "[>] Uremic platelets bleed, even with a normal count. [>] Look for ammonia breath and a lost lamina dura. [>] On diuretics? Sit them up slowly."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A patient with COPD has a low pH, a high PCO₂ and a high HCO₃⁻. What is it?",
+      "choices": [
+        "Metabolic acidosis",
+        "Respiratory acidosis with renal compensation",
+        "Metabolic alkalosis",
+        "Respiratory alkalosis"
+      ],
+      "answer": 1,
+      "why": "pH down, PCO₂ up: opposite, so respiratory. The kidneys keep HCO₃⁻ to compensate, over days.",
+      "say": [
+        "Lightning round. C-O-P-D: low P-H, high P-C-O-two, high bicarbonate. What is it?",
+        "Respiratory acidosis: P-C-O-two moved opposite the P-H. The high bicarbonate is the kidneys compensating."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A patient has hemodialysis on Monday, Wednesday and Friday and needs an extraction. Which day is best?",
+      "choices": [
+        "Monday, right after dialysis",
+        "Tuesday",
+        "Wednesday, before dialysis",
+        "Any day, with ibuprofen afterward"
+      ],
+      "answer": 1,
+      "why": "The day after dialysis: the heparin has worn off, and fluid and electrolytes are at their best.",
+      "say": [
+        "Dialysis Monday, Wednesday and Friday, and an extraction to do. Which day?",
+        "Tuesday, the day after. The heparin has worn off and fluids are at their best."
+      ]
+    }
+  ]
+}

@@ -32,7 +32,7 @@ node tools/podcast/extract_hub.js <hub> <scratch>/src
 ```
 
 That writes each lecture's As taught notes (with its exam count), `exam.txt` (`EXAM_INFO`, counts, course dates),
-`hints.txt` (the professors' quotes, emphasize and deemphasize), `cram.txt` and `likely.txt`. Read all of it. Also read
+`hints.txt` (the professors' quotes; an older hub's may still have deemphasize ones: leave those out), `cram.txt` and `likely.txt`. Read all of it. Also read
 the hub's in-class review items if it has them (its `"src":"review"` questions in `hubs/<hub>/content/questions.json`) and `LESSONS.md`'s live signals for the hub (what the class misses).
 
 Never use graded quiz, take-home or exam content, or anything still open (Canvas quizzes): same rule as the hub.
@@ -47,8 +47,8 @@ Copy the header comment from the last script and update it (sources, the exam, t
 2. **One segment per lecture or per gland/topic** (`## N. Title`, these become the chapters), 3-6 minutes each, with
    time roughly in proportion to the exam counts. Each one: what the professor said to know (quote `hints.txt` word for
    word and say it's a quote), the facts behind every `likely.txt` topic, the review items' answers explained, the
-   look-alikes the class mixes up, and what was de-emphasized, said only as the professor's "skip this, know that" (never
-   teaching the skipped point: `vault/rules/dont-ask-what-professors-skip.md`). Hooks and mnemonics from the notes.
+   look-alikes the class mixes up. Nothing a professor said to skip, not even to say it's skipped (Sam, 2026-11-23:
+   `vault/rules/dont-ask-what-professors-skip.md`). Hooks and mnemonics from the notes.
 3. **Lightning round**: 25-35 one-line questions, `Question? [pause 2.5] Answer.` on one paragraph each (the inline pause
    cues the bell). Cover every lecture.
 4. **Sign-off**: the plan for the night before and the morning of, a lore callback, the exam day (not the time), and
@@ -95,9 +95,12 @@ result: `ffprobe` duration under the limit Sam gave, `<mp3>.json` chapters in or
 
 ## 5. Wire it in
 
-- **Hub** (on the engine): `"podcast": { id, show: "Timmy Time", title, src: "audio/timmy-time.mp3", duration, blurb,
-  chapters, fans }` in `hubs/<hub-id>/content/core.json` (copy `duration` and `chapters` from the json; chapter titles are
-  the `##` titles without numbers), then `node tools/hub-next/build.mjs --hub <hub-id>`. `fans` is the episode's lore
+- **Hub** (on the engine): `"podcast": { id, show: "Timmy Time", title, duration, blurb, chapters, fans }` in
+  `hubs/<hub-id>/content/core.json` (copy `duration` and `chapters` from the json; chapter titles are the `##` titles
+  without numbers), then publish the episode to the audio site: `node tools/audio/push.mjs <hub-id> --only timmy-time
+  --wait` (`vault/how-to/publish-recordings.md`). It writes `content/audio.json` and runs the build, which sets
+  `podcast.src` to the episode's address there; without it the hub shows no Timmy Time. Commit `content/audio.json`, never
+  the mp3. `fans` is the episode's lore
   comments (`vault/rules/podcast-reactions.md`): roll 1-3 at random, write each in character about this episode, from
   `LORE.md`'s characters (or a new one added there). The engine draws the rest itself: the animated Timmy Time card among
   Home's quick links, the big tile in More (`#more/timmy`) and the player with its likes, dislikes and comments
@@ -127,7 +130,10 @@ result: `ffprobe` duration under the limit Sam gave, `<mp3>.json` chapters in or
 
 ## 7. Ship
 
-Commit the script, lexicon, mp3 (tens of MB is fine; never commit stems or the json), hub, dashboard, About page,
+**Never commit the mp3** (Sam, 2026-11-22: `vault/rules/no-narration-in-the-repo.md`; `.gitignore` leaves it out and CI's
+public-repo check fails one added anyway): until the audio repo that rule describes exists, an episode is for a local listen,
+and wiring it into a hub waits for that repo (package 5 of `vault/tasks/2026-11-22-sustainable-for-years.md`). Never commit
+stems or the json either. Commit the script, lexicon, hub, dashboard, About page,
 LORE.md, the hub's vault note and DEPLOY_NOTES.md. Push, open a draft PR (student-facing summary, the length, the chapters, the lore added,
 the pronunciation fixes), subscribe to it, and fix CI until green. Merge only if Sam said to; otherwise Sam merges.
 For the site changelog, add a line to `tools/after-merge/changelog.txt` in the PR (`<hub> | <message>`); the After merge

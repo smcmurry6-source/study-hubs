@@ -1,0 +1,216 @@
+{
+  "id": "et",
+  "title": "Ethics & Professionalism",
+  "intro": "Ethics and professionalism. The Code's five principles and classic cases, then consent, HIPAA and needlesticks.",
+  "scenes": [
+    {
+      "type": "mnemonic",
+      "kicker": "ET-1 · The ADA Code in practice",
+      "title": "Five principles, in Code order",
+      "word": "ANBJV",
+      "items": [
+        "Autonomy (1): **self-governance**, consent, records",
+        "Nonmaleficence (2): **do no harm**, impairment, abandonment",
+        "Beneficence (3): **do good**, report abuse",
+        "Justice (4): **fairness**, whom you treat, colleagues",
+        "Veracity (5): **truthfulness**, fees, claims, ads"
+      ],
+      "phrase": "A Nice Big Juicy Veneer",
+      "say": [
+        "Five principles, always in Code order. They're aspirational; the Code's specific rules bind members.",
+        "[>] Autonomy, self-governance. [>] Nonmaleficence, do no harm. [>] Beneficence, do good.",
+        "[>] Justice, fairness. [>] Veracity, truthfulness. [*] A nice big juicy veneer."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "ET-1 · The classic cases",
+      "title": "Autonomy and nonmaleficence",
+      "heads": [
+        "Case",
+        "Principle",
+        "The answer"
+      ],
+      "rows": [
+        [
+          "New dentist wants records; bill unpaid",
+          "Autonomy · 1.B",
+          "Send copies, free or **nominal** cost"
+        ],
+        [
+          "Colleague practicing impaired",
+          "Nonmaleficence · 2.D",
+          "Urge treatment; report to the committee"
+        ],
+        [
+          "Dismissing a patient mid-treatment",
+          "Nonmaleficence · 2.F",
+          "**Adequate notice** and time to switch"
+        ]
+      ],
+      "say": [
+        "[>] A new dentist wants the records, and the bill's unpaid. Send them anyway.",
+        "[>] An impaired colleague: urge treatment. With first-hand knowledge, report to the professional assistance committee.",
+        "[>] Ending care midway is abandonment. Give adequate notice first."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "ET-1 · The classic cases",
+      "title": "Justice and veracity",
+      "heads": [
+        "Case",
+        "Principle",
+        "The answer"
+      ],
+      "rows": [
+        [
+          "Patient with HIV or hepatitis",
+          "Justice · 4.A",
+          "Treat on the **same basis** as anyone"
+        ],
+        [
+          "A stranger's weekend emergency",
+          "Justice · 4.B",
+          "Arrange care, then return them"
+        ],
+        [
+          "Poor work by the last dentist",
+          "Justice · 4.C",
+          "Don't disparage; report gross or continual"
+        ],
+        [
+          "Coupon site keeps a cut of fees",
+          "Justice · 4.E",
+          "Fee splitting: **forbidden**"
+        ],
+        [
+          "Copay waived, insurer not told",
+          "Veracity · 5.B",
+          "**Overbilling**"
+        ]
+      ],
+      "say": [
+        "[>] H-I-V or hepatitis: treat on the same basis. [>] A stranger's emergency: arrange care, then send them back.",
+        "[>] Another dentist's poor work: don't disparage. Report only gross or continual faults.",
+        "[>] Split fees: never. [>] A copayment waived without telling the insurer is overbilling. That's veracity."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "ET-2 · Consent, HIPAA, reporting",
+      "title": "Informed consent",
+      "cards": [
+        {
+          "head": "A discussion, not a form",
+          "body": "Diagnosis, treatment, risks, benefits, alternatives (incl. none), costs. The form only documents it"
+        },
+        {
+          "head": "Canterbury v. Spence, 1972",
+          "body": "**Reasonable-patient** standard: what a reasonable person in the patient's position finds significant"
+        },
+        {
+          "head": "Minors",
+          "body": "Parent or legal guardian (custodial parent after divorce); **emancipated** minors consent themselves"
+        }
+      ],
+      "trick": "Canterbury: the reasonable PATIENT's standard, not just the dentists' custom",
+      "say": [
+        "[>] Consent is a discussion, and no treatment counts as an alternative. The form only documents it.",
+        "[>] Canterbury versus Spence: [*] disclose what a reasonable patient would find significant, not just what dentists customarily tell.",
+        "[>] Minors: a parent or guardian consents, unless emancipated."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "ET-2 · Bloodborne pathogens",
+      "title": "Needlestick from an infected source",
+      "big": true,
+      "cards": [
+        {
+          "head": "HBV ~30%",
+          "body": "6–30%. Survives at least a week dry. The **only vaccine**: offered **free** (a refusal is signed)"
+        },
+        {
+          "head": "HCV ~2%",
+          "body": "No vaccine"
+        },
+        {
+          "head": "HIV ~0.3%",
+          "body": "No vaccine. Prophylaxis ASAP: ideally **within 2 h**, no later than **72 h**"
+        },
+        {
+          "head": "After a stick",
+          "body": "Wash with soap and water; don't squeeze or use bleach; report at once; test the source with consent"
+        }
+      ],
+      "trick": "Hep B is Big: about 30%, and the only one with a vaccine",
+      "say": [
+        "Needlestick, infected source: [>] hepatitis B, about thirty percent. [>] Hepatitis C, about two. [>] H-I-V, about zero point three.",
+        "[*] B is for big, and the only one with a vaccine, offered free.",
+        "[>] Then wash, report at once, and start H-I-V prophylaxis, ideally within two hours."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "ET-2 · Confidentiality",
+      "title": "HIPAA and the duty to warn",
+      "items": [
+        "No authorization needed: **treatment, payment, operations**, legal reports",
+        "Marketing, a patient photo on social media: **written** authorization",
+        "**Tarasoff**: protect an identifiable person from a serious threat"
+      ],
+      "trick": "T-P-O needs no signature: Treatment, Payment, Operations",
+      "say": [
+        "[>] HIPAA needs no authorization for treatment, payment or operations, or legally required reports. [*] T-P-O.",
+        "[>] Marketing, or a patient's photo on social media, needs it in writing.",
+        "[>] Tarasoff: confidentiality yields to a serious threat against an identifiable person."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "ET-2 · Ethical reasoning",
+      "title": "Valid versus sound",
+      "items": [
+        "**Valid**: the structure guarantees the conclusion",
+        "**Sound**: valid, with **true premises**"
+      ],
+      "say": [
+        "[>] An argument is valid when its structure guarantees the conclusion. [>] It's sound when it's valid and its premises are true."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A seven-year-old has a torn labial frenum and bruises in different stages of healing. The parent's story keeps changing. What do you do?",
+      "choices": [
+        "Report your suspicion to child protective services or the police",
+        "Wait until you have proof of abuse",
+        "Ask the parent's permission before reporting",
+        "Note it in the chart and recheck at recall"
+      ],
+      "answer": 0,
+      "why": "Dentists are mandated reporters. A reasonable suspicion is enough; good-faith reporters are immune.",
+      "say": [
+        "Lightning round. Torn frenum, bruises of different ages, a story that keeps changing. What do you do?",
+        "Report the suspicion. Proof isn't needed, and good-faith reporters are immune."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "Without a signed authorization, may you send a patient's radiographs to the oral surgeon you are referring him to?",
+      "choices": [
+        "Yes: sharing for treatment needs no authorization",
+        "No: HIPAA requires written authorization for any sharing",
+        "Only once the patient's bill is paid in full",
+        "Only if the surgeon works in your practice"
+      ],
+      "answer": 0,
+      "why": "Treatment, payment and health care operations need no authorization; minimum necessary doesn't apply to treatment.",
+      "say": [
+        "Without a signed authorization, can you send a patient's radiographs to the surgeon you're referring him to?",
+        "Yes. Sharing for treatment needs no authorization. T-P-O."
+      ]
+    }
+  ],
+  "outro": "That's ethics. Send the records."
+}

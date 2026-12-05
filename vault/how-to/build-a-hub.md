@@ -30,14 +30,31 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
   `widget/hub.bundle.js`. Nothing else goes in the page.
 - **The content**, `hubs/<hub-id>/content/`: `core.json` (lectures with `id`, `num`, `title`, `who`, `status` taught /
   slides / upcoming, `tag`, and `from` when the lecture's line under its title shouldn't read "recording and slides" or
-  "slides only", e.g. "recording only" for a lecture whose slides couldn't be read; `examInfo`, `courseDates`, `likelyTopics`, the mock blueprint (and, if you want it, `mock.likelyShare`, 0-1:
+  "slides only", e.g. "recording only" for a lecture whose slides couldn't be read; `exams` (each with `id`, `label`, `date`,
+  `time`, `closes`; an exam whose date isn't announced yet leaves `date` out, and the hub's `examNote`, such as boards'
+  "INBDE ~Aug 2028", shows on Home's card in place of the countdown, with "Dates aren't announced yet": no check-in, no
+  exam-eve cap in spaced review, and the dates never archive it); `examInfo`, `courseDates` (without any, Home leaves the
+  Course timeline out), `likelyTopics`, the mock blueprint (and, if you want it, `mock.likelyShare`, 0-1:
   about that share of each lecture's mock questions from its High likelihood ones; Occlusion's final used 0.75), `examCounts` if counts per
-  lecture were announced, the podcast), `questions.json` (every question, each with `src` and its `why`),
-  `notes.json` (`full` and `plain`), `study.json` (hints quoted from the recordings, the cram sheet, the Side by side
-  tables and processes, the arcade's sort sets), `figures.js/css` and `arcade.js/css`. **The JSON is the source**: edit
+  lecture were announced, the podcast), `questions.json` (every question, each with `src` and its `why`; optional, for
+  any hub since 2026-11-30: `cue`, a memory hook shown under the verdict after a miss; `fixed: true`, the choices in the
+  order written; `pin: [i]`, those choices always last; `fmt` `"not"` or `"least"`, filed and drawn like `"except"`, the
+  word in capitals; `refs`, fact ids or `https://` links shown as source chips under the explanation),
+  `notes.json` (`full` and `plain`; an element with `data-ref` gets the same chip), `study.json` (hints quoted from the
+  recordings, the cram sheet, the Side by side tables and processes, the arcade's sort sets), `facts.json` (optional:
+  the public part of each cited fact, its source's name, link and date, fetched only when something cites one; the
+  boards converter writes it), `figures.js/css` and `arcade.js/css`. **The JSON is the source**: edit
   it by hand or with a script, then run `node tools/hub-next/build.mjs`, which rebuilds the question index and each
   lecture's High yield and writes the files in one layout (CI's `--check` fails on a stale one). Its header lists every
   file.
+- **Three opt-in settings for the notes** (2026-11-30, for the boards hub, its plan's T-08; a hub without them draws as
+  before): `SH_HUB.notes.levels` names the reading levels and orders them (`{ plain: "Core", full: "Deep dive" }`: the
+  levels it names come first, in its order, and a new reader opens on the first); `"hy": false` in `core.json` turns High
+  yield off (no `likelyTopics`, which the build then refuses; no third level in `notes.json`; no High likelihood toggle or
+  "Most likely questions"; the smoke test asks for no topics); and a question's `sec`, naming a notes section's id (a
+  `<section id>` or an h2 to h4 with an id), gives that section a **Practice this section** button into the bank, filtered
+  to the section (`STATE.ui.qsec`). `tools/ci/smoke.js` checks all three on a fixture made from the first hub, and the
+  button on any hub whose questions have a `sec`.
 - **The engine owns** the frame, Home ([hub-home-page](../rules/hub-home-page.md)), the question card, the bank and its
   filter panel ([question-bank-filter-panel](../rules/question-bank-filter-panel.md)), Learn and Flashcards, the rewards,
   the mock, More and the settings. A hub never copies or patches them: a change for every hub goes in the engine (the
@@ -46,8 +63,13 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
 - **Its own drawn art** ([every-hub-gets-its-own-art](../rules/every-hub-gets-its-own-art.md)): an emblem, a masthead
   scene, a mastery medal set and the arcade lobby's drawings unique to the hub, plus its tint (the hub's color: there is
   no palette or type trio to pick any more), drawn in SVG in Timmy's ink in `tools/figures/site/` (then
-  `node tools/figures/site/build.mjs`, which writes `widget/hub-art/<hub-id>.js`). Never another hub's art, a recolored
+  `node tools/figures/site/build.mjs`, which writes `widget/hub-art/<hub-id>.js` once `hubs/<hub-id>/index.html` exists,
+  and deletes it when the page comes down). Never another hub's art, a recolored
   copy or the generic placeholder; Sam sees it in screenshots (and the hub's preview, if Sam asks for one).
+  **The page takes the tint from `widget/hub.css`**, not from the art: add the hub's line beside Review of Systems'
+  (`:root[data-hx-hub="<hub-id>"], .hx[data-hub="<hub-id>"]` with its `--hub`, `--hub-mid`, `--hub-light`, `--hub-dark` from
+  `style.mjs`; the ink 4.5:1 or more on its light, or a deeper `--hub-text`), then the bundles. Without it the page draws in
+  the default grey-purple, as Review of Systems did for its first three days ([BUG-198](../release/bug-log.md)).
 - **Questions:** every choice with its why ([every-choice-gets-a-why](../rules/every-choice-gets-a-why.md)),
   `likelyTopics` ([high-likelihood-topics](../rules/high-likelihood-topics.md)), and per taught lecture about 5
   two-statement, 8 true/false and 3-5 numbered-statement items
@@ -60,15 +82,41 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
 - **Diagrams:** a diagram review, each candidate put to Sam separately before anything is drawn
   ([diagram-review](../rules/diagram-review.md)); approved figures are built in `tools/figures/<hub-id>/`
   ([diagrams-anima](../rules/diagrams-anima.md)), which writes `content/figures.js` and `figures.css`. Figure text is
-  11 px at the smallest.
+  11 px at the smallest. **A hub with no figures** (Review of Systems until its figures came, 2026-11-30) says so in its page's settings,
+  `figures: false` in `SH_HUB`, so the notes don't ask for files that aren't there; `node tools/ci/syntax.js` fails a hub
+  whose setting and `content/figures.js` disagree.
 - **Arcade:** the games list is `SH_HUB.arcade.games`, the hub's pick `arcade.first`, and its skin `content/arcade.js`
   and `arcade.css`, with the hub's own names, story and art ([arcade-skins](../rules/arcade-skins.md)).
+  Starting from Exam 3's `content/arcade.js` (git, `b0057d1`): **leave out its own lobby**, which the engine never shows
+  (checked 2026-11-20). More's Arcade is drawn by `moreArcade()` in `widget/hub.js`, and every game's Back, the game-over
+  card's Arcade button included, goes to that lobby (the engine takes the click before the game's own handler), so
+  `renderLobby()`, `renderBoards()` (the per-game top-ten boards, `.ar-board-grid`; Perio's `.ar-board-tabs`),
+  `thumbTile()`, the lobby's mute button and their `.ar-hero` / `.ar-board*` / `.ar-tile` styles in `arcade.css` are dead
+  code there; `startGame()`'s "still loading" fallback toasts without drawing a lobby, and `bindCommon()`'s Back only has
+  to leave full screen. The only class board a game shows is the game-over card's top five (`.gm-lb`), where a name opens
+  that classmate's place. The return value the engine needs is `{ startGame, stopAll, current }`.
+  **A small phone:** `widget/games.css` keeps every game inside a 320 px phone at XX-Large (220 px of layout; the 2026-11-20
+  sweep of Exam 3's six games): the dark panel bleeds by the page's gutter, not `arcade.css`'s 20 px; a sort game's two
+  bins (`.ss-bins`) stay equal halves; the crossword sizes its cells from its stage (`cqi`, not `100vw`, which the text
+  size's zoom makes too wide); Showdown's columns show only the lecture's tag; Smile's marquee stacks and a long intro
+  keeps its Play button in view. A hub's own game in `arcade.js` needs the same care: a grid of `1fr` columns is
+  `minmax(0, 1fr)`, a size from `vw` is from the stage. `tools/ci/smoke.js` opens and starts every game at that size
+  and fails on sideways scroll, and checks a visit from the game-over board.
 - **Patient Box cases** go in `core.json`'s `pcases` ([draw-a-patient-box-case](draw-a-patient-box-case.md)).
+- **Case sets** (INBDE-style: one patient, two to six questions in order, feedback after the last; since 2026-11-30) go in
+  `core.json`'s `cases`: `{ "id": "c-…", "box": [["Patient", "Male, 58 years old"], ["Chief complaint", "…"], …], "items":
+  ["<qid>", …] }`, with an optional `title`, `stim` (figure keys drawn under the box) and `pcase` (a drawn Patient Box case
+  from `pcases`, whose rows and figures come first). Each item carries `"case": "<case id>"`, is multiple choice or
+  select-all, and is in one case only; its own `pbox` rows, if any, show under the case's box as "This question adds".
+  `node tools/hub-next/build.mjs` refuses a case that breaks any of that (`checkCases()`). With cases, the bank shows a
+  **Cases** set (`widget/case-sets.js`), and Practice and the other sets show a case's question with its box and "Same
+  patient · 2 of 3"; the mock still draws them one by one, as any question (case blocks are the boards brief T-14).
 
 ## Wire it into the site, in the same PR
 
 - `hubs.js` (the dashboard's hubs, edited by hand): the hub's entry under `hubs` (its class, title, exams and dates,
-  what it covers; `checkinHour` / `archiveHour` when an exam closes late), its class under `classes` if it's new, and
+  what it covers; `checkinHour` / `archiveHour` when an exam closes late; an exam with no date yet: `"exams": []` and
+  `examNote`, which its tab and card read), its class under `classes` if it's new, and
   its short name under `labels`.
 - `sw.js`: the hub in `HUBS`, and bump `VERSION` (`node tools/ci/syntax.js` fails a live engine hub that isn't there).
 - `review/index.html`: `HUB_LABEL`, `HUB_COLOR`, `HUB_TITLE`. `tools/publish-recap.js`: `HUB_COLOR`, `HUB_TITLE`.
@@ -103,8 +151,20 @@ student still has open from before the edit is graded against the key it showed.
 `node tools/ci/syntax.js`, `node tools/ci/vault.js` and `node tools/ci/smoke.js`: the smoke test clicks through the
 hubs you changed (all of them when a shared file changed) on desktop and phone and fails on missing formats, whys, predicted topics or narration files; `node tools/hub-next/build.mjs --check` fails on content that wasn't rebuilt. Its first local run
 writes the hub's question-id registry, `tools/question-ids/<hub-id>.txt`: commit it
-([question-ids-are-permanent](../rules/question-ids-are-permanent.md)). Then a draft PR
-([ship-a-change](ship-a-change.md)).
+([question-ids-are-permanent](../rules/question-ids-are-permanent.md)).
+
+**Read every answer key before the PR** (Sam, 2026-11-24: "adding the answer key step is good"). The lint checks that a key
+is in range and that every choice has a why, but not that the key points at the right choice: Review of Systems shipped
+with 51 of Head & Neck's 68 single-answer keys one choice past the answer their own explanations gave, and the class found
+them in its first two days ([LESSONS.md](../../LESSONS.md)). For every new or redrafted question, read the stem, the keyed
+choice, the explanation and every why together, and check that the keyed choice is the one they call right (for EXCEPT
+and which-is-false items, the false one). Give it to agents, one per course or about 200 questions, each asked only to
+read keys against explanations and whys and list the ids that disagree with the right choice (2-4 minutes a course); read
+each listed question yourself before changing a key. Single-answer formats need it most: a true/false, two-statement or
+numbered choice says what it means in its own words, an index doesn't. A key fixed after students answered also needs the
+class's numbers recounted after the merge, as `tools/data-fixes/2026-11-24-review-of-systems-keys.sql` did.
+
+Then a draft PR ([ship-a-change](ship-a-change.md)).
 
 ## Adding a lecture
 
@@ -114,7 +174,7 @@ Adding a lecture to a live hub, or taking one from slides-only to taught, needs 
 - notes at both written levels and all three mp3s (High yield is built from the notes, then recorded:
   [text-and-audio-never-drift](../rules/text-and-audio-never-drift.md));
 - exam hints quoted from the recording, and its `likelyTopics` entries ranked with the rest;
-- questions in all three extra formats, each choice with its why;
+- questions in all three extra formats, each choice with its why, and every key read against its explanation and whys (Check, above);
 - Side by side tables, cram lines, arcade words or sort sets (`study.json`);
 - the mock blueprint, `examInfo` and `courseDates` if the exam's scope or dates change (and the exam's date in `hubs.js`);
 - a diagram review for the new lecture, put to Sam;

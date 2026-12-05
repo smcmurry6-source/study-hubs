@@ -13,8 +13,9 @@
  *                   no Timmy Time and Listen reads in the device's voice; vault/rules/archived-hubs-drop-their-audio.md)
  *   questions.json  every question in its final shape, its whys on it
  *   notes.json      the notes at both reading levels (full, plain), the High yield level built from them (hy), and
- *                   hyAudio: the lectures whose High yield narration matches it (hyRecorded below), and on a hub with
- *                   a professor's study guide, guideAudio: whether audio/guide.mp3 was spoken from today's guide
+ *                   rec and recBase: the recordings the page may play (below)
+ *   audio.json      (optional) the hub's recordings on the audio site, written by tools/audio/push.mjs, never by hand
+ *                   (tools/audio/site.mjs; vault/how-to/publish-recordings.md)
  *   study.json      hints, the cram sheet, the Review tables and processes (Side by side), the arcade's sort sets
  *   figures.js/.css the hub's drawings (built by its figure build, tools/figures/<hub>/build.mjs, where it has one)
  *   arcade.js/.css  the hub's arcade (its games list and skin)
@@ -25,8 +26,11 @@
  *
  *   core.json's index   from questions.json
  *   notes.json's hy     from the As taught notes, core.json's likelyTopics, study.json's hints and the questions
- *                       (tools/hub-next/high-yield.mjs; Sam, 2026-11-12), and hyAudio from the recordings on disk
- *   notes.json's guideAudio  from audio/guide.mp3's words file and study.json's guide (tools/hub-next/guide.mjs)
+ *                       (tools/hub-next/high-yield.mjs; Sam, 2026-11-12); not on a hub with core.json's "hy": false
+ *                       (High yield off, which then has no likelyTopics either)
+ *   notes.json's rec    from audio.json: each lecture's level and the study guide (tools/hub-next/guide.mjs) whose
+ *                       recording was spoken from today's text, by its file on the audio site (recBase); and core.json's
+ *                       podcast.src, Timmy Time's address there, while audio.json names an episode
  *
  * and writes the four JSON files in one layout (a question, a lecture, a hint, a topic to a line), so a change shows up
  * in a diff as the lines it touched. Edit the JSON (by hand or with a script), then run this.
@@ -35,32 +39,25 @@
  *   node tools/hub-next/build.mjs --check      fail if a file isn't what this would write (CI runs this)
  *   node tools/hub-next/build.mjs --hub perio
  */
-import { readFileSync, writeFileSync, existsSync, statSync, readdirSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { guideSpoken } from "./guide.mjs";
 import { highYield } from "./high-yield.mjs";
+import { recordings, hubBase } from "../audio/site.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 /* the hubs on the engine: every hub with content beside its page */
 export const engineHubs = () => readdirSync(join(ROOT, "hubs")).filter((h) => existsSync(join(ROOT, "hubs", h, "content", "core.json"))).sort();
 
-/* High yield's narration (vault/tasks/done/2026-11-12-high-yield-narration.md): hubs/<hub>/audio/<lecture>-hy.mp3, made by
-   tools/narrate.py from notes.json's hy, with its words file beside it saying which text it was spoken from ("h", the
-   first 12 hex digits of the SHA-1 of the HTML: narrate.py's text_hash). High yield changes whenever the notes, predicted
-   topics, hints or questions do, so the page is offered the recording only while it was spoken from today's High yield;
-   otherwise Listen reads it in the device's voice, and tools/ci/smoke.js fails until it's recorded again
-   (vault/rules/text-and-audio-never-drift.md). Record or re-record it, then run this build again. */
-const textHash = (html) => createHash("sha1").update(html, "utf8").digest("hex").slice(0, 12);
-function hyRecorded(hub, lec, html){ return recorded(hub, lec + "-hy.mp3", html); }
-/* the same for a professor's study guide: audio/guide.mp3, spoken from tools/hub-next/guide.mjs's text of the page */
-function recorded(hub, file, html){
-  const mp3 = join(ROOT, "hubs", hub, "audio", file), wf = mp3.replace(/\.mp3$/, ".words.json");
-  if (!existsSync(mp3) || !existsSync(wf)) return false;
-  try { const d = JSON.parse(readFileSync(wf, "utf8")); return d.v === 1 && d.h === textHash(html) && d.bytes === statSync(mp3).size; } catch (e) { return false; }
-}
+/* The recordings (vault/how-to/publish-recordings.md): on the audio site, a second repo's Pages site, never in this repo
+   (vault/rules/no-narration-in-the-repo.md). content/audio.json names each with "h", which text it was spoken from (the
+   first 12 hex digits of the SHA-1 of the HTML: narrate.py's text_hash). The notes change, and High yield changes whenever
+   the notes, predicted topics, hints or questions do, so the page is offered a recording only while it was spoken from
+   today's text (tools/audio/site.mjs, recordings()); otherwise Listen reads it in the device's voice, and tools/ci/smoke.js
+   fails until it's recorded again (vault/rules/text-and-audio-never-drift.md). Record it, push it
+   (node tools/audio/push.mjs <hub>), then run this build again. */
 
 /* One layout for the four files. questions.json: a question to a line. The others: a key to a line, and under it a
    line for each item of a list of things (lectures, topics, hints) or each key of a map (a lecture's notes); the
@@ -107,6 +104,43 @@ export function checkVariants(questions, V){
   return bad;
 }
 
+/* Case sets (core.json's cases, the engine's Cases set: widget/case-sets.js; T-10 on claude/boards-hub): each
+   { id, box: [[label, value], ...], items: [qid, ...] }, optionally title, pcase (a drawn dental case in core.json's
+   pcases) and stim (figure keys); 2 to 6 questions on one patient, in the order of the visit, each carrying the case's id
+   as `case` and answered by a pick (multiple choice or select all), so the set can hold its answers until the last one.
+   A question is in one case at most, and a question that names a case is in it. Returns the problems. */
+export function checkCases(core, questions){
+  const cases = core.cases, bad = [];
+  if (cases === undefined) { questions.filter((q) => q.case).forEach((q) => bad.push(`${q.id}: names the case "${q.case}", and core.json has no cases`)); return bad; }
+  if (!Array.isArray(cases)) return ["cases is not a list"];
+  const byQ = new Map(questions.map((q) => [q.id, q])), ids = new Set(), inCase = new Map();
+  const str = (v) => typeof v === "string" && v.trim().length > 0;
+  for (const [k, c] of cases.entries()) {
+    const at = `case ${c && c.id ? c.id : "#" + (k + 1)}`;
+    if (!c || typeof c !== "object") { bad.push(`${at}: not an object`); continue; }
+    if (!/^[a-z0-9][a-z0-9_-]{0,63}$/i.test(String(c.id || ""))) bad.push(`${at}: its id is letters, digits, - and _ (it goes in the page's address)`);
+    if (ids.has(c.id)) bad.push(`${at}: two cases have this id`); ids.add(c.id);
+    if (c.title !== undefined && !str(c.title)) bad.push(`${at}: an empty title`);
+    const box = c.box === undefined ? [] : c.box;
+    if (!Array.isArray(box) || box.some((r) => !Array.isArray(r) || r.length !== 2 || !str(r[0]) || typeof r[1] !== "string")) bad.push(`${at}: box is a list of [label, value] rows`);
+    else if (!box.length && !c.pcase) bad.push(`${at}: an empty box (a case shares its patient box)`);
+    if (c.pcase !== undefined && !(core.pcases && core.pcases[c.pcase])) bad.push(`${at}: pcase "${c.pcase}" is not in core.json's pcases`);
+    if (c.stim !== undefined && (!Array.isArray(c.stim) || c.stim.some((s) => !str(s)))) bad.push(`${at}: stim is a list of figure keys`);
+    if (!Array.isArray(c.items)) { bad.push(`${at}: items is a list of question ids`); continue; }
+    if (c.items.length < 2 || c.items.length > 6) bad.push(`${at}: 2 to 6 questions (items), not ${c.items.length}`);
+    if (new Set(c.items).size !== c.items.length) bad.push(`${at}: a question twice`);
+    for (const id of c.items) {
+      const q = byQ.get(id);
+      if (!q) { bad.push(`${at}: ${id} is not a question`); continue; }
+      if (inCase.has(id) && inCase.get(id) !== c.id) bad.push(`${at}: ${id} is in the case ${inCase.get(id)} too`); inCase.set(id, c.id);
+      if (q.case !== c.id) bad.push(`${at}: ${id} says its case is ${q.case ? `"${q.case}"` : "none"} (a question in a case carries its id as case)`);
+      if (q.type !== "mcq" && q.type !== "multi") bad.push(`${at}: ${id} is ${q.type}; a case's questions are multiple choice or select all`);
+    }
+  }
+  questions.filter((q) => q.case && !inCase.has(q.id)).forEach((q) => bad.push(`${q.id}: names the case "${q.case}", which doesn't list it`));
+  return bad;
+}
+
 const FILES = ["core.json", "questions.json", "notes.json", "study.json"];
 function build(hub){
   const dir = join(ROOT, "hubs", hub, "content");
@@ -116,6 +150,10 @@ function build(hub){
     if (!existsSync(path)) throw new Error(`hubs/${hub}/content/${f} is missing`);
     cur[f] = readFileSync(path, "utf8");
     try { D[f] = JSON.parse(cur[f]); } catch (e) { throw new Error(`hubs/${hub}/content/${f} is not valid JSON: ${e.message}`); }
+  }
+  /* the recordings on the audio site, read only (tools/audio/push.mjs writes it) */
+  if (existsSync(join(dir, "audio.json"))) {
+    try { D["audio.json"] = JSON.parse(readFileSync(join(dir, "audio.json"), "utf8")); } catch (e) { throw new Error(`hubs/${hub}/content/audio.json is not valid JSON: ${e.message}`); }
   }
   const vPath = join(dir, "variants.json");
   if (existsSync(vPath)) {
@@ -137,6 +175,10 @@ export function buildFrom(hub, D){
   /* a question's High likelihood flag (likely: the first predicted topic that lists it, which the bank's filter and tag,
      the mock's share and the drill read) is worked out from core.json's likelyTopics, so it can't fall behind them
      (BUG-164: re-ranking Exam 3's topics left 77 questions in a topic unflagged). Set in place, so its key keeps its spot. */
+  /* High yield off (core.json's "hy": false, the boards hub: Sam, 2026-11-21, no High Likelihood for now): no predicted
+     topics, so no question is High likelihood, and notes.json has no third reading level (no hy, no hyAudio) */
+  const hyOff = core.hy === false;
+  if (hyOff && (core.likelyTopics || []).length) throw new Error(`hubs/${hub}/content/core.json says "hy": false but lists ${core.likelyTopics.length} likelyTopics: take them out, or drop the switch`);
   const firstTopic = {};
   /* a topic's picks (Sam, 2026-11-20, Heme & Endo Exam 3: "can we make it higher yield with less redundant questions"): the
      questions a bank toggle with a basis shows from it (SH_HUB.bank.only's { basis }), each point the topic names asked
@@ -157,14 +199,24 @@ export function buildFrom(hub, D){
     if (bad.length) throw new Error(`hubs/${hub}/content/variants.json:\n  ` + bad.join("\n  "));
     core.variants = Object.keys(D["variants.json"]).length;
   } else delete core.variants;
+  /* the case sets: checked (the engine draws them as they are) */
+  const badCases = checkCases(core, questions);
+  if (badCases.length) throw new Error(`hubs/${hub}/content/core.json's cases:\n  ` + badCases.join("\n  "));
   /* the question index: [id, lecture, High likelihood, source] */
   core.index = questions.map((q) => [q.id, q.lec, q.likely ? 1 : 0, q.src || ""]);
   /* High yield, the third reading level: each lecture's predicted topics with the paragraphs of its notes that teach them */
-  const hy = highYield({ notes: notes.full, topics: core.likelyTopics, hints: study.hints, questions });
-  const notesOut = Object.assign({}, notes, { hy, hyAudio: Object.keys(hy).filter((lec) => hyRecorded(hub, lec, hy[lec])) });
-  /* the study guide's recording, offered only while it was spoken from today's guide (widget/guide.js) */
-  delete notesOut.guideAudio;
-  if ((study.guide || []).length) notesOut.guideAudio = recorded(hub, "guide.mp3", guideSpoken(core.lectures, study.guide));
+  let notesOut;
+  if (hyOff) { notesOut = Object.assign({}, notes); delete notesOut.hy; }
+  else notesOut = Object.assign({}, notes, { hy: highYield({ notes: notes.full, topics: core.likelyTopics, hints: study.hints, questions }) });
+  /* the recordings the page may play: each lecture's level and the study guide (widget/guide.js) spoken from today's text,
+     and Timmy Time; none on a hub with "audio": "off" (hyAudio and guideAudio were this before 2026-12-01) */
+  ["hyAudio", "guideAudio", "rec", "recBase"].forEach((k) => delete notesOut[k]);
+  const texts = {};
+  for (const level of ["full", "plain", "hy"]) for (const [lec, html] of Object.entries(notesOut[level] || {})) texts[lec + "-" + level] = html;
+  if ((study.guide || []).length) texts.guide = guideSpoken(core.lectures, study.guide);
+  const R = recordings(hub, texts, D["audio.json"] || null, core.audio === "off");
+  if (Object.keys(R.rec).length) { notesOut.rec = R.rec; notesOut.recBase = hubBase(hub); }
+  if (core.podcast) { if (R.pod) core.podcast.src = R.pod; else delete core.podcast.src; }
   const out = {
     "core.json": layout("core.json", core),
     "questions.json": layout("questions.json", questions),
@@ -195,5 +247,5 @@ if (isMain) {
     }
     console.log(`${hub}: ${n} questions${CHECK ? "" : ", content up to date"}`);
   }
-  if (stale) { console.error(`${stale} file(s) stale: the content changed since its High yield and question index were built (or a lecture's High yield or the study guide's narration was recorded since, or a file was saved in another layout).`); process.exit(1); }
+  if (stale) { console.error(`${stale} file(s) stale: the content changed since its High yield and question index were built (or content/audio.json changed since, or a file was saved in another layout).`); process.exit(1); }
 }

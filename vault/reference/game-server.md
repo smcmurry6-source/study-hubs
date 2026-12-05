@@ -1,6 +1,6 @@
 ---
 type: reference
-tags: [supabase, xp, ranks, shop, visiting, idea-board, redesign]
+tags: [supabase, xp, ranks, shop, visiting, idea-board, redesign, mystery-box]
 ---
 
 # The game layer's server (migration_v54)
@@ -20,7 +20,8 @@ the home of the details: read `migration_v54.sql` (its sections are numbered as 
 
 - Today's functions keep today's rules for every page that still calls them: `record_personal_answer` (the 600-a-day cap
   included), `record_achievement`, `get_rank_profile`, `get_widget_bootstrap`, `get_pet_days`, `get_my_inbox`,
-  `set_report_resolved` and the boards. The new pages call the `_v2` functions and the new ones below.
+  `set_report_resolved` and the boards. The new pages call the `_v2` functions and the new ones below
+  (and, since 2026-11-21, #523, no page falls back to the old ones).
 - Three of today's functions are replaced with versions that do the same while the new tables are empty (`tools/release/xp.js`
   checks every total, profile, board and trophy rate before and after): `sh_xp_on_insert` (a v2 answer adds no capped answer
   XP; its award pays instead), `sh_xp_rebuild` (adds the award rows and replays the v2 answers) and `redeem_link_code` (also
@@ -86,6 +87,42 @@ the home of the details: read `migration_v54.sql` (its sections are numbered as 
   sums after all its scenarios, and the query at the end of `migration_v79.sql` does the same on the live database.
   Since migration_v80 an answer's `answer_xp` row is inserted once, at the end of `sh_answer`, with its reply.
 - XP itself (`xp_visitors.xp`) is today's capped XP for the answers recorded the old way plus the sum of the award rows.
+- **A down hub's answers are packed** (migration_v96, Sam's D of 2026-11-22: [the task](../tasks/2026-11-22-sustainable-for-years.md)):
+  30 days after a hub's page comes down (`hubs_down`), the nightly job (`sh_pack_answers`) replaces each person's
+  `personal_answers`, `answer_xp`, per-answer `xp_awards` and `xp_seen` rows for it with one `answers_packed` row and one
+  award row keyed `pack:<hub>:<id>` (`src` `answer`, the same base and paid XP, so `xp_award_totals` and the wallet don't
+  move). A person's answers on a hub go together, once the newest is over 30 days old. `xp_visitors` and `xp_days` aren't
+  touched; `sh_xp_rebuild` adds each packed day's share (`day_rows`) to `xp_days` and keeps the `pack:` rows and the `goal20`
+  of every packed day, so a rebuild after the pack gives what it gave before (or keeps what the packed answers paid, where
+  a replay would have differed). `first_seen` (the class name's order) and `get_hub_mastery` read the summary too; the
+  delete trigger skips the rebuild while `sh.packing` is on. `tools/release/xp.js` section 16 checks every made-up visitor's
+  totals, the boards and the admin page's numbers before and after, a rebuild, a second run, and Link my devices.
+- **A rolling hub keeps 30 days of answers** (migration_v105, Sam's E of 2026-11-22, package 3 of
+  [the plan for years](../tasks/2026-11-22-sustainable-for-years.md); the boards build's T-13): a hub in `rolling_hubs`
+  (boards, live about two years) never gets packed as a down hub (`sh_pack_answers` refuses it). Instead, every night the
+  retention job (`sh_roll_fold`, at most about 30,000 answers a night) folds each person's answers on it from Central days
+  more than 30 days back into **`item_state`** (a row a person a question: tries, right, first and latest try right, the
+  latest try's time, spaced review's right-in-a-row and day, and the first right try's time and pay) and **`xp_daily`** (a
+  row a person a day: answers, right, what they paid), with one award row a person keyed `roll:<hub>:<id>` (`src` `answer`,
+  the same base and paid XP), then deletes the answers (`answer_xp` with them). `xp_seen`, `xp_visitors` and `xp_days`
+  aren't touched. The answer save doesn't write `item_state`: it only reads it, so a first right answer pays 10 once
+  across the folded part too (`sh_answer`'s count of right tries adds `item_state.correct`, two index lookups on a rolling
+  hub and none elsewhere), and the medal check and `get_hub_mastery` take a question's latest try from `item_state` when
+  its recent tries are gone. `sh_xp_rebuild` and `sh_xp_replay` add the folded part (`xp_seen` from `item_state`, the
+  folded days in `xp_days`, the `roll:` rows and each folded day's `goal20` kept), and so do `first_seen`,
+  `get_personal_stats`, the history read (below), the admin page's Insights, check-ins and drift check, and Timmy's
+  "answered" check. **Link my devices** moves both tables (the `visitor_links_rolling` trigger): counts add up, the
+  latest try and spaced review are the later day's (`>=`), and a question both devices first got right in their folded
+  answers is paid again as a repeat (its 10 back to 2), as a link before the fold would have replayed it. **The history
+  read** (`sh_answers_since`, the v2 bootstrap's `answers`) counts the folded tries in `answers_n`, and a whole read adds
+  `items` (`[qid, tries, right, latest right 1/0, latest time, right in a row, its day]`) and `item_days`; `widget/v3.js`
+  starts each question's counts and spaced review from them, adds the last 30 days on top (the later day wins, as with
+  another device), and keeps them with its copy (`sh_answers_hist:<hub>`'s `s` and `sd`). A partial read (a device with a
+  cursor) is unchanged. What reads only the last 30 days of a rolling hub, by design: question health, the retries
+  report, yesterday's misses, the eve boss, the ring and `get_my_answers` (the dashboard's ring, Ask Timmy's page:
+  [the inbox](../tasks/inbox.md)). `tools/release/xp.js` section 22 and `tools/release/retention.js` check every total, the
+  boards, the admin page, a device's history and the answer save the same before and after, a rebuild, a second run and
+  Link my devices.
 
 ## The ladder
 
@@ -106,7 +143,7 @@ leaderboards, the streak stats and the arcade board have `_v2` versions with the
   `dark` says how many; the Dark Matter scene shows it), **+20,000 for reaching the ModuPro and +30,000 for reaching the Loupes**
   (the same migration; Sam: "we can upp modupro to 20,000 and then loupes to 30,000"; at 125,000 and 250,000 XP, once each, crowns
   only, back pay included; `sh_prizes()`'s `modupro` and `loupes`, the wallet's `modupro` and `loupes` 1 once reached; the
-  hand-offs show them), **+ every prize's XP again as crowns** (migration_v68, next to last section), minus what was spent. Spending never lowers XP or rank. The XP from before the
+  hand-offs show them), **+ every prize's XP again as crowns** (migration_v68, next to last section), **+ the crowns given by hand** (`crown_gifts`, migration_v100, in its section below), minus what was spent. Spending never lowers XP or rank. The XP from before the
   switch counts, so the shop opens with what XP already earned; the one-time grants count from the switch on.
 - **The catalog** (`shop_items`): each item's kind, rarity, price (checked against its rarity's band), season, slot, HP or
   boost, `wide` for a yard item that takes two spots (the bowling lane), `gift` (everyone owns it) and `rank_tier` (owned
@@ -123,6 +160,15 @@ leaderboards, the streak stats and the arcade board have `_v2` versions with the
   (`COSTUMES` in `sets.mjs`, ten in all) and six more **paints**. No function changed: the rotation, `buy_item`,
   `equip_item` and `get_my_shop` already handle any active row by its kind and slot. It is applied once its PR is live
   (`supabase/pending-migrations.txt` until then), so the daily picks never show a piece before its drawing ships.
+  **`migration_v104.sql` adds 40 more** (Sam, 2026-11-29: "Lets make 5 more collections for timmy";
+  [the task](../tasks/done/2026-11-29-five-more-collections.md)), to 308: five more year-round collections built the same way,
+  **Railroad, Safari, Rainforest, Toyland and Ballpark** (`collection` set on each row, and `shop_items_collection_check`
+  widened to name them). No function changed. Applied on 2026-11-29, once #581's drawings were live.
+  **`migration_v106.sql` adds 72 more** (Sam, 2026-11-30: "Add 9 more timmy collections";
+  [the task](../tasks/done/2026-11-30-nine-more-collections.md)), to 380: nine more year-round collections built the same way,
+  **Ancient Egypt, Viking fjord, South Pole, Building site, Movie night, Library, Raceway, Golf course and Tea party**
+  (`egypt`, `viking`, `southpole`, `buildsite`, `movies`, `library`, `raceway`, `golf`, `teaparty`). No function changed.
+  Applied on 2026-12-01, once #591's drawings were live.
 - **Whether the rates and prices are healthy**: every lessons audit reads them in study days (`tools/economy.sql`)
   against [earn-rates-stay-enjoyable](../rules/earn-rates-stay-enjoyable.md), Sam's standing rule (2026-11-18); read it
   before changing a rate, a prize or a price.
@@ -138,9 +184,11 @@ leaderboards, the streak stats and the arcade board have `_v2` versions with the
   window. `sh_easter(year)` is the Easter date both use.
 - **Halloween 2026's set is everyone's** (`gift`): owned by every visitor with no row written, never sold (`buy_item` says
   `owned`), never on the daily, weekly or throwback shelves; in October it is listed on the season shelf as owned.
-- **Rank sets** (Sam: an outfit and a decoration for each full rank-up, earned by rank, never sold): twelve rows for the
-  Handpiece's six ranks (`rank_tier` 1-6 is `sh_rank`'s `gtier`: Antique to Dark Matter; the ModuPro's and the Loupes'
-  sets, tiers 7-20, come before anyone reaches them). Owned by anyone whose rank has reached the tier, so the sets of ranks
+- **Rank sets** (Sam: an outfit and a decoration for each full rank-up, earned by rank, never sold): forty rows, twelve for
+  the Handpiece's six ranks (`rank_tier` 1-6 is `sh_rank`'s `gtier`: Antique to Dark Matter) and, since migration_v91, 28
+  for the ModuPro's and the Loupes' seven each (7-13 and 14-20: Stone to Dark Matter, so ModuPro Stone, gtier 7, is reached
+  at 125,000 XP). Their drawings are `tools/figures/site/packs/ranks.mjs`; the later journeys' outfits are in
+  `widget/hub-art/outfits/journeys.js`, fetched only when someone wears one. Owned by anyone whose rank has reached the tier, so the sets of ranks
   already passed are theirs with no rows written. Never on a shelf; `buy_item` says `rank`.
 - **Who owns what** is decided in one place, `sh_owned(visitor)` (and `sh_owns(visitor, item)`): what was bought, every
   gift, and every rank item reached. `equip_item`, `buy_item` and `get_my_shop` all use it.
@@ -206,7 +254,7 @@ off.
   other device's key opens nothing.
 - The idea board and today's boards (the ones without `_v2`) carry no key.
 - **The client** (2026-11-13, [visiting](../tasks/done/2026-11-12-redesign-visiting.md)): on the new dashboard
-  (`widget/dash.js`) every row of the Ranks and Study streaks boards with a key (24 hex characters; anything else isn't
+  (`widget/dash.js`) every row of the Ranks and Crowns boards (Study streaks until 2026-11-22) with a key (24 hex characters; anything else isn't
   one) has its name as a button, `data-dash="visit"`, with the key on the row (`data-visit`), never on the button, so a
   click count never holds it. A tap asks `get_place` once a page for a person (the stage's outfits, `loadFits`, share the
   answer) and opens `shPlace.open({ place })`: the name as text in the title, no HP, no Customize, in the leaderboard's
@@ -239,6 +287,14 @@ Sam's side, behind the secret: `admin_ideas`, `admin_set_idea` (hide, restore, a
 every up-voter get an Inbox note, `get_my_inbox_v2`, `mark_idea_note_seen`) and `admin_post_starter_idea` (Timmy and his
 neighbors, no visitor).
 
+**The new-idea notice** (Sam, 2026-12-01, `migration_v107.sql`): the bootstrap's `ideas_new` (`sh_ideas_new`, a helper anon
+can't run) is the newest three ideas of the last 14 days on the board (not hidden, not a starter, not shipped or not being
+built) that someone else posted (linked devices count as the poster). `widget/replies.js` pops up the ones this device
+hasn't been told about (`sh_idea_seen`, on the device; a device's first look only notes what's there), after the replies
+and notices, drawn by `shIdeas.note()`, in the middle of the screen over a dimmed page (`.sh-reply.is-center`, a modal; Sam:
+"Id rather it be centered on screen"); "See the idea board" opens the board's New tab on it (`shIdeas.show()`: the
+dashboard's `#ideas`, or a hub's `#more/ideas` through `window.shLoadIdeas`). Nothing is written on the server.
+
 **The answer call, the ladder and mock sessions have their pages since 2026-11-12** (phase 4, part A,
 [the journeys](../tasks/done/2026-11-06-redesign-progression-journeys.md)): a new hub's widget tag carries `data-game="v2"`,
 and `widget/v3.js` then asks for `get_widget_bootstrap_v2`, sends each answer as one `record_answer_v2` (falling back
@@ -257,12 +313,16 @@ false until the first reply, and the card guessed by the old 600-a-day cap, "+0 
 (`widget/ranks.js`), Timmy Time's minutes (`widget/podcast.js`), Timmy's HP days (`widget/pet.js`, `get_pet_days_v2`) and
 the Inbox (`widget/replies.js`, `get_my_inbox_v2`; a hub passes it `v2`, the dashboard its own) ask the same, and the last two
 fall back to today's call when the database doesn't have the v2 one.
-**A mock's or a game's answers in a busy minute** (2026-11-19): they go at once and try twice more (4 and 10 s); one that
+**A mock's or a game's answers in a busy minute** (2026-11-19): they skip the line and go straight away, **six at a time**
+(`sessionPump`, 2026-12-01: a 200-question mock handed in used to send 200 calls at once, and the server, which saves one
+person's answers one after another and stops a call after 3 s, would have timed the back half out; BUG-207), and try twice
+more (4 and 10 s); one that
 fails all three joins the answer line with its session (8 tries, kept on the device like any other), and `finishSession`
 then answers `{ ok: true, held: true }` and puts the finish in the line behind them (`sessionHold` in `widget/v3.js`), kept
 with them, so `xp_session_finish` counts every answer (the score, the mock's +50 from 10). The page that sends it says what
 it paid (`sh:session-paid`, with `kind` and `game` for a page that never ran the game). The server takes a session's
-answers and its finish for 6 hours after it started. `tools/ci/quiet.js` checks it.
+answers and its finish for 6 hours after it started. When the page is hidden, the answers not sent yet go to the line too,
+so they are kept on the device with it. `tools/ci/quiet.js` checks it (`mock()`, `mockBurst()`).
 - **The arcade** (`widget/games.js`): `shGames.played(game, name)` at a game's start calls
   `shGame.startSession("arcade", game)`; `shGames.over(game, score, today)` at its end calls `finishSession(id, score)`
   (the score whole, 0 to 200000) in place of `submit_arcade_score`, and falls back to `today()` when there is no session
@@ -303,7 +363,8 @@ page's Inbox, "Idea board" (`admin_ideas`, `admin_set_idea`). The preview answer
 ## The bootstrap
 
 `get_widget_bootstrap_v2` takes today's arguments and returns today's bootstrap plus the v2 rank, Timmy's days with snack HP,
-the Inbox with idea notes and the visitor's shop. With no visitor it carries today's shop and nothing of anyone's.
+the Inbox with idea notes and the visitor's shop. With no visitor it carries today's shop and nothing of anyone's. Since
+`migration_v107.sql` it also carries `ideas_new` (the idea board, above).
 
 ## Calls made while building it, for Sam to confirm before the release
 
@@ -406,7 +467,20 @@ Good or Easy, on a schedule like Anki's that ends on exam eve. `migration_v56.sq
   answers only, as before.
 - **Learn's context**: v54's `record_answer_v2` didn't list `learn`, so Learn's answers were filed as `other` (Sam,
   2026-11-12: v54 isn't changed). `migration_v59.sql` (2026-11-16) adds `learn` to `sh_answer`'s list, so from then on
-  `answer_xp.ctx` says `learn`; the rows before it stay `other`. Nothing pays or checks by the context.
+  `answer_xp.ctx` says `learn`; the rows before it stay `other`. Nothing pays or checks by the context, except `typed` (next).
+- **Learn's typed answer** (`migration_v102.sql`, 2026-11-24, Sam's calls in [decisions](../decisions.md)): Learn's second step for a
+  question that stands without its choices and has a short answer (`typedOK` in `widget/study-modes.js`: 6 words, 48 letters) is
+  typed. The page grades it with a forgiving match (`SH_STUDY.match`, tested by `tools/ci/typed.js`) and sends context `typed`:
+  a match sends the right choice as the pick, graded from the key and paid as any answer (10 / 2); no match, and the student
+  says "I had it" or "I missed it": no choice and `p_self`, which `sh_answer` takes for a one-choice question only with
+  `typed` (elsewhere still `bad`) and records and pays as a self-graded card (kind `self`, a flat 2, a miss's first three a
+  day). Either way it goes to `personal_answers` and never to `record_answer` or `record_choice` (the class's % right and %
+  per choice), and question health writes no row for it. The typed words never leave the page. `tools/release/xp.js` section 20.
+- **Flashcards' Undo** (2026-11-24, no server change): a rating moves the card's schedule on the page at once but is held 5 s
+  (`UNDO_MS`) before `recordCard()` pays it and it goes into `STATE.cardq` for `record_card_v2`. Undo puts the card's schedule
+  back and sends nothing; the next rating, Close, hiding or leaving the page sends it at once. A rating still in `STATE.cardq`
+  when the page goes is sent by the hub's next page (`widget/hub-bank.js` fetches `study-modes.js` for it, only then) with its
+  first request id, so it is paid once.
 - **Before the migration** (the preview's `rpc()` answers all three from fixtures): the page keeps everything on the
   device, the ratings wait in `STATE.cardq` (up to 3,000), and the first call that finds the functions missing stops
   trying until the next page load. Test browsers (`navigator.webdriver`) send nothing.
@@ -446,6 +520,29 @@ it as `sh:crowns` (the hub's meters and a gold "+n crowns" pop, the dashboard's 
 - **The rebuild keeps them**: `sh_xp_rebuild` replays only answers and goals; prize rows (and the old fix rows) stay. Link my devices
   copies them like any award row (a key already paid on the other device is skipped).
 
+## More ways to earn crowns (migration_v92)
+
+Sam, 2026-11-20: "yes want more ways to earn crowns", then, to the list with each amount in median study days (a median
+study day earned about 950 crowns): "Yes and backpay". Seven prizes, each one `xp_awards` row with a key that pays once,
+as many crowns as XP (`sh_is_prize`), never boosted; the amounts are in `sh_prizes()` and `PRIZES` in `widget/v3.js`.
+
+| Prize | Pays | Key | Where it's paid |
+|---|---|---|---|
+| The first Tooth Fairy caught | 250 | `fairy` | `claim_fairy_v2(hub, visitor, gold)` (and the old `record_fairy`), through `sh_fairy` |
+| The first Golden Tooth Fairy caught | 500 | `goldfairy` | `claim_fairy_v2` with `p_gold`; the catch is kept in `egg_events` with `qid` `gold` |
+| A Golden Probe won (the class's first that day, per hub) | 300 | `probe:<hub>:<day>` | `claim_golden_probe_v2` (`first`), and the old `claim_golden_probe` |
+| A perfect mock: 20+ questions, all right, none left out | 750 | `perfect:<hub>` | `sh_session_finish` (the reply's `perfect`) |
+| Yesterday's misses (3+) all answered right today | 100 | `misses:<hub>:<day>` | `claim_misses_v2(visitor, hub)` (`n`, `left`), asked by `widget/hub-bank.js` when the set's every question is right |
+| An idea of yours marked Shipped | 500 | `idea:<id>` | `admin_set_idea` (the reply's `paid`), to the author's primary id |
+| The first answer after 7+ days without studying | 200 | `back:<day>` | `sh_streak_step` (in the answer's `bonus`, `n` the days away) |
+
+- The Tooth Fairy is caught on the page, so only the first catch pays: a catch every minute can't be farmed.
+- **Back pay** (in the migration, section 4, to a linked device's primary id): the first fairy catch of everyone who caught
+  one, every Golden Probe ever won, each hub's first perfect mock in `mock_scores` (applied 2026-11-20: 42 fairies, 58 probes from 29 people, 8 perfect mocks from 7 people). Not the Golden Tooth Fairy (no record of
+  which catches were golden before v92), a day back, yesterday's misses or ideas (none shipped had a student author).
+- `widget/eggs.js` asks the new calls through `shGame.claim` (the reward card and the balance), and the old calls when
+  the game layer or the new call isn't there. `tools/release/xp.js` section 14e checks all of it.
+
 ## Collections (migration_v75)
 
 Sam, 2026-11-19: "in the timmy card i want there to be a button where you can view your collections of items bought in the
@@ -454,9 +551,12 @@ shop. holiday collections and other things. you can see your progress and all an
 server says what's finished and pays the bonus.
 
 - **What a collection is** (the calls are in [decisions](../decisions.md)): each season's set (`shop_items.season`, 14),
-  each year-round collection (the new `shop_items.collection`, 6: `dino`, `moonbase`, `reef`, `desert`, `arcade`,
-  `rockshow`, the same 48 rows as `COLLECTIONS` in `sets.mjs`; a check keeps it off snacks, boosts, costumes, rank pieces
-  and seasonal rows) and the ten rare costumes as one (`costumes`): 21. Only active rows count, and rank pieces are never
+  each year-round collection (the new `shop_items.collection`, 20: `dino`, `moonbase`, `reef`, `desert`, `arcade`,
+  `rockshow`, since migration_v104 `railroad`, `safari`, `rainforest`, `toyland`, `ballpark`, and since migration_v106
+  `egypt`, `viking`, `southpole`, `buildsite`, `movies`, `library`, `raceway`, `golf`, `teaparty`; the same 160 rows as
+  `COLLECTIONS` in `sets.mjs`; `shop_items_collection_check` names the keys, so a new collection widens it, and a second
+  check keeps it off snacks, boosts, costumes, rank pieces and seasonal rows) and the ten rare costumes as one
+  (`costumes`): 35. Only active rows count, and rank pieces are never
   one (earned, not bought). A collection whose every piece is a gift (Halloween 2026's) is finished for everyone and pays
   nothing (`pays` false).
 - **`sh_collections(visitor)`** (internal): each collection's pieces and how many the visitor owns (`sh_owned`, so a
@@ -471,18 +571,234 @@ server says what's finished and pays the bonus.
   and the rebuild (prize rows stay) never pay it again. Selling a piece is impossible, so a finished collection stays
   finished; a piece added to a collection later makes it unfinished again, and its bonus stays paid.
 - **The economy** ([earn-rates-stay-enjoyable](../rules/earn-rates-stay-enjoyable.md)): a season's set costs about 25,000
-  crowns, a year-round collection 12,000-14,500 and the costumes 24,500, so the bonus gives back 4-8% of what it took.
-  All 20 that pay make 20,000 XP and crowns at most.
+  crowns, a year-round collection 12,000-14,500 (v104's five 12,670-14,020, v106's nine 12,350-14,100) and the costumes 24,500, so
+  the bonus gives back 4-8% of what it took. All 34 that pay make 34,000 XP and crowns at most.
+
+## The exam-eve boss (migration_v97)
+
+Idea board #4 ("a giant Plaque Boss on exam eve"; Sam set it Planned: "This could be fun. Maybe have an xp + gold crowns
+reward"). The night before each exam in `hubs.js`, from 3 pm to midnight Central, one boss per hub, the Midnight Plaque:
+every right answer anyone gives in that hub is a hit. It falls at its HP; everyone who landed a hit is paid.
+
+- **The table**, `eve_bosses` (hub, day = the eve, exam_date, hp, the running count and how it ended): one row an eve, no
+  visitor ids, closed to anon. **The After merge workflow writes it** from `hubs.js` (the `eves` step, on every push that
+  changes `hubs.js`: [after-a-merge](../how-to/after-a-merge.md)): each live hub's exam's eve, HP from `sh_eve_prize()`
+  (3,000) unless the exam says `eveBoss: <hp>` (100 to 100,000); `eveBoss: false` skips that exam. Only eves still to come
+  move: a boss that has started or is settled is never changed. The migration seeds Review of Systems' two (Dec 2, Dec 9).
+- **No hot row, nothing new in the answer save.** `record_answer_v2` is untouched: the hits are the answers it already
+  writes (`personal_answers`, right, that hub, in the window). `sh_eve_count` counts them from an id found by a binary
+  search on the primary key (`sh_answer_id_at`: answers are stamped in order, so ids and times agree), under an advisory
+  try-lock, at most once every 20 s, by whichever page asks first (`get_eve_boss`) and every 10 minutes by pg_cron's
+  `sh-eve-boss` (`sh_eve_tick`, which also settles it after midnight when nobody asks). The rest of the asks read one row
+  plus the asker's own right answers in the window (the `(visitor_id, answered_at)` index).
+- **The fall and the pay**: when the count reaches the HP, the fall is the HP-th right answer (`fell_id`, `fell_at`), and
+  everyone with a right answer up to it gets one `xp_awards` row, key `eve:<hub>:<day>`, src `boss` (a prize: as many crowns
+  as XP), `sh_eve_prize()`'s 250 + 25 a hit, at most 1,000 (30 hits and up), dated at the fall, to a linked device's primary id
+  (its devices' hits added). In the same transaction, once: the key pays once, a second count finds the row settled.
+  Midnight first: `settled_at` with no fall, nothing paid.
+- **`get_eve_boss(p_hub, p_visitor)`** (anon): `{ ok, prize, you: { hits, pay, paid, crowns }, boss: { day, exam, state
+  (soon, up, down, lost), starts, ends, hp, hits, left, people, fell_at, counted_at, now } }`, the eve's boss or, the day
+  after, last night's; `boss: null` when the hub has none. Nothing per person but the caller's own.
+- **The page** (`widget/eggs.js`, "the exam-eve boss"): asks only on an eve (an exam tomorrow in `SH_EXPORT.exams`) or, for
+  the result, until noon on the exam's day; a few seconds after it opens, then every 30-38 s while it's up and the page is in
+  view, at 3 pm when it opened before; never in a mock, with the boss switch off (Focus mode) or in a quiet spell (`shDb`).
+  Between asks it adds its own right answers. The band under the bar (the regular boss stays away that night), Home's card
+  (`[data-eveslot]` in `widget/hub.js`), a smaller card under Today in the Question Bank's side column while you answer
+  (`[data-eveslot="side"]` in `widget/hub-bank.js`; Sam, 2026-11-22; not in a mock, and the column isn't drawn on a phone,
+  where the band shows it), the moment when it falls (confetti, the reward card `sh:prize` src `eve` on the day
+  it fell, once per device) or gets away. The dashboard's line under the live count is from the dates alone (`dash.js`
+  `eveHTML`, no call). The art is `widget/hub-art/eveboss.js` (`window.SH_EVE_ART`, from `tools/figures/site/eveboss.mjs`;
+  its contact sheet: `eveboss-sheet.mjs`), fetched on first use.
+- **Every function is PL/pgSQL**, the two small ones every poll calls included (`sh_eve_prize`, `sh_eve_window`): a SQL
+  function with its own `search_path` can't be inlined and is planned again on every call ([shared-infrastructure](shared-infrastructure.md),
+  migration_v76). `tools/release/xp.js` 14f checks it.
+- **Sized from the data** (2026-11-22, the 11 eves of exams since September): right answers in a hub from 3 pm to midnight
+  on its eve, median 5,921 (2,971 to 12,974). At 3,000, 10 of the 11 would have fallen, the middle one at about 8 pm (the
+  earliest 4:34 pm, on the Perio final's eve; the latest 11:45 pm). By the fall, most of the people who had hit it had 30 or
+  more hits, so most would take the 1,000. The window, the HP and the pay are Sam's (2026-11-22: "open it from 3pm to
+  midntight, hp is good, pay is good"); the building session had proposed 6 pm, when 8 of the 11 would have fallen.
+
+## The weekly pennant (migration_v98)
+
+Idea board #6 (a starter idea): "a weekly class challenge: answer 50 questions by Sunday and your Timmy gets that week's
+pennant". Built 2026-11-22; Sam set the goal at 100, the prize at 500 and no pennant on a visit ("lets do 100, the rest
+looks good", [decisions](../decisions.md)).
+
+- **The week** is Monday 00:00 to Sunday 23:59:59 Central (`sh_week_of`: `date_trunc('week', <Central day>)`). **What counts**
+  is every saved answer, in any hub and any part of it (practice, the drill, a mock, the arcade, Learn): `xp_days.n`, which
+  `sh_xp_on_insert` adds to on every `personal_answers` insert, summed over the week's seven rows (`sh_week_n`). A flashcard
+  isn't an answer. Linked devices count as one: Link my devices moves a device's answers to the main id, and the claim, the
+  read and the sweep all resolve the main id first (`sh_week_me`) and also count any rows still under a device linked to
+  it (a tab left open through the link), so the week is counted, made and paid under the main id.
+- **The goal** is 100 (`sh_week_goal`, `WEEK_GOAL` in `widget/pet.js`, `GOAL` in `pennant.mjs`; Sam, 2026-11-22: "lets do
+  100", over the idea's 50, [decisions](../decisions.md)). In the class's data for the 10 full weeks from Sep 7 to Nov 15
+  (recounted 2026-11-22, totals only: 569 person-weeks of 159 people, linked devices as one), 64% of the weeks someone
+  studied reached 100 and 77% reached 50; the median week was 192 answers. Busy weeks ran 69-78% at 100, quiet ones 23-48%,
+  so the pennant is a stretch in a quiet week and a given in an exam week.
+- **`week_pennants`** (`visitor_id`, `week` the Monday, `n` the answers when it was made, `at`, `how` `claim` or `sweep`),
+  one row per person per week, closed to visitors. **`claim_week_v2(p_visitor)`** counts again under the main id's lock: under
+  100 it answers `why: 'short'` with `n`; at 100 it makes the row and pays `week` (`sh_prizes()`: 500, `PRIZES` in
+  `widget/v3.js` the same), once, key `week:<monday>`, as many crowns (`sh_is_prize`), never boosted, and answers
+  `sh_prize_reply` with `week`, `n`, `pennant`, `class` and `have` (pennants in all). **`get_my_week_v2(p_visitor)`** answers
+  `week`, `goal`, `n`, `done`, `class` and `pennants` (Mondays, newest first, at most 260) and `pays`. `class` is how many
+  have that week's pennant, null under 5: the class challenge is each person's own 100 in one shared week, and the class sees
+  only that total.
+- **Monday's sweep** (`sh_week_sweep`, pg_cron `sh-week-pennants`, `17 7 * * 1` UTC: 1:17 am Central in winter): last week's
+  people with 100 and no pennant (the tab closed on the 100th answer, an answer kept on the device and sent later) get it,
+  dated Sunday 23:59:59 Central, `how` `sweep`, and its prize, under the main id (a linked device's rows are summed with
+  it). One read of last week's
+  `xp_days` rows, once a week.
+- **Link my devices** moves the alias's pennants to the primary id (`visitor_links_pennants`); a week both had stays once.
+  The prize of each device's pennant stays paid, as every prize two devices earned before they were linked.
+- **Visiting** (`get_place`) is unchanged: a classmate's place shows no pennant, since which weeks someone reached 100 is a
+  record of their studying.
+- **On the page** the count is Timmy's days (`shPet.week()` in `widget/pet.js`: the bootstrap's `pet_days`, which are
+  `xp_days`, with this device's log), so it costs no request. After an answer's reply (`sh:answer-paid`) or once the days
+  are in, a page at 100 with no pennant asks `claim_week_v2` through `shGame.claim` (the reward card, the balance); a
+  `short` reply waits three more answers. `get_my_week_v2` is asked at most every 30 minutes, and only by a page that shows
+  the pennant (Home's Today card, Timmy's place, the dashboard after its first scroll or tap); its answer and a claim's are
+  kept on the device (`sh_week`) and go out as `sh:week`. The art is `window.SH_PENNANT` (`tools/figures/site/pennant.mjs`,
+  in `widget/hub-art.js`, so in both pages' bundles): the month's felt and badge, the week of the month as stars, the school
+  year's sleeve; the newest flies from the lamp post at your own place (the place kit's `pennant` option).
+- Every function is PL/pgSQL, the two the page calls included (`get_my_week_v2`, `claim_week_v2`), so their plans are kept
+  ([shared-infrastructure](shared-infrastructure.md), migration_v76).
+- `tools/release/xp.js` section 14g checks the week across the clock change, 99 and the 100th (a mock's), one prize, the
+  class count from 5, two linked devices as one week (claimed from either, paid once under the main id), the sweep (a linked
+  device's answers under its main id), Link my devices and the two page calls; `rls.js` the table and helpers closed.
+
+## The mystery box, Studying now and the Crowns board (migration_v99)
+
+From the idea board's "Drip for Timmy" (a classmate's idea, set Planned by Sam with the note: you can already visit other
+Timmys, a way to pick the people online, and a mystery box). Three parts; one new table (`crowns_board`, a cache) and one
+pg_cron job; no function replaced. Sam approved the box's numbers, its tail as it is, and who shows under Studying now
+(2026-11-22: "The rest looks good to me"), and had the Study streaks board replaced by crowns on hand.
+
+- **The rules** are one function, `sh_box_rules()`: the price (750 crowns), how many a Central day (3) and each rarity's
+  share of the roll (Common 40, Uncommon 30, Rare 18, Epic 9, Legendary 3). Sam's call; the numbers in study days are in
+  [decisions](../decisions.md).
+- **What it can give** (`sh_box_pool(visitor)`): the everyday rotation's pieces (active, `rotates`, not the always-shelf,
+  not a gift, no season, no rank tier; outfits, homes, scenes, yard pieces and upgrades), less what the visitor bought. Never
+  a snack, a boost, a rare costume, a seasonal piece or a rank piece. A collection's piece (migration_v65) is in it, so a box
+  can finish a collection: the shop's `collCheck` asks after it the way it does after a purchase.
+- **The odds** (`sh_box_odds`): each rarity's share over the shares of the rarities that still have a piece for you, so
+  owning every Legendary moves its 3 to the rest in proportion. `get_mystery_box(p_visitor)` gives the price, the day's
+  limit and how many are left today, how many pieces are left for you of how many, each rarity's chance, left and of, and
+  the balance: the page shows them all before the first tap. With no visitor: the box for someone who owns nothing.
+- **`open_mystery_box(p_visitor, p_request)`** (`sh_box_open` with the date and the two rolls, for the tests): in one call
+  under the same per-visitor lock as answers and purchases: a malformed id or request id (`bad`), a replay (the first
+  answer with `repeat: true`, nothing opened) or another visitor's request id (`dup`), the day's limit (`today`), a pool
+  with nothing left (`empty`: nothing charged), the balance (`balance`, with the balance and the price), then the rarity by
+  the first roll and the piece by the second, among that rarity's pieces you don't have. It writes one `pet_purchases` row
+  (`kind` `box`, the piece as `item_id`, the price, the request id, the Central day) and the `pet_inventory` row. So the
+  wallet needs no change (spent is the sum of `pet_purchases.price`), `sh_owned` sees the piece at once, and the economy
+  reads a box as a purchase of kind `box` (`tools/economy.sql`). The roll is `random()` on the server; the page never picks.
+- **The client** (`widget/shop.js`): one `get_mystery_box` when the shop opens and after each purchase (with `get_my_shop`);
+  without the function (before the migration) the box isn't drawn. A box's request id is made when its sheet opens and
+  reused for every try from it, like a purchase's; a new one after each piece. The opening: the box shakes while the call
+  is out (at least 800 ms), the lid comes off, then the piece with its rarity's burst and "Place it" or "Wear it". Its art
+  is in `tools/figures/site/shop.mjs` (`SH_SHOP_ART`'s box, closed and open; `shop-sheets.mjs` draws its contact sheet).
+- **Studying now: `get_studying_now(p_visitor)`**, for picking someone to visit. "Now" is a study ping in the last 3 minutes
+  in any hub (`activity_pings`, the admin page's Live rule, migration_v50; a few minutes of rows on its time index). It gives
+  `people`: everyone studying now who picked their own name for the boards (a `visitor_names` row) and whom `get_place` can
+  open (XP, an answer streak or an arcade score), each once (a linked device under the id that remains), never the caller
+  or the caller's linked devices, at most 50, by name; each with only `name`, `visit` (the visit key), `rank` (journey,
+  tier, level) and `flair`, never an id, a hub, a section or a time. And `others`: how many people besides the caller are
+  studying now, named or not, a number with nothing about who; `you`: whether the caller is. **Who shows** (the switch
+  question, answered by the recommendation built, A): no switch, as for visiting (Sam, 2026-11-11, no opt-out), but only a
+  name someone picked: the generated name never shows, so **Go back to a random name** takes you off the list.
+  About 2 ms a call on a throwaway copy with 290,000 pings and 120 people studying.
+- **Where you pick from**: the dashboard's leaderboard has a third tab, **Studying now** (`widget/dash.js`
+  `drawNow`: asked when the tab is picked and every 60 s while it is shown, the page visible and no visit or dialog open),
+  each row a visit as on the other boards (`data-dash="visit"`, the key on the row); a hub's More, under Timmy's place
+  (`widget/hub-timmy.js` `moreNow`, asked once a page), each row a `data-sh-visit` button with `data-sh-now="row"` first,
+  so a click count is `sh-now=row`, never the name in its label. A visit from either one goes through the list with the
+  place's arrows ("Place 2 of 6 studying now": `nav.what` in `widget/place.js`). Without the function the tab hides itself
+  and More draws nothing.
+- **The Crowns board** (Sam, 2026-11-22: "Replace study streaks with crowns balance"): the dashboard leaderboard's second tab,
+  in Study streaks' place, ranks the class by Shiny Gold Crowns on hand (`sh_wallet`'s balance: earned minus spent).
+  `sh_wallet` sums a person's whole history (about 100 ms for a busy one), too slow to run for the whole class on a
+  visitor's 3 s limit, so the balances are cached: **`crowns_board`** (`visitor_id`, `balance`, `xp`, `spent`, `at`; no
+  public access) is refreshed by the pg_cron job **`sh-crowns-board`** every 2 minutes, `sh_crowns_refresh(8)`: at most
+  8 people a run and never past 2 s, first whoever's XP or spending moved since their row (highest XP first), then anyone
+  whose row is over an hour old; it drops linked devices (an alias) and anyone no longer in `xp_visitors`, and clears its
+  own job log at minute 40. Right after the migration the cache is empty and fills in about 45 minutes (176 people).
+  **`get_crowns_board_v2(p_visitor, p_limit)`** reads the cache, works out only the caller's own balance live (a linked
+  device as its primary id), ranks by crowns (`rank()`, so ties share a place), and gives the top `p_limit` (at most 50)
+  with more than 0 crowns, plus the caller's own row: `rnk`, `display_name`, `crowns`, `xp`, `journey`, `tier`, `level`,
+  `step`, `is_me`, `flair`, `visit`, never an id. The dashboard (`widget/dash.js` `drawBoard`, `paintBoard`) draws it as
+  the other boards: the top three on the stage with a coin, the rest as rows, each a visit; without the function the tab
+  hides itself. `get_leaderboard_v2` (the streaks) stays in the database, unused by the dashboard.
+
+## Crowns given by hand (migration_v100)
+
+Sam, 2026-11-23: "Give [one account, by its leaderboard name] 50,000 crowns". Every other way to crowns pays XP with them
+(a prize pays as many crowns as XP) or is worked out from XP, rank, trophies, medals or study time, so a grant through any
+of them would have moved XP and rank too (50,000 XP is the Handpiece's Dark Matter, with its own 5,000 crowns). A gift is
+crowns and nothing else.
+
+- **`crown_gifts`** (`key` unique, `visitor_id`, `crowns` 1 to 1,000,000, `note` up to 200 characters, `at`): one row a
+  gift, closed to visitors (RLS on, no grants). `sh_wallet` adds them to what was earned and returns them as `gifts`; no
+  XP, rank, prize or class number moves, and they are spent like any crowns.
+- **`sh_gift_crowns(visitor, key, crowns, note)`** gives one: to the id that remains when the devices are linked, once per
+  key (the same key again gives nothing: `given` false), and it brings the person's Crowns board row up to date at once
+  (the board's refresh only looks again at someone whose XP or spending moved, or after an hour). It answers `{ok, given,
+  crowns, balance}`, or `{ok: false, error}` (`visitor`, `key`, `crowns`). Anon can't run it: **an agent gives a gift only
+  when Sam asks**, through the Supabase connector (or Sam in the SQL editor), with a key such as `sam-<date>-<n>`, e.g.
+  `select sh_gift_crowns('<visitor id>', 'sam-2026-11-23-1', 50000, 'From Sam')`. Find the visitor id from the leaderboard
+  name in `visitor_names` (read-only), and say the name and the balance before and after in the chat only, never in the
+  repo ([learner-data-privacy](../rules/learner-data-privacy.md)).
+- **Link my devices** moves a linked device's gifts to the id that remains (the trigger `visitor_links_gifts`).
+- **Never take one back** by deleting its row once some of it is spent: the balance would go below zero
+  ([earn-rates-stay-enjoyable](../rules/earn-rates-stay-enjoyable.md)). The page shows no card for a gift: the balance
+  just goes up the next time it is read.
+- The economy audit (`tools/economy.sql` E3) leaves gifts out of the share of earned crowns that was spent, since they
+  weren't earned by studying.
+- The first, 2026-11-23: 50,000 crowns to one account, at Sam's request.
+
+## The boards' tie order, and Link my devices' one rebuild (migration_v103)
+
+- **A tie on a board is in one order**: by the name the board shows (case aside), then the id, on the Ranks board
+  (`get_rank_board_v2`, PL/pgSQL since v103), the streaks board (`get_leaderboard_v2`), the right-in-a-row records
+  (`get_correct_streak_stats_v2`), a hub's arcade board (`get_arcade_leaderboard_v2`) and the fairy board
+  (`get_fairy_board`), as the Crowns board (`get_crowns_board_v2`) already was. Until then a tie came back in whatever order
+  the database read the rows, so tied people could swap between two loads, and where a board stops at a number of rows (the
+  streaks board, the fairy board, the records) who made the cut could change. A board that stops at a number of rows ranks
+  first and works the names out only for a place within its limit. **A new board does the same**: order by the place, then
+  `lower(<the name shown>)`, then the id. Not changed: Studying now (by name, at most 50), the cavity week (by the time
+  claimed), and the boards from before the game layer, which no page calls.
+- **Link my devices rebuilds XP once**: `redeem_link_code` sets `sh.linking` while it moves the second device's answers, so
+  the answers' update trigger (`sh_xp_on_update`) skips its rebuild then, and the one rebuild at its end covers both ids.
+  `sh_xp_replay` looks a boost up inline (`sh_xp_mult`'s own query) instead of calling `sh_xp_mult` for every answer. The
+  results are the same row for row. Why: anon's calls stop after 3 s, and on the live database the links that finished
+  from 2026-11-18 took 2.0 s on average (up to 2.7 s), while the Postgres logs held 24 that ran out of time and were rolled
+  back (19 of them on the overloaded 2026-11-18). On a throwaway copy with a 10,000-answer visitor (the size of the top five
+  on the live site) a link went from 770 to 350 ms. **Keep it that way**: anything added to `redeem_link_code` that changes
+  answers runs inside `sh.linking`, or it pays for another whole rebuild; and anything that makes the rebuild slower makes
+  linking slower for the people with the most answers, who are the ones most likely to link.
+- **Timed on the live database** on 2026-11-25, 1:36 to 2:45 am Central (nobody studying, no other query running; each
+  write in a call that rolled back). Before v103, one `sh_xp_rebuild` of the visitor with the most answers ran past 5 s
+  and was canceled, inside `sh_xp_replay`'s insert into `xp_awards`; after v103 (08:14 UTC) the same call still did, at the
+  same place. The throwaway copy's made-up 10,000-answer visitor takes 324 ms for the whole rebuild. The replay's body
+  alone is cheap and all from cache: 0.35-0.57 s for the five heaviest after v103 (0.5-0.7 s before). v103 halves the
+  work (one rebuild instead of two). Each statement of the heaviest visitor's rebuild, timed separately right after
+  (rolled back): 1.2 s in all, the replay's insert into `xp_awards` 0.61 s, the `xp_days` insert 0.32 s, the `xp_seen`
+  insert 0.19 s, the deletes 0.09 s, the rest under 20 ms; the replay function alone 0.57 s, then 0.33 s. So warm, the
+  heaviest visitor's link fits under anon's 3 s, but both full calls that night that ran past 5 s were the first touch of
+  the write path (the night's first heavy call, and the first after the migration replaced `sh_xp_replay`): a first, cold
+  Link my devices for a heavy visitor can still run out of time. One full warm call right after took 0.80 s (rolled back),
+  well under anon's 3 s. Cold pages or a slow minute on the shared CPU, the timings can't tell apart. The next cut is on the to-do list
+  ([inbox](../tasks/inbox.md)). **Time this plain**: on the live database `explain analyze`'s per-node timing triples the
+  replay's window plan (1,126 against 352 ms).
 
 ## Tests
 
 `node tools/release/xp.js` builds a throwaway database from `supabase/schema.sql` with made-up history, applies the pending
-migrations as the release will, and checks all of the above (596 checks, the prizes of migration_v68 in section 14c, the collections of migration_v75 in 14d, the shop's client in section 13b and Learn and Flashcards' in 14b: a replayed call, a double tap and a linked device
+migrations as the release will, and checks all of the above (about 750 checks, the prizes of migration_v68 in section 14c, the mystery box, Studying now and the Crowns board of migration_v99 in section 18, the crowns given by hand of migration_v100 in section 19, the boards' tie order and the one rebuild of Link my devices of migration_v103 in section 21, the collections of migration_v75 in 14d, the exam-eve boss of migration_v97 in 14f, the shop's client in section 13b and Learn and Flashcards' in 14b: a replayed call, a double tap and a linked device
 among them, the rebuild against the live calls, the catalog against `tools/figures/site/sets.mjs`, three years of shelves
 day by day, a place opened from a board row, and a random visit going through the whole class, in 14a). `node tools/release/rls.js` applies the pending migrations too, seeds
 the new tables and calls every function a visitor can run with one visitor's id, failing if another visitor's id comes back;
 `rls-expectations.json` also lists what must be closed to anon altogether (`anonNone`: `visit_secret`, `card_reviews`;
-`anonNoRun`: `sh_visit_key`, `sh_card`, `sh_cards_on_link`), and it checks that a place, a random place and the boards give a key, never an id, and that every board row has one.
+`anonNoRun`: `sh_visit_key`, `sh_card`, `sh_cards_on_link`; `eve_bosses` and the eve boss's internal functions), and it checks that a place, a random place and the boards give a key, never an id, and that every board row has one.
 `admin-ops.js` and `retention.js` run with them in place. CI runs all four. `tools/release/rls-audit.sql` checks the same
 two lists on the live database once the migration is applied.
 

@@ -86,9 +86,10 @@
   /* the arcade game being played: its session on the game layer (widget/games.js), which its answers carry */
   function arcSession(){ var G = window.shGames; return G && G.session ? G.session() : null; }
   /* more: { order: a sequence's steps as placed (authored indexes), session: the mock's session; an arcade answer takes
-     the running game's } */
+     the running game's; self: the student's own grade, as a recall card's (Learn's typed answer when the match didn't
+     find it: "I had it" / "I missed it", context "typed", migration_v102) } */
   function recordAnswer(qid, lecId, correct, ctx, choice, picks, more){
-    var qq = QBY[qid], kind = qq ? KIND[qq.type] || "" : "", game = v2();
+    var qq = QBY[qid], kind = more && more.self ? "self" : qq ? KIND[qq.type] || "" : "", game = v2();
     var xp = xpFor(qid, correct, kind === "self"), t = todayRec(), first = !t.n, mult = game && boost() ? 2 : 1;
     putAnswer(qid, lecId, correct);
     t.n++; if (correct) t.r++; t.xp += xp;
@@ -218,8 +219,13 @@
       ringShown = Date.now();
       if (goalWait) { clearTimeout(goalWait); goalWait = 0; }
       prizeCard([{ t: "Today's goal met", xp: d.xp, c: d.xp, src: "ring" }], { sub: goalSub(), kind: "goal" });
+    } else if (d.src === "week") {
+      /* the weekly pennant (migration_v98): what it was for, and how many in the class have theirs (from 5) */
+      var wr = d.res || {}, wc = wr["class"] >= 5 ? " · " + fmt(wr["class"]) + " in the class have theirs" : "";
+      prizeCard([{ t: "This week’s pennant", xp: d.xp, c: d.xp, src: "week", sub: fmt(wr.n || 100) + " questions since Monday. It’s flying at Timmy’s place" + wc }]);
+      HX.say("A new pennant for my place!", "do-hop");
     } else prizeCard([{ t: prizeName(d.src, d.res || {}), xp: d.xp, c: d.xp, src: d.src }]);
-    if (d.src === "nuke" || d.src === "boss" || d.src === "top") HX.say(d.src === "nuke" ? "Ten thousand! Go spend it." : "Nice hit!", "do-hop");
+    if (d.src === "nuke" || d.src === "boss" || d.src === "eve" || d.src === "top") HX.say(d.src === "nuke" ? "Ten thousand! Go spend it." : "Nice hit!", "do-hop");
     paintMeters();
   });
 
@@ -237,6 +243,7 @@
   /* what fills the badge: a streak's flame, else the coin (it paid crowns) or the star */
   function badgeArt(kind, c){
     if (kind === "streak") return flame(Math.max(3, streakDays()), "");
+    if (kind === "week" && window.SH_PENNANT) return window.SH_PENNANT.svg(weekNow().week, 38) || starSvg();
     return c > 0 ? coinSvg() : starSvg();
   }
   var prizeBatch = null, ringShown = 0, goalWait = 0;
@@ -429,21 +436,31 @@
   });
   /* the meters on the bar and the strip: the streak, today's goal, the rank and its XP (the bar itself is the core's
      buildShell), and every Today panel on the page */
+  /* a meter's markup, written only when it changed: a page load with synced answers paints the meters four or five times
+     in one go (the bootstrap, the rank, the merge, Timmy), and each write made the browser draw them again (2026-11-20) */
+  function put(n, html){ if (n._hxH !== html) { n.innerHTML = html; n._hxH = html; } }
   function paintMeters(){
     if (!HX.shell) return;
     var n = streakDays(), t = todayRec(), g = goal();
-    $$("[data-streakm]").forEach(function(m){ m.innerHTML = flame(n) + '<span class="num" aria-hidden="true">' + (n ? n + '<span class="fold"> ' + (n === 1 ? "day" : "days") + "</span>" : '<span class="fold">No streak</span><span class="unfold">0</span>') + '</span><span class="sr">' + (n ? pl(n, "day") + " in a row studied" : "No streak yet") + "</span>"; });
+    $$("[data-streakm]").forEach(function(m){ put(m, flame(n) + '<span class="num" aria-hidden="true">' + (n ? n + '<span class="fold"> ' + (n === 1 ? "day" : "days") + "</span>" : '<span class="fold">No streak</span><span class="unfold">0</span>') + '</span><span class="sr">' + (n ? pl(n, "day") + " in a row studied" : "No streak yet") + "</span>"); });
     var dn = doneToday(t), what = t.k ? " questions and flashcards today" : " questions today";
-    $$("[data-goalm]").forEach(function(m){ m.innerHTML = ring(dn, g) + '<span class="num" aria-hidden="true">' + Math.min(dn, 999) + '<span class="fold"> of </span><span class="unfold">/</span>' + g + '</span><span class="sr">' + Math.min(dn, 999) + " of " + g + what + "</span>"; });
+    $$("[data-goalm]").forEach(function(m){ put(m, ring(dn, g) + '<span class="num" aria-hidden="true">' + Math.min(dn, 999) + '<span class="fold"> of </span><span class="unfold">/</span>' + g + '</span><span class="sr">' + Math.min(dn, 999) + " of " + g + what + "</span>"); });
     var x = rankXp(), rk = $("#hxRank"), chip = boostChip();
     /* past the Handpiece the name starts with the journey ("ModuPro Gold II"); a tight bar shows the medallion and
        "Gold II" and keeps the journey for screen readers (hub.css) */
     var nm = rankName(), R = window.shRanks, jn = RANK.p && RANK.p.journey > 0 && R && R.JOURNEYS ? (R.JOURNEYS[RANK.p.journey | 0] || "") + " " : "";
     var nameHTML = jn.length > 1 && nm.indexOf(jn) === 0 ? '<span class="jn">' + esc(jn) + "</span>" + esc(nm.slice(jn.length)) : esc(nm);
     /* its spoken name is its visible text with a few hidden words around it (axe: the label must contain what's shown) */
-    if (rk) rk.innerHTML = '<span class="hp" aria-hidden="true">' + rankArt() + '</span><span class="sr">Your rank: </span><b>' + nameHTML + '</b><span class="sr">, </span><span class="xpn num"><span data-xp>' + (x === null ? "+" + fmt(t.xp) : fmt(x)) + "</span> XP" + (x === null ? " today" : "") + '</span><span class="sr">. </span>' + chip + '<span class="sr">Open your stats</span>';
-    $$("[data-xpm]").forEach(function(m){ m.innerHTML = artSvg(A.xp || "", "0 0 24 24", "xpi") + '<span class="num"><span data-xp>' + (x === null ? "+" + fmt(t.xp) : fmt(x)) + '</span><span class="fold-xp"> XP</span></span>' + (boostShown ? '<i class="x2" aria-hidden="true">2x</i><span class="sr">Double XP is on</span>' : ""); });
-    $$("[data-today]").forEach(function(p){ p.outerHTML = todayPanel(); });
+    if (rk) put(rk, '<span class="hp" aria-hidden="true">' + rankArt() + '</span><span class="sr">Your rank: </span><b>' + nameHTML + '</b><span class="sr">, </span><span class="xpn num"><span data-xp>' + (x === null ? "+" + fmt(t.xp) : fmt(x)) + "</span> XP" + (x === null ? " today" : "") + '</span><span class="sr">. </span>' + chip + '<span class="sr">Open your stats</span>');
+    $$("[data-xpm]").forEach(function(m){ put(m, artSvg(A.xp || "", "0 0 24 24", "xpi") + '<span class="num"><span data-xp>' + (x === null ? "+" + fmt(t.xp) : fmt(x)) + '</span><span class="fold-xp"> XP</span></span>' + (boostShown ? '<i class="x2" aria-hidden="true">2x</i><span class="sr">Double XP is on</span>' : "")); });
+    var tp = null;
+    $$("[data-today]").forEach(function(p){
+      if (tp === null) tp = todayPanel();
+      if (p._hxH === tp) return;
+      var t = document.createElement("template"); t.innerHTML = tp; var nw = t.content.firstElementChild;
+      if (!nw) { p.outerHTML = tp; return; }
+      nw._hxH = tp; p.replaceWith(nw);
+    });
     fitSoon();   /* measured before the next frame, once however many paints come first (each one laid the page out, 2026-11-20) */
     /* any other medallion of your rank on the page (More, Stats), at its own size */
     $$("[data-rankart]").forEach(function(n){ n.innerHTML = rankArt(+n.getAttribute("data-rankart") || 30); });
@@ -511,6 +528,25 @@
       '<circle class="t-track" cx="60" cy="60" r="' + r + '"/><circle class="t-arc" cx="60" cy="60" r="' + r + '" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + (c * (1 - (of ? Math.min(1, done / of) : 0))).toFixed(2) + '"/>' +
       out + "</svg>";
   }
+  /* ---------- the weekly pennant (idea board #6, migration_v98): 100 questions from Monday to Sunday, in any hub, and Timmy
+     gets that week's pennant. The count and what the server last said are widget/pet.js's (shPet.week), its drawing
+     window.SH_PENNANT (in this bundle's hub-art.js), so the row costs no request; shPet asks the server at most every
+     30 minutes for the class count and the pennants earned. A tap opens Timmy's place, where the newest one flies. ---------- */
+  function weekNow(){ var P = window.shPet; return P && P.week ? P.week() : { week: day(0), n: 0, goal: 100, done: false, cls: null, pennants: [], pays: 0, ends: day(0) }; }
+  document.addEventListener("sh:week", function(){ paintMeters(); });
+  function weekRow(){
+    var P = window.shPet, K = window.SH_PENNANT; if (!P || !P.week || !K) return "";
+    var w = P.week(true), g = w.goal, n = Math.min(w.n, 999), got = w.done, left = Math.max(0, g - w.n), d = K.design(w.week);
+    var ends = dateLabel(w.ends, { weekday: "long" }), pct = Math.round(Math.min(1, w.n / g) * 100);
+    var head = got ? "This week’s pennant is yours" : w.n >= g ? "Your pennant is on its way" : fmt(n) + " of " + g + " this week";
+    var sub = got ? fmt(n) + " questions since Monday. It’s flying at Timmy’s place." :
+      w.n >= g ? fmt(n) + " questions since Monday." :
+      left + " more by " + ends + " for " + (d ? d.name + "’s " : "this week’s ") + "pennant" + (w.pays ? ", +" + fmt(w.pays) + " XP and crowns." : ".");
+    var cls = w.cls ? '<small class="tw-class">' + fmt(w.cls) + " in the class have theirs this week</small>" : "";
+    return '<a class="today-week' + (got ? " is-got" : "") + '" href="#more/place" data-tw>' + K.svg(w.week, 44, { dim: !got }) +
+      '<span class="tw-txt"><b class="num">' + esc(head) + "</b><small>" + esc(sub) + "</small>" +
+      (got ? "" : '<span class="tw-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>') + cls + "</span></a>";
+  }
   function todayPanel(){
     var t = todayRec(), g = goal(), n = streakDays(), dn = doneToday(t), left = Math.max(0, g - dn), hp = HX.petHp(), T = AH.tint || { ink: "#6B5A68", light: "#ECE6EA" }, w = HX.wallet ? HX.wallet() : null;
     var cap = dn >= g ? "Goal met for today." : left === g ? "Your goal today: " + g + " questions or flashcards. One keeps your streak going." : left + " more meets today's goal.";
@@ -529,7 +565,7 @@
            reply (migration_v68), and what this page saw you earn today: a tap opens the shop */
         (w ? '<li class="ts-crowns"><a href="#more/shop"' + (w.earned ? ' title="' + fmt(w.earned) + ' Shiny Gold Crowns earned in all"' : "") + ">" + HX.shopCoin(30) + '<span><b class="num">' + fmt(w.balance) + "</b><small>" + (w.balance === 1 ? "Gold crown" : "Gold crowns") + '<span class="sr"> to spend in Timmy’s shop</span></small>' +
           (t.c > 0 ? '<small class="ts-plus">+' + fmt(t.c) + " today</small>" : "") + "</span></a></li>" : "") +
-      "</ul>" +
+      "</ul>" + weekRow() +
       (hp !== null ? '<p class="today-pet">' + icon("tooth", 18) + "<span>Timmy has <b class=\"num\">" + hp + " HP</b></span></p>" : "") + "</div>";
   }
   /* the session recap: when you leave the questions with 5 or more answered since the last one (Sam, 2026-11-06: never
@@ -554,7 +590,7 @@
       (function step(t){ var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); n.textContent = (plus ? "+" : "") + Math.round(to * e); if (k < 1) requestAnimationFrame(step); })(t0); });
     node.addEventListener("click", function(e){
       var b = e.target.closest("[data-recap]"); if (!b) return;
-      if (b.getAttribute("data-recap") === "miss") { STATE.ui.qset = ""; STATE.ui.qlec = b.getAttribute("data-lecs").split(","); STATE.ui.qstatus = "missed"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; saveState(); track("recap:misses"); go("questions"); }
+      if (b.getAttribute("data-recap") === "miss") { STATE.ui.qset = ""; STATE.ui.qlec = b.getAttribute("data-lecs").split(","); STATE.ui.qstatus = "missed"; STATE.ui.qlikely = ""; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; saveState(); track("recap:misses"); go("questions"); }
       else { node.remove(); track("recap:keep"); }
     });
   }

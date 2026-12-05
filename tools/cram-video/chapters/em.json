@@ -1,0 +1,253 @@
+{
+  "id": "em",
+  "title": "Emergencies in the Dental Clinic",
+  "intro": "Emergencies: life support, the kit, the airway, chest pain, and collapse.",
+  "scenes": [
+    {
+      "type": "cards",
+      "big": true,
+      "kicker": "EM-1 · Basic life support",
+      "title": "C-A-B: compressions first",
+      "cards": [
+        {
+          "head": "C-A-B",
+          "body": "Circulation, airway, breathing: start with compressions"
+        },
+        {
+          "head": "≤ 10 s",
+          "body": "Check breathing and pulse together. No pulse, or only gasping: start CPR"
+        },
+        {
+          "head": "100–120/min",
+          "body": "At least 2 in (5 cm) deep, full recoil, pauses under 10 s, firm surface"
+        },
+        {
+          "head": "30:2",
+          "body": "Compressions to breaths. The AED shocks VF and pulseless VT; asystole and PEA get CPR"
+        }
+      ],
+      "say": [
+        "[>] Life support is C-A-B: compressions first.",
+        "[>] Check breathing and pulse, ten seconds at most.",
+        "[>] Push one hundred to one hundred twenty a minute, at least two inches deep, [>] thirty to two."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "EM-1 · Probably one for the test",
+      "title": "Head tilt-chin lift",
+      "fig": "dxAirway",
+      "items": [
+        "A: Unconscious: the tongue falls back onto the **pharynx** and blocks it",
+        "B: Head tilt: a hand on the forehead tips the head back",
+        "C: Chin lift: fingertips lift the **mandible**",
+        "D: Genioglossus: genial tubercles → tongue; lifting the jaw pulls it **forward**",
+        "E: Open airway: the tongue is off the back of the throat"
+      ],
+      "trick": "Lift the chin, lift the tongue: the genioglossus ties the tongue to the jaw",
+      "say": [
+        "[>] Out cold, the tongue falls back onto the pharynx.",
+        "[>] Tilt the head, [>] lift the chin, [>] [*] and the genioglossus, tied to the jaw, pulls the tongue forward. [>] Airway open."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "EM-1 · The emergency kit",
+      "title": "The kit: dose, route, catch",
+      "heads": [
+        "Drug",
+        "Dose and route",
+        "Catch"
+      ],
+      "rows": [
+        [
+          "**Epinephrine**",
+          "**0.3–0.5 mg IM**, anterolateral thigh",
+          "Anaphylaxis; repeat every 5–10 min"
+        ],
+        [
+          "**Nitroglycerin**",
+          "**0.4 mg SL**, every 5 min",
+          "Not if SBP < 90 or after a PDE5 drug"
+        ],
+        [
+          "Aspirin",
+          "**325 mg, chewed**",
+          "Suspected MI; not with active GI bleeding"
+        ],
+        [
+          "Naloxone",
+          "4 mg nasal, or 0.4 mg IV or IM",
+          "Wears off first: redose, call 911"
+        ],
+        [
+          "Diphenhydramine",
+          "25–50 mg by mouth, or IM",
+          "Mild allergy; an IM dose means 911"
+        ],
+        [
+          "Albuterol",
+          "2 puffs",
+          "Bronchospasm, still moving air"
+        ]
+      ],
+      "trick": "Nitro: 0.4 every 5 minutes. Never if systolic is under 90 or after sildenafil.",
+      "say": [
+        "[>] Anaphylaxis gets epinephrine first: zero point three to zero point five milligrams, into the thigh.",
+        "[>] Nitroglycerin, zero point four under the tongue, every five minutes. [*] Not under ninety systolic, not after sildenafil.",
+        "[>] Aspirin, three twenty-five, chewed. [>] Naloxone wears off first: redose.",
+        "[>] Diphenhydramine for hives, [>] albuterol for wheezing."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "EM-2 · Airway and breathing",
+      "title": "Airway trouble",
+      "items": [
+        "Mallampati **III–IV** (uvula base, hard palate only): difficult airway",
+        "Aspirated object → **right main bronchus**; not seen coming out: ER, X-rays",
+        "Severe choking (silent): **5 back blows, 5 abdominal thrusts**; no blind sweep",
+        "**Laryngospasm**, light sedation: suction, 100% O₂ with positive pressure",
+        "Can't intubate, can't oxygenate: **cricothyrotomy** (cricothyroid membrane)"
+      ],
+      "trick": "Inhaled it? It went right: the right bronchus is wider, shorter, more vertical.",
+      "say": [
+        "[>] Mallampati three or four: a hard airway.",
+        "[>] Inhaled objects go right. [*] That bronchus is wider, shorter, more vertical.",
+        "[>] Severe choking: back blows and abdominal thrusts. Never a blind sweep.",
+        "[>] Laryngospasm strikes in light sedation: suction, then oxygen with positive pressure.",
+        "[>] Last resort: the cricothyroid membrane."
+      ]
+    },
+    {
+      "type": "flow",
+      "layout": "row",
+      "kicker": "EM-3 · Chest pain",
+      "title": "Chest pain in the chair",
+      "steps": [
+        "Stop, sit up, oxygen",
+        "Nitroglycerin 0.4 mg SL, every 5 min",
+        "No relief: an MI until proven otherwise, 911",
+        "Chew aspirin 325 mg; BLS and AED if needed"
+      ],
+      "say": [
+        "[>] Chest pain: stop, sit up, oxygen. [>] Nitroglycerin.",
+        "[>] No relief: call nine one one; [>] they chew an aspirin."
+      ]
+    },
+    {
+      "type": "cards",
+      "big": true,
+      "kicker": "EM-1 · Prevention and bleeding",
+      "title": "Wait, consult, press",
+      "cards": [
+        {
+          "head": "6 weeks",
+          "body": "Elective care waits after an MI or a bare-metal stent"
+        },
+        {
+          "head": "6 months",
+          "body": "After a drug-eluting stent or a stroke; plan it with the physician"
+        },
+        {
+          "head": "Never stop it",
+          "body": "Blood thinners: the prescriber decides. You consult, use local hemostasis and document"
+        },
+        {
+          "head": "10–15 min",
+          "body": "Firm pressure on folded gauze stops almost all oral bleeding"
+        },
+        {
+          "head": "≥ 180/120",
+          "body": "Organ damage: emergency, to the ER. None: urgency, no elective care, prompt referral"
+        }
+      ],
+      "say": [
+        "[>] Elective care waits six weeks after a heart attack, [>] [*] six months after a drug-eluting stent or a stroke.",
+        "[>] Never stop a blood thinner yourself. [>] Folded gauze, firm pressure, ten to fifteen minutes.",
+        "[>] One eighty over one twenty with organ damage: the E-R."
+      ],
+      "trick": "Six and six: 6 weeks after an MI or bare-metal stent, 6 months after a drug-eluting one."
+    },
+    {
+      "type": "table",
+      "kicker": "EM-4 · Loss of consciousness",
+      "title": "When the patient goes down",
+      "heads": [
+        "Problem",
+        "Clue",
+        "Treat"
+      ],
+      "rows": [
+        [
+          "Vasovagal syncope",
+          "Fear or pain; pale, sweaty, slow pulse",
+          "Supine, legs up; quick recovery"
+        ],
+        [
+          "Hypoglycemia",
+          "Glucose under about 50–60 mg/dL",
+          "Awake: juice. Out: glucagon 1 mg IM"
+        ],
+        [
+          "Adrenal crisis",
+          "Rule of twos; severe hypotension",
+          "**Hydrocortisone 100 mg** IV or IM"
+        ],
+        [
+          "Anesthetic overdose",
+          "Lido-epi 7 mg/kg: ≈ 13 carpules, 70 kg",
+          "Seizure: benzo. Severe: **lipid 20% IV**"
+        ],
+        [
+          "Oxygen",
+          "Nasal cannula: 1–5 L/min, up to ~40%",
+          "More: face mask ~60%, non-rebreather 15 L"
+        ]
+      ],
+      "trick": "Rule of twos: 20 mg hydrocortisone a day, for 2 weeks or more, within 2 years.",
+      "say": [
+        "[>] Fainting: flat, legs up; they recover fast.",
+        "[>] Low sugar: juice if awake. Unconscious: glucagon, one milligram, intramuscular.",
+        "[>] Adrenal crisis: hydrocortisone, one hundred milligrams. [*] Rule of twos: twenty milligrams a day, two weeks, within two years.",
+        "[>] Severe anesthetic toxicity: intravenous lipid emulsion, twenty percent.",
+        "[>] Nasal cannula: one to five liters."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "Under light IV sedation, irrigation pools in the throat. The patient makes a high-pitched noise on inspiration, then goes silent with chest movement and falling saturation. First step?",
+      "choices": [
+        "Blind finger sweep",
+        "Abdominal thrusts",
+        "Suction, then 100% O₂ with positive pressure",
+        "Epinephrine 0.3 mg IM",
+        "Albuterol, 2 puffs"
+      ],
+      "answer": 2,
+      "why": "Laryngospasm, likeliest in light sedation: suction, jaw thrust and bag-mask oxygen with positive pressure.",
+      "say": [
+        "Lightning round. Light sedation, water in the throat, a high-pitched crow, then silence and falling saturation. First step?",
+        "Suction, then pure oxygen with positive pressure. That's laryngospasm."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A patient took 20 mg of hydrocortisone daily for a month last year. During an extraction she becomes confused, vomits, and her blood pressure falls sharply. Which drug?",
+      "choices": [
+        "Glucagon 1 mg IM",
+        "Hydrocortisone 100 mg IV or IM",
+        "Epinephrine 0.3 mg IM",
+        "Naloxone 0.4 mg IV",
+        "Nitroglycerin 0.4 mg SL"
+      ],
+      "answer": 1,
+      "why": "She meets the rule of twos. Adrenal crisis: lay her flat, legs up, oxygen, 911, and hydrocortisone 100 mg IV or IM.",
+      "say": [
+        "Hydrocortisone, twenty milligrams a day for a month last year. Now confusion, vomiting, crashing pressure. Which drug?",
+        "Hydrocortisone, one hundred milligrams. She meets the rule of twos: adrenal crisis."
+      ]
+    }
+  ],
+  "outro": "It's never wrong to call E-M-S early."
+}

@@ -27,7 +27,7 @@ if (window.shClicks) return;
 var SKIP = /^data-(qid|q|idx|i|pick|choice|choice-idx|answer|opt|n|key|k|id|flag|sh-flag|seq|match|pair|step|card|lec-q)$/;
 function clean(t){ return String(t || "").replace(/\s+/g, " ").trim().slice(0, 48); }
 function nameOf(el){
-var root = el.closest("#shstat-root, .sh-egg, #shstat-panel, #shstat-searchpanel, #shstat-settingspanel, #shstat-flagpanel, #shstat-suggestpanel");
+var root = el.closest("#shstat-root, .sh-egg, #shstat-panel, #shstat-searchpanel, #shstat-flagpanel, #shstat-suggestpanel");
 var prefix = root ? "widget:" : "";
 if (el.id && !/\d{3,}/.test(el.id)) return prefix + "#" + el.id;
 for (var i = 0; i < el.attributes.length; i++){
@@ -64,8 +64,8 @@ function snapshot(hub){
 var day = new Date().toISOString().slice(0, 10), key = "sh_state_sent_" + hub;
 if (ls(key) === day) return;
 try { localStorage.setItem(key, day); } catch (e) {}
-var S = { theme: ls("sh_theme") || "auto", pet: ls("sh_pref_pet") || "on", eggs: ls("sh_pref_eggs") || "on", music: ls("sh_pref_music") || "off",
-font: ls("sh_pref_font") || "default", size: ls("sh_pref_size") || "default", accent: ls("sh_pref_accent") || "default",
+var S = { theme: ls("sh_theme") || "auto", pet: ls("sh_pref_pet") || "on", eggs: ls("sh_pref_eggs") || "on",
+size: ls("sh_pref_size") || "default",
 nuke: ls("sh_pref_nuke") || (ls("sh_pref_nuke_alerts") === "off" ? "mine" : "on"), boss: ls("sh_pref_boss") || "on", fairy: ls("sh_pref_fairy") || "on",
 probe: ls("sh_pref_probe") || "on", celebrate: ls("sh_pref_celebrate") || "on", cheers: ls("sh_pref_cheers") || "on",
 flame: ls("sh_pref_flame") || "on", fx: ls("sh_pref_fx") || "on", "pet-adopted": ls("sh_pet_born") ? "yes" : "no", "own-name": ls("sh_display_name") ? "yes" : "no" };
@@ -97,7 +97,6 @@ evPending = {}; evCount = 0;
 if (items.length && o.visitor) try { o.sb.rpc("record_events", { p_hub: o.hub, p_visitor: o.visitor, p_items: items }).then(function(){}, function(){}); } catch (e) {}
 };
 function flush(){
-if (window.shDb && window.shDb.busy()) return;
 if (evCount) evSend();
 if (!count) return;
 var items = Object.keys(pending).slice(0, 80).map(function(k){ var p = k.split("\u0001"); return { s: p[0], t: p[1], n: pending[k] }; });
@@ -147,7 +146,7 @@ SH_BUNDLE.hold("replies.js", (function(__sh_script){
 if (window.shReplies) return;
 var HUB_NAME = { "msk-exam3": "MSK Exam 3", perio: "Periodontology", hepatobiliary: "GI Exam 2", "gi-exam1": "GI Exam 1",
 genetics: "Genetics", "fixed-pros": "Fixed Pros", dashboard: "Study Hubs" };
-var SEEN_KEY = "sh_notice_seen";
+var SEEN_KEY = "sh_notice_seen", IDEA_SEEN = "sh_idea_seen";
 var TOKENS = "--r-bg:var(--surface,#fff);--r-ink:var(--ink,#15202A);--r-ink2:var(--ink-soft,var(--ink-2,#4A5864));" +
 "--r-line:var(--line,rgba(0,0,0,.12));--r-good:var(--good,#1F8A5B);--r-accent:var(--accent,var(--focus,#2F6FD6));" +
 "--r-bg2:var(--surface-2,rgba(127,127,127,.08));" +
@@ -175,6 +174,17 @@ var CSS =
 ".sh-reply-count{margin-right:auto;font-size:12.5px;color:var(--r-ink2);}" +
 ".sh-reply-ok{border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;" +
 "background:var(--r-ink);color:var(--r-bg);}" +
+".sh-reply-row{flex-wrap:wrap;}" +
+".sh-reply-top .sh-reply-bulb{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun-ink,#7a5300);color:var(--sun,#ffe8a3);}" +
+".sh-reply-top .sh-reply-bulb svg{width:18px;height:18px;color:inherit;}" +
+".sh-reply > .sh-reply-idea{flex:0 1 auto;min-height:0;overflow:auto;margin:0 -4px 12px;padding:16px 4px 4px;}" +
+".sh-reply-idea .sh-reply-msg{margin:0;}" +
+".sh-reply-later{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;background:transparent;color:var(--r-ink2);}" +
+".sh-reply-later:hover{background:var(--r-bg2);color:var(--r-ink);}" +
+".sh-reply-scrim{position:fixed;inset:0;z-index:10001;background:rgba(10,14,18,.45);animation:shInboxFade .2s ease-out;}" +
+".sh-reply.is-center{top:16px;right:16px;bottom:16px;left:16px;margin:auto;width:min(420px,calc(var(--r-vw,100vw) - 32px));" +
+"height:-webkit-fit-content;height:fit-content;max-height:calc(var(--r-vh,100vh) - 32px);border-radius:18px;}" +
+".sh-reply.is-center:focus{outline:none;}" +
 ".sh-inbox{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:16px;" +
 "background:rgba(10,14,18,.45);animation:shInboxFade .2s ease-out;}" +
 "@keyframes shInboxFade{from{opacity:0;}to{opacity:1;}}" +
@@ -194,7 +204,7 @@ var CSS =
 ".sh-inbox-empty{padding:28px 4px;color:var(--r-ink2);text-align:center;}" +
 "@media (max-width:560px){.sh-inbox{align-items:flex-end;padding:0;}" +
 ".sh-inbox-card{width:100%;max-height:88%;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);}}" +
-"@media (prefers-reduced-motion:reduce){.sh-reply,.sh-inbox{animation:none;}}" +
+"@media (prefers-reduced-motion:reduce){.sh-reply,.sh-inbox,.sh-reply-scrim{animation:none;}}" +
 ".sh-inbox-badge[hidden]{display:none !important;}" +
 ".sh-sv-q{margin:12px 0 0;}.sh-sv-q p{margin:0 0 7px;font-weight:600;font-size:14px;}" +
 ".sh-sv-opts{display:flex;flex-wrap:wrap;gap:6px;}" +
@@ -210,10 +220,12 @@ var CSS =
 "@media (max-width:560px){.sh-inbox textarea{font-size:16px;}}";
 var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>';
 var CLIPBOARD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3"/></svg>';
+var BULB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
 var MEGAPHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function ownWords(note){ return String(note || "").replace(/\s+—\s+(question\s+\S+|[a-z-]+\/[\w-]+)(\s+·\s+\S+)?\s*$/i, "").trim(); }
 function qidOf(note){ var m = /—\s+question\s+(\S+)/.exec(String(note || "")); return m ? m[1] : ""; }
 function esc(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function track(k){ try { if (window.shTrack) window.shTrack(k); } catch (e) {} }
 function fmtDate(t){ try { return new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" }); } catch (e) { return ""; } }
 function fitViewport(el){
 var z = 1;
@@ -226,17 +238,23 @@ if (document.getElementById("sh-reply-css")) return;
 var st = document.createElement("style"); st.id = "sh-reply-css"; st.textContent = CSS; document.head.appendChild(st);
 }
 var pendingOpen = false;
-var api = window.shReplies = { start: start, open: function(){ pendingOpen = true; }, refresh: function(){}, unread: 0 };
+var api = window.shReplies = { start: start, open: function(){ pendingOpen = true; }, refresh: function(){}, unread: 0, toBoard: false };
 function start(o){
 if (!o || !o.sb || api.started) return;
 api.started = true;
-var sb = o.sb, visitor = o.visitor || null;
+var sb = o.sb, visitor = o.visitor || null, page = o.hub || "";
 var items = [], loading = null;
+var ideasNew = null;
 var bootstrap = o.bootstrap || (window.shBootstrap && window.shBootstrap.ready) || null, bootstrapUsed = false;
 function seenList(key){ try { return JSON.parse(localStorage.getItem(key) || "[]") || []; } catch (e) { return []; } }
 function seenNotices(){ return seenList(SEEN_KEY); }
-function isUnread(r){ return r.kind === "notice" ? seenNotices().indexOf(r.id) < 0 : r.kind === "survey" ? seenList("sh_survey_seen").indexOf(r.id) < 0 : !r.seen; }
+function ideasSeen(){ return seenList(IDEA_SEEN).map(String); }
+function isUnread(r){ return r.kind === "notice" ? seenNotices().indexOf(r.id) < 0 : r.kind === "survey" ? seenList("sh_survey_seen").indexOf(r.id) < 0 : r.kind === "newidea" ? ideasSeen().indexOf(String(r.id)) < 0 : !r.seen; }
 function markSeen(r){
+if (r.kind === "newidea") {
+try { var n = ideasSeen(); if (n.indexOf(String(r.id)) < 0) n.push(String(r.id)); localStorage.setItem(IDEA_SEEN, JSON.stringify(n.slice(-80))); } catch (e) {}
+return;
+}
 if (r.kind === "notice" || r.kind === "survey") {
 var key = r.kind === "notice" ? SEEN_KEY : "sh_survey_seen";
 try { var d = seenList(key); if (d.indexOf(r.id) < 0) d.push(r.id); localStorage.setItem(key, JSON.stringify(d.slice(-80))); } catch (e) {}
@@ -263,12 +281,9 @@ return items;
 }
 function loadRemote(){
 function rowsOf(res){ return res && !res.error && Array.isArray(res.data) ? res.data : []; }
-function missingFn(res){ var e = res && res.error; return !!e && (e.code === "PGRST202" || e.code === "42883" || res.status === 404 || /could not find the function|does not exist/i.test(e.message || "")); }
 var none = Promise.resolve(null);
 return Promise.all([
-(typeof o.v2 === "function" && o.v2() ? sb.rpc("get_my_inbox_v2", { p_visitor: visitor }).then(function(res){
-return missingFn(res) ? sb.rpc("get_my_inbox", { p_visitor: visitor }) : res;
-}) : sb.rpc("get_my_inbox", { p_visitor: visitor })).then(rowsOf, function(){ return null; }),
+sb.rpc("get_my_inbox_v2", { p_visitor: visitor }).then(rowsOf, function(){ return null; }),
 visitor ? sb.rpc("get_my_survey", { p_visitor: visitor }).then(rowsOf, function(){ return []; }) : none
 ]).then(function(r){
 if (!r[0]) return items;
@@ -281,6 +296,7 @@ if (!bootstrapUsed && bootstrap && typeof bootstrap.then === "function") {
 bootstrapUsed = true;
 loading = bootstrap.then(function(data){
 if (data && Array.isArray(data.inbox)) {
+ideasNew = Array.isArray(data.ideas_new) ? data.ideas_new : null;
 var surveys = Array.isArray(data.survey) ? data.survey : data.survey ? [data.survey] : [];
 return setItems(data.inbox, surveys);
 }
@@ -291,6 +307,32 @@ return load();
 return loading;
 }
 api.refresh = function(){ loading = null; return load(); };
+function freshIdeas(){
+if (!ideasNew) return [];
+var rows = ideasNew.filter(function(it){ return it && it.id != null && it.title && !it.own; }), raw;
+try { raw = localStorage.getItem(IDEA_SEEN); } catch (e) { return []; }
+if (raw == null) {
+try { localStorage.setItem(IDEA_SEEN, JSON.stringify(rows.map(function(it){ return String(it.id); }))); } catch (e) {}
+return [];
+}
+var seen = ideasSeen();
+return rows.filter(function(it){ return seen.indexOf(String(it.id)) < 0; })
+.sort(function(a, b){ return (+a.id || 0) - (+b.id || 0); })
+.map(function(it){ return { kind: "newidea", id: it.id, idea: it, at: it.at }; });
+}
+function ideasReady(){
+var get = window.shIdeas ? Promise.resolve() : window.shLoadIdeas ? Promise.resolve().then(window.shLoadIdeas) : Promise.resolve();
+var wait = get.then(function(){ var I = window.shIdeas; return I && I.art ? I.art() : null; }).then(null, function(){});
+return Promise.race([wait, new Promise(function(ok){ setTimeout(ok, 4000); })]);
+}
+function toBoard(id){
+track("ideas:popup-board");
+api.toBoard = true;
+var I = window.shIdeas;
+if (I && I.show && I.show(id)) return;
+if (page === "dashboard") { var sec = document.getElementById("ideas"); if (sec) try { sec.scrollIntoView({ block: "start" }); } catch (e) {} return; }
+location.hash = "#more/ideas";
+}
 function surveyItem(el, r){
 var qs = r.questions, answers = {};
 var h = '<div class="sh-reply-top">' + CLIPBOARD + '<span>' + esc(r.title || "Quick survey") + '</span></div>' +
@@ -341,9 +383,7 @@ send.addEventListener("click", function(){
 if (send.disabled) return;
 send.disabled = true; note.textContent = "Sending…";
 var args = { p_survey: r.id, p_visitor: visitor, p_answers: answers };
-function missing(res){ var e = res && res.error; return !!e && (e.code === "PGRST202" || e.code === "42883" || res.status === 404 || /could not find the function|does not exist/i.test(e.message || "")); }
 sb.rpc("submit_survey_v2", args).then(function(res){
-if (missing(res)) return sb.rpc("submit_survey", args).then(function(o){ return { ok: !!o && !o.error && o.data !== false, xp: 0, crowns: 0 }; });
 var d = res && !res.error && res.data && typeof res.data === "object" ? res.data : null;
 return { ok: !!(d && d.ok), xp: d && d.xp | 0, crowns: d && d.crowns | 0 };
 }).then(function(res){
@@ -388,25 +428,66 @@ if (yours) you.textContent = "You wrote: " + (yours.length > 240 ? yours.slice(0
 else you.remove();
 el.querySelector(".sh-reply-msg").textContent = msg;
 }
+var IDEA_CARD = '<div class="sh-reply-top"></div><div class="sh-reply-meta"></div><div class="sh-reply-idea"></div>';
+function fillNewIdea(el, r){
+var it = r.idea || {}, I = window.shIdeas, host = el.querySelector(".sh-reply-idea");
+el.querySelector(".sh-reply-top").innerHTML = '<span class="sh-reply-bulb">' + BULB + "</span><span></span>";
+el.querySelector(".sh-reply-top span:last-child").textContent = "New on the idea board";
+el.querySelector(".sh-reply-meta").textContent = "A classmate posted an idea. Vote for it if you'd use it.";
+if (I && I.note) { host.innerHTML = I.note(it); return; }
+host.innerHTML = '<p class="sh-reply-msg"><b></b></p>';
+host.querySelector("b").textContent = String(it.title || "");
+if (it.body) host.firstChild.appendChild(document.createTextNode("\n" + it.body));
+}
 function popup(rows){
 injectCss();
 var i = 0;
 var box = document.createElement("div");
 box.className = "sh-reply"; box.setAttribute("role", "dialog"); box.setAttribute("aria-live", "polite");
+var center = rows.some(function(r){ return r.kind === "newidea"; }), scrim = null, opener = document.activeElement;
+if (center) {
+scrim = document.createElement("div"); scrim.className = "sh-reply-scrim";
+scrim.addEventListener("click", function(){ markSeen(rows[i]); close(); });
+document.body.appendChild(scrim);
+box.classList.add("is-center"); box.setAttribute("aria-modal", "true"); box.tabIndex = -1;
+}
 document.body.appendChild(box);
 fitViewport(box);
 function refit(){ fitViewport(box); }
 window.addEventListener("resize", refit);
-function close(){ box.remove(); document.removeEventListener("keydown", onKey); window.removeEventListener("resize", refit); }
-function onKey(e){ if (e.key === "Escape") { markSeen(rows[i]); close(); } }
+function close(){
+box.remove(); if (scrim) scrim.remove();
+document.removeEventListener("keydown", onKey); window.removeEventListener("resize", refit);
+if (center) try { if (opener && opener.focus && document.contains(opener)) opener.focus({ preventScroll: true }); } catch (e) {}
+}
+function onKey(e){
+if (e.key === "Escape") { markSeen(rows[i]); close(); return; }
+if (!center || e.key !== "Tab") return;
+var f = [].slice.call(box.querySelectorAll("button, a[href], input, textarea, select, [tabindex]:not([tabindex=\"-1\"])")).filter(function(x){ return !x.disabled && x.offsetParent; });
+if (!f.length) return;
+var a = document.activeElement;
+if (!box.contains(a) || a === box || (e.shiftKey ? a === f[0] : a === f[f.length - 1])) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+}
 document.addEventListener("keydown", onKey);
 function render(){
-box.innerHTML = '<button class="sh-reply-x" type="button" aria-label="Close">&times;</button>' + CARD +
-'<div class="sh-reply-row"><span class="sh-reply-count"></span><button class="sh-reply-ok" type="button"></button></div>';
-fill(box, rows[i]);
-box.querySelector(".sh-reply-count").textContent = rows.length > 1 ? (i + 1) + " of " + rows.length : "Kept in your Inbox";
-var ok = box.querySelector(".sh-reply-ok");
+var idea = rows[i].kind === "newidea";
+box.innerHTML = '<button class="sh-reply-x" type="button" aria-label="Close">&times;</button>' + (idea ? IDEA_CARD : CARD) +
+'<div class="sh-reply-row"><span class="sh-reply-count"></span>' + (idea
+? '<button class="sh-reply-later" type="button" data-shr="idea-ok"></button><button class="sh-reply-ok" type="button" data-shr="idea-board">See the idea board</button>'
+: '<button class="sh-reply-ok" type="button"></button>') + "</div>";
+if (idea) fillNewIdea(box, rows[i]); else fill(box, rows[i]);
+box.setAttribute("aria-label", box.querySelector(".sh-reply-top").textContent);
+box.querySelector(".sh-reply-count").textContent = rows.length > 1 ? (i + 1) + " of " + rows.length : idea ? "" : "Kept in your Inbox";
+var ok = box.querySelector(idea ? ".sh-reply-later" : ".sh-reply-ok");
 ok.textContent = i < rows.length - 1 ? "Next" : "Got it";
+if (idea) {
+track("ideas:popup");
+box.querySelector('[data-shr="idea-board"]').addEventListener("click", function(){
+var id = rows[i].id;
+rows.forEach(function(x){ if (x.kind === "newidea") markSeen(x); });
+close(); toBoard(id);
+});
+}
 ok.addEventListener("click", function(){
 markSeen(rows[i]);
 if (i < rows.length - 1) { i++; render(); } else close();
@@ -414,12 +495,14 @@ if (i < rows.length - 1) { i++; render(); } else close();
 box.querySelector(".sh-reply-x").addEventListener("click", function(){ markSeen(rows[i]); close(); });
 }
 render();
+if (center) try { box.focus({ preventScroll: true }); } catch (e) {}
 }
 function openInbox(){
 injectCss();
 if (window.shCloseWidgetPanels) try { window.shCloseWidgetPanels(); } catch (e) {}
 var prev = document.querySelector(".sh-inbox"); if (prev) prev.remove();
 var pop = document.querySelector(".sh-reply"); if (pop) pop.remove();
+var dim = document.querySelector(".sh-reply-scrim"); if (dim) dim.remove();
 var opener = document.activeElement;
 var wrap = document.createElement("div");
 wrap.className = "sh-inbox";
@@ -428,7 +511,14 @@ wrap.innerHTML = '<div class="sh-inbox-card" role="dialog" aria-modal="true" ari
 '<div class="sh-inbox-list"><div class="sh-inbox-empty">Loading…</div></div></div>';
 document.body.appendChild(wrap);
 function close(){ wrap.remove(); document.removeEventListener("keydown", onKey); try { if (opener && opener.focus) opener.focus(); } catch (e) {} }
-function onKey(e){ if (e.key === "Escape") close(); }
+function onKey(e){
+if (e.key === "Escape") { close(); return; }
+if (e.key !== "Tab") return;
+var card = wrap.querySelector(".sh-inbox-card"), a = document.activeElement;
+var f = [].filter.call(card.querySelectorAll("button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])"), function(x){ return !x.disabled && x.getClientRects().length; });
+if (!f.length) return;
+if (!card.contains(a) || (e.shiftKey ? a === f[0] : a === f[f.length - 1])) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+}
 document.addEventListener("keydown", onKey);
 wrap.addEventListener("click", function(e){ if (e.target === wrap) close(); });
 wrap.querySelector(".sh-reply-x").addEventListener("click", close);
@@ -466,9 +556,12 @@ var now = Date.now();
 var fresh = rows.filter(function(r){
 return r.kind !== "survey" && isUnread(r) && (r.kind !== "notice" || !r.expires_at || new Date(r.expires_at).getTime() > now);
 }).reverse();
-if (!fresh.length) return;
+var ideas = freshIdeas();
+if (!fresh.length && !ideas.length) return;
+(ideas.length ? ideasReady() : Promise.resolve()).then(function(){
 (window.shTour ? window.shTour.whenIdle : function(fn){ fn(); })(function(){
-if (!document.querySelector(".sh-inbox")) popup(fresh.slice(0, 10));
+if (!document.querySelector(".sh-inbox") && !document.querySelector(".sh-reply")) popup(fresh.slice(0, 10).concat(ideas));
+});
 });
 });
 }, 1500);
@@ -493,12 +586,13 @@ function today(){ var d = new Date(); return d.getFullYear() + "-" + (d.getMonth
 function visitor(){ return ls("sh_visitor_id") || ""; }
 function norm(n){ return String(n || "").trim().toLowerCase(); }
 function noList(){ try { return JSON.parse(ls(NO_KEY) || "[]") || []; } catch (e) { return []; } }
-function rpc(fn, args){
-var sb = C.sb || window.shSupabase || null;
-if (!sb) return Promise.resolve(null);
-try { return sb.rpc(fn, args).then(function(r){ return r && !r.error ? r.data : null; }, function(){ return null; }); }
-catch (e) { return Promise.resolve(null); }
+function call(fn, args){
+var sb = C.sb || window.shSupabase || null, failed = { ok: false, data: null };
+if (!sb) return Promise.resolve(failed);
+try { return sb.rpc(fn, args).then(function(r){ return r && !r.error ? { ok: true, data: r.data } : failed; }, function(){ return failed; }); }
+catch (e) { return Promise.resolve(failed); }
 }
+function rpc(fn, args){ return call(fn, args).then(function(r){ return r.data; }); }
 function blocked(){
 return !!(window.shAutomated || navigator.webdriver) || /mock/.test(String(C.section() || "")) ||
 document.documentElement.classList.contains("sh-touring");
@@ -545,17 +639,33 @@ var back = null, escKey = null;
 function close(){
 if (card) { card.remove(); card = null; }
 if (escKey) { document.removeEventListener("keydown", escKey, true); escKey = null; }
+document.removeEventListener("keydown", holdTab, true);
 var b = back; back = null;
 try { if (b && b.isConnected) b.focus(); } catch (e) {}
 }
+function controls(){
+return card ? [].filter.call(card.querySelectorAll("button, a[href], input"), function(x){ return !x.disabled && x.getClientRects().length; }) : [];
+}
+function holdTab(e){
+if (e.key !== "Tab" || !card) return;
+var f = controls(), a = document.activeElement, inside = card.contains(a);
+if (!f.length) { e.preventDefault(); return; }
+if (!inside || (e.shiftKey ? a === f[0] : a === f[f.length - 1])) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+}
+function focusIn(sel){
+setTimeout(function(){ try { var f = card && ((sel && card.querySelector(sel)) || controls()[0]); if (f) f.focus(); } catch (e) {} }, 30);
+}
+var SLOW = "The server was slow just now, so nothing changed. Try the same code again in a minute.";
 function redeem(code, msg, tr){
 tr = tr || track;
 code = String(code || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
 if (code.length !== 6) { msg.textContent = "Codes are 6 letters and numbers."; return; }
 if (redeem.busy) return;
 redeem.busy = true; msg.textContent = "Linking…";
-rpc("redeem_link_code", { p_code: code, p_visitor: visitor() }).then(function(id){
+call("redeem_link_code", { p_code: code, p_visitor: visitor() }).then(function(r){
+var id = r.data;
 redeem.busy = false;
+if (!r.ok) { tr("busy"); msg.textContent = SLOW; return; }
 if (!id) { tr("fail"); msg.textContent = "That code didn’t work. Codes last 10 minutes; make a fresh one and try again."; return; }
 if (id === visitor()) { msg.textContent = "This device is already linked to that one."; return; }
 tr("linked");
@@ -570,11 +680,13 @@ setTimeout(function(){ location.reload(); }, 900);
 }
 function shell(title, html){
 css();
+if (!back) back = document.activeElement || null;
 card = document.createElement("div");
 card.className = "sh-la";
 card.innerHTML = '<div class="sh-la-card" role="dialog" aria-modal="true" aria-labelledby="sh-la-h">' +
 '<button class="sh-la-x" type="button" aria-label="Close">&times;</button><h3 id="sh-la-h">' + title + '</h3><div class="sh-la-body">' + html + '</div></div>';
 document.body.appendChild(card);
+document.addEventListener("keydown", holdTab, true);
 return card.querySelector(".sh-la-body");
 }
 function wireEnter(tr){
@@ -592,11 +704,14 @@ var body = shell("Link this device?",
 '<p>This links this device to the one that sent the link, so they share one rank, streak, trophy case and question progress. Whatever this device has done so far moves over too.</p>' +
 '<div class="sh-la-row"><button type="button" class="sh-la-btn is-main" data-la="url-go">Link this device</button><button type="button" class="sh-la-btn" data-la="url-no">Not this device</button></div>' +
 '<div class="sh-la-msg" aria-live="polite"></div>');
+escKey = function(e){ if (e.key === "Escape") { e.stopPropagation(); close(); } };
+document.addEventListener("keydown", escKey, true);
 card.addEventListener("click", function(e){
 var b = e.target.closest("[data-la]"), a = b && b.getAttribute("data-la");
 if (e.target === card || e.target.closest(".sh-la-x") || a === "url-no") { close(); return; }
 if (a === "url-go") redeem(code, body.querySelector(".sh-la-msg"));
 });
+focusIn('[data-la="url-go"]');
 }
 function share(code, out, fromCard){
 var url = ROOT + "?link=" + code;
@@ -618,6 +733,7 @@ var body = shell("Is this your other device?",
 '<div class="sh-la-step sh-la-first"><b>Have a code from your other device?</b>' + ENTER + '<div class="sh-la-msg" aria-live="polite"></div></div>' +
 '<button type="button" class="sh-la-later" data-la="later">Not now</button>');
 wireEnter();
+focusIn('[data-la="yes"]');
 escKey = function(e){ if (e.key === "Escape") { e.stopPropagation(); ls(LATER_KEY, String(Date.now())); close(); } };
 document.addEventListener("keydown", escKey, true);
 card.addEventListener("click", function(e){
@@ -628,6 +744,7 @@ var l = noList(); if (l.indexOf(norm(name)) < 0) l.push(norm(name));
 ls(NO_KEY, JSON.stringify(l.slice(-20))); track("no");
 body.innerHTML = '<p>Got it. You both show as <b>' + esc(name) + '</b> on the leaderboards; you can pick a different name any time by tapping your name.</p>' +
 '<div class="sh-la-row"><button type="button" class="sh-la-btn is-main" data-la="done">OK</button></div>';
+focusIn('[data-la="done"]');
 return;
 }
 if (a === "done") { close(); return; }
@@ -646,6 +763,7 @@ if (!c) { big.textContent = "—"; card.querySelector(".sh-la-out").textContent 
 track("code");
 big.textContent = c.slice(0, 3) + " " + c.slice(3);
 btn.disabled = false; btn.setAttribute("data-code", c);
+if (!card.contains(document.activeElement)) try { btn.focus(); } catch (err) {}
 });
 return;
 }
@@ -660,7 +778,7 @@ if (!name || !v || !C.sb || card || blocked()) return;
 if (noList().indexOf(norm(name)) >= 0) return;
 if (!fromSave) {
 if (Date.now() - (+ls(LATER_KEY) || 0) < 3 * 864e5) return;
-if (document.querySelector(".survey, .sh-inbox, .sh-name-dlg, .name-dlg, #sh-drill:not([hidden])")) { setTimeout(function(){ check(name, false); }, 30000); return; }
+if (document.querySelector(".survey, .sh-inbox, .sh-name-dlg, .name-dlg")) { setTimeout(function(){ check(name, false); }, 30000); return; }
 ls(DAY_KEY, today());
 }
 setTimeout(function(){
@@ -891,9 +1009,7 @@ f = '<filter id="' + p + 'tex" x="-5%" y="-30%" width="110%" height="160%" color
 light + '<feComposite in="SourceGraphic" in2="spi" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0"/></filter>';
 } else if (t === "dark") {
 f = '<filter id="' + p + 'tex" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">' +
-'<feTurbulence type="fractalNoise" baseFrequency="0.035 0.06" numOctaves="4" seed="21" result="neb">' +
-(rich === "anim" ? '<animate attributeName="baseFrequency" dur="18s" values="0.035 0.06;0.045 0.05;0.035 0.06" repeatCount="indefinite"/>' : '') +
-'</feTurbulence>' +
+'<feTurbulence type="fractalNoise" baseFrequency="0.035 0.06" numOctaves="4" seed="21" result="neb"/>' +
 '<feColorMatrix in="neb" type="matrix" values="1.9 0 .4 0 -.55  0 .6 .9 0 -.35  .6 .2 2.1 0 -.35  1.6 0 1 0 -.95" result="nc"/>' +
 '<feComposite in="nc" in2="SourceAlpha" operator="in" result="nci"/>' +
 '<feBlend in="nci" in2="SourceGraphic" mode="screen" result="nebula"/>' +
@@ -916,10 +1032,10 @@ return s;
 }
 function sparkle(x, y, r, d, anim){
 var star = '<path d="M0 ' + (-r) + ' L' + (r * .22) + ' ' + (-r * .22) + ' L' + r + ' 0 L' + (r * .22) + ' ' + (r * .22) + ' L0 ' + r + ' L' + (-r * .22) + ' ' + (r * .22) + ' L' + (-r) + ' 0 L' + (-r * .22) + ' ' + (-r * .22) + ' Z" fill="#fff"/>';
-return '<g transform="translate(' + x + ' ' + y + ')"><g>' + star +
-(anim ? '<animateTransform attributeName="transform" type="scale" values="0;1;0;0" keyTimes="0;.12;.3;1" dur="3.2s" begin="' + d + 's" repeatCount="indefinite"/>' : '') +
-'</g></g>';
+return '<g transform="translate(' + x + ' ' + y + ')"><g' + (anim ? ' style="animation:sh-rank-sp 3.2s linear ' + (d ? (d - 3.2).toFixed(1) : 0) + 's infinite"' : '') + '>' + star + '</g></g>';
 }
+var MOVE = '<style>@keyframes sh-rank-sp{0%{transform:scale(0)}12%{transform:scale(1)}30%,100%{transform:scale(0)}}' +
+'@keyframes sh-rank-tw{0%,100%{opacity:1}50%{opacity:.2}}@keyframes sh-rank-gw{0%,100%{opacity:.55}50%{opacity:.95}}</style>';
 function art(tier, px, opt){
 opt = opt || {};
 tier = Math.max(0, Math.min(6, tier | 0));
@@ -952,14 +1068,16 @@ over += '<g clip-path="url(#' + p + 'clip)"><rect' + all + ' fill="url(#' + p + 
 if (t === "dark" && rich) {
 var stars = "", seed = 7;
 for (var i = 0; i < (B ? 44 : 26); i++){ seed = (seed * 9301 + 49297) % 233280; var sx = B ? B[0] + (seed / 233280) * B[2] : (seed / 233280) * 150 - 4; seed = (seed * 9301 + 49297) % 233280; var sy = B ? B[1] + (seed / 233280) * B[3] : (seed / 233280) * 34 - 15;
-stars += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="' + (i % 5 === 0 ? .9 : .45) + '" fill="#fff" opacity="' + (i % 3 ? .75 : 1) + '">' +
-(anim && i % 4 === 0 ? '<animate attributeName="opacity" values="1;.2;1" dur="' + (2 + i % 3) + 's" repeatCount="indefinite"/>' : '') + '</circle>'; }
+stars += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="' + (i % 5 === 0 ? .9 : .45) + '" fill="#fff" opacity="' + (i % 3 ? .75 : 1) + '"' +
+(anim && i % 4 === 0 ? ' style="animation:sh-rank-tw ' + (2 + i % 3) + 's linear infinite"' : '') + '/>'; }
 over += '<g clip-path="url(#' + p + 'clip)">' + stars + '</g>';
 }
 if (rich && t !== "antique" && t !== "stone" && (!S || S.rim)) over += '<path d="' + (S ? S.rim + '" fill="none' : "M50 -1.6 H122") + '" stroke="#fff" stroke-opacity="' + (t === "dark" ? ".35" : ".55") + '" stroke-width=".8" stroke-linecap="round"/>';
 if (anim && tier >= 2) {
-over += '<g clip-path="url(#' + p + 'clip)"><rect x="-40" y="' + (B ? B[1] - 10 : -30) + '" width="26" height="' + (B ? B[3] + 20 : 70) + '" fill="url(#' + p + 'sheen)" transform="skewX(-22)" opacity="' + (t === "dark" ? ".5" : ".9") + '">' +
-'<animate attributeName="x" values="' + (B ? (B[0] - 50) + ";" + (B[0] + B[2] + 60) + ";" + (B[0] + B[2] + 60) : "-60;190;190") + '" keyTimes="0;.35;1" dur="' + (t === "diamond" || t === "dark" ? "3.6" : "4.6") + 's" repeatCount="indefinite"/></rect></g>';
+var gx = B ? B[0] - 50 : -60, run = B ? B[2] + 110 : 250, gk = "sh-rank-gl" + String(run).replace(/\W/g, "_");
+over += '<style>@keyframes ' + gk + '{0%{transform:translateX(0)}35%,100%{transform:translateX(' + run + 'px)}}</style>' +
+'<g clip-path="url(#' + p + 'clip)"><g style="animation:' + gk + " " + (t === "diamond" || t === "dark" ? "3.6" : "4.6") + 's linear infinite">' +
+'<rect x="' + gx + '" y="' + (B ? B[1] - 10 : -30) + '" width="26" height="' + (B ? B[3] + 20 : 70) + '" fill="url(#' + p + 'sheen)" transform="skewX(-22)" opacity="' + (t === "dark" ? ".5" : ".9") + '"/></g></g>';
 }
 if (S && S.top) over += S.top(p, rich, old);
 var K = S && S.sparks ? S.sparks : null;
@@ -967,8 +1085,8 @@ if (t === "diamond" && rich) over += K ? sparkle(K[0][0], K[0][1], K[0][2], 0, a
 : sparkle(18, -12, 5, 0, anim) + sparkle(98, -2, 4, 1.1, anim) + sparkle(64, 13, 3.2, 2.2, anim);
 if (t === "dark" && rich) over += K ? sparkle(K[0][0], K[0][1], K[0][2] * .85, .4, anim) + sparkle(K[1][0], K[1][1], K[1][2] * .85, 1.7, anim)
 : sparkle(20, -12, 4, .4, anim) + sparkle(110, 10, 3, 1.7, anim);
-var under = t === "dark" && rich ? '<g filter="url(#' + p + 'glow)" opacity=".85">' + MASK +
-(anim ? '<animate attributeName="opacity" values=".55;.95;.55" dur="3s" repeatCount="indefinite"/>' : '') + '</g>' : '';
+if (anim && (t === "diamond" || t === "dark")) over += MOVE;
+var under = t === "dark" && rich ? '<g filter="url(#' + p + 'glow)" opacity=".85"' + (anim ? ' style="animation:sh-rank-gw 3s linear infinite"' : '') + '>' + MASK + '</g>' : '';
 var shadow = !rich ? '' : S ? (S.shadow ? '<ellipse cx="' + S.shadow[0] + '" cy="' + S.shadow[1] + '" rx="' + S.shadow[2] + '" ry="' + S.shadow[3] + '" fill="#000" opacity=".35"/>' : '')
 : '<ellipse cx="72" cy="27" rx="64" ry="5" fill="#000" opacity=".35"/>';
 var D = DISC[t], ring = t === "antique" ? METAL.brass : mat;
@@ -1190,7 +1308,10 @@ pop.innerHTML = '<div class="sh-flair-card" role="dialog" aria-modal="true" aria
 list.map(function(x){ return '<li><span class="sh-flair-m">' + medalSvg(x.lvl, 40, x.hub) + '</span><span><b>' + esc(hubName(x.hub)) + '</b><small>' + MASTERY[x.lvl - 1].n + ' mastery · ' + Math.round(MASTERY[x.lvl - 1].pct * 100) + '%</small></span></li>'; }).join("") +
 '</ul><button type="button" class="sh-flair-x">Close</button></div>';
 function close(){ pop.remove(); document.removeEventListener("keydown", key, true); try { if (back && back.focus) back.focus(); } catch (e) {} }
-function key(e){ if (e.key === "Escape") { e.stopPropagation(); close(); } }
+function key(e){
+if (e.key === "Escape") { e.stopPropagation(); close(); return; }
+if (e.key === "Tab") { var x = pop.querySelector(".sh-flair-x"); if (x) { e.preventDefault(); x.focus(); } }
+}
 pop.addEventListener("click", function(e){ if (e.target === pop || e.target.closest(".sh-flair-x")) close(); });
 document.addEventListener("keydown", key, true);
 document.body.appendChild(pop);
@@ -1214,76 +1335,7 @@ return '<button type="button" class="sh-flair" data-sh-flair="medals" data-flair
 ' aria-label="' + esc(label) + '" title="' + esc(label) + '"><span class="sh-flair-m' + (lead.lvl >= 4 ? ' is-crown' : '') + '">' + medalSvg(lead.lvl, 18, lead.hub) + '</span>' +
 (list.length > 1 ? '<span class="sh-flair-more">+' + (list.length - 1) + '</span>' : '') + '</button>';
 }
-var ACCENTS = {
-stone:   { tier: 0, L: ["#6F6A63", "#57524C", "#ECE8E2"], D: ["#B5AEA4", "#D2CCC3", "#2B2926"] },
-antique: { tier: 1, L: ["#8A5A32", "#6E4524", "#F1E4D6"], D: ["#D39A68", "#E8BD94", "#35251A"] },
-bronze:  { tier: 2, L: ["#A5602A", "#85491B", "#F3E1D0"], D: ["#E09A5E", "#F2BE8F", "#3A2415"] },
-silver:  { tier: 3, L: ["#5F6B78", "#4A5561", "#E3E7EB"], D: ["#B7C1CC", "#D6DDE4", "#262C33"] },
-gold:    { tier: 4, L: ["#A67808", "#7F5B04", "#F6EAC6"], D: ["#E8BE45", "#F5D77E", "#3A2E0E"] },
-diamond: { tier: 5, L: ["#1F8FC7", "#16719F", "#D9F0FB"], D: ["#7FD3F7", "#B3E7FC", "#10303F"] },
-dark:    { tier: 6, L: ["#6A35E0", "#5426B8", "#E7DDFB"], D: ["#A77BFF", "#C6A8FF", "#251540"] }
-};
 function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
-var TEX_INK = {
-stone:   ["#1F1C19", "0 1px 0 rgba(255,255,255,.55)"],
-antique: ["#FFF6E6", "0 1px 1px rgba(30,15,0,.85)"],
-bronze:  ["#FFFFFF", "0 1px 1px rgba(40,15,0,.7)"],
-silver:  ["#1D242B", "0 1px 0 rgba(255,255,255,.7)"],
-gold:    ["#3A2503", "0 1px 0 rgba(255,246,207,.7)"],
-diamond: ["#0B3350", "0 1px 0 rgba(255,255,255,.8)"],
-dark:    ["#FFFFFF", "0 0 6px rgba(167,123,255,.9)"]
-};
-var TEX_V = 2;
-var TEX_BASE = (function(){
-var src = (__sh_script && __sh_script.src) || "";
-if (!src) { var el = document.querySelector('script[src*="ranks.js"]'); src = el ? el.src : location.href; }
-try { return new URL("../assets/tex/", src).href; } catch (e) { return "assets/tex/"; }
-})();
-function accentTex(key){ return ACCENTS[key] ? TEX_BASE + key + ".png?v=" + TEX_V : ""; }
-function accentSvg(key){
-if (!ACCENTS[key]) return "";
-var p = "tx" + key, W = 240, Hh = 48, mat = key === "antique" ? METAL.brass : METAL[key];
-var defs = cyl(p + "g", mat), top = "";
-if (key === "stone") {
-defs += '<filter id="' + p + 'tex" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
-'<feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="3" result="m"/>' +
-'<feColorMatrix in="m" type="matrix" values="0 0 0 0 .5  0 0 0 0 .48  0 0 0 0 .45  0 0 0 .9 -.2" result="mot"/>' +
-'<feBlend in="SourceGraphic" in2="mot" mode="soft-light" result="a"/>' +
-'<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="7" result="g"/>' +
-'<feColorMatrix in="g" type="matrix" values="0 0 0 0 .18  0 0 0 0 .17  0 0 0 0 .16  0 0 0 14 -10.2" result="dk"/>' +
-'<feColorMatrix in="g" type="matrix" values="0 0 0 0 .95  0 0 0 0 .94  0 0 0 0 .9  0 0 0 -14 3.4" result="lt"/>' +
-'<feMerge><feMergeNode in="a"/><feMergeNode in="dk"/><feMergeNode in="lt"/></feMerge></filter>';
-} else if (key === "antique") {
-defs += '<filter id="' + p + 'tex" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
-'<feTurbulence type="fractalNoise" baseFrequency="0.008 0.35" numOctaves="3" seed="2" result="grain"/>' +
-'<feColorMatrix in="grain" type="matrix" values="0 0 0 0 .25  0 0 0 0 .13  0 0 0 0 .04  0 0 0 1.8 -.75" result="gr"/>' +
-'<feBlend in="SourceGraphic" in2="gr" mode="multiply" result="aged"/>' +
-'<feColorMatrix in="aged" type="matrix" values=".92 .1 .02 0 0  .06 .86 .04 0 0  .04 .08 .72 0 0  0 0 0 1 0"/></filter>';
-} else defs += filters(p, key, true);
-if (key === "diamond") {
-defs += facets(p);
-top = '<rect width="' + W + '" height="' + Hh + '" fill="url(#' + p + 'fac)" opacity=".7"/>' +
-'<rect width="' + W + '" height="' + Hh + '" fill="url(#' + p + 'rb)" opacity=".22"/>';
-} else if (key === "dark") {
-[[18, 10, .9], [52, 34, .6], [83, 14, 1.1], [121, 38, .7], [150, 9, .8], [178, 29, 1], [209, 16, .6], [230, 40, .8], [104, 24, .5]].forEach(function(x){
-top += '<circle cx="' + x[0] + '" cy="' + x[1] + '" r="' + x[2] + '" fill="#fff" opacity=".85"/>';
-});
-}
-var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + Hh + '" width="' + W + '" height="' + Hh + '" preserveAspectRatio="none"><defs>' + defs + '</defs>' +
-'<rect width="' + W + '" height="' + Hh + '" fill="url(#' + p + 'g)" filter="url(#' + p + 'tex)"/>' + top + '</svg>';
-return svg;
-}
-function applyAccent(key){
-var el = document.getElementById("sh-rank-accent"), root = document.documentElement;
-var a = ACCENTS[key], known = +(ls("sh_rank_tier") || 0);
-if (!a || known < a.tier) { if (el) el.remove(); root.removeAttribute("data-sh-accent"); return; }
-function v(c){ return "--accent:" + c[0] + ";--accent-ink:" + c[1] + ";--accent-soft:" + c[2] + ";"; }
-var tex = "--sh-tex:url('" + accentTex(key) + "');--sh-tex-ink:" + TEX_INK[key][0] + ";--sh-tex-shadow:" + TEX_INK[key][1] + ";";
-var css = 'html:root{' + v(a.L) + tex + '}@media (prefers-color-scheme: dark){html:root:not([data-theme="light"]){' + v(a.D) + '}}html:root[data-theme="dark"]{' + v(a.D) + '}';
-root.setAttribute("data-sh-accent", key);
-if (!el) { el = document.createElement("style"); el.id = "sh-rank-accent"; document.head.appendChild(el); }
-el.textContent = css;
-}
 function svgDataUri(svg){ return 'url("data:image/svg+xml,' + encodeURIComponent(svg.replace(/ class="[^"]*"/, ' xmlns="http://www.w3.org/2000/svg"')) + '")'; }
 var RANKUP_SRC = (function(){
 var src = (__sh_script && __sh_script.src) || "";
@@ -1345,7 +1397,7 @@ function call(name){
 try { return Promise.resolve(sb.rpc(name, {})).then(function(r){ return r && !r.error && r.data && r.data.length ? r.data : null; }, function(){ return null; }); }
 catch (e) { return Promise.resolve(null); }
 }
-call("get_trophy_stats_v2").then(function(rows){ return rows || call("get_trophy_stats"); }).then(function(rows){
+call("get_trophy_stats_v2").then(function(rows){
 if (rows) { var m = {}; rows.forEach(function(r){ if (r && r.kind) m[r.kind] = { n: r.n | 0, total: r.total | 0 }; }); TS.data = m; TS.at = Date.now(); }
 var q = TS.q; TS.q = null; q.forEach(function(f){ try { f(TS.data); } catch (e) {} });
 });
@@ -1486,7 +1538,7 @@ flair: flair, flairFromBadges: flairFromBadges, medal: medalSvg, hubName: hubNam
 track: track, preview: preview,
 _hub: { TS: TS, ls: ls, ROMAN: ROMAN, RETIRED: RETIRED, HUB_NAMES: HUB_NAMES, playRankUp: playRankUp, trophyCard: trophyCard,
 masteryCard: masteryCard },
-celebrate: function(kind, d){ withRankUp(function(U){ if (U[kind]) U[kind](d); }); }, applyAccent: applyAccent, accentTex: accentTex, accentSvg: accentSvg, svgDataUri: svgDataUri, rankName: rankName, ACCENTS: ACCENTS,
+celebrate: function(kind, d){ withRankUp(function(U){ if (U[kind]) U[kind](d); }); }, svgDataUri: svgDataUri, rankName: rankName,
 tierFor: function(xp){ var t = 0; TIERS.forEach(function(x, i){ if (xp >= x.at) t = i; }); return t; },
 levelFor: function(xp){ var t = this.tierFor(xp), lo = TIERS[t].at, hi = t < 6 ? TIERS[t + 1].at : 125000; return Math.min(3, 1 + Math.floor((xp - lo) * 3 / (hi - lo))); },
 shade: shade
@@ -1744,6 +1796,7 @@ function context(){
 var c = { view: String(opt("section") || (isDash() ? "dashboard" : "")).slice(0, 60) };
 var pl = isDash() ? null : opt("place");
 if (pl && pl.lec) { c.lec = String(pl.lec); if (Number.isInteger(pl.k)) c.k = pl.k; }
+if (pl && pl.course) c.course = String(pl.course).slice(0, 40);
 return c;
 }
 function progressFrom(hub, core, state, examId){
@@ -2523,6 +2576,53 @@ if (everZero && hp >= 100) revived = true;
 var t = by[today] || [0, 0];
 return { hp: Math.round(hp), streak: streak, missedYesterday: !(by[addDays(today, -1)] || [0])[0] && born < today,
 treat: treat, everZero: everZero, revived: revived, dipped: dipped, today: { a: t[0], c: t[1] }, born: born, away: miss };
+}
+var WEEK_GOAL = 100, WEEK_FOR = 30 * 60e3, DAY_RE = /^\d{4}-\d{2}-\d{2}$/, weekAsking = false, weekAskedAt = 0, weekClaimed = "", weekShort = 0;
+function mondayOf(day){ var p = day.split("-"), k = (new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay() + 6) % 7; return addDays(day, -k); }
+function weekKept(){ try { var w = JSON.parse(ls("sh_week") || "null"); return w && typeof w === "object" ? w : {}; } catch (e) { return {}; } }
+function weekSaid(){ try { document.dispatchEvent(new CustomEvent("sh:week")); } catch (e) {} }
+function weekKeep(w){ ls("sh_week", JSON.stringify(w)); weekSaid(); }
+function weekMine(list){ return (Array.isArray(list) ? list : []).map(String).filter(function(k){ return DAY_RE.test(k); }).sort().reverse().slice(0, 260); }
+function weekNow(){
+var today = centralDay(), mon = mondayOf(today), log = readLog(), by = {}, n = 0, kept = weekKept(), mine = weekMine(kept.pennants);
+((M && M.rows) || []).forEach(function(r){ var k = String(r.d).slice(0, 10); if (k >= mon && k <= today) by[k] = r.attempts | 0; });
+Object.keys(log).forEach(function(k){ if (k >= mon && k <= today) by[k] = Math.max(by[k] || 0, (log[k] || [0])[0] | 0); });
+Object.keys(by).forEach(function(k){ n += by[k]; });
+if (kept.week === mon && kept.n > n) n = kept.n | 0;
+var G = window.shGame;
+return { week: mon, n: n, goal: WEEK_GOAL, done: mine.indexOf(mon) > -1, cls: kept.week === mon && kept.cls >= 5 ? kept.cls | 0 : null,
+pennants: mine, pays: kept.pays > 0 ? kept.pays | 0 : G && G.prizes && G.prizes.week || 0, ends: addDays(mon, 6) };
+}
+function weekAsk(){
+var kept = weekKept(), mon = mondayOf(centralDay());
+if (weekAsking || !M || !M.sb || !M.visitor || window.shAutomated) return;
+if (kept.week === mon && Date.now() - (kept.at || 0) < WEEK_FOR && Date.now() >= (kept.at || 0)) return;
+if (Date.now() - weekAskedAt < 10 * 60e3 || (window.shDb && window.shDb.busy && window.shDb.busy())) return;
+weekAsking = true; weekAskedAt = Date.now();
+M.sb.rpc("get_my_week_v2", { p_visitor: M.visitor }).then(function(r){
+weekAsking = false;
+if (r && r.error && (r.error.code === "PGRST202" || r.error.status === 404)) weekAskedAt = Infinity;
+var d = r && !r.error ? r.data : null;
+if (!d || typeof d !== "object" || !d.ok || !DAY_RE.test(String(d.week))) return;
+weekKeep({ at: Date.now(), week: String(d.week), n: d.n | 0, cls: d["class"] == null ? null : d["class"] | 0, pennants: weekMine(d.pennants), pays: d.pays | 0 });
+}, function(){ weekAsking = false; });
+}
+function weekClaim(){
+var w = weekNow(), G = window.shGame;
+if (!M || !M.visitor || w.n < WEEK_GOAL || w.done || weekClaimed === w.week || w.n < weekShort || !G || !G.claim) return;
+weekClaimed = w.week;
+G.claim("claim_week_v2", { p_visitor: M.visitor }, "week").then(function(r){
+if (!r || r.missing) { if (!r) weekClaimed = ""; return; }
+if (r.ok === false || !DAY_RE.test(String(r.week))) return;
+var kept = weekKept(), mine = weekMine(kept.pennants);
+if (r.why === "short") {
+weekClaimed = ""; weekShort = w.n + 3;
+kept.week = String(r.week); kept.n = r.n | 0; weekKeep(kept); return;
+}
+if (mine.indexOf(String(r.week)) < 0) mine.unshift(String(r.week));
+weekKeep({ at: Date.now(), week: String(r.week), n: r.n | 0, cls: r["class"] == null ? null : r["class"] | 0, pennants: weekMine(mine), pays: kept.pays | 0 || r.xp | 0 });
+if (r.xp > 0 && visible()) setTimeout(function(){ talk("A hundred this week! A new pennant for my place. It's flying by the path.", "do-cheer", 5200); }, 2600);
+});
 }
 var JOKES = [
 "What time do you go to the dentist? Tooth-hurty.",
@@ -3315,10 +3415,12 @@ where: where, H: H, sb: opt.sb || (H && H.supabase) || null, visitor: opt.visito
 name: opt.name || (H ? H.name : function(){ return ls("sh_display_name") || ""; }), home: opt.home || null,
 el: null, btn: null, say: null, st: simulate(null), rows: null, sayT: null, run: 0, wrongRun: 0, lastSection: "", lastInput: Date.now(),
 sessionStart: Date.now(), longNudges: 0, idleSaid: false, taps: 0, tapT: 0, lastHp: null, lastTalk: 0,
-bootstrap: opt.bootstrap || (H && H.bootstrap) || (window.shBootstrap && window.shBootstrap.ready) || null, loaded: false,
-live: typeof opt.live === "function" ? opt.live : H && typeof H.live === "function" ? H.live : null
+bootstrap: opt.bootstrap || (H && H.bootstrap) || (window.shBootstrap && window.shBootstrap.ready) || null, loaded: false
 };
 if (firstMeet) { ls("sh_pet_adopt_sent", "1"); award("pet-adopt", ls("sh_pet_born")); }
+var boot = M.bootstrap;
+M.ready = boot && typeof boot.then === "function"
+? new Promise(function(done){ boot.then(done, done); setTimeout(done, 3000); }) : Promise.resolve();
 load();
 render();
 if (where === "hub") wireHub();
@@ -3352,20 +3454,17 @@ return;
 }
 loadRemote();
 }
-function missingFn(r){ var e = r && r.error; return !!e && (e.code === "PGRST202" || e.code === "42883" || r.status === 404 || /could not find the function|does not exist/i.test(e.message || "")); }
 function loadRemote(){
 if (!M || !M.sb || !M.visitor) return;
-var v2 = false; try { var bd = window.shBootstrap && window.shBootstrap.data; v2 = !!((M.live && M.live()) || (window.shGame && window.shGame.v2 && window.shGame.v2()) || (bd && bd.shop && bd.rank && bd.rank.journey != null)); } catch (e) {}
-function got(r){ if (r && !r.error && Array.isArray(r.data)) { M.rows = r.data; update(true); } }
-M.sb.rpc(v2 ? "get_pet_days_v2" : "get_pet_days", { p_visitor: M.visitor }).then(function(r){
-if (v2 && missingFn(r)) return M.sb.rpc("get_pet_days", { p_visitor: M.visitor }).then(got);
-got(r);
+M.sb.rpc("get_pet_days_v2", { p_visitor: M.visitor }).then(function(r){
+if (r && !r.error && Array.isArray(r.data)) { M.rows = r.data; update(true); }
 }).then(null, function(){});
 }
 function update(quiet){
 var prev = M.st ? M.st.hp : null;
 M.st = simulate(M.rows);
 draw();
+if (quiet && M.rows) { weekSaid(); if (M.where === "hub") setTimeout(weekClaim, 4000); }
 var hp = M.st.hp;
 if (hp >= 100 && M.st.dipped && !ls("sh_pet_perfect")) { ls("sh_pet_perfect", "1"); award("pet-perfect"); if (!quiet) talk("100 HP! Pearly whites, baby. You earned a trophy for this.", "do-cheer"); }
 var day = new Date().toISOString().slice(0, 10);
@@ -3406,7 +3505,7 @@ if (e.target.closest(".shpet-ask")) { hush(); if (askOn()) window.shAsk.open({ f
 if (e.target.closest(".shpet-more")) { hush(); checkup(); }
 });
 draw();
-setTimeout(hello, 900);
+setTimeout(function(){ M.ready.then(function(){ if (M) hello(); }); }, 900);
 }
 function homeClick(e){
 if (e.target.closest("[data-ask]")) { if (window.shAsk) window.shAsk.open({ from: "house" }); return; }
@@ -3546,6 +3645,7 @@ else { var c = chat(); talk(esc(c) + "<br>" + askBtn() + '<button type="button" 
 }
 function wireHub(){
 var H = M.H;
+document.addEventListener("sh:answer-paid", function(){ weekSaid(); weekClaim(); });
 ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function(t){ document.addEventListener(t, function(){ M.lastInput = Date.now(); }, { passive: true, capture: true }); });
 document.addEventListener(H.answeredEvent, function(e){
 var d = (e && e.detail) || {}, ok = !!d.correct;
@@ -3592,13 +3692,21 @@ talk(fill(deal("long", LONG_SESSION), { m: mins }), "do-wave", 8000);
 }, 60000);
 }
 function dialog(html, cls){
-var d = document.createElement("div");
+var d = document.createElement("div"), back = document.activeElement;
 d.className = "shpet shpet-dlg" + (cls ? " " + cls : "");
 d.innerHTML = '<div class="shpet-card" role="dialog" aria-modal="true">' + html + '</div>';
+var h = d.querySelector("h3"); if (h) { h.id = "shpet-dlg-h"; d.firstChild.setAttribute("aria-labelledby", h.id); }
 document.body.appendChild(d);
-d.addEventListener("keydown", function(e){ if (e.key === "Escape") d.remove(); });
-d.addEventListener("click", function(e){ if (e.target === d || e.target.closest(".shpet-x")) d.remove(); });
-setTimeout(function(){ var f = d.querySelector("input, .shpet-go"); if (f) try { f.focus(); } catch (e) {} }, 40);
+d.close = function(){ d.remove(); try { if (back && back.isConnected && back.focus) back.focus(); } catch (e) {} };
+d.addEventListener("keydown", function(e){
+if (e.key === "Escape") { d.close(); return; }
+if (e.key !== "Tab") return;
+var f = [].filter.call(d.querySelectorAll("button, a[href], input"), function(x){ return !x.disabled && x.getClientRects().length; });
+if (!f.length) return;
+if (e.shiftKey ? document.activeElement === f[0] : document.activeElement === f[f.length - 1]) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+});
+d.addEventListener("click", function(e){ if (e.target === d || e.target.closest(".shpet-x")) d.close(); });
+setTimeout(function(){ var f = d.querySelector("input, .shpet-go") || d.querySelector(".shpet-x, button"); if (f) try { f.focus(); } catch (e) {} }, 40);
 return d;
 }
 function track(k){ try { if (window.shTrack) window.shTrack(k); } catch (e) {} }
@@ -3620,7 +3728,7 @@ var d = dialog('<button class="shpet-x" type="button" aria-label="Close">&times;
 d.addEventListener("click", function(e){
 var b = e.target.closest("[data-p]");
 if (b) { setPref(b.getAttribute("data-p")); d.querySelectorAll("[data-p]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); }); return; }
-if (e.target.closest("[data-off]")) { d.remove(); setPref("off"); return; }
+if (e.target.closest("[data-off]")) { d.close(); setPref("off"); return; }
 });
 }
 function setPref(v){
@@ -3648,7 +3756,8 @@ if (b && !ls("sh_pet_born")) { ls("sh_pet_born", day || centralDay()); if (M) { 
 else if (b && day && ls("sh_pet_born") > day) { ls("sh_pet_born", day); if (M) { update(true); draw(); } }
 else if (!b && ls("sh_pet_born") && M && M.sb && M.visitor && !ls("sh_pet_adopt_sent")) { ls("sh_pet_adopt_sent", "1"); award("pet-adopt", ls("sh_pet_born")); }
 }
-window.shPet = { say: function(text, move, ms){ talk(text, move, ms); }, hp: function(){ return M.st && typeof M.st.hp === "number" ? M.st.hp : null; }, mount: mount, refresh: refresh, syncBadges: syncBadges, art: art, fit: fit, setOutfit: setOutfit, conditions: conditions, simulate: simulate, holidayId: holidayId, _jokes: JOKES };
+window.shPet = { say: function(text, move, ms){ talk(text, move, ms); }, hp: function(){ return M.st && typeof M.st.hp === "number" ? M.st.hp : null; }, mount: mount, refresh: refresh, syncBadges: syncBadges, art: art, fit: fit, setOutfit: setOutfit, conditions: conditions, simulate: simulate, holidayId: holidayId, _jokes: JOKES,
+week: function(ask){ if (ask) setTimeout(weekAsk, 2500); return weekNow(); } };
 })();
 }));
 /* ---- widget/timmy.js ---- */
@@ -4121,13 +4230,14 @@ if (p.newName) return saveName(sb, p.newName).then(function(ok){ return ok ? go(
 return go(p.hub);
 }
 function kindOptions(cur){ return (cur ? "" : '<option value="" selected>Pick a kind</option>') + CATS.map(function(c){ return '<option value="' + c[0] + '"' + (c[0] === cur ? " selected" : "") + ">" + esc(c[1]) + "</option>"; }).join(""); }
-var boards = [], UID = 0;
+var boards = [], UID = 0, showNext = null;
 function mount(el, o){
 if (!el) return null;
 o = o || {}; css();
 var sb = o.sb || window.shSupabase || null, here = o.hub || null, uid = "shi" + (++UID);
 var PAGE = o.page || 6, HN = o.level || "h3";
-var S = { tab: "top", hub: here || "*", cat: "", data: null, shown: PAGE, form: false, busy: false, ready: false, focus: null };
+var S = { tab: "top", hub: here || "*", cat: "", data: null, shown: PAGE, form: false, busy: false, ready: false, focus: null, lit: false };
+if (showNext != null) { S.tab = "new"; S.hub = "*"; S.focus = showNext; S.lit = true; showNext = null; }
 function liveHubs(){ var a = []; try { a = (typeof o.hubs === "function" ? o.hubs() : o.hubs) || []; } catch (e) {} return a.filter(function(h){ return h && h.id; }); }
 function label(id){ var m = liveHubs().filter(function(h){ return h.id === id; })[0]; return (m && m.name) || hubLabel(id, o); }
 el.classList.add("shi");
@@ -4160,7 +4270,7 @@ el.style.setProperty("--shi-ring", 'url("data:image/svg+xml,' + encodeURICompone
 var t = ""; try { if (window.shPet && window.shPet.art) t = String(window.shPet.art({ hp: 100, mood: "happy", hat: "" }, 200)); } catch (e) {}
 if (t) $(".shi-peek").innerHTML = '<span class="shi-bulb">' + a.bulb(38) + '</span><span class="shi-timmy">' + t + "</span>";
 }
-function wantArt(){ loadArt().then(function(){ if (A() && el.isConnected) { decorate(); if (S.data) paint(); } }); }
+function wantArt(){ loadArt().then(function(){ if (A() && el.isConnected && !el.classList.contains("has-art")) { decorate(); if (S.data) paint(); } }); }
 if (A()) decorate();
 else if (window.IntersectionObserver) {
 var artIO = new IntersectionObserver(function(es){
@@ -4240,8 +4350,16 @@ empty.textContent = S.tab === "shipped" ? "Nothing here yet. When an idea gets b
 : (S.hub !== "*" || S.cat) ? "No ideas match these filters yet." : "No ideas yet. Post the first one.";
 more.hidden = d.ideas.length <= S.shown;
 if (S.focus != null) {
-var li = list.querySelector('[data-idea="' + S.focus + '"]'); S.focus = null;
-if (li) { li.classList.add("is-new"); try { li.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+var li = list.querySelector('[data-idea="' + S.focus + '"]'), lit = S.lit; S.focus = null; S.lit = false;
+if (li && lit) {
+li.classList.add("is-new", "is-lit"); li.setAttribute("tabindex", "-1");
+setTimeout(function(){
+if (!li.isConnected) return;
+var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+try { li.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }); } catch (e) { li.scrollIntoView(); }
+try { li.focus({ preventScroll: true }); } catch (e) {}
+}, 0);
+} else if (li) { li.classList.add("is-new"); try { li.scrollIntoView({ block: "nearest" }); } catch (e) {} }
 }
 }
 function load(){
@@ -4360,7 +4478,13 @@ var left = 280 - e.target.value.length, c = form.querySelector(".shi-left"); c.t
 });
 function onName(){ if (S.form && form.querySelector(".shi-as, [data-shi-f=name]")) { var keep = {}; ["title", "body", "hub"].forEach(function(k){ var x = form.querySelector('[data-shi-f="' + k + '"]'); keep[k] = x ? x.value : ""; }); var c = form.querySelector('input[type="radio"]:checked'); form.innerHTML = formHTML(); ["title", "body", "hub"].forEach(function(k){ var x = form.querySelector('[data-shi-f="' + k + '"]'); if (x) x.value = keep[k]; }); if (c) { var rc = form.querySelector('input[value="' + c.value + '"]'); if (rc) rc.checked = true; } } }
 document.addEventListener("sh:name", onName);
-var api = { el: el, reload: function(){ return S.ready && S.data ? load() : Promise.resolve(false); }, state: function(){ return { tab: S.tab, hub: S.hub, cat: S.cat }; } };
+var api = { el: el, reload: function(){ return S.ready && S.data ? load() : Promise.resolve(false); }, state: function(){ return { tab: S.tab, hub: S.hub, cat: S.cat }; },
+show: function(id){
+S.tab = "new"; S.hub = "*"; S.cat = ""; S.shown = PAGE; S.focus = id; S.lit = true; paintTabs(); tell("");
+if (A()) decorate();
+if (!el.hidden) { var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; try { el.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }); } catch (e) {} }
+load();
+} };
 boards = boards.filter(function(b){ return b.el.isConnected && b.el !== el; }); boards.push(api);
 load();
 return api;
@@ -4449,7 +4573,24 @@ if (r.ok) boards.forEach(function(b){ b.reload(); });
 return r;
 });
 }
-window.shIdeas = { mount: mount, tick: tick, up: up, post: post, cats: CATS.map(function(c){ return { id: c[0], name: c[1], hint: c[2] }; }), statuses: STATUS };
+function note(it){
+it = it || {};
+var a = A(), cat = CAT_NAME[it.category] ? it.category : "other", em = it.hub ? emblemOf(it.hub) : "";
+return '<div class="shi-card shi-pop is-k-' + cat + '">' +
+(a ? '<span class="shi-pin" aria-hidden="true">' + a.pin(tintOf(it.hub), 26) + "</span>" : "") +
+'<div class="shi-top">' + (a ? '<span class="shi-kindart" aria-hidden="true">' + a.kind(cat, 40) + "</span>" : "") +
+'<div class="shi-text"><p class="shi-title">' + esc(it.title) + "</p>" + (it.body ? '<p class="shi-body">' + esc(it.body) + "</p>" : "") + "</div></div>" +
+'<p class="shi-tags">' + (it.hub ? '<span class="shi-tag is-hub' + (em ? " has-emb" : "") + '">' + em + esc(hubLabel(it.hub)) + "</span>" : '<span class="shi-tag is-hub">All hubs</span>') +
+'<span class="shi-tag">' + esc(CAT_NAME[cat]) + "</span></p>" +
+'<p class="shi-meta"><span><b>' + esc(it.name || "A classmate") + "</b>" + (ago(it.at) ? " · " + esc(ago(it.at)) : "") + "</span></p></div>";
+}
+function art(){ css(); return loadArt(); }
+function show(id){
+var b = boards.filter(function(x){ return x.el.isConnected && !x.el.closest(".hx-view[hidden]"); })[0];
+if (!b) { showNext = id; return false; }
+b.show(id); return true;
+}
+window.shIdeas = { mount: mount, tick: tick, up: up, post: post, note: note, art: art, show: show, cats: CATS.map(function(c){ return { id: c[0], name: c[1], hint: c[2] }; }), statuses: STATUS };
 })();
 }));
 /* ---- widget/vendor/supabase-lite-2.117.2.js ---- */

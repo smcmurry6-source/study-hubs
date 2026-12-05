@@ -258,9 +258,18 @@
     return last !== null && now() >= last;
   }
   function spec(archived){ var a = P.answers || {}; return archived ? a.archived : a.live; }
+  /* what a hub's made-up history is drawn from: its question ids and exam dates, from the preview's build (C.hubs, every
+     hub on the engine, tools/preview/transform.js) so any page can make it, the dashboard included (BUG-107: until a hub
+     was opened the dashboard had no history and drew Timmy at 0 HP); else the hub's own export, on its page. The same
+     ids in the same order either way, so the history doesn't depend on which page made it first. */
+  function hubSource(hub){
+    var H = C.hubs && Object.prototype.hasOwnProperty.call(C.hubs, hub) ? C.hubs[hub] : null;
+    if (H && Array.isArray(H.q)) return { questions: H.q.map(function(id){ return { id: id }; }), exams: H.exams || [] };
+    return hubExport(hub);
+  }
   function answersFor(hub){
     if (!db.gen[hub]) {
-      var E = hubExport(hub);
+      var E = hubSource(hub);
       if (!E) return db.answers[hub] || [];
       var archived = hubArchived(E), s = spec(archived), rows = db.answers[hub] || [], r = rng(hash(P.id + "|" + hub));
       db.hubMeta[hub] = { archived: archived, n: E.questions.length };
@@ -282,7 +291,7 @@
     }
     return db.answers[hub] || [];
   }
-  function allAnswers(){ var out = []; Object.keys(db.answers).forEach(function(h){ (db.answers[h] || []).forEach(function(a){ out.push([h, a[0], a[1], a[2], a[3]]); }); }); return out; }
+  function allAnswers(){ var out = []; Object.keys(C.hubs || {}).forEach(answersFor); Object.keys(db.answers).forEach(function(h){ (db.answers[h] || []).forEach(function(a){ out.push([h, a[0], a[1], a[2], a[3]]); }); }); return out; }
   /* Keep the bootstrap response assembled from the same fixture shapes as its
      individual RPCs. This lets preview exercise the one-round-trip path without
      giving it a second, subtly different model of learner data. */
@@ -330,13 +339,17 @@
     });
     return Object.keys(by).sort().map(function(k){ return by[k]; });
   }
+  /* the rank profile from before the game layer, the base the v2 profile (profile2) is worked out from; no page asks
+     for it any more (get_rank_profile's fallback came out 2026-11-21), so it isn't answered under that name */
+  function rankProfile(v){ return rpc("get_rank_profile_fixture", { p_visitor: v }).data; }
   function widgetBootstrap(a, t){
     var v = a.p_visitor, hub = a.p_hub, ep = a.p_episode || a.p_ep || a.p_podcast;
     var dashboard = !!a.p_dashboard;
-    if (v !== db.visitor) return { display_name: null, answers: [], pins: [], inbox: [], survey: [], overrides: [], pet_days: [], cavity: [], podcast: null, dashboard_week: [], survey_popup: [], exam_luck: null, recaps: [], golden: [], name_shared: false, rank: null, mastery: [] };
+    if (v !== db.visitor) return { display_name: null, answers: [], pins: [], inbox: [], survey: [], overrides: [], pet_days: [], cavity: [], podcast: null, dashboard_week: [], survey_popup: [], exam_luck: null, recaps: [], golden: [], name_shared: false, name_custom: false, rank: null, mastery: [] };
     var answers = answersFor(hub);
     return {
       display_name: db.name,
+      name_custom: !!db.name,
       answers: answers,
       pins: a.p_include_pins ? bootstrapPins(v, hub) : [],
       inbox: bootstrapInbox(v),
@@ -352,7 +365,7 @@
       golden: [],
       name_shared: false,
       /* your own rank and mastery ride in the bootstrap too (Sam, 2026-11-06); same fixtures as the single calls */
-      rank: rpc("get_rank_profile", { p_visitor: v }).data,
+      rank: rankProfile(v),
       mastery: hub ? rpc("get_hub_mastery", { p_visitor: v }).data : []
     };
   }
@@ -408,7 +421,7 @@
     return Object.keys(N).map(function(k){ return { kind: k, n: N[k], total: 212 }; });
   }
   function profile2(v){
-    var p = rpc("get_rank_profile", { p_visitor: v }).data, r = rank2(p.xp || 0), k;
+    var p = rankProfile(v), r = rank2(p.xp || 0), k;
     for (k in r) p[k] = r[k];
     p.badges = (p.badges || []).slice();
     for (var j = 0; j < 3; j++) if ((p.xp || 0) >= 125000 * (j + 1)) p.badges.push("journey-" + j);
@@ -470,7 +483,7 @@
      missed about 80 so a purchase is refused for its balance, high-XP about 20,000); answers here add 5 for every 10 XP (migration_v68) */
   var WALLET_START = { "new": 0, returning: 300, missed: 80, "high-xp": 20000, archived: 1500, admin: 5000 };
   function placeOwned(v){
-    var own = {}, g = rank2(rpc("get_rank_profile", { p_visitor: v }).data.xp || 0).gtier;
+    var own = {}, g = rank2(rankProfile(v).xp || 0).gtier;
     Object.keys(PLACE_CAT).forEach(function(k){ var c = PLACE_CAT[k]; if (c.gift) own[k] = "gift"; else if (c.rank && c.rank <= g) own[k] = "rank"; });
     if (v === db.visitor) {
       (PLACE_BOUGHT[db.persona] || []).forEach(function(k){ own[k] = "bought"; });
@@ -493,7 +506,8 @@
   function wallet2(v){
     if (!v || v !== db.visitor) return null;
     var forms = (db.forms || []).length, colls = (db.collPaid || []).length;   /* a finished collection's prize: its 1,000 XP pays 1,000 crowns (migration_v75) */
-    var earned = (WALLET_START[db.persona] || 0) + Math.floor(Math.max(0, (db.xp2 || 0) - 1000 * forms - 1000 * colls) / 2) + 1000 * forms + 1000 * colls, spent = 0;
+    var pens = 500 * (db.pennants || []).length;   /* a weekly pennant's 500 XP pays 500 crowns (migration_v98) */
+    var earned = (WALLET_START[db.persona] || 0) + Math.floor(Math.max(0, (db.xp2 || 0) - 1000 * forms - 1000 * colls - pens) / 2) + 1000 * forms + 1000 * colls + pens, spent = 0;
     (db.buys || []).forEach(function(b){ spent += b.price || 0; });
     return { earned: earned, spent: spent, balance: earned - spent, from_xp: earned, trophies: 0, medals: 0, rankups: 0 };
   }
@@ -593,6 +607,50 @@
     save();
     return res;
   }
+  /* the mystery box (migration_v99: sh_box_rules, sh_box_info, sh_box_open): the everyday rotation's pieces this account
+     doesn't own yet, a rarity by its weight among the ones with pieces left, then one of that rarity's pieces; 750 crowns,
+     three a Central day, idempotent on the request id. A box is a purchase row (kind "box", the piece as its item), so the
+     wallet and what's owned follow from db.buys as they do on the server */
+  var BOX = { price: 750, per_day: 3, odds: [["common", 40], ["uncommon", 30], ["rare", 18], ["epic", 9], ["legendary", 3]] };
+  function boxPool(v){ var own = v ? placeOwned(v) : {}; return Object.keys(PLACE_CAT).filter(function(id){ var c = PLACE_CAT[id]; return everyday(c) && c.active !== false && !c.shelf && !own[id]; }).sort(); }
+  function boxInfo2(v){
+    var mine = !!v && v === db.visitor, all = boxPool(null), left = mine ? boxPool(v) : all, dd = day(now()), tot = 0;
+    var today = mine ? (db.buys || []).filter(function(b){ return b.kind === "box" && b.day === dd; }).length : 0;
+    var nOf = function(list, r){ return list.filter(function(id){ return PLACE_CAT[id].rarity === r; }).length; };
+    BOX.odds.forEach(function(o){ if (nOf(left, o[0])) tot += o[1]; });
+    return { day: dd, price: BOX.price, per_day: BOX.per_day, today: today, left_today: Math.max(0, BOX.per_day - today), left: left.length, of: all.length,
+      odds: BOX.odds.map(function(o){ var n = nOf(left, o[0]); return { rarity: o[0], chance: n && tot ? Math.round(o[1] / tot * 1e4) / 1e4 : null, left: n, of: nOf(all, o[0]) }; }),
+      balance: mine ? wallet2(v).balance : null };
+  }
+  function boxOpen2(v, req){
+    if (!v || String(v).length > 80 || !req || !/^[A-Za-z0-9_-]{8,64}$/.test(req)) return { ok: false, error: "bad" };
+    db.buys = db.buys || [];
+    var prev = db.buys.filter(function(p){ return p.req === req; })[0];
+    if (prev) return prev.v !== v ? { ok: false, error: "dup" } : Object.assign({}, prev.resp, { repeat: true });
+    if (v !== db.visitor) return { ok: false, error: "balance", balance: 0, price: BOX.price };
+    var info = boxInfo2(v), t = now(), r1 = Math.random(), tot = 0, acc = 0, pick = null;
+    if (info.today >= BOX.per_day) return { ok: false, error: "today", per_day: BOX.per_day };
+    info.odds.forEach(function(o, i){ if (o.left) tot += BOX.odds[i][1]; });
+    if (!tot) return { ok: false, error: "empty" };
+    info.odds.forEach(function(o, i){ if (!o.left || pick) return; acc += BOX.odds[i][1]; if (acc > r1 * tot) pick = o.rarity; });
+    var bal = wallet2(v).balance;
+    if (bal < BOX.price) return { ok: false, error: "balance", balance: bal, price: BOX.price };
+    var ids = boxPool(v).filter(function(id){ return PLACE_CAT[id].rarity === pick; }), id = ids[Math.min(ids.length - 1, Math.floor(Math.random() * ids.length))], c = PLACE_CAT[id];
+    var resp = { ok: true, box: true, item: id, kind: c.kind, rarity: c.rarity, name: c.name || id, price: BOX.price, balance: bal - BOX.price, today: info.today + 1, left_today: BOX.per_day - info.today - 1, left: info.left - 1 };
+    db.buys.push({ req: req, v: v, item: id, kind: "box", price: BOX.price, day: day(t), at: iso(t), resp: resp });
+    save();
+    return resp;
+  }
+  /* migration_v99's get_studying_now: the people studying right now (a ping in the last 3 minutes, in any hub) who chose a
+     name, each with a visit key, rank and medals and nothing else, and how many others are studying, named or not. Made
+     up here: some of the class, the same ones for five minutes at a time (never Dummy Dentin, whose place can't be read) */
+  function studyingNow2(v){
+    if (v != null && (!String(v).length || String(v).length > 80)) return null;
+    var slot = Math.floor(now() / 300000), on = FAKE_NAMES.filter(function(nm, i){ return i !== 4 && (hash(nm + "|now|" + slot) >>> 0) % 3 !== 0; })
+      .sort(function(a, b){ return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+    return { minutes: 3, you: !!v && v === db.visitor, others: on.length + slot % 4,
+      people: on.map(function(nm){ var r = rank2(fakeXp(nm)); return { name: nm, visit: visitKeyOf(nm), rank: { journey: r.journey, tier: r.tier, level: r.level }, flair: FAKE_FLAIR[nm] || null }; }) };
+  }
   /* Collections (migration_v75: sh_collections, claim_collections_v2): each season's set, each year-round collection and
      the rare costumes, with what this account owns of each; a finished one pays 1,000 XP and 1,000 crowns once, and one
      whose every piece is a gift (Halloween 2026's) pays nothing */
@@ -631,6 +689,25 @@
     return { ok: true, first: true };
   }
   /* Timmy's days with the HP his snacks gave each day (get_pet_days_v2; the bootstrap's pet_days the same) */
+  /* the weekly pennant, as migration_v98 answers it: a Monday-to-Sunday week (Central), 100 answers in it, a pennant once.
+     The made-up history earns the weeks it has 100 in; this account's claims are kept (db.pennants). The class count is
+     made up (23, over the 5 the class sees from). */
+  function monday2(dd){ var p = dd.split("-"), x = new RealDate(Date.UTC(+p[0], +p[1] - 1, +p[2])); x.setUTCDate(x.getUTCDate() - (x.getUTCDay() + 6) % 7); return x.toISOString().slice(0, 10); }
+  function weekCounts2(t){ var by = {}; bootstrapPetDays(t).forEach(function(r){ var m = monday2(r.d); by[m] = (by[m] || 0) + r.attempts; }); return by; }
+  function week2(v, t){
+    var wk = monday2(centralDay(t)), by = v === db.visitor ? weekCounts2(t) : {}, mine = {};
+    if (v === db.visitor) { Object.keys(by).forEach(function(m){ if (m < wk && by[m] >= 100) mine[m] = 1; }); (db.pennants || []).forEach(function(m){ mine[m] = 1; }); }
+    var list = Object.keys(mine).sort().reverse();
+    return { ok: true, week: wk, goal: 100, n: by[wk] || 0, done: !!mine[wk], "class": 23, pennants: list, pays: 500 };
+  }
+  function claimWeek2(v, t){
+    if (!v || String(v).length > 80) return { ok: false, error: "bad" };
+    var w = week2(v, t), wl = wallet2(v);
+    if (w.n < 100) return { ok: true, src: "week", xp: 0, won: 0, repeat: true, crowns: wl ? wl.balance : 0, why: "short", n: w.n, goal: 100, week: w.week };
+    var paid = w.done || v !== db.visitor ? 0 : 500;
+    if (paid) { db.pennants = (db.pennants || []).concat([w.week]); db.xp2 = (db.xp2 || 0) + paid; save(); wl = wallet2(v); }
+    return { ok: true, src: "week", xp: paid, won: paid, repeat: !paid, crowns: wl ? wl.balance : 0, week: w.week, n: w.n, goal: 100, pennant: true, "class": 23 + (paid ? 1 : 0), have: w.pennants.length + (paid ? 1 : 0) };
+  }
   function petDays2(t){
     var by = {};
     bootstrapPetDays(t).forEach(function(r){ by[r.d] = { d: r.d, attempts: r.attempts, correct: r.correct, hp: 0 }; });
@@ -869,7 +946,7 @@
   /* the arcade games submit_arcade_score (and so xp_session_start) takes */
   var ARC_GAMES = ["sort", "snake", "stack", "match", "hangman", "fact", "blaster", "search", "whack", "flappy", "crusher", "probe", "quadrants",
     "perdle", "planer", "smile", "sweeper", "cross", "board", "cloze", "escape"];
-  var ADMIN_FNS = /^(admin_|get_reports$|get_visitor_|get_nuke_(summary|by_hub|recent|unlocks)$|get_click_summary$|get_survey_results$|get_exam_debriefs$|get_search_terms$|get_feature_events$|set_report_resolved$|get_reports_v2$|get_hub_recap$|get_insights$|get_insight_retries$|get_data_quality$|get_question_health$|get_ab_summary$|get_admin_cache_status$)/;
+  var ADMIN_FNS = /^(admin_|get_reports$|get_visitor_|get_nuke_(summary|by_hub|recent|unlocks)$|get_click_summary$|get_survey_results$|get_exam_debriefs$|get_search_terms$|get_feature_events$|set_report_resolved$|get_reports_v2$|get_hub_recap$|get_insights$|get_insights_features$|get_insight_retries$|get_data_quality$|get_question_health$|get_ab_summary$|get_admin_cache_status$)/;
   function unauthorized(){ return { error: { status: 401, code: "28000", message: "unauthorized" } }; }
   /* the admin page's reads worked out ahead (migration_v83): each worked out 7 minutes ago; one asked for again (Refresh)
      is on its way for 45 seconds, then worked out, as the database's job does within a minute or two */
@@ -952,6 +1029,8 @@
       case "get_nuke_unlocks": return [{ hub: "occlusion", unlocks: 15, unused: 6 }, { hub: "perio", unlocks: 7, unused: 3 }];
       case "get_nuke_recent": return FAKE_NAMES.slice(0, 4).map(function(n, i){ return { display_name: n, hub: i % 2 ? "perio" : "occlusion", launched_at: iso(t - (i + 1) * 5 * 36e5) }; });
       case "get_insights": case "get_insight_retries": case "get_data_quality": return synthInsights(fn, t, d);
+      /* the analytics database's (study-hubs-2, 2026-12-01): the same features Insights shows */
+      case "get_insights_features": return (synthInsights("get_insights", t, d) || {}).features || [];
       case "get_ab_summary": return abFixture(t);
       default: return [];
     }
@@ -1057,7 +1136,8 @@
         { ran_at: iso(t - 9 * 86400000), database_mb: 199.6, counts: { activity_pings: 89000, ui_click_reach: 0, feature_events: 3, survey_declines: 80, survey_answer_ids: 0, exam_debriefs_ids: 0, question_flags_ids: 0, hub_suggestions_ids: 0, link_attempts: 14, activity_hourly_test: 0, ui_clicks_test: 0 } }] } };
     var hubs = H.map(function(h, i){ var p = h[1]; return { hub: h[0], exam: ex(h[2]), first_day: ex(Math.min(h[2], 0) - h[3]), last_day: ex(Math.min(0, h[2])), people: p, answerers: Math.round(p * (i ? 0.66 + i * 0.03 : 0.4)),
       answered_50: Math.round(p * 0.4), one_day: Math.round(p * 0.35), three_days: Math.round(p * (0.22 + i * 0.05)), under_5: Math.round(p * (i ? 0.18 + (i % 2) * 0.16 : 0.45)), median_mins: 25 + i * 15, p90_mins: 180 + i * 60, total_mins: p * (40 + i * 15),
-      median_answers: 18 + i * 12, questions_seen: 300, attempts: p * 60, correct: p * 48, last3_pct: h[2] <= 0 ? 60 + i * 5 : null, mocks: Math.round(p * 0.3), mock_people: Math.round(p * 0.2), mock_avg_pct: 70 + i }; });
+      median_answers: 18 + i * 12, questions_seen: 300, attempts: p * 60, correct: p * 48, last3_pct: h[2] <= 0 ? 60 + i * 5 : null, mocks: Math.round(p * 0.3), mock_people: Math.round(p * 0.2), mock_avg_pct: 70 + i,
+      collapsed_through: null, per_person_kept_on: null }; });   /* migration_v101: null until a hub's first day is past the school year */
     var SF = [["notes", 0.38, 0.9], ["bank", 0.3, 0.75], ["home", 0.08, 0.95], ["mock", 0.06, 0.3], ["hints", 0.05, 0.35], ["cram", 0.05, 0.3], ["drill", 0.03, 0.12], ["podcast", 0.02, 0.1], ["arcade", 0.03, 0.12]], surfaces = [];
     hubs.forEach(function(h){ SF.forEach(function(f){ surfaces.push({ hub: h.hub, surface: f[0], mins: Math.round(h.total_mins * f[1]), people: Math.round(h.people * f[2]) }); }); });
     return { generated_at: iso(t), hubs: hubs, surfaces: surfaces,
@@ -1167,6 +1247,16 @@
       case "mark_idea_note_seen": ideaDb(); db.ideaNotes.forEach(function(n){ if (n.id === id) n.seen = true; }); save(); return { write: true, data: true };
     }
     return null;
+  }
+  /* the bootstrap's ideas_new (migration_v107, sh_ideas_new): the newest three on the board from the last 14 days that
+     someone else posted, for the new-idea notice (widget/replies.js). A device's first look only notes them, as on the
+     live site, so a preview shows the notice once sh_idea_seen leaves one out (in the console:
+     localStorage.setItem("sh_idea_seen", "[]"), then reload). */
+  function ideaNew(v, t){
+    return ideaAll(t).filter(function(r){ return !r.hidden && r.source !== "starter" && ["open", "considering", "planned"].indexOf(r.status) >= 0 &&
+        t - Date.parse(r.at) < 14 * 864e5 && !(v && r.visitor === v); })
+      .sort(function(x, y){ return x.at < y.at ? 1 : x.at > y.at ? -1 : y.id - x.id; }).slice(0, 3)
+      .map(function(r){ return { id: r.id, title: r.title, body: r.body, name: r.name, hub: r.hub, category: r.category, source: r.source, status: r.status, at: r.at }; });
   }
   function ideaNotes(v){ ideaDb(); return v === db.visitor ? db.ideaNotes.map(function(n){ return { kind: "idea", id: n.id, hub: n.hub, title: n.title, note: n.status, message: n.note, at: n.at, seen: !!n.seen, expires_at: null, outcome: null }; }) : []; }
   /* the admin page's Idea board: every idea with its votes and reports, hide and restore, a status with one line on why */
@@ -1512,9 +1602,9 @@
        v54 adds to a row: the rank on the 63-step ladder (journey, tier, level, step: from the row's XP, or a made-up
        classmate's own XP on the boards that don't show it), the medals of the two that have them, and a visit key (made
        up here; the real one is a digest only the server can make, the same for a person on every board). */
-    if (/^get_(widget_bootstrap|rank_profile|rank_board|leaderboard|arcade_leaderboard)_v2$/.test(fn)) {
+    if (/^get_(widget_bootstrap|rank_profile|rank_board|crowns_board|leaderboard|arcade_leaderboard)_v2$/.test(fn)) {
       if (fn === "get_rank_profile_v2") return { data: profile2(v) };
-      var d2 = rpc(fn.slice(0, -3), a).data;
+      var d2 = fn === "get_widget_bootstrap_v2" ? widgetBootstrap(a, t) : rpc(fn.slice(0, -3), a).data;
       var vkey = visitKeyOf;
       if (Array.isArray(d2)) d2 = d2.map(function(r){
         var o2 = {}; Object.keys(r).forEach(function(k){ o2[k] = r[k]; }); o2.journey = 0; o2.visit = vkey(r.display_name);
@@ -1525,6 +1615,7 @@
         if (!r.is_me && FAKE_FLAIR[r.display_name]) o2.flair = FAKE_FLAIR[r.display_name];
         return o2; });
       else if (d2 && d2.rank) { d2.rank = profile2(v); if (Array.isArray(d2.inbox)) d2.inbox = d2.inbox.concat(ideaNotes(v)); d2.shop = shop2(v);
+        if (fn === "get_widget_bootstrap_v2") d2.ideas_new = ideaNew(v, t);
         if (Array.isArray(d2.pet_days)) d2.pet_days = petDays2(t); }
       return { data: d2 };
     }
@@ -1532,8 +1623,14 @@
     if (fn === "get_my_shop") return { data: shop2(v) };
     if (fn === "equip_item") return { write: v === db.visitor, data: equip2(v, a.p_slot, a.p_item) };
     if (fn === "get_pet_days_v2") return { data: v === db.visitor ? petDays2(t) : [] };
+    /* the weekly pennant (migration_v98): the week's answers from the made-up days, a pennant for each week of 100 or more */
+    if (fn === "get_my_week_v2") return { data: week2(v, t) };
+    if (fn === "claim_week_v2") return { write: v === db.visitor, data: claimWeek2(v, t) };
     /* the shop (phase 4, part B): buying and the rare costumes' log */
     if (fn === "buy_item") return { write: v === db.visitor, data: buy2(v, a.p_item, a.p_request) };
+    if (fn === "get_mystery_box") return { data: boxInfo2(v) };
+    if (fn === "open_mystery_box") return { write: v === db.visitor, data: boxOpen2(v, a.p_request) };
+    if (fn === "get_studying_now") return { data: studyingNow2(v) };
     if (fn === "record_costume_sighting") return { write: v === db.visitor, data: sight2(v, a.p_costume) };
     if (fn === "get_my_collections") return { data: !v || String(v).length > 80 ? { ok: false, error: "bad" } : { ok: true, pays: 1000, collections: colls2(v) } };
     if (fn === "claim_collections_v2") return { write: v === db.visitor, data: claimColls2(v) };
@@ -1620,7 +1717,6 @@
     if (ideaAns) return ideaAns;
     switch (fn) {
       case "get_hub_overrides": return { data: ovrStore().rows.filter(function(r){ return ovrActive(r, t); }).map(function(r){ return { hub: r.hub, state: r.state, until: r.until }; }) };
-      case "get_widget_bootstrap": return { data: widgetBootstrap(a, t) };
       case "get_display_name": return { data: v === db.visitor ? db.name : null };
       case "set_display_name": if (v === db.visitor) { db.name = a.p_name; save(); } return { write: true, data: null };
       case "clear_display_name": if (v === db.visitor) { db.name = null; save(); } return { write: true, data: null };
@@ -1635,15 +1731,12 @@
         var by = {}; answersFor(hub).forEach(function(r){ var dd = day(r[1] * 1000), x = by[dd] || (by[dd] = { answer_date: dd, attempts: 0, correct: 0 }); x.attempts++; x.correct += r[2]; });
         return { data: Object.keys(by).sort().map(function(k){ return by[k]; }) };
       }
-      case "get_pet_days": {
-        return { data: bootstrapPetDays(t) };
-      }
       case "get_hub_mastery": {
         var hubs = {}; Object.keys(db.answers).forEach(function(h){ var last = {}; db.answers[h].forEach(function(r){ last[r[0]] = r[2]; });
           var ks = Object.keys(last); hubs[h] = { hub: h, seen: ks.length, latest_correct: ks.filter(function(q){ return last[q]; }).length }; });
         return { data: Object.keys(hubs).map(function(h){ return hubs[h]; }) };
       }
-      case "get_rank_profile": {
+      case "get_rank_profile_fixture": {
         if (v !== db.visitor) return { data: { xp: 0, tier: 0, level: 1, step: 0, step_at: 0, next_at: 100, answers: 0, correct: 0, days: 0, badges: [] } };
         var xp = myXp(), st = stepOf(xp), tr = tierOf(xp), all = allAnswers(), days = {}; all.forEach(function(r){ days[day(r[2] * 1000)] = 1; });
         return { data: { xp: xp, tier: tr, level: st - tr * 3 + 1, step: st, step_at: stepAt(st), next_at: st < 20 ? stepAt(st + 1) : null, tier_at: TIER_AT[tr],
@@ -1657,6 +1750,14 @@
         /* the top ten, and your own row below them as the server keeps it (rnk <= limit or the caller's own row) */
         return { data: rows.map(function(r, i){ var tr2 = tierOf(r.xp); return { rnk: i + 1, display_name: r.display_name, xp: r.xp, tier: tr2, level: stepOf(r.xp) - tr2 * 3 + 1, is_me: r.is_me, flair: null }; })
           .filter(function(r){ return r.rnk <= (a.p_limit || 10) || (r.is_me && !!a.p_visitor); }) };
+      }
+      case "get_crowns_board": {
+        /* the Crowns board (migration_v99): crowns on hand, the top ten and your own row below them; yours is your wallet */
+        var cw = wallet2(a.p_visitor), crows = FAKE_NAMES.slice(0, 10).map(function(n){ var x = fakeXp(n); return { display_name: n, xp: x, crowns: Math.max(0, Math.floor(x / 2) - hash(n) % 9000), is_me: false }; });
+        if (cw) crows.push({ display_name: db.name || "You (preview)", xp: myXp(), crowns: Math.max(0, cw.balance), is_me: true });
+        crows.sort(function(x, y){ return y.crowns - x.crowns; });
+        return { data: crows.map(function(r, i){ var tr3 = tierOf(r.xp); return { rnk: i + 1, display_name: r.display_name, crowns: r.crowns, xp: r.xp, journey: 0, tier: tr3, level: stepOf(r.xp) - tr3 * 3 + 1, step: stepOf(r.xp), is_me: r.is_me, flair: null }; })
+          .filter(function(r){ return (r.rnk <= (a.p_limit || 10) && (r.crowns > 0 || r.is_me)) || r.is_me; }) };
       }
       case "get_leaderboard": return { data: FAKE_NAMES.slice(0, 8).map(function(n, i){ return { display_name: n, streak: 14 - i, total_answered: 900 - i * 70, tier: Math.max(0, 5 - i), level: 1 + i % 3, flair: null }; }) };
       case "get_arcade_leaderboard": {
@@ -1673,13 +1774,9 @@
       case "set_pins":
         if (v === db.visitor) { var pins = db.pins[hub] || (db.pins[hub] = {}); (a.p_pins || []).forEach(function(r){ if (Array.isArray(r) && r[0]) pins[r[0]] = [r[1] ? 1 : 0, +r[2] || 0]; }); save(); }
         return { write: true, data: null };
-      case "get_my_inbox": return { data: bootstrapInbox(v) };
       case "mark_reply_seen": db.inbox.forEach(function(m){ if (m.id === a.p_id) m.seen = true; }); save(); return { write: true, data: null };
       case "get_active_survey": return { data: bootstrapSurvey(t, true) };
       case "get_my_survey": return { data: bootstrapSurvey(t) };
-      case "submit_survey": if (!db.surveys.answered || !db.surveys.answered.p_answers) db.surveys.answered = a; save(); return { write: true, data: null };
-      /* the exam check-in shows "Thank you" only on true, as the live function returns */
-      case "submit_exam_debrief": (db.debriefs = db.debriefs || []).push(a); save(); return { write: true, data: true };
       /* the reward (migration_v60, v61): the first answer to each survey and the first check-in for each hub's exam pay
          1,000 XP and 1,000 crowns (formReward); a second one pays nothing. The dashboard's window shows what was paid. */
       case "submit_survey_v2": {
@@ -1711,7 +1808,7 @@
       case "get_published_recaps": return { data: recapFixtures() };
       /* the trophy case's shares on the redesign (phase 4, session 6): made up, out of 212, every one held by at least 5 */
       case "get_trophy_stats_v2": return { data: trophyShares() };
-      case "get_golden_today": case "get_correct_streak_stats": case "get_trophy_stats": case "get_fairy_board": case "get_cavity_week": return { data: [] };
+      case "get_golden_today": case "get_correct_streak_stats": case "get_fairy_board": case "get_cavity_week": return { data: [] };
     }
     if (/^get_/.test(fn)) return { data: [] };
     return { write: true, data: null };
@@ -1802,6 +1899,9 @@
     ".shpv-pill.is-alert{background:#b91c1c;border-color:#450a0a}",
     ".shpv-pill.is-min{padding:0;width:44px;justify-content:center}",
     ".shpv-pill.is-min .shpv-pill-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}",
+    /* out of the way of an open dialog (dodge(), BUG-039): a round button at the spot that covers least of it */
+    ".shpv-pill.is-dodge{padding:0;width:44px;justify-content:center}",
+    ".shpv-pill.is-dodge .shpv-pill-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}",
     "@media (max-width:700px){.shpv-pill{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}",
     ".shpv-panel{position:fixed;left:12px;bottom:64px;z-index:2147483647;width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;padding:16px;border-radius:12px;border:2px solid #c2410c;background:#fff;color:#1a1a1a;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);text-align:left}",
     "@media (max-width:700px){.shpv-panel{bottom:calc(128px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 150px)}}",
@@ -1859,6 +1959,80 @@
       send();
     }, /\/(index\.html)?$/.test(location.pathname) && !/\/(hubs|about|review|tools)\//.test(location.pathname) ? 7000 : 20000);   /* faster on the dashboard, where the classroom shows it */
   }
+  /* BUG-039: the pill sits over the page, so on a small phone it covered an open dialog's buttons (the exam check-in's
+     scale, a choice, Skip, Send) and a tester couldn't tap them. While one of the page's own dialogs is open, it tries its
+     usual spot and the screen's corners and edges and moves to the one that covers least of the dialog: a button or a
+     field in it counts most, its other content a little, a box as big as the screen nothing. Beside a dialog that isn't
+     modal the page stays live, so there a spot other than its usual one also counts the page's buttons under it: the pill
+     leaves its spot only to clear the dialog, never onto a button it didn't cover before. A tie keeps the earlier spot, so
+     it stays put whenever its usual spot is clear of the dialog. With no dialog open it stays where it always is (a pill
+     hopping about as the page scrolls would be worse). */
+  var DLG = 'dialog[open],[role="dialog"],[role="alertdialog"],[aria-modal="true"]';
+  var TAPPABLE = 'a[href],button,input,select,textarea,summary,label,[role="button"],[role="link"],[role="checkbox"],[role="radio"],[role="switch"],[role="tab"],[role="menuitem"],[role="option"],[role="slider"],[contenteditable=""],[contenteditable="true"],[tabindex]:not([tabindex="-1"])';
+  function dodge(pill){
+    var timer = 0, late = 0, at = "", open = false;
+    function mine(e){ return !!(e && e.closest && e.closest("#shpv-pill,#shpv-panel,.shpv-frame")); }
+    function shown(d){
+      if (!d || mine(d) || d.hidden || d.closest("[hidden]") || d.closest('[aria-hidden="true"]')) return false;
+      var r = d.getBoundingClientRect(), cs = getComputedStyle(d), vw = document.documentElement.clientWidth || innerWidth;
+      return r.width > 0 && r.height > 0 && r.right > 0 && r.bottom > 0 && r.left < vw && r.top < innerHeight &&
+        cs.visibility !== "hidden" && cs.display !== "none" && +cs.opacity !== 0;
+    }
+    function isModal(d){ if (d.getAttribute("aria-modal") === "true") return true; try { return d.matches(":modal"); } catch (e) { return false; } }
+    function openDialogs(){ return Array.prototype.filter.call(document.querySelectorAll(DLG), shown); }
+    /* page: also count the page's own buttons (a spot it would move to, beside a dialog that isn't modal) */
+    function cost(x, y, w, h, page){
+      var vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight, big = vw * vh * 0.6, sum = 0;
+      [6, w / 2, w - 6].forEach(function(dx){ [6, h / 2, h - 6].forEach(function(dy){
+        var px = x + dx, py = y + dy; if (px < 0 || py < 0 || px >= vw || py >= vh) { sum += 1; return; }
+        var under = document.elementsFromPoint(px, py).filter(function(e){ return !mine(e); })[0];
+        if (!under) return;
+        var d = under.closest(DLG), t = under.closest(TAPPABLE);
+        if (!d || !shown(d)) { if (page && t) sum += 10; return; }
+        if (t && d.contains(t)) { sum += 10; return; }
+        var r = under.getBoundingClientRect(); if (r.width * r.height < big) sum += 1;
+      }); });
+      return sum;
+    }
+    function place(spot){
+      var key = spot ? spot.join(",") : "";
+      if (key === at) return;
+      at = key;
+      pill.style.left = spot ? spot[0] + "px" : ""; pill.style.top = spot ? spot[1] + "px" : "";
+      pill.style.right = spot ? "auto" : ""; pill.style.bottom = spot ? "auto" : "";
+    }
+    function run(){
+      timer = 0;
+      var dlgs = openDialogs(), page = !dlgs.some(isModal);
+      open = dlgs.length > 0;
+      if (!open) { pill.classList.remove("is-dodge"); place(null); return; }
+      /* where it rests, at its own size: clear there, nothing changes */
+      var shrunk = pill.classList.contains("is-dodge"), moved = at;
+      if (shrunk || moved) { pill.classList.remove("is-dodge"); place(null); }
+      var r = pill.getBoundingClientRect();
+      if (!cost(r.left, r.top, r.width, r.height)) return;
+      pill.classList.add("is-dodge");
+      r = pill.getBoundingClientRect();
+      var vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight, s = 44, m = 12;
+      var spots = [null, [vw - s - m, m], [m, m], [vw - s - m, vh - s - m], [m, vh - s - m], [vw - s - m, Math.round((vh - s) / 2)], [m, Math.round((vh - s) / 2)]];
+      var best = null, low = Infinity;
+      spots.forEach(function(sp){
+        var c = sp ? cost(sp[0], sp[1], s, s, page) : cost(r.left, r.top, r.width, r.height);
+        if (c < low) { low = c; best = sp; }
+      });
+      place(best);
+    }
+    /* soon after the page changes, and again once a dialog's opening animation has settled */
+    function soon(){ if (!timer) timer = setTimeout(run, 120); clearTimeout(late); late = setTimeout(run, 600); }
+    try {
+      new MutationObserver(function(list){
+        for (var i = 0; i < list.length; i++) if (!mine(list[i].target)) { soon(); return; }
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open", "hidden", "class", "aria-hidden"] });
+    } catch (e) {}
+    addEventListener("resize", soon);
+    document.addEventListener("scroll", function(){ if (open) soon(); }, true);   /* a dialog's own scrolling moves its buttons */
+    soon();
+  }
   function mount(){
     if (document.getElementById("shpv-pill")) return;
     fakeOnline();
@@ -1871,6 +2045,7 @@
     document.body.appendChild(pill);
     var panel = el("div", { id: "shpv-panel", "class": "shpv-panel", role: "dialog", "aria-modal": "false", "aria-labelledby": "shpv-title", hidden: "" });
     document.body.appendChild(panel);
+    dodge(pill);
     var nowSet = jget(K.now, null), isReview = /\/review\//.test(location.pathname);
     panel.innerHTML =
       '<button type="button" class="shpv-x" data-pv="close" aria-label="Close preview controls">&times;</button>' +
