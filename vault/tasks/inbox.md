@@ -391,8 +391,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   `docs/boards/NEXT.md`. The smoke test's new "an exam with no date yet" check takes `firstHub` on `main` since #586, as T-07's
   checks do: keep it so when the merge brings it in (by hand, not by taking one side).
 - [ ] **Ask Timmy: an exam with no date yet says its note** (2026-11-30, T-09, #585): `supabase/functions/timmy/core.js`'s
-  exam facts write "INBDE: date not set" for an exam without `date`; with `core.json`'s `examNote` they could say "INBDE
-  ~Aug 2028". Before boards goes live (T-15). A change there redeploys Ask Timmy after its merge (`tools/timmy/test.mjs`).
+  exam facts write "INBDE: date not set" for an exam without `date`; with `core.json`'s `examNote` they could say the note
+  ("INBDE · Aug–Oct 2028 (expected)" since 2026-12-05). Before boards goes live (T-15). A change there redeploys Ask Timmy after its merge (`tools/timmy/test.mjs`).
 - [x] **Apply `migration_v105.sql`, the rolling answer store** (applied 2026-12-01 at about 08:48 UTC, 2:48 am Central, every check below passed, #595) (2026-11-30, T-13, #593): after the merge, at 1-5 am Central,
   by the session handling the merging ([run-sql-on-the-live-database](../how-to/run-sql-on-the-live-database.md)): three
   tables, three new functions, a trigger and fourteen replacements, nothing read or rewritten. Check the fourteen bodies
@@ -409,7 +409,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   (`widget/ask.js`'s `serverSeen`) misses boards' older tries on a device that hasn't opened the hub, and so does
   `widget/v3.js`'s fallback (only when `get_my_answers_since` is missing, which it isn't on the live database). Before boards
   goes live (T-15): read `get_my_answers_since` with no cursor there and add its `items`, as `widget/v3.js` does.
-- [ ] **Boards' page coming down** (about August 2028; 2026-11-30, T-13, #593): a rolling hub is never packed as a down hub
+- [ ] **Boards' page coming down** (after the INBDE window, which for UAB's D4s runs August to mid-October, so about October 2028; Sam, 2026-12-05: keep it up through October; 2026-11-30, T-13, #593): a rolling hub is never packed as a down hub
   (`sh_pack_answers` refuses it), and the recap and retrospective (`get_hub_recap`, `tools/retro.sql`) read its answers, which
   hold 30 days. First make the recap and run the retrospective with the folded part added (`xp_daily`, `item_state`), then
   take it off `rolling_hubs` and pack it: `answers_packed` from `item_state` and `xp_daily`, the `roll:` rows renamed
