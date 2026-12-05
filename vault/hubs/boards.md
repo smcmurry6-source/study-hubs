@@ -14,6 +14,11 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
 
 ## Before you work on it
 
+- **The audit of 2026-12-05** ([the task](../tasks/2026-12-05-boards-audit.md)): where the plan and the content stand, what
+  clashes with the INBDE's format (the site's true/false and two-statement minimums), the ADA's Oral Health Topics mapped to
+  units, and a proposed first release after Review of Systems, waiting on Sam's answers. UAB's 2026-27 calendar has D4s
+  take the INBDE from August 3 to October 11, so the exam window is most likely August to October 2028, not "about August".
+
 - **Where:** branch `claude/boards-hub`, not `main`. Its files: `src/boards/` (the hub's sources and the fact records),
   `tools/boards/` (scripts), `tools/build-boards.js` (writes the hub's content, `hubs/boards/content/*.json`, from
   `src/boards/`: edit the sources, never the JSON), `hubs/boards/index.html` (the engine's settings page, written by hand)
