@@ -249,7 +249,8 @@ function build(opt) {
     hub: config.HUB, title: config.TITLE, stateKey: config.STATE_KEY, audio: 'off',
     // High yield off (Sam, 2026-11-21: no High Likelihood for now; T-08) and the INBDE's own item format (Sam, 2026-12-05:
     // 3 to 5 options, one best answer; tools/ci/smoke.js inbdeProblems() fails anything else and skips the special formats)
-    hy: false, itemStyle: 'inbde',
+    // likelyTopics stays an empty list: the smoke test wants the field, and skips each lecture's topics when hy is false
+    hy: false, itemStyle: 'inbde', likelyTopics: [],
     exams: [{ id: 'inbde', label: 'INBDE' }], examNote: config.EXAM_NOTE,
     groups: (config.GROUPS || []).map(g => pick(g, ['id', 'title', 'code'])),
     lectures, cases,
