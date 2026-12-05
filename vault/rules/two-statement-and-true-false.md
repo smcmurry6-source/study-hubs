@@ -9,7 +9,7 @@ tags: [questions]
 Sam's rule, 2026-10-22: **every lecture's questions include two-statement and true/false items**, for every new hub, every
 lecture added to a hub and every lecture that goes from slides-only to taught. Aim for about 5 two-statement and 8
 true/false per lecture (Occlusion has 27 and 42 over its five lectures). CI fails a taught lecture with fewer than 3 and 5
-(`FORMAT_MIN` in `tools/ci/smoke.js`; archived hubs and perio S1-S5, taught before the rule, are exempt).
+(`FORMAT_MIN` in `tools/ci/smoke.js`; archived hubs and perio S1-S5, taught before the rule, are exempt). **A hub with `"itemStyle": "inbde"` in its `core.json` is exempt** (the boards hub; Sam, 2026-12-05): it keeps to the INBDE's own formats, 3 to 5 options and one best answer, so the smoke test skips this minimum and fails a true/false, two-statement, numbered-statement or "which statement is false" item there (`inbdeProblems()`).
 - Build them with Occlusion's helpers (copy `two()`, `tf()`, `TWO_CHOICES` and `choiceOrder()` into a hub that lacks them):
   `two(id, lec, src, s1, s2, t1, t2, ex, r1, r2)` writes the stem "Read the two statements." with each statement on a line
   starting "1. " / "2. ", the four fixed choices and the key; `tf(id, lec, src, statement, isTrue, ex, whyTrue, whyFalse)`

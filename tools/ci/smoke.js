@@ -523,6 +523,26 @@ const WHICH_MIN = { which: 1, whichf: 1 };
 /* High Likelihood Exam Questions (Sam's standing rule, 2026-10-30; vault/rules/high-likelihood-topics.md):
    every lecture with questions has at least one LIKELY_TOPICS entry, so a lecture added to a hub is ranked too, and every
    topic's ids exist in that lecture. */
+/* INBDE style (core.json's "itemStyle": "inbde", the boards hub; Sam, 2026-12-05: "yes" to "boards uses only the INBDE's
+   formats"): the INBDE's candidate guide (p. 12) has every item multiple choice with 3 to 5 options and one correct or best
+   answer, written as a completion, a question or a negative (EXCEPT, NOT, LEAST in capitals). Such a hub skips the
+   minimums above, and true/false, two-statement, numbered-statement, "which statement is false" and any other type fail.
+   A "which statement is true" item is an ordinary four-option item and stays allowed. */
+const INBDE_NOT = { tf: 'true/false', '2stmt': 'two-statement', numbered: 'numbered-statement', whichf: '"which statement is false"' };
+function inbdeProblems(hub, Q){
+  const out = [];
+  Q.forEach(q => {
+    const n = (q.choices || []).length;
+    if (q.type !== 'mcq') out.push(`${hub}: ${q.id} is a ${q.type} item; the INBDE asks only single-best-answer multiple choice (core.json "itemStyle": "inbde")`);
+    if (n < 3 || n > 5) out.push(`${hub}: ${q.id} has ${n} choices; INBDE items have 3 to 5 (core.json "itemStyle": "inbde")`);
+    if (INBDE_NOT[q.fmt]) out.push(`${hub}: ${q.id} is a ${INBDE_NOT[q.fmt]} item, a format the INBDE doesn't use (write a negative as EXCEPT, NOT or LEAST in capitals)`);
+  });
+  return out;
+}
+{ /* the check checks itself on made-up items: a four-option item passes, a true/false and a select-all fail */
+  const t = inbdeProblems('self-check', [{ id: 'a', type: 'mcq', choices: ['w', 'x', 'y', 'z'] },
+    { id: 'b', type: 'mcq', fmt: 'tf', choices: ['True', 'False'] }, { id: 'c', type: 'multi', choices: ['w', 'x', 'y', 'z'] }]);
+  if (t.length !== 3 || t.some(x => /^self-check: a /.test(x))) problems.push(`tools/ci/smoke.js: inbdeProblems() failed its self-check (${t.join(' | ')})`); }
 const FORMAT_NAME = { '2stmt': 'two-statement', tf: 'true/false', numbered: 'numbered-statement', which: '"which statement is true"', whichf: '"which statement is false"' };
 const TWO_CHOICES = ['Both statements are true', 'Both statements are false', 'Statement 1 is true; statement 2 is false', 'Statement 1 is false; statement 2 is true'];
 /* Question ids are permanent (vault/rules/question-ids-are-permanent.md): class data, reports, pins and question health
@@ -575,7 +595,9 @@ function lintWordings(hub, Q, V, core){
 }
 function lint(hub, A){
   const Q = A.QUESTIONS || [], L = A.LECTURES || [], ids = new Set(), lecIds = new Set(L.map(l => l.id)), longItems = [];
+  const inbde = (A.CORE || {}).itemStyle === 'inbde';
   checkIds(hub, Q.map(q => String(q.id)));
+  if (inbde) problems.push(...inbdeProblems(hub, Q));
   Q.forEach(q => {
     if (ids.has(q.id)) problems.push(`${hub}: duplicate question id ${q.id}`); ids.add(q.id);
     if (!lecIds.has(q.lec)) problems.push(`${hub}: ${q.id} points at unknown lecture "${q.lec}"`);
@@ -648,7 +670,7 @@ function lint(hub, A){
     units.forEach(u => {
       const l = u.l || { id: u.id };
       const lq = Q.filter(q => u.lecs.includes(q.lec));
-      if (!lq.length || (l.status && l.status !== 'taught')) return;
+      if (inbde || !lq.length || (l.status && l.status !== 'taught')) return;
       Object.keys(FORMAT_MIN).forEach(f => { const n = lq.filter(q => q.fmt === f).length;
         if (n < FORMAT_MIN[f]) problems.push(`${hub}: ${u.what} ${l.id} has ${n} ${FORMAT_NAME[f]} questions (needs at least ${FORMAT_MIN[f]}; see vault/rules/${f === 'numbered' ? 'numbered-statements' : 'two-statement-and-true-false'}.md)`); });
       Object.keys(WHICH_MIN).forEach(f => { const n = lq.filter(q => q.fmt === f).length;
