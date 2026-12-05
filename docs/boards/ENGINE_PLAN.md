@@ -6,6 +6,10 @@ chairside. I want to keep it"; `DECISIONS.md`). Nothing in this plan is built ye
 (2026-11-22, `vault/decisions.md` on `main`). The briefs in `docs/boards/tasks/T-07.md` to `T-17.md` are built in order, one
 PR each.
 
+**2026-12-05:** T-07 to T-11 and T-13 are built (T-08 to T-11 and T-13 on `main`, T-07 and T-08's boards side here). Sam, on the
+audit: launch **medcx, pharm and perio at once**; **Chairside (T-16, T-17) after the three units are live**; T-12 and T-14
+after the launch. T-15 is the launch's wiring (`NEXT.md`).
+
 **2026-11-26: INBDE only** (Sam: "Lets do inbde only"; `DECISIONS.md`). The hub has one exam, the INBDE: no ADEX exam,
 exam tags, exam filter or ADEX formats. The four units with no home CC (anat, physio, micro, gpath) go under a fourth
 group, **Foundation knowledge** (Sam: "Group name is okay"). The rows and briefs below are written that way.

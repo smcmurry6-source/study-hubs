@@ -1,4 +1,45 @@
-# Boards hub: what the next session does (handoff, updated 2026-11-26: INBDE only)
+# Boards hub: what the next session does (handoff, updated 2026-12-05: the launch, all at once)
+
+## Now: the launch, medcx, pharm and perio at once (2026-12-05)
+
+Sam, on the audit (`vault/tasks/2026-12-05-boards-audit.md` on `main`, which keeps the launch's ten steps and ticks them):
+**"merge, launch all at once. yes to all other recomendations"** (`DECISIONS.md`, 2026-12-05). So:
+
+- The hub goes live when **medcx, pharm and perio** all have checked questions and cases (aim: February 2027), with
+  their notes. Not before, and not one unit at a time.
+- **Claude-only** (`PLAN_V2.md`'s note at the top): Claude drafts; a fresh-context Claude agent checks each batch of about 10
+  with `checker-prompt.md` (two passes on high-risk items; stage 4b, two fresh passes, on every changed item); code checks
+  first; Sam spot-checks 10 items a unit. Give each agent its own scratch folder and forbid it everything else
+  (Session 3's lesson).
+- **INBDE formats only:** `core.json`'s `"itemStyle": "inbde"` (the converter writes it); `tools/ci/smoke.js`'s
+  `inbdeProblems()` on `main` fails a true/false, two-statement, numbered, "which is false" or non-multiple-choice item and
+  fewer than 3 or more than 5 options. The site's format minimums don't apply here.
+- **At least 20% level 3, at most 20% level 1** in each unit (`BUILD_SPEC.md` 4.3).
+- **The exam note:** "INBDE · Aug–Oct 2028 (expected)"; the page stays up through October 2028.
+
+**Done 2026-12-05 (this PR):** `main` merged in (T-08 to T-11 and T-13 are on `main`; their briefs say done); T-08's boards
+side (`notes.levels` Core and Deep dive, `"hy": false`, the old practice buttons out of the converted notes, `LIKELY_SKIP`
+gone); T-09's `home.when` out; `figures: false` on the settings page; the exam note; `"itemStyle": "inbde"`; `BUILD_SPEC.md`
+4.3 (level shares), 4.8 (the image record) and 8.3 (the re-based order: R2 is infect, prof, pubh); the ADA's Oral Health
+Topics mapped in `research/ada-oral-health-topics.md`; briefs T-18 to T-20.
+
+**Next, in this order where it matters (each one PR into `claude/boards-hub`):**
+
+1. **The October PRs** (`ENGINE_PLAN.md` section 6): #87 (perio notes and blueprint: its one fix from
+   `reviews/session-7.md`), #103, #104, #106 (facts: `check-quotes.mjs --dir` and one verifier pass), #110, #111, #94, #98,
+   #99 (their fixes from `reviews/session-7b.md`). Each brings `claude/boards-hub` in by a merge and reruns the build.
+   Merging into this branch: Sam's OK per PR (Session 7b), or a standing OK if Sam gives one.
+2. **T-20** (finish medcx: #91), **T-18** (pharm items), **T-19** (perio items; needs #87). T-18 and T-20 can run in
+   parallel sessions; each unit is about 1M tokens, so one unit a session.
+3. **Sam's spot check** of 10 items a unit, from #94's review sheets.
+4. **T-15, the wiring**, last (the art shown to Sam first): `hubs.js`, `sw.js` (with `facts.json`), `widget/ranks.js`,
+   `review/`, `tools/publish-recap.js`, the budgets, Ask Timmy's exam note, the About page (the hub, its source chips,
+   EXCEPT / NOT / LEAST, and the line that the hub isn't affiliated with the ADA or the JCNDE and is written with AI from
+   public sources). Then PR #70 out of draft, and Sam's "merge".
+5. **Before the launch, on `main`:** the database backup (the site evaluation's first box, `vault/tasks/2026-11-27-site-evaluation.md`).
+
+**After the launch:** T-12, T-14, then R2 (infect, prof, pubh), Chairside (T-16, T-17), and the recovery code.
+
 
 ## First: the move onto the engine (2026-11-22)
 

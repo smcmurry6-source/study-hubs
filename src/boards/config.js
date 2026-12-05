@@ -6,7 +6,8 @@
 module.exports = {
   HUB: 'boards',                                   // core.json's hub, RPC p_hub, the widget's data-hub (BUILD_SPEC 1.1)
   TITLE: 'Boards Hub',                             // core.json's title
-  EXAM_NOTE: 'INBDE ~Aug 2028',                    // core.json's examNote; the exam has no date until Sam gives a real one
+  EXAM_NOTE: 'INBDE · Aug–Oct 2028 (expected)',    // core.json's examNote; no date until the class books it. UAB's D4s take the
+                                                   // INBDE from Aug 3 to Oct 11 (the 2026-27 calendar; Sam, 2026-12-05)
                                                    // INBDE only since 2026-11-26 (Sam: "Lets do inbde only"; DECISIONS.md)
   STATE_KEY: 'boards-state-v1',                    // core.json's stateKey (and SH_HUB's)
 

@@ -1,5 +1,10 @@
 # Boards hub: plan v2 after external review (2026-10-08)
 
+> **2026-12-05: Claude-only is the standing mode** (Sam: "yes" to the audit's recommendation; `DECISIONS.md`). "Who does
+> what" below is history: Codex's PRs all date from 2026-10-13/14 and no OpenRouter key was set. Claude drafts, a
+> fresh-context Claude agent checks with the adversarial prompt of item 4 (two passes on high-risk items, stage 4b on
+> changed items), code checks come first, and Sam spot-checks 10 items a unit. A non-Anthropic checker joins if a key arrives.
+>
 > **2026-11-26: INBDE only** (`DECISIONS.md`). Written when the hub also aimed at the ADEX; the ADEX parts below (tags, the Lab Bench) are background, not plans.
 
 **Status: approved by Sam 2026-10-11.** Until Codex and opencode are set up, everything runs through Claude
