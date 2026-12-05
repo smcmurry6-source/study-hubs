@@ -6,7 +6,7 @@ created: 2026-11-03
 requested-by: Sam
 waiting-on: 
 agent: Claude Code
-pr: (this PR, into claude/boards-hub)
+pr: https://github.com/smcmurry6-source/study-hubs/pull/509 (into claude/boards-hub, merged 2026-11-20 as 468fec5)
 ---
 
 # Bring claude/boards-hub up to date with main

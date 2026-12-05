@@ -1,0 +1,413 @@
+{
+  "id": "hn",
+  "title": "Head & Neck Anatomy",
+  "intro": "Head and neck. Foramina, nerve lesions, the parotid, V-three's branches, the arches and the spaces.",
+  "scenes": [
+    {
+      "type": "figure",
+      "kicker": "HN-2 · Skull and cranial nerves",
+      "title": "Foramina of the cranial base",
+      "fig": "hnSkullBase",
+      "items": [
+        "C: Superior orbital fissure: CN III, IV, **V1**, VI; superior ophthalmic v.",
+        "D: Foramen rotundum: **V2** → pterygopalatine fossa",
+        "E: Foramen ovale: **V3**, lesser petrosal n.",
+        "F: Foramen spinosum: **middle meningeal a.**",
+        "H: Jugular foramen: CN **IX, X, XI**; sigmoid sinus → IJV",
+        "I: Hypoglossal canal: CN XII on its own"
+      ],
+      "trick": "V1, V2, V3 leave in order: Standing Room Only (fissure, rotundum, ovale)",
+      "say": [
+        "[>] Superior orbital fissure: three, four, V-one, six. [>] Rotundum, V-two. [>] Ovale, V-three.",
+        "[*] Standing room only. [>] Spinosum, the middle meningeal.",
+        "[>] Jugular foramen: nine, ten, eleven. [>] Twelve has its own canal."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "HN-2 · Skull and cranial nerves",
+      "title": "Cavernous sinus",
+      "cards": [
+        {
+          "head": "Inside",
+          "body": "Internal carotid + **CN VI**, free in the sinus"
+        },
+        {
+          "head": "Lateral wall",
+          "body": "CN III, IV, **V1, V2**"
+        },
+        {
+          "head": "Thrombosis: first sign",
+          "body": "**CN VI palsy**: eye can't abduct, drifts in; then ophthalmoplegia, proptosis"
+        },
+        {
+          "head": "Routes in",
+          "body": "Danger triangle: angular → ophthalmic veins. Teeth: pterygoid plexus → emissary v. via ovale"
+        }
+      ],
+      "trick": "Six swims in the middle of the sinus, so six drowns first.",
+      "say": [
+        "[>] Inside the cavernous sinus: the carotid and nerve six. [>] In the wall: three, four, V-one, V-two.",
+        "[*] Six swims in the middle, so it drowns first: [>] the eye can't look out.",
+        "[>] Infection comes from the face's danger triangle, or the teeth."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "HN-2 · Skull and cranial nerves",
+      "title": "Classic nerve lesions",
+      "heads": [
+        "Lesion",
+        "Sign"
+      ],
+      "rows": [
+        [
+          "CN III",
+          "Full ptosis, **blown pupil**, down and out"
+        ],
+        [
+          "V3 motor",
+          "Jaw deviates **toward** the lesion"
+        ],
+        [
+          "CN X",
+          "Uvula deviates **away** from the lesion"
+        ],
+        [
+          "CN XII",
+          "Tongue deviates **toward** the lesion"
+        ],
+        [
+          "VII, Bell palsy (LMN)",
+          "Whole half face, **forehead too**"
+        ],
+        [
+          "VII, stroke (UMN)",
+          "Lower face only, **forehead spared**"
+        ]
+      ],
+      "trick": "Jaw and tongue point at the lesion; the uvula runs away from it.",
+      "say": [
+        "[>] Third nerve: full ptosis, a blown pupil, down and out.",
+        "[>] V-three: the jaw goes toward the lesion. [>] Vagus: the uvula, away. [>] Twelve: the tongue, toward.",
+        "[*] Jaw and tongue point at it. The uvula runs.",
+        "[>] Bell palsy takes the forehead. [>] A stroke spares it."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "HN-2 · Skull and cranial nerves",
+      "title": "Head bleeds",
+      "heads": [
+        "Bleed",
+        "Vessel",
+        "Picture"
+      ],
+      "rows": [
+        [
+          "Epidural",
+          "**Middle meningeal a.** (pterion)",
+          "**Lens**; lucid interval"
+        ],
+        [
+          "Subdural",
+          "**Bridging veins**",
+          "**Crescent**; elderly; slow"
+        ],
+        [
+          "Subarachnoid",
+          "**Berry aneurysm**",
+          "Worst headache of my life"
+        ]
+      ],
+      "say": [
+        "[>] Epidural: the middle meningeal, a blow to the pterion. Lens-shaped, with a lucid interval.",
+        "[>] Subdural: bridging veins, a crescent. [>] Subarachnoid: a berry aneurysm, the worst headache of my life."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "HN-1 · The neck",
+      "title": "Horner syndrome",
+      "cards": [
+        {
+          "head": "Ptosis",
+          "body": "**Partial**: the superior tarsal muscle is lost"
+        },
+        {
+          "head": "Miosis",
+          "body": "Small pupil: sphincter pupillae unopposed"
+        },
+        {
+          "head": "Anhidrosis",
+          "body": "Dry skin, same side"
+        },
+        {
+          "head": "Flushing",
+          "body": "Warm, red skin, same side. Classic cause: **Pancoast tumor**"
+        }
+      ],
+      "say": [
+        "Horner is a cut sympathetic chain, classically a Pancoast tumor. [>] Partial ptosis, [>] miosis, [>] anhidrosis, [>] flushing.",
+        "The trap: Horner droops halfway, with a small pupil. Third nerve droops fully, with a big one."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "HN-1 · The neck",
+      "title": "The neck's triangles",
+      "fig": "hnNeck",
+      "items": [
+        "E: Occipital triangle: **CN XI** superficial → drooped shoulder, weak shrug",
+        "C: Carotid triangle: sheath = carotid medial, IJV lateral, **vagus behind**"
+      ],
+      "say": [
+        "[>] The accessory nerve is superficial in the posterior triangle. Cut it: a drooped shoulder, no shrug.",
+        "[>] The carotid sheath: carotid medial, jugular lateral, vagus behind."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "HN-1 · The neck",
+      "title": "Thyroid surgery: nerves at risk",
+      "cards": [
+        {
+          "head": "Superior thyroid a.",
+          "body": "Runs with the **external laryngeal n.** → can't raise pitch"
+        },
+        {
+          "head": "Inferior thyroid a.",
+          "body": "Near the **recurrent laryngeal n.** → hoarseness"
+        },
+        {
+          "head": "Parathyroids",
+          "body": "Removed → **hypocalcemia**, tetany"
+        }
+      ],
+      "trick": "Superior thyroid: lose the high notes. Inferior thyroid: go hoarse.",
+      "say": [
+        "[>] The superior thyroid artery runs with the external laryngeal nerve: pitch. [>] The inferior runs by the recurrent laryngeal: hoarseness.",
+        "[*] Superior, the high notes. Inferior, hoarse. [>] Lose the parathyroids, get tetany."
+      ]
+    },
+    {
+      "type": "flow",
+      "kicker": "HN-3 · Orbit, face and parotid",
+      "title": "Parotid secretion",
+      "layout": "col",
+      "steps": [
+        "Inferior salivatory nucleus → **CN IX**",
+        "Tympanic n. → **lesser petrosal n.**",
+        "Synapse in the **otic ganglion**",
+        "**Auriculotemporal n.** (V3) → parotid"
+      ],
+      "trick": "Seven drives through the parotid; nine makes it spit.",
+      "say": [
+        "[>] Nerve nine, [>] lesser petrosal, [>] otic ganglion, [>] auriculotemporal.",
+        "[*] Seven drives through the parotid; nine makes it spit. Its duct opens opposite the maxillary second molar.",
+        "Regrown into sweat glands, they cause Frey syndrome: sweating at meals."
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "kicker": "HN-3 · Orbit, face and parotid",
+      "title": "Facial nerve branches",
+      "word": "TZBMC",
+      "items": [
+        "Temporal",
+        "Zygomatic",
+        "Buccal",
+        "Marginal mandibular",
+        "Cervical"
+      ],
+      "phrase": "To Zanzibar By Motor Car",
+      "say": [
+        "[>] Temporal, [>] zygomatic, [>] buccal, [>] marginal mandibular, [>] cervical. [*] To Zanzibar by motor car.",
+        "A block too far back lands in the parotid: a facial palsy that wears off. Protect the eye."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "HN-3 · Orbit, face and parotid",
+      "title": "Blow-out fracture and eye muscles",
+      "items": [
+        "Breaks the **floor** most often, into the maxillary sinus",
+        "Trapped **inferior rectus**: can't look up, double vision",
+        "Numb cheek, side of nose, upper lip: **infraorbital n.**",
+        "**LR6 SO4**, the rest CN III; SO tested looking down and in"
+      ],
+      "trick": "LR6 SO4: lateral rectus on six, superior oblique on four, the rest on three.",
+      "say": [
+        "[>] A blow-out usually breaks the orbital floor. [>] The inferior rectus gets trapped: no looking up. [>] The cheek goes numb.",
+        "[>] [*] Eye muscles: L-R six, S-O four, the rest three."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "HN-4 · Infratemporal fossa and TMJ",
+      "title": "V3 below the skull",
+      "fig": "hnItf",
+      "items": [
+        "A: Buccal n.: anterior division's **only sensory** branch; IANB misses it",
+        "D: Nerve to mylohyoid: posterior division's **only motor** branch",
+        "F: Chorda tympani: petrotympanic fissure → joins the **lingual n.**"
+      ],
+      "trick": "Front moves, but the buccal feels. Back feels, but the mylohyoid moves.",
+      "say": [
+        "V-three's front division is motor, [>] except the buccal nerve.",
+        "[>] The back is sensory, except the nerve to the mylohyoid. [*] Front moves, buccal feels.",
+        "[>] The chorda tympani rides the lingual."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "HN-5 · Development, pharynx, larynx",
+      "title": "Arches and pouches",
+      "heads": [
+        "Arch or pouch",
+        "Nerve",
+        "What it gives"
+      ],
+      "rows": [
+        [
+          "Arch 1",
+          "**V**",
+          "Malleus, incus, chewing mm., both tensors"
+        ],
+        [
+          "Arch 2",
+          "**VII**",
+          "Stapes, styloid, face muscles, stapedius"
+        ],
+        [
+          "Arch 3",
+          "**IX**",
+          "Back third of tongue, with arch 4"
+        ],
+        [
+          "Arches 4 and 6",
+          "**X**",
+          "Superior laryngeal (4), recurrent (6)"
+        ],
+        [
+          "Pouch 3",
+          "—",
+          "**Inferior** parathyroid + thymus"
+        ],
+        [
+          "Pouch 4",
+          "—",
+          "**Superior** parathyroid + C cells"
+        ]
+      ],
+      "trick": "Pouch three's parathyroid ends up lowest: the thymus drags it down.",
+      "say": [
+        "Arch nerves: [>] one, trigeminal. [>] Two, seven. [>] Three, nine. [>] Four and six, vagus.",
+        "[>] Pouch three: the inferior parathyroid and thymus. [>] Pouch four: the superior. [*] The thymus drags three's parathyroid down."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "HN-5 · Development, pharynx, larynx",
+      "title": "Larynx",
+      "items": [
+        "**Posterior cricoarytenoid**: the only abductor, opens the cords",
+        "Cricothyroid: tenses, raises pitch; **external laryngeal n.**",
+        "Every other intrinsic muscle: **recurrent laryngeal n.**"
+      ],
+      "trick": "P-C-A: Pulls Cords Apart, the only one that opens the airway.",
+      "say": [
+        "[>] The posterior cricoarytenoid is the only opener. [*] P-C-A, pulls cords apart.",
+        "[>] Cricothyroid: pitch, on the external laryngeal. [>] Everything else: recurrent laryngeal."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "HN-6 · Oral cavity and spaces",
+      "title": "Where a lower tooth abscess goes",
+      "cards": [
+        {
+          "head": "Apex above mylohyoid line",
+          "body": "Incisors, canine, premolars, usually M1 → **sublingual space**"
+        },
+        {
+          "head": "Apex below the line",
+          "body": "Second and third molars → **submandibular space**"
+        },
+        {
+          "head": "Ludwig angina",
+          "body": "Submandibular, sublingual, submental, both sides: **airway** at risk"
+        }
+      ],
+      "say": [
+        "[>] Apices above the mylohyoid line open into the sublingual space. [>] Second and third molars sit below it: submandibular.",
+        "[>] Submandibular, sublingual and submental, on both sides: Ludwig angina. Guard the airway."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "HN-6 · Oral cavity and spaces",
+      "title": "The tongue's nerves",
+      "fig": "hnTongue",
+      "items": [
+        "A: Front two-thirds: touch **V3** (lingual), taste **VII** (chorda tympani)",
+        "B: Back third: touch and taste, **IX**",
+        "D: Foramen cecum: thyroglossal duct; midline cyst rises with protrusion"
+      ],
+      "trick": "Both tensors are V3: tensor tympani and tensor veli palatini.",
+      "say": [
+        "[>] Front two-thirds: touch is V-three, taste is chorda tympani. [>] Back third: nine for both. [>] A thyroglossal cyst sits midline.",
+        "The soft palate is vagus, except the tensor veli palatini. [*] Both tensors are V-three."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A patient sticks out the tongue and it points to the left. Which nerve is injured?",
+      "choices": [
+        "Left hypoglossal",
+        "Right hypoglossal",
+        "Left vagus",
+        "Left lingual"
+      ],
+      "answer": 0,
+      "why": "The tongue deviates toward a hypoglossal lesion: the healthy right genioglossus pushes it over.",
+      "say": [
+        "Lightning round. Stick out the tongue, and it points left. Which nerve? Left or right hypoglossal, left vagus, or left lingual?",
+        "The left hypoglossal. The tongue points toward the lesion."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "After an inferior alveolar block, the buccal gingiva of the mandibular molars can still feel. Which nerve did the block miss?",
+      "choices": [
+        "Lingual",
+        "Mental",
+        "Buccal",
+        "Nerve to the mylohyoid"
+      ],
+      "answer": 2,
+      "why": "The buccal nerve: the anterior division's only sensory branch. The inferior alveolar block misses it.",
+      "say": [
+        "An inferior alveolar block, but the lower molars' buccal gum still feels. Which nerve? Lingual, mental, buccal, or the nerve to the mylohyoid?",
+        "Buccal. The front division's one sensory branch."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A boxer is hit at the side of the head, talks normally for an hour, then turns drowsy. CT shows a lens-shaped bleed. Which vessel tore?",
+      "choices": [
+        "Bridging veins",
+        "Middle meningeal artery",
+        "Berry aneurysm",
+        "Superior sagittal sinus"
+      ],
+      "answer": 1,
+      "why": "Epidural: a blow to the pterion tears the middle meningeal artery. Lens-shaped, with a lucid interval.",
+      "say": [
+        "A boxer is fine for an hour after a blow to the side of the head, then drowsy. The bleed is lens-shaped. Which vessel?",
+        "The middle meningeal artery. An epidural."
+      ]
+    }
+  ],
+  "outro": "That's head and neck."
+}

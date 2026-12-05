@@ -3,10 +3,13 @@
  "title": "Boards Hub",
  "stateKey": "boards-state-v1",
  "audio": "off",
+ "hy": false,
+ "itemStyle": "inbde",
+ "likelyTopics": [],
  "exams": [
   {"id":"inbde","label":"INBDE"}
  ],
- "examNote": "INBDE ~Aug 2028",
+ "examNote": "INBDE · Aug–Oct 2028 (expected)",
  "groups": [
   {"id":"fnd","title":"Foundation knowledge","code":"FK"},
   {"id":"dtp","title":"Diagnosis and Treatment Planning","code":"D&TP"},
@@ -17,7 +20,6 @@
   {"id":"pharm","num":15,"label":"U15","title":"Pharmacology and therapeutics","short":"Pharm","group":"ohm","status":"upcoming","who":"INBDE","from":"written from primary sources","added":"2026-10-13"},
   {"id":"medcx","num":16,"label":"U16","title":"Medically complex patients and emergencies","short":"Med cx","group":"dtp","status":"upcoming","who":"INBDE","from":"written from primary sources","added":"2026-10-13"}
  ],
- "likelyTopics": [],
  "cases": [],
  "mock": {
   "blueprint": {},

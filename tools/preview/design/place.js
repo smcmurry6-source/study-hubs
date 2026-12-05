@@ -634,7 +634,7 @@ window.SH_PLACE = (function placeKit(INK, C, PACKS, SETS){
         for (var x = 0; x < 410; x += 34){ s += circ(x, 296 + R() * 6, 18 + R() * 8, c[0], 1.2); }
         /* a hot-air balloon drifting by (tap: up it goes) */
         var b = G("tp-eo", FO("M318 62 q-14 0 -14 -15 q0 -15 14 -15 q14 0 14 15 q0 15 -14 15 z", "#F7A3BA", 1.6) + F("M318 32 q6 1 8 15 q-1 14 -8 15 z", "#E07090") + L("M318 32 V62", 1, INK, .6) +
-          L("M312 62 l2 8 M324 62 l-2 8", 1) + FO("M313 70 h10 v6 h-10 z", K.wood, 1.2) + G("tp-float", ""));
+          L("M312 62 l2 8 M324 62 l-2 8", 1) + FO("M313 70 h10 v6 h-10 z", K.wood, 1.2));
         s += egg("balloon", G("tp-float", b) + circ(318, 54, 18, "#000", 0).replace("/>", ' opacity="0"/>'));
         return s;
       },
@@ -1842,6 +1842,24 @@ window.SH_PLACE = (function placeKit(INK, C, PACKS, SETS){
     return { s: egg("mastery", m.s, spark), lights: m.lights, z: at[0] + at[1] + .2 };
   }
 
+  /* the weekly pennant (the class challenge, migration_v98): your newest one hangs from the lamp post by the path, the way
+     a street lamp carries a banner, flying out over the path. Only the newest: the pennants a year brings (up to 52) live
+     in the Pennants view it opens, so the yard never fills up with them the way the old house's bunting did. The flag is
+     the pennant kit's drawing (tools/figures/site/pennant.mjs, window.SH_PENNANT.flag: hoist at 0 0, 60 x 36, flying
+     right), handed in by the page as markup, so this kit never needs the dates; here it is turned to fly left. The space
+     scene's crystal lamp has no post, so there the pennant gets a short staff of its own beside it. */
+  function lampPennant(flag, kind){
+    var b = P(FIX.lamp[0], FIX.lamp[1], 0), x = b[0], y = b[1], k = .4, top = y - 27.6, s = "";
+    if (kind === "crystal"){
+      x -= 6; top = y - 23;
+      s += ell(x, y - 1.4, 2.6, 1, "#000", 0, .14) + L("M" + f(x) + " " + f(y - 1.4) + " V" + f(top - 2), 3.4) + L("M" + f(x) + " " + f(y - 1.4) + " V" + f(top - 2), 1.6, "#B6BEC7") + circ(x, top - 3.4, 1.8, "#9B7BE0", 1);
+    }
+    s += L("M" + f(x - .4) + " " + f(top + .6) + " h-2.2 M" + f(x - .4) + " " + f(top + 36 * k - .6) + " h-2.2", 1.4);
+    s += '<g transform="translate(' + f(x - 1.6) + " " + f(top) + ") scale(" + (-k) + " " + k + ')">' + flag + "</g>";
+    var spark = dmStar(x - 24, top - 4, 3, "#FFFFFF", "") + dmStar(x - 10, top - 9, 2.4, "#FFE27A", "") + dmStar(x - 28, top + 12, 2.2, "#FFFFFF", "");
+    return egg("pennant", s, spark);
+  }
+
   /* ------------------------------------------------------------------ the fixed pieces ----------------------------- */
   function toothbrush(x, y, z){
     var b = P(x, y, z || 0);
@@ -1967,6 +1985,7 @@ window.SH_PLACE = (function placeKit(INK, C, PACKS, SETS){
   /* ------------------------------------------------------------------ the render ----------------------------------- */
   /* o = { home, scene, night, yard: { left: "garden", ... }, up: { windows, porch, chimney, flag: true }, paint,
            tier 0-6 and level 1-3 (the rank: the statue's material and steps), flair [{ hub, lvl 1-4, tint }] (the medal board),
+           pennant (the newest weekly pennant's flag, as SH_PENNANT.flag() draws it: the lamp post by the path flies it),
            season "", "fall", "winter", "spring", holiday (holidayId()), marks (dash the empty spots: the full view),
            timmy: { g: markup, at: spot } (a still picture with Timmy in it), viewBox, bare (a yard item on its own) }
      returns { svg, spots (screen [x, y]), plot (yard [x, y, z]), slots { name: path d }, homeHit, eggs [keys] }        */
@@ -2002,7 +2021,7 @@ window.SH_PLACE = (function placeKit(INK, C, PACKS, SETS){
       var st = home.statue || FIX.statue, stt = statue(st[0], st[1], st[2] || 0, tier, o.level || 1, so); items.push({ z: st[0] + st[1] + (st[2] ? 1.2 : .3), s: stt.s }); lights += stt.lights;
       var ma = mastery(home, flair, so); if (ma.s) { items.push({ z: ma.z, s: ma.s }); lights += ma.lights; }
       var br = home.brush || FIX.brush; items.push({ z: br[0] + br[1], s: toothbrush(br[0], br[1], up.porch && home.porchZ ? home.porchZ.brush : br[2] || 0) });
-      var lamp = lampFor(snow && sc.lamp === "post" ? "iron" : sc.lamp, so); items.push({ z: FIX.lamp[0] + FIX.lamp[1], s: lamp.s }); lights += lamp.lights;
+      var lamp = lampFor(snow && sc.lamp === "post" ? "iron" : sc.lamp, so); items.push({ z: FIX.lamp[0] + FIX.lamp[1], s: lamp.s + (o.pennant ? lampPennant(String(o.pennant), sc.lamp) : "") }); lights += lamp.lights;
       if (H && H !== "winter") items.push({ z: FIX.holiday[0] + FIX.holiday[1], s: holidayGround(H) });
       if (H === "winter" && !wet) items.push({ z: FIX.holiday[0] + FIX.holiday[1], s: snowman(FIX.holiday[0], FIX.holiday[1]) });
       sc.props(so).forEach(function(p){ items.push({ z: p.x + p.y, s: p.s }); });
@@ -2492,6 +2511,7 @@ window.SH_PLACE = (function placeKit(INK, C, PACKS, SETS){
     statue: { n: "Your rank", does: "it gleams", say: "" },
     tree: { n: "The tree", does: "shakes", say: "Whoa, the tree is ticklish." },
     mastery: { n: "Your hub mastery", does: "it sparkles, and opens the big view of every medal", say: "One medal for every hub you've mastered. The ribbons are the hub's colors." },
+    pennant: { n: "Your weekly pennant", does: "it sparkles, and opens every pennant you've earned", say: "My newest pennant! A hundred questions, Monday to Sunday, and I get the next one." },
     garden: { n: "The garden", does: "a carrot pops up", say: "Carrots: crunchy, and they scrub your teeth." },
     pool: { n: "The pool", does: "a splash", say: "Cannonball!" },
     hammock: { n: "The hammock", does: "swings", say: "Five minutes. Then back to studying." },
@@ -2508,7 +2528,7 @@ window.SH_PLACE = (function placeKit(INK, C, PACKS, SETS){
     timmy: { n: "Timmy", does: "waves hello; tap him again and he flips", say: "Wheee!" }
   };
   var EGG_ANIM = { sun: "tp-pop 2.6s", moon: "tp-cow 2.4s ease-in-out", cloud: "tp-pop 2.2s", stars: "tp-shoot 1.4s ease-out", neighbor: "tp-pop 2.6s", whale: "tp-peek 2.6s", yeti: "tp-peek 2.6s", alien: "tp-peek 2.6s", earth: "tp-pop 2.6s",
-    home: "tp-pop 1.8s", statue: "tp-pop 2s", mastery: "tp-pop 2s", tree: "tp-drop 2s ease-in", brush: "tp-pop 1.8s", garden: "tp-jump 1.8s", pool: "tp-splash 1.2s ease-out", fountain: "tp-geyser 2s", doghouse: "tp-pop 2.2s",
+    home: "tp-pop 1.8s", statue: "tp-pop 2s", mastery: "tp-pop 2s", pennant: "tp-pop 2s", tree: "tp-drop 2s ease-in", brush: "tp-pop 1.8s", garden: "tp-jump 1.8s", pool: "tp-splash 1.2s ease-out", fountain: "tp-geyser 2s", doghouse: "tp-pop 2.2s",
     mailbox: "tp-jump 2.2s", sandcastle: "tp-peek 2.4s", campfire: "tp-sparks 1.6s ease-out", hotspring: "tp-sparks 2s ease-out", telescope: "tp-pop 2.4s", studio: "tp-pop 2.6s" };
   /* ------------------------------------------------------------------ the sets (packs) ------------------------------
      A seasonal set or the rank sets: one function per set in tools/figures/site/packs/, handed this toolkit, returning
@@ -7304,6 +7324,465 @@ function pack(T){
     }
   };
 
+  /* ================================================================================================================
+     The later journeys' rank sets (gtier 7-13 the ModuPro, 14-20 the Loupes; sets.mjs RANKS). Each journey runs the
+     same seven materials, Stone to Dark Matter, so its seven sets are in them too.
+     - The ModuPro (the sim lab): each set is a dental material or a thing from the lab, in the rank's material: dental
+       stone, the brass articulator, casting, the first three instruments, the chair, the diamond bur, and a nebula (the
+       ModuPro's Dark Matter sky).
+     - The Loupes (light and sight): a pair of loupes is two little telescopes, so each set is something people have used to see
+       better or by: the sun, a spyglass, the armillary sphere, the microscope, the lighthouse, the prism, the
+       observatory. In this journey Timmy wears his loupes (with their headlight on the bridge, place.mjs loupes()), so
+       these seven outfits keep off his face and above the headlight: none is on NO_LOUPES.
+     Sources, for the shapes only (drawn schematically, nothing copied):
+     - Plain-line articulators (the hinge, the two arms, the incisal pin at the front) and the broken-arm centrifugal
+       casting machine (a spring-wound arm in a tub, the crucible at one end and a counterweight at the other): dental
+       laboratory texts' descriptions (Craig's Restorative Dental Materials; the casting chapter of Phillips' Science of
+       Dental Materials).
+     - The armillary sphere (equator, meridian and ecliptic rings around a small Earth, the ecliptic 23.4 degrees off
+       the equator), the library telescope (a long tube with draw tubes, a finder and a dew shield, on a turned pillar
+       with three claw feet), the hand microscope (horseshoe foot, pillar, arm, stage, mirror under it) and the pith
+       helmet: museum catalog descriptions. The sundial's gnomon rises at Birmingham's latitude, about 33.5 degrees.
+     - The diamond bur's color ring: the manufacturers' grit code (blue for medium, the standard grit).
+     - The pieces best read from the side (the articulator, the casting machine, the chair, the telescope, the prism)
+       are drawn in the front-on frame below (FP, ext). */
+  var ST = { c: "#C4BEB4", s: "#968F84", h: "#E3DFD8" }, STEEL = { c: "#D6DCE2", s: "#9AA4AE", h: "#FFFFFF" };
+  var WOOD = { top: K.woodLight, left: K.wood, right: K.woodShade }, o2b = { sw: 1.5, si: 1 };
+  var NEB = ["#E070B0", "#7FE7D8", "#B57BFF"];
+  function mat(m){ return { top: m.h || m.c, left: m.c, right: m.s }; }
+  function glow(x, y, r, c, op){ return circ(x, y, r, c, 0).replace("/>", ' opacity="' + (op || ".25") + '"/>'); }
+  /* points of a horizontal ring (radius r at height z round cx, cy), from angle a0 to a1 in degrees, n steps */
+  function ringPts(cx, cy, z, r, a0, a1, n){ var out = [], j, t; for (j = 0; j <= n; j++){ t = (a0 + (a1 - a0) * j / n) * Math.PI / 180; out.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r, z]); } return out; }
+  /* the front-on frame, for a piece best read from its side (an articulator, a chair, a casting arm, a prism): u runs
+     across the picture to the right, w into it (straight up the picture), z up, from the footprint's middle. A solid is
+     an outline in (u, z) pushed back along w: ext() draws its front and every face of it that looks up (the others are
+     out of sight from the yard's eye, which sits along (u, w, z) = (0, -1.41, 1)). */
+  var SQ = Math.SQRT1_2;
+  function FP(u, w, z){ return P(1.8 + (u - w) * SQ, 1.8 - (u + w) * SQ, z || 0); }
+  function ext(prof, w0, w1, fill, top, sw){
+    var s = "", n = prof.length, A = 0, i, a, b;
+    for (i = 0; i < n; i++){ a = prof[i]; b = prof[(i + 1) % n]; A += a[0] * b[1] - b[0] * a[1]; }
+    for (i = 0; i < n; i++){ a = prof[i]; b = prof[(i + 1) % n];
+      if ((A > 0 ? a[0] - b[0] : b[0] - a[0]) > 1e-6) s += FO(T.D2([FP(a[0], w0, a[1]), FP(b[0], w0, b[1]), FP(b[0], w1, b[1]), FP(a[0], w1, a[1])]), top || fill, 1.1); }
+    return s + FO(T.D2(prof.map(function(q){ return FP(q[0], w0, q[1]); })), fill, sw || 1.6);
+  }
+  function rect(u0, z0, u1, z1){ return [[u0, z0], [u1, z0], [u1, z1], [u0, z1]]; }
+  function rot(prof, c, deg){ var t = deg * Math.PI / 180, cs = Math.cos(t), sn = Math.sin(t); return prof.map(function(q){ var du = q[0] - c[0], dz = q[1] - c[1]; return [c[0] + du * cs - dz * sn, c[1] + du * sn + dz * cs]; }); }
+  function disc(u, z, r, n){ var out = [], i; n = n || 14; for (i = 0; i < n; i++) out.push([u + Math.cos(i / n * Math.PI * 2) * r, z + Math.sin(i / n * Math.PI * 2) * r]); return out; }
+  /* part of an ellipse in screen space (rx, ry, turned a degrees), from t0 to t1 (degrees; 0 to 180 is its near, lower half) */
+  function arcE(x, y, rx, ry, a, t0, t1){
+    var r = a * Math.PI / 180, cs = Math.cos(r), sn = Math.sin(r), out = [], i, t;
+    for (i = 0; i <= 16; i++){ t = (t0 + (t1 - t0) * i / 16) * Math.PI / 180; var ex = Math.cos(t) * rx, ey = Math.sin(t) * ry; out.push([x + ex * cs - ey * sn, y + ex * sn + ey * cs]); }
+    return T.D2(out, true);
+  }
+
+  var later = {
+    /* ---------------------------------------------------------------- the ModuPro's yard ------------------------- */
+    "rank-modu-stone-yard": {
+      note: "A block of dental stone with a molar half carved out of it, a chisel and a mallet beside it", spot: [3.4, 3.45],
+      egg: { n: "The stone molar", does: "chips fly", say: "ModuPro Stone! Dental stone is a gypsum product: every cast you pour starts as powder and water." }, anim: "tp-sparks 1.6s ease-out",
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 28, 10);
+        s += box(.85, .85, 0, 1.9, 1.9, 1.05, mat(ST), o2b);
+        /* the rough top where the carving starts: a few chisel cuts */
+        s += L(D([[1.0, 2.75, .8], [1.4, 2.75, .62]], true) + D([[2.75, 1.3, .9], [2.75, 1.7, .7]], true) + D([[1.9, 2.75, .9], [2.3, 2.75, .76]], true), 1, ST.s);
+        var t = P(1.8, 1.8, 1.05), k = 2.7;
+        s += ell(t[0], t[1], 13, 4.6, ST.s, 1.2) + molar(t[0], t[1] - 5.1 * k + 1, k, ST, 1.9);
+        /* the molar's lower half is still in the block: a rough collar of stone round its neck */
+        s += F("M" + f(t[0] - 13) + " " + f(t[1] - 1) + " q4 -6 8 -3 q3 -5 6 -1 q4 -5 7 0 q4 -3 5 4 q-13 6 -26 0 z", ST.c) + O("M" + f(t[0] - 13) + " " + f(t[1] - 1) + " q4 -6 8 -3 q3 -5 6 -1 q4 -5 7 0 q4 -3 5 4", 1.3);
+        /* the chisel leaning on the block, the mallet on the grass */
+        s += rod(P(3.05, 1.35, 0), P(2.85, 1.55, 1.3), 1.6, STEEL.c) + rod(P(2.85, 1.55, 1.3), P(2.75, 1.65, 1.85), 2.6, K.wood);
+        s += box(.25, 2.95, 0, .8, .42, .42, WOOD, o2b) + rod(P(1.05, 3.16, .2), P(1.9, 3.3, .1), 1.8, K.woodLight);
+        s += circ(P(2.4, 3.0, 0)[0], P(2.4, 3.0, 0)[1], 1.4, ST.h, .8) + circ(P(3.1, 2.4, 0)[0], P(3.1, 2.4, 0)[1], 1.1, ST.h, .8);
+        if (o.snow) s += ell(t[0], t[1] - 13.6, 7, 2, WHITE, 0);
+        return s;
+      },
+      bits: function(){ var t = P(1.8, 1.8, 1.05), x = t[0], y = t[1] - 10; return G("tp-sparks", circ(x - 16, y - 4, 1.8, ST.h, .8) + circ(x - 10, y - 16, 1.4, ST.c, .8) + circ(x + 12, y - 12, 1.6, ST.h, .8) + circ(x + 18, y, 1.2, ST.c, .8) + circ(x + 2, y - 22, 1.2, ST.h, .8)); }
+    },
+    "rank-modu-antique-yard": {
+      note: "A brass hinge articulator on a wooden base, plaster casts of both arches closed on it", spot: [3.4, 3.45],
+      egg: { n: "The articulator", does: "it opens and closes", say: "ModuPro Antique! An articulator holds the casts the way the jaws meet, so the bite is right before the patient ever sits down." }, anim: "tp-pop 2.2s",
+      move: { ".tp-aim": "tp-aim 2.4s ease-in-out" },
+      /* seen from its side, front-on: the hinge at the back (left), the incisors at the front (right); it stands a little
+         open so both arches show, and its upper member swings on the hinge while the egg plays */
+      draw: function(o){
+        var s = shadow(1.8, 1.9, 30, 10), W0 = -.24, W1 = .24, Z = .3, TH = .42, ZL = 1.16, ZU = ZL + TH * 2, HG = [-1.8, ZU + .78], OPEN = 15;
+        var GUM = "#F49AAE", GUMt = "#F9C2CF", CR = "#F4F1EA", CRt = "#FFFFFF", BRt = "#C99A5E";
+        var R = function(q){ return rot(q, HG, OPEN); }, same = function(q){ return q; };
+        /* a row of teeth standing on the gum line z (hanging from it for the upper arch), the molars at the back */
+        var teeth = function(z, down, fwd){
+          var out = "", sg = down ? -1 : 1, tf = down ? R : same, h = TH, row = [[-1.15, -.73, 2], [-.73, -.31, 2], [-.31, -.02, 1], [-.02, .27, 1], [.27, .55, 0], [.55, .82, 3], [.82, 1.09 + (fwd || 0), 3]];
+          row.forEach(function(t){
+            var u0 = t[0] + .025, u1 = t[1] - .025, m = (u0 + u1) / 2, q = t[2] === 2 ? [[u0, z], [u1, z], [u1, z + sg * h * .76], [u1 - .09, z + sg * h], [m, z + sg * h * .8], [u0 + .09, z + sg * h], [u0, z + sg * h * .76]]
+              : t[2] === 1 ? [[u0, z], [u1, z], [u1, z + sg * h * .78], [m, z + sg * h * 1.02], [u0, z + sg * h * .78]]
+              : t[2] === 0 ? [[u0, z], [u1, z], [u1, z + sg * h * .8], [m, z + sg * h * 1.2], [u0, z + sg * h * .8]]
+              : [[u0, z], [u1, z], [u1, z + sg * h * 1.04], [u0, z + sg * h * 1.04]];
+            out += FO(T.D2(tf(q).map(function(e){ return FP(e[0], W0, e[1]); })), WHITE, 1.1);
+          });
+          return out;
+        };
+        s += cyl(1.8, 1.8, 0, 1.75, Z, 1.75, "#8A5A3A", "#6B4128", "#A26E48", o2b);
+        /* the lower member, its incisal table at the front, the post at the back */
+        s += ext(rect(-2.02, Z, 1.9, Z + .22), W0 - .06, W1 + .06, BR.c, BRt) + ext(rect(1.34, Z + .22, 1.88, Z + .36), -.18, .18, BR.s, BRt);
+        s += ext(rect(-2.02, Z + .22, -1.62, HG[1] + .02), -.16, .16, BR.c, BRt);
+        /* the lower cast: its plaster base, the gum, the teeth */
+        s += ext(rect(-1.25, Z + .22, 1.25, ZL - .24), W0, W1, CR, CRt) + ext([[-1.24, ZL - .26], [1.24, ZL - .26], [1.2, ZL + .04], [-1.22, ZL + .04]], W0, W1, GUM, GUMt) + teeth(ZL);
+        /* the upper member, swung open on the hinge: its teeth, gum, plaster base, the arm and the incisal pin at its front */
+        var up = teeth(ZU, true, .07) + ext(R([[-1.22, ZU - .04], [1.26, ZU - .04], [1.24, ZU + .26], [-1.24, ZU + .26]]), W0, W1, GUM, GUMt) +
+          ext(R(rect(-1.25, ZU + .26, 1.29, HG[1] - .1)), W0, W1, CR, CRt) + ext(R(rect(1.6, ZL - .1, 1.74, HG[1] - .1)), -.06, .06, BR.c, BRt, 1.3) +
+          ext(R(rect(-2.0, HG[1] - .1, 1.92, HG[1] + .14)), W0 - .06, W1 + .06, BR.c, BRt) + ext(R(disc(1.67, HG[1] + .25, .12, 10)), -.06, .06, BR.h, BRt, 1.2);
+        /* everything above the bite turns about the hinge: drawn open, and the egg's swing turns it about the same point */
+        var H = FP(HG[0], W0, HG[1]);
+        s += '<g class="tp-aim" style="transform-origin:' + f(H[0]) + "px " + f(H[1]) + 'px">' + up + "</g>";
+        /* the hinge pin across the top of the post */
+        s += ext(disc(HG[0], HG[1], .2, 12), -.34, .34, BR.h, BRt, 1.4) + circ(FP(HG[0], -.34, HG[1])[0], FP(HG[0], -.34, HG[1])[1], 1, BR.s);
+        s += circ(FP(-.9, W0 - .06, Z + .11)[0], FP(-.9, W0 - .06, Z + .11)[1], 1.1, BR.pat) + circ(FP(1.5, W0 - .06, Z + .11)[0], FP(1.5, W0 - .06, Z + .11)[1], .9, BR.pat);
+        if (o.snow){ var sq = R([[-.2, HG[1] + .14]])[0], sn = FP(sq[0], 0, sq[1]); s += ell(sn[0], sn[1] - 1, 13, 2.4, WHITE, 0); }
+        return s;
+      },
+      bits: function(){ var a = FP(1.9, 0, 3.1), x = a[0], y = a[1]; return L("M" + f(x + 3) + " " + f(y - 8) + " q6 5 4 13 M" + f(x + 8) + " " + f(y - 11) + " q8 7 5 17", 1.6, BR.s) + star4(x + 10, y + 12, 3.4, WHITE); }
+    },
+    "rank-modu-bronze-yard": {
+      note: "A bronze casting machine: a spring-wound arm in its tub, a crucible at one end and a weight at the other", spot: [3.4, 3.45],
+      egg: { n: "The casting machine", does: "the arm spins", say: "ModuPro Bronze! A casting machine flings melted metal into a mold. That's how cast crowns and inlays get their shape." }, anim: "tp-sparks 1.6s ease-out",
+      /* the broken-arm machine, its arm seen side on (front-on): the counterweight at one end; at the other the hinge that
+         lets the end swing (the "broken arm"), the crucible with its melt and the casting ring the metal is flung into */
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 32, 11), MELT = o.night ? "#FFD166" : "#F7A531";
+        /* the bench cabinet it stands on (a panel, vents, a tooth plaque), the iron tub on top: its inner wall, floor, front wall */
+        s += box(.7, .7, 0, 2.2, 2.2, .92, { top: BZ.h, left: BZ.c, right: BZ.s }, o2b);
+        s += O(D(T.onY(2.9, T.rectUV(.95, 2.65, .14, .76))), 1.1) + L(D([[2.9, 1.0, .56], [2.9, 1.7, .56]], true) + D([[2.9, 1.0, .44], [2.9, 1.7, .44]], true) + D([[2.9, 1.0, .32], [2.9, 1.7, .32]], true), 1.2, "#7A4520");
+        var pl = P(1.8, 2.9, .45); s += T.tinyTooth(pl[0], pl[1], .62, BZ.h);
+        var tub = cyl(1.8, 1.8, .92, 1.1, 1.36, 1.26, IRON[0], IRON[1], null, { open: true, sw: 1.7 }), tt = P(1.8, 1.8, 1.36), fl = P(1.8, 1.8, 1.0);
+        s += tub + ell(tt[0], tt[1], T.RX(1.26), T.RY(1.26), "#4A4456", 1.5) + ell(fl[0], fl[1], T.RX(1.06), T.RY(1.06), "#2E2A36", 0) + tub + L(arcE(tt[0], tt[1], T.RX(1.26) - 1.3, T.RY(1.26) - .9, 0, 205, 300), 1.4, "#8E8898", .9);
+        /* the spindle up out of the tub, the arm across it */
+        var Z = 2.1;
+        s += ext(rect(-.1, 1.0, .1, Z), -.1, .1, STEEL.c, STEEL.h, 1.3);
+        s += ext(rect(-1.7, Z, 1.02, Z + .26), -.13, .13, BZ.h, BZ.c);
+        /* the counterweight, a drum on the arm's end, and its locking nut */
+        s += ext(rect(-2.2, Z - .3, -1.5, Z + .56), -.34, .34, BZ.c, BZ.h) + ext(rect(-2.2, Z - .3, -1.94, Z + .56), -.34, .34, BZ.s, BZ.c, 1.3) + ext(rect(-1.5, Z - .04, -1.36, Z + .3), -.14, .14, STEEL.c, STEEL.h, 1.2);
+        /* the broken arm: its hinge, then the crucible with the melt glowing in it, then the casting ring */
+        s += ext(disc(1.06, Z + .13, .18, 10), -.16, .16, BZ.s, BZ.c, 1.3);
+        s += ext(rect(1.1, Z - .02, 1.62, Z + .18), -.12, .12, BZ.h, BZ.c, 1.3);
+        s += ext([[1.18, Z + .14], [1.56, Z + .14], [1.66, Z + .58], [1.1, Z + .58]], -.24, .24, "#EDE5D8", MELT, 1.4);
+        s += ext(rect(1.66, Z - .28, 2.3, Z + .58), -.38, .38, STEEL.c, STEEL.h) + L(T.seg(FP(1.98, -.38, Z - .28), FP(1.98, -.38, Z + .58)), 1.1, STEEL.s) + circ(FP(1.68, -.1, Z + .15)[0], FP(1.68, -.1, Z + .15)[1], 1.4, "#3A2418");
+        /* the hub cap and the winding pin on the tub's rim */
+        var hb = FP(0, 0, Z + .26);
+        s += ell(hb[0], hb[1], 3.2, 1.8, BZ.s, 1.2) + ell(hb[0] - .6, hb[1] - .5, 1.2, .6, BZ.h, 0);
+        if (o.snow) s += ell(FP(-1.85, 0, Z + .56)[0], FP(-1.85, 0, Z + .56)[1] - 1, 5, 1.6, WHITE, 0) + ell(FP(1.98, 0, Z + .58)[0], FP(1.98, 0, Z + .58)[1] - 1, 5, 1.6, WHITE, 0);
+        return s;
+      },
+      lights: function(o){ if (!o || !o.night) return ""; var m = FP(1.38, 0, 2.68); return glow(m[0], m[1], 10, "#FFB347", ".3") + glow(m[0], m[1], 5, "#FFE08A", ".4"); },
+      bits: function(){ var c = FP(0, 0, 2.2), m = FP(1.38, 0, 2.68), x = c[0], y = c[1];
+        return L(arcE(x, y, 34, 11, 0, 200, 340), 1.6, BZ.s) + L(arcE(x, y, 34, 11, 0, 20, 160), 1.6, BZ.s, .7) + '<path d="M' + f(x + 30) + " " + f(y + 7) + ' l5 -1 -2 4.6 z" fill="' + BZ.s + '"/>' +
+          G("tp-sparks", circ(m[0] - 4, m[1] - 6, 1.5, "#F2C230") + circ(m[0] + 3, m[1] - 10, 1.2, "#F28C28") + circ(m[0] + 8, m[1] - 4, 1.4, "#F2C230") + circ(m[0] - 1, m[1] - 14, 1.1, "#F28C28")); }
+    },
+    "rank-modu-silver-yard": {
+      note: "A silver instrument tray on its stand, with a mouth mirror, an explorer and a probe", spot: [3.4, 3.45],
+      egg: { n: "The instrument tray", does: "the mirror catches the light", say: "ModuPro Silver! Mirror, explorer, probe: the first three instruments you ever picked up." }, anim: "tp-sparks 2s ease-out",
+      /* a Mayo stand's tray with a rolled rim, the three instruments laid along it on a paper liner, their working ends at
+         the back: the mouth mirror, the explorer's curled tip and the probe with its marks */
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 28, 10), Z = 2.0, X0 = .5, X1 = 3.1, Y0 = .7, Y1 = 2.9, i;
+        /* the stand: a weighted base on casters, the pole up under the tray */
+        [[1.15, 1.15], [2.45, 1.15], [1.15, 2.45], [2.45, 2.45]].forEach(function(q){ var c = P(q[0], q[1], 0); s += circ(c[0], c[1] - .6, 1.7, IRON[1], 1); });
+        s += cyl(1.8, 1.8, .1, .9, .3, .9, SV.s, "#7E8995", SV.c, o2b) + cyl(1.8, 1.8, .3, .13, Z - .1, .13, SV.c, SV.s, null, o2b) + cyl(1.8, 1.8, 1.0, .19, 1.14, .19, SV.s, "#7E8995", SV.c, o2b);
+        /* the tray: the pan, the liner on its floor */
+        s += box(X0, Y0, Z - .12, X1 - X0, Y1 - Y0, .2, mat(SV), o2b);
+        s += FO(D([[X0 + .14, Y0 + .14, Z + .08], [X1 - .14, Y0 + .14, Z + .08], [X1 - .14, Y1 - .14, Z + .08], [X0 + .14, Y1 - .14, Z + .08]]), "#A9B4BF", 1);
+        s += FO(D([[X0 + .28, Y0 + .28, Z + .08], [X1 - .3, Y0 + .28, Z + .08], [X1 - .3, Y1 - .3, Z + .08], [X0 + .28, Y1 - .3, Z + .08]]), "#CDEBF7", .9);
+        /* the three instruments: a handle knurled at its grip, its end, and each one's working end at the back */
+        /* each handle wears its color-coding ring near the end, as a clinic's sorted kit does */
+        var ZI = Z + .1, hand = function(y, ring){ var a = P(1.25, y, ZI), b = P(2.75, y, ZI), g0 = P(2.28, y, ZI), g1 = P(2.5, y, ZI);
+          return L(T.seg(a, b), 4.4) + L(T.seg(a, b), 2.8, SV.c) + L(T.seg([a[0] + 1, a[1] - .9], [b[0] - 1, b[1] - .9]), .9, WHITE) + L(T.seg(g0, g1), 5.2) + L(T.seg(g0, g1), 3.6, ring) + circ(b[0], b[1], 1.6, SV.c, 1.1); };
+        /* the probe, at the back: a thin straight tip with its millimeter bands */
+        var y = 1.08, a = P(1.25, y, ZI), t = P(.54, y, ZI), m = function(k){ return [a[0] + (t[0] - a[0]) * k, a[1] + (t[1] - a[1]) * k]; };
+        s += hand(y, "#E8615A") + L(T.seg(a, t), 2.6) + L(T.seg(a, t), 1.1, SV.c) + L(T.seg(m(.5), m(.6)) + T.seg(m(.72), m(.82)), 1.1, INK);
+        /* the explorer: a fine wire tip that ends in a curl, the shepherd's hook */
+        y = 1.82; a = P(1.25, y, ZI); t = P(.76, y, ZI);
+        var hook = "M" + f(a[0]) + " " + f(a[1]) + " L" + f(t[0]) + " " + f(t[1]) + " q-4 -1.4 -3.4 -4.2 q.6 -2 3 -1.2";
+        s += hand(y, "#4FA3E3") + L(hook, 2.6) + L(hook, 1.1, SV.c);
+        /* the mirror, at the front: a round head on its neck, the glass lying flat and catching the light */
+        y = 2.52; a = P(1.25, y, ZI); var hc = P(.82, y, ZI + .02);
+        s += hand(y, "#5CC489") + L(T.seg(a, hc), 2.8) + L(T.seg(a, hc), 1.3, SV.c) + ell(hc[0], hc[1], 5.4, 3.3, SV.c, 1.4) + ell(hc[0], hc[1], 4, 2.3, "#BFE6F7", 0) + L("M" + f(hc[0] - 2.6) + " " + f(hc[1] - .4) + " l2.2 -1.2", 1.1, WHITE);
+        if (o.snow) s += ell(P(2.2, 1.8, Z)[0], P(2.2, 1.8, Z)[1], 13, 3, WHITE, 0);
+        return s;
+      },
+      bits: function(){ var m = P(.82, 2.52, 2.12), x = m[0], y = m[1]; return star4(x - 4, y - 9, 5, WHITE) + star4(x + 8, y - 15, 3.6, SV.h) + star4(x - 12, y - 2, 3, WHITE) + L("M" + f(x) + " " + f(y - 3) + " l-6 -14 M" + f(x + 2) + " " + f(y - 3) + " l4 -16", 1.4, "#FFF3B0", .9); }
+    },
+    "rank-modu-gold-yard": {
+      note: "A golden dental chair with ruby upholstery, its light on a golden arm", spot: [3.4, 3.45],
+      egg: { n: "The golden chair", does: "the light comes on", say: "ModuPro Gold! The best seat in the clinic is yours. Recline and review." }, anim: "tp-sparks 2s ease-out",
+      /* seen from the side: a gold base and column, the seat, the back reclined with its headrest, the leg rest sloping
+         down to a foot plate, an armrest on the near side, all in ruby on gold shells; the light on a post behind the head,
+         its arm reaching over and its lamp turned down to where the patient's mouth would be */
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 30, 10), RF = "#C4392E", RT = "#E0574A", BK = [-.95, 1.36], LG = [1.0, 1.49];
+        var back = function(q){ return rot(q, BK, 34); }, legs = function(q){ return rot(q, LG, -28); };
+        /* drawn at four fifths of its working size, so the whole chair and its light stand inside the yard */
+        var k = .8, Q = function(u, w, z){ return FP(u * k, w * k, z * k); }, E = function(q, w0, w1, a, b){ return ext(q.map(function(v){ return [v[0] * k, v[1] * k]; }), w0 * k, w1 * k, a, b); };
+        /* the light's post, behind the chair */
+        var p0 = Q(-2.7, .5, .1), p1 = Q(-2.7, .5, 4.75);
+        s += ell(p0[0], p0[1], 5, 2.2, GD.s, 1.2) + rod(p0, p1, 2.6, GD.c) + L(T.seg([p0[0] + .7, p0[1] - 2], [p1[0] + .7, p1[1] + 2]), .8, GD.h);
+        /* the base and the column */
+        s += cyl(1.8, 1.8, 0, .8, .18, .8, GD.s, "#9C7414", GD.c, o2b) + cyl(1.8, 1.8, .18, .3, .88, .3, GD.c, GD.s, null, o2b);
+        s += E(rect(-.9, 1.06, 1.0, 1.28), -.62, .62, GD.c, GD.h);
+        /* the leg rest and its foot plate, then the seat, then the back over its edge */
+        s += E(legs(rect(1.0, 1.14, 2.3, 1.3)), -.6, .6, GD.c, GD.h) + E(legs(rect(1.0, 1.3, 2.3, 1.68)), -.54, .54, RF, RT);
+        s += E(legs(rect(2.3, 1.08, 2.46, 1.84)), -.5, .5, GD.c, GD.h);
+        s += E(rect(-1.0, 1.28, 1.06, 1.68), -.56, .56, RF, RT);
+        s += E(back(rect(-1.5, 1.3, -1.32, 3.54)), -.62, .62, GD.c, GD.h) + E(back(rect(-1.32, 1.3, -.95, 3.5)), -.54, .54, RF, RT);
+        /* the headrest on its gold stem */
+        s += E(back(rect(-1.28, 3.46, -1.1, 3.62)), -.2, .2, GD.c, GD.h) + E(back(rect(-1.38, 3.62, -.98, 4.18)), -.44, .44, RF, RT);
+        /* the arm over the chair and the lamp, its lens turned down toward the headrest */
+        var a1 = Q(-1.15, .1, 4.75), lc = Q(-1.15, 0, 4.42);
+        s += rod(p1, a1, 2.2, GD.c) + circ(p1[0], p1[1], 2.2, GD.c, 1.2) + circ(a1[0], a1[1], 1.8, GD.s, 1.1);
+        var hood = "M" + f(lc[0] - 9) + " " + f(lc[1] + 2.6) + " Q" + f(lc[0] - 8) + " " + f(lc[1] - 5.4) + " " + f(lc[0] + 1) + " " + f(lc[1] - 5.6) + " Q" + f(lc[0] + 9) + " " + f(lc[1] - 5) + " " + f(lc[0] + 9) + " " + f(lc[1] + 1.4) + " Z";
+        s += FO(hood, GD.c, 1.5) + L("M" + f(lc[0] - 5) + " " + f(lc[1] - 3.4) + " Q" + f(lc[0]) + " " + f(lc[1] - 5) + " " + f(lc[0] + 5) + " " + f(lc[1] - 3.6), 1, GD.h);
+        s += FO("M" + f(lc[0] - 8.4) + " " + f(lc[1] + 2.4) + " L" + f(lc[0] + 8.4) + " " + f(lc[1] + 1.4) + " Q" + f(lc[0]) + " " + f(lc[1] + 5.6) + " " + f(lc[0] - 8.4) + " " + f(lc[1] + 2.4) + " Z", o.night ? K.lit : "#FFF6CF", 1.2);
+        if (o.snow){ var t0 = Q(-.4, .3, 1.68); s += ell(t0[0], t0[1] - 1, 9, 2, WHITE, 0); }
+        return s;
+      },
+      lights: function(o){ if (!o || !o.night) return ""; var a = FP(-1.28, 0, 2.9); return T.glowAt(a[0], a[1], 13); },
+      bits: function(){ var c = FP(-.92, 0, 3.54), h = FP(-1.52, -.16, 3.0), x = c[0], y = c[1];
+        return '<path d="M' + f(x - 7) + " " + f(y + 3) + " L" + f(h[0] - 9) + " " + f(h[1] + 2) + " L" + f(h[0] + 5) + " " + f(h[1] + 6) + " L" + f(x + 7) + " " + f(y + 2) + ' Z" fill="#FFF6CF" opacity=".6"/>' + star4(x + 14, y - 8, 4, GD.h) + star4(x - 16, y - 12, 3.4, WHITE) + star4(h[0] - 12, h[1] - 4, 3, GD.h); }
+    },
+    "rank-modu-diamond-yard": {
+      note: "A giant diamond bur standing in a steel bur block, sparkling with diamond grit, the blue ring of a medium grit on its shank", spot: [3.4, 3.45],
+      egg: { n: "The diamond bur", does: "it sparkles", say: "ModuPro Diamond! A diamond bur is coated in real diamond grit. It grinds through enamel; the finer the grit, the smoother the finish." }, anim: "tp-sparks 2s ease-out",
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 28, 10), i;
+        s += box(.7, .85, 0, 2.2, 1.9, .55, mat(STEEL), o2b);
+        /* holes in the block, a few little burs in them */
+        [[1.05, 1.2], [1.05, 2.4], [2.55, 1.2], [2.55, 2.4], [1.8, 2.5]].forEach(function(q, j){ var e = P(q[0], q[1], .55); s += ell(e[0], e[1], 2.2, 1.2, "#4E5862", .8); if (j < 3) s += rod(e, [e[0], e[1] - 9], 1, STEEL.c) + circ(e[0], e[1] - 9.6, 1.6, j === 1 ? DI.c : STEEL.h, .8); });
+        /* the giant bur: shank, neck, the tapered head coated with grit */
+        var a = P(1.8, 1.8, .55), b = P(1.8, 1.8, 1.95), c = P(1.8, 1.8, 2.3), d = P(1.8, 1.8, 5.25);
+        s += rod(a, b, 4.6, STEEL.c) + L(T.seg([a[0] + 1.3, a[1]], [b[0] + 1.3, b[1]]), 1.2, STEEL.s);
+        /* the blue ring a medium-grit diamond wears on its shank */
+        s += L(T.seg([b[0], b[1] + 4.6], [b[0], b[1] + 1.4]), 6.4) + L(T.seg([b[0], b[1] + 4.6], [b[0], b[1] + 1.4]), 4.6, "#3F8FE0");
+        s += rod(b, c, 3, STEEL.s);
+        /* the tapered head with its round end, thick with grit */
+        var hw = 8.8, tw = 4.4, head = "M" + f(c[0] - hw) + " " + f(c[1]) + " L" + f(d[0] - tw) + " " + f(d[1] + tw * .8) + " Q" + f(d[0] - tw) + " " + f(d[1] - 1.6) + " " + f(d[0]) + " " + f(d[1] - 1.8) + " Q" + f(d[0] + tw) + " " + f(d[1] - 1.6) + " " + f(d[0] + tw) + " " + f(d[1] + tw * .8) + " L" + f(c[0] + hw) + " " + f(c[1]) + " Q" + f(c[0]) + " " + f(c[1] + 2.4) + " " + f(c[0] - hw) + " " + f(c[1]) + " Z";
+        s += F(head, DI.c) + F("M" + f(c[0] + 1.6) + " " + f(c[1] + 1.2) + " L" + f(d[0] + 1) + " " + f(d[1] - 1.6) + " Q" + f(d[0] + tw) + " " + f(d[1] - 1.4) + " " + f(d[0] + tw) + " " + f(d[1] + tw * .8) + " L" + f(c[0] + hw) + " " + f(c[1]) + " Q" + f(c[0] + 5) + " " + f(c[1] + 1.4) + " " + f(c[0] + 1.6) + " " + f(c[1] + 1.2) + " Z", DI.s) + O(head, 1.8);
+        for (i = 0; i < 26; i++){ var u = (i * 37 % 11) / 11 - .5, v = (i * 53 % 13) / 13 * .94, wd = hw - (hw - tw) * v; s += circ(c[0] + u * wd * 1.45, c[1] - v * (c[1] - d[1]) - .4, i % 4 ? .8 : 1.1, i % 3 ? WHITE : DI.s); }
+        s += L("M" + f(c[0] - hw + 2.4) + " " + f(c[1] - 2.6) + " L" + f(d[0] - tw + 1.4) + " " + f(d[1] + 2.4), 1.4, WHITE, .8);
+        s += T.dmStar(d[0] - 9, d[1] + 4, 3.6, WHITE, "tp-twinkle", .3) + T.dmStar(d[0] + 10, d[1] + 14, 2.8, WHITE, "tp-twinkle", 1.4);
+        if (o.snow) s += ell(P(1.8, 1.8, .55)[0] - 14, P(1.8, 1.8, .55)[1] + 6, 8, 2, WHITE, 0);
+        return s;
+      },
+      bits: function(){ var d = P(1.8, 1.8, 3.8), x = d[0], y = d[1]; return star4(x - 16, y - 6, 5, WHITE) + star4(x + 14, y - 16, 4.4, DI.c) + star4(x + 4, y - 30, 4, WHITE) + star4(x - 10, y + 10, 3, DI.c); }
+    },
+    "rank-modu-dark-yard": {
+      note: "A nebula in a glass bell jar, its pink and teal clouds full of new stars, on a dark stone stand", spot: [3.4, 3.45],
+      egg: { n: "The nebula jar", does: "the clouds swirl", say: "ModuPro Dark Matter! A nebula is where stars are born. Two journeys done, one to go." }, anim: "tp-sparks 2s ease-out",
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 28, 10);
+        s += cyl(1.8, 1.8, 0, .95, .35, .85, "#3A2A50", "#24193A", "#4A3A64", o2b) + cyl(1.8, 1.8, .35, .7, .65, .7, DM.c, DM.s, "#5B3AA0", o2b);
+        var b = P(1.8, 1.8, .65), x = b[0], y = b[1], w = 15, h = 34;
+        var jar = "M" + f(x - w) + " " + f(y) + " L" + f(x - w) + " " + f(y - h * .55) + " C" + f(x - w) + " " + f(y - h) + " " + f(x + w) + " " + f(y - h) + " " + f(x + w) + " " + f(y - h * .55) + " L" + f(x + w) + " " + f(y) + " Z";
+        s += F(jar, "#1B1240") + ell(x - 3, y - 14, 10, 7, NEB[0], 0).replace("/>", ' opacity=".55"/>') + ell(x + 5, y - 20, 9, 6, NEB[1], 0).replace("/>", ' opacity=".45"/>') + ell(x - 1, y - 9, 12, 4, NEB[2], 0).replace("/>", ' opacity=".5"/>');
+        s += star4(x - 6, y - 18, 3.4, WHITE) + star4(x + 6, y - 10, 2.6, WHITE) + star4(x + 2, y - 25, 2.2, NEB[1]) + circ(x - 9, y - 7, .9, WHITE) + circ(x + 9, y - 22, .9, WHITE);
+        s += F(jar, "#CFF1FF", .18) + O(jar, 1.8) + L("M" + f(x - w + 3.4) + " " + f(y - 4) + " V" + f(y - h * .55) + " Q" + f(x - w + 4) + " " + f(y - h * .82) + " " + f(x - 3) + " " + f(y - h * .86), 1.8, WHITE, .7);
+        s += ell(x, y, w, 3.4, "none", 1.4) + circ(x, y - h * .9, 3, DM.c, 1.2) + circ(x - .8, y - h * .92, 1, DM.h);
+        if (o.snow) s += ell(x, y - h * .86, 9, 2.2, WHITE, 0);
+        return s;
+      },
+      lights: function(){ var b = P(1.8, 1.8, .65); return glow(b[0], b[1] - 16, 26, NEB[0], ".14") + glow(b[0], b[1] - 16, 16, NEB[1], ".14"); },
+      bits: function(){ var b = P(1.8, 1.8, .65), x = b[0], y = b[1] - 16; return star4(x - 24, y - 6, 4.4, NEB[1]) + star4(x + 22, y - 14, 5, WHITE) + star4(x - 8, y - 28, 3.4, NEB[0]) + star4(x + 26, y + 8, 3.4, NEB[2]); }
+    },
+
+    /* ---------------------------------------------------------------- the Loupes' yard --------------------------- */
+    "rank-loupes-stone-yard": {
+      note: "A stone sundial on a carved pedestal, its pointer casting the hour", spot: [3.4, 3.45],
+      egg: { n: "The sundial", does: "its shadow moves", say: "Loupes Stone! Before headlights, dentists worked by sunlight from the window. Now you bring your own light." }, anim: "tp-pop 2.4s",
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 30, 11), ZD = 3.0, i, q;
+        /* two square steps */
+        s += box(.6, .6, 0, 2.4, 2.4, .3, mat(ST), o2b) + box(1.0, 1.0, .3, 1.6, 1.6, .24, mat(ST), o2b);
+        /* the baluster: a foot, a swelling belly, a neck and the cap under the dial */
+        s += cyl(1.8, 1.8, .54, .5, .74, .34, ST.c, ST.s, ST.h, o2b) + cyl(1.8, 1.8, .74, .34, 1.55, .46, ST.c, ST.s, null, o2b) + cyl(1.8, 1.8, 1.55, .46, 2.64, .24, ST.c, ST.s, null, o2b) + cyl(1.8, 1.8, 2.64, .3, 2.8, .56, ST.c, ST.s, ST.h, o2b);
+        /* a tooth carved on the belly */
+        var tb = P(2.1, 2.1, 1.32); s += T.tinyTooth(tb[0], tb[1], .5, ST.h);
+        /* the dial, its ring and the twelve hour marks */
+        s += cyl(1.8, 1.8, 2.8, 1.08, ZD, 1.08, ST.c, ST.s, ST.h, o2b);
+        var c = P(1.8, 1.8, ZD);
+        s += ell(c[0], c[1], T.RX(.88), T.RY(.88), "none", 1, ST.s);
+        for (i = 0; i < 12; i++){ q = ringPts(1.8, 1.8, ZD, .88, i * 30, i * 30, 1)[0]; var e = P(q[0], q[1], q[2]), m = P(1.8 + (q[0] - 1.8) * .8, 1.8 + (q[1] - 1.8) * .8, ZD); s += L(T.seg(e, m), i % 3 ? 1 : 1.8, ST.s); }
+        /* the hour's shadow across the dial, then the gnomon: its edge rises at the latitude (about 33.5 degrees in
+           Birmingham) toward the pole */
+        s += F(D([[1.8, 1.8, ZD], [2.6, 2.0, ZD], [2.55, 2.18, ZD]]), "#5C564C", .45);
+        s += FO(D([[1.8, 1.8, ZD], [1.8, .98, ZD], [1.8, .98, ZD + .54]]), ST.s, 1.4) + L(D([[1.8, 1.8, ZD], [1.8, .98, ZD + .54]], true), 1, ST.h);
+        if (o.snow) s += ell(c[0] - 4, c[1] + 2, 12, 3.6, WHITE, 0);
+        return s;
+      },
+      bits: function(){ var c = P(1.8, 1.8, 3.0); return F(D([[1.8, 1.8, 3.0], [1.2, 2.45, 3.0], [1.36, 2.58, 3.0]]), "#5C564C", .5) + star4(c[0] + 16, c[1] - 18, 5, "#FFF3B0") + star4(c[0] + 26, c[1] - 8, 3, "#FFF3B0"); }
+    },
+    "rank-loupes-antique-yard": {
+      note: "A long brass telescope on a claw-footed stand: its draw tubes out, a finder on top, a dew shield on the far end", spot: [3.4, 3.45],
+      egg: { n: "The brass telescope", does: "it spots a star", say: "Loupes Antique! Loupes are two little telescopes, one for each eye. This one is a big one." }, anim: "tp-pop 2.4s",
+      /* a library telescope of the old instrument makers, seen from the side: a turned wooden pillar on three curved brass
+         claws, a knuckle joint, and the tube tilted up to the right (the eyepiece end low on the left) */
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 28, 10), KN = [0, 2.5], A = 22 * Math.PI / 180, du = Math.cos(A), dz = Math.sin(A);
+        var at = function(t, n){ return FP(KN[0] + t * du - (n || 0) * dz, 0, KN[1] + t * dz + (n || 0) * du); };
+        var claw = function(a){ var r = a * Math.PI / 180, e = P(1.8 + Math.cos(r) * 1.15, 1.8 + Math.sin(r) * 1.15, 0), b = P(1.8, 1.8, .62), m = P(1.8 + Math.cos(r) * .7, 1.8 + Math.sin(r) * .7, .5);
+          var d = "M" + f(b[0]) + " " + f(b[1]) + " Q" + f(m[0]) + " " + f(m[1]) + " " + f(e[0]) + " " + f(e[1]);
+          return L(d, 4.4) + L(d, 2.6, BR.c) + circ(e[0], e[1], 1.9, BR.s, 1.1); };
+        /* the claw at the back, the pillar, the two at the front */
+        s += claw(225) + cyl(1.8, 1.8, .42, .3, .7, .3, BR.c, BR.s, BR.h, o2b) + cyl(1.8, 1.8, .7, .18, 1.25, .26, K.wood, BR.s, null, o2b) + cyl(1.8, 1.8, 1.25, .26, 1.5, .14, K.wood, BR.s, null, o2b) + cyl(1.8, 1.8, 1.5, .18, 2.2, .14, K.wood, BR.s, null, o2b) + cyl(1.8, 1.8, 2.2, .2, 2.32, .2, BR.c, BR.s, BR.h, o2b);
+        s += claw(345) + claw(105);
+        /* the cradle on the knuckle */
+        var k0 = FP(0, 0, 2.32), k1 = at(0);
+        s += rod(k0, k1, 2.4, BR.s) + circ(k0[0], k0[1] - 1, 2.6, BR.c, 1.2);
+        /* the tube: draw tubes and the eyepiece at the low end, the main tube in bands, the wider dew shield at the far end */
+        var tube = function(t0, t1, w, c){ var a = at(t0), b = at(t1); return L(T.seg(a, b), w + 2.4) + L(T.seg(a, b), w, c); };
+        s += tube(-2.55, -2.3, 2.6, "#3B2E3A") + tube(-2.32, -1.95, 3.8, BR.h) + tube(-1.98, -1.55, 5.2, BR.c) + tube(-1.6, 1.3, 7, BR.c);
+        s += L(T.seg(at(-1.5, .14), at(1.2, .14)), 1.6, BR.h) + L(T.seg(at(-1.5, -.14), at(1.2, -.14)), 1.6, BR.s);
+        [-1.0, .05, .95].forEach(function(t){ s += L(T.seg(at(t - .04, -.3), at(t - .04, .3)), 2.4) + L(T.seg(at(t, -.28), at(t, .28)), 1.4, BR.h); });
+        s += tube(1.25, 2.0, 9.4, BR.c) + L(T.seg(at(1.3, .2), at(1.95, .2)), 1.6, BR.h);
+        var ob = at(2.0); s += ell(ob[0], ob[1], 2.6, 5.4, "#3B2E3A", 1.3) + ell(ob[0] - .3, ob[1] - .6, 1.3, 3, "#9FD8F0", 0);
+        /* the finder riding on top on two little posts */
+        [.35, 1.05].forEach(function(t){ s += L(T.seg(at(t, .3), at(t, .6)), 2.6) + L(T.seg(at(t, .3), at(t, .6)), 1, BR.s); });
+        var f0 = at(.15, .62), f1 = at(1.25, .62); s += L(T.seg(f0, f1), 5.4) + L(T.seg(f0, f1), 3, BR.c) + circ(f1[0], f1[1], 1.5, "#9FD8F0", 1);
+        /* verdigris where the brass has aged */
+        [[-.6, -.1], [.6, .12], [1.6, -.2]].forEach(function(q){ var e = at(q[0], q[1]); s += circ(e[0], e[1], .9, BR.pat); });
+        if (o.snow) s += L(T.seg(at(1.3, .36), at(1.95, .36)), 2, WHITE);
+        return s;
+      },
+      bits: function(){ var b = FP(1.85, 0, 3.25); return star4(b[0] + 12, b[1] - 16, 6, "#FFF3B0") + star4(b[0] + 22, b[1] - 6, 3, WHITE) + star4(b[0] + 2, b[1] - 24, 3, WHITE); }
+    },
+    "rank-loupes-bronze-yard": {
+      note: "A bronze armillary sphere: rings for the equator, the meridian and the sun's path around a little Earth", spot: [3.4, 3.45],
+      egg: { n: "The armillary sphere", does: "its rings turn", say: "Loupes Bronze! Old astronomers mapped the sky with rings like these. You've mapped a whole mouth." }, anim: "tp-pop 2.4s",
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 26, 9);
+        /* the stand: a stepped foot, a turned column, the cradle the meridian ring sits in */
+        s += cyl(1.8, 1.8, 0, .9, .22, .9, BZ.s, "#7A4520", BZ.c, o2b) + cyl(1.8, 1.8, .22, .5, .42, .36, BZ.c, BZ.s, BZ.h, o2b) + cyl(1.8, 1.8, .42, .16, 1.05, .12, BZ.c, BZ.s, null, o2b) + cyl(1.8, 1.8, 1.05, .2, 1.18, .3, BZ.c, BZ.s, BZ.h, o2b);
+        var c = P(1.8, 1.8, 2.6), x = c[0], y = c[1], R = 16;
+        var ring = function(rx, ry, a, t0, t1, col, front){ var d = arcE(x, y, rx, ry, a, t0, t1); return L(d, front ? 4.6 : 3.6) + L(d, front ? 2.6 : 1.6, col); };
+        /* the far halves of the horizon band, the equator and the sun's path (the ecliptic, 23.4 degrees off the equator) */
+        s += ring(R + 3, 6.4, 0, 180, 360, BZ.s) + ring(R - 1, 6, -28, 180, 360, BZ.s) + ring(R - 1, 6.6, -4.6, 180, 360, BZ.s);
+        /* the meridian ring, upright and facing us, and the polar axis through it */
+        s += L(T.seg([x, y + R + 4.6], [x, y + R]), 4.4) + L(T.seg([x, y + R + 4.6], [x, y + R]), 2.4, BZ.s);
+        var md = "M" + f(x - R) + " " + f(y) + " A" + R + " " + R + " 0 1 1 " + f(x + R) + " " + f(y) + " A" + R + " " + R + " 0 1 1 " + f(x - R) + " " + f(y);
+        s += L(md, 4.6) + L(md, 2.6, BZ.c) + L("M" + f(x - R * .8) + " " + f(y - R * .6) + " A" + R + " " + R + " 0 0 1 " + f(x + R * .8) + " " + f(y - R * .6), 1, BZ.h);
+        var ax = [Math.sin(28 * Math.PI / 180), Math.cos(28 * Math.PI / 180)], a0 = [x - ax[0] * (R + 3), y - ax[1] * (R + 3)], a1 = [x + ax[0] * (R + 3), y + ax[1] * (R + 3)];
+        s += L(T.seg(a0, a1), 3.4) + L(T.seg(a0, a1), 1.6, BZ.h);
+        /* the little Earth in the middle */
+        s += circ(x, y, 5.4, "#3FA7E0", 1.4) + F("M" + f(x - 3.4) + " " + f(y - 1.6) + " q2 -2.6 4.4 -.6 q1 2.2 -1.4 3.2 q-2.2 .8 -3 -2.6 z M" + f(x + 1) + " " + f(y + 2.4) + " q2 -.4 2.6 1.2 q-1.6 1 -2.6 -1.2 z", "#5E8A3A") + circ(x - 2, y - 2.4, 1, WHITE, 0);
+        /* the near halves, over the Earth */
+        s += ring(R - 1, 6, -28, 0, 180, BZ.c, true) + ring(R - 1, 6.6, -4.6, 0, 180, BZ.h, true) + ring(R + 3, 6.4, 0, 0, 180, BZ.c, true);
+        s += circ(a0[0], a0[1], 1.9, BZ.c, 1.1) + circ(a1[0], a1[1], 1.9, BZ.c, 1.1);
+        if (o.snow) s += ell(x, y - R - 1, 5, 1.6, WHITE, 0);
+        return s;
+      },
+      bits: function(){ var c = P(1.8, 1.8, 2.6), x = c[0], y = c[1]; return L("M" + f(x - 26) + " " + f(y - 10) + " q-4 10 0 20 M" + f(x + 26) + " " + f(y - 10) + " q4 10 0 20", 1.6, BZ.s) + star4(x + 18, y - 22, 3.4, "#FFF3B0") + star4(x - 20, y - 18, 2.6, WHITE); }
+    },
+    "rank-loupes-silver-yard": {
+      note: "A silver microscope on its horseshoe foot: the arm, the tube and eyepiece, the stage and the mirror under it", spot: [3.4, 3.45],
+      egg: { n: "The microscope", does: "the mirror flashes", say: "Loupes Silver! Loupes make a tooth a few times bigger. A microscope, a few hundred. Both see what the eye alone misses." }, anim: "tp-sparks 2s ease-out",
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 24, 9);
+        /* the foot, the pillar at the back, the mirror on its fork under the stage */
+        s += box(.85, .95, 0, 1.9, 1.7, .26, mat(SV), o2b);
+        var pb = P(1.15, 2.2, .26), pt = P(1.15, 2.2, 1.3), mi = P(1.95, 1.9, .72);
+        s += rod(pb, pt, 4.4, SV.s) + rod(P(1.95, 1.9, .26), mi, 1.4, SV.s) + ell(mi[0], mi[1], 5, 3.4, SV.c, 1.3) + ell(mi[0], mi[1], 3.4, 2.2, "#BFE6F7", 0) + L("M" + f(mi[0] - 3) + " " + f(mi[1] - 1) + " l2 -1", 1, WHITE);
+        /* the stage with a slide on it and its two clips */
+        s += box(1.4, 1.35, 1.25, 1.1, 1.05, .14, mat(SV), o2b);
+        var st = P(1.95, 1.9, 1.39);
+        s += F("M" + f(st[0] - 7) + " " + f(st[1]) + " l7 -3.6 7 3.6 -7 3.6 z", "#DDF2FB", .95) + O("M" + f(st[0] - 7) + " " + f(st[1]) + " l7 -3.6 7 3.6 -7 3.6 z", .9) + L("M" + f(st[0] - 9) + " " + f(st[1] - 2) + " l4 2.2 M" + f(st[0] + 9) + " " + f(st[1] - 2) + " l-4 2.2", 1.4);
+        /* the arm from the pillar up and over, the tube down to its objective over the slide, the eyepiece, the focus knob */
+        var top = [st[0] - 3, st[1] - 27], ob = [st[0], st[1] - 7];
+        s += tube("M" + f(pt[0]) + " " + f(pt[1]) + " C" + f(pt[0] - 6) + " " + f(pt[1] - 12) + " " + f(pt[0] + 2) + " " + f(top[1] + 2) + " " + f(top[0] - 1) + " " + f(top[1] + 9), 4.4, SV.c);
+        s += L(T.seg(top, ob), 10.4) + L(T.seg(top, ob), 8, SV.c) + L(T.seg([top[0] + 2.4, top[1]], [ob[0] + 2.4, ob[1]]), 2.4, SV.s) + L(T.seg([top[0] - 2.4, top[1] + 2], [ob[0] - 2.2, ob[1] - 4]), 1.4, WHITE, .8);
+        s += L(T.seg(ob, [ob[0] + .6, ob[1] + 5]), 6) + L(T.seg(ob, [ob[0] + .6, ob[1] + 5]), 3.6, SV.s);
+        s += L(T.seg(top, [top[0] - 1.2, top[1] - 7]), 8.4) + L(T.seg(top, [top[0] - 1.2, top[1] - 7]), 6, SV.s) + ell(top[0] - 1.2, top[1] - 7, 3.4, 1.6, "#3A4047", 1);
+        s += circ(pt[0] - 2, pt[1] - 8, 3.6, SV.s, 1.2) + circ(pt[0] - 2, pt[1] - 8, 1.4, SV.h);
+        if (o.snow) s += ell(top[0] - 1, top[1] - 8, 4, 1.4, WHITE, 0);
+        return s;
+      },
+      bits: function(){ var m = P(1.95, 1.95, .7); return star4(m[0] + 8, m[1] - 4, 5, WHITE) + star4(m[0] - 10, m[1] - 10, 3.4, SV.h) + star4(m[0] + 16, m[1] - 16, 3, WHITE); }
+    },
+    "rank-loupes-gold-yard": {
+      note: "A golden lighthouse on its rocks, white bands around its tower and a lamp at the top", spot: [3.4, 3.45],
+      egg: { n: "The lighthouse", does: "its beam sweeps around", say: "Loupes Gold! A lighthouse keeps ships off the rocks. Your headlight keeps the drill on the right tooth." }, anim: "tp-pop 2.4s",
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 28, 10);
+        [[1.0, 2.4, .5], [2.6, 2.6, .42], [2.7, 1.1, .38], [1.1, 1.1, .4]].forEach(function(q){ var e = P(q[0], q[1], 0); s += ell(e[0], e[1] - 2, q[2] * 14, q[2] * 9, K.stone, 1.4) + ell(e[0] - 2, e[1] - 4, q[2] * 6, q[2] * 3, "#E3DFD8", 0); });
+        s += cyl(1.8, 1.8, 0, .9, .3, .9, K.stone, K.stoneShade, "#E3DFD8", o2b);
+        /* the tower in bands, gold and white */
+        var bands = [[.3, 1.0, GD.c], [1.0, 1.7, "#FFFDF6"], [1.7, 2.4, GD.c], [2.4, 3.1, "#FFFDF6"], [3.1, 3.7, GD.c]], rr = function(z){ return .72 - (z - .3) * .1; };
+        bands.forEach(function(q){ s += cyl(1.8, 1.8, q[0], rr(q[0]), q[1], rr(q[1]), q[2], q[2] === GD.c ? GD.s : "#E3DCCB", null, { open: true, sw: 1.6 }); });
+        s += cyl(1.8, 1.8, 3.7, .55, 3.82, .55, GD.s, GD.s, GD.c, o2b);
+        var g = P(1.8, 1.8, 3.82), gw = T.RX(.38), lamp = "M" + f(g[0] - gw) + " " + f(g[1]) + " v-9 h" + f(gw * 2) + " v9 z";
+        s += F(lamp, o.night ? K.lit : "#DDF2FB") + O(lamp, 1.5) + L("M" + f(g[0]) + " " + f(g[1]) + " v-9", 1.2) + circ(g[0], g[1] - 4.6, 2.4, "#FFF3B0", 1);
+        s += cyl(1.8, 1.8, 4.68, .5, 5.3, .06, GD.c, GD.s, null, { open: true, sw: 1.6 }) + circ(P(1.8, 1.8, 5.32)[0], P(1.8, 1.8, 5.32)[1], 1.8, GD.h, 1);
+        s += F(D(T.onY(2.5, T.rectUV(1.65, 1.95, .3, .85))), "#6B4A32") + O(D(T.onY(2.5, T.rectUV(1.65, 1.95, .3, .85))), 1.1);
+        s += T.dmStar(g[0] + 12, g[1] - 4, 3.4, WHITE, "tp-twinkle", .6);
+        if (o.snow) s += ell(P(1.8, 1.8, 5.0)[0], P(1.8, 1.8, 5.0)[1], 6, 1.6, WHITE, 0);
+        return s;
+      },
+      lights: function(o){ var g = P(1.8, 1.8, 3.82); return o && o.night ? '<path d="M' + f(g[0]) + " " + f(g[1] - 5) + " L" + f(g[0] - 46) + " " + f(g[1] - 18) + " L" + f(g[0] - 46) + " " + f(g[1] + 4) + ' Z" fill="#FFF3B0" opacity=".28"/>' + T.glowAt(g[0], g[1] - 5, 12) : ""; },
+      bits: function(){ var g = P(1.8, 1.8, 3.82); return '<path d="M' + f(g[0]) + " " + f(g[1] - 5) + " L" + f(g[0] + 44) + " " + f(g[1] - 20) + " L" + f(g[0] + 44) + " " + f(g[1] + 6) + ' Z" fill="#FFF3B0" opacity=".6"/>'; }
+    },
+    "rank-loupes-diamond-yard": {
+      note: "A crystal prism on a stone plinth: white light goes in, a rainbow comes out", spot: [3.4, 3.45],
+      egg: { n: "The prism", does: "the rainbow brightens", say: "Loupes Diamond! White light is every color at once. A prism just lets them out." }, anim: "tp-sparks 2s ease-out",
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 28, 10), RB = ["#E0484A", "#F28C28", "#F2C230", "#5EB04A", "#3FA7E0", "#7A3CFF"], i;
+        /* seen from the side: the stone plinth with a course line, the prism standing on it (an equilateral triangle,
+           pushed back), the white beam in on the left face, the colors out of the right face, red bent least and violet most */
+        s += ext(rect(-1.5, 0, 1.5, .95), -.72, .72, "#C9CFD6", K.stone) + L(T.seg(FP(-1.5, -.72, .48), FP(1.5, -.72, .48)), 1, K.stoneShade);
+        var Z0 = .95, HW = 1.0, ZA = Z0 + HW * Math.sqrt(3), W0 = -.55, W1 = .55;
+        var q = function(a){ return T.D2(a.map(function(v){ return FP(v[0], v[1], v[2]); })); };
+        s += FO(q([[-HW, W0, Z0], [0, W0, ZA], [0, W1, ZA], [-HW, W1, Z0]]), "#EAF8FF", 1.4) + FO(q([[0, W0, ZA], [HW, W0, Z0], [HW, W1, Z0], [0, W1, ZA]]), "#BFE6F7", 1.4);
+        /* the beam's path through the glass, seen through the near face */
+        var pin = FP(-HW / 2, 0, (Z0 + ZA) / 2), pout = FP(HW / 2, 0, (Z0 + ZA) / 2);
+        s += FO(q([[-HW, W0, Z0], [HW, W0, Z0], [0, W0, ZA]]), DI.c, 1.6).replace("<path", '<path fill-opacity=".82"') + L(T.seg(pin, pout), 1.8, WHITE, .75) + L(T.D2([FP(-HW + .2, W0, Z0 + .3), FP(-.12, W0, ZA - .3)], true), 1.2, WHITE, .9);
+        /* the white light in */
+        var src = FP(-2.8, 0, 1.05);
+        s += L(T.seg(src, pin), 3.2) + L(T.seg(src, pin), 1.8, WHITE);
+        /* the fan of colors out */
+        var A0 = -6, A1 = -40, LN = 2.5;
+        for (i = 0; i < 6; i++){ var a = (A0 + (A1 - A0) * i / 6) * Math.PI / 180, b = (A0 + (A1 - A0) * (i + 1) / 6) * Math.PI / 180;
+          s += F(T.D2([pout, FP(HW / 2 + LN * Math.cos(a), 0, (Z0 + ZA) / 2 + LN * Math.sin(a)), FP(HW / 2 + LN * Math.cos(b), 0, (Z0 + ZA) / 2 + LN * Math.sin(b))]), RB[i], .92); }
+        s += L(T.D2([FP(HW / 2 + LN * Math.cos(A0 * Math.PI / 180), 0, (Z0 + ZA) / 2 + LN * Math.sin(A0 * Math.PI / 180)), pout, FP(HW / 2 + LN * Math.cos(A1 * Math.PI / 180), 0, (Z0 + ZA) / 2 + LN * Math.sin(A1 * Math.PI / 180))], true), 1, INK, .5);
+        var ap = FP(0, W0, ZA); s += star4(ap[0] - 1, ap[1] - 4, 3, WHITE) + T.dmStar(ap[0] + 12, ap[1] - 6, 3, WHITE, "tp-twinkle", .8);
+        if (o.snow){ var st = FP(-.7, .2, 1.1); s += ell(st[0] - 3, st[1], 5, 1.6, WHITE, 0); }
+        return s;
+      },
+      bits: function(){ var c = FP(1.6, 0, 1.4); return star4(c[0] + 10, c[1] - 8, 5, "#F2C230") + star4(c[0] + 14, c[1] + 8, 4, "#3FA7E0") + star4(c[0] - 6, c[1] - 26, 4, WHITE) + star4(c[0] - 40, c[1] - 6, 3, "#E0484A"); }
+    },
+    "rank-loupes-dark-yard": {
+      note: "A little Dark Matter observatory: a violet drum, its dome open and a telescope looking out at the stars", spot: [3.4, 3.45],
+      egg: { n: "The observatory", does: "the dome turns", say: "Loupes Dark Matter. Every journey finished. Look up: that's how far you've come." }, anim: "tp-sparks 2s ease-out",
+      draw: function(o){
+        var s = shadow(1.8, 1.95, 30, 11), ZR = 1.75;
+        /* the round stone platform, the violet drum in courses, its door and its window */
+        s += cyl(1.8, 1.8, 0, 1.62, .22, 1.62, "#3A2A50", "#24193A", "#54447A", o2b) + cyl(1.8, 1.8, .22, 1.25, ZR, 1.25, DM.c, DM.s, null, { open: true, sw: 1.8 });
+        [.72, 1.22].forEach(function(z){ var c = P(1.8, 1.8, z); s += L(arcE(c[0], c[1], T.RX(1.25), T.RY(1.25), 0, 8, 172), 1, DM.s); });
+        var door = T.onY(1.8 + 1.18, T.rectUV(1.45, 1.95, .22, 1.1)), win = T.onX(1.8 + 1.18, T.rectUV(1.5, 1.9, .78, 1.28));
+        s += FO(D(door), "#1B1240", 1.2) + FO(D(win), o.night ? K.lit : "#2A1D52", 1.2);
+        /* the dome, pale against the drum, the teal band where it sits, its ribs, the open slit full of stars */
+        var r0 = P(1.8, 1.8, ZR), rx = T.RX(1.3), ry = T.RY(1.3);
+        s += T.dome(1.8, 1.8, ZR, 1.3, 1.25, "#CBB8F5", "#9A82DA") + L(arcE(r0[0], r0[1], rx, ry, 0, -4, 184), 4.6) + L(arcE(r0[0], r0[1], rx, ry, 0, -4, 184), 2.4, K.dmTeal);
+        var hy = 1.25 * 10.5 + T.RY(1.3) * .2, dx = T.RX(1.3), cx = r0[0], cy = r0[1];
+        [-.55, .55].forEach(function(k){ s += L("M" + f(cx + dx * k) + " " + f(cy + T.RY(1.3) * Math.sqrt(1 - k * k) * .96) + " Q" + f(cx + dx * k * 1.08) + " " + f(cy - hy * .62) + " " + f(cx + dx * k * .3) + " " + f(cy - hy * .97), 1, "#8E76CF"); });
+        var sl = "M" + f(cx + 2) + " " + f(cy + T.RY(1.3) * .98) + " L" + f(cx - 2.4) + " " + f(cy - hy * .98) + " L" + f(cx + 5.6) + " " + f(cy - hy * .93) + " L" + f(cx + 9.4) + " " + f(cy + T.RY(1.3) * .9) + " Z";
+        s += FO(sl, "#120A2A", 1.4) + circ(cx + 2.6, cy - 4, .8, WHITE) + circ(cx + 4.4, cy + 3, .6, DM.h) + circ(cx + 1.6, cy - 10, .6, WHITE);
+        /* the telescope out of the slit, aimed high */
+        var t0 = [cx + 3.4, cy - 3], t1 = [cx + 17, cy - 21];
+        s += L(T.seg(t0, t1), 6.4) + L(T.seg(t0, t1), 4, "#E7DDFF") + L(T.seg([t0[0] + 1, t0[1] - 1.4], [t1[0] + 1, t1[1] - 1.4]), 1, WHITE) + circ(t1[0], t1[1], 2.6, K.dmTeal, 1.2);
+        s += T.dmStar(cx - 22, cy - 26, 3.2, WHITE, "tp-twinkle", .4) + T.dmStar(cx + 26, cy - 34, 2.6, K.dmTeal, "tp-twinkle", 1.2) + star4(cx - 16, cy - 8, 2.2, DM.h);
+        if (o.snow) s += F("M" + f(cx - dx + 3) + " " + f(cy - 4) + " Q" + f(cx - dx * .6) + " " + f(cy - hy * .9) + " " + f(cx - 4) + " " + f(cy - hy * .96) + " L" + f(cx - 5) + " " + f(cy - hy * .7) + " Q" + f(cx - dx * .5) + " " + f(cy - hy * .6) + " " + f(cx - dx + 3) + " " + f(cy - 4) + " Z", WHITE);
+        return s;
+      },
+      lights: function(o){ var c = P(1.8, 1.8, 1.75), t = [c[0] + 17, c[1] - 21], s = glow(t[0], t[1], 9, K.dmTeal, ".3") + glow(c[0], c[1] - 8, 30, DM.h, ".1"); if (o && o.night){ var w = P(3.0, 1.7, 1.03); s += T.glowAt(w[0], w[1], 8); } return s; },
+      bits: function(){ var c = P(1.8, 1.8, 1.75), x = c[0] + 17, y = c[1] - 21; return star4(x + 10, y - 12, 5, WHITE) + star4(x + 22, y - 2, 3.4, K.dmTeal) + star4(x - 2, y - 24, 4, DM.h) + L("M" + f(x + 4) + " " + f(y - 4) + " L" + f(x + 26) + " " + f(y - 26), 1.4, K.dmTeal, .6); }
+    }
+  };
+  Object.keys(later).forEach(function(k){ yard[k] = later[k]; });
+
   /* ------------------------------------------------------------------ the outfits ----------------------------------- */
   var thin = O2.replace("2.2", "1.4"), EO = ' fill-rule="evenodd"';
   function hi(d, w, op){ return '<path d="' + d + '" fill="none" stroke="#FFFFFF" stroke-width="' + (w || 3) + '" stroke-linecap="round" opacity="' + (op || .6) + '"/>'; }
@@ -7403,6 +7882,168 @@ function pack(T){
       say: ["Dark Matter rank. You studied your way off the chart.", "From in here I see every star. And every missed spot.", "Most of the universe is dark matter. Most of me is dentin."]
     }
   };
+
+  /* ---------------------------------------------------------------- the later journeys' outfits ---------------- */
+  var spots = function(list, c, r){ var s = ""; list.forEach(function(q){ s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (q[2] || r || 1.6) + '" fill="' + c + '"/>'; }); return s; };
+  var dot = function(x, y, r, c){ return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + r + '" fill="' + c + '" ' + thin + "/>"; };
+  /* a cape behind him from the shoulders, hem at y 214, in fill c with its shade s */
+  var CAPE = "M100 30 C62 30 38 52 34 84 C20 120 6 166 2 212 Q26 222 50 214 Q76 222 100 216 Q124 222 150 214 Q174 222 198 212 C194 166 180 120 166 84 C162 52 138 30 100 30 Z";
+  var cape = function(c, sh){ return p(CAPE, c) + '<path d="M150 46 C166 60 172 80 168 92 C184 128 194 170 198 212 Q186 217 172 216 C170 160 164 110 150 46 Z" fill="' + sh + '"/>' + p(CAPE, "none"); };
+  var laterOutfits = {
+    /* ModuPro */
+    "rank-modu-stone-outfit": {
+      note: "A sculptor's beret and a smock dusted with dental stone, a chisel in his hand",
+      back: '<path d="M164 128 L182 92" stroke="' + INK + '" stroke-width="7.4" stroke-linecap="round"/><path d="M164 128 L182 92" stroke="' + STEEL.c + '" stroke-width="3.6" stroke-linecap="round"/>' +
+        '<path d="M160 136 L167 122" stroke="' + INK + '" stroke-width="10" stroke-linecap="round"/><path d="M160 136 L167 122" stroke="' + K.wood + '" stroke-width="6" stroke-linecap="round"/>',
+      face: p("M46 112 Q72 124 100 126 Q128 124 154 112 L156 128 Q100 160 44 128 Z", ST.h, O3) + p("M100 126 L88 146 L100 140 L112 146 Z", ST.c, O2) + spots([[60, 122], [74, 132, 1.2], [130, 130], [142, 120, 1.2], [96, 134, 1.1], [118, 138, 1.3]], ST.s),
+      top: p("M38 42 C34 20 70 4 106 6 C142 8 166 24 160 40 C150 52 52 54 38 42 Z", "#5B6B82") + '<path d="M120 8 C150 12 168 28 160 40 C154 46 140 49 124 50 C138 40 138 22 120 8 Z" fill="#46546A"/>' +
+        p("M40 40 Q100 56 158 40 L158 47 Q100 63 40 47 Z", "#3A4658", O3) + p("M102 6 q2 -9 8 -10", "none", O3) + hi("M54 28 Q66 14 88 10", 3, .35) + spots([[70, 22], [126, 30, 1.2], [96, 16, 1.2]], ST.h),
+      say: ["ModuPro Stone! Pour, wait, carve. Patience is a material too.", "A good crown starts with a good stone cast.", "Dental stone sets hard. So does what you study twice."]
+    },
+    "rank-modu-antique-outfit": {
+      note: "A green visor on a brass band, and a lab coat with brass buttons",
+      face: p("M46 110 Q70 120 92 124 L100 160 L108 124 Q130 120 154 110 L156 132 Q100 172 44 132 Z", "#FFFDF6", O3) + p("M92 124 L100 150 L108 124 Q100 130 92 124 Z", "#7FA38A", O2) +
+        p("M56 116 L84 126 L76 142 Z M144 116 L116 126 L124 142 Z", "#EFE7D6", O2) + dot(90, 140, 2.6, BR.c) + dot(110, 140, 2.6, BR.c) + dot(92, 152, 2.2, BR.c) + dot(108, 152, 2.2, BR.c),
+      /* the bill is short and see-through, so it stops above the loupes' headlight */
+      top: p("M40 48 Q100 28 160 48 L160 56 Q100 36 40 56 Z", BR.c, O3) + line("M46 49 Q100 33 154 49", BR.h, 1.6) +
+        '<path d="M48 54 Q100 36 152 54 L146 62 Q100 46 54 62 Z" fill="#3F8F5A" fill-opacity=".55" ' + O3 + "/>" + line("M60 58 Q100 45 140 58", "#7FD49A", 1.4) + dot(44, 52, 3, BR.h) + dot(156, 52, 3, BR.s),
+      say: ["ModuPro Antique! A visor, a lab coat and a steady hand.", "Before a crown is cast, it's carved in wax.", "Brass buttons: I'm very well articulated."]
+    },
+    "rank-modu-bronze-outfit": {
+      note: "A leather foundry cap with bronze goggles pushed up, a leather apron with bronze rivets, and casting tongs",
+      back: line("M164 132 L188 84 M170 134 L192 90", INK, 6.4) + line("M164 132 L188 84 M170 134 L192 90", BZ.s, 3) + '<circle cx="190" cy="86" r="4.4" fill="' + BZ.c + '" ' + O2 + "/>",
+      face: line("M68 124 L52 104 M132 124 L148 104", INK, 5.4) + line("M68 124 L52 104 M132 124 L148 104", "#8A5A3A", 3) +
+        p("M66 122 Q100 128 134 122 L136 146 Q100 170 64 146 Z", "#C49A6C", O3) + '<path d="M118 126 Q128 125 134 122 L136 146 Q128 154 118 160 Q124 142 118 126 Z" fill="#A87C4E"/>' + p("M66 122 Q100 128 134 122 L136 146 Q100 170 64 146 Z", "none", O3) +
+        dot(70, 127, 2.4, BZ.h) + dot(130, 127, 2.4, BZ.h) + p("M86 136 h28 v12 q-14 5 -28 0 z", "#A87C4E", O2) + line("M90 140 h20", BZ.s, 1.6),
+      top: p("M44 50 C40 16 70 0 100 0 C130 0 160 16 156 50 Q100 38 44 50 Z", "#8A5A3A") + '<path d="M122 4 C146 12 160 30 156 50 Q148 47 138 45 C142 30 136 14 122 4 Z" fill="#6B4128"/>' +
+        line("M100 0 V40", "#6B4128", 2) + line("M48 40 Q100 24 152 40", INK, 5) + line("M48 40 Q100 24 152 40", "#3A2A20", 2.8) +
+        '<circle cx="78" cy="30" r="10.4" fill="' + BZ.c + '" ' + O3 + '/><circle cx="122" cy="30" r="10.4" fill="' + BZ.s + '" ' + O3 + "/>" +
+        '<circle cx="78" cy="30" r="6.4" fill="#4E3022" ' + O2 + '/><circle cx="122" cy="30" r="6.4" fill="#4E3022" ' + O2 + "/>" + line("M88 30 Q100 26 112 30", INK, 3) + hi("M74 26 l3 -2", 2, .9) + hi("M118 26 l3 -2", 2, .9),
+      say: ["ModuPro Bronze! Casting day. Stand back from the crucible.", "Lost-wax casting: the wax goes, the crown stays.", "Goggles up, apron on, tongs ready."]
+    },
+    "rank-modu-silver-outfit": {
+      note: "A silver scrub cap and the classic head mirror on its band",
+      top: p("M42 52 C36 18 68 -2 100 -2 C132 -2 164 18 158 52 Q100 40 42 52 Z", "#B6BEC7") + '<path d="M124 2 C150 10 164 30 158 52 Q150 48 140 46 C144 30 138 14 124 2 Z" fill="' + SV.s + '"/>' +
+        spots([[62, 26, 2.2], [84, 12, 2.2], [112, 10, 2.2], [136, 22, 2.2], [74, 38, 2.2], [100, 26, 2.2], [126, 38, 2.2], [150, 40, 2.2]], SV.h) + p("M42 52 Q100 40 158 52 L158 58 Q100 46 42 58 Z", SV.s, O3) +
+        line("M44 56 Q100 44 156 56", INK, 6) + line("M44 56 Q100 44 156 56", "#3A4047", 3.4) +
+        /* the head mirror sits to one side of the forehead, clear of the loupes' headlight */
+        '<circle cx="130" cy="44" r="13" fill="' + SV.c + '" ' + O3 + '/><circle cx="130" cy="44" r="9.4" fill="#BFE6F7" ' + O2 + '/><circle cx="130" cy="44" r="2.6" fill="#3A4047"/>' + hi("M123 38 Q126 35 130 34.4", 2.2, .95),
+      say: ["ModuPro Silver! Mirror up. Light on the tooth.", "The head mirror: the first headlight. No batteries.", "Mirror, explorer, probe. Say it with me."]
+    },
+    "rank-modu-gold-outfit": {
+      note: "A gold crown set with rubies, a red velvet cape and an ermine collar",
+      back: cape("#B5382E", "#8E2A22"),
+      face: p("M42 112 Q100 140 158 112 L160 126 Q100 158 40 126 Z", "#FFFDF6", O3) + spots([[56, 122], [74, 132], [94, 138], [114, 138], [134, 132], [150, 122]], "#2B2230", 1.8),
+      top: p("M60 46 L56 6 L74 24 L86 -6 L100 18 L114 -6 L126 24 L144 6 L140 46 Q100 36 60 46 Z", GD.c) + '<path d="M126 24 L144 6 L140 46 Q132 44 124 43 Z" fill="' + GD.s + '"/>' +
+        p("M58 36 Q100 26 142 36 L141 48 Q100 38 59 48 Z", GD.s, O3) + gem(100, 39, 11, 11, ["#E0484A", "#9C2A22"]) + gem(76, 41, 8, 8, ["#3FA7E0", "#2378B0"]) + gem(124, 41, 8, 8, ["#3FA7E0", "#2378B0"]) +
+        dot(56, 6, 3.4, GD.h) + dot(86, -6, 3.4, GD.h) + dot(114, -6, 3.4, GD.h) + dot(144, 6, 3.4, GD.h) + hi("M66 30 L64 12", 2.6, .7),
+      say: ["ModuPro Gold! A crown on a tooth. The other kind of crown.", "Long live the molars.", "A full gold crown takes less tooth away than most crowns. Royalty is efficient."]
+    },
+    "rank-modu-diamond-outfit": {
+      note: "A clear crystal face shield on a band, and a big diamond bur held up in his hand",
+      /* the bur stands up from his right hand: a steel shank with its latch notch, a gold ring, and a tapered head of diamond grit */
+      face: line("M172 150 L172 108", INK, 10) + line("M172 150 L172 108", STEEL.c, 6) + line("M170 146 V114", WHITE, 1.6) +
+        p("M167.6 142 h8.8 v6 h-8.8 z", STEEL.s, thin) + p("M165 104 h14 v8 h-14 z", GD.c, O3) + line("M167 106.6 h10", GD.h, 1.4) +
+        p("M164 104 L166 56 Q172 44 178 56 L180 104 Z", DI.c, O3) + '<path d="M172 46 Q178 50 178 56 L180 104 L173 104 Z" fill="' + DI.s + '" opacity=".6"/>' +
+        spots([[169, 98, 1.4], [175, 92, 1.3], [168, 86, 1.4], [174, 80, 1.3], [169, 72, 1.3], [174, 64, 1.2], [171, 92, 1], [176, 100, 1.1], [171, 58, 1]], WHITE) +
+        hi("M168 96 L169 62", 2, .7) + star4(184, 52, 5, WHITE) + star4(160, 70, 3.4, WHITE),
+      /* a headband with a diamond, and a clear shield hanging from it in front of his face, its edge and shine showing it's there */
+      top: '<path d="M44 58 Q100 42 156 58 L160 104 Q158 120 140 122 L60 122 Q42 120 40 104 Z" fill="#BFE9FF" fill-opacity=".28"/>' +
+        '<path d="M44 58 Q100 42 156 58 L160 104 Q158 120 140 122 L60 122 Q42 120 40 104 Z" fill="none" stroke="' + DI.s + '" stroke-width="2.6"/>' +
+        hi("M50 70 L46 110", 3.4, .85) + hi("M58 66 L56 82", 2.4, .7) + hi("M146 92 L148 110", 2.6, .6) +
+        p("M40 50 Q100 32 160 50 L160 60 Q100 42 40 60 Z", "#3A4658", O3) + line("M44 52 Q100 35 156 52", DI.c, 1.6) +
+        dot(40, 55, 3.4, SV.s) + dot(160, 55, 3.4, SV.s) + gem(100, 44, 13, 12, [DI.c, DI.s]) + star4(124, 40, 3.6, WHITE) + star4(150, 76, 4.4, WHITE),
+      say: ["ModuPro Diamond! Shield down, burs ready.", "Diamond burs: the sparkliest way to prep a tooth.", "Face shield on. Aerosols, not today."]
+    },
+    "rank-modu-dark-outfit": {
+      note: "A cape swirling with a pink and teal nebula, and a little ringed planet circling over his head",
+      /* the nebula's clouds sit on the cape's edges, where it shows beside him */
+      back: cape("#1B1240", "#120A2A") + '<path d="M3 200 Q8 168 26 160 Q42 172 36 196 Q22 212 3 200 Z M197 200 Q192 168 174 160 Q158 172 164 196 Q178 212 197 200 Z" fill="' + NEB[0] + '" opacity=".55"/>' +
+        '<path d="M14 132 Q22 112 38 108 Q46 124 36 142 Q22 148 14 132 Z M186 132 Q178 112 162 108 Q154 124 164 142 Q178 148 186 132 Z" fill="' + NEB[1] + '" opacity=".45"/>' +
+        '<path d="M8 176 Q20 164 34 172 Q26 186 10 186 Z M192 176 Q180 164 166 172 Q174 186 190 186 Z" fill="' + NEB[2] + '" opacity=".5"/>' + cloakStars([[18, 150, 4.4], [24, 190, 3, NEB[1]], [182, 150, 4.4, DM.h], [180, 194, 3.4], [30, 120, 2.6], [170, 122, 2.6, NEB[1]]]),
+      face: '<circle cx="100" cy="132" r="7.4" fill="' + NEB[0] + '" ' + O3 + "/>" + star4(100, 132, 4.4, WHITE),
+      top: '<g transform="rotate(-14 100 8)"><path d="M70 8 A30 8 0 0 1 130 8" fill="none" stroke="' + INK + '" stroke-width="6"/><path d="M70 8 A30 8 0 0 1 130 8" fill="none" stroke="' + K.dmTeal + '" stroke-width="3"/>' +
+        '<circle cx="100" cy="8" r="15" fill="' + DM.v + '" ' + O3 + '/><path d="M90 0 Q104 -2 112 8 Q100 6 88 10 Z" fill="' + NEB[2] + '" opacity=".8"/><path d="M88 14 Q100 18 112 14" fill="none" stroke="' + DM.s + '" stroke-width="2"/>' +
+        '<path d="M70 8 A30 8 0 0 0 130 8" fill="none" stroke="' + INK + '" stroke-width="6"/><path d="M70 8 A30 8 0 0 0 130 8" fill="none" stroke="' + K.dmTeal + '" stroke-width="3"/></g>' +
+        '<circle cx="140" cy="22" r="3.4" fill="' + NEB[1] + '" ' + O2 + "/>" + star4(62, 0, 3.4, WHITE) + star4(134, -12, 2.6, NEB[0]),
+      say: ["ModuPro Dark Matter! Two journeys down.", "I have my own planet now. It's mostly enamel.", "In a nebula, stars are born. In the sim lab, dentists."]
+    },
+    /* the Loupes: everything keeps off his face and above the loupes' headlight */
+    "rank-loupes-stone-outfit": {
+      note: "A stone-gray explorer's pith helmet and a red neckerchief",
+      /* the neckerchief ties below the mouth */
+      face: p("M52 112 Q100 134 148 112 L146 124 Q100 146 54 124 Z", "#D9483B", O3) + p("M95 132 L85 154 L100 146 L115 154 L105 132 Z", "#B5382E", O2) + '<circle cx="100" cy="133" r="4.4" fill="#B5382E" ' + O2 + "/>",
+      top: '<ellipse cx="100" cy="42" rx="68" ry="10" fill="' + ST.s + '" ' + O4 + "/>" +
+        p("M54 42 C50 8 74 -10 100 -10 C126 -10 150 8 146 42 Q100 50 54 42 Z", ST.c) + '<path d="M122 -6 C142 4 150 22 146 42 Q138 45 128 46 C134 26 132 8 122 -6 Z" fill="' + ST.s + '"/>' +
+        p("M55 32 Q100 42 145 32 L146 42 Q100 50 54 42 Z", "#6B5A48", O3) + line("M100 -10 V30", ST.s, 2) + dot(100, -10, 3.4, ST.h) + hi("M64 22 Q68 4 86 -4", 3, .45),
+      say: ["Loupes Stone! Every expedition starts at the bottom.", "Exploring the posterior. Bring a light.", "Pith helmet on. The jungle is the third molar region."]
+    },
+    "rank-loupes-antique-outfit": {
+      note: "A navigator's tricorn with brass trim, and a brass spyglass",
+      back: line("M166 132 L192 74", INK, 11) + line("M166 132 L192 74", BR.c, 7) + line("M178 106 L192 74", INK, 13) + line("M178 106 L192 74", BR.s, 9) + line("M168 126 L174 112", BR.h, 2),
+      top: p("M30 44 Q60 30 100 34 Q140 30 170 44 Q150 2 120 10 Q100 -10 80 10 Q50 2 30 44 Z", "#2E3A5C") + '<path d="M120 10 Q150 2 170 44 Q156 38 140 36 Q140 18 120 10 Z" fill="#1F2840"/>' +
+        line("M32 42 Q60 28 100 32 Q140 28 168 42", BR.c, 3) + p("M30 44 Q60 30 100 34 Q140 30 170 44 Q150 2 120 10 Q100 -10 80 10 Q50 2 30 44 Z", "none") + dot(100, 22, 4.6, BR.h) + line("M96 22 h8 M100 18 v8", BR.s, 1.4),
+      say: ["Loupes Antique! Land ho. Or is that a molar?", "A spyglass sees far. Loupes see close. I've got both.", "Navigating by the stars and the tooth chart."]
+    },
+    "rank-loupes-bronze-outfit": {
+      note: "A lamplighter's flat cap with a bronze button, and a bronze lantern",
+      /* the lantern hangs from his hand, in front of him */
+      face: line("M31 114 V126", INK, 2.4) + p("M24 133 Q31 120 38 133", "none", O3) + p("M18 132 L44 132 L42 138 L20 138 Z", BZ.c, O3) + p("M21 138 L41 138 L39 160 L23 160 Z", "#FFE48A", O3) +
+        line("M27 139 V159 M35 139 V159", BZ.s, 2.2) + '<path d="M31 144 q-4 6 0 12 q4 -6 0 -12 Z" fill="#F28C28"/>' + p("M20 160 L42 160 L44 166 L18 166 Z", BZ.c, O3) + dot(31, 132, 1.8, BZ.h),
+      /* a puffy flat cap, its short brim at the front stopping above the headlight */
+      top: p("M38 44 C30 16 66 -2 100 -2 C134 -2 170 16 162 44 Q100 30 38 44 Z", "#9C5C28") + '<path d="M126 2 C152 10 168 26 162 44 Q152 41 142 39 C146 24 140 10 126 2 Z" fill="#7A4520"/>' +
+        line("M58 30 Q100 14 142 28 M76 6 Q92 16 96 34", "#7A4520", 1.6) + p("M66 38 Q100 28 134 38 Q130 48.5 100 48.5 Q70 48.5 66 38 Z", "#7A4520", O3) + line("M74 41 Q100 35 126 41", "#9C5C28", 1.4) +
+        dot(100, 0, 4, BZ.h) + hi("M48 30 Q56 16 74 8", 2.6, .35),
+      say: ["Loupes Bronze! Lamps lit, street by street. Tooth by tooth.", "A lantern for the dark corners of the mouth.", "Light first, then look. That's the loupes' rule."]
+    },
+    "rank-loupes-silver-outfit": {
+      note: "A silver-striped bobble hat and silver binoculars on a strap",
+      /* the strap runs from behind his neck to binoculars resting on the gums, well below the mouth */
+      face: line("M50 118 Q66 146 80 152 M150 118 Q134 146 120 152", INK, 4) + line("M50 118 Q66 146 80 152 M150 118 Q134 146 120 152", "#3F7EB8", 2.2) +
+        p("M72 144 Q72 138 80 138 L94 138 Q98 138 98 144 L98 168 Q98 174 90 174 L78 174 Q70 174 70 168 Z", SV.c, O3) +
+        p("M102 144 Q102 138 106 138 L120 138 Q128 138 128 144 L130 168 Q130 174 122 174 L110 174 Q102 174 102 168 Z", SV.c, O3) +
+        '<path d="M118 140 L120 138 Q128 138 128 144 L130 168 Q130 174 122 174 L120 174 Z" fill="' + SV.s + '"/>' +
+        p("M96 148 h8 v14 h-8 z", "#3A4047", O2) + dot(100, 145, 3, SV.h) +
+        p("M71 160 h28 v14 h-28 z M101 160 h29 v14 h-29 z", "#3A4047", O2) +
+        '<circle cx="85" cy="167" r="5" fill="#9FD8F0" ' + O2 + '/><circle cx="115.5" cy="167" r="5" fill="#9FD8F0" ' + O2 + "/>" + hi("M83 165 l2 -1.4", 1.6, .95) + hi("M113.5 165 l2 -1.4", 1.6, .95) + hi("M76 144 v10", 2, .8),
+      top: p("M42 50 C38 14 68 -4 100 -4 C132 -4 162 14 158 50 Q100 40 42 50 Z", SV.c) + '<path d="M126 0 C150 10 162 28 158 50 Q150 47 140 46 C144 30 138 12 126 0 Z" fill="' + SV.s + '"/>' +
+        line("M48 30 Q100 14 152 30", "#3F7EB8", 5) + line("M44 42 Q100 28 156 42", "#3F7EB8", 5) + p("M42 50 Q100 40 158 50 L158 60 Q100 48 42 60 Z", "#E4E9EE", O3) +
+        line("M54 52 v6 M70 49 v6 M86 47 v6 M102 46 v6 M118 47 v6 M134 49 v6 M150 52 v6", SV.s, 1.4) + '<circle cx="100" cy="-10" r="11" fill="#FFFFFF" ' + O3 + "/>" + spots([[96, -14], [104, -8], [98, -4], [106, -14]], SV.s, 1.4),
+      say: ["Loupes Silver! Binoculars for far, loupes for near.", "Bobble hat on. Ready for a long clinic day.", "I can spot a missed margin from across the room."]
+    },
+    "rank-loupes-gold-outfit": {
+      note: "A crown of golden sun rays, and a gold sash with a sun on it",
+      /* a wide pageant sash across the gums, from his left shoulder to his right hip, with a sun medallion */
+      face: p("M40 122 L54 112 L164 168 L156 186 Z", GD.c, O3) + '<path d="M116 150 L164 168 L156 186 L110 162 Z" fill="' + GD.s + '"/>' + p("M40 122 L54 112 L164 168 L156 186 Z", "none", O3) +
+        line("M48 120 L160 176", GD.h, 1.8) +
+        (function(){ var s = "", i, a; for (i = 0; i < 12; i++){ a = i * 30 * Math.PI / 180; s += p("M" + f(104 + Math.cos(a - .2) * 9) + " " + f(152 + Math.sin(a - .2) * 9) + " L" + f(104 + Math.cos(a) * 16) + " " + f(152 + Math.sin(a) * 16) + " L" + f(104 + Math.cos(a + .2) * 9) + " " + f(152 + Math.sin(a + .2) * 9) + " Z", "#F28C28", thin); } return s; })() +
+        '<circle cx="104" cy="152" r="10" fill="' + GD.c + '" ' + O3 + '/><circle cx="104" cy="152" r="5" fill="#F28C28"/>' + hi("M99 147 l3 -2", 1.8, .9),
+      /* long and short rays fanning from behind a gold band, all above the loupes' headlight */
+      top: (function(){ var s = "", i, a, L; for (i = 0; i < 11; i++){ a = (-155 + i * 13) * Math.PI / 180; L = i % 2 ? 60 : 74;
+          s += p("M" + f(100 + Math.cos(a - .075) * 44) + " " + f(52 + Math.sin(a - .075) * 44) + " L" + f(100 + Math.cos(a) * L) + " " + f(52 + Math.sin(a) * L) + " L" + f(100 + Math.cos(a + .075) * 44) + " " + f(52 + Math.sin(a + .075) * 44) + " Z", i % 2 ? GD.h : GD.c, O2); }
+        return s; })() + p("M44 42 Q100 22 156 42 L156 54 Q100 34 44 54 Z", GD.c, O3) + '<path d="M128 30 Q144 34 156 42 L156 54 Q146 48 130 44 Z" fill="' + GD.s + '"/>' + p("M44 42 Q100 22 156 42 L156 54 Q100 34 44 54 Z", "none", O3) +
+        line("M50 44 Q100 26 150 44", GD.h, 1.6) + '<circle cx="100" cy="36" r="7.4" fill="#F28C28" ' + O2 + "/>" + hi("M96 33 l3 -2", 1.6, .9),
+      say: ["Loupes Gold! I'm practically a light source now.", "Good light, good loupes, good margins.", "Sun's out, loupes on."]
+    },
+    "rank-loupes-diamond-outfit": {
+      note: "A cape of crystal facets with a rainbow along its hem, and a prism brooch",
+      back: (function(){ var RB = ["#E0484A", "#F28C28", "#F2C230", "#5E8A3A", "#3FA7E0", "#7A3CFF"], s = cape(DI.c, DI.s), i;
+        for (i = 0; i < 6; i++){ var dx = 4 + i * 3.6; s += '<path d="M' + (34 + dx) + " 96 C" + (20 + dx) + " 128 " + (6 + dx) + " 168 " + (3 + dx) + " 208 M" + (166 - dx) + " 96 C" + (180 - dx) + " 128 " + (194 - dx) + " 168 " + (197 - dx) + ' 208" fill="none" stroke="' + RB[i] + '" stroke-width="3.6"/>'; }
+        return s + line("M30 110 L52 140 L24 168 M170 110 L148 140 L176 168 M52 140 L44 196 M148 140 L156 196", "#5BB4D9", 1.6) + p(CAPE, "none") + star4(20, 130, 5, WHITE) + star4(182, 150, 4.4, WHITE); })(),
+      face: p("M100 126 L112 146 L88 146 Z", DI.c, O3) + '<path d="M100 126 L112 146 L100 146 Z" fill="' + DI.s + '"/>' + p("M100 126 L112 146 L88 146 Z", "none", O3) + line("M112 142 l10 4 M112 144 l9 7", "#F2C230", 1.6) + line("M112 146 l7 9", "#7A3CFF", 1.6),
+      say: ["Loupes Diamond! Every color, all at once.", "White light in, rainbow out. Very refracting of me.", "Diamonds bend light more than glass. So do I."]
+    },
+    "rank-loupes-dark-outfit": {
+      note: "A violet robe drawn with teal constellations, and a silver crescent moon on a circlet",
+      back: cape("#2A0F5C", "#1B0840") + (function(){ var C = [[[22, 128], [36, 150], [28, 176], [46, 196]], [[176, 120], [166, 148], [184, 172]], [[150, 196], [168, 206], [184, 196]]], s = "";
+        C.forEach(function(c){ s += '<path d="M' + c.map(function(q){ return q.join(" "); }).join(" L") + '" fill="none" stroke="' + K.dmTeal + '" stroke-width="1.4" opacity=".8"/>'; c.forEach(function(q){ s += star4(q[0], q[1], 3.2, WHITE); }); }); return s; })(),
+      face: p("M44 116 Q100 140 156 116 L158 126 Q100 154 42 126 Z", DM.c, O3) + cloakStars([[64, 126, 2.6], [100, 136, 3.4, DM.teal], [136, 126, 2.6]]),
+      top: line("M40 46 Q100 26 160 46", INK, 6) + line("M40 46 Q100 26 160 46", SV.c, 3) +
+        p("M100 2 A16 16 0 1 0 116 24 A12 12 0 1 1 100 2 Z", SV.c, O3) + hi("M92 10 Q88 16 90 22", 2, .9) + star4(124, 6, 3.4, DM.teal) + star4(76, 14, 2.6, WHITE),
+      say: ["Loupes Dark Matter. Every journey, finished.", "The handpiece, the ModuPro, the loupes. And now the stars.", "Three journeys. One tooth. Very well studied."]
+    }
+  };
+  Object.keys(laterOutfits).forEach(function(k){ outfits[k] = laterOutfits[k]; });
 
   return { k: "ranks", yard: yard, outfits: outfits };
 },
@@ -10486,5 +11127,8239 @@ function pack(T){
   };
 
   return { k: "rockshow", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the railroad set: tools/figures/site/packs/railroad.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK;
+  var p = T.p, O2 = T.O2, O3 = T.O3, O4 = T.O4, onY = T.onY, onX = T.onX, rectUV = T.rectUV;
+  function hex(c){ return [1, 3, 5].map(function(i){ return parseInt(c.substr(i, 2), 16); }); }
+  function mix(a, b, t){ var x = hex(a), y = hex(b); return "#" + x.map(function(v, i){ return ("0" + Math.round(v + (y[i] - v) * t).toString(16)).slice(-2); }).join(""); }
+  function f2(n){ return Math.round(n * 100) / 100; }
+  function lerp2(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+  function lerp3(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  /* points round a circle in a wall's plane: on a wall turned left (y = Y, u along x) or turned right (x = X, u along y),
+     v up; angles in degrees, 0 along u, 90 straight up */
+  function ringY(Y, uc, vc, r, n, a0, a1){
+    var out = []; n = n || 20; a0 = a0 == null ? 0 : a0; a1 = a1 == null ? 360 : a1;
+    for (var i = 0; i <= n; i++){ var a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; out.push([uc + Math.cos(a) * r, Y, vc + Math.sin(a) * r]); }
+    return out;
+  }
+  function ringX(X, uc, vc, r, n, a0, a1){ return ringY(0, uc, vc, r, n, a0, a1).map(function(q){ return [X, q[0], q[2]]; }); }
+  function hull(pts){
+    pts = pts.slice().sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; });
+    var cr = function(o, a, b){ return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }, lo = [], hi = [], i;
+    for (i = 0; i < pts.length; i++){ while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], pts[i]) <= 0) lo.pop(); lo.push(pts[i]); }
+    for (i = pts.length - 1; i >= 0; i--){ while (hi.length >= 2 && cr(hi[hi.length - 2], hi[hi.length - 1], pts[i]) <= 0) hi.pop(); hi.push(pts[i]); }
+    return lo.slice(0, -1).concat(hi.slice(0, -1));
+  }
+  /* a stroke in a color with an ink edge */
+  function inked(d, w, c){ return L(d, w + 2.2) + L(d, w, c); }
+  /* outline-then-fill: every shape stroked in ink first, then filled on top, so overlapping parts share one outline */
+  function sil(shapes, ink, sw){
+    var a = "", b = "";
+    shapes.forEach(function(q){ a += '<path d="' + q[0] + '" fill="' + ink + '" stroke="' + ink + '" stroke-width="' + f(sw * 2) + '"/>'; b += F(q[0], q[1]); });
+    return a + b;
+  }
+  var GOLD = ["#F2C94C", "#C9971C", "#FFF0B3"];
+
+  /* ------------------------------------------------------------------ the home: a train depot ------------------------ */
+  var SIDING = { c: "#F4D88E", s: "#D9B767" }, TRIM = ["#9A5E38", "#77442A", "#C08452"], DOORC = "#3E7058";
+  var ROOF = ["#7D978A", "#66806F", "#536B5F"], SNOWR = ["#F7FBFF", "#E3EDF6", "#CCDCEA"];
+  /* a carved knee bracket under the eaves: a post on the wall with a drop at its foot, a curved brace out to the eave.
+     face "y": on the front wall, at x = a, from the wall (y = wall) out to y = out; face "x": on the side, at y = a */
+  function bracket(face, a, wall, out, z0, z1){
+    var q = face === "y" ? function(t, z){ return P(a, wall + (out - wall) * t, z); } : function(t, z){ return P(wall + (out - wall) * t, a, z); };
+    var b0 = q(.05, z0), b1 = q(.05, z1), s0 = q(.05, z0 + .32), c0 = q(.32, z1 - .5), e = q(.96, z1 - .08);
+    return inked(T.seg(b0, b1), 1.9, TRIM[0]) + inked("M" + f(s0[0]) + " " + f(s0[1]) + " Q" + f(c0[0]) + " " + f(c0[1]) + " " + f(e[0]) + " " + f(e[1]), 1.7, TRIM[0]) + circ(b0[0], b0[1] + 1.2, 1.5, TRIM[2], .8);
+  }
+  var homes = {
+    "train-depot": {
+      note: "A little wooden depot: deep eaves on carved brackets, a platform along the front and side, the ticket office's bay window, a station clock in the gable and a gold tooth on its peak",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the ridge", paint: "Siding paint" },
+      door: [5.5, 8.5], brush: [7.6, 9.2], statue: [3.15, 9.6], spots: { door: [6.45, 10.3] }, h: 8.0,
+      eaves: [[1.75, 8.85, 3.5], [9.25, 8.85, 3.5]], foot: [2.2, 3.3, 9.4, 9.0], base: [[2.2, 9.0], [9.4, 9.0], [9.4, 3.3]], block: [2.0, 3.0, 9.6, 9.2],
+      draw: function(o){
+        var u = o.up || {}, n = o.night, sn = o.snow, pt = o.paint && o.paint !== "cream" && T.PAINTS[o.paint], sd = pt ? { c: pt.c, s: pt.s } : SIDING, s = "", lights = "", i, w;
+        var x0 = 2.4, x1 = 8.6, y0 = 3.6, y1 = 8.2, zw = 3.75, zp = .3, ov = .65, ze = 3.6, zr = 5.9;
+        var ex0 = x0 - ov, ex1 = x1 + ov, ey0 = y0 - ov, ey1 = y1 + ov, ym = (ey0 + ey1) / 2, hf = (ey1 - ey0) / 2, rx0 = ex0 + hf, rx1 = ex1 - hf, sl = (zr - ze) / hf;
+        var rf = sn ? SNOWR : ROOF, low = mix(sd.c, sd.s, .5), lowS = mix(sd.s, "#7A5A34", .22), mid = mix(sd.c, sd.s, .5);
+        var wy = function(a, b, c, d){ return D(onY(y1, rectUV(a, b, c, d))); }, wx = function(a, b, c, d){ return D(onX(x1, rectUV(a, b, c, d))); };
+        var lineY = function(list){ return D(onY(y1, list), true); }, lineX = function(list){ return D(onX(x1, list), true); };
+        /* the walls: board and batten over a rail, plain boards below it */
+        s += FO(wy(x0, x1, 0, zw), sd.c) + FO(wx(y0, y1, 0, zw), sd.s);
+        s += F(wy(x0, x1, 0, 1.05), low) + F(wx(y0, y1, 0, 1.05), lowS);
+        var bt = "", bx, by;
+        for (bx = x0 + .31; bx < x1 - .1; bx += .31) bt += lineY([[bx, 1.12], [bx, zw]]);
+        for (by = y0 + .31; by < y1 - .1; by += .31) bt += lineX([[by, 1.12], [by, zw]]);
+        bt += lineY([[x0, .55], [x1, .55]]) + lineY([[x0, .8], [x1, .8]]) + lineX([[y0, .55], [y1, .55]]) + lineX([[y0, .8], [y1, .8]]);
+        s += L(bt, .7, INK, .22);
+        s += FO(wy(x0, x1, .98, 1.12), TRIM[2], 1) + FO(wx(y0, y1, .98, 1.12), TRIM[0], 1);
+        /* the waiting room's window, left of the door */
+        s += FO(wy(2.92, 4.18, 1.26, 2.58), TRIM[0], 1.3);
+        w = T.win("y", y1, 3.04, 4.06, 1.36, 2.48, { night: n }); s += w.s; lights += w.lights;
+        /* the door: green, glass in its upper half, in a brown frame */
+        s += FO(wy(4.86, 6.14, zp, 2.62), TRIM[0], 1.4) + FO(wy(5.0, 6.0, zp, 2.5), DOORC, 1.3);
+        var dg = wy(5.14, 5.86, 1.5, 2.36);
+        s += FO(dg, n ? K.lit : K.glassDay, 1.1) + L(lineY([[5.5, 1.5], [5.5, 2.36]]), .9) + L(wy(5.14, 5.86, .5, 1.32), .9, INK, .45);
+        var kn = P(5.86, y1, 1.3); s += circ(kn[0], kn[1], 1.1, K.gold, .7);
+        if (n){ var dc = P(5.5, y1, 1.9); lights += T.glowAt(dc[0], dc[1], 9) + FO(dg, K.lit, 1.1); }
+        /* the side: a freight door on its rail, the station's sign board over it (a tooth between two wheels), a window */
+        s += FO(wx(3.98, 5.92, zp, 2.18), TRIM[1], 1.4) + FO(wx(4.1, 5.8, zp, 2.08), TRIM[0], 1.2);
+        var pl = ""; for (var py = 4.38; py < 5.8; py += .28) pl += lineX([[py, zp + .05], [py, 2.03]]);
+        s += L(pl, .7, INK, .3) + inked(lineX([[4.16, .42], [5.74, 2.0]]) + lineX([[4.16, 2.0], [5.74, .42]]), 1.2, K.woodLight) + inked(lineX([[3.85, 2.26], [6.3, 2.26]]), 1.1, "#5A5560");
+        s += FO(wx(4.0, 5.9, 2.36, 2.74), "#FFF3D6", 1.2) + L(wx(4.08, 5.82, 2.42, 2.68), .8, TRIM[1]);
+        var sg = P(x1, 4.95, 2.55); s += T.tinyTooth(sg[0], sg[1] + .4, .5, "#FFFFFF");
+        [4.42, 5.48].forEach(function(yy){ s += FO(D(ringX(x1, yy, 2.55, .11, 12)), TRIM[1], .8); });
+        s += FO(wx(6.5, 7.7, 1.26, 2.58), TRIM[1], 1.3);
+        w = T.win("x", x1, 6.62, 7.58, 1.36, 2.48, { night: n }); s += w.s; lights += w.lights;
+        s += inked(D([[x1, y1, 0], [x1, y1, zw]], true), 1.8, TRIM[0]);
+        /* the platform along the front and the side: its boards, a yellow edge, a step at the door */
+        var wood = sn ? ["#EEF3F8", "#C9B49A", "#A08C72"] : [K.woodLight, K.wood, K.woodShade];
+        s += FO(D(onY(9.0, rectUV(2.2, 9.4, 0, zp))), wood[1], 1.3) + FO(D(onX(9.4, rectUV(3.3, 9.0, 0, zp))), wood[2], 1.3);
+        s += FO(D([[2.2, y1, zp], [2.2, 9.0, zp], [9.4, 9.0, zp], [9.4, 3.3, zp], [x1, 3.3, zp], [x1, y1, zp]]), wood[0], 1.4);
+        var bd = "", dd;
+        for (dd = 2.55; dd < 9.3; dd += .42) bd += D([[dd, y1, zp], [dd, 9.0, zp]], true);
+        for (dd = 3.65; dd < y1; dd += .42) bd += D([[x1, dd, zp], [9.4, dd, zp]], true);
+        s += L(bd, .7, INK, .3) + L(D([[2.2, 8.9, zp], [9.3, 8.9, zp], [9.3, 3.3, zp]], true), 1.3, sn ? "#C9D9E6" : "#F2C94C");
+        s += box(4.85, 9.0, 0, 1.3, .36, .16, { top: wood[0], left: wood[1], right: wood[2] }, { sw: 1.3, si: .9 });
+        /* the ticket office's bay window, right of the door (clear of the toothbrush in front of it) */
+        var bay = [[6.75, y1], [7.25, 8.58], [7.95, 8.58], [8.45, y1]], bz = 2.52;
+        var bq = function(a, b, z0, z1){ return D([[a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1]]); };
+        for (i = 0; i < 3; i++){
+          var a = bay[i], b = bay[i + 1], sh = i === 2, g0 = lerp2(a, b, .15), g1 = lerp2(a, b, .85), gm = lerp2(a, b, .5), gl = bq(g0, g1, 1.34, 2.34);
+          var bars = D([[gm[0], gm[1], 1.34], [gm[0], gm[1], 2.34]], true) + D([[g0[0], g0[1], 1.84], [g1[0], g1[1], 1.84]], true);
+          s += FO(bq(a, b, zp, bz), sh ? mid : sd.c, 1.3) + F(bq(a, b, zp, 1.05), sh ? lowS : low) + FO(bq(a, b, .98, 1.12), sh ? TRIM[0] : TRIM[2], .9);
+          s += FO(bq(lerp2(a, b, .07), lerp2(a, b, .93), 1.26, 2.42), sh ? TRIM[1] : TRIM[0], 1) + FO(gl, n ? K.lit : sh ? K.glass : K.glassDay, 1) + L(bars, .9);
+          if (!n && !sh) s += T.HI(D([lerp3([g0[0], g0[1], 2.2], [g1[0], g1[1], 2.2], .1), lerp3([g0[0], g0[1], 1.9], [g1[0], g1[1], 1.9], .3)], true), 1.2);
+          if (n) lights += FO(gl, K.lit, 1) + L(bars, .9);
+        }
+        if (n){ var bc = P(7.6, 8.58, 1.8); lights = T.glowAt(bc[0], bc[1], 13) + lights; }
+        var cap = [[6.66, y1], [7.22, 8.66], [7.98, 8.66], [8.54, y1]];
+        for (i = 0; i < 3; i++) s += FO(bq(cap[i], cap[i + 1], bz, bz + .14), i === 2 ? TRIM[1] : TRIM[0], 1.1);
+        s += FO(D(cap.map(function(q){ return [q[0], q[1], bz + .14]; })), sn ? "#FFFFFF" : TRIM[2], 1.1);
+        /* the brackets under the eaves */
+        [2.62, 4.5, 6.45, 8.5].forEach(function(xx){ s += bracket("y", xx, y1, ey1, 2.45, ze); });
+        [3.82, 6.22, 7.98].forEach(function(yy){ s += bracket("x", yy, x1, ex1, 2.45, ze); });
+        /* a baggage cart on the side platform: a trunk and a suitcase */
+        s += FO(D(ringX(9.36, 6.86, .46, .15, 12)), "#3B3A46", 1) + FO(D(ringX(9.36, 7.62, .46, .15, 12)), "#3B3A46", 1);
+        s += inked(D([[9.08, 6.62, .66], [9.08, 6.2, 1.3]], true), 1.1, K.wood);
+        s += box(8.8, 6.62, .58, .56, 1.2, .08, { top: K.woodLight, left: K.wood, right: K.woodShade }, { sw: 1.2, si: .7 });
+        s += box(8.86, 6.68, .66, .44, .64, .44, { top: "#B98252", left: "#9C6A3E", right: "#7E5230" }, { sw: 1.3, si: .8 });
+        s += L(D([[9.3, 6.86, .66], [9.3, 6.86, 1.1], [8.86, 6.86, 1.1]], true) + D([[9.3, 7.14, .66], [9.3, 7.14, 1.1], [8.86, 7.14, 1.1]], true), 1.1, K.gold);
+        s += box(8.9, 7.4, .66, .38, .38, .3, { top: "#8FC0E6", left: "#6A9FCC", right: "#4D7FAE" }, { sw: 1.2, si: .7 });
+        if (sn) s += ell.apply(null, P(9.08, 7.0, 1.12).concat([4, 1.4, "#FFFFFF", 0]));
+        /* the platform lamp at the far end */
+        var lb = P(9.05, 3.66, zp), lt = P(9.05, 3.66, 2.4), lx = lt[0], ly = lt[1], lg = "M" + f(lx - 2.6) + " " + f(ly) + " h5.2 l1 -6.2 h-7.2 z";
+        s += inked(T.seg(lb, lt), 1.8, "#3E5B4E") + ell(lb[0], lb[1], 2.4, 1.2, "#3E5B4E", .9);
+        s += FO(lg, n ? K.lit : "#FFF3C4", 1.1) + L("M" + f(lx) + " " + f(ly) + " v-6.2", .8, INK, .6) + FO("M" + f(lx - 4.4) + " " + f(ly - 6.2) + " h8.8 l-4.4 -3.2 z", "#3E5B4E", 1.1) + circ(lx, ly - 10.2, 1.1, "#3E5B4E", .8);
+        if (n) lights += T.glowAt(lx, ly - 3, 13) + FO(lg, K.litHot, 1.1);
+        /* the hipped roof: the far slopes show past the ridge, as a roof lower than 45 degrees does */
+        s += FO(D([[ex0, ey0, ze], [ex1, ey0, ze], [rx1, ym, zr], [rx0, ym, zr]]), rf[1], 1.6) + FO(D([[ex0, ey0, ze], [rx0, ym, zr], [ex0, ey1, ze]]), rf[1], 1.6);
+        /* the brick chimney for the waiting room's stove, on the far slope */
+        s += box(5.5, 4.05, 4.1, .5, .5, 2.3, { top: "#8E4A3A", left: "#C4614A", right: "#A04E3C" });
+        var bk = ""; [4.7, 5.1, 5.5, 5.9].forEach(function(zz, k){ bk += D([[5.5, 4.55, zz], [6.0, 4.55, zz]], true) + D([[5.75 + (k % 2 ? .12 : -.1), 4.55, zz], [5.75 + (k % 2 ? .12 : -.1), 4.55, zz + .4]], true) + D([[6.0, 4.05, zz], [6.0, 4.55, zz]], true); });
+        s += L(bk, .8, "#7E3A2E", .8);
+        s += box(5.42, 3.97, 6.4, .66, .66, .14, { top: sn ? "#FFFFFF" : "#59647A", left: "#8E98A3", right: "#6E7884" }, { sw: 1.4, si: .9 });
+        var ct = P(5.75, 4.3, 6.54); s += T.smoke(ct[0], ct[1] - 5);
+        /* the near slopes, coursed; the ridge and the hips capped; the fascia */
+        var crs = "", tt, zz, aa;
+        s += FO(D([[ex0, ey1, ze], [ex1, ey1, ze], [rx1, ym, zr], [rx0, ym, zr]]), rf[0], 1.6) + FO(D([[ex1, ey0, ze], [ex1, ey1, ze], [rx1, ym, zr]]), rf[2], 1.6);
+        for (i = 1; i < 5; i++){ tt = i / 5; zz = ze + (zr - ze) * tt; aa = hf * tt; crs += D([[ex0 + aa, ey1 - aa, zz], [ex1 - aa, ey1 - aa, zz]], true) + D([[ex1 - aa, ey0 + aa, zz], [ex1 - aa, ey1 - aa, zz]], true); }
+        s += L(crs, .8, INK, .3);
+        if (!sn) s += T.HI(D([[ex0 + 1.0, ey1 - .2, ze + .16], [rx0 - .2, ym + .9, zr - .6]], true), 1.6);
+        var rc = D([[ex0, ey1, ze], [rx0, ym, zr], [rx1, ym, zr], [ex1, ey1, ze]], true) + D([[rx1, ym, zr], [ex1, ey0, ze]], true);
+        s += L(rc, 3.4) + L(rc, 1.5, sn ? "#FFFFFF" : TRIM[2]);
+        s += FO(D([[ex0, ey1, ze], [ex1, ey1, ze], [ex1, ey1, ze - .18], [ex0, ey1, ze - .18]]), TRIM[0], 1.2) + FO(D([[ex1, ey0, ze], [ex1, ey1, ze], [ex1, ey1, ze - .18], [ex1, ey0, ze - .18]]), TRIM[1], 1.2);
+        /* the front gable over the door: the station clock in it (ticks, no numerals), a gold tooth on its peak */
+        /* a cross gable, a little steeper than 45 degrees so its far slope stays hidden: its near slope runs back from the
+           gable to where its ridge meets the main roof, and the valley between them is a plain line (only ridges are capped) */
+        var Y = ey1 + .02, gx0 = 4.0, gx1 = 7.0, zg = 5.2, gy = Y + .12, gt = zg + .14, ge = ze - .1;
+        var gs = (gt - ge) / (gx1 + .15 - 5.5), vx = 5.5 + (gt - ze) / gs, gb = ey1 - (gt - ze) / sl;
+        var gsl = [[5.5, gy, gt], [gx1 + .15, gy, ge], [vx, ey1, ze], [5.5, gb, gt]];
+        s += F(D(gsl), rf[2]);
+        var gc = "";
+        [.3, .55, .8].forEach(function(t){ var xx = gx1 + .15 + (5.5 - gx1 - .15) * t, z2 = ge + (gt - ge) * t; gc += D([[xx, gy, z2], [xx, Math.min(gy, ey1 - (z2 - ze) / sl), z2]], true); });
+        s += L(gc, .8, INK, .3) + O(D(gsl), 1.5);
+        var gr = D([[5.5, gy, gt], [5.5, gb, gt]], true);
+        s += L(gr, 3.4) + L(gr, 1.5, sn ? "#FFFFFF" : TRIM[2]);
+        s += FO(D([[gx0, Y, ze], [gx1, Y, ze], [5.5, Y, zg]]), "#FFF1D0", 1.4);
+        var cz = 4.16, ck = function(r){ return D(ringY(Y + .01, 5.5, cz, r, 24)); }, tk = "", hd;
+        for (i = 0; i < 12; i++){ var th = i * Math.PI / 6, r0 = i % 3 ? .28 : .22; tk += D([[5.5 + Math.sin(th) * r0, Y + .01, cz + Math.cos(th) * r0], [5.5 + Math.sin(th) * .33, Y + .01, cz + Math.cos(th) * .33]], true); }
+        hd = D([[5.5, Y + .01, cz], [5.5 + Math.sin(-Math.PI / 3) * .18, Y + .01, cz + Math.cos(-Math.PI / 3) * .18]], true) + D([[5.5, Y + .01, cz], [5.5 + Math.sin(Math.PI / 3) * .27, Y + .01, cz + Math.cos(Math.PI / 3) * .27]], true);
+        var face = FO(ck(.38), n ? K.litHot : "#FFFDF6", 1) + L(tk, .8) + L(hd, 1.3), cc = P(5.5, Y, cz);
+        s += FO(ck(.47), TRIM[1], 1.3) + face + circ(cc[0], cc[1], .9, INK);
+        if (n) lights += T.glowAt(cc[0], cc[1], 9) + face + circ(cc[0], cc[1], .9, INK);
+        s += FO(D([[gx0 - .15, gy, ge], [5.5, gy, gt], [gx1 + .15, gy, ge], [gx1 + .15, gy, ge - .24], [5.5, gy, gt - .26], [gx0 - .15, gy, ge - .24]]), TRIM[0], 1.3);
+        if (sn) s += L(D([[gx0 - .1, gy, ge + .04], [5.5, gy, gt + .06], [gx1 + .1, gy, ge + .04]], true), 1.6, "#FFFFFF");
+        var fi = P(5.5, gy, gt); s += inked("M" + f(fi[0]) + " " + f(fi[1]) + " v-5", 1.1, GOLD[1]) + T.tinyTooth(fi[0], fi[1] - 9.2, .62, K.gold);
+        /* the ridge's ends: the flag on the left one, a gold finial on each */
+        var r0p = P(rx0, ym, zr), r1p = P(rx1, ym, zr);
+        s += inked("M" + f(r1p[0]) + " " + f(r1p[1]) + " v-5", 1.1, GOLD[1]) + circ(r1p[0], r1p[1] - 5.8, 1.5, K.gold, .9);
+        if (u.flag) s += T.flagOn(rx0, ym, zr - .05, 2.2);
+        else s += inked("M" + f(r0p[0]) + " " + f(r0p[1]) + " v-5", 1.1, GOLD[1]) + circ(r0p[0], r0p[1] - 5.8, 1.5, K.gold, .9);
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: mountain railway -------------------- */
+  /* the backdrop is drawn as if the land's edge stood near y 150 at the picture's sides (hillScene lifts it 22) */
+  function mountain(cx, py, w, base, c){
+    var lp = [cx - w * .13, py + 4.5], rp = [cx + w * .13, py + 4.5], lf = [cx - w, base], rt = [cx + w, base];
+    var top = " Q" + f(cx) + " " + f(py - 2.4) + " " + f(rp[0]) + " " + f(rp[1]);
+    var s = FO("M" + f(lf[0]) + " " + f(lf[1]) + " L" + f(lp[0]) + " " + f(lp[1]) + top + " L" + f(rt[0]) + " " + f(rt[1]) + " Z", c[0], 1.3);
+    s += F("M" + f(cx + 1) + " " + f(py - .2) + " L" + f(rp[0]) + " " + f(rp[1]) + " L" + f(rt[0]) + " " + f(rt[1]) + " L" + f(cx + w * .3) + " " + f(base) + " Q" + f(cx + w * .14) + " " + f(py + (base - py) * .45) + " " + f(cx + 1) + " " + f(py - .2) + " Z", c[1], .9);
+    var hl = lerp2(lp, lf, .34), hr = lerp2(rp, rt, .34), d = "M" + f(hl[0]) + " " + f(hl[1]) + " L" + f(lp[0]) + " " + f(lp[1]) + top + " L" + f(hr[0]) + " " + f(hr[1]), zig = [];
+    for (var j = 1; j < 6; j++){ var q = lerp2(hr, hl, j / 6); zig.push([q[0], q[1] + (j % 2 ? 4 : -1)]); }
+    d += zig.map(function(q){ return " L" + f(q[0]) + " " + f(q[1]); }).join("") + " Z";
+    var shd = "M" + f(cx + 1) + " " + f(py - .2) + " L" + f(rp[0]) + " " + f(rp[1]) + " L" + f(hr[0]) + " " + f(hr[1]) + " L" + f(zig[0][0]) + " " + f(zig[0][1]) + " L" + f(zig[1][0]) + " " + f(zig[1][1]) + " Z";
+    return s + FO(d, c[2], 1.1) + F(shd, c[3], .9);
+  }
+  /* a stone viaduct seen from the side: a deck on round arches, from x0 to x1, its rails at y top */
+  function viaduct(o, x0, x1, top){
+    var n = o.night, st = n ? ["#A7A1B8", "#8A8499", "#6B6680"] : ["#E2D4BC", "#C8B597", "#A99475"], s = "", holes = "", ticks = "", pier = "", course = "", cx;
+    var r = 9, spring = top + 21, foot = 190;
+    for (cx = x0 + 18; cx - r < x1; cx += 24){
+      holes += " M" + f(cx - r) + " " + foot + " V" + f(spring) + " A" + r + " " + r + " 0 0 1 " + f(cx + r) + " " + f(spring) + " V" + foot + " Z";
+      for (var a = 200; a <= 340; a += 35){ var t = a * Math.PI / 180; ticks += "M" + f(cx + Math.cos(t) * r) + " " + f(spring + Math.sin(t) * r) + " L" + f(cx + Math.cos(t) * (r + 3.2)) + " " + f(spring + Math.sin(t) * (r + 3.2)) + " "; }
+      pier += "M" + f(cx + 24 - r - 2.6) + " " + f(spring - 2) + " h2.6 V" + foot + " h-2.6 Z";
+      for (var zc = spring + 7; zc < foot; zc += 8) course += "M" + f(cx + r) + " " + f(zc) + " h" + (24 - 2 * r) + " ";
+    }
+    var body = "M" + x0 + " " + (top + 5) + " H" + x1 + " V" + foot + " H" + x0 + " Z" + holes;
+    s += '<path d="' + body + '" fill="' + st[0] + '" fill-rule="evenodd"/>' + F(pier, st[1], .9) + L(ticks, .9, st[2]) + L(course, .7, st[2], .7);
+    s += F("M" + x0 + " " + (top + 5) + " H" + x1 + " V" + (top + 7) + " H" + x0 + " Z", st[1], .8);
+    s += '<path d="' + body + '" fill="none" stroke="' + INK + '" stroke-width="1.3"/>';
+    s += FO("M" + x0 + " " + top + " H" + x1 + " V" + (top + 5) + " H" + x0 + " Z", st[0], 1.2) + L("M" + x0 + " " + (top + 2.4) + " H" + x1, .7, st[2]);
+    s += L("M" + x0 + " " + f(top - .6) + " H" + x1, 1.2, "#5A5560");
+    if (o.snow) s += F("M" + x0 + " " + f(top - 1.4) + " H" + x1 + " V" + f(top + .9) + " H" + x0 + " Z", "#FFFFFF");
+    return s;
+  }
+  /* the little train on the viaduct, running left: an engine and its tender, two coaches. x: its nose; y: the rails */
+  function train(x, y, o){
+    var n = o.night, s = "", g = n ? "#2E5E4A" : "#3E8A62", ch = n ? "#25242E" : "#33323C", red = n ? "#8E3A34" : "#C9483B", mar = n ? "#6E3A44" : "#9E4A44", ws = n ? K.lit : "#D6F0FB", gold = n ? "#B99A4A" : GOLD[0];
+    var R = function(a, b, c, d, fill, sw){ return (sw ? FO : F)("M" + f(x + a) + " " + f(y + b) + " H" + f(x + c) + " V" + f(y + d) + " H" + f(x + a) + " Z", fill, sw); };
+    var wheel = function(a, r){ return circ(x + a, y - r + .2, r, red, .7) + circ(x + a, y - r + .2, .5, INK); };
+    var lit = "";
+    /* the engine */
+    s += FO("M" + f(x) + " " + f(y) + " l4 -4.4 v4.4 z", red, .8) + R(3.5, -3.6, 26, -2.2, ch, .8);
+    s += wheel(8, 2.1) + wheel(13.2, 2.1) + wheel(20.4, 1.7);
+    s += FO("M" + f(x + 4) + " " + f(y - 3.6) + " V" + f(y - 9.4) + " Q" + f(x + 4) + " " + f(y - 10.8) + " " + f(x + 5.4) + " " + f(y - 10.8) + " H" + f(x + 17.5) + " V" + f(y - 3.6) + " Z", g, .9);
+    s += R(4.2, -10.6, 6.8, -3.8, ch) + L("M" + f(x + 10) + " " + f(y - 10.6) + " v6.8 M" + f(x + 14) + " " + f(y - 10.6) + " v6.8", .9, gold);
+    s += FO("M" + f(x + 5.2) + " " + f(y - 10.8) + " V" + f(y - 16) + " H" + f(x + 4.4) + " V" + f(y - 17.4) + " H" + f(x + 8.6) + " V" + f(y - 16) + " H" + f(x + 7.8) + " V" + f(y - 10.8) + " Z", ch, .8);
+    s += FO("M" + f(x + 11) + " " + f(y - 10.8) + " Q" + f(x + 11) + " " + f(y - 13.2) + " " + f(x + 12.8) + " " + f(y - 13.2) + " Q" + f(x + 14.6) + " " + f(y - 13.2) + " " + f(x + 14.6) + " " + f(y - 10.8) + " Z", gold, .7);
+    s += R(17.5, -15, 24.6, -3.6, g, .9) + FO("M" + f(x + 16.6) + " " + f(y - 15) + " H" + f(x + 25.4) + " V" + f(y - 16.4) + " Q" + f(x + 21) + " " + f(y - 18) + " " + f(x + 16.6) + " " + f(y - 16.4) + " Z", ch, .8);
+    s += R(19, -13.4, 22.8, -9.6, ws, .7);
+    s += circ(x + 5.4, y - 12, 1.3, n ? K.litHot : "#FFF3C4", .6);
+    /* the tender */
+    s += R(26, -9.6, 34, -2.2, g, .9) + F("M" + f(x + 26.6) + " " + f(y - 9.6) + " q1.4 -2.4 3.4 -1.4 q2 -1.6 3.4 .2 z", ch) + wheel(28.4, 1.6) + wheel(32, 1.6);
+    /* two coaches */
+    for (var k = 0; k < 2; k++){
+      var c0 = 36 + k * 22;
+      s += L("M" + f(x + c0 - 2) + " " + f(y - 4.4) + " h2", 1.2, ch);
+      s += R(c0, -12, c0 + 20, -2.6, mar, .9) + FO("M" + f(x + c0 - .6) + " " + f(y - 12) + " Q" + f(x + c0 + 10) + " " + f(y - 15.4) + " " + f(x + c0 + 20.6) + " " + f(y - 12) + " Z", ch, .8);
+      s += L("M" + f(x + c0 + .6) + " " + f(y - 5.2) + " h18.8", .8, gold);
+      for (var j = 0; j < 4; j++){ var wn = R(c0 + 2 + j * 4.4, -10.2, c0 + 4.8 + j * 4.4, -6.6, ws, .6); s += wn; if (n) lit += wn; }
+      s += wheel(c0 + 4, 1.6) + wheel(c0 + 16, 1.6);
+    }
+    if (n){
+      s += F("M" + f(x + 4.4) + " " + f(y - 12) + " L" + f(x - 24) + " " + f(y - 18) + " L" + f(x - 24) + " " + f(y - 6) + " Z", "#FFF3C4", .22) + circ(x + 5.4, y - 12, 4, "#FFE08A", 0).replace("/>", ' opacity=".4"/>');
+      for (var c2 = 0; c2 < 2; c2++) s += F("M" + f(x + 37 + c2 * 22) + " " + f(y - 11.4) + " H" + f(x + 55 + c2 * 22) + " V" + f(y - 5.4) + " H" + f(x + 37 + c2 * 22) + " Z", K.glow, .22);
+      s += lit;
+    }
+    /* the steam, drifting back over the coaches */
+    var puff = n ? ["#B9B4CF", "#9C96B6"] : o.snow ? ["#FFFFFF", "#E3ECF4"] : ["#FFFFFF", "#E6E6EE"], pf = [[x + 7, y - 21, 3.4, 5], [x + 11.4, y - 27, 4.4, 7], [x + 18.6, y - 31.6, 5.4, 9], [x + 28.6, y - 34.4, 6.2, 11]];
+    s += G("tp-cloud", sil(pf.map(function(q){ return [T.lumps(q[0], q[1], q[2], q[3], 8), puff[0]]; }), INK, .6) +
+      pf.map(function(q){ return F(T.lumps(q[0] + q[2] * .2, q[1] + q[2] * .28, q[2] * .62, q[3] + 2, 7, .7), puff[1], .8); }).join(""), ' opacity=".96"');
+    return s;
+  }
+  /* the stretch of track across the foot of the hill, outside the yard: along x = 18 */
+  function footTrack(o){
+    var n = o.night, sn = o.snow, s = "", ya = .2, yb = 17.8, y, R = T.rng(57), dots = "";
+    var bal = sn ? ["#E6EEF6", "#C9D9E6"] : n ? ["#6E7882", "#58606A"] : ["#CFC6B6", "#AFA591"], tie = n ? "#6E5A44" : sn ? "#9C8466" : "#8A6A4A";
+    s += F(D([[16.95, ya, 0], [19.05, ya, 0], [19.05, yb, 0], [16.95, yb, 0]]), bal[0]) + L(D([[16.95, ya, 0], [16.95, yb, 0]], true) + D([[19.05, ya, 0], [19.05, yb, 0]], true), 1.1, bal[1]);
+    for (var i = 0; i < 70; i++){ var q = P(17 + R() * 2, ya + R() * (yb - ya), 0); dots += "M" + f(q[0] - .6) + " " + f(q[1]) + " h1.2 "; }
+    s += L(dots, 1, bal[1]);
+    for (y = ya + .3; y < yb; y += .55) s += FO(D([[17.15, y - .1, .02], [18.85, y - .1, .02], [18.85, y + .1, .02], [17.15, y + .1, .02]]), tie, .8);
+    [17.55, 18.45].forEach(function(x){ var d = D([[x, ya, .08], [x, yb, .08]], true); s += L(d, 2.6) + L(d, 1.1, n ? "#B9C2CC" : "#E3E8EC"); });
+    if (sn) for (y = ya + .6; y < yb; y += 1.65) s += ell.apply(null, P(18, y, .1).concat([5, 1.6, "#FFFFFF", 0]));
+    return s;
+  }
+  /* a semaphore signal: a post with a ladder, its arm raised (the line is clear) */
+  function semaphore(x, y, o){
+    var n = o.night, s = ell(x, y + .6, 7, 2.2, "#000", 0, .12), a = y - 31;
+    s += FO("M" + f(x - 3.4) + " " + f(y + .6) + " h6.8 v-2.8 h-6.8 z", n ? "#7E8790" : "#B9BFC7", 1);
+    s += L("M" + f(x + 2.6) + " " + f(y - 2) + " V" + f(y - 26) + " M" + f(x + 4.6) + " " + f(y - 2) + " V" + f(y - 26), .8, INK, .8) + L("M" + f(x + 2.6) + " " + f(y - 6) + " h2 M" + f(x + 2.6) + " " + f(y - 10) + " h2 M" + f(x + 2.6) + " " + f(y - 14) + " h2 M" + f(x + 2.6) + " " + f(y - 18) + " h2 M" + f(x + 2.6) + " " + f(y - 22) + " h2", .8, INK, .8);
+    s += inked("M" + f(x) + " " + f(y - 2) + " V" + f(y - 36), 1.8, n ? "#C9CED6" : "#EEF2F6");
+    s += '<g transform="rotate(32 ' + f(x) + " " + f(a) + ')">' + FO("M" + f(x - 1) + " " + f(a - 1.6) + " h-15 v3.2 h15 z", K.red, 1) + F("M" + f(x - 12.4) + " " + f(a - 1.6) + " h2.4 v3.2 h-2.4 z", "#FFFFFF") +
+      FO("M" + f(x + 1) + " " + f(a - 2.4) + " h4.6 v4.8 h-4.6 z", "#3B3442", .9) + circ(x + 2.4, a - .6, 1, "#5FD08A", .5) + circ(x + 4.2, a + .8, 1, "#E5484D", .5) + "</g>";
+    s += circ(x, a, 1.2, "#59647A", .8) + FO("M" + f(x - 2.4) + " " + f(y - 36) + " h4.8 v3.6 h-4.8 z", "#3B3442", .9) + circ(x - 2.4, y - 34.2, 1.1, n ? K.lit : "#FFF3C4", .6) + circ(x, y - 37.4, 1.2, "#3B3442", .8);
+    return s;
+  }
+  function lupine(x, y, c, k){
+    var s = L("M" + f(x) + " " + f(y) + " v" + f(-8 * k), 1.1, "#4F8F3E");
+    for (var j = 0; j < 4; j++) s += ell(x, y - 3.6 * k - j * 1.5 * k, (1.6 - j * .25) * k, 1.1 * k, c, .5);
+    return s + F("M" + f(x) + " " + f(y - 1.6) + " q-3 -1 -3.4 -3.4 q2.4 .4 3.4 3.4 z M" + f(x) + " " + f(y - 1.6) + " q3 -1 3.4 -3.4 q-2.4 .4 -3.4 3.4 z", "#5E9E4C");
+  }
+  var scenes = {
+    "mountain-railway": T.hillScene({
+      note: "Snowy peaks behind a pine ridge, a stone viaduct across the valley with a little train puffing over it; at night its windows glow",
+      path: "boards", treeKind: "pine", lamp: "lantern", grade: ["#FFE9C0", .05],
+      ground: function(o){ return o.snow ? ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"] : o.night ? ["#4F8A62", "#457E57", "#3B714D", "#2E5C3E"] : ["#A6D684", "#96CB74", "#82BC64", "#62A04E"]; },
+      sky: function(o){
+        if (o.night) return T.bands(["#1A2152", "#212B62", "#2A3670", "#34417D", "#3F4C88", "#4A5792"], 0, 150) + T.moon(80, 40) + T.starField(41, 26, 100);
+        return T.bands(["#9ED3F2", "#AEDAF2", "#BFE2F2", "#CFE9F1", "#DEEFEE", "#ECF4E8"], 0, 150) + T.sun(74, 36) + T.cloud(176, 20, .7) + T.cloud(338, 34, .6);
+      },
+      far: function(o){
+        var n = o.night, sn = o.snow, s = "";
+        var mt = sn ? ["#E9F0F7", "#D2DEEA", "#FFFFFF", "#E1EAF3"] : n ? ["#3F4778", "#343C68", "#CDD5EC", "#AAB4D8"] : ["#AFC1DA", "#93A8C6", "#FFFFFF", "#DDE6F1"];
+        [[236, 66, 64], [160, 50, 72], [354, 82, 58], [102, 78, 58], [40, 94, 48], [300, 92, 52]].forEach(function(m){ s += mountain(m[0], m[1], m[2], 156, mt); });
+        var rg = sn ? ["#EEF5FB", "#DCEAF6"] : n ? ["#2E5A4C", "#27503F"] : ["#93C48C", "#7DB47A"];
+        var pc = sn ? ["#F7FBFF", "#DCEAF6"] : n ? ["#22453B", "#1A3830"] : ["#4F9068", "#3D7A56"];
+        /* the pine ridge on the left, rising to the viaduct's end */
+        var rl = "M0 116 Q46 98 98 104 Q152 92 204 96 Q232 90 252 88";
+        s += F(rl + " L260 96 Q264 130 266 190 H0 Z", rg[0]) + L(rl + " L260 96", 1.3, INK, .45);
+        [[58, 104, 18], [70, 102, 20], [84, 104, 16], [136, 96, 18], [148, 94, 22], [212, 94, 16], [226, 91, 20]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], pc, sn); });
+        /* the viaduct and the train on it */
+        s += viaduct(o, 250, 410, 90) + train(262, 90, o);
+        s += T.pine(244, 92, 18, pc, sn) + T.pine(254, 96, 13, pc, sn);
+        /* the valley's far side, under the viaduct's right end */
+        s += F("M262 190 Q300 150 340 136 Q372 128 410 132 V300 H262 Z", rg[1]) + L("M300 150 Q320 140 340 136 Q372 128 410 132", 1.2, INK, .4);
+        [[338, 138, 16], [352, 134, 20], [368, 132, 14]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], pc, sn); });
+        return s;
+      },
+      landExtra: function(o){ return footTrack(o); },
+      flat: function(o, on){
+        var ok = function(sx, sy, x, y){ return on(sx, sy, x, y) && !(x > 16.2 && x < 19.8); };
+        if (o.snow) return T.scatter(171, 10, ok, function(sx, sy){ return ell(sx, sy, 3, 1.2, "#DCEAF6", 0); }).join("");
+        var g = o.night ? "#3B714D" : "#5E9E4C", lp = o.night ? ["#7A78B8", "#9C8AB8", "#B98AB0"] : ["#8C7BE6", "#B58AE6", "#E68ABF"];
+        return T.scatter(171, 26, ok, function(sx, sy){ return T.tuft(sx, sy, g, .8); }).join("") +
+          T.scatter(172, 12, ok, function(sx, sy, i){ return lupine(sx, sy, lp[i % 3], .9); }).join("") +
+          T.scatter(174, 10, ok, function(sx, sy, i){ return ell(sx, sy, 2.2, 1.4, o.night ? "#8E98A3" : ["#D6CCBC", "#C4B8A6"][i % 2], .7); }).join("");
+      },
+      props: function(o, on){
+        var ok = function(sx, sy, x, y){ return on(sx, sy, x, y) && !(x > 16.0 && x < 20.0); }, made = false;
+        var pc = o.night ? ["#2F5A4A", "#244A3D"] : ["#4A9164", "#357A50"], lp = o.night ? ["#7A78B8", "#9C8AB8"] : ["#8C7BE6", "#E68ABF"];
+        return T.scatter(173, 9, ok, function(sx, sy, i, R, x, y){
+          var s, k = i % 4;
+          if (k === 0) s = ell(sx, sy + 1, 9, 2.6, "#000", 0, .12) + T.pine(sx, sy + 1, 32 + R() * 10, pc, o.snow);
+          else if (k === 1) s = ell(sx, sy + 1, 14, 3, "#000", 0, .12) + T.pine(sx - 5, sy, 26, pc, o.snow) + T.pine(sx + 6, sy + 2, 20, pc, o.snow);
+          else if (k === 2) s = FO(T.lumps(sx, sy - 5, 8, 70 + i, 7, .7), o.night ? "#8E98A3" : o.snow ? "#EEF2F6" : "#C9C1B4", 1.4) + F(T.lumps(sx + 2.4, sy - 3.6, 5.4, 74 + i, 6, .7), o.night ? "#6E7882" : o.snow ? "#D3DFEB" : "#A39A8C", .8) + FO(T.lumps(sx + 9, sy - 2, 4, 80 + i, 6, .7), o.night ? "#7E8790" : "#BDB4A6", 1.1);
+          else if (!made){ made = true; s = semaphore(sx, sy, o); }
+          else s = o.snow ? T.pine(sx, sy + 1, 22, pc, true) : lupine(sx - 3, sy, lp[0], 1.2) + lupine(sx + 1, sy + 1, lp[1], 1.4) + lupine(sx + 5, sy, lp[0], 1.1) + T.tuft(sx, sy + 1, o.night ? "#3B714D" : "#5E9E4C", 1.1);
+          return { x: x, y: y, s: s };
+        });
+      }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* a short piece of track along x: the ballast, the ties, the two rails (at y = yc - g / 2 and yc + g / 2) */
+  function trackX(x0, x1, yc, g, o){
+    var n = o.night, sn = o.snow, s = "", ya = yc - g / 2 - .32, yb = yc + g / 2 + .32, x, R = T.rng(Math.round(yc * 70) + 11), dots = "";
+    var bal = sn ? ["#EEF3F8", "#C9D9E6"] : n ? ["#A39C92", "#857E74"] : ["#D3CABB", "#B2A795"], tie = n ? ["#8A6E52", "#6E563E"] : ["#9C7650", "#7A5A3A"];
+    s += FO(D([[x0, ya - .18, 0], [x1, ya - .18, 0], [x1, yb + .18, 0], [x0, yb + .18, 0]]), bal[0], 1);
+    for (var i = 0; i < 26; i++){ var q = P(x0 + R() * (x1 - x0), ya - .1 + R() * (yb - ya + .2), 0); dots += "M" + f(q[0] - .6) + " " + f(q[1]) + " h1.2 "; }
+    s += L(dots, 1, bal[1]);
+    for (x = x0 + .22; x < x1 - .1; x += .42) s += F(D([[x - .1, yb, 0], [x + .1, yb, 0], [x + .1, yb, .06], [x - .1, yb, .06]]), tie[1]) + FO(D([[x - .1, ya, .06], [x + .1, ya, .06], [x + .1, yb, .06], [x - .1, yb, .06]]), tie[0], .8);
+    [yc - g / 2, yc + g / 2].forEach(function(y){ var d = D([[x0, y, .13], [x1, y, .13]], true); s += L(d, 2.8) + L(d, 1.2, n ? "#B9C2CC" : "#E3E8EC"); });
+    if (sn) s += ell.apply(null, P((x0 + x1) / 2 - .6, ya + .1, .1).concat([7, 1.8, "#FFFFFF", 0])) + ell.apply(null, P((x0 + x1) / 2 + .9, yb - .05, .1).concat([6, 1.6, "#FFFFFF", 0]));
+    return s;
+  }
+  /* a wheel standing in a plane y = Y: its tire, its face, spokes that turn while the egg plays (T.spinner), its hub */
+  function wheelY(x, Y, zc, r, c, nsp){
+    var s = FO(D(ringY(Y, x, zc, r, 20)), c[0], 1.2) + FO(D(ringY(Y, x, zc, r * .74, 16)), c[1], .8), sp = "";
+    for (var i = 0; i < nsp; i++){ var a = i * 2 * Math.PI / nsp; sp += "M" + f2(Math.cos(a) * r * .16) + " " + f2(Math.sin(a) * r * .16) + " L" + f2(Math.cos(a) * r * .7) + " " + f2(Math.sin(a) * r * .7) + " "; }
+    s += T.spinner([x, Y, zc], [1, 0, 0], [0, 0, 1], L(sp, 1, c[2]));
+    var h = P(x, Y, zc);
+    return s + circ(h[0], h[1], Math.max(.9, r * 3.4), c[3], .7);
+  }
+  /* a cylinder lying along x (a boiler, a smokebox), from x0 to x1 round the axis (yc, zc): its body, a shade along its
+     underside and a glint along its top, then its front end */
+  function xCyl(x0, x1, yc, zc, r, c, sw){
+    var back = ringX(x0, yc, zc, r, 24), front = ringX(x1, yc, zc, r, 24), s;
+    s = FO(T.D2(hull(back.concat(front).map(function(q){ return P(q[0], q[1], q[2]); }))), c[0], sw || 1.5);
+    s += F(D(ringX(x0, yc, zc, r, 6, -45, 8).concat(ringX(x1, yc, zc, r, 6, 8, -45))), c[1], .9);
+    s += L(D([[x0 + .08, yc + r * .26, zc + r * .96], [x1 - .08, yc + r * .26, zc + r * .96]], true), 1.4, "#FFFFFF", .45);
+    return s + FO(D(front), c[2], 1.2);
+  }
+  /* a brass band round a lying cylinder, the half you can see */
+  function band(x, yc, zc, r){ var d = D(ringX(x, yc, zc, r + .01, 12, -45, 135), true); return L(d, 2.8) + L(d, 1.3, GOLD[0]); }
+  var STEEL = { top: "#EEF2F6", left: "#D9DFE5", right: "#A9B3BE" }, CONC = { top: "#E8E5DE", left: "#CFCBC2", right: "#ADA89E" };
+  var GRN = { top: "#62BC8C", left: "#45A274", right: "#2F7D57" }, CHR = { top: "#55535F", left: "#3E3D49", right: "#2D2C36" }, RED = { top: "#F06A5E", left: "#D9483B", right: "#B5382E" };
+  var WHEEL = ["#2D2C36", "#D9483B", "#7E2620", "#F2C94C"];
+  /* the crossing's lamp: a black backplate, a red lens (lit while the egg plays), a hood over it */
+  function xLamp(ux, Y, z, lit){
+    var c = P(ux, Y + .02, z);
+    return FO(D(ringY(Y, ux, z, .32, 18)), "#2B2732", 1.2) + FO(D(ringY(Y + .02, ux, z, .19, 14)), lit ? "#FF5A4E" : "#C2403E", .9) + (lit ? "" : circ(c[0] - .9, c[1] - 1.1, .7, "#FFFFFF")) + L(D(ringY(Y + .06, ux, z, .25, 8, 18, 162), true), 2.4, "#2B2732");
+  }
+  /* the crossbuck: two white boards crossed, on a plane y = Y */
+  function crossbuck(xc, Y, zc){
+    var s = "";
+    [-34, 34].forEach(function(dg){
+      var a = dg * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a), Lh = 1.0, W = .14;
+      var q = function(l, w){ return [xc + c * l - sn * w, zc + sn * l + c * w]; };
+      s += FO(D(onY(Y, [q(-Lh, -W), q(Lh, -W), q(Lh, W), q(-Lh, W)])), "#FFFFFF", 1.2) + L(D(onY(Y + .01, [q(-Lh + .07, -W + .045), q(Lh - .07, -W + .045), q(Lh - .07, W - .045), q(-Lh + .07, W - .045)])), .6, "#2B2230", .55);
+    });
+    var c0 = P(xc, Y, zc);
+    return s + circ(c0[0], c0[1], 1.1, "#8E98A3", .7);
+  }
+  function bellAt(){ var b = P(1.7, 2.0, 3.9); return b; }
+  /* the handcar's handle: a see-saw beam with a bar at each end, rocking on the A-frame's top while the egg plays */
+  function pumpBeam(){
+    /* at rest it leans, the far end up, as a handcar's handle does */
+    var t = .3, z0 = 1.7 + t, z1 = 1.7 - t, pv = P(1.8, 1.8, 1.7), e0 = P(.8, 1.8, z0), e1 = P(2.8, 1.8, z1);
+    var bar = function(x, z){ return D([[x, 1.22, z], [x, 2.38, z]], true); };
+    var grip = function(x, z){ return D([[x, 1.22, z], [x, 1.42, z]], true) + D([[x, 2.18, z], [x, 2.38, z]], true); };
+    var s = inked(T.seg(e0, e1), 2.8, K.wood) + L(T.seg(lerp2(e0, e1, .06), lerp2(e0, e1, .94)), .9, K.woodLight) + inked(bar(.8, z0) + bar(2.8, z1), 1.8, K.woodLight) + L(grip(.8, z0) + grip(2.8, z1), 2.4, "#3B3442") + circ(pv[0], pv[1], 1.8, "#8E98A3", .9);
+    return '<g class="tp-pump" style="transform-box:fill-box;transform-origin:50% 50%">' + s + "</g>";
+  }
+  var yard = {
+    "crossing-signal": {
+      note: "A crossing signal by a stretch of track: the white X of the crossbuck, two red lamps under it, a bell on top and its relay case", spot: [3.3, 3.4],
+      egg: { n: "The crossing signal", does: "its lamps flash in turn and the bell rings", say: "Ding, ding, ding! Stop, look and listen. Then brush." }, anim: "tp-pop 2.8s",
+      move: { ".tp-bell": "tp-wiggle .32s ease-in-out 7" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, s = ell.apply(null, P(1.85, 1.95, 0).concat([26, 10, "#1B2A3A", 0, .1]));
+        s += trackX(.05, 3.55, .82, .66, o);
+        /* the mast on its footing */
+        s += box(1.42, 1.72, 0, .56, .56, .2, CONC, { sw: 1.3, si: .8 });
+        var mb = P(1.7, 2.0, .2), mt = P(1.7, 2.0, 3.9);
+        s += inked(T.seg(mb, mt), 2.2, n ? "#C9CED6" : "#E3E8EC") + L("M" + f(mb[0] + .7) + " " + f(mb[1] - 2) + " V" + f(mt[1] + 2), .8, "#A9B3BE");
+        /* the relay case on its pad, off to the side */
+        s += box(2.62, 1.86, 0, .62, .5, .12, CONC, { sw: 1.2, si: .7 }) + box(2.68, 1.91, .12, .5, .4, .8, STEEL, { sw: 1.4, si: .9 });
+        s += L(D(onY(2.31, rectUV(2.78, 3.08, .22, .82))), .9, INK, .6);
+        var hk = P(3.04, 2.31, .5); s += circ(hk[0], hk[1], .8, "#59647A", .5);
+        s += box(2.64, 1.87, .92, .58, .48, .08, { top: sn ? "#FFFFFF" : "#8E98A3", left: "#C9D2DA", right: "#8E98A3" }, { sw: 1.1, si: .7 });
+        /* the lamps on their crossarm */
+        s += inked(D([[.98, 2.1, 2.12], [2.42, 2.1, 2.12]], true), 1.6, "#3B3442") + xLamp(1.1, 2.14, 2.12, false) + xLamp(2.3, 2.14, 2.12, false);
+        /* the crossbuck */
+        s += crossbuck(1.7, 2.18, 3.25);
+        if (sn) s += L(D([[.92, 2.19, 3.82], [1.26, 2.19, 3.6]], true) + D([[2.14, 2.19, 3.6], [2.48, 2.19, 3.82]], true), 1.4, "#DCEAF6");
+        /* the bell on top: it swings while it rings */
+        var b = bellAt(), bx = b[0], by = b[1];
+        var bell = inked("M" + f(bx) + " " + f(by) + " v-2.6", 1.3, "#59647A") + FO("M" + f(bx - 5.2) + " " + f(by - 2.6) + " Q" + f(bx - 5) + " " + f(by - 9.6) + " " + f(bx) + " " + f(by - 9.8) + " Q" + f(bx + 5) + " " + f(by - 9.6) + " " + f(bx + 5.2) + " " + f(by - 2.6) + " Z", GOLD[0], 1.3) +
+          ell(bx, by - 2.6, 5.2, 1.4, GOLD[1], 1.1) + T.HI("M" + f(bx - 3.2) + " " + f(by - 4) + " Q" + f(bx - 3) + " " + f(by - 7.6) + " " + f(bx - .6) + " " + f(by - 8.4), 1.2) + circ(bx, by - 10.6, 1.2, GOLD[1], .8) + (sn ? ell(bx, by - 9.4, 3.4, 1.2, "#FFFFFF", 0) : "");
+        s += '<g class="tp-bell" style="transform-origin:' + f(bx) + "px " + f(by) + 'px">' + bell + "</g>";
+        return s;
+      },
+      bits: function(){
+        var s = "";
+        [[1.1, "0s"], [2.3, "-.45s"]].forEach(function(q){
+          var c = P(q[0], 2.16, 2.12);
+          s += '<g class="tp-twinkle" style="animation-duration:.9s;animation-timing-function:steps(1,end);animation-delay:' + q[1] + '">' + circ(c[0], c[1], 8, "#FF5A4E", 0).replace("/>", ' opacity=".32"/>') + xLamp(q[0], 2.14, 2.12, true) + circ(c[0] - .8, c[1] - 1, .8, "#FFFFFF") + "</g>";
+        });
+        var b = bellAt(), x = b[0], y = b[1] - 6;
+        s += '<g class="tp-twinkle" style="animation-duration:.45s">' + L("M" + f(x - 8) + " " + f(y - 3) + " q-2.4 3 0 6 M" + f(x - 11) + " " + f(y - 5) + " q-3.4 5 0 10 M" + f(x + 8) + " " + f(y - 3) + " q2.4 3 0 6 M" + f(x + 11) + " " + f(y - 5) + " q3.4 5 0 10", 1.3) + "</g>";
+        return s;
+      }
+    },
+    "handcar": {
+      note: "A pump handcar on a short piece of track: a wooden deck on four little wheels, an A-frame and a see-saw handle with a bar at each end", spot: [3.35, 3.4],
+      egg: { n: "The handcar", does: "the handle pumps up and down and the wheels turn", say: "Pump, pump! Nice and steady. Gentle strokes, like brushing." }, anim: "tp-pop 2.8s",
+      move: { ".tp-pump": "tp-aim .7s ease-in-out 4", ".tp-spin": "tp-spin .7s linear 4" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, s = ell.apply(null, P(1.8, 1.85, 0).concat([28, 10, "#1B2A3A", 0, .1]));
+        s += trackX(.05, 3.55, 1.8, .8, o);
+        /* the wheel stop at the track's far end */
+        s += box(.12, 1.22, .13, .2, 1.16, .24, RED, { sw: 1.2, si: .8 }) + F(D(onX(.32, rectUV(1.62, 1.98, .13, .37))), "#FFFFFF");
+        [[1.05, 1.4], [2.55, 1.4], [1.05, 2.2], [2.55, 2.2]].forEach(function(q){ s += wheelY(q[0], q[1], .38, .25, WHEEL, 6); });
+        /* the deck */
+        s += box(.7, 1.15, .58, 2.2, 1.3, .13, { top: sn ? "#F4F8FC" : K.woodLight, left: K.wood, right: K.woodShade });
+        var pk = ""; for (var x = .975; x < 2.85; x += .275) pk += D([[x, 1.15, .71], [x, 2.45, .71]], true);
+        s += L(pk, .7, INK, .35);
+        /* the A-frame the handle rocks on: two legs and a brace, with an iron cap at the top */
+        var fr = D([[1.28, 1.8, .71], [1.8, 1.8, 1.62], [2.32, 1.8, .71]], true);
+        s += L(fr, 4.8) + L(fr, 2.6, K.woodShade) + L(fr, 1, K.woodLight, .7) + inked(D([[1.52, 1.8, 1.12], [2.08, 1.8, 1.12]], true), 1.4, K.wood);
+        s += box(1.68, 1.7, .71, .24, .2, .1, { top: "#8E98A3", left: "#6E7884", right: "#59647A" }, { sw: 1.1, si: .7 }) + box(1.7, 1.72, 1.56, .2, .16, .1, { top: "#8E98A3", left: "#6E7884", right: "#59647A" }, { sw: 1.1, si: .7 });
+        s += pumpBeam();
+        /* a red lantern on a short post at the front corner */
+        var lb = P(2.8, 2.36, .71), lq = P(2.8, 2.36, 1.02), lx = lq[0], ly = lq[1];
+        s += inked(T.seg(lb, lq), 1, "#3B3442") + FO("M" + f(lx - 1.7) + " " + f(ly) + " h3.4 v-3.8 h-3.4 z", n ? K.lit : "#FFD9A8", .9) + L("M" + f(lx - 2.1) + " " + f(ly - 3.8) + " h4.2 M" + f(lx - 2.1) + " " + f(ly) + " h4.2", 1.5, K.red) + L("M" + f(lx - 1.3) + " " + f(ly - 3.8) + " q1.3 -2.2 2.6 0", .8);
+        if (sn) s += ell.apply(null, P(1.2, 1.8, .72).concat([6, 1.8, "#FFFFFF", 0]));
+        return s;
+      },
+      lights: function(){ var lq = P(2.8, 2.36, 1.02); return T.glowAt(lq[0], lq[1] - 2, 7); },
+      bits: function(){
+        var s = "", sp = "";
+        [[.95, -.1], [1.3, .1], [1.62, -.05]].forEach(function(q){ var a = P(.5, 2.5, q[0]), b = P(-.25 + q[1], 2.5, q[0]); sp += T.seg(a, b) + " "; });
+        s += L(sp, 1.3, INK, .7);
+        [[1.05, 2.45], [2.55, 2.45], [.4, 2.5]].forEach(function(q, i){ var c = P(q[0], q[1], .1); s += circ(c[0] - 3, c[1] - 1, 2 + i * .4, "#EDE6DA", .7) + circ(c[0] - 6, c[1] - 2.4, 1.4 + i * .3, "#EDE6DA", .6); });
+        var e0 = P(.8, 1.3, 2.3), e1 = P(2.8, 2.3, 1.7);
+        return s + T.dmStar(e0[0] - 2, e0[1] - 6, 3, "#FFFFFF", "") + T.dmStar(e1[0] + 4, e1[1] - 8, 2.6, "#FFF3C4", "");
+      }
+    },
+    "steam-engine": {
+      note: "A little green tank engine on its own stretch of track: a tall stack, a brass dome, a cab with round windows, red wheels and a cowcatcher", spot: [3.4, 3.45],
+      egg: { n: "The little steam engine", does: "it puffs a big cloud of steam, toots its whistle and spins its wheels", say: "Toot toot! Full steam ahead to a cavity-free smile." }, anim: "tp-sparks 2.4s ease-out",
+      move: { ".tp-spin": "tp-spin .55s linear 4" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, s = ell.apply(null, P(1.85, 1.85, 0).concat([30, 11, "#1B2A3A", 0, .1])), i;
+        s += trackX(.05, 3.55, 1.8, .8, o);
+        var drv = [1.0, 1.65, 2.3];
+        drv.forEach(function(x){ s += wheelY(x, 1.42, .43, .3, WHEEL, 8); });
+        /* the frame and footplate */
+        s += box(.42, 1.22, .74, 2.83, 1.16, .1, CHR, { sw: 1.4, si: .8 });
+        drv.forEach(function(x){ s += wheelY(x, 2.26, .43, .3, WHEEL, 8); });
+        /* the cylinder, its piston rod and the coupling rod on the crankpins */
+        var crank = function(x){ return P(x + .13, 2.33, .38); };
+        s += xCyl(2.6, 3.06, 2.3, .55, .17, [GRN.left, GRN.right, GRN.right], 1.2);
+        s += inked(T.seg(P(2.6, 2.34, .55), crank(2.3)), .9, "#C9D2DA") + inked(T.seg(crank(1.0), crank(2.3)), 1.2, "#C9D2DA");
+        drv.forEach(function(x){ var c = crank(x); s += circ(c[0], c[1], 1, "#8E98A3", .6); });
+        /* the cab, behind the boiler: a window in its side, round windows in its front, a little roof */
+        s += box(.42, 1.22, .84, .88, 1.16, 1.3, GRN);
+        var cw = D(onY(2.38, T.archUV(.58, 1.14, 1.38, 1.96)));
+        s += FO(cw, n ? K.lit : "#2B2A34", 1.1) + L(D(onY(2.38, rectUV(.5, 1.22, .92, 2.06))), .8, GOLD[0]);
+        [1.5, 2.1].forEach(function(y){ s += FO(D(ringX(1.3, y, 1.98, .13, 14)), GOLD[0], .9) + FO(D(ringX(1.3, y, 1.98, .085, 12)), n ? K.lit : K.glass, .7); });
+        s += box(.34, 1.12, 2.14, 1.04, 1.36, .1, { top: sn ? "#FFFFFF" : "#6E6C7C", left: CHR.left, right: CHR.right }, { sw: 1.4, si: .8 });
+        /* the far side tank, the boiler with its bands, the saddle and the smokebox, then the near tank */
+        s += box(1.3, 1.22, .84, 1.2, .38, .44, GRN, { sw: 1.4, si: .9 });
+        s += xCyl(1.3, 2.66, 1.8, 1.34, .44, [GRN.left, GRN.right, GRN.right]) + band(1.8, 1.8, 1.34, .44) + band(2.32, 1.8, 1.34, .44);
+        s += box(2.66, 1.42, .84, .44, .76, .42, CHR, { sw: 1.3, si: .8 });
+        s += xCyl(2.66, 3.12, 1.8, 1.34, .47, [CHR.left, CHR.right, CHR.right]);
+        s += FO(D(ringX(3.12, 1.8, 1.32, .31, 20)), "#26252E", 1.1) + L(D([[3.12, 1.54, 1.42], [3.12, 2.06, 1.42]], true) + D([[3.12, 1.54, 1.22], [3.12, 2.06, 1.22]], true), .9, "#59647A");
+        var sm = P(3.12, 1.8, 1.32); s += T.tinyTooth(sm[0], sm[1] + .4, .62, GOLD[0]);
+        s += box(1.3, 2.0, .84, 1.2, .38, .44, GRN, { sw: 1.4, si: .9 });
+        s += L(D(onY(2.38, rectUV(1.4, 2.4, .93, 1.2))), .9, GOLD[0]);
+        var tm = P(1.9, 2.38, 1.06); s += T.tinyTooth(tm[0], tm[1] + .3, .5, GOLD[0]);
+        /* the whistle, the dome, the stack, the headlamp */
+        var wb = P(1.46, 1.8, 1.74), wt = P(1.46, 1.8, 2.04);
+        s += inked(T.seg(wb, wt), 1.4, GOLD[0]) + FO("M" + f(wt[0] - 1.6) + " " + f(wt[1]) + " h3.2 l-.6 -3 h-2 z", GOLD[0], .8);
+        s += cyl(2.06, 1.8, 1.62, .17, 1.92, .17, GOLD[0], GOLD[1], GOLD[0], { sw: 1.3, si: .8 }) + T.dome(2.06, 1.8, 1.92, .17, .14, GOLD[0], GOLD[1], { sw: 1.3 });
+        s += cyl(2.92, 1.8, 1.7, .12, 2.36, .16, CHR.left, CHR.right, "#1E1D26", { sw: 1.4, si: .8 }) + cyl(2.92, 1.8, 2.36, .21, 2.48, .21, CHR.left, CHR.right, "#1E1D26", { sw: 1.4, si: .8 });
+        var stk = P(2.92, 1.8, 2.48); s += T.smoke(stk[0] + 1, stk[1] - 5);
+        s += box(3.0, 1.68, 1.79, .18, .24, .22, STEEL, { sw: 1.1, si: .7 }) + FO(D(ringX(3.18, 1.8, 1.9, .075, 12)), n ? K.litHot : "#FFF3C4", .8);
+        if (sn) s += ell.apply(null, P(2.0, 1.8, 1.8).concat([7, 1.8, "#FFFFFF", 0]));
+        /* the buffer beam and the cowcatcher */
+        s += box(3.12, 1.16, .5, .12, 1.28, .3, RED, { sw: 1.3, si: .8 });
+        var A = [3.24, 1.24, .5], B = [3.24, 2.36, .5], A0 = [3.24, 1.24, .08], B0 = [3.24, 2.36, .08], Tp = [3.58, 1.8, .06], bars = "";
+        s += FO(D([A, Tp, A0]), RED.right, 1.1) + FO(D([B, B0, Tp]), RED.left, 1.1) + FO(D([A, B, Tp]), RED.top, 1.2);
+        for (i = 1; i < 5; i++) bars += D([lerp3(A, B, i / 5), Tp], true);
+        s += L(bars, .8, INK, .6);
+        return s;
+      },
+      lights: function(){
+        var h = P(3.18, 1.8, 1.9), c = P(.86, 2.38, 1.67), a = P(5.2, 1.2, 1.3), b = P(5.2, 2.4, 2.5);
+        return F("M" + f(h[0]) + " " + f(h[1]) + " L" + f(a[0]) + " " + f(a[1]) + " L" + f(b[0]) + " " + f(b[1]) + " Z", "#FFF3C4", .2) + T.glowAt(h[0], h[1], 9) + T.glowAt(c[0], c[1], 8);
+      },
+      bits: function(){
+        var st = P(2.92, 1.8, 2.48), w = P(1.46, 1.8, 2.34), pf = [[1, -8, 5.4, 31], [-4, -15, 6.6, 33], [5, -21, 7.6, 35], [-2, -29, 8.4, 37]], wp = [[-3, -3, 2.6, 41], [-6.4, -7, 3.4, 43]];
+        var all = pf.map(function(q){ return [T.lumps(st[0] + q[0], st[1] + q[1], q[2], q[3], 8), "#FFFFFF"]; }).concat(wp.map(function(q){ return [T.lumps(w[0] + q[0], w[1] + q[1], q[2], q[3], 7), "#FFFFFF"]; }));
+        var s = sil(all, INK, .6) + pf.map(function(q){ return F(T.lumps(st[0] + q[0] + q[2] * .22, st[1] + q[1] + q[2] * .3, q[2] * .6, q[3] + 1, 7, .7), "#E6E6EE", .8); }).join("");
+        return s + L("M" + f(w[0] - 12) + " " + f(w[1] - 2) + " q-2.4 3 0 6 M" + f(w[0] - 15.4) + " " + f(w[1] - 4) + " q-3.4 5 0 10", 1.3);
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  /* Timmy's box: 200 x 262, y from -30; his eyes at y 84, his smile from 101 to 116, his body's edge at 110 runs from
+     x 50.6 to 149.4 and its hem (HEM) round the bottom of the crown to 157 */
+  var HEM = "Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 100 157 Q80 156 65 143 Q60 132 53.4 131 Q50.4 121 50.6 110";
+  var NV = ["#2E3D6B", "#24325A", "#3D4E82"], HK = ["#EAF0F9", "#3D64B2"];
+  var ln = function(d, col, w, op){ return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (op ? ' opacity="' + op + '"' : "") + "/>"; };
+  var O14 = O2.replace("2.2", "1.4"), RJ = ' stroke-linejoin="round"', O3r = O3 + RJ, O4r = O4 + RJ;
+  function polyD(pts){ return "M" + pts.map(function(q){ return f(q[0]) + " " + f(q[1]); }).join(" L") + " Z"; }
+  /* a striped panel between a top edge and a bottom edge (functions of x), from x0 to x1: its base, its stripes inside
+     it (straight, so they never leave it), its outline */
+  function striped(top, bot, x0, x1, step, sw, st){
+    var pts = [], x, i, N = 26, s = "";
+    for (i = 0; i <= N; i++){ x = x0 + (x1 - x0) * i / N; pts.push([x, top(x)]); }
+    for (i = N; i >= 0; i--){ x = x0 + (x1 - x0) * i / N; pts.push([x, bot(x)]); }
+    var d = polyD(pts), lines = "";
+    for (x = x0 + step / 2; x < x1; x += step){ var a = top(x) + .9, b = bot(x) - .9; if (b > a + .4) lines += "M" + f(x) + " " + f(a) + " V" + f(b) + " "; }
+    s += '<path d="' + d + '" fill="' + HK[0] + '"/>' + ln(lines, HK[1], sw) + '<path d="' + d + '" fill="none" ' + (st || O3) + RJ + "/>";
+    return s;
+  }
+  /* the engineer's cap's crown: a round top over a band that dips at the front */
+  var capTop = function(x){ var u = (x - 100) / 48; return 50 - 45 * Math.sqrt(Math.max(0, 1 - u * u)); };
+  var capBot = function(x){ var u = (x - 100) / 48; return 50 + 9 * (1 - u * u); };
+  var range = function(a, b, n){ var out = []; for (var i = 0; i <= n; i++) out.push(a + (b - a) * i / n); return out; };
+  var hemY = function(x){ return 157 - .0114 * (x - 100) * (x - 100); };
+  /* the winged wheel on the conductor's cap */
+  var wing = function(m){ var x = function(v){ return f(100 + v * m); }; return p("M" + x(7) + " 27 Q" + x(14) + " 17.6 " + x(30) + " 18.6 Q" + x(24) + " 22 " + x(25.4) + " 24 Q" + x(19) + " 25 " + x(20) + " 28.4 Q" + x(14) + " 29.6 " + x(8) + " 31.4 Z", GOLD[0], O14) + ln("M" + x(12) + " 25 Q" + x(18) + " 22 " + x(24) + " 21.6", GOLD[1], 1); };
+  var wheelBadge = (function(){ var s = wing(-1) + wing(1) + '<circle cx="100" cy="27" r="7.6" fill="' + GOLD[0] + '" ' + O2.replace("2.2", "1.6") + '/><circle cx="100" cy="27" r="4.8" fill="' + NV[0] + '"/>', d = ""; for (var i = 0; i < 6; i++){ var a = i * Math.PI / 3; d += "M100 27 L" + f(100 + Math.cos(a) * 4.8) + " " + f(27 + Math.sin(a) * 4.8) + " "; } return s + ln(d, GOLD[0], 1.2) + '<circle cx="100" cy="27" r="1.6" fill="' + GOLD[0] + '"/>'; })();
+  /* the pocket watch, in his right hand: a gold case, a face with ticks, its hands at ten past ten */
+  var watch = (function(){
+    var cx = 172, cy = 121, s = '<circle cx="172" cy="109.4" r="2.4" fill="none" stroke="' + INK + '" stroke-width="3.2"/><circle cx="172" cy="109.4" r="2.4" fill="none" stroke="' + GOLD[0] + '" stroke-width="1.4"/>' +
+      p("M170 113.6 v-2.8 h4 v2.8 z", GOLD[0], O14) + '<circle cx="172" cy="121" r="8.6" fill="' + GOLD[0] + '" ' + O2 + '/><circle cx="172" cy="121" r="6.4" fill="#FFFDF6" stroke="' + GOLD[1] + '" stroke-width="1"/>', d = "";
+    for (var i = 0; i < 12; i++){ var a = i * Math.PI / 6, r0 = i % 3 ? 4.9 : 4.2; d += "M" + f(cx + Math.sin(a) * r0) + " " + f(cy - Math.cos(a) * r0) + " L" + f(cx + Math.sin(a) * 5.7) + " " + f(cy - Math.cos(a) * 5.7) + " "; }
+    return s + ln(d, INK, .8) + ln("M172 121 L" + f(cx - Math.sin(Math.PI / 3) * 3) + " " + f(cy - Math.cos(Math.PI / 3) * 3) + " M172 121 L" + f(cx + Math.sin(Math.PI / 3) * 4.4) + " " + f(cy - Math.cos(Math.PI / 3) * 4.4), INK, 1.3) + '<circle cx="172" cy="121" r="1" fill="' + INK + '"/>' +
+      ln("M166.6 116.6 Q168.6 114.6 171 114.2", "#FFFFFF", 1.4, .8);
+  })();
+  var outfits = {
+    "conductor-cap": {
+      note: "A navy conductor's cap: a stiff crown, a gold band and cord, a glossy black visor and a gold winged-wheel badge",
+      top: p("M58 50 L61 14 Q100 3 139 14 L142 50 Q100 60 58 50 Z", NV[0]) + '<path d="M120 8.6 Q132 10.6 139 14 L142 50 Q134 54 124 56 Q129 30 120 8.6 Z" fill="' + NV[1] + '"/>' + '<path d="M58 50 L61 14 Q100 3 139 14 L142 50 Q100 60 58 50 Z" fill="none" ' + O4 + "/>" +
+        p("M61 14 Q100 3 139 14 Q100 25 61 14 Z", NV[2], O3r) + ln("M70 15 Q84 10 98 9.6", "#FFFFFF", 2.2, .4) +
+        p("M59 39 Q100 49 141 39 L142 50 Q100 60 58 50 Z", GOLD[0], O3r) + ln("M59.6 44.4 Q100 54.4 141.4 44.4", GOLD[1], 1.6) +
+        p("M62 49 Q100 62 138 49 Q136 62 100 65 Q64 62 62 49 Z", "#1E2230", O3r) + ln("M74 57 Q100 63 126 57", "#FFFFFF", 2.2, .4) +
+        '<circle cx="62" cy="48" r="3.2" fill="' + GOLD[0] + '" ' + O14 + '/><circle cx="138" cy="48" r="3.2" fill="' + GOLD[0] + '" ' + O14 + "/>" + wheelBadge,
+      say: ["All aboard! Next stop: a sparkling smile.", "Tickets, please. Plaque doesn't get a seat on this train.", "Conductor Timmy, right on schedule. Like your next checkup."]
+    },
+    "engineer-overalls": {
+      note: "Blue-and-white hickory-striped overalls and the striped engineer's cap, a red kerchief and an oil can",
+      face: /* the straps, the pants, the bib, brass buttons, the kerchief knotted at the side, the oil can in his right hand */
+        p("M50.8 109.4 L51.4 100.8 L84.4 127 L76.4 128.4 Z", HK[0], O3r) + ln("M52.6 105.4 L80.4 127.6", HK[1], 2) +
+        p("M149.2 109.4 L148.6 100.8 L115.6 127 L123.6 128.4 Z", HK[0], O3r) + ln("M147.4 105.4 L119.6 127.6", HK[1], 2) +
+        striped(function(){ return 132; }, hemY, 53.6, 146.4, 6, 2.2) +
+        '<path d="M120 132 H146.4 Q140.4 140 135 143 Q126 151 116 154 Q122 144 120 132 Z" fill="#1E3A7A" opacity=".14"/>' +
+        striped(function(){ return 121; }, function(){ return 134; }, 75, 125, 6, 2.2) +
+        p("M90 126.4 h20 v6.4 h-20 z", HK[0], O2.replace("2.2", "1.6")) + ln("M90.8 128.2 h18.4", HK[1], .9, .8) + ln("M94 127 l-1.4 -6", INK, 3.4) + ln("M94 127 l-1.4 -6", "#F2C94C", 1.6) +
+        '<circle cx="79.4" cy="126.6" r="3.2" fill="' + GOLD[0] + '" ' + O14 + '/><circle cx="120.6" cy="126.6" r="3.2" fill="' + GOLD[0] + '" ' + O14 + "/>" +
+        p("M50 109 Q100 126 150 109 L149 116 Q100 133 51 116 Z", "#D9483B", O3) +
+        (function(){ var s = ""; for (var i = 0; i < 8; i++){ var x = 58 + i * 12, t = (x - 50) / 100, y = 112.5 + 34 * t * (1 - t) + (i % 2 ? 1.4 : -1.4); s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="1.3" fill="#FFFFFF"/>'; } return s; })() +
+        p("M143 111 Q155 103 162 109.6 Q155 112 150.6 117.6 Z", "#D9483B", O2) + p("M144.4 116 Q155 121 154.4 131 Q149 125.6 142.4 120.4 Z", "#C2392E", O2) + '<circle cx="145" cy="114.4" r="4.2" fill="#D9483B" ' + O2 + "/>" +
+        ln("M176 116 L193 96", INK, 4.4) + ln("M176 116 L193 96", "#A9B3BE", 2) +
+        p("M164 133 Q163 122 168 119 L180 119 Q185 122 184 133 Q174 136 164 133 Z", "#E2B44A", O3) + ln("M179 121 Q182.4 124 182 132", "#C4932E", 2.6) +
+        p("M169 119 L171 114.4 H177 L179 119 Z", "#C4932E", O2) + ln("M164.6 123.4 Q157.4 124.6 158.4 130 Q160.4 133.4 165 131", INK, 2.6) + ln("M168 124 Q168 128 169.4 131", "#FFFFFF", 1.6, .6),
+      top: /* the striped engineer's cap: a soft round crown in straight stripes, gathered to a button, a short brim */
+        striped(capTop, capBot, 52.2, 147.8, 6.2, 2.3, O4) +
+        F(polyD(range(124, 147.8, 12).map(function(x){ return [x, capTop(x)]; }).concat(range(147.8, 128, 8).map(function(x){ return [x, capBot(x)]; }))), "#1E3A7A", .16) +
+        ln("M56.4 44.6 Q100 54 143.6 44.6", INK, 1.4, .5) +
+        striped(function(x){ var t = (x - 62) / 76; return 49 + 22 * t * (1 - t); }, function(x){ var t = (x - 62) / 76; return 49 + 60 * t * (1 - t); }, 62, 138, 5.6, 2) +
+        '<circle cx="100" cy="6.4" r="3.6" fill="' + HK[1] + '" ' + O2.replace("2.2", "1.6") + "/>" + ln("M64 26 Q71 14 86 9.4", "#FFFFFF", 2.6, .55),
+      say: ["Full steam ahead! Two minutes of brushing, right on time.", "An engineer keeps every part clean and oiled. I keep my enamel shining.", "Oil can for the wheels, floss for the gaps."]
+    },
+    "conductor-coat": {
+      note: "A navy double-breasted conductor's coat with brass buttons and gold cuff rings, and a pocket watch on a gold chain",
+      face: /* the sleeves down his arms, gold rings on the cuffs */
+        p("M57 103.4 C44 100 32.4 105.4 28.4 114.6 C25.2 122.4 31 129 38.4 125.8 C43.4 122.6 48.4 118.8 57 118.8 Z", NV[0], O3r) + p("M143 103.4 C156 100 167.6 105.4 171.6 114.6 C174.8 122.4 169 129 161.6 125.8 C156.6 122.6 151.6 118.8 143 118.8 Z", NV[1], O3r) +
+        ln("M38.8 106 Q34.4 115.4 37.6 124.4 M42.4 104.8 Q38.4 113.6 41.8 122.4", GOLD[0], 1.5) + ln("M161.2 106 Q165.6 115.4 162.4 124.4 M157.6 104.8 Q161.6 113.6 158.2 122.4", GOLD[0], 1.5) + ln("M44.6 105.6 Q49 103.4 54 103.6", "#FFFFFF", 2.2, .4) +
+        /* the coat, the right half in shade */
+        p("M50.6 110 Q100 126 149.4 110 " + HEM + " Z", NV[0], O3r) + '<path d="M101 122 Q126 118 149.4 110 Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 98 157 Q101 140 101 122 Z" fill="' + NV[1] + '"/>' +
+        '<path d="M50.6 110 Q100 126 149.4 110 ' + HEM + ' Z" fill="none" ' + O3r + "/>" +
+        /* the shirt and tie in the V, the lapels, the edge where the fronts overlap */
+        p("M81 113.6 Q100 122 119 113.6 L100 135 Z", "#FFFFFF", O2) + p("M97.4 118.6 h5.2 l-.8 3 1.6 9.4 -3.4 3.6 -3.4 -3.6 1.6 -9.4 z", "#B8323A", O14) +
+        p("M79 112 L100 135 L92.6 137.6 L70 120.4 L74.4 116.4 Z", NV[2], O2) + p("M121 112 L100 135 L107.4 137.6 L130 120.4 L125.6 116.4 Z", NV[2], O2) +
+        ln("M100 135 Q98.6 146 96.6 156.4", INK, 1.8) +
+        /* two rows of brass buttons, pocket flaps, a gold badge on his chest */
+        (function(){ var s = ""; [[89, 142], [111, 142], [90, 150.6], [110, 150.6]].forEach(function(q){ s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="2.8" fill="' + GOLD[0] + '" ' + O14.replace("1.4", "1.2") + '/><circle cx="' + (q[0] - .8) + '" cy="' + (q[1] - .9) + '" r=".8" fill="#FFFFFF"/>'; }); return s; })() +
+        p("M59.4 135.6 L77.6 137.8 L77 141.6 L59.6 139.6 Z", NV[2], O14) + p("M140.6 135.6 L122.4 137.8 L123 141.6 L140.4 139.6 Z", NV[2], O14) + ln("M60.4 139 L76.8 141", GOLD[0], 1, .8) + ln("M139.6 139 L123.2 141", GOLD[0], 1, .8) +
+        p("M61.6 121.4 h11 v6 q-5.5 2.8 -11 0 z", GOLD[0], O14) + T.tinyTooth(67.1, 124.2, .46, "#FFFDF6") +
+        /* the watch chain from a button to the watch in his right hand */
+        '<path d="M111.6 141 Q146 150 170.6 111" fill="none" stroke="' + INK + '" stroke-width="3"/><path d="M111.6 141 Q146 150 170.6 111" fill="none" stroke="' + GOLD[0] + '" stroke-width="1.6" stroke-dasharray="2.2 1.4"/>' + watch,
+      say: ["Right on time. Your next checkup is right on schedule.", "Two minutes, twice a day. I time it on my pocket watch.", "Tickets, please! And a smile. Ah, perfect."]
+    }
+  };
+
+  return { k: "railroad", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the safari set: tools/figures/site/packs/safari.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, D2 = T.D2, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK;
+  var lumps = T.lumps, rng = T.rng, seg = T.seg;
+  var p = T.p, O2 = T.O2, O3 = T.O3, O4 = T.O4;
+  function hex(c){ return [1, 3, 5].map(function(i){ return parseInt(c.substr(i, 2), 16); }); }
+  function mix(a, b, t){ var x = hex(a), y = hex(b); return "#" + x.map(function(v, i){ return ("0" + Math.round(v + (y[i] - v) * t).toString(16)).slice(-2); }).join(""); }
+  function op(s, a){ return s.replace("/>", ' opacity="' + a + '"/>'); }
+  function lerp3(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  /* outline-then-fill: every shape stroked in ink first, then filled on top, so a figure of overlapping parts has one
+     outline round the outside (shapes: [d, fill] for areas, [d, color, width] for strokes) */
+  function sil(shapes, ink, sw){
+    var a = "", b = "";
+    shapes.forEach(function(q){
+      if (q[2]){ a += L(q[0], q[2] + sw * 2, ink); b += L(q[0], q[2], q[1]); }
+      else { a += '<path d="' + q[0] + '" fill="' + ink + '" stroke="' + ink + '" stroke-width="' + f(sw * 2) + '"/>'; b += F(q[0], q[1]); }
+    });
+    return a + b;
+  }
+  /* the convex hull of some screen points (a lying cylinder's outline, a tire seen at an angle) */
+  function hull(pts){
+    pts = pts.slice().sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; });
+    var cr = function(o, a, b){ return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }, lo = [], hi = [], i;
+    for (i = 0; i < pts.length; i++){ while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], pts[i]) <= 0) lo.pop(); lo.push(pts[i]); }
+    for (i = pts.length - 1; i >= 0; i--){ while (hi.length >= 2 && cr(hi[hi.length - 2], hi[hi.length - 1], pts[i]) <= 0) hi.pop(); hi.push(pts[i]); }
+    return lo.slice(0, -1).concat(hi.slice(0, -1));
+  }
+  /* a circle standing up in the plane y = const (a wheel seen from the side), and in the plane x = const */
+  function yRing(x, y, z, r, n){ var out = []; n = n || 20; for (var i = 0; i < n; i++){ var t = i / n * Math.PI * 2; out.push(P(x + Math.cos(t) * r, y, z + Math.sin(t) * r)); } return out; }
+  function xRing(x, y, z, r, n){ var out = []; n = n || 20; for (var i = 0; i < n; i++){ var t = i / n * Math.PI * 2; out.push(P(x, y + Math.cos(t) * r, z + Math.sin(t) * r)); } return out; }
+
+  var GRASS = ["#EACB78", "#DFBD66", "#CCA552", "#A9853C"], NGRASS = ["#7E7A5A", "#716D50", "#636046", "#4E4B37"], SNOWG = ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"];
+  var STRAW = ["#F0D58A", "#D9B866", "#B8923F"], NSTRAW = ["#8E8A62", "#7A7652", "#625E40"];
+  var ACAC = ["#9DBA5C", "#7A9A44", "#5E7E36"], NACAC = ["#4F7A52", "#3E6444", "#2E4E36"], SNOWL = ["#F4F8FB", "#DCE8F2", "#B9CCDD"];
+  function straw(o){ return o.snow ? SNOWL : o.night ? NSTRAW : STRAW; }
+  /* a clump of tall dry grass in screen space, foot at (x, y) */
+  function grassClump(x, y, k, c){
+    var d = "", R = rng(Math.round(x * 3 + y * 7));
+    for (var i = 0; i < 7; i++){ var a = -1.1 + i * .37 + (R() - .5) * .2, h = (9 + R() * 6) * k; d += "M" + f(x + (i - 3) * 1.1 * k) + " " + f(y) + " q" + f(Math.sin(a) * h * .3) + " " + f(-h * .6) + " " + f(Math.sin(a) * h * .75) + " " + f(-h); }
+    return L(d, 2.6 * k + .6) + L(d, 1.4 * k, c[0]) + L("M" + f(x - 2 * k) + " " + f(y) + " q.4 -4 1 -7 M" + f(x + 2 * k) + " " + f(y) + " q-.2 -4 -1 -6", 1, c[2], .8);
+  }
+  /* a flat-topped acacia in screen space: foot at (x, y), h tall to the canopy, w its half width */
+  function acacia(x, y, h, w, c, wood, seed, sw){
+    sw = sw || 1;
+    var ty = y - h, s = "", tr = "M" + f(x) + " " + f(y) + " Q" + f(x + 1) + " " + f(y - h * .45) + " " + f(x + 1.4) + " " + f(y - h * .62);
+    var br = " M" + f(x + 1.4) + " " + f(y - h * .62) + " Q" + f(x - w * .2) + " " + f(y - h * .8) + " " + f(x - w * .62) + " " + f(ty + 2) +
+      " M" + f(x + 1.4) + " " + f(y - h * .62) + " Q" + f(x + w * .25) + " " + f(y - h * .82) + " " + f(x + w * .6) + " " + f(ty + 2) +
+      " M" + f(x + 1.4) + " " + f(y - h * .62) + " Q" + f(x + 1) + " " + f(y - h * .85) + " " + f(x - w * .05) + " " + f(ty + 1);
+    s += L(tr + br, 4.6 * sw + 1) + L(tr, 3 * sw, wood) + L(br, 1.9 * sw, wood);
+    /* the canopy: wide and flat, a lit top and a shade underneath */
+    var top = lumps(x, ty - 1, w, seed, 12, .26), und = lumps(x + w * .08, ty + 1.6, w * .9, seed + 4, 10, .2);
+    s += F(top, c[0]) + F(und, c[1], .95) + O(top, 1.3 * sw) + F(lumps(x - w * .18, ty - 3, w * .62, seed + 9, 9, .22), mix(c[0], "#FFFFFF", .14), .9);
+    return s;
+  }
+
+  /* ------------------------------------------------------------------ the home: a safari lodge --------------------- */
+  var CANVAS = { c: "#EFE3C2", s: "#D3C296", d: "#B9A676" }, THATCH = ["#E5C26E", "#C9A04E", "#A8823A", "#8A6A2E"];
+  var DECK = { top: K.woodLight, left: K.wood, right: K.woodShade };
+  /* the lodge's measures: the deck, the tent on it, the roof's eaves and ridge */
+  var LG = { dz: .75, dx0: 2.5, dx1: 8.6, dy0: 3.0, dy1: 8.9, tx0: 3.0, tx1: 7.9, ty0: 3.45, ty1: 8.1, ex0: 2.3, ex1: 8.78, ey0: 2.8, ey1: 9.02, ze: 3.9, rx0: 4.55, rx1: 6.6, zr: 7.05 };
+  function lantern(x, y, night){
+    /* a hurricane lantern hanging from a hook at screen (x, y) */
+    var g = night ? K.lit : "#FFF3C4", s = L("M" + f(x) + " " + f(y) + " v3", 1.1);
+    s += L("M" + f(x - 3) + " " + f(y + 6) + " Q" + f(x) + " " + f(y + 1) + " " + f(x + 3) + " " + f(y + 6), .9);
+    s += FO("M" + f(x - 2.6) + " " + f(y + 5.6) + " h5.2 l-.8 -2 h-3.6 z", "#5E6A76", .9);
+    s += ell(x, y + 9.6, 3.1, 4, g, 1.1) + L("M" + f(x - 1.6) + " " + f(y + 6.4) + " v6.4 M" + f(x + 1.6) + " " + f(y + 6.4) + " v6.4", .6, INK, .5);
+    s += FO("M" + f(x - 3.2) + " " + f(y + 13.2) + " h6.4 v1.8 h-6.4 z", "#5E6A76", .9);
+    return s;
+  }
+  var homes = {
+    "safari-lodge": {
+      note: "A canvas tent lodge on a raised deck under a tall thatched roof: steps up, the flaps rolled up, lanterns on the poles and a tooth on the ridge",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the ridge", paint: "Canvas color" },
+      door: [5.5, 9.1], brush: [8.0, 9.35], statue: [3.15, 9.55], spots: { door: [6.45, 10.25] }, h: 8.0,
+      eaves: [[LG.ex0, LG.ey1, LG.ze], [LG.ex1, LG.ey1, LG.ze], 4], foot: [LG.dx0, LG.dy0, LG.dx1, LG.dy1], base: [[5.2, 8.95], [5.8, 8.95]], block: [2.3, 2.75, 8.9, 9.3],
+      draw: function(o){
+        var u = o.up, pt = o.paint && o.paint !== "cream" && T.PAINTS[o.paint] ? T.PAINTS[o.paint] : null, s = "", lights = "", i, w;
+        var cv = pt ? { c: mix(pt.c, CANVAS.c, .3), s: mix(pt.s, CANVAS.s, .3), d: mix(pt.s, CANVAS.d, .5) } : CANVAS;
+        var dz = LG.dz, dk = LG.dz - .22, zw = dz + 3.0;
+        /* under the deck: the dark between its posts */
+        s += box(LG.dx0 + .2, LG.dy0 + .2, 0, LG.dx1 - LG.dx0 - .4, LG.dy1 - LG.dy0 - .4, dk, { top: "#5E4A3A", left: "#5E4A3A", right: "#4A3A30" }, { sw: 1.2, si: .6 });
+        [[2.6, 8.8], [4.1, 8.8], [6.9, 8.8], [8.5, 8.8], [8.5, 6.9], [8.5, 4.9], [8.5, 3.1]].forEach(function(q){ s += box(q[0] - .1, q[1] - .1, 0, .2, .2, dk, DECK, { sw: 1.1, si: .6 }); });
+        /* the deck and its planks */
+        s += box(LG.dx0, LG.dy0, dk, LG.dx1 - LG.dx0, LG.dy1 - LG.dy0, .22, DECK, { sw: 1.6, si: 1 });
+        for (i = 1; i < 14; i++){ var px = LG.dx0 + i * (LG.dx1 - LG.dx0) / 14; s += L(D([[px, LG.dy0, dz], [px, LG.dy1, dz]], true), .7, K.woodShade, .8); }
+        /* the steps up to the deck */
+        for (i = 0; i < 3; i++) s += box(4.85, LG.dy1 + i * .35, 0, 1.3, .35, dz * (3 - i) / 4, DECK, { sw: 1.3, si: .8 });
+        /* the railing down the far left side, seen past the tent's corner */
+        var post = function(x, y, h){ var a = D([[x, y, dz], [x, y, dz + h]], true); return L(a, 3) + L(a, 1.5, K.wood); };
+        var rail = function(a, b, z, wd){ var d = D([[a[0], a[1], z], [b[0], b[1], z]], true); return L(d, (wd || 1.6) + 1.6) + L(d, wd || 1.6, K.woodLight); };
+        for (i = 0; i < 4; i++) s += post(2.58, 3.1 + i * 1.6, .7);
+        s += rail([2.58, 3.1], [2.58, 8.82], dz + .7) + rail([2.58, 3.1], [2.58, 8.82], dz + .36, 1);
+        s += rail([7.9, 3.08], [8.55, 3.08], dz + .7);
+        /* the back-right pole */
+        s += cyl(8.55, 3.08, 0, .11, LG.ze, .11, K.wood, K.woodShade, K.woodShade, { sw: 1.3, si: .7 });
+        /* the tent: the side wall in shade, then the front; canvas seams and a darker sod cloth at the foot */
+        var X1 = LG.tx1, Y1 = LG.ty1;
+        s += FO(D(T.onX(X1, T.rectUV(LG.ty0, Y1, dz, zw))), cv.s, 1.6);
+        for (i = 1; i < 6; i++) s += L(D(T.onX(X1, [[LG.ty0 + i * (Y1 - LG.ty0) / 6, dz + .05], [LG.ty0 + i * (Y1 - LG.ty0) / 6, zw]]), true), .8, INK, .2);
+        s += F(D(T.onX(X1, T.rectUV(LG.ty0, Y1, dz, dz + .2))), cv.d, .9);
+        s += FO(D(T.onY(Y1, T.rectUV(LG.tx0, X1, dz, zw))), cv.c, 1.6);
+        for (i = 1; i < 7; i++){ var sx = LG.tx0 + i * (X1 - LG.tx0) / 7; if (Math.abs(sx - 5.5) > .6) s += L(D(T.onY(Y1, [[sx, dz + .05], [sx, zw]]), true), .8, INK, .2); }
+        s += F(D(T.onY(Y1, T.rectUV(LG.tx0, X1, dz, dz + .2))), cv.d, .9);
+        /* the roof's shade on the top of both walls */
+        var vf = LG.ze - (LG.ey1 - Y1), vr = LG.ze - (LG.ex1 - X1);
+        s += F(D(T.onY(Y1, T.rectUV(LG.tx0, X1, vf - .55, zw))), INK, .16) + F(D(T.onX(X1, T.rectUV(LG.ty0, Y1, vr - .55, zw))), INK, .16);
+        /* the windows: screens with their canvas flaps rolled up over them and strapped */
+        var screen = function(face, plane, u0, u1, v0, v1){
+          var on = face === "y" ? T.onY : T.onX, out = FO(D(on(plane, T.rectUV(u0, u1, v0, v1))), o.night ? K.lit : "#5B4A3C", 1.3), g = "";
+          for (var k = 1; k < 5; k++) g += D(on(plane, [[u0 + k * (u1 - u0) / 5, v0], [u0 + k * (u1 - u0) / 5, v1]]), true) + " ";
+          for (k = 1; k < 4; k++) g += D(on(plane, [[u0, v0 + k * (v1 - v0) / 4], [u1, v0 + k * (v1 - v0) / 4]]), true) + " ";
+          out += L(g, .6, o.night ? "#E8B84A" : "#9A8A78", .7);
+          var roll = D(on(plane, [[u0 - .1, v1 + .14], [u1 + .1, v1 + .14]]), true);
+          out += L(roll, 6.4) + L(roll, 4.2, cv.s) + L(roll, 1, cv.c, .9);
+          out += L(D(on(plane, [[u0 + .18, v1 + .38], [u0 + .18, v1 - .02]]), true) + D(on(plane, [[u1 - .18, v1 + .38], [u1 - .18, v1 - .02]]), true), 1.6, "#7A5A3A");
+          var lt = ""; if (o.night){ var c = P.apply(null, face === "y" ? [(u0 + u1) / 2, plane, (v0 + v1) / 2] : [plane, (u0 + u1) / 2, (v0 + v1) / 2]); lt = T.glowAt(c[0], c[1], 9); }
+          return { s: out, lights: lt };
+        };
+        [[3.45, 4.5], [6.5, 7.55]].forEach(function(q){ w = screen("y", Y1, q[0], q[1], dz + .72, dz + 1.42); s += w.s; lights += w.lights; });
+        w = screen("x", X1, 5.05, 6.55, dz + .72, dz + 1.42); s += w.s; lights += w.lights;
+        /* the doorway: dark inside (lamplit at night), its two flaps tied back to the sides */
+        var dU0 = 5.05, dU1 = 5.95, dTop = dz + 1.8, opening = D(T.onY(Y1, T.archUV(dU0, dU1, dz, dTop, 8)));
+        s += FO(opening, o.night ? K.lit : "#4E3E32", 1.4);
+        if (!o.night) s += F(D(T.onY(Y1, [[dU0 + .1, dz], [dU1 - .1, dz], [dU1 - .25, dz + .5], [dU0 + .25, dz + .5]])), "#6E5A48", .8);
+        else lights += T.glowAt.apply(null, P(5.5, Y1, dz + .9).concat([13])) + FO(opening, K.lit, 1.4);
+        var flap = function(m){
+          var u = function(v){ return 5.5 + (v - 5.5) * m; };
+          var q = [[u(4.72), dTop + .06], [u(5.6), dTop + .06], [u(5.02), dz + .82], [u(5.1), dz + .02], [u(4.74), dz + .02], [u(4.8), dz + .82]];
+          return FO(D(T.onY(Y1 + .02, q)), m > 0 ? cv.c : mix(cv.c, cv.s, .5), 1.3) + L(D(T.onY(Y1 + .02, [[u(5.2), dTop - .1], [u(4.94), dz + .86]]), true), .8, cv.d) +
+            L(D(T.onY(Y1 + .03, [[u(4.72), dz + .84], [u(5.06), dz + .84]]), true), 2.2, "#7A5A3A");
+        };
+        s += flap(1) + flap(-1);
+        /* a potted aloe by the door, on the front porch */
+        var pa = P(4.5, 8.55, dz);
+        s += FO("M" + f(pa[0] - 3.4) + " " + f(pa[1] - 5.4) + " h6.8 l-1 5.2 q-2.4 1.2 -4.8 0 z", "#C9603E", 1.1);
+        [[-5, -9], [-2.4, -12], [0, -13], [2.6, -12], [5, -9]].forEach(function(q){ s += FO("M" + f(pa[0] - 1) + " " + f(pa[1] - 5) + " L" + f(pa[0] + q[0]) + " " + f(pa[1] + q[1]) + " L" + f(pa[0] + 1) + " " + f(pa[1] - 5) + " Z", "#7FA88A", .8); });
+        /* on the side porch, by the back corner: two clay water jars, a big one and a small one */
+        [[8.2, 4.5, .18, .46], [8.22, 4.02, .13, .32]].forEach(function(q){
+          s += cyl(q[0], q[1], dz, q[2] * .8, dz + q[3], q[2] * .62, "#C9744A", "#A65A36", "#5E3A2A", { sw: 1.1, si: .6 });
+          s += L(D([[q[0] + q[2] * .7, q[1] + q[2] * .5, dz + q[3] * .55], [q[0] - q[2] * .2, q[1] + q[2] * .8, dz + q[3] * .55]], true), .8, "#F0C9A0", .8);
+        });
+        /* the railings along the front and the right side, open where the steps come up */
+        [[2.58, 3.35, 4.15, 4.85], [6.15, 6.95, 7.75]].forEach(function(xs){ xs.forEach(function(x){ s += post(x, 8.82, .7); }); });
+        s += rail([2.58, 8.82], [4.85, 8.82], dz + .7) + rail([6.15, 8.82], [8.55, 8.82], dz + .7) + rail([2.58, 8.82], [4.85, 8.82], dz + .36, 1) + rail([6.15, 8.82], [8.55, 8.82], dz + .36, 1);
+        [3.85, 4.8, 5.85, 6.85, 7.85].forEach(function(y){ s += post(8.55, y, .7); });
+        s += rail([8.55, 3.08], [8.55, 8.82], dz + .7) + rail([8.55, 3.08], [8.55, 8.82], dz + .36, 1);
+        /* the front poles, rough timber, a lantern hanging from each */
+        s += cyl(2.55, 8.85, 0, .12, LG.ze, .12, K.wood, K.woodShade, K.woodShade, { sw: 1.4, si: .7 }) + cyl(8.55, 8.85, 0, .12, LG.ze, .12, K.wood, K.woodShade, K.woodShade, { sw: 1.4, si: .7 });
+        [[2.55, 8.85], [8.55, 8.85]].forEach(function(q, k){
+          var a = P(q[0], q[1], LG.ze - .55), hx = a[0] + (k ? -4.6 : 4.6);
+          s += L("M" + f(a[0]) + " " + f(a[1]) + " h" + (k ? -4.6 : 4.6), 1.6) + lantern(hx, a[1], o.night);
+          if (o.night) lights += T.glowAt(hx, a[1] + 10, 12) + ell(hx, a[1] + 9.6, 3.1, 4, K.litHot, 1.1);
+        });
+        /* the roof: a tall hip roof of thatch, the front slope lit, the right hip in shade, rows of straw, a ragged
+           fringe along the eaves and a bound ridge */
+        var E0 = [LG.ex0, LG.ey1, LG.ze], E1 = [LG.ex1, LG.ey1, LG.ze], B = [LG.ex1, LG.ey0, LG.ze], R0 = [LG.rx0, (LG.ey0 + LG.ey1) / 2, LG.zr], R1 = [LG.rx1, (LG.ey0 + LG.ey1) / 2, LG.zr];
+        var th = o.snow ? ["#E9D9A6", "#C9B27A", "#A8904E", "#8A6A2E"] : THATCH;
+        s += F(D([E0, E1, R1, R0]), th[0]) + F(D([B, E1, R1]), th[1]);
+        var rows = "", ticks = "", R = rng(19);
+        for (i = 1; i < 7; i++){
+          var t = i / 7.2, a0 = lerp3(E0, R0, t), a1 = lerp3(E1, R1, t), b0 = lerp3(B, R1, t);
+          rows += D([a0, a1, b0], true) + " ";
+          for (var j = 0; j < 22; j++){ var tt = (j + R() * .6) / 22, q = j < 15 ? P.apply(null, lerp3(a0, a1, tt * 22 / 15)) : P.apply(null, lerp3(a1, b0, (j - 15 + R() * .6) / 7)); ticks += "M" + f(q[0]) + " " + f(q[1] + .4) + " l" + f((R() - .5) * .8) + " 2.6 "; }
+        }
+        s += L(rows, 1, th[2], .8) + L(ticks, .8, th[2], .65);
+        /* the hip and the ridge, bound */
+        var hip = D([E1, R1], true), rdg = D([R0, R1], true);
+        s += L(hip, 2.2, th[2], .9) + L(rdg, 6.4) + L(rdg, 4, th[3]) + L(rdg, 1.2, th[1], .9);
+        [.25, .5, .75].forEach(function(t){ var q = P.apply(null, lerp3(R0, R1, t)); s += L("M" + f(q[0] - 1) + " " + f(q[1] - 3) + " l1.6 5", 1.3, "#6B4A2B"); });
+        /* the fringe: the thatch's thick edge, cut ragged */
+        var fringe = function(a, b, n){
+          var pa = P.apply(null, a), pb = P.apply(null, b), d = "M" + f(pa[0]) + " " + f(pa[1]) + " L" + f(pb[0]) + " " + f(pb[1]);
+          for (var k = n; k >= 0; k--){ var tt = k / n, x = pa[0] + (pb[0] - pa[0]) * tt, y = pa[1] + (pb[1] - pa[1]) * tt; d += " L" + f(x) + " " + f(y + (k % 2 ? 3 : 4.6)); }
+          return d + " Z";
+        };
+        s += FO(fringe(E0, E1, 34), th[1], 1.4) + FO(fringe(E1, B, 20), th[2], 1.4);
+        s += O(D([E0, E1, B, R1, R0]), 2);
+        if (o.snow){
+          var cap = function(a, b, top0, top1, n){
+            var d = D([top0, top1], true), pa = lerp3(top1, b, .5), pb = lerp3(top0, a, .5), qa = P.apply(null, pa), qb = P.apply(null, pb);
+            d += " L" + f(qa[0]) + " " + f(qa[1]);
+            for (var k = 1; k <= n; k++){ var tt = k / n, x = qa[0] + (qb[0] - qa[0]) * tt, y = qa[1] + (qb[1] - qa[1]) * tt, mx = qa[0] + (qb[0] - qa[0]) * (tt - .5 / n), my = qa[1] + (qb[1] - qa[1]) * (tt - .5 / n); d += " Q" + f(mx) + " " + f(my + (k % 2 ? 4 : 2.4)) + " " + f(x) + " " + f(y); }
+            return FO(d + " Z", "#FFFFFF", 1.2);
+          };
+          s += cap(E0, E1, R0, R1, 9) + cap(E1, B, R1, R1, 5);
+        }
+        /* on top: a carved post with a tooth, and the flag on the ridge's far end */
+        var tp = P.apply(null, lerp3(R0, R1, .3));
+        s += L("M" + f(tp[0]) + " " + f(tp[1]) + " v-6", 3.6) + L("M" + f(tp[0]) + " " + f(tp[1]) + " v-6", 1.8, K.wood) + T.tinyTooth(tp[0], tp[1] - 10, .9, "#FFFDF6");
+        if (u.flag) s += T.flagOn(R1[0] - .05, R1[1], R1[2] - .05, 2.0);
+        /* dry grass round the deck's corner posts (the lodge stands on posts, so no skirt runs along its foot) */
+        [[2.62, 9.08, .8], [8.8, 5.9, .75], [8.8, 7.9, .6]].forEach(function(q){ var a = P(q[0], q[1], 0); s += grassClump(a[0], a[1], q[2], straw(o)); });
+        if (o.night) lights += T.firefly(132, 140, .3) + T.firefly(272, 128, 1.5);
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: golden savanna ------------------- */
+  /* farLift 0: the backdrop is drawn where it shows, over the hill's crest (y 128 at the picture's edges, 78 in the middle) */
+  function giraffe(x, y, k, c, ink, flip){
+    /* a giraffe standing on the far plain, hooves at (x, y), facing left (flip: right): a sloping back, a long neck
+       tapering to a wedge of a head with two ossicones, patches in a darker tan */
+    var m = flip ? -1 : 1, q = function(a, b){ return f(x + a * k * m) + " " + f(y + b * k); };
+    var body = "M" + q(-8.6, -15) + " C" + q(-9.4, -20.6) + " " + q(-5, -23) + " " + q(0, -21.6) + " C" + q(4.6, -20.4) + " " + q(8.4, -19.2) + " " + q(8.8, -16.2) + " C" + q(9, -13.6) + " " + q(7, -12.4) + " " + q(4, -12.6) + " L" + q(-5, -12.6) + " C" + q(-7.4, -12.6) + " " + q(-8.6, -13.4) + " " + q(-8.6, -15) + " Z";
+    var neck = "M" + q(-8.8, -17.6) + " C" + q(-10, -25) + " " + q(-11.2, -31) + " " + q(-12.4, -37.6) + " L" + q(-9, -38.6) + " C" + q(-7.6, -31) + " " + q(-5.6, -25) + " " + q(-3.2, -21.2) + " Z";
+    var head = "M" + q(-8.6, -39) + " C" + q(-9.2, -41.6) + " " + q(-12.4, -42) + " " + q(-13.8, -40.6) + " L" + q(-17.6, -37.2) + " C" + q(-18.4, -36) + " " + q(-17.2, -34.6) + " " + q(-15.8, -35.2) + " L" + q(-11, -36.4) + " C" + q(-9, -36.8) + " " + q(-8.2, -37.6) + " " + q(-8.6, -39) + " Z";
+    var s = sil([
+      [neck, c[0]], [head, c[0]], [body, c[0]],
+      ["M" + q(-6.8, -13.4) + " L" + q(-7.2, 0) + " M" + q(-4, -13) + " L" + q(-3.8, 0) + " M" + q(4.2, -13) + " L" + q(4.4, 0) + " M" + q(6.8, -13.6) + " L" + q(7.4, 0), c[0], 1.6 * k],
+      ["M" + q(8.6, -17) + " Q" + q(10, -14) + " " + q(9.6, -9.8), c[0], .8 * k],
+      ["M" + q(-11.6, -41) + " L" + q(-12, -44) + " M" + q(-9.8, -40.6) + " L" + q(-9.6, -43.6) + " M" + q(-9.6, -39.6) + " L" + q(-6.8, -41), c[0], 1 * k]
+    ], ink, .7);
+    s += L("M" + q(-12, -44) + " l.01 0 M" + q(-9.6, -43.6) + " l.01 0 M" + q(9.6, -9.8) + " l.01 0", 1.9 * k, ink);
+    s += L("M" + q(-8.4, -37.6) + " C" + q(-7.2, -31) + " " + q(-5.4, -25.6) + " " + q(-3.6, -22), 1.1 * k, c[1]);
+    var sp = ""; [[-5.4, -18], [-1.6, -19.6], [2.2, -18.6], [5.6, -17], [-3, -15], [1, -14.8], [4.6, -14.4], [-8.4, -22.6], [-9.4, -27.4], [-10.6, -32.4], [-7, -18.4]].forEach(function(t){ sp += "M" + q(t[0], t[1]) + " l" + f(.9 * k * m) + " .2 "; });
+    return s + L(sp, 1.6 * k, c[1]) + ell(x - 15.6 * k * m, y - 36.6 * k, .7 * k, .5 * k, ink, 0);
+  }
+  function elephant(x, y, k, c, ink, flip){
+    var m = flip ? -1 : 1, q = function(a, b){ return f(x + a * k * m) + " " + f(y + b * k); };
+    return sil([
+      ["M" + q(-10, -6) + " C" + q(-12, -16) + " " + q(-4, -20) + " " + q(4, -19) + " C" + q(12, -18) + " " + q(14, -12) + " " + q(12, -5) + " C" + q(6, -3) + " " + q(-6, -3) + " " + q(-10, -6) + " Z", c[0]],
+      ["M" + q(-8.6, -6) + " L" + q(-8.6, 0) + " M" + q(-4.4, -5) + " L" + q(-4.4, 0) + " M" + q(6, -5) + " L" + q(6, 0) + " M" + q(10, -6) + " L" + q(10.2, 0), c[0], 3.2 * k],
+      ["M" + q(-12, -10) + " C" + q(-17, -11) + " " + q(-17, -18) + " " + q(-11, -19) + " C" + q(-8, -19) + " " + q(-7, -15) + " " + q(-8, -11) + " Z", c[0]],
+      ["M" + q(-15, -12) + " Q" + q(-17.4, -6) + " " + q(-16, -1.6), c[0], 2 * k],
+      ["M" + q(12.4, -12) + " Q" + q(14.4, -9) + " " + q(14, -6), c[0], .9 * k]
+    ], ink, .7) + F("M" + q(-11.4, -17.4) + " C" + q(-7.4, -18) + " " + q(-6.6, -12.4) + " " + q(-9, -10.6) + " C" + q(-11, -12.4) + " " + q(-12, -15) + " " + q(-11.4, -17.4) + " Z", c[1]) +
+      L("M" + q(-13, -10.4) + " Q" + q(-14.8, -8.4) + " " + q(-17, -9.2), 1.6 * k + .9, ink) + L("M" + q(-13, -10.4) + " Q" + q(-14.8, -8.4) + " " + q(-17, -9.2), 1.2 * k, c[2] || "#FFFBEF");
+  }
+  function zebra(x, y, k, night){
+    /* a zebra grazing, head down, in screen space: hooves at (x, y) */
+    var q = function(a, b){ return f(x + a * k) + " " + f(y + b * k); }, w = night ? "#C9C4D0" : "#FFFFFF", b = night ? "#2B2834" : "#2B2230";
+    var s = sil([
+      ["M" + q(-7, -9) + " C" + q(-7, -13.4) + " " + q(4, -14) + " " + q(7, -12) + " C" + q(9.4, -10.4) + " " + q(9, -7) + " " + q(7, -6) + " C" + q(2, -5) + " " + q(-5, -5) + " " + q(-7, -9) + " Z", w],
+      ["M" + q(-5.6, -7) + " L" + q(-6, 0) + " M" + q(-3, -6) + " L" + q(-2.8, 0) + " M" + q(4.6, -6) + " L" + q(4.4, 0) + " M" + q(6.6, -7) + " L" + q(7, 0), w, 1.6 * k],
+      ["M" + q(-6, -11) + " C" + q(-9, -10) + " " + q(-11, -6) + " " + q(-11.4, -2.4), w, 3 * k],
+      ["M" + q(-12.6, -3.4) + " C" + q(-13, -1) + " " + q(-11, .6) + " " + q(-9.6, -.6) + " L" + q(-10, -3.6) + " Z", w],
+      ["M" + q(8.4, -10.4) + " Q" + q(10.6, -8) + " " + q(10, -4.6), w, .8 * k]
+    ], INK, .7);
+    s += L("M" + q(-4, -12.6) + " q1 3 0 6.4 M" + q(-1, -13) + " q1.2 3.4 0 7.4 M" + q(2, -13) + " q1 3.4 -.2 7.4 M" + q(5, -12.6) + " q1 3 0 6.2 M" + q(-7.6, -10) + " l2 2 M" + q(-9, -7.6) + " l2.2 1.4 M" + q(-10.4, -5) + " l2.2 .8", 1.2 * k, b);
+    s += L("M" + q(-6, -11.6) + " C" + q(-9, -10.6) + " " + q(-10.8, -7) + " " + q(-11.2, -4), 1.4 * k, b) + L("M" + q(-5.8, -2) + " h.8 M" + q(4.4, -2) + " h.8", 1.2 * k, b);
+    return s;
+  }
+  function kopje(x, y, k, o){
+    var c = o.night ? ["#8E8A9A", "#6E6A7C"] : ["#D9CCB8", "#B5A690"], s = "";
+    [[-6, 0, 8, 6], [5, 1, 6, 4.6], [-1, -7, 6, 5]].forEach(function(r, i){
+      var d = lumps(x + r[0] * k, y + r[1] * k - r[3] * k * .7, r[2] * k, 31 + i, 8, r[3] / r[2]);
+      s += F(d, c[0]) + F(lumps(x + r[0] * k + r[2] * k * .3, y + r[1] * k - r[3] * k * .5, r[2] * k * .66, 34 + i, 7, r[3] / r[2]), c[1], .9) + O(d, 1.3) + (o.snow ? F(lumps(x + r[0] * k - 1, y + r[1] * k - r[3] * k * 1.2, r[2] * k * .7, 40 + i, 7, .3), "#FFFFFF") : "");
+    });
+    return s;
+  }
+  function termites(x, y, k, o){
+    /* a termite mound: a tall knobbly tower of red earth with a few chimneys */
+    var c = o.night ? ["#8A6A62", "#6E544E"] : ["#C9744A", "#A65A36"], q = function(a, b){ return f(x + a * k) + " " + f(y + b * k); };
+    var d = "M" + q(-8, 0) + " Q" + q(-9, -6) + " " + q(-6, -10) + " Q" + q(-6, -18) + " " + q(-3, -24) + " Q" + q(-2, -30) + " " + q(0, -31) + " Q" + q(2, -30) + " " + q(2.6, -24) + " Q" + q(4, -22) + " " + q(5, -18) + " Q" + q(6, -16) + " " + q(6.4, -12) + " Q" + q(9, -8) + " " + q(8.4, 0) + " Q" + q(0, 2.4) + " " + q(-8, 0) + " Z";
+    var s = F(d, c[0]) + F("M" + q(1.4, -29) + " Q" + q(2, -26) + " " + q(2.6, -24) + " Q" + q(4, -22) + " " + q(5, -18) + " Q" + q(6, -16) + " " + q(6.4, -12) + " Q" + q(9, -8) + " " + q(8.4, 0) + " Q" + q(4, 1.6) + " " + q(1, 1.6) + " Q" + q(3, -12) + " " + q(1.4, -29) + " Z", c[1], .9) + O(d, 1.3);
+    s += L("M" + q(-5, -6) + " q2 1 4 0 M" + q(-3, -15) + " q1.4 .8 3 0 M" + q(2, -9) + " q1.6 1 3.4 0", .9, c[1]) + ell(x - .6 * k, y - 30.4 * k, 1.1 * k, .6 * k, "#5E3A2A", 0) + ell(x + 5.6 * k, y - 13.4 * k, 1 * k, .5 * k, "#5E3A2A", 0);
+    if (o.snow) s += F("M" + q(-2.6, -24) + " Q" + q(0, -32) + " " + q(2.6, -24) + " q-2.6 1.4 -5.2 0 z", "#FFFFFF");
+    return s;
+  }
+  var scenes = {
+    "golden-savanna": T.hillScene({
+      note: "Golden grass and flat-topped acacias, giraffes and an elephant on the skyline, a far snowy mountain and a big warm sun",
+      path: "dirt", lamp: "lantern", skirt: "sand", grade: ["#FFC870", .06], farLift: 0,
+      /* the tree spot: a flat-topped acacia; tapped, it shakes and a few curly seed pods drop */
+      tree: function(b, o){
+        var c = o.snow ? SNOWL : o.night ? NACAC : ACAC, wood = o.night ? "#5E4A40" : "#7A5A44";
+        var s = acacia(b[0], b[1], 36, 25, c, wood, 61, 1.1);
+        if (!o.snow) s += F(lumps(b[0] + 9, b[1] - 38.4, 7, 66, 7, .3), c[2], .6);
+        var pods = ""; [[-12, -28], [4, -24], [14, -30]].forEach(function(q, i){ pods += L("M" + f(b[0] + q[0]) + " " + f(b[1] + q[1]) + " q2.4 -2 3.6 .6 q1.2 2.6 3.6 1", 2.8) + L("M" + f(b[0] + q[0]) + " " + f(b[1] + q[1]) + " q2.4 -2 3.6 .6 q1.2 2.6 3.6 1", 1.4, "#B98A4E"); });
+        return { s: s, bits: G("tp-drop", pods) };
+      },
+      ground: function(o){ return o.snow ? SNOWG : o.night ? NGRASS : GRASS; },
+      sky: function(o){
+        if (o.night) return T.bands(["#1A1E4A", "#222960", "#2C3470", "#3A3F7C", "#4A4A86"], 0, 170) + T.starField(57, 30, 120) + T.moon(98, 38);
+        var birds = ""; [[156, 50, 1], [166, 44, .8], [176, 52, .9], [262, 36, .7], [270, 40, .6]].forEach(function(q){ birds += L("M" + f(q[0] - 3.6 * q[2]) + " " + f(q[1] - 1) + " q" + f(1.8 * q[2]) + " " + f(-2 * q[2]) + " " + f(3.6 * q[2]) + " 0 q" + f(1.8 * q[2]) + " " + f(-2 * q[2]) + " " + f(3.6 * q[2]) + " 0", 1.2, INK, .7); });
+        var streak = function(x, y, w){ return FO("M" + f(x) + " " + f(y) + " q" + f(w * .2) + " -4.6 " + f(w * .45) + " -2.6 q" + f(w * .25) + " -4 " + f(w * .55) + " 1 q" + f(-w * .5) + " 3.6 " + f(-w) + " 1.6 z", "#FFF4DC", 1.1); };
+        /* a big warm sun: its glow spreads wide over the sky */
+        var glow = op(circ(100, 40, 40, "#FFE9B0", 0), .45) + op(circ(100, 40, 28, "#FFE29A", 0), .6);
+        return T.bands(["#F6C680", "#F8D294", "#FADCA8", "#FCE6BC", "#FDEFD2"], 0, 170) + glow + T.sun(100, 40) + streak(196, 30, 48) + streak(318, 22, 40) + T.cloud(236, 16, .55) + birds;
+      },
+      far: function(o){
+        var n = o.night, sn = o.snow, s = "";
+        var mt = sn ? ["#E6EEF6", "#C9D7E6"] : n ? ["#4A4A7A", "#3C3C68"] : ["#B9A8C2", "#A090AE"], cap = n ? "#DCE0F0" : "#FFFFFF";
+        var plain = sn ? ["#EEF4FA", "#DCE8F2"] : n ? ["#5E5E62", "#545458"] : ["#F0D69A", "#E6C884"];
+        var dark = sn ? ["#B9C4D2", "#9AA6B6"] : n ? ["#26253E", "#1C1B30"] : ["#B98A52", "#946A3C"], ink = n ? "#14132A" : sn ? "#7E8A9C" : "#7A5A36";
+        /* the mountain: broad and gentle, a flat snowy top, far off on the right; a wisp of cloud round its waist */
+        var mtn = "M240 136 C262 118 282 92 298 74 Q304 67 312 66 L330 65.4 Q338 65.6 343 71 C356 88 376 112 404 126 V170 H240 Z";
+        s += F(mtn, mt[0]) + F("M330 65.4 Q338 65.6 343 71 C356 88 376 112 404 126 V170 H344 C350 136 346 98 330 65.4 Z", mt[1], .9) + L("M240 136 C262 118 282 92 298 74 Q304 67 312 66 L330 65.4 Q338 65.6 343 71 C356 88 376 112 404 126", 1.4, INK, .5);
+        s += FO("M295 78 Q302 67 312 66 L330 65.4 Q338 65.6 345 73.4 L340 76.4 L335 72.4 L330 79 L323 73.6 L317 80 L310 74.6 L303 81 Z", cap, 1.1);
+        s += L("M300 90 q-6 12 -14 22 M314 86 q-2 14 -8 28 M334 84 q6 14 16 26", 1, mt[1], .8);
+        s += G("tp-cloud", FO("M272 90 q6 -6 16 -4 q8 -5 18 -1 q10 -4 18 1 q10 -2 14 3 q-6 3 -16 2 q-10 3 -20 0 q-10 3 -18 0 q-8 2 -12 -1 z", n ? "#8E8EB4" : "#FFFFFF", 1), ' opacity=".9"');
+        /* the far plain, hazy gold, and on it giraffes, acacias and an elephant */
+        s += F("M0 112 Q40 104 86 108 Q150 100 210 104 Q280 96 322 102 Q364 98 404 104 V300 H0 Z", plain[0]) + L("M0 112 Q40 104 86 108 Q150 100 210 104 Q280 96 322 102 Q364 98 404 104", 1.2, INK, .4);
+        var fc = sn ? ["#DCE6F0", "#B9C9DA", "#A4B4C6"] : n ? ["#2E3E40", "#263436", "#1E2A2C"] : ["#B9B070", "#9A9258", "#868048"];
+        s += acacia(282, 101, 14, 13, fc, ink, 71, .7) + acacia(352, 104, 12, 11, fc, ink, 73, .7);
+        var gc = sn ? ["#CDBFAE", "#A8988A"] : n ? ["#2A2944", "#1E1D34"] : ["#D9A464", "#A8703C"];
+        s += giraffe(62, 110.6, .9, gc, ink) + giraffe(75, 111.4, .5, gc, ink) + giraffe(88, 108, .76, gc, ink, true);
+        s += elephant(322, 103, .9, [mt[0] === "#B9A8C2" ? "#A3949C" : dark[0], n ? "#1C1B30" : "#8A7C86", n ? "#8E8AA6" : "#FFFBEF"], n ? ink : "#6E6270") + elephant(337, 103.6, .5, [mt[0] === "#B9A8C2" ? "#A3949C" : dark[0], n ? "#1C1B30" : "#8A7C86", n ? "#8E8AA6" : "#FFFBEF"], n ? ink : "#6E6270");
+        s += F("M0 150 Q70 134 140 142 Q230 130 300 146 Q360 136 404 144 V300 H0 Z", plain[1]);
+        return s;
+      },
+      flat: function(o, on){
+        var c = straw(o);
+        if (o.snow) return T.scatter(171, 12, on, function(sx, sy){ return ell(sx, sy, 2.4, 1.2, "#D6E4F1", 0); }).join("");
+        return T.scatter(171, 34, on, function(sx, sy, i){ return i % 3 ? L("M" + f(sx - 2.4) + " " + f(sy) + " l-.4 -4.6 M" + f(sx) + " " + f(sy) + " v-6 M" + f(sx + 2.4) + " " + f(sy) + " l.6 -4.4", 1.1, c[i % 2 ? 1 : 2]) : T.tuft(sx, sy, o.night ? "#6E6C4E" : "#C9A85A", .9); }).join("") +
+          T.scatter(172, 12, on, function(sx, sy, i){ return ell(sx, sy, 1.8, 1, o.night ? "#7A7468" : ["#D9C9A8", "#C4B08C"][i % 2], .6); }).join("") +
+          T.scatter(173, 7, on, function(sx, sy, i){ return circ(sx, sy - 2, 1.4, o.night ? "#9C8FB0" : ["#F2F2F2", "#E8A33D", "#B08CFF"][i % 3], .6); }).join("");
+      },
+      props: function(o, on){
+        /* set by hand round the yard: [x, y on the plot, what, size] */
+        var c = o.snow ? SNOWL : o.night ? NACAC : ACAC, wood = o.night ? "#5E4A40" : "#7A5A44", out = [];
+        [[-3.2, 12.6, 2], [17.4, 4.2, 0, 1.15], [12.4, 19.6, 0, .95], [13.6, -2.4, 0, .7], [19.6, 11.4, 3], [-2.8, 8.6, 1], [16.4, 15.6, 2], [3.2, 17.4, 4],
+          [18.4, 8.4, 1], [8.2, 19.6, 2], [21, 6.4, 1], [16.4, .6, 1], [5.6, 19.4, 1]].forEach(function(q, i){
+          var a = P(q[0], q[1], 0), sx = a[0], sy = a[1], k = q[2], s;
+          if (!on(sx, sy, q[0], q[1])) return;
+          if (k === 0) s = ell(sx + 2, sy + .6, 14 * q[3], 3, "#1B2A3A", 0, .1) + acacia(sx, sy, 34 * q[3], 24 * q[3], c, wood, 80 + i, q[3]) + grassClump(sx - 6, sy + 1, .8, straw(o));
+          else if (k === 1) s = grassClump(sx, sy, 1, straw(o)) + grassClump(sx + 7, sy + 2, .75, straw(o));
+          else if (k === 2) s = kopje(sx, sy, 1, o) + grassClump(sx + 9, sy + 1, .7, straw(o));
+          else if (k === 3) s = termites(sx, sy, 1, o) + grassClump(sx - 8, sy + 1, .7, straw(o));
+          else s = ell(sx, sy + .6, 13, 2.6, "#1B2A3A", 0, .1) + (o.snow ? "" : zebra(sx, sy, 1.15, o.night)) + grassClump(sx - 12, sy + 1, .8, straw(o));
+          out.push({ x: q[0], y: q[1], s: s });
+        });
+        return out;
+      },
+      fg: function(o){ return o.night ? T.firefly(90, 200, .3) + T.firefly(308, 214, 1.2) + T.firefly(250, 236, 2.1) : ""; }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* the jeep: along x, its front (grille and headlights) facing +x; the tub open, a roll frame carrying the rack */
+  var JP = { x0: .45, x1: 3.15, y0: 1.2, y1: 2.45, zb: .52, zt: 1.15, wr: .4, ax: [.98, 2.62], zr: 1.95 };
+  var OLIVE = { c: "#8FA65E", s: "#6E8648", t: "#A9BF78", d: "#4E6034" };
+  function tire(x, y, z, r, wd, o){
+    var outer = yRing(x, y, z, r, 22), inner = yRing(x, y - wd, z, r, 22), rub = o.night ? "#2E2A36" : "#3A3640";
+    var s = FO(D2(hull(outer.concat(inner))), rub, 1.4) + FO(D2(outer), "#4A4652", 1.2) + FO(D2(yRing(x, y + .01, z, r * .56, 16)), o.night ? "#9AA4AF" : "#C9D1D9", 1) + circ.apply(null, P(x, y + .02, z).concat([1.3, "#5E6A76"]));
+    var tr = ""; for (var i = 0; i < 10; i++){ var t = i / 10 * Math.PI * 2, a = P(x + Math.cos(t) * r * .78, y + .01, z + Math.sin(t) * r * .78), b = P(x + Math.cos(t) * r * .96, y + .01, z + Math.sin(t) * r * .96); tr += seg(a, b) + " "; }
+    return s + L(tr, .9, "#6E6A74");
+  }
+  function headlamps(){ var J = JP; return [P(J.x1 + .02, J.y0 + .3, J.zt - .24), P(J.x1 + .02, J.y1 - .3, J.zt - .24)]; }
+  var yard = {
+    "watering-hole": {
+      note: "A little pond with reeds at the back, rounded rocks, lily pads and an egret on a stone", spot: [3.35, 3.4],
+      egg: { n: "The watering hole", does: "a hippo surfaces, wiggles its ears and blows bubbles", say: "Blub blub! A hippo's big tusks are teeth that never stop growing." }, anim: "tp-peek 2.6s",
+      draw: function(o){
+        var c = P(1.75, 1.75, 0), x = c[0], y = c[1], s = ell(x + 2, y + 3, 33, 13, "#1B2A3A", 0, .1), i;
+        var bank = lumps(x, y, 31, 23, 11, .5), mud = o.snow ? ["#E8EEF4", "#C9D7E4"] : o.night ? ["#7A6650", "#5E4E3E"] : ["#C9A272", "#A8835A"];
+        var water = o.snow ? "#CFE6F4" : o.night ? "#3E6E98" : K.water, wl = o.snow ? "#FFFFFF" : o.night ? "#7FA8CC" : K.waterLight;
+        s += FO(bank, mud[0], 1.5) + F(lumps(x + 2, y + 2, 27, 29, 10, .48), mud[1], .5);
+        var pool = lumps(x + 1, y + .5, 24, 27, 10, .46);
+        s += FO(pool, water, 1.3) + F(lumps(x + 5, y + 2.6, 17, 33, 9, .4), o.snow ? "#B9D9EC" : o.night ? "#335E86" : K.waterShade, .55);
+        if (!o.snow) s += G("tp-water", L("M" + f(x - 12) + " " + f(y - 2) + " q4 -1.6 8 0 M" + f(x + 4) + " " + f(y + 4) + " q4 -1.6 8 0 M" + f(x - 4) + " " + f(y + 7) + " q3 -1.2 6 0", 1.1, wl, .9));
+        /* reeds at the back left, cattails on some */
+        var rd = P(.55, .85, 0), rc = o.snow ? ["#C9D9E6", "#A9BDD0"] : o.night ? ["#4C7A52", "#3A6040"] : ["#7FB05A", "#5E9444"];
+        [[-6, 22, -2], [-3, 26, 1], [0, 20, -1], [3, 28, 2], [6, 18, 3], [-9, 16, -3], [9, 21, 1]].forEach(function(q, k){
+          var d = "M" + f(rd[0] + q[0]) + " " + f(rd[1]) + " q" + f(q[2] * .4) + " " + f(-q[1] * .5) + " " + f(q[2]) + " " + f(-q[1]);
+          s += L(d, 3.2) + L(d, 1.6, rc[k % 2]);
+          if (k % 2 === 1 && !o.snow) s += FO("M" + f(rd[0] + q[0] + q[2] - 1.4) + " " + f(rd[1] - q[1] + 1) + " q0 -5 1.4 -6 q1.4 1 1.4 6 q-1.4 1 -2.8 0 z", "#8A5A3A", .9);
+        });
+        s += FO("M" + f(rd[0] + 6) + " " + f(rd[1] - 4) + " q8 -10 14 -8 q-4 2 -14 8 z", rc[0], .9) + FO("M" + f(rd[0] - 8) + " " + f(rd[1] - 3) + " q-6 -9 -12 -8 q3 3 12 8 z", rc[1], .9);
+        /* lily pads, one in flower */
+        if (!o.snow){
+          [[x + 8, y - 3, 3.6], [x + 13, y + 1, 3], [x - 2, y + 4, 2.8]].forEach(function(q, k){ s += FO("M" + f(q[0]) + " " + f(q[1]) + " l" + f(q[2]) + " -.6 a" + f(q[2]) + " " + f(q[2] * .5) + " 0 1 1 0 1.2 z", o.night ? "#3E6E52" : "#6CB060", .9); });
+          var fl = [x + 8.6, y - 4.4]; for (i = 0; i < 5; i++){ var t = i / 5 * Math.PI * 2; s += ell(fl[0] + Math.cos(t) * 1.8, fl[1] - 1.4 + Math.sin(t) * .9, 1.6, 1, o.night ? "#C9A0C0" : "#F9B8D0", .6); }
+          s += circ(fl[0], fl[1] - 1.6, .9, "#FFE27A");
+        }
+        /* rocks round the front right, an egret standing on the biggest */
+        var rk = [[2.95, 2.55, 7, 5], [3.25, 1.75, 4.6, 3.4], [2.35, 3.15, 4.4, 3.2], [.6, 2.75, 4, 3]];
+        rk.forEach(function(r, k){ var q = P(r[0], r[1], 0), d = lumps(q[0], q[1] - r[3] * .6, r[2], 40 + k, 8, r[3] / r[2]); s += F(d, o.night ? "#8E8A9A" : "#D9CCB8") + F(lumps(q[0] + r[2] * .3, q[1] - r[3] * .4, r[2] * .66, 44 + k, 7, r[3] / r[2]), o.night ? "#6E6A7C" : "#B5A690", .9) + O(d, 1.3) + (o.snow ? F(lumps(q[0] - 1, q[1] - r[3] * 1.1, r[2] * .7, 48 + k, 7, .3), "#FFFFFF") : ""); });
+        var eg = P(2.95, 2.55, 0), ex = eg[0] + 1, ey = eg[1] - 9;
+        s += L("M" + f(ex - 1) + " " + f(ey) + " l-.6 -7 M" + f(ex + 1) + " " + f(ey) + " l.4 -7", 1.2, "#3B2E3A");
+        s += FO("M" + f(ex - 5) + " " + f(ey - 9) + " Q" + f(ex - 4) + " " + f(ey - 14) + " " + f(ex + 1) + " " + f(ey - 13) + " Q" + f(ex + 4) + " " + f(ey - 12) + " " + f(ex + 3) + " " + f(ey - 8) + " Q" + f(ex - 1) + " " + f(ey - 6) + " " + f(ex - 5) + " " + f(ey - 9) + " Z", "#FFFFFF", 1.1);
+        s += L("M" + f(ex + 1.6) + " " + f(ey - 12.6) + " Q" + f(ex + 4) + " " + f(ey - 16) + " " + f(ex + 2) + " " + f(ey - 19), 3.4) + L("M" + f(ex + 1.6) + " " + f(ey - 12.6) + " Q" + f(ex + 4) + " " + f(ey - 16) + " " + f(ex + 2) + " " + f(ey - 19), 1.6, "#FFFFFF");
+        s += ell(ex + 2.6, ey - 19.6, 2, 1.6, "#FFFFFF", 1) + FO("M" + f(ex + 4.2) + " " + f(ey - 20) + " l4 .8 l-4 .8 z", "#F2C230", .7) + circ(ex + 3, ey - 20, .5, INK);
+        return s;
+      },
+      bits: function(o){
+        /* the hippo, facing you, up to its snout in the water: a broad head, eyes on bumps, little ears, a wide muzzle
+           with its nostrils on top, and bubbles */
+        var c = P(1.75, 1.75, 0), x = c[0] + 2, y = c[1] + 1, hp = o && o.night ? ["#8E7E96", "#6E607A", "#A898AE"] : ["#A8929E", "#8A7480", "#C2AEB8"], s = "";
+        var X = function(a){ return f(x + a); }, Y = function(b){ return f(y + b); };
+        s += ell(x, y + 1.4, 15, 4.4, K.waterLight, 1).replace('fill="' + K.waterLight + '"', 'fill="none"').replace('stroke="' + INK + '"', 'stroke="#FFFFFF"');
+        s += circ(x - 9.4, y - 10.6, 2.2, hp[0], 1.1) + circ(x + 9.4, y - 10.6, 2.2, hp[0], 1.1) + circ(x - 9.4, y - 10.6, 1, "#E39AA8") + circ(x + 9.4, y - 10.6, 1, "#E39AA8");
+        s += FO("M" + X(-11) + " " + Y(.6) + " Q" + X(-12) + " " + Y(-9) + " " + X(-5) + " " + Y(-10) + " Q" + X(0) + " " + Y(-10.6) + " " + X(5) + " " + Y(-10) + " Q" + X(12) + " " + Y(-9) + " " + X(11) + " " + Y(.6) + " Z", hp[0], 1.3);
+        s += circ(x - 4.4, y - 10, 3, hp[0], 1.2) + circ(x + 4.4, y - 10, 3, hp[0], 1.2) + circ(x - 4.4, y - 10.4, 1.8, "#FFFFFF", .9) + circ(x + 4.4, y - 10.4, 1.8, "#FFFFFF", .9) + circ(x - 4.2, y - 10.2, .9, INK) + circ(x + 4.6, y - 10.2, .9, INK);
+        s += FO("M" + X(-9.4) + " " + Y(1) + " Q" + X(-10.4) + " " + Y(-6.4) + " " + X(0) + " " + Y(-6.6) + " Q" + X(10.4) + " " + Y(-6.4) + " " + X(9.4) + " " + Y(1) + " Z", hp[2], 1.2);
+        s += F("M" + X(3) + " " + Y(-6.4) + " Q" + X(10.4) + " " + Y(-6.4) + " " + X(9.4) + " " + Y(1) + " L" + X(4) + " " + Y(1) + " Q" + X(6.6) + " " + Y(-3) + " " + X(3) + " " + Y(-6.4) + " Z", hp[0], .7);
+        s += ell(x - 3.4, y - 4.2, 1.3, .8, INK, 0) + ell(x + 3.4, y - 4.2, 1.3, .8, INK, 0) + L("M" + X(-6) + " " + Y(-1.4) + " q6 2.6 12 0", .9, INK, .6);
+        s += circ(x - 7.4, y - 2.6, .5, hp[1]) + circ(x - 6.4, y - 1.4, .5, hp[1]) + circ(x + 7.4, y - 2.6, .5, hp[1]) + circ(x + 6.4, y - 1.4, .5, hp[1]);
+        [[12, -10, 1.8], [14.6, -15, 2.4], [11, -20, 1.6], [15, -23, 1.2]].forEach(function(q){ s += circ(x + q[0], y + q[1], q[2], "#E6F6FF", .9); });
+        return s;
+      }
+    },
+    "safari-jeep": {
+      note: "An open-top jeep with a roll frame and a roof rack, a spare wheel on the back and a little tooth on the door", spot: [3.35, 3.45],
+      egg: { n: "The safari jeep", does: "it bounces on its springs and blinks its headlights", say: "Beep beep! Safari spotted so far: two giraffes, a hippo and zero cavities." }, anim: "tp-pop 2.4s",
+      move: { "": "tp-boing .55s ease 3", ".tp-hlite": "tp-tw .5s ease-in-out 4" },
+      draw: function(o){
+        var J = JP, s = ell.apply(null, P(1.85, 1.9, 0).concat([31, 11, "#1B2A3A", 0, .12])), i, bd = OLIVE, mtl = o.night ? "#9AA4AF" : "#C9D1D9";
+        var seat = { top: "#C9925A", left: "#B07A44", right: "#94643A" }, dark = "#3B3540";
+        /* the far wheels */
+        J.ax.forEach(function(x){ s += tire(x, J.y0 + .02, J.wr, J.wr, .24, o); });
+        /* the spare wheel, high on the back */
+        var sw0 = J.x0 - .1, sc = [(J.y0 + J.y1) / 2, J.zt + .12], so = xRing(sw0 - .2, sc[0], sc[1], .42, 22), si = xRing(sw0, sc[0], sc[1], .42, 22);
+        s += FO(D2(hull(so.concat(si))), o.night ? "#2E2A36" : "#3A3640", 1.4) + FO(D2(si), "#4A4652", 1.2) + FO(D2(xRing(sw0 + .01, sc[0], sc[1], .22, 14)), mtl, 1);
+        /* the body: an open tub behind, the hood in front */
+        s += box(J.x0, J.y0, J.zb, J.x1 - J.x0, J.y1 - J.y0, J.zt - J.zb, { top: bd.t, left: bd.c, right: bd.s }, { sw: 1.6, si: 1 });
+        var tub = [[J.x0 + .1, J.y0 + .1, J.zt], [2.28, J.y0 + .1, J.zt], [2.28, J.y1 - .1, J.zt], [J.x0 + .1, J.y1 - .1, J.zt]];
+        s += FO(D(tub), bd.d, 1.1) + F(D([[J.x0 + .1, J.y0 + .1, J.zt], [2.28, J.y0 + .1, J.zt], [2.28, J.y0 + .32, J.zt], [J.x0 + .1, J.y0 + .32, J.zt]]), "#2E3A22", .6);
+        s += L(D([[2.75, J.y0 + .12, J.zt], [2.75, J.y1 - .12, J.zt]], true), .9, bd.s) + L(D([[2.45, (J.y0 + J.y1) / 2, J.zt], [J.x1 - .08, (J.y0 + J.y1) / 2, J.zt]], true), .8, bd.s, .8);
+        /* the far uprights of the frame */
+        var up = function(x, y, z0, z1){ var d = D([[x, y, z0], [x, y, z1]], true); return L(d, 3.6) + L(d, 1.8, mtl); };
+        s += up(.6, J.y0 + .08, J.zt, J.zr) + up(2.3, J.y0 + .08, J.zt, J.zr);
+        /* the seats: the bench at the back, two up front, and the wheel */
+        s += box(.62, J.y0 + .16, J.zt - .3, .14, J.y1 - J.y0 - .32, .62, seat, { sw: 1.2, si: .7 });
+        s += box(1.7, J.y0 + .16, J.zt - .3, .14, .44, .62, seat, { sw: 1.2, si: .7 }) + box(1.7, J.y1 - .6, J.zt - .3, .14, .44, .62, seat, { sw: 1.2, si: .7 });
+        var st = P(2.12, J.y1 - .38, J.zt + .24), sb = P(2.3, J.y1 - .38, J.zt);
+        s += L(seg(sb, st), 2.4) + L(seg(sb, st), 1, "#5E6A76") + ell(st[0], st[1], 3.4, 2, "none", 2) + '<ellipse cx="' + f(st[0]) + '" cy="' + f(st[1]) + '" rx="3.4" ry="2" fill="none" stroke="' + dark + '" stroke-width="1.2"/>';
+        /* the windshield in its frame, then the near uprights */
+        var ws = D(T.onX(2.3, T.rectUV(J.y0 + .12, J.y1 - .12, J.zt + .04, J.zt + .56)));
+        s += F(ws, o.night ? "#8FB0D0" : K.glass, .55) + O(ws, 1.6) + L(D(T.onX(2.3, [[J.y0 + .3, J.zt + .44], [J.y0 + .5, J.zt + .2]]), true), 1.2, "#FFFFFF", .8);
+        s += up(.6, J.y1 - .08, J.zt, J.zr) + up(2.3, J.y1 - .08, J.zt, J.zr);
+        /* the rack on top, with a jerry can and a rolled tent strapped on */
+        var rk = [[.5, J.y0, J.zr], [2.4, J.y0, J.zr], [2.4, J.y1, J.zr], [.5, J.y1, J.zr]], rails = D(rk);
+        [.98, 1.45, 1.92].forEach(function(x){ rails += " " + D([[x, J.y0, J.zr], [x, J.y1, J.zr]], true); });
+        s += L(rails, 3.6) + L(rails, 1.7, mtl);
+        s += box(.72, J.y0 + .18, J.zr, .4, .56, .38, { top: "#5E8A4A", left: "#4E7A3E", right: "#3E6432" }, { sw: 1.2, si: .7 }) + L(D(T.onY(J.y0 + .74, [[.76, J.zr + .04], [1.08, J.zr + .34]]), true) + D(T.onY(J.y0 + .74, [[.76, J.zr + .34], [1.08, J.zr + .04]]), true), .8, "#2E4A26");
+        var tz = J.zr + .2, ta = yRing(1.7, J.y0 + .12, tz, .2, 14), tb = yRing(1.7, J.y1 - .12, tz, .2, 14);
+        s += FO(D2(hull(ta.concat(tb))), o.night ? "#8A8A6A" : "#C9B98A", 1.3) + FO(D2(tb), o.night ? "#7A7A5A" : "#B5A576", 1.1) + L("M" + f(P(1.7, J.y1 - .12, tz)[0] - 1.6) + " " + f(P(1.7, J.y1 - .12, tz)[1]) + " a1.6 1.6 0 1 1 1.6 1.6", .8, "#8A7A52");
+        /* two straps round the roll: only the half that faces you shows, so they read as bands, not rings */
+        [J.y0 + .45, J.y1 - .45].forEach(function(y){
+          var band = []; for (var k = 0; k <= 10; k++){ var t = (-45 + 180 * k / 10) * Math.PI / 180; band.push(P(1.7 + Math.cos(t) * .215, y, tz + Math.sin(t) * .215)); }
+          s += L(D2(band, true), 2.4) + L(D2(band, true), 1.1, "#8A6440");
+        });
+        /* the front: the grille, the headlights, the bumper and a little winch hook */
+        var fx = J.x1 + .01;
+        s += FO(D(T.onX(fx, T.rectUV(J.y0 + .5, J.y1 - .5, J.zb + .14, J.zt - .1))), "#3B3540", 1.1);
+        var gr = ""; for (i = 1; i < 5; i++){ var gy = J.y0 + .5 + i * (J.y1 - J.y0 - 1) / 5; gr += D(T.onX(fx, [[gy, J.zb + .18], [gy, J.zt - .14]]), true) + " "; }
+        s += L(gr, 1, "#8E98A3");
+        headlamps().forEach(function(h){ s += circ(h[0], h[1], 2.6, mtl, 1.1) + circ(h[0], h[1], 1.6, o.night ? K.litHot : "#FFF3C4", .8); });
+        s += box(J.x1, J.y0 - .1, J.zb - .1, .14, J.y1 - J.y0 + .2, .2, { top: "#5E5A66", left: "#4A4652", right: dark }, { sw: 1.2, si: .6 });
+        /* the near side: a pinstripe, the door's edge, a tooth on the door, the near wheels under their fenders */
+        s += L(D([[J.x0, J.y1, J.zt - .14], [J.x1, J.y1, J.zt - .14]], true), 1.2, "#F2E6C4", .9) + L(D([[1.6, J.y1, J.zb + .06], [1.6, J.y1, J.zt - .02]], true) + D([[2.3, J.y1, J.zb + .06], [2.3, J.y1, J.zt - .02]], true), .9, bd.d);
+        s += T.tinyTooth.apply(null, P(1.95, J.y1, .86).concat([.75, "#FFFDF6"]));
+        J.ax.forEach(function(x){
+          var fd = []; for (var k = 0; k <= 10; k++){ var t = Math.PI * k / 10; fd.push([x + Math.cos(t) * (J.wr + .12), J.y1 + .06, J.wr + Math.sin(t) * (J.wr + .12)]); }
+          s += tire(x, J.y1 + .22, J.wr, J.wr, .24, o) + L(D(fd, true), 4.4) + L(D(fd, true), 2.4, bd.d);
+        });
+        if (o.snow) s += F(D([[2.32, J.y0 + .06, J.zt + .02], [J.x1 - .04, J.y0 + .06, J.zt + .02], [J.x1 - .04, J.y1 - .06, J.zt + .02], [2.32, J.y1 - .06, J.zt + .02]]), "#FFFFFF", .95) + F(D([[.74, J.y0 + .2, J.zr + .4], [1.1, J.y0 + .2, J.zr + .4], [1.1, J.y0 + .72, J.zr + .4], [.74, J.y0 + .72, J.zr + .4]]), "#FFFFFF");
+        return s;
+      },
+      lights: function(){ return headlamps().map(function(h){ return T.glowAt(h[0], h[1], 8); }).join(""); },
+      bits: function(){
+        /* two beams of light out across the ground ahead, flickering on and off (move) */
+        var J = JP, s = "";
+        [J.y0 + .3, J.y1 - .3].forEach(function(y){ var a = P(J.x1 + .05, y, J.zt - .24), b = P(J.x1 + 1.5, y - .45, 0), c = P(J.x1 + 1.5, y + .45, 0); s += F("M" + f(a[0]) + " " + f(a[1]) + " L" + f(b[0]) + " " + f(b[1]) + " L" + f(c[0]) + " " + f(c[1]) + " Z", "#FFF3C4", .55) + circ(a[0], a[1], 3.4, "#FFFBE0", .8); });
+        return G("tp-hlite", s);
+      }
+    },
+    "baobab-tree": {
+      note: "A fat baobab, its bottle trunk crowned with stubby root-like branches, a few leaves and hanging fruit", spot: [3.35, 3.4],
+      egg: { n: "The baobab tree", does: "a giraffe peeks out from behind the crown", say: "Peekaboo! Giraffes have no top front teeth, just a tough pad. Mine stay put." }, anim: "tp-peek 2.6s",
+      draw: function(o){
+        var b = P(1.6, 1.65, 0), x = b[0], y = b[1], s = ell(x + 5, y + 2, 30, 11, "#1B2A3A", 0, .1), i;
+        var bark = o.snow ? ["#C9B8AE", "#A8968C"] : o.night ? ["#9A8890", "#7A6A72"] : ["#C2A898", "#9E8474"], lf = o.snow ? SNOWL : o.night ? NACAC : ["#8CC060", "#6AA048", "#4E8438"];
+        /* the branches: stubby and forked, like roots turned up to the sky */
+        var brs = [["M-8 -38 Q-18 -39 -27 -43", "M-20 -40.4 q-2 -5 -1 -10", "M-27 -43 q-4 -.4 -7 1.6"], ["M-4 -40 Q-9 -46 -15 -50", "M-15 -50 q-5 -1 -8 -4", "M-13 -49 q0 -4 2 -8"],
+          ["M1 -41 Q2 -47 -1 -53", "M-1 -53 q-3 -1.6 -4.6 -5", "M-.4 -51.6 q3 -2.4 6 -3"], ["M5 -40 Q11 -46 17 -49", "M17 -49 q1.6 -4 .6 -8", "M15 -48.4 q3 -.6 6 .6"], ["M8 -38 Q18 -38 28 -42", "M22 -40.2 q3 -3.6 3.4 -7.6", "M28 -42 q4 0 6.4 2.4"]];
+        var crown = function(d){ return d.replace(/([MLQ])?(-?[\d.]+) (-?[\d.]+)/g, function(m, c, a, bb){ return (c || "") + f(x + parseFloat(a)) + " " + f(y + parseFloat(bb)); }); };
+        var bd = "", bt = ""; brs.forEach(function(g){ bd += crown(g[0]) + " "; });
+        brs.forEach(function(g){ g.slice(1).forEach(function(t){ var m = t.match(/^M(-?[\d.]+) (-?[\d.]+) (.*)$/); bt += "M" + f(x + parseFloat(m[1])) + " " + f(y + parseFloat(m[2])) + " " + m[3] + " "; }); });
+        s += L(bd, 8.2) + L(bt, 5) + L(bd, 5.2, bark[0]) + L(bt, 2.4, bark[0]);
+        /* the trunk: a great bottle, swollen in the middle, lit on the left; its bark wrinkled */
+        var tr = "M" + f(x - 15) + " " + f(y + 1.6) + " C" + f(x - 19) + " " + f(y - 12) + " " + f(x - 18) + " " + f(y - 28) + " " + f(x - 10) + " " + f(y - 40) + " Q" + f(x) + " " + f(y - 43) + " " + f(x + 10) + " " + f(y - 40) +
+          " C" + f(x + 18) + " " + f(y - 28) + " " + f(x + 19) + " " + f(y - 12) + " " + f(x + 15) + " " + f(y + 1.6) + " Q" + f(x) + " " + f(y + 6) + " " + f(x - 15) + " " + f(y + 1.6) + " Z";
+        s += F(tr, bark[0]) + F("M" + f(x + 4) + " " + f(y - 42) + " Q" + f(x + 7) + " " + f(y - 41.4) + " " + f(x + 10) + " " + f(y - 40) + " C" + f(x + 18) + " " + f(y - 28) + " " + f(x + 19) + " " + f(y - 12) + " " + f(x + 15) + " " + f(y + 1.6) + " Q" + f(x + 9) + " " + f(y + 4.4) + " " + f(x + 5) + " " + f(y + 4.6) + " C" + f(x + 11) + " " + f(y - 12) + " " + f(x + 11) + " " + f(y - 30) + " " + f(x + 4) + " " + f(y - 42) + " Z", bark[1], .9);
+        s += L("M" + f(x - 9) + " " + f(y - 4) + " q-3 -14 0 -30 M" + f(x - 3) + " " + f(y) + " q-2 -18 1 -36 M" + f(x + 4) + " " + f(y - 2) + " q2 -16 0 -32 M" + f(x + 11) + " " + f(y - 6) + " q2 -12 -1 -24", .9, bark[1], .9);
+        s += L("M" + f(x - 12) + " " + f(y - 18) + " q2 1.4 4 0 M" + f(x + 6) + " " + f(y - 24) + " q2 1.4 4 0 M" + f(x - 4) + " " + f(y - 30) + " q1.6 1 3.2 0", .8, INK, .4);
+        s += O(tr, 1.7) + T.HI("M" + f(x - 13) + " " + f(y - 8) + " Q" + f(x - 15) + " " + f(y - 22) + " " + f(x - 9) + " " + f(y - 34), 1.6);
+        /* leaves in tufts at the branch tips, and baobab fruit hanging on long stalks */
+        [[-35, -42, 4.6, 1], [-21, -52, 5, 2], [-23, -55, 4.4, 7], [-11, -58, 4.6, 3], [-6, -59, 4.4, 8], [6, -56, 4.6, 4], [18, -58, 4.6, 5], [23, -50, 5, 9], [26, -49, 4.6, 10], [35, -39, 4.4, 6]].forEach(function(q){ var d = lumps(x + q[0], y + q[1], q[2], 90 + q[3], 7, .7); s += F(d, lf[0]) + F(lumps(x + q[0] + 1.6, y + q[1] + 1.4, q[2] * .6, 95 + q[3], 6, .7), lf[1], .9) + O(d, 1.2); });
+        if (!o.snow) [[-17, -40, 7], [13, -44, 8], [24, -41, 6]].forEach(function(q){ s += L("M" + f(x + q[0]) + " " + f(y + q[1]) + " v" + q[2], .9) + ell(x + q[0], y + q[1] + q[2] + 2.6, 1.8, 3, o.night ? "#8A8A6A" : "#C9C08A", 1); });
+        if (o.snow) s += ell(x, y - 42.4, 9, 2, "#FFFFFF", 0) + ell(x - 20, y - 43, 4, 1.2, "#FFFFFF", 0) + ell(x + 19, y - 42, 4, 1.2, "#FFFFFF", 0);
+        /* a few stones and dry grass at its foot */
+        s += grassClump(x - 18, y + 4, .7, straw(o)) + grassClump(x + 20, y + 3, .6, straw(o)) + ell(x + 16, y + 6, 3, 2, o.night ? "#8E8A9A" : "#D9CCB8", 1);
+        return s;
+      },
+      bits: function(o){
+        /* the giraffe's head and neck rise up behind the crown's right side; a tuft of leaves stays in front of its neck */
+        var b = P(1.6, 1.65, 0), x = b[0] + 22, y = b[1] - 54, g = ["#F2C46A", "#B8763A"], s = "";
+        s += sil([["M" + f(x + 3) + " " + f(y + 5) + " C" + f(x + 2) + " " + f(y) + " " + f(x + 1) + " " + f(y - 6) + " " + f(x - 1) + " " + f(y - 12), g[0], 6]], INK, 1.3);
+        s += FO("M" + f(x - 2) + " " + f(y - 10) + " C" + f(x - 6) + " " + f(y - 12) + " " + f(x - 12) + " " + f(y - 12) + " " + f(x - 13) + " " + f(y - 15) + " C" + f(x - 13) + " " + f(y - 18) + " " + f(x - 7) + " " + f(y - 20) + " " + f(x - 1) + " " + f(y - 19) + " C" + f(x + 3) + " " + f(y - 18) + " " + f(x + 3) + " " + f(y - 12) + " " + f(x - 2) + " " + f(y - 10) + " Z", g[0], 1.3);
+        s += L("M" + f(x - 4) + " " + f(y - 19) + " l-.6 -4 M" + f(x - 1) + " " + f(y - 19) + " l.4 -4", 2.6) + L("M" + f(x - 4) + " " + f(y - 19) + " l-.6 -4 M" + f(x - 1) + " " + f(y - 19) + " l.4 -4", 1.2, g[0]) + circ(x - 4.6, y - 23.4, 1.2, "#6B4A2B") + circ(x - .6, y - 23.4, 1.2, "#6B4A2B");
+        s += FO("M" + f(x + 1) + " " + f(y - 17.6) + " q4 -2 5.4 .6 q-2.6 1.6 -5.4 1 z", g[0], 1);
+        s += circ(x - 5.4, y - 16, 1.2, INK) + circ(x - 5, y - 16.4, .4, "#FFFFFF") + ell(x - 11.6, y - 14.6, .8, .5, INK, 0) + L("M" + f(x - 12) + " " + f(y - 12.6) + " q2 .8 4 .2", .8);
+        s += ell(x + 1.2, y - 4, 1.6, 1.2, g[1], 0) + ell(x + 2.6, y + 2, 1.4, 1.1, g[1], 0) + ell(x - 1, y - 13.6, 1.4, 1, g[1], 0) + ell(x - 7, y - 16.4, 1.2, .9, g[1], 0);
+        var lf = o && o.night ? NACAC : ["#8CC060", "#6AA048", "#4E8438"], q = [23, -50, 5, 9], d = lumps(b[0] + q[0], b[1] + q[1], q[2], 90 + q[3], 7, .7);
+        s += F(d, lf[0]) + F(lumps(b[0] + q[0] + 1.6, b[1] + q[1] + 1.4, q[2] * .6, 95 + q[3], 6, .7), lf[1], .9) + O(d, 1.2);
+        return s;
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  var KH = ["#D2B97E", "#B89D62", "#9A7F48"], MANE = ["#B8621E", "#D9852E", "#F0A848"], FUR = ["#EDBB66", "#D9A04E", "#B97F36"];
+  /* a shaggy ring of rounded locks round (cx, cy): n of them, unevenly spaced and of uneven length, each swept a little
+     to one side, the hollows between them at 1 - dep of the radii (a mane, not petals) */
+  function shag(cx, cy, rx, ry, n, dep, seed, a0){
+    var R = rng(seed), v = [], i, d = "";
+    for (i = 0; i < n; i++) v.push(a0 + (i + (R() - .5) * .55) / n * Math.PI * 2);
+    v.push(v[0] + Math.PI * 2);
+    var at = function(a, k){ return f(cx + Math.cos(a) * rx * k) + " " + f(cy + Math.sin(a) * ry * k); };
+    d = "M" + at(v[0], 1 - dep);
+    for (i = 0; i < n; i++){
+      var a = v[i], b = v[i + 1], sp = b - a, k = 1 + R() * .1 - (i % 3 === 1 ? .06 : 0);
+      d += " C" + at(a + sp * .22, k - .02) + " " + at(a + sp * 1.06, k + .07) + " " + at(b, 1 - dep);
+    }
+    return d + " Z";
+  }
+  var LION = { dark: "#8A5226", mid: "#A4672E", warm: "#C08038", tawny: "#D19A4E", rim: "#E2B26A", ear: "#D39C55", inner: "#5A3820" };
+  var outfits = {
+    "safari-camera": {
+      note: "A camera with a long lens on a leather strap round his neck",
+      face: '<path d="M50.6 98 C53 116 64 128 80 133 M149.4 98 C147 116 136 128 120 133" fill="none" stroke="' + INK + '" stroke-width="8.6" stroke-linecap="round"/>' +
+        '<path d="M50.6 98 C53 116 64 128 80 133 M149.4 98 C147 116 136 128 120 133" fill="none" stroke="#7A5232" stroke-width="5"/>' +
+        '<path d="M52.4 104 C55 117 64 126 78 130.6 M147.6 104 C145 117 136 126 122 130.6" fill="none" stroke="#C9A06A" stroke-width="1" stroke-dasharray="2.4 2.4"/>' +
+        /* the body: dark, a silver top plate, the viewfinder hump, the shutter button */
+        p("M90 127 L93 119 H107 L110 127 Z", "#3B3540", O2) + p("M80 126 H120 Q125 126 125 131 V152 Q125 157 120 157 H80 Q75 157 75 152 V131 Q75 126 80 126 Z", "#3B3540", O3) +
+        p("M80 126 H120 Q125 126 125 131 V134 H75 V131 Q75 126 80 126 Z", "#C9D1D9", O2) + '<circle cx="117" cy="123.4" r="2.6" fill="#E5484D" ' + O2.replace("2.2", "1.4") + "/>" +
+        '<circle cx="79" cy="131" r="2.2" fill="#8E98A3" ' + O2.replace("2.2", "1.2") + '/><circle cx="121" cy="131" r="2.2" fill="#8E98A3" ' + O2.replace("2.2", "1.2") + "/>" +
+        '<path d="M78 138 h6 M78 142 h6 M78 146 h6 M78 150 h6" stroke="#5E5862" stroke-width="1.6" stroke-linecap="round"/>' + T.tinyTooth(118, 150, .7, "#FFFDF6") +
+        /* the long lens, reaching out toward you: its barrel, a gold ring, the grip, the glass */
+        '<path d="M89 136 Q90 128 100 128 Q110 128 112 136 L127 157 Q128 168 116 170 Q104 171 102 162 Z" fill="#2E2A34" ' + O3 + "/>" +
+        '<path d="M96 146 Q100 141 108 142 L111 147 Q103 146 99 151 Z" fill="#F2C94C" stroke="' + INK + '" stroke-width="1.2"/>' +
+        '<path d="M101 153 l2.4 -3 M105 157 l3 -3.4 M109 160 l3.4 -3.6 M113 162 l3.6 -3.6" stroke="#5E5862" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<ellipse cx="114.6" cy="163.4" rx="12.6" ry="9" transform="rotate(-34 114.6 163.4)" fill="#3B3540" ' + O3 + "/>" +
+        '<ellipse cx="114.6" cy="163.4" rx="9" ry="6.2" transform="rotate(-34 114.6 163.4)" fill="#3E6A8E" stroke="' + INK + '" stroke-width="1.6"/>' +
+        '<path d="M109 162 q2 -4.4 6.4 -5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".85"/>',
+      say: ["Say cheese! Actually, say floss.", "Safari snapshot: two giraffes, one hippo, thirty-two teeth.", "Long lens, big smile. Every good shot has a flash of enamel."]
+    },
+    "bush-hat": {
+      note: "A khaki slouch hat, its left brim pinned up against the crown with a tooth badge, the rest of the brim drooping",
+      top: /* the brim slouching down on the right, then the soft round crown, its band, and the pinned-up side */
+        p("M60 38 Q108 30 156 38 Q174 42 176 52 Q177 60 166 61 Q146 62 120 58 Q90 56 64 50 Z", KH[1]) + '<path d="M70 48 Q110 54 160 56" fill="none" stroke="' + KH[2] + '" stroke-width="1.8" stroke-dasharray="3 3"/>' +
+        p("M64 46 C62 18 78 4 100 4 C122 4 138 18 136 46 Q100 54 64 46 Z", KH[0]) + '<path d="M114 6 C128 12 136 26 136 46 Q126 49 118 50 C124 30 122 16 114 6 Z" fill="' + KH[1] + '" opacity=".8"/>' +
+        '<path d="M84 9 Q100 17 116 9" fill="none" stroke="' + KH[2] + '" stroke-width="2.2" stroke-linecap="round"/>' +
+        p("M64.4 35 Q100 43 135.6 35 L136 46 Q100 54 64 46 Z", "#6E7A45", O3) + '<path d="M120 39 l8 -2 2 10 -8 1.6 z" fill="#5E6A3A" stroke="' + INK + '" stroke-width="1.6"/>' +
+        p("M70 50 Q52 52 40 42 Q30 30 34 12 Q37 4 45 6 Q58 12 66 26 Q70 38 70 50 Z", KH[0], O4) + '<path d="M66 46 Q52 46 43 38 Q36 28 38 16" fill="none" stroke="' + KH[2] + '" stroke-width="1.6" stroke-dasharray="3 3"/>' +
+        '<circle cx="54" cy="26" r="8" fill="#F2C94C" ' + O3 + "/>" + '<circle cx="54" cy="26" r="5.4" fill="none" stroke="#C9971C" stroke-width="1.4"/>' + T.tinyTooth(54, 26.4, .78, "#FFFFFF") +
+        '<path d="M78 14 Q84 7 94 6" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".55"/>',
+      say: ["Bush hat on: shade for my crown. The other crown, I mean.", "One side pinned up, so I can see the giraffes coming.", "Safari kit: a hat, some water and a toothbrush. That's plenty."]
+    },
+    "lion-mane": {
+      note: "A big round lion's mane framing his face, little round ears on top and a tufted tail behind",
+      back: /* the mane behind him, so his arms show in front: shaggy locks in two layers of dark brown; then the tail */
+        '<path d="' + shag(100, 88, 90, 84, 19, .13, 7, -Math.PI / 2 + .1) + '" fill="' + LION.dark + '" ' + O4 + "/>" +
+        '<path d="' + shag(100, 89, 80, 74, 17, .12, 12, -Math.PI / 2 + .3) + '" fill="' + LION.mid + '"/>' +
+        '<path d="M150 200 C172 204 189 192 187 172 C186 160 185 150 185 144" fill="none" stroke="' + INK + '" stroke-width="9.4" stroke-linecap="round"/>' +
+        '<path d="M150 200 C172 204 189 192 187 172 C186 160 185 150 185 144" fill="none" stroke="' + FUR[1] + '" stroke-width="5" stroke-linecap="round"/>' +
+        p("M182 146 C176 140 176 128 184 124 C186 116 196 118 194 126 C202 128 200 140 192 142 C190 148 184 150 182 146 Z", MANE[0], O3) + '<path d="M183 138 Q187 132 192 132" fill="none" stroke="' + MANE[1] + '" stroke-width="2" stroke-linecap="round"/>',
+      top: /* the mane's inner ring of locks round his face (evenodd: his face shows through), a few strands, a band of
+              tawny fur at its edge, and the ears on top of the mane, tawny with dark insides */
+        '<path fill-rule="evenodd" d="' + shag(100, 90, 68, 62, 16, .12, 5, -Math.PI / 2 + .2) + ' M49 92 A51 40 0 1 0 151 92 A51 40 0 1 0 49 92 Z" fill="' + LION.warm + '" ' + O4 + "/>" +
+        (function(){
+          var st = "";
+          [[-2.5, .08], [-2.05, -.06], [-1.45, .05], [-.95, -.05], [-.35, .06], [.25, -.05], [.75, .07], [1.3, -.04], [1.85, .06], [2.6, -.05], [3.1, .05]].forEach(function(q){
+            var a = q[0], b = a + q[1] * 4, p0 = [100 + Math.cos(a) * 58, 90 + Math.sin(a) * 47.6], p1 = [100 + Math.cos(b) * 61.6, 90 + Math.sin(b) * 53.6];
+            st += "M" + f(p0[0]) + " " + f(p0[1]) + " Q" + f((p0[0] + p1[0]) / 2 + Math.sin(a) * 1.6) + " " + f((p0[1] + p1[1]) / 2 - Math.cos(a) * 1.6) + " " + f(p1[0]) + " " + f(p1[1]) + " ";
+          });
+          return '<path d="' + st + '" fill="none" stroke="' + LION.mid + '" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>';
+        })() +
+        '<path fill-rule="evenodd" d="M44.4 92 A55.6 44.6 0 1 0 155.6 92 A55.6 44.6 0 1 0 44.4 92 Z M49 92 A51 40 0 1 0 151 92 A51 40 0 1 0 49 92 Z" fill="' + LION.rim + '" stroke="' + INK + '" stroke-width="2.6"/>' +
+        '<circle cx="60" cy="15" r="12.6" fill="' + LION.ear + '" ' + O4 + '/><circle cx="61.6" cy="17" r="6.4" fill="' + LION.inner + '"/>' +
+        '<circle cx="140" cy="15" r="12.6" fill="' + LION.ear + '" ' + O4 + '/><circle cx="138.4" cy="17" r="6.4" fill="' + LION.inner + '"/>' +
+        '<path d="M52 9 Q56 5 61 5 M132 7 Q136 5 141 5.4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".45"/>' +
+        '<path d="M80 52 Q90 47.6 102 47.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>',
+      say: ["Roar! A lion's canine is about as long as your finger.", "King of the savanna, and the prince of plaque control.", "My mane is fluffy and my enamel is shiny. Rawr."]
+    }
+  };
+
+  return { k: "safari", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the rainforest set: tools/figures/site/packs/rainforest.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, D2 = T.D2, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK;
+  var p = T.p, O2 = T.O2, O3 = T.O3, O4 = T.O4;
+  var rad = function(a){ return a * Math.PI / 180; };
+  var op = function(s, o){ return s.replace("/>", ' opacity="' + o + '"/>'); };
+  var q2 = function(v){ return f(v[0]) + " " + f(v[1]); };
+  function hex(c){ return [1, 3, 5].map(function(i){ return parseInt(c.substr(i, 2), 16); }); }
+  function mix(a, b, t){ var x = hex(a), y = hex(b); return "#" + x.map(function(v, i){ return ("0" + Math.round(v + (y[i] - v) * t).toString(16)).slice(-2); }).join(""); }
+  function lerp(a, b, t){ return a.map(function(v, i){ return v + (b[i] - v) * t; }); }
+  /* a stroke with an ink edge */
+  function tube(d, w, col){ return L(d, w + 2.4) + L(d, w, col); }
+  /* outline-then-fill: every shape stroked in ink first, then filled on top, so a figure of overlapping parts has one
+     outline round the outside (shapes: [d, fill] for areas, [d, color, width] for strokes) */
+  function sil(shapes, ink, sw){
+    var a = "", b = "";
+    shapes.forEach(function(q){
+      if (q[2]){ a += L(q[0], q[2] + sw * 2, ink); b += L(q[0], q[2], q[1]); }
+      else { a += '<path d="' + q[0] + '" fill="' + ink + '" stroke="' + ink + '" stroke-width="' + f(sw * 2) + '"/>'; b += F(q[0], q[1]); }
+    });
+    return a + b;
+  }
+  function rot(x, y, a, s, flip){ return '<g transform="translate(' + f(x) + " " + f(y) + ")" + (a ? " rotate(" + f(a) + ")" : "") + (flip ? " scale(1 -1)" : "") + '">' + s + "</g>"; }
+
+  var LEAF = ["#6CC45A", "#4FA84A", "#3A8A3E", "#2A6A32"], NLEAF = ["#3F7E5A", "#356E4E", "#2B5E42", "#214C36"], FROST = ["#C4DEC8", "#A6C9AE", "#86AE93", "#668F75"];
+  var lf = function(o){ return o.snow ? FROST : o.night ? NLEAF : LEAF; };
+  var THATCH = ["#E6C47A", "#CFA75A", "#B38943", "#8E682E"], BAMBOO = ["#EAD196", "#CFAF6A", "#A7863F"];
+  var WATER = ["#66C6CB", "#43A5B2", "#BDEDEE"], NWATER = ["#2F6088", "#254F74", "#6A98C0"];
+  var HELI = { red: "#E5484D", lip: "#F5D21E", stem: "#4F8F3E" }, NHELI = { red: "#A0505E", lip: "#B9A35A", stem: "#2F5C3C" };
+  var water = function(o){ return o.night ? NWATER : WATER; };
+
+  /* ------------------------------------------------------------------ the plants ----------------------------------- */
+  /* a monstera leaf, drawn along +x from where its stalk meets it (the sinus at 0 0) to its tip at len: a heart-shaped
+     blade, its margin split toward the midrib between the veins */
+  function monsteraD(len){
+    var W = len * .45, X = function(t){ return -len * .1 + len * 1.1 * t; }, hw = function(t){ return W * Math.pow(Math.max(0, Math.sin(Math.PI * (t * .8 + .2))), .75); };
+    var slits = [.24, .42, .6, .77], up = [], k = 0, next = 0, i;
+    for (i = 0; i <= 26; i++){
+      var t = i / 26;
+      while (k < slits.length && slits[k] - .03 <= t){ var st = slits[k++]; up.push([X(st - .03), -hw(st - .03)], [X(st - .085), -hw(st - .085) * .34], [X(st + .015), -hw(st + .015)]); next = st + .035; }
+      if (t >= next) up.push([X(t), -hw(t)]);
+    }
+    var lo = up.map(function(q){ return [q[0], -q[1]]; }).reverse();
+    var out = [[0, 0], [-len * .14, -W * .28]].concat(up, lo, [[-len * .14, W * .28]]);
+    var veins = ""; [.15, .33, .51, .69, .87].forEach(function(t){ var x0 = X(t - .08); veins += "M" + f(x0) + " 0 L" + f(X(t)) + " " + f(-hw(t) * .8) + " M" + f(x0) + " 0 L" + f(X(t)) + " " + f(hw(t) * .8) + " "; });
+    return { d: D2(out), lower: D2([[0, 0]].concat(lo, [[-len * .14, W * .28]])), rib: "M" + f(-len * .02) + " 0 L" + f(len * .94) + " 0", veins: veins };
+  }
+  function monstera(x, y, len, a, c, sw, flip){
+    var m = monsteraD(len);
+    return rot(x, y, a, F(m.d, c[0]) + F(m.lower, c[1]) + L(m.veins, Math.max(.5, len * .025), c[2], .85) + L(m.rib, Math.max(.6, len * .04), c[2]) + O(m.d, sw || 1), flip);
+  }
+  /* a clump of monstera: leaves on long stalks out of one root, the back ones first */
+  function mClump(x, y, k, c, seed, list){
+    var s = "", R = T.rng(seed || 3);
+    (list || [[-112, 17, 0], [-62, 16, 1], [-150, 15, 0], [-28, 14, 1], [-88, 12, 0]]).forEach(function(q, i){
+      var a = q[0] + (R() - .5) * 10, st = (9 + R() * 4) * k, bend = a < -90 ? -12 : 12, ex = x + Math.cos(rad(a + bend)) * st, ey = y + Math.sin(rad(a + bend)) * st;
+      var stalk = "M" + f(x) + " " + f(y) + " Q" + f(x + Math.cos(rad(a + bend * 2.4)) * st * .6) + " " + f(y + Math.sin(rad(a + bend * 2.4)) * st * .6) + " " + f(ex) + " " + f(ey);
+      s += L(stalk, 1.2 * k + 1.8) + L(stalk, 1.2 * k, c[2]) + monstera(ex, ey, q[1] * k, a + bend * .6, c, .9, q[2]);
+    });
+    return s;
+  }
+  /* a palm frond in screen space: its rachis starts at (x, y) heading a degrees and bends by bend; long narrow leaflets
+     droop off both sides, shorter toward the tip */
+  function palm(x, y, len, a, bend, w, c, sw, n){
+    n = n || 9;
+    var th = rad(a), db = rad(bend) / n, st = len / n, px = x, py = y, rib = [[x, y]], shapes = [];
+    for (var i = 0; i < n; i++){
+      px += Math.cos(th) * st; py += Math.sin(th) * st; th += db; rib.push([px, py]);
+      var ll = w * (1 - .6 * i / n);
+      [1, -1].forEach(function(sd){
+        var la = th + sd * rad(52), ex = px + Math.cos(la) * ll, ey = py + Math.sin(la) * ll + ll * .32, nx = -Math.sin(la) * ll * .15, ny = Math.cos(la) * ll * .15, mx = (px + ex) / 2, my = (py + ey) / 2;
+        shapes.push(["M" + f(px) + " " + f(py) + " Q" + f(mx + nx) + " " + f(my + ny) + " " + f(ex) + " " + f(ey) + " Q" + f(mx - nx) + " " + f(my - ny) + " " + f(px) + " " + f(py) + " Z", sd > 0 ? c[1] : c[0]]);
+      });
+    }
+    return sil(shapes, INK, sw || .7) + L(D2(rib, true), 1.1, c[3] || c[2]);
+  }
+  /* a banana leaf: a long paddle along +x from its base (0 0), a few tears in its edge */
+  function bananaLeaf(len, w, c, sw){
+    var d = "M0 0 C" + f(len * .12) + " " + f(-w * 1.1) + " " + f(len * .8) + " " + f(-w * 1.05) + " " + f(len) + " 0 C" + f(len * .8) + " " + f(w * 1.05) + " " + f(len * .12) + " " + f(w * 1.1) + " 0 0 Z";
+    var lo = "M0 0 L" + f(len) + " 0 C" + f(len * .8) + " " + f(w * 1.05) + " " + f(len * .12) + " " + f(w * 1.1) + " 0 0 Z", v = "";
+    for (var i = 1; i < 7; i++){ var x = len * i / 7.4; v += "M" + f(x) + " 0 l" + f(len * .07) + " " + f(-w * .72) + " M" + f(x) + " 0 l" + f(len * .07) + " " + f(w * .72) + " "; }
+    var tears = "M" + f(len * .38) + " " + f(-w * .84) + " l" + f(len * .05) + " " + f(w * .5) + " M" + f(len * .62) + " " + f(w * .8) + " l" + f(len * .05) + " " + f(-w * .46) + " M" + f(len * .5) + " " + f(w * .84) + " l" + f(len * .04) + " " + f(-w * .36);
+    return F(d, c[0]) + F(lo, c[1]) + L(v, .6, c[2], .7) + L("M0 0 L" + f(len * .97) + " 0", 1.1, c[2]) + L(tears, .8) + O(d, sw || 1);
+  }
+  /* a banana plant: a stout pseudostem and big paddle leaves arching out of its top */
+  function bananaPlant(x, y, h, k, c){
+    var tx = x + 1.6 * k, ty = y - h, stem = "M" + f(x - 2.6 * k) + " " + f(y) + " Q" + f(x - 2.4 * k) + " " + f(y - h * .6) + " " + f(tx - 1.6 * k) + " " + f(ty) + " L" + f(tx + 1.6 * k) + " " + f(ty) + " Q" + f(x + 2.8 * k) + " " + f(y - h * .6) + " " + f(x + 2.6 * k) + " " + f(y) + " Z";
+    var s = FO(stem, c[1], 1.1) + L("M" + f(x + 1.2 * k) + " " + f(y) + " Q" + f(x + 1.6 * k) + " " + f(y - h * .6) + " " + f(tx + .6 * k) + " " + f(ty), 1.4 * k, c[2], .8);
+    [[-168, 22, -16], [-14, 21, 16], [-128, 24, -24], [-52, 24, 24], [-92, 19, 10]].forEach(function(q){ s += rot(tx, ty + 1, q[0], bananaLeaf(q[1] * k, 4.4 * k, c, .9) + "", q[2] > 0 ? 0 : 0); });
+    return s;
+  }
+  /* heliconia: a stem with red, yellow-lipped bracts zigzagging up it */
+  function heliconia(x, y, h, k, c){
+    var s = tube("M" + f(x) + " " + f(y) + " Q" + f(x - 2 * k) + " " + f(y - h * .5) + " " + f(x + .6 * k) + " " + f(y - h), 1.3 * k, c.stem);
+    for (var i = 0; i < 5; i++){
+      var by = y - h * (.38 + i * .14), bx = x - 1 * k + (i * .32) * k, sd = i % 2 ? 1 : -1, bl = 8 * k * (1 - i * .13);
+      var d = "M" + f(bx) + " " + f(by) + " Q" + f(bx + sd * bl * .25) + " " + f(by + bl * .28) + " " + f(bx + sd * bl) + " " + f(by - bl * .5) + " Q" + f(bx + sd * bl * .42) + " " + f(by - bl * .1) + " " + f(bx) + " " + f(by - bl * .3) + " Z";
+      s += FO(d, c.red, .8) + L("M" + f(bx + sd * bl * .1) + " " + f(by - bl * .28) + " Q" + f(bx + sd * bl * .42) + " " + f(by - bl * .12) + " " + f(bx + sd * bl * .92) + " " + f(by - bl * .48), .9, c.lip);
+    }
+    return s;
+  }
+  /* a strap leaf: tapering from w wide at its base to a point, heading a degrees */
+  function strap(x, y, len, a, w, c, sw){
+    var ux = Math.cos(rad(a)), uy = Math.sin(rad(a)), nx = -uy * w / 2, ny = ux * w / 2, ex = x + ux * len, ey = y + uy * len + len * .12;
+    return FO("M" + f(x + nx) + " " + f(y + ny) + " Q" + f(x + ux * len * .5 + nx * 1.2) + " " + f(y + uy * len * .5 + ny * 1.2) + " " + f(ex) + " " + f(ey) + " Q" + f(x + ux * len * .5 - nx * 1.2) + " " + f(y + uy * len * .5 - ny * 1.2) + " " + f(x - nx) + " " + f(y - ny) + " Z", c, sw || .8);
+  }
+  /* a bromeliad: a rosette of strap leaves round a red cup */
+  function bromeliad(x, y, k, c, cup){
+    var s = "";
+    [[-160, 0], [-20, 0], [-135, 1], [-45, 1], [-112, 0], [-68, 0], [-90, 1]].forEach(function(q){ s += strap(x, y, 9 * k, q[0], 2.6 * k, q[1] ? c[1] : c[0], .8); });
+    return s + ell(x, y - 2.4 * k, 2.6 * k, 1.6 * k, cup || "#E5484D", .8) + circ(x - .6 * k, y - 3 * k, .7 * k, "#FFE27A");
+  }
+  /* a little orchid: five petals and a lip */
+  function orchid(x, y, r, c){
+    var s = "";
+    for (var i = 0; i < 5; i++){ var a = rad(-90 + i * 72); s += ell(x + Math.cos(a) * r, y + Math.sin(a) * r, r * .8, r * .8, c[0], .7); }
+    return s + circ(x, y + r * .2, r * .6, c[1], .7) + circ(x, y - r * .1, r * .25, "#FFE27A");
+  }
+  /* a vine hanging along d, little pointed leaves at pts ([x, y, angle]) */
+  function vine(d, pts, c, k){
+    k = k || 1;
+    var s = L(d, 1.1 * k + 1.8) + L(d, 1.1 * k, c[2]);
+    pts.forEach(function(q, i){ s += rot(q[0], q[1], q[2], FO("M0 0 Q" + f(3 * k) + " " + f(-2.2 * k) + " " + f(6.4 * k) + " 0 Q" + f(3 * k) + " " + f(2.2 * k) + " 0 0 Z", i % 2 ? c[1] : c[0], .7)); });
+    return s;
+  }
+  /* a fern frond in screen space (the yard's waterfall, the scene's floor) */
+  function frond(x, y, len, a, bend, w, c, sw, n){
+    n = n || 7;
+    var th = rad(a), db = rad(bend) / n, st = len / n, px = x, py = y, lt = [], rt = [], rib = "M" + f(x) + " " + f(y);
+    for (var i = 0; i < n; i++){
+      var ux = -Math.sin(th), uy = Math.cos(th), ww = w * (1 - Math.pow((i + .5) / (n + .3), 1.5)), fx = px + Math.cos(th) * st * .9, fy = py + Math.sin(th) * st * .9;
+      lt.push([px + ux * ww * .5, py + uy * ww * .5], [fx + ux * ww, fy + uy * ww]);
+      rt.push([px - ux * ww * .5, py - uy * ww * .5], [fx - ux * ww, fy - uy * ww]);
+      px += Math.cos(th) * st; py += Math.sin(th) * st; th += db;
+      rib += " L" + f(px) + " " + f(py);
+    }
+    return FO(D2([[x, y]].concat(lt, [[px, py]], rt.reverse())), c[0], sw || .9) + L(rib, (sw || .9) * .8, c[1]);
+  }
+  function fernClump(x, y, k, c){
+    var s = "";
+    [[-150, -40, 1], [-30, 40, 1], [-120, -50, 0], [-60, 50, 0], [-95, -20, 0]].forEach(function(q){ s += frond(x, y, 17 * k, q[0], q[1], 4 * k, q[2] ? [c[1], c[3]] : [c[0], c[2]], .8, 6); });
+    return s;
+  }
+  /* a macaw's long tail, tapering to a point: side a runs from the body out to the tip and side b back (each a cubic,
+     four [x, y]), scaled by k; from t0 of the way out the tip feathers take the second color, and a faint shaft line
+     runs down its middle between the two long central feathers */
+  function cut3(p, t){ var ab = lerp(p[0], p[1], t), bc = lerp(p[1], p[2], t), cd = lerp(p[2], p[3], t), abc = lerp(ab, bc, t), bcd = lerp(bc, cd, t), m = lerp(abc, bcd, t); return [[p[0], ab, abc, m], [m, bcd, cd, p[3]]]; }
+  function longTail(k, a, b, t0){
+    var s = function(v){ return f(v[0] * k) + " " + f(v[1] * k); }, C = function(p){ return " C" + s(p[1]) + " " + s(p[2]) + " " + s(p[3]); };
+    var ta = cut3(a, t0)[1], tb = cut3(b, 1 - t0)[0], mid = cut3([0, 1, 2, 3].map(function(i){ return lerp(a[i], b[3 - i], .5); }), .86)[0];
+    return { d: "M" + s(a[0]) + C(a) + C(b) + " Z", tip: "M" + s(ta[0]) + C(ta) + C(tb) + " Z", shaft: "M" + s(mid[0]) + C(mid) };
+  }
+  /* a macaw perched, facing right, its feet on the perch at 0 0; col: body, wing [shoulder, band, flight], tail [base,
+     tip], chest, face, beak [upper, lower] */
+  function macaw(k, col){
+    var q = function(a, b){ return f(a * k) + " " + f(b * k); };
+    var tl = longTail(k, [[-1.4, -4], [-4.4, 4], [-7.4, 13], [-9.6, 21.8]], [[-9.6, 21.8], [-4.8, 14.6], [-.6, 6.2], [2, -1.6]], .62), tail = tl.d;
+    var body = "M" + q(-3.4, -2.4) + " C" + q(-5.4, -9) + " " + q(-3.4, -16.4) + " " + q(2, -17.4) + " C" + q(6.6, -17.6) + " " + q(7.6, -9.4) + " " + q(4.4, -2.6) + " Q" + q(.4, -.6) + " " + q(-3.4, -2.4) + " Z";
+    var head = "M" + q(-.6, -18) + " C" + q(-1, -23.4) + " " + q(6.4, -25.4) + " " + q(8, -20.4) + " C" + q(8.4, -17.6) + " " + q(5, -15.6) + " " + q(1.4, -15.6) + " C" + q(.4, -15.6) + " " + q(-.4, -16.6) + " " + q(-.6, -18) + " Z";
+    var up = "M" + q(6.2, -22.4) + " C" + q(10, -23.2) + " " + q(12.2, -19.6) + " " + q(10.4, -15.4) + " C" + q(9.6, -17.4) + " " + q(8.2, -18.2) + " " + q(6.6, -18.2) + " Z";
+    var lo = "M" + q(6.6, -18.4) + " C" + q(8.6, -18) + " " + q(9.2, -16.6) + " " + q(8.6, -15.4) + " C" + q(7.4, -15) + " " + q(6.2, -15.6) + " " + q(5.6, -16.6) + " Z";
+    var wing = "M" + q(1.2, -15) + " C" + q(-4.4, -12.4) + " " + q(-5.4, -4) + " " + q(-6.6, 3.4) + " L" + q(-2.4, 1.4) + " C" + q(1, -3) + " " + q(3.4, -9.4) + " " + q(1.2, -15) + " Z";
+    var s = sil([[tail, col.tail[0]], [body, col.body], [head, col.body], [up, col.beak[0]], [lo, col.beak[1]], [wing, col.wing[0]]], INK, .9 * Math.max(1, k * .9));
+    s += F("M" + q(-6.6, 3.4) + " L" + q(-2.4, 1.4) + " C" + q(-.6, -1) + " " + q(.4, -3) + " " + q(1, -5.4) + " C" + q(-1.6, -5) + " " + q(-4, -3) + " " + q(-6.6, 3.4) + " Z", col.wing[2]);
+    s += F("M" + q(-5.2, -4.4) + " C" + q(-3.4, -6.4) + " " + q(-.6, -7.4) + " " + q(1.4, -7.2) + " C" + q(1.2, -9.4) + " " + q(-1.8, -9.4) + " " + q(-4.6, -7.6) + " Z", col.wing[1]);
+    s += F(tl.tip, col.tail[1]) + L(tl.shaft, .55 * k, INK, .25);
+    if (col.chest) s += F("M" + q(4.4, -2.6) + " C" + q(7.4, -9.4) + " " + q(6.4, -15.4) + " " + q(3.6, -16.6) + " C" + q(4.6, -12) + " " + q(3.4, -6.4) + " " + q(1.4, -2) + " Z", col.chest);
+    if (col.cap) s += F("M" + q(1, -21.6) + " C" + q(2.6, -23.6) + " " + q(5.4, -23.8) + " " + q(6.8, -22.2) + " C" + q(4.6, -22) + " " + q(2.6, -21.4) + " " + q(1, -21.6) + " Z", col.cap);
+    s += FO("M" + q(4.2, -21.4) + " C" + q(6.2, -21.6) + " " + q(6.8, -18.6) + " " + q(6, -17) + " C" + q(4.6, -17.4) + " " + q(3.4, -19) + " " + q(4.2, -21.4) + " Z", col.face, .6 * Math.max(1, k * .8));
+    s += circ(4.4 * k, -19.8 * k, .85 * k, INK) + circ(4.15 * k, -20.1 * k, .3 * k, "#FFFFFF") + L("M" + q(5, -18.6) + " l" + q(.8, .2) + " M" + q(4.8, -17.8) + " l" + q(.8, .2), .4 * k, "#9C8C8C");
+    s += L("M" + q(-1.2, -.4) + " l" + q(-.8, 1.8) + " M" + q(.4, -.4) + " l" + q(.2, 1.8) + " M" + q(1.8, -.6) + " l" + q(1, 1.6), 1.1 * k, "#7E7E8A");
+    return s;
+  }
+  var SCARLET = { body: "#E5382F", wing: ["#E5382F", "#F5C531", "#2F7FD0"], tail: ["#E5382F", "#2F7FD0"], face: "#FFFFFF", beak: ["#F4EEE4", "#3B2E3A"] };
+  var BLUEGOLD = { body: "#3D8FDB", wing: ["#3D8FDB", "#5FB4EC", "#2A63B8"], tail: ["#3D8FDB", "#2A63B8"], chest: "#F5C531", cap: "#4FB45A", face: "#FFFFFF", beak: ["#3B2E3A", "#3B2E3A"] };
+  /* a macaw flying, seen from below and a little to the side: wings out, a long tail */
+  function macawFlying(x, y, k, col, flip){
+    var q = function(a, b){ return f(a * k) + " " + f(b * k); };
+    var wl = "M" + q(-2, -1) + " C" + q(-8, -9) + " " + q(-16, -11) + " " + q(-24, -8) + " C" + q(-17, -5) + " " + q(-9, -1) + " " + q(-2, 2) + " Z";
+    var wr = "M" + q(2, -1) + " C" + q(7, -8) + " " + q(14, -10) + " " + q(21, -9.4) + " C" + q(15, -5) + " " + q(8, -1) + " " + q(2, 2) + " Z";
+    var body = "M" + q(-4, 1) + " C" + q(-2, -2.4) + " " + q(4, -2.6) + " " + q(7, -.6) + " C" + q(5, 2) + " " + q(-1, 3) + " " + q(-4, 1) + " Z";
+    var head = "M" + q(6, -2) + " C" + q(8, -4.4) + " " + q(11.4, -3) + " " + q(11.4, -.6) + " C" + q(10, .6) + " " + q(7.6, .6) + " " + q(6, -.2) + " Z";
+    var beak = "M" + q(11, -2) + " Q" + q(13.6, -1.6) + " " + q(12.6, .8) + " Q" + q(12, -.4) + " " + q(10.8, -.4) + " Z";
+    var tl = longTail(k, [[-3.4, -.4], [-8.6, .2], [-14.6, 2.6], [-22, 6.6]], [[-22, 6.6], [-15, 6], [-8.8, 4.4], [-2.8, 3]], .64), tail = tl.d;
+    var s = sil([[tail, col.tail[0]], [wl, col.wing[0]], [wr, col.wing[0]], [body, col.body], [head, col.body], [beak, col.beak[0]]], INK, .7);
+    s += F("M" + q(-14, -9.6) + " C" + q(-18, -10) + " " + q(-21, -9.2) + " " + q(-24, -8) + " C" + q(-21, -6.4) + " " + q(-18, -5) + " " + q(-15, -3.6) + " Z", col.wing[2]) + F("M" + q(-9, -8) + " C" + q(-11, -9) + " " + q(-13, -9.6) + " " + q(-14, -9.6) + " L" + q(-15, -3.6) + " C" + q(-13, -2.6) + " " + q(-11, -1.6) + " " + q(-9.6, -.8) + " Z", col.wing[1]);
+    s += F("M" + q(13, -8.6) + " C" + q(16, -9.6) + " " + q(19, -9.6) + " " + q(21, -9.4) + " C" + q(18, -7) + " " + q(15.6, -5.4) + " " + q(13.4, -4.2) + " Z", col.wing[2]) + F("M" + q(9, -7.4) + " C" + q(10.4, -8) + " " + q(12, -8.6) + " " + q(13, -8.6) + " L" + q(13.4, -4.2) + " C" + q(11.6, -3.4) + " " + q(10.4, -2.6) + " " + q(9.4, -2) + " Z", col.wing[1]);
+    s += F(tl.tip, col.tail[1]) + L(tl.shaft, .5, INK, .25) + circ(9.2 * k, -1.8 * k, .55 * k, INK);
+    return '<g transform="translate(' + f(x) + " " + f(y) + ")" + (flip ? " scale(-1 1)" : "") + '">' + s + "</g>";
+  }
+
+  /* ------------------------------------------------------------------ the home: a stilt house ---------------------- */
+  /* propped-open leaf shutter windows on a wall: the opening, dark by day and lit by night, and a woven panel hinged at
+     its top, held out on a stick */
+  function openWin(face, plane, u0, u1, v0, v1, o, shut){
+    var at = function(u, v, out){ return face === "y" ? [u, plane + (out || 0), v] : [plane + (out || 0), u, v]; };
+    var hole = D([at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)]), s = FO(D([at(u0 - .1, v0 - .1), at(u1 + .1, v0 - .1), at(u1 + .1, v1 + .08), at(u0 - .1, v1 + .08)]), BAMBOO[2], 1.3), lights = "";
+    s += FO(hole, o.night ? K.lit : "#5A4038", 1.1);
+    if (!o.night) s += F(D([at(u0, v0), at(u1, v0), at(u1, v0 + (v1 - v0) * .35), at(u0, v0 + (v1 - v0) * .35)]), "#7A5848", .6);
+    if (o.night){ var c = P.apply(null, at((u0 + u1) / 2, (v0 + v1) / 2)); lights += T.glowAt(c[0], c[1], 10) + FO(hole, K.lit, 1.1); }
+    var pan = [at(u0 - .14, v1 + .1), at(u1 + .14, v1 + .1), at(u1 + .14, v1 - .3, .62), at(u0 - .14, v1 - .3, .62)];
+    s += L(D([at(u1 - .08, v0), at(u1 - .02, v1 - .3, .6)], true), 1.6, BAMBOO[2]);
+    s += FO(D(pan), shut || THATCH[1], 1.3);
+    for (var i = 1; i < 4; i++){ var t = i / 4; s += L(D([lerp(pan[0], pan[3], t), lerp(pan[1], pan[2], t)], true), .8, THATCH[3], .8); }
+    return { s: s, lights: lights };
+  }
+  var homes = {
+    "stilt-house": {
+      note: "A bamboo house on short stilts over a lily pond: a steep palm-thatch roof, a veranda with steps down and a carved tooth on the ridge",
+      ups: ["windows", "porch", "flag", "paint"],
+      upn: { windows: "Another window and orchid boxes", porch: "A bamboo railing and a lantern on the veranda", flag: "A Timmy flag on the ridge", paint: "Wall color" },
+      door: [5.5, 8.9], brush: [8.15, 8.55, 1.0], statue: [3.05, 10.0], spots: { door: [6.65, 10.35] }, h: 8.6,
+      eaves: [[2.6, 8.0, 3.05], [8.4, 8.0, 3.05], 4], foot: [2.5, 2.8, 8.7, 8.9], base: [[2.4, 9.0], [4.7, 9.0], [6.3, 9.0], [8.8, 9.0]], block: [2.3, 2.5, 9.6, 9.85],
+      draw: function(o){
+        var u = o.up, n = o.night, sn = o.snow, s = "", lights = "", i, c = lf(o), wa = water(o);
+        var pt = o.paint && o.paint !== "cream" && T.PAINTS[o.paint] ? T.PAINTS[o.paint] : null;
+        var wall = pt ? { c: mix(pt.c, BAMBOO[0], .25), s: mix(pt.s, BAMBOO[1], .3) } : { c: BAMBOO[0], s: BAMBOO[1] };
+        var DZ = 1.0, x0 = 3.1, x1 = 7.9, y0 = 3.2, y1 = 7.6, zw = DZ + 2.55, wood = { top: K.woodLight, left: K.wood, right: K.woodShade };
+        /* the lily pond under the house, spilling out on its right */
+        var pond = []; for (i = 0; i <= 24; i++){ var a = i / 24 * Math.PI * 2, rr = 1 + .06 * Math.sin(a * 3) + .04 * Math.cos(a * 5); pond.push([7.1 + Math.cos(a) * 2.45 * rr, 5.0 + Math.sin(a) * 3.25 * rr, 0]); }
+        s += FO(D(pond), sn ? "#DCEAF6" : wa[0], 1.4);
+        var inner = pond.map(function(q){ return [7.1 + (q[0] - 7.1) * .8 + .12, 5.0 + (q[1] - 5.0) * .8 + .12, 0]; });
+        s += F(D(inner), sn ? "#C9DCEC" : wa[1], .55);
+        if (!sn) s += G("tp-water", L(D([[8.9, 4.0, 0], [9.2, 4.6, 0]], true) + D([[9.0, 6.2, 0], [9.2, 6.7, 0]], true) + D([[8.3, 7.4, 0], [8.7, 7.7, 0]], true), 1.1, wa[2]));
+        /* a banana plant behind the back corner, its leaves showing past the roof */
+        var bp = P(2.0, 3.4, 0); s += bananaPlant(bp[0], bp[1], 40, 1.15, c);
+        /* a monstera at the left side, half behind the house */
+        var mc = P(1.35, 7.1, 0); s += mClump(mc[0], mc[1], 1.0, c, 7);
+        /* the stilts, back to front, each with a ring of ripples where it stands in the pond */
+        var posts = [[2.7, 3.0], [5.6, 3.0], [8.5, 3.0], [2.7, 6.0], [5.6, 6.0], [8.5, 6.0], [2.7, 8.7], [4.6, 8.7], [6.6, 8.7], [8.5, 8.7], [8.5, 4.5], [8.5, 7.4]];
+        posts.sort(function(a, b){ return a[0] + a[1] - b[0] - b[1]; }).forEach(function(q){
+          var wet = Math.pow((q[0] - 7.1) / 2.45, 2) + Math.pow((q[1] - 5.0) / 3.25, 2) < 1, b = P(q[0], q[1], 0);
+          if (wet && !sn) s += ell(b[0], b[1], 3.4, 1.4, "none", 0).replace('fill="none"', 'fill="none" stroke="' + wa[2] + '" stroke-width="1"');
+          s += cyl(q[0], q[1], 0, .17, DZ - .2, .17, K.wood, K.woodShade, K.woodShade, { sw: 1.3, si: .8 });
+        });
+        /* the deck: the veranda in front and down the right side */
+        s += box(2.5, 2.8, DZ - .22, 6.2, 6.1, .22, wood, { sw: 1.6, si: 1 });
+        for (i = 1; i < 14; i++) s += L(D([[2.5 + i * .44, y1, DZ], [2.5 + i * .44, 8.9, DZ]], true), .7, K.woodShade, .55);
+        for (i = 1; i < 14; i++) s += L(D([[x1, 2.8 + i * .44, DZ], [8.7, 2.8 + i * .44, DZ]], true), .7, K.woodShade, .55);
+        /* the walls: bamboo poles side by side, a bamboo rail at the floor and at the top */
+        s += box(x0, y0, DZ, x1 - x0, y1 - y0, zw - DZ, { top: wall.c, left: wall.c, right: wall.s }, { sw: 1.6, si: 1 });
+        for (i = 1; i < 15; i++){ var xx = x0 + i * .32; s += L(D([[xx, y1, DZ], [xx, y1, zw]], true), .8, wall.s, .9); s += L(D([[xx - .14, y1, DZ + (i % 2 ? .75 : 1.55)], [xx - .02, y1, DZ + (i % 2 ? .75 : 1.55)]], true), .8, BAMBOO[2], .8); }
+        for (i = 1; i < 14; i++){ var yy = y0 + i * .32; s += L(D([[x1, yy, DZ], [x1, yy, zw]], true), .8, mix(wall.s, BAMBOO[2], .5), .9); s += L(D([[x1, yy - .14, DZ + (i % 2 ? 1.1 : 1.9)], [x1, yy - .02, DZ + (i % 2 ? 1.1 : 1.9)]], true), .8, BAMBOO[2], .8); }
+        [DZ + .12, zw - .14].forEach(function(z){ s += tube(D([[x0, y1, z], [x1, y1, z], [x1, y0, z]], true), 1.6, BAMBOO[1]); });
+        /* windows: one on the front, one on the side; more with the upgrade */
+        var ws = [openWin("y", y1, 3.55, 4.45, DZ + .95, DZ + 1.8, o), openWin("x", x1, 4.2, 5.3, DZ + .95, DZ + 1.8, o)];
+        if (u.windows) ws.push(openWin("x", x1, 6.0, 7.0, DZ + .95, DZ + 1.8, o));
+        ws.forEach(function(w){ s += w.s; lights += w.lights; });
+        if (u.windows){
+          [[3.45, 4.55, "y"], [4.1, 5.4, "x"], [5.9, 7.1, "x"]].forEach(function(q, k){
+            var bz = DZ + .6, bx = q[2] === "y" ? box(q[0], y1, bz, q[1] - q[0], .32, .32, { top: K.soilShade, left: K.wood, right: K.woodShade }, { sw: 1.2, si: .8 }) : box(x1, q[0], bz, .32, q[1] - q[0], .32, { top: K.soilShade, left: K.wood, right: K.woodShade }, { sw: 1.2, si: .8 });
+            s += bx;
+            for (var j = 0; j < 3; j++){ var t = q[0] + (q[1] - q[0]) * (j + .5) / 3, fp = P.apply(null, q[2] === "y" ? [t, y1 + .2, bz + .5] : [x1 + .2, t, bz + .5]); s += strap(fp[0], fp[1] + 1.6, 4.4, -150 + j * 50, 1.6, c[1], .6) + orchid(fp[0], fp[1] - 1, 1.3, j % 2 ? ["#F7A6E0", "#C2489E"] : ["#FFFFFF", "#E0559A"]); }
+          });
+        }
+        /* the door: planks in a bamboo frame (its top tucked under the eave) */
+        var dq = [[4.98, y1, DZ], [6.02, y1, DZ], [6.02, y1, DZ + 1.78], [4.98, y1, DZ + 1.78]];
+        s += FO(D([[4.88, y1, DZ], [6.12, y1, DZ], [6.12, y1, DZ + 1.88], [4.88, y1, DZ + 1.88]]), BAMBOO[2], 1.4) + FO(D(dq), "#A86E40", 1.4);
+        for (i = 1; i < 4; i++) s += L(D([[4.98 + i * .26, y1, DZ + .05], [4.98 + i * .26, y1, DZ + 1.74]], true), .8, "#7A4A28", .8);
+        var kn = P(5.8, y1, DZ + .85); s += circ(kn[0], kn[1], 1.2, INK);
+        if (n){ var dc = P(5.5, y1, DZ + 1.0); lights += T.glowAt(dc[0], dc[1] + 4, 9); }
+        /* the roof: a steep hip roof thatched with palm leaves in shaggy courses. From the front corner only its two near
+           faces show, the front (lit) and the right end (shaded), meeting at one hip from the ridge down to the near eave
+           corner; the far faces go down first, under them (at this pitch they're hidden) */
+        var ze = 3.42, zr = 7.4, ex0 = 2.6, ex1 = 8.4, ey0 = 2.7, ey1 = 8.0, rx0 = 4.75, rx1 = 6.25, ym = 5.35;
+        var FQ = [[ex0, ey1, ze], [ex1, ey1, ze], [rx1, ym, zr], [rx0, ym, zr]], RT = [[ex1, ey0, ze], [ex1, ey1, ze], [rx1, ym, zr]];
+        var BQ = [[ex0, ey0, ze], [ex1, ey0, ze], [rx1, ym, zr], [rx0, ym, zr]], LT = [[ex0, ey0, ze], [ex0, ey1, ze], [rx0, ym, zr]];
+        /* in snow the thatch only pales (the safari lodge's frosted straw), so the white cap over it reads as snow */
+        var th = sn ? ["#E9D9A6", "#C9B27A", "#A8904E", "#8A6A2E"] : THATCH;
+        s += F(D(BQ), th[3]) + F(D(LT), th[3]);
+        s += F(D(FQ), th[0]) + F(D(RT), th[1]);
+        /* a row of leaves hanging below the line a-b: its ragged lower edge inked */
+        var fringe = function(a, b, dn, seed, col, sw){
+          var A = P.apply(null, a), B = P.apply(null, b), m = Math.max(4, Math.round(Math.abs(B[0] - A[0]) / 4.2)), R = T.rng(seed), top = "M" + q2(A) + " L" + q2(B);
+          var pts = [];
+          for (var j = 0; j <= m; j++){ var t = j / m, x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t; pts.push([x, y + (j % 2 ? dn * (.75 + R() * .5) : dn * .15)]); }
+          return F(top + " L" + pts.slice().reverse().map(q2).join(" L") + " Z", col) + L(D2(pts, true), sw || .9, INK, .8);
+        };
+        /* the courses, each face's own: a level row of leaves across it at each height, the row above overlapping it */
+        [.2, .38, .56, .74, .9].forEach(function(t, k){
+          s += fringe(lerp(FQ[0], FQ[3], t), lerp(FQ[1], FQ[2], t), 3.6, 11 + k, k % 2 ? th[1] : mix(th[0], th[1], .4), .8);
+          s += fringe(lerp(RT[0], RT[2], t), lerp(RT[1], RT[2], t), 3.4, 21 + k, k % 2 ? th[2] : mix(th[1], th[2], .4), .8);
+        });
+        /* straw strokes down each face, eave to ridge */
+        var straw = function(e0, e1, r0p, r1p, nn){ var st = ""; for (var ii = 1; ii < nn; ii++){ var tt = ii / nn, a0 = lerp(e0, e1, tt), a1 = lerp(r0p, r1p, tt); for (var r0 = .04; r0 < .9; r0 += .18){ var pa = P.apply(null, lerp(a0, a1, r0 + (ii % 3) * .03)), pb = P.apply(null, lerp(a0, a1, r0 + .1 + (ii % 3) * .03)); st += "M" + q2(pa) + " L" + q2(pb) + " "; } } return st; };
+        s += L(straw(FQ[0], FQ[1], FQ[3], FQ[2], 18), .7, th[3], .45) + L(straw(RT[0], RT[1], RT[2], RT[2], 11), .7, th[3], .45);
+        /* the eaves: a long shaggy fringe hanging off the front and the side, meeting at the near corner */
+        s += fringe([ex0, ey1, ze], [ex1, ey1, ze], 5.4, 31, th[2], 1.1) + fringe([ex1, ey0, ze], [ex1, ey1, ze], 5, 33, th[3], 1.1);
+        /* snow: a cap over the upper half of both faces, its lower edge in soft scallops, inked (as on the safari lodge) */
+        var fa = lerp(FQ[0], FQ[3], .5), fb = lerp(FQ[1], FQ[2], .5), ra = lerp(RT[0], RT[2], .5);
+        if (sn){
+          var drift = function(a, b, up, nn, col){
+            var A = P.apply(null, a), B = P.apply(null, b), edge = "M" + q2(A);
+            for (var j = 1; j <= nn; j++){ var t = j / nn, tm = t - .5 / nn; edge += " Q" + f(A[0] + (B[0] - A[0]) * tm) + " " + f(A[1] + (B[1] - A[1]) * tm + (j % 2 ? 3.4 : 2.2)) + " " + f(A[0] + (B[0] - A[0]) * t) + " " + f(A[1] + (B[1] - A[1]) * t); }
+            return F(edge + up.map(function(v){ return " L" + q2(P.apply(null, v)); }).join("") + " Z", col) + L(edge, 1.1, INK, .85);
+          };
+          s += drift(fa, fb, [FQ[2], FQ[3]], 9, "#FFFFFF") + drift(ra, fb, [RT[2]], 5, "#EEF4FA");
+        }
+        /* the outline along the top (left hip, ridge, back right hip), then the caps of bundled leaves: the two outer hips,
+           the near hip from the ridge down to the eave corner, and the ridge over them */
+        s += O(D([FQ[0], FQ[3], FQ[2], RT[0]], true), 1.8);
+        s += tube(D([FQ[0], FQ[3]], true), 2.2, th[0]) + tube(D([FQ[2], RT[0]], true), 2.2, th[2]) + tube(D([FQ[1], FQ[2]], true), 2.6, th[1]) + tube(D([FQ[3], FQ[2]], true), 3.4, th[2]);
+        /* in snow the caps are white as far down as the snow lies */
+        if (sn) s += L(D([fa, FQ[3]], true), 2.2, "#FFFFFF") + L(D([FQ[2], ra], true), 2.2, "#EEF4FA") + L(D([fb, FQ[2]], true), 2.6, "#FFFFFF") + L(D([FQ[3], FQ[2]], true), 3.4, "#FFFFFF");
+        /* the ridge: a carved wooden tooth on a post, or the flag */
+        var rp = P(5.5, ym, zr);
+        if (u.flag) s += T.flagOn(5.5, ym, zr - .05, 2.3);
+        else s += L("M" + q2(rp) + " v-7", 3.6) + L("M" + q2(rp) + " v-7", 1.8, K.wood) + T.tinyTooth(rp[0], rp[1] - 11.4, 1.0, "#FFFDF6");
+        /* vines hanging from the eaves to the deck: at the front left corner, and at the back of the side veranda */
+        var vl = P(2.75, 8.05, ze - .1), vb = P(2.75, 8.75, DZ + .1);
+        s += vine("M" + q2(vl) + " Q" + f(vl[0] - 3) + " " + f((vl[1] + vb[1]) / 2) + " " + f(vb[0] + 1) + " " + f(vb[1]), [[vl[0] - 1, vl[1] + 6, 160], [vl[0] - 2.4, vl[1] + 12, 20], [vl[0] - 1.8, vl[1] + 19, 170], [vb[0], vb[1] - 4, 30]], c);
+        var vt = P(8.45, 3.55, ze - .1), vd = P(8.55, 3.9, DZ + .05);
+        s += vine("M" + q2(vt) + " Q" + f(vt[0] + 3) + " " + f((vt[1] + vd[1]) / 2) + " " + f(vd[0] - .5) + " " + f(vd[1]), [[vt[0] + 1.2, vt[1] + 6, 20], [vt[0] + 2.6, vt[1] + 12, 160], [vt[0] + 1.6, vt[1] + 18, 30]], c);
+        /* the steps down to the ground */
+        for (var k2 = 0; k2 < 2; k2++) s += box(4.95, 8.9 + k2 * .46, 0, 1.1, .46, DZ * (1 - k2 / 2.4) - .24 - k2 * .02, wood, { sw: 1.3, si: .8 });
+        if (u.porch){
+          var rail = function(a, b){ return L(D([a, b], true), 2.6) + L(D([a, b], true), 1.2, BAMBOO[1]); };
+          var rz = DZ + .7;
+          s += rail([2.5, 8.9, rz], [4.95, 8.9, rz]) + rail([6.05, 8.9, rz], [8.7, 8.9, rz]) + rail([8.7, 8.9, rz], [8.7, 2.8, rz]);
+          [[2.5, 8.9], [3.3, 8.9], [4.15, 8.9], [4.95, 8.9], [6.05, 8.9], [6.95, 8.9], [7.85, 8.9], [8.7, 8.9], [8.7, 7.4], [8.7, 5.9], [8.7, 4.4], [8.7, 2.8]].forEach(function(q){ s += L(D([[q[0], q[1], DZ], [q[0], q[1], rz]], true), 2.2) + L(D([[q[0], q[1], DZ], [q[0], q[1], rz]], true), 1, BAMBOO[0]); });
+          /* a lantern hanging from the eave just right of the door, clear of the window and the brush */
+          var lh = P(6.75, 7.95, ze - .5), lb = "M" + f(lh[0] - 2.6) + " " + f(lh[1] + 6) + " h5.2 v6.6 h-5.2 z";
+          s += L("M" + q2(lh) + " v6", .9) + FO(lb, n ? K.lit : "#FFE9A8", 1.1) + L("M" + f(lh[0] - 3.2) + " " + f(lh[1] + 6) + " h6.4 M" + f(lh[0] - 3.2) + " " + f(lh[1] + 12.6) + " h6.4", 1.4);
+          if (n) lights += T.glowAt(lh[0], lh[1] + 9, 12) + FO(lb, K.litHot, 1.1);
+        }
+        /* lily pads and a flower on the pond, reeds and a monstera at its edge */
+        if (!sn){
+          [[9.25, 5.0, 3.6], [8.95, 6.9, 3], [9.15, 3.6, 2.6]].forEach(function(q, k){ var lp = P(q[0], q[1], 0); s += FO("M" + f(lp[0]) + " " + f(lp[1]) + " L" + f(lp[0] + q[2] * .9) + " " + f(lp[1] - q[2] * .3) + " A" + f(q[2]) + " " + f(q[2] * .5) + " 0 1 1 " + f(lp[0] + q[2] * .9) + " " + f(lp[1] + q[2] * .2) + " Z", n ? "#3E7A5A" : "#6FBE5A", .9); if (k === 0) s += orchid(lp[0] - .6, lp[1] - 1.2, 1.3, n ? ["#C9A8C8", "#9A6E9A"] : ["#FFC2DC", "#F07AB0"]); });
+          var rd = P(9.45, 7.9, 0); s += L("M" + f(rd[0] - 2) + " " + f(rd[1]) + " q-1 -9 -3 -14 M" + f(rd[0]) + " " + f(rd[1]) + " q0 -10 1 -17 M" + f(rd[0] + 2) + " " + f(rd[1]) + " q2 -8 4 -12", 2.8) + L("M" + f(rd[0] - 2) + " " + f(rd[1]) + " q-1 -9 -3 -14 M" + f(rd[0]) + " " + f(rd[1]) + " q0 -10 1 -17 M" + f(rd[0] + 2) + " " + f(rd[1]) + " q2 -8 4 -12", 1.2, c[1]);
+        }
+        if (n) lights += T.firefly(132, 150, .3) + T.firefly(272, 136, 1.2) + T.firefly(246, 172, 2.1);
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: rainforest falls --------------------- */
+  /* the backdrop is drawn as if the land's edge stood near y 150 at the picture's sides (hillScene lifts it 22) */
+  function crowns(y0, seed, amp, step){
+    var R = T.rng(seed), d = "M0 300 L0 " + f(y0(0)), x = 0;
+    while (x < 400){ var w = step * (.7 + R() * .6), x2 = Math.min(400, x + w), h = amp * (.6 + R() * .7); d += " C" + f(x) + " " + f(y0(x) - h) + " " + f(x2) + " " + f(y0(x2) - h) + " " + f(x2) + " " + f(y0(x2)); x = x2; }
+    return d + " L400 300 Z";
+  }
+  /* a tall tree standing out of the canopy: a straight trunk, limbs spreading at its top, a broad crown of clumps */
+  function emergent(x, y, h, r, c, trunk, seed){
+    var t = [x + 1.5, y - h], s = "", lim = "M" + f(x) + " " + f(y) + " Q" + f(x - 1.4) + " " + f(y - h * .5) + " " + q2(t) +
+      " M" + q2(t) + " Q" + f(t[0] - r * .3) + " " + f(t[1] - 1) + " " + f(t[0] - r * .66) + " " + f(t[1] - 6) +
+      " M" + q2(t) + " Q" + f(t[0] + r * .3) + " " + f(t[1] - 1) + " " + f(t[0] + r * .64) + " " + f(t[1] - 5) +
+      " M" + q2(t) + " L" + f(t[0] + .6) + " " + f(t[1] - r * .4);
+    s += L(lim, 4.4) + L(lim, 2.6, trunk);
+    var cl = [[-.68, -6, .46], [.66, -5, .44], [0, -r * .48, .56], [-.34, -r * .8, .4], [.36, -r * .74, .38]].map(function(q, i){ return [t[0] + q[0] * r, t[1] + (i < 2 ? q[1] : q[1]), q[2] * r]; });
+    s += sil(cl.map(function(q, i){ return [T.lumps(q[0], q[1], q[2], seed + i, 8, .45), c[0]]; }), INK, .6);
+    cl.forEach(function(q, i){ s += F(T.lumps(q[0] + q[2] * .12, q[1] + q[2] * .3, q[2] * .55, seed + 10 + i, 7, .4), c[1], .85); });
+    return s;
+  }
+  var scenes = {
+    "rainforest-falls": T.hillScene({
+      note: "A tall waterfall pouring off a mossy cliff into the mist, the canopy below it, and macaws flying over",
+      path: "boards", lamp: "lantern", skirt: "moss", grade: ["#2E9E6A", .05], noSnow: true,
+      /* the tree spot: a rainforest tree on buttress roots, a vine hanging from its crown and a bromeliad in its fork;
+         tapped, it shakes and a few leaves come down */
+      tree: function(b, o){
+        var n = o.night, x = b[0], y = b[1], c = lf(o), tr = n ? ["#8A7A6A", "#6A5C50"] : ["#C9B494", "#A48E6E"], s = "";
+        var trunk = "M" + f(x - 12) + " " + f(y + 1) + " Q" + f(x - 5) + " " + f(y - 4) + " " + f(x - 4) + " " + f(y - 12) + " L" + f(x - 2.4) + " " + f(y - 44) + " L" + f(x + 3) + " " + f(y - 44) + " L" + f(x + 4.4) + " " + f(y - 12) + " Q" + f(x + 6) + " " + f(y - 4) + " " + f(x + 13) + " " + f(y + 2) + " Q" + f(x + 4) + " " + f(y + 3.6) + " " + f(x) + " " + f(y + 2) + " Q" + f(x - 5) + " " + f(y + 3.4) + " " + f(x - 12) + " " + f(y + 1) + " Z";
+        s += FO(trunk, tr[0], 1.6) + F("M" + f(x + 1.4) + " " + f(y + 2.4) + " L" + f(x + 1.2) + " " + f(y - 44) + " L" + f(x + 3) + " " + f(y - 44) + " L" + f(x + 4.4) + " " + f(y - 12) + " Q" + f(x + 6) + " " + f(y - 4) + " " + f(x + 13) + " " + f(y + 2) + " Q" + f(x + 5) + " " + f(y + 3.4) + " " + f(x + 1.4) + " " + f(y + 2.4) + " Z", tr[1], .8);
+        s += L("M" + f(x - 7) + " " + f(y) + " q3 -4 3.4 -10 M" + f(x + 8) + " " + f(y + .6) + " q-3 -4 -3.6 -10", 1, INK, .6);
+        s += L("M" + f(x) + " " + f(y - 34) + " l-9 -10 M" + f(x + 1) + " " + f(y - 38) + " l9 -9", 3.6) + L("M" + f(x) + " " + f(y - 34) + " l-9 -10 M" + f(x + 1) + " " + f(y - 38) + " l9 -9", 1.8, tr[0]);
+        var cc = n ? ["#3A7552", "#2C6044"] : ["#5BB65A", "#3E9446"];
+        s += T.canopy(x - 13, y - 50, 14, cc, 61) + T.canopy(x + 13, y - 52, 13, cc, 62) + T.canopy(x, y - 62, 15, cc, 63);
+        s += vine("M" + f(x + 10) + " " + f(y - 44) + " Q" + f(x + 15) + " " + f(y - 30) + " " + f(x + 12) + " " + f(y - 16), [[x + 13, y - 36, -20], [x + 14, y - 28, 200], [x + 13, y - 20, -30]], c);
+        s += bromeliad(x + .5, y - 36, .8, [c[0], c[1]], n ? "#B0505E" : "#E5484D");
+        var bits = [[-12, -40], [8, -36], [16, -46]].map(function(q, i){ return '<path d="M' + f(x + q[0]) + " " + f(y + q[1]) + ' q2.6 -3.2 5.2 0 q-2.6 3.2 -5.2 0z" fill="' + cc[i % 2] + '" stroke="' + INK + '" stroke-width=".6"/>'; }).join("");
+        return { s: s, bits: G("tp-drop", bits) };
+      },
+      ground: function(o){ return o.night ? ["#4E8A5C", "#437C50", "#386E45", "#2C5A38"] : ["#93D272", "#82C564", "#6EB255", "#529544"]; },
+      sky: function(o){
+        if (o.night) return T.bands(["#13233F", "#18304C", "#1F3B58", "#284866", "#305470"], 0, 150) + T.moon(98, 38) + T.starField(29, 24, 100);
+        return T.bands(["#BFE6DF", "#C9EBE1", "#D3EFE2", "#DDF2E3", "#E7F5E4"], 0, 150) + T.sun(98, 36) + T.cloud(226, 22, .6) +
+          G("tp-float", macawFlying(166, 30, .95, SCARLET) + macawFlying(136, 15, .8, BLUEGOLD));
+      },
+      far: function(o){
+        var n = o.night, s = "";
+        var haze = n ? ["#24485C", "#1F4052", "#2C5466"] : ["#A9D8C0", "#93CBAE", "#B9E1CE"];
+        var mid = n ? ["#2B5A4E", "#244E44"] : ["#7CC08C", "#68B07A"], near = n ? ["#2E6248", "#26553E"] : ["#5FAE62", "#4E9C53"];
+        var rock = n ? ["#4A5662", "#3C4754", "#2E3844"] : ["#A6A691", "#8A8A76", "#6C6E5C"], moss = n ? "#3E7050" : "#6DB45E", mossD = n ? "#2F5C3C" : "#4E9C4A", lv = n ? NLEAF : LEAF, fall = n ? ["#8FB4D2", "#6E96BA", "#C9DDEE"] : ["#D6F2F6", "#A9DDE8", "#FFFFFF"];
+        /* the far misty ridge of tree crowns */
+        s += F(crowns(function(x){ return 112 + 8 * Math.cos(x / 60); }, 5, 7, 18), haze[0]) + L(crowns(function(x){ return 112 + 8 * Math.cos(x / 60); }, 5, 7, 18).replace(/^M0 300 L/, "M").replace(/ L400 300 Z$/, ""), 1.1, INK, .3);
+        /* the cliff and the falls on the right: a rock face in ledges, moss and ferns on each ledge, the water pouring
+           over a rounded lip and spreading as it falls, catching on the ledges, mist at its foot */
+        var cliff = "M256 150 L260 126 Q255 116 263 108 L266 94 Q261 86 269 78 Q277 68 290 64 Q298 60 305 61 L331 61 Q341 56 352 60 Q364 64 368 74 Q377 80 374 90 L380 100 Q387 112 380 122 L386 150 Z";
+        s += FO(cliff, rock[0], 1.4) + F("M331 61 Q341 56 352 60 Q364 64 368 74 Q377 80 374 90 L380 100 Q387 112 380 122 L386 150 L338 150 Q336 110 331 61 Z", rock[1], .9);
+        /* the ledges: a shadow under each, moss along its top, ferns and a bromeliad here and there */
+        var ledges = [[[263, 92], [282, 87], [301, 92]], [[262, 118], [280, 113], [300, 119]], [[259, 137], [278, 132], [298, 138]], [[338, 84], [354, 79], [371, 86]], [[339, 106], [357, 101], [378, 108]], [[340, 128], [360, 123], [382, 130]]];
+        ledges.forEach(function(l, i){
+          var d = "M" + q2(l[0]) + " Q" + q2(l[1]) + " " + q2(l[2]), back = " L" + f(l[2][0] - 1) + " " + f(l[2][1] + 4) + " Q" + f(l[1][0]) + " " + f(l[1][1] + 4.6) + " " + f(l[0][0] + 1) + " " + f(l[0][1] + 4) + " Z";
+          s += F(d + back, rock[2], .75) + L(d, 1.1, INK, .55);
+          for (var j = 0; j < 4; j++){ var t = (j + .4) / 4.2, mx = (1 - t) * (1 - t) * l[0][0] + 2 * t * (1 - t) * l[1][0] + t * t * l[2][0], my = (1 - t) * (1 - t) * l[0][1] + 2 * t * (1 - t) * l[1][1] + t * t * l[2][1]; s += F(T.lumps(mx, my - 1.2, 3.4 + (j % 2) * 1.2, 70 + i * 5 + j, 6, .5), j % 2 ? moss : mossD); }
+        });
+        s += L("M270 100 l2 8 M290 98 l-1 10 M276 124 l1 8 M292 126 l2 7 M346 92 l-1 9 M364 94 l2 8 M350 114 l1 9 M370 116 l-2 8", 1, rock[2], .7);
+        /* a thin second fall down the left face, out from under the moss on top and foaming where it lands on the ledge */
+        s += FO("M283 66 Q284 78 281.8 89.4 L287.6 89.4 Q286.8 78 287 66 Z", fall[0], .9) + G("tp-water", L("M285 70 L284.8 87", .8, fall[2]));
+        /* moss over the top and down the sides: clumps hanging over the cliff's edge, so each has its own edge where it
+           meets the sky */
+        s += FO(T.lumps(268, 82, 7, 7, 7, .6), moss, 1) + FO(T.lumps(372, 84, 7, 8, 7, .6), moss, 1) + FO(T.lumps(290, 63, 16, 3, 9, .42), moss, 1.2) + FO(T.lumps(351, 61, 17, 4, 9, .4), moss, 1.2);
+        s += sil([[T.lumps(282.6, 90.2, 3, 9, 6, .6), fall[2]], [T.lumps(286.9, 90.5, 3.2, 10, 6, .6), fall[2]]], INK, .5);
+        s += frond(270, 116, 9, -150, -60, 2.4, [lv[1], lv[3]], .6, 5) + frond(372, 106, 9, -110, -20, 2.4, [lv[1], lv[3]], .6, 5) + frond(286, 136, 8, -140, -50, 2.2, [lv[0], lv[3]], .6, 5) + bromeliad(358, 124, .55, [lv[0], lv[1]], n ? "#B0505E" : "#E5484D");
+        /* vines hanging off the top */
+        s += vine("M276 66 Q273 78 277 90", [[275, 74, 160], [276, 84, 20]], lv, .7) + vine("M362 64 Q366 76 362 88 Q360 96 364 102", [[365, 72, 30], [363, 84, 200], [362, 96, 20]], lv, .7);
+        /* the main falls */
+        var wf = "M303 63 Q318 56 333 63 Q336 80 335 100 Q336 126 341 150 L297 150 Q300 126 301 100 Q302 80 303 63 Z";
+        s += FO(wf, fall[0], 1.2) + F("M324 61 Q329 61 333 63 Q336 80 335 100 Q336 126 341 150 L328 150 Q326 126 326 100 Q326 80 324 61 Z", fall[1], .8);
+        s += G("tp-water", L("M309 66 Q307 100 304 146 M315 64 Q314 100 313 146 M321 64 Q322 100 322 146 M329 66 Q331 100 334 146", 1.2, fall[2], .9) + L("M312 80 v8 M318 104 v10 M326 88 v8 M308 120 v10 M331 118 v9", 1.6, fall[2], .7));
+        /* the lip: the water bulging over the edge, white where it breaks */
+        s += F("M302.6 63.6 Q318 54.4 333.4 63.6 Q328 67.4 323 66 Q318 68.6 313 66 Q307.6 67.6 302.6 63.6 Z", fall[2]) + L("M302.6 63.6 Q318 54.4 333.4 63.6", 1.2);
+        /* the canopy in front of the falls' foot, dipping there so the mist shows */
+        s += F(crowns(function(x){ var dd = (x - 318) / 34; return 132 + 12 * Math.exp(-dd * dd) + 4 * Math.sin(x / 23); }, 9, 9, 16), mid[0]) + L(crowns(function(x){ var dd = (x - 318) / 34; return 132 + 12 * Math.exp(-dd * dd) + 4 * Math.sin(x / 23); }, 9, 9, 16).replace(/^M0 300 L/, "M").replace(/ L400 300 Z$/, ""), 1.1, INK, .35);
+        var mist = n ? ["#B9CCE0", "#9DB4CC"] : ["#FFFFFF", "#E6F4F2"];
+        s += '<g opacity=".92">' + sil([[T.lumps(304, 140, 10, 11, 8, .6), mist[0]], [T.lumps(320, 136, 12, 12, 8, .6), mist[0]], [T.lumps(338, 141, 10, 13, 8, .6), mist[0]], [T.lumps(292, 146, 7, 14, 7, .6), mist[0]]], INK, .5) +
+          F(T.lumps(324, 140, 9, 15, 7, .5), mist[1], .8) + "</g>";
+        /* tall trees standing out of it on the left, vines hanging from them */
+        var tc = n ? ["#2F6450", "#26543F"] : ["#6DBB72", "#559F5E"], trunk = n ? "#5E5A52" : "#A89C86";
+        s += emergent(58, 124, 32, 24, tc, trunk, 41) + emergent(128, 128, 28, 20, tc, trunk, 47) + emergent(244, 126, 26, 18, tc, trunk, 53);
+        var vc = n ? NLEAF : LEAF;
+        s += L("M44 92 q4 16 0 30 M72 86 q-3 14 2 28 M140 98 q3 12 -1 22", 1, vc[3], .9) + L("M44 92 q4 16 0 30 M72 86 q-3 14 2 28 M140 98 q3 12 -1 22", .6, vc[1]);
+        /* the nearest band of crowns, low across the picture */
+        s += F(crowns(function(x){ return 146 + 4 * Math.sin(x / 31); }, 13, 8, 14), near[0]) + L(crowns(function(x){ return 146 + 4 * Math.sin(x / 31); }, 13, 8, 14).replace(/^M0 300 L/, "M").replace(/ L400 300 Z$/, ""), 1.1, INK, .4);
+        s += F("M0 172 Q70 160 140 166 Q230 158 300 170 Q360 162 400 168 V300 H0 Z", near[1]);
+        return s;
+      },
+      landExtra: function(o){
+        var c = o.night ? "#386E45" : "#5E9F4A", mist = o.night ? ["#B9CCE0", "#9DB4CC"] : ["#FFFFFF", "#E6F4F2"];
+        /* the falls' spray rising over the back of the hill, where the water lands out of sight */
+        var sp = '<g opacity=".9">' + sil([[T.lumps(306, 100, 8, 81, 8, .6), mist[0]], [T.lumps(320, 104, 10, 82, 8, .6), mist[0]], [T.lumps(334, 111, 8, 83, 8, .6), mist[0]], [T.lumps(313, 93, 6, 86, 7, .6), mist[0]], [T.lumps(327, 97, 6.4, 87, 7, .6), mist[0]]], INK, .5) + F(T.lumps(322, 106, 6.4, 85, 7, .5), mist[1], .8) + "</g>";
+        return sp + L("M70 226 q6 -3 12 0 M96 248 q6 -3 12 0 M286 236 q6 -3 12 0 M312 216 q6 -3 12 0", 1.2, c, .6);
+      },
+      flat: function(o, on){
+        var c = lf(o), n = o.night;
+        var s = T.scatter(171, 26, on, function(sx, sy, i){ return i % 3 ? T.tuft(sx, sy, n ? "#2F5C3C" : "#4E9443", .8) : frond(sx, sy, 6, -120, -30, 1.6, [c[1], c[3]], .7, 4) + frond(sx, sy, 6, -60, 30, 1.6, [c[0], c[3]], .7, 4); }).join("");
+        s += T.scatter(172, 12, on, function(sx, sy, i){ return i % 3 === 0 ? orchid(sx, sy - 2, 1.3, n ? ["#B89AC0", "#8A6E9A"] : ["#FFB3D9", "#E0559A"]) : F("M" + f(sx) + " " + f(sy) + " q2.4 -2.4 4.8 0 q-2.4 2.4 -4.8 0z", n ? "#2B5E42" : ["#4FA84A", "#8DBF4A", "#3A8A3E"][i % 3], .9); }).join("");
+        return s;
+      },
+      props: function(o, on){
+        var c = lf(o), n = o.night, hc = n ? NHELI : HELI;
+        return T.scatter(173, 9, on, function(sx, sy, i, R, x, y){
+          var s, k = .9 + R() * .3;
+          if (i % 5 === 0) s = mClump(sx, sy, k, c, 80 + i);
+          else if (i % 5 === 1) s = bananaPlant(sx, sy, 26 * k, .85 * k, c);
+          else if (i % 5 === 2) s = heliconia(sx - 3, sy, 24 * k, k, hc) + heliconia(sx + 4, sy + 1, 19 * k, .85 * k, hc) + T.tuft(sx, sy + 1, n ? "#2F5C3C" : "#4E9443", 1.1);
+          else if (i % 5 === 3) s = FO("M" + f(sx - 12) + " " + f(sy) + " q0 -5 4 -5 h16 q4 0 4 5 z", n ? "#6E5A4A" : K.wood, 1.3) + ell(sx + 12, sy - 2.5, 2.6, 2.8, n ? "#8A765E" : K.woodLight, 1.1) + F(T.lumps(sx - 2, sy - 5, 8, 90 + i, 7, .35), n ? "#3E7050" : "#6DB45E") + bromeliad(sx - 4, sy - 5, .9, [c[0], c[1]], n ? "#B0505E" : "#E5484D");
+          else s = fernClump(sx, sy, k * 1.1, c);
+          return { x: x, y: y, s: s };
+        });
+      },
+      fg: function(o){
+        var c = lf(o), s = vine("M52 0 Q60 26 54 52 Q50 64 56 74", [[56, 14, 30], [58, 28, 160], [56, 42, 20], [53, 56, 170], [55, 68, 40]], c, 1.1) + vine("M64 0 Q70 18 66 34", [[67, 12, 160], [68, 24, 30]], c) + monstera(46, -2, 22, 60, c, 1);
+        return s + (o.night ? T.firefly(86, 196, .3) + T.firefly(312, 210, 1.1) + T.firefly(150, 236, 2) + T.firefly(272, 180, 2.8) + T.firefly(64, 150, 1.6) + T.firefly(330, 156, .8) : "");
+      }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* the sloth, hanging under the branch at (bx, by) (its middle), asleep; its near arm (the one that waves) is in its own
+     group, turning at the shoulder */
+  var FUR = ["#B0927A", "#8E735E", "#6E5644"], NFUR = ["#8E7E74", "#74665E", "#5A4E48"];
+  function sloth(bx, by, o){
+    var fu = o.night ? NFUR : FUR, s = "", face = o.night ? "#CFC2AE" : "#EFE3CC", mask = "#5E4636", claw = "#F2E6CE";
+    var limb = function(a, b, col){ return tube("M" + f(bx + a[0]) + " " + f(by + a[1]) + " Q" + f(bx + (a[0] + b[0]) / 2 + 1) + " " + f(by + (a[1] + b[1]) / 2) + " " + f(bx + b[0]) + " " + f(by + b[1]), 3.8, col); };
+    var hook = function(x){ return L("M" + f(bx + x - 1.6) + " " + f(by + 1.4) + " q-.4 -3.4 2.2 -3.4 q2 .2 1.8 2.4 M" + f(bx + x + .4) + " " + f(by + 1.6) + " q0 -3.2 2.4 -3 q1.6 .4 1.4 2.2", 2.2) + L("M" + f(bx + x - 1.6) + " " + f(by + 1.4) + " q-.4 -3.4 2.2 -3.4 q2 .2 1.8 2.4 M" + f(bx + x + .4) + " " + f(by + 1.6) + " q0 -3.2 2.4 -3 q1.6 .4 1.4 2.2", .9, claw); };
+    /* the far arm and leg, in shade, behind the body */
+    s += limb([-2, 7], [-2.6, 1], fu[1]) + hook(-3.6) + limb([11, 7], [16, 1], fu[1]) + hook(15);
+    /* the body: a shaggy oval, fur strokes on it */
+    var body = "M" + f(bx - 9) + " " + f(by + 9) + " C" + f(bx - 9) + " " + f(by + 3) + " " + f(bx + 6) + " " + f(by + 2.6) + " " + f(bx + 13) + " " + f(by + 6) + " C" + f(bx + 16) + " " + f(by + 8) + " " + f(bx + 15) + " " + f(by + 14) + " " + f(bx + 10) + " " + f(by + 16) + " C" + f(bx + 4) + " " + f(by + 18.4) + " " + f(bx - 6) + " " + f(by + 17) + " " + f(bx - 9) + " " + f(by + 9) + " Z";
+    s += FO(body, fu[0], 1.4) + F("M" + f(bx - 6) + " " + f(by + 15) + " C" + f(bx) + " " + f(by + 18) + " " + f(bx + 8) + " " + f(by + 17) + " " + f(bx + 13) + " " + f(by + 12) + " C" + f(bx + 14) + " " + f(by + 15) + " " + f(bx + 9) + " " + f(by + 16.6) + " " + f(bx + 4) + " " + f(by + 17.4) + " C" + f(bx) + " " + f(by + 17.8) + " " + f(bx - 4) + " " + f(by + 17) + " " + f(bx - 6) + " " + f(by + 15) + " Z", fu[1], .8);
+    s += L("M" + f(bx - 3) + " " + f(by + 8) + " l1.4 2.4 M" + f(bx + 2) + " " + f(by + 7) + " l1.2 2.6 M" + f(bx + 7) + " " + f(by + 8) + " l1 2.4 M" + f(bx + 4) + " " + f(by + 12) + " l1.2 2.2 M" + f(bx - 1) + " " + f(by + 12.6) + " l1.2 2", .9, fu[2], .8);
+    /* the near leg */
+    s += limb([8, 8], [10.4, 1], fu[0]) + hook(9.6);
+    /* the head, turned to you: a round face, the dark stripes through its eyes, asleep, a little smile */
+    var hx = bx - 10.6, hy = by + 12.6;
+    s += circ(hx, hy, 6.8, fu[0], 1.4) + ell(hx + .2, hy + .8, 5.4, 4.4, face, 0);
+    s += F("M" + f(hx - 5) + " " + f(hy - 1.6) + " q2 -1.4 3.6 0 q.6 2.6 -1.4 4 q-2.4 .2 -2.2 -4 z M" + f(hx + 5.4) + " " + f(hy - 1.6) + " q-2 -1.4 -3.6 0 q-.6 2.6 1.4 4 q2.4 .2 2.2 -4 z", mask);
+    s += L("M" + f(hx - 3.8) + " " + f(hy - .4) + " q1 .8 2 0 M" + f(hx + 1.8) + " " + f(hy - .4) + " q1 .8 2 0", .8, "#EFE3CC");
+    s += ell(hx + .2, hy + 1.4, 1.5, 1, "#3B2E3A", 0) + L("M" + f(hx - 1.4) + " " + f(hy + 3.2) + " q1.6 1.2 3.2 0", .8);
+    s += F(T.lumps(hx + .4, hy - 5.4, 4.6, 5, 6, .5), fu[1]);
+    /* the near arm: up to the branch, in its own group for the wave */
+    var sh = [bx - 5.4, by + 7.4];
+    s += '<g class="tp-swave" style="transform-origin:' + f(sh[0]) + "px " + f(sh[1]) + 'px">' + limb([-5.4, 7.4], [-8.4, 1], fu[0]) + hook(-9.4) + "</g>";
+    return s;
+  }
+  function stick(a, b, w, col){ return tube("M" + q2(a) + " L" + q2(b), w, col); }
+  var yard = {
+    "sloth-swing": {
+      note: "A sleepy sloth hanging from a branch between two forked posts, ferns at their feet", spot: [3.3, 3.4],
+      egg: { n: "The sleepy sloth", does: "it slowly, slowly waves", say: "Hiiii. A sloth's teeth have no enamel at all. Lucky me, I'm mostly enamel." }, anim: "tp-pop 3.2s",
+      move: { ".tp-swave": "tp-turn 3.2s ease-in-out" },
+      draw: function(o){
+        var c = lf(o), wd = o.night ? ["#9C8064", "#7A6250"] : [K.wood, K.woodShade], s = ell.apply(null, P(1.75, 1.75, 0).concat([30, 11, "#1B2A3A", 0, .1]));
+        var a0 = P(.6, 2.6, 0), a1 = P(.6, 2.6, 2.55), b0 = P(2.85, .35, 0), b1 = P(2.85, .35, 2.55);
+        /* the far post, the branch across, the near post */
+        s += stick(b0, b1, 2.8, wd[1]) + stick(b1, [b1[0] + 4, b1[1] - 5], 1.8, wd[1]);
+        var br = "M" + f(a1[0] - 5) + " " + f(a1[1] - 1) + " Q" + f((a1[0] + b1[0]) / 2) + " " + f(a1[1] + 2.4) + " " + f(b1[0] + 6) + " " + f(b1[1] - 1);
+        s += tube(br, 3.4, wd[0]) + L("M" + f(a1[0] + 6) + " " + f(a1[1]) + " l4 .4 M" + f(b1[0] - 12) + " " + f(b1[1] + 1) + " l4 -.2", .8, wd[1]);
+        s += palm(b1[0] + 6, b1[1] - 1, 12, -30, 30, 5, [c[0], c[1], c[2], c[3]], .6, 6) + palm(a1[0] - 5, a1[1] - 1, 11, -160, -30, 4.6, [c[0], c[1], c[2], c[3]], .6, 6);
+        s += vine("M" + f(a1[0] + 3) + " " + f(a1[1] + .6) + " Q" + f(a1[0] + 5) + " " + f(a1[1] + 10) + " " + f(a1[0] + 2) + " " + f(a1[1] + 16), [[a1[0] + 5, a1[1] + 6, -20], [a1[0] + 4, a1[1] + 12, 200]], c);
+        var mid = [(a1[0] + b1[0]) / 2, (a1[1] + b1[1]) / 2 + 1.2];
+        s += sloth(mid[0], mid[1], o);
+        s += stick(a0, a1, 2.8, wd[0]) + stick(a1, [a1[0] - 4, a1[1] - 5], 1.8, wd[0]);
+        s += fernClump(a0[0], a0[1] + 1, .7, c) + fernClump(b0[0] + 2, b0[1] + 1, .6, c);
+        return s;
+      },
+      bits: function(o){
+        var a1 = P(.6, 2.6, 2.55), b1 = P(2.85, .35, 2.55), bx = (a1[0] + b1[0]) / 2, by = (a1[1] + b1[1]) / 2 + 1.2, hx = bx - 10.6, hy = by + 12.6;
+        /* its eyes open, sleepily, and little lines by the waving hand */
+        return circ(hx - 2.8, hy - .2, 1.3, INK) + circ(hx + 2.8, hy - .2, 1.3, INK) + circ(hx - 2.4, hy - .7, .45, "#FFFFFF") + circ(hx + 3.2, hy - .7, .45, "#FFFFFF") +
+          L("M" + f(bx - 16) + " " + f(by - 6) + " q-2 3 0 6 M" + f(bx - 19) + " " + f(by - 8) + " q-3 5 0 10", 1, INK, .6);
+      }
+    },
+    "parrot-perch": {
+      note: "A wooden T-perch on a stand, a scarlet macaw and a blue-and-gold one side by side on it", spot: [3.35, 3.45],
+      egg: { n: "The parrot perch", does: "the macaws flap and squawk", say: "Squawk! A macaw's beak can crack a nut. Please don't try that with your molars." }, anim: "tp-pop 2.4s",
+      move: { ".tp-flap": "tp-flutter .36s ease-in-out 6" },
+      draw: function(o){ return perch(o, false); },
+      bits: function(o){ return perch(o || {}, true); }
+    },
+    "jungle-waterfall": {
+      note: "A little waterfall spilling off a mossy rock into a rock pool, ferns, a monstera and a bromeliad round it", spot: [3.4, 3.4],
+      egg: { n: "The waterfall", does: "a rainbow shows in the spray and a fish jumps", say: "A rainbow in the spray! Water is the best drink for your teeth, too." }, anim: "tp-pop 2.8s",
+      draw: function(o){ return falls(o, false); },
+      bits: function(o){ return falls(o || {}, true); }
+    }
+  };
+  /* the parrot perch, at rest (bits false) or flapping (bits true: their wings up, and squawks) */
+  function perch(o, flap){
+    var c = lf(o), wd = o.night ? { top: "#B09478", left: "#9C8064", right: "#7A6250" } : { top: K.woodLight, left: K.wood, right: K.woodShade }, s = "";
+    var MK = .85, bA = P(.6, 3.0, 2.4), bB = P(3.0, .6, 2.4), L1 = [bA[0] + (bB[0] - bA[0]) * .2, bA[1] + (bB[1] - bA[1]) * .2], L2 = [bA[0] + (bB[0] - bA[0]) * .8, bA[1] + (bB[1] - bA[1]) * .8];
+    if (flap){
+      /* both macaws' near wings raised, flapping at the shoulder; squawk marks by their beaks */
+      var wing = function(x, y, dir, col){
+        var q = function(a, b){ return f(x + a * dir * MK) + " " + f(y + b * MK); };
+        var d = "M" + q(0, -14) + " C" + q(-6, -20) + " " + q(-13, -26) + " " + q(-20, -26) + " C" + q(-17, -22) + " " + q(-15, -18) + " " + q(-14, -14) + " C" + q(-10, -12) + " " + q(-5, -10) + " " + q(0, -9) + " Z";
+        var band = "M" + q(-12, -24) + " C" + q(-15, -25.4) + " " + q(-18, -26) + " " + q(-20, -26) + " C" + q(-17, -22) + " " + q(-15, -18) + " " + q(-14, -14) + " C" + q(-13.4, -17) + " " + q(-12.6, -21) + " " + q(-12, -24) + " Z";
+        return '<g class="tp-flap" style="transform-origin:' + f(x) + "px " + f(y - 12 * MK) + 'px">' + FO(d, col.wing[0], 1) + F(band, col.wing[2]) + F("M" + q(-7, -20) + " C" + q(-9, -21.6) + " " + q(-11, -23) + " " + q(-12, -24) + " C" + q(-12.6, -21) + " " + q(-13.4, -17) + " " + q(-14, -14) + " C" + q(-11, -13) + " " + q(-9, -12.4) + " " + q(-7.6, -12) + " Z", col.wing[1]) + "</g>";
+      };
+      s += wing(L1[0] + 1, L1[1], 1, SCARLET) + wing(L2[0] - 1, L2[1], -1, BLUEGOLD);
+      [[L1, 1], [L2, -1]].forEach(function(q){ var hx = q[0][0] + 4 * MK * q[1], hy = q[0][1] - 25 * MK; s += L("M" + f(hx - 4.4) + " " + f(hy) + " l-2 -3.6 M" + f(hx) + " " + f(hy - 1.4) + " v-4 M" + f(hx + 4.4) + " " + f(hy) + " l2 -3.6", 1.3, INK, .8); });
+      return s;
+    }
+    s += ell.apply(null, P(1.8, 1.8, 0).concat([26, 9.6, "#1B2A3A", 0, .1]));
+    /* the stand: a round foot, a post, and the T-bar on top */
+    s += cyl(1.8, 1.8, 0, .7, .22, .7, wd.left, wd.right, wd.top, { sw: 1.5, si: 1 });
+    s += fernClump.apply(null, P(1.05, 2.4, .1).concat([.55, c])) + fernClump.apply(null, P(2.4, 1.0, .1).concat([.5, c]));
+    s += cyl(1.8, 1.8, .22, .1, 2.4, .1, wd.left, wd.right, wd.top, { sw: 1.3, si: .8 });
+    /* a cup of seeds on the post */
+    var cp = P(1.8, 1.8, 1.5);
+    s += FO("M" + f(cp[0] + 1) + " " + f(cp[1] - 2) + " h7 l-1 5 q-2.5 1.4 -5 0 z", "#E07A5F", 1.1) + ell(cp[0] + 4.5, cp[1] - 2, 3.5, 1.2, "#C9A066", .8) + circ(cp[0] + 3.4, cp[1] - 2.6, .7, "#8A5A3A") + circ(cp[0] + 5.6, cp[1] - 2.4, .7, "#F2C94C");
+    s += vine("M" + f(cp[0] - 1) + " " + f(cp[1] + 14) + " Q" + f(cp[0] + 3) + " " + f(cp[1] + 6) + " " + f(cp[0] - 1) + " " + f(cp[1] - 2) + " Q" + f(cp[0] - 3) + " " + f(cp[1] - 8) + " " + f(cp[0] + 1) + " " + f(cp[1] - 14), [[cp[0] + 2, cp[1] + 7, -30], [cp[0] - 2, cp[1] - 4, 200], [cp[0] + 1, cp[1] - 11, -20]], c);
+    s += tube("M" + q2(bA) + " L" + q2(bB), 2.8, wd.left) + circ(bA[0], bA[1], 1.9, wd.top, 1.1) + circ(bB[0], bB[1], 1.9, wd.top, 1.1);
+    /* the two macaws, facing each other */
+    s += '<g transform="translate(' + f(L1[0]) + " " + f(L1[1] - 1) + ')">' + macaw(MK, SCARLET) + "</g>";
+    s += '<g transform="translate(' + f(L2[0]) + " " + f(L2[1] - 1) + ') scale(-1 1)">' + macaw(MK, BLUEGOLD) + "</g>";
+    return s;
+  }
+  /* the waterfall and rock pool, quiet (bits false) or with its egg (bits true: a rainbow in the spray, a fish jumping) */
+  function falls(o, egg){
+    var n = o.night, c = lf(o), wa = water(o), g = P(1.9, 2.0, 0), cx = g[0], cy = g[1], s = "";
+    if (egg){
+      var bands = ["#E5484D", "#F59A3A", "#F5D21E", "#5DBB63", "#3FA7E0", "#9B7BE0"], rb = "";
+      bands.forEach(function(col, i){ var r = 17 - i * 1.7; rb += '<path d="M' + f(cx + 3 - r) + " " + f(cy - 6) + " A" + f(r) + " " + f(r * .8) + " 0 0 1 " + f(cx + 3 + r) + " " + f(cy - 6) + '" fill="none" stroke="' + col + '" stroke-width="1.8" opacity=".85"/>'; });
+      var fx = cx + 18, fy = cy - 14;
+      return rb + rot(fx, fy, -40, FO("M6 0 Q2 -3.6 -3 -2 L-6.4 -4 L-5.6 0 L-6.4 4 L-3 2 Q2 3.6 6 0 Z", "#F59A3A", .9) + circ(3.4, -.6, .6, INK)) + circ(fx - 6, fy + 8, 1.2, "#EAFBFD", .6) + circ(fx - 3, fy + 12, 1.6, "#EAFBFD", .6);
+    }
+    var rk = n ? ["#7E8A96", "#66727E", "#525C68"] : ["#B4BDB0", "#949F90", "#7A8676"], moss = n ? ["#3E7050", "#2F5C3C"] : ["#6DB45E", "#4E9443"];
+    s += ell(cx + 1, cy + 4, 32, 11, "#1B2A3A", 0, .1);
+    /* ferns behind the rocks */
+    s += frond(cx - 22, cy - 18, 20, -130, -40, 4.4, [c[1], c[3]], .9, 7) + frond(cx + 20, cy - 16, 18, -50, 40, 4.2, [c[1], c[3]], .9, 7);
+    /* the rock outcrop: boulders stacked, lit on the left, moss on their tops */
+    var rocks = [[cx - 14, cy - 22, 14, 21], [cx + 14, cy - 18, 12, 23], [cx - 4, cy - 34, 10, 25], [cx + 7.6, cy - 35.4, 7.6, 27], [cx - 20, cy - 8, 9, 29], [cx + 20, cy - 6, 9, 31]];
+    rocks.forEach(function(b, i){
+      var d = T.lumps(b[0], b[1], b[2], b[3], 8, .8);
+      s += F(d, i % 2 ? rk[1] : rk[0]) + F(T.lumps(b[0] + b[2] * .25, b[1] + b[2] * .25, b[2] * .66, b[3] + 3, 7, .7), rk[2], .5) + O(d, 1.4);
+      s += F(T.lumps(b[0] - b[2] * .1, b[1] - b[2] * .62, b[2] * .62, b[3] + 5, 7, .4), moss[0]) + L("M" + f(b[0] - b[2] * .5) + " " + f(b[1] - b[2] * .5) + " q" + f(b[2] * .4) + " " + f(-b[2] * .2) + " " + f(b[2] * .9) + " 0", .8, moss[1]);
+    });
+    /* the falls: from the notch between the top stones down into the pool, streaked white */
+    var wf = "M" + f(cx - .6) + " " + f(cy - 40) + " L" + f(cx + 5.6) + " " + f(cy - 40) + " Q" + f(cx + 7.6) + " " + f(cy - 20) + " " + f(cx + 9.4) + " " + f(cy - 3) + " L" + f(cx - 2.4) + " " + f(cy - 3) + " Q" + f(cx - 1) + " " + f(cy - 20) + " " + f(cx - .6) + " " + f(cy - 40) + " Z";
+    s += FO(wf, n ? "#9CC0DC" : "#D6F2F6", 1.2) + F("M" + f(cx + 3.4) + " " + f(cy - 40) + " L" + f(cx + 5.6) + " " + f(cy - 40) + " Q" + f(cx + 7.6) + " " + f(cy - 20) + " " + f(cx + 9.4) + " " + f(cy - 3) + " L" + f(cx + 5.6) + " " + f(cy - 3) + " Q" + f(cx + 4.6) + " " + f(cy - 20) + " " + f(cx + 3.4) + " " + f(cy - 40) + " Z", n ? "#7FA6C8" : "#A9DDE8", .85);
+    s += G("tp-water", L("M" + f(cx + 1) + " " + f(cy - 37) + " Q" + f(cx + 1.6) + " " + f(cy - 20) + " " + f(cx + .8) + " " + f(cy - 6) + " M" + f(cx + 4.4) + " " + f(cy - 36) + " Q" + f(cx + 5.4) + " " + f(cy - 20) + " " + f(cx + 6.4) + " " + f(cy - 6), 1.1, "#FFFFFF", .9));
+    /* the lip: white water breaking over the edge, inked only along its crest so it runs on into the falls */
+    var lip = "M" + f(cx - .8) + " " + f(cy - 40) + " Q" + f(cx + 2.5) + " " + f(cy - 43.2) + " " + f(cx + 5.8) + " " + f(cy - 40);
+    s += F(lip + " Q" + f(cx + 4.2) + " " + f(cy - 38.2) + " " + f(cx + 2.5) + " " + f(cy - 38.8) + " Q" + f(cx + .8) + " " + f(cy - 38.2) + " " + f(cx - .8) + " " + f(cy - 40) + " Z", n ? "#C9D6E6" : "#FFFFFF") + L(lip, 1.2);
+    /* the pool: a ring of stones round still water, ripples where the falls come down */
+    var pool = T.lumps(cx + 3, cy + 3, 20, 41, 10, .42);
+    s += FO(T.lumps(cx + 3, cy + 3.6, 24, 43, 11, .44), rk[1], 1.4) + FO(pool, wa[0], 1.2) + F(T.lumps(cx + 5, cy + 4.6, 14, 45, 8, .4), wa[1], .5);
+    s += G("tp-foam", L("M" + f(cx - 5) + " " + f(cy - 2) + " q6.4 3.4 13 0 M" + f(cx - 8) + " " + f(cy + 1.6) + " q9.4 4 19 0", 1.1, wa[2], .9));
+    [[-18, 4, 3.4], [-10, 9, 3], [6, 11, 3.6], [18, 9, 3], [24, 3, 3.2], [-20, -1, 2.6]].forEach(function(q, i){ s += FO(T.lumps(cx + 3 + q[0], cy + 3 + q[1] * .9, q[2], 50 + i, 6, .7), i % 2 ? rk[0] : rk[1], 1); });
+    /* the spray where the falls land */
+    var mist = n ? "#C9D6E6" : "#FFFFFF";
+    s += sil([[T.lumps(cx + 1, cy - 4, 4.6, 61, 7, .7), mist], [T.lumps(cx + 7, cy - 5, 4.2, 62, 7, .7), mist], [T.lumps(cx + 4, cy - 8, 3.6, 63, 7, .7), mist]], INK, .45);
+    /* a monstera on the right, a bromeliad on the ledge, a fern in front */
+    s += monstera(cx + 22, cy + 4, 15, -40, c, .9, 1) + L("M" + f(cx + 26) + " " + f(cy + 8) + " q-2 -2 -4 -4", 1.6, c[2]);
+    s += bromeliad(cx - 14, cy - 34, .9, [c[0], c[1]], n ? "#B0505E" : "#E5484D");
+    s += frond(cx - 20, cy + 8, 13, -150, -30, 3.2, [c[0], c[2]], .8, 6) + frond(cx - 18, cy + 9, 12, -100, 20, 3, [c[1], c[2]], .8, 6);
+    if (o.snow) s += ell(cx - 14, cy - 34, 6, 1.6, "#FFFFFF", 0) + ell(cx + 14, cy - 28, 5, 1.4, "#FFFFFF", 0);
+    return s;
+  }
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  var outfits = {
+    "leaf-crown": {
+      note: "A crown of big monstera and palm leaves on a twist of vine, an orchid tucked in at the side",
+      top: (function(){
+        var c = LEAF, s = "";
+        /* the palm fronds fanning up at the back */
+        [[-118, -14, 46], [-90, 8, 50], [-62, 14, 46]].forEach(function(q){ s += palm(100 + (q[0] + 90) * .2, 44, q[2], q[0], q[1], 13, [c[0], c[1], c[2], c[3]], 1.6, 9); });
+        /* two big monstera leaves either side, a small one in the middle */
+        s += monstera(70, 46, 46, -150, c, 2.6, 0) + monstera(130, 46, 46, -30, c, 2.6, 1) + monstera(100, 42, 30, -90, c, 2.4, 0);
+        /* the vine band round his crown, leaves along it, and the orchid */
+        var band = "M48 58 C56 44 78 40 100 44 C122 40 144 44 152 58";
+        s += '<path d="' + band + '" fill="none" stroke="' + INK + '" stroke-width="9" stroke-linecap="round"/><path d="' + band + '" fill="none" stroke="#3A8A3E" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M52 52 Q60 46 68 46 M86 42 Q96 44 104 43 M124 43 Q136 44 146 52" fill="none" stroke="#6CC45A" stroke-width="2" stroke-linecap="round"/>';
+        [[58, 50, -60], [80, 43, -100], [116, 43, -80], [142, 50, -120]].forEach(function(q, i){ s += rot(q[0], q[1], q[2], p("M0 0 Q6 -4.6 13 0 Q6 4.6 0 0 Z", i % 2 ? "#4FA84A" : "#6CC45A", O2.replace("2.2", "1.6"))); });
+        s += '<g transform="translate(134 48)">' + [0, 1, 2, 3, 4].map(function(i){ var a = rad(-90 + i * 72); return '<ellipse cx="' + f(Math.cos(a) * 6) + '" cy="' + f(Math.sin(a) * 6) + '" rx="5" ry="5" fill="#FFB3D9" ' + O2.replace("2.2", "1.6") + "/>"; }).join("") +
+          '<circle cx="0" cy="1.4" r="3.6" fill="#E0559A" ' + O2.replace("2.2", "1.4") + '/><circle cx="0" cy="0" r="1.4" fill="#FFE27A"/></g>';
+        /* round joins: the leaf slits, the bill and the toes would otherwise throw sharp ink spikes */
+        return '<g stroke-linejoin="round">' + s + "</g>";
+      })(),
+      say: ["A crown of leaves. Rainforest royalty, at your service.", "Monstera leaves come with holes. My enamel doesn't. Let's keep it that way.", "Leaf me alone, I'm studying."]
+    },
+    "toucan-hat": {
+      note: "A toucan perched on his head: black with a white bib, a blue eye and a huge orange-and-yellow bill",
+      /* the tail down his back, red under its base: behind him, so it shows only above his crown */
+      back: p("M80 26 C70 30 58 36 47 43 C49 46.6 51 48.6 54 50 C62 44 74 38 86 33 Z", "#2B2230", O3 + ' stroke-linejoin="round"') + p("M80 28 C76 30 73 32 70 34 L78 38 C80 36 83 34 86 33 Z", "#E5484D", O2),
+      top: (function(){
+        var s = "";
+        /* the body, the folded wing, the white bib */
+        s += p("M74 34 C66 18 72 -4 92 -10 C106 -14 120 -8 124 4 C128 18 120 34 106 40 C94 44 80 42 74 34 Z", "#2B2230") +
+          '<path d="M80 6 C78 18 82 30 92 36 C86 26 86 14 92 2 Z" fill="#43384A"/><path d="M84 14 Q88 24 96 30" fill="none" stroke="#5A4E62" stroke-width="2" stroke-linecap="round"/>' +
+          p("M108 -4 C120 -2 126 8 122 20 C118 30 108 34 100 34 C110 24 112 10 108 -4 Z", "#FFF6D6", O2) + '<path d="M104 30 Q112 30 118 24" fill="none" stroke="#F5C531" stroke-width="3" stroke-linecap="round"/>';
+        /* its feet, holding on */
+        s += '<path d="M92 42 q-2 5 -6 6 M96 42 q0 5 -2 7 M108 41 q0 5 2 7 M112 40 q2 4 6 5" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/><path d="M92 42 q-2 5 -6 6 M96 42 q0 5 -2 7 M108 41 q0 5 2 7 M112 40 q2 4 6 5" fill="none" stroke="#7F95C8" stroke-width="2.4" stroke-linecap="round"/>';
+        /* the head and the big bill: yellow at the base, orange down its length, a black tip, a line between its halves */
+        s += p("M98 -14 C98 -26 110 -32 120 -28 C128 -25 130 -16 128 -8 C124 -2 116 0 110 -2 C102 -4 98 -8 98 -14 Z", "#2B2230");
+        s += p("M122 -22 C140 -30 172 -24 188 -8 C178 -4 156 0 126 0 C122 -6 120 -14 122 -22 Z", "#F59A3A") +
+          '<path d="M122 -22 C130 -25 138 -26 144 -26 C142 -18 140 -8 140 0 L126 0 C122 -6 120 -14 122 -22 Z" fill="#F5C531"/>' +
+          '<path d="M176 -15 C181 -12 185 -10 188 -8 C184 -6 180 -5 175 -4 C177 -8 177 -12 176 -15 Z" fill="#2B2230"/>' +
+          '<path d="M122 -22 C140 -30 172 -24 188 -8 C178 -4 156 0 126 0 C122 -6 120 -14 122 -22 Z" fill="none" ' + O3 + "/>" +
+          '<path d="M127 -9 C146 -11 166 -10 186 -8" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/><path d="M134 -22 Q152 -25 168 -19" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>';
+        /* the eye: blue skin round it, a dark eye with a glint */
+        s += '<circle cx="114" cy="-16" r="6.4" fill="#6FB8F0" ' + O2 + '/><circle cx="114" cy="-16" r="3.2" fill="#2B2230"/><circle cx="112.8" cy="-17.2" r="1.2" fill="#FFFFFF"/>' +
+          '<path d="M100 -24 Q106 -30 114 -30" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>';
+        /* round joins: the leaf slits, the bill and the toes would otherwise throw sharp ink spikes */
+        return '<g stroke-linejoin="round">' + s + "</g>";
+      })(),
+      say: ["A toucan on my head. That bill is mostly air inside. Mine is all business.", "Toucans toss fruit up and catch it. I just rinse.", "Two can study better than one."]
+    },
+    "frog-hood": {
+      note: "A bright green red-eyed tree frog hood: big red eyes on top, blue sides with yellow stripes, orange toes, his face showing",
+      top: (function(){
+        var g = ["#62C84A", "#4AAE3C", "#3A9230"], s = "";
+        /* the frog's eyes: green lids rising off the top, each a big glossy red eye */
+        [[70, 20, -1], [130, 20, 1]].forEach(function(q){
+          s += p("M" + (q[0] - 20) + " 34 C" + (q[0] - 22) + " 12 " + (q[0] - 10) + " 0 " + q[0] + " 0 C" + (q[0] + 10) + " 0 " + (q[0] + 22) + " 12 " + (q[0] + 20) + " 34 Z", g[0]);
+          s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="13.4" fill="#E53935" ' + O3 + '/><circle cx="' + q[0] + '" cy="' + q[1] + '" r="9.4" fill="none" stroke="#FF7A5C" stroke-width="2.2" opacity=".8"/>' +
+            '<ellipse cx="' + (q[0] + q[2] * 1.2) + '" cy="' + (q[1] + 1) + '" rx="4.4" ry="6.6" fill="#2B2230"/><circle cx="' + (q[0] - 4) + '" cy="' + (q[1] - 5) + '" r="2.8" fill="#FFFFFF"/><circle cx="' + (q[0] + 4.6) + '" cy="' + (q[1] + 5) + '" r="1.2" fill="#FFFFFF" opacity=".8"/>';
+        });
+        /* the hood, round his face, its rim pale like a frog's throat */
+        s += '<path d="M46 118 C36 96 34 60 46 38 C58 20 78 14 100 14 C122 14 142 20 154 38 C166 60 164 96 154 118 C140 134 120 138 100 138 C80 138 60 134 46 118 Z M56 90 C56 70 74 60 100 60 C126 60 144 70 144 90 C144 108 126 118 100 118 C74 118 56 108 56 90 Z" fill="' + g[0] + '" fill-rule="evenodd" ' + O4 + "/>";
+        s += '<path d="M128 22 C144 28 154 40 158 58 C162 80 160 100 152 118 C146 124 140 128 134 130 C146 112 150 92 146 78 C142 66 132 60 122 58 C132 46 134 32 128 22 Z" fill="' + g[1] + '" opacity=".75"/>';
+        /* the blue sides with their pale stripes */
+        s += '<path d="M42 62 C38 80 40 100 46 116 C50 122 54 126 58 128 C54 116 52 102 52 90 C52 80 54 72 58 66 Z" fill="#2F7FD0"/><path d="M158 62 C162 80 160 100 154 116 C150 122 146 126 142 128 C146 116 148 102 148 90 C148 80 146 72 142 66 Z" fill="#2F7FD0"/>' +
+          '<path d="M45 76 l8 3 M44 90 l8 2 M46 104 l8 1 M155 76 l-8 3 M156 90 l-8 2 M154 104 l-8 1" stroke="#F5E27A" stroke-width="2.8" stroke-linecap="round"/>';
+        s += '<path d="M56 90 C56 70 74 60 100 60 C126 60 144 70 144 90 C144 108 126 118 100 118 C74 118 56 108 56 90 Z" fill="none" stroke="#F2F0B8" stroke-width="5"/>' +
+          '<path d="M56 90 C56 70 74 60 100 60 C126 60 144 70 144 90 C144 108 126 118 100 118 C74 118 56 108 56 90 Z" fill="none" ' + O3 + "/>";
+        /* nostrils, and a shine on the hood */
+        s += '<circle cx="93" cy="34" r="1.8" fill="' + g[2] + '"/><circle cx="107" cy="34" r="1.8" fill="' + g[2] + '"/><path d="M58 52 Q66 40 80 36" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".5"/>';
+        /* the front feet over his shoulders, long orange toes with round pads */
+        [[48, 122, -1], [152, 122, 1]].forEach(function(q){
+          var x = q[0], y = q[1], d = q[2];
+          s += p("M" + (x - 8 * d) + " " + (y - 8) + " C" + (x - 2 * d) + " " + (y - 10) + " " + (x + 6 * d) + " " + (y - 6) + " " + (x + 6 * d) + " " + y + " C" + (x + 2 * d) + " " + (y + 4) + " " + (x - 6 * d) + " " + (y + 2) + " " + (x - 8 * d) + " " + (y - 8) + " Z", g[0], O3);
+          [[-6, 14], [2, 16], [9, 11]].forEach(function(t){ var ex = x + t[0] * d, ey = y + t[1];
+            s += '<path d="M' + x + " " + y + " L" + ex + " " + ey + '" stroke="' + INK + '" stroke-width="6.4" stroke-linecap="round"/><path d="M' + x + " " + y + " L" + ex + " " + ey + '" stroke="#F7922E" stroke-width="3" stroke-linecap="round"/><circle cx="' + ex + '" cy="' + ey + '" r="3.6" fill="#FFB24D" ' + O2.replace("2.2", "1.8") + "/>"; });
+        });
+        /* round joins: the leaf slits, the bill and the toes would otherwise throw sharp ink spikes */
+        return '<g stroke-linejoin="round">' + s + "</g>";
+      })(),
+      say: ["Red eyes, orange toes, one happy tooth. Ribbit.", "Most frogs have tiny teeth on top and none on the bottom. Easy to floss.", "Sticky toes help tree frogs climb. Floss helps you."]
+    }
+  };
+
+  return { k: "rainforest", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the toyland set: tools/figures/site/packs/toyland.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, D2 = T.D2, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, INK = T.INK;
+  var p = T.p, O2 = T.O2, O3 = T.O3, O4 = T.O4, onY = T.onY, onX = T.onX, rectUV = T.rectUV;
+  /* painted block colors: the top, the face turned left (lit), the face turned right (in shade), a light tint */
+  var BL = {
+    red:    { top: "#F58A8D", left: "#E5484D", right: "#B8323A", hi: "#FFC7C9" },
+    yellow: { top: "#FFE48A", left: "#F5C842", right: "#CC9A1E", hi: "#FFF2BF" },
+    blue:   { top: "#8CCDF2", left: "#3FA2E0", right: "#2675B0", hi: "#CBEBFB" },
+    green:  { top: "#9ADF8E", left: "#52BF5C", right: "#2F8F44", hi: "#D2F3CB" },
+    wood:   { top: "#F4D7AC", left: "#E6BD8A", right: "#B98A57", hi: "#FBEBD2" },
+    purple: { top: "#C9B3F2", left: "#9B7BE0", right: "#6E50B8", hi: "#E6DCFA" },
+    orange: { top: "#FFC08A", left: "#F59A4E", right: "#C96A2A", hi: "#FFE0C4" }
+  };
+
+  /* ------------------------------------------------------------------ shapes ----------------------------------------- */
+  /* the raised shapes, drawn round 0 0 at size r (screen pixels) */
+  var SHAPES = {
+    star: function(r){ var d = ""; for (var i = 0; i < 10; i++){ var a = Math.PI / 5 * i - Math.PI / 2, q = i % 2 ? r * .45 : r; d += (i ? " L" : "M") + f(q * Math.cos(a)) + " " + f(q * Math.sin(a) + r * .1); } return d + " Z"; },
+    tri: function(r){ return "M0 " + f(-r) + " L" + f(r * .98) + " " + f(r * .72) + " L" + f(-r * .98) + " " + f(r * .72) + " Z"; },
+    heart: function(r){ return "M0 " + f(r * .9) + " C" + f(-r * 1.3) + " " + f(-r * .1) + " " + f(-r * .72) + " " + f(-r * 1.1) + " 0 " + f(-r * .42) + " C" + f(r * .72) + " " + f(-r * 1.1) + " " + f(r * 1.3) + " " + f(-r * .1) + " 0 " + f(r * .9) + " Z"; },
+    circle: function(r){ return "M" + f(-r) + " 0 A" + f(r) + " " + f(r) + " 0 1 0 " + f(r) + " 0 A" + f(r) + " " + f(r) + " 0 1 0 " + f(-r) + " 0 Z"; },
+    tooth: function(r){
+      var k = r / 5.4, q = function(a, b){ return f(a * k) + " " + f((b + .45) * k); };
+      return "M" + q(-4, -3.1) + " C" + q(-4, -5.7) + " " + q(-1.3, -6) + " " + q(0, -4.7) + " C" + q(1.3, -6) + " " + q(4, -5.7) + " " + q(4, -3.1) + " C" + q(4, -.5) + " " + q(3, .7) + " " + q(2.75, 3.7) +
+        " C" + q(2.6, 5.1) + " " + q(1.2, 5.1) + " " + q(1.05, 3.7) + " L" + q(.8, 2) + " C" + q(.6, 1.2) + " " + q(-.6, 1.2) + " " + q(-.8, 2) + " L" + q(-1.05, 3.7) + " C" + q(-1.2, 5.1) + " " + q(-2.6, 5.1) + " " + q(-2.75, 3.7) + " C" + q(-3, .7) + " " + q(-4, -.5) + " " + q(-4, -3.1) + " Z";
+    }
+  };
+  /* a flat drawing laid on a face: (u, v) is its middle (u along the face, v up), drawn round 0 0 as if the face were
+     square to us; on the face turned left (y = plane, u = x) or turned right (x = plane, u = y, read left to right) */
+  function onFace(kind, plane, u, v, s){
+    var q = kind === "y" ? P(u, plane, v) : P(plane, u, v);
+    return '<g transform="matrix(' + (kind === "y" ? ".866 .5" : ".866 -.5") + " 0 1 " + f(q[0]) + " " + f(q[1]) + ')">' + s + "</g>";
+  }
+  /* a shape raised off a block's face: its side shows under it, toward the face's own shade */
+  function raised(kind, plane, u, v, shape, r, col, side){
+    var d = SHAPES[shape](r), dx = kind === "y" ? -1.1 : 1.1;
+    return onFace(kind, plane, u, v, '<path d="' + d + '" transform="translate(' + dx + ' 1.1)" fill="' + side + '" stroke="' + INK + '" stroke-width="1"/><path d="' + d + '" fill="' + col + '" stroke="' + INK + '" stroke-width="1.1"/>');
+  }
+  /* a painted wooden block: the box, and a bevel line just inside the edges of the faces you see */
+  function block(x, y, z, w, d, h, c, o){
+    o = o || {};
+    var e = Math.min(.1, w * .08, d * .08, h * .08), s = box(x, y, z, w, d, h, c, { sw: o.sw || 1.6, si: o.si || 1 });
+    s += L(D(onY(y + d, rectUV(x + e, x + w - e, z + e, z + h - e))), .8, c.hi, .8) + L(D(onX(x + w, rectUV(y + e, y + d - e, z + e, z + h - e))), .8, c.left, .8);
+    if (!o.noTop) s += L(D([[x + e, y + e, z + h], [x + w - e, y + e, z + h], [x + w - e, y + d - e, z + h], [x + e, y + d - e, z + h]]), .8, "#FFFFFF", .5);
+    return s;
+  }
+  /* an isometric cube in screen space, its base's front corner at (x, y), size s px: for the backdrop and the props */
+  function cube(x, y, s, c, deco){
+    var a = s * .866, b = s * .5, top = [[x, y - s - 2 * b], [x + a, y - s - b], [x, y - s], [x - a, y - s - b]];
+    var out = F(D2([[x - a, y - b], [x, y], [x, y - s], [x - a, y - s - b]]), c.left) + F(D2([[x, y], [x + a, y - b], [x + a, y - s - b], [x, y - s]]), c.right) + F(D2(top), c.top);
+    out += O(D2([[x - a, y - b], [x, y], [x + a, y - b], [x + a, y - s - b], [x, y - s - 2 * b], [x - a, y - s - b]]), 1.3) + L("M" + f(x - a) + " " + f(y - s - b) + " L" + f(x) + " " + f(y - s) + " L" + f(x + a) + " " + f(y - s - b) + " M" + f(x) + " " + f(y - s) + " V" + f(y), .9);
+    if (deco){
+      var d = SHAPES[deco[0]](s * .26);
+      out += '<g transform="matrix(.866 .5 0 1 ' + f(x - a / 2) + " " + f(y - b / 2 - s / 2) + ')"><path d="' + d + '" fill="' + deco[1] + '" stroke="' + INK + '" stroke-width=".8"/></g>';
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ the home: a toy block house --------------------- */
+  /* a cylinder block standing in a roof's slope: its foot follows the slope (zAt(x)), its top at z1 */
+  function slopeCyl(cx, cy, r, z1, zAt, c){
+    var foot = [], i, a, t = P(cx, cy, z1), ax = T.RX(r), ay = T.RY(r);
+    for (i = 0; i <= 12; i++){ a = (135 - i * 15) * Math.PI / 180; var x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; foot.push(P(x, y, zAt(x))); }
+    var pts = function(l){ return l.map(function(q){ return f(q[0]) + " " + f(q[1]); }).join(" L"); };
+    var body = "M" + f(t[0] - ax) + " " + f(t[1]) + " L" + pts(foot) + " L" + f(t[0] + ax) + " " + f(t[1]) + " A" + f(ax) + " " + f(ay) + " 0 0 1 " + f(t[0] - ax) + " " + f(t[1]) + " Z";
+    var sh = [], top = [];
+    for (i = 0; i <= 5; i++){ a = (10 - i * 11) * Math.PI / 180; var x2 = cx + Math.cos(a) * r, y2 = cy + Math.sin(a) * r; sh.push(P(x2, y2, zAt(x2))); top.push(P(x2, y2, z1)); }
+    var shade = "M" + pts(sh) + " L" + pts(top.reverse()) + " Z";
+    return F(body, c.left) + F(shade, c.right) + O(body, 1.6) + ell(t[0], t[1], ax, ay, c.top, 1.2);
+  }
+  var homes = {
+    "block-house": {
+      note: "A house stacked from giant painted building blocks: raised shapes on every cube, an arch block over the door, a triangle block for a roof and a cylinder block for a chimney",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the roof block", paint: "Roof block paint" },
+      door: [5.5, 8.75], brush: [7.6, 9.2], statue: [3.15, 9.6], spots: { door: [6.5, 10.3] }, h: 8.4,
+      eaves: [[2.45, 8.9, 3.0], [8.55, 8.9, 3.0]], foot: [2.6, 3.0, 8.4, 8.75], base: [[2.6, 8.6], [8.4, 8.6], [8.4, 3.0]], block: [2.4, 2.7, 8.8, 9.0],
+      draw: function(o){
+        var u = o.up || {}, n = o.night, s = "", lights = "", w;
+        var rf = (o.paint && o.paint !== "cream" && T.BOLD[o.paint]) || { c: "#E5484D", s: "#B8323A" };
+        var roofC = { top: rf.c, left: rf.c, right: rf.s }, snow = o.snow;
+        var x1 = 8.4, y1 = 8.6, yA = 8.75;
+        /* the side wall, back to front: three blocks a row, two rows */
+        var side = [[3.0, "blue", ["star", "yellow"]], [4.385, "yellow", "win"], [5.77, "red", ["circle", "blue"]]], side2 = [[3.0, "green", ["heart", "red"]], [4.385, "red", ["tooth", "white"]], [5.77, "blue", "win"]];
+        var deco = function(kind, plane, uc, vc, dc){
+          if (dc === "win"){ var u0 = kind === "y" ? uc - .42 : uc - .42; w = T.win(kind, plane, u0, u0 + .84, vc - .45, vc + .45, { night: n }); lights += w.lights; return FO(D((kind === "y" ? onY : onX)(plane, rectUV(u0 - .1, u0 + .94, vc - .55, vc + .55))), "#FFFDF6", 1.3) + w.s; }
+          var c = dc[1] === "white" ? { left: "#FFFDF6", hi: "#D9D2C4" } : BL[dc[1]];
+          return raised(kind, plane, uc, vc, dc[0], 4.4, kind === "y" ? c.left : c.left, kind === "y" ? c.right || c.hi : c.right || c.hi);
+        };
+        [[side, 0], [side2, 1.5]].forEach(function(row){
+          row[0].forEach(function(b){
+            s += block(7.0, b[0], row[1], 1.4, 1.385, 1.5, BL[b[1]], { noTop: true });
+            s += deco("x", x1, b[0] + .69, row[1] + .75, b[2]);
+          });
+        });
+        /* the front: a column of two cubes each side of the arch */
+        [[2.6, "red", ["heart", "yellow"], "green", "win"], [6.95, "yellow", ["tri", "red"], "red", ["star", "yellow"]]].forEach(function(cl){
+          s += block(cl[0], 7.15, 0, 1.45, 1.45, 1.5, BL[cl[1]], { noTop: true }) + deco("y", y1, cl[0] + .725, .75, cl[2]);
+          s += block(cl[0], 7.15, 1.5, 1.45, 1.45, 1.5, BL[cl[3]], { noTop: true }) + deco("y", y1, cl[0] + .725, 2.25, cl[4]);
+        });
+        /* the arch block, standing a little proud of the wall: the tunnel through it, the door set back in it, its face over them */
+        var ab = BL.blue, ax0 = 4.05, ax1 = 6.95, az = 2.6, du0 = 4.68, du1 = 6.32, dz = 2.35;
+        s += box(ax0, 7.15, 0, ax1 - ax0, yA - 7.15, az, ab, { sw: 1.6, si: 1 });
+        var hole = D(onY(yA, T.archUV(du0, du1, 0, dz, 12)));
+        s += F(hole, "#3B3150");
+        var dr = D(onY(yA - .3, T.archUV(du0, du1, 0, dz, 12)));
+        s += FO(dr, K.woodLight, 1.3) + L(D(onY(yA - .3, [[5.05, .05], [5.05, dz - .35]]), true) + D(onY(yA - .3, [[5.5, .05], [5.5, dz - .1]]), true) + D(onY(yA - .3, [[5.95, .05], [5.95, dz - .35]]), true), .9, K.woodShade);
+        var kn = P(6.02, yA - .3, 1.05); s += circ(kn[0], kn[1], 1.5, "#F5C842", 1);
+        var pw = T.porthole("y", yA - .3, 5.5, 1.72, .26, { night: n }); s += pw.s; lights += pw.lights;
+        s += '<path d="' + D(onY(yA, rectUV(ax0, ax1, 0, az))) + " " + hole + '" fill="' + ab.left + '" fill-rule="evenodd" stroke="' + INK + '" stroke-width="1.6"/>';
+        s += L(D(onY(yA, rectUV(ax0 + .1, ax1 - .1, .1, az - .1))), .8, ab.hi, .8) + L(D(onY(yA, T.archUV(du0 - .12, du1 + .12, 0, dz + .12, 12)), true).replace(/ Z$/, ""), .8, ab.hi, .8);
+        s += raised("y", yA, 4.36, 2.18, "circle", 2.4, BL.yellow.left, BL.yellow.right) + raised("y", yA, 6.64, 2.18, "circle", 2.4, BL.yellow.left, BL.yellow.right);
+        /* the plank over the arch */
+        s += block(ax0, 7.15, az, ax1 - ax0, 1.45, 3.0 - az, BL.wood, { noTop: true, sw: 1.4 });
+        /* the roof: a natural plank laid over the walls, then the big triangle block on it */
+        var zb = 3.0, zs = 3.36, py0 = 3.0, py1 = 8.76, rx0 = 2.55, rx1 = 8.45, xm = 5.5, zr = zs + 3.15;
+        s += block(2.45, 2.85, zb, 6.1, 6.05, zs - zb, BL.wood, { noTop: true, sw: 1.5 });
+        if (snow) s += F(D([[2.45, 8.9, zs], [8.55, 8.9, zs], [8.55, 2.85, zs], [8.45, 2.85, zs], [8.45, 8.76, zs], [2.45, 8.76, zs]]), "#FFFFFF");
+        /* three triangle blocks in a row, back to front: their slopes, the seams between them, the front one's face */
+        var bc = { sky: 1, slate: 1, teal: 1 }[o.paint] ? BL.green : BL.blue, mc = { butter: 1, sand: 1, peach: 1 }[o.paint] ? BL.green : BL.yellow;
+        var cuts = [py0, py0 + (py1 - py0) / 3, py0 + (py1 - py0) * 2 / 3, py1], cols = [{ c: bc.left, s: bc.right }, { c: mc.left, s: mc.right }, rf];
+        cols.forEach(function(c, i){
+          var a = cuts[i] + (i ? .02 : 0), b2 = cuts[i + 1] - .02;
+          s += FO(D([[xm, a, zr], [xm, b2, zr], [rx1, b2, zs], [rx1, a, zs]]), c.s, 1.6);
+          s += L(D([[xm + .14, a + .1, zr - .16], [xm + .14, b2 - .1, zr - .16]], true), 1, "#FFFFFF", .35) + L(D([[rx1 - .1, a + .12, zs + .12], [xm + .1, a + .12, zr - .1], [xm + .1, b2 - .12, zr - .1]], true), .8, c.c, .9);
+        });
+        var gable = [[rx0, py1, zs], [rx1, py1, zs], [xm, py1, zr]];
+        s += FO(D(gable), rf.c, 1.8);
+        s += L(D(onY(py1, [[rx0 + .42, zs + .12], [rx1 - .42, zs + .12], [xm, zr - .32]])), .9, "#FFFFFF", .45);
+        /* the round window in the triangle, a raised star each side of it */
+        pw = T.porthole("y", py1, xm, 4.55, .52, { night: n }); s += pw.s; lights += pw.lights;
+        s += raised("y", py1, 4.36, 3.84, "star", 3.6, BL.yellow.left, BL.yellow.right) + raised("y", py1, 6.64, 3.84, "star", 3.6, BL.yellow.left, BL.yellow.right);
+        if (snow){
+          s += FO(D(onY(py1 + .01, [[xm, zr + .04], [xm - 1.05, zr - 1.08], [xm - .78, zr - .9], [xm - .52, zr - 1.02], [xm - .26, zr - .7], [xm, zr - .82], [xm + .26, zr - .7], [xm + .52, zr - 1.02], [xm + .78, zr - .9], [xm + 1.05, zr - 1.08]])), "#FFFFFF", 1.1);
+          var cap = [[xm, py0, zr + .03], [xm, py1, zr + .03]], k2;
+          for (k2 = 0; k2 <= 6; k2++){ var yy = py1 - (py1 - py0) * k2 / 6, dd = k2 % 2 ? .95 : .7; cap.push([xm + dd, yy, zr - dd * 1.07]); }
+          s += FO(D(cap), "#FFFFFF", 1.1);
+        }
+        /* the chimney: a green cylinder block stood in the slope, smoking */
+        var zAt = function(x){ return zr - (x - xm) * (zr - zs) / (rx1 - xm); };
+        s += slopeCyl(7.15, 4.3, .44, zr + .05, zAt, BL.green);
+        var ct = P(7.15, 4.3, zr + .05);
+        s += ell(ct[0], ct[1], T.RX(.24), T.RY(.24), "#3B3150", 1) + (snow ? ell(ct[0] - 1.6, ct[1] - 1.4, 3.6, 1.4, "#FFFFFF", 0) : "") + T.smoke(ct[0] + 1, ct[1] - 7);
+        var cq = P(7.38, 4.65, zr - 1.0); s += circ(cq[0], cq[1], 2.2, BL.yellow.left, 1);
+        /* the top: a wooden tooth on a peg at the ridge's front end, a Timmy flag at its back */
+        if (u.flag) s += T.flagOn(xm, py0 + .45, zr - .05, 2.0);
+        s += T.cyl(xm, py1 - .42, zr - .25, .26, zr + .32, .26, BL.yellow.left, BL.yellow.right, BL.yellow.top, { sw: 1.4, si: .9 });
+        var tt = P(xm, py1 - .42, zr + .32);
+        s += T.tinyTooth(tt[0], tt[1] - 6.6, 1.35, "#FFFDF6") + T.HI("M" + f(tt[0] - 3.4) + " " + f(tt[1] - 10.4) + " q.4 -2 2.2 -2.4", 1.1);
+        if (snow) s += ell(tt[0] - .4, tt[1] - 13.6, 4, 1.4, "#FFFFFF", 0);
+        if (n) lights += T.glowAt.apply(null, P(5.5, yA + .3, 1.6).concat([12]));
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: toy town -------------------------- */
+  /* the far hills: quilt patches sewn in rows along the hill's line, stitched at every seam */
+  function quilt(top, cols, stitch, x0, x1){
+    var s = "", cw = 26, rh = 12, ci, r;
+    for (ci = 0; x0 + ci * cw < x1; ci++){
+      var xa = x0 + ci * cw, xb = Math.min(x1, xa + cw);
+      for (r = 0; r < 7; r++){
+        var up = [], dn = [];
+        for (var t = 0; t <= 4; t++){ var x = xa + (xb - xa) * t / 4; up.push([x, top(x) + r * rh]); dn.push([x, top(x) + (r + 1) * rh]); }
+        s += F(D2(up.concat(dn.reverse())), cols[(ci * 3 + r * 2 + (ci % 2) * r) % cols.length]);
+      }
+    }
+    var st = "";
+    for (r = 1; r < 7; r++){ var line = []; for (var x2 = x0; x2 <= x1; x2 += 6) line.push(f(x2) + " " + f(top(x2) + r * rh - 1.6)); st += "M" + line.join(" L") + " "; }
+    for (ci = 1; x0 + ci * cw < x1; ci++){ var xs = x0 + ci * cw - 1.6; st += "M" + f(xs) + " " + f(top(xs) + 1.6) + " V" + f(top(xs) + 7 * rh) + " "; }
+    return s + '<path d="' + st + '" fill="none" stroke="' + stitch + '" stroke-width="1.1" stroke-dasharray="2.4 2.4" opacity=".8"/>';
+  }
+  /* the stacking-ring tower: fat rings from big at the bottom to small at the top, on a peg with a ball on top */
+  function rings(x, y, k, cols, ball, wood, snow){
+    var s = "", h = 7.4 * k, i, w;
+    s += L("M" + f(x) + " " + f(y) + " V" + f(y - h * cols.length - 6 * k), 3.6 * k + 2) + L("M" + f(x) + " " + f(y) + " V" + f(y - h * cols.length - 6 * k), 3.6 * k, wood);
+    for (i = 0; i < cols.length; i++){
+      w = (17 - i * 2.1) * k;
+      var yb = y - i * h, yt = yb - h, r = h / 2, c = cols[i];
+      var d = "M" + f(x - w + r) + " " + f(yt) + " H" + f(x + w - r) + " A" + f(r) + " " + f(r) + " 0 0 1 " + f(x + w - r) + " " + f(yb) + " Q" + f(x) + " " + f(yb + 2.6 * k) + " " + f(x - w + r) + " " + f(yb) + " A" + f(r) + " " + f(r) + " 0 0 1 " + f(x - w + r) + " " + f(yt) + " Z";
+      s += F(d, c[0]) + F("M" + f(x + w * .45) + " " + f(yt + .6) + " H" + f(x + w - r) + " A" + f(r) + " " + f(r) + " 0 0 1 " + f(x + w - r) + " " + f(yb) + " Q" + f(x + w * .6) + " " + f(yb + 1.6 * k) + " " + f(x + w * .3) + " " + f(yb + 1.4 * k) + " Q" + f(x + w * .55) + " " + f(yb - h * .4) + " " + f(x + w * .45) + " " + f(yt + .6) + " Z", c[1], .9) + O(d, 1.2);
+      s += L("M" + f(x - w + r * .9) + " " + f(yt + r * .7) + " Q" + f(x - w * .55) + " " + f(yt + r * .2) + " " + f(x - w * .2) + " " + f(yt + r * .4), 1.3, "#FFFFFF", .6);
+    }
+    var bt = y - h * cols.length - 5 * k;
+    s += circ(x, bt, 6.4 * k, ball[0], 1.3) + F("M" + f(x + 1.6 * k) + " " + f(bt - 6.2 * k) + " A" + f(6.4 * k) + " " + f(6.4 * k) + " 0 0 1 " + f(x + 1.6 * k) + " " + f(bt + 6.2 * k) + " Q" + f(x + 4.6 * k) + " " + f(bt) + " " + f(x + 1.6 * k) + " " + f(bt - 6.2 * k) + " Z", ball[1], .8) + circ(x - 2.2 * k, bt - 2.4 * k, 1.6 * k, "#FFFFFF", 0).replace("/>", ' opacity=".7"/>');
+    if (snow) s += FO("M" + f(x - 5.4 * k) + " " + f(bt - 3 * k) + " A" + f(6.4 * k) + " " + f(6.4 * k) + " 0 0 1 " + f(x + 5.4 * k) + " " + f(bt - 3 * k) + " Q" + f(x + 2.6 * k) + " " + f(bt - 1.4 * k) + " " + f(x) + " " + f(bt - 2.6 * k) + " Q" + f(x - 2.6 * k) + " " + f(bt - 1.2 * k) + " " + f(x - 5.4 * k) + " " + f(bt - 3 * k) + " Z", "#FFFFFF", .9);
+    return s;
+  }
+  /* a diamond kite with a bow tail and its string */
+  function kite(x, y, k){
+    var q = function(a, b){ return f(x + a * k) + " " + f(y + b * k); };
+    var s = L("M" + q(1, 15) + " Q" + q(30, 50) + " " + q(52, 104), .9, INK, .7);
+    s += L("M" + q(0, 14) + " Q" + q(-8, 26) + " " + q(-2, 36) + " Q" + q(4, 46) + " " + q(-6, 56), 1, INK, .8);
+    [[-6, 25, "#F5C842"], [-2, 36, "#3FA2E0"], [-1, 47, "#52BF5C"]].forEach(function(b){ s += FO("M" + q(b[0], b[1]) + " l" + f(-3.4 * k) + " " + f(-2.2 * k) + " v" + f(4.4 * k) + " z M" + q(b[0], b[1]) + " l" + f(3.4 * k) + " " + f(-2.2 * k) + " v" + f(4.4 * k) + " z", b[2], .8); });
+    s += FO("M" + q(0, -16) + " L" + q(11, -1) + " L" + q(0, 14) + " L" + q(-11, -1) + " Z", "#E5484D", 1.4) + F("M" + q(0, -16) + " L" + q(11, -1) + " L" + q(0, -1) + " Z", "#F5C842") + F("M" + q(0, -1) + " L" + q(-11, -1) + " L" + q(0, 14) + " Z", "#3FA2E0") + O("M" + q(0, -16) + " L" + q(11, -1) + " L" + q(0, 14) + " L" + q(-11, -1) + " Z", 1.4);
+    s += L("M" + q(0, -16) + " L" + q(0, 14) + " M" + q(-11, -1) + " L" + q(11, -1), .9);
+    return G("tp-float", s);
+  }
+  /* a cotton-ball cloud: round puffs, a few fibers teased out at the edge */
+  function cotton(x, y, k, c){
+    var puffs = [[-12, 2, 7], [-4, -3, 9], [7, -2, 8], [14, 3, 6], [2, 4, 7.4]], s = "", ink = "", fib = "";
+    puffs.forEach(function(q){ ink += circ(x + q[0] * k, y + q[1] * k, q[2] * k + 1.3, INK); });
+    puffs.forEach(function(q){ s += circ(x + q[0] * k, y + q[1] * k, q[2] * k, c[0]); });
+    s += F("M" + f(x - 14 * k) + " " + f(y + 6 * k) + " Q" + f(x) + " " + f(y + 12 * k) + " " + f(x + 16 * k) + " " + f(y + 6 * k) + " Q" + f(x + 4 * k) + " " + f(y + 8 * k) + " " + f(x - 14 * k) + " " + f(y + 6 * k) + " Z", c[1]);
+    /* the fibers: soft wisps in the cloud's own shade off its two ends (ink ticks read as stray marks) */
+    [[-18.4, 2.6, -5, -.6, -7.4, 1.2], [19.4, 3.4, 4.6, -.8, 7, .6]].forEach(function(q){ fib += "M" + f(x + q[0] * k) + " " + f(y + q[1] * k) + " q" + f(q[2] * k) + " " + f(q[3] * k) + " " + f(q[4] * k) + " " + f(q[5] * k) + " "; });
+    return G("tp-cloud", ink + s + '<path d="' + fib + '" fill="none" stroke="' + c[1] + '" stroke-width="' + f(2.6 * k + .6) + '" stroke-linecap="round"/>');
+  }
+  /* the mobile: a wooden bar on a string from the top of the sky, a star, the moon and a cloud hanging from it */
+  function mobile(o){
+    var s = "", bar = [[262, 16], [344, 12]], c = [303, 14];
+    s += L("M" + c[0] + " -4 V" + c[1], 1, "#D9D4EF", .9) + L("M" + bar[0].join(" ") + " L" + bar[1].join(" "), 3.6) + L("M" + bar[0].join(" ") + " L" + bar[1].join(" "), 2, K.woodLight) + circ(c[0], c[1], 2, "#F5C842", .9);
+    s += L("M262 16 V32 M344 12 V27", 1, "#D9D4EF", .9);
+    s += '<g class="tp-float">' + T.star5(262, 39, 7, "#FFE27A") + "</g>" + '<g class="tp-float">' + cotton(344, 33, .5, ["#F4F1FF", "#D9D4EF"]) + "</g>";
+    s += L("M303 14 V24", 1, "#D9D4EF", .9) + T.moon(303, 36);
+    return s;
+  }
+  /* a glow-in-the-dark star sticker */
+  function glowStar(x, y, r){ return '<g class="tp-twinkle">' + T.star5(x, y, r, "#EEFFB0").replace('stroke="' + INK + '"', 'stroke="#B8D86A"').replace('stroke-width="1.2"', 'stroke-width=".8"') + "</g>"; }
+  /* a wooden toy tree: a round base, a peg trunk and a cone of green with a rounded tip */
+  function toyTree(x, y, k, c, wood){
+    var s = ell(x, y, 8 * k, 3 * k, wood[1], 1.1) + ell(x, y - 1.4 * k, 8 * k, 3 * k, wood[0], 1.1);
+    s += FO("M" + f(x - 2 * k) + " " + f(y - 1.4 * k) + " v" + f(-7 * k) + " h" + f(4 * k) + " v" + f(7 * k) + " q" + f(-2 * k) + " " + f(1.2 * k) + " " + f(-4 * k) + " 0 z", wood[0], 1.1);
+    var d = "M" + f(x - 10 * k) + " " + f(y - 8 * k) + " Q" + f(x - 4 * k) + " " + f(y - 30 * k) + " " + f(x) + " " + f(y - 34 * k) + " Q" + f(x + 4 * k) + " " + f(y - 30 * k) + " " + f(x + 10 * k) + " " + f(y - 8 * k) + " Q" + f(x) + " " + f(y - 4.6 * k) + " " + f(x - 10 * k) + " " + f(y - 8 * k) + " Z";
+    s += F(d, c[0]) + F("M" + f(x + 1.6 * k) + " " + f(y - 33 * k) + " Q" + f(x + 4 * k) + " " + f(y - 30 * k) + " " + f(x + 10 * k) + " " + f(y - 8 * k) + " Q" + f(x + 6 * k) + " " + f(y - 6 * k) + " " + f(x + 3 * k) + " " + f(y - 5.6 * k) + " Q" + f(x + 4.6 * k) + " " + f(y - 20 * k) + " " + f(x + 1.6 * k) + " " + f(y - 33 * k) + " Z", c[1], .9) + O(d, 1.3);
+    return s + L("M" + f(x - 5 * k) + " " + f(y - 12 * k) + " Q" + f(x - 4 * k) + " " + f(y - 22 * k) + " " + f(x - 1.4 * k) + " " + f(y - 28 * k), 1.3, "#FFFFFF", .5);
+  }
+  /* a toy ball in three painted segments */
+  function ball(x, y, r, cols){
+    var s = ell(x + r * .2, y + r * .9, r * .9, r * .3, "#000", 0, .12) + circ(x, y, r, cols[0], 1.2);
+    s += F("M" + f(x - r * .3) + " " + f(y - r * .95) + " Q" + f(x + r * .5) + " " + f(y) + " " + f(x - r * .3) + " " + f(y + r * .95) + " A" + f(r) + " " + f(r) + " 0 0 1 " + f(x - r * .3) + " " + f(y - r * .95) + " Z", cols[1]);
+    s += F("M" + f(x + r * .3) + " " + f(y - r * .95) + " Q" + f(x + r * 1.0) + " " + f(y) + " " + f(x + r * .3) + " " + f(y + r * .95) + " A" + f(r) + " " + f(r) + " 0 0 0 " + f(x + r * .3) + " " + f(y - r * .95) + " Z", cols[2]);
+    return s + O("M" + f(x) + " " + f(y) + " m" + f(-r) + " 0 a" + f(r) + " " + f(r) + " 0 1 0 " + f(2 * r) + " 0 a" + f(r) + " " + f(r) + " 0 1 0 " + f(-2 * r) + " 0", 1.2) + L("M" + f(x - r * .3) + " " + f(y - r * .95) + " Q" + f(x + r * .5) + " " + f(y) + " " + f(x - r * .3) + " " + f(y + r * .95) + " M" + f(x + r * .3) + " " + f(y - r * .95) + " Q" + f(x + r * 1.0) + " " + f(y) + " " + f(x + r * .3) + " " + f(y + r * .95), .9) + circ(x - r * .45, y - r * .4, r * .2, "#FFFFFF", 0).replace("/>", ' opacity=".7"/>');
+  }
+  /* the path: foam puzzle pieces fitted end to end, in the toy colors, each one's knob in the next one's socket. The kit
+     lays its stepping stones (the scene's path: "stones") from whatever home's door; these lie over them, drawn first of
+     everything standing (so every home, lamp, toy and Timmy stands on them), from behind the furthest-back door to where
+     the ground runs out, so they cover the stones whichever home is up. */
+  var PZ = { x0: 4.8, x1: 6.2, y: 7.3, len: 1.4, end: 27.6 };
+  function pzEdge(a, b, n, sig){
+    var Lg = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / Lg, uy = (b[1] - a[1]) / Lg;
+    var at = function(t, s){ return [a[0] + ux * t + n[0] * s, a[1] + uy * t + n[1] * s, 0]; };
+    if (!sig) return [at(0, 0)];
+    var pts = [at(0, 0), at(.36 * Lg, 0)];
+    for (var k = 0; k <= 12; k++){ var th = (225 - k * 22.5) * Math.PI / 180; pts.push(at(.5 * Lg + Math.cos(th) * .19, sig * (.2 + Math.sin(th) * .19))); }
+    return pts.concat([at(.64 * Lg, 0)]);
+  }
+  function toyPath(o){
+    var n = o.night, sn = o.snow, cols = [BL.red, BL.yellow, BL.blue, BL.green, BL.purple], sides = "", tops = "";
+    for (var i = 0, y = PZ.y; y < PZ.end; i++, y += PZ.len){
+      var x0 = PZ.x0, x1 = PZ.x1, y1 = y + PZ.len, c = cols[i % cols.length];
+      var pts = [].concat(
+        pzEdge([x0, y], [x1, y], [0, -1], i ? -1 : 0),
+        pzEdge([x1, y], [x1, y1], [1, 0], i % 2 ? 1 : 0),
+        pzEdge([x1, y1], [x0, y1], [0, 1], 1),
+        pzEdge([x0, y1], [x0, y], [-1, 0], i % 2 ? 0 : 1));
+      var d = D(pts), m = P(5.5, y + PZ.len / 2, 0);
+      sides += '<path d="' + d + '" transform="translate(0 2.2)" fill="' + c.right + '" stroke="' + INK + '" stroke-width="1.2"/>';
+      tops += FO(d, sn ? c.left : n ? c.left : c.top, 1.2);
+      if (sn) tops += ell(m[0] - .6, m[1] - .2, 8.6, 3.8, "#FFFFFF", 0) + ell(m[0] + 2.6, m[1] + .8, 3, 1.2, "#DDE8F2", 0);
+      else tops += T.HI(D([[x0 + .22, y + .3, 0], [x0 + .22, y + .85, 0]], true), 1.3);
+    }
+    return '<g class="tp-pz">' + sides + tops + "</g>";
+  }
+  var QTOP = function(x){ return 112 - 10 * Math.sin(x / 58 + .3) - 4 * Math.sin(x / 21 + 1.1); };
+  var scenes = {
+    "toy-town": T.hillScene({
+      note: "A playroom world at toy scale: quilt-patch hills, a giant stacking-ring tower and block towers on the skyline, a kite and cotton-ball clouds, a path of puzzle pieces",
+      path: "stones", lamp: "post", skirt: "grass", grade: ["#FFE0C2", .05],
+      tree: function(b, o){
+        var n = o.night, c = o.snow ? ["#F4F8FB", "#C9D9E6"] : n ? ["#3F7A55", "#2F6044"] : ["#5CC46A", "#3E9A52"], wood = n ? ["#A0825E", "#7A6248"] : [K.woodLight, K.wood];
+        var s = toyTree(b[0], b[1], 1.45, c, wood);
+        if (o.snow) s += F("M" + f(b[0] - 5) + " " + f(b[1] - 39) + " Q" + f(b[0]) + " " + f(b[1] - 52) + " " + f(b[0] + 5) + " " + f(b[1] - 39) + " q-2.6 2 -5 0 q-2.6 2 -5 0 z", "#FFFFFF");
+        return { s: s, bits: G("tp-drop", circ(b[0] + 6, b[1] - 24, 2.8, "#E5484D", .9) + L("M" + f(b[0] + 6) + " " + f(b[1] - 26.6) + " l.6 -1.8", .9)) };
+      },
+      ground: function(o){ return o.snow ? ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"] : o.night ? ["#5A9A6E", "#4E8C62", "#427D56", "#346846"] : ["#A6DC8E", "#95D07E", "#7FC16C", "#5EA455"]; },
+      sky: function(o){
+        if (o.night) return T.bands(["#1A1F52", "#222A62", "#2B3570", "#35407C", "#404B86"], 0, 150) + T.starField(41, 18, 110) +
+          glowStar(70, 26, 4.4) + glowStar(118, 60, 3.4) + glowStar(196, 22, 3.8) + glowStar(232, 58, 3) + glowStar(150, 36, 2.6) + mobile(o);
+        return T.bands(["#BFE4F8", "#CAE9F7", "#D5EEF6", "#E0F2F3", "#EBF5EE"], 0, 150) + T.sun(80, 40) + T.cloud(196, 22, .6) + cotton(150, 58, .62, ["#FFFFFF", "#E6EEF6"]) + kite(302, 30, 1);
+      },
+      far: function(o){
+        var n = o.night, sn = o.snow, s = "";
+        var qc = sn ? ["#FFFFFF", "#EEF4FA", "#E3ECF5", "#F6F9FC", "#DCE7F2"] : n ? ["#4E6E7E", "#5B5F86", "#4B7A68", "#66597E", "#5A7590", "#4F6A5C"] : ["#B2DD98", "#F6CF86", "#98D0EC", "#F4B2B0", "#CDBBEE", "#C2E6A8", "#FCE6A0"];
+        /* the quilt hills, with a scalloped binding along their top */
+        s += quilt(QTOP, qc, sn ? "#B9CCDD" : n ? "#9AA6C8" : "#FFFFFF", -6, 410);
+        s += L("M" + T.trace(QTOP, -6, 410, 6).map(function(q){ return f(q[0]) + " " + f(q[1]); }).join(" L"), 1.4, INK, .5);
+        /* the stacking-ring tower on the left, the block towers on the right, their feet behind the hill */
+        var rc = n ? [["#8A4A64", "#6E3A50"], ["#9A6A48", "#7A5238"], ["#9A8A4E", "#7A6C3C"], ["#4E7E5A", "#3C6446"], ["#4A6A9A", "#3A5480"]]
+          : [["#E5484D", "#B8323A"], ["#F59A4E", "#C96A2A"], ["#F5C842", "#CC9A1E"], ["#52BF5C", "#2F8F44"], ["#3FA2E0", "#2675B0"]];
+        /* (opaque: at any less, the kite's tail and string and the stars behind them show through as ghost lines) */
+        s += "<g>" + rings(122, 118, .95, rc, n ? ["#7A5A9A", "#5E4480"] : ["#9B7BE0", "#6E50B8"], n ? "#8A7458" : K.woodLight, sn);
+        /* the block towers on the right, a little snow on their tops when it snows */
+        var tc = function(c){ return n ? { top: "#6E78A0", left: "#5C6690", right: "#46507A" } : sn ? { top: "#FFFFFF", left: c.left, right: c.right } : c; }, dk = n ? "#8E98C0" : "";
+        s += cube(296, 138, 17, tc(BL.yellow), ["star", dk || "#E5484D"]) + cube(298, 121, 17, tc(BL.blue), ["circle", dk || "#FFFDF6"]) + cube(294, 104, 17, tc(BL.red), ["heart", dk || "#F5C842"]);
+        s += cube(332, 144, 15, tc(BL.green), ["tri", dk || "#F5C842"]) + cube(334, 129, 15, tc(BL.purple), ["tooth", dk || "#FFFDF6"]);
+        return s + "</g>";
+      },
+      landExtra: function(o){
+        var c = o.snow ? "#C9D9E6" : o.night ? "#7FB894" : "#D6F0C4";
+        return '<path d="M44 236 Q120 218 200 232 Q280 246 356 226 M70 262 Q150 250 230 262" fill="none" stroke="' + c + '" stroke-width="1.2" stroke-dasharray="3 3" opacity=".9"/>';
+      },
+      flat: function(o, on){
+        if (o.snow) return T.scatter(171, 8, on, function(sx, sy, i){ return circ(sx, sy - 1.6, 1.9, ["#E5484D", "#3FA2E0", "#F5C842"][i % 3], .8); }).join("");
+        var n = o.night;
+        var s = T.scatter(172, 20, on, function(sx, sy){ return T.tuft(sx, sy, n ? "#3E7A50" : "#6CB060", .8); }).join("");
+        /* marbles in the grass, a swirl of color in each */
+        s += T.scatter(173, 10, on, function(sx, sy, i){ var c = n ? ["#8E98C0", "#9A7AB8", "#6EA8A0"][i % 3] : ["#7FC8F0", "#F59A9C", "#A9E08E", "#FFD86B"][i % 4]; return circ(sx, sy - 1.8, 2.2, c, .8) + L("M" + f(sx - 1.2) + " " + f(sy - 2.4) + " q1.2 -1.2 2.2 .2", .8, "#FFFFFF", .8); }).join("");
+        return s;
+      },
+      props: function(o, on){
+        var n = o.night, sn = o.snow;
+        var cc = function(c){ return sn ? { top: "#FFFFFF", left: c.left, right: c.right } : n ? { top: c.right, left: c.left, right: c.right } : c; };
+        return T.scatter(174, 10, on, function(sx, sy, i, Rr, x, y){
+          var s, k = i % 5;
+          if (k === 0) s = toyTree(sx, sy, 1, sn ? ["#F4F8FB", "#C9D9E6"] : n ? ["#3F7A55", "#2F6044"] : ["#5CC46A", "#3E9A52"], n ? ["#A0825E", "#7A6248"] : [K.woodLight, K.wood]) + T.tuft(sx + 8, sy + 1, n ? "#3E7A50" : "#6CB060", .9);
+          else if (k === 1) s = ell(sx, sy, 15, 4, "#000", 0, .12) + cube(sx - 5, sy + 1, 10, cc(BL.red), ["star", "#F5C842"]) + cube(sx + 6, sy + 2, 10, cc(BL.blue), ["circle", "#FFFDF6"]) + cube(sx, sy - 9, 10, cc(BL.yellow), ["heart", "#E5484D"]);
+          else if (k === 2) s = ball(sx, sy - 6, 6.4, n ? ["#8E5A6E", "#C9B48A", "#5A7AA0"] : ["#E5484D", "#FFFDF6", "#3FA2E0"]) + (sn ? ell(sx - 1, sy - 12, 4, 1.4, "#FFFFFF", 0) : "");
+          else if (k === 3) s = ell(sx + 1, sy, 9, 2.6, "#000", 0, .12) + cube(sx, sy + 1, 9, cc(BL.green), ["tri", "#FFFDF6"]) + T.tuft(sx - 7, sy + 1, n ? "#3E7A50" : "#6CB060", .9);
+          else s = ell(sx, sy, 10, 3, "#000", 0, .12) + rings(sx, sy, .42, n ? [["#8A4A64", "#6E3A50"], ["#9A8A4E", "#7A6C3C"], ["#4E7E5A", "#3C6446"], ["#4A6A9A", "#3A5480"]] : [["#E5484D", "#B8323A"], ["#F5C842", "#CC9A1E"], ["#52BF5C", "#2F8F44"], ["#3FA2E0", "#2675B0"]], n ? ["#7A5A9A", "#5E4480"] : ["#9B7BE0", "#6E50B8"], n ? "#8A7458" : K.woodLight) + (sn ? ell(sx, sy - 17, 3, 1.1, "#FFFFFF", 0) : "");
+          return { x: x, y: y, s: s };
+        }).concat([{ x: -60, y: -60, s: toyPath(o) }]);
+      },
+      fg: function(o){ return o.night ? T.firefly(90, 200, .4) + T.firefly(316, 214, 1.5) + T.firefly(262, 178, 2.6) : ""; }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* the spinning top: a striped wooden top on its point, its flat crown painted in wedges (it turns while the egg plays) */
+  var TOP = { x: 1.8, y: 1.8, zr: 1.8, r: .92 };
+  function spinTop(o){
+    var x = TOP.x, y = TOP.y, s = "", b = P(x, y, 0), c = P(x, y, TOP.zr), ax = T.RX(TOP.r), ay = T.RY(TOP.r), i;
+    var wood = o.night ? ["#C9A47A", "#9C7A54"] : ["#E9C493", "#B98A57"];
+    /* the body: a full cone curving down to the point, its stripes, its shade */
+    var body = "M" + f(c[0] - ax) + " " + f(c[1]) + " C" + f(c[0] - ax) + " " + f(c[1] + 6) + " " + f(b[0] - 3) + " " + f(b[1] - 3.4) + " " + f(b[0]) + " " + f(b[1]) +
+      " C" + f(b[0] + 3) + " " + f(b[1] - 3.4) + " " + f(c[0] + ax) + " " + f(c[1] + 6) + " " + f(c[0] + ax) + " " + f(c[1]) + " A" + f(ax) + " " + f(ay) + " 0 0 1 " + f(c[0] - ax) + " " + f(c[1]) + " Z";
+    s += F(body, wood[0]);
+    var band = function(t0, t1, col){
+      var w0 = ax * (1 - t0 * .82), w1 = ax * (1 - t1 * .82), y0 = c[1] + t0 * (b[1] - c[1]) * .92, y1 = c[1] + t1 * (b[1] - c[1]) * .92, h0 = ay * (1 - t0 * .82), h1 = ay * (1 - t1 * .82);
+      return F("M" + f(c[0] - w0) + " " + f(y0) + " A" + f(w0) + " " + f(h0) + " 0 0 0 " + f(c[0] + w0) + " " + f(y0) + " L" + f(c[0] + w1) + " " + f(y1) + " A" + f(w1) + " " + f(h1) + " 0 0 1 " + f(c[0] - w1) + " " + f(y1) + " Z", col);
+    };
+    s += band(.08, .26, "#E5484D") + band(.36, .52, "#3FA2E0") + band(.6, .72, "#F5C842");
+    s += F("M" + f(c[0] + ax * .3) + " " + f(c[1] + ay * .95) + " C" + f(c[0] + ax * .4) + " " + f(c[1] + 10) + " " + f(b[0] + 1.6) + " " + f(b[1] - 6) + " " + f(b[0]) + " " + f(b[1]) + " C" + f(b[0] + 3) + " " + f(b[1] - 3.4) + " " + f(c[0] + ax) + " " + f(c[1] + 6) + " " + f(c[0] + ax) + " " + f(c[1]) + " Z", INK, .16);
+    s += O(body, 1.6) + T.HI("M" + f(c[0] - ax * .8) + " " + f(c[1] + 4) + " Q" + f(c[0] - ax * .55) + " " + f(c[1] + 9) + " " + f(c[0] - ax * .2) + " " + f(c[1] + 12), 1.4);
+    /* the crown: its rim, then the painted wedges, turning */
+    s += ell(c[0], c[1] + 1.2, ax, ay, wood[1], 1.3);
+    var wedges = "", cols = ["#E5484D", "#FFFDF6", "#3FA2E0", "#FFFDF6", "#F5C842", "#FFFDF6", "#52BF5C", "#FFFDF6"];
+    for (i = 0; i < 8; i++){ var a0 = i * Math.PI / 4, a1 = (i + 1) * Math.PI / 4, R0 = TOP.r * .92;
+      wedges += '<path d="M0 0 L' + f(Math.cos(a0) * R0 * 100) / 100 + " " + f(Math.sin(a0) * R0 * 100) / 100 + " A" + R0 + " " + R0 + " 0 0 1 " + f(Math.cos(a1) * R0 * 100) / 100 + " " + f(Math.sin(a1) * R0 * 100) / 100 + ' Z" fill="' + cols[i] + '" stroke="' + INK + '" stroke-width=".7"/>'; }
+    s += ell(c[0], c[1], ax, ay, wood[0], 1.3) + T.spinner([x, y, TOP.zr], [1, 0, 0], [0, 1, 0], wedges + '<circle cx="0" cy="0" r="' + (TOP.r * .92) + '" fill="none" stroke="' + INK + '" stroke-width="1"/>');
+    /* the handle: a short peg with a round knob */
+    s += T.cyl(x, y, TOP.zr, .13, TOP.zr + .62, .1, wood[0], wood[1], wood[0], { sw: 1.2, si: .8 });
+    var kn = P(x, y, TOP.zr + .72); s += circ(kn[0], kn[1], 3, "#E5484D", 1.2) + circ(kn[0] - 1, kn[1] - 1, .9, "#FFFFFF");
+    if (o.snow) s += ell(c[0] - 3, c[1] - 1, 6, 1.8, "#FFFFFF", 0, .9);
+    return s;
+  }
+  /* the jack-in-the-box: where its parts sit */
+  var JB = { x0: .95, y0: .95, w: 1.6, h: 1.55, lid: .14, cx: 1.75, cy: 1.75 };
+  function jackTooth(x, y){
+    var s = T.tinyTooth(x, y, 2.3, "#FFFDF6");
+    s += circ(x - 3.2, y - 4.2, 1.5, INK) + circ(x + 3.2, y - 4.2, 1.5, INK) + circ(x - 2.7, y - 4.8, .5, "#FFFFFF") + circ(x + 3.7, y - 4.8, .5, "#FFFFFF");
+    s += F("M" + f(x - 2.6) + " " + f(y - 1.6) + " Q" + f(x) + " " + f(y + 2.4) + " " + f(x + 2.6) + " " + f(y - 1.6) + " Z", "#6B2B3A") + O("M" + f(x - 2.6) + " " + f(y - 1.6) + " Q" + f(x) + " " + f(y + 2.4) + " " + f(x + 2.6) + " " + f(y - 1.6) + " Z", .9);
+    s += ell(x - 6, y - 1.8, 1.8, 1, "#FF8FA3", 0, .8) + ell(x + 6, y - 1.8, 1.8, 1, "#FF8FA3", 0, .8);
+    /* a polka-dot bow tie */
+    s += FO("M" + f(x) + " " + f(y + 4.6) + " l-5 -2.6 v5.2 z M" + f(x) + " " + f(y + 4.6) + " l5 -2.6 v5.2 z", "#E5484D", .9) + circ(x, y + 4.6, 1.3, "#C9363B", .8) + circ(x - 3.2, y + 4, .6, "#FFFDF6") + circ(x + 3.4, y + 5.4, .6, "#FFFDF6");
+    return s;
+  }
+  /* the spring, a stack of coils */
+  function coil(x, y0, y1, n){
+    var s = "", i, h = (y0 - y1) / n;
+    var d = "M" + f(x) + " " + f(y0);
+    for (i = 0; i < n; i++){ var yy = y0 - i * h; d += " C" + f(x + 7.4) + " " + f(yy - h * .1) + " " + f(x + 7.4) + " " + f(yy - h * .55) + " " + f(x) + " " + f(yy - h * .55) + " C" + f(x - 7.4) + " " + f(yy - h * .55) + " " + f(x - 7.4) + " " + f(yy - h) + " " + f(x) + " " + f(yy - h); }
+    s += L(d, 3.6) + L(d, 1.8, "#D9DFE5") + L(d, .6, "#FFFFFF", .7);
+    return s;
+  }
+  /* the rocking horse: drawn in its side's plane (its own pixels, x toward its head, y down), on rockers either side */
+  var RH = { x: 1.75, yN: 2.12, yF: 1.6, rN: 2.5, rF: 1.22 };
+  function onSide(Y, s){ var q = P(RH.x, Y, 0); return '<g transform="matrix(.866 .5 0 1 ' + f(q[0]) + " " + f(q[1]) + ')">' + s + "</g>"; }
+  function rocker(Y, c){
+    var d = "M-19.4 -9.4 Q-21.4 -6.2 -18.6 -5.2 Q0 7 18.6 -5.2 Q21.4 -6.2 19.4 -9.4 Q0 2.6 -19.4 -9.4 Z";
+    return onSide(Y, '<path d="' + d + '" fill="' + c[0] + '" stroke="' + INK + '" stroke-width="1.6"/><path d="M-17 -6.4 Q0 4 17 -6.4" fill="none" stroke="' + c[1] + '" stroke-width="1"/>');
+  }
+  /* the body (a barrel) and the neck and head, as one silhouette: their ink first, then their fills, so the seam between
+     them doesn't show; off is how far the far side sits behind the near one (its own pixels) */
+  var BARREL = "M-13 -19.6 C-13.6 -24.4 -9 -26.6 -4 -26.2 L6 -26 C10 -26 13.6 -24 13.6 -20.4 C13.4 -16 7 -14.4 0 -14.4 C-7.4 -14.4 -12.6 -15.4 -13 -19.6 Z";
+  /* the neck up to the poll, a pointed ear, the forehead rounding into the face, a tapered muzzle with a round nose, the
+     chin, the jaw back to a rounded jowl, the throat down to the chest */
+  var NECK = "M3.6 -23.6 C7 -30 11 -38 15.2 -41.2 C14.8 -43.4 14.8 -45.8 15.6 -47.2 C16.8 -46.2 17.8 -44.6 18 -42.6 C20.6 -41.8 22.8 -39.6 24 -37.2 C25 -35.4 26 -34.4 26 -32.8 C26 -31 24.4 -30.4 22.8 -30.8 C20.6 -31 18.6 -30.2 17.2 -30.6 C16 -30.9 15.4 -29.4 15 -27.6 C14.6 -25.4 14.2 -23 14 -20.6 Z";
+  var SADDLE = "M-7.6 -26 C-8 -29.2 -6 -29.6 -4.6 -27.6 C-2.6 -26.8 .6 -26.8 2.2 -27.8 C3.6 -30 5.4 -29 4.8 -26 C3 -24 -5.6 -24 -7.6 -26 Z";
+  function horseSil(fill, off){
+    var tr = function(d, k){ return k ? ' transform="translate(' + f(off * k) + " " + f(-off * k) + ')"' : ""; };
+    return '<path d="' + BARREL + '"' + tr(BARREL, 1) + ' fill="' + INK + '" stroke="' + INK + '" stroke-width="3"/><path d="' + NECK + '"' + tr(NECK, .3) + ' fill="' + INK + '" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path d="' + BARREL + '"' + tr(BARREL, 1) + ' fill="' + fill + '"/><path d="' + NECK + '"' + tr(NECK, .3) + ' fill="' + fill + '"/>';
+  }
+  function horseBody(c, near){
+    if (!near) return horseSil(c[0], 5) + '<path d="' + SADDLE + '" transform="translate(5 -5)" fill="#B8323A" stroke="' + INK + '" stroke-width="1.3"/>';
+    var s = horseSil(c[0], 0);
+    s += '<path d="M-12 -17.4 C-6 -15 6 -15 12.8 -18 C11.4 -15.6 6.6 -14.4 0 -14.4 C-7 -14.4 -11.4 -15.2 -12 -17.4 Z" fill="' + c[1] + '" opacity=".85"/><path d="M14 -20.6 C14.2 -23 14.6 -25.4 15 -27.6 C15.4 -29.4 16 -30.9 17.2 -30.6 C15.6 -30.4 14.4 -29 13.9 -27.4 C13.5 -25.6 13.2 -23.2 13 -21 Z" fill="' + c[1] + '" opacity=".8"/>';
+    [[-8.6, -21, 1.7], [-4, -18.4, 1.4], [2.4, -18.2, 1.6], [7.6, -20.4, 1.3], [-1.4, -22.2, 1.1], [-10.6, -17.8, 1], [5, -23, 1], [10.2, -27.6, 1.2], [13, -33, 1]].forEach(function(q){ s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + q[2] + '" fill="' + c[2] + '"/>'; });
+    /* the muzzle, the eye, the nostril; the round end of the wooden handle through its head */
+    s += '<path d="M22.7 -39.2 C23.3 -38.4 23.7 -37.8 24 -37.2 C25 -35.4 26 -34.4 26 -32.8 C26 -31 24.4 -30.4 22.8 -30.8 C22.4 -30.9 22 -30.9 21.6 -30.95 Q22.2 -35 22.7 -39.2 Z" fill="' + c[3] + '"/>';
+    s += '<circle cx="19.9" cy="-38.3" r="1.25" fill="' + INK + '"/><circle cx="20.3" cy="-38.7" r=".42" fill="#FFFFFF"/><path d="M24.5 -34.1 l1 .35 M25.1 -31.5 q-.9 .3 -1.7 -.1" fill="none" stroke="' + INK + '" stroke-width="1" stroke-linecap="round"/>';
+    /* the handle: a wooden peg through the head, its end sticking out toward you */
+    s += '<path d="M15.8 -37 L14.4 -35.6" stroke="' + INK + '" stroke-width="4.6" stroke-linecap="round"/><path d="M15.8 -37 L14.4 -35.6" stroke="#B98A57" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<ellipse cx="14.3" cy="-35.5" rx="1.25" ry="1.5" transform="rotate(-45 14.3 -35.5)" fill="#E6BD8A" stroke="' + INK + '" stroke-width="1"/>';
+    /* the bridle: a noseband where the muzzle starts, a cheek strap from the ring at the mouth up behind the eye to the poll,
+       and the reins back to the saddle */
+    var brd = "M22.5 -39.1 L21.6 -31.1 M21.7 -32 L15.6 -41";
+    s += '<path d="' + brd + '" fill="none" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/><path d="' + brd + '" fill="none" stroke="#E5484D" stroke-width="1.05" stroke-linecap="round"/>';
+    s += '<path d="M21.4 -32 Q11.4 -27.4 3.6 -26.4" fill="none" stroke="#B8323A" stroke-width="1"/><circle cx="21.7" cy="-32" r=".9" fill="#F2C94C" stroke="' + INK + '" stroke-width=".6"/>';
+    /* the saddle on its blanket, a stirrup hanging */
+    s += '<path d="M-8.6 -25.6 L4.4 -25.8 L4 -19.4 L-8.2 -19.4 Z" fill="#3FA2E0" stroke="' + INK + '" stroke-width="1.2"/><path d="M-8 -21 h11.6" stroke="#FFFDF6" stroke-width="1" stroke-dasharray="1.6 1.6"/>';
+    s += '<path d="' + SADDLE + '" fill="#E5484D" stroke="' + INK + '" stroke-width="1.3"/>';
+    s += '<path d="M-1.4 -24.6 V-17" stroke="' + INK + '" stroke-width="1.1"/><path d="M-3.4 -17 h4 l-.6 2 h-2.8 z" fill="#F2C94C" stroke="' + INK + '" stroke-width="1"/>';
+    s += '<path d="M-6 -24.4 Q-1 -23.2 3.6 -24.6" fill="none" stroke="#FFFFFF" stroke-width="1.1" opacity=".6"/><path d="M-10.6 -21.4 Q-10.4 -24 -7 -25.4" fill="none" stroke="#FFFFFF" stroke-width="1.3" opacity=".6"/>';
+    return s;
+  }
+  /* the yarn mane, a row of loops along the back of the neck, a forelock between the ears, and the tail */
+  function yarn(c){
+    var B = function(t){ var u = 1 - t; return [u * u * u * 3.6 + 3 * u * u * t * 7 + 3 * u * t * t * 11 + t * t * t * 15.2, u * u * u * -23.6 + 3 * u * u * t * -30 + 3 * u * t * t * -38 + t * t * t * -41.2]; };
+    var mane = "", i, a = B(1);
+    mane = "M" + f(a[0]) + " " + f(a[1]);
+    for (i = 1; i <= 7; i++){ var t = 1 - i * .11, b = B(t), vx = b[0] - a[0], vy = b[1] - a[1], l = Math.sqrt(vx * vx + vy * vy) || 1, nx = -vy / l, ny = vx / l;
+      mane += " Q" + f((a[0] + b[0]) / 2 + nx * 3.6) + " " + f((a[1] + b[1]) / 2 + ny * 3.6) + " " + f(b[0]) + " " + f(b[1]); a = b; }
+    mane += " M16.2 -42.6 q2.4 -.8 3.4 1.2 q-1.2 .1 -1.6 1.2";
+    var tail = "M-12.6 -22 q-4 -1 -5.4 2.4 q-1.6 3.6 -.4 6.8 M-12.8 -20.6 q-3 1 -3.4 4.4 q-.2 3 1 5 M-12.4 -19 q-1.6 2 -1.2 5";
+    var st = function(d, w){ return '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (w + 2.2) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + c[0] + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + c[1] + '" stroke-width=".7" stroke-linecap="round" opacity=".85"/>'; };
+    return st(mane, 2.2) + st(tail, 2);
+  }
+  /* a leg from the body's side (x, yB, zT) down to its rocker (x2, yR, zR), with a hoof */
+  function leg(x, yB, zT, x2, yR, zR, col){
+    var a = P(RH.x + x, yB, zT), b = P(RH.x + x2, yR, zR);
+    return L(T.seg(a, b), 4.6) + L(T.seg(a, b), 2.6, col) + FO("M" + f(b[0] - 2) + " " + f(b[1] + .6) + " l.4 -2.6 h3.2 l.4 2.6 z", "#5E5568", .9);
+  }
+
+  var yard = {
+    "spinning-top": {
+      note: "A striped wooden top balanced on its point, its crown painted in bright wedges", spot: [3.3, 3.4],
+      egg: { n: "The spinning top", does: "it spins and wobbles", say: "Wheee! Little circles, nice and gentle. That's how you brush, too." }, anim: "tp-pop 1.6s",
+      move: { "": "tp-wiggle 1.6s ease-in-out", ".tp-spin": "tp-spin .3s linear 5" },
+      draw: function(o){ var c = P(1.8, 1.8, 0); return ell(c[0] + 2, c[1] + .5, 15, 5, "#1B2A3A", 0, .12) + spinTop(o); },
+      bits: function(){
+        var c = P(1.8, 1.8, 0), k = P(1.8, 1.8, TOP.zr), s = "";
+        /* whirl lines round it and a puff of dust at its point */
+        s += L("M" + f(k[0] - 18) + " " + f(k[1] - 2) + " Q" + f(k[0] - 22) + " " + f(k[1] + 6) + " " + f(k[0] - 14) + " " + f(k[1] + 12) + " M" + f(k[0] + 18) + " " + f(k[1] + 1) + " Q" + f(k[0] + 22) + " " + f(k[1] - 7) + " " + f(k[0] + 14) + " " + f(k[1] - 12), 1.6, "#FFFFFF", .95);
+        s += L("M" + f(k[0] - 18) + " " + f(k[1] - 2) + " Q" + f(k[0] - 22) + " " + f(k[1] + 6) + " " + f(k[0] - 14) + " " + f(k[1] + 12) + " M" + f(k[0] + 18) + " " + f(k[1] + 1) + " Q" + f(k[0] + 22) + " " + f(k[1] - 7) + " " + f(k[0] + 14) + " " + f(k[1] - 12), .8, INK, .5);
+        s += circ(c[0] - 6, c[1] - 1, 2.6, "#E7DCC8", 0) + circ(c[0] + 6, c[1] - .6, 2.2, "#E7DCC8", 0) + circ(c[0] - 9.6, c[1] - 3, 1.5, "#EFE6D6", 0) + circ(c[0] + 9.6, c[1] - 2.6, 1.3, "#EFE6D6", 0);
+        return s;
+      }
+    },
+    "jack-in-the-box": {
+      note: "A painted toy box with raised shapes, a crank on its side and a latch on its lid. Something springy is waiting inside", spot: [3.35, 3.45],
+      egg: { n: "The jack-in-the-box", does: "the lid pops open and a springy tooth bounces out", say: "Boing! Pop goes the molar. Bouncy, cheerful and plaque-free." }, anim: "tp-pop 2.6s",
+      move: { ".tp-jib": "tp-boing .7s ease-in-out .3s 3" },
+      draw: function(o){
+        var x0 = JB.x0, y0 = JB.y0, w = JB.w, h = JB.h, x1 = x0 + w, y1 = y0 + w, s = ell.apply(null, P(1.8, 1.85, 0).concat([25, 9, "#1B2A3A", 0, .12]));
+        /* the box: a red face with a raised star, a blue face with a raised heart and the crank, a yellow lid with a latch */
+        s += block(x0, y0, 0, w, w, h, { top: BL.yellow.top, left: BL.red.left, right: BL.blue.right, hi: BL.red.hi });
+        s += F(D(onX(x1, rectUV(y0, y1, 0, h))), BL.blue.left) + L(D(onX(x1, rectUV(y0 + .1, y1 - .1, .1, h - .1))), .8, BL.blue.hi, .8) + O(D(onX(x1, rectUV(y0, y1, 0, h))), 1.6);
+        s += raised("y", y1, x0 + w / 2, h * .5, "star", 6.4, BL.yellow.left, BL.yellow.right) + raised("x", x1, y0 + .55, h * .52, "heart", 4.4, BL.red.left, BL.red.right);
+        s += block(x0 - .04, y0 - .04, h, w + .08, w + .08, JB.lid, BL.yellow, { sw: 1.4, si: .9 });
+        s += FO(D(onY(y1 + .04, rectUV(x0 + w / 2 - .16, x0 + w / 2 + .16, h - .2, h + .1))), "#D9DFE5", 1);
+        if (o.snow) s += F(D([[x0 + .1, y0 + .1, h + JB.lid], [x1 - .1, y0 + .1, h + JB.lid], [x1 - .1, y1 - .1, h + JB.lid], [x0 + .1, y1 - .1, h + JB.lid]]), "#FFFFFF", .95);
+        /* the crank: an axle out of the side, an arm, a red knob */
+        var a0 = P(x1, y0 + 1.1, .85), a1 = P(x1 + .3, y0 + 1.1, .85), a2 = P(x1 + .3, y0 + 1.42, .38), a3 = P(x1 + .55, y0 + 1.42, .38);
+        s += ell(a0[0], a0[1], 2.4, 2.8, "#A9B3BE", 1);
+        s += L(T.seg(a0, a1) + " " + T.seg(a1, a2), 3.8) + L(T.seg(a0, a1) + " " + T.seg(a1, a2), 2, "#D9DFE5") + L(T.seg(a2, a3), 4.4) + L(T.seg(a2, a3), 2.6, "#E5484D") + circ(a3[0], a3[1], 2.4, "#E5484D", 1.1);
+        return s;
+      },
+      bits: function(){
+        var x0 = JB.x0, y0 = JB.y0, w = JB.w, zt = JB.h + JB.lid, s = "";
+        /* the lid, flipped up at the back; the box's dark inside; the spring; the tooth on it, bouncing */
+        s += box(x0 - .04, y0 - .2, zt - .04, w + .08, .14, w + .04, BL.yellow, { sw: 1.4, si: .9 });
+        s += raised("y", y0 - .06, x0 + w / 2, zt + w / 2, "circle", 3.6, BL.red.left, BL.red.right);
+        s += FO(D([[x0 + .1, y0 + .08, zt], [x0 + w - .1, y0 + .08, zt], [x0 + w - .1, y0 + w - .1, zt], [x0 + .1, y0 + w - .1, zt]]), "#3B3150", 1.1);
+        var b = P(JB.cx, JB.cy, zt - .1), top = b[1] - 22;
+        s += '<g class="tp-jib" style="transform-origin:' + f(b[0]) + "px " + f(b[1]) + 'px">' + coil(b[0], b[1], top, 5) + jackTooth(b[0], top - 6) + "</g>";
+        s += T.dmStar(b[0] + 16, top - 8, 3.2, "#FFF3C4", "") + T.dmStar(b[0] - 15, top + 2, 2.4, "#FFFFFF", "");
+        return s;
+      }
+    },
+    "rocking-horse": {
+      note: "A dapple-gray rocking horse on curved wooden rockers, with a red saddle, a blue blanket and a yarn mane", spot: [3.4, 3.45],
+      egg: { n: "The rocking horse", does: "it rocks back and forth", say: "Giddy-up! A horse's teeth keep erupting its whole life. Mine are staying put." }, anim: "tp-pop 1.9s",
+      move: { ".tp-rock": "tp-wiggle 1.9s ease-in-out" },
+      draw: function(o){
+        var n = o.night, s = ell.apply(null, P(1.75, 1.86, 0).concat([27, 9, "#1B2A3A", 0, .12])), wood = [K.woodLight, K.wood];
+        var gray = n ? ["#C9CED8", "#A9B0BE", "#9AA2B2", "#8E96A6"] : ["#E3E7EC", "#BFC7D0", "#A9B3BE", "#B9C1CB"], back = n ? "#A9B0BE" : "#C4CBD3", legC = n ? "#BFC5D0" : "#D7DCE2", mane = ["#6A5A66", "#A8969F"];
+        var g = "";
+        /* the far rocker and the stretchers that join the two */
+        g += rocker(RH.rF, [K.wood, K.woodShade]);
+        [[-1.75, .9], [1.75, .9]].forEach(function(q){ var a = P(RH.x + q[0], RH.rF, .62), b2 = P(RH.x + q[0], RH.rN, .62); g += L(T.seg(a, b2), 4.4) + L(T.seg(a, b2), 2.6, K.woodLight); });
+        /* the far legs, the body seen from above its far side, the near side over it, its yarn */
+        g += leg(-.85, RH.yF, 1.5, -1.25, RH.rF, .42, back) + leg(.85, RH.yF, 1.5, 1.25, RH.rF, .42, back);
+        g += onSide(RH.yN, horseBody([back], false));
+        g += onSide(RH.yN, horseBody(gray, true) + yarn(mane));
+        g += leg(-.85, RH.yN, 1.5, -1.25, RH.rN, .42, legC) + leg(.85, RH.yN, 1.5, 1.25, RH.rN, .42, legC);
+        g += rocker(RH.rN, wood);
+        if (o.snow) g += onSide(RH.yN, '<path d="M-7 -28.6 Q-1.6 -30 3.6 -28.6" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>');
+        var pv = P(RH.x, (RH.rF + RH.rN) / 2, 3.6);
+        return s + '<g class="tp-rock" style="transform-origin:' + f(pv[0]) + "px " + f(pv[1]) + 'px">' + g + "</g>";
+      },
+      bits: function(){
+        var a = P(RH.x - 2.1, RH.rN, .5), b = P(RH.x + 2.1, RH.rN, .5), s = "";
+        s += L("M" + f(a[0] - 3) + " " + f(a[1] - 8) + " q-3 4 0 8 M" + f(a[0] - 7) + " " + f(a[1] - 10) + " q-4 6 0 12 M" + f(b[0] + 3) + " " + f(b[1] - 8) + " q3 4 0 8 M" + f(b[0] + 7) + " " + f(b[1] - 10) + " q4 6 0 12", 1.6, "#FFFFFF", .95);
+        return s + L("M" + f(a[0] - 3) + " " + f(a[1] - 8) + " q-3 4 0 8 M" + f(a[0] - 7) + " " + f(a[1] - 10) + " q-4 6 0 12 M" + f(b[0] + 3) + " " + f(b[1] - 8) + " q3 4 0 8 M" + f(b[0] + 7) + " " + f(b[1] - 10) + " q4 6 0 12", .7, INK, .5);
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  var BEAR = ["#B57B4C", "#97633A", "#E8C9A0", "#7A4E2E"];
+  var outfits = {
+    "propeller-beanie": {
+      note: "A beanie sewn from red, yellow, blue and green panels, a short visor and a little propeller on top",
+      top: /* the propeller first, behind its button; then the panels, the band and the visor */
+        '<path d="M100 -6 V-15" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/><path d="M100 -6 V-15" stroke="#D9DFE5" stroke-width="2.4" stroke-linecap="round"/>' +
+        p("M100 -17 C88 -25 70 -24 62 -18 C66 -14 82 -12 100 -17 Z", "#3FA2E0", O2) + p("M100 -17 C112 -10 130 -10 138 -15 C134 -21 116 -23 100 -17 Z", "#E5484D", O2) +
+        '<path d="M70 -19 Q84 -21 96 -18 M108 -16 Q122 -14 132 -15" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>' +
+        p("M95.4 -17 a4.6 3.4 0 1 0 9.2 0 a4.6 3.4 0 1 0 -9.2 0 Z", "#F5C842", O2) +
+        p("M60 52 C56 22 72 2 100 0 C82 6 74 26 78 56 Q68 55 60 52 Z", "#E5484D") + p("M78 56 C74 26 82 6 100 0 C96 16 96 38 100 58 Q88 58 78 56 Z", "#F5C842") +
+        p("M100 58 C104 38 104 16 100 0 C118 6 126 26 122 56 Q112 58 100 58 Z", "#3FA2E0") + p("M122 56 C126 26 118 6 100 0 C128 2 144 22 140 52 Q132 55 122 56 Z", "#52BF5C") +
+        '<path d="M100 0 C82 6 74 26 78 56 M100 0 C96 16 96 38 100 58 M100 0 C104 16 104 38 100 58 M100 0 C118 6 126 26 122 56" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-dasharray="2 2" opacity=".75"/>' +
+        '<path d="M126 52 C138 46 140 30 132 18 C138 30 136 44 126 52 Z" fill="#2F8F44" opacity=".7"/>' +
+        p("M58 46 Q100 60 142 46 L142 53 Q100 67 58 53 Z", "#9B7BE0") + '<path d="M60 49.6 Q100 63.6 140 49.6" fill="none" stroke="#E6DCFA" stroke-width="1.2" stroke-dasharray="2 2"/>' +
+        p("M72 58 Q100 66 128 58 Q124 70 100 71 Q76 70 72 58 Z", "#E5484D") + '<path d="M78 62 Q100 68 122 62" fill="none" stroke="#FFC7C9" stroke-width="1.4" opacity=".8"/>' +
+        '<path d="M68 26 Q74 12 88 6" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".55"/>' + T.tinyTooth(110, 30, 1.3, "#FFFDF6"),
+      say: ["Propeller up! Ready for takeoff to brushing time.", "It spins like an electric toothbrush. Whirrrr.", "Up, up and away... straight to my six-month checkup."]
+    },
+    "windup-key": {
+      note: "A big brass wind-up key sticking out of his back, turning",
+      back: /* the shaft out of his back, a collar, the bow: two round wings with a hole in each */
+        '<g transform="translate(156 76) rotate(-14) scale(.88)">' +
+        '<path d="M-28 0 H16" stroke="' + INK + '" stroke-width="10.4" stroke-linecap="round"/><path d="M-28 0 H16" stroke="#E2B13C" stroke-width="6.2" stroke-linecap="round"/><path d="M-28 -1.6 H15" stroke="#FFF0B3" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>' +
+        p("M12 -8.6 h7 v17.2 h-7 z", "#C9971C", O2) + '<path d="M13.6 -6 v12" stroke="#E8BE45" stroke-width="1.6"/>' +
+        p("M20 -4 C20 -20 26 -29 35 -29 C44 -29 49 -21 46 -12 C44 -6 40 -4 38 0 C40 4 44 6 46 12 C49 21 44 29 35 29 C26 29 20 20 20 4 Z", "#F2C94C", O3) +
+        '<path d="M34 1 C40 4 44 6 46 12 C49 21 44 29 35 29 C30 29 26 26 23.6 22 C30 22 36 16 34 1 Z" fill="#D9A82E"/>' +
+        '<path d="M20 -4 C20 -20 26 -29 35 -29 C44 -29 49 -21 46 -12 C44 -6 40 -4 38 0 C40 4 44 6 46 12 C49 21 44 29 35 29 C26 29 20 20 20 4 Z" fill="none" ' + O3 + "/>" +
+        '<circle cx="35" cy="-15.6" r="5" fill="#B5861A" ' + O2 + '/><circle cx="35" cy="15.6" r="5" fill="#9E7414" ' + O2 + "/>" +
+        '<circle cx="23" cy="0" r="4.2" fill="#E8BE45" ' + O2 + "/>" +
+        '<path d="M26.4 -22.6 Q31 -26.6 38 -25.6" fill="none" stroke="#FFF0B3" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>' +
+        "</g>",
+      say: ["Wind me up and I brush for two whole minutes.", "Click, click, click... fully wound. Floss time!", "Every morning: one turn of the key, two minutes of brushing."]
+    },
+    "teddy-hood": {
+      note: "A brown teddy bear hood: round ears, button eyes and a stitched snout on top, his own face peeking out",
+      top: /* the ears behind; the hood with its face opening; the bear's face on top */
+        '<circle cx="54" cy="22" r="17" fill="' + BEAR[0] + '" ' + O4 + '/><circle cx="54" cy="22" r="9.4" fill="' + BEAR[2] + '"/><circle cx="146" cy="22" r="17" fill="' + BEAR[0] + '" ' + O4 + '/><circle cx="146" cy="22" r="9.4" fill="' + BEAR[2] + '"/>' +
+        '<path d="M147 14 Q152 18 151 26" fill="none" stroke="' + BEAR[1] + '" stroke-width="2.4" opacity=".7"/>' +
+        '<path d="M46 118 C36 96 34 60 46 38 C58 14 78 6 100 6 C122 6 142 14 154 38 C166 60 164 96 154 118 C140 134 120 138 100 138 C80 138 60 134 46 118 Z M57 91 C57 72 75 62 100 62 C125 62 143 72 143 91 C143 108 125 118 100 118 C75 118 57 108 57 91 Z" fill="' + BEAR[0] + '" fill-rule="evenodd" ' + O4 + "/>" +
+        '<path d="M126 12 C142 18 152 32 158 56 C162 78 160 100 152 118 C146 124 140 128 134 130 C146 112 150 92 144 78 C138 66 130 62 120 60 C132 46 134 26 126 12 Z" fill="' + BEAR[1] + '" opacity=".7"/>' +
+        '<path d="M57 91 C57 72 75 62 100 62 C125 62 143 72 143 91 C143 108 125 118 100 118 C75 118 57 108 57 91 Z" fill="none" stroke="' + BEAR[2] + '" stroke-width="5"/>' +
+        '<path d="M57 91 C57 72 75 62 100 62 C125 62 143 72 143 91 C143 108 125 118 100 118 C75 118 57 108 57 91 Z" fill="none" ' + O3 + "/>" +
+        '<path d="M100 8 V20 M48 110 Q44 92 46 70" fill="none" stroke="' + BEAR[3] + '" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>' +
+        /* a patch on the side, cross-stitched */
+        p("M136 92 l12 -2 2 12 -12 2 z", "#8FC0E0", O2) + '<path d="M139 93 l8 8 M147 92 l-7 9" stroke="' + INK + '" stroke-width="1.3" stroke-linecap="round"/>' +
+        /* the bear's face: button eyes, the snout, its nose and stitched smile */
+        '<circle cx="80" cy="32" r="5.2" fill="' + INK + '"/><circle cx="120" cy="32" r="5.2" fill="' + INK + '"/><circle cx="81.6" cy="30.4" r="1.6" fill="#FFFFFF"/><circle cx="121.6" cy="30.4" r="1.6" fill="#FFFFFF"/>' +
+        '<path d="M78 32 h4 M80 30 v4 M118 32 h4 M120 30 v4" stroke="#5E4A4A" stroke-width=".9" opacity=".6"/>' +
+        '<ellipse cx="100" cy="45" rx="15" ry="10.4" fill="' + BEAR[2] + '" ' + O3 + "/>" +
+        p("M93.6 40 Q100 36.6 106.4 40 Q104 45 100 46 Q96 45 93.6 40 Z", "#4A3440", O2) + '<path d="M97 39.4 q2 -1 4 0" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>' +
+        '<path d="M100 46 V49.6 M93.6 49 Q97 52.4 100 49.6 Q103 52.4 106.4 49" fill="none" stroke="#4A3440" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<path d="M88.6 44 Q87.6 40 90 37.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>' +
+        '<path d="M62 30 Q72 16 92 12" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".4"/>',
+      say: ["Teddy Timmy, ready for bed. Brushed, flossed, snuggled.", "Bears brush before bedtime too. It's the law of the toy box.", "A bear hug for every tooth. That's thirty-two hugs."]
+    }
+  };
+
+  return { k: "toyland", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the ballpark set: tools/figures/site/packs/ballpark.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, D2 = T.D2, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK;
+  var p = T.p, O2 = T.O2, O3 = T.O3, onY = T.onY, onX = T.onX, rectUV = T.rectUV, archUV = T.archUV;
+  var BRICK = ["#C4533F", "#9E3F31"], BRICKL = ["#D9735C", "#B85A47"], TRIM = { c: "#2E7D4F", s: "#225E3B" }, CREAM = ["#F4ECD8", "#DCD1B8"];
+  var RED = ["#D9483B", "#B5382E"], NAVY = ["#2B3A67", "#1F2A4D"], GOLD = ["#F2C94C", "#C9971C"], WHT = "#FFFDF6", LEATHER = ["#B06A33", "#8A4E22", "#D9965A"];
+  var WALLG = ["#2F6B47", "#245539"], STEEL = ["#B9C3CC", "#8E98A3", "#5E6A78"];
+  function m(x, y){ return f(x) + " " + f(y); }
+  /* a drawing made in screen units laid flat on a wall: face "y" (the wall turned left, y = pl) or "x" (turned right,
+     x = pl), its origin at (u, v) on that wall, its x along the wall and its y down it */
+  function onWall(face, pl, u, v, svg, k){
+    var c = face === "y" ? P(u, pl, v) : P(pl, u, v);
+    return '<g transform="matrix(' + (face === "y" ? ".866 .5" : ".866 -.5") + " 0 1 " + m(c[0], c[1]) + ')">' + (k ? '<g transform="scale(' + k + ')">' + svg + "</g>" : svg) + "</g>";
+  }
+  /* points round a circle on a wall plane (face "y": the plane y = pl, u along x; face "x": x = pl, u along y) */
+  function ring(face, pl, uc, vc, r, n, a0, a1){
+    var out = [], k = n || 24, s0 = a0 == null ? 0 : a0, s1 = a1 == null ? 360 : a1;
+    for (var i = 0; i <= k; i++){ if (i === k && s1 - s0 >= 360) break; var t = (s0 + (s1 - s0) * i / k) * Math.PI / 180, uu = uc + Math.cos(t) * r, vv = vc + Math.sin(t) * r; out.push(face === "y" ? [uu, pl, vv] : [pl, uu, vv]); }
+    return out;
+  }
+  /* a line in two strokes, ink under color */
+  function rod(d, w, col){ return L(d, w + 1.6) + L(d, w, col); }
+  /* a baseball in screen space: white, two red seams with their stitches */
+  function ball(x, y, r, sw){
+    var k = r / 5, st = "";
+    [-1, 1].forEach(function(sd){ for (var i = -2; i <= 2; i++){ var yy = y + i * 1.5 * k, xx = x + sd * (2.9 - Math.abs(i) * .38) * k; st += "M" + m(xx - 1 * k, yy - .5 * k) + " l" + m(2 * k, 1 * k); } });
+    return circ(x, y, r, "#FFFFFF", sw == null ? 1 : sw) + L("M" + m(x - 2.6 * k, y - 4.2 * k) + " q" + m(1.9 * k, 4.2 * k) + " 0 " + f(8.4 * k) + " M" + m(x + 2.6 * k, y - 4.2 * k) + " q" + m(-1.9 * k, 4.2 * k) + " 0 " + f(8.4 * k), Math.max(.6, .9 * k), "#D9483B") +
+      (r > 3.4 ? L(st, Math.max(.4, .55 * k), "#D9483B") : "");
+  }
+  /* a plain pennant on a short pole, flying to the right (screen units, b: the pole's foot) */
+  function pennant(b, col, band, h){
+    h = h || 10;
+    var x = b[0], y = b[1], t = y - h;
+    return L("M" + m(x, y) + " V" + f(t - .6), 2.6) + L("M" + m(x, y) + " V" + f(t - .6), 1.1, "#D5DBE1") + circ(x, t - 1.2, 1.25, GOLD[0], .7) +
+      FO("M" + m(x + .6, t) + " Q" + m(x + 5.4, t + 1.2) + " " + m(x + 10.6, t + 3.1) + " Q" + m(x + 5.4, t + 4.6) + " " + m(x + .6, t + 6.2) + " Z", col, .9) +
+      F("M" + m(x + .6, t + .1) + " L" + m(x + 2.5, t + .5) + " L" + m(x + 2.5, t + 5.7) + " L" + m(x + .6, t + 6.1) + " Z", band);
+  }
+  /* a ticket in screen units round 0 0: notched ends and a perforation */
+  function ticket(w, h, col){
+    var a = w / 2, b = h / 2, r = h * .22;
+    return FO("M" + m(-a, -b) + " H" + f(a) + " V" + f(-r) + " A" + m(r, r) + " 0 0 0 " + m(a, r) + " V" + f(b) + " H" + f(-a) + " V" + f(r) + " A" + m(r, r) + " 0 0 0 " + m(-a, -r) + " Z", col, .7) +
+      L("M" + m(a * .42, -b + .5) + " V" + f(b - .5), .6, "#FFFFFF", .9);
+  }
+
+  /* ------------------------------------------------------------------ the home: a brick clubhouse ------------------ */
+  var homes = {
+    "clubhouse": {
+      note: "A red-brick ballpark clubhouse: arched windows, green trim, pennants along the roofline, a ticket window by the door and a gold tooth on top",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the roof", paint: "Trim paint: the cornice, the window frames, the doors and the awning" },
+      door: [5.5, 8.6], brush: [7.55, 9.15], statue: [3.15, 9.55], spots: { door: [6.45, 10.25] }, h: 8.2,
+      eaves: [[2.42, 8.78, 5.2], [8.58, 8.78, 5.2]], foot: [2.6, 3.0, 8.4, 8.6], base: [[2.6, 8.6], [8.4, 8.6], [8.4, 3.0]], block: [2.4, 2.7, 8.8, 9.0],
+      draw: function(o){
+        var u = o.up || {}, n = o.night, sn = o.snow, s = "", lights = "", i, q, z;
+        var tr = (o.paint && o.paint !== "cream" && T.BOLD[o.paint]) || TRIM;
+        var x0 = 2.6, x1 = 8.4, y0 = 3.0, y1 = 8.6, zw = 5.2, zp = zw + .5, R = T.rng(41);
+        var wy = function(a, b, c, d){ return D(onY(y1, rectUV(a, b, c, d))); }, wx = function(a, b, c, d){ return D(onX(x1, rectUV(a, b, c, d))); };
+        /* the walls and the flat roof */
+        s += box(x0, y0, 0, x1 - x0, y1 - y0, zw, { top: sn ? "#F4F8FC" : "#6C6670", left: BRICK[0], right: BRICK[1] });
+        /* brick courses, a few bricks a shade off, the stone footing */
+        var cy = "", cx = "", odd = "", odd2 = "";
+        for (z = .7; z < zw - .45; z += .3){ cy += D(onY(y1, [[x0 + .04, z], [x1 - .04, z]]), true); cx += D(onX(x1, [[y0 + .04, z], [y1 - .04, z]]), true); }
+        for (i = 0; i < 34; i++){
+          var bu = R(), bv = .7 + Math.floor(R() * 14) * .3, side = i % 2;
+          if (side) odd2 += wx(y0 + .1 + bu * (y1 - y0 - .5), y0 + .4 + bu * (y1 - y0 - .5), bv, bv + .3);
+          else odd += wy(x0 + .1 + bu * (x1 - x0 - .5), x0 + .4 + bu * (x1 - x0 - .5), bv, bv + .3);
+        }
+        s += F(odd, i % 3 ? "#D06650" : "#B04634", .55) + F(odd2, "#87362A", .5) + L(cy, .6, INK, .14) + L(cx, .6, INK, .16);
+        s += F(wy(x0, x1, 0, .42), "#D8D0C0") + F(wx(y0, y1, 0, .42), "#B5AC9C") + L(D(onY(y1, [[x0, .42], [x1, .42]]), true) + D(onX(x1, [[y0, .42], [y1, .42]]), true), 1);
+        /* the string course between the floors */
+        s += F(wy(x0, x1, 2.98, 3.16), CREAM[0]) + F(wx(y0, y1, 2.98, 3.16), CREAM[1]) + L(D(onY(y1, [[x0, 2.98], [x1, 2.98]]), true) + D(onX(x1, [[y0, 2.98], [y1, 2.98]]), true) + D(onY(y1, [[x0, 3.16], [x1, 3.16]]), true) + D(onX(x1, [[y0, 3.16], [y1, 3.16]]), true), .8);
+        /* an arched window in a green frame, a ring of lighter brick round its arch, a keystone and a sill */
+        var arch = function(face, pl, a, b, v0, v1){
+          var on = face === "y" ? onY : onX, g = "", r = (b - a) / 2, c = (a + b) / 2, vs = v1 - r, k;
+          var outer = [], inner = [];
+          for (k = 0; k <= 10; k++){ var t = Math.PI * k / 10; outer.push([c + Math.cos(t) * (r + .2), vs + Math.sin(t) * (r + .2)]); inner.unshift([c + Math.cos(t) * (r + .06), vs + Math.sin(t) * (r + .06)]); }
+          g += FO(D(on(pl, outer.concat(inner))), face === "y" ? BRICKL[0] : BRICKL[1], .9);
+          for (k = 2; k < 10; k += 2){ var t2 = Math.PI * k / 10; g += L(D(on(pl, [[c + Math.cos(t2) * (r + .06), vs + Math.sin(t2) * (r + .06)], [c + Math.cos(t2) * (r + .2), vs + Math.sin(t2) * (r + .2)]]), true), .6, INK, .55); }
+          g += FO(D(on(pl, archUV(a - .07, b + .07, v0 - .05, v1 + .07))), face === "y" ? tr.c : tr.s, 1.1);
+          var w = T.win(face, pl, a, b, v0, v1, { night: n, arch: true }); g += w.s; lights += w.lights;
+          g += FO(D(on(pl, [[c - .08, v1 + .04], [c + .08, v1 + .04], [c + .11, v1 + .24], [c - .11, v1 + .24]])), face === "y" ? CREAM[0] : CREAM[1], .8);
+          g += FO(D(on(pl, rectUV(a - .13, b + .13, v0 - .16, v0 - .04))), face === "y" ? CREAM[0] : CREAM[1], .8);
+          if (sn) g += F(D(on(pl, rectUV(a - .13, b + .13, v0 - .06, v0 - .02))), "#FFFFFF");
+          return g;
+        };
+        /* the side wall: two floors of arched windows */
+        [[3.55, 4.45], [5.2, 6.1], [6.85, 7.75]].forEach(function(t){ s += arch("x", x1, t[0], t[1], .85, 2.55) + arch("x", x1, t[0] + .08, t[1] - .08, 3.42, 4.62); });
+        /* the front, upstairs: three arched windows */
+        [[2.98, 3.82], [5.08, 5.92], [7.18, 8.02]].forEach(function(t){ s += arch("y", y1, t[0], t[1], 3.42, 4.62); });
+        /* downstairs right of the door: a big arched window */
+        s += arch("y", y1, 6.82, 7.98, .85, 2.6);
+        /* the ticket window left of the door: a brass grille, a counter, a ticket waiting, a striped awning, a ticket sign */
+        s += FO(wy(3.16, 4.46, .86, 2.18), tr.c, 1.3) + FO(wy(3.26, 4.36, .96, 2.08), n ? K.lit : "#3B3040", 1);
+        if (!n) s += F(wy(3.26, 4.36, .96, 1.24), "#574A5C");
+        var gr = ""; for (i = 1; i < 6; i++) gr += D(onY(y1, [[3.26 + i * .183, 1.38], [3.26 + i * .183, 2.08]]), true);
+        s += L(gr + D(onY(y1, [[3.26, 1.38], [4.36, 1.38]]), true), 1, "#C9A44A");
+        s += box(3.14, y1, .8, 1.34, .26, .08, { top: CREAM[0], left: CREAM[0], right: CREAM[1] }, { sw: 1.1, si: .7 });
+        q = P(3.95, y1 + .13, .88); s += '<g transform="translate(' + m(q[0], q[1] - 1.2) + ') rotate(-24)">' + ticket(4.6, 2.4, "#E5484D") + "</g>";
+        if (n){ q = P(3.81, y1, 1.5); lights += T.glowAt(q[0], q[1], 8) + FO(wy(3.26, 4.36, .96, 2.08), K.lit, 1) + L(gr + D(onY(y1, [[3.26, 1.38], [4.36, 1.38]]), true), 1, "#C9A44A"); }
+        var awn = function(a, b){
+          var zt = 2.5, zb = 2.24, yo = y1 + .48, nn = 5, ww = (b - a) / nn, g = "", k;
+          for (k = 0; k < nn; k++) g += F(D([[a + k * ww, y1, zt], [a + (k + 1) * ww, y1, zt], [a + (k + 1) * ww, yo, zb], [a + k * ww, yo, zb]]), k % 2 ? WHT : tr.c);
+          if (sn) g += F(D([[a, y1, zt], [b, y1, zt], [b, y1 + .3, zt - .16], [a, y1 + .3, zt - .16]]), "#FFFFFF");
+          g += O(D([[a, y1, zt], [b, y1, zt], [b, yo, zb], [a, yo, zb]]), 1.3) + FO(D([[b, y1, zt], [b, yo, zb], [b, yo, zb - .22], [b, y1, zb - .04]]), tr.s, 1.1);
+          for (k = 0; k < nn; k++){ var A = P(a + k * ww, yo, zb), B = P(a + (k + 1) * ww, yo, zb); g += FO("M" + m(A[0], A[1]) + " L" + m(B[0], B[1]) + " L" + m(B[0], B[1] + 2) + " Q" + m((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + 4.8) + " " + m(A[0], A[1] + 2) + " Z", k % 2 ? WHT : tr.c, .9); }
+          return g;
+        };
+        s += awn(3.06, 4.56);
+        s += FO(wy(3.4, 4.22, 2.6, 2.9), CREAM[0], .9) + onWall("y", y1, 3.81, 2.75, ticket(6.2, 2.6, "#E5484D"));
+        /* the door: a stone surround, green double doors with windows, a fanlight, a step */
+        s += FO(D(onY(y1, archUV(4.7, 6.3, 0, 2.98))), CREAM[0], 1.4) + FO(D(onY(y1, archUV(4.84, 6.16, 0, 2.84))), tr.c, 1.4);
+        s += FO(D(onY(y1, archUV(4.94, 6.06, 2.2, 2.76))), n ? K.lit : K.glassDay, 1);
+        var fan = ""; [45, 90, 135].forEach(function(a){ var t = a * Math.PI / 180; fan += D(onY(y1, [[5.5, 2.2], [5.5 + Math.cos(t) * .56, 2.2 + Math.sin(t) * .56]]), true); });
+        s += L(fan, .8) + L(D(onY(y1, [[4.84, 2.18], [6.16, 2.18]]), true), 1.4) + L(D(onY(y1, [[5.5, .05], [5.5, 2.18]]), true), 1.1);
+        s += FO(wy(4.98, 5.38, 1.32, 1.96), n ? K.lit : K.glassDay, .9) + FO(wy(5.62, 6.02, 1.32, 1.96), n ? K.lit : K.glassDay, .9);
+        s += L(wy(4.98, 5.38, .3, 1.06) + wy(5.62, 6.02, .3, 1.06), .7, INK, .5);
+        [5.4, 5.6].forEach(function(t){ q = P(t, y1, 1.16); s += circ(q[0], q[1], .9, GOLD[0], .6); });
+        s += FO(D(onY(y1, [[5.42, 2.86], [5.58, 2.86], [5.62, 3.04], [5.38, 3.04]])), CREAM[0], .8);
+        if (n){ q = P(5.5, y1, 2.4); lights += T.glowAt(q[0], q[1], 7) + FO(D(onY(y1, archUV(4.94, 6.06, 2.2, 2.76))), K.lit, 1) + L(fan, .8); }
+        s += box(4.72, y1, 0, 1.56, .42, .15, { top: sn ? "#FFFFFF" : "#E6E1EA", left: K.stone, right: K.stoneShade }, { sw: 1.3, si: .8 });
+        /* the cornice: a green band, cream dentils under it */
+        var dn = "", dn2 = "";
+        for (i = 0; i < 19; i++){ var du = x0 + .14 + i * .305; dn += wy(du, du + .14, zw - .54, zw - .4); }
+        for (i = 0; i < 18; i++){ var dv = y0 + .14 + i * .305; dn2 += wx(dv, dv + .14, zw - .54, zw - .4); }
+        s += F(dn, CREAM[0]) + F(dn2, CREAM[1]) + L(dn + dn2, .5, INK, .6);
+        s += FO(wy(x0, x1, zw - .36, zw), tr.c, 1.1) + FO(wx(y0, y1, zw - .36, zw), tr.s, 1.1) + L(D(onY(y1, [[x0, zw - .2], [x1, zw - .2]]), true) + D(onX(x1, [[y0, zw - .2], [y1, zw - .2]]), true), .6, "#FFFFFF", .4);
+        /* the roof: the back parapets, a vent, the flag */
+        var par = { top: sn ? "#FFFFFF" : CREAM[0], left: BRICK[0], right: BRICK[1] };
+        s += box(x0, y0, zw, .16, y1 - y0, .5, par, { sw: 1.3, si: .8 }) + box(x0, y0, zw, x1 - x0, .16, .5, par, { sw: 1.3, si: .8 });
+        /* rooftop bleachers at the back, three steps of green seats facing the front */
+        var bc = { top: sn ? "#FFFFFF" : "#C9D1D9", left: "#E3E7EB", right: STEEL[1] };
+        [[1.62, 0], [1.08, .3], [.54, .6]].forEach(function(t){
+          var yf = 3.18 + t[0], zt = zw + t[1] + .3;
+          s += box(3.0, 3.18, zw + t[1], 4.55, t[0], .3, bc, { sw: 1.3, si: .8 });
+          if (!sn) s += FO(D([[3.08, yf - .3, zt], [7.47, yf - .3, zt], [7.47, yf - .1, zt], [3.08, yf - .1, zt]]), n ? "#2F5A48" : "#3F8A5A", .7);
+        });
+        if (sn) s += ell.apply(null, P(5.6, 6.6, zw).concat([12, 3, "#FFFFFF", 0]));
+        if (u.flag) s += T.flagOn(7.9, 3.45, zw, 2.5);
+        /* the front parapets */
+        s += box(x1 - .16, y0, zw, .16, y1 - y0, .5, par, { sw: 1.3, si: .8 }) + box(x0, y1 - .16, zw, x1 - x0, .16, .5, par, { sw: 1.3, si: .8 });
+        /* the arched parapet over the door: its coping, a green roundel with a baseball in it, the gold tooth on top */
+        var outerA = ring("y", y1, 5.5, zw + .8, 1.03, 14, 0, 180), backA = ring("y", y1 - .16, 5.5, zw + .8, 1.03, 14, 0, 180).reverse();
+        s += FO(D(outerA.concat(backA)), sn ? "#FFFFFF" : CREAM[1], 1.1);
+        s += FO(D(onY(y1, archUV(4.47, 6.53, zp - .02, zw + 1.83, 14))), sn ? "#FFFFFF" : CREAM[0], 1.3) + FO(D(onY(y1, archUV(4.6, 6.4, zp - .02, zw + 1.7, 14))), BRICK[0], 1.1);
+        var pb = ""; for (z = zp + .22; z < zw + 1.6; z += .28) pb += D(onY(y1, [[4.62, z], [6.38, z]]), true);
+        s += L(pb, .5, INK, .12);
+        s += onWall("y", y1 + .01, 5.5, zw + .95, circ(0, 0, 6.6, tr.c, 1.1) + ball(0, 0, 4.6, 1));
+        if (n){ var bl = ""; for (i = 0; i < 10; i++){ var ba = i / 10 * Math.PI * 2; bl += circ(Math.cos(ba) * 8.4, Math.sin(ba) * 8.4, 1, "#FFF3C4", .5); } lights += onWall("y", y1 + .01, 5.5, zw + .95, bl); q = P(5.5, y1, zw + .95); lights += T.glowAt(q[0], q[1], 9); }
+        q = P(5.5, y1 - .08, zw + 1.83);
+        s += ell(q[0], q[1] - .6, 3, 1.3, CREAM[1], 1) + T.tinyTooth(q[0], q[1] - 2 - 5.1 * 1.25, 1.25, GOLD[0]) + L("M" + m(q[0] - 3, q[1] - 13.6) + " q.6 -1.6 2 -1.8", 1, "#FFFFFF", .85);
+        if (n) lights += T.glowAt(q[0], q[1] - 8, 7);
+        /* pennants along the roofline, back to front */
+        var cols = [[RED[0], WHT], [NAVY[0], GOLD[0]], [GOLD[0], RED[0]], [TRIM.c, WHT], [WHT, NAVY[0]]], pn = [];
+        [4.35, 5.35, 6.4, 7.45].forEach(function(y){ pn.push([x1 - .08, y]); });
+        [2.85, 3.62, 7.3, 8.08].forEach(function(x){ pn.push([x, y1 - .08]); });
+        pn.sort(function(a, b){ return a[0] + a[1] - b[0] - b[1]; }).forEach(function(t, k){ var c = cols[k % cols.length]; s += pennant(P(t[0], t[1], zp), c[0], c[1]); });
+        if (n) lights += T.firefly(128, 150, .3) + T.firefly(280, 132, 1.4);
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: the ballpark under the lights ----- */
+  var HT = T.HILL_TOP;
+  /* a light tower: a lattice mast and a bank of lamps on top (screen units: x its middle, y the bank's top) */
+  function tower(x, y, o){
+    var n = o.night, st = n ? ["#55617A", "#414B60", "#323A4C"] : STEEL, s = "", foot = 120, top = y + 18, i;
+    var lx = function(t){ return x - 3.4 + 1.9 * t; }, rx = function(t){ return x + 3.4 - 1.9 * t; };
+    var zz = "";
+    for (i = 0; i < 12; i++){ var t0 = i / 12, t1 = (i + 1) / 12, ya = foot + (top - foot) * t0, yb = foot + (top - foot) * t1; zz += "M" + m(lx(t0), ya) + " L" + m(rx(t1), yb) + " M" + m(rx(t0), ya) + " L" + m(lx(t1), yb); }
+    s += L("M" + m(lx(0), foot) + " L" + m(lx(1), top) + " M" + m(rx(0), foot) + " L" + m(rx(1), top), 2.6) + L("M" + m(lx(0), foot) + " L" + m(lx(1), top) + " M" + m(rx(0), foot) + " L" + m(rx(1), top), 1.1, st[0]);
+    s += L(zz, .5, INK, .75);
+    /* the catwalk and the bank */
+    s += L("M" + m(x - 13, top + .8) + " H" + f(x + 13), 2.4) + L("M" + m(x - 13, top + .8) + " H" + f(x + 13), 1, st[0]);
+    s += FO("M" + m(x - 14, y) + " H" + f(x + 14) + " L" + m(x + 12.6, top - 1) + " H" + f(x - 12.6) + " Z", st[2], 1.4);
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 5; c++){
+      var bx = x - 10.4 + c * 5.2, by = y + 3.6 + r * 4.8;
+      s += circ(bx, by, 2.1, n ? "#FFF6CF" : "#ECE8DA", .6) + (n ? "" : circ(bx - .6, by - .6, .6, "#FFFFFF"));
+    }
+    return s;
+  }
+  function towerGlow(x, y){
+    var c = y + 8;
+    return circ(x, c, 30, "#FFE9A8", 0).replace("/>", ' opacity=".14"/>') + circ(x, c, 20, "#FFF0B8", 0).replace("/>", ' opacity=".2"/>') + circ(x, c, 12, "#FFF8DA", 0).replace("/>", ' opacity=".32"/>');
+  }
+  /* the bleachers behind the wall: their top edge, rows of green seats, the crowd in them, aisles and a roof */
+  function standsTop(x){ return HT(x) - 9 - (13 + .15 * Math.abs(x - 200)); }
+  function stands(o){
+    var n = o.night, sn = o.snow, s = "", x, i, R = T.rng(52);
+    var top = T.trace(standsTop, 30, 370, 6), bot = T.trace(function(x){ return HT(x) + 2; }, 30, 370, 6).reverse();
+    s += F(D2(top.concat(bot)), n ? "#3A4560" : sn ? "#DCE6EF" : "#C3CCD4");
+    /* seat rows: bands that follow the top edge down to the wall */
+    for (var row = 0; row < 7; row++){
+      var a = 3.2 + row * 4.4, b = a + 3;
+      var ra = T.trace(function(x){ return Math.min(standsTop(x) + a, HT(x) - 8); }, 30, 370, 6), rb = T.trace(function(x){ return Math.min(standsTop(x) + b, HT(x) - 8); }, 30, 370, 6).reverse();
+      s += F(D2(ra.concat(rb)), n ? "#2F5A48" : sn ? "#F4F8FC" : "#3F8A5A");
+    }
+    /* the crowd */
+    var cc = n ? ["#B9A0D8", "#8FC9C6", "#D9A0B8", "#C9C08E", "#E6E0EA"] : ["#F2735E", "#FFD23F", "#FFFFFF", "#7FB7E8", "#F7A3BA", "#B08CFF"];
+    if (!sn) for (x = 34; x < 368; x += 2.6){
+      for (var k = 0; k < 6; k++){
+        var yy = standsTop(x) + 4.2 + k * 4.4 + R() * 1.2;
+        if (yy > HT(x) - 9.5 || R() < .35) continue;
+        s += circ(x + R() * 1.2, yy, 1.05, cc[Math.floor(R() * cc.length)], 0);
+      }
+    }
+    /* aisles, the rail along the top and a roof over the outer sections on thin posts */
+    var ai = ""; for (x = 52; x < 360; x += 34) ai += "M" + m(x, standsTop(x) + 1) + " L" + m(x + (x < 200 ? 2 : -2), HT(x) - 9);
+    s += L(ai, 1.4, n ? "#4E5A78" : sn ? "#FFFFFF" : "#D9E0E6");
+    s += L(D2(top, true), 1.2, INK, .7);
+    [[44, RED[0]], [86, GOLD[0]], [128, NAVY[0]], [272, TRIM.c], [314, RED[0]], [354, GOLD[0]]].forEach(function(t){
+      var x = t[0], y = standsTop(x) + 1;
+      s += L("M" + m(x, y) + " V" + f(y - 10), 1.8) + L("M" + m(x, y) + " V" + f(y - 10), .7, "#D9DFE5") + FO("M" + m(x + .4, y - 10) + " L" + m(x + 7.4, y - 8) + " L" + m(x + .4, y - 6) + " Z", n ? "#6E6A8A" : t[1], .7);
+    });
+    if (n){ for (i = 0; i < 14; i++){ var fx = 40 + R() * 320, fy = standsTop(fx) + 6 + R() * 18; if (fy < HT(fx) - 10) s += '<circle class="tp-twinkle" cx="' + f(fx) + '" cy="' + f(fy) + '" r="1" fill="#FFFFFF" style="animation-delay:' + f(i * .37 % 2.8) + 's"/>'; } }
+    return s;
+  }
+  /* the outfield wall: padded green panels along the crest, a yellow line on top */
+  function wall(o){
+    var n = o.night, sn = o.snow, s = "", x;
+    var top = T.trace(function(x){ return HT(x) - 9; }, 30, 370, 5), bot = T.trace(function(x){ return HT(x) + 3; }, 30, 370, 5).reverse();
+    s += F(D2(top.concat(bot)), n ? "#23503A" : WALLG[0]);
+    var sm = ""; for (x = 40; x < 370; x += 15) sm += "M" + m(x, HT(x) - 8.4) + " V" + f(HT(x));
+    s += L(sm, .8, n ? "#183A2A" : WALLG[1]);
+    s += L(D2(top, true), 3.6) + L(D2(top, true), 1.6, sn ? "#FFFFFF" : n ? "#C9A93E" : "#F2C230");
+    return s;
+  }
+  /* the foul pole where the tree would stand: a tall yellow pole with its mesh wing (tap: it shakes and a ball drops) */
+  function foulPole(b, o){
+    var x = b[0], y = b[1], n = o.night, Y = n ? ["#D9B444", "#A88A2E"] : ["#F7CC33", "#CC9F1C"], s = "", top = y - 66, i;
+    s += ell(x, y, 5.4, 2.2, K.stoneShade, 1.1) + ell(x, y - .6, 4.2, 1.5, K.stone, 0);
+    /* the wing: a mesh screen on a frame, on the pole's right */
+    var wx0 = x + 1.6, wx1 = x + 8.4, w0 = top + 4, w1 = y - 22, mesh = "";
+    for (i = 1; i < 4; i++) mesh += "M" + m(wx0 + (wx1 - wx0) * i / 4, w0) + " V" + f(w1 + (i / 4) * 0);
+    for (var yy = w0 + 3.4; yy < w1; yy += 3.4) mesh += "M" + m(wx0, yy) + " H" + f(wx1);
+    s += F("M" + m(wx0, w0) + " H" + f(wx1) + " V" + f(w1) + " H" + f(wx0) + " Z", Y[0], .32) + L(mesh, .8, Y[1], .9);
+    s += L("M" + m(wx0, w0) + " H" + f(wx1) + " V" + f(w1) + " H" + f(wx0), 2.6) + L("M" + m(wx0, w0) + " H" + f(wx1) + " V" + f(w1) + " H" + f(wx0), 1.2, Y[0]);
+    /* the pole, its cap */
+    s += FO("M" + m(x - 2, y - .6) + " L" + m(x - 1.4, top) + " H" + f(x + 1.4) + " L" + m(x + 2, y - .6) + " Z", Y[0], 1.4) + F("M" + m(x + .4, y - .8) + " L" + m(x + .3, top + .6) + " H" + f(x + 1.3) + " L" + m(x + 1.9, y - .8) + " Z", Y[1]);
+    s += circ(x, top - 1, 2.4, Y[0], 1.2) + L("M" + m(x - 1.2, top - 1.8) + " q.6 -1 1.6 -.8", .9, "#FFFFFF", .8);
+    if (o.snow) s += ell(x, top - 2.6, 2.6, 1.1, "#FFFFFF", .6) + L("M" + m(wx0, w0 - .8) + " H" + f(wx1), 1.8, "#FFFFFF");
+    return { s: s, bits: G("tp-drop", ball(wx1 + 2.6, w0 + 6, 2.6, .8)) };
+  }
+  /* the mowed stripes: alternate bands across the field (lines of the yard's constant x), a little lighter */
+  function mowed(o){
+    if (o.snow) return "";
+    var s = "", col = o.night ? "#86C77E" : "#C9EEAB", op = o.night ? .26 : .42;
+    var cross = function(a){ var lo = -60, hi = 60; for (var k = 0; k < 44; k++){ var mid = (lo + hi) / 2, q = P(a, mid, 0); if (q[1] > HT(q[0]) + 1.6) hi = mid; else lo = mid; } return hi; };
+    for (var a = -16; a < 32; a += 3){
+      var b = a + 1.5, A = P(a, cross(a), 0), B = P(b, cross(b), 0), pts = [A];
+      for (var x = A[0] + 3; x < B[0]; x += 3) pts.push([x, HT(x) + 1.6]);
+      pts.push(B, P(b, 44 - b, 0), P(a, 44 - a, 0));
+      s += F(D2(pts), col, op);
+    }
+    return s;
+  }
+  /* the warning track: a band of dirt along the foot of the wall */
+  function track(o){
+    if (o.snow) return "";
+    var a = T.trace(function(x){ return HT(x) + 1.2; }, 30, 370, 5), b = T.trace(function(x){ return HT(x) + 7.4; }, 30, 370, 5);
+    return F(D2(a.concat(b.slice().reverse())), o.night ? "#8E6E50" : "#D2A06A") + L(D2(b, true), 1, INK, .35) +
+      L(D2(T.trace(function(x){ return HT(x) + 4.2; }, 30, 370, 5), true), .6, o.night ? "#7A5C42" : "#BF8C58", .7);
+  }
+  var scenes = {
+    "ballpark-lights": T.hillScene({ farLift: 0,
+      note: "A mowed outfield, the green wall and the bleachers, two tall light towers that blaze at night, and a foul pole",
+      path: "dirt", treeKind: "round", lamp: "iron", grade: ["#FFE7B0", .04], tree: foulPole,
+      ground: function(o){ return o.snow ? ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"] : o.night ? ["#5C9C60", "#539055", "#47814B", "#386A3C"] : ["#9AD47C", "#89C86C", "#76B95B", "#589D46"]; },
+      landExtra: function(o){ return mowed(o) + track(o); },
+      sky: function(o){
+        if (o.night){
+          var s = T.bands(["#121A3C", "#18224C", "#202C5C", "#2A386C"], 0, 300) + T.starField(23, 16, 70) + T.moon(64, 36);
+          /* the lights' haze over the park */
+          return s + F("M0 140 Q200 40 400 140 V300 H0 Z", "#FFE9A8", .07);
+        }
+        return T.bands(["#A9D8F5", "#BCE2F8", "#D0EBFA", "#E4F4FC"], 0, 300) + T.sun(64, 38) + T.cloud(150, 26, .6) + T.cloud(236, 22, .6);
+      },
+      far: function(o){
+        var n = o.night, s = "";
+        s += tower(112, 22, o) + tower(300, 26, o);
+        s += stands(o) + wall(o);
+        if (n){
+          s += towerGlow(112, 22) + towerGlow(300, 26);
+          s += F("M" + m(100, 39) + " L" + m(124, 39) + " L" + m(196, HT(196) + 2) + " L" + m(132, HT(132) + 2) + " Z", "#FFF3C4", .18) + F("M" + m(288, 43) + " L" + m(312, 43) + " L" + m(272, HT(272) + 2) + " L" + m(206, HT(206) + 2) + " Z", "#FFF3C4", .18);
+        }
+        return s;
+      },
+      flat: function(o, on){
+        if (o.snow) return "";
+        var tc = o.night ? "#3E7446" : "#5E9E48";
+        return T.scatter(171, 30, on, function(sx, sy){ return T.tuft(sx, sy, tc, .7); }).join("") +
+          T.scatter(172, 12, on, function(sx, sy){ return circ(sx - 1.2, sy, 1.1, o.night ? "#B9C9B0" : "#FFFFFF", .4) + circ(sx + 1.2, sy, 1.1, o.night ? "#B9C9B0" : "#FFFFFF", .4) + circ(sx, sy - 1.4, 1.1, o.night ? "#B9C9B0" : "#FFFFFF", .4); }).join("");
+      },
+      props: function(o, on){
+        var n = o.night, sn = o.snow;
+        return T.scatter(173, 8, on, function(sx, sy, i, R, x, y){
+          var k = i % 3, s = ell(sx, sy + .6, 8, 2.4, "#1B2A3A", 0, .12);
+          if (k === 0){
+            /* a batting helmet left on the grass: its shell, the brim, the ear flap and its hole */
+            var hc = n ? ["#2A3456", "#1C2440"] : NAVY;
+            s += FO("M" + m(sx - 6.2, sy + .4) + " C" + m(sx - 7, sy - 7) + " " + m(sx - 2, sy - 10.6) + " " + m(sx + 2.6, sy - 10) + " C" + m(sx + 6.4, sy - 9.4) + " " + m(sx + 7, sy - 5) + " " + m(sx + 6.6, sy - 2.4) + " L" + m(sx + 10, sy - 1.2) + " Q" + m(sx + 9.6, sy + .6) + " " + m(sx + 6, sy + .4) + " Z", hc[0], 1.2) +
+              F("M" + m(sx + 6.6, sy - 2.4) + " L" + m(sx + 10, sy - 1.2) + " Q" + m(sx + 9.6, sy + .6) + " " + m(sx + 6, sy + .4) + " Z", hc[1]) +
+              FO("M" + m(sx - 6.2, sy + .4) + " Q" + m(sx - 6.6, sy - 4.6) + " " + m(sx - 2.4, sy - 5.6) + " Q" + m(sx + .4, sy - 3) + " " + m(sx - .6, sy + .4) + " Z", hc[0], 1) + ell(sx - 3, sy - 2.4, 1.3, 1.1, "#141C36", 0) +
+              (sn ? ell(sx + 1, sy - 9.6, 4.4, 1.6, "#FFFFFF", .7) : L("M" + m(sx - 3.6, sy - 7.4) + " Q" + m(sx - 1, sy - 9.6) + " " + m(sx + 2.4, sy - 9.2), 1.2, "#FFFFFF", .6) + T.tinyTooth(sx + 2.6, sy - 5.2, .42, "#FFFFFF"));
+          } else if (k === 1){
+            /* a base on its patch of dirt */
+            s += ell(sx, sy, 10, 4.4, n ? "#8E6E50" : "#D2A06A", 0) + FO("M" + m(sx - 6, sy - 1.4) + " L" + m(sx, sy - 4.8) + " L" + m(sx + 6, sy - 1.4) + " L" + m(sx, sy + 2) + " Z", sn ? "#F4F8FC" : "#FFFFFF", 1.1) +
+              FO("M" + m(sx - 6, sy - 1.4) + " L" + m(sx, sy + 2) + " L" + m(sx + 6, sy - 1.4) + " L" + m(sx + 6, sy - .2) + " L" + m(sx, sy + 3.2) + " L" + m(sx - 6, sy - .2) + " Z", "#D9DFE5", .9);
+          } else {
+            /* a bat left on the grass, and its ball */
+            s += rod("M" + m(sx - 10, sy + 1.6) + " L" + m(sx + 1, sy - 1.4), 1.3, K.woodLight) + FO("M" + m(sx, sy - 2) + " L" + m(sx + 9.6, sy - 5.6) + " Q" + m(sx + 11.6, sy - 5.4) + " " + m(sx + 11, sy - 3.4) + " L" + m(sx + 1, sy - .4) + " Z", K.woodLight, 1.2) +
+              circ(sx - 10.4, sy + 1.8, 1.5, K.woodLight, .9) + L("M" + m(sx + 3, sy - 2.2) + " L" + m(sx + 9, sy - 4.4), .8, "#FFFFFF", .5) + (sn ? "" : ball(sx + 3.4, sy + 3.4, 2.5, .8));
+          }
+          return { x: x, y: y, s: s };
+        });
+      }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* a spoked wheel in the plane y = pl, its hub at (u, v), radius r */
+  function wheel(pl, uc, vc, r, rim, back){
+    var s = FO(D(ring("y", pl, uc, vc, r, 24)), "#3B3644", 1.4) + FO(D(ring("y", pl + .02, uc, vc, r * .8, 24)), back ? "#6B5A5E" : rim, 1), sp = "";
+    if (!back){ for (var i = 0; i < 8; i++){ var t = i * Math.PI / 4; sp += D([[uc, pl + .03, vc], [uc + Math.cos(t) * r * .78, pl + .03, vc + Math.sin(t) * r * .78]], true); } s += L(sp, 1.1, GOLD[1]) + FO(D(ring("y", pl + .04, uc, vc, r * .2, 12)), GOLD[0], .9); }
+    return s;
+  }
+  /* a pile of popped corn in screen space, inside the case's front, from (x0, y0) to (x1, y1) along its bottom edge */
+  /* popcorn: each kernel a little cluster of three puffs; a heap of them shares one outline (all their ink first, then all
+     their fills), so it reads as one fluffy pile, not a heap of rings; a few hulls show yellow, a crease here and there */
+  function cornPile(list){
+    var ink = "", fill = "", top = "";
+    list.forEach(function(q, i){
+      var x = q[0], y = q[1];
+      [[x, y, 1.5], [x + 1.25, y - .7, 1.15], [x - .85, y - .95, 1.05]].forEach(function(c){ ink += circ(c[0], c[1], c[2] + .75, INK); fill += circ(c[0], c[1], c[2], "#FFF4D2"); });
+      top += circ(x + 1, y - 1.1, .55, "#FFFDF2");
+      if (i % 3 === 0) top += circ(x - .4, y + .5, .5, "#E9B84A");
+      if (i % 2 === 1) top += L("M" + f(x - 1.3) + " " + f(y + .2) + " q.7 .9 1.8 .5", .5, INK, .35);
+    });
+    return ink + fill + top;
+  }
+  function corn(x, y){ return cornPile([[x, y]]); }
+  /* the batting cage's frame and the scoreboard's legs: one green */
+  var CAGE = { a: .25, b: 3.25, c: .55, d: 2.6, h: 2.3 };
+  function cageNet(face, pl, u0, u1, v0, v1, op, step){
+    var on = face === "y" ? onY : face === "x" ? onX : null, d = "", t;
+    if (face === "z"){
+      for (t = u0 + step; t < u1 - .01; t += step) d += D([[t, v0, pl], [t, v1, pl]], true);
+      for (t = v0 + step; t < v1 - .01; t += step) d += D([[u0, t, pl], [u1, t, pl]], true);
+      return F(D([[u0, v0, pl], [u1, v0, pl], [u1, v1, pl], [u0, v1, pl]]), "#1B2A3A", .05) + L(d, .55, "#2B3A33", op);
+    }
+    for (t = u0 + step; t < u1 - .01; t += step) d += D(on(pl, [[t, v0], [t, v1]]), true);
+    for (t = v0 + step; t < v1 - .01; t += step) d += D(on(pl, [[u0, t], [u1, t]]), true);
+    return F(D(on(pl, rectUV(u0, u1, v0, v1))), "#1B2A3A", .05) + L(d, .55, "#2B3A33", op);
+  }
+  /* the pitching machine's wheel and its hub, a spinner: it turns while the egg plays */
+  var PM = { x: .78, y: 1.58, z: 1.02 };
+  function machineWheel(){
+    var inner = '<circle cx="0" cy="0" r="1" fill="#2B2630" stroke="' + INK + '" stroke-width="1.4"/><circle cx="0" cy="0" r=".62" fill="#59647A" stroke="' + INK + '" stroke-width=".8"/>' +
+      '<path d="M-.6 0 H.6 M0 -.6 V.6" stroke="#C9D3DC" stroke-width="1.2"/><circle cx="0" cy="0" r=".18" fill="' + GOLD[0] + '" stroke="' + INK + '" stroke-width=".7"/>';
+    return T.spinner([PM.x + .02, PM.y + .31, PM.z - .02], [.22, 0, 0], [0, 0, .22], inner);
+  }
+  /* the scoreboard: its board and where the bulbs are */
+  var SB = { a: .15, b: 3.45, y: 1.95, d: .3, z0: .58, z1: 2.18 };
+  function sbBulbs(){
+    var out = [], i, j;
+    for (i = 0; i < 9; i++) out.push([.42 + i * .26, 1.98, 1]);
+    for (i = 0; i < 7; i++) out.push([.42 + i * .17 + (i > 2 ? .14 : 0) + (i > 4 ? .14 : 0), .82, i < 3 ? 2 : i < 5 ? 3 : 4]);
+    for (j = 0; j < 7; j++) for (i = 0; i < 6; i++) out.push([2.52 + i * .155, .78 + j * .145, 0, i, j]);
+    return out;
+  }
+  /* a tooth in the bulb matrix, 6 wide and 7 tall (rows from the top) */
+  var SB_TOOTH = [".#..#.", "######", "######", "######", ".####.", ".#..#.", ".#..#."];
+  var yard = {
+    "popcorn-cart": {
+      note: "A red-and-white striped popcorn wagon: a glass case of popcorn with its kettle, a red roof and spoked wheels", spot: [3.3, 3.45],
+      egg: { n: "The popcorn cart", does: "kernels pop up out of the top", say: "Pop, pop! Plain popcorn's a fine snack. Then floss out the hulls by your gums." }, anim: "tp-sparks 2.2s ease-out",
+      draw: function(o){
+        var n = o.night, sn = o.snow, s = ell.apply(null, P(1.85, 1.75, 0).concat([25, 9, "#1B2A3A", 0, .1])), i, q;
+        var X0 = .75, X1 = 2.85, Y0 = .95, Y1 = 2.3, Z0 = .66, Z1 = 1.5;
+        /* the legs at the far end, the back wheel */
+        [[X1 - .14, Y0 + .16], [X1 - .14, Y1 - .16]].forEach(function(t){ s += rod(D([[t[0], t[1], 0], [t[0], t[1], Z0]], true), 1.2, "#5E5566"); });
+        s += wheel(Y0 - .06, 1.55, .6, .6, RED[0], true);
+        /* the body: red and white stripes round it, gold trim top and bottom */
+        s += box(X0, Y0, Z0, X1 - X0, Y1 - Y0, Z1 - Z0, { top: CREAM[0], left: WHT, right: "#E3DCCB" });
+        var nf = 7, ns = 5, wf = (X1 - X0) / nf, ws = (Y1 - Y0) / ns;
+        for (i = 0; i < nf; i += 2) s += F(D(onY(Y1, rectUV(X0 + i * wf, X0 + (i + 1) * wf, Z0, Z1))), RED[0]);
+        for (i = 0; i < ns; i += 2) s += F(D(onX(X1, rectUV(Y0 + i * ws, Y0 + (i + 1) * ws, Z0, Z1))), RED[1]);
+        s += O(D([[X0, Y1, Z0], [X1, Y1, Z0], [X1, Y0, Z0], [X1, Y0, Z1], [X0, Y0, Z1], [X0, Y1, Z1]]), 1.8) + L(D([[X0, Y1, Z1], [X1, Y1, Z1], [X1, Y0, Z1]], true) + D([[X1, Y1, Z1], [X1, Y1, Z0]], true), 1.2);
+        s += L(D([[X0, Y1, Z1 - .1], [X1, Y1, Z1 - .1], [X1, Y0, Z1 - .1]], true), 1.6, GOLD[0]) + L(D([[X0, Y1, Z0 + .08], [X1, Y1, Z0 + .08], [X1, Y0, Z0 + .08]], true), 1.6, GOLD[0]);
+        /* the handle out of the near end */
+        s += rod(D([[X0, Y0 + .3, 1.12], [X0 - .55, Y0 + .3, 1.12], [X0 - .55, Y1 - .3, 1.12], [X0, Y1 - .3, 1.12]], true), 1.2, "#D9DFE5");
+        /* the glass case: its back panes, the popcorn piled in it, the kettle hanging up top, the front panes and the frame */
+        var a = .92, b = 2.68, c = 1.1, d = 2.15, zb = Z1, zt = 2.62;
+        s += F(D([[a, c, zb], [b, c, zb], [b, c, zt], [a, c, zt]]), n ? "#E8946A" : "#E8735E") + F(D([[a, c, zb], [a, d, zb], [a, d, zt], [a, c, zt]]), n ? "#D9845E" : "#D45E4C");
+        s += L(D([[a, c, zb + .55], [b, c, zb + .55]], true) + D([[a, c, zb + .55], [a, d, zb + .55]], true), 1, GOLD[0], .8);
+        var R = T.rng(17), pile = [];
+        for (var xx = a + .1; xx < b - .05; xx += .17) for (var yy = c + .1; yy < d - .05; yy += .19){ var hh = .12 + .14 * Math.sin((xx - a) / (b - a) * Math.PI) + R() * .06; pile.push([xx + (R() - .5) * .06, yy + (R() - .5) * .06, zb + hh * R()]); pile.push([xx, yy, zb + hh]); }
+        s += cornPile(pile.sort(function(m1, m2){ return m1[0] + m1[1] + m1[2] * .5 - (m2[0] + m2[1] + m2[2] * .5); }).map(function(t){ return P(t[0], t[1], t[2]); }));
+        /* the kettle on its rod, tipped a little, popcorn spilling */
+        var kt = P(1.8, 1.62, 2.36);
+        s += L("M" + m(kt[0] - 7, kt[1] - 7.4) + " L" + m(kt[0] + 7, kt[1] - 3.4), 1.4, "#8E98A3");
+        s += '<g transform="translate(' + m(kt[0], kt[1]) + ') rotate(18)">' + FO("M-5 -3.6 L-4.2 3 Q0 5 4.2 3 L5 -3.6 Z", "#D9DFE5", 1.2) + ell(0, -3.6, 5, 1.6, "#A9B3BE", 1) + F("M2 -3 L4.2 3 Q3 4 2 4.2 Z", "#A9B3BE") + L("M-5 -2.4 h-2.2", 1.4) + "</g>";
+        s += cornPile([[kt[0] + 6, kt[1] + 2], [kt[0] + 7.4, kt[1] + 5.4]]);
+        s += F(D([[a, d, zb], [b, d, zb], [b, d, zt], [a, d, zt]]), "#DDF3FF", .2) + F(D([[b, c, zb], [b, d, zb], [b, d, zt], [b, c, zt]]), "#DDF3FF", .26);
+        if (!n) s += L(D([[a + .18, d, zb + .55], [a + .42, d, zb + .95]], true) + D([[b, c + .2, zb + .5], [b, c + .38, zb + .85]], true), 1.2, "#FFFFFF", .75);
+        [[a, d], [b, d], [b, c]].forEach(function(t){ s += rod(D([[t[0], t[1], zb], [t[0], t[1], zt]], true), 1.1, RED[0]); });
+        s += L(D([[a, d, zt], [b, d, zt], [b, c, zt]], true), 1.6);
+        /* the roof: a red slab, a scalloped valance, a gold finial */
+        s += box(a - .1, c - .1, zt, b - a + .2, d - c + .2, .14, { top: sn ? "#FFFFFF" : RED[0], left: RED[0], right: RED[1] }, { sw: 1.5, si: .9 });
+        for (i = 0; i < 6; i++){ var A = P(a - .1 + i * (b - a + .2) / 6, d + .1, zt), B = P(a - .1 + (i + 1) * (b - a + .2) / 6, d + .1, zt); s += FO("M" + m(A[0], A[1]) + " L" + m(B[0], B[1]) + " Q" + m((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + 4) + " " + m(A[0], A[1]) + " Z", i % 2 ? WHT : RED[0], .8); }
+        for (i = 0; i < 4; i++){ var A2 = P(b + .1, c - .1 + i * (d - c + .2) / 4, zt), B2 = P(b + .1, c - .1 + (i + 1) * (d - c + .2) / 4, zt); s += FO("M" + m(A2[0], A2[1]) + " L" + m(B2[0], B2[1]) + " Q" + m((A2[0] + B2[0]) / 2, (A2[1] + B2[1]) / 2 + 4) + " " + m(A2[0], A2[1]) + " Z", i % 2 ? "#E3DCCB" : RED[1], .8); }
+        q = P((a + b) / 2, (c + d) / 2, zt + .14); s += L("M" + m(q[0], q[1]) + " v-4", 1.6) + circ(q[0], q[1] - 5.4, 2.2, GOLD[0], 1) + circ(q[0] - .7, q[1] - 6.1, .6, "#FFFFFF");
+        /* the front wheel last */
+        s += wheel(Y1 + .08, 1.55, .6, .6, RED[0]);
+        return s;
+      },
+      lights: function(){ var q = P(1.8, 1.62, 2.0); return T.glowAt(q[0], q[1], 12); },
+      bits: function(){
+        var top = P(1.8, 1.62, 3.0), s = "";
+        [[-12, -6], [-6, -14], [0, -20], [7, -12], [13, -4], [-15, -16], [4, -26], [11, -22], [-3, -8]].forEach(function(t, i){ s += corn(top[0] + t[0], top[1] + t[1]); });
+        s += L("M" + m(top[0] - 9, top[1] - 24) + " l-2 -2 M" + m(top[0] + 15, top[1] - 14) + " l2.4 -1.2 M" + m(top[0] - 18, top[1] - 6) + " l-2.6 .4", 1.2);
+        return s;
+      }
+    },
+    "batting-cage": {
+      note: "A netted batting cage: home plate and the batter's boxes at one end, a little pitching machine at the other", spot: [3.35, 3.45],
+      egg: { n: "The batting cage", does: "the machine's wheel spins, a ball shoots out and is hit away over the net", say: "Crack! That one's gone. Good swing. Now a good brush: two minutes, all the way round." }, anim: "tp-pop 2.4s",
+      move: { ".tp-spin": "tp-spin .45s linear 4" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, C = CAGE, s = ell.apply(null, P(1.75, 1.6, 0).concat([30, 11, "#1B2A3A", 0, .1])), i, q;
+        var frame = n ? "#2E5546" : "#2F6B47";
+        /* the back nets, seen through the near ones */
+        s += cageNet("y", C.c, C.a, C.b, 0, C.h, .55, .2) + cageNet("x", C.a, C.c, C.d, 0, C.h, .55, .2);
+        s += rod(D([[C.a, C.c, 0], [C.a, C.c, C.h]], true), 1.2, frame);
+        /* the floor: a turf mat and a dirt box at the batter's end, home plate, the boxes in chalk */
+        s += F(D([[C.a, C.c, 0], [C.b, C.c, 0], [C.b, C.d, 0], [C.a, C.d, 0]]), sn ? "#E8F0F8" : n ? "#3E7446" : "#5FA650");
+        if (!sn) s += F(D([[2.2, C.c, 0], [C.b, C.c, 0], [C.b, C.d, 0], [2.2, C.d, 0]]), n ? "#8E6E50" : "#D2A06A") + L(D([[1.2, 1.58, 0], [2.2, 1.58, 0]], true), 3, n ? "#4A8452" : "#77BC63", .8);
+        var pl = [[2.56, 1.36, 0], [2.56, 1.8, 0], [2.78, 1.8, 0], [3.0, 1.58, 0], [2.78, 1.36, 0]];
+        s += FO(D(pl.map(function(t){ return [t[0], t[1], -.06]; })), "#C9CFD6", .8) + FO(D(pl), "#FFFFFF", 1);
+        s += L(D([[2.38, .98, 0], [3.08, .98, 0], [3.08, 1.24, 0], [2.38, 1.24, 0]]) + D([[2.38, 1.92, 0], [3.08, 1.92, 0], [3.08, 2.18, 0], [2.38, 2.18, 0]]), .9, "#FFFFFF", .85);
+        /* the pitching machine: a tripod, the head, its big wheel, a hopper of balls, the chute */
+        var ft = P(PM.x, PM.y, 0), hd = P(PM.x, PM.y, PM.z - .2);
+        var tri = "M" + m(ft[0] - 6, ft[1] + 1.4) + " L" + m(hd[0], hd[1]) + " L" + m(ft[0] + 5, ft[1] + 2.6) + " M" + m(hd[0], hd[1]) + " L" + m(ft[0] + .6, ft[1] - 2.4);
+        s += L(tri, 2.6) + L(tri, 1.1, "#A9B3BE");
+        s += box(PM.x - .25, PM.y - .2, PM.z - .2, .5, .5, .42, { top: "#F27A5E", left: RED[0], right: RED[1] }, { sw: 1.3, si: .8 });
+        s += machineWheel();
+        s += rod(D([[PM.x + .25, PM.y + .05, PM.z + .04], [PM.x + .62, PM.y + .05, PM.z]], true), 1.6, "#8E98A3");
+        s += cyl(PM.x, PM.y, PM.z + .22, .2, PM.z + .62, .3, "#E3E7EB", STEEL[0], "#3B3644", { sw: 1.2, si: .8 });
+        q = P(PM.x, PM.y, PM.z + .62); s += ball(q[0] - 1.4, q[1] - .4, 1.5, .6) + ball(q[0] + 1.6, q[1] - .2, 1.5, .6);
+        /* a bat leaning in the far corner by the plate */
+        var b0 = P(C.b - .12, C.c + .18, 0), b1 = P(C.b - .12, C.c + .18, 1.5);
+        s += rod("M" + m(b0[0], b0[1]) + " L" + m(b1[0] - 2, b1[1]), 1.2, K.woodLight) + rod("M" + m(b0[0] - 1, b0[1] - 9) + " L" + m(b1[0] - 2, b1[1]), 2.6, K.woodLight);
+        /* the roof net, the near nets, and the frame */
+        s += cageNet("z", C.h, C.a, C.b, C.c, C.d, .32, .3);
+        s += cageNet("y", C.d, C.a, C.b, 0, C.h, .24, .3) + cageNet("x", C.b, C.c, C.d, 0, C.h, .26, .3);
+        [[C.a, C.d], [C.b, C.c], [1.75, C.c], [1.75, C.d], [C.b, C.d]].forEach(function(t){ s += rod(D([[t[0], t[1], 0], [t[0], t[1], C.h]], true), 1.2, frame); });
+        s += rod(D([[C.a, C.c, C.h], [C.b, C.c, C.h], [C.b, C.d, C.h], [C.a, C.d, C.h], [C.a, C.c, C.h]], true) + D([[1.75, C.c, C.h], [1.75, C.d, C.h]], true), 1.2, frame);
+        if (sn) s += L(D([[C.a, C.d, C.h + .04], [C.b, C.d, C.h + .04], [C.b, C.c, C.h + .04]], true), 2, "#FFFFFF");
+        /* a lamp on the far corner post */
+        q = P(C.b, C.c, C.h); s += L("M" + m(q[0], q[1]) + " v-6 h-4", 1.4) + FO("M" + m(q[0] - 7, q[1] - 6) + " h6 l-1 3 h-4 z", n ? K.lit : "#FFE9A8", .9);
+        return s;
+      },
+      lights: function(){ var q = P(CAGE.b, CAGE.c, CAGE.h); return T.glowAt(q[0] - 4, q[1] - 3, 9) + T.glowAt.apply(null, P(2.7, 1.6, .2).concat([10])); },
+      bits: function(){
+        var m0 = P(PM.x + .62, PM.y + .05, PM.z), pt = P(2.6, 1.58, .9), s = "";
+        /* the pitch: speed lines from the machine to the plate */
+        s += L("M" + m(m0[0] + 2, m0[1] + 1) + " L" + m(pt[0] - 4, pt[1] - .6), 1.2, "#FFFFFF", .9) + L("M" + m(m0[0] + 4, m0[1] + 3) + " L" + m(pt[0] - 8, pt[1] + 1.4), .9, "#FFFFFF", .7);
+        /* the swing: a bat at the plate and its arc */
+        s += '<g transform="translate(' + m(pt[0] + 3, pt[1] + 3) + ') rotate(-62)">' + FO("M0 -1.2 L10 -1.4 Q16 -2.8 20 -2.4 Q21.6 0 20 2.4 Q16 2.8 10 1.4 L0 1.2 Z", K.woodLight, 1.1) + circ(-.6, 0, 1.4, K.woodLight, .8) + "</g>";
+        s += L("M" + m(pt[0] - 6, pt[1] + 6) + " Q" + m(pt[0] - 10, pt[1] - 10) + " " + m(pt[0] + 8, pt[1] - 18), 1.6, "#FFFFFF", .8);
+        /* the crack, and the ball sailing off over the net */
+        s += T.dmStar(pt[0] - 3, pt[1] - 4, 5, "#FFE27A", "");
+        var out = [pt[0] + 2, pt[1] - 10];
+        s += L("M" + m(out[0], out[1]) + " Q" + m(out[0] + 14, out[1] - 26) + " " + m(out[0] + 34, out[1] - 30), 1.4, "#FFFFFF", .9).replace("/>", ' stroke-dasharray="2.4 2.4"/>');
+        return s + ball(out[0] + 36, out[1] - 30, 2.6, .8) + L("M" + m(out[0] + 40, out[1] - 34) + " l3 -2 M" + m(out[0] + 41, out[1] - 29) + " l3.6 .4", 1.1);
+      }
+    },
+    "scoreboard": {
+      note: "An old green scoreboard on short legs: blank inning tiles, rows of bulbs, a bulb panel, a clock and two pennants on top", spot: [3.3, 3.45],
+      egg: { n: "The old scoreboard", does: "its bulbs light up a tooth and little fireworks go up", say: "Home run! The whole board lit up for it. A grand slam for your gums is two minutes, twice a day." }, anim: "tp-pop 2.8s",
+      draw: function(o){
+        var n = o.night, sn = o.snow, B = SB, s = ell.apply(null, P(1.85, 1.9, 0).concat([30, 9, "#1B2A3A", 0, .1])), i, q;
+        var gr = n ? ["#285A3E", "#1F4630", "#17351F"] : [WALLG[0], WALLG[1], "#1E4630"];
+        /* the legs and their braces, back ones first */
+        var legs = [.45, 1.8, 3.15], ly = B.y - B.d / 2;
+        legs.forEach(function(x){ s += box(x - .1, ly - .1, 0, .2, .2, .12, { top: "#D9DFE5", left: K.stone, right: K.stoneShade }, { sw: 1, si: .6 }) + rod(D([[x, ly, .1], [x, ly, B.z0]], true), 1.4, gr[1]); });
+        for (i = 0; i < 2; i++){ var xa = legs[i], xb = legs[i + 1]; s += L(D([[xa, ly + .05, .12], [xb, ly + .05, B.z0 - .04]], true) + D([[xb, ly + .05, .12], [xa, ly + .05, B.z0 - .04]], true), 1.1, gr[2]); }
+        /* the board */
+        s += box(B.a, B.y - B.d, B.z0, B.b - B.a, B.d, B.z1 - B.z0, { top: sn ? "#FFFFFF" : gr[1], left: gr[0], right: gr[2] });
+        var fy = function(a, b, c, d){ return D(onY(B.y, rectUV(a, b, c, d))); };
+        s += L(fy(B.a + .08, B.b - .08, B.z0 + .08, B.z1 - .08), 1, "#F4ECD8", .9);
+        /* the line score: two rows of blank tiles, a colored chip for each side */
+        var tiles = "";
+        for (var r = 0; r < 2; r++){
+          var v1 = 1.84 - r * .3, v0 = v1 - .23;
+          s += FO(fy(.32, .48, v0 + .04, v1 - .04), r ? NAVY[0] : RED[0], .7);
+          for (i = 0; i < 8; i++) tiles += fy(.58 + i * .21, .58 + i * .21 + .17, v0, v1);
+        }
+        s += F(tiles, n ? "#10261A" : "#173A26") + L(tiles, .55, "#F4ECD8", .7);
+        /* the bulbs: a marquee row along the top, the count's three groups, the panel on the right */
+        sbBulbs().forEach(function(t){ q = P(t[0], B.y + .01, t[1]); s += circ(q[0], q[1], t[2] === 0 ? .85 : 1.05, ["#3E4A3A", "#E8DFA8", "#6E9E6A", "#B5A15A", "#B0645A"][t[2]], .45); });
+        s += L(fy(2.42, 3.34, .7, 1.79), .8, "#F4ECD8", .8);
+        /* the cornice, two pennants, the clock */
+        s += box(B.a - .08, B.y - B.d - .06, B.z1, B.b - B.a + .16, B.d + .12, .14, { top: sn ? "#FFFFFF" : CREAM[0], left: CREAM[0], right: CREAM[1] }, { sw: 1.3, si: .8 });
+        s += pennant(P(B.a + .12, B.y - .1, B.z1 + .14), RED[0], WHT, 9) + pennant(P(B.b - .3, B.y - .1, B.z1 + .14), NAVY[0], GOLD[0], 9);
+        var ck = [1.8, B.y + .02, B.z1 + .5];
+        s += FO(D(ring("y", B.y - .12, ck[0], ck[2], .42, 20, 180, 360).concat(ring("y", B.y - .12, ck[0], ck[2] - .2, .42, 2, 0, 0))), CREAM[1], 1) ;
+        s += FO(D(ring("y", ck[1], ck[0], ck[2], .36, 24)), gr[0], 1.3) + FO(D(ring("y", ck[1] + .01, ck[0], ck[2], .28, 24)), "#FFFDF6", .9);
+        var tk = ""; for (i = 0; i < 12; i++){ var ta = i / 12 * Math.PI * 2, r1 = i % 3 ? .24 : .2; tk += D([[ck[0] + Math.cos(ta) * r1, ck[1] + .02, ck[2] + Math.sin(ta) * r1], [ck[0] + Math.cos(ta) * .26, ck[1] + .02, ck[2] + Math.sin(ta) * .26]], true); }
+        s += L(tk, .6) + L(D([[ck[0], ck[1] + .02, ck[2]], [ck[0], ck[1] + .02, ck[2] + .18]], true) + D([[ck[0], ck[1] + .02, ck[2]], [ck[0] + .13, ck[1] + .02, ck[2] - .04]], true), 1.1);
+        if (sn) s += F(D(ring("y", ck[1], ck[0], ck[2], .38, 10, 30, 150).concat(ring("y", ck[1], ck[0], ck[2], .3, 10, 150, 30))), "#FFFFFF");
+        return s;
+      },
+      lights: function(){ var q = P(2.88, SB.y, 1.25), r = P(1.4, SB.y, 1.98); return T.glowAt(q[0], q[1], 9) + T.glowAt(r[0], r[1], 9); },
+      bits: function(){
+        var s = "", B = SB, q;
+        /* every bulb on, and the panel lights up a tooth */
+        sbBulbs().forEach(function(t, k){
+          if (t[2] === 0 && SB_TOOTH[t[4] < 7 ? 6 - t[4] : 0].charAt(t[3]) !== "#") return;
+          q = P(t[0], B.y + .01, t[1]);
+          s += '<circle class="tp-twinkle" cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="' + (t[2] === 0 ? "1.05" : "1.25") + '" fill="' + (t[2] === 0 ? "#FFFFFF" : ["", "#FFF3B0", "#9DF08A", "#FFD23F", "#FF8A7A"][t[2]]) + '" stroke="' + INK + '" stroke-width=".4" style="animation-duration:.5s;animation-delay:' + f(-(k % 3) * .17) + 's"/>';
+        });
+        /* fireworks over the board */
+        var c0 = P(1.8, B.y, B.z1 + 1.2);
+        [[-20, -10, "#FF8A7A", 7], [2, -22, "#FFE27A", 8.4], [22, -8, "#8FD3F5", 6.4]].forEach(function(t, k){
+          var cx = c0[0] + t[0], cy = c0[1] + t[1], d = "";
+          for (var i = 0; i < 10; i++){ var a = i / 10 * Math.PI * 2; d += "M" + m(cx + Math.cos(a) * t[3] * .35, cy + Math.sin(a) * t[3] * .35) + " L" + m(cx + Math.cos(a) * t[3], cy + Math.sin(a) * t[3]); }
+          s += L("M" + m(cx - t[0] * .2, c0[1] + 8) + " Q" + m(cx - t[0] * .1, cy + 10) + " " + m(cx, cy + 2), 1, "#FFFFFF", .7);
+          s += '<g class="tp-twinkle" style="animation-duration:.7s;animation-delay:' + f(-k * .23) + 's">' + L(d, 1.6, t[2]) + circ(cx, cy, 1.3, "#FFFFFF", .5) + "</g>";
+        });
+        return s;
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  var ln = function(d, col, w, op){ return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (op ? ' opacity="' + op + '"' : "") + "/>"; };
+  var HEM = "Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 100 157 Q80 156 65 143 Q60 132 53.4 131 Q50.4 121 50.6 110";
+  /* a ball cap, front on: its crown in six panels, a button on top, the bill toward us; logo goes on the front panel */
+  function cap(c, logo){
+    return p("M54 54 C48 24 70 6 100 6 C130 6 152 24 146 54 Q100 44 54 54 Z", c.c) +
+      '<path d="M100 6 C112 6 126 10 136 20 C146 30 148 42 146 54 Q124 48 112 47 C116 34 114 18 100 6 Z" fill="' + c.s + '"/>' +
+      ln("M100 7 C88 18 84 32 86 46 M100 7 C112 18 116 32 114 46 M100 7 C76 12 62 28 60 52 M100 7 C124 12 138 28 140 52", INK, 1.6, .7) +
+      p("M54 54 C48 24 70 6 100 6 C130 6 152 24 146 54 Q100 44 54 54 Z", "none") +
+      '<circle cx="72" cy="30" r="1.6" fill="' + c.s + '" stroke="' + INK + '" stroke-width="1"/><circle cx="128" cy="30" r="1.6" fill="' + c.s + '" stroke="' + INK + '" stroke-width="1"/>' +
+      (logo || "") +
+      /* the bill: its top, its rim, the shade under it */
+      p("M50 56 Q100 44 150 56 Q156 60 152 64 Q100 78 48 64 Q44 60 50 56 Z", c.c) + '<path d="M48 64 Q100 78 152 64 Q150 68 146 68 Q100 80 54 68 Q50 68 48 64 Z" fill="' + c.u + '" ' + O2 + "/>" +
+      ln("M56 59 Q100 49 144 59", c.p || INK, c.p ? 1.8 : 1, c.p ? 0 : .45) +
+      '<circle cx="100" cy="5.4" r="4.6" fill="' + c.b + '" ' + O2 + "/>" +
+      ln("M64 40 C64 26 76 14 92 11", "#FFFFFF", 3.2, .55) + ln("M60 58 Q76 53 92 51.6", "#FFFFFF", 1.8, .5);
+  }
+  var sleeves = function(col){ return p("M57 101 C50 99 43 100 38.6 105 L43.6 123 C48 120 52 118 57 118 Z", col, O3) + p("M143 101 C150 99 157 100 161.4 105 L156.4 123 C152 120 148 118 143 118 Z", col, O3); };
+  /* the jersey's pinstripes, kept inside its outline: each runs from the neckline to the hem at its x */
+  var hemY = function(x){
+    var pts = [[50.6, 110], [53.4, 131], [65, 143], [80, 152.6], [100, 157], [120, 152.6], [135, 143], [146.6, 131], [149.4, 110]], i;
+    for (i = 0; i < pts.length - 1; i++) if (x >= pts[i][0] && x <= pts[i + 1][0]){ var t = (x - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); return pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t; }
+    return 110;
+  };
+  var neckY = function(x){ var t = (x - 50.6) / 98.8; return 110 + 28 * t * (1 - t); };
+  var stripes = function(){ var d = ""; for (var x = 56; x < 146; x += 7) if (Math.abs(x - 100) > 2.4) d += "M" + f(x) + " " + f(neckY(x) + 2.2) + " V" + f(hemY(x) - 2.2); return ln(d, NAVY[0], 1.1, .8); };
+  var outfits = {
+    "baseball-cap": {
+      note: "A red ball cap with a button on top and a little white tooth on the front",
+      top: cap({ c: RED[0], s: RED[1], u: "#8E2A24", b: RED[0] }, T.tinyTooth(100, 32, 1.45, "#FFFFFF")),
+      say: ["Cap on. Batter up, plaque down.", "Root, root, root for the home team. Roots matter to a tooth.", "Two minutes of brushing: that's my warm-up swing."]
+    },
+    "catchers-mitt": {
+      note: "A big round leather catcher's mitt on his hand, a ball in the pocket",
+      face: /* the cuff round his wrist, the mitt's thick round pad and its thumb, the laces round the rim, the web, the pocket */
+        '<g transform="translate(171 105) scale(.9) translate(-176 -106)">' +
+        p("M146 112 C148 104 156 102 160 106 L162 124 C156 128 148 124 146 118 Z", LEATHER[1], O3) +
+        p("M158 128 C144 120 142 96 156 84 C170 72 194 76 200 96 C206 116 194 136 176 138 C168 139 162 134 158 128 Z", LEATHER[0], O3) +
+        '<path d="M176 138 C194 136 206 116 200 96 C198 90 195 86 191 83 C198 96 198 116 188 128 C184 133 180 136 176 138 Z" fill="' + LEATHER[1] + '"/>' +
+        p("M158 128 C150 122 146 110 150 100 C154 106 160 110 166 112 C164 118 162 124 158 128 Z", LEATHER[1], O2) +
+        ln("M152 98 L160 92 M151 104 L161 97 M153 109 L163 103 M154 93 L162 101 M151 99 L160 107", LEATHER[2], 1.4, .95) +
+        ln("M154 92 C162 80 180 76 192 86 M198 100 C200 112 196 124 186 132", LEATHER[2], 2.2, .9) +
+        ln("M157 88 l-2 -2.4 M164 82 l-1 -2.8 M172 79 l0 -2.8 M180 79 l1 -2.8 M188 82 l2 -2.4 M196 106 l2.8 0 M196 116 l2.6 1 M192 125 l2.2 1.8", INK, 1.2, .8) +
+        '<ellipse cx="179" cy="106" rx="14" ry="13" fill="' + LEATHER[2] + '" ' + O2 + "/>" +
+        '<path d="M167 100 Q179 90 191 100" fill="none" stroke="' + LEATHER[1] + '" stroke-width="1.6" opacity=".8"/>' +
+        ball(179, 107, 8.6, 2) + ln("M158 92 C160 87 164 83 169 81", "#FFFFFF", 2.4, .5) +
+        '<circle cx="152" cy="116" r="4" fill="' + LEATHER[2] + '" stroke="' + INK + '" stroke-width="1.2"/>' + T.tinyTooth(152, 116.4, .6, "#FFFFFF") + "</g>",
+      say: ["Pop! Right in the pocket.", "I catch fastballs, never with my teeth. Mouthguards on, everyone.", "Good catch! Like catching a cavity early."]
+    },
+    "pinstripes": {
+      note: "A white pinstripe jersey with a tooth patch, a navy cap and a bat on his shoulder",
+      back: '<g transform="translate(167 127) rotate(17)">' + p("M-1.7 0 L-2 -40 Q-4.8 -64 -5 -84 Q-5 -91 0 -91 Q5 -91 5 -84 Q4.8 -64 2 -40 L1.7 0 Z", "#E2B887", O3) +
+        '<path d="M2 -42 Q4.4 -64 4.6 -84 Q4.4 -89 1.6 -90 Q2.6 -64 .6 -42 Z" fill="#C49364"/>' + ln("M-2.6 -60 Q-3.4 -72 -3.2 -82", "#FFFFFF", 1.6, .6) +
+        '<ellipse cx="0" cy="1" rx="4" ry="2.4" fill="#C49364" ' + O2 + '/><path d="M-1.9 -4 H1.9 M-1.9 -8 H1.9 M-2 -12 H2" stroke="' + INK + '" stroke-width="1.1" opacity=".55"/></g>',
+      face: sleeves(WHT) + ln("M45 105 L48 120 M50 103 L52 119 M155 105 L152 120 M150 103 L148 119", NAVY[0], 1, .7) + ln("M41.6 108.6 L45.6 121.4 M158.4 108.6 L154.4 121.4", NAVY[0], 2.2) +
+        p("M50.6 110 Q100 124 149.4 110 " + HEM + " Z", WHT, O3) + '<path d="M118 120 Q134 118 149.4 110 Q149.6 121 146.6 131 Q140 132 135 143 Q126 151 116 155 Z" fill="#E9E4DA"/>' +
+        '<path d="M50.6 110 Q100 124 149.4 110 ' + HEM + ' Z" fill="none" ' + O3 + "/>" + stripes() +
+        ln("M53 111.4 Q100 126.4 147 111.4", NAVY[0], 2.4) + ln("M100 118 V156", NAVY[0], 2) +
+        [125, 134, 143, 151].map(function(y){ return '<circle cx="103.4" cy="' + y + '" r="1.5" fill="#FFFFFF" stroke="' + INK + '" stroke-width=".9"/>'; }).join("") +
+        '<circle cx="76" cy="132" r="8" fill="' + NAVY[0] + '" ' + O2 + "/>" + T.tinyTooth(76, 132.4, 1.15, "#FFFFFF"),
+      top: cap({ c: NAVY[0], s: NAVY[1], u: "#141C36", b: RED[0], p: "#FFFFFF" }, T.tinyTooth(100, 32, 1.3, "#FFFFFF")),
+      say: ["Pinstripes on. Batting cleanup, and cleanup is my favorite.", "Swing, then rinse. Every pitch.", "Step up to the plate, and keep the plaque off yours."]
+    }
+  };
+
+  return { k: "ballpark", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the egypt set: tools/figures/site/packs/egypt.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, D2 = T.D2, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK;
+  var lumps = T.lumps, rng = T.rng, seg = T.seg, onY = T.onY, onX = T.onX, rectUV = T.rectUV;
+  var p = T.p, O2 = T.O2, O3 = T.O3, O4 = T.O4;
+  function hex(c){ return [1, 3, 5].map(function(i){ return parseInt(c.substr(i, 2), 16); }); }
+  function mix(a, b, t){ var x = hex(a), y = hex(b); return "#" + x.map(function(v, i){ return ("0" + Math.round(v + (y[i] - v) * t).toString(16)).slice(-2); }).join(""); }
+  function op(s, a){ return s.replace("/>", ' opacity="' + a + '"/>'); }
+  /* a stroke in a color with an ink edge */
+  function inked(d, w, c, e){ return L(d, w + (e || 2.2)) + L(d, w, c); }
+  /* outline-then-fill: every shape stroked in ink first, then filled on top, so a figure of overlapping parts has one
+     outline round the outside (shapes: [d, fill] for areas, [d, color, width] for strokes) */
+  function sil(shapes, ink, sw){
+    var a = "", b = "";
+    shapes.forEach(function(q){
+      if (q[2]){ a += L(q[0], q[2] + sw * 2, ink); b += L(q[0], q[2], q[1]); }
+      else { a += '<path d="' + q[0] + '" fill="' + ink + '" stroke="' + ink + '" stroke-width="' + f(sw * 2) + '"/>'; b += F(q[0], q[1]); }
+    });
+    return a + b;
+  }
+  function S2(q){ return f(q[0]) + " " + f(q[1]); }
+  /* a scalloped edge in screen space from a to b (the lower edge of a cap of snow), as path segments */
+  function scallop(a, b, n){
+    var d = "";
+    for (var k = 1; k <= n; k++){ var t = k / n, tm = (k - .5) / n; d += " Q" + f(a[0] + (b[0] - a[0]) * tm) + " " + f(a[1] + (b[1] - a[1]) * tm + (k % 2 ? 4.2 : 2.6)) + " " + f(a[0] + (b[0] - a[0]) * t) + " " + f(a[1] + (b[1] - a[1]) * t); }
+    return d;
+  }
+
+  var TURQ = ["#2FB5B0", "#1F8F8C", "#8FE0DA"], LAPIS = ["#2F5FB0", "#234A8C", "#5E8AD6"], RED = ["#D9483B", "#B5382E", "#F0705E"], GOLD = [K.gold, K.goldShade, K.goldLight];
+  var STONE = { c: "#F6E6B8", s: "#D9BD84", top: "#FCF2D4", d: "#B9975C" };
+  var SNOWG = ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"];
+  var PALM = ["#74B052", "#4F9040", "#3A7434"], NPALM = ["#3F7052", "#2F5A44", "#244A38"], SPALM = ["#F4F8FB", "#DCE8F2", "#B9CCDD"];
+  function fronds(o){ return o.snow ? SPALM : o.night ? NPALM : PALM; }
+
+  /* ------------------------------------------------------------------ plants and props ------------------------------ */
+  /* one palm frond in screen space: from (x, y) out along a (radians), len long, arching up and drooping at its tip */
+  function frond(x, y, a, len, w, droop, fill, rib, sw){
+    var ca = Math.cos(a), sa = Math.sin(a), tx = x + ca * len, ty = y + sa * len + droop, mx = x + ca * len * .5, my = y + sa * len * .5 - len * .26;
+    var d = "M" + f(x) + " " + f(y) + " Q" + f(mx) + " " + f(my) + " " + f(tx) + " " + f(ty) + " Q" + f(mx + ca * .6) + " " + f(my + w) + " " + f(x) + " " + f(y) + " Z";
+    return FO(d, fill, sw) + L("M" + f(x) + " " + f(y) + " Q" + f(mx) + " " + f(my + w * .45) + " " + f(tx) + " " + f(ty), .7, rib, .8);
+  }
+  /* a date palm in screen space: foot at (x, y), h tall, its top leaning lean to the side, k its size; sway: the crown
+     moves in the wind (the tree spot's only) */
+  function datePalm(x, y, h, lean, k, o, sway){
+    var c = fronds(o), wood = o.night ? "#7A6048" : "#B98A5A", ring = o.night ? "#54402E" : "#8A6238", tx = x + lean, ty = y - h, qx = x + lean * .15, qy = y - h * .6, i;
+    var tr = "M" + f(x) + " " + f(y) + " Q" + f(qx) + " " + f(qy) + " " + f(tx) + " " + f(ty), s = L(tr, 5 * k + 2.4) + L(tr, 5 * k, wood), rg = "";
+    for (i = 1; i < 8; i++){ var t = i / 8, bx = (1 - t) * (1 - t) * x + 2 * t * (1 - t) * qx + t * t * tx, by = (1 - t) * (1 - t) * y + 2 * t * (1 - t) * qy + t * t * ty; rg += "M" + f(bx - 2.5 * k) + " " + f(by + .8) + " q" + f(2.5 * k) + " " + f(-1.8) + " " + f(5 * k) + " 0 "; }
+    s += L(rg, .9, ring) + FO("M" + f(x - 3.6 * k) + " " + f(y + .6) + " q" + f(3.6 * k) + " " + f(-3.4 * k) + " " + f(7.2 * k) + " 0 q" + f(-3.6 * k) + " 1.6 " + f(-7.2 * k) + " 0 z", wood, 1.1);
+    var cr = "", R = 17 * k;
+    [[-166, .82, .62, 1], [-14, .82, .62, 1], [-178, 1, .5, 0], [-2, 1, .5, 0], [-150, 1.05, .24, 1], [-30, 1.05, .24, 1], [-122, .98, .06, 0], [-58, .98, .06, 0], [-90, .86, 0, 1]].forEach(function(q){
+      cr += frond(tx, ty, q[0] * Math.PI / 180, R * q[1], 4.2 * k, R * q[2], c[q[3]], c[2], 1.1);
+    });
+    /* bunches of dates under the crown (none in the snow) */
+    var dt = "";
+    if (!o.snow) [[-3.4, 2.4], [3, 3]].forEach(function(q){ dt += L("M" + f(tx) + " " + f(ty) + " l" + f(q[0] * k) + " " + f(q[1] * k), 1) + FO("M" + f(tx + (q[0] - 2) * k) + " " + f(ty + q[1] * k) + " q" + f(-.6 * k) + " " + f(5 * k) + " " + f(2 * k) + " " + f(6.4 * k) + " q" + f(2.6 * k) + " " + f(-1.4 * k) + " " + f(2 * k) + " " + f(-6.4 * k) + " z", o.night ? "#9A6A3E" : "#D98A3A", .9); });
+    return s + dt + (sway ? G("tp-fronds", cr) : cr) + circ(tx, ty, 2.2 * k, wood, 1);
+  }
+  /* a clump of papyrus in screen space: tall stems, each with a fan of fine rays at its top */
+  function papyrus(x, y, k, o, seed){
+    var R = rng(seed || 3), st = o.snow ? "#A9C4B0" : o.night ? "#3E6E4E" : "#5E9E4A", fan = o.snow ? "#F4F8FB" : o.night ? "#7A9A5E" : "#B9CC5E", s = "", stems = "", fans = "";
+    [[-5, 16, -3], [-2, 22, -1], [1.4, 18, 2], [4.6, 13, 4], [-7.4, 11, -5]].forEach(function(q){
+      var h = q[1] * k * (.9 + R() * .2), bx = x + q[0] * k, tx = bx + q[2] * k, ty = y - h;
+      stems += "M" + f(bx) + " " + f(y) + " Q" + f(bx + q[2] * k * .3) + " " + f(y - h * .6) + " " + f(tx) + " " + f(ty) + " ";
+      for (var i = 0; i < 7; i++){ var a = (-170 + i * 26.6) * Math.PI / 180; fans += "M" + f(tx) + " " + f(ty) + " l" + f(Math.cos(a) * 4.6 * k) + " " + f(Math.sin(a) * 4.2 * k - 1) + " "; }
+    });
+    s += L(stems, 2.4 * k + .6) + L(fans, 1.9 * k + .5) + L(stems, 1.3 * k, st) + L(fans, 1 * k, fan);
+    return s;
+  }
+  /* a clay water jar standing on the ground at plot (x, y) */
+  function jar(x, y, k, o){
+    var c = o.night ? ["#A66A4E", "#84503A"] : ["#D9865A", "#B5683F"];
+    return cyl(x, y, 0, .16 * k, .3 * k, .24 * k, c[0], c[1], c[0], { sw: 1.1, si: .6, open: true }) + cyl(x, y, .3 * k, .24 * k, .56 * k, .12 * k, c[0], c[1], "#5E3A2A", { sw: 1.1, si: .6 }) +
+      L(D([[x - .15 * k, y + .2 * k, .32 * k], [x + .2 * k, y + .12 * k, .32 * k]], true), .9, o.night ? "#C9A070" : "#F6DDB0", .9);
+  }
+  /* a sandstone block on the ground: one that was never set into the pyramid */
+  function block(x, y, w, d, h, o){
+    var c = o.snow ? { top: "#FFFFFF", left: "#F1E8CF", right: "#D4C19A" } : o.night ? { top: "#C9B88E", left: "#B5A27A", right: "#94825E" } : { top: STONE.top, left: STONE.c, right: STONE.s };
+    return box(x, y, 0, w, d, h, c, { sw: 1.3, si: .8 }) + L(D([[x + w * .3, y + d, h * .2], [x + w * .5, y + d, h * .55]], true) + D([[x + w, y + d * .4, h * .3], [x + w, y + d * .6, h * .7]], true), .7, INK, .3);
+  }
+  /* a camel standing in screen space, hooves at (x, y), facing left: one hump under a striped saddle cloth */
+  function camel(x, y, k, o){
+    var c = o.night ? ["#A08462", "#7E6648"] : ["#DDB074", "#B98A50"], q = function(a, b){ return f(x + a * k) + " " + f(y + b * k); };
+    var s = sil([
+      ["M" + q(-7, -11.6) + " L" + q(-7.4, 0) + " M" + q(-4.2, -11) + " L" + q(-3.8, 0) + " M" + q(6, -11) + " L" + q(5.6, 0) + " M" + q(8.8, -11.6) + " L" + q(9.4, 0), c[0], 1.9 * k],
+      ["M" + q(-9, -13) + " C" + q(-10, -19) + " " + q(-6, -19) + " " + q(-3, -20) + " C" + q(-1, -27) + " " + q(6, -27) + " " + q(7, -20) + " C" + q(11, -19.6) + " " + q(12.4, -16) + " " + q(11, -12) + " C" + q(7, -9.6) + " " + q(-5, -9.6) + " " + q(-9, -13) + " Z", c[0]],
+      ["M" + q(-8, -15) + " C" + q(-12, -17) + " " + q(-12.6, -24) + " " + q(-13.6, -28), c[0], 3.2 * k],
+      ["M" + q(-12, -31) + " C" + q(-14, -32.4) + " " + q(-18.6, -31) + " " + q(-20.4, -28.6) + " C" + q(-20.8, -26.8) + " " + q(-18, -26.2) + " " + q(-14.6, -26.8) + " C" + q(-12.4, -27.2) + " " + q(-11, -29) + " " + q(-12, -31) + " Z", c[0]],
+      ["M" + q(11.4, -16) + " Q" + q(13.6, -13) + " " + q(13, -8.6), c[0], .9 * k]
+    ], INK, .7);
+    s += L("M" + q(-12.4, -31.4) + " l" + f(.8 * k) + " " + f(-2 * k), 1.6 * k + .8) + L("M" + q(-12.4, -31.4) + " l" + f(.8 * k) + " " + f(-2 * k), 1.2 * k, c[0]);
+    s += F("M" + q(3, -10) + " C" + q(7, -10) + " " + q(10, -11) + " " + q(11, -12) + " C" + q(12, -15) + " " + q(11, -18) + " " + q(8, -19.6) + " C" + q(9, -15) + " " + q(7, -12) + " " + q(3, -10) + " Z", c[1], .7);
+    /* the saddle cloth over the hump, in stripes, with a row of tassels */
+    s += FO("M" + q(-3.6, -19.4) + " Q" + q(2, -27.6) + " " + q(7.4, -19.2) + " L" + q(7, -13) + " L" + q(-3.2, -13.4) + " Z", RED[0], .9) +
+      L("M" + q(-3.4, -17.4) + " Q" + q(2, -24.6) + " " + q(7.2, -17.2), 1.2 * k, GOLD[0]) + L("M" + q(-3.3, -15.2) + " L" + q(7.1, -14.9), 1.2 * k, TURQ[0]) +
+      L("M" + q(-2, -13.2) + " v" + f(1.8 * k) + " M" + q(.6, -13.1) + " v" + f(1.8 * k) + " M" + q(3.2, -13.1) + " v" + f(1.8 * k) + " M" + q(5.8, -13) + " v" + f(1.8 * k), 1 * k, GOLD[0]);
+    s += circ(x - 16.2 * k, y - 29.6 * k, .8 * k, INK) + L("M" + q(-19.8, -27.6) + " q" + f(1.4 * k) + " " + f(.8 * k) + " " + f(3 * k) + " .2", .7) + L("M" + q(-7.4, -1.6) + " h" + f(.01) + " M" + q(-3.8, -1.6) + " h.01 M" + q(5.6, -1.6) + " h.01 M" + q(9.4, -1.6) + " h.01", 1.9 * k, c[1]);
+    return s;
+  }
+
+  /* ------------------------------------------------------------------ the home: a pyramid --------------------------- */
+  /* the pyramid's measures: its base on the plinth (zp), the apex over the middle, cap: where the gold capstone starts */
+  var PY = { x0: 2.55, x1: 8.45, y0: 3.05, y1: 8.7, zp: .35, h: 6.1, cx: 5.5, cy: 5.875, cap: .86 };
+  function pyA(t){ return [PY.x0 + (PY.cx - PY.x0) * t, PY.y1 - (PY.y1 - PY.cy) * t, PY.zp + PY.h * t]; }
+  function pyB(t){ return [PY.x1 - (PY.x1 - PY.cx) * t, PY.y1 - (PY.y1 - PY.cy) * t, PY.zp + PY.h * t]; }
+  function pyC(t){ return [PY.x1 - (PY.x1 - PY.cx) * t, PY.y0 + (PY.cy - PY.y0) * t, PY.zp + PY.h * t]; }
+  /* a point on the front face (turned left) at x, and on the side face (turned right) at y, t of the way up */
+  function pyL(x, t){ return [x, PY.y1 - (PY.y1 - PY.cy) * t, PY.zp + PY.h * t]; }
+  function pyR(y, t){ return [PY.x1 - (PY.x1 - PY.cx) * t, y, PY.zp + PY.h * t]; }
+  function slopeY(z){ return PY.y1 - (PY.y1 - PY.cy) * (z - PY.zp) / PY.h; }
+  var homes = {
+    "pyramid-house": {
+      note: "A sandstone pyramid to live in: a gold capstone, little windows cut into the slopes, and a blue door between two painted columns",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the capstone", paint: "The casing stones' color" },
+      door: [5.5, 9.3], brush: [7.75, 9.4], statue: [3.15, 9.6], spots: { door: [6.45, 10.3] }, h: 7.2,
+      eaves: [[3.95, 8.92, 4.5], [6.64, 9.0, 3.0], 4], foot: [2.2, 2.7, 8.8, 9.0], base: [[2.2, 9.0], [8.8, 9.0], [8.8, 2.7]], block: [2.0, 2.5, 9.0, 9.2],
+      draw: function(o){
+        var u = o.up || {}, n = o.night, sn = o.snow, pt = o.paint && o.paint !== "cream" && T.PAINTS[o.paint], s = "", lights = "", i, t;
+        var st = pt ? { c: mix(pt.c, STONE.c, .3), s: mix(pt.s, STONE.s, .3) } : STONE, joint = mix(st.s, "#7A5A34", .4);
+        var zp = PY.zp, A = pyA(0), B = pyB(0), C = pyC(0), AP = pyA(1);
+        /* the plinth, a course of big blocks */
+        s += box(2.2, 2.7, 0, 6.6, 6.3, zp, { top: STONE.top, left: mix(STONE.c, STONE.s, .25), right: mix(STONE.s, STONE.d, .25) }, { sw: 1.6, si: 1 });
+        var pj = ""; for (i = 1; i < 8; i++) pj += D([[2.2 + i * .825, 9.0, .04], [2.2 + i * .825, 9.0, zp - .03]], true) + D([[8.8, 2.7 + i * .79, .04], [8.8, 2.7 + i * .79, zp - .03]], true);
+        s += L(pj, .8, INK, .28);
+        /* the two faces that show: the front one in the light, the side one in shade */
+        s += F(D([A, B, AP]), st.c) + F(D([B, C, AP]), st.s);
+        /* a stone here and there weathered lighter or darker, then the courses and their joints */
+        var N = 12, cs = "", js = "", R = rng(7), tint = "";
+        for (i = 0; i < N; i++){
+          var t0 = i * PY.cap / N, t1 = (i + 1) * PY.cap / N, off = i % 2 ? .45 : 0, v;
+          for (v = PY.x0 + off; v < PY.x1; v += .9){
+            if (v > pyA(t1)[0] + .12 && v < pyB(t1)[0] - .12) js += D([pyL(v, t0), pyL(v, t1)], true) + " ";
+            if (R() < .17 && v > pyA(t1)[0] + .1 && v + .9 < pyB(t1)[0] - .1) tint += F(D([pyL(v, t0), pyL(v + .9, t0), pyL(v + .9, t1), pyL(v, t1)]), R() < .5 ? "#FFFFFF" : joint, .2);
+          }
+          for (v = PY.y0 + off; v < PY.y1; v += .9){
+            if (v > pyC(t1)[1] + .12 && v < pyB(t1)[1] - .12) js += D([pyR(v, t0), pyR(v, t1)], true) + " ";
+            if (R() < .17 && v > pyC(t1)[1] + .1 && v + .9 < pyB(t1)[1] - .1) tint += F(D([pyR(v, t0), pyR(v + .9, t0), pyR(v + .9, t1), pyR(v, t1)]), R() < .5 ? "#FFFFFF" : joint, .16);
+          }
+          if (i) cs += D([pyA(t0), pyB(t0), pyC(t0)], true) + " ";
+        }
+        s += tint + L(cs, .9, joint, .75) + L(js, .7, joint, .5);
+        /* the windows, cut into the slopes: a pale stone frame, dark inside by day and lamplit at night */
+        var win = function(face, a, b, t0, t1){
+          var at = face === "L" ? pyL : pyR, e = .1, g = .016, d = D([at(a, t0), at(b, t0), at(b, t1), at(a, t1)]), c = P.apply(null, at((a + b) / 2, (t0 + t1) / 2));
+          s += FO(D([at(a - e, t0 - g), at(b + e, t0 - g), at(b + e, t1 + g), at(a - e, t1 + g)]), face === "L" ? STONE.top : mix(STONE.top, STONE.s, .45), 1.1) + FO(d, n ? K.lit : "#5B4636", 1);
+          if (n) lights += T.glowAt(c[0], c[1], 7.5) + FO(d, K.lit, 1);
+        };
+        win("L", 7.2, 7.72, .08, .19); win("L", 5.2, 5.8, .5, .61);
+        win("R", 4.25, 4.8, .11, .22); win("R", 6.85, 7.4, .11, .22); win("R", 5.58, 6.14, .47, .58);
+        /* the gold capstone, and the pyramid's outline */
+        var ca = pyA(PY.cap), cb = pyB(PY.cap), cc = pyC(PY.cap), ap = P.apply(null, AP);
+        s += F(D([ca, cb, AP]), GOLD[0]) + F(D([cb, cc, AP]), GOLD[1]) + L(D([ca, cb, cc], true), 1.3) + L(D([pyA(.9), pyA(.97)], true), 1.4, GOLD[2], .9);
+        s += L(D([B, AP], true), 1.4) + O(D([A, B, C, AP]), 2);
+        if (!n) s += T.dmStar(ap[0] - 4.6, ap[1] + 3.4, 3.2, "#FFFFFF", "tp-twinkle", .4);
+        if (sn){
+          var sa = P.apply(null, pyA(.55)), sb = P.apply(null, pyB(.55)), sc = P.apply(null, pyC(.55)), pa = P.apply(null, ca), pb = P.apply(null, cb), pc = P.apply(null, cc);
+          s += FO("M" + S2(pa) + " L" + S2(pb) + " L" + S2(sb) + scallop(sb, sa, 6) + " Z", "#FFFFFF", 1.2) + FO("M" + S2(pb) + " L" + S2(pc) + " L" + S2(sc) + scallop(sc, sb, 6) + " Z", "#E3EDF6", 1.2);
+        }
+        if (u.flag) s += T.flagOn(PY.cx, PY.cy, zp + PY.h - .12, 1.9);
+        /* the porch, let into the front face: its side in shade, its front wall, the door */
+        var yw = 8.74, zl = 2.55, zt = zl + .42, wx0 = 4.62, wx1 = 6.38, dz = zp + 1.72;
+        s += FO(D(onX(wx1, [[yw, zp], [yw, zl], [slopeY(zl), zl], [PY.y1, zp]])), STONE.s, 1.4);
+        s += FO(D(onY(yw, rectUV(wx0, wx1, zp, zl))), STONE.top, 1.4);
+        s += L(D(onY(yw, [[wx0, zp + .62], [wx1, zp + .62]]), true) + D(onY(yw, [[wx0, zp + 1.24], [wx1, zp + 1.24]]), true) + D(onY(yw, [[wx0, zp + 1.86], [wx1, zp + 1.86]]), true), .7, joint, .6);
+        s += FO(D(onY(yw, [[4.98, zp], [6.02, zp], [5.95, dz + .1], [5.05, dz + .1]])), GOLD[1], 1.2);
+        var door = D(onY(yw, [[5.08, zp], [5.92, zp], [5.86, dz], [5.14, dz]]));
+        s += FO(door, LAPIS[0], 1.2) + L(D(onY(yw, [[5.36, zp + .04], [5.38, dz - .04]]), true) + D(onY(yw, [[5.64, zp + .04], [5.62, dz - .04]]), true), .8, LAPIS[1]);
+        s += L(D(onY(yw, [[5.1, zp + .34], [5.9, zp + .34]]), true) + D(onY(yw, [[5.13, dz - .3], [5.87, dz - .3]]), true), 1.5, GOLD[0]);
+        var dc = P(5.5, yw, zp + .98), kn = P(5.8, yw, zp + .78);
+        s += T.tinyTooth(dc[0], dc[1], .62, "#FFFDF6") + circ(kn[0], kn[1], 1.1, GOLD[0], .7);
+        /* a slit of a window over the door */
+        var tr = D(onY(yw, rectUV(5.2, 5.8, dz + .22, dz + .4)));
+        s += FO(tr, n ? K.lit : "#5B4636", 1);
+        if (n){ var tc = P(5.5, yw, dz + .3); lights += T.glowAt(tc[0], tc[1], 9) + FO(tr, K.lit, 1); }
+        /* the two columns: a cream shaft with painted rings, a flared capital in turquoise and gold */
+        var column = function(cx, cy){
+          var z1 = zl - .44, c = cyl(cx, cy, zp, .15, zp + .1, .15, STONE.c, STONE.s, STONE.top, { sw: 1.2, si: .7 });
+          c += cyl(cx, cy, zp + .1, .125, z1, .125, "#FFF6DC", "#E3D2A4", "#FFF6DC", { sw: 1.3, si: .7, open: true });
+          [[zp + .18, zp + .32, RED], [zp + .36, zp + .44, GOLD], [z1 - .56, z1 - .42, LAPIS], [z1 - .38, z1 - .26, GOLD], [z1 - .22, z1 - .06, RED]].forEach(function(b){ c += cyl(cx, cy, b[0], .128, b[1], .128, b[2][0], b[2][1], b[2][0], { sw: .8, open: true }); });
+          c += cyl(cx, cy, z1, .125, zl - .05, .2, TURQ[0], TURQ[1], TURQ[2], { sw: 1.3, si: .7 });
+          var a = P(cx, cy, z1 + .04), b2 = P(cx, cy, zl - .1);
+          c += L("M" + f(a[0] - .9) + " " + f(a[1] + .8) + " L" + f(b2[0] - 1.9) + " " + f(b2[1] + 1) + " M" + f(a[0]) + " " + f(a[1] + 1.2) + " L" + f(b2[0]) + " " + f(b2[1] + 1.6), .9, GOLD[0]);
+          return c;
+        };
+        s += column(4.84, 8.86) + column(6.16, 8.86);
+        /* the cornice over them: its side, its top, and its front painted in stripes */
+        var lx0 = 4.36, lx1 = 6.64, ly = 9.0, lw = (lx1 - lx0) / 13;
+        s += FO(D(onX(lx1, [[ly, zl], [ly, zt], [slopeY(zt), zt], [slopeY(zl), zl]])), STONE.s, 1.3);
+        s += FO(D([[lx0, slopeY(zt), zt], [lx1, slopeY(zt), zt], [lx1, ly, zt], [lx0, ly, zt]]), sn ? "#FFFFFF" : STONE.top, 1.3);
+        s += F(D(onY(ly, rectUV(lx0, lx1, zl, zt))), GOLD[0]);
+        for (i = 0; i < 13; i++) if (i % 2 === 0) s += F(D(onY(ly, rectUV(lx0 + i * lw + .02, lx0 + (i + 1) * lw - .02, zl + .1, zt - .05))), [TURQ[0], RED[0], LAPIS[0]][(i / 2) % 3]);
+        s += L(D(onY(ly, [[lx0, zl + .08], [lx1, zl + .08]]), true), .8, GOLD[1]) + O(D(onY(ly, rectUV(lx0, lx1, zl, zt))), 1.4);
+        /* the steps down from the plinth */
+        s += box(4.85, 9.0, 0, 1.3, .3, .19, { top: STONE.top, left: STONE.c, right: STONE.s }, { sw: 1.3, si: .8 });
+        /* one tall mast beside the porch, on the side away from the toothbrush, flying two long streamers */
+        var mb = P(3.95, 8.92, zp), mt = P(3.95, 8.92, 5.2), mx = mt[0], my = mt[1];
+        var streamer = function(x, y, k, col){
+          return G("tp-flag", FO("M" + f(x + .8) + " " + f(y + 1.4) + " Q" + f(x + 9 * k) + " " + f(y - 1.4) + " " + f(x + 18 * k) + " " + f(y + 2) + " L" + f(x + 14 * k) + " " + f(y + 4.4) + " L" + f(x + 18 * k) + " " + f(y + 7) + " Q" + f(x + 9 * k) + " " + f(y + 4.4) + " " + f(x + .8) + " " + f(y + 7.2) + " Z", col, 1.2) +
+            L("M" + f(x + 2) + " " + f(y + 4.2) + " Q" + f(x + 8 * k) + " " + f(y + 1.8) + " " + f(x + 13.4 * k) + " " + f(y + 4.3), 1, GOLD[0]));
+        };
+        s += box(3.83, 8.8, zp, .24, .24, .16, { top: STONE.top, left: STONE.c, right: STONE.s }, { sw: 1.1, si: .6 });
+        s += L(seg(mb, mt), 3.4) + L(seg(mb, mt), 1.7, o.night ? "#A07850" : K.wood) + circ(mx, my - 1, 2, GOLD[0], 1);
+        s += streamer(mx, my, 1, RED[0]) + streamer(mx, my + 9.6, .78, TURQ[0]);
+        if (n) lights += T.firefly(128, 146, .3) + T.firefly(280, 130, 1.5);
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: the Nile at sunset ---------------- */
+  /* farLift 0: the backdrop is drawn where it shows, over the hill's crest (y 128 at the picture's edges, 78 in the
+     middle): the river from y 83 down, the far bank along it, the pyramids beyond on the right, the sun on the left */
+  var HZ = 83;
+  function farPyramid(cx, hw, h, c, ink){
+    var by = HZ - 2, d = "M" + f(cx - hw) + " " + f(by) + " L" + f(cx) + " " + f(by - h) + " L" + f(cx + hw) + " " + f(by) + " L" + f(cx + hw * .34) + " " + f(by + hw * .1) + " Z";
+    var s = F(d, c[0]) + F("M" + f(cx) + " " + f(by - h) + " L" + f(cx + hw) + " " + f(by) + " L" + f(cx + hw * .34) + " " + f(by + hw * .1) + " Z", c[1]), cr = "";
+    for (var i = 1; i < 5; i++){ var t = i / 5; cr += "M" + f(cx - hw * t) + " " + f(by - h * (1 - t)) + " L" + f(cx + hw * .34 * t) + " " + f(by - h * (1 - t) + hw * .1 * t) + " L" + f(cx + hw * t) + " " + f(by - h * (1 - t)) + " "; }
+    return s + L(cr, .6, ink, .3) + L("M" + f(cx) + " " + f(by - h) + " L" + f(cx + hw * .34) + " " + f(by + hw * .1), .9, ink, .6) + L(d, 1.3, ink, .8);
+  }
+  function farPalm(x, y, k, c){
+    var s = L("M" + f(x) + " " + f(y) + " q" + f(.8 * k) + " " + f(-4 * k) + " " + f(-.4 * k) + " " + f(-8 * k), 1.3 * k, c[1]), d = "";
+    [[-5, -1], [-4, -4], [-1, -5.4], [3, -4.4], [5, -1.4], [-3, 1.6], [3.4, 1.4]].forEach(function(q){ d += "M" + f(x - .4 * k) + " " + f(y - 8 * k) + " q" + f(q[0] * .5 * k) + " " + f((q[1] - 2) * k * .6) + " " + f(q[0] * k) + " " + f(q[1] * k) + " "; });
+    return s + L(d, 1.4 * k, c[0]);
+  }
+  /* a sailboat on the river, its waterline at (x, y): a dark hull, one tall slanting sail */
+  function sailboat(x, y, k, o){
+    var q = function(a, b){ return f(x + a * k) + " " + f(y + b * k); }, n = o.night, s = "";
+    s += L("M" + q(-9, 4.6) + " h" + f(8 * k) + " M" + q(2, 6.4) + " h" + f(9 * k) + " M" + q(-5, 8) + " h" + f(6 * k), 1, n ? "#C9D2F0" : "#FFF3D6", .7);
+    s += L("M" + q(-.6, 0) + " L" + q(-1.4, -15), 1.2 * k);
+    s += FO("M" + q(-9.4, -3.6) + " L" + q(8.6, -26) + " Q" + q(11.6, -13) + " " + q(10.4, -2.8) + " Q" + q(0, -5.4) + " " + q(-9.4, -3.6) + " Z", n ? "#C9C4D6" : "#FFF6E0", 1.1 * k) +
+      L("M" + q(-4, -7) + " L" + q(10.6, -10.4) + " M" + q(1.6, -14.6) + " L" + q(10.2, -17), .8 * k, n ? "#8E6A70" : RED[0], .8) + L("M" + q(-10.6, -2.6) + " L" + q(9.4, -27.4), 1.3 * k);
+    s += FO("M" + q(-11, -1) + " Q" + q(-9, 3.6) + " " + q(-4, 3.8) + " H" + f(x + 7 * k) + " Q" + q(11.6, 3.4) + " " + q(13.4, -2.6) + " L" + q(9, -.4) + " H" + f(x - 7 * k) + " Z", n ? "#5E4638" : "#8A5A3A", 1.1 * k);
+    if (n) s += circ(x + 9.6 * k, y - 3.4 * k, 1.5 * k, K.litHot, .6);
+    return s;
+  }
+  /* a skiff of bundled reeds, both ends turned up and tied */
+  function skiff(x, y, k, o){
+    var q = function(a, b){ return f(x + a * k) + " " + f(y + b * k); }, n = o.night, c = n ? ["#8E7E52", "#6E603C"] : ["#E3BE62", "#B8923F"];
+    var s = L("M" + q(-8, 4.6) + " h" + f(7 * k) + " M" + q(3, 6) + " h" + f(7 * k), 1, n ? "#C9D2F0" : "#FFF3D6", .7);
+    s += FO("M" + q(-12, -1.4) + " Q" + q(-12.4, -6.4) + " " + q(-9.6, -8.6) + " Q" + q(-8.6, -3.4) + " " + q(-4, -1.6) + " H" + f(x + 5 * k) + " Q" + q(9.4, -2.4) + " " + q(10.6, -7.6) + " Q" + q(13.6, -4.6) + " " + q(12.4, 0) + " Q" + q(7, 3.4) + " " + q(0, 3.4) + " Q" + q(-8, 3.2) + " " + q(-12, -1.4) + " Z", c[0], 1.1 * k);
+    s += L("M" + q(-9, .6) + " Q" + q(0, 2.6) + " " + q(10, .6), .7 * k, c[1]) + L("M" + q(-6, -1.6) + " v" + f(4 * k) + " M" + q(-1, -1.4) + " v" + f(4.6 * k) + " M" + q(4, -1.6) + " v" + f(4.6 * k) + " M" + q(8.6, -2.6) + " v" + f(4 * k) + " M" + q(-10.6, -5) + " l" + f(1.8 * k) + " " + f(.8 * k) + " M" + q(10.2, -4.4) + " l" + f(2 * k) + " " + f(-.8 * k), .8 * k, c[1]);
+    return s;
+  }
+  var scenes = {
+    "nile-sunset": T.hillScene({
+      note: "The river at sunset: a sail on the water, palms and papyrus along the bank, and the three pyramids far off",
+      path: "dirt", lamp: "lantern", skirt: "sand", grade: ["#FF9E6A", .07], farLift: 0,
+      /* the tree spot: a tall date palm; tapped, it shakes and a few dates drop */
+      tree: function(b, o){
+        var dates = ""; [[-9, -44], [-2, -40], [6, -45]].forEach(function(q){ dates += ell(b[0] - 8 + q[0], b[1] + q[1], 1.6, 2.4, "#D98A3A", .9); });
+        return { s: datePalm(b[0], b[1], 50, -8, 1.2, o, true), bits: G("tp-drop", dates) };
+      },
+      ground: function(o){ return o.snow ? SNOWG : o.night ? ["#8C7C66", "#7E6E5A", "#6E5E4C", "#54463A"] : ["#EDCB8B", "#E3BC78", "#D2A562", "#A8803F"]; },
+      sky: function(o){
+        if (o.night) return T.bands(["#17194A", "#1F1E58", "#2A2568", "#392C74", "#4C367C", "#62427E"], 0, 104) + T.starField(61, 30, 82) + T.moon(92, 42);
+        var streak = function(x, y, w, c){ return F("M" + f(x) + " " + f(y) + " q" + f(w * .25) + " -3.6 " + f(w * .5) + " -2 q" + f(w * .3) + " -2.6 " + f(w * .5) + " 1.4 q" + f(-w * .5) + " 2.6 " + f(-w) + " .6 z", c, .85); };
+        var birds = ""; [[232, 30, 1], [243, 25, .8], [254, 31, .9], [226, 40, .7]].forEach(function(q){ birds += L("M" + f(q[0] - 3.6 * q[2]) + " " + f(q[1] - 1) + " q" + f(1.8 * q[2]) + " " + f(-2 * q[2]) + " " + f(3.6 * q[2]) + " 0 q" + f(1.8 * q[2]) + " " + f(-2 * q[2]) + " " + f(3.6 * q[2]) + " 0", 1.2, INK, .7); });
+        /* the low sun's glow spreads wide */
+        var glow = op(circ(92, 46, 40, "#FFD98A", 0), .35) + op(circ(92, 46, 27, "#FFE7A8", 0), .5);
+        return T.bands(["#B9628E", "#D4737E", "#EC8C70", "#F7A868", "#FBC473", "#FDDE96"], 0, 104) + glow + T.sun(92, 46) +
+          streak(150, 24, 60, "#F7B4A0") + streak(286, 34, 52, "#FBC9A4") + streak(40, 22, 40, "#E79AA0") + streak(196, 46, 34, "#FDD9A8") + birds;
+      },
+      far: function(o){
+        var n = o.night, sn = o.snow, s = "", i;
+        var dune = sn ? "#E6EEF6" : n ? "#4E4474" : "#F0B487", ink = n ? "#141230" : "#7A4A3A";
+        var pyr = sn ? ["#F4F8FB", "#C9D7E6"] : n ? ["#5A5088", "#3A3464"] : ["#F7CE8E", "#CC8C5C"];
+        var bank = sn ? ["#DCE8F2", "#B9CCDD"] : n ? ["#2E5048", "#223E3A"] : ["#8FB45E", "#5E8E46"];
+        var water = n ? ["#263E6E", "#30508A", "#C9D2F0"] : ["#5FA9C4", "#86C4D2", "#FFE2A6"];
+        /* the desert beyond the river, low on the horizon, and the three pyramids */
+        s += F("M0 " + (HZ - 5) + " Q50 " + (HZ - 10) + " 104 " + (HZ - 6) + " Q160 " + (HZ - 11) + " 214 " + (HZ - 6) + " Q262 " + (HZ - 3) + " 300 " + (HZ - 5) + " Q360 " + (HZ - 9) + " 404 " + (HZ - 5) + " V" + (HZ + 3) + " H0 Z", dune);
+        s += farPyramid(331, 11, 17, pyr, ink) + farPyramid(305, 23, 35, pyr, ink) + farPyramid(275, 16, 24, pyr, ink);
+        /* the river: the sky's last light along the far side, ripples, and the sun's (or the moon's) path across it */
+        s += F("M0 " + HZ + " H404 V176 H0 Z", water[0]) + F("M0 " + HZ + " H404 V" + (HZ + 7) + " H0 Z", n ? water[1] : "#F3B98C", n ? .6 : .75) + F("M0 " + (HZ + 7) + " H404 V" + (HZ + 14) + " H0 Z", water[1], .6);
+        s += G("tp-water", L("M70 89 h26 M78 94 h18 M66 99 h22 M82 104 h12 M72 109 h14", 1.6, water[2], .9));
+        s += L("M54 93 h8 M104 91 h10 M288 92 h10 M338 104 h7 M314 103 h9 M302 97 h7 M56 107 h8 M100 101 h8", 1, n ? "#7F96C8" : "#D6F0F4", .7);
+        /* the far bank: a strip of green, date palms in ones and twos */
+        s += F("M0 " + (HZ - 3) + " Q60 " + (HZ - 5) + " 120 " + (HZ - 3) + " Q200 " + (HZ - 5) + " 270 " + (HZ - 2.6) + " Q340 " + (HZ - 4.6) + " 404 " + (HZ - 3) + " V" + (HZ + 1.4) + " H0 Z", bank[0]) + L("M0 " + (HZ + 1.4) + " H404", 1, bank[1], .9);
+        [[57, 1.1], [65, .8], [120, .9], [133, 1.2], [146, .8], [256, .9], [337, 1], [344, .75]].forEach(function(q){ s += farPalm(q[0], HZ - 2, q[1], bank); });
+        /* a sailboat under the sun, a far sail, and a reed skiff on the right */
+        s += sailboat(76, HZ + 14, 1.05, o) + FO("M299 " + (HZ + 4) + " l4.6 -9 l1.4 8.6 z", n ? "#C9C4D6" : "#FFF6E0", .8) + L("M296 " + (HZ + 5) + " h10", 1.6, n ? "#5E4638" : "#8A5A3A") + skiff(329, HZ + 11, .9, o);
+        return s;
+      },
+      flat: function(o, on){
+        if (o.snow) return T.scatter(151, 12, on, function(sx, sy){ return ell(sx, sy, 2.4, 1.2, "#D6E4F1", 0); }).join("");
+        var rip = o.night ? "#6E5E4C" : "#D2A562", peb = o.night ? ["#9C8C76", "#7A6A58"] : ["#F7E4B8", "#C9A26A"];
+        return T.scatter(151, 22, on, function(sx, sy){ return L("M" + f(sx - 5) + " " + f(sy) + " q2.5 -1.6 5 0 q2.5 1.6 5 0", 1.1, rip, .9); }).join("") +
+          T.scatter(152, 16, on, function(sx, sy, i){ return ell(sx, sy, 1.6 + (i % 3) * .5, 1, peb[i % 2], .6); }).join("") +
+          T.scatter(153, 14, on, function(sx, sy){ return T.tuft(sx, sy, o.night ? "#56704E" : "#9DB45E", .8); }).join("");
+      },
+      props: function(o, on){
+        /* set by hand round the yard: [x, y on the plot, what, size] */
+        var out = [];
+        [[-3.2, 12.6, -1, 1], [17.4, 4.2, 0, 1.12], [12.4, 19.6, 0, .95], [13.6, -2.4, 0, .74], [19.6, 11.4, 2], [-2.8, 8.6, -1, 1], [16.4, 15.6, 3], [3.2, 17.4, 4],
+          [18.4, 8.4, 1, 1.1], [8.2, 19.6, 2], [21, 6.4, 3], [16.4, .6, 1, .8], [5.6, 19.4, 1, .9]].forEach(function(q, i){
+          var a = P(q[0], q[1], 0), sx = a[0], sy = a[1], k = q[2], s;
+          /* -1: a spot left empty, so the river and its sailboat show at the left */
+          if (k < 0 || !on(sx, sy, q[0], q[1])) return;
+          if (k === 0) s = ell(sx + 2, sy + .8, 11 * q[3], 2.8, "#1B2A3A", 0, .1) + datePalm(sx, sy, 40 * q[3], i % 2 ? 7 : -6, q[3], o) + papyrus(sx + 9, sy + 2, .5, o, 20 + i);
+          else if (k === 1) s = ell(sx, sy + .6, 9 * q[3], 2.4, "#1B2A3A", 0, .08) + papyrus(sx, sy, q[3], o, 30 + i) + papyrus(sx + 8 * q[3], sy + 2, q[3] * .7, o, 40 + i);
+          else if (k === 2) s = ell(sx + 2, sy + 1.6, 12, 3, "#1B2A3A", 0, .1) + block(q[0] - .5, q[1] - .4, 1.0, .8, .6, o) + block(q[0] + .55, q[1] + .1, .7, .7, .42, o) + (o.snow ? "" : T.tuft(sx - 9, sy + 2, o.night ? "#56704E" : "#9DB45E", 1));
+          else if (k === 3) s = ell(sx + 2, sy + 1.2, 9, 2.4, "#1B2A3A", 0, .1) + jar(q[0], q[1], 1.5, o) + jar(q[0] + .55, q[1] + .35, 1.05, o);
+          else s = ell(sx, sy + .6, 14, 2.8, "#1B2A3A", 0, .1) + (o.snow ? block(q[0], q[1], .9, .8, .5, o) : camel(sx, sy, .92, o)) + papyrus(sx + 15, sy + 2, .55, o, 50 + i);
+          out.push({ x: q[0], y: q[1], s: s });
+        });
+        return out;
+      },
+      fg: function(o){ return o.night ? T.firefly(88, 204, .3) + T.firefly(306, 216, 1.2) + T.firefly(246, 238, 2.1) : ""; }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* the obelisk: a square shaft tapering to its gold tip, half as wide as w(z) at height z */
+  var OB = { c: [1.8, 1.8], z0: .62, z1: 4.75, zt: 5.45, w0: .56, w1: .35 };
+  function obW(z){ return OB.w0 + (OB.w1 - OB.w0) * (z - OB.z0) / (OB.z1 - OB.z0); }
+  /* a point on the obelisk's front face (turned left) or its side (turned right): u across, z up */
+  function obPt(face, u, z){ var w = obW(z); return face === "L" ? P(OB.c[0] + u, OB.c[1] + w, z) : P(OB.c[0] + w, OB.c[1] - u, z); }
+  function obPath(face, pts, zc, k, open){ return "M" + pts.map(function(q){ return S2(obPt(face, q[0] * k, zc + q[1] * k)); }).join(" L") + (open ? "" : " Z"); }
+  /* the four pictures carved on it, drawn in a face's own plane as plain lines (the face is half a unit wide: anything
+     finer turns to a blot): a sun, an eye, a wave and a tooth. Each fits in a square of -.6 to .6 */
+  var GLYPH = {
+    sun: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function(i){ var a = i * Math.PI / 5; return [Math.cos(a) * .5, Math.sin(a) * .5]; }),
+    eye: [[-.62, 0], [-.3, .3], [0, .38], [.3, .3], [.62, 0], [.3, -.24], [0, -.3], [-.3, -.24]],
+    wave: [[-.6, -.14], [-.36, .14], [-.12, -.14], [.12, .14], [.36, -.14], [.6, .14]],
+    tooth: [[-.5, .42], [-.25, .54], [0, .42], [.25, .54], [.5, .42], [.54, .04], [.36, -.6], [.15, -.54], [0, -.1], [-.15, -.54], [-.36, -.6], [-.54, .04]]
+  };
+  function sphinxAt(){ return { z0: .52, X0: 1.08, X1: 2.52 }; }
+  var yard = {
+    "palm-oasis": {
+      note: "A little pool in the sand with two date palms leaning over it, papyrus at the edge and a water jar", spot: [3.35, 3.4],
+      egg: { n: "The date palm oasis", does: "a little crocodile peeks out of the pool and grins", say: "A little crocodile! It grows new teeth its whole life. I only get the one go." }, anim: "tp-peek 2.6s",
+      draw: function(o){
+        var c = P(2.0, 2.2, 0), x = c[0], y = c[1], s = ell(x + 2, y + 3, 33, 13, "#1B2A3A", 0, .1);
+        var gr = o.snow ? ["#EEF4FA", "#D6E4F1"] : o.night ? ["#5E8458", "#4A6E4A"] : ["#A9CC6E", "#86B056"];
+        var water = o.snow ? "#CFE6F4" : o.night ? "#3E6E98" : K.water, wl = o.snow ? "#FFFFFF" : o.night ? "#7FA8CC" : K.waterLight;
+        /* the grass round the pool, the palms at its back, then the water */
+        s += FO(lumps(x, y - 1, 31, 23, 11, .5), gr[0], 1.5) + F(lumps(x + 2, y + 1, 27, 29, 10, .48), gr[1], .5);
+        var a = P(.35, 1.9, 0), b = P(2.4, .45, 0);
+        s += datePalm(a[0], a[1], 44, -7, 1.0, o) + datePalm(b[0], b[1], 34, 8, .84, o);
+        var pool = lumps(x + 1.4, y + 1.4, 21, 27, 10, .46);
+        s += FO(pool, water, 1.3) + F(lumps(x + 5, y + 3.2, 14.6, 33, 9, .4), o.snow ? "#B9D9EC" : o.night ? "#335E86" : K.waterShade, .55);
+        if (!o.snow) s += G("tp-water", L("M" + f(x - 11) + " " + f(y) + " q4 -1.6 8 0 M" + f(x + 3) + " " + f(y + 5) + " q4 -1.6 8 0 M" + f(x - 5) + " " + f(y + 7) + " q3 -1.2 6 0", 1.1, wl, .9));
+        /* papyrus at the left of it, stones and a water jar on the right */
+        var pp = P(.5, 3.0, 0); s += papyrus(pp[0], pp[1], .85, o, 5);
+        [[3.2, 2.75, 4.4, 3.2], [2.55, 3.35, 3.4, 2.4]].forEach(function(r, k){ var q = P(r[0], r[1], 0), d = lumps(q[0], q[1] - r[3] * .6, r[2], 40 + k, 8, r[3] / r[2]); s += F(d, o.night ? "#A69A86" : "#E6D6B4") + F(lumps(q[0] + r[2] * .3, q[1] - r[3] * .4, r[2] * .62, 44 + k, 7, r[3] / r[2]), o.night ? "#84786A" : "#C4B08C", .9) + O(d, 1.2) + (o.snow ? F(lumps(q[0] - 1, q[1] - r[3] * 1.1, r[2] * .7, 48 + k, 7, .3), "#FFFFFF") : ""); });
+        s += jar(3.5, .8, 1.25, o);
+        return s;
+      },
+      bits: function(o){
+        /* the crocodile, up to its eyes and its long snout in the water, grinning with every tooth */
+        var c = P(2.0, 2.2, 0), x = c[0] + 3, y = c[1] + 3, g = o && o.night ? ["#5E8A5E", "#46704A"] : ["#7FB05A", "#5E9444"], s = "";
+        s += op(ell(x, y + 1.6, 15, 4.2, "none", 0).replace('fill="none"', 'fill="none" stroke="#FFFFFF" stroke-width="1"'), .9);
+        s += FO("M" + f(x - 13) + " " + f(y + 1) + " Q" + f(x - 14) + " " + f(y - 4.6) + " " + f(x - 7) + " " + f(y - 5.4) + " L" + f(x + 4) + " " + f(y - 5.6) + " Q" + f(x + 12) + " " + f(y - 5) + " " + f(x + 11.4) + " " + f(y + 1) + " Z", g[0], 1.2);
+        s += circ(x + 3.6, y - 6.6, 3, g[0], 1.1) + circ(x + 8.6, y - 6.2, 3, g[0], 1.1) + circ(x + 3.4, y - 7, 1.7, "#FFFDF6", .8) + circ(x + 8.4, y - 6.6, 1.7, "#FFFDF6", .8) + circ(x + 3.2, y - 6.8, .8, INK) + circ(x + 8.2, y - 6.4, .8, INK);
+        s += circ(x - 11, y - 3.4, .7, g[1]) + circ(x - 8.6, y - 3.8, .7, g[1]) + L("M" + f(x - 2) + " " + f(y - 4) + " q2 -1 4 0 M" + f(x - 7) + " " + f(y - 4.4) + " q2 -1 4 0", .8, g[1]);
+        /* the grin: a white row of little teeth along the jaw */
+        var tz = ""; for (var i = 0; i < 7; i++) tz += "M" + f(x - 11.6 + i * 3) + " " + f(y - 1.6) + " l1.5 2.6 l1.5 -2.6 Z ";
+        s += FO(tz, "#FFFFFF", .7) + L("M" + f(x - 12.4) + " " + f(y - 1.6) + " H" + f(x + 10), .9);
+        return s;
+      }
+    },
+    "obelisk": {
+      note: "A tall obelisk of rose granite on a stepped base, a gold tip and four carved pictures: a sun, an eye, a wave and a tooth", spot: [3.35, 3.4],
+      egg: { n: "The obelisk", does: "its gold tip catches the light and sparkles", say: "Four carvings: a sun, an eye, a wave and a tooth. The tooth was my idea." }, anim: "tp-pop 2.4s",
+      draw: function(o){
+        var n = o.night, s = ell.apply(null, P(2.0, 2.0, 0).concat([27, 10, "#1B2A3A", 0, .12])), cx = OB.c[0], cy = OB.c[1], i;
+        var base = o.snow ? { top: "#FFFFFF", left: STONE.c, right: STONE.s } : { top: STONE.top, left: STONE.c, right: STONE.s };
+        var gr = n ? ["#C99C8C", "#A67C70", "#7E5A52"] : ["#EDBBA2", "#C98F7A", "#9A5E50"];
+        s += box(.85, .85, 0, 1.9, 1.9, .3, base, { sw: 1.5, si: .9 }) + box(1.12, 1.12, .3, 1.36, 1.36, .32, base, { sw: 1.4, si: .9 });
+        s += L(D([[.85 + .63, 2.75, .04], [.85 + .63, 2.75, .26]], true) + D([[.85 + 1.27, 2.75, .04], [.85 + 1.27, 2.75, .26]], true) + D([[2.75, .85 + .63, .04], [2.75, .85 + .63, .26]], true) + D([[2.75, .85 + 1.27, .04], [2.75, .85 + 1.27, .26]], true), .7, INK, .3);
+        /* the shaft: the front in the light, the side in shade, a fleck or two of the granite */
+        var w0 = OB.w0, w1 = OB.w1, z0 = OB.z0, z1 = OB.z1;
+        var fl = [[cx - w0, cy + w0, z0], [cx + w0, cy + w0, z0], [cx + w1, cy + w1, z1], [cx - w1, cy + w1, z1]], fr = [[cx + w0, cy + w0, z0], [cx + w0, cy - w0, z0], [cx + w1, cy - w1, z1], [cx + w1, cy + w1, z1]];
+        s += F(D(fl), gr[0]) + F(D(fr), gr[1]);
+        /* the carvings, cut dark into the stone; the tooth is inlaid in ivory */
+        var RJ0 = ' stroke-linejoin="round" stroke-linecap="round"/>';
+        var cut = function(face, name, zc){
+          var g = GLYPH[name], k = obW(zc) * .86, c = face === "L" ? gr[2] : mix(gr[2], "#3B2A30", .3), out, e = obPt(face, 0, zc);
+          if (name === "wave") out = L(obPath(face, g, zc + .2 * k, k, true) + " " + obPath(face, g, zc - .34 * k, k, true), 1, c);
+          else if (name === "tooth") out = F(obPath(face, g, zc, k), n ? "#E8DCC8" : face === "L" ? "#FFF8E8" : "#F1E2CC") + L(obPath(face, g, zc, k), .9, c);
+          else out = L(obPath(face, g, zc, k), 1, c) + circ(e[0], e[1], name === "sun" ? .55 : .85, c);
+          return out.replace(/\/>/g, RJ0);
+        };
+        s += cut("L", "sun", 3.98) + cut("L", "eye", 3.14) + cut("L", "wave", 2.3) + cut("L", "tooth", 1.42);
+        s += cut("R", "eye", 3.98) + cut("R", "wave", 3.14) + cut("R", "tooth", 2.3) + cut("R", "sun", 1.42);
+        s += L(D([[cx + w0, cy + w0, z0], [cx + w1, cy + w1, z1]], true), 1.2) + O(D([fl[0], fl[1], fr[1], fr[2], fl[2], fl[3]]), 1.7);
+        /* the gold tip */
+        var tp = [cx, cy, OB.zt];
+        s += F(D([fl[3], fl[2], tp]), GOLD[0]) + F(D([fr[3], fr[2], tp]), GOLD[1]) + L(D([fl[2], tp], true), 1.1) + O(D([fl[3], fl[2], fr[2], tp]), 1.6);
+        var t2 = P(cx - .1, cy + .14, OB.zt - .3); s += L("M" + f(t2[0] - .6) + " " + f(t2[1] + 1.6) + " l1 -2.6", 1.2, GOLD[2], .9);
+        if (o.snow) s += F(D([[1.12, 1.12, .63], [2.48, 1.12, .63], [2.48, 1.6, .63], [1.12, 1.6, .63]]), "#FFFFFF", .9);
+        /* a tuft of grass and a small stone at its foot */
+        var g1 = P(.7, 2.9, 0), g2 = P(3.0, 2.2, 0);
+        s += T.tuft(g1[0], g1[1], o.snow ? "#C9D9E6" : n ? "#56704E" : "#9DB45E", 1) + ell(g2[0], g2[1], 2.6, 1.6, n ? "#A69A86" : "#E6D6B4", 1);
+        return s;
+      },
+      bits: function(){
+        var t = P(OB.c[0], OB.c[1], OB.zt), x = t[0], y = t[1], r = "";
+        for (var i = 0; i < 8; i++){ var a = i * Math.PI / 4 + .2; r += "M" + f(x + Math.cos(a) * 7) + " " + f(y + 1 + Math.sin(a) * 7) + " L" + f(x + Math.cos(a) * 12) + " " + f(y + 1 + Math.sin(a) * 12) + " "; }
+        return L(r, 1.6, "#FFE27A") + T.dmStar(x - 1, y, 6.4, "#FFFFFF", "") + T.dmStar(x + 9, y - 7, 3.4, "#FFE27A", "") + T.dmStar(x - 10, y + 6, 3, "#FFFFFF", "");
+      }
+    },
+    "sphinx": {
+      note: "A sphinx lying on its plinth in a striped blue and gold headcloth, with a big friendly smile and perfect teeth", spot: [3.4, 3.45],
+      egg: { n: "The smiling sphinx", does: "its perfect teeth sparkle and it winks", say: "The sphinx asked me a riddle: what has a crown and roots, but isn't a king or a tree? Me!" }, anim: "tp-pop 2.6s",
+      draw: function(o){
+        var n = o.night, M = sphinxAt(), z0 = M.z0, X0 = M.X0, X1 = M.X1, s = ell.apply(null, P(2.0, 2.0, 0).concat([33, 12, "#1B2A3A", 0, .12])), i;
+        var st = n ? { c: "#CFAE72", s: "#A88A54", top: "#E2C88E", d: "#7E663C" } : { c: "#EBC376", s: "#C79A52", top: "#F8DC98", d: "#9C7430" };
+        var pl = { top: o.snow ? "#FFFFFF" : STONE.top, left: STONE.c, right: STONE.s };
+        /* the plinth: a low step, the block, a painted band along its front */
+        s += box(.3, .08, 0, 3.0, 3.5, .16, pl, { sw: 1.5, si: .9 }) + box(.5, .25, .16, 2.6, 3.17, z0 - .16, pl, { sw: 1.5, si: .9 });
+        for (i = 0; i < 9; i++) s += F(D(onY(3.42, rectUV(.56 + i * .285, .56 + i * .285 + .2, .27, .41))), [TURQ[0], RED[0], GOLD[0]][i % 3]);
+        for (i = 0; i < 10; i++) s += F(D(onX(3.1, rectUV(.34 + i * .31, .34 + i * .31 + .2, .27, .41))), [LAPIS[1], RED[1], GOLD[1]][i % 3]);
+        /* the tail, round the haunch and along the plinth */
+        var tl = "M" + S2(P(X1 - .1, .5, z0 + .5)) + " Q" + S2(P(X1 + .5, .4, z0 + .3)) + " " + S2(P(X1 + .42, 1.0, z0 + .02)) + " Q" + S2(P(X1 + .38, 1.6, z0)) + " " + S2(P(X1 + .46, 2.1, z0));
+        var te = P(X1 + .46, 2.1, z0);
+        s += inked(tl, 2.2, st.c, 2) + FO("M" + f(te[0] + 1) + " " + f(te[1] - 2) + " q-4 0 -5.6 4 q4 1 6.6 -1.4 z", st.d, 1);
+        /* the body: its top along the back, a haunch behind and the shoulders in front */
+        var zTop = function(y){ return z0 + .9 + .22 * Math.exp(-Math.pow((y - .92) / .34, 2)) + .14 * Math.exp(-Math.pow((y - 2.22) / .3, 2)); };
+        var prof = [[.47, z0], [.46, z0 + .46], [.5, z0 + .8], [.6, zTop(.6) - .06]], y;
+        for (y = .7; y < 2.41; y += .1) prof.push([y, zTop(y)]);
+        prof.push([2.42, z0 + .98]);
+        var topNear = prof.slice(3).map(function(q){ return [X1, q[0], q[1]]; }), topFar = prof.slice(3).map(function(q){ return [X0, q[0], q[1]]; }).reverse();
+        s += FO(D(topNear.concat(topFar)), st.top, 1.6);
+        s += FO(D(prof.concat([[2.42, z0]]).map(function(q){ return [X1, q[0], q[1]]; })), st.s, 1.6);
+        /* the haunch: a round thigh on the flank, the hind paw lying along the plinth */
+        var th = []; for (i = 0; i <= 12; i++){ var a = (-8 + i * 11) * Math.PI / 180; th.push([X1, 1.02 + Math.cos(a) * .62, z0 + .08 + Math.sin(a) * .86]); }
+        s += F(D(th.concat([[X1, th[12][1], z0]])), mix(st.c, st.s, .4)) + L(D(th, true), 1.2) + L(D([[X1, 1.9, z0 + .9], [X1, 2.0, z0 + .2]], true), 1, INK, .3);
+        s += box(X1, 1.05, z0, .3, .95, .25, { top: st.top, left: st.c, right: st.s }, { sw: 1.3, si: .8 }) + L(D([[X1 + .1, 2.0, z0 + .04], [X1 + .1, 2.0, z0 + .2]], true) + D([[X1 + .2, 2.0, z0 + .04], [X1 + .2, 2.0, z0 + .2]], true), .8, INK, .5);
+        if (o.snow) s += F(D([[X0 + .2, .8, zTop(.8) + .02], [X1 - .2, .8, zTop(.8) + .02], [X1 - .2, 1.9, zTop(1.9) + .02], [X0 + .2, 1.9, zTop(1.9) + .02]]), "#FFFFFF", .9);
+        /* the chest, and the two forelegs stretched out in front, toes cut into the paws */
+        s += FO(D(onY(2.42, rectUV(X0, X1, z0, z0 + .98))), st.c, 1.5);
+        [X0, X1 - .44].forEach(function(lx){
+          s += box(lx, 2.42, z0, .44, .98, .34, { top: st.top, left: st.c, right: st.s }, { sw: 1.4, si: .8 });
+          s += L(D([[lx + .15, 3.4, z0 + .04], [lx + .15, 3.4, z0 + .26]], true) + D([[lx + .3, 3.4, z0 + .04], [lx + .3, 3.4, z0 + .26]], true), .9, INK, .55);
+        });
+        /* the head, big and friendly, in screen space over the chest: the headcloth behind, its lappets on the chest,
+           the face, the brow band, and the smile */
+        var h = P((X0 + X1) / 2, 2.5, z0 + 1.0), hx = h[0] - 1.5, hy = h[1] - 1, X = function(a){ return f(hx + a); }, Y = function(b){ return f(hy + b); };
+        var wingR = " C" + X(12.6) + " " + Y(-10) + " " + X(15) + " " + Y(-5) + " " + X(16.2) + " " + Y(.6) + " L" + X(12) + " " + Y(2.4) + " L" + X(11) + " " + Y(5.6);
+        var cloth = "M" + X(-9) + " " + Y(-17) + " C" + X(-10) + " " + Y(-27) + " " + X(-4) + " " + Y(-31) + " " + X(1) + " " + Y(-31) + " C" + X(7) + " " + Y(-31) + " " + X(12) + " " + Y(-27) + " " + X(11) + " " + Y(-17) +
+          wingR + " Q" + X(8.4) + " " + Y(7.6) + " " + X(6) + " " + Y(5.6) + " L" + X(6) + " " + Y(1) +
+          " L" + X(-5) + " " + Y(.4) + " L" + X(-5.4) + " " + Y(5) + " Q" + X(-8) + " " + Y(7) + " " + X(-10.4) + " " + Y(5) + " L" + X(-11) + " " + Y(1.6) + " L" + X(-14.4) + " " + Y(-.8) + " C" + X(-13.2) + " " + Y(-7) + " " + X(-10.6) + " " + Y(-11) + " " + X(-9) + " " + Y(-17) + " Z";
+        s += FO(cloth, LAPIS[0], 1.6);
+        var sg = "M" + X(-13.4) + " " + Y(-3.4) + " L" + X(-8) + " " + Y(-1.6) + " M" + X(-12.2) + " " + Y(-7.4) + " L" + X(-8) + " " + Y(-5.8) + " M" + X(-10.6) + " " + Y(-11.6) + " L" + X(-7) + " " + Y(-10.2) +
+          " M" + X(15) + " " + Y(-2.2) + " L" + X(9) + " " + Y(-1) + " M" + X(13.6) + " " + Y(-6.4) + " L" + X(9.4) + " " + Y(-5.2) + " M" + X(12) + " " + Y(-11) + " L" + X(8.6) + " " + Y(-9.8) +
+          " M" + X(-10.5) + " " + Y(3.2) + " h5 M" + X(6.2) + " " + Y(3.6) + " h5.2";
+        s += L(sg, 1.7, GOLD[0]) + L("M" + X(-7.6) + " " + Y(-25) + " Q" + X(1) + " " + Y(-30.4) + " " + X(9.6) + " " + Y(-25) + " M" + X(-5) + " " + Y(-28.4) + " Q" + X(1) + " " + Y(-31.6) + " " + X(7) + " " + Y(-28.4), 1.6, GOLD[0]);
+        s += F("M" + X(11) + " " + Y(-17) + wingR + " Q" + X(9.6) + " " + Y(6.8) + " " + X(8.4) + " " + Y(6.6) + " L" + X(8.6) + " " + Y(-16) + " Z", INK, .16) + O(cloth, 1.6);
+        /* the face */
+        var face = "M" + X(-9) + " " + Y(-15) + " C" + X(-9.4) + " " + Y(-23) + " " + X(-4) + " " + Y(-24) + " " + X(.6) + " " + Y(-24) + " C" + X(6) + " " + Y(-24) + " " + X(10.6) + " " + Y(-23) + " " + X(10) + " " + Y(-15) +
+          " C" + X(9.6) + " " + Y(-7) + " " + X(5.4) + " " + Y(-2.4) + " " + X(.4) + " " + Y(-2.4) + " C" + X(-4.6) + " " + Y(-2.4) + " " + X(-8.6) + " " + Y(-7) + " " + X(-9) + " " + Y(-15) + " Z";
+        s += FO(face, st.top, 1.5) + F("M" + X(6.6) + " " + Y(-22.6) + " C" + X(9.6) + " " + Y(-21) + " " + X(10.4) + " " + Y(-18) + " " + X(10) + " " + Y(-15) + " C" + X(9.6) + " " + Y(-7) + " " + X(5.4) + " " + Y(-2.4) + " " + X(.4) + " " + Y(-2.4) + " C" + X(6) + " " + Y(-6) + " " + X(8) + " " + Y(-14) + " " + X(6.6) + " " + Y(-22.6) + " Z", st.c, .9);
+        s += FO("M" + X(-9.4) + " " + Y(-18.4) + " Q" + X(.6) + " " + Y(-22.6) + " " + X(10.4) + " " + Y(-18.4) + " L" + X(10.2) + " " + Y(-22) + " Q" + X(.6) + " " + Y(-26.6) + " " + X(-9.2) + " " + Y(-22) + " Z", GOLD[0], 1.1);
+        /* its eyes, lined the old way, a small nose, rosy cheeks */
+        s += G("tp-sphinx-eyes", ell(hx - 4.2, hy - 14.4, 1.3, 1.9, INK, 0) + ell(hx + 4.6, hy - 14.4, 1.3, 1.9, INK, 0) + circ(hx - 3.8, hy - 15.1, .5, "#FFFFFF") + circ(hx + 5, hy - 15.1, .5, "#FFFFFF"));
+        s += L("M" + X(-6.4) + " " + Y(-17.4) + " q2.2 -1.4 4.4 0 M" + X(2.4) + " " + Y(-17.4) + " q2.2 -1.4 4.4 0", .9) + L("M" + X(-5.6) + " " + Y(-13.6) + " l-2 .6 M" + X(6) + " " + Y(-13.6) + " l2 .6", .8) + L("M" + X(.2) + " " + Y(-13.6) + " q-1 2 .6 2.6", .9, st.d);
+        s += op(ell(hx - 6, hy - 10.6, 1.9, 1.2, "#F08FA0", 0), .6) + op(ell(hx + 6.8, hy - 10.6, 1.9, 1.2, "#F08FA0", 0), .6);
+        /* the smile: a wide row of perfect white teeth */
+        var grin = "M" + X(-5.6) + " " + Y(-9.4) + " Q" + X(.4) + " " + Y(-7.6) + " " + X(6.4) + " " + Y(-9.4) + " Q" + X(5.4) + " " + Y(-3.6) + " " + X(.4) + " " + Y(-3.4) + " Q" + X(-4.6) + " " + Y(-3.6) + " " + X(-5.6) + " " + Y(-9.4) + " Z";
+        s += FO(grin, "#FFFFFF", 1.2) + L("M" + X(-2.6) + " " + Y(-8.4) + " v4.6 M" + X(.4) + " " + Y(-8) + " v4.6 M" + X(3.4) + " " + Y(-8.4) + " v4.6", .6, "#9AA8B6") + L("M" + X(-4.8) + " " + Y(-6.4) + " Q" + X(.4) + " " + Y(-5.2) + " " + X(5.6) + " " + Y(-6.4), .6, "#9AA8B6");
+        s += T.dmStar(hx + 6.6, hy - 8.6, 2.6, "#FFFFFF", "tp-twinkle", .6);
+        if (o.snow) s += FO("M" + X(-8) + " " + Y(-25.6) + " Q" + X(1) + " " + Y(-33.6) + " " + X(10) + " " + Y(-25.6) + " q-3 2.4 -6 0 q-3 2.4 -6 0 q-3 2.4 -6 0 z", "#FFFFFF", 1);
+        return s;
+      },
+      bits: function(o){
+        /* a wink, and the sparkle off its teeth */
+        var M = sphinxAt(), h = P((M.X0 + M.X1) / 2, 2.5, M.z0 + 1.0), hx = h[0] - 1.5, hy = h[1] - 1, top = o && o.night ? "#E2C88E" : "#F8DC98";
+        var s = ell(hx + 4.6, hy - 14.4, 2, 2.5, top, 0) + L("M" + f(hx + 2.8) + " " + f(hy - 14.6) + " q1.8 1.8 3.6 0", 1.1);
+        s += T.dmStar(hx + 5, hy - 7, 6.4, "#FFFFFF", "") + T.dmStar(hx - 9, hy - 5, 3, "#FFE27A", "") + T.dmStar(hx + 13, hy - 14, 3.2, "#FFFFFF", "") + L("M" + f(hx + 10.6) + " " + f(hy - 3.4) + " l3 1.6 M" + f(hx + 11.6) + " " + f(hy - 8) + " l3.4 -.6", 1.2, "#FFE27A");
+        return s;
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  /* Timmy's box: 200 x 262, y from -30; his eyes at y 84, his smile from 101 to 112, his body's edge at 110 runs from
+     x 50.6 to 149.4 and the gum line meets it lower down (157 in the middle, 143 at x 65 and 135) */
+  var RJ = ' stroke-linejoin="round" stroke-linecap="round"', O14 = 'stroke="' + INK + '" stroke-width="1.4"' + RJ, O2r = O2 + RJ, O3r = O3 + RJ, O4r = O4 + RJ;
+  var ln = function(d, col, w, opa, extra){ return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (extra || RJ) + (opa ? ' opacity="' + opa + '"' : "") + "/>"; };
+  /* a broad collar: curves across his chest, k from 0 (under his chin) to 1 (its lowest edge) */
+  function colEnds(k){ return { l: [50.6 + .8 * k, 110 + 14 * k], r: [149.4 - .8 * k, 110 + 14 * k], c: 124 + 54 * k }; }
+  function colLine(k){ var e = colEnds(k); return "M" + f(e.l[0]) + " " + f(e.l[1]) + " Q100 " + f(e.c) + " " + f(e.r[0]) + " " + f(e.r[1]); }
+  function colBand(a, b){ var A = colEnds(a), B = colEnds(b); return colLine(a) + " L" + f(B.r[0]) + " " + f(B.r[1]) + " Q100 " + f(B.c) + " " + f(B.l[0]) + " " + f(B.l[1]) + " Z"; }
+  function colPt(k, u){ var e = colEnds(k), v = 1 - u; return [v * v * e.l[0] + 2 * u * v * 100 + u * u * e.r[0], v * v * e.l[1] + 2 * u * v * e.c + u * u * e.r[1]]; }
+  function collar(rows, drops){
+    var s = "", last = rows[rows.length - 1][1];
+    rows.forEach(function(r){
+      s += '<path d="' + colBand(r[0], r[1]) + '" fill="' + r[2] + '"/>';
+      if (r[4]){ var d = ""; for (var i = 0; i < r[4]; i++){ var u = (i + .5) / r[4], a = colPt(r[0], u), b = colPt(r[1], u); d += "M" + f(a[0]) + " " + f(a[1]) + " L" + f(b[0]) + " " + f(b[1]) + " "; } s += ln(d, r[3], 1.2, .9); }
+    });
+    rows.slice(1).forEach(function(r){ s += ln(colLine(r[0]), INK, 1.2, .75); });
+    if (drops) for (var i = 0; i < drops; i++){ var q = colPt(last + .03, .13 + .74 * i / (drops - 1)); s += '<ellipse cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" rx="2.1" ry="2.7" fill="' + GOLD[0] + '" ' + O14.replace("1.4", "1.1") + "/>"; }
+    return s + '<path d="' + colBand(0, last) + '" fill="none" ' + O3r + "/>" + ln(colLine(.045), "#FFFFFF", 1.6, .55);
+  }
+  /* a little cobra rearing on a brow band, its hood spread: (cx, y) the middle of the band */
+  function cobra(cx, y){
+    var X = function(a){ return f(cx + a); }, Y = function(b){ return f(y + b); };
+    return p("M" + X(-3.4) + " " + Y(4) + " C" + X(-11) + " " + Y(-4) + " " + X(-9.6) + " " + Y(-16) + " " + X(0) + " " + Y(-19) + " C" + X(9.6) + " " + Y(-16) + " " + X(11) + " " + Y(-4) + " " + X(3.4) + " " + Y(4) + " Z", GOLD[0], O2r) +
+      ln("M" + X(-4.6) + " " + Y(-9.4) + " Q" + X(0) + " " + Y(-6.6) + " " + X(4.6) + " " + Y(-9.4) + " M" + X(-4) + " " + Y(-4.4) + " Q" + X(0) + " " + Y(-2) + " " + X(4) + " " + Y(-4.4), TURQ[0], 2) + ln("M" + X(0) + " " + Y(-12.6) + " V" + Y(2), RED[0], 1.6) +
+      '<ellipse cx="' + X(0) + '" cy="' + Y(-19.6) + '" rx="4.6" ry="3.9" fill="' + GOLD[0] + '" ' + O2r + "/>" + '<circle cx="' + X(-1.8) + '" cy="' + Y(-20.2) + '" r=".95" fill="' + INK + '"/><circle cx="' + X(1.8) + '" cy="' + Y(-20.2) + '" r=".95" fill="' + INK + '"/>' +
+      ln("M" + X(0) + " " + Y(-16.4) + " v2.4 l-1.2 1.4 M" + X(0) + " " + Y(-14) + " l1.2 1.4", RED[0], 1);
+  }
+  /* the headcloth's dome over his head: its left edge is a curve from the brow (t 0) to the top (t 1) */
+  function domeEdge(t){ var v = 1 - t; return [v * v * v * 43 + 3 * v * v * t * 38 + 3 * v * t * t * 62 + t * t * t * 100, v * v * v * 60 + 3 * v * v * t * 30 + 3 * v * t * t * 10 + t * t * t * 10]; }
+  function domeArc(t){ var e = domeEdge(t); return [e, 200 - e[0], e[1] - (100 - e[0]) * .27]; }
+  function domeBand(a, b){ var A = domeArc(a), B = domeArc(b); return "M" + S2(A[0]) + " Q100 " + f(A[2]) + " " + f(A[1]) + " " + f(A[0][1]) + " L" + f(B[1]) + " " + f(B[0][1]) + " Q100 " + f(B[2]) + " " + S2(B[0]) + " Z"; }
+  /* the cloth's wing down to his shoulder: its outer edge on the left, t 0 at his temple, t 1 at the corner */
+  function wingEdge(t){ var v = 1 - t; return [v * v * v * 36 + 3 * v * v * t * 32 + 3 * v * t * t * 22 + t * t * t * 12, v * v * v * 56 + 3 * v * v * t * 78 + 3 * v * t * t * 96 + t * t * t * 116]; }
+  var nemesBack = (function(){
+    var s = p("M100 12 C62 12 40 30 36 56 C32 78 22 96 12 116 Q34 124 58 118 L142 118 Q166 124 188 116 C178 96 168 78 164 56 C160 30 138 12 100 12 Z", LAPIS[0], O4r), st = "";
+    [[.06, .2], [.34, .48], [.62, .76], [.88, .97]].forEach(function(q){
+      var a = wingEdge(q[0]), b = wingEdge(q[1]);
+      st += "M" + f(a[0] + 1.4) + " " + f(a[1]) + " L62 " + f(a[1] - 7) + " L62 " + f(b[1] - 7) + " L" + f(b[0] + 1.4) + " " + f(b[1]) + " Z M" + f(200 - a[0] - 1.4) + " " + f(a[1]) + " L138 " + f(a[1] - 7) + " L138 " + f(b[1] - 7) + " L" + f(200 - b[0] - 1.4) + " " + f(b[1]) + " Z ";
+    });
+    return s + '<path d="' + st + '" fill="' + GOLD[0] + '"/>' + '<path d="M164 56 C168 78 178 96 188 116 Q170 122.6 152 119 C158 100 158 78 152 58 Z" fill="' + INK + '" opacity=".14"/>' +
+      '<path d="M100 12 C62 12 40 30 36 56 C32 78 22 96 12 116 Q34 124 58 118 L142 118 Q166 124 188 116 C178 96 168 78 164 56 C160 30 138 12 100 12 Z" fill="none" ' + O4r + "/>";
+  })();
+  var nemesTop = (function(){
+    var dome = "M43 60 C38 30 62 10 100 10 C138 10 162 30 157 60 Q100 45 43 60 Z", s = p(dome, LAPIS[0], O4r), st = "";
+    [[.1, .24], [.38, .52], [.66, .8]].forEach(function(q){ st += domeBand(q[0], q[1]) + " "; });
+    s += '<path d="' + st + '" fill="' + GOLD[0] + '"/>' + '<path d="M128 16.6 C150 26 160 42 157 60 Q146 56.6 136 54.4 C140 40 138 28 128 16.6 Z" fill="' + INK + '" opacity=".14"/>' + '<path d="' + dome + '" fill="none" ' + O4r + "/>" +
+      ln("M58 30 Q70 17 88 13.6", "#FFFFFF", 2.6, .45);
+    /* the lappets hanging in front of his shoulders, striped across */
+    var lap = function(m){
+      var X = function(v){ return f(100 + (v - 100) * m); }, d = "M" + X(41) + " 62 L" + X(58) + " 58 Q" + X(60.6) + " 100 " + X(64) + " 134 Q" + X(56) + " 146 " + X(47) + " 137 Q" + X(41.4) + " 100 " + X(41) + " 62 Z", g = "";
+      for (var y = 72; y < 132; y += 16){ var xl = 41.4 + (y - 62) / 75 * 5.6, xr = 58.4 + (y - 58) / 76 * 5.6; g += "M" + X(xl) + " " + f(y) + " L" + X(xr) + " " + f(y - 2.4) + " L" + X(xr + .5) + " " + f(y + 5) + " L" + X(xl + .5) + " " + f(y + 7.4) + " Z "; }
+      return p(d, LAPIS[0], O3r) + '<path d="' + g + '" fill="' + GOLD[0] + '"/>' + (m < 0 ? '<path d="' + d + '" fill="' + INK + '" opacity=".12"/>' : "") + '<path d="' + d + '" fill="none" ' + O3r + "/>";
+    };
+    s += lap(1) + lap(-1);
+    /* the gold band across his brow, and the cobra */
+    s += p("M41 58 Q100 42 159 58 L159 67 Q100 51 41 67 Z", GOLD[0], O3r) + ln("M46 60.6 Q100 45.6 154 60.6", GOLD[2], 1.8, .9) + cobra(100, 53.6);
+    return s;
+  })();
+  var crownTop = (function(){
+    var s = "";
+    /* the red crown's tall back, the curl of wire at its front, the white crown rising out of it, then its red rim */
+    s += p("M116 26 L127 -24 Q135 -30 143 -24 L158 28 Z", RED[1], O4r) + ln("M130.6 -18 L124 16", RED[2], 2.2, .6);
+    s += ln("M68 22 C60 6 48 -6 37 0 C29 5 31 17 40 17 C46.4 17 47.6 9.6 42.6 8.4", INK, 6) + ln("M68 22 C60 6 48 -6 37 0 C29 5 31 17 40 17 C46.4 17 47.6 9.6 42.6 8.4", RED[0], 2.8);
+    var white = "M60 26 C56 2 74 -14 90 -19 C83 -24 86 -34 97 -34 C108 -34 111 -24 104 -19 C120 -13 131 4 127 26 Q94 14 60 26 Z";
+    s += p(white, "#FFFDF6", O4r) + '<path d="M106 -17.6 C120 -11 130 5 127 26 Q118 22.4 110 20.6 C114 6 112 -8 104 -19 Z" fill="#DCD3BE" opacity=".85"/>' + '<path d="' + white + '" fill="none" ' + O4r + "/>" + ln("M70 8 Q74 -4 84 -11", "#FFFFFF", 3, .9);
+    var red = "M44 61 L37 25 Q100 9 163 25 L156 61 Q100 46 44 61 Z";
+    s += p(red, RED[0], O4r) + '<path d="M134 17.6 Q150 21 163 25 L156 61 Q146 57.4 137 55 Q141 36 134 17.6 Z" fill="' + RED[1] + '"/>' + '<path d="' + red + '" fill="none" ' + O4r + "/>" + ln("M43 29.6 Q100 14 157 29.6", RED[2], 2.2, .8);
+    s += p("M42.6 57 Q100 42 157.4 57 L156.6 66 Q100 51 43.4 66 Z", GOLD[0], O3r) + ln("M48 59.6 Q100 45.6 152 59.6", GOLD[2], 1.8, .9) + cobra(100, 53.2);
+    return s;
+  })();
+  /* the crook and the flail, crossed on his chest: gold staffs banded in blue */
+  var regalia = (function(){
+    var butt = ' stroke-linecap="butt" stroke-linejoin="round"', s = "";
+    var rod = "M79 147 L164 89", crook = "M121 147 L47 96.6 C37 90 27.6 81 29.4 70 C31 59.6 45 59.6 46.4 69.6 C47 75.6 42.6 79.4 38 77.4";
+    /* the flail: its three strands of beads hanging from the top */
+    [["M164 89 Q172 84 176.6 93 L178 112", 176.6, 93, 1.4 / 19], ["M164 89 Q176 80 184.4 90 L187 107", 184.4, 90, 2.6 / 17], ["M164 89 Q168 88 169.6 97 L170 115", 169.6, 97, .4 / 18]].forEach(function(q, k){
+      s += ln(q[0], INK, 3.4) + ln(q[0], GOLD[0], 1.5);
+      for (var i = 0; i < 3; i++){ var y = q[2] + 3.4 + i * 5.4, x = q[1] + (y - q[2]) * q[3]; s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="2.3" fill="' + [RED[0], TURQ[0], LAPIS[0]][(i + k) % 3] + '" ' + O14.replace("1.4", "1.1") + "/>"; }
+      var ey = q[2] + 21, ex = q[1] + 21 * q[3]; s += '<ellipse cx="' + f(ex) + '" cy="' + f(ey) + '" rx="2.1" ry="3.4" fill="' + GOLD[0] + '" ' + O14.replace("1.4", "1.1") + "/>";
+    });
+    s += ln(rod, INK, 8.4) + ln(rod, GOLD[0], 5) + '<path d="' + rod + '" fill="none" stroke="' + LAPIS[0] + '" stroke-width="5" stroke-dasharray="5.4 6.6" stroke-dashoffset="-4"' + butt + "/>" + ln("M82 143.4 L161 89.4", GOLD[2], 1.2, .8) +
+      '<circle cx="164.6" cy="88.6" r="4.6" fill="' + GOLD[0] + '" ' + O2r + "/>";
+    s += ln(crook, INK, 8.4) + ln(crook, GOLD[0], 5) + '<path d="' + crook + '" fill="none" stroke="' + LAPIS[0] + '" stroke-width="5" stroke-dasharray="5.4 6.6" stroke-dashoffset="-4"' + butt + "/>" + ln("M118 142.4 L48 94.6", GOLD[2], 1.2, .8);
+    /* a gold clasp where they cross */
+    return s + p("M100 126.4 L106.6 133 L100 139.6 L93.4 133 Z", GOLD[0], O2r) + '<circle cx="100" cy="133" r="2.2" fill="' + RED[0] + '" ' + O14.replace("1.4", "1") + "/>";
+  })();
+  var scarab = (function(){
+    var s = "", legs = "M91.4 128.6 L84 124.6 l-1.6 -3.4 M90.4 134.6 L82.4 135.4 l-2.6 2.6 M92 140.6 L86 145.4 l-.4 3.2 M108.6 128.6 L116 124.6 l1.6 -3.4 M109.6 134.6 L117.6 135.4 l2.6 2.6 M108 140.6 L114 145.4 l.4 3.2";
+    s += ln(legs, INK, 3.6) + ln(legs, GOLD[0], 1.6);
+    s += '<ellipse cx="100" cy="136" rx="10.4" ry="11.6" fill="' + GOLD[0] + '" ' + O3r + "/>" + '<ellipse cx="100" cy="136.6" rx="7.8" ry="9" fill="' + TURQ[0] + '" ' + O14 + "/>" +
+      '<path d="M100 130.6 C104.6 131 107.8 134 107.8 137 C107.8 141.6 104.4 145 100.6 145.6 Z" fill="' + TURQ[1] + '" opacity=".8"/>' + ln("M92.6 131.4 Q100 133.6 107.4 131.4 M100 132.6 V145.4", INK, 1.3) +
+      p("M94 126.4 Q94 119.6 100 119.6 Q106 119.6 106 126.4 Q100 129 94 126.4 Z", LAPIS[0], O2r) + ln("M96.6 121.6 l-1.6 -2.6 M103.4 121.6 l1.6 -2.6", INK, 1.6) + ln("M95.4 135 Q95.6 131.6 98 130.4", "#FFFFFF", 1.6, .8);
+    return s;
+  })();
+  var outfits = {
+    "scarab-collar": {
+      note: "A broad beaded collar in turquoise, gold and red, a scarab at its center and a fringe of gold drops",
+      face: collar([[0, .1, GOLD[0]], [.1, .36, TURQ[0], TURQ[1], 17], [.36, .44, GOLD[0]], [.44, .7, RED[0], RED[1], 15], [.7, .78, GOLD[0]], [.78, 1, LAPIS[0], LAPIS[1], 13]], 9) + scarab,
+      say: ["Turquoise, gold and red. It really brings out my enamel.", "A scarab for luck. Floss for everything else.", "So many beads, and I counted every one. That's a good warm-up for counting teeth."]
+    },
+    "pharaoh-headdress": {
+      note: "The pharaoh's striped blue and gold headcloth framing his face, a gold band across the brow and a small cobra on it",
+      back: nemesBack, top: nemesTop,
+      say: ["Blue and gold stripes. Very flattering on a molar.", "The cobra on my brow is friendly. Mostly it reminds me to floss.", "Study like a pyramid builder: one block at a time, every day."]
+    },
+    "pharaoh-robes": {
+      note: "The tall double crown, white inside red, with a cobra on its band; a gold collar, and the crook and flail crossed on his chest",
+      face: collar([[0, .12, GOLD[0]], [.12, .22, LAPIS[0]], [.22, .5, GOLD[0], GOLD[1], 15], [.5, .6, TURQ[0]], [.6, .84, GOLD[0], GOLD[1], 13]], 0) + regalia,
+      top: crownTop,
+      say: ["Two crowns in one: the upper arch and the lower. I rule both.", "The crook is for guiding. The flail is for plaque. Kidding. Use floss.", "A very tall crown on top. A very clean one underneath."]
+    }
+  };
+
+  return { k: "egypt", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the viking set: tools/figures/site/packs/viking.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK;
+  var p = T.p, O2 = T.O2, O3 = T.O3, O4 = T.O4, onY = T.onY, onX = T.onX, rectUV = T.rectUV;
+  function hex(c){ return [1, 3, 5].map(function(i){ return parseInt(c.substr(i, 2), 16); }); }
+  function mix(a, b, t){ var x = hex(a), y = hex(b); return "#" + x.map(function(v, i){ return ("0" + Math.round(v + (y[i] - v) * t).toString(16)).slice(-2); }).join(""); }
+  /* points round a circle in a wall's plane: on a wall turned left (y = Y, u along x) or turned right (x = X, u along y),
+     v up; angles in degrees, 0 along u, 90 straight up */
+  function ringY(Y, uc, vc, r, n, a0, a1){
+    var out = []; n = n || 20; a0 = a0 == null ? 0 : a0; a1 = a1 == null ? 360 : a1;
+    for (var i = 0; i <= n; i++){ var a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; out.push([uc + Math.cos(a) * r, Y, vc + Math.sin(a) * r]); }
+    return out;
+  }
+  function ringX(X, uc, vc, r, n, a0, a1){ return ringY(0, uc, vc, r, n, a0, a1).map(function(q){ return [X, q[0], q[2]]; }); }
+  function hull(pts){
+    pts = pts.slice().sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; });
+    var cr = function(o, a, b){ return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }, lo = [], hi = [], i;
+    for (i = 0; i < pts.length; i++){ while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], pts[i]) <= 0) lo.pop(); lo.push(pts[i]); }
+    for (i = pts.length - 1; i >= 0; i--){ while (hi.length >= 2 && cr(hi[hi.length - 2], hi[hi.length - 1], pts[i]) <= 0) hi.pop(); hi.push(pts[i]); }
+    return lo.slice(0, -1).concat(hi.slice(0, -1));
+  }
+  /* a smooth line through points on the picture (closed: a smooth outline) */
+  function curve(pts, closed){
+    var n = pts.length, d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+    for (var i = 0; i < (closed ? n : n - 1); i++){
+      var a = pts[closed ? (i - 1 + n) % n : Math.max(0, i - 1)], b = pts[i % n], c = pts[(i + 1) % n], e = pts[closed ? (i + 2) % n : Math.min(n - 1, i + 2)];
+      d += " C" + f(b[0] + (c[0] - a[0]) / 6) + " " + f(b[1] + (c[1] - a[1]) / 6) + " " + f(c[0] - (e[0] - b[0]) / 6) + " " + f(c[1] - (e[1] - b[1]) / 6) + " " + f(c[0]) + " " + f(c[1]);
+    }
+    return d + (closed ? " Z" : "");
+  }
+  /* a stroke in a color with an ink edge */
+  function inked(d, w, c){ return L(d, w + 2.2) + L(d, w, c); }
+  function raw(d, w, c, cap){ return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="' + (cap || "butt") + '"/>'; }
+  var GOLD = ["#F2C94C", "#C9971C", "#FFF0B3"], IRON = ["#A9B6C2", "#7E8C9A", "#5D6976", "#D6DEE6"];
+  var TIMBER = { c: "#C9925C", s: "#A87242" }, POST = ["#8A5A34", "#6B4326", "#B07A4A"], STONE = ["#D5D0C6", "#B5AFA3", "#958F84"];
+  var RED = "#D9483B", CREAM = "#FFF3DC", BLUE = "#3F7FB5", GREENP = "#4E9A6B";
+  /* a carved dragon head on the picture, at the end of a beam or a prow: (x, y) is where its neck starts, m = 1 looks
+     right and -1 left, k its size (about 13 wide at 1). An open jaw, an eye, a little horn */
+  function dragon(x, y, m, k, c, sw){
+    var q = function(a, b){ return f(x + a * k * m) + " " + f(y + b * k); };
+    var d = "M" + q(-1.9, .6) + " C" + q(-2.5, -3) + " " + q(-1.7, -6.5) + " " + q(.5, -8.2) + " L" + q(-.2, -11.6) + " L" + q(2.8, -9.3) +
+      " C" + q(5.2, -10.2) + " " + q(8.2, -9.2) + " " + q(10.3, -6.7) + " Q" + q(11.4, -5.6) + " " + q(10.4, -4.5) + " L" + q(5.6, -4.5) + " L" + q(9.3, -2) +
+      " Q" + q(6.4, -.5) + " " + q(3.8, -1.8) + " C" + q(2.7, -1.5) + " " + q(2.1, -.4) + " " + q(2.1, .6) + " Z";
+    return FO(d, c[0], sw || 1.1) + L("M" + q(.2, -5.6) + " Q" + q(1.6, -3.6) + " " + q(1.2, -1), .7, c[1], .9) + circ(x + 5.4 * k * m, y - 7 * k, Math.max(.6, .85 * k), INK) +
+      F("M" + q(6.6, -4.4) + " L" + q(7.5, -3.3) + " L" + q(8.3, -4.4) + " Z", "#FFFFFF");
+  }
+  /* a round shield hung on a wall (face "y" or "x", plane, its center u, v and radius): a wooden rim, a painted face in
+     one of three patterns, an iron boss */
+  function shieldOn(face, plane, u, v, r, c1, c2, kind){
+    var ring = function(rr, a0, a1, n){ return face === "y" ? ringY(plane, u, v, rr, n || 18, a0, a1) : ringX(plane, u, v, rr, n || 18, a0, a1); };
+    var mid = face === "y" ? [u, plane, v] : [plane, u, v], s = FO(D(ring(r)), POST[1], 1.2) + F(D(ring(r * .82)), c1);
+    if (kind === 0) s += F(D([mid].concat(ring(r * .82, 0, 90, 6))), c2) + F(D([mid].concat(ring(r * .82, 180, 270, 6))), c2);
+    else if (kind === 1) s += L(D(ring(r * .52)), 1.5, c2);
+    else s += F(D([mid].concat(ring(r * .82, 90, 270, 10))), c2);
+    var c = P.apply(null, mid);
+    return s + L(D(ring(r * .82)), .7, INK, .6) + FO(D(ring(r * .26, 0, 360, 10)), IRON[3], .8) + circ(c[0] - .5, c[1] - .6, .6, "#FFFFFF");
+  }
+
+  /* ------------------------------------------------------------------ the home: a Viking longhouse ------------------- */
+  var TURF = ["#93C45C", "#76AA48", "#5E9040", "#4A7A36"], SNOWR = ["#F7FBFF", "#E3EDF6", "#CCDCEA", "#B9CCDD"];
+  var homes = {
+    "longhouse": {
+      note: "A long timber hall under a steep turf roof: dragon-head beams crossed at the gables, round shields along the walls, a heavy plank door and smoke from the roof",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the ridge", paint: "Shield paint" },
+      door: [5.5, 8.5], brush: [7.6, 9.2], statue: [3.15, 9.6], spots: { door: [6.45, 10.3] }, h: 8.4,
+      eaves: [[1.9, 8.9, 3.0], [9.3, 8.9, 3.0]], foot: [2.1, 4.3, 9.1, 8.4], base: [[2.1, 8.4], [9.1, 8.4], [9.1, 4.3]], block: [1.9, 4.0, 9.5, 8.6],
+      draw: function(o){
+        var u = o.up || {}, n = o.night, sn = o.snow, s = "", lights = "", i, w;
+        var bp = o.paint && o.paint !== "cream" && T.BOLD[o.paint] ? T.BOLD[o.paint].c : RED;
+        var x0 = 2.1, x1 = 9.1, y0 = 4.3, y1 = 8.4, ze = 3.0, zr = 5.85, ov = .5, og = .34;
+        var ex0 = x0 - og, ex1 = x1 + og, ey0 = y0 - ov, ey1 = y1 + ov, ym = (y0 + y1) / 2, hf = ym - ey0, sl = (zr - ze) / hf;
+        var zroof = function(y){ return zr - Math.abs(y - ym) * sl; };
+        var rf = sn ? SNOWR : TURF;
+        var wy = function(a, b, c, d){ return D(onY(y1, rectUV(a, b, c, d))); }, wx = function(a, b, c, d){ return D(onX(x1, rectUV(a, b, c, d))); };
+        var lineY = function(list){ return D(onY(y1, list), true); }, lineX = function(list){ return D(onX(x1, list), true); };
+        /* the carved beams crossed over a gable (in the plane x = X): each runs up its slope, past the peak, to a dragon head */
+        var beams = function(X){
+          /* the arm toward the back runs steep on the picture and the one toward the front shallow: unequal lengths in the
+             model make the two heads sit level and as far from the crossing as each other */
+          var ta = .34, tb = .62, a = [X, ym - ta, zr + ta * sl], b = [X, ym + tb, zr + tb * sl], pa = P.apply(null, a), pb = P.apply(null, b);
+          return inked(D([[X, ym + .55, zr - .55 * sl], a], true), 1.9, POST[0]) + inked(D([[X, ym - .55, zr - .55 * sl], b], true), 1.9, POST[0]) +
+            dragon(pa[0], pa[1] + 1, 1, .9, [POST[2], POST[1]]) + dragon(pb[0], pb[1] + 1, -1, .9, [POST[2], POST[1]]);
+        };
+        s += beams(ex0);
+        /* the walls: upright planks on a stone footing; the gable end in shade */
+        var zt = zroof(y1), gab = [[x1, y0, 0], [x1, y1, 0], [x1, y1, zt], [x1, ym, zr], [x1, y0, zt]];
+        s += FO(wy(x0, x1, 0, zt), TIMBER.c) + FO(D(gab), TIMBER.s);
+        s += F(D([[x1, y0, ze + .1], [x1, y1, ze + .1], [x1, y1, zt], [x1, ym, zr], [x1, y0, zt]]), mix(TIMBER.s, POST[1], .22));
+        var pl = "", a;
+        for (a = x0 + .35; a < x1 - .1; a += .35) pl += lineY([[a, .5], [a, ze]]);
+        for (a = y0 + .35; a < y1 - .1; a += .35) pl += lineX([[a, .5], [a, zroof(a) - .1]]);
+        s += L(pl, .7, INK, .24);
+        /* the stone footing */
+        s += F(wy(x0, x1, 0, .5), STONE[0]) + F(wx(y0, y1, 0, .5), STONE[1]);
+        var jt = "";
+        for (a = x0 + .5; a < x1 - .1; a += .62) jt += lineY([[a, 0], [a + .06, .26]]) + lineY([[a - .3, .26], [a - .26, .5]]);
+        for (a = y0 + .5; a < y1 - .1; a += .62) jt += lineX([[a, 0], [a + .06, .26]]) + lineX([[a - .3, .26], [a - .26, .5]]);
+        jt += lineY([[x0, .26], [x1, .26]]) + lineX([[y0, .26], [y1, .26]]);
+        s += L(jt, .7, STONE[2], .9) + L(lineY([[x0, .5], [x1, .5]]) + lineX([[y0, .5], [y1, .5]]), 1, INK, .55);
+        /* the gable: a tie beam, a little arched window high up, a gold tooth under the peak */
+        s += inked(lineX([[y0, ze + .1], [y1, ze + .1]]), 1.5, POST[0]);
+        s += FO(D(onX(x1, T.archUV(ym - .5, ym + .5, 3.42, 4.56))), POST[0], 1.2);
+        w = T.win("x", x1, ym - .38, ym + .38, 3.54, 4.42, { night: n, arch: true }); s += w.s; lights += w.lights;
+        var gt = P(x1, ym, 5.02); s += T.tinyTooth(gt[0], gt[1], .5, K.gold);
+        /* shields along the gable wall */
+        [[5.0, bp, CREAM, 0], [6.35, BLUE, GOLD[0], 1], [7.7, GOLD[0], bp, 2]].forEach(function(q){ s += shieldOn("x", x1 + .03, q[0], 1.7, .46, q[1], q[2], q[3]); });
+        s += inked(D([[x1, y1, 0], [x1, y1, zt]], true), 1.8, POST[0]);
+        /* the front wall: a small window each side of the door, and shields between */
+        [[3.1, 3.9], [7.2, 7.98]].forEach(function(q){
+          s += FO(wy(q[0] - .1, q[1] + .1, 1.28, 2.5), POST[0], 1.2);
+          w = T.win("y", y1, q[0], q[1], 1.38, 2.4, { night: n }); s += w.s; lights += w.lights;
+        });
+        [[2.56, bp, CREAM, 2], [4.38, GREENP, CREAM, 1], [6.66, GOLD[0], BLUE, 0], [8.5, bp, CREAM, 0]].forEach(function(q){ s += shieldOn("y", y1 + .03, q[0], 1.86, .43, q[1], q[2], q[3]); });
+        /* the door: heavy planks on two iron straps, a ring to pull, in a carved frame; a stone step */
+        s += FO(wy(4.78, 6.22, 0, 2.84), POST[1], 1.4) + FO(wy(4.94, 6.06, 0, 2.66), "#9A6438", 1.3);
+        var dp = ""; for (a = 5.22; a < 6.0; a += .28) dp += lineY([[a, .04], [a, 2.62]]);
+        s += L(dp, .8, "#6B4326", .9);
+        [.66, 2.0].forEach(function(z){ s += inked(lineY([[4.96, z], [5.82, z]]), 1.3, IRON[2]); var e = P(5.82, y1, z); s += circ(e[0], e[1], 1, IRON[2], .5); });
+        var rg = P(5.84, y1, 1.32); s += circ(rg[0], rg[1], 1.7, "none", 0).replace('fill="none"', 'fill="none" stroke="' + INK + '" stroke-width="2.4"') + circ(rg[0], rg[1], 1.7, "none", 0).replace('fill="none"', 'fill="none" stroke="' + IRON[3] + '" stroke-width="1"');
+        var lt = P(5.5, y1, 2.75); s += L("M" + f(lt[0] - 5) + " " + f(lt[1] + 2.6) + " q2.4 -2.4 4.8 0 q2.4 2.4 4.8 0", .9, GOLD[0]);
+        s += box(4.8, y1, 0, 1.4, .42, .15, { top: STONE[0], left: STONE[1], right: STONE[2] }, { sw: 1.3, si: .9 });
+        /* a lantern on a bracket by the door */
+        var lb = P(6.52, y1 + .02, 2.5), lx = lb[0] - 2.6, ly = lb[1] + 3.2, lg = "M" + f(lx - 1.9) + " " + f(ly) + " h3.8 v5 h-3.8 z";
+        s += L("M" + f(lb[0]) + " " + f(lb[1]) + " h-2.6 v3.2", 1.3) + FO(lg, n ? K.lit : "#FFE9B0", 1) + L("M" + f(lx - 2.5) + " " + f(ly) + " h5 M" + f(lx - 2.5) + " " + f(ly + 5) + " h5", 1.5, IRON[2]);
+        if (n) lights += T.glowAt(lx, ly + 2.5, 12) + FO(lg, K.litHot, 1);
+        /* the front corner posts */
+        s += inked(D([[x0, y1, 0], [x0, y1, ze]], true), 1.6, POST[0]);
+        /* a woodpile against the gable wall, and a water barrel at the front corner */
+        s += FO(D([[9.14, 5.7, 0], [9.52, 5.7, 0], [9.52, 5.52, .7], [9.14, 5.52, .7]]), POST[2], 1.1) + FO(D([[9.14, 4.7, .7], [9.52, 4.7, .7], [9.52, 5.52, .7], [9.14, 5.52, .7]]), sn ? "#FFFFFF" : POST[0], 1.1);
+        s += FO(D([[9.52, 4.52, 0], [9.52, 5.7, 0], [9.52, 5.52, .7], [9.52, 4.7, .7]]), POST[1], 1.1);
+        [[4.76, .18], [5.11, .18], [5.46, .18], [4.94, .5], [5.29, .5]].forEach(function(q){ s += FO(D(ringX(9.53, q[0], q[1], .16, 10)), "#E8C79A", .8) + FO(D(ringX(9.53, q[0], q[1], .06, 6)), POST[0], .5); });
+        s += cyl(8.72, 8.86, 0, .27, .72, .27, K.wood, K.woodShade, sn ? "#FFFFFF" : K.water, { sw: 1.3, si: .8 });
+        [.2, .52].forEach(function(z){ var c = P(8.72, 8.86, z); s += L("M" + f(c[0] - T.RX(.27)) + " " + f(c[1]) + " A" + f(T.RX(.27)) + " " + f(T.RY(.27)) + " 0 0 0 " + f(c[0] + T.RX(.27)) + " " + f(c[1]), 1.2, IRON[2]); });
+        /* the roof's end: the turf's edge over a carved barge board, down both slopes */
+        var edge = function(ya, yb, za, zb, c){ return FO(D([[ex1, ya, za - .14], [ex1, yb, zb - .16], [ex1, yb, zb - .56], [ex1, ya, za - .5]]), c, 1.2); };
+        s += edge(ey0, ym, ze, zr, POST[1]) + edge(ey1, ym, ze, zr, POST[0]);
+        s += FO(D([[ex1, ey0, ze], [ex1, ym, zr], [ex1, ym, zr - .16], [ex1, ey0, ze - .14]]), rf[3], 1.1) + FO(D([[ex1, ey1, ze], [ex1, ym, zr], [ex1, ym, zr - .16], [ex1, ey1, ze - .14]]), rf[2], 1.1);
+        /* the eave board under the turf, then the near slope: sod in courses, tufts and daisies, a shaggy eave */
+        s += FO(D([[ex0, ey1, ze - .06], [ex1, ey1, ze - .06], [ex1, ey1, ze - .3], [ex0, ey1, ze - .3]]), POST[0], 1.1);
+        var sp = function(ax, t){ return [ax, ey1 - hf * t, ze + (zr - ze) * t]; };
+        s += FO(D([sp(ex0, 0), sp(ex1, 0), sp(ex1, 1), sp(ex0, 1)]), rf[0], 1.6);
+        s += F(D([sp(ex0, 0), sp(ex1, 0), sp(ex1, .16), sp(ex0, .16)]), rf[1], .8);
+        var cs = ""; [.36, .68].forEach(function(t){ cs += D([sp(ex0 + .1, t), sp(ex1 - .1, t)], true); });
+        s += L(cs, .8, INK, .2);
+        var R = T.rng(83), tf = "", fl = "";
+        for (i = 0; i < 30; i++){
+          var q = P.apply(null, sp(ex0 + .35 + R() * (ex1 - ex0 - .7), .08 + R() * .84));
+          tf += "M" + f(q[0] - 1.6) + " " + f(q[1]) + " l.6 -2.6 M" + f(q[0]) + " " + f(q[1]) + " v-3.2 M" + f(q[0] + 1.6) + " " + f(q[1]) + " l-.6 -2.6 ";
+          if (i % 5 === 2) fl += circ(q[0] + 4, q[1] - 2, 1.5, i % 2 ? "#FFFFFF" : "#FFE27A", .6) + circ(q[0] + 4, q[1] - 2, .5, i % 2 ? "#FFE27A" : "#F28C28");
+        }
+        s += L(tf, 1, sn ? "#B9CCDD" : rf[2], .9) + (sn ? "" : fl);
+        if (!sn) s += T.HI(D([sp(ex0 + .7, .12), sp(ex0 + 1.5, .8)], true), 1.6);
+        var fr = [sp(ex0, .03)], N = 26;
+        for (i = 0; i <= N; i++) fr.push([ex0 + (ex1 - ex0) * i / N, ey1, ze - (i % 2 ? .3 : .08)]);
+        fr.push(sp(ex1, .03));
+        s += FO(D(fr), sn ? "#FFFFFF" : rf[1], 1.1);
+        /* the ridge pole, and the beams crossed at the near gable */
+        var rc = D([[ex0 - .05, ym, zr], [ex1 + .05, ym, zr]], true);
+        s += L(rc, 3.6) + L(rc, 1.6, sn ? "#FFFFFF" : POST[2]);
+        s += beams(ex1);
+        /* the smoke hood on the ridge */
+        s += box(6.4, ym - .34, zr - .3, .7, .62, .62, { top: "#3B2E3A", left: POST[2], right: POST[0] }, { sw: 1.4, si: .9 });
+        s += FO(D([[6.3, ym + .36, zr + .3], [7.2, ym + .36, zr + .3], [7.2, ym - .02, zr + .72], [6.3, ym - .02, zr + .72]]), sn ? "#FFFFFF" : rf[1], 1.2) + FO(D([[7.2, ym - .42, zr + .3], [7.2, ym + .36, zr + .3], [7.2, ym - .02, zr + .72]]), POST[1], 1.1);
+        var ct = P(6.75, ym, zr + .74); s += T.smoke(ct[0] + 2, ct[1] - 5);
+        if (u.flag) s += T.flagOn(3.5, ym, zr - .05, 2.2);
+        if (n) lights += T.firefly(132, 152, .4) + T.firefly(290, 140, 1.6);
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: misty fjord ------------------------- */
+  /* drawn on the picture as it stands (farLift 0): the water's far edge at y 58, the cliffs' feet behind the hill */
+  function peak(cx, py, w, base, c){
+    var top = " L" + f(cx - w * .12) + " " + f(py + 4) + " Q" + f(cx) + " " + f(py - 2) + " " + f(cx + w * .12) + " " + f(py + 4);
+    var s = FO("M" + f(cx - w) + " " + f(base) + top + " L" + f(cx + w) + " " + f(base) + " Z", c[0], 1.2);
+    s += F("M" + f(cx + 1) + " " + f(py) + " L" + f(cx + w * .12) + " " + f(py + 4) + " L" + f(cx + w) + " " + f(base) + " L" + f(cx + w * .3) + " " + f(base) + " Q" + f(cx + w * .12) + " " + f(py + (base - py) * .5) + " " + f(cx + 1) + " " + f(py) + " Z", c[1], .9);
+    var h = .46, lx = cx - w * (.12 + .88 * h), rx = cx + w * (.12 + .88 * h), ly = py + 4 + (base - py - 4) * h, d = "M" + f(lx) + " " + f(ly) + top + " L" + f(rx) + " " + f(ly);
+    for (var j = 1; j < 6; j++) d += " L" + f(rx + (lx - rx) * j / 6) + " " + f(ly + (j % 2 ? 3.6 : -1.6));
+    return s + FO(d + " Z", c[2], 1);
+  }
+  function heather(x, y, c, k){
+    var s = L("M" + f(x) + " " + f(y) + " q-.6 " + f(-4 * k) + " -2.2 " + f(-6.4 * k) + " M" + f(x) + " " + f(y) + " q.8 " + f(-4 * k) + " 2 " + f(-7 * k), 1, "#5E8A4A");
+    [[-1.4, -4], [-2.2, -6.2], [1.2, -4.6], [2, -6.8], [.2, -2.8]].forEach(function(q){ s += circ(x + q[0] * k, y + q[1] * k, 1.05 * k, c); });
+    return s;
+  }
+  var scenes = {
+    "misty-fjord": T.hillScene({
+      note: "Tall dark cliffs dropping into still water, a waterfall, mist low on the fjord, a far snow peak and a little sail; northern lights at night",
+      path: "stones", treeKind: "pine", lamp: "lantern", grade: ["#BFE9E4", .06], farLift: 0,
+      ground: function(o){ return o.snow ? ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"] : o.night ? ["#467F6C", "#3D7362", "#346657", "#285247"] : ["#A2D29C", "#92C68E", "#7DB67F", "#5E9A6A"]; },
+      sky: function(o){
+        if (o.night){
+          /* the northern lights: two curtains, each a bright wavy hem with its glow fading up from it */
+          var hem = function(a){ return 31 - 12 * Math.sin((a - 60) / 34) - (a - 60) * .05; }, top = function(a){ return hem(a) - 12 - 8 * Math.abs(Math.sin(a / 23)); }, au = "";
+          var sheet = function(x0, x1, dy, k){ return T.D2(T.trace(function(v){ return hem(v) + dy; }, x0, x1, 6).concat(T.trace(function(v){ return dy + hem(v) + (top(v) - hem(v)) * k; }, x0, x1, 6).reverse())); };
+          [1, .62, .3].forEach(function(k){ au += F(sheet(62, 280, 0, k), "#6FF0C0", .15); });
+          au += L(T.D2(T.trace(hem, 62, 280, 6), true), 2.4, "#A6FBD6", .7);
+          [.6, .3].forEach(function(k){ au += F(sheet(150, 290, 17, k), "#8FE8FF", .14); });
+          au += L(T.D2(T.trace(function(v){ return hem(v) + 17; }, 150, 290, 6), true), 1.8, "#A9EEFF", .5);
+          return T.bands(["#141C44", "#192452", "#1F2E60", "#25396C", "#2C4476", "#34507E"], 0, 150) + '<g class="tp-twinkle" style="animation-duration:7s">' + au + "</g>" + T.moon(302, 26) + T.starField(63, 24, 96);
+        }
+        return T.bands(["#A6D6E0", "#B6DFE5", "#C6E8E9", "#D6EFEC", "#E3F4EE", "#EEF8F1"], 0, 150) + T.sun(300, 23) + T.cloud(148, 20, .7) + T.cloud(240, 10, .5);
+      },
+      far: function(o){
+        var n = o.night, sn = o.snow, s = "", HZ = 58;
+        var pk = sn ? ["#E4ECF4", "#CEDBE8", "#FFFFFF"] : n ? ["#3C4C78", "#32416A", "#C6D0EA"] : ["#B4C9D8", "#9AB3C6", "#FFFFFF"];
+        var wat = n ? ["#24506A", "#1C4058", "#3D6E88"] : sn ? ["#C6E0EA", "#AFD0DE", "#E6F4F8"] : ["#98CFD2", "#7BBABF", "#C4E7E6"];
+        var mid = sn ? ["#D9E6EC", "#C2D3DE"] : n ? ["#35586C", "#2B4A5E"] : ["#9CBDC2", "#84A9B0"];
+        var cl = sn ? ["#8AA2AC", "#70899A", "#5A7384"] : n ? ["#2B4656", "#213947", "#182C38"] : ["#5F8388", "#496B72", "#39575E"];
+        var lit = mix(cl[0], "#FFFFFF", n ? .08 : .16), cap = sn ? "#FFFFFF" : n ? "#3F7566" : "#8DC48A";
+        var pc = n ? ["#1F4038", "#17332C"] : sn ? ["#8FBBAA", "#76A594"] : ["#3F7F62", "#2F6A50"];
+        /* the far snow peaks */
+        s += peak(264, 32, 30, HZ + 2, pk) + peak(212, 14, 46, HZ + 2, pk);
+        /* the still water */
+        s += F("M0 " + HZ + " H400 V300 H0 Z", wat[0]) + F("M0 " + HZ + " H400 V" + (HZ + 4) + " H0 Z", wat[2], .8) + L("M0 " + HZ + " H400", 1.1, INK, .45);
+        /* the far headlands, one behind the other, and what they throw on the water */
+        var hl = "M118 62 L130 46 Q140 38 152 42 L166 39 Q178 43 184 52 L198 62 Z", hr = "M232 62 L244 50 Q254 44 266 46 L282 41 L302 44 V62 Z";
+        s += F("M118 62 H198 Q172 71 150 68 Q130 70 118 62 Z", wat[1], .75) + F("M232 62 H302 Q276 70 256 67 Q240 68 232 62 Z", wat[1], .75);
+        s += FO(hl, mid[0], 1.2) + F("M166 39 Q178 43 184 52 L198 62 H176 Q174 48 166 39 Z", mid[1]) + FO(hr, mid[0], 1.2) + F("M282 41 L302 44 V62 H290 Q290 50 282 41 Z", mid[1]);
+        [[134, 44, 7], [142, 41, 9], [158, 41, 7], [250, 48, 7], [262, 46, 8], [276, 44, 7]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], [mix(pc[0], mid[0], .45), mix(pc[1], mid[0], .45)], false).replace(/stroke-width="1.6"/g, 'stroke-width=".8"'); });
+        /* the little sail, far off */
+        s += '<g opacity="' + (n ? ".8" : "1") + '">' + L("M239 70.6 h22", 1, "#FFFFFF", .7) + FO("M243 68.6 q7 3.6 14 0 l1 -2 q-8 2.2 -16 0 z", POST[0], .8) + L("M250 67 v-9.6", 1) +
+          FO("M245.4 57.8 h9.2 q1.3 3.6 0 6.8 h-9.2 q-1.3 -3.4 0 -6.8 z", CREAM, .8) + raw("M248.3 58.2 v6 M251.7 58.2 v6", 1.3, RED) + "</g>";
+        /* mist lying along the far shore */
+        s += G("tp-cloud", F("M112 63 q16 -5 34 -1 q22 -6 46 0 q26 -5 50 1 q22 -4 40 0 q14 -3 26 1 v5 q-100 5 -196 0 Z", "#FFFFFF", n ? .3 : .6));
+        /* the cliff on the left: its top in grass, its face to the fjord in shade, the waterfall down it */
+        var lc = "M-10 300 V30 L18 26 L44 29 L60 22 L82 24 L95 29 L101 42 L98 54 L106 66 L109 80 L118 88 L128 93 V300 Z";
+        s += FO(lc, cl[0], 1.5) + F("M95 29 L101 42 L98 54 L106 66 L109 80 L118 88 L128 93 V300 H92 L90 84 L84 62 L88 44 Z", cl[1]);
+        s += L("M30 46 q14 -3 30 1 q10 2 22 -1 M24 66 q18 -4 38 2 q10 2 18 0 M34 88 q16 -3 30 2 M40 110 q14 -2 26 2", 1, cl[2], .7);
+        s += FO("M-10 30 L18 26 L44 29 L60 22 L82 24 L95 29 L97 34 L82 30 L62 28 L44 35 L18 32 L-10 36 Z", cap, 1.2);
+        var fall = "M90 27 L96 29 Q102 43 100 55 Q108 68 111 82 L117 93 L107 93 Q104 76 96 58 Q98 42 90 27 Z";
+        s += FO(fall, "#FFFFFF", 1) + G("tp-twinkle", L("M94 32 Q99 44 98 56 M101 62 Q106 74 108 88 M104 70 Q108 80 111 90", 1, n ? "#9CC3D8" : "#8FCBE0", .9));
+        [[50, 27, 15], [66, 23, 20], [79, 25, 14], [30, 27, 13]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], pc); });
+        /* the nearer shoulder of the left cliff */
+        s += FO("M-10 300 V66 L30 62 L52 66 L64 76 L70 94 L80 114 L92 142 V300 Z", cl[1], 1.4) + F("M52 66 L64 76 L70 94 L80 114 L92 142 V300 H70 L66 110 L58 84 Z", cl[2]) +
+          FO("M-10 66 L30 62 L52 66 L56 71 L30 68 L-10 72 Z", cap, 1.1) + T.pine(40, 65, 17, pc) + L("M4 92 q14 -3 28 1 q8 2 16 0 M2 118 q16 -3 32 2", 1, cl[2], .6);
+        /* the cliff on the right: its face to the fjord takes the light */
+        var rcl = "M410 300 V54 L374 51 L350 55 L328 52 L308 58 L293 56 L287 65 L291 75 L282 83 L280 92 L270 99 V300 Z";
+        s += FO(rcl, cl[0], 1.5) + F("M308 58 L293 56 L287 65 L291 75 L282 83 L280 92 L270 99 V300 H300 L302 96 L306 76 Z", lit);
+        s += L("M312 74 q16 -3 34 1 M306 94 q18 -3 36 2 M318 114 q12 -2 22 1", 1, cl[2], .7);
+        s += FO("M410 54 L374 51 L350 55 L328 52 L308 58 L293 56 L291 61 L308 63 L328 58 L350 61 L374 57 L410 60 Z", cap, 1.2);
+        [[304, 57, 11], [322, 54, 14], [338, 54, 12], [354, 55, 16]].forEach(function(q){ s += T.pine(q[0], q[1], q[2], pc); });
+        s += FO("M410 300 V84 L372 80 L352 86 L342 98 L336 118 L324 146 V300 Z", cl[1], 1.4) + F("M352 86 L342 98 L336 118 L324 146 V300 H346 L350 140 L356 112 Z", lit, .55) + L("M362 106 q14 -3 30 1 M356 128 q16 -3 34 2", 1, cl[2], .6) + FO("M410 84 L372 80 L352 86 L349 91 L372 86 L410 90 Z", cap, 1.1) + T.pine(366, 82, 16, pc) + T.pine(388, 82, 12, pc);
+        /* mist at the cliffs' feet, where the fall lands, and the water's quiet lines */
+        s += G("tp-wave", L("M190 72 h12 M214 78 h16 M176 80 h8 M262 78 h10 M146 76 h10", 1.1, "#FFFFFF", .6));
+        s += G("tp-cloud", F("M98 88 q10 -8 24 -3 q14 -5 28 2 q8 3 4 7 q-30 4 -56 0 q-4 -3 0 -6 Z", "#FFFFFF", n ? .4 : .8) + F("M232 86 q14 -7 30 -2 q12 -4 22 3 q4 4 -2 6 q-28 3 -48 -1 q-6 -3 -2 -6 Z", "#FFFFFF", n ? .35 : .7));
+        return s;
+      },
+      flat: function(o, on){
+        if (o.snow) return T.scatter(211, 10, on, function(sx, sy){ return ell(sx, sy, 3, 1.2, "#DCEAF6", 0); }).join("");
+        var g = o.night ? "#346657" : "#5E9A6A", hc = o.night ? ["#8A7AB0", "#A583B0"] : ["#B77BD6", "#E08AC0"];
+        return T.scatter(211, 26, on, function(sx, sy){ return T.tuft(sx, sy, g, .8); }).join("") +
+          T.scatter(212, 14, on, function(sx, sy, i){ return heather(sx, sy, hc[i % 2], .8); }).join("") +
+          T.scatter(214, 10, on, function(sx, sy, i){ return ell(sx, sy, 2.3, 1.4, o.night ? "#8E98A3" : ["#D0CBC0", "#BDB7AB"][i % 2], .7); }).join("");
+      },
+      props: function(o, on){
+        var pc = o.night ? ["#2C5A4C", "#22493E"] : ["#42876A", "#316F55"], hc = o.night ? ["#8A7AB0", "#A583B0"] : ["#B77BD6", "#E08AC0"];
+        var st = o.night ? ["#8E98A3", "#6E7882"] : o.snow ? ["#EEF2F6", "#D3DFEB"] : ["#C9C4BA", "#A6A096"], moss = o.snow ? "#FFFFFF" : o.night ? "#3F7566" : "#7DB67F";
+        return T.scatter(213, 9, on, function(sx, sy, i, R, x, y){
+          var s, k = i % 4;
+          if (k === 0) s = ell(sx, sy + 1, 9, 2.6, "#000", 0, .12) + T.pine(sx, sy + 1, 30 + R() * 10, pc, o.snow);
+          else if (k === 1) s = FO(T.lumps(sx, sy - 5, 8.4, 60 + i, 7, .72), st[0], 1.4) + F(T.lumps(sx + 2.6, sy - 3.6, 5.4, 64 + i, 6, .7), st[1], .8) + F(T.lumps(sx - 1.6, sy - 9.4, 5, 68 + i, 6, .42), moss) + FO(T.lumps(sx + 9.4, sy - 2, 4, 72 + i, 6, .7), st[0], 1.1);
+          else if (k === 2) s = ell(sx, sy + 1, 14, 3, "#000", 0, .12) + T.pine(sx - 5, sy, 25, pc, o.snow) + T.pine(sx + 6, sy + 2, 19, pc, o.snow);
+          /* a cairn: flat stones stacked to mark the way */
+          else if (i === 3) s = ell(sx, sy + .6, 8, 2.4, "#000", 0, .12) + ell(sx, sy - 2, 6.4, 3, st[0], 1.2) + ell(sx + .6, sy - 6, 5, 2.5, st[1], 1.1) + ell(sx - .4, sy - 9.6, 3.8, 2.1, st[0], 1.1) + ell(sx + .4, sy - 12.6, 2.4, 1.5, st[1], 1) + (o.snow ? ell(sx + .4, sy - 13.6, 2, .9, "#FFFFFF", 0) : "");
+          else s = o.snow ? T.pine(sx, sy + 1, 20, pc, true) : heather(sx - 4, sy, hc[0], 1.3) + heather(sx + 1, sy + 1, hc[1], 1.5) + heather(sx + 6, sy, hc[0], 1.2) + T.tuft(sx, sy + 1, o.night ? "#346657" : "#5E9A6A", 1.1);
+          return { x: x, y: y, s: s };
+        });
+      }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* the rune stone's carvings, on the picture round the middle of its foot: the serpent band (its body arched round the
+     stone's edge, its head and its tail curled in at the foot) and what is carved inside it. c: [band, its line, marks] */
+  function carving(x, y, c){
+    var band = [[-8.4, -3.4], [-9.6, -12], [-9.2, -21], [-7.4, -29], [-4.4, -34.6], [-1, -37], [2.4, -34.6], [4.6, -30], [7.6, -25], [9.2, -18], [9.8, -10], [8.8, -3.4]].map(function(q){ return [x + q[0], y + q[1]]; });
+    var d = curve(band) + " Q" + f(x + 8.4) + " " + f(y - .4) + " " + f(x + 5.6) + " " + f(y - 1.6), tail = "M" + f(x - 8.4) + " " + f(y - 3.4) + " Q" + f(x - 8) + " " + f(y - .2) + " " + f(x - 5) + " " + f(y - 1) + " Q" + f(x - 3.2) + " " + f(y - 2.6) + " " + f(x - 4.8) + " " + f(y - 4);
+    var s = raw(d + " " + tail, 4, c[1], "round") + raw(d + " " + tail, 2.5, c[0], "round") + '<path d="' + d + '" fill="none" stroke="' + c[1] + '" stroke-width=".9" stroke-dasharray=".2 2.8" stroke-linecap="round"/>';
+    /* its head, looking in */
+    s += '<ellipse cx="' + f(x + 4.2) + '" cy="' + f(y - 2) + '" rx="2.6" ry="1.8" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width=".8"/>' + circ(x + 3.8, y - 2.5, .5, c[1]) + L("M" + f(x + 1.7) + " " + f(y - 1.8) + " l-1.6 -.6 M" + f(x + 1.7) + " " + f(y - 1.8) + " l-1.6 .7", .6, c[1]);
+    /* inside the band: a sun wheel, a knot of four loops, a wave and a row of dots: shapes, never letters */
+    var sx = x - .6, sy = y - 27.4, rays = "";
+    for (var i = 0; i < 8; i++){ var a = i * Math.PI / 4; rays += "M" + f(sx + Math.cos(a) * 2.6) + " " + f(sy + Math.sin(a) * 2.6) + " L" + f(sx + Math.cos(a) * 4.2) + " " + f(sy + Math.sin(a) * 4.2) + " "; }
+    s += L(rays, .9, c[1]) + circ(sx, sy, 2.2, c[2], 0).replace("/>", ' stroke="' + c[1] + '" stroke-width=".9"/>') + circ(sx, sy, .7, c[1]);
+    var kx = x + .2, ky = y - 17;
+    s += L("M" + f(kx) + " " + f(ky) + " c-5.6 -5.6 -5.6 5.6 0 0 c5.6 5.6 5.6 -5.6 0 0 c-5.6 5.6 5.6 5.6 0 0 c5.6 -5.6 -5.6 -5.6 0 0", 2.2, c[1]) + L("M" + f(kx) + " " + f(ky) + " c-5.6 -5.6 -5.6 5.6 0 0 c5.6 5.6 5.6 -5.6 0 0 c-5.6 5.6 5.6 5.6 0 0 c5.6 -5.6 -5.6 -5.6 0 0", 1, c[0]);
+    s += L("M" + f(x - 4.6) + " " + f(y - 9.4) + " q1.6 -2 3.2 0 q1.6 2 3.2 0 q1.6 -2 3.2 0", .9, c[1]) + circ(x - 3, y - 6.4, .6, c[1]) + circ(x + .2, y - 6.4, .6, c[1]) + circ(x + 3.4, y - 6.4, .6, c[1]);
+    return s;
+  }
+  var SHAPE = [[-10.4, 0], [-12.6, -8], [-12.8, -18], [-11.6, -27], [-9.6, -35], [-5.6, -41], [-1.4, -43.6], [3, -41.6], [6.4, -36], [8.4, -32.6], [11, -29], [12.4, -20], [13.2, -9], [11.6, 0], [0, 1.6]];
+  /* the forge's bellows: two boards hinged at the nozzle, pleated leather between, a handle; it squeezes while the egg plays */
+  function bellows(){
+    var cx = 2.74, cy = 1.24, r = .52, tip = [1.9, cy], zb = .55, zt = function(u){ return .8 + (u - 1.9) * .52; }, out = [], i, s = "";
+    for (i = 0; i <= 16; i++){ var a = (-118 + 236 * i / 16) * Math.PI / 180; out.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+    out.push(tip);
+    var topP = out.map(function(q){ return [q[0], q[1], zt(q[0])]; }), botP = out.map(function(q){ return [q[0], q[1], zb]; });
+    /* the leather between the boards, pleated; the lower board's edge; the upper board with its seam */
+    s += inked(D([[cx + r - .06, cy, zb + .03], [cx + r + .3, cy, zb + .03]], true), 1.6, K.wood);
+    s += FO(T.D2(hull(topP.concat(botP).map(function(q){ return P(q[0], q[1], q[2]); }))), "#9C4A34", 1.3);
+    var front = out.slice(5, 17).concat([tip]);
+    [.25, .5, .75].forEach(function(t){ s += L(D(front.map(function(q){ return [q[0], q[1], zb + (zt(q[0]) - zb) * t]; }), true), 1, "#6B2E22"); });
+    s += L(D(front.map(function(q){ return [q[0], q[1], zb + .03]; }), true), 1.8, K.wood);
+    s += FO(D(topP), K.woodLight, 1.3) + L(D([[tip[0] + .24, cy, zt(tip[0] + .24)], [cx + r - .14, cy, zt(cx + r - .14)]], true), .8, K.wood, .9);
+    [[cx - .1, cy - .3], [cx - .1, cy + .3]].forEach(function(q){ var c = P(q[0], q[1], zt(q[0])); s += circ(c[0], c[1], .7, IRON[2]); });
+    s += inked(D([[cx + r - .04, cy, zt(cx + r) - .01], [cx + r + .3, cy, zt(cx + r + .3)]], true), 1.6, K.wood);
+    s += inked(D([[tip[0] + .06, cy, .7], [tip[0] - .16, cy, .74]], true), 1.8, IRON[2]);
+    return '<g class="tp-bel" style="transform-box:fill-box;transform-origin:0% 100%">' + s + "</g>";
+  }
+  function coalsAt(){ return P(1.05, 1.38, 1.0); }
+  /* the longship's oars: each swings from its port while the egg plays */
+  function oar(x, y){
+    var d = "M" + f(x) + " " + f(y) + " L" + f(x - 6.6) + " " + f(y + 10.4), b = "M" + f(x - 4.5) + " " + f(y + 7.1) + " L" + f(x - 6.9) + " " + f(y + 10.9);
+    return '<g class="tp-oar" style="transform-box:fill-box;transform-origin:100% 0%">' + L(d, 2.3) + L(d, .9, K.woodLight) + L(b, 3.3) + L(b, 1.7, K.woodLight) + "</g>";
+  }
+  var yard = {
+    "rune-stone": {
+      note: "A tall standing stone carved with a red serpent band, a sun wheel and a knot, moss at its foot", spot: [3.3, 3.4],
+      egg: { n: "The rune stone", does: "its carvings glow", say: "It says: brush twice a day. Probably. I only read knots." }, anim: "tp-pop 2.8s",
+      draw: function(o){
+        var n = o.night, sn = o.snow, g = P(1.8, 1.9, 0), x = g[0], y = g[1], s = ell(x + 3, y + 1, 22, 7.4, "#1B2A3A", 0, .1);
+        var st = n ? ["#B4B8C2", "#8B909C", "#6E7480"] : ["#D8D5CF", "#ADA9A2", "#8C8880"], front = SHAPE.map(function(q){ return [x + q[0], y + q[1]]; }), back = front.map(function(q){ return [q[0] + 4.4, q[1] - 2.6]; });
+        s += FO(T.D2(hull(front.concat(back))), st[1], 1.5) + FO(curve(front, true), st[0], 1.5);
+        /* weathering: a crack, a few pits, a paler top edge */
+        s += L("M" + f(x - 10) + " " + f(y - 30) + " q2 -6.4 6 -9.6", 1.6, "#FFFFFF", .5) + L("M" + f(x + 8.6) + " " + f(y - 32.4) + " l-2.4 2 .4 2.6 M" + f(x + 11.6) + " " + f(y - 12) + " l-1.8 1.6", .8, st[2], .8);
+        s += carving(x, y - 2.2, ["#C2553F", st[2], st[0]]);
+        /* moss and little stones at its foot, a sprig of heather */
+        var moss = sn ? ["#FFFFFF", "#DCEAF6"] : n ? ["#4A8466", "#3A6E56"] : ["#7DB86A", "#5E9A52"];
+        s += FO(T.lumps(x - 9.4, y + .6, 6, 31, 7, .5), moss[0], 1.1) + FO(T.lumps(x + 10, y + .2, 5, 35, 7, .5), moss[0], 1.1) + F(T.lumps(x + .6, y + 2, 5.4, 39, 7, .4), moss[1]);
+        s += ell(x - 17, y + 2.4, 3.4, 2, st[1], 1) + ell(x + 18.4, y + 3, 2.6, 1.6, st[0], .9) + ell(x + 15, y + 4.6, 1.8, 1.1, st[1], .8);
+        if (!sn) s += heather(x - 15.6, y + .4, "#B77BD6", 1) + heather(x + 14, y + 1, "#E08AC0", .9) + F(T.lumps(x + 8.4, y - 33.6, 3.2, 43, 6, .5), moss[0], .9) + F(T.lumps(x - 11.4, y - 14, 2.4, 47, 6, .8), moss[0], .9);
+        else s += FO(T.lumps(x - 1, y - 43, 6.4, 45, 7, .34), "#FFFFFF", 1);
+        return s;
+      },
+      bits: function(){
+        var g = P(1.8, 1.9, 0), x = g[0], y = g[1];
+        return ell(x, y - 21, 17, 25, "#8FF0E0", 0, .26) + carving(x, y - 2.2, ["#B9FFF0", "#3FBFB0", "#E6FFFA"]) + T.dmStar(x - 17, y - 34, 3.4, "#FFFFFF", "") + T.dmStar(x + 18, y - 24, 2.8, "#B9FFF0", "") + T.dmStar(x + 11, y - 47, 2.4, "#FFFFFF", "");
+      }
+    },
+    "forge": {
+      note: "A stone forge with glowing coals and its bellows, an anvil on a stump with a hammer on it, a quench bucket", spot: [3.35, 3.45],
+      egg: { n: "The forge", does: "the bellows puff, the coals flare and sparks fly", say: "Clang, clang! Forging a crown. A gold one, for a molar." }, anim: "tp-sparks 2s ease-out",
+      move: { ".tp-bel": "tp-boing .6s ease 3" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, s = ell.apply(null, P(1.9, 1.95, 0).concat([31, 11, "#1B2A3A", 0, .1])), i;
+        var SC = { top: STONE[0], left: STONE[0], right: STONE[1] }, wood = { top: K.woodLight, left: K.wood, right: K.woodShade };
+        /* the back wall and its chimney, then the hearth in front of it */
+        var hx1 = 1.8, hy1 = 1.9;
+        s += box(.3, .46, 0, hx1 - .3, .36, 2.0, SC) + box(.72, .46, 2.0, .66, .36, .62, { top: "#3B2E3A", left: STONE[0], right: STONE[1] }, { sw: 1.5, si: .9 });
+        var ch = P(1.05, .64, 2.62); s += T.smoke(ch[0], ch[1] - 5);
+        if (sn) s += ell.apply(null, P(.48, .64, 2.02).concat([3.4, 1.3, "#FFFFFF", 0])) + ell.apply(null, P(1.6, .64, 2.02).concat([3.4, 1.3, "#FFFFFF", 0]));
+        s += box(.3, .82, 0, hx1 - .3, hy1 - .82, 1.0, SC);
+        var jt = "";
+        [[1.1, .34], [1.55, .34], [.8, .68], [1.35, .68], [1.15, 1.02]].forEach(function(q){ jt += D([[q[0], hy1, q[1] - .34], [q[0], hy1, q[1]]], true); });
+        jt += D([[.3, hy1, .34], [hx1, hy1, .34]], true) + D([[.3, hy1, .68], [hx1, hy1, .68]], true) + D([[hx1, .82, .34], [hx1, hy1, .34]], true) + D([[hx1, .82, .68], [hx1, hy1, .68]], true) + D([[hx1, 1.4, 0], [hx1, 1.4, .34]], true) + D([[hx1, 1.1, .34], [hx1, 1.1, .68]], true) + D([[hx1, 1.6, .68], [hx1, 1.6, 1.0]], true);
+        [[.7, 1.2], [1.3, 1.62], [.6, 1.84]].forEach(function(q){ jt += D([[.3, .82, q[1]], [hx1, .82, q[1]]], true) + D([[q[0], .82, q[1] - .3], [q[0], .82, q[1]]], true); });
+        s += L(jt, .8, STONE[2], .9);
+        /* the fire pit: dark ash, a heap of coals, a flame or two */
+        s += FO(D([[.5, 1.0, 1.0], [hx1 - .2, 1.0, 1.0], [hx1 - .2, hy1 - .16, 1.0], [.5, hy1 - .16, 1.0]]), "#4A3C44", 1.1);
+        var c = coalsAt(), cx = c[0], cy = c[1];
+        s += FO(T.lumps(cx, cy - .6, 7.4, 21, 8, .5), "#3B2E3A", 1) + circ(cx - 3.6, cy - .8, 2, "#E5484D", .6) + circ(cx + .4, cy - 2, 2.4, "#F28C28", .6) + circ(cx + 4, cy - .6, 1.9, "#E5484D", .6) + circ(cx - .8, cy + .6, 1.6, "#FFD23F", .5) + circ(cx + 2.4, cy + 1, 1.3, "#F28C28", .5);
+        s += G("tp-twinkle", FO("M" + f(cx - 2.4) + " " + f(cy - 2.4) + " q-1.8 -3.4 1 -6.4 q.4 2 1.8 2.6 q.2 -2.6 2 -4 q2.6 3.8 .6 7.8 z", "#FFB23F", .8) + F("M" + f(cx - .4) + " " + f(cy - 2.6) + " q-.8 -2 .8 -3.6 q1.4 1.8 .2 3.6 z", "#FFE27A"));
+        /* the bellows on its stand, blowing into the hearth's side */
+        s += box(2.28, 1.0, 0, .16, .48, .55, wood, { sw: 1.1, si: .7 }) + box(2.9, 1.0, 0, .16, .48, .55, wood, { sw: 1.1, si: .7 }) + bellows();
+        /* the quench bucket at the hearth's front corner: water, two iron hoops, a rope handle */
+        s += cyl(.8, 2.86, 0, .3, .62, .37, K.wood, K.woodShade, sn ? "#EAF6FA" : K.water, { sw: 1.4, si: .9 });
+        [.16, .44].forEach(function(z, k){ var b = P(.8, 2.86, z), r = .31 + k * .035; s += L("M" + f(b[0] - T.RX(r)) + " " + f(b[1]) + " A" + f(T.RX(r)) + " " + f(T.RY(r)) + " 0 0 0 " + f(b[0] + T.RX(r)) + " " + f(b[1]), 1.2, IRON[2]); });
+        var bt = P(.8, 2.86, .62); s += L("M" + f(bt[0] - 4.4) + " " + f(bt[1]) + " Q" + f(bt[0]) + " " + f(bt[1] - 8.4) + " " + f(bt[0] + 4.4) + " " + f(bt[1]), 1.1) + (sn ? "" : L("M" + f(bt[0] - 1.8) + " " + f(bt[1] + .2) + " h3", .9, "#FFFFFF", .8));
+        /* the anvil on its stump, out in front and clear of the hearth: the horn to the right */
+        var av = "";
+        av += cyl(2.5, 2.72, 0, .5, .56, .46, K.wood, K.woodShade, "#E8C79A", { sw: 1.4, si: .9 });
+        var st = P(2.5, 2.72, .56); av += ell(st[0], st[1], T.RX(.26), T.RY(.26), "none", 0).replace('fill="none"', 'fill="none" stroke="' + K.wood + '" stroke-width=".8"');
+        var az = .56, ya = 2.5, yb = 2.94, prof = [[2.1, 0], [2.9, 0], [2.9, .16], [2.72, .18], [2.68, .44], [2.94, .46], [3.42, .7], [2.94, .78], [1.96, .78], [1.96, .5], [2.3, .44], [2.28, .18], [2.1, .16]];
+        av += FO(D([[2.9, ya, az], [2.9, yb, az], [2.9, yb, az + .16], [2.9, ya, az + .16]]), IRON[2], 1) + FO(D([[2.94, ya, az + .46], [3.42, (ya + yb) / 2, az + .7], [2.94, yb, az + .46]]), IRON[2], 1);
+        av += FO(D([[1.96, ya, az + .78], [2.94, ya, az + .78], [3.42, (ya + yb) / 2, az + .7], [2.94, yb, az + .78], [1.96, yb, az + .78]]), sn ? "#FFFFFF" : IRON[3], 1.2);
+        av += FO(D(prof.map(function(q){ return [q[0], yb, az + q[1]]; })), IRON[0], 1.4) + L(D([[2.04, yb, az + .68], [2.88, yb, az + .68]], true), .9, "#FFFFFF", .6) + F(D([[2.1, yb, az], [2.9, yb, az], [2.9, yb, az + .16], [2.1, yb, az + .16]]), IRON[1], .7);
+        /* the hammer lying on its face, its handle out over the heel */
+        av += inked(D([[1.5, 2.66, az + .86], [2.5, 2.66, az + .86]], true), 1.7, K.woodLight) + box(2.42, 2.5, az + .78, .26, .34, .26, { top: IRON[1], left: IRON[2], right: "#434B56" }, { sw: 1.3, si: .8 });
+        s += T.at(.12, .1, 0, av);
+        return s;
+      },
+      lights: function(){ var c = coalsAt(); return T.glowAt(c[0], c[1] - 2, 13); },
+      bits: function(){
+        var c = coalsAt(), x = c[0], y = c[1], a = P(2.57, 2.82, 1.4), s = "";
+        s += FO("M" + f(x - 5) + " " + f(y - 1) + " q-3.4 -6.4 1.6 -12 q.6 3.4 3 4.6 q.2 -5 3.6 -8 q5 7.4 1.6 15.4 z", "#FF9A3F", .9) + F("M" + f(x - 1.6) + " " + f(y - 1.6) + " q-1.6 -4 1.4 -7.4 q3 3.6 .8 7.4 z", "#FFE27A");
+        [[-7, -14, "#FFD23F"], [5, -18, "#FFFFFF"], [-2, -22, "#FFB23F"], [9, -11, "#FFD23F"]].forEach(function(q){ s += T.dmStar(x + q[0], y + q[1], 2.2, q[2], ""); });
+        return s + L("M" + f(a[0] + 6) + " " + f(a[1] - 8) + " l3 -3 M" + f(a[0] + 8.4) + " " + f(a[1] - 4.4) + " l4 -1 M" + f(a[0] + 2.4) + " " + f(a[1] - 10) + " l.8 -4", 1.3) + T.dmStar(a[0] + 3, a[1] - 4, 2.6, "#FFFFFF", "");
+      }
+    },
+    "longship": {
+      note: "A clinker-built longship on a strip of water: a dragon prow, a striped square sail with a tooth on it, shields along the rail and its oars out", spot: [3.4, 3.5],
+      egg: { n: "The longship", does: "it rocks on the water, the oars pull and the dragon snorts a puff", say: "Heave, ho! Next port: a fresh, clean smile." }, anim: "tp-pop 2.8s",
+      move: { "": "tp-shake 1.4s ease 2", ".tp-oar": "tp-aim .9s ease-in-out 3" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, g = P(1.8, 1.95, 0), x = g[0], y = g[1] + 2, s = "", i;
+        var q = function(a, b){ return f(x + a) + " " + f(y + b); };
+        var wa = sn ? ["#DCEEF6", "#C4DDEA", "#FFFFFF"] : n ? ["#2E5E7E", "#254C68", "#6FA6C4"] : ["#7FCBE6", "#5FB4D6", "#D6F1FA"];
+        var hw = ["#C08650", "#9A6438", "#7A4E2C", "#5E3A20"], sh = [RED, GOLD[0], BLUE, CREAM, GREENP, RED];
+        /* the strip of water */
+        s += FO(T.lumps(x, y + 3, 29.5, 51, 11, .3), wa[0], 1.3) + F(T.lumps(x + 2, y + 4.6, 22, 55, 9, .24), wa[1], .7);
+        var rail = function(a){ return -7.2 - 5.2 * Math.pow(Math.abs(a) / 25, 2.4); };
+        /* the stern post, curled like a tail, and the prow: a dragon's neck and head */
+        var stern = "M" + q(-23.4, -9) + " C" + q(-30, -12) + " " + q(-32.6, -21) + " " + q(-28.4, -27.4) + " C" + q(-25.6, -31) + " " + q(-21, -29) + " " + q(-22, -25.4) + " C" + q(-22.8, -23) + " " + q(-25.6, -23.6) + " " + q(-25, -25.6);
+        var neck = "M" + q(23.4, -9) + " C" + q(30.4, -12) + " " + q(33, -20) + " " + q(29.4, -27.6);
+        s += L(stern, 5.4) + L(stern, 3.2, hw[1]) + L(neck, 6.2) + L(neck, 4, hw[1]);
+        s += F("M" + q(31.4, -17) + " l3.2 -1.4 -2 3 z M" + q(31.6, -21.6) + " l3 -2.2 -1.4 3.2 z M" + q(26.4, -29) + " l-1.6 -3.2 3 1.6 z", hw[2]);
+        s += dragon(x + 29.6, y - 27.2, 1, 1.12, [hw[0], hw[2]], 1.3);
+        /* inside the far rail, with the mast stepped in it */
+        s += FO("M" + q(-22, rail(-22) + .6) + " Q" + q(0, -12.6) + " " + q(22, rail(22) + .6) + " Q" + q(0, -5.4) + " " + q(-22, rail(-22) + .6) + " Z", hw[3], 1.1);
+        s += L("M" + q(0, -8) + " V" + f(y - 49), 3.8) + L("M" + q(0, -8) + " V" + f(y - 49), 1.8, hw[0]);
+        /* the stays, the yard and the sail: striped, a tooth on it, filling with the wind */
+        s += L("M" + q(0, -48.4) + " L" + q(-26.6, -26.4) + " M" + q(0, -48.4) + " L" + q(27.4, -27), .7, INK, .7);
+        var bot = function(a){ var t = (a + 14) / 28; return -17.4 + 8 * t * (1 - t); };
+        var sail = "M" + q(-14.4, -43.4) + " H" + f(x + 14.4) + " Q" + q(17.2, -30) + " " + q(14, -17.4) + " Q" + q(0, -13.4) + " " + q(-14, -17.4) + " Q" + q(-17.2, -30) + " " + q(-14.4, -43.4) + " Z";
+        s += F(sail, n ? "#E6DAC2" : CREAM);
+        [-8.6, 0, 8.6].forEach(function(a){ s += raw("M" + q(a, -43.2) + " V" + f(y + bot(a) - .3), 4.6, n ? "#B5403A" : RED); });
+        s += F("M" + q(9, -43.4) + " H" + f(x + 14.4) + " Q" + q(17.2, -30) + " " + q(14, -17.4) + " L" + q(10, -16.4) + " Q" + q(12.4, -30) + " " + q(9, -43.4) + " Z", "#3B2E3A", .13);
+        s += O(sail, 1.3) + T.tinyTooth(x, y - 29.6, 1.05, "#FFFDF6");
+        s += L("M" + q(-16.4, -44) + " H" + f(x + 16.4), 3.6) + L("M" + q(-16.4, -44) + " H" + f(x + 16.4), 1.6, hw[0]);
+        s += L("M" + q(-14, -17.4) + " L" + q(-19.4, -10.6) + " M" + q(14, -17.4) + " L" + q(19.4, -10.6), .7, INK, .7);
+        if (sn) s += L("M" + q(-15, -45.6) + " H" + f(x + 15), 1.6, "#FFFFFF");
+        /* a pennant at the masthead, and a lantern hung in the stern */
+        s += G("tp-flag", FO("M" + q(.8, -49) + " l9 1.8 -3.4 1.3 3.4 1.5 -9 .6 z", GOLD[0], .9));
+        s += L("M" + q(-23.4, -22.6) + " v3.4", .9) + FO("M" + q(-25, -19.2) + " h3.2 v4.2 h-3.2 z", n ? K.litHot : "#FFE9B0", .9) + L("M" + q(-25.5, -19.2) + " h4.2 M" + q(-25.5, -15) + " h4.2", 1.3, IRON[2]);
+        /* the hull: lapped strakes sweeping up to both ends */
+        var pts = [], a;
+        for (a = -25; a <= 25; a += 2.5) pts.push([x + a, y + rail(a)]);
+        for (a = 25; a >= -25; a -= 2.5) pts.push([x + a, y + 3.6 - 10.4 * Math.pow(Math.abs(a) / 25, 2.6)]);
+        s += FO(T.D2(pts), hw[0], 1.5);
+        var strake = function(t){ var out = []; for (var b = -24; b <= 24; b += 3){ var top = rail(b), low = 3.6 - 10.4 * Math.pow(Math.abs(b) / 25, 2.6); out.push([x + b, y + top + (low - top) * t]); } return curve(out); };
+        s += F(T.D2(pts.slice(0, 21).concat((function(){ var out = []; for (var b = 25; b >= -25; b -= 2.5){ var top = rail(b), low = 3.6 - 10.4 * Math.pow(Math.abs(b) / 25, 2.6); out.push([x + b, y + top + (low - top) * .3]); } return out; })())), hw[1]);
+        s += L(strake(.3), .9, hw[3], .9) + L(strake(.56), .9, hw[2], .9) + L(strake(.8), .9, hw[2], .9) + O(T.D2(pts), 1.5);
+        /* the water round the hull */
+        var wl = "M" + q(-21, 1.2) + " q3.4 -2.2 7 0 q3.4 2 7 0 q3.4 -2.2 7 0 q3.4 2 7 0 q3.4 -2.2 7 0 q3.4 2 7 0";
+        s += F(wl + " L" + q(17, 5) + " Q" + q(0, 7.4) + " " + q(-17, 5) + " Z", wa[0]) + G("tp-foam", L(wl, 1.3, wa[2]));
+        s += G("tp-wave", L("M" + q(-27, 6) + " h7 M" + q(22, 7) + " h8 M" + q(-8, 9.6) + " h10", 1.1, wa[2], .9));
+        /* the oars out through their ports, then the shields hung along the rail */
+        [-17, -10.2, -3.4, 3.4, 10.2, 17].forEach(function(b, k){ if (k < 5) s += oar(x + b + 3.4, y + rail(b + 3.4) + 5.2); });
+        [-17, -10.2, -3.4, 3.4, 10.2, 17].forEach(function(b, k){
+          var cy = y + rail(b) + 2.4;
+          s += circ(x + b, cy, 3.3, sh[k], 1.1) + (k % 2 ? L("M" + f(x + b - 2.3) + " " + f(cy - 2.3) + " l4.6 4.6", 1.3, k === 3 ? RED : CREAM) : circ(x + b, cy, 1.9, "none", 0).replace('fill="none"', 'fill="none" stroke="' + (k === 2 ? CREAM : INK) + '" stroke-width=".6" opacity=".7"')) + circ(x + b, cy, 1.05, IRON[3], .6);
+        });
+        return s;
+      },
+      lights: function(){ var g = P(1.8, 1.95, 0); return T.glowAt(g[0] - 23.4, g[1] - 15, 8); },
+      bits: function(){
+        var g = P(1.8, 1.95, 0), x = g[0], y = g[1] + 2, s = "";
+        [[42, -33, 2.2], [46.4, -36.6, 3], [51.6, -41, 3.8]].forEach(function(q){ s += circ(x + q[0], y + q[1], q[2], "#FFFFFF", .8); });
+        [-20, -13, -6, 1, 8].forEach(function(b){ s += L("M" + f(x + b - 3) + " " + f(y + 5.4) + " q1.6 -3.4 3.6 -.6 M" + f(x + b - 5) + " " + f(y + 7) + " q-1.6 -2 -2.6 0", 1.2, "#FFFFFF"); });
+        return s + L("M" + f(x + 27) + " " + f(y + 2.6) + " q4 -2.6 7.6 0 M" + f(x + 29) + " " + f(y + 5.4) + " q3 -2 6 0", 1.2, "#FFFFFF") + T.dmStar(x - 4, y - 52, 2.6, "#FFFFFF", "");
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  /* Timmy's box: 200 x 262, y from -30. His crown runs from x 46 to 154 (its top at y 34), his eyes are at y 84 (74 to 94,
+     their inner edges at x 87.6 and 112.4), his smile from y 100 to 116, his arms leave his sides at y 104 to 118 */
+  var RJ = ' stroke-linejoin="round" stroke-linecap="round"', O3r = O3 + RJ, O4r = O4 + RJ, O2r = O2 + RJ, O14 = O2.replace("2.2", "1.4") + RJ;
+  var ln = function(d, col, w, op){ return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (op ? ' opacity="' + op + '"' : "") + "/>"; };
+  var BRD = ["#E9973F", "#C97628", "#F8C173", "#A85E1E"], FUR = ["#A88562", "#86684A", "#C9A882", "#EFE3CE", "#D3C2A4"];
+  /* a helmet's cap: a round iron dome on his crown with a browband; c: [iron, its shade, its light, band, band's shade] */
+  function cap(c){
+    var dome = "M44 60 C42 22 66 3 100 3 C134 3 158 22 156 60 Q100 70 44 60 Z";
+    var s = p(dome, c[0], O4r) + '<path d="M118 5.6 C142 11 158 30 156 60 Q142 63.4 128 65 C134 44 132 22 118 5.6 Z" fill="' + c[1] + '"/>' + '<path d="' + dome + '" fill="none" ' + O4r + "/>";
+    s += ln("M58 36 Q62 18 80 10.6", "#FFFFFF", 4, .6);
+    /* the band over the top, the browband and its rivets */
+    s += p("M94.4 3.6 Q100 2.4 105.6 3.6 L106.4 56 L93.6 56 Z", c[3], O2r);
+    s += p("M43.6 52 Q100 62 156.4 52 L156 62.6 Q100 72.6 44 62.6 Z", c[3], O3r) + ln("M46 60 Q100 69.6 154 60", c[4], 1.6);
+    [52, 68, 84, 116, 132, 148].forEach(function(x){ var t = (x - 44) / 112, y = 57 + 20 * t * (1 - t); s += '<circle cx="' + x + '" cy="' + f(y) + '" r="2.1" fill="' + c[2] + '" ' + O14.replace("1.4", "1") + "/>"; });
+    return s;
+  }
+  /* a horn on the helmet's side (m = 1 the left one, -1 the right one, mirrored about x 100) */
+  function horn(m){
+    var X = function(v){ return f(100 + (v - 100) * m); };
+    var d = "M" + X(51) + " 24 C" + X(40) + " 26 " + X(27) + " 21 " + X(22) + " 7 C" + X(20.4) + " -1 " + X(21) + " -8 " + X(23.4) + " -14 C" + X(11.4) + " -4 " + X(5.4) + " 12 " + X(10.4) + " 28 C" + X(15.4) + " 43 " + X(31) + " 49 " + X(47) + " 45 Z";
+    return p(d, "#FFF3DC", O4r) + '<path d="M' + X(47) + " 45 C" + X(31) + " 49 " + X(15.4) + " 43 " + X(10.4) + " 28 C" + X(8.4) + " 21 " + X(8.6) + " 13 " + X(11) + " 6 C" + X(11.4) + " 22 " + X(22) + " 36 " + X(46) + ' 37.6 Z" fill="#E3C99A"/>' +
+      '<path d="' + d + '" fill="none" ' + O4r + "/>" + ln("M" + X(27.6) + " 22.6 Q" + X(31) + " 31 " + X(27) + " 44 M" + X(18.6) + " 12 Q" + X(14) + " 14 " + X(9.6) + " 20", "#C9A66E", 1.6) +
+      p("M" + X(53.4) + " 21 L" + X(44.4) + " 23.4 L" + X(41) + " 46.6 L" + X(49.6) + " 47.6 Z", GOLD[0], O3r) + ln("M" + X(47.6) + " 25.6 L" + X(45) + " 44.6", GOLD[1], 1.6);
+  }
+  /* a wing on the helmet's side: three long feathers swept up and back */
+  function wing(m){
+    var X = function(v){ return f(100 + (v - 100) * m); };
+    var d = "M" + X(56) + " 47 C" + X(40) + " 46 " + X(24) + " 38 " + X(14) + " 20 C" + X(21) + " 25 " + X(27) + " 26.4 " + X(32) + " 25 C" + X(25) + " 15 " + X(23) + " 3 " + X(26) + " -9 C" + X(31) + " 1 " + X(37) + " 7 " + X(43.4) + " 9.4 C" + X(41) + " 1 " + X(42.4) + " -9 " + X(47.4) + " -17 C" + X(52) + " -6 " + X(57) + " 9 " + X(59) + " 25 Z";
+    return p(d, "#FFFFFF", O3r) + ln("M" + X(52) + " 40 C" + X(40) + " 38 " + X(28) + " 32 " + X(19) + " 23.6 M" + X(53) + " 33 C" + X(44) + " 27 " + X(33) + " 13 " + X(28) + " -2 M" + X(54.6) + " 26 C" + X(52) + " 13 " + X(49) + " 0 " + X(47.6) + " -11", "#B9C9DA", 1.6) +
+      p("M" + X(60.4) + " 22 L" + X(52) + " 24 L" + X(49.4) + " 48 L" + X(57) + " 49.4 Z", GOLD[0], O3r);
+  }
+  /* a braid hanging from his beard, from (x, 150) down: three plaits, a bead to tie it and a tuft below */
+  function braid(x){
+    var s = "", y = 150;
+    [[8.8, 12.4], [7.8, 11.4], [6.8, 10.4]].forEach(function(q, i){
+      var w = q[0], h = q[1];
+      s += p("M" + f(x - w) + " " + f(y + 1) + " Q" + f(x) + " " + f(y - 3.4) + " " + f(x + w) + " " + f(y + 1) + " Q" + f(x + w + .6) + " " + f(y + h * .7) + " " + f(x) + " " + f(y + h) + " Q" + f(x - w - .6) + " " + f(y + h * .7) + " " + f(x - w) + " " + f(y + 1) + " Z", BRD[0], O3r) +
+        ln("M" + f(x - w + 2) + " " + f(y + 1.6) + " Q" + f(x - .6) + " " + f(y + h * .46) + " " + f(x + .4) + " " + f(y + h - 1.4), BRD[1], 1.6) + ln("M" + f(x + w - 2.4) + " " + f(y + 2.4) + " Q" + f(x + 2.4) + " " + f(y + h * .4) + " " + f(x + 1.6) + " " + f(y + h * .62), BRD[2], 1.6);
+      y += h - 2.6;
+    });
+    s += p("M" + f(x - 2.6) + " " + f(y + 5.4) + " Q" + f(x - 6) + " " + f(y + 13) + " " + f(x) + " " + f(y + 19.4) + " Q" + f(x + 6) + " " + f(y + 13) + " " + f(x + 2.6) + " " + f(y + 5.4) + " Z", BRD[0], O3r) + ln("M" + f(x) + " " + f(y + 9) + " V" + f(y + 16), BRD[1], 1.4);
+    return s + p("M" + f(x - 5.2) + " " + f(y + .4) + " h10.4 v6.4 h-10.4 z", "#3F7FB5", O3r) + ln("M" + f(x - 4.4) + " " + f(y + 3.6) + " h8.8", GOLD[0], 1.6) + ln("M" + f(x - 3.4) + " " + f(y + 1.8) + " h2.4", "#FFFFFF", 1.2, .7);
+  }
+  /* the fur mantle's shaggy hem: a zigzag along a curve from (x0, y0) to (x1, y1), sagging by sag */
+  function shag(x0, y0, x1, y1, sag, n, out){
+    var d = "";
+    for (var i = 0; i <= n; i++){ var t = i / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t + sag * 4 * t * (1 - t); d += " L" + f(x) + " " + f(y + (i % 2 ? out : 0)); }
+    return d;
+  }
+  var shield = (function(){
+    var cx = 171, cy = 130, r = 25.4, s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + POST[1] + '" ' + O3r + "/>", d = "", i, a;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="21.6" fill="' + CREAM + '"/>';
+    /* a pinwheel in four red blades */
+    for (i = 0; i < 4; i++){
+      a = i * Math.PI / 2 + .3; var b = a + Math.PI / 2, m = a + .52;
+      d += "M" + cx + " " + cy + " L" + f(cx + Math.cos(a) * 21.6) + " " + f(cy + Math.sin(a) * 21.6) + " A21.6 21.6 0 0 1 " + f(cx + Math.cos(m) * 21.6) + " " + f(cy + Math.sin(m) * 21.6) + " Q" + f(cx + Math.cos(b) * 9) + " " + f(cy + Math.sin(b) * 9) + " " + cx + " " + cy + " Z ";
+    }
+    s += '<path d="' + d + '" fill="' + RED + '"/>' + '<path d="M176 109 A21.6 21.6 0 0 1 176 151 A30 30 0 0 0 176 109 Z" fill="#3B2E3A" opacity=".12"/>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="21.6" fill="none" stroke="' + INK + '" stroke-width="1.4"/>';
+    for (i = 0; i < 8; i++){ a = i * Math.PI / 4 + .1; s += '<circle cx="' + f(cx + Math.cos(a) * 23.5) + '" cy="' + f(cy + Math.sin(a) * 23.5) + '" r="1.2" fill="' + IRON[3] + '"/>'; }
+    return s + '<circle cx="' + cx + '" cy="' + cy + '" r="7.4" fill="' + IRON[0] + '" ' + O2r + '/><circle cx="' + cx + '" cy="' + cy + '" r="3" fill="' + IRON[3] + '" ' + O14.replace("1.4", "1") + "/>" + ln("M166.4 126.4 Q167.4 124 170 123.4", "#FFFFFF", 1.6, .8);
+  })();
+  var furTicks = function(list, col){ var d = ""; list.forEach(function(q){ d += "M" + q[0] + " " + q[1] + " l" + (q[2] || -1.4) + " 4.4 "; }); return ln(d, col, 1.6); };
+  var outfits = {
+    "braided-beard": {
+      note: "A big red-blond beard under his smile, with two braids tied off in blue beads",
+      face: braid(82) + braid(118) +
+        p("M50.6 100 C56 109 66 112.6 77 113 C85 113.6 90 118.4 100 118.6 C110 118.4 115 113.6 123 113 C134 112.6 144 109 149.4 100 C151.4 112 149.6 124 146 133 C144.6 139.4 140 147 134.6 152.6 C130.4 151 128 148.4 126.6 146 C124 152 118 158 111.6 160 C108 157 105.6 154.4 104.4 151 C102.4 157.4 101.4 162 100 166.4 C98.6 162 97.6 157.4 95.6 151 C94.4 154.4 92 157 88.4 160 C82 158 76 152 73.4 146 C72 148.4 69.6 151 65.4 152.6 C60 147 55.4 139.4 54 133 C50.4 124 48.6 112 50.6 100 Z", BRD[0], O4r) +
+        '<path d="M149.4 100 C151.4 112 149.6 124 146 133 C144.6 139.4 140 147 134.6 152.6 C130.4 151 128 148.4 126.6 146 C131 136 135 124 135.4 111.4 C141 109.6 146 106 149.4 100 Z" fill="' + BRD[1] + '" opacity=".55"/>' +
+        ln("M64 119 Q65 132 71 142 M79 121 Q79.4 134 84.6 146 M121 121 Q120.6 134 115.4 146 M136 119 Q135 132 129 142 M100 126 V147", BRD[1], 2) +
+        ln("M58 109 Q59 120 63 129 M72 118.6 Q72 126 74 132 M92 123 Q92 132 94 139", BRD[2], 2.2),
+      say: ["A beard this grand gets brushed twice a day. Like everything else.", "Two braids, zero cavities.", "Fear not! This Viking only raids plaque."]
+    },
+    "horned-helmet": {
+      note: "An iron cap with a bronze browband, a nose guard between his eyes and two curved horns",
+      top: horn(1) + horn(-1) + cap([IRON[0], IRON[1], IRON[3], "#C9914A", "#9A6A2E"]) +
+        /* the nose guard, down between his eyes */
+        p("M93.6 60 L106.4 60 L105.4 88 Q100 94.4 94.6 88 Z", "#C9914A", O3r) + ln("M100 62 V86", "#9A6A2E", 1.6) + ln("M96.6 63 V80", "#FFFFFF", 1.4, .5),
+      say: ["Real Vikings never wore horns. Real teeth never skip flossing.", "Horns up! Plaque, prepare to be boarded.", "Skol! That means cheers. With water, please."]
+    },
+    "fur-cloak": {
+      note: "A shaggy fur cloak clasped with a gold brooch, a painted round shield on his arm and a winged helmet",
+      back: p("M46 98 C29 108 17 132 15 158 L23 154 L29 164 L37 156 L44 166 L53 156 L62 100 Z", FUR[0], O4r) + furTicks([[30, 124], [26, 140], [38, 132], [36, 146], [46, 142]], FUR[1]) +
+        p("M154 98 C171 108 183 132 185 158 L177 154 L171 164 L163 156 L156 166 L147 156 L138 100 Z", FUR[0], O4r) + furTicks([[170, 124, 1.4], [174, 140, 1.4], [162, 132, 1.4]], FUR[1]),
+      face: /* the mantle over his shoulders and chest, its hem in shaggy points */
+        p("M42 105 C38 112 37 122 39.4 130" + shag(39.4, 130, 160.6, 130, 23, 18, 5.4) + " C163 122 162 112 158 105 C142 114 124 119.6 100 120 C76 119.6 58 114 42 105 Z", FUR[0], O4r) +
+        '<path d="M158 105 C162 112 163 122 160.6 130 L154 141 L147 140 L140 149 L133 146 C138 136 141 124 140.6 113.6 C147 111.4 153 108.6 158 105 Z" fill="' + FUR[1] + '" opacity=".6"/>' +
+        furTicks([[52, 121], [61, 128], [70, 122.6], [78, 133], [88, 127], [97, 137], [108, 129], [117, 137.6], [126, 128], [136, 134], [146, 124.6], [66, 137], [84, 142]], FUR[1]) +
+        furTicks([[57, 115.6, 1.2], [75, 127, 1.2], [93, 131, 1.2], [112, 124, 1.2], [130, 121, 1.2]], FUR[2]) +
+        /* the pale fur collar rolled along its top */
+        p("M40.6 103.4 C58 113.4 76 118.6 100 119 C124 118.6 142 113.4 159.4 103.4 L161 112.6" + shag(161, 113, 39, 113, 17.4, 16, 4.6) + " L39 112.6 Z", FUR[3], O3r) +
+        furTicks([[50, 112, .8], [62, 117.4, .8], [76, 121.6, .8], [91, 124, .8], [109, 124, -.8], [124, 121.6, -.8], [138, 117.4, -.8], [150, 112, -.8]], FUR[4]) +
+        /* the brooch that clasps it: a gold ring, a blue stone, its pin */
+        ln("M58 113 L84 135", INK, 4.2) + ln("M58 113 L84 135", GOLD[2], 2) +
+        '<circle cx="71" cy="124" r="8.4" fill="' + GOLD[0] + '" ' + O3r + '/><circle cx="71" cy="124" r="5.6" fill="none" stroke="' + GOLD[1] + '" stroke-width="1.4"/><circle cx="71" cy="124" r="3.3" fill="#3F9FD9" ' + O14 + '/><circle cx="70" cy="123" r="1" fill="#FFFFFF"/>' +
+        shield,
+      top: wing(1) + wing(-1) + cap([IRON[3], IRON[0], "#FFFFFF", GOLD[0], GOLD[1]]) +
+        p("M100 44 L106 54 L100 64 L94 54 Z", "#3F9FD9", O2r) + ln("M97.6 52 L100 48", "#FFFFFF", 1.4, .8),
+      say: ["My shield is enamel-strong. Fluoride forged it.", "A cloak for the cold, a shield for the cavities.", "To the longship! Right after we brush."]
+    }
+  };
+
+  return { k: "viking", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the southpole set: tools/figures/site/packs/southpole.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, D2 = T.D2, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK;
+  var p = T.p, O2 = T.O2, O3 = T.O3, O4 = T.O4, onY = T.onY, onX = T.onX, rectUV = T.rectUV, lumps = T.lumps, seg = T.seg;
+  function hex(c){ return [1, 3, 5].map(function(i){ return parseInt(c.substr(i, 2), 16); }); }
+  function mix(a, b, t){ var x = hex(a), y = hex(b); return "#" + x.map(function(v, i){ return ("0" + Math.round(v + (y[i] - v) * t).toString(16)).slice(-2); }).join(""); }
+  function f2(n){ return Math.round(n * 100) / 100; }
+  function op(s, a){ return s.replace("/>", ' opacity="' + a + '"/>'); }
+  /* points round a circle in a wall's plane: on a wall turned left (y = Y, u along x) or turned right (x = X, u along y) */
+  function ringY(Y, uc, vc, r, n){ var out = []; n = n || 20; for (var i = 0; i < n; i++){ var a = i / n * Math.PI * 2; out.push([uc + Math.cos(a) * r, Y, vc + Math.sin(a) * r]); } return out; }
+  function ringX(X, uc, vc, r, n){ return ringY(0, uc, vc, r, n).map(function(q){ return [X, q[0], q[2]]; }); }
+  function hull(pts){
+    pts = pts.slice().sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; });
+    var cr = function(o, a, b){ return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }, lo = [], hi = [], i;
+    for (i = 0; i < pts.length; i++){ while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], pts[i]) <= 0) lo.pop(); lo.push(pts[i]); }
+    for (i = pts.length - 1; i >= 0; i--){ while (hi.length >= 2 && cr(hi[hi.length - 2], hi[hi.length - 1], pts[i]) <= 0) hi.pop(); hi.push(pts[i]); }
+    return lo.slice(0, -1).concat(hi.slice(0, -1));
+  }
+  /* a stroke in a color with an ink edge */
+  function inked(d, w, c){ return L(d, w + 2) + L(d, w, c); }
+  var STEEL = { top: "#EEF2F6", left: "#D9DFE5", right: "#A9B3BE" }, IRON = { top: "#8E98A3", left: "#7A8590", right: "#5E6A76" };
+  var WOOD = { top: K.woodLight, left: K.wood, right: K.woodShade };
+
+  /* ------------------------------------------------------------------ the penguins ---------------------------------- */
+  var PG = { blk: "#2F3340", hi: "#586078", org: "#F59A2E", yel: "#FFD766" };
+  /* a penguin standing in screen space, feet at (x, y), about 17 k tall. o.dir: 0 faces you, 1 looks right, -1 left;
+     o.up: flippers raised; o.night; o.nofeet */
+  function penguin(x, y, k, o){
+    o = o || {};
+    var d = o.dir || 0, n = o.night, blk = n ? "#272B3A" : PG.blk, wht = n ? "#D3DBEC" : "#FFFFFF", org = n ? "#D98A3A" : PG.org, s = "", sw = Math.max(.8, 1.1 * k);
+    var X = function(a){ return f(x + a * k); }, Y = function(b){ return f(y + b * k); };
+    if (!o.nofeet) s += ell(x + (d * 1.2 - 2.5) * k, y - .2 * k, 2.5 * k, 1.15 * k, org, .8) + ell(x + (d * 1.2 + 2.5) * k, y - .2 * k, 2.5 * k, 1.15 * k, org, .8);
+    var fl = function(m){
+      return o.up ? "M" + X(m * 4.4) + " " + Y(-11.4) + " Q" + X(m * 10) + " " + Y(-15.4) + " " + X(m * 9.8) + " " + Y(-10) + " Q" + X(m * 7) + " " + Y(-8) + " " + X(m * 4.8) + " " + Y(-6.6) + " Z"
+        : "M" + X(m * 4.4) + " " + Y(-11.6) + " Q" + X(m * 8.8) + " " + Y(-7.6) + " " + X(m * 7.4) + " " + Y(-2.8) + " Q" + X(m * 5.6) + " " + Y(-4.6) + " " + X(m * 4.6) + " " + Y(-6.6) + " Z";
+    };
+    if (d <= 0) s += FO(fl(1), blk, sw);
+    if (d >= 0) s += FO(fl(-1), blk, sw);
+    s += FO("M" + X(-5.2) + " " + Y(-1.6) + " C" + X(-6.6) + " " + Y(-8) + " " + X(-5.2) + " " + Y(-17) + " " + X(0) + " " + Y(-17.4) + " C" + X(5.2) + " " + Y(-17) + " " + X(6.6) + " " + Y(-8) + " " + X(5.2) + " " + Y(-1.6) + " Q" + X(0) + " " + Y(.4) + " " + X(-5.2) + " " + Y(-1.6) + " Z", blk, sw);
+    if (!d){
+      s += F("M" + X(-3.6) + " " + Y(-1.7) + " C" + X(-4.9) + " " + Y(-6) + " " + X(-4.3) + " " + Y(-10.6) + " " + X(-2.6) + " " + Y(-12) + " Q" + X(0) + " " + Y(-10.6) + " " + X(2.6) + " " + Y(-12) + " C" + X(4.3) + " " + Y(-10.6) + " " + X(4.9) + " " + Y(-6) + " " + X(3.6) + " " + Y(-1.7) + " Q" + X(0) + " " + Y(-.4) + " " + X(-3.6) + " " + Y(-1.7) + " Z", wht);
+      s += F("M" + X(-2.8) + " " + Y(-11) + " Q" + X(0) + " " + Y(-9.8) + " " + X(2.8) + " " + Y(-11) + " Q" + X(0) + " " + Y(-8) + " " + X(-2.8) + " " + Y(-11) + " Z", PG.yel, n ? .5 : .85);
+      s += circ(x - 2.1 * k, y - 14.3 * k, 1.35 * k, wht) + circ(x + 2.1 * k, y - 14.3 * k, 1.35 * k, wht) + circ(x - 1.9 * k, y - 14.2 * k, .65 * k, INK) + circ(x + 1.9 * k, y - 14.2 * k, .65 * k, INK);
+      s += FO("M" + X(-1.5) + " " + Y(-12.9) + " L" + X(0) + " " + Y(-11) + " L" + X(1.5) + " " + Y(-12.9) + " L" + X(0) + " " + Y(-13.7) + " Z", org, .6);
+    } else {
+      s += F("M" + X(d * 1) + " " + Y(-12.4) + " C" + X(d * 5.4) + " " + Y(-11) + " " + X(d * 5.9) + " " + Y(-5) + " " + X(d * 4.5) + " " + Y(-1.9) + " Q" + X(d * 1.5) + " " + Y(-.5) + " " + X(-d * 1.6) + " " + Y(-1.4) + " C" + X(d * .2) + " " + Y(-5) + " " + X(-d * .4) + " " + Y(-10) + " " + X(d * 1) + " " + Y(-12.4) + " Z", wht);
+      s += F("M" + X(d * 1.4) + " " + Y(-12.2) + " Q" + X(d * 4) + " " + Y(-11.6) + " " + X(d * 5) + " " + Y(-9.6) + " Q" + X(d * 2.6) + " " + Y(-9.6) + " " + X(d * 1.4) + " " + Y(-12.2) + " Z", PG.yel, n ? .5 : .85);
+      s += ell(x + d * 2.5 * k, y - 14 * k, 2.2 * k, 1.9 * k, wht, 0) + circ(x + d * 2.8 * k, y - 14.2 * k, .7 * k, INK);
+      s += FO("M" + X(d * 4.6) + " " + Y(-14.4) + " L" + X(d * 8.6) + " " + Y(-12.8) + " L" + X(d * 4.8) + " " + Y(-11.8) + " Z", org, .7);
+      s += FO(fl(-d), blk, sw);
+    }
+    return s + L("M" + X(-3.4) + " " + Y(-15) + " Q" + X(-1.6) + " " + Y(-16.6) + " " + X(.6) + " " + Y(-16.6), .8 * k, n ? "#4A5270" : PG.hi, .9);
+  }
+  /* a chick: gray and fluffy, a black cap, a white face */
+  function chick(x, y, k, n){
+    var X = function(a){ return f(x + a * k); }, Y = function(b){ return f(y + b * k); }, g = n ? "#8C96AA" : "#C3CBD6", sw = Math.max(.8, 1.1 * k);
+    var s = ell(x - 1.9 * k, y - .2 * k, 1.9 * k, .9 * k, "#5A5560", .6) + ell(x + 1.9 * k, y - .2 * k, 1.9 * k, .9 * k, "#5A5560", .6);
+    s += FO("M" + X(-4.8) + " " + Y(-1.4) + " C" + X(-6.2) + " " + Y(-6) + " " + X(-4.4) + " " + Y(-10) + " " + X(0) + " " + Y(-10.4) + " C" + X(4.4) + " " + Y(-10) + " " + X(6.2) + " " + Y(-6) + " " + X(4.8) + " " + Y(-1.4) + " Q" + X(0) + " " + Y(.4) + " " + X(-4.8) + " " + Y(-1.4) + " Z", g, sw);
+    s += F("M" + X(-3) + " " + Y(-1.6) + " Q" + X(-4) + " " + Y(-6) + " " + X(0) + " " + Y(-7.6) + " Q" + X(4) + " " + Y(-6) + " " + X(3) + " " + Y(-1.6) + " Q" + X(0) + " " + Y(-.4) + " " + X(-3) + " " + Y(-1.6) + " Z", n ? "#AAB4C6" : "#E8EDF3");
+    s += circ(x, y - 12 * k, 3.9 * k, n ? "#272B3A" : PG.blk, sw) + ell(x, y - 11.5 * k, 2.9 * k, 2.4 * k, n ? "#D3DBEC" : "#FFFFFF", 0);
+    return s + circ(x - 1.2 * k, y - 12 * k, .6 * k, INK) + circ(x + 1.2 * k, y - 12 * k, .6 * k, INK) + F("M" + X(-.9) + " " + Y(-10.8) + " L" + X(0) + " " + Y(-9.7) + " L" + X(.9) + " " + Y(-10.8) + " Z", "#3B3540");
+  }
+  /* a penguin sliding on its belly, head first along ang (degrees on the screen), its middle at (x, y) */
+  function pengSlide(x, y, k, ang, n){
+    var blk = n ? "#272B3A" : PG.blk, wht = n ? "#D3DBEC" : "#FFFFFF", org = n ? "#D98A3A" : PG.org;
+    var s = ell(-10, 1.4, 2.3, 1.1, org, .7) + ell(-9.6, -1, 2.3, 1.1, org, .7);
+    s += FO("M-8.6 0 C-8.6 -4.8 -2 -5.8 3 -5.4 C7.4 -5 9.8 -3 9.8 -.4 C9.8 2.4 6 3.4 0 3.4 C-5 3.4 -8.6 2.8 -8.6 0 Z", blk, 1.1);
+    s += F("M-7.8 1.2 C-4 2 3 2 6 .2 Q8.4 -1 9.4 .2 C9 2.6 5.4 3.4 0 3.4 C-4.4 3.4 -7.4 2.8 -7.8 1.2 Z", wht);
+    s += FO("M2 -3.4 Q-3.4 -3.6 -7 -.4 Q-2.6 .6 2.6 -1 Z", blk, .9) + L("M1 -2.6 Q-3 -2.6 -5.6 -.8", .7, PG.hi, .9);
+    s += ell(6.2, -2.3, 1.9, 1.6, wht, 0) + circ(6.6, -2.4, .7, INK) + FO("M8.8 -2.4 L12.8 -1 L9.2 .6 Z", org, .7);
+    return '<g transform="translate(' + f(x) + " " + f(y) + ") rotate(" + f(ang) + ") scale(" + f2(k) + ')">' + s + "</g>";
+  }
+  /* a fish lying in screen space, its head to the left before it is turned */
+  function fish(x, y, k, ang, c){
+    var s = FO("M-6 0 C-4 -3.4 2.6 -3.6 5.6 -.6 L8.8 -3 Q9.6 0 8.8 3 L5.6 .6 C2.6 3.6 -4 3.4 -6 0 Z", c[0], .9) + F("M-5 .7 C-2 2.8 2.6 2.8 5.2 .9 C2 1.7 -2 1.7 -5 .7 Z", c[1]) + circ(-3.7, -.7, .75, INK) + L("M-1.9 -2 q1 2 0 4", .6, INK, .6);
+    return '<g transform="translate(' + f(x) + " " + f(y) + ") rotate(" + f(ang) + ") scale(" + f2(k) + ')">' + s + "</g>";
+  }
+  function iceC(o){ return o.night ? { top: "#C5D2E8", lit: "#A6B9D8", sh: "#7D94C0", deep: "#5F7AAA", ln: "#56709E" } : { top: "#FFFFFF", lit: "#E7F4FB", sh: "#B6DBF0", deep: "#86C3E6", ln: "#74B3DA" }; }
+  /* a block of ice in screen space, its foot at (x, y): a white top, a lit face and a blue one */
+  function iceBlock(x, y, w, h, o){
+    var c = iceC(o), q = function(a, b){ return f(x + a * w) + " " + f(y - b * h); };
+    var s = F("M" + q(-1, .05) + " L" + q(-.78, .82) + " L" + q(.12, .4) + " L" + q(.08, -.14) + " Z", c.lit) + F("M" + q(.08, -.14) + " L" + q(.12, .4) + " L" + q(.92, .64) + " L" + q(1, .06) + " Z", c.sh) + F("M" + q(-.78, .82) + " L" + q(-.08, 1) + " L" + q(.92, .64) + " L" + q(.12, .4) + " Z", c.top);
+    s += O("M" + q(-1, .05) + " L" + q(-.78, .82) + " L" + q(-.08, 1) + " L" + q(.92, .64) + " L" + q(1, .06) + " L" + q(.08, -.14) + " Z", 1.3) + L("M" + q(-.78, .82) + " L" + q(.12, .4) + " L" + q(.92, .64) + " M" + q(.12, .4) + " L" + q(.08, -.14), .9, INK, .55);
+    return s + L("M" + q(-.6, .5) + " L" + q(-.44, .14) + " M" + q(.5, .42) + " L" + q(.56, .12), .8, c.ln, .9);
+  }
+
+  /* ------------------------------------------------------------------ the home: a polar research station ------------ */
+  var ST = { x0: 2.8, x1: 8.3, y0: 3.5, y1: 8.1, zl: .95, zt: 3.75 };
+  /* a porthole with a white bolted rim, on the wall turned left ("y") or right ("x") */
+  function port(face, plane, uc, vc, r, night){
+    var ring = face === "y" ? ringY : ringX, c = face === "y" ? P(uc, plane, vc) : P(plane, uc, vc), glass = D(ring(plane, uc, vc, r, 18)), s;
+    s = FO(D(ring(plane, uc, vc, r + .16, 20)), face === "y" ? "#F7F9FB" : "#D3DBE3", 1.4) + FO(glass, night ? K.lit : face === "y" ? K.glassDay : K.glass, 1.1);
+    if (!night) s += L("M" + f(c[0] - 2.6) + " " + f(c[1] - .4) + " l2.2 -2.2", 1.2, "#FFFFFF");
+    return { s: s, lights: night ? T.glowAt(c[0], c[1], 9) + FO(glass, K.lit, 1.1) : "" };
+  }
+  /* snow hanging over an edge from a to b: a scalloped lip */
+  function drip(a, b, n, dz){
+    var pa = P(a[0], a[1], a[2]), pb = P(b[0], b[1], b[2]), d = "M" + f(pa[0]) + " " + f(pa[1]) + " L" + f(pb[0]) + " " + f(pb[1]);
+    for (var k = n - 1; k >= 0; k--){ var t = k / n, tm = (k + .5) / n; d += " Q" + f(pa[0] + (pb[0] - pa[0]) * tm) + " " + f(pa[1] + (pb[1] - pa[1]) * tm + (k % 2 ? dz : dz * .6) * 2) + " " + f(pa[0] + (pb[0] - pa[0]) * t) + " " + f(pa[1] + (pb[1] - pa[1]) * t); }
+    return d + " Z";
+  }
+  var homes = {
+    "polar-station": {
+      note: "A bright red research module on steel legs: porthole windows, metal steps to the door, and a radome, a radio mast and a solar panel on its white roof",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the roof", paint: "Module paint" },
+      door: [5.5, 9.1], brush: [8.0, 9.4], statue: [3.15, 9.55], spots: { door: [6.5, 10.3] }, h: 8.0,
+      eaves: [[ST.x0, ST.y1 + .14, ST.zt + .12], [ST.x1, ST.y1 + .14, ST.zt + .12], 4], foot: [ST.x0, ST.y0, ST.x1 + .4, ST.y1], base: [[5.2, 8.95], [5.8, 8.95]], block: [2.5, 3.1, 9.4, 9.2],
+      draw: function(o){
+        var u = o.up || {}, n = o.night, sn = o.snow, bp = o.paint && o.paint !== "cream" && T.BOLD[o.paint] ? T.BOLD[o.paint] : { c: "#EA5241", s: "#C33C2F" }, s = "", lights = "", i, w;
+        var x0 = ST.x0, x1 = ST.x1, y0 = ST.y0, y1 = ST.y1, zl = ST.zl, zt = ST.zt, zr = zt + .16, steel = n ? "#B9C2CC" : "#D9DFE5";
+        var wy = function(a, b, c, d){ return D(onY(y1, rectUV(a, b, c, d))); }, wx = function(a, b, c, d){ return D(onX(x1, rectUV(a, b, c, d))); };
+        /* the shade under the module */
+        s += F(D([[x0 + .4, y0 + .7, 0], [x1 + .55, y0 + .7, 0], [x1 + .55, y1 + .5, 0], [x0 + .4, y1 + .5, 0]]), "#1B2A3A", .17);
+        /* the legs: steel posts on wide pads, cross braces between them; the side row first, then the front row */
+        var leg = function(cx, cy){
+          return (sn ? ell.apply(null, P(cx + .05, cy + .05, 0).concat([6.4, 2.6, "#FFFFFF", 0])) : "") + box(cx - .27, cy - .27, 0, .54, .54, .1, IRON, { sw: 1.1, si: .6 }) + box(cx - .12, cy - .12, .1, .24, .24, zl - .1, STEEL, { sw: 1.2, si: .7 });
+        };
+        var brace = function(a, b){ var d = D([[a[0], a[1], .18], [b[0], b[1], zl - .1]], true) + D([[a[0], a[1], zl - .1], [b[0], b[1], .18]], true); return L(d, 2.8) + L(d, 1.2, "#C9D2DA"); };
+        var xl = x1 - .36, yl = y1 - .36, sy = [y0 + .36, 5.8], fx = [x0 + .36, 4.25, 6.75, xl];
+        s += brace([xl, sy[0]], [xl, sy[1]]) + brace([xl, sy[1]], [xl, yl]);
+        sy.forEach(function(y){ s += leg(xl, y); });
+        s += brace([fx[0], yl], [fx[1], yl]) + brace([fx[2], yl], [fx[3], yl]);
+        fx.forEach(function(x){ s += leg(x, yl); });
+        /* the module on its skid frame: red panels, a darker foot, a white band under the roof */
+        s += box(x0, y0, zl - .16, x1 - x0, y1 - y0, .16, IRON, { sw: 1.4, si: .9 });
+        s += F(wy(x0, x1, zl, zt), bp.c) + F(wx(y0, y1, zl, zt), bp.s);
+        s += F(wy(x0, x1, zl, zl + .3), mix(bp.c, INK, .24)) + F(wx(y0, y1, zl, zl + .3), mix(bp.s, INK, .24));
+        s += F(wy(x0, x1, zt - .46, zt - .16), "#FFFDF6") + F(wx(y0, y1, zt - .46, zt - .16), "#E3DCCB");
+        var seam = "", q;
+        for (q = x0 + 1.1; q < x1 - .3; q += 1.1) if (Math.abs(q - 5.5) > .7) seam += D(onY(y1, [[q, zl + .3], [q, zt - .46]]), true) + " ";
+        for (q = y0 + .92; q < y1 - .3; q += .92) seam += D(onX(x1, [[q, zl + .3], [q, zt - .46]]), true) + " ";
+        s += L(seam, .8, INK, .28) + L(D(onY(y1, [[x0, zl + .3], [x1, zl + .3]]), true) + D(onX(x1, [[y0, zl + .3], [y1, zl + .3]]), true) + D(onY(y1, [[x0, zt - .46], [x1, zt - .46]]), true) + D(onX(x1, [[y0, zt - .46], [y1, zt - .46]]), true), .8, INK, .4);
+        s += O(wy(x0, x1, zl, zt)) + O(wx(y0, y1, zl, zt));
+        if (!n) s += T.HI(D(onY(y1, [[x0 + .25, zt - .7], [x0 + .25, zl + 1.2]]), true), 1.6);
+        /* the portholes: two in front, two on the side, and the station's badge (a tooth) where a third would be */
+        [3.72, 7.38].forEach(function(x){ w = port("y", y1, x, zl + 1.5, .47, n); s += w.s; lights += w.lights; });
+        [4.5, 5.9].forEach(function(y){ w = port("x", x1, y, zl + 1.5, .47, n); s += w.s; lights += w.lights; });
+        var bd = P(x1, 7.22, zl + 1.5);
+        s += FO(D(ringX(x1, 7.22, zl + 1.5, .56, 20)), "#F4F7FA", 1.3) + FO(D(ringX(x1, 7.22, zl + 1.5, .42, 18)), "#3F8FCB", 1) + T.tinyTooth(bd[0], bd[1] + .3, .62, "#FFFFFF");
+        /* the door: a pale hatch with a round window and a bar handle, a lamp over it */
+        var hatch = D(onY(y1, [[5.03, zl + .05], [5.97, zl + .05], [5.97, zl + 1.86], [5.82, zl + 2.02], [5.18, zl + 2.02], [5.03, zl + 1.86]])), dwin = D(ringY(y1, 5.5, zl + 1.42, .25, 16));
+        s += FO(wy(4.9, 6.1, zl, zl + 2.14), "#7A8590", 1.4) + FO(hatch, "#E8EEF3", 1.3) + F(D(onY(y1, [[5.03, zl + .05], [5.97, zl + .05], [5.97, zl + .5], [5.03, zl + .5]])), "#C9D5DF") + L(hatch, 1.3);
+        s += FO(D(ringY(y1, 5.5, zl + 1.42, .34, 18)), "#A9B3BE", 1) + FO(dwin, n ? K.lit : K.glassDay, 1) + L(D(onY(y1, [[5.8, zl + .78], [5.8, zl + 1.12]]), true), 2.2) + L(D(onY(y1, [[5.14, zl + .7], [5.5, zl + .7]]), true), .9, INK, .45);
+        var lp = P(5.5, y1, zl + 2.42), lamp = "M" + f(lp[0] - 3) + " " + f(lp[1] - 1.4) + " h6 l-1 3 h-4 z";
+        s += FO(lamp, n ? K.litHot : "#FFF3C4", 1) + L("M" + f(lp[0] - 3.6) + " " + f(lp[1] - 1.6) + " h7.2", 1.6);
+        if (n){ var dc = P(5.5, y1, zl + 1.42); lights += T.glowAt(dc[0], dc[1], 7) + FO(dwin, K.lit, 1) + T.glowAt(lp[0], lp[1] + 3, 12) + FO(lamp, K.litHot, 1); }
+        /* fuel drums and a crate by the side legs */
+        s += cyl(9.0, 4.2, 0, .27, .72, .27, n ? "#3F78A8" : "#4F93C9", n ? "#2F5E88" : "#3A76A8", n ? "#5A8FBC" : "#7FB8E0", { sw: 1.3, si: .8 }) + L(D([[8.74, 4.36, .26], [9.0, 4.47, .26], [9.2, 4.38, .26]], true) + D([[8.74, 4.36, .5], [9.0, 4.47, .5], [9.2, 4.38, .5]], true), .8, INK, .5);
+        s += cyl(9.02, 4.82, 0, .27, .72, .27, n ? "#C99A2E" : "#F2C230", n ? "#A67C1E" : "#D4A21C", n ? "#D9B04A" : "#FFE27A", { sw: 1.3, si: .8 }) + L(D([[8.76, 4.98, .26], [9.02, 5.09, .26], [9.22, 5.0, .26]], true) + D([[8.76, 4.98, .5], [9.02, 5.09, .5], [9.22, 5.0, .5]], true), .8, INK, .5);
+        s += box(8.72, 5.45, 0, .52, .52, .46, WOOD, { sw: 1.3, si: .8 }) + L(D(onX(9.24, [[5.5, .05], [5.92, .41]]), true) + D(onY(5.97, [[8.77, .41], [9.19, .05]]), true), .8, K.woodShade);
+        if (sn) s += ell.apply(null, P(9.0, 4.2, .74).concat([2.6, 1.3, "#FFFFFF", 0])) + ell.apply(null, P(9.02, 4.82, .74).concat([2.6, 1.3, "#FFFFFF", 0])) + ell.apply(null, P(8.98, 5.7, .48).concat([4, 1.6, "#FFFFFF", 0]));
+        /* the landing at the door, the steps down from it and their yellow handrails */
+        var sz = zl - .04, rail = "#F2C230";
+        [[4.9, 8.8], [6.1, 8.8]].forEach(function(t){ s += box(t[0] - .06, t[1] - .06, 0, .12, .12, zl - .16, STEEL, { sw: 1, si: .6 }); });
+        s += box(4.8, y1, zl - .16, 1.4, .8, .12, STEEL, { sw: 1.3, si: .8 });
+        var gr = ""; for (i = 1; i < 6; i++) gr += D([[4.8 + i * .233, y1, sz], [4.8 + i * .233, y1 + .8, sz]], true) + " ";
+        s += L(gr, .7, "#8E98A3") + L(D([[4.8, y1 + .4, sz], [6.2, y1 + .4, sz]], true), .7, "#8E98A3");
+        s += inked(D([[4.92, 8.9, zl - .16], [4.92, 9.98, .02]], true), 1.5, "#A9B3BE");
+        for (i = 0; i < 3; i++) s += box(4.92, 8.9 + i * .36, zl * (3 - i) / 4 - .1, 1.16, .32, .1, STEEL, { sw: 1.2, si: .7 });
+        s += inked(D([[6.08, 8.9, zl - .16], [6.08, 9.98, .02]], true), 1.5, "#A9B3BE");
+        var post = function(x, y, z0, z1){ var d = D([[x, y, z0], [x, y, z1]], true); return L(d, 2.8) + L(d, 1.3, rail); };
+        var hand = function(list){ var d = D(list, true); return L(d, 3.2) + L(d, 1.6, rail); };
+        s += post(4.86, y1 + .08, sz, sz + .82) + post(4.86, 8.86, sz, sz + .82) + post(4.92, 9.94, 0, .84) + hand([[4.86, y1 + .08, sz + .82], [4.86, 8.86, sz + .82], [4.92, 9.94, .84]]);
+        s += post(6.08, 8.92, zl * .75, sz + .82) + post(6.08, 9.94, 0, .84) + hand([[6.08, 8.92, sz + .82], [6.08, 9.94, .84]]);
+        /* the roof: a white slab with a lip; snow lies on it and hangs over its edges */
+        s += box(x0 - .14, y0 - .14, zt, x1 - x0 + .28, y1 - y0 + .28, .16, { top: sn ? "#FFFFFF" : "#E3EAF0", left: "#F4F7FA", right: "#B9C4CF" }, { sw: 1.8, si: 1.1 });
+        if (!sn) s += L(D([[x0 + .2, y0 + .2, zr], [x1 - .2, y0 + .2, zr], [x1 - .2, y1 - .2, zr], [x0 + .2, y1 - .2, zr]]), .8, INK, .22);
+        else s += FO(drip([x0 - .14, y1 + .14, zr], [x1 + .14, y1 + .14, zr], 9, 2.1), "#FFFFFF", 1.2) + FO(drip([x1 + .14, y1 + .14, zr], [x1 + .14, y0 - .14, zr], 7, 2.1), "#EEF4FA", 1.2);
+        /* the radome on its ring */
+        s += cyl(4.05, 4.9, zr, .6, zr + .2, .6, "#C9D2DA", "#A9B3BE", "#C9D2DA", { sw: 1.3, si: .8 }) + T.dome(4.05, 4.9, zr + .2, .82, .86, n ? "#DDE5F0" : "#FFFFFF", n ? "#B4C3DC" : "#D3DFEB", { sw: 1.6 });
+        var rd = P(4.05, 4.9, zr + .2), rx = rd[0], ry = rd[1];
+        s += L("M" + f(rx - 9.4) + " " + f(ry - 4.6) + " Q" + f(rx) + " " + f(ry - 1) + " " + f(rx + 9.4) + " " + f(ry - 4.6) + " M" + f(rx - 4) + " " + f(ry + 3.6) + " Q" + f(rx - 5.4) + " " + f(ry - 5) + " " + f(rx - 1) + " " + f(ry - 11.4) + " M" + f(rx + 4.4) + " " + f(ry + 3.4) + " Q" + f(rx + 6) + " " + f(ry - 5) + " " + f(rx + 2) + " " + f(ry - 11.2), .8, INK, .3);
+        /* the windsock on its pole (the Timmy flag takes the pole) */
+        if (u.flag) s += T.flagOn(3.3, 7.5, zr, 2.3);
+        else {
+          var wb = P(3.3, 7.5, zr), wt = P(3.3, 7.5, zr + 2.2), sock = "";
+          s += inked(seg(wb, wt), 1.4, steel) + circ(wt[0], wt[1] - 1, 1.5, K.gold, .8);
+          for (i = 0; i < 4; i++){ var a0 = i * 3.6, t0 = 4.4 - i * .7, t1 = 4.4 - (i + 1) * .7; sock += F("M" + f(wt[0] + 1 + a0) + " " + f(wt[1] + 5.4 - t0) + " L" + f(wt[0] + 4.6 + a0) + " " + f(wt[1] + 5.9 - t1) + " L" + f(wt[0] + 4.6 + a0) + " " + f(wt[1] + 5.9 + t1) + " L" + f(wt[0] + 1 + a0) + " " + f(wt[1] + 5.4 + t0) + " Z", i % 2 ? "#FFFFFF" : "#F5852E"); }
+          s += G("tp-flag", sock + O("M" + f(wt[0] + 1) + " " + f(wt[1] + 1) + " L" + f(wt[0] + 15.4) + " " + f(wt[1] + 4.3) + " L" + f(wt[0] + 15.4) + " " + f(wt[1] + 7.5) + " L" + f(wt[0] + 1) + " " + f(wt[1] + 9.8) + " Z", 1.2));
+        }
+        /* the radio mast: a lattice tower, guyed to the roof, crossbars and a red beacon on top */
+        var mb = P(7.3, 4.35, zr), mx = mb[0], my = mb[1], lat = "M" + f(mx - 4.2) + " " + f(my + 1) + " L" + f(mx - .9) + " " + f(my - 27) + " M" + f(mx + 4.2) + " " + f(my + 1) + " L" + f(mx + .9) + " " + f(my - 27), zz = "";
+        for (i = 0; i < 5; i++){ var ya = my - 1 - i * 5.2, wa = 3.9 - i * .62, wc = 3.9 - (i + 1) * .62; zz += "M" + f(mx - wa) + " " + f(ya) + " L" + f(mx + wc) + " " + f(ya - 5.2) + " L" + f(mx - wc) + " " + f(ya - 5.2) + " "; }
+        var g1 = P(x1 - .15, y0 + .1, zr), g2 = P(6.0, 5.9, zr), g3 = P(8.1, 5.6, zr);
+        s += L(seg([mx, my - 25], g1) + " " + seg([mx, my - 25], g2) + " " + seg([mx, my - 25], g3), .7, INK, .45);
+        s += L(lat, 3) + L(zz, 1, INK, .8) + L(lat, 1.3, steel) + inked("M" + f(mx) + " " + f(my - 27) + " V" + f(my - 39), 1.3, steel) + inked("M" + f(mx - 5.4) + " " + f(my - 31) + " h10.8 M" + f(mx - 3.6) + " " + f(my - 34.6) + " h7.2", 1, steel);
+        s += circ(mx, my - 40.6, 2.1, n ? "#FF6A5E" : K.red, 1);
+        if (n) lights += '<g class="tp-twinkle">' + op(circ(mx, my - 40.6, 8, "#FF6A5E", 0), .35) + circ(mx, my - 40.6, 2.1, "#FF8A7E", 1) + "</g>";
+        if (sn) s += ell(mx, my + 1.4, 6, 2, "#FFFFFF", 0);
+        /* the solar panel, tilted to the front on its struts */
+        var pnl = [[5.0, 7.45, zr + .12], [6.55, 7.45, zr + .12], [6.55, 6.75, zr + .86], [5.0, 6.75, zr + .86]], pg = "";
+        s += L(D([[5.1, 6.75, zr + .86], [5.1, 6.6, zr]], true) + D([[6.45, 6.75, zr + .86], [6.45, 6.6, zr]], true), 2.6) + F(D([[6.55, 7.45, zr + .12], [6.55, 6.75, zr + .86], [6.55, 6.75, zr]]), "#5E6A76") + FO(D(pnl), n ? "#27446E" : "#2F64A8", 1.4);
+        for (i = 1; i < 5; i++) pg += D([[5.0 + i * .31, 7.45, zr + .12], [5.0 + i * .31, 6.75, zr + .86]], true) + " ";
+        s += L(pg + D([[5.0, 7.1, zr + .49], [6.55, 7.1, zr + .49]], true), .7, "#BFE0F7", .75) + (n ? "" : T.HI(D([[5.12, 7.3, zr + .28], [5.4, 6.95, zr + .65]], true), 1.2));
+        if (sn) s += L(D([[5.0, 6.75, zr + .88], [6.55, 6.75, zr + .88]], true), 2, "#FFFFFF");
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: iceberg bay ------------------------ */
+  /* farLift 0: the backdrop is drawn where it shows, over the hill's crest (y 128 at the picture's edges, 78 in the middle) */
+  function tinyPeng(x, y, k, d, n){
+    return ell(x, y - 3.2 * k, 1.9 * k, 3.3 * k, n ? "#1C2030" : "#2B2E3C", 0) + ell(x + d * .5 * k, y - 2.6 * k, 1.15 * k, 2.3 * k, n ? "#C9D3E6" : "#FFFFFF", 0) + F("M" + f(x + d * 1.2 * k) + " " + f(y - 5.4 * k) + " l" + f(d * 1.9 * k) + " " + f(.5 * k) + " l" + f(-d * 1.9 * k) + " " + f(.6 * k) + " z", n ? "#C98A3A" : PG.org);
+  }
+  /* a seal lying on the snow in screen space, its head to the right */
+  function seal(x, y, k, n){
+    var q = function(a, b){ return f(x + a * k) + " " + f(y + b * k); }, c = n ? ["#7E8698", "#99A2B4", "#636B7E"] : ["#A6AFBB", "#CBD2DA", "#858E9C"];
+    var body = "M" + q(-15, -1) + " C" + q(-13, -6.6) + " " + q(-5, -9.6) + " " + q(3, -8.8) + " C" + q(7, -8.4) + " " + q(9.6, -11.6) + " " + q(13.6, -10.8) + " C" + q(18, -9.8) + " " + q(18.4, -4.6) + " " + q(15, -3) + " C" + q(12, -1.4) + " " + q(10, .6) + " " + q(4, .8) + " C" + q(-3, 1) + " " + q(-10, 1.2) + " " + q(-15, -1) + " Z";
+    var s = FO("M" + q(-14, -2) + " Q" + q(-19, -6) + " " + q(-21, -3.4) + " Q" + q(-18.6, -1.6) + " " + q(-20.4, .8) + " Q" + q(-16, 1.4) + " " + q(-13.6, -.4) + " Z", c[2], 1.1);
+    s += FO(body, c[0], 1.3) + F("M" + q(-12, .2) + " C" + q(-4, -2.4) + " " + q(6, -2.6) + " " + q(13.6, -5.4) + " C" + q(14.6, -3.4) + " " + q(11, .4) + " " + q(4, .8) + " C" + q(-3, 1) + " " + q(-8, 1) + " " + q(-12, .2) + " Z", c[1]);
+    s += FO("M" + q(3, -1) + " Q" + q(5.6, 2.6) + " " + q(9.6, 2.2) + " Q" + q(8.6, -.6) + " " + q(6, -1.8) + " Z", c[2], 1);
+    s += circ(x + 13.4 * k, y - 8 * k, .9 * k, INK) + circ(x + 17.4 * k, y - 6.6 * k, .8 * k, INK) + L("M" + q(16.6, -5.4) + " l" + f(3 * k) + " " + f(-.6 * k) + " M" + q(16.6, -5) + " l" + f(3 * k) + " " + f(.6 * k), .6, INK, .7);
+    return s + circ(x - 6 * k, y - 5.6 * k, .7 * k, c[2]) + circ(x - 2 * k, y - 6.6 * k, .6 * k, c[2]) + circ(x + 2.4 * k, y - 5.4 * k, .7 * k, c[2]) + circ(x - 9 * k, y - 3.4 * k, .6 * k, c[2]);
+  }
+  /* a route flag: a thin cane with a small plain pennant */
+  function routeFlag(x, y, h, col){
+    return L("M" + f(x) + " " + f(y) + " L" + f(x + 1) + " " + f(y - h), 2.4) + L("M" + f(x) + " " + f(y) + " L" + f(x + 1) + " " + f(y - h), 1, "#D9B36A") + G("tp-flag", FO("M" + f(x + 1) + " " + f(y - h) + " l8 2.6 -7.6 3 z", col, 1));
+  }
+  var SNOW = ["#F8FCFF", "#E6F1FA", "#D2E5F3", "#B2D0E8"], NSNOW = ["#C6D4EA", "#B1C1DC", "#9CAECC", "#8092B4"];
+  var scenes = {
+    "iceberg-bay": T.hillScene({
+      note: "Blue-white icebergs in dark polar water under a pale sky, a far ice shelf, penguins on a floe and a whale's tail; snow, penguins and a seal round the yard",
+      path: "snow", skirt: "snow", lamp: "iron", grade: ["#BFE3F7", .06], snowy: true, farLift: 0,
+      /* where the tree would stand: the pole's marker, a striped post with a mirrored ball, two route flags by it */
+      tree: function(b, o){
+        var x = b[0], y = b[1] + 2, n = o.night, s = "", i, st = "";
+        s += ell(x, y + .6, 9, 3, "#FFFFFF", 0) + routeFlag(x - 13, y + 2, 20, n ? "#3F78A8" : "#3FA7E0") + routeFlag(x + 12, y + 3, 17, n ? "#C9A23A" : "#F2C230");
+        var post = "M" + f(x - 2.4) + " " + f(y) + " v-29 h4.8 v29 z";
+        for (i = 0; i < 5; i++) st += "M" + f(x - 2.4) + " " + f(y - 1.6 - i * 5.8) + " l4.8 -2.9 v-2.9 l-4.8 2.9 z ";
+        s += F(post, n ? "#D3DBEC" : "#FFFFFF") + F(st, n ? "#B8433F" : K.red) + O(post, 1.4);
+        s += circ(x, y - 34.6, 6.4, n ? "#9FB0CC" : "#DCE6EE", 1.5) + F("M" + f(x - 6) + " " + f(y - 33) + " q6 3.4 12 0 q-1.6 4.8 -6 4.8 q-4.4 0 -6 -4.8 z", n ? "#8092B4" : "#A9C3D9", .9) + L("M" + f(x - 3.8) + " " + f(y - 37) + " q1.4 -2.4 3.8 -2.8", 1.6, "#FFFFFF", .9);
+        var lump = function(dx, dy, r){ return ell(x + dx, y + dy, r, r * .7, "#FFFFFF", .9); };
+        return { s: s, bits: G("tp-drop", lump(-5, -36, 2.4) + lump(4, -32, 2) + lump(-1, -28, 1.6)) };
+      },
+      ground: function(o){ return o.night ? NSNOW : SNOW; },
+      sky: function(o){
+        if (o.night){
+          var au = F("M36 58 Q110 18 190 42 Q262 62 364 26 L364 38 Q262 76 190 55 Q110 32 36 72 Z", "#7CF5B0", .2) + F("M36 44 Q120 10 200 30 Q270 46 364 14 L364 22 Q270 56 200 39 Q120 20 36 54 Z", "#6FD9E8", .14);
+          return T.bands(["#0C1438", "#111C4A", "#17265C", "#1E326E", "#273F80", "#314C90"], 0, 72) + au + T.starField(31, 28, 62) + T.moon(142, 30);
+        }
+        var streak = function(x, y, w){ return FO("M" + f(x) + " " + f(y) + " q" + f(w * .2) + " -4.4 " + f(w * .45) + " -2.6 q" + f(w * .25) + " -3.8 " + f(w * .55) + " 1 q" + f(-w * .5) + " 3.4 " + f(-w) + " 1.6 z", "#FFFFFF", 1.1); };
+        var halo = '<circle cx="142" cy="30" r="23" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".55"/>' + op(circ(142, 30, 17, "#FFF6D6", 0), .5);
+        return T.bands(["#A6D7F2", "#B8DFF4", "#CAE8F6", "#DCF0F7", "#EDF5F3", "#FBF2E4"], 0, 72) + halo + T.sun(142, 30) + streak(212, 22, 44) + T.cloud(262, 20, .55) + streak(58, 18, 30);
+      },
+      far: function(o){
+        var n = o.night, c = iceC(o), sea = n ? ["#152E57", "#1C3B6A", "#2A548E"] : ["#2B6AA2", "#397EB5", "#69ABD6"], s = "", i;
+        /* the bay: dark water, lighter toward the horizon */
+        s += F("M0 66 H400 V220 H0 Z", sea[0]) + F("M0 66 H400 V70.6 H0 Z", sea[2]) + F("M0 70.6 H400 V79 H0 Z", sea[1]);
+        /* far peaks and the ice shelf along the horizon */
+        s += '<g opacity="' + (n ? ".8" : ".9") + '">' + FO("M126 66 L142 55 L152 60 L166 49 L180 58 L196 52 L210 60 L224 50 L238 58 L252 54 L272 66 Z", c.sh, 1) + F("M166 49 L172 54 L167 53.4 L163 56 L160 53.6 Z M224 50 L230 55 L225 54.4 L221 57 L218 54.6 Z M196 52 L200 55.4 L196 55 L193 57 Z", c.top) + "</g>";
+        s += FO("M88 66 V61.4 Q124 59 166 60.6 Q212 59.2 252 60.8 Q290 59.4 322 62 V66 Z", c.top, 1.1) + F("M88 66 V63.6 Q124 61.6 166 63.2 Q212 61.8 252 63.4 Q290 62 322 64.4 V66 Z", c.sh);
+        s += L("M0 66 H400", 1, INK, .35);
+        s += G("tp-water", L("M112 73 h7 M150 75 h6 M226 74 h8 M262 72 h6 M92 81 h8 M286 80 h7 M62 99 h8 M328 92 h8 M54 116 h7 M338 110 h7", 1.1, sea[2], .9));
+        /* small bergs out in the bay */
+        s += FO("M272 76 L276 71 L281 69.6 L288 76 Z", c.lit, 1) + F("M281 69.6 L288 76 L281 76 Z", c.sh);
+        /* the tall pinnacled iceberg on the left: lit faces to the left, blue ones to the right, a glow where it goes under */
+        s += F("M42 94 Q75 101 110 94 L106 99 Q75 106 46 99 Z", n ? "#3A6E9C" : "#7FD0E6", .85) + F("M52 99 L66 114 L76 122 L88 110 L100 99 Z", sea[2], .3);
+        var berg = "M44 94 L50 75 L58 69 L63 47 L74 31 L83 41 L87 57 L95 50 L101 67 L108 94 Z";
+        s += F(berg, c.lit) + F("M74 31 L83 41 L87 57 L86 94 L73 94 L70 60 Z", c.sh) + F("M95 50 L101 67 L108 94 L97 94 Z", c.sh) + F("M63 47 L74 31 L70 60 L60 70 Z", c.top) + F("M50 75 L58 69 L60 70 L54 94 L44 94 Z", c.top, .7) + F("M87 57 L95 50 L97 94 L86 94 Z", c.lit);
+        s += L("M70 60 L73 94 M60 70 L62 94 M87 57 L86 94 M54 84 L66 80 M76 70 L84 74 M90 76 L99 72", .9, c.ln, .85) + O(berg, 1.4) + L("M44 94 H108", 1.1, c.ln);
+        /* the flat-topped iceberg on the right, a blue cave at its waterline */
+        s += F("M288 91 Q326 98 366 91 L366 96 Q326 103 290 96 Z", n ? "#3A6E9C" : "#7FD0E6", .85);
+        var tab = "M290 91 L293 57 L310 49.6 L352 44.4 L366 47 L366 91 Z";
+        s += F(tab, c.lit) + F("M338 52.6 L366 47 L366 91 L338 91 Z", c.sh) + F("M293 57 L310 49.6 L352 44.4 L366 47 L338 52.6 Z", c.top);
+        var str = ""; [298, 305, 313, 321, 330].forEach(function(x, k){ str += "M" + x + " " + f(57.4 - (x - 293) * .1 + (k % 2 ? 4 : 1)) + " V" + (k % 2 ? 86 : 91) + " "; }); [345, 353, 360].forEach(function(x, k){ str += "M" + x + " " + f(52 - (x - 338) * .2 + 2) + " V" + (k % 2 ? 84 : 91) + " "; });
+        s += L(str, .9, c.ln, .7) + L("M292 66 L338 61.6 L366 56.4 M291 78 L338 74 L366 69.6", .8, c.ln, .55);
+        s += FO("M303 91 Q304 79 311 78.6 Q318 79 319 91 Z", c.deep, 1) + F("M307 91 Q308 83 311 82.6 Q314 83 315 91 Z", sea[0], .8);
+        s += O(tab, 1.4) + L("M293 57 L338 52.6 L366 47 M338 52.6 V91", 1, INK, .6) + L("M290 91 H366", 1.1, c.ln);
+        /* a floe with a line of penguins, and a whale's tail going down */
+        s += F("M112 80.4 Q131 83 152 80 L151 82.2 Q131 85 113 82.4 Z", n ? "#3A6E9C" : "#7FD0E6", .7) + FO("M110 77.6 Q130 74.4 151 76.4 L153 78.8 Q131 81.6 110 80.6 Z", c.top, 1) + F("M110 79.4 Q131 80.6 153 78.8 Q131 81.6 110 80.6 Z", c.sh);
+        [[116.6, 77.2, 1.1, 1], [123.6, 76.5, 1.25, 1], [130.6, 76.2, 1.1, 1], [137.4, 76.4, 1.3, -1], [144.6, 76.8, 1.15, 1]].forEach(function(q){ s += tinyPeng(q[0], q[1], q[2], q[3], n); });
+        var wh = n ? "#22304E" : "#35506E";
+        s += op(ell(334, 103.6, 9, 2.4, "#FFFFFF", 0), .5) + FO("M331.4 103.6 C332.4 98 332 95 325.4 92 C330 89.6 334 92 335 96 C336 92 340 89.6 344.6 92 C338 95 337.6 98 338.6 103.6 Z", wh, 1.1) + L("M329 94 q3 .4 5 3.4", .8, n ? "#4A5E82" : "#6E8CAE", .8) + L("M327 104 q3 -1.6 6 0 M337 104.4 q3 -1.6 6 0", 1, "#FFFFFF", .8);
+        return s;
+      },
+      flat: function(o, on){
+        var c = o.night ? "#8496B8" : "#B5D2E8", ice = o.night ? "#A9BDDC" : "#D6ECF8";
+        return T.scatter(211, 30, on, function(sx, sy, i){ return i % 3 ? L("M" + f(sx - 5) + " " + f(sy) + " q5 -2.4 10 0", 1.1, c, .8) : ell(sx, sy, 3.2, 1.3, o.night ? "#B1C1DC" : "#E6F1FA", 0); }).join("") +
+          T.scatter(213, 6, on, function(sx, sy, i){ return F(lumps(sx, sy, 6 + i % 3, 40 + i, 8, .42), ice, .8) + L("M" + f(sx - 3) + " " + f(sy - .6) + " l3 1 2.4 -1.2", .7, "#FFFFFF", .9); }).join("") +
+          T.scatter(214, 5, on, function(sx, sy){ var d = ""; for (var k = 0; k < 4; k++) d += "M" + f(sx + k * 5) + " " + f(sy - k * 2.2 + (k % 2 ? 1.6 : 0)) + " l1.6 -.6 "; return L(d, 1.4, c, .9); }).join("");
+      },
+      props: function(o, on){
+        /* set by hand round the yard: [x, y on the plot, what, size] */
+        var n = o.night, out = [], cols = n ? ["#B8433F", "#3F78A8", "#C9A23A"] : [K.red, "#3FA7E0", "#F2C230"];
+        [[-3.2, 12.6, 1, 1], [17.4, 4.2, 0, 1.2], [12.4, 19.6, 0, 1.1], [13.6, -2.4, 1, .8], [19.6, 11.4, 4, 1], [-2.8, 8.6, 3, 1.1], [16.4, 15.6, 2, 1], [3.2, 17.4, 5, 1.1],
+          [18.4, 8.4, 1, 1.1], [8.2, 19.6, 1, .9], [21, 6.4, 3, 1], [16.4, .6, 2, .9], [5.6, 19.4, 3, 1.15]].forEach(function(q, i){
+          var a = P(q[0], q[1], 0), sx = a[0], sy = a[1], k = q[2], z = q[3], s;
+          if (!on(sx, sy, q[0], q[1])) return;
+          if (k === 0) s = ell(sx + 2, sy + 1, 17 * z, 3.4, "#1B2A3A", 0, .1) + penguin(sx - 9 * z, sy - 1, 1.1 * z, { dir: 1, night: n }) + penguin(sx + 9 * z, sy, 1.15 * z, { dir: -1, night: n, up: true }) + penguin(sx, sy + 2, 1.25 * z, { night: n });
+          else if (k === 1) s = ell(sx + 2, sy + 1, 15 * z, 3, "#1B2A3A", 0, .1) + iceBlock(sx - 5 * z, sy - 1, 8 * z, 13 * z, o) + iceBlock(sx + 7 * z, sy + 1, 6 * z, 8 * z, o) + ell(sx - 2, sy + 2, 9 * z, 2, "#FFFFFF", 0);
+          else if (k === 2) s = routeFlag(sx - 8, sy, 19 * z, cols[i % 3]) + routeFlag(sx + 3, sy + 2, 16 * z, cols[(i + 1) % 3]) + ell(sx - 3, sy + 2, 8, 2, "#FFFFFF", 0);
+          else if (k === 3) s = ell(sx + 1, sy + 1, 8 * z, 2.4, "#1B2A3A", 0, .1) + penguin(sx, sy, 1.15 * z, { dir: i % 2 ? 1 : -1, night: n }) + chick(sx + (i % 2 ? -9 : 9) * z, sy + 1.6, .82 * z, n);
+          else if (k === 4) s = ell(sx, sy + 1, 20 * z, 3.4, "#1B2A3A", 0, .1) + seal(sx, sy, 1.05 * z, n);
+          else s = ell(sx + 1, sy + 1, 14 * z, 3, "#1B2A3A", 0, .1) + penguin(sx - 6 * z, sy, 1.2 * z, { dir: 1, night: n }) + pengSlide(sx + 9 * z, sy - 2.4, 1.15 * z, 0, n) + L("M" + f(sx - 12 * z) + " " + f(sy + 2.6) + " h-7 M" + f(sx - 10 * z) + " " + f(sy + 4.4) + " h-5", 1, n ? "#8496B8" : "#B5D2E8");
+          out.push({ x: q[0], y: q[1], s: s });
+        });
+        return out;
+      }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* the fishing hole's middle on the screen */
+  function holeAt(){ var c = P(1.8, 1.8, 0); return [c[0] - 5, c[1] + 2.5]; }
+  /* the slide: a tower of ice at the back, a curved chute down to the front right */
+  var SL = { y0: 1.1, y1: 2.5, tx0: .15, tx1: 1.0, zt: 1.95, xe: 3.05, x1: 3.3 };
+  function slideZ(x){ var t = Math.max(0, Math.min(1, (x - SL.tx1) / (SL.xe - SL.tx1))); return .12 + (SL.zt - .37) * Math.pow(1 - t, 1.8); }
+  function slideAng(x){ var a = P(x - .1, 1.8, slideZ(x - .1)), b = P(x + .1, 1.8, slideZ(x + .1)); return Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; }
+  /* the snow tractor: along x, its front (windshield, headlights) facing +x; a sled on a tow bar behind it */
+  var SC = { hx0: 1.1, hx1: 3.3, hy0: 1.32, hy1: 2.28, ty0: 1.0, ty1: 2.6, tw: .38, zh: 1.0, cx0: 1.95, cx1: 3.2, zc: 2.05 };
+  var TRK = [[1.42, .33, .33], [2.84, .3, .3], [3.12, .52, .27]];
+  function beltPts(y, less){ var out = []; TRK.forEach(function(c){ for (var i = 0; i < 16; i++){ var a = i / 16 * Math.PI * 2; out.push(P(c[0] + Math.cos(a) * (c[2] - less), y, c[1] + Math.sin(a) * (c[2] - less))); } }); return out; }
+  /* one caterpillar track between y = ya and its outer face at y = yb: the belt with its cleats, the wheels inside it */
+  function track(ya, yb, o){
+    var rub = o.night ? "#2E2A36" : "#3A3640", s = FO(D2(hull(beltPts(ya, 0).concat(beltPts(yb, 0)))), rub, 1.5), cl = "", x;
+    for (x = 1.3; x <= 3.12; x += .2) cl += D([[x, ya, .665 + (x - 1.42) / 1.7 * .125], [x, yb, .665 + (x - 1.42) / 1.7 * .125]], true) + " ";
+    [55, 20, -15, -45].forEach(function(dg){ var a = dg * Math.PI / 180, cx = 3.12 + Math.cos(a) * .275, cz = .52 + Math.sin(a) * .275; cl += D([[cx, ya, cz], [cx, yb, cz]], true) + " "; });
+    s += L(cl, 1, "#7E7A86") + FO(D2(hull(beltPts(yb, 0))), "#55515E", 1.3);
+    s += '<path d="' + D2(hull(beltPts(yb, .045))) + '" fill="none" stroke="#8E8A96" stroke-width="1.5" stroke-dasharray="1.2 2.1"/>' + F(D2(hull(beltPts(yb, .11))), o.night ? "#24212B" : "#2E2A34");
+    [[1.42, .33, .2], [1.89, .25, .15], [2.36, .25, .15], [2.84, .3, .18], [3.12, .52, .16]].forEach(function(w){
+      var h = P(w[0], yb, w[1]), r = w[2] * .72;
+      s += FO(D(ringY(yb, w[0], w[1], w[2], 14)), o.night ? "#9AA4AF" : "#C9D1D9", .9) + T.spinner([w[0], yb, w[1]], [1, 0, 0], [0, 0, 1], L("M" + f2(-r) + " 0 H" + f2(r) + " M0 " + f2(-r) + " V" + f2(r), 1, "#6E7884")) + circ(h[0], h[1], .9, "#5E6A76");
+    });
+    return s;
+  }
+  var CAT = { top: "#FFA552", left: "#F5852E", right: "#D4671C", dark: "#A94E12" };
+  function catLamps(){ return [1.46, 1.8, 2.14].map(function(y){ return P(SC.cx1 + .07, y, SC.zc + .25); }); }
+  function catHeads(){ return [P(SC.hx1 + .02, 1.55, .78), P(SC.hx1 + .02, 2.05, .78)]; }
+  /* the tractor is drawn at the size its numbers give, then set larger in the middle of its footprint */
+  function catWrap(s){ var a = P(2.25, 1.8, 0), b = P(1.85, 1.85, 0); return '<g transform="translate(' + f(b[0]) + " " + f(b[1]) + ") scale(1.24) translate(" + f(-a[0]) + " " + f(-a[1]) + ')">' + s + "</g>"; }
+  var yard = {
+    "ice-fishing": {
+      note: "A round hole cut in the ice, a short rod propped on a forked stick with its handle on a stool, a bucket and the catch laid out beside it", spot: [3.35, 3.4],
+      egg: { n: "The ice fishing hole", does: "a penguin pops up out of the hole with a fish in its beak", say: "Hey, that was my catch! Oh well. Fish is good for teeth, yours too." }, anim: "tp-peek 2.6s",
+      draw: function(o){
+        var n = o.night, c = P(1.8, 1.8, 0), x = c[0], y = c[1], s = "", ice = n ? ["#9DBEDD", "#86AAD0", "#6E94BE"] : ["#D3ECF8", "#B9DDF1", "#8FC3E2"], h = holeAt(), hx = h[0], hy = h[1];
+        var fc = n ? ["#9FB0C4", "#DCE4EE"] : ["#B9C8D6", "#F4F8FB"];
+        /* the ice: a pale blue sheet inside the footprint, swept clear, a few cracks in it */
+        s += FO(lumps(x + 1, y + 2.4, 28.5, 17, 11, .52), ice[0], 1.5) + F(lumps(x + 3, y + 4, 21, 23, 10, .46), ice[1], .5);
+        s += L("M" + f(x - 21) + " " + f(y - 1) + " l5 1.6 3 -1.2 M" + f(x + 9) + " " + f(y + 10) + " l5 -2 4 1.2", .9, ice[2], .8) + L("M" + f(x - 12) + " " + f(y - 7) + " q5 -2.4 10 -2.6 M" + f(x + 13) + " " + f(y + 5) + " q4 .6 7 -.8", 1.1, "#FFFFFF", .9);
+        /* the bucket at the back, the first catch's tail sticking out of it */
+        s += cyl(.4, 2.5, 0, .27, .58, .36, n ? "#4A86B8" : "#5DA9DD", n ? "#356A98" : "#3F86BC", n ? "#27507A" : "#2F6FA8", { sw: 1.4, si: .8 });
+        var bk = P(.4, 2.5, .58);
+        s += L("M" + f(bk[0] - 4.2) + " " + f(bk[1]) + " Q" + f(bk[0]) + " " + f(bk[1] - 9.4) + " " + f(bk[0] + 4.2) + " " + f(bk[1]), 1.2) + FO("M" + f(bk[0] - 1.6) + " " + f(bk[1] + .6) + " l-1.6 -5 l2.8 1.5 l2.4 -2.6 l.2 5.9 z", fc[0], .9);
+        /* the hole: its rim of chipped ice, the wall of the ice, dark water */
+        s += ell(hx, hy, 12, 6.2, "#FFFFFF", 1.4) + ell(hx, hy + .3, 9.8, 4.9, n ? "#7FA6CC" : "#9FD2EC", .9) + ell(hx, hy + 1.6, 8.5, 3.5, n ? "#1F4470" : "#2C6CA6", .8);
+        s += G("tp-water", L("M" + f(hx - 5.4) + " " + f(hy + 1.2) + " q2.2 -1.2 4.4 0 M" + f(hx + 1.6) + " " + f(hy + 3) + " q1.8 -1 3.6 0", 1, "#A9E1F7", .9));
+        [[-14, -1.6, 2.2], [12.6, 3.6, 1.9], [-11.6, 5.4, 1.6]].forEach(function(q){ s += FO(lumps(hx + q[0], hy + q[1], q[2], 9 + q[2] * 3, 6, .7), "#FFFFFF", .8); });
+        /* the stool behind the hole */
+        var sl = P(3.05, 1.0, .5), lg = "M" + f(sl[0] - 2.8) + " " + f(sl[1] + 1) + " l-1.6 5.4 M" + f(sl[0] + 2.8) + " " + f(sl[1] + 1) + " l1.6 5.4 M" + f(sl[0]) + " " + f(sl[1] + 1.6) + " v6";
+        s += ell(sl[0] + 1, sl[1] + 7.2, 6, 2, "#1B2A3A", 0, .12) + inked(lg, 1.5, K.wood) + cyl(3.05, 1.0, .5, .38, .62, .38, K.woodLight, K.wood, sn(o) ? "#FFFFFF" : K.woodLight, { sw: 1.4, si: .8 });
+        /* the rod: its handle on the stool, propped on a forked stick, the line down to a red and white float in the hole */
+        var tip = [hx + 1, hy - 15.5], butt = [sl[0] + .4, sl[1] - 2.2], fk = [hx + 13, hy - 10.4], rod = seg(tip, butt);
+        s += L("M" + f(tip[0]) + " " + f(tip[1]) + " V" + f(hy + 1), .8, INK, .8) + circ(hx + 1, hy + .8, 2.1, "#FFFFFF", .9) + F("M" + f(hx - 1.1) + " " + f(hy + .8) + " a2.1 2.1 0 0 1 4.2 0 z", K.red);
+        s += inked("M" + f(fk[0]) + " " + f(hy + 1.6) + " V" + f(fk[1] + 3.4) + " M" + f(fk[0]) + " " + f(fk[1] + 3.6) + " l-2.6 -4.2 M" + f(fk[0]) + " " + f(fk[1] + 3.6) + " l2.6 -4.2", 1.5, K.wood);
+        s += L(rod, 3.2) + L(rod, 1.4, "#D9B36A") + L(seg([tip[0] + (butt[0] - tip[0]) * .72, tip[1] + (butt[1] - tip[1]) * .72], butt), 2.4, "#3B3540");
+        s += circ(tip[0] + (butt[0] - tip[0]) * .7, tip[1] + (butt[1] - tip[1]) * .7 + 1.8, 2.3, K.red, 1) + circ(tip[0] + (butt[0] - tip[0]) * .7, tip[1] + (butt[1] - tip[1]) * .7 + 1.8, .8, "#FFFFFF");
+        /* the catch, laid out on the ice in front */
+        s += fish(x - 15.5, y + 9.6, 1.05, -12, fc) + fish(x - 6, y + 12.4, .85, 10, [n ? "#8FA8C0" : "#A9C3D9", fc[1]]);
+        return s;
+      },
+      bits: function(o){
+        /* the penguin, up to its chest in the hole, the fish crosswise in its beak, water flying */
+        var h = holeAt(), hx = h[0], hy = h[1], n = o && o.night, s = penguin(hx, hy + 8.6, 1.3, { night: n, up: true, nofeet: true });
+        s += fish(hx + .4, hy - 7, .95, 6, n ? ["#9FB0C4", "#DCE4EE"] : ["#B9C8D6", "#F4F8FB"]);
+        s += ell(hx, hy + 4, 9.6, 3.6, "#FFFFFF", .9) + ell(hx, hy + 4.4, 7, 2.2, n ? "#3A6E9C" : "#7FC4EA", 0);
+        [[-12, -4, 1.5], [-15, -10, 1.1], [12, -6, 1.4], [15, -13, 1], [-9, -14, 1]].forEach(function(q){ s += circ(hx + q[0], hy + q[1], q[2], "#CFEFFC", .7); });
+        return s;
+      }
+    },
+    "penguin-slide": {
+      note: "A ramp built of blue ice blocks: one penguin waits on top, one slides down on its belly, one cheers at the bottom and a chick looks on", spot: [3.4, 3.45],
+      egg: { n: "The penguin slide", does: "the penguin on top does a wiggle and another shoots off the end in a puff of snow", say: "Wheee! Belly first. Penguins have no teeth, but they have style." }, anim: "tp-pop 2.6s",
+      move: { ".tp-pw": "tp-wiggle .7s ease 3" },
+      draw: function(o){
+        var n = o.night, c = iceC(o), s = ell.apply(null, P(1.9, 1.95, 0).concat([32, 11, "#1B2A3A", 0, .1])), i, x, far = [], near = [], prof = [[SL.tx0, 0], [SL.tx0, SL.zt], [SL.tx1, SL.zt]], side = mix(c.lit, c.sh, .5);
+        /* a penguin behind the end of the chute, flippers up, cheering the slider on */
+        var pb = P(3.2, .45, 0);
+        s += ell(pb[0], pb[1] + .6, 6.4, 2, "#1B2A3A", 0, .12) + penguin(pb[0], pb[1], .95, { dir: -1, up: true, night: n });
+        for (i = 0; i <= 14; i++){ x = SL.tx1 + (SL.x1 - SL.tx1) * i / 14; far.push([x, SL.y0, slideZ(x)]); near.push([x, SL.y1, slideZ(x)]); prof.push([x, slideZ(x)]); }
+        prof.push([SL.x1, 0]);
+        /* the tower's top and the step down to the chute, the chute's shining floor, the end, then the near side */
+        s += FO(D([[SL.tx0, SL.y0, SL.zt], [SL.tx1, SL.y0, SL.zt], [SL.tx1, SL.y1, SL.zt], [SL.tx0, SL.y1, SL.zt]]), c.top, 1.3) + FO(D(onX(SL.tx1, rectUV(SL.y0, SL.y1, slideZ(SL.tx1), SL.zt))), c.sh, 1.1);
+        s += FO(D(far.concat(near.slice().reverse())), n ? "#B4C6E0" : "#F0F9FE", 1.3) + FO(D(onX(SL.x1, rectUV(SL.y0, SL.y1, 0, .12))), c.sh, 1);
+        var mid = function(yy, a, b){ var out = []; for (var k = a; k <= b; k++) out.push([far[k][0], yy, far[k][2] + .01]); return D(out, true); };
+        s += L(mid(1.45, 1, 13) + " " + mid(2.15, 2, 12), 1.2, c.sh, .9) + L(mid(1.75, 1, 8), 2, "#FFFFFF", .95) + L(mid(1.95, 5, 13), 1.4, "#FFFFFF", .9);
+        s += FO(D(onY(SL.y1, prof)), side, 1.6);
+        /* the side is built of blocks: courses and joints, stopped at the chute's curve */
+        var jt = "";
+        [.5, 1.0, 1.5].forEach(function(z, k){
+          var xe = SL.tx1; while (xe < SL.x1 && slideZ(xe + .02) > z) xe += .02;
+          jt += D(onY(SL.y1, [[SL.tx0, z], [xe, z]]), true) + " ";
+          for (var jx = SL.tx0 + (k % 2 ? .3 : .6); jx < xe - .12; jx += .6) jt += D(onY(SL.y1, [[jx, z - .5], [jx, z]]), true) + " ";
+        });
+        s += L(jt + D(onY(SL.y1, [[.6, 1.5], [.6, SL.zt]]), true), 1, c.ln, .9) + L(D(onY(SL.y1, [[SL.tx0 + .08, SL.zt - .08], [SL.tx1 - .06, SL.zt - .08]]), true), 1.4, "#FFFFFF", .9);
+        /* the chute's near rim, a rounded lip of snow */
+        var rim = D(near.map(function(q){ return [q[0], q[1], q[2] + .05]; }), true);
+        s += L(rim, 4.2) + L(rim, 2.4, n ? "#D3DBEC" : "#FFFFFF");
+        /* the penguins: one on top, waiting its turn; one on its belly halfway down; one at the bottom, flippers up, and a chick */
+        var pt = P(.58, 1.8, SL.zt), ps = P(2.1, 1.8, slideZ(2.1) + .06), pc = P(2.5, 3.35, 0);
+        s += '<g class="tp-pw" style="transform-box:fill-box;transform-origin:50% 100%">' + penguin(pt[0], pt[1] + .6, .95, { dir: 1, night: n }) + "</g>";
+        s += pengSlide(ps[0], ps[1] - 2.6, .92, slideAng(2.1), n) + L("M" + f(ps[0] - 4) + " " + f(ps[1] - 13) + " l-3 -4.2 M" + f(ps[0] + 1) + " " + f(ps[1] - 11) + " l-2.6 -3.6", 1.1, n ? "#8496B8" : "#8FC3E2");
+        var snow = P(3.5, 1.8, 0);
+        s += FO(lumps(snow[0], snow[1] - 1.6, 7, 51, 8, .5), "#FFFFFF", 1) + F(lumps(snow[0] + 2, snow[1] - .6, 4.4, 53, 7, .5), n ? "#B1C1DC" : "#DDEAF5", .8);
+        s += ell(pc[0], pc[1] + .5, 5, 1.6, "#1B2A3A", 0, .12) + chick(pc[0], pc[1], .9, n);
+        return s;
+      },
+      bits: function(o){
+        /* one more penguin, off the end of the chute and across the snow, in a burst of powder */
+        var n = o && o.night, e = P(3.75, 1.8, 0), x = e[0], y = e[1], s = "";
+        [[-9, -5, 3.4], [-12, -1, 2.6], [-6, -9, 2.4], [9, 6, 2.6], [-3, 4, 2.2]].forEach(function(q){ s += circ(x + q[0], y + q[1], q[2], "#FFFFFF", .8); });
+        s += pengSlide(x + 2, y - 2.6, .92, 30, n) + L("M" + f(x - 12) + " " + f(y - 12) + " l-5 -3.6 M" + f(x - 15) + " " + f(y - 7) + " l-5.4 -2.6", 1.3, n ? "#8496B8" : "#8FC3E2");
+        return s + T.dmStar(x + 13, y - 9, 3, "#FFFFFF", "") + T.dmStar(x - 2, y - 14, 2.4, "#FFF3C4", "");
+      }
+    },
+    "snowcat": {
+      note: "An orange snow tractor on two caterpillar tracks: a cab with big windows, a light bar and a beacon on its roof, and a penguin riding on the back deck", spot: [3.4, 3.5],
+      egg: { n: "The snow tractor", does: "it rumbles forward and back on its tracks, the wheels turning and the roof lights flashing", say: "Vroom! Next stop, the South Pole. Did everybody pack a toothbrush?" }, anim: "tp-pop 2.6s",
+      move: { "": "tp-rove 2.6s ease-in-out", ".tp-spin": "tp-spin .8s linear 3" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, C = SC, s = "", glass = n ? K.lit : "#A9DDF6";
+        /* the far track, the hull between the tracks, then the near track */
+        s += track(C.ty0, C.ty0 + C.tw, o);
+        s += box(C.hx0, C.hy0, .46, C.hx1 - C.hx0, C.hy1 - C.hy0, C.zh - .46, { top: CAT.top, left: CAT.left, right: CAT.right }, { sw: 1.6, si: 1 });
+        /* the front of the hull: a dark grille, two headlights, a bumper bar */
+        s += FO(D(onX(C.hx1 + .01, rectUV(1.68, 1.92, .58, .92))), "#3B3540", 1) + L(D(onX(C.hx1 + .02, [[1.76, .6], [1.76, .9]]), true) + D(onX(C.hx1 + .02, [[1.84, .6], [1.84, .9]]), true), .8, "#8E98A3");
+        catHeads().forEach(function(h){ s += circ(h[0], h[1], 2.5, "#C9D1D9", 1) + circ(h[0], h[1], 1.5, n ? K.litHot : "#FFF3C4", .7); });
+        s += box(C.hx1, C.hy0 - .04, .4, .1, C.hy1 - C.hy0 + .08, .14, IRON, { sw: 1.2, si: .6 });
+        s += track(C.ty1 - C.tw, C.ty1, o);
+        s += L(D([[C.hx0, C.hy1, C.zh - .1], [C.hx1, C.hy1, C.zh - .1]], true), 1.2, "#FFE3B8", .9);
+        /* the rear deck: the exhaust stack, and a penguin riding along */
+        s += cyl(1.82, 1.46, C.zh, .07, 2.3, .07, "#8E98A3", "#5E6A76", "#3B3540", { sw: 1.2, si: .7 }) + cyl(1.82, 1.46, 2.3, .1, 2.4, .1, "#5E6A76", "#4A5560", "#2E2A34", { sw: 1.1, si: .7 });
+        var rp = P(1.36, 2.02, C.zh);
+        s += penguin(rp[0], rp[1] + .4, .64, { night: n });
+        /* the cab: big windows in the side and the front, a tooth on its door, a roof in its own orange */
+        s += box(C.cx0, C.hy0, C.zh, C.cx1 - C.cx0, C.hy1 - C.hy0, C.zc - C.zh, { top: CAT.top, left: CAT.left, right: CAT.right }, { sw: 1.6, si: 1 });
+        var sw1 = D(onY(C.hy1, rectUV(2.07, 2.5, 1.5, 1.92))), sw2 = D(onY(C.hy1, rectUV(2.64, 3.1, 1.5, 1.92))), ws = D(onX(C.cx1, rectUV(1.42, 2.18, 1.46, 1.92)));
+        s += FO(sw1, glass, 1.3) + FO(sw2, glass, 1.3) + FO(ws, n ? K.lit : "#8CCBEE", 1.3);
+        if (!n) s += T.HI(D(onY(C.hy1, [[2.14, 1.86], [2.28, 1.6]]), true), 1.3) + T.HI(D(onY(C.hy1, [[2.72, 1.86], [2.86, 1.6]]), true), 1.3) + L(D(onX(C.cx1, [[1.56, 1.84], [1.76, 1.5]]), true), 1.2, "#FFFFFF", .8);
+        s += L(D(onX(C.cx1 + .01, [[1.62, 1.46], [1.9, 1.66]]), true) + D(onX(C.cx1 + .01, [[2.0, 1.46], [2.14, 1.62]]), true), 1, INK, .7);
+        s += L(D(onY(C.hy1, [[2.57, 1.06], [2.57, 1.98]]), true), .9, CAT.dark) + L(D(onY(C.hy1, [[2.68, 1.3], [2.84, 1.3]]), true), 1.6);
+        s += T.tinyTooth.apply(null, P(2.29, C.hy1, 1.24).concat([.44, "#FFFDF6"]));
+        s += box(C.cx0 - .08, C.hy0 - .1, C.zc, C.cx1 - C.cx0 + .2, C.hy1 - C.hy0 + .2, .1, { top: "#FFB86E", left: CAT.left, right: CAT.right }, { sw: 1.5, si: .9 });
+        /* on the roof: the beacon and the light bar at the front; snow lies along its back edge */
+        var zb = C.zc + .1, bc = P(2.35, 1.8, zb + .12);
+        s += cyl(2.35, 1.8, zb, .13, zb + .07, .13, "#5E6A76", "#4A5560", "#5E6A76", { sw: 1, si: .6 }) + T.dome(2.35, 1.8, zb + .07, .12, .17, "#F5A623", "#D4821A", { sw: 1.1 });
+        s += box(C.cx1 - .06, 1.34, zb, .12, .92, .1, IRON, { sw: 1.1, si: .6 });
+        catLamps().forEach(function(q){ s += circ(q[0], q[1], 2.2, "#3B3540", .9) + circ(q[0] + .2, q[1], 1.35, n ? K.litHot : "#FFF3C4", .6); });
+        if (sn) s += L(D([[C.cx0 + .06, C.hy0 + .1, zb + .01], [C.cx0 + .06, C.hy1 - .02, zb + .01]], true), 2.2, "#FFFFFF");
+        void bc;
+        return ell.apply(null, P(1.85, 1.95, 0).concat([36, 12.6, "#1B2A3A", 0, .12])) + catWrap(s);
+      },
+      lights: function(){
+        var s = "";
+        catHeads().forEach(function(h, k){ var y = k ? 2.05 : 1.55, b = P(SC.hx1 + 1.5, y - .4, 0), c = P(SC.hx1 + 1.5, y + .4, 0); s += F("M" + f(h[0]) + " " + f(h[1]) + " L" + f(b[0]) + " " + f(b[1]) + " L" + f(c[0]) + " " + f(c[1]) + " Z", "#FFF3C4", .2) + T.glowAt(h[0], h[1], 7); });
+        catLamps().forEach(function(q){ s += T.glowAt(q[0], q[1], 5); });
+        var w = P(2.6, SC.hy1, 1.67);
+        return catWrap(s + T.glowAt(w[0], w[1], 9));
+      },
+      bits: function(){
+        /* the roof lamps flash in turn, the beacon glows, the stack puffs and powder flies up behind the tracks */
+        var s = "", bc = P(2.35, 1.8, SC.zc + .29), st = P(1.82, 1.46, 2.42), sp = P(1.0, 2.5, .1);
+        catLamps().forEach(function(q, k){ s += '<g class="tp-twinkle" style="animation-duration:.5s;animation-delay:' + (k % 2 ? "-.25s" : "0s") + '">' + op(circ(q[0], q[1], 5, "#FFF3C4", 0), .6) + circ(q[0] + .2, q[1], 1.9, "#FFFBE0", .6) + "</g>"; });
+        s += '<g class="tp-twinkle" style="animation-duration:.7s">' + op(circ(bc[0], bc[1], 7, "#F5A623", 0), .45) + circ(bc[0], bc[1], 2, "#FFD27A", .6) + "</g>";
+        [[-2, -5, 3], [-6, -11, 3.8], [-3, -18, 4.6]].forEach(function(q){ s += FO(lumps(st[0] + q[0], st[1] + q[1], q[2], 61 + q[2] * 2, 7), "#EEF2F6", .8); });
+        [[-4, -2, 2.8], [-9, -5, 2.2], [-7, 2, 2], [-13, -1, 1.6]].forEach(function(q){ s += circ(sp[0] + q[0], sp[1] + q[1], q[2], "#FFFFFF", .8); });
+        return catWrap(s);
+      }
+    }
+  };
+  function sn(o){ return !!(o && o.snow); }
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  /* Timmy's box: 200 x 262, y from -30; his eyes at y 84, his smile from 101 to 116, his body's edge at 110 runs from
+     x 50.6 to 149.4 and its hem (HEM) round the bottom of the crown to 157 */
+  var HEM = "Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 100 157 Q80 156 65 143 Q60 132 53.4 131 Q50.4 121 50.6 110";
+  var RJ = ' stroke-linejoin="round"', O3r = O3 + RJ, O4r = O4 + RJ, O2r = O2 + RJ, O14 = O2.replace("2.2", "1.4") + RJ;
+  var ln = function(d, col, w, a){ return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (a ? ' opacity="' + a + '"' : "") + "/>"; };
+  var mir = function(x){ return f(200 - x); };
+  /* a fluffy round: scallops round an ellipse */
+  function fluff(cx, cy, rx, ry, n, b, a0){
+    var d = "", i;
+    for (i = 0; i <= n; i++){
+      var a = (a0 || 0) + i / n * Math.PI * 2, m = a - Math.PI / n;
+      d += i ? " Q" + f(cx + Math.cos(m) * rx * (1 + b)) + " " + f(cy + Math.sin(m) * ry * (1 + b)) + " " + f(cx + Math.cos(a) * rx) + " " + f(cy + Math.sin(a) * ry) : "M" + f(cx + rx * Math.cos(a)) + " " + f(cy + ry * Math.sin(a));
+    }
+    return d + " Z";
+  }
+  /* a fluffy band along a curve: bumps drawn in ink first, then filled, so they share one outline */
+  function furBand(pts, r, fill, sw){
+    var a = "", b = "";
+    pts.forEach(function(q, i){ var rr = r * (i % 2 ? 1 : .88); a += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="' + f(rr + sw) + '" fill="' + INK + '"/>'; b += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="' + f(rr) + '" fill="' + fill + '"/>'; });
+    return a + b;
+  }
+  function quadPts(a, c, b, n){ var out = []; for (var i = 0; i <= n; i++){ var t = i / n, u = 1 - t; out.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]); } return out; }
+  var MUFF = { c: "#7CC4F0", s: "#58A6DA", d: "#3D82B8", band: "#34507E" };
+  var PK = { c: "#F7962E", s: "#DE7718", d: "#B95E10", fur: "#F8EEDC", furS: "#E2CFAE", mit: "#34507E", mitS: "#263E66" };
+  var SUIT = { c: "#2F3340", hi: "#586078", org: "#F59A2E", orgS: "#D9731A" };
+  var muff = function(cx){
+    var m = cx < 100 ? 1 : -1;
+    return '<path d="' + fluff(cx, 86, 19, 21, 11, .2, .3) + '" fill="' + MUFF.c + '" ' + O4r + "/>" + '<path d="' + fluff(cx + 2.6, 89.6, 12.6, 14, 9, .2, .9) + '" fill="' + MUFF.s + '" opacity=".75"/>' +
+      ln("M" + f(cx - 7) + " " + f(96) + " q2.6 3 6 3.4 M" + f(cx + 5) + " " + f(78) + " q3.4 1.6 4.6 5 M" + f(cx - 2) + " " + f(87) + " q2.4 1.4 3 4", MUFF.d, 1.6, .75) +
+      ln("M" + f(cx - 11 * m - 2) + " " + f(80) + " Q" + f(cx - 10 * m - 2) + " " + f(72) + " " + f(cx - 3 * m - 2) + " " + f(69.6), "#FFFFFF", 2.6, .75);
+  };
+  var mitten = function(mx){
+    var X = mx ? mir : f;
+    return p("M" + X(28) + " 110 C" + X(24) + " 103 " + X(27) + " 97 " + X(32) + " 98.4 C" + X(36) + " 99.6 " + X(37) + " 105 " + X(35) + " 110 Z", PK.mit, O3r) +
+      p("M" + X(31) + " 106 C" + X(20) + " 104 " + X(12) + " 112 " + X(14) + " 122 C" + X(16) + " 132 " + X(28) + " 135 " + X(34) + " 128 C" + X(39) + " 122 " + X(38) + " 111 " + X(31) + " 106 Z", mx ? PK.mitS : PK.mit, O3r) +
+      ln("M" + X(19) + " 114 Q" + X(18) + " 120 " + X(21) + " 125", "#FFFFFF", 2, .35) +
+      furBand(quadPts([mx ? 200 - 37.4 : 37.4, 104.6], [mx ? 200 - 44 : 44, 116], [mx ? 200 - 39.4 : 39.4, 128], 4), 4.2, mx ? PK.furS : PK.fur, 1.5);
+  };
+  var foot = function(cx){
+    return p("M" + f(cx) + " 151.6 C" + f(cx - 9) + " 153 " + f(cx - 15) + " 160 " + f(cx - 15) + " 166 Q" + f(cx - 11) + " 169.4 " + f(cx - 8) + " 165.6 Q" + f(cx - 4) + " 170.6 " + f(cx) + " 166.4 Q" + f(cx + 4) + " 170.6 " + f(cx + 8) + " 165.6 Q" + f(cx + 11) + " 169.4 " + f(cx + 15) + " 166 C" + f(cx + 15) + " 160 " + f(cx + 9) + " 153 " + f(cx) + " 151.6 Z", SUIT.org, O3r) +
+      ln("M" + f(cx - 5) + " 158 L" + f(cx - 7.6) + " 164 M" + f(cx + 5) + " 158 L" + f(cx + 7.6) + " 164", SUIT.orgS, 1.6);
+  };
+  var outfits = {
+    "earmuffs": {
+      note: "Big fluffy blue earmuffs on a band over his head",
+      top: ln("M41 76 C44 7 156 7 159 76", INK, 11.4) + ln("M41 76 C44 7 156 7 159 76", MUFF.band, 6.6) + ln("M51 46 Q64 23 90 17", "#FFFFFF", 1.8, .5) + muff(40) + muff(160),
+      say: ["Earmuffs on. I can still hear you skipping the floss.", "Warm ears, cool head. That's how you take an exam.", "Brr. If a cold drink makes a tooth zing, tell your dentist."]
+    },
+    "parka": {
+      note: "An orange expedition parka: its fur-trimmed hood framing his face, a zipper, flap pockets and navy mittens",
+      back: /* the hood, up behind his head, and the ring of fur round its opening */
+        p("M27 114 C10 62 38 4 100 4 C162 4 190 62 173 114 Q100 132 27 114 Z", PK.c, O4r) +
+        '<path d="M150 18 C178 40 186 78 173 114 Q160 118 146 121 C164 92 166 50 150 18 Z" fill="' + PK.s + '"/>' + ln("M36 100 C24 58 46 16 96 11", PK.d, 1.6, .7) + ln("M48 30 Q64 14 86 10", "#FFFFFF", 2.6, .5) +
+        '<path d="' + fluff(100, 78, 61, 57, 20, .17, .15) + '" fill="' + PK.fur + '" ' + O3r + "/>" +
+        '<path d="' + fluff(103, 81, 55, 51, 18, .14, .5) + '" fill="' + PK.furS + '" opacity=".55"/>',
+      face: /* the sleeves down his arms, fur cuffs and mittens */
+        p("M57 101.6 C44 97 30 104 26 114.6 C22.6 124 30 132 38.6 128 C43.6 124.6 48.6 120.6 57 120.6 Z", PK.c, O3r) + p("M143 101.6 C156 97 170 104 174 114.6 C177.4 124 170 132 161.4 128 C156.4 124.6 151.4 120.6 143 120.6 Z", PK.s, O3r) +
+        mitten(false) + mitten(true) +
+        /* the parka, the right half in shade; a ribbed hem, the pockets' flaps with a snap on each */
+        p("M50.6 108 Q100 130 149.4 108 L149.4 110 " + HEM + " Z", PK.c, O3r) + '<path d="M101 120 Q126 116 149.4 108 L149.4 110 Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 99 157 Q101 140 101 120 Z" fill="' + PK.s + '"/>' +
+        '<path d="M50.6 108 Q100 130 149.4 108 L149.4 110 ' + HEM + ' Z" fill="none" ' + O3r + "/>" +
+        ln("M58.6 131 Q62 135 67 142 Q82 152 100 153 Q118 152 133 142 Q138 135 141.4 131", PK.d, 1.6, .8) +
+        p("M61.4 130 L82.6 135.6 L81.6 142 L64 138 Z", PK.d, O14) + p("M138.6 130 L117.4 135.6 L118.4 142 L136 138 Z", PK.d, O14) + '<circle cx="72.4" cy="136.4" r="1.7" fill="#EEF2F6" stroke="' + INK + '" stroke-width=".9"/><circle cx="127.6" cy="136.4" r="1.7" fill="#EEF2F6" stroke="' + INK + '" stroke-width=".9"/>' +
+        /* the zipper and its pull */
+        ln("M100 128 V156", INK, 6) + ln("M100 128 V156", "#D9DFE5", 3.2) + ln("M98.6 135 h2.8 M98.6 139 h2.8 M98.6 143 h2.8 M98.6 147 h2.8 M98.6 151 h2.8", "#7A8590", 1) +
+        p("M97 133.4 h6 l-1 8 h-4 z", "#F2C94C", O14) +
+        /* the fur under his chin, closing the hood's ring */
+        furBand(quadPts([45.6, 105], [100, 149], [154.4, 105], 12), 7, PK.fur, 1.7) + ln("M70 126.6 q4 3 9 3.4 M120 130 q5 -.6 9 -3.6 M96 136.6 q4 1 8 0", PK.furS, 1.8, .9),
+      say: ["Zipped up to my chin. Do I have a chin?", "Expedition rule one: pack a toothbrush. Rule two: use it.", "It's so cold my enamel is chattering. That's all of me, by the way."]
+    },
+    "penguin-suit": {
+      note: "A penguin costume: a black hood with the penguin's eyes and orange beak over his own face, a white belly, flipper sleeves and orange feet",
+      face: /* the flipper sleeves, the suit with its white belly, the feet */
+        p("M58 100.6 C44 94 26 102 19 119 C14.6 131 21 143 31 138 C40 132 48 123 58 122 Z", SUIT.c, O3r) + p("M142 100.6 C156 94 174 102 181 119 C185.4 131 179 143 169 138 C160 132 152 123 142 122 Z", SUIT.c, O3r) +
+        ln("M28 116 Q23 126 27 134", SUIT.hi, 2, .9) + ln("M172 116 Q177 126 173 134", SUIT.hi, 2, .5) +
+        p("M50.6 107 Q100 128 149.4 107 L149.4 110 " + HEM + " Z", SUIT.c, O3r) +
+        p("M70 129 Q100 121 130 129 Q135.6 141 123 150 Q100 157 77 150 Q64.4 141 70 129 Z", "#FFFFFF", O2r) + '<path d="M112 124.6 Q122 126.4 130 129 Q135.6 141 123 150 Q116 152.6 108 154 Q120 142 112 124.6 Z" fill="#E6EEF5"/>' +
+        '<path d="M80 126.6 Q100 121.6 120 126.6 Q100 133 80 126.6 Z" fill="#FFD766" opacity=".8"/>' +
+        foot(76) + foot(124),
+      top: /* the hood: his face shows in its opening, the penguin's beak sits on the opening's peak, its eyes above */
+        '<path fill-rule="evenodd" d="M40 106 C26 60 44 10 100 10 C156 10 174 60 160 106 C158 116 153 122 149 126 Q100 141 51 126 C47 122 42 116 40 106 Z M100 69 C92 55 68 55 59 71 C50 88 56 109 73 118 Q100 127 127 118 C144 109 150 88 141 71 C132 55 108 55 100 69 Z" fill="' + SUIT.c + '" ' + O4r + "/>" +
+        '<path d="M145 30 C164 48 170 78 160 106 C158 116 153 122 149 126 L141 128.6 C156 104 160 60 145 30 Z" fill="#232631" opacity=".7"/>' +
+        ln("M50 62 C52 38 70 20 92 16", "#FFFFFF", 3, .3) +
+        '<circle cx="77" cy="38" r="7" fill="#FFFFFF" ' + O2 + '/><circle cx="123" cy="38" r="7" fill="#FFFFFF" ' + O2 + '/><circle cx="78.6" cy="39" r="3.4" fill="' + INK + '"/><circle cx="121.4" cy="39" r="3.4" fill="' + INK + '"/><circle cx="79.8" cy="37.6" r="1.1" fill="#FFFFFF"/><circle cx="122.6" cy="37.6" r="1.1" fill="#FFFFFF"/>' +
+        p("M88 55 Q100 47 112 55 Q108 68 100 74 Q92 68 88 55 Z", SUIT.org, O3r) + ln("M91 58.6 Q100 63.6 109 58.6", SUIT.orgS, 1.8) + ln("M93 53.6 Q97 51 101 50.6", "#FFFFFF", 2, .6),
+      say: ["Waddle, waddle. Penguins have no teeth at all, so I'm the special one.", "Black tie, white belly, orange feet. Dressed for the ice.", "Penguins swallow their fish whole. Please chew. You have the teeth for it."]
+    }
+  };
+
+  return { k: "southpole", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the buildsite set: tools/figures/site/packs/buildsite.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, D2 = T.D2, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK;
+  var p = T.p, O2 = T.O2, O3 = T.O3, O4 = T.O4, onY = T.onY, onX = T.onX, rectUV = T.rectUV;
+  function m(x, y){ return f(x) + " " + f(y); }
+  function lerp2(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+  function q3(a){ return P(a[0], a[1], a[2]); }
+  function seg3(a, b){ return T.seg(q3(a), q3(b)); }
+  /* a stroke in a color with an ink edge */
+  function inked(d, w, c){ return L(d, w + 2) + L(d, w, c); }
+  /* points round a circle in a wall's plane: on a wall turned left (y = Y, u along x) or turned right (x = X, u along y) */
+  function ringY(Y, uc, vc, r, n, a0, a1){
+    var out = []; n = n || 18; a0 = a0 == null ? 0 : a0; a1 = a1 == null ? 360 : a1;
+    for (var i = 0; i <= n; i++){ var a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; out.push([uc + Math.cos(a) * r, Y, vc + Math.sin(a) * r]); }
+    return out;
+  }
+  function ringX(X, uc, vc, r, n, a0, a1){ return ringY(0, uc, vc, r, n, a0, a1).map(function(q){ return [X, q[0], q[2]]; }); }
+  /* a profile in the plane of a wall turned left (points [x, z]), given a thickness from y = ya back to y = yb in front:
+     the faces you can see (its top edges and the ones turned right), then its front. c: { face, top, side } */
+  function slabY(pts, ya, yb, c, sw){
+    var n = pts.length, A = 0, i, a, b, s = "", ed = "", vis = [], kind = [];
+    sw = sw || 1.4;
+    for (i = 0; i < n; i++){ a = pts[i]; b = pts[(i + 1) % n]; A += a[0] * b[1] - b[0] * a[1]; }
+    var sg = A > 0 ? 1 : -1;
+    for (i = 0; i < n; i++){ a = pts[i]; b = pts[(i + 1) % n]; var nu = (b[1] - a[1]) * sg, nv = -(b[0] - a[0]) * sg; vis[i] = nu + nv > .001; kind[i] = nv >= nu ? "top" : "side"; }
+    for (i = 0; i < n; i++){
+      if (!vis[i]) continue;
+      a = pts[i]; b = pts[(i + 1) % n];
+      var qd = D([[a[0], ya, a[1]], [b[0], ya, b[1]], [b[0], yb, b[1]], [a[0], yb, a[1]]]), pv = (i - 1 + n) % n, nx = (i + 1) % n;
+      s += '<path d="' + qd + '" fill="' + c[kind[i]] + '" stroke="' + c[kind[i]] + '" stroke-width=".5"/>';
+      ed += D([[a[0], ya, a[1]], [b[0], ya, b[1]]], true);
+      if (!vis[pv] || kind[pv] !== kind[i]) ed += D([[a[0], ya, a[1]], [a[0], yb, a[1]]], true);
+      if (!vis[nx]) ed += D([[b[0], ya, b[1]], [b[0], yb, b[1]]], true);
+    }
+    return s + L(ed, sw * .75) + FO(D(onY(yb, pts)), c.face, sw);
+  }
+  /* a stadium (a track's outline) in [x, z] */
+  function stadium(u0, u1, v0, v1, n){
+    var r = (v1 - v0) / 2, vc = v0 + r, out = [], i, a; n = n || 6;
+    for (i = 0; i <= n; i++){ a = -Math.PI / 2 + Math.PI * i / n; out.push([u1 - r + Math.cos(a) * r, vc + Math.sin(a) * r]); }
+    for (i = 0; i <= n; i++){ a = Math.PI / 2 + Math.PI * i / n; out.push([u0 + r + Math.cos(a) * r, vc + Math.sin(a) * r]); }
+    return out;
+  }
+  var BR = { c: "#DB7F5C", s: "#B96043" }, BRL = ["#EBA083", "#C56C4E", "#9E4C36"], CREAM = ["#FFF6E4", "#E6D9BF"], CONC = { top: "#ECE8E0", left: "#D8D2C6", right: "#B5AD9E" };
+  var WOOD = ["#F2D29A", "#D9AE6E", "#B98A4E"], STEEL = "#D3DAE1", TARP = ["#3FA7E0", "#2B86C0", "#9ADAF7"], ROOF = ["#77697D", "#5E5064", "#4B3F50"], SNOWR = ["#F7FBFF", "#E3EDF6", "#CCDCEA"];
+  var DOOR = { c: "#2F9E9E", s: "#1F7A7A" }, ORG = { top: "#FF9A3D", left: "#F57A1A", right: "#CC5A0C" };
+  var YEL = { face: "#FFD23F", top: "#FFE27A", side: "#E0A91C" }, YBOX = { top: "#FFE27A", left: "#FFD23F", right: "#E0A91C" }, DRK = { face: "#4A4754", top: "#625E6E", side: "#35323E" }, DBOX = { top: "#625E6E", left: "#4A4754", right: "#35323E" };
+  /* a neat stack of bricks: its courses on both faces, the bricks' ends on top */
+  function brickStack(x, y, z, w, d, h, sn){
+    var s = box(x, y, z, w, d, h, { top: sn ? "#F4F8FC" : BRL[0], left: BR.c, right: BR.s }, { sw: 1.2, si: .8 }), ln = "", v;
+    for (v = z + .13; v < z + h - .04; v += .13) ln += D([[x, y + d, v], [x + w, y + d, v]], true) + D([[x + w, y, v], [x + w, y + d, v]], true);
+    for (v = .2; v < w - .05; v += .2) ln += D([[x + v, y + d, z], [x + v, y + d, z + h]], true);
+    return s + L(ln, .5, INK, .4);
+  }
+  /* a traffic cone standing at (cx, cy), k its size: a square foot, the cone, two white bands */
+  function trafficCone(cx, cy, k, sn){
+    var h0 = .07, h1 = 1.02 * k, r0 = .27 * k, r1 = .055 * k, s = "";
+    var rAt = function(z){ return r0 + (r1 - r0) * (z - h0) / (h1 - h0); };
+    s += box(cx - .36 * k, cy - .36 * k, 0, .72 * k, .72 * k, h0, { top: sn ? "#FFFFFF" : "#FF9A3D", left: "#F26A12", right: "#C9500A" }, { sw: 1.2, si: .8 });
+    s += cyl(cx, cy, h0, r0, h1, r1, "#FF8A2A", "#E0600E", "#FFB673", { sw: 1.4, si: .8 });
+    [[.34, .54], [.68, .8]].forEach(function(bd){
+      var za = h0 + (h1 - h0) * bd[0], zb = h0 + (h1 - h0) * bd[1], a = P(cx, cy, za), b = P(cx, cy, zb), ra = rAt(za), rb = rAt(zb);
+      s += FO("M" + m(a[0] - T.RX(ra), a[1]) + " A" + m(T.RX(ra), T.RY(ra)) + " 0 0 0 " + m(a[0] + T.RX(ra), a[1]) + " L" + m(b[0] + T.RX(rb), b[1]) + " A" + m(T.RX(rb), T.RY(rb)) + " 0 0 1 " + m(b[0] - T.RX(rb), b[1]) + " Z", "#FFFFFF", .9);
+    });
+    return s;
+  }
+
+  /* ------------------------------------------------------------------ the home: a house under construction ---------- */
+  var homes = {
+    "scaffold-house": {
+      note: "A brick house nearly finished: slate tiles up to a stepped edge, a blue tarp over the ridge and the last rafters still open, scaffolding with plank decks up the side, a ladder, a pallet of bricks and a finished front door",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag for the topping-out", paint: "Front door and shutter paint" },
+      door: [5.5, 8.5], brush: [7.6, 9.2], statue: [3.15, 9.6], spots: { door: [6.45, 10.3] }, h: 7.4,
+      eaves: [[2.54, 8.8, 3.26], [8.26, 8.8, 3.26]], foot: [2.7, 3.5, 9.1, 8.5], base: [[2.7, 8.5], [8.1, 8.5]], block: [2.4, 3.2, 9.5, 9.25],
+      draw: function(o){
+        var u = o.up || {}, n = o.night, sn = o.snow, s = "", lights = "", i, q, z, a, b;
+        var tr = (o.paint && o.paint !== "cream" && T.BOLD[o.paint]) || DOOR;
+        var x0 = 2.7, x1 = 8.1, y0 = 3.5, y1 = 8.5, ov = .3, rk = .16, ym = 6.0, ze = 3.26, zr = 6.2;
+        var ey1 = y1 + ov, ey0 = y0 - ov, ex0 = x0 - rk, ex1 = x1 + rk, sl = (zr - ze) / (ey1 - ym), rf = sn ? SNOWR : ROOF;
+        /* a point on the near slope: x along the ridge, t up the slope from the eave (0) to the ridge (1) */
+        var sp = function(x, t){ return [x, ey1 + (ym - ey1) * t, ze + (zr - ze) * t]; };
+        var zAt = function(y){ return ze + Math.min(ey1 - y, y - ey0) * sl; }, zf = zAt(y1);
+        var wy = function(a, b, c, d){ return D(onY(y1, rectUV(a, b, c, d))); }, wx = function(a, b, c, d){ return D(onX(x1, rectUV(a, b, c, d))); };
+        /* the brick walls: the front, and the gable end the scaffold stands against */
+        s += FO(wy(x0, x1, 0, zf), BR.c) + FO(D(onX(x1, [[y0, 0], [y1, 0], [y1, zf], [ym, zr - .04], [y0, zf]])), BR.s);
+        var cy = "", cx = "", jy = "", jx = "", odd = "", odd2 = "", R = T.rng(23), row = 0;
+        for (z = .56; z < zr - .3; z += .26, row++){
+          if (z < zf) cy += D(onY(y1, [[x0 + .03, z], [x1 - .03, z]]), true);
+          a = z <= zf ? y1 : ey1 - (z - ze) / sl; b = z <= zf ? y0 : ey0 + (z - ze) / sl;
+          cx += D(onX(x1, [[b + .03, z], [a - .03, z]]), true);
+          for (i = 0; i < 4; i++){ var ju = x0 + .2 + R() * (x1 - x0 - .4), jv = y0 + .2 + R() * (y1 - y0 - .4); if (z < zf - .26) jy += D(onY(y1, [[ju, z], [ju, z + .26]]), true); if (z < zf - .26 && i < 2) jx += D(onX(x1, [[jv, z], [jv, z + .26]]), true); }
+        }
+        for (i = 0; i < 22; i++){ var bu = R(), bv = .56 + Math.floor(R() * 10) * .26; if (i % 2) odd2 += wx(y0 + .1 + bu * (y1 - y0 - .7), y0 + .62 + bu * (y1 - y0 - .7), bv, bv + .26); else odd += wy(x0 + .1 + bu * (x1 - x0 - .7), x0 + .62 + bu * (x1 - x0 - .7), bv, bv + .26); }
+        s += F(odd, BRL[0], .6) + F(odd2, BRL[2], .5) + L(cy + jy, .6, INK, .16) + L(cx + jx, .6, INK, .18);
+        s += F(wy(x0, x1, 0, .3), CONC.left) + F(wx(y0, y1, 0, .3), CONC.right) + L(D(onY(y1, [[x0, .3], [x1, .3]]), true) + D(onX(x1, [[y0, .3], [y1, .3]]), true), 1);
+        /* the windows: the left one finished, with shutters; the right one new in its bare wood frame, the maker's label
+           still on the glass */
+        var winF = function(wa, wb, frame, shut){
+          var g = FO(wy(wa - .12, wb + .12, 2.52, 2.7), CREAM[0], 1) + FO(wy(wa - .08, wb + .08, 1.18, 2.52), frame, 1.2);
+          var ww = T.win("y", y1, wa, wb, 1.26, 2.44, { night: n, shutters: shut }); lights += ww.lights;
+          return g + ww.s + box(wa - .14, y1, 1.08, wb - wa + .28, .1, .1, { top: sn ? "#FFFFFF" : CREAM[0], left: CREAM[0], right: CREAM[1] }, { sw: 1, si: .7 });
+        };
+        s += winF(3.35, 4.25, "#FFFDF6", tr.c) + winF(6.75, 7.65, WOOD[0], null);
+        if (!n) s += FO(wy(6.81, 7.07, 1.32, 1.56), "#FFFFFF", .6) + L(D(onY(y1, [[6.86, 1.48], [7.02, 1.48]]), true), .8, "#3FA7E0");
+        /* the front door, finished: a white frame, two panels, an arched light, a gold tooth for a knocker, a lamp */
+        s += FO(wy(4.76, 6.24, 2.62, 2.8), CREAM[0], 1) + FO(wy(4.84, 6.16, 0, 2.62), "#FFFDF6", 1.4) + FO(wy(4.98, 6.02, .14, 2.48), tr.c, 1.3);
+        var dg = D(onY(y1, T.archUV(5.16, 5.84, 1.62, 2.34)));
+        s += FO(dg, n ? K.lit : K.glassDay, 1.1) + L(D(onY(y1, [[5.5, 1.62], [5.5, 2.34]]), true), .9) + L(wy(5.12, 5.88, .3, .86), .9, tr.s) + L(wy(5.12, 5.88, 1.0, 1.48), .9, tr.s);
+        q = P(5.9, y1, 1.24); s += circ(q[0], q[1], 1.1, K.gold, .7);
+        q = P(5.5, y1, 1.24); s += T.tinyTooth(q[0], q[1], .42, K.gold);
+        if (n){ q = P(5.5, y1, 1.95); lights += T.glowAt(q[0], q[1], 8) + FO(dg, K.lit, 1.1); }
+        s += box(4.78, y1, 0, 1.44, .42, .14, { top: sn ? "#FFFFFF" : CONC.top, left: CONC.left, right: CONC.right }, { sw: 1.3, si: .8 });
+        var pl = P(6.42, y1 + .06, 2.3), plb = "M" + m(pl[0] - 1.6, pl[1] + 3.4) + " h3.2 l.8 -4 h-4.8 z";
+        s += L("M" + m(pl[0], pl[1] - .6) + " v-1.6", 1.6) + FO(plb, n ? K.lit : "#FFF3C4", .9) + FO("M" + m(pl[0] - 3, pl[1] - .6) + " h6 l-3 -2.2 z", "#59647A", .9);
+        if (n) lights += T.glowAt(pl[0], pl[1] + 1.6, 9) + FO(plb, K.litHot, .9);
+        /* the side wall: a window between the decks, a round vent in the gable */
+        s += FO(wx(5.44, 6.56, 2.28, 2.42), CREAM[1], .9) + FO(wx(5.5, 6.5, 1.5, 2.28), "#FFFDF6", 1);
+        var sw2 = T.win("x", x1, 5.58, 6.42, 1.58, 2.2, { night: n }); s += sw2.s; lights += sw2.lights;
+        s += FO(D(ringX(x1, ym, 4.72, .42, 16)), CREAM[1], 1.1) + FO(D(ringX(x1, ym, 4.72, .3, 14)), "#4A3550", .9) + L(D(onX(x1, [[ym - .26, 4.62], [ym + .26, 4.62]]), true) + D(onX(x1, [[ym - .28, 4.78], [ym + .28, 4.78]]), true), .8, CREAM[1]);
+        /* the chimney, on the far side of the ridge */
+        s += box(3.45, 4.75, 4.8, .6, .6, 2.1, { top: "#8E4A3A", left: BRL[1], right: BRL[2] });
+        var ck = ""; [5.75, 6.05, 6.35, 6.65].forEach(function(zz, k){ ck += D([[3.45, 5.35, zz], [4.05, 5.35, zz]], true) + D([[4.05, 4.75, zz], [4.05, 5.35, zz]], true) + D([[3.75 + (k % 2 ? .14 : -.12), 5.35, zz], [3.75 + (k % 2 ? .14 : -.12), 5.35, zz + .3]], true); });
+        s += L(ck, .7, "#7E3A2E", .8) + box(3.37, 4.67, 6.9, .76, .76, .14, { top: sn ? "#FFFFFF" : CONC.top, left: CONC.left, right: CONC.right }, { sw: 1.3, si: .8 });
+        /* the roof. Where it is still open you look in at the loft */
+        var xo = 4.5, NC = 6, xe = function(k){ return 5.5 - k * .15; };
+        s += F(D([sp(xo, 0), sp(ex1, 0), sp(ex1, 1), sp(xo, 1)]), n ? "#4E4350" : "#86705F");
+        var jo = ""; [.22, .44, .66, .86].forEach(function(t){ jo += D([sp(xe(Math.min(NC - 1, Math.floor(t * NC))) + .1, t), sp(ex1 - .05, t)], true); });
+        s += L(jo, 1, n ? "#3B323E" : "#6B5648", .9);
+        /* the slate tiles, laid from the left: each course stops a little short of the one below */
+        var tl = [sp(ex0, 0)];
+        for (i = 0; i < NC; i++) tl.push(sp(xe(i), i / NC), sp(xe(i), (i + 1) / NC));
+        tl.push(sp(ex0, 1));
+        s += FO(D(tl), rf[0], 1.6);
+        var crs = "", tk = "";
+        for (i = 0; i < NC; i++){
+          if (i) crs += D([sp(ex0, i / NC), sp(xe(i - 1), i / NC)], true);
+          for (a = ex0 + .3 + (i % 2) * .21; a < xe(i) - .12; a += .42) tk += D([sp(a, i / NC), sp(a, (i + 1) / NC)], true);
+        }
+        s += L(crs, .9, INK, .4) + L(tk, .6, INK, .22);
+        if (!sn) s += T.HI(D([sp(ex0 + .5, .12), sp(ex0 + .5, .7)], true), 1.5);
+        /* the rafters and the battens across them, the ridge board, the last pair over the gable */
+        var wr = sn ? "#FFFFFF" : WOOD[0];
+        s += inked(D([[ex1, ym, zr], [ex1, ey0, ze]], true), 1.5, WOOD[1]);
+        [1 / 3, 2 / 3].forEach(function(t){ s += inked(D([sp(xe(Math.round(t * NC)) - .02, t), sp(ex1, t)], true), .9, WOOD[1]); });
+        [5.95, 6.5, 7.05, 7.6].forEach(function(x){ s += inked(D([sp(x, 0), sp(x, 1)], true), 1.5, WOOD[0]); });
+        s += inked(D([sp(ex1, 0), sp(ex1, 1)], true), 1.9, wr);
+        s += inked(D([sp(xe(NC - 1) - .1, 1), sp(ex1, 1)], true), 1.9, wr) + inked(D([sp(ex0, 1), sp(xe(NC - 1), 1)], true), 1.7, sn ? "#FFFFFF" : rf[2]);
+        /* the blue tarp over the ridge, roped down to the eave */
+        var ta = 5.18, tb = 6.72, tt = .4, A = q3(sp(ta, 1)), B = q3(sp(tb, 1)), C = q3(sp(tb + .08, tt)), E = q3(sp(ta - .08, tt + .03));
+        var td = "M" + m(A[0], A[1]) + " Q" + m((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - 3.6) + " " + m(B[0], B[1]) + " L" + m(C[0], C[1]);
+        for (i = 1; i <= 3; i++){ var e1 = lerp2(C, E, i / 3), md = lerp2(C, E, (i - .5) / 3); td += " Q" + m(md[0], md[1] + 3.4) + " " + m(e1[0], e1[1]); }
+        td += " Z";
+        var rope = ""; [[C, tb + .3], [lerp2(C, E, 1 / 3), tb - .42], [lerp2(C, E, 2 / 3), ta + .5], [E, ta - .3]].forEach(function(r){ rope += T.seg(r[0], q3(sp(r[1], 0))); });
+        s += L(rope, .9, INK, .8) + FO(td, TARP[0], 1.5);
+        s += F("M" + m(B[0], B[1]) + " L" + m(C[0], C[1]) + " L" + m(lerp2(C, E, .3)[0], lerp2(C, E, .3)[1] + 1.4) + " L" + m(lerp2(A, B, .72)[0], lerp2(A, B, .72)[1] - 1) + " Z", TARP[1], .75);
+        s += L(T.seg(lerp2(A, B, .34), lerp2(E, C, .3)) + " " + T.seg(lerp2(A, B, .56), lerp2(E, C, .55)), 1.1, TARP[2], .9);
+        [C, E, lerp2(C, E, 1 / 3), lerp2(C, E, 2 / 3)].forEach(function(g){ s += circ(g[0], g[1] - .6, .8, "#FFFFFF", .5); });
+        if (sn) s += F("M" + m(A[0], A[1]) + " Q" + m((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - 3.6) + " " + m(B[0], B[1]) + " l" + m(-1.6, 3.4) + " q-4 2.4 -8 -.4 q-4 2.6 -8 -.6 z", "#FFFFFF");
+        /* the fascia along the eave */
+        s += FO(D([[ex0, ey1, ze], [ex1, ey1, ze], [ex1, ey1, ze - .2], [ex0, ey1, ze - .2]]), sn ? "#FFFFFF" : CREAM[0], 1.2);
+        /* the scaffold up the side: steel tubes, two plank decks, guard rails, braces, orange couplers */
+        var si = 8.36, so = 9.14, sy = [3.85, 5.35, 6.85, 8.3], zd = [1.7, 3.35], zt = 4.4, PL = { top: sn ? "#F4F8FC" : WOOD[0], left: WOOD[1], right: WOOD[2] };
+        var tube = function(p0, p1, w){ return inked(seg3(p0, p1), w || 1.2, n ? "#AEB8C6" : STEEL); };
+        var deck = function(dz){
+          var g = box(si - .06, sy[0] - .12, dz, so - si + .12, sy[3] - sy[0] + .24, .09, PL, { sw: 1.3, si: .8 }), pk = "";
+          [.3, .6].forEach(function(dx){ pk += D([[si - .06 + dx, sy[0] - .12, dz + .09], [si - .06 + dx, sy[3] + .12, dz + .09]], true); });
+          return g + L(pk, .6, INK, .4);
+        };
+        sy.forEach(function(y){ [si, so].forEach(function(x){ var bp = P(x, y, 0); s += ell(bp[0], bp[1], 2.3, 1, "#8E98A3", .7); }); });
+        s += box(8.42, 5.62, 0, .64, .96, .1, { top: WOOD[0], left: WOOD[1], right: WOOD[2] }, { sw: 1, si: .7 }) + brickStack(8.46, 5.68, .1, .56, .84, .52, sn);
+        sy.forEach(function(y){ s += tube([si, y, 0], [si, y, zd[0]]); });
+        s += tube([si, sy[0], zd[0] + .95], [so, sy[0], zd[0] + .95], 1) + deck(zd[0]);
+        sy.forEach(function(y){ s += tube([si, y, zd[0] + .09], [si, y, zd[1]]); });
+        s += tube([si, sy[0], zd[1] + .95], [so, sy[0], zd[1] + .95], 1) + deck(zd[1]);
+        s += brickStack(si + .06, 4.25, zd[1] + .09, .46, .62, .28, sn) + cyl(si + .34, 5.5, zd[1] + .09, .13, zd[1] + .36, .16, "#5FB6E0", "#3F8FC0", "#8E98A3", { sw: 1.1, si: .7 });
+        sy.forEach(function(y){ s += tube([si, y, zd[1] + .09], [si, y, zt]); });
+        zd.forEach(function(dz){ s += tube([si, sy[3], dz + .95], [so, sy[3], dz + .95], 1); });
+        zd.forEach(function(dz){ s += tube([so, sy[0], dz - .06], [so, sy[3], dz - .06], 1.1) + tube([so, sy[0], dz + .95], [so, sy[3], dz + .95], 1.1); });
+        s += tube([so, sy[0], .12], [so, sy[1], zd[0] - .12], .9) + tube([so, sy[2], zd[0] - .12], [so, sy[3], .12], .9) + tube([so, sy[1], zd[0] + .12], [so, sy[2], zd[1] - .12], .9);
+        sy.forEach(function(y){ s += tube([so, y, 0], [so, y, zt], 1.4); });
+        sy.forEach(function(y){ [zd[0] - .06, zd[0] + .95, zd[1] - .06, zd[1] + .95].forEach(function(cz){ var c = P(so, y, cz); s += circ(c[0], c[1], 1.15, K.orange, .6); }); });
+        if (sn) zd.forEach(function(dz){ s += L(D([[so, sy[0], dz + .99], [so, sy[3], dz + .99]], true), 1, "#FFFFFF"); });
+        /* the builder's sign on the rail: a gold tooth and two lines, no words */
+        var sgz = zd[0] + .12;
+        s += FO(D(onX(so + .04, rectUV(5.58, 6.62, sgz, sgz + .82))), "#FFFDF6", 1.1) + F(D(onX(so + .04, rectUV(5.58, 6.62, sgz + .64, sgz + .82))), tr.c) + L(D(onX(so + .04, rectUV(5.58, 6.62, sgz, sgz + .82))), 1.1);
+        q = P(so + .04, 6.3, sgz + .33); s += T.tinyTooth(q[0], q[1], .5, K.gold);
+        s += L(D(onX(so + .04, [[5.7, sgz + .42], [6.02, sgz + .42]]), true) + D(onX(so + .04, [[5.7, sgz + .24], [5.94, sgz + .24]]), true), 1, "#8E98A3");
+        /* a string of work lamps under the top rail */
+        [4.6, 6.1, 7.6].forEach(function(y){
+          var c = P(so + .02, y, zd[1] + .78);
+          s += L("M" + m(c[0], c[1] - 1.8) + " v1", .8) + circ(c[0], c[1], 1.3, n ? K.litHot : "#FFF3C4", .7);
+          if (n) lights += T.glowAt(c[0], c[1], 8) + circ(c[0], c[1], 1.3, K.litHot, .7);
+        });
+        /* the ladder up to the first deck */
+        var lf = function(x, t){ return [x, 9.04 - .6 * t, 2.55 * t]; }, rg = "";
+        for (i = 1; i < 8; i++) rg += seg3(lf(8.5, i / 8), lf(8.94, i / 8)) + " ";
+        s += inked(rg, .8, WOOD[1]) + inked(seg3(lf(8.5, 0), lf(8.5, 1)) + " " + seg3(lf(8.94, 0), lf(8.94, 1)), 1.3, WOOD[0]);
+        /* the topping-out: a little fir with a red ribbon on the peak, or the Timmy flag */
+        q = P(ex1, ym, zr);
+        if (u.flag) s += T.flagOn(ex1 - .04, ym, zr - .05, 2.1);
+        else s += L("M" + m(q[0], q[1]) + " v-4", 1.6) + T.pine(q[0], q[1] - 2.4, 13, ["#4F9A66", "#3A7F52"], sn) + G("tp-flag", L("M" + m(q[0], q[1] - 9.4) + " q4.4 .6 6.4 4.2", 2.8) + L("M" + m(q[0], q[1] - 9.4) + " q4.4 .6 6.4 4.2", 1.4, K.red));
+        if (n) lights += T.firefly(128, 150, .3) + T.firefly(286, 138, 1.4);
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: cranes on the skyline -------------- */
+  /* the backdrop is drawn as if the land's edge stood near y 150 at the picture's sides (hillScene lifts it 22) */
+  var HT = T.HILL_TOP;
+  /* a tower crane. x: its mast; base, top: the mast's foot and the jib's height; dir: which way the jib points (1 right);
+     jib, cj: the lengths of the jib and the counter-jib; tro: where the trolley rides; hook: how far its line hangs */
+  function crane(x, base, top, dir, jib, cj, tro, hook, o, pale){
+    var n = o.night, yl = pale ? (n ? "#3D4A80" : o.snow ? "#D9E3EE" : "#B9CADB") : n ? "#C9A63C" : "#F5C62E", yd = pale ? yl : n ? "#8E7426" : "#B98A12", ik = pale ? (n ? "#2F3A6E" : "#93A9C0") : INK, s = "", i, zz = "";
+    var rail = function(d, w){ return L(d, w + 1.5, ik) + L(d, w, yl); };
+    /* the mast: two rails and its lacing */
+    var hgt = base - top, nn = Math.max(3, Math.round(hgt / 7));
+    for (i = 0; i < nn; i++){ var ya = base - hgt * i / nn, yb = base - hgt * (i + 1) / nn; zz += "M" + m(x - 2.6, ya) + " L" + m(x + 2.6, yb) + " M" + m(x + 2.6, ya) + " L" + m(x - 2.6, yb) + " "; }
+    s += L(zz, .7, pale ? ik : yd) + rail("M" + m(x - 2.6, base) + " V" + f(top) + " M" + m(x + 2.6, base) + " V" + f(top), 1.2);
+    /* the jib: a flat bottom chord, a top chord falling to its tip, laced; the counter-jib and its weights */
+    var tip = x + dir * jib, ct = x - dir * cj, jz = "", steps = Math.max(4, Math.round(jib / 6));
+    for (i = 0; i < steps; i++){ var xa = x + dir * jib * i / steps, xb = x + dir * jib * (i + 1) / steps, ha = 4.2 * (1 - .7 * i / steps), hb = 4.2 * (1 - .7 * (i + 1) / steps); jz += "M" + m(xa, top) + " L" + m((xa + xb) / 2, top - (ha + hb) / 2) + " L" + m(xb, top) + " "; }
+    s += L("M" + m(x, top - 13) + " L" + m(x + dir * jib * .62, top - 2.4) + " M" + m(x, top - 13) + " L" + m(ct + dir * 2, top), .7, ik);
+    s += L(jz, .7, pale ? ik : yd) + rail("M" + m(x, top - 4.2) + " L" + m(tip, top - 1.3) + " M" + m(x, top) + " H" + f(tip), 1) + rail("M" + m(x, top) + " H" + f(ct), 1.6);
+    s += FO("M" + m(ct, top + .8) + " h" + f(dir * 7) + " v6.4 h" + f(-dir * 7) + " z", pale ? yl : n ? "#6E7884" : "#A9B3BE", pale ? 0 : .9) + (pale ? "" : L("M" + m(ct + dir * 2.4, top + .8) + " v6.4 M" + m(ct + dir * 4.7, top + .8) + " v6.4", .6, INK, .6));
+    /* the tower head, the slewing ring and the cab */
+    s += rail("M" + m(x - 2.6, top) + " L" + m(x, top - 13) + " L" + m(x + 2.6, top), 1);
+    if (!pale){
+      s += FO("M" + m(x - 4, top) + " h8 v3.4 h-8 z", n ? "#6E7884" : "#8E98A3", .9);
+      var cb = "M" + m(x + dir * 3.2, top + 3.4) + " h" + f(dir * 7) + " v6.4 h" + f(-dir * 5.4) + " z", gw = "M" + m(x + dir * 5.4, top + 4.6) + " h" + f(dir * 3.8) + " v3 h" + f(-dir * 3) + " z";
+      s += FO(cb, yl, .9) + FO(gw, n ? K.lit : "#CFEFFC", .6);
+      if (n) s += circ(x + dir * 7, top + 6, 5, K.glow, 0).replace("/>", ' opacity=".3"/>') + FO(gw, K.litHot, .6);
+    }
+    /* the trolley, its line and the hook block */
+    if (tro){
+      var tx = x + dir * tro;
+      s += L("M" + m(tx, top + 1.6) + " V" + f(top + hook), .7, ik) + FO("M" + m(tx - 2.4, top + .4) + " h4.8 v2 h-4.8 z", pale ? yl : "#59647A", pale ? 0 : .7);
+      if (!pale) s += FO("M" + m(tx - 1.5, top + hook) + " h3 v2.6 h-3 z", "#E5484D", .7);
+    }
+    /* red lamps at night, on the head and the jib's tip */
+    if (n && !pale) [[x, top - 13.6], [tip, top - 2]].forEach(function(r){ s += circ(r[0], r[1], 4.4, "#FF5A4E", 0).replace("/>", ' opacity=".3"/>') + circ(r[0], r[1], 1.4, "#FF6A5E", .5); });
+    if (o.snow && !pale) s += L("M" + m(x, top - 4.9) + " L" + m(tip, top - 2) + " M" + m(x, top - .6) + " H" + f(ct), 1, "#FFFFFF");
+    return s;
+  }
+  /* a steel frame going up: red columns and beams, slabs on its lower floors, the first glass in two bays, a cross brace */
+  function frame(o){
+    var n = o.night, st = n ? "#8E4A52" : "#D2553F", s = "", xs = [48, 60, 72, 84, 96], fl = [138, 126, 114, 102, 90], d = "", i;
+    var gl = n ? "#3F5C8A" : "#A9DCF0", cc = n ? "#5A6276" : "#D9D4C8";
+    s += F("M48 126 H72 V152 H48 Z", gl) + L("M54 126 V152 M66 126 V152 M48 132 H72 M48 144 H72", .6, INK, .4);
+    if (n) s += F("M49 127 h4.4 v4.4 h-4.4 z M61 139 h4.4 v4.4 h-4.4 z M67 127 h4.4 v4.4 h-4.4 z", K.lit, .9);
+    fl.slice(0, 3).forEach(function(y){ s += F("M47 " + y + " H97 V" + (y + 2.6) + " H47 Z", cc); });
+    fl.forEach(function(y){ d += "M48 " + y + " H96 "; });
+    d += "M48 78 H72 ";
+    xs.forEach(function(x, k){ d += "M" + x + " 152 V" + (k < 3 ? 78 : 90) + " "; });
+    d += "M84 114 L96 102 M96 114 L84 102 M72 102 L84 90 M84 102 L72 90";
+    s += L(d, 2.6) + L(d, 1.2, st);
+    if (o.snow) s += L("M48 76.8 H72 M72 88.8 H96", 1.2, "#FFFFFF");
+    if (n) [[54, 119], [78, 107], [66, 95], [90, 119], [60, 83]].forEach(function(b){ s += circ(b[0], b[1], 4.2, K.glow, 0).replace("/>", ' opacity=".3"/>') + circ(b[0], b[1], 1.1, K.litHot, .4); });
+    return s;
+  }
+  /* a tower half in its glass: a concrete core, clad floors below, open slabs and columns above, rebar on top */
+  function tower(o){
+    var n = o.night, s = "", cc = n ? ["#6A7288", "#565E74"] : o.snow ? ["#EEF2F6", "#D3DCE6"] : ["#E3DED2", "#C4BDAE"], gl = n ? ["#3F5C8A", "#34507C"] : ["#9FD6EA", "#7FC2DC"], y, x, d = "", lit = "";
+    s += FO("M316 152 V74 H330 V152 Z", cc[1], 1.1) + L("M319 74 v-6 M323 74 v-7.4 M327 74 v-6", .9);
+    /* the open floors */
+    for (y = 84; y <= 117; y += 11) d += "M300 " + y + " H344 V" + (y + 2.4) + " H300 Z ";
+    s += L("M301.5 86 V128 M312 86 V128 M334 86 V128 M342.5 86 V128", 1.6, n ? "#7A8298" : "#B5AD9E") + FO(d, cc[0], .9);
+    /* the glass: three floors, and a start on the fourth */
+    s += FO("M300 128 H344 V152 H300 Z", gl[0], 1.1) + F("M322 128 H344 V152 H322 Z", gl[1], .7) + FO("M300 117 H322 V128 H300 Z", gl[0], 1.1);
+    for (x = 305.5; x < 344; x += 5.5) d = (x === 305.5 ? "" : d) + "M" + f(x) + " " + (x < 322 ? 117 : 128) + " V152 ";
+    s += L(d + "M300 128 H344 M300 139 H344", .6, INK, .45);
+    if (!n) s += L("M303 148 L311 131 M326 150 L331 140", 1.4, "#FFFFFF", .5);
+    if (n){ [[301, 130], [312, 141], [317.5, 119], [328.5, 130], [334, 141], [306.5, 141], [339.5, 130]].forEach(function(w){ lit += "M" + w[0] + " " + w[1] + " h3.6 v7 h-3.6 z "; }); s += F(lit, K.lit, .9); [[307, 112], [338, 101], [306, 90]].forEach(function(b){ s += circ(b[0], b[1], 4.2, K.glow, 0).replace("/>", ' opacity=".3"/>') + circ(b[0], b[1], 1.1, K.litHot, .4); }); }
+    if (o.snow) s += L("M300 83 H316 M330 83 H344", 1.2, "#FFFFFF");
+    return s;
+  }
+  /* a mesh site fence along the crest of the land, from xa to xb */
+  function fence(o, xa, xb){
+    var s = "", x, top = "", post = "", hatch = "", n = o.night, h = 9.4, mesh = [];
+    for (x = xa; x <= xb + .1; x += 3) mesh.push([x, HT(x) - h]);
+    for (x = xb; x >= xa - .1; x -= 3) mesh.push([x, HT(x) + 1.4]);
+    s += F(D2(mesh), n ? "#C9D2E6" : "#FFFFFF", n ? .14 : .3);
+    for (x = xa; x <= xb + .1; x += 3.5) hatch += "M" + m(x, HT(x) + 1.2) + " L" + m(x + 3.5, HT(x + 3.5) - h + .8) + " ";
+    for (x = xa; x <= xb + .1; x += 14){ post += "M" + m(x, HT(x) + 3) + " V" + f(HT(x) - h - 1.4) + " "; if (x + 14 <= xb + .1) top += "M" + m(x, HT(x) - h) + " L" + m(x + 14, HT(x + 14) - h) + " M" + m(x, HT(x) - .4) + " L" + m(x + 14, HT(x + 14) - .4) + " "; }
+    s += L(hatch, .5, INK, .3) + L(top, 1, n ? "#8E98A8" : "#8E98A3") + L(post, 2.6) + L(post, 1.2, n ? "#AEB8C6" : "#D3DAE1");
+    for (x = xa; x <= xb + .1; x += 14) s += FO("M" + m(x - 2.6, HT(x) + 4.4) + " h5.2 v-2 h-5.2 z", n ? "#8A8478" : "#C9C1B4", .8);
+    if (o.snow) s += L(top.replace(/ M[^M]*$/, ""), .9, "#FFFFFF", .9);
+    return s;
+  }
+  /* a cone in screen space, for the props */
+  function cone2(x, y, k, o){
+    var c = o.night ? ["#C96A2A", "#A8521C"] : ["#FF8A2A", "#E0600E"];
+    return FO("M" + m(x - 4.6 * k, y) + " l" + m(4.6 * k, 2.2 * k) + " " + m(4.6 * k, -2.2 * k) + " " + m(-4.6 * k, -2.2 * k) + " z", c[1], 1) +
+      FO("M" + m(x - 3 * k, y - .2 * k) + " L" + m(x - .7 * k, y - 11 * k) + " h" + f(1.4 * k) + " L" + m(x + 3 * k, y - .2 * k) + " Q" + m(x, y + 1.6 * k) + " " + m(x - 3 * k, y - .2 * k) + " Z", c[0], 1.1) +
+      F("M" + m(x - 2.1 * k, y - 4 * k) + " L" + m(x - 1.5 * k, y - 6.8 * k) + " h" + f(3 * k) + " L" + m(x + 2.1 * k, y - 4 * k) + " Q" + m(x, y - 3 * k) + " " + m(x - 2.1 * k, y - 4 * k) + " Z", o.night ? "#D9DDE6" : "#FFFFFF") + (o.snow ? ell(x, y - 10.8 * k, 1.4 * k, .8 * k, "#FFFFFF", 0) : "");
+  }
+  function tread(d, col, op){ return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="3.4" stroke-dasharray="1.5 2.3" stroke-linecap="butt" opacity="' + op + '"/>'; }
+  var scenes = {
+    "crane-skyline": T.hillScene({
+      note: "Bare earth and gravel with tire tracks and a site fence; behind it tower cranes, a steel frame going up and a tower half in its glass, the city pale in the late light. At night the cranes carry red lamps",
+      path: "stones", treeKind: "round", lamp: "post", skirt: "sand", grade: ["#FFD9A0", .07],
+      ground: function(o){ return o.snow ? ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"] : o.night ? ["#9A8C74", "#8C7E67", "#7C6F5A", "#5E5344"] : ["#EAD4A6", "#DEC491", "#CCAE7B", "#A5875A"]; },
+      sky: function(o){
+        if (o.night) return T.bands(["#131A48", "#1A2456", "#232F66", "#2D3B76", "#394886", "#4A5796"], 0, 150) + T.moon(176, 30) + T.starField(63, 26, 104);
+        return T.bands(["#8CC9EE", "#A3D5F0", "#BEE0EE", "#DDE9DE", "#F7E6C4", "#FCD9A8"], 0, 150) + T.sun(176, 30) + T.cloud(226, 15, .55);
+      },
+      far: function(o){
+        var n = o.night, sn = o.snow, s = "", hz = n ? ["#2A356C", "#323E78"] : sn ? ["#E6EDF5", "#D6E0EB"] : ["#CFE0EA", "#BBD0DF"], d = "M0 190", lit = "";
+        /* the city, pale in the haze */
+        [[0, 20, 122], [20, 14, 108], [34, 12, 128], [46, 10, 116], [108, 14, 118], [122, 16, 100], [138, 12, 122], [150, 18, 110], [168, 14, 126], [182, 20, 104], [202, 16, 120], [218, 18, 96], [236, 14, 116], [250, 16, 106], [266, 12, 124], [278, 18, 112], [340, 14, 118], [354, 20, 102], [374, 26, 122]].forEach(function(b, k){
+          d += " V" + b[2] + " H" + (b[0] + b[1]);
+          if (n) for (var wy = b[2] + 5; wy < 140; wy += 7) if ((k + wy) % 3 === 0) lit += "M" + (b[0] + 3 + (wy % 2) * 4) + " " + wy + " h2 v2.6 h-2 z ";
+        });
+        s += F(d + " V190 Z", hz[0]) + L(d.replace("M0 190", "M0 122"), .9, INK, .22) + (n ? F(lit, "#FFE08A", .7) : "");
+        s += F("M0 150 Q60 132 130 142 Q200 128 270 140 Q340 130 400 146 V200 H0 Z", hz[1]);
+        /* a far crane in the haze, then the two sites */
+        s += crane(262, 152, 86, 1, 22, 9, 13, 9, o, true);
+        s += frame(o) + crane(104, 152, 48, -1, 58, 22, 34, 18, o) + L("M70 68.6 L62 73.6 M70 68.6 L78 73.6", .7) + inked("M59 74.4 H81", 1.4, n ? "#8E4A52" : "#D2553F");
+        s += tower(o) + crane(288, 152, 60, 1, 68, 22, 35, 9, o) + FO("M319.4 71.6 h7.2 l-1.4 5 h-4.4 z", n ? "#6E7884" : "#A9B3BE", .8);
+        return s;
+      },
+      landExtra: function(o){
+        var c = o.snow ? "#9FB6CC" : o.night ? "#4E4538" : "#8E7450", s = "";
+        s += tread("M44 216 Q92 212 124 244 Q142 262 150 282", c, .5) + tread("M44 227 Q86 225 113 250 Q129 266 135 282", c, .5);
+        s += tread("M356 212 Q318 220 296 247 Q282 264 278 282", c, .45) + tread("M356 224 Q326 231 309 253 Q297 268 293 282", c, .45);
+        return s + fence(o, 44, 128) + fence(o, 272, 356);
+      },
+      flat: function(o, on){
+        if (o.snow) return T.scatter(211, 12, on, function(sx, sy){ return ell(sx, sy, 3, 1.2, "#DCEAF6", 0); }).join("");
+        var st = o.night ? ["#B0A690", "#8A806C"] : ["#F4E8CC", "#BFA57A", "#D9D2C4"];
+        return T.scatter(211, 44, on, function(sx, sy, i){ return ell(sx, sy, 1 + (i % 3) * .5, .7 + (i % 2) * .3, st[i % st.length], i % 4 ? 0 : .5); }).join("") +
+          T.scatter(212, 9, on, function(sx, sy){ return L("M" + m(sx - 4, sy) + " q4 -1.6 8 0", 1, o.night ? "#5E5344" : "#B99A6C", .8); }).join("") +
+          T.scatter(213, 7, on, function(sx, sy){ return T.tuft(sx, sy, o.night ? "#5E7A54" : "#9DBB6A", .7); }).join("");
+      },
+      props: function(o, on){
+        var n = o.night;
+        return T.scatter(214, 9, on, function(sx, sy, i, R, x, y){
+          var s, k = i % 4;
+          if (k === 0) s = ell(sx + 3, sy + 1, 11, 3, "#000", 0, .12) + cone2(sx - 4, sy, 1, o) + cone2(sx + 6, sy + 2, .85, o);
+          else if (k === 1){
+            /* a heap of gravel */
+            var g = o.snow ? ["#F4F8FC", "#D6E2EE"] : n ? ["#8E8A86", "#6E6A68"] : ["#CFC8BC", "#A8A092"];
+            s = ell(sx, sy + 1, 13, 3.4, "#000", 0, .12) + FO("M" + m(sx - 12, sy + 1) + " Q" + m(sx - 6, sy - 10) + " " + m(sx - 1, sy - 11) + " Q" + m(sx + 6, sy - 10) + " " + m(sx + 12, sy + 1) + " Q" + m(sx, sy + 5) + " " + m(sx - 12, sy + 1) + " Z", g[0], 1.3) +
+              F("M" + m(sx, sy - 11) + " Q" + m(sx + 6, sy - 10) + " " + m(sx + 12, sy + 1) + " Q" + m(sx + 6, sy + 3) + " " + m(sx + 3, sy + 3.2) + " Q" + m(sx + 4, sy - 5) + " " + m(sx, sy - 11) + " Z", g[1], .8) + L("M" + m(sx - 6, sy - 3) + " h1.4 M" + m(sx - 2, sy - 6) + " h1.4 M" + m(sx - 4, sy + 1) + " h1.4 M" + m(sx + 1, sy - 1) + " h1.4", 1.2, g[1]);
+          } else if (k === 2){
+            /* three concrete pipes, stacked */
+            var pc = n ? ["#9A968E", "#5E5A60"] : ["#DCD7CC", "#7E7884"];
+            s = ell(sx, sy + 1, 12, 3, "#000", 0, .12);
+            [[-5, -4], [5, -4], [0, -11.4]].forEach(function(c){ s += circ(sx + c[0], sy + c[1], 4.9, pc[0], 1.2) + circ(sx + c[0], sy + c[1], 2.9, pc[1], .8); });
+            if (o.snow) s += ell(sx, sy - 16, 4, 1.4, "#FFFFFF", 0);
+          } else {
+            /* survey stakes with a flutter of tape */
+            s = L("M" + m(sx - 7, sy) + " v-9 M" + m(sx + 1, sy + 2) + " v-9 M" + m(sx + 9, sy) + " v-9", 2.8) + L("M" + m(sx - 7, sy) + " v-9 M" + m(sx + 1, sy + 2) + " v-9 M" + m(sx + 9, sy) + " v-9", 1.3, n ? "#B99A6C" : WOOD[0]) +
+              L("M" + m(sx - 7, sy - 7.6) + " L" + m(sx + 1, sy - 5.6) + " L" + m(sx + 9, sy - 7.6), 2.6) + L("M" + m(sx - 7, sy - 7.6) + " L" + m(sx + 1, sy - 5.6) + " L" + m(sx + 9, sy - 7.6), 1.4, n ? "#C96A2A" : "#FF8A2A");
+          }
+          return { x: x, y: y, s: s };
+        });
+      }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  var LAMP = [2.86, 1.3, 1.34], DRUM = [2.27, .9, 1.5], PIV = [1.98, 1.16, 1.2];
+  /* the mixer's drum, in screen units round its middle, its mouth up and to the left */
+  function drumArt(o){
+    var s = "", c = ["#FF9A3D", "#E06A12", "#FFC08A"];
+    s += FO("M-6.2 -10 C-9.6 -5 -10.4 3 -7 8.4 Q0 13.4 7 8.4 C10.4 3 9.6 -5 6.2 -10 Z", c[0], 1.5);
+    s += F("M2 -10 H6.2 C9.6 -5 10.4 3 7 8.4 Q4.4 10.6 1.4 11 C5 5 5.4 -3 2 -10 Z", c[1], .8);
+    s += L("M-9.8 .2 Q0 5.4 9.8 .2 M-9.6 2.6 Q0 7.8 9.6 2.6", 1, INK, .7) + L("M-6 1.9 l-.3 2.3 M-2.6 3.3 l-.1 2.3 M1 3.6 l.1 2.3 M4.6 2.9 l.3 2.3", .8, INK, .7);
+    s += L("M-5.4 -8 Q-7.6 -4 -7.4 -.6", 1.5, "#FFFFFF", .6);
+    s += ell(0, -10, 6.2, 2.7, c[2], 1.3) + ell(0, -9.8, 4.6, 1.8, "#3B3442", 0) + F("M-4.3 -9.4 Q0 -7 4.3 -9.4 Q2 -8 0 -8 Q-2 -8 -4.3 -9.4 Z", "#B9BEC6");
+    if (o.snow) s += F("M-5.6 -11.4 Q0 -14 5.6 -11.4 Q0 -12.4 -5.6 -11.4 Z", "#FFFFFF");
+    return s;
+  }
+  /* the digger's boom, stick and bucket, in the plane of the boom (ya to yb), with its rams */
+  function boomArt(o){
+    var s = "", ya = 1.0, yb = 1.3, ba = .8, bb = 1.52, sv = o.night ? "#AEB8C6" : "#DCE2E8", i;
+    var ram = function(p0, p1, y){ var a = P(p0[0], y, p0[1]), b = P(p1[0], y, p1[1]), md = lerp2(a, b, .56); return inked(T.seg(a, b), .8, sv) + inked(T.seg(a, md), 1.5, o.night ? "#6E7884" : "#8E98A3"); };
+    /* the boom's ram, behind it; the boom; the stick's ram on its back */
+    s += ram([2.28, .96], [2.5, 1.98], yb - .34);
+    s += slabY([[1.84, 1.12], [2.16, 1.0], [2.6, 2.34], [3.02, 2.72], [2.92, 2.98], [2.26, 2.62]], ya, yb, YEL, 1.5);
+    s += ram([2.36, 2.82], [2.82, 3.14], yb - .1);
+    /* the stick, reaching forward and down */
+    s += slabY([[2.72, 3.18], [2.98, 3.06], [3.52, 1.56], [3.3, 1.48]], ya + .03, yb - .03, YEL, 1.5);
+    s += ram([3.14, 2.86], [3.52, 1.84], yb - .02);
+    /* the bucket, open to the front: its shell, the dark inside, four white teeth on its lip */
+    var bk = [[3.68, 1.36], [3.2, 1.56], [3.0, 1.18], [3.08, .8], [3.52, .58]];
+    s += slabY(bk, ba, bb, YEL, 1.5);
+    s += FO(D([[3.67, ba + .06, 1.3], [3.67, bb - .06, 1.3], [3.525, bb - .06, .64], [3.525, ba + .06, .64]]), "#3B3442", 1);
+    for (i = 0; i < 4; i++){ var ty = ba + .1 + (bb - ba - .2) * (i + .5) / 4; s += FO(D([[3.52, ty - .075, .6], [3.52, ty + .075, .6], [3.76, ty, .36]]), "#FFFFFF", .9); }
+    /* the pins */
+    [[2.0, 1.16, yb], [2.9, 2.88, yb], [3.38, 1.52, bb]].forEach(function(pn){ var c = P(pn[0], pn[2], pn[1]); s += circ(c[0], c[1], 1.3, "#59647A", .7); });
+    if (o.snow) s += L(D([[2.3, ya + .1, 2.66], [2.9, ya + .1, 2.99]], true), 1.4, "#FFFFFF");
+    return s;
+  }
+  var yard = {
+    "traffic-cones": {
+      note: "Three orange cones with white bands in front of a striped sawhorse barrier, an amber warning lamp on its end", spot: [3.3, 3.45],
+      egg: { n: "The traffic cones", does: "the warning lamp flashes and the middle cone bounces", say: "Careful, wet cement! Kidding. It's only toothpaste." }, anim: "tp-pop 2.6s",
+      move: { ".tp-hop": "tp-boing .52s ease-in-out 4" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, s = ell.apply(null, P(1.85, 1.9, 0).concat([30, 11, "#1B2A3A", 0, .1])), wh = n ? "#D9DDE6" : "#FFFDF6", st = "", u;
+        var leg = function(x, ys){ return inked(seg3([x, 1.3, 1.2], [x, ys, 0]), 1.6, wh); };
+        /* the sawhorse: its far legs, the striped board and the rail under it, its near legs */
+        s += leg(.72, .9) + leg(2.86, .9);
+        s += box(.5, 1.24, .74, 2.6, .1, .46, { top: sn ? "#FFFFFF" : "#FFFDF6", left: wh, right: "#C9CED6" }, { sw: 1.4, si: .8 });
+        for (u = .56; u < 2.7; u += .52) st += D(onY(1.345, [[u, .76], [u + .24, .76], [u + .5, 1.18], [u + .26, 1.18]]));
+        s += F(st, n ? "#D9742A" : "#FF8A2A") + L(D(onY(1.345, rectUV(.5, 3.1, .74, 1.2))), 1.2);
+        s += box(.62, 1.26, .3, 2.36, .07, .16, { top: "#FFB673", left: n ? "#D9742A" : "#FF8A2A", right: "#C9500A" }, { sw: 1.2, si: .7 });
+        s += leg(.72, 1.72) + leg(2.86, 1.72);
+        /* the warning lamp on the barrier's end */
+        var lp = q3(LAMP);
+        s += cyl(LAMP[0], LAMP[1], 1.2, .13, LAMP[2], .13, "#59647A", "#3E4756", "#6E7884", { sw: 1.1, si: .7 }) + T.dome(LAMP[0], LAMP[1], LAMP[2], .17, .2, n ? K.litHot : "#FFC23A", n ? K.lit : "#E89A12", { sw: 1.2 });
+        if (sn) s += ell(lp[0], lp[1] - 3.4, 2, .9, "#FFFFFF", 0);
+        /* the cones: one by the far end, two in front, the middle one a hopper */
+        s += trafficCone(.62, 2.5, .92, sn);
+        s += '<g class="tp-hop" style="transform-box:fill-box;transform-origin:50% 100%">' + trafficCone(1.72, 2.86, 1.08, sn) + "</g>";
+        s += trafficCone(2.86, 2.36, .96, sn);
+        return s;
+      },
+      lights: function(){ var lp = q3(LAMP); return T.glowAt(lp[0], lp[1] - 1.6, 10); },
+      bits: function(){
+        var lp = q3(LAMP), x = lp[0], y = lp[1] - 1.8, hop = P(1.72, 2.86, 1.2), s = "";
+        s += '<g class="tp-twinkle" style="animation-duration:.6s;animation-timing-function:steps(1,end)">' + circ(x, y, 9, "#FFB020", 0).replace("/>", ' opacity=".34"/>') + circ(x, y, 3.2, "#FFF3C4", .6) +
+          L("M" + m(x - 8, y - 4) + " l-3.4 -1.8 M" + m(x, y - 9) + " v-3.8 M" + m(x + 8, y - 4) + " l3.4 -1.8 M" + m(x - 10, y + 2) + " h-3.6 M" + m(x + 10, y + 2) + " h3.6", 1.5, "#FFB020") + "</g>";
+        return s + L("M" + m(hop[0] - 7, hop[1] - 2) + " q-2.4 3 0 6 M" + m(hop[0] + 7, hop[1] - 2) + " q2.4 3 0 6", 1.2, INK, .7);
+      }
+    },
+    "cement-mixer": {
+      note: "A little orange drum mixer on wheels, a green wheelbarrow of fresh mix and a sand pile with a shovel in it", spot: [3.35, 3.45],
+      egg: { n: "The cement mixer", does: "the drum rattles round and blobs of cement fly out", say: "Round and round for two minutes. Sounds like brushing to me." }, anim: "tp-sparks 2.2s ease-out",
+      move: { ".tp-drum": "tp-shake .28s linear 8" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, s = ell.apply(null, P(1.85, 1.95, 0).concat([31, 11, "#1B2A3A", 0, .1])), tire = ["#3B3442", "#59647A"], gy = n ? "#AEB8C6" : STEEL, c, mx = .55, my = -.35;
+        var wheel = function(x, Y, zc, r, hub){ var h = P(x, Y, zc); return FO(D(ringY(Y, x, zc, r, 18)), tire[0], 1.2) + FO(D(ringY(Y, x, zc, r * .52, 12)), hub, .8) + circ(h[0], h[1], .9, INK); };
+        var M = function(x, y, z){ return [x + mx, y + my, z]; };
+        /* the mixer, at the back: its far wheel, the frame and the stand, the motor box, the yoke, the drum, the hand wheel
+           that tips it */
+        s += wheel(.92 + mx, .82 + my, .3, .3, ORG.left);
+        s += inked(seg3(M(2.46, .98, .38), M(2.6, .9, 0)) + " " + seg3(M(2.46, 1.52, .38), M(2.6, 1.6, 0)), 1.6, gy);
+        s += box(1.2 + mx, 1.06 + my, .3, 1.3, .38, .12, { top: "#6E7884", left: "#59647A", right: "#3E4756" }, { sw: 1.2, si: .7 });
+        s += inked(seg3(M(1.72, .78, .4), M(1.72, .78, 1.42)), 1.8, gy);
+        s += box(.62 + mx, .92 + my, .34, .66, .66, .66, ORG, { sw: 1.4, si: .9 }) + L(D(onY(1.58 + my, [[.72 + mx, .5], [1.18 + mx, .5]]), true) + D(onY(1.58 + my, [[.72 + mx, .64], [1.18 + mx, .64]]), true) + D(onY(1.58 + my, [[.72 + mx, .78], [1.18 + mx, .78]]), true), .9, INK, .55);
+        s += wheel(.92 + mx, 1.7 + my, .3, .3, ORG.left);
+        c = q3(DRUM);
+        s += '<g class="tp-drum" style="transform-origin:' + f(c[0]) + "px " + f(c[1]) + 'px"><g transform="translate(' + m(c[0], c[1]) + ') rotate(-34)">' + drumArt(o) + "</g></g>";
+        s += inked(seg3(M(1.72, 1.74, .4), M(1.72, 1.74, 1.42)), 1.8, gy);
+        var hr = D(ringY(1.8 + my, 1.72 + mx, 1.42, .25, 14)), hw = P(1.72 + mx, 1.8 + my, 1.42);
+        s += L(hr, 2.8) + L(hr, 1.2, gy) + L(seg3(M(1.47, 1.8, 1.42), M(1.97, 1.8, 1.42)) + " " + seg3(M(1.72, 1.8, 1.17), M(1.72, 1.8, 1.67)), .8, INK, .8) + circ(hw[0], hw[1], 1.2, "#59647A", .7);
+        /* the sand pile, a shovel standing in it */
+        var sd = sn ? ["#F7FBFF", "#DCEAF6"] : n ? ["#C9B88E", "#A8966C"] : ["#F3DDA6", "#D9BC7C"], sp = P(.7, 2.75, 0), x = sp[0], y = sp[1];
+        s += FO("M" + m(x - 11, y + .6) + " Q" + m(x - 6, y - 9) + " " + m(x - .6, y - 10.4) + " Q" + m(x + 6, y - 9) + " " + m(x + 11, y + .6) + " Q" + m(x, y + 5) + " " + m(x - 11, y + .6) + " Z", sd[0], 1.4);
+        s += F("M" + m(x - .6, y - 10.4) + " Q" + m(x + 6, y - 9) + " " + m(x + 11, y + .6) + " Q" + m(x + 6, y + 2.6) + " " + m(x + 3, y + 3) + " Q" + m(x + 4, y - 5) + " " + m(x - .6, y - 10.4) + " Z", sd[1], .8);
+        s += L("M" + m(x - 6, y - 2) + " h1.2 M" + m(x - 3, y - 6) + " h1.2 M" + m(x - 4, y + 1.4) + " h1.2 M" + m(x + 1, y - 1.6) + " h1.2", 1.1, sd[1]);
+        s += inked("M" + m(x - 3.4, y - 7.4) + " L" + m(x - 8.6, y - 22.6), 1.5, WOOD[1]) + inked("M" + m(x - 11.4, y - 23.2) + " l5 -1.8", 1.5, WOOD[1]) + FO("M" + m(x - 5.6, y - 9.2) + " l4.6 -1.6 l1 5 q-2.2 2 -4.4 1.4 z", n ? "#8E98A8" : "#B9C2CC", 1);
+        /* the wheelbarrow, side on: a deep green tray of gray mix, its wheel out in front, two legs under the back and two
+           wooden handles with dark grips */
+        var gn = { top: "#8FD6A6", left: "#4FA36A", right: "#35804E" }, tx0 = 1.8, tx1 = 3.05, ty0 = 2.2, ty1 = 2.96, zt = 1.02, zb = .44, bx0 = 2.1, bx1 = 2.8, by0 = 2.35, by1 = 2.81, HND = "#C98A4B", wy = (ty0 + ty1) / 2;
+        s += inked(seg3([bx0 + .06, by0, zb], [bx0 - .06, by0 - .05, 0]), 1.4, gy);
+        s += inked(seg3([tx0 + .08, ty0 + .05, zt - .08], [1.22, ty0 + .02, 1.1]), 1.6, HND);
+        s += FO(D([[tx1, ty0, zt], [tx1, ty1, zt], [bx1, by1, zb], [bx1, by0, zb]]), gn.right, 1.3) + FO(D([[tx0, ty1, zt], [tx1, ty1, zt], [bx1, by1, zb], [bx0, by1, zb]]), gn.left, 1.3);
+        s += inked(seg3([bx1 - .04, wy, zb], [3.22, wy, .35]), 1.5, gy) + wheel(3.22, wy, .35, .35, "#EEF2F6");
+        s += FO(D([[tx0, ty0, zt], [tx1, ty0, zt], [tx1, ty1, zt], [tx0, ty1, zt]]), gn.top, 1.3);
+        var ml = P(tx0 + .13, ty1 - .09, zt), mr = P(tx1 - .13, ty0 + .09, zt), mn = P(tx1 - .1, ty1 - .07, zt), mc = P((tx0 + tx1) / 2, wy, zt);
+        s += FO("M" + m(ml[0], ml[1]) + " Q" + m(mc[0] - .6, mc[1] - 8.6) + " " + m(mr[0], mr[1]) + " Q" + m(mn[0], mn[1]) + " " + m(ml[0], ml[1]) + " Z", sn ? "#F4F8FC" : n ? "#9A9FA8" : "#B9BEC6", 1.1) + L("M" + m(mc[0] - 3.2, mc[1] - 2.4) + " q2.2 -1.8 4.6 -.6", .9, "#FFFFFF", .8);
+        s += inked(seg3([bx0 + .06, by1, zb], [bx0 - .06, by1 + .05, 0]), 1.4, gy);
+        s += inked(seg3([tx0 + .08, ty1 - .05, zt - .08], [1.22, ty1 - .02, 1.1]), 1.6, HND) + L(seg3([1.3, ty1 - .02, 1.085], [1.22, ty1 - .02, 1.1]) + " " + seg3([1.3, ty0 + .02, 1.085], [1.22, ty0 + .02, 1.1]), 3.2, "#3B3442");
+        return s;
+      },
+      bits: function(){
+        var c = q3(DRUM), x = c[0] - 6.4, y = c[1] - 9.6, s = "";
+        [[-7, -6, 2.2], [-12, -1, 1.7], [-2, -11, 1.9], [-15, -9, 1.4], [4, -8, 1.5], [-8, -15, 1.3]].forEach(function(b){ s += circ(x + b[0], y + b[1], b[2], "#B9BEC6", .7); });
+        return s + L("M" + m(c[0] + 11, c[1] - 9) + " q4 5 1 11 M" + m(c[0] - 13, c[1] + 6) + " q-3 -5 0 -10", 1.3, INK, .7);
+      }
+    },
+    "digger": {
+      note: "A yellow excavator on tracks: a cab with big windows, an amber beacon, a jointed boom and a bucket with four white teeth, over a pile of dirt", spot: [3.3, 3.5],
+      egg: { n: "The yellow digger", does: "the boom dips for a bite, dirt flies and the exhaust puffs", say: "Dig in! My bucket has teeth too. I checked: no cavities." }, anim: "tp-sparks 2.2s ease-out",
+      move: { ".tp-boom": "tp-aim .9s ease-in-out 3" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, s = ell.apply(null, P(1.75, 1.75, 0).concat([33, 12, "#1B2A3A", 0, .1])), i, c, tk = stadium(.2, 2.42, .02, .64, 6);
+        var dirt = sn ? ["#F4F8FC", "#D6E2EE", "#B9CCDD"] : n ? ["#8A6A50", "#6E5340", "#57402F"] : ["#B98559", "#96683F", "#7A5232"];
+        var track = function(ya, yb){
+          var g = slabY(tk, ya, yb, DRK, 1.5), tr = "", x;
+          for (x = .62; x < 2.2; x += .2) tr += D([[x, ya, .64], [x, yb, .64]], true);
+          [-60, -25, 10, 45].forEach(function(dg){ var a = dg * Math.PI / 180; tr += D([[2.11 + Math.cos(a) * .31, ya, .33 + Math.sin(a) * .31], [2.11 + Math.cos(a) * .31, yb, .33 + Math.sin(a) * .31]], true); });
+          g += L(tr, .8, "#1E1D26", .8) + L(D(onY(yb, stadium(.3, 2.32, .12, .54, 6))), .9, "#1E1D26", .7);
+          [[.51, .2], [2.11, .2]].forEach(function(w){ g += FO(D(ringY(yb, w[0], .33, w[1], 14)), "#8E98A3", .9) + FO(D(ringY(yb, w[0], .33, .08, 8)), "#3B3442", .5); });
+          [.92, 1.31, 1.7].forEach(function(wx){ g += FO(D(ringY(yb, wx, .21, .12, 10)), "#6E7884", .8); });
+          if (sn) g += L(D([[.7, (ya + yb) / 2, .65], [2.0, (ya + yb) / 2, .65]], true), 1.6, "#FFFFFF");
+          return g;
+        };
+        /* a little dirt where the bucket will bite */
+        c = P(3.36, 1.2, 0); s += FO(T.lumps(c[0], c[1], 8, 7, 7, .5), dirt[1], 1.1);
+        /* the undercarriage: the far track, the turntable, the near track */
+        s += track(.68, 1.04) + box(.8, 1.04, .2, 1.1, .9, .3, DBOX, { sw: 1.3, si: .8 }) + cyl(1.36, 1.48, .5, .44, .72, .44, "#6E7884", "#59647A", "#8E98A3", { sw: 1.3, si: .8 }) + track(1.94, 2.3);
+        /* the house: the engine cover and counterweight behind, the deck the boom stands on */
+        s += box(.22, .8, .72, 1.08, 1.4, .82, YBOX);
+        s += FO(D(onY(2.2, rectUV(.3, 1.22, .84, 1.04))), "#3B3442", .9) + L(D(onY(2.2, [[.36, 1.24], [1.14, 1.24]]), true) + D(onY(2.2, [[.36, 1.36], [1.14, 1.36]]), true), .9, INK, .5);
+        c = P(.76, 2.2, .94); s += T.tinyTooth(c[0], c[1] - .1, .34, "#FFFFFF");
+        s += L(D([[.3, .8, 1.54], [1.3, .8, 1.54]], true), 1, INK, .35);
+        s += cyl(.56, 1.14, 1.54, .075, 2.0, .075, "#59647A", "#3E4756", "#26252E", { sw: 1.2, si: .7 }) + cyl(.56, 1.14, 2.0, .11, 2.07, .11, "#59647A", "#3E4756", "#26252E", { sw: 1.1, si: .7 });
+        s += box(1.3, .8, .72, 1.02, .74, .46, YBOX);
+        /* the boom, the stick and the bucket: they dip while the egg plays */
+        c = q3(PIV);
+        s += '<g class="tp-boom" style="transform-origin:' + f(c[0]) + "px " + f(c[1]) + 'px">' + boomArt(o) + "</g>";
+        /* the cab: yellow posts round big windows, a dark roof and an amber beacon */
+        var cx0 = 1.36, cx1 = 2.32, cy0 = 1.5, cy1 = 2.2, cz0 = .72, cz1 = 1.98, gls = n ? K.lit : "#CFEFFC";
+        s += box(cx0, cy0, cz0, cx1 - cx0, cy1 - cy0, cz1 - cz0, YBOX);
+        var wl = D(onY(cy1, [[cx0 + .1, 1.2], [cx1 - .1, 1.2], [cx1 - .1, cz1 - .12], [cx0 + .26, cz1 - .12], [cx0 + .1, cz1 - .3]])), wr = D(onX(cx1, rectUV(cy0 + .1, cy1 - .1, 1.06, cz1 - .12)));
+        s += FO(wl, gls, 1.1) + FO(wr, n ? K.lit : "#BFE7FA", 1.1) + L(D(onY(cy1, [[1.84, 1.2], [1.84, cz1 - .12]]), true), 1) + L(D(onY(cy1, [[cx0 + .1, .84], [cx1 - .1, .84], [cx1 - .1, 1.12], [cx0 + .1, 1.12]])), .8, INK, .45);
+        if (!n) s += T.HI(D(onY(cy1, [[1.52, 1.72], [1.7, 1.4]]), true), 1.4) + L(D(onY(cy1, [[2.0, 1.2], [2.1, 1.52]]), true), 1.4, "#3B3442");
+        c = P(1.78, cy1, .98); s += circ(c[0], c[1], .8, "#3B3442");
+        s += box(cx0 - .06, cy0 - .06, cz1, cx1 - cx0 + .12, cy1 - cy0 + .12, .09, { top: sn ? "#FFFFFF" : "#625E6E", left: "#4A4754", right: "#35323E" }, { sw: 1.3, si: .8 });
+        s += cyl(1.62, 1.8, cz1 + .09, .09, cz1 + .14, .09, "#59647A", "#3E4756", "#6E7884", { sw: 1, si: .6 }) + T.dome(1.62, 1.8, cz1 + .14, .11, .14, n ? K.litHot : "#FFC23A", n ? K.lit : "#E89A12", { sw: 1.1 });
+        /* the dirt pile it has dug so far */
+        c = P(2.98, 2.5, 0);
+        s += FO("M" + m(c[0] - 12, c[1] + .8) + " Q" + m(c[0] - 7, c[1] - 8) + " " + m(c[0] - 2, c[1] - 9.6) + " Q" + m(c[0] + .6, c[1] - 11.4) + " " + m(c[0] + 3, c[1] - 9.2) + " Q" + m(c[0] + 8, c[1] - 7) + " " + m(c[0] + 12, c[1] + .8) + " Q" + m(c[0], c[1] + 5.6) + " " + m(c[0] - 12, c[1] + .8) + " Z", dirt[0], 1.4);
+        s += F("M" + m(c[0] + .6, c[1] - 11) + " Q" + m(c[0] + 8, c[1] - 7) + " " + m(c[0] + 12, c[1] + .8) + " Q" + m(c[0] + 7, c[1] + 3) + " " + m(c[0] + 4, c[1] + 3.6) + " Q" + m(c[0] + 5, c[1] - 4) + " " + m(c[0] + .6, c[1] - 11) + " Z", dirt[1], .85);
+        s += L("M" + m(c[0] - 6, c[1] - 2) + " h1.4 M" + m(c[0] - 2, c[1] - 6) + " h1.4 M" + m(c[0] - 4, c[1] + 1.6) + " h1.4 M" + m(c[0] + 1, c[1] - 1.4) + " h1.4", 1.2, dirt[2]);
+        s += ell(c[0] - 15, c[1] + 2.4, 2.2, 1.4, dirt[0], .8) + ell(c[0] + 14, c[1] + 4, 1.8, 1.2, dirt[1], .8);
+        return s;
+      },
+      lights: function(){
+        var w = P(1.84, 2.2, 1.5), b = P(1.62, 1.8, 2.26);
+        return T.glowAt(w[0], w[1], 10) + T.glowAt(b[0], b[1], 6);
+      },
+      bits: function(){
+        var bk = P(3.62, 1.16, .5), ex = P(.56, 1.14, 2.1), bc = P(1.62, 1.8, 2.26), s = "";
+        [[2, 3, 2], [7, -2, 1.6], [-4, 5, 1.5], [10, 4, 1.3], [4, -7, 1.3], [-8, 0, 1.2]].forEach(function(d){ s += circ(bk[0] + d[0], bk[1] + d[1], d[2], "#96683F", .7); });
+        s += FO(T.lumps(ex[0] - 1, ex[1] - 6, 3.6, 21, 7), "#FFFFFF", .9) + FO(T.lumps(ex[0] - 4, ex[1] - 13, 4.6, 23, 7), "#FFFFFF", .9) + FO(T.lumps(ex[0] + 1, ex[1] - 21, 5.4, 25, 8), "#FFFFFF", .9);
+        return s + '<g class="tp-twinkle" style="animation-duration:.5s;animation-timing-function:steps(1,end)">' + circ(bc[0], bc[1], 6.4, "#FFB020", 0).replace("/>", ' opacity=".4"/>') + "</g>";
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  /* Timmy's box: 200 x 262, y from -30; his eyes at y 84, his smile from 101 to 116, his body's edge at 110 runs from
+     x 50.6 to 149.4 and its hem (HEM) round the bottom of the crown to 157 */
+  var HEM = "Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 100 157 Q80 156 65 143 Q60 132 53.4 131 Q50.4 121 50.6 110";
+  var RJ = ' stroke-linejoin="round"', O4r = O4 + RJ, O3r = O3 + RJ, O2r = O2 + RJ, O14 = O2.replace("2.2", "1.4") + RJ;
+  var ln = function(d, col, w, op){ return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (op ? ' opacity="' + op + '"' : "") + "/>"; };
+  var tool = function(d, col, w){ return ln(d, INK, w + 3.2) + ln(d, col, w); };
+  /* a hard hat: the brim, the shell, the ridge down its middle and a rib each side. c: [shell, shade, ridge] */
+  function hardHat(c, extra){
+    return p("M41 51 Q100 39 159 51 Q162 60 150 63.4 Q100 76 50 63.4 Q38 60 41 51 Z", c[1], O4r) +
+      p("M52 55 C45 20 68 -3 100 -3 C132 -3 155 20 148 55 Q100 67 52 55 Z", c[0], O4r) +
+      '<path d="M127 3.6 C146 13 153 34 148 55 Q138 58.4 127 60.4 C134 41 134 21 127 3.6 Z" fill="' + c[1] + '" opacity=".6"/>' +
+      p("M90.6 -2 Q100 -6.4 109.4 -2 L111.4 58 Q100 61 88.6 58 Z", c[2], O3r) +
+      ln("M72 5.4 Q62.6 28 64 56.6 M128 5.4 Q137.4 28 136 56.6", INK, 2.2, .5) + ln("M60.6 34 Q63.4 16 78 7", "#FFFFFF", 3.2, .75) + ln("M54 58.6 Q100 71 146 58.6", INK, 1.6, .45) + (extra || "");
+  }
+  var hemY = function(x){ return 157 - .0114 * (x - 100) * (x - 100); };
+  var outfits = {
+    "hard-hat": {
+      note: "A yellow hard hat: a ridge down the middle, a brim and a little tooth on the front",
+      top: hardHat(["#FFD23F", "#E8AE1C", "#FFE27A"], T.tinyTooth(100, 34, 1.5, "#FFFFFF")),
+      say: ["Hard hat on. Enamel is the hardest thing in the body, but why risk it?", "Safety first. Then flossing. Then more safety.", "This is a hard hat area. And a hard tooth area."]
+    },
+    "hi-vis-vest": {
+      note: "An orange high-visibility vest with lime-edged silver bands: one round the middle, one over each shoulder",
+      face: (function(){
+        var s = p("M50.6 110 Q66 116.4 81 116 L100 131 L119 116 Q134 116.4 149.4 110 " + HEM + " Z", "#FF8A1F", O3r);
+        s += '<path d="M119 116 Q134 116.4 149.4 110 Q149.6 121 146.6 131 Q140 132 135 143 Q126 151.4 114 155 Q121 136 119 116 Z" fill="#E0680C" opacity=".7"/>';
+        /* the band round the middle, then the two down the front */
+        s += p("M53 124.6 Q100 141 147 124.6 L146.6 134 Q100 151 53.4 134 Z", "#D8F23C", O2r) + ln("M54.6 129.4 Q100 146 145.4 129.4", "#EEF2F6", 3.6) + ln("M54.6 129.4 Q100 146 145.4 129.4", "#AEB8C3", .8, .7);
+        [1, -1].forEach(function(k){
+          var X = function(v){ return f(100 + k * v); };
+          s += p("M" + X(36.6) + " 114.4 L" + X(25.4) + " 116 L" + X(24.6) + " " + f(hemY(124.6) - .4) + " L" + X(34.6) + " " + f(hemY(134.6) - .4) + " Z", "#D8F23C", O2r) + ln("M" + X(31) + " 116.6 L" + X(29.8) + " " + f(hemY(129.8) - 2.4), "#EEF2F6", 3.6) + ln("M" + X(31) + " 116.6 L" + X(29.8) + " " + f(hemY(129.8) - 2.4), "#AEB8C3", .8, .7);
+        });
+        /* the zip, and the vest's edge again over the bands */
+        s += ln("M100 131 V156.4", INK, 1.8) + p("M97.6 132.6 h4.8 v5 h-4.8 z", "#AEB8C3", O14);
+        return s + '<path d="M50.6 110 Q66 116.4 81 116 L100 131 L119 116 Q134 116.4 149.4 110 ' + HEM + ' Z" fill="none" ' + O3r + "/>";
+      })(),
+      say: ["High visibility. Low cavities.", "You can see this vest from across the site. Plaque you have to look for.", "Bright vest, bright smile. It's the uniform."]
+    },
+    "tool-belt": {
+      note: "A leather tool belt with a wrench, a tape measure and a hammer in its loops, a rolled blueprint under his arm, and the site manager's white hard hat with a pencil tucked behind it",
+      /* the blueprint, rolled, under his arm: a few white lines of a plan show on the outside */
+      back: '<g transform="translate(34 122) rotate(40)">' + p("M-32 -7.4 H30 V7.4 H-32 Z", "#3F7FD0", O3r) + '<path d="M-32 2.4 H30 V7.4 H-32 Z" fill="#2B5FA8" opacity=".7"/>' +
+        ln("M-18 -3.6 h10 v5 h-10 z M-8 -1 h6 M2 -4 v7 M2 -.6 h8", "#FFFFFF", 1.1, .85) + ln("M-25 -7 V7", "#E8C98F", 2.4) +
+        '<ellipse cx="-32" cy="0" rx="3.6" ry="7.4" fill="#FFFDF6" ' + O2 + "/>" + ln("M-32 -4 q2 4 0 8 M-33.4 -1.6 q1 1.6 0 3.2", "#3F7FD0", 1.1) + "</g>",
+      face: (function(){
+        var LE = ["#B9743A", "#8E5226", "#D9995E"], s = "";
+        /* the wrench, standing in the left pouch */
+        s += tool("M71 138 L68.6 117", "#C9D2DA", 3.4) + p("M62.4 117.4 Q61 108.4 67 106.6 L67.6 111.6 L71.4 111.2 L70.8 106.2 Q76.6 107 76 116 Q69 119.4 62.4 117.4 Z", "#C9D2DA", O2r);
+        /* the hammer through its loop on the right: the head above the belt, the handle hanging down */
+        s += tool("M137.4 124 L140.6 151", "#D9AE6E", 3.6) + p("M127 117.6 Q125.4 112 131 111.4 L146 110 L147.4 119.4 L140 120.2 L139.6 117 L134 117.6 Q133 121.6 128.6 121 Z", "#8E98A3", O2r) + ln("M130 114 L144 112.6", "#FFFFFF", 1.2, .6);
+        /* the belt, a pouch each side of the buckle */
+        s += p("M52 121.6 Q100 138.6 148 121.6 L147.6 130.6 Q100 148 52.4 130.6 Z", LE[0], O3r) + ln("M54.6 124.4 Q100 141 145.4 124.4", LE[2], 1, .9);
+        s += p("M61 131.4 L84 138.6 L82.6 153 Q73 152 66.4 144.6 Q62 139 61 131.4 Z", LE[1], O2r) + p("M60.4 130.6 L84.6 138 L84 143.4 L61.6 136.4 Z", LE[0], O14) + '<circle cx="72.6" cy="138.4" r="1.5" fill="#F2C94C" ' + O14.replace("1.4", "1") + "/>";
+        s += p("M92.6 134.4 h14.8 v10.4 h-14.8 z", "#F2C94C", O2r) + p("M96.4 137.2 h7.2 v4.8 h-7.2 z", LE[0], O14.replace("1.4", "1"));
+        /* the tape measure, clipped on: yellow, its tab out */
+        s += p("M111.4 136.6 L125.4 133 Q127.6 132.6 128 134.8 L129.6 146 Q129.8 148.2 127.6 148.8 L115.4 152 Q113.2 152.4 112.8 150.2 Z", "#FFD23F", O2r) + '<circle cx="120.4" cy="142.4" r="3.6" fill="#3B3442"/><circle cx="120.4" cy="142.4" r="1.3" fill="#FFD23F"/>' + p("M128.8 144.6 l5.4 -1 .6 3.4 -5.4 1 z", "#EEF2F6", O14.replace("1.4", "1")) + ln("M114.4 138.6 L122 136.6", "#FFFFFF", 1.4, .7);
+        /* the hammer's loop, over the handle */
+        return s + ln("M133.6 128.4 Q139 132.4 143.4 126.6", INK, 4.2) + ln("M133.6 128.4 Q139 132.4 143.4 126.6", LE[1], 2);
+      })(),
+      top: tool("M139 52 L168 33", "#FFD23F", 4) + p("M166.4 30.2 L174.6 28.6 L170 36 Z", "#F2D29A", O14) + ln("M172.6 29.8 l2 -.4", INK, 2) + ln("M143 49.4 L147 46.8", "#E07090", 4) +
+        hardHat(["#FFFDF6", "#D3DAE1", "#FFFFFF"], ln("M53.4 49 Q100 61.4 146.6 49", "#3F7FD0", 3.4) + T.tinyTooth(100, 30, 1.5, "#F2C94C")),
+      say: ["Measure twice, brush twice. Every day.", "Hammer, wrench, tape measure. The floss is in the other pocket.", "The plan calls for thirty-two teeth. Build them to last."]
+    }
+  };
+
+  return { k: "buildsite", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the movies set: tools/figures/site/packs/movies.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, D2 = T.D2, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK;
+  var p = T.p, O2 = T.O2, O3 = T.O3, O4 = T.O4, onY = T.onY, onX = T.onX, rectUV = T.rectUV;
+  var RED = { c: "#D9483B", s: "#B5382E" }, GOLD = ["#F2C94C", "#C9971C", "#FFF0B3"], WALL = { c: "#F9ECD2", s: "#E2CFAA" }, NAVY = ["#3F4A63", "#2F3850"], TEAL = ["#2FA8A8", "#1F7F80"];
+  var DARK = "#2B2630", CARPET = ["#CC3A31", "#A82E2A"], STEEL = ["#D9DFE5", "#A9B3BE", "#6E7A88"];
+  function m(x, y){ return f(x) + " " + f(y); }
+  /* a rectangle in screen (or local) units */
+  function R(x, y, w, h, c, op){ return F("M" + m(x, y) + " h" + f(w) + " v" + f(h) + " h" + f(-w) + " z", c, op); }
+  /* a drawing made in screen units laid flat on a wall: face "y" (the wall turned left, y = pl) or "x" (turned right,
+     x = pl). Its origin is (u, v) on that wall; its x runs to the right along the wall and its y down it, 10.5 to a
+     yard unit. On a wall turned right the origin is the end with the larger u. */
+  function onWall(face, pl, u, v, svg){
+    var c = face === "y" ? P(u, pl, v) : P(pl, u, v);
+    return '<g transform="matrix(' + (face === "y" ? ".866 .5" : ".866 -.5") + " 0 1 " + m(c[0], c[1]) + ')">' + svg + "</g>";
+  }
+  /* points round a circle on a wall plane (face "y": y = pl, u along x; face "x": x = pl, u along y), degrees */
+  function ring(face, pl, uc, vc, r, n, a0, a1){
+    var out = [], k = n || 20, s0 = a0 == null ? 0 : a0, s1 = a1 == null ? 360 : a1;
+    for (var i = 0; i <= k; i++){ if (i === k && s1 - s0 >= 360) break; var t = (s0 + (s1 - s0) * i / k) * Math.PI / 180, uu = uc + Math.cos(t) * r, vv = vc + Math.sin(t) * r; out.push(face === "y" ? [uu, pl, vv] : [pl, uu, vv]); }
+    return out;
+  }
+  function hull(pts){
+    pts = pts.slice().sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; });
+    var cr = function(o, a, b){ return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }, lo = [], hi = [], i;
+    for (i = 0; i < pts.length; i++){ while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], pts[i]) <= 0) lo.pop(); lo.push(pts[i]); }
+    for (i = pts.length - 1; i >= 0; i--){ while (hi.length >= 2 && cr(hi[hi.length - 2], hi[hi.length - 1], pts[i]) <= 0) hi.pop(); hi.push(pts[i]); }
+    return lo.slice(0, -1).concat(hi.slice(0, -1));
+  }
+  /* a line in two strokes, ink under color */
+  function rod(d, w, col){ return L(d, w + 1.6) + L(d, w, col); }
+  /* a row of bulbs at screen points: plain by day, lit and chasing at night */
+  function bulbs(list, lit){
+    var s = "";
+    list.forEach(function(q, i){ s += lit ? '<circle class="tp-twinkle" cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="1.05" fill="#FFF8DA" style="animation-delay:' + f(-(i % 4) * .7) + 's"/>' : circ(q[0], q[1], .85, "#FFE08A", .4); });
+    return s;
+  }
+  /* a ticket in screen units round 0 0: notched ends and a perforation */
+  function ticket(w, h, col){
+    var a = w / 2, b = h / 2, r = h * .22;
+    return FO("M" + m(-a, -b) + " H" + f(a) + " V" + f(-r) + " A" + m(r, r) + " 0 0 0 " + m(a, r) + " V" + f(b) + " H" + f(-a) + " V" + f(r) + " A" + m(r, r) + " 0 0 0 " + m(-a, -r) + " Z", col, .7) +
+      L("M" + m(a * .4, -b + .5) + " V" + f(b - .5), .5, "#FFFFFF", .9);
+  }
+  /* a poster's picture, w by h, from its top left corner: bold shapes only */
+  function picture(kind, w, h){
+    var cx = w / 2, s = "";
+    if (kind === "hero"){
+      s += R(0, 0, w, h, "#3F7FD0") + circ(cx, h * .44, w * .4, "#FFD23F");
+      s += F("M" + m(cx - 1.4, h * .36) + " L" + m(cx + w * .44, h * .78) + " L" + m(cx - w * .16, h * .7) + " Z", "#D9483B");
+      s += T.tinyTooth(cx - .6, h * .46, w * .072, "#FFFFFF") + R(0, h * .84, w, h * .16, "#27336B");
+    } else if (kind === "sunset"){
+      s += R(0, 0, w, h * .36, "#F2735E") + R(0, h * .34, w, h * .3, "#F9A65A") + R(0, h * .62, w, h * .38, "#FFD23F");
+      s += circ(cx, h * .66, w * .3, "#FFF3C4");
+      s += F("M0 " + f(h * .74) + " Q" + m(w * .3, h * .56) + " " + m(w * .56, h * .74) + " Q" + m(w * .8, h * .6) + " " + m(w, h * .7) + " V" + f(h) + " H0 Z", "#5B3F8A");
+    } else if (kind === "space"){
+      s += R(0, 0, w, h, "#27295C") + circ(cx + .6, h * .58, w * .27, "#F59A6E") + L("M" + m(cx - w * .4, h * .65) + " Q" + m(cx + .6, h * .5) + " " + m(cx + w * .44, h * .51), .9, "#FFE27A");
+      [[.2, .14], [.74, .2], [.5, .3], [.16, .84], [.8, .86]].forEach(function(q){ s += circ(w * q[0], h * q[1], .6, "#FFFFFF"); });
+    } else {
+      /* a comedy: a great big grin under two stars */
+      s += R(0, 0, w, h, "#2FA8A8");
+      s += FO("M" + m(w * .12, h * .5) + " Q" + m(cx, h * 1.04) + " " + m(w * .88, h * .5) + " Z", "#FFFFFF", .8) + L("M" + m(cx, h * .51) + " V" + f(h * .75) + " M" + m(w * .32, h * .51) + " V" + f(h * .65) + " M" + m(w * .68, h * .51) + " V" + f(h * .65), .5, INK, .6);
+      s += circ(w * .3, h * .26, w * .13, "#FFD23F") + circ(w * .7, h * .26, w * .13, "#FFD23F");
+    }
+    return s;
+  }
+  /* a poster in its brass case on a wall, a picture light over it */
+  function poster(face, pl, u0, u1, v0, v1, kind){
+    var on = face === "y" ? onY : onX, w = (u1 - u0) * 10.5, h = (v1 - v0) * 10.5, um = (u0 + u1) / 2;
+    var g = FO(D(on(pl, rectUV(u0 - .1, u1 + .1, v0 - .1, v1 + .1))), GOLD[0], 1.1);
+    g += onWall(face, pl, face === "y" ? u0 : u1, v1, picture(kind, w, h));
+    g += O(D(on(pl, rectUV(u0, u1, v0, v1))), .8);
+    return g + rod(D(on(pl, [[um - .3, v1 + .27], [um + .3, v1 + .27]]), true), 1.1, GOLD[2]);
+  }
+  /* a brass post on a round foot (a yard point), and the velvet rope between two of them */
+  function stanchion(x, y){
+    var b = P(x, y, 0), t = P(x, y, .82);
+    return ell(b[0], b[1] + .4, 4, 1.5, "#1B2A3A", 0, .14) + ell(b[0], b[1], 2.6, 1.2, GOLD[1], .8) + rod(T.seg(b, t), 1.3, GOLD[0]) + circ(t[0], t[1] - .8, 1.6, GOLD[0], .8) + circ(t[0] - .5, t[1] - 1.3, .5, "#FFFFFF");
+  }
+  function rope(a, b){
+    var A = P(a[0], a[1], .74), B = P(b[0], b[1], .74), d = "M" + m(A[0], A[1]) + " Q" + m((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + 4.4) + " " + m(B[0], B[1]);
+    return L(d, 2.8) + L(d, 1.4, CARPET[0]);
+  }
+  /* a searchlight on its stand (screen units: x, y its foot), turned up and to the right; at night its beam */
+  function klieg(x, y, o, k){
+    var n = o.night, st = n ? "#6A7690" : "#8E98A3", s = "";
+    k = k || 1;
+    s += rod("M" + m(x - 5 * k, y + 1) + " L" + m(x, y - 8 * k) + " L" + m(x + 5 * k, y + 1.6) + " M" + m(x, y - 8 * k) + " L" + m(x + .6, y - 1.2), 1, st);
+    s += rod("M" + m(x - 4.4 * k, y - 8 * k) + " V" + f(y - 12.4 * k) + " M" + m(x + 4.4 * k, y - 8 * k) + " V" + f(y - 12.4 * k) + " M" + m(x - 4.4 * k, y - 8 * k) + " H" + f(x + 4.4 * k), .9, st);
+    if (n) s += F("M" + m(x + 2 * k, y - 18 * k) + " L" + m(x + 22 * k, y - 62 * k) + " L" + m(x + 46 * k, y - 50 * k) + " L" + m(x + 7 * k, y - 11 * k) + " Z", "#FFF3C4", .16);
+    s += '<g transform="translate(' + m(x, y - 12.6 * k) + ") rotate(-50) scale(" + k + ')">' + FO("M-5.4 -4.6 H4 Q6.6 -4.6 6.6 -2 V2 Q6.6 4.6 4 4.6 H-5.4 Q-7.2 0 -5.4 -4.6 Z", "#3F4A63", 1.1) + L("M-2.6 -4.6 V4.6", .8, "#6A7690") +
+      ell(5.8, 0, 1.9, 4.6, n ? "#FFF3C4" : "#E9F3F8", .9) + (o.snow ? L("M-4.6 -4.8 H3.6", 1.6, "#FFFFFF") : "") + "</g>";
+    return s;
+  }
+
+  /* ------------------------------------------------------------------ the home: a picture palace -------------------- */
+  var homes = {
+    "movie-palace": {
+      note: "An art deco picture palace: a stepped front, a marquee over the doors edged with bulbs, a tall blade sign with a gold tooth on top, a ticket window, posters and a red carpet",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the roof", paint: "Marquee paint: the marquee, the blade sign, the doors and the cornice" },
+      door: [5.5, 8.6], brush: [7.55, 9.15], statue: [3.15, 9.55], spots: { door: [6.45, 10.25] }, h: 8.9,
+      eaves: [[3.7, 9.62, 3.36], [7.3, 9.62, 3.36], 3], foot: [2.6, 3.0, 8.4, 8.6], base: [[2.6, 8.6], [8.4, 8.6], [8.4, 3.0]], block: [2.4, 2.7, 8.8, 9.0],
+      draw: function(o){
+        var u = o.up || {}, n = o.night, sn = o.snow, s = "", lights = "", i, q, v;
+        var tr = (o.paint && o.paint !== "cream" && T.BOLD[o.paint]) || RED;
+        var x0 = 2.6, x1 = 8.4, y0 = 3.0, y1 = 8.6, zw = 5.1, cap = sn ? "#FFFFFF" : "#FCF4E2";
+        var wy = function(a, b, c, d){ return D(onY(y1, rectUV(a, b, c, d))); }, wx = function(a, b, c, d){ return D(onX(x1, rectUV(a, b, c, d))); };
+        var ly = function(list){ return D(onY(y1, list), true); }, lx = function(list){ return D(onX(x1, list), true); };
+        /* the walls and the flat roof, a navy tile plinth with a gold line, speed lines under the cornice */
+        s += box(x0, y0, 0, x1 - x0, y1 - y0, zw, { top: sn ? "#F4F8FC" : "#666C80", left: WALL.c, right: WALL.s });
+        s += F(wy(x0, x1, 0, .5), NAVY[0]) + F(wx(y0, y1, 0, .5), NAVY[1]) + L(ly([[x0, .5], [x1, .5]]) + lx([[y0, .5], [y1, .5]]), 1.2, GOLD[0]);
+        [4.42, 4.6, 4.78].forEach(function(z){ s += L(ly([[x0 + .06, z], [x1 - .06, z]]), 1.2, TEAL[0]) + L(lx([[y0 + .06, z], [y1 - .06, z]]), 1.2, TEAL[1]); });
+        /* the side wall: fluted pilasters, three poster cases, a round window over each */
+        [3.2, 4.94, 6.63, 8.3].forEach(function(c){ s += FO(wx(c - .1, c + .1, .5, 4.2), "#EDDDBB", .8) + L(lx([[c, .62], [c, 4.1]]), .6, INK, .35) + FO(wx(c - .15, c + .15, 4.2, 4.31), GOLD[0], .7); });
+        [[3.5, 4.64, "sunset"], [5.24, 6.34, "hero"], [6.93, 8.0, "space"]].forEach(function(t){
+          var ps = poster("x", x1, t[0], t[1], .95, 2.75, t[2]), ph = T.porthole("x", x1, (t[0] + t[1]) / 2, 3.62, .28, { night: n });
+          s += ps + ph.s; lights += ph.lights;
+          if (n){ q = P(x1, (t[0] + t[1]) / 2, 2.7); lights += T.glowAt(q[0], q[1], 8) + ps; }
+        });
+        /* the front: the ticket window, with its brass grille, its counter and a ticket waiting */
+        var tw = wy(3.05, 4.15, .96, 2.06), gr = "";
+        for (i = 1; i < 6; i++) gr += ly([[3.05 + i * .183, 1.4], [3.05 + i * .183, 2.06]]);
+        gr += ly([[3.05, 1.4], [4.15, 1.4]]);
+        var hole = FO(D(ring("y", y1, 3.6, 1.4, .2, 10, 0, 180)), n ? K.litHot : DARK, .8);
+        s += FO(wy(2.95, 4.25, .86, 2.16), tr.c, 1.2) + FO(tw, n ? K.lit : "#40394C", 1);
+        if (!n) s += F(wy(3.05, 4.15, .96, 1.26), "#5A5068");
+        s += L(gr, .9, GOLD[1]) + hole;
+        s += box(2.88, y1, .78, 1.44, .24, .08, { top: cap, left: "#FBF1DC", right: "#E3D3B0" }, { sw: 1.1, si: .7 });
+        q = P(3.9, y1 + .12, .86); s += '<g transform="translate(' + m(q[0], q[1] - 1.1) + ') rotate(-22)">' + ticket(4.4, 2.3, GOLD[0]) + "</g>";
+        /* (its light and the doors' stay in the picture, not in the lights drawn over everything: Timmy stands in front of them) */
+        if (n){ q = P(3.35, y1, 1.7); lights += T.glowAt(q[0], q[1], 7); }
+        /* the doors: a cream surround, two leaves with a round window each, brass push bars and kick plates */
+        s += FO(wy(4.6, 6.4, 0, 2.62), "#FBF1DC", 1.3) + FO(wy(4.72, 6.28, 0, 2.5), tr.c, 1.2) + L(ly([[5.5, .02], [5.5, 2.5]]), 1.1);
+        var dw = "";
+        [5.11, 5.89].forEach(function(c){ dw += FO(D(ring("y", y1 + .005, c, 1.74, .25, 14)), GOLD[0], .9) + FO(D(ring("y", y1 + .01, c, 1.74, .17, 12)), n ? K.lit : K.glassDay, .7); });
+        s += dw + F(wy(4.77, 5.45, .05, .32), GOLD[1]) + F(wy(5.55, 6.23, .05, .32), GOLD[1]) + rod(ly([[5.36, .78], [5.36, 1.3]]) + ly([[5.64, .78], [5.64, 1.3]]), .9, GOLD[0]);
+        s += L(ly([[4.72, 2.28], [5.5, 2.42], [6.28, 2.28]]) + ly([[4.72, 2.08], [5.5, 2.22], [6.28, 2.08]]), .8, GOLD[2], .9);
+        if (n){ q = P(4.9, 9.3, 3.0); lights += T.glowAt(q[0], q[1], 9); }
+        /* a fan sconce and a poster right of the doors */
+        var sc = function(lit){ return onWall("y", y1, 6.78, 1.95, FO("M-2.4 1.6 Q0 3 2.4 1.6 L3.6 -3.2 Q0 -5.2 -3.6 -3.2 Z", lit ? K.litHot : "#FFE9A8", .8) + L("M0 2 V-4 M-1.2 1.9 L-2 -3.6 M1.2 1.9 L2 -3.6", .5, GOLD[1])); };
+        s += sc(n);
+        var fp = poster("y", y1, 7.36, 8.14, .92, 2.3, "smile"); s += fp;
+        if (n){ q = P(6.78, y1, 2.2); lights += T.glowAt(q[0], q[1], 8) + sc(true) + fp; }
+        /* the roof: the back parapets, a searchlight (its beam sweeps at night), the flag */
+        var par = { top: cap, left: WALL.c, right: WALL.s }, po = { sw: 1.3, si: .8 };
+        s += box(x0, y0, zw, .28, y1 - y0, .35, par, po) + box(x0, y0, zw, x1 - x0, .28, .35, par, po);
+        if (!sn) s += L(D([[x0 + .7, y0 + .7, zw], [x1 - .7, y0 + .7, zw], [x1 - .7, y1 - .8, zw], [x0 + .7, y1 - .8, zw]]), .8, "#8A90A4", .7);
+        s += box(4.3, 4.3, zw, 1.1, .9, .22, { top: sn ? "#FFFFFF" : "#8FD0CC", left: "#9AA1B4", right: "#7C8398" }, { sw: 1.2, si: .8 }) + L(D([[4.85, 4.3, zw + .22], [4.85, 5.2, zw + .22]], true) + D([[4.3, 4.75, zw + .22], [5.4, 4.75, zw + .22]], true), .7, INK, .5);
+        if (sn) s += ell.apply(null, P(5.6, 6.6, zw).concat([13, 3.6, "#FFFFFF", 0]));
+        q = P(7.2, 4.4, zw); s += klieg(q[0], q[1], { night: false, snow: sn }, .9);
+        if (n) lights += G("tp-fronds", F("M" + m(q[0] + 1.6, q[1] - 15) + " L" + m(q[0] + 20, q[1] - 74) + " L" + m(q[0] + 50, q[1] - 62) + " L" + m(q[0] + 6.4, q[1] - 10) + " Z", "#FFF3C4", .2)) + circ(q[0] + 4, q[1] - 14.6, 3.2, "#FFF3C4", 0);
+        if (u.flag) s += T.flagOn(3.4, 3.5, zw, 2.6);
+        /* the side parapet and the stepped front, fluted, with gold copings */
+        s += box(x1 - .28, y0, zw, .28, y1 - y0 - .3, .35, par, po);
+        [[x0, .9, .35], [3.5, 1.0, .82], [4.5, 2.0, 1.4], [6.5, 1.0, .82], [7.5, .9, .35]].forEach(function(t){
+          s += box(t[0], y1 - .3, zw, t[1], .3, t[2], par, { sw: 1.4, si: .9 });
+          var fl = ""; [.25, .5, .75].forEach(function(k){ fl += ly([[t[0] + t[1] * k, zw + .1], [t[0] + t[1] * k, zw + t[2] - .14]]); });
+          s += L(fl, .7, INK, .28) + L(ly([[t[0] + .05, zw + t[2] - .07], [t[0] + t[1] - .05, zw + t[2] - .07]]), 1.1, GOLD[0]);
+        });
+        /* the cornice */
+        s += FO(wy(x0, x1, zw - .2, zw + .02), tr.c, 1.1) + FO(wx(y0, y1, zw - .2, zw + .02), tr.s, 1.1) + L(ly([[x0, zw - .09], [x1, zw - .09]]) + lx([[y0, zw - .09], [y1, zw - .09]]), .6, "#FFFFFF", .45);
+        /* the marquee over the doors: a white reader board with blank bars, bulbs along its edges */
+        var mx0 = 3.7, mx1 = 7.3, my1 = 9.6, mz0 = 3.4, mz1 = 4.3;
+        s += box(mx0, y1, mz0, mx1 - mx0, my1 - y1, mz1 - mz0, { top: sn ? "#FFFFFF" : "#EADFC8", left: tr.c, right: tr.s });
+        var pf = D(onY(my1, rectUV(mx0 + .2, mx1 - .2, mz0 + .22, mz1 - .22))), psd = D(onX(mx1, rectUV(y1 + .16, my1 - .16, mz0 + .22, mz1 - .22))), bars = "";
+        [[4.15, 4.6, .56], [4.72, 5.5, .56], [5.62, 5.9, .56], [6.02, 6.85, .56], [4.5, 5.25, .35], [5.37, 5.7, .35], [5.82, 6.5, .35]].forEach(function(t){ bars += D(onY(my1 + .01, [[t[0], mz0 + t[2]], [t[1], mz0 + t[2]]]), true); });
+        var board = function(lit){ return FO(pf, lit ? K.litHot : "#FFFDF6", .9) + FO(psd, lit ? K.lit : "#EFE8D8", .9) + L(bars, 1.3, "#3B3442") + L(D(onX(mx1 + .01, [[y1 + .34, mz0 + .46], [my1 - .34, mz0 + .46]]), true), 1.2, "#3B3442"); };
+        s += board(n);
+        var mb = [], uu;
+        for (uu = mx0 + .15; uu < mx1; uu += .3) mb.push(P(uu, my1, mz0 + .11), P(uu, my1, mz1 - .11));
+        for (uu = y1 + .2; uu < my1 - .05; uu += .3) mb.push(P(mx1, uu, mz0 + .11), P(mx1, uu, mz1 - .11));
+        s += bulbs(mb, false);
+        /* a stepped tier on the marquee, and the blade sign rising from it against the front: blank light panels up its face,
+           bulbs up its edges and its side, a stepped cap and a gold tooth on top */
+        s += box(4.35, y1, mz1, 2.3, .66, .24, { top: sn ? "#FFFFFF" : "#F4E9D2", left: WALL.c, right: WALL.s }, { sw: 1.3, si: .8 }) + L(D(onY(y1 + .66, [[4.4, mz1 + .12], [6.6, mz1 + .12]]), true), 1.1, TEAL[0]);
+        var bx0 = 4.88, bx1 = 6.12, by1 = y1 + .36, bz0 = mz1 + .24, bz1 = 8.3, cells = "", nb = 4, ch = (bz1 - bz0 - .44) / nb, bb = [];
+        s += box(bx0, y1, bz0, bx1 - bx0, by1 - y1, bz1 - bz0, { top: tr.c, left: tr.c, right: tr.s });
+        for (i = 0; i < nb; i++){ v = bz0 + .22 + i * ch; cells += D(onY(by1, rectUV(bx0 + .27, bx1 - .27, v + .1, v + ch - .1))); }
+        s += FO(cells, n ? K.lit : "#FFF6DC", .8);
+        for (v = bz0 + .18; v < bz1 - .06; v += .3) bb.push(P(bx0 + .12, by1, v), P(bx1 - .12, by1, v));
+        for (v = bz0 + .26; v < bz1 - .06; v += .36) bb.push(P(bx1, y1 + .18, v));
+        s += bulbs(bb, false);
+        s += box(bx0 + .16, y1, bz1, bx1 - bx0 - .32, by1 - y1, .26, { top: tr.c, left: tr.c, right: tr.s }, { sw: 1.3, si: .8 });
+        s += box(bx0 + .36, y1 + .02, bz1 + .26, bx1 - bx0 - .72, by1 - y1 - .04, .22, { top: sn ? "#FFFFFF" : GOLD[2], left: GOLD[0], right: GOLD[1] }, { sw: 1.2, si: .8 });
+        q = P(5.5, y1 + .18, bz1 + .48);
+        s += rod("M" + m(q[0], q[1]) + " v-3.4", 1.2, GOLD[1]) + T.tinyTooth(q[0], q[1] - 3 - 5.1 * 1.3, 1.3, GOLD[0]) + L("M" + m(q[0] - 3.2, q[1] - 12.4) + " q.6 -1.8 2.2 -2", 1, "#FFFFFF", .85);
+        if (n){
+          var mq = P(5.5, my1, 3.85);
+          lights += T.glowAt(mq[0], mq[1], 17) + board(true) + bulbs(mb, true) + FO(cells, K.lit, .8) + bulbs(bb, true) + T.glowAt(q[0], q[1] - 9, 8);
+          mq = P(5.5, by1, 6.4); lights += circ(mq[0], mq[1], 13, K.glow, 0).replace("/>", ' opacity=".16"/>');
+        }
+        /* the red carpet at the door, between brass posts and velvet ropes */
+        s += FO(D([[4.8, y1, 0], [6.2, y1, 0], [6.2, 10.05, 0], [4.8, 10.05, 0]]), CARPET[0], 1.1) + L(D([[4.93, y1, 0], [4.93, 10.05, 0]], true) + D([[6.07, y1, 0], [6.07, 10.05, 0]], true), .9, GOLD[0]);
+        s += rope([4.58, 8.92], [4.58, 9.86]) + stanchion(4.58, 8.92) + stanchion(4.58, 9.86) + rope([6.42, 8.92], [6.42, 9.86]) + stanchion(6.42, 8.92) + stanchion(6.42, 9.86);
+        if (n) lights += T.firefly(128, 152, .3) + T.firefly(282, 134, 1.4);
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: premiere night -------------------- */
+  var HT = T.HILL_TOP;
+  /* the backdrop is drawn as if the land's edge stood 22 lower than it does (hillScene lifts it 22): the far range, and a
+     nearer one that keeps a little above the hill's own crest so it shows all the way across */
+  function r1(x){ return 99 + 6 * Math.sin(x / 36 + 2.2) + 3 * Math.sin(x / 15 + .5); }
+  function r2(x){ return HT(x) + 22 - 7 - 4 * Math.sin(x / 19 + 1) - 3 * Math.sin(x / 8); }
+  /* a searchlight's beam: a wedge from (x, y) to (tx, ty), w0 wide at its foot and w1 at its end */
+  function beam(x, y, tx, ty, w0, w1, col, op){
+    var dx = tx - x, dy = ty - y, l = Math.sqrt(dx * dx + dy * dy), nx = -dy / l, ny = dx / l;
+    return F("M" + m(x + nx * w0, y + ny * w0) + " L" + m(tx + nx * w1, ty + ny * w1) + " L" + m(tx - nx * w1, ty - ny * w1) + " L" + m(x - nx * w0, y - ny * w0) + " Z", col, op);
+  }
+  /* a palm in screen space: (x, y) its foot, h its height */
+  function palm(x, y, h, o, flat){
+    var n = o.night, sn = o.snow, tk = n ? "#6E5440" : "#B98A5E", lf = flat ? [flat, flat] : sn ? ["#F4F8FC", "#DCE8F2"] : n ? ["#2F6650", "#255442"] : ["#58A85C", "#3F8A48"];
+    var tx = x + h * .14, ty = y - h, r = h * .46, d = "M" + m(x, y) + " Q" + m(x - h * .08, y - h * .55) + " " + m(tx, ty), s = "", sw = flat ? 0 : Math.min(1.2, h / 24);
+    s += flat ? L(d, Math.max(1, h * .09), flat) : L(d, h * .11 + 1.6) + L(d, h * .11, tk);
+    [[-1, .3], [-.86, -.4], [-.2, -.86], [.56, -.64], [1, .12], [.5, .62], [-.46, .66]].forEach(function(q, i){
+      var ex = tx + q[0] * r, ey = ty + q[1] * r, mx = tx + q[0] * r * .5, my = ty + q[1] * r * .5;
+      var dd = "M" + m(tx, ty) + " Q" + m(mx, my - r * .42) + " " + m(ex, ey) + " Q" + m(mx, my - r * .02) + " " + m(tx, ty) + " Z";
+      s += sw ? FO(dd, lf[i % 2], sw) : F(dd, lf[i % 2]);
+    });
+    return s;
+  }
+  /* the red carpet down the hill, laid over the path from the door */
+  function carpet(o){
+    var a = 4.8, b = 6.2, ya = 7.6, yb = 23.8, s = "";
+    s += FO(D([[a, ya, 0], [b, ya, 0], [b, yb, 0], [a, yb, 0]]), o.night ? CARPET[1] : CARPET[0], 1.1);
+    s += L(D([[a + .13, ya, 0], [a + .13, yb, 0]], true) + D([[b - .13, ya, 0], [b - .13, yb, 0]], true), .9, o.night ? "#B9963E" : GOLD[0]);
+    if (o.snow) for (var y = 10.4; y < yb; y += 2.3) s += ell.apply(null, P(5.5 + (y % 2 > 1 ? .22 : -.22), y, 0).concat([6, 1.8, "#FFFFFF", 0, .85]));
+    return s;
+  }
+  var scenes = {
+    "premiere-night": T.hillScene({
+      note: "Dusk over the hills: searchlight beams crossing in the sky, a row of blank white sign panels on the far hill, palms, and a red carpet down the hill",
+      path: "stones", treeKind: "palm", lamp: "gold", grade: ["#FFB36B", .07],
+      ground: function(o){ return o.snow ? ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"] : o.night ? ["#4F8A62", "#457E57", "#3B714D", "#2E5C3E"] : ["#AAD68A", "#9ACB7A", "#86BC6A", "#689E54"]; },
+      sky: function(o){
+        if (o.night) return T.bands(["#17183F", "#1E1C4C", "#272259", "#322966", "#3E3072", "#4B387C"], 0, 150) + T.starField(31, 26, 104) + T.moon(74, 38);
+        return T.bands(["#E9A9B6", "#F0B2A8", "#F5BF9E", "#F9CD9C", "#FCDAA6", "#FEE6BA"], 0, 150) + T.sun(72, 40) + T.cloud(118, 22, .6);
+      },
+      far: function(o){
+        var n = o.night, sn = o.snow, s = "", i, x, Rn = T.rng(77);
+        var c1 = sn ? "#E6EDF5" : n ? "#3B3768" : "#D7A58E", c2 = sn ? "#D5E0EC" : n ? "#2F2B58" : "#BF8A7A", pc = sn ? "#B9C8D8" : n ? "#1F1C40" : "#8E5E5A";
+        /* the beams, from behind the hills: faint by day, bright at night, two of them crossing */
+        var op = n ? .26 : .13, bc = n ? "#FFF3C4" : "#FFFFFF";
+        s += G("tp-fronds", beam(132, 146, 196, -24, 2.5, 13, bc, op));
+        s += '<g transform="translate(580 0) scale(-1 1)">' + G("tp-fronds", beam(250, 146, 330, -24, 2.5, 13, bc, op)) + "</g>";
+        s += G("tp-fronds", beam(240, 150, 316, -24, 2.5, 13, bc, op));
+        /* the far range, and the blank white panels of the sign standing along its side */
+        var a = T.trace(r1, 0, 400, 8);
+        s += F(D2(a.concat([[400, 300], [0, 300]])), c1) + L(D2(a, true), 1.3, INK, .45);
+        var legs = "", sg = "", hs = [0, 1.2, -.5, .8, .1, 1.3, -.3, .9];
+        for (i = 0; i < 8; i++){
+          x = 286 + i * 7.3; var base = r1(x + 3) + 10.6 + (i % 2 ? .7 : -.3), hg = 8.8 + hs[i];
+          legs += "M" + m(x + 1.2, base - 1) + " v3.6 M" + m(x + 4.9, base - 1) + " v3.6 M" + m(x + 1.2, base + 2.6) + " l3.7 -2.4";
+          sg += FO("M" + m(x, base) + " h6.1 v" + f(-hg) + " h-6.1 z", n ? "#DAD7EC" : "#FFFDF6", .8) + (sn ? R(x - .2, base - hg - .9, 6.5, 1.5, "#FFFFFF") : "");
+        }
+        s += L(legs, .7, INK, .7) + sg;
+        /* the nearer range, its palms, and at night the town's lights along its foot */
+        var b = T.trace(r2, 0, 400, 6);
+        [54, 70, 94, 264, 349].forEach(function(px, k){ s += palm(px, r2(px) + 1.5, 13 + (k % 3) * 2.4, o, pc); });
+        s += F(D2(b.concat([[400, 300], [0, 300]])), c2) + L(D2(b, true), 1.2, INK, .4);
+        if (n) for (i = 0; i < 30; i++){ x = 34 + Rn() * 332; var gap = r2(x) - r1(x); if (gap > 9) s += '<circle class="tp-twinkle" cx="' + f(x) + '" cy="' + f(r1(x) + 5 + Rn() * (gap - 7)) + '" r=".9" fill="' + (i % 3 ? "#FFE9A8" : "#FFFFFF") + '" style="animation-delay:' + f(i * .37 % 2.8) + 's"/>'; }
+        return s;
+      },
+      flat: function(o, on){
+        if (o.snow) return "";
+        var tc = o.night ? "#3B714D" : "#6FA858";
+        return T.scatter(205, 30, on, function(sx, sy){ return T.tuft(sx, sy, tc, .75); }).join("") +
+          T.scatter(206, 12, on, function(sx, sy, i){ return circ(sx, sy, 1.7, o.night ? "#A99AB8" : ["#FFD23F", "#FFFFFF", "#FF9E8A"][i % 3], .6); }).join("");
+      },
+      props: function(o, on){
+        var n = o.night, sn = o.snow, list = [{ x: -60, y: -60, s: carpet(o) }], ys = [11.3, 13.1, 16.4, 18.2, 20.0];
+        /* the posts along the carpet: a rope hangs with the post that stands in front of it, so Timmy walks between them */
+        ys.forEach(function(y, i){
+          var nx = ys[i + 1], pv = ys[i - 1];
+          list.push({ x: 4.58, y: y, s: (nx && nx - y < 2 ? rope([4.58, y], [4.58, nx]) : "") + stanchion(4.58, y) });
+          list.push({ x: 6.42, y: y, s: (pv && y - pv < 2 ? rope([6.42, pv], [6.42, y]) : "") + stanchion(6.42, y) });
+        });
+        return list.concat(T.scatter(207, 8, function(sx, sy, x, y){ return on(sx, sy, x, y) && !(x > 3.4 && x < 7.6); }, function(sx, sy, i, Rr, x, y){
+          var k = i % 3, s = ell(sx, sy + .6, 8, 2.4, "#1B2A3A", 0, .12);
+          if (k === 0) s += palm(sx, sy, 24 + Rr() * 8, o);
+          else if (k === 1) s += klieg(sx, sy, o, 1);
+          else {
+            /* a star set in a dark slab, as on a walk of fame */
+            var q = function(dx, dy){ return m(sx + dx, sy + dy); }, st = "";
+            for (var j = 0; j < 10; j++){ var t = Math.PI / 5 * j - Math.PI / 2, rr = j % 2 ? 2.5 : 6; st += (j ? " L" : "M") + q(Math.cos(t) * rr * 1.25, Math.sin(t) * rr * .62 - .4); }
+            s = FO("M" + q(-11, -.4) + " L" + q(0, -6.2) + " L" + q(11, -.4) + " L" + q(0, 5.4) + " Z", sn ? "#E3ECF4" : n ? "#3B3850" : "#5A5468", 1.1) + FO(st + " Z", sn ? "#FFFFFF" : n ? "#C9837A" : "#F2917F", .8) + circ(sx, sy - .4, 1.1, GOLD[0], .5);
+          }
+          return { x: x, y: y, s: s };
+        }));
+      }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* the clapperboard: it stands in the plane y = CL.y; its top stick is hinged at its left end */
+  var CL = { a: .62, b: 1.94, y: 2.9, z: .9, lean: .2 };
+  /* points on the board: it leans back, its foot at y = CL.y */
+  function cw(d, list){ return list.map(function(q){ return [q[0], CL.y + d - q[1] * CL.lean, q[1]]; }); }
+  function clapStick(open){
+    var h = [CL.a, CL.z + .2], c = Math.cos(open * Math.PI / 180), sn = Math.sin(open * Math.PI / 180), w = CL.b - CL.a, s = "";
+    var q = function(du, dv){ return [h[0] + du * c - dv * sn, h[1] + du * sn + dv * c]; };
+    s += FO(D(cw(.01, [q(0, 0), q(w, 0), q(w, .2), q(0, .2)])), "#FFFFFF", 1.1);
+    for (var i = 0; i < 4; i++){ var a = .08 + i * .33; s += F(D(cw(.02, [q(a, .02), q(a + .16, .02), q(a + .3, .18), q(a + .14, .18)])), DARK); }
+    return s;
+  }
+  /* a film reel standing in the plane x = xc, th thick: the wound film at its rim, a flange whose holes turn, a hub */
+  function reel(xc, th, yc, zc, r, sn){
+    var back = ring("x", xc - th / 2, yc, zc, r, 20), front = ring("x", xc + th / 2, yc, zc, r, 20), s, holes = "";
+    s = FO(D2(hull(back.concat(front).map(function(q){ return P(q[0], q[1], q[2]); }))), "#3B3644", 1.3) + FO(D(front), STEEL[0], 1.1);
+    for (var i = 0; i < 5; i++){ var a = i / 5 * Math.PI * 2; holes += '<circle cx="' + f(Math.cos(a) * 5.6) / 10 + '" cy="' + f(Math.sin(a) * 5.6) / 10 + '" r=".23" fill="#59647A" stroke="' + INK + '" stroke-width=".6"/>'; }
+    s += T.spinner([xc + th / 2 + .01, yc, zc], [0, r, 0], [0, 0, r], holes);
+    var c = P(xc + th / 2 + .02, yc, zc);
+    s += circ(c[0], c[1], 1.3, GOLD[0], .7);
+    if (sn) s += L(D(ring("x", xc, yc, zc, r + .02, 6, 50, 130), true), 2, "#FFFFFF");
+    return s;
+  }
+  /* the drive-in's screen (a board in the plane y = DS.y) and its picture: a sunset over the hills, the tooth hero on one */
+  var DS = { a: .1, b: 3.5, y: 1.0, z0: 1.15, z1: 3.5, pad: .24 };
+  function feature(w, h){
+    var s = R(0, 0, w, h * .3, "#F2735E") + R(0, h * .28, w, h * .24, "#F7935A") + R(0, h * .5, w, h * .22, "#FDBA58") + R(0, h * .7, w, h * .3, "#FFE08A");
+    s += circ(w * .3, h * .76, h * .27, "#FFF6CF");
+    s += F("M0 " + f(h * .8) + " Q" + m(w * .22, h * .62) + " " + m(w * .46, h * .8) + " Q" + m(w * .66, h * .66) + " " + m(w, h * .76) + " V" + f(h) + " H0 Z", "#8A56A8");
+    s += F("M" + m(w * .4, h) + " Q" + m(w * .7, h * .5) + " " + m(w, h * .66) + " V" + f(h) + " Z", "#55367E");
+    return s;
+  }
+  function heroOn(x, y, k, fly){
+    return F("M" + m(x - 1.2 * k, y - 2.4 * k) + (fly ? " L" + m(x - 9 * k, y - 1 * k) + " L" + m(x - 7.4 * k, y + 3.6 * k) : " L" + m(x - 6.4 * k, y + 5 * k) + " L" + m(x - 1.6 * k, y + 3.4 * k)) + " Z", "#D9483B") + T.tinyTooth(x, y, k * .78, "#FFFFFF");
+  }
+  function screenArt(lit){
+    var B = DS, w = (B.b - B.a - 2 * B.pad) * 10.5, h = (B.z1 - B.z0 - 2 * B.pad) * 10.5;
+    return onWall("y", B.y + .005, B.a + B.pad, B.z1 - B.pad, feature(w, h) + heroOn(w * .76, h * .46, 1.25, false) + (lit ? "" : R(0, 0, w, h, "#FFFFFF", .22))) +
+      O(D(onY(B.y + .005, rectUV(B.a + B.pad, B.b - B.pad, B.z0 + B.pad, B.z1 - B.pad))), .9);
+  }
+  var CAR = { a: 1.15, b: 2.35, c: 2.1, d: 3.5 };
+  var yard = {
+    "directors-chair": {
+      note: "A folding canvas director's chair with a tooth on its back, and a clapperboard leaning on it", spot: [3.3, 3.45],
+      egg: { n: "The director's chair", does: "the clapperboard claps", say: "And... action! Scene one, take two minutes: Timmy brushes his teeth." }, anim: "tp-pop 1.7s",
+      move: { ".tp-clap": "tp-wiggle .5s ease-in-out 3" },
+      draw: function(o){
+        var sn = o.snow, s = ell.apply(null, P(1.9, 1.9, 0).concat([26, 10, "#1B2A3A", 0, .1])), W = [K.woodLight, K.wood, K.woodShade], q;
+        var xa = 1.3, xb = 2.9, ya = .85, yb = 2.05, zs = 1.35, za = 2.05, zt = 3.1, CAN = RED;
+        /* the back cross and the far side: its two posts and its foot rail */
+        s += rod(D([[xa, ya, .08], [xb, ya, zs]], true) + D([[xb, ya, .08], [xa, ya, zs]], true), 1.5, W[1]);
+        s += rod(D([[xa, ya, 0], [xa, ya, zt]], true) + D([[xa, yb, 0], [xa, yb, za]], true) + D([[xa, ya, .08], [xa, yb, .08]], true), 1.7, W[0]);
+        s += box(xa - .1, ya - .06, za, .2, yb - ya + .2, .08, { top: W[0], left: W[1], right: W[2] }, { sw: 1.1, si: .7 });
+        /* the canvas back between the posts, a tooth on it; the canvas seat */
+        s += FO(D(onY(ya + .02, [[xa, 2.3], [xb, 2.3], [xb, 3.02], [xa, 3.02]])), CAN.c, 1.3) + L(D(onY(ya + .03, [[xa + .1, 2.4], [xb - .1, 2.4]]), true), .7, "#FFFFFF", .5);
+        q = P((xa + xb) / 2, ya + .03, 2.66); s += T.tinyTooth(q[0], q[1] + .4, .56, "#FFFFFF");
+        s += FO(D([[xa, ya, zs], [xb, ya, zs], [xb, yb, zs], [xa, yb, zs]]), CAN.c, 1.3) + F(D([[xb - .5, ya, zs], [xb, ya, zs], [xb, yb, zs], [xb - .5, yb, zs]]), CAN.s, .7) + FO(D(onY(yb, rectUV(xa, xb, zs - .12, zs))), CAN.s, 1);
+        if (sn) s += ell.apply(null, P((xa + xb) / 2 - .1, (ya + yb) / 2, zs).concat([8, 3, "#FFFFFF", 0])) + L(D(onY(ya + .03, [[xa + .05, 3.04], [xb - .05, 3.04]]), true), 1.8, "#FFFFFF");
+        /* the near back post, the front cross, the near side and its armrest */
+        s += rod(D([[xb, ya, 0], [xb, ya, zt]], true), 1.7, W[0]);
+        s += rod(D([[xa, yb, .08], [xb, yb, zs - .12]], true) + D([[xb, yb, .08], [xa, yb, zs - .12]], true), 1.5, W[1]);
+        q = P((xa + xb) / 2, yb, (zs - .04) / 2); s += circ(q[0], q[1], 1.1, GOLD[0], .6);
+        s += rod(D([[xb, yb, 0], [xb, yb, za]], true) + D([[xb, ya, .08], [xb, yb, .08]], true), 1.7, W[0]);
+        s += box(xb - .1, ya - .06, za, .2, yb - ya + .2, .08, { top: W[0], left: W[1], right: W[2] }, { sw: 1.1, si: .7 });
+        [P(xa, ya, zt), P(xb, ya, zt)].forEach(function(t){ s += circ(t[0], t[1] - .6, 1.3, GOLD[0], .7); });
+        /* the clapperboard: the slate with its blank lines, the striped sticks, the top one lifted */
+        var C = CL, cy = C.y;
+        s += FO(D(cw(0, rectUV(C.a, C.b, .04, C.z))), DARK, 1.3);
+        s += L(D(cw(.01, [[C.a + .1, .62], [C.b - .1, .62]]), true) + D(cw(.01, [[C.a + .1, .34], [C.b - .1, .34]]), true) + D(cw(.01, [[C.a + .56, .34], [C.a + .56, .62]]), true) + D(cw(.01, [[C.a + .96, .08], [C.a + .96, .62]]), true), .7, "#FFFFFF", .85);
+        s += L(D(cw(.01, [[C.a + .16, .76], [C.a + .7, .76]]), true) + D(cw(.01, [[C.a + .9, .76], [C.b - .16, .76]]), true) + D(cw(.01, [[C.a + .14, .2], [C.a + .8, .2]]), true), 1.1, "#FFFFFF", .7);
+        s += FO(D(cw(0, rectUV(C.a, C.b, C.z, C.z + .2))), "#FFFFFF", 1.1);
+        for (var i = 0; i < 4; i++){ var a = C.a + .1 + i * .33; s += F(D(cw(.01, [[a + .14, C.z + .02], [a + .3, C.z + .02], [a + .16, C.z + .18], [a, C.z + .18]])), DARK); }
+        var hg = P(C.a, cy - (C.z + .2) * C.lean, C.z + .2);
+        s += '<g class="tp-clap" style="transform-origin:' + f(hg[0]) + "px " + f(hg[1]) + 'px">' + clapStick(17) + "</g>" + circ(hg[0] + .6, hg[1] + .2, 1.2, STEEL[1], .7);
+        return s;
+      },
+      bits: function(){
+        var q = P(CL.b, CL.y, CL.z + .55), x = q[0], y = q[1];
+        return L("M" + m(x + 1, y - 3) + " l3.4 -3.4 M" + m(x + 2.4, y) + " h4.6 M" + m(x + 1.4, y + 3) + " l3.2 2.4 M" + m(x - 4, y - 5.4) + " l-.6 -4.4", 1.3) + T.dmStar(x + 7, y - 9, 4, "#FFE27A", "") + T.dmStar(x - 8, y - 13, 2.8, "#FFFFFF", "");
+      }
+    },
+    "movie-camera": {
+      note: "An old film camera with two reels on a wooden tripod, a crank on its side, and a film can with a curl of film", spot: [3.3, 3.45],
+      egg: { n: "The movie camera", does: "its reels turn and the film rolls", say: "We're rolling! Big smile. This is what all that brushing was for." }, anim: "tp-pop 2.4s",
+      move: { ".tp-spin": "tp-spin .8s linear 3" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, s = ell.apply(null, P(1.75, 1.85, 0).concat([26, 10, "#1B2A3A", 0, .1])), W = [K.woodLight, K.wood, K.woodShade], q, i;
+        var hd = [1.75, 1.75, 1.72], BODY = { top: sn ? "#FFFFFF" : "#5F6A82", left: "#4C566C", right: "#3A4358" };
+        /* the tripod: three wooden legs with brass feet and collars */
+        [[1.75, .6], [.7, 2.3], [2.8, 2.25]].forEach(function(t){
+          var a = P(t[0], t[1], 0), b = P(hd[0], hd[1], hd[2]), mid = [a[0] + (b[0] - a[0]) * .52, a[1] + (b[1] - a[1]) * .52];
+          s += rod(T.seg(a, b), 2, W[0]) + L(T.seg([a[0] + .7, a[1]], [b[0] + .7, b[1]]), .7, W[2], .7) + circ(mid[0], mid[1], 1.5, GOLD[0], .7) + ell(a[0], a[1], 2, 1.1, GOLD[1], .8);
+        });
+        s += cyl(hd[0], hd[1], hd[2] - .1, .3, hd[2] + .14, .3, STEEL[0], STEEL[1], "#EEF2F6", { sw: 1.3, si: .8 });
+        /* the body, its lens out the front, a door and a crank on its side */
+        var bx = 1.2, by = 1.1, bz = 1.86, bw = 1.1, bd = 1.3, bh = .95;
+        s += box(bx, by, bz, bw, bd, bh, BODY);
+        s += L(D(onX(bx + bw, rectUV(by + .12, by + bd - .12, bz + .1, bz + bh - .1))), .8, "#8E98AC", .8) + L(D(onY(by + bd, rectUV(bx + .08, bx + bw - .08, bz + .08, bz + bh - .08))), .8, "#8E98AC", .8);
+        var lc = [bx + bw / 2, bz + bh / 2 - .02], l0 = ring("y", by + bd, lc[0], lc[1], .26, 16), l1 = ring("y", by + bd + .42, lc[0], lc[1], .3, 16);
+        s += FO(D2(hull(l0.concat(l1).map(function(t){ return P(t[0], t[1], t[2]); }))), "#2E3442", 1.2) + FO(D(l1), GOLD[0], 1) + FO(D(ring("y", by + bd + .43, lc[0], lc[1], .2, 14)), "#253050", .8);
+        q = P(lc[0] - .08, by + bd + .44, lc[1] + .08); s += circ(q[0], q[1], .8, "#BFE7FA");
+        q = P(bx + bw, by + .48, bz + .4);
+        s += circ(q[0], q[1], 1.4, STEEL[1], .7) + rod("M" + m(q[0], q[1]) + " l3.4 3 M" + m(q[0] + 3.4, q[1] + 3) + " l2.6 -1.2", .9, STEEL[0]) + circ(q[0] + 6.2, q[1] + 1.6, 1.3, RED.c, .7);
+        q = P(bx + bw, by + bd - .22, bz + bh - .16); s += circ(q[0], q[1], .9, n ? "#FF6A5E" : "#B5382E", .5);
+        /* the two reels on top, the film running between them */
+        var rx = bx + bw / 2, rz = bz + bh + .46;
+        s += rod(D([[rx + .15, by + .25, rz - .42], [rx + .15, by + bd - .25, rz - .42]], true), 1.2, DARK);
+        s += reel(rx, .3, by + .22, rz, .46, sn) + reel(rx, .3, by + bd - .22, rz, .46, sn);
+        /* a film can on the grass, its lid off, a curl of film out of it */
+        s += cyl(.72, 3.08, 0, .44, .15, .44, STEEL[0], STEEL[1], sn ? "#FFFFFF" : "#EEF2F6", { sw: 1.3, si: .8 });
+        q = P(.72, 3.08, .15); s += ell(q[0], q[1], 3.4, 1.9, "#3B3644", .8) + circ(q[0], q[1], .9, GOLD[0], .5);
+        var fd = "M" + m(q[0] + 3, q[1]) + " q5 -5.4 9 -1.6 q3.4 3.6 7.4 -.4";
+        s += L(fd, 3.6) + L(fd, 2.2, "#4A4458") + L(fd, .7, "#FFFFFF", .8).replace("/>", ' stroke-dasharray="1 1.5"/>');
+        return s;
+      },
+      lights: function(){ var q = P(2.3, 2.18, 2.65); return T.glowAt(q[0], q[1], 5); },
+      bits: function(){
+        var q = P(1.75, 2.86, 2.3), x = q[0], y = q[1], s = "", t = P(1.75, 1.76, 3.85);
+        s += T.dmStar(x - 4, y + 1, 6.4, "#FFF6CF", "") + T.dmStar(x - 11, y - 6, 3, "#FFFFFF", "") + T.dmStar(x - 10, y + 8, 2.6, "#FFE27A", "");
+        /* frames of film flying off the reels */
+        [[-9, -6, -14], [1, -12, 8], [11, -5, 22]].forEach(function(a){
+          s += '<g transform="translate(' + m(t[0] + a[0], t[1] + a[1]) + ") rotate(" + a[2] + ')">' + FO("M-3.4 -2.6 h6.8 v5.2 h-6.8 z", "#4A4458", .8) + R(-2, -1.5, 4, 3, "#FFF6CF") + L("M-2.8 -2 h5.6 M-2.8 2 h5.6", .5, "#FFFFFF", .9).replace("/>", ' stroke-dasharray=".8 .9"/>') + "</g>";
+        });
+        return s;
+      }
+    },
+    "drive-in-screen": {
+      note: "A drive-in: a big white screen on its steel frame showing a sunset and a tooth hero, speaker posts, and one small car parked for the show", spot: [3.35, 3.5],
+      egg: { n: "The drive-in screen", does: "the feature starts and the tooth hero flies across the screen", say: "Shh, it's starting! The hero always brushes before the big finish." }, anim: "tp-pop 2.8s",
+      move: { ".tp-hlite": "tp-tw .5s ease-in-out 5" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, B = DS, C = CAR, s = ell.apply(null, P(1.85, 1.9, 0).concat([32, 12, "#1B2A3A", 0, .1])), i, q;
+        var st = n ? ["#A9B3C4", "#7C8698", "#59647A"] : STEEL, yb = B.y - .12, posts = [.4, 1.33, 2.27, 3.2];
+        /* the frame: struts down the back, the posts and their braces under the board */
+        [.4, 3.2].forEach(function(x){ s += rod(D([[x, yb, 2.5], [x, yb - .55, 0]], true), 1.2, st[1]); });
+        posts.forEach(function(x){ s += box(x - .1, yb - .16, 0, .2, .2, .1, { top: "#E6E1EA", left: K.stone, right: K.stoneShade }, { sw: 1, si: .6 }) + rod(D([[x, yb - .06, .1], [x, yb - .06, B.z0]], true), 1.5, st[0]); });
+        var br = ""; for (i = 0; i < 3; i++) br += D([[posts[i], yb - .05, .14], [posts[i + 1], yb - .05, B.z0 - .06]], true) + D([[posts[i + 1], yb - .05, .14], [posts[i], yb - .05, B.z0 - .06]], true);
+        s += L(br, 1, st[2]) + rod(D([[.4, yb - .05, .62], [3.2, yb - .05, .62]], true), 1, st[1]);
+        /* the board and the picture on it */
+        s += box(B.a, yb, B.z0, B.b - B.a, .12, B.z1 - B.z0, { top: sn ? "#FFFFFF" : "#E3E7EB", left: "#FBF9F2", right: "#C9CFD6" });
+        s += screenArt(n);
+        /* the gravel where the cars park, a speaker post on each side */
+        if (!sn) s += ell.apply(null, P(1.8, 2.8, 0).concat([16, 7, n ? "#8E8778" : "#D9CFBA", 0, .85]));
+        var spk = function(x, y){
+          var t = P(x, y, 1.0), g = rod(T.seg(P(x, y, 0), t), 1.3, st[0]) + ell.apply(null, P(x, y, 0).concat([2.4, 1.1, st[2], .7]));
+          return g + box(x - .13, y - .1, .92, .26, .2, .34, { top: "#C9D1D9", left: "#8E98A3", right: "#6E7A88" }, { sw: 1.1, si: .7 }) + L(D(onY(y + .1, [[x - .07, 1.0], [x + .07, 1.0]]), true) + D(onY(y + .1, [[x - .07, 1.1], [x + .07, 1.1]]), true) + D(onY(y + .1, [[x - .07, 1.2], [x + .07, 1.2]]), true), .6, DARK);
+        };
+        s += spk(.6, 2.5);
+        /* the car, its back to us: the body, the cabin and its cream roof, windows, fins, tail lights, a chrome bumper */
+        var cb = n ? ["#3E9E98", "#2F8882", "#226C68"] : ["#5CCBC2", "#3DB0A8", "#2A8C86"], gl = n ? "#FFE9A8" : K.glassDay;
+        s += F(D(onY(C.d - .04, rectUV(C.a + .08, C.a + .32, 0, .24))), DARK);
+        s += box(C.a, C.c, .2, C.b - C.a, C.d - C.c, .5, { top: cb[0], left: cb[1], right: cb[2] });
+        s += FO(D([[C.a, C.d - .56, .7], [C.a, C.d, .7], [C.a, C.d, .92]]), cb[1], 1) + FO(D([[C.b, C.d - .56, .7], [C.b, C.d, .7], [C.b, C.d, .92]]), cb[2], 1);
+        [C.c + .36, C.d - .36].forEach(function(y){ s += FO(D(ring("x", C.b + .02, y, .25, .27, 14)), DARK, 1.1) + FO(D(ring("x", C.b + .03, y, .25, .11, 10)), STEEL[0], .6); });
+        var k0 = C.c + .36, k1 = C.d - .3;
+        s += box(C.a + .1, k0, .7, C.b - C.a - .2, k1 - k0, .42, { top: sn ? "#FFFFFF" : "#FBF1DC", left: cb[1], right: cb[2] }, { sw: 1.5, si: .9 });
+        s += FO(D(onY(k1, rectUV(C.a + .2, C.b - .2, .77, 1.04))), gl, .8) + FO(D(onX(C.b - .1, rectUV(k0 + .08, k0 + .38, .77, 1.04))), gl, .8) + FO(D(onX(C.b - .1, rectUV(k0 + .46, k1 - .08, .77, 1.04))), gl, .8);
+        s += rod(D(onY(C.d + .01, [[C.a + .02, .3], [C.b - .02, .3]]), true), 1.1, STEEL[0]) + FO(D(onY(C.d + .01, rectUV((C.a + C.b) / 2 - .16, (C.a + C.b) / 2 + .16, .4, .56))), "#FFFDF6", .6);
+        s += G("tp-hlite", FO(D(onY(C.d + .01, rectUV(C.a + .07, C.a + .29, .42, .58))), n ? "#FF6A5E" : "#D9483B", .7) + FO(D(onY(C.d + .01, rectUV(C.b - .29, C.b - .07, .42, .58))), n ? "#FF6A5E" : "#D9483B", .7));
+        s += L(D([[C.a + .2, C.c + .1, .71], [C.a + .2, k0 - .06, .71]], true), 1, "#FFFFFF", .5);
+        s += spk(2.95, 2.5);
+        q = P(2.95, 2.6, 1.02); var cp = P(C.b - .1, k0 + .24, .9);
+        s += L("M" + m(q[0], q[1]) + " Q" + m((q[0] + cp[0]) / 2 + 1, q[1] + 5) + " " + m(cp[0], cp[1]), .8, DARK, .8);
+        return s;
+      },
+      lights: function(o){
+        var B = DS, c = P((B.a + B.b) / 2, B.y, (B.z0 + B.z1) / 2), t = P((CAR.a + CAR.b) / 2, CAR.d, .5);
+        return circ(c[0], c[1], 26, "#FFE9A8", 0).replace("/>", ' opacity=".2"/>') + screenArt(true) + T.glowAt(t[0], t[1], 6);
+      },
+      bits: function(){
+        var B = DS, w = (B.b - B.a - 2 * B.pad) * 10.5, h = (B.z1 - B.z0 - 2 * B.pad) * 10.5, s = "";
+        /* the feature: the hero has left the hill and flies across the sky, a trail behind */
+        var fly = feature(w, h) + L("M" + m(w * .1, h * .62) + " Q" + m(w * .3, h * .2) + " " + m(w * .52, h * .3), 1.4, "#FFFFFF", .9).replace("/>", ' stroke-dasharray="2.2 1.8"/>') +
+          heroOn(w * .62, h * .3, 1.5, true) + T.dmStar(w * .84, h * .18, 2.6, "#FFFFFF", "") + T.dmStar(w * .2, h * .16, 2, "#FFF6CF", "");
+        s += onWall("y", B.y + .01, B.a + B.pad, B.z1 - B.pad, fly) + O(D(onY(B.y + .01, rectUV(B.a + B.pad, B.b - B.pad, B.z0 + B.pad, B.z1 - B.pad))), .9);
+        var a = P(B.a, B.y, B.z1), b = P(B.b, B.y, B.z1), sp = P(2.95, 2.6, 1.2);
+        s += T.dmStar(a[0] - 3, a[1] - 5, 3.6, "#FFE27A", "") + T.dmStar(b[0] + 2, b[1] - 6, 3, "#FFFFFF", "");
+        s += L("M" + m(sp[0] + 3, sp[1] - 3) + " q2.4 2.4 0 5 M" + m(sp[0] + 5.6, sp[1] - 5) + " q4 4.4 0 9", 1.2);
+        return s;
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  /* Timmy's box: 200 x 262, y from -30; his eyes at 80, 84 and 120, 84, his smile from 101 to 116, his body's edge at 110
+     runs from x 50.6 to 149.4 and its hem (HEM) round the bottom of the crown to 157 */
+  var HEM = "Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 100 157 Q80 156 65 143 Q60 132 53.4 131 Q50.4 121 50.6 110";
+  var ln = function(d, col, w, op){ return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (op ? ' opacity="' + op + '"' : "") + "/>"; };
+  var RJ = ' stroke-linejoin="round"', O14 = O2.replace("2.2", "1.4"), O3r = O3 + RJ, O4r = O4 + RJ, O2r = O2 + RJ;
+  var TW = ["#B08A5E", "#8E6A42", "#6E4F30", "#C9A678"], UR = ["#D9382E", "#B32A20", "#F06A5E"];
+  var outfits = {
+    "three-d-glasses": {
+      note: "Paper 3D glasses: a white card frame, one red lens and one cyan, his eyes showing through", noLoupes: true,
+      face: (function(){
+        var frame = "M52 66 L148 66 Q152 66 152 70 L152 91 Q152 98 145 98 L113 98 Q107 98 105 92 Q100 85 95 92 Q93 98 87 98 L55 98 Q48 98 48 91 L48 70 Q48 66 52 66 Z";
+        var lens = function(a, b){ return "M" + (a + 2) + " 72 L" + (b - 2) + " 72 Q" + b + " 72 " + b + " 74 L" + b + " 90 Q" + b + " 92 " + (b - 2) + " 92 L" + (a + 2) + " 92 Q" + a + " 92 " + a + " 90 L" + a + " 74 Q" + a + " 72 " + (a + 2) + " 72 Z"; };
+        var lL = lens(57, 94), lR = lens(106, 143);
+        return p("M49 72 L40 68 L40 80 L49 86 Z", "#EFEADC", O2r) + p("M151 72 L160 68 L160 80 L151 86 Z", "#DCD6C6", O2r) +
+          '<path d="' + lL + '" fill="#E5484D" fill-opacity=".58"/><path d="' + lR + '" fill="#22B8DC" fill-opacity=".58"/>' +
+          '<path fill-rule="evenodd" d="' + frame + " " + lL + " " + lR + '" fill="#FFFDF6" ' + O3r + "/>" +
+          ln("M62 77 l7 -3.4 M111 77 l7 -3.4", "#FFFFFF", 2.6, .85) + ln("M49 72 V86 M151 72 V86", INK, 1.2, .5) + T.tinyTooth(100, 73.4, .62, "#FFFFFF");
+      })(),
+      say: ["Whoa! It's all coming right at me. Good thing it's only plain popcorn.", "Red lens, blue lens, and not one cavity in any dimension.", "Everything pops in 3D. Even my cusps."]
+    },
+    "directors-megaphone": {
+      note: "A tweed flat cap worn backward and a megaphone in his hand",
+      face: /* the megaphone: a cone with red bands, a grip under it, held up and out */
+        '<g transform="translate(155 130) rotate(-58) scale(1.4)">' +
+        ln("M9 5 Q11 17 22 11", INK, 6) + ln("M9 5 Q11 17 22 11", "#3B3442", 2.8) +
+        p("M0 -4.4 L37 -14 Q41 0 37 14 L0 4.4 Q-2.6 0 0 -4.4 Z", "#F4ECD8", O3r) + '<path d="M0 1 L37 6 Q39 10 37 14 L0 4.4 Q-1.6 2.6 0 1 Z" fill="#DCD0B4"/>' +
+        '<path d="M26.6 -11.3 L32.4 -12.8 Q35.6 0 32.4 12.8 L26.6 11.3 Q29.4 0 26.6 -11.3 Z" fill="' + RED.c + '"/><path d="M5 -5.7 L9 -6.7 Q10.6 0 9 6.7 L5 5.7 Q6.2 0 5 -5.7 Z" fill="' + RED.c + '"/>' +
+        '<path d="M0 -4.4 L37 -14 Q41 0 37 14 L0 4.4 Q-2.6 0 0 -4.4 Z" fill="none" ' + O3r + "/>" +
+        '<ellipse cx="37.4" cy="0" rx="4.6" ry="14" fill="#8E3A30" ' + O2 + '/><ellipse cx="38.4" cy="0" rx="2.4" ry="9.6" fill="#5E241E"/>' +
+        p("M-4.4 -3.6 Q-7.4 0 -4.4 3.6 L0 4.4 Q-2.6 0 0 -4.4 Z", RED.s, O2r) + ln("M8 -8.4 L24 -12.4", "#FFFFFF", 2.2, .7) + "</g>",
+      top: '<g transform="rotate(-6 100 44)">' +
+        /* the bill, pointing back, shows past the crown; then the low wide crown in eight panels, its band and its button */
+        p("M130 27 C146 13 164 15 172 27 C162 29 152 34 146 43 Z", TW[1], O3r) + ln("M142 24 Q154 18 164 22", TW[3], 2, .7) +
+        p("M44 54 C36 32 58 10 100 8 C142 10 164 32 156 54 Q100 42 44 54 Z", TW[0]) +
+        '<path d="M100 8 C142 10 164 32 156 54 Q134 49 118 47.4 C124 32 118 16 100 8 Z" fill="' + TW[1] + '"/>' +
+        ln("M100 9 C86 20 80 34 82 47 M100 9 C114 20 120 34 118 47 M100 9 C74 14 58 30 54 51 M100 9 C126 14 142 30 146 51", INK, 1.6, .55) +
+        ln("M62 34 l4 -4 4 4 M76 24 l4 -4 4 4 M92 34 l4 -4 4 4 M110 26 l4 -4 4 4 M126 36 l4 -4 4 4 M136 24 l3 -3 3 3 M70 44 l3 -3 3 3", TW[2], 1.5, .8) +
+        '<path d="M44 54 C36 32 58 10 100 8 C142 10 164 32 156 54 Q100 42 44 54 Z" fill="none" ' + O4r + "/>" +
+        p("M44 54 Q100 42 156 54 L155 62 Q100 50 45 62 Z", TW[2], O3r) + ln("M88 50.6 Q100 49 112 50.6", TW[3], 2.4, .8) +
+        '<circle cx="100" cy="8" r="4.4" fill="' + TW[1] + '" ' + O2 + "/>" + ln("M58 36 C62 24 74 16 88 12.6", "#FFFFFF", 3, .4) + "</g>",
+      say: ["Quiet on the set! And... brush!", "Cut! That take was perfect. So is that smile.", "Places, everyone. Molars in the back, incisors up front."]
+    },
+    "usher-uniform": {
+      note: "A red pillbox hat with a chin strap, a red jacket with gold buttons and braid, and a flashlight lighting the way",
+      face: /* the flashlight's beam on the floor, the sleeves and their gold cuffs, the jacket, its collar, braid and buttons, the flashlight */
+        '<path d="M27 133 L39 135 L43 212 L1 212 Z" fill="#FFF2A8" opacity=".5"/><ellipse cx="22" cy="213" rx="21" ry="5.4" fill="#FFF8D2" opacity=".8"/>' +
+        ln("M27 133 L1 212 M39 135 L43 212", "#E8C95A", 1.2, .6) +
+        p("M57 103.4 C44 100 32.4 105.4 28.4 114.6 C25.2 122.4 31 129 38.4 125.8 C43.4 122.6 48.4 118.8 57 118.8 Z", UR[0], O3r) + p("M143 103.4 C156 100 167.6 105.4 171.6 114.6 C174.8 122.4 169 129 161.6 125.8 C156.6 122.6 151.6 118.8 143 118.8 Z", UR[1], O3r) +
+        ln("M38.8 106 Q34.4 115.4 37.6 124.4 M42.4 104.8 Q38.4 113.6 41.8 122.4", GOLD[0], 1.6) + ln("M161.2 106 Q165.6 115.4 162.4 124.4 M157.6 104.8 Q161.6 113.6 158.2 122.4", GOLD[0], 1.6) +
+        p("M50.6 110 Q100 126 149.4 110 " + HEM + " Z", UR[0], O3r) + '<path d="M118 121 Q134 118 149.4 110 Q149.6 121 146.6 131 Q140 132 135 143 Q126 151 116 155 Q121 138 118 121 Z" fill="' + UR[1] + '"/>' +
+        '<path d="M50.6 110 Q100 126 149.4 110 ' + HEM + ' Z" fill="none" ' + O3r + "/>" +
+        p("M66 113.2 Q100 126 134 113.2 L132.6 120.4 Q100 133 67.4 120.4 Z", UR[1], O2r) + ln("M67 119 Q100 131.6 133 119", GOLD[0], 1.6) +
+        p("M50.4 108 Q58 101.6 69 105.4 L67.4 113 Q59 110 53 115.4 Z", GOLD[0], O2r) + p("M149.6 108 Q142 101.6 131 105.4 L132.6 113 Q141 110 147 115.4 Z", GOLD[0], O2r) +
+        ln("M54 112 v4 M58.4 110.6 v4 M62.8 110.6 v4 M146 112 v4 M141.6 110.6 v4 M137.2 110.6 v4", GOLD[1], 1.8) +
+        (function(){
+          var s = "";
+          [[135.4, 17], [143.6, 15], [151, 11]].forEach(function(q){
+            var y = q[0], w = q[1], d = "M" + (100 - w) + " " + y + " Q100 " + (y + 3) + " " + (100 + w) + " " + y;
+            s += ln(d, INK, 3.6) + ln(d, GOLD[0], 1.8) + '<circle cx="' + (100 - w) + '" cy="' + y + '" r="2.7" fill="' + GOLD[0] + '" ' + O14.replace("1.4", "1.2") + '/><circle cx="' + (100 + w) + '" cy="' + y + '" r="2.7" fill="' + GOLD[0] + '" ' + O14.replace("1.4", "1.2") + "/>";
+          });
+          return s;
+        })() +
+        '<g transform="translate(34.6 121) rotate(99)">' + p("M-15 -3.8 H5 L8.4 -6.8 H13.6 V6.8 H8.4 L5 3.8 H-15 Q-17.4 0 -15 -3.8 Z", "#4A5368", O3r) + '<path d="M-14 1 H5.4 L8.6 3.4 V6 L5 3.8 H-15 Q-16 2.4 -14 1 Z" fill="#363E52"/>' +
+        '<ellipse cx="13.8" cy="0" rx="2.4" ry="6.8" fill="#FFF3B0" ' + O2 + "/>" + p("M-6 -5.6 h6 v2.4 h-6 z", UR[0], O14) + ln("M-11 -1.6 H2", "#8E98AC", 1.6, .8) + "</g>",
+      top: /* the chin strap first, then the pillbox: its flat top, its gold band, a loop of braid and a button on top */
+        ln("M66 46 C57 80 69 109 100 121 C131 109 143 80 134 46", INK, 4) + ln("M66 46 C57 80 69 109 100 121 C131 109 143 80 134 46", GOLD[0], 1.8) +
+        '<g transform="rotate(-7 100 40)">' +
+        p("M64 48 L67 15 Q100 6 133 15 L136 48 Q100 58 64 48 Z", UR[0]) + '<path d="M118 9.6 Q127 11.6 133 15 L136 48 Q128 52 120 53.6 Q124 30 118 9.6 Z" fill="' + UR[1] + '"/>' +
+        '<path d="M64 48 L67 15 Q100 6 133 15 L136 48 Q100 58 64 48 Z" fill="none" ' + O4r + "/>" +
+        p("M67 15 Q100 5 133 15 Q100 26 67 15 Z", UR[2], O3r) +
+        p("M64.8 38 Q100 48 135.2 38 L136 48 Q100 58 64 48 Z", GOLD[0], O3r) + ln("M65.4 43 Q100 53 134.6 43", GOLD[1], 1.5) +
+        T.tinyTooth(100, 30.4, 1.25, "#FFFFFF") +
+        '<circle cx="100" cy="14.6" r="4" fill="' + GOLD[0] + '" ' + O2 + "/>" + ln("M72 32 Q72 22 76 18", "#FFFFFF", 2.6, .45) + "</g>",
+      say: ["Right this way. Watch your step, and mind your molars.", "Shh! The feature is starting. No talking, only flossing.", "Row F, on the aisle. I'll light the way."]
+    }
+  };
+
+  return { k: "movies", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the library set: tools/figures/site/packs/library.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, D2 = T.D2, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK, U = T.U;
+  var p = T.p, O2 = T.O2, O3 = T.O3, O4 = T.O4, onY = T.onY, onX = T.onX, rectUV = T.rectUV, RX = T.RX, RY = T.RY;
+  /* book cloth: the cover seen from above, the side turned left (lit), the side turned right (in shade) */
+  var BK = {
+    red:     { t: "#EE8683", c: "#D8504D", s: "#A9383B" },
+    blue:    { t: "#7FAEE2", c: "#3F7FC4", s: "#2C5C96" },
+    green:   { t: "#86CC9C", c: "#4FA36A", s: "#357A4C" },
+    mustard: { t: "#F6D67C", c: "#E5B13A", s: "#B9861E" },
+    purple:  { t: "#B6A0E4", c: "#8A6CC8", s: "#63489C" },
+    teal:    { t: "#7FD0CE", c: "#3AA6A6", s: "#257A7C" },
+    orange:  { t: "#F8B98A", c: "#EE8A45", s: "#C0622A" },
+    pink:    { t: "#F2ABC4", c: "#E07A9E", s: "#B55478" }
+  };
+  var PG = { c: "#FFF8E7", s: "#EADFC6", l: "#CDBE9C" }, GOLD = "#F2C94C", GOLDS = "#C9971C";
+  function mix(a, b, t){ var o = "#"; for (var i = 1; i < 7; i += 2){ var x = parseInt(a.substr(i, 2), 16), y = parseInt(b.substr(i, 2), 16), v = Math.round(x + (y - x) * t).toString(16); o += v.length < 2 ? "0" + v : v; } return o; }
+  function m3(n){ return Math.round(n * 1000) / 1000; }
+  /* a drawing laid on any plane: inner is drawn in pixels round 0 0, c is that point on the yard, u points to its right
+     and v down it (unit vectors) */
+  function flat(c, u, v, inner){
+    var o = P(c[0], c[1], c[2]), a = P(c[0] + u[0] / U, c[1] + u[1] / U, c[2] + u[2] / U), b = P(c[0] + v[0] / U, c[1] + v[1] / U, c[2] + v[2] / U);
+    return '<g transform="matrix(' + [a[0] - o[0], a[1] - o[1], b[0] - o[0], b[1] - o[1], o[0], o[1]].map(m3).join(" ") + ')">' + inner + "</g>";
+  }
+  /* a little molar, drawn round 0 0, about 2r tall */
+  function toothD(r){
+    var k = r / 5.4, q = function(a, b){ return f(a * k) + " " + f((b + .45) * k); };
+    return "M" + q(-4, -3.1) + " C" + q(-4, -5.7) + " " + q(-1.3, -6) + " " + q(0, -4.7) + " C" + q(1.3, -6) + " " + q(4, -5.7) + " " + q(4, -3.1) + " C" + q(4, -.5) + " " + q(3, .7) + " " + q(2.75, 3.7) +
+      " C" + q(2.6, 5.1) + " " + q(1.2, 5.1) + " " + q(1.05, 3.7) + " L" + q(.8, 2) + " C" + q(.6, 1.2) + " " + q(-.6, 1.2) + " " + q(-.8, 2) + " L" + q(-1.05, 3.7) + " C" + q(-1.2, 5.1) + " " + q(-2.6, 5.1) + " " + q(-2.75, 3.7) + " C" + q(-3, .7) + " " + q(-4, -.5) + " " + q(-4, -3.1) + " Z";
+  }
+
+  /* ------------------------------------------------------------------ books ------------------------------------------ */
+  /* on a wall turned left (face "y": y = plane, u = x) or right (face "x": x = plane, u = y) */
+  function fq(face, plane, u0, u1, v0, v1){ return D((face === "y" ? onY : onX)(plane, rectUV(u0, u1, v0, v1))); }
+  function fl(face, plane, pts, closed){ return D((face === "y" ? onY : onX)(plane, pts), !closed); }
+  /* a book's spine: its cloth, raised bands near both ends, and a blank label, a diamond or two bars in the middle */
+  function spineFace(face, plane, u0, u1, v0, v1, col, kind){
+    var c = face === "y" ? col.c : col.s, w = u1 - u0, h = v1 - v0, um = (u0 + u1) / 2, e = Math.min(.42, w * .13), lw = Math.min(.5, w * .2);
+    var s = FO(fq(face, plane, u0, u1, v0, v1), c, 1.3), bands = w > 1.3 ? [u0 + e, u0 + e + .13, u1 - e, u1 - e - .13] : [u0 + e, u1 - e];
+    bands.forEach(function(u){ s += L(fl(face, plane, [[u, v0 + .04], [u, v1 - .04]]), 1.1, GOLD); });
+    if (kind === 1) s += FO(fq(face, plane, um - lw, um + lw, v0 + h * .24, v1 - h * .24), PG.c, .8) + L(fl(face, plane, [[um - lw * .62, v0 + h * .5], [um + lw * .62, v0 + h * .5]]), 1.2, col.s);
+    else if (kind === 2) s += FO(fl(face, plane, [[um - lw * .5, v0 + h * .5], [um, v1 - h * .2], [um + lw * .5, v0 + h * .5], [um, v0 + h * .2]], true), GOLD, .8);
+    else if (kind === 3) s += L(fl(face, plane, [[um - lw, v0 + h * .64], [um + lw, v0 + h * .64]]) + fl(face, plane, [[um - lw * .6, v0 + h * .38], [um + lw * .6, v0 + h * .38]]), 1.3, GOLD);
+    return s + L(fl(face, plane, [[u0 + .07, v1 - .07], [u1 - .07, v1 - .07]]), .8, "#FFFFFF", .35);
+  }
+  /* the page edges between a book's two covers; spineAt: which end of the face the spine's own thickness shows at */
+  function pagesFace(face, plane, u0, u1, v0, v1, col, spineAt){
+    var lit = face === "y", c = lit ? col.c : col.s, h = v1 - v0, ct = Math.min(.14, h * .16), s = F(fq(face, plane, u0, u1, v0, v1), lit ? PG.c : PG.s), i;
+    for (i = 1; i <= 3; i++) s += L(fl(face, plane, [[u0 + .04, v0 + ct + (h - 2 * ct) * i / 4], [u1 - .04, v0 + ct + (h - 2 * ct) * i / 4]]), .7, PG.l, .9);
+    s += F(fq(face, plane, u0, u1, v0, v0 + ct), c) + F(fq(face, plane, u0, u1, v1 - ct, v1), c);
+    if (spineAt === "hi") s += F(fq(face, plane, u1 - Math.min(.16, (u1 - u0) * .2), u1, v0, v1), c);
+    if (spineAt === "lo") s += F(fq(face, plane, u0, u0 + Math.min(.16, (u1 - u0) * .2), v0, v1), c);
+    return s + O(fq(face, plane, u0, u1, v0, v1), 1.3);
+  }
+  /* a book lying flat, square to the yard: sp says which wall its spine is on ("y": the one turned left) */
+  function abook(x, y, z, w, d, h, col, sp, kind){
+    var s = FO(D([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]]), col.t, 1.3);
+    if (sp === "y") s += pagesFace("x", x + w, y, y + d, z, z + h, col, "hi") + spineFace("y", y + d, x, x + w, z, z + h, col, kind);
+    else s += pagesFace("y", y + d, x, x + w, z, z + h, col, "hi") + spineFace("x", x + w, y, y + d, z, z + h, col, kind);
+    return s;
+  }
+  /* a book lying flat, turned by ang: its two walls you see are shaded by how far each turns from the light; its spine
+     is on whichever long side shows (pagesOut: its fore-edge there instead) */
+  function rbook(cx, cy, z, w, d, h, ang, col, kind, pagesOut, topDeco){
+    var ca = Math.cos(ang), sa = Math.sin(ang), hw = w / 2, hd = d / 2, i, s = "";
+    var c = [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]].map(function(q){ return [cx + q[0] * ca - q[1] * sa, cy + q[0] * sa + q[1] * ca]; });
+    var nrm = function(k){ var a = c[k], b = c[(k + 1) % 4], ex = b[0] - a[0], ey = b[1] - a[1], l = Math.sqrt(ex * ex + ey * ey); return [ey / l, -ex / l]; };
+    var n0 = nrm(0), spine = n0[0] + n0[1] > 0 ? 0 : 2;
+    for (i = 0; i < 4; i++){
+      var n = nrm(i); if (n[0] + n[1] <= .14) continue;
+      var a = c[i], b = c[(i + 1) % 4], t = Math.max(0, Math.min(1, .5 + (n[0] - n[1]) * .5)), cc = mix(col.c, col.s, t);
+      var pt = function(q, v){ return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q, z + h * v]; }, quad = function(q0, q1, v0, v1){ return D([pt(q0, v0), pt(q1, v0), pt(q1, v1), pt(q0, v1)]); };
+      if (i === spine && !pagesOut){
+        s += FO(quad(0, 1, 0, 1), cc, 1.3);
+        [.09, .15, .85, .91].forEach(function(q){ s += L(D([pt(q, .08), pt(q, .92)], true), 1.1, GOLD); });
+        if (kind === 1) s += FO(quad(.36, .64, .24, .76), mix(PG.c, PG.s, t), .8) + L(D([pt(.42, .5), pt(.58, .5)], true), 1.2, cc);
+        else if (kind === 2) s += FO(D([pt(.44, .5), pt(.5, .82), pt(.56, .5), pt(.5, .18)]), GOLD, .8);
+        else if (kind === 3) s += L(D([pt(.36, .64), pt(.64, .64)], true) + D([pt(.42, .36), pt(.58, .36)], true), 1.3, GOLD);
+        s += L(D([pt(.04, .9), pt(.96, .9)], true), .8, "#FFFFFF", .35);
+      } else {
+        s += F(quad(0, 1, 0, 1), mix(PG.c, PG.s, t));
+        [.32, .5, .68].forEach(function(v){ s += L(D([pt(.03, v), pt(.97, v)], true), .7, PG.l, .9); });
+        s += F(quad(0, 1, 0, .15), cc) + F(quad(0, 1, .85, 1), cc);
+        if (i % 2 && !pagesOut){ var near = (i + 1) % 4 === spine ? 1 : 0; s += F(quad(near ? .9 : 0, near ? 1 : .1, 0, 1), cc); }
+        s += O(quad(0, 1, 0, 1), 1.3);
+      }
+    }
+    var top = c.map(function(q){ return [q[0], q[1], z + h]; });
+    s += FO(D(top), col.t, 1.3);
+    if (topDeco){
+      var ins = function(a, b){ return [cx + a * hw * ca - b * hd * sa, cy + a * hw * sa + b * hd * ca, z + h]; };
+      s += L(D([ins(-.8, -.74), ins(.8, -.74), ins(.8, .74), ins(-.8, .74)]), .9, GOLD) + FO(D([ins(-.4, -.3), ins(.4, -.3), ins(.4, .1), ins(-.4, .1)]), PG.c, .8) + L(D([ins(-.24, -.1), ins(.24, -.1)], true), 1.1, col.s);
+    }
+    return s;
+  }
+
+  /* ------------------------------------------------------------------ the home: a house of books ---------------------- */
+  var homes = {
+    "book-house": {
+      note: "A house built of giant hardbacks laid crosswise, spines and page edges turn about, with one big book laid open and face down for a roof, a book-cover door and a chimney of stacked books",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag at the back of the roof's spine", paint: "The roof book's cover" },
+      door: [5.5, 8.6], brush: [7.55, 9.15], statue: [3.15, 9.55], spots: { door: [6.45, 10.25] }, h: 8.6,
+      eaves: [[2.3, 8.9, 3.5], [8.7, 8.9, 3.5]], foot: [2.6, 3.0, 8.4, 8.6], base: [[2.6, 8.6], [8.4, 8.6], [8.4, 3.0]], block: [2.4, 2.7, 8.8, 9.0],
+      draw: function(o){
+        var u = o.up || {}, n = o.night, snow = o.snow, s = "", lights = "", w, i;
+        var rf = (o.paint && o.paint !== "cream" && T.BOLD[o.paint]) || { c: "#C9463F", s: "#9E3232" };
+        var x0 = 2.6, x1 = 8.4, y0 = 3.0, y1 = 8.6, zw = 3.2, ch = zw / 3, xm = 5.5, ov = .3, xe = x1 + ov, xl = x0 - ov, ze = 3.6, run = xe - xm, rise = 3.3, zr = ze + rise, ry0 = y0 - ov, ry1 = y1 + ov, pt = .72;
+        var sl = function(y, t){ return [xm + t * run, y, zr - t * rise]; };
+        /* the chimney: four books stacked behind the roof's spine, the top one smoking */
+        var cz = zr - 1.65, chim = [[3.95, 4.25, .95, BK.blue, "y", 0], [3.9, 4.2, 1.05, BK.mustard, "x", 0], [3.98, 4.28, .9, BK.green, "y", 2], [3.92, 4.22, 1.0, BK.purple, "x", 0]];
+        chim.forEach(function(b, k){ s += abook(b[0], b[1], cz + k * .6, b[2], b[2], .6, b[3], b[4], b[5]); });
+        var ct = P(4.42, 4.72, cz + 2.4);
+        s += ell(ct[0], ct[1], RX(.25), RY(.25), "#3B3150", 1) + (snow ? ell(ct[0] - 2.4, ct[1] - 1.6, 4.4, 1.6, "#FFFFFF", 0) : "") + T.smoke(ct[0] + 1, ct[1] - 7);
+        /* the walls: three courses of thick books, turned crosswise course by course. A course with its spines on the
+           side wall shows the last book's page edges on the front, and the other way round */
+        var courses = [
+          { sp: "x", b: [[y0, 5.9, BK.blue, 1], [5.9, y1, BK.green, 3]] },
+          { sp: "y", b: [[x0, 4.2, BK.mustard, 2], [4.2, 6.8, BK.purple, 0], [6.8, x1, BK.red, 3]] },
+          { sp: "x", b: [[y0, 4.7, BK.orange, 2], [4.7, y1, BK.purple, 1]] }
+        ];
+        courses.forEach(function(c, k){
+          var z = k * ch, last = c.b[c.b.length - 1];
+          if (c.sp === "y"){
+            s += pagesFace("x", x1, y0, y1, z, z + ch, last[2], "hi");
+            c.b.forEach(function(b){ s += spineFace("y", y1, b[0], b[1], z, z + ch, b[2], b[3]); });
+          } else {
+            c.b.forEach(function(b){ s += spineFace("x", x1, b[0], b[1], z, z + ch, b[2], b[3]); });
+            s += pagesFace("y", y1, x0, x1, z, z + ch, last[2], "hi");
+          }
+        });
+        /* the window in the side wall, in a cream frame */
+        s += FO(fq("x", x1, 4.48, 5.92, .92, 2.28), BK.teal.c, 1.3);
+        w = T.win("x", x1, 4.62, 5.78, 1.02, 2.18, { night: n }); s += w.s; lights += w.lights;
+        /* the door: a book cover in its frame, gold corners, a round window, its spine down the hinge side and a ribbon
+           bookmark for a pull */
+        var dc = "#3B6EA8", du0 = 4.87, du1 = 6.13, dz = 2.35;
+        s += FO(fq("y", y1, du0 - .13, du1 + .13, 0, dz + .13), PG.c, 1.5) + FO(fq("y", y1, du0, du1, 0, dz), dc, 1.4) + F(fq("y", y1, du0, du0 + .17, 0, dz), "#2C5586");
+        [.5, .62, 1.75, 1.87].forEach(function(v){ s += L(fl("y", y1, [[du0 + .01, v], [du0 + .17, v]]), 1, GOLD); });
+        s += L(fl("y", y1, [[du0 + .3, .14], [du1 - .12, .14], [du1 - .12, dz - .14], [du0 + .3, dz - .14]], true), 1, GOLD);
+        [[du1, 0, -1, 1], [du1, dz, -1, -1], [du0 + .17, dz, 1, -1], [du0 + .17, 0, 1, 1]].forEach(function(q){ s += FO(fl("y", y1, [[q[0], q[1]], [q[0] + q[2] * .3, q[1]], [q[0], q[1] + q[3] * .3]], true), GOLD, .8); });
+        w = T.porthole("y", y1, 5.58, 1.66, .27, { night: n }); s += w.s; lights += w.lights;
+        s += FO(fl("y", y1 + .02, [[5.9, 1.08], [6.02, 1.08], [6.02, .48], [5.96, .58], [5.9, .48]], true), "#E5484D", .9);
+        var kn = P(5.96, y1 + .02, 1.1); s += circ(kn[0], kn[1], 1.7, GOLD, 1);
+        /* the gable under the roof: a cloth cover with a gold line and a round window */
+        var zg = zw + .4 + (x1 - xm) * rise / run, gc = BK.teal;
+        s += FO(fl("y", y1, [[x0, zw], [x1, zw], [x1, zw + .4], [xm, zg], [x0, zw + .4]], true), gc.c, 1.4);
+        s += L(fl("y", y1, [[x0 + 1.0, zw + .34], [x1 - 1.0, zw + .34], [xm, zg - 1.15]], true), 1, GOLD);
+        w = T.porthole("y", y1, xm, 4.42, .5, { night: n }); s += w.s; lights += w.lights;
+        /* the roof: the near cover of the open book, its spine along the ridge */
+        s += FO(D([sl(ry0, 0), sl(ry1, 0), sl(ry1, 1), sl(ry0, 1)]), rf.s, 1.6);
+        s += F(D([sl(ry0, 0), sl(ry1, 0), sl(ry1, .1), sl(ry0, .1)]), mix(rf.s, "#1B1030", .22)) + L(D([sl(ry0, .1), sl(ry1, .1)], true), .9, INK, .5);
+        for (i = 0; i < 6; i++){ var yb = ry0 + .5 + i * (ry1 - ry0 - 1) / 5; s += L(D([sl(yb, .005), sl(yb, .1)], true), 1.5, GOLD); }
+        s += L(D([sl(ry0 + .45, .22), sl(ry1 - .45, .22), sl(ry1 - .45, .9), sl(ry0 + .45, .9)]), 1.1, GOLD);
+        [[ry1, -1], [ry0, 1]].forEach(function(q){ s += FO(D([sl(q[0], 1), sl(q[0] + q[1] * .62, 1), sl(q[0], .82)]), GOLD, .8); });
+        /* a gold tooth pressed into the cover */
+        var len = Math.sqrt(run * run + rise * rise);
+        s += flat(sl((ry0 + ry1) / 2, .56), [0, -1, 0], [run / len, 0, -rise / len], '<path d="' + toothD(8.6) + '" fill="' + (snow ? "#E8C96A" : GOLD) + '" stroke="' + INK + '" stroke-width="1"/><path d="M-3.6 -5.4 q.6 -2 2.6 -2.2" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".8"/>');
+        /* the pages under the cover, along the eave */
+        var ev = [[xe, ry0, ze], [xe, ry1, ze], [xe - .08, ry1, ze - pt], [xe - .08, ry0, ze - pt]];
+        s += F(D(ev), PG.s);
+        [.26, .46, .66, .84].forEach(function(t){ s += L(D([[xe - .08 * t, ry0, ze - pt * t], [xe - .08 * t, ry1, ze - pt * t]], true), .7, PG.l); });
+        s += O(D(ev), 1.3);
+        if (snow){
+          var cap = [[xm, ry0, zr + .03], [xm, ry1, zr + .03]];
+          for (i = 0; i <= 6; i++){ var yy = ry1 - (ry1 - ry0) * i / 6, dd = i % 2 ? .34 : .25; cap.push(sl(yy, dd)); }
+          s += FO(D(cap), "#FFFFFF", 1.1);
+        }
+        /* the gable end of the roof: both covers and the pages under them, cut across */
+        var vee = function(d0, d1){ return fl("y", ry1, [[xl, ze - d0], [xm, zr - d0], [xe, ze - d0], [xe, ze - d1], [xm, zr - d1], [xl, ze - d1]], true); };
+        s += F(vee(0, pt), PG.c);
+        [.26, .41, .56].forEach(function(d){ s += L(fl("y", ry1, [[xl, ze - d], [xm, zr - d], [xe, ze - d]]), .7, PG.l); });
+        s += FO(vee(0, .1), snow ? "#FFFFFF" : rf.c, .9) + O(vee(0, pt), 1.5);
+        var ap = P(xm, ry1, zr - .06); s += circ(ap[0], ap[1], 2.7, mix(rf.c, "#1B1030", .25), 1.1);
+        /* a ribbon bookmark hanging from the spine */
+        s += FO(fl("y", ry1 + .03, [[xm - .15, zr - .2], [xm + .15, zr - .2], [xm + .15, zr - 1.42], [xm, zr - 1.24], [xm - .15, zr - 1.42]], true), GOLD, 1) + L(fl("y", ry1 + .03, [[xm - .05, zr - .32], [xm - .05, zr - 1.2]]), .8, "#FFF0B3", .9);
+        if (u.flag) s += T.flagOn(xm, ry0 + .5, zr - .05, 2.0);
+        if (n) lights += T.glowAt.apply(null, P(5.5, y1 + .3, 1.6).concat([12]));
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: a pop-up book valley ---------------- */
+  /* anything cut from paper: its ink edge, then the white of the cut edge inside it */
+  function paper(d, fill, rim, k){ return '<path d="' + d + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (k ? 3 : 3.8) + '"/><path d="' + d + '" fill="' + fill + '" stroke="' + (rim || "#FFFFFF") + '" stroke-width="' + (k ? 1.4 : 2) + '"/>'; }
+  function disc(x, y, r){ return "M" + f(x - r) + " " + f(y) + " a" + f(r) + " " + f(r) + " 0 1 0 " + f(2 * r) + " 0 a" + f(r) + " " + f(r) + " 0 1 0 " + f(-2 * r) + " 0 Z"; }
+  /* the stick a paper sun, moon, cloud or star stands on */
+  function stick(x, y0, y1, n){ return L("M" + f(x) + " " + f(y0) + " V" + f(y1), 3) + L("M" + f(x) + " " + f(y0) + " V" + f(y1), 1.5, n ? "#A99C86" : "#EAD9B4"); }
+  /* a sheet of paper-cut hills: the shadow it throws on the sheet behind, the sheet, its white cut edge */
+  function sheet(fn, col, rim, step){
+    var top = D2(T.trace(fn, -6, 406, step || 4), true);
+    return '<path d="' + top + '" transform="translate(0 -2.6)" fill="none" stroke="#2B2A4A" stroke-width="5" opacity=".13"/>' + F(top + " L406 300 L-6 300 Z", col) +
+      '<path d="' + top + '" transform="translate(0 1.6)" fill="none" stroke="' + rim + '" stroke-width="2.4"/>' + L(top, 1.2, INK, .6);
+  }
+  function tri(t){ t = t - Math.floor(t); return 1 - Math.abs(2 * t - 1); }
+  var FAR_A = function(x){ return 124 - 24 * tri((x + 36) / 96) - 9 * tri((x + 8) / 43); };
+  var FAR_B = function(x){ return 124 - 8 * Math.sin(x / 37 + 1) - 4 * Math.sin(x / 17 + .4); };
+  var FAR_C = function(x){ return 139 - 6 * Math.sin(x / 45 + 2.2) - 3 * Math.sin(x / 19); };
+  /* the tab a paper thing stands on */
+  function tab(x, y, w, rim){ return FO("M" + f(x - w) + " " + f(y + 2.2) + " l" + f(w * .3) + " -3.4 h" + f(w * 1.4) + " l" + f(w * .3) + " 3.4 z", rim, .9); }
+  /* a paper tree on its tab: a round one (two cut circles) or a pine (three cut triangles) */
+  function ptree(x, y, k, kind, c, rim, wood){
+    var s = tab(x, y, 4.4 * k, rim) + L("M" + f(x) + " " + f(y) + " v" + f(-10 * k), 2.2 * k + 1.6) + L("M" + f(x) + " " + f(y) + " v" + f(-10 * k), 2.2 * k, wood);
+    if (kind === "pine"){
+      [[9, -4, 12], [7.4, -11, 11], [5.6, -18, 10]].forEach(function(q, i){ s += paper("M" + f(x - q[0] * k) + " " + f(y + q[1] * k) + " L" + f(x) + " " + f(y + (q[1] - q[2]) * k) + " L" + f(x + q[0] * k) + " " + f(y + q[1] * k) + " Z", i === 1 ? c[1] : c[0], rim, 1); });
+    } else s += paper(disc(x, y - 15 * k, 8.4 * k), c[0], rim, 1) + paper(disc(x - 2 * k, y - 17.4 * k, 4.6 * k), c[1], rim, 1);
+    return s;
+  }
+  /* the pop-up castle, cut from one sheet, on its tab */
+  function castle(x, y, o){
+    var n = o.night, wall = o.snow ? "#F7F1F4" : n ? "#8D88B8" : "#FBE0CC", wall2 = o.snow ? "#E9E3EC" : n ? "#7C77A8" : "#F4CDB6", roof = o.snow ? "#FFFFFF" : n ? "#6E5E9E" : "#F08C7C", roof2 = o.snow ? "#EAF1F8" : n ? "#5C6AA6" : "#8FB6E8", rim = n ? "#C9CFE6" : "#FFFFFF", win = n ? K.lit : "#9A7E9E";
+    var s = tab(0, 0, 21, rim);
+    /* the tall tower behind, the two side towers, the keep in front */
+    s += paper("M-5 -14 V-38 H5 V-14 Z", wall2, rim, 1) + paper("M-8.4 -37 L0 -53 L8.4 -37 Z", roof, rim, 1);
+    s += L("M0 -53 V-61", 1.4) + FO("M0 -61 l8 2.6 -8 2.6 z", n ? "#C9A0C0" : "#F5B93A", .9);
+    s += paper("M-24 1 V-22 H-12 V1 Z", wall, rim, 1) + paper("M-27 -21 L-18 -38 L-9 -21 Z", roof2, rim, 1);
+    s += paper("M12 1 V-18 H24 V1 Z", wall, rim, 1) + paper("M9 -17 L18 -33 L27 -17 Z", roof2, rim, 1);
+    s += paper("M-13 1 V-17 h5 v3.6 h4 v-3.6 h8 v3.6 h4 v-3.6 h5 V1 Z", wall, rim, 1);
+    s += F("M-3.6 1 V-5.4 a3.6 3.6 0 0 1 7.2 0 V1 Z", win) + F("M-19.6 -15 h3.2 v5 h-3.2 z M16.4 -12 h3.2 v5 h-3.2 z M-1.6 -31 h3.2 v5.4 h-3.2 z", win);
+    return '<g transform="translate(' + f(x) + " " + f(y) + ') scale(.82)">' + s + "</g>";
+  }
+  /* a paper cloud on its stick, drifting with it: the kit's cloud (its egg rains), and the shadow it throws */
+  function pcloud(x, y, n){
+    var d = "M" + f(x - 18) + " " + f(y + 5) + " q-1 -9 9 -9 q3 -9 13 -7 q8 -4 13 4 q9 0 8 8 q0 4 -4 4 z";
+    return G("tp-cloud", stick(x + 1, y + 6, 156, n) + '<path d="' + d + '" transform="translate(1.6 2.8)" fill="' + (n ? "#141A40" : "#9DB7D9") + '" opacity=".45"/>') + T.cloud(x, y);
+  }
+  /* the front edge of the hill, where the land ends and the pages under it begin (hillScene's own curve) */
+  function frontY(x){
+    var q = x < 200 ? [30, 266, 112, 246, 200, 262] : [200, 262, 290, 276, 370, 252], lo = 0, hi = 1, t = .5, k;
+    for (k = 0; k < 18; k++){ t = (lo + hi) / 2; var xx = (1 - t) * (1 - t) * q[0] + 2 * (1 - t) * t * q[2] + t * t * q[4]; if (xx < x) lo = t; else hi = t; }
+    return (1 - t) * (1 - t) * q[1] + 2 * (1 - t) * t * q[3] + t * t * q[5];
+  }
+  function frontD(dy){ return "M30 " + f(266 + dy) + " Q112 " + f(246 + dy) + " 200 " + f(262 + dy) + " Q290 " + f(276 + dy) + " 370 " + f(252 + dy); }
+  var GREEN = function(o){ return o.snow ? ["#F4F8FB", "#D3E0EC"] : o.night ? ["#4E9A72", "#3C8060"] : ["#7CCB7E", "#A9E08E"]; };
+  var scenes = {
+    "popup-valley": T.hillScene({
+      note: "The land as a pop-up storybook: paper-cut hills in layers, a castle and trees on their tabs, the sun and the clouds on sticks, and the pages of the book under it all",
+      path: "stones", lamp: "lantern", skirt: "grass", grade: ["#FFE9CC", .05],
+      tree: function(b, o){
+        var n = o.night, rim = n ? "#C9CFE6" : "#FFFFFF", c = GREEN(o), x = b[0], y = b[1];
+        var s = tab(x, y, 8, rim) + paper("M" + f(x - 2.6) + " " + f(y) + " L" + f(x - 1.8) + " " + f(y - 24) + " h3.6 L" + f(x + 2.6) + " " + f(y) + " Z", n ? "#8A7458" : "#C99A6A", rim, 1);
+        s += paper(disc(x - 9, y - 30, 11), c[0], rim) + paper(disc(x + 9, y - 28, 10), c[0], rim) + paper(disc(x, y - 40, 12.5), mix(c[0], c[1], .5), rim) + paper(disc(x - 3, y - 43, 6), c[1], rim, 1);
+        return { s: s, bits: G("tp-drop", paper("M" + f(x + 8) + " " + f(y - 26) + " q5 -4 8 1 q-5 4 -8 -1 z", c[1], rim, 1)) };
+      },
+      ground: function(o){ return o.snow ? ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"] : o.night ? ["#5E9C7A", "#538E6E", "#477E62", "#386A52"] : ["#BCE5A2", "#ACDB94", "#99CF86", "#74B26A"]; },
+      sky: function(o){
+        var n = o.night, s;
+        if (n){
+          s = T.bands(["#1E2152", "#272B62", "#313672", "#3C4282", "#474E90"], 0, 150) + T.starField(53, 18, 96);
+          [[156, 30, 6.4], [238, 50, 5], [300, 26, 5.6]].forEach(function(q){ s += stick(q[0], q[1], 156, true) + G("tp-twinkle", T.star5(q[0], q[1], q[2], "#FFE9A0")); });
+          return s + stick(92, 44, 156, true) + paper(disc(92, 42, 19.5), "#2A3070", "#C9CFE6") + T.moon(90, 42);
+        }
+        s = T.bands(["#CDE6F8", "#D8ECF6", "#E4F1F3", "#F0F4EA", "#FAF3DE"], 0, 150);
+        s += stick(80, 44, 156) + paper(disc(80, 40, 23.5), "#FFF5D2") + T.sun(80, 40);
+        return s + pcloud(286, 26) + pcloud(176, 20);
+      },
+      far: function(o){
+        var n = o.night, sn = o.snow, rim = n ? "#C9CFE6" : "#FFFFFF", wood = n ? "#8A7458" : "#C99A6A", s = "";
+        var cA = sn ? "#E4ECF6" : n ? "#474E8C" : "#C2C6F0", cB = sn ? "#F0F5FA" : n ? "#3C7682" : "#A9E0CC", cC = sn ? "#FFFFFF" : n ? "#3E7E68" : "#A2D99C";
+        var tc = GREEN(o), pc = sn ? ["#EEF4FA", "#D3E0EC"] : n ? ["#3F8A78", "#33756A"] : ["#5DBFA0", "#88D6B4"];
+        /* the far peaks, cut in zigzags */
+        s += sheet(FAR_A, cA, rim, 2);
+        /* the castle and the far trees stand on the second sheet, their tabs showing */
+        s += sheet(FAR_B, cB, rim);
+        s += castle(320, FAR_B(320) + 3, o);
+        s += ptree(62, FAR_B(62) + 3, .82, "round", tc, rim, wood) + ptree(88, FAR_B(88) + 4, .9, "pine", pc, rim, wood) + ptree(112, FAR_B(112) + 3, .7, "round", tc, rim, wood) + ptree(276, FAR_B(276) + 4, .74, "pine", pc, rim, wood);
+        /* the near sheet, a tree on each end of it */
+        s += sheet(FAR_C, cC, rim);
+        s += ptree(46, FAR_C(46) + 3, .9, "pine", pc, rim, wood) + ptree(358, FAR_C(358) + 3, .86, "round", tc, rim, wood);
+        return s;
+      },
+      landExtra: function(o){
+        var n = o.night, sn = o.snow, rim = n ? "#C9CFE6" : "#FFFFFF", pg = n ? ["#B9B4A6", "#8E897C"] : sn ? ["#FFFFFF", "#C9D6E2"] : [PG.c, PG.l], s = "";
+        /* the hill's own cut edge */
+        s += '<path d="' + D2(T.trace(T.HILL_TOP, 30, 370), true) + '" transform="translate(0 2.3)" fill="none" stroke="' + rim + '" stroke-width="2.2" opacity=".95"/>';
+        /* under the land's front edge, the pages of the book it stands on */
+        s += F(frontD(0) + " V300 H30 Z", pg[0]);
+        [5, 10, 15, 20, 25].forEach(function(d){ s += L(frontD(d), .8, pg[1]); });
+        s += '<path d="' + frontD(-1.4) + '" fill="none" stroke="' + rim + '" stroke-width="2.4"/>' + L(frontD(0), 1.3);
+        /* a pull tab in its slot, an arrow on it */
+        s += L("M296 250 l26 -6.4", 2.6, INK, .75) + FO("M300 250.6 l18 -4.4 l2.4 9.6 q-8 5.4 -17 3.2 z", rim, 1.1) + F("M306 254.4 l7 -1.7 -2.4 -2 M313 252.7 l-1.2 3", "none") + L("M305.6 254.6 l7.4 -1.8 M310.4 250.6 l2.6 2.2 l-1.3 3.1", 1.3, "#E5484D");
+        return s;
+      },
+      flat: function(o, on){
+        if (o.snow) return "";
+        var n = o.night, rim = n ? "#C9CFE6" : "#FFFFFF", ok = function(sx, sy, x, y){ return on(sx, sy, x, y) && sy < frontY(sx) - 5; };
+        var s = T.scatter(181, 22, ok, function(sx, sy){ return T.tuft(sx, sy, n ? "#3F7A58" : "#7FBE6E", .8); }).join("");
+        /* paper flowers pressed flat, and folds in the sheet */
+        s += T.scatter(182, 12, ok, function(sx, sy, i){ return circ(sx, sy - 1.6, 2.6, rim, .8) + circ(sx, sy - 1.6, 1.3, n ? ["#9A8FC0", "#C9A0B0", "#C9B98A"][i % 3] : ["#F58FB0", "#F5B93A", "#9B8CE8"][i % 3]); }).join("");
+        return s + '<path d="M60 212 l34 -9 M286 226 l40 -7 M120 252 l30 -6" fill="none" stroke="' + rim + '" stroke-width="1.2" stroke-dasharray="3 3" opacity=".8"/>';
+      },
+      props: function(o, on){
+        var n = o.night, sn = o.snow, rim = n ? "#C9CFE6" : "#FFFFFF", wood = n ? "#8A7458" : "#C99A6A", tc = GREEN(o), pc = sn ? ["#EEF4FA", "#D3E0EC"] : n ? ["#3F8A78", "#33756A"] : ["#5DBFA0", "#88D6B4"];
+        return T.scatter(183, 11, on, function(sx, sy, i, R, x, y){
+          var s = "", k = i % 5;
+          if (sy > frontY(sx) - 7) return { x: x, y: y, s: "" };
+          if (k === 0) s = ptree(sx, sy, 1.15, "pine", pc, rim, wood);
+          else if (k === 1) s = ptree(sx, sy, 1, "round", tc, rim, wood);
+          else if (k === 2){
+            /* three paper flowers on one tab */
+            s = tab(sx, sy, 6, rim);
+            [[-5, 9, "#F58FB0"], [0, 13, "#F5B93A"], [5, 8, "#9B8CE8"]].forEach(function(q){ s += L("M" + f(sx + q[0]) + " " + f(sy) + " v" + f(-q[1]), 1.4, n ? "#3F7A58" : "#5DA45A") + paper(disc(sx + q[0], sy - q[1], 3.2), sn ? "#FFFFFF" : n ? "#9A8FC0" : q[2], rim, 1) + circ(sx + q[0], sy - q[1], 1.1, n ? "#C9B98A" : "#FFF3C4"); });
+          } else if (k === 3){
+            /* a paper bush, scalloped */
+            s = tab(sx, sy, 7, rim) + paper("M" + f(sx - 9) + " " + f(sy) + " q-2 -7 4 -8 q1 -6 7 -4 q5 -3 7 3 q5 2 2 9 z", tc[0], rim, 1) + L("M" + f(sx - 3) + " " + f(sy - 6) + " q2 -2 4 0 M" + f(sx + 2) + " " + f(sy - 3) + " q2 -2 4 0", 1, tc[1]);
+          } else {
+            /* a paper rabbit on its tab */
+            var c = n ? "#B9B4C6" : "#FFF4E2";
+            s = tab(sx, sy, 6, rim) + paper("M" + f(sx - 6) + " " + f(sy) + " q-1 -7 4 -8 q-1 -3 0 -5 q-2 -6 0 -8 q3 1 2.6 7 q1.4 -6 4 -6.6 q2 3 -1.4 8 q4 2 3 6 q-1.4 2 -4 2 q2 3 .4 4.6 z", c, rim, 1) + circ(sx + 3.6, sy - 12.4, .8, INK) + circ(sx - 5.4, sy - 2.4, 1.7, rim, .7);
+          }
+          return { x: x, y: y, s: s };
+        });
+      },
+      fg: function(o){ return o.night ? T.firefly(96, 204, .4) + T.firefly(310, 216, 1.5) + T.firefly(258, 180, 2.6) : ""; }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* the reading nook: where its parts sit */
+  var CH = { x: .6, y: .7, w: 1.9, zs: .14, lamp: [3.02, .82], lz: [2.72, 3.32], stack: [.32, 2.62], seat: .86 };
+  function lampShade(night){
+    var q = CH.lamp;
+    return cyl(q[0], q[1], CH.lz[0], .54, CH.lz[1], .32, night ? K.lit : "#FFE7AE", night ? "#FFD05A" : "#EFC876", night ? K.litHot : "#FFF3D2", { sw: 1.5, si: 1 });
+  }
+  /* the globe: its middle on the picture, its radius, its tilt */
+  var GL = { z: 2.32, r: 15.5, tilt: 23.5 };
+  /* the tower of books, bottom to top: length, depth, height, cloth, what's on the spine, fore-edge out */
+  var TW = [[2.5, 1.75, .5, "red", 1], [2.35, 1.7, .42, "mustard", 2], [2.3, 1.6, .46, "blue", 3], [2.15, 1.6, .4, "green", 1], [2.1, 1.5, .46, "purple", 2, 1],
+    [2.0, 1.5, .38, "orange", 3], [1.9, 1.4, .42, "teal", 1], [1.8, 1.35, .4, "pink", 2], [1.7, 1.3, .42, "blue", 1], [1.55, 1.2, .38, "mustard", 3]];
+  var TWA = [-30, -16, -2, 12, 25, 36, 55, 67, 80, 93];
+  function towerAt(i){ var z = 0; for (var k = 0; k < i; k++) z += TW[k][2]; return { x: 1.62 + .05 * i + Math.sin(i * 2.1) * .03, y: 1.85 - .05 * i + Math.cos(i * 1.7) * .03, z: z, a: TWA[i] * Math.PI / 180 }; }
+  function owl(x, y, night, snow){
+    var b = ["#A9764A", "#855A36", "#F5E6C8"], s = "";
+    s += L("M" + f(x - 3) + " " + f(y) + " v2 M" + f(x + 3) + " " + f(y) + " v2", 1.6, "#F59A3E");
+    s += FO("M" + f(x - 7) + " " + f(y - 12.6) + " l-1.4 -5.4 l4.6 2.4 z M" + f(x + 7) + " " + f(y - 12.6) + " l1.4 -5.4 l-4.6 2.4 z", b[1], 1.1);
+    s += FO("M" + f(x - 7.4) + " " + f(y - 6) + " C" + f(x - 8.4) + " " + f(y - 13) + " " + f(x - 4.6) + " " + f(y - 16.4) + " " + f(x) + " " + f(y - 16.4) + " C" + f(x + 4.6) + " " + f(y - 16.4) + " " + f(x + 8.4) + " " + f(y - 13) + " " + f(x + 7.4) + " " + f(y - 6) + " C" + f(x + 7) + " " + f(y - 1) + " " + f(x + 3.6) + " " + f(y + .6) + " " + f(x) + " " + f(y + .6) + " C" + f(x - 3.6) + " " + f(y + .6) + " " + f(x - 7) + " " + f(y - 1) + " " + f(x - 7.4) + " " + f(y - 6) + " Z", b[0], 1.4);
+    s += F("M" + f(x - 4.2) + " " + f(y - 5.6) + " q4.2 -3 8.4 0 q.4 4.6 -4.2 5.4 q-4.6 -.8 -4.2 -5.4 z", b[2]) + L("M" + f(x - 2) + " " + f(y - 3.4) + " l1 1 1 -1 M" + f(x) + " " + f(y - 1.6) + " l1 1 1 -1", .8, b[1]);
+    s += F("M" + f(x + 4.6) + " " + f(y - 15) + " C" + f(x + 8) + " " + f(y - 12.6) + " " + f(x + 8) + " " + f(y - 4) + " " + f(x + 5) + " " + f(y - .4) + " C" + f(x + 6) + " " + f(y - 5) + " " + f(x + 6) + " " + f(y - 10) + " " + f(x + 4.6) + " " + f(y - 15) + " Z", b[1], .7);
+    s += circ(x - 3.3, y - 10.4, 3.5, "#FFFDF6", 1.1) + circ(x + 3.3, y - 10.4, 3.5, "#FFFDF6", 1.1) + circ(x - 3.1, y - 10.2, 1.9, night ? K.litHot : "#F5B93A", .6) + circ(x + 3.1, y - 10.2, 1.9, night ? K.litHot : "#F5B93A", .6) + circ(x - 3, y - 10.1, 1, INK) + circ(x + 3.2, y - 10.1, 1, INK);
+    s += FO("M" + f(x - 1.3) + " " + f(y - 8.6) + " h2.6 l-1.3 2.6 z", "#F59A3E", .7);
+    /* a mortarboard: this owl has graduated */
+    s += FO("M" + f(x - 8.6) + " " + f(y - 17.4) + " L" + f(x) + " " + f(y - 20.6) + " L" + f(x + 8.6) + " " + f(y - 17.4) + " L" + f(x) + " " + f(y - 14.4) + " Z", snow ? "#FFFFFF" : "#2E3350", 1.1) + L("M" + f(x) + " " + f(y - 17.4) + " L" + f(x + 7) + " " + f(y - 16.4) + " v3.6", 1, GOLD) + circ(x + 7, y - 12.4, 1.1, GOLD, .6);
+    return s;
+  }
+  var yard = {
+    "reading-chair": {
+      note: "A plump red wingback armchair with a book left open on its seat, a floor lamp with a warm shade, a stack of books and a mug of tea, no sugar", spot: [3.35, 3.4],
+      egg: { n: "The reading nook", does: "the lamp clicks on and a page turns", say: "One more chapter, then bed. I said that three chapters ago." }, anim: "tp-pop 2.6s",
+      draw: function(o){
+        var n = o.night, x = CH.x, y = CH.y, w = CH.w, zs = CH.zs, s = ell.apply(null, P(1.8, 1.95, 0).concat([31, 11, "#1B2A3A", 0, .12]));
+        var c = { top: "#EE8E86", left: "#D8504D", right: "#A9383B" }, cu = { top: "#F6ADA4", left: "#E46E66", right: "#B8443F" }, ft = { top: "#8A5A3A", left: "#8A5A3A", right: "#6B4128" }, bo = { sw: 1.5, si: 1 };
+        /* its four feet */
+        [[x + .06, y + .06], [x + w - .26, y + .06], [x + .06, 2.06], [x + w - .26, 2.06]].forEach(function(q){ s += box(q[0], q[1], 0, .2, .2, zs, ft, { sw: 1.2, si: .8 }); });
+        /* the back, arched on top: its side, the arch seen from behind it (its top), its buttoned front */
+        var xc = x + w / 2, arch = function(){ var a = [[x, zs], [x + w, zs], [x + w, 2.0]], i; for (i = 1; i < 12; i++){ var t = Math.PI * i / 12; a.push([xc + Math.cos(t) * w / 2, 2.0 + Math.sin(t) * .56]); } a.push([x, 2.0]); return a; }();
+        s += FO(fq("x", x + w, y, y + .36, zs, 2.0), c.right, 1.5) + FO(D(onY(y, arch)), c.top, 1.5) + FO(D(onY(y + .36, arch)), c.left, 1.5);
+        s += L(D(onY(y + .36, arch.slice(2).map(function(q){ return [xc + (q[0] - xc) * .82, q[1] > 2.0 ? 2.0 + (q[1] - 2.0) * .72 : 1.02]; })), true), 1, c.right, .9);
+        [[xc - .46, 1.5], [xc + .46, 1.5], [xc, 1.95], [xc - .46, 2.2], [xc + .46, 2.2]].forEach(function(q){ var b = P(q[0], y + .36, q[1]); s += circ(b[0], b[1], 1.3, c.right, .7); });
+        /* the left arm and its wing, the seat and its cushion, the right arm and its wing */
+        var arm = function(ax){
+          var r = box(ax, y + .36, zs, .38, 1.3, .9, c, bo), q = P(ax + .19, y + 1.66, zs + .86);
+          return r + circ(q[0], q[1], 3.3, c.top, 1.3) + L("M" + f(q[0] - 1.2) + " " + f(q[1]) + " a1.2 1.2 0 1 1 1.2 1.2", .9, c.right);
+        };
+        var wing = function(ax){ return box(ax, y + .36, zs + .9, .2, .46, 1.0, c, { sw: 1.4, si: .9 }) + FO(D([[ax, y + .82, zs + .9], [ax + .2, y + .82, zs + .9], [ax + .2, y + .82, zs + 1.9], [ax, y + .82, zs + 1.9]]), c.left, 1.2); };
+        s += arm(x) + wing(x);
+        s += box(x + .38, y + .36, zs, w - .76, 1.3, .5, c, bo) + box(x + .4, y + .4, zs + .5, w - .8, 1.34, .22, cu, bo);
+        /* the book left open on the cushion */
+        var z = CH.seat, bk = function(a, b){ return [a, b, z]; };
+        s += FO(D([bk(1.02, 1.5), bk(2.08, 1.5), bk(2.08, 2.12), bk(1.02, 2.12)]), BK.blue.c, 1) + FO(D([bk(1.07, 1.53), bk(2.03, 1.53), bk(2.03, 2.07), bk(1.07, 2.07)]), PG.c, .8);
+        s += L(D([bk(1.55, 1.53), bk(1.55, 2.07)], true), 1) + L(D([bk(1.16, 1.68), bk(1.46, 1.68)], true) + D([bk(1.16, 1.84), bk(1.46, 1.84)], true) + D([bk(1.64, 1.68), bk(1.94, 1.68)], true) + D([bk(1.64, 1.84), bk(1.94, 1.84)], true) + D([bk(1.64, 1.98), bk(1.84, 1.98)], true), .9, PG.l);
+        s += arm(x + w - .38) + wing(x + w - .2);
+        if (o.snow){ var st = P(xc, y + .18, 2.58); s += ell(st[0], st[1], 9, 2.4, "#FFFFFF", 0); }
+        /* the floor lamp: a brass foot and stem, the shade, a pull chain */
+        var lq = CH.lamp, l0 = P(lq[0], lq[1], .1), l1 = P(lq[0], lq[1], CH.lz[0] + .1), sh = P(lq[0], lq[1], CH.lz[0]);
+        s += cyl(lq[0], lq[1], 0, .34, .1, .3, GOLD, GOLDS, "#FFE9A0", { sw: 1.4, si: .9 }) + L(T.seg(l0, l1), 3.6) + L(T.seg(l0, l1), 1.9, GOLD) + lampShade(n);
+        s += L("M" + f(sh[0] - RX(.54) + 1) + " " + f(sh[1] + 2.6) + " q" + f(RX(.54) - 1) + " 4.4 " + f(2 * RX(.54) - 2) + " 0", 1.2, GOLDS) + L("M" + f(sh[0] + 3) + " " + f(sh[1] + 4) + " v5.4", 1, INK, .8) + circ(sh[0] + 3, sh[1] + 10, 1.2, GOLD, .7);
+        if (o.snow){ var lt = P(lq[0], lq[1], CH.lz[1]); s += ell(lt[0], lt[1] - .6, RX(.3), RY(.3), "#FFFFFF", 0); }
+        /* a stack of books by the arm, and the tea on top of it */
+        var sx = CH.stack[0], sy = CH.stack[1];
+        s += abook(sx, sy, 0, .95, .68, .2, BK.green, "y", 0) + abook(sx + .08, sy + .04, .2, .84, .62, .18, BK.mustard, "y", 0) + abook(sx + .02, sy + .02, .38, .78, .6, .2, BK.purple, "x", 0);
+        var mq = [sx + .42, sy + .32], m0 = P(mq[0], mq[1], .58), m1 = P(mq[0], mq[1], .86);
+        s += L("M" + f(m0[0] + 2) + " " + f(m0[1] - 2.4) + " q3.4 0 3.2 2.2 q-.2 1.8 -3 1.6", 2.6) + L("M" + f(m0[0] + 2) + " " + f(m0[1] - 2.4) + " q3.4 0 3.2 2.2 q-.2 1.8 -3 1.6", 1.1, "#FFFDF6");
+        s += cyl(mq[0], mq[1], .58, .15, .86, .16, "#FFFDF6", "#DDD6C8", "#FFFDF6", { sw: 1.3, si: .9 }) + ell(m1[0], m1[1], RX(.115), RY(.115), "#C98A4A", .7) + L("M" + f(m0[0] - 1.9) + " " + f(m0[1] - 1.2) + " q1.8 1.3 3.8 0", 1.1, BK.teal.c);
+        if (!o.snow) s += G("tp-steam", L("M" + f(m1[0] - 1) + " " + f(m1[1] - 2) + " q-1.6 -2.4 0 -4.6 q1.6 -2.2 0 -4.4", 1.2, "#FFFFFF", .9) + L("M" + f(m1[0] + 1.4) + " " + f(m1[1] - 3) + " q1.4 -2 0 -4 q-1.4 -2 0 -3.6", 1.1, "#FFFFFF", .8));
+        return s;
+      },
+      lights: function(){
+        var q = CH.lamp, a = P(q[0], q[1], (CH.lz[0] + CH.lz[1]) / 2), b = P(1.7, 1.8, CH.seat);
+        return T.glowAt(a[0], a[1], 15) + ell(b[0], b[1], 21, 9, K.glow, 0, .2) + lampShade(true);
+      },
+      bits: function(){
+        var q = CH.lamp, a = P(q[0], q[1], CH.lz[0]), b = P(1.55, 1.8, CH.seat), s = "";
+        /* the lamp's light falls on the chair, and a page lifts and turns */
+        s += F("M" + f(a[0] - RX(.5)) + " " + f(a[1]) + " L" + f(b[0] - 18) + " " + f(b[1] + 3) + " Q" + f(b[0]) + " " + f(b[1] + 11) + " " + f(b[0] + 16) + " " + f(b[1] - 3) + " L" + f(a[0] + RX(.5)) + " " + f(a[1]) + " Z", "#FFE9A0", .34);
+        s += FO("M" + f(b[0]) + " " + f(b[1]) + " q-2 -9 5 -12 q4.6 5 2.4 11.6 z", PG.c, .9) + L("M" + f(b[0] + 2) + " " + f(b[1] - 3) + " q.6 -3.6 3 -5.6", .8, PG.l);
+        return s + T.dmStar(a[0] - 13, a[1] + 1, 3.2, "#FFF3C4", "") + T.dmStar(a[0] + 12, a[1] - 9, 2.6, "#FFFFFF", "") + T.dmStar(b[0] - 12, b[1] - 15, 2.4, "#FFF3C4", "");
+      }
+    },
+    "globe": {
+      note: "A big desk globe leaning on its axis in a brass meridian ring, green and sandy lands on a blue sea, standing on a round rug", spot: [3.35, 3.4],
+      egg: { n: "The globe", does: "it spins", say: "Round and round. Wherever it stops, somebody there is studying too." }, anim: "tp-pop 2s",
+      move: { ".tp-spin": "tp-spin .5s linear 4" },
+      draw: function(o){
+        var n = o.night, g = P(1.8, 1.8, 0), cx = g[0], gy = g[1], c = P(1.8, 1.8, GL.z), cy = c[1], R = GL.r, Rr = R + 3.4, a = GL.tilt * Math.PI / 180, sa = Math.sin(a), ca = Math.cos(a), s = "", i;
+        /* the rug: a red field in a cream band, a ring of diamonds, fringe at both ends */
+        for (i = -5; i <= 5; i++){ var fy = i * 1.9; s += L("M" + f(cx - RX(1.66) * Math.sqrt(1 - Math.pow(fy / RY(1.66) / 1.05, 2)) + 1) + " " + f(gy + fy) + " h-4.4 M" + f(cx + RX(1.66) * Math.sqrt(1 - Math.pow(fy / RY(1.66) / 1.05, 2)) - 1) + " " + f(gy + fy) + " h4.4", 1.1, "#EAD9B4"); }
+        s += ell(cx, gy, RX(1.66), RY(1.66), "#A9383B", 1.5) + ell(cx, gy, RX(1.44), RY(1.44), "#F3E3C0", .8) + ell(cx, gy, RX(1.3), RY(1.3), "#D8504D", .8) + ell(cx, gy, RX(.86), RY(.86), "#3F7FC4", .8) + ell(cx, gy, RX(.74), RY(.74), "#D8504D", 0);
+        for (i = 0; i < 10; i++){ var t = i / 10 * Math.PI * 2, dx = cx + Math.cos(t) * RX(1.08), dy = gy + Math.sin(t) * RY(1.08); s += F("M" + f(dx - 2.4) + " " + f(dy) + " l2.4 -1.5 2.4 1.5 -2.4 1.5 z", i % 2 ? GOLD : "#F3E3C0"); }
+        if (o.snow) s += ell(cx - 8, gy - 3, 7, 2.4, "#FFFFFF", 0) + ell(cx + 10, gy + 4, 6, 2, "#FFFFFF", 0);
+        s += ell(cx + 2, gy + 1, 12, 4.4, "#1B2A3A", 0, .2);
+        /* the brass stand: a stepped foot and a turned stem */
+        s += cyl(1.8, 1.8, 0, .7, .13, .64, GOLD, GOLDS, "#FFE9A0", { sw: 1.5, si: 1 }) + cyl(1.8, 1.8, .13, .36, .26, .22, GOLD, GOLDS, "#FFE9A0", { sw: 1.4, si: .9 });
+        s += cyl(1.8, 1.8, .26, .1, .5, .14, GOLD, GOLDS, GOLD, { sw: 1.3, si: .9, open: true }) + cyl(1.8, 1.8, .5, .14, GL.z - Rr / U + .1, .08, GOLD, GOLDS, GOLD, { sw: 1.3, si: .9, open: true });
+        /* the meridian ring: half a circle from pole to pole, round the low side, held where it meets the stem */
+        var np = [cx + sa * Rr, cy - ca * Rr], sp = [cx - sa * Rr, cy + ca * Rr], ring = "M" + f(np[0]) + " " + f(np[1]) + " A" + f(Rr) + " " + f(Rr) + " 0 0 1 " + f(sp[0]) + " " + f(sp[1]);
+        s += L(ring, 5.4) + L(ring, 3, GOLD) + L("M" + f(cx + Rr * .92) + " " + f(cy - Rr * .36) + " A" + f(Rr) + " " + f(Rr) + " 0 0 1 " + f(cx + Rr * .7) + " " + f(cy + Rr * .7), 1, "#FFF0B3", .9);
+        s += circ(cx, cy + Rr, 3, GOLD, 1.2);
+        /* the globe: the sea and its lands turn together; the shine and the shade stay put */
+        var land = n ? "#6FB08A" : "#7CC46A", sand = n ? "#C9B77E" : "#EAD48A", sea = n ? "#4E9CCB" : "#6CC4EE";
+        var lands = '<circle cx="0" cy="0" r="' + R + '" fill="' + sea + '"/>' +
+          '<path d="M-10.4 -7.4 q2.4 -3.6 6.4 -3 q2.6 1.2 1 3.8 q-2 1.6 -1.4 3.6 q2.6 2.4 1.8 5.6 q-1 3.6 -3.4 5.2 q-1.6 -2 -1.6 -4.6 q-2.6 -2.2 -2.8 -5 q-1.6 -3 0 -5.6 z" fill="' + land + '" stroke="' + INK + '" stroke-width=".9"/>' +
+          '<path d="M2.2 -9.6 q3.6 -2.2 7 .2 q2.4 2.6 .6 5 q-2.4 .8 -2.2 3.4 q1.4 3.6 -.6 6.6 q-2.2 1.6 -3.2 -1.4 q-.2 -3 -2.6 -4.6 q-2 -2.6 -.8 -5.6 q.4 -2.4 1.8 -3.6 z" fill="' + sand + '" stroke="' + INK + '" stroke-width=".9"/>' +
+          '<path d="M8.6 6.4 q2.6 -1 3.4 1.2 q-.6 2.4 -3 2 q-1.6 -1.4 -.4 -3.2 z" fill="' + land + '" stroke="' + INK + '" stroke-width=".8"/>' +
+          '<path d="M-5 -13.6 q5 -1.8 10 0 q-5 1.6 -10 0 z" fill="#FFFFFF" stroke="' + INK + '" stroke-width=".7"/><path d="M-3.6 13.8 q3.6 1.2 7.2 0 q-3.6 -1.4 -7.2 0 z" fill="#FFFFFF" stroke="' + INK + '" stroke-width=".7"/>';
+        s += '<g transform="translate(' + f(cx) + " " + f(cy) + ") rotate(" + GL.tilt + ')"><g class="tp-spin">' + lands + "</g>" +
+          '<path d="M' + (-R) + " 0 A" + R + " " + f(R * .3) + " 0 0 0 " + R + " 0 M" + f(-R * .86) + " " + f(-R * .5) + " A" + f(R * .86) + " " + f(R * .24) + " 0 0 0 " + f(R * .86) + " " + f(-R * .5) + " M" + f(-R * .86) + " " + f(R * .5) + " A" + f(R * .86) + " " + f(R * .24) + " 0 0 0 " + f(R * .86) + " " + f(R * .5) + '" fill="none" stroke="#FFFFFF" stroke-width=".8" opacity=".5"/></g>';
+        s += F("M" + f(cx + R * .34) + " " + f(cy - R * .94) + " A" + R + " " + R + " 0 0 1 " + f(cx - R * .5) + " " + f(cy + R * .866) + " A" + f(R * 1.25) + " " + f(R * 1.25) + " 0 0 0 " + f(cx + R * .34) + " " + f(cy - R * .94) + " Z", "#1B2A3A", .17);
+        s += O(disc(cx, cy, R), 1.6) + T.HI("M" + f(cx - R * .72) + " " + f(cy - R * .3) + " A" + f(R * .8) + " " + f(R * .8) + " 0 0 1 " + f(cx - R * .28) + " " + f(cy - R * .74), 2);
+        /* the pins it turns on, a finial on the top one */
+        s += circ(cx - sa * (R + 1.6), cy + ca * (R + 1.6), 1.9, GOLD, 1) + circ(cx + sa * (R + 1.6), cy - ca * (R + 1.6), 1.9, GOLD, 1) + circ(cx + sa * (Rr + 3.4), cy - ca * (Rr + 3.4), 2.5, GOLD, 1.1);
+        if (o.snow) s += F("M" + f(cx - R * .62) + " " + f(cy - R * .78) + " A" + R + " " + R + " 0 0 1 " + f(cx + R * .34) + " " + f(cy - R * .94) + " q-1 3.4 -4.4 2 q-2 3 -5 .6 q-3 2.4 -5.2 0 z", "#FFFFFF");
+        return s;
+      },
+      bits: function(){
+        var c = P(1.8, 1.8, GL.z), x = c[0], y = c[1], R = GL.r, d = "M" + f(x - R - 6) + " " + f(y - 7) + " q-5 8 1 16 M" + f(x - R - 11) + " " + f(y - 3) + " q-3 5 0 10 M" + f(x + R + 8) + " " + f(y + 7) + " q5 -8 -1 -16 M" + f(x + R + 13) + " " + f(y + 3) + " q3 -5 0 -10";
+        return L(d, 1.8, "#FFFFFF", .95) + L(d, .8, INK, .5) + T.dmStar(x - R - 4, y - 17, 3, "#FFF3C4", "") + T.dmStar(x + R + 3, y - 20, 2.4, "#FFFFFF", "");
+      }
+    },
+    "book-tower": {
+      note: "Ten giant books stacked in a leaning spiral, a ladder against them, a ribbon bookmark hanging out of one and an owl in a mortarboard on top", spot: [3.4, 3.45],
+      egg: { n: "The tower of books", does: "it sways, and loose pages flutter down", say: "Careful! The one I need is always the one at the bottom." }, anim: "tp-pop 2.4s",
+      move: { "": "tp-shake 1.1s ease" },
+      draw: function(o){
+        var n = o.night, s = ell.apply(null, P(1.85, 1.95, 0).concat([30, 11, "#1B2A3A", 0, .14])), i, q;
+        /* two books that never made it onto the pile */
+        s += abook(.1, 2.5, 0, .9, .64, .22, BK.teal, "y", 0) + abook(.16, 2.54, .22, .78, .58, .2, BK.orange, "x", 0);
+        for (i = 0; i < TW.length; i++){ q = towerAt(i); s += rbook(q.x, q.y, q.z, TW[i][0], TW[i][1], TW[i][2], q.a, BK[TW[i][3]], TW[i][4], TW[i][5], i === TW.length - 1); }
+        /* the ribbon bookmark out of the pages of the eighth, on the end turned left */
+        q = towerAt(7); var rb = P(q.x + TW[7][0] / 2 * Math.cos(q.a) + .02, q.y + TW[7][0] / 2 * Math.sin(q.a) + .02, q.z + TW[7][2] * .55);
+        s += FO("M" + f(rb[0] - 1.9) + " " + f(rb[1]) + " h3.8 v13 l-1.9 -2.4 l-1.9 2.4 z", "#E5484D", .9) + L("M" + f(rb[0] - .6) + " " + f(rb[1] + 1) + " v8.6", .7, "#FFB3B5", .9);
+        /* the ladder leans on its right flank, so the spiral shows whole */
+        var top = towerAt(8), la = [[3.5, 1.92, 0], [top.x + .7, top.y + .32, top.z + .2]], lb = [[3.5, 1.32, 0], [top.x + .62, top.y - .28, top.z + .2]];
+        var at = function(l, t){ return P(l[0][0] + (l[1][0] - l[0][0]) * t, l[0][1] + (l[1][1] - l[0][1]) * t, l[0][2] + (l[1][2] - l[0][2]) * t); };
+        var rails = T.seg(at(la, 0), at(la, 1.06)) + " " + T.seg(at(lb, 0), at(lb, 1.06)), rungs = "";
+        for (i = 1; i <= 8; i++) rungs += T.seg(at(la, i / 8.6), at(lb, i / 8.6)) + " ";
+        s += L(rungs, 3) + L(rungs, 1.5, K.woodLight) + L(rails, 3.8) + L(rails, 2, n ? "#B08A5E" : K.wood);
+        /* the owl on the top book */
+        q = towerAt(TW.length - 1); var ob = P(q.x - .1, q.y + .1, q.z + TW[TW.length - 1][2]);
+        if (o.snow) s += ell(ob[0] + 6, ob[1] + 1, 6, 2, "#FFFFFF", 0);
+        return s + owl(ob[0], ob[1], n, o.snow);
+      },
+      lights: function(){ var q = towerAt(TW.length - 1), ob = P(q.x - .1, q.y + .1, q.z + TW[TW.length - 1][2]); return circ(ob[0] - 3.1, ob[1] - 10.2, 3, K.glow, 0).replace("/>", ' opacity=".5"/>') + circ(ob[0] + 3.1, ob[1] - 10.2, 3, K.glow, 0).replace("/>", ' opacity=".5"/>') + circ(ob[0] - 3.1, ob[1] - 10.2, 1.9, K.litHot, 0) + circ(ob[0] + 3.1, ob[1] - 10.2, 1.9, K.litHot, 0) + circ(ob[0] - 3, ob[1] - 10.1, 1, INK) + circ(ob[0] + 3.2, ob[1] - 10.1, 1, INK); },
+      bits: function(){
+        var q = towerAt(7), a = P(q.x, q.y, q.z), s = "";
+        [[-27, -6, -24], [25, -22, 18], [-22, -34, 32], [28, 8, -12]].forEach(function(t){
+          s += '<g transform="translate(' + f(a[0] + t[0]) + " " + f(a[1] + t[1]) + ") rotate(" + t[2] + ')">' + FO("M-4 -5 h8 v10 h-8 z", PG.c, .9) + L("M-2 -2 h4 M-2 .6 h4 M-2 3 h2.4", .8, PG.l) + "</g>";
+        });
+        return s + T.dmStar(a[0] - 16, a[1] - 46, 3, "#FFF3C4", "") + T.dmStar(a[0] + 20, a[1] - 40, 2.4, "#FFFFFF", "");
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  var RJ = ' stroke-linejoin="round" stroke-linecap="round"';
+  /* the bead chain of the reading glasses: beads strung along three curves, from one temple round under his smile to the other */
+  var chain = (function(){
+    var pts = [], i, t, u, s = "";
+    var cub = function(a, b, c, d){ for (i = 0; i < 20; i++){ t = i / 20; u = 1 - t; pts.push([u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0], u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]]); } };
+    cub([49, 82], [43, 104], [50, 132], [74, 142]); cub([74, 142], [90, 148], [110, 148], [126, 142]); cub([126, 142], [150, 132], [157, 104], [151, 82]); pts.push([151, 82]);
+    var acc = 0, next = 3, k = 0;
+    for (i = 1; i < pts.length; i++){
+      var dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1], l = Math.sqrt(dx * dx + dy * dy);
+      while (acc + l >= next){ var r = (next - acc) / l; s += '<circle cx="' + f(pts[i - 1][0] + dx * r) + '" cy="' + f(pts[i - 1][1] + dy * r) + '" r="' + (k % 4 === 0 ? 3 : 2.2) + '" fill="' + ["#F2C94C", "#3AA6A6", "#F2C94C", "#E07A9E"][k % 4] + '" stroke="' + INK + '" stroke-width="1.3"/>'; next += 6.6; k++; }
+      acc += l;
+    }
+    return '<path d="M49 82 C43 104 50 132 74 142 C90 148 110 148 126 142 C150 132 157 104 151 82" fill="none" stroke="' + INK + '" stroke-width="1.4" opacity=".6"/>' + s;
+  })();
+  var OW = ["#A9764A", "#855A36", "#F5E6C8", "#6B4426"];
+  var wingL = p("M58 100 C46 96 33 101 27 112 C23 120 23 131 26 140 L33 132 L37 142 L44 133 L49 141 L57 124 Z", OW[0], O3 + RJ) +
+    '<path d="M36 110 Q34 120 37 128 M45 107 Q43 118 46 127 M53 106 Q52 114 54 121" fill="none" stroke="' + OW[1] + '" stroke-width="2" stroke-linecap="round"/>';
+  var feathers = (function(){
+    var s = "", rows = [[44, 70, 3], [42, 82, 3], [42, 94, 3], [44, 106, 3], [50, 117, 2]];
+    rows.forEach(function(r, k){ for (var i = 0; i < r[2]; i++){ var x = r[0] + i * 6 - (k % 2 ? 2 : 0); if (x > 57 - (k === 4 ? -6 : 0) + (k > 3 ? 10 : 0)) continue; s += "M" + x + " " + r[1] + " q3 4.4 6 0 "; } });
+    return s;
+  })();
+  var outfits = {
+    "reading-glasses": {
+      note: "Round wire reading glasses worn low, on a bead chain that loops under his smile", noLoupes: true,
+      face: chain +
+        /* the temples, the wire rims (ink under gold), the bridge; the lenses are clear, so his eyes show */
+        '<path d="M66.4 85 L49 81.6 M133.6 85 L151 81.6" fill="none" stroke="' + INK + '" stroke-width="4.6"' + RJ + '/><path d="M66.4 85 L49 81.6 M133.6 85 L151 81.6" fill="none" stroke="#E2B13C" stroke-width="2.2"' + RJ + "/>" +
+        '<circle cx="79" cy="88" r="13" fill="#DDF2FB" opacity=".3"/><circle cx="121" cy="88" r="13" fill="#DDF2FB" opacity=".3"/>' +
+        '<path d="M92 86 Q100 79 108 86" fill="none" stroke="' + INK + '" stroke-width="5"' + RJ + '/><circle cx="79" cy="88" r="13" fill="none" stroke="' + INK + '" stroke-width="5"/><circle cx="121" cy="88" r="13" fill="none" stroke="' + INK + '" stroke-width="5"/>' +
+        '<path d="M92 86 Q100 79 108 86" fill="none" stroke="#F2C94C" stroke-width="2.4"' + RJ + '/><circle cx="79" cy="88" r="13" fill="none" stroke="#F2C94C" stroke-width="2.4"/><circle cx="121" cy="88" r="13" fill="none" stroke="#F2C94C" stroke-width="2.4"/>' +
+        '<path d="M70 82 Q72 78 76 77 M112 82 Q114 78 118 77" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>' +
+        '<circle cx="49" cy="81.6" r="2.6" fill="#F2C94C" stroke="' + INK + '" stroke-width="1.3"/><circle cx="151" cy="81.6" r="2.6" fill="#F2C94C" stroke="' + INK + '" stroke-width="1.3"/>',
+      say: ["Now I can read the fine print. It says 'floss'.", "These are for reading. And for looking wise over the top of.", "Chapter nine and I can still see straight. Good glasses."]
+    },
+    "bookworm": {
+      note: "A small book worn open on his head like a tent, a ribbon hanging from it, and a friendly green worm in tiny glasses poking out of the cover",
+      back: '<path d="M100 12 L50 56 L150 56 Z" fill="#B9A886"/><path d="M100 20 L62 54 M100 20 L138 54 M100 29 L72 54 M100 29 L128 54" fill="none" stroke="#9C8B6A" stroke-width="1.6"/>',
+      top: /* the worm first, out of its hole in the far side of the cover; then the two covers, the pages under them, the spine */
+        '<ellipse cx="127" cy="19" rx="8" ry="5" fill="#2B2230" transform="rotate(38 127 19)"/>' +
+        '<path d="M127 20 C133 6 124 -4 136 -13" fill="none" stroke="' + INK + '" stroke-width="15"' + RJ + '/><path d="M127 20 C133 6 124 -4 136 -13" fill="none" stroke="#7BC65A" stroke-width="11"' + RJ + "/>" +
+        '<path d="M124 9 q5.6 2.6 10.6 0 M124 0 q5 2.4 10 -.6 M127.6 -8 q4.6 1.6 8.6 -2" fill="none" stroke="#5AA243" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<path d="M124.4 14 C127 6 122 -1 127 -8" fill="none" stroke="#B4E68E" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>' +
+        '<circle cx="139" cy="-17" r="10" fill="#7BC65A" ' + O3 + '/><path d="M144 -24.6 Q149.4 -19 146.4 -11 Q144.4 -8.6 141 -7.4 Q146 -13 144 -24.6 Z" fill="#5AA243"/>' +
+        '<circle cx="135.2" cy="-18.4" r="3.9" fill="#FFFFFF" stroke="' + INK + '" stroke-width="1.5"/><circle cx="143.6" cy="-18.4" r="3.9" fill="#FFFFFF" stroke="' + INK + '" stroke-width="1.5"/>' +
+        '<circle cx="135.8" cy="-18" r="1.5" fill="#2B2230"/><circle cx="143" cy="-18" r="1.5" fill="#2B2230"/><path d="M139.1 -18.8 h.6 M131.4 -19 l-2.2 -1 M147.4 -19 l1.8 -1" fill="none" stroke="' + INK + '" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<path d="M135.6 -11.6 Q139.4 -8.8 143 -11.8" fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="132" cy="-13" rx="1.8" ry="1.1" fill="#FF8FA3" opacity=".8"/><ellipse cx="146.4" cy="-13" rx="1.8" ry="1.1" fill="#FF8FA3" opacity=".8"/>' +
+        p("M100 4 L44 48 L52 32 L100 -8 Z", "#3F7FC4", O3 + RJ) + p("M100 4 L156 48 L148 32 L100 -8 Z", "#2C5C96", O3 + RJ) +
+        '<path d="M58 30.6 L96 -1 M142 30.6 L104 -1" fill="none" stroke="#F2C94C" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<ellipse cx="126" cy="15" rx="6.4" ry="3.6" fill="#1B2A44" transform="rotate(39 126 15)"/>' +
+        p("M44 48 L100 4 L156 48 L153 60 L100 18 L47 60 Z", "#FFF8E7", O3 + RJ) +
+        '<path d="M45.4 52 L100 8.8 L154.6 52 M46.4 56 L100 13.4 L153.6 56" fill="none" stroke="#CDBE9C" stroke-width="1.3" stroke-linejoin="round"/>' +
+        '<path d="M44 48 L100 4 L156 48" fill="none" stroke="' + INK + '" stroke-width="6.4"' + RJ + '/><path d="M44 48 L100 4" fill="none" stroke="#3F7FC4" stroke-width="3"' + RJ + '/><path d="M100 4 L156 48" fill="none" stroke="#2C5C96" stroke-width="3"' + RJ + "/>" +
+        p("M95.6 5.4 Q100 .4 104.4 5.4 L104.4 -7.6 Q100 -12 95.6 -7.6 Z", "#24497A", O2 + RJ) + '<path d="M96.4 -3.6 h7.2 M96.4 1 h7.2" stroke="#F2C94C" stroke-width="1.5"/>' +
+        /* the ribbon bookmark */
+        p("M57 51 L64.4 45.4 L64.4 72 L60.7 67.4 L57 72 Z", "#E5484D", O2 + RJ) + '<path d="M59.6 52 V64" stroke="#FFB3B5" stroke-width="1.2" stroke-linecap="round"/>',
+      say: ["I'm a bookworm. He's also a bookworm. We take turns reading.", "He reads a chapter, I floss a tooth. Teamwork.", "The worm says this chapter is delicious. I just read mine."]
+    },
+    "owl-hood": {
+      note: "A brown owl hood: two ear tufts, big amber eyes and a small beak above his own face, a cream bib of feathers and a wing over each arm",
+      face: wingL + '<g transform="matrix(-1 0 0 1 200 0)">' + wingL + "</g>",
+      top: /* the ear tufts behind; the hood with its face opening; the owl's face on top */
+        p("M50 32 C43 18 39 4 38 -10 C52 -3 66 5 78 15 Z", OW[1], O4 + RJ) + p("M150 32 C157 18 161 4 162 -10 C148 -3 134 5 122 15 Z", OW[1], O4 + RJ) +
+        '<path d="M52 20 C48 12 46 5 45.6 -1 C53 3 60 8 66 13 Z M148 20 C152 12 154 5 154.4 -1 C147 3 140 8 134 13 Z" fill="' + OW[0] + '"/>' +
+        '<path d="M46 118 C36 96 34 60 46 38 C58 14 78 6 100 6 C122 6 142 14 154 38 C166 60 164 96 154 118 C140 134 120 138 100 138 C80 138 60 134 46 118 Z M57 91 C57 72 75 64 100 64 C125 64 143 72 143 91 C143 108 125 118 100 118 C75 118 57 108 57 91 Z" fill="' + OW[0] + '" fill-rule="evenodd" ' + O4 + "/>" +
+        '<path d="M126 12 C142 18 152 32 158 56 C162 78 160 100 152 118 C146 124 140 128 134 130 C146 112 150 92 144 78 C138 66 130 62 120 60 C132 46 134 26 126 12 Z" fill="' + OW[1] + '" opacity=".6"/>' +
+        /* feathers down both sides, and the cream bib under his chin */
+        '<path d="' + feathers + '" fill="none" stroke="' + OW[1] + '" stroke-width="2" stroke-linecap="round"/><g transform="matrix(-1 0 0 1 200 0)"><path d="' + feathers + '" fill="none" stroke="' + OW[3] + '" stroke-width="2" stroke-linecap="round"/></g>' +
+        p("M66 119 Q100 131 134 119 Q128 136 100 137.4 Q72 136 66 119 Z", OW[2], O2 + RJ) + '<path d="M80 127.6 l3 3 3 -3 M97 130 l3 3 3 -3 M114 127.6 l3 3 3 -3" fill="none" stroke="' + OW[1] + '" stroke-width="1.8"' + RJ + "/>" +
+        '<path d="M57 91 C57 72 75 64 100 64 C125 64 143 72 143 91 C143 108 125 118 100 118 C75 118 57 108 57 91 Z" fill="none" stroke="' + OW[2] + '" stroke-width="5"/>' +
+        '<path d="M57 91 C57 72 75 64 100 64 C125 64 143 72 143 91 C143 108 125 118 100 118 C75 118 57 108 57 91 Z" fill="none" ' + O3 + "/>" +
+        /* the owl's face: the cream disc, two big eyes, a brow, the beak */
+        p("M100 21 C88 8 60 11 56 33 C54 50 74 58 100 54 C126 58 146 50 144 33 C140 11 112 8 100 21 Z", OW[2], O3 + RJ) +
+        '<circle cx="78" cy="34" r="14.4" fill="#FFFDF6" ' + O3 + '/><circle cx="122" cy="34" r="14.4" fill="#FFFDF6" ' + O3 + "/>" +
+        '<circle cx="79" cy="35" r="9.4" fill="#F5B93A" stroke="' + INK + '" stroke-width="1.8"/><circle cx="121" cy="35" r="9.4" fill="#F5B93A" stroke="' + INK + '" stroke-width="1.8"/>' +
+        '<circle cx="79.6" cy="35.6" r="5.2" fill="#2B2230"/><circle cx="120.4" cy="35.6" r="5.2" fill="#2B2230"/><circle cx="82" cy="32.6" r="2" fill="#FFFFFF"/><circle cx="122.8" cy="32.6" r="2" fill="#FFFFFF"/>' +
+        '<path d="M60 22 Q74 13 93 21 M140 22 Q126 13 107 21" fill="none" stroke="' + OW[1] + '" stroke-width="3.4" stroke-linecap="round"/>' +
+        p("M93.6 45 Q100 40.6 106.4 45 L100 58.6 Z", "#F59A3E", O2 + RJ) + '<path d="M97 45.4 q3 -1.6 6 0" fill="none" stroke="#FFD9A0" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<path d="M62 62 Q54 78 55 96" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".3"/>',
+      say: ["Whooo studied tonight? Me. I did.", "Wise owl mode: on. Ask me anything about enamel.", "Owls swallow dinner whole. No teeth. I checked twice."]
+    }
+  };
+
+  return { k: "library", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the raceway set: tools/figures/site/packs/raceway.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, D2 = T.D2, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK;
+  var p = T.p, O2 = T.O2, O3 = T.O3, O4 = T.O4, onY = T.onY, onX = T.onX, rectUV = T.rectUV, archUV = T.archUV;
+  var RED = ["#E5484D", "#B8323A", "#F27A7E"], WHT = "#FFFDF6", GOLD = ["#F2C94C", "#C9971C", "#FFF0B3"], YEL = "#FFD23F";
+  var TEAM = { c: "#2F7FD0", s: "#2362A8" }, NAVY = ["#2B3A67", "#1F2A4D"], STEEL = ["#D5DBE1", "#A9B3BE", "#7C8794"];
+  var ASPH = ["#6B7280", "#565C69", "#444A56"], TIRE = ["#3A3540", "#25212B", "#4C4654"], DARK = "#2B2630", WALL = ["#F1F3F5", "#CBD2DA"];
+  function m(x, y){ return f(x) + " " + f(y); }
+  function P3(q){ return P(q[0], q[1], q[2]); }
+  /* a drawing made in screen units laid flat on a wall: face "y" (the wall turned left, y = pl) or "x" (turned right,
+     x = pl), its origin at (u, v) on that wall, its x along the wall and its y down it */
+  function onWall(face, pl, u, v, svg, k){
+    var c = face === "y" ? P(u, pl, v) : P(pl, u, v);
+    return '<g transform="matrix(' + (face === "y" ? ".866 .5" : ".866 -.5") + " 0 1 " + m(c[0], c[1]) + ')">' + (k ? '<g transform="scale(' + k + ')">' + svg + "</g>" : svg) + "</g>";
+  }
+  /* points round a circle on a wall plane (face "y": the plane y = pl, u along x; face "x": x = pl, u along y) */
+  function ring(face, pl, uc, vc, r, n, a0, a1){
+    var out = [], k = n || 24, s0 = a0 == null ? 0 : a0, s1 = a1 == null ? 360 : a1;
+    for (var i = 0; i <= k; i++){ if (i === k && s1 - s0 >= 360) break; var t = (s0 + (s1 - s0) * i / k) * Math.PI / 180, uu = uc + Math.cos(t) * r, vv = vc + Math.sin(t) * r; out.push(face === "y" ? [uu, pl, vv] : [pl, uu, vv]); }
+    return out;
+  }
+  function hull(pts){
+    pts = pts.slice().sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; });
+    var cr = function(o, a, b){ return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }, lo = [], hi = [], i;
+    for (i = 0; i < pts.length; i++){ while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], pts[i]) <= 0) lo.pop(); lo.push(pts[i]); }
+    for (i = pts.length - 1; i >= 0; i--){ while (hi.length >= 2 && cr(hi[hi.length - 2], hi[hi.length - 1], pts[i]) <= 0) hi.pop(); hi.push(pts[i]); }
+    return lo.slice(0, -1).concat(hi.slice(0, -1));
+  }
+  /* a line in two strokes, ink under color */
+  function rod(d, w, col){ return L(d, w + 1.6) + L(d, w, col); }
+  /* the black squares of a checkered panel on a wall: cols x rows of them between (u0, v0) and (u1, v1) */
+  function checks(on, pl, u0, u1, v0, v1, cols, rows){
+    var d = "", w = (u1 - u0) / cols, h = (v1 - v0) / rows;
+    for (var a = 0; a < cols; a++) for (var b = 0; b < rows; b++) if ((a + b) % 2 === 0) d += D(on(pl, rectUV(u0 + a * w, u0 + (a + 1) * w, v0 + b * h, v0 + (b + 1) * h)));
+    return d;
+  }
+  /* a racing tire lying flat: its tread, a colored band on the sidewall, the hole in the middle */
+  function tireFlat(cx, cy, z, r, h, band, sn){
+    var s = cyl(cx, cy, z, r, z + h, r, TIRE[0], TIRE[1], TIRE[2], { sw: 1.5, si: .9 }), t = P(cx, cy, z + h), b = P(cx, cy, z + h * .7), ax = T.RX(r), ay = T.RY(r);
+    s += L("M" + m(b[0] - ax, b[1]) + " A" + m(ax, ay) + " 0 0 0 " + m(b[0] + ax, b[1]), 1.3, band);
+    s += '<ellipse cx="' + f(t[0]) + '" cy="' + f(t[1]) + '" rx="' + f(ax * .78) + '" ry="' + f(ay * .78) + '" fill="none" stroke="' + (sn ? "#FFFFFF" : band) + '" stroke-width="1.5"/>';
+    return s + ell(t[0], t[1], ax * .5, ay * .5, "#17141B", .9);
+  }
+  /* a wheel standing up, its axle along y: the near face on the plane y = pl, w wide, hub at (uc, vc), radius r */
+  function wheelY(pl, w, uc, vc, r, band, rim, bare){
+    var back = ring("y", pl - w, uc, vc, r, 20).map(P3), front = ring("y", pl, uc, vc, r, 20).map(P3);
+    var s = FO(D2(hull(back.concat(front))), TIRE[1], 1.5);
+    if (bare) return s;
+    s += FO(D(ring("y", pl, uc, vc, r, 24)), TIRE[0], 1) + L(D(ring("y", pl, uc, vc, r * .8, 20)), 1.1, band);
+    s += FO(D(ring("y", pl, uc, vc, r * .56, 16)), rim || STEEL[0], .9);
+    var c = P(uc, pl, vc); return s + circ(c[0], c[1], Math.max(.8, r * 2.2), GOLD[0], .6);
+  }
+  /* the same wheel's near face as a spinner (it turns while an egg plays) */
+  function wheelSpin(pl, uc, vc, r, band, rim){
+    var inner = '<circle cx="0" cy="0" r="1" fill="' + TIRE[0] + '" stroke="' + INK + '" stroke-width="1.1"/><circle cx="0" cy="0" r=".8" fill="none" stroke="' + band + '" stroke-width="1.1"/>' +
+      '<circle cx="0" cy="0" r=".56" fill="' + (rim || STEEL[0]) + '" stroke="' + INK + '" stroke-width=".9"/><path d="M-.5 0 H.5 M0 -.5 V.5" stroke="' + STEEL[2] + '" stroke-width="1.1"/><circle cx="0" cy="0" r=".2" fill="' + GOLD[0] + '" stroke="' + INK + '" stroke-width=".6"/>';
+    return T.spinner([uc, pl + .01, vc], [r, 0, 0], [0, 0, r], inner);
+  }
+  /* a little checkered flag on a pole, flying to the right (screen units, b: the pole's foot) */
+  function checkFlag(b, h, k){
+    k = k || 1;
+    var x = b[0], y = b[1], t = y - h, w = 3.2 * k, hh = 3 * k, d = "", i, j;
+    for (i = 0; i < 5; i++) for (j = 0; j < 3; j++) if ((i + j) % 2 === 0) d += "M" + m(x + .8 + i * w, t + j * hh + i * .3) + " h" + f(w) + " v" + f(hh) + " h" + f(-w) + " Z";
+    var out = "M" + m(x + .8, t) + " L" + m(x + .8 + 5 * w, t + 1.5) + " V" + f(t + 1.5 + 3 * hh) + " L" + m(x + .8, t + 3 * hh) + " Z";
+    return L("M" + m(x, y) + " V" + f(t - 1), 2.8) + L("M" + m(x, y) + " V" + f(t - 1), 1.2, STEEL[0]) + circ(x, t - 1.6, 1.4, GOLD[0], .8) + G("tp-flag", F(out, "#FFFFFF") + F(d, DARK) + O(out, 1.1));
+  }
+  /* a plain two-color flag on a pole, flying to the right */
+  function plainFlag(b, h, col, band){
+    var x = b[0], y = b[1], t = y - h;
+    return L("M" + m(x, y) + " V" + f(t - 1), 2.8) + L("M" + m(x, y) + " V" + f(t - 1), 1.2, STEEL[0]) + circ(x, t - 1.6, 1.4, GOLD[0], .8) +
+      G("tp-flag", FO("M" + m(x + .8, t) + " Q" + m(x + 8, t - 2) + " " + m(x + 15, t + 1.4) + " L" + m(x + 11.6, t + 5.4) + " L" + m(x + 15, t + 9.6) + " Q" + m(x + 8, t + 7) + " " + m(x + .8, t + 9.4) + " Z", col, 1.1) +
+        F("M" + m(x + .8, t + 3.4) + " Q" + m(x + 7, t + 1.8) + " " + m(x + 12.6, t + 4.2) + " L" + m(x + 11.6, t + 5.4) + " L" + m(x + 12.4, t + 6.4) + " Q" + m(x + 7, t + 4.6) + " " + m(x + .8, t + 6.2) + " Z", band));
+  }
+
+  /* ------------------------------------------------------------------ the home: a pit-lane garage ------------------- */
+  var homes = {
+    "pit-garage": {
+      note: "A pit-lane garage: a roll-up door half open with a race car's nose out on the apron, a checkered band round the top, a start-light gantry, a checkered flag and a gold tooth sign on the roof, curbing, a tool chest and a stack of tires",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the roof", paint: "Team paint: the band round the top, the door and the sign" },
+      door: [5.5, 8.6], brush: [7.55, 9.25], statue: [3.15, 9.65], spots: { door: [6.45, 10.35] }, h: 6.4,
+      eaves: [[2.42, 8.78, 3.95], [8.58, 8.78, 3.95]], foot: [2.6, 3.0, 8.4, 8.6], base: [[2.6, 8.6], [8.4, 8.6], [8.4, 3.0]], gap: [[0, 0, 14, 14]], block: [2.4, 2.7, 9.95, 9.05],
+      draw: function(o){
+        var u = o.up || {}, n = o.night, sn = o.snow, s = "", lights = "", i, q, w;
+        var tr = (o.paint && o.paint !== "cream" && T.BOLD[o.paint]) || TEAM;
+        var x0 = 2.6, x1 = 8.4, y0 = 3.0, y1 = 8.6, zw = 3.7, zc0 = 2.52, zc1 = 3.3;
+        var wy = function(a, b, c, d){ return D(onY(y1, rectUV(a, b, c, d))); }, wx = function(a, b, c, d){ return D(onX(x1, rectUV(a, b, c, d))); };
+        var lineY = function(list){ return D(onY(y1, list), true); }, lineX = function(list){ return D(onX(x1, list), true); };
+        var dy0 = 3.85, dy1 = 7.15, dz = 2.28, sh = 1.36, cy = 5.5;
+        /* the apron in front of the roll-up door: asphalt, a painted red and white edge, a yellow pit line */
+        s += FO(D([[x1, dy0 - .3, 0], [9.9, dy0 - .3, 0], [9.9, dy1 + .3, 0], [x1, dy1 + .3, 0]]), sn ? "#C9D3DC" : n ? "#4E5462" : ASPH[0], 1.1);
+        for (i = 0; i < 9; i++){ var a0 = dy0 - .3 + i * (dy1 - dy0 + .6) / 9, a1 = a0 + (dy1 - dy0 + .6) / 9; s += F(D([[9.66, a0, 0], [9.9, a0, 0], [9.9, a1, 0], [9.66, a1, 0]]), i % 2 ? WHT : RED[0]); }
+        s += L(D([[9.66, dy0 - .3, 0], [9.66, dy1 + .3, 0]], true), .8) + L(D([[9.36, dy0 - .1, 0], [9.36, dy1 + .1, 0]], true), 1.1, YEL, .9);
+        /* the walls and the flat roof */
+        s += box(x0, y0, 0, x1 - x0, y1 - y0, zw, { top: sn ? "#F4F8FC" : "#6C6670", left: WALL[0], right: WALL[1] });
+        var seam = ""; for (i = 1; i < 6; i++) seam += lineY([[x0 + i * .967, .34], [x0 + i * .967, zc0]]) + lineX([[y0 + i * .933, .34], [y0 + i * .933, zc0]]);
+        s += L(seam, .7, INK, .16);
+        s += F(wy(x0, x1, 0, .3), "#B4BCC6") + F(wx(y0, y1, 0, .3), "#959FAB") + L(lineY([[x0, .3], [x1, .3]]) + lineX([[y0, .3], [y1, .3]]), .8, INK, .5);
+        /* round the top: a checkered band, the team's band over it */
+        s += F(wy(x0, x1, zc0, zc1), "#FFFFFF") + F(wx(y0, y1, zc0, zc1), "#DDE2E8") + F(checks(onY, y1, x0, x1, zc0, zc1, 15, 2), DARK) + F(checks(onX, x1, y0, y1, zc0, zc1, 14, 2), "#1E1A22");
+        s += L(lineY([[x0, zc0], [x1, zc0]]) + lineX([[y0, zc0], [y1, zc0]]), 1);
+        s += FO(wy(x0, x1, zc1, zw), tr.c, 1.1) + FO(wx(y0, y1, zc1, zw), tr.s, 1.1) + L(lineY([[x0, zw - .16], [x1, zw - .16]]) + lineX([[y0, zw - .16], [y1, zw - .16]]), .7, "#FFFFFF", .5);
+        /* the front: the office window, Timmy's door, a timing board of blank tiles */
+        s += FO(wy(2.95, 4.35, 1.0, 2.2), STEEL[2], 1.2);
+        w = T.win("y", y1, 3.05, 4.25, 1.1, 2.1, { night: n }); s += w.s; lights += w.lights;
+        s += FO(wy(4.9, 6.1, 0, 2.32), STEEL[2], 1.3) + FO(wy(5.02, 5.98, 0, 2.2), tr.c, 1.2);
+        var dg = wy(5.18, 5.82, 1.25, 2.02);
+        s += FO(dg, n ? K.lit : K.glassDay, 1) + L(wy(5.18, 5.82, .3, 1.02), .8, INK, .45);
+        q = P(5.84, y1, 1.12); s += circ(q[0], q[1], 1, GOLD[0], .6);
+        if (n){ q = P(5.5, y1, 1.6); lights += T.glowAt(q[0], q[1], 8) + FO(dg, K.lit, 1); }
+        s += FO(wy(6.6, 8.02, .98, 2.22), DARK, 1.2);
+        [[YEL, 1.5], [WHT, 1.1], [RED[0], 1.3], ["#5FD08A", .9]].forEach(function(t, k){
+          var v = 1.94 - k * .27;
+          s += F(wy(6.72, 6.92, v, v + .17), t[0]) + F(wy(7.0, 7.0 + t[1] * .56, v, v + .17), n ? "#FFF3C4" : "#E6E9EE", .9);
+        });
+        /* a lamp over Timmy's door */
+        q = P(5.5, y1 + .1, 2.44); s += FO("M" + m(q[0] - 3, q[1]) + " h6 l-1.2 2.6 h-3.6 z", n ? K.litHot : "#FFF3C4", .9) + L("M" + m(q[0] - 3.6, q[1]) + " h7.2", 1.6);
+        if (n) lights += T.glowAt(q[0], q[1] + 3, 7);
+        /* the side: the roll-up door, half open, the garage inside */
+        s += FO(wx(dy0 - .12, dy1 + .12, 0, dz + .26), STEEL[2], 1.3);
+        s += FO(wx(dy0, dy1, 0, dz), n ? "#8A6E3E" : "#2E2A36", 1.1) + F(wx(dy0, dy1, 0, .62), n ? "#A88A52" : "#474250");
+        s += L(lineX([[dy0, .62], [dy1, .62]]), .7, INK, .5) + L(lineX([[dy0 + .5, .9], [dy0 + .5, sh]]) + lineX([[dy1 - .5, .9], [dy1 - .5, sh]]), 1.2, n ? "#C9A866" : "#5A5464", .8);
+        s += FO(wx(dy0, dy1, sh, dz), STEEL[1], 1.1);
+        var slat = ""; for (var z = sh + .26; z < dz - .05; z += .15) slat += lineX([[dy0, z], [dy1, z]]);
+        s += L(slat, .6, INK, .4) + FO(wx(dy0, dy1, sh, sh + .13), YEL, .9);
+        if (n){ q = P(x1, cy, .7); lights += T.glowAt(q[0], q[1], 15); }
+        /* the race car, its nose out on the apron: the far wheel, the front wing, the nose, the near wheel */
+        s += wheelY(cy - .62, .34, 8.98, .33, .33, YEL);
+        s += rod(D([[8.6, cy - .36, .44], [8.98, cy - .7, .36]], true) + D([[8.6, cy + .36, .44], [8.98, cy + .64, .36]], true), .7, STEEL[1]);
+        var wg = { top: "#FFFFFF", left: "#E6E9EE", right: "#C3CAD3" }, ep = { top: tr.c, left: tr.c, right: tr.s };
+        s += box(9.4, cy - 1.04, .08, .46, .08, .3, ep, { sw: 1, si: .6 }) + box(9.46, cy - .98, .12, .36, 1.96, .07, wg, { sw: 1.1, si: .7 });
+        s += FO(D(onX(x1 + .01, [[cy - .3, .66], [cy + .3, .66], [cy + .2, 1.02], [cy - .2, 1.02]])), "#1E1A22", 1) + F(D(onX(x1 + .02, [[cy - .2, .72], [cy + .2, .72], [cy + .13, .94], [cy - .13, .94]])), n ? "#7FB6CC" : "#9FD8F0", .9);
+        s += FO(D([[x1, cy + .42, .2], [9.74, cy + .16, .2], [9.74, cy + .16, .38], [x1, cy + .42, .68]]), RED[0], 1.2);
+        s += FO(D([[9.74, cy - .16, .2], [9.74, cy + .16, .2], [9.74, cy + .16, .38], [9.74, cy - .16, .38]]), RED[1], 1.2);
+        s += FO(D([[x1, cy - .42, .68], [x1, cy + .42, .68], [9.74, cy + .16, .38], [9.74, cy - .16, .38]]), RED[2], 1.2);
+        s += F(D([[x1, cy - .12, .68], [x1, cy + .12, .68], [9.74, cy + .05, .38], [9.74, cy - .05, .38]]), "#FFFFFF");
+        q = P(8.86, cy, .58); s += ell(q[0], q[1], 2.6, 1.5, "#FFFFFF", .7) + T.tinyTooth(q[0], q[1] + .1, .26, GOLD[0]);
+        s += box(9.4, cy + .96, .08, .46, .08, .3, ep, { sw: 1, si: .6 });
+        s += wheelY(cy + .98, .34, 8.98, .33, .33, YEL);
+        /* a stack of tires at the far end of the side wall, a tool chest by the near corner */
+        [RED[0], YEL, "#FFFFFF"].forEach(function(c, k){ s += tireFlat(8.92, 3.32, k * .27, .36, .27, c, sn && k === 2); });
+        s += box(x1, 7.42, 0, .52, .92, 1.1, { top: "#3B3644", left: RED[0], right: RED[1] }, { sw: 1.4, si: .9 });
+        var dr = ""; [.3, .56, .82].forEach(function(z){ dr += D(onX(8.92, [[7.42, z], [8.34, z]]), true); });
+        s += L(dr, .8, INK, .6);
+        [.16, .43, .69, .95].forEach(function(z){ s += L(D(onX(8.93, [[7.72, z], [8.04, z]]), true), 1.3, STEEL[0]); });
+        s += box(8.5, 7.56, 1.1, .24, .3, .14, { top: TEAM.c, left: TEAM.c, right: TEAM.s }, { sw: 1, si: .6 }) + (sn ? ell.apply(null, P(8.66, 7.95, 1.12).concat([3.4, 1.3, "#FFFFFF", 0])) : "");
+        /* red and white curbing along the base, a step at Timmy's door */
+        var cb = function(x, y, wd, dp, k){ return box(x, y, 0, wd, dp, .13, k % 2 ? { top: sn ? "#FFFFFF" : WHT, left: "#EDE8DC", right: "#D5CEC0" } : { top: sn ? "#FFFFFF" : RED[2], left: RED[0], right: RED[1] }, { sw: 1, si: .6 }); };
+        for (i = 0; i < 5; i++) s += cb(x0 + i * .45, y1, .45, .28, i);
+        for (i = 0; i < 5; i++) s += cb(6.15 + i * .45, y1, .45, .28, i + 1);
+        s += cb(x1, 8.36, .28, .52, 0);
+        s += box(4.85, y1, 0, 1.3, .44, .14, { top: sn ? "#FFFFFF" : "#E6E1EA", left: K.stone, right: K.stoneShade }, { sw: 1.3, si: .8 });
+        /* the roof: the back parapets, the flags, the start-light gantry, the front parapets, the sign */
+        var par = { top: sn ? "#FFFFFF" : "#F4F6F8", left: "#E3E7EB", right: "#B9C2CC" }, thin = { sw: 1.2, si: .8 };
+        s += box(x0, y0, zw, .14, y1 - y0, .26, par, thin) + box(x0, y0, zw, x1 - x0, .14, .26, par, thin);
+        /* two racing stripes painted down the roof */
+        if (!sn) s += F(D([[5.08, y0 + .14, zw], [5.36, y0 + .14, zw], [5.36, y1 - .14, zw], [5.08, y1 - .14, zw]]) + D([[5.64, y0 + .14, zw], [5.92, y0 + .14, zw], [5.92, y1 - .14, zw], [5.64, y1 - .14, zw]]), "#FFFFFF", n ? .5 : .82);
+        if (sn) s += ell.apply(null, P(5.2, 6.2, zw).concat([14, 3.4, "#FFFFFF", 0]));
+        s += checkFlag(P(3.25, 3.55, zw), 22, 1.15);
+        if (u.flag) s += T.flagOn(5.9, 3.5, zw, 2.5);
+        /* a vent on the roof */
+        s += box(3.5, 5.3, zw, .8, .6, .3, { top: sn ? "#FFFFFF" : STEEL[0], left: STEEL[0], right: STEEL[1] }, thin);
+        var gx = 8.02, gz = zw + .96;
+        s += rod(D([[gx + .08, 4.25, zw], [gx + .08, 4.25, gz]], true) + D([[gx + .08, 6.75, zw], [gx + .08, 6.75, gz]], true), 1.5, STEEL[1]);
+        s += box(gx, 3.95, gz, .2, 3.1, .44, { top: sn ? "#FFFFFF" : "#4C4654", left: "#3B3644", right: DARK }, { sw: 1.3, si: .8 });
+        var lamps = "";
+        for (i = 0; i < 5; i++){
+          var ly = 4.4 + i * .55;
+          s += FO(D(ring("x", gx + .21, ly, gz + .22, .15, 14)), n ? "#FF5A4A" : "#C2392E", .8);
+          q = P(gx + .21, ly, gz + .22); s += circ(q[0] - .5, q[1] - .6, .5, "#FFFFFF");
+          if (n) lamps += T.glowAt(q[0], q[1], 4.6) + FO(D(ring("x", gx + .21, ly, gz + .22, .15, 14)), "#FF6A55", .8);
+        }
+        lights += lamps;
+        s += box(x1 - .14, y0, zw, .14, y1 - y0, .26, par, thin) + box(x0, y1 - .14, zw, x1 - x0, .14, .26, par, thin);
+        /* the sign over Timmy's door: a gold tooth */
+        s += FO(D(onY(y1 - .2, archUV(4.72, 6.28, zw + .02, zw + 1.5, 10))), sn ? "#FFFFFF" : "#B9C2CC", 1.1);
+        s += FO(D(onY(y1 - .06, archUV(4.72, 6.28, zw + .02, zw + 1.5, 10))), "#FFFFFF", 1.3) + L(D(onY(y1 - .06, archUV(4.86, 6.14, zw + .16, zw + 1.36, 10))), 1.7, tr.c);
+        q = P(5.5, y1 - .06, zw + .7); s += T.tinyTooth(q[0], q[1], 1.05, GOLD[0]) + L("M" + m(q[0] - 2.6, q[1] - 3.8) + " q.5 -1.4 1.7 -1.6", .9, "#FFFFFF", .85);
+        if (n) lights += T.glowAt(q[0], q[1], 9);
+        if (n) lights += T.firefly(128, 150, .3) + T.firefly(286, 136, 1.4);
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: race day at the circuit ------------ */
+  var HT = T.HILL_TOP;
+  /* a stretch of track in the backdrop: ink, a white edge (red and white where it is curbed), the asphalt */
+  function ribbon(d, w, o, curb){
+    var as = o.snow ? "#8A93A0" : o.night ? "#3E4452" : ASPH[0], s = L(d, w + 2.6) + L(d, w + 1.2, o.night ? "#C9CED6" : "#FFFFFF");
+    if (curb) s += L(d, w + 1.2, o.night ? "#B8444A" : RED[0]).replace("/>", ' stroke-dasharray="3 3" stroke-linecap="butt"/>');
+    return s + L(d, w - 1.6, as);
+  }
+  /* a little open-wheel race car from the side (x: its middle, y: the road, dir: 1 heading right) */
+  function carSide(x, y, k, dir, col, o){
+    var X = function(a){ return f(x + a * k * dir); }, Y = function(b){ return f(y - b * k); }, s = "";
+    s += FO("M" + X(-7.4) + " " + Y(5) + " L" + X(-4.6) + " " + Y(5) + " L" + X(-4.6) + " " + Y(3.8) + " L" + X(-7.4) + " " + Y(3.8) + " Z", o.night ? "#C9CED6" : "#FFFFFF", .6) + L("M" + X(-5.8) + " " + Y(3.8) + " L" + X(-5.2) + " " + Y(2.2), .8);
+    s += FO("M" + X(-6.4) + " " + Y(.8) + " L" + X(-5.6) + " " + Y(2.7) + " L" + X(-1.4) + " " + Y(3.2) + " L" + X(1.2) + " " + Y(2.1) + " L" + X(7.4) + " " + Y(1.2) + " L" + X(7.4) + " " + Y(.6) + " Z", col, .7);
+    s += circ(x - .4 * k * dir, y - 3.4 * k, 1.2 * k, YEL, .5) + L("M" + X(5.8) + " " + Y(.4) + " L" + X(8.4) + " " + Y(.4), 1.2);
+    s += circ(x - 4.2 * k * dir, y - 1.4 * k, 1.6 * k, DARK, .5) + circ(x + 4.6 * k * dir, y - 1.3 * k, 1.5 * k, DARK, .5) + circ(x - 4.2 * k * dir, y - 1.4 * k, .5 * k, STEEL[0]) + circ(x + 4.6 * k * dir, y - 1.3 * k, .5 * k, STEEL[0]);
+    if (o.night) s += F("M" + X(7.4) + " " + Y(1.4) + " L" + X(17) + " " + Y(3) + " L" + X(17) + " " + Y(-.4) + " Z", "#FFF3C4", .3);
+    return s;
+  }
+  /* the grandstand by the straight: rows of seats and the crowd in them, a red and white striped canopy on thin posts,
+     pennants along its roof (screen units: x0 to x1, its foot at gy) */
+  function grandstand(o, x0, x1, gy){
+    var n = o.night, sn = o.snow, s = "", i, x, top = gy - 27, R = T.rng(61);
+    s += FO("M" + m(x0, gy) + " V" + f(top) + " H" + f(x1) + " V" + f(gy) + " Z", n ? "#3A4560" : sn ? "#DCE6EF" : "#C3CCD4", 1.1);
+    var cc = n ? ["#B9A0D8", "#8FC9C6", "#D9A0B8", "#C9C08E", "#E6E0EA"] : ["#F2735E", "#FFD23F", "#FFFFFF", "#7FB7E8", "#F7A3BA", "#B08CFF"];
+    for (i = 0; i < 6; i++){
+      var y = top + 2.2 + i * 4.2;
+      s += F("M" + m(x0 + 1.2, y) + " H" + f(x1 - 1.2) + " v2.6 H" + f(x0 + 1.2) + " Z", n ? "#2A4A7A" : sn ? "#F4F8FC" : "#3F6FB0");
+      if (!sn) for (x = x0 + 2.6; x < x1 - 2; x += 2.5) if (R() > .3) s += circ(x + R(), y - .3 + R() * .8, 1.05, cc[Math.floor(R() * cc.length)], 0);
+    }
+    var mid = (x0 + x1) / 2, ai = "M" + m(mid - 11, top + 1) + " V" + f(gy) + " M" + m(mid + 11, top + 1) + " V" + f(gy);
+    s += L(ai, 1.4, n ? "#4E5A78" : sn ? "#FFFFFF" : "#E3E8EC");
+    /* the canopy: its posts, the striped roof seen from a little below, its valance */
+    var ry0 = top - 13, ry1 = top - 4, sk = 4, ns = 10, sw = (x1 - x0 + 8) / ns, post = "";
+    [x0 + 1, mid - 11, mid + 11, x1 - 1].forEach(function(px){ post += "M" + m(px, ry1) + " V" + f(top + 1.6); });
+    s += L(post, 1.3, INK, .85);
+    for (i = 0; i < ns; i++){
+      var a = x0 - 4 + i * sw, b = a + sw;
+      s += F("M" + m(a + sk, ry0) + " L" + m(b + sk, ry0) + " L" + m(b, ry1) + " L" + m(a, ry1) + " Z", sn ? "#FFFFFF" : i % 2 ? (n ? "#D9D6CC" : WHT) : (n ? "#B8444A" : RED[0]));
+    }
+    s += O("M" + m(x0 - 4 + sk, ry0) + " L" + m(x1 + 4 + sk, ry0) + " L" + m(x1 + 4, ry1) + " L" + m(x0 - 4, ry1) + " Z", 1.2);
+    s += FO("M" + m(x0 - 4, ry1) + " H" + f(x1 + 4) + " v2.4 H" + f(x0 - 4) + " Z", n ? "#27508A" : TEAM.c, .9);
+    [[x0 + 8, RED[0]], [mid + 2, YEL], [x1 - 4, TEAM.c]].forEach(function(t){
+      s += L("M" + m(t[0], ry0) + " V" + f(ry0 - 9), 1.8) + L("M" + m(t[0], ry0) + " V" + f(ry0 - 9), .7, "#D9DFE5") + FO("M" + m(t[0] + .4, ry0 - 9) + " L" + m(t[0] + 7.4, ry0 - 7) + " L" + m(t[0] + .4, ry0 - 5) + " Z", n ? "#8A86A8" : t[1], .7);
+    });
+    if (n) for (i = 0; i < 9; i++){ var fx = x0 + 4 + R() * (x1 - x0 - 8), fy = top + 3 + R() * 22; s += '<circle class="tp-twinkle" cx="' + f(fx) + '" cy="' + f(fy) + '" r="1" fill="#FFFFFF" style="animation-delay:' + f(i * .37 % 2.8) + 's"/>'; }
+    return s;
+  }
+  /* a floodlight mast by the grandstand */
+  function mast(x, y0, y1, o){
+    var n = o.night, s = L("M" + m(x, y0) + " V" + f(y1 + 6), 2.6) + L("M" + m(x, y0) + " V" + f(y1 + 6), 1.1, n ? "#55617A" : STEEL[1]);
+    s += FO("M" + m(x - 7, y1) + " h14 l-1 7 h-12 z", n ? "#323A4C" : STEEL[2], 1.2);
+    for (var c = 0; c < 3; c++) s += circ(x - 4 + c * 4, y1 + 3.4, 1.5, n ? "#FFF6CF" : "#ECE8DA", .5);
+    if (n) s += circ(x, y1 + 3.4, 22, "#FFE9A8", 0).replace("/>", ' opacity=".14"/>') + circ(x, y1 + 3.4, 12, "#FFF0B8", 0).replace("/>", ' opacity=".22"/>');
+    return s;
+  }
+  /* the track across the foot of the hill, outside the yard, along x = 18: asphalt between red and white curbs, the
+     checkered start line, the grid's slots behind it */
+  var TRK = { a: 17.0, b: 19.3, ya: -1, yb: 18.4, line: 6.4 };
+  function footTrack(o){
+    var n = o.night, sn = o.snow, s = "", y, i, as = sn ? "#98A2AE" : n ? "#4A505E" : ASPH[0];
+    s += F(D([[TRK.a - .3, TRK.ya, 0], [TRK.b + .3, TRK.ya, 0], [TRK.b + .3, TRK.yb, 0], [TRK.a - .3, TRK.yb, 0]]), n ? "#C9CED6" : "#FFFFFF");
+    for (i = 0, y = TRK.ya; y < TRK.yb; y += .62, i++){
+      if (i % 2) continue;
+      var c = n ? "#B8444A" : RED[0];
+      s += F(D([[TRK.a - .3, y, 0], [TRK.a, y, 0], [TRK.a, y + .62, 0], [TRK.a - .3, y + .62, 0]]), c) + F(D([[TRK.b, y, 0], [TRK.b + .3, y, 0], [TRK.b + .3, y + .62, 0], [TRK.b, y + .62, 0]]), c);
+    }
+    s += F(D([[TRK.a, TRK.ya, 0], [TRK.b, TRK.ya, 0], [TRK.b, TRK.yb, 0], [TRK.a, TRK.yb, 0]]), as);
+    s += L(D([[TRK.a - .3, TRK.ya, 0], [TRK.a - .3, TRK.yb, 0]], true) + D([[TRK.b + .3, TRK.ya, 0], [TRK.b + .3, TRK.yb, 0]], true), 1.2) + L(D([[TRK.a, TRK.ya, 0], [TRK.a, TRK.yb, 0]], true) + D([[TRK.b, TRK.ya, 0], [TRK.b, TRK.yb, 0]], true), .7, INK, .5);
+    /* tire marks, the start line, the grid */
+    s += L(D([[17.5, 1.2, 0], [17.62, 3.0, 0], [17.5, 5.4, 0]], true) + D([[18.7, 9.6, 0], [18.84, 11.4, 0], [18.74, 13.6, 0]], true), 1.4, "#2B2630", .22);
+    var cw = (TRK.b - TRK.a) / 8, sq = "";
+    s += F(D([[TRK.a, TRK.line, 0], [TRK.b, TRK.line, 0], [TRK.b, TRK.line + .56, 0], [TRK.a, TRK.line + .56, 0]]), "#FFFFFF");
+    for (i = 0; i < 8; i++) for (var j = 0; j < 2; j++) if ((i + j) % 2 === 0) sq += D([[TRK.a + i * cw, TRK.line + j * .28, 0], [TRK.a + (i + 1) * cw, TRK.line + j * .28, 0], [TRK.a + (i + 1) * cw, TRK.line + (j + 1) * .28, 0], [TRK.a + i * cw, TRK.line + (j + 1) * .28, 0]]);
+    s += F(sq, DARK);
+    var slot = ""; [[17.2, 8.2], [18.3, 9.4], [17.2, 10.6], [18.3, 11.8], [17.2, 13.0], [18.3, 14.2]].forEach(function(t){ slot += D([[t[0], t[1] + .5, 0], [t[0], t[1], 0], [t[0] + .8, t[1], 0], [t[0] + .8, t[1] + .5, 0]], true); });
+    s += L(slot, 1.1, n ? "#C9CED6" : "#FFFFFF", .9);
+    if (sn) for (y = TRK.ya + .8; y < TRK.yb; y += 1.9) s += ell.apply(null, P(18.1 + (y % 2 ? .5 : -.5), y, 0).concat([5, 1.6, "#FFFFFF", 0, .7]));
+    return s;
+  }
+  /* the start-light gantry over the track: two posts, a beam, five lamps in a row (red by day, lit at night) */
+  function startGantry(o){
+    var n = o.night, y = TRK.line - .15, xa = TRK.a - .55, xb = TRK.b + .55, zt = 3.1, s = "", i, q;
+    q = P(xa, y, 0); s += ell(q[0], q[1] + .6, 5, 1.8, "#1B2A3A", 0, .14); q = P(xb, y, 0); s += ell(q[0], q[1] + .6, 5, 1.8, "#1B2A3A", 0, .14);
+    s += rod(D([[xa, y, 0], [xa, y, zt]], true), 1.8, n ? "#8E98A3" : STEEL[0]);
+    s += box(xa - .12, y - .1, zt - .2, xb - xa + .24, .2, .62, { top: o.snow ? "#FFFFFF" : "#4C4654", left: "#3B3644", right: DARK }, { sw: 1.4, si: .9 });
+    for (i = 0; i < 5; i++){
+      var lx = xa + .5 + i * (xb - xa - 1) / 4;
+      s += FO(D(ring("y", y + .11, lx, zt + .11, .19, 14)), n ? "#FF5A4A" : "#C2392E", .8);
+      q = P(lx, y + .11, zt + .11); s += circ(q[0] - .6, q[1] - .7, .55, "#FFFFFF") + (n ? circ(q[0], q[1], 5, "#FF6A55", 0).replace("/>", ' opacity=".3"/>') : "");
+    }
+    s += rod(D([[xb, y, 0], [xb, y, zt - .2]], true), 1.8, n ? "#8E98A3" : STEEL[0]);
+    s += checkFlag(P(xa, y, zt + .42), 12, .8);
+    return s;
+  }
+  /* by the track: a wall of painted tires, cones, a marshal's flag, a braking board of plain bars */
+  function tireWall(sx, sy, o){
+    var s = ell(sx + 6, sy + 4, 14, 3, "#1B2A3A", 0, .12);
+    for (var j = 0; j < 3; j++){
+      var cx = sx - 5 + j * 6.4, cy = sy + j * 3.7, col = o.snow ? "#F4F8FC" : j % 2 ? (o.night ? "#C9CED6" : "#FFFFFF") : (o.night ? "#B8444A" : RED[0]);
+      s += FO("M" + m(cx - 3.8, cy - 8.4) + " V" + f(cy) + " a3.8 1.9 0 0 0 7.6 0 V" + f(cy - 8.4) + " Z", col, 1.1) + L("M" + m(cx - 3.8, cy - 4.2) + " a3.8 1.9 0 0 0 7.6 0", .8, INK, .6) + ell(cx, cy - 8.4, 3.8, 1.9, col, 1) + ell(cx, cy - 8.4, 1.8, .9, DARK, 0);
+    }
+    return s;
+  }
+  function cone(sx, sy, o){
+    var c = o.night ? "#C9742A" : "#F28C28";
+    return ell(sx, sy, 4.4, 1.7, c, .9) + FO("M" + m(sx - 3, sy - .4) + " L" + m(sx - .9, sy - 9) + " h1.8 L" + m(sx + 3, sy - .4) + " Q" + m(sx, sy + 1.2) + " " + m(sx - 3, sy - .4) + " Z", c, 1) +
+      F("M" + m(sx - 2, sy - 4.4) + " L" + m(sx - 1.4, sy - 6.8) + " h2.8 L" + m(sx + 2, sy - 4.4) + " Z", o.snow ? "#FFFFFF" : "#FFFDF6") + (o.snow ? circ(sx, sy - 9, 1.3, "#FFFFFF", 0) : "");
+  }
+  function marshal(sx, sy, o, col){
+    var s = ell(sx, sy + .6, 6, 2, "#1B2A3A", 0, .12) + FO("M" + m(sx - 4.4, sy) + " v-6 h8.8 v6 z", o.night ? "#B9A66A" : "#F2D377", 1) + L("M" + m(sx - 4.4, sy - 3) + " h8.8", .8, "#B98F2E");
+    if (o.snow) s += ell(sx, sy - 6, 4.6, 1.3, "#FFFFFF", 0);
+    return s + plainFlag([sx + 6.4, sy + .6], 15, col, "#FFFFFF");
+  }
+  function brakeBoard(x, y, bars, o){
+    var b = P(x, y, 0), t = P(x, y, 1.15), s = L(T.seg(b, t), 2.4) + L(T.seg(b, t), 1, STEEL[0]), d = "";
+    s += FO(D(onY(y + .02, rectUV(x - .42, x + .42, .7, 1.5))), o.night ? "#D9D6CC" : "#FFFFFF", 1);
+    for (var i = 0; i < bars; i++){ var u = x - .26 + (i + (3 - bars) / 2) * .26; d += D(onY(y + .03, [[u - .06, .82], [u + .06, 1.38]]), true); }
+    return s + L(d, 1.7, o.night ? "#B8444A" : RED[0]);
+  }
+  var scenes = {
+    "race-circuit": T.hillScene({ farLift: 0,
+      note: "Race day: a hairpin with red and white curbs on the far hill, a grandstand under a striped canopy, little cars far off, and the track itself across the foot of the hill, under its start lights",
+      path: "stones", treeKind: "round", lamp: "iron", grade: ["#FFE9B8", .04],
+      ground: function(o){ return o.snow ? ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"] : o.night ? ["#4F8E5E", "#458253", "#3B7549", "#2E5F3B"] : ["#A6DC88", "#95D078", "#80C267", "#5FA650"]; },
+      landExtra: function(o){ return footTrack(o); },
+      sky: function(o){
+        if (o.night) return T.bands(["#141C42", "#1A2550", "#22305F", "#2B3C6E"], 0, 300) + T.starField(29, 20, 80) + T.moon(66, 34);
+        return T.bands(["#8FD0F6", "#A6DAF8", "#BDE4FA", "#D6EFFC"], 0, 300) + T.sun(68, 32) + T.cloud(172, 22, .6) + T.cloud(318, 30, .75);
+      },
+      far: function(o){
+        var n = o.night, sn = o.snow, s = "";
+        var hc = sn ? ["#EEF5FB", "#E2EDF6", "#D3E2EF"] : n ? ["#3F7458", "#37694F", "#2F5C45"] : ["#C6EBB0", "#B0DE98", "#9BD084"];
+        var tc = sn ? ["#F7FBFF", "#DCEAF6"] : n ? ["#2F5E48", "#254E3B"] : ["#6DB862", "#4F9A52"];
+        /* the far ridge and its trees */
+        var rd = "M0 94 Q46 78 104 82 Q160 62 222 72 Q282 56 336 70 Q372 64 400 74";
+        s += F(rd + " V300 H0 Z", hc[0]) + L(rd, 1.2, INK, .45);
+        [[150, 66, 6], [162, 63, 7.4], [174, 66, 5.6], [226, 68, 6], [238, 65, 7], [296, 61, 6.4], [308, 63, 5.4]].forEach(function(q, k){ s += T.canopy(q[0], q[1], q[2], tc, 30 + k); });
+        /* the hairpin's hill on the left: the track climbs it, turns round and dives behind Timmy's hill */
+        var hd = "M180 98 Q112 58 20 72";
+        s += F(hd + " V300 H180 Z", hc[1]) + L(hd, 1.2, INK, .45);
+        [[60, 62, 7], [72, 60, 6], [134, 70, 6]].forEach(function(q, k){ s += T.canopy(q[0], q[1], q[2], tc, 50 + k); });
+        var bend = "M166 82 C138 77 104 74 82 74 C61 74 51 80 52 87 C53 94 63 96.4 75 97.4 C88 98.4 102 101 118 107";
+        s += ribbon(bend, 6.6, o, false);
+        s += ribbon("M96 74.4 C90 74.1 86 74 82 74 C61 74 51 80 52 87 C53 94 63 96.4 75 97.4 C80 97.8 84 98.4 88 99", 6.6, o, true);
+        s += carSide(124, 77.6, .78, -1, n ? "#3F6FB0" : TEAM.c, o) + carSide(84, 100.2, .92, 1, n ? "#B8444A" : RED[0], o);
+        /* a marshal's post at the apex */
+        s += FO("M66 86 h7 v-5 h-7 z", n ? "#B9A66A" : "#F2D377", .8) + L("M74 86 V75", 1.6) + L("M74 86 V75", .7, "#D9DFE5") + FO("M74.4 75 l6 1.8 -6 2 z", n ? "#C9B13E" : YEL, .7);
+        /* the straight on the right: the grandstand behind it, a floodlight mast, a car going by */
+        s += F("M236 104 H400 V300 H236 Z", hc[1]);
+        s += mast(274, 100, 44, o) + grandstand(o, 286, 352, 101);
+        s += ribbon("M240 104.4 H404", 6.6, o, false);
+        s += carSide(330, 106.4, .92, -1, n ? "#C9B13E" : YEL, o);
+        s += F("M236 109 H400 V300 H236 Z", hc[2]) + L("M236 109 H400", .9, INK, .4);
+        return s;
+      },
+      flat: function(o, on){
+        var ok = function(sx, sy, x, y){ return on(sx, sy, x, y) && !(x > 16.2 && x < 20.1); };
+        if (o.snow) return T.scatter(181, 10, ok, function(sx, sy){ return ell(sx, sy, 3, 1.2, "#DCEAF6", 0); }).join("");
+        var tcol = o.night ? "#3B7549" : "#5FA650";
+        return T.scatter(181, 30, ok, function(sx, sy){ return T.tuft(sx, sy, tcol, .75); }).join("") +
+          T.scatter(182, 12, ok, function(sx, sy){ var c = o.night ? "#B9C9B0" : "#FFFFFF"; return circ(sx - 1.2, sy, 1.1, c, .4) + circ(sx + 1.2, sy, 1.1, c, .4) + circ(sx, sy - 1.4, 1.1, c, .4) + circ(sx, sy - .4, .6, "#FFE27A"); }).join("");
+      },
+      props: function(o, on){
+        var ok = function(sx, sy, x, y){ return on(sx, sy, x, y) && !(x > 15.6 && x < 20.4); };
+        var tc = o.snow ? ["#F7FBFF", "#DCEAF6"] : o.night ? ["#3F7550", "#336244"] : ["#7CC46A", "#4F9A52"];
+        var out = T.scatter(183, 8, ok, function(sx, sy, i, R, x, y){
+          var k = i % 4, s;
+          if (k === 0) s = tireWall(sx, sy, o);
+          else if (k === 1) s = ell(sx + 3, sy + .8, 9, 2.4, "#1B2A3A", 0, .12) + cone(sx - 3, sy, o) + cone(sx + 5, sy + 2.4, o);
+          else if (k === 2) s = marshal(sx, sy, o, i % 8 === 2 ? (o.night ? "#C9B13E" : YEL) : (o.night ? "#4FA872" : "#5FD08A"));
+          else s = T.canopy(sx, sy - 7, 8 + R() * 3, tc, 44 + i);
+          return { x: x, y: y, s: s };
+        });
+        /* the start-light gantry, and the braking boards before the line: three bars, two, one */
+        out.push({ x: TRK.b + .55, y: TRK.line, s: startGantry(o) });
+        [[11.6, 3], [9.9, 2], [8.2, 1]].forEach(function(t){ out.push({ x: 16.25, y: t[0], s: brakeBoard(16.25, t[0], t[1], o) }); });
+        return out;
+      }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* the tire stack: where its top tire sits, and the wheel gun */
+  var TS = { x: 1.3, y: 1.4, r: .6, h: .4, n: 4 };
+  function wheelGun(x, y){
+    /* a pistol-grip impact wrench, its socket to the right, and its air hose */
+    return L("M" + m(x - 6, y - 1) + " q-5 2.4 -6.6 8 q-1 4 2.4 6", 2.6) + L("M" + m(x - 6, y - 1) + " q-5 2.4 -6.6 8 q-1 4 2.4 6", 1.2, YEL) +
+      FO("M" + m(x - 4.4, y - .4) + " l-1.6 6.4 h3.6 l1.2 -6 z", DARK, .9) +
+      FO("M" + m(x - 6.4, y - 4.4) + " h9 q1.6 0 1.6 1.6 v1.6 q0 1.6 -1.6 1.6 h-9 q-1.6 0 -1.6 -1.6 v-1.6 q0 -1.6 1.6 -1.6 z", TEAM.c, 1) + F("M" + m(x - 6.4, y - 1.6) + " h9 q1.2 0 1.5 -1 v.6 q0 1.6 -1.6 1.6 h-9 q-1.4 0 -1.6 -1.6 q.4 .4 1.7 .4 z", TEAM.s) +
+      FO("M" + m(x + 4.2, y - 3.6) + " h3.4 v3.2 h-3.4 z", STEEL[0], .8) + FO("M" + m(x + 7.6, y - 3) + " h2 v2 h-2 z", STEEL[2], .7) + L("M" + m(x - 5, y - 3.2) + " h5", .9, "#FFFFFF", .7);
+  }
+  /* the kart: its wheels (hub x, hub z, radius), far side then near side */
+  var KW = { rear: [.85, .34, .34], front: [2.58, .29, .29], far: 1.14, near: 2.76, w: .3 };
+  /* the podium: its three steps (x0, x1, height, the medal on its front) */
+  var PD = { y0: 1.55, y1: 2.6, steps: [[.42, 1.4, .9, ["#E3E8EC", "#8E98A3"], 2.7], [1.4, 2.4, 1.36, [GOLD[0], GOLD[1]], 3.3], [2.4, 3.38, .62, ["#E0A268", "#A46A34"], 2.2]], top: 1.36 };
+  /* a trophy cup in screen units: its foot at (x, y), k its size */
+  function cup(x, y, k){
+    var q = function(a, b){ return m(x + a * k, y - b * k); }, s = "";
+    s += FO("M" + q(-5, 0) + " L" + q(-5, 2.6) + " L" + q(5, 2.6) + " L" + q(5, 0) + " Z", "#4A3550", 1.2) + F("M" + q(-2.6, .7) + " L" + q(-2.6, 1.9) + " L" + q(2.6, 1.9) + " L" + q(2.6, .7) + " Z", GOLD[0]);
+    /* the handles */
+    s += L("M" + q(-5.6, 14.6) + " C" + q(-11.4, 15.4) + " " + q(-10.6, 8.4) + " " + q(-4.2, 8.2), 3.6) + L("M" + q(-5.6, 14.6) + " C" + q(-11.4, 15.4) + " " + q(-10.6, 8.4) + " " + q(-4.2, 8.2), 1.6, GOLD[1]);
+    s += L("M" + q(5.6, 14.6) + " C" + q(11.4, 15.4) + " " + q(10.6, 8.4) + " " + q(4.2, 8.2), 3.6) + L("M" + q(5.6, 14.6) + " C" + q(11.4, 15.4) + " " + q(10.6, 8.4) + " " + q(4.2, 8.2), 1.6, GOLD[1]);
+    /* the stem and the bowl */
+    s += FO("M" + q(-3.4, 2.6) + " L" + q(-1.2, 4.4) + " L" + q(-1.2, 6.4) + " L" + q(1.2, 6.4) + " L" + q(1.2, 4.4) + " L" + q(3.4, 2.6) + " Z", GOLD[1], 1.1);
+    var bowl = "M" + q(-6.6, 17) + " C" + q(-6.6, 9.6) + " " + q(-4, 6.2) + " " + q(0, 6.2) + " C" + q(4, 6.2) + " " + q(6.6, 9.6) + " " + q(6.6, 17) + " Z";
+    s += F(bowl, GOLD[0]) + F("M" + q(2.4, 17) + " C" + q(2.6, 11) + " " + q(1.6, 7.6) + " " + q(0, 6.2) + " C" + q(4, 6.2) + " " + q(6.6, 9.6) + " " + q(6.6, 17) + " Z", GOLD[1]) + O(bowl, 1.4);
+    s += '<ellipse cx="' + f(x) + '" cy="' + f(y - 17 * k) + '" rx="' + f(6.6 * k) + '" ry="' + f(1.7 * k) + '" fill="' + GOLD[2] + '" stroke="' + INK + '" stroke-width="1.2"/>';
+    s += L("M" + q(-4.6, 15) + " C" + q(-4.6, 11.6) + " " + q(-3.8, 9.4) + " " + q(-2.4, 8), 1.5, "#FFFFFF", .85);
+    return s + T.tinyTooth(x + .4 * k, y - 11.6 * k, .46 * k, "#FFFDF6");
+  }
+  /* a medal on a step's front: a plain disc with a rim, gold, silver or bronze (no numbers on the steps) */
+  function medal(c, r){ return circ(0, 0, r, c[0], .9) + circ(0, 0, r * .52, c[1], 0); }
+  var CONF = [RED[0], YEL, TEAM.c, "#5FD08A", "#B08CFF", "#FF8FB1", "#FFFFFF"];
+  var yard = {
+    "tire-stack": {
+      note: "Racing tires stacked, each with a colored band on its sidewall, a wheel leaning on them, a wheel gun and a jack beside them", spot: [3.35, 3.45],
+      egg: { n: "The tire stack", does: "the wheel gun whirs and a tire hops off the stack", say: "Zzzip! Four tires in two seconds. Brushing takes two minutes, and there's no pit crew for that." }, anim: "tp-jump 1.7s",
+      draw: function(o){
+        var sn = o.snow, s = ell.apply(null, P(1.9, 1.95, 0).concat([28, 10, "#1B2A3A", 0, .1])), i, q;
+        var bands = [RED[0], YEL, "#FFFFFF", "#5FD08A"];
+        /* the short stack behind, the tall stack */
+        for (i = 0; i < 2; i++) s += tireFlat(2.65, 1.0, i * .4, .58, .4, bands[(i + 2) % 4], sn && i === 1);
+        for (i = 0; i < TS.n; i++) s += tireFlat(TS.x, TS.y, i * TS.h, TS.r, TS.h, bands[i], sn && i === TS.n - 1);
+        if (sn) s += ell.apply(null, P(TS.x - .1, TS.y - .1, TS.n * TS.h).concat([5, 1.8, "#FFFFFF", 0]));
+        /* the wheel gun lying on the short stack, its hose down the side */
+        q = P(2.7, 1.05, .8); s += wheelGun(q[0] + 1, q[1] - .6);
+        /* a wheel standing against the tall stack, its rim and its one big nut showing */
+        s += wheelY(2.72, .34, 1.05, .6, .6, RED[0], STEEL[0]);
+        var spk = ""; for (i = 0; i < 5; i++){ var a = (i * 72 + 18) * Math.PI / 180; spk += D([[1.05, 2.73, .6], [1.05 + Math.cos(a) * .32, 2.73, .6 + Math.sin(a) * .32]], true); }
+        s += L(spk, 1, STEEL[2]);
+        q = P(1.05, 2.73, .6); s += circ(q[0], q[1], 1.5, GOLD[0], .7);
+        /* the jack: a low red frame on little wheels, a yellow lifting pad, a long handle with a grip */
+        s += box(2.15, 2.45, .1, 1.15, .5, .15, { top: RED[2], left: RED[0], right: RED[1] }, { sw: 1.3, si: .8 });
+        [[2.34, 2.96], [3.1, 2.96]].forEach(function(t){ s += FO(D(ring("y", t[1], t[0], .13, .13, 10)), DARK, .8); });
+        s += box(2.22, 2.53, .25, .36, .34, .12, { top: STEEL[0], left: STEEL[0], right: STEEL[1] }, { sw: 1.1, si: .7 });
+        var h0 = P(2.95, 2.7, .25), h1 = P(3.36, 2.7, 1.5);
+        s += rod(T.seg(h0, h1), 1.5, STEEL[0]) + rod(D([[3.36, 2.42, 1.5], [3.36, 2.98, 1.5]], true), 2, DARK);
+        return s;
+      },
+      bits: function(){
+        var t = P(TS.x, TS.y, TS.n * TS.h + .5), ax = T.RX(TS.r), ay = T.RY(TS.r), s = "", q = P(2.7, 1.05, .8);
+        /* the tire in the air, and the gun's whir */
+        s += '<g transform="rotate(-10 ' + m(t[0], t[1]) + ')">' + ell(t[0], t[1] + 3.6, ax, ay, TIRE[1], 1.4) + F("M" + m(t[0] - ax, t[1]) + " v3.6 h" + f(ax * 2) + " v-3.6 z", TIRE[1]) + ell(t[0], t[1], ax, ay, TIRE[2], 1.4) +
+          '<ellipse cx="' + f(t[0]) + '" cy="' + f(t[1]) + '" rx="' + f(ax * .78) + '" ry="' + f(ay * .78) + '" fill="none" stroke="#5FD08A" stroke-width="1.5"/>' + ell(t[0], t[1], ax * .5, ay * .5, "#17141B", .9) + "</g>";
+        s += L("M" + m(t[0] - 9, t[1] + 12) + " v5 M" + m(t[0], t[1] + 14) + " v5 M" + m(t[0] + 9, t[1] + 12) + " v5", 1.3, "#FFFFFF", .9);
+        s += L("M" + m(q[0] + 13, q[1] - 5) + " l3.4 -2 M" + m(q[0] + 13.6, q[1] - 2) + " l4 0 M" + m(q[0] + 13, q[1] + 1) + " l3.4 2", 1.3) + T.dmStar(q[0] + 11, q[1] - 2.4, 3.4, "#FFE27A", "");
+        return s;
+      }
+    },
+    "go-kart": {
+      note: "A small open go-kart: a bucket seat, a steering wheel, bumpers front and back and a nose plate with a tooth on it", spot: [3.35, 3.5],
+      egg: { n: "The go-kart", does: "it rolls forward and back, its wheels turning, puffing behind", say: "Vroom! I lap the yard in six seconds. I brush for a hundred and twenty." }, anim: "tp-pop 2.4s",
+      move: { "": "tp-rove 2.4s ease-in-out", ".tp-spin": "tp-spin .6s linear 4" },
+      draw: function(o){
+        var sn = o.snow, n = o.night, s = ell.apply(null, P(1.85, 1.95, 0).concat([27, 10, "#1B2A3A", 0, .12])), q, i, c0 = P(1.85, 1.95, 0);
+        var red = { top: "#EE5F64", left: RED[0], right: RED[1] }, pad = { top: WHT, left: "#E6E1D8", right: "#D5CEC0" }, thin = { sw: 1.2, si: .8 };
+        /* the far wheels, the axles, the back bumper */
+        s += wheelY(KW.far, KW.w, KW.rear[0], KW.rear[1], KW.rear[2], TIRE[2], YEL) + wheelY(KW.far, KW.w, KW.front[0], KW.front[1], KW.front[2], TIRE[2], YEL);
+        s += rod(D([[KW.rear[0], KW.far, KW.rear[1]], [KW.rear[0], KW.near - KW.w, KW.rear[1]]], true) + D([[KW.front[0], KW.far, KW.front[1]], [KW.front[0], KW.near - KW.w, KW.front[1]]], true), 1.1, STEEL[1]);
+        s += rod(D([[.7, 1.5, .3], [.38, 1.5, .34], [.38, 2.3, .34], [.7, 2.3, .3]], true), 1.5, STEEL[0]);
+        /* the floor pan, the far side pod, the engine behind the seat */
+        s += box(.7, 1.36, .2, 2.0, 1.1, .1, { top: STEEL[0], left: STEEL[1], right: STEEL[2] }, thin);
+        s += box(1.32, 1.24, .22, .86, .2, .3, red, thin);
+        s += box(.5, 1.46, .3, .38, .5, .44, { top: STEEL[0], left: STEEL[0], right: STEEL[1] }, thin) + L(D([[.88, 1.56, .4], [.88, 1.86, .4]], true) + D([[.88, 1.56, .54], [.88, 1.86, .54]], true), .8, INK, .6);
+        q = P(.68, 1.72, .74); s += ell(q[0], q[1] - 1.2, 3, 2.2, STEEL[1], 1) + ell(q[0], q[1] - 1.6, 1.5, 1, YEL, 0);
+        /* the bucket seat: a red shell with a cream pad, the bolsters, the cushion */
+        s += box(.92, 1.58, .3, .16, .68, 1.0, { top: "#EE5F64", left: RED[0], right: RED[1] }, { sw: 1.4, si: .9 });
+        s += FO(D(onX(1.085, rectUV(1.67, 2.17, .52, 1.2))), WHT, .9);
+        s += box(1.08, 1.58, .3, .56, .1, .46, red, thin) + box(1.08, 1.68, .3, .56, .48, .16, pad, thin) + box(1.08, 2.16, .3, .56, .1, .46, red, thin);
+        if (sn) s += ell.apply(null, P(1.36, 1.92, .47).concat([4.4, 1.6, "#FFFFFF", 0]));
+        /* the steering column and the wheel */
+        s += rod(D([[2.28, 1.92, .5], [1.9, 1.92, 1.08]], true), 1.2, STEEL[1]);
+        var sw = D(ring("x", 1.9, 1.92, 1.12, .31, 18));
+        s += L(sw, 3.6) + L(sw, 1.8, WHT) + L(D([[1.9, 1.63, 1.12], [1.9, 2.21, 1.12]], true) + D([[1.9, 1.92, 1.12], [1.9, 1.92, .83]], true), 1.2);
+        q = P(1.9, 1.92, 1.12); s += circ(q[0], q[1], 1.3, YEL, .7);
+        /* the nose: a red fairing, the yellow number plate on it with a tooth where a number would be */
+        s += FO(D([[2.2, 2.3, .22], [3.0, 2.2, .22], [3.0, 2.2, .34], [2.2, 2.3, .66]]), RED[0], 1.2) + FO(D([[3.0, 1.64, .22], [3.0, 2.2, .22], [3.0, 2.2, .34], [3.0, 1.64, .34]]), RED[1], 1.2);
+        s += FO(D([[2.2, 1.54, .66], [2.2, 2.3, .66], [3.0, 2.2, .34], [3.0, 1.64, .34]]), "#EE5F64", 1.2);
+        s += FO(D(onX(2.34, [[1.62, .6], [2.22, .6], [2.22, .96], [2.14, 1.04], [1.7, 1.04], [1.62, .96]])), YEL, 1.1);
+        s += onWall("x", 2.35, 1.92, .81, T.tinyTooth(0, 0, .44, "#FFFDF6"));
+        /* the near side pod, with a star on its plate */
+        s += box(1.32, 2.5, .22, .86, .2, .3, red, thin);
+        s += onWall("y", 2.71, 1.75, .37, ell(0, 0, 3.2, 2.2, "#FFFFFF", .7) + T.star5(0, .1, 1.7, YEL));
+        /* the front bumper */
+        s += rod(D([[2.9, 1.5, .28], [3.14, 1.5, .28], [3.14, 2.34, .28], [2.9, 2.34, .28]], true), 1.5, STEEL[0]);
+        /* the near wheels: they turn */
+        s += wheelY(KW.near, KW.w, KW.rear[0], KW.rear[1], KW.rear[2], YEL, null, true) + wheelSpin(KW.near, KW.rear[0], KW.rear[1], KW.rear[2], TIRE[2], YEL);
+        s += wheelY(KW.near, KW.w, KW.front[0], KW.front[1], KW.front[2], YEL, null, true) + wheelSpin(KW.near, KW.front[0], KW.front[1], KW.front[2], TIRE[2], YEL);
+        if (n){ q = P(3.14, 1.92, .3); s += circ(q[0], q[1], 1.2, K.litHot, .5); }
+        /* drawn a little larger than it was laid out */
+        return '<g transform="translate(' + m(c0[0], c0[1]) + ") scale(1.3) translate(" + m(-c0[0], -c0[1]) + ')">' + s + "</g>";
+      },
+      lights: function(){ var q = P(3.5, 1.9, .3); return T.glowAt(q[0], q[1], 6); },
+      bits: function(){
+        var q = P(-.1, 1.9, .5), s = "";
+        [[0, 0, 3.4], [-5, -3, 4.4], [-11, -5, 5.2]].forEach(function(t){ s += circ(q[0] + t[0], q[1] + t[1], t[2], "#FFFFFF", .9); });
+        s += L("M" + m(q[0] - 2, q[1] + 8) + " h-9 M" + m(q[0] + 3, q[1] + 12) + " h-11 M" + m(q[0] + 8, q[1] + 16) + " h-9", 1.3, "#FFFFFF", .9);
+        return s;
+      }
+    },
+    "podium": {
+      note: "A three-step winner's podium in front of a checkered backdrop: a big gold cup on the top step, medals on the steps, two flags, confetti and streamers", spot: [3.3, 3.5],
+      egg: { n: "The winner's podium", does: "confetti and streamers rain down and the cup gleams", say: "First place! I'd like to thank my toothbrush, my floss and two minutes, twice a day." }, anim: "tp-pop 3s",
+      draw: function(o){
+        var n = o.night, sn = o.snow, s = ell.apply(null, P(1.9, 2.0, 0).concat([31, 11, "#1B2A3A", 0, .1])), i, q;
+        var by = 1.18, bx0 = .2, bx1 = 3.4, bz0 = .3, bz1 = 2.4, bzt = 2.9;
+        /* the backdrop: two posts, a checkered board, a blue header with a gold tooth between two stars */
+        s += rod(D([[bx0 + .2, by - .07, 0], [bx0 + .2, by - .07, bz0]], true) + D([[bx1 - .2, by - .07, 0], [bx1 - .2, by - .07, bz0]], true), 1.6, STEEL[1]);
+        s += box(bx0, by - .14, bz0, bx1 - bx0, .14, bzt - bz0, { top: sn ? "#FFFFFF" : STEEL[0], left: "#FFFFFF", right: STEEL[1] });
+        s += F(checks(onY, by, bx0, bx1, bz0, bz1, 8, 5), DARK) + L(D(onY(by, [[bx0, bz1], [bx1, bz1]]), true), 1);
+        s += F(D(onY(by, rectUV(bx0 + .03, bx1 - .03, bz1 + .02, bzt - .03))), RED[0]) + L(D(onY(by, [[bx0 + .12, bzt - .12], [bx1 - .12, bzt - .12]]), true), .8, "#FFFFFF", .6);
+        s += onWall("y", by + .01, .8, 2.65, T.tinyTooth(0, 0, .42, GOLD[0])) + onWall("y", by + .01, 2.8, 2.65, T.tinyTooth(0, 0, .42, GOLD[0]));
+        /* the flags at its ends */
+        s += plainFlag(P(bx0 + .06, by - .07, bzt), 13, RED[0], "#FFFFFF") + plainFlag(P(bx1 - .06, by - .07, bzt), 13, YEL, TEAM.c);
+        /* a red carpet up to the top step */
+        s += FO(D([[1.5, PD.y1, 0], [2.3, PD.y1, 0], [2.3, 3.5, 0], [1.5, 3.5, 0]]), sn ? "#F4F8FC" : RED[0], 1.1) + L(D([[1.58, PD.y1, 0], [1.58, 3.5, 0]], true) + D([[2.22, PD.y1, 0], [2.22, 3.5, 0]], true), .8, GOLD[0]);
+        /* the three steps: white, a red band round the top of each, its medal on the front */
+        PD.steps.forEach(function(t){
+          s += box(t[0], PD.y0, 0, t[1] - t[0], PD.y1 - PD.y0, t[2], { top: "#FFFFFF", left: TEAM.c, right: TEAM.s });
+          s += F(D(onY(PD.y1, rectUV(t[0], t[1], t[2] - .15, t[2]))), "#FFFFFF") + F(D(onX(t[1], rectUV(PD.y0, PD.y1, t[2] - .15, t[2]))), "#DDE2E8");
+          s += L(D(onY(PD.y1, [[t[0], t[2] - .15], [t[1], t[2] - .15]]), true) + D(onX(t[1], [[PD.y0, t[2] - .15], [PD.y1, t[2] - .15]]), true), .8);
+          s += O(D([[t[0], PD.y1, 0], [t[1], PD.y1, 0], [t[1], PD.y0, 0], [t[1], PD.y0, t[2]], [t[0], PD.y0, t[2]], [t[0], PD.y1, t[2]]]), 2) + L(D([[t[0], PD.y1, t[2]], [t[1], PD.y1, t[2]], [t[1], PD.y0, t[2]]], true) + D([[t[1], PD.y1, t[2]], [t[1], PD.y1, 0]], true), 1.3);
+          s += onWall("y", PD.y1 + .01, (t[0] + t[1]) / 2, (t[2] - .15) / 2, medal(t[3], t[4]));
+          if (sn) s += ell.apply(null, P((t[0] + t[1]) / 2, 2.05, t[2]).concat([6, 2, "#F4F8FC", 0]));
+        });
+        /* the cup on the top step */
+        q = P(1.9, 2.08, PD.top); s += ell(q[0], q[1] + .4, 7, 2.4, "#1B2A3A", 0, .16) + cup(q[0], q[1], 1.12);
+        /* confetti where it fell */
+        [[.6, 3.0, 0, 1], [1.15, 3.3, 0, 5], [2.7, 3.1, 0, 2], [3.2, 2.85, 0, 0], [.25, 2.4, 0, 3]].forEach(function(t, k){
+          q = P(t[0], t[1], t[2]);
+          s += '<path d="M' + m(q[0], q[1]) + ' l2.4 .8 -.8 2 -2.4 -.8 z" fill="' + CONF[t[3]] + '" stroke="' + INK + '" stroke-width=".5" transform="rotate(' + (k * 47 % 90) + " " + m(q[0], q[1]) + ')"/>';
+        });
+        return s;
+      },
+      lights: function(){ var q = P(1.9, 2.08, PD.top + .8); return T.glowAt(q[0], q[1], 13); },
+      bits: function(){
+        var c = P(1.9, 2.0, 3.6), s = "", R = T.rng(88), i;
+        /* confetti falling over the whole podium */
+        for (i = 0; i < 26; i++){
+          var x = c[0] - 30 + R() * 60, y = c[1] - 6 + R() * 30;
+          s += '<path class="tp-leaf" d="M' + m(x, y) + ' l2.8 .9 -.9 2.4 -2.8 -.9 z" fill="' + CONF[i % CONF.length] + '" stroke="' + INK + '" stroke-width=".4" style="animation-duration:2.6s;animation-delay:' + f(-R() * 2.6) + 's"/>';
+        }
+        /* two streamers, and the cup's gleam */
+        [[-20, "#FF8FB1", 1], [18, "#5FD08A", -1]].forEach(function(t){
+          var sx = c[0] + t[0], d = "M" + m(sx, c[1] + 2) + " q" + f(5 * t[2]) + " 4 0 9 q" + f(-5 * t[2]) + " 5 0 10 q" + f(5 * t[2]) + " 5 0 10";
+          s += L(d, 2.6) + L(d, 1.2, t[1]);
+        });
+        var q = P(1.9, 2.08, PD.top);
+        return s + T.dmStar(q[0] - 7, q[1] - 21, 4.4, "#FFFFFF", "") + T.dmStar(q[0] + 8, q[1] - 14, 3.2, "#FFF3B0", "", .4);
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  /* Timmy's box: 200 x 262, y from -30; his eyes at y 84, his smile from 101 to 116, his hands at 33 120 and 167 120,
+     his body's edge at 110 from x 50.6 to 149.4 and its hem (HEM) round the bottom of the crown to 157 */
+  var HEM = "Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 100 157 Q80 156 65 143 Q60 132 53.4 131 Q50.4 121 50.6 110";
+  var RJ = ' stroke-linejoin="round" stroke-linecap="round"', O2r = O2 + RJ, O3r = O3 + RJ, O4r = O4 + RJ, O14 = O2.replace("2.2", "1.4") + RJ;
+  var ln = function(d, col, w, op){ return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (op ? ' opacity="' + op + '"' : "") + "/>"; };
+  function polyD(pts){ return "M" + pts.map(function(q){ return f(q[0]) + " " + f(q[1]); }).join(" L") + " Z"; }
+  var hemY = function(x){ return 157 - .0114 * (x - 100) * (x - 100); };
+  /* the checkered flag: a pole up from his left hand, the flag flying to the right over his shoulder, a wave in it */
+  var flag = (function(){
+    var top = [10.6, -18], d = [.158, .988], cols = 7, rows = 5, len = 66, i, j, cells = "", edge = [], N = 14;
+    function pt(u, v){
+      var a = 4 + 40 * v;
+      return [top[0] + d[0] * a + u * len, top[1] + d[1] * a + u * u * 7 - u * 2 + Math.sin(u * Math.PI * 2.2) * 4.2 * Math.min(1, u * 2.5)];
+    }
+    for (i = 0; i < cols; i++) for (j = 0; j < rows; j++) if ((i + j) % 2 === 0)
+      cells += polyD([pt(i / cols, j / rows), pt((i + .5) / cols, j / rows), pt((i + 1) / cols, j / rows), pt((i + 1) / cols, (j + 1) / rows), pt((i + .5) / cols, (j + 1) / rows), pt(i / cols, (j + 1) / rows)]);
+    for (i = 0; i <= N; i++) edge.push(pt(i / N, 0));
+    for (i = N; i >= 0; i--) edge.push(pt(i / N, 1));
+    var out = polyD(edge), fold = polyD([pt(.3, 0), pt(.4, 0), pt(.5, 0), pt(.5, 1), pt(.4, 1), pt(.3, 1)]);
+    return ln("M36 140 L10.2 -21", INK, 7) + ln("M36 140 L10.2 -21", "#E2B887", 3.2) + ln("M33 128 L13 4", "#FFFFFF", 1, .5) +
+      '<circle cx="10" cy="-23" r="4.2" fill="' + GOLD[0] + '" ' + O2 + "/>" +
+      '<path d="' + out + '" fill="#FFFFFF" ' + O3r + '/><path d="' + cells + '" fill="' + DARK + '"/><path d="' + fold + '" fill="#1B2A3A" opacity=".14"/><path d="' + out + '" fill="none" ' + O3r + "/>";
+  })();
+  /* the helmet: its shell and the opening for his face, the visor flipped up over it */
+  var SHELL = "M46 124 C39 100 33 62 44 36 C56 8 80 -3 100 -3 C120 -3 144 8 156 36 C167 62 161 100 154 124 Q128 141 100 141 Q72 141 46 124 Z";
+  var PORT = "M61 71 Q100 61 139 71 C146 85 146 104 138 116 Q100 127 62 116 C54 104 54 85 61 71 Z";
+  var VISOR = "M42 70 C43 42 68 19 100 19 C132 19 157 42 158 70 L147 67 C144 52 126 41 100 41 C74 41 56 52 53 67 Z";
+  /* the suit's checkered waist: one row of squares that follows his hem */
+  var waist = (function(){
+    var d = "", x0 = 58, x1 = 142, n = 12, w = (x1 - x0) / n, i, j;
+    for (i = 0; i < n; i++) for (j = 0; j < 1; j++) if ((i + j) % 2 === 0){
+      var a = x0 + i * w, b = a + w, o0 = 11.4, o1 = 4.2;
+      d += polyD([[a, hemY(a) - o0], [b, hemY(b) - o0], [b, hemY(b) - o1], [a, hemY(a) - o1]]);
+    }
+    var top = [], bot = [];
+    for (i = 0; i <= n; i++){ var x = x0 + i * w; top.push([x, hemY(x) - 11.4]); bot.unshift([x, hemY(x) - 4.2]); }
+    return '<path d="' + polyD(top.concat(bot)) + '" fill="#FFFFFF"/><path d="' + d + '" fill="' + DARK + '"/><path d="' + polyD(top.concat(bot)) + '" fill="none" ' + O14 + "/>";
+  })();
+  var outfits = {
+    "checkered-flag": {
+      note: "A black and white checkered flag on a short pole in his hand, waving over his shoulder",
+      back: flag,
+      say: ["And that's the checkered flag! Two minutes of brushing, done.", "I wave this for anyone who flosses. You'd be surprised how short the race is.", "Final lap! Don't skip the back molars."]
+    },
+    "racing-helmet": {
+      note: "A blue full-face racing helmet with a white stripe and a tooth on it, the visor flipped up so his eyes show", noLoupes: true,
+      top: '<path fill-rule="evenodd" d="' + SHELL + " " + PORT + '" fill="' + TEAM.c + '"/>' +
+        '<path d="M134 11 C146 19 152 28 156 36 C167 62 161 100 154 124 Q146 130 137 134 C151 100 153 50 134 11 Z" fill="' + TEAM.s + '"/>' +
+        /* the stripe over the top and down the chin bar */
+        p("M89 -2.2 Q100 -4 111 -2.2 L112 64.4 Q100 62.4 88 64.4 Z", "#FFFFFF", O2r) + ln("M92.4 -1.4 L91.8 62.4 M107.6 -1.4 L108.2 62.4", RED[0], 2) +
+        p("M90 124.4 Q100 125.6 110 124.4 L110.6 140 Q100 141.2 89.4 140 Z", "#FFFFFF", O2r) + ln("M93 125.6 L92.6 139.4 M107 125.6 L107.4 139.4", RED[0], 2) +
+        T.tinyTooth(100, 53, .9, GOLD[0]) +
+        ln("M68 127.6 l9 2.6 M66.4 133 l9 2.6 M132 127.6 l-9 2.6 M133.6 133 l-9 2.6", INK, 2.4, .7) +
+        /* the padding round the opening, the shell's outline */
+        ln(PORT, INK, 10) + ln(PORT, "#4A4452", 5.6) +
+        '<path d="' + SHELL + '" fill="none" ' + O4r + "/>" + ln("M51 36 C59 19 73 8 87 4", "#FFFFFF", 3.4, .5) +
+        /* the visor, up, and its pivots */
+        '<path d="' + VISOR + '" fill="#A9E4F5" opacity=".9"/><path d="M124 23 C142 30 156 48 158 70 L147 67 C145 54 136 44 122 41 Z" fill="#6FC4E0" opacity=".7"/>' +
+        '<path d="' + VISOR + '" fill="none" ' + O3r + "/>" + ln("M57 51 C65 38 79 30 94 27", "#FFFFFF", 3.2, .85) +
+        '<circle cx="47.6" cy="69" r="5.2" fill="' + GOLD[0] + '" ' + O2 + '/><circle cx="152.4" cy="69" r="5.2" fill="' + GOLD[1] + '" ' + O2 + '/><circle cx="46.4" cy="67.6" r="1.4" fill="#FFFFFF"/>',
+      say: ["Helmet on, visor up. Safety first, then speed.", "It protects my whole crown. I'm mostly crown.", "Lights out and away we go! To the sink. To brush."]
+    },
+    "racing-suit": {
+      note: "A red one-piece racing suit: a navy collar, white stripes down the arms, blank patches, a checkered waist, driving gloves and a gold medal on a ribbon",
+      face: /* the sleeves down his arms, two white stripes on each, the gloves and their yellow cuffs */
+        p("M57 103.4 C44 100 32.4 105.4 28.4 114.6 C25.2 122.4 31 129 38.4 125.8 C43.4 122.6 48.4 118.8 57 118.8 Z", RED[0], O3r) + p("M143 103.4 C156 100 167.6 105.4 171.6 114.6 C174.8 122.4 169 129 161.6 125.8 C156.6 122.6 151.6 118.8 143 118.8 Z", RED[1], O3r) +
+        ln("M56 107 C50.6 104.6 45.4 104.8 40.4 106.6 M56 112.6 C51 111.8 46 112.8 42 115", "#FFFFFF", 2.2) + ln("M144 107 C149.4 104.6 154.6 104.8 159.6 106.6 M144 112.6 C149 111.8 154 112.8 158 115", "#FFFFFF", 2.2) +
+        p("M37.4 105 C33 106.8 30 110.4 28.4 114.6 C25.2 122.4 31 129 38.4 125.8 C39.4 125.3 40.3 124.7 41.2 124.1 Z", TEAM.c, O3r) + p("M162.6 105 C167 106.8 170 110.4 171.6 114.6 C174.8 122.4 169 129 161.6 125.8 C160.6 125.3 159.7 124.7 158.8 124.1 Z", TEAM.s, O3r) +
+        ln("M38 106 L41 123", YEL, 2.4) + ln("M162 106 L159 123", YEL, 2.4) +
+        /* the suit, its right half in shade, white side panels */
+        p("M50.6 110 Q100 126 149.4 110 " + HEM + " Z", RED[0], O3r) + '<path d="M101 122 Q126 118 149.4 110 Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 99 157 Q101 140 101 122 Z" fill="' + RED[1] + '"/>' +
+        '<path d="M50.6 110 Q56 112.6 61.4 114.4 L66.4 143.8 Q60 132 53.4 131 Q50.4 121 50.6 110 Z" fill="#FFFFFF"/><path d="M149.4 110 Q144 112.6 138.6 114.4 L133.6 143.8 Q140 132 146.6 131 Q149.6 121 149.4 110 Z" fill="#E6E1D8"/>' +
+        ln("M61.4 114.4 L66.4 143.8 M138.6 114.4 L133.6 143.8", INK, 1.4, .7) +
+        /* the checkered waist, the zip */
+        waist + ln("M100 124 V146", INK, 1.6, .8) +
+        '<path d="M50.6 110 Q100 126 149.4 110 ' + HEM + ' Z" fill="none" ' + O3r + "/>" +
+        /* blank patches: shapes where a sponsor's name would go */
+        p("M66.4 122.6 h11.6 q1.4 0 1.4 1.4 v5.4 q0 1.4 -1.4 1.4 h-11.6 q-1.4 0 -1.4 -1.4 v-5.4 q0 -1.4 1.4 -1.4 z", "#FFFFFF", O14) + T.star5(72.2, 127, 3.1, TEAM.c).replace('stroke-width="1.2"', 'stroke-width=".8" stroke-linejoin="round"') +
+        '<ellipse cx="127.6" cy="126.8" rx="6.6" ry="4" fill="' + YEL + '" ' + O14 + "/>" + p("M127.6 124 l2.6 2.8 -2.6 2.8 -2.6 -2.8 z", RED[0], O14.replace("1.4", ".8")) +
+        /* the collar */
+        p("M50.2 108.8 Q100 125.4 149.8 108.8 L149.4 114.2 Q100 130.8 50.6 114.2 Z", NAVY[0], O2r) + ln("M100 117.6 V122.6", INK, 1.6) + ln("M57 112.2 Q78 119.4 95 120.6", "#FFFFFF", 1.1, .5) +
+        '' +
+        /* the winner's medal on its ribbon */
+        p("M85 121.4 L93 123 L102.4 134 L97 136.4 Z", TEAM.c, O14) + p("M115 121.4 L107 123 L97.6 134 L103 136.4 Z", TEAM.s, O14) + ln("M89.6 123 L99.4 134.6", "#FFFFFF", 1.2, .8) +
+        '<circle cx="100" cy="138.6" r="7.4" fill="' + GOLD[0] + '" ' + O2 + '/><circle cx="100" cy="138.6" r="5.2" fill="' + GOLD[1] + '"/>' + T.tinyTooth(100, 138.9, .72, "#FFFDF6") + ln("M94.8 136 Q96 133.6 98.6 132.8", "#FFFFFF", 1.4, .8),
+      say: ["Fastest lap of the day! Slowest brush, though: two full minutes.", "My pit crew is a toothbrush and some floss.", "Gloves on, medal on. The patches are blank: I only race for clean teeth."]
+    }
+  };
+
+  return { k: "raceway", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the golf set: tools/figures/site/packs/golf.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, D2 = T.D2, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK;
+  var onY = T.onY, onX = T.onX, rectUV = T.rectUV, lumps = T.lumps, rng = T.rng;
+  var GREEN = { c: "#3A8A5C", s: "#2B6E48" }, WHT = "#FFFDF6", WSH = "#E5DFD2", CREAM = ["#F6EEDC", "#DDD2BA"], RED = ["#D9483B", "#B5382E"], NAVY = ["#2F4472", "#223358"], GOLD = ["#F2C94C", "#C9971C"];
+  var STEEL = ["#D5DBE1", "#A9B3BE", "#6E7A88"], TAN = ["#C9925A", "#B07A44", "#94643A"], SAND = ["#F4E3B4", "#E2C98C", "#C9AC6A"];
+  function m(x, y){ return f(x) + " " + f(y); }
+  function hex(c){ return [1, 3, 5].map(function(i){ return parseInt(c.substr(i, 2), 16); }); }
+  function mix(a, b, t){ var x = hex(a), y = hex(b); return "#" + x.map(function(v, i){ return ("0" + Math.round(v + (y[i] - v) * t).toString(16)).slice(-2); }).join(""); }
+  /* a line in two strokes, ink under color */
+  function rod(d, w, col){ return L(d, w + 1.6) + L(d, w, col); }
+  /* points round a circle on a wall plane (face "y": the plane y = pl, u along x; face "x": x = pl, u along y) */
+  function ring(face, pl, uc, vc, r, n, a0, a1){
+    var out = [], k = n || 24, s0 = a0 == null ? 0 : a0, s1 = a1 == null ? 360 : a1;
+    for (var i = 0; i <= k; i++){ if (i === k && s1 - s0 >= 360) break; var t = (s0 + (s1 - s0) * i / k) * Math.PI / 180, uu = uc + Math.cos(t) * r, vv = vc + Math.sin(t) * r; out.push(face === "y" ? [uu, pl, vv] : [pl, uu, vv]); }
+    return out;
+  }
+  /* a golf ball in screen space: white, a few dimples when it is big enough to show them */
+  function ball(x, y, r, sw){
+    var s = circ(x, y, r, "#FFFFFF", sw == null ? .8 : sw);
+    if (r > 2) s += circ(x - r * .3, y - r * .05, r * .12, "#B9C3CC") + circ(x + r * .3, y - r * .3, r * .12, "#B9C3CC") + circ(x + r * .1, y + r * .38, r * .12, "#B9C3CC");
+    return s;
+  }
+  /* a flagstick with its plain red pennant, in screen space: its foot at (x, y), h tall */
+  function pin(x, y, h, k){
+    k = k || 1;
+    var t = y - h, d = "M" + m(x, y) + " V" + f(t);
+    return L(d, 1.1 * k + 1.5) + L(d, 1.1 * k, "#FFF4C2") + circ(x, t - 1.1 * k, 1.3 * k, GOLD[0], .7) +
+      G("tp-flag", FO("M" + m(x + .7 * k, t + .5 * k) + " L" + m(x + 12 * k, t + 3.9 * k) + " L" + m(x + .7 * k, t + 7.4 * k) + " Z", RED[0], Math.max(.8, k)));
+  }
+  /* a club's head at the tip of its shaft, in screen space: "w" a wood, "c" a wood in its knit cover, "p" a putter,
+     else an iron; it points right unless flip */
+  function clubHead(x, y, kind, k, flip){
+    var d = flip ? -1 : 1, q = function(a, b){ return m(x + a * k * d, y + b * k); };
+    if (kind === "w") return FO("M" + q(-1.2, 1) + " C" + q(-2, -3.6) + " " + q(3, -5.4) + " " + q(6.4, -3.6) + " C" + q(8.8, -2) + " " + q(8, 1.8) + " " + q(4.6, 2.6) + " C" + q(2, 3) + " " + q(-.6, 2.6) + " " + q(-1.2, 1) + " Z", "#8A4E22", .9) +
+      L("M" + q(.6, -1.6) + " Q" + q(3.2, -3.8) + " " + q(5.8, -2.6), .8, "#D9965A") + L("M" + q(.8, 2) + " L" + q(5, 2), .9, GOLD[0]);
+    if (kind === "c") return FO("M" + q(-2.8, 3) + " C" + q(-4, -3) + " " + q(-2, -9.6) + " " + q(2.4, -10) + " C" + q(6.4, -10) + " " + q(7.4, -4.6) + " " + q(5, 2.4) + " Q" + q(1, 4.2) + " " + q(-2.8, 3) + " Z", GREEN.c, .9) +
+      L("M" + q(-3.2, -1) + " Q" + q(1.4, .8) + " " + q(6, -1.6) + " M" + q(-2.8, -5) + " Q" + q(1.6, -3.4) + " " + q(6.4, -5.6), 1.3, WHT) + circ(x + 2.2 * k * d, y - 11.4 * k, 2.3 * k, WHT, .8);
+    if (kind === "p") return FO("M" + q(-1, -1.2) + " L" + q(6.6, -1.8) + " L" + q(6.8, 1.4) + " L" + q(-1, 1.6) + " Z", GOLD[0], .9);
+    return FO("M" + q(-1, 1) + " L" + q(.2, -2.8) + " L" + q(6, -4.4) + " L" + q(6.8, -1.2) + " L" + q(1.4, 2) + " Z", STEEL[0], .9) + L("M" + q(1.6, -1.6) + " L" + q(5.6, -2.8) + " M" + q(1.8, -.2) + " L" + q(5.8, -1.6), .5, STEEL[2]);
+  }
+
+  /* ------------------------------------------------------------------ the home: the golf lodge ---------------------- */
+  var homes = {
+    "golf-lodge": {
+      note: "A white clapboard lodge under a green roof: a veranda on posts, clubs by the door, flower boxes, and a gold tooth over a golf pennant on the cupola",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the ridge", paint: "Roof paint: both roofs, the shutters and the door" },
+      door: [5.5, 8.5], brush: [7.95, 9.23], statue: [3.15, 9.6], spots: { door: [6.45, 10.25] }, h: 8.8,
+      eaves: [[2.4, 8.62, 3.66], [8.6, 8.62, 3.66]], foot: [2.6, 3.2, 8.4, 8.5], base: [[2.6, 8.5], [8.4, 8.5], [8.4, 3.2]], block: [2.4, 2.9, 8.8, 8.95],
+      draw: function(o){
+        var u = o.up || {}, n = o.night, sn = o.snow, s = "", lights = "", i, q, w, z;
+        var tr = (o.paint && o.paint !== "cream" && T.BOLD[o.paint]) || GREEN;
+        var roof = [tr.c, tr.s, mix(tr.s, "#1B2A3A", .25)], roofLt = mix(tr.c, "#FFFFFF", .18);
+        var X0 = 2.6, X1 = 8.4, Y0 = 3.2, Y1 = 7.5, zw = 4.5, dz = .28;
+        var e0 = X0 - .35, e1 = X1 + .35, ye = Y1 + .3, yb = Y0 - .3, ym = (ye + yb) / 2, ze = 4.45, zr = ze + (ye - ym);
+        var wy = function(a, b, c, d){ return D(onY(Y1, rectUV(a, b, c, d))); };
+        /* the stone chimney, behind the ridge (the roof covers its foot) */
+        var ch = [6.6, 3.75, .9, .8, 7.7];
+        s += box(ch[0], ch[1], 5, ch[2], ch[3], ch[4] - 5, { top: "#8E98A3", left: "#CFC7BA", right: "#A8A094" }, { sw: 1.6, si: 1 });
+        var R = rng(9); for (i = 0; i < 6; i++){ z = 6.3 + (i % 3) * .42; s += L(D([[ch[0] + .08 + R() * .4, ch[1] + ch[3], z], [ch[0] + .42 + R() * .4, ch[1] + ch[3], z]], true), .8, "#8E8678"); }
+        s += box(ch[0] - .1, ch[1] - .1, ch[4], ch[2] + .2, ch[3] + .2, .2, { top: sn ? "#FFFFFF" : "#8E98A3", left: "#DAD3C6", right: "#B5AD9F" }, { sw: 1.4, si: .9 });
+        q = P(ch[0] + ch[2] / 2, ch[1] + ch[3] / 2, ch[4] + .2); s += T.smoke(q[0], q[1] - 6);
+        /* the walls: the front in the light, the side and its gable in shade; clapboards, a stone footing */
+        s += box(X0, Y0, 0, X1 - X0, Y1 - Y0, zw, { top: WSH, left: WHT, right: WSH });
+        s += FO(D([[X1, Y0, 0], [X1, Y1, 0], [X1, Y1, zw + .25], [X1, ym, zr - .05], [X1, Y0, zw + .25]]), WSH, 2);
+        var lap = "", lap2 = "";
+        for (z = dz + .3; z < 3.1; z += .3) lap += D(onY(Y1, [[X0 + .1, z], [X1 - .1, z]]), true);
+        for (z = .6; z < zr - .5; z += .3){ var hw = z > zw + .25 ? Math.max(0, zr - .05 - z) * (Y1 - ym) / (zr - .3 - zw) : 9; lap2 += D(onX(X1, [[Math.max(Y0 + .1, ym - hw + .1), z], [Math.min(Y1 - .1, ym + hw - .1), z]]), true); }
+        s += L(lap, .6, INK, .14) + L(lap2, .6, INK, .16);
+        s += F(D(onX(X1, rectUV(Y0, Y1, 0, .3))), "#B5AC9C") + L(D(onX(X1, [[Y0, .3], [Y1, .3]]), true), 1);
+        s += L(D([[X1, Y1, .3], [X1, Y1, zw]], true), 2.4, "#FFFFFF", .9);
+        /* the side wall: two windows with shutters and flower boxes, a little arched one up in the gable */
+        [[3.75, 4.75], [5.9, 6.9]].forEach(function(t){ w = T.win("x", X1, t[0], t[1], 1.55, 2.95, { night: n, shutters: tr.c, box: true }); s += w.s; lights += w.lights; });
+        w = T.win("x", X1, ym - .42, ym + .42, 4.5, 5.6, { night: n, arch: true }); s += w.s; lights += w.lights;
+        /* the veranda's deck, its planks, the steps down to the path */
+        var DK = { top: sn ? "#F4F8FC" : K.woodLight, left: K.wood, right: K.woodShade }, yd = 8.45;
+        s += box(X0, Y1, 0, X1 - X0, yd - Y1, dz, DK, { sw: 1.6, si: 1 });
+        if (!sn) for (i = 1; i < 13; i++) s += L(D([[X0 + i * .446, Y1, dz], [X0 + i * .446, yd, dz]], true), .6, K.woodShade, .7);
+        s += box(4.7, yd, 0, 1.6, .26, .19, DK, { sw: 1.3, si: .8 }) + box(4.7, yd + .26, 0, 1.6, .24, .1, DK, { sw: 1.3, si: .8 });
+        /* the front wall under the veranda: the door, with its two lights and a tooth for a knocker */
+        s += FO(wy(4.77, 6.03, dz, dz + 2.53), WHT, 1.3) + FO(wy(4.85, 5.95, dz, dz + 2.45), tr.c, 1.5);
+        var glass = wy(4.98, 5.34, dz + 1.38, dz + 2.24) + wy(5.46, 5.82, dz + 1.38, dz + 2.24);
+        s += FO(glass, n ? K.lit : K.glassDay, .9) + L(wy(4.98, 5.34, dz + .2, dz + 1) + wy(5.46, 5.82, dz + .2, dz + 1), .7, INK, .5);
+        q = P(5.84, Y1, dz + 1.18); s += circ(q[0], q[1], 1.1, GOLD[0], .6);
+        q = P(5.4, Y1, dz + 1.2); s += T.tinyTooth(q[0], q[1], .34, "#FFFFFF");
+        if (n){ q = P(5.4, Y1, dz + 1.8); lights += T.glowAt(q[0], q[1], 8) + FO(glass, K.lit, .9); }
+        /* two windows right of the door, a flower box under each */
+        [[6.36, 7.16], [7.58, 8.24]].forEach(function(t){ w = T.win("y", Y1, t[0], t[1], dz + 1.2, dz + 2.42, { night: n, box: true }); s += w.s; lights += w.lights; });
+        /* the club rack by the door: a wooden frame, three irons, a wood and a putter leaning in it */
+        var ry = Y1 + .14, rk = function(a){ return D(onY(ry, a), true); };
+        s += FO(wy(3.42, 4.66, dz + .1, dz + 2.2), K.woodLight, 1.2);
+        [[3.66, 3.6, "i"], [3.9, 3.88, "w"], [4.14, 4.18, "i"], [4.4, 4.48, "p"]].forEach(function(c){
+          var a = P(c[0], ry + .05, dz + .14), b = P(c[1], ry + .05, dz + 1.72);
+          s += rod("M" + m(a[0], a[1]) + " L" + m(b[0], b[1]), .9, STEEL[0]) + L("M" + m(a[0], a[1]) + " L" + m(a[0] + (b[0] - a[0]) * .28, a[1] + (b[1] - a[1]) * .28), 1.9, "#3B3540") + clubHead(b[0], b[1], c[2], .9);
+        });
+        s += rod(rk([[3.42, dz + 1.3], [4.66, dz + 1.3]]) + rk([[3.42, dz + .5], [4.66, dz + .5]]), 1.2, TAN[2]);
+        /* a lantern on the wall left of the rack */
+        q = P(2.92, Y1, dz + 1.9); s += L("M" + m(q[0], q[1] - 3.4) + " v2", 1.2) + FO("M" + m(q[0] - 2.2, q[1] - 1.6) + " h4.4 l-.6 5.4 h-3.2 z", n ? K.lit : "#FFF3C4", .9) + FO("M" + m(q[0] - 2.8, q[1] - 1.4) + " l2.8 -2.2 l2.8 2.2 z", "#3B3540", .8);
+        if (n) lights += T.glowAt(q[0], q[1] + 1, 8);
+        /* the railings: balusters between a top and a bottom rail, open at the steps; flower boxes hang on the outer bays */
+        var py = 8.33, rail = function(a, b){
+          var g = "", bal = "";
+          for (var j = 1; j < 5; j++){ var x = a + (b - a) * j / 5; bal += D([[x, py, dz + .1], [x, py, dz + .78]], true); }
+          g += L(bal, 1.7) + L(bal, .8, WHT);
+          return g + rod(D([[a, py, dz + .8], [b, py, dz + .8]], true), 1.5, WHT) + rod(D([[a, py, dz + .12], [b, py, dz + .12]], true), 1.1, WHT);
+        };
+        var sideBal = ""; for (i = 1; i < 4; i++) sideBal += D([[X1 - .07, Y1 + i * .21, dz + .1], [X1 - .07, Y1 + i * .21, dz + .78]], true);
+        s += L(sideBal, 1.9) + L(sideBal, .9, WSH) + rod(D([[X1 - .07, Y1, dz + .8], [X1 - .07, py, dz + .8]], true), 1.5, WSH);
+        s += rail(2.72, 4.05) + rail(7.05, 8.28);
+        var fl = ["#FF8FB1", "#FFE27A", "#B08CFF", "#FF7A5C", "#FFFFFF"];
+        [[2.92, 3.86], [7.24, 8.1]].forEach(function(t, k){
+          s += box(t[0], py + .08, dz + .4, t[1] - t[0], .2, .24, { top: K.soilShade, left: tr.c, right: tr.s }, { sw: 1.2, si: .7 });
+          if (!sn) for (i = 0; i < 5; i++){ q = P(t[0] + .1 + i * (t[1] - t[0] - .2) / 4, py + .18, dz + .68); s += L("M" + m(q[0], q[1] + 1.4) + " v-2", 1, K.leafShade) + circ(q[0], q[1] - 1.6, 1.6, fl[(i + k * 2) % 5], .7); }
+          else s += F(D([[t[0], py + .08, dz + .66], [t[1], py + .08, dz + .66], [t[1], py + .28, dz + .66], [t[0], py + .28, dz + .66]]), "#FFFFFF");
+        });
+        /* the posts */
+        [2.72, 4.05, 7.05, 8.28].forEach(function(x){ s += box(x - .08, py - .08, dz, .16, .16, 3.4, { top: WHT, left: WHT, right: WSH }, { sw: 1.3, si: .8 }) + box(x - .12, py - .12, dz, .24, .24, .14, { top: WHT, left: WHT, right: WSH }, { sw: 1.1, si: .7 }); });
+        /* a lantern hanging under the veranda roof, over the steps */
+        q = P(5.5, 8.3, 3.25); s += L("M" + m(q[0], q[1] - 4) + " v3", 1.1) + FO("M" + m(q[0] - 2, q[1] - 1) + " h4 l-.5 4.6 h-3 z", n ? K.litHot : "#FFF3C4", .9) + FO("M" + m(q[0] - 2.6, q[1] - .8) + " l2.6 -2 l2.6 2 z", "#3B3540", .8);
+        if (n) lights += T.glowAt(q[0], q[1] + 1.4, 11);
+        /* the veranda's roof: a low metal roof with standing seams, a white fascia along its edge and up its end */
+        var vx0 = X0 - .2, vx1 = X1 + .2, yv = 8.62, zv0 = 4.2, zv1 = 3.8;
+        s += F(D([[vx0, Y1, zv0], [vx1, Y1, zv0], [vx1, yv, zv1], [vx0, yv, zv1]]), sn ? "#EEF4FA" : roofLt);
+        var seam = ""; for (i = 1; i < 14; i++) seam += D([[vx0 + i * .443, Y1, zv0], [vx0 + i * .443, yv, zv1]], true);
+        s += L(seam, .9, sn ? "#C9D7E6" : roof[1], .8);
+        s += FO(D([[vx0, yv, zv1], [vx1, yv, zv1], [vx1, yv, zv1 - .15], [vx0, yv, zv1 - .15]]), WHT, 1.2) + FO(D([[vx1, Y1, zv0], [vx1, yv, zv1], [vx1, yv, zv1 - .15], [vx1, Y1, zv0 - .15]]), WSH, 1.2);
+        s += O(D([[vx0, Y1, zv0], [vx1, Y1, zv0], [vx1, yv, zv1], [vx0, yv, zv1]]), 1.6);
+        /* the main roof: green shingles, the lit slope toward you, a white barge board on the gable */
+        var slope = [[e0, ye, ze], [e1, ye, ze], [e1, ym, zr], [e0, ym, zr]];
+        s += F(D(slope), roof[0]) + F(D([[e0 + 4.3, ye, ze], [e1, ye, ze], [e1, ym, zr], [e0 + 5.5, ym, zr]]), roof[1], .4);
+        var rows = "", tick = "";
+        for (i = 1; i < 6; i++){
+          var t = i / 6, yy = ye - (ye - ym) * t, zz = ze + (zr - ze) * t; rows += D([[e0, yy, zz], [e1, yy, zz]], true);
+          for (var x = e0 + (i % 2 ? .3 : .62); x < e1 - .1; x += .64) tick += D([[x, yy, zz], [x, yy + (ye - ym) / 6, zz - (zr - ze) / 6]], true);
+        }
+        s += L(rows, 1, roof[2], .6) + L(tick, .7, roof[2], .45) + T.HI(D([[e0 + .4, ye - .3, ze + .3], [e0 + .9, ym + .5, zr - .5]], true), 2);
+        s += FO(D([[e0, ye, ze], [e1, ye, ze], [e1, ye, ze - .17], [e0, ye, ze - .17]]), WHT, 1.1);
+        s += FO(D([[e1, ye, ze], [e1, ym, zr], [e1, yb, ze], [e1, yb, ze - .32], [e1, ym, zr - .4], [e1, ye, ze - .32]]), WHT) + O(D(slope));
+        if (sn) s += T.snowSlope(e0, e1, ye, ym, ze, zr);
+        /* the cupola astride the ridge: louvers, a little green roof, and its vane: a gold tooth over a golf pennant */
+        var cx = 5.5, cz = zr - .3, ct = zr + .62;
+        s += box(cx - .4, ym - .4, cz, .8, .8, ct - cz, { top: WSH, left: WHT, right: WSH }, { sw: 1.4, si: .9 });
+        s += FO(D(onY(ym + .4, rectUV(cx - .24, cx + .24, zr + .02, zr + .48))), n ? K.lit : "#5A6B7A", .9) + FO(D(onX(cx + .4, rectUV(ym - .24, ym + .24, zr + .02, zr + .48))), n ? K.lit : "#4A5A68", .9);
+        var lv = ""; for (z = zr + .14; z < zr + .46; z += .12) lv += D(onY(ym + .4, [[cx - .24, z], [cx + .24, z]]), true) + D(onX(cx + .4, [[ym - .24, z], [ym + .24, z]]), true);
+        s += L(lv, .6, n ? "#C9971C" : "#DDE4EA", .9);
+        if (n){ q = P(cx + .2, ym + .2, zr + .25); lights += T.glowAt(q[0], q[1], 7); }
+        var A = [cx, ym, ct + .72], c1 = [cx - .52, ym + .52, ct], c2 = [cx + .52, ym + .52, ct], c3 = [cx + .52, ym - .52, ct];
+        s += FO(D([c1, c2, A]), sn ? "#FFFFFF" : roof[0], 1.4) + FO(D([c2, c3, A]), sn ? "#DCEAF6" : roof[1], 1.4);
+        q = P(A[0], A[1], A[2]);
+        s += L("M" + m(q[0], q[1]) + " v-13", 2.6) + L("M" + m(q[0], q[1]) + " v-13", 1.1, GOLD[0]) + circ(q[0], q[1] - .6, 1.5, GOLD[0], .8);
+        s += G("tp-flag", FO("M" + m(q[0] + .7, q[1] - 10.2) + " L" + m(q[0] + 10.4, q[1] - 7.2) + " L" + m(q[0] + .7, q[1] - 4.2) + " Z", RED[0], 1));
+        s += T.tinyTooth(q[0], q[1] - 16.6, .86, GOLD[0]) + L("M" + m(q[0] - 2.2, q[1] - 19.4) + " q.5 -1.2 1.6 -1.4", .8, "#FFFFFF", .85);
+        if (u.flag) s += T.flagOn(2.75, ym, zr - .05, 2);
+        /* tee markers by the foot of the steps: a white ball on a peg each side */
+        [[4.48, 9.05], [6.52, 9.05]].forEach(function(t){ q = P(t[0], t[1], 0); s += L("M" + m(q[0], q[1]) + " v-4.4", 2.6) + L("M" + m(q[0], q[1]) + " v-4.4", 1.1, RED[0]) + ball(q[0], q[1] - 6, 2.3, .8); });
+        if (n) lights += T.firefly(128, 152, .3) + T.firefly(284, 134, 1.4);
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: rolling fairways ------------------- */
+  var HT = T.HILL_TOP;
+  /* the fairway, cross-mown: light bands one way and the other, so the grass shows a checker of three greens */
+  function mown(o){
+    if (o.snow) return "";
+    var s = "", col = o.night ? "#93CF8E" : "#D2F2BC", opq = o.night ? .17 : .3, W = 1.7, x, pts, A, B;
+    var cross = function(fn){ var lo = -60, hi = 60, mid, q; for (var k = 0; k < 44; k++){ mid = (lo + hi) / 2; q = fn(mid); if (q[1] > HT(q[0]) + 1.6) hi = mid; else lo = mid; } return fn(hi); };
+    for (var a = -18; a < 34; a += W * 2){
+      var along = function(t){ return P(a, t, 0); }, along2 = function(t){ return P(a + W, t, 0); }, over = function(t){ return P(t, a, 0); }, over2 = function(t){ return P(t, a + W, 0); };
+      A = cross(along); B = cross(along2); pts = [A];
+      for (x = A[0] + 3; x < B[0]; x += 3) pts.push([x, HT(x) + 1.6]);
+      pts.push(B, P(a + W, 46 - a - W, 0), P(a, 46 - a, 0)); s += F(D2(pts), col, opq);
+      A = cross(over); B = cross(over2); pts = [B];
+      for (x = B[0] + 3; x < A[0]; x += 3) pts.push([x, HT(x) + 1.6]);
+      pts.push(A, P(46 - a, a, 0), P(46 - a - W, a + W, 0)); s += F(D2(pts), col, opq);
+    }
+    return s;
+  }
+  function leaf(o){ return o.snow ? ["#F4F8FB", "#DCE8F2"] : o.night ? ["#3F7550", "#336244"] : ["#6DBB62", "#4A9652"]; }
+  function pineC(o){ return o.night ? ["#2F5A4A", "#244A3D"] : ["#4A9164", "#357A50"]; }
+  function roundTree(sx, sy, k, o, seed){
+    var wd = o.night ? "#6B5548" : "#8A6444";
+    return ell(sx + 2, sy + .6, 11 * k, 3.4 * k, "#1B2A3A", 0, .12) + FO("M" + m(sx - 2 * k, sy) + " L" + m(sx - 1.4 * k, sy - 12 * k) + " L" + m(sx + 1.4 * k, sy - 12 * k) + " L" + m(sx + 2 * k, sy) + " Z", wd, 1.3) + T.canopy(sx, sy - 19 * k, 11 * k, leaf(o), seed);
+  }
+  /* a sand bunker: a kidney of sand, its far lip in shade, rake marks, and sometimes the rake */
+  function bunker(sx, sy, k, o, rake){
+    var c = o.snow ? ["#F7FBFF", "#DCE8F2", "#B9CCDD"] : o.night ? ["#BCAC84", "#9A8A66", "#7E704E"] : SAND, d = lumps(sx, sy, 14 * k, 41, 9, .42);
+    var s = FO(d, c[1], 1.3) + F(lumps(sx + .4 * k, sy + 1.5 * k, 12 * k, 41, 9, .36), c[0]);
+    s += L("M" + m(sx - 7 * k, sy + 1.6 * k) + " q" + m(2.6 * k, -1.4 * k) + " " + m(5.2 * k, 0) + " q" + m(2.6 * k, 1.4 * k) + " " + m(5.2 * k, 0) + " M" + m(sx - 2 * k, sy + 3.8 * k) + " q" + m(2.4 * k, -1.2 * k) + " " + m(4.8 * k, 0), .8, c[2], .8);
+    if (rake){
+      var a = [sx - 3 * k, sy + 2.4 * k], b = [sx + 15 * k, sy - 5 * k], hd = "M" + m(a[0] - 2.4 * k, a[1] - 2.6 * k) + " L" + m(a[0] + 2 * k, a[1] + 2.4 * k);
+      s += rod("M" + m(a[0], a[1]) + " L" + m(b[0], b[1]), 1.1, TAN[1]) + L(hd, 2.8) + L(hd, 1.3, STEEL[1]) +
+        L("M" + m(a[0] - 2 * k, a[1] - 2.2 * k) + " l-1.6 1 M" + m(a[0] - .6 * k, a[1] - .6 * k) + " l-1.6 1 M" + m(a[0] + .8 * k, a[1] + 1 * k) + " l-1.6 1", .9);
+    }
+    return s;
+  }
+  /* a pond: reeds at the back, a lily pad, and somebody's ball that didn't make it over */
+  function pond(sx, sy, k, o){
+    var w = o.night ? ["#2C5A86", "#3C6E9C"] : o.snow ? ["#A9D4EC", "#D3ECF8"] : ["#5DBDEB", "#A9E1F7"], s = "";
+    s += F(lumps(sx, sy + 1, 19.4 * k, 23, 10, .44), o.snow ? "#DCE8F2" : o.night ? "#3F7448" : "#5FA352") + FO(lumps(sx, sy, 17 * k, 23, 10, .42), w[0], 1.4) + F(lumps(sx - 2 * k, sy - .4 * k, 10.5 * k, 29, 8, .34), w[1], .7);
+    s += G("tp-water", L("M" + m(sx - 9 * k, sy + 1.6 * k) + " q3 -1.6 6 0 M" + m(sx + 3 * k, sy + 3 * k) + " q3 -1.6 6 0 M" + m(sx + 5 * k, sy - 2.4 * k) + " q2.4 -1.4 4.8 0", 1.1, "#FFFFFF", .85));
+    [[-12, -3.6, 9], [-9.4, -4.6, 12], [-6.6, -4.8, 8]].forEach(function(t){ var rx = sx + t[0] * k, ry = sy + t[1] * k; s += L("M" + m(rx, ry) + " v" + f(-t[2] * k), 1.2, o.night ? "#3E7446" : "#4F9A52") + L("M" + m(rx, ry - t[2] * k) + " v" + f(-3.4 * k), 3.2) + L("M" + m(rx, ry - t[2] * k) + " v" + f(-3.4 * k), 1.8, "#8A5A3A"); });
+    s += ell(sx + 7 * k, sy - .4 * k, 3.2 * k, 1.5 * k, o.night ? "#3F7550" : "#6CB060", .8) + ell(sx - 1 * k, sy + 3.2 * k, 3 * k, 1.3 * k, "#FFFFFF", 0, .5) + ball(sx - 1 * k, sy + 2.4 * k, 1.6 * k, .7);
+    return s;
+  }
+  /* a green down the fairway: its collar, the fine-mown middle, the cup, the pin and a ball */
+  function farGreen(sx, sy, k, o){
+    var g = o.snow ? ["#DCE8F2", "#F7FBFF"] : o.night ? ["#4E8E54", "#74B870"] : ["#6DB964", "#B9EBA0"];
+    return ell(sx, sy, 20 * k, 7.4 * k, g[0], 0) + ell(sx, sy - .3, 16 * k, 5.6 * k, g[1], .9) + ell(sx - 3 * k, sy - .8 * k, 2.3 * k, 1.1 * k, "#2B2230", 0) + pin(sx - 3 * k, sy - .9 * k, 24 * k, k) + ell(sx + 5.4 * k, sy + 2.2 * k, 2 * k, .8 * k, "#1B2A3A", 0, .2) + ball(sx + 5 * k, sy + 1.2 * k, 1.5 * k, .7);
+  }
+  var scenes = {
+    "rolling-fairways": T.hillScene({ farLift: 0,
+      note: "Cross-mown fairways rolling down to a blue sea: a far green with its red flag, bunkers, a pond, round trees and a windbreak of pines",
+      path: "dirt", treeKind: "round", lamp: "post", grade: ["#FFE7B0", .04],
+      ground: function(o){ return o.snow ? ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"] : o.night ? ["#57965E", "#4E8A56", "#447C4C", "#35663E"] : ["#94D284", "#84C675", "#72B865", "#559C4E"]; },
+      landExtra: function(o){ return mown(o); },
+      sky: function(o){
+        if (o.night) return T.bands(["#131B40", "#19244E", "#212E5E", "#2A3A6E"], 0, 300) + T.starField(31, 18, 74) + T.moon(120, 32);
+        return T.bands(["#A6DAF6", "#B9E4F9", "#CCEDFB", "#E0F5FD"], 0, 300) + T.sun(120, 30) + T.cloud(298, 30, .8) + T.cloud(232, 17, .5) +
+          G("tp-gull", L("M262 50 q3.6 -3.6 7.2 0 q3.6 -3.6 7.2 0 M284 62 q2.8 -2.8 5.6 0 q2.8 -2.8 5.6 0 M74 48 q2.8 -2.8 5.6 0 q2.8 -2.8 5.6 0", 1.3, INK, .8));
+      },
+      far: function(o){
+        var n = o.night, sn = o.snow, s = "";
+        var sea = n ? ["#27457C", "#223D70", "#1D3564"] : ["#86CEF0", "#70C2EC", "#5EB6E6"];
+        var land = sn ? ["#EEF4FA", "#DCE8F2", "#F7FBFF"] : n ? ["#4A8A5A", "#3F7A4E", "#5E9E68"] : ["#A2DC98", "#8CCB84", "#C6F0B4"], sand = sn ? "#F7FBFF" : n ? "#B5A780" : "#F4E3B4";
+        /* the sea to the horizon, a bright line where it meets the sky, a few waves, the moon's path at night */
+        s += T.bands(sea, 82, 154) + F("M0 82 H400 V84.6 H0 Z", n ? "#3C5C94" : "#C9ECFA", .8) + L("M0 82 H400", 1.2, INK, .5);
+        s += G("tp-wave", L("M52 100 h9 M92 97 h7 M60 112 h12 M300 98 h8 M318 108 h12 M340 102 h9", 1.3, "#FFFFFF", .75));
+        if (n) s += L("M112 87 h14 M108 91 h10 M114 95 h8", 1.2, "#FFF3C4", .5);
+        /* the left headland: a fairway out to a far green on the point, its flag, two bunkers, trees at the back */
+        var hl = "M20 106 L20 70 Q40 60 66 63 Q94 66 114 76 Q124 81 130 84 Q116 92 96 93 Q62 94 20 106 Z", shore = "M130 84 Q116 92 96 93 Q62 94 20 106";
+        s += FO(hl, land[0], 1.3) + L("M54 66 L48 92 M76 68 L72 90 M98 73 L96 89", 5, land[2], .5) + L(shore, 3, sand) + L("M129 85.6 Q116 93.6 96 94.6 Q62 95.6 20 107.6", .8, INK, .5);
+        s += T.canopy(49, 58, 6.4, leaf(o), 7) + T.canopy(58, 60.5, 4.6, leaf(o), 9);
+        s += ell(63, 81, 6.4, 2.2, sand, .8) + ell(107, 83, 4.6, 1.7, sand, .8) + ell(88, 76.4, 13.4, 3.8, land[2], .8) + ell(90, 76, 1.5, .7, "#2B2230", 0) + pin(90, 76, 16, .72);
+        /* the right headland: dunes and a windbreak of pines along the top */
+        var hr = "M380 102 L380 72 Q356 64 336 70 Q316 75 300 81 L292 84 Q306 90 328 91 Q352 92 380 102 Z", shore2 = "M292 84 Q306 90 328 91 Q352 92 380 102";
+        s += FO(hr, land[1], 1.3) + L("M318 78 L322 88 M338 72 L342 89", 5, land[0], .5) + L(shore2, 3, sand) + L("M293 85.6 Q306 91.6 328 92.6 Q352 93.6 380 103.6", .8, INK, .5);
+        [[324, 77, 12], [334, 74, 15], [344.6, 72, 14], [354, 71, 16]].forEach(function(t){ s += T.pine(t[0], t[1], t[2], pineC(o), sn).replace(/stroke-width="1.6"/g, 'stroke-width="1"'); });
+        s += ell(312, 84.4, 5.4, 1.8, sand, .8);
+        /* a little sailboat out on the water */
+        s += '<g transform="translate(-13 2.5)">' + FO("M66 108 h13 l-2.6 3.2 h-7.8 z", n ? "#C9C4D0" : WHT, .9) + L("M73 108 V96", 1) + FO("M73.8 106.6 V96.6 L80 105.6 Z", n ? "#C9C4D0" : "#FFFFFF", .8) + FO("M72.2 106.6 V99 L68 105.8 Z", n ? "#A8726A" : RED[0], .8) + "</g>";
+        return s;
+      },
+      flat: function(o, on){
+        if (o.snow) return "";
+        var tc = o.night ? "#3A6E42" : "#4F9A52";
+        return T.scatter(181, 26, on, function(sx, sy){ return T.tuft(sx, sy, tc, .7); }).join("") +
+          T.scatter(182, 7, on, function(sx, sy, i){ return i % 3 === 0 ? L("M" + m(sx, sy) + " v-3.4", 2.4) + L("M" + m(sx, sy) + " v-3.4", 1, RED[0]) + ball(sx, sy - 4.6, 1.7, .7) : ell(sx + .6, sy + .2, 2, .8, "#1B2A3A", 0, .18) + ball(sx, sy - 1.2, 1.6, .7); }).join("");
+      },
+      props: function(o, on){
+        /* set by hand round the yard: [x, y on the plot, what, size] */
+        var out = [];
+        [[-3.1, 8.5, "tree", 1], [-2.2, 12.6, "bunker", .9], [12.6, -2.1, "pines", 1], [17.2, 2.4, "tree", .9], [18.6, 7.4, "green", 1], [16.8, 15.9, "rake", 1], [9, 19.5, "pond", 1], [3.3, 17.6, "tree", .8],
+          [20.6, 12.2, "pines", .9], [13.2, 19.3, "bunker", .7]].forEach(function(q, i){
+          var a = P(q[0], q[1], 0), sx = a[0], sy = a[1], k = q[3], s;
+          if (!on(sx, sy, q[0], q[1])) return;
+          if (q[2] === "tree") s = roundTree(sx, sy, k, o, 50 + i);
+          else if (q[2] === "pines") s = ell(sx + 3, sy + .6, 16 * k, 3.6 * k, "#1B2A3A", 0, .12) + T.pine(sx - 8 * k, sy - 1.6, 26 * k, pineC(o), o.snow) + T.pine(sx + 9 * k, sy - 1, 24 * k, pineC(o), o.snow) + T.pine(sx, sy + 1.4, 32 * k, pineC(o), o.snow);
+          else if (q[2] === "bunker") s = bunker(sx, sy, k, o);
+          else if (q[2] === "rake") s = bunker(sx, sy, k, o, true);
+          else if (q[2] === "pond") s = pond(sx, sy, k, o);
+          else s = farGreen(sx, sy, k, o);
+          out.push({ x: q[0], y: q[1], s: s });
+        });
+        return out;
+      }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* the golf bag: where it stands and where its pail of balls is */
+  var BG = { x: 1.42, y: 1.55, W: 8.8, H: 32, px: 2.55, py: 2.4 };
+  /* the putting green: a kidney on the ground, round (1.72, 1.75), its dent toward the bunker */
+  function kidney(k, dx, dy){
+    var out = [];
+    for (var i = 0; i < 40; i++){
+      var th = i / 40 * Math.PI * 2, dd = Math.atan2(Math.sin(th - .5), Math.cos(th - .5)), r = 1.42 * k * (1 - .46 * Math.exp(-dd * dd / .2));
+      out.push([1.72 + (dx || 0) + Math.cos(th) * r * 1.12, 1.75 + (dy || 0) + Math.sin(th) * r, 0]);
+    }
+    return out;
+  }
+  function blob(cx, cy, rx, ry, n){ var out = []; for (var i = 0; i < (n || 20); i++){ var th = i / (n || 20) * Math.PI * 2; out.push([cx + Math.cos(th) * rx * (1 + .12 * Math.sin(th * 3 + 1)), cy + Math.sin(th) * ry * (1 + .1 * Math.cos(th * 2)), 0]); } return out; }
+  var PG = { cup: [1.0, 1.42], ball: [1.55, 2.1], bk: [3.0, 2.56] };
+  function greens(o){ return o.snow ? ["#9CC6A0", "#C9E6C4", "#7FAE86"] : o.night ? ["#4E8E54", "#74B870", "#3C7446"] : ["#62B25C", "#B4E89C", "#4A9652"]; }
+  /* the golf cart: its body, its roof and its wheels */
+  var GC = { x0: .62, x1: 3.0, y0: 1.1, y1: 2.4, zb: .36, zt: .94, zr: 2.3, wr: .3, ax: [1.05, 2.52], cx0: 2.48, zc: 1.16, zn: .9 };
+  /* drawn three tenths bigger than its measures, about the middle of its patch of ground */
+  function cartT(s){ var c = P(1.8, 1.72, 0); return '<g transform="translate(' + m(c[0], c[1]) + ") scale(1.3) translate(" + m(-c[0], -c[1]) + ')">' + s + "</g>"; }
+  function cartLamps(){ return [P(GC.x1 + .02, GC.y0 + .28, .68), P(GC.x1 + .02, GC.y1 - .28, .68)]; }
+  function cartWheel(x, y, far){
+    var C = GC, s = FO(D(ring("y", y - .18, x, C.wr, C.wr, 20)), "#2B2630", 1.2) + FO(D(ring("y", y, x, C.wr, C.wr, 20)), "#3B3644", 1.4);
+    if (far) return s;
+    var hub = '<circle cx="0" cy="0" r="1" fill="' + CREAM[0] + '" stroke="' + INK + '" stroke-width="1"/><path d="M-1 0 H1 M0 -1 V1" stroke="' + STEEL[2] + '" stroke-width="1" fill="none"/><circle cx="0" cy="0" r=".34" fill="' + GREEN.c + '" stroke="' + INK + '" stroke-width=".6"/>';
+    return s + T.spinner([x, y + .01, C.wr], [C.wr * .58, 0, 0], [0, 0, C.wr * .58], hub);
+  }
+  /* a bag strapped on the cart's back, leaning away from the seat: a tube from its foot to its mouth, club heads out the top */
+  function cartBag(y, col, heads){
+    var a = P(.92, y, GC.zt + .06), b = P(.52, y, 2.04), d = "M" + m(a[0], a[1]) + " L" + m(b[0], b[1]), s = "";
+    heads.forEach(function(h){ var t = [b[0] + h[0], b[1] + h[1]]; s += rod("M" + m(b[0] + h[0] * .2, b[1]) + " L" + m(t[0], t[1]), .8, STEEL[0]) + clubHead(t[0], t[1], h[2], .62, h[3]); });
+    s += L(d, 8) + L(d, 5.8, col[0]) + L("M" + m(a[0] + 1.5, a[1] - .4) + " L" + m(b[0] + 1.5, b[1] - .2), 1.8, col[1], .9);
+    var mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    s += L("M" + m(mid[0] - 3.4, mid[1] + 1.6) + " q3.4 1.8 6.8 -.8", 2.6) + L("M" + m(mid[0] - 3.4, mid[1] + 1.6) + " q3.4 1.8 6.8 -.8", 1.2, CREAM[0]);
+    s += L("M" + m(a[0] - 1.4, a[1] - 3.6) + " L" + m(a[0] - 2, a[1] - 8), 2.2, col[1]);
+    return s + ell(b[0], b[1] - .6, 3.5, 1.9, "#2B2630", 1) + L("M" + m(b[0] - 3.4, b[1] - .2) + " a3.5 1.9 0 0 0 6.8 0", 1.4, CREAM[0]);
+  }
+  var yard = {
+    "golf-bag": {
+      note: "A red golf bag standing on the grass: woods and irons, a knit cover on one, a towel on its ring and a pail of balls", spot: [3.3, 3.45],
+      egg: { n: "The golf bag", does: "balls hop out of the pail", say: "Fore! Fourteen clubs in the bag, thirty-two teeth in a smile. I count both before I leave." }, anim: "tp-jump 1.8s",
+      draw: function(o){
+        var B = BG, sn = o.snow, b = P(B.x, B.y, 0), x = b[0], y = b[1], W = B.W, top = y - B.H, s0 = ell.apply(null, P(1.85, 1.9, 0).concat([27, 9.4, "#1B2A3A", 0, .1])), s = "", i, q;
+        /* the bag: a tall tube, its right side in shade, a dark foot and a cream collar */
+        var body = "M" + m(x - W, top) + " L" + m(x - W * .88, y - 2.6) + " A" + m(W * .88, W * .4) + " 0 0 0 " + m(x + W * .88, y - 2.6) + " L" + m(x + W, top) + " A" + m(W, W * .42) + " 0 0 1 " + m(x - W, top) + " Z";
+        s += F(body, RED[0]) + F("M" + m(x + W * .36, top + W * .39) + " L" + m(x + W * .32, y - 2.6 + W * .37) + " A" + m(W * .88, W * .4) + " 0 0 0 " + m(x + W * .88, y - 2.6) + " L" + m(x + W, top) + " A" + m(W, W * .42) + " 0 0 1 " + m(x + W * .36, top + W * .39) + " Z", RED[1]);
+        s += F("M" + m(x - W * .9, y - 7) + " L" + m(x - W * .88, y - 2.6) + " A" + m(W * .88, W * .4) + " 0 0 0 " + m(x + W * .88, y - 2.6) + " L" + m(x + W * .9, y - 7) + " A" + m(W * .9, W * .4) + " 0 0 1 " + m(x - W * .9, y - 7) + " Z", "#3B3540");
+        s += F("M" + m(x - W, top) + " L" + m(x - W * .99, top + 4.4) + " A" + m(W * .99, W * .42) + " 0 0 0 " + m(x + W * .99, top + 4.4) + " L" + m(x + W, top) + " A" + m(W, W * .42) + " 0 0 1 " + m(x - W, top) + " Z", CREAM[0]);
+        s += L("M" + m(x - W * .99, top + 4.4) + " A" + m(W * .99, W * .42) + " 0 0 0 " + m(x + W * .99, top + 4.4) + " M" + m(x - W * .9, y - 7) + " A" + m(W * .9, W * .4) + " 0 0 0 " + m(x + W * .9, y - 7), 1) + O(body, 1.8);
+        /* the big pocket with its zip and a tooth patch, the ball pocket above it, the sling */
+        s += FO("M" + m(x - W * .84, y - 20) + " Q" + m(x - 2, y - 17.4) + " " + m(x + 3, y - 18.2) + " L" + m(x + 2.8, y - 7.4) + " Q" + m(x - 3, y - 5) + " " + m(x - W * .82, y - 8.6) + " Z", CREAM[0], 1.1);
+        s += L("M" + m(x - W * .7, y - 17.4) + " Q" + m(x - 2, y - 15) + " " + m(x + 2, y - 15.6), .9, GOLD[1]) + circ(x - 2.6, y - 10.6, 3, GREEN.c, .8) + T.tinyTooth(x - 2.6, y - 10.4, .4, "#FFFFFF");
+        s += FO("M" + m(x + 3.8, y - 26) + " L" + m(x + W - 1, y - 25) + " L" + m(x + W - 1.2, y - 19) + " L" + m(x + 3.8, y - 20.4) + " Z", RED[1], 1) + L("M" + m(x + 4.4, y - 24.2) + " L" + m(x + W - 1.6, y - 23.2), .8, GOLD[0]);
+        var sl = "M" + m(x + W - .4, top + 5.4) + " C" + m(x + W + 8, top + 8) + " " + m(x + W + 8, y - 15) + " " + m(x + W - .8, y - 10.4);
+        s += L(sl, 3.6) + L(sl, 2, NAVY[0]);
+        /* the mouth and the clubs in it: a wood in its knit cover, a bare wood, three irons */
+        s += ell(x, top, W, W * .42, "#3B3540", 1.5) + L("M" + m(x - W * .2, top - W * .4) + " L" + m(x - W * .1, top + W * .4) + " M" + m(x + W * .35, top - W * .38) + " L" + m(x + W * .42, top + W * .36), .8, "#59526A");
+        [[-5.4, .6, -14, -10, "i", true], [5.6, .4, 12, -11.6, "i"], [-3, -1, -8.6, -17, "c", true], [2.6, -1, 5.4, -18, "i"], [-.2, -.2, -1, -21, "w", true]].forEach(function(c){
+          s += rod("M" + m(x + c[0], top + c[1]) + " L" + m(x + c[2], top + c[3]), 1, STEEL[0]) + clubHead(x + c[2], top + c[3], c[4], 1, c[5]);
+        });
+        s += L("M" + m(x - W, top) + " A" + m(W, W * .42) + " 0 0 0 " + m(x + W, top), 3.4) + L("M" + m(x - W + .6, top + .2) + " A" + m(W - .6, W * .42) + " 0 0 0 " + m(x + W - .6, top + .2), 1.6, CREAM[1]);
+        /* the towel on its ring: white, two green stripes */
+        var tx = x - W - 1.6, ty = top + 6;
+        s += circ(tx + 1.4, ty - .6, 1.8, "none", 0).replace('fill="none"', 'fill="none" stroke="' + INK + '" stroke-width="2.2"') + circ(tx + 1.4, ty - .6, 1.8, "none", 0).replace('fill="none"', 'fill="none" stroke="' + GOLD[0] + '" stroke-width="1"');
+        s += FO("M" + m(tx - 3.2, ty) + " L" + m(tx + 3.4, ty + .8) + " L" + m(tx + 4, ty + 14) + " Q" + m(tx + .4, ty + 15.8) + " " + m(tx - 3.8, ty + 13.2) + " Z", "#FFFFFF", 1.1) + L("M" + m(tx - 3.6, ty + 9.6) + " L" + m(tx + 3.8, ty + 10.6) + " M" + m(tx - 3.7, ty + 11.8) + " L" + m(tx + 3.9, ty + 12.6), 1.2, GREEN.c) + L("M" + m(tx, ty + 1.2) + " L" + m(tx + .4, ty + 8), .7, INK, .3);
+        if (sn) s += ell(x - 6.6, top - 27.6, 3.6, 1.4, "#FFFFFF", .6);
+        s = s0 + '<g transform="translate(' + m(x, y) + ") scale(.8) translate(" + m(-x, -y) + ')">' + s + "</g>";
+        /* the pail of range balls, a couple spilled, a tee in the grass */
+        s += cyl(B.px, B.py, 0, .33, .66, .45, STEEL[0], STEEL[1], "#59647A", { sw: 1.5, si: 1 });
+        q = P(B.px, B.py, .34); s += L("M" + m(q[0] - T.RX(.39), q[1]) + " a" + m(T.RX(.39), T.RY(.39)) + " 0 0 0 " + m(T.RX(.39) * 2, 0), 2, RED[0]);
+        q = P(B.px, B.py, .66);
+        s += L("M" + m(q[0] - T.RX(.45), q[1]) + " Q" + m(q[0], q[1] - 15) + " " + m(q[0] + T.RX(.45), q[1]), 2.4) + L("M" + m(q[0] - T.RX(.45), q[1]) + " Q" + m(q[0], q[1] - 15) + " " + m(q[0] + T.RX(.45), q[1]), 1, STEEL[1]);
+        [[-3, -.6], [.6, -1.4], [3.4, -.2], [-1.2, 1], [2, 1.4], [-.4, -3.4], [1.6, -3]].forEach(function(t){ s += ball(q[0] + t[0], q[1] + t[1], 2.1, .7); });
+        s += L("M" + m(q[0] - T.RX(.45), q[1]) + " a" + m(T.RX(.45), T.RY(.45)) + " 0 0 0 " + m(T.RX(.45) * 2, 0), 1.4);
+        [[1.0, 2.75], [1.45, 3.05]].forEach(function(t){ q = P(t[0], t[1], 0); s += ell(q[0] + .6, q[1] + .4, 2.6, 1, "#1B2A3A", 0, .18) + ball(q[0], q[1] - 1.6, 2.1, .7); });
+        q = P(.75, 2.3, 0); s += L("M" + m(q[0], q[1]) + " l1 -4", 2.6) + L("M" + m(q[0], q[1]) + " l1 -4", 1.1, RED[0]) + ell(q[0] + 1.1, q[1] - 4.4, 1.7, .8, RED[0], .7);
+        return s;
+      },
+      bits: function(){
+        var q = P(BG.px, BG.py, .66), s = "";
+        [[-8, -14], [2, -22], [11, -12]].forEach(function(t){ s += ball(q[0] + t[0], q[1] + t[1], 2.3, .8); });
+        return s + L("M" + m(q[0] - 6, q[1] - 7) + " q-1 -3 -1.6 -5 M" + m(q[0] + 1.6, q[1] - 12) + " v-6 M" + m(q[0] + 8, q[1] - 6) + " q1.4 -2 2.2 -4 M" + m(q[0] - 13, q[1] - 18) + " l-2.4 -1.4 M" + m(q[0] + 16, q[1] - 16) + " l2.4 -1.2", 1.1, "#FFFFFF", .9);
+      }
+    },
+    "putting-green": {
+      note: "A kidney-shaped putting green: its cup and a pin with a plain red pennant, a ball by the hole, a little bunker and its rake", spot: [3.35, 3.45],
+      egg: { n: "The putting green", does: "the putt drops and a little birdie pops out of the cup", say: "Birdie! One under par. My other goal is zero: zero cavities." }, anim: "tp-pop 2.6s",
+      draw: function(o){
+        var g = greens(o), sn = o.snow, c = sn ? ["#F7FBFF", "#DCE8F2", "#B9CCDD"] : o.night ? ["#BCAC84", "#9A8A66", "#7E704E"] : SAND, s = "", q, i;
+        /* the collar of longer grass, then the green itself, a few mower lines on it */
+        s += FO(D(kidney(1.12)), g[0], 1.5) + FO(D(kidney(.9)), g[1], .8);
+        s += L(D([[.5, 1.15, 0], [1.5, .75, 0]], true) + D([[.42, 1.75, 0], [2.3, 1, 0]], true) + D([[.6, 2.35, 0], [1.9, 1.84, 0]], true) + D([[1.2, 2.72, 0], [2.3, 2.3, 0]], true), 2.4, g[0], .28);
+        /* the bunker tucked into the dent: sand, its far lip in shade, rake lines, the rake on its edge */
+        s += FO(D(blob(PG.bk[0], PG.bk[1], .56, .46)), c[1], 1.4) + F(D(blob(PG.bk[0] + .07, PG.bk[1] + .07, .46, .37)), c[0]);
+        q = P(PG.bk[0] + .08, PG.bk[1] + .1, 0); s += L("M" + m(q[0] - 5, q[1]) + " q2.4 -1.4 4.8 0 q2.4 1.4 4.8 0 M" + m(q[0] - 2.4, q[1] + 2.4) + " q2.2 -1.2 4.4 0", .8, c[2], .8);
+        var ra = P(3.3, 3.05, .04), rb = P(2.2, 3.42, .04), hd = "M" + m(ra[0] - 1.2, ra[1] - 3) + " L" + m(ra[0] + 1.4, ra[1] + 2.6);
+        s += rod("M" + m(ra[0], ra[1]) + " L" + m(rb[0], rb[1]), 1.1, TAN[1]) + L(hd, 2.8) + L(hd, 1.3, STEEL[1]) + L("M" + m(ra[0] - 1, ra[1] - 2.4) + " l1.8 -.8 M" + m(ra[0] - .2, ra[1] - .6) + " l1.8 -.8 M" + m(ra[0] + .8, ra[1] + 1.4) + " l1.8 -.8", .9);
+        /* the cup, the pin and its pennant */
+        q = P(PG.cup[0], PG.cup[1], 0);
+        s += ell(q[0], q[1], 3.6, 1.8, "#FFFFFF", 0) + ell(q[0], q[1] + .3, 3, 1.4, "#2B2230", 0) + pin(q[0], q[1] + .2, 31, 1.15);
+        if (sn) s += ell(q[0], q[1] - 33.6, 2.2, 1, "#FFFFFF", .5);
+        /* a ball a short putt away, another out on the collar */
+        q = P(PG.ball[0], PG.ball[1], 0); s += ell(q[0] + .7, q[1] + .4, 2.6, 1, "#1B2A3A", 0, .2) + ball(q[0], q[1] - 1.5, 2.1, .8);
+        q = P(.62, 2.72, 0); s += ell(q[0] + .7, q[1] + .4, 2.4, .9, "#1B2A3A", 0, .2) + ball(q[0], q[1] - 1.4, 1.9, .8);
+        /* tufts round the collar */
+        [[.12, 2.3], [1.3, 3.46], [2.2, .2], [3.44, 1.2]].forEach(function(t){ q = P(t[0], t[1], 0); s += T.tuft(q[0], q[1], g[2], .7); });
+        return s;
+      },
+      bits: function(o){
+        var g = greens(o || {}), c = P(PG.cup[0], PG.cup[1], 0), b = P(PG.ball[0], PG.ball[1], 0), s = "";
+        /* the ball is gone from where it lay: its track runs to the cup, and it sits in the hole */
+        s += ell(b[0] + .2, b[1] - 1.1, 3.9, 3.3, g[1], 0);
+        s += L("M" + m(b[0], b[1] - .6) + " L" + m(c[0] + 4, c[1] + 1), 1.2, "#FFFFFF", .9).replace("/>", ' stroke-dasharray="1.6 2.6"/>');
+        s += ball(c[0] + .6, c[1] + .5, 1.6, .7);
+        /* the birdie: a little yellow bird up out of the cup, singing */
+        var x = c[0] - 9, y = c[1] - 8;
+        s += FO("M" + m(x - 6.4, y + 1) + " l-4.6 -2.4 l1 4.4 z", "#E8A33D", 1) + FO("M" + m(x - 6, y) + " C" + m(x - 6, y - 6) + " " + m(x + 1, y - 8) + " " + m(x + 4, y - 4) + " C" + m(x + 6, y - .6) + " " + m(x + 3, y + 5) + " " + m(x - 2, y + 4.4) + " C" + m(x - 4.6, y + 4) + " " + m(x - 6, y + 2.4) + " " + m(x - 6, y) + " Z", "#FFD84A", 1.2);
+        s += FO("M" + m(x - 3.4, y - .4) + " q2.6 -2.6 5 .6 q-2.6 2.6 -5 -.6 z", "#E8A33D", .8) + FO("M" + m(x + 4.4, y - 3.4) + " l4 .6 l-3.6 1.8 z", "#F28C28", .8) + circ(x + 2.2, y - 4.2, .9, INK) + L("M" + m(x - 1, y + 4.4) + " v2.6 M" + m(x + 1.2, y + 4.2) + " v2.6", 1);
+        s += L("M" + m(x + 10, y - 7) + " l2.6 -2 M" + m(x + 11, y - 3.4) + " l3.2 -.4 M" + m(x + 7, y - 9.6) + " l1 -3", 1.1, "#FFFFFF", .95);
+        return s;
+      }
+    },
+    "golf-cart": {
+      note: "A cream golf cart with a green-and-white canopy on posts, a bench seat, a steering wheel, and two bags strapped on the back", spot: [3.35, 3.45],
+      egg: { n: "The golf cart", does: "it beeps and rolls out for a spin, wheels turning and lamps blinking", say: "Beep beep! Next stop, the driving range. That's the only drill I enjoy." }, anim: "tp-pop 2.4s",
+      move: { "": "tp-rove 2.4s ease-in-out", ".tp-spin": "tp-spin .8s linear 3", ".tp-hlite": "tp-tw .5s ease-in-out 4" },
+      draw: function(o){
+        var C = GC, n = o.night, sn = o.snow, s = ell.apply(null, P(1.85, 1.95, 0).concat([21.5, 7.4, "#1B2A3A", 0, .12])), i, q;
+        var bd = { top: WHT, left: CREAM[0], right: CREAM[1] }, seat = { top: TAN[0], left: TAN[1], right: TAN[2] }, wd = C.y1 - C.y0;
+        var post = function(x, y, z0, z1){ var d = D([[x, y, z0], [x, y, z1]], true); return L(d, 3.4) + L(d, 1.6, WHT); };
+        /* the far wheels */
+        C.ax.forEach(function(x){ s += cartWheel(x, C.y0 + .18, true); });
+        /* the body: the box under the seat and the bag deck, the low floor, the nose */
+        s += box(C.x0, C.y0, C.zb, 1.2, wd, C.zt - C.zb, bd, { sw: 1.6, si: 1 });
+        s += F(D([[C.x0 + .06, C.y0 + .08, C.zt], [1.1, C.y0 + .08, C.zt], [1.1, C.y1 - .08, C.zt], [C.x0 + .06, C.y1 - .08, C.zt]]), "#B9AE96");
+        s += box(1.82, C.y0, C.zb, C.cx0 - 1.82, wd, .16, { top: "#6E7A88", left: CREAM[0], right: CREAM[1] }, { sw: 1.6, si: 1 });
+        var nx = C.x1 - .14, zs = C.zc - .1;
+        s += F(D([[C.cx0, C.y0, C.zc], [nx, C.y0, zs], [nx, C.y1, zs], [C.cx0, C.y1, C.zc]]), WHT) + F(D([[nx, C.y0, zs], [C.x1, C.y0, C.zn], [C.x1, C.y1, C.zn], [nx, C.y1, zs]]), CREAM[0]);
+        s += F(D([[C.x1, C.y0, C.zb], [C.x1, C.y1, C.zb], [C.x1, C.y1, C.zn], [C.x1, C.y0, C.zn]]), CREAM[1]) + F(D([[C.cx0, C.y1, C.zb], [C.x1, C.y1, C.zb], [C.x1, C.y1, C.zn], [nx, C.y1, zs], [C.cx0, C.y1, C.zc]]), CREAM[0]);
+        s += O(D([[C.cx0, C.y0, C.zc], [nx, C.y0, zs], [C.x1, C.y0, C.zn], [C.x1, C.y0, C.zb], [C.x1, C.y1, C.zb], [C.cx0, C.y1, C.zb], [C.cx0, C.y1, C.zc]]), 1.6);
+        s += L(D([[C.cx0, C.y1, C.zc], [nx, C.y1, zs], [C.x1, C.y1, C.zn], [C.x1, C.y1, C.zb]], true) + D([[nx, C.y0, zs], [nx, C.y1, zs]], true) + D([[C.x1, C.y0, C.zn], [C.x1, C.y1, C.zn]], true), 1);
+        /* the far posts of the canopy */
+        s += post(1.12, C.y0 + .05, C.zt, C.zr) + post(2.54, C.y0 + .05, C.zc, C.zr);
+        /* the two bags on the back, a rail behind them */
+        s += rod(D([[C.x0 + .02, C.y0 + .1, 1.36], [C.x0 + .02, C.y1 - .1, 1.36]], true) + D([[C.x0 + .02, C.y0 + .1, C.zt], [C.x0 + .02, C.y0 + .1, 1.36]], true) + D([[C.x0 + .02, C.y1 - .1, C.zt], [C.x0 + .02, C.y1 - .1, 1.36]], true), 1.1, STEEL[1]);
+        s += cartBag(1.36, ["#4F86C6", "#3A6AA4"], [[-4.6, -6.4, "i", true], [.4, -9, "w", true], [4.4, -6, "i"]]) + cartBag(2.14, RED, [[-4.4, -7, "w", true], [.8, -9.6, "i"], [4.8, -5.6, "i"]]);
+        /* the bench: its back, then the cushion, a seam down the middle of each */
+        s += box(1.12, C.y0 + .06, C.zt, .16, wd - .12, .8, seat, { sw: 1.3, si: .8 }) + box(1.26, C.y0 + .06, C.zt, .56, wd - .12, .17, seat, { sw: 1.3, si: .8 });
+        s += L(D([[1.28, C.y0 + wd / 2, C.zt + .17], [1.82, C.y0 + wd / 2, C.zt + .17]], true) + D([[1.28, C.y0 + wd / 2, C.zt + .17], [1.28, C.y0 + wd / 2, C.zt + .8]], true), .8, TAN[2]);
+        /* the steering column and its wheel */
+        var sa = P(2.46, 2.02, C.zc - .04), sb = P(2.18, 2.02, 1.56);
+        s += L(T.seg(sa, sb), 2.6) + L(T.seg(sa, sb), 1.1, STEEL[2]);
+        s += '<ellipse cx="' + f(sb[0]) + '" cy="' + f(sb[1]) + '" rx="4.4" ry="2.7" transform="rotate(-24 ' + m(sb[0], sb[1]) + ')" fill="none" stroke="' + INK + '" stroke-width="3"/><ellipse cx="' + f(sb[0]) + '" cy="' + f(sb[1]) + '" rx="4.4" ry="2.7" transform="rotate(-24 ' + m(sb[0], sb[1]) + ')" fill="none" stroke="#59526A" stroke-width="1.4"/>' + circ(sb[0], sb[1], 1, STEEL[0], .6);
+        /* the windshield between the front posts */
+        var ws = D(onX(2.54, rectUV(C.y0 + .1, C.y1 - .1, C.zc + .02, C.zr)));
+        s += F(ws, n ? "#8FB0D0" : K.glass, .4) + O(ws, 1.3) + L(D(onX(2.54, [[C.y0 + .34, C.zr - .3], [C.y0 + .62, C.zr - .82]]), true), 1.3, "#FFFFFF", .8);
+        /* the near posts, then the canopy: a green and white striped top with a cream edge */
+        s += post(1.12, C.y1 - .05, C.zt, C.zr) + post(2.54, C.y1 - .05, C.zc, C.zr);
+        var r0 = 1.0, r1 = 2.86, ry0 = C.y0 - .12, ry1 = C.y1 + .12, zt = C.zr + .13;
+        s += box(r0, ry0, C.zr, r1 - r0, ry1 - ry0, .13, { top: sn ? "#FFFFFF" : GREEN.c, left: CREAM[0], right: CREAM[1] }, { sw: 1.6, si: 1 });
+        if (!sn){ var nb = 7, bw = (r1 - r0) / nb, st = ""; for (i = 1; i < nb; i += 2) st += D([[r0 + i * bw, ry0, zt], [r0 + (i + 1) * bw, ry0, zt], [r0 + (i + 1) * bw, ry1, zt], [r0 + i * bw, ry1, zt]]); s += F(st, WHT) + O(D([[r0, ry0, zt], [r1, ry0, zt], [r1, ry1, zt], [r0, ry1, zt]]), 1.3); }
+        /* the near side: a green stripe, a tooth badge, the lamps and the bumper, then the wheels under their fenders */
+        s += L(D([[C.x0, C.y1, C.zt - .16], [1.82, C.y1, C.zt - .16]], true) + D([[C.cx0, C.y1, C.zn - .12], [C.x1, C.y1, C.zn - .12]], true), 1.6, GREEN.c);
+        q = P(1.5, C.y1, .6); s += circ(q[0], q[1], 3.2, GREEN.c, .8) + T.tinyTooth(q[0], q[1] + .2, .42, "#FFFFFF");
+        cartLamps().forEach(function(h){ s += circ(h[0], h[1], 2.5, STEEL[0], 1) + circ(h[0], h[1], 1.5, n ? K.litHot : "#FFF3C4", .7); });
+        s += box(C.x1, C.y0 + .08, C.zb - .04, .1, wd - .16, .14, { top: "#6E7A88", left: "#59647A", right: "#3B3540" }, { sw: 1.2, si: .6 });
+        C.ax.forEach(function(x){
+          var fd = ring("y", C.y1 + .03, x, C.wr, C.wr + .11, 10, 0, 180);
+          s += cartWheel(x, C.y1 + .2) + L(D(fd, true), 4.4) + L(D(fd, true), 2.4, CREAM[1]);
+        });
+        return cartT(s);
+      },
+      lights: function(){ return cartT(cartLamps().map(function(h){ return T.glowAt(h[0], h[1], 8); }).join("")); },
+      bits: function(){
+        var C = GC, s = "", h = P(C.x1 + .15, C.y1 + .2, 1.5);
+        [C.y0 + .28, C.y1 - .28].forEach(function(y){ var a = P(C.x1 + .05, y, .68), b = P(C.x1 + 1.4, y - .42, 0), c = P(C.x1 + 1.4, y + .42, 0); s += F("M" + m(a[0], a[1]) + " L" + m(b[0], b[1]) + " L" + m(c[0], c[1]) + " Z", "#FFF3C4", .55) + circ(a[0], a[1], 3.2, "#FFFBE0", .8); });
+        return cartT(G("tp-hlite", s) + L("M" + m(h[0], h[1]) + " l4 -3 M" + m(h[0] + 1.6, h[1] + 3.4) + " l5 -.8 M" + m(h[0] - 2.4, h[1] - 3) + " l2 -4.4", 1.3, "#FFFFFF", .95));
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  var RJ = ' stroke-linejoin="round" stroke-linecap="round"';
+  function pr(d, fill, w){ return '<path d="' + d + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="' + (w || 3) + '"' + RJ + "/>"; }
+  function ln(d, col, w, opq, dash){ return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : RJ) + (opq ? ' opacity="' + opq + '"' : "") + "/>"; }
+  function fl(d, fill, opq){ return '<path d="' + d + '" fill="' + fill + '"' + (opq ? ' opacity="' + opq + '"' : "") + "/>"; }
+  var HEM = "Q149.6 121 146.6 131 Q140 132 135 143 Q120 156 100 157 Q80 156 65 143 Q60 132 53.4 131 Q50.4 121 50.6 110";
+  /* the hem and the neckline of anything worn on his body, as heights at x */
+  var hemY = function(x){
+    var pts = [[50.6, 110], [53.4, 131], [65, 143], [80, 152.6], [100, 157], [120, 152.6], [135, 143], [146.6, 131], [149.4, 110]], i;
+    for (i = 0; i < pts.length - 1; i++) if (x >= pts[i][0] && x <= pts[i + 1][0]){ var t = (x - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); return pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t; }
+    return 110;
+  };
+  var neckY = function(x){ var t = (x - 50.6) / 98.8; return 110 + 28 * t * (1 - t); };
+  /* the vest's top edge: the neckline, cut by a V down to 100 138 */
+  var vTop = function(x){ return Math.max(neckY(x), 138 - Math.abs(x - 100) * 1.062); };
+  /* a diamond kept inside the vest: at each x, the part of it between the top edge and the hem */
+  function diamond(cx, cy, a, b, mg){
+    var up = [], dn = [];
+    for (var x = Math.max(cx - a, 52); x <= Math.min(cx + a, 148) + .01; x += 1){
+      var h = b * (1 - Math.abs(x - cx) / a), lo = Math.max(cy - h, vTop(x) + mg), hi = Math.min(cy + h, hemY(x) - mg - 5);
+      if (hi > lo + .2){ up.push(f(x) + " " + f(lo)); dn.unshift(f(x) + " " + f(hi)); }
+    }
+    return up.length > 1 ? "M" + up.concat(dn).join(" L") + " Z" : "";
+  }
+  /* a slanted stitch line through (cx, 138), kept inside the vest */
+  function raker(cx, dir){
+    var d = "", on = false;
+    for (var x = 52; x <= 148; x += 1){
+      var y = 138 + dir * (x - cx) * 13 / 11, ok = y > vTop(x) + 2.4 && y < hemY(x) - 7.4;
+      if (ok){ d += (on ? " L" : " M") + f(x) + " " + f(y); on = true; } else on = false;
+    }
+    return d;
+  }
+  var VEST = (function(){
+    var xs = [50.6, 79, 100, 121, 149.4], x, top;
+    for (x = 53; x < 148; x += 2.5) xs.push(x);
+    xs.sort(function(a, b){ return a - b; });
+    top = xs.map(function(v){ return f(v) + " " + f(vTop(v)); });
+    return "M" + top.join(" L") + " " + HEM + " Z";
+  })();
+  var VG = ["#35855A", "#27683F"], TW = ["#D2AE62", "#B48E44", "#8E6C2E"];
+  /* the plus-fours' check: lines down and across, kept inside the trousers */
+  var pfTop = function(x){ var t = (x - 51) / 98; return 127 + 24 * t * (1 - t) + 2.6; };
+  var pfBot = function(x){ var l = x < 100, u = l ? (x - 52) / 45 : (148 - x) / 45; u = Math.max(0, Math.min(1, u)); return (1 - u) * (1 - u) * 165 + 2 * u * (1 - u) * 177 + u * u * 162 - 2.2; };
+  var check = (function(){
+    var d = "", x;
+    [58, 70, 82, 93, 107, 118, 130, 142].forEach(function(v){ d += "M" + v + " " + f(pfTop(v)) + " V" + f(pfBot(v)) + " "; });
+    return d + "M43 143 Q100 153 157 143 M45.6 156 Q72 165 96 160 M104 160 Q128 165 154.4 156";
+  })();
+  /* a sock, a cuff and a saddle shoe: the left leg; mirrored for the right */
+  function leg(mr){
+    var X = function(v){ return f(mr ? 200 - v : v); }, q = function(a, b){ return X(a) + " " + b; }, s = "";
+    /* the shoe: white, a brown saddle, a dark sole, the toe turned out */
+    s += pr("M" + q(89, 192) + " L" + q(89, 203) + " Q" + q(89, 206.4) + " " + q(85, 206.4) + " L" + q(60, 206.4) + " Q" + q(53, 206) + " " + q(54.4, 200.6) + " Q" + q(57, 194.6) + " " + q(68, 193) + " Z", WHT, 2.6);
+    s += fl("M" + q(70.6, 193) + " L" + q(81, 192.6) + " L" + q(83, 203) + " L" + q(69, 203) + " Z", "#8A5A3A") + ln("M" + q(56, 204.4) + " L" + q(88, 204.4), "#5E3A2A", 2.6) + ln("M" + q(73, 196.4) + " L" + q(79, 196.2) + " M" + q(73.4, 199.4) + " L" + q(79.6, 199.2), WHT, 1.1);
+    /* the sock: cream, red diamonds, green stitch lines, a turned-over top */
+    s += pr("M" + q(67.4, 172) + " L" + q(89.6, 172) + " L" + q(88, 194) + " L" + q(70, 194) + " Z", CREAM[0], 2.6);
+    s += fl("M" + q(78.6, 177) + " L" + q(84, 183.4) + " L" + q(78.6, 189.8) + " L" + q(73.2, 183.4) + " Z", RED[0]) + fl("M" + q(68.4, 177.4) + " L" + q(72.4, 183.4) + " L" + q(69.6, 189.6) + " Z", GREEN.c) + fl("M" + q(89, 177.4) + " L" + q(85, 183.4) + " L" + q(88.2, 189.6) + " Z", GREEN.c);
+    s += ln("M" + q(73.4, 177.2) + " L" + q(84, 189.8) + " M" + q(84, 177.2) + " L" + q(73.4, 189.8), NAVY[0], .9, 0, "1.6 1.4");
+    /* the cuff that gathers the trouser below the knee, a button on it */
+    s += pr("M" + q(65.6, 165) + " L" + q(91.2, 164) + " L" + q(91, 175.4) + " Q" + q(78, 178.6) + " " + q(66, 175.4) + " Z", TW[1], 2.6) + '<circle cx="' + X(70.6) + '" cy="171.6" r="1.8" fill="' + GOLD[0] + '" stroke="' + INK + '" stroke-width="1"/>';
+    return s;
+  }
+  var outfits = {
+    "golf-visor": {
+      note: "A white sun visor with a green band and a little tooth badge, his crown showing over the top",
+      top: /* the band round his head, a green stripe on it, then the bill out over his eyes and the green under it */
+        pr("M45.5 43 Q100 30.6 154.5 43 L155 54 Q100 42 45 54 Z", "#FFFFFF", 3.4) + ln("M46 49.2 Q100 37 154 49.2", GREEN.c, 4) +
+        pr("M45 51.6 Q100 39.6 155 51.6 Q170 55.6 165 60 Q100 68 35 60 Q30 55.6 45 51.6 Z", "#FFFFFF", 3.4) +
+        '<path d="M35 60 Q100 68 165 60 Q163 64 156 64 Q100 71 44 64 Q37 64 35 60 Z" fill="' + GREEN.s + '" stroke="' + INK + '" stroke-width="2.2"' + RJ + "/>" +
+        ln("M50 56.4 Q100 46 150 56.4", "#C9D1D9", 1.2, .9, "3 3") + fl("M124 48.4 Q142 51 155 51.6 Q170 55.6 165 60 Q146 62 126 63 Q132 56 124 48.4 Z", "#1B2A3A", .08) +
+        '<circle cx="100" cy="42.6" r="6.4" fill="' + GREEN.c + '" stroke="' + INK + '" stroke-width="2"/>' + T.tinyTooth(100, 42.9, .72, "#FFFFFF") +
+        ln("M52 46 Q64 42.6 76 40.6", "#FFFFFF", 1.6, .6),
+      say: ["Visor down, eye on the ball. Same focus I bring to flashcards.", "A visor shades my face. Enamel is tough, but it isn't sunscreen.", "Fore! That's golf for heads up. Here's mine: floss tonight."]
+    },
+    "argyle-vest": {
+      note: "A green sweater vest in cream and gold argyle, ribbed at the neck and the waist, a white collar out over the V",
+      face: pr(VEST, VG[0], 3) +
+        /* the argyle: a row of diamonds, half ones under the shoulders, stitch lines through their middles */
+        fl(diamond(67, 138, 11, 13, 1.6), GOLD[0]) + fl(diamond(89, 138, 11, 13, 1.6), CREAM[0]) + fl(diamond(111, 138, 11, 13, 1.6), CREAM[0]) + fl(diamond(133, 138, 11, 13, 1.6), GOLD[0]) +
+        fl(diamond(67, 112, 11, 13, 1.6), CREAM[0]) + fl(diamond(133, 112, 11, 13, 1.6), CREAM[0]) +
+        ln([45, 67, 89, 111, 133, 155].map(function(c){ return raker(c, 1) + raker(c, -1); }).join(""), NAVY[1], .9, .85, "2.2 2") +
+        fl("M118 120 Q134 118 149.4 110 Q149.6 121 146.6 131 Q140 132 135 143 Q126 151 116 155 Z", "#1B2A3A", .14) +
+        /* the ribbed waistband, the shirt in the V, the V's ribbing, the collar's two wings and a button */
+        ln("M56.4 133 Q61.4 134.6 66.6 141.4 Q81 152.4 100 153.6 Q119 152.4 133.4 141.4 Q138.6 134.6 143.6 133", VG[1], 5.6) + ln("M56.4 133 Q61.4 134.6 66.6 141.4 Q81 152.4 100 153.6 Q119 152.4 133.4 141.4 Q138.6 134.6 143.6 133", VG[0], 5, 0, "1.3 3") +
+        pr("M80 116 Q100 121.6 120 116 L100 137 Z", "#FFFFFF", 2.2) + ln("M79 115.7 L100 138 L121 115.7", INK, 7.2) + ln("M79 115.7 L100 138 L121 115.7", VG[1], 4.4) +
+        pr("M67.6 113.4 Q83 117.6 98.8 118.4 L91.4 130.6 Q78 126.4 66.6 119.6 Z", "#FFFFFF", 2.2) + pr("M132.4 113.4 Q117 117.6 101.2 118.4 L108.6 130.6 Q122 126.4 133.4 119.6 Z", "#F1ECE0", 2.2) +
+        '<path d="' + VEST + '" fill="none" stroke="' + INK + '" stroke-width="3"' + RJ + "/>" + '<circle cx="100" cy="126.4" r="1.5" fill="#FFFFFF" stroke="' + INK + '" stroke-width="1"/>',
+      say: ["Argyle: diamonds all the way down. Enamel is still the hardest thing I wear.", "A sweater vest and a tidy collar. Dressed for eighteen holes and zero cavities.", "Par for the course: two minutes, twice a day."]
+    },
+    "plus-fours": {
+      note: "Old-time golf dress: checked plus-fours on red braces, argyle socks and saddle shoes, a bow tie, a red tam with a pom-pom and a hickory putter",
+      face: /* the legs first, then the baggy trousers that hang over their cuffs */
+        leg(false) + leg(true) +
+        pr("M51 126 Q100 138 149 126 C161 134 164 156 148 165 Q124 177 103 162 L100 156 L97 162 Q76 177 52 165 C36 156 39 134 51 126 Z", TW[0], 3) +
+        fl("M104 137 Q128 134 149 126 C161 134 164 156 148 165 Q124 177 103 162 L100 156 Z", "#1B2A3A", .1) +
+        ln(check, TW[2], 1.2, .75) + ln("M64 131.4 V164 M88 135.4 V165 M112 135.4 V165 M136 131.4 V164", RED[1], .8, .55) +
+        ln("M100 138 V156 M60 134 Q57 146 61 158 M140 134 Q143 146 139 158", INK, 1.6, .5) +
+        '<path d="M51 126 Q100 138 149 126 C161 134 164 156 148 165 Q124 177 103 162 L100 156 L97 162 Q76 177 52 165 C36 156 39 134 51 126 Z" fill="none" stroke="' + INK + '" stroke-width="3"' + RJ + "/>" +
+        /* the braces, the waistband and its buttons, the bow tie */
+        pr("M50.9 108.6 L51.6 100.6 L78 130.6 L69.6 130 Z", RED[0], 2.4) + pr("M149.1 108.6 L148.4 100.6 L122 130.6 L130.4 130 Z", RED[1], 2.4) +
+        ln("M51.4 127.6 Q100 139.6 148.6 127.6", INK, 8) + ln("M51.6 127.6 Q100 139.6 148.4 127.6", TW[1], 5) +
+        '<circle cx="74" cy="131.4" r="2.6" fill="' + GOLD[0] + '" stroke="' + INK + '" stroke-width="1.2"/><circle cx="126" cy="131.4" r="2.6" fill="' + GOLD[0] + '" stroke="' + INK + '" stroke-width="1.2"/>' +
+        pr("M100 120.6 L87.4 114.6 Q85.4 121 87.4 127.4 Z", NAVY[0], 2.2) + pr("M100 120.6 L112.6 114.6 Q114.6 121 112.6 127.4 Z", NAVY[1], 2.2) + '<circle cx="100" cy="120.8" r="3.2" fill="' + NAVY[0] + '" stroke="' + INK + '" stroke-width="2"/>' +
+        /* the putter in his right hand: a hickory shaft, a leather grip, a brass blade on the ground */
+        ln("M162.4 96 L184.6 211", INK, 4.8) + ln("M162.4 96 L184.6 211", "#C08A4E", 2.4) + ln("M162.4 96 L168 125", INK, 7) + ln("M162.4 96 L168 125", "#4A3A30", 4.6) + ln("M161 101.4 L165.6 100.4 M162.2 107.4 L166.8 106.4 M163.4 113.4 L168 112.4", "#8A6A52", 1) +
+        pr("M181.6 208.4 L197.6 206.4 Q201 206.4 201 209.6 L201 213.6 Q201 216.6 197.6 216.6 L184 216.6 Q180.4 216.6 181.6 208.4 Z", GOLD[0], 2.4) + ln("M185 213.4 H197", GOLD[1], 1.4) + ln("M186 209.6 L196 208.6", "#FFFFFF", 1.2, .8) +
+        '<circle cx="166.4" cy="120.4" r="4.2" fill="#FBF7EE" stroke="' + INK + '" stroke-width="2.6"/>',
+      top: /* the tam: a band round his head, a wide soft crown slouching over it, seams out from the pom-pom, a check band */
+        pr("M46 51 Q100 40 154 51 L155 62 Q100 51 45 62 Z", NAVY[0], 3.2) + ln("M56 53 v6 M68 50.6 v6 M80 48.8 v6 M92 47.8 v6 M108 47.8 v6 M120 48.8 v6 M132 50.6 v6 M144 53 v6", NAVY[1], 1.4) +
+        pr("M33 37 C27 15 60 -2 104 -2 C150 -2 180 20 174 42 C170 55 144 57 104 52 C68 51 39 50 33 37 Z", RED[0], 3.6) +
+        fl("M174 42 C170 55 144 57 104 52 C132 51 158 46 166 28 C173 31 175 37 174 42 Z", RED[1], .85) +
+        ln("M105 14 L36 34 M105 14 L52 46 M105 14 L84 50.6 M105 14 L122 52.6 M105 14 L156 51 M105 14 L172 36 M105 14 L152 9 M105 14 L62 8", RED[1], 1.5, .9) +
+        ln("M48 22 Q64 8 88 3.6", "#FFFFFF", 3, .45) +
+        pr(lumps(105, 5, 10, 5, 9, 1), "#FFF7E6", 3) + ln("M100 2 q2 -2.6 5 -3 M104 9 q3 1 5.6 -.6 M98.6 7 q1 -2 3 -2.6", "#D9C9A6", 1.3),
+      say: ["Plus-fours: four extra inches of trouser, and room for a long putt.", "Old-time golf dress. The tam keeps my crown warm.", "I read the green, then I sink it. Reading first works for exams, too."]
+    }
+  };
+
+  return { k: "golf", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
+},
+/* the teaparty set: tools/figures/site/packs/teaparty.mjs */
+function pack(T){
+  var K = T.K, P = T.P, D = T.D, D2 = T.D2, f = T.f, F = T.F, O = T.O, L = T.L, FO = T.FO, G = T.G, circ = T.circ, ell = T.ell, box = T.box, cyl = T.cyl, INK = T.INK, U = T.U, RX = T.RX, RY = T.RY;
+  var p = T.p, O2 = T.O2, O3 = T.O3, O4 = T.O4, onY = T.onY, onX = T.onX;
+  /* the set's colors: porcelain, teal, plum, mustard, rose, and the tea itself */
+  var PORC = ["#FFFDF6", "#E6DDCD", "#FFFFFF"], TEAL = ["#4DB6AC", "#2F8F87", "#BFE9E3"], PLUM = ["#9A5B9C", "#733F78", "#DDBDE0"], MUST = ["#EDBE45", "#C4922B", "#FAE7A6"], ROSE = ["#F29CB0", "#D0708A", "#FBD3DC"], TEA = ["#C98A3C", "#A66A26"];
+  function f3(n){ return Math.round(n * 1000) / 1000; }
+  /* a stroke in a color with an ink edge */
+  function tube(d, w, c, e){ return L(d, w + (e || 2.4)) + L(d, w, c); }
+
+  /* ------------------------------------------------------------------ turned shapes ---------------------------------- */
+  /* Everything here is thrown on a wheel: a pot, a cup, a tablecloth. S = { x, y, rf }: its axis on the yard and its
+     radius at each height. lv: one level's ellipse on the picture; spt: a point on its front (deg: 0 right, 90 front,
+     180 left); bandD: the front of the surface between two heights; turned: the whole solid, lit from the left. */
+  function lv(S, z){ var r = S.rf(z), q = P(S.x, S.y, z); return { x: q[0], y: q[1], rx: RX(r), ry: RY(r), r: r }; }
+  function spt(S, deg, z){ var l = lv(S, z), a = deg * Math.PI / 180; return [l.x + Math.cos(a) * l.rx, l.y + Math.sin(a) * l.ry]; }
+  function sideOf(S, z0, z1, sg, n){ var out = []; for (var j = 0; j <= n; j++){ var l = lv(S, z0 + (z1 - z0) * j / n); out.push(f(l.x + sg * l.rx) + " " + f(l.y)); } return out.join(" L"); }
+  function frontD(l){ return "M" + f(l.x - l.rx) + " " + f(l.y) + " A" + f(l.rx) + " " + f(l.ry) + " 0 0 0 " + f(l.x + l.rx) + " " + f(l.y); }
+  function bandD(S, z1, z2){
+    var a = lv(S, z1), c = lv(S, z2);
+    return frontD(c) + " L" + sideOf(S, z2, z1, 1, 5) + " A" + f(a.rx) + " " + f(a.ry) + " 0 0 1 " + f(a.x - a.rx) + " " + f(a.y) + " L" + sideOf(S, z1, z2, -1, 5) + " Z";
+  }
+  function turned(S, z0, z1, c, o){
+    o = o || {};
+    var n = o.n || 12, b = lv(S, z0), t = lv(S, z1), k = .34, kk = Math.sqrt(1 - k * k), sh = [], i;
+    var d = "M" + sideOf(S, z1, z0, -1, n) + " A" + f(b.rx) + " " + f(b.ry) + " 0 0 0 " + f(b.x + b.rx) + " " + f(b.y) + " L" + sideOf(S, z0, z1, 1, n) + " A" + f(t.rx) + " " + f(t.ry) + " 0 0 1 " + f(t.x - t.rx) + " " + f(t.y) + " Z";
+    for (i = 0; i <= n; i++){ var l = lv(S, z1 + (z0 - z1) * i / n); sh.push(f(l.x + k * l.rx) + " " + f(l.y + kk * l.ry)); }
+    var sd = "M" + sh.join(" L") + " A" + f(b.rx) + " " + f(b.ry) + " 0 0 0 " + f(b.x + b.rx) + " " + f(b.y) + " L" + sideOf(S, z0, z1, 1, n) + " A" + f(t.rx) + " " + f(t.ry) + " 0 0 1 " + f(t.x + k * t.rx) + " " + f(t.y + kk * t.ry) + " Z";
+    var s = F(d, c[0]) + (o.mid || "") + F(sd, c[1], o.shade) + O(d, o.sw || 1.5);
+    if (!o.open) s += ell(t.x, t.y, t.rx, t.ry, c[2] || c[0], o.si || 1.1);
+    return s;
+  }
+  /* a teacup on its saucer, k times life size (life size: a saucer 2 across): c = { body, shade, rim, in, sau, sauS },
+     o.h: which side the handle is on, o.deco(S, z0, z1): what is painted on it, o.tea: it is full; o.ch, rb, rr: the
+     cup's height and its radius at the foot and the rim, o.sb, sr: the saucer's, o.hk: the handle's size */
+  function teacup(x, y, z, k, c, o){
+    o = o || {};
+    var ch = o.ch || .72, rb = o.rb || .34, rr = o.rr || .84, sb = o.sb || .56, sr = o.sr || 1.04, hk = o.hk || 1;
+    var zs = z + .11 * k, zr = zs + ch * k, hs = o.h || 1, px = k * U, s = "";
+    var SS = { x: x, y: y, rf: function(q){ return (sb + Math.max(0, Math.min(1, (q - z) / (.11 * k))) * (sr - sb)) * k; } };
+    var S = { x: x, y: y, rf: function(q){ var t = Math.max(0, Math.min(1, (q - zs) / (zr - zs))); return (rb + (rr - rb) * Math.pow(Math.sin(Math.PI / 2 * t), .7)) * k; } };
+    s += turned(SS, z, zs, [c.sau || c.body, c.sauS || c.shade, c.sau || c.body], { n: 2, sw: 1.3, si: .9 });
+    var w = lv(SS, zs); s += ell(w.x, w.y, w.rx * .7, w.ry * .7, c.sauS || c.shade, 0, .55);
+    var m = lv(S, zs + ch * .61 * k), hx = m.x + hs * (m.rx - .08 * px), hp = px * hk;
+    s += tube("M" + f(hx) + " " + f(m.y - .26 * hp) + " c" + f(hs * .62 * hp) + " " + f(-.16 * hp) + " " + f(hs * .62 * hp) + " " + f(.6 * hp) + " " + f(hs * -.04 * hp) + " " + f(.52 * hp), .17 * hp, c.body, 2.2);
+    s += turned(S, zs, zr, [c.body, c.shade, c.rim || c.body], { n: 8, sw: 1.4, si: 1, mid: o.deco ? o.deco(S, zs, zr) : "" });
+    var t = lv(S, zr); s += ell(t.x, t.y + .03 * px, t.rx * .84, t.ry * .84, o.tea ? TEA[0] : c.inn || c.shade, .9);
+    if (o.tea) s += L("M" + f(t.x - t.rx * .5) + " " + f(t.y) + " q" + f(t.rx * .3) + " " + f(-t.ry * .5) + " " + f(t.rx * .7) + " " + f(-t.ry * .3), 1, "#FFFFFF", .6);
+    return s;
+  }
+  /* a little teapot (the table's, and the one on top of the ride): c = [body, shade, lid, knob] */
+  function miniPot(x, y, z, k, c){
+    var px = k * U, h = .62 * k, s = "";
+    var S = { x: x, y: y, rf: function(q){ var t = Math.max(0, Math.min(1, (q - z) / h)); return k * (.27 + .26 * Math.sin(Math.PI * t * .9 + .16)); } };
+    var m = lv(S, z + h * .5), t = lv(S, z + h);
+    s += tube("M" + f(m.x - m.rx + .1 * px) + " " + f(m.y - .24 * px) + " c" + f(-.56 * px) + " " + f(-.14 * px) + " " + f(-.56 * px) + " " + f(.58 * px) + " " + f(.02 * px) + " " + f(.46 * px), .15 * px, c[0], 2.2);
+    s += tube("M" + f(m.x + m.rx - .16 * px) + " " + f(m.y + .14 * px) + " q" + f(.42 * px) + " " + f(.02 * px) + " " + f(.5 * px) + " " + f(-.46 * px), .2 * px, c[0], 2.2);
+    s += turned(S, z, z + h, [c[0], c[1], c[0]], { n: 8, sw: 1.3, open: true });
+    s += L(frontD(lv(S, z + h * .62)), .9, c[3], .9);
+    s += FO("M" + f(t.x - t.rx) + " " + f(t.y) + " A" + f(t.rx) + " " + f(t.rx * .7) + " 0 0 1 " + f(t.x + t.rx) + " " + f(t.y) + " A" + f(t.rx) + " " + f(t.ry) + " 0 0 1 " + f(t.x - t.rx) + " " + f(t.y) + " Z", c[2], 1.1);
+    return s + circ(t.x, t.y - t.rx * .7 - .07 * px, .1 * px + .5, c[3], .9);
+  }
+  /* steam: three wisps that rise in turn */
+  function steam(x, y, k){
+    k = k || 1; var w = function(dx, dy){ return L("M" + f(x + dx * k) + " " + f(y + dy * k) + " q" + f(-3 * k) + " " + f(-3.4 * k) + " 0 " + f(-6.8 * k) + " q" + f(3 * k) + " " + f(-3.4 * k) + " 0 " + f(-6.8 * k), 1.7 * k, "#FFFFFF", .9); };
+    return G("tp-steam", w(0, 0) + w(4.4, -3) + w(-4, -5));
+  }
+
+  /* ------------------------------------------------------------------ the home: a teapot ----------------------------- */
+  /* the pot's body: a foot of radius rb, the belly R at height zc, the shoulder closing to rt under the lid at zt */
+  var POT = { rb: 2.45, R: 3.0, zc: 2.3, rt: 1.62, zt: 5.2 };
+  var POTS = { x: 5.5, y: 5.5, rf: function(z){
+    if (z <= POT.zc) return POT.rb + (POT.R - POT.rb) * Math.pow(Math.sin(Math.PI / 2 * Math.max(0, z) / POT.zc), .8);
+    return POT.rt + (POT.R - POT.rt) * Math.pow(Math.cos(Math.PI / 2 * Math.min(1, (z - POT.zc) / (POT.zt - POT.zc))), .75);
+  } };
+  /* a flat drawing wrapped on the pot: (u, v), u along the surface to the right of the line at deg, v up */
+  function potUV(deg, list){ return list.map(function(q){ var l = lv(POTS, q[1]), a = (deg - q[0] / l.r * 180 / Math.PI) * Math.PI / 180; return [l.x + Math.cos(a) * l.rx, l.y + Math.sin(a) * l.ry]; }); }
+  function potRing(deg, v, r, n){ var out = []; n = n || 20; for (var i = 0; i < n; i++){ var a = i / n * Math.PI * 2; out.push([Math.cos(a) * r, v + Math.sin(a) * r]); } return potUV(deg, out); }
+  function potWin(deg, v, r, night){
+    var frame = FO(D2(potRing(deg, v, r + .16)), MUST[0], 1.4), glass = FO(D2(potRing(deg, v, r)), night ? K.lit : K.glass, 1.1);
+    var bars = L(D2(potUV(deg, [[-r, v], [0, v], [r, v]]), true) + " " + D2(potUV(deg, [[0, v - r], [0, v + r]]), true), 1), c = potUV(deg, [[0, v]])[0];
+    return { s: frame + glass + bars + (night ? "" : L(D2(potUV(deg, [[-r * .6, v + r * .2], [-r * .25, v + r * .62]]), true), 1.2, "#FFFFFF")), lights: night ? T.glowAt(c[0], c[1], 10) + glass + bars : "" };
+  }
+  var homes = {
+    "teapot-house": {
+      note: "A giant round porcelain teapot: daisies painted round its shoulder, the lid for a roof, the spout for a chimney, a round door and round windows in its belly",
+      ups: ["flag", "paint"], upn: { flag: "A Timmy flag on the lid's knob", paint: "Glaze color" },
+      door: [5.9, 7.95], brush: [8.7, 7.9], statue: [2.75, 9.75], spots: { door: [6.9, 9.9] }, h: 7.7,
+      eaves: [[3.43, 7.57, 3.0], [7.57, 3.43, 3.0], 22], round: [5.5, 5.5, 2.5], base: T.arcPts(5.5, 5.5, 2.6, -40, 135, 14), block: [2.4, 2.6, 8.6, 8.9],
+      draw: function(o){
+        var u = o.up || {}, n = o.night, sn = o.snow, s = "", lights = "", w;
+        var gz = (o.paint && o.paint !== "cream" && T.BOLD[o.paint]) || { c: "#3FAFA6", s: "#2B8880" };
+        var c0 = P(5.5, 5.5, 0), cx = c0[0], by = c0[1], q = function(dx, dy){ return f(cx + dx) + " " + f(by + dy); };
+        /* the handle, behind the body on the left: a porcelain loop with a thumb rest */
+        var hd = "M" + q(-27, -47) + " C" + q(-55, -57) + " " + q(-68, -31) + " " + q(-54, -17) + " C" + q(-49, -12) + " " + q(-42, -10) + " " + q(-33, -13);
+        s += L(hd, 11) + L(hd, 7.6, PORC[0]) + '<g transform="translate(1.5 1.7)">' + L(hd, 2.6, PORC[1]) + "</g>" + L("M" + q(-48, -50.4) + " q-4 -3.4 -1 -6.6", 3.6) + L("M" + q(-48, -50.4) + " q-4 -3.4 -1 -6.6", 1.6, K.gold);
+        /* the spout, behind the body on the right: wide where it leaves the belly, up and out to its lip; it is the chimney */
+        var sp = "M" + q(30, -7) + " C" + q(55, -3) + " " + q(61, -25) + " " + q(61.5, -42) + " C" + q(62, -47) + " " + q(64, -50.6) + " " + q(68.5, -53.6) + " L" + q(55, -60) + " C" + q(51.6, -53) + " " + q(52.4, -41) + " " + q(48, -35) + " C" + q(44, -30) + " " + q(38, -33) + " " + q(28, -35) + " Z";
+        s += F(sp, PORC[0]) + F("M" + q(38, -6.6) + " C" + q(55, -3) + " " + q(61, -25) + " " + q(61.5, -42) + " C" + q(62, -47) + " " + q(64, -50.6) + " " + q(68.5, -53.6) + " L" + q(64, -55.6) + " C" + q(58.6, -50) + " " + q(57.6, -40) + " " + q(56, -30) + " C" + q(54, -18) + " " + q(48, -11.6) + " " + q(38, -6.6) + " Z", PORC[1]) + O(sp, 1.8);
+        s += '<g transform="translate(' + f(cx + 61.7) + " " + f(by - 56.8) + ') rotate(25.4)">' + ell(0, 0, 7.5, 2.9, K.gold, 1.3) + ell(0, .2, 5.4, 1.7, "#5A4B5E", 0) + "</g>";
+        s += sn ? "" : T.smoke(cx + 63, by - 65);
+        /* the body: the daisy band round the shoulder, gold lines, the shaded side over the paint */
+        var mid = F(bandD(POTS, 3.02, 3.78), gz.c);
+        [16, 43, 70, 97, 124, 151].forEach(function(a){
+          var c = spt(POTS, a, 3.4), sq = Math.max(.42, Math.sin(a * Math.PI / 180)), lf = spt(POTS, a + 13.5, 3.4), j;
+          for (j = 0; j < 5; j++){ var b = j * Math.PI * 2 / 5 - Math.PI / 2; mid += ell(c[0] + Math.cos(b) * 2.3 * sq, c[1] + Math.sin(b) * 2.3, 1.7 * sq, 1.7, "#FFFFFF", .6); }
+          mid += ell(c[0], c[1], 1.5 * sq, 1.5, MUST[0], .6);
+          if (a < 150) mid += L("M" + f(lf[0] - 2.4 * sq) + " " + f(lf[1] + 1.6) + " q" + f(2.4 * sq) + " -4.2 " + f(4.8 * sq) + " 0", 1.5, "#D9F2C4");
+        });
+        mid += L(frontD(lv(POTS, 3.02)) + " " + frontD(lv(POTS, 3.78)), 1.3, K.gold) + L(frontD(lv(POTS, .62)), 1, gz.c, .8);
+        s += turned(POTS, 0, POT.zt, [PORC[0], "#5E4A82"], { n: 30, open: true, shade: .15, sw: 2, mid: mid });
+        var hiA = spt(POTS, 166, 1.5), hiB = spt(POTS, 170, 2.6), hiC = spt(POTS, 163, 4.2);
+        s += T.HI("M" + f(hiA[0] + 5) + " " + f(hiA[1]) + " Q" + f(hiB[0] + 3) + " " + f(hiB[1]) + " " + f(hiC[0] + 5) + " " + f(hiC[1]), 2.4);
+        /* the foot ring */
+        s += cyl(5.5, 5.5, 0, 2.58, .24, 2.52, gz.c, gz.s, gz.c, { open: true, sw: 1.6 });
+        /* the round windows, round the side: the toothbrush leans on the front of the belly, so none there */
+        w = potWin(60, 2.05, .62, n); s += w.s; lights += w.lights;
+        w = potWin(27, 2.0, .62, n); s += w.s; lights += w.lights;
+        /* the round door, on a saucer for a doorstep */
+        var st = P(6.05, 8.5, 0);
+        s += ell(st[0], st[1] + 1.2, 12.4, 4.7, PORC[1], 1.2) + ell(st[0], st[1], 12.4, 4.7, PORC[0], 1.2) + ell(st[0], st[1], 8.2, 2.9, "none", 0).replace('fill="none"', 'fill="none" stroke="' + gz.c + '" stroke-width="1.1"');
+        var dv = 1.36, dr = 1.04, planks = "";
+        s += FO(D2(potRing(125, dv, dr + .2, 24)), MUST[0], 1.6) + FO(D2(potRing(125, dv, dr, 24)), PLUM[0], 1.3);
+        [-.5, 0, .5].forEach(function(a){ var hh = Math.sqrt(dr * dr - a * a) - .1; planks += D2(potUV(125, [[a, dv - hh], [a, dv], [a, dv + hh]]), true) + " "; });
+        s += L(planks, .9, PLUM[1]);
+        var dw = D2(potRing(125, dv + .42, .3, 12)), kn = potUV(125, [[.68, dv - .12]])[0];
+        s += FO(dw, n ? K.lit : K.glass, 1) + circ(kn[0], kn[1], 1.6, K.gold, .9);
+        if (n){ var dc = potUV(125, [[0, dv + .42]])[0]; lights += T.glowAt(dc[0], dc[1], 7) + FO(dw, K.lit, 1); }
+        /* the lid: a gold collar, the dome, its knob; snow settles on the lid only */
+        var zl = POT.zt, lt = P(5.5, 5.5, zl + .16), ty = lt[1] - (1.05 * U + RY(1.56) * .2);
+        s += cyl(5.5, 5.5, zl - .04, 1.72, zl + .16, 1.72, K.gold, K.goldShade, K.goldLight, { sw: 1.5, si: 1 });
+        s += T.dome(5.5, 5.5, zl + .16, 1.56, 1.05, gz.c, gz.s, { sw: 1.8 });
+        if (sn) s += T.snowDome(5.5, 5.5, zl + .16, 1.56, 1.05, .42);
+        s += FO("M" + f(cx - 2.6) + " " + f(ty + 1.4) + " q.4 -3 1 -4.4 h3.2 q.6 1.4 1 4.4 q-2.6 1.2 -5.2 0 z", K.goldShade, 1.1) + circ(cx, ty - 6.4, 4.7, K.gold, 1.5) + circ(cx - 1.5, ty - 7.9, 1.3, K.goldLight);
+        if (sn) s += FO("M" + f(cx - 4.3) + " " + f(ty - 8) + " A4.7 4.7 0 0 1 " + f(cx + 4.3) + " " + f(ty - 8) + " q-2.2 1.8 -4.3 .4 q-2.2 1.6 -4.3 -.4 z", "#FFFFFF", .9) + ell(cx + 61, by - 59.4, 6.4, 2.4, "#FFFFFF", .8) + T.smoke(cx + 63, by - 67);
+        if (u.flag) s += T.flagOn(5.5, 5.5, zl + 2.38, 1.7);
+        /* by the wall: tulips, and a daisy or two */
+        if (!sn) [[8.75, 6.1, ROSE[0], 8], [9.05, 5.55, MUST[0], 7], [8.45, 6.6, "#FFFFFF", 6.4]].forEach(function(t, i){ s += i < 2 ? T.tulip(P(t[0], t[1], 0), t[3], t[2]) : T.daisyOn(P(t[0], t[1], 0), t[3], t[2]); });
+        if (n) lights += T.firefly(cx - 52, by - 8, .3) + T.firefly(cx + 58, by - 24, 1.5);
+        return { body: s, lights: lights };
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the scene: tea terraces ------------------------ */
+  /* a terraced hill in the distance: bands stepping up it, each one's front edge dipping the way a ring round a hill
+     does, a line of bushes along every step. (x, by): the middle of its foot; W, H: half its width, its height */
+  function terrHill(x, by, W, H, n, c, lean){
+    var at = function(t){ var w = W * Math.acos(2 * Math.min(1, Math.max(0, t)) - 1) / Math.PI; return { x: x + lean * t, y: by - H * t, w: w, d: w * .13 + .8 }; };
+    var side = function(t0, t1, sg){ var out = []; for (var j = 0; j <= 4; j++){ var l = at(t0 + (t1 - t0) * j / 4); out.push(f(l.x + sg * l.w) + " " + f(l.y)); } return out.join(" L"); };
+    var arc = function(l){ return "M" + f(l.x - l.w) + " " + f(l.y) + " A" + f(l.w) + " " + f(l.d) + " 0 0 0 " + f(l.x + l.w) + " " + f(l.y); };
+    var s = "", i, lines = "", rows = "";
+    for (i = 0; i < n; i++){
+      var a = at(i / n), b = at((i + 1) / n);
+      s += F(arc(a) + " L" + side(i / n, (i + 1) / n, 1) + (b.w > .6 ? " A" + f(b.w) + " " + f(b.d) + " 0 0 1 " + f(b.x - b.w) + " " + f(b.y) : "") + " L" + side((i + 1) / n, i / n, -1) + " Z", c[i % 2]);
+      if (i) lines += arc(a) + " ";
+      var m = at((i + .55) / n); if (m.w > 6) rows += "M" + f(m.x - m.w * .9) + " " + f(m.y + m.d * .2) + " A" + f(m.w) + " " + f(m.d) + " 0 0 0 " + f(m.x + m.w * .9) + " " + f(m.y + m.d * .2) + " ";
+    }
+    s += L(lines, 1.3, c[2], .9) + '<path d="' + rows + '" fill="none" stroke="' + c[3] + '" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="0.1 3.8"/>';
+    return s + L("M" + side(0, 1, -1) + " L" + side(1, 0, 1), 1.3, INK, .55);
+  }
+  /* a shade tree: a flat, spreading crown on a thin trunk */
+  function shadeTree(x, y, k, c, snow){
+    var s = L("M" + f(x) + " " + f(y) + " v" + f(-9 * k) + " M" + f(x) + " " + f(y - 6 * k) + " l" + f(-4 * k) + " " + f(-4 * k) + " M" + f(x) + " " + f(y - 5 * k) + " l" + f(4.4 * k) + " " + f(-4.6 * k), Math.max(1.1, 1.5 * k), c[2]);
+    var d = "M" + f(x - 9 * k) + " " + f(y - 9 * k) + " Q" + f(x - 8 * k) + " " + f(y - 15 * k) + " " + f(x) + " " + f(y - 16 * k) + " Q" + f(x + 8 * k) + " " + f(y - 15 * k) + " " + f(x + 9 * k) + " " + f(y - 9 * k) + " Q" + f(x) + " " + f(y - 6.6 * k) + " " + f(x - 9 * k) + " " + f(y - 9 * k) + " Z";
+    s += F(d, c[0]) + F("M" + f(x + 2 * k) + " " + f(y - 15.8 * k) + " Q" + f(x + 8 * k) + " " + f(y - 15 * k) + " " + f(x + 9 * k) + " " + f(y - 9 * k) + " Q" + f(x + 5 * k) + " " + f(y - 7.8 * k) + " " + f(x + 2 * k) + " " + f(y - 7.6 * k) + " Q" + f(x + 5 * k) + " " + f(y - 11 * k) + " " + f(x + 2 * k) + " " + f(y - 15.8 * k) + " Z", c[1]) + O(d, Math.max(.9, 1.3 * k));
+    if (snow) s += F("M" + f(x - 7.4 * k) + " " + f(y - 12 * k) + " Q" + f(x - 5 * k) + " " + f(y - 15.4 * k) + " " + f(x) + " " + f(y - 16 * k) + " Q" + f(x + 5 * k) + " " + f(y - 15.4 * k) + " " + f(x + 7.4 * k) + " " + f(y - 12 * k) + " Q" + f(x) + " " + f(y - 13.6 * k) + " " + f(x - 7.4 * k) + " " + f(y - 12 * k) + " Z", "#FFFFFF");
+    return s;
+  }
+  /* the pavilion on the far hill: four posts, a floor and a roof with turned-up eaves */
+  function pavilion(x, y, o){
+    var rf = o.snow ? "#F7FBFF" : o.night ? "#8A5560" : "#D9604A", wood = o.night ? "#7A6A5A" : "#B98559", s = "";
+    s += FO("M" + f(x - 9) + " " + f(y) + " h18 l-1.6 -2.4 h-14.8 z", o.night ? "#8E98A3" : "#E7DCC8", 1);
+    s += F("M" + f(x - 5.4) + " " + f(y - 9.6) + " h10.8 v7 h-10.8 z", o.night ? K.lit : "#FBE9C4", o.night ? 1 : .9);
+    s += L("M" + f(x - 6.6) + " " + f(y - 2.4) + " v-8 M" + f(x - 2.2) + " " + f(y - 2.4) + " v-8 M" + f(x + 2.2) + " " + f(y - 2.4) + " v-8 M" + f(x + 6.6) + " " + f(y - 2.4) + " v-8", 1.5, wood);
+    s += FO("M" + f(x - 12.6) + " " + f(y - 10.6) + " Q" + f(x - 6.6) + " " + f(y - 11) + " " + f(x - 2.6) + " " + f(y - 17.4) + " h5.2 Q" + f(x + 6.6) + " " + f(y - 11) + " " + f(x + 12.6) + " " + f(y - 10.6) + " Q" + f(x) + " " + f(y - 7.4) + " " + f(x - 12.6) + " " + f(y - 10.6) + " Z", rf, 1.2);
+    return s + L("M" + f(x) + " " + f(y - 17.4) + " v-3", 1.2) + circ(x, y - 21, 1.3, K.gold, .7);
+  }
+  /* a soft bank of mist */
+  function mist(x, y, w, seed, op){ return F(T.lumps(x, y, w, seed, 9, .2), "#FFFFFF", op); }
+  /* a row of clipped tea bushes on a ring round the hilltop (r from the middle of the home), broken where the path runs
+     through it; under it the step's bank. Dotted round strokes: each dot is one bush */
+  function rowArc(r, a0, a1, dy){
+    var c = P(5.5, 5.5, 0), rx = RX(r), ry = RY(r), A = a0 * Math.PI / 180, B = a1 * Math.PI / 180;
+    return "M" + f(c[0] + Math.cos(A) * rx) + " " + f(c[1] + Math.sin(A) * ry + (dy || 0)) + " A" + f(rx) + " " + f(ry) + " 0 0 1 " + f(c[0] + Math.cos(B) * rx) + " " + f(c[1] + Math.sin(B) * ry + (dy || 0));
+  }
+  function dotted(d, w, col, gap){ return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-dasharray="0.1 ' + gap + '"/>'; }
+  var ROWS = [12.9, 14.5, 16.1];
+  function hedges(o){
+    var c = o.snow ? ["#C9DDEE", "#FFFFFF", "#9FB6CC"] : o.night ? ["#2E6A49", "#3F8559", "#4E5E46"] : ["#4C9A50", "#7CC463", "#A98B5E"], s = "";
+    ROWS.forEach(function(r, i){
+      var gap = 6.4 * 12.9 / r;
+      [[8, 135 - gap], [135 + gap, 172]].forEach(function(a){
+        var d = rowArc(r, a[0], a[1]);
+        s += L(rowArc(r, a[0], a[1], 4.8), 4.6, c[2], .85) + dotted(d, 9.8, INK, 5.8) + dotted(d, 7.6, c[0], 5.8) + dotted(rowArc(r, a[0], a[1], -1.5), 4.6, c[1], 5.8);
+      });
+    });
+    return s;
+  }
+  /* a basket heaped with picked leaves */
+  function basket(x, y, o){
+    var wk = o.night ? ["#9A8260", "#7A6448"] : ["#D9B77A", "#B58E50"], lf = o.snow ? "#FFFFFF" : o.night ? "#3F8559" : "#6CBA5A";
+    var s = ell(x, y + .6, 8, 2.6, "#000", 0, .12) + ell(x, y - 8, 7.6, 3.6, lf, 1.1) + circ(x - 3, y - 10.4, 2.6, lf, .9) + circ(x + 2.4, y - 11, 2.8, lf, .9);
+    s += FO("M" + f(x - 7.6) + " " + f(y - 8) + " A7.6 3 0 0 0 " + f(x + 7.6) + " " + f(y - 8) + " L" + f(x + 5.6) + " " + f(y - .6) + " A5.6 2 0 0 1 " + f(x - 5.6) + " " + f(y - .6) + " Z", wk[0], 1.2);
+    return s + L("M" + f(x - 7) + " " + f(y - 5.4) + " A7 2.8 0 0 0 " + f(x + 7) + " " + f(y - 5.4) + " M" + f(x - 6.2) + " " + f(y - 2.8) + " A6.2 2.4 0 0 0 " + f(x + 6.2) + " " + f(y - 2.8) + " M" + f(x - 2.6) + " " + f(y - 5) + " l.6 5.8 M" + f(x + 2.6) + " " + f(y - 5) + " l-.6 5.8", .9, wk[1]);
+  }
+  var scenes = {
+    "tea-terraces": T.hillScene({
+      note: "Tea terraces stepping up misty hills, shade trees and a far pavilion; rows of clipped tea bushes curve round the hilltop",
+      path: "stones", treeKind: "round", lamp: "lantern", skirt: "grass", grade: ["#FFE9C4", .06],
+      ground: function(o){ return o.snow ? ["#F7FBFF", "#E8F0F8", "#D6E4F1", "#BCD2E6"] : o.night ? ["#5A9866", "#4E8B5B", "#427B4F", "#356A44"] : ["#B5E08E", "#A3D47E", "#8DC66D", "#6CA956"]; },
+      sky: function(o){
+        if (o.night) return T.bands(["#15213F", "#1B2B4E", "#23385C", "#2D466A", "#3A5676"], 0, 170) + T.moon(300, 36) + T.starField(23, 24, 104);
+        var birds = ""; [[150, 46], [162, 40], [172, 48]].forEach(function(b){ birds += L("M" + f(b[0] - 3.4) + " " + f(b[1]) + " q1.8 -2.4 3.4 0 q1.6 -2.4 3.4 0", 1.1, INK, .6); });
+        return T.bands(["#C9E4F2", "#D6EBF1", "#E4F1EC", "#F2F2DF", "#FCEBCF"], 0, 170) + T.sun(296, 36) + T.cloud(118, 28, .8) + T.cloud(214, 18, .55) + birds;
+      },
+      far: function(o){
+        var n = o.night, sn = o.snow, s = "";
+        var haze = sn ? ["#EEF4FA", "#E3ECF5"] : n ? ["#2F4C62", "#365A66"] : ["#D3E8E4", "#BFDCCF"];
+        var c = sn ? ["#F4F8FB", "#E3ECF5", "#B9CCDD", "#C3D5E6"] : n ? ["#3F7560", "#366853", "#294F41", "#27503F"] : ["#B4E096", "#92CE7A", "#5E9E5C", "#4E9A55"];
+        var tr = sn ? ["#F7FBFF", "#DCEAF6", "#8E98A3"] : n ? ["#2C5A46", "#234A3A", "#3A3A44"] : ["#4F9A58", "#3C7F48", "#6A5248"];
+        var mo = n ? .28 : .78;
+        /* the far ranges, pale in the haze, and the mist lying in front of them */
+        s += F("M0 150 Q34 104 72 118 Q104 92 142 114 Q176 100 204 112 Q244 92 282 108 Q322 90 362 108 Q386 100 400 110 V300 H0 Z", haze[0], .85);
+        s += F("M0 156 Q50 122 108 132 Q160 112 214 126 Q270 110 330 126 Q370 116 400 126 V300 H0 Z", haze[1], .9);
+        s += mist(204, 130, 60, 31, mo) + mist(64, 136, 44, 32, mo);
+        /* only the two top corners of the backdrop show past the hilltop, so both hills stand tall there: the right one
+           with the pavilion on its top (clear of the sun and the moon), the left one with a picker's hut and shade trees */
+        s += terrHill(334, 176, 96, 84, 6, c, -8) + pavilion(326, 93.4, o);
+        s += shadeTree(353, 119, .55, tr, sn) + shadeTree(300, 125, .5, tr, sn) + shadeTree(346, 105.4, .45, tr, sn);
+        s += terrHill(88, 182, 112, 96, 7, c, 12);
+        s += shadeTree(100, 86.6, .56, tr, sn) + shadeTree(58, 128, .66, tr, sn) + shadeTree(140, 121, .6, tr, sn) + shadeTree(118, 104, .5, tr, sn);
+        s += FO("M70 113.6 h10 v-5 h-10 z", n ? "#8A7A60" : "#E9D3A4", .9) + FO("M67.6 108.8 l7.4 -5.4 l7.4 5.4 z", sn ? "#FFFFFF" : n ? "#6E5A44" : "#C9A066", .9) + F("M73.4 113.4 v-3.4 h3.2 v3.4 z", n ? K.lit : "#7A5A44");
+        /* mist lying across the hills' lower steps, where it still shows above the hilltop */
+        s += mist(60, 123, 34, 33, mo) + mist(354, 137, 30, 35, mo) + mist(312, 131, 20, 36, mo * .8) + mist(200, 150, 70, 34, mo);
+        return s;
+      },
+      landExtra: function(o){
+        /* the steps' treads: a lighter band on the hilltop side of every row */
+        var c = o.snow ? "#FFFFFF" : o.night ? "#68A674" : "#C6EBA2", s = "";
+        ROWS.forEach(function(r){ s += L(rowArc(r - .62, 8, 172), 3.4, c, .55); });
+        return s;
+      },
+      flat: function(o, on){
+        if (o.snow) return "";
+        var n = o.night, s = T.scatter(211, 26, on, function(sx, sy){ return T.tuft(sx, sy, n ? "#3D7449" : "#6CB060", .8); }).join("");
+        /* tea blossom here and there: white, a yellow middle */
+        return s + T.scatter(212, 12, on, function(sx, sy){ return circ(sx, sy - 1.4, 1.9, n ? "#B9C4CC" : "#FFFFFF", .7) + circ(sx, sy - 1.4, .7, "#F2C94C"); }).join("");
+      },
+      props: function(o, on){
+        var n = o.night, sn = o.snow, tr = sn ? ["#F7FBFF", "#DCEAF6", "#8A6A5A"] : n ? ["#3A7352", "#2D5E43", "#5E4C48"] : ["#5FAE5E", "#44904E", "#8A5A3A"];
+        var bush = sn ? ["#FFFFFF", "#DCEAF6"] : n ? ["#3F8559", "#2E6A49"] : ["#7CC463", "#4C9A50"];
+        var list = T.scatter(213, 9, function(sx, sy, x, y){ var d = Math.hypot(x - 5.5, y - 5.5); return on(sx, sy, x, y) && d > 8.4 && (d < 11.9 || d > 17.4); }, function(sx, sy, i, R, x, y){
+          var k = i % 3, s;
+          if (k === 0) s = ell(sx + 1, sy + .6, 9, 3, "#000", 0, .12) + shadeTree(sx, sy, 1.5, tr, sn);
+          else if (k === 1) s = basket(sx, sy, o);
+          else s = ell(sx, sy + .6, 8, 2.6, "#000", 0, .12) + FO(T.lumps(sx, sy - 4.6, 6.4, 50 + i, 8, .8), bush[0], 1.2) + F(T.lumps(sx + 1.6, sy - 3.4, 4.2, 60 + i, 7, .8), bush[1], .8) + (sn ? "" : circ(sx - 2, sy - 6.4, 1.3, "#FFFFFF", .6));
+          return { x: x, y: y, s: s };
+        });
+        /* the rows stand in front of everything in the yard, and behind what grows below them on the slope */
+        return list.concat([{ x: 16.6, y: 16.6, s: hedges(o) }]);
+      },
+      fg: function(o){ return o.night ? T.firefly(96, 206, .4) + T.firefly(310, 212, 1.6) + T.firefly(250, 180, 2.6) : ""; }
+    })
+  };
+
+  /* ------------------------------------------------------------------ the yard -------------------------------------- */
+  /* painted on a cup: a band round it, dots, a stripe at the rim */
+  function cupBand(col, a, b){ return function(S, z0, z1){ return F(bandD(S, z0 + (z1 - z0) * a, z0 + (z1 - z0) * b), col); }; }
+  function cupDots(col, r){ return function(S, z0, z1){ var s = ""; [[28, .58], [62, .34], [96, .6], [128, .36], [156, .62]].forEach(function(q){ var c = spt(S, q[0], z0 + (z1 - z0) * q[1]); s += ell(c[0], c[1], r * Math.max(.5, Math.sin(q[0] * Math.PI / 180)), r, col, 0); }); return s; }; }
+  function cupBoth(a, b){ return function(S, z0, z1){ return a(S, z0, z1) + b(S, z0, z1); }; }
+  /* the stack: four cups that don't match, each a little off the one under it (every cup turns with the ones below).
+     In a stack a squat cup hides under the saucer above it and the pile reads as rings, so these are tall and narrow,
+     on small saucers, with big handles that stick out either side in turn */
+  var CUP = { ch: .98, rb: .32, rr: .72, sb: .5, sr: .93, hk: 1.4 }, RISE = 1.05;
+  var STACK = [
+    { k: 1.16, a: -3, dx: 0, h: 1, c: { body: TEAL[0], shade: TEAL[1], rim: TEAL[2], sau: TEAL[0], sauS: TEAL[1] }, deco: cupDots("#FFFDF6", 1.9) },
+    { k: 1.06, a: 7, dx: .1, h: -1, c: { body: PORC[0], shade: PORC[1], rim: "#FFFFFF", sau: PORC[0], sauS: PORC[1] }, deco: cupBand(PLUM[0], .52, .78) },
+    { k: .98, a: -8, dx: -.08, h: 1, c: { body: MUST[0], shade: MUST[1], rim: MUST[2], sau: PLUM[0], sauS: PLUM[1] }, deco: cupBand("#FFFDF6", .2, .36) },
+    { k: .9, a: 7, dx: .1, h: -1, c: { body: ROSE[0], shade: ROSE[1], rim: ROSE[2], sau: PORC[0], sauS: PORC[1] }, deco: cupDots("#FFFDF6", 1.5) }
+  ];
+  function stackTop(){ var z = 0, x = 1.8; STACK.forEach(function(q){ z += RISE * q.k; x += q.dx; }); return P(x, 1.8, z); }
+  function cupStack(o){
+    var build = function(i, x, z){
+      if (i >= STACK.length) return "";
+      var q = STACK[i], b = P(x + q.dx, 1.8, z), last = i === STACK.length - 1;
+      var s = teacup(x + q.dx, 1.8, z, q.k, q.c, { h: q.h, deco: q.deco, tea: last, ch: CUP.ch, rb: CUP.rb, rr: CUP.rr, sb: CUP.sb, sr: CUP.sr, hk: CUP.hk });
+      if (last){
+        var t = P(x + q.dx, 1.8, z + (CUP.ch + .11) * q.k);
+        /* the spoon standing in the top cup, and its steam */
+        s += L("M" + f(t[0] + 1.6) + " " + f(t[1] + 1) + " L" + f(t[0] + 8.2) + " " + f(t[1] - 13), 3.4) + L("M" + f(t[0] + 1.6) + " " + f(t[1] + 1) + " L" + f(t[0] + 8.2) + " " + f(t[1] - 13), 1.6, "#D9DFE5") + ell(t[0] + 8.8, t[1] - 14.4, 1.9, 2.5, "#D9DFE5", .9);
+        s += o.snow ? ell(t[0] - 2, t[1] - .6, 4.4, 1.6, "#FFFFFF", 0) : steam(t[0] - 3, t[1] - 5, .9);
+      }
+      return '<g transform="rotate(' + q.a + " " + f(b[0]) + " " + f(b[1]) + ')">' + s + build(i + 1, x + q.dx, z + RISE * q.k) + "</g>";
+    };
+    return build(0, 1.8, 0);
+  }
+  /* a garden chair: a square seat on four legs, an arched back with slats on its far side (side "x": the back stands
+     along x = x0; "y": along y = y0) */
+  function chair(x0, y0, side, o){
+    var w = .74, zs = .6, zb = 1.62, wh = o.night ? "#D9D4E0" : "#FFFDF6", sh = o.night ? "#B9B2C4" : "#E6DDCD", s = "";
+    var leg = function(x, y){ var a = P(x, y, 0), b = P(x, y, zs); return L(T.seg(a, b), 3.2) + L(T.seg(a, b), 1.5, wh); };
+    var on = side === "x" ? function(l){ return onX(x0, l); } : function(l){ return onY(y0, l); }, u0 = side === "x" ? y0 : x0;
+    s += leg(x0 + .07, y0 + .07);
+    s += FO(D(on(T.archUV(u0, u0 + w, zs, zb, 8))), side === "x" ? sh : wh, 1.4) + F(D(on(T.archUV(u0 + .12, u0 + w - .12, zs + .16, zb - .12, 8))), TEAL[2], o.night ? .5 : .9);
+    var sl = ""; [.25, .5, .75].forEach(function(t){ sl += D(on([[u0 + w * t, zs + .16], [u0 + w * t, zb - (t === .5 ? .14 : .26)]]), true) + " "; });
+    s += L(sl, 2.6) + L(sl, 1.2, wh) + L(D(on(T.archUV(u0 + .12, u0 + w - .12, zs + .16, zb - .12, 8))), 1);
+    s += leg(x0 + w - .07, y0 + .07) + leg(x0 + .07, y0 + w - .07);
+    s += box(x0, y0, zs, w, w, .12, { top: TEAL[0], left: TEAL[0], right: TEAL[1] }, { sw: 1.3, si: .8 });
+    if (o.snow) s += F(D([[x0 + .1, y0 + .1, zs + .12], [x0 + w - .1, y0 + .1, zs + .12], [x0 + w - .1, y0 + w - .1, zs + .12], [x0 + .1, y0 + w - .1, zs + .12]]), "#FFFFFF", .95);
+    return s + leg(x0 + w - .07, y0 + w - .07);
+  }
+  /* what is on the tiered stand, drawn small: a sandwich cut in a triangle, a wedge of cheese, a strawberry, grapes, an orange slice (two plates: three read as a tiered cake) */
+  function sandwich(x, y){ return FO("M" + f(x - 3.3) + " " + f(y) + " l3.3 -4.8 l3.3 4.8 z", "#FFF6DC", .7) + L("M" + f(x - 2.2) + " " + f(y - 1.4) + " h4.4", 1, "#6CBA5A") + L("M" + f(x - 1.4) + " " + f(y - 2.7) + " h2.8", .8, ROSE[0]); }
+  function cheese(x, y){ return FO("M" + f(x - 2.6) + " " + f(y) + " l5.2 -1.4 v-2.2 l-5.2 1.6 z", "#F5C842", .7) + circ(x + .6, y - 1.4, .5, "#C9971C"); }
+  function berry(x, y){ return FO("M" + f(x - 1.7) + " " + f(y - 2.4) + " q1.7 -1.2 3.4 0 q.2 2.6 -1.7 3.6 q-1.9 -1 -1.7 -3.6 z", "#E5484D", .6) + L("M" + f(x - 1) + " " + f(y - 2.8) + " h2", 1.1, "#4F9A52"); }
+  function grapes(x, y){ return circ(x - 1.3, y - 1.4, 1.2, "#8E5BB0", .5) + circ(x + 1.1, y - 1.5, 1.2, "#8E5BB0", .5) + circ(x - .1, y - .3, 1.2, "#7A4A9C", .5); }
+  function orange(x, y){ return FO("M" + f(x - 2.2) + " " + f(y) + " a2.2 2.2 0 0 1 4.4 0 z", "#F59A3A", .6) + L("M" + f(x) + " " + f(y) + " v-1.8 M" + f(x) + " " + f(y) + " l-1.3 -1.3 M" + f(x) + " " + f(y) + " l1.3 -1.3", .5, "#FFE0B0"); }
+  var TB = { x: 1.9, y: 1.9, r: 1.1, z: 1.25 };
+  var CLOTH = { x: TB.x, y: TB.y, rf: function(z){ return TB.r + .04 + (TB.z - z) * .12; } };
+  /* the ride */
+  var RD = { x: 1.8, y: 1.8, r: 1.66, zp: .34 };
+  function rpt(r, deg, z){ var c = P(RD.x, RD.y, z || 0), a = deg * Math.PI / 180; return [c[0] + Math.cos(a) * RX(r), c[1] + Math.sin(a) * RY(r)]; }
+  /* one of its cups, big enough to sit in: c = [body, shade, rim, inside], hs: the handle's side, tooth: a tooth painted on its front */
+  function rideCup(deg, c, hs, deco, tooth){
+    var a = (deg - 45) * Math.PI / 180, x = RD.x + Math.cos(a) * 1.0, y = RD.y + Math.sin(a) * 1.0, z = RD.zp, zt = z + .8, b = P(x, y, z), s = "";
+    var S = { x: x, y: y, rf: function(q){ var t = Math.max(0, Math.min(1, (q - z - .07) / .73)); return .3 + .37 * Math.pow(Math.sin(Math.PI / 2 * t), .7); } };
+    s += cyl(x, y, z, .46, z + .07, .46, c[2], c[1], c[2], { sw: 1.1, si: .8 });
+    var m = lv(S, z + .5), hx = m.x + hs * (m.rx - 1);
+    s += tube("M" + f(hx) + " " + f(m.y - 3) + " c" + f(hs * 7.6) + " -1.8 " + f(hs * 7.6) + " 7 " + f(hs * -.2) + " 6", 2.1, c[0], 2.2);
+    s += turned(S, z + .07, zt, [c[0], c[1], c[2]], { n: 8, sw: 1.5, si: 1.1, mid: deco ? deco(S, z + .07, zt) : "" });
+    if (tooth){ var tc = spt(S, 90, z + .5); s += T.tinyTooth(tc[0], tc[1] + .6, .62, "#FFFDF6"); }
+    var t = lv(S, zt);
+    /* inside: the far wall, the floor in its shadow, and the wheel you turn it with */
+    s += ell(t.x, t.y + .5, t.rx * .82, t.ry * .82, c[1], .9) + ell(t.x, t.y + 1.5, t.rx * .56, t.ry * .5, c[3], 0);
+    s += L("M" + f(t.x) + " " + f(t.y + 2) + " v-3.6", 2.8) + L("M" + f(t.x) + " " + f(t.y + 2) + " v-3.6", 1.2, "#D9DFE5") + ell(t.x, t.y - 2, 3.1, 1.6, "#FFFDF6", .9);
+    return '<g class="tp-cup" style="transform-origin:' + f(b[0]) + "px " + f(b[1]) + 'px">' + s + "</g>";
+  }
+
+  var yard = {
+    "teacup-stack": {
+      note: "Four teacups that don't match, stacked on their saucers and not quite straight, a spoon in the top one", spot: [3.4, 3.4],
+      egg: { n: "The stack of teacups", does: "it wobbles, and a drop of tea jumps out", say: "Whoa, steady! Not a drop spilled. Okay, a few drops." }, anim: "tp-jump 1.5s",
+      move: { "": "tp-wiggle 1.5s ease-in-out" },
+      draw: function(o){ var c = P(1.8, 1.8, 0); return ell(c[0] + 2, c[1] + 1, 17, 6.2, "#1B2A3A", 0, .12) + cupStack(o); },
+      bits: function(){
+        var t = stackTop(), s = "";
+        [[-7, -7, 1.1], [6, -11, .9], [-1, -15, 1.2], [11, -4, .8]].forEach(function(d){ s += FO("M" + f(t[0] + d[0]) + " " + f(t[1] + d[1] - 3.4 * d[2]) + " q" + f(2.6 * d[2]) + " " + f(3.2 * d[2]) + " 0 " + f(4.6 * d[2]) + " q" + f(-2.6 * d[2]) + " " + f(-1.4 * d[2]) + " 0 " + f(-4.6 * d[2]) + " z", TEA[0], .8); });
+        return s + T.dmStar(t[0] - 15, t[1] - 4, 2.6, "#FFFFFF", "") + T.dmStar(t[0] + 16, t[1] - 13, 3, "#FFF3C4", "");
+      }
+    },
+    "tea-table": {
+      note: "A round garden table on four legs under a gingham cloth: a teapot, two cups and a two-plate stand of sandwiches, fruit and cheese, a chair either side", spot: [3.45, 3.45],
+      egg: { n: "The garden tea table", does: "steam curls up and a butterfly comes for the fruit", say: "Tea for two! Cucumber sandwiches, fruit and cheese. Pull up a chair." }, anim: "tp-sparks 2.4s ease-out",
+      draw: function(o){
+        var n = o.night, sn = o.snow, c0 = P(TB.x, TB.y, 0), s = ell(c0[0], c0[1] + 1, 31, 11, "#1B2A3A", 0, .11), i;
+        var cl = n ? ["#EDE6DA", "#CFC6B6"] : ["#FFF9EC", "#E6DCC8"];
+        s += chair(.12, 2.5, "x", o) + chair(2.5, .12, "y", o);
+        /* the table: four legs you can see, a flat round top, and a square gingham cloth laid over it: a short drop all
+           round, its corners hanging at the front and either side (no scallops, no dots: a drum with a trim reads as a cake) */
+        var wh = n ? "#D9D4E0" : "#FFFDF6", zt = TB.z, tp = lv(CLOTH, zt), g = P(TB.x, TB.y, 0);
+        var tleg = function(deg){ var a = deg * Math.PI / 180, d = "M" + f(g[0] + Math.cos(a) * RX(.84)) + " " + f(g[1] + Math.sin(a) * RY(.84)) + " v" + f(-(zt - .1) * U); return L(d, 4.2) + L(d, 2.2, wh); };
+        s += tleg(232) + tleg(308) + tleg(128) + tleg(52);
+        s += turned(CLOTH, zt - .14, zt, [cl[0], cl[1], cl[0]], { n: 2, sw: 1.4, open: true });
+        var corner = function(A, h, drop, fill, check){
+          var pl = spt(CLOTH, A + h, zt), pq = spt(CLOTH, A - h, zt), tip = spt(CLOTH, A, zt - drop), out;
+          out = FO("M" + f(pl[0]) + " " + f(pl[1]) + " A" + f(tp.rx) + " " + f(tp.ry) + " 0 0 0 " + f(pq[0]) + " " + f(pq[1]) + " Q" + f((pq[0] + tip[0]) / 2) + " " + f((pq[1] + tip[1]) / 2 + 1) + " " + f(tip[0]) + " " + f(tip[1]) + " Q" + f((pl[0] + tip[0]) / 2) + " " + f((pl[1] + tip[1]) / 2 + 1) + " " + f(pl[0]) + " " + f(pl[1]) + " Z", fill, 1.4);
+          if (check){
+            var mix = function(u, v, t){ return [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t]; }, la = "", lb = "";
+            [.3, .6].forEach(function(t){ la += T.seg(mix(pl, pq, t), mix(pl, tip, t)) + " "; lb += T.seg(mix(pq, pl, t), mix(pq, tip, t)) + " "; });
+            out += L(la, 1.5, TEAL[0], .55) + L(lb, 1.5, TEAL[0], .55);
+          }
+          return out;
+        };
+        s += corner(180, 34, .4, cl[0]) + corner(0, 34, .4, cl[1]) + corner(90, 40, .45, cl[0], true);
+        s += ell(tp.x, tp.y, tp.rx, tp.ry, cl[0], 1.5);
+        var ga = "", gb = "", Rg = CLOTH.rf(zt) - .07;
+        [-.84, -.5, -.17, .17, .5, .84].forEach(function(dd){ var hh = Math.sqrt(Rg * Rg - dd * dd); ga += T.seg(P(TB.x - hh, TB.y + dd, zt), P(TB.x + hh, TB.y + dd, zt)) + " "; gb += T.seg(P(TB.x + dd, TB.y - hh, zt), P(TB.x + dd, TB.y + hh, zt)) + " "; });
+        s += L(ga, 1.7, TEAL[0], .5) + L(gb, 1.7, TEAL[0], .5);
+        if (sn) s += ell(tp.x - 5, tp.y - 1.6, 8, 2.6, "#FFFFFF", 0, .95);
+        /* on it: the teapot at the back, a cup by each chair, the tiered stand in front */
+        s += miniPot(1.5, 1.42, TB.z, 1.08, [ROSE[0], ROSE[1], ROSE[0], K.gold]);
+        s += teacup(1.34, 2.2, TB.z, .36, { body: PORC[0], shade: PORC[1], rim: "#FFFFFF", sau: TEAL[0], sauS: TEAL[1] }, { h: -1, tea: true });
+        s += teacup(2.34, 1.36, TB.z, .36, { body: PORC[0], shade: PORC[1], rim: "#FFFFFF", sau: TEAL[0], sauS: TEAL[1] }, { h: 1, tea: true });
+        var SX = 2.2, SY = 2.2, tiers = [[TB.z + .12, .54], [TB.z + .74, .38]], top = P(SX, SY, TB.z + 1.24);
+        s += L(T.seg(P(SX, SY, TB.z), top), 2.8) + L(T.seg(P(SX, SY, TB.z), top), 1.2, K.gold);
+        tiers.forEach(function(q, j){
+          var c = P(SX, SY, q[0]), rx = RX(q[1]), ry = RY(q[1]);
+          s += ell(c[0], c[1] + 1.1, rx, ry, K.goldShade, 1) + ell(c[0], c[1], rx, ry, "#FFFDF6", 1) + ell(c[0], c[1], rx * .72, ry * .72, "#F1E9DA", 0);
+          if (j === 0) s += sandwich(c[0] - 4.2, c[1] + 1.4) + sandwich(c[0] + 4.4, c[1] + 1.2) + berry(c[0] + .2, c[1] + 4.4);
+          else s += cheese(c[0] - 1.5, c[1] + 1.6) + grapes(c[0] + 2.4, c[1] + 1.4) + orange(c[0] + .4, c[1] - .6);
+        });
+        s += L("M" + f(top[0]) + " " + f(top[1]) + " m-2 -2.2 a2 2.2 0 1 0 4 0 a2 2.2 0 1 0 -4 0", 2.6) + L("M" + f(top[0]) + " " + f(top[1]) + " m-2 -2.2 a2 2.2 0 1 0 4 0 a2 2.2 0 1 0 -4 0", 1.1, K.gold);
+        return s;
+      },
+      bits: function(){
+        var a = P(1.5, 1.42, TB.z + .8), b = P(2.2, 2.2, TB.z + 1.3), s = steam(a[0] + 8, a[1] - 6, .8);
+        /* the butterfly */
+        s += FO("M" + f(b[0] + 9) + " " + f(b[1] - 6) + " q-6.4 -6 -7 .4 q.6 4 7 -.4 z M" + f(b[0] + 9) + " " + f(b[1] - 6) + " q6.4 -6 7 .4 q-.6 4 -7 -.4 z", MUST[0], .9) + L("M" + f(b[0] + 9) + " " + f(b[1] - 8) + " v4.4", 1.3);
+        return s;
+      }
+    },
+    "teacup-ride": {
+      note: "A little fairground ride: three giant teacups on a striped turntable, a teapot on top of the pole, and a little gate", spot: [3.5, 3.5],
+      egg: { n: "The spinning teacup ride", does: "the turntable spins and the cups whirl", say: "Round and round! I only get dizzy when I skip flossing." }, anim: "tp-pop 3.2s",
+      move: { ".tp-spin": "tp-spin 1.6s linear 2", ".tp-cup": "tp-wiggle 1.6s ease-in-out 2" },
+      draw: function(o){
+        var n = o.night, sn = o.snow, c0 = P(RD.x, RD.y, 0), s = ell(c0[0] + 2, c0[1] + 1.4, RX(RD.r) + 5, RY(RD.r) + 2.4, "#1B2A3A", 0, .12), i;
+        var cream = n ? "#EDE6DA" : "#FFF9EC";
+        /* the turntable: its skirt trimmed with little pennants, its top striped in wedges (they turn) */
+        s += cyl(RD.x, RD.y, 0, RD.r, RD.zp, RD.r, PLUM[0], PLUM[1], cream, { sw: 1.8 });
+        for (i = 0; i < 13; i++){ var dg = 12 + i * 13; s += F(D2([rpt(RD.r, dg - 5, RD.zp - .03), rpt(RD.r, dg + 5, RD.zp - .03), rpt(RD.r, dg, .06)]), i % 2 ? cream : MUST[0]); }
+        var wedges = "", R0 = RD.r - .1;
+        for (i = 0; i < 12; i++){ var a0 = i * Math.PI / 6, a1 = (i + 1) * Math.PI / 6; wedges += '<path d="M0 0 L' + f3(Math.cos(a0) * R0) + " " + f3(Math.sin(a0) * R0) + " A" + R0 + " " + R0 + " 0 0 1 " + f3(Math.cos(a1) * R0) + " " + f3(Math.sin(a1) * R0) + ' Z" fill="' + (i % 2 ? cream : TEAL[0]) + '" stroke="' + INK + '" stroke-width=".6"/>'; }
+        s += T.spinner([RD.x, RD.y, RD.zp], [1, 0, 0], [0, 1, 0], wedges + '<circle cx="0" cy="0" r="' + R0 + '" fill="none" stroke="' + INK + '" stroke-width="1"/>');
+        if (sn) s += ell.apply(null, P(RD.x + .9, RD.y + .2, RD.zp).concat([6, 2.2, "#FFFFFF", 0, .95]));
+        /* the two cups at the back */
+        s += rideCup(214, [MUST[0], MUST[1], MUST[2], "#8A6418"], -1, cupBand("#FFFDF6", .5, .74));
+        s += rideCup(326, [ROSE[0], ROSE[1], ROSE[2], "#9A4A62"], 1, cupDots("#FFFDF6", 1.7));
+        /* the hub, the striped pole, the teapot on top */
+        s += cyl(RD.x, RD.y, RD.zp, .4, RD.zp + .2, .32, MUST[0], MUST[1], MUST[2], { sw: 1.3 });
+        s += cyl(RD.x, RD.y, RD.zp + .2, .15, 2.5, .15, cream, "#D9CDB8", cream, { sw: 1.4, open: true });
+        var pb = P(RD.x, RD.y, RD.zp + .2), ptp = P(RD.x, RD.y, 2.5), st = "", yy;
+        for (yy = pb[1] - 2.4; yy > ptp[1] + 2; yy -= 4.6) st += "M" + f(pb[0] - 2) + " " + f(yy) + " l4 -2.2 ";
+        s += L(st, 1.7, PLUM[0]);
+        s += cyl(RD.x, RD.y, 2.46, .42, 2.56, .42, MUST[0], MUST[1], MUST[2], { sw: 1.2 }) + miniPot(RD.x, RD.y, 2.56, 1.4, [TEAL[0], TEAL[1], TEAL[0], K.gold]);
+        var pt = P(RD.x, RD.y, 2.56 + .62 * 1.4); if (sn) s += ell(pt[0], pt[1] - 4.6, 3.6, 1.3, "#FFFFFF", 0); else s += steam(pt[0] + 9.8, pt[1] - 3, .62);
+        /* the cup in front, a tooth painted on it */
+        s += rideCup(90, [TEAL[0], TEAL[1], TEAL[2], "#256E68"], 1, cupBand(PLUM[0], .22, .84), true);
+        /* the little gate, on the ground at the front left: a stone step, two posts with a lamp on each, a picket gate */
+        var g0 = rpt(1.76, 121, 0), g1 = rpt(1.76, 151, 0), gh = .8 * U;
+        s += FO(D2([rpt(1.6, 118, 0), rpt(1.6, 154, 0), rpt(1.84, 152, 0), rpt(1.84, 120, 0)]), sn ? "#FFFFFF" : "#E7DCC8", 1.1);
+        var pk = ""; [.25, .5, .75].forEach(function(t){ var x = g0[0] + (g1[0] - g0[0]) * t, y = g0[1] + (g1[1] - g0[1]) * t; pk += "M" + f(x) + " " + f(y - 1) + " v-5.2 "; });
+        s += L(pk, 2.8) + L(pk, 1.3, cream) + tube("M" + f(g0[0]) + " " + f(g0[1] - 4.6) + " L" + f(g1[0]) + " " + f(g1[1] - 4.6), 1.2, cream, 1.6);
+        [g0, g1].forEach(function(g){ s += L("M" + f(g[0]) + " " + f(g[1]) + " v" + f(-gh), 4) + L("M" + f(g[0]) + " " + f(g[1]) + " v" + f(-gh), 2.2, PLUM[0]) + circ(g[0], g[1] - gh - 1.8, 2.4, n ? K.litHot : MUST[0], 1); });
+        return s;
+      },
+      lights: function(){ var a = rpt(1.76, 121, 0), b = rpt(1.76, 151, 0), gh = .8 * U; return T.glowAt(a[0], a[1] - gh - 1.8, 7) + T.glowAt(b[0], b[1] - gh - 1.8, 7); },
+      bits: function(){
+        var c = P(RD.x, RD.y, 1.0), w = "M" + f(c[0] - 27) + " " + f(c[1] - 4) + " q-5 7 2 13 M" + f(c[0] - 32) + " " + f(c[1] - 8) + " q-7 11 3 20 M" + f(c[0] + 27) + " " + f(c[1] + 3) + " q5 -7 -2 -13 M" + f(c[0] + 32) + " " + f(c[1] + 7) + " q7 -11 -3 -20";
+        return L(w, 1.8, "#FFFFFF", .95) + L(w, .7, INK, .5) + T.dmStar(c[0] - 20, c[1] - 24, 3, "#FFF3C4", "") + T.dmStar(c[0] + 22, c[1] - 30, 2.6, "#FFFFFF", "");
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------ the outfits ----------------------------------- */
+  var RJ = 'stroke-linejoin="round" stroke-linecap="round"';
+  function ln(d, c, w, op){ return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" ' + RJ + (op ? ' opacity="' + op + '"' : "") + "/>"; }
+  function pr(d, fill, st){ return '<path d="' + d + '" fill="' + fill + '" ' + (st || O4) + " " + RJ + "/>"; }
+  /* the tea cozy: a knitted dome in stripes, pulled down over him, with a hole for his face. Worked out in its own
+     flat space (x, v), then every row sags a little in the middle (the knit follows his round head). W: its half
+     width at each row; H: the face hole's */
+  var cozy = (function(){
+    var W = function(v){ return v < 58 ? 61 * Math.sqrt(Math.max(0, 1 - Math.pow((58 - v) / 56, 2))) : 61 - 3 * Math.pow((v - 58) / 70, 2); };
+    var H = function(v){ var t = (v - 86) / 30; return t * t >= 1 ? 0 : 43 * Math.sqrt(1 - t * t); };
+    var sag = function(x){ var t = (x - 100) / 60; return 6 * (1 - Math.min(1, t * t)); };
+    var pt = function(x, v){ return f(x) + " " + f(v + sag(x)); };
+    var across = function(xa, xb, v){ var out = []; for (var i = 0; i <= 6; i++) out.push(pt(xa + (xb - xa) * i / 6, v)); return out; };
+    var edge = function(fn, sg, va, vb){ var out = []; for (var i = 0; i <= 8; i++){ var v = va + (vb - va) * i / 8; out.push(pt(100 + sg * fn(v), v)); } return out; };
+    var inner = function(v){ var h = H(v); return h > 0 ? h : -.5; };
+    var piece = function(va, vb, sg){ return "M" + edge(W, sg, va, vb).concat(across(100 + sg * W(vb), 100 + sg * inner(vb), vb), edge(inner, sg, vb, va), across(100 + sg * inner(va), 100 + sg * W(va), va)).join(" L") + " Z"; };
+    var cols = [PLUM[0], "#FFF6E3", TEAL[0], MUST[0]], lines = [PLUM[2], "#E6D8BC", TEAL[2], MUST[2]], bounds = [2, 19, 34, 49, 64, 79, 94, 108, 120], s = "", i;
+    for (i = 0; i < bounds.length - 1; i++){
+      var va = bounds[i], vb = bounds[i + 1], vm = (va + vb) / 2, c = cols[i % 4];
+      s += '<path d="' + piece(va, vb, -1) + '" fill="' + c + '"/><path d="' + piece(va, vb, 1) + '" fill="' + c + '"/>';
+      /* a row of stitches along the middle of the stripe, either side of the hole */
+      [-1, 1].forEach(function(sg){ if (W(vm) - inner(vm) > 12) s += '<path d="M' + across(100 + sg * (W(vm) - 5), 100 + sg * (Math.max(0, inner(vm)) + (inner(vm) > 0 ? 8 : 0)), vm).join(" L") + '" fill="none" stroke="' + lines[i % 4] + '" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 6.4"/>'; });
+    }
+    /* the ribbed hem, the shaded side */
+    s += '<path d="' + piece(120, 129, -1) + '" fill="#FFF6E3"/><path d="' + piece(120, 129, 1) + '" fill="#FFF6E3"/>' + '<path d="M' + across(100 - W(124.5) + 3, 100 + W(124.5) - 3, 124.5).join(" L") + '" fill="none" stroke="#D9C7A4" stroke-width="7" stroke-linecap="butt" stroke-dasharray="1.6 4.6"/>';
+    s += ln("M" + across(100 - W(120), 100 + W(120), 120).join(" L"), INK, 2.2);
+    var shd = []; for (i = 0; i <= 12; i++){ var v = 12 + (129 - 12) * i / 12; shd.push(pt(100 + W(v), v)); } for (i = 12; i >= 0; i--){ var v2 = 12 + (129 - 12) * i / 12; shd.push(pt(100 + W(v2) * .74, v2)); }
+    s += '<path d="M' + shd.join(" L") + ' Z" fill="#4A2F5E" opacity=".17"/>';
+    var out = "M" + edge(W, -1, 2, 129).concat(across(100 - W(129), 100 + W(129), 129), edge(W, 1, 129, 2)).join(" L") + " Z";
+    s += '<path d="' + out + '" fill="none" ' + O4 + " " + RJ + "/>";
+    /* the ribbed band round the face hole */
+    var ring = []; for (i = 0; i < 40; i++){ var a = i / 40 * Math.PI * 2; ring.push(pt(100 + Math.cos(a) * 43, 86 + Math.sin(a) * 30)); }
+    var rd = "M" + ring.join(" L") + " Z";
+    s += ln(rd, INK, 10.4) + ln(rd, "#FFF6E3", 5.8) + '<path d="' + rd + '" fill="none" stroke="#D9C7A4" stroke-width="5.8" stroke-linecap="butt" stroke-dasharray="1.4 4.4"/>';
+    s += ln("M62 30 Q70 16 88 11", "#FFFFFF", 3, .5);
+    /* the pom-pom */
+    var pom = pr(T.lumps(100, -6, 15.5, 7, 11, 1), MUST[0], O3) + ln("M92 -12 l-3 -4 M100 -15 v-5 M108 -12 l3 -4 M89 -4 l-5 -1 M111 -4 l5 -1 M95 2 l-2 4 M105 2 l2 4", MUST[1], 2) + ln("M93 -12 Q97 -17 104 -16", "#FFFFFF", 2.4, .6);
+    return pom + s;
+  })();
+  var outfits = {
+    "teacup-hat": {
+      note: "A teal teacup and its saucer, tipped on his head like a little hat, a tea bag's blank tag hanging over the rim",
+      top: '<g transform="rotate(-9 100 40)">' +
+        /* the saucer, the cup's handle behind the cup, the cup, the tea in it */
+        '<ellipse cx="100" cy="41" rx="52" ry="11.5" fill="' + TEAL[1] + '" ' + O4 + '/><ellipse cx="100" cy="38.6" rx="50" ry="10" fill="' + TEAL[0] + '" ' + O2 + '/><ellipse cx="100" cy="38" rx="33" ry="6" fill="' + TEAL[1] + '" opacity=".5"/>' +
+        ln("M131 2 C152 -2 156 24 127 26", INK, 11) + ln("M131 2 C152 -2 156 24 127 26", TEAL[0], 5.6) +
+        pr("M64 -6 C64 16 72 32 86 37 Q100 41 114 37 C128 32 136 16 136 -6 Z", TEAL[0]) +
+        '<path d="M118 -6 L136 -6 C136 16 128 32 114 37 Q110 38.4 106 39 C118 30 122 12 118 -6 Z" fill="' + TEAL[1] + '"/>' +
+        '<path d="M65.6 6 Q100 17 134.4 6 L133 13 Q100 24 67 13 Z" fill="' + MUST[0] + '"/>' +
+        '<circle cx="80" cy="25" r="3" fill="#FFFDF6"/><circle cx="100" cy="30" r="3" fill="#FFFDF6"/><circle cx="119" cy="25" r="2.6" fill="#FFFDF6"/>' +
+        '<path d="M64 -6 C64 16 72 32 86 37 Q100 41 114 37 C128 32 136 16 136 -6" fill="none" ' + O4 + " " + RJ + "/>" +
+        '<ellipse cx="100" cy="-6" rx="36" ry="8.6" fill="' + TEAL[2] + '" ' + O4 + '/><ellipse cx="100" cy="-5" rx="30" ry="6" fill="' + TEA[0] + '" ' + O2 + "/>" +
+        ln("M82 -6.6 Q92 -9.6 104 -9", "#FFFFFF", 2, .6) + ln("M71 4 Q72 18 80 27", "#FFFFFF", 3, .55) +
+        /* the tea bag's string over the rim, and its tag: blank */
+        ln("M78 -6 C70 -10 60 -6 58 6 L57 16", INK, 3.4) + ln("M78 -6 C70 -10 60 -6 58 6 L57 16", "#FFFDF6", 1.4) +
+        '<g transform="rotate(8 57 26)">' + pr("M49 16 h16 v20 h-16 z", MUST[2], O3) + '<path d="M49 16 h16 v5 h-16 z" fill="' + PLUM[0] + '"/>' + pr("M49 16 h16 v20 h-16 z", "none", O3) + '<circle cx="57" cy="18.6" r="1.3" fill="' + INK + '"/></g>' +
+        "</g>" +
+        /* a wisp of steam */
+        ln("M92 -24 q-4 -4.6 0 -9.2 q4 -4.6 0 -9.2", "#DCE8F0", 3.2, .9) + ln("M106 -22 q-3.4 -4 0 -8 q3.4 -4 0 -8", "#DCE8F0", 2.8, .9),
+      say: ["Tea's ready! I'm wearing it.", "A cup on my head keeps my thoughts warm.", "Pinkies up! Well. I don't have pinkies."]
+    },
+    "tea-cozy": {
+      note: "A knitted tea cozy worn as a sweater and a hat in one: plum, cream, teal and mustard stripes, a pom-pom on top, his face through the hole",
+      top: cozy,
+      say: ["Snug as a pot of oolong, and just as warm.", "A cozy keeps the tea hot. I keep my enamel cool.", "Knit one, purl one, brush for two minutes."]
+    },
+    "hatter-hat": {
+      note: "A tall, crooked teal top hat with a wide plum band and a blank card tucked in it, a big spotted bow tie and a plum coat collar",
+      face: /* the coat's collar, its lapels, a button; then the bow tie over them */
+        pr("M50.6 112 Q63 108 78 114 L99 143 L99 158 Q80 157 65 144 Q60 133 53.4 132 Q50.4 122 50.6 112 Z", PLUM[1], O3) + pr("M149.4 112 Q137 108 122 114 L101 143 L101 158 Q120 157 135 144 Q140 133 146.6 132 Q149.6 122 149.4 112 Z", PLUM[1], O3) +
+        pr("M78 114 L66 121 L83 134 L99 145 Z", PLUM[0], O2) + pr("M122 114 L134 121 L117 134 L101 145 Z", PLUM[0], O2) +
+        '<circle cx="100" cy="153" r="2.6" fill="' + MUST[0] + '" stroke="' + INK + '" stroke-width="1.2"/>' +
+        pr("M96 134 C87 121 72 115 60 118 C55.6 126 55.6 142 60 150 C72 153 87 147 96 136 Z", MUST[0], O3) + pr("M104 134 C113 121 128 115 140 118 C144.4 126 144.4 142 140 150 C128 153 113 147 104 136 Z", MUST[0], O3) +
+        ln("M89 129 Q82 135 89 141 M111 129 Q118 135 111 141", MUST[1], 2.2) +
+        '<circle cx="66" cy="126" r="2.6" fill="' + PLUM[0] + '"/><circle cx="72" cy="140" r="2.6" fill="' + PLUM[0] + '"/><circle cx="79" cy="128" r="2.2" fill="' + PLUM[0] + '"/><circle cx="134" cy="126" r="2.6" fill="' + PLUM[0] + '"/><circle cx="128" cy="140" r="2.6" fill="' + PLUM[0] + '"/><circle cx="121" cy="128" r="2.2" fill="' + PLUM[0] + '"/>' +
+        pr("M94 126 H106 Q109 126 109 129 V141 Q109 144 106 144 H94 Q91 144 91 141 V129 Q91 126 94 126 Z", PLUM[0], O3) + ln("M95.6 130 V140", PLUM[2], 2),
+      top: '<g transform="rotate(-5 100 44)">' +
+        /* the brim, the crooked crown flaring to its top, the crease where it leans */
+        '<ellipse cx="100" cy="44" rx="64" ry="12.5" fill="' + TEAL[1] + '" ' + O4 + '/><ellipse cx="100" cy="42" rx="46" ry="7.4" fill="#236E68"/>' +
+        pr("M68 42 C64 24 71 8 58 -18 Q98 -36 144 -25 C135 0 130 20 132 42 Q100 51 68 42 Z", TEAL[0]) +
+        '<path d="M124 -28 Q134 -27 144 -25 C135 0 130 20 132 42 Q124 45 116 46.4 C118 26 114 2 124 -28 Z" fill="' + TEAL[1] + '" opacity=".75"/>' +
+        ln("M66.4 12 Q98 21 131.6 8", TEAL[1], 2.4) +
+        pr("M58 -18 Q98 -36 144 -25 Q104 -9 58 -18 Z", TEAL[2], O3) +
+        /* the card tucked in the band: blank */
+        '<g transform="rotate(-12 84 14)">' + pr("M75 -3 h17 v26 h-17 z", "#FFFDF6", O3) + ln("M78.4 .6 h10.2 v19 h-10.2 z", PLUM[2], 1.4) + "</g>" +
+        pr("M67 21 Q100 31 131.2 19 L132 42 Q100 51 68 42 Z", PLUM[0], O3) + ln("M67.2 26.6 Q100 36.6 131.4 24.6", MUST[0], 2.6) +
+        '<path d="M119 23.4 Q126 21.6 131.2 19 L132 42 Q126 44.4 119 46 Z" fill="' + PLUM[1] + '" opacity=".7"/>' +
+        /* a patch, sewn on */
+        pr("M104 -5 l15 -2 l2 13 l-15 2 z", MUST[0], O2) + ln("M107 -2.6 l9.6 9 M116 -4.4 l-7.6 12", INK, 1.5) +
+        '<path d="M68 42 C64 24 71 8 58 -18 M144 -25 C135 0 130 20 132 42" fill="none" ' + O4 + " " + RJ + "/>" +
+        ln("M40 49 Q100 67 160 49", "#236E68", 2.6) + ln("M70 -8 Q74 6 72 18", "#FFFFFF", 3, .55) +
+        "</g>",
+      say: ["Tea time is any time. Brushing time is twice a day, sharp.", "Mad about hats. Madder about flossing.", "The card in my hat is blank. I'm saving it for your exam score."]
+    }
+  };
+
+  return { k: "teaparty", homes: homes, scenes: scenes, yard: yard, outfits: outfits };
 }
-], {"seasons":[{"k":"halloween","n":"Halloween","when":"October","gift":true,"items":[{"id":"haunted-manor","n":"Haunted manor","kind":"home","rarity":"legendary","price":6500},{"id":"pumpkin-patch","n":"Pumpkin patch at dusk","kind":"scene","rarity":"legendary","price":5000},{"id":"floss-mummy","n":"Floss mummy","kind":"outfit","rarity":"rare","price":800},{"id":"bedsheet-ghost","n":"Bedsheet ghost","kind":"outfit","rarity":"epic","price":1800},{"id":"skeleton-suit","n":"Skeleton suit","kind":"outfit","rarity":"legendary","price":4500},{"id":"pumpkin-lantern","n":"Pumpkin lanterns","kind":"yard","rarity":"rare","price":700},{"id":"bubbling-cauldron","n":"Bubbling cauldron","kind":"yard","rarity":"epic","price":1800},{"id":"haunted-tree","n":"Haunted tree","kind":"yard","rarity":"legendary","price":4200}]},{"k":"thanksgiving","n":"Thanksgiving","when":"November 1 to the day after Thanksgiving","gift":false,"items":[{"id":"harvest-barn","n":"Harvest barn","kind":"home","rarity":"legendary","price":6000},{"id":"harvest-fields","n":"Harvest fields","kind":"scene","rarity":"legendary","price":5000},{"id":"scarecrow-hat","n":"Scarecrow hat","kind":"outfit","rarity":"rare","price":700},{"id":"football-helmet","n":"Football helmet","kind":"outfit","rarity":"epic","price":1800},{"id":"parade-marshal","n":"Parade grand marshal","kind":"outfit","rarity":"legendary","price":4500},{"id":"hay-bales","n":"Hay bales","kind":"yard","rarity":"rare","price":700},{"id":"harvest-table","n":"Harvest table","kind":"yard","rarity":"epic","price":2000},{"id":"turkey-balloon","n":"Turkey parade balloon","kind":"yard","rarity":"legendary","price":4500}]},{"k":"winter","n":"Winter holidays","when":"After Thanksgiving to December 26","gift":false,"items":[{"id":"log-cabin","n":"Snowy log cabin","kind":"home","rarity":"legendary","price":6500},{"id":"aurora-lake","n":"Frozen lake under the northern lights","kind":"scene","rarity":"legendary","price":5500},{"id":"ugly-sweater","n":"Holiday sweater","kind":"outfit","rarity":"rare","price":700},{"id":"elf-suit","n":"Elf suit","kind":"outfit","rarity":"epic","price":1800},{"id":"nutcracker","n":"Nutcracker uniform","kind":"outfit","rarity":"legendary","price":4800},{"id":"snow-globe","n":"Snow globe","kind":"yard","rarity":"rare","price":800},{"id":"ice-rink","n":"Ice rink","kind":"yard","rarity":"epic","price":2200},{"id":"holiday-tree","n":"Decorated tree","kind":"yard","rarity":"legendary","price":4500}]},{"k":"newyear","n":"New Year","when":"December 27 to January 2","gift":false,"items":[{"id":"clock-tower","n":"Clock tower","kind":"home","rarity":"legendary","price":7000},{"id":"midnight-rooftops","n":"Midnight rooftops","kind":"scene","rarity":"legendary","price":5500},{"id":"sparkle-bow-tie","n":"Sparkly bow tie","kind":"outfit","rarity":"rare","price":700},{"id":"tuxedo","n":"Tuxedo","kind":"outfit","rarity":"epic","price":2000},{"id":"father-time","n":"Father Time","kind":"outfit","rarity":"legendary","price":4500},{"id":"confetti-cannon","n":"Confetti cannon","kind":"yard","rarity":"rare","price":800},{"id":"countdown-clock","n":"Countdown clock","kind":"yard","rarity":"epic","price":2000},{"id":"ball-drop","n":"Midnight ball drop","kind":"yard","rarity":"legendary","price":4500}]},{"k":"mardigras","n":"Mardi Gras","when":"The week through Fat Tuesday","gift":false,"items":[{"id":"french-quarter","n":"French Quarter townhouse","kind":"home","rarity":"legendary","price":7000},{"id":"parade-street","n":"Parade street","kind":"scene","rarity":"legendary","price":5000},{"id":"bead-necklaces","n":"Parade beads","kind":"outfit","rarity":"rare","price":700},{"id":"jester","n":"Jester","kind":"outfit","rarity":"epic","price":1800},{"id":"carnival-king","n":"Carnival king","kind":"outfit","rarity":"legendary","price":4500},{"id":"bead-tree","n":"Bead tree","kind":"yard","rarity":"rare","price":700},{"id":"jazz-stand","n":"Jazz stand","kind":"yard","rarity":"epic","price":1800},{"id":"parade-float","n":"Parade float","kind":"yard","rarity":"legendary","price":4500}]},{"k":"valentine","n":"Valentine's Day","when":"February 8 to 14","gift":false,"items":[{"id":"heart-cottage","n":"Heart cottage","kind":"home","rarity":"legendary","price":6000},{"id":"rose-garden","n":"Rose garden","kind":"scene","rarity":"legendary","price":5000},{"id":"mail-cap","n":"Love-letter mail cap","kind":"outfit","rarity":"rare","price":700},{"id":"knight-of-hearts","n":"Knight of hearts","kind":"outfit","rarity":"epic","price":1800},{"id":"masquerade","n":"Masquerade mask and cape","kind":"outfit","rarity":"legendary","price":4500},{"id":"heart-balloon","n":"Heart balloons","kind":"yard","rarity":"rare","price":700},{"id":"swing-for-two","n":"Swing for two","kind":"yard","rarity":"epic","price":1800},{"id":"swan-pond","n":"Swan pond","kind":"yard","rarity":"legendary","price":4500}]},{"k":"toothfairy","n":"Tooth Fairy week","when":"February 22 to 28","gift":false,"items":[{"id":"pillow-palace","n":"Pillow palace","kind":"home","rarity":"legendary","price":7000},{"id":"fairy-glen","n":"Moonlit fairy glen","kind":"scene","rarity":"legendary","price":5500},{"id":"fairy-wand","n":"Wand and tiara","kind":"outfit","rarity":"rare","price":800},{"id":"fairy-wings","n":"Fairy wings","kind":"outfit","rarity":"epic","price":2000},{"id":"tooth-fairy","n":"The Tooth Fairy","kind":"outfit","rarity":"legendary","price":5000},{"id":"coin-pile","n":"Pile of shiny coins","kind":"yard","rarity":"rare","price":800},{"id":"tooth-pillow","n":"Tooth pillow","kind":"yard","rarity":"epic","price":1800},{"id":"fairy-ring","n":"Fairy ring","kind":"yard","rarity":"legendary","price":4500}]},{"k":"dentist","n":"Dentist's Day","when":"February 28 to March 6","gift":false,"items":[{"id":"dental-office","n":"Dental office","kind":"home","rarity":"legendary","price":7000},{"id":"main-street","n":"Main Street","kind":"scene","rarity":"legendary","price":5000},{"id":"gold-mirror","n":"Golden mouth mirror","kind":"outfit","rarity":"rare","price":900},{"id":"surgical-scrubs","n":"Surgical scrubs and mask","kind":"outfit","rarity":"epic","price":1800},{"id":"dr-timmy","n":"Dr. Timmy's long white coat","kind":"outfit","rarity":"legendary","price":4500},{"id":"dental-chair","n":"Dental chair","kind":"yard","rarity":"rare","price":900},{"id":"operatory-light","n":"Operatory light and tray","kind":"yard","rarity":"epic","price":1800},{"id":"molar-monument","n":"Molar monument","kind":"yard","rarity":"legendary","price":4500}]},{"k":"stpatrick","n":"St. Patrick's Day","when":"March 11 to 17","gift":false,"items":[{"id":"thatched-cottage","n":"Thatched cottage","kind":"home","rarity":"legendary","price":6000},{"id":"emerald-hills","n":"Emerald hills","kind":"scene","rarity":"legendary","price":5000},{"id":"flat-cap","n":"Tweed flat cap","kind":"outfit","rarity":"rare","price":700},{"id":"bagpiper","n":"Bagpiper","kind":"outfit","rarity":"epic","price":1800},{"id":"gold-buckle-suit","n":"Gold-buckle suit","kind":"outfit","rarity":"legendary","price":4500},{"id":"clover-patch","n":"Clover patch","kind":"yard","rarity":"rare","price":700},{"id":"wishing-well","n":"Wishing well","kind":"yard","rarity":"epic","price":1800},{"id":"pot-of-gold","n":"Pot of gold","kind":"yard","rarity":"legendary","price":4500}]},{"k":"easter","n":"Easter","when":"The week of Easter","gift":false,"items":[{"id":"egg-house","n":"Painted egg house","kind":"home","rarity":"legendary","price":6000},{"id":"tulip-meadow","n":"Tulip meadow","kind":"scene","rarity":"legendary","price":5000},{"id":"easter-bonnet","n":"Easter bonnet","kind":"outfit","rarity":"rare","price":700},{"id":"egg-painter","n":"Egg painter's smock","kind":"outfit","rarity":"epic","price":1800},{"id":"bunny-suit","n":"Bunny suit","kind":"outfit","rarity":"legendary","price":4500},{"id":"egg-basket","n":"Giant egg basket","kind":"yard","rarity":"rare","price":700},{"id":"carrot-patch","n":"Carrot patch","kind":"yard","rarity":"epic","price":1800},{"id":"chick-coop","n":"Chick coop","kind":"yard","rarity":"legendary","price":4200}]},{"k":"spring","n":"Spring","when":"March 20 to May 31","gift":false,"items":[{"id":"flowerpot-house","n":"Flowerpot house","kind":"home","rarity":"legendary","price":6000},{"id":"cherry-blossoms","n":"Cherry blossom grove","kind":"scene","rarity":"legendary","price":5000},{"id":"rain-slicker","n":"Raincoat and boots","kind":"outfit","rarity":"rare","price":700},{"id":"beekeeper","n":"Beekeeper","kind":"outfit","rarity":"epic","price":1800},{"id":"butterfly-wings","n":"Butterfly wings","kind":"outfit","rarity":"legendary","price":4500},{"id":"birdbath","n":"Birdbath","kind":"yard","rarity":"rare","price":700},{"id":"beehives","n":"Beehives","kind":"yard","rarity":"epic","price":1800},{"id":"greenhouse","n":"Glass greenhouse","kind":"yard","rarity":"legendary","price":4500}]},{"k":"july4","n":"Fourth of July","when":"June 28 to July 4","gift":false,"items":[{"id":"a-frame-cabin","n":"A-frame cabin","kind":"home","rarity":"legendary","price":6000},{"id":"fairgrounds","n":"Fairgrounds","kind":"scene","rarity":"legendary","price":5000},{"id":"stars-top-hat","n":"Stars-and-stripes top hat","kind":"outfit","rarity":"rare","price":700},{"id":"drum-major","n":"Drum major","kind":"outfit","rarity":"epic","price":1800},{"id":"lady-liberty","n":"Lady Liberty","kind":"outfit","rarity":"legendary","price":4500},{"id":"picnic-blanket","n":"Picnic blanket","kind":"yard","rarity":"rare","price":700},{"id":"fireworks-launcher","n":"Fireworks launcher","kind":"yard","rarity":"epic","price":1800},{"id":"ferris-wheel","n":"Little Ferris wheel","kind":"yard","rarity":"legendary","price":4500}]},{"k":"summer","n":"Summer","when":"June 1 to September 21","gift":false,"items":[{"id":"camper-van","n":"Camper van","kind":"home","rarity":"legendary","price":6500},{"id":"summer-lake","n":"Summer lake","kind":"scene","rarity":"legendary","price":5000},{"id":"snorkel","n":"Snorkel and flippers","kind":"outfit","rarity":"rare","price":700},{"id":"lifeguard","n":"Lifeguard","kind":"outfit","rarity":"epic","price":1800},{"id":"deep-sea-diver","n":"Deep-sea diver","kind":"outfit","rarity":"legendary","price":4500},{"id":"lawn-sprinkler","n":"Lawn sprinkler","kind":"yard","rarity":"rare","price":700},{"id":"barbecue-grill","n":"Barbecue grill","kind":"yard","rarity":"epic","price":1800},{"id":"water-slide","n":"Water slide","kind":"yard","rarity":"legendary","price":4500}]},{"k":"fall","n":"Fall","when":"September 22 to November 30","gift":false,"items":[{"id":"acorn-house","n":"Acorn house","kind":"home","rarity":"legendary","price":6000},{"id":"autumn-woods","n":"Autumn woods","kind":"scene","rarity":"legendary","price":5000},{"id":"flannel","n":"Flannel and scarf","kind":"outfit","rarity":"rare","price":700},{"id":"fox-hood","n":"Fox hood","kind":"outfit","rarity":"epic","price":1800},{"id":"tweed-professor","n":"Tweed professor","kind":"outfit","rarity":"legendary","price":4500},{"id":"leaf-pile","n":"Leaf pile","kind":"yard","rarity":"rare","price":700},{"id":"cider-stand","n":"Apple cider stand","kind":"yard","rarity":"epic","price":1800},{"id":"apple-tree","n":"Apple tree with a swing","kind":"yard","rarity":"legendary","price":4200}]}],"ranks":[{"gtier":1,"rank":"Antique","outfit":["rank-antique-outfit","Brass monocle and bowler","rare"],"yard":["rank-antique-yard","Treadle dental engine","rare"]},{"gtier":2,"rank":"Bronze","outfit":["rank-bronze-outfit","Bronze gladiator helmet","rare"],"yard":["rank-bronze-yard","Bronze bell","rare"]},{"gtier":3,"rank":"Silver","outfit":["rank-silver-outfit","Silver knight's helm","epic"],"yard":["rank-silver-yard","Silver trophy cup","epic"]},{"gtier":4,"rank":"Gold","outfit":["rank-gold-outfit","Golden laurels and toga","epic"],"yard":["rank-gold-yard","Golden tooth statue","epic"]},{"gtier":5,"rank":"Diamond","outfit":["rank-diamond-outfit","Diamond shades and ice cape","legendary"],"yard":["rank-diamond-yard","Diamond geode","legendary"]},{"gtier":6,"rank":"Dark Matter","outfit":["rank-dark-outfit","Dark Matter cloak","legendary"],"yard":["rank-dark-yard","Dark Matter orb","legendary"]}],"collections":[{"k":"dino","n":"Dino valley","note":"Giant ferns, a volcano smoking far off, and fossils with all their teeth","items":[{"id":"stone-den","n":"Stone-age den","kind":"home","rarity":"legendary","price":6000},{"id":"volcano-valley","n":"Volcano valley","kind":"scene","rarity":"epic","price":2400},{"id":"field-hat","n":"Fossil hunter's hat","kind":"outfit","rarity":"common","price":150},{"id":"fossil-vest","n":"Dig-site vest and brush","kind":"outfit","rarity":"uncommon","price":350},{"id":"stego-hood","n":"Stegosaurus hood","kind":"outfit","rarity":"rare","price":900},{"id":"dino-nest","n":"Dino egg nest","kind":"yard","rarity":"uncommon","price":400},{"id":"fossil-dig","n":"Fossil dig","kind":"yard","rarity":"rare","price":900},{"id":"trex-skeleton","n":"T. rex skeleton","kind":"yard","rarity":"epic","price":2200}]},{"k":"moonbase","n":"Moon base","note":"Craters, a dome with an airlock, and the Earth hanging in a black sky","items":[{"id":"moon-dome","n":"Moon base dome","kind":"home","rarity":"legendary","price":6500},{"id":"lunar-plains","n":"Lunar plains","kind":"scene","rarity":"epic","price":2600},{"id":"antenna-headband","n":"Antenna headband","kind":"outfit","rarity":"common","price":150},{"id":"space-visor","n":"Space visor","kind":"outfit","rarity":"uncommon","price":400},{"id":"jetpack","n":"Jetpack","kind":"outfit","rarity":"rare","price":1000},{"id":"moon-rover","n":"Moon rover","kind":"yard","rarity":"uncommon","price":450},{"id":"satellite-dish","n":"Satellite dish","kind":"yard","rarity":"rare","price":1000},{"id":"rocket","n":"Rocket on its pad","kind":"yard","rarity":"epic","price":2400}]},{"k":"reef","n":"Coral reef","note":"The bottom of a sunlit sea: kelp, coral, fish and a house in a shell","items":[{"id":"conch-house","n":"Conch shell house","kind":"home","rarity":"legendary","price":6000},{"id":"sunlit-reef","n":"Sunlit reef","kind":"scene","rarity":"epic","price":2600},{"id":"starfish-clip","n":"Starfish clip","kind":"outfit","rarity":"common","price":120},{"id":"octopus-hat","n":"Octopus hat","kind":"outfit","rarity":"uncommon","price":400},{"id":"mer-tail","n":"Mer-tail","kind":"outfit","rarity":"rare","price":950},{"id":"coral-garden","n":"Coral garden","kind":"yard","rarity":"uncommon","price":350},{"id":"giant-clam","n":"Giant clam","kind":"yard","rarity":"rare","price":900},{"id":"sunken-chest","n":"Sunken treasure chest","kind":"yard","rarity":"epic","price":2000}]},{"k":"desert","n":"Desert ranch","note":"Red rock mesas, cactus, a windmill and the widest sky there is","items":[{"id":"adobe-ranch","n":"Adobe ranch house","kind":"home","rarity":"legendary","price":5500},{"id":"red-rocks","n":"Red rock desert","kind":"scene","rarity":"epic","price":2200},{"id":"bandana","n":"Bandana","kind":"outfit","rarity":"common","price":120},{"id":"cowboy-hat","n":"Cowboy hat","kind":"outfit","rarity":"uncommon","price":350},{"id":"sheriff-vest","n":"Sheriff's vest and star","kind":"outfit","rarity":"rare","price":800},{"id":"cactus-garden","n":"Cactus garden","kind":"yard","rarity":"uncommon","price":300},{"id":"windmill-pump","n":"Windmill","kind":"yard","rarity":"rare","price":800},{"id":"covered-wagon","n":"Covered wagon","kind":"yard","rarity":"epic","price":1900}]},{"k":"arcade","n":"Retro arcade","note":"Pixel hills, a neon tooth over the door and a high score to beat","items":[{"id":"arcade-hall","n":"Arcade hall","kind":"home","rarity":"legendary","price":6500},{"id":"pixel-hills","n":"Pixel hills","kind":"scene","rarity":"epic","price":2400},{"id":"gamer-headset","n":"Gamer headset","kind":"outfit","rarity":"common","price":180},{"id":"pixel-shades","n":"Pixel shades","kind":"outfit","rarity":"uncommon","price":300},{"id":"high-score-jacket","n":"High-score jacket","kind":"outfit","rarity":"rare","price":850},{"id":"arcade-cabinet","n":"Arcade cabinet","kind":"yard","rarity":"uncommon","price":450},{"id":"pinball","n":"Pinball machine","kind":"yard","rarity":"rare","price":1000},{"id":"claw-machine","n":"Giant claw machine","kind":"yard","rarity":"epic","price":2200}]},{"k":"rockshow","n":"Rock show","note":"A record shop, a festival field and a stage with the lights up","items":[{"id":"record-shop","n":"Record shop","kind":"home","rarity":"legendary","price":6000},{"id":"festival-field","n":"Festival field","kind":"scene","rarity":"epic","price":2400},{"id":"band-tee","n":"Band tee","kind":"outfit","rarity":"common","price":120},{"id":"leather-jacket","n":"Leather jacket","kind":"outfit","rarity":"uncommon","price":450},{"id":"electric-guitar","n":"Electric guitar","kind":"outfit","rarity":"rare","price":1000},{"id":"amp-stack","n":"Amp stack","kind":"yard","rarity":"uncommon","price":400},{"id":"drum-kit","n":"Drum kit","kind":"yard","rarity":"rare","price":1000},{"id":"tour-stage","n":"Little stage and lights","kind":"yard","rarity":"epic","price":2400}]}]});
+], {"seasons":[{"k":"halloween","n":"Halloween","when":"October","gift":true,"items":[{"id":"haunted-manor","n":"Haunted manor","kind":"home","rarity":"legendary","price":6500},{"id":"pumpkin-patch","n":"Pumpkin patch at dusk","kind":"scene","rarity":"legendary","price":5000},{"id":"floss-mummy","n":"Floss mummy","kind":"outfit","rarity":"rare","price":800},{"id":"bedsheet-ghost","n":"Bedsheet ghost","kind":"outfit","rarity":"epic","price":1800},{"id":"skeleton-suit","n":"Skeleton suit","kind":"outfit","rarity":"legendary","price":4500},{"id":"pumpkin-lantern","n":"Pumpkin lanterns","kind":"yard","rarity":"rare","price":700},{"id":"bubbling-cauldron","n":"Bubbling cauldron","kind":"yard","rarity":"epic","price":1800},{"id":"haunted-tree","n":"Haunted tree","kind":"yard","rarity":"legendary","price":4200}]},{"k":"thanksgiving","n":"Thanksgiving","when":"November 1 to the day after Thanksgiving","gift":false,"items":[{"id":"harvest-barn","n":"Harvest barn","kind":"home","rarity":"legendary","price":6000},{"id":"harvest-fields","n":"Harvest fields","kind":"scene","rarity":"legendary","price":5000},{"id":"scarecrow-hat","n":"Scarecrow hat","kind":"outfit","rarity":"rare","price":700},{"id":"football-helmet","n":"Football helmet","kind":"outfit","rarity":"epic","price":1800},{"id":"parade-marshal","n":"Parade grand marshal","kind":"outfit","rarity":"legendary","price":4500},{"id":"hay-bales","n":"Hay bales","kind":"yard","rarity":"rare","price":700},{"id":"harvest-table","n":"Harvest table","kind":"yard","rarity":"epic","price":2000},{"id":"turkey-balloon","n":"Turkey parade balloon","kind":"yard","rarity":"legendary","price":4500}]},{"k":"winter","n":"Winter holidays","when":"After Thanksgiving to December 26","gift":false,"items":[{"id":"log-cabin","n":"Snowy log cabin","kind":"home","rarity":"legendary","price":6500},{"id":"aurora-lake","n":"Frozen lake under the northern lights","kind":"scene","rarity":"legendary","price":5500},{"id":"ugly-sweater","n":"Holiday sweater","kind":"outfit","rarity":"rare","price":700},{"id":"elf-suit","n":"Elf suit","kind":"outfit","rarity":"epic","price":1800},{"id":"nutcracker","n":"Nutcracker uniform","kind":"outfit","rarity":"legendary","price":4800},{"id":"snow-globe","n":"Snow globe","kind":"yard","rarity":"rare","price":800},{"id":"ice-rink","n":"Ice rink","kind":"yard","rarity":"epic","price":2200},{"id":"holiday-tree","n":"Decorated tree","kind":"yard","rarity":"legendary","price":4500}]},{"k":"newyear","n":"New Year","when":"December 27 to January 2","gift":false,"items":[{"id":"clock-tower","n":"Clock tower","kind":"home","rarity":"legendary","price":7000},{"id":"midnight-rooftops","n":"Midnight rooftops","kind":"scene","rarity":"legendary","price":5500},{"id":"sparkle-bow-tie","n":"Sparkly bow tie","kind":"outfit","rarity":"rare","price":700},{"id":"tuxedo","n":"Tuxedo","kind":"outfit","rarity":"epic","price":2000},{"id":"father-time","n":"Father Time","kind":"outfit","rarity":"legendary","price":4500},{"id":"confetti-cannon","n":"Confetti cannon","kind":"yard","rarity":"rare","price":800},{"id":"countdown-clock","n":"Countdown clock","kind":"yard","rarity":"epic","price":2000},{"id":"ball-drop","n":"Midnight ball drop","kind":"yard","rarity":"legendary","price":4500}]},{"k":"mardigras","n":"Mardi Gras","when":"The week through Fat Tuesday","gift":false,"items":[{"id":"french-quarter","n":"French Quarter townhouse","kind":"home","rarity":"legendary","price":7000},{"id":"parade-street","n":"Parade street","kind":"scene","rarity":"legendary","price":5000},{"id":"bead-necklaces","n":"Parade beads","kind":"outfit","rarity":"rare","price":700},{"id":"jester","n":"Jester","kind":"outfit","rarity":"epic","price":1800},{"id":"carnival-king","n":"Carnival king","kind":"outfit","rarity":"legendary","price":4500},{"id":"bead-tree","n":"Bead tree","kind":"yard","rarity":"rare","price":700},{"id":"jazz-stand","n":"Jazz stand","kind":"yard","rarity":"epic","price":1800},{"id":"parade-float","n":"Parade float","kind":"yard","rarity":"legendary","price":4500}]},{"k":"valentine","n":"Valentine's Day","when":"February 8 to 14","gift":false,"items":[{"id":"heart-cottage","n":"Heart cottage","kind":"home","rarity":"legendary","price":6000},{"id":"rose-garden","n":"Rose garden","kind":"scene","rarity":"legendary","price":5000},{"id":"mail-cap","n":"Love-letter mail cap","kind":"outfit","rarity":"rare","price":700},{"id":"knight-of-hearts","n":"Knight of hearts","kind":"outfit","rarity":"epic","price":1800},{"id":"masquerade","n":"Masquerade mask and cape","kind":"outfit","rarity":"legendary","price":4500},{"id":"heart-balloon","n":"Heart balloons","kind":"yard","rarity":"rare","price":700},{"id":"swing-for-two","n":"Swing for two","kind":"yard","rarity":"epic","price":1800},{"id":"swan-pond","n":"Swan pond","kind":"yard","rarity":"legendary","price":4500}]},{"k":"toothfairy","n":"Tooth Fairy week","when":"February 22 to 28","gift":false,"items":[{"id":"pillow-palace","n":"Pillow palace","kind":"home","rarity":"legendary","price":7000},{"id":"fairy-glen","n":"Moonlit fairy glen","kind":"scene","rarity":"legendary","price":5500},{"id":"fairy-wand","n":"Wand and tiara","kind":"outfit","rarity":"rare","price":800},{"id":"fairy-wings","n":"Fairy wings","kind":"outfit","rarity":"epic","price":2000},{"id":"tooth-fairy","n":"The Tooth Fairy","kind":"outfit","rarity":"legendary","price":5000},{"id":"coin-pile","n":"Pile of shiny coins","kind":"yard","rarity":"rare","price":800},{"id":"tooth-pillow","n":"Tooth pillow","kind":"yard","rarity":"epic","price":1800},{"id":"fairy-ring","n":"Fairy ring","kind":"yard","rarity":"legendary","price":4500}]},{"k":"dentist","n":"Dentist's Day","when":"February 28 to March 6","gift":false,"items":[{"id":"dental-office","n":"Dental office","kind":"home","rarity":"legendary","price":7000},{"id":"main-street","n":"Main Street","kind":"scene","rarity":"legendary","price":5000},{"id":"gold-mirror","n":"Golden mouth mirror","kind":"outfit","rarity":"rare","price":900},{"id":"surgical-scrubs","n":"Surgical scrubs and mask","kind":"outfit","rarity":"epic","price":1800},{"id":"dr-timmy","n":"Dr. Timmy's long white coat","kind":"outfit","rarity":"legendary","price":4500},{"id":"dental-chair","n":"Dental chair","kind":"yard","rarity":"rare","price":900},{"id":"operatory-light","n":"Operatory light and tray","kind":"yard","rarity":"epic","price":1800},{"id":"molar-monument","n":"Molar monument","kind":"yard","rarity":"legendary","price":4500}]},{"k":"stpatrick","n":"St. Patrick's Day","when":"March 11 to 17","gift":false,"items":[{"id":"thatched-cottage","n":"Thatched cottage","kind":"home","rarity":"legendary","price":6000},{"id":"emerald-hills","n":"Emerald hills","kind":"scene","rarity":"legendary","price":5000},{"id":"flat-cap","n":"Tweed flat cap","kind":"outfit","rarity":"rare","price":700},{"id":"bagpiper","n":"Bagpiper","kind":"outfit","rarity":"epic","price":1800},{"id":"gold-buckle-suit","n":"Gold-buckle suit","kind":"outfit","rarity":"legendary","price":4500},{"id":"clover-patch","n":"Clover patch","kind":"yard","rarity":"rare","price":700},{"id":"wishing-well","n":"Wishing well","kind":"yard","rarity":"epic","price":1800},{"id":"pot-of-gold","n":"Pot of gold","kind":"yard","rarity":"legendary","price":4500}]},{"k":"easter","n":"Easter","when":"The week of Easter","gift":false,"items":[{"id":"egg-house","n":"Painted egg house","kind":"home","rarity":"legendary","price":6000},{"id":"tulip-meadow","n":"Tulip meadow","kind":"scene","rarity":"legendary","price":5000},{"id":"easter-bonnet","n":"Easter bonnet","kind":"outfit","rarity":"rare","price":700},{"id":"egg-painter","n":"Egg painter's smock","kind":"outfit","rarity":"epic","price":1800},{"id":"bunny-suit","n":"Bunny suit","kind":"outfit","rarity":"legendary","price":4500},{"id":"egg-basket","n":"Giant egg basket","kind":"yard","rarity":"rare","price":700},{"id":"carrot-patch","n":"Carrot patch","kind":"yard","rarity":"epic","price":1800},{"id":"chick-coop","n":"Chick coop","kind":"yard","rarity":"legendary","price":4200}]},{"k":"spring","n":"Spring","when":"March 20 to May 31","gift":false,"items":[{"id":"flowerpot-house","n":"Flowerpot house","kind":"home","rarity":"legendary","price":6000},{"id":"cherry-blossoms","n":"Cherry blossom grove","kind":"scene","rarity":"legendary","price":5000},{"id":"rain-slicker","n":"Raincoat and boots","kind":"outfit","rarity":"rare","price":700},{"id":"beekeeper","n":"Beekeeper","kind":"outfit","rarity":"epic","price":1800},{"id":"butterfly-wings","n":"Butterfly wings","kind":"outfit","rarity":"legendary","price":4500},{"id":"birdbath","n":"Birdbath","kind":"yard","rarity":"rare","price":700},{"id":"beehives","n":"Beehives","kind":"yard","rarity":"epic","price":1800},{"id":"greenhouse","n":"Glass greenhouse","kind":"yard","rarity":"legendary","price":4500}]},{"k":"july4","n":"Fourth of July","when":"June 28 to July 4","gift":false,"items":[{"id":"a-frame-cabin","n":"A-frame cabin","kind":"home","rarity":"legendary","price":6000},{"id":"fairgrounds","n":"Fairgrounds","kind":"scene","rarity":"legendary","price":5000},{"id":"stars-top-hat","n":"Stars-and-stripes top hat","kind":"outfit","rarity":"rare","price":700},{"id":"drum-major","n":"Drum major","kind":"outfit","rarity":"epic","price":1800},{"id":"lady-liberty","n":"Lady Liberty","kind":"outfit","rarity":"legendary","price":4500},{"id":"picnic-blanket","n":"Picnic blanket","kind":"yard","rarity":"rare","price":700},{"id":"fireworks-launcher","n":"Fireworks launcher","kind":"yard","rarity":"epic","price":1800},{"id":"ferris-wheel","n":"Little Ferris wheel","kind":"yard","rarity":"legendary","price":4500}]},{"k":"summer","n":"Summer","when":"June 1 to September 21","gift":false,"items":[{"id":"camper-van","n":"Camper van","kind":"home","rarity":"legendary","price":6500},{"id":"summer-lake","n":"Summer lake","kind":"scene","rarity":"legendary","price":5000},{"id":"snorkel","n":"Snorkel and flippers","kind":"outfit","rarity":"rare","price":700},{"id":"lifeguard","n":"Lifeguard","kind":"outfit","rarity":"epic","price":1800},{"id":"deep-sea-diver","n":"Deep-sea diver","kind":"outfit","rarity":"legendary","price":4500},{"id":"lawn-sprinkler","n":"Lawn sprinkler","kind":"yard","rarity":"rare","price":700},{"id":"barbecue-grill","n":"Barbecue grill","kind":"yard","rarity":"epic","price":1800},{"id":"water-slide","n":"Water slide","kind":"yard","rarity":"legendary","price":4500}]},{"k":"fall","n":"Fall","when":"September 22 to November 30","gift":false,"items":[{"id":"acorn-house","n":"Acorn house","kind":"home","rarity":"legendary","price":6000},{"id":"autumn-woods","n":"Autumn woods","kind":"scene","rarity":"legendary","price":5000},{"id":"flannel","n":"Flannel and scarf","kind":"outfit","rarity":"rare","price":700},{"id":"fox-hood","n":"Fox hood","kind":"outfit","rarity":"epic","price":1800},{"id":"tweed-professor","n":"Tweed professor","kind":"outfit","rarity":"legendary","price":4500},{"id":"leaf-pile","n":"Leaf pile","kind":"yard","rarity":"rare","price":700},{"id":"cider-stand","n":"Apple cider stand","kind":"yard","rarity":"epic","price":1800},{"id":"apple-tree","n":"Apple tree with a swing","kind":"yard","rarity":"legendary","price":4200}]}],"ranks":[{"gtier":1,"rank":"Antique","outfit":["rank-antique-outfit","Brass monocle and bowler","rare"],"yard":["rank-antique-yard","Treadle dental engine","rare"]},{"gtier":2,"rank":"Bronze","outfit":["rank-bronze-outfit","Bronze gladiator helmet","rare"],"yard":["rank-bronze-yard","Bronze bell","rare"]},{"gtier":3,"rank":"Silver","outfit":["rank-silver-outfit","Silver knight's helm","epic"],"yard":["rank-silver-yard","Silver trophy cup","epic"]},{"gtier":4,"rank":"Gold","outfit":["rank-gold-outfit","Golden laurels and toga","epic"],"yard":["rank-gold-yard","Golden tooth statue","epic"]},{"gtier":5,"rank":"Diamond","outfit":["rank-diamond-outfit","Diamond shades and ice cape","legendary"],"yard":["rank-diamond-yard","Diamond geode","legendary"]},{"gtier":6,"rank":"Dark Matter","outfit":["rank-dark-outfit","Dark Matter cloak","legendary"],"yard":["rank-dark-yard","Dark Matter orb","legendary"]},{"gtier":7,"rank":"ModuPro Stone","outfit":["rank-modu-stone-outfit","Sculptor's beret and smock","epic"],"yard":["rank-modu-stone-yard","Half-carved stone molar","epic"]},{"gtier":8,"rank":"ModuPro Antique","outfit":["rank-modu-antique-outfit","Lab visor and brass-buttoned coat","epic"],"yard":["rank-modu-antique-yard","Brass articulator","epic"]},{"gtier":9,"rank":"ModuPro Bronze","outfit":["rank-modu-bronze-outfit","Foundry cap and casting tongs","epic"],"yard":["rank-modu-bronze-yard","Bronze casting machine","epic"]},{"gtier":10,"rank":"ModuPro Silver","outfit":["rank-modu-silver-outfit","Head mirror and scrub cap","epic"],"yard":["rank-modu-silver-yard","Silver instrument tray","epic"]},{"gtier":11,"rank":"ModuPro Gold","outfit":["rank-modu-gold-outfit","Gold crown and velvet cape","legendary"],"yard":["rank-modu-gold-yard","Golden dental chair","legendary"]},{"gtier":12,"rank":"ModuPro Diamond","outfit":["rank-modu-diamond-outfit","Crystal face shield and diamond bur","legendary"],"yard":["rank-modu-diamond-yard","Giant diamond bur","legendary"]},{"gtier":13,"rank":"ModuPro Dark Matter","outfit":["rank-modu-dark-outfit","Nebula cape and ringed planet","legendary"],"yard":["rank-modu-dark-yard","Nebula in a bell jar","legendary"]},{"gtier":14,"rank":"Loupes Stone","outfit":["rank-loupes-stone-outfit","Explorer's pith helmet","legendary"],"yard":["rank-loupes-stone-yard","Stone sundial","legendary"]},{"gtier":15,"rank":"Loupes Antique","outfit":["rank-loupes-antique-outfit","Navigator's tricorn and spyglass","legendary"],"yard":["rank-loupes-antique-yard","Brass telescope","legendary"]},{"gtier":16,"rank":"Loupes Bronze","outfit":["rank-loupes-bronze-outfit","Lamplighter's cap and lantern","legendary"],"yard":["rank-loupes-bronze-yard","Bronze armillary sphere","legendary"]},{"gtier":17,"rank":"Loupes Silver","outfit":["rank-loupes-silver-outfit","Bobble hat and binoculars","legendary"],"yard":["rank-loupes-silver-yard","Silver microscope","legendary"]},{"gtier":18,"rank":"Loupes Gold","outfit":["rank-loupes-gold-outfit","Sun crown and golden sash","legendary"],"yard":["rank-loupes-gold-yard","Golden lighthouse","legendary"]},{"gtier":19,"rank":"Loupes Diamond","outfit":["rank-loupes-diamond-outfit","Prism cape","legendary"],"yard":["rank-loupes-diamond-yard","Crystal prism","legendary"]},{"gtier":20,"rank":"Loupes Dark Matter","outfit":["rank-loupes-dark-outfit","Constellation robe and crescent moon","legendary"],"yard":["rank-loupes-dark-yard","Dark Matter observatory","legendary"]}],"collections":[{"k":"dino","n":"Dino valley","note":"Giant ferns, a volcano smoking far off, and fossils with all their teeth","items":[{"id":"stone-den","n":"Stone-age den","kind":"home","rarity":"legendary","price":6000},{"id":"volcano-valley","n":"Volcano valley","kind":"scene","rarity":"epic","price":2400},{"id":"field-hat","n":"Fossil hunter's hat","kind":"outfit","rarity":"common","price":150},{"id":"fossil-vest","n":"Dig-site vest and brush","kind":"outfit","rarity":"uncommon","price":350},{"id":"stego-hood","n":"Stegosaurus hood","kind":"outfit","rarity":"rare","price":900},{"id":"dino-nest","n":"Dino egg nest","kind":"yard","rarity":"uncommon","price":400},{"id":"fossil-dig","n":"Fossil dig","kind":"yard","rarity":"rare","price":900},{"id":"trex-skeleton","n":"T. rex skeleton","kind":"yard","rarity":"epic","price":2200}]},{"k":"moonbase","n":"Moon base","note":"Craters, a dome with an airlock, and the Earth hanging in a black sky","items":[{"id":"moon-dome","n":"Moon base dome","kind":"home","rarity":"legendary","price":6500},{"id":"lunar-plains","n":"Lunar plains","kind":"scene","rarity":"epic","price":2600},{"id":"antenna-headband","n":"Antenna headband","kind":"outfit","rarity":"common","price":150},{"id":"space-visor","n":"Space visor","kind":"outfit","rarity":"uncommon","price":400},{"id":"jetpack","n":"Jetpack","kind":"outfit","rarity":"rare","price":1000},{"id":"moon-rover","n":"Moon rover","kind":"yard","rarity":"uncommon","price":450},{"id":"satellite-dish","n":"Satellite dish","kind":"yard","rarity":"rare","price":1000},{"id":"rocket","n":"Rocket on its pad","kind":"yard","rarity":"epic","price":2400}]},{"k":"reef","n":"Coral reef","note":"The bottom of a sunlit sea: kelp, coral, fish and a house in a shell","items":[{"id":"conch-house","n":"Conch shell house","kind":"home","rarity":"legendary","price":6000},{"id":"sunlit-reef","n":"Sunlit reef","kind":"scene","rarity":"epic","price":2600},{"id":"starfish-clip","n":"Starfish clip","kind":"outfit","rarity":"common","price":120},{"id":"octopus-hat","n":"Octopus hat","kind":"outfit","rarity":"uncommon","price":400},{"id":"mer-tail","n":"Mer-tail","kind":"outfit","rarity":"rare","price":950},{"id":"coral-garden","n":"Coral garden","kind":"yard","rarity":"uncommon","price":350},{"id":"giant-clam","n":"Giant clam","kind":"yard","rarity":"rare","price":900},{"id":"sunken-chest","n":"Sunken treasure chest","kind":"yard","rarity":"epic","price":2000}]},{"k":"desert","n":"Desert ranch","note":"Red rock mesas, cactus, a windmill and the widest sky there is","items":[{"id":"adobe-ranch","n":"Adobe ranch house","kind":"home","rarity":"legendary","price":5500},{"id":"red-rocks","n":"Red rock desert","kind":"scene","rarity":"epic","price":2200},{"id":"bandana","n":"Bandana","kind":"outfit","rarity":"common","price":120},{"id":"cowboy-hat","n":"Cowboy hat","kind":"outfit","rarity":"uncommon","price":350},{"id":"sheriff-vest","n":"Sheriff's vest and star","kind":"outfit","rarity":"rare","price":800},{"id":"cactus-garden","n":"Cactus garden","kind":"yard","rarity":"uncommon","price":300},{"id":"windmill-pump","n":"Windmill","kind":"yard","rarity":"rare","price":800},{"id":"covered-wagon","n":"Covered wagon","kind":"yard","rarity":"epic","price":1900}]},{"k":"arcade","n":"Retro arcade","note":"Pixel hills, a neon tooth over the door and a high score to beat","items":[{"id":"arcade-hall","n":"Arcade hall","kind":"home","rarity":"legendary","price":6500},{"id":"pixel-hills","n":"Pixel hills","kind":"scene","rarity":"epic","price":2400},{"id":"gamer-headset","n":"Gamer headset","kind":"outfit","rarity":"common","price":180},{"id":"pixel-shades","n":"Pixel shades","kind":"outfit","rarity":"uncommon","price":300},{"id":"high-score-jacket","n":"High-score jacket","kind":"outfit","rarity":"rare","price":850},{"id":"arcade-cabinet","n":"Arcade cabinet","kind":"yard","rarity":"uncommon","price":450},{"id":"pinball","n":"Pinball machine","kind":"yard","rarity":"rare","price":1000},{"id":"claw-machine","n":"Giant claw machine","kind":"yard","rarity":"epic","price":2200}]},{"k":"rockshow","n":"Rock show","note":"A record shop, a festival field and a stage with the lights up","items":[{"id":"record-shop","n":"Record shop","kind":"home","rarity":"legendary","price":6000},{"id":"festival-field","n":"Festival field","kind":"scene","rarity":"epic","price":2400},{"id":"band-tee","n":"Band tee","kind":"outfit","rarity":"common","price":120},{"id":"leather-jacket","n":"Leather jacket","kind":"outfit","rarity":"uncommon","price":450},{"id":"electric-guitar","n":"Electric guitar","kind":"outfit","rarity":"rare","price":1000},{"id":"amp-stack","n":"Amp stack","kind":"yard","rarity":"uncommon","price":400},{"id":"drum-kit","n":"Drum kit","kind":"yard","rarity":"rare","price":1000},{"id":"tour-stage","n":"Little stage and lights","kind":"yard","rarity":"epic","price":2400}]},{"k":"railroad","n":"Railroad","note":"A little depot, a steam train on the viaduct and a crossing bell that rings","items":[{"id":"train-depot","n":"Train depot","kind":"home","rarity":"legendary","price":6000},{"id":"mountain-railway","n":"Mountain railway","kind":"scene","rarity":"epic","price":2400},{"id":"conductor-cap","n":"Conductor's cap","kind":"outfit","rarity":"common","price":150},{"id":"engineer-overalls","n":"Engineer's striped overalls","kind":"outfit","rarity":"uncommon","price":350},{"id":"conductor-coat","n":"Conductor's coat and pocket watch","kind":"outfit","rarity":"rare","price":900},{"id":"crossing-signal","n":"Railroad crossing signal","kind":"yard","rarity":"uncommon","price":400},{"id":"handcar","n":"Handcar on a track","kind":"yard","rarity":"rare","price":900},{"id":"steam-engine","n":"Little steam engine","kind":"yard","rarity":"epic","price":2200}]},{"k":"safari","n":"Safari","note":"Golden grass, a baobab, and giraffes on the skyline at sunset","items":[{"id":"safari-lodge","n":"Safari lodge","kind":"home","rarity":"legendary","price":6000},{"id":"golden-savanna","n":"Golden savanna","kind":"scene","rarity":"epic","price":2400},{"id":"safari-camera","n":"Safari camera","kind":"outfit","rarity":"common","price":150},{"id":"bush-hat","n":"Bush hat","kind":"outfit","rarity":"uncommon","price":300},{"id":"lion-mane","n":"Lion mane hood","kind":"outfit","rarity":"rare","price":900},{"id":"watering-hole","n":"Watering hole","kind":"yard","rarity":"uncommon","price":400},{"id":"safari-jeep","n":"Safari jeep","kind":"yard","rarity":"rare","price":1000},{"id":"baobab-tree","n":"Baobab tree","kind":"yard","rarity":"epic","price":2000}]},{"k":"rainforest","n":"Rainforest","note":"A stilt house by the river, a waterfall in the mist and parrots in the vines","items":[{"id":"stilt-house","n":"Rainforest stilt house","kind":"home","rarity":"legendary","price":6500},{"id":"rainforest-falls","n":"Rainforest falls","kind":"scene","rarity":"epic","price":2600},{"id":"leaf-crown","n":"Leaf crown","kind":"outfit","rarity":"common","price":120},{"id":"toucan-hat","n":"Toucan hat","kind":"outfit","rarity":"uncommon","price":400},{"id":"frog-hood","n":"Tree frog hood","kind":"outfit","rarity":"rare","price":950},{"id":"sloth-swing","n":"Sleepy sloth","kind":"yard","rarity":"uncommon","price":350},{"id":"parrot-perch","n":"Parrot perch","kind":"yard","rarity":"rare","price":900},{"id":"jungle-waterfall","n":"Waterfall and rock pool","kind":"yard","rarity":"epic","price":2200}]},{"k":"toyland","n":"Toyland","note":"Building blocks, a wind-up key and toys as big as the house","items":[{"id":"block-house","n":"Toy block house","kind":"home","rarity":"legendary","price":6000},{"id":"toy-town","n":"Toy town","kind":"scene","rarity":"epic","price":2400},{"id":"propeller-beanie","n":"Propeller beanie","kind":"outfit","rarity":"common","price":150},{"id":"windup-key","n":"Wind-up key","kind":"outfit","rarity":"uncommon","price":350},{"id":"teddy-hood","n":"Teddy bear hood","kind":"outfit","rarity":"rare","price":900},{"id":"spinning-top","n":"Spinning top","kind":"yard","rarity":"uncommon","price":300},{"id":"jack-in-the-box","n":"Jack-in-the-box","kind":"yard","rarity":"rare","price":900},{"id":"rocking-horse","n":"Rocking horse","kind":"yard","rarity":"epic","price":2200}]},{"k":"ballpark","n":"Ballpark","note":"A brick clubhouse, the lights on over the outfield and a home run to hit","items":[{"id":"clubhouse","n":"Ballpark clubhouse","kind":"home","rarity":"legendary","price":5500},{"id":"ballpark-lights","n":"Ballpark under the lights","kind":"scene","rarity":"epic","price":2400},{"id":"baseball-cap","n":"Baseball cap","kind":"outfit","rarity":"common","price":120},{"id":"catchers-mitt","n":"Catcher's mitt","kind":"outfit","rarity":"uncommon","price":300},{"id":"pinstripes","n":"Pinstripe uniform","kind":"outfit","rarity":"rare","price":850},{"id":"popcorn-cart","n":"Popcorn cart","kind":"yard","rarity":"uncommon","price":400},{"id":"batting-cage","n":"Batting cage","kind":"yard","rarity":"rare","price":900},{"id":"scoreboard","n":"Old scoreboard","kind":"yard","rarity":"epic","price":2200}]},{"k":"egypt","n":"Ancient Egypt","note":"A pyramid to live in, the Nile at sunset and a sphinx with a perfect smile","items":[{"id":"pyramid-house","n":"Pyramid house","kind":"home","rarity":"legendary","price":6500},{"id":"nile-sunset","n":"The Nile at sunset","kind":"scene","rarity":"epic","price":2400},{"id":"scarab-collar","n":"Scarab collar","kind":"outfit","rarity":"common","price":150},{"id":"pharaoh-headdress","n":"Pharaoh's headdress","kind":"outfit","rarity":"uncommon","price":400},{"id":"pharaoh-robes","n":"Pharaoh's crown, crook and flail","kind":"outfit","rarity":"rare","price":950},{"id":"palm-oasis","n":"Date palm oasis","kind":"yard","rarity":"uncommon","price":350},{"id":"obelisk","n":"Obelisk","kind":"yard","rarity":"rare","price":900},{"id":"sphinx","n":"Smiling sphinx","kind":"yard","rarity":"epic","price":2200}]},{"k":"viking","n":"Viking fjord","note":"A turf-roofed longhouse, a fjord under tall cliffs and a longship ready to row","items":[{"id":"longhouse","n":"Viking longhouse","kind":"home","rarity":"legendary","price":6000},{"id":"misty-fjord","n":"Misty fjord","kind":"scene","rarity":"epic","price":2600},{"id":"braided-beard","n":"Braided beard","kind":"outfit","rarity":"common","price":150},{"id":"horned-helmet","n":"Horned helmet","kind":"outfit","rarity":"uncommon","price":400},{"id":"fur-cloak","n":"Fur cloak and round shield","kind":"outfit","rarity":"rare","price":950},{"id":"rune-stone","n":"Rune stone","kind":"yard","rarity":"uncommon","price":350},{"id":"forge","n":"Forge and anvil","kind":"yard","rarity":"rare","price":900},{"id":"longship","n":"Dragon-prow longship","kind":"yard","rarity":"epic","price":2400}]},{"k":"southpole","n":"South Pole","note":"A research station on the ice, icebergs in a cold blue bay and penguins everywhere","items":[{"id":"polar-station","n":"Polar research station","kind":"home","rarity":"legendary","price":6000},{"id":"iceberg-bay","n":"Iceberg bay","kind":"scene","rarity":"epic","price":2400},{"id":"earmuffs","n":"Earmuffs","kind":"outfit","rarity":"common","price":120},{"id":"parka","n":"Expedition parka","kind":"outfit","rarity":"uncommon","price":400},{"id":"penguin-suit","n":"Penguin suit","kind":"outfit","rarity":"rare","price":950},{"id":"ice-fishing","n":"Ice fishing hole","kind":"yard","rarity":"uncommon","price":350},{"id":"penguin-slide","n":"Penguin slide","kind":"yard","rarity":"rare","price":900},{"id":"snowcat","n":"Snow tractor","kind":"yard","rarity":"epic","price":2200}]},{"k":"buildsite","n":"Building site","note":"A house with the scaffolding still up, cranes on the skyline and a digger to drive","items":[{"id":"scaffold-house","n":"House under construction","kind":"home","rarity":"legendary","price":5500},{"id":"crane-skyline","n":"Cranes on the skyline","kind":"scene","rarity":"epic","price":2200},{"id":"hard-hat","n":"Hard hat","kind":"outfit","rarity":"common","price":150},{"id":"hi-vis-vest","n":"Hi-vis vest","kind":"outfit","rarity":"uncommon","price":300},{"id":"tool-belt","n":"Tool belt and blueprint","kind":"outfit","rarity":"rare","price":800},{"id":"traffic-cones","n":"Traffic cones and barrier","kind":"yard","rarity":"uncommon","price":300},{"id":"cement-mixer","n":"Cement mixer","kind":"yard","rarity":"rare","price":900},{"id":"digger","n":"Yellow digger","kind":"yard","rarity":"epic","price":2200}]},{"k":"movies","n":"Movie night","note":"A picture palace with the marquee lit, searchlights over the hills and a seat in the director's chair","items":[{"id":"movie-palace","n":"Movie palace","kind":"home","rarity":"legendary","price":6500},{"id":"premiere-night","n":"Premiere night","kind":"scene","rarity":"epic","price":2400},{"id":"three-d-glasses","n":"3D glasses","kind":"outfit","rarity":"common","price":150},{"id":"directors-megaphone","n":"Director's cap and megaphone","kind":"outfit","rarity":"uncommon","price":400},{"id":"usher-uniform","n":"Usher's uniform and flashlight","kind":"outfit","rarity":"rare","price":900},{"id":"directors-chair","n":"Director's chair","kind":"yard","rarity":"uncommon","price":350},{"id":"movie-camera","n":"Movie camera","kind":"yard","rarity":"rare","price":1000},{"id":"drive-in-screen","n":"Drive-in screen","kind":"yard","rarity":"epic","price":2400}]},{"k":"library","n":"Library","note":"A house built of books, a pop-up storybook valley and a lamp to read by","items":[{"id":"book-house","n":"House of books","kind":"home","rarity":"legendary","price":6000},{"id":"popup-valley","n":"Pop-up book valley","kind":"scene","rarity":"epic","price":2400},{"id":"reading-glasses","n":"Reading glasses","kind":"outfit","rarity":"common","price":120},{"id":"bookworm","n":"Bookworm","kind":"outfit","rarity":"uncommon","price":350},{"id":"owl-hood","n":"Wise owl hood","kind":"outfit","rarity":"rare","price":900},{"id":"reading-chair","n":"Reading lamp and armchair","kind":"yard","rarity":"uncommon","price":400},{"id":"globe","n":"Spinning globe","kind":"yard","rarity":"rare","price":900},{"id":"book-tower","n":"Tower of books","kind":"yard","rarity":"epic","price":2000}]},{"k":"raceway","n":"Raceway","note":"A pit garage, the grandstand at the last corner and a checkered flag waiting","items":[{"id":"pit-garage","n":"Pit-lane garage","kind":"home","rarity":"legendary","price":6000},{"id":"race-circuit","n":"Race day circuit","kind":"scene","rarity":"epic","price":2400},{"id":"checkered-flag","n":"Checkered flag","kind":"outfit","rarity":"common","price":150},{"id":"racing-helmet","n":"Racing helmet","kind":"outfit","rarity":"uncommon","price":450},{"id":"racing-suit","n":"Driver's racing suit","kind":"outfit","rarity":"rare","price":1000},{"id":"tire-stack","n":"Tire stack","kind":"yard","rarity":"uncommon","price":300},{"id":"go-kart","n":"Go-kart","kind":"yard","rarity":"rare","price":1000},{"id":"podium","n":"Winner's podium","kind":"yard","rarity":"epic","price":2000}]},{"k":"golf","n":"Golf course","note":"A lodge on the hill, fairways rolling down to the sea and a putt for birdie","items":[{"id":"golf-lodge","n":"Golf lodge","kind":"home","rarity":"legendary","price":5500},{"id":"rolling-fairways","n":"Rolling fairways","kind":"scene","rarity":"epic","price":2200},{"id":"golf-visor","n":"Golf visor","kind":"outfit","rarity":"common","price":120},{"id":"argyle-vest","n":"Argyle sweater vest","kind":"outfit","rarity":"uncommon","price":350},{"id":"plus-fours","n":"Plus-fours and a putter","kind":"outfit","rarity":"rare","price":850},{"id":"golf-bag","n":"Golf bag","kind":"yard","rarity":"uncommon","price":350},{"id":"putting-green","n":"Putting green","kind":"yard","rarity":"rare","price":900},{"id":"golf-cart","n":"Golf cart","kind":"yard","rarity":"epic","price":2200}]},{"k":"teaparty","n":"Tea party","note":"A teapot to live in, tea terraces up the hillside and a cup big enough to sit in","items":[{"id":"teapot-house","n":"Teapot house","kind":"home","rarity":"legendary","price":6500},{"id":"tea-terraces","n":"Tea terraces","kind":"scene","rarity":"epic","price":2400},{"id":"teacup-hat","n":"Teacup hat","kind":"outfit","rarity":"common","price":150},{"id":"tea-cozy","n":"Tea cozy","kind":"outfit","rarity":"uncommon","price":350},{"id":"hatter-hat","n":"Hatter's top hat and bow tie","kind":"outfit","rarity":"rare","price":900},{"id":"teacup-stack","n":"Stack of teacups","kind":"yard","rarity":"uncommon","price":350},{"id":"tea-table","n":"Garden tea table","kind":"yard","rarity":"rare","price":900},{"id":"teacup-ride","n":"Spinning teacup ride","kind":"yard","rarity":"epic","price":2200}]}]});

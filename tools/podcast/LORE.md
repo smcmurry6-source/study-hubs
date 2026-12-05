@@ -38,6 +38,10 @@ Where the widgets already do something (`widget/pet.js`, `widget/timmy.js`), the
   a shelf, a desk with a small mixer, his mug, his pages, and a microphone on a boom arm with a pop filter. He wears
   the headphones. The trailer is not an episode ("this is not Timmy Time"): it has no number, no likes and no
   comments, and it adds no other lore.
+- **The cram session** (`tools/cram-video/`, 2026-12-02, the night before the Review of Systems Mock 1) is not an episode
+  either ("This isn't Timmy Time"): no number, no likes, no comments. It opens and closes in the studio and puts him in a
+  booth cam between. Its one beat: number thirty-one "says he's ready too. He isn't taking it. He just wanted to be
+  included." Its sign-off: "Brush, floss, and read the whole stem."
 - **His health shows in how he moves** at his place (bouncing when sparkling, on the doorstep when he needs
   treatment), the same HP as everywhere else. A visitor never sees it: a visited Timmy is always drawn well.
 - **Number thirty-one**, the second molar who lives right behind him, is his neighbor (Heme & Endo Exam 1). A hypochondriac

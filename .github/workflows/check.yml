@@ -80,6 +80,9 @@ jobs:
       - name: XP and the game layer on fixtures (migration_v54 waiting for its release; a replayed call, a double tap, a linked device)
         if: ${{ !cancelled() }}
         run: node tools/release/xp.js
+      - name: The analytics database on fixtures (study-hubs-2's schema; the class database's move to it, migration_v108)
+        if: ${{ !cancelled() }}
+        run: node tools/release/analytics.js
       - name: Ask Timmy's database on fixtures (migration_v55 waiting for its release; the limits, own chats only, admin reads)
         if: ${{ !cancelled() }}
         run: node tools/release/timmy.js
@@ -95,15 +98,21 @@ jobs:
       - name: Site size (GitHub Pages stops at 1 GB; warns at 750 MB, fails at 900 MB)
         if: ${{ !cancelled() }}
         run: node tools/ci/size.js
+      - name: Recordings on the audio site (every one a hub's content/audio.json names is there)
+        if: ${{ !cancelled() }}
+        run: node tools/audio/check.mjs
       - name: Drawn Patient Box cases (realistic numbers, keys agree)
         if: ${{ !cancelled() }}
         run: node tools/ci/cases.js
       - name: Statement items in a new order on a later try (every order of every item agrees with its key; Ask Timmy's copy matches)
         if: ${{ !cancelled() }}
         run: node tools/ci/statements.js
-      - name: Generated files are current (site art, each hub's question index and High yield from its content, Ask Timmy's site help from the About page, the bundles from the widget files)
+      - name: Learn's typed answer (the forgiving match marks a right answer right, never a wrong one, on every live hub's typed questions)
         if: ${{ !cancelled() }}
-        run: node tools/figures/site/build.mjs --check && node tools/hub-next/build.mjs --check && node tools/timmy/build.mjs --check && node tools/bundle/build.mjs --check
+        run: node tools/ci/typed.js
+      - name: Generated files are current (site art, Review of Systems' figures, each hub's question index and High yield from its content, Ask Timmy's site help from the About page, the bundles from the widget files, the cram video's study guide from its chapters)
+        if: ${{ !cancelled() }}
+        run: node tools/figures/site/build.mjs --check && node tools/figures/review-of-systems/build.mjs --check && node tools/hub-next/build.mjs --check && node tools/timmy/build.mjs --check && node tools/bundle/build.mjs --check && node tools/cram-video/sheet.mjs --check
 
   smoke:
     needs: scope
@@ -144,6 +153,9 @@ jobs:
       - name: The database's quiet spell (a failed answer save holds the page's answers and analytics, then saves them in order)
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/quiet.js
+      - name: The question card's fields on a made-up hub (source chips, fixed and pinned choices, NOT/LEAST, the cue after a miss; the answer keys unchanged)
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/card.js
 
   # The one result to read: passes when the fast checks passed and both smoke halves passed (or kept an earlier green
   # result because only notes changed).

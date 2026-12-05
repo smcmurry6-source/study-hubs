@@ -1,14 +1,16 @@
 // node tools/ci/quiet.js. The quiet spell (widget/v3.js, 2026-11-18): a fake database fails the first answer save; the page should hold every answer
 // (one line, nothing sent during the spell), then save them one at a time in order with the same request ids, and hold
-// its click batch meanwhile. Then a page whose database works: three quick answers all saved within a few seconds.
+// its click batch away from it meanwhile (since 2026-12-01 clicks and events go to the analytics database, study-hubs-2,
+// which the class database's quiet spell doesn't hold). Then a page whose database works: three quick answers all saved within a few seconds.
 // And the answers kept on the device (2026-11-19): a page whose saves fail is hidden, shown, hidden again; a second page
 // of the hub opens on a working database and sends them, in order, spaced as answered, with the same ids; the first page,
 // shown again, finds them taken and sends nothing more.
 // And fewer calls from the page (2026-11-19, the database optimization pass, phase 2, migration_v82): phase2() below.
 // And the answer history kept on the device (phase 3, migration_v84): history() below.
 // And a mock's answers in a busy minute, and the game layer's reads with the bootstrap timed out (2026-11-19): mock(), timedOut().
+// And a big mock's answers, a few at a time (2026-11-30): mockBurst().
 // Nothing reaches the real database: every request off 127.0.0.1 is answered here (and what a closing page sends, which
-// routing misses, by tools/ci/no-leaks.js), and every WebSocket is closed (the
+// routing misses, by tools/ci/no-leaks.js, whose proxy refuses whatever still gets past: BUG-197), and every WebSocket is closed (the
 // pages aren't marked automated, so a live realtime connection would put them in the class's "studying now" count).
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -24,6 +26,7 @@ const server = http.createServer((req, res) => {
 }).listen(0, '127.0.0.1');
 const BASE = () => `http://127.0.0.1:${server.address().port}/`;
 const problems = [];
+const AN = /cvqlahxphvexsjrrygjm\.supabase\.co/;   // the analytics database (study-hubs-2): clicks and feature events
 const rank = { xp: 2400, journey: 0, tier: 1, level: 2, step: 4, gtier: 1, step_at: 2000, next_at: 3000, tier_at: 1500, steps: 63, answers: 300, correct: 220, days: 12, badges: [], dark_seen: [], boost: null };
 
 async function run(browser, failFirst){
@@ -35,7 +38,7 @@ async function run(browser, failFirst){
     const u = route.request().url(), fn = (/\/rpc\/([a-z0-9_]+)/.exec(u) || [])[1] || (/\/rest\/v1\/([a-z_]+)/.exec(u) || [])[1] || '';
     if (!/supabase\.co/.test(u)) return route.fulfill({ status: 204, body: '' });
     let a = {}; try { a = JSON.parse(route.request().postData() || '{}'); } catch (e) {}
-    log.push({ t: Date.now() - t0, fn, req: a.p_request, qid: a.p_qid });
+    log.push({ t: Date.now() - t0, fn, req: a.p_request, qid: a.p_qid, an: AN.test(u) });
     const json = (b, s) => route.fulfill({ status: s || 200, contentType: 'application/json', body: JSON.stringify(b) });
     if (fn === 'get_widget_bootstrap_v2') return json({ rank, mastery: [] });
     if (fn === 'get_rank_profile_v2') return json(rank);
@@ -73,9 +76,15 @@ async function run(browser, failFirst){
     const early = ans();
     if (!busy) problems.push('failing database: no quiet spell after the failed save');
     if (early.length !== 1) problems.push(`failing database: during the quiet spell only the first (failed) save should have gone, got ${early.length}`);
-    // a click in the spell: its batch should wait
-    await page.mouse.click(10, 10); await page.evaluate(() => window.shClicks && window.shClicks.flush && window.shClicks.flush());
-    const clicksInSpell = log.slice(from).filter(c => c.fn === 'record_clicks' || c.fn === 'record_events' || c.fn === 'record_analytics').length;
+    // a click in the spell: its batch goes to the analytics database, never the class's (which is in its quiet spell)
+    await page.evaluate(() => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Quiet spell check'; document.body.appendChild(b); b.click(); b.remove();
+      if (window.shTrack) window.shTrack('ci:quiet');
+      if (window.shClicks && window.shClicks.flush) window.shClicks.flush();
+    });
+    await page.waitForTimeout(1000);
+    const inSpell = log.slice(from).filter(c => c.fn === 'record_clicks' || c.fn === 'record_events' || c.fn === 'record_analytics');
+    const clicksInSpell = inSpell.filter(c => !c.an).length, clicksAway = inSpell.filter(c => c.an).length;
     for (let i = 0; i < 100 && ans().length < 4; i++) await page.waitForTimeout(500);
     const a = ans();
     console.log('failing database:', a.map(c => `${c.qid}@${Math.round(c.t / 1000)}s`).join(', '), '| most in flight at once:', maxInflight, '| clicks sent in the spell:', clicksInSpell);
@@ -86,7 +95,8 @@ async function run(browser, failFirst){
       if (a[1].t - a[0].t < 20000) problems.push(`failing database: the retry came ${a[1].t - a[0].t} ms after the failure, inside the quiet spell (22-37 s)`);
     }
     if (maxInflight > 1) problems.push(`failing database: ${maxInflight} saves in flight at once`);
-    if (clicksInSpell) problems.push(`failing database: ${clicksInSpell} click/event batches sent during the quiet spell`);
+    if (clicksInSpell) problems.push(`failing database: ${clicksInSpell} click/event batches sent to the class's database during the quiet spell`);
+    if (!clicksAway) problems.push('failing database: the click batch should have gone to the analytics database during the class database\'s quiet spell');
     if (await page.evaluate(() => window.shDb.busy())) problems.push('failing database: still in a quiet spell after a save worked');
   }
   if (errs.length) problems.push(`page errors: ${errs.join(' | ')}`);
@@ -231,8 +241,9 @@ async function pings(browser, missing){
 }
 
 // Fewer calls from the page (2026-11-19, the database optimization pass, phase 2, migration_v82): a card's class numbers in
-// one get_class_numbers call (not the question_stats and question_choices reads); question health's rows, the clicks and the
-// events in one record_analytics call (not three); and on the game layer the tenth answer worked out on the page, with no
+// one get_class_numbers call (not the question_stats and question_choices reads); question health's rows in one
+// record_analytics call to the class's database, and the clicks and the events in one to the analytics database (since
+// 2026-12-01; until then all three went in one call); and on the game layer the tenth answer worked out on the page, with no
 // get_rank_profile_v2 or get_hub_mastery, its XP from the replies and this hub's mastery from each question's last try, until
 // something the page can't count happens (a trophy sent: the next tenth answer reads both). A database without
 // migration_v82 gets the old reads and calls, and isn't asked for the missing ones again.
@@ -246,13 +257,14 @@ async function phase2(browser, missing){
     const u = route.request().url(), fn = (/\/rpc\/([a-z0-9_]+)/.exec(u) || [])[1] || (/\/rest\/v1\/([a-z_]+)/.exec(u) || [])[1] || '';
     if (!/supabase\.co/.test(u)) return route.fulfill({ status: 204, body: '' });
     let a = {}; try { a = JSON.parse(route.request().postData() || '{}'); } catch (e) {}
-    log.push({ fn, a });
+    const an = AN.test(u);
+    log.push({ fn, a, an });
     const json = (b, s) => route.fulfill({ status: s || 200, contentType: 'application/json', body: JSON.stringify(b) });
     if (fn === 'get_widget_bootstrap_v2') return json({ rank: Object.assign({}, rank, { best_run: 30 }), mastery: [{ hub: 'review-of-systems', latest_correct: 5, seen: 8 }],
       answers: [['pq-1', 1763500000, 0], ['pq-2', 1763500100, 1]] });
     if (fn === 'get_rank_profile_v2') return json(Object.assign({}, rank, { best_run: 30 }));
     if (fn === 'get_hub_mastery') return json([{ hub: 'review-of-systems', latest_correct: 5, seen: 8 }]);
-    if (missing && (fn === 'get_class_numbers' || fn === 'record_analytics')) return json(gone, 404);
+    if (missing && (fn === 'get_class_numbers' || (fn === 'record_analytics' && !an))) return json(gone, 404);
     if (fn === 'get_class_numbers') return json({ stats: [{ qid: 'pq-1', attempts: 9, correct: 4 }], choices: [{ qid: 'pq-1', choice: 2, picks: 3 }] });
     if (fn === 'question_stats') return json([{ qid: 'pq-1', attempts: 9, correct: 4 }]);
     if (fn === 'question_choices') return json([{ qid: 'pq-1', choice: 2, picks: 3 }]);
@@ -288,19 +300,30 @@ async function phase2(browser, missing){
     window.shTrack('ci:phase2');
     window.shAnalytics.send('qh', [{ q: 'pq-1', v: 'ci' }]);
   }).then(() => page.waitForTimeout(1500));
+  const onMain = (from, name) => log.slice(from).filter(c => !c.an && c.fn === name);
+  // the click and the event: one record_analytics call to the analytics database, nothing else there, none to the class's
+  const away = (from) => {
+    const there = log.slice(from).filter(c => c.an), b = there[0] && there[0].a;
+    if (there.length !== 1 || there[0].fn !== 'record_analytics' || !b || !(b.p_clicks || []).length || !(b.p_events || []).some(e => e.k === 'ci:phase2') || (b.p_qh || []).length)
+      problems.push(`${what}: the click and the event should go in one record_analytics call to the analytics database (${JSON.stringify(there.map(c => [c.fn, c.a]))})`);
+    const strays = log.slice(from).filter(c => !c.an && (c.fn === 'record_clicks' || c.fn === 'record_events' || ((c.a.p_clicks || []).length + (c.a.p_events || []).length)));
+    if (strays.length) problems.push(`${what}: clicks or events went to the class's database (${strays.map(c => c.fn).join(', ')})`);
+  };
   from = log.length; await flushOnce();
-  const one = log.slice(from).filter(c => c.fn === 'record_analytics'), old = ['record_qh', 'record_clicks', 'record_events'].map(f => count(from, f));
+  away(from);
+  const one = onMain(from, 'record_analytics'), qh = onMain(from, 'record_qh').length;
   if (!missing) {
     const a = one[0] && one[0].a;
-    if (one.length !== 1 || !a || !(a.p_qh || []).length || !(a.p_clicks || []).length || !(a.p_events || []).some(e => e.k === 'ci:phase2'))
-      problems.push(`${what}: a click, an event and a question-health row should go in one record_analytics call (${one.length} calls: ${JSON.stringify(one.map(c => c.a))})`);
-    if (old.some(x => x)) problems.push(`${what}: old analytics calls beside record_analytics (record_qh ${old[0]}, record_clicks ${old[1]}, record_events ${old[2]})`);
+    if (one.length !== 1 || !a || !(a.p_qh || []).length)
+      problems.push(`${what}: the question-health row should go in one record_analytics call to the class's database (${one.length} calls: ${JSON.stringify(one.map(c => c.a))})`);
+    if (qh) problems.push(`${what}: record_qh beside record_analytics (${qh})`);
   } else {
     if (one.length > 1) problems.push(`${what}: ${one.length} record_analytics calls (the missing one should be asked once)`);
-    if (old.some(x => x !== 1)) problems.push(`${what}: the three old calls should follow (record_qh ${old[0]}, record_clicks ${old[1]}, record_events ${old[2]})`);
+    if (qh !== 1) problems.push(`${what}: record_qh should follow the missing record_analytics (${qh})`);
     from = log.length; await flushOnce();
-    if (count(from, 'record_analytics')) problems.push(`${what}: asked for the missing record_analytics again`);
-    if (['record_qh', 'record_clicks', 'record_events'].some(f => count(from, f) !== 1)) problems.push(`${what}: the next batches should go the old way`);
+    away(from);
+    if (onMain(from, 'record_analytics').length) problems.push(`${what}: asked for the missing record_analytics again`);
+    if (onMain(from, 'record_qh').length !== 1) problems.push(`${what}: the next question-health batch should go the old way`);
   }
   if (!missing) {
     // the tenth answer, on the page: nine quick answers, then a tenth once they are saved
@@ -479,6 +502,87 @@ async function mock(browser, closeFirst){
   await context.close();
 }
 
+// A big mock handed in (2026-11-30): Review of Systems' mock is 200 questions, and its answers all reach widget/v3.js in
+// the same moment. They used to go as 200 calls at once; the server saves one person's answers one after another and stops
+// a call that has waited 3 s, so the back half timed out. Now at most six are on their way at a time (sessionPump).
+// (1) A working database: 60 answers, never more than six in flight, each sent once, then the finish. (2) The page is
+// hidden while they are going: the ones not sent yet are kept on the device, with the finish once it is held, and the
+// hub's next page sends them, then the finish.
+async function mockBurst(browser, hideFirst){
+  const what = hideFirst ? 'a big mock, the page hidden while it is handed in' : 'a big mock handed in', N = 60;
+  const context = await browser.newContext(), log = [], SID = '66666666-2222-4333-8444-555555555555';
+  if (context.routeWebSocket) await context.routeWebSocket(/.*/, ws => ws.close());
+  let inflight = 0, maxInflight = 0;
+  await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, async route => {
+    const u = route.request().url(), fn = (/\/rpc\/([a-z0-9_]+)/.exec(u) || [])[1] || '';
+    if (!/supabase\.co/.test(u)) return route.fulfill({ status: 204, body: '' });
+    let a = {}; try { a = JSON.parse(route.request().postData() || '{}'); } catch (e) {}
+    const json = (b, s) => route.fulfill({ status: s || 200, contentType: 'application/json', body: JSON.stringify(b) });
+    if (fn === 'get_widget_bootstrap_v2') return json({ rank, mastery: [] });
+    if (fn === 'get_rank_profile_v2') return json(rank);
+    if (fn === 'xp_session_start') return json(SID);
+    if (fn === 'xp_session_finish') { log.push({ fn, session: a.p_session }); return json({ ok: true, xp: 50, mult: 1, answers: N, correct: N, crowns: 150 }); }
+    if (fn === 'record_answer_v2') {
+      log.push({ fn, qid: a.p_qid, req: a.p_request, session: a.p_session });
+      inflight++; maxInflight = Math.max(maxInflight, inflight);
+      await new Promise(r => setTimeout(r, 150));
+      inflight--;
+      return json({ ok: true, correct: true, kind: 'one', xp: 10, base: 10, mult: 1, why: null, bonus: [], boost: null, total: 2410, crowns: 101 }).catch(() => null);
+    }
+    return json(fn ? null : []);
+  });
+  await context.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true }); } catch (e) {} });
+  const errs = [], open = async () => {
+    const page = await context.newPage(); page.on('pageerror', e => errs.push(e.message));
+    await page.goto(BASE() + 'hubs/review-of-systems/index.html#questions');
+    if (!(await page.waitForFunction(() => window.shGame && window.shGame.v2() && window.shDb, null, { timeout: 20000 }).catch(() => null))) return null;
+    return page;
+  };
+  const kept = pg => pg.evaluate(() => { try { return JSON.parse(localStorage.getItem('sh_answers_kept:review-of-systems') || 'null'); } catch (e) { return null; } });
+  const a = await open();
+  if (!a) { problems.push(`${what}: the page didn't come up on the game layer`); await context.close(); return; }
+  const ev = await a.evaluate(() => { const s = [...document.scripts].find(x => x.dataset && x.dataset.answeredEvent); return s ? s.dataset.answeredEvent : 'ros:answered'; });
+  if ((await a.evaluate(() => window.shGame.startSession('mock'))) !== SID) { problems.push(`${what}: no session`); await context.close(); return; }
+  /* the way the mock hands in: every answer in one go, then the finish */
+  await a.evaluate(([e, s, n]) => {
+    for (let i = 1; i <= n; i++) document.dispatchEvent(new CustomEvent(e, { detail: { qid: 'bq-' + i, choice: 0, correct: true, ctx: 'mock', session: s } }));
+    window.__fin = undefined; window.shGame.finishSession(s, n, n).then(r => { window.__fin = r; });
+  }, [ev, SID, N]);
+  let page = a;
+  if (hideFirst) {
+    await a.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
+    const k0 = await kept(a), sentSoFar = log.filter(c => c.fn === 'record_answer_v2').length;
+    if (sentSoFar < N - 1 && (!Array.isArray(k0) || k0.length < N - sentSoFar - 1)) problems.push(`${what}: with ${sentSoFar} of ${N} sent, the device should keep the rest (${Array.isArray(k0) ? k0.length : k0})`);
+    /* the finish is held once the answers on their way are back, and kept with the answers */
+    let k = k0; for (let i = 0; i < 30 && !(Array.isArray(k) && k.some(e => e.f)); i++) { await a.waitForTimeout(100); k = await kept(a); }
+    if (!(Array.isArray(k) && k.some(e => e.f))) problems.push(`${what}: the finish, held after the page was hidden, should be kept on the device with its answers`);
+    /* the page stops here, as a locked phone's does: its next saves never leave it (they stay kept), and the one on its
+       way gets its reply. Without this the page goes on sending as it closes, and tools/ci/no-leaks.js answers a closing
+       page's request itself, with a reply the page takes for a save: an answer the server never saw, dropped from the list */
+    await a.route(/supabase\.co\/rest\/v1\/rpc\/(record_answer_v2|xp_session_finish)/, () => {});
+    await a.waitForTimeout(400);
+    await a.close();
+    page = await open();
+    if (!page) { problems.push(`${what}: the second page didn't come up`); await context.close(); return; }
+  }
+  for (let i = 0; i < 240 && !log.some(c => c.fn === 'xp_session_finish'); i++) await page.waitForTimeout(250);
+  await page.waitForTimeout(600);
+  const ans = log.filter(c => c.fn === 'record_answer_v2'), ids = new Set(ans.map(c => c.qid)), fins = log.filter(c => c.fn === 'xp_session_finish');
+  console.log(`${what}: ${ans.length} answer calls for ${ids.size} questions, at most ${maxInflight} at a time, ${fins.length} finish`);
+  /* hidden: the six on their way, and the line's one */
+  if (maxInflight > (hideFirst ? 7 : 6)) problems.push(`${what}: ${maxInflight} answer saves were on their way at once (at most ${hideFirst ? 7 : 6})`);
+  if (!hideFirst && maxInflight < 2) problems.push(`${what}: the answers went one at a time (a few at once, so the results don't wait)`);
+  if (ids.size !== N) problems.push(`${what}: ${ids.size} of ${N} answers reached the server`);
+  if (!hideFirst && ans.length !== N) problems.push(`${what}: ${ans.length} answer calls for ${N} answers (each should be sent once)`);
+  if (new Set(ans.map(c => c.qid + '|' + c.req)).size !== ids.size) problems.push(`${what}: an answer was sent again with a new request id`);
+  if (ans.some(c => c.session !== SID)) problems.push(`${what}: an answer lost its session`);
+  if (fins.length !== 1 || fins[0].session !== SID) problems.push(`${what}: expected one finish for the session (${fins.length})`);
+  else if (log.indexOf(fins[0]) < log.lastIndexOf(ans[ans.length - 1]) && log.slice(log.indexOf(fins[0])).some(c => c.fn === 'record_answer_v2' && !log.slice(0, log.indexOf(fins[0])).some(b => b.qid === c.qid))) problems.push(`${what}: the finish was sent before every answer had been`);
+  if (await page.evaluate(() => localStorage.getItem('sh_answers_kept:review-of-systems'))) problems.push(`${what}: still kept on the device after they were sent`);
+  if (errs.length) problems.push(`${what}, page errors: ${errs.join(' | ')}`);
+  await context.close();
+}
+
 // The bootstrap timed out (2026-11-19): shGame.v2() is false until an answer's reply, but the page wants the game layer
 // (shGame.live()), so Timmy's HP days and the Inbox read the game layer's calls (the snacks' HP, the idea board's notes).
 async function timedOut(browser){
@@ -508,11 +612,13 @@ async function timedOut(browser){
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  /* behind tools/ci/no-leaks.js's refusing proxy: a request still in its route when a page closes goes on to the network
+     (BUG-197: the mock check's question-health flush, 22 rows in Review of Systems on 2026-11-20) */
+  const browser = await noLeaks.launch(chromium);
   /* every context: a closing page's last requests skip routing, so tools/ci/no-leaks.js answers them in the page */
   const newContext = browser.newContext.bind(browser);
   browser.newContext = async o => { const c = await newContext(o); await noLeaks(c); return c; };
-  try { await run(browser, false); await Promise.all([run(browser, true), kept(browser), pings(browser, false), pings(browser, true), phase2(browser, false), phase2(browser, true), history(browser, false), history(browser, true), mock(browser, false), mock(browser, true), timedOut(browser)]); } finally { await browser.close(); server.close(); }
+  try { await run(browser, false); await Promise.all([run(browser, true), kept(browser), pings(browser, false), pings(browser, true), phase2(browser, false), phase2(browser, true), history(browser, false), history(browser, true), mock(browser, false), mock(browser, true), mockBurst(browser, false), mockBurst(browser, true), timedOut(browser)]); } finally { await browser.close(); server.close(); }
   if (problems.length) { console.log('✗', problems.join('\n✗ ')); process.exit(1); }
-  console.log('✓ the quiet spell: one line, nothing sent in the spell, the same ids, in order; a working database saves at once; answers kept on the device go from the next page; pings go together once a minute, and the changelog is read once; a card\'s class numbers, the analytics and the tenth answer take one call or none; the answer history is kept on the device and only what is newer is read; a mock\'s answers ride out a busy minute and its finish waits behind them; with the bootstrap timed out, Timmy\'s days and the Inbox read the game layer\'s calls');
+  console.log('✓ the quiet spell: one line, nothing sent in the spell, the same ids, in order; a working database saves at once; answers kept on the device go from the next page; pings go together once a minute, and the changelog is read once; a card\'s class numbers, the analytics and the tenth answer take one call or none; the answer history is kept on the device and only what is newer is read; a mock\'s answers ride out a busy minute and its finish waits behind them; a big mock\'s answers go six at a time, and the ones not sent yet are kept when the page is hidden; with the bootstrap timed out, Timmy\'s days and the Inbox read the game layer\'s calls');
 })();

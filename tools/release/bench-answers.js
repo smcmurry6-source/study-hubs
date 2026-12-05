@@ -118,7 +118,7 @@ function snapshot(X){
   const tables = {};
   for (const [t] of sql(`select relname from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and relname not like 'bench_%' order by 1`)) {
     const cols = sql(`select attname, format_type(atttypid, atttypmod) from pg_attribute where attrelid = 'public.${t}'::regclass and attnum > 0 and not attisdropped order by attnum`);
-    const sel = cols.filter(([n, ty]) => ty !== 'uuid' && !/^(created_at|updated_at|seen_at|bought_at|tried_at|loaded_at|v2_at|secret)$/.test(n)).map(([n]) => `t.${n}`)
+    const sel = cols.filter(([n, ty]) => ty !== 'uuid' && !/^(created_at|updated_at|seen_at|bought_at|tried_at|loaded_at|v2_at|noted_at|closed_at|secret)$/.test(n)).map(([n]) => `t.${n}`)
       .concat(cols.filter(([, ty]) => ty === 'uuid').map(([n]) => `(t.${n} is null)`)).join(', ') || "''";
     tables[t] = sql(`select count(*) || ' ' || coalesce(md5(string_agg(x, '|' order by x)), '') from (select (${sel})::text as x from public.${t} t) z`)[0][0];
   }

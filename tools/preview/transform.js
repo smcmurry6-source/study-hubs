@@ -18,6 +18,11 @@ const ROOT = path.resolve(__dirname, '../..');
 const PROD_HOST = 'thytmzsgymydbzcqdnix.supabase.co';
 const PROD_URL = 'https://' + PROD_HOST;
 const PROD_KEY = 'sb_publishable_6s_2KEdBVkEfEZH3qn8ouw_w7b8WcMS';
+/* the analytics database (study-hubs-2, since 2026-12-01: clicks and feature events; vault/reference/analytics-database.md):
+   production too, rewritten to the same fixture or staging host, so a preview's clicks land in its fixtures */
+const AN_HOST = 'cvqlahxphvexsjrrygjm.supabase.co';
+const AN_URL = 'https://' + AN_HOST;
+const AN_KEY = 'sb_publishable_R_TUtbycqGxrzI8XG2zu2g_JHkbd85F';
 const FIXTURE_HOST = 'fixtures.preview.invalid';
 const FIXTURE_URL = 'https://' + FIXTURE_HOST;
 const FIXTURE_KEY = 'sb_preview_fixture_not_a_key';
@@ -44,7 +49,7 @@ function options(o){
   o = Object.assign({ data: 'fixture', audio: { mode: 'local', included: [] } }, o || {});
   if (o.data === 'staging') {
     if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(o.stagingUrl || '')) throw new Error('staging data needs SH_STAGING_URL, e.g. https://<ref>.supabase.co (see RELEASE_TEST_PLAN.md)');
-    if (o.stagingUrl === PROD_URL) throw new Error('SH_STAGING_URL is the production project; a preview never talks to production');
+    if (o.stagingUrl === PROD_URL || o.stagingUrl === AN_URL) throw new Error('SH_STAGING_URL is a production project; a preview never talks to production');
     if (!/^sb_publishable_/.test(o.stagingKey || '')) throw new Error('staging data needs SH_STAGING_KEY (the staging project\'s publishable key, never a secret or service-role key)');
   } else if (o.data !== 'fixture') throw new Error(`unknown data mode "${o.data}" (fixture or staging)`);
   const g = gitInfo();
@@ -57,7 +62,9 @@ function target(o){ return o.data === 'staging' ? { url: o.stagingUrl, key: o.st
 
 function rewriteText(text, o){
   const t = target(o);
-  return text.split(PROD_URL).join(t.url).split(PROD_HOST).join(new URL(t.url).host).split(PROD_KEY).join(t.key);
+  const host = new URL(t.url).host;
+  return text.split(PROD_URL).join(t.url).split(PROD_HOST).join(host).split(PROD_KEY).join(t.key)
+    .split(AN_URL).join(t.url).split(AN_HOST).join(host).split(AN_KEY).join(t.key);
 }
 
 function csp(o){
@@ -168,6 +175,24 @@ function shopCatalog(){
   return rows.map(r => SHOP_COLS.map(k => k === 'wide' ? !!wide[r.id] : k === 'shelf' || k === 'gift' ? !!r[k] : k === 'rotates' ? (r.rotates == null ? true : r.rotates) : r[k] == null ? null : r[k]));
 }
 
+/* every hub on the engine's question ids, in its bank's order, and its exam dates: what the runtime makes a test
+   account's answer history from (BUG-107). The hub's page exports the same (SH_EXPORT.questions, .exams), but only on
+   that page, so until a hub had been opened the dashboard had no history to read and drew Timmy at 0 HP. */
+function hubFixtures(){
+  const out = {}, dir = path.join(ROOT, 'hubs');
+  let ids = [];
+  try { ids = fs.readdirSync(dir).filter(h => fs.existsSync(path.join(dir, h, 'content', 'questions.json'))).sort(); } catch (e) { return out; }
+  ids.forEach(h => {
+    try {
+      const qs = JSON.parse(fs.readFileSync(path.join(dir, h, 'content', 'questions.json'), 'utf8'));
+      let exams = [];
+      try { exams = (JSON.parse(fs.readFileSync(path.join(dir, h, 'content', 'core.json'), 'utf8')).exams || []).map(x => ({ date: x.date })); } catch (e) {}
+      out[h] = { q: qs.filter(q => q && q.id).map(q => q.id), exams };
+    } catch (e) {}
+  });
+  return out;
+}
+
 function runtime(o){
   const src = fs.readFileSync(path.join(__dirname, 'runtime', 'preview.js'), 'utf8');
   const personas = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'personas.json'), 'utf8'));
@@ -175,7 +200,7 @@ function runtime(o){
     label: o.label, ref: o.ref, sha: o.sha, builtAt: o.builtAt, data: o.data,
     fixtureHost: FIXTURE_HOST, stagingHost: o.data === 'staging' ? new URL(o.stagingUrl).host : null,
     liveSite: LIVE_SITE, audio: o.audio || { mode: 'local', included: [] }, personas: personas.personas, adminSecret: personas.adminSecret,
-    shop: { cols: SHOP_COLS, rows: shopCatalog() }
+    shop: { cols: SHOP_COLS, rows: shopCatalog() }, hubs: hubFixtures()
   };
   return `window.SH_PREVIEW_CONFIG = ${JSON.stringify(cfg)};\n` + src;
 }
@@ -186,5 +211,5 @@ function headersFile(){
 }
 function robotsTxt(){ return 'User-agent: *\nDisallow: /\n'; }
 
-module.exports = { ROOT, PROD_HOST, PROD_URL, PROD_KEY, FIXTURE_HOST, FIXTURE_URL, FIXTURE_KEY, LIVE_SITE, PREVIEW_DIR, ROBOTS, SITE_ENTRIES, PREVIEW_PAGES, inPreview,
+module.exports = { ROOT, PROD_HOST, PROD_URL, PROD_KEY, AN_HOST, AN_URL, AN_KEY, FIXTURE_HOST, FIXTURE_URL, FIXTURE_KEY, LIVE_SITE, PREVIEW_DIR, ROBOTS, SITE_ENTRIES, PREVIEW_PAGES, inPreview,
   options, rewriteText, transformHtml, transformFile, runtime, headersFile, robotsTxt, csp };

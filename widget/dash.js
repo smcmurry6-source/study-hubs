@@ -10,7 +10,7 @@
      handpiece rank, mastery medals, day streak and the week as dots. Ask Timmy (widget/ask.js) is "Ask me" in his house,
      or an "Ask the hub" button in #askSpot when he isn't there; on the dashboard he answers from every live hub;
    - the class: who is studying right now (the live count and a chip for each hub someone is in), then the board
-     (ranks or study streaks) with the top three on a podium; on the game layer a row opens that person's Timmy's place
+     (ranks or crowns on hand) with the top three on a podium; on the game layer a row opens that person's Timmy's place
      (visiting, phase 4);
    - the idea board (widget/ideas.js draws it in #ideas once the board's server is there), then past hubs: each
      finished exam's recap as a live infographic, with the closed hubs' open exam check-ins above it (a closed hub has
@@ -20,8 +20,8 @@
    The check-in, survey, name, luck and archive logic is the live dashboard's own, moved here unchanged.
 
    Its data is hubs.js (window.SH_DASH_DATA), where a hub is added, dated or archived.
-   The game layer's functions (migration_v54) are called as <name>_v2 with the older function as the fallback, so the
-   page still works on a database without them (a preview answers both from fixtures). */
+   The game layer's functions (migration_v54) are called as <name>_v2, with no fallback to the functions from before it
+   (they came out 2026-11-19 and 2026-11-21). */
 (function(){
   "use strict";
   if (window.shDash) return;
@@ -30,6 +30,9 @@
   var ROOT = C.root || "./", WIDGET = C.widget || (ROOT + "widget/");
   var SB_URL = "https://thytmzsgymydbzcqdnix.supabase.co";
   var SB_KEY = "sb_publishable_6s_2KEdBVkEfEZH3qn8ouw_w7b8WcMS";
+  /* the analytics database, study-hubs-2 (2026-12-01; vault/reference/analytics-database.md): the clicks and feature events */
+  var AN_URL = "https://cvqlahxphvexsjrrygjm.supabase.co";
+  var AN_KEY = "sb_publishable_R_TUtbycqGxrzI8XG2zu2g_JHkbd85F";
   var docEl = document.documentElement;
   docEl.classList.add("shx", "sh-dash");
 
@@ -203,6 +206,40 @@
       return { seen: seen, answered: answered, pct: pct, pctLabel: label, days: days, best: +s.bestStreak || 0 };
     }catch(e){ return null; }
   }
+  /* the ring's numbers from the server when this device holds none for a hub (a new or linked device, cleared storage, a
+     preview before a hub is opened): the page's one bootstrap asks for the open tab's hub (ringAsk), whose answers it
+     brings ([qid, time, right], as a hub's first load gets them) and every hub's mastery (questions tried, right on the
+     latest try). The answers give the numbers the hub will keep once it is opened on this device (SH_SYNC.merge in
+     widget/hub.js: tries, right, questions); another tab's hub has the mastery. Only the ring and its button read them:
+     the check-in, the streak and the week stay on what this device studied. */
+  var SRV = { ans: {}, mastery: {} };
+  function ringAsk(){
+    var h = HUBS.filter(function(x){ return x.id === selected; })[0];
+    return h && !readProgress(h) ? h.id : null;
+  }
+  function serverFill(data, hubId){
+    if (!data || typeof data !== "object") return;
+    if (hubId && Array.isArray(data.answers)) {
+      var qs = {}, tries = 0, right = 0;
+      data.answers.forEach(function(r){ if (!Array.isArray(r) || r.length < 3 || r[0] == null || r[0] === "") return; tries++; if (r[2] === 1 || r[2] === true) right++; qs[String(r[0])] = 1; });
+      if (tries) SRV.ans[hubId] = { seen: Object.keys(qs).length, answered: tries, pct: Math.round(right / tries * 100),
+        pctLabel: "right across " + num(tries) + (tries === 1 ? " answer" : " answers"), days: [], best: 0 };
+    }
+    if (Array.isArray(data.mastery)) data.mastery.forEach(function(m){
+      var n = m && +m.seen; if (!m || !m.hub || !(n > 0)) return;
+      SRV.mastery[m.hub] = { seen: n, answered: n, pct: Math.round(Math.min(n, +m.latest_correct || 0) / n * 100), pctLabel: "right on your latest try", days: [], best: 0 };
+    });
+  }
+  function ringProgress(hub){ return readProgress(hub) || SRV.ans[hub.id] || SRV.mastery[hub.id] || null; }
+  /* the bootstrap came in after the panel was drawn: only the ring and the button's words, not the whole panel */
+  function ringLate(){
+    var hub = HUBS.filter(function(x){ return x.id === selected; })[0], el = $("hubPanel"), old = el && q(".dx-ring", el);
+    if (!hub || !old || readProgress(hub) || !ringProgress(hub)) return;
+    var w = document.createElement("div"); w.innerHTML = ringHTML(hub);
+    var nu = w.firstChild; old.parentNode.replaceChild(nu, old);
+    var go = q(".dx-start", el); if (go && go.firstChild && go.firstChild.nodeType === 3) go.firstChild.nodeValue = "Continue studying";
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ var arc = q(".arc", nu); if (arc) arc.style.strokeDashoffset = arc.getAttribute("data-to"); }); });
+  }
   var LAST = (function(){ try{ return JSON.parse(ls("sh_dash_last") || "null"); }catch(e){ return null; } })();
   /* Daily drill (widget/drill.js) on this device: today's set is sh_drill_<hub>, questions due for review are in sh_srs_<hub> */
   function drillStatus(hub){
@@ -285,7 +322,7 @@
           "</div>" +
           '<div class="dx-classhead"><h3 id="boardH">Leaderboard</h3>' +
             '<span class="seg" role="group" aria-label="Leaderboard" id="boardSeg">' +
-              [["ranks", "Ranks"], ["streaks", "Study streaks"]].map(function(b, i){ return '<button type="button" data-board="' + b[0] + '" aria-pressed="' + (i === 0) + '">' + b[1] + "</button>"; }).join("") +
+              [["ranks", "Ranks"], ["crowns", "Crowns"], ["now", "Studying now"]].map(function(b, i){ return '<button type="button" data-board="' + b[0] + '" aria-pressed="' + (i === 0) + '">' + b[1] + "</button>"; }).join("") +
             "</span></div>" +
           '<p class="note" id="boardNote"></p>' +
           '<div id="board" aria-live="polite"><p class="note">Loading…</p></div>' +
@@ -333,7 +370,7 @@
 
   /* ---------- the hub tabs and the open hub's panel ---------- */
   function tabSub(o){
-    if (!o.exam) return (o.hub.exams || []).length ? "Exams finished" : "No exam date yet";
+    if (!o.exam) return lastExam(o.hub) ? "Exams finished" : o.hub.examNote || "No exam date yet";
     return (o.exam.label || "Exam") + " " + daysText(o.d);
   }
   function renderTabs(){
@@ -594,7 +631,7 @@
     }, (n || 0) * 450);
   }
   /* nobody walks while the room rests (off screen, mid-scroll, behind a window): they are just there, or gone */
-  function roomResting(){ var n = $("now"); return !!n && (n.classList.contains("is-rest") || n.classList.contains("is-away")); }
+  function roomResting(){ var n = $("now"); return !!n && n.classList.contains("is-away"); }
   function arrive(p, i, quiet, n){
     function sit(){
       var el = seatEl(i); if (!rm || rm.at[p.key] !== i || !el) return;
@@ -650,7 +687,7 @@
   /* your progress in the open hub, as a ring */
   var RING = 2 * Math.PI * 34;
   function ringHTML(hub){
-    var p = readProgress(hub), pct = p ? p.pct : 0;
+    var p = ringProgress(hub), pct = p ? p.pct : 0;
     return '<div class="dx-ring" role="img" aria-label="' + (p ? pct + "% " + esc(p.pctLabel) + ", " + num(p.seen) + " questions tried" : "No questions tried in this hub yet") + '">' +
       '<span class="dx-ring-dial"><svg viewBox="0 0 80 80" aria-hidden="true" focusable="false"><circle class="trk" cx="40" cy="40" r="34"/>' +
         '<circle class="arc" cx="40" cy="40" r="34" stroke-dasharray="' + RING.toFixed(1) + '" stroke-dashoffset="' + RING.toFixed(1) + '" data-to="' + (RING * (1 - pct / 100)).toFixed(1) + '"/></svg>' +
@@ -762,6 +799,13 @@
     box._ends = ends; ends();
   }
   window.addEventListener("resize", function(){ qa("[data-news]").forEach(function(b){ if (b._ends) b._ends(); }); });
+  /* the exam-eve boss (widget/eggs.js, migration_v97): the day before an exam, a line under the live count, from the dates
+     alone (nothing is asked of the database here). Gone with the boss switch off (Focus mode turns it off) */
+  function eveHTML(x, d){
+    if (!x || d !== 1 || x.eveBoss === false || ls("sh_pref_boss") === "off") return "";
+    var h = 0; try { h = +new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "2-digit", hourCycle: "h23" }).format(new Date()); } catch (e) {}
+    return '<p class="dx-eve"><b>' + (h >= 15 ? "Now until midnight:" : "Tonight, 3 pm to midnight:") + "</b> the class fights the Midnight Plaque. Every right answer in this hub hits it.</p>";
+  }
   function checkinButtonsHTML(hub){
     return pastExams(hub, false).map(function(x){
       return '<button type="button" class="btn dx-checkin" data-checkin="' + esc(hub.id) + '" data-exam="' + esc(x.date) + '">' + icon("comment", 18) + "Check in on " + esc(x.name || hub.title) + "</button>";
@@ -769,7 +813,10 @@
   }
   function renderPanel(){
     var hub = HUBS.filter(function(h){ return h.id === selected; })[0], el = $("hubPanel"); if (!hub) return;
-    var x = nextExam(hub), d = x ? daysUntil(x.date) : null, cls = CLASSES[hub.cls] || {}, p = readProgress(hub);
+    var x = nextExam(hub), d = x ? daysUntil(x.date) : null, cls = CLASSES[hub.cls] || {}, p = ringProgress(hub);
+    /* a hub whose exam has no date yet (hubs.js: "exams": [] and an examNote, boards' "INBDE ~Aug 2028"; T-09): the card
+       reads the note where the countdown would be, and the dates alone never archive it (widget/archive.js) */
+    var note = !x && !lastExam(hub) && hub.examNote ? hub.examNote : "";
     var others = (hub.exams || []).filter(function(e){ return e !== x && e.date; });
     var opened = LAST && LAST.id === hub.id ? relDay(new Date(LAST.t)) : null, checks = checkinButtonsHTML(hub);
     el.className = "dx-hub tinted"; el.setAttribute("style", tintVars(hub.id));
@@ -783,10 +830,11 @@
             '<h3 class="dx-title">' + esc(x ? x.name : hub.title) + "</h3>" +
             '<div class="dx-countrow">' +
               (x ? '<p class="dx-count"><b class="num flap" data-flap="' + (d === 0 ? "Today" : d) + '">' + (d === 0 ? "Today" : d) + "</b>" + (d === 0 ? "" : " <span>" + (d === 1 ? "day to go" : "days to go") + "</span>") + "</p>"
+                 : note ? '<p class="dx-count dx-count-note"><b>' + esc(note) + "</b> <span>Dates aren't announced yet</span></p>"
                  : '<p class="dx-count dx-count-none"><span>' + esc(opened ? "You last opened this " + opened : "No exam ahead in this hub") + "</span></p>") +
               trackHTML(hub, x, d) +
             "</div>" +
-            '<p class="dx-livehub" id="hubLive">' + liveLine(hub) + "</p>" +
+            '<p class="dx-livehub" id="hubLive">' + liveLine(hub) + "</p>" + eveHTML(x, d) +
             /* the hub's other exams, under the countdown (they were on the card under the stage until 2026-11-19) */
             (others.length ? '<ul class="dx-exams">' + others.map(function(e){ var dd = daysUntil(e.date); return "<li><b>" + esc(e.label || "Exam") + "</b> " + esc(shortDate(e.date)) + " · " + (dd < 0 ? "done" : esc(daysText(dd))) + "</li>"; }).join("") + "</ul>" : "") +
           "</div>" +
@@ -1362,6 +1410,33 @@
     return { el: d, close: close };
   }
   var nameSb = null;
+  /* The server keeps one name for linked devices (they share an id); this device keeps a copy (sh_display_name). The
+     same as a hub's (widget/v3.js): a name picked here is marked unsaved until the server answers, so a page that loads
+     before it's saved sends it again; otherwise a name changed on a linked device comes in with the bootstrap and this
+     device takes it (nameFromServer). */
+  var NAME_UNSAVED = "sh_name_unsaved";
+  function sendName(v){
+    lsSet(NAME_UNSAVED, v);
+    if (!nameSb) return;
+    function answered(){ if (ls(NAME_UNSAVED) === v) lsSet(NAME_UNSAVED, null); }
+    function old(){ nameSb.rpc("set_display_name", { p_visitor: VISITOR, p_name: v }).then(function(r){ if (r && (!r.error || (r.status >= 400 && r.status < 500))) answered(); }, function(){}); }
+    /* the first name chosen pays 500 XP and crowns (set_display_name_v2, migration_v68); the old call when it isn't there */
+    dashPrize(nameSb, "set_display_name_v2", { p_visitor: VISITOR, p_name: v }, "name").then(function(r){ if (!r || r.missing) old(); else answered(); });
+  }
+  /* the bootstrap's display_name, asked with this device's name `asked`: take it when this device has a name of its own
+     that differs, unless this device's rename is still unsaved (sent again) or newer than the ask. When it is the random
+     one (`custom` false, the bootstrap's name_custom, migration_v94: the linked device went back to a random name), drop
+     this device's copy and show the random one. */
+  function nameFromServer(server, asked, custom){
+    server = String(server || "").trim().slice(0, 24);
+    if (!server || !localName || localName !== (asked || "")) return;
+    var unsaved = ls(NAME_UNSAVED);
+    if (unsaved === localName && server !== localName) { sendName(localName); return; }
+    if (unsaved !== null) lsSet(NAME_UNSAVED, null);
+    if (custom === false) { localName = ""; randomName = server; lsSet("sh_display_name", null); paintName(); nameChanged(); return; }
+    if (server === localName) return;
+    localName = server; lsSet("sh_display_name", server); paintName(); nameChanged();
+  }
   function paintName(){
     var name = localName || randomName;
     $("youName").innerHTML = (name ? "<b>" + esc(name) + "</b>" : "<b>No name yet</b>") +
@@ -1381,7 +1456,7 @@
   function openNameEditor(){
     surveyVisitor();
     var dlg = dialog("nameH",
-      '<h2 id="nameH">Your name</h2><p class="note">This is how classmates see you on the leaderboards, streak boards and ranks, in every hub.' +
+      '<h2 id="nameH">Your name</h2><p class="note">This is how classmates see you on the leaderboards, streak boards and ranks, in every hub. A name you picked also shows under Studying now while you have a hub open; a random one doesn’t.' +
       (!localName && randomName ? " Right now you have a random one: <b>" + esc(randomName) + "</b>." : "") + "</p>" +
       '<form class="dx-nameform"><input type="text" maxlength="24" autocomplete="nickname" enterkeyhint="done" aria-label="Your name" placeholder="Pick a name" value="' + esc(localName) + '"><button class="btn btn-primary" type="submit">Save</button></form>' +
       '<p class="note dx-namemsg" aria-live="polite"></p>' +
@@ -1392,7 +1467,7 @@
     d.addEventListener("click", function(e){
       if (e.target.closest("[data-namelink]")) { dlg.close(); openLink($("greetLink") || $("greetEdit"), "name"); return; }
       if (!e.target.closest(".dx-namereset")) return;
-      localName = ""; lsSet("sh_display_name", null); track("name:reset"); nameChanged();
+      localName = ""; lsSet("sh_display_name", null); lsSet(NAME_UNSAVED, null); track("name:reset"); nameChanged();
       if (nameSb) nameSb.rpc("clear_display_name", { p_visitor: VISITOR }).then(function(r){ if (r && r.data){ randomName = r.data; paintName(); } }, function(){});
       paintName(); dlg.close();
     });
@@ -1400,8 +1475,7 @@
       e.preventDefault();
       var v = input.value.trim().slice(0, 24);
       if (!v){ msg.textContent = "Type a name first."; input.focus(); return; }
-      /* the first name chosen pays 500 XP and crowns (set_display_name_v2, migration_v68); the old call when it isn't there */
-      if (nameSb) dashPrize(nameSb, "set_display_name_v2", { p_visitor: VISITOR, p_name: v }, "name").then(function(r){ if (!r || r.missing) nameSb.rpc("set_display_name", { p_visitor: VISITOR, p_name: v }).then(function(){}, function(){}); });
+      sendName(v);
       track("name:set");
       localName = v; lsSet("sh_display_name", v); paintName(); nameChanged();
       /* another, unlinked device already uses this name: ask whether it's theirs (widget/linkask.js) */
@@ -1426,7 +1500,7 @@
   var EXTRAS = [
     ["sh_pref_pet", "Timmy Tooth", "Your cartoon tooth buddy: ask him about the notes. Right answers and study streaks keep him healthy. Off, an Ask button takes his place.", [["on", "Everywhere"], ["dash", "Dashboard only"], ["off", "Off"]]],
     ["sh_pref_eggs", "Hidden secrets", "Holidays, magic words and the other easter eggs. Clues are in each hub's trophy case."],
-    ["sh_pref_boss", "Plaque bosses", "A boss the whole class fights with right answers when 5+ people are online."],
+    ["sh_pref_boss", "Plaque bosses", "A boss the whole class fights with right answers when 5+ people are online, and the Midnight Plaque on an exam's eve, 3 pm to midnight."],
     ["sh_pref_fairy", "Tooth Fairy", "Flies across the page now and then. Catch her for the fairy board."],
     ["sh_pref_probe", "Golden Probe", "One question a day is golden. First to get it right wins."],
     ["sh_pref_nuke", "Tactical nukes", "100 right in a row unlocks a strike. Mine only: you won't see classmates' strikes.", [["on", "On"], ["mine", "Mine only"], ["off", "Off"]]],
@@ -1668,6 +1742,7 @@
     var woke = function(){
       ["scroll", "pointerdown", "keydown", "touchstart"].forEach(function(n){ window.removeEventListener(n, woke, true); });
       PLACE.wake = true; if (q("#petHome .shpet-scene")) placeLoad();
+      weekWake();
     };
     ["scroll", "pointerdown", "keydown", "touchstart"].forEach(function(n){ window.addEventListener(n, woke, { capture: true, passive: true }); });
   }
@@ -1687,14 +1762,20 @@
     var sh = SHOP.shop, bal = sh && sh.wallet ? sh.wallet.balance : null;
     if (bal == null) { el.hidden = true; return; }
     var dot = ls("sh_shop_dot") === ctDay(), had = el.contains(document.activeElement);
+    /* the shop says "sh:shop" after every read, so most say nothing new: the row is drawn again only when it changes
+       (each drawing lays out the whole page behind an open shop) */
+    var key = bal + "|" + dot; if (!el.hidden && SHOP.drawn === key && SHOP.drawnIn === el) return;
+    SHOP.drawn = key; SHOP.drawnIn = el;
     el.innerHTML = '<p class="dx-coinnum"><svg viewBox="0 0 24 24" width="22" height="22" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">' + SHOP_COIN + '</svg><span class="dx-cointx"><b class="num">' + num(bal) + "</b><span>Shiny Gold Crowns</span></span></p>" +
       '<span class="dx-walletbtns"><button type="button" class="btn dx-collbtn" data-dash="collections">Collections</button>' +
       '<button type="button" class="btn dx-shopbtn" data-dash="shop">Timmy’s shop' + (dot ? '<i class="dx-dot dx-shopdot" aria-hidden="true"></i><span class="sr"> (a rare costume came in)</span>' : "") + "</button></span>";
     el.hidden = false;
     var btn = q(".dx-shopbtn", el); btn.addEventListener("click", openShop);
     q(".dx-collbtn", el).addEventListener("click", openCollections);
-    /* a purchase redraws the row while the shop is open: the shop hands focus back to this button when it closes */
-    if (had || SHOP.open) btn.focus({ preventScroll: true });
+    /* a purchase redraws the row while the shop is open: the shop hands focus back to this button when it closes
+       (openShop's onClose), so it isn't focused here behind the shop, where it can't take focus anyway and asking made the
+       browser lay out the whole page (about 200 ms on a slowed phone, 2026-11-24) */
+    if (had && !SHOP.open) btn.focus({ preventScroll: true });
   }
   /* Collections (migration_v75): every holiday set, year-round collection and rare costume with what you have of each,
      drawn by Timmy's place (widget/place.js) over itself; closing it comes back here */
@@ -1703,6 +1784,13 @@
     placeLoad().then(function(){ if (!window.shPlace) throw new Error("no place"); window.shPlace.open({ collections: true, onClose: back }); })
       .then(null, function(){ toast("Your collections didn't open. Try again in a moment.", "err"); });
   }
+  /* the weekly pennants: Timmy's place opens on them (widget/place.js); closing it comes back here */
+  function openPennants(){
+    var back = function(){ var b = q('[data-dash="pennants"]'); if (b) b.focus({ preventScroll: true }); };
+    placeLoad().then(function(){ if (!window.shPlace) throw new Error("no place"); window.shPlace.open({ pennants: true, onClose: back }); })
+      .then(null, function(){ toast("Your pennants didn't open. Try again in a moment.", "err"); });
+  }
+  document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest('[data-dash="pennants"]'); if (b) { weekWake(); openPennants(); } });
   function openShop(){
     loadScriptOnce(WIDGET + "shop.js").then(function(){
       if (!window.shShop) throw new Error("no shop");
@@ -1823,6 +1911,25 @@
     HUBS.concat(ARCHIVED_HUBS).forEach(function(h){ var p = readProgress(h); if (p) p.days.forEach(function(d){ by[d] = by[d] || { a: 0, c: 0 }; }); });
     return by;
   }
+  /* the weekly pennant (idea board #6, migration_v98): 100 questions from Monday to Sunday, in any hub, and Timmy gets that
+     week's pennant. Where it stands is widget/pet.js's (shPet.week: his days from the bootstrap and this device), drawn with
+     window.SH_PENNANT (in this page's bundle, hub-art.js); the class count and the pennants earned come from the server,
+     asked once the page is first scrolled or tapped (weekWake), at most every 30 minutes. A tap opens Timmy's place. */
+  var weekWoke = false;
+  function pennantStat(){
+    var P = window.shPet, K = window.SH_PENNANT; if (!P || !P.week || !K || focusOn()) return "";
+    var w = P.week(weekWoke), got = w.done, d = K.design(w.week), n = Math.min(w.n, 999);
+    var all = w.pennants.length, what = got ? "This week’s is yours: " + num(n) + " questions since Monday" :
+      w.n >= w.goal ? "Your pennant is on its way" : (d ? d.name + "’s pennant" : "This week’s pennant") + ", " + Math.max(0, w.goal - w.n) + " to go by Sunday";
+    return '<li class="dx-stat s-pennant' + (got ? " is-got" : "") + '"><button type="button" data-dash="pennants">' + K.svg(w.week, 46, { dim: !got }) +
+      "<span>" + (got ? '<b class="num">' + num(all) + "</b> " + (all === 1 ? "pennant" : "pennants") : '<b class="num">' + num(Math.min(n, w.goal)) + "</b> of " + w.goal) + "<small>" + esc(what) + "</small>" +
+      (w.cls ? '<small class="dx-pclass">' + num(w.cls) + " in the class have theirs this week</small>" : "") + "</span></button></li>";
+  }
+  function weekWake(){
+    if (weekWoke) return; weekWoke = true;
+    if (window.shPet && window.shPet.week) window.shPet.week(true);
+  }
+  document.addEventListener("sh:week", function(){ if ($("youStats")) renderYouStats(); });
   function renderYouStats(){
     var by = weekBy || localDays(), today = dayStart(new Date()), keys = [], a7 = 0, c7 = 0;
     for (var i = 0; i < 60; i++){ var d = new Date(today); d.setDate(d.getDate() - i); keys.push(ymd(d)); }
@@ -1838,7 +1945,8 @@
         dots + '<span class="sr">You studied on ' + on7 + " of the last 7 days.</span></li>" +
       (weekSource === "server" ? '<li class="dx-stat s-week"><span><b class="num">' + num(a7) + "</b> " + (a7 === 1 ? "answer" : "answers") + "<small>This week" + (a7 ? ", " + pct7 + "% right" : "") + "</small></span>" +
         /* how many of the week's answers were right, as a ring */
-        (a7 ? '<span class="dx-wring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="t"/><circle cx="22" cy="22" r="18" class="v" pathLength="100" stroke-dasharray="' + pct7 + ' 100" transform="rotate(-90 22 22)"/></svg><b class="num">' + pct7 + "</b></span>" : "") + "</li>" : "");
+        (a7 ? '<span class="dx-wring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="t"/><circle cx="22" cy="22" r="18" class="v" pathLength="100" stroke-dasharray="' + pct7 + ' 100" transform="rotate(-90 22 22)"/></svg><b class="num">' + pct7 + "</b></span>" : "") + "</li>" : "") +
+      pennantStat();
     var m = $("dxStreak");
     /* read out in full whatever the bar has room to show (the words fold away on a phone) */
     m.innerHTML = '<span class="sr">Your study streak: ' + streak + (streak === 1 ? " day" : " days") + '</span><span class="dx-seen" aria-hidden="true">' + flame(streak) + '<b class="num">' + streak + '</b><span class="dx-fold">' + (streak === 1 ? "day" : "days") + "</span></span>";
@@ -1875,13 +1983,18 @@
   function dashboardBootstrap(sb){
     var boot = { data: null, ready: Promise.resolve(null), linkName: localName || "" };
     if (!sb || !VISITOR) { window.shBootstrap = boot; return boot; }
+    var ask = ringAsk();   /* the open hub, when this device has nothing of it: its answers and the mastery for the ring */
     try {
       boot.ready = rpc2(sb, "get_widget_bootstrap", {
-        p_visitor: VISITOR, p_hub: null, p_cavity_week: null, p_episode: null, p_include_pins: false, p_dashboard: true,
+        p_visitor: VISITOR, p_hub: ask, p_cavity_week: null, p_episode: null, p_include_pins: false, p_dashboard: true,
         p_luck_hub: luckFor ? luckFor.hub : null, p_luck_date: luckFor ? luckFor.date : null, p_link_name: boot.linkName || null
       }).then(function(r){
         if (!r || r.error || !r.data || typeof r.data !== "object") return null;
-        boot.data = r.data; return boot.data;
+        boot.data = r.data;
+        /* first, so Timmy's hello and the "you" card already have a name changed on a linked device */
+        try { nameFromServer(r.data.display_name, boot.linkName, r.data.name_custom); } catch (e) {}
+        if (ask) try { serverFill(r.data, ask); ringLate(); } catch (e) {}
+        return boot.data;
       }, function(){ return null; });
     } catch (e) {}
     window.shBootstrap = boot;
@@ -1899,11 +2012,13 @@
     panel.addEventListener("focusin", open); panel.addEventListener("pointerdown", open);
   }
 
-  /* ---------- the class board: ranks or study streaks (one at a time), the top three on a podium ---------- */
+  /* ---------- the class board: ranks, crowns on hand or Studying now (one at a time), the top three on a podium. Crowns
+     (migration_v99, Sam, 2026-11-22: "Replace study streaks with crowns balance") took the Study streaks tab's place ---------- */
   var boardSb = null, boardNow = "ranks", boardOpen = false;
   var BOARD_NOTE = {
     ranks: "XP from every hub: 10 for a new question right, 2 for a repeat, 1 for trying, 20 per day studied. Every rank has levels I, II and III.",
-    streaks: "Days in a row with at least one answer."
+    crowns: "Shiny Gold Crowns on hand: everything earned, minus what was spent in Timmy’s shop. Worked out every few minutes; yours is always up to date.",
+    now: "Classmates with a hub open right now, under the names they chose for the boards. Tap one to visit their Timmy. You show here too while you study, if you’ve picked a name."
   };
   function rankMini(r){ return window.shRanks && r.tier != null ? jMini(r, r.level) : ""; }
   /* a row's name with its mastery medals (`flair`). On a row with a visit key the name is the button that visits that
@@ -1934,36 +2049,109 @@
      hidden from screen readers; a tap on a winner's Timmy is a tap on their name's button under the stage (visiting) */
   function stageSvg(w, rows, fits){
     var S = CA.stage, h = w < 480 ? 262 : 300, fl = h - 44, cx = w / 2, k = w < 480 ? .74 : 1, pw = Math.min(150, w * .3), gap = Math.min(170, w * .31);
-    var s = S.stage({ w: w, h: h }), fla = (A.flame || {})[5] || (A.flame || {})[3] || "";
+    /* with the kit's fx() (class.js from 2026-11-22) the set is two stills, its backdrop and the rest in front, with what
+       moves drawn between them and over them (stageFx); an older class.js draws it as one picture that moves inside */
+    var fx = S.fx ? S.fx({ w: w, h: h }) : null, crown = "", fla = (A.flame || {})[5] || (A.flame || {})[3] || "";
+    var s = fx ? S.stage({ w: w, h: h, fx: false, part: "front" }) : S.stage({ w: w, h: h });
     if (w > 560) [-1, 1].forEach(function(d){ s += S.G(cx + d * (gap + pw / 2 + 44), fl + 8, 1, S.torch(74) + '<svg x="-20" y="-108" width="40" height="48" viewBox="0 0 40 48" overflow="visible">' + fla + "</svg>"); });
     [{ p: 2, x: cx - gap, h: 74 * k, tw: 68 * k }, { p: 1, x: cx, h: 108 * k, tw: 82 * k }, { p: 3, x: cx + gap, h: 54 * k, tw: 64 * k }].forEach(function(b){
       var th = b.tw * 1.31, top = fl + 10 - b.h;
       s += S.G(b.x, fl + 10, 1, S.pedestal(b.p, pw, b.h));
       if (window.shPet && window.shPet.art && rows[b.p - 1]) s += '<g class="st-win st-win' + b.p + (visitKey(rows[b.p - 1]) ? " can-visit" : "") + '" data-p="' + b.p + '"><svg x="' + (b.x - b.tw / 2).toFixed(1) + '" y="' + (top - th * (256 / 262) + 2).toFixed(1) + '" width="' + b.tw.toFixed(1) + '" height="' + th.toFixed(1) +
         '" viewBox="0 -30 200 262" overflow="visible">' + timmyArt(fits[b.p - 1] || "", "happy") + "</svg></g>";
-      if (b.p === 1) s += '<g class="st-crown">' + S.G(b.x, top - th - 6, .78 * k, S.crown()) + "</g>" + S.spark(b.x - 62 * k, top - 52, 7) + S.spark(b.x + 66 * k, top - 76, 9) + S.spark(b.x + 52 * k, top - 12, 5, "#fff");
+      if (b.p !== 1) return;
+      /* first place's crown bobs: over the set with the confetti when the set is a still */
+      if (fx) crown = { k: "crown", x: b.x, y: top - th - 6, d: 0, b: Math.ceil(64 * .78 * k) + 4, svg: S.G(0, 0, .78 * k, S.crown()) };
+      else s += '<g class="st-crown">' + S.G(b.x, top - th - 6, .78 * k, S.crown()) + "</g>";
+      s += S.spark(b.x - 62 * k, top - 52, 7) + S.spark(b.x + 66 * k, top - 76, 9) + S.spark(b.x + 52 * k, top - 12, 5, "#fff");
     });
-    s += '<g class="st-confetti">' + S.confetti({ w: w, h: h }) + "</g>";
-    return '<svg class="dx-set" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" aria-hidden="true" focusable="false">' + s + "</svg>";
+    var svg = function(cls, body){ return '<svg class="' + cls + '" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" aria-hidden="true" focusable="false">' + body + "</svg>"; };
+    if (!fx) return svg("dx-set", s + '<g class="st-confetti">' + S.confetti({ w: w, h: h }) + "</g>");
+    var tw = fx.pieces.filter(function(p){ return p.k === "tw"; }), top = [crown].concat(fx.pieces.filter(function(p){ return p.k !== "tw"; }));
+    return '<div class="dx-setbox">' + svg("dx-set", S.stage({ w: w, h: h, fx: false, part: "back" })) +
+      svg("dx-setlights", fx.lights) + stageFx(tw, w, h) + svg("dx-set dx-setfront", s) + stageFx(top, w, h) + "</div>";
+  }
+  /* What moves on the stage is drawn between and over its two stills (Sam, 2026-11-22: "I also hate that animations
+     pause"): the lights' beams as one picture that pulses, and each sparkle, piece of confetti and the crown as its own
+     small box that twinkles, falls or bobs. A box that moves or fades is moved by the browser's compositor, so the set is
+     drawn once and never again while they move, and nothing needs to stop while the page scrolls
+     (vault/reference/motion-cost.md). */
+  function stageFx(pieces, w, h){
+    var pct = function(v, of){ return (v / of * 100).toFixed(2) + "%"; };
+    return '<div class="dx-setfx" aria-hidden="true">' + pieces.filter(Boolean).map(function(p){
+      var b = p.b;
+      return '<i class="st-' + p.k + '" style="left:' + pct(p.x - b / 2, w) + ";top:" + pct(p.y - b / 2, h) + ";width:" + pct(b, w) + ";height:" + pct(b, h) + ";animation-delay:" + p.d + 's">' +
+        '<svg viewBox="' + (-b / 2) + " " + (-b / 2) + " " + b + " " + b + '" width="100%" height="100%" focusable="false">' + p.svg + "</svg></i>";
+    }).join("") + "</div>";
   }
   function boardMsg(msg){ boardData = null; $("visitRand").hidden = true; $("board").innerHTML = '<p class="note">' + esc(msg || "Couldn't reach the class data just now. Reload to try again.") + "</p>"; }
   var boardData = null;      /* the board as last loaded: { which, rows, fits } (painted again when the page's width changes) */
   function paintBoard(){
     var d = boardData, R = window.shRanks; if (!d || d.which !== boardNow) return;
+    if (d.which === "now") { paintNowBoard(d); return; }
     var rows = d.rows, ranks = d.which === "ranks", pod = rows.length >= 3, rest = pod ? rows.slice(3) : rows, w = Math.round($("board").clientWidth);
-    var first = Math.max(1, ranks ? +rows[0].xp || 0 : +rows[0].streak || 0);
+    var first = Math.max(1, ranks ? +rows[0].xp || 0 : +rows[0].crowns || 0), lv = function(r){ return jName(r, r.level || R.levelFor(r.xp)); };
     var set = pod && CA && CA.stage && w >= 240 ? stageSvg(w, rows, d.fits || []) : "";
     $("board").innerHTML = '<div class="dx-arena' + (set ? " has-set" : "") + (still() ? " is-still" : "") + '" data-w="' + w + '">' + set +
       (pod ? (ranks ? podiumHTML(rows, function(r){ return jArt(r, 72, { animate: false, level: r.level || R.levelFor(r.xp) }); }, function(r){ return num(r.xp) + "<small>XP</small>"; }, function(r){ return jName(r, r.level || R.levelFor(r.xp)); })
-        : podiumHTML(rows, function(r){ return flame(r.streak); }, function(r){ return r.streak + "<small>" + (r.streak === 1 ? "day" : "days") + "</small>"; })) : "") +
+        : podiumHTML(rows, function(){ return coinSvg(40); }, function(r){ return num(r.crowns) + "<small>crowns</small>"; }, lv)) : "") +
       (rest.length ? '<ol class="dx-board"' + (pod ? ' start="4"' : "") + ">" + rest.map(function(r, i){
         return ranks ? rowHTML(r, r.rnk, jName(r, r.level || R.levelFor(r.xp)), num(r.xp), "XP", (+r.xp || 0) / first)
-          : rowHTML(r, i + (pod ? 4 : 1), "", r.streak, r.streak === 1 ? "day" : "days", (+r.streak || 0) / first);
+          : rowHTML(r, r.rnk, lv(r), num(r.crowns), coinSvg(16) + '<span class="sr"> crowns</span>', (+r.crowns || 0) / first);   /* a coin, not the word: a phone's row keeps the whole name */
       }).join("") + "</ol>" : "") + "</div>";
     lifeStage();
     if (d.say) visitSay(d.say.key, d.say.msg, true);
     $("visitRand").hidden = !visitList().length; visitEarn();
   }
+  /* ---------- Studying now (migration_v99, the idea board's "Drip for Timmy"): who has a hub open this minute, to visit.
+     get_studying_now gives the people with a ping in the last 3 minutes, in any hub, who show on the boards under a name
+     they chose: each one's name, visit key, rank and medals and nothing else (never a hub, a time or an id), and how many
+     others are studying, as a number. A row is a board row: a tap visits, and the place's arrows go through the list
+     ("Place 2 of 5 studying now"). Asked when the tab opens, and again each minute while it is shown and nobody is on it. */
+  var nowT = 0;
+  function nowOf(p){
+    if (!p || typeof p !== "object" || typeof p.name !== "string" || !p.name || !VISIT_RE.test(p.visit || "")) return null;
+    var rk = p.rank && typeof p.rank === "object" ? p.rank : {};
+    return { display_name: p.name, visit: p.visit, journey: +rk.journey || 0, tier: +rk.tier || 0, level: +rk.level || 1, flair: typeof p.flair === "string" ? p.flair : "" };
+  }
+  function nowRow(r){
+    return "<li" + visitAttr(r) + '><span class="rk" aria-hidden="true"><i class="dx-pulse"></i></span><span class="nm">' + rankMini(r) + nameFlair(r) + "</span>" +
+      '<span class="lvl">' + esc(jName(r, r.level || 1)) + '</span><span class="val dx-nowgo" aria-hidden="true">Visit</span></li>';
+  }
+  function nPeople(n){ return n === 1 ? "1 person is" : num(n) + " people are"; }
+  function paintNowBoard(d){
+    var rows = d.rows, more = Math.max(0, d.others - rows.length);
+    $("board").innerHTML = '<div class="dx-arena dx-nowarena">' + (rows.length ? '<ul class="dx-board dx-nowlist">' + rows.map(nowRow).join("") + "</ul>" +
+        (more ? '<p class="dx-nowmore">And ' + (more === 1 ? "1 more person" : num(more) + " more people") + " without a name on the boards.</p>" : "")
+      : '<p class="dx-nowmore">' + (d.others ? nPeople(d.others) + " studying right now, none of them under a name on the boards." : "Nobody else is studying right now. Check back in a bit.") + "</p>") + "</div>";
+    if (d.say) visitSay(d.say.key, d.say.msg, true);
+    $("visitRand").hidden = !visitList().length; visitEarn();
+  }
+  /* a tab whose function the server doesn't have yet (before migration_v99) hides itself, and the board goes back to Ranks */
+  function tabGone(which){
+    if (which === "now") clearInterval(nowT);
+    var b = q('[data-board="' + which + '"]', $("boardSeg")); if (b) b.hidden = true;
+    if (boardNow === which) { boardNow = "ranks"; qa("[data-board]", $("boardSeg")).forEach(function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-board") === "ranks")); }); drawBoard(); }
+  }
+  function drawNow(sb){
+    sb.rpc("get_studying_now", { p_visitor: VISITOR || null }).then(function(res){
+      if (boardNow !== "now") return;
+      var e = res && res.error;
+      if (e && (e.code === "PGRST202" || e.code === "42883" || res.status === 404 || /could not find the function/i.test(e.message || ""))) { tabGone("now"); return; }
+      var dd = res && !e ? res.data : null;
+      if (!dd || typeof dd !== "object" || Array.isArray(dd)) { boardMsg(); return; }
+      var rows = (Array.isArray(dd.people) ? dd.people : []).map(nowOf).filter(Boolean);
+      boardData = { which: "now", rows: rows, fits: [], others: Math.max(0, Math.floor(+dd.others || 0)) }; paintBoard();
+      jNeed(rows, function(){ if (boardData && boardData.rows === rows) paintBoard(); });
+    }, function(){ if (boardNow === "now") boardMsg(); });
+    clearInterval(nowT);
+    nowT = setInterval(function(){
+      if (boardNow !== "now") { clearInterval(nowT); return; }
+      if (document.hidden || visiting || $("board").contains(document.activeElement) || q("dialog[open]")) return;
+      drawNow(sb);
+    }, 60000);
+  }
+
   /* what the top three's Timmys wear: each one's place says (get_place, migration_v54), through the visit key on their
      row. A place that can't be read gives a plain Timmy. The answer is kept
      for a visit (getPlace), so a tap on one of the top three doesn't ask again. */
@@ -2045,7 +2233,7 @@
   function visitNav(key){
     var rows = visitList(), keys = rows.map(visitKey), at = keys.indexOf(key), R = window.shRanks;
     if (at < 0) return null;
-    return { at: at, keys: keys,
+    return { at: at, keys: keys, what: boardData && boardData.which === "now" ? "studying now" : "",
       list: rows.map(function(r){ return { name: String(r.display_name == null ? "" : r.display_name), rank: { journey: +r.journey || 0, tier: +r.tier || 0, level: +r.level || (R && R.levelFor ? R.levelFor(r.xp) : 1) } }; }),
       load: function(i){ return keys[i] ? placeTop(keys[i]) : Promise.reject(new Error("key")); } };
   }
@@ -2068,7 +2256,7 @@
     }
     Promise.all([placeTop(key), placeLoad()]).then(function(a){
       if (!a[0] || !window.shPlace) { fail(); return; }
-      done(); window.shPlace.open({ place: a[0], onClose: back, nav: nav ? { at: nav.at, list: nav.list, load: nav.load } : null });
+      done(); window.shPlace.open({ place: a[0], onClose: back, nav: nav ? { at: nav.at, list: nav.list, load: nav.load, what: nav.what } : null });
       visitPaid(key);
     }, fail);
   }
@@ -2141,16 +2329,18 @@
         var me = rows.filter(function(r){ return r.is_me; })[0];
         jNeed(rows, function(){ if (boardData && boardData.rows === rows) paintBoard(); });
       }, function(){ if (boardNow === which) boardMsg(); });
-    } else if (which === "streaks") {
-      rpc2(sb, "get_leaderboard", { p_limit: 8 }).then(function(res){
+    } else if (which === "crowns") {
+      rpc2(sb, "get_crowns_board", { p_visitor: VISITOR || null, p_limit: 10 }).then(function(res){
         if (boardNow !== which) return;
-        if (!res || res.error) { boardMsg(); return; }
-        var rows = res.data || [];
-        if (!rows.length){ boardMsg("No streaks yet. Answer questions two days in a row to start one."); return; }
+        var e = res && res.error;
+        if (e && (e.code === "PGRST202" || e.code === "42883" || res.status === 404 || /could not find the function/i.test(e.message || ""))) { tabGone("crowns"); return; }
+        if (!res || e || !Array.isArray(res.data)) { boardMsg(); return; }
+        var rows = res.data.filter(function(r){ return r && typeof r === "object" && isFinite(+r.crowns); });
+        if (!rows.length){ boardMsg("No crowns counted yet. Answer a question in any hub to start earning them."); return; }
         boardData = { which: which, rows: rows, fits: [] }; paintBoard(); loadFits(sb, boardData);
         jNeed(rows, function(){ if (boardData && boardData.rows === rows) paintBoard(); });
       }, function(){ if (boardNow === which) boardMsg(); });
-    }
+    } else if (which === "now") drawNow(sb);
   }
   $("boardSeg").addEventListener("click", function(e){
     var b = e.target.closest("[data-board]"); if (!b || b.getAttribute("data-board") === boardNow) return;
@@ -2389,7 +2579,7 @@
       S.push({ el: ".dx-wn", title: "What's new", body: "<p>The latest changes to this hub and to every hub, newest first. The ones since your last visit say <b>New</b>. <b>About this hub</b> opens what the hub covers.</p>" });
     }
     S.push({ el: "#you", title: "You", body: "<p>The name classmates see, your handpiece rank and XP from every hub, your mastery medals and your study streak." + (petOn() ? " Timmy Tooth lives here once you've met him: study and he stays healthy." : "") + "</p>" });
-    S.push({ el: "#class", title: "The class", body: "<p>How many classmates have a hub open this minute and which hubs they're in. Under it, the top ten by XP or the longest study streaks, the first three on the podium, with every rank from Stone to Dark Matter folded underneath.</p>" });
+    S.push({ el: "#class", title: "The class", body: "<p>How many classmates have a hub open this minute and which hubs they're in. Under it, the top ten by XP or by Shiny Gold Crowns on hand, the first three on the podium, with every rank from Stone to Dark Matter folded underneath.</p>" });
     if (o.visible($("ideas"))) S.push({ el: "#ideas", title: "The idea board", body: "<p>Ideas for the hubs, from the class. Vote the ones you'd use up or down, or post your own: it shows right away under your name, with the hub it's for and what kind of idea it is.</p>" });
     if (o.visible($("past"))) S.push({ el: "#past", title: "Past hubs", body: "<p>How the class studied for each exam that's done: the hours, the people, the busiest day. <b>Save image</b> keeps a picture of it. A hub that just closed keeps its check-in here.</p>" });
     S.push({ el: "#inboxBtn", title: "Inbox", body: "<p>Replies to your reports and suggestions, notices to the whole class and the occasional short survey. A number on it means something new.</p>" });
@@ -2427,7 +2617,7 @@
     if (window.shPet) {
       window.shPet.mount({ where: "dashboard", sb: sb, visitor: VISITOR,
         name: function(){ return localName || randomName; },
-        home: function(){ return $("petHome"); }, bootstrap: bootstrap.ready, live: function(){ return true; } });
+        home: function(){ return $("petHome"); }, bootstrap: bootstrap.ready });
     }
     placeStart(sb, bootstrap.ready);
     shopStart(sb, bootstrap.ready);
@@ -2482,13 +2672,14 @@
     setTimeout(function(){ if ($("liveCount").textContent === "–") paintNow(); }, 6000);
 
     /* what gets clicked (widget/clicks.js), report replies and notices (widget/replies.js), "is this your other device?" (widget/linkask.js) */
-    /* its clicks and events in one record_analytics call (migration_v82), as a hub sends them: clicks.js's flush asks for
-       record_events, then record_clicks, in one go; the two calls of before when the function is missing (2026-11-19) */
-    var anOut = null, anOne = true;
+    /* its clicks and events in one record_analytics call to the analytics database (AN_URL, migration_a1; until 2026-12-01
+       the class's, migration_v82), as a hub sends them: clicks.js's flush asks for record_events, then record_clicks, in one
+       go. Never through the class database's client, so they cost it nothing. */
+    var anOut = null;
     function anSend(a){
-      function no(){}
-      if (!anOne) { if (a.p_events) sb.rpc("record_events", { p_hub: a.p_hub, p_visitor: a.p_visitor, p_items: a.p_events }).then(no, no); if (a.p_clicks) sb.rpc("record_clicks", { p_hub: a.p_hub, p_visitor: a.p_visitor, p_items: a.p_clicks }).then(no, no); return; }
-      sb.rpc("record_analytics", a).then(function(r){ var e = r && r.error; if (e && (e.code === "PGRST202" || /could not find the function/i.test(e.message || ""))) { anOne = false; anSend(a); } }, no);
+      var body = JSON.stringify(a);
+      try { fetch(AN_URL + "/rest/v1/rpc/record_analytics", { method: "POST", keepalive: body.length < 60000,
+        headers: { apikey: AN_KEY, "Content-Type": "application/json" }, body: body }).catch(function(){}); } catch (e) {}
     }
     var anSb = { rpc: function(fn, a){
       var k = fn === "record_clicks" ? "p_clicks" : fn === "record_events" ? "p_events" : "";
@@ -2498,7 +2689,7 @@
       return Promise.resolve({ data: null, error: null });
     } };
     if (window.shClicks) window.shClicks.start({ sb: anSb, hub: "dashboard", visitor: VISITOR, section: function(){ return "dashboard"; } });
-    if (window.shReplies) window.shReplies.start({ sb: sb, visitor: VISITOR || null, hub: "dashboard", bootstrap: bootstrap.ready, v2: function(){ return true; } });
+    if (window.shReplies) window.shReplies.start({ sb: sb, visitor: VISITOR || null, hub: "dashboard", bootstrap: bootstrap.ready });
     if (window.shLinkAsk) window.shLinkAsk.start({ sb: sb, hub: "dashboard", bootstrap: bootstrap.ready, bootstrapName: bootstrap.linkName });
 
     /* after an exam, its check-in takes the survey's place for that visit; both wait while the tour is on screen */
@@ -2507,6 +2698,8 @@
     var held = 0;
     function askNext(){
       if (q(".sh-reply") && held++ < 200) { setTimeout(askNext, 1500); return; }
+      /* someone who went to the idea board from the new-idea notice is reading it: they're asked on their next visit */
+      if (window.shReplies && window.shReplies.toBoard) return;
       tourIdle(function(){ whenUncovered(function(){ if (!autoDebrief()) startSurvey(sb, bootstrap.ready); }); });
     }
     setTimeout(askNext, 4000);
@@ -2546,72 +2739,59 @@
     loadScriptOnce(WIDGET + "rest.bundle.js").then(one, one);
     loadScriptOnce(WIDGET + "hub-art/class.js").then(one, one);
   }
-  /* The drawn pictures move when you arrive at them, not all the time (Sam, 2026-11-14: "scrolling and things are kind
-     of sluggish and jittery"). Anything that moves inside a drawing (the stage's confetti and lights, the classroom's
-     Timmys, the road, the board's Timmy, the picture of Timmy's place) makes the browser redraw that picture and
-     rebuild the page's layers on every frame, and about 130 of them ran the whole time, wherever the page was
-     scrolled. So each such part of the page rests (.is-rest: dash.css and place.css hold what moves inside it) and
-     comes alive for LIFE ms when it comes on screen, when a scroll ends on it and under a mouse. It rests at once when
-     a scroll or a touch starts, while a window is open over the page and when it leaves the screen. What costs
-     nothing keeps moving while it is on screen: the Timmy Time card, the rays, the rank bar's shine and a crown's glint
-     are moved by the compositor. Off screen (.is-away) nothing moves at all. */
-  var LIFE = 8000, life = { io: null, parts: [], scrolling: false, st: 0, tt: 0, stage: null };
-  function lifeCovered(){ return !!q('dialog[open], [aria-modal="true"]'); }
-  /* the picture of Timmy's place is drawn in a shadow root, which a rule out here can't reach: it is told by itself */
-  function lifeMark(p, rest){
-    p.el.classList.toggle("is-rest", rest);
-    if (p.el.id === "you") [].forEach.call(p.el.querySelectorAll(".tpc-live"), function(x){ x.classList.toggle("is-rest", rest); });
+  /* What moves on the page keeps moving while you can see it (Sam, 2026-11-22: "I also hate that animations pause"),
+     scrolling included. Until then each drawn part rested 8 s after you arrived and froze while the page scrolled
+     (2026-11-14), and every rest and wake restyled every shape in its drawing: up to 3,700 of them, 40 to 150 ms on a
+     slowed phone each time a part came on or went off the screen, which was most of the jitter. Now only a part that is
+     off the screen stops (.is-away, which you never see), and dash.css's .is-away rule names just the shapes that move, so
+     the browser restyles those few and not the whole drawing. Behind a window that covers the whole screen (a phone's
+     shop or Timmy's place) the page is out of sight, so it stops too; behind a smaller one it keeps moving. Moving cheaply
+     is the drawings' job: the stage's confetti, sparkles and lights are drawn over it, not in it (stageFx). The rules:
+     vault/reference/motion-cost.md. */
+  var life = { io: null, on: new Map(), covered: false, stage: null };
+  function lifeApply(el){
+    var away = life.covered || life.on.get(el) === false;
+    if (el.classList.contains("is-away") !== away) el.classList.toggle("is-away", away);
+    /* the picture of Timmy's place is drawn in a shadow root, which a rule out here can't reach: its moving layer goes */
+    if (el.id === "you") [].forEach.call(el.querySelectorAll(".tpc-live"), function(x){ if (x.classList.contains("is-away") !== away) x.classList.toggle("is-away", away); });
   }
-  function lifeRest(p){ clearTimeout(p.t); p.t = 0; lifeMark(p, true); }
-  function lifeWake(p){
-    if (!p.on || life.scrolling || lifeCovered()) return;
-    clearTimeout(p.t); lifeMark(p, false);
-    p.t = setTimeout(function(){ lifeRest(p); }, LIFE);
+  function lifeCovered(){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    return [].some.call(document.querySelectorAll('dialog[open], [aria-modal="true"]'), function(d){
+      var r = d.getBoundingClientRect(); return r.left <= 1 && r.top <= 1 && r.right >= vw - 1 && r.bottom >= vh - 1;
+    });
   }
-  function lifeHold(){ life.parts.forEach(function(p){ if (p.t) lifeRest(p); }); }
-  function lifePart(el){
-    var p = { el: el, on: false, t: 0 };
-    el.classList.add("is-rest"); life.parts.push(p); life.io.observe(el);
-    el.addEventListener("mouseenter", function(){ lifeWake(p); });
-    return p;
+  function lifeCover(){
+    var c = lifeCovered(); if (c === life.covered) return;
+    life.covered = c; life.on.forEach(function(v, el){ if (el.isConnected) lifeApply(el); });
   }
   function lifeWatch(){
     if (!window.IntersectionObserver) return;
+    /* a part starts moving a little before it comes into view */
     life.io = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        e.target.classList.toggle("is-away", !e.isIntersecting);
-        var p = life.parts.filter(function(x){ return x.el === e.target; })[0]; if (!p) return;
-        p.on = e.isIntersecting; if (p.on) lifeWake(p); else lifeRest(p);
-      });
-    });
-    ["you", "now", "road", "ideas", "past"].forEach(function(id){ var el = $(id); if (el) lifePart(el); });
-    /* these two have nothing that rests, only what stops off screen (.is-away): the Timmy Time card, the board's rows */
-    ["hubs", "board"].forEach(function(id){ var el = $(id); if (el) life.io.observe(el); });
+      es.forEach(function(e){ life.on.set(e.target, e.isIntersecting); lifeApply(e.target); });
+    }, { rootMargin: "120px 0px" });
+    ["hubs", "you", "now", "board", "ideas", "past"].forEach(function(id){ var el = $(id); if (el) life.io.observe(el); });
     lifeStage();
-    window.addEventListener("scroll", function(){
-      if (!life.scrolling) { life.scrolling = true; lifeHold(); }
-      clearTimeout(life.st);
-      life.st = setTimeout(function(){ life.scrolling = false; life.parts.forEach(lifeWake); }, 220);
-    }, { passive: true });
-    document.addEventListener("touchstart", lifeHold, { passive: true });
-    /* a tap that scrolled nothing: the pictures come back */
-    document.addEventListener("touchend", function(){
-      clearTimeout(life.tt); life.tt = setTimeout(function(){ if (!life.scrolling) life.parts.forEach(lifeWake); }, 500);
-    }, { passive: true });
-    /* a window opened over the page (most open on a click; one that had to be fetched first is added to the body
-       later) or closed */
-    document.addEventListener("click", function(){ setTimeout(function(){ if (lifeCovered()) lifeHold(); }, 80); }, true);
-    if (window.MutationObserver) new MutationObserver(function(){ if (lifeCovered()) lifeHold(); }).observe(document.body, { childList: true });
-    document.addEventListener("close", function(){ setTimeout(function(){ life.parts.forEach(lifeWake); }, 320); }, true);
+    /* a window opened over the page (most open on a click; one that had to be fetched first, Timmy's place or the
+       shop, opens later: its open attribute is watched, and looked at again once it has grown to its size) or closed */
+    document.addEventListener("click", function(){ setTimeout(lifeCover, 80); }, true);
+    if (window.MutationObserver) {
+      new MutationObserver(function(){ lifeCover(); }).observe(document.body, { childList: true });
+      new MutationObserver(function(){ lifeCover(); setTimeout(lifeCover, 320); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open", "aria-modal"] });
+    }
+    document.addEventListener("close", function(){ setTimeout(lifeCover, 320); }, true);
+    window.addEventListener("resize", function(){ if (life.covered) lifeCover(); }, { passive: true });
   }
   /* the stage is drawn again with every board, so its picture is watched by itself (the list under it is tall: the
      stage is often off screen while the list is on it) */
   function lifeStage(){
     if (!life.io) return;
-    var el = q(".dx-set", $("board"));
-    if (life.stage && life.stage.el === el) return;
-    if (life.stage) { life.io.unobserve(life.stage.el); clearTimeout(life.stage.t); life.parts = life.parts.filter(function(x){ return x !== life.stage; }); }
-    life.stage = el ? lifePart(el) : null;
+    var el = q(".dx-setbox", $("board")) || q(".dx-set", $("board"));
+    if (life.stage === el) return;
+    if (life.stage) { life.io.unobserve(life.stage); life.on.delete(life.stage); }
+    life.stage = el || null;
+    if (el) { if (life.covered) el.classList.add("is-away"); life.io.observe(el); }
   }
   function afterDraw(){
     lifeWatch();

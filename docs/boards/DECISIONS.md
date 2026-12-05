@@ -66,3 +66,34 @@ Living record of what Sam decided while this hub is being planned and built. New
   above.
 - **Foundation knowledge** (Sam: **"Group name is okay"**): anat, physio, micro and gpath, the four units with no home CC,
   are a fourth group in Notes, the bank's panel and Home's progress, named "Foundation knowledge" (`config.js` `GROUPS`).
+
+## 2026-12-05
+
+From the audit (`vault/tasks/2026-12-05-boards-audit.md` on `main`), Sam: **"merge, launch all at once. yes to all other recomendations"**,
+then, the same afternoon: **"merge, and push the boards work to a second branch. launch all 19 at once with chairside"**.
+
+- **One launch with everything:** the hub goes live once, with **all 19 units** (notes, and the questions and cases of
+  `BUILD_SPEC.md` 3.1's sizes: about 1,200, every one checked) **and Chairside** (T-16, T-17, on T-12's daily plan, with
+  T-14's exam blocks). The first reading, medcx, pharm and perio first, is replaced. An estimate: about 25M tokens of work
+  (±30%), so a launch around March 2027 if boards gets about half the weekly budget (`BUILD_SPEC.md` 8.3).
+- **INBDE formats only:** multiple choice, 3 to 5 options, one best answer; negatives as EXCEPT, NOT or LEAST in capitals; "which
+  statement is true" allowed. `core.json`'s `"itemStyle": "inbde"` (written by the converter) exempts boards from the site's
+  true/false, two-statement, numbered and "which is false" minimums, and `tools/ci/smoke.js`'s `inbdeProblems()` fails those
+  formats, any other type and fewer than 3 or more than 5 options (on `main`).
+- **The exam window:** UAB's 2026-27 calendar has D4s take the INBDE from August 3 to October 11, so the note reads
+  **"INBDE · Aug–Oct 2028 (expected)"** (`config.EXAM_NOTE`) and the page stays up through October 2028.
+- **Order:** no longer matters to students; units whose facts exist are built first (`tasks/T-21.md`). (The first
+  answer moved U17-U19 up to the spring of 2027; the single launch replaced it.)
+- **Pipeline: Claude-only is the standing mode** (`PLAN_V2.md`): code checks first, fresh-context checker agents with the
+  adversarial prompt (two passes on high-risk items, stage 4b on every changed item), Sam's 10-item spot check per unit.
+- **Chairside at launch** (replacing "after the three units are live").
+- **Cognitive levels:** at least 20% of each unit's items at level 3 (reasoning), at most 20% at level 1 (the project's
+  target; JCNDE publishes no shares; `BUILD_SPEC.md` 4.3).
+- **Images:** a license record per real image before opath and rad are written (`BUILD_SPEC.md` 4.8).
+- **The ADA's Oral Health Topics** are the coverage map for prevention, materials, infection control and the medical topics
+  (`research/ada-oral-health-topics.md`); each key still traces to the primary source the topic page summarizes.
+- Dropped: the class's spring courses (`BUILD_SPEC.md` 10, question 1): with one release, the build order changes
+  nothing students get.
+- **A standing OK to merge into `claude/boards-hub`** (Sam: "Standing merge is good"): a PR into this branch merges when
+  its CI is green, without asking (Session 7b's per-PR OK is lifted). Use a merge commit for a PR that brings `main` in,
+  so the next merge of `main` finds the right base. `main`, and PR #70 (the launch), still need Sam's "merge".

@@ -19,12 +19,16 @@ tags: [map]
   copies, with and without the pending migrations, and checks they answer alike). The bug log and UAT checklist are in `vault/release/`.
 - `tools/figures/site/` — the site's drawn art, built by `build.mjs`: emblems, mastheads, medals, the rewards art, and
   Timmy's place (`place.mjs`, the kit; `sets.mjs`, the list of seasonal sets, year-round collections, rank sets and rare costumes; `packs/<set>.mjs`, one file per
-  set; `pack-preview.mjs`, a contact sheet of one set: [draw-a-seasonal-set](../how-to/draw-a-seasonal-set.md)), and
+  set; `pack-preview.mjs`, a contact sheet of one set: [draw-a-seasonal-set](../how-to/draw-a-seasonal-set.md)), the exam-eve boss, the
+  Midnight Plaque (`eveboss.mjs`, built into `widget/hub-art/eveboss.js`, `window.SH_EVE_ART`, which `widget/eggs.js` fetches
+  on an exam's eve; `eveboss-sheet.mjs`, its contact sheet: [game-server](game-server.md)), and
   the shop's own art (`shop.mjs`: the Shiny Gold Crown coin, the snack and boost thumbnails, the rarity frames, built
   into `widget/hub-art/shop.js`, `window.SH_SHOP_ART`; `shop-sheets.mjs`, its contact sheets:
   [the shop](../tasks/done/2026-11-06-redesign-timmy-shop.md)).
-- `DEPLOY_NOTES.md` — the change log ("Recent major changes", newest first): what every session shipped. Grep it for a
-  hub or feature; don't read it whole.
+- `DEPLOY_NOTES.md` — the change log ("Recent major changes", newest first): what every session shipped, the last week of
+  it. Older entries are in `DEPLOY_NOTES-<yyyy-mm>.md` next to it, one file a month, moved there unchanged by
+  `node tools/deploy-notes/trim.mjs` (the lessons audit runs it; `--check` says what would move). New entries go at the top
+  of `DEPLOY_NOTES.md`. Grep all of them for a hub or feature (`grep -n "<hub>" DEPLOY_NOTES*.md`); don't read one whole.
 - `index.html` — the dashboard (the redesign's, since its release in 2026-11): a small page of settings
   (`window.SH_DASH`) drawn by `widget/dash.js` + `widget/dash.css` (loaded as `widget/dash.bundle.js` and
   `widget/site.bundle.css`: [bundles](bundles.md)) on the hub engine's design system (`widget/hub.css`), with
@@ -52,10 +56,10 @@ tags: [map]
 - `hubs/<hub-id>/` — **a hub on the engine** (every hub built since the redesign's release, Review of Systems today; Occlusion and Perio were ones until their pages came down, 2026-11-19, and Heme & Endo Exam 3 until 2026-11-20):
   `index.html`, a small page of settings (`window.SH_HUB`), and `content/`, its content as JSON, **which is where the
   hub is edited** (`core.json`, `questions.json`, `notes.json`, `study.json`, plus `figures.js/css` and
-  `arcade.js/css`). `node tools/hub-next/build.mjs` rebuilds what is worked out from the rest (the question index, each
+  `arcade.js/css`, and `facts.json` where questions or notes cite sources: the chips, `refsHTML()` in `widget/hub.js`). `node tools/hub-next/build.mjs` rebuilds what is worked out from the rest (the question index, each
   lecture's High yield) and lays the files out a question or a lecture to a line; CI's `--check` fails on a stale one
-  ([build-a-hub](../how-to/build-a-hub.md)). `audio/` holds its Kokoro narration (`<lecture>-full.mp3`, `-plain.mp3`,
-  `-hy.mp3`, each with its `.words.json` for Follow along). The engine is four scripts, with `widget/hub.css`:
+  ([build-a-hub](../how-to/build-a-hub.md)). Its Kokoro narration (`<lecture>-full`, `-plain`, `-hy`, each mp3
+  with its `.words.json` for Follow along) is on the audio site, named by `content/audio.json` (next entry but one). The engine is four scripts, with `widget/hub.css`:
   `widget/hub-rewards.js` (the answer path, XP, rank, the recap), `widget/hub-timmy.js` (Timmy), `widget/hub-bank.js`
   (the question card, the bank, the mock), then the core, `widget/hub.js` (its top says how they fit together), with
   `widget/statements.js` ahead of them (`window.shStatements`: a numbered-statement or two-statement item renumbered on a
@@ -75,21 +79,28 @@ tags: [map]
   the slim database client `widget/vendor/supabase-lite-2.117.2.js`. The old single-file hub pages don't load any of it. The Question Bank's Learn and Flashcards are
   `widget/study-modes.js` + `widget/study-modes.css`, fetched by `hub-bank.js` the first time either is opened
   ([the task](../tasks/done/2026-11-06-redesign-learn-and-flashcards.md); their server part is `migration_v56.sql`).
+  The bank's **Cases** set (`#questions/cases`, on a hub whose `core.json` has `cases`: one patient box shared by two to
+  six questions, no feedback until the last; 2026-11-30, the boards brief T-10) is `widget/case-sets.js` +
+  `widget/case-sets.css` (`window.SH_CASESETS`), fetched by `hub-bank.js` the first time the set opens; a case's box on a
+  card anywhere else is `pboxHTML()` in `hub-bank.js` ([build-a-hub](../how-to/build-a-hub.md) has the format).
   A professor's study guide (`#notes/guide`, first in the notes' list) is `widget/guide.js` + `widget/guide.css`
   (`window.SH_GUIDE`), fetched by `hub.js` the first time Notes opens on a hub whose `content/study.json` has a `guide`, so
   no other hub downloads it (its search entries stay in `hub.js`; the first was Heme & Endo Exam 3's, whose page came down 2026-11-20: [the hub note](../hubs/heme-endo-exam3.md)).
-  Its narration is `hubs/<hub>/audio/guide.mp3`, spoken from the page's readable part as `tools/hub-next/guide.mjs` writes it
-  (`python3 tools/narrate.py <hub> --level guide`), offered while `notes.json`'s `guideAudio` says it matches.
+  Its narration is `guide.<hash>.mp3` on the audio site, spoken from the page's readable part as `tools/hub-next/guide.mjs`
+  writes it (`python3 tools/narrate.py <hub> --level guide`), offered while `notes.json`'s `rec` names it.
+  A lecture's one-page sheet (`#notes/<lecture>/sheet`: its cram lines, High likelihood topics and Exam hints together, on
+  screen; 2026-11-22, its printing taken out the same day by Sam) is `widget/sheet.js` + `widget/sheet.css`
+  (`window.SH_SHEET`), fetched by `hub.js` the first time one opens.
   The bowling egg ([the task](../tasks/done/2026-11-06-redesign-bowling-egg.md)) is `widget/bowling.js` (`window.shBowl`, its
   styles inside), with its eight clips in `widget/hub-art/bowling.js` (`window.SH_BOWL`, built from
   `tools/figures/site/bowling.mjs`): `hub-rewards.js` counts the run and fetches it at a strike, and the place's bowling
   lane fetches it on a tap; nothing on the server.
   The trophy case ([the task](../tasks/done/2026-11-12-redesign-trophy-case-and-cards.md)) is `widget/trophies.js`
   (`window.shTrophies.mount`) + `widget/trophies.css` (the case, the rest of More, Stats and trophies, and the
-  celebration cards' redesign look under `html.shx`), with its drawings in `widget/hub-art/trophies.js`
+  celebration cards' look), with its drawings in `widget/hub-art/trophies.js`
   (`window.SH_TROPHY_ART`, built by `tools/figures/site/build.mjs` from `medals.mjs`): `widget/ranks.js` fetches all
   three on first use (`trophyCase`, `trophyCss`), from More, Stats and trophies, the dashboard's "you" card, or a card.
-- `widget/v3.js` + `widget/v3.css` (+ `widget/eggs.js`, the easter eggs, `widget/clicks.js`, click analytics and feature events (`window.shTrack`), `widget/replies.js`, report replies and notices, `widget/ranks.js`, handpiece ranks (its hub widget, the rank card and trophy case in Stats, is `widget/ranks-hub.js`, which v3.js loads after it on a hub only), `widget/prize.js`, the gold reward card (`window.shPrize`, in a hub's engine bundle; the dashboard fetches it when a prize first pays), `widget/rankup.js`, the rank-up, level-up, trophy and mock-results cards, `widget/drill.js`, the Daily Drill, and `widget/fx.js`, the motion layer: answer feedback, the streak flame, bar fills, tab fades, and `widget/podcast.js`, the Timmy Time player with its likes, dislikes and comments; `widget/tour.js`, the guided tours of the dashboard and of a hub, loaded by `index.html` and v3.js; `widget/qhealth.js`, question health: per-question timing, retries and the "Good question?" thumbs, [question-health](question-health.md); `widget/cases.js` + `widget/cases.css`, the dental case kit behind every hub's drawn Patient Box cases, loaded by the hubs that have them, [how-to](../how-to/draw-a-patient-box-case.md); `widget/ideas.js` + `widget/ideas.css`, the idea board (a section on the dashboard, a page in a hub's More, and the "Also post it on the idea board" tick under the check-in and the Suggest box; [task](../tasks/done/2026-11-06-idea-board.md), [server](game-server.md)); `widget/archive.js`, which hubs
+- `widget/v3.js` + `widget/v3.css` (+ `widget/eggs.js`, the easter eggs, `widget/clicks.js`, click analytics and feature events (`window.shTrack`), `widget/replies.js`, report replies and notices, `widget/ranks.js`, handpiece ranks (its hub widget, the rank card and trophy case in Stats, is `widget/ranks-hub.js`, which v3.js loads after it on a hub only), `widget/prize.js`, the gold reward card (`window.shPrize`, in a hub's engine bundle; the dashboard fetches it when a prize first pays), `widget/rankup.js`, the rank-up, level-up, trophy and mock-results cards, `widget/drill.js`, the Daily Drill, and `widget/fx.js`, the motion layer: answer feedback, the streak flame, bar fills, tab fades, and `widget/podcast.js`, the Timmy Time player with its likes, dislikes and comments; `widget/tour.js`, the guided tours of the dashboard and of a hub, loaded by `index.html` and v3.js; `widget/qhealth.js`, question health: per-question timing, retries and the "Good question?" thumbs, [question-health](question-health.md); `widget/cases.js` + `widget/cases.css`, the dental case kit behind every hub's drawn Patient Box cases, loaded by the hubs that have them, after `widget/teeth.js`, the tooth library (all 32 teeth; the figure builds import it too; examples in `tools/cases/examples.json`), [how-to](../how-to/draw-a-patient-box-case.md); `widget/ideas.js` + `widget/ideas.css`, the idea board (a section on the dashboard, a page in a hub's More, and the "Also post it on the idea board" tick under the check-in and the Suggest box; [task](../tasks/done/2026-11-06-idea-board.md), [server](game-server.md)); `widget/archive.js`, which hubs
   are live, archived or hidden: the dates and Sam's overrides, loaded by the dashboard and `review/`) — shared cross-hub layer (search, class stats,
   streaks, leaderboard, analytics, `shTTS`, `shMindMap`). Cross-hub features go
   here, never hand-patched into one hub.
@@ -111,15 +122,28 @@ tags: [map]
 - `tools/question-ids/<hub>.txt` — every question id each hub has ever shipped (`<id> retired` for deleted ones), checked by
   `tools/ci/smoke.js` ([question-ids-are-permanent](../rules/question-ids-are-permanent.md)).
 - `tools/podcast/` — Timmy Time, a hub's audio review episode hosted by Timmy Tooth: the script (`<hub>/script.md`),
-  Kokoro voice with a pronunciation lexicon, synthesized music and mastering (its `README.md`). The mp3 goes in
-  `hubs/<hub-id>/audio/timmy-time.mp3`; the hub names it in `content/core.json`'s `podcast` (an old single-file hub: `window.SH_PODCAST`).
-  Like narration, the episode must not drift from the notes: fix both in the same PR.
+  Kokoro voice with a pronunciation lexicon, synthesized music and mastering (its `README.md`). The mp3 is written to
+  `hubs/<hub-id>/audio/timmy-time.mp3` (gitignored) and published to the audio site (below); the hub describes it in
+  `content/core.json`'s `podcast`. Like narration, the episode must not drift from the notes: fix both in the same PR.
+- `tools/audio/` — the audio site (since 2026-12-01): every hub's recordings are on the Pages site of a second repo,
+  `smcmurry6-source/study-hubs-audio`, whose `audio` branch is always one commit ([publish-recordings](../how-to/publish-recordings.md)).
+  `site.mjs` (its address, and `recordings()`: what the build offers the page), `push.mjs` (publishes a hub's new
+  recordings and writes its `content/audio.json`, the manifest that is committed), `check.mjs` (CI: every file a manifest
+  names is on the site).
 - `supabase/functions/timmy/` — Ask Timmy's server, the Supabase Edge Function `timmy`:
   `core.js` (the logic, run under Node by the tests), `index.ts` (the Deno wrapper), `site.json` (the site help, built from
   the About page by `tools/timmy/build.mjs`; rebuild it when `about/index.html` changes). Its tests and eval are in
   `tools/timmy/` (`test.mjs`, `test-set.json`, `eval.mjs`; `deploy.mjs` deploys the function), its database suite is `tools/release/timmy.js`, its tables are
   `migration_v55.sql`. Its chat is `widget/ask.js` + `widget/ask.css` (`window.shAsk`), loaded only by the
   dashboard (through `widget/dash.js`) and the hubs on the engine (through `widget/hub-timmy.js`): [ask-timmy](ask-timmy.md).
+- `tools/cram-video/` — the Review of Systems cram session (2026-12-02): Timmy narrates one chapter per course, drawn from
+  a timeline in one page, with the video's own diagrams in `diagrams/` (its `README.md`). The video is never committed:
+  `publish.mjs` puts one file per chapter on the audio site and writes the hub's `core.json` `video`, which
+  `widget/video.js` plays from More, Cram Session (`#more/video`; the hub's Home links to it), fetched on first use.
+  Its **Study guide** (`#more/video/sheet`, 2026-12-03) is every slide written out: `sheet.mjs` builds the hub's
+  `content/cram.json` from the chapters (named by `core.json`'s `video.sheet`; CI runs its `--check`), and
+  `widget/cram-sheet.js` (`window.shCramSheet`, fetched on first use) draws it; `sheet.mjs --pdf` prints the same through
+  the same renderer as a 15-page PDF, never committed or published.
 - `tools/trailer/` — the redesign's launch trailer, narrated by Timmy from the Timmy Time studio
   ([the task](../tasks/done/2026-11-13-launch-trailer.md), its `README.md`): the script, the voice (the show's), a new music
   cue, the drawn studio, the feature shots recorded from a preview, and the cut. It makes a file to send the class;
@@ -145,6 +169,9 @@ tags: [map]
   from 10 pm and still reaches first visits up to 60 days after (`debriefDays`). The hub's page itself stays up until
   someone removes it, so the retrospective and cleanup are still manual; its narration and Timmy Time come off the site then
   ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md)); moving the entry into `archived` in `hubs.js` then is optional. Read the check-ins as late as you can.
+- `supabase/analytics/migration_a*.sql` — the analytics database's schema (study-hubs-2, `cvqlahxphvexsjrrygjm`, since
+  2026-12-01: the clicks and feature events), run there alone and tested by `tools/release/analytics.js`, never on the class's
+  database ([analytics-database](analytics-database.md)).
 - `migration_v*.sql` — Supabase schema history (project `thytmzsgymydbzcqdnix`). **Fetch `main` before you number one, before you
   apply it and before you merge**, and take the next free number if it was used meanwhile: two sessions both wrote a v64 on
   2026-11-17, and the second, applied later, undid part of the first; the next day the same PR's v66 and v67 were taken

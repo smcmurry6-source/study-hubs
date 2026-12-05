@@ -1,0 +1,221 @@
+{
+  "id": "eb",
+  "title": "Evidence-Based Dentistry",
+  "intro": "Evidence-based dentistry. Asking, designs, the pyramid, then validity and the numbers.",
+  "scenes": [
+    {
+      "type": "flow",
+      "kicker": "EB-1 · Asking and finding",
+      "title": "The five A's, in order",
+      "layout": "row",
+      "steps": [
+        "**Ask**: a focused PICO question",
+        "**Acquire**: TRIP → PubMed → Cochrane",
+        "**Appraise**: design, validity, results",
+        "**Apply**: evidence + expertise + values",
+        "**Assess**: did it work?"
+      ],
+      "say": [
+        "[>] Ask, [>] acquire, [>] appraise, [>] apply, [>] assess. Always in that order.",
+        "Search Trip first, then PubMed Clinical Queries, then Cochrane."
+      ]
+    },
+    {
+      "type": "mnemonic",
+      "kicker": "EB-1 · Asking and finding",
+      "title": "Building the question",
+      "word": "PICOT",
+      "items": [
+        "Patient or problem",
+        "Intervention",
+        "Comparison",
+        "Outcome",
+        "Time"
+      ],
+      "say": [
+        "[>] Patient or problem, [>] intervention, [>] comparison, [>] outcome, [>] time.",
+        "Only foreground questions, the ones that compare, fit pico."
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "EB-1 · Study designs",
+      "title": "Name the design",
+      "heads": [
+        "Design",
+        "Starts with",
+        "Gives · good for"
+      ],
+      "rows": [
+        [
+          "Case-control",
+          "The disease; looks **back**",
+          "Odds ratio · **rare diseases**"
+        ],
+        [
+          "Cohort",
+          "The exposure; follows **forward**",
+          "Incidence, RR · **rare exposures**"
+        ],
+        [
+          "Cross-sectional",
+          "One snapshot, often a survey",
+          "**Prevalence** · no time order"
+        ],
+        [
+          "Ecological",
+          "Group averages",
+          "Cheap · **ecological fallacy**"
+        ]
+      ],
+      "trick": "Start with the rare thing: rare disease → case-control; rare exposure → cohort",
+      "say": [
+        "[>] Case-control starts with the disease and looks back. [>] Cohort starts with the exposure and follows forward.",
+        "[*] Start with the rare thing: a rare disease, case-control; a rare exposure, cohort.",
+        "[>] Cross-sectional is one snapshot: prevalence. [>] Ecological compares group averages."
+      ]
+    },
+    {
+      "type": "pyramid",
+      "kicker": "EB-1 · Pre-appraised evidence",
+      "title": "The evidence pyramid",
+      "build": "up",
+      "levels": [
+        "Clinical practice guideline",
+        "Systematic review · meta-analysis",
+        "RCT: the only true experiment",
+        "Cohort",
+        "Case-control",
+        "Cross-sectional · ecological",
+        "Case reports · opinion · lab, animal"
+      ],
+      "say": [
+        "From the bottom: [>] lab, case reports and opinion, [>] ecological and cross-sectional, [>] case-control, [>] cohort,",
+        "[>] the randomized trial, [>] systematic review and meta-analysis, and on top, [>] the guideline.",
+        "A meta-analysis is a systematic review that pools the data."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "EB-1 · Evidence into practice",
+      "title": "Efficacy and the three gaps",
+      "cards": [
+        {
+          "head": "Efficacy vs effectiveness",
+          "body": "Efficacy: **ideal conditions** (academic RCT). Effectiveness: **everyday practice**"
+        },
+        {
+          "head": "Knowledge gap",
+          "body": "The evidence doesn't exist yet → **efficacy and effectiveness** studies"
+        },
+        {
+          "head": "Knowing gap",
+          "body": "The evidence exists; clinicians don't know it → **dissemination** science"
+        },
+        {
+          "head": "Knowing-to-doing gap",
+          "body": "They know it but don't do it (habit, cost, acceptance) → **implementation** science"
+        }
+      ],
+      "say": [
+        "[>] Efficacy is ideal conditions. Effectiveness is everyday practice.",
+        "[>] No evidence yet: the knowledge gap, so do the studies. [>] Evidence clinicians don't know: dissemination. [>] Known but not done: implementation."
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "EB-2 · Appraising",
+      "title": "Validity, bias and the fixes",
+      "items": [
+        "**Internal** validity: believable for the people studied",
+        "**External** validity: applies to **your patients**",
+        "Threats: **bias** (systematic), **confounding** (a third factor), **chance**",
+        "**Randomization** balances known and **unknown** confounders",
+        "**Intention-to-treat**: analyze everyone as randomized"
+      ],
+      "say": [
+        "[>] Internal validity: believable for the people studied. [>] External: applies to your patients.",
+        "[>] The threats: bias, confounding and chance.",
+        "[>] Only randomization balances unknown confounders. [>] Intention-to-treat analyzes everyone as randomized."
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "EB-2 · Diagnostic tests",
+      "title": "Sensitivity, specificity, predictive values",
+      "fig": "dx2x2",
+      "items": [
+        "A: Sensitivity: TP ÷ (TP + FN), down the disease column. **Screen** with it",
+        "B: Specificity: TN ÷ (TN + FP), down the no-disease column. **Confirm** with it",
+        "C: PPV: TP ÷ (TP + FP), across the positive row. **Falls** when disease is rarer",
+        "D: NPV: TN ÷ (TN + FN), across the negative row. **Rises**. Sn, Sp don't change"
+      ],
+      "trick": "SnNout: Sensitive test, Negative result, rules OUT · SpPin: Specific, Positive, rules IN",
+      "say": [
+        "[>] Sensitivity runs down the disease column: true positives over all with it. For screening.",
+        "[>] Specificity runs down the healthy column: true negatives over all without it. For confirming.",
+        "[*] Snout: sensitive, negative, rules out. Spin: specific, positive, rules in.",
+        "[>] Positive predictive value runs across the top row, [>] negative the bottom. Rarer disease: positive falls, negative rises."
+      ]
+    },
+    {
+      "type": "cards",
+      "kicker": "EB-2 · The size of an effect",
+      "title": "Ratios, intervals and NNT",
+      "big": true,
+      "cards": [
+        {
+          "head": "RR or OR = 1",
+          "body": "No difference. **> 1** harmful, **< 1** protective (0.87 = 13% lower). OR: case-control; RR: cohort, RCT"
+        },
+        {
+          "head": "95% CI includes 1",
+          "body": "**Not significant** for a ratio (0 for a difference). Narrower = more precise"
+        },
+        {
+          "head": "NNT = 1 ÷ ARR",
+          "body": "Round **up**; lower is better. Caries 25% vs 15%: ARR 10%, NNT 10"
+        }
+      ],
+      "say": [
+        "[>] A ratio of one: no difference. Above one, harm; below one, protection.",
+        "[>] A confidence interval that includes one: not significant. [*] For a difference, the line is zero.",
+        "[>] Number needed to treat: one over the absolute risk reduction, rounded up. Lower is better."
+      ],
+      "trick": "The null line: 1 for a ratio, 0 for a difference. Cross it = not significant"
+    },
+    {
+      "type": "quiz",
+      "stem": "Researchers enroll people with oral cancer and people without it, then ask both groups about past tobacco use. Which design is this, and what does it report?",
+      "choices": [
+        "Cohort; relative risk",
+        "Case-control; odds ratio",
+        "Cross-sectional; prevalence",
+        "Randomized trial; number needed to treat"
+      ],
+      "answer": 1,
+      "why": "It starts with the disease and looks back for exposures: case-control, which gives an odds ratio.",
+      "say": [
+        "Lightning round. People with and without oral cancer recall their tobacco habits. Which design, and which measure?",
+        "Case-control, with an odds ratio. It starts with the disease and looks back."
+      ]
+    },
+    {
+      "type": "quiz",
+      "stem": "A small trial finds no significant difference between two mouthrinses, though one truly works better. What has happened?",
+      "choices": [
+        "A type I error",
+        "A type II error",
+        "Confounding",
+        "Selection bias"
+      ],
+      "answer": 1,
+      "why": "Type II: a false negative (beta), likeliest in a small study. Power = 1 − beta.",
+      "say": [
+        "A small trial finds no difference, though one rinse truly works better. What happened?",
+        "A type two error, a false negative. Likeliest in small studies; power is one minus beta."
+      ]
+    }
+  ],
+  "outro": "Screen sensitive, confirm specific."
+}

@@ -11,6 +11,8 @@
 //     (2 seconds, 30 a minute), and every source: a day studied, the 20th answer, a finished mock, the
 //     mastery medals and their double XP, Timmy Time minutes, a finished arcade game, a fixed report;
 //   - a replayed call, a double tap and a linked device pay once, and the rebuild gives exactly what the live calls paid;
+//   - the boards keep people tied on a place in one order (the name shown, then the id), at a board's limit too, and Link
+//     my devices rebuilds XP once, with what a rebuild gives (migration_v103, section 21);
 //   - "Is this your other device?" (name_shared, migration_v87) asks only about another device used in the last 21 days;
 //   - Shiny Gold Crowns (from base XP, the grants since the switch, minus spending), the shop's rotation and seasons,
 //     buy_item (a double tap, a replayed call, a balance too low, not on sale today, owned, one snack a day, boosts that
@@ -494,7 +496,7 @@ try {
   eq([dw.medals, dw.trophies], [4, 0], 'four medals since the switch');
   eq([dw.prizes, dw.earned], [2525, dw.from_xp + dw.from_time + 2525 + 4 * 50 + 20 * dw.rankups], 'earned = 5 crowns per 10 study XP + hub time + a prize\'s XP in crowns (migration_v68) + 50 a medal + 20 a rank-up');
   const lw = json(`sh_wallet('xp-L1')`);
-  ok(lw.from_xp === Math.floor(xpOf('xp-L1') / 2) && lw.medals === 0 && lw.trophies === 0 && lw.rankups === 0, `back pay: L1's XP from before the switch counts, its old medal and trophy don't (${JSON.stringify(lw)})`);
+  ok(lw.from_xp === Math.floor((xpOf('xp-L1') - lw.prizes) / 2) && lw.prizes === (rows(`select coalesce(sum(base), 0)::int s from xp_awards where visitor_id = 'xp-L1' and sh_is_prize(src)`)[0] || {}).s && lw.medals === 0 && lw.trophies === 0 && lw.rankups === 0, `back pay: L1's XP from before the switch counts, its old medal and trophy don't (${JSON.stringify(lw)})`);
   award('xp-U', 'rep:flag:9002', 1300);
   anon(`select record_achievement('xp-U', 'owl', '')`);
   const uw = json(`sh_wallet('xp-U')`);
@@ -623,7 +625,9 @@ try {
   ok(qbs.boost && Date.parse(qbs.boost.until) === Date.parse(qb2.boost_until) && qbs.wallet.spent === 550, `the shop's boost and wallet (${JSON.stringify([qbs.boost, qbs.wallet.spent])})`);
   // equip
   sql(`insert into pet_inventory (visitor_id, item_id) values ('xp-B', 'garden'), ('xp-B', 'castle'), ('xp-B', 'porch'), ('xp-B', 'bowling-lane'), ('xp-B', 'mailbox') on conflict do nothing`);
-  eq(anonJson(`equip_item('xp-B', 'outfit', 'white-coat')`).error, 'not-owned', 'equipping something not owned');
+  // an outfit xp-B doesn't have: not a fixed one, which fails on the day the shop's first daily item, bought above, is that one (BUG-206)
+  const notMine = one(`select id from shop_items where kind = 'outfit' and rank_tier is null and id not in (select item_id from pet_inventory where visitor_id = 'xp-B') order by id limit 1`);
+  eq(anonJson(`equip_item('xp-B', 'outfit', ${q(notMine)})`).error, 'not-owned', `equipping something not owned (${notMine})`);
   eq(anonJson(`equip_item('xp-B', 'home', 'garden')`).error, 'slot', 'a yard item can\'t be the home');
   ok(anonJson(`equip_item('xp-B', 'home', 'castle')`).equipped.home === 'castle', 'move into the castle');
   anon(`select equip_item('xp-B', 'yard-left', 'garden')`);
@@ -669,6 +673,14 @@ try {
   notes.push('the shop: rotation, seasons (3 years against pet.js), buying, boosts, equipping, costumes');
 
   /* ---------- 11. the idea board ---------- */
+  /* The day's three count Central dates (post_idea) and back() moves idea-vis-1's ideas 30 seconds back at a time, so a
+     run just after Central midnight put them on yesterday, and one just before it posted them on two days (BUG-205). The
+     block starts at least 30 seconds after midnight and 2 minutes before the next, waiting out the gap if it has to, and
+     back() never moves an idea past today's midnight (an idea there is still more than 20 seconds old). */
+  const midnightCT = d => `(((now() at time zone 'America/Chicago')::date + ${d})::timestamp at time zone 'America/Chicago')`;
+  const ideaWait = Number(one(`select greatest(0, 30 - extract(epoch from now() - ${midnightCT(0)}),
+    case when ${midnightCT(1)} - now() < interval '2 minutes' then extract(epoch from ${midnightCT(1)} - now()) + 30 else 0 end)`));
+  if (ideaWait > 0) { sql(`select pg_sleep(${Math.ceil(ideaWait)})`); notes.push(`the idea board waited ${Math.ceil(ideaWait)} s out the minutes around Central midnight`); }
   const post = (v, t, b, hub, cat, src, req) => anonJson(`post_idea(${q(v)}, ${q(t)}, ${q(b)}, ${hub == null ? 'null' : q(hub)}, ${q(cat)}, ${q(src || 'board')}, ${req ? q(req) : 'null'})`);
   eq(post('idea-vis-1', 'Study rooms', 'Answer together', 'xh', 'feature').error, 'name', 'no leaderboard name: asked for one');
   anon(`select set_display_name('idea-vis-1', 'Idea One'); select set_display_name('idea-vis-2', 'Idea Two'); select set_display_name('idea-vis-3', 'Idea Three'); select set_display_name('idea-vis-4', 'Idea Four'); select set_display_name('idea-vis-5', 'Idea Five')`);
@@ -680,7 +692,7 @@ try {
   ok(i1.ok && i1.name === 'Idea One', 'posted at once under the leaderboard name');
   ok(post('idea-vis-1', 'Study rooms', '', 'xh', 'feature', 'board', 'idea-req-0001').repeat === true && num(`select count(*) from ideas where visitor_id = 'idea-vis-1'`) === 1, 'a replayed post posts once');
   eq(post('idea-vis-1', 'Another idea', '', null, 'fun').error, 'slow', 'one every 20 seconds');
-  const back = () => sql(`update ideas set created_at = created_at - interval '30 seconds' where visitor_id = 'idea-vis-1'`);
+  const back = () => sql(`update ideas set created_at = greatest(created_at - interval '30 seconds', ${midnightCT(0)} + interval '1 second') where visitor_id = 'idea-vis-1'`);
   back(); ok(post('idea-vis-1', 'Another idea', '', null, 'fun', 'checkin').ok, 'a second idea, from a check-in');
   back(); ok(post('idea-vis-1', 'A third idea', '', null, 'look').ok, 'a third');
   back(); eq(post('idea-vis-1', 'A fourth idea', '', null, 'other').error, 'limit', 'three a day');
@@ -738,13 +750,34 @@ try {
   ok(post('idea-vis-1', 'A fifth idea', '', null, 'other').ok, 'a deleted idea no longer counts toward the day\'s three');
   const i5 = num(`select id from ideas where title = 'A fifth idea'`);
   ok(anonJson(`delete_my_idea('idea-vis-1', ${i5})`) === true && post('idea-vis-1', 'A sixth idea', '', null, 'other').ok, 'or toward the 20 seconds: deleted at once, the next one posts at once');
-  sql(`update ideas set created_at = created_at - interval '30 seconds' where visitor_id = 'idea-vis-1'`);
+  back();
   eq(post('idea-vis-1', 'A seventh idea', '', null, 'other').error, 'limit', 'three standing ideas still make the limit');
   raises(() => anon(`select admin_post_starter_idea('wrong', 'Timmy Tooth', 'Study rooms', '', null, 'feature')`), '28000', 'a starter idea with a wrong secret');
   const si = num(`select admin_post_starter_idea(${S}, 'Number thirty-one', 'Build my own mock', 'Pick the lectures, how many and the time.', null, 'feature')`);
   const sn = anonJson(`get_ideas(null, 'new', null, null)`).ideas.find(x => x.id === si);
   ok(sn && sn.name === 'Number thirty-one' && sn.source === 'starter' && num(`select count(*) from ideas where id = ${si} and visitor_id is null`) === 1, 'a starter idea by Timmy\'s neighbor, with no visitor');
-  notes.push('the idea board: names, limits, filters and counts, votes, reports, statuses with Inbox notes, an author\'s delete that removes it completely, starter ideas');
+  /* the new-idea notice (migration_v107): the bootstrap's ideas_new, the newest three someone else posted in 14 days */
+  const fresh = v => (json(`get_widget_bootstrap_v2(${q(v)}, 'xh')`).ideas_new || []).map(x => x.title);
+  eq(fresh('idea-vis-3'), ['A sixth idea', 'Exam dates in my calendar', 'Another idea'],
+    'ideas_new: the newest three on the board, newest first; not the starter, the shipped one or the deleted ones');
+  eq(fresh('idea-vis-1'), ['Exam dates in my calendar'], 'not your own ideas');
+  sql(`insert into visitor_links (alias_id, primary_id) values ('idea-vis-1b', 'idea-vis-1') on conflict (alias_id) do update set primary_id = excluded.primary_id`);
+  eq(fresh('idea-vis-1b'), ['Exam dates in my calendar'], 'nor the ones from your linked device');
+  const nw = json(`get_widget_bootstrap_v2('idea-vis-3', 'xh')`).ideas_new;
+  ok(nw.length === 3 && nw.every(x => x.id && x.name && x.category && x.at && 'hub' in x && 'body' in x) && !/idea-vis-|visitor/.test(JSON.stringify(nw)),
+    'each with what the board shows everyone (id, title, details, name, hub, kind, when), never a visitor id');
+  const ed = num(`select id from ideas where title = 'Exam dates in my calendar'`);
+  anon(`select admin_set_idea(${S}, ${ed}, 'hide')`);
+  eq(fresh('idea-vis-1'), [], 'a hidden idea leaves it');
+  anon(`select admin_set_idea(${S}, ${ed}, 'restore')`);
+  anon(`select admin_set_idea(${S}, ${ed}, 'status', 'not-doing', 'Not this term')`);
+  eq(fresh('idea-vis-1'), [], 'so does one that won\'t be built');
+  anon(`select admin_set_idea(${S}, ${ed}, 'status', 'open', null)`);
+  sql(`update ideas set created_at = created_at - interval '15 days' where title = 'Another idea'`);
+  eq(fresh('idea-vis-3'), ['A sixth idea', 'Exam dates in my calendar'], 'and one more than 14 days old');
+  sql(`update ideas set created_at = created_at + interval '15 days' where title = 'Another idea'`);
+  raises(() => anon(`select sh_ideas_new('idea-vis-3')`), '42501', 'anon can\'t run sh_ideas_new');
+  notes.push('the idea board: names, limits, filters and counts, votes, reports, statuses with Inbox notes, an author\'s delete that removes it completely, starter ideas, the new-idea notice\'s list');
 
   /* ---------- 12. the bootstrap, the Dark Matter unlock and the boards ---------- */
   const b2v = json(`get_widget_bootstrap_v2('xp-B', 'xh')`);
@@ -784,15 +817,17 @@ try {
   const wantSets = byId(SETS.items.map(i => ({ id: i.id, name: i.n, kind: i.kind, rarity: i.rarity, price: i.price, season: i.season || null, gift: !!i.gift, rank_tier: i.rank == null ? null : i.rank })));
   const gotSets = byId(rows(`select id, name, kind, rarity, price, season, gift, rank_tier from shop_items where season is not null or gift or rank_tier is not null`));
   const setDiff = [...new Set([...Object.keys(wantSets), ...Object.keys(gotSets)])].filter(id => wantSets[id] !== gotSets[id]).sort();
-  ok(setDiff.length === 0 && SETS.items.length === 124, `the catalog's seasonal and rank rows are exactly allSetItems() of tools/figures/site/sets.mjs (${SETS.items.length} items; ${setDiff.length} differ${setDiff.length ? ': ' + setDiff.slice(0, 5).map(id => `${id} ${gotSets[id] || 'missing'} vs ${wantSets[id] || 'not in sets.mjs'}`).join('; ') : ''})`);
-  // the year-round collections (migration_v65; Sam, 2026-11-18: "Go crazy"): exactly allCollectionItems(), every one in
+  ok(setDiff.length === 0 && SETS.items.length === 152, `the catalog's seasonal and rank rows are exactly allSetItems() of tools/figures/site/sets.mjs (${SETS.items.length} items; ${setDiff.length} differ${setDiff.length ? ': ' + setDiff.slice(0, 5).map(id => `${id} ${gotSets[id] || 'missing'} vs ${wantSets[id] || 'not in sets.mjs'}`).join('; ') : ''})`);
+  // the year-round collections (migration_v65; Sam, 2026-11-18: "Go crazy"; five more in migration_v104, 2026-11-29: "Lets make
+  // 5 more collections for timmy"; nine more in migration_v106, 2026-11-30: "Add 9 more timmy collections"): exactly
+  // allCollectionItems(), every one in
   // the everyday rotation (season null, rotates), none a gift or a rank piece; and the ten rare costumes, as COSTUMES says
   const wantColl = byId(SETS.coll.map(i => ({ id: i.id, name: i.n, kind: i.kind, rarity: i.rarity, price: i.price, season: null, gift: false, rank_tier: null, rotates: true, shelf: false })));
   const gotColl = byId(rows(`select id, name, kind, rarity, price, season, gift, rank_tier, rotates, shelf from shop_items where id in (${SETS.coll.map(i => "'" + i.id + "'").join(', ')})`));
   const collDiff = Object.keys(wantColl).filter(id => wantColl[id] !== gotColl[id]).sort();
-  ok(collDiff.length === 0 && SETS.coll.length === 48 && SETS.colls.length === 6, `the catalog's collection rows are exactly allCollectionItems() of sets.mjs, all in the rotation (${SETS.coll.length} items in ${SETS.colls.length} collections; ${collDiff.length} differ${collDiff.length ? ': ' + collDiff.slice(0, 5).map(id => `${id} ${gotColl[id] || 'missing'} vs ${wantColl[id]}`).join('; ') : ''})`);
+  ok(collDiff.length === 0 && SETS.coll.length === 160 && SETS.colls.length === 20, `the catalog's collection rows are exactly allCollectionItems() of sets.mjs, all in the rotation (${SETS.coll.length} items in ${SETS.colls.length} collections; ${collDiff.length} differ${collDiff.length ? ': ' + collDiff.slice(0, 5).map(id => `${id} ${gotColl[id] || 'missing'} vs ${wantColl[id]}`).join('; ') : ''})`);
   eq(rows(`select id, name, rarity, price from shop_items where kind = 'costume' order by id`), SETS.costumes.slice().sort((a, b) => a.id < b.id ? -1 : 1), 'the catalog\'s rare costumes are exactly COSTUMES of sets.mjs (ten, with their names, rarities and prices)');
-  eq(num(`select count(*) from shop_items where id <> 'lab-goggles'`), 68 + SETS.coll.length + SETS.items.length, 'the catalog has 240 rows: 68 everyday ones (the rotation, the always-shelf, the ten rare costumes), 48 in the six collections, 112 seasonal and 12 rank');
+  eq(num(`select count(*) from shop_items where id <> 'lab-goggles'`), 68 + SETS.coll.length + SETS.items.length, `the catalog has ${68 + SETS.coll.length + SETS.items.length} rows: 68 everyday ones (the rotation, the always-shelf, the ten rare costumes), ${SETS.coll.length} in the ${SETS.colls.length} collections, 112 seasonal and ${SETS.items.length - 112} rank`);
   const perSeason = rows(`select season, count(*)::int as n, count(*) filter (where kind = 'home' and rarity = 'legendary')::int as h, count(*) filter (where kind = 'scene' and rarity = 'legendary')::int as s,
       string_agg(rarity, ',' order by price) filter (where kind = 'outfit') as o, string_agg(rarity, ',' order by price) filter (where kind = 'yard') as y, bool_or(rotates or shelf) as r, bool_and(gift) as g
     from shop_items where season is not null group by 1 order by 1`);
@@ -834,8 +869,8 @@ try {
   eq(rows(`select distinct rarity from shop_items order by rarity`).map(r => r.rarity).filter(k => !SHOPART.frame(k)), [], 'every rarity in the catalog has a card frame');
   ok(/<svg/.test(SHOPART.coin(16)) && /<svg/.test(SHOPART.coin(48)) && SHOPART.coinBody(true) !== SHOPART.coinBody(false), 'the Shiny Gold Crown is drawn, with its own cut for small sizes');
   const rankRows = rows(`select id, kind, price, rank_tier, rotates, shelf from shop_items where rank_tier is not null order by rank_tier, kind`);
-  ok(rankRows.length === 12 && rankRows.every(r => r.price === 0 && !r.rotates && !r.shelf && ['outfit', 'yard'].includes(r.kind)) && JSON.stringify([...new Set(rankRows.map(r => r.rank_tier))]) === JSON.stringify(SETS.ranks),
-    'twelve rank items: an outfit and a yard thing for each of the Handpiece\'s six full rank-ups, price 0, on no shelf');
+  ok(rankRows.length === 40 && rankRows.every(r => r.price === 0 && !r.rotates && !r.shelf && ['outfit', 'yard'].includes(r.kind)) && JSON.stringify([...new Set(rankRows.map(r => r.rank_tier))]) === JSON.stringify(SETS.ranks),
+    'forty rank items: an outfit and a yard thing for each full rank-up of the three journeys (the Handpiece\'s six, the ModuPro\'s and the Loupes\' seven each), price 0, on no shelf');
   raises(() => sql(`insert into shop_items (id, name, kind, rarity, price, rank_tier, rotates) values ('t-rank-priced', 'X', 'outfit', 'rare', 700, 3, false)`), '23514', 'a rank item with a price');
   raises(() => sql(`insert into shop_items (id, name, kind, rarity, price) values ('t-free', 'X', 'outfit', 'rare', 0)`), '23514', 'a price of 0 without a rank');
   raises(() => sql(`insert into shop_items (id, name, kind, rarity, price, rank_tier, rotates) values ('t-rank-home', 'X', 'home', 'rare', 0, 3, false)`), '23514', 'a rank item that isn\'t an outfit or a yard thing');
@@ -961,7 +996,7 @@ try {
   // rank sets: earned by rank, never sold
   const shopOf = v => anonJson(`get_my_shop(${q(v)})`);
   const rk0 = shopOf('xp-RK');
-  ok(rk0.locked.length === 12 && rk0.locked[0].rank_tier === 1 && rk0.locked[0].name && !rk0.inventory.some(i => i.how === 'rank'), 'before any rank-up: the twelve rank items are listed as locked, each with its tier');
+  ok(rk0.locked.length === 40 && rk0.locked[0].rank_tier === 1 && rk0.locked[0].name && !rk0.inventory.some(i => i.how === 'rank'), 'before any rank-up: the forty rank items are listed as locked, each with its tier');
   eq(anonJson(`equip_item('xp-RK', 'outfit', 'rank-antique-outfit')`).error, 'not-owned', 'a rank item can\'t be put on below its rank');
   const rkBuy = anonJson(`buy_item('xp-RK', 'rank-antique-outfit', 'buy-rk-000001')`);
   ok(rkBuy.error === 'rank' && rkBuy.rank_tier === 1, `a rank item can't be bought (${JSON.stringify(rkBuy)})`);
@@ -972,7 +1007,7 @@ try {
   eq(anonJson(`equip_item('xp-RK', 'outfit', 'rank-bronze-outfit')`).error, 'not-owned', 'the next rank\'s outfit is still locked');
   const rk1 = shopOf('xp-RK');
   eq(rk1.inventory.filter(i => i.how === 'rank').map(i => i.id).sort(), ['rank-antique-outfit', 'rank-antique-yard'], 'get_my_shop lists them as owned by rank');
-  ok(rk1.locked.length === 10 && rk1.locked.every(i => i.rank_tier >= 2) && rk1.inventory.filter(i => i.how === 'gift').length === 8, 'and the ten still locked');
+  ok(rk1.locked.length === 38 && rk1.locked.every(i => i.rank_tier >= 2) && rk1.inventory.filter(i => i.how === 'gift').length === 8, 'and the thirty-eight still locked');
   eq([anonJson(`buy_item('xp-RK', 'rank-antique-outfit', 'buy-rk-000002')`).error, anonJson(`buy_item('xp-RK', 'rank-bronze-outfit', 'buy-rk-000003')`).error], ['owned', 'rank'], 'owned once reached; the next one still can\'t be bought');
   award('xp-RK', 'rep:flag:9012', 4700);
   eq(shopOf('xp-RK').inventory.filter(i => i.how === 'rank').length, 6, 'at Silver (5,000 XP): the sets of every rank passed, three in all');
@@ -981,7 +1016,22 @@ try {
   sql(`delete from xp_awards where visitor_id = 'xp-RK'; select sh_xp_rebuild(array['xp-RK'])`);
   ok(xpOf('xp-RK') === 0 && one(`select item_id from pet_equipped where visitor_id = 'xp-RK' and slot = 'outfit'`) === 'rank-silver-outfit' && anonJson(`equip_item('xp-RK', 'outfit', 'rank-silver-outfit')`).error === 'not-owned',
     'if XP ever drops below the rank, what is on stays on; it can\'t be put on again');
-  ok(shopOf('xp-T').locked.length === 0 && shopOf('xp-T').inventory.filter(i => i.how === 'rank').length === 12 && shopOf('xp-T').inventory.some(i => i.how === 'bought' && i.id === 'clover-patch' && i.at), 'past Dark Matter: all twelve, beside what was bought');
+  ok(shopOf('xp-T').locked.length === 28 && shopOf('xp-T').locked.every(i => i.rank_tier >= 7) && shopOf('xp-T').inventory.filter(i => i.how === 'rank').length === 12 && shopOf('xp-T').inventory.some(i => i.how === 'bought' && i.id === 'clover-patch' && i.at), 'at the Handpiece\'s Dark Matter: all twelve of its sets, beside what was bought, and the later journeys\' 28 still locked');
+  // the later journeys' sets (migration_v91): at each later tier an account owns that tier's set and not the next one's
+  {
+    const floor = g => num(`select min(x) from generate_series(0, 400000, 500) x where (select gtier from sh_rank(x)) >= ${g}`);
+    let had = 0, bad = [];
+    for (let g = 7; g <= 20; g++){
+      const v = 'xp-RL' + g, need = floor(g);
+      award(v, 'rep:flag:' + (9100 + g), need);
+      const sh = shopOf(v), mine = new Set(sh.inventory.filter(i => i.how === 'rank').map(i => i.id)), r = SETS.items.filter(i => i.rank != null);
+      const own = r.filter(i => i.rank === g).every(i => mine.has(i.id)), next = r.filter(i => i.rank === g + 1).some(i => mine.has(i.id));
+      if (num(`select gtier from sh_rank(${xpOf(v)})`) !== g || !own || next || mine.size !== g * 2 || sh.locked.length !== 40 - g * 2) bad.push(g + ': ' + mine.size + ' owned, ' + sh.locked.length + ' locked');
+      if (g === 7) had = anonJson(`equip_item(${q(v)}, 'outfit', 'rank-modu-stone-outfit')`).equipped.outfit === 'rank-modu-stone-outfit' && anonJson(`equip_item(${q(v)}, 'outfit', 'rank-modu-antique-outfit')`).error === 'not-owned';
+    }
+    eq(bad, [], 'at each tier of the ModuPro and the Loupes (7 to 20) an account owns that tier\'s set and every earlier one, and not the next');
+    ok(had, 'at ModuPro Stone its outfit goes on, and ModuPro Antique\'s is still locked');
+  }
   notes.push(`seasonal sets: the catalog matches sets.mjs (${SETS.items.length} rows), ${SALE.length} sample days of sh_shop_seasons, three years of shelves, throwback days, the gift set, the rank sets`);
 
   /* ---------- 13b. the shop's client (phase 4, part B): the preview's purchases, and the rare costume of the day ---------- */
@@ -1532,13 +1582,13 @@ try {
     const wantC = Object.fromEntries(SETS.coll.map(i => [i.id, i.collection]));
     const gotC = Object.fromEntries(rows(`select id, collection from shop_items where collection is not null`).map(r => [r.id, r.collection]));
     const cDiff = [...new Set([...Object.keys(wantC), ...Object.keys(gotC)])].filter(id => wantC[id] !== gotC[id]);
-    ok(cDiff.length === 0 && Object.keys(gotC).length === 48, `shop_items.collection is exactly allCollectionItems() of sets.mjs (${Object.keys(gotC).length} rows; ${cDiff.length} differ${cDiff.length ? ': ' + cDiff.slice(0, 5).join(', ') : ''})`);
+    ok(cDiff.length === 0 && Object.keys(gotC).length === 160, `shop_items.collection is exactly allCollectionItems() of sets.mjs (${Object.keys(gotC).length} rows; ${cDiff.length} differ${cDiff.length ? ': ' + cDiff.slice(0, 5).join(', ') : ''})`);
     raises(() => sql(`update shop_items set collection = 'dino' where id = 'pirate'`), '23514', 'a costume can\'t also be in a year-round collection');
     raises(() => sql(`update shop_items set collection = 'dino' where id = 'haunted-manor'`), '23514', 'a season\'s piece can\'t also be in a year-round collection');
     const C = v => anonJson(`get_my_collections(${q(v)})`), claim = v => anonJson(`claim_collections_v2(${q(v)})`);
     const of = (r, k) => (r.collections || []).find(c => c.k === k) || {};
     const c0 = C('xp-CL');
-    eq([c0.ok, c0.pays, c0.collections.length], [true, 1000, SETS.seasons.length + SETS.colls.length + 1], 'every collection: the fourteen seasons\' sets, the six year-round collections and the rare costumes');
+    eq([c0.ok, c0.pays, c0.collections.length], [true, 1000, SETS.seasons.length + SETS.colls.length + 1], 'every collection: the fourteen seasons\' sets, the year-round collections and the rare costumes');
     eq(c0.collections.map(c => c.kind).filter((x, i, a) => a.indexOf(x) === i), ['season', 'collection', 'costumes'], 'the seasons first, then the year-round collections, then the costumes');
     eq([of(c0, 'costumes').n, of(c0, 'dino').n, of(c0, 'thanksgiving').n], [10, 8, 8], 'the costumes are ten, a set or a collection eight');
     eq([of(c0, 'halloween').have, of(c0, 'halloween').done, of(c0, 'halloween').pays], [8, true, false], 'Halloween 2026\'s set: everyone\'s, complete, and it pays nothing');
@@ -1578,7 +1628,258 @@ try {
     eq([C('').error, claim('x'.repeat(81)).error], ['bad', 'bad'], 'a bad visitor id is refused');
     for (const f of [`sh_collections('xp-CL')`, `sh_collections_json('xp-CL')`]) raises(() => anon(`select ${f}`), '42501', `anon runs ${f.split('(')[0]}`);
     ok(!/xp-/.test(JSON.stringify(C('xp-CL'))) && !/xp-/.test(JSON.stringify(claim('xp-CL'))), 'neither reply carries a visitor id');
-    notes.push('collections (migration_v75): 21 (14 sets, 6 year-round, the costumes), a finished one 1,000 XP and crowns once, Halloween\'s gift never, two at once, the rebuild and Link my devices');
+    notes.push('collections (migration_v75): 35 (14 sets, 20 year-round, the costumes), a finished one 1,000 XP and crowns once, Halloween\'s gift never, two at once, the rebuild and Link my devices');
+  }
+
+  /* ---------- 14e. more ways to earn crowns (migration_v92; Sam, 2026-11-20: "Yes and backpay"): the first Tooth Fairy
+     250, the first Golden one 500, a Golden Probe won 300, a perfect mock 750, yesterday's misses all right 100, an idea
+     shipped 500, the first day back after a week away 200; each one key, as many crowns as XP, never boosted ---------- */
+  if (one(`select to_regprocedure('claim_misses_v2(text,text)') is not null`) === 't') {
+    const P = json(`sh_prizes()`);
+    eq([P.fairy, P.goldfairy, P.probe, P.perfect, P.misses, P.idea, P.back], [250, 500, 300, 750, 100, 500, 200], 'sh_prizes() has the seven new prizes');
+    ok(['fairy', 'goldfairy', 'probe', 'perfect', 'misses', 'idea', 'back'].every(k => one(`select sh_is_prize(${q(k)})`) === 't'), 'each pays as many crowns as XP');
+    // the Tooth Fairy: the first catch pays, a catch within the minute isn't one, a Golden one later pays its own once
+    const fw0 = json(`sh_wallet('xp-TF')`), f1 = anonJson(`claim_fairy_v2('xh', 'xp-TF', false)`), fw1 = json(`sh_wallet('xp-TF')`);
+    eq([f1.ok, f1.xp, f1.n, f1.src, fw1.prizes - fw0.prizes, f1.crowns], [true, 250, 1, 'fairy', 250, fw1.balance], 'the first Tooth Fairy: 250 XP and 250 crowns, and the reply carries the balance');
+    eq([anonJson(`claim_fairy_v2('xh', 'xp-TF', true)`).xp, num(`select count(*) from egg_events where visitor_id = 'xp-TF'`)], [0, 1], 'a second catch within the minute isn\'t one');
+    sql(`update egg_events set created_at = now() - interval '2 minutes' where visitor_id = 'xp-TF'`);
+    const f2 = anonJson(`claim_fairy_v2('xh', 'xp-TF', true)`);
+    eq([f2.xp, f2.n, f2.src, num(`select count(*) from egg_events where visitor_id = 'xp-TF' and qid = 'gold'`)], [500, 2, 'goldfairy', 1], 'the first Golden Tooth Fairy: 500, kept as gold');
+    sql(`update egg_events set created_at = now() - interval '2 minutes' where visitor_id = 'xp-TF'`);
+    eq([anonJson(`claim_fairy_v2('xh', 'xp-TF', true)`).xp, anon(`select record_fairy('xh', 'xp-TF')`)[0][0]], [0, '3'], 'a third catch, Golden or not, pays nothing; the old call still counts (a minute apart)');
+    eq(Number(anon(`select record_fairy('xh', 'xp-TF2')`)[0][0]), 1, 'the old call (a cached page) counts the catch');
+    eq(num(`select sum(base) from xp_awards where visitor_id = 'xp-TF2' and key = 'fairy' and src = 'fairy' and xp = base`), 250, 'and pays the first one too, never boosted');
+    // the Golden Probe: the day's first claim on a hub pays, the second person nothing; the old call pays too
+    const g1 = anonJson(`claim_golden_probe_v2('xh', 'xp-GP', 'x3')`), g2 = anonJson(`claim_golden_probe_v2('xh', 'xp-GP2', 'x3')`);
+    eq([g1.first, g1.xp, g1.src, g2.first, g2.xp], [true, 300, 'probe', false, 0], 'the Golden Probe: the first in the class wins 300, the next nothing');
+    eq([anon(`select claim_golden_probe('xm', 'xp-GP2', 'old1')`)[0][0], num(`select count(*) from xp_awards where visitor_id = 'xp-GP2' and key like 'probe:xm:%' and base = 300`)], ['t', 1], 'the old call (a cached page) wins and pays');
+    eq(anonJson(`claim_golden_probe_v2('Bad Hub', 'xp-GP', 'x3')`).error, 'bad', 'a bad hub is refused');
+    // a perfect mock: 20 questions, every one right, pays 750 once per hub; one with a miss, or cut short, doesn't
+    anon(`select admin_load_question_keys(${S}, 'xq', ${q(JSON.stringify(Array.from({ length: 24 }, (_, i) => ({ id: 'y' + (i + 1), kind: 'one', answer: [1] }))))}::jsonb)`);
+    const pm = one(`select sh_session_start(${T(0)}, 'xp-PM', 'xq', 'mock', null)`);
+    for (let i = 0; i < 20; i++) ans('xp-PM', 'y' + (i + 1), { hub: 'xq', choice: 1, ctx: 'mock', session: pm, at: 60 + i * 0.1 });
+    const pf = json(`sh_session_finish(${T(70)}, 'xp-PM', ${q(pm)}::uuid, null, 20)`);
+    eq([pf.answers, pf.correct, pf.perfect], [20, 20, 750], 'twenty right of twenty: a perfect mock, 750');
+    const pm2 = one(`select sh_session_start(${T(DAY)}, 'xp-PM', 'xq', 'mock', null)`);
+    for (let i = 0; i < 20; i++) ans('xp-PM', 'y' + (i + 1), { hub: 'xq', choice: 1, ctx: 'mock', session: pm2, at: DAY + 60 + i * 0.1 });
+    eq(json(`sh_session_finish(${T(DAY + 70)}, 'xp-PM', ${q(pm2)}::uuid, null, 20)`).perfect, 0, 'a second perfect mock in the same hub pays nothing');
+    const pm3 = one(`select sh_session_start(${T(0)}, 'xp-PM3', 'xq', 'mock', null)`);
+    for (let i = 0; i < 20; i++) ans('xp-PM3', 'y' + (i + 1), { hub: 'xq', choice: 1, ctx: 'mock', session: pm3, at: 60 + i * 0.1 });
+    eq(json(`sh_session_finish(${T(70)}, 'xp-PM3', ${q(pm3)}::uuid, null, 40)`).perfect, 0, 'twenty right of a forty-question mock left unfinished: not perfect');
+    const pm4 = one(`select sh_session_start(${T(0)}, 'xp-PM4', 'xq', 'mock', null)`);
+    for (let i = 0; i < 20; i++) ans('xp-PM4', 'y' + (i + 1), { hub: 'xq', choice: i === 7 ? 0 : 1, ctx: 'mock', session: pm4, at: 60 + i * 0.1 });
+    eq(json(`sh_session_finish(${T(70)}, 'xp-PM4', ${q(pm4)}::uuid, null, 20)`).perfect, 0, 'one miss: not perfect');
+    eq(num(`select count(*) from xp_awards where key = 'perfect:xq' and xp = 750`), 1, 'one perfect-mock prize, never boosted');
+    // the first day back after 7 or more days without studying: 200, once that day; 6 days away isn't a week
+    ans('xp-BK', 'x1', { choice: 1, at: 0 });
+    const bk6 = ans('xp-BK', 'x2', { choice: 1, at: 7 * DAY });
+    ok(!bk6.bonus.some(b => b.src === 'back'), 'back after 6 days away: no prize');
+    const bk = ans('xp-BK', 'x3', { choice: 1, at: 15 * DAY }), bk2 = ans('xp-BK', 'x4', { choice: 1, at: 15 * DAY + 60 });
+    ok(bk.bonus.some(b => b.src === 'back' && b.xp === 200 && b.n === 7) && !bk2.bonus.some(b => b.src === 'back'), `back after 7 days away: 200 on the day's first answer, not the second (${JSON.stringify(bk.bonus)})`);
+    ok(!ans('xp-BK2', 'x1', { choice: 1, at: 0 }).bonus.some(b => b.src === 'back'), 'a first day ever isn\'t a day back');
+    // yesterday's misses all right (claim_misses_v2 reads the real clock): 3 missed yesterday, all right today
+    const yday = `((date_trunc('day', now() at time zone 'America/Chicago') - interval '12 hours') at time zone 'America/Chicago')`;
+    sql(`insert into personal_answers (visitor_id, hub, qid, correct, answered_at) values
+           ('xp-YM', 'xh', 'x1', false, ${yday}), ('xp-YM', 'xh', 'x2', false, ${yday}), ('xp-YM', 'xh', 'x3', false, ${yday}), ('xp-YM', 'xh', 'x4', true, ${yday}),
+           ('xp-YM', 'xh', 'x1', true, now()), ('xp-YM', 'xh', 'x2', true, now());
+         insert into personal_answers (visitor_id, hub, qid, correct, answered_at) values ('xp-YM2', 'xh', 'x1', false, ${yday}), ('xp-YM2', 'xh', 'x2', false, ${yday}), ('xp-YM2', 'xh', 'x1', true, now()), ('xp-YM2', 'xh', 'x2', true, now());`);
+    const ym = anonJson(`claim_misses_v2('xp-YM', 'xh')`);
+    eq([ym.ok, ym.n, ym.left, ym.xp], [true, 3, 1, 0], 'one of yesterday\'s three misses still to do: nothing yet');
+    sql(`insert into personal_answers (visitor_id, hub, qid, correct, answered_at) values ('xp-YM', 'xh', 'x3', false, now()), ('xp-YM', 'xh', 'x3', true, now())`);
+    const ym2 = anonJson(`claim_misses_v2('xp-YM', 'xh')`);
+    eq([ym2.left, ym2.xp, ym2.src, anonJson(`claim_misses_v2('xp-YM', 'xh')`).xp], [0, 100, 'misses', 0], 'all three right today (one after a miss): 100, once');
+    eq(anonJson(`claim_misses_v2('xp-YM2', 'xh')`).xp, 0, 'two misses yesterday: too few for the prize');
+    eq(anonJson(`claim_misses_v2('xp-YM', 'Bad Hub')`).error, 'bad', 'a bad hub is refused');
+    // an idea shipped pays its author (section 8 shipped 'Study rooms', posted by idea-vis-1); again pays nothing
+    const iid = num(`select id from ideas where title = 'Study rooms'`);
+    eq(num(`select count(*) from xp_awards where visitor_id = 'idea-vis-1' and key = 'idea:' || ${iid} and src = 'idea' and base = 500`), 1, 'the author of a shipped idea: 500');
+    eq(anonJson(`admin_set_idea(${S}, ${iid}, 'status', 'shipped', 'Live now, really')`).paid, 0, 'shipped again: nothing more');
+    // the back pay (section 4 of the migration), run twice: the first fairy, every probe won, each hub's first perfect mock,
+    // to the primary id of a linked device; nothing twice
+    sql(`insert into egg_events (kind, hub, visitor_id, created_at) values ('fairy', 'xh', 'xp-BF', now() - interval '9 days'), ('fairy', 'xh', 'xp-BF', now() - interval '8 days');
+         insert into visitor_links (alias_id, primary_id) values ('xp-BFa', 'xp-BFp');
+         insert into egg_events (kind, hub, visitor_id, qid, day, created_at) values ('golden', 'xz', 'xp-BFa', 'q1', current_date - 5, now() - interval '5 days'), ('golden', 'xz', 'xp-BFa', 'q1', current_date - 4, now() - interval '4 days');
+         insert into mock_scores (visitor_id, hub, correct, total) values ('xp-BM', 'xh', 25, 25), ('xp-BM', 'xh', 30, 30), ('xp-BM', 'xm', 19, 19), ('xp-BM', 'xv', 24, 25);`);
+    const back = fs.readFileSync(path.join(ROOT, 'migration_v92.sql'), 'utf8').split('4. back pay')[1];
+    ok(back && back.includes('sh_award'), 'the migration has its back pay section');
+    sql(back.slice(back.indexOf('\n'))); sql(back.slice(back.indexOf('\n')));
+    eq([num(`select count(*) from xp_awards where visitor_id = 'xp-BF' and src = 'fairy'`), num(`select count(*) from xp_awards where visitor_id = 'xp-BFp' and src = 'probe'`),
+        num(`select count(*) from xp_awards where visitor_id = 'xp-BFa'`), num(`select count(*) from xp_awards where visitor_id = 'xp-BM' and src = 'perfect'`),
+        num(`select count(*) from xp_awards where visitor_id = 'xp-TF' and src = 'fairy'`)], [1, 2, 0, 1, 1],
+      'back pay: one fairy, both probes (to the primary id), one perfect mock (20+, all right), nothing twice or again for someone paid live');
+    eq(num(`select xp from xp_visitors where visitor_id = 'xp-BF'`), 250, 'the back pay is XP too');
+    notes.push('more ways to earn crowns (migration_v92): the first Tooth Fairy and the first Golden one, a Golden Probe won, a perfect mock, yesterday\'s misses all right, an idea shipped, a day back after a week away, and the back pay, each once');
+  }
+
+  /* ---------- 14f. the exam-eve boss (migration_v97; idea board #4, Sam: "This could be fun. Maybe have an xp + gold crowns
+     reward"): from 3 pm to midnight Central the night before an exam, every right answer in the hub from anyone takes a hit;
+     it falls at its HP-th right answer and everyone who landed a hit is paid once, on the server, 250 + 25 a hit up to 1,000;
+     a boss still up at midnight got away. Counted on demand from personal_answers (kept 20 seconds), never in the answer save ---------- */
+  if (one(`select to_regprocedure('get_eve_boss(text,text)') is not null`) === 't') {
+    const EP = json(`sh_eve_prize()`);
+    eq(EP, { hp: 3000, max: 1000, per: 25, base: 250, hour: 15 }, 'sh_eve_prize(): 3 pm, 3,000 HP, 250 + 25 a hit up to 1,000');
+    eq(rows(`select hub, day::text, exam_date::text, hp from eve_bosses where hub = 'review-of-systems' order by day`),
+      [{ hub: 'review-of-systems', day: '2026-12-02', exam_date: '2026-12-03', hp: 3000 }, { hub: 'review-of-systems', day: '2026-12-09', exam_date: '2026-12-10', hp: 3000 }],
+      'Review of Systems\' two eves are in');
+    // a made-up eve after every made-up answer above, so its answers are the newest (as they are on the live database), and
+    // more than 30 days before section 16's clock (2031-01-01), which packs every answer
+    const ED = '2030-11-10', at = (hm, s) => `('${ED} ${hm}:${String(s || 0).padStart(2, '0')}'::timestamp at time zone 'America/Chicago')`;
+    const at2 = (d, hm) => `('${d} ${hm}:00'::timestamp at time zone 'America/Chicago')`;
+    const eve = (hub, t, v) => json(`sh_eve_boss(${t}, ${q(hub)}, ${v ? q(v) : 'null'})`);
+    sql(`insert into eve_bosses (hub, day, exam_date, hp) values ('xe', '${ED}', '2030-11-11', 100), ('xl', '${ED}', '2030-11-11', 100);
+         insert into visitor_links (alias_id, primary_id) values ('xp-EVa', 'xp-EVp');`);
+    const put = (v, hub, n, hm, right, s0) => sql(`insert into personal_answers (visitor_id, hub, qid, correct, answered_at)
+      select ${q(v)}, ${q(hub)}, 'e' || g, ${right ? 'true' : 'false'}, ${at(hm)} + make_interval(secs => ${s0 || 0} + g) from generate_series(1, ${n}) g`);
+    const soon = eve('xe', at('14:00'), 'xp-EVA');
+    eq([soon.ok, soon.boss.state, soon.boss.hp, soon.boss.hits, soon.you.hits, soon.you.pay, soon.prize.max], [true, 'soon', 100, 0, 0, 0, 1000], 'before 3 pm: soon, full HP');
+    put('xp-EVA', 'xe', 5, '14:30', true);            // before 3 pm: not a hit
+    put('xp-EVA', 'xother', 10, '18:05', true);        // another hub: not a hit
+    put('xp-EVA', 'xe', 7, '18:10', false);            // wrong: not a hit
+    put('xp-EVA', 'xe', 40, '18:20', true);
+    put('xp-EVa', 'xe', 15, '18:30', true); put('xp-EVp', 'xe', 15, '18:40', true);   // one person, two linked devices: 30
+    put('xp-EVC', 'xe', 20, '18:50', true); put('xp-EVD', 'xe', 5, '19:00', true);
+    const sid = num(`select sh_answer_id_at(${at('15:00')})`), first = num(`select min(id) from personal_answers where hub = 'xother'`);
+    ok(sid <= first && sid > num(`select max(id) from personal_answers where hub = 'xe' and answered_at < ${at('15:00')}`), `the first answer at 3 pm is found by the binary search (${sid}, ${first})`);
+    // the real answer path counts too: two right through sh_answer
+    anon(`select admin_load_question_keys(${S}, 'xe', ${q(JSON.stringify([{ id: 'k1', kind: 'one', answer: [2] }, { id: 'k2', kind: 'one', answer: [0] }]))}::jsonb)`);
+    json(`sh_answer(${at('19:10')}, 'xp-EVE', 'xe', 'k1', 2, null, null, null, 'bank', null, null, null)`);
+    json(`sh_answer(${at('19:10', 30)}, 'xp-EVE', 'xe', 'k2', 0, null, null, null, 'bank', null, null, null)`);
+    const up = eve('xe', at('20:00'), 'xp-EVA'), upB = eve('xe', at('20:00', 1), 'xp-EVa');
+    eq([up.boss.state, up.boss.hits, up.boss.left, up.boss.people, up.you.hits, up.you.pay, up.you.paid], ['up', 97, 3, 5, 40, 1000, 0], 'at 8 pm: 97 hits from 5 people; 40 of them yours, worth the full 1,000 if it falls');
+    eq([upB.you.hits, upB.you.pay], [30, 1000], 'a linked device counts the person\'s hits together (15 + 15)');
+    eq(eve('xe', at('20:00', 2), 'xp-EVD').you.pay, 375, 'five hits: 250 + 5 × 25');
+    const none = eve('xe', at('20:00', 3), 'xp-NONE').you;
+    eq([none.hits, none.pay, none.paid], [0, 0, 0], 'no hits: nothing to win');
+    const cnt = one(`select counted_at::text from eve_bosses where hub = 'xe'`);
+    put('xp-EVD', 'xe', 1, '20:00', true, 4);
+    eq([eve('xe', at('20:00', 10)).boss.hits, one(`select counted_at::text from eve_bosses where hub = 'xe'`)], [97, cnt], 'a count under 20 seconds old is kept');
+    eq(eve('xe', at('20:00', 30)).boss.hits, 98, 'and done again after 20 seconds');
+    ok(anonJson(`get_eve_boss('xe', 'xp-EVA')`).boss === null, 'the live call on any other day: no boss');
+    // it falls at its 100th right answer; everyone who landed a hit before it is paid once, to the linked id
+    put('xp-EVF', 'xe', 4, '20:10', true);
+    put('xp-EVA', 'xe', 3, '20:15', true);             // after the fall: no more hits
+    const w0 = json(`sh_wallet('xp-EVA')`), down = eve('xe', at('20:20'), 'xp-EVA');
+    const fall = one(`select (answered_at at time zone 'America/Chicago')::text from personal_answers where visitor_id = 'xp-EVF' and hub = 'xe' order by id offset 1 limit 1`);
+    eq([down.boss.state, down.boss.hits, down.boss.left, down.boss.people, down.you.hits, down.you.paid, typeof down.you.crowns],
+      ['down', 100, 0, 6, 40, 1000, 'number'], 'it falls at its 100th hit (the second of the last four): 6 people paid, you 1,000, with your balance');
+    eq(one(`select (fell_at at time zone 'America/Chicago')::text from eve_bosses where hub = 'xe'`), fall, 'the fall is the time of its 100th right answer');
+    eq(rows(`select visitor_id, base, xp, src, hub from xp_awards where key = 'eve:xe:${ED}' order by visitor_id`), [
+      { visitor_id: 'xp-EVA', base: 1000, xp: 1000, src: 'boss', hub: 'xe' }, { visitor_id: 'xp-EVC', base: 750, xp: 750, src: 'boss', hub: 'xe' },
+      { visitor_id: 'xp-EVD', base: 400, xp: 400, src: 'boss', hub: 'xe' }, { visitor_id: 'xp-EVE', base: 300, xp: 300, src: 'boss', hub: 'xe' },
+      { visitor_id: 'xp-EVF', base: 300, xp: 300, src: 'boss', hub: 'xe' }, { visitor_id: 'xp-EVp', base: 1000, xp: 1000, src: 'boss', hub: 'xe' }],
+      'each paid 250 + 25 a hit up to 1,000, once, never boosted; the linked device\'s hits paid to its primary id, the alias nothing');
+    eq(json(`sh_wallet('xp-EVA')`).prizes - w0.prizes, 1000, 'as many crowns as XP (a boss\'s prize)');
+    eq([eve('xe', at('21:00'), 'xp-EVA').you.paid, num(`select count(*) from xp_awards where key = 'eve:xe:${ED}'`)], [1000, 6], 'asked again: nothing paid twice');
+    eq(eve('xe', at2('2030-11-11', '09:00'), 'xp-EVp').boss.state, 'down', 'on the exam day, last night\'s boss: down');
+    eq(eve('xe', at2('2030-11-12', '09:00'), 'xp-EVp').boss, null, 'the day after: none');
+    // a boss still up at midnight got away: nobody is paid
+    put('xp-EVA', 'xl', 60, '21:00', true);
+    eq(eve('xl', at('23:30'), 'xp-EVA').boss.state, 'up', 'xl at 11:30 pm: still up');
+    put('xp-EVA', 'xl', 30, '23:59', true);            // 23:59:01 to 23:59:30, before midnight
+    const lost = eve('xl', at2('2030-11-11', '00:10'), 'xp-EVA');
+    eq([lost.boss.state, lost.boss.hits, lost.boss.left, lost.you.hits, lost.you.paid], ['lost', 90, 10, 90, 0], 'after midnight, 90 of 100: it got away; no pay');
+    eq(num(`select count(*) from xp_awards where key like 'eve:xl:%'`), 0, 'nobody paid for a boss that got away');
+    put('xp-EVA', 'xl', 20, '23:59', true, 40);        // answers saved after it's settled never count
+    eq(eve('xl', at2('2030-11-11', '00:20'), 'xp-EVA').boss.hits, 90, 'settled: never counted again');
+    // the job: counts every boss whose window has begun (on the real clock: none here are due) and answers its count
+    ok(Number(one(`select sh_eve_tick()`)) >= 0, 'sh_eve_tick runs');
+    sql(`insert into eve_bosses (hub, day, exam_date, hp) values ('xt', (now() at time zone 'America/Chicago')::date - 1, (now() at time zone 'America/Chicago')::date, 100)`);
+    one(`select sh_eve_tick()`);
+    ok(one(`select settled_at is not null and fell_id is null from eve_bosses where hub = 'xt'`) === 't', 'the job settles last night\'s boss after midnight with no page asking');
+    // the After merge workflow's eves step (tools/after-merge/run.js): the eves still to come follow hubs.js; one that has
+    // started, or a past one, never moves
+    const AM = require('../after-merge/run.js'), cday = one(`select (now() at time zone 'America/Chicago')::date::text`);
+    const plus = n => { const d = new Date(cday + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+    sql(`insert into eve_bosses (hub, day, exam_date, hp) values ('xs', ${q(plus(3))}, ${q(plus(4))}, 3000), ('xs', ${q(plus(5))}, ${q(plus(6))}, 3000), ('xs', ${q(plus(-3))}, ${q(plus(-2))}, 3000);
+         update eve_bosses set start_id = 1 where hub = 'xs' and day = ${q(plus(5))}`);
+    sql(AM.examEvesSql(AM.examEves({ hubs: [{ id: 'xs', exams: [{ date: plus(8), eveBoss: 2500 }, { date: plus(6), eveBoss: 9000 }] }, { id: 'xs2', exams: [{ date: plus(2) }] }] })));
+    eq(rows(`select hub, day::text, hp from eve_bosses where hub in ('xs', 'xs2') order by hub, day`), [
+      { hub: 'xs', day: plus(-3), hp: 3000 }, { hub: 'xs', day: plus(5), hp: 3000 }, { hub: 'xs', day: plus(7), hp: 2500 }, { hub: 'xs2', day: plus(1), hp: 3000 }],
+      'the eves step: a dropped exam\'s eve comes out, a new one goes in (its own HP, or 3,000), a started or past boss is left as it was');
+    sql(AM.examEvesSql([]));
+    eq(rows(`select hub, day::text from eve_bosses where hub in ('xs', 'xs2') order by day`), [{ hub: 'xs', day: plus(-3) }, { hub: 'xs', day: plus(5) }], 'no exams in hubs.js: the eves to come come out, the started one stays');
+    // bad input; anon can't read the table
+    eq([eve('Bad Hub', at('20:00')).error, eve('xe', at('20:00'), 'x'.repeat(81)).error], ['bad', 'bad'], 'a bad hub or visitor is refused');
+    raises(() => anon(`select count(*) from eve_bosses`), '42501', 'anon can\'t read eve_bosses');
+    raises(() => anon(`select sh_eve_count(now(), 'xe', '${ED}'::date, true)`), '42501', 'anon can\'t run the count');
+    // every poll calls these, so none is a SQL function (it couldn't be inlined and would be planned again on every call)
+    eq(rows(`select p.proname, l.lanname from pg_proc p join pg_language l on l.oid = p.prolang join pg_namespace n on n.oid = p.pronamespace
+             where n.nspname = 'public' and (p.proname like 'sh\\_eve\\_%' or p.proname in ('get_eve_boss', 'sh_answer_id_at')) and l.lanname <> 'plpgsql'`), [],
+      'every function of the exam-eve boss is PL/pgSQL');
+    eq(num(`select count(*) from pg_proc where pronamespace = 'public'::regnamespace and (proname like 'sh\\_eve\\_%' or proname in ('get_eve_boss', 'sh_answer_id_at'))`), 7,
+      'the seven functions of the exam-eve boss are there');
+    notes.push('the exam-eve boss (migration_v97): soon, up, down and lost; hits counted from the answers (linked devices together), kept 20 s; the fall at its HP-th right answer pays everyone who hit once; midnight settles it; the job settles it with no page asking');
+  }
+
+  /* ---------- 14g. the weekly class challenge (migration_v98, idea board #6): 100 answers Monday to Sunday (Central;
+     Sam, 2026-11-22: "lets do 100"), in any hub and any part of it, give that week's pennant, once, and pay `week`; the Monday sweep makes the ones the page missed;
+     the class count shows only from 5; a linked device counts and is paid under its main id ---------- */
+  if (one(`select to_regprocedure('claim_week_v2(text)') is not null`) === 't') {
+    const P = json(`sh_prizes()`);
+    eq([P.week, one(`select sh_is_prize('week')`), num(`select sh_week_goal()`)], [500, 't', 100], 'sh_prizes() has week, 500, paid in crowns too; the goal is 100');
+    // the week: Monday 00:00 to Sunday 23:59:59 Central (2030-03-10 is the day the clocks change)
+    eq([one(`select sh_week_of(${T(0)})`), one(`select sh_week_of('2030-03-04 05:59:59+00')`), one(`select sh_week_of('2030-03-04 06:00:00+00')`),
+        one(`select sh_week_of('2030-03-11 04:59:59+00')`), one(`select sh_week_of('2030-03-11 05:00:00+00')`)],
+       [D0, '2030-02-25', D0, D0, '2030-03-11'], 'a week is Monday to Sunday, Central time, across the change to summer time');
+    const many = (v, k, at, hub, step) => sql(`insert into personal_answers (visitor_id, hub, qid, correct, answered_at)
+      select ${q(v)}, ${q(hub || 'xh')}, 'x' || (1 + g % 20), g % 3 > 0, ${typeof at === 'string' ? at : T(at)} + make_interval(secs => g * ${step || 20}) from generate_series(1, ${k}) g`);
+    // 5 late on the Sunday before (last week), 60 on Monday, 39 on Sunday in another hub: 99 this week
+    many('xp-WK', 5, -45000); many('xp-WK', 60, 0); many('xp-WK', 39, 6 * DAY, 'xm');
+    const c49 = json(`sh_claim_week(${T(6 * DAY + 900)}, 'xp-WK')`);
+    eq([c49.ok, c49.xp, c49.why, c49.n, c49.goal, c49.week, c49.src], [true, 0, 'short', 99, 100, D0, 'week'], '99 answers this week: not yet');
+    // the 100th is a mock's
+    const ms = one(`select sh_session_start(${T(6 * DAY + 1000)}, 'xp-WK', 'xh', 'mock', null)`);
+    ans('xp-WK', 'x2', { choice: 1, ctx: 'mock', session: ms, at: 6 * DAY + 1010 });
+    const w0 = json(`sh_wallet('xp-WK')`);
+    const c50 = json(`sh_claim_week(${T(6 * DAY + 1020)}, 'xp-WK')`), w1 = json(`sh_wallet('xp-WK')`);
+    eq([c50.xp, c50.pennant, c50.n, c50.week, c50.have, c50.class, w1.prizes - w0.prizes, c50.crowns], [500, true, 100, D0, 1, null, 500, w1.balance],
+       'the 100th answer (a mock\'s): the pennant, 500 XP and 500 crowns; the class count hidden under 5');
+    const again = json(`sh_claim_week(${T(6 * DAY + 1030)}, 'xp-WK')`);
+    eq([again.xp, again.repeat, num(`select count(*) from week_pennants where visitor_id = 'xp-WK'`), num(`select count(*) from xp_awards where visitor_id = 'xp-WK' and key = 'week:' || ${q(D0)} and xp = 500`)],
+       [0, true, 1, 1], 'asking again pays nothing: one pennant, one prize, never boosted');
+    const my = json(`sh_my_week(${T(6 * DAY + 1100)}, 'xp-WK')`);
+    eq([my.week, my.goal, my.n, my.done, my.class, my.pennants, my.pays], [D0, 100, 100, true, null, [D0], 500], 'this week as the page reads it');
+    const next = json(`sh_my_week(${T(7 * DAY)}, 'xp-WK')`);
+    eq([next.week, next.n, next.done, next.pennants], ['2030-03-11', 0, false, [D0]], 'the next Monday starts at 0 and keeps the pennant');
+    // the class: four have it, the count stays hidden; the fifth shows it
+    for (const v of ['xp-WC1', 'xp-WC2', 'xp-WC3', 'xp-WC4', 'xp-WC5', 'xp-WC6']) many(v, 100, 3600);
+    many('xp-WC7', 99, 3600);
+    const cl = ['xp-WC1', 'xp-WC2', 'xp-WC3'].map(v => json(`sh_claim_week(${T(2 * DAY)}, ${q(v)})`).class);
+    const c5 = json(`sh_claim_week(${T(2 * DAY)}, 'xp-WC4')`);
+    eq([cl, c5.class, json(`sh_my_week(${T(2 * DAY)}, 'xp-WC7')`).class], [[null, null, null], 5, 5], 'the class count shows from 5 people, to everyone');
+    // a linked device: 60 answers still under the device's own id (a tab open through the link), 40 under the main id
+    many('xp-WAa', 60, 3 * DAY); many('xp-WAp', 40, 3 * DAY + 1300);
+    sql(`insert into visitor_links (alias_id, primary_id) values ('xp-WAa', 'xp-WAp')`);
+    const wa = json(`sh_claim_week(${T(3 * DAY + 2200)}, 'xp-WAa')`), wp = json(`sh_claim_week(${T(3 * DAY + 2300)}, 'xp-WAp')`);
+    eq([wa.xp, wa.n, wp.xp, wp.repeat, num(`select count(*) from xp_awards where visitor_id = 'xp-WAp' and src = 'week'`), num(`select count(*) from xp_awards where visitor_id = 'xp-WAa' and src = 'week'`),
+        rows(`select visitor_id, n from week_pennants where visitor_id in ('xp-WAa', 'xp-WAp')`)],
+       [500, 100, 0, true, 1, 0, [{ visitor_id: 'xp-WAp', n: 100 }]], 'two linked devices make one week: claimed from either, counted and paid once, under the main id');
+    const ma = json(`sh_my_week(${T(3 * DAY + 2400)}, 'xp-WAa')`);
+    eq([ma.n, ma.done, ma.pennants], [100, true, [D0]], 'the linked device reads the main id\'s week');
+    // Monday's sweep: the one who got there without claiming (xp-WC5), dated the week's last second; a linked device's
+    // answers (xp-WC6, linked to xp-WCp, never claimed) go to its main id; 99 isn't enough
+    sql(`insert into visitor_links (alias_id, primary_id) values ('xp-WC6', 'xp-WCp')`);
+    eq([num(`select sh_week_sweep(${T(7 * DAY + 3600)})`), num(`select sh_week_sweep(${T(7 * DAY + 7200)})`)], [2, 0], 'the sweep makes the missed pennants once');
+    eq(rows(`select visitor_id, how, (at at time zone 'America/Chicago')::text as at, n from week_pennants where visitor_id in ('xp-WC5', 'xp-WCp') order by 1`),
+       [{ visitor_id: 'xp-WC5', how: 'sweep', at: '2030-03-10 23:59:59', n: 100 }, { visitor_id: 'xp-WCp', how: 'sweep', at: '2030-03-10 23:59:59', n: 100 }],
+       'a swept pennant is dated Sunday 23:59:59 Central, a linked device\'s under its main id');
+    eq([num(`select count(*) from week_pennants where visitor_id in ('xp-WC6', 'xp-WC7')`), num(`select count(*) from xp_awards where visitor_id = 'xp-WC5' and src = 'week' and d = '2030-03-10'`)],
+       [0, 1], 'nothing for 99 answers or under the linked device\'s own id; the sweep pays the prize on the week\'s Sunday');
+    // linking devices: the alias's pennants move to the primary id, a week both had kept once
+    sql(`insert into week_pennants (visitor_id, week, n, at) values ('xp-WLa', '2030-02-25', 51, now()), ('xp-WLa', ${q(D0)}, 52, now()), ('xp-WLp', ${q(D0)}, 60, now());
+         insert into visitor_links (alias_id, primary_id) values ('xp-WLa', 'xp-WLp')`);
+    eq([num(`select count(*) from week_pennants where visitor_id = 'xp-WLa'`), rows(`select week::text, n from week_pennants where visitor_id = 'xp-WLp' order by week`)],
+       [0, [{ week: '2030-02-25', n: 51 }, { week: D0, n: 60 }]], 'Link my devices moves the pennants to the primary id');
+    // from the page, on the real clock; refusals; no visitor id in a reply. The answers start no earlier than this
+    // week's Monday 00:00 Central, so a run just after it doesn't put some in last week (BUG-204)
+    many('xp-WN', 100, `greatest(now() - interval '1001 seconds', sh_week_of(now())::timestamp at time zone 'America/Chicago')`, 'xh', 5);
+    const wn = anonJson(`claim_week_v2('xp-WN')`), gm = anonJson(`get_my_week_v2('xp-WN')`);
+    eq([wn.xp, wn.pennant, gm.done, gm.n, gm.pennants.length], [500, true, true, 100, 1], 'claim_week_v2 and get_my_week_v2 from the page');
+    eq([anonJson(`claim_week_v2('')`).error, anonJson(`claim_week_v2(null)`).error, anonJson(`get_my_week_v2(null)`).n, anonJson(`get_my_week_v2(null)`).pennants],
+       ['bad', 'bad', 0, []], 'a bad visitor is refused; no visitor reads an empty week');
+    ok(!/xp-/.test(JSON.stringify([c50, my, wn, gm])), 'no reply carries a visitor id');
+    raises(() => anon(`select * from week_pennants`), '42501', 'the pennants table is closed to visitors');
+    notes.push('the weekly class challenge (migration_v98): the week across the clock change, 99 not yet, a mock\'s 100th pays 500 once, the class count from 5, Monday\'s sweep once, linked devices as one person, Link my devices, the page\'s two calls');
   }
 
   /* ---------- 14b. the awards' running totals (migration_v79): after everything above (answers, mocks, medals, cards,
@@ -1630,11 +1931,21 @@ try {
     const drop = (o, ks) => { const c = Object.assign({}, o); ks.forEach(k => delete c[k]); return c; };
     for (const [v, h] of [['xp-B', 'xh'], ['xp-L1', 'xm'], ['xp-none', 'xh']]) {
       const b1 = json(`get_widget_bootstrap(${q(v)}, ${q(h)})`), b2 = json(`get_widget_bootstrap_v2(${q(v)}, ${q(h)})`);
-      eq(Object.keys(b2).sort(), Object.keys(b1).concat(['shop', 'answers_id', 'answers_n', 'answers_part']).filter((k, i, a) => a.indexOf(k) === i).sort(), `the bootstrap v2 for ${v} has v1's keys and the shop`);
-      eq(JSON.stringify(drop(b2, ['rank', 'pet_days', 'inbox', 'shop', 'answers_id', 'answers_n', 'answers_part'])), JSON.stringify(drop(b1, ['rank', 'pet_days', 'inbox'])), `the bootstrap v2 for ${v}: v1's parts, the same values`);
+      eq(Object.keys(b2).sort(), Object.keys(b1).concat(['shop', 'answers_id', 'answers_n', 'answers_part', 'name_custom', 'ideas_new']).filter((k, i, a) => a.indexOf(k) === i).sort(), `the bootstrap v2 for ${v} has v1's keys and the shop`);
+      eq(JSON.stringify(drop(b2, ['rank', 'pet_days', 'inbox', 'shop', 'answers_id', 'answers_n', 'answers_part', 'name_custom', 'ideas_new'])), JSON.stringify(drop(b1, ['rank', 'pet_days', 'inbox'])), `the bootstrap v2 for ${v}: v1's parts, the same values`);
+      // migration_v94: whether the name is one someone picked (visitor_names), so a linked device can drop its copy
+      eq(b2.name_custom, num(`select count(*) from visitor_names where visitor_id = ${q(v)}`) > 0, `the bootstrap v2 for ${v} says whether its name was picked`);
       eq([b2.rank, b2.pet_days, b2.inbox], [json(`get_rank_profile_v2(${q(v)})`), json(`coalesce((select jsonb_agg(to_jsonb(pd) order by pd.d) from get_pet_days_v2(${q(v)}) pd), '[]'::jsonb)`),
         json(`coalesce((select jsonb_agg(to_jsonb(i) order by i.at desc) from get_my_inbox_v2(${q(v)}) i), '[]'::jsonb)`)], `the bootstrap v2 for ${v}: the v2 rank, Timmy's days and Inbox`);
+      // migration_v107: the new ideas for the new-idea notice
+      eq(b2.ideas_new, json(`sh_ideas_new(${q(v)})`), `the bootstrap v2 for ${v}: the new ideas (migration_v107)`);
     }
+    // v94: a name picked, then "Go back to a random name": the linked device reads name_custom false and the random name
+    anon(`select set_display_name('xp-NC', 'Count Plaqula')`);
+    eq(json(`get_widget_bootstrap_v2('xp-NC', 'xh')->'name_custom'`), true, 'a picked name: name_custom true');
+    anon(`select clear_display_name('xp-NC')`);
+    const nc = json(`get_widget_bootstrap_v2('xp-NC', 'xh')`);
+    eq([nc.name_custom, nc.display_name], [false, json(`to_jsonb(anon_name('xp-NC'))`)], 'back to a random name: name_custom false, with the random name');
     // v84: the answers after the device's newest, and the bootstrap with the device's cursor
     {
       const all = json(`get_my_answers_since('xp-B', 'xh')`), cut = Math.max(0, all.answers.length - 3);
@@ -1668,6 +1979,521 @@ try {
     sql(`drop function public.zz_anon_name_old(text)`);
     notes.push('fewer calls (migration_v82): class numbers in one call, the analytics in one call, the shop\'s day stored, the bootstrap built once, the answers, the class name by lookup');
   }
+
+  /* ---------- 21. the boards keep a tie in one order, and Link my devices rebuilds once (migration_v103). Before section
+     16, which packs every answer away: the replay check reads them ---------- */
+  if (one(`select position('sh.linking' in prosrc) > 0 from pg_proc where proname = 'redeem_link_code'`) === 't') {
+    // the replay looks a boost up inline now: every award it works out, for every made-up visitor so far, is its base times
+    // what sh_xp_mult says at that moment, boosted ones included
+    const rp = rows(`select count(*)::int as n, (count(*) filter (where r.xp <> r.base * sh_xp_mult(r.visitor_id, r.at)))::int as off,
+        (count(*) filter (where r.base > 0 and r.xp = 2 * r.base))::int as doubled
+      from sh_xp_replay(array(select distinct visitor_id from personal_answers)) r`)[0];
+    ok(rp.n > 100 && rp.doubled > 0 && rp.off === 0,
+      `the replay's boost lookup pays what sh_xp_mult says on every award (${rp.n} awards, ${rp.doubled} doubled by a boost, ${rp.off} differ)`);
+
+    // a link rebuilds once: not when the answers move (sh.linking), at the end, and what it leaves is what a rebuild leaves
+    const out = (t) => { const s = sql(t).map(x => x.join('')).join('\n'); return k => (new RegExp('(?:^|\\n)' + k + ':([^\\n]*)').exec(s) || [])[1]; };
+    const calls = `pg_stat_get_xact_function_calls('public.sh_xp_rebuild(text[])'::regprocedure)`;
+    const pair = sql(`select visitor_id from personal_answers group by 1 order by count(*) desc, 1 limit 2`).map(r => r[0]);
+    const state = v => `(select md5(string_agg(x.j, '|' order by x.j)) from (
+        select 'v' || row_to_json(a)::text as j from xp_visitors a where a.visitor_id = ${q(v)}
+        union all select 'd' || row_to_json(b)::text from xp_days b where b.visitor_id = ${q(v)}
+        union all select 's' || row_to_json(c)::text from xp_seen c where c.visitor_id = ${q(v)}
+        union all select 'w' || json_build_array(e.key, e.src, e.hub, e.base, e.xp, e.at, e.d)::text from xp_awards e where e.visitor_id = ${q(v)}) x)`;
+    const lk = out(`begin; set local track_functions = 'pl';
+      select 'R:' || redeem_link_code(create_link_code(${q(pair[0])}), ${q(pair[1])});
+      select 'N:' || ${calls}; select 'F:' || coalesce(current_setting('sh.linking', true), '');
+      select 'A:' || ${state(pair[0])}; select 'X:' || (select xp from xp_visitors where visitor_id = ${q(pair[0])});
+      select sh_xp_rebuild(array[${q(pair[0])}]); select 'B:' || ${state(pair[0])};
+      rollback;`);
+    eq([lk('R'), lk('N'), lk('F')], [pair[0], '1', 'off'], `Link my devices rebuilds XP once, at its end (${pair.join(' + ')}), and turns sh.linking back off`);
+    ok(lk('A') && lk('A') === lk('B') && +lk('X') > 0, 'what the link leaves (XP, days, the questions seen, every award) is exactly what a rebuild gives');
+    const up = out(`begin; set local track_functions = 'pl';
+      update personal_answers set correct = correct where id = (select min(id) from personal_answers where visitor_id = ${q(pair[0])});
+      select 'N:' || ${calls}; rollback;`);
+    eq(up('N'), '1', 'outside a link, an answer changed still rebuilds its person (the update trigger)');
+
+    // ties: four made-up people on one place of every board, two with one name and one in lower case
+    const TIES = [['xp-TIE-c', 'Tie Charlie'], ['xp-TIE-b', 'tie bravo'], ['xp-TIE-a2', 'Tie Alpha'], ['xp-TIE-a1', 'Tie Alpha']];
+    const ids = `array[${TIES.map(t => q(t[0])).join(', ')}]`;
+    const want = ['xp-TIE-a1', 'xp-TIE-a2', 'xp-TIE-b', 'xp-TIE-c'];   /* by the name shown, case aside, then the id */
+    const key = Object.fromEntries(want.map(v => [v, one(`select sh_visit_key(${q(v)})`)]));
+    const K = want.map(v => key[v]);
+    const seed = `insert into visitor_names (visitor_id, display_name) values ${TIES.map(t => `(${q(t[0])}, ${q(t[1])})`).join(', ')};
+      insert into xp_visitors (visitor_id, xp, days, answers, correct, best_days) select v, 99999999, 1000, 777, 1, 1000 from unnest(${ids}) v;
+      insert into xp_days (visitor_id, d, n, c, raw) select v, (now() at time zone 'America/Chicago')::date - g, 1, 1, 1 from unnest(${ids}) v, generate_series(0, 999) g;
+      insert into correct_streaks (visitor_id, current_streak, best_streak) select v, 99999, 99999 from unnest(${ids}) v;
+      insert into arcade_scores (hub, game, visitor_id, score) select 'xt-tie', 'board', v, 500 from unnest(${ids}) v;
+      insert into egg_events (kind, hub, visitor_id) select 'fairy', 'xh', v from unnest(${ids}) v, generate_series(1, 500);`;
+    // the same rows again, deleted and put back in the other order, so the database reads them in a different order
+    const shuffle = ['visitor_names', 'xp_visitors', 'xp_days', 'correct_streaks'].map(t => `create temp table zz_${t} on commit drop as select * from ${t} where visitor_id like 'xp-TIE-%';
+        delete from ${t} where visitor_id like 'xp-TIE-%'; insert into ${t} select * from zz_${t} order by visitor_id desc;`).join('\n') + `
+      delete from arcade_scores where visitor_id like 'xp-TIE-%'; insert into arcade_scores (hub, game, visitor_id, score) select 'xt-tie', 'board', v, 500 from unnest(${ids}) v order by v desc;
+      delete from egg_events where visitor_id like 'xp-TIE-%'; insert into egg_events (kind, hub, visitor_id) select 'fairy', 'xh', v from unnest(${ids}) v, generate_series(1, 500) order by v desc;`;
+    const boards = `(json_build_object(
+      'rank', (select json_agg(json_build_array(r.rnk, r.visit, r.is_me)) from get_rank_board_v2('xp-TIE-a2', 1) r),
+      'streak2', (select json_agg(json_build_array(r.display_name, r.visit)) from get_leaderboard_v2(2) r),
+      'streak', (select json_agg(r.visit) from get_leaderboard_v2(50) r),
+      'correct', (select json_agg(json_build_array(r.kind, r.visit)) from get_correct_streak_stats_v2() r),
+      'arcade', (select json_agg(json_build_array(r.rnk, r.visit)) from get_arcade_leaderboard_v2('xt-tie', 'board', null, 10) r),
+      'fairy2', (select json_agg(r.display_name) from get_fairy_board(2) r),
+      'fairy3', (select json_agg(r.display_name) from get_fairy_board(3) r)))::text`;
+    const bd = out(`begin; ${seed} select 'P:' || ${boards}; ${shuffle} select 'Q:' || ${boards}; rollback;`);
+    const b1 = JSON.parse(bd('P') || '{}'), b2 = JSON.parse(bd('Q') || '{}');
+    eq(b1.rank, K.map(k => [1, k, k === key['xp-TIE-a2']]), 'the Ranks board: four people tied on first place, by the name shown (case aside), then the id; your own row among them');
+    eq([b1.streak2, (b1.streak || []).slice(0, 4)], [[['Tie Alpha', K[0]], ['Tie Alpha', K[1]]], K],
+      'the streaks board: a tie in the same order, and at its limit (2 rows) the first two of it');
+    eq(b1.correct, [['active', K[0]], ['record', K[0]]], 'the right-in-a-row records: of four tied, the first by name, then id');
+    eq(b1.arcade, K.map(k => [1, k]), 'the arcade board: a tie on first place in the same order');
+    eq([b1.fairy2, b1.fairy3], [['Tie Alpha', 'Tie Alpha'], ['Tie Alpha', 'Tie Alpha', 'tie bravo']], 'the fairy board: at its limit, the first of a tie by name');
+    eq(b2, b1, 'every board the same after the tied rows are deleted and put back in the other order');
+    notes.push('the boards keep a tie in one order (migration_v103): by the name shown, then the id, at a board\'s limit too; Link my devices rebuilds once, with the same result; the replay\'s inline boost lookup pays as sh_xp_mult');
+  } else problems.push('migration_v103 (the boards\' tie order, Link my devices rebuilding once) is not in the schema or the pending list');
+
+  /* ---------- 16. an archived hub's answers packed away (migration_v96) ---------- */
+  {
+    // every made-up visitor of the suites above, and everything a page or a board shows them; before and after the pack
+    const ids = `(select visitor_id as v from xp_visitors union select visitor_id from personal_answers union select visitor_id from correct_streaks union select visitor_id from xp_awards)`;
+    const snapSql = `json_build_object(
+      'people', (select json_agg(json_build_object('v', i.v,
+          'xp', (select row_to_json(x) from xp_visitors x where x.visitor_id = i.v),
+          'wallet', sh_wallet(i.v), 'rank', get_rank_profile_v2(i.v), 'first', first_seen(i.v), 'name', anon_name(i.v),
+          'mastery', (select json_agg(m order by m.hub) from get_hub_mastery(i.v) m),
+          'pet', (select json_agg(d order by d.d) from get_pet_days_v2(i.v) d where d.d > (now() at time zone 'America/Chicago')::date - 61),
+          'awards', (select json_agg(json_build_array(t.src, t.base, t.xp) order by t.src) from xp_award_totals t
+                     where t.visitor_id = i.v and (t.base <> 0 or t.xp <> 0))) order by i.v) from ${ids} i),
+      -- each board's rows in the order the board gives them: the pack's deletes change the order the database reads rows
+      -- in, which until migration_v103 could move people tied on a place (a CI run, 2026-11-22); since v103 a tie is in
+      -- one order (the name shown, then the id), so the boards must come back exactly the same. The trophy rates by text
+      'boards', json_build_array((select json_agg(r) from get_rank_board_v2(null, 500) r),
+        (select json_agg(r) from get_leaderboard_v2(500) r),
+        (select json_agg(r) from get_correct_streak_stats_v2() r), (select json_agg(r order by r::text) from get_trophy_stats_v2() r),
+        (select json_agg(r) from get_arcade_leaderboard_v2('xh', 'board', 'xp-Q', 50) r)))`;
+    const snap = () => json(snapSql);
+    // and what rebuilding everyone gives before the pack (rolled back): a rebuild after it must give the same
+    const rebuilt = () => JSON.parse(sql(`begin; select sh_xp_rebuild(array(select v from ${ids} x)); select (${snapSql})::text; rollback;`).map(x => x.join('')).join('').replace(/^[^{]*/, ''));
+    const hubs = sql(`select distinct hub from personal_answers order by 1`).map(r => r[0]);
+    const n0 = num(`select count(*) from personal_answers`);
+    // Link my devices, before the pack, in a transaction that is rolled back: what linking two devices gives without packing
+    const pair = sql(`select a.visitor_id, b.visitor_id from (select visitor_id from personal_answers group by 1 order by count(*) desc limit 2) a,
+      (select visitor_id from personal_answers group by 1 order by count(*) desc limit 2) b where a.visitor_id < b.visitor_id`)[0];
+    const linkView = `(select row_to_json(x)::text from xp_visitors x where x.visitor_id = ${q(pair[0])}) || ' ' || sh_wallet(${q(pair[0])})::text`;
+    const linkSql = `begin; select 'R:' || coalesce(redeem_link_code(create_link_code(${q(pair[0])}), ${q(pair[1])}), 'refused'); select 'L:' || ${linkView}; rollback;`;
+    const linked = () => { const r = sql(linkSql).map(x => x.join('')).join('\n'); ok(r.includes('R:' + pair[0] + '\n'), `the link went through (${r.slice(0, 40)})`); return r.slice(r.indexOf('L:')); };
+    const linked0 = linked();
+    const s0 = snap(), r0 = rebuilt();
+    // the admin page: the Insights tab, the retries report, the drift check, the check-ins against each person's answers
+    const admin = () => json(`json_build_array(sh_insights('{}'::jsonb) - 'generated_at', sh_insight_retries(), sh_data_quality()->'stats_drift', sh_exam_debriefs())`);
+    sql(`insert into exam_debriefs (hub, exam, visitor_id, answers) select hub, '2030-03-01', visitor_id, '{}'::jsonb from (select distinct hub, visitor_id from personal_answers order by 1, 2 limit 6) x`);
+    const a0 = admin();
+    sql(`insert into hubs_down (hub, day) select h, '2000-01-01' from unnest(array[${hubs.map(q).join(',')}]::text[]) h on conflict (hub) do nothing`);
+    const dry = hubs.map(h => json(`sh_pack_answers(${q(h)}, '2031-01-01', 1000000000, false)`));
+    eq(dry.reduce((a, d) => a + d.answers, 0), n0, `a dry run counts every answer due (${n0} on ${hubs.length} hubs) and packs nothing`);
+    eq(num(`select count(*) from personal_answers`), n0, 'the dry run packed nothing');
+    // in small batches, as the first live pack runs
+    let calls = 0;
+    for (const h of hubs) for (let left = 1; left > 0 && calls < 500; calls++) left = json(`sh_pack_answers(${q(h)}, '2031-01-01', 50, true)`).left;
+    eq(num(`select count(*) from personal_answers`), 0, `every answer packed (${calls} calls of about 50 answers)`);
+    eq([num(`select coalesce(sum(answers), 0) from answers_packed`), num(`select count(*) from answer_xp`), num(`select count(*) from xp_seen`),
+        num(`select count(*) from xp_awards where src = 'answer' and key not like 'pack:%'`)], [n0, 0, 0, 0],
+      'the summaries hold every answer; answer_xp, xp_seen and the per-answer awards are gone');
+    const s1 = snap();
+    const a1 = admin();
+    ['the Insights tab', 'the retries report', 'the drift check', 'the check-ins against each person\'s answers'].forEach((w, i) => eq(a1[i], a0[i], `the admin page's numbers the same after the pack: ${w}`));
+    eq(s1.boards, s0.boards, 'the boards (rank, leaderboard, right in a row, trophies, the arcade) are the same after the pack');
+    const diff = (a, b) => a.people.filter((p, i) => JSON.stringify(p) !== JSON.stringify(b.people[i])).map(p => p.v);
+    eq([s1.people.length, diff(s0, s1)], [s0.people.length, []], `for every one of ${s0.people.length} made-up visitors: XP, days, answers, best run, crowns, rank and journey, trophies and medals, first answer and class name, mastery, Timmy's days and the award totals the same after the pack`);
+    const r1 = rebuilt();
+    // a rebuild works XP out again from the answers, which can differ from what the live calls paid (an outage catch-up's
+    // days with no answers, a boost moved after it paid); a packed hub keeps what its answers paid. So after the pack, a
+    // rebuild gives each visitor what it gave before the pack, or what they have now when their packed answers are the part
+    // that differed: never anything else
+    const odd = r1.people.filter((p, i) => { const j = JSON.stringify(p); return j !== JSON.stringify(r0.people[i]) && j !== JSON.stringify(s0.people[i]); }).map(p => p.v);
+    eq([r1.people.length, odd], [r0.people.length, []], `rebuilding everyone after the pack (Link my devices, a corrected answer): each visitor as a rebuild left them before the pack, or as they are (${diff(s0, r0).length} visitor(s) a rebuild changes either way, ${diff(r0, r1).length} kept at what their packed answers paid)`);
+    sql(`select sh_xp_rebuild(array(select v from ${ids} x))`);
+    const s2 = snap();
+    eq(hubs.map(h => json(`sh_pack_answers(${q(h)}, '2031-01-01', 1000000000, true)`).answers), hubs.map(() => 0), 'a second run packs nothing');
+    eq(diff(s2, snap()), [], 'and changes nothing');
+    eq(num(`select count(*) from (select visitor_id, src, count(*) n, sum(base) b, sum(xp) x from xp_awards group by 1, 2) s
+      full join (select * from xp_award_totals where n <> 0 or base <> 0 or xp <> 0) t using (visitor_id, src)
+      where s.n is distinct from t.n or s.b is distinct from t.base or s.x is distinct from t.xp`), 0, 'the awards\' running totals still equal their sums');
+    // linking two packed devices gives what linking them gave before the pack
+    eq(linked(), linked0, `Link my devices after the pack: the same XP and crowns as before it (${pair.join(' + ')})`);
+    one(`select redeem_link_code(create_link_code(${q(pair[0])}), ${q(pair[1])})`);
+    eq(num(`select count(*) from answers_packed where visitor_id = ${q(pair[1])}`), 0, 'the linked device\'s summaries moved to the kept id');
+    raises(() => one(`select sh_pack_answers('xp-not-down', '2031-01-01', 10, true)`), null, 'a hub whose page is up is refused');
+    for (const f of [`sh_pack_answers('xh', now(), 1, false)`, `sh_pack_due('xh', now())`, `sh_pack_merge('{}', '{}')`]) raises(() => anon(`select ${f}`), '42501', `anon runs ${f.split('(')[0]}`);
+    raises(() => anon(`select count(*) from public.answers_packed`), '42501', 'anon reads answers_packed directly');
+    notes.push(`an archived hub's answers packed (migration_v96): ${n0} answers of ${s0.people.length} made-up visitors into ${num(`select count(*) from answers_packed`)} summaries, every total the same, after a rebuild too, and a second run packs nothing`);
+  }
+
+  /* ---------- 18. the mystery box and studying now (migration_v99) ---------- */
+  if (one(`select to_regproc('public.open_mystery_box')`)) {
+    const BD = `'2030-05-06'::date`, BD2 = `'2030-05-07'::date`;
+    const info = (v, d) => json(`sh_box_info(${d || BD}, ${v == null ? 'null' : q(v)})`);
+    const open = (v, req, r1, r2, d) => json(`sh_box_open(${d || BD}, ${q(v)}, ${q(req)}, ${r1}, ${r2 == null ? 0 : r2})`);
+    const bal = v => json(`sh_wallet(${q(v)})`).balance;
+    const boxes = v => num(`select count(*) from pet_purchases where visitor_id = ${q(v)} and kind = 'box'`);
+    const ROT = `select id from shop_items where active and rotates and not shelf and not gift and season is null and rank_tier is null and kind in ('outfit', 'home', 'scene', 'yard', 'upgrade')`;
+    const rules = json(`sh_box_rules()`), W = {}; rules.odds.forEach(o => { W[o.rarity] = o.w; });
+    // what it can give: the everyday rotation, never a seasonal piece, a rare costume, a rank piece, a gift, a snack or a boost
+    const i0 = info(null);
+    eq([i0.price, i0.per_day, i0.of, i0.left], [750, 3, num(`select count(*) from (${ROT}) x`), num(`select count(*) from (${ROT}) x`)], 'the box: 750 crowns, 3 a day, every piece of the everyday rotation');
+    eq(num(`select count(*) from sh_box_pool(null) b join shop_items i on i.id = b.item_id where i.season is not null or i.kind in ('costume', 'snack', 'boost') or i.gift or i.rank_tier is not null or not i.active`), 0,
+      'never a seasonal piece, a rare costume, a rank piece, a gift, a snack or a boost');
+    ok(i0.of > 50 && i0.odds.every(o => o.of > 0 && Math.abs(o.chance - W[o.rarity] / 100) < 1e-4), `with nothing owned the odds are the rules' (${i0.odds.map(o => o.rarity + ' ' + o.chance).join(', ')})`);
+    // the roll: the rarity from the first number, at the rules' edges (40 / 30 / 18 / 9 / 3)
+    const RV = 'xp-BOX-roll';
+    award(RV, 'box-funds', 200000);
+    const edges = [[0, 'common'], [0.3999, 'common'], [0.4, 'uncommon'], [0.6999, 'uncommon'], [0.7, 'rare'], [0.8799, 'rare'], [0.88, 'epic'], [0.9699, 'epic'], [0.97, 'legendary'], [0.9999, 'legendary']];
+    const got = edges.map(([r1], i) => open(RV, `box-roll-${String(i).padStart(4, '0')}`, r1, 0.5, `${BD} + ${i}`).rarity);
+    eq(got, edges.map(e => e[1]), 'the rarity follows the rules at every edge');
+    // a box: one new piece, owned, 750 crowns spent, one purchase row of kind box
+    const BX = 'xp-BOX';
+    award(BX, 'box-funds', 100000);
+    const b0 = bal(BX), had = rows(`select item_id from pet_inventory where visitor_id = ${q(BX)}`).length;
+    const o1 = open(BX, 'box-open-0001', 0.5, 0.3);
+    ok(o1.ok && o1.box && o1.rarity === 'uncommon' && /^[a-z0-9-]+$/.test(o1.item) && o1.price === 750 && o1.balance === b0 - 750 && bal(BX) === b0 - 750,
+      `a box gives a piece and costs 750 (${JSON.stringify(o1).slice(0, 160)})`);
+    eq([num(`select count(*) from pet_inventory where visitor_id = ${q(BX)} and item_id = ${q(o1.item)}`), boxes(BX), had + 1, o1.today, o1.left_today, o1.left],
+      [1, 1, rows(`select item_id from pet_inventory where visitor_id = ${q(BX)}`).length, 1, 2, i0.of - 1], 'the piece is owned, one box row, two left today, one fewer in the box');
+    eq(json(`sh_wallet(${q(BX)})`).spent, 750, 'the wallet counts the box as spending');
+    const inv = json(`sh_my_shop(${BD}, ${q(BX)})`).inventory.filter(x => x.id === o1.item);
+    eq(inv.map(x => x.how), ['bought'], 'the piece is in the shop\'s inventory as bought');
+    // a replayed call opens nothing; another visitor's request id is refused
+    const o1b = open(BX, 'box-open-0001', 0.99, 0.99);
+    ok(o1b.repeat === true && o1b.item === o1.item && boxes(BX) === 1 && bal(BX) === b0 - 750, 'the same request again gives the first answer and opens nothing');
+    eq(open('xp-BOX-other', 'box-open-0001', 0.5, 0.5).error, 'dup', 'another visitor\'s request id is refused');
+    // three a day, then a new day
+    open(BX, 'box-open-0002', 0.1, 0.1); open(BX, 'box-open-0003', 0.2, 0.9);
+    const o4 = open(BX, 'box-open-0004', 0.1, 0.1);
+    ok(o4.ok === false && o4.error === 'today' && boxes(BX) === 3 && info(BX).left_today === 0, 'the fourth box of a day is refused');
+    ok(open(BX, 'box-open-0005', 0.1, 0.1, BD2).ok === true && info(BX, BD2).left_today === 2, 'the next day it sells again');
+    // never a piece you already own, whatever the rolls
+    const owned0 = new Set(rows(`select item_id from pet_inventory where visitor_id = ${q(BX)}`).map(r => r.item_id));
+    const won = [];
+    for (let i = 0; i < 24; i++) { const r = open(BX, `box-many-${String(i).padStart(4, '0')}`, (i * 0.137) % 1, (i * 0.291) % 1, `${BD} + ${10 + Math.floor(i / 3)}`); if (r.ok) won.push(r.item); }
+    ok(won.length === 24 && new Set(won).size === 24 && won.every(x => !owned0.has(x)), `24 boxes: 24 different pieces, none owned before (${won.length}, ${new Set(won).size})`);
+    // a rarity you own all of: its share goes to the rest, and the odds say so
+    sql(`insert into pet_inventory (visitor_id, item_id) select ${q(BX)}, b.item_id from sh_box_pool(null) b where b.rarity = 'common' on conflict do nothing`);
+    const i2 = info(BX), com = i2.odds.find(o => o.rarity === 'common'), unc = i2.odds.find(o => o.rarity === 'uncommon');
+    ok(com.chance === null && com.left === 0 && Math.abs(unc.chance - 30 / 60) < 1e-4 && Math.abs(i2.odds.reduce((a, o) => a + (o.chance || 0), 0) - 1) < 1e-3,
+      `every Common owned: no Common chance, the rest spread over 60 (${i2.odds.map(o => o.rarity + ' ' + o.chance).join(', ')})`);
+    eq(open(BX, 'box-renorm-001', 0, 0, `${BD} + 30`).rarity, 'uncommon', 'a first number that would have been Common gives an Uncommon');
+    // everything owned: the box sells nothing
+    sql(`insert into pet_inventory (visitor_id, item_id) select ${q(BX)}, b.item_id from sh_box_pool(null) b on conflict do nothing`);
+    const b5 = bal(BX), e5 = open(BX, 'box-empty-0001', 0.5, 0.5, `${BD} + 31`);
+    ok(e5.error === 'empty' && info(BX).left === 0 && info(BX).odds.every(o => o.chance === null) && bal(BX) === b5, 'with every piece owned the box sells nothing');
+    // too few crowns: nothing bought
+    const lo = open('xp-BOX-poor', 'box-poor-0001', 0.5, 0.5);
+    ok(lo.error === 'balance' && lo.price === 750 && boxes('xp-BOX-poor') === 0, 'too few crowns buys nothing');
+    eq(['bad', 'bad', 'bad'], [open('', 'box-bad-0001', 0, 0).error, open(BX, 'short', 0, 0).error, open(BX, 'bad id with spaces', 0, 0).error], 'a malformed visitor or request id is refused');
+    // the page's calls: anon can, and the roll is the server's
+    const ra = anonJson(`open_mystery_box('xp-BOX-roll', 'box-anon-0001')`);
+    ok(ra.ok === true && anonJson(`get_mystery_box('xp-BOX-roll')`).today >= 1, `anon opens a box with its own id (${ra.rarity})`);
+    ok(anonJson(`get_mystery_box(null)`).balance === null, 'with no visitor: the box, no balance');
+    for (const f of [`sh_box_open(null, 'xp-BOX', 'box-anon-0002', 0, 0)`, `sh_box_info(null, 'xp-BOX')`, `sh_box_pool('xp-BOX')`, `sh_box_odds('xp-BOX')`, `sh_box_rules()`])
+      raises(() => anon(`select ${f}`), '42501', `anon runs ${f.split('(')[0]}`);
+
+    // studying now: a ping in the last 3 minutes, in a hub, under a name the person picked
+    const P = (v, ago, hub) => sql(`insert into activity_pings (visitor_id, visit_id, hub, section, pinged_at) values (${q(v)}, ${q(v + '-visit')}, ${q(hub || 'xh')}, 'bank', now() - make_interval(secs => ${ago}))`);
+    const NAMED = { 'xp-SN-a': 'Zelda Molar', 'xp-SN-b': 'amy enamel', 'xp-SN-old': 'Late Larry', 'xp-SN-noxp': 'No Rank Nora', 'xp-SN-me': 'Me Myself', 'xp-SN-prim': 'Linked Lin', 'xp-SN-zz': 'Test Tess' };
+    for (const v of Object.keys(NAMED)) { sql(`insert into visitor_names (visitor_id, display_name) values (${q(v)}, ${q(NAMED[v])}) on conflict (visitor_id) do update set display_name = excluded.display_name`); if (v !== 'xp-SN-noxp') award(v, 'sn-xp', 3000); }
+    award('xp-SN-anon', 'sn-xp', 3000);
+    sql(`insert into visitor_links (alias_id, primary_id) values ('xp-SN-alias', 'xp-SN-prim'), ('xp-SN-mine2', 'xp-SN-me') on conflict do nothing`);
+    P('xp-SN-a', 30); P('xp-SN-a', 90, 'xm'); P('xp-SN-b', 100); P('xp-SN-old', 300); P('xp-SN-noxp', 20); P('xp-SN-anon', 40);
+    P('xp-SN-alias', 50); P('xp-SN-prim', 10); P('xp-SN-mine2', 15); P('xp-SN-zz', 5, 'zz-test');
+    const sn = anonJson(`get_studying_now('xp-SN-me')`), text = JSON.stringify(sn);
+    eq(sn.people.map(p => p.name), ['amy enamel', 'Linked Lin', 'Zelda Molar'], 'studying now: the people with a ping in 3 minutes under a name they picked, by name, each once (a linked device under the id that remains), never you');
+    eq([sn.others, sn.you, sn.minutes], [5, true, 3], 'others counts everyone else studying now, named or not; you: your linked device is studying');
+    ok(sn.people.every(p => Object.keys(p).sort().join(',') === 'flair,name,rank,visit' && /^[0-9a-f]{24}$/.test(p.visit) && Object.keys(p.rank).sort().join(',') === 'journey,level,tier'),
+      'each person: the name, the visit key, the rank and the flair, nothing else');
+    ok(!/xp-SN|bank|xh|xm|visit"?:"?xp/.test(text.replace(/"visit":"[0-9a-f]{24}"/g, '')), `no id, hub, section or time in the answer (${text.slice(0, 140)})`);
+    ok(sn.people.every(p => anonJson(`get_place(${q(p.visit)})`).name === p.name), 'each key opens that person\'s place, under the same name');
+    eq(sn.people.find(p => p.name === 'Linked Lin').visit, one(`select sh_visit_key('xp-SN-prim')`), 'a linked device shows under the id that remains, with its key');
+    const sn0 = anonJson(`get_studying_now(null)`);
+    eq([sn0.people.map(p => p.name), sn0.others, sn0.you], [['amy enamel', 'Linked Lin', 'Me Myself', 'Zelda Molar'], 6, false], 'with no visitor: everyone named, nobody left out');
+    eq(anonJson(`coalesce(get_studying_now(${q('x'.repeat(81))}), 'null'::jsonb)`), null, 'a malformed visitor id gets nothing');
+    anon(`select clear_display_name('xp-SN-a')`);
+    ok(!anonJson(`get_studying_now('xp-SN-me')`).people.some(p => p.name === 'Zelda Molar'), 'back to a random name: off the list');
+
+    // the Crowns board (Sam, 2026-11-22: "Replace study streaks with crowns balance"): sh_wallet's balances worked out ahead
+    // into crowns_board a few at a time (the job), the caller's own worked out live
+    sql(`delete from crowns_board`);
+    const nAll = num(`select count(*) from xp_visitors v where not exists (select 1 from visitor_links l where l.alias_id = v.visitor_id)`);
+    let filled = 0, passes = 0;
+    while (filled < nAll && passes++ < 60) { sql(`select sh_crowns_refresh(200)`); filled = num(`select count(*) from crowns_board`); }
+    eq(filled, nAll, 'the refresh works out everyone with XP, a linked device only under the id that remains');
+    eq(num(`select count(*) from crowns_board b where b.balance <> (sh_wallet(b.visitor_id)->>'balance')::int`), 0, 'every balance on the board is the wallet\'s');
+    eq(num(`select sh_crowns_refresh(8)`), 0, 'with nothing moved and nothing an hour old, a refresh works out nobody');
+    award('xp-SN-a', 'cb-xp', 500); award('xp-SN-b', 'cb-xp', 900);
+    sql(`update crowns_board set spent = spent - 1 where visitor_id = 'xp-SN-old'`);
+    const atOf = v => one(`select at from crowns_board where visitor_id = ${q(v)}`);
+    const before = ['xp-SN-a', 'xp-SN-b', 'xp-SN-old'].map(atOf);
+    eq(num(`select sh_crowns_refresh(1)`), 1, 'a refresh takes the number it is given');
+    const hi = num(`select xp from xp_visitors where visitor_id = 'xp-SN-a'`) >= num(`select xp from xp_visitors where visitor_id = 'xp-SN-b'`) ? 'xp-SN-a' : 'xp-SN-b';
+    eq(['xp-SN-a', 'xp-SN-b', 'xp-SN-old'].map(atOf).map((t, i) => t !== before[i]), ['xp-SN-a', 'xp-SN-b', 'xp-SN-old'].map(v => v === hi), 'someone whose XP moved goes first, the higher XP first');
+    sql(`select sh_crowns_refresh(8)`);
+    eq(num(`select count(*) from crowns_board b where b.balance <> (sh_wallet(b.visitor_id)->>'balance')::int`), 0, 'after XP and spending moved, the next refresh catches up');
+    sql(`update crowns_board set at = now() - interval '2 hours' where visitor_id = 'xp-SN-prim'`);
+    eq(num(`select sh_crowns_refresh(8)`), 1, 'a balance over an hour old is worked out again (study time pays crowns too)');
+    sql(`insert into crowns_board (visitor_id, balance, xp, spent) values ('xp-SN-alias', 99999, 1, 0), ('xp-CB-gone', 99999, 1, 0) on conflict (visitor_id) do update set balance = 99999`);
+    sql(`select sh_crowns_refresh(1)`);
+    eq(num(`select count(*) from crowns_board where visitor_id in ('xp-SN-alias', 'xp-CB-gone')`), 0, 'a linked device and someone with no XP row are taken off');
+    // the board as a page reads it
+    const cbRows = v => anonJson(`(select coalesce(json_agg(b), '[]'::json) from get_crowns_board_v2(${v === null ? 'null' : q(v)}, 10) b)`);
+    const cb0 = cbRows(null), cbText = JSON.stringify(cb0);
+    const want = sql(`select balance from crowns_board where balance > 0 order by balance desc`).map(r => +r[0]);
+    const cut = want.length > 10 ? want[9] : -1;
+    eq(cb0.map(r => r.crowns), want.filter(c => c >= cut), 'the board: the top 10 by crowns on hand (ties share a place), from crowns_board');
+    ok(cb0.every((r, i) => r.rnk === 1 + cb0.filter(x => x.crowns > r.crowns).length), 'each row\'s place is one more than the people above it');
+    ok(cb0.every(r => /^[0-9a-f]{24}$/.test(r.visit) && Object.keys(r).sort().join(',') === 'crowns,display_name,flair,is_me,journey,level,rnk,step,tier,visit,xp'), 'each row: the name, the crowns, the rank, the flair and the visit key');
+    ok(!/xp-[A-Za-z]/.test(cbText.replace(/"visit":"[0-9a-f]{24}"/g, '')) && !cb0.some(r => r.is_me), `no id in the board, and no "you" without a visitor (${cbText.slice(0, 120)})`);
+    sql(`update crowns_board set balance = 1 where visitor_id = 'xp-SN-me'`);
+    const meLive = num(`select (sh_wallet('xp-SN-me')->>'balance')::int`), cbMe = cbRows('xp-SN-mine2'), mine = cbMe.filter(r => r.is_me);
+    eq([mine.length, mine[0] && mine[0].crowns, mine[0] && mine[0].display_name], [1, meLive, 'Me Myself'], 'your own row is worked out now (not the board\'s older figure), from a linked device too');
+    sql(`delete from crowns_board where visitor_id = 'xp-SN-me'`);
+    eq(cbRows('xp-SN-me').filter(r => r.is_me).map(r => r.crowns), [meLive], 'before the job reaches you, your row is there anyway');
+    eq(cbRows('x'.repeat(81)).filter(r => r.is_me).length, 0, 'a malformed visitor id is no one');
+    raises(() => anon(`select count(*) from public.crowns_board`), '42501', 'anon reads crowns_board directly');
+    raises(() => anon(`select sh_crowns_refresh(1)`), '42501', 'anon runs sh_crowns_refresh');
+    notes.push(`the mystery box and studying now (migration_v99): ${i0.of} pieces in the box, the roll at every rarity's edge, ${won.length + 6} boxes opened; studying now names only the named, never an id; the Crowns board matches every wallet`);
+  }
+
+  /* ---------- 19. crowns Sam gives by hand (migration_v100): crowns only, once per key, to the id that remains ---------- */
+  if (one(`select to_regproc('public.sh_gift_crowns')`)) {
+    const gift = (v, key, c, note) => json(`sh_gift_crowns(${v == null ? 'null' : q(v)}, ${q(key)}, ${c == null ? 'null' : c}${note ? ', ' + q(note) : ''})`);
+    // someone with XP, a rank and a balance: a gift of 50,000 moves the balance and nothing else (50,000 XP would be Dark Matter)
+    for (let i = 0; i < 3; i++) award('xp-GF', 'rep:flag:gf' + i, 300);
+    const xp0 = xpOf('xp-GF'), p0 = json(`get_rank_profile_v2('xp-GF')`), w0 = json(`sh_wallet('xp-GF')`);
+    const g1 = gift('xp-GF', 'gift-test-1', 50000, 'a test');
+    const w1 = json(`sh_wallet('xp-GF')`), p1 = json(`get_rank_profile_v2('xp-GF')`);
+    eq([g1.ok, g1.given, g1.crowns, g1.balance, w1.balance - w0.balance, w1.earned - w0.earned, w1.gifts, w1.spent - w0.spent],
+       [true, true, 50000, w0.balance + 50000, 50000, 50000, 50000, 0], 'a gift of 50,000: the balance and what was earned go up 50,000, as `gifts`');
+    eq([xpOf('xp-GF'), p1.step, p1.journey, w1.dark, w1.prizes, w1.from_xp, w1.rankups], [xp0, p0.step, p0.journey, w0.dark, w0.prizes, w0.from_xp, w0.rankups],
+       'a gift moves no XP, no rank, no Dark Matter crowns and no prize');
+    const g2 = gift('xp-GF', 'gift-test-1', 50000, 'a test');
+    eq([g2.ok, g2.given, g2.balance, json(`sh_wallet('xp-GF')`).gifts], [true, false, w1.balance, 50000], 'the same key again gives nothing');
+    eq(['', null, 'x'.repeat(81)].map(v => gift(v, 'gift-bad', 10).error), ['visitor', 'visitor', 'visitor'], 'a bad visitor is refused');
+    eq([0, -5, 1000001, null].map(c => gift('xp-GF', 'gift-bad', c).error), ['crowns', 'crowns', 'crowns', 'crowns'], 'a bad amount is refused');
+    eq([gift('xp-GF', '', 10).error, num(`select count(*) from crown_gifts where key = 'gift-bad'`)], ['key', 0], 'a missing key is refused; nothing refused is written');
+    // spent like any crowns: someone with nothing buys an apple (100) with a gift of 200
+    const buyG = req => anonJson(`buy_item('xp-GZ', 'apple', ${q(req)})`);
+    const z0 = buyG('buy-gz-0000001');
+    gift('xp-GZ', 'gift-test-z', 200);
+    const z1 = buyG('buy-gz-0000002');
+    eq([z0.error, z1.ok, json(`sh_wallet('xp-GZ')`).balance], ['balance', true, 100], 'a gift is spent like any crowns');
+    // to the id that remains: a gift to a linked device lands on its main id, and Link my devices moves one given before
+    sql(`insert into visitor_links (alias_id, primary_id) values ('xp-GFa', 'xp-GFp')`);
+    gift('xp-GFa', 'gift-test-2', 700);
+    eq(rows(`select visitor_id, crowns from crown_gifts where key = 'gift-test-2'`), [{ visitor_id: 'xp-GFp', crowns: 700 }], 'a gift to a linked device goes to its main id');
+    gift('xp-GFb', 'gift-test-3', 300);
+    sql(`insert into visitor_links (alias_id, primary_id) values ('xp-GFb', 'xp-GFp')`);
+    eq([json(`sh_wallet('xp-GFp')`).gifts, num(`select count(*) from crown_gifts where visitor_id = 'xp-GFb'`)], [1000, 0], 'Link my devices moves the gifts to the main id');
+    // the Crowns board shows it at once, without moving what its refresh compares
+    sql(`select sh_crowns_refresh(200)`);
+    const cb0 = rows(`select balance, xp, spent from crowns_board where visitor_id = 'xp-GF'`)[0];
+    const g4 = gift('xp-GF', 'gift-test-4', 1234);
+    eq(rows(`select balance, xp, spent from crowns_board where visitor_id = 'xp-GF'`)[0], cb0 && { balance: cb0.balance + 1234, xp: cb0.xp, spent: cb0.spent },
+       'the gift shows on the Crowns board at once');
+    eq(g4.balance, json(`sh_wallet('xp-GF')`).balance, 'the reply carries the balance after the gift');
+    raises(() => anon(`select sh_gift_crowns('xp-GF', 'gift-anon', 10, '')`), '42501', 'anon gives itself crowns');
+    raises(() => anon(`select count(*) from public.crown_gifts`), '42501', 'anon reads crown_gifts directly');
+    raises(() => anon(`insert into public.crown_gifts (key, visitor_id, crowns) values ('gift-anon-2', 'xp-GF', 10)`), '42501', 'anon writes crown_gifts directly');
+    notes.push('crowns given by hand (migration_v100): crowns only (no XP, rank or prize moves), once per key, spent like any crowns, to the id that remains, on the Crowns board at once, closed to visitors');
+  }
+
+  /* ---------- 20. Learn's typed answer (migration_v102): a match pays as an answer, a self-mark as a recall card, and
+     neither reaches the class's numbers ---------- */
+  if (one(`select position('''typed''' in prosrc) > 0 from pg_proc where proname = 'sh_answer'`) === 't') {
+    eq(anonJson(`admin_load_question_keys(${S}, 'xt', ${q(JSON.stringify([1, 2, 3, 4, 5].map(i => ({ id: 't' + i, kind: 'one', answer: [1] }))))}::jsonb)`).loaded, 5, 'five keys for the typed hub');
+    const A = 40 * DAY, ty = (qid, at, o) => ans('xp-TY', qid, Object.assign({ hub: 'xt', ctx: 'typed', at: A + at }, o));
+    const pick = (r) => [r.ok, r.correct, r.kind, r.xp];
+    eq(pick(ty('t1', 0, { choice: 1, claim: true, req: 'typed-req-0001' })), [true, true, 'one', 10], 'a typed answer the match found right: graded from the key, 10 the first time');
+    eq(pick(ty('t1', 10, { choice: 1, claim: true })), [true, true, 'one', 2], 'and 2 after');
+    eq(pick(ty('t2', 20, { choice: 0, claim: false })), [true, false, 'one', 1], 'a typed choice the key says is wrong is a miss (1 XP)');
+    eq(pick(ty('t3', 30, { self: true, claim: true })), [true, true, 'self', 2], '"I had it": no choice, their word, paid like a recall card (a flat 2)');
+    eq(pick(ty('t4', 40, { self: false, claim: false })), [true, false, 'self', 2], '"I missed it": a self-graded miss, 2');
+    for (let i = 1; i <= 3; i++) ty('t4', 40 + 10 * i, { self: false, claim: false });
+    eq(rows(`select (x.resp->>'xp')::int xp from answer_xp x join personal_answers a on a.id = x.answer_id where a.visitor_id = 'xp-TY' and a.qid = 't4' order by a.answered_at`).map(r => r.xp), [2, 2, 2, 0],
+      'a self-marked miss pays its first three a day, as a recall card');
+    eq(ty('t1', 90, { choice: 1, claim: true, req: 'typed-req-0001' }).repeat, true, 'a replayed typed answer gets its first reply and pays nothing new');
+    eq([num(`select count(*) from question_stats where hub = 'xt'`), num(`select count(*) from question_choices where hub = 'xt'`)], [0, 0],
+      'no typed answer reaches the class\'s stats or the % beside each choice');
+    eq(rows(`select a.qid, a.correct, x.ctx, x.kind from personal_answers a join answer_xp x on x.answer_id = a.id where a.visitor_id = 'xp-TY' and a.qid in ('t1', 't3') order by a.answered_at`),
+      [{ qid: 't1', correct: true, ctx: 'typed', kind: 'one' }, { qid: 't1', correct: true, ctx: 'typed', kind: 'one' }, { qid: 't3', correct: true, ctx: 'typed', kind: 'self' }],
+      'every typed answer is in your own answers, filed as context typed');
+    eq(ans('xp-TY', 't5', { hub: 'xt', ctx: 'learn', claim: true, self: true, at: A + 200 }).error, 'bad', 'outside a typed answer, a one-choice question with no choice is still refused');
+    eq(pick(ans('xp-TY', 't5', { hub: 'xt', ctx: 'learn', choice: 1, at: A + 210 })), [true, true, 'one', 10], 'Learn\'s own picks are as before');
+    eq([num(`select count(*) from question_stats where hub = 'xt' and qid = 't5'`), num(`select coalesce(sum(picks), 0) from question_choices where hub = 'xt' and qid = 't5'`)], [1, 1],
+      'and still count for the class');
+    notes.push('Learn\'s typed answer (migration_v102): a match is graded from the key and paid as an answer, "I had it" / "I missed it" as a recall card, none of it in the class\'s numbers');
+  } else problems.push('migration_v102 (Learn\'s typed answer) is not in the schema or the pending list');
+
+  /* ---------- 22. the rolling answer store (migration_v105; Sam's E, 2026-11-22, package 3 of the plan for years; the boards
+     build's T-13): a hub on rolling_hubs keeps the last 30 days of answers whole, and the nightly job folds the older ones
+     into item_state (a row a person a question) and xp_daily (a row a person a day), with one award row a person. Every
+     number a page, a board or the admin page shows is the same after the fold, after a rebuild and after a second run, and
+     so is what a device rebuilds from its history (the counts, the days, spaced review); an answer after the fold pays what
+     it would have (a first right answer 10 XP once, inside or after the 30 days); Link my devices moves both tables ---------- */
+  if (one(`select to_regclass('public.item_state') is not null`) === 't') {
+    const HUB = 'xrl', OTHER = 'xro', VS = ['xr-A', 'xr-B', 'xr-C', 'xr-D'];
+    const TODAY = one(`select (now() at time zone 'America/Chicago')::date::text`), CUT = `('${TODAY}'::date - 30)`;
+    const keys = Array.from({ length: 12 }, (_, i) => ({ id: 'r' + (i + 1), kind: 'one', answer: [0] }));
+    eq(anonJson(`admin_load_question_keys(${S}, ${q(HUB)}, ${q(JSON.stringify(keys))}::jsonb)`).loaded, 12, 'twelve keys for the rolling hub');
+    anonJson(`admin_load_question_keys(${S}, ${q(OTHER)}, ${q(JSON.stringify(keys.slice(0, 4)))}::jsonb)`);
+    eq(rows(`select hub from rolling_hubs order by hub`).map(r => r.hub), ['boards'], 'rolling_hubs starts with boards alone');
+    sql(`insert into rolling_hubs (hub, note) values (${q(HUB)}, 'xp.js')`);
+    // Central noon `ago` days before today, plus s seconds; every answer through the real answer save, in time order
+    const at = (ago, s) => `((('${TODAY}'::date - ${ago}) + time '12:00') at time zone 'America/Chicago') + make_interval(secs => ${s})`;
+    const calls = [], put = (v, hub, qid, right, ago, s) =>
+      calls.push(`select sh_answer(${at(ago, s)}, ${q(v)}, ${q(hub)}, ${q(qid)}, ${right ? 0 : 1}, null, null, null, 'bank', null, null, null);`);
+    // A: every other day for 58 days, 25 answers a day on the rolling hub (the 20th-answer award, medals and their double
+    // XP, a few under 2 seconds apart) and 3 on another hub
+    let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    for (let ago = 58; ago >= 2; ago -= 2) {
+      let s = 0;
+      for (let i = 0; i < 25; i++) { s += rnd() < 0.08 ? 1 : 5; put('xr-A', HUB, 'r' + (1 + Math.floor(rnd() * 12)), rnd() < 0.75, ago, s); }
+      for (let i = 0; i < 3; i++) { s += 5; put('xr-A', OTHER, 'r' + (1 + i), rnd() < 0.6, ago, s); }
+    }
+    // B and C (linked later): the same questions on folded and recent days; B across the fold's midnight
+    [[45, ['r1', 1], ['r2', 0], ['r3', 1], ['r1', 1]], [40, ['r2', 1], ['r1', 1], ['r4', 0]], [33, ['r4', 1], ['r1', 0], ['r5', 1]],
+     [20, ['r1', 1], ['r6', 1]], [10, ['r2', 0], ['r2', 1], ['r7', 1]], [2, ['r1', 1], ['r4', 1]]]
+      .forEach(([ago, ...qs]) => qs.forEach(([qid, r], i) => put('xr-B', HUB, qid, r, ago, 10 * i)));
+    put('xr-B', HUB, 'r8', true, 31, 43190); put('xr-B', HUB, 'r8', false, 30, -43195);   // 23:59:50, then 00:00:05
+    [[50, ['r1', 0], ['r9', 1]], [35, ['r1', 1], ['r2', 0], ['r9', 0]], [31, ['r10', 1]], [12, ['r1', 1], ['r9', 1]]]
+      .forEach(([ago, ...qs]) => qs.forEach(([qid, r], i) => put('xr-C', HUB, qid, r, ago, 10 * i)));
+    // D: only answers over 30 days old, so all of them fold; r1 right, r2 wrong, r3 right then wrong
+    [[55, ['r1', 1], ['r2', 0]], [50, ['r3', 1], ['r1', 1]], [44, ['r3', 0], ['r2', 0]]]
+      .forEach(([ago, ...qs]) => qs.forEach(([qid, r], i) => put('xr-D', HUB, qid, r, ago, 10 * i)));
+    sql(calls.join('\n'));
+    sql(`insert into exam_debriefs (hub, exam, visitor_id, answers) values ('xrl', '2030-03-01', 'xr-A', '{}'), ('xrl', '2030-03-01', 'xr-D', '{}')`);
+    const nAll = num(`select count(*) from personal_answers where hub = ${q(HUB)}`), nDue = num(`select count(*) from personal_answers where hub = ${q(HUB)} and (answered_at at time zone 'America/Chicago')::date < ${CUT}`);
+    ok(nAll > 700 && nDue > 300 && nAll > nDue, `made-up history on the rolling hub: ${nAll} answers, ${nDue} of them on days more than 30 days ago`);
+    ok(num(`select count(*) from achievements where visitor_id = 'xr-A' and hub = ${q(HUB)}`) >= 1 && num(`select count(*) from xp_awards where visitor_id = 'xr-A' and src = 'goal20'`) > 20
+      && num(`select count(*) from xp_awards where visitor_id = 'xr-A' and src = 'answer' and xp > base`) > 0, 'A reached a medal, the 20th answer most days and double XP');
+
+    const one4 = `(select json_agg(json_build_object('v', v,
+        'xp', (select row_to_json(x) from xp_visitors x where x.visitor_id = v),
+        'wallet', sh_wallet(v), 'rank', get_rank_profile_v2(v), 'first', first_seen(v), 'name', anon_name(v),
+        'mastery', (select json_agg(m order by m.hub) from get_hub_mastery(v) m),
+        'pet', (select json_agg(d order by d.d) from get_pet_days_v2(v) d where d.d > '${TODAY}'::date - 61),
+        'stats', (select json_agg(s order by s.answer_date) from get_personal_stats(v, ${q(HUB)}) s),
+        'medals', (select json_agg(a.kind order by a.kind) from achievements a where a.visitor_id = v),
+        'awards', (select json_agg(json_build_array(t.src, t.base, t.xp) order by t.src) from xp_award_totals t
+                   where t.visitor_id = v and (t.base <> 0 or t.xp <> 0))) order by v) from unnest(array[${VS.map(q).join(',')}]) v)`;
+    const boardsSql = `json_build_array((select json_agg(r) from get_rank_board_v2(null, 500) r), (select json_agg(r) from get_leaderboard_v2(500) r),
+        (select json_agg(r) from get_correct_streak_stats_v2() r), (select json_agg(r order by r::text) from get_trophy_stats_v2() r))`;
+    const snap = () => json(`json_build_object('people', ${one4}, 'boards', ${boardsSql})`);
+    // a transaction that is rolled back, whose last statement is its only one with rows (one row of JSON)
+    const txn = body => JSON.parse(sql(`begin; ${body}; rollback;`).map(r => r.join('')).join(''));
+    const rebuilt = () => txn(`do $$ begin perform sh_xp_rebuild(array[${VS.map(q).join(',')}]); end $$; select (json_build_object('people', ${one4}, 'boards', ${boardsSql}))::text`);
+    const admin = () => json(`json_build_array(sh_insights('{}'::jsonb) - 'generated_at', sh_data_quality()->'stats_drift', sh_exam_debriefs())`);
+    // what a device works out from its history (widget/v3.js applySync): each question's tries, right, latest, the days, and
+    // spaced review (right in a row, capped at 4, a day's first right one counted; Central days, as the server counts them)
+    const cday = s => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date(s * 1000));
+    const compose = d => {
+      const by = {}, srs = {}, days = {};
+      (d.items || []).forEach(r => { by[r[0]] = { n: r[1], c: r[2], last: r[3] === 1, t: r[4] }; srs[r[0]] = { b: Math.min(r[5], 4), t: r[6] }; });
+      (d.item_days || []).forEach(x => { days[x] = 1; });
+      d.answers.forEach(([qid, t, c]) => {
+        const s = by[qid] || (by[qid] = { n: 0, c: 0, last: null, t: 0 }), day = cday(t), r = srs[qid] || (srs[qid] = { b: 0 });
+        s.n++; if (c) s.c++; s.last = c === 1; s.t = t; days[day] = 1;
+        if (c) { if (r.t === day && r.b) return; r.b = Math.min(r.b + 1, 4); } else r.b = 0;
+        r.t = day;
+      });
+      const sorted = o => Object.keys(o).sort().reduce((a, k) => (a[k] = o[k], a), {});
+      return { n: d.answers_n, by: sorted(by), srs: sorted(srs), days: Object.keys(days).sort() };
+    };
+    const devices = () => VS.map(v => compose(json(`sh_answers_since(${q(v)}, ${q(HUB)}, null, null)`)));
+    // answers after the fold, as the answer save pays them: rolled back, so the same calls can be made before and after
+    const probeSql = [['xr-D', 'r1', 1], ['xr-D', 'r2', 1], ['xr-D', 'r4', 1], ['xr-D', 'r3', 1], ['xr-C', 'r10', 1], ['xr-C', 'r1', 0],
+      ['xr-B', 'r8', 1], ['xr-B', 'r5', 1], ['xr-A', 'r1', 1], ['xr-A', 'r2', 0], ['xr-A', 'r3', 1]].map(([v, qid, r], i) =>
+      `insert into sh_probe select ${i}, jsonb_build_array(x->'correct', x->'xp', x->'base', x->'mult', x->'first', x->'why', x->'bonus', x->'medal') from sh_answer(${at(0, 3600 + 10 * i)}, ${q(v)}, ${q(HUB)}, ${q(qid)}, ${r ? 0 : 1}, null, null, null, 'bank', null, null, null) x`);
+    const probes = () => txn(`create temp table sh_probe (i int, r jsonb); ${probeSql.join('; ')}; select (select json_agg(r order by i) from sh_probe)::text`);
+    // Link my devices (B keeps, C joins), rolled back: the numbers and the history the kept id ends with
+    const linkSql = `do $$ begin perform redeem_link_code(create_link_code('xr-B'), 'xr-C'); end $$;
+      select (json_build_object('people', ${one4}, 'hist', sh_answers_since('xr-B', ${q(HUB)}, null, null)))::text`;
+    const linked = () => { const r = txn(linkSql); return { people: r.people.filter(x => x.v === 'xr-B'), hist: compose(r.hist) }; };
+
+    const s0 = snap(), r0 = rebuilt(), a0 = admin(), d0 = devices(), p0 = probes(), l0 = linked();
+    const seen0 = num(`select count(*) from xp_seen where hub = ${q(HUB)}`), other0 = num(`select count(*) from personal_answers where hub <> ${q(HUB)}`);
+    const cur0 = rows(`select v, (sh_answers_since(v, ${q(HUB)}, null, null) - 'answers') h from unnest(array['xr-A', 'xr-B']) v`);
+    eq(p0.slice(0, 4).map(p => [p[1], p[4]]), [[2, false], [10, true], [10, true], [2, false]],
+      'before the fold: D\'s r1 and r3 were right before (2 XP), r2 and r4 never (10, a first)');
+
+    // the fold, a dry run first, then in small batches
+    const dry = json(`sh_roll_fold(${q(HUB)}, ${CUT}, 1000000, false)`);
+    eq([dry.answers, dry.people, num(`select count(*) from personal_answers where hub = ${q(HUB)}`)], [nDue, 4, nAll], `a dry run counts the ${nDue} answers due (4 people) and folds nothing`);
+    let calls2 = 0;
+    for (let left = 1; left > 0 && calls2 < 50; calls2++) left = json(`sh_roll_fold(${q(HUB)}, ${CUT}, 50, true)`).left;
+    eq([num(`select count(*) from personal_answers where hub = ${q(HUB)}`), num(`select count(*) from personal_answers where hub = ${q(HUB)} and (answered_at at time zone 'America/Chicago')::date < ${CUT}`)],
+      [nAll - nDue, 0], `every answer on a day more than 30 days ago folded, the last 30 days' kept (${calls2} calls)`);
+    eq([num(`select coalesce(sum(answers), 0) from item_state where hub = ${q(HUB)}`), num(`select coalesce(sum(n), 0) from xp_daily where hub = ${q(HUB)}`)], [nDue, nDue],
+      'item_state and xp_daily each hold every folded answer');
+    eq([num(`select count(*) from personal_answers where hub <> ${q(HUB)}`), num(`select count(*) from xp_seen where hub = ${q(HUB)}`)], [other0, seen0],
+      'the other hub\'s answers (same people, same days) and xp_seen are untouched');
+    eq(rows(`select visitor_id, count(*)::int n from xp_awards where src = 'answer' and key like 'roll:%' group by 1 order by 1`).map(r => [r.visitor_id, r.n]),
+      [['xr-A', 1], ['xr-B', 1], ['xr-C', 1], ['xr-D', 1]], 'one award row a person for the folded answers\' XP');
+    eq(num(`select count(*) from xp_awards w where w.src = 'answer' and w.key like 'a:%' and not exists (select 1 from personal_answers a where 'a:' || a.id = w.key)`), 0,
+      'no answer award is left without its answer');
+    eq(rows(`select qid, answers, correct, first_ok, last_ok, streak, sday::text from item_state where visitor_id = 'xr-D' order by qid`).map(r => [r.qid, r.answers, r.correct, r.first_ok, r.last_ok, r.streak, r.sday]),
+      [['r1', 2, 2, true, true, 2, one(`select (${CUT} - 20)::text`)], ['r2', 2, 0, false, false, 0, one(`select (${CUT} - 14)::text`)], ['r3', 2, 1, true, false, 0, one(`select (${CUT} - 14)::text`)]],
+      'D\'s questions: answers, right, first and latest right, and spaced review (r1 right on two days: 2 in a row; r3 right then wrong: 0)');
+    eq(rows(`select qid, answers, last_ok from item_state where visitor_id = 'xr-B' and qid = 'r8'`), [{ qid: 'r8', answers: 1, last_ok: true }],
+      'B\'s r8: the answer at 23:59:50 on the 31st day back folded, the one at 00:00:05 on the 30th kept');
+
+    const s1 = snap(), a1 = admin(), d1 = devices(), p1 = probes();
+    const diff = (a, b) => a.people.filter((p, i) => JSON.stringify(p) !== JSON.stringify(b.people[i])).map(p => p.v);
+    eq(diff(s0, s1), [], 'for each of them: XP, days, answers, best run, crowns, rank, first answer and class name, mastery, Timmy\'s days, Class stats\' own numbers, medals and the award totals the same after the fold');
+    eq(s1.boards, s0.boards, 'the boards (rank, leaderboard, right in a row, trophies) the same after the fold');
+    ['the Insights tab', 'the drift check', 'the check-ins against each person\'s answers'].forEach((w, i) => eq(a1[i], a0[i], `the admin page's numbers the same after the fold: ${w}`));
+    VS.forEach((v, i) => eq(d1[i], d0[i], `${v}: what a device works out from its history (tries, right, latest, days, spaced review) the same after the fold`));
+    eq(p1, p0, 'the answer save pays the same after the fold: a first right answer 10 once (D\'s r1 and r3 pay 2), the medals, the 20th answer, the double XP');
+    const cur1 = rows(`select v, (sh_answers_since(v, ${q(HUB)}, null, null) - 'answers') h from unnest(array['xr-A', 'xr-B']) v`);
+    eq(cur1.map(r => r.h.answers_n), cur0.map(r => r.h.answers_n), 'the history\'s count includes the folded answers, so it doesn\'t move');
+    ok(cur1.every(r => Array.isArray(r.h.items) && r.h.items.length && Array.isArray(r.h.item_days) && r.h.item_days.length) && cur0.every(r => r.h.items && !r.h.items.length),
+      'a whole read hands over the folded questions and days (none before the fold)');
+    const part = json(`sh_answers_since('xr-A', ${q(HUB)}, ${cur0[0].h.answers_id}, ${cur0[0].h.answers_n})`);
+    eq([part.answers_part, part.answers.length, part.items], [true, 0, undefined], 'a device with the cursor from before the fold goes on reading only what is new');
+    const bootD = anonJson(`get_widget_bootstrap_v2('xr-D', ${q(HUB)})`);
+    eq([bootD.answers.length, bootD.items.length, bootD.item_days.length, bootD.answers_n], [0, 3, 3, 6], 'D, all folded: the bootstrap hands a new phone the 3 questions and 3 days, 6 answers in the count');
+    eq(Object.keys(anonJson(`get_widget_bootstrap_v2('xp-Q', 'xh')`)).filter(k => /^item/.test(k)), [], 'a hub not on the list: no items in the bootstrap');
+
+    const r1 = rebuilt();
+    eq(diff(r0, r1), [], 'rebuilding them after the fold (Link my devices, a corrected answer) gives what a rebuild gave before it');
+    eq(r1.boards, r0.boards, 'and the boards');
+    sql(`select sh_xp_rebuild(array[${VS.map(q).join(',')}])`);
+    eq(num(`select count(*) from xp_seen where hub = ${q(HUB)}`), seen0, 'a rebuild puts the folded questions back in xp_seen');
+    eq(diff(s0, snap()), [], 'and leaves every number as it was');
+    eq([json(`sh_roll_fold(${q(HUB)}, ${CUT}, 1000000, true)`).answers, json(`sh_roll_fold(${q(HUB)}, ${CUT} - 5, 1000000, true)`).answers], [0, 0], 'a second run folds nothing');
+    eq(diff(s0, snap()), [], 'and changes nothing');
+    eq(num(`select count(*) from (select visitor_id, src, count(*) n, sum(base) b, sum(xp) x from xp_awards group by 1, 2) s
+      full join (select * from xp_award_totals where n <> 0 or base <> 0 or xp <> 0) t using (visitor_id, src)
+      where s.n is distinct from t.n or s.b is distinct from t.base or s.x is distinct from t.xp`), 0, 'the awards\' running totals still equal their sums');
+
+    // Link my devices after the fold: the same numbers as linking before it, the same tries, right and days; spaced review
+    // as the later day's: r1's is B's (its last folded answer 33 days back, C's 35), r2's is C's (35 days back, B's 40)
+    const l1 = linked();
+    eq(l1.people, l0.people, 'Link my devices after the fold: the same XP, crowns, rank, mastery and award totals as before it');
+    eq([l1.hist.n, l1.hist.by, l1.hist.days], [l0.hist.n, l0.hist.by, l0.hist.days], 'and the same tries, right, latest and days in the kept id\'s history');
+    one(`select redeem_link_code(create_link_code('xr-B'), 'xr-C')`);
+    eq([num(`select count(*) from item_state where visitor_id = 'xr-C'`), num(`select count(*) from xp_daily where visitor_id = 'xr-C'`),
+        num(`select count(*) from xp_awards where visitor_id = 'xr-B' and key like 'roll:%'`)], [0, 0, 2], 'the linked device\'s folded questions and days moved to the kept id; both award rows kept');
+    eq(rows(`select qid, answers, correct, last_ok, streak, sday::text from item_state where visitor_id = 'xr-B' and qid in ('r1', 'r2') order by qid`).map(r => [r.qid, r.answers, r.correct, r.last_ok, r.streak, r.sday]),
+      [['r1', 6, 4, false, 0, one(`select (${CUT} - 3)::text`)], ['r2', 3, 1, false, 0, one(`select (${CUT} - 5)::text`)]],
+      'counts added; the latest answer and spaced review the later day\'s: r1 B\'s (a miss 33 days back), r2 C\'s (a miss 35 days back, over B\'s right one 40 days back)');
+
+    // the guards
+    const refusal = t => { try { sql(t); return ''; } catch (e) { return e.message; } };
+    [[/is not in rolling_hubs/, `select sh_roll_fold('xh', ${CUT}, 10, true)`, 'a hub not on rolling_hubs is refused'],
+     [/inside the last 30 days/, `select sh_roll_fold(${q(HUB)}, '${TODAY}'::date - 29, 10, true)`, 'a day inside the last 30 is refused'],
+     [/is a rolling hub/, `begin; insert into hubs_down (hub, day) values (${q(HUB)}, '2000-01-01') on conflict (hub) do nothing; select sh_pack_answers(${q(HUB)}, now(), 10, false); rollback;`,
+      'packing a rolling hub as a down hub is refused']].forEach(([re, t, what]) => { const m = refusal(t); ok(re.test(m), `${what} (${m.split('\n')[0] || 'no error'})`); });
+    for (const f of [`sh_roll_fold('xrl', current_date - 40, 1, false)`, `sh_roll_due('xrl', current_date - 40)`]) raises(() => anon(`select ${f}`), '42501', `anon runs ${f.split('(')[0]}`);
+    for (const t of ['rolling_hubs', 'item_state', 'xp_daily']) raises(() => anon(`select count(*) from public.${t}`), '42501', `anon reads ${t} directly`);
+    notes.push(`the rolling answer store (migration_v105): ${nDue} of ${nAll} answers folded into ${num(`select count(*) from item_state where hub = ${q(HUB)}`)} question rows and ${num(`select count(*) from xp_daily where hub = ${q(HUB)}`)} day rows; every number, a device's history and the answer save the same after, a rebuild and a second run too; Link my devices moves both`);
+  } else problems.push('migration_v105 (the rolling answer store) is not in the schema or the pending list');
 
   /* ---------- 15. the private parts stay private ---------- */
   for (const t of ['xp_awards', 'xp_award_totals', 'xp_boosts', 'xp_sessions', 'answer_xp', 'question_keys', 'game_baseline', 'pet_purchases', 'pet_inventory', 'pet_equipped', 'ideas', 'idea_votes', 'shop_items', 'visit_secret', 'card_reviews'])

@@ -115,12 +115,18 @@
      it as it is). The engine reads and writes answers only through ansOf(), putAnswer(), studyDayList() and achMap(), so
      the saved object keeps its own shape and the live page could still read it after a rollback. */
   var ANSWERED = C.stateShape === "answered";
+  /* the notes' reading levels: As taught (full), Plain English (plain) and High yield (hy). A hub may name them and put them
+     in its own order (SH_HUB.notes.levels, e.g. { plain: "Core", full: "Deep dive" }, the boards hub's two: the levels it
+     names come first, in its order, then the rest), and a new reader opens on its first. Without it: As taught first. */
+  var LEVEL_NAMES = { full: "As taught", plain: "Plain English", hy: "High yield" }, LEVEL_SET = (C.notes || {}).levels || {};
+  var LEVELS = Object.keys(LEVEL_SET).concat(["full", "plain", "hy"]).filter(function(k, i, a){ return LEVEL_NAMES[k] && a.indexOf(k) === i; });
+  function levelName(k){ return LEVEL_SET[k] || LEVEL_NAMES[k]; }
   function defaultState(){
     if (ANSWERED) return { answered: {}, streak: 0, bestStreak: 0, totalCorrect: 0, totalSeen: 0, achievements: {}, theme: null, lastActiveDate: null, activeDates: {},
-      ui: { mode: "home", view: "lecture-notes", lec: C.firstLec || "", review: "all", level: "full", sub: "notes", group: "", recall: false, qlec: "all", qsrc: "all", qstatus: "all", qlikely: "" },
+      ui: { mode: "home", view: "lecture-notes", lec: C.firstLec || "", review: "all", level: LEVELS[0], sub: "notes", group: "", recall: false, qlec: "all", qsrc: "all", qstatus: "all", qlikely: "" },
       arcade: { best: {}, plays: {}, muted: false } };
     return { v: 1, seen: {}, streak: 0, bestStreak: 0, totalCorrect: 0, totalAnswered: 0, lecStats: {}, days: [], ach: {}, read: {},
-      ui: { mode: "home", sub: "notes", lec: C.firstLec || "", level: "full", group: "", recall: false, qlec: "all", qsrc: "all", qstatus: "all", qlikely: "" },
+      ui: { mode: "home", sub: "notes", lec: C.firstLec || "", level: LEVELS[0], group: "", recall: false, qlec: "all", qsrc: "all", qstatus: "all", qlikely: "" },
       arcade: { best: { sort: 0, board: 0, escape: 0, cloze: 0, smile: 0, cross: 0 }, plays: { sort: 0, board: 0, escape: 0, cloze: 0, smile: 0, cross: 0 }, muted: false, scope: "all", sortSet: "mix", snakeLec: "all", stackSet: "mix", matchSet: "mix", hangLec: "all", blastLec: "all", searchLec: "all", whackSet: "mix" } };
   }
   function loadState(){
@@ -191,12 +197,55 @@
 
   /* ---------- the content ---------- */
   var AUDIO_OFF = false;   // core.json's "audio": "off" (setCore)
-  var CORE = null, QS = null, QBY = {}, QBL = {}, LECS = [], LBY = {}, GROUPS = null, IDX = [], NOTES = null, STUDY = null, FIG = null, ARC = null;
+  /* the lookups by id take ids from the address too (#notes/<lecture>): with no prototype, so "constructor" or "toString"
+     there finds nothing, as a made-up id does, instead of Object's own functions (2026-11-30) */
+  var CORE = null, QS = null, QBY = Object.create(null), QBL = Object.create(null), LECS = [], LBY = Object.create(null), GROUPS = null, IDX = [], NOTES = null, STUDY = null, FIG = null, ARC = null;
   var EXAM = null, EXAM_LECS = {}, REVIEW = {};
   var memo = {};
   function getJSON(name){
-    return memo[name] || (memo[name] = fetch(BASE + name).then(function(r){ if (!r.ok) throw new Error(name + " " + r.status); return r.json(); })
+    return memo[name] || (memo[name] = fetch(BASE + name).then(function(r){ if (!r.ok) throw new Error(name + " " + r.status); return STEPPED[name] ? r.text().then(function(t){ return parseSteps(t); }) : r.json(); })
       .catch(function(e){ delete memo[name]; throw e; }));
+  }
+  /* The two big files (about 1.2 MB each on Review of Systems) are read a few lines at a time (2026-11-20): one JSON.parse
+     of either was a task of about 90 ms on perf.js's slow phone, which blocked a tap right after Home. The build lays them
+     out a lecture or a question to a line (tools/hub-next/build.mjs), so each line is a whole value: a line that opens
+     or closes an object or a list ("{", "[", ' "full": {', "},"), or one entry ('"hn-neck": "...",', '{"id": ...},').
+     parseSteps(text, pace) builds the same value from them, about 15 ms of lines a step, each step in its own task (pace,
+     setTimeout by default); a file laid out any other way, or a line that doesn't parse, is read whole with JSON.parse,
+     so the result is always JSON.parse's. tools/ci/syntax.js checks it against JSON.parse on every engine hub's files. */
+  var STEPPED = { "notes.json": 1, "questions.json": 1, "variants.json": 1 };
+  function parseSteps(text, pace){
+    pace = pace || function(f){ setTimeout(f, 0); };
+    var P = window.performance, now = P && P.now ? function(){ return P.now(); } : Date.now;
+    return new Promise(function(done, fail){
+      var at = 0, stack = [], root, have = false, KEY = /^"((?:[^"\\]|\\.)*)"\s*:\s*/;
+      function put(v, k){
+        var top = stack[stack.length - 1];
+        if (!top) { if (have) throw 0; root = v; have = true; return; }
+        if (Array.isArray(top.v)) { if (k !== null) throw 0; top.v.push(v); }
+        else { if (k === null || k === "__proto__" || Object.prototype.hasOwnProperty.call(top.v, k)) throw 0; top.v[k] = v; }
+      }
+      function whole(){ try { done(JSON.parse(text)); } catch (e) { fail(e); } }
+      function step(){
+        var end = now() + 15;
+        try {
+          for (var first = at; at < text.length;) {
+            if (at > first && now() > end) { pace(step); return; }   /* at least a line a step */
+            var nl = text.indexOf("\n", at); if (nl < 0) nl = text.length;
+            var t = text.slice(at, nl).trim(); at = nl + 1; if (!t) continue;
+            if (t.charAt(t.length - 1) === ",") t = t.slice(0, -1);
+            var k = null, top = stack[stack.length - 1], m = top && !Array.isArray(top.v) && KEY.exec(t);
+            if (m) { k = JSON.parse('"' + m[1] + '"'); t = t.slice(m[0].length); }
+            if (t === "{" || t === "[") { if (have && !stack.length) throw 0; stack.push({ v: t === "{" ? {} : [], k: k }); continue; }
+            if ((t === "}" || t === "]") && k === null) { var c = stack.pop(); if (!c || (t === "]") !== Array.isArray(c.v)) throw 0; put(c.v, c.k); continue; }
+            put(JSON.parse(t), k);
+          }
+          if (stack.length || !have) throw 0;
+        } catch (e) { whole(); return; }
+        done(root);
+      }
+      pace(step);   /* not in the task that read the file */
+    });
   }
   /* a script, once: a widget file the page's bundles carry (window.SH_BUNDLE, tools/bundle/build.mjs) runs from there,
      anything else is fetched */
@@ -232,14 +281,23 @@
      (Sam, 2026-11-10). Their answers still count for XP and streaks, and the drill, mock and search still use them. */
   function isReview(id){ return !!REVIEW[id]; }
   function hasReview(){ return Object.keys(REVIEW).length > 0; }
-  /* an exam is over once its closing time (or the end of its day) has passed on the device's clock */
-  function examOver(x){ var p = String(x.date).split("-").map(Number), t = String(x.closes || "23:59").split(":").map(Number); return Date.now() > new Date(p[0], p[1] - 1, p[2], t[0] || 0, t[1] || 0).getTime(); }
+  /* an exam is over once its closing time (or the end of its day) has passed on the device's clock; one with no date yet
+     (core.json's exams without "date": boards' INBDE, about 2028) is never over */
+  function examOver(x){ if (!x.date) return false; var p = String(x.date).split("-").map(Number), t = String(x.closes || "23:59").split(":").map(Number); return Date.now() > new Date(p[0], p[1] - 1, p[2], t[0] || 0, t[1] || 0).getTime(); }
+  /* a recording's address on the audio site (smcmurry6-source/study-hubs-audio's Pages, the same origin as the hubs on the
+     live site; vault/how-to/publish-recordings.md): notes.json's rec names the file by its content's hash, so a page always
+     plays the recording its own notes were narrated from. "" when there is none (Listen uses the device's voice). */
+  function recURL(key){
+    var f = !AUDIO_OFF && NOTES && NOTES.rec && Object.prototype.hasOwnProperty.call(NOTES.rec, key) ? NOTES.rec[key] : "";
+    return f && NOTES.recBase ? NOTES.recBase + f + ".mp3" : "";
+  }
   function setCore(c){
     /* an archived hub whose narration and Timmy Time came off the site (core.json's "audio": "off";
        vault/rules/archived-hubs-drop-their-audio.md): no Timmy Time on Home or in More, Listen reads in the device's
        voice, nothing asks for an mp3 or a words file, and the shared widget is told the same (startWidget) */
     AUDIO_OFF = c.audio === "off";
-    if (AUDIO_OFF && c.podcast) { c = Object.assign({}, c); delete c.podcast; }
+    /* Timmy Time plays from the audio site (podcast.src, which the build sets while content/audio.json names an episode) */
+    if (c.podcast && (AUDIO_OFF || !c.podcast.src)) { c = Object.assign({}, c); delete c.podcast; }
     CORE = c; LECS = c.lectures || []; LECS.forEach(function(l){ LBY[l.id] = l; QBL[l.id] = []; });
     IDX = (c.index || []).map(function(r){ return { id: r[0], lec: r[1], likely: !!r[2], src: r[3] || "" }; });
     IDX.forEach(function(r){ (QBL[r.lec] = QBL[r.lec] || []).push(r); });
@@ -262,9 +320,77 @@
       if (!QS) {
         QS = q; QS.forEach(function(x){ QBY[x.id] = x; });
         exportQuestions();
+        if (QS.some(function(x){ return [].concat(x.refs || []).some(function(r){ return !isURL(r); }); })) needFacts();
       }
       return QS;
     });
+  }
+  /* ---------- sources (the boards engine plan, T-11; any hub may use them) ----------
+     A question's refs (fact ids or https:// links) show as chips under its explanation, and an element of the notes with
+     data-ref (boards writes <span class="ref" data-ref="IE-5"></span> after the sentence it supports) gets the same chip:
+     the source's name and year, a link that opens in a new tab. content/facts.json holds the public part of each cited
+     fact, as tools/build-boards.js writes it ({ facts: { id: [source keys] }, sources: { key: { name, org, url, date } } })
+     or as a plain map ({ id: { name, url, date } }). It is fetched only when the questions or the notes cite a fact (with
+     the bank, in the background after the first screen, or when the notes open); a hub without refs fetches nothing. */
+  var FACTS = null, factsAsk = null;
+  function isURL(r){ return /^https:\/\//.test(String(r || "")); }
+  function needFacts(){
+    return factsAsk || (factsAsk = getJSON("facts.json").then(function(f){ FACTS = factsOf(f); return FACTS; }, function(){ FACTS = {}; return FACTS; }));
+  }
+  function factsOf(f){
+    var out = {}, src = function(s, k){ return s && isURL(s.url) ? { key: k, url: s.url, name: s.name || "", org: s.org || "", date: s.date || "" } : null; };
+    if (!f || typeof f !== "object") return out;
+    if (f.facts && f.sources && typeof f.facts === "object") Object.keys(f.facts).forEach(function(id){ out[id] = [].concat(f.facts[id] || []).map(function(k){ return src(f.sources[k], k); }).filter(Boolean); });
+    else Object.keys(f).forEach(function(id){ var s = src(f[id], id); out[id] = s ? [s] : []; });
+    return out;
+  }
+  /* a link cited as it is: its site's name, and the place in it after # ("#Table 5") when that is short */
+  function urlSource(u){
+    var m = /^https:\/\/(?:www\.)?([^\/?#]+)[^#]*(?:#(.*))?$/.exec(u), at = m && m[2] || "";
+    try { at = decodeURIComponent(at); } catch (e) {}
+    return { key: u, url: u, name: m ? m[1] : u, org: "", date: "", at: at.length <= 32 ? at : "" };
+  }
+  /* the sources of a list of refs, each once (two facts from one guideline are one chip); wait: a fact id, before facts.json is in */
+  function sourcesOf(refs){
+    var seen = {}, out = [], wait = false;
+    [].concat(refs || []).forEach(function(r){
+      r = String(r || "").trim(); if (!r) return;
+      var list = isURL(r) ? [urlSource(r)] : FACTS ? FACTS[r] || [] : (wait = true, []);
+      list.forEach(function(s){ if (!seen[s.url]) { seen[s.url] = 1; out.push(s); } });
+    });
+    return { list: out, wait: wait };
+  }
+  function yearOf(d){ var m = /\b(19|20)\d\d\b/.exec(String(d || "")); return m ? m[0] : ""; }
+  /* where: "card" or "notes", the chip's only data attribute, so a tap is counted as src=card or src=notes, never by source */
+  function srcChip(s, where){
+    var short = s.org || s.name, y = yearOf(s.date), full = (s.name || short) + (y ? ", " + y : "") + (s.at ? ", " + s.at : "");
+    return '<a class="src-chip" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" data-src="' + where + '" title="' + esc(full) + '" aria-label="Source: ' + esc(full) + ' (opens in a new tab)">' +
+      "<span>" + esc(short) + "</span>" + (y ? ' <span class="num">' + y + "</span>" : "") + (s.at ? " <span>" + esc(s.at) + "</span>" : "") + "</a>";
+  }
+  function refsHTML(refs, where){
+    var r = [].concat(refs || []).filter(Boolean); if (!r.length) return "";
+    var S = sourcesOf(r);
+    if (S.wait) { needFacts().then(fillRefs); return '<p class="src-chips" data-src-wait="' + esc(JSON.stringify(r)) + '" data-src-in="' + esc(where || "card") + '" hidden></p>'; }
+    return S.list.length ? '<p class="src-chips"><span class="lab">' + (S.list.length > 1 ? "Sources" : "Source") + "</span>" + S.list.map(function(s){ return srcChip(s, where || "card"); }).join("") + "</p>" : "";
+  }
+  /* the chips drawn before facts.json was in: each waiting line drawn again now, or taken out when it cites nothing known */
+  function fillRefs(){
+    $$("[data-src-wait]").forEach(function(p){
+      var r = []; try { r = JSON.parse(p.getAttribute("data-src-wait")); } catch (e) {}
+      var html = refsHTML(r, p.getAttribute("data-src-in"));
+      if (html) p.outerHTML = html; else p.parentNode.removeChild(p);
+    });
+  }
+  /* the notes' citations: the chips go inside each [data-ref], in a part Listen, the highlighter, Follow along and a topic's
+     fold leave out (data-sh-noread), so the notes' own text, and the highlights kept by it, stay as they were */
+  function notesRefs(root){
+    var els = $$("[data-ref]", root); if (!els.length) return;
+    var draw = function(){ els.forEach(function(e){
+      if (!e.isConnected || $(".src-refs", e)) return;
+      var S = sourcesOf([e.getAttribute("data-ref")]);
+      if (S.list.length) e.insertAdjacentHTML("beforeend", '<span class="src-refs" data-sh-noread>' + S.list.map(function(s){ return srcChip(s, "notes"); }).join("") + "</span>");
+    }); };
+    if (FACTS || els.every(function(e){ return isURL(e.getAttribute("data-ref")); })) draw(); else needFacts().then(draw);
   }
   /* a question's other wordings (content/variants.json, { id: { stem, choices, why[, ex] } or a list of them), fetched the
      first time the bank, the mock, the drill or a bank game opens, never with Home or the notes (CORE.variants says the hub
@@ -312,12 +438,111 @@
   function needFigures(){
     loadCss(BASE + "figures.css");
     if (CORE.pcases) loadCss(WIDGET + "cases.css");
-    return Promise.all([loadScript(BASE + "figures.js"), CORE.pcases ? loadScript(WIDGET + "cases.js") : null]).then(function(){
-      if (!FIG && window.SH_FIGURES) FIG = window.SH_FIGURES({ esc: esc, shuffled: shuffled, save: saveState, state: STATE });
+    /* the case kit reads the tooth library (widget/teeth.js), so the library loads first */
+    return Promise.all([loadScript(BASE + "figures.js"), CORE.pcases ? loadScript(WIDGET + "teeth.js").then(function(){ return loadScript(WIDGET + "cases.js"); }) : null]).then(function(){
+      if (!FIG && window.SH_FIGURES) { FIG = window.SH_FIGURES({ esc: esc, shuffled: shuffled, save: saveState, state: STATE }); figZoomWrap(FIG); }
       return FIG;
     });
   }
-  function needsFig(q){ return !!(q && (q.img || q.pimg || q.pcase)); }
+  /* Zoom for the anima figures on a phone (2026-11-20). A drawing laid out for about 660 px shrinks to fit a 390 px
+     screen, and its in-drawing labels with it (6-8 px). Under every drawing shown at less than 85% of its own size, a
+     Zoom button opens the figure full-screen at its drawn size (the labels as drawn, 10-15 px), with + and -, and Fit;
+     the drawing scrolls sideways, the figure's own controls stay on screen. The figure itself (its .anima element) is
+     moved into the view and back, so it keeps working while zoomed: its hover labels, steps and sliders are the same
+     ones. Every figure gets it with no change to its build: the kit's mount() is wrapped once, here. */
+  var FZ = null, fzT = 0;
+  function figZoomWrap(F){
+    if (!F || !F.ANIMA || F.ANIMA._fz) return;
+    var m = F.ANIMA.mount; F.ANIMA._fz = 1;
+    F.ANIMA.mount = function(root){ var r = m.apply(this, arguments); try { figZoomAdd(root); } catch (e) {} return r; };
+    window.addEventListener("resize", function(){ clearTimeout(fzT); fzT = setTimeout(function(){ $$(".anima[data-fz]").forEach(figZoomFit); }, 200); });
+  }
+  function figZoomW(an){ var s = $(".am-svg svg", an), vb = s && s.viewBox && s.viewBox.baseVal; return vb && vb.width ? vb.width : 0; }
+  function figZoomFit(an){
+    var b = $(".hx-fz-btn", an), s = $(".am-svg svg", an), w = figZoomW(an);
+    if (!b || !s || an.closest(".hx-figzoom")) return;
+    var shown = s.getBoundingClientRect().width;
+    b.hidden = !(w && shown && shown < w * 0.85);
+  }
+  function figZoomAdd(root){
+    $$(".anima", root || document).forEach(function(an){
+      var svg = $(".am-svg", an);
+      if (!svg || an.hasAttribute("data-fz")) return;
+      an.setAttribute("data-fz", "");
+      var b = document.createElement("button"), t = $('[data-corner="title"]', an);
+      b.type = "button"; b.className = "hx-fz-btn"; b.hidden = true;
+      b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17M8.5 6v5M6 8.5h5"/></svg>Zoom';
+      b.setAttribute("aria-label", "Zoom in on the figure" + (t ? ": " + t.textContent.trim() : ""));
+      b.addEventListener("click", function(){ figZoomOpen(an, b); });
+      svg.parentNode.insertBefore(b, svg.nextSibling);
+      figZoomFit(an);
+    });
+  }
+  function figZoomOpen(an, btn){
+    if (FZ) figZoomClose();
+    var w = figZoomW(an); if (!w) return;
+    var t = $('[data-corner="title"]', an), ph = document.createComment("fz"), dlg = document.createElement("div");
+    an.parentNode.insertBefore(ph, an);
+    dlg.className = "hx-figzoom"; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true");
+    dlg.setAttribute("aria-label", (t ? t.textContent.trim() : "Figure") + ", zoomed in");
+    dlg.innerHTML = '<div class="hx-fz-bar"><span class="hx-fz-t"></span>' +
+      '<button type="button" data-fz="out" aria-label="Zoom out">−</button><button type="button" data-fz="fit">Fit</button>' +
+      '<button type="button" data-fz="in" aria-label="Zoom in">+</button><button type="button" data-fz="close" class="hx-fz-x">Close</button></div>' +
+      '<div class="hx-fz-body"><p class="hx-fz-tip">Scroll the drawing sideways, or turn your phone.</p></div>';
+    $(".hx-fz-t", dlg).textContent = t ? t.textContent.trim() : "";
+    $(".hx-fz-body", dlg).appendChild(an);
+    document.body.appendChild(dlg);
+    document.documentElement.classList.add("hx-fz-open");
+    var steps = [0, 1, 1.5, 2], i = 1;
+    function set(k){
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      an.style.setProperty("--fz-w", steps[i] ? Math.round(w * steps[i]) + "px" : "100%");
+      $('[data-fz="out"]', dlg).disabled = i === 0; $('[data-fz="in"]', dlg).disabled = i === steps.length - 1;
+      $('[data-fz="fit"]', dlg).setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    }
+    set(1);
+    function key(e){
+      if (e.key === "Escape") { e.preventDefault(); figZoomClose(); return; }
+      if (e.key !== "Tab") return;
+      var f = $$('button:not([disabled]), input, select, a[href], [tabindex]:not([tabindex="-1"])', dlg).filter(function(x){ return x.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+    dlg.addEventListener("click", function(e){
+      var c = e.target.closest && e.target.closest("[data-fz]"); if (!c || !dlg.contains(c)) return;
+      var k = c.getAttribute("data-fz");
+      if (k === "close") figZoomClose(); else if (k === "in") set(i + 1); else if (k === "out") set(i - 1); else if (k === "fit") set(0);
+    });
+    document.addEventListener("keydown", key, true);
+    FZ = { an: an, ph: ph, dlg: dlg, btn: btn, key: key };
+    $('[data-fz="close"]', dlg).focus();
+    track("fig-zoom:" + (an.getAttribute("data-anima") || "figure"));
+  }
+  function figZoomClose(){
+    if (!FZ) return;
+    var z = FZ; FZ = null;
+    document.removeEventListener("keydown", z.key, true);
+    z.an.style.removeProperty("--fz-w");
+    var p = $(".iso-plate", z.an); if (p) p.scrollLeft = 0;
+    if (z.ph.parentNode) z.ph.parentNode.replaceChild(z.an, z.ph);
+    if (z.dlg.parentNode) z.dlg.parentNode.removeChild(z.dlg);
+    document.documentElement.classList.remove("hx-fz-open");
+    if (z.btn && z.btn.isConnected) z.btn.focus({ preventScroll: true });
+  }
+  /* a case set (core.json's cases: { id, box, items[, title, pcase, stim] }; vault/tasks/2026-11-22-boards-onto-the-engine.md,
+     T-10): 2-6 questions on one patient, sharing one box. A question in one carries its id as `case`. Looked up by id,
+     built again if the content was read again */
+  var CASEBY = null, CASEOF = null;
+  function caseBy(id){
+    if (!CORE || !Array.isArray(CORE.cases) || !id) return null;
+    if (CASEOF !== CORE) { CASEOF = CORE; CASEBY = {}; CORE.cases.forEach(function(c){ if (c && c.id) CASEBY[c.id] = c; }); }
+    return CASEBY[id] || null;
+  }
+  function hasCases(){ return !!(CORE && Array.isArray(CORE.cases) && CORE.cases.length); }
+  /* a case's drawings: its dental kit chart (pcase) or its figures (stim) need the hub's figures loaded */
+  function caseFig(q){ var c = q && q.case ? caseBy(q.case) : null; return !!(c && (c.pcase || (c.stim && c.stim.length))); }
+  function needsFig(q){ return !!(q && (q.img || q.pimg || q.pcase || caseFig(q))); }
 
   /* ---------- the frame: the bar (top on a laptop, bottom on a phone, Timmy on it), the views ---------- */
   var VIEWS = [["home", "Home"], ["notes", "Notes"], ["questions", "Questions"], ["more", "More"]];
@@ -348,13 +573,12 @@
     document.body.appendChild(shell);
     shell.addEventListener("click", function(e){
       if (!e.target.closest("[data-search-open]")) return;
-      var p = document.getElementById("shstat-search-pill");
-      if (p) { p.click(); track("bar:search"); } else toast("Search is still loading. Try again in a moment.", "wait");
+      if (window.shWidgetPanel) { window.shWidgetPanel("search"); track("bar:search"); } else toast("Search is still loading. Try again in a moment.", "wait");
     });
     HX.paintMeters();
   }
   /* how many are studying this hub right now, you included (Sam, 2026-11-06: "a live study count everyone can see"):
-     the shared widget's presence channel, the same count the live hubs show on their widget button; a total, nothing
+     the shared widget's presence channel (sh:online, widget/v3.js); a total, nothing
      about who */
   var LIVE = 0;
   function liveNow(){ if (LIVE) return LIVE; try { return (window.shEggHooks && window.shEggHooks.online && window.shEggHooks.online()) || 1; } catch (e) { return 1; } }
@@ -413,12 +637,14 @@
   window.addEventListener("hashchange", function(){ route(); window.scrollTo(0, 0); });
   function section(){
     if (view === "home") return "home/dashboard";
-    if (view === "notes") return "compendium/notes";
+    if (view === "notes") return /\/sheet$/.test(sub) ? "compendium/cram/sheet" : "compendium/notes";   // a lecture's sheet counts with the cram sheet (sh_surface)
     if (view === "questions") {
-      var p = HX.presetOf(), how = p !== "mock" && HX.qview ? HX.qview() : "questions";
-      /* studied as Learn or Flashcards (the bank's "Study as", on any set but the mock): its own section, so time in each
+      var p = HX.presetOf(), how = p !== "mock" && p !== "cases" && HX.qview ? HX.qview() : "questions";
+      /* studied as Learn or Flashcards (the bank's "Study as", on any set but the mock and Cases): its own section, so time in each
          is told apart from the bank's (sh_surface() in migration_v59: `learn`, `cards`) */
       if (how === "learn" || how === "cards") return "compendium/" + how;
+      /* the Cases set: the bank's surface (sh_surface: compendium/bank/...), told apart by the section itself */
+      if (p === "cases") return "compendium/bank/cases";
       return "compendium/" + (p === "mock" ? "mock" : p === "weak" ? "weak" : p === "drill" ? "drill" : p === "misses" ? "misses" : "bank");
     }
     if (view === "more") {
@@ -431,10 +657,15 @@
   }
 
   /* ======================= Home ======================= */
+  /* an exam with no date yet (core.json's exams without "date"; T-09, boards' INBDE): Home's card says core.json's examNote
+     ("INBDE ~Aug 2028") and that the dates aren't announced, with no countdown, no check-in and nothing in the timeline,
+     and spaced review has no exam-eve cap (widget/v3.js and widget/study-modes.js skip an exam without a date) */
+  function undated(){ return !!EXAM && !EXAM.date; }
   function examStart(){ return EXAM && EXAM.time ? new Date(EXAM.date + "T" + EXAM.time + ":00") : EXAM ? new Date(EXAM.date + "T00:00:00") : null; }
   function examEnd(){ return EXAM && EXAM.closes ? new Date(EXAM.date + "T" + EXAM.closes + ":00") : EXAM ? new Date(EXAM.date + "T23:59:00") : null; }
   function countHTML(){
     if (!EXAM) return '<p class="count"><b>Soon</b><span>the countdown starts once the date is set</span></p>';
+    if (undated()) return '<p class="count is-undated"><b>' + esc(CORE.examNote || EXAM.label || "The exam") + "</b><span>Dates aren't announced yet</span></p>";
     var now = new Date(), s = examStart(), e = examEnd(), d = calDays(EXAM.date);
     if (now >= e) return '<p class="count"><b>Done</b><span>Tell the class how it went with Check in on the dashboard.</span></p>';
     if (now >= s) return '<p class="count is-live"><b>On now</b><span>Good luck! It closes at ' + esc(timeLabel(EXAM.closes)) + ".</span></p>";
@@ -460,27 +691,62 @@
     var y = day(-1); return Object.keys(all).filter(function(id){ var r = all[id]; return r && r.t === y && !r.b && QBL[(IDX.filter(function(x){ return x.id === id; })[0] || {}).lec]; });
   }
   var homeTimer = 0;
-  function renderHome(el){
-    clearInterval(homeTimer);
+  /* Home's links into the bank: the practice button starts fresh (the exam's lectures, not answered yet, High likelihood
+     off: the rule), and "n flashcards due" opens the bank as flashcards, every lecture, so every due card is in the deck */
+  function wireHome(root){
+    $$("[data-cardsdue]", root).forEach(function(a){ a.addEventListener("click", function(){ HX.bankReset(); HX.bankSearch = ""; STATE.ui.qview = "cards"; saveState(); track("home:cards-due"); }); });
+    $$("[data-home-practice]", root).forEach(function(a){ a.addEventListener("click", function(){ var ex = LECS.filter(function(l){ return isExamLec(l.id); }).map(function(l){ return l.id; }); HX.bankReset(); STATE.ui.qlec = ex.length ? HX.lecValue(ex) : "all"; STATE.ui.qstatus = "unseen"; HX.bankSearch = ""; saveState(); }); });
+  }
+  /* Home again with new answers (another device's, SH_SYNC.merge): only the parts whose numbers changed are drawn again
+     (each one a data-hp: the quick starts, Where to next, the progress line and each lecture's row; Today is
+     paintMeters'), so the browser lays out a few rows, not the whole page (2026-11-20: the whole of Home again was about
+     130 ms on perf.js's slow phone, then about 110 laying it out). Each part's markup from the last draw is kept (HOME_HP)
+     and compared as text, so nothing is parsed or read back from the page but the parts that changed. A part added or
+     gone, or no Home drawn by renderHome on the page: all of it again. */
+  var HOME_HP = null, HP = null;
+  function hp(k, html){ if (HP) HP[k] = html; return html; }
+  function refreshHome(el){
+    var page = el && el.firstElementChild, was = HOME_HP;
+    if (!was || !page || page !== was.page) return route();
+    renderHome(el, function(){
+      var next = HOME_HP, keys = Object.keys(next.parts), live = {};
+      if (keys.join("|") !== Object.keys(was.parts).join("|")) { HOME_HP = null; route(); return; }
+      next.page = page;
+      var changed = keys.filter(function(k){ return next.parts[k] !== was.parts[k]; });
+      if (!changed.length) return;
+      /* the changed parts parsed in one go (a row on its own is an <li>: a template takes it as it is) */
+      var t = document.createElement("template"), made = {};
+      t.innerHTML = changed.map(function(k){ return next.parts[k]; }).join("");
+      $$("[data-hp]", t.content).forEach(function(n){ made[n.getAttribute("data-hp")] = n; });
+      $$("[data-hp]", page).forEach(function(n){ live[n.getAttribute("data-hp")] = n; });
+      changed.forEach(function(k){ var o = live[k], n = made[k]; if (!o || !n) return; o.replaceWith(n); wireHome(n); });
+    });
+  }
+  function renderHome(el, redraw){
+    if (!redraw) clearInterval(homeTimer);
+    HP = {};
     /* the words for the exam it counts down to (home.byExam[<exam id>]: a hub with two sittings) over the hub's own */
     var X = Object.assign({}, C.home || {}, ((C.home || {}).byExam || {})[EXAM && EXAM.id] || {}), rows = LECS.map(lecProgress), fin = rows.filter(function(r){ return isExamLec(r.l.id); });
     var total = fin.reduce(function(n, r){ return n + r.total; }, 0), right = fin.reduce(function(n, r){ return n + r.right; }, 0);
     var left = IDX.filter(function(q){ return !ansOf(q.id) && isExamLec(q.lec); }).length;
-    var cont = LBY[STATE.ui.lec] || LECS[0], d = EXAM ? calDays(EXAM.date) : null, M = AH.masthead || { body: "", label: "" };
+    var cont = LBY[STATE.ui.lec] || LECS[0], d = EXAM && EXAM.date ? calDays(EXAM.date) : null, M = AH.masthead || { body: "", label: "" };
     var mis = srsMisses().length, examWeek = d !== null && d >= 0 && d <= 7;
-    var pod = CORE.podcast;
+    /* the line over the title: the hub's words, else the exam's day and hours (none for an exam with no date yet) */
+    var when = X.when || (EXAM && EXAM.date ? dateLabel(EXAM.date, { weekday: "long", month: "long", day: "numeric" }) + (EXAM.time ? " · " + timeLabel(EXAM.time) + (EXAM.closes ? " to " + timeLabel(EXAM.closes) : "") : "") : "");
+    var pod = CORE.podcast, today = HX.todayPanel();
     var q = function(href, ic, title, sub, cls){ return '<a class="ql' + (cls ? " " + cls : "") + '" href="' + href + '"' + (cls === "is-primary" ? " data-home-practice" : "") + ">" + icon(ic, 22) + "<span><b>" + esc(title) + "</b><small>" + esc(sub) + "</small></span></a>"; };
     var html = '<div class="hx-page home">' +
       '<div class="home-top">' +
         '<figure class="mast">' + img(M.body, M.label, "", "0 0 600 200") + "</figure>" +
         '<div class="examcard">' +
-          '<p class="exam-when">' + esc(X.when || (EXAM ? dateLabel(EXAM.date, { weekday: "long", month: "long", day: "numeric" }) + (EXAM.time ? " · " + timeLabel(EXAM.time) + (EXAM.closes ? " to " + timeLabel(EXAM.closes) : "") : "") : "")) + "</p>" +
+          (when ? '<p class="exam-when">' + esc(when) + "</p>" : "") +
           "<h1>" + esc(X.title || C.name) + "</h1>" +
           '<div id="hxCount">' + countHTML() + "</div>" +
           '<p class="live-line" data-liveline></p>' +
           (X.chips ? '<p class="exam-facts">' + X.chips.map(esc).join(" · ") + "</p>" : "") +
         "</div>" +
-        '<nav class="quick' + (pod ? " has-pod" : "") + '" aria-label="Start studying">' +
+        (CORE.video && (CORE.video.parts || []).length ? hp("video", vidCardHTML(CORE.video)) : "") +
+        hp("quick", '<nav class="quick' + (pod ? " has-pod" : "") + '" aria-label="Start studying" data-hp="quick">' +
           q("#questions", "questions", "Practice questions", pl(left, "question") + " for the exam you haven't tried", "is-primary") +
           q("#questions/drill", "drill", "Daily drill", "Misses and high-yield, a few minutes") +
           q("#notes/" + esc(cont.id), "notes", "Notes", lecLabel(cont) + " " + shortTitle(cont)) +
@@ -488,29 +754,36 @@
           q("#more/hints", "hints", hintsName(), courses() ? "What each course stressed most" : "What " + (X.prof || "the professor") + " said to know") +
           q("#more/cram", "cram", "Cram sheet", "Every lecture on one page") +
           (pod ? podMiniHTML(pod) : "") +
-        "</nav>" +
+        "</nav>") +
         /* a hub's own links under the quick starts (SH_HUB.home.links: { href, icon, title, sub }), a row of their own so
            the grid above keeps its shape; Perio's Stage & Grade game (2026-11-17) */
-        (X.links && X.links.length ? '<nav class="quick-more" aria-label="More to do">' + X.links.map(function(l){ return q(l.href, l.icon || "arcade", l.title, l.sub || "", "ql-wide"); }).join("") + "</nav>" : "") +
+        (X.links && X.links.filter(linkOn).length ? '<nav class="quick-more" aria-label="More to do">' + X.links.filter(linkOn).map(function(l){ return q(l.href, l.icon || "arcade", l.title, l.sub || "", "ql-wide"); }).join("") + "</nav>" : "") +
       "</div>" +
+      /* the exam-eve boss's card (widget/eggs.js fills it on an exam's eve; migration_v97). Not a part: a redraw leaves it be */
+      '<div class="eve-slot" data-eveslot hidden></div>' +
       (X.notice ? '<p class="notice">' + icon("notes", 20) + "<span><b>" + esc(X.notice[0]) + "</b> " + esc(X.notice[1]) + "</span></p>" : "") +
       '<div class="home-grid">' +
-        '<section class="panel next" aria-labelledby="hnH"><h2 id="hnH">Where to next</h2>' + nextHTML(rows, mis, examWeek) + "</section>" +
-        HX.todayPanel() +
-        '<section class="panel lecs" aria-labelledby="hlH"><h2 id="hlH">Your progress by lecture</h2><p class="note">How much of each lecture\'s bank you\'ve tried; the solid part is right on your latest try. ' + right + " of " + total + " for the exam right so far.</p>" + lecsHTML(fin.concat(rows.filter(function(r){ return !isExamLec(r.l.id); }))) + "</section>" +
-        '<div class="home-side">' +
+        hp("next", '<section class="panel next" aria-labelledby="hnH" data-hp="next"><h2 id="hnH">Where to next</h2>' + nextHTML(rows, mis, examWeek) + "</section>") +
+        today +
+        '<section class="panel lecs' + ((CORE.courseDates || []).length ? "" : " is-wide") + '" aria-labelledby="hlH"><h2 id="hlH">Your progress by lecture</h2>' + hp("lecs-note", '<p class="note" data-hp="lecs-note">How much of each lecture\'s bank you\'ve tried; the solid part is right on your latest try. ' + right + " of " + total + " for the exam right so far.</p>") + lecsHTML(fin.concat(rows.filter(function(r){ return !isExamLec(r.l.id); }))) + "</section>" +
+        /* the course timeline only with dates to show (core.json's courseDates): a hub without them (boards, whose one exam
+           has no date yet) leaves it out, and its progress takes the row */
+        ((CORE.courseDates || []).length ? '<div class="home-side">' +
           '<section class="panel" aria-labelledby="htH"><h2 id="htH">Course timeline</h2>' + timelineHTML() + "</section>" +
-        "</div>" +
+        "</div>" : "") +
       "</div></div>";
-    el.innerHTML = html;
-    /* Home's way into the bank starts fresh: the exam's lectures, not answered yet, High likelihood off (the rule) */
-    /* "n flashcards due": the bank as flashcards, every lecture, so every due card is in the deck */
-    $$("[data-cardsdue]", el).forEach(function(a){ a.addEventListener("click", function(){ HX.bankReset(); HX.bankSearch = ""; STATE.ui.qview = "cards"; saveState(); track("home:cards-due"); }); });
-    $$("[data-home-practice]", el).forEach(function(a){ a.addEventListener("click", function(){ var ex = LECS.filter(function(l){ return isExamLec(l.id); }).map(function(l){ return l.id; }); HX.bankReset(); STATE.ui.qlec = ex.length ? HX.lecValue(ex) : "all"; STATE.ui.qstatus = "unseen"; HX.bankSearch = ""; saveState(); }); });
+    HOME_HP = { parts: HP, page: null }; HP = null;
+    if (redraw) return redraw();
+    el.innerHTML = html; HOME_HP.page = el.firstElementChild;
+    var tp = $("[data-today]", el); if (tp) tp._hxH = today;   /* paintMeters leaves it be until its numbers change */
+    wireHome(el);
     paintLive();
+    if (window.shEggs && window.shEggs.eveSlot) window.shEggs.eveSlot();
     homeTimer = setInterval(function(){ var c = $("#hxCount"); if (!c || !c.isConnected || view !== "home") { clearInterval(homeTimer); return; } c.innerHTML = countHTML(); }, 30000);
     tip(el, "home", "Your daily goal is the ring in the bar: " + HX.goal() + " questions a day. The flame counts the days in a row you study. Change the goal in More, Settings.");
   }
+  /* a Home link to the hub's video shows while core.json has one (archiving takes it out) */
+  function linkOn(l){ return l.href !== "#more/video" || !!(CORE.video && (CORE.video.parts || []).length); }
   /* flashcards due now (widget/study-modes.js keeps each card's schedule in STATE.cards: d, when it's due), for Home */
   function cardsDue(){
     var c = STATE.cards, now = Date.now(), n = 0;
@@ -542,9 +815,9 @@
         var gt = GROUPS ? (GROUPS.filter(function(g){ return g.id === grp; })[0] || {}).title || "" : grp === "on" ? (X.onExam || "On the exam") : (X.offExam || "Earlier lectures");
         head = '<li class="grp' + (GROUPS ? " grp-c" : "") + '">' + esc(gt) + "</li>"; last = grp;
       }
-      return head + '<li class="' + lc(r.l.id).trim() + '">' + lecBadge(r.l, "lb-s") + '<div class="lr-main"><p><b><span class="sr">' + esc(lecLabel(r.l)) + " · </span>" + esc(shortTitle(r.l)) + "</b>" + (isRead(r.l.id) ? ' <span class="read-tag">' + icon("check", 14) + "Notes done</span>" : "") + '</p><span class="bar" role="img" aria-label="' + r.tried + " of " + r.total + " tried, " + r.right + ' right"><i class="tried" style="width:' + tw + '%"></i><i class="right" style="width:' + rw + '%"></i></span>' +
+      return head + hp("lec:" + r.l.id, '<li class="' + lc(r.l.id).trim() + '" data-hp="lec:' + esc(r.l.id) + '">' + lecBadge(r.l, "lb-s") + '<div class="lr-main"><p><b><span class="sr">' + esc(lecLabel(r.l)) + " · </span>" + esc(shortTitle(r.l)) + "</b>" + (isRead(r.l.id) ? ' <span class="read-tag">' + icon("check", 14) + "Notes done</span>" : "") + '</p><span class="bar" role="img" aria-label="' + r.tried + " of " + r.total + " tried, " + r.right + ' right"><i class="tried" style="width:' + tw + '%"></i><i class="right" style="width:' + rw + '%"></i></span>' +
         '<p class="note num">' + r.tried + " of " + r.total + " tried" + (r.pct !== null ? " · " + r.pct + "% of answers right" : "") + "</p></div>" +
-        '<span class="lr-acts"><a class="btn btn-text" href="#notes/' + esc(r.l.id) + '" aria-label="Notes for ' + esc(lecLabel(r.l)) + (isRead(r.l.id) ? ", done" : "") + '">Notes</a><a class="btn btn-text" href="#questions" data-lecq="' + esc(r.l.id) + '" aria-label="Questions for ' + esc(lecLabel(r.l)) + '">Questions</a></span></li>';
+        '<span class="lr-acts"><a class="btn btn-text" href="#notes/' + esc(r.l.id) + '" aria-label="Notes for ' + esc(lecLabel(r.l)) + (isRead(r.l.id) ? ", done" : "") + '">Notes</a><a class="btn btn-text" href="#questions" data-lecq="' + esc(r.l.id) + '" aria-label="Questions for ' + esc(lecLabel(r.l)) + '">Questions</a></span></li>');
     }).join("") + "</ul>";
   }
   function timelineHTML(){
@@ -558,6 +831,28 @@
      without scrolling down"): the hub's color, Timmy in headphones bobbing to the music (spots.mjs), the notes drifting up
      and a little equalizer. Still when motion is off (reduced motion, Answer animations off, Focus mode). */
   var POD_COL = { tint: "#F2C94C", light: "#FFFFFF", line: "#F2C94C" };
+  /* a hub's video on Home (Sam, 2026-12-02: "a large card on the hub home page so you cant miss it"): the whole width under
+     the exam card, its poster (the video's title card, on the audio site) with a play button, what it is, and Watch, or
+     Resume where widget/video.js left off (sh_video:<hub>, kept on the device) */
+  function vidCardHTML(V){
+    var parts = V.parts || [], base = String(V.base || "").replace(/\/?$/, "/");
+    var secs = parts.reduce(function(n, p){ return n + (p.dur || 0); }, 0), min = Math.round(secs / 60);
+    var courses = parts.filter(function(p){ return p.id !== "intro" && p.id !== "signoff"; }).length;
+    var was = null; try { was = JSON.parse(localStorage.getItem("sh_video:" + HUB) || "null"); } catch (e) {}
+    var at = was && parts[was.i] && (was.i > 0 || was.t > 5) ? parts[was.i] : null;
+    var mmss = function(s){ s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+    /* a box, not one link: its poster and Watch open the video, and "Study guide" (V.sheet, the video written out; Sam,
+       2026-12-03: "have that as a button next to the video", then "dont make the button a pdf download, but it should open
+       a page for this") opens its page, #more/video/sheet */
+    var guide = V.sheet ? '<a class="vc-btn vc-alt" href="#more/video/sheet" data-vc="sheet">' + icon("notes", 18) + "Study guide</a>" : "";
+    return '<div class="vidcard" data-hp="video">' +
+      '<a class="vc-art" href="#more/video" tabindex="-1" aria-hidden="true"><img src="' + esc(base + parts[0].file + ".jpg") + '" alt="" decoding="async"><span class="vc-play">' + icon("play", 34) + "</span>" +
+        '<span class="vc-len num">' + (min >= 55 && min <= 75 ? "About an hour" : min + " min") + "</span></a>" +
+      '<span class="vc-text"><span class="vc-new">New · Video</span><b class="vc-title">' + esc(V.title || "Video") + "</b>" +
+        '<span class="vc-sub">Timmy\'s video review of all ' + courses + " courses: the high-yield points with diagrams, the memory tricks, and a lightning round at the end of each.</span>" +
+        '<span class="vc-meta">' + pl(parts.length, "chapter") + " · pick a course or watch straight through · captions</span>" +
+        '<span class="vc-btns"><a class="vc-btn" href="#more/video">' + icon("play", 18) + (at ? "Resume: " + esc(at.title) + (was.t > 5 ? " at " + mmss(was.t) : "") : "Watch") + "</a>" + guide + "</span></span></div>";
+  }
   function podMiniHTML(pod){
     var min = pod.duration ? Math.round(pod.duration / 60) : 0;
     /* what a first listen pays (Sam, 2026-11-17: "visibly add crowns available to be earned on cards like timmy time"): 10 XP
@@ -571,11 +866,21 @@
 
   /* ======================= Notes ======================= */
   function renderNotes(el, s){
-    var lec = LBY[s] || LBY[STATE.ui.lec] || LECS[0];
+    var bits = String(s || "").split("/"), lec = LBY[bits[0]] || LBY[STATE.ui.lec] || LECS[0], sheet = bits[1] === "sheet";
     if (s !== "guide") { STATE.ui.lec = lec.id; saveState(); }
     el.innerHTML = '<div class="hx-page notes"><p class="note loading">Loading the notes…</p></div>';
-    Promise.all([needNotes(), needStudy(), needQuestions()]).then(needGuide).then(function(){ if (s === "guide" && GD) GD.draw(el); else drawNotes(el, lec); }).catch(function(){ el.innerHTML = offlineHTML("the notes"); });
+    Promise.all([needNotes(), needStudy(), needQuestions()]).then(needGuide).then(function(){
+      if (sheet) return needSheet().then(function(){ SHT.draw(el, lec); }, function(){ el.innerHTML = offlineHTML("this lecture's sheet"); });
+      if (s === "guide" && GD) GD.draw(el); else drawNotes(el, lec);
+    }).catch(function(){ el.innerHTML = offlineHTML("the notes"); });
   }
+  /* a lecture's one-page sheet (#notes/<lecture>/sheet): its cram sheet, High likelihood topics and Exam hints together, to
+     read on screen (idea board #5, 2026-11-22; no printing, Sam). widget/sheet.js + sheet.css draw it, fetched the first
+     time one opens; here are the route, the buttons that open it (the notes' toolbar, the cram sheet) and section()'s name */
+  var SHT = null;
+  function needSheet(){ return SHT ? SHT.ready : loadScript(WIDGET + "sheet.js").then(function(){ SHT = window.SH_SHEET(HX); return SHT.ready; }); }
+  function hasSheet(id){ return !!(((STUDY || {}).cram || {})[id] || []).length || (CORE.likelyTopics || []).some(function(t){ return t.lec === id; }); }
+  function sheetBtn(id, where, cls){ return hasSheet(id) ? '<a class="btn' + (cls ? " " + cls : "") + '" href="#notes/' + esc(id) + '/sheet" data-sheet-open="' + where + '">' + icon("cram", 18) + "One-page sheet</a>" : ""; }
   /* a hub's study guide (study.json's guide): widget/guide.js + guide.css draw it, fetched the first time Notes opens on a hub
      that has one, so no other hub downloads them; the search entries and their jump stay here (exportSections, SH_GOTO) */
   var GD = null;
@@ -595,7 +900,7 @@
       }) : groups.map(function(g){
         var on = g[0] === "on";
         return '<li class="grp grp-' + g[0] + '"><b>' + esc(on ? (X.onExam || "On the exam") : (X.offExam || "Earlier lectures")) + "</b><span>" +
-          esc(on ? (EXAM ? (EXAM.label || "The exam") + ", " + dateLabel(EXAM.date, { weekday: "long", month: "long", day: "numeric" }) : "") : (X.offNote || "For review")) + "</span></li>" + g[1].map(function(l){ return lecItemHTML(l, !onGuide && l.id === lec.id); }).join("");
+          esc(on ? (EXAM ? (EXAM.date ? (EXAM.label || "The exam") + ", " + dateLabel(EXAM.date, { weekday: "long", month: "long", day: "numeric" }) : CORE.examNote || (EXAM.label || "The exam") + ", date not announced yet") : "") : (X.offNote || "For review")) + "</span></li>" + g[1].map(function(l){ return lecItemHTML(l, !onGuide && l.id === lec.id); }).join("");
       })).join("") + "</ul></nav>";
   }
   function drawNotes(el, lec){
@@ -604,15 +909,15 @@
        yield points that are hinted to be tested"): the lecture's predicted topics, each with the paragraphs of its notes that
        teach it and the professor's takeaways, built by tools/hub-next/high-yield.mjs into notes.json's hy. A lecture without
        predicted topics has no High yield, and shows As taught when that level is picked. */
-    var X = C.notes || {}, hasPlain = !!(NOTES.plain || {})[lec.id], hasHy = !!(NOTES.hy || {})[lec.id];
+    var X = C.notes || {}, hasPlain = !!(NOTES.plain || {})[lec.id], hasHy = !hyOff() && !!(NOTES.hy || {})[lec.id], has = { full: true, plain: hasPlain, hy: hasHy };
     var level = hasPlain && STATE.ui.level === "plain" ? "plain" : hasHy && STATE.ui.level === "hy" ? "hy" : "full", hy = level === "hy";
     var text = (level === "plain" ? NOTES.plain : hy ? NOTES.hy : NOTES.full)[lec.id], nq = (QBL[lec.id] || []).length;
     var nTopics = hy ? (CORE.likelyTopics || []).filter(function(t){ return t.lec === lec.id; }).length : 0;
     var nLikely = (QBL[lec.id] || []).filter(function(r){ return r.likely; }).length;
-    /* High yield's narration (<lecture>-hy.mp3) is offered only where notes.json's hyAudio lists the lecture: the build lists
-       it while the recording was spoken from today's High yield (tools/hub-next/build.mjs, hyRecorded). Anywhere else
-       Listen reads it in the device's voice, which can't drift from the text. */
-    var mp3 = AUDIO_OFF ? "" : !hy ? ASSETS + "audio/" + lec.id + "-" + level + ".mp3" : (NOTES.hyAudio || []).indexOf(lec.id) >= 0 ? ASSETS + "audio/" + lec.id + "-hy.mp3" : "";
+    /* a level's recording is offered only where notes.json's rec names it: the build names it while it was spoken from
+       today's text (tools/hub-next/build.mjs, tools/audio/site.mjs). Anywhere else Listen reads it in the device's voice,
+       which can't drift from the text. */
+    var mp3 = recURL(lec.id + "-" + level);
     var list = lecListHTML(lec);
     var sub = String(lec.title).split(":").slice(1).join(":").trim();
     var group = (STUDY.review || []).filter(function(g){ return g.lec === lec.id; })[0];
@@ -623,16 +928,15 @@
       '<div class="toolbar" role="toolbar" aria-label="Notes tools">' +
         (text ? '<button type="button" class="btn sh-tts-btn" id="sh-tts-btn"' + (mp3 ? ' data-sh-tts-audio="1"' : ' title="Read aloud in your device\'s voice"') + ' aria-label="Listen to these notes">' + icon("listen", 18) + '<span class="sh-tts-label-play">Listen</span><span class="sh-tts-label-pause">Pause</span></button>' +
           followBtn() : "") +
-        (hasPlain || hasHy ? '<span class="seg" role="group" aria-label="Reading level"><button type="button" data-level="full" aria-pressed="' + (level === "full") + '">As taught</button>' +
-          (hasPlain ? '<button type="button" data-level="plain" aria-pressed="' + (level === "plain") + '">Plain English</button>' : "") +
-          (hasHy ? '<button type="button" data-level="hy" aria-pressed="' + hy + '">High yield</button>' : "") + "</span>" : "") +
+        (hasPlain || hasHy ? '<span class="seg" role="group" aria-label="Reading level">' + LEVELS.filter(function(k){ return has[k]; }).map(function(k){ return '<button type="button" data-level="' + k + '" aria-pressed="' + (level === k) + '">' + esc(levelName(k)) + "</button>"; }).join("") + "</span>" : "") +
         foldBtn() +   // shown by foldTopics() when the notes have topics
         '<button type="button" class="btn" data-mmap aria-expanded="false">' + icon("mindmap", 18) + "Mind map</button>" +
+        sheetBtn(lec.id, "notes") +
         '<button type="button" class="btn btn-text" data-report-notes>' + icon("report", 18) + "Report a mistake</button>" +
         '<span class="note tool-tip">' + icon("highlight", 18) + "Select text to highlight it</span>" +
       "</div>" +
       '<div class="mmap" hidden></div>' +
-      (hy ? '<p class="note hy-intro">' + icon("hints", 18) + "<span>" + (courses() ? "Only what the courses stressed most: " + pl(nTopics, "high-yield topic") : "Only what's most likely on the exam: " + pl(nTopics, "predicted topic")) + ", strongest evidence first, each with the part of the notes that teaches it. <b>As taught</b> has everything.</span></p>" : "") +
+      (hy ? '<p class="note hy-intro">' + icon("hints", 18) + "<span>" + (courses() ? "Only what the courses stressed most: " + pl(nTopics, "high-yield topic") : "Only what's most likely on the exam: " + pl(nTopics, "predicted topic")) + ", strongest evidence first, each with the part of the notes that teaches it. <b>" + esc(levelName("full")) + "</b> has everything.</span></p>" : "") +
       '<div class="reading-prose' + (hy ? " hy" : "") + '">' + (text || "<p>Notes coming soon.</p>") + "</div>" +
       '<section class="lec-figs" hidden aria-labelledby="lfH"><h2 id="lfH">Diagrams</h2><div class="fig-grid"></div></section>' +
       (group && !hy ? '<section class="charts" aria-labelledby="lcH"><h2 id="lcH">Charts for this lecture</h2><p class="note">' + esc(group.blurb || "") + "</p>" + group.sections.map(function(sec, i){ return (sec.part ? '<h3 class="part">' + esc(sec.part) + "</h3>" : "") + sectionHTML(sec); }).join("") + "</section>" : "") +
@@ -646,9 +950,14 @@
     el.innerHTML = '<div class="hx-page notes"><div class="notes-grid">' + list + art + "</div></div>";
     /* figures: in the notes next to the paragraph they explain, the rest under them (the live hub's FIG_PLACE) */
     var prose = $(".reading-prose", el), needF = (CORE.figByLec || {})[lec.id] && CORE.figByLec[lec.id].length;
+    practiceSections(prose, lec);   // before the fold, so a button folds with its topic
     foldTopics(prose, lec, el);   // before the figures: placeFigs() looks inside the topics
+    notesRefs(prose);
     /* in High yield, only the figures that go with a paragraph it shows (placed by As taught's anchors), none left over */
-    if (needF || (group && !hy)) needFigures().then(function(){ if (!prose.isConnected) return; placeFigs(prose, lec.id, hy ? "full" : level, hy ? null : $(".lec-figs", el)); $$(".charts [data-figs]", el).forEach(function(b){ b.innerHTML = b.getAttribute("data-figs").split(",").map(figCardHTML).join(""); }); try { FIG.wireCuspMaps(el); FIG.ANIMA.mount(el); } catch (e) {} }).catch(function(){});
+    /* a lecture's charts may hold figures (data-figs, cusp maps, anima), so its figures load with them: not on a hub that
+       says it has none (SH_HUB.figures: false, Review of Systems), where every lecture opened asked for a figures.js and
+       a figures.css that aren't there (2026-12-01) */
+    if (needF || (group && !hy && C.figures !== false)) needFigures().then(function(){ if (!prose.isConnected) return; placeFigs(prose, lec.id, hy ? "full" : level, hy ? null : $(".lec-figs", el)); $$(".charts [data-figs]", el).forEach(function(b){ b.innerHTML = b.getAttribute("data-figs").split(",").map(figCardHTML).join(""); }); try { FIG.wireCuspMaps(el); FIG.ANIMA.mount(el); } catch (e) {} }).catch(function(){});
     checkYourself($("[data-check]", el), lec);
     $$("[data-level]", el).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.level = b.getAttribute("data-level"); saveState(); track("notes:level=" + STATE.ui.level); drawNotes(el, lec); }); });
     wireLecPick(el);
@@ -669,6 +978,30 @@
     wireRead(el, lec, hy);   // reading High yield to its end doesn't mark the whole lecture's notes done
     /* the first visit's tip sits under the toolbar; while it shows, the toolbar's short "Select text to highlight it" hides (hub.css) */
     tip(el, "notes", "Select any words in the notes to highlight them; they stay on this device.", $(".reading > .toolbar", el));
+  }
+  /* "Practice this section" (the boards hub's notes; docs/boards/ENGINE_PLAN.md on claude/boards-hub, T-08): a section of
+     the notes, a <section> or a heading (h2 to h4) with an id, whose id is some question's sec, ends with a button that opens
+     the Question Bank on this lecture's questions from that section, through the panel's own filters (STATE.ui.qsec, with
+     its title in qsecT for the panel's removable tag; widget/hub-bank.js). A heading's section runs to the next heading of
+     its level or higher. A hub whose questions have no sec draws none. The button's line is data-sh-noread, so Listen,
+     Follow along, highlights and search's paragraph count never see it. */
+  function practiceSections(prose, lec){
+    var n = {};
+    (QBL[lec.id] || []).forEach(function(r){ var q = QBY[r.id]; if (q && q.sec) n[q.sec] = (n[q.sec] || 0) + 1; });
+    if (!Object.keys(n).length) return;
+    $$("section[id], h2[id], h3[id], h4[id]", prose).forEach(function(x){
+      if (!n[x.id]) return;
+      var h = /^H[2-4]$/.test(x.tagName) ? x : x.querySelector("h2, h3, h4"), t = h ? h.textContent.replace(/\s+/g, " ").trim() : "";
+      var b = '<p class="sec-prac" data-sh-noread><a class="btn" href="#questions" data-secq="' + esc(x.id) + '" data-sect="' + esc(t) + '">' + icon("questions", 18) + "Practice this section (" + n[x.id] + ")</a></p>";
+      if (!h || x !== h) { x.insertAdjacentHTML("beforeend", b); return; }
+      var lv = +x.tagName.charAt(1), y = x.nextElementSibling;
+      while (y && !(/^H[1-6]$/.test(y.tagName) && +y.tagName.charAt(1) <= lv)) y = y.nextElementSibling;
+      if (y) y.insertAdjacentHTML("beforebegin", b); else x.parentNode.insertAdjacentHTML("beforeend", b);
+    });
+    $$("[data-secq]", prose).forEach(function(a){ a.addEventListener("click", function(){
+      var U = STATE.ui; U.qset = ""; U.qlec = lec.id; U.qsec = a.getAttribute("data-secq"); U.qsecT = a.getAttribute("data-sect"); U.qE1auto = false;
+      U.qstatus = "all"; U.qlikely = ""; U.qfmt = "all"; U.qsrc = "all"; HX.bankSearch = ""; saveState(); track("notes:practice-section");
+    }); });
   }
   /* ======================= Topics that fold ======================= */
   /* Each topic in a lecture's notes folds (Sam, 2026-11-20: "make the individual topics collapsible in the notes"). Every
@@ -1014,7 +1347,7 @@
   /* time with the notes in view: counted every few seconds while this lecture's notes are open and the page is visible */
   setInterval(function(){
     var r = READ, now = Date.now(); if (!r) return;
-    if (view === "notes" && STATE.ui.lec === r.lec && document.visibilityState === "visible") r.active += Math.min(now - r.last, 6000);
+    if (view === "notes" && !/\/sheet$/.test(sub) && STATE.ui.lec === r.lec && document.visibilityState === "visible") r.active += Math.min(now - r.last, 6000);   // a lecture's sheet isn't its notes
     r.last = now;
     /* marked done before its time: it pays once the reading has caught up, if it's still marked */
     if (r.wait && r.active >= r.need && isRead(r.lec)) { if (LBY[r.lec]) readClaim(LBY[r.lec]); }
@@ -1160,7 +1493,7 @@
   function wireLecLinks(el){
     /* High yield's button opens the lecture's High likelihood questions (the bank's toggle on), the others the whole lecture;
        a data-lqlk with a value turns on that toggle instead (the study guide page's: its SH_HUB.bank.only toggle) */
-    $$("[data-lecq]", el).forEach(function(a){ a.addEventListener("click", function(){ var lk = a.hasAttribute("data-lqlk") ? a.getAttribute("data-lqlk") || "likely" : ""; STATE.ui.qset = ""; STATE.ui.qlec = a.getAttribute("data-lecq"); STATE.ui.qstatus = "all"; STATE.ui.qlikely = lk; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; saveState(); track("notes:practice" + (lk ? "-" + lk : "")); }); });
+    $$("[data-lecq]", el).forEach(function(a){ a.addEventListener("click", function(){ var lk = a.hasAttribute("data-lqlk") ? a.getAttribute("data-lqlk") || "likely" : ""; STATE.ui.qset = ""; STATE.ui.qlec = a.getAttribute("data-lecq"); STATE.ui.qstatus = "all"; STATE.ui.qlikely = lk; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; saveState(); track("notes:practice" + (lk ? "-" + lk : "")); }); });
     $$("[data-cram]", el).forEach(function(a){ a.addEventListener("click", function(){ setTimeout(function(){ var c = document.getElementById("cram-" + a.getAttribute("data-cram")); if (c) c.scrollIntoView({ block: "start" }); }, 80); }); });
   }
 
@@ -1172,12 +1505,18 @@
      and Ask Timmy's server (supabase/functions/timmy/core.js) read the same flag. */
   function courses(){ return !!(CORE && CORE.hintsFrom === "courses"); }
   function hintsName(){ return courses() ? "High-yield points" : "Exam hints"; }
+  /* High yield off (core.json's "hy": false, the boards hub, Sam 2026-11-21: no High Likelihood for now): no third reading
+     level, no likely topics (tools/hub-next/build.mjs writes neither), and nothing on the page offers them: no High yield
+     button, no "Most likely questions" in Exam hints, no High likelihood toggle in the bank's panel (widget/hub-bank.js) */
+  function hyOff(){ return !!CORE && CORE.hy === false; }
   function likelyName(){ return courses() ? "High yield" : "High likelihood"; }
   function moreList(){ return courses() ? MORE.map(function(m){ return m[0] === "hints" ? ["hints", "hints", hintsName(), "What each course stressed, and its highest-yield topics"] : m; }) : MORE; }
   var MORE = [
     ["timmy", "podcast", "Timmy Time", "The audio review, with likes and comments"],
+    /* a hub's video (core.json's video: the Review of Systems cram session, 2026-12-02), played by widget/video.js */
+    ["video", "play", "Cram Session", "Timmy's video review of every course, a chapter each, with captions"],
     ["hints", "hints", "Exam hints", "What the professor said would be tested, and the most likely questions"],
-    ["cram", "cram", "Cram sheet", "Every lecture on one page, for the night before"],
+    ["cram", "cram", "Cram sheet", "Every lecture's bullets, and a one-page sheet of each"],
     ["side", "sidebyside", "Side by side", "The charts that compare across lectures"],
     ["arcade", "arcade", "Arcade", "Games built on the material, with class high scores"],
     ["place", "home", "Timmy’s place", "His home and yard, the medals you’ve earned, and what he wears"],
@@ -1195,16 +1534,17 @@
     var back = '<a class="btn btn-text back" href="#more">' + icon("chevron", 18, "flip") + "More</a>";
     el.innerHTML = '<div class="hx-page more-page">' + back + "<h1>" + esc(page[2]) + '</h1><div class="more-body"><p class="note loading">Loading…</p></div></div>';
     var body = $(".more-body", el);
-    ({ timmy: moreTimmy, hints: moreHints, cram: moreCram, side: moreSide, arcade: moreArcade, place: HX.morePlace, shop: HX.moreShop, stats: moreStats, settings: moreSettings, ideas: moreIdeas })[s](body, what);
+    ({ timmy: moreTimmy, video: moreVideo, hints: moreHints, cram: moreCram, side: moreSide, arcade: moreArcade, place: HX.morePlace, shop: HX.moreShop, stats: moreStats, settings: moreSettings, ideas: moreIdeas })[s](body, what);
   }
   /* More (Sam, 2026-11-06: "can use a spice up"): one tile per part, each on its own field of color with its drawing and
      a line of what's in it; Timmy Time is the big one, its host in headphones. Talk to us stays a list. */
-  var MORE_FIELD = { timmy: "hub", hints: "sun", cram: "mint", side: "lilac", arcade: "peach", place: "mint", shop: "sun", stats: "sun", settings: "plain" };
+  var MORE_FIELD = { timmy: "hub", video: "hub", hints: "sun", cram: "mint", side: "lilac", arcade: "peach", place: "mint", shop: "sun", stats: "sun", settings: "plain" };
   function moreMeta(k){
     var pod = CORE.podcast, X = C.arcade || {}, x = HX.rankXp();
     return ({
       timmy: pod ? Math.round((pod.duration || 0) / 60) + " min" + (pod.chapters ? " · " + pl(pod.chapters.length, "chapter") : "") : "",
-      hints: pl((CORE.likelyTopics || []).length, courses() ? "high-yield topic" : "likely topic"),
+      video: CORE.video ? Math.round((CORE.video.parts || []).reduce(function(n, p){ return n + (p.dur || 0); }, 0) / 60) + " min · " + pl((CORE.video.parts || []).length, "chapter") : "",
+      hints: hyOff() ? "" : pl((CORE.likelyTopics || []).length, courses() ? "high-yield topic" : "likely topic"),
       cram: pl(LECS.length, "lecture"),
       side: "Across every lecture",
       arcade: pl((X.games || []).length, "game"),
@@ -1223,7 +1563,7 @@
         '<span class="mt-meta num">' + esc(moreMeta(m[0])) + "</span></span>" + icon("chevron", 20) + "</a></li>";
     };
     el.innerHTML = '<div class="hx-page more"><h1>More</h1><p class="more-lede">Everything past the notes and the questions: the review, the games, your stats and your settings.</p>' +
-      '<nav aria-label="Study and play"><ul class="more-tiles">' + moreList().filter(function(m){ return (m[0] !== "timmy" || pod) && (m[0] !== "side" || !CORE.noSide) && (m[0] !== "shop" || HX.hasShop()) && (m[0] !== "arcade" || ((C.arcade || {}).games || []).length); }).map(tile).join("") + "</ul></nav>" +
+      '<nav aria-label="Study and play"><ul class="more-tiles">' + moreList().filter(function(m){ return (m[0] !== "timmy" || pod) && (m[0] !== "video" || (CORE.video && (CORE.video.parts || []).length)) && (m[0] !== "side" || !CORE.noSide) && (m[0] !== "shop" || HX.hasShop()) && (m[0] !== "arcade" || ((C.arcade || {}).games || []).length); }).map(tile).join("") + "</ul></nav>" +
       '<section class="panel menu talk" aria-labelledby="mwH"><h2 id="mwH">Talk to us</h2><ul class="rows">' +
         MORE_ROWS.map(function(m){ return '<li><a href="#more/' + m[0] + '">' + icon(m[1], 22) + "<span><b>" + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small></span>" + icon("chevron", 18) + "</a></li>"; }).join("") +
         '<li><button type="button" data-sh-inbox>' + icon("inbox", 22) + "<span><b>Inbox</b><small>Replies to what you report or suggest, and notices to the class</small></span>" + icon("chevron", 18) + "</button></li>" +
@@ -1235,14 +1575,17 @@
       "</ul></section></div>";
     $$("[data-open]", el).forEach(function(b){ b.addEventListener("click", function(){
       var k = b.getAttribute("data-open"); if (k === "flag" && window.shOpenFlag) { window.shOpenFlag(); return; }
-      var open = function(){ var p = document.getElementById("shstat-" + k + "-pill"); if (p) p.click(); };
+      var open = function(){ if (window.shWidgetPanel) window.shWidgetPanel(k); };
       /* the Suggest box's "Also post it on the idea board" tick is the idea board's (widget/ideas.js): load it first */
       if (k === "suggest") loadScript(WIDGET + "ideas.js").then(open, open); else open();
     }); });
     var t = $("[data-tour]", el); t.addEventListener("click", function(){ track("more:tour"); startTour(); });
   }
   /* the idea board (widget/ideas.js, the same board as the dashboard's): it opens on this hub's ideas and the ones for
-     all hubs, and a new idea starts on this hub. Its server comes with the redesign's release (migration_v54). */
+     all hubs, and a new idea starts on this hub. Its server comes with the redesign's release (migration_v54). The
+     new-idea notice (widget/replies.js) fetches the same file through window.shLoadIdeas, so it comes once; its "See
+     the idea board" goes to #more/ideas, and the board opens on that idea (shIdeas.show). */
+  window.shLoadIdeas = function(){ return loadScript(WIDGET + "ideas.js"); };
   function moreIdeas(body){
     var shut = function(){ body.innerHTML = '<p class="note">The idea board isn\'t open yet. For now, <b>Suggest something</b> (under More) reaches Sam.</p>'; };
     loadScript(WIDGET + "ideas.js").then(function(){
@@ -1257,6 +1600,35 @@
           onReady: function(ok){ if (!ok && body.isConnected) shut(); } });
       });
     }, shut);
+  }
+  /* the hub's video: widget/video.js, fetched the first time this page opens (no other page loads it); #more/video/sheet is
+     its study guide */
+  function moreVideo(body, what){
+    var V = CORE.video;
+    if (!V || !(V.parts || []).length) { body.innerHTML = "<p>No video for this hub yet.</p>"; return; }
+    if (what === "sheet" && V.sheet) { moreSheet(body, V); return; }
+    if (V.sub) body.insertAdjacentHTML("beforebegin", '<p class="more-lede">' + esc(V.sub) + "</p>");
+    loadScript(WIDGET + "video.js").then(function(){
+      if (!body.isConnected || !window.shVideo) return;
+      body.innerHTML = "<div></div>";
+      window.shVideo.mount(body.firstChild, V, { key: HUB, track: track });
+    }, function(){ body.innerHTML = '<p class="note">The video couldn\'t load. Check your connection and open it again.</p>'; });
+  }
+  /* the video's study guide (Sam, 2026-12-03: "is there a way to condense the information into maybe 15 pages", then "dont
+     make the button a pdf download, but it should open a page for this"): every slide written out, a course at a time, with
+     each lightning round's answers behind a tap. Its data is content/<V.sheet> (cram.json, from tools/cram-video/sheet.mjs),
+     drawn by widget/cram-sheet.js with the hub's own figures; both are fetched the first time it opens. */
+  function moreSheet(body, V){
+    var pg = body.parentNode, h = $("h1", pg), back = $(".back", pg);
+    if (h) h.textContent = "Study guide";
+    if (back) { back.setAttribute("href", "#more/video"); back.innerHTML = icon("chevron", 18, "flip") + "Cram Session"; }
+    Promise.all([getJSON(V.sheet), loadScript(WIDGET + "cram-sheet.js"), needFigures().catch(function(){ return null; })]).then(function(r){
+      if (!body.isConnected || !window.shCramSheet) return;
+      var data = r[0], F = r[2], n = 0;
+      body.innerHTML = "<div></div>";
+      window.shCramSheet.mount(body.firstChild, data, { track: track,
+        fig: function(k){ var f = F && F.FIGS && F.FIGS[k]; if (f) return f.svg; var d = data.dx && data.dx[k]; return d ? d.replace(/__U__/g, "cs" + (++n) + "-") : ""; } });
+    }, function(){ body.innerHTML = '<p class="note">The study guide couldn\'t load. Check your connection and open it again.</p>'; });
   }
   function moreTimmy(body){
     if (!CORE.podcast) { body.innerHTML = "<p>No episode for this hub yet.</p>"; return; }
@@ -1308,7 +1680,7 @@
   function moreHints(body){
     needStudy().then(function(){ needQuestions().then(function(){
       var X = C.hints || {}, hints = STUDY.hints || [];
-      var html = (X.banner ? '<p class="notice">' + icon("clock", 20) + "<span>" + esc(X.banner) + "</span></p>" : "") + likelyHTML(X) +
+      var html = (X.banner ? '<p class="notice">' + icon("clock", 20) + "<span>" + esc(X.banner) + "</span></p>" : "") + (hyOff() ? "" : likelyHTML(X)) +
         '<section class="panel" aria-labelledby="hqH"><h2 id="hqH">' + esc(X.words || "In " + (X.prof || "the professor") + "'s words") + "</h2><p class=\"note\">" + esc(X.wordsNote || "Direct quotes from the recordings where something was flagged to know, or waved off.") + "</p>" +
         LECS.map(function(l){ var items = hints.filter(function(x){ return x.lec === l.id; }); if (!items.length) return "";
           return '<div class="hint-group' + lc(l.id) + '"><h3>' + lecHead(l) + ' <a class="btn btn-text" href="#notes/' + esc(l.id) + '">Notes</a></h3>' + items.map(function(x){
@@ -1316,7 +1688,7 @@
             var said = x.kind !== "focus";
             return '<figure class="hint' + (said ? "" : " is-focus") + '"><blockquote>' + (said ? "“" : "") + esc(x.quote) + (said ? "”" : "") + '</blockquote><figcaption><span class="kind ' + esc(x.kind) + '">' + (x.kind === "deemphasize" ? (courses() ? "Said not needed" : "Less likely") : x.kind === "focus" ? "Focus list" : "Know this") + "</span>" + esc(x.take) + "</figcaption></figure>"; }).join("") + "</div>"; }).join("") + "</section>";
       body.innerHTML = html;
-      $$("[data-likely]", body).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.qset = ""; STATE.ui.qlec = b.getAttribute("data-likely"); STATE.ui.qstatus = "all"; STATE.ui.qlikely = "likely"; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; saveState(); track("hints:likely-practice"); go("questions"); }); });
+      $$("[data-likely]", body).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.qset = ""; STATE.ui.qlec = b.getAttribute("data-likely"); STATE.ui.qstatus = "all"; STATE.ui.qlikely = "likely"; STATE.ui.qfmt = "all"; STATE.ui.qsrc = "all"; STATE.ui.qsec = ""; saveState(); track("hints:likely-practice"); go("questions"); }); });
     }); }).catch(function(){ body.innerHTML = "<p>Couldn't load the hints. Check your connection.</p>"; });
   }
   function likelyHTML(X){
@@ -1332,8 +1704,10 @@
   }
   function moreCram(body){
     needStudy().then(function(){
-      body.innerHTML = '<div class="cram-grid">' + LECS.map(function(l){ var c = (STUDY.cram || {})[l.id] || []; if (!c.length) return "";
-        return '<section class="panel cram' + lc(l.id) + '" id="cram-' + esc(l.id) + '" aria-labelledby="cr' + esc(l.id) + '"><h2 id="cr' + esc(l.id) + '">' + lecHead(l) + "</h2><ul>" + c.map(function(b){ return "<li>" + esc(b) + "</li>"; }).join("") + "</ul></section>"; }).join("") + "</div>";
+      body.innerHTML = '<p class="note cram-lede">Each lecture also has a <b>one-page sheet</b>: its lines with its ' + (courses() ? "high-yield topics and points" : "High likelihood topics and Exam hints") + ", all on one page.</p>" +
+        '<div class="cram-grid">' + LECS.map(function(l){ var c = (STUDY.cram || {})[l.id] || []; if (!c.length) return "";
+        return '<section class="panel cram' + lc(l.id) + '" id="cram-' + esc(l.id) + '" aria-labelledby="cr' + esc(l.id) + '"><h2 id="cr' + esc(l.id) + '">' + lecHead(l) + "</h2><ul>" + c.map(function(b){ return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
+          '<p class="cram-sheet">' + sheetBtn(l.id, "cram", "btn-text") + "</p></section>"; }).join("") + "</div>";
     }).catch(function(){ body.innerHTML = "<p>Couldn't load the cram sheet.</p>"; });
   }
   function moreSide(body){
@@ -1412,7 +1786,7 @@
         rows.map(function(r){ return '<tr><th scope="row">' + lecDot(r.l.id) + esc(lecName(r.l.id)) + '</th><td class="r num">' + r.tried + " of " + r.total + '</td><td class="r num">' + r.right + '</td><td class="r num">' + (r.pct === null ? "–" : r.pct + "%") + "</td></tr>"; }).join("") + "</tbody></table></div></section>" +
       '<section class="panel wide" aria-labelledby="saH"><h2 id="saH">Achievements</h2><ul class="ach">' + (CORE.achievements || []).map(function(a){ var got = achMap()[a.id]; return '<li class="' + (got ? "got" : "") + '">' + icon(got ? "check" : "goal", 20) + "<span><b>" + esc(a.name) + "</b><small>" + esc(a.desc) + (typeof got === "string" ? " · " + esc(dateLabel(got)) : "") + "</small></span></li>"; }).join("") + "</ul></section>" +
       "</div>";
-    function boards(){ var b = document.getElementById("shstat-stats-pill"); if (b) b.click(); track("more:trophies"); }
+    function boards(){ if (window.shWidgetPanel) window.shWidgetPanel("stats"); track("more:trophies"); }
     if (useCase) {
       /* the rest of the page in the case's style (Sam, 2026-11-13: "the rest of the page doesnt match the epicness"): its
          look is in widget/trophies.css, so it shows once that is here */
@@ -1486,11 +1860,11 @@
     return h;
   }
   /* Settings: the cuts (font, background music, accent metal) are gone; text size and theme stay, plus the goal.
-     The extras use the same keys as widget/v3.js (EXTRAS) and the dashboard: keep the three in step. */
+     The extras use the same keys as the dashboard's (widget/dash.js, EXTRAS): keep the two in step. */
   var EXTRAS = [
     ["sh_pref_pet", "Timmy Tooth", "Your cartoon tooth buddy, on the bar: tap him to ask about the notes. He hides during mock exams. Off, an Ask button takes his place.", [["on", "On"], ["dash", "Dashboard only"], ["off", "Off"]]],
     ["sh_pref_eggs", "Hidden secrets", "Holidays, magic words and the other easter eggs. Clues are in the trophy case."],
-    ["sh_pref_boss", "Plaque bosses", "A boss the whole class fights with right answers when 5+ people are online."],
+    ["sh_pref_boss", "Plaque bosses", "A boss the whole class fights with right answers when 5+ people are online, and the Midnight Plaque on an exam's eve, 3 pm to midnight."],
     ["sh_pref_fairy", "Tooth Fairy", "Flies across the page now and then. Catch her for the fairy board."],
     ["sh_pref_probe", "Golden Probe", "One question a day is golden. First to get it right wins."],
     ["sh_pref_nuke", "Tactical nukes", "100 right in a row unlocks a strike. Mine only: you won't see classmates' strikes.", [["on", "On"], ["mine", "Mine only"], ["off", "Off"]]],
@@ -1690,12 +2064,13 @@
       if (!ANSWERED) STATE.days.sort(); HX.achievements(true); saveNow(); HX.paintMeters();
       if (added) toast(pl(added, "question") + " from your other devices", "sync");
       /* Home, or a bank not yet answered in, redraws with the merged answers (its counts and Missed last time) */
-      if (Date.now() - LOADED < 8000 && (view === "home" || (view === "questions" && !HX.SESSION.n && !parse()[1] && !(document.activeElement && document.activeElement.matches("input, textarea"))))) route();
+      /* in a task of its own, after the merge and the meters (one long task was both, 2026-11-20) */
+      if (Date.now() - LOADED < 8000 && view === "home") setTimeout(function(){ if (view === "home") refreshHome($('.hx-view[data-view="home"]')); }, 0);
+      else if (Date.now() - LOADED < 8000 && view === "questions" && !HX.SESSION.n && !parse()[1] && !(document.activeElement && document.activeElement.matches("input, textarea"))) route();
     }
   };
   window.SH_DRILL = {
-    pool: function(){ return IDX.filter(function(q){ return isExamLec(q.lec) || isReview(q.lec); }).map(function(q){ var s = ansOf(q.id); return { id: q.id, lec: q.lec, last: s ? !!s.last : null, hy: (CORE.drillHy || {})[q.src] || "" }; }); },
-    render: function(el, qid){ var q = QBY[qid]; if (!q) return false; el.innerHTML = ""; el.appendChild(HX.card(q, { ctx: "drill" })); return true; }
+    pool: function(){ return IDX.filter(function(q){ return isExamLec(q.lec) || isReview(q.lec); }).map(function(q){ var s = ansOf(q.id); return { id: q.id, lec: q.lec, last: s ? !!s.last : null, hy: (CORE.drillHy || {})[q.src] || "" }; }); }
   };
   window.SH_PINS = true;
   window.SH_SECTION = section;
@@ -1747,9 +2122,59 @@
     document.body.appendChild(rest); document.body.appendChild(s);
   }
 
+  /* ======================= closed for an exam =======================
+     SH_HUB.closed: [{ from, to, why }], times with their UTC offset ("2026-12-03T08:00:00-06:00"). While one is on, the
+     page draws only a "closed" card: no content, no shared widget, nothing sent. A page already open when it starts
+     reloads into the card, and the card reloads into the hub when it ends (Sam, 2026-12-03, Mock Board 1: "turn the hub
+     off at 8am and back on at noon. kick anyone off that is on it at 8am"). The page and its settings are fetched fresh
+     on every load (sw.js: pages are network-first), so a window added or taken out reaches the next load. Only on the
+     live site: a page served from this machine (the smoke test, a local preview) is never closed. */
+  var CLOSED = /^(localhost|127\.|\[::1\]|0\.0\.0\.0$)/.test(location.hostname) || location.protocol === "file:" ? [] :
+    (C.closed || []).map(function(w){ return { from: Date.parse(w.from), to: Date.parse(w.to), why: w.why || "the exam" }; })
+      .filter(function(w){ return w.from < w.to; });
+  function closedNow(){ var t = Date.now(); return CLOSED.filter(function(w){ return t >= w.from && t < w.to; })[0] || null; }
+  function closedLeft(w){
+    var m = Math.max(1, Math.ceil((w.to - Date.now()) / 6e4)), hr = Math.floor(m / 60);
+    return [hr ? hr + " h" : "", m % 60 ? (m % 60) + " min" : ""].filter(Boolean).join(" ");
+  }
+  /* the time it opens, on the school's clock (Central), whatever the device's zone */
+  function closedAt(w){
+    var t = new Date(w.to).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" });
+    return t === "12:00 PM" ? "noon" : t.replace(" AM", " am").replace(" PM", " pm");
+  }
+  function drawClosed(w){
+    document.title = "Closed · " + (C.name || "Study hub");
+    document.body.innerHTML = '<main class="hx-closed"><div class="hx-closed-card">' + emblem("hx-closed-emblem") +
+      "<h1>" + esc(C.name || "This hub") + " is closed during " + esc(w.why) + "</h1>" +
+      '<p>It opens again at ' + esc(closedAt(w)) + ', <span class="hx-closed-left">in ' + esc(closedLeft(w)) + "</span>. This page opens it by itself. Your progress is saved.</p>" +
+      '<p class="hx-closed-luck">Good luck!</p>' +
+      '<a class="hx-closed-go" href="' + esc(C.back || "../../") + '">Go to the dashboard</a></div></main>';
+  }
+  /* isClosed: what this page is drawn as. Every 10 s, and as the page comes back into view (a phone that slept through
+     8:00), it checks again and reloads when that no longer holds. */
+  function closedWatch(isClosed){
+    if (!CLOSED.some(function(w){ return w.to > Date.now(); })) return;
+    var done = false;
+    function check(){
+      if (done) return;
+      var w = closedNow();
+      if (!!w === isClosed) { var left = w && document.querySelector(".hx-closed-left"); if (left) left.textContent = "in " + closedLeft(w); return; }
+      done = true;
+      try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+      try { document.querySelectorAll("audio, video").forEach(function(m){ m.pause(); }); } catch (e) {}
+      location.reload();
+    }
+    setInterval(check, 10000);
+    document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") check(); });
+    window.addEventListener("focus", check);
+  }
+
   /* ======================= boot ======================= */
   function boot(){
     applyTheme(ls("sh_theme") || "");
+    var shut = closedNow();
+    if (shut) { drawClosed(shut); closedWatch(true); return; }
+    closedWatch(false);
     var z = (SIZES.filter(function(s){ return s[0] === (ls("sh_pref_size") || "default"); })[0] || [0, 0, 1])[2]; if (z !== 1) docEl.style.zoom = z;
     if (location.hash === "#drill") history.replaceState(null, "", "#questions/drill");
     buildShell();
@@ -1759,7 +2184,7 @@
       window.SH_EXPORT = { lectures: LECS.map(function(l){ return { id: l.id, title: lecLabel(l) + " " + l.title, who: l.who, status: l.status }; }), exams: (c.exams || []).map(function(x){ return { label: x.label, date: x.date }; }), sections: [], hints: [] };
       /* review-only questions left out of the mastery medal (widget/ranks.js), as on the live hub */
       if (hasReview()) window.SH_EXPORT.uncounted = function(){ var n = 0, right = 0; IDX.forEach(function(q){ if (!isReview(q.lec)) return; n++; var s = ansOf(q.id); if (s && s.last) right++; }); return { n: n, right: right }; };
-      if (CORE.podcast) window.SH_PODCAST = Object.assign({}, CORE.podcast, { src: ASSETS + CORE.podcast.src });
+      if (CORE.podcast) window.SH_PODCAST = Object.assign({}, CORE.podcast, { src: new URL(CORE.podcast.src, new URL(ASSETS, location.href)).href });
       route();
       /* the rest of the content in the background, then the shared widget (it needs the notes for its search and eggs) */
       var idle = window.requestIdleCallback || function(f){ setTimeout(f, 300); };
@@ -1787,11 +2212,11 @@
     QBY: QBY, QBL: QBL, LBY: LBY, EXAM_LECS: EXAM_LECS, REVIEW: REVIEW, loadScript: loadScript, loadCss: loadCss,
     lecLabel: lecLabel, shortTitle: shortTitle, lecName: lecName, lecGroups: lecGroups, LCOL: LCOL, lc: lc, lecDot: lecDot,
     lecChip: lecChip, lecHead: lecHead, isRead: isRead, isExamLec: isExamLec, isReview: isReview,
-    hasReview: hasReview, needQuestions: needQuestions, needVariants: needVariants, worded: worded, hasVersions: hasVersions, needNotes: needNotes, needStudy: needStudy,
-    needFigures: needFigures, needsFig: needsFig, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
+    hasReview: hasReview, needQuestions: needQuestions, needVariants: needVariants, needFacts: needFacts, refsHTML: refsHTML, notesRefs: notesRefs, worded: worded, hasVersions: hasVersions, needNotes: needNotes, needStudy: needStudy,
+    needFigures: needFigures, needsFig: needsFig, caseBy: caseBy, hasCases: hasCases, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
     go: go, section: section, lecStat: lecStat, lecProgress: lecProgress, srsMisses: srsMisses,
     offlineHTML: offlineHTML, tip: tip, whenWidget: whenWidget, lecBadge: lecBadge, lecListHTML: lecListHTML, wireLecPick: wireLecPick, wireLecLinks: wireLecLinks,
-    followBtn: followBtn, wireFollow: wireFollow, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName
+    followBtn: followBtn, wireFollow: wireFollow, recURL: recURL, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName, hyOff: hyOff
   };
   [["CORE", function(){ return CORE; }], ["QS", function(){ return QS; }], ["LECS", function(){ return LECS; }], ["GROUPS", function(){ return GROUPS; }],
     ["IDX", function(){ return IDX; }], ["NOTES", function(){ return NOTES; }], ["AUDIO_OFF", function(){ return AUDIO_OFF; }],

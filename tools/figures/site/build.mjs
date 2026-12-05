@@ -3,15 +3,20 @@
    - tools/preview/design/art.js (window.SH_ART): everything, for the design preview page;
    - widget/hub-art.js (window.SH_HUB_ART): what the hub engine (widget/hub.js) draws on every page: the icon set, the
      streak flame, the XP spark and Home's spot art (spots.mjs: Timmy Time's host in headphones, the notes, the Today
-     calendar) (redesign phase 1);
+     calendar) (redesign phase 1); and window.SH_PENNANT, the weekly pennants' kit (pennant.mjs, migration_v98), which
+     the dashboard's bundle carries too;
    - widget/hub-art/<hub>.js: one hub's tint, emblem, masthead scene and arcade lobby art (arcade.mjs), loaded by that
-     hub's page only;
+     hub's page and the dashboard's tab for it; only for a hub whose page is up, and generic (a file left for a hub
+     whose page came down is stale: --check fails, a build deletes it);
    - widget/hub-art/dash.js (window.SH_DASH_ART): every hub's tint and emblem, for the new dashboard (widget/dash.js);
    - widget/hub-art/class.js (window.SH_CLASS_ART): the new dashboard's drawn parts, as kits the page draws at its own
      size: the classroom of the studying-now tile (classroom.mjs), the leaderboard's stage (stage.mjs) and the recap's
      bar graph and crowd (recap.mjs), with the recap's icons (six trophy drawings) and its climber's hat;
    - widget/hub-art/board.js (window.SH_BOARD_ART): the idea board's drawings as a kit (board.mjs): the cork, the pins,
      the six kinds, the rosette, the bulb, the pad's binding. Loaded by widget/ideas.js;
+   - widget/hub-art/eveboss.js (window.SH_EVE_ART): the exam-eve boss, the Midnight Plaque, as a kit (eveboss.mjs): its
+     scene for Home's card and its icon for the band in the top bar, in six states, with the winter holidays' Santa hat.
+     Fetched by widget/eggs.js only on an exam's eve (migration_v97);
    - widget/hub-art/outfits.js (window.SH_OUTFITS): the everyday outfits, the rank outfits and dress(), and
      widget/hub-art/outfits/costumes.js, seasons.js and collections.js, the rest, from place.mjs, so
      the dashboard can put one on a Timmy from widget/pet.js. Loaded only when someone on the page wears one;
@@ -54,10 +59,14 @@ const { FLAME, XP } = await import("./rewards.mjs");
 const { arcadeArt, ARCADE_VIEWBOX } = await load("./arcade.mjs", { arcadeArt: () => null, ARCADE_VIEWBOX: [0, 0, 320, 170] });
 const { HEADPHONES, NOTES, NOTES_VIEWBOX, TODAY, TODAY_VIEWBOX } = await load("./spots.mjs", { HEADPHONES: "", NOTES: "", NOTES_VIEWBOX: [0, 0, 1, 1], TODAY: "", TODAY_VIEWBOX: [0, 0, 1, 1] });
 const { placeKit } = await load("./place.mjs", { placeKit: null });
+/* the weekly pennants (migration_v98): a kit like the board's, pasted into widget/hub-art.js (window.SH_PENNANT) */
+const { pennantKit } = await import("./pennant.mjs");
+const PENNANT = pennantKit(INK, C);
 const { bowlingKit } = await load("./bowling.mjs", { bowlingKit: null });
 /* the new dashboard's drawn parts (kits, like the place: the page draws them at its own size) */
 const { classroomKit } = await import("./classroom.mjs");
 const { boardKit } = await import("./board.mjs");
+const { evebossKit } = await import("./eveboss.mjs");
 const { shopKit } = await import("./shop.mjs");
 const { stageKit } = await import("./stage.mjs");
 const { recapKit } = await import("./recap.mjs");
@@ -194,11 +203,19 @@ if (placeKit) {
   /* a set's yard pieces, in the yard of their own scene (or the hill), day and night */
   K.YARD.filter((y) => y.set).forEach((y, i) => { const sc = K.SCENES.find((x) => x.set === y.set) || { k: "hill" }, hm = K.HOMES.find((x) => x.set === y.set) || { k: "cottage" };
     [false, true].forEach((night) => combos.push({ home: hm.k, scene: sc.k, night, tier: 2, yard: { [slots[i % slots.length]]: y.k, [slots[(i + 2) % slots.length]]: y.k } })); });
+  /* the weekly pennant on the lamp post (every scene's lamp: the space scene's crystal lamp gets a staff), day and night */
+  pairs.filter(([h]) => h.k === "cottage").forEach(([h, sc], i) => [false, true].forEach((night) =>
+    combos.push({ home: h.k, scene: sc.k, night, tier: 1, yard: fill(i), pennant: PENNANT.flag(PENNANT.mondays("2026-11-23", "2027-12-31")[i * 5 % 50], { edge: i % 2 === 0 }) })));
   ["", "halloween", "thanksgiving", "winter", "newyear", "valentine", "dentist", "stpatrick", "easter"].forEach((hol) => ["", "fall", "spring"].forEach((season) =>
     K.HOMES.filter(builtIn).forEach((h) => combos.push({ home: h.k, scene: "hill", holiday: hol, season, tier: 3, yard: fill(1) }))));
+  /* a group that moves must draw something: an empty one costs as much as a big one, and the place card's balloon carried
+     one that redrew the whole page around it on every frame (2026-11-22, vault/reference/motion-cost.md) */
+  const moves = new Set([...(K.CSS || "").matchAll(/\.(tp-[a-z0-9-]+)[^{,]*\{[^}]*animation\s*:/g)].map((m) => m[1]));
+  const stillEmpty = (w, svg) => { for (const m of svg.matchAll(/<g class="([^"]+)"[^>]*>\s*<\/g>/g)) if (m[1].split(/\s+/).some((x) => moves.has(x))) { bad.push(w + ": an empty group that moves (" + m[1] + ")"); return; } };
   for (const c of combos) {
     const r = K.render(c), body = r.svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
     if (/NaN|undefined|Infinity/.test(r.svg)) bad.push("place " + JSON.stringify(c) + ": NaN or undefined in the drawing");
+    stillEmpty("place " + [c.home, c.scene, c.night ? "night" : "day"].join(" "), body);
     add("place " + [c.home, c.scene, c.night ? "night" : "day", c.holiday || "", c.season || "", c.journey ? "journey " + c.journey : ""].join(" "), body);
     placeCount++;
   }
@@ -291,6 +308,22 @@ if (bowlingKit) {
   if (K.CLIPS.map((c) => c.k).join() !== "panic,conga,floss,rocket,sweep,neighbor,turkey,spare") bad.push("bowling: the eight clips, in order (widget/bowling.js names them)");
   for (const k of K.CREW.map((x) => x.k).concat(K.PARTS)) add("bowling part " + k, K.part(k).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, ""));
 }
+/* the weekly pennants: every Monday of four school years draws, each one different from every other in its school year,
+   with the right month and week of the month, and a date that isn't one draws nothing */
+let pennantCount = 0;
+{
+  const seen = {};
+  for (const k of PENNANT.mondays("2026-08-03", "2030-07-29")) {
+    const g = PENNANT.design(k), fl = PENNANT.flag(k), sv = PENNANT.svg(k, 40), dim = PENNANT.svg(k, 40, { dim: true });
+    if (!g || g.month !== +k.slice(5, 7) || g.nth !== Math.ceil(+k.slice(8) / 7) || !fl || /NaN|undefined|Infinity/.test(fl + sv + dim)) { bad.push("pennant " + k + ": doesn't draw, or the wrong month or week"); continue; }
+    const id = g.year + "|" + fl;
+    if (seen[id]) bad.push("pennant " + k + ": the same as " + seen[id]); seen[id] = k;
+    add("pennant " + k, fl); add("pennant svg " + k, sv.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")); pennantCount++;
+  }
+  if (pennantCount < 200) bad.push("pennants: only " + pennantCount + " Mondays drawn");
+  if (PENNANT.flag("not-a-date") || PENNANT.svg("2026-13-01") || PENNANT.design("")) bad.push("pennant: a bad date drew something");
+  if (PENNANT.GOAL !== 100) bad.push("pennant: the goal is 100 questions (migration_v98's sh_week_goal)");
+}
 for (const [w, s] of all) {
   if (/\sid=|url\(#|Gradient|<filter|<text|<style|<image|<script|on[a-z]+=/i.test(s)) bad.push(w + ": ids, gradients, filters, text, images or script");
   if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(s)) bad.push(w + ": emoji");
@@ -314,11 +347,17 @@ const text = "/* Generated by tools/figures/site/build.mjs from the drawings in 
 /* the hub engine's art: shared pieces once, each hub's own in its own file */
 const outs = [[OUT, text]];
 const engineHead = "/* Generated by tools/figures/site/build.mjs from the drawings in tools/figures/site/. Do not edit: change the drawing and run the build. */\n";
-outs.push([path.join(root, "widget/hub-art.js"), engineHead + "window.SH_HUB_ART = " + JSON.stringify({ ink: INK, icons: ICONS, flame: FLAME, xp: XP, spots: spots }) + ";\n"]);
+outs.push([path.join(root, "widget/hub-art.js"), engineHead + "window.SH_HUB_ART = " + JSON.stringify({ ink: INK, icons: ICONS, flame: FLAME, xp: XP, spots: spots }) + ";\n" +
+  "/* the weekly pennants (tools/figures/site/pennant.mjs: the kit itself, checked in the build) */\nwindow.SH_PENNANT = (" + pennantKit.toString() + ")(" + JSON.stringify(INK) + ", " + JSON.stringify(C) + ");\n"]);
 if (placeKit) outs.push([path.join(root, "tools/preview/design/place.js"), "/* Generated by tools/figures/site/build.mjs from tools/figures/site/place.mjs (Timmy's place: the kit itself, checked in the build).\n" +
   "   Do not edit: change place.mjs and run the build. */\nwindow.SH_PLACE = (" + placeKit.toString() + ")(" + JSON.stringify(INK) + ", " + JSON.stringify(C) + ", [\n" +
   PACKS.map((x) => "/* the " + x.k + " set: tools/figures/site/packs/" + x.k + ".mjs */\n" + x.pack.toString()).join(",\n") + "\n], " + JSON.stringify(SETS) + ");\n"]);
-for (const h of HUBS) {
+/* only for a hub whose page is up (hubs/<hub>/index.html), and generic, the masthead widget/dash.js draws for a hub with no
+   art of its own; a hub whose page came down keeps its tint and emblem in hub-art/dash.js (the dashboard's Past hubs, the
+   recaps) and its drawings here, so bringing its page back writes its file again (2026-11-20) */
+const PAGED = HUBS.filter((h) => h === "generic" || fs.existsSync(path.join(root, "hubs", h, "index.html")));
+const GONE = HUBS.filter((h) => !PAGED.includes(h)).map((h) => path.join(root, "widget/hub-art/" + h + ".js"));
+for (const h of PAGED) {
   if (!EMBLEMS[h] || !MASTHEADS[h]) continue;
   outs.push([path.join(root, "widget/hub-art/" + h + ".js"), engineHead + "window.SH_HUB_ART_HUB = " +
     JSON.stringify(Object.assign({ hub: h, tint: TINTS[h], emblem: EMBLEMS[h], masthead: MASTHEADS[h] }, arcades[h] ? { games: arcades[h], gamesViewBox: ARCADE_VIEWBOX.join(" ") } : {})) + ";\n"]);
@@ -336,7 +375,7 @@ outs.push([path.join(root, "widget/hub-art/dash.js"), engineHead + "window.SH_DA
     for (const n of [0, 1, 9, 27, 60]) { const st = room.seats(Object.assign({ n }, o)); if (!st.length || st.some((q) => !(q.x > 0 && q.x < o.w && q.y > 0 && q.y <= o.h && q.s > 0))) throw new Error("classroom.mjs: a desk is off the floor at " + o.w + " x " + o.h + " with " + n); }
   }
   if (bad(room.desk("perio", 2)) || bad(room.desk(null, null)) || bad(room.chair())) throw new Error("classroom.mjs: a desk doesn't draw");
-  for (const o of [{ w: 720, h: 300 }, { w: 330, h: 262 }]) if (bad(stage.stage(o)) || bad(stage.confetti(o))) throw new Error("stage.mjs: the stage doesn't draw at " + o.w);
+  for (const o of [{ w: 720, h: 300 }, { w: 330, h: 262 }]) if (bad(stage.stage(o)) || bad(stage.confetti(o)) || bad(stage.stage(Object.assign({ fx: false }, o))) || bad(stage.stage(Object.assign({ fx: false, part: "back" }, o))) || bad(stage.stage(Object.assign({ fx: false, part: "front" }, o))) || bad(stage.fx(o).lights) || stage.fx(o).pieces.some(function(p){ return bad(p.svg); })) throw new Error("stage.mjs: the stage doesn't draw at " + o.w);
   for (const p of [1, 2, 3]) if (bad(stage.pedestal(p, 150, [108, 74, 54][p - 1])) ) throw new Error("stage.mjs: block " + p + " doesn't draw");
   if (bad(stage.crown()) || bad(stage.torch(74))) throw new Error("stage.mjs: the crown or the torch doesn't draw");
   if (bad(recap.bars({ w: 400, h: 150, days: [3, 5, 0, 9, 28], tint: TINTS.perio }).svg) || bad(recap.crowd({ n: 58, w: 236, tint: TINTS.perio }).svg)) throw new Error("recap.mjs: the columns or the crowd don't draw");
@@ -363,6 +402,16 @@ outs.push([path.join(root, "widget/hub-art/dash.js"), engineHead + "window.SH_DA
   if (K.kinds.length !== 6 || pieces.some(bad)) throw new Error("board.mjs: a piece of the idea board doesn't draw");
   outs.push([path.join(root, "widget/hub-art/board.js"), "/* Generated by tools/figures/site/build.mjs from tools/figures/site/board.mjs (the idea board's drawings: the kit itself,\n" +
     "   checked in the build). Do not edit: change the drawing and run the build. */\nwindow.SH_BOARD_ART = (" + boardKit.toString() + ")(" + JSON.stringify(INK) + ", " + JSON.stringify(C) + ");\n"]);
+/* the exam-eve boss (widget/eggs.js fetches the file itself, on an exam's eve only): every state's scene and icon, with
+   and without the Santa hat, checked here */
+{
+  const K = evebossKit(INK, C), bad = (s) => typeof s !== "string" || !s || /NaN|undefined|<text|<style| id="/.test(s);
+  const pieces = K.STATES.flatMap((st) => [K.scene(st, {}), K.scene(st, { hat: "santa" }), K.icon(st, {}), K.icon(st, { hat: "santa" })]);
+  if (K.STATES.length !== 6 || pieces.some(bad)) throw new Error("eveboss.mjs: a state of the exam-eve boss doesn't draw");
+  if (["soon", "up", "hurt", "low", "down", "lost"].map((st, i) => K.pick(st, [1, .9, .5, .1, 0, .4][i])).join() !== "soon,up,hurt,low,down,away") throw new Error("eveboss.mjs: pick() is off");
+  outs.push([path.join(root, "widget/hub-art/eveboss.js"), "/* Generated by tools/figures/site/build.mjs from tools/figures/site/eveboss.mjs (the exam-eve boss, the kit itself,\n" +
+    "   checked in the build). Do not edit: change the drawing and run the build. */\nwindow.SH_EVE_ART = (" + evebossKit.toString() + ")(" + JSON.stringify(INK) + ", " + JSON.stringify(C) + ");\n"]);
+}
 }
 /* the journeys' later objects and trophies (widget/ranks.js and widget/journeys.js fetch the file themselves) */
 outs.push([path.join(root, "widget/hub-art/journeys.js"), "/* Generated by tools/figures/site/build.mjs from tools/figures/site/journeys.mjs (the ModuPro and the loupes: the kit itself,\n" +
@@ -421,21 +470,22 @@ outs.push([path.join(root, "widget/hub-art/shop.js"), "/* Generated by tools/fig
 /* Since 2026-11-18 it holds what most people wear, the everyday outfits and the rank outfits; the rest are in three
    files a page fetches only when someone it draws wears one of theirs (`where` says which; widget/pet.js and
    widget/dash.js): widget/hub-art/outfits/costumes.js (the rare costumes), seasons.js (the seasonal sets') and
-   collections.js (the year-round collections'). One file of all 88 outfits had put the dashboard over its budget
+   collections.js (the year-round collections'), and since 2026-11-20 journeys.js (the ModuPro's and the Loupes' rank outfits,
+   which nobody wears yet: migration_v91). One file of all 88 outfits had put the dashboard over its budget
    (tools/release/budgets.json); a file per set, over its request budget. */
 if (placeKit) {
   const K = placeKit(INK, C, PACKS.map((x) => x.pack), SETS), parts = {}, where = {}, groups = {};
   for (const o of K.OUTFITS) {
     const q = K.outfitParts(o.k); if (!o.id || !q) throw new Error("place.mjs: outfit " + o.k + " has no shop id or no drawing");
     const drawn = Object.fromEntries(Object.entries(q).filter(([, v]) => v));
-    if ((!o.set && !o.costume) || o.set === "rank") { parts[o.id] = drawn; continue; }
-    const file = o.costume ? "costumes" : o.coll ? "collections" : "seasons";
+    if ((!o.set && !o.costume) || (o.set === "rank" && !(o.rank >= 7))) { parts[o.id] = drawn; continue; }
+    const file = o.costume ? "costumes" : o.coll ? "collections" : o.set === "rank" ? "journeys" : "seasons";
     where[o.id] = file; (groups[file] = groups[file] || {})[o.id] = drawn;
   }
   for (const [set, g] of Object.entries(groups)) outs.push([path.join(root, "widget/hub-art/outfits", set + ".js"), engineHead +
-    "/* " + ({ costumes: "the rare costumes", collections: "the year-round collections' outfits", seasons: "the seasonal sets' outfits" })[set] + ", fetched by widget/pet.js and widget/dash.js when someone they draw wears one */\nwindow.SH_OUTFITS && window.SH_OUTFITS.add(" + JSON.stringify(set) + ", " + JSON.stringify(g) + ");\n"]);
+    "/* " + ({ costumes: "the rare costumes", collections: "the year-round collections' outfits", seasons: "the seasonal sets' outfits", journeys: "the ModuPro's and the Loupes' rank outfits" })[set] + ", fetched by widget/pet.js and widget/dash.js when someone they draw wears one */\nwindow.SH_OUTFITS && window.SH_OUTFITS.add(" + JSON.stringify(set) + ", " + JSON.stringify(g) + ");\n"]);
   outs.push([path.join(root, "widget/hub-art/outfits.js"), engineHead + "window.SH_OUTFITS = { parts: " + JSON.stringify(parts) + ",\n" +
-    "  /* a costume's, a season's or a collection's outfit: the file (hub-art/outfits/<costumes|seasons|collections>.js) with its drawing */\n  where: " + JSON.stringify(where) + ", got: {},\n" +
+    "  /* a costume's, a season's, a collection's or a later journey's rank outfit: the file (hub-art/outfits/<costumes|seasons|collections|journeys>.js) with its drawing */\n  where: " + JSON.stringify(where) + ", got: {},\n" +
     "  add: function(set, parts){ for (var k in parts) this.parts[k] = parts[k]; this.got[set] = 1; },\n" +
     "  /* put outfit `id` on a Timmy drawing from widget/pet.js art() (place.mjs dress()) */\n" +
     "  dress: function(svg, id){ var o = this.parts[id]; if (!o || !svg) return svg;\n" +
@@ -448,14 +498,16 @@ if (process.argv.includes("--dry")) {
 } else if (onlyPack) {
   console.error("--pack is for checking one set: add --dry (a build with one set would drop the others from place.js)"); process.exit(1);
 } else if (check) {
-  const stale = outs.filter(([f, t]) => !fs.existsSync(f) || fs.readFileSync(f, "utf8") !== t).map(([f]) => path.relative(root, f));
+  const stale = outs.filter(([f, t]) => !fs.existsSync(f) || fs.readFileSync(f, "utf8") !== t).map(([f]) => path.relative(root, f))
+    .concat(GONE.filter((f) => fs.existsSync(f)).map((f) => path.relative(root, f) + " (its hub's page is down: delete it)"));
   if (stale.length) { console.error("stale: " + stale.join(", ") + "\nrun node tools/figures/site/build.mjs"); process.exit(1); }
   console.log("art.js, place.js, bowling.js, widget/hub-art.js and widget/hub-art/ are up to date");
 } else {
   fs.mkdirSync(path.join(root, "widget/hub-art/place"), { recursive: true }); fs.mkdirSync(path.join(root, "widget/hub-art/outfits"), { recursive: true });
   for (const [f, t] of outs) fs.writeFileSync(f, t);
+  for (const f of GONE) if (fs.existsSync(f)) fs.unlinkSync(f);
   console.log("wrote " + path.relative(root, OUT) + " (" + Math.round(text.length / 1024) + " KB): " +
     Object.keys(ICONS).length + " icons, " + Object.keys(EMBLEMS).length + " emblems, " + Object.keys(MASTHEADS).length + " mastheads, " +
     Object.keys(trophies).length + " trophies, " + HUBS.length * 4 + " medals, " + (timmy.moods.length + timmy.hp.length) + " Timmys, " +
-    handpieces.length + " handpieces; Timmy's place (" + placeCount + " drawings and " + routeCount + " walks checked); the bowling egg (" + bowlCount + " clips checked); and the hub engine's art (" + (outs.length - 1) + " files)");
+    handpieces.length + " handpieces; Timmy's place (" + placeCount + " drawings and " + routeCount + " walks checked); " + pennantCount + " weekly pennants; the bowling egg (" + bowlCount + " clips checked); and the hub engine's art (" + (outs.length - 1) + " files)");
 }

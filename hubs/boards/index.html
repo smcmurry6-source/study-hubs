@@ -28,7 +28,8 @@
    JSON (vault/hubs/boards.md, docs/boards/ENGINE_PLAN.md). The words below are the hub's own. One exam, the INBDE, with
    no date yet (core.json's exams and examNote; INBDE only since 2026-11-26, Sam: "Lets do inbde only"), the units grouped
    by the INBDE's three components and Foundation knowledge (core.json's groups), no
-   narration recordings ("audio": "off": Listen reads in the device's voice) and no High Likelihood (Sam, 2026-11-21).
+   narration recordings ("audio": "off": Listen reads in the device's voice) and no High Likelihood (Sam, 2026-11-21; core.json's "hy": false). Its reading levels are Core and Deep dive
+   (notes.levels, T-08), and its questions keep to the INBDE's own format (core.json's "itemStyle": "inbde"; Sam, 2026-12-05).
    No drawn art yet (T-15), so the page loads no widget/hub-art/boards.js and the engine's own emblem shows. */
 window.SH_HUB = {
   hub: "boards",
@@ -40,14 +41,14 @@ window.SH_HUB = {
   assets: "./",
   back: "../../",
   about: "../../about/",
+  figures: false,
   home: {
     title: "INBDE",
-    when: "About August 2028 · dates aren't announced yet",
     chips: ["Written from primary sources", "Grows unit by unit"],
     prof: "the board outlines",
     onExam: "On the boards"
   },
-  notes: { onExam: "On the boards" },
+  notes: { onExam: "On the boards", levels: { plain: "Core", full: "Deep dive" } },
   hints: {
     prof: "the board outlines",
     words: "What the board outlines cover",

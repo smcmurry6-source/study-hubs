@@ -171,10 +171,10 @@
       f = '<filter id="' + p + 'tex" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">' +
         light + '<feComposite in="SourceGraphic" in2="spi" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0"/></filter>';
     } else if (t === "dark") {
+      /* the nebula holds still: it drifted with a SMIL <animate> on its noise, which redrew the whole filter, and the page
+         with it, on every frame (2026-11-24, vault/reference/motion-cost.md) */
       f = '<filter id="' + p + 'tex" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">' +
-        '<feTurbulence type="fractalNoise" baseFrequency="0.035 0.06" numOctaves="4" seed="21" result="neb">' +
-        (rich === "anim" ? '<animate attributeName="baseFrequency" dur="18s" values="0.035 0.06;0.045 0.05;0.035 0.06" repeatCount="indefinite"/>' : '') +
-        '</feTurbulence>' +
+        '<feTurbulence type="fractalNoise" baseFrequency="0.035 0.06" numOctaves="4" seed="21" result="neb"/>' +
         '<feColorMatrix in="neb" type="matrix" values="1.9 0 .4 0 -.55  0 .6 .9 0 -.35  .6 .2 2.1 0 -.35  1.6 0 1 0 -.95" result="nc"/>' +
         '<feComposite in="nc" in2="SourceAlpha" operator="in" result="nci"/>' +
         '<feBlend in="nci" in2="SourceGraphic" mode="screen" result="nebula"/>' +
@@ -197,12 +197,19 @@
       ['#FF7AD9', '#FFD36B', '#8CFFB0', '#6BD6FF', '#B28CFF', '#FF7AD9'].map(function(c, i){ return '<stop offset="' + (i / 5) + '" stop-color="' + c + '"/>'; }).join("") + '</linearGradient>';
     return s;
   }
+  /* a sparkle grows from nothing and goes again in the first third of its 3.2 s, d seconds into the cycle. Its motion is a
+     CSS scale (sh-rank-sp, its keyframes in MOVE) where it was SMIL, which no stylesheet stops and which made the browser
+     draw the page on every frame (2026-11-24, vault/reference/motion-cost.md). A negative delay puts it d seconds into
+     its cycle from the start: SMIL's begin left it standing at full size until then. */
   function sparkle(x, y, r, d, anim){
     var star = '<path d="M0 ' + (-r) + ' L' + (r * .22) + ' ' + (-r * .22) + ' L' + r + ' 0 L' + (r * .22) + ' ' + (r * .22) + ' L0 ' + r + ' L' + (-r * .22) + ' ' + (r * .22) + ' L' + (-r) + ' 0 L' + (-r * .22) + ' ' + (-r * .22) + ' Z" fill="#fff"/>';
-    return '<g transform="translate(' + x + ' ' + y + ')"><g>' + star +
-      (anim ? '<animateTransform attributeName="transform" type="scale" values="0;1;0;0" keyTimes="0;.12;.3;1" dur="3.2s" begin="' + d + 's" repeatCount="indefinite"/>' : '') +
-      '</g></g>';
+    return '<g transform="translate(' + x + ' ' + y + ')"><g' + (anim ? ' style="animation:sh-rank-sp 3.2s linear ' + (d ? (d - 3.2).toFixed(1) : 0) + 's infinite"' : '') + '>' + star + '</g></g>';
   }
+  /* the keyframes of a Diamond or Dark Matter medal's sparkles, Dark Matter's twinkling stars and its glow, as CSS
+     (transform and opacity) where they were SMIL, with the same values and timing. They ride in the drawing, as the
+     shine's do, so it moves wherever it is put (a page, a shadow root) */
+  var MOVE = '<style>@keyframes sh-rank-sp{0%{transform:scale(0)}12%{transform:scale(1)}30%,100%{transform:scale(0)}}' +
+    '@keyframes sh-rank-tw{0%,100%{opacity:1}50%{opacity:.2}}@keyframes sh-rank-gw{0%,100%{opacity:.55}50%{opacity:.95}}</style>';
 
   function art(tier, px, opt){
     opt = opt || {};
@@ -239,16 +246,22 @@
     if (t === "dark" && rich) {
       var stars = "", seed = 7;
       for (var i = 0; i < (B ? 44 : 26); i++){ seed = (seed * 9301 + 49297) % 233280; var sx = B ? B[0] + (seed / 233280) * B[2] : (seed / 233280) * 150 - 4; seed = (seed * 9301 + 49297) % 233280; var sy = B ? B[1] + (seed / 233280) * B[3] : (seed / 233280) * 34 - 15;
-        stars += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="' + (i % 5 === 0 ? .9 : .45) + '" fill="#fff" opacity="' + (i % 3 ? .75 : 1) + '">' +
-          (anim && i % 4 === 0 ? '<animate attributeName="opacity" values="1;.2;1" dur="' + (2 + i % 3) + 's" repeatCount="indefinite"/>' : '') + '</circle>'; }
+        stars += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="' + (i % 5 === 0 ? .9 : .45) + '" fill="#fff" opacity="' + (i % 3 ? .75 : 1) + '"' +
+          (anim && i % 4 === 0 ? ' style="animation:sh-rank-tw ' + (2 + i % 3) + 's linear infinite"' : '') + '/>'; }
       over += '<g clip-path="url(#' + p + 'clip)">' + stars + '</g>';
     }
     // rim light: a thin bright line along the top of the body
     if (rich && t !== "antique" && t !== "stone" && (!S || S.rim)) over += '<path d="' + (S ? S.rim + '" fill="none' : "M50 -1.6 H122") + '" stroke="#fff" stroke-opacity="' + (t === "dark" ? ".35" : ".55") + '" stroke-width=".8" stroke-linecap="round"/>';
-    // moving glint (metals, diamond, dark matter)
+    // moving glint (metals, diamond, dark matter): a band of light crossing the metal, moved by a CSS transform, which the
+    // browser can do by itself. It was SMIL on the band's x, which no stylesheet stops and which made the browser draw the
+    // page again on every frame for as long as a shining medal was on it: Timmy's place's panel kept a slowed phone about
+    // two-thirds busy (2026-11-24, vault/reference/motion-cost.md). The same path and timing: 35% of the time crossing, then
+    // out of sight. Its keyframes ride in the drawing, so it shines wherever it is put (a page, a shadow root, an image).
     if (anim && tier >= 2) {
-      over += '<g clip-path="url(#' + p + 'clip)"><rect x="-40" y="' + (B ? B[1] - 10 : -30) + '" width="26" height="' + (B ? B[3] + 20 : 70) + '" fill="url(#' + p + 'sheen)" transform="skewX(-22)" opacity="' + (t === "dark" ? ".5" : ".9") + '">' +
-        '<animate attributeName="x" values="' + (B ? (B[0] - 50) + ";" + (B[0] + B[2] + 60) + ";" + (B[0] + B[2] + 60) : "-60;190;190") + '" keyTimes="0;.35;1" dur="' + (t === "diamond" || t === "dark" ? "3.6" : "4.6") + 's" repeatCount="indefinite"/></rect></g>';
+      var gx = B ? B[0] - 50 : -60, run = B ? B[2] + 110 : 250, gk = "sh-rank-gl" + String(run).replace(/\W/g, "_");
+      over += '<style>@keyframes ' + gk + '{0%{transform:translateX(0)}35%,100%{transform:translateX(' + run + 'px)}}</style>' +
+        '<g clip-path="url(#' + p + 'clip)"><g style="animation:' + gk + " " + (t === "diamond" || t === "dark" ? "3.6" : "4.6") + 's linear infinite">' +
+        '<rect x="' + gx + '" y="' + (B ? B[1] - 10 : -30) + '" width="26" height="' + (B ? B[3] + 20 : 70) + '" fill="url(#' + p + 'sheen)" transform="skewX(-22)" opacity="' + (t === "dark" ? ".5" : ".9") + '"/></g></g>';
     }
     if (S && S.top) over += S.top(p, rich, old);
     var K = S && S.sparks ? S.sparks : null;
@@ -257,8 +270,8 @@
     if (t === "dark" && rich) over += K ? sparkle(K[0][0], K[0][1], K[0][2] * .85, .4, anim) + sparkle(K[1][0], K[1][1], K[1][2] * .85, 1.7, anim)
       : sparkle(20, -12, 4, .4, anim) + sparkle(110, 10, 3, 1.7, anim);
 
-    var under = t === "dark" && rich ? '<g filter="url(#' + p + 'glow)" opacity=".85">' + MASK +
-      (anim ? '<animate attributeName="opacity" values=".55;.95;.55" dur="3s" repeatCount="indefinite"/>' : '') + '</g>' : '';
+    if (anim && (t === "diamond" || t === "dark")) over += MOVE;
+    var under = t === "dark" && rich ? '<g filter="url(#' + p + 'glow)" opacity=".85"' + (anim ? ' style="animation:sh-rank-gw 3s linear infinite"' : '') + '>' + MASK + '</g>' : '';
     // shadow under the tool
     var shadow = !rich ? '' : S ? (S.shadow ? '<ellipse cx="' + S.shadow[0] + '" cy="' + S.shadow[1] + '" rx="' + S.shadow[2] + '" ry="' + S.shadow[3] + '" fill="#000" opacity=".35"/>' : '')
       : '<ellipse cx="72" cy="27" rx="64" ry="5" fill="#000" opacity=".35"/>';
@@ -516,7 +529,11 @@
       list.map(function(x){ return '<li><span class="sh-flair-m">' + medalSvg(x.lvl, 40, x.hub) + '</span><span><b>' + esc(hubName(x.hub)) + '</b><small>' + MASTERY[x.lvl - 1].n + ' mastery · ' + Math.round(MASTERY[x.lvl - 1].pct * 100) + '%</small></span></li>'; }).join("") +
       '</ul><button type="button" class="sh-flair-x">Close</button></div>';
     function close(){ pop.remove(); document.removeEventListener("keydown", key, true); try { if (back && back.focus) back.focus(); } catch (e) {} }
-    function key(e){ if (e.key === "Escape") { e.stopPropagation(); close(); } }
+    function key(e){
+      if (e.key === "Escape") { e.stopPropagation(); close(); return; }
+      /* it says aria-modal: Tab stays on its Close button, its one control */
+      if (e.key === "Tab") { var x = pop.querySelector(".sh-flair-x"); if (x) { e.preventDefault(); x.focus(); } }
+    }
     pop.addEventListener("click", function(e){ if (e.target === pop || e.target.closest(".sh-flair-x")) close(); });
     document.addEventListener("keydown", key, true);
     document.body.appendChild(pop);
@@ -546,83 +563,7 @@
       (list.length > 1 ? '<span class="sh-flair-more">+' + (list.length - 1) + '</span>' : '') + '</button>';
   }
 
-  /* ---------- unlockable accent colors (cosmetic; each needs that tier or higher) ---------- */
-  var ACCENTS = {
-    stone:   { tier: 0, L: ["#6F6A63", "#57524C", "#ECE8E2"], D: ["#B5AEA4", "#D2CCC3", "#2B2926"] },
-    antique: { tier: 1, L: ["#8A5A32", "#6E4524", "#F1E4D6"], D: ["#D39A68", "#E8BD94", "#35251A"] },
-    bronze:  { tier: 2, L: ["#A5602A", "#85491B", "#F3E1D0"], D: ["#E09A5E", "#F2BE8F", "#3A2415"] },
-    silver:  { tier: 3, L: ["#5F6B78", "#4A5561", "#E3E7EB"], D: ["#B7C1CC", "#D6DDE4", "#262C33"] },
-    gold:    { tier: 4, L: ["#A67808", "#7F5B04", "#F6EAC6"], D: ["#E8BE45", "#F5D77E", "#3A2E0E"] },
-    diamond: { tier: 5, L: ["#1F8FC7", "#16719F", "#D9F0FB"], D: ["#7FD3F7", "#B3E7FC", "#10303F"] },
-    dark:    { tier: 6, L: ["#6A35E0", "#5426B8", "#E7DDFB"], D: ["#A77BFF", "#C6A8FF", "#251540"] }
-  };
   function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
-  /* the metal itself, for filled things (primary buttons, switches, progress bars): the medallions' own gradient and
-     texture filter drawn on a stretchable tile. Ink = text color on top of it. */
-  var TEX_INK = {
-    stone:   ["#1F1C19", "0 1px 0 rgba(255,255,255,.55)"],
-    antique: ["#FFF6E6", "0 1px 1px rgba(30,15,0,.85)"],
-    bronze:  ["#FFFFFF", "0 1px 1px rgba(40,15,0,.7)"],
-    silver:  ["#1D242B", "0 1px 0 rgba(255,255,255,.7)"],
-    gold:    ["#3A2503", "0 1px 0 rgba(255,246,207,.7)"],
-    diamond: ["#0B3350", "0 1px 0 rgba(255,255,255,.8)"],
-    dark:    ["#FFFFFF", "0 0 6px rgba(167,123,255,.9)"]
-  };
-  /* The tiles are pre-rendered to assets/tex/<key>.png by tools/make-accent-tex.js from accentSvg() below: an SVG
-     filter used as a CSS background doesn't render reliably on phones (Safari), and a PNG is cheaper to paint. */
-  var TEX_V = 2;
-  var TEX_BASE = (function(){
-    var src = (document.currentScript && document.currentScript.src) || "";
-    if (!src) { var el = document.querySelector('script[src*="ranks.js"]'); src = el ? el.src : location.href; }
-    try { return new URL("../assets/tex/", src).href; } catch (e) { return "assets/tex/"; }
-  })();
-  function accentTex(key){ return ACCENTS[key] ? TEX_BASE + key + ".png?v=" + TEX_V : ""; }
-  function accentSvg(key){
-    if (!ACCENTS[key]) return "";
-    var p = "tx" + key, W = 240, Hh = 48, mat = key === "antique" ? METAL.brass : METAL[key];
-    var defs = cyl(p + "g", mat), top = "";
-    if (key === "stone") {
-      // quieter than the medallion's stone: fine grain and soft mottling, no veins, so text stays readable
-      defs += '<filter id="' + p + 'tex" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
-        '<feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="3" result="m"/>' +
-        '<feColorMatrix in="m" type="matrix" values="0 0 0 0 .5  0 0 0 0 .48  0 0 0 0 .45  0 0 0 .9 -.2" result="mot"/>' +
-        '<feBlend in="SourceGraphic" in2="mot" mode="soft-light" result="a"/>' +
-        '<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="7" result="g"/>' +
-        '<feColorMatrix in="g" type="matrix" values="0 0 0 0 .18  0 0 0 0 .17  0 0 0 0 .16  0 0 0 14 -10.2" result="dk"/>' +
-        '<feColorMatrix in="g" type="matrix" values="0 0 0 0 .95  0 0 0 0 .94  0 0 0 0 .9  0 0 0 -14 3.4" result="lt"/>' +
-        '<feMerge><feMergeNode in="a"/><feMergeNode in="dk"/><feMergeNode in="lt"/></feMerge></filter>';
-    } else if (key === "antique") {
-      // aged brass: wood-like grain, no rust blotches
-      defs += '<filter id="' + p + 'tex" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
-        '<feTurbulence type="fractalNoise" baseFrequency="0.008 0.35" numOctaves="3" seed="2" result="grain"/>' +
-        '<feColorMatrix in="grain" type="matrix" values="0 0 0 0 .25  0 0 0 0 .13  0 0 0 0 .04  0 0 0 1.8 -.75" result="gr"/>' +
-        '<feBlend in="SourceGraphic" in2="gr" mode="multiply" result="aged"/>' +
-        '<feColorMatrix in="aged" type="matrix" values=".92 .1 .02 0 0  .06 .86 .04 0 0  .04 .08 .72 0 0  0 0 0 1 0"/></filter>';
-    } else defs += filters(p, key, true);
-    if (key === "diamond") {
-      defs += facets(p);
-      top = '<rect width="' + W + '" height="' + Hh + '" fill="url(#' + p + 'fac)" opacity=".7"/>' +
-        '<rect width="' + W + '" height="' + Hh + '" fill="url(#' + p + 'rb)" opacity=".22"/>';
-    } else if (key === "dark") {
-      [[18, 10, .9], [52, 34, .6], [83, 14, 1.1], [121, 38, .7], [150, 9, .8], [178, 29, 1], [209, 16, .6], [230, 40, .8], [104, 24, .5]].forEach(function(x){
-        top += '<circle cx="' + x[0] + '" cy="' + x[1] + '" r="' + x[2] + '" fill="#fff" opacity=".85"/>';
-      });
-    }
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + Hh + '" width="' + W + '" height="' + Hh + '" preserveAspectRatio="none"><defs>' + defs + '</defs>' +
-      '<rect width="' + W + '" height="' + Hh + '" fill="url(#' + p + 'g)" filter="url(#' + p + 'tex)"/>' + top + '</svg>';
-    return svg;
-  }
-  function applyAccent(key){
-    var el = document.getElementById("sh-rank-accent"), root = document.documentElement;
-    var a = ACCENTS[key], known = +(ls("sh_rank_tier") || 0);
-    if (!a || known < a.tier) { if (el) el.remove(); root.removeAttribute("data-sh-accent"); return; }
-    function v(c){ return "--accent:" + c[0] + ";--accent-ink:" + c[1] + ";--accent-soft:" + c[2] + ";"; }
-    var tex = "--sh-tex:url('" + accentTex(key) + "');--sh-tex-ink:" + TEX_INK[key][0] + ";--sh-tex-shadow:" + TEX_INK[key][1] + ";";
-    var css = 'html:root{' + v(a.L) + tex + '}@media (prefers-color-scheme: dark){html:root:not([data-theme="light"]){' + v(a.D) + '}}html:root[data-theme="dark"]{' + v(a.D) + '}';
-    root.setAttribute("data-sh-accent", key);
-    if (!el) { el = document.createElement("style"); el.id = "sh-rank-accent"; document.head.appendChild(el); }
-    el.textContent = css;
-  }
 
   function svgDataUri(svg){ return 'url("data:image/svg+xml,' + encodeURIComponent(svg.replace(/ class="[^"]*"/, ' xmlns="http://www.w3.org/2000/svg"')) + '")'; }
 
@@ -686,7 +627,7 @@
     loadTrophyArt(go, go);
   }
   /* the class's share of each trophy, for the redesign's case and cards: get_trophy_stats_v2 (migration_v54, with the
-     journeys) or, until that is applied, get_trophy_stats (migration_v32). kind -> { n, total }, kept 10 minutes. The
+     journeys). kind -> { n, total }, kept 10 minutes. The
      client is the hub widget's (mount), the one passed in (the dashboard's) or window.shSupabase. */
   var TS = { data: null, at: 0, q: null, sb: null };
   function trophyStats(cb, sb){
@@ -699,7 +640,7 @@
       try { return Promise.resolve(sb.rpc(name, {})).then(function(r){ return r && !r.error && r.data && r.data.length ? r.data : null; }, function(){ return null; }); }
       catch (e) { return Promise.resolve(null); }
     }
-    call("get_trophy_stats_v2").then(function(rows){ return rows || call("get_trophy_stats"); }).then(function(rows){
+    call("get_trophy_stats_v2").then(function(rows){
       if (rows) { var m = {}; rows.forEach(function(r){ if (r && r.kind) m[r.kind] = { n: r.n | 0, total: r.total | 0 }; }); TS.data = m; TS.at = Date.now(); }
       var q = TS.q; TS.q = null; q.forEach(function(f){ try { f(TS.data); } catch (e) {} });
     });
@@ -867,7 +808,7 @@
     _hub: { TS: TS, ls: ls, ROMAN: ROMAN, RETIRED: RETIRED, HUB_NAMES: HUB_NAMES, playRankUp: playRankUp, trophyCard: trophyCard,
       masteryCard: masteryCard },
     /* widget/fx.js: the mock exam results card (and anything else that should take turns with the rank-ups) */
-    celebrate: function(kind, d){ withRankUp(function(U){ if (U[kind]) U[kind](d); }); }, applyAccent: applyAccent, accentTex: accentTex, accentSvg: accentSvg, svgDataUri: svgDataUri, rankName: rankName, ACCENTS: ACCENTS,
+    celebrate: function(kind, d){ withRankUp(function(U){ if (U[kind]) U[kind](d); }); }, svgDataUri: svgDataUri, rankName: rankName,
     tierFor: function(xp){ var t = 0; TIERS.forEach(function(x, i){ if (xp >= x.at) t = i; }); return t; },
     levelFor: function(xp){ var t = this.tierFor(xp), lo = TIERS[t].at, hi = t < 6 ? TIERS[t + 1].at : 125000; return Math.min(3, 1 + Math.floor((xp - lo) * 3 / (hi - lo))); },
     shade: shade

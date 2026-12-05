@@ -1,4 +1,53 @@
-# Boards hub: what the next session does (handoff, updated 2026-11-26: INBDE only)
+# Boards hub: what the next session does (handoff, updated 2026-12-05: one launch, all 19 units and Chairside)
+
+## Now: one launch with all 19 units and Chairside (2026-12-05)
+
+Sam, on the audit (`vault/tasks/2026-12-05-boards-audit.md` on `main`, which keeps the launch's twelve steps and ticks
+them): **"merge, launch all at once. yes to all other recomendations"**, then **"launch all 19 at once with chairside"**
+(`DECISIONS.md`, 2026-12-05). So:
+
+- The hub goes live **once**, when **all 19 units** have their notes and checked questions and cases (`BUILD_SPEC.md` 3.1's
+  sizes, about 1,200) and **Chairside** works on T-12's daily plan, with T-14's exam blocks. Not one unit at a time.
+  An estimate: about 25M tokens of work, a launch around March 2027 with about half the weekly budget (`BUILD_SPEC.md` 8.3).
+- **Claude-only** (`PLAN_V2.md`'s note at the top): Claude drafts; a fresh-context Claude agent checks each batch of about 10
+  with `checker-prompt.md` (two passes on high-risk items; stage 4b, two fresh passes, on every changed item); code checks
+  first; Sam spot-checks 10 items a unit. Give each agent its own scratch folder and forbid it everything else
+  (Session 3's lesson).
+- **INBDE formats only:** `core.json`'s `"itemStyle": "inbde"` (the converter writes it); `tools/ci/smoke.js`'s
+  `inbdeProblems()` on `main` fails a true/false, two-statement, numbered, "which is false" or non-multiple-choice item and
+  fewer than 3 or more than 5 options. The site's format minimums don't apply here.
+- **At least 20% level 3, at most 20% level 1** in each unit (`BUILD_SPEC.md` 4.3).
+- **The exam note:** "INBDE · Aug–Oct 2028 (expected)"; the page stays up through October 2028.
+
+**Done 2026-12-05 (this PR):** `main` merged in (T-08 to T-11 and T-13 are on `main`; their briefs say done); T-08's boards
+side (`notes.levels` Core and Deep dive, `"hy": false`, the old practice buttons out of the converted notes, `LIKELY_SKIP`
+gone); T-09's `home.when` out; `figures: false` on the settings page; the exam note; `"itemStyle": "inbde"`; `BUILD_SPEC.md`
+4.3 (level shares), 4.8 (the image record) and 8.3 (the single launch); the ADA's Oral Health Topics mapped in
+`research/ada-oral-health-topics.md`; briefs T-18 to T-21.
+
+**Next (each one PR into `claude/boards-hub`; sessions on different units can run at once):**
+
+1. **The October PRs** (`ENGINE_PLAN.md` section 6): #87 (perio notes and blueprint: its one fix from
+   `reviews/session-7.md`), #103, #104, #106 (facts: `check-quotes.mjs --dir` and one verifier pass), #110, #111, #94, #98,
+   #99 (their fixes from `reviews/session-7b.md`). Each brings `claude/boards-hub` in by a merge and reruns the build.
+   Merging into this branch: **a standing OK** (Sam, 2026-12-05: "Standing merge is good"): when CI is green, the session
+   that opened a PR into `claude/boards-hub` merges it (a merge commit, not a squash, when it brings `main` in). `main`
+   and PR #70 still wait for Sam's "merge".
+2. **T-20** (finish medcx: #91), **T-18** (pharm items), **T-19** (perio items; needs #87): one unit a session.
+3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks): endo and
+   anes first (their facts exist), opath and rad after the image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and
+   perio grow to 84.
+4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
+   is in), then **Chairside**: T-16 (with #95 and #101) and T-17.
+5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets.
+6. **T-15, the wiring**, last (the art shown to Sam first): `hubs.js`, `sw.js` (with `facts.json`), `widget/ranks.js`,
+   `review/`, `tools/publish-recap.js`, the budgets, Ask Timmy's exam note, the About page (the hub, Chairside, its source
+   chips, EXCEPT / NOT / LEAST, and the line that the hub isn't affiliated with the ADA or the JCNDE and is written with AI
+   from public sources). Then PR #70 out of draft, and Sam's "merge".
+7. **Before the launch, on `main`:** the database backup (the site evaluation's first box, `vault/tasks/2026-11-27-site-evaluation.md`).
+
+**After the launch:** the recovery code and the handover page (on `main`), the yearly outline re-check.
+
 
 ## First: the move onto the engine (2026-11-22)
 

@@ -7,7 +7,8 @@ tags: [shipping, ci]
 
 GitHub Actions runs `.github/workflows/check.yml` on every PR: `node tools/ci/syntax.js`
 (every inline script parses, no conflict markers, and the service worker's precache list names files that exist and
-every live hub on the engine), `node tools/ci/vault.js` (vault links resolve, task notes and
+every live hub on the engine, and, since 2026-12-01, a hub's `figures: false` setting agrees with whether it has a
+`content/figures.js`), `node tools/ci/vault.js` (vault links resolve, task notes and
 rule notes in order; see [repo-is-the-vault](../rules/repo-is-the-vault.md)) and `node tools/ci/smoke.js` (headless click-through
 of the dashboard and, since 2026-11-06, only the hubs your change touches: every hub when a shared file changes
 (`widget/`, the dashboard, `sw.js`, assets, a workflow, the test itself), on `main`, or with `--all`; notes, tools, SQL
@@ -18,7 +19,7 @@ in more than 40% of MCQs, statement keys that form a pattern (a two-statement ch
 numbered key in one position over 45%, a statement number true in over 90%), and question ids against `tools/question-ids/<hub>.txt`: a renamed or deleted id fails,
 and a local run adds new ids to the file, so commit it; see [question-ids-are-permanent](../rules/question-ids-are-permanent.md)).
 Since 2026-11-04 it also runs `node tools/release/secrets.js` (no keys, course material or
-data files), `node tools/release/rls.js` (database permissions on a throwaway copy of `supabase/schema.sql`; needs
+data files, and since 2026-11-22 no narration or Timmy Time recording: [no-narration-in-the-repo](../rules/no-narration-in-the-repo.md)), `node tools/release/rls.js` (database permissions on a throwaway copy of `supabase/schema.sql`; needs
 PostgreSQL's server binaries), `node tools/release/admin-ops.js` (the admin page's database functions on the same kind of
 throwaway copy: who's studying now, archive overrides, newest-first check-ins), `node tools/release/retention.js` (the
 nightly retention job's deletes on the same kind of copy: the hourly totals, device linking and the recap survive them), `node tools/release/xp.js`
@@ -27,11 +28,13 @@ shop and the idea board; all four database suites apply `supabase/pending-migrat
 rules against the old date logic), `node tools/ci/size.js` (the published site against GitHub Pages' 1 GB limit: warns
 from 750 MB, fails from 900 MB, and lists the hubs still carrying audio; [archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md)), `node tools/ci/preview.js` (the preview never reaches production; needs Playwright), `node tools/ci/quiet.js` (since
 2026-11-18: a fake database fails an answer save, and the page must hold its answers and analytics for the quiet spell,
-then save them one at a time in order with the same request ids; needs Playwright, about a minute) and
+then save them one at a time in order with the same request ids, and a mock's answers go six at a time; needs Playwright, about a minute) and
 `node tools/ci/statements.js` (every numbered-statement and two-statement item, renumbered in every order on a later
 try, still agrees with its key, and Ask Timmy's copy renumbers it the same way) and
 `node tools/ci/cases.js` (every drawn Patient Box case, in an engine hub's `core.json` or an old hub's page, has realistic numbers that agree with its key,
-[how-to](draw-a-patient-box-case.md)), and
+[how-to](draw-a-patient-box-case.md)) and, since 2026-11-30, `node tools/ci/card.js` (the question card's `refs` chips,
+`fixed`, `pin`, NOT/LEAST and `cue` on a made-up hub served from memory, and the answer keys unchanged by them; needs
+Playwright, under a minute; `--shots <dir>` saves pictures of it), and
 a second workflow, "Release tests", runs accessibility, performance and the device matrix when a PR changes shared code
 (the dashboard, `widget/`, the service worker, the admin page, the database...) or has the `full-tests` label (since
 2026-11-06: hub content and notes skip it; the label is only for when someone wants them anyway, and no change needs it
@@ -40,9 +43,8 @@ reproducing a failure). Both run in
 parallel jobs since 2026-11-13, each read as one result (`check`, `release`), and on a PR both keep an earlier green
 result when only notes changed since it (`tools/ci/reuse.js`; `node tools/ci/reuse.js --diff <sha>` says whether a
 change would). Run them locally before pushing; the smoke test needs Playwright
-(`PLAYWRIGHT_PATH`/`CHROMIUM_PATH` env vars point it at a preinstalled copy). The lint reads a hub on the engine from
-its content JSON (`hubs/<hub>/content/`), and an old single-file hub by injecting a hook just before
-`window.SH_EXPORT = {`, so that line stays at the end of each old hub's script.
+(`PLAYWRIGHT_PATH`/`CHROMIUM_PATH` env vars point it at a preinstalled copy). The lint reads a hub from its content JSON
+(`hubs/<hub>/content/`).
 
 - After changing a hub's content (`hubs/<hub>/content/*.json`): `node tools/hub-next/build.mjs`, and commit what it
   rewrites (the question index, High yield, the layout). After changing the About page: `node tools/timmy/build.mjs`
@@ -65,6 +67,10 @@ its content JSON (`hubs/<hub>/content/`), and an old single-file hub by injectin
   closing flush does: without it every run wrote its clicks, events and question-health rows into the live hub
   (`tools/data-fixes/2026-11-19-test-runs.sql`). A test that leaves `navigator.webdriver` alone needs nothing: the widget
   sends nothing from an automated browser.
+  **And it launches its browser with `noLeaks.launch(chromium, options)`** (2026-11-21, BUG-197): a request still waiting in
+  a route when its page closes goes on to the network, past both the routes and the in-page guard (`quiet.js`'s mock check
+  wrote 22 question-health rows that way), so the browser goes through a proxy of `no-leaks.js`'s own that refuses
+  everything off 127.0.0.1 and prints how many it stopped.
 - **The workflows run on `ubuntu-latest` (Ubuntu 26.04) with Playwright 1.63.0** (2026-11-18). That day GitHub moved
   `ubuntu-latest` to 26.04, where the Playwright pinned then (1.56.1) refused to install a browser ("Playwright does not
   support chromium on ubuntu26.04-x64"), so for a few hours every workflow was pinned to `ubuntu-24.04`. 1.63.0 has all

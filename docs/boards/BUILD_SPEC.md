@@ -5,6 +5,11 @@ When documents disagree, the order is: `DECISIONS.md` (Sam's decisions) > this f
 `design/GAME.md` > `research/architecture.md`. Research files (`research/*.md`) stay as the evidence; facts of record
 (`research/facts-*.md`) stay the only place keyed facts come from.
 
+**2026-12-05 (Sam, on the audit, then "launch all 19 at once with chairside"; `DECISIONS.md`):** one launch with every unit
+and Chairside (8.3; where this spec says R1 to R7, read "before the launch"); items keep to the INBDE's own format
+(`"itemStyle": "inbde"`, 4.1); a share of reasoning items (4.3); an image record (4.8); UAB's INBDE window is August 3 to
+October 11, 2028; Claude-only checking (section 7 stands, run by Claude agents).
+
 **2026-11-26: INBDE only** (Sam: "Lets do inbde only"; `DECISIONS.md`). The hub prepares for one exam. Units, items and
 cases carry no `exam` tags, an item's `ov` is `{inbde:'DoD2018/CG2026'}`, section 4.2 (the ADEX and DLOSCE formats) and the
 ADEX parts of R5 and R6 are dropped, and the four units with no home CC are the **Foundation knowledge** group. Sections
@@ -458,8 +463,22 @@ as the record of what was planned.
   companies, released exam items or textbooks we can't link.
 - `ov`: the INBDE outline version the item was written against, `{inbde:'DoD2018/CG2026'}`; the yearly re-check greps
   by it (the lint warns on an `ov.adex` or `exam` left from before 2026-11-26).
+- **Cognitive levels across a unit** (Sam, 2026-12-05): at least **20%** of a unit's items at `cog` 3 (reasoning: weigh
+  findings, choose among defensible plans, predict a result), at most **20%** at `cog` 1 (recall). Most level-3 items sit in
+  cases. JCNDE publishes no shares; this is the project's target, set because #91's first 60 had none at level 3 and past
+  hubs' check-ins said the exam asked harder, different things. The count check in each items brief prints the split.
 - `cog` 1-3 (recall / application / reasoning, IDG levels); `diff` 1-3 (author's estimate; class data replaces it once
   an item has 8+ attempts); `concept` (kebab tag; siblings share it); `hy` (optional high-yield reason, used by the drill).
+
+### 4.8 Real images: a license record each (2026-12-05)
+
+Items that ask for a diagnostic image to be read use a real one (IDG p. 20); diagrams stay code-drawn ([diagram rules on
+`main`](../../vault/rules/diagrams-anima.md)). Before U5 (oral pathology) and U6 (radiology), each image gets a record in
+`src/boards/images/<id>.json`: `id`, `file` (under `hubs/boards/img/`), `source` (the page it came from), `author`,
+`license` (CC0, CC BY or CC BY-SA, with its URL; nothing non-commercial, no-derivatives or unlicensed), `title`, `date`,
+`changes` (cropped, resized, labels removed), `alt`, and `credit` (the line shown under it). Sources: Wikimedia Commons,
+NLM Open-i, CC BY journal figures. Right/left markers stay, tooth numbers come off (IDG p. 26). The converter refuses an
+image without a record, and the About page lists the credits. Never an AI-made radiograph or photo (`DECISIONS.md`).
 
 ### 4.4 Schema (`src/boards/units/<unit>/items.js`)
 
@@ -932,16 +951,32 @@ first) rather than any verification. Order is deliberate: notes and the bank wer
 (lesson 1), so the hub ships useful before the game exists, and the game arrives with 180 verified items and ~24 cases
 to serve.
 
-### 8.3 Later releases (about one per 6-10 weeks, each ~2.5-4M; order to be matched to UAB's course calendar)
+### 8.3 One launch (Sam, 2026-12-05: "launch all 19 at once with chairside")
 
-| Release | Units / features | When (approx.) |
+**Re-planned 2026-12-05.** The hub goes live once, with every unit at its size in 3.1 (1,200 items, about 493 in cases,
+every one checked) and Chairside (6.1-6.2, on T-12's daily plan), with T-14's exam blocks and the full-length simulation.
+UAB's D4s take the INBDE between August 3 and October 11 (the 2026-27 calendar), so the page stays up through October
+2028. The earlier release-by-release tables are in git.
+
+| Work | Units / features | Sessions (about 1M tokens each) |
 |---|---|---|
-| R2 | endo, anes, opath; game R2 if the R1 gate passes (Board Day, class median, census line, 3-4 bosses) | Feb-Mar 2027 |
-| R3 | rad, oper, infect; top up medcx, pharm, perio to 84 with sibling items | Apr-May 2027 |
-| R4 | pros, oms, peds, ortho | Aug-Sep 2027 (D3) |
-| R5 | anat, physio, micro, gpath (Foundation knowledge) | Nov 2027 - Jan 2028 |
-| R6 | prof, pubh; full-length INBDE simulation in Exam blocks; final quota balancing | Feb-Apr 2028 |
+| The October PRs | #87, #103, #104, #106, #110, #111, #94, #98, #99 (`ENGINE_PLAN.md` 6) | 2-3 |
+| Release-1 units to 60 | medcx (T-20), pharm (T-18), perio (T-19) | 3 |
+| The other 16 units | T-21, part A (facts, notes, blueprint) and part B (items and checks) each | about 32 (fewer for the small units) |
+| Top-ups | medcx, pharm, perio from 60 to 84 (T-21 part B) | 2 |
+| Engine | T-12 (spaced review, Today's 12, readiness), T-14 (exam blocks, full-length simulation) | 2 |
+| Chairside | T-16 (the shift loop, with #95 and #101), T-17 (the full shift and the two-year frame) | 3-4 |
+| The launch | Sam's spot check (190 items), T-15 (art and wiring), the database backup, PR #70 | 1-2 |
+| **Total** | | **about 45 sessions, about 25M tokens (±30%)** |
+
+At about 4M tokens a week (8.2), that is six to seven weeks of the whole budget; with about half of it, a launch around
+**March 2027** (an estimate). Order matters only for dependencies: units with facts first, opath and rad after the image
+record (4.8), T-12 before Chairside.
+
+| Later | What | When |
+|---|---|---|
 | Yearly | outline re-check by `ov`; JCNDE update list | every Aug + on changes |
+| Exam | the window (expected): Aug 3 - Oct 11, 2028; the page stays up through October 2028 | |
 
 Before each release: `LESSONS.md` refresh check (CLAUDE.md), read the boards Live signals, and route the drill toward
 the new unit for its first two weeks (lesson 18).
@@ -1012,7 +1047,7 @@ Merge order: `int-v33` -> `int-widget` (own PR, perio/MSK smoke-tested) -> R1a h
 
 ## 10. Open questions for Sam
 
-1. **Course calendar**: which courses (and exam dates) does the class have from D2 spring to D4? It sets the unit
+1. **Course calendar** (still open 2026-12-05; the INBDE window is answered: Aug 3 - Oct 11 for UAB's D4s): which courses (and exam dates) does the class have from D2 spring to D4? It sets the unit
    order, the "Keep it" lines and the course-exam cram waves.
 2. **Release 1 units**: OK to start with medcx, pharm and perio, and to ship in three weekly drops (hub + medcx first)?
 3. **Exam timing**: when does UAB expect the INBDE? (ADEX: dropped, 2026-11-26.)

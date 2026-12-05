@@ -2,7 +2,7 @@
    corner of every hub. Loaded by widget/v3.js (hubs) and widget/dash.js (the dashboard).
 
    Health (0-100 HP) is worked out from your answers, one row per Central-time day across every hub
-   (get_pet_days, migration_v31), merged with this device's own tally (sh_pet_log) so it updates live and offline:
+   (get_pet_days_v2, migration_v54), merged with this device's own tally (sh_pet_log) so it updates live and offline:
      - a study day heals: 0.8 HP per right answer (up to 30 a day) plus a streak bonus of 2 per day in a row (up to 10),
        minus a little for misses
      - a day with no answers hurts, more the longer you're away: 8, 12, 16, then 20 a day
@@ -373,8 +373,7 @@
   }
   /* server rows + this device's tally -> HP. Deterministic for the same history, so phone and laptop agree. */
   /* On the game layer (the redesign) a server row also carries `hp`: what the shop's snacks gave Timmy that day
-     (get_pet_days_v2, migration_v54). It is added on that day, after the day's own change, and he never goes past 100.
-     Today's rows (get_pet_days) have no `hp`, so the live pages work out exactly what they always have. */
+     (get_pet_days_v2, migration_v54). It is added on that day, after the day's own change, and he never goes past 100. */
   function simulate(serverRows){
     var today = centralDay(), born = ls("sh_pet_born") || today, log = readLog(), by = {}, fed = {};
     (serverRows || []).forEach(function(r){ var k = String(r.d).slice(0, 10); by[k] = [r.attempts | 0, r.correct | 0]; if (r.hp > 0) fed[k] = r.hp | 0; });
@@ -406,6 +405,63 @@
     var t = by[today] || [0, 0];
     return { hp: Math.round(hp), streak: streak, missedYesterday: !(by[addDays(today, -1)] || [0])[0] && born < today,
       treat: treat, everZero: everZero, revived: revived, dipped: dipped, today: { a: t[0], c: t[1] }, born: born, away: miss };
+  }
+
+  /* ================= the weekly pennant (idea board #6, migration_v98; vault/reference/game-server.md) =================
+     100 answers from Monday to Sunday (Central time), in any hub, and Timmy gets that week's pennant (its drawing is
+     window.SH_PENNANT, tools/figures/site/pennant.mjs). The count is his days' (the bootstrap's pet_days and this device's
+     log, as his HP reads them), so it costs no request. After the 100th answer's reply the page asks for the pennant
+     (claim_week_v2), and the server counts again. What only the server knows (how many in the class have theirs, the
+     pennants earned) comes from get_my_week_v2, asked at most every 30 minutes by a page that shows it, and kept on the
+     device (sh_week), as a claim's reply is. Each change goes out as sh:week. */
+  var WEEK_GOAL = 100, WEEK_FOR = 30 * 60e3, DAY_RE = /^\d{4}-\d{2}-\d{2}$/, weekAsking = false, weekAskedAt = 0, weekClaimed = "", weekShort = 0;
+  function mondayOf(day){ var p = day.split("-"), k = (new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay() + 6) % 7; return addDays(day, -k); }
+  function weekKept(){ try { var w = JSON.parse(ls("sh_week") || "null"); return w && typeof w === "object" ? w : {}; } catch (e) { return {}; } }
+  function weekSaid(){ try { document.dispatchEvent(new CustomEvent("sh:week")); } catch (e) {} }
+  function weekKeep(w){ ls("sh_week", JSON.stringify(w)); weekSaid(); }
+  function weekMine(list){ return (Array.isArray(list) ? list : []).map(String).filter(function(k){ return DAY_RE.test(k); }).sort().reverse().slice(0, 260); }
+  function weekNow(){
+    var today = centralDay(), mon = mondayOf(today), log = readLog(), by = {}, n = 0, kept = weekKept(), mine = weekMine(kept.pennants);
+    ((M && M.rows) || []).forEach(function(r){ var k = String(r.d).slice(0, 10); if (k >= mon && k <= today) by[k] = r.attempts | 0; });
+    Object.keys(log).forEach(function(k){ if (k >= mon && k <= today) by[k] = Math.max(by[k] || 0, (log[k] || [0])[0] | 0); });
+    Object.keys(by).forEach(function(k){ n += by[k]; });
+    if (kept.week === mon && kept.n > n) n = kept.n | 0;   /* another device's answers, as the server last counted them */
+    var G = window.shGame;
+    return { week: mon, n: n, goal: WEEK_GOAL, done: mine.indexOf(mon) > -1, cls: kept.week === mon && kept.cls >= 5 ? kept.cls | 0 : null,
+      pennants: mine, pays: kept.pays > 0 ? kept.pays | 0 : G && G.prizes && G.prizes.week || 0, ends: addDays(mon, 6) };
+  }
+  function weekAsk(){
+    var kept = weekKept(), mon = mondayOf(centralDay());
+    if (weekAsking || !M || !M.sb || !M.visitor || window.shAutomated) return;
+    if (kept.week === mon && Date.now() - (kept.at || 0) < WEEK_FOR && Date.now() >= (kept.at || 0)) return;
+    if (Date.now() - weekAskedAt < 10 * 60e3 || (window.shDb && window.shDb.busy && window.shDb.busy())) return;   /* one try in 10 minutes */
+    weekAsking = true; weekAskedAt = Date.now();
+    M.sb.rpc("get_my_week_v2", { p_visitor: M.visitor }).then(function(r){
+      weekAsking = false;
+      if (r && r.error && (r.error.code === "PGRST202" || r.error.status === 404)) weekAskedAt = Infinity;   /* no migration yet: not on this page */
+      var d = r && !r.error ? r.data : null;
+      if (!d || typeof d !== "object" || !d.ok || !DAY_RE.test(String(d.week))) return;
+      weekKeep({ at: Date.now(), week: String(d.week), n: d.n | 0, cls: d["class"] == null ? null : d["class"] | 0, pennants: weekMine(d.pennants), pays: d.pays | 0 });
+    }, function(){ weekAsking = false; });
+  }
+  /* after an answer's reply (so it is counted), or once the page's days are in: 100 this week and no pennant yet */
+  function weekClaim(){
+    var w = weekNow(), G = window.shGame;
+    if (!M || !M.visitor || w.n < WEEK_GOAL || w.done || weekClaimed === w.week || w.n < weekShort || !G || !G.claim) return;
+    weekClaimed = w.week;
+    G.claim("claim_week_v2", { p_visitor: M.visitor }, "week").then(function(r){
+      if (!r || r.missing) { if (!r) weekClaimed = ""; return; }   /* not asked (the next answer asks); no migration yet: not again */
+      if (r.ok === false || !DAY_RE.test(String(r.week))) return;
+      var kept = weekKept(), mine = weekMine(kept.pennants);
+      if (r.why === "short") {
+        /* the server counted fewer (an answer still on its way): ask again a few answers on */
+        weekClaimed = ""; weekShort = w.n + 3;
+        kept.week = String(r.week); kept.n = r.n | 0; weekKeep(kept); return;
+      }
+      if (mine.indexOf(String(r.week)) < 0) mine.unshift(String(r.week));
+      weekKeep({ at: Date.now(), week: String(r.week), n: r.n | 0, cls: r["class"] == null ? null : r["class"] | 0, pennants: weekMine(mine), pays: kept.pays | 0 || r.xp | 0 });
+      if (r.xp > 0 && visible()) setTimeout(function(){ talk("A hundred this week! A new pennant for my place. It's flying by the path.", "do-cheer", 5200); }, 2600);
+    });
   }
 
   /* ================= words ================= */
@@ -1237,10 +1293,13 @@
       name: opt.name || (H ? H.name : function(){ return ls("sh_display_name") || ""; }), home: opt.home || null,
       el: null, btn: null, say: null, st: simulate(null), rows: null, sayT: null, run: 0, wrongRun: 0, lastSection: "", lastInput: Date.now(),
       sessionStart: Date.now(), longNudges: 0, idleSaid: false, taps: 0, tapT: 0, lastHp: null, lastTalk: 0,
-      bootstrap: opt.bootstrap || (H && H.bootstrap) || (window.shBootstrap && window.shBootstrap.ready) || null, loaded: false,
-      live: typeof opt.live === "function" ? opt.live : H && typeof H.live === "function" ? H.live : null
+      bootstrap: opt.bootstrap || (H && H.bootstrap) || (window.shBootstrap && window.shBootstrap.ready) || null, loaded: false
     };
     if (firstMeet) { ls("sh_pet_adopt_sent", "1"); award("pet-adopt", ls("sh_pet_born")); }   /* once: syncBadges won't send it again */
+    /* his hello waits for the page's bootstrap (at most 3 s): it brings a name changed on a linked device */
+    var boot = M.bootstrap;
+    M.ready = boot && typeof boot.then === "function"
+      ? new Promise(function(done){ boot.then(done, done); setTimeout(done, 3000); }) : Promise.resolve();
     load();
     render();
     if (where === "hub") wireHub();
@@ -1275,25 +1334,19 @@
     }
     loadRemote();
   }
-  function missingFn(r){ var e = r && r.error; return !!e && (e.code === "PGRST202" || e.code === "42883" || r.status === 404 || /could not find the function|does not exist/i.test(e.message || "")); }
   function loadRemote(){
     if (!M || !M.sb || !M.visitor) return;
-    /* a page on the game layer asks for the days with the snacks' HP (migration_v54): a new hub says so through
-       shGame.v2(), the new dashboard by its v2 bootstrap (only that one carries `shop`); every other page as before */
-    /* since 2026-11-19 a page also says so by M.live (a hub's shEggHooks.live, the dashboard's own): the game layer is
-       wanted and hasn't been found missing. Until then this waited for v2() or the bootstrap, so with the bootstrap timed
-       out in a busy minute his HP left out the snacks'. A database without the v2 call gets today's. */
-    var v2 = false; try { var bd = window.shBootstrap && window.shBootstrap.data; v2 = !!((M.live && M.live()) || (window.shGame && window.shGame.v2 && window.shGame.v2()) || (bd && bd.shop && bd.rank && bd.rank.journey != null)); } catch (e) {}
-    function got(r){ if (r && !r.error && Array.isArray(r.data)) { M.rows = r.data; update(true); } }
-    M.sb.rpc(v2 ? "get_pet_days_v2" : "get_pet_days", { p_visitor: M.visitor }).then(function(r){
-      if (v2 && missingFn(r)) return M.sb.rpc("get_pet_days", { p_visitor: M.visitor }).then(got);
-      got(r);
+    /* his days with the snacks' HP (get_pet_days_v2, migration_v54): every page is on the game layer since the old
+       single-file pages came down (2026-11-19), so there is no get_pet_days fallback any more (2026-11-20) */
+    M.sb.rpc("get_pet_days_v2", { p_visitor: M.visitor }).then(function(r){
+      if (r && !r.error && Array.isArray(r.data)) { M.rows = r.data; update(true); }
     }).then(null, function(){});
   }
   function update(quiet){
     var prev = M.st ? M.st.hp : null;
     M.st = simulate(M.rows);
     draw();
+    if (quiet && M.rows) { weekSaid(); if (M.where === "hub") setTimeout(weekClaim, 4000); }
     var hp = M.st.hp;
     /* trophies, recorded once */
     if (hp >= 100 && M.st.dipped && !ls("sh_pet_perfect")) { ls("sh_pet_perfect", "1"); award("pet-perfect"); if (!quiet) talk("100 HP! Pearly whites, baby. You earned a trophy for this.", "do-cheer"); }
@@ -1337,7 +1390,7 @@
       if (e.target.closest(".shpet-more")) { hush(); checkup(); }
     });
     draw();
-    setTimeout(hello, 900);
+    setTimeout(function(){ M.ready.then(function(){ if (M) hello(); }); }, 900);
   }
   function homeClick(e){
     if (e.target.closest("[data-ask]")) { if (window.shAsk) window.shAsk.open({ from: "house" }); return; }
@@ -1485,6 +1538,7 @@
   /* ---------- hub reactions ---------- */
   function wireHub(){
     var H = M.H;
+    document.addEventListener("sh:answer-paid", function(){ weekSaid(); weekClaim(); });
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function(t){ document.addEventListener(t, function(){ M.lastInput = Date.now(); }, { passive: true, capture: true }); });
     document.addEventListener(H.answeredEvent, function(e){
       var d = (e && e.detail) || {}, ok = !!d.correct;
@@ -1533,14 +1587,24 @@
     }, 60000);
   }
   /* ---------- dialogs ---------- */
+  /* it says aria-modal, so it holds focus: in when it opens (its field or main button, else Close), Tab and Shift+Tab
+     round its own controls, and back to what opened it when it closes (d.close()) */
   function dialog(html, cls){
-    var d = document.createElement("div");
+    var d = document.createElement("div"), back = document.activeElement;
     d.className = "shpet shpet-dlg" + (cls ? " " + cls : "");
     d.innerHTML = '<div class="shpet-card" role="dialog" aria-modal="true">' + html + '</div>';
+    var h = d.querySelector("h3"); if (h) { h.id = "shpet-dlg-h"; d.firstChild.setAttribute("aria-labelledby", h.id); }
     document.body.appendChild(d);
-    d.addEventListener("keydown", function(e){ if (e.key === "Escape") d.remove(); });
-    d.addEventListener("click", function(e){ if (e.target === d || e.target.closest(".shpet-x")) d.remove(); });
-    setTimeout(function(){ var f = d.querySelector("input, .shpet-go"); if (f) try { f.focus(); } catch (e) {} }, 40);
+    d.close = function(){ d.remove(); try { if (back && back.isConnected && back.focus) back.focus(); } catch (e) {} };
+    d.addEventListener("keydown", function(e){
+      if (e.key === "Escape") { d.close(); return; }
+      if (e.key !== "Tab") return;
+      var f = [].filter.call(d.querySelectorAll("button, a[href], input"), function(x){ return !x.disabled && x.getClientRects().length; });
+      if (!f.length) return;
+      if (e.shiftKey ? document.activeElement === f[0] : document.activeElement === f[f.length - 1]) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    });
+    d.addEventListener("click", function(e){ if (e.target === d || e.target.closest(".shpet-x")) d.close(); });
+    setTimeout(function(){ var f = d.querySelector("input, .shpet-go") || d.querySelector(".shpet-x, button"); if (f) try { f.focus(); } catch (e) {} }, 40);
     return d;
   }
   /* feature events (widget/clicks.js, migration_v37) */
@@ -1565,7 +1629,7 @@
     d.addEventListener("click", function(e){
       var b = e.target.closest("[data-p]");
       if (b) { setPref(b.getAttribute("data-p")); d.querySelectorAll("[data-p]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); }); return; }
-      if (e.target.closest("[data-off]")) { d.remove(); setPref("off"); return; }
+      if (e.target.closest("[data-off]")) { d.close(); setPref("off"); return; }
     });
   }
   function setPref(v){
@@ -1600,5 +1664,8 @@
     else if (!b && ls("sh_pet_born") && M && M.sb && M.visitor && !ls("sh_pet_adopt_sent")) { ls("sh_pet_adopt_sent", "1"); award("pet-adopt", ls("sh_pet_born")); }
   }
 
-  window.shPet = { say: function(text, move, ms){ talk(text, move, ms); }, hp: function(){ return M.st && typeof M.st.hp === "number" ? M.st.hp : null; }, mount: mount, refresh: refresh, syncBadges: syncBadges, art: art, fit: fit, setOutfit: setOutfit, conditions: conditions, simulate: simulate, holidayId: holidayId, _jokes: JOKES };
+  window.shPet = { say: function(text, move, ms){ talk(text, move, ms); }, hp: function(){ return M.st && typeof M.st.hp === "number" ? M.st.hp : null; }, mount: mount, refresh: refresh, syncBadges: syncBadges, art: art, fit: fit, setOutfit: setOutfit, conditions: conditions, simulate: simulate, holidayId: holidayId, _jokes: JOKES,
+    /* the weekly pennant: where this week stands ({ week, n, goal, done, cls, pennants, pays, ends }); week(true) also asks
+       the server when what the device keeps is old */
+    week: function(ask){ if (ask) setTimeout(weekAsk, 2500); return weekNow(); } };
 })();

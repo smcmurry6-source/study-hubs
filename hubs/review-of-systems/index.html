@@ -26,7 +26,7 @@
 /* This hub's settings for the engine (widget/hub.js). Its content is in content/ (the JSON there is where it is edited;
    vault/how-to/build-a-hub.md); the words below are the hub's own. A review hub of many courses: core.json's groups
    are the courses and each lecture is one part of a course (vault/hubs/review-of-systems.md). No narration recordings
-   (core.json's "audio": "off", Sam, 2026-11-19: Listen reads in the device's voice), no figures and no arcade. */
+   (core.json's "audio": "off", Sam, 2026-11-19: Listen reads in the device's voice) and no arcade; its drawn figures came 2026-11-30. */
 window.SH_HUB = {
   hub: "review-of-systems",
   name: "Review of Systems",
@@ -48,6 +48,16 @@ window.SH_HUB = {
     onExam: "On the mocks"
   },
   notes: { onExam: "On the mocks" },
+  /* the hub is off while a mock is being taken, and anyone on it at the start is sent to the "closed" card (Sam,
+     2026-12-03: "turn the hub off at 8am and back on at noon. kick anyone off that is on it at 8am"; Mock 2 too: "Yea to both");
+     widget/hub.js. Ask Timmy is off for the same hours (migration_v109) */
+  closed: [
+    { from: "2026-12-03T08:00:00-06:00", to: "2026-12-03T12:00:00-06:00", why: "Mock Board 1" },
+    { from: "2026-12-10T08:00:00-06:00", to: "2026-12-10T12:00:00-06:00", why: "Mock Board 2" }
+  ],
+  /* the questions written like the practice session's (Sam, 2026-12-02: "Name the filter \"Alternate review questions\""):
+     each carries pq, and its src is "practice" */
+  bank: { only: [["pq", "Alternate review questions"]] },
   hints: {
     prof: "the professors",
     words: "What the professors stressed in their courses",

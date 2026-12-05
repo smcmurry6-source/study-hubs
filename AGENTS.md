@@ -23,7 +23,8 @@ Why and how: [vault/rules/repo-is-the-vault.md](vault/rules/repo-is-the-vault.md
 Don't read the big files whole. A hub's content is JSON in `hubs/<id>/content/` (a question or a lecture to a line),
 the engine that draws it is `widget/hub.js` and its parts, and an older hub is one large single-file
 `hubs/<id>/index.html`: grep for what you need.
-`DEPLOY_NOTES.md` is the change log: read its top entries and grep it for your hub or feature.
+`DEPLOY_NOTES.md` is the change log (the last week; older entries are in `DEPLOY_NOTES-<yyyy-mm>.md` next to it): read its
+top entries and grep all of them for your hub or feature (`grep -n "<hub>" DEPLOY_NOTES*.md`).
 
 ## 2. Doing a task
 
@@ -39,7 +40,7 @@ the engine that draws it is `widget/hub.js` and its parts, and an older hub is o
 - **Never push `main` and never force-push a shared branch.** Start a branch from a fresh `origin/main` (other agents
   push here too: fetch and rebase before you push), open a pull request into `main` (a draft is fine). When Sam says "merge", merge it; or Sam merges it.
   Claude Code cloud sessions push their own `claude/...` branch.
-- **Boards hub work** (INBDE + ADEX) is the exception: it lives on the `claude/boards-hub` branch with its own briefs
+- **Boards hub work** (the INBDE) is the exception: it lives on the `claude/boards-hub` branch with its own briefs
   under `docs/boards/` there. Branch from it and open the PR into it. Its rules: [vault/hubs/boards.md](vault/hubs/boards.md).
 - **Before the PR:** `node tools/ci/syntax.js` and `node tools/ci/vault.js`; `node tools/ci/smoke.js` too if you have
   Playwright (CI runs them on every PR, with the secrets, database-permission and preview-safety checks). Details:
@@ -76,5 +77,4 @@ Knowledge left only in your chat or memory is lost to the next agent.
 - **Ship it now:** never hold a change until after an exam ([ship-it-now](vault/rules/ship-it-now.md)).
 - Shared features go in `widget/`, never patched into one hub. A hub's content is edited in `hubs/<id>/content/`, then
   `node tools/hub-next/build.mjs`; after a merge that changed questions, load the hub's answer keys
-  ([build-a-hub](vault/how-to/build-a-hub.md)). In an old single-file hub, keep `window.SH_EXPORT = {` as the last
-  statement of its script (the CI lint hooks in there).
+  ([build-a-hub](vault/how-to/build-a-hub.md)).

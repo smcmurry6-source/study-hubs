@@ -504,6 +504,21 @@ table.data.tm-table td.lbl{white-space:nowrap;}
   var SB_URL = "https://thytmzsgymydbzcqdnix.supabase.co";
   var SB_KEY = "sb_publishable_6s_2KEdBVkEfEZH3qn8ouw_w7b8WcMS";
   var supabase = window.supabase.createClient(SB_URL, SB_KEY);
+  /* the analytics database, study-hubs-2 (2026-12-01; vault/reference/analytics-database.md): clicks and feature events live
+     there, read with the same admin secret (its admin_keys holds the secret's sha256, never the secret). Plain requests,
+     outside the class database's lane: nothing there for them to queue behind. Same shapes as rpc() below. */
+  var AN_URL = "https://cvqlahxphvexsjrrygjm.supabase.co";
+  var AN_KEY = "sb_publishable_R_TUtbycqGxrzI8XG2zu2g_JHkbd85F";
+  function anRpc(fn, args){
+    return fetch(AN_URL + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: AN_KEY, "Content-Type": "application/json" }, body: JSON.stringify(args || {}) })
+      .then(function(r){
+        return r.text().then(function(t){
+          var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+          if (!r.ok) return { error: j && j.message ? j : { message: "the analytics database answered " + r.status, code: String(r.status) } };
+          return { data: j == null ? [] : j };
+        });
+      }, function(e){ return { error: { message: "couldn’t reach the analytics database: " + String((e && e.message) || e) } }; });
+  }
   var SESSION_KEY = "sh_admin_secret";
   var PREF_KEY = "sh_admin_prefs";
 
@@ -670,8 +685,8 @@ table.data.tm-table td.lbl{white-space:nowrap;}
     nukeRecent:  { f: function(){ return rpc("get_nuke_recent", { p_secret: secret, p_limit: 10 }); } },
     nukeUnlocks: { r: 1, f: function(d){ return rpc("get_nuke_unlocks", { p_secret: secret, p_days: d }); } },
     reports:     { f: function(){ return reportsRpc().then(function(r){ return r && r.error ? { error: r.error } : { data: (r && r.data) || [] }; }, function(e){ return { error: e }; }); } },
-    clicks:      { r: 1, ahead: function(d){ return "clicks:" + d; }, f: function(d){ return rpc("get_click_summary", { p_secret: secret, p_days: d }); } },
-    features:    { r: 1, ahead: function(d){ return "features:" + d; }, f: function(d){ return rpc("get_feature_events", { p_secret: secret, p_days: d }); } },
+    clicks:      { r: 1, f: function(d){ return anRpc("get_click_summary", { p_secret: secret, p_days: d }); } },      /* the analytics database */
+    features:    { r: 1, f: function(d){ return anRpc("get_feature_events", { p_secret: secret, p_days: d }); } },
     searches:    { r: 1, f: function(d){ return rpc("get_search_terms", { p_secret: secret, p_days: d }); } },
     surveys:     { f: function(){ return rpc("get_survey_results", { p_secret: secret }); } },
     debriefs:    { ahead: function(){ return "debriefs"; }, f: function(){ return rpc("get_exam_debriefs", { p_secret: secret }); } },
@@ -714,13 +729,14 @@ table.data.tm-table td.lbl{white-space:nowrap;}
   function viewAt(t){ return (VIEWS[t].needs || []).reduce(function(m, k){ return data[k] && data[k].at ? Math.min(m, data[k].at) : m; }, Infinity); }
 
   /* ---------- the heavy reads, worked out ahead (migration_v83; vault/reference/admin-operations.md) ----------
-     The visitor totals, check-ins, clicks and features, Insights' three reads and question health come from a small table
+     The visitor totals, check-ins, Insights' three reads and question health come from a small table
      the database fills by itself (sh_admin_cache_tick, every minute): a read this page used in the last 2 hours is worked
      out again every 15 minutes, or every hour while 20 or more people are studying, and every read used in the last week
      once a night. get_admin_cache_status says when each was worked out (the view's "Updated" time) and whether a newer one
      is on its way: new arguments (a question edited since, new exam dates) or Refresh, which asks for new ones. The page
      then looks again every 30 seconds, for up to 10 minutes, and redraws the view when they've come. Until the database
-     has v83 there is no status, and every read is worked out when it's asked, as before.
+     has v83 there is no status, and every read is worked out when it's asked, as before. Clicks and features (and Insights'
+     features) are read live from the analytics database since 2026-12-01 (anRpc above): nothing else runs there.
      A read the table doesn't have yet (a hub's first Question health, a read unused for 30 days) isn't worked out while the
      page waits (v90: it could take longer than a visitor's 3 s and fail): the database keeps an empty row for the job and
      says "pending", the read returns {pending: true} (or no rows), and the view says "Being worked out" until it has come. */
@@ -1841,6 +1857,8 @@ table.data.tm-table td.lbl{white-space:nowrap;}
       var q = pick && byId[pick.qid], question = q && q.text ? { text: q.text, answer: q.answer } : null;
       recapCanvas = document.createElement("canvas");
       var footnote = String(R.first_day) < "2026-09-25" ? "Time before Sep 25 counts at most 3 hours per sitting, so tabs left open don't inflate it." : "";
+      /* migration_v101: days past the school year are daily totals with no person in them */
+      if (R.collapsed_through) footnote = "Days through " + String(R.collapsed_through) + " are kept as totals: the hours of the day and the awards count only later days.";
       recapBuilt = { hub: hub, R: R, title: $("#rcTitle").value, color: HUB_COLOR[hub], names: $("#rcNames").checked, question: question, footnote: footnote };
       window.shRecap.draw(recapCanvas, R, { title: recapBuilt.title, color: recapBuilt.color, names: recapBuilt.names, question: question, footnote: footnote });
       recapCanvas.setAttribute("role", "img"); recapCanvas.setAttribute("aria-label", "Recap image for " + $("#rcTitle").value);
@@ -1892,17 +1910,22 @@ table.data.tm-table td.lbl{white-space:nowrap;}
     if (!quiet) { el.innerHTML = empty("Loading…"); insights = { pending: true }; }
     /* each takes ~1-2 s warm; they run one after another in the page's lane (rpc), and one the database stopped for time
        is tried once more after a pause (onceMore), never right away */
+    /* the features and the click and event checks from the analytics database (study-hubs-2), at the same time */
+    var an = Promise.all([anRpc("get_insights_features", { p_secret: secret }), anRpc("get_data_quality", { p_secret: secret })]);
     return loadDash().then(function(){
       return Promise.all([
         rpc("get_insights", { p_secret: secret, p_exams: examMap() }),
         rpc("get_insight_retries", { p_secret: secret }),
-        rpc("get_data_quality", { p_secret: secret })
+        rpc("get_data_quality", { p_secret: secret }),
+        an
       ]);
     }).then(function(r){
+      var af = r[3][0], aq = r[3][1];
+      if (r[0] && r[0].data && af && !af.error) r[0].data.features = af.data || [];
       /* worked out ahead: "Updated" is when the oldest of the three was worked out */
       return aheadRead().then(function(){
         var at = ["insights", "retries", "quality"].reduce(function(m, k){ var x = aheadAt(k); return x ? Math.min(m, x) : m; }, Infinity);
-        insights = { main: r[0], retries: r[1], quality: r[2], at: isFinite(at) ? at : Date.now() };
+        insights = { main: r[0], retries: r[1], quality: r[2], an: aq, anFeatures: af, at: isFinite(at) ? at : Date.now() };
         if (state.tab === "insights") { renderInsights(); aheadWatch("insights", function(){ loadInsights(true); }); }
       });
     });
@@ -1946,7 +1969,9 @@ table.data.tm-table td.lbl{white-space:nowrap;}
       if (fa) F.activation.push(name + " " + act + "%"); if (fb) F.bounce.push(name + " " + bounce + "%"); if (fr) F.returning.push(name + " " + ret + "%");
       if (fc) F.cram.push(name + " " + h.last3_pct + "%"); if (fd) F.depth.push(name + " " + h.median_answers);
       var ex = h.exam ? "exam " + esc(h.exam) : "";
-      return '<tr><td class="lbl">' + hubName(h.hub) + '<span class="sub2">' + ex + (h.first_day ? " · " + esc(h.first_day) + " to " + esc(h.last_day) : "") + '</span></td>' +
+      /* migration_v101: a hub whose oldest days are past the school year reads its per-person numbers from the card the nightly job kept */
+      var kept = h.per_person_kept_on ? " · per person as of " + esc(h.per_person_kept_on) : "";
+      return '<tr><td class="lbl">' + hubName(h.hub) + '<span class="sub2">' + ex + (h.first_day ? " · " + esc(h.first_day) + " to " + esc(h.last_day) : "") + kept + '</span></td>' +
         nCell(fmtNum(p)) + nCell(act == null ? null : act + "%", fa, fmtNum(h.answerers)) + nCell(bounce == null ? null : bounce + "%", fb) +
         nCell(ret == null ? null : ret + "%", fr) + nCell(fmtMin(h.median_mins), false, "p90 " + fmtMin(h.p90_mins)) +
         nCell(h.median_answers == null ? null : fmtNum(h.median_answers), fd) + nCell(h.last3_pct == null ? null : h.last3_pct + "%", fc) +
@@ -2089,6 +2114,11 @@ table.data.tm-table td.lbl{white-space:nowrap;}
     var q = insights.quality, R = INSIGHT_RULES;
     if (!q || q.error || !q.data) return card("Data quality", "", errBox("Couldn’t load the checks", (q && q.error) || { message: "no data" }, "migration_v49"));
     var d = q.data, rows = [], now = new Date();
+    /* clicks and feature events are on the analytics database: its last writes, test rows and event families in place of
+       the class database's (empty since the move, migration_v108) */
+    var aq = insights.an, ad = aq && !aq.error && aq.data;
+    if (ad) d = Object.assign({}, d, { last_write: Object.assign({}, d.last_write, ad.last_write || {}),
+      test_rows: Object.assign({}, d.test_rows, ad.test_rows || {}), event_families: ad.event_families || [] });
     function row(check, finding, status, action){ rows.push('<tr><td class="lbl">' + check + '</td><td>' + finding + '</td><td><span class="pill ' + status + '">' + (status === "flag" ? "act" : status === "ok" ? "ok" : "note") + '</span></td><td>' + action + '</td></tr>'); }
     function daysAgo(t){ if (!t) return null; var x = new Date(String(t).length === 10 ? t + "T12:00:00" : t); return Math.floor((now - x) / 86400000); }
     var lw = d.last_write || {}, pingAge = daysAgo(lw.activity_pings);
@@ -2135,6 +2165,13 @@ table.data.tm-table td.lbl{white-space:nowrap;}
       '<span class="sub2">Schedule: ' + sched + (runs.length > 1 ? " · " + runs.length + " runs logged" : "") + '</span>', retLate ? "flag" : "ok",
       retLate ? (!rt.schedule ? "The retention job is missing: run the last step of <code>migration_v74.sql</code> again, or <code>select sh_retention_run(true);</code> by hand." :
         "The retention job hasn’t run " + (nightly ? "for two nights" : "for over a week") + ": check <code>cron.job_run_details</code>, then <code>select sh_retention_run(true);</code> by hand.") : "What’s kept and for how long: <code>vault/reference/analytics-retention.md</code>.");
+    // the analytics database (study-hubs-2): reachable, its size and its own nightly job
+    var art = ad && ad.retention, aAge = art ? daysAgo(art.ran_at) : null, anFail = !ad || (insights.anFeatures && insights.anFeatures.error);
+    row("Analytics database (study-hubs-2)", anFail ? "couldn’t read it: " + esc(String(((aq && aq.error) || (insights.anFeatures && insights.anFeatures.error) || {}).message || "no data")) :
+        fmtNum(ad.database_mb) + " MB of 500; its nightly job " + (art ? "ran " + (aAge === 0 ? "today" : aAge + " days ago") + ": " + retCounts(art.counts) : "hasn’t run yet"),
+      anFail || (art && aAge > 2) ? "flag" : "ok",
+      anFail ? "Clicks and features come from it: check its project is up (Supabase dashboard) and that its <code>admin_keys</code> has this secret’s hash (<code>vault/reference/analytics-database.md</code>)." :
+        "Clicks and feature events: <code>vault/reference/analytics-database.md</code>.");
     var st = d.storage || {}, tables = st.tables || [];
     function per(name, field){ var t = tables.filter(function(x){ return x.table === name; })[0]; return t && t.rows ? t.mb / t.rows : 0; }
     // growth: from the database size the last two retention runs logged when there are two, else from last week's writes

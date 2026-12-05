@@ -221,7 +221,9 @@ function build(opt) {
   for (const u of pubUnits) {
     if (!taught.has(u.id) || !notesByUnit[u.id]) continue;
     // Core is the engine's Plain English level and Deep dive its As taught (the hub labels them: T-08); Core alone is both
-    if (u.deep) { full[u.id] = u.deep.trim(); plain[u.id] = u.core.trim(); } else full[u.id] = u.core.trim();
+    // the old app's "Practice this section" buttons come out: the engine draws its own on a section a question's sec names (T-08)
+    const html = t => t.replace(/[ \t]*<button class="practice" data-practice="[^"]*">[^<]*<\/button>\n?/g, '').trim();
+    if (u.deep) { full[u.id] = html(u.deep); plain[u.id] = html(u.core); } else full[u.id] = html(u.core);
   }
   // the public part of each cited fact (items' refs and the notes' data-ref): facts, each fact id's sources, and sources,
   // each source's name, publisher, link and date. The claims and the quotes stay in src/boards/facts/ (T-11 draws the
@@ -245,9 +247,13 @@ function build(opt) {
   const nMock = Object.values(blueprint).reduce((a, b) => a + b, 0);
   const core = {
     hub: config.HUB, title: config.TITLE, stateKey: config.STATE_KEY, audio: 'off',
+    // High yield off (Sam, 2026-11-21: no High Likelihood for now; T-08) and the INBDE's own item format (Sam, 2026-12-05:
+    // 3 to 5 options, one best answer; tools/ci/smoke.js inbdeProblems() fails anything else and skips the special formats)
+    // likelyTopics stays an empty list: the smoke test wants the field, and skips each lecture's topics when hy is false
+    hy: false, itemStyle: 'inbde', likelyTopics: [],
     exams: [{ id: 'inbde', label: 'INBDE' }], examNote: config.EXAM_NOTE,
     groups: (config.GROUPS || []).map(g => pick(g, ['id', 'title', 'code'])),
-    lectures, likelyTopics: [], cases,
+    lectures, cases,
     mock: { blueprint, limit: nMock * ((config.MOCK || {}).standaloneSec || 63),
       blocks: { standalone: { sec: (config.MOCK || {}).standaloneSec }, cases: { sec: (config.MOCK || {}).caseSec } } },
     srcLabel: { ref: 'Board fact' },

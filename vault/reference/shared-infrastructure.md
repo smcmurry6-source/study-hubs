@@ -16,25 +16,33 @@ tags: [widget, supabase]
   which is what the widget reads for search and "toughest questions". A hub with review-only questions (questions it keeps for
   review but leaves out of its totals) adds `uncounted()`, returning `{ n, right }` (how many, how many right on the
   latest try), and `widget/ranks.js` takes them off both sides of the mastery medal (Heme & Endo Exam 2's Exam 1
-  Refresher, 2026-11-06).
+  Refresher, 2026-11-06). A hub on the engine opens the widget's panels with `window.shWidgetPanel("search" | "stats" | "suggest")`
+  and Report with `window.shOpenFlag()`; opening Class stats sends `sh:stats-open`, on which `widget/ranks-hub.js` reads
+  the rank again. What v3.js drew only for the old single-file pages (the launcher, the name badge, the inbox ribbon, the
+  old Settings panel, the Daily Drill dialog, the top bar and its fitter, the lecture pager, the class picks' paint) came
+  out on 2026-11-25; the Daily Drill is a set of the Question Bank (`#questions/drill`), picked by `widget/drill.js`.
 - **The dashboard and the hubs on the engine load the widget from bundles** (2026-11-13): `widget/rest.bundle.js`
   and, on a hub, `widget/hub-rest.bundle.js` hold the files above, built from them by `node tools/bundle/build.mjs`
   ([bundles](bundles.md)). `widgetFile()` in `widget/v3.js` is the one place v3.js loads its other files: it runs a
   file from the page's bundle (`window.SH_BUNDLE`) when there is one and adds the file's own `<script>` otherwise, which
   is what an old single-file hub's page does. **After changing a widget file that is in `tools/bundle/bundles.json`, rebuild and
   commit the bundles** (CI fails on a stale one).
-- **The game layer's switch** (the redesign, live since its release): a page whose `v3.js` tag has
-  `data-game="v2"` (the engine writes it; no old single-file hub has it) uses migration_v54's functions:
-  the v2 bootstrap, one `record_answer_v2` per answer in place of today's four or five calls, mock sessions, and
-  `window.shGame` for the engine. Without the attribute v3.js works exactly as it did before the release, which
-  is what the old hub pages get. `widget/ranks.js` and `widget/rankup.js` draw a rank past the Handpiece only for a v2 profile (`journey`
+- **The game layer** (the redesign, live since its release): every page uses migration_v54's functions: the v2 bootstrap,
+  one `record_answer_v2` per answer in place of the four or five calls from before, mock sessions, and `window.shGame` for
+  the engine. Since 2026-11-21 (#523) nothing falls back to the functions from before it (`get_widget_bootstrap`,
+  `get_rank_profile`, `get_trophy_stats`, `submit_survey`, `submit_exam_debrief`): a missing `_v2` call fails instead.
+  `widget/hub.js` still writes `data-game="v2"` on the tag; `widget/v3.js` no longer reads it. The old functions stay in
+  the database (`tools/release/xp.js` tests them). `widget/ranks.js` and `widget/rankup.js` draw a rank past the Handpiece only for a v2 profile (`journey`
   set); `shRanks.art()` without a shape is byte for byte what it was. How it fits together:
   [game-server](game-server.md) and [the journeys](../tasks/done/2026-11-06-redesign-progression-journeys.md).
 - **The trophy case and the cards on the redesign** (phase 4 session 6): `widget/ranks.js` and `widget/rankup.js` hold
   27 trophies (the journeys and Bowling in), the cards' look and `shRanks.trophyCase()`, which fetches
   `widget/trophies.js` + `.css` and `widget/hub-art/trophies.js` on first use. Until 2026-11-20 this was gated on the `shx`
   class (`NEW`) so the old single-file hub pages kept the old cards and 23 trophies; with those pages down, the gates
-  came out (CSS selectors that start `html.shx` still match, since every page sets it). **Full Arch is retired on every
+  came out, and on 2026-11-20 the stylesheets' `html.shx` prefix became `:root`. **Keep that prefix:** it gives the
+  design system's rules the weight to win over the shared widget's own styles (`widget/v3.css`, the CSS `pet.js`,
+  `ranks.js` and `replies.js` write); stripped bare, the rank name lost its metal, Timmy's bubble and the pin buttons
+  restyled. Pages still set the `shx` class: the preview's pill (`tools/preview/runtime/preview.js`) and the figure builds' styles select `html.shx` (until 2026-11-21 `widget/eggs.js` read it too, for a font only an old single-file page lacked). **Full Arch is retired on every
   page** (the release): the chart and its switch are gone from `widget/eggs.js`, and someone who won it keeps it as a
   retired trophy. ([the task](../tasks/done/2026-11-12-redesign-trophy-case-and-cards.md))
 - **Everyone has Timmy** (the release): `widget/pet.js` has no adoption, introduction or holiday outfits any more. He is
@@ -51,9 +59,13 @@ tags: [widget, supabase]
   every short message on the dashboard and a hub (a tip, "still loading", "couldn't open", a sync, a streak cheer, an
   achievement, Focus mode, "a newer version is live") is a sticker in the reward card's family, its styles `.hx-toast` in
   `widget/hub.css`. It runs first in `hub.bundle.js` and `dash.bundle.js`; `hub.js`'s and `dash.js`'s `toast()` call it,
-  and `widget/v3.js` (the streak cheer, Welcome back, the update notice) and `widget/pet.js` use it when it's there (an
-  old page without it keeps the dark pill). **A new message calls it with a kind** (the list is at the top of the file);
+  and `widget/v3.js` (the streak cheer, Welcome back, the update notice) goes through it only (its dark pill and update
+  banner for a page without it came out on 2026-11-25), and `widget/pet.js` uses it when it's there. **A new message calls it with a kind** (the list is at the top of the file);
   what pays XP or crowns goes on the gold reward card (`widget/prize.js`) instead ([decisions](../decisions.md)).
+- **`widget/teeth.js`** (`window.SH_TEETH`; `require()` in Node): the tooth library (Patient Box v2, 2026-11-20): Wheeler's
+  sizes and outlines and one catalogue entry for each of the 32 teeth. The case kit reads it and the figure builds import it
+  (the arcade's Stage & Grade, Pocket Showdown and Cross-Section tiles), so a drawn tooth and a case's agree. A hub loads it
+  before `cases.js`; `widget/journeys.js` fetches it for the ModuPro hand-off's typodont (2026-11-24).
 - **`widget/cases.js` + `widget/cases.css`** (`window.shCases`): the dental case kit. A Patient Box question in any
   hub names a case (`pcase`) in that hub's `PCASES`, and the kit draws its periodontal chart, periapical radiograph
   and buccal view from the case's numbers, works out the diagnosis from them and validates that every number is
@@ -109,7 +121,8 @@ tags: [widget, supabase]
   doubling to 5 minutes), in which answers go one at a time and the analytics wait; a new caller of the database that
   isn't something the student did on purpose should check `shDb.busy()` too. An answer still waiting when the page is hidden
   or closed is kept on the device (`sh_answers_kept:<hub>`, up to 3 days) and sent by the hub's next page with the same
-  request id, so it records and pays once (2026-11-19). A mock's or a game's answer joins that line once its three quick tries
+  request id, so it records and pays once (2026-11-19). A mock's or a game's answers go six at a time, not all at once
+  (2026-12-01, BUG-207), and one joins that line once its three quick tries
   fail, and the session's finish waits behind it in the line (kept with it), so the server scores the mock with every answer in.
   **The database is small** (the Free plan's Nano size: a shared CPU and up to 0.5 GB of memory, of which Postgres's own
   cache, `shared_buffers`, takes 224 MB; 60 connections; earlier notes said 1 GB, which is the paid Micro), and every student's answer is saved
@@ -131,6 +144,11 @@ tags: [widget, supabase]
   minutes while the page is in use, hourly while the class is busy, one read a minute; `migration_v83.sql`)
   ([admin-operations](admin-operations.md)), and `widget/v3.js` holds a failed answer and sends it again with the same
   request id (the quiet spell above). What's still to do: [the task](../tasks/done/2026-11-18-database-load.md).
+- **The analytics database, study-hubs-2** (`cvqlahxphvexsjrrygjm`, a second free Supabase project, since 2026-12-01): the
+  clicks and feature events (`ui_clicks`, `ui_click_reach`, `feature_events` and their daily totals), which only the admin page
+  and the lessons audit read, so they cost the class's database nothing. `widget/v3.js` and `widget/dash.js` send them there
+  (`AN_URL`, with its own back-off, outside the quiet spell); the admin page reads them there (`anRpc`); its schema is
+  `supabase/analytics/migration_a<N>.sql`. How it fits, its keys and the one-time move: [analytics-database](analytics-database.md).
 - **GitHub Pages deploy** — `github.com/smcmurry6-source/study-hubs`, branch
   `main`, served at `smcmurry6-source.github.io/study-hubs/`. Deploy via the
   GitHub Git Data API (blob → tree → commit → ref update); a GitHub PAT is
@@ -154,6 +172,12 @@ tags: [widget, supabase]
   The mp3s are nearly all of it, 100-180 MB a hub, so an archived hub's narration and Timmy Time come off the site
   ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md); 958 → 589 MB on 2026-11-12).
   `node tools/ci/size.js` (in "Check hubs") prints the size, warns from 750 MB and fails from 900 MB.
+- **The audio site** (since 2026-12-01): the hubs' narration and Timmy Time play from the Pages site of a second repo,
+  [smcmurry6-source/study-hubs-audio](https://github.com/smcmurry6-source/study-hubs-audio)
+  (`https://smcmurry6-source.github.io/study-hubs-audio/`, the same origin as the hubs). Its `audio` branch is always one
+  commit with no parent, rewritten by its Publish workflow, so its history never grows; Publish also takes an archived
+  hub's folder off and refuses a site over 950 MB. A hub's `content/audio.json` names its recordings by their content's
+  hash, and the build offers the page only those spoken from today's text: [publish-recordings](../how-to/publish-recordings.md).
 - **Kokoro model files** — re-hosted as release `kokoro-model-v1.0` on this repo
   (`kokoro-v1.0.onnx`, `voices-v1.0.bin`), because Claude Code cloud sessions can
   only download release files from repos attached to the session.

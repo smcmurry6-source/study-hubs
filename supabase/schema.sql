@@ -13293,3 +13293,5942 @@ begin
 end;
 $$;
 revoke all on function public.sh_wallet(text) from public, anon, authenticated;
+
+-- ====================================================================== migration_v92.sql
+-- (applied live on 2026-11-20 at about 6:45 pm Central, through the connector in one call, md5-checked before and after, PR #514)
+-- v92 (2026-11-20): more ways to earn Shiny Gold Crowns. Seven new prizes, each one xp_awards row with a key that pays once,
+-- paying as many crowns as XP (sh_is_prize), never boosted; the amounts are in sh_prizes() (widget/v3.js's PRIZES says the same).
+-- Sam, 2026-11-17: "im open to other ways too"; 2026-11-20: "yes want more ways to earn crowns", then, to the list with each
+-- amount in study days (a median study day earned about 950 crowns over 11-19 and 11-20): "Yes and backpay".
+--
+--   fairy      250  the first Tooth Fairy caught                    key 'fairy'                record_fairy, claim_fairy_v2
+--   goldfairy  500  the first Golden Tooth Fairy caught (the rare)  key 'goldfairy'            claim_fairy_v2 (p_gold)
+--   probe      300  a Golden Probe won (first in the class that day) key 'probe:<hub>:<day>'  claim_golden_probe(_v2)
+--   perfect    750  a perfect mock: 20+ questions, every one right   key 'perfect:<hub>'        sh_session_finish
+--   misses     100  yesterday's misses (3+) all answered right today key 'misses:<hub>:<day>'   claim_misses_v2
+--   idea       500  an idea of yours marked shipped on the idea board key 'idea:<id>'           admin_set_idea
+--   back       200  the first answer after 7+ days without studying  key 'back:<day>'           sh_streak_step
+--
+-- The src of each is its own kind (xp_awards_src_check, sh_is_prize). The Tooth Fairy is caught on the page, so only the first
+-- catch pays (a catch every minute can't be farmed); a Golden Tooth Fairy's catch is kept with qid 'gold' in egg_events so
+-- the next one is known. The Golden Probe is the class's one winner per hub per day, so each win pays.
+--
+-- Back pay (Sam, "Yes and backpay"), section 4, paid to the primary id of a linked device: the first fairy catch of everyone
+-- who caught one, every Golden Probe ever won, and each hub's first perfect mock (mock_scores, 20+ questions, all right). Not
+-- the Golden Tooth Fairy (egg_events never kept which catches were golden), nor a day back after a week, nor yesterday's misses
+-- (no clean record of either), nor ideas (none of the shipped ones has a student author). The keys are the ones the live
+-- functions use, so nothing pays twice. The back pay is XP too, like v68's for reports and medals, so it can move a rank.
+--
+-- Applying it: function replacements, the src check (not valid, as v75's), and about 130 award rows: a few seconds. Apply
+-- when the class is quiet (1 to 5 am Central) or at any quiet hour; one call through the connector.
+
+set local lock_timeout = '3s';
+
+-- ====================================================================== 1. the kinds and the amounts
+alter table public.xp_awards drop constraint if exists xp_awards_src_check;
+alter table public.xp_awards add constraint xp_awards_src_check
+  check (src in ('answer', 'goal20', 'fix', 'mock', 'medal', 'pod-min', 'pod-done', 'arcade', 'report', 'card', 'survey', 'checkin',
+                 'name', 'ring', 'boss', 'streak', 'row', 'nuke', 'alltime', 'notes', 'trophy', 'visit', 'game', 'record', 'restore',
+                 'collection', 'fairy', 'goldfairy', 'probe', 'perfect', 'misses', 'idea', 'back'))
+  not valid;
+
+-- the kinds whose XP pays as many crowns (migration_v76's list, and v92's seven)
+create or replace function public.sh_is_prize(p_src text)
+returns boolean language plpgsql immutable set search_path = public as $$
+begin
+  return p_src in ('survey', 'checkin', 'report', 'medal', 'pod-done', 'name', 'ring', 'boss', 'streak', 'row', 'nuke', 'alltime',
+                   'notes', 'trophy', 'visit', 'game', 'record', 'collection', 'fairy', 'goldfairy', 'probe', 'perfect', 'misses', 'idea', 'back');
+end;
+$$;
+
+-- what every prize pays, for the page (migration_v89's table, and v92's seven; widget/v3.js's PRIZES says the same)
+create or replace function public.sh_prizes()
+returns jsonb language sql immutable set search_path = public as $$
+  select jsonb_build_object('name', 500, 'ring', 5, 'boss', 500, 'nuke', 10000, 'alltime', 20000, 'notes', 50, 'trophy', 200,
+    'visit', 50, 'game', 100, 'pb', 50, 'top', 250, 'report', 100, 'collection', 1000, 'dark', 5000, 'modupro', 20000, 'loupes', 30000,
+    'fairy', 250, 'goldfairy', 500, 'probe', 300, 'perfect', 750, 'misses', 100, 'idea', 500, 'back', 200,
+    'streak', jsonb_build_array(jsonb_build_array(3, 100), jsonb_build_array(7, 300), jsonb_build_array(14, 700),
+      jsonb_build_array(30, 1500), jsonb_build_array(60, 3000), jsonb_build_array(100, 5000)),
+    'row', jsonb_build_array(jsonb_build_array(10, 25), jsonb_build_array(25, 100), jsonb_build_array(50, 250)),
+    'medal', jsonb_build_array(250, 500, 750, 1000));
+$$;
+revoke all on function public.sh_prizes() from public;
+grant execute on function public.sh_prizes() to anon, authenticated;
+
+-- ====================================================================== 2. the easter eggs
+-- the Tooth Fairy: one catch a minute at most (as v13), kept with qid 'gold' for a Golden one; the first catch pays `fairy`,
+-- the first Golden one `goldfairy`. Returns the catches so far and what it paid.
+create or replace function public.sh_fairy(p_hub text, p_visitor text, p_gold boolean)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare paid int := 0; caught boolean := false; n int;
+begin
+  perform pg_advisory_xact_lock(hashtext('xp|' || p_visitor));
+  if not exists (select 1 from egg_events where kind = 'fairy' and visitor_id = p_visitor and created_at > now() - interval '1 minute') then
+    insert into egg_events (kind, hub, visitor_id, qid) values ('fairy', coalesce(p_hub, ''), p_visitor, case when coalesce(p_gold, false) then 'gold' end);
+    caught := true;
+  end if;
+  if caught then
+    paid := sh_award(p_visitor, 'fairy', 'fairy', coalesce(p_hub, ''), (sh_prizes()->>'fairy')::int, 1, clock_timestamp());
+    if coalesce(p_gold, false) then
+      paid := paid + sh_award(p_visitor, 'goldfairy', 'goldfairy', coalesce(p_hub, ''), (sh_prizes()->>'goldfairy')::int, 1, clock_timestamp());
+    end if;
+  end if;
+  select count(*)::int into n from egg_events where kind = 'fairy' and visitor_id = p_visitor;
+  return jsonb_build_object('n', n, 'paid', paid);
+end;
+$$;
+revoke all on function public.sh_fairy(text, text, boolean) from public, anon, authenticated;
+
+-- v13's call, as a cached page sends it: the same count, and now the first catch pays
+create or replace function public.record_fairy(p_hub text, p_visitor text)
+returns integer language plpgsql security definer set search_path = public as $$
+begin
+  if p_visitor is null or length(trim(p_visitor)) = 0 or length(p_visitor) > 80 then return 0; end if;
+  return (sh_fairy(p_hub, p_visitor, false)->>'n')::int;
+end;
+$$;
+
+-- the page's call since v92: says whether she was the Golden one, and answers like every prize call (sh_prize_reply) with `n`
+create or replace function public.claim_fairy_v2(p_hub text, p_visitor text, p_gold boolean)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare r jsonb;
+begin
+  if p_visitor is null or length(p_visitor) not between 1 and 80 then return jsonb_build_object('ok', false, 'error', 'bad'); end if;
+  r := sh_fairy(p_hub, p_visitor, p_gold);
+  return sh_prize_reply(p_visitor, case when coalesce(p_gold, false) then 'goldfairy' else 'fairy' end, (r->>'paid')::int,
+    jsonb_build_object('n', (r->>'n')::int));
+end;
+$$;
+revoke all on function public.claim_fairy_v2(text, text, boolean) from public;
+grant execute on function public.claim_fairy_v2(text, text, boolean) to anon, authenticated;
+
+-- the Golden Probe: true only for the day's first claim on that hub (v13), which now pays `probe:<hub>:<day>`
+create or replace function public.sh_golden_probe(p_hub text, p_visitor text, p_qid text)
+returns integer language plpgsql security definer set search_path = public as $$
+declare dd date := (now() at time zone 'America/Chicago')::date;
+begin
+  perform pg_advisory_xact_lock(hashtext('xp|' || p_visitor));
+  insert into egg_events (kind, hub, visitor_id, qid, day) values ('golden', p_hub, p_visitor, p_qid, dd)
+  on conflict do nothing;
+  if not found then return -1; end if;
+  return sh_award(p_visitor, 'probe:' || p_hub || ':' || dd, 'probe', p_hub, (sh_prizes()->>'probe')::int, 1, clock_timestamp());
+end;
+$$;
+revoke all on function public.sh_golden_probe(text, text, text) from public, anon, authenticated;
+
+create or replace function public.claim_golden_probe(p_hub text, p_visitor text, p_qid text)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if p_visitor is null or length(trim(p_visitor)) = 0 or length(p_visitor) > 80 or p_hub is null then return false; end if;
+  return sh_golden_probe(p_hub, p_visitor, p_qid) >= 0;
+end;
+$$;
+
+-- the page's call since v92: `first` says whether this was the day's first claim, the rest as every prize call
+create or replace function public.claim_golden_probe_v2(p_hub text, p_visitor text, p_qid text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare paid int;
+begin
+  if p_visitor is null or length(p_visitor) not between 1 and 80 or p_hub is null or p_hub !~ '^[a-z0-9][a-z0-9-]{0,39}$' then
+    return jsonb_build_object('ok', false, 'error', 'bad'); end if;
+  paid := sh_golden_probe(p_hub, p_visitor, p_qid);
+  return sh_prize_reply(p_visitor, 'probe', greatest(paid, 0), jsonb_build_object('first', paid >= 0));
+end;
+$$;
+revoke all on function public.claim_golden_probe_v2(text, text, text) from public;
+grant execute on function public.claim_golden_probe_v2(text, text, text) to anon, authenticated;
+
+-- ====================================================================== 3. study prizes
+-- yesterday's misses all right: the questions whose latest answer before today came yesterday (Central) and was wrong, at
+-- least 3 of them in the hub, each answered right today. The page asks when it has seen every one right in Yesterday's
+-- misses; `left` says how many are still to do (an answer still on its way, say).
+create or replace function public.claim_misses_v2(p_visitor text, p_hub text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare dd date := (now() at time zone 'America/Chicago')::date; t0 timestamptz; n int; left_n int; paid int := 0;
+begin
+  if p_visitor is null or length(p_visitor) not between 1 and 80 or p_hub is null or p_hub !~ '^[a-z0-9][a-z0-9-]{0,39}$' then
+    return jsonb_build_object('ok', false, 'error', 'bad'); end if;
+  perform pg_advisory_xact_lock(hashtext('xp|' || p_visitor));
+  t0 := dd::timestamp at time zone 'America/Chicago';
+  select count(*), count(*) filter (where not exists (select 1 from personal_answers b where b.visitor_id = p_visitor and b.hub = p_hub
+      and b.qid = m.qid and b.correct and b.answered_at >= t0))
+    into n, left_n
+    from (select distinct on (a.qid) a.qid, a.correct, a.answered_at from personal_answers a
+          where a.visitor_id = p_visitor and a.hub = p_hub and a.answered_at < t0 and a.answered_at >= t0 - interval '2 days'
+          order by a.qid, a.answered_at desc, a.id desc) m
+    where not m.correct and (m.answered_at at time zone 'America/Chicago')::date = dd - 1;
+  if n >= 3 and left_n = 0 then
+    paid := sh_award(p_visitor, 'misses:' || p_hub || ':' || dd, 'misses', p_hub, (sh_prizes()->>'misses')::int, 1, clock_timestamp());
+  end if;
+  return sh_prize_reply(p_visitor, 'misses', paid, jsonb_build_object('n', n, 'left', left_n));
+end;
+$$;
+revoke all on function public.claim_misses_v2(text, text) from public;
+grant execute on function public.claim_misses_v2(text, text) to anon, authenticated;
+
+-- the streak of days (v68) and, since v92, the first answer after 7 or more days without studying: `back:<day>`, once a day.
+-- Called on the day's first answer (sh_answer); a first day ever isn't a day back.
+create or replace function public.sh_streak_step(p_visitor text, p_hub text, p_d date, p_at timestamptz)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare k int; i int; paid int; out jsonb := '[]'::jsonb; prev date;
+  ms int[] := array[3, 7, 14, 30, 60, 100]; pays int[] := array[100, 300, 700, 1500, 3000, 5000];
+begin
+  select count(*) into k from (
+    select x.d, p_d - x.d as back, row_number() over (order by x.d desc) - 1 as rn
+    from xp_days x where x.visitor_id = p_visitor and x.d <= p_d and x.d > p_d - 400
+  ) z where z.back = z.rn;
+  for i in 1..6 loop
+    if k = ms[i] then
+      paid := sh_award(p_visitor, 'streak:' || (p_d - k + 1) || ':' || k, 'streak', p_hub, pays[i], 1, p_at);
+      if paid > 0 then out := out || jsonb_build_object('src', 'streak', 'xp', paid, 'n', k); end if;
+    end if;
+  end loop;
+  -- v92: back after a week away (7+ days with nothing studied between)
+  select max(x.d) into prev from xp_days x where x.visitor_id = p_visitor and x.d < p_d;
+  if prev is not null and p_d - prev >= 8 then
+    paid := sh_award(p_visitor, 'back:' || p_d, 'back', p_hub, (sh_prizes()->>'back')::int, 1, p_at);
+    if paid > 0 then out := out || jsonb_build_object('src', 'back', 'xp', paid, 'n', p_d - prev - 1); end if;
+  end if;
+  return out;
+end;
+$$;
+revoke all on function public.sh_streak_step(text, text, date, timestamptz) from public, anon, authenticated;
+
+-- a finished mock (migration_v68's sh_session_finish) and, since v92, a perfect one: 20 or more questions answered, every
+-- one right, and none left out (p_total, the mock's length, no more than the answers): `perfect:<hub>` once per hub
+create or replace function public.sh_session_finish(p_at timestamptz, p_visitor text, p_session uuid, p_score integer, p_total integer)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_at timestamptz; s record; n int := 0; nc int := 0; paid int := 0; v_mult int; dd date; v_game int := 0; v_pb int := 0; v_top int := 0;
+  my_best int; best int; n_before int; n_after int; long_ok boolean; v_perfect int := 0;
+begin
+  if p_visitor is null or length(p_visitor) not between 1 and 80 or p_session is null then return jsonb_build_object('ok', false, 'error', 'bad'); end if;
+  perform pg_advisory_xact_lock(hashtext('xp|' || p_visitor));
+  v_at := coalesce(p_at, clock_timestamp());
+  select * into s from xp_sessions where id = p_session and visitor_id = p_visitor for update;
+  if not found or s.started_at > v_at or s.started_at < v_at - interval '6 hours' then return jsonb_build_object('ok', false, 'error', 'bad'); end if;
+  if s.finished_at is not null then return jsonb_build_object('ok', true, 'repeat', true, 'xp', 0); end if;
+  update xp_sessions set finished_at = v_at where id = s.id;
+  v_mult := sh_xp_mult(p_visitor, v_at);
+  dd := (v_at at time zone 'America/Chicago')::date;
+  if s.kind = 'mock' then
+    select count(*), count(*) filter (where a.correct) into n, nc
+      from answer_xp x join personal_answers a on a.id = x.answer_id where x.session_id = s.id;
+    if n >= 10 then paid := sh_award(p_visitor, 'mock:' || s.hub || ':' || dd, 'mock', s.hub, 50, v_mult, v_at); end if;
+    if n > 0 then perform record_mock_score(p_visitor, s.hub, nc, least(300, greatest(n, coalesce(p_total, n)))); end if;
+    -- v92: a perfect mock
+    if n >= 20 and nc = n and coalesce(p_total, n) <= n then
+      v_perfect := sh_award(p_visitor, 'perfect:' || s.hub, 'perfect', s.hub, (sh_prizes()->>'perfect')::int, 1, v_at);
+    end if;
+    return jsonb_build_object('ok', true, 'xp', paid, 'mult', v_mult, 'answers', n, 'correct', nc, 'perfect', v_perfect, 'crowns', sh_crowns(p_visitor));
+  end if;
+  long_ok := v_at - s.started_at >= interval '20 seconds';
+  if long_ok then
+    paid := sh_award(p_visitor, 'arc:' || s.hub || ':' || s.game || ':' || dd, 'arcade', s.hub, 50, v_mult, v_at);
+    v_game := sh_award(p_visitor, 'game:' || dd, 'game', s.hub, 100, 1, v_at);
+  end if;
+  if p_score is not null then
+    select max(a.score) filter (where a.visitor_id = p_visitor), max(a.score), count(*) filter (where a.visitor_id = p_visitor)
+      into my_best, best, n_before from arcade_scores a where a.hub = s.hub and a.game = s.game;
+    perform submit_arcade_score(p_visitor, s.hub, s.game, p_score);
+    select count(*) into n_after from arcade_scores a where a.hub = s.hub and a.game = s.game and a.visitor_id = p_visitor;
+    if long_ok and n_after > n_before then
+      if my_best is not null and p_score > my_best then
+        v_pb := sh_award(p_visitor, 'pb:' || s.hub || ':' || s.game || ':' || dd, 'record', s.hub, 50, 1, v_at); end if;
+      if best is not null and p_score > best then
+        v_top := sh_award(p_visitor, 'top:' || s.hub || ':' || s.game || ':' || dd, 'record', s.hub, 250, 1, v_at); end if;
+    end if;
+  end if;
+  return jsonb_build_object('ok', true, 'xp', paid, 'mult', v_mult, 'game', v_game, 'pb', v_pb, 'top', v_top, 'crowns', sh_crowns(p_visitor));
+end;
+$$;
+revoke all on function public.sh_session_finish(timestamptz, text, uuid, integer, integer) from public, anon, authenticated;
+
+-- the idea board (migration_v54's admin_set_idea) and, since v92, an idea marked shipped pays its author `idea:<id>` once
+-- (the Inbox note they already get says so on the page)
+create or replace function public.admin_set_idea(p_secret text, p_id bigint, p_action text, p_status text default null, p_note text default null)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare i record; nn text := nullif(left(btrim(coalesce(p_note, '')), 200), ''); k int := 0; paid int := 0;
+begin
+  if not sh_admin_ok(p_secret) then raise exception 'unauthorized' using errcode = '28000'; end if;
+  select * into i from ideas where id = p_id;
+  if not found then return jsonb_build_object('ok', false, 'error', 'unknown'); end if;
+  if p_action = 'hide' then update ideas set hidden = true, hidden_by = 'admin' where id = p_id;
+  elsif p_action = 'restore' then update ideas set hidden = false, hidden_by = null, restored_at = now() where id = p_id;
+  elsif p_action = 'status' then
+    if p_status is null or p_status not in ('open', 'considering', 'planned', 'shipped', 'not-doing') then raise exception 'bad status'; end if;
+    if p_status is distinct from i.status or nn is distinct from i.status_note then
+      update ideas set status = p_status, status_note = nn, status_at = now() where id = p_id;
+      if p_status is distinct from i.status and p_status <> 'open' then
+        insert into idea_notes (idea_id, visitor_id, status, note)
+          select p_id, w.visitor_id, p_status, nn from (
+            select i.visitor_id where i.visitor_id is not null
+            union select x.visitor_id from idea_votes x where x.idea_id = p_id and x.val = 1) w;
+        get diagnostics k = row_count;
+      end if;
+    end if;
+    -- v92: the author's prize, once, whoever's device it was posted from (a linked one pays the primary id)
+    if p_status = 'shipped' and i.visitor_id is not null then
+      paid := sh_award(coalesce((select l.primary_id from visitor_links l where l.alias_id = i.visitor_id), i.visitor_id),
+        'idea:' || p_id, 'idea', coalesce(i.hub, ''), (sh_prizes()->>'idea')::int, 1, clock_timestamp());
+    end if;
+  else raise exception 'bad action';
+  end if;
+  return jsonb_build_object('ok', true, 'notified', k, 'paid', paid);
+end;
+$$;
+revoke all on function public.admin_set_idea(text, bigint, text, text, text) from public;
+grant execute on function public.admin_set_idea(text, bigint, text, text, text) to anon, authenticated;
+
+-- ====================================================================== 4. back pay (Sam: "Yes and backpay")
+-- to the primary id of a linked device; at the time it was won; the live keys, so a second run or a live claim pays nothing more
+select sh_award(f.v, 'fairy', 'fairy', f.hub, (sh_prizes()->>'fairy')::int, 1, f.at)
+from (select distinct on (coalesce(l.primary_id, e.visitor_id)) coalesce(l.primary_id, e.visitor_id) v, e.hub, e.created_at at
+      from egg_events e left join visitor_links l on l.alias_id = e.visitor_id
+      where e.kind = 'fairy' order by coalesce(l.primary_id, e.visitor_id), e.created_at) f;
+
+select sh_award(coalesce(l.primary_id, e.visitor_id), 'probe:' || e.hub || ':' || e.day, 'probe', e.hub, (sh_prizes()->>'probe')::int, 1, e.created_at)
+from egg_events e left join visitor_links l on l.alias_id = e.visitor_id
+where e.kind = 'golden';
+
+select sh_award(m.v, 'perfect:' || m.hub, 'perfect', m.hub, (sh_prizes()->>'perfect')::int, 1, m.at)
+from (select distinct on (coalesce(l.primary_id, s.visitor_id), s.hub) coalesce(l.primary_id, s.visitor_id) v, s.hub, s.created_at at
+      from mock_scores s left join visitor_links l on l.alias_id = s.visitor_id
+      where s.total >= 20 and s.correct = s.total order by coalesce(l.primary_id, s.visitor_id), s.hub, s.created_at) m;
+
+-- ====================================================================== migration_v91.sql
+-- (applied live on 2026-11-20 at about 9:45 pm Central, through the connector in one call as v91_later_rank_sets, PR #510)
+-- v91 (2026-11-20): the ModuPro's and the Loupes' rank sets for Timmy's place.
+-- vault/tasks/2026-11-12-redesign-later-journeys-rank-sets.md (Sam, 2026-11-12: after the release, in a new migration).
+-- (v89 is PR #492's, the Dark Matter crowns; v90 the admin page's kept copies.)
+--
+-- Every full rank-up of the later two journeys gives what the Handpiece's six do: an outfit and a yard piece, earned and
+-- never sold. Fourteen ranks, 28 rows: rank_tier 7-13 the ModuPro (Stone to Dark Matter), 14-20 the Loupes, price 0, on no
+-- shelf and out of the rotation, exactly allSetItems() of tools/figures/site/sets.mjs (tools/release/xp.js checks).
+-- Nothing else changes: sh_owns already gives a rank item to everyone whose gtier has reached its rank_tier, and
+-- get_my_shop lists the rest as locked with their tier. Their drawings are tools/figures/site/packs/ranks.mjs.
+--
+-- Rows only: no function, no lock beyond the insert, safe at any hour. Running it twice changes nothing.
+
+insert into public.shop_items (id, name, kind, rarity, price, season, gift, rank_tier, rotates, sort) values
+  ('rank-modu-stone-outfit', 'Sculptor''s beret and smock', 'outfit', 'epic', 0, null, false, 7, false, 2013),
+  ('rank-modu-stone-yard', 'Half-carved stone molar', 'yard', 'epic', 0, null, false, 7, false, 2014),
+  ('rank-modu-antique-outfit', 'Lab visor and brass-buttoned coat', 'outfit', 'epic', 0, null, false, 8, false, 2015),
+  ('rank-modu-antique-yard', 'Brass articulator', 'yard', 'epic', 0, null, false, 8, false, 2016),
+  ('rank-modu-bronze-outfit', 'Foundry cap and casting tongs', 'outfit', 'epic', 0, null, false, 9, false, 2017),
+  ('rank-modu-bronze-yard', 'Bronze casting machine', 'yard', 'epic', 0, null, false, 9, false, 2018),
+  ('rank-modu-silver-outfit', 'Head mirror and scrub cap', 'outfit', 'epic', 0, null, false, 10, false, 2019),
+  ('rank-modu-silver-yard', 'Silver instrument tray', 'yard', 'epic', 0, null, false, 10, false, 2020),
+  ('rank-modu-gold-outfit', 'Gold crown and velvet cape', 'outfit', 'legendary', 0, null, false, 11, false, 2021),
+  ('rank-modu-gold-yard', 'Golden dental chair', 'yard', 'legendary', 0, null, false, 11, false, 2022),
+  ('rank-modu-diamond-outfit', 'Crystal face shield and diamond bur', 'outfit', 'legendary', 0, null, false, 12, false, 2023),
+  ('rank-modu-diamond-yard', 'Giant diamond bur', 'yard', 'legendary', 0, null, false, 12, false, 2024),
+  ('rank-modu-dark-outfit', 'Nebula cape and ringed planet', 'outfit', 'legendary', 0, null, false, 13, false, 2025),
+  ('rank-modu-dark-yard', 'Nebula in a bell jar', 'yard', 'legendary', 0, null, false, 13, false, 2026),
+  ('rank-loupes-stone-outfit', 'Explorer''s pith helmet', 'outfit', 'legendary', 0, null, false, 14, false, 2027),
+  ('rank-loupes-stone-yard', 'Stone sundial', 'yard', 'legendary', 0, null, false, 14, false, 2028),
+  ('rank-loupes-antique-outfit', 'Navigator''s tricorn and spyglass', 'outfit', 'legendary', 0, null, false, 15, false, 2029),
+  ('rank-loupes-antique-yard', 'Brass telescope', 'yard', 'legendary', 0, null, false, 15, false, 2030),
+  ('rank-loupes-bronze-outfit', 'Lamplighter''s cap and lantern', 'outfit', 'legendary', 0, null, false, 16, false, 2031),
+  ('rank-loupes-bronze-yard', 'Bronze armillary sphere', 'yard', 'legendary', 0, null, false, 16, false, 2032),
+  ('rank-loupes-silver-outfit', 'Bobble hat and binoculars', 'outfit', 'legendary', 0, null, false, 17, false, 2033),
+  ('rank-loupes-silver-yard', 'Silver microscope', 'yard', 'legendary', 0, null, false, 17, false, 2034),
+  ('rank-loupes-gold-outfit', 'Sun crown and golden sash', 'outfit', 'legendary', 0, null, false, 18, false, 2035),
+  ('rank-loupes-gold-yard', 'Golden lighthouse', 'yard', 'legendary', 0, null, false, 18, false, 2036),
+  ('rank-loupes-diamond-outfit', 'Prism cape', 'outfit', 'legendary', 0, null, false, 19, false, 2037),
+  ('rank-loupes-diamond-yard', 'Crystal prism', 'yard', 'legendary', 0, null, false, 19, false, 2038),
+  ('rank-loupes-dark-outfit', 'Constellation robe and crescent moon', 'outfit', 'legendary', 0, null, false, 20, false, 2039),
+  ('rank-loupes-dark-yard', 'Dark Matter observatory', 'yard', 'legendary', 0, null, false, 20, false, 2040)
+on conflict (id) do nothing;
+
+-- ====================================================================== migration_v93.sql
+-- (applied live on 2026-11-20 at about 9:45 pm Central, through the connector in one call, md5-checked before and after, PR #516)
+-- v93 (2026-11-21): the old analytics compacted. The last part of the retention schedule Sam approved on 2026-11-04 ("Yes to
+-- the data retention suggestions"; vault/reference/analytics-retention.md): per-person study time is kept for the school
+-- year, then collapsed to totals with no visitor ids. Sam, 2026-11-21, on the two rows question health had proposed:
+-- question_events "Collapse after the year"; question_feedback "Delete with the hub" (not here: the After merge workflow
+-- deletes a hub's thumbs when its page comes down, tools/after-merge/run.js's "down" step).
+--
+-- "The school year" is 365 days, counted in whole Central days (sh_retention_run's cut_year). The nightly job
+-- (sh-retention-nightly, 3:23 am Central) collapses each day the night it turns a year old, so a run only ever handles one
+-- day's rows (the first on about 2027-09-13: the oldest hours are from 2026-09-12). Nothing is collapsed when this is applied.
+--
+--   1. activity_daily (day x hub x section: people, pings), activity_visits_daily (day: visits, people) and
+--      question_events_daily (day x hub x question x version: people, answers, right, first tries, retries, unanswered
+--      reads, the picks, median times): the totals, no ids, admin-only like every analytics table.
+--   2. activity_time_kept (visitor -> capped pings): what the collapsed hours paid in time crowns. Since migration_v68 the
+--      wallet pays 100 crowns per hour of hub time from activity_hourly (sh_time_crowns, at most 144 pings a clock hour);
+--      deleting a visitor's hours would lower their balance. The job adds each collapsed hour's capped pings here first,
+--      and sh_time_crowns adds this row to the hours still kept, before rounding, so the crowns come out exactly the same.
+--   3. sh_time_crowns reads it (one primary-key lookup; still PL/pgSQL, migration_v76).
+--   4. Linking devices moves it: a trigger on visitor_links (redeem_link_code inserts the alias's row) adds the alias's
+--      kept pings to the primary id's, the way redeem_link_code moves the hours themselves. (Two linked devices' kept
+--      hours are capped apart, not together; it only matters for an hour both used past the cap a year ago.)
+--   5. sh_retention_run: three more steps, after the test-row deletes (v74's body otherwise): activity_hourly (the
+--      kept crowns, then the totals, then the delete), activity_visits, question_events. A dry run counts them.
+--
+-- Applying it: new tables, two function replacements and a trigger; nothing is read or rewritten. Any quiet hour; one call.
+
+set local lock_timeout = '3s';
+
+-- ====================================================================== 1. the totals and the kept crowns
+create table if not exists public.activity_daily (
+  day date not null, hub text not null, section text not null,
+  people int not null default 0,          -- visitors who spent time there that day (summed if a day is ever added twice)
+  n bigint not null default 0,            -- pings (one a minute of active time)
+  primary key (day, hub, section)
+);
+create table if not exists public.activity_visits_daily (
+  day date primary key,                   -- the Central day a visit began
+  visits int not null default 0,
+  people int not null default 0
+);
+create table if not exists public.question_events_daily (
+  day date not null, hub text not null, qid text not null, v text not null default '',
+  people int not null default 0,
+  answers int not null default 0, correct int not null default 0,
+  firsts int not null default 0, firsts_correct int not null default 0,     -- a person's first try at the question ever
+  retries int not null default 0, retries_correct int not null default 0,
+  views int not null default 0,                                             -- cards read 3 s or more and left unanswered
+  med_ms int, med_expl_ms int,                                              -- median active ms before answering, on the explanation
+  choices jsonb not null default '{}'::jsonb,                               -- authored choice index -> picks
+  primary key (day, hub, qid, v)
+);
+create table if not exists public.activity_time_kept (
+  visitor_id text primary key,
+  n bigint not null default 0,            -- the collapsed hours' pings, each clock hour capped at 144 (sh_time_crowns)
+  updated_at timestamptz not null default now()
+);
+alter table public.activity_daily enable row level security;
+alter table public.activity_visits_daily enable row level security;
+alter table public.question_events_daily enable row level security;
+alter table public.activity_time_kept enable row level security;
+revoke all on public.activity_daily, public.activity_visits_daily, public.question_events_daily, public.activity_time_kept
+  from anon, authenticated;
+
+-- ====================================================================== 2. time crowns: the hours kept plus what was collapsed
+create or replace function public.sh_time_crowns(p_visitor text)
+returns integer language plpgsql stable security definer set search_path = public as $$
+declare c integer;
+begin
+  select coalesce(((coalesce(sum(least(t.n, 144)), 0)
+                    + coalesce((select k.n from activity_time_kept k where k.visitor_id = p_visitor), 0)) * 100 / 144)::integer, 0)
+    into c
+  from (select h.h, sum(h.n) as n from activity_hourly h
+        where h.visitor_id = p_visitor and h.hub <> '' and h.hub <> 'zz-test' group by h.h) t;
+  return c;
+end;
+$$;
+revoke all on function public.sh_time_crowns(text) from public, anon, authenticated;
+
+-- ====================================================================== 3. linking devices moves the kept crowns
+create or replace function public.sh_link_time_kept()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.alias_id = new.primary_id then return null; end if;
+  insert into activity_time_kept (visitor_id, n)
+    select new.primary_id, k.n from activity_time_kept k where k.visitor_id = new.alias_id
+    on conflict (visitor_id) do update set n = activity_time_kept.n + excluded.n, updated_at = now();
+  delete from activity_time_kept where visitor_id = new.alias_id;
+  return null;
+end;
+$$;
+revoke all on function public.sh_link_time_kept() from public, anon, authenticated;
+drop trigger if exists visitor_links_time_kept on public.visitor_links;
+create trigger visitor_links_time_kept after insert or update of primary_id on public.visitor_links
+  for each row execute function public.sh_link_time_kept();
+
+-- ====================================================================== 4. the retention job's three new steps
+create or replace function public.sh_retention_run(p_apply boolean default false)
+returns jsonb language plpgsql set search_path = public as $$
+declare
+  c jsonb := '{}'::jsonb;
+  k bigint;
+  cut_pings timestamptz := now() - interval '3 days';   -- v74: 3 days (Sam, 2026-11-18), was 30
+  cut_reach date := current_date - 90;
+  cut_events date := current_date - 180;
+  -- v93: the school year. Per-person time and question-health rows are kept 365 days, counted in whole Central days, so a
+  -- day is collapsed all at once on the night it turns a year old (and an hour never splits across two runs).
+  cut_year timestamptz := (((now() at time zone 'America/Chicago')::date - 365)::timestamp at time zone 'America/Chicago');
+begin
+  -- raw pings older than 3 days, and test or blank-hub pings; their hours stay in activity_hourly / activity_visits
+  if p_apply then
+    perform set_config('sh.keep_rollups', 'on', true);
+    delete from activity_pings where pinged_at < cut_pings or hub = '' or hub ~ '^zz-';
+    get diagnostics k = row_count;
+    perform set_config('sh.keep_rollups', 'off', true);
+  else
+    select count(*) into k from activity_pings where pinged_at < cut_pings or hub = '' or hub ~ '^zz-';
+  end if;
+  c := c || jsonb_build_object('activity_pings', k);
+
+  -- who tapped what, older than 90 days (ui_clicks keeps the counts, with no ids)
+  if p_apply then delete from ui_click_reach where day < cut_reach or hub = '' or hub ~ '^zz-'; get diagnostics k = row_count;
+  else select count(*) into k from ui_click_reach where day < cut_reach or hub = '' or hub ~ '^zz-'; end if;
+  c := c || jsonb_build_object('ui_click_reach', k);
+
+  -- feature events older than 180 days: day x page x kind with people counts, then the per-person rows go
+  if p_apply then
+    insert into feature_daily (day, hub, kind, people, n)
+      select day, hub, kind, count(distinct visitor_id), sum(n) from feature_events
+      where day < cut_events and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, kind) do update set people = feature_daily.people + excluded.people, n = feature_daily.n + excluded.n;
+    delete from feature_events where day < cut_events or hub = '' or hub ~ '^zz-'; get diagnostics k = row_count;
+  else select count(*) into k from feature_events where day < cut_events or hub = '' or hub ~ '^zz-'; end if;
+  c := c || jsonb_build_object('feature_events', k);
+
+  -- the other rollups and counters: test hubs and blank hubs only
+  if p_apply then
+    delete from activity_hourly where hub = '' or hub ~ '^zz-'; get diagnostics k = row_count; c := c || jsonb_build_object('activity_hourly_test', k);
+    delete from ui_clicks where hub = '' or hub ~ '^zz-'; get diagnostics k = row_count; c := c || jsonb_build_object('ui_clicks_test', k);
+  else
+    c := c || jsonb_build_object('activity_hourly_test', (select count(*) from activity_hourly where hub = '' or hub ~ '^zz-'),
+                                 'ui_clicks_test', (select count(*) from ui_clicks where hub = '' or hub ~ '^zz-'));
+  end if;
+
+  -- v93: hub time older than the school year. First what its hours paid in time crowns (sh_time_crowns: 100 crowns per
+  -- hour of hub time, at most 144 pings a clock hour), kept per visitor as capped pings in activity_time_kept, so no
+  -- balance moves; then hub x section x day totals with people counts and no ids (activity_daily); then the per-person
+  -- hours go. Test and blank hubs pay nothing (the same filter as sh_time_crowns) and the test step above deletes them.
+  if p_apply then
+    insert into activity_time_kept (visitor_id, n)
+      select t.visitor_id, sum(least(t.n, 144)) from
+        (select visitor_id, h, sum(n) as n from activity_hourly
+         where h < cut_year and hub <> '' and hub <> 'zz-test' group by 1, 2) t
+      group by 1
+      on conflict (visitor_id) do update set n = activity_time_kept.n + excluded.n, updated_at = now();
+    insert into activity_daily (day, hub, section, people, n)
+      select (h at time zone 'America/Chicago')::date, hub, section, count(distinct visitor_id), sum(n) from activity_hourly
+      where h < cut_year and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, section) do update set people = activity_daily.people + excluded.people, n = activity_daily.n + excluded.n;
+    delete from activity_hourly where h < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from activity_hourly where h < cut_year; end if;
+  c := c || jsonb_build_object('activity_hourly_year', k);
+
+  -- v93: visits that ended before the school year: visits and people per Central day (of the visit's start), no ids
+  if p_apply then
+    insert into activity_visits_daily (day, visits, people)
+      select (first_at at time zone 'America/Chicago')::date, count(*), count(distinct visitor_id) from activity_visits
+      where last_at < cut_year group by 1
+      on conflict (day) do update set visits = activity_visits_daily.visits + excluded.visits,
+        people = activity_visits_daily.people + excluded.people;
+    delete from activity_visits where last_at < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from activity_visits where last_at < cut_year; end if;
+  c := c || jsonb_build_object('activity_visits_year', k);
+
+  -- v93: question health older than the school year (Sam, 2026-11-21: "Collapse after the year"): day x hub x question x
+  -- version totals (answers, right, first tries and retries, unanswered reads, the picks, median times, people), no ids.
+  -- Question health itself reads 120 days; question_stats and question_choices keep the all-time class totals already.
+  if p_apply then
+    insert into question_events_daily (day, hub, qid, v, people, answers, correct, firsts, firsts_correct, retries,
+                                       retries_correct, views, med_ms, med_expl_ms, choices)
+      select d.day, d.hub, d.qid, d.v, d.people, d.answers, d.correct, d.firsts, d.firsts_correct, d.retries, d.retries_correct,
+             d.views, d.med_ms, d.med_expl_ms,
+             coalesce((select jsonb_object_agg(x.choice, x.n) from
+                        (select e.choice::text as choice, count(*) as n from question_events e
+                         where e.at < cut_year and e.kind = 'answer' and e.choice is not null
+                           and (e.at at time zone 'America/Chicago')::date = d.day and e.hub = d.hub and e.qid = d.qid and e.v = d.v
+                         group by 1) x), '{}'::jsonb)
+      from (select (at at time zone 'America/Chicago')::date as day, hub, qid, v,
+                   count(distinct visitor_id) as people,
+                   count(*) filter (where kind = 'answer') as answers,
+                   count(*) filter (where kind = 'answer' and correct) as correct,
+                   count(*) filter (where kind = 'answer' and try = 1) as firsts,
+                   count(*) filter (where kind = 'answer' and try = 1 and correct) as firsts_correct,
+                   count(*) filter (where kind = 'answer' and try > 1) as retries,
+                   count(*) filter (where kind = 'answer' and try > 1 and correct) as retries_correct,
+                   count(*) filter (where kind = 'view') as views,
+                   (percentile_cont(0.5) within group (order by ms) filter (where kind = 'answer'))::int as med_ms,
+                   (percentile_cont(0.5) within group (order by expl_ms) filter (where kind = 'answer'))::int as med_expl_ms
+            from question_events where at < cut_year and hub <> '' and hub !~ '^zz-' group by 1, 2, 3, 4) d
+      on conflict (day, hub, qid, v) do update set
+        people = question_events_daily.people + excluded.people, answers = question_events_daily.answers + excluded.answers,
+        correct = question_events_daily.correct + excluded.correct, firsts = question_events_daily.firsts + excluded.firsts,
+        firsts_correct = question_events_daily.firsts_correct + excluded.firsts_correct,
+        retries = question_events_daily.retries + excluded.retries,
+        retries_correct = question_events_daily.retries_correct + excluded.retries_correct,
+        views = question_events_daily.views + excluded.views,
+        med_ms = coalesce(question_events_daily.med_ms, excluded.med_ms),
+        med_expl_ms = coalesce(question_events_daily.med_expl_ms, excluded.med_expl_ms),
+        choices = (select coalesce(jsonb_object_agg(z.k, z.n), '{}'::jsonb) from
+                    (select u.k, sum(u.n)::int as n from
+                      (select key as k, value::int as n from jsonb_each_text(question_events_daily.choices)
+                       union all select key, value::int from jsonb_each_text(excluded.choices)) u group by u.k) z);
+    delete from question_events where at < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from question_events where at < cut_year; end if;
+  c := c || jsonb_build_object('question_events_year', k);
+
+  -- reports and suggestions: the sender's id goes 120 days after the reply (the reply has reached their Inbox by then)
+  if p_apply then
+    update question_flags set visitor_id = null where visitor_id is not null and resolved and resolved_at < now() - interval '120 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('question_flags_ids', k);
+    update hub_suggestions set visitor_id = null where visitor_id is not null and resolved and resolved_at < now() - interval '120 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('hub_suggestions_ids', k);
+  else
+    c := c || jsonb_build_object(
+      'question_flags_ids', (select count(*) from question_flags where visitor_id is not null and resolved and resolved_at < now() - interval '120 days'),
+      'hub_suggestions_ids', (select count(*) from hub_suggestions where visitor_id is not null and resolved and resolved_at < now() - interval '120 days'));
+  end if;
+
+  -- exam check-ins: compared with the person's own use only in that hub's retrospective; the id goes after a year
+  if p_apply then
+    update exam_debriefs set visitor_id = 'anon-' || id where visitor_id !~ '^anon-' and created_at < now() - interval '1 year';
+    get diagnostics k = row_count;
+  else select count(*) into k from exam_debriefs where visitor_id !~ '^anon-' and created_at < now() - interval '1 year'; end if;
+  c := c || jsonb_build_object('exam_debriefs_ids', k);
+
+  -- surveys: "No thanks" rows only stop a live survey asking twice; answers lose their id 90 days after it closed
+  -- (closed = not active, or past ends_at; when it closed = ends_at, else its last response)
+  if p_apply then
+    delete from survey_responses r using surveys s where s.id = r.survey_id and r.answers is null
+      and (not s.active or s.ends_at < now());
+    get diagnostics k = row_count; c := c || jsonb_build_object('survey_declines', k);
+    update survey_responses r set visitor_id = 'anon-' || r.id from surveys s
+      where s.id = r.survey_id and r.answers is not null and r.visitor_id !~ '^anon-' and (not s.active or s.ends_at < now())
+        and coalesce(s.ends_at, (select max(x.created_at) from survey_responses x where x.survey_id = s.id)) < now() - interval '90 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('survey_answer_ids', k);
+  else
+    c := c || jsonb_build_object(
+      'survey_declines', (select count(*) from survey_responses r join surveys s on s.id = r.survey_id
+                          where r.answers is null and (not s.active or s.ends_at < now())),
+      'survey_answer_ids', (select count(*) from survey_responses r join surveys s on s.id = r.survey_id
+                            where r.answers is not null and r.visitor_id !~ '^anon-' and (not s.active or s.ends_at < now())
+                              and coalesce(s.ends_at, (select max(x.created_at) from survey_responses x where x.survey_id = s.id)) < now() - interval '90 days'));
+  end if;
+
+  -- the idea board: an idea hidden (by three reports, or by Sam) and not restored for 90 days goes, with its votes,
+  -- reports and Inbox notes (they go with their idea: on delete cascade). Sam, 2026-11-11.
+  if p_apply then delete from ideas where hidden and hidden_at < now() - interval '90 days'; get diagnostics k = row_count;
+  else select count(*) into k from ideas where hidden and hidden_at < now() - interval '90 days'; end if;
+  c := c || jsonb_build_object('ideas_hidden', k);
+
+  -- device-link attempts: only the last hour is read (the rate limit)
+  if p_apply then delete from link_attempts where tried_at < now() - interval '7 days'; get diagnostics k = row_count;
+  else select count(*) into k from link_attempts where tried_at < now() - interval '7 days'; end if;
+  c := c || jsonb_build_object('link_attempts', k);
+
+  if p_apply then
+    analyze activity_pings;
+    insert into retention_runs (database_mb, counts) values (round(pg_database_size(current_database()) / 1048576.0, 1), c);
+  end if;
+  return jsonb_build_object('applied', p_apply, 'counts', c,
+    'cutoffs', jsonb_build_object('activity_pings', cut_pings, 'ui_click_reach', cut_reach, 'feature_events', cut_events,
+                                  'school_year', cut_year));
+end;
+$$;
+revoke all on function public.sh_retention_run(boolean) from public, anon, authenticated;
+
+-- ====================================================================== migration_v94.sql
+-- (applied live on 2026-11-21 at 8:09 am Central, through the connector as v94_bootstrap_name_custom, md5-checked before and after, PR #523)
+-- v94 (2026-11-21): the bootstrap says whether its name is one someone picked (BUG-196's follow-up).
+-- Linked devices share one id, so the server keeps one name for them (visitor_names), and since #518 a device takes the
+-- bootstrap's display_name when it differs from its own copy (nameFromServer in widget/v3.js and widget/dash.js). But
+-- display_name is the picked name or, without one, the random class name (anon_name), and the bootstrap didn't say which:
+-- after "Go back to a random name" on one device, the other took the random name as one it had picked (its name window
+-- offered "Go back to a random name"; the idea board asked for a name when it refused one).
+--
+--   1. get_widget_bootstrap_v2 adds name_custom: true when visitor_names has a row for the id (the name get_display_name
+--      returns is one someone picked), false when it is the random one. A device that has a name of its own and gets
+--      name_custom false clears its copy. Nothing else changes.
+--
+-- Copied from main's newest copy: get_widget_bootstrap_v2 (migration_v84, as in supabase/schema.sql); one key added.
+-- Applying it: one function replaced (same arguments, so create or replace keeps its grants); nothing is read or
+-- rewritten. Any quiet hour; one call.
+
+set local lock_timeout = '3s';
+
+create or replace function public.get_widget_bootstrap_v2(
+  p_visitor text, p_hub text default null, p_cavity_week text default null, p_episode text default null,
+  p_include_pins boolean default false, p_dashboard boolean default false, p_luck_hub text default null,
+  p_luck_date date default null, p_link_name text default null,
+  p_answers_after bigint default null, p_answers_n bigint default null)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare
+  valid_visitor boolean := p_visitor is not null and length(p_visitor) between 1 and 80;
+  valid_hub boolean := p_hub is not null and p_hub ~ '^[a-z0-9][a-z0-9-]{0,39}$';
+begin
+  if not valid_visitor then
+    return get_widget_bootstrap(p_visitor, p_hub, p_cavity_week, p_episode, p_include_pins, p_dashboard, p_luck_hub, p_luck_date, p_link_name)
+      || jsonb_build_object('shop', get_my_shop(null));
+  end if;
+
+  return jsonb_build_object(
+    'display_name', get_display_name(p_visitor),
+    'name_custom', exists(select 1 from visitor_names where visitor_id = p_visitor),
+    'pins', case when valid_hub and p_include_pins then get_my_pins(p_visitor, p_hub) else '[]'::jsonb end,
+    'survey', coalesce((select jsonb_agg(to_jsonb(s) order by s.starts_at desc) from get_my_survey(p_visitor) s), '[]'::jsonb),
+    'overrides', coalesce((select jsonb_agg(to_jsonb(o) order by o.hub) from get_hub_overrides() o), '[]'::jsonb),
+    'cavity', case when valid_hub and p_cavity_week ~ '^\d{4}-W\d{2}$' then
+      coalesce((select jsonb_agg(to_jsonb(c) order by c.claimed_at) from get_cavity_week(p_hub, p_cavity_week) c), '[]'::jsonb)
+      else '[]'::jsonb end,
+    'podcast', case when valid_hub and length(coalesce(p_episode, '')) between 1 and 80
+      then pod_feed(p_hub, p_episode, p_visitor) else null end,
+    'dashboard_week', case when p_dashboard then coalesce((
+      select jsonb_agg(jsonb_build_object('answer_date', x.answer_date, 'attempts', x.attempts, 'correct', x.correct) order by x.answer_date)
+      from (
+        select (a.answered_at at time zone 'America/Chicago')::date as answer_date,
+          count(*)::integer as attempts, count(*) filter (where a.correct)::integer as correct
+        from personal_answers a
+        where a.visitor_id = p_visitor
+          and (a.answered_at at time zone 'America/Chicago')::date >= (now() at time zone 'America/Chicago')::date - 13
+        group by 1
+      ) x
+    ), '[]'::jsonb) else '[]'::jsonb end,
+    'survey_popup', case when p_dashboard then coalesce((
+      select jsonb_agg(to_jsonb(s) order by s.id) from get_active_survey(p_visitor) s
+    ), '[]'::jsonb) else '[]'::jsonb end,
+    'exam_luck', case when p_dashboard and length(coalesce(p_luck_hub, '')) between 1 and 40 and p_luck_date is not null
+      then get_exam_luck(p_luck_hub, p_luck_date, p_visitor) else null end,
+    'recaps', case when p_dashboard then coalesce((
+      select jsonb_agg(to_jsonb(r) order by r.published_at desc) from get_published_recaps() r
+    ), '[]'::jsonb) else '[]'::jsonb end,
+    'golden', case when p_dashboard then coalesce((
+      select jsonb_agg(to_jsonb(g) order by g.claimed_at) from get_golden_today() g
+    ), '[]'::jsonb) else '[]'::jsonb end,
+    'name_shared', case when length(btrim(coalesce(p_link_name, ''))) between 1 and 24
+      then name_shared(p_visitor, p_link_name) else false end,
+    'mastery', case when valid_hub then
+      coalesce((select jsonb_agg(to_jsonb(m) order by m.hub) from get_hub_mastery(p_visitor) m), '[]'::jsonb)
+      else '[]'::jsonb end,
+    'rank', get_rank_profile_v2(p_visitor),
+    'pet_days', coalesce((select jsonb_agg(to_jsonb(pd) order by pd.d) from get_pet_days_v2(p_visitor) pd), '[]'::jsonb),
+    'inbox', coalesce((select jsonb_agg(to_jsonb(i) order by i.at desc) from get_my_inbox_v2(p_visitor) i), '[]'::jsonb),
+    'shop', get_my_shop(p_visitor))
+    || case when valid_hub then sh_answers_since(p_visitor, p_hub, p_answers_after, p_answers_n)
+       else jsonb_build_object('answers', '[]'::jsonb) end;
+end;
+$$;
+
+revoke all on function public.get_widget_bootstrap_v2(text, text, text, text, boolean, boolean, text, date, text, bigint, bigint) from public;
+grant execute on function public.get_widget_bootstrap_v2(text, text, text, text, boolean, boolean, text, date, text, bigint, bigint) to anon, authenticated;
+
+-- ====================================================================== migration_v95.sql
+-- (applied live on 2026-11-22 at 01:03 UTC, 7:03 pm Central on 2026-11-21, through the connector with apply_migration, md5-checked before and after; backfilled a hub a call and compacted the same evening, Sam's call with nobody studying, PR #529)
+-- v95 (2026-11-22): shorter windows for the analytics. Package 1 of vault/tasks/2026-11-22-sustainable-for-years.md; Sam,
+-- 2026-11-22, "Okay all that is good to me" (vault/decisions.md), which is Sam's OK for these deletes of student rows
+-- (vault/rules/learner-data-privacy.md). Nothing else is deleted.
+--
+--   (B) A hub's question health (question_events) rolls up into question_events_daily when its page comes down, not after
+--       the school year (this replaces 2026-11-21's "Collapse after the year" for hubs that are down; a live hub's rows still
+--       collapse at a year, v93's step, which only Review of Systems and the hubs after it reach).
+--   (C) Who tapped what (ui_click_reach) is kept 30 days, not 90, with a daily roll-up first (ui_click_reach_daily: day x
+--       page x target, people, no ids); ui_clicks keeps the counts as before. Feature events roll up into feature_daily at
+--       60 days, not 180.
+--
+--   1. hubs_down (hub, day): the Central day each hub's page came down. The After merge workflow's "down" step writes it
+--      when a push deletes hubs/<hub>/index.html (tools/after-merge/run.js) and takes the row out when a page is added back.
+--      Filled in here for every hub already down, from the hub notes and DEPLOY_NOTES.md. Package 2 (migration_v96, an
+--      archived hub's answers packed 30 days after its page came down) reads it too.
+--   2. ui_click_reach_daily: the clicks' daily roll-up, admin-only like every analytics table.
+--   3. sh_retention_hub_down(p_hub): rolls one down hub's question_events up into question_events_daily (as v93 does) and
+--      deletes them; refuses a hub that isn't in hubs_down. The nightly job calls it for every down hub with rows left
+--      (a page's kept answers can still arrive after it comes down); the first backfill calls it by hand, a hub a call.
+--   4. sh_retention_run: v93's body (supabase/schema.sql's newest copy), with cut_reach 30 days and the roll-up first,
+--      cut_events 60 days, and the down hubs' step after v93's school-year step. A dry run counts them.
+--
+-- Applying it: two new tables (one with 12 rows), two functions; nothing is read or rewritten, so any quiet hour, one call.
+-- The first run is a backfill (about 130,000 question-health rows of the hubs already down, about 19,000 click rows):
+-- the session that applies it runs it hub by hub at 1-5 am Central, then compacts the tables (the PR says how).
+
+set local lock_timeout = '3s';
+
+-- ====================================================================== 1. when each hub's page came down
+create table if not exists public.hubs_down (
+  hub text primary key,
+  day date not null,                      -- the Central day its page came down (the After merge workflow's "down" step)
+  noted_at timestamptz not null default now()
+);
+alter table public.hubs_down enable row level security;
+revoke all on public.hubs_down from anon, authenticated;
+
+-- the hubs already down. Dates: the hub notes (vault/hubs/) and DEPLOY_NOTES.md. Genetics' page left no record in the
+-- repo: its day is its last saved answer (2026-09-10), so its 30 days in package 2 count from no later than the truth.
+insert into public.hubs_down (hub, day) values
+  ('genetics', '2026-09-10'),
+  ('hepatobiliary', '2026-09-23'),
+  ('special-patient-care', '2026-11-14'),
+  ('heme-endo-exam1', '2026-11-19'), ('heme-endo-exam2', '2026-11-19'), ('msk-exam3', '2026-11-19'), ('msk-exam4', '2026-11-19'),
+  ('pcd-exam3', '2026-11-19'), ('pcd-implants-exam1', '2026-11-19'), ('occlusion', '2026-11-19'), ('perio', '2026-11-19'),
+  ('heme-endo-exam3', '2026-11-20')
+on conflict (hub) do nothing;
+
+-- ====================================================================== 2. the clicks' daily roll-up
+create table if not exists public.ui_click_reach_daily (
+  day date not null, hub text not null, target text not null,
+  people int not null default 0,          -- visitors who tapped it that day (summed if a day is ever added twice)
+  primary key (day, hub, target)
+);
+alter table public.ui_click_reach_daily enable row level security;
+revoke all on public.ui_click_reach_daily from anon, authenticated;
+
+-- ====================================================================== 3. one down hub's question health into daily totals
+create or replace function public.sh_retention_hub_down(p_hub text)
+returns bigint language plpgsql set search_path = public as $$
+declare k bigint;
+begin
+  if not exists (select 1 from hubs_down where hub = p_hub) then
+    raise exception 'sh_retention_hub_down: % is not in hubs_down (its page is up)', p_hub;
+  end if;
+  -- the same totals as v93's school-year step (day x hub x question x version), with the picks counted in one pass
+  insert into question_events_daily (day, hub, qid, v, people, answers, correct, firsts, firsts_correct, retries,
+                                     retries_correct, views, med_ms, med_expl_ms, choices)
+    with e as (select (at at time zone 'America/Chicago')::date as day, * from question_events where hub = p_hub),
+    picks as (
+      select p.day, p.qid, p.v, jsonb_object_agg(p.choice, p.n) as choices from
+        (select day, qid, v, choice::text as choice, count(*) as n from e
+         where kind = 'answer' and choice is not null group by 1, 2, 3, 4) p
+      group by 1, 2, 3),
+    d as (
+      select day, qid, v,
+             count(distinct visitor_id) as people,
+             count(*) filter (where kind = 'answer') as answers,
+             count(*) filter (where kind = 'answer' and correct) as correct,
+             count(*) filter (where kind = 'answer' and try = 1) as firsts,
+             count(*) filter (where kind = 'answer' and try = 1 and correct) as firsts_correct,
+             count(*) filter (where kind = 'answer' and try > 1) as retries,
+             count(*) filter (where kind = 'answer' and try > 1 and correct) as retries_correct,
+             count(*) filter (where kind = 'view') as views,
+             (percentile_cont(0.5) within group (order by ms) filter (where kind = 'answer'))::int as med_ms,
+             (percentile_cont(0.5) within group (order by expl_ms) filter (where kind = 'answer'))::int as med_expl_ms
+      from e group by 1, 2, 3)
+    select d.day, p_hub, d.qid, d.v, d.people, d.answers, d.correct, d.firsts, d.firsts_correct, d.retries,
+           d.retries_correct, d.views, d.med_ms, d.med_expl_ms, coalesce(p.choices, '{}'::jsonb)
+    from d left join picks p on p.day = d.day and p.qid = d.qid and p.v = d.v
+    on conflict (day, hub, qid, v) do update set
+      people = question_events_daily.people + excluded.people, answers = question_events_daily.answers + excluded.answers,
+      correct = question_events_daily.correct + excluded.correct, firsts = question_events_daily.firsts + excluded.firsts,
+      firsts_correct = question_events_daily.firsts_correct + excluded.firsts_correct,
+      retries = question_events_daily.retries + excluded.retries,
+      retries_correct = question_events_daily.retries_correct + excluded.retries_correct,
+      views = question_events_daily.views + excluded.views,
+      med_ms = coalesce(question_events_daily.med_ms, excluded.med_ms),
+      med_expl_ms = coalesce(question_events_daily.med_expl_ms, excluded.med_expl_ms),
+      choices = (select coalesce(jsonb_object_agg(z.k, z.n), '{}'::jsonb) from
+                  (select u.k, sum(u.n)::int as n from
+                    (select key as k, value::int as n from jsonb_each_text(question_events_daily.choices)
+                     union all select key, value::int from jsonb_each_text(excluded.choices)) u group by u.k) z);
+  delete from question_events where hub = p_hub; get diagnostics k = row_count;
+  return k;
+end;
+$$;
+revoke all on function public.sh_retention_hub_down(text) from public, anon, authenticated;
+
+-- ====================================================================== 4. the retention job's new windows
+create or replace function public.sh_retention_run(p_apply boolean default false)
+returns jsonb language plpgsql set search_path = public as $$
+declare
+  c jsonb := '{}'::jsonb;
+  k bigint;
+  hd text;
+  cut_pings timestamptz := now() - interval '3 days';   -- v74: 3 days (Sam, 2026-11-18), was 30
+  cut_reach date := current_date - 30;                  -- v95: 30 days (Sam, 2026-11-22), was 90
+  cut_events date := current_date - 60;                 -- v95: 60 days (Sam, 2026-11-22), was 180
+  -- v93: the school year. Per-person time and question-health rows are kept 365 days, counted in whole Central days, so a
+  -- day is collapsed all at once on the night it turns a year old (and an hour never splits across two runs).
+  cut_year timestamptz := (((now() at time zone 'America/Chicago')::date - 365)::timestamp at time zone 'America/Chicago');
+begin
+  -- raw pings older than 3 days, and test or blank-hub pings; their hours stay in activity_hourly / activity_visits
+  if p_apply then
+    perform set_config('sh.keep_rollups', 'on', true);
+    delete from activity_pings where pinged_at < cut_pings or hub = '' or hub ~ '^zz-';
+    get diagnostics k = row_count;
+    perform set_config('sh.keep_rollups', 'off', true);
+  else
+    select count(*) into k from activity_pings where pinged_at < cut_pings or hub = '' or hub ~ '^zz-';
+  end if;
+  c := c || jsonb_build_object('activity_pings', k);
+
+  -- v95: who tapped what, older than 30 days: day x page x target with people counts, then the per-person rows go
+  -- (ui_clicks keeps the counts, with no ids)
+  if p_apply then
+    insert into ui_click_reach_daily (day, hub, target, people)
+      select day, hub, target, count(*) from ui_click_reach          -- one row per visitor (the primary key)
+      where day < cut_reach and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, target) do update set people = ui_click_reach_daily.people + excluded.people;
+    delete from ui_click_reach where day < cut_reach or hub = '' or hub ~ '^zz-'; get diagnostics k = row_count;
+  else select count(*) into k from ui_click_reach where day < cut_reach or hub = '' or hub ~ '^zz-'; end if;
+  c := c || jsonb_build_object('ui_click_reach', k);
+
+  -- feature events older than 60 days (v95; 180 before): day x page x kind with people counts, then the per-person rows go
+  if p_apply then
+    insert into feature_daily (day, hub, kind, people, n)
+      select day, hub, kind, count(distinct visitor_id), sum(n) from feature_events
+      where day < cut_events and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, kind) do update set people = feature_daily.people + excluded.people, n = feature_daily.n + excluded.n;
+    delete from feature_events where day < cut_events or hub = '' or hub ~ '^zz-'; get diagnostics k = row_count;
+  else select count(*) into k from feature_events where day < cut_events or hub = '' or hub ~ '^zz-'; end if;
+  c := c || jsonb_build_object('feature_events', k);
+
+  -- the other rollups and counters: test hubs and blank hubs only
+  if p_apply then
+    delete from activity_hourly where hub = '' or hub ~ '^zz-'; get diagnostics k = row_count; c := c || jsonb_build_object('activity_hourly_test', k);
+    delete from ui_clicks where hub = '' or hub ~ '^zz-'; get diagnostics k = row_count; c := c || jsonb_build_object('ui_clicks_test', k);
+  else
+    c := c || jsonb_build_object('activity_hourly_test', (select count(*) from activity_hourly where hub = '' or hub ~ '^zz-'),
+                                 'ui_clicks_test', (select count(*) from ui_clicks where hub = '' or hub ~ '^zz-'));
+  end if;
+
+  -- v93: hub time older than the school year. First what its hours paid in time crowns (sh_time_crowns: 100 crowns per
+  -- hour of hub time, at most 144 pings a clock hour), kept per visitor as capped pings in activity_time_kept, so no
+  -- balance moves; then hub x section x day totals with people counts and no ids (activity_daily); then the per-person
+  -- hours go. Test and blank hubs pay nothing (the same filter as sh_time_crowns) and the test step above deletes them.
+  if p_apply then
+    insert into activity_time_kept (visitor_id, n)
+      select t.visitor_id, sum(least(t.n, 144)) from
+        (select visitor_id, h, sum(n) as n from activity_hourly
+         where h < cut_year and hub <> '' and hub <> 'zz-test' group by 1, 2) t
+      group by 1
+      on conflict (visitor_id) do update set n = activity_time_kept.n + excluded.n, updated_at = now();
+    insert into activity_daily (day, hub, section, people, n)
+      select (h at time zone 'America/Chicago')::date, hub, section, count(distinct visitor_id), sum(n) from activity_hourly
+      where h < cut_year and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, section) do update set people = activity_daily.people + excluded.people, n = activity_daily.n + excluded.n;
+    delete from activity_hourly where h < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from activity_hourly where h < cut_year; end if;
+  c := c || jsonb_build_object('activity_hourly_year', k);
+
+  -- v93: visits that ended before the school year: visits and people per Central day (of the visit's start), no ids
+  if p_apply then
+    insert into activity_visits_daily (day, visits, people)
+      select (first_at at time zone 'America/Chicago')::date, count(*), count(distinct visitor_id) from activity_visits
+      where last_at < cut_year group by 1
+      on conflict (day) do update set visits = activity_visits_daily.visits + excluded.visits,
+        people = activity_visits_daily.people + excluded.people;
+    delete from activity_visits where last_at < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from activity_visits where last_at < cut_year; end if;
+  c := c || jsonb_build_object('activity_visits_year', k);
+
+  -- v93: question health older than the school year (Sam, 2026-11-21: "Collapse after the year"): day x hub x question x
+  -- version totals (answers, right, first tries and retries, unanswered reads, the picks, median times, people), no ids.
+  -- Question health itself reads 120 days; question_stats and question_choices keep the all-time class totals already.
+  -- Since v95 this only reaches a live hub's rows: a hub whose page is down is rolled up by the step after it.
+  if p_apply then
+    insert into question_events_daily (day, hub, qid, v, people, answers, correct, firsts, firsts_correct, retries,
+                                       retries_correct, views, med_ms, med_expl_ms, choices)
+      select d.day, d.hub, d.qid, d.v, d.people, d.answers, d.correct, d.firsts, d.firsts_correct, d.retries, d.retries_correct,
+             d.views, d.med_ms, d.med_expl_ms,
+             coalesce((select jsonb_object_agg(x.choice, x.n) from
+                        (select e.choice::text as choice, count(*) as n from question_events e
+                         where e.at < cut_year and e.kind = 'answer' and e.choice is not null
+                           and (e.at at time zone 'America/Chicago')::date = d.day and e.hub = d.hub and e.qid = d.qid and e.v = d.v
+                         group by 1) x), '{}'::jsonb)
+      from (select (at at time zone 'America/Chicago')::date as day, hub, qid, v,
+                   count(distinct visitor_id) as people,
+                   count(*) filter (where kind = 'answer') as answers,
+                   count(*) filter (where kind = 'answer' and correct) as correct,
+                   count(*) filter (where kind = 'answer' and try = 1) as firsts,
+                   count(*) filter (where kind = 'answer' and try = 1 and correct) as firsts_correct,
+                   count(*) filter (where kind = 'answer' and try > 1) as retries,
+                   count(*) filter (where kind = 'answer' and try > 1 and correct) as retries_correct,
+                   count(*) filter (where kind = 'view') as views,
+                   (percentile_cont(0.5) within group (order by ms) filter (where kind = 'answer'))::int as med_ms,
+                   (percentile_cont(0.5) within group (order by expl_ms) filter (where kind = 'answer'))::int as med_expl_ms
+            from question_events where at < cut_year and hub <> '' and hub !~ '^zz-' group by 1, 2, 3, 4) d
+      on conflict (day, hub, qid, v) do update set
+        people = question_events_daily.people + excluded.people, answers = question_events_daily.answers + excluded.answers,
+        correct = question_events_daily.correct + excluded.correct, firsts = question_events_daily.firsts + excluded.firsts,
+        firsts_correct = question_events_daily.firsts_correct + excluded.firsts_correct,
+        retries = question_events_daily.retries + excluded.retries,
+        retries_correct = question_events_daily.retries_correct + excluded.retries_correct,
+        views = question_events_daily.views + excluded.views,
+        med_ms = coalesce(question_events_daily.med_ms, excluded.med_ms),
+        med_expl_ms = coalesce(question_events_daily.med_expl_ms, excluded.med_expl_ms),
+        choices = (select coalesce(jsonb_object_agg(z.k, z.n), '{}'::jsonb) from
+                    (select u.k, sum(u.n)::int as n from
+                      (select key as k, value::int as n from jsonb_each_text(question_events_daily.choices)
+                       union all select key, value::int from jsonb_each_text(excluded.choices)) u group by u.k) z);
+    delete from question_events where at < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from question_events where at < cut_year; end if;
+  c := c || jsonb_build_object('question_events_year', k);
+
+  -- v95: question health of a hub whose page came down (Sam, 2026-11-22): rolled up the same way, then deleted, a hub at
+  -- a time (hubs_down, written by the After merge workflow). Every night, for rows a page sent after it came down too.
+  k := 0;
+  for hd in select d.hub from hubs_down d where exists (select 1 from question_events e where e.hub = d.hub) order by d.day, d.hub loop
+    if p_apply then k := k + sh_retention_hub_down(hd);
+    else k := k + (select count(*) from question_events where hub = hd); end if;
+  end loop;
+  c := c || jsonb_build_object('question_events_down', k);
+
+  -- reports and suggestions: the sender's id goes 120 days after the reply (the reply has reached their Inbox by then)
+  if p_apply then
+    update question_flags set visitor_id = null where visitor_id is not null and resolved and resolved_at < now() - interval '120 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('question_flags_ids', k);
+    update hub_suggestions set visitor_id = null where visitor_id is not null and resolved and resolved_at < now() - interval '120 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('hub_suggestions_ids', k);
+  else
+    c := c || jsonb_build_object(
+      'question_flags_ids', (select count(*) from question_flags where visitor_id is not null and resolved and resolved_at < now() - interval '120 days'),
+      'hub_suggestions_ids', (select count(*) from hub_suggestions where visitor_id is not null and resolved and resolved_at < now() - interval '120 days'));
+  end if;
+
+  -- exam check-ins: compared with the person's own use only in that hub's retrospective; the id goes after a year
+  if p_apply then
+    update exam_debriefs set visitor_id = 'anon-' || id where visitor_id !~ '^anon-' and created_at < now() - interval '1 year';
+    get diagnostics k = row_count;
+  else select count(*) into k from exam_debriefs where visitor_id !~ '^anon-' and created_at < now() - interval '1 year'; end if;
+  c := c || jsonb_build_object('exam_debriefs_ids', k);
+
+  -- surveys: "No thanks" rows only stop a live survey asking twice; answers lose their id 90 days after it closed
+  -- (closed = not active, or past ends_at; when it closed = ends_at, else its last response)
+  if p_apply then
+    delete from survey_responses r using surveys s where s.id = r.survey_id and r.answers is null
+      and (not s.active or s.ends_at < now());
+    get diagnostics k = row_count; c := c || jsonb_build_object('survey_declines', k);
+    update survey_responses r set visitor_id = 'anon-' || r.id from surveys s
+      where s.id = r.survey_id and r.answers is not null and r.visitor_id !~ '^anon-' and (not s.active or s.ends_at < now())
+        and coalesce(s.ends_at, (select max(x.created_at) from survey_responses x where x.survey_id = s.id)) < now() - interval '90 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('survey_answer_ids', k);
+  else
+    c := c || jsonb_build_object(
+      'survey_declines', (select count(*) from survey_responses r join surveys s on s.id = r.survey_id
+                          where r.answers is null and (not s.active or s.ends_at < now())),
+      'survey_answer_ids', (select count(*) from survey_responses r join surveys s on s.id = r.survey_id
+                            where r.answers is not null and r.visitor_id !~ '^anon-' and (not s.active or s.ends_at < now())
+                              and coalesce(s.ends_at, (select max(x.created_at) from survey_responses x where x.survey_id = s.id)) < now() - interval '90 days'));
+  end if;
+
+  -- the idea board: an idea hidden (by three reports, or by Sam) and not restored for 90 days goes, with its votes,
+  -- reports and Inbox notes (they go with their idea: on delete cascade). Sam, 2026-11-11.
+  if p_apply then delete from ideas where hidden and hidden_at < now() - interval '90 days'; get diagnostics k = row_count;
+  else select count(*) into k from ideas where hidden and hidden_at < now() - interval '90 days'; end if;
+  c := c || jsonb_build_object('ideas_hidden', k);
+
+  -- device-link attempts: only the last hour is read (the rate limit)
+  if p_apply then delete from link_attempts where tried_at < now() - interval '7 days'; get diagnostics k = row_count;
+  else select count(*) into k from link_attempts where tried_at < now() - interval '7 days'; end if;
+  c := c || jsonb_build_object('link_attempts', k);
+
+  if p_apply then
+    analyze activity_pings;
+    insert into retention_runs (database_mb, counts) values (round(pg_database_size(current_database()) / 1048576.0, 1), c);
+  end if;
+  return jsonb_build_object('applied', p_apply, 'counts', c,
+    'cutoffs', jsonb_build_object('activity_pings', cut_pings, 'ui_click_reach', cut_reach, 'feature_events', cut_events,
+                                  'school_year', cut_year));
+end;
+$$;
+revoke all on function public.sh_retention_run(boolean) from public, anon, authenticated;
+
+-- ====================================================================== migration_v96.sql
+-- (applied live on 2026-11-22 at about 02:20 UTC, 8:20 pm Central on 2026-11-21, through the connector with apply_migration, md5-checked before and after; Genetics and Hepatobiliary packed the same evening, then xp_seen, xp_awards and personal_answers compacted; Sam's call with nobody studying, PR #533)
+-- v96 (2026-11-22): an archived hub's answers packed away. Package 2 of vault/tasks/2026-11-22-sustainable-for-years.md;
+-- Sam, 2026-11-22, "Okay all that is good to me" (vault/decisions.md) to (D): "30 days after a hub's page comes down, each
+-- person's answers for it are packed into one summary row per hub, with nobody's XP, crowns, rank, trophies, medals or
+-- leaderboard place moving". That is Sam's OK for these deletes of student rows (vault/rules/learner-data-privacy.md);
+-- nothing else is deleted. Given up, as Sam agreed: the answer-by-answer detail of a hub nobody can open; if a hub ever came
+-- back, people keep their XP but start its question progress over.
+--
+-- Each answer keeps about 1.3 KB for good (personal_answers, answer_xp, the answer's xp_awards row, xp_seen), and nearly all
+-- of them belong to hubs whose pages are down. What reads them, and what keeps each number the same:
+--   - XP, days studied, answers, right, the best run of days (xp_visitors) are stored and stay as they are. Only a rebuild
+--     (Link my devices, or an answer corrected) works them out again, from xp_days, which it builds from the answers: the
+--     packed answers' share of each day (answers, right, the capped XP of answers from before the release) is kept in the
+--     summary row (day_rows), and the rebuild adds it. xp_days itself is not touched.
+--   - The answers' XP awards (xp_awards src 'answer', one row an answer since the release) become one award row per person
+--     per hub, key 'pack:<hub>:<the id it was packed under>', with the same base and paid XP. xp_award_totals (sh_wallet's
+--     sums, migration_v79) keeps the same base and XP, so crowns stay the same to the crown; only its count of awards drops.
+--     The rebuild keeps those rows, and keeps the day's 20th-answer award (goal20) of every day that had packed answers, as
+--     it keeps the "A miss fixed" ones (migration_v78). Every other award (medals, mocks, games, minutes, reports, prizes)
+--     is one row with its own key already and stays, so nothing pays twice.
+--   - Rank, journey, trophies, medals and boards read xp_visitors, xp_days and achievements: unchanged.
+--   - The class name (anon_name) orders two people with the same name by their first answer (first_seen): it reads the
+--     summary's first answer too. Timmy's HP reads xp_days (unchanged) and the last 70 days' answers; packed answers are
+--     over 30 days old, and the page draws HP from the last 60 days only, so it can't move.
+--   - Mastery: the medals are achievements rows (kept); get_hub_mastery adds each packed hub's numbers from the summary.
+--   - The admin page: the Insights tab's answer counts, the retries report, the data-quality drift check and the check-ins
+--     compared with each person's answers read the summary too. A packed hub's question health is gone already (v95), and
+--     its recap (get_hub_recap) and retrospective (tools/retro.sql) are made before its page comes down.
+--
+--   1. answers_packed (visitor, hub): answers, right, questions, first tries right, right on the latest try, days studied,
+--      first and last answer, the medal reached, the XP and crowns the answers paid, each day's share (day_rows) and the
+--      retries report's counts (retries). Admin-only, no policies, like every per-person table.
+--   2. sh_pack_merge(a, b): adds two of those jsonb objects key by key (numbers, or arrays of numbers element by element).
+--   3. sh_pack_answers(hub, before, max, apply): packs the hub's answers of each person whose newest answer there is older
+--      than `before` (sh_pack_due: all of a person's answers on the hub together, never part of them), a person at a time
+--      (the same per-person lock as an answer save), until at least `max` answers are done; refuses a hub not in hubs_down.
+--      With apply false it only counts. The personal_answers delete runs with sh.packing on, so the delete trigger doesn't
+--      rebuild anyone's XP; answer_xp goes with its answer (on delete cascade).
+--   4. Linking devices moves the summary (a trigger on visitor_links, as v93's activity_time_kept), adding into the kept
+--      id's row; the pack award rows move with the other awards (redeem_link_code), their keys distinct.
+--   5. sh_xp_on_delete (skips while packing), sh_xp_rebuild (the packed days and awards), first_seen, get_hub_mastery,
+--      sh_exam_debriefs, sh_insights, sh_insight_retries, sh_data_quality: supabase/schema.sql's newest copies, with the
+--      summary added.
+--   6. sh_retention_run: v95's body (supabase/schema.sql's newest copy), with the pack step after the down hubs' question
+--      health: every hub down 30 days or more (hubs_down), each person whose newest answer there is more than 30 days old,
+--      at most about 20,000 answers a night (whole people; the biggest has a few thousand). A dry run counts what is due.
+--
+-- Applying it: a table, four new functions, a trigger and eight replacements; nothing is read or rewritten, so any quiet
+-- hour, one call. The packing itself is the nightly job's from then on; the first one (Genetics and Hepatobiliary, about
+-- 12,000 answers, due at once) can be run by hand at 1-5 am Central, a call at a time:
+--   select sh_pack_answers('genetics', now() - interval '30 days', 5000, true);
+-- and checked with the queries at the end of this file. Then VACUUM FULL the four tables.
+
+set local lock_timeout = '3s';
+
+-- ====================================================================== 1. the summary
+create table if not exists public.answers_packed (
+  visitor_id text not null,
+  hub text not null,
+  answers int not null default 0,
+  correct int not null default 0,
+  questions int not null default 0,         -- questions answered (summed if two devices are linked later)
+  firsts_correct int not null default 0,    -- questions right on the first try
+  latest_correct int not null default 0,    -- questions right on the latest try (get_hub_mastery's latest_correct)
+  days int not null default 0,              -- Central days with an answer here (the keys of day_rows)
+  first_at timestamptz,
+  last_at timestamptz,
+  medal smallint not null default 0,        -- 0 none, 1 Bronze, 2 Silver, 3 Gold, 4 Crown (achievements keeps the medals)
+  xp int not null default 0,                -- what the answers' awards paid (the pack award row holds the same)
+  base int not null default 0,              -- their base XP, before boosts
+  crowns int not null default 0,            -- base / 2: the crowns they paid (sh_wallet rounds the whole balance once)
+  day_rows jsonb not null default '{}'::jsonb,   -- {"2026-09-10": [answers, right, capped XP of answers from before the release]}
+  retries jsonb not null default '{}'::jsonb,    -- sh_insight_retries' counts for these answers
+  packed_at timestamptz not null default now(),
+  primary key (visitor_id, hub)
+);
+alter table public.answers_packed enable row level security;
+revoke all on public.answers_packed from anon, authenticated;
+
+-- ====================================================================== 2. adding two summaries' jsonb
+create or replace function public.sh_pack_merge(a jsonb, b jsonb)
+returns jsonb language plpgsql immutable set search_path = public as $$
+declare r record; o jsonb := coalesce(a, '{}'::jsonb); x jsonb;
+begin
+  for r in select * from jsonb_each(coalesce(b, '{}'::jsonb)) loop
+    x := o -> r.key;
+    if jsonb_typeof(r.value) = 'null' then continue;                     -- a count that is null (none) adds nothing
+    elsif x is null or jsonb_typeof(x) = 'null' then o := o || jsonb_build_object(r.key, r.value);
+    elsif jsonb_typeof(r.value) = 'array' then
+      o := jsonb_set(o, array[r.key], (select coalesce(jsonb_agg(coalesce((x ->> (i - 1))::bigint, 0) + coalesce((r.value ->> (i - 1))::bigint, 0) order by i), '[]'::jsonb)
+        from generate_series(1, greatest(jsonb_array_length(x), jsonb_array_length(r.value))) i));
+    else o := jsonb_set(o, array[r.key], to_jsonb((x #>> '{}')::bigint + (r.value #>> '{}')::bigint));
+    end if;
+  end loop;
+  return o;
+end;
+$$;
+revoke all on function public.sh_pack_merge(jsonb, jsonb) from public, anon, authenticated;
+
+-- ====================================================================== 3. packing one hub's answers
+-- who is due: a person's answers on the hub are packed all together, once the newest of them is older than the cutoff (an
+-- answer a page sent late waits with the rest), so a hub's answers are never half packed and half kept for anyone, and
+-- nothing that reads a question's first or latest answer (the replay's 10 XP for a first right answer, mastery) can see
+-- only part of them
+create or replace function public.sh_pack_due(p_hub text, p_before timestamptz)
+returns table(visitor_id text, n bigint) language sql stable security definer set search_path = public as $$
+  select a.visitor_id, count(*) from personal_answers a where a.hub = p_hub group by a.visitor_id having max(a.answered_at) < p_before;
+$$;
+revoke all on function public.sh_pack_due(text, timestamptz) from public, anon, authenticated;
+
+create or replace function public.sh_pack_answers(p_hub text, p_before timestamptz, p_max integer default 20000, p_apply boolean default false)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v text; n_people int := 0; n_ans bigint := 0; n_aw bigint := 0; k bigint; s record;
+  t_xp int; t_base int; t_at timestamptz; t_d date; t_n int;
+begin
+  if not exists (select 1 from hubs_down d where d.hub = p_hub) then
+    raise exception 'sh_pack_answers: % is not in hubs_down (its page is up)', p_hub;
+  end if;
+  if p_before is null then raise exception 'sh_pack_answers: no cutoff'; end if;   -- the nightly job passes now() - 30 days
+  if not p_apply then
+    select coalesce(sum(r.n), 0), count(*) into n_ans, n_people from sh_pack_due(p_hub, p_before) r;
+    return jsonb_build_object('hub', p_hub, 'applied', false, 'people', n_people, 'answers', n_ans,
+      'awards', (select count(*) from sh_pack_due(p_hub, p_before) r join personal_answers a on a.visitor_id = r.visitor_id and a.hub = p_hub
+                 join xp_awards w on w.visitor_id = a.visitor_id and w.key = 'a:' || a.id));
+  end if;
+  perform set_config('sh.packing', 'on', true);
+  for v in select r.visitor_id from sh_pack_due(p_hub, p_before) r order by 1 loop
+    exit when n_ans >= coalesce(p_max, 20000);
+    perform pg_advisory_xact_lock(hashtext('xp|' || v));   -- the same lock as an answer save and a rebuild
+    create temp table if not exists sh_pack_rows (id bigint primary key, qid text, correct boolean, t timestamptz, v2 boolean) on commit drop;
+    truncate sh_pack_rows;
+    insert into sh_pack_rows
+      select a.id, a.qid, a.correct, a.answered_at, exists (select 1 from answer_xp x where x.answer_id = a.id)
+      from personal_answers a where a.visitor_id = v and a.hub = p_hub;
+    -- each number as the readers work it out from the rows: sh_xp_rebuild's xp_days (rn per question and outcome, the
+    -- release's answers paying nothing there), get_hub_mastery's latest try (the later id on a tie), sh_insight_retries
+    with r as (
+      select p.*, (p.t at time zone 'America/Chicago')::date as d,
+        row_number() over (partition by p.qid, p.correct order by p.t) as rn,
+        row_number() over (partition by p.qid order by p.t, p.id) as k1,
+        row_number() over (partition by p.qid order by p.t desc, p.id desc) as kl,
+        lag(p.correct) over (partition by p.qid order by p.t, p.id) as prev_ok,
+        p.t - lag(p.t) over (partition by p.qid order by p.t, p.id) as gap,
+        row_number() over (partition by p.qid order by p.t, p.id) as kr
+      from sh_pack_rows p
+    ), dd as (
+      select r.d, count(*)::int as n, (count(*) filter (where r.correct))::int as c,
+        coalesce(sum(case when r.v2 then 0 when r.correct and r.rn = 1 then 10 when r.correct then 2 else 1 end), 0)::int as raw
+      from r group by r.d
+    ), gg as (
+      select case when gap < interval '10 minutes' then 1 when gap < interval '1 day' then 2 when gap < interval '3 days' then 3 else 4 end as ord,
+        prev_ok, count(*) as n, sum(correct::int) as ok
+      from r where kr > 1 group by 1, 2
+    )
+    select count(*)::int as answers, (count(*) filter (where r.correct))::int as correct, count(distinct r.qid)::int as questions,
+      (count(*) filter (where r.k1 = 1 and r.correct))::int as firsts_correct, (count(*) filter (where r.kl = 1 and r.correct))::int as latest_correct,
+      min(r.t) as first_at, max(r.t) as last_at,
+      (select jsonb_object_agg(dd.d::text, jsonb_build_array(dd.n, dd.c, dd.raw)) from dd) as day_rows,
+      jsonb_build_object(
+        'first_tries', count(*) filter (where r.kr = 1), 'first_ok', count(*) filter (where r.kr = 1 and r.correct),
+        'retries', count(*) filter (where r.kr > 1), 'retries_of_right', count(*) filter (where r.kr > 1 and r.prev_ok),
+        'quick_retries_of_missed', count(*) filter (where r.kr > 1 and not r.prev_ok and r.gap < interval '10 minutes'),
+        -- (the report sums these, so a hub with no such retry reads null there: kept as null here too)
+        'quick_retries_of_missed_ok', nullif(count(*) filter (where r.kr > 1 and not r.prev_ok and r.gap < interval '10 minutes'), 0)
+          * 0 + count(*) filter (where r.kr > 1 and not r.prev_ok and r.gap < interval '10 minutes' and r.correct),
+        'late_retries_of_missed', count(*) filter (where r.kr > 1 and not r.prev_ok and r.gap >= interval '1 day'),
+        'late_retries_of_missed_ok', nullif(count(*) filter (where r.kr > 1 and not r.prev_ok and r.gap >= interval '1 day'), 0)
+          * 0 + count(*) filter (where r.kr > 1 and not r.prev_ok and r.gap >= interval '1 day' and r.correct))
+      || coalesce((select jsonb_object_agg('gap' || gg.ord || case when gg.prev_ok then 'r' else 'm' end, jsonb_build_array(gg.n, gg.ok)) from gg), '{}'::jsonb)
+        as retries
+      into s from r;
+    select coalesce(sum(w.xp), 0)::int, coalesce(sum(w.base), 0)::int, max(w.at), max(w.d), count(*)::int
+      into t_xp, t_base, t_at, t_d, t_n
+      from xp_awards w join sh_pack_rows p on w.key = 'a:' || p.id where w.visitor_id = v and w.src = 'answer';
+    insert into answers_packed as t (visitor_id, hub, answers, correct, questions, firsts_correct, latest_correct, days, first_at, last_at,
+                                     medal, xp, base, crowns, day_rows, retries)
+      values (v, p_hub, s.answers, s.correct, s.questions, s.firsts_correct, s.latest_correct,
+              (select count(*) from jsonb_object_keys(s.day_rows)), s.first_at, s.last_at,
+              coalesce((select max(case a.kind when 'mastery-bronze' then 1 when 'mastery-silver' then 2 when 'mastery-gold' then 3 when 'mastery-crown' then 4 end)
+                        from achievements a where a.visitor_id = v and a.hub = p_hub and a.kind like 'mastery-%'), 0),
+              t_xp, t_base, t_base / 2, s.day_rows, s.retries)
+      on conflict (visitor_id, hub) do update set
+        answers = t.answers + excluded.answers, correct = t.correct + excluded.correct, questions = t.questions + excluded.questions,
+        firsts_correct = t.firsts_correct + excluded.firsts_correct, latest_correct = t.latest_correct + excluded.latest_correct,
+        day_rows = sh_pack_merge(t.day_rows, excluded.day_rows),
+        days = (select count(*) from jsonb_object_keys(sh_pack_merge(t.day_rows, excluded.day_rows))),
+        first_at = least(t.first_at, excluded.first_at), last_at = greatest(t.last_at, excluded.last_at),
+        medal = greatest(t.medal, excluded.medal), xp = t.xp + excluded.xp, base = t.base + excluded.base,
+        crowns = (t.base + excluded.base) / 2, retries = sh_pack_merge(t.retries, excluded.retries), packed_at = now();
+    -- the answers' awards: one row with the same base and paid XP (xp_award_totals moves by the difference: none in XP)
+    if t_n > 0 and t_base > 0 then
+      insert into xp_awards as w (visitor_id, key, src, hub, base, xp, at, d)
+        values (v, 'pack:' || p_hub || ':' || v, 'answer', p_hub, t_base, t_xp, t_at, t_d)
+        on conflict (visitor_id, key) do update set base = w.base + excluded.base, xp = w.xp + excluded.xp,
+          at = greatest(w.at, excluded.at), d = greatest(w.d, excluded.d);
+    end if;
+    delete from xp_awards w using sh_pack_rows p where w.visitor_id = v and w.src = 'answer' and w.key = 'a:' || p.id;
+    get diagnostics k = row_count; n_aw := n_aw + k;
+    delete from personal_answers a using sh_pack_rows p where a.id = p.id;   -- answer_xp goes with it (on delete cascade)
+    get diagnostics k = row_count; n_ans := n_ans + k;
+    delete from xp_seen x where x.visitor_id = v and x.hub = p_hub;
+    n_people := n_people + 1;
+  end loop;
+  perform set_config('sh.packing', 'off', true);
+  return jsonb_build_object('hub', p_hub, 'applied', true, 'people', n_people, 'answers', n_ans, 'awards', n_aw,
+    'left', (select count(*) from sh_pack_due(p_hub, p_before)));
+end;
+$$;
+revoke all on function public.sh_pack_answers(text, timestamptz, integer, boolean) from public, anon, authenticated;
+
+-- ====================================================================== 4. linking devices moves the summary
+create or replace function public.sh_link_answers_packed()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.alias_id = new.primary_id then return null; end if;
+  insert into answers_packed as t (visitor_id, hub, answers, correct, questions, firsts_correct, latest_correct, days, first_at, last_at,
+                                   medal, xp, base, crowns, day_rows, retries, packed_at)
+    select new.primary_id, p.hub, p.answers, p.correct, p.questions, p.firsts_correct, p.latest_correct, p.days, p.first_at, p.last_at,
+      p.medal, p.xp, p.base, p.crowns, p.day_rows, p.retries, p.packed_at
+    from answers_packed p where p.visitor_id = new.alias_id
+    on conflict (visitor_id, hub) do update set
+      answers = t.answers + excluded.answers, correct = t.correct + excluded.correct, questions = t.questions + excluded.questions,
+      firsts_correct = t.firsts_correct + excluded.firsts_correct, latest_correct = t.latest_correct + excluded.latest_correct,
+      day_rows = sh_pack_merge(t.day_rows, excluded.day_rows),
+      days = (select count(*) from jsonb_object_keys(sh_pack_merge(t.day_rows, excluded.day_rows))),
+      first_at = least(t.first_at, excluded.first_at), last_at = greatest(t.last_at, excluded.last_at),
+      medal = greatest(t.medal, excluded.medal), xp = t.xp + excluded.xp, base = t.base + excluded.base,
+      crowns = (t.base + excluded.base) / 2, retries = sh_pack_merge(t.retries, excluded.retries),
+      packed_at = greatest(t.packed_at, excluded.packed_at);
+  delete from answers_packed where visitor_id = new.alias_id;
+  return null;
+end;
+$$;
+revoke all on function public.sh_link_answers_packed() from public, anon, authenticated;
+drop trigger if exists visitor_links_answers_packed on public.visitor_links;
+create trigger visitor_links_answers_packed after insert or update of primary_id on public.visitor_links
+  for each row execute function public.sh_link_answers_packed();
+
+-- ====================================================================== 5. the readers
+-- ---------------------------------------------------------------- the delete trigger: no rebuild while packing
+create or replace function public.sh_xp_on_delete()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  -- v96: a packed hub's answers go without a rebuild (sh_pack_answers keeps every total itself)
+  if current_setting('sh.packing', true) = 'on' then return null; end if;
+  perform sh_xp_rebuild(array(select distinct visitor_id from old_rows where visitor_id is not null));
+  return null;
+end;
+$$;
+
+-- ---------------------------------------------------------------- the rebuild: the packed days and awards stay
+create or replace function public.sh_xp_rebuild(p_ids text[])
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if coalesce(cardinality(p_ids), 0) = 0 then return; end if;
+  perform pg_advisory_xact_lock(hashtext('xp|' || x.visitor_id))
+  from (select distinct unnest(p_ids) as visitor_id order by 1) x
+  where x.visitor_id is not null;
+  delete from xp_seen where visitor_id = any(p_ids);
+  delete from xp_days where visitor_id = any(p_ids);
+  delete from xp_visitors where visitor_id = any(p_ids);
+
+  insert into xp_seen (visitor_id, hub, qid, correct)
+    select distinct visitor_id, hub, qid, correct
+    from personal_answers where visitor_id = any(p_ids);
+
+  insert into xp_days (visitor_id, d, n, c, raw)
+    with pa as (
+      select a.visitor_id, a.correct, (a.answered_at at time zone 'America/Chicago')::date as d,
+        row_number() over (partition by a.visitor_id, a.hub, a.qid, a.correct order by a.answered_at) as rn,
+        exists (select 1 from answer_xp x where x.answer_id = a.id) as v2
+      from personal_answers a where a.visitor_id = any(p_ids)
+    )
+    , pd as (
+      select visitor_id, d, count(*)::integer as n, (count(*) filter (where correct))::integer as c,
+        coalesce(sum(case when v2 then 0 when correct and rn = 1 then 10 when correct then 2 else 1 end), 0)::integer as raw
+      from pa group by 1, 2
+      -- v96: each packed hub's share of the day (answers_packed.day_rows), added before the day's cap
+      union all
+      select p.visitor_id, e.key::date, (e.value->>0)::integer, (e.value->>1)::integer, (e.value->>2)::integer
+      from answers_packed p cross join lateral jsonb_each(p.day_rows) e where p.visitor_id = any(p_ids)
+    )
+    select visitor_id, d, sum(n)::integer, sum(c)::integer, sum(raw)::integer from pd group by 1, 2;
+
+  -- v78: the "A miss fixed" awards already paid stay as they were (the replay makes no new ones)
+  -- v96: and so do a packed hub's: its answers' award row ('pack:...') and the 20th-answer award of every day it had answers
+  -- (any of the ids': Link my devices moves the awards before the summary, and the answers' move rebuilds in between)
+  delete from xp_awards w where w.visitor_id = any(p_ids) and w.src in ('answer', 'goal20') and w.key not like 'pack:%'
+    and not (w.src = 'goal20' and exists (select 1 from answers_packed p where p.visitor_id = any(p_ids) and p.day_rows ? w.d::text));
+  insert into xp_awards (visitor_id, key, src, hub, base, xp, at, d)
+    select r.visitor_id, r.key, r.src, r.hub, r.base, r.xp, r.at, r.d from sh_xp_replay(p_ids) r
+    on conflict (visitor_id, key) do nothing;
+
+  insert into xp_visitors (visitor_id, xp, days, answers, correct, best_days)
+    with totals as (
+      select visitor_id, sum(least(raw, 600) + 20)::integer as xp, count(*)::integer as days,
+        sum(n)::integer as answers, sum(c)::integer as correct
+      from xp_days where visitor_id = any(p_ids) group by visitor_id
+    ), aw as (
+      select visitor_id, sum(xp)::integer as xp from xp_awards where visitor_id = any(p_ids) group by visitor_id
+    ), ids as (
+      select visitor_id from totals union select visitor_id from aw
+    ), islands as (
+      select visitor_id, d, d - row_number() over (partition by visitor_id order by d)::integer as grp
+      from xp_days where visitor_id = any(p_ids)
+    ), best as (
+      select visitor_id, max(len)::integer as best_days
+      from (select visitor_id, grp, count(*)::integer as len from islands group by 1, 2) runs
+      group by visitor_id
+    )
+    select i.visitor_id, coalesce(t.xp, 0) + coalesce(a.xp, 0), coalesce(t.days, 0), coalesce(t.answers, 0),
+      coalesce(t.correct, 0), coalesce(b.best_days, 0)
+    from ids i left join totals t using (visitor_id) left join aw a using (visitor_id) left join best b using (visitor_id);
+end;
+$$;
+
+-- ---------------------------------------------------------------- the first answer, packed ones included
+create or replace function public.first_seen(p_visitor_id text)
+returns timestamptz language sql stable set search_path = public as $$
+  -- v96: a packed hub's first answer too (anon_name orders two people with one name by it)
+  select min(t) from (select min(answered_at) as t from personal_answers where visitor_id = p_visitor_id
+                     union all select min(first_at) from answers_packed where visitor_id = p_visitor_id) x;
+$$;
+
+-- ---------------------------------------------------------------- a hub's mastery, packed hubs included
+create or replace function public.get_hub_mastery(p_visitor text)
+returns table(hub text, latest_correct integer, seen integer)
+language plpgsql stable security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  return query
+    select z.hub, sum(z.lc)::int, sum(z.sn)::int from (
+      select q.hub, count(*) filter (where l.correct) as lc, count(*) as sn
+      from (select s.hub, s.qid from xp_seen s where s.visitor_id = p_visitor group by s.hub, s.qid) q
+      cross join lateral (select a.correct from personal_answers a
+                          where a.visitor_id = p_visitor and a.hub = q.hub and a.qid = q.qid
+                          order by a.answered_at desc, a.id desc limit 1) l
+      group by q.hub
+      -- v96: a packed hub's numbers, as they were when it was packed
+      union all
+      -- (a hub brought back starts over: once there are answers there again, its packed numbers no longer count)
+      select p.hub, p.latest_correct, p.questions from answers_packed p where p.visitor_id = p_visitor
+        and not exists (select 1 from xp_seen s where s.visitor_id = p_visitor and s.hub = p.hub)
+    ) z group by z.hub;
+end;
+$$;
+
+-- ---------------------------------------------------------------- the check-ins against each person's answers
+create or replace function public.sh_exam_debriefs()
+returns jsonb language plpgsql stable set search_path = public as $$
+begin
+  return (
+    with d as (select * from exam_debriefs e order by e.created_at desc, e.id desc limit 2000),
+    who as (select distinct d.hub, d.visitor_id from d),
+    t as (select w.hub, w.visitor_id, coalesce(sum(h.n), 0) * 25 / 60 as minutes
+          from who w left join activity_hourly h on h.visitor_id = w.visitor_id and h.hub = w.hub
+          group by w.hub, w.visitor_id),
+    a0 as (select w.hub, w.visitor_id, count(pa.id) as n, count(pa.id) filter (where pa.correct) as c
+          from who w left join personal_answers pa on pa.visitor_id = w.visitor_id and pa.hub = w.hub
+          group by w.hub, w.visitor_id),
+    -- v96: a packed hub's answers from its summary (the same answered and accuracy)
+    a as (select a0.hub, a0.visitor_id, a0.n + coalesce(p.answers, 0) as answered,
+                 round(100.0 * (a0.c + coalesce(p.correct, 0)) / nullif(a0.n + coalesce(p.answers, 0), 0), 0) as accuracy
+          from a0 left join answers_packed p on p.visitor_id = a0.visitor_id and p.hub = a0.hub)
+    select coalesce(jsonb_agg(jsonb_build_object('hub', d.hub, 'exam', d.exam, 'visitor_id', d.visitor_id, 'answers', d.answers,
+        'created_at', d.created_at, 'minutes', t.minutes::bigint, 'answered', a.answered::bigint, 'accuracy', a.accuracy)
+      order by d.created_at desc, d.id desc), '[]'::jsonb)
+    from d
+    join t on t.hub = d.hub and t.visitor_id = d.visitor_id
+    join a on a.hub = d.hub and a.visitor_id = d.visitor_id);
+end;
+$$;
+
+-- ---------------------------------------------------------------- the Insights tab's answer counts
+create or replace function public.sh_insights(p_exams jsonb default '{}'::jsonb)
+returns jsonb language sql stable set search_path = public as $$
+with
+ex as (
+  select e.key as hub, (e.value #>> '{}')::date as exam
+  from jsonb_each(case when jsonb_typeof(p_exams) = 'object' then p_exams else '{}'::jsonb end) e
+  where jsonb_typeof(e.value) = 'string' and (e.value #>> '{}') ~ '^\d{4}-\d{2}-\d{2}$'),
+-- map each distinct section once (sh_surface per row costs ~30 us x every hourly row); materialized (v83), or PostgreSQL
+-- folds this into the join below and calls sh_surface once per hourly row after all (0.7 s of 1.1 on a copy)
+secmap as materialized (select s.section, sh_surface(s.section) as surf from (select distinct section from activity_hourly) s),
+h as (
+  select a.hub, a.visitor_id, (a.h at time zone 'America/Chicago')::date as d, m.surf, a.n
+  from activity_hourly a join secmap m on m.section = a.section where a.hub <> '' and a.hub !~ '^zz-'),
+v as (
+  select h.hub, h.visitor_id, count(distinct h.d) as days, sum(h.n) * 25 / 60.0 as mins,
+    sum(h.n) filter (where h.d between ex.exam - 2 and ex.exam) * 25 / 60.0 as last3,
+    sum(h.n) filter (where h.d <= ex.exam) * 25 / 60.0 as upto
+  from h left join ex on ex.hub = h.hub group by h.hub, h.visitor_id),
+-- v96: with each packed hub's answers from its summary
+pa as (select hub, visitor_id, sum(n) as n from (
+         select hub, visitor_id, count(*) as n from personal_answers group by hub, visitor_id
+         union all select hub, visitor_id, answers from answers_packed) z group by hub, visitor_id),
+span as (select hub, min(d) as first_day, max(d) as last_day from h group by hub),
+qs as (select hub, sum(attempts) as attempts, sum(correct) as correct, count(*) as questions from question_stats group by hub),
+mk as (select hub, count(*) as mocks, count(distinct visitor_id) as people, round(avg(100.0 * correct / nullif(total, 0))) as avg_pct
+       from mock_scores group by hub),
+card as (
+  select v.hub,
+    count(*) as people,
+    count(*) filter (where coalesce(pa.n, 0) > 0) as answerers,
+    count(*) filter (where coalesce(pa.n, 0) >= 50) as answered_50,
+    count(*) filter (where v.days = 1) as one_day,
+    count(*) filter (where v.days >= 3) as three_days,
+    count(*) filter (where v.mins < 5) as under_5,
+    round(percentile_cont(0.5) within group (order by v.mins)::numeric) as median_mins,
+    round(percentile_cont(0.9) within group (order by v.mins)::numeric) as p90_mins,
+    round(sum(v.mins)) as total_mins,
+    round(100 * sum(v.last3) / nullif(sum(v.upto), 0)) as last3_pct,
+    round(percentile_cont(0.5) within group (order by coalesce(pa.n, 0))::numeric) as median_answers
+  from v left join pa on pa.hub = v.hub and pa.visitor_id = v.visitor_id group by v.hub),
+hubs as (
+  select jsonb_agg(jsonb_build_object(
+    'hub', c.hub, 'exam', ex.exam, 'first_day', s.first_day, 'last_day', s.last_day,
+    'people', c.people, 'answerers', c.answerers, 'answered_50', c.answered_50, 'one_day', c.one_day,
+    'three_days', c.three_days, 'under_5', c.under_5, 'median_mins', c.median_mins, 'p90_mins', c.p90_mins,
+    'total_mins', c.total_mins, 'median_answers', c.median_answers,
+    'last3_pct', case when ex.exam <= (now() at time zone 'America/Chicago')::date then c.last3_pct end,
+    'attempts', coalesce(qs.attempts, 0), 'correct', coalesce(qs.correct, 0), 'questions_seen', coalesce(qs.questions, 0),
+    'mocks', coalesce(mk.mocks, 0), 'mock_people', coalesce(mk.people, 0), 'mock_avg_pct', mk.avg_pct
+  ) order by c.total_mins desc) as j
+  from card c join span s on s.hub = c.hub left join ex on ex.hub = c.hub
+  left join qs on qs.hub = c.hub left join mk on mk.hub = c.hub),
+surfaces as (
+  select jsonb_agg(jsonb_build_object('hub', x.hub, 'surface', x.surf, 'mins', x.mins, 'people', x.people) order by x.hub, x.mins desc) as j
+  from (select hub, surf, round(sum(n) * 25 / 60.0) as mins, count(distinct visitor_id) as people from h group by hub, surf) x),
+features as (
+  select jsonb_agg(to_jsonb(x) order by x.hub) as j from (
+    select hub, min(day) as since,
+      count(distinct visitor_id) filter (where kind = 'view') as viewers,
+      count(distinct visitor_id) filter (where kind like 'fig-seen:%') as fig_seen,
+      count(distinct visitor_id) filter (where kind like 'fig:%' or kind like 'fig-part:%') as fig_used,
+      count(distinct visitor_id) filter (where kind ~ '^pod:[^:]+:play$') as pod_play,
+      count(distinct visitor_id) filter (where kind ~ '^pod:[^:]+:q2$') as pod_half,
+      count(distinct visitor_id) filter (where kind ~ '^pod:[^:]+:q4$') as pod_end,
+      count(distinct visitor_id) filter (where kind = 'tts:secs') as listen_people,
+      coalesce(sum(n) filter (where kind = 'tts:secs'), 0) / 60 as listen_mins,
+      count(distinct visitor_id) filter (where kind = 'pin:add') as pinners,
+      count(distinct visitor_id) filter (where kind like 'hl:%') as highlighters,
+      count(distinct visitor_id) filter (where kind = 'mmap:open') as mind_maps,
+      count(distinct visitor_id) filter (where kind = 'notes-jump:shown') as find_in_notes,
+      count(distinct visitor_id) filter (where kind ~ '^tour(-hub)?:prompt$') as tour_prompted,
+      count(distinct visitor_id) filter (where kind ~ '^tour(-hub)?:start$') as tour_started,
+      count(distinct visitor_id) filter (where kind ~ '^tour(-hub)?:done$') as tour_done,
+      count(distinct visitor_id) filter (where kind ~ '^tour(-hub)?:decline$') as tour_declined,
+      count(distinct visitor_id) filter (where kind like 'state:%') as settings_people,
+      count(distinct visitor_id) filter (where kind in ('state:pet=off', 'state:pet=dash')) as pet_off,
+      count(distinct visitor_id) filter (where kind = 'state:fx=off') as fx_off,
+      count(distinct visitor_id) filter (where kind = 'state:eggs=off') as eggs_off
+    from feature_events where hub <> '' and hub !~ '^zz-' group by hub) x),
+rep as (
+  select hub, created_at, resolved, resolved_at, reply from question_flags
+  union all select coalesce(hub, ''), created_at, resolved, resolved_at, reply from hub_suggestions),
+voice as (
+  select jsonb_agg(to_jsonb(x) order by x.reports desc) as j from (
+    select hub, count(*) as reports, count(*) filter (where not resolved) as open,
+      count(*) filter (where reply is not null) as replied,
+      round((percentile_cont(0.5) within group (order by extract(epoch from resolved_at - created_at) / 3600)
+        filter (where resolved_at is not null))::numeric, 1) as median_hours_to_resolve,
+      max(created_at)::date as last_report
+    from rep group by hub) x),
+db as (
+  select distinct on (hub, exam, visitor_id) hub, exam, visitor_id, answers
+  from exam_debriefs where hub !~ '^zz-' order by hub, exam, visitor_id, created_at desc),
+checkins as (
+  select jsonb_agg(to_jsonb(x) order by x.exam) as j from (
+    select db.hub, db.exam, count(*) as people,
+      round(percentile_cont(0.5) within group (order by coalesce(v.mins, 0))::numeric) as their_median_mins,
+      (select c.median_mins from card c where c.hub = db.hub) as hub_median_mins,
+      (select c.people from card c where c.hub = db.hub) as hub_people,
+      round(avg((db.answers->>'ready')::numeric) filter (where db.answers->>'ready' ~ '^[1-5]$'), 1) as avg_ready,
+      (select jsonb_object_agg(m.k, m.n) from (
+         select d2.answers->>'match' as k, count(*) as n from db d2
+         where d2.hub = db.hub and d2.exam = db.exam and coalesce(d2.answers->>'match', '') <> '' group by 1) m) as match
+    from db left join v on v.hub = db.hub and v.visitor_id = db.visitor_id group by db.hub, db.exam) x),
+surveys as (
+  select jsonb_build_object('responses', count(*), 'declined', count(*) filter (where answers is null)) as j from survey_responses)
+select jsonb_build_object(
+  'generated_at', now(),
+  'hubs', coalesce((select j from hubs), '[]'::jsonb),
+  'surfaces', coalesce((select j from surfaces), '[]'::jsonb),
+  'features', coalesce((select j from features), '[]'::jsonb),
+  'voice', coalesce((select j from voice), '[]'::jsonb),
+  'checkins', coalesce((select j from checkins), '[]'::jsonb),
+  'surveys', (select j from surveys))
+$$;
+
+-- ---------------------------------------------------------------- the retries report
+create or replace function public.sh_insight_retries()
+returns jsonb language sql stable set search_path = public set work_mem = '64MB' as $$
+with
+r as (
+  select hub, correct,
+    lag(correct) over w as prev_ok,
+    answered_at - lag(answered_at) over w as gap,
+    row_number() over w as k
+  from personal_answers where hub <> '' and hub !~ '^zz-'
+  -- v96: the id breaks a tie (a mock's answers saved in the same instant), as the pack counts them
+  window w as (partition by hub, visitor_id, qid order by answered_at, id)),
+g as (
+  select case when gap < interval '10 minutes' then 1 when gap < interval '1 day' then 2 when gap < interval '3 days' then 3 else 4 end as ord,
+    prev_ok, count(*) as n, sum(correct::int) as ok
+  from r where k > 1 group by 1, 2),
+-- v96: the packed hubs' counts, kept in their summaries (answers_packed.retries)
+pk as (select p.hub, p.retries from answers_packed p where p.hub <> '' and p.hub !~ '^zz-'),
+g2 as (
+  select ord, prev_ok, sum(n) as n, sum(ok) as ok from (
+    select ord, prev_ok, n, ok from g
+    union all
+    select substr(e.key, 4, 1)::int, substr(e.key, 5, 1) = 'r', (e.value->>0)::bigint, (e.value->>1)::bigint
+    from pk cross join lateral jsonb_each(pk.retries) e where e.key ~ '^gap[1-4][rm]$') z
+  group by 1, 2),
+hb as (
+  select hub,
+    count(*) filter (where k = 1) as first_tries, sum(correct::int) filter (where k = 1) as first_ok,
+    count(*) filter (where k > 1) as retries,
+    count(*) filter (where k > 1 and prev_ok) as retries_of_right,
+    count(*) filter (where k > 1 and not prev_ok and gap < interval '10 minutes') as quick_retries_of_missed,
+    sum(correct::int) filter (where k > 1 and not prev_ok and gap < interval '10 minutes') as quick_retries_of_missed_ok,
+    count(*) filter (where k > 1 and not prev_ok and gap >= interval '1 day') as late_retries_of_missed,
+    sum(correct::int) filter (where k > 1 and not prev_ok and gap >= interval '1 day') as late_retries_of_missed_ok
+  from r group by hub),
+hb2 as (
+  select hub, sum(first_tries) as first_tries, sum(first_ok) as first_ok, sum(retries) as retries, sum(retries_of_right) as retries_of_right,
+    sum(quick_retries_of_missed) as quick_retries_of_missed, sum(quick_retries_of_missed_ok) as quick_retries_of_missed_ok,
+    sum(late_retries_of_missed) as late_retries_of_missed, sum(late_retries_of_missed_ok) as late_retries_of_missed_ok
+  from (select * from hb
+        union all
+        select pk.hub, (pk.retries->>'first_tries')::bigint, (pk.retries->>'first_ok')::bigint, (pk.retries->>'retries')::bigint,
+          (pk.retries->>'retries_of_right')::bigint, (pk.retries->>'quick_retries_of_missed')::bigint,
+          (pk.retries->>'quick_retries_of_missed_ok')::bigint, (pk.retries->>'late_retries_of_missed')::bigint,
+          (pk.retries->>'late_retries_of_missed_ok')::bigint
+        from pk) z group by hub)
+select jsonb_build_object(
+  'by_gap', coalesce((select jsonb_agg(jsonb_build_object(
+      'gap', (array['under 10 min', '10 min to 1 day', '1 to 3 days', '3+ days'])[g.ord],
+      'after', case when g.prev_ok then 'right' else 'missed' end, 'n', g.n, 'ok', g.ok) order by g.prev_ok, g.ord) from g2 g), '[]'::jsonb),
+  'by_hub', coalesce((select jsonb_agg(to_jsonb(hb) order by hb.first_tries desc) from hb2 hb), '[]'::jsonb))
+$$;
+
+-- ---------------------------------------------------------------- the data-quality drift check
+create or replace function public.sh_data_quality()
+returns jsonb language sql stable set search_path = public as $$
+select jsonb_build_object(
+  'generated_at', now(),
+  -- when each source last wrote: a source that stops while pings keep coming is broken tracking, not quiet students
+  'last_write', jsonb_build_object(
+    'activity_pings', (select max(pinged_at) from activity_pings),
+    'personal_answers', (select max(answered_at) from personal_answers),
+    'ui_clicks', (select max(day) from ui_clicks),
+    'feature_events', (select max(day) from feature_events where hub !~ '^zz-'),
+    'search_terms', (select max(day) from search_terms),
+    'mock_scores', (select max(created_at) from mock_scores),
+    'exam_debriefs', (select max(created_at) from exam_debriefs),
+    'survey_responses', (select max(created_at) from survey_responses),
+    'question_flags', (select max(created_at) from question_flags)),
+  -- rows from test hubs ('zz-...') or with no hub: exclude them, or delete them (vault/tasks retention note)
+  'test_rows', jsonb_build_object(
+    'feature_events', (select count(*) from feature_events where hub = '' or hub ~ '^zz-'),
+    'ui_clicks', (select count(*) from ui_clicks where hub = '' or hub ~ '^zz-'),
+    'activity_hourly', (select count(*) from activity_hourly where hub = '' or hub ~ '^zz-'),
+    'personal_answers', (select count(*) from personal_answers where hub = '' or hub ~ '^zz-')),
+  -- sections sh_surface() can't place: a new mode or sub-view to add to it, or no section at all (`offset 0`, v83: without it
+  -- PostgreSQL tests sh_surface on every hourly row before the distinct, 0.7 s of 1.0 on a copy)
+  'unmapped_sections', coalesce((select jsonb_agg(jsonb_build_object('hub', x.hub, 'section', x.section, 'pings', x.n,
+      'last_day', x.last_day) order by x.n desc) from (
+    select a.hub, a.section, sum(a.n) as n, max((a.h at time zone 'America/Chicago')::date) as last_day from activity_hourly a
+    join (select s.section from (select distinct section from activity_hourly offset 0) s where sh_surface(s.section) in ('other', 'unknown')) u
+      on u.section = a.section
+    where a.hub <> '' and a.hub !~ '^zz-' group by 1, 2) x), '[]'::jsonb),
+  -- every feature-event family, when it first and last fired: new ones need a row in vault/reference/event-taxonomy.md,
+  -- and one that stopped firing while its feature is still up is broken tracking
+  'event_families', coalesce((select jsonb_agg(jsonb_build_object('family', x.f, 'first_day', x.first_day,
+      'last_day', x.last_day, 'people', x.people, 'kinds', x.kinds) order by x.first_day desc, x.f) from (
+    select split_part(split_part(kind, ':', 1), '=', 1) as f, min(day) as first_day, max(day) as last_day,
+      count(distinct visitor_id) as people, count(distinct kind) as kinds
+    from feature_events where hub <> '' and hub !~ '^zz-' group by 1) x), '[]'::jsonb),
+  -- active time counted twice: more than 144 pings (60 min) from one visitor in one hour, e.g. two hubs visible side by side
+  'overcount', (select jsonb_build_object('visitor_hours', count(*), 'excess_minutes', coalesce(round(sum(x.t - 144) * 25 / 60.0), 0))
+    from (select visitor_id, h, sum(n) as t from activity_hourly group by 1, 2 having sum(n) > 144) x),
+  -- writes from a device id after it was linked to another (an old tab still open); they count as an extra person
+  -- (one index probe per linked id: a join would scan all of activity_pings, ~2 s)
+  'alias_writes', jsonb_build_object(
+    'activity_pings', (select coalesce(sum((select count(*) from activity_pings p
+                         where p.visitor_id = l.alias_id and p.pinged_at > l.linked_at + interval '1 minute')), 0) from visitor_links l),
+    'personal_answers', (select coalesce(sum((select count(*) from personal_answers a
+                           where a.visitor_id = l.alias_id and a.answered_at > l.linked_at + interval '1 minute')), 0) from visitor_links l)),
+  'identity', jsonb_build_object(
+    'visitor_ids', (select count(distinct visitor_id) from activity_visits),
+    'linked_aliases', (select count(*) from visitor_links)),
+  -- questions answered 20+ times with no picks in question_choices: "most popular wrong answer" can't be read for them
+  'choices_missing', coalesce((select jsonb_agg(jsonb_build_object('hub', x.hub, 'answered_20', x.q20, 'no_choices', x.nc)
+      order by x.nc desc) from (
+    select s.hub, count(*) filter (where s.attempts >= 20) as q20,
+      count(*) filter (where s.attempts >= 20 and not exists (select 1 from question_choices c where c.hub = s.hub and c.qid = s.qid)) as nc
+    from question_stats s where s.hub <> '' and s.hub !~ '^zz-' group by s.hub) x where x.nc > 0), '[]'::jsonb),
+  -- class-wide counters vs each person's rows: they are written by two separate calls and should agree within a few
+  'stats_drift', coalesce((select jsonb_agg(jsonb_build_object('hub', q.hub, 'question_stats', q.att, 'personal_answers', coalesce(p.n, 0))
+      order by abs(q.att - coalesce(p.n, 0)) desc) from (select hub, sum(attempts) as att from question_stats group by hub) q
+    -- v96: with the packed hubs' answers from their summaries
+    left join (select hub, sum(n) as n from (select hub, count(*) as n from personal_answers group by hub
+                                             union all select hub, answers from answers_packed) z group by hub) p on p.hub = q.hub
+    where abs(q.att - coalesce(p.n, 0)) > 5), '[]'::jsonb),
+  'storage', jsonb_build_object(
+    'database_mb', round(pg_database_size(current_database()) / 1048576.0),
+    'pings_last_7_days', (select count(*) from activity_pings where pinged_at > now() - interval '7 days'),
+    'answers_last_7_days', (select count(*) from personal_answers where answered_at > now() - interval '7 days'),
+    'tables', (select jsonb_agg(jsonb_build_object('table', c.relname, 'mb', round(pg_total_relation_size(c.oid) / 1048576.0, 1),
+        'rows', greatest(c.reltuples, 0)::bigint) order by pg_total_relation_size(c.oid) desc)
+      from pg_class c join pg_namespace n on n.oid = c.relnamespace
+      where n.nspname = 'public' and c.relkind = 'r' and pg_total_relation_size(c.oid) > 1048576)))
+$$;
+
+-- ====================================================================== 6. the retention job's pack step
+create or replace function public.sh_retention_run(p_apply boolean default false)
+returns jsonb language plpgsql set search_path = public as $$
+declare
+  c jsonb := '{}'::jsonb;
+  k bigint;
+  hd text;
+  cut_pings timestamptz := now() - interval '3 days';   -- v74: 3 days (Sam, 2026-11-18), was 30
+  cut_reach date := current_date - 30;                  -- v95: 30 days (Sam, 2026-11-22), was 90
+  cut_events date := current_date - 60;                 -- v95: 60 days (Sam, 2026-11-22), was 180
+  -- v93: the school year. Per-person time and question-health rows are kept 365 days, counted in whole Central days, so a
+  -- day is collapsed all at once on the night it turns a year old (and an hour never splits across two runs).
+  cut_year timestamptz := (((now() at time zone 'America/Chicago')::date - 365)::timestamp at time zone 'America/Chicago');
+  -- v96: a hub's answers are packed once its page has been down 30 days, those more than 30 days old, 20,000 a night
+  cut_pack timestamptz := now() - interval '30 days';
+  due_day date := (now() at time zone 'America/Chicago')::date - 30;
+  left_n bigint := 20000;
+  pr jsonb;
+  np bigint := 0;
+begin
+  -- raw pings older than 3 days, and test or blank-hub pings; their hours stay in activity_hourly / activity_visits
+  if p_apply then
+    perform set_config('sh.keep_rollups', 'on', true);
+    delete from activity_pings where pinged_at < cut_pings or hub = '' or hub ~ '^zz-';
+    get diagnostics k = row_count;
+    perform set_config('sh.keep_rollups', 'off', true);
+  else
+    select count(*) into k from activity_pings where pinged_at < cut_pings or hub = '' or hub ~ '^zz-';
+  end if;
+  c := c || jsonb_build_object('activity_pings', k);
+
+  -- v95: who tapped what, older than 30 days: day x page x target with people counts, then the per-person rows go
+  -- (ui_clicks keeps the counts, with no ids)
+  if p_apply then
+    insert into ui_click_reach_daily (day, hub, target, people)
+      select day, hub, target, count(*) from ui_click_reach          -- one row per visitor (the primary key)
+      where day < cut_reach and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, target) do update set people = ui_click_reach_daily.people + excluded.people;
+    delete from ui_click_reach where day < cut_reach or hub = '' or hub ~ '^zz-'; get diagnostics k = row_count;
+  else select count(*) into k from ui_click_reach where day < cut_reach or hub = '' or hub ~ '^zz-'; end if;
+  c := c || jsonb_build_object('ui_click_reach', k);
+
+  -- feature events older than 60 days (v95; 180 before): day x page x kind with people counts, then the per-person rows go
+  if p_apply then
+    insert into feature_daily (day, hub, kind, people, n)
+      select day, hub, kind, count(distinct visitor_id), sum(n) from feature_events
+      where day < cut_events and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, kind) do update set people = feature_daily.people + excluded.people, n = feature_daily.n + excluded.n;
+    delete from feature_events where day < cut_events or hub = '' or hub ~ '^zz-'; get diagnostics k = row_count;
+  else select count(*) into k from feature_events where day < cut_events or hub = '' or hub ~ '^zz-'; end if;
+  c := c || jsonb_build_object('feature_events', k);
+
+  -- the other rollups and counters: test hubs and blank hubs only
+  if p_apply then
+    delete from activity_hourly where hub = '' or hub ~ '^zz-'; get diagnostics k = row_count; c := c || jsonb_build_object('activity_hourly_test', k);
+    delete from ui_clicks where hub = '' or hub ~ '^zz-'; get diagnostics k = row_count; c := c || jsonb_build_object('ui_clicks_test', k);
+  else
+    c := c || jsonb_build_object('activity_hourly_test', (select count(*) from activity_hourly where hub = '' or hub ~ '^zz-'),
+                                 'ui_clicks_test', (select count(*) from ui_clicks where hub = '' or hub ~ '^zz-'));
+  end if;
+
+  -- v93: hub time older than the school year. First what its hours paid in time crowns (sh_time_crowns: 100 crowns per
+  -- hour of hub time, at most 144 pings a clock hour), kept per visitor as capped pings in activity_time_kept, so no
+  -- balance moves; then hub x section x day totals with people counts and no ids (activity_daily); then the per-person
+  -- hours go. Test and blank hubs pay nothing (the same filter as sh_time_crowns) and the test step above deletes them.
+  if p_apply then
+    insert into activity_time_kept (visitor_id, n)
+      select t.visitor_id, sum(least(t.n, 144)) from
+        (select visitor_id, h, sum(n) as n from activity_hourly
+         where h < cut_year and hub <> '' and hub <> 'zz-test' group by 1, 2) t
+      group by 1
+      on conflict (visitor_id) do update set n = activity_time_kept.n + excluded.n, updated_at = now();
+    insert into activity_daily (day, hub, section, people, n)
+      select (h at time zone 'America/Chicago')::date, hub, section, count(distinct visitor_id), sum(n) from activity_hourly
+      where h < cut_year and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, section) do update set people = activity_daily.people + excluded.people, n = activity_daily.n + excluded.n;
+    delete from activity_hourly where h < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from activity_hourly where h < cut_year; end if;
+  c := c || jsonb_build_object('activity_hourly_year', k);
+
+  -- v93: visits that ended before the school year: visits and people per Central day (of the visit's start), no ids
+  if p_apply then
+    insert into activity_visits_daily (day, visits, people)
+      select (first_at at time zone 'America/Chicago')::date, count(*), count(distinct visitor_id) from activity_visits
+      where last_at < cut_year group by 1
+      on conflict (day) do update set visits = activity_visits_daily.visits + excluded.visits,
+        people = activity_visits_daily.people + excluded.people;
+    delete from activity_visits where last_at < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from activity_visits where last_at < cut_year; end if;
+  c := c || jsonb_build_object('activity_visits_year', k);
+
+  -- v93: question health older than the school year (Sam, 2026-11-21: "Collapse after the year"): day x hub x question x
+  -- version totals (answers, right, first tries and retries, unanswered reads, the picks, median times, people), no ids.
+  -- Question health itself reads 120 days; question_stats and question_choices keep the all-time class totals already.
+  -- Since v95 this only reaches a live hub's rows: a hub whose page is down is rolled up by the step after it.
+  if p_apply then
+    insert into question_events_daily (day, hub, qid, v, people, answers, correct, firsts, firsts_correct, retries,
+                                       retries_correct, views, med_ms, med_expl_ms, choices)
+      select d.day, d.hub, d.qid, d.v, d.people, d.answers, d.correct, d.firsts, d.firsts_correct, d.retries, d.retries_correct,
+             d.views, d.med_ms, d.med_expl_ms,
+             coalesce((select jsonb_object_agg(x.choice, x.n) from
+                        (select e.choice::text as choice, count(*) as n from question_events e
+                         where e.at < cut_year and e.kind = 'answer' and e.choice is not null
+                           and (e.at at time zone 'America/Chicago')::date = d.day and e.hub = d.hub and e.qid = d.qid and e.v = d.v
+                         group by 1) x), '{}'::jsonb)
+      from (select (at at time zone 'America/Chicago')::date as day, hub, qid, v,
+                   count(distinct visitor_id) as people,
+                   count(*) filter (where kind = 'answer') as answers,
+                   count(*) filter (where kind = 'answer' and correct) as correct,
+                   count(*) filter (where kind = 'answer' and try = 1) as firsts,
+                   count(*) filter (where kind = 'answer' and try = 1 and correct) as firsts_correct,
+                   count(*) filter (where kind = 'answer' and try > 1) as retries,
+                   count(*) filter (where kind = 'answer' and try > 1 and correct) as retries_correct,
+                   count(*) filter (where kind = 'view') as views,
+                   (percentile_cont(0.5) within group (order by ms) filter (where kind = 'answer'))::int as med_ms,
+                   (percentile_cont(0.5) within group (order by expl_ms) filter (where kind = 'answer'))::int as med_expl_ms
+            from question_events where at < cut_year and hub <> '' and hub !~ '^zz-' group by 1, 2, 3, 4) d
+      on conflict (day, hub, qid, v) do update set
+        people = question_events_daily.people + excluded.people, answers = question_events_daily.answers + excluded.answers,
+        correct = question_events_daily.correct + excluded.correct, firsts = question_events_daily.firsts + excluded.firsts,
+        firsts_correct = question_events_daily.firsts_correct + excluded.firsts_correct,
+        retries = question_events_daily.retries + excluded.retries,
+        retries_correct = question_events_daily.retries_correct + excluded.retries_correct,
+        views = question_events_daily.views + excluded.views,
+        med_ms = coalesce(question_events_daily.med_ms, excluded.med_ms),
+        med_expl_ms = coalesce(question_events_daily.med_expl_ms, excluded.med_expl_ms),
+        choices = (select coalesce(jsonb_object_agg(z.k, z.n), '{}'::jsonb) from
+                    (select u.k, sum(u.n)::int as n from
+                      (select key as k, value::int as n from jsonb_each_text(question_events_daily.choices)
+                       union all select key, value::int from jsonb_each_text(excluded.choices)) u group by u.k) z);
+    delete from question_events where at < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from question_events where at < cut_year; end if;
+  c := c || jsonb_build_object('question_events_year', k);
+
+  -- v95: question health of a hub whose page came down (Sam, 2026-11-22): rolled up the same way, then deleted, a hub at
+  -- a time (hubs_down, written by the After merge workflow). Every night, for rows a page sent after it came down too.
+  k := 0;
+  for hd in select d.hub from hubs_down d where exists (select 1 from question_events e where e.hub = d.hub) order by d.day, d.hub loop
+    if p_apply then k := k + sh_retention_hub_down(hd);
+    else k := k + (select count(*) from question_events where hub = hd); end if;
+  end loop;
+  c := c || jsonb_build_object('question_events_down', k);
+
+  -- v96: the answers of a hub whose page came down 30 or more days ago (Sam, 2026-11-22: "30 days after a hub's page comes
+  -- down, each person's answers for it are packed into one summary row per hub"), a person at a time, at most about
+  -- 20,000 answers a night (whole people), oldest hub first; nobody's XP, crowns, rank, trophies, medals or boards move.
+  -- A dry run counts every answer due, past tonight's 20,000 too.
+  k := 0;
+  for hd in select d.hub from hubs_down d where d.day <= due_day
+      and exists (select 1 from personal_answers a where a.hub = d.hub) order by d.day, d.hub loop
+    if p_apply then
+      exit when left_n <= 0;
+      pr := sh_pack_answers(hd, cut_pack, left_n::int, true);
+      k := k + (pr->>'answers')::bigint; np := np + (pr->>'people')::bigint; left_n := left_n - (pr->>'answers')::bigint;
+    else
+      select k + coalesce(sum(r.n), 0), np + count(*) into k, np from sh_pack_due(hd, cut_pack) r;
+    end if;
+  end loop;
+  c := c || jsonb_build_object('answers_packed', k, 'answers_packed_people', np);
+
+  -- reports and suggestions: the sender's id goes 120 days after the reply (the reply has reached their Inbox by then)
+  if p_apply then
+    update question_flags set visitor_id = null where visitor_id is not null and resolved and resolved_at < now() - interval '120 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('question_flags_ids', k);
+    update hub_suggestions set visitor_id = null where visitor_id is not null and resolved and resolved_at < now() - interval '120 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('hub_suggestions_ids', k);
+  else
+    c := c || jsonb_build_object(
+      'question_flags_ids', (select count(*) from question_flags where visitor_id is not null and resolved and resolved_at < now() - interval '120 days'),
+      'hub_suggestions_ids', (select count(*) from hub_suggestions where visitor_id is not null and resolved and resolved_at < now() - interval '120 days'));
+  end if;
+
+  -- exam check-ins: compared with the person's own use only in that hub's retrospective; the id goes after a year
+  if p_apply then
+    update exam_debriefs set visitor_id = 'anon-' || id where visitor_id !~ '^anon-' and created_at < now() - interval '1 year';
+    get diagnostics k = row_count;
+  else select count(*) into k from exam_debriefs where visitor_id !~ '^anon-' and created_at < now() - interval '1 year'; end if;
+  c := c || jsonb_build_object('exam_debriefs_ids', k);
+
+  -- surveys: "No thanks" rows only stop a live survey asking twice; answers lose their id 90 days after it closed
+  -- (closed = not active, or past ends_at; when it closed = ends_at, else its last response)
+  if p_apply then
+    delete from survey_responses r using surveys s where s.id = r.survey_id and r.answers is null
+      and (not s.active or s.ends_at < now());
+    get diagnostics k = row_count; c := c || jsonb_build_object('survey_declines', k);
+    update survey_responses r set visitor_id = 'anon-' || r.id from surveys s
+      where s.id = r.survey_id and r.answers is not null and r.visitor_id !~ '^anon-' and (not s.active or s.ends_at < now())
+        and coalesce(s.ends_at, (select max(x.created_at) from survey_responses x where x.survey_id = s.id)) < now() - interval '90 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('survey_answer_ids', k);
+  else
+    c := c || jsonb_build_object(
+      'survey_declines', (select count(*) from survey_responses r join surveys s on s.id = r.survey_id
+                          where r.answers is null and (not s.active or s.ends_at < now())),
+      'survey_answer_ids', (select count(*) from survey_responses r join surveys s on s.id = r.survey_id
+                            where r.answers is not null and r.visitor_id !~ '^anon-' and (not s.active or s.ends_at < now())
+                              and coalesce(s.ends_at, (select max(x.created_at) from survey_responses x where x.survey_id = s.id)) < now() - interval '90 days'));
+  end if;
+
+  -- the idea board: an idea hidden (by three reports, or by Sam) and not restored for 90 days goes, with its votes,
+  -- reports and Inbox notes (they go with their idea: on delete cascade). Sam, 2026-11-11.
+  if p_apply then delete from ideas where hidden and hidden_at < now() - interval '90 days'; get diagnostics k = row_count;
+  else select count(*) into k from ideas where hidden and hidden_at < now() - interval '90 days'; end if;
+  c := c || jsonb_build_object('ideas_hidden', k);
+
+  -- device-link attempts: only the last hour is read (the rate limit)
+  if p_apply then delete from link_attempts where tried_at < now() - interval '7 days'; get diagnostics k = row_count;
+  else select count(*) into k from link_attempts where tried_at < now() - interval '7 days'; end if;
+  c := c || jsonb_build_object('link_attempts', k);
+
+  if p_apply then
+    analyze activity_pings;
+    insert into retention_runs (database_mb, counts) values (round(pg_database_size(current_database()) / 1048576.0, 1), c);
+  end if;
+  return jsonb_build_object('applied', p_apply, 'counts', c,
+    'cutoffs', jsonb_build_object('activity_pings', cut_pings, 'ui_click_reach', cut_reach, 'feature_events', cut_events,
+                                  'school_year', cut_year, 'answers_packed', cut_pack));
+end;
+$$;
+revoke all on function public.sh_retention_run(boolean) from public, anon, authenticated;
+
+-- ====================================================================== checks (run by hand, each alone, before and after a pack)
+-- Every number is a total over the class, or a count of people whose number changed; nothing per person leaves the database.
+-- Before the first pack, keep the class's totals in a scratch table (admin-only):
+--   create table if not exists public.zz_pack_check as
+--     select x.visitor_id, x.xp, x.days, x.answers, x.correct, x.best_days, (sh_wallet(x.visitor_id)->>'earned')::int as earned,
+--            (select coalesce(sum(t.base), 0) from xp_award_totals t where t.visitor_id = x.visitor_id) as base,
+--            (select coalesce(sum(t.xp), 0) from xp_award_totals t where t.visitor_id = x.visitor_id) as award_xp
+--     from xp_visitors x;
+--   alter table public.zz_pack_check enable row level security; revoke all on public.zz_pack_check from anon, authenticated;
+-- After each pack, the people whose numbers moved (0 expected) and the class's totals before and after:
+--   select count(*) filter (where z.xp is distinct from x.xp or z.days is distinct from x.days or z.answers is distinct from x.answers
+--            or z.correct is distinct from x.correct or z.best_days is distinct from x.best_days) as xp_moved,
+--          count(*) filter (where z.earned is distinct from (sh_wallet(z.visitor_id)->>'earned')::int) as crowns_moved,
+--          count(*) filter (where z.base is distinct from (select coalesce(sum(t.base), 0) from xp_award_totals t where t.visitor_id = z.visitor_id)
+--            or z.award_xp is distinct from (select coalesce(sum(t.xp), 0) from xp_award_totals t where t.visitor_id = z.visitor_id)) as awards_moved,
+--          sum(z.xp) as xp_before, sum(x.xp) as xp_after
+--   from zz_pack_check z left join xp_visitors x using (visitor_id);
+-- The awards' running totals still equal their sums (v79's check; no rows):
+--   select visitor_id, src from (select visitor_id, src, count(*) n, sum(base) b, sum(xp) x from xp_awards group by 1, 2) s
+--   full join (select * from xp_award_totals where n <> 0 or base <> 0 or xp <> 0) t using (visitor_id, src)
+--   where s.n is distinct from t.n or s.b is distinct from t.base or s.x is distinct from t.xp;
+-- Every packed answer is in a summary: sum(answers_packed.answers) per hub, against the hub's count before (the dry run's).
+-- Drop zz_pack_check when the last hub due is packed.
+
+-- ====================================================================== migration_v99.sql
+-- (applied live on 2026-11-22 at about 16:45 UTC, 10:45 am Central (through the connector as v99_mystery_box_studying_now_crowns_board, from the file at 4ed6dfd; all ten function bodies md5-checked after, the sh-crowns-board job's first run wrote 8 rows, PR #538))
+-- v99 (2026-11-22): the idea board's "Drip for Timmy" (Sam set it Planned: "You can already visit other timmys, but ill try
+-- to make a way where you can specifically select the people currently online. You already earn gold crowns for those
+-- things, but we can add a mystery box"). Three new parts, no function replaced:
+--
+--   1. The mystery box, in Timmy's shop: Shiny Gold Crowns for one random piece of the everyday shop that you don't own yet.
+--      The roll is made here, in one call that is idempotent on its request id, as buy_item is. Its rules are sh_box_rules():
+--      the price (750 crowns), how many a Central day (3) and the odds by rarity (40 / 30 / 18 / 9 / 3 in a hundred). Only
+--      rarities you still have a piece of can come out, so the odds a page shows are worked out for you (get_mystery_box):
+--      a rarity you own all of has its share spread over the rest. When you own every piece it could give, it sells nothing.
+--      What it can give: the everyday rotation (rotates, no season, no gift, no rank, not the always-shelf; outfits, homes,
+--      scenes, yard pieces, upgrades and paints, the year-round collections included). Never a seasonal piece (Sam,
+--      2026-11-10: holiday content only in its season), a rare costume (they are found by spotting Timmy in one), a rank
+--      piece (earned), a snack or a boost.
+--      A box is one pet_purchases row: the piece it gave as item_id, kind 'box', the box's price. So sh_wallet's spending
+--      (the sum of price), Link my devices, the collections (pet_inventory) and tools/economy.sql's E5 (kind and rarity)
+--      count it with no change, and buy_item, sh_wallet and get_my_shop are untouched.
+--   2. Studying now: get_studying_now(visitor), the people with a hub open right now (a study ping in the last 3 minutes, any
+--      hub: the admin page's "Live" rule, migration_v50) who picked their own name for the boards (a visitor_names row), so
+--      someone can pick one and visit their place. Each comes as get_place shows them: the name, the visit key, the rank and
+--      the mastery flair; never an id, a hub, a section or a time. Two linked devices are one person; the caller and the
+--      caller's linked devices are left out. `others` is how many people are studying now besides the caller (named or
+--      not), a count with nothing about who. No opt-out, as for visiting (Sam, 2026-11-11), with one difference: someone
+--      with the generated name never shows, so going back to a random name takes you off the list.
+--
+--   3. The Crowns board (Sam, 2026-11-22, on this PR: "Replace study streaks with crowns balance"): the dashboard
+--      leaderboard's Study streaks tab becomes the class's Shiny Gold Crowns on hand. A balance is sh_wallet's, about
+--      50-100 ms for a busy student, too slow to work out for the whole class (176 people) on every look. So it is worked
+--      out ahead into crowns_board, a few people at a time, by pg_cron's sh-crowns-board job (every 2 minutes, up to 8
+--      people, at most 2 s): first anyone whose XP or spending moved since theirs was worked out (the busiest first), then
+--      anyone whose balance is over an hour old (study time pays crowns too). get_crowns_board_v2 reads it, working out
+--      only the caller's own balance live, so your own row is always right. It is filled by the job, not here: the first
+--      pass takes about 45 minutes, highest XP first. The streaks board's function (get_leaderboard_v2) stays.
+--
+-- Written and tested on a throwaway copy of supabase/schema.sql (tools/release/xp.js section 18, rls.js). Nothing is
+-- backfilled: function definitions, one new table (crowns_board, empty until the job fills it) and the job, safe at any
+-- hour.
+
+set local lock_timeout = '3s';
+
+-- ====================================================================== 1. the mystery box
+-- its rules, in one place: the price, how many a Central day, and each rarity's share (out of 100) of the roll
+create or replace function public.sh_box_rules()
+returns jsonb language plpgsql immutable set search_path = public as $$
+begin
+  return jsonb_build_object('price', 750, 'per_day', 3,
+    'odds', jsonb_build_array(
+      jsonb_build_object('rarity', 'common', 'w', 40), jsonb_build_object('rarity', 'uncommon', 'w', 30),
+      jsonb_build_object('rarity', 'rare', 'w', 18), jsonb_build_object('rarity', 'epic', 'w', 9),
+      jsonb_build_object('rarity', 'legendary', 'w', 3)));
+end;
+$$;
+
+-- what the box can give: the everyday rotation's pieces, and for a visitor only those they haven't bought (a gift, a rank
+-- piece and a seasonal one are never in it, so "owned" here is pet_inventory alone)
+create or replace function public.sh_box_pool(p_visitor text)
+returns table(item_id text, rarity text) language plpgsql stable security definer set search_path = public as $$
+begin
+  return query select i.id, i.rarity from shop_items i
+    where i.active and i.rotates and not i.shelf and not i.gift and i.season is null and i.rank_tier is null
+      and i.kind in ('outfit', 'home', 'scene', 'yard', 'upgrade')
+      and (p_visitor is null or not exists (select 1 from pet_inventory v where v.visitor_id = p_visitor and v.item_id = i.id));
+end;
+$$;
+
+-- the odds for one visitor: each rarity's share, how many of its pieces they don't have (n_left) and how many there are
+-- (n_of), and its chance now: its share over the shares of the rarities with a piece left (null when none is left)
+create or replace function public.sh_box_odds(p_visitor text)
+returns table(rarity text, ord integer, w integer, n_left integer, n_of integer, chance numeric)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  return query
+  with r as (select o->>'rarity' as rarity, (o->>'w')::integer as w, n::integer as ord
+             from jsonb_array_elements(sh_box_rules()->'odds') with ordinality as e(o, n)),
+  pool_all as (select p.rarity, count(*)::integer as n from sh_box_pool(null) p group by p.rarity),
+  pool_me as (select p.rarity, count(*)::integer as n from sh_box_pool(p_visitor) p group by p.rarity),
+  x as (select r.rarity, r.ord, r.w, coalesce(m.n, 0) as n_left, coalesce(a.n, 0) as n_of
+        from r left join pool_all a on a.rarity = r.rarity left join pool_me m on m.rarity = r.rarity)
+  select x.rarity, x.ord, x.w, x.n_left, x.n_of,
+    case when x.n_left > 0 then round(x.w::numeric / nullif(sum(x.w) filter (where x.n_left > 0) over (), 0), 4) end
+  from x order by x.ord;
+end;
+$$;
+
+-- what a page shows before you open one: the price, the day's limit and how many are left today, the pieces it could still
+-- give you, the odds for you now, and your balance. With no visitor: the box as it is for someone who owns nothing.
+-- sh_box_info takes the Central date (the tests set it; null = today); get_mystery_box is what a page calls.
+create or replace function public.sh_box_info(p_day date, p_visitor text)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare dd date := coalesce(p_day, (now() at time zone 'America/Chicago')::date); cfg jsonb := sh_box_rules();
+  ok boolean := p_visitor is not null and length(p_visitor) between 1 and 80; v text; n_today integer := 0;
+begin
+  v := case when ok then p_visitor end;
+  if ok then select count(*)::integer into n_today from pet_purchases p where p.visitor_id = p_visitor and p.kind = 'box' and p.day = dd; end if;
+  return jsonb_build_object(
+    'day', dd,
+    'price', (cfg->>'price')::integer,
+    'per_day', (cfg->>'per_day')::integer,
+    'today', n_today,
+    'left_today', greatest(0, (cfg->>'per_day')::integer - n_today),
+    'left', coalesce((select sum(o.n_left) from sh_box_odds(v) o), 0)::integer,
+    'of', coalesce((select sum(o.n_of) from sh_box_odds(v) o), 0)::integer,
+    'odds', coalesce((select jsonb_agg(jsonb_build_object('rarity', o.rarity, 'chance', o.chance, 'left', o.n_left, 'of', o.n_of) order by o.ord)
+      from sh_box_odds(v) o), '[]'::jsonb),
+    'balance', case when ok then (sh_wallet(p_visitor)->>'balance')::integer end);
+end;
+$$;
+
+create or replace function public.get_mystery_box(p_visitor text)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+begin
+  return sh_box_info(null, p_visitor);
+end;
+$$;
+
+-- open one: the day's limit, a piece left to give, enough gold crowns; then the rarity by p_r1 over the shares of the
+-- rarities with a piece left, and the piece by p_r2 among that rarity's pieces you don't have (by id). Idempotent on
+-- p_request, as buy_item: the same request again gives the first answer with repeat: true and opens nothing; another
+-- visitor's request id is refused (dup). The same per-visitor lock as answers and purchases, so two taps can't both pass
+-- the balance or the day's limit. The answer: the piece (item, kind, rarity, name), the price, the balance after, and how
+-- many are left today and in the box for you.
+-- sh_box_open takes the Central date and the two rolls (the tests set them); open_mystery_box is what a page calls.
+create or replace function public.sh_box_open(p_day date, p_visitor text, p_request text, p_r1 double precision, p_r2 double precision)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare dd date := coalesce(p_day, (now() at time zone 'America/Chicago')::date); cfg jsonb := sh_box_rules();
+  v_price integer := (cfg->>'price')::integer; v_per integer := (cfg->>'per_day')::integer;
+  r1 double precision := greatest(0, least(0.999999, coalesce(p_r1, 0))); r2 double precision := greatest(0, least(0.999999, coalesce(p_r2, 0)));
+  prev record; n_today integer; v_rar text; n_rar integer; v_item text; it record; bal integer; pid bigint; v_resp jsonb; n_left integer;
+begin
+  if p_visitor is null or length(p_visitor) not between 1 and 80
+     or p_request is null or p_request !~ '^[A-Za-z0-9_-]{8,64}$' then return jsonb_build_object('ok', false, 'error', 'bad'); end if;
+  perform pg_advisory_xact_lock(hashtext('xp|' || p_visitor));
+  select p.visitor_id, p.resp into prev from pet_purchases p where p.request_id = p_request;
+  if found then
+    if prev.visitor_id = p_visitor then return coalesce(prev.resp, '{}'::jsonb) || jsonb_build_object('repeat', true); end if;
+    return jsonb_build_object('ok', false, 'error', 'dup');
+  end if;
+  select count(*)::integer into n_today from pet_purchases p where p.visitor_id = p_visitor and p.kind = 'box' and p.day = dd;
+  if n_today >= v_per then return jsonb_build_object('ok', false, 'error', 'today', 'per_day', v_per); end if;
+  select z.rarity into v_rar from (
+    select o.rarity, o.ord, sum(o.w) over (order by o.ord) as cum, sum(o.w) over () as tot from sh_box_odds(p_visitor) o where o.n_left > 0
+  ) z where z.cum > r1 * z.tot order by z.ord limit 1;
+  if v_rar is null then return jsonb_build_object('ok', false, 'error', 'empty'); end if;
+  bal := (sh_wallet(p_visitor)->>'balance')::integer;
+  if bal < v_price then return jsonb_build_object('ok', false, 'error', 'balance', 'balance', bal, 'price', v_price); end if;
+  select count(*)::integer into n_rar from sh_box_pool(p_visitor) b where b.rarity = v_rar;
+  select b.item_id into v_item from sh_box_pool(p_visitor) b where b.rarity = v_rar order by b.item_id
+    offset least(n_rar - 1, floor(r2 * n_rar)::integer) limit 1;
+  select * into it from shop_items i where i.id = v_item;
+  insert into pet_purchases (visitor_id, item_id, kind, price, hp, request_id, day)
+    values (p_visitor, v_item, 'box', v_price, null, p_request, dd) returning id into pid;
+  insert into pet_inventory (visitor_id, item_id) values (p_visitor, v_item) on conflict do nothing;
+  select count(*)::integer into n_left from sh_box_pool(p_visitor);
+  v_resp := jsonb_build_object('ok', true, 'box', true, 'item', v_item, 'kind', it.kind, 'rarity', it.rarity, 'name', it.name,
+    'price', v_price, 'balance', bal - v_price, 'today', n_today + 1, 'left_today', greatest(0, v_per - n_today - 1), 'left', n_left);
+  update pet_purchases set resp = v_resp where id = pid;
+  return v_resp;
+end;
+$$;
+
+create or replace function public.open_mystery_box(p_visitor text, p_request text)
+returns jsonb language plpgsql volatile security definer set search_path = public as $$
+begin
+  return sh_box_open(null, p_visitor, p_request, random(), random());
+end;
+$$;
+
+-- ====================================================================== 2. studying now
+-- the people with a hub open right now who picked their own name for the boards, to pick one and visit their place.
+-- "Now" is a study ping in the last 3 minutes in any hub (activity_pings_time_idx: a few minutes of rows). Each person once
+-- (a linked device under the id that remains), never the caller or the caller's linked devices, and only someone get_place
+-- can open (on a board: XP, an answer streak or an arcade score). At most 50, by name. Nothing about anyone who isn't
+-- studying, and of those who are, only the named ones' name, key, rank and flair; `others` counts everyone studying now
+-- but the caller, and `you` says whether the caller is.
+create or replace function public.get_studying_now(p_visitor text default null)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare me text;
+begin
+  if p_visitor is not null and length(p_visitor) not between 1 and 80 then return null; end if;
+  me := coalesce((select l.primary_id from visitor_links l where l.alias_id = p_visitor), p_visitor);
+  return (
+    with recent as (
+      select distinct coalesce(l.primary_id, p.visitor_id) as who
+      from activity_pings p left join visitor_links l on l.alias_id = p.visitor_id
+      where p.pinged_at > now() - interval '3 minutes' and p.pinged_at < now() + interval '1 minute' and coalesce(p.hub, '') <> '' and p.hub !~ '^zz-'
+    ),
+    named as (
+      select r.who, vn.display_name as name from recent r join visitor_names vn on vn.visitor_id = r.who
+      where r.who is distinct from me and r.who is distinct from p_visitor
+        and (exists (select 1 from xp_visitors x where x.visitor_id = r.who)
+          or exists (select 1 from correct_streaks c where c.visitor_id = r.who)
+          or exists (select 1 from arcade_scores a where a.visitor_id = r.who))
+      order by lower(vn.display_name), vn.display_name limit 50
+    )
+    select jsonb_build_object(
+      'minutes', 3,
+      'you', me is not null and exists (select 1 from recent r where r.who = me),
+      'others', (select count(*) from recent r where r.who is distinct from me and r.who is distinct from p_visitor)::integer,
+      'people', coalesce((select jsonb_agg(jsonb_build_object('name', n.name, 'visit', sh_visit_key(n.who),
+          'rank', jsonb_build_object('journey', k.journey, 'tier', k.tier, 'level', k.level), 'flair', sh_mastery_flair(n.who))
+          order by lower(n.name), n.name)
+        from named n left join xp_visitors x on x.visitor_id = n.who cross join lateral sh_rank(coalesce(x.xp, 0)) k), '[]'::jsonb))
+  );
+end;
+$$;
+
+-- ====================================================================== 3. the Crowns board
+-- each person's Shiny Gold Crowns on hand, as sh_wallet worked it out at `at`, with the XP and spending it was worked out
+-- from (so a refresh can tell whose has moved). Never read directly by a page: get_crowns_board_v2 below.
+create table if not exists public.crowns_board (
+  visitor_id text primary key,
+  balance integer not null,
+  xp integer not null,
+  spent integer not null,
+  at timestamptz not null default now()
+);
+alter table public.crowns_board enable row level security;
+revoke all on table public.crowns_board from public, anon, authenticated;
+create index if not exists crowns_board_balance_idx on public.crowns_board (balance desc);
+
+-- work out up to p_n balances, at most about 2 s of it: first the people whose XP or spending moved since theirs was
+-- worked out (or never worked out), highest XP first, then anyone over an hour old, oldest first. A device linked to
+-- another (its rows are under the id that remains) and anyone with no XP left are taken off. Returns how many it did.
+create or replace function public.sh_crowns_refresh(p_n integer default 8)
+returns integer language plpgsql security definer set search_path = public as $$
+declare c record; n integer := 0; w jsonb; t0 timestamptz := clock_timestamp();
+begin
+  delete from crowns_board b where not exists (select 1 from xp_visitors v where v.visitor_id = b.visitor_id)
+    or exists (select 1 from visitor_links l where l.alias_id = b.visitor_id);
+  for c in
+    with sp as (select p.visitor_id, sum(p.price)::integer as spent from pet_purchases p group by p.visitor_id),
+    cand as (
+      select v.visitor_id, v.xp, coalesce(sp.spent, 0) as spent, b.at,
+        (b.visitor_id is null or b.xp is distinct from v.xp or b.spent is distinct from coalesce(sp.spent, 0)) as moved
+      from xp_visitors v left join sp on sp.visitor_id = v.visitor_id left join crowns_board b on b.visitor_id = v.visitor_id
+      where not exists (select 1 from visitor_links l where l.alias_id = v.visitor_id)
+    )
+    select cand.visitor_id, cand.xp, cand.spent from cand where cand.moved or cand.at < now() - interval '1 hour'
+    order by cand.moved desc, case when cand.moved then cand.xp end desc nulls last, cand.at nulls first, cand.visitor_id
+    limit greatest(1, least(coalesce(p_n, 8), 200))
+  loop
+    exit when n > 0 and clock_timestamp() - t0 > interval '2 seconds';
+    w := sh_wallet(c.visitor_id);
+    insert into crowns_board (visitor_id, balance, xp, spent, at)
+      values (c.visitor_id, coalesce((w->>'balance')::integer, 0), c.xp, c.spent, now())
+      on conflict (visitor_id) do update set balance = excluded.balance, xp = excluded.xp, spent = excluded.spent, at = excluded.at;
+    n := n + 1;
+  end loop;
+  -- the job's own run log: kept 2 days (pg_cron keeps every run otherwise)
+  if extract(minute from now()) = 40 and to_regclass('cron.job_run_details') is not null then
+    begin
+      execute $q$delete from cron.job_run_details where end_time < now() - interval '2 days'
+                 and jobid in (select jobid from cron.job where jobname = 'sh-crowns-board')$q$;
+    exception when others then null;
+    end;
+  end if;
+  return n;
+end;
+$$;
+
+-- the board: the top p_limit (10, at most 50) by crowns on hand, ties sharing a place, and the caller's own row wherever
+-- it falls (is_me), each as the other _v2 boards give a row: the leaderboard name, the rank (from XP), the mastery
+-- flair and the visit key, never an id. The caller's balance is worked out now (one sh_wallet), the rest come from
+-- crowns_board; a balance of 0 isn't listed (but yours is). A linked device is its id that remains.
+create or replace function public.get_crowns_board_v2(p_visitor text default null, p_limit integer default 10)
+returns table(rnk bigint, display_name text, crowns integer, xp integer, journey integer, tier integer, level integer, step integer, is_me boolean, flair text, visit text)
+language plpgsql stable security definer set search_path = public as $$
+declare me text; my integer;
+begin
+  if p_visitor is not null and length(p_visitor) between 1 and 80 then
+    me := coalesce((select l.primary_id from visitor_links l where l.alias_id = p_visitor), p_visitor);
+    if exists (select 1 from xp_visitors v where v.visitor_id = me) then my := coalesce((sh_wallet(me)->>'balance')::integer, 0); end if;
+  end if;
+  return query
+  with b as (
+    select c.visitor_id as who, case when c.visitor_id = me and my is not null then my else c.balance end as crowns from crowns_board c
+    union all select me, my where my is not null and not exists (select 1 from crowns_board c where c.visitor_id = me)
+  ), r as (
+    select b.who, b.crowns, rank() over (order by b.crowns desc) as rk from b where b.crowns > 0 or b.who = me
+  ), top as (
+    select * from r where r.rk <= greatest(1, least(coalesce(p_limit, 10), 50)) or r.who = me
+  )
+  select t.rk, coalesce(vn.display_name, anon_name(t.who)), t.crowns, coalesce(x.xp, 0), k.journey, k.tier, k.level, k.step,
+    (me is not null and t.who = me), sh_mastery_flair(t.who), sh_visit_key(t.who)
+  from top t left join visitor_names vn on vn.visitor_id = t.who left join xp_visitors x on x.visitor_id = t.who
+    cross join lateral sh_rank(coalesce(x.xp, 0)) k
+  order by t.rk, lower(coalesce(vn.display_name, anon_name(t.who))), t.who;
+end;
+$$;
+
+-- ====================================================================== grants
+revoke all on function public.sh_box_rules() from public, anon, authenticated;
+revoke all on function public.sh_box_pool(text) from public, anon, authenticated;
+revoke all on function public.sh_box_odds(text) from public, anon, authenticated;
+revoke all on function public.sh_box_info(date, text) from public, anon, authenticated;
+revoke all on function public.sh_box_open(date, text, text, double precision, double precision) from public, anon, authenticated;
+revoke all on function public.get_mystery_box(text) from public;
+grant execute on function public.get_mystery_box(text) to anon, authenticated;
+revoke all on function public.open_mystery_box(text, text) from public;
+grant execute on function public.open_mystery_box(text, text) to anon, authenticated;
+revoke all on function public.get_studying_now(text) from public;
+grant execute on function public.get_studying_now(text) to anon, authenticated;
+revoke all on function public.sh_crowns_refresh(integer) from public, anon, authenticated;
+revoke all on function public.get_crowns_board_v2(text, integer) from public;
+grant execute on function public.get_crowns_board_v2(text, integer) to anon, authenticated;
+
+-- ====================================================================== the job (pg_cron, where the database has it)
+do $do$
+begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron') then
+    begin
+      create extension if not exists pg_cron;
+      perform cron.unschedule(jobid) from cron.job where jobname = 'sh-crowns-board';
+      perform cron.schedule('sh-crowns-board', '*/2 * * * *', $c$set statement_timeout = '10s'; select public.sh_crowns_refresh(8)$c$);
+    exception when others then
+      raise notice 'pg_cron not set up (%): the Crowns board shows only what sh_crowns_refresh has worked out', sqlerrm;
+    end;
+  end if;
+end $do$;
+
+-- ====================================================================== migration_v98.sql
+-- (applied live on 2026-11-22 at about 17:15 UTC, 11:15 am Central (through the connector as v98_weekly_pennant, from the file at 5cfb704; all 14 function bodies md5-checked after, the sh-week-pennants job active, PR #540))
+-- migration_v98: the weekly class challenge (idea board #6): answer 100 questions between Monday and Sunday and your Timmy
+-- gets that week's pennant (the idea said 50; Sam, 2026-11-22: "lets do 100").
+--
+-- * The week is Monday to Sunday, Central time (the days xp_days already keeps). What counts is every answer saved, in any hub
+--   and any part of it: practice, the drill, a mock, an arcade game, Learn (xp_days.n, which sh_xp_on_insert adds to on every
+--   answer; a flashcard isn't an answer). Linked devices count as one person (their answers move to the primary id).
+-- * Each person earns their own pennant; the "class" part is the same week for everyone, and a count of how many have theirs
+--   (shown only once it is at least 5, as everything the class sees about itself).
+-- * A pennant is one row in week_pennants per person per week, made once: by the page when the 100th answer is in
+--   (claim_week_v2), or by the Monday sweep for anyone who got there without the page claiming it (sh_week_sweep). Its art is
+--   drawn from the week's date (tools/figures/site/pennant.mjs), so nothing about it is stored but the week.
+-- * It pays `week` (sh_prizes: 500 XP and as many crowns; Sam, 2026-11-22: the rest "looks good"), once, keyed 'week:<monday>'.
+--
+-- Apply: small and quick (a new table, a few functions, a constraint added not valid, a cron line); any quiet hour. Nothing
+-- in the answer path changes: record_answer_v2, sh_answer and the bootstrap are untouched. Replaced: sh_prizes (adds `week`),
+-- sh_is_prize (adds `week`) and the xp_awards src check (adds `week`), each copied from migration_v92, the newest.
+set local lock_timeout = '3s';
+
+-- ====================================================================== 1. the prize
+alter table public.xp_awards drop constraint if exists xp_awards_src_check;
+alter table public.xp_awards add constraint xp_awards_src_check check (src in ('answer', 'goal20', 'fix', 'mock', 'medal', 'pod-min',
+  'pod-done', 'arcade', 'report', 'card', 'survey', 'checkin', 'name', 'ring', 'boss', 'streak', 'row', 'nuke', 'alltime', 'notes',
+  'trophy', 'visit', 'game', 'record', 'restore', 'collection', 'fairy', 'goldfairy', 'probe', 'perfect', 'misses', 'idea', 'back',
+  'week')) not valid;
+
+create or replace function public.sh_is_prize(p_src text)
+returns boolean language plpgsql immutable set search_path = public as $$
+begin
+  return p_src in ('survey', 'checkin', 'report', 'medal', 'pod-done', 'name', 'ring', 'boss', 'streak', 'row', 'nuke', 'alltime',
+                   'notes', 'trophy', 'visit', 'game', 'record', 'collection', 'fairy', 'goldfairy', 'probe', 'perfect', 'misses', 'idea', 'back',
+                   'week');
+end;
+$$;
+
+-- what every prize pays, for the page (migration_v89's table, v92's seven and v98's week; widget/v3.js's PRIZES says the same)
+create or replace function public.sh_prizes()
+returns jsonb language sql immutable set search_path = public as $$
+  select jsonb_build_object('name', 500, 'ring', 5, 'boss', 500, 'nuke', 10000, 'alltime', 20000, 'notes', 50, 'trophy', 200,
+    'visit', 50, 'game', 100, 'pb', 50, 'top', 250, 'report', 100, 'collection', 1000, 'dark', 5000, 'modupro', 20000, 'loupes', 30000,
+    'fairy', 250, 'goldfairy', 500, 'probe', 300, 'perfect', 750, 'misses', 100, 'idea', 500, 'back', 200, 'week', 500,
+    'streak', jsonb_build_array(jsonb_build_array(3, 100), jsonb_build_array(7, 300), jsonb_build_array(14, 700),
+      jsonb_build_array(30, 1500), jsonb_build_array(60, 3000), jsonb_build_array(100, 5000)),
+    'row', jsonb_build_array(jsonb_build_array(10, 25), jsonb_build_array(25, 100), jsonb_build_array(50, 250)),
+    'medal', jsonb_build_array(250, 500, 750, 1000));
+$$;
+revoke all on function public.sh_prizes() from public;
+grant execute on function public.sh_prizes() to anon, authenticated;
+
+-- ====================================================================== 2. the pennants
+create table if not exists public.week_pennants (
+  visitor_id text not null,
+  week date not null check (extract(isodow from week) = 1),          -- the week's Monday (Central)
+  n int not null,                                                    -- answers that week when it was made
+  at timestamptz not null default now(),
+  how text not null default 'claim' check (how in ('claim', 'sweep')),
+  primary key (visitor_id, week)
+);
+create index if not exists week_pennants_week on public.week_pennants (week);
+alter table public.week_pennants enable row level security;
+revoke all on public.week_pennants from anon, authenticated;
+
+-- PL/pgSQL throughout, like every function a page calls and what it calls (shared-infrastructure, migration_v76): a SQL
+-- function with its own search_path can't be inlined, so it would be planned again on every call
+create or replace function public.sh_week_goal()
+returns integer language plpgsql immutable set search_path = public as $$ begin return 100; end; $$;
+
+-- the Monday (Central) of the week a moment falls in
+create or replace function public.sh_week_of(p_at timestamptz)
+returns date language plpgsql immutable set search_path = public as $$
+begin
+  return date_trunc('week', p_at at time zone 'America/Chicago')::date;
+end;
+$$;
+
+-- a person's main id: a linked device's answers and pennants count for the id it was linked to (as sh_form_reward pays)
+create or replace function public.sh_week_me(p_visitor text)
+returns text language plpgsql stable security definer set search_path = public as $$
+begin
+  return coalesce((select l.primary_id from visitor_links l where l.alias_id = p_visitor), p_visitor);
+end;
+$$;
+
+-- a person's answers in a week, given their main id: its xp_days rows (at most seven, by the primary key) and any still
+-- under a device linked to it (Link my devices moves a device's answers to the main id, so normally none: a tab left open
+-- through the link can still save under the old one)
+create or replace function public.sh_week_n(p_visitor text, p_week date)
+returns integer language plpgsql stable security definer set search_path = public as $$
+declare k int;
+begin
+  select coalesce(sum(z.n), 0)::int into k from (
+    select x.n from xp_days x where x.visitor_id = p_visitor and x.d between p_week and p_week + 6
+    union all
+    select x.n from visitor_links l join xp_days x on x.visitor_id = l.alias_id and x.d between p_week and p_week + 6
+    where l.primary_id = p_visitor and l.alias_id <> p_visitor
+  ) z;
+  return k;
+end;
+$$;
+
+-- how many have the week's pennant, or null under 5 (a total over at least 5 people, like everything the class sees)
+create or replace function public.sh_week_class(p_week date)
+returns integer language plpgsql stable security definer set search_path = public as $$
+declare k int;
+begin
+  select count(*)::int into k from week_pennants w where w.week = p_week;
+  return case when k >= 5 then k end;
+end;
+$$;
+
+-- make a person's pennant for a week and pay its prize, once; returns what it paid (0 when it was already theirs)
+create or replace function public.sh_week_award(p_visitor text, p_week date, p_n integer, p_at timestamptz, p_how text)
+returns integer language plpgsql security definer set search_path = public as $$
+begin
+  insert into week_pennants (visitor_id, week, n, at, how) values (p_visitor, p_week, p_n, p_at, p_how)
+    on conflict (visitor_id, week) do nothing;
+  if not found then return 0; end if;
+  return sh_award(p_visitor, 'week:' || p_week, 'week', '', (sh_prizes()->>'week')::int, 1, p_at);
+end;
+$$;
+
+-- what the page shows: this week, how far along, the class count and every pennant earned (newest first)
+create or replace function public.sh_my_week(p_at timestamptz, p_visitor text)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare v_at timestamptz := coalesce(p_at, clock_timestamp()); wk date := sh_week_of(v_at); k int := 0; mine jsonb := '[]'::jsonb; me text;
+begin
+  if p_visitor is not null and length(p_visitor) between 1 and 80 then
+    me := sh_week_me(p_visitor);
+    k := sh_week_n(me, wk);
+    select coalesce(jsonb_agg(z.week order by z.week desc), '[]'::jsonb) into mine
+      from (select w.week from week_pennants w where w.visitor_id = me order by w.week desc limit 260) z;
+  end if;
+  return jsonb_build_object('ok', true, 'week', wk, 'goal', sh_week_goal(), 'n', k,
+    'done', mine @> jsonb_build_array(to_jsonb(wk)), 'class', sh_week_class(wk), 'pennants', mine,
+    'pays', (sh_prizes()->>'week')::int);
+end;
+$$;
+create or replace function public.get_my_week_v2(p_visitor text)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+begin
+  return sh_my_week(null, p_visitor);
+end;
+$$;
+
+-- the page asks for this week's pennant once its count reaches 100; the server counts again, so the page's count is only a hint
+create or replace function public.sh_claim_week(p_at timestamptz, p_visitor text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_at timestamptz := coalesce(p_at, clock_timestamp()); wk date := sh_week_of(v_at); k int; paid int; had int; me text;
+begin
+  if p_visitor is null or length(p_visitor) not between 1 and 80 then return jsonb_build_object('ok', false, 'error', 'bad'); end if;
+  -- counted and paid under the main id, so two linked devices make one week, and its pennant is the person's
+  me := sh_week_me(p_visitor);
+  perform pg_advisory_xact_lock(hashtext('xp|' || me));
+  k := sh_week_n(me, wk);
+  if k < sh_week_goal() then
+    return sh_prize_reply(me, 'week', 0, jsonb_build_object('why', 'short', 'n', k, 'goal', sh_week_goal(), 'week', wk));
+  end if;
+  paid := sh_week_award(me, wk, k, v_at, 'claim');
+  select count(*)::int into had from week_pennants w where w.visitor_id = me;
+  return sh_prize_reply(me, 'week', paid, jsonb_build_object('week', wk, 'n', k, 'goal', sh_week_goal(), 'pennant', true,
+    'class', sh_week_class(wk), 'have', had));
+end;
+$$;
+create or replace function public.claim_week_v2(p_visitor text)
+returns jsonb language plpgsql volatile security definer set search_path = public as $$
+begin
+  return sh_claim_week(null, p_visitor);
+end;
+$$;
+
+-- Monday's sweep: whoever reached 100 last week without the page claiming it (the tab closed on the 100th answer, an answer
+-- saved later from the device) gets the pennant, dated the week's last second. A linked device's answers count for its main
+-- id, as the claim counts them. Returns how many it made. One query over last week's xp_days rows (a few hundred), once a week.
+create or replace function public.sh_week_sweep(p_at timestamptz default null)
+returns integer language plpgsql security definer set search_path = public as $$
+declare v_at timestamptz := coalesce(p_at, clock_timestamp()); wk date := sh_week_of(v_at) - 7; t_end timestamptz; r record; made int := 0;
+begin
+  t_end := ((wk + 7)::timestamp at time zone 'America/Chicago') - interval '1 second';
+  for r in
+    select g.who, g.k from (
+      select coalesce(l.primary_id, x.visitor_id) as who, sum(x.n)::int as k
+      from xp_days x left join visitor_links l on l.alias_id = x.visitor_id and l.alias_id <> l.primary_id
+      where x.d between wk and wk + 6
+      group by 1 having sum(x.n) >= sh_week_goal()
+    ) g
+    where not exists (select 1 from week_pennants w where w.visitor_id = g.who and w.week = wk)
+  loop
+    perform pg_advisory_xact_lock(hashtext('xp|' || r.who));
+    if sh_week_award(r.who, wk, r.k, t_end, 'sweep') > 0 then made := made + 1; end if;
+  end loop;
+  return made;
+end;
+$$;
+
+-- linking devices: the alias's pennants move to the primary id (a week both had stays once, and its prize was paid once each,
+-- as every prize of two devices before they were linked)
+create or replace function public.sh_pennants_on_link()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.alias_id is distinct from new.primary_id then
+    insert into week_pennants (visitor_id, week, n, at, how)
+      select new.primary_id, w.week, w.n, w.at, w.how from week_pennants w where w.visitor_id = new.alias_id
+      on conflict (visitor_id, week) do nothing;
+    delete from week_pennants where visitor_id = new.alias_id;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists visitor_links_pennants on public.visitor_links;
+create trigger visitor_links_pennants after insert or update of primary_id on public.visitor_links
+  for each row execute function public.sh_pennants_on_link();
+
+-- ====================================================================== 3. Monday's sweep, at 1:17 am Central (7:17 UTC; 2:17 in summer)
+do $do$
+begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron') then
+    create extension if not exists pg_cron;
+    begin perform cron.unschedule('sh-week-pennants'); exception when others then null; end;
+    perform cron.schedule('sh-week-pennants', '17 7 * * 1', 'select public.sh_week_sweep()');
+  end if;
+exception when others then
+  raise notice 'pg_cron not scheduled: %', sqlerrm;
+end
+$do$;
+
+-- ====================================================================== grants
+revoke all on function public.sh_week_goal() from public, anon, authenticated;
+revoke all on function public.sh_week_of(timestamptz) from public, anon, authenticated;
+revoke all on function public.sh_week_n(text, date) from public, anon, authenticated;
+revoke all on function public.sh_week_me(text) from public, anon, authenticated;
+revoke all on function public.sh_week_class(date) from public, anon, authenticated;
+revoke all on function public.sh_week_award(text, date, integer, timestamptz, text) from public, anon, authenticated;
+revoke all on function public.sh_my_week(timestamptz, text) from public, anon, authenticated;
+revoke all on function public.sh_claim_week(timestamptz, text) from public, anon, authenticated;
+revoke all on function public.sh_week_sweep(timestamptz) from public, anon, authenticated;
+revoke all on function public.sh_pennants_on_link() from public, anon, authenticated;
+revoke all on function public.get_my_week_v2(text) from public;
+grant execute on function public.get_my_week_v2(text) to anon, authenticated;
+revoke all on function public.claim_week_v2(text) from public;
+grant execute on function public.claim_week_v2(text) to anon, authenticated;
+
+-- ====================================================================== migration_v97.sql
+-- (applied live on 2026-11-22 at about 17:46 UTC, 11:46 am Central (through the connector as v97_exam_eve_boss, from the file at b1e3626; all 7 function bodies md5-checked after, all 7 PL/pgSQL, the two eves seeded, the sh-eve-boss job active, PR #539))
+-- v97 (2026-11-22): the exam-eve boss (idea board #4: one giant boss the night before an exam, every right answer from anyone in
+-- the class takes a hit off it, and the class wins if it falls before midnight). Sam set the idea Planned: "This could be fun.
+-- Maybe have an xp + gold crowns reward". Its page side is widget/eggs.js (the band while you study, Home's card) and
+-- widget/hub-art/eveboss.js (the drawing); vault/reference/game-server.md, "The exam-eve boss", says how it fits together.
+--
+--   1. eve_bosses (hub, day): one row per exam eve, the day before an exam (Central). The After merge workflow keeps the rows
+--      still to come equal to hubs.js's exams (tools/after-merge/run.js, the "eves" step); the two below are Review of
+--      Systems' (its mock boards are Thu Dec 3 and Thu Dec 10). Closed to anon altogether: the page reads it through
+--      get_eve_boss.
+--   2. sh_eve_prize(): the numbers, in one place: the boss is up from 3 pm to midnight Central, has 3,000 HP, and pays everyone
+--      who landed a hit 250 XP and crowns plus 25 a hit, up to 1,000 (30 hits), once, when it falls (Sam, 2026-11-22: "open it
+--      from 3pm to midntight, hp is good, pay is good"). On the 11 exam eves since September the class had a median of 5,921
+--      right answers from 3 pm to midnight (2,971 to 12,974): 10 of the 11 would have beaten it, the middle one at about 8 pm.
+--   3. The count, without slowing the answer save: nothing is added to record_answer_v2 and no shared row is touched by an
+--      answer. The class's hits are counted from personal_answers on demand: the first answer id at 3 pm is found once (a
+--      binary search on the primary key: answers are saved in time order), then each count is a range scan of the primary key
+--      from it (the evening's answers, every hub), filtered by hub, right and the time. A count is kept in the boss's row and
+--      done again at most every 20 seconds, by whichever call comes first (pg_try_advisory_xact_lock: the others read the row
+--      as it is), and every 10 minutes by pg_cron's 'sh-eve-boss', so the boss is settled after midnight even if nobody looks.
+--   4. When it falls (its 3,000th right answer, in the order they were saved), everyone who landed a hit before it is paid at
+--      once, on the server: one xp_awards row each, key 'eve:<hub>:<day>', to the linked id (visitor_links), src 'boss' (already
+--      a prize: as many crowns as XP, never boosted; so sh_prizes, sh_is_prize, sh_wallet and the src check are unchanged).
+--      Hits from a person's linked devices count together. A boss still up at midnight got away: nobody is paid.
+--   5. get_eve_boss(hub, visitor): tonight's boss (or last night's, on the exam day) for the page: soon, up, down or lost, its
+--      HP, the class's hits, how many people landed one, and the visitor's own hits and pay. No visitor id ever comes back.
+--
+-- Applying it: one small table, two rows, functions and a pg_cron job: no backfill, nothing locked; safe at any hour, one call
+-- through the connector.
+
+set local lock_timeout = '3s';
+
+-- ====================================================================== 1. the eves
+create table if not exists public.eve_bosses (
+  hub text not null check (hub ~ '^[a-z0-9][a-z0-9-]{0,39}$'),
+  day date not null,                       -- the eve (Central): the day before the exam
+  exam_date date not null,
+  hp integer not null check (hp between 100 and 100000),
+  start_id bigint,                         -- the first personal_answers id from 3 pm on (found once, at the first count)
+  hits integer not null default 0,         -- the class's right answers counted so far (up to hp)
+  people integer not null default 0,       -- how many people landed one (linked devices as one)
+  counted_at timestamptz,
+  fell_id bigint,                          -- the answer that took its last HP
+  fell_at timestamptz,
+  settled_at timestamptz,                  -- its fate decided: it fell (and everyone was paid), or midnight passed
+  paid integer not null default 0,         -- how many people were paid
+  primary key (hub, day),
+  check (exam_date > day)
+);
+alter table public.eve_bosses enable row level security;
+revoke all on table public.eve_bosses from public, anon, authenticated;
+
+-- ====================================================================== 2. the numbers
+-- when it's up (from `hour` to midnight, Central), its HP unless hubs.js gives an exam its own (eveBoss), and what it pays:
+-- base + per a hit, up to max
+create or replace function public.sh_eve_prize()
+returns jsonb language plpgsql immutable set search_path = public as $$
+begin
+  return jsonb_build_object('hour', 15, 'hp', 3000, 'base', 250, 'per', 25, 'max', 1000);
+end;
+$$;
+revoke all on function public.sh_eve_prize() from public;
+grant execute on function public.sh_eve_prize() to anon, authenticated;
+
+-- Review of Systems' two mock boards (hubs.js): their eves, Wed Dec 2 and Wed Dec 9
+insert into public.eve_bosses (hub, day, exam_date, hp) values
+  ('review-of-systems', '2026-12-02', '2026-12-03', 3000),
+  ('review-of-systems', '2026-12-09', '2026-12-10', 3000)
+on conflict (hub, day) do nothing;
+
+-- ====================================================================== 3. the count
+-- the first personal_answers id saved at or after p_ts: a binary search on the primary key, a few dozen index probes. Answers
+-- are saved in time order (sh_answer stamps clock_timestamp()); the count below also filters by time, so one saved a moment
+-- out of order is never counted wrongly, only, at worst, left out.
+create or replace function public.sh_answer_id_at(p_ts timestamptz)
+returns bigint language plpgsql stable security definer set search_path = public as $$
+declare lo bigint; hi bigint; mid bigint; r record;
+begin
+  select min(id), max(id) + 1 into lo, hi from personal_answers;
+  if lo is null then return 1; end if;
+  while lo < hi loop
+    mid := lo + (hi - lo) / 2;
+    select a.id, a.answered_at into r from personal_answers a where a.id >= mid order by a.id limit 1;
+    if not found or r.answered_at >= p_ts then hi := mid; else lo := r.id + 1; end if;
+  end loop;
+  return lo;
+end;
+$$;
+revoke all on function public.sh_answer_id_at(timestamptz) from public, anon, authenticated;
+
+-- the window of an eve: 3 pm to midnight, Central. This and sh_eve_prize() are PL/pgSQL, not SQL, because every poll calls
+-- them (get_eve_boss, the count, the tick): a SQL function with its own search_path can't be inlined and is planned again
+-- on every call, while a PL/pgSQL one keeps its plan for the connection (shared-infrastructure, migration_v76)
+create or replace function public.sh_eve_window(p_day date)
+returns tstzrange language plpgsql stable set search_path = public as $$
+begin
+  return tstzrange((p_day::timestamp + make_interval(hours => (sh_eve_prize()->>'hour')::int)) at time zone 'America/Chicago',
+                   ((p_day + 1)::timestamp) at time zone 'America/Chicago', '[)');
+end;
+$$;
+revoke all on function public.sh_eve_window(date) from public, anon, authenticated;
+
+-- count the class's hits on one eve's boss as of p_at, and settle it when it has fallen (paying everyone who landed a hit) or
+-- midnight has passed. Only one call counts at a time (the others return at once and read the row as it is), and a count
+-- less than 20 seconds old is kept unless p_force.
+create or replace function public.sh_eve_count(p_at timestamptz, p_hub text, p_day date, p_force boolean)
+returns void language plpgsql security definer set search_path = public as $$
+declare
+  v_at timestamptz := coalesce(p_at, clock_timestamp()); b public.eve_bosses; w tstzrange; t0 timestamptz; t1 timestamptz; upto timestamptz;
+  n int; ppl int; fid bigint; fat timestamptz; pr jsonb := sh_eve_prize(); r record; got int; npaid int := 0;
+begin
+  w := sh_eve_window(p_day); t0 := lower(w); t1 := upper(w);
+  if v_at < t0 then return; end if;
+  -- a fresh count (or a settled boss) needs nothing: read the row without a lock first, so the page's polls don't queue on it
+  select * into b from eve_bosses where hub = p_hub and day = p_day;
+  if not found or b.settled_at is not null then return; end if;
+  if not coalesce(p_force, false) and b.counted_at is not null and b.counted_at > v_at - interval '20 seconds' and v_at < t1 then return; end if;
+  if not pg_try_advisory_xact_lock(hashtext('eve|' || p_hub || '|' || p_day)) then return; end if;
+  select * into b from eve_bosses where hub = p_hub and day = p_day for update;
+  if not found or b.settled_at is not null then return; end if;
+  if not coalesce(p_force, false) and b.counted_at is not null and b.counted_at > v_at - interval '20 seconds' and v_at < t1 then return; end if;
+  if b.start_id is null then b.start_id := sh_answer_id_at(t0 - interval '10 minutes'); end if;
+  upto := least(v_at, t1);
+
+  -- Each query below reads the evening's answers as a range of the primary key (id >= start_id, every hub) in a materialized
+  -- CTE, and filters hub, right and the time on that: with a.hub = p_hub next to the range, the planner took the
+  -- (visitor_id, hub) index for the hub alone and read every answer the hub ever had.
+  with ev as materialized (select a.id, a.visitor_id, a.hub, a.correct, a.answered_at from personal_answers a where a.id >= b.start_id)
+  select count(*)::int, count(distinct coalesce(l.primary_id, ev.visitor_id))::int into n, ppl
+    from ev left join visitor_links l on l.alias_id = ev.visitor_id
+    where ev.hub = p_hub and ev.correct and ev.answered_at >= t0 and ev.answered_at < upto;
+
+  if n >= b.hp then
+    -- it fell: the answer that took its last HP, and everyone who landed a hit up to it, paid once
+    with ev as materialized (select a.id, a.hub, a.correct, a.answered_at from personal_answers a where a.id >= b.start_id)
+    select ev.id, ev.answered_at into fid, fat from ev
+      where ev.hub = p_hub and ev.correct and ev.answered_at >= t0 and ev.answered_at < upto
+      order by ev.id offset b.hp - 1 limit 1;
+    for r in with ev as materialized (select a.id, a.visitor_id, a.hub, a.correct, a.answered_at from personal_answers a
+                                       where a.id >= b.start_id and a.id <= fid)
+             select coalesce(l.primary_id, ev.visitor_id) as who, count(*)::int as h
+               from ev left join visitor_links l on l.alias_id = ev.visitor_id
+               where ev.hub = p_hub and ev.correct and ev.answered_at >= t0 and ev.answered_at < upto
+               group by 1 order by 1 loop
+      got := sh_award(r.who, 'eve:' || p_hub || ':' || p_day, 'boss', p_hub,
+                      least((pr->>'max')::int, (pr->>'base')::int + (pr->>'per')::int * r.h), 1, fat);
+      npaid := npaid + 1;
+    end loop;
+    update eve_bosses set start_id = b.start_id, hits = b.hp, people = npaid, counted_at = v_at, fell_id = fid, fell_at = fat,
+      settled_at = v_at, paid = npaid where hub = p_hub and day = p_day;
+  else
+    update eve_bosses set start_id = b.start_id, hits = n, people = ppl, counted_at = v_at,
+      settled_at = case when v_at >= t1 then v_at end where hub = p_hub and day = p_day;
+  end if;
+end;
+$$;
+revoke all on function public.sh_eve_count(timestamptz, text, date, boolean) from public, anon, authenticated;
+
+-- ====================================================================== 4. the page's read
+-- tonight's boss on this hub (or last night's, on the exam day): its state (soon: before 3 pm; up; down: it fell; lost: it
+-- got away at midnight), HP, the class's hits and how many people landed one, and this visitor's hits and pay (with a linked
+-- device's). boss is null on any other day. A count older than 20 seconds is done again first (sh_eve_count).
+create or replace function public.sh_eve_boss(p_at timestamptz, p_hub text, p_visitor text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  v_at timestamptz := coalesce(p_at, clock_timestamp()); dd date := (v_at at time zone 'America/Chicago')::date;
+  b public.eve_bosses; w tstzrange; st text; me text; mine int := 0; got int; pr jsonb := sh_eve_prize(); you jsonb := null;
+begin
+  if p_hub is null or p_hub !~ '^[a-z0-9][a-z0-9-]{0,39}$' or (p_visitor is not null and length(p_visitor) not between 1 and 80) then
+    return jsonb_build_object('ok', false, 'error', 'bad');
+  end if;
+  select * into b from eve_bosses where hub = p_hub and day in (dd, dd - 1) order by day desc limit 1;
+  if not found then return jsonb_build_object('ok', true, 'boss', null); end if;
+  w := sh_eve_window(b.day);
+  if v_at >= lower(w) and b.settled_at is null then
+    perform sh_eve_count(v_at, p_hub, b.day, false);
+    select * into b from eve_bosses where hub = p_hub and day = b.day;
+  end if;
+  st := case when v_at < lower(w) then 'soon' when b.fell_id is not null then 'down' when b.settled_at is not null or v_at >= upper(w) then 'lost' else 'up' end;
+  if p_visitor is not null then
+    me := coalesce((select l.primary_id from visitor_links l where l.alias_id = p_visitor), p_visitor);
+    if st <> 'soon' then
+      -- visitor_id = any(array(...)) with the time range: an index scan of (visitor_id, answered_at) on both; written with
+      -- "or ... in (...)" the planner read every answer of the hub through the (visitor_id, hub) index
+      select count(*)::int into mine from personal_answers a
+        where a.visitor_id = any(array(select me union select l.alias_id from visitor_links l where l.primary_id = me))
+          and a.answered_at >= lower(w) and a.answered_at < least(upper(w), v_at)
+          and a.hub = p_hub and a.correct and (b.fell_id is null or a.id <= b.fell_id);
+    end if;
+    select x.base into got from xp_awards x where x.visitor_id = me and x.key = 'eve:' || p_hub || ':' || b.day;
+    you := jsonb_build_object('hits', mine,
+      'pay', case when mine > 0 then least((pr->>'max')::int, (pr->>'base')::int + (pr->>'per')::int * mine) else 0 end,
+      'paid', coalesce(got, 0));
+    if coalesce(got, 0) > 0 then you := you || jsonb_build_object('crowns', sh_crowns(p_visitor)); end if;
+  end if;
+  return jsonb_build_object('ok', true, 'prize', pr, 'you', you, 'boss', jsonb_build_object(
+    'day', b.day, 'exam', b.exam_date, 'state', st, 'starts', lower(w), 'ends', upper(w), 'hp', b.hp,
+    'hits', least(b.hits, b.hp), 'left', greatest(0, b.hp - b.hits), 'people', b.people, 'fell_at', b.fell_at,
+    'counted_at', b.counted_at, 'now', v_at));
+end;
+$$;
+revoke all on function public.sh_eve_boss(timestamptz, text, text) from public, anon, authenticated;
+
+create or replace function public.get_eve_boss(p_hub text, p_visitor text)
+returns jsonb language plpgsql volatile security definer set search_path = public as $$
+begin
+  return sh_eve_boss(null, p_hub, p_visitor);
+end;
+$$;
+revoke all on function public.get_eve_boss(text, text) from public;
+grant execute on function public.get_eve_boss(text, text) to anon, authenticated;
+
+-- ====================================================================== 5. the job
+-- every 10 minutes: count each boss whose window has begun and isn't settled yet, so it is settled (and paid) after midnight
+-- even when no page asks; nothing to do on any other day. Its own run log is kept 2 days.
+create or replace function public.sh_eve_tick()
+returns integer language plpgsql security definer set search_path = public as $$
+declare r record; n int := 0;
+begin
+  for r in select e.hub, e.day from eve_bosses e
+             where e.settled_at is null and e.day <= (clock_timestamp() at time zone 'America/Chicago')::date
+             order by e.day, e.hub loop
+    if clock_timestamp() >= lower(sh_eve_window(r.day)) then
+      perform sh_eve_count(clock_timestamp(), r.hub, r.day, true); n := n + 1;
+    end if;
+  end loop;
+  if extract(hour from now()) = 9 and extract(minute from now()) < 10 and to_regclass('cron.job_run_details') is not null then
+    begin
+      execute $q$delete from cron.job_run_details where end_time < now() - interval '2 days'
+                 and jobid in (select jobid from cron.job where jobname = 'sh-eve-boss')$q$;
+    exception when others then null;
+    end;
+  end if;
+  return n;
+end;
+$$;
+revoke all on function public.sh_eve_tick() from public, anon, authenticated;
+
+do $do$
+begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron') then
+    begin
+      create extension if not exists pg_cron;
+      perform cron.unschedule(jobid) from cron.job where jobname = 'sh-eve-boss';
+      perform cron.schedule('sh-eve-boss', '*/10 * * * *', $c$set statement_timeout = '20s'; select public.sh_eve_tick()$c$);
+    exception when others then
+      raise notice 'pg_cron not set up (%): an eve boss is counted and settled when a page asks', sqlerrm;
+    end;
+  end if;
+end $do$;
+
+-- ====================================================================== migration_v100.sql
+-- (applied live on 2026-11-23 at about 01:03 UTC, 7:03 pm Central on 2026-11-22, through the connector as v100_crown_gifts; all 3 function bodies md5-checked before and after, the first gift given the same minute)
+-- migration_v100 (2026-11-23): Shiny Gold Crowns that Sam gives by hand, crowns only.
+--
+-- Sam, 2026-11-23, asking for a gift of 50,000 crowns to one account (named in the chat by its leaderboard name; never in
+-- this public repo: vault/rules/learner-data-privacy.md). Every way the wallet pays crowns until now pays XP with them
+-- (a prize pays as many crowns as XP, sh_is_prize) or is worked out from XP, rank, trophies, medals or study time, so a gift
+-- of 50,000 crowns would also have been 50,000 XP: a jump to the Handpiece's Dark Matter, and its own 5,000 crowns. A gift is
+-- crowns and nothing else: no XP, no rank, no trophy, no class number moves.
+--
+--   1. crown_gifts: one row a gift, its key unique (a gift given twice by mistake is given once), the crowns, a note on why
+--      (no free text from a student: it is written by whoever gives it). Closed to visitors; only the functions below read it.
+--   2. sh_gift_crowns(visitor, key, crowns, note): gives one, to the id that remains when the visitor's devices are linked,
+--      and brings their row on the Crowns board up to date at once (the board's refresh only looks again at someone whose
+--      XP or spending moved, or after an hour). Run by an agent through the Supabase connector or the SQL editor (as
+--      postgres); anon can't run it. Returns {ok, given, crowns, balance}, or {ok: false, error} for a bad call.
+--   3. sh_wallet: + the gifts (`gifts` in its answer), copied from main's newest copy (migration_v89's) with only that
+--      added: one lookup by the table's index, so the answer save's cost doesn't move.
+--   4. Link my devices: a linked device's gifts move to the id that remains (a trigger on visitor_links, as the pennants').
+--
+-- Spending is untouched: a gift is spent like any crowns. Never take a gift back by deleting its row once it has been
+-- spent (the balance would go below zero): vault/rules/earn-rates-stay-enjoyable.md.
+
+-- ====================================================================== 1. the gifts
+create table if not exists public.crown_gifts (
+  key text primary key,
+  visitor_id text not null,
+  crowns integer not null check (crowns between 1 and 1000000),
+  note text not null default '' check (length(note) <= 200),
+  at timestamptz not null default now()
+);
+create index if not exists crown_gifts_visitor_idx on public.crown_gifts (visitor_id);
+alter table public.crown_gifts enable row level security;   -- no policies: only the functions below touch it
+revoke all on table public.crown_gifts from public, anon, authenticated;
+
+-- ====================================================================== 2. giving one
+create or replace function public.sh_gift_crowns(p_visitor text, p_key text, p_crowns integer, p_note text default '')
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare me text; made integer; bal integer;
+begin
+  if p_visitor is null or length(p_visitor) not between 1 and 80 then return jsonb_build_object('ok', false, 'error', 'visitor'); end if;
+  if p_key is null or length(p_key) not between 1 and 80 then return jsonb_build_object('ok', false, 'error', 'key'); end if;
+  if p_crowns is null or p_crowns not between 1 and 1000000 then return jsonb_build_object('ok', false, 'error', 'crowns'); end if;
+  me := coalesce((select primary_id from visitor_links where alias_id = p_visitor), p_visitor);
+  insert into crown_gifts (key, visitor_id, crowns, note) values (p_key, me, p_crowns, left(coalesce(p_note, ''), 200))
+    on conflict (key) do nothing;
+  get diagnostics made = row_count;
+  bal := (sh_wallet(me)->>'balance')::integer;
+  update crowns_board set balance = bal, at = now() where visitor_id = me;
+  return jsonb_build_object('ok', true, 'given', made = 1, 'crowns', p_crowns, 'balance', bal);
+end;
+$$;
+revoke all on function public.sh_gift_crowns(text, text, integer, text) from public, anon, authenticated;
+
+-- ====================================================================== 3. the wallet counts them
+create or replace function public.sh_wallet(p_visitor text)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare v_xp int; extra int; prize_xp int; prize_c int; n_f int; base_xp int; bl public.game_baseline; badges text[]; t_now text[]; t_was text[];
+  m_now text[]; m_was text[]; n_t int; n_m int; n_r int; n_d int; n_p int; n_l int; gt int; earned int; spent int; dd date := (now() at time zone 'America/Chicago')::date;
+  t_c int := sh_time_crowns(p_visitor); g_c int;
+begin
+  select coalesce(max(x.xp), 0) into v_xp from xp_visitors x where x.visitor_id = p_visitor;
+  -- v72: summed by kind first, so sh_is_prize runs once a kind (about 20), not once an award (thousands); the same totals
+  -- v79: the sums by kind are kept as the awards are paid (xp_award_totals), so this reads a row a kind
+  select coalesce(sum(g.e), 0), coalesce(sum(g.b) filter (where sh_is_prize(g.src)), 0),
+         coalesce(sum(g.n) filter (where g.src in ('survey', 'checkin')), 0),
+         coalesce(sum(g.b) filter (where sh_is_prize(g.src) and g.src not in ('survey', 'checkin')), 0)
+    into extra, prize_xp, n_f, prize_c
+    from (select t.src, t.xp - t.base as e, t.base as b, t.n from xp_award_totals t where t.visitor_id = p_visitor) g;
+  base_xp := greatest(0, v_xp - extra - prize_xp);
+  select * into bl from game_baseline where visitor_id = p_visitor;
+  badges := array(select jsonb_array_elements_text(coalesce(get_rank_profile_v2(p_visitor)->'badges', '[]'::jsonb)));
+  t_now := array(select distinct split_part(b, ':', 1) from unnest(badges) b
+                 where b not like 'mastery-%' and b not like 'dark-seen-%' and split_part(b, ':', 1) <> 'pet-adopt');
+  t_was := array(select distinct split_part(b, ':', 1) from unnest(coalesce(bl.badges, '{}')) b
+                 where b not like 'mastery-%' and b not like 'dark-seen-%' and split_part(b, ':', 1) <> 'pet-adopt');
+  m_now := array(select b from unnest(badges) b where b like 'mastery-%:%');
+  m_was := array(select b from unnest(coalesce(bl.badges, '{}')) b where b like 'mastery-%:%');
+  n_t := (select count(*) from unnest(t_now) z where not (z = any(t_was)));
+  n_m := (select count(*) from unnest(m_now) z where not (z = any(m_was)));
+  gt := (select r.gtier from sh_rank(v_xp) r);
+  n_r := greatest(0, gt - (select r.gtier from sh_rank(coalesce(bl.xp, 0)) r));
+  -- v89: each journey's Dark Matter reached (gtier 6, 13, 20), from the first XP, so it is back pay too
+  n_d := (gt + 1) / 7;
+  -- v89: the ModuPro reached (gtier 7, 125,000 XP) and the Loupes (gtier 14, 250,000 XP), each once, from the first XP too
+  n_p := case when gt >= 7 then 1 else 0 end;
+  n_l := case when gt >= 14 then 1 else 0 end;
+  -- v100: the crowns Sam gave by hand, crowns only
+  select coalesce(sum(c.crowns), 0) into g_c from crown_gifts c where c.visitor_id = p_visitor;
+  earned := base_xp / 2 + t_c + prize_c + 1000 * n_f + 25 * n_t + 50 * n_m + 20 * n_r + (sh_prizes()->>'dark')::int * n_d
+    + (sh_prizes()->>'modupro')::int * n_p + (sh_prizes()->>'loupes')::int * n_l + g_c;
+  select coalesce(sum(price), 0) into spent from pet_purchases where visitor_id = p_visitor;
+  return jsonb_build_object('earned', earned, 'spent', spent, 'balance', earned - spent, 'from_xp', base_xp / 2, 'from_time', t_c,
+    'prizes', prize_c + 1000 * n_f, 'trophies', n_t, 'medals', n_m, 'rankups', n_r, 'dark', n_d, 'modupro', n_p, 'loupes', n_l, 'rewards', n_f,
+    'gifts', g_c, 'pays', sh_prizes(),
+    'got', jsonb_build_object(
+      'name', exists (select 1 from xp_awards w where w.visitor_id = p_visitor and w.key = 'name'),
+      'visit', exists (select 1 from xp_awards w where w.visitor_id = p_visitor and w.key = 'visit:' || dd),
+      'game', exists (select 1 from xp_awards w where w.visitor_id = p_visitor and w.key = 'game:' || dd)));
+end;
+$$;
+revoke all on function public.sh_wallet(text) from public, anon, authenticated;
+
+-- ====================================================================== 4. Link my devices
+create or replace function public.sh_gifts_on_link()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.alias_id is distinct from new.primary_id then
+    update crown_gifts set visitor_id = new.primary_id where visitor_id = new.alias_id;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.sh_gifts_on_link() from public, anon, authenticated;
+drop trigger if exists visitor_links_gifts on public.visitor_links;
+create trigger visitor_links_gifts after insert or update of primary_id on public.visitor_links
+  for each row execute function public.sh_gifts_on_link();
+
+-- ====================================================================== migration_v102.sql
+-- (applied live on 2026-11-24 at about 00:55 UTC, 6:55 pm Central on 2026-11-23, through the connector as migration_v102_learn_typed_answer; sh_answer md5-checked before and after)
+-- v102 (2026-11-24): Learn's typed answer (Sam: "Do typed answers in learn and undo in flashcards too").
+-- The inbox line "Learn: a typed answer" (vault/tasks/inbox.md); the Learn and Flashcards task
+-- (vault/tasks/done/2026-11-06-redesign-learn-and-flashcards.md, Sam's call 5).
+--
+-- Learn's last step for a question whose short answer stands without its choices is now typed, as on Quizlet. Sam's
+-- calls (2026-11-24): a forgiving match marks a clearly right answer by itself; otherwise the right answer shows and the
+-- student says whether they had it. A matched answer pays as an answer (10 the first time, 2 after); one they marked
+-- themselves pays like a recall card (a flat 2); and a typed answer counts in their own answers, not in the class's %
+-- beside each choice.
+--
+-- So the page sends a typed answer with context 'typed' through record_answer_v2, unchanged:
+--   - matched: the right choice's index, as a pick. Graded from the key and paid as any answer (the runs, the day's 20th
+--     answer and the medals as before).
+--   - marked by the student: no choice, p_self (and p_claim) their word. Until now a one-choice question with no choice was
+--     'bad'; with 'typed' it is recorded and paid as a self-graded card (kind 'self' in answer_xp: a flat 2, a miss's
+--     first three a day, the speed limit), never part of a run.
+--   - either way: personal_answers (Last time, readiness, the medals) as any answer, but neither record_answer
+--     (question_stats, the class's % right) nor record_choice (question_choices, the % beside each choice).
+-- The typed words themselves never leave the page (vault/rules/learner-data-privacy.md).
+-- sh_answer is migration_v80's (supabase/schema.sql's newest copy), with the three changes marked "v102"; md5-checked
+-- against the live body before it is applied. Only a call with context 'typed', which no page sent before, behaves
+-- differently. One function replaced, no table or data changes: safe to apply at any hour.
+-- Tests: tools/release/xp.js, section 20.
+
+create or replace function public.sh_answer(p_at timestamptz, p_visitor text, p_hub text, p_qid text, p_choice integer,
+  p_picks integer[], p_self boolean, p_v text, p_ctx text, p_request text, p_session uuid, p_claim boolean)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  k public.question_keys; v_kind text; v_ctx text; v_ok boolean; v_correct boolean; v_at timestamptz;
+  s public.xp_sessions; s_ok boolean := false; s_n int := 0; s_dup boolean := false;
+  aid bigint; dd date; prev_t timestamptz; n60 int; rn_same int; rn_all int; rn_ever int := 0; pos_day int;
+  speed_ok boolean := false; right_ok boolean := false; v_base int := 0; v_mult int := 1; paid int := 0; v_n int; why text; bonus jsonb := '[]'::jsonb;
+  medal jsonb; v_resp jsonb; prev record; day_n int; tap boolean := false; was_right boolean;
+begin
+  if p_visitor is null or length(p_visitor) not between 1 and 80 or p_hub is null or p_hub !~ '^[a-z0-9][a-z0-9-]{0,39}$'
+     or p_qid is null or length(p_qid) not between 1 and 80
+     or (p_request is not null and p_request !~ '^[A-Za-z0-9_-]{8,64}$')
+     or (p_picks is not null and (cardinality(p_picks) > 20 or exists (select 1 from unnest(p_picks) z where z is null or z not between 0 and 19)))
+     or (p_choice is not null and p_choice not between 0 and 19) then
+    return jsonb_build_object('ok', false, 'error', 'bad');
+  end if;
+  -- v102: 'typed', Learn's typed answer
+  v_ctx := case when p_ctx in ('bank', 'drill', 'weak', 'misses', 'mock', 'arcade', 'check', 'review', 'case', 'learn', 'typed') then p_ctx else 'other' end;
+  perform pg_advisory_xact_lock(hashtext('xp|' || p_visitor));
+  v_at := coalesce(p_at, clock_timestamp());
+
+  -- the same answer again (a retry, a reload, a replayed call): what it got the first time, nothing new
+  if p_request is not null then
+    select x.resp, a.visitor_id into prev from answer_xp x join personal_answers a on a.id = x.answer_id where x.request_id = p_request;
+    if found then
+      if prev.visitor_id = p_visitor then return coalesce(prev.resp, '{}'::jsonb) || jsonb_build_object('repeat', true); end if;
+      return jsonb_build_object('ok', false, 'error', 'dup');
+    end if;
+  end if;
+
+  -- right or wrong, from the key
+  select * into k from sh_key(p_hub, p_qid, p_v);
+  -- v66: a retired question that still has its key is graded from it (Sam: "Every right answer should give xp")
+  v_kind := case when k.qid is null then 'unknown'
+                 when k.retired and k.kind <> 'self' and coalesce(cardinality(k.answer), 0) = 0 then 'retired' else k.kind end;
+  -- v102: Learn's typed answer to a one-choice question. With a choice (the right one, which the page's forgiving match
+  -- found in what was typed) it is graded from the key and paid as an answer, below. With none, the student said whether
+  -- they had it ("I had it" / "I missed it"): their word, recorded and paid as a self-graded card (a flat 2).
+  if v_kind = 'one' and v_ctx = 'typed' and p_choice is null and coalesce(cardinality(p_picks), 0) = 0 then
+    v_kind := 'self';
+    v_correct := coalesce(p_self, p_claim, false);
+  elsif v_kind = 'one' then
+    if p_choice is null and coalesce(cardinality(p_picks), 0) <> 1 then return jsonb_build_object('ok', false, 'error', 'bad'); end if;
+    v_correct := coalesce(p_choice, p_picks[1]) = k.answer[1];
+  elsif v_kind = 'all' then
+    if p_picks is null then return jsonb_build_object('ok', false, 'error', 'bad'); end if;
+    v_correct := (select coalesce(array_agg(distinct z order by z), '{}') from unnest(p_picks) z)
+               = (select array_agg(distinct z::int order by z::int) from unnest(k.answer) z);
+  elsif v_kind = 'order' and p_picks is null then
+    -- (v64, matching items) no order sent: a page cached before matching items were graded as an order. The student's word,
+    -- paid as self. (v67: put back; migration_v66 had left it out.)
+    v_kind := 'self';
+    v_correct := coalesce(p_self, p_claim, false);
+  elsif v_kind = 'order' then
+    v_correct := p_picks = k.answer::integer[];
+  elsif v_kind = 'self' then
+    v_correct := coalesce(p_self, p_claim, false);
+  else
+    v_correct := coalesce(p_claim, false);
+  end if;
+
+  -- the mock or arcade game it belongs to: this visitor's, this hub's, started within 6 hours, not finished long ago
+  if p_session is not null then
+    select * into s from xp_sessions where id = p_session and visitor_id = p_visitor and hub = p_hub
+      and started_at <= v_at and started_at > v_at - interval '6 hours'
+      and (finished_at is null or finished_at > v_at - interval '10 minutes');
+    if found then
+      s_ok := true;
+      select count(*), coalesce(bool_or(a.qid = p_qid), false) into s_n, s_dup
+        from answer_xp x join personal_answers a on a.id = x.answer_id where x.session_id = p_session;
+    end if;
+  end if;
+
+  -- record it as the four calls a page makes today do: class stats, the class's picks, the right-in-a-row streak, your answers
+  -- v102: a typed answer is yours only: it never reaches the class's stats or the % beside each choice (nobody saw the
+  -- choices, and a self-graded one is the student's word)
+  if v_ctx <> 'typed' then
+    perform record_answer(p_hub, p_qid, v_correct);
+    if p_choice is not null then perform record_choice(p_hub, p_qid, p_choice);
+    elsif p_picks is not null and v_kind <> 'order' then
+      if cardinality(p_picks) = 1 and v_kind <> 'all' then perform record_choice(p_hub, p_qid, p_picks[1]);
+      else perform record_choices(p_hub, p_qid, p_picks); end if;
+    end if;
+  end if;
+  perform record_correct_streak(p_visitor, v_correct);
+  perform set_config('sh.xp_v2', 'on', true);
+  insert into personal_answers (visitor_id, hub, qid, correct, answered_at) values (p_visitor, p_hub, p_qid, v_correct, v_at)
+    returning id into aid;
+  perform set_config('sh.xp_v2', 'off', true);
+  -- v80: answer_xp's row is written once, at the end, with the reply (it was inserted here and updated at the end)
+  dd := (v_at at time zone 'America/Chicago')::date;
+
+  -- the guardrails: no key, no XP; then the speed limit
+  if v_kind in ('one', 'all', 'order', 'self') then
+    if s_ok and s.kind = 'mock' then
+      speed_ok := not s_dup and s_n + 1 <= 300 and v_at - s.started_at >= (s_n + 1) * interval '2 seconds';
+    else
+      select max(a.answered_at) into prev_t from personal_answers a where a.visitor_id = p_visitor and a.id <> aid and a.answered_at <= v_at;
+      select count(*) into n60 from personal_answers a
+        left join answer_xp x on x.answer_id = a.id left join xp_sessions ss on ss.id = x.session_id
+        where a.visitor_id = p_visitor and a.answered_at >= v_at - interval '60 seconds' and a.answered_at <= v_at
+          and coalesce(ss.kind, '') <> 'mock';
+      speed_ok := (prev_t is null or v_at - prev_t >= interval '2 seconds') and n60 <= 30;
+    end if;
+    -- v66 (Sam, 2026-11-17: "Every right answer should give xp"): a right answer always pays, however fast and however
+    -- often that day; only the same question twice in one mock (one answer sent twice) doesn't. The speed limit and the
+    -- three a day still hold for misses, and for the runs of right answers in a row (the nuke's 100 among them).
+    -- a double tap: the same question again within 2 seconds of answering it is one answer sent twice
+    select a.hub = p_hub and a.qid = p_qid and v_at - a.answered_at < interval '2 seconds' into tap
+      from personal_answers a where a.visitor_id = p_visitor and a.id <> aid and a.answered_at <= v_at
+      order by a.answered_at desc, a.id desc limit 1;
+    right_ok := v_correct and not coalesce(tap, false) and not (s_ok and s.kind = 'mock' and s_dup);
+    if not speed_ok and not right_ok then why := 'fast'; end if;
+  else
+    why := v_kind;
+  end if;
+
+  select count(*) filter (where a.correct = v_correct), count(*), count(*) filter (where a.correct)
+    into rn_same, rn_all, v_n
+    from personal_answers a where a.visitor_id = p_visitor and a.hub = p_hub and a.qid = p_qid
+      and (a.answered_at at time zone 'America/Chicago')::date = dd;
+  if speed_ok or right_ok then
+    if v_correct then select count(*) into rn_ever from personal_answers a where a.visitor_id = p_visitor and a.hub = p_hub and a.qid = p_qid and a.correct; end if;
+    v_base := case when right_ok then case when v_kind = 'self' or rn_ever > 1 then 2 else 10 end
+                   when v_kind = 'self' then case when rn_all <= 3 then 2 else 0 end
+                   else case when rn_same <= 3 then 1 else 0 end end;
+    if v_base = 0 then why := 'repeat'; end if;
+    v_mult := sh_xp_mult(p_visitor, v_at);
+    paid := sh_award(p_visitor, 'a:' || aid, 'answer', p_hub, v_base, v_mult, v_at);
+    -- the day's 20th answer
+    select n into pos_day from xp_days where visitor_id = p_visitor and d = dd;
+    if coalesce(pos_day, 0) >= 20 then
+      v_n := sh_award(p_visitor, 'g20:' || dd, 'goal20', p_hub, 30, v_mult, v_at);
+      if v_n > 0 then bonus := bonus || jsonb_build_object('src', 'goal20', 'xp', v_n); end if;
+    end if;
+    -- v78: no "A miss fixed" bonus any more (Sam, 2026-11-19)
+    -- v66: the run of right answers in a row (graded from a key), with its prizes. Only within the speed limit and a
+    -- question's first three right answers of the day: a 4th, or one under 2 seconds, pays but neither adds nor breaks it
+    if speed_ok and v_kind in ('one', 'all', 'order') and (rn_same <= 3 or not v_correct) then
+      bonus := bonus || sh_run_step(p_visitor, p_hub, aid, v_correct, v_at);
+    end if;
+  end if;
+  -- v66: the day's first answer moves the streak of days studied
+  select n into day_n from xp_days where visitor_id = p_visitor and d = dd;
+  if coalesce(day_n, 0) = 1 then bonus := bonus || sh_streak_step(p_visitor, p_hub, dd, v_at); end if;
+  -- v72: a new medal needs one more question whose latest answer is right, so only a right answer to a question whose
+  -- answer before it wasn't right (or that had none) can reach one; every other answer skips the count of the whole hub
+  if v_kind in ('one', 'all', 'order', 'self') and v_correct then
+    select a.correct into was_right from personal_answers a
+      where a.visitor_id = p_visitor and a.hub = p_hub and a.qid = p_qid and a.id <> aid
+      order by a.answered_at desc, a.id desc limit 1;
+    if not coalesce(was_right, false) then medal := sh_medal_check(p_visitor, p_hub, v_at); end if;
+  end if;
+
+  v_resp := jsonb_build_object('ok', true, 'correct', v_correct, 'kind', v_kind, 'xp', paid, 'base', v_base, 'mult', v_mult,
+    'first', v_correct and rn_ever = 1 and paid > 0, 'why', why, 'bonus', bonus, 'medal', medal,
+    'boost', sh_boost_json(p_visitor, v_at), 'total', (select xv.xp from xp_visitors xv where xv.visitor_id = p_visitor),
+    'crowns', sh_crowns(p_visitor));
+  insert into answer_xp (answer_id, request_id, session_id, ctx, kind, resp)
+    values (aid, p_request, case when s_ok then p_session end, v_ctx, v_kind, v_resp);
+  return v_resp;
+end;
+$$;
+
+revoke all on function public.sh_answer(timestamptz, text, text, text, integer, integer[], boolean, text, text, text, uuid, boolean) from public, anon, authenticated;
+
+-- ====================================================================== migration_v101.sql
+-- (applied live on 2026-11-25 at 08:10 UTC, 2:10 am Central, through the connector as migration_v101_year_spanning_readers; the three bodies md5-checked against schema.sql's newest copies before and the file after; insight_cards_kept with RLS on and no anon or authenticated access)
+-- v101 (2026-11-24): the year-spanning readers read the totals. The to-do "Before the first collapse (about 2027-09-13), point
+-- the year-spanning readers at the totals" (vault/tasks/inbox.md, from migration_v93). From the night a day turns a year old,
+-- the nightly job (sh_retention_run, v93) collapses its per-person hours (activity_hourly) into daily totals with no ids
+-- (activity_daily: day x hub x section, people and pings). The two readers that span a hub's whole life read activity_hourly
+-- only, so a hub's oldest days would have dropped out of them, and a hub older than a year out of the Insights tab altogether.
+-- Nothing has been collapsed yet (the oldest hours are from 2026-09-12), so nothing needs filling in.
+--
+--   1. insight_cards_kept (hub): a hub's per-person numbers on the Insights tab (people, answered, one day, 3+ days, under
+--      5 minutes, median and p90 minutes, median answers), its people per surface and its check-ins' median minutes, as
+--      sh_insights worked them out the night its first day was collapsed. Totals and medians over a hub, no ids; admin-only
+--      like every analytics table. They can't be worked out again from daily totals (a person's days and minutes are what
+--      the collapse gives up), and without them a hub's people would shrink day by day and the page would then leave the
+--      hub out as "fewer than 5 people".
+--   2. sh_insights (v96's body, supabase/schema.sql's newest copy): a hub's time (total minutes, first and last day, the
+--      last 3 days' share, the minutes per surface) from the kept hours and the daily totals together, worked out from
+--      pings so a day gives the same numbers before and after it is collapsed; a hub with a kept card reads its per-person
+--      numbers, surface people and check-ins' median from it. Two new fields per hub: collapsed_through (the last day kept
+--      only as totals) and per_person_kept_on (the night its card was kept), both null until then.
+--   3. get_hub_recap (v52's body, the newest copy): the minutes by day, section and mode and the night before from both,
+--      also from pings; what needs the person (the hours of the day, after midnight, the regulars, the notes and arcade
+--      awards, the best run) counts the kept hours; a collapsed day's people are the most in one of its sections, and the
+--      hub's people never fewer than its kept card's, both floors. A new field, collapsed_through.
+--   4. sh_retention_run (v96's body, the newest copy) with one step before v93's collapse: a hub that has hours past the
+--      school year and no kept card gets one (sh_insights, once, only on a night some hub needs it). A dry run counts the
+--      hubs due.
+--
+-- What changes before the first collapse: total_mins, a hub's last 3 days' share and the recap's minutes are worked out
+-- from pings, then converted, instead of person by person (or row by row) then summed; a total can move by a minute at
+-- most, only where it sits on a half minute. tools/release/retention.js checks every number is the same before and after.
+--
+-- Applying it: a new table and three function replacements; nothing is read or rewritten. One call, 1-5 am Central.
+
+set local lock_timeout = '3s';
+
+-- ====================================================================== 1. the per-person numbers kept at the collapse
+create table if not exists public.insight_cards_kept (
+  hub text primary key,
+  kept_on date not null,                       -- the Central day of the run that kept it (its first day's collapse)
+  card jsonb not null,                         -- people, answerers, answered_50, one_day, three_days, under_5, median_mins,
+                                               -- p90_mins, median_answers: sh_insights' per-person numbers for the hub
+  surfaces jsonb not null default '{}'::jsonb, -- surface -> people who spent time there
+  checkins jsonb not null default '{}'::jsonb, -- exam -> the check-ins' median minutes on the hub
+  kept_at timestamptz not null default now()
+);
+alter table public.insight_cards_kept enable row level security;
+revoke all on public.insight_cards_kept from anon, authenticated;
+
+-- ====================================================================== 2. the Insights tab
+create or replace function public.sh_insights(p_exams jsonb default '{}'::jsonb)
+returns jsonb language sql stable set search_path = public as $$
+with
+ex as (
+  select e.key as hub, (e.value #>> '{}')::date as exam
+  from jsonb_each(case when jsonb_typeof(p_exams) = 'object' then p_exams else '{}'::jsonb end) e
+  where jsonb_typeof(e.value) = 'string' and (e.value #>> '{}') ~ '^\d{4}-\d{2}-\d{2}$'),
+-- map each distinct section once (sh_surface per row costs ~30 us x every hourly row); materialized (v83), or PostgreSQL
+-- folds this into the join below and calls sh_surface once per hourly row after all (0.7 s of 1.1 on a copy).
+-- v101: the daily totals' sections too
+secmap as materialized (select s.section, sh_surface(s.section) as surf from
+  (select section from activity_hourly union select section from activity_daily) s),
+h as (
+  select a.hub, a.visitor_id, (a.h at time zone 'America/Chicago')::date as d, m.surf, a.n
+  from activity_hourly a join secmap m on m.section = a.section where a.hub <> '' and a.hub !~ '^zz-'),
+-- v101: the days past the school year, from their daily totals (activity_daily: no ids, migration_v93)
+o as (
+  select a.hub, a.day as d, m.surf, a.n
+  from activity_daily a join secmap m on m.section = a.section where a.hub <> '' and a.hub !~ '^zz-'),
+-- v101: a hub's per-person numbers as the nightly job kept them the night its first day was collapsed (sh_retention_run)
+kept as (select hub, kept_on, card, surfaces, checkins from insight_cards_kept),
+v as (
+  select h.hub, h.visitor_id, count(distinct h.d) as days, sum(h.n) * 25 / 60.0 as mins
+  from h group by h.hub, h.visitor_id),
+-- v96: with each packed hub's answers from its summary
+pa as (select hub, visitor_id, sum(n) as n from (
+         select hub, visitor_id, count(*) as n from personal_answers group by hub, visitor_id
+         union all select hub, visitor_id, answers from answers_packed) z group by hub, visitor_id),
+-- v101: a hub's days and time from the kept hours and the daily totals, from pings (a day gives the same before and after
+-- it is collapsed)
+t as (
+  select x.hub, min(x.d) as first_day, max(x.d) as last_day, max(x.d) filter (where x.old) as collapsed_through,
+    round(sum(x.n) * 25 / 60.0) as total_mins,
+    round(100.0 * sum(x.n) filter (where x.d between ex.exam - 2 and ex.exam)
+          / nullif(sum(x.n) filter (where x.d <= ex.exam), 0)) as last3_pct
+  from (select hub, d, n, false as old from h union all select hub, d, n, true from o) x
+  left join ex on ex.hub = x.hub group by x.hub),
+qs as (select hub, sum(attempts) as attempts, sum(correct) as correct, count(*) as questions from question_stats group by hub),
+mk as (select hub, count(*) as mocks, count(distinct visitor_id) as people, round(avg(100.0 * correct / nullif(total, 0))) as avg_pct
+       from mock_scores group by hub),
+pp as (
+  select v.hub, jsonb_build_object(
+    'people', count(*),
+    'answerers', count(*) filter (where coalesce(pa.n, 0) > 0),
+    'answered_50', count(*) filter (where coalesce(pa.n, 0) >= 50),
+    'one_day', count(*) filter (where v.days = 1),
+    'three_days', count(*) filter (where v.days >= 3),
+    'under_5', count(*) filter (where v.mins < 5),
+    'median_mins', round(percentile_cont(0.5) within group (order by v.mins)::numeric),
+    'p90_mins', round(percentile_cont(0.9) within group (order by v.mins)::numeric),
+    'median_answers', round(percentile_cont(0.5) within group (order by coalesce(pa.n, 0))::numeric)) as j
+  from v left join pa on pa.hub = v.hub and pa.visitor_id = v.visitor_id group by v.hub),
+-- v101: a hub with a kept card reads its per-person numbers there (every person up to the night it was kept); one with
+-- neither kept hours nor a card has none
+card as (
+  select t.hub, k.kept_on, coalesce(k.card, pp.j, jsonb_build_object('people', null, 'answerers', null, 'answered_50', null,
+    'one_day', null, 'three_days', null, 'under_5', null, 'median_mins', null, 'p90_mins', null, 'median_answers', null)) as j
+  from t left join kept k on k.hub = t.hub left join pp on pp.hub = t.hub),
+hubs as (
+  select jsonb_agg(c.j || jsonb_build_object(
+    'hub', c.hub, 'exam', ex.exam, 'first_day', t.first_day, 'last_day', t.last_day, 'total_mins', t.total_mins,
+    'last3_pct', case when ex.exam <= (now() at time zone 'America/Chicago')::date then t.last3_pct end,
+    'attempts', coalesce(qs.attempts, 0), 'correct', coalesce(qs.correct, 0), 'questions_seen', coalesce(qs.questions, 0),
+    'mocks', coalesce(mk.mocks, 0), 'mock_people', coalesce(mk.people, 0), 'mock_avg_pct', mk.avg_pct,
+    'collapsed_through', t.collapsed_through, 'per_person_kept_on', c.kept_on
+  ) order by t.total_mins desc) as j
+  from card c join t on t.hub = c.hub left join ex on ex.hub = c.hub
+  left join qs on qs.hub = c.hub left join mk on mk.hub = c.hub),
+surfaces as (
+  select jsonb_agg(jsonb_build_object('hub', x.hub, 'surface', x.surf, 'mins', x.mins,
+           'people', coalesce((k.surfaces ->> x.surf)::bigint, x.people)) order by x.hub, x.mins desc) as j
+  from (select y.hub, y.surf, round(sum(y.n) * 25 / 60.0) as mins, count(distinct y.visitor_id) as people
+        from (select hub, surf, n, visitor_id from h union all select hub, surf, n, null from o) y group by y.hub, y.surf) x
+  left join kept k on k.hub = x.hub),
+features as (
+  select jsonb_agg(to_jsonb(x) order by x.hub) as j from (
+    select hub, min(day) as since,
+      count(distinct visitor_id) filter (where kind = 'view') as viewers,
+      count(distinct visitor_id) filter (where kind like 'fig-seen:%') as fig_seen,
+      count(distinct visitor_id) filter (where kind like 'fig:%' or kind like 'fig-part:%') as fig_used,
+      count(distinct visitor_id) filter (where kind ~ '^pod:[^:]+:play$') as pod_play,
+      count(distinct visitor_id) filter (where kind ~ '^pod:[^:]+:q2$') as pod_half,
+      count(distinct visitor_id) filter (where kind ~ '^pod:[^:]+:q4$') as pod_end,
+      count(distinct visitor_id) filter (where kind = 'tts:secs') as listen_people,
+      coalesce(sum(n) filter (where kind = 'tts:secs'), 0) / 60 as listen_mins,
+      count(distinct visitor_id) filter (where kind = 'pin:add') as pinners,
+      count(distinct visitor_id) filter (where kind like 'hl:%') as highlighters,
+      count(distinct visitor_id) filter (where kind = 'mmap:open') as mind_maps,
+      count(distinct visitor_id) filter (where kind = 'notes-jump:shown') as find_in_notes,
+      count(distinct visitor_id) filter (where kind ~ '^tour(-hub)?:prompt$') as tour_prompted,
+      count(distinct visitor_id) filter (where kind ~ '^tour(-hub)?:start$') as tour_started,
+      count(distinct visitor_id) filter (where kind ~ '^tour(-hub)?:done$') as tour_done,
+      count(distinct visitor_id) filter (where kind ~ '^tour(-hub)?:decline$') as tour_declined,
+      count(distinct visitor_id) filter (where kind like 'state:%') as settings_people,
+      count(distinct visitor_id) filter (where kind in ('state:pet=off', 'state:pet=dash')) as pet_off,
+      count(distinct visitor_id) filter (where kind = 'state:fx=off') as fx_off,
+      count(distinct visitor_id) filter (where kind = 'state:eggs=off') as eggs_off
+    from feature_events where hub <> '' and hub !~ '^zz-' group by hub) x),
+rep as (
+  select hub, created_at, resolved, resolved_at, reply from question_flags
+  union all select coalesce(hub, ''), created_at, resolved, resolved_at, reply from hub_suggestions),
+voice as (
+  select jsonb_agg(to_jsonb(x) order by x.reports desc) as j from (
+    select hub, count(*) as reports, count(*) filter (where not resolved) as open,
+      count(*) filter (where reply is not null) as replied,
+      round((percentile_cont(0.5) within group (order by extract(epoch from resolved_at - created_at) / 3600)
+        filter (where resolved_at is not null))::numeric, 1) as median_hours_to_resolve,
+      max(created_at)::date as last_report
+    from rep group by hub) x),
+db as (
+  select distinct on (hub, exam, visitor_id) hub, exam, visitor_id, answers
+  from exam_debriefs where hub !~ '^zz-' order by hub, exam, visitor_id, created_at desc),
+checkins as (
+  select jsonb_agg(to_jsonb(x) order by x.exam) as j from (
+    select db.hub, db.exam, count(*) as people,
+      -- v101: a hub with a kept card: the median as it was kept (a person's minutes are only partly kept after it)
+      coalesce((select (k.checkins ->> db.exam)::numeric from kept k where k.hub = db.hub),
+               round(percentile_cont(0.5) within group (order by coalesce(v.mins, 0))::numeric)) as their_median_mins,
+      (select (c.j ->> 'median_mins')::numeric from card c where c.hub = db.hub) as hub_median_mins,
+      (select (c.j ->> 'people')::bigint from card c where c.hub = db.hub) as hub_people,
+      round(avg((db.answers->>'ready')::numeric) filter (where db.answers->>'ready' ~ '^[1-5]$'), 1) as avg_ready,
+      (select jsonb_object_agg(m.k, m.n) from (
+         select d2.answers->>'match' as k, count(*) as n from db d2
+         where d2.hub = db.hub and d2.exam = db.exam and coalesce(d2.answers->>'match', '') <> '' group by 1) m) as match
+    from db left join v on v.hub = db.hub and v.visitor_id = db.visitor_id group by db.hub, db.exam) x),
+surveys as (
+  select jsonb_build_object('responses', count(*), 'declined', count(*) filter (where answers is null)) as j from survey_responses)
+select jsonb_build_object(
+  'generated_at', now(),
+  'hubs', coalesce((select j from hubs), '[]'::jsonb),
+  'surfaces', coalesce((select j from surfaces), '[]'::jsonb),
+  'features', coalesce((select j from features), '[]'::jsonb),
+  'voice', coalesce((select j from voice), '[]'::jsonb),
+  'checkins', coalesce((select j from checkins), '[]'::jsonb),
+  'surveys', (select j from surveys))
+$$;
+revoke all on function public.sh_insights(jsonb) from public, anon, authenticated;
+
+-- ====================================================================== 3. the end-of-hub recap
+create or replace function public.get_hub_recap(p_secret text, p_hub text, p_exam date default null)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare
+  tz text := 'America/Chicago';
+  r jsonb;
+begin
+  if not sh_admin_ok(p_secret) then raise exception 'not allowed'; end if;
+
+  -- v52: from activity_hourly (n pings of 25 s per visitor, hour, hub and section), so it survives the 30-day trim
+  -- of raw pings; Central time is a whole number of hours from UTC, so hours and days come out exactly as before
+  -- v101: and the days past the school year from their daily totals (activity_daily: day x section, people and pings, no
+  -- ids; migration_v93). Their minutes count in full (by day, the sections and modes, the night before), from pings, so a
+  -- day gives the same before and after it is collapsed. What needs the person (the hours of the day, after midnight, the
+  -- regulars, the notes and arcade awards, the best run) counts the kept hours; a collapsed day's people are the most in one
+  -- of its sections, and the hub's people never fewer than its kept card's (insight_cards_kept): both floors.
+  with p as (
+    select a.visitor_id, nullif(a.section, '') as section, a.h at time zone tz as t, a.n
+    from activity_hourly a where a.hub = p_hub
+  ),
+  o as (select nullif(a.section, '') as section, a.day as d, a.n, a.people from activity_daily a where a.hub = p_hub),
+  ans as (select pa.visitor_id, pa.qid, pa.correct, pa.answered_at at time zone tz as t from personal_answers pa where pa.hub = p_hub),
+  people as (select visitor_id from p union select visitor_id from ans),
+  days as (
+    select d, sum(pg) * 25 / 60.0 as minutes, sum(a) as answers, greatest(count(distinct v), max(op)) as people from (
+      select t::date as d, n as pg, 0 as a, visitor_id as v, null::int as op from p
+      union all select t::date, 0, 1, visitor_id, null from ans
+      union all select o.d, o.n, 0, null, o.people from o) u group by d),
+  exam as (select coalesce(p_exam, (select max(d) from days where minutes >= 30)) as d),
+  per_ans as (select visitor_id, count(*) as answers, count(*) filter (where correct) as correct from ans group by 1),
+  per_days as (select visitor_id, count(distinct t::date) as days from (select visitor_id, t from p union all select visitor_id, t from ans) z group by 1),
+  -- names only for the 3 shown (anon_name is slow: ~15 ms a person)
+  per_person as (
+    select v.visitor_id, coalesce(pa.answers, 0) as answers, coalesce(pa.correct, 0) as correct, coalesce(pd.days, 0) as days
+    from people v left join per_ans pa on pa.visitor_id = v.visitor_id left join per_days pd on pd.visitor_id = v.visitor_id
+  ),
+  runs as (
+    select visitor_id, count(*) as len from (
+      select visitor_id, correct,
+        row_number() over (partition by visitor_id order by t) - row_number() over (partition by visitor_id, correct order by t) as grp
+      from ans) s where correct group by visitor_id, grp
+  ),
+  best_run as (
+    select r.len, coalesce(vn.display_name, anon_name(r.visitor_id)) as name
+    from (select * from runs order by len desc limit 1) r left join visitor_names vn on vn.visitor_id = r.visitor_id
+  ),
+  secs as (select split_part(coalesce(section, ''), '/', 1) as mode, section, sum(n) * 25 / 60.0 as minutes
+           from (select section, n from p union all select section, n from o) z group by 1, 2),
+  nm as (select visitor_id, display_name from visitor_names),
+  notes_top as (
+    select p.visitor_id, sum(p.n) * 25 / 60.0 as minutes from p
+    where p.section ~ '(^|/)(notes|lecture-notes|lectures|reading)$' group by 1 order by 2 desc limit 1),
+  arcade_top as (
+    select p.visitor_id, sum(p.n) * 25 / 60.0 as minutes from p
+    where p.section like 'arcade%' group by 1 order by 2 desc limit 1),
+  mock_top as (
+    select m.visitor_id, m.correct, m.total from mock_scores m
+    where m.hub = p_hub and m.total >= 20 and (p_exam is null or (m.created_at at time zone tz)::date <= p_exam)
+    order by m.correct::numeric / m.total desc, m.total desc, m.created_at limit 1)
+  select jsonb_build_object(
+    'hub', p_hub,
+    'first_day', (select min(d) from days),
+    'last_day', (select max(d) from days),
+    'exam_day', (select d from exam),
+    'minutes', (select round(coalesce(sum(minutes), 0)) from days),
+    'people', greatest((select count(*) from people), (select max(people) from days),
+                       (select (k.card ->> 'people')::bigint from insight_cards_kept k where k.hub = p_hub)),
+    'collapsed_through', (select max(d) from o),
+    'answers', (select coalesce(sum(attempts), 0) from question_stats where hub = p_hub),
+    'correct', (select coalesce(sum(correct), 0) from question_stats where hub = p_hub),
+    'questions_seen', (select count(*) from question_stats where hub = p_hub and attempts > 0),
+    'by_day', (select coalesce(jsonb_agg(jsonb_build_object('d', d, 'minutes', round(minutes), 'answers', answers, 'people', people) order by d), '[]') from days),
+    'by_hour', (select jsonb_agg(coalesce(c, 0) * 25 / 60 order by h) from generate_series(0, 23) h
+                left join (select extract(hour from t)::int as hr, sum(n) as c from p group by 1) x on x.hr = h),
+    'after_midnight', (select count(distinct visitor_id) from p where extract(hour from t) < 4),
+    'night_before', (select round(coalesce(sum(minutes), 0)) from days, exam where days.d = exam.d - 1),
+    'night_before_people', (select coalesce(max(people), 0) from days, exam where days.d = exam.d - 1),
+    'sections', (select coalesce(jsonb_agg(jsonb_build_object('section', section, 'minutes', round(minutes)) order by minutes desc), '[]')
+                 from (select * from secs where section <> '' order by minutes desc limit 8) s),
+    'modes', (select coalesce(jsonb_agg(jsonb_build_object('mode', mode, 'minutes', round(m)) order by m desc), '[]')
+              from (select mode, sum(minutes) as m from secs where mode <> '' group by mode order by 2 desc limit 6) s),
+    'mode_opens', (select coalesce(jsonb_agg(jsonb_build_object('mode', mode, 'opens', opens) order by opens desc), '[]') from mode_stats where hub = p_hub and opens > 0),
+    'toughest', (select coalesce(jsonb_agg(jsonb_build_object('qid', qid, 'attempts', attempts, 'correct', correct) order by pct, attempts desc), '[]')
+                 from (select qid, attempts, correct, correct::numeric / attempts as pct from question_stats
+                       where hub = p_hub and attempts >= greatest(5, (select count(*) from people) / 6) order by pct, attempts desc limit 25) s),
+    'choices', (select coalesce(jsonb_agg(jsonb_build_object('qid', qid, 'choice', choice, 'picks', picks)), '[]') from question_choices where hub = p_hub),
+    'top_answers', (select coalesce(jsonb_agg(jsonb_build_object('name', name, 'answers', answers, 'correct', correct) order by answers desc), '[]')
+                    from (select coalesce(vn.display_name, anon_name(t.visitor_id)) as name, t.answers, t.correct
+                          from (select * from per_person where answers > 0 order by answers desc limit 3) t
+                          left join visitor_names vn on vn.visitor_id = t.visitor_id) s),
+    'best_run', (select jsonb_build_object('name', name, 'len', len) from best_run),
+    'regulars', (select count(*) from per_person where days >= 3),
+    'median_answers', (select coalesce(percentile_cont(0.5) within group (order by answers), 0) from per_person where answers > 0),
+    'arcade_plays', (select count(*) from arcade_scores where hub = p_hub),
+    'nukes', (select count(*) from nuke_launches where hub = p_hub),
+    'goldens', (select count(*) from egg_events where hub = p_hub and kind = 'golden'),
+    'fairies', (select count(*) from egg_events where hub = p_hub and kind = 'fairy'),
+    'awards', jsonb_build_object(
+      'notes', (select jsonb_build_object('name', coalesce(nm.display_name, anon_name(t.visitor_id)), 'minutes', round(t.minutes)) from notes_top t left join nm on nm.visitor_id = t.visitor_id),
+      'arcade', (select jsonb_build_object('name', coalesce(nm.display_name, anon_name(t.visitor_id)), 'minutes', round(t.minutes)) from arcade_top t left join nm on nm.visitor_id = t.visitor_id),
+      'mock', (select jsonb_build_object('name', coalesce(nm.display_name, anon_name(t.visitor_id)), 'correct', t.correct, 'total', t.total) from mock_top t left join nm on nm.visitor_id = t.visitor_id)),
+    'mocks_taken', (select count(*) from mock_scores where hub = p_hub)
+  ) into r;
+  return r;
+end;
+$$;
+
+-- ====================================================================== 4. the nightly job keeps a hub's card before its first collapse
+create or replace function public.sh_retention_run(p_apply boolean default false)
+returns jsonb language plpgsql set search_path = public as $$
+declare
+  c jsonb := '{}'::jsonb;
+  k bigint;
+  hd text;
+  cut_pings timestamptz := now() - interval '3 days';   -- v74: 3 days (Sam, 2026-11-18), was 30
+  cut_reach date := current_date - 30;                  -- v95: 30 days (Sam, 2026-11-22), was 90
+  cut_events date := current_date - 60;                 -- v95: 60 days (Sam, 2026-11-22), was 180
+  -- v93: the school year. Per-person time and question-health rows are kept 365 days, counted in whole Central days, so a
+  -- day is collapsed all at once on the night it turns a year old (and an hour never splits across two runs).
+  cut_year timestamptz := (((now() at time zone 'America/Chicago')::date - 365)::timestamp at time zone 'America/Chicago');
+  -- v96: a hub's answers are packed once its page has been down 30 days, those more than 30 days old, 20,000 a night
+  cut_pack timestamptz := now() - interval '30 days';
+  due_day date := (now() at time zone 'America/Chicago')::date - 30;
+  left_n bigint := 20000;
+  pr jsonb;
+  np bigint := 0;
+begin
+  -- raw pings older than 3 days, and test or blank-hub pings; their hours stay in activity_hourly / activity_visits
+  if p_apply then
+    perform set_config('sh.keep_rollups', 'on', true);
+    delete from activity_pings where pinged_at < cut_pings or hub = '' or hub ~ '^zz-';
+    get diagnostics k = row_count;
+    perform set_config('sh.keep_rollups', 'off', true);
+  else
+    select count(*) into k from activity_pings where pinged_at < cut_pings or hub = '' or hub ~ '^zz-';
+  end if;
+  c := c || jsonb_build_object('activity_pings', k);
+
+  -- v95: who tapped what, older than 30 days: day x page x target with people counts, then the per-person rows go
+  -- (ui_clicks keeps the counts, with no ids)
+  if p_apply then
+    insert into ui_click_reach_daily (day, hub, target, people)
+      select day, hub, target, count(*) from ui_click_reach          -- one row per visitor (the primary key)
+      where day < cut_reach and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, target) do update set people = ui_click_reach_daily.people + excluded.people;
+    delete from ui_click_reach where day < cut_reach or hub = '' or hub ~ '^zz-'; get diagnostics k = row_count;
+  else select count(*) into k from ui_click_reach where day < cut_reach or hub = '' or hub ~ '^zz-'; end if;
+  c := c || jsonb_build_object('ui_click_reach', k);
+
+  -- feature events older than 60 days (v95; 180 before): day x page x kind with people counts, then the per-person rows go
+  if p_apply then
+    insert into feature_daily (day, hub, kind, people, n)
+      select day, hub, kind, count(distinct visitor_id), sum(n) from feature_events
+      where day < cut_events and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, kind) do update set people = feature_daily.people + excluded.people, n = feature_daily.n + excluded.n;
+    delete from feature_events where day < cut_events or hub = '' or hub ~ '^zz-'; get diagnostics k = row_count;
+  else select count(*) into k from feature_events where day < cut_events or hub = '' or hub ~ '^zz-'; end if;
+  c := c || jsonb_build_object('feature_events', k);
+
+  -- the other rollups and counters: test hubs and blank hubs only
+  if p_apply then
+    delete from activity_hourly where hub = '' or hub ~ '^zz-'; get diagnostics k = row_count; c := c || jsonb_build_object('activity_hourly_test', k);
+    delete from ui_clicks where hub = '' or hub ~ '^zz-'; get diagnostics k = row_count; c := c || jsonb_build_object('ui_clicks_test', k);
+  else
+    c := c || jsonb_build_object('activity_hourly_test', (select count(*) from activity_hourly where hub = '' or hub ~ '^zz-'),
+                                 'ui_clicks_test', (select count(*) from ui_clicks where hub = '' or hub ~ '^zz-'));
+  end if;
+
+  -- v101: a hub's per-person numbers on the Insights tab, kept the night its first day is collapsed (below), since a
+  -- person's days and minutes can't be worked out again from the daily totals: sh_insights once, only on a night some hub
+  -- with hours past the school year has no card yet (insight_cards_kept; sh_insights reads it from then on)
+  select count(distinct a.hub) into k from activity_hourly a
+  where a.h < cut_year and a.hub <> '' and a.hub !~ '^zz-' and not exists (select 1 from insight_cards_kept i where i.hub = a.hub);
+  if p_apply and k > 0 then
+    with s as materialized (select sh_insights('{}'::jsonb) as j),
+    due as (select distinct a.hub from activity_hourly a
+            where a.h < cut_year and a.hub <> '' and a.hub !~ '^zz-' and not exists (select 1 from insight_cards_kept i where i.hub = a.hub))
+    insert into insight_cards_kept (hub, kept_on, card, surfaces, checkins)
+      select x->>'hub', (now() at time zone 'America/Chicago')::date,
+        (select jsonb_object_agg(e.key, e.value) from jsonb_each(x) e
+         where e.key in ('people', 'answerers', 'answered_50', 'one_day', 'three_days', 'under_5', 'median_mins', 'p90_mins', 'median_answers')),
+        coalesce((select jsonb_object_agg(y->>'surface', y->'people') from s s2, jsonb_array_elements(s2.j->'surfaces') y
+                  where y->>'hub' = x->>'hub'), '{}'::jsonb),
+        coalesce((select jsonb_object_agg(y->>'exam', y->'their_median_mins') from s s2, jsonb_array_elements(s2.j->'checkins') y
+                  where y->>'hub' = x->>'hub'), '{}'::jsonb)
+      from s, jsonb_array_elements(s.j->'hubs') x where x->>'hub' in (select hub from due)
+      on conflict (hub) do nothing;
+    get diagnostics k = row_count;
+  end if;
+  c := c || jsonb_build_object('insight_cards_kept', k);
+
+  -- v93: hub time older than the school year. First what its hours paid in time crowns (sh_time_crowns: 100 crowns per
+  -- hour of hub time, at most 144 pings a clock hour), kept per visitor as capped pings in activity_time_kept, so no
+  -- balance moves; then hub x section x day totals with people counts and no ids (activity_daily); then the per-person
+  -- hours go. Test and blank hubs pay nothing (the same filter as sh_time_crowns) and the test step above deletes them.
+  if p_apply then
+    insert into activity_time_kept (visitor_id, n)
+      select t.visitor_id, sum(least(t.n, 144)) from
+        (select visitor_id, h, sum(n) as n from activity_hourly
+         where h < cut_year and hub <> '' and hub <> 'zz-test' group by 1, 2) t
+      group by 1
+      on conflict (visitor_id) do update set n = activity_time_kept.n + excluded.n, updated_at = now();
+    insert into activity_daily (day, hub, section, people, n)
+      select (h at time zone 'America/Chicago')::date, hub, section, count(distinct visitor_id), sum(n) from activity_hourly
+      where h < cut_year and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, section) do update set people = activity_daily.people + excluded.people, n = activity_daily.n + excluded.n;
+    delete from activity_hourly where h < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from activity_hourly where h < cut_year; end if;
+  c := c || jsonb_build_object('activity_hourly_year', k);
+
+  -- v93: visits that ended before the school year: visits and people per Central day (of the visit's start), no ids
+  if p_apply then
+    insert into activity_visits_daily (day, visits, people)
+      select (first_at at time zone 'America/Chicago')::date, count(*), count(distinct visitor_id) from activity_visits
+      where last_at < cut_year group by 1
+      on conflict (day) do update set visits = activity_visits_daily.visits + excluded.visits,
+        people = activity_visits_daily.people + excluded.people;
+    delete from activity_visits where last_at < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from activity_visits where last_at < cut_year; end if;
+  c := c || jsonb_build_object('activity_visits_year', k);
+
+  -- v93: question health older than the school year (Sam, 2026-11-21: "Collapse after the year"): day x hub x question x
+  -- version totals (answers, right, first tries and retries, unanswered reads, the picks, median times, people), no ids.
+  -- Question health itself reads 120 days; question_stats and question_choices keep the all-time class totals already.
+  -- Since v95 this only reaches a live hub's rows: a hub whose page is down is rolled up by the step after it.
+  if p_apply then
+    insert into question_events_daily (day, hub, qid, v, people, answers, correct, firsts, firsts_correct, retries,
+                                       retries_correct, views, med_ms, med_expl_ms, choices)
+      select d.day, d.hub, d.qid, d.v, d.people, d.answers, d.correct, d.firsts, d.firsts_correct, d.retries, d.retries_correct,
+             d.views, d.med_ms, d.med_expl_ms,
+             coalesce((select jsonb_object_agg(x.choice, x.n) from
+                        (select e.choice::text as choice, count(*) as n from question_events e
+                         where e.at < cut_year and e.kind = 'answer' and e.choice is not null
+                           and (e.at at time zone 'America/Chicago')::date = d.day and e.hub = d.hub and e.qid = d.qid and e.v = d.v
+                         group by 1) x), '{}'::jsonb)
+      from (select (at at time zone 'America/Chicago')::date as day, hub, qid, v,
+                   count(distinct visitor_id) as people,
+                   count(*) filter (where kind = 'answer') as answers,
+                   count(*) filter (where kind = 'answer' and correct) as correct,
+                   count(*) filter (where kind = 'answer' and try = 1) as firsts,
+                   count(*) filter (where kind = 'answer' and try = 1 and correct) as firsts_correct,
+                   count(*) filter (where kind = 'answer' and try > 1) as retries,
+                   count(*) filter (where kind = 'answer' and try > 1 and correct) as retries_correct,
+                   count(*) filter (where kind = 'view') as views,
+                   (percentile_cont(0.5) within group (order by ms) filter (where kind = 'answer'))::int as med_ms,
+                   (percentile_cont(0.5) within group (order by expl_ms) filter (where kind = 'answer'))::int as med_expl_ms
+            from question_events where at < cut_year and hub <> '' and hub !~ '^zz-' group by 1, 2, 3, 4) d
+      on conflict (day, hub, qid, v) do update set
+        people = question_events_daily.people + excluded.people, answers = question_events_daily.answers + excluded.answers,
+        correct = question_events_daily.correct + excluded.correct, firsts = question_events_daily.firsts + excluded.firsts,
+        firsts_correct = question_events_daily.firsts_correct + excluded.firsts_correct,
+        retries = question_events_daily.retries + excluded.retries,
+        retries_correct = question_events_daily.retries_correct + excluded.retries_correct,
+        views = question_events_daily.views + excluded.views,
+        med_ms = coalesce(question_events_daily.med_ms, excluded.med_ms),
+        med_expl_ms = coalesce(question_events_daily.med_expl_ms, excluded.med_expl_ms),
+        choices = (select coalesce(jsonb_object_agg(z.k, z.n), '{}'::jsonb) from
+                    (select u.k, sum(u.n)::int as n from
+                      (select key as k, value::int as n from jsonb_each_text(question_events_daily.choices)
+                       union all select key, value::int from jsonb_each_text(excluded.choices)) u group by u.k) z);
+    delete from question_events where at < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from question_events where at < cut_year; end if;
+  c := c || jsonb_build_object('question_events_year', k);
+
+  -- v95: question health of a hub whose page came down (Sam, 2026-11-22): rolled up the same way, then deleted, a hub at
+  -- a time (hubs_down, written by the After merge workflow). Every night, for rows a page sent after it came down too.
+  k := 0;
+  for hd in select d.hub from hubs_down d where exists (select 1 from question_events e where e.hub = d.hub) order by d.day, d.hub loop
+    if p_apply then k := k + sh_retention_hub_down(hd);
+    else k := k + (select count(*) from question_events where hub = hd); end if;
+  end loop;
+  c := c || jsonb_build_object('question_events_down', k);
+
+  -- v96: the answers of a hub whose page came down 30 or more days ago (Sam, 2026-11-22: "30 days after a hub's page comes
+  -- down, each person's answers for it are packed into one summary row per hub"), a person at a time, at most about
+  -- 20,000 answers a night (whole people), oldest hub first; nobody's XP, crowns, rank, trophies, medals or boards move.
+  -- A dry run counts every answer due, past tonight's 20,000 too.
+  k := 0;
+  for hd in select d.hub from hubs_down d where d.day <= due_day
+      and exists (select 1 from personal_answers a where a.hub = d.hub) order by d.day, d.hub loop
+    if p_apply then
+      exit when left_n <= 0;
+      pr := sh_pack_answers(hd, cut_pack, left_n::int, true);
+      k := k + (pr->>'answers')::bigint; np := np + (pr->>'people')::bigint; left_n := left_n - (pr->>'answers')::bigint;
+    else
+      select k + coalesce(sum(r.n), 0), np + count(*) into k, np from sh_pack_due(hd, cut_pack) r;
+    end if;
+  end loop;
+  c := c || jsonb_build_object('answers_packed', k, 'answers_packed_people', np);
+
+  -- reports and suggestions: the sender's id goes 120 days after the reply (the reply has reached their Inbox by then)
+  if p_apply then
+    update question_flags set visitor_id = null where visitor_id is not null and resolved and resolved_at < now() - interval '120 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('question_flags_ids', k);
+    update hub_suggestions set visitor_id = null where visitor_id is not null and resolved and resolved_at < now() - interval '120 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('hub_suggestions_ids', k);
+  else
+    c := c || jsonb_build_object(
+      'question_flags_ids', (select count(*) from question_flags where visitor_id is not null and resolved and resolved_at < now() - interval '120 days'),
+      'hub_suggestions_ids', (select count(*) from hub_suggestions where visitor_id is not null and resolved and resolved_at < now() - interval '120 days'));
+  end if;
+
+  -- exam check-ins: compared with the person's own use only in that hub's retrospective; the id goes after a year
+  if p_apply then
+    update exam_debriefs set visitor_id = 'anon-' || id where visitor_id !~ '^anon-' and created_at < now() - interval '1 year';
+    get diagnostics k = row_count;
+  else select count(*) into k from exam_debriefs where visitor_id !~ '^anon-' and created_at < now() - interval '1 year'; end if;
+  c := c || jsonb_build_object('exam_debriefs_ids', k);
+
+  -- surveys: "No thanks" rows only stop a live survey asking twice; answers lose their id 90 days after it closed
+  -- (closed = not active, or past ends_at; when it closed = ends_at, else its last response)
+  if p_apply then
+    delete from survey_responses r using surveys s where s.id = r.survey_id and r.answers is null
+      and (not s.active or s.ends_at < now());
+    get diagnostics k = row_count; c := c || jsonb_build_object('survey_declines', k);
+    update survey_responses r set visitor_id = 'anon-' || r.id from surveys s
+      where s.id = r.survey_id and r.answers is not null and r.visitor_id !~ '^anon-' and (not s.active or s.ends_at < now())
+        and coalesce(s.ends_at, (select max(x.created_at) from survey_responses x where x.survey_id = s.id)) < now() - interval '90 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('survey_answer_ids', k);
+  else
+    c := c || jsonb_build_object(
+      'survey_declines', (select count(*) from survey_responses r join surveys s on s.id = r.survey_id
+                          where r.answers is null and (not s.active or s.ends_at < now())),
+      'survey_answer_ids', (select count(*) from survey_responses r join surveys s on s.id = r.survey_id
+                            where r.answers is not null and r.visitor_id !~ '^anon-' and (not s.active or s.ends_at < now())
+                              and coalesce(s.ends_at, (select max(x.created_at) from survey_responses x where x.survey_id = s.id)) < now() - interval '90 days'));
+  end if;
+
+  -- the idea board: an idea hidden (by three reports, or by Sam) and not restored for 90 days goes, with its votes,
+  -- reports and Inbox notes (they go with their idea: on delete cascade). Sam, 2026-11-11.
+  if p_apply then delete from ideas where hidden and hidden_at < now() - interval '90 days'; get diagnostics k = row_count;
+  else select count(*) into k from ideas where hidden and hidden_at < now() - interval '90 days'; end if;
+  c := c || jsonb_build_object('ideas_hidden', k);
+
+  -- device-link attempts: only the last hour is read (the rate limit)
+  if p_apply then delete from link_attempts where tried_at < now() - interval '7 days'; get diagnostics k = row_count;
+  else select count(*) into k from link_attempts where tried_at < now() - interval '7 days'; end if;
+  c := c || jsonb_build_object('link_attempts', k);
+
+  if p_apply then
+    analyze activity_pings;
+    insert into retention_runs (database_mb, counts) values (round(pg_database_size(current_database()) / 1048576.0, 1), c);
+  end if;
+  return jsonb_build_object('applied', p_apply, 'counts', c,
+    'cutoffs', jsonb_build_object('activity_pings', cut_pings, 'ui_click_reach', cut_reach, 'feature_events', cut_events,
+                                  'school_year', cut_year, 'answers_packed', cut_pack));
+end;
+$$;
+revoke all on function public.sh_retention_run(boolean) from public, anon, authenticated;
+
+-- ====================================================================== migration_v103.sql
+-- (applied live on 2026-11-25 at 08:13 UTC, 2:13 am Central, through the connector as v103_board_ties_link_once; all nine bodies md5-checked against the header's list before and the eight replaced against #563's list after; get_rank_board_v2 PL/pgSQL; the five boards answered as anon)
+-- v103 (2026-11-25): the boards keep people tied on a place in one order, and Link my devices rebuilds once.
+-- Two lines of the to-do list (vault/tasks/inbox.md): "The boards order people tied on a place by chance" (2026-11-22, #533's
+-- CI) and "Does Link my devices time out for someone with thousands of answers?" (2026-11-22, applying migration_v96).
+--
+-- 1. The boards. get_rank_board_v2, get_leaderboard_v2, get_correct_streak_stats_v2, get_arcade_leaderboard_v2 and
+--    get_fairy_board ended on the place alone (rank, or a count), so people tied on a place came back in whatever order the
+--    database read them, which can change between two loads (a delete, a rewrite, a different plan), and where a board stops
+--    at a number of rows (the streaks board, the fairy board, the answer-streak records), which of the tied people made the
+--    cut could change too. Now each orders a tie by the name the board shows, ignoring case, then by the id (two people with
+--    one name), as the Crowns board (get_crowns_board_v2, v99) already did, and a board that stops at a number of rows takes
+--    the tied ones in that order. Nothing else about a board changes: the same places, the same people at each place, the
+--    same columns. The name is worked out only for the rows that can show (a place within the limit), not for everyone.
+--    get_rank_board_v2 is now PL/pgSQL, like its sibling boards (vault/reference/shared-infrastructure.md: a function a page
+--    calls often keeps its plans in PL/pgSQL; a SQL one with security definer is planned again on every call).
+--    Not changed: get_crowns_board_v2 (already tie-ordered), get_studying_now (by name, at most 50), get_cavity_week (by the
+--    time each was claimed, then id), and the boards from before the game layer (get_rank_board, get_leaderboard,
+--    get_arcade_leaderboard, get_correct_streak_stats), which no page calls since #523 (2026-11-21).
+--
+-- 2. Link my devices (redeem_link_code, v54's body) worked XP out from scratch twice: once in the middle, when it moved the
+--    second device's answers (the update trigger on personal_answers, sh_xp_on_update, rebuilds every id an update
+--    touches), and once at the end for both ids. Only the second counts (it starts over from the answers and awards, after
+--    everything has moved). On the live database the links that finished since 2026-11-18 took 2.0 s on average, up to
+--    2.7 s, and the Postgres logs show 24 that ran out of anon's 3 s (statement_timeout) and were rolled back: 19 on
+--    2026-11-18, the day the database was overloaded, 4 on 2026-11-19 and 1 on 2026-11-23 (9 ran out inside a rebuild, the
+--    rest in the moves after the one in the middle). The page then says the code didn't work. Now:
+--      - redeem_link_code sets sh.linking around the answers' move, and sh_xp_on_update skips its rebuild while it is set
+--        (as sh_xp_on_delete skips its own while a hub is packed, v96). The rebuild at the end is unchanged and covers both ids.
+--        No other trigger the link fires reads the XP tables, so the result is the same, row for row.
+--      - sh_xp_replay (v78's body) looks a boost up inline instead of calling sh_xp_mult once per answer (a PL/pgSQL call
+--        each, for every answer the person ever gave). The lookup is sh_xp_mult's own query, so every award is the same.
+--    On a throwaway copy (a made-up visitor with 10,000 answers, the top five's size on the live site, and a second device
+--    with 600; medians of five): a link 770 -> 350 ms, a rebuild 344 -> 324 ms, the replay 203 -> 149 ms, with XP, awards,
+--    days and the questions seen identical after the link (checksums of all four). The live database is about 3 times
+--    slower, so a link that took 2.0-2.7 s should take about 1 s.
+--
+-- Every body is supabase/schema.sql's newest copy, md5-checked against the live one on 2026-11-25 (all nine the same:
+-- get_rank_board_v2 075298557887139e2ecbe47d49dc9ca4, get_leaderboard_v2 f3a82923877c153bea58a157a9ea06fc,
+-- get_correct_streak_stats_v2 0dda737715ec538a058f9d7546db0e52, get_arcade_leaderboard_v2 b545a277c921d42252701cb9c206306c,
+-- get_fairy_board 1775dba9cbf11ed9c0f42c1184e08666, redeem_link_code 39652a36526bd120c0f93e8cb81cd468,
+-- sh_xp_on_update 7b9e1759e1e434a11251bb5e4e82c393, sh_xp_replay 9b4105d896ffa76d8336f2505164cc2b; sh_xp_mult
+-- dc41656b84e3e16aa4af1cdc1d39c737, not replaced), with the changes marked "v103". Eight functions replaced, the same
+-- arguments, return types and grants; no table, index or data changes, nothing backfilled. Safe at any hour; applied at
+-- 1-5 am Central all the same (Sam's package note).
+-- Tests: tools/release/xp.js section 21 (and section 16's boards, now compared in the order they come back), rls.js.
+
+-- ====================================================================== 1. the boards
+-- the Ranks board: by XP, people tied on a place by name, then id (v103; PL/pgSQL from v103)
+create or replace function public.get_rank_board_v2(p_visitor text default null, p_limit integer default 10)
+returns table(rnk bigint, display_name text, xp integer, journey integer, tier integer, level integer, step integer, is_me boolean, flair text, visit text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  return query
+  with r as (select v.visitor_id, v.xp, rank() over (order by v.xp desc) as rk from xp_visitors v),
+  top as (select r.visitor_id, r.xp, r.rk from r
+          where r.rk <= greatest(1, least(coalesce(p_limit, 10), 50)) or (p_visitor is not null and r.visitor_id = p_visitor))
+  select t.rk, coalesce(vn.display_name, anon_name(t.visitor_id)), t.xp, k.journey, k.tier, k.level, k.step,
+    (p_visitor is not null and t.visitor_id = p_visitor), sh_mastery_flair(t.visitor_id), sh_visit_key(t.visitor_id)
+  from top t left join visitor_names vn on vn.visitor_id = t.visitor_id cross join lateral sh_rank(t.xp) k
+  -- v103: a tie by the name shown, then the id
+  order by t.rk, lower(coalesce(vn.display_name, anon_name(t.visitor_id))), t.visitor_id;
+end;
+$$;
+
+-- the streaks board: the longest current streaks of days studied (2 or more), then the most answers; the top p_limit rows.
+-- v103: the rows are ranked first, the names worked out only for a place within the limit, and a tie (at the limit too)
+-- taken by the name shown, then the id
+create or replace function public.get_leaderboard_v2(p_limit integer default 10)
+returns table(display_name text, streak integer, total_answered integer, journey integer, tier integer, level integer, step integer, flair text, visit text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  return query
+  with islands as (
+    select x.visitor_id, x.d, x.d - (row_number() over (partition by x.visitor_id order by x.d))::int as grp from xp_days x
+  ), streaks as (
+    select i.visitor_id, count(*)::int as len, max(i.d) as last_day from islands i group by i.visitor_id, i.grp
+  ), current_streaks as (
+    select s.visitor_id, max(s.len) as streak from streaks s
+    where s.last_day >= (now() at time zone 'America/Chicago')::date - 1 group by s.visitor_id
+  ), ranked as (
+    select cs.visitor_id, cs.streak as days, coalesce(v.answers, 0) as answered, coalesce(v.xp, 0) as vxp,
+      rank() over (order by cs.streak desc, coalesce(v.answers, 0) desc) as rk
+    from current_streaks cs left join xp_visitors v on v.visitor_id = cs.visitor_id
+    where cs.streak >= 2
+  ), top as (
+    select r.visitor_id, r.days, r.answered, r.vxp, r.rk, coalesce(vn.display_name, anon_name(r.visitor_id)) as nm
+    from ranked r left join visitor_names vn on vn.visitor_id = r.visitor_id
+    where r.rk <= greatest(1, least(coalesce(p_limit, 10), 50))
+    order by r.rk, lower(coalesce(vn.display_name, anon_name(r.visitor_id))), r.visitor_id
+    limit greatest(1, least(coalesce(p_limit, 10), 50))
+  )
+  select t.nm, t.days::int, t.answered::int,
+    k.journey, k.tier, k.level, k.step, sh_mastery_flair(t.visitor_id), sh_visit_key(t.visitor_id)
+  from top t cross join lateral sh_rank(t.vxp) k
+  order by t.rk, lower(t.nm), t.visitor_id;
+end;
+$$;
+
+-- the right-in-a-row records: the longest run going now and the longest ever, one person each.
+-- v103: of the people tied for it, the first by the name shown, then the id (the name worked out only for the tied ones)
+create or replace function public.get_correct_streak_stats_v2()
+returns table(kind text, display_name text, streak integer, journey integer, tier integer, level integer, step integer, flair text, visit text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  return query
+  with top as (
+    (select 'active'::text as k, s.visitor_id, s.current_streak as n, 1 as ord
+       from correct_streaks s left join visitor_names vn on vn.visitor_id = s.visitor_id
+       where s.current_streak > 0 and s.current_streak = (select max(m.current_streak) from correct_streaks m)
+       order by lower(coalesce(vn.display_name, anon_name(s.visitor_id))), s.visitor_id limit 1)
+    union all
+    (select 'record'::text, s.visitor_id, s.best_streak, 2
+       from correct_streaks s left join visitor_names vn on vn.visitor_id = s.visitor_id
+       where s.best_streak > 0 and s.best_streak = (select max(m.best_streak) from correct_streaks m)
+       order by lower(coalesce(vn.display_name, anon_name(s.visitor_id))), s.visitor_id limit 1)
+  )
+  select t.k, coalesce(vn.display_name, anon_name(t.visitor_id)), t.n, k.journey, k.tier, k.level, k.step, sh_mastery_flair(t.visitor_id),
+    sh_visit_key(t.visitor_id)
+  from top t left join visitor_names vn on vn.visitor_id = t.visitor_id
+  left join xp_visitors v on v.visitor_id = t.visitor_id cross join lateral sh_rank(coalesce(v.xp, 0)) k
+  order by t.ord;
+end;
+$$;
+
+-- a hub's arcade game board: each person's best score. v103: a tie by the name shown, then the id
+create or replace function public.get_arcade_leaderboard_v2(p_hub text, p_game text, p_visitor text default null, p_limit integer default 10)
+returns table(rnk bigint, display_name text, best integer, plays bigint, is_me boolean, journey integer, tier integer, level integer, step integer, flair text, visit text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  return query
+  with best as (
+    select a.visitor_id, max(a.score) as best, count(*) as plays from arcade_scores a
+    where a.hub = coalesce(p_hub, '') and a.game = p_game group by a.visitor_id
+  ), ranked as (
+    select b.visitor_id, b.best, b.plays, rank() over (order by b.best desc) as rnk from best b
+  )
+  select r.rnk, coalesce(vn.display_name, anon_name(r.visitor_id)), r.best, r.plays,
+    (p_visitor is not null and r.visitor_id = p_visitor), k.journey, k.tier, k.level, k.step, sh_mastery_flair(r.visitor_id),
+    sh_visit_key(r.visitor_id)
+  from ranked r
+  left join visitor_names vn on vn.visitor_id = r.visitor_id
+  left join xp_visitors v on v.visitor_id = r.visitor_id cross join lateral sh_rank(coalesce(v.xp, 0)) k
+  where r.rnk <= greatest(1, least(coalesce(p_limit, 10), 50)) or (p_visitor is not null and r.visitor_id = p_visitor)
+  -- v103: a tie by the name shown, then the id (r.best desc said nothing r.rnk didn't)
+  order by r.rnk, lower(coalesce(vn.display_name, anon_name(r.visitor_id))), r.visitor_id;
+end;
+$$;
+
+-- the Tooth Fairy's collectors: the most catches, the top p_limit (5, at most 20). v103: ranked first, the names worked out
+-- only for a place within the limit, and a tie (at the limit too) taken by the name shown, then the id
+create or replace function public.get_fairy_board(p_limit integer default 5)
+returns table(display_name text, catches integer, flair text)
+language sql stable security definer set search_path = public as $$
+  with c as (
+    select e.visitor_id, count(*)::int as n from egg_events e where e.kind = 'fairy' group by e.visitor_id
+  ), r as (
+    select c.visitor_id, c.n, rank() over (order by c.n desc) as rk from c
+  )
+  select coalesce(vn.display_name, anon_name(r.visitor_id)), r.n, sh_mastery_flair(r.visitor_id)
+  from r left join visitor_names vn on vn.visitor_id = r.visitor_id
+  where r.rk <= greatest(1, least(coalesce(p_limit, 5), 20))
+  order by r.rk, lower(coalesce(vn.display_name, anon_name(r.visitor_id))), r.visitor_id
+  limit greatest(1, least(coalesce(p_limit, 5), 20));
+$$;
+
+-- ====================================================================== 2. Link my devices rebuilds once
+-- the answers' update trigger: rebuild every id an update touches, except while redeem_link_code moves a device's answers
+create or replace function public.sh_xp_on_update()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  -- v103: Link my devices rebuilds once, at its end, after everything has moved
+  if current_setting('sh.linking', true) = 'on' then return null; end if;
+  perform sh_xp_rebuild(array(
+    select distinct visitor_id from (
+      select visitor_id from old_rows union select visitor_id from new_rows
+    ) affected where visitor_id is not null
+  ));
+  return null;
+end;
+$$;
+
+-- Link my devices: v54's body; v103 moves the answers without the update trigger's rebuild (the one at the end covers both ids)
+create or replace function public.redeem_link_code(p_code text, p_visitor text)
+returns text language plpgsql security definer set search_path = public as $$
+declare p text; c text := upper(regexp_replace(coalesce(p_code, ''), '[^A-Za-z0-9]', '', 'g'));
+begin
+  if p_visitor is null or length(p_visitor) not between 1 and 80 then return null; end if;
+  if (select count(*) from link_attempts where visitor_id = p_visitor and tried_at > now() - interval '1 hour') >= 10 then return null; end if;
+  insert into link_attempts (visitor_id) values (p_visitor);
+  select visitor_id into p from link_codes where code = c and created_at > now() - interval '10 minutes';
+  if p is null then return null; end if;
+  delete from link_codes where code = c;
+  if p = p_visitor then return p; end if;
+  -- follow an existing chain so everything ends on one id
+  p := coalesce((select primary_id from visitor_links where alias_id = p), p);
+
+  -- the game layer (v54)
+  insert into xp_awards (visitor_id, key, src, hub, base, xp, at, d)
+    select p, key, src, hub, base, xp, at, d from xp_awards where visitor_id = p_visitor on conflict (visitor_id, key) do nothing;
+  delete from xp_awards where visitor_id = p_visitor;
+  insert into xp_boosts (visitor_id, key, src, mult, starts_at, ends_at)
+    select p, key, src, mult, starts_at, ends_at from xp_boosts where visitor_id = p_visitor on conflict (visitor_id, key) do nothing;
+  delete from xp_boosts where visitor_id = p_visitor;
+  update xp_sessions set visitor_id = p where visitor_id = p_visitor;
+  insert into game_baseline (visitor_id, xp, badges, at)
+    select p, xp, badges, at from game_baseline where visitor_id = p_visitor
+    on conflict (visitor_id) do update set xp = game_baseline.xp + excluded.xp,
+      badges = array(select distinct z from unnest(game_baseline.badges || excluded.badges) z order by 1);
+  delete from game_baseline where visitor_id = p_visitor;
+  update pet_purchases set visitor_id = p where visitor_id = p_visitor;
+  insert into pet_inventory (visitor_id, item_id, bought_at)
+    select p, item_id, bought_at from pet_inventory where visitor_id = p_visitor
+    on conflict (visitor_id, item_id) do update set bought_at = least(pet_inventory.bought_at, excluded.bought_at);
+  delete from pet_inventory where visitor_id = p_visitor;
+  insert into pet_equipped (visitor_id, slot, item_id, set_at)
+    select p, slot, item_id, set_at from pet_equipped where visitor_id = p_visitor
+    on conflict (visitor_id, slot) do update set
+      item_id = case when excluded.set_at > pet_equipped.set_at then excluded.item_id else pet_equipped.item_id end,
+      set_at = greatest(pet_equipped.set_at, excluded.set_at);
+  delete from pet_equipped where visitor_id = p_visitor;
+  delete from pet_equipped e using pet_equipped e2                       -- a yard item now in two spots stays in the newer one
+    where e.visitor_id = p and e2.visitor_id = p and e.item_id = e2.item_id and e.slot <> e2.slot
+      and (e.set_at, e.slot) < (e2.set_at, e2.slot);
+  insert into costume_log (visitor_id, costume, first_day)
+    select p, costume, first_day from costume_log where visitor_id = p_visitor
+    on conflict (visitor_id, costume) do update set first_day = least(costume_log.first_day, excluded.first_day);
+  delete from costume_log where visitor_id = p_visitor;
+  update ideas set visitor_id = p where visitor_id = p_visitor;
+  insert into idea_votes (idea_id, visitor_id, val, at)
+    select idea_id, p, val, at from idea_votes where visitor_id = p_visitor
+    on conflict (idea_id, visitor_id) do update set val = case when excluded.at > idea_votes.at then excluded.val else idea_votes.val end,
+      at = greatest(idea_votes.at, excluded.at);
+  delete from idea_votes where visitor_id = p_visitor;
+  insert into idea_reports (idea_id, visitor_id, created_at)
+    select idea_id, p, created_at from idea_reports where visitor_id = p_visitor on conflict do nothing;
+  delete from idea_reports where visitor_id = p_visitor;
+  update idea_notes set visitor_id = p where visitor_id = p_visitor;
+
+  -- v103: no rebuild here (sh_xp_on_update skips it while sh.linking is on); the one at the end covers both ids
+  perform set_config('sh.linking', 'on', true);
+  update personal_answers set visitor_id = p where visitor_id = p_visitor;
+  perform set_config('sh.linking', 'off', true);
+  update arcade_scores set visitor_id = p where visitor_id = p_visitor;
+  update egg_events set visitor_id = p where visitor_id = p_visitor;
+  -- time (v52): move the hour and visit rollups, then the raw pings with the rebuild trigger off, so hours whose raw
+  -- pings the retention job already removed are kept
+  insert into activity_hourly (h, hub, section, visitor_id, n)
+    select h, hub, section, p, n from activity_hourly where visitor_id = p_visitor
+    on conflict (h, hub, section, visitor_id) do update set n = activity_hourly.n + excluded.n;
+  delete from activity_hourly where visitor_id = p_visitor;
+  insert into activity_visits (visit_id, visitor_id, first_at, last_at)
+    select visit_id, p, first_at, last_at from activity_visits where visitor_id = p_visitor
+    on conflict (visit_id, visitor_id) do update set first_at = least(activity_visits.first_at, excluded.first_at),
+      last_at = greatest(activity_visits.last_at, excluded.last_at);
+  delete from activity_visits where visitor_id = p_visitor;
+  perform set_config('sh.keep_rollups', 'on', true);
+  update activity_pings set visitor_id = p where visitor_id = p_visitor;
+  perform set_config('sh.keep_rollups', 'off', true);
+  update nuke_launches set visitor_id = p where visitor_id = p_visitor;
+  insert into achievements (visitor_id, kind, hub, created_at) select p, kind, hub, created_at from achievements where visitor_id = p_visitor on conflict do nothing;
+  delete from achievements where visitor_id = p_visitor;
+  insert into survey_responses (survey_id, visitor_id, answers, created_at) select survey_id, p, answers, created_at from survey_responses where visitor_id = p_visitor on conflict do nothing;
+  delete from survey_responses where visitor_id = p_visitor;
+  insert into ui_click_reach (day, hub, target, visitor_id) select day, hub, target, p from ui_click_reach where visitor_id = p_visitor on conflict do nothing;
+  delete from ui_click_reach where visitor_id = p_visitor;
+  insert into correct_streaks (visitor_id, current_streak, best_streak, updated_at)
+    select p, current_streak, best_streak, updated_at from correct_streaks where visitor_id = p_visitor
+    on conflict (visitor_id) do update set best_streak = greatest(correct_streaks.best_streak, excluded.best_streak),
+      current_streak = case when excluded.updated_at > correct_streaks.updated_at then excluded.current_streak else correct_streaks.current_streak end,
+      updated_at = greatest(correct_streaks.updated_at, excluded.updated_at);
+  delete from correct_streaks where visitor_id = p_visitor;
+  -- pinned questions (v46): per question, the newer change wins
+  insert into question_pins (visitor_id, hub, qid, pinned, t)
+    select p, hub, qid, pinned, t from question_pins where visitor_id = p_visitor
+    on conflict (visitor_id, hub, qid) do update set pinned = case when excluded.t > question_pins.t then excluded.pinned else question_pins.pinned end,
+      t = greatest(question_pins.t, excluded.t);
+  delete from question_pins where visitor_id = p_visitor;
+  -- keep a chosen name if the first device had none
+  insert into visitor_names (visitor_id, display_name, updated_at) select p, display_name, updated_at from visitor_names where visitor_id = p_visitor
+    on conflict (visitor_id) do nothing;
+  delete from visitor_names where visitor_id = p_visitor;
+  update visitor_links set primary_id = p where primary_id = p_visitor;
+  insert into visitor_links (alias_id, primary_id) values (p_visitor, p) on conflict (alias_id) do update set primary_id = excluded.primary_id, linked_at = now();
+  -- one rebuild for both ids, also when the second device had no answers (v54)
+  perform sh_xp_rebuild(array[p, p_visitor]);
+  return p;
+end;
+$$;
+
+-- the rebuild's replay of the v2 answers: v78's body; v103 looks the boost up inline (sh_xp_mult's own query) instead of
+-- calling sh_xp_mult once per answer
+create or replace function public.sh_xp_replay(p_ids text[])
+returns table(visitor_id text, key text, src text, hub text, base integer, xp integer, at timestamptz, d date)
+language sql stable security definer set search_path = public as $$
+  with pa as (
+    select a.id, a.visitor_id, a.hub, a.qid, a.correct, a.answered_at as t,
+      (a.answered_at at time zone 'America/Chicago')::date as d,
+      x.answer_id is not null as v2, x.kind, x.session_id, s.kind as s_kind, s.started_at as s_start
+    from personal_answers a
+    left join answer_xp x on x.answer_id = a.id
+    left join xp_sessions s on s.id = x.session_id
+    where a.visitor_id = any(p_ids)
+  ), w as (
+    select pa.*,
+      lag(pa.t) over (partition by pa.visitor_id order by pa.t, pa.id) as prev_t,
+      lag(pa.hub || '|' || pa.qid) over (partition by pa.visitor_id order by pa.t, pa.id) as prev_hq,
+      count(*) filter (where coalesce(pa.s_kind, '') <> 'mock')
+        over (partition by pa.visitor_id order by pa.t range between interval '60 seconds' preceding and current row) as n60,
+      row_number() over (partition by pa.session_id order by pa.t, pa.id) as s_rank,
+      row_number() over (partition by pa.session_id, pa.qid order by pa.t, pa.id) as s_qrank,
+      row_number() over (partition by pa.visitor_id, pa.hub, pa.qid, pa.d, pa.correct order by pa.t, pa.id) as rn_same,
+      row_number() over (partition by pa.visitor_id, pa.hub, pa.qid, pa.d order by pa.t, pa.id) as rn_all,
+      row_number() over (partition by pa.visitor_id, pa.hub, pa.qid, pa.correct order by pa.t, pa.id) as rn_ever,
+      row_number() over (partition by pa.visitor_id, pa.d order by pa.t, pa.id) as pos_day
+    from pa
+  ), e0 as (
+    select w.*,
+      coalesce(w.v2 and w.kind in ('one', 'all', 'order', 'self') and case
+        when w.s_kind = 'mock' then w.s_qrank = 1 and w.s_rank <= 300 and w.t - w.s_start >= w.s_rank * interval '2 seconds'
+        else (w.prev_t is null or w.t - w.prev_t >= interval '2 seconds') and w.n60 <= 30 end, false) as g_ok,
+      coalesce(w.v2 and w.kind in ('one', 'all', 'order', 'self') and w.correct
+        and not coalesce(w.prev_hq = w.hub || '|' || w.qid and w.t - w.prev_t < interval '2 seconds', false)
+        and (w.s_kind is distinct from 'mock' or w.s_qrank = 1), false) as r_ok
+    from w
+  ), e as (
+    select e0.*, e0.g_ok or e0.r_ok as ok from e0
+  ), b as (
+    select e.*,
+      case when e.r_ok then case when e.kind = 'self' or e.rn_ever > 1 then 2 else 10 end
+        when not e.g_ok then 0
+        when e.kind = 'self' then case when e.rn_all <= 3 then 2 else 0 end
+        else case when e.rn_same <= 3 then 1 else 0 end end as base_xp,
+      -- v103: sh_xp_mult's query inline, not a PL/pgSQL call per answer
+      (select least(2, coalesce(max(bo.mult), 1))::integer from xp_boosts bo
+        where bo.visitor_id = e.visitor_id and bo.starts_at < e.t and bo.ends_at > e.t) as mult
+    from e
+  )
+  select b.visitor_id, 'a:' || b.id, 'answer'::text, b.hub, b.base_xp, b.base_xp * b.mult, b.t, b.d from b where b.base_xp > 0
+  union all
+  select g.visitor_id, 'g20:' || g.d, 'goal20'::text, g.hub, 30, 30 * g.mult, g.t, g.d from (
+    select distinct on (b.visitor_id, b.d) b.visitor_id, b.d, b.hub, b.mult, b.t from b
+    where b.ok and b.pos_day >= 20 order by b.visitor_id, b.d, b.t, b.id) g;
+$$;
+
+-- ====================================================================== migration_v104.sql
+-- (applied live on 2026-11-29 at about 11:53 UTC, 5:53 am Central, through the connector in one call, from the file at dc97e59, once the site served the five set files and sw.js sh-v83; none of the 40 ids there before; after: 308 catalog rows, eleven collections of 8, shop_items_collection_check valid with the eleven keys, sh_collections listing 26 collections, 25 that pay, for a made-up visitor id)
+-- v104 (2026-11-29): five more year-round collections for Timmy's place. Sam: "Lets make 5 more collections for timmy".
+-- 40 new rows in the shop's catalog, and the list of year-round collections widened to take them; no function changes:
+--   - Railroad, Safari, Rainforest, Toyland and Ballpark, eight pieces each like the first six (migration_v65): a Legendary
+--     home, an Epic scene, outfits Common / Uncommon / Rare and yard pieces Uncommon / Rare / Epic, in the everyday rotation
+--     (season null, rotates), so the daily and weekly picks draw from them with the rest. Exactly the new part of
+--     allCollectionItems() of tools/figures/site/sets.mjs (tools/release/xp.js checks the whole list), drawn in
+--     tools/figures/site/packs/<collection>.mjs;
+--   - shop_items.collection names its collection (migration_v75), so each is a collection of its own in the Collections
+--     view, and finishing one pays 1,000 XP and 1,000 crowns once (claim_collections_v2, unchanged). Each costs 12,670 to
+--     14,020 crowns, like the first six (12,000 to 14,500), so the bonus gives back 7-8% of it.
+-- Every price is inside its rarity's band (the table's check). sh_collections, sh_shop_day, buy_item, equip_item and
+-- get_my_shop already list, sell and equip any active row by its kind and collection. Written and tested on a throwaway copy
+-- of supabase/schema.sql (tools/release/xp.js). Apply after the pages that draw these pieces are live, so the daily picks
+-- never show a piece before its drawing has shipped. No backfill and no scan beyond the 268-row catalog: any hour.
+
+set local lock_timeout = '3s';
+
+-- the year-round collections a row may name: the first six (migration_v75) and the five new ones
+alter table public.shop_items drop constraint if exists shop_items_collection_check;
+alter table public.shop_items add constraint shop_items_collection_check
+  check (collection in ('dino', 'moonbase', 'reef', 'desert', 'arcade', 'rockshow', 'railroad', 'safari', 'rainforest', 'toyland', 'ballpark'));
+
+insert into public.shop_items (id, name, kind, rarity, price, season, slot, hp, boost_minutes, boost_mult, shelf, rotates, sort, collection) values
+  ('train-depot', 'Train depot', 'home', 'legendary', 6000, null, null, null, null, null, false, true, 3061, 'railroad'),
+  ('mountain-railway', 'Mountain railway', 'scene', 'epic', 2400, null, null, null, null, null, false, true, 3062, 'railroad'),
+  ('conductor-cap', 'Conductor''s cap', 'outfit', 'common', 150, null, null, null, null, null, false, true, 3063, 'railroad'),
+  ('engineer-overalls', 'Engineer''s striped overalls', 'outfit', 'uncommon', 350, null, null, null, null, null, false, true, 3064, 'railroad'),
+  ('conductor-coat', 'Conductor''s coat and pocket watch', 'outfit', 'rare', 900, null, null, null, null, null, false, true, 3065, 'railroad'),
+  ('crossing-signal', 'Railroad crossing signal', 'yard', 'uncommon', 400, null, null, null, null, null, false, true, 3066, 'railroad'),
+  ('handcar', 'Handcar on a track', 'yard', 'rare', 900, null, null, null, null, null, false, true, 3067, 'railroad'),
+  ('steam-engine', 'Little steam engine', 'yard', 'epic', 2200, null, null, null, null, null, false, true, 3068, 'railroad'),
+  ('safari-lodge', 'Safari lodge', 'home', 'legendary', 6000, null, null, null, null, null, false, true, 3071, 'safari'),
+  ('golden-savanna', 'Golden savanna', 'scene', 'epic', 2400, null, null, null, null, null, false, true, 3072, 'safari'),
+  ('safari-camera', 'Safari camera', 'outfit', 'common', 150, null, null, null, null, null, false, true, 3073, 'safari'),
+  ('bush-hat', 'Bush hat', 'outfit', 'uncommon', 300, null, null, null, null, null, false, true, 3074, 'safari'),
+  ('lion-mane', 'Lion mane hood', 'outfit', 'rare', 900, null, null, null, null, null, false, true, 3075, 'safari'),
+  ('watering-hole', 'Watering hole', 'yard', 'uncommon', 400, null, null, null, null, null, false, true, 3076, 'safari'),
+  ('safari-jeep', 'Safari jeep', 'yard', 'rare', 1000, null, null, null, null, null, false, true, 3077, 'safari'),
+  ('baobab-tree', 'Baobab tree', 'yard', 'epic', 2000, null, null, null, null, null, false, true, 3078, 'safari'),
+  ('stilt-house', 'Rainforest stilt house', 'home', 'legendary', 6500, null, null, null, null, null, false, true, 3081, 'rainforest'),
+  ('rainforest-falls', 'Rainforest falls', 'scene', 'epic', 2600, null, null, null, null, null, false, true, 3082, 'rainforest'),
+  ('leaf-crown', 'Leaf crown', 'outfit', 'common', 120, null, null, null, null, null, false, true, 3083, 'rainforest'),
+  ('toucan-hat', 'Toucan hat', 'outfit', 'uncommon', 400, null, null, null, null, null, false, true, 3084, 'rainforest'),
+  ('frog-hood', 'Tree frog hood', 'outfit', 'rare', 950, null, null, null, null, null, false, true, 3085, 'rainforest'),
+  ('sloth-swing', 'Sleepy sloth', 'yard', 'uncommon', 350, null, null, null, null, null, false, true, 3086, 'rainforest'),
+  ('parrot-perch', 'Parrot perch', 'yard', 'rare', 900, null, null, null, null, null, false, true, 3087, 'rainforest'),
+  ('jungle-waterfall', 'Waterfall and rock pool', 'yard', 'epic', 2200, null, null, null, null, null, false, true, 3088, 'rainforest'),
+  ('block-house', 'Toy block house', 'home', 'legendary', 6000, null, null, null, null, null, false, true, 3091, 'toyland'),
+  ('toy-town', 'Toy town', 'scene', 'epic', 2400, null, null, null, null, null, false, true, 3092, 'toyland'),
+  ('propeller-beanie', 'Propeller beanie', 'outfit', 'common', 150, null, null, null, null, null, false, true, 3093, 'toyland'),
+  ('windup-key', 'Wind-up key', 'outfit', 'uncommon', 350, null, null, null, null, null, false, true, 3094, 'toyland'),
+  ('teddy-hood', 'Teddy bear hood', 'outfit', 'rare', 900, null, null, null, null, null, false, true, 3095, 'toyland'),
+  ('spinning-top', 'Spinning top', 'yard', 'uncommon', 300, null, null, null, null, null, false, true, 3096, 'toyland'),
+  ('jack-in-the-box', 'Jack-in-the-box', 'yard', 'rare', 900, null, null, null, null, null, false, true, 3097, 'toyland'),
+  ('rocking-horse', 'Rocking horse', 'yard', 'epic', 2200, null, null, null, null, null, false, true, 3098, 'toyland'),
+  ('clubhouse', 'Ballpark clubhouse', 'home', 'legendary', 5500, null, null, null, null, null, false, true, 3101, 'ballpark'),
+  ('ballpark-lights', 'Ballpark under the lights', 'scene', 'epic', 2400, null, null, null, null, null, false, true, 3102, 'ballpark'),
+  ('baseball-cap', 'Baseball cap', 'outfit', 'common', 120, null, null, null, null, null, false, true, 3103, 'ballpark'),
+  ('catchers-mitt', 'Catcher''s mitt', 'outfit', 'uncommon', 300, null, null, null, null, null, false, true, 3104, 'ballpark'),
+  ('pinstripes', 'Pinstripe uniform', 'outfit', 'rare', 850, null, null, null, null, null, false, true, 3105, 'ballpark'),
+  ('popcorn-cart', 'Popcorn cart', 'yard', 'uncommon', 400, null, null, null, null, null, false, true, 3106, 'ballpark'),
+  ('batting-cage', 'Batting cage', 'yard', 'rare', 900, null, null, null, null, null, false, true, 3107, 'ballpark'),
+  ('scoreboard', 'Old scoreboard', 'yard', 'epic', 2200, null, null, null, null, null, false, true, 3108, 'ballpark')
+on conflict (id) do nothing;
+
+-- ====================================================================== migration_v105.sql
+-- (applied live on 2026-12-01 at about 08:48 UTC, 2:48 am Central, in one call from the file at 914d4b5 through Supabase's Management API (the connector's own query endpoint); before: the fourteen replaced bodies md5-identical to this file's newest copies and none of the three new tables or functions there; after: all seventeen bodies md5-identical to the file, rolling_hubs, item_state and xp_daily with RLS on, no policies and no anon or authenticated access, rolling_hubs holding boards alone, the visitor_links_rolling trigger in place, and sh_retention_run()'s dry run folding 0 answers)
+-- v105 (2026-11-30): the rolling answer store. Package 3 of vault/tasks/2026-11-22-sustainable-for-years.md (Sam's E, 2026-11-22:
+-- "boards' storage grows with people × items, not time") and the boards build's brief T-13 (docs/boards/tasks/T-13.md and
+-- ENGINE_PLAN.md section 5 on claude/boards-hub; Sam approved the plan 2026-11-22: "Sounds good except for getting rid of
+-- chairside. I want to keep it."). That is Sam's OK for these deletes of student rows (vault/rules/learner-data-privacy.md):
+-- a rolling hub's answers over 30 days old, folded first; nothing else is deleted.
+--
+-- The boards hub (the INBDE) stays live until about August 2028, with about 1,200 items and a long spaced review. Every
+-- answer keeps about 1.3 KB for good (personal_answers, answer_xp, its xp_awards row, xp_seen), so its rows would grow with
+-- time. One answer path stays (record_answer_v2, sh_answer: one place grades, pays and guards); for the hubs on a list,
+-- rolling_hubs (one row, boards), the nightly job folds each person's answers on Central days more than 30 days ago into
+--   - item_state (visitor, hub, qid): the folded answers, right, the first try right, the latest folded try (right or
+--     wrong, when), and spaced review's state after them: right answers in a row (a day's first right one moves it, a wrong
+--     one starts it over, as widget/v3.js counts them) and the day of the latest. About 150 people × 1,200 items;
+--   - xp_daily (visitor, hub, day): each folded day's answers, right, the capped XP share of answers from before the release
+--     (none for boards), what the day's answer awards paid (base and XP; crowns are base / 2) and its first answer;
+-- and one award row a person (xp_awards key 'roll:<hub>:<the id it was folded under>', src 'answer', the same base and XP),
+-- then deletes the per-answer rows (answer_xp goes with its answer). xp_seen (a row per question and outcome, bounded by
+-- the items already) is kept. The last 30 days stay whole: question health, a question's first three a day, the speed limit,
+-- a double tap and a replayed call read only those. So a rolling hub keeps about people × items rows, plus a row a person
+-- a day studied, plus 30 days of answers.
+--
+-- What reads the answers, and what keeps each number the same (every reader adds the folded part to the rows left):
+--   - XP, days studied, answers, right, the best run (xp_visitors) are stored and don't move. A rebuild (Link my devices, an
+--     answer corrected) adds each folded day to xp_days, counts the folded right answers before a question's first right
+--     one in the replay (10 XP once), keeps the 'roll:' award rows and the 20th-answer award of every folded day, and puts
+--     the folded questions back into xp_seen.
+--   - The answer save (sh_answer): a first right answer pays 10 once, folded ones counted (item_state.correct); a medal is
+--     looked for when the question's latest answer, folded or not, wasn't right.
+--   - Mastery and the medals (get_hub_mastery, sh_medal_check): a question's latest answer, else its latest folded one.
+--   - The class name's order (first_seen): the folded days' first answer. Class stats' own numbers (get_personal_stats), the
+--     admin page's Insights, check-ins and drift check: the folded days. Ask Timmy's "answered": a folded question too.
+--   - The device's history (sh_answers_since, in the v2 bootstrap and get_my_answers_since): the folded answers count in
+--     its total, so the fold doesn't make a device read its whole history again; a whole read also hands over item_state
+--     (each question's counts and spaced-review state) and the folded days, which widget/v3.js adds under the answers, so a
+--     new phone keeps the review schedule (the later day wins over what the phone holds).
+--   - Linking devices moves both tables (a trigger on visitor_links, which redeem_link_code inserts into before its one
+--     rebuild): counts added, the later answer and the later day's schedule kept (on the same day, the linked device's:
+--     >=, not >, so a same-day change isn't dropped; #97's bug). Its 'roll:' award rows move with the other awards (distinct
+--     keys). A question both devices first got right in their folded answers pays its 10 once, as a link before the fold
+--     replays it: the later first right answer is paid again as a repeat (2 for 10, with its boost), taken off a 'roll:' row
+--     (item_state keeps each question's first right try: when, its base and its XP).
+--   - Not added (they read the last 30 days of a rolling hub, which is what they're for): question health (qh_report,
+--     question_events), the retries report (sh_insight_retries), yesterday's misses, the eve boss, the ring, a mock's finish.
+--     get_my_answers (the dashboard's ring, Ask Timmy's page) is the last 30 days too: a to-do in vault/tasks/inbox.md.
+--     The end-of-hub recap and the down-hub pack never run on a rolling hub (sh_pack_answers refuses one, the nightly pack
+--     skips it): when boards' page comes down, its folded state is packed by hand first (the inbox line says how).
+--   - Rows that cross the fold's line (midnight 30 days back): the replay's 2-second rule and 30-a-minute count see only
+--     the answers left, so a rebuild could pay a wrong answer sent within 2 seconds after midnight that the live call didn't;
+--     a page answers one question at a time, and nothing else crosses a day.
+--   - Link my devices after the fold, on a day both devices studied the hub more than 30 days back: a link before the fold
+--     replays the two devices' answers together, so a day on which neither reached 20 answers but both together did pays
+--     its 20th-answer award, and two answers from different devices within 2 seconds of each other count as fast. After the
+--     fold the folded days keep what each device's answers paid (as a packed hub's do, migration_v96).
+--
+--   1. rolling_hubs, item_state, xp_daily (admin-only, no policies, like every per-person table).
+--   2. sh_roll_due(hub, before day) and sh_roll_fold(hub, before day, max, apply): folds the hub's answers on Central days
+--      before the day, a person at a time (the answer save's lock), whole people until at least `max` answers; never a day
+--      inside the last 30; refuses a hub not in rolling_hubs. With apply false it only counts. The delete runs with
+--      sh.packing on, so the delete trigger doesn't rebuild anyone's XP (migration_v96).
+--   3. sh_link_rolling and the visitor_links_rolling trigger.
+--   4. supabase/schema.sql's newest copies, with the folded part added: sh_answer, sh_medal_check, get_hub_mastery,
+--      sh_xp_rebuild, sh_xp_replay, first_seen, get_personal_stats, sh_answers_since, sh_insights, sh_exam_debriefs,
+--      sh_data_quality, timmy_begin, sh_pack_answers (refuses a rolling hub), sh_retention_run (the fold step, every night,
+--      after the pack, at most about 30,000 answers; the pack skips a rolling hub).
+-- For every other hub each replaced function answers as before (item_state and xp_daily hold none of its rows).
+--
+-- Size, at most: item_state about 150 people × 1,200 items × ~190 bytes with its index ≈ 35 MB; xp_daily a row a person a
+-- day studied, ~100 bytes ≈ 10 MB for 150 people over two years; plus 30 days of answers (about 1.3 KB each).
+--
+-- Applying it: three tables, three new functions, a trigger and fourteen replacements; nothing is read or rewritten, so any
+-- quiet hour, one call (1-5 am Central: vault/how-to/run-sql-on-the-live-database.md). No hub on the site is rolling yet
+-- (boards isn't on main), so the first fold has nothing to do; the nightly job folds from then on.
+
+set local lock_timeout = '3s';
+
+-- ====================================================================== 1. the list and the two tables
+create table if not exists public.rolling_hubs (
+  hub text primary key,
+  since date not null default ((now() at time zone 'America/Chicago')::date),
+  note text
+);
+alter table public.rolling_hubs enable row level security;
+revoke all on public.rolling_hubs from anon, authenticated;
+insert into public.rolling_hubs (hub, note) values
+  ('boards', 'The INBDE hub, live until about August 2028 (Sam, 2026-11-22: package 3 of the plan for years)')
+  on conflict (hub) do nothing;
+
+create table if not exists public.item_state (
+  visitor_id text not null,
+  hub text not null,
+  qid text not null,
+  answers int not null default 0,      -- the folded answers (each over 30 days old when it was folded)
+  correct int not null default 0,      -- of them right
+  first_ok boolean,                    -- the question's first try right (after Link my devices: the kept id's)
+  last_ok boolean,                     -- the latest folded try right
+  last_at timestamptz,                 -- the latest folded try
+  streak int not null default 0,       -- spaced review: right in a row, a day's first right one counted (widget/v3.js caps it)
+  sday date,                           -- spaced review: the Central day of the latest folded try
+  ok_at timestamptz,                   -- the first folded try that was right: when, its base and the XP it paid, so Link my
+  ok_base int,                         -- devices can pay a question two devices first got right once (sh_link_rolling)
+  ok_xp int,
+  primary key (visitor_id, hub, qid)
+);
+alter table public.item_state enable row level security;
+revoke all on public.item_state from anon, authenticated;
+
+create table if not exists public.xp_daily (
+  visitor_id text not null,
+  hub text not null,
+  d date not null,                     -- a Central day
+  n int not null default 0,            -- answers folded from that day
+  c int not null default 0,            -- of them right
+  raw int not null default 0,          -- the capped XP share of answers from before the release (xp_days.raw's part)
+  base int not null default 0,         -- what their answer awards paid, before boosts (crowns: base / 2)
+  xp int not null default 0,           -- and with boosts
+  first_at timestamptz,                -- the day's first answer (first_seen)
+  primary key (visitor_id, hub, d)
+);
+alter table public.xp_daily enable row level security;
+revoke all on public.xp_daily from anon, authenticated;
+
+-- ====================================================================== 2. folding a rolling hub's old answers
+-- who is due: everyone with an answer on the hub before the cutoff day (Central)
+create or replace function public.sh_roll_due(p_hub text, p_before date)
+returns table(visitor_id text, n bigint) language plpgsql stable security definer set search_path = public as $$
+begin
+  return query select a.visitor_id, count(*) from personal_answers a
+    where a.hub = p_hub and a.answered_at < (p_before::timestamp at time zone 'America/Chicago') group by a.visitor_id;
+end;
+$$;
+revoke all on function public.sh_roll_due(text, date) from public, anon, authenticated;
+
+create or replace function public.sh_roll_fold(p_hub text, p_before date, p_max integer default 30000, p_apply boolean default false)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v text; n_people int := 0; n_ans bigint := 0; n_aw bigint := 0; k bigint; t0 timestamptz;
+  t_xp int; t_base int; t_at timestamptz; t_d date; t_n int;
+begin
+  if not exists (select 1 from rolling_hubs r where r.hub = p_hub) then
+    raise exception 'sh_roll_fold: % is not in rolling_hubs', p_hub;
+  end if;
+  if p_before is null then raise exception 'sh_roll_fold: no cutoff'; end if;   -- the nightly job passes today - 30 (Central)
+  -- the last 30 days stay whole: question health, a question's first three a day, the speed limit and a replayed call
+  if p_before > (now() at time zone 'America/Chicago')::date - 30 then
+    raise exception 'sh_roll_fold: % is inside the last 30 days', p_before;
+  end if;
+  t0 := p_before::timestamp at time zone 'America/Chicago';
+  if not p_apply then
+    select coalesce(sum(r.n), 0), count(*) into n_ans, n_people from sh_roll_due(p_hub, p_before) r;
+    return jsonb_build_object('hub', p_hub, 'applied', false, 'before', p_before, 'people', n_people, 'answers', n_ans);
+  end if;
+  perform set_config('sh.packing', 'on', true);   -- the delete trigger doesn't rebuild (migration_v96)
+  for v in select r.visitor_id from sh_roll_due(p_hub, p_before) r order by 1 loop
+    exit when n_ans >= coalesce(p_max, 30000);
+    perform pg_advisory_xact_lock(hashtext('xp|' || v));   -- the same lock as an answer save and a rebuild
+    create temp table if not exists sh_roll_rows (id bigint primary key, qid text, correct boolean, t timestamptz, d date,
+      v2 boolean, base int, xp int) on commit drop;
+    truncate sh_roll_rows;
+    insert into sh_roll_rows
+      select a.id, a.qid, a.correct, a.answered_at, (a.answered_at at time zone 'America/Chicago')::date,
+        exists (select 1 from answer_xp x where x.answer_id = a.id), w.base, w.xp
+      from personal_answers a
+      left join xp_awards w on w.visitor_id = v and w.key = 'a:' || a.id and w.src = 'answer'
+      where a.visitor_id = v and a.hub = p_hub and a.answered_at < t0;
+
+    -- each day (before item_state takes these answers: an answer from before the release was its question's first right
+    -- one only if no folded answer was right, as sh_xp_rebuild counts it)
+    insert into xp_daily as x (visitor_id, hub, d, n, c, raw, base, xp, first_at)
+      select v, p_hub, r.d, count(*)::int, (count(*) filter (where r.correct))::int,
+        coalesce(sum(case when r.v2 then 0 when r.correct and r.rn = 1 and r.ever0 = 0 then 10 when r.correct then 2 else 1 end), 0)::int,
+        coalesce(sum(r.base), 0)::int, coalesce(sum(r.xp), 0)::int, min(r.t)
+      from (select p.*, row_number() over (partition by p.qid, p.correct order by p.t, p.id) as rn,
+                   coalesce((select i.correct from item_state i where i.visitor_id = v and i.hub = p_hub and i.qid = p.qid), 0) as ever0
+            from sh_roll_rows p) r
+      group by r.d
+      on conflict (visitor_id, hub, d) do update set n = x.n + excluded.n, c = x.c + excluded.c, raw = x.raw + excluded.raw,
+        base = x.base + excluded.base, xp = x.xp + excluded.xp, first_at = least(x.first_at, excluded.first_at);
+
+    -- each question, carried on from what was folded before. Spaced review as widget/v3.js replays it: a right answer moves
+    -- the count up unless the count is above 0 and it is the same day; a wrong one starts it over; the day is the latest
+    -- answer's. So after a wrong answer it is the days with a right one after the last wrong; with none, what it was plus
+    -- the days with a right one (but the day it was on, if it was above 0).
+    insert into item_state as s (visitor_id, hub, qid, answers, correct, first_ok, last_ok, last_at, streak, sday, ok_at, ok_base, ok_xp)
+      with r as (
+        select p.qid, p.correct, p.t, p.id, p.d, p.base, p.xp,
+          row_number() over (partition by p.qid, p.correct order by p.t, p.id) as kc,
+          row_number() over (partition by p.qid order by p.t, p.id) as k1,
+          row_number() over (partition by p.qid order by p.t desc, p.id desc) as kl
+        from sh_roll_rows p
+      ), lw as (
+        select r.qid, coalesce(max(r.k1) filter (where not r.correct), 0) as lw from r group by r.qid
+      )
+      select v, p_hub, r.qid, coalesce(e.answers, 0) + count(*)::int, coalesce(e.correct, 0) + (count(*) filter (where r.correct))::int,
+        case when coalesce(e.answers, 0) > 0 then e.first_ok else bool_or(r.correct) filter (where r.k1 = 1) end,
+        case when e.last_at > max(r.t) then e.last_ok else bool_or(r.correct) filter (where r.kl = 1) end,
+        greatest(e.last_at, max(r.t)),
+        case when l.lw > 0 then (count(distinct r.d) filter (where r.correct and r.k1 > l.lw))::int
+             else coalesce(e.streak, 0) + (count(distinct r.d) filter (where r.correct and not (coalesce(e.streak, 0) > 0 and r.d = e.sday)))::int end,
+        greatest(e.sday, max(r.d)),
+        -- the first right try: the one already folded, or this batch's first
+        case when coalesce(e.correct, 0) > 0 then e.ok_at else min(r.t) filter (where r.correct) end,
+        case when coalesce(e.correct, 0) > 0 then e.ok_base else max(r.base) filter (where r.correct and r.kc = 1) end,
+        case when coalesce(e.correct, 0) > 0 then e.ok_xp else max(r.xp) filter (where r.correct and r.kc = 1) end
+      from r join lw l on l.qid = r.qid
+      left join item_state e on e.visitor_id = v and e.hub = p_hub and e.qid = r.qid
+      group by r.qid, l.lw, e.answers, e.correct, e.first_ok, e.last_ok, e.last_at, e.streak, e.sday, e.ok_at, e.ok_base, e.ok_xp
+      on conflict (visitor_id, hub, qid) do update set answers = excluded.answers, correct = excluded.correct,
+        first_ok = excluded.first_ok, last_ok = excluded.last_ok, last_at = excluded.last_at, streak = excluded.streak, sday = excluded.sday,
+        ok_at = excluded.ok_at, ok_base = excluded.ok_base, ok_xp = excluded.ok_xp;
+
+    -- the answers' awards: one row a person with the same base and paid XP (xp_award_totals moves by none in XP or base)
+    select coalesce(sum(p.xp), 0)::int, coalesce(sum(p.base), 0)::int, max(p.t) filter (where p.base is not null),
+           max(p.d) filter (where p.base is not null), count(p.base)::int
+      into t_xp, t_base, t_at, t_d, t_n from sh_roll_rows p;
+    if t_n > 0 then
+      insert into xp_awards as w (visitor_id, key, src, hub, base, xp, at, d)
+        values (v, 'roll:' || p_hub || ':' || v, 'answer', p_hub, t_base, t_xp, t_at, t_d)
+        on conflict (visitor_id, key) do update set base = w.base + excluded.base, xp = w.xp + excluded.xp,
+          at = greatest(w.at, excluded.at), d = greatest(w.d, excluded.d);
+      delete from xp_awards w using sh_roll_rows p where w.visitor_id = v and w.src = 'answer' and w.key = 'a:' || p.id;
+      get diagnostics k = row_count; n_aw := n_aw + k;
+    end if;
+    delete from personal_answers a using sh_roll_rows p where a.id = p.id;   -- answer_xp goes with it (on delete cascade)
+    get diagnostics k = row_count; n_ans := n_ans + k;
+    n_people := n_people + 1;
+  end loop;
+  perform set_config('sh.packing', 'off', true);
+  return jsonb_build_object('hub', p_hub, 'applied', true, 'before', p_before, 'people', n_people, 'answers', n_ans, 'awards', n_aw,
+    'left', (select coalesce(sum(r.n), 0) from sh_roll_due(p_hub, p_before) r));
+end;
+$$;
+revoke all on function public.sh_roll_fold(text, date, integer, boolean) from public, anon, authenticated;
+
+-- ====================================================================== 3. linking devices moves both tables
+create or replace function public.sh_link_rolling()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare h text; vid text; d_b int; d_x int;
+begin
+  if new.alias_id = new.primary_id then return null; end if;
+  -- a question both devices first got right in their folded answers pays its first-right 10 once, as linking before the
+  -- fold replays it (sh_xp_rebuild): the later of the two first right answers is paid again as a repeat (2 for its 10,
+  -- with the same boost: XP is base × boost), taken off a folded award row of that hub (redeem_link_code has moved the
+  -- alias's awards to the kept id by now)
+  for h, vid, d_b, d_x in
+    select l.hub, l.vid, (-8 * count(*))::int, (-sum(l.ok_xp - l.ok_xp / 5))::int
+    from (select a.hub, case when a.ok_at >= m.ok_at then a.visitor_id else m.visitor_id end as vid,
+                 case when a.ok_at >= m.ok_at then a.ok_base else m.ok_base end as ok_base,
+                 case when a.ok_at >= m.ok_at then a.ok_xp else m.ok_xp end as ok_xp
+          from item_state a join item_state m on m.visitor_id = new.primary_id and m.hub = a.hub and m.qid = a.qid
+          where a.visitor_id = new.alias_id and a.correct > 0 and m.correct > 0 and a.ok_at is not null and m.ok_at is not null) l
+    where l.ok_base = 10 and l.ok_xp > 0
+    group by l.hub, l.vid
+  loop
+    update xp_awards w set base = w.base + d_b, xp = w.xp + d_x
+      where (w.visitor_id, w.key) = (select x.visitor_id, x.key from xp_awards x
+        where x.visitor_id in (new.primary_id, new.alias_id) and x.src = 'answer' and starts_with(x.key, 'roll:' || h || ':')
+        order by x.key = 'roll:' || h || ':' || vid desc, x.key limit 1);
+  end loop;
+  insert into item_state as t (visitor_id, hub, qid, answers, correct, first_ok, last_ok, last_at, streak, sday, ok_at, ok_base, ok_xp)
+    select new.primary_id, s.hub, s.qid, s.answers, s.correct, s.first_ok, s.last_ok, s.last_at, s.streak, s.sday, s.ok_at, s.ok_base, s.ok_xp
+    from item_state s where s.visitor_id = new.alias_id
+    on conflict (visitor_id, hub, qid) do update set
+      answers = t.answers + excluded.answers, correct = t.correct + excluded.correct,
+      first_ok = case when t.answers > 0 then t.first_ok else excluded.first_ok end,
+      last_ok = case when t.last_at is null or excluded.last_at >= t.last_at then excluded.last_ok else t.last_ok end,
+      last_at = greatest(t.last_at, excluded.last_at),
+      -- spaced review: the later day's wins; on the same day the linked device's (>=: #97's bug dropped same-day changes)
+      streak = case when t.sday is null or excluded.sday >= t.sday then excluded.streak else t.streak end,
+      sday = greatest(t.sday, excluded.sday),
+      -- the first right try is the earlier device's
+      ok_at = case when t.ok_at is null or excluded.ok_at < t.ok_at then excluded.ok_at else t.ok_at end,
+      ok_base = case when t.ok_at is null or excluded.ok_at < t.ok_at then excluded.ok_base else t.ok_base end,
+      ok_xp = case when t.ok_at is null or excluded.ok_at < t.ok_at then excluded.ok_xp else t.ok_xp end;
+  delete from item_state where visitor_id = new.alias_id;
+  insert into xp_daily as x (visitor_id, hub, d, n, c, raw, base, xp, first_at)
+    select new.primary_id, s.hub, s.d, s.n, s.c, s.raw, s.base, s.xp, s.first_at from xp_daily s where s.visitor_id = new.alias_id
+    on conflict (visitor_id, hub, d) do update set n = x.n + excluded.n, c = x.c + excluded.c, raw = x.raw + excluded.raw,
+      base = x.base + excluded.base, xp = x.xp + excluded.xp, first_at = least(x.first_at, excluded.first_at);
+  delete from xp_daily where visitor_id = new.alias_id;
+  return null;
+end;
+$$;
+revoke all on function public.sh_link_rolling() from public, anon, authenticated;
+drop trigger if exists visitor_links_rolling on public.visitor_links;
+create trigger visitor_links_rolling after insert or update of primary_id on public.visitor_links
+  for each row execute function public.sh_link_rolling();
+
+-- ====================================================================== 4. the readers
+-- ---------------------------------------------------------------- the answer save: a rolling hub's folded answers count (supabase/schema.sql's newest, migration_v102)
+CREATE OR REPLACE FUNCTION public.sh_answer(p_at timestamp with time zone, p_visitor text, p_hub text, p_qid text, p_choice integer, p_picks integer[], p_self boolean, p_v text, p_ctx text, p_request text, p_session uuid, p_claim boolean)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  k public.question_keys; v_kind text; v_ctx text; v_ok boolean; v_correct boolean; v_at timestamptz;
+  s public.xp_sessions; s_ok boolean := false; s_n int := 0; s_dup boolean := false;
+  aid bigint; dd date; prev_t timestamptz; n60 int; rn_same int; rn_all int; rn_ever int := 0; pos_day int;
+  speed_ok boolean := false; right_ok boolean := false; v_base int := 0; v_mult int := 1; paid int := 0; v_n int; why text; bonus jsonb := '[]'::jsonb;
+  medal jsonb; v_resp jsonb; prev record; day_n int; tap boolean := false; was_right boolean;
+  v_roll boolean;   -- v105: a hub in rolling_hubs (boards)
+begin
+  if p_visitor is null or length(p_visitor) not between 1 and 80 or p_hub is null or p_hub !~ '^[a-z0-9][a-z0-9-]{0,39}$'
+     or p_qid is null or length(p_qid) not between 1 and 80
+     or (p_request is not null and p_request !~ '^[A-Za-z0-9_-]{8,64}$')
+     or (p_picks is not null and (cardinality(p_picks) > 20 or exists (select 1 from unnest(p_picks) z where z is null or z not between 0 and 19)))
+     or (p_choice is not null and p_choice not between 0 and 19) then
+    return jsonb_build_object('ok', false, 'error', 'bad');
+  end if;
+  -- v102: 'typed', Learn's typed answer
+  v_ctx := case when p_ctx in ('bank', 'drill', 'weak', 'misses', 'mock', 'arcade', 'check', 'review', 'case', 'learn', 'typed') then p_ctx else 'other' end;
+  perform pg_advisory_xact_lock(hashtext('xp|' || p_visitor));
+  v_at := coalesce(p_at, clock_timestamp());
+
+  -- the same answer again (a retry, a reload, a replayed call): what it got the first time, nothing new
+  if p_request is not null then
+    select x.resp, a.visitor_id into prev from answer_xp x join personal_answers a on a.id = x.answer_id where x.request_id = p_request;
+    if found then
+      if prev.visitor_id = p_visitor then return coalesce(prev.resp, '{}'::jsonb) || jsonb_build_object('repeat', true); end if;
+      return jsonb_build_object('ok', false, 'error', 'dup');
+    end if;
+  end if;
+
+  -- right or wrong, from the key
+  select * into k from sh_key(p_hub, p_qid, p_v);
+  -- v66: a retired question that still has its key is graded from it (Sam: "Every right answer should give xp")
+  v_kind := case when k.qid is null then 'unknown'
+                 when k.retired and k.kind <> 'self' and coalesce(cardinality(k.answer), 0) = 0 then 'retired' else k.kind end;
+  -- v102: Learn's typed answer to a one-choice question. With a choice (the right one, which the page's forgiving match
+  -- found in what was typed) it is graded from the key and paid as an answer, below. With none, the student said whether
+  -- they had it ("I had it" / "I missed it"): their word, recorded and paid as a self-graded card (a flat 2).
+  if v_kind = 'one' and v_ctx = 'typed' and p_choice is null and coalesce(cardinality(p_picks), 0) = 0 then
+    v_kind := 'self';
+    v_correct := coalesce(p_self, p_claim, false);
+  elsif v_kind = 'one' then
+    if p_choice is null and coalesce(cardinality(p_picks), 0) <> 1 then return jsonb_build_object('ok', false, 'error', 'bad'); end if;
+    v_correct := coalesce(p_choice, p_picks[1]) = k.answer[1];
+  elsif v_kind = 'all' then
+    if p_picks is null then return jsonb_build_object('ok', false, 'error', 'bad'); end if;
+    v_correct := (select coalesce(array_agg(distinct z order by z), '{}') from unnest(p_picks) z)
+               = (select array_agg(distinct z::int order by z::int) from unnest(k.answer) z);
+  elsif v_kind = 'order' and p_picks is null then
+    -- (v64, matching items) no order sent: a page cached before matching items were graded as an order. The student's word,
+    -- paid as self. (v67: put back; migration_v66 had left it out.)
+    v_kind := 'self';
+    v_correct := coalesce(p_self, p_claim, false);
+  elsif v_kind = 'order' then
+    v_correct := p_picks = k.answer::integer[];
+  elsif v_kind = 'self' then
+    v_correct := coalesce(p_self, p_claim, false);
+  else
+    v_correct := coalesce(p_claim, false);
+  end if;
+
+  -- the mock or arcade game it belongs to: this visitor's, this hub's, started within 6 hours, not finished long ago
+  if p_session is not null then
+    select * into s from xp_sessions where id = p_session and visitor_id = p_visitor and hub = p_hub
+      and started_at <= v_at and started_at > v_at - interval '6 hours'
+      and (finished_at is null or finished_at > v_at - interval '10 minutes');
+    if found then
+      s_ok := true;
+      select count(*), coalesce(bool_or(a.qid = p_qid), false) into s_n, s_dup
+        from answer_xp x join personal_answers a on a.id = x.answer_id where x.session_id = p_session;
+    end if;
+  end if;
+
+  -- record it as the four calls a page makes today do: class stats, the class's picks, the right-in-a-row streak, your answers
+  -- v102: a typed answer is yours only: it never reaches the class's stats or the % beside each choice (nobody saw the
+  -- choices, and a self-graded one is the student's word)
+  if v_ctx <> 'typed' then
+    perform record_answer(p_hub, p_qid, v_correct);
+    if p_choice is not null then perform record_choice(p_hub, p_qid, p_choice);
+    elsif p_picks is not null and v_kind <> 'order' then
+      if cardinality(p_picks) = 1 and v_kind <> 'all' then perform record_choice(p_hub, p_qid, p_picks[1]);
+      else perform record_choices(p_hub, p_qid, p_picks); end if;
+    end if;
+  end if;
+  perform record_correct_streak(p_visitor, v_correct);
+  perform set_config('sh.xp_v2', 'on', true);
+  insert into personal_answers (visitor_id, hub, qid, correct, answered_at) values (p_visitor, p_hub, p_qid, v_correct, v_at)
+    returning id into aid;
+  perform set_config('sh.xp_v2', 'off', true);
+  -- v80: answer_xp's row is written once, at the end, with the reply (it was inserted here and updated at the end)
+  dd := (v_at at time zone 'America/Chicago')::date;
+  v_roll := exists (select 1 from rolling_hubs r where r.hub = p_hub);
+
+  -- the guardrails: no key, no XP; then the speed limit
+  if v_kind in ('one', 'all', 'order', 'self') then
+    if s_ok and s.kind = 'mock' then
+      speed_ok := not s_dup and s_n + 1 <= 300 and v_at - s.started_at >= (s_n + 1) * interval '2 seconds';
+    else
+      select max(a.answered_at) into prev_t from personal_answers a where a.visitor_id = p_visitor and a.id <> aid and a.answered_at <= v_at;
+      select count(*) into n60 from personal_answers a
+        left join answer_xp x on x.answer_id = a.id left join xp_sessions ss on ss.id = x.session_id
+        where a.visitor_id = p_visitor and a.answered_at >= v_at - interval '60 seconds' and a.answered_at <= v_at
+          and coalesce(ss.kind, '') <> 'mock';
+      speed_ok := (prev_t is null or v_at - prev_t >= interval '2 seconds') and n60 <= 30;
+    end if;
+    -- v66 (Sam, 2026-11-17: "Every right answer should give xp"): a right answer always pays, however fast and however
+    -- often that day; only the same question twice in one mock (one answer sent twice) doesn't. The speed limit and the
+    -- three a day still hold for misses, and for the runs of right answers in a row (the nuke's 100 among them).
+    -- a double tap: the same question again within 2 seconds of answering it is one answer sent twice
+    select a.hub = p_hub and a.qid = p_qid and v_at - a.answered_at < interval '2 seconds' into tap
+      from personal_answers a where a.visitor_id = p_visitor and a.id <> aid and a.answered_at <= v_at
+      order by a.answered_at desc, a.id desc limit 1;
+    right_ok := v_correct and not coalesce(tap, false) and not (s_ok and s.kind = 'mock' and s_dup);
+    if not speed_ok and not right_ok then why := 'fast'; end if;
+  else
+    why := v_kind;
+  end if;
+
+  select count(*) filter (where a.correct = v_correct), count(*), count(*) filter (where a.correct)
+    into rn_same, rn_all, v_n
+    from personal_answers a where a.visitor_id = p_visitor and a.hub = p_hub and a.qid = p_qid
+      and (a.answered_at at time zone 'America/Chicago')::date = dd;
+  if speed_ok or right_ok then
+    if v_correct then select count(*) into rn_ever from personal_answers a where a.visitor_id = p_visitor and a.hub = p_hub and a.qid = p_qid and a.correct;
+      -- v105: a rolling hub's right answers folded away (over 30 days old) count too, so a first right answer pays 10 once
+      if v_roll then
+        rn_ever := rn_ever + coalesce((select i.correct from item_state i where i.visitor_id = p_visitor and i.hub = p_hub and i.qid = p_qid), 0);
+      end if;
+    end if;
+    v_base := case when right_ok then case when v_kind = 'self' or rn_ever > 1 then 2 else 10 end
+                   when v_kind = 'self' then case when rn_all <= 3 then 2 else 0 end
+                   else case when rn_same <= 3 then 1 else 0 end end;
+    if v_base = 0 then why := 'repeat'; end if;
+    v_mult := sh_xp_mult(p_visitor, v_at);
+    paid := sh_award(p_visitor, 'a:' || aid, 'answer', p_hub, v_base, v_mult, v_at);
+    -- the day's 20th answer
+    select n into pos_day from xp_days where visitor_id = p_visitor and d = dd;
+    if coalesce(pos_day, 0) >= 20 then
+      v_n := sh_award(p_visitor, 'g20:' || dd, 'goal20', p_hub, 30, v_mult, v_at);
+      if v_n > 0 then bonus := bonus || jsonb_build_object('src', 'goal20', 'xp', v_n); end if;
+    end if;
+    -- v78: no "A miss fixed" bonus any more (Sam, 2026-11-19)
+    -- v66: the run of right answers in a row (graded from a key), with its prizes. Only within the speed limit and a
+    -- question's first three right answers of the day: a 4th, or one under 2 seconds, pays but neither adds nor breaks it
+    if speed_ok and v_kind in ('one', 'all', 'order') and (rn_same <= 3 or not v_correct) then
+      bonus := bonus || sh_run_step(p_visitor, p_hub, aid, v_correct, v_at);
+    end if;
+  end if;
+  -- v66: the day's first answer moves the streak of days studied
+  select n into day_n from xp_days where visitor_id = p_visitor and d = dd;
+  if coalesce(day_n, 0) = 1 then bonus := bonus || sh_streak_step(p_visitor, p_hub, dd, v_at); end if;
+  -- v72: a new medal needs one more question whose latest answer is right, so only a right answer to a question whose
+  -- answer before it wasn't right (or that had none) can reach one; every other answer skips the count of the whole hub
+  if v_kind in ('one', 'all', 'order', 'self') and v_correct then
+    select a.correct into was_right from personal_answers a
+      where a.visitor_id = p_visitor and a.hub = p_hub and a.qid = p_qid and a.id <> aid
+      order by a.answered_at desc, a.id desc limit 1;
+    -- v105: on a rolling hub, a question with no answer in the last 30 days: its latest folded answer
+    if not found and v_roll then
+      select i.last_ok into was_right from item_state i where i.visitor_id = p_visitor and i.hub = p_hub and i.qid = p_qid;
+    end if;
+    if not coalesce(was_right, false) then medal := sh_medal_check(p_visitor, p_hub, v_at); end if;
+  end if;
+
+  v_resp := jsonb_build_object('ok', true, 'correct', v_correct, 'kind', v_kind, 'xp', paid, 'base', v_base, 'mult', v_mult,
+    'first', v_correct and rn_ever = 1 and paid > 0, 'why', why, 'bonus', bonus, 'medal', medal,
+    'boost', sh_boost_json(p_visitor, v_at), 'total', (select xv.xp from xp_visitors xv where xv.visitor_id = p_visitor),
+    'crowns', sh_crowns(p_visitor));
+  insert into answer_xp (answer_id, request_id, session_id, ctx, kind, resp)
+    values (aid, p_request, case when s_ok then p_session end, v_ctx, v_kind, v_resp);
+  return v_resp;
+end;
+$function$;
+
+-- ---------------------------------------------------------------- the medal check: a rolling hub's latest answer may be a folded one (migration_v76's, unchanged otherwise)
+CREATE OR REPLACE FUNCTION public.sh_medal_check(p_visitor text, p_hub text, p_at timestamp with time zone)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare bank int; got int; lvl int := 0; i int; kinds text[] := array['mastery-bronze', 'mastery-silver', 'mastery-gold', 'mastery-crown'];
+  pays int[] := array[250, 500, 750, 1000]; c timestamptz; paid int; total int := 0; newest int := 0; b_end timestamptz;
+begin
+  select count(*) into bank from question_keys k where k.hub = p_hub and k.is_current and not k.retired and k.counted;
+  if bank = 0 then return null; end if;
+  -- v76: under half the bank ever answered right, so under half right now: no medal, nothing to count
+  if (select count(*) from xp_seen s where s.visitor_id = p_visitor and s.hub = p_hub and s.correct) * 2 < bank then return null; end if;
+  -- v72: the latest answer to each counted question, one index lookup a question (personal_answers_visitor_q, v71), in place
+  -- of reading every answer the student ever gave in the hub (thousands for the most active); the same count
+  if exists (select 1 from rolling_hubs r where r.hub = p_hub) then
+    -- v105: a rolling hub: the latest answer in the last 30 days, else the latest folded one (item_state)
+    select count(*) filter (where l.correct) into got
+      from question_keys k
+      cross join lateral (select coalesce((select a.correct from personal_answers a
+                                           where a.visitor_id = p_visitor and a.hub = p_hub and a.qid = k.qid
+                                           order by a.answered_at desc, a.id desc limit 1),
+                                          (select i.last_ok from item_state i
+                                           where i.visitor_id = p_visitor and i.hub = p_hub and i.qid = k.qid)) as correct) l
+      where k.hub = p_hub and k.is_current and not k.retired and k.counted;
+  else
+  select count(*) filter (where l.correct) into got
+    from question_keys k
+    cross join lateral (select a.correct from personal_answers a
+                        where a.visitor_id = p_visitor and a.hub = p_hub and a.qid = k.qid
+                        order by a.answered_at desc, a.id desc limit 1) l
+    where k.hub = p_hub and k.is_current and not k.retired and k.counted;
+  end if;
+  lvl := case when got >= bank then 4 when got * 10 >= bank * 9 then 3 when got * 4 >= bank * 3 then 2 when got * 2 >= bank then 1 else 0 end;
+  for i in 1..lvl loop
+    c := null;
+    select a.created_at into c from achievements a where a.visitor_id = p_visitor and a.kind = kinds[i] and a.hub = p_hub;
+    if c is not null and c < sh_v2_at() then continue; end if;
+    if c is null then
+      insert into achievements (visitor_id, kind, hub, created_at) values (p_visitor, kinds[i], p_hub, p_at) on conflict do nothing;
+    end if;
+    paid := sh_award(p_visitor, 'medal:' || p_hub || ':' || i, 'medal', p_hub, pays[i], 1, p_at);
+    if paid > 0 then
+      insert into xp_boosts (visitor_id, key, src, mult, starts_at, ends_at)
+        values (p_visitor, 'mb:' || p_hub || ':' || i, 'medal', 2, p_at, p_at + interval '24 hours')
+        on conflict (visitor_id, key) do nothing;
+      total := total + paid; newest := i;
+    end if;
+  end loop;
+  if newest = 0 then return null; end if;
+  b_end := sh_boost_bump(p_visitor, p_at);   -- v63: bought double XP moves after the medal's 24 hours
+  return jsonb_build_object('kind', kinds[newest], 'level', newest, 'xp', total,
+    'boost_until', greatest(p_at + interval '24 hours', b_end));
+end;
+$function$;
+
+-- ---------------------------------------------------------------- a hub's mastery: a rolling hub's latest answer may be a folded one
+CREATE OR REPLACE FUNCTION public.get_hub_mastery(p_visitor text)
+ RETURNS TABLE(hub text, latest_correct integer, seen integer)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+#variable_conflict use_column
+begin
+  return query
+    select z.hub, sum(z.lc)::int, sum(z.sn)::int from (
+      select q.hub, count(*) filter (where l.correct) as lc, count(*) as sn
+      from (select s.hub, s.qid from xp_seen s where s.visitor_id = p_visitor group by s.hub, s.qid) q
+      -- v105: the latest answer, else (a rolling hub's question with none in the last 30 days) the latest folded one; a
+      -- question with neither is left out, as before
+      cross join lateral (select coalesce((select a.correct from personal_answers a
+                                           where a.visitor_id = p_visitor and a.hub = q.hub and a.qid = q.qid
+                                           order by a.answered_at desc, a.id desc limit 1),
+                                          (select i.last_ok from item_state i
+                                           where i.visitor_id = p_visitor and i.hub = q.hub and i.qid = q.qid)) as correct) l
+      where l.correct is not null
+      group by q.hub
+      -- v96: a packed hub's numbers, as they were when it was packed
+      union all
+      -- (a hub brought back starts over: once there are answers there again, its packed numbers no longer count)
+      select p.hub, p.latest_correct, p.questions from answers_packed p where p.visitor_id = p_visitor
+        and not exists (select 1 from xp_seen s where s.visitor_id = p_visitor and s.hub = p.hub)
+    ) z group by z.hub;
+end;
+$function$;
+
+-- ---------------------------------------------------------------- the rebuild: a rolling hub's folded answers, days and awards (migration_v96's, with them added)
+CREATE OR REPLACE FUNCTION public.sh_xp_rebuild(p_ids text[])
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  if coalesce(cardinality(p_ids), 0) = 0 then return; end if;
+  perform pg_advisory_xact_lock(hashtext('xp|' || x.visitor_id))
+  from (select distinct unnest(p_ids) as visitor_id order by 1) x
+  where x.visitor_id is not null;
+  delete from xp_seen where visitor_id = any(p_ids);
+  delete from xp_days where visitor_id = any(p_ids);
+  delete from xp_visitors where visitor_id = any(p_ids);
+
+  insert into xp_seen (visitor_id, hub, qid, correct)
+    select distinct visitor_id, hub, qid, correct
+    from personal_answers where visitor_id = any(p_ids)
+    -- v105: a rolling hub's folded answers (item_state): a question answered right, and one answered wrong
+    union select i.visitor_id, i.hub, i.qid, true from item_state i where i.visitor_id = any(p_ids) and i.correct > 0
+    union select i.visitor_id, i.hub, i.qid, false from item_state i where i.visitor_id = any(p_ids) and i.answers > i.correct;
+
+  insert into xp_days (visitor_id, d, n, c, raw)
+    with pa as (
+      select a.visitor_id, a.correct, (a.answered_at at time zone 'America/Chicago')::date as d,
+        row_number() over (partition by a.visitor_id, a.hub, a.qid, a.correct order by a.answered_at) as rn,
+        exists (select 1 from answer_xp x where x.answer_id = a.id) as v2,
+        -- v105: a rolling hub's right answers folded away: an answer from before the release isn't its question's first right
+        coalesce((select i.correct from item_state i where i.visitor_id = a.visitor_id and i.hub = a.hub and i.qid = a.qid), 0) as ever0
+      from personal_answers a where a.visitor_id = any(p_ids)
+    )
+    , pd as (
+      select visitor_id, d, count(*)::integer as n, (count(*) filter (where correct))::integer as c,
+        coalesce(sum(case when v2 then 0 when correct and rn = 1 and ever0 = 0 then 10 when correct then 2 else 1 end), 0)::integer as raw
+      from pa group by 1, 2
+      -- v96: each packed hub's share of the day (answers_packed.day_rows), added before the day's cap
+      union all
+      select p.visitor_id, e.key::date, (e.value->>0)::integer, (e.value->>1)::integer, (e.value->>2)::integer
+      from answers_packed p cross join lateral jsonb_each(p.day_rows) e where p.visitor_id = any(p_ids)
+      -- v105: and each rolling hub's folded days (xp_daily)
+      union all
+      select x.visitor_id, x.d, x.n, x.c, x.raw from xp_daily x where x.visitor_id = any(p_ids)
+    )
+    select visitor_id, d, sum(n)::integer, sum(c)::integer, sum(raw)::integer from pd group by 1, 2;
+
+  -- v78: the "A miss fixed" awards already paid stay as they were (the replay makes no new ones)
+  -- v96: and so do a packed hub's: its answers' award row ('pack:...') and the 20th-answer award of every day it had answers
+  -- (any of the ids': Link my devices moves the awards before the summary, and the answers' move rebuilds in between)
+  -- v105: and a rolling hub's: its folded answers' award rows ('roll:...') and the 20th-answer award of every folded day
+  delete from xp_awards w where w.visitor_id = any(p_ids) and w.src in ('answer', 'goal20') and w.key not like 'pack:%' and w.key not like 'roll:%'
+    and not (w.src = 'goal20' and exists (select 1 from answers_packed p where p.visitor_id = any(p_ids) and p.day_rows ? w.d::text))
+    and not (w.src = 'goal20' and exists (select 1 from xp_daily x where x.visitor_id = any(p_ids) and x.d = w.d));
+  insert into xp_awards (visitor_id, key, src, hub, base, xp, at, d)
+    select r.visitor_id, r.key, r.src, r.hub, r.base, r.xp, r.at, r.d from sh_xp_replay(p_ids) r
+    on conflict (visitor_id, key) do nothing;
+
+  insert into xp_visitors (visitor_id, xp, days, answers, correct, best_days)
+    with totals as (
+      select visitor_id, sum(least(raw, 600) + 20)::integer as xp, count(*)::integer as days,
+        sum(n)::integer as answers, sum(c)::integer as correct
+      from xp_days where visitor_id = any(p_ids) group by visitor_id
+    ), aw as (
+      select visitor_id, sum(xp)::integer as xp from xp_awards where visitor_id = any(p_ids) group by visitor_id
+    ), ids as (
+      select visitor_id from totals union select visitor_id from aw
+    ), islands as (
+      select visitor_id, d, d - row_number() over (partition by visitor_id order by d)::integer as grp
+      from xp_days where visitor_id = any(p_ids)
+    ), best as (
+      select visitor_id, max(len)::integer as best_days
+      from (select visitor_id, grp, count(*)::integer as len from islands group by 1, 2) runs
+      group by visitor_id
+    )
+    select i.visitor_id, coalesce(t.xp, 0) + coalesce(a.xp, 0), coalesce(t.days, 0), coalesce(t.answers, 0),
+      coalesce(t.correct, 0), coalesce(b.best_days, 0)
+    from ids i left join totals t using (visitor_id) left join aw a using (visitor_id) left join best b using (visitor_id);
+end;
+$function$;
+
+-- ---------------------------------------------------------------- the replay: a rolling hub's folded right answers count before a question's first right one (migration_v103's)
+CREATE OR REPLACE FUNCTION public.sh_xp_replay(p_ids text[])
+ RETURNS TABLE(visitor_id text, key text, src text, hub text, base integer, xp integer, at timestamp with time zone, d date)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  with pa as (
+    select a.id, a.visitor_id, a.hub, a.qid, a.correct, a.answered_at as t,
+      (a.answered_at at time zone 'America/Chicago')::date as d,
+      x.answer_id is not null as v2, x.kind, x.session_id, s.kind as s_kind, s.started_at as s_start,
+      -- v105: a rolling hub's right answers folded away (item_state), so its first right answer paid 10 once
+      coalesce(i.correct, 0) as ever0
+    from personal_answers a
+    left join answer_xp x on x.answer_id = a.id
+    left join xp_sessions s on s.id = x.session_id
+    left join item_state i on i.visitor_id = a.visitor_id and i.hub = a.hub and i.qid = a.qid
+    where a.visitor_id = any(p_ids)
+  ), w as (
+    select pa.*,
+      lag(pa.t) over (partition by pa.visitor_id order by pa.t, pa.id) as prev_t,
+      lag(pa.hub || '|' || pa.qid) over (partition by pa.visitor_id order by pa.t, pa.id) as prev_hq,
+      count(*) filter (where coalesce(pa.s_kind, '') <> 'mock')
+        over (partition by pa.visitor_id order by pa.t range between interval '60 seconds' preceding and current row) as n60,
+      row_number() over (partition by pa.session_id order by pa.t, pa.id) as s_rank,
+      row_number() over (partition by pa.session_id, pa.qid order by pa.t, pa.id) as s_qrank,
+      row_number() over (partition by pa.visitor_id, pa.hub, pa.qid, pa.d, pa.correct order by pa.t, pa.id) as rn_same,
+      row_number() over (partition by pa.visitor_id, pa.hub, pa.qid, pa.d order by pa.t, pa.id) as rn_all,
+      row_number() over (partition by pa.visitor_id, pa.hub, pa.qid, pa.correct order by pa.t, pa.id) as rn_ever,
+      row_number() over (partition by pa.visitor_id, pa.d order by pa.t, pa.id) as pos_day
+    from pa
+  ), e0 as (
+    select w.*,
+      coalesce(w.v2 and w.kind in ('one', 'all', 'order', 'self') and case
+        when w.s_kind = 'mock' then w.s_qrank = 1 and w.s_rank <= 300 and w.t - w.s_start >= w.s_rank * interval '2 seconds'
+        else (w.prev_t is null or w.t - w.prev_t >= interval '2 seconds') and w.n60 <= 30 end, false) as g_ok,
+      coalesce(w.v2 and w.kind in ('one', 'all', 'order', 'self') and w.correct
+        and not coalesce(w.prev_hq = w.hub || '|' || w.qid and w.t - w.prev_t < interval '2 seconds', false)
+        and (w.s_kind is distinct from 'mock' or w.s_qrank = 1), false) as r_ok
+    from w
+  ), e as (
+    select e0.*, e0.g_ok or e0.r_ok as ok from e0
+  ), b as (
+    select e.*,
+      case when e.r_ok then case when e.kind = 'self' or e.rn_ever + e.ever0 > 1 then 2 else 10 end
+        when not e.g_ok then 0
+        when e.kind = 'self' then case when e.rn_all <= 3 then 2 else 0 end
+        else case when e.rn_same <= 3 then 1 else 0 end end as base_xp,
+      -- v103: sh_xp_mult's query inline, not a PL/pgSQL call per answer
+      (select least(2, coalesce(max(bo.mult), 1))::integer from xp_boosts bo
+        where bo.visitor_id = e.visitor_id and bo.starts_at < e.t and bo.ends_at > e.t) as mult
+    from e
+  )
+  select b.visitor_id, 'a:' || b.id, 'answer'::text, b.hub, b.base_xp, b.base_xp * b.mult, b.t, b.d from b where b.base_xp > 0
+  union all
+  select g.visitor_id, 'g20:' || g.d, 'goal20'::text, g.hub, 30, 30 * g.mult, g.t, g.d from (
+    select distinct on (b.visitor_id, b.d) b.visitor_id, b.d, b.hub, b.mult, b.t from b
+    where b.ok and b.pos_day >= 20 order by b.visitor_id, b.d, b.t, b.id) g;
+$function$;
+
+-- ---------------------------------------------------------------- the first answer: a rolling hub's folded days too
+CREATE OR REPLACE FUNCTION public.first_seen(p_visitor_id text)
+ RETURNS timestamp with time zone
+ LANGUAGE sql
+ STABLE
+ SET search_path TO 'public'
+AS $function$
+  -- v96: a packed hub's first answer too (anon_name orders two people with one name by it)
+  select min(t) from (select min(answered_at) as t from personal_answers where visitor_id = p_visitor_id
+                     union all select min(first_at) from answers_packed where visitor_id = p_visitor_id
+                     -- v105: a rolling hub's folded days (the first answer of each)
+                     union all select min(first_at) from xp_daily where visitor_id = p_visitor_id) x;
+$function$;
+
+-- ---------------------------------------------------------------- Class stats' "Your answers": a rolling hub's folded days too
+CREATE OR REPLACE FUNCTION public.get_personal_stats(p_visitor text, p_hub text)
+ RETURNS TABLE(answer_date date, attempts integer, correct integer)
+ LANGUAGE sql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select z.answer_date, sum(z.attempts)::int as attempts, sum(z.correct)::int as correct from (
+    select (answered_at at time zone 'America/Chicago')::date as answer_date,
+           count(*)::int as attempts,
+           sum(case when correct then 1 else 0 end)::int as correct
+    from personal_answers
+    where visitor_id = p_visitor and hub = p_hub
+    group by (answered_at at time zone 'America/Chicago')::date
+    -- v105: a rolling hub's folded days (xp_daily)
+    union all
+    select x.d, x.n, x.c from xp_daily x where x.visitor_id = p_visitor and x.hub = p_hub
+  ) z group by z.answer_date
+  order by z.answer_date;
+$function$;
+
+-- ---------------------------------------------------------------- the device's history: a rolling hub's folded answers in its count, and their state on a whole read
+CREATE OR REPLACE FUNCTION public.sh_answers_since(p_visitor text, p_hub text, p_after bigint, p_n bigint)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare total bigint; top bigint; k bigint; rows jsonb; roll boolean;
+begin
+  if p_visitor is null or length(p_visitor) not between 1 and 80 or length(coalesce(p_hub, '')) not between 1 and 40 then
+    return jsonb_build_object('answers', '[]'::jsonb, 'answers_id', 0, 'answers_n', 0, 'answers_part', false);
+  end if;
+  select count(*), coalesce(max(a.id), 0), count(*) filter (where a.id > p_after) into total, top, k
+  from personal_answers a where a.visitor_id = p_visitor and a.hub = p_hub;
+  -- v105: a rolling hub's folded answers count in the total, so the nightly fold (which moves rows from personal_answers
+  -- into item_state) leaves a device's count right and it goes on reading only what is new
+  roll := exists (select 1 from rolling_hubs r where r.hub = p_hub);
+  if roll then
+    total := total + coalesce((select sum(i.answers) from item_state i where i.visitor_id = p_visitor and i.hub = p_hub), 0);
+  end if;
+  if p_after is not null and p_n is not null and p_after >= 0 and p_n >= 0 and p_after <= top then
+    if p_n + k = total and k < 5000 then
+      select coalesce(('[' || string_agg('[' || to_json(x.qid)::text || ',' || x.t || ',' || x.c || ']', ',' order by x.t, x.id) || ']')::jsonb, '[]'::jsonb)
+      into rows
+      from (
+        select a.id, a.qid, floor(date_part('epoch', a.answered_at))::bigint as t, case when a.correct then 1 else 0 end as c
+        from personal_answers a
+        where a.visitor_id = p_visitor and a.hub = p_hub and a.id > p_after
+      ) x;
+      return jsonb_build_object('answers', rows, 'answers_id', top, 'answers_n', total, 'answers_part', true);
+    end if;
+  end if;
+  -- v105: a whole read of a rolling hub also hands over what the answers over 30 days old left (item_state): each
+  -- question's [qid, answers, right, latest right (1/0), latest (seconds), spaced review's right in a row, its day], and
+  -- the days they were on (xp_daily), which widget/v3.js adds under the answers (so a new phone keeps the schedule)
+  return jsonb_build_object('answers', get_my_answers(p_visitor, p_hub), 'answers_id', top, 'answers_n', total,
+    'answers_part', false)
+    || case when roll then jsonb_build_object(
+      'items', coalesce((select jsonb_agg(jsonb_build_array(i.qid, i.answers, i.correct, case when i.last_ok then 1 else 0 end,
+                  floor(date_part('epoch', i.last_at))::bigint, i.streak, i.sday::text) order by i.qid)
+                from item_state i where i.visitor_id = p_visitor and i.hub = p_hub and i.answers > 0), '[]'::jsonb),
+      'item_days', coalesce((select jsonb_agg(x.d::text order by x.d) from xp_daily x where x.visitor_id = p_visitor and x.hub = p_hub), '[]'::jsonb))
+    else '{}'::jsonb end;
+end;
+$function$;
+
+-- ---------------------------------------------------------------- the Insights tab: a rolling hub's folded answers (migration_v101's)
+CREATE OR REPLACE FUNCTION public.sh_insights(p_exams jsonb DEFAULT '{}'::jsonb)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE
+ SET search_path TO 'public'
+AS $function$
+with
+ex as (
+  select e.key as hub, (e.value #>> '{}')::date as exam
+  from jsonb_each(case when jsonb_typeof(p_exams) = 'object' then p_exams else '{}'::jsonb end) e
+  where jsonb_typeof(e.value) = 'string' and (e.value #>> '{}') ~ '^\d{4}-\d{2}-\d{2}$'),
+-- map each distinct section once (sh_surface per row costs ~30 us x every hourly row); materialized (v83), or PostgreSQL
+-- folds this into the join below and calls sh_surface once per hourly row after all (0.7 s of 1.1 on a copy).
+-- v101: the daily totals' sections too
+secmap as materialized (select s.section, sh_surface(s.section) as surf from
+  (select section from activity_hourly union select section from activity_daily) s),
+h as (
+  select a.hub, a.visitor_id, (a.h at time zone 'America/Chicago')::date as d, m.surf, a.n
+  from activity_hourly a join secmap m on m.section = a.section where a.hub <> '' and a.hub !~ '^zz-'),
+-- v101: the days past the school year, from their daily totals (activity_daily: no ids, migration_v93)
+o as (
+  select a.hub, a.day as d, m.surf, a.n
+  from activity_daily a join secmap m on m.section = a.section where a.hub <> '' and a.hub !~ '^zz-'),
+-- v101: a hub's per-person numbers as the nightly job kept them the night its first day was collapsed (sh_retention_run)
+kept as (select hub, kept_on, card, surfaces, checkins from insight_cards_kept),
+v as (
+  select h.hub, h.visitor_id, count(distinct h.d) as days, sum(h.n) * 25 / 60.0 as mins
+  from h group by h.hub, h.visitor_id),
+-- v96: with each packed hub's answers from its summary
+pa as (select hub, visitor_id, sum(n) as n from (
+         select hub, visitor_id, count(*) as n from personal_answers group by hub, visitor_id
+         union all select hub, visitor_id, answers from answers_packed
+         -- v105: and each rolling hub's folded days
+         union all select hub, visitor_id, n from xp_daily) z group by hub, visitor_id),
+-- v101: a hub's days and time from the kept hours and the daily totals, from pings (a day gives the same before and after
+-- it is collapsed)
+t as (
+  select x.hub, min(x.d) as first_day, max(x.d) as last_day, max(x.d) filter (where x.old) as collapsed_through,
+    round(sum(x.n) * 25 / 60.0) as total_mins,
+    round(100.0 * sum(x.n) filter (where x.d between ex.exam - 2 and ex.exam)
+          / nullif(sum(x.n) filter (where x.d <= ex.exam), 0)) as last3_pct
+  from (select hub, d, n, false as old from h union all select hub, d, n, true from o) x
+  left join ex on ex.hub = x.hub group by x.hub),
+qs as (select hub, sum(attempts) as attempts, sum(correct) as correct, count(*) as questions from question_stats group by hub),
+mk as (select hub, count(*) as mocks, count(distinct visitor_id) as people, round(avg(100.0 * correct / nullif(total, 0))) as avg_pct
+       from mock_scores group by hub),
+pp as (
+  select v.hub, jsonb_build_object(
+    'people', count(*),
+    'answerers', count(*) filter (where coalesce(pa.n, 0) > 0),
+    'answered_50', count(*) filter (where coalesce(pa.n, 0) >= 50),
+    'one_day', count(*) filter (where v.days = 1),
+    'three_days', count(*) filter (where v.days >= 3),
+    'under_5', count(*) filter (where v.mins < 5),
+    'median_mins', round(percentile_cont(0.5) within group (order by v.mins)::numeric),
+    'p90_mins', round(percentile_cont(0.9) within group (order by v.mins)::numeric),
+    'median_answers', round(percentile_cont(0.5) within group (order by coalesce(pa.n, 0))::numeric)) as j
+  from v left join pa on pa.hub = v.hub and pa.visitor_id = v.visitor_id group by v.hub),
+-- v101: a hub with a kept card reads its per-person numbers there (every person up to the night it was kept); one with
+-- neither kept hours nor a card has none
+card as (
+  select t.hub, k.kept_on, coalesce(k.card, pp.j, jsonb_build_object('people', null, 'answerers', null, 'answered_50', null,
+    'one_day', null, 'three_days', null, 'under_5', null, 'median_mins', null, 'p90_mins', null, 'median_answers', null)) as j
+  from t left join kept k on k.hub = t.hub left join pp on pp.hub = t.hub),
+hubs as (
+  select jsonb_agg(c.j || jsonb_build_object(
+    'hub', c.hub, 'exam', ex.exam, 'first_day', t.first_day, 'last_day', t.last_day, 'total_mins', t.total_mins,
+    'last3_pct', case when ex.exam <= (now() at time zone 'America/Chicago')::date then t.last3_pct end,
+    'attempts', coalesce(qs.attempts, 0), 'correct', coalesce(qs.correct, 0), 'questions_seen', coalesce(qs.questions, 0),
+    'mocks', coalesce(mk.mocks, 0), 'mock_people', coalesce(mk.people, 0), 'mock_avg_pct', mk.avg_pct,
+    'collapsed_through', t.collapsed_through, 'per_person_kept_on', c.kept_on
+  ) order by t.total_mins desc) as j
+  from card c join t on t.hub = c.hub left join ex on ex.hub = c.hub
+  left join qs on qs.hub = c.hub left join mk on mk.hub = c.hub),
+surfaces as (
+  select jsonb_agg(jsonb_build_object('hub', x.hub, 'surface', x.surf, 'mins', x.mins,
+           'people', coalesce((k.surfaces ->> x.surf)::bigint, x.people)) order by x.hub, x.mins desc) as j
+  from (select y.hub, y.surf, round(sum(y.n) * 25 / 60.0) as mins, count(distinct y.visitor_id) as people
+        from (select hub, surf, n, visitor_id from h union all select hub, surf, n, null from o) y group by y.hub, y.surf) x
+  left join kept k on k.hub = x.hub),
+features as (
+  select jsonb_agg(to_jsonb(x) order by x.hub) as j from (
+    select hub, min(day) as since,
+      count(distinct visitor_id) filter (where kind = 'view') as viewers,
+      count(distinct visitor_id) filter (where kind like 'fig-seen:%') as fig_seen,
+      count(distinct visitor_id) filter (where kind like 'fig:%' or kind like 'fig-part:%') as fig_used,
+      count(distinct visitor_id) filter (where kind ~ '^pod:[^:]+:play$') as pod_play,
+      count(distinct visitor_id) filter (where kind ~ '^pod:[^:]+:q2$') as pod_half,
+      count(distinct visitor_id) filter (where kind ~ '^pod:[^:]+:q4$') as pod_end,
+      count(distinct visitor_id) filter (where kind = 'tts:secs') as listen_people,
+      coalesce(sum(n) filter (where kind = 'tts:secs'), 0) / 60 as listen_mins,
+      count(distinct visitor_id) filter (where kind = 'pin:add') as pinners,
+      count(distinct visitor_id) filter (where kind like 'hl:%') as highlighters,
+      count(distinct visitor_id) filter (where kind = 'mmap:open') as mind_maps,
+      count(distinct visitor_id) filter (where kind = 'notes-jump:shown') as find_in_notes,
+      count(distinct visitor_id) filter (where kind ~ '^tour(-hub)?:prompt$') as tour_prompted,
+      count(distinct visitor_id) filter (where kind ~ '^tour(-hub)?:start$') as tour_started,
+      count(distinct visitor_id) filter (where kind ~ '^tour(-hub)?:done$') as tour_done,
+      count(distinct visitor_id) filter (where kind ~ '^tour(-hub)?:decline$') as tour_declined,
+      count(distinct visitor_id) filter (where kind like 'state:%') as settings_people,
+      count(distinct visitor_id) filter (where kind in ('state:pet=off', 'state:pet=dash')) as pet_off,
+      count(distinct visitor_id) filter (where kind = 'state:fx=off') as fx_off,
+      count(distinct visitor_id) filter (where kind = 'state:eggs=off') as eggs_off
+    from feature_events where hub <> '' and hub !~ '^zz-' group by hub) x),
+rep as (
+  select hub, created_at, resolved, resolved_at, reply from question_flags
+  union all select coalesce(hub, ''), created_at, resolved, resolved_at, reply from hub_suggestions),
+voice as (
+  select jsonb_agg(to_jsonb(x) order by x.reports desc) as j from (
+    select hub, count(*) as reports, count(*) filter (where not resolved) as open,
+      count(*) filter (where reply is not null) as replied,
+      round((percentile_cont(0.5) within group (order by extract(epoch from resolved_at - created_at) / 3600)
+        filter (where resolved_at is not null))::numeric, 1) as median_hours_to_resolve,
+      max(created_at)::date as last_report
+    from rep group by hub) x),
+db as (
+  select distinct on (hub, exam, visitor_id) hub, exam, visitor_id, answers
+  from exam_debriefs where hub !~ '^zz-' order by hub, exam, visitor_id, created_at desc),
+checkins as (
+  select jsonb_agg(to_jsonb(x) order by x.exam) as j from (
+    select db.hub, db.exam, count(*) as people,
+      -- v101: a hub with a kept card: the median as it was kept (a person's minutes are only partly kept after it)
+      coalesce((select (k.checkins ->> db.exam)::numeric from kept k where k.hub = db.hub),
+               round(percentile_cont(0.5) within group (order by coalesce(v.mins, 0))::numeric)) as their_median_mins,
+      (select (c.j ->> 'median_mins')::numeric from card c where c.hub = db.hub) as hub_median_mins,
+      (select (c.j ->> 'people')::bigint from card c where c.hub = db.hub) as hub_people,
+      round(avg((db.answers->>'ready')::numeric) filter (where db.answers->>'ready' ~ '^[1-5]$'), 1) as avg_ready,
+      (select jsonb_object_agg(m.k, m.n) from (
+         select d2.answers->>'match' as k, count(*) as n from db d2
+         where d2.hub = db.hub and d2.exam = db.exam and coalesce(d2.answers->>'match', '') <> '' group by 1) m) as match
+    from db left join v on v.hub = db.hub and v.visitor_id = db.visitor_id group by db.hub, db.exam) x),
+surveys as (
+  select jsonb_build_object('responses', count(*), 'declined', count(*) filter (where answers is null)) as j from survey_responses)
+select jsonb_build_object(
+  'generated_at', now(),
+  'hubs', coalesce((select j from hubs), '[]'::jsonb),
+  'surfaces', coalesce((select j from surfaces), '[]'::jsonb),
+  'features', coalesce((select j from features), '[]'::jsonb),
+  'voice', coalesce((select j from voice), '[]'::jsonb),
+  'checkins', coalesce((select j from checkins), '[]'::jsonb),
+  'surveys', (select j from surveys))
+$function$;
+
+-- ---------------------------------------------------------------- the check-ins against each person's answers: a rolling hub's folded ones
+CREATE OR REPLACE FUNCTION public.sh_exam_debriefs()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE
+ SET search_path TO 'public'
+AS $function$
+begin
+  return (
+    with d as (select * from exam_debriefs e order by e.created_at desc, e.id desc limit 2000),
+    who as (select distinct d.hub, d.visitor_id from d),
+    t as (select w.hub, w.visitor_id, coalesce(sum(h.n), 0) * 25 / 60 as minutes
+          from who w left join activity_hourly h on h.visitor_id = w.visitor_id and h.hub = w.hub
+          group by w.hub, w.visitor_id),
+    a0 as (select w.hub, w.visitor_id, count(pa.id) as n, count(pa.id) filter (where pa.correct) as c
+          from who w left join personal_answers pa on pa.visitor_id = w.visitor_id and pa.hub = w.hub
+          group by w.hub, w.visitor_id),
+    -- v96: a packed hub's answers from its summary (the same answered and accuracy)
+    -- v105: and a rolling hub's folded days (xp_daily)
+    r as (select w.hub, w.visitor_id, coalesce(sum(x.n), 0) as n, coalesce(sum(x.c), 0) as c
+          from who w left join xp_daily x on x.visitor_id = w.visitor_id and x.hub = w.hub group by w.hub, w.visitor_id),
+    a as (select a0.hub, a0.visitor_id, a0.n + coalesce(p.answers, 0) + r.n as answered,
+                 round(100.0 * (a0.c + coalesce(p.correct, 0) + r.c) / nullif(a0.n + coalesce(p.answers, 0) + r.n, 0), 0) as accuracy
+          from a0 left join answers_packed p on p.visitor_id = a0.visitor_id and p.hub = a0.hub
+          join r on r.hub = a0.hub and r.visitor_id = a0.visitor_id)
+    select coalesce(jsonb_agg(jsonb_build_object('hub', d.hub, 'exam', d.exam, 'visitor_id', d.visitor_id, 'answers', d.answers,
+        'created_at', d.created_at, 'minutes', t.minutes::bigint, 'answered', a.answered::bigint, 'accuracy', a.accuracy)
+      order by d.created_at desc, d.id desc), '[]'::jsonb)
+    from d
+    join t on t.hub = d.hub and t.visitor_id = d.visitor_id
+    join a on a.hub = d.hub and a.visitor_id = d.visitor_id);
+end;
+$function$;
+
+-- ---------------------------------------------------------------- the drift check: a rolling hub's folded answers
+CREATE OR REPLACE FUNCTION public.sh_data_quality()
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE
+ SET search_path TO 'public'
+AS $function$
+select jsonb_build_object(
+  'generated_at', now(),
+  -- when each source last wrote: a source that stops while pings keep coming is broken tracking, not quiet students
+  'last_write', jsonb_build_object(
+    'activity_pings', (select max(pinged_at) from activity_pings),
+    'personal_answers', (select max(answered_at) from personal_answers),
+    'ui_clicks', (select max(day) from ui_clicks),
+    'feature_events', (select max(day) from feature_events where hub !~ '^zz-'),
+    'search_terms', (select max(day) from search_terms),
+    'mock_scores', (select max(created_at) from mock_scores),
+    'exam_debriefs', (select max(created_at) from exam_debriefs),
+    'survey_responses', (select max(created_at) from survey_responses),
+    'question_flags', (select max(created_at) from question_flags)),
+  -- rows from test hubs ('zz-...') or with no hub: exclude them, or delete them (vault/tasks retention note)
+  'test_rows', jsonb_build_object(
+    'feature_events', (select count(*) from feature_events where hub = '' or hub ~ '^zz-'),
+    'ui_clicks', (select count(*) from ui_clicks where hub = '' or hub ~ '^zz-'),
+    'activity_hourly', (select count(*) from activity_hourly where hub = '' or hub ~ '^zz-'),
+    'personal_answers', (select count(*) from personal_answers where hub = '' or hub ~ '^zz-')),
+  -- sections sh_surface() can't place: a new mode or sub-view to add to it, or no section at all (`offset 0`, v83: without it
+  -- PostgreSQL tests sh_surface on every hourly row before the distinct, 0.7 s of 1.0 on a copy)
+  'unmapped_sections', coalesce((select jsonb_agg(jsonb_build_object('hub', x.hub, 'section', x.section, 'pings', x.n,
+      'last_day', x.last_day) order by x.n desc) from (
+    select a.hub, a.section, sum(a.n) as n, max((a.h at time zone 'America/Chicago')::date) as last_day from activity_hourly a
+    join (select s.section from (select distinct section from activity_hourly offset 0) s where sh_surface(s.section) in ('other', 'unknown')) u
+      on u.section = a.section
+    where a.hub <> '' and a.hub !~ '^zz-' group by 1, 2) x), '[]'::jsonb),
+  -- every feature-event family, when it first and last fired: new ones need a row in vault/reference/event-taxonomy.md,
+  -- and one that stopped firing while its feature is still up is broken tracking
+  'event_families', coalesce((select jsonb_agg(jsonb_build_object('family', x.f, 'first_day', x.first_day,
+      'last_day', x.last_day, 'people', x.people, 'kinds', x.kinds) order by x.first_day desc, x.f) from (
+    select split_part(split_part(kind, ':', 1), '=', 1) as f, min(day) as first_day, max(day) as last_day,
+      count(distinct visitor_id) as people, count(distinct kind) as kinds
+    from feature_events where hub <> '' and hub !~ '^zz-' group by 1) x), '[]'::jsonb),
+  -- active time counted twice: more than 144 pings (60 min) from one visitor in one hour, e.g. two hubs visible side by side
+  'overcount', (select jsonb_build_object('visitor_hours', count(*), 'excess_minutes', coalesce(round(sum(x.t - 144) * 25 / 60.0), 0))
+    from (select visitor_id, h, sum(n) as t from activity_hourly group by 1, 2 having sum(n) > 144) x),
+  -- writes from a device id after it was linked to another (an old tab still open); they count as an extra person
+  -- (one index probe per linked id: a join would scan all of activity_pings, ~2 s)
+  'alias_writes', jsonb_build_object(
+    'activity_pings', (select coalesce(sum((select count(*) from activity_pings p
+                         where p.visitor_id = l.alias_id and p.pinged_at > l.linked_at + interval '1 minute')), 0) from visitor_links l),
+    'personal_answers', (select coalesce(sum((select count(*) from personal_answers a
+                           where a.visitor_id = l.alias_id and a.answered_at > l.linked_at + interval '1 minute')), 0) from visitor_links l)),
+  'identity', jsonb_build_object(
+    'visitor_ids', (select count(distinct visitor_id) from activity_visits),
+    'linked_aliases', (select count(*) from visitor_links)),
+  -- questions answered 20+ times with no picks in question_choices: "most popular wrong answer" can't be read for them
+  'choices_missing', coalesce((select jsonb_agg(jsonb_build_object('hub', x.hub, 'answered_20', x.q20, 'no_choices', x.nc)
+      order by x.nc desc) from (
+    select s.hub, count(*) filter (where s.attempts >= 20) as q20,
+      count(*) filter (where s.attempts >= 20 and not exists (select 1 from question_choices c where c.hub = s.hub and c.qid = s.qid)) as nc
+    from question_stats s where s.hub <> '' and s.hub !~ '^zz-' group by s.hub) x where x.nc > 0), '[]'::jsonb),
+  -- class-wide counters vs each person's rows: they are written by two separate calls and should agree within a few
+  'stats_drift', coalesce((select jsonb_agg(jsonb_build_object('hub', q.hub, 'question_stats', q.att, 'personal_answers', coalesce(p.n, 0))
+      order by abs(q.att - coalesce(p.n, 0)) desc) from (select hub, sum(attempts) as att from question_stats group by hub) q
+    -- v96: with the packed hubs' answers from their summaries
+    left join (select hub, sum(n) as n from (select hub, count(*) as n from personal_answers group by hub
+                                             union all select hub, answers from answers_packed
+                                             -- v105: and each rolling hub's folded days
+                                             union all select hub, n from xp_daily) z group by hub) p on p.hub = q.hub
+    where abs(q.att - coalesce(p.n, 0)) > 5), '[]'::jsonb),
+  'storage', jsonb_build_object(
+    'database_mb', round(pg_database_size(current_database()) / 1048576.0),
+    'pings_last_7_days', (select count(*) from activity_pings where pinged_at > now() - interval '7 days'),
+    'answers_last_7_days', (select count(*) from personal_answers where answered_at > now() - interval '7 days'),
+    'tables', (select jsonb_agg(jsonb_build_object('table', c.relname, 'mb', round(pg_total_relation_size(c.oid) / 1048576.0, 1),
+        'rows', greatest(c.reltuples, 0)::bigint) order by pg_total_relation_size(c.oid) desc)
+      from pg_class c join pg_namespace n on n.oid = c.relnamespace
+      where n.nspname = 'public' and c.relkind = 'r' and pg_total_relation_size(c.oid) > 1048576)))
+$function$;
+
+-- ---------------------------------------------------------------- Ask Timmy: "answered" counts a rolling hub's folded answers
+CREATE OR REPLACE FUNCTION public.timmy_begin(p_visitor text, p_hub text, p_chat uuid, p_text text, p_context jsonb, p_request text DEFAULT NULL::text, p_qid text DEFAULT NULL::text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare cfg record; t text := btrim(coalesce(p_text, '')); today date := (now() at time zone 'America/Chicago')::date;
+  prev record; n int; spent numeric; ch uuid; mid bigint; hist jsonb; ans boolean := false; rep record;
+begin
+  if p_visitor is null or length(p_visitor) not between 1 and 80 or p_hub is null or p_hub !~ '^[a-z0-9][a-z0-9-]{0,39}$'
+     or length(t) not between 1 and 1000
+     or (p_context is not null and (jsonb_typeof(p_context) <> 'object' or length(p_context::text) > 6000))
+     or (p_request is not null and p_request !~ '^[A-Za-z0-9_-]{8,64}$')
+     or (p_qid is not null and length(p_qid) not between 1 and 80) then
+    return jsonb_build_object('ok', false, 'error', 'bad');
+  end if;
+  select * into cfg from timmy_config where id;
+  if not found or not cfg.enabled then return jsonb_build_object('ok', false, 'error', 'off'); end if;
+  perform pg_advisory_xact_lock(hashtext('timmy|' || p_visitor));
+
+  -- a retried send: the same answer again, or wait for the one in flight
+  if p_request is not null then
+    select m.id, m.chat_id, m.created_at, c.visitor_id into prev from timmy_messages m join timmy_chats c on c.id = m.chat_id where m.request_id = p_request;
+    if found then
+      if prev.visitor_id <> p_visitor then return jsonb_build_object('ok', false, 'error', 'bad'); end if;
+      select id, reply into rep from timmy_messages where reply_to = prev.id;
+      if found and rep.reply is not null then
+        return jsonb_build_object('ok', true, 'repeat', true, 'chat', prev.chat_id, 'message', rep.id, 'reply', rep.reply);
+      end if;
+      if prev.created_at > now() - interval '2 minutes' then return jsonb_build_object('ok', false, 'error', 'busy'); end if;
+      -- asked over 2 minutes ago and never answered (the function stopped): ask again as a new message
+      delete from timmy_messages where id = prev.id;
+      update timmy_chats set messages = greatest(0, messages - 1) where id = prev.chat_id;
+    end if;
+  end if;
+
+  -- one question at a time
+  if exists (select 1 from timmy_messages m join timmy_chats c on c.id = m.chat_id
+             where c.visitor_id = p_visitor and m.who = 'student' and m.created_at > now() - interval '2 minutes'
+               and not exists (select 1 from timmy_messages r where r.reply_to = m.id)) then
+    return jsonb_build_object('ok', false, 'error', 'busy');
+  end if;
+
+  -- this person's messages today (an answer that failed doesn't count)
+  select count(*) into n from timmy_messages m join timmy_chats c on c.id = m.chat_id
+    where c.visitor_id = p_visitor and m.who = 'student' and m.day = today
+      and not exists (select 1 from timmy_messages r where r.reply_to = m.id and r.kind = 'error');
+  if n >= cfg.per_visitor_day then return jsonb_build_object('ok', false, 'error', 'limit'); end if;
+
+  -- the site's spend today: what answers cost, plus what questions in flight hold
+  perform pg_advisory_xact_lock(hashtext('timmy-spend'));
+  select coalesce(sum(cost_usd), 0) + coalesce(sum(reserve_usd) filter (where created_at > now() - interval '5 minutes'), 0)
+    into spent from timmy_messages where day = today;
+  if spent + cfg.reserve_usd > cfg.day_cap_usd then return jsonb_build_object('ok', false, 'error', 'cap'); end if;
+
+  -- the chat
+  if p_chat is not null then select id into ch from timmy_chats where id = p_chat and visitor_id = p_visitor and hub = p_hub; end if;
+  if ch is null then insert into timmy_chats (visitor_id, hub) values (p_visitor, p_hub) returning id into ch; end if;
+  select coalesce(jsonb_agg(jsonb_build_object('who', h.who, 'text', h.text, 'kind', h.kind, 'sent', h.sent, 'raw', h.raw) order by h.id), '[]'::jsonb)
+    into hist from (select * from timmy_messages where chat_id = ch order by id desc limit 10) h;
+  insert into timmy_messages (chat_id, who, text, context, request_id, reserve_usd)
+    values (ch, 'student', t, p_context, p_request, cfg.reserve_usd) returning id into mid;
+  update timmy_chats set last_at = now(), messages = messages + 1 where id = ch;
+
+  if p_qid is not null and p_hub <> 'dashboard' then
+    ans := exists (select 1 from personal_answers where visitor_id = p_visitor and hub = p_hub and qid = p_qid)
+      -- v105: or folded on a rolling hub (over 30 days old)
+      or exists (select 1 from item_state i where i.visitor_id = p_visitor and i.hub = p_hub and i.qid = p_qid);
+  end if;
+  return jsonb_build_object('ok', true, 'chat', ch, 'message', mid, 'history', hist, 'answered', ans,
+    'spent', round(spent, 4), 'cap', cfg.day_cap_usd);
+end;
+$function$;
+
+-- ---------------------------------------------------------------- packing a down hub: never a rolling one (migration_v96's)
+CREATE OR REPLACE FUNCTION public.sh_pack_answers(p_hub text, p_before timestamp with time zone, p_max integer DEFAULT 20000, p_apply boolean DEFAULT false)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare v text; n_people int := 0; n_ans bigint := 0; n_aw bigint := 0; k bigint; s record;
+  t_xp int; t_base int; t_at timestamptz; t_d date; t_n int;
+begin
+  if not exists (select 1 from hubs_down d where d.hub = p_hub) then
+    raise exception 'sh_pack_answers: % is not in hubs_down (its page is up)', p_hub;
+  end if;
+  if p_before is null then raise exception 'sh_pack_answers: no cutoff'; end if;
+  -- v105: a rolling hub keeps part of its answers in item_state and xp_daily, which the summary doesn't read; it is taken
+  -- off rolling_hubs by hand, after folding its answers into a summary, when its page comes down (vault/tasks/inbox.md)
+  if exists (select 1 from rolling_hubs r where r.hub = p_hub) then
+    raise exception 'sh_pack_answers: % is a rolling hub (rolling_hubs)', p_hub;
+  end if;   -- the nightly job passes now() - 30 days
+  if not p_apply then
+    select coalesce(sum(r.n), 0), count(*) into n_ans, n_people from sh_pack_due(p_hub, p_before) r;
+    return jsonb_build_object('hub', p_hub, 'applied', false, 'people', n_people, 'answers', n_ans,
+      'awards', (select count(*) from sh_pack_due(p_hub, p_before) r join personal_answers a on a.visitor_id = r.visitor_id and a.hub = p_hub
+                 join xp_awards w on w.visitor_id = a.visitor_id and w.key = 'a:' || a.id));
+  end if;
+  perform set_config('sh.packing', 'on', true);
+  for v in select r.visitor_id from sh_pack_due(p_hub, p_before) r order by 1 loop
+    exit when n_ans >= coalesce(p_max, 20000);
+    perform pg_advisory_xact_lock(hashtext('xp|' || v));   -- the same lock as an answer save and a rebuild
+    create temp table if not exists sh_pack_rows (id bigint primary key, qid text, correct boolean, t timestamptz, v2 boolean) on commit drop;
+    truncate sh_pack_rows;
+    insert into sh_pack_rows
+      select a.id, a.qid, a.correct, a.answered_at, exists (select 1 from answer_xp x where x.answer_id = a.id)
+      from personal_answers a where a.visitor_id = v and a.hub = p_hub;
+    -- each number as the readers work it out from the rows: sh_xp_rebuild's xp_days (rn per question and outcome, the
+    -- release's answers paying nothing there), get_hub_mastery's latest try (the later id on a tie), sh_insight_retries
+    with r as (
+      select p.*, (p.t at time zone 'America/Chicago')::date as d,
+        row_number() over (partition by p.qid, p.correct order by p.t) as rn,
+        row_number() over (partition by p.qid order by p.t, p.id) as k1,
+        row_number() over (partition by p.qid order by p.t desc, p.id desc) as kl,
+        lag(p.correct) over (partition by p.qid order by p.t, p.id) as prev_ok,
+        p.t - lag(p.t) over (partition by p.qid order by p.t, p.id) as gap,
+        row_number() over (partition by p.qid order by p.t, p.id) as kr
+      from sh_pack_rows p
+    ), dd as (
+      select r.d, count(*)::int as n, (count(*) filter (where r.correct))::int as c,
+        coalesce(sum(case when r.v2 then 0 when r.correct and r.rn = 1 then 10 when r.correct then 2 else 1 end), 0)::int as raw
+      from r group by r.d
+    ), gg as (
+      select case when gap < interval '10 minutes' then 1 when gap < interval '1 day' then 2 when gap < interval '3 days' then 3 else 4 end as ord,
+        prev_ok, count(*) as n, sum(correct::int) as ok
+      from r where kr > 1 group by 1, 2
+    )
+    select count(*)::int as answers, (count(*) filter (where r.correct))::int as correct, count(distinct r.qid)::int as questions,
+      (count(*) filter (where r.k1 = 1 and r.correct))::int as firsts_correct, (count(*) filter (where r.kl = 1 and r.correct))::int as latest_correct,
+      min(r.t) as first_at, max(r.t) as last_at,
+      (select jsonb_object_agg(dd.d::text, jsonb_build_array(dd.n, dd.c, dd.raw)) from dd) as day_rows,
+      jsonb_build_object(
+        'first_tries', count(*) filter (where r.kr = 1), 'first_ok', count(*) filter (where r.kr = 1 and r.correct),
+        'retries', count(*) filter (where r.kr > 1), 'retries_of_right', count(*) filter (where r.kr > 1 and r.prev_ok),
+        'quick_retries_of_missed', count(*) filter (where r.kr > 1 and not r.prev_ok and r.gap < interval '10 minutes'),
+        -- (the report sums these, so a hub with no such retry reads null there: kept as null here too)
+        'quick_retries_of_missed_ok', nullif(count(*) filter (where r.kr > 1 and not r.prev_ok and r.gap < interval '10 minutes'), 0)
+          * 0 + count(*) filter (where r.kr > 1 and not r.prev_ok and r.gap < interval '10 minutes' and r.correct),
+        'late_retries_of_missed', count(*) filter (where r.kr > 1 and not r.prev_ok and r.gap >= interval '1 day'),
+        'late_retries_of_missed_ok', nullif(count(*) filter (where r.kr > 1 and not r.prev_ok and r.gap >= interval '1 day'), 0)
+          * 0 + count(*) filter (where r.kr > 1 and not r.prev_ok and r.gap >= interval '1 day' and r.correct))
+      || coalesce((select jsonb_object_agg('gap' || gg.ord || case when gg.prev_ok then 'r' else 'm' end, jsonb_build_array(gg.n, gg.ok)) from gg), '{}'::jsonb)
+        as retries
+      into s from r;
+    select coalesce(sum(w.xp), 0)::int, coalesce(sum(w.base), 0)::int, max(w.at), max(w.d), count(*)::int
+      into t_xp, t_base, t_at, t_d, t_n
+      from xp_awards w join sh_pack_rows p on w.key = 'a:' || p.id where w.visitor_id = v and w.src = 'answer';
+    insert into answers_packed as t (visitor_id, hub, answers, correct, questions, firsts_correct, latest_correct, days, first_at, last_at,
+                                     medal, xp, base, crowns, day_rows, retries)
+      values (v, p_hub, s.answers, s.correct, s.questions, s.firsts_correct, s.latest_correct,
+              (select count(*) from jsonb_object_keys(s.day_rows)), s.first_at, s.last_at,
+              coalesce((select max(case a.kind when 'mastery-bronze' then 1 when 'mastery-silver' then 2 when 'mastery-gold' then 3 when 'mastery-crown' then 4 end)
+                        from achievements a where a.visitor_id = v and a.hub = p_hub and a.kind like 'mastery-%'), 0),
+              t_xp, t_base, t_base / 2, s.day_rows, s.retries)
+      on conflict (visitor_id, hub) do update set
+        answers = t.answers + excluded.answers, correct = t.correct + excluded.correct, questions = t.questions + excluded.questions,
+        firsts_correct = t.firsts_correct + excluded.firsts_correct, latest_correct = t.latest_correct + excluded.latest_correct,
+        day_rows = sh_pack_merge(t.day_rows, excluded.day_rows),
+        days = (select count(*) from jsonb_object_keys(sh_pack_merge(t.day_rows, excluded.day_rows))),
+        first_at = least(t.first_at, excluded.first_at), last_at = greatest(t.last_at, excluded.last_at),
+        medal = greatest(t.medal, excluded.medal), xp = t.xp + excluded.xp, base = t.base + excluded.base,
+        crowns = (t.base + excluded.base) / 2, retries = sh_pack_merge(t.retries, excluded.retries), packed_at = now();
+    -- the answers' awards: one row with the same base and paid XP (xp_award_totals moves by the difference: none in XP)
+    if t_n > 0 and t_base > 0 then
+      insert into xp_awards as w (visitor_id, key, src, hub, base, xp, at, d)
+        values (v, 'pack:' || p_hub || ':' || v, 'answer', p_hub, t_base, t_xp, t_at, t_d)
+        on conflict (visitor_id, key) do update set base = w.base + excluded.base, xp = w.xp + excluded.xp,
+          at = greatest(w.at, excluded.at), d = greatest(w.d, excluded.d);
+    end if;
+    delete from xp_awards w using sh_pack_rows p where w.visitor_id = v and w.src = 'answer' and w.key = 'a:' || p.id;
+    get diagnostics k = row_count; n_aw := n_aw + k;
+    delete from personal_answers a using sh_pack_rows p where a.id = p.id;   -- answer_xp goes with it (on delete cascade)
+    get diagnostics k = row_count; n_ans := n_ans + k;
+    delete from xp_seen x where x.visitor_id = v and x.hub = p_hub;
+    n_people := n_people + 1;
+  end loop;
+  perform set_config('sh.packing', 'off', true);
+  return jsonb_build_object('hub', p_hub, 'applied', true, 'people', n_people, 'answers', n_ans, 'awards', n_aw,
+    'left', (select count(*) from sh_pack_due(p_hub, p_before)));
+end;
+$function$;
+
+-- ---------------------------------------------------------------- the nightly job: a rolling hub's answers folded at 30 days (migration_v101's, with the fold step)
+CREATE OR REPLACE FUNCTION public.sh_retention_run(p_apply boolean DEFAULT false)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SET search_path TO 'public'
+AS $function$
+declare
+  c jsonb := '{}'::jsonb;
+  k bigint;
+  hd text;
+  cut_pings timestamptz := now() - interval '3 days';   -- v74: 3 days (Sam, 2026-11-18), was 30
+  cut_reach date := current_date - 30;                  -- v95: 30 days (Sam, 2026-11-22), was 90
+  cut_events date := current_date - 60;                 -- v95: 60 days (Sam, 2026-11-22), was 180
+  -- v93: the school year. Per-person time and question-health rows are kept 365 days, counted in whole Central days, so a
+  -- day is collapsed all at once on the night it turns a year old (and an hour never splits across two runs).
+  cut_year timestamptz := (((now() at time zone 'America/Chicago')::date - 365)::timestamp at time zone 'America/Chicago');
+  -- v96: a hub's answers are packed once its page has been down 30 days, those more than 30 days old, 20,000 a night
+  cut_pack timestamptz := now() - interval '30 days';
+  due_day date := (now() at time zone 'America/Chicago')::date - 30;
+  left_n bigint := 20000;
+  pr jsonb;
+  np bigint := 0;
+  -- v105: a rolling hub's answers in whole Central days more than 30 days old, at most about 30,000 a night
+  roll_day date := (now() at time zone 'America/Chicago')::date - 30;
+  roll_left bigint := 30000;
+  nf bigint := 0;
+begin
+  -- raw pings older than 3 days, and test or blank-hub pings; their hours stay in activity_hourly / activity_visits
+  if p_apply then
+    perform set_config('sh.keep_rollups', 'on', true);
+    delete from activity_pings where pinged_at < cut_pings or hub = '' or hub ~ '^zz-';
+    get diagnostics k = row_count;
+    perform set_config('sh.keep_rollups', 'off', true);
+  else
+    select count(*) into k from activity_pings where pinged_at < cut_pings or hub = '' or hub ~ '^zz-';
+  end if;
+  c := c || jsonb_build_object('activity_pings', k);
+
+  -- v95: who tapped what, older than 30 days: day x page x target with people counts, then the per-person rows go
+  -- (ui_clicks keeps the counts, with no ids)
+  if p_apply then
+    insert into ui_click_reach_daily (day, hub, target, people)
+      select day, hub, target, count(*) from ui_click_reach          -- one row per visitor (the primary key)
+      where day < cut_reach and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, target) do update set people = ui_click_reach_daily.people + excluded.people;
+    delete from ui_click_reach where day < cut_reach or hub = '' or hub ~ '^zz-'; get diagnostics k = row_count;
+  else select count(*) into k from ui_click_reach where day < cut_reach or hub = '' or hub ~ '^zz-'; end if;
+  c := c || jsonb_build_object('ui_click_reach', k);
+
+  -- feature events older than 60 days (v95; 180 before): day x page x kind with people counts, then the per-person rows go
+  if p_apply then
+    insert into feature_daily (day, hub, kind, people, n)
+      select day, hub, kind, count(distinct visitor_id), sum(n) from feature_events
+      where day < cut_events and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, kind) do update set people = feature_daily.people + excluded.people, n = feature_daily.n + excluded.n;
+    delete from feature_events where day < cut_events or hub = '' or hub ~ '^zz-'; get diagnostics k = row_count;
+  else select count(*) into k from feature_events where day < cut_events or hub = '' or hub ~ '^zz-'; end if;
+  c := c || jsonb_build_object('feature_events', k);
+
+  -- the other rollups and counters: test hubs and blank hubs only
+  if p_apply then
+    delete from activity_hourly where hub = '' or hub ~ '^zz-'; get diagnostics k = row_count; c := c || jsonb_build_object('activity_hourly_test', k);
+    delete from ui_clicks where hub = '' or hub ~ '^zz-'; get diagnostics k = row_count; c := c || jsonb_build_object('ui_clicks_test', k);
+  else
+    c := c || jsonb_build_object('activity_hourly_test', (select count(*) from activity_hourly where hub = '' or hub ~ '^zz-'),
+                                 'ui_clicks_test', (select count(*) from ui_clicks where hub = '' or hub ~ '^zz-'));
+  end if;
+
+  -- v101: a hub's per-person numbers on the Insights tab, kept the night its first day is collapsed (below), since a
+  -- person's days and minutes can't be worked out again from the daily totals: sh_insights once, only on a night some hub
+  -- with hours past the school year has no card yet (insight_cards_kept; sh_insights reads it from then on)
+  select count(distinct a.hub) into k from activity_hourly a
+  where a.h < cut_year and a.hub <> '' and a.hub !~ '^zz-' and not exists (select 1 from insight_cards_kept i where i.hub = a.hub);
+  if p_apply and k > 0 then
+    with s as materialized (select sh_insights('{}'::jsonb) as j),
+    due as (select distinct a.hub from activity_hourly a
+            where a.h < cut_year and a.hub <> '' and a.hub !~ '^zz-' and not exists (select 1 from insight_cards_kept i where i.hub = a.hub))
+    insert into insight_cards_kept (hub, kept_on, card, surfaces, checkins)
+      select x->>'hub', (now() at time zone 'America/Chicago')::date,
+        (select jsonb_object_agg(e.key, e.value) from jsonb_each(x) e
+         where e.key in ('people', 'answerers', 'answered_50', 'one_day', 'three_days', 'under_5', 'median_mins', 'p90_mins', 'median_answers')),
+        coalesce((select jsonb_object_agg(y->>'surface', y->'people') from s s2, jsonb_array_elements(s2.j->'surfaces') y
+                  where y->>'hub' = x->>'hub'), '{}'::jsonb),
+        coalesce((select jsonb_object_agg(y->>'exam', y->'their_median_mins') from s s2, jsonb_array_elements(s2.j->'checkins') y
+                  where y->>'hub' = x->>'hub'), '{}'::jsonb)
+      from s, jsonb_array_elements(s.j->'hubs') x where x->>'hub' in (select hub from due)
+      on conflict (hub) do nothing;
+    get diagnostics k = row_count;
+  end if;
+  c := c || jsonb_build_object('insight_cards_kept', k);
+
+  -- v93: hub time older than the school year. First what its hours paid in time crowns (sh_time_crowns: 100 crowns per
+  -- hour of hub time, at most 144 pings a clock hour), kept per visitor as capped pings in activity_time_kept, so no
+  -- balance moves; then hub x section x day totals with people counts and no ids (activity_daily); then the per-person
+  -- hours go. Test and blank hubs pay nothing (the same filter as sh_time_crowns) and the test step above deletes them.
+  if p_apply then
+    insert into activity_time_kept (visitor_id, n)
+      select t.visitor_id, sum(least(t.n, 144)) from
+        (select visitor_id, h, sum(n) as n from activity_hourly
+         where h < cut_year and hub <> '' and hub <> 'zz-test' group by 1, 2) t
+      group by 1
+      on conflict (visitor_id) do update set n = activity_time_kept.n + excluded.n, updated_at = now();
+    insert into activity_daily (day, hub, section, people, n)
+      select (h at time zone 'America/Chicago')::date, hub, section, count(distinct visitor_id), sum(n) from activity_hourly
+      where h < cut_year and hub <> '' and hub !~ '^zz-' group by 1, 2, 3
+      on conflict (day, hub, section) do update set people = activity_daily.people + excluded.people, n = activity_daily.n + excluded.n;
+    delete from activity_hourly where h < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from activity_hourly where h < cut_year; end if;
+  c := c || jsonb_build_object('activity_hourly_year', k);
+
+  -- v93: visits that ended before the school year: visits and people per Central day (of the visit's start), no ids
+  if p_apply then
+    insert into activity_visits_daily (day, visits, people)
+      select (first_at at time zone 'America/Chicago')::date, count(*), count(distinct visitor_id) from activity_visits
+      where last_at < cut_year group by 1
+      on conflict (day) do update set visits = activity_visits_daily.visits + excluded.visits,
+        people = activity_visits_daily.people + excluded.people;
+    delete from activity_visits where last_at < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from activity_visits where last_at < cut_year; end if;
+  c := c || jsonb_build_object('activity_visits_year', k);
+
+  -- v93: question health older than the school year (Sam, 2026-11-21: "Collapse after the year"): day x hub x question x
+  -- version totals (answers, right, first tries and retries, unanswered reads, the picks, median times, people), no ids.
+  -- Question health itself reads 120 days; question_stats and question_choices keep the all-time class totals already.
+  -- Since v95 this only reaches a live hub's rows: a hub whose page is down is rolled up by the step after it.
+  if p_apply then
+    insert into question_events_daily (day, hub, qid, v, people, answers, correct, firsts, firsts_correct, retries,
+                                       retries_correct, views, med_ms, med_expl_ms, choices)
+      select d.day, d.hub, d.qid, d.v, d.people, d.answers, d.correct, d.firsts, d.firsts_correct, d.retries, d.retries_correct,
+             d.views, d.med_ms, d.med_expl_ms,
+             coalesce((select jsonb_object_agg(x.choice, x.n) from
+                        (select e.choice::text as choice, count(*) as n from question_events e
+                         where e.at < cut_year and e.kind = 'answer' and e.choice is not null
+                           and (e.at at time zone 'America/Chicago')::date = d.day and e.hub = d.hub and e.qid = d.qid and e.v = d.v
+                         group by 1) x), '{}'::jsonb)
+      from (select (at at time zone 'America/Chicago')::date as day, hub, qid, v,
+                   count(distinct visitor_id) as people,
+                   count(*) filter (where kind = 'answer') as answers,
+                   count(*) filter (where kind = 'answer' and correct) as correct,
+                   count(*) filter (where kind = 'answer' and try = 1) as firsts,
+                   count(*) filter (where kind = 'answer' and try = 1 and correct) as firsts_correct,
+                   count(*) filter (where kind = 'answer' and try > 1) as retries,
+                   count(*) filter (where kind = 'answer' and try > 1 and correct) as retries_correct,
+                   count(*) filter (where kind = 'view') as views,
+                   (percentile_cont(0.5) within group (order by ms) filter (where kind = 'answer'))::int as med_ms,
+                   (percentile_cont(0.5) within group (order by expl_ms) filter (where kind = 'answer'))::int as med_expl_ms
+            from question_events where at < cut_year and hub <> '' and hub !~ '^zz-' group by 1, 2, 3, 4) d
+      on conflict (day, hub, qid, v) do update set
+        people = question_events_daily.people + excluded.people, answers = question_events_daily.answers + excluded.answers,
+        correct = question_events_daily.correct + excluded.correct, firsts = question_events_daily.firsts + excluded.firsts,
+        firsts_correct = question_events_daily.firsts_correct + excluded.firsts_correct,
+        retries = question_events_daily.retries + excluded.retries,
+        retries_correct = question_events_daily.retries_correct + excluded.retries_correct,
+        views = question_events_daily.views + excluded.views,
+        med_ms = coalesce(question_events_daily.med_ms, excluded.med_ms),
+        med_expl_ms = coalesce(question_events_daily.med_expl_ms, excluded.med_expl_ms),
+        choices = (select coalesce(jsonb_object_agg(z.k, z.n), '{}'::jsonb) from
+                    (select u.k, sum(u.n)::int as n from
+                      (select key as k, value::int as n from jsonb_each_text(question_events_daily.choices)
+                       union all select key, value::int from jsonb_each_text(excluded.choices)) u group by u.k) z);
+    delete from question_events where at < cut_year; get diagnostics k = row_count;
+  else select count(*) into k from question_events where at < cut_year; end if;
+  c := c || jsonb_build_object('question_events_year', k);
+
+  -- v95: question health of a hub whose page came down (Sam, 2026-11-22): rolled up the same way, then deleted, a hub at
+  -- a time (hubs_down, written by the After merge workflow). Every night, for rows a page sent after it came down too.
+  k := 0;
+  for hd in select d.hub from hubs_down d where exists (select 1 from question_events e where e.hub = d.hub) order by d.day, d.hub loop
+    if p_apply then k := k + sh_retention_hub_down(hd);
+    else k := k + (select count(*) from question_events where hub = hd); end if;
+  end loop;
+  c := c || jsonb_build_object('question_events_down', k);
+
+  -- v96: the answers of a hub whose page came down 30 or more days ago (Sam, 2026-11-22: "30 days after a hub's page comes
+  -- down, each person's answers for it are packed into one summary row per hub"), a person at a time, at most about
+  -- 20,000 answers a night (whole people), oldest hub first; nobody's XP, crowns, rank, trophies, medals or boards move.
+  -- A dry run counts every answer due, past tonight's 20,000 too.
+  k := 0;
+  for hd in select d.hub from hubs_down d where d.day <= due_day
+      and not exists (select 1 from rolling_hubs r where r.hub = d.hub)   -- v105: never a rolling hub
+      and exists (select 1 from personal_answers a where a.hub = d.hub) order by d.day, d.hub loop
+    if p_apply then
+      exit when left_n <= 0;
+      pr := sh_pack_answers(hd, cut_pack, left_n::int, true);
+      k := k + (pr->>'answers')::bigint; np := np + (pr->>'people')::bigint; left_n := left_n - (pr->>'answers')::bigint;
+    else
+      select k + coalesce(sum(r.n), 0), np + count(*) into k, np from sh_pack_due(hd, cut_pack) r;
+    end if;
+  end loop;
+  c := c || jsonb_build_object('answers_packed', k, 'answers_packed_people', np);
+
+  -- v105: a rolling hub's answers (rolling_hubs: boards), every night: each person's answers on Central days more than 30
+  -- days ago are folded into item_state (each question's answers, right, latest and spaced-review state) and xp_daily (each
+  -- day's answers, right and what they paid), with one award row a person for their XP, then deleted (sh_roll_fold).
+  -- Nobody's XP, crowns, rank, trophies, medals or boards move. A dry run counts every answer due.
+  k := 0;
+  for hd in select r.hub from rolling_hubs r order by r.hub loop
+    if p_apply then
+      exit when roll_left <= 0;
+      pr := sh_roll_fold(hd, roll_day, roll_left::int, true);
+      k := k + (pr->>'answers')::bigint; nf := nf + (pr->>'people')::bigint; roll_left := roll_left - (pr->>'answers')::bigint;
+    else
+      select k + coalesce(sum(r.n), 0), nf + count(*) into k, nf from sh_roll_due(hd, roll_day) r;
+    end if;
+  end loop;
+  c := c || jsonb_build_object('answers_folded', k, 'answers_folded_people', nf);
+
+  -- reports and suggestions: the sender's id goes 120 days after the reply (the reply has reached their Inbox by then)
+  if p_apply then
+    update question_flags set visitor_id = null where visitor_id is not null and resolved and resolved_at < now() - interval '120 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('question_flags_ids', k);
+    update hub_suggestions set visitor_id = null where visitor_id is not null and resolved and resolved_at < now() - interval '120 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('hub_suggestions_ids', k);
+  else
+    c := c || jsonb_build_object(
+      'question_flags_ids', (select count(*) from question_flags where visitor_id is not null and resolved and resolved_at < now() - interval '120 days'),
+      'hub_suggestions_ids', (select count(*) from hub_suggestions where visitor_id is not null and resolved and resolved_at < now() - interval '120 days'));
+  end if;
+
+  -- exam check-ins: compared with the person's own use only in that hub's retrospective; the id goes after a year
+  if p_apply then
+    update exam_debriefs set visitor_id = 'anon-' || id where visitor_id !~ '^anon-' and created_at < now() - interval '1 year';
+    get diagnostics k = row_count;
+  else select count(*) into k from exam_debriefs where visitor_id !~ '^anon-' and created_at < now() - interval '1 year'; end if;
+  c := c || jsonb_build_object('exam_debriefs_ids', k);
+
+  -- surveys: "No thanks" rows only stop a live survey asking twice; answers lose their id 90 days after it closed
+  -- (closed = not active, or past ends_at; when it closed = ends_at, else its last response)
+  if p_apply then
+    delete from survey_responses r using surveys s where s.id = r.survey_id and r.answers is null
+      and (not s.active or s.ends_at < now());
+    get diagnostics k = row_count; c := c || jsonb_build_object('survey_declines', k);
+    update survey_responses r set visitor_id = 'anon-' || r.id from surveys s
+      where s.id = r.survey_id and r.answers is not null and r.visitor_id !~ '^anon-' and (not s.active or s.ends_at < now())
+        and coalesce(s.ends_at, (select max(x.created_at) from survey_responses x where x.survey_id = s.id)) < now() - interval '90 days';
+    get diagnostics k = row_count; c := c || jsonb_build_object('survey_answer_ids', k);
+  else
+    c := c || jsonb_build_object(
+      'survey_declines', (select count(*) from survey_responses r join surveys s on s.id = r.survey_id
+                          where r.answers is null and (not s.active or s.ends_at < now())),
+      'survey_answer_ids', (select count(*) from survey_responses r join surveys s on s.id = r.survey_id
+                            where r.answers is not null and r.visitor_id !~ '^anon-' and (not s.active or s.ends_at < now())
+                              and coalesce(s.ends_at, (select max(x.created_at) from survey_responses x where x.survey_id = s.id)) < now() - interval '90 days'));
+  end if;
+
+  -- the idea board: an idea hidden (by three reports, or by Sam) and not restored for 90 days goes, with its votes,
+  -- reports and Inbox notes (they go with their idea: on delete cascade). Sam, 2026-11-11.
+  if p_apply then delete from ideas where hidden and hidden_at < now() - interval '90 days'; get diagnostics k = row_count;
+  else select count(*) into k from ideas where hidden and hidden_at < now() - interval '90 days'; end if;
+  c := c || jsonb_build_object('ideas_hidden', k);
+
+  -- device-link attempts: only the last hour is read (the rate limit)
+  if p_apply then delete from link_attempts where tried_at < now() - interval '7 days'; get diagnostics k = row_count;
+  else select count(*) into k from link_attempts where tried_at < now() - interval '7 days'; end if;
+  c := c || jsonb_build_object('link_attempts', k);
+
+  if p_apply then
+    analyze activity_pings;
+    insert into retention_runs (database_mb, counts) values (round(pg_database_size(current_database()) / 1048576.0, 1), c);
+  end if;
+  return jsonb_build_object('applied', p_apply, 'counts', c,
+    'cutoffs', jsonb_build_object('activity_pings', cut_pings, 'ui_click_reach', cut_reach, 'feature_events', cut_events,
+                                  'school_year', cut_year, 'answers_packed', cut_pack, 'answers_folded', roll_day));
+end;
+$function$;
+
+-- ====================================================================== checks after applying (read-only)
+-- the new tables closed to the page, the list has boards:
+--   select c.relname, c.relrowsecurity, has_table_privilege('anon', c.oid, 'select') from pg_class c
+--     where c.oid in ('public.rolling_hubs'::regclass, 'public.item_state'::regclass, 'public.xp_daily'::regclass);
+--   select * from rolling_hubs;
+-- what tonight's run would fold (nothing until boards is live):
+--   select sh_retention_run()->'counts'->>'answers_folded';
+-- once boards folds, every person's folded answers on it equal their folded days (counts only, nothing per person leaves):
+--   select count(*) from (select visitor_id, sum(answers) a from item_state where hub = 'boards' group by 1) i
+--     full join (select visitor_id, sum(n) n from xp_daily where hub = 'boards' group by 1) x using (visitor_id)
+--     where i.a is distinct from x.n;
+
+-- ====================================================================== migration_v106.sql
+-- (applied live on 2026-12-01 at about 09:00 UTC, 3:00 am Central, through the connector in one call as v106_nine_more_collections, from the file at 426cd6a, once the site served the nine set files and sw.js sh-v86; none of the 72 ids there before; after: 380 catalog rows, twenty collections of 8, the 72 new rows' checksum equal to the file's, shop_items_collection_check valid with the twenty keys, sh_collections listing 35 collections, 34 that pay, for a made-up visitor id)
+-- v106 (2026-11-30; written as v105, renumbered when Boards T-13 took that number on main): nine more year-round collections for Timmy's place. Sam: "Add 9 more timmy collections".
+-- 72 new rows in the shop's catalog, and the list of year-round collections widened to take them; no function changes:
+--   - Ancient Egypt, Viking fjord, South Pole, Building site, Movie night, Library, Raceway, Golf course and Tea party,
+--     eight pieces each like the first eleven (migration_v65, migration_v104): a Legendary home, an Epic scene, outfits
+--     Common / Uncommon / Rare and yard pieces Uncommon / Rare / Epic, in the everyday rotation (season null, rotates), so
+--     the daily and weekly picks draw from them with the rest. Exactly the new part of allCollectionItems() of
+--     tools/figures/site/sets.mjs (tools/release/xp.js checks the whole list), drawn in
+--     tools/figures/site/packs/<collection>.mjs;
+--   - shop_items.collection names its collection (migration_v75), so each is a collection of its own in the Collections
+--     view, and finishing one pays 1,000 XP and 1,000 crowns once (claim_collections_v2, unchanged). Each costs 12,350 to
+--     14,100 crowns, like the first eleven (12,000 to 14,500), so the bonus gives back 7-8% of it.
+-- Every price is inside its rarity's band (the table's check). sh_collections, sh_shop_day, buy_item, equip_item and
+-- get_my_shop already list, sell and equip any active row by its kind and collection. Written and tested on a throwaway copy
+-- of supabase/schema.sql (tools/release/xp.js). Apply after the pages that draw these pieces are live, so the daily picks
+-- never show a piece before its drawing has shipped. No backfill and no scan beyond the 308-row catalog: any hour.
+
+set local lock_timeout = '3s';
+
+-- the year-round collections a row may name: the first eleven (migration_v75, migration_v104) and the nine new ones
+alter table public.shop_items drop constraint if exists shop_items_collection_check;
+alter table public.shop_items add constraint shop_items_collection_check
+  check (collection in ('dino', 'moonbase', 'reef', 'desert', 'arcade', 'rockshow', 'railroad', 'safari', 'rainforest', 'toyland', 'ballpark', 'egypt', 'viking', 'southpole', 'buildsite', 'movies', 'library', 'raceway', 'golf', 'teaparty'));
+
+insert into public.shop_items (id, name, kind, rarity, price, season, slot, hp, boost_minutes, boost_mult, shelf, rotates, sort, collection) values
+  ('pyramid-house', 'Pyramid house', 'home', 'legendary', 6500, null, null, null, null, null, false, true, 3111, 'egypt'),
+  ('nile-sunset', 'The Nile at sunset', 'scene', 'epic', 2400, null, null, null, null, null, false, true, 3112, 'egypt'),
+  ('scarab-collar', 'Scarab collar', 'outfit', 'common', 150, null, null, null, null, null, false, true, 3113, 'egypt'),
+  ('pharaoh-headdress', 'Pharaoh''s headdress', 'outfit', 'uncommon', 400, null, null, null, null, null, false, true, 3114, 'egypt'),
+  ('pharaoh-robes', 'Pharaoh''s crown, crook and flail', 'outfit', 'rare', 950, null, null, null, null, null, false, true, 3115, 'egypt'),
+  ('palm-oasis', 'Date palm oasis', 'yard', 'uncommon', 350, null, null, null, null, null, false, true, 3116, 'egypt'),
+  ('obelisk', 'Obelisk', 'yard', 'rare', 900, null, null, null, null, null, false, true, 3117, 'egypt'),
+  ('sphinx', 'Smiling sphinx', 'yard', 'epic', 2200, null, null, null, null, null, false, true, 3118, 'egypt'),
+  ('longhouse', 'Viking longhouse', 'home', 'legendary', 6000, null, null, null, null, null, false, true, 3121, 'viking'),
+  ('misty-fjord', 'Misty fjord', 'scene', 'epic', 2600, null, null, null, null, null, false, true, 3122, 'viking'),
+  ('braided-beard', 'Braided beard', 'outfit', 'common', 150, null, null, null, null, null, false, true, 3123, 'viking'),
+  ('horned-helmet', 'Horned helmet', 'outfit', 'uncommon', 400, null, null, null, null, null, false, true, 3124, 'viking'),
+  ('fur-cloak', 'Fur cloak and round shield', 'outfit', 'rare', 950, null, null, null, null, null, false, true, 3125, 'viking'),
+  ('rune-stone', 'Rune stone', 'yard', 'uncommon', 350, null, null, null, null, null, false, true, 3126, 'viking'),
+  ('forge', 'Forge and anvil', 'yard', 'rare', 900, null, null, null, null, null, false, true, 3127, 'viking'),
+  ('longship', 'Dragon-prow longship', 'yard', 'epic', 2400, null, null, null, null, null, false, true, 3128, 'viking'),
+  ('polar-station', 'Polar research station', 'home', 'legendary', 6000, null, null, null, null, null, false, true, 3131, 'southpole'),
+  ('iceberg-bay', 'Iceberg bay', 'scene', 'epic', 2400, null, null, null, null, null, false, true, 3132, 'southpole'),
+  ('earmuffs', 'Earmuffs', 'outfit', 'common', 120, null, null, null, null, null, false, true, 3133, 'southpole'),
+  ('parka', 'Expedition parka', 'outfit', 'uncommon', 400, null, null, null, null, null, false, true, 3134, 'southpole'),
+  ('penguin-suit', 'Penguin suit', 'outfit', 'rare', 950, null, null, null, null, null, false, true, 3135, 'southpole'),
+  ('ice-fishing', 'Ice fishing hole', 'yard', 'uncommon', 350, null, null, null, null, null, false, true, 3136, 'southpole'),
+  ('penguin-slide', 'Penguin slide', 'yard', 'rare', 900, null, null, null, null, null, false, true, 3137, 'southpole'),
+  ('snowcat', 'Snow tractor', 'yard', 'epic', 2200, null, null, null, null, null, false, true, 3138, 'southpole'),
+  ('scaffold-house', 'House under construction', 'home', 'legendary', 5500, null, null, null, null, null, false, true, 3141, 'buildsite'),
+  ('crane-skyline', 'Cranes on the skyline', 'scene', 'epic', 2200, null, null, null, null, null, false, true, 3142, 'buildsite'),
+  ('hard-hat', 'Hard hat', 'outfit', 'common', 150, null, null, null, null, null, false, true, 3143, 'buildsite'),
+  ('hi-vis-vest', 'Hi-vis vest', 'outfit', 'uncommon', 300, null, null, null, null, null, false, true, 3144, 'buildsite'),
+  ('tool-belt', 'Tool belt and blueprint', 'outfit', 'rare', 800, null, null, null, null, null, false, true, 3145, 'buildsite'),
+  ('traffic-cones', 'Traffic cones and barrier', 'yard', 'uncommon', 300, null, null, null, null, null, false, true, 3146, 'buildsite'),
+  ('cement-mixer', 'Cement mixer', 'yard', 'rare', 900, null, null, null, null, null, false, true, 3147, 'buildsite'),
+  ('digger', 'Yellow digger', 'yard', 'epic', 2200, null, null, null, null, null, false, true, 3148, 'buildsite'),
+  ('movie-palace', 'Movie palace', 'home', 'legendary', 6500, null, null, null, null, null, false, true, 3151, 'movies'),
+  ('premiere-night', 'Premiere night', 'scene', 'epic', 2400, null, null, null, null, null, false, true, 3152, 'movies'),
+  ('three-d-glasses', '3D glasses', 'outfit', 'common', 150, null, null, null, null, null, false, true, 3153, 'movies'),
+  ('directors-megaphone', 'Director''s cap and megaphone', 'outfit', 'uncommon', 400, null, null, null, null, null, false, true, 3154, 'movies'),
+  ('usher-uniform', 'Usher''s uniform and flashlight', 'outfit', 'rare', 900, null, null, null, null, null, false, true, 3155, 'movies'),
+  ('directors-chair', 'Director''s chair', 'yard', 'uncommon', 350, null, null, null, null, null, false, true, 3156, 'movies'),
+  ('movie-camera', 'Movie camera', 'yard', 'rare', 1000, null, null, null, null, null, false, true, 3157, 'movies'),
+  ('drive-in-screen', 'Drive-in screen', 'yard', 'epic', 2400, null, null, null, null, null, false, true, 3158, 'movies'),
+  ('book-house', 'House of books', 'home', 'legendary', 6000, null, null, null, null, null, false, true, 3161, 'library'),
+  ('popup-valley', 'Pop-up book valley', 'scene', 'epic', 2400, null, null, null, null, null, false, true, 3162, 'library'),
+  ('reading-glasses', 'Reading glasses', 'outfit', 'common', 120, null, null, null, null, null, false, true, 3163, 'library'),
+  ('bookworm', 'Bookworm', 'outfit', 'uncommon', 350, null, null, null, null, null, false, true, 3164, 'library'),
+  ('owl-hood', 'Wise owl hood', 'outfit', 'rare', 900, null, null, null, null, null, false, true, 3165, 'library'),
+  ('reading-chair', 'Reading lamp and armchair', 'yard', 'uncommon', 400, null, null, null, null, null, false, true, 3166, 'library'),
+  ('globe', 'Spinning globe', 'yard', 'rare', 900, null, null, null, null, null, false, true, 3167, 'library'),
+  ('book-tower', 'Tower of books', 'yard', 'epic', 2000, null, null, null, null, null, false, true, 3168, 'library'),
+  ('pit-garage', 'Pit-lane garage', 'home', 'legendary', 6000, null, null, null, null, null, false, true, 3171, 'raceway'),
+  ('race-circuit', 'Race day circuit', 'scene', 'epic', 2400, null, null, null, null, null, false, true, 3172, 'raceway'),
+  ('checkered-flag', 'Checkered flag', 'outfit', 'common', 150, null, null, null, null, null, false, true, 3173, 'raceway'),
+  ('racing-helmet', 'Racing helmet', 'outfit', 'uncommon', 450, null, null, null, null, null, false, true, 3174, 'raceway'),
+  ('racing-suit', 'Driver''s racing suit', 'outfit', 'rare', 1000, null, null, null, null, null, false, true, 3175, 'raceway'),
+  ('tire-stack', 'Tire stack', 'yard', 'uncommon', 300, null, null, null, null, null, false, true, 3176, 'raceway'),
+  ('go-kart', 'Go-kart', 'yard', 'rare', 1000, null, null, null, null, null, false, true, 3177, 'raceway'),
+  ('podium', 'Winner''s podium', 'yard', 'epic', 2000, null, null, null, null, null, false, true, 3178, 'raceway'),
+  ('golf-lodge', 'Golf lodge', 'home', 'legendary', 5500, null, null, null, null, null, false, true, 3181, 'golf'),
+  ('rolling-fairways', 'Rolling fairways', 'scene', 'epic', 2200, null, null, null, null, null, false, true, 3182, 'golf'),
+  ('golf-visor', 'Golf visor', 'outfit', 'common', 120, null, null, null, null, null, false, true, 3183, 'golf'),
+  ('argyle-vest', 'Argyle sweater vest', 'outfit', 'uncommon', 350, null, null, null, null, null, false, true, 3184, 'golf'),
+  ('plus-fours', 'Plus-fours and a putter', 'outfit', 'rare', 850, null, null, null, null, null, false, true, 3185, 'golf'),
+  ('golf-bag', 'Golf bag', 'yard', 'uncommon', 350, null, null, null, null, null, false, true, 3186, 'golf'),
+  ('putting-green', 'Putting green', 'yard', 'rare', 900, null, null, null, null, null, false, true, 3187, 'golf'),
+  ('golf-cart', 'Golf cart', 'yard', 'epic', 2200, null, null, null, null, null, false, true, 3188, 'golf'),
+  ('teapot-house', 'Teapot house', 'home', 'legendary', 6500, null, null, null, null, null, false, true, 3191, 'teaparty'),
+  ('tea-terraces', 'Tea terraces', 'scene', 'epic', 2400, null, null, null, null, null, false, true, 3192, 'teaparty'),
+  ('teacup-hat', 'Teacup hat', 'outfit', 'common', 150, null, null, null, null, null, false, true, 3193, 'teaparty'),
+  ('tea-cozy', 'Tea cozy', 'outfit', 'uncommon', 350, null, null, null, null, null, false, true, 3194, 'teaparty'),
+  ('hatter-hat', 'Hatter''s top hat and bow tie', 'outfit', 'rare', 900, null, null, null, null, null, false, true, 3195, 'teaparty'),
+  ('teacup-stack', 'Stack of teacups', 'yard', 'uncommon', 350, null, null, null, null, null, false, true, 3196, 'teaparty'),
+  ('tea-table', 'Garden tea table', 'yard', 'rare', 900, null, null, null, null, null, false, true, 3197, 'teaparty'),
+  ('teacup-ride', 'Spinning teacup ride', 'yard', 'epic', 2200, null, null, null, null, null, false, true, 3198, 'teaparty')
+on conflict (id) do nothing;
+
+-- ====================================================================== migration_v107.sql
+-- (applied live on 2026-12-01 at 14:34 UTC, 8:34 am Central (a function swap, nothing read or rewritten, so not held for a quiet hour), through the connector in one call as v107_new_idea_notice, from the file at 583b2b8; before it, the live get_widget_bootstrap_v2 was md5-identical to v94's copy above and sh_ideas_new did not exist; after it, both bodies are md5-identical to the file, anon and authenticated can run the bootstrap but not the helper)
+-- v107 (2026-12-01): a new idea on the idea board pops up for everyone, once, the first time they come back. Sam: "If
+-- someone posts a new idea on the idea board, it should send a notice to every user the first time that they come back
+-- that theres a new idea on the idea board, show the idea, and also a button to jump to the idea board."
+--   1. sh_ideas_new(p_visitor): the newest three ideas of the last 14 days that are on the board (not hidden, not a
+--      starter, not shipped or not being built) and that someone else posted (an idea from any of this person's linked
+--      devices is theirs). Only what the board itself shows to everyone: the words, the poster's board name, the hub
+--      and kind, when. PL/pgSQL, as every function a page calls often (vault/reference/shared-infrastructure.md); the
+--      ideas table holds a few dozen rows a year, so its scan is a few microseconds. Helper only: anon can't run it.
+--   2. get_widget_bootstrap_v2: one key added, ideas_new (that list). The page works out which of them this device
+--      hasn't been told about (widget/replies.js, sh_idea_seen), so nothing is written on the server and no new call is
+--      made: the notice rides in the bootstrap every page already loads.
+-- v105 and v106 are left for #591 and #593, which both wrote a v105.
+--
+-- Copied from main's newest copy: get_widget_bootstrap_v2 (migration_v94, as in supabase/schema.sql); one key added.
+-- Applying it: one new function, one function replaced (same arguments, so create or replace keeps its grants); nothing
+-- is read or rewritten. Any quiet hour; one call.
+
+set local lock_timeout = '3s';
+
+-- ====================================================================== 1. the new ideas someone else posted
+create or replace function public.sh_ideas_new(p_visitor text)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare
+  me text := coalesce((select l.primary_id from visitor_links l where l.alias_id = p_visitor), p_visitor);
+  r jsonb;
+begin
+  select coalesce(jsonb_agg(jsonb_build_object('id', x.id, 'title', x.title, 'body', x.body, 'name', x.name, 'hub', x.hub,
+      'category', x.category, 'source', x.source, 'status', x.status, 'at', x.created_at) order by x.id desc), '[]'::jsonb)
+    into r
+    from (select i.id, i.title, i.body, i.name, i.hub, i.category, i.source, i.status, i.created_at
+          from ideas i
+          where not i.hidden and i.source <> 'starter' and i.status in ('open', 'considering', 'planned')
+            and i.created_at > now() - interval '14 days'
+            and (me is null or i.visitor_id is null
+                 or coalesce((select l.primary_id from visitor_links l where l.alias_id = i.visitor_id), i.visitor_id) <> me)
+          order by i.id desc limit 3) x;
+  return r;
+end;
+$$;
+revoke all on function public.sh_ideas_new(text) from public, anon, authenticated;
+
+-- ====================================================================== 2. the bootstrap carries them
+create or replace function public.get_widget_bootstrap_v2(
+  p_visitor text, p_hub text default null, p_cavity_week text default null, p_episode text default null,
+  p_include_pins boolean default false, p_dashboard boolean default false, p_luck_hub text default null,
+  p_luck_date date default null, p_link_name text default null,
+  p_answers_after bigint default null, p_answers_n bigint default null)
+returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare
+  valid_visitor boolean := p_visitor is not null and length(p_visitor) between 1 and 80;
+  valid_hub boolean := p_hub is not null and p_hub ~ '^[a-z0-9][a-z0-9-]{0,39}$';
+begin
+  if not valid_visitor then
+    return get_widget_bootstrap(p_visitor, p_hub, p_cavity_week, p_episode, p_include_pins, p_dashboard, p_luck_hub, p_luck_date, p_link_name)
+      || jsonb_build_object('shop', get_my_shop(null));
+  end if;
+
+  return jsonb_build_object(
+    'display_name', get_display_name(p_visitor),
+    'name_custom', exists(select 1 from visitor_names where visitor_id = p_visitor),
+    'pins', case when valid_hub and p_include_pins then get_my_pins(p_visitor, p_hub) else '[]'::jsonb end,
+    'survey', coalesce((select jsonb_agg(to_jsonb(s) order by s.starts_at desc) from get_my_survey(p_visitor) s), '[]'::jsonb),
+    'overrides', coalesce((select jsonb_agg(to_jsonb(o) order by o.hub) from get_hub_overrides() o), '[]'::jsonb),
+    'cavity', case when valid_hub and p_cavity_week ~ '^\d{4}-W\d{2}$' then
+      coalesce((select jsonb_agg(to_jsonb(c) order by c.claimed_at) from get_cavity_week(p_hub, p_cavity_week) c), '[]'::jsonb)
+      else '[]'::jsonb end,
+    'podcast', case when valid_hub and length(coalesce(p_episode, '')) between 1 and 80
+      then pod_feed(p_hub, p_episode, p_visitor) else null end,
+    'dashboard_week', case when p_dashboard then coalesce((
+      select jsonb_agg(jsonb_build_object('answer_date', x.answer_date, 'attempts', x.attempts, 'correct', x.correct) order by x.answer_date)
+      from (
+        select (a.answered_at at time zone 'America/Chicago')::date as answer_date,
+          count(*)::integer as attempts, count(*) filter (where a.correct)::integer as correct
+        from personal_answers a
+        where a.visitor_id = p_visitor
+          and (a.answered_at at time zone 'America/Chicago')::date >= (now() at time zone 'America/Chicago')::date - 13
+        group by 1
+      ) x
+    ), '[]'::jsonb) else '[]'::jsonb end,
+    'survey_popup', case when p_dashboard then coalesce((
+      select jsonb_agg(to_jsonb(s) order by s.id) from get_active_survey(p_visitor) s
+    ), '[]'::jsonb) else '[]'::jsonb end,
+    'exam_luck', case when p_dashboard and length(coalesce(p_luck_hub, '')) between 1 and 40 and p_luck_date is not null
+      then get_exam_luck(p_luck_hub, p_luck_date, p_visitor) else null end,
+    'recaps', case when p_dashboard then coalesce((
+      select jsonb_agg(to_jsonb(r) order by r.published_at desc) from get_published_recaps() r
+    ), '[]'::jsonb) else '[]'::jsonb end,
+    'golden', case when p_dashboard then coalesce((
+      select jsonb_agg(to_jsonb(g) order by g.claimed_at) from get_golden_today() g
+    ), '[]'::jsonb) else '[]'::jsonb end,
+    'name_shared', case when length(btrim(coalesce(p_link_name, ''))) between 1 and 24
+      then name_shared(p_visitor, p_link_name) else false end,
+    'mastery', case when valid_hub then
+      coalesce((select jsonb_agg(to_jsonb(m) order by m.hub) from get_hub_mastery(p_visitor) m), '[]'::jsonb)
+      else '[]'::jsonb end,
+    'rank', get_rank_profile_v2(p_visitor),
+    'pet_days', coalesce((select jsonb_agg(to_jsonb(pd) order by pd.d) from get_pet_days_v2(p_visitor) pd), '[]'::jsonb),
+    'inbox', coalesce((select jsonb_agg(to_jsonb(i) order by i.at desc) from get_my_inbox_v2(p_visitor) i), '[]'::jsonb),
+    'ideas_new', sh_ideas_new(p_visitor),
+    'shop', get_my_shop(p_visitor))
+    || case when valid_hub then sh_answers_since(p_visitor, p_hub, p_answers_after, p_answers_n)
+       else jsonb_build_object('answers', '[]'::jsonb) end;
+end;
+$$;
+
+revoke all on function public.get_widget_bootstrap_v2(text, text, text, text, boolean, boolean, text, date, text, bigint, bigint) from public;
+grant execute on function public.get_widget_bootstrap_v2(text, text, text, text, boolean, boolean, text, date, text, bigint, bigint) to anon, authenticated;
+
+-- ====================================================================== migration_v108.sql
+-- (applied live on 2026-12-01 at about 21:48 UTC, 3:48 pm Central (nothing read or rewritten, the move waits for 1 am by itself), through the connector in one call as v108_analytics_to_study_hubs_2, from the file at cf6241b)
+-- migration_v108 (2026-12-01): clicks and feature events move to the analytics database, study-hubs-2
+-- (cvqlahxphvexsjrrygjm; its schema is supabase/analytics/, how it fits: vault/reference/analytics-database.md). Sam,
+-- 2026-12-01: "a second supabase like you suggested", analytics only (the sustainability task's package 4). The class's
+-- database keeps everything a page needs to work (answers, XP, crowns, pings, question health); the rows only the admin
+-- page and the lessons audit read (ui_clicks, ui_click_reach and its daily totals, feature_events and feature_daily,
+-- about 50 MB on 2026-12-01) go to a second free database with room for years.
+--
+-- What it does:
+--   1. pg_net (requests from the database that don't make the caller wait) and the class database's key for study-hubs-2,
+--      made here in Vault (analytics_class_db_key) and never read out: its sha256 goes into study-hubs-2's admin_keys as
+--      'class-db', by hand (the reference note says how);
+--   2. record_clicks and record_events send what a page gives them on to study-hubs-2 and keep nothing here. A page that is
+--      new sends them there itself (widget/v3.js, widget/dash.js); these are for a page still cached from before. Question
+--      health (record_qh, and record_analytics's p_qh) stays here: its report reads the answers. Without pg_net (the throwaway
+--      copies the database suites build) they write here as before;
+--   3. a device linked here (visitor_links) is linked there too (link_visitor), so one person counts once there;
+--   4. the old rows move by themselves: sh_analytics_move, every minute (the sh-analytics-move pg_cron job), sends them a
+--      (table, day, hub) at a time to study-hubs-2's import_rows, only between 1:00 and 3:05 am Central (the retention job
+--      runs at 3:23 and rolls old rows into the daily tables), and deletes a batch here only once study-hubs-2 has answered
+--      200 (import_rows takes a batch id once, so one sent twice counts once). When nothing is left it truncates the five
+--      tables (each checked empty first: that gives their space back) and takes its own job off. analytics_moves logs every
+--      batch: `select tbl, count(*), count(done_at), sum(rows) from analytics_moves group by 1`.
+-- The readers here (get_click_summary, get_feature_events, sh_insights' features, sh_data_quality's parts, sh_admin_cache's
+-- clicks and features, sh_retention_run's steps) stay and read the empty tables: the admin page reads study-hubs-2 for them.
+--
+-- Apply it any time (nothing here rewrites a table; the move waits for the night by itself), then put the key's hash on
+-- study-hubs-2 before 1 am. A batch study-hubs-2 refused is tried again, up to 6 times; after a fix,
+-- `update analytics_moves set tries = 0 where done_at is null` sends them again.
+
+-- ====================================================================== 1. pg_net and the key
+do $net$
+begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_net') then
+    create extension if not exists pg_net;
+  end if;
+  if to_regnamespace('vault') is not null then  -- its own step: a query naming vault.secrets is planned whole, even after a false test
+    if not exists (select 1 from vault.secrets where name = 'analytics_class_db_key') then
+      perform vault.create_secret(replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''), 'analytics_class_db_key',
+        'The class database''s key for study-hubs-2 (link_visitor, import_rows): migration_v108. Only its sha256 is ever copied out.');
+    end if;
+  end if;
+end;
+$net$;
+
+-- study-hubs-2's address and its publishable key (public, like this database's: the widget carries the same one). A call
+-- goes out through pg_net, so the caller never waits on it; true when it went (or was lost: analytics never errors, and
+-- once pg_net is in nothing is kept here), false when there is no pg_net (the caller keeps the rows here, as before).
+create or replace function public.sh_analytics_post(p_fn text, p_body jsonb)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if to_regnamespace('net') is null then return false; end if;
+  perform net.http_post(url := 'https://cvqlahxphvexsjrrygjm.supabase.co/rest/v1/rpc/' || p_fn, body := p_body,
+    headers := jsonb_build_object('apikey', 'sb_publishable_R_TUtbycqGxrzI8XG2zu2g_JHkbd85F', 'Content-Type', 'application/json'),
+    timeout_milliseconds := 10000);
+  return true;
+exception when others then return true;
+end;
+$$;
+revoke all on function public.sh_analytics_post(text, jsonb) from public, anon, authenticated;
+
+-- ====================================================================== 2. the writers (migration_v14's, v37's)
+-- what goes on is what the old bodies would have taken (80 clicks, 40 events, each field cut to its length), so a call
+-- can't queue a large request
+create or replace function public.record_clicks(p_hub text, p_visitor text, p_items jsonb)
+returns void language plpgsql security definer set search_path = public as $$
+declare it jsonb; s text; t text; n int; k int := 0;
+begin
+  if p_hub is null or length(p_hub) > 40 or jsonb_typeof(p_items) is distinct from 'array' then return; end if;
+  if sh_analytics_post('record_clicks', jsonb_build_object('p_hub', p_hub,
+       'p_visitor', case when length(p_visitor) between 1 and 80 then p_visitor end,
+       'p_items', (select coalesce(jsonb_agg(jsonb_build_object('s', left(coalesce(e->>'s', ''), 80), 't', left(coalesce(e->>'t', ''), 80),
+                     'n', left(coalesce(e->>'n', '1'), 12)) order by i), '[]'::jsonb)
+                   from jsonb_array_elements(p_items) with ordinality a(e, i) where i <= 80 and jsonb_typeof(e) = 'object'))) then
+    return;
+  end if;
+  for it in select * from jsonb_array_elements(p_items) loop
+    k := k + 1; exit when k > 80;
+    s := left(coalesce(it->>'s', ''), 80);
+    t := left(coalesce(it->>'t', ''), 80);
+    n := least(greatest(coalesce((it->>'n')::int, 1), 1), 50);
+    continue when t = '';
+    insert into ui_clicks (hub, section, target, clicks) values (p_hub, s, t, n)
+      on conflict (day, hub, section, target) do update set clicks = ui_clicks.clicks + excluded.clicks;
+    if p_visitor is not null and length(p_visitor) between 1 and 80 then
+      insert into ui_click_reach (hub, target, visitor_id) values (p_hub, t, p_visitor) on conflict do nothing;
+    end if;
+  end loop;
+exception when others then return;  -- analytics must never surface an error to a student
+end;
+$$;
+
+create or replace function public.record_events(p_hub text, p_visitor text, p_items jsonb)
+returns void language plpgsql security definer set search_path = public as $$
+declare it jsonb; k text; n int; c int := 0;
+begin
+  if p_hub is null or p_hub !~ '^[a-z0-9-]{1,40}$' or p_visitor is null or length(p_visitor) not between 8 and 80
+     or jsonb_typeof(p_items) is distinct from 'array' then return; end if;
+  if sh_analytics_post('record_events', jsonb_build_object('p_hub', p_hub, 'p_visitor', p_visitor,
+       'p_items', (select coalesce(jsonb_agg(jsonb_build_object('k', left(coalesce(e->>'k', ''), 64), 'n', left(coalesce(e->>'n', '1'), 12)) order by i), '[]'::jsonb)
+                   from jsonb_array_elements(p_items) with ordinality a(e, i) where i <= 40 and jsonb_typeof(e) = 'object'))) then
+    return;
+  end if;
+  for it in select * from jsonb_array_elements(p_items) loop
+    c := c + 1; exit when c > 40;
+    k := lower(coalesce(it->>'k', ''));
+    continue when k !~ '^[a-z0-9][a-z0-9:=_.+-]{0,63}$';
+    n := least(greatest(coalesce((it->>'n')::numeric, 1), 1), 3600)::int;  -- seconds of listening come in chunks
+    insert into feature_events (hub, kind, visitor_id, n) values (p_hub, k, p_visitor, n)
+      on conflict (day, hub, kind, visitor_id) do update set n = least(feature_events.n + excluded.n, 1000000);
+  end loop;
+exception when others then return;  -- analytics must never surface an error to a student
+end;
+$$;
+grant execute on function public.record_clicks(text, text, jsonb), public.record_events(text, text, jsonb) to anon, authenticated;
+
+-- ====================================================================== 3. Link my devices
+create or replace function public.sh_analytics_on_link()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare k text;
+begin
+  if new.alias_id is distinct from new.primary_id and to_regnamespace('net') is not null and to_regnamespace('vault') is not null then
+    select s.decrypted_secret into k from vault.decrypted_secrets s where s.name = 'analytics_class_db_key';
+    if k is not null then perform sh_analytics_post('link_visitor', jsonb_build_object('p_key', k, 'p_alias', new.alias_id, 'p_primary', new.primary_id)); end if;
+  end if;
+  return null;
+exception when others then return null;  -- a link never fails because of analytics
+end;
+$$;
+revoke all on function public.sh_analytics_on_link() from public, anon, authenticated;
+drop trigger if exists visitor_links_analytics on public.visitor_links;
+create trigger visitor_links_analytics after insert or update of primary_id on public.visitor_links
+  for each row execute function public.sh_analytics_on_link();
+
+-- ====================================================================== 4. the move
+-- one row a batch: a (table, day, hub), cut into k parts by a hash of each row's key when it has more than 2,000 rows
+create table if not exists public.analytics_moves (
+  id bigserial primary key,
+  tbl text not null,
+  day date not null,
+  hub text not null,
+  k int not null,
+  i int not null,
+  rows int,
+  request_id bigint,
+  sent_at timestamptz,
+  done_at timestamptz,
+  tries int not null default 0,
+  last_error text,
+  created_at timestamptz not null default now()
+);
+create index if not exists analytics_moves_open on public.analytics_moves (tbl, day, hub) where done_at is null;
+alter table public.analytics_moves enable row level security;
+revoke all on public.analytics_moves from public, anon, authenticated;
+
+-- the text each table's rows are cut into parts by (the rest of its primary key)
+create or replace function public.sh_analytics_key(p_tbl text)
+returns text language sql immutable set search_path = public as $$
+  select case p_tbl when 'ui_clicks' then 'section || ''|'' || target' when 'ui_click_reach' then 'target || ''|'' || visitor_id'
+    when 'ui_click_reach_daily' then 'target' when 'feature_events' then 'kind || ''|'' || visitor_id' when 'feature_daily' then 'kind' end
+$$;
+revoke all on function public.sh_analytics_key(text) from public, anon, authenticated;
+
+-- p_max batches sent a run; p_force sends at any hour (the test, tools/release/analytics.js)
+create or replace function public.sh_analytics_move(p_max integer default 12, p_force boolean default false)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  m record; g record; resp record; t text; body jsonb; n int; rid bigint; ck text; left_rows bigint;
+  sent int := 0; done int := 0; failed int := 0; queued int := 0;
+  open_window boolean := p_force or ((now() at time zone 'America/Chicago')::time >= '01:00' and (now() at time zone 'America/Chicago')::time < '03:05');
+  tbls text[] := array['ui_click_reach_daily', 'feature_daily', 'ui_clicks', 'ui_click_reach', 'feature_events'];
+  part text := ' where day = $1 and hub = $2 and ((hashtext(%s)::bigint & 2147483647) %% $3) = $4';
+begin
+  if to_regnamespace('net') is null or to_regnamespace('vault') is null then return jsonb_build_object('skipped', 'no pg_net or Vault here'); end if;
+  if not pg_try_advisory_xact_lock(108108) then return jsonb_build_object('skipped', 'already running'); end if;
+  select s.decrypted_secret into ck from vault.decrypted_secrets s where s.name = 'analytics_class_db_key';
+  if ck is null then return jsonb_build_object('skipped', 'no analytics_class_db_key in Vault'); end if;
+
+  -- 1. study-hubs-2's answers: a 200 deletes the batch here, anything else sends it again
+  for m in select * from analytics_moves where request_id is not null and done_at is null order by id loop
+    select r.status_code, r.error_msg into resp from net._http_response r where r.id = m.request_id;
+    if not found then
+      if m.sent_at < now() - interval '15 minutes' then update analytics_moves set request_id = null, last_error = 'no answer' where id = m.id; failed := failed + 1; end if;
+      continue;
+    end if;
+    if resp.status_code = 200 then
+      execute format('delete from %I' || part, m.tbl, sh_analytics_key(m.tbl)) using m.day, m.hub, m.k, m.i;
+      update analytics_moves set done_at = now() where id = m.id;
+      done := done + 1;
+    else
+      update analytics_moves set request_id = null, last_error = left(coalesce(resp.status_code::text, 'no status') || ' ' || coalesce(resp.error_msg, ''), 300) where id = m.id;
+      failed := failed + 1;
+    end if;
+  end loop;
+
+  if open_window then
+    -- 2. what is still here and in no open batch (rows the retention job put in a daily table after its day went are a new batch)
+    foreach t in array tbls loop
+      for g in execute format('select day, hub, count(*)::int as n from %I x where not exists (select 1 from analytics_moves m
+          where m.tbl = %L and m.day = x.day and m.hub = x.hub and m.done_at is null) group by 1, 2 order by 1, 2', t, t) loop
+        insert into analytics_moves (tbl, day, hub, k, i)
+          select t, g.day, g.hub, ceil(g.n / 2000.0)::int, s from generate_series(0, ceil(g.n / 2000.0)::int - 1) s;
+        queued := queued + 1;
+      end loop;
+    end loop;
+
+    -- 3. send, oldest first, at most 40 waiting for an answer
+    for m in select * from analytics_moves where request_id is null and done_at is null and tries < 6 order by id
+        limit greatest(0, least(p_max, 40 - (select count(*) from analytics_moves where request_id is not null and done_at is null))) loop
+      execute format('select coalesce(jsonb_agg(to_jsonb(x)), ''[]''::jsonb), count(*)::int from %I x' || part, m.tbl, sh_analytics_key(m.tbl))
+        into body, n using m.day, m.hub, m.k, m.i;
+      if n = 0 then update analytics_moves set done_at = now(), rows = 0 where id = m.id; continue; end if;
+      rid := net.http_post(url := 'https://cvqlahxphvexsjrrygjm.supabase.co/rest/v1/rpc/import_rows',
+        body := jsonb_build_object('p_key', ck, 'p_batch', 'mv-' || m.id, 'p_table', m.tbl, 'p_rows', body),
+        headers := jsonb_build_object('apikey', 'sb_publishable_R_TUtbycqGxrzI8XG2zu2g_JHkbd85F', 'Content-Type', 'application/json'),
+        timeout_milliseconds := 30000);
+      update analytics_moves set request_id = rid, sent_at = now(), rows = n, tries = tries + 1 where id = m.id;
+      sent := sent + 1;
+    end loop;
+
+    -- 4. nothing left: give the space back and stop
+    if not exists (select 1 from analytics_moves where done_at is null) then
+      begin  -- its own step: a lock it can't get waits for the next run without undoing this one's deletes
+        perform set_config('lock_timeout', '3000', true);
+        lock table ui_clicks, ui_click_reach, ui_click_reach_daily, feature_events, feature_daily in access exclusive mode;
+        select (select count(*) from ui_clicks) + (select count(*) from ui_click_reach) + (select count(*) from ui_click_reach_daily)
+          + (select count(*) from feature_events) + (select count(*) from feature_daily) into left_rows;
+        if left_rows = 0 then
+          truncate ui_clicks, ui_click_reach, ui_click_reach_daily, feature_events, feature_daily;
+          if to_regnamespace('cron') is not null then perform cron.unschedule(jobid) from cron.job where jobname = 'sh-analytics-move'; end if;
+          return jsonb_build_object('finished', true, 'batches', (select count(*) from analytics_moves), 'rows', (select coalesce(sum(rows), 0) from analytics_moves));
+        end if;
+      exception when lock_not_available then null;
+      end;
+    end if;
+  end if;
+  return jsonb_build_object('window', open_window, 'answered', done, 'failed', failed, 'queued', queued, 'sent', sent,
+    'open', (select count(*) from analytics_moves where done_at is null));
+end;
+$$;
+revoke all on function public.sh_analytics_move(integer, boolean) from public, anon, authenticated;
+
+do $cron$
+begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron') and to_regnamespace('net') is not null then
+    create extension if not exists pg_cron;
+    perform cron.unschedule(jobid) from cron.job where jobname = 'sh-analytics-move';
+    perform cron.schedule('sh-analytics-move', '* * * * *', 'set statement_timeout = ''60s''; select public.sh_analytics_move()');
+  end if;
+end;
+$cron$;
+
+-- ====================================================================== migration_v109.sql
+-- (applied live on 2026-12-03 at about 12:50 UTC, 6:50 am Central (two pg_cron jobs, nothing read or rewritten), through the connector in one call as v109_timmy_off_during_mocks)
+-- migration_v109 (2026-12-03): Ask Timmy is off while Review of Systems is closed for a mock board. Sam, 2026-12-03, asked
+-- whether Mock Board 2 should be closed too and whether the dashboard's Ask Timmy should be off from 8 to noon: "Yea to both".
+-- The hub's page closes itself (SH_HUB.closed in hubs/review-of-systems/index.html, widget/hub.js); Timmy's switch is here
+-- (timmy_config.enabled, migration_v55: off, the chat everywhere says he's napping). Two pg_cron jobs turn it off at 8:00 am
+-- and back on at noon Central (14:00 and 18:00 UTC: cron runs in GMT; Central is UTC-6 in December) on Thu Dec 3 and Thu
+-- Dec 10, 2026. A cron line can't name a year, so each job also checks the date itself and does nothing on any other day.
+-- The noon job turns Timmy on even if he was switched off by hand that morning.
+-- After Dec 10, take both off (the inbox line): select cron.unschedule('sh-timmy-mock-off'); select cron.unschedule('sh-timmy-mock-on');
+do $cron$
+begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron') then
+    begin
+      create extension if not exists pg_cron;
+      perform cron.unschedule(jobid) from cron.job where jobname in ('sh-timmy-mock-off', 'sh-timmy-mock-on');
+      perform cron.schedule('sh-timmy-mock-off', '0 14 3,10 12 *',
+        $c$update public.timmy_config set enabled = false, updated_at = now() where id and (now() at time zone 'America/Chicago')::date in ('2026-12-03', '2026-12-10')$c$);
+      perform cron.schedule('sh-timmy-mock-on', '0 18 3,10 12 *',
+        $c$update public.timmy_config set enabled = true, updated_at = now() where id and (now() at time zone 'America/Chicago')::date in ('2026-12-03', '2026-12-10')$c$);
+    exception when others then
+      raise notice 'pg_cron not set up (%): Timmy stays as he is during the mocks', sqlerrm;
+    end;
+  end if;
+end;
+$cron$;

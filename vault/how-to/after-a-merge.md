@@ -16,6 +16,9 @@ job is to put the right files in its PR and, after the merge, read the workflow'
 | changes `supabase/functions/timmy/` (the About page changes `site.json`) | deploys Ask Timmy (`node tools/timmy/deploy.mjs`), then, when its code changed (`core.js`, `index.ts`), asks it one real question on the live hub with the soonest exam and fails on a nap ([ask-timmy](../reference/ask-timmy.md), step 4); when only `site.json` changed, a free check that calls no model (since 2026-11-18: a real question cost about $0.60 every time) | nothing more |
 | changes a hub's Timmy Time episode (`podcast` in `content/core.json`: a new id or length) | registers it (`admin_set_podcast_episode`), so listening earns XP | nothing more |
 | changes `hubs.js` | sets the server's closed check-ins (`exam_checkins_closed`, `migration_v86.sql`) to every exam with `checkinClosed: true` there, so a closed check-in can't be sent and a reopened one can (`--only checkins` runs it by hand) | nothing more: closing or reopening a check-in is only `checkinClosed` in `hubs.js` |
+| changes `hubs.js` | writes each live hub's exams' eves into `eve_bosses` (migration_v97, the exam-eve boss: [game-server](../reference/game-server.md)): new eves go in, a moved exam moves its eve, a removed one comes out; a boss that has started or ended is left alone (`--only eves` runs it by hand) | nothing more: an exam's `eveBoss: false` skips its eve, `eveBoss: <hp>` sets its HP |
+| deletes a hub's page (`hubs/<hub>/index.html`) | records the day in `hubs_down` (migration_v95: that night the retention job rolls the hub's question health into daily totals) and deletes that hub's "Good question?" thumbs (`question_feedback`; Sam, 2026-11-21: "Delete with the hub"; 2026-11-22, [analytics-retention](../reference/analytics-retention.md)) | nothing more: taking the page down is the signal |
+| adds a hub's page (`hubs/<hub>/index.html`: a new hub, or one brought back) | deletes its `hubs_down` row, if it has one, so its rows are kept as a live hub's | nothing |
 | changes any site file | waits until GitHub Pages serves it (up to 15 minutes), then runs `node tools/release/postcheck.js` on it | nothing more |
 | adds a file to `tools/data-fixes/` | runs it once on the live database, after the pages are live | the fix, **safe to run twice** (a recount, not an increment), its header saying why |
 | adds a line to `tools/after-merge/changelog.txt` | `log_changelog` for that hub (the dashboard's "Updated" label) | `<hub> \| <one student-facing sentence>` when students would notice the change |
@@ -64,6 +67,14 @@ so one that canceled a waiting push run leaves it to the next push's run.
   at the merge, whatever the hour, so it stays small.
 - It doesn't decide whether a data fix is right: that's the PR's review, like any change. A fix that writes to the
   class's data is reviewed in its PR and runs once, after the merge.
+- **A changed answer key restarts that question's picks before any data fix runs** (2026-11-24, [BUG-200](../release/bug-log.md)).
+  The keys step comes first, and the key loader (`admin_load_question_keys`) moves a question's picks to
+  `question_choices_past` when its choices' version changes, a fingerprint of its choices *and its key*
+  (`choiceVersion()` in `tools/xp/keys.js`). So a fix that recounts a key change from `question_choices` finds nothing
+  there: Review of Systems' 52 fixed keys read 0% right for a few minutes, until
+  `tools/data-fixes/2026-11-24-review-of-systems-picks.sql` moved the picks back. When only the key moved (the same choices
+  in the same places), the fix moves that load's picks back first, as that file does. Test a data fix on a throwaway copy
+  in the order After merge runs it: load the old keys, add picks, load the new keys, then the fix.
 
 Related: [ship-a-change](ship-a-change.md) · [build-a-hub](build-a-hub.md) · [ask-timmy](../reference/ask-timmy.md) ·
 [secrets](../rules/secrets.md) · [roll-back-a-release](roll-back-a-release.md)
