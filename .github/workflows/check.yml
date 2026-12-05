@@ -60,6 +60,9 @@ jobs:
       - name: Boards plan logic
         if: ${{ !cancelled() }}
         run: node tools/ci/boards-plan.test.js
+      - name: Boards tools (the checker's batches and verdicts, the item review sheets, the task helper; no model is called)
+        if: ${{ !cancelled() }}
+        run: node tools/ci/boards-checker-test.js && node tools/ci/item-sheet-fixture.js && node --test tools/boards/task.test.mjs
       - name: Public-repo check (no secrets, course material or data files)
         if: ${{ !cancelled() }}
         run: node tools/release/secrets.js
