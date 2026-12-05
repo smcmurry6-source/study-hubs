@@ -197,7 +197,7 @@ handover page.
 ## The launch: all 19 units and Chairside at once (each step one PR or more)
 
 1. [x] Sam's answers recorded, and the `"itemStyle": "inbde"` check on `main` (this note's second PR).
-2. [ ] `main` into `claude/boards-hub`, with the boards side: T-08's levels and `"hy": false`, T-09's `home.when` out,
+2. [x] `main` into `claude/boards-hub`, with the boards side (#618): T-08's levels and `"hy": false`, T-09's `home.when` out,
    `"itemStyle": "inbde"` and the new exam note in the converter, `docs/boards/` brought up to date (`DECISIONS.md`,
    `NEXT.md`, `PLAN_V2.md`'s pipeline, `BUILD_SPEC.md` 4.3's level shares and 8.3's single launch, the briefs T-08 to
    T-11 and T-13 marked done, briefs T-18 to T-21), the ADA topics map in `docs/boards/research/`, and PR #70's title
@@ -225,18 +225,18 @@ After launch: the recovery code and the handover page (the site evaluation), the
 ## Done when
 
 - [x] Sam answers the questions below (2026-12-05; question 7 dropped with the single launch).
-- [ ] The exam window: `config.EXAM_NOTE`, the hub note, `DECISIONS.md` and the storage plan's page-down date say
-      August to October 2028 (finding 1).
+- [x] The exam window: `config.EXAM_NOTE`, the hub note, `DECISIONS.md` and the storage plan's page-down date say
+      August to October 2028 (finding 1; #617, #618).
 - [ ] ADEX wording out of PR #70's title, the engine task's Goal and #91's items; the fact records' `exam` tags dropped as
       they're next edited (finding 2).
 - [x] The format rule for boards decided and in `tools/ci/smoke.js` and the rule notes (finding 3; `"itemStyle": "inbde"`,
       2026-12-05).
 - [ ] A share of reasoning-level items set in `BUILD_SPEC.md` 4.3 and the lint, and #91 meets it (finding 4).
 - [ ] An image record format and the first openly licensed radiographs before opath and rad (finding 6).
-- [ ] `BUILD_SPEC.md` 8.3 rewritten for the single launch (findings 7-9).
-- [ ] The pipeline decided and written into `PLAN_V2.md` and `NEXT.md` (finding 11).
-- [ ] The ADA topics table in `docs/boards/research/` on the branch, each topic with its unit, CC and primary source to
-      read (finding 13).
+- [x] `BUILD_SPEC.md` 8.3 rewritten for the single launch (findings 7-9; #618).
+- [x] The pipeline decided and written into `PLAN_V2.md` and `NEXT.md` (finding 11; #618).
+- [x] The ADA topics table in `docs/boards/research/` on the branch, each topic with its unit, CC and primary source to
+      read (finding 13; #618).
 - [ ] The launch steps above, each in its own PR; the hub live with all 19 units and Chairside.
 - [ ] A backup before launch and a recovery code soon after (findings 15, 16): the site evaluation's boxes.
 - [ ] The not-affiliated line on the About page and the hub's Home (finding 17), and a handover page (finding 18).
@@ -266,5 +266,8 @@ After launch: the recovery code and the handover page (the site evaluation), the
   note (this note's second PR).
 - 2026-12-05, later: Sam: "merge, and push the boards work to a second branch. launch all 19 at once with chairside".
   The launch above rewritten for one release with everything (same PR, before its merge).
+- 2026-12-05: #617 merged; #618 (step 2) merged into `claude/boards-hub` under Sam's new standing OK ("Standing merge is
+  good"); PR #70 renamed without ADEX. Left on this note: ADEX out of #91's items and the level shares met (T-20), the
+  image record's first licensed images, steps 3-12.
 
 ## Outcome
