@@ -201,7 +201,7 @@ database backup, a recovery code, the not-affiliated line and a handover page.
    (quote check and a verifier pass), #110, #111, #94, #98 and #99.
 4. [ ] medcx (#91, T-06): reasoning-level rewrites to the shares above, the leftover `exam` fields out, stage 4b (two
    fresh checker passes on every changed item), `checked` set. The 20 verified benchmark items move into their units with
-   new ids if they still pass.
+   their ids (T-06 reserved them); their case `c-perio-0001` becomes `c-perio-0010`, since #87's blueprint uses `0001`.
 5. [ ] pharm items (T-18): 60 items, about 27 in 7 cases, from the merged blueprint, through stages 3 to 5 and 4b.
 6. [ ] perio items (T-19): 60 items, about 30 in 8 cases, from #87's blueprint, the same way.
 7. [ ] Sam's spot check: 10 random items a unit, from the review sheets (#94).
