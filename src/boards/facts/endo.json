@@ -1551,7 +1551,7 @@
    "id": "EN-72",
    "status": "verified",
    "risk": "medium",
-   "claim": "Working length is the distance from a coronal reference point to the point where canal preparation and obturation should end. It is usually set at or near the apical constriction, about 0.5 to 1.0 mm from the anatomical apex, and an electronic apex locator is used with verifying radiographs.",
+   "claim": "Working length is the measurement from a coronal reference point to where canal preparation and obturation are meant to end. AAE's Treatment Standards summary gives the ideal apical termination as 0.5 to 1.0 mm from the anatomical apex, a distance it says was established empirically, and recommends an electronic apex locator used with verifying radiographs. A 2025 imaging review describes measuring to the apical constriction with an electronic apex locator, and says a working length radiograph may not be required when consistent readings are obtained.",
    "conditions": "The definition is the AAE glossary's, repeated in a 2010 study on extracted teeth (a small laboratory-type study, not a guideline; its own findings are not needed here). The 0.5 to 1.0 mm figure is from the AAE Treatment Standards executive summary (2019), which says it was established empirically, and the apical constriction is not found reliably on a radiograph (2010 study; imaging review 2025). The apical constriction is not the radiographic apex; with open apices or resorption it may be lost, so a radiograph is used. Do not key a single millimeter distance as exact.",
    "cites": [
     {
@@ -1575,7 +1575,7 @@
    ],
    "topic": "endo-access-anatomy",
    "recorded": "2026-10-13",
-   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source. 2026-12-06: facts round 2 re-check, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-73",
@@ -1831,7 +1831,7 @@
    "id": "EN-86",
    "status": "verified",
    "risk": "medium",
-   "claim": "AAE lists missed canals, with incomplete treatment, poor obturation and coronal leakage, among the common causes of root canal failure that can be corrected with retreatment.",
+   "claim": "AAE's Treatment Standards summary names incomplete treatment, missed canals, poor obturation and coronal leakage as frequent reasons a root canal treatment fails, and says retreatment can correct them.",
    "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. Do not key why a missed canal causes failure (retained tissue or infection) or how common it is from this record.",
    "cites": [
     {
@@ -1845,13 +1845,13 @@
    ],
    "topic": "endo-procedural-errors",
    "recorded": "2026-10-13",
-   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source. 2026-12-06: facts round 2 re-check, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-87",
    "status": "verified",
    "risk": "medium",
-   "claim": "AAE says procedural errors that nonsurgical retreatment cannot correct, such as perforation, apical transportation, ledging, loss of length or removal of separated instruments, are best treated surgically by an endodontic specialist; for complex retreatment, referral is preferred over extraction.",
+   "claim": "AAE says that when procedural errors such as perforation, apical transportation, ledging, loss of length or removal of separated instruments cannot be corrected by nonsurgical retreatment, surgery by an endodontic specialist is the best approach; for complex retreatment, referral to a specialist is preferred over extraction.",
    "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. Do not key that every ledge or transportation needs referral, or how these errors affect cleaning and sealing. The canal-preparation standard only says to avoid such mishaps.",
    "cites": [
     {
@@ -1865,14 +1865,14 @@
    ],
    "topic": "endo-procedural-errors",
    "recorded": "2026-10-13",
-   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source. 2026-12-06: facts round 2 re-check, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-88",
-   "status": "partial",
+   "status": "verified",
    "risk": "medium",
-   "claim": "AAE lists removal of separated instruments among procedural errors that, when nonsurgical retreatment cannot correct them, are best treated surgically by an endodontic specialist; the summary does not call such a tooth hopeless.",
-   "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. The original claim (management factors: infection, anatomy, fragment location, bypass or removal risk, prognosis) is not supported by anything read: do not key those factors or any 'not hopeless' rule. Key only the specialist-surgery statement.",
+   "claim": "AAE lists removal of separated instruments among the procedural errors that, if nonsurgical retreatment cannot correct them, call for surgical treatment by an endodontic specialist as the best approach.",
+   "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. The summary says nothing about management factors (infection, anatomy, fragment location, bypass or removal risk, prognosis): do not key those factors or any 'not hopeless' rule. Key only the specialist-surgery statement.",
    "cites": [
     {
      "src": "aae-treatment-standards-summary-2019",
@@ -1885,7 +1885,7 @@
    ],
    "topic": "endo-procedural-errors",
    "recorded": "2026-10-13",
-   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source. 2026-12-06: facts round 2 re-check, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-89",
@@ -1910,8 +1910,8 @@
    "id": "EN-90",
    "status": "verified",
    "risk": "medium",
-   "claim": "After root canal treatment the dentist assesses healing with clinical measures (signs and symptoms, test results, clinical findings) and radiographic measures (evidence of pathosis, bone regeneration, procedural errors, coronal leakage), and recognizes when referral for retreatment or surgery is indicated. European guidelines, as summarized in a 2025 review, call for an intraoral radiograph each year until periapical healing is complete, or up to four years where lesions persist.",
-   "conditions": "The white paper (2017) lists competencies and what the dentist must understand, not a follow-up protocol. The yearly radiograph schedule is a European (ESE) recommendation reported in a 2025 review: US practice may differ, so do not key the schedule. Do not key sinus tract, percussion, palpation or function as the AAE's required follow-up items.",
+   "claim": "After root canal treatment the dentist assesses healing with clinical measures (signs and symptoms, test results, clinical findings) and radiographic measures (evidence of pathosis, bone regeneration, procedural errors, coronal leakage), and recognizes when referral for retreatment or surgery is indicated. European guidelines, as summarized in a 2025 review, call for an intraoral radiograph each year until periapical healing is complete, or up to four years where persistent lesions are considered associated with post-treatment disease.",
+   "conditions": "The white paper (2017) lists competencies and what the dentist must understand, not a follow-up protocol. The yearly radiograph schedule is a European (ESE) recommendation reported in a 2025 review; the guideline it cites is the ESE's 2006 quality guidelines, so it is European and old: US practice may differ, so do not key the schedule. Do not key sinus tract, percussion, palpation or function as the AAE's required follow-up items.",
    "cites": [
     {
      "src": "aae-competency-2017",
@@ -1934,7 +1934,7 @@
    ],
    "topic": "endo-outcomes",
    "recorded": "2026-10-13",
-   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source. 2026-12-06: facts round 2 re-check, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-91",
