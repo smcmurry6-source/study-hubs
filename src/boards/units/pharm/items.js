@@ -20,6 +20,10 @@ const HY = {
   nsaidPreg: 'The NSAID risk changes around 20 and 30 weeks of gestation.',
 };
 
+const CHECKED_ON = '2026-12-06';
+const BY2 = 'claude-sonnet subagent x2 (same family as writer)';
+const BY1 = 'claude-sonnet subagent x1 (same family as writer; not high-risk)';
+
 const items = [
 // ======================================================================================= case c-pharm-0001
 { ...base, id: 'b-pharm-0101', case: 'c-pharm-0001',
@@ -34,7 +38,8 @@ const items = [
     'The interaction runs the other way: fluconazole raises the prothrombin time and INR; it does not lower them.'],
   cue: 'Fluconazole or metronidazole + warfarin = INR up. Check it before you cut.',
   refs: ['DI-2', 'DI-1'], cc: 'CC26', cc2: ['CC8'], cog: 2, diff: 2,
-  concept: 'warfarin-antimicrobial-interactions', sec: 'pharm-interactions', phase: 'plan' },
+  concept: 'warfarin-antimicrobial-interactions', sec: 'pharm-interactions', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 3 } },
 
 { ...base, id: 'b-pharm-0102', case: 'c-pharm-0001',
   stem: 'Which analgesic plan best fits her history for the pain until her treatment?',
@@ -48,7 +53,8 @@ const items = [
     'When an NSAID cannot be used, the ADA guideline turns to acetaminophen alone at full dose, not to an opioid combination.'],
   cue: 'Warfarin or chronic kidney disease: skip the routine NSAID. Acetaminophen alone is the choice.',
   refs: ['CKD-3', 'RX-2', 'RX-7', 'DI-2'], cc: 'CC27', cc2: ['CC8'], cog: 3, diff: 2, hy: HY.kidneyLiver,
-  concept: 'analgesia-in-kidney-and-liver-disease', sec: 'pharm-analgesics', phase: 'plan' },
+  concept: 'analgesia-in-kidney-and-liver-disease', sec: 'pharm-analgesics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 4 } },
 
 { ...base, id: 'b-pharm-0103', case: 'c-pharm-0001',
   stem: 'Following the 2019 ADA guideline on antibiotics for dental pain and swelling, which plan for her infection is most appropriate today?',
@@ -62,7 +68,8 @@ const items = [
     'An antibiotic does not replace definitive conservative treatment (drainage, pulpectomy or root canal treatment); it only bridges the wait for it.'],
   cue: 'Localized abscess: an antibiotic only as a bridge when definitive care cannot be done now.',
   refs: ['AB-3', 'AB-7', 'AB-4'], cc: 'CC26', cc2: ['CC20'], cog: 3, diff: 3, hy: HY.abscess,
-  concept: 'apical-abscess-antibiotic-regimens', sec: 'pharm-antibiotics', phase: 'plan' },
+  concept: 'apical-abscess-antibiotic-regimens', sec: 'pharm-antibiotics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 3 } },
 
 { ...base, id: 'b-pharm-0104', case: 'c-pharm-0001',
   stem: 'Under the 2019 ADA guideline, which antibiotic regimen fits her allergy history?',
@@ -76,7 +83,8 @@ const items = [
     'Correct. After hives with a penicillin, the ADA guideline lists clindamycin 300 mg four times a day for 3-7 days, or azithromycin.'],
   cue: 'Hives, angioedema or anaphylaxis with a penicillin: no cephalexin. Azithromycin or clindamycin.',
   refs: ['AB-5', 'AB-6', 'DI-1'], cc: 'CC26', cog: 2, diff: 2,
-  concept: 'penicillin-allergy-antibiotic-alternatives', sec: 'pharm-antibiotics', phase: 'plan' },
+  concept: 'penicillin-allergy-antibiotic-alternatives', sec: 'pharm-antibiotics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 // ======================================================================================= case c-pharm-0002
 { ...base, id: 'b-pharm-0105', case: 'c-pharm-0002',
@@ -91,7 +99,8 @@ const items = [
     'Correct. The AHA regimen is one dose, 30 to 60 minutes before the procedure.'],
   cue: 'Prophylaxis = one dose, 30-60 minutes before.',
   refs: ['IE-5'], cc: 'CC26', cc2: ['CC8'], cog: 2, diff: 1, hy: HY.ahaRegimen,
-  concept: 'aha-prophylaxis-regimen-and-timing', sec: 'pharm-prophylaxis', phase: 'prev' },
+  concept: 'aha-prophylaxis-regimen-and-timing', sec: 'pharm-prophylaxis', phase: 'prev',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0106', case: 'c-pharm-0002',
   stem: 'Which oral prophylaxis regimen is most appropriate for her?',
@@ -104,7 +113,8 @@ const items = [
     'Her reaction to amoxicillin calls for one of the allergy alternatives rather than amoxicillin itself.'],
   cue: 'Rash only (no hives, swelling or anaphylaxis): cephalexin 2 g is allowed. Clindamycin is out for endocarditis prophylaxis.',
   refs: ['IE-5', 'IE-6', 'IE-7', 'PG-4', 'PG-7'], cc: 'CC26', cc2: ['CC8'], cog: 3, diff: 2, hy: HY.ahaAllergy,
-  concept: 'prophylaxis-penicillin-allergy-options', sec: 'pharm-prophylaxis', phase: 'prev' },
+  concept: 'prophylaxis-penicillin-allergy-options', sec: 'pharm-prophylaxis', phase: 'prev',
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 { ...base, id: 'b-pharm-0107', case: 'c-pharm-0002',
   stem: 'Lidocaine with epinephrine is planned for the scaling and root planing. Which precaution does her propranolol call for?',
@@ -118,7 +128,8 @@ const items = [
     'Propranolol is nonselective, the kind of beta-blocker the dental anesthetic labels warn about.'],
   cue: 'Propranolol + epinephrine: pressure up, pulse down. Less epinephrine, watch the vitals.',
   refs: ['VC-3', 'PG-4'], cc: 'CC26', cc2: ['CC19'], cog: 2, diff: 2,
-  concept: 'vasoconstrictor-drug-interactions', sec: 'pharm-drugs-change-care', phase: 'plan' },
+  concept: 'vasoconstrictor-drug-interactions', sec: 'pharm-drugs-change-care', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0108', case: 'c-pharm-0002',
   stem: 'At 34 weeks, she returns with throbbing pain and swelling from an abscessed molar. Which plan is most appropriate?',
@@ -132,7 +143,8 @@ const items = [
     'Dental radiographs are safe at any stage of pregnancy, so the tooth can be assessed properly now.'],
   cue: 'Pregnant with a dental emergency: treat it now. Anesthesia and radiographs are safe.',
   refs: ['PG-1', 'PG-5'], cc: 'CC25', cc2: ['CC8'], cog: 2, diff: 1,
-  concept: 'dental-care-and-medicine-safety-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan' },
+  concept: 'dental-care-and-medicine-safety-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 // ======================================================================================= case c-pharm-0003
 { ...base, id: 'b-pharm-0109', case: 'c-pharm-0003',
@@ -147,7 +159,8 @@ const items = [
     'Acetaminophen alone at full dose is the guideline\'s choice when an NSAID is contraindicated; nothing rules one out for him.'],
   cue: 'Toothache: NSAID +/- acetaminophen first. The opioid waits until that fails.',
   refs: ['RX-1', 'RX-2'], cc: 'CC27', cog: 2, diff: 2, hy: HY.firstLine,
-  concept: 'ada-first-line-acute-dental-pain', sec: 'pharm-analgesics', phase: 'plan' },
+  concept: 'ada-first-line-acute-dental-pain', sec: 'pharm-analgesics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 3 } },
 
 { ...base, id: 'b-pharm-0110', case: 'c-pharm-0003',
   stem: 'If tooth 30 comes out by a simple (nonsurgical) extraction, which postoperative opioid plan does the 2024 ADA guideline recommend?',
@@ -161,7 +174,8 @@ const items = [
     'Correct. For simple extractions the ADA panel recommends against opioids; nonopioid analgesics are used.'],
   cue: 'Simple extraction: no opioid. Surgical extraction or toothache: only if first-line fails, 3 days or less.',
   refs: ['RX-3', 'OPI-1'], cc: 'CC27', cog: 2, diff: 2, hy: HY.opioidReserve,
-  concept: 'acute-dental-opioid-reserve-and-duration', sec: 'pharm-opioids', phase: 'plan' },
+  concept: 'acute-dental-opioid-reserve-and-duration', sec: 'pharm-opioids', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0111', case: 'c-pharm-0003',
   stem: 'Under the CDC 2022 guideline and the opioid labels, which statement about his taking hydrocodone with clonazepam is accurate?',
@@ -175,7 +189,8 @@ const items = [
     'Correct. The boxed warning reserves an opioid plus a benzodiazepine for patients without adequate alternatives, because of profound sedation and respiratory depression.'],
   cue: 'Opioid + benzodiazepine (+ COPD): only when there is no adequate alternative.',
   refs: ['OPI-6', 'RES-12', 'OPI-7'], cc: 'CC27', cc2: ['CC8'], cog: 2, diff: 2,
-  concept: 'opioid-and-cns-depressant-risk', sec: 'pharm-opioids', phase: 'plan' },
+  concept: 'opioid-and-cns-depressant-risk', sec: 'pharm-opioids', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 { ...base, id: 'b-pharm-0112', case: 'c-pharm-0003',
   stem: 'Which problem does the clarithromycin started this morning create with his other medicines?',
@@ -189,7 +204,8 @@ const items = [
     'A disulfiram-like reaction with alcohol is metronidazole\'s warning, not clarithromycin\'s.'],
   cue: 'Clarithromycin + simvastatin or lovastatin = contraindicated (rhabdomyolysis).',
   refs: ['PK-1', 'DI-3', 'PK-2', 'DI-1'], cc: 'CC26', cc2: ['CC8'], cog: 3, diff: 2, hy: HY.cyp3a,
-  concept: 'cyp3a-inhibitor-substrate-interactions', sec: 'pharm-interactions', phase: 'plan' },
+  concept: 'cyp3a-inhibitor-substrate-interactions', sec: 'pharm-interactions', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0113', case: 'c-pharm-0003', fixed: true,
   stem: 'Using the CDC 2022 conversion factors, what is his current opioid dose in morphine milligram equivalents (MME) a day?',
@@ -202,7 +218,8 @@ const items = [
     'This uses oxycodone\'s factor (1.5); hydrocodone\'s factor is 1.0.'],
   cue: 'MME/day = mg per dose x doses per day x factor (hydrocodone 1.0).',
   refs: ['OPI-7'], cc: 'CC27', cog: 1, diff: 2,
-  concept: 'mme-calculation', sec: 'pharm-opioids', phase: 'plan' },
+  concept: 'mme-calculation', sec: 'pharm-opioids', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 // ======================================================================================= case c-pharm-0004
 { ...base, id: 'b-pharm-0114', case: 'c-pharm-0004',
@@ -217,7 +234,8 @@ const items = [
     'A failing bridge antibiotic is escalated, not stopped: the guideline adds metronidazole or switches to amoxicillin/clavulanate, and stops only 24 hours after symptoms fully resolve.'],
   cue: 'Amoxicillin not working: add metronidazole or switch to amoxicillin/clavulanate. Stop 24 h after full resolution.',
   refs: ['AB-6', 'AB-3', 'AB-5'], cc: 'CC26', cc2: ['CC20'], cog: 3, diff: 2,
-  concept: 'antibiotic-reassessment-and-stop-timing', sec: 'pharm-antibiotics', phase: 'fu' },
+  concept: 'antibiotic-reassessment-and-stop-timing', sec: 'pharm-antibiotics', phase: 'fu',
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 { ...base, id: 'b-pharm-0115', case: 'c-pharm-0004',
   stem: 'Which analgesic is most appropriate for her toothache until her root canal treatment?',
@@ -230,7 +248,8 @@ const items = [
     'Correct. Acetaminophen usually does not cause bronchoconstriction in aspirin-sensitive patients (about 7% cross-sensitivity).'],
   cue: 'Aspirin-triggered wheeze or hives: no NSAIDs, COX-2 included. Acetaminophen.',
   refs: ['RES-4', 'RES-5'], cc: 'CC27', cc2: ['CC8'], cog: 2, diff: 2,
-  concept: 'nsaid-sensitivity-and-asthma', sec: 'pharm-analgesics', phase: 'plan' },
+  concept: 'nsaid-sensitivity-and-asthma', sec: 'pharm-analgesics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 { ...base, id: 'b-pharm-0116', case: 'c-pharm-0004',
   stem: 'Which plan for the white patches is most appropriate?',
@@ -244,7 +263,8 @@ const items = [
     'Valacyclovir is an antiviral for herpes lesions; patches that rub off to a red base are candidiasis, which needs an antifungal.'],
   cue: 'Inhaler thrush: treat with an antifungal, keep the inhaler, rinse and spit.',
   refs: ['RES-6', 'AF-1', 'AV-1'], cc: 'CC25', cc2: ['CC23'], cog: 2, diff: 1,
-  concept: 'inhaled-steroid-related-candidiasis', sec: 'pharm-antifungal-antiviral', phase: 'tx' },
+  concept: 'inhaled-steroid-related-candidiasis', sec: 'pharm-antifungal-antiviral', phase: 'tx',
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 { ...base, id: 'b-pharm-0117', case: 'c-pharm-0004',
   stem: 'Which of her medicines is the most likely cause of her dry mouth?',
@@ -257,7 +277,8 @@ const items = [
     'Correct. Oxybutynin is a urologic drug, one of the classes linked to dry mouth in older adults.'],
   cue: 'Dry mouth in an older adult: look for urologic drugs, antidepressants and psycholeptics.',
   refs: ['XE-1'], cc: 'CC25', cc2: ['CC8'], cog: 2, diff: 1,
-  concept: 'drug-associated-dry-mouth', sec: 'pharm-oral-effects', phase: 'dx' },
+  concept: 'drug-associated-dry-mouth', sec: 'pharm-oral-effects', phase: 'dx',
+  checked: { on: CHECKED_ON, by: BY1, round: 1 } },
 
 // ======================================================================================= case c-pharm-0005
 { ...base, id: 'b-pharm-0118', case: 'c-pharm-0005',
@@ -272,7 +293,8 @@ const items = [
     'Fluconazole raises the INR in patients taking warfarin; he does not take warfarin.'],
   cue: 'Azole + cyclosporine or tacrolimus: levels up. Tell the transplant team.',
   refs: ['TX-5', 'PK-1', 'DI-2'], cc: 'CC26', cc2: ['CC8'], cog: 2, diff: 2, hy: HY.cyp3a,
-  concept: 'cyp3a-inhibitor-substrate-interactions', sec: 'pharm-interactions', phase: 'plan' },
+  concept: 'cyp3a-inhibitor-substrate-interactions', sec: 'pharm-interactions', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0119', case: 'c-pharm-0005',
   stem: 'He asks whether he can take ibuprofen after the extraction. Which concern does his cyclosporine raise?',
@@ -286,7 +308,8 @@ const items = [
     'Drug-influenced gingival enlargement is linked to cyclosporine, calcium channel blockers and antiseizure drugs, not to NSAIDs.'],
   cue: 'Cyclosporine + NSAID = two kidney stressors. Watch the creatinine.',
   refs: ['TX-6', 'GE-1'], cc: 'CC26', cc2: ['CC8'], cog: 3, diff: 2, hy: HY.cni,
-  concept: 'calcineurin-inhibitor-dental-drug-interactions', sec: 'pharm-drugs-change-care', phase: 'plan' },
+  concept: 'calcineurin-inhibitor-dental-drug-interactions', sec: 'pharm-drugs-change-care', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0120', case: 'c-pharm-0005',
   stem: 'Following the 2024 Endocrine Society guideline, which glucocorticoid plan fits the day of his extraction under local anesthesia?',
@@ -300,7 +323,8 @@ const items = [
     'The extra dose is given before the procedure, not held back as a rescue for symptoms.'],
   cue: 'Local anesthesia = minor stress: prednisone under 10 mg goes to 10 mg, 1 hour before.',
   refs: ['END-11'], cc: 'CC26', cc2: ['CC8'], cog: 2, diff: 3,
-  concept: 'glucocorticoid-adrenal-risk-and-dental-stress', sec: 'pharm-drugs-change-care', phase: 'plan' },
+  concept: 'glucocorticoid-adrenal-risk-and-dental-stress', sec: 'pharm-drugs-change-care', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0121', case: 'c-pharm-0005',
   stem: 'If an opioid were considered for severe pain after the extraction, which of his medicines would call for particular caution?',
@@ -313,7 +337,8 @@ const items = [
     'Cyclosporine is an immunosuppressant, not a central nervous system depressant.'],
   cue: 'Before any opioid, find the benzodiazepine, even an "as needed" one.',
   refs: ['OPI-6'], cc: 'CC27', cc2: ['CC8'], cog: 2, diff: 1,
-  concept: 'opioid-and-cns-depressant-risk', sec: 'pharm-opioids', phase: 'plan' },
+  concept: 'opioid-and-cns-depressant-risk', sec: 'pharm-opioids', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 // ======================================================================================= case c-pharm-0006
 { ...base, id: 'b-pharm-0122', case: 'c-pharm-0006',
@@ -328,7 +353,8 @@ const items = [
     'Correct. After joint-replacement complications, prophylaxis is considered only after consulting the patient and the orthopedic surgeon.'],
   cue: 'Joint replacement: no routine prophylaxis. Past complications: decide with the patient and the surgeon.',
   refs: ['PJ-1', 'PJ-2', 'PJ-3'], cc: 'CC26', cc2: ['CC8'], cog: 3, diff: 2,
-  concept: 'prosthetic-joint-prophylaxis-shared-decision', sec: 'pharm-prophylaxis', phase: 'plan' },
+  concept: 'prosthetic-joint-prophylaxis-shared-decision', sec: 'pharm-prophylaxis', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0123', case: 'c-pharm-0006',
   stem: 'Which plan for his buprenorphine and his pain after the extraction is most appropriate?',
@@ -342,7 +368,8 @@ const items = [
     'Changing the buprenorphine dose or schedule belongs to its prescriber, not the dentist.'],
   cue: 'Buprenorphine: never stop it for dental pain. Nonopioids, and talk to the prescriber.',
   refs: ['OPI-11'], cc: 'CC27', cc2: ['CC8'], cog: 2, diff: 2,
-  concept: 'opioid-use-disorder-medication-continuity', sec: 'pharm-opioids', phase: 'plan' },
+  concept: 'opioid-use-disorder-medication-continuity', sec: 'pharm-opioids', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0124', case: 'c-pharm-0006', fmt: 'except',
   stem: 'Each of the following is a first-line medicine to help him quit smoking EXCEPT one. Which is the EXCEPTION?',
@@ -355,7 +382,8 @@ const items = [
     'Varenicline, a nicotine receptor partial agonist, is a first-line option.'],
   cue: 'First-line quit medicines: NRT, bupropion, varenicline. Plus 1-800-QUIT-NOW.',
   refs: ['TOB-1'], cc: 'CC27', cc2: ['CC52'], cog: 1, diff: 1, hy: HY.tobacco,
-  concept: 'tobacco-cessation-medicines-and-support', sec: 'pharm-substance-tobacco', phase: 'prev' },
+  concept: 'tobacco-cessation-medicines-and-support', sec: 'pharm-substance-tobacco', phase: 'prev',
+  checked: { on: CHECKED_ON, by: BY1, round: 1 } },
 
 { ...base, id: 'b-pharm-0125', case: 'c-pharm-0006',
   stem: 'How does his denosumab affect the plan for the extraction?',
@@ -369,7 +397,8 @@ const items = [
     'Bone turnover markers such as CTX are not validated for deciding on surgery.'],
   cue: 'Osteoporosis-dose antiresorptive: low MRONJ risk. Do not stop denosumab on your own.',
   refs: ['MR-3', 'MR-5', 'MR-6'], cc: 'CC26', cc2: ['CC8'], cog: 3, diff: 2,
-  concept: 'antiresorptive-mronj-risk', sec: 'pharm-drugs-change-care', phase: 'plan' },
+  concept: 'antiresorptive-mronj-risk', sec: 'pharm-drugs-change-care', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 // ======================================================================================= case c-pharm-0007
 { ...base, id: 'b-pharm-0126', case: 'c-pharm-0007',
@@ -384,7 +413,8 @@ const items = [
     'Radiographs are safe at any point in pregnancy, and the tooth needs assessing before tomorrow\'s treatment.'],
   cue: 'Pregnant patient: take the needed radiograph. Shields are no longer recommended.',
   refs: ['PG-5', 'PG-1'], cc: 'CC25', cc2: ['CC6'], cog: 2, diff: 3,
-  concept: 'dental-care-and-medicine-safety-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan' },
+  concept: 'dental-care-and-medicine-safety-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 { ...base, id: 'b-pharm-0127', case: 'c-pharm-0007',
   stem: 'Her obstetrician agrees to ibuprofen for the pain. Under the ibuprofen label, how should it be used at 26 weeks?',
@@ -398,7 +428,8 @@ const items = [
     'Correct. Between about 20 and 30 weeks: lowest dose, shortest time, and amniotic fluid monitoring if use goes beyond 48 hours.'],
   cue: 'NSAIDs at 20-30 weeks: lowest dose, shortest time; over 48 hours, check the fluid.',
   refs: ['PG-6', 'RX-4'], cc: 'CC25', cog: 2, diff: 2, hy: HY.nsaidPreg,
-  concept: 'nsaid-timing-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan' },
+  concept: 'nsaid-timing-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0128', case: 'c-pharm-0007',
   stem: 'At 31 weeks, she calls about pain in another tooth and asks whether she can take ibuprofen again. Which answer follows the ibuprofen label?',
@@ -412,7 +443,8 @@ const items = [
     'The kidney concern begins at about 20 weeks and continues; from about 30 weeks NSAIDs are avoided altogether.'],
   cue: 'NSAIDs from 30 weeks: avoid (ductus arteriosus).',
   refs: ['PG-6'], cc: 'CC25', cog: 2, diff: 2, hy: HY.nsaidPreg,
-  concept: 'nsaid-timing-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan' },
+  concept: 'nsaid-timing-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 // ======================================================================================= standalones
 // --- interactions
 { ...base, id: 'b-pharm-0129',
@@ -433,7 +465,8 @@ const items = [
     'Erythromycin inhibits codeine\'s CYP3A4 clearance rather than speeding it, so codeine levels rise.'],
   cue: 'Macrolide or azole + codeine: codeine and morphine up. Watch the breathing.',
   refs: ['OPI-22', 'PK-1'], cc: 'CC26', cc2: ['CC27'], cog: 3, diff: 2, hy: HY.cyp3a,
-  concept: 'cyp3a-inhibitor-substrate-interactions', sec: 'pharm-interactions', phase: 'plan' },
+  concept: 'cyp3a-inhibitor-substrate-interactions', sec: 'pharm-interactions', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0130',
   pbox: { patient: 'Female, 34 years old', cc: '"I panic at the dentist, so I keep putting this off." (6 months)',
@@ -451,7 +484,8 @@ const items = [
     'Midazolam is cleared by CYP3A metabolism, which is why inducers and inhibitors change its levels.'],
   cue: 'Inducers (rifampin, carbamazepine) lower CYP3A substrates; inhibitors raise them.',
   refs: ['PK-2', 'PK-1'], cc: 'CC26', cc2: ['CC19'], cog: 2, diff: 2,
-  concept: 'cyp3a-inducers-lower-substrate-levels', sec: 'pharm-interactions', phase: 'plan' },
+  concept: 'cyp3a-inducers-lower-substrate-levels', sec: 'pharm-interactions', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0131',
   stem: 'According to its FDA label, which statement about the elimination of lidocaine is accurate?',
@@ -465,7 +499,8 @@ const items = [
     'Correct. The label reports that liver dysfunction can prolong lidocaine\'s half-life two-fold or more.'],
   cue: 'Lidocaine: liver clears it. Liver disease doubles the half-life; kidney disease does not.',
   refs: ['PK-6'], cc: 'CC26', cc2: ['CC19'], cog: 1, diff: 2,
-  concept: 'pk-basics', sec: 'pharm-interactions', phase: 'plan' },
+  concept: 'pk-basics', sec: 'pharm-interactions', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 // --- analgesics
 { ...base, id: 'b-pharm-0132',
@@ -483,7 +518,8 @@ const items = [
     'An opioid combination is reserved for rare cases where NSAID and acetaminophen therapy fails.'],
   cue: 'After extractions: ibuprofen 400 mg + acetaminophen 500 mg first.',
   refs: ['RX-1', 'RX-2', 'RX-5', 'RX-3'], cc: 'CC27', cog: 2, diff: 1, hy: HY.firstLine,
-  concept: 'ada-first-line-acute-dental-pain', sec: 'pharm-analgesics', phase: 'plan' },
+  concept: 'ada-first-line-acute-dental-pain', sec: 'pharm-analgesics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0133',
   pbox: { patient: 'Male, 45 years old', cc: '"The ibuprofen takes the edge off, but it still hurts." (2 days)',
@@ -501,7 +537,8 @@ const items = [
     'Tramadol is an opioid, and opioids are reserved for when first-line nonopioid therapy fails.'],
   cue: 'Ibuprofen not enough? Add acetaminophen before any opioid.',
   refs: ['RX-1', 'RX-2', 'RX-4', 'RX-3'], cc: 'CC27', cc2: ['CC20'], cog: 2, diff: 1, hy: HY.firstLine,
-  concept: 'ada-first-line-acute-dental-pain', sec: 'pharm-analgesics', phase: 'plan' },
+  concept: 'ada-first-line-acute-dental-pain', sec: 'pharm-analgesics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0134', fixed: true,
   stem: 'A healthy 30-year-old is taking ibuprofen for a toothache until his root canal treatment and asks how much he can safely take in a day. Under the 2024 ADA guideline on acute dental pain, what is the maximum daily dose of ibuprofen?',
@@ -514,7 +551,8 @@ const items = [
     'Acetaminophen\'s maximum is 4,000 mg a day; ibuprofen\'s is 2,400 mg.'],
   cue: 'Daily maximums: ibuprofen 2,400 mg, naproxen sodium 1,100 mg, acetaminophen 4,000 mg.',
   refs: ['RX-4', 'RX-2'], cc: 'CC27', cog: 1, diff: 1,
-  concept: 'acute-dental-analgesic-dose-ceilings', sec: 'pharm-analgesics', phase: 'tx' },
+  concept: 'acute-dental-analgesic-dose-ceilings', sec: 'pharm-analgesics', phase: 'tx',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0135',
   pbox: { patient: 'Male, 60 years old', cc: '"This tooth has been loose and sore for a month." (1 month)',
@@ -532,7 +570,8 @@ const items = [
     'Correct. Acetaminophen is preferred in cirrhosis, at a reduced daily total of about 2 g or less.'],
   cue: 'Cirrhosis: acetaminophen at a reduced dose (about 2 g/day or less); no NSAIDs.',
   refs: ['LIV-5', 'RX-4'], cc: 'CC27', cc2: ['CC8'], cog: 2, diff: 2, hy: HY.kidneyLiver,
-  concept: 'analgesia-in-kidney-and-liver-disease', sec: 'pharm-analgesics', phase: 'plan' },
+  concept: 'analgesia-in-kidney-and-liver-disease', sec: 'pharm-analgesics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0136',
   pbox: { patient: 'Female, 26 years old', cc: '"How do I handle the pain once the numbness wears off?" (today)',
@@ -550,7 +589,8 @@ const items = [
     'An opioid is not first-line, and she has no reason to avoid NSAIDs.'],
   cue: 'Asthma alone is not aspirin sensitivity. NSAIDs are out only after an aspirin or NSAID reaction.',
   refs: ['RES-4', 'RES-5'], cc: 'CC27', cc2: ['CC8'], cog: 3, diff: 2,
-  concept: 'nsaid-sensitivity-and-asthma', sec: 'pharm-analgesics', phase: 'plan' },
+  concept: 'nsaid-sensitivity-and-asthma', sec: 'pharm-analgesics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 // --- opioids
 { ...base, id: 'b-pharm-0137',
@@ -569,7 +609,8 @@ const items = [
     'Healing outlasts the days of severe pain; the CDC ties the quantity to those days, and the ADA guideline says a dental opioid course rarely runs past 3 days.'],
   cue: 'Opioids for acute pain: only the days of severe pain expected. No "just in case."',
   refs: ['OPI-3', 'RX-3'], cc: 'CC27', cog: 2, diff: 2, hy: HY.opioidReserve,
-  concept: 'acute-dental-opioid-reserve-and-duration', sec: 'pharm-opioids', phase: 'plan' },
+  concept: 'acute-dental-opioid-reserve-and-duration', sec: 'pharm-opioids', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 3 } },
 
 { ...base, id: 'b-pharm-0138',
   pbox: { patient: 'Female, 38 years old', cc: '"This tooth needs to come out, but I\'m worried about the pain." (1 week)',
@@ -587,7 +628,8 @@ const items = [
     'Methadone tolerance means usual or somewhat higher doses are often needed, not lower ones.'],
   cue: 'Methadone maintenance: keep it, do not count on it for new pain, coordinate with the program.',
   refs: ['OPI-13', 'OPI-11'], cc: 'CC27', cc2: ['CC8'], cog: 3, diff: 2,
-  concept: 'opioid-use-disorder-medication-continuity', sec: 'pharm-opioids', phase: 'plan' },
+  concept: 'opioid-use-disorder-medication-continuity', sec: 'pharm-opioids', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0139',
   pbox: { patient: 'Male, 52 years old', cc: '"He took something in the restroom and we can\'t wake him." (from his companion)',
@@ -605,7 +647,8 @@ const items = [
     'Correct. If there is no response after 2 to 3 minutes, give another dose, and keep repeating until he wakes or help arrives.'],
   cue: 'Naloxone: no response in 2-3 minutes? Give another dose. Keep breathing for him.',
   refs: ['EM-3', 'OPI-17', 'OPI-18', 'DM-5', 'EM-1'], cc: 'CC27', cc2: ['CC16'], cog: 2, diff: 2,
-  concept: 'overdose-response-and-naloxone', sec: 'pharm-opioids', phase: 'tx' },
+  concept: 'overdose-response-and-naloxone', sec: 'pharm-opioids', phase: 'tx',
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 { ...base, id: 'b-pharm-0140', fmt: 'except',
   pbox: { patient: 'Male, 24 years old', cc: '"It hurts more than I expected." (2 days)',
@@ -623,7 +666,8 @@ const items = [
     'Naloxone is discussed with everyone prescribed an opioid, and offered especially when the risk of overdose is higher.'],
   cue: 'Before an opioid: PDMP, risk questions, naloxone. Acute pain = immediate-release only.',
   refs: ['OPI-4', 'OPI-5', 'OPI-2', 'RX-6'], cc: 'CC27', cog: 2, diff: 1,
-  concept: 'opioid-risk-review-and-pdmp', sec: 'pharm-opioids', phase: 'plan' },
+  concept: 'opioid-risk-review-and-pdmp', sec: 'pharm-opioids', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0141',
   pbox: { patient: 'Male, 10 years old, 34 kg', cc: '"My big back tooth hurts when I eat." (2 weeks)',
@@ -640,7 +684,8 @@ const items = [
     'The danger is the opposite: ultra-rapid metabolizers convert too much codeine to morphine.'],
   cue: 'Codeine and tramadol: contraindicated under 12; under 18 after tonsillectomy.',
   refs: ['OPI-19', 'OPI-20', 'RX-6'], cc: 'CC27', cc2: ['CC24'], cog: 2, diff: 1,
-  concept: 'codeine-tramadol-cyp2d6-children', sec: 'pharm-opioids', phase: 'plan' },
+  concept: 'codeine-tramadol-cyp2d6-children', sec: 'pharm-opioids', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 // --- antibiotics
 { ...base, id: 'b-pharm-0142',
@@ -659,7 +704,8 @@ const items = [
     'A delayed prescription is still an antibiotic for pulpitis, which the guideline advises against.'],
   cue: 'Irreversible pulpitis: no antibiotic, ever. Pain control and definitive care.',
   refs: ['AB-1'], cc: 'CC26', cc2: ['CC20'], cog: 2, diff: 1, hy: HY.pulpitis,
-  concept: 'pulpitis-and-apical-periodontitis-antibiotic-stewardship', sec: 'pharm-antibiotics', phase: 'plan' },
+  concept: 'pulpitis-and-apical-periodontitis-antibiotic-stewardship', sec: 'pharm-antibiotics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0143',
   pbox: { patient: 'Male, 50 years old', cc: '"It hurts to bite on this tooth." (4 days)',
@@ -678,7 +724,8 @@ const items = [
     'Emergency care is for rapidly spreading swelling or airway risk; he has no swelling or systemic signs.'],
   cue: 'Necrosis + tender to bite, no swelling: no antibiotic, even if treatment must wait.',
   refs: ['AB-2', 'AB-4', 'AB-3'], cc: 'CC26', cc2: ['CC20'], cog: 3, diff: 2, hy: HY.pulpitis,
-  concept: 'pulpitis-and-apical-periodontitis-antibiotic-stewardship', sec: 'pharm-antibiotics', phase: 'plan' },
+  concept: 'pulpitis-and-apical-periodontitis-antibiotic-stewardship', sec: 'pharm-antibiotics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0144',
   pbox: { patient: 'Male, 28 years old', cc: '"My jaw is swollen and I feel terrible." (2 days)',
@@ -697,7 +744,8 @@ const items = [
     'Correct. Systemic involvement calls for urgent definitive treatment plus amoxicillin or penicillin VK.'],
   cue: 'Abscess + fever, malaise or spread: drain today AND give amoxicillin.',
   refs: ['AB-4', 'AB-3', 'AB-5'], cc: 'CC26', cc2: ['CC18'], cog: 3, diff: 2, hy: HY.abscess,
-  concept: 'apical-abscess-antibiotic-regimens', sec: 'pharm-antibiotics', phase: 'plan' },
+  concept: 'apical-abscess-antibiotic-regimens', sec: 'pharm-antibiotics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 { ...base, id: 'b-pharm-0145',
   pbox: { patient: 'Female, 44 years old', cc: '"There\'s a bump on my gum above the front tooth." (3 days)',
@@ -715,7 +763,8 @@ const items = [
     'Amoxicillin/clavulanate is not among the guideline\'s regimens for a localized abscess, and no antibiotic is added once definitive treatment is done.'],
   cue: 'Localized abscess treated today: no antibiotic.',
   refs: ['AB-3'], cc: 'CC26', cc2: ['CC20'], cog: 2, diff: 1, hy: HY.abscess,
-  concept: 'apical-abscess-antibiotic-regimens', sec: 'pharm-antibiotics', phase: 'plan' },
+  concept: 'apical-abscess-antibiotic-regimens', sec: 'pharm-antibiotics', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 // --- prophylaxis
 { ...base, id: 'b-pharm-0146', fixed: true,
@@ -732,7 +781,8 @@ const items = [
     'This is 100 mg/kg, twice the AHA child dose, and more than the adult dose.'],
   cue: 'Child prophylaxis: amoxicillin 50 mg/kg (adult 2 g), once, 30-60 minutes before.',
   refs: ['IE-5', 'IE-2'], cc: 'CC26', cc2: ['CC24'], cog: 2, diff: 2, hy: HY.ahaRegimen,
-  concept: 'aha-prophylaxis-regimen-and-timing', sec: 'pharm-prophylaxis', phase: 'prev' },
+  concept: 'aha-prophylaxis-regimen-and-timing', sec: 'pharm-prophylaxis', phase: 'prev',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0147', fmt: 'except',
   pbox: { patient: 'Male, 60 years old', cc: '"My back tooth cracked and it hurts to chew." (1 week)',
@@ -748,7 +798,8 @@ const items = [
     'Doxycycline 100 mg is an AHA oral option after a penicillin allergy.'],
   cue: 'Penicillin anaphylaxis: macrolide or doxycycline. No cephalexin, no clindamycin.',
   refs: ['IE-5', 'IE-7', 'IE-6', 'IE-2'], cc: 'CC26', cc2: ['CC8'], cog: 2, diff: 1, hy: HY.ahaAllergy,
-  concept: 'prophylaxis-penicillin-allergy-options', sec: 'pharm-prophylaxis', phase: 'prev' },
+  concept: 'prophylaxis-penicillin-allergy-options', sec: 'pharm-prophylaxis', phase: 'prev',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0148',
   pbox: { patient: 'Female, 55 years old', cc: '"The broken tooth is cutting my cheek and hurts all the time." (5 days)',
@@ -765,7 +816,8 @@ const items = [
     'Clindamycin is no longer recommended for dental prophylaxis.'],
   cue: 'Already on a short course? Prophylaxis from a different class (on amoxicillin: a macrolide).',
   refs: ['IE-10', 'IE-6', 'IE-5'], cc: 'CC26', cc2: ['CC8'], cog: 2, diff: 2,
-  concept: 'prophylaxis-with-current-antibiotic-course', sec: 'pharm-prophylaxis', phase: 'prev' },
+  concept: 'prophylaxis-with-current-antibiotic-course', sec: 'pharm-prophylaxis', phase: 'prev',
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 // --- antifungal and antiviral
 { ...base, id: 'b-pharm-0149',
@@ -783,7 +835,8 @@ const items = [
     'Correct. Two 2 g doses, 12 hours apart, for 1 day, started at the earliest symptom.'],
   cue: 'Cold sore: valacyclovir 2 g twice, 12 hours apart, 1 day, at the first tingle.',
   refs: ['AV-1'], cc: 'CC25', cc2: ['CC23'], cog: 2, diff: 1,
-  concept: 'herpes-labialis-valacyclovir', sec: 'pharm-antifungal-antiviral', phase: 'tx' },
+  concept: 'herpes-labialis-valacyclovir', sec: 'pharm-antifungal-antiviral', phase: 'tx',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 // --- drugs that change care
 { ...base, id: 'b-pharm-0150', fmt: 'except',
@@ -801,7 +854,8 @@ const items = [
     'Tranexamic acid is a local antifibrinolytic used to control bleeding.'],
   cue: 'DOAC: no INR, usually no change, local hemostasis.',
   refs: ['AC-3', 'AC-5', 'AC-1'], cc: 'CC26', cc2: ['CC8'], cog: 2, diff: 1,
-  concept: 'anticoagulant-and-antiplatelet-medication-management', sec: 'pharm-drugs-change-care', phase: 'plan' },
+  concept: 'anticoagulant-and-antiplatelet-medication-management', sec: 'pharm-drugs-change-care', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0151',
   pbox: { patient: 'Male, 63 years old', cc: '"These teeth are broken and they need to come out." (3 weeks)',
@@ -819,7 +873,8 @@ const items = [
     'The INR measures warfarin\'s effect; it does not reflect aspirin or clopidogrel.'],
   cue: 'Dual antiplatelets + stent: keep both. Local hemostasis.',
   refs: ['AC-4', 'AC-5'], cc: 'CC26', cc2: ['CC8'], cog: 3, diff: 2,
-  concept: 'anticoagulant-and-antiplatelet-medication-management', sec: 'pharm-drugs-change-care', phase: 'plan' },
+  concept: 'anticoagulant-and-antiplatelet-medication-management', sec: 'pharm-drugs-change-care', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0152',
   pbox: { patient: 'Female, 52 years old', cc: '"I keep getting sick, and now my tooth needs work." (1 month)',
@@ -836,7 +891,8 @@ const items = [
     'Doxycycline is not among the CYP3A4 inhibitors that raise tacrolimus levels.'],
   cue: 'Tacrolimus or cyclosporine: watch for macrolides and azoles (CYP3A4 inhibitors).',
   refs: ['TX-5', 'PK-1'], cc: 'CC26', cc2: ['CC8'], cog: 2, diff: 1, hy: HY.cni,
-  concept: 'calcineurin-inhibitor-dental-drug-interactions', sec: 'pharm-drugs-change-care', phase: 'plan' },
+  concept: 'calcineurin-inhibitor-dental-drug-interactions', sec: 'pharm-drugs-change-care', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0153', fmt: 'except',
   pbox: { patient: 'Male, 45 years old', cc: '"I skipped lunch to make this appointment." (today)',
@@ -853,7 +909,8 @@ const items = [
     'A second equal glucagon dose may be given after 15 minutes without a response.'],
   cue: 'Unconscious hypoglycemia: nothing by mouth. Glucagon 1 mg, on his side, call EMS.',
   refs: ['DM-5', 'DM-4'], cc: 'CC26', cc2: ['CC16'], cog: 2, diff: 1,
-  concept: 'glucagon-for-severe-hypoglycemia', sec: 'pharm-drugs-change-care', phase: 'tx' },
+  concept: 'glucagon-for-severe-hypoglycemia', sec: 'pharm-drugs-change-care', phase: 'tx',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 // --- oral effects
 { ...base, id: 'b-pharm-0154', fmt: 'except',
@@ -872,7 +929,8 @@ const items = [
     'Correct. Lisinopril, an ACE inhibitor, is not among the drugs linked to gingival enlargement.'],
   cue: 'Gingival enlargement drugs: phenytoin, calcium channel blockers, cyclosporine.',
   refs: ['GE-1'], cc: 'CC25', cc2: ['CC22'], cog: 2, diff: 1,
-  concept: 'drug-associated-gingival-enlargement', sec: 'pharm-oral-effects', phase: 'dx' },
+  concept: 'drug-associated-gingival-enlargement', sec: 'pharm-oral-effects', phase: 'dx',
+  checked: { on: CHECKED_ON, by: BY1, round: 1 } },
 
 // --- substance use
 { ...base, id: 'b-pharm-0155', fmt: 'except',
@@ -886,7 +944,8 @@ const items = [
     'Temporomandibular disorders are linked to methamphetamine use.'],
   cue: 'Meth mouth: rampant caries, bruxism, TMD.',
   refs: ['SU-1', 'GE-1'], cc: 'CC27', cc2: ['CC25'], cog: 1, diff: 1,
-  concept: 'methamphetamine-associated-oral-findings', sec: 'pharm-substance-tobacco', phase: 'dx' },
+  concept: 'methamphetamine-associated-oral-findings', sec: 'pharm-substance-tobacco', phase: 'dx',
+  checked: { on: CHECKED_ON, by: BY1, round: 1 } },
 
 // --- pregnancy
 { ...base, id: 'b-pharm-0156',
@@ -904,7 +963,8 @@ const items = [
     'The child\'s teeth are developing during the last half of pregnancy, which is why tetracyclines are avoided.'],
   cue: 'Tetracyclines: no pregnancy, no children 8 and under (tooth staining).',
   refs: ['PG-7', 'PG-6'], cc: 'CC25', cog: 2, diff: 1,
-  concept: 'tetracycline-effects-on-developing-teeth', sec: 'pharm-pregnancy', phase: 'plan' },
+  concept: 'tetracycline-effects-on-developing-teeth', sec: 'pharm-pregnancy', phase: 'plan',
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 // --- moved in from the benchmark (docs/boards/bench/items.js), with their ids, rotation and checks (T-18)
 { id: "b-pharm-0001",
@@ -1010,7 +1070,8 @@ const cases = [
     findings: ['Temperature 37.0 °C (98.6 °F); BP 132/80, pulse 78, irregular', 'Tooth 19: deep distal caries; no response to cold; tender to percussion',
       'Localized buccal swelling at tooth 19', 'No fever, malaise, lymph-node enlargement or fascial-space swelling',
       'Definitive dental treatment is not available for 3 days'] },
-  items: ['b-pharm-0101', 'b-pharm-0102', 'b-pharm-0103', 'b-pharm-0104'] },
+  items: ['b-pharm-0101', 'b-pharm-0102', 'b-pharm-0103', 'b-pharm-0104'],
+  checked: { on: CHECKED_ON, by: BY2, round: 4 } },
 
 { ...caseBase, id: 'c-pharm-0002',
   box: { patient: 'Female, 32 years old, 18 weeks pregnant', cc: '"My gums bleed when I brush." (3 months)',
@@ -1019,7 +1080,8 @@ const cases = [
       'Elementary school teacher; does not smoke or drink alcohol'],
     findings: ['BP 118/74 mm Hg, pulse 66', 'No fever or acute dental infection', 'Probing depths of 4-6 mm at the molars, with bleeding on probing',
       'Scaling and root planing is scheduled'] },
-  items: ['b-pharm-0105', 'b-pharm-0106', 'b-pharm-0107', 'b-pharm-0108'] },
+  items: ['b-pharm-0105', 'b-pharm-0106', 'b-pharm-0107', 'b-pharm-0108'],
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 { ...caseBase, id: 'c-pharm-0003',
   box: { patient: 'Male, 55 years old', cc: '"This molar has been throbbing since yesterday." (1 day)',
@@ -1031,7 +1093,8 @@ const cases = [
     findings: ['Temperature 37.2 °C (99.0 °F); BP 128/80, pulse 84; oxygen saturation 93% on room air',
       'Tooth 30: deep caries; spontaneous throbbing pain that lingers after cold', 'No facial swelling, fever or malaise',
       'Extraction of tooth 30 is planned after medical clearance'] },
-  items: ['b-pharm-0109', 'b-pharm-0110', 'b-pharm-0111', 'b-pharm-0112', 'b-pharm-0113'] },
+  items: ['b-pharm-0109', 'b-pharm-0110', 'b-pharm-0111', 'b-pharm-0112', 'b-pharm-0113'],
+  checked: { on: CHECKED_ON, by: BY2, round: 3 } },
 
 { ...caseBase, id: 'c-pharm-0004',
   box: { patient: 'Female, 67 years old', cc: '"My mouth is sore and the tooth still hurts." (5 days)',
@@ -1041,7 +1104,8 @@ const cases = [
     findings: ['Temperature 37.0 °C (98.6 °F); BP 128/76, pulse 78', 'Tooth 14: deep caries with localized buccal swelling, no better since the amoxicillin was started',
       'No fever or spreading facial swelling', 'Root canal treatment of tooth 14 is booked in 3 days; definitive care is not available sooner',
       'Creamy white patches on the buccal mucosa and soft palate that rub off, leaving a red base', 'Reports a dry mouth; mucosa dry and tacky'] },
-  items: ['b-pharm-0114', 'b-pharm-0115', 'b-pharm-0116', 'b-pharm-0117'] },
+  items: ['b-pharm-0114', 'b-pharm-0115', 'b-pharm-0116', 'b-pharm-0117'],
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 { ...caseBase, id: 'c-pharm-0005',
   box: { patient: 'Male, 49 years old', cc: '"This tooth has to come out, and I need something for the pain." (3 days)',
@@ -1051,7 +1115,8 @@ const cases = [
       'No known drug allergies', 'Accountant; does not smoke'],
     findings: ['BP 136/84, pulse 76', 'Tooth 3: fractured to the gumline and not restorable; extraction planned', 'No fever, swelling or spreading infection',
       'Serum creatinine last week: 1.4 mg/dL, his usual level', 'Mild generalized gingival enlargement'] },
-  items: ['b-pharm-0118', 'b-pharm-0119', 'b-pharm-0120', 'b-pharm-0121'] },
+  items: ['b-pharm-0118', 'b-pharm-0119', 'b-pharm-0120', 'b-pharm-0121'],
+  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...caseBase, id: 'c-pharm-0006',
   box: { patient: 'Male, 70 years old', cc: '"The broken tooth is keeping me from eating." (1 week)',
@@ -1061,7 +1126,8 @@ const cases = [
       'No known drug allergies', 'Smokes 8 cigarettes a day; says he would like to quit'],
     findings: ['BP 138/82, pulse 72', 'Tooth 20: crown fractured below the gumline; not restorable', 'No swelling, sinus tract or other sign of acute infection',
       'No fever or systemic symptoms', 'Probing depths 2-4 mm; generalized mild plaque'] },
-  items: ['b-pharm-0122', 'b-pharm-0123', 'b-pharm-0124', 'b-pharm-0125'] },
+  items: ['b-pharm-0122', 'b-pharm-0123', 'b-pharm-0124', 'b-pharm-0125'],
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
 { ...caseBase, id: 'c-pharm-0007',
   box: { patient: 'Female, 29 years old, 26 weeks pregnant', cc: '"My toothache is keeping me awake." (2 days)',
@@ -1069,7 +1135,8 @@ const cases = [
       'Graphic designer; does not smoke or drink alcohol'],
     findings: ['BP 112/70, pulse 88', 'Tooth 30: deep caries; spontaneous pain that wakes her at night', 'No fever, swelling or malaise',
       'A periapical radiograph of tooth 30 is needed', 'Definitive treatment is scheduled for the next morning'] },
-  items: ['b-pharm-0126', 'b-pharm-0127', 'b-pharm-0128'] },
+  items: ['b-pharm-0126', 'b-pharm-0127', 'b-pharm-0128'],
+  checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 ];
 
 module.exports = { items, cases };
