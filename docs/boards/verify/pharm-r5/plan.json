@@ -1,0 +1,47 @@
+{
+  "kind": "unit",
+  "unit": "pharm",
+  "itemsFile": "src/boards/units/pharm/items.js",
+  "highRisk": [
+    "b-pharm-0101",
+    "b-pharm-0102",
+    "b-pharm-0103",
+    "b-pharm-0104",
+    "b-pharm-0122",
+    "b-pharm-0123",
+    "b-pharm-0125"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 8,
+      "targets": null
+    },
+    {
+      "name": "P01",
+      "pass": 2,
+      "batch": "batch-P01.md",
+      "key": "key-P01.json",
+      "prompt": "prompt-P01.md",
+      "verdicts": "verdicts-P01.json",
+      "items": 8,
+      "targets": [
+        "b-pharm-0122",
+        "b-pharm-0123",
+        "b-pharm-0125",
+        "b-pharm-0101",
+        "b-pharm-0102",
+        "b-pharm-0103",
+        "b-pharm-0104"
+      ]
+    }
+  ],
+  "passes": 2,
+  "batchSize": 10,
+  "prepared": "2026-12-06"
+}
