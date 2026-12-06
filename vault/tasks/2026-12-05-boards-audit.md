@@ -202,8 +202,10 @@ handover page.
    `NEXT.md`, `PLAN_V2.md`'s pipeline, `BUILD_SPEC.md` 4.3's level shares and 8.3's single launch, the briefs T-08 to
    T-11 and T-13 marked done, briefs T-18 to T-21), the ADA topics map in `docs/boards/research/`, and PR #70's title
    without ADEX.
-3. [ ] The October PRs finished as `ENGINE_PLAN.md` section 6 says: #87 (perio notes, its one fix), #103, #104 and #106
-   (quote check and a verifier pass), #110, #111, #94, #98 and #99; #95 and #101 come in with T-16.
+3. [x] The October PRs finished as `ENGINE_PLAN.md` section 6 says: #87 (perio notes, its one fix), #103, #104 and #106
+   (quote check and a verifier pass), #110, #111, #94, #98 and #99; #95 and #101 come in with T-16. (#620, the tooling, and
+   #621, the content, both merged into `claude/boards-hub` 2026-12-06; of #621's 142 fact records 87 verified, 5 partial and
+   50 not yet, whose sources block scripts: [the inbox](inbox.md).)
 4. [ ] medcx (#91, T-20): reasoning-level rewrites to the shares above, the leftover `exam` fields out, stage 4b (two
    fresh checker passes on every changed item), `checked` set. The 20 verified benchmark items move into their units with
    their ids (T-06 reserved them); their case `c-perio-0001` becomes `c-perio-0010`, since #87's blueprint uses `0001`.
@@ -269,5 +271,9 @@ After launch: the recovery code and the handover page (the site evaluation), the
 - 2026-12-05: #617 merged; #618 (step 2) merged into `claude/boards-hub` under Sam's new standing OK ("Standing merge is
   good"); PR #70 renamed without ADEX. Left on this note: ADEX out of #91's items and the level shares met (T-20), the
   image record's first licensed images, steps 3-12.
+- 2026-12-05/06: Sam, in an orchestrating Claude Code session: "Use this chat to launch boards sessions at opus 5.5 extra
+  effort. Handle merging from here too", then "Keep all four running". Four sessions at once (the October content PRs, the
+  October tooling PRs, T-20, T-18) share one 5-hour usage allowance and use it up in 20 to 30 minutes, then wait for the
+  reset. #620 and #621 merged (step 3); T-20 (#622) and T-18 at work.
 
 ## Outcome

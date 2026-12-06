@@ -360,7 +360,18 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   checker or quote pass, or read section 6 gives it. None merges `main` in on its own, and once T-07 has landed they merge
   without a page rebuild. **T-07 landed 2026-11-25 (#562).** Of the twelve still open, only #111 touches a file T-07 replaced
   (the generated `hubs/boards/index.html`): take `claude/boards-hub`'s settings page and run `node tools/build-boards.js`. Merging any of them is Sam's call ([boards](../hubs/boards.md),
-  [the task](2026-11-22-boards-onto-the-engine.md)).
+  [the task](2026-11-22-boards-onto-the-engine.md)). **2026-12-06: nine of the ten landed** in `claude/boards-hub` (#620:
+  #94, #98, #99, #110, #111; #621: #87, #103, #104, #106; merging into that branch is a standing OK since 2026-12-05). Left:
+  #91 through T-20 (#622), and #95 and #101 through T-16 and T-17.
+- [ ] **Boards: 50 fact records wait for their sources** (2026-12-06, #621 on `claude/boards-hub`): the verifier couldn't
+  read them from a cloud session: 40 endo records on aae.org (403), `LA-29` to `LA-31`, `LA-37` and `LA-40` (PMC abstract
+  only), `PI-7` to `PI-10` and `MG-3` (Wiley, 403); `MG-4` and `MG-5` are partial. Sam (or a local session) saves those
+  PDFs from a browser, as `.local.pdf` (never committed), and a verifier pass promotes them
+  (`docs/boards/verify/facts-r1/README.md` on the branch). Before T-21's endo and anes items are written from them; the
+  list is in T-21's table and `NEXT.md` item 3 there.
+- [ ] **Boards: `check-quotes.mjs` could fall back to NCBI's efetch** (2026-12-06, #621): Europe PMC's `fullTextXML`
+  answered 500 for every paper on 2026-12-05 and 06; `tools/boards/check-quotes.mjs` (on `claude/boards-hub`) could try
+  `eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc` next. A small tooling change for the next facts session.
 - [x] **Boards: the High Likelihood check skips boards when its first unit is published** (Sam, 2026-11-21: "I have no idea so
   maybe just take it out for now"): on `claude/boards-hub`, `tools/ci/smoke.js`'s check for a lecture with questions but no
   topics skips the boards hub, and `LIKELY_TOPICS` stays empty ([boards](../hubs/boards.md)). Done in T-07 (#562): `boards` is
