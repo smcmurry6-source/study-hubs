@@ -1363,11 +1363,12 @@
  },
  "endo-working-length-2016": {
   "title": "Determination of Working Length of Root Canal",
-  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "org": "Peer-reviewed clinical study (open access, Europe PMC)",
+  "citation": "Sharma MC, Arora V. Med J Armed Forces India. 2010;66(3):231-234.",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4921252/",
   "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4921252/fullTextXML",
   "kind": "xml",
-  "date": "2016"
+  "date": "2010"
  },
  "endo-imaging-2025": {
   "title": "The role of imaging in endodontics",
@@ -1421,6 +1422,14 @@
   "url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2019/11/TreatmentStandards_2019.pdf",
   "kind": "pdf",
   "date": "2019"
+ },
+ "aae-treatment-standards-summary-2019": {
+  "title": "Executive Summary: Treatment Standards",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2019/11/TreatmentStandards_ExecutiveSummary_v1.pdf",
+  "kind": "pdf",
+  "date": "2019",
+  "blocked": "aae.org refuses scripts (HTTP 403); save the PDF from a browser as .local.pdf"
  },
  "endo-outcomes-cos-2025": {
   "title": "COS-ENDO: Elevating Evidence-Based Endodontics Through Standardized Outcomes",

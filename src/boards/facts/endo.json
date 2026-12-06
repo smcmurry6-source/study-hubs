@@ -507,7 +507,7 @@
     {
      "src": "aae-diagnosis-2013",
      "loc": "Normal Pulp",
-     "quote": "adjacent and contralateral teeth first"
+     "quote": "test the adjacent teeth and contralateral teeth first"
     }
    ],
    "units": [
@@ -967,7 +967,7 @@
     {
      "src": "aae-cracks-2022",
      "loc": "Treatment",
-     "quote": "extraction of the tooth"
+     "quote": "Single rooted teeth with a vertical root fracture will generally need to be extracted."
     }
    ],
    "units": [
@@ -1088,7 +1088,7 @@
     {
      "src": "aae-glossary-2020",
      "loc": "Indirect pulp capping",
-     "quote": "without exposing the pulp"
+     "quote": "placed on a thin partition of remaining carious dentin that, if removed, might expose the pulp in immature permanent teeth"
     }
    ],
    "units": [
@@ -1107,7 +1107,7 @@
     {
      "src": "aae-glossary-2020",
      "loc": "Direct pulp capping",
-     "quote": "directly over an exposed pulp"
+     "quote": "A dental material placed directly on a mechanical or traumatic vital pulp exposure."
     }
    ],
    "units": [
@@ -1453,7 +1453,7 @@
     {
      "src": "endo-working-length-2016",
      "loc": "Introduction",
-     "quote": "point of termination for the preparation and obturation"
+     "quote": "the distance from a coronal reference point to the point at which canal preparation and obturation should terminate"
     }
    ],
    "units": [
@@ -1720,7 +1720,7 @@
    "conditions": "Source (AAE Standards in Endodontic Retreatment, 2019) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key anything about missed canals from this source.",
    "cites": [
     {
-     "src": "aae-retreatment-2019",
+     "src": "aae-treatment-standards-summary-2019",
      "loc": "Standards in Endodontic Retreatment",
      "quote": "missed canals"
     }
@@ -1739,8 +1739,8 @@
    "conditions": "Source (AAE retreatment standards, 2019) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key referral advice from this source.",
    "cites": [
     {
-     "src": "aae-retreatment-2019",
-     "loc": "Procedural errors",
+     "src": "aae-treatment-standards-summary-2019",
+     "loc": "Standards in Endodontic Retreatment",
      "quote": "apical transportation, ledging"
     }
    ],
@@ -1758,7 +1758,7 @@
    "conditions": "Source (AAE retreatment standards, 2019) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. The quote does not match the claim; the claim may belong to a different source or sentence.",
    "cites": [
     {
-     "src": "aae-retreatment-2019",
+     "src": "aae-treatment-standards-summary-2019",
      "loc": "Standards in Endodontic Retreatment",
      "quote": "remaining necrotic tissues, and microbes"
     }
@@ -1815,7 +1815,7 @@
    "conditions": "Source (AAE retreatment standards, 2019) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key extraction versus retreatment decision rules.",
    "cites": [
     {
-     "src": "aae-retreatment-2019",
+     "src": "aae-treatment-standards-summary-2019",
      "loc": "Standards in Endodontic Retreatment",
      "quote": "does not necessitate tooth extraction"
     }
