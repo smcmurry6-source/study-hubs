@@ -169,10 +169,10 @@
   },
   {
    "id": "EN-8",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "Normal apical tissues: not sensitive to percussion or palpation; intact lamina dura and uniform PDL space.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Intended content: normal apical tissues are not tender to percussion or palpation, with an intact lamina dura and a uniform PDL space. Name the real source (the AAE page or the BDJ table) and add a quote that was checked.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Test normal teeth first as the patient's baseline. Percussion and palpation tenderness is not specific to endodontic disease.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -447,29 +447,35 @@
   },
   {
    "id": "EN-20",
-   "status": "unverified",
+   "status": "verified",
    "risk": "high",
-   "claim": "A necrotic, infected canal is poorly reached by systemic antibiotics because the pulp tissue is no longer vascularized; local canal debridement addresses the source.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Do not extend this to all odontogenic infections or to trauma prophylaxis. Antibiotic decisions are a prescribing topic, so risk is raised to high.",
+   "claim": "In advanced endodontic infection the necrotic pulp has no blood supply, so orally given drugs cannot reach the canal; antibiotics reach only the surrounding tissues, and source control (disinfection and drainage) comes first.",
+   "conditions": "Source (AAE 2017 guidance, p. on efficacy) says this of advanced infections with liquefaction necrosis, and that pus in an abscess also limits blood supply and drug reach. It says antibiotics are only an adjunct, for systemic involvement (fever, malaise, cellulitis, lymphadenopathy) or immunocompromised/endocarditis-risk patients, after disinfection and drainage. Do not key an item on antibiotic choice, dose or prophylaxis from this record, and do not extend it to trauma or all odontogenic infections. 2017 guidance: check for newer guidance before keying prescribing.",
    "cites": [
     {
      "src": "aae-antibiotics-2017",
      "loc": "Comparison of efficacy",
      "quote": "no longer vascularized"
+    },
+    {
+     "src": "aae-antibiotics-2017",
+     "loc": "Comparison of efficacy",
+     "quote": "antibiotics should only be used as adjuvant therapies in cases with evidence of systemic involvement"
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-biology",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-21",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Early apical inflammation may produce periodontal ligament changes before a periapical radiolucency is visible; a normal image does not exclude symptomatic apical periodontitis.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Radiographic visibility depends on lesion stage, projection and anatomy.",
+   "claim": "Symptomatic apical periodontitis may show a normal-width periodontal ligament space on the radiograph, or a periapical radiolucency, depending on the stage of disease; so a radiograph without a lesion does not rule it out.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). A normal-width ligament space is one possible finding of symptomatic apical periodontitis, depending on stage. Radiographic visibility also depends on projection and anatomy (the source notes limits of radiographic examination).",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -481,14 +487,15 @@
     "endo"
    ],
    "topic": "endo-biology",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-22",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Pain history should record onset, duration, location, triggers, relief, referral, prior treatment and medications before the clinical tests are interpreted.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Patient descriptions can be imprecise and must be reconciled with examination findings.",
+   "claim": "The endodontic history covers the chief complaint, duration, location, onset, stimuli, relief, referral, medications and past or recent treatment; the history guides a preliminary diagnosis that the exam and tests then confirm.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Patient descriptions can be imprecise; the source says diagnosis cannot come from one piece of information and findings are combined (history, clinical exam, tests, radiographs). History items are from the source's table of examination procedures.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -500,26 +507,33 @@
     "endo"
    ],
    "topic": "endo-tests",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-23",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Test adjacent and contralateral teeth first to give the patient a comparison for normal cold and percussion responses.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Use clinically comparable control teeth and interpret results with the full exam.",
+   "claim": "Test adjacent and contralateral teeth first, so the patient knows a normal cold response; percussion and palpation testing likewise starts with normal teeth as a baseline.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Source says to test adjacent and contralateral teeth first for cold, and that percussion and palpation testing also begins with normal teeth as a baseline. Use comparable control teeth and interpret with the full exam.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
      "loc": "Normal Pulp",
      "quote": "test the adjacent teeth and contralateral teeth first"
+    },
+    {
+     "src": "aae-diagnosis-2013",
+     "loc": "Normal Apical Tissues",
+     "quote": "comparative testing for percussion and palpation should always begin with normal teeth as a baseline"
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-tests",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-24",
@@ -581,10 +595,10 @@
   },
   {
    "id": "EN-27",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "Percussion and palpation test response of the apical tissues, not pulp sensibility; a painful response can support symptomatic apical periodontitis.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Percussion tenderness is not specific to endodontic disease and needs a differential diagnosis.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Percussion tenderness is not specific to endodontic disease. The source says severe pain to percussion or palpation is highly indicative of a degenerating pulp.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -620,29 +634,40 @@
   },
   {
    "id": "EN-29",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Endodontic imaging commonly uses periapical views from more than one angle; bitewings can help assess coronal disease, while CBCT is reserved for cases where conventional imaging does not answer a clinical question.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Use the smallest field of view and justified imaging selection; not a routine CBCT indication.",
+   "claim": "The AAE lists new periapical radiographs (at least two), bitewing and CBCT as radiographic analysis in an endodontic diagnosis. Periapical films are the standard first-line image; CBCT is considered case by case, mainly for complex cases or when conventional images do not give enough information.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The first part is the AAE newsletter's table of examination procedures (radiographic analysis lists new periapicals, at least 2, bitewing, CBCT). The CBCT part is from a 2025 narrative review (European/UK authors), not a US guideline: it says periapicals are the standard first-line image and CBCT is considered case by case, mainly complex cases, with a small field of view. Do not key bitewing purpose (not stated in either source) or CBCT as routine.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
      "loc": "Radiographic analysis",
      "quote": "New periapicals (at least 2)"
+    },
+    {
+     "src": "endo-imaging-2025",
+     "loc": "Advanced imaging",
+     "quote": "Advanced imaging may be required when a diagnostic yield from a conventional dental radiograph does not provide sufficient useful information"
+    },
+    {
+     "src": "endo-imaging-2025",
+     "loc": "Abstract",
+     "quote": "CBCT is normally used for the more complex endodontic cases"
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-tests",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-30",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "AAE normal pulp is symptom-free and normally responsive to pulp tests; a brief cold response that stops after stimulus removal is typical.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Normal is a clinical category and does not assert histologically normal tissue.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Normal is a clinical category; the pulp may not be histologically normal. Compare with adjacent and contralateral teeth.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -658,10 +683,10 @@
   },
   {
    "id": "EN-31",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "Reversible pulpitis causes stimulus-evoked discomfort, commonly to cold or sweet, that stops quickly; spontaneous pain and significant periapical radiographic change are not typical.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Reassess after the cause is managed because the diagnosis may change.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Reassess after the cause is managed; the source says the tooth needs further evaluation to see if it returned to normal. Dentinal sensitivity mimics reversible pulpitis.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -677,10 +702,10 @@
   },
   {
    "id": "EN-32",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "Symptomatic irreversible pulpitis describes a vital inflamed pulp unable to heal; symptoms can include lingering thermal pain, spontaneous pain and referred pain, while percussion can still be normal.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. An exact lingering-time threshold is not universal and should not be keyed without a named source.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says lingering pain is 'often 30 seconds or longer' but its own case examples with 8 and 12 seconds of lingering pain were still diagnosed symptomatic irreversible pulpitis, so do not key a fixed time cutoff. Teeth may be hard to diagnose because percussion is normal; history and thermal tests are the main tools.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -696,10 +721,10 @@
   },
   {
    "id": "EN-33",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "Asymptomatic irreversible pulpitis is a clinical category with no reported symptoms and often normal thermal responses despite objective deep caries or likely pulp exposure.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Absence of symptoms does not establish pulpal health when objective findings indicate advanced disease.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Source: 'usually' respond normally to thermal testing and 'may have had' trauma or deep caries likely to result in exposure. Absence of symptoms does not mean healthy pulp.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -715,10 +740,10 @@
   },
   {
    "id": "EN-34",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "Pulp necrosis is death of the pulp and usually gives no response to cold or EPT; apical symptoms require a separate apical diagnosis.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Trauma, calcification and test technique can produce false negative sensibility results.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says necrotic pulp is also asymptomatic, that necrosis alone does not cause apical periodontitis unless the canal is infected, and that calcification, recent trauma or a tooth that is just not responding can give non-responsive results, so testing must be comparative. Cold and EPT are the source's listed pulp tests.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -734,10 +759,10 @@
   },
   {
    "id": "EN-35",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "Previously treated means endodontic canals have been obturated with filling material; the tooth typically does not respond to cold or electric pulp tests.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Evaluate the apical status separately; do not use a pulp test to infer the quality of the prior treatment.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says previously treated teeth 'typically' do not respond to thermal or electric tests. Evaluate the apical status separately; a pulp test says nothing about the quality of the prior treatment (this last caution is ours, not the source's).",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -753,10 +778,10 @@
   },
   {
    "id": "EN-36",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "Previously initiated therapy means partial endodontic treatment has already begun, such as pulpotomy or pulpectomy; pulp-test responses depend on what treatment was done.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Record prior treatment details because response interpretation varies with the remaining pulp.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Source: depending on the level of therapy the tooth may or may not respond to pulp testing. Record the prior treatment.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -795,10 +820,10 @@
   },
   {
    "id": "EN-38",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "Symptomatic apical periodontitis produces pain to biting, percussion or palpation; radiographs may show a normal-width ligament space early or a periapical radiolucency later.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. The radiographic appearance depends on stage and projection.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Radiographic appearance depends on the stage of disease. The source says severe pain to percussion or palpation is highly indicative of a degenerating pulp.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -814,10 +839,10 @@
   },
   {
    "id": "EN-39",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "Asymptomatic apical periodontitis is a pulpal-origin apical lesion that appears as a periapical radiolucency without pain to percussion or palpation.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Confirm that the finding is apical and evaluate nonendodontic radiolucent differentials.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Confirm the lesion is apical and of pulpal origin; the source defines it as pulpal origin. Nonendodontic radiolucent differentials are our caution, not the source's.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -833,10 +858,10 @@
   },
   {
    "id": "EN-40",
-   "status": "unverified",
+   "status": "verified",
    "risk": "high",
-   "claim": "Acute apical abscess has rapid onset, spontaneous pain, tenderness to pressure, pus and swelling; early cases may lack a visible radiographic lesion.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Assess systemic involvement, airway risk and spread, and provide urgent source control. Risk stays high.",
+   "claim": "Acute apical abscess is an inflammatory reaction to pulpal infection and necrosis with rapid onset, spontaneous pain, extreme tenderness of the tooth to pressure, pus formation and swelling; there may be no radiographic signs of destruction, and the patient often has malaise, fever and lymphadenopathy.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Source adds malaise, fever and lymphadenopathy. The newsletter gives no management steps: do not key antibiotic, drainage or airway decisions from this record.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -848,14 +873,15 @@
     "endo"
    ],
    "topic": "endo-apical-diagnosis",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-41",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Chronic apical abscess often has gradual onset, little discomfort and intermittent drainage through a sinus tract; a gutta-percha cone can be used radiographically to trace the tract's source.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. The sinus tract origin must be confirmed because a periodontal source can mimic an endodontic tract.",
+   "claim": "Chronic apical abscess is an inflammatory reaction to pulpal infection and necrosis with gradual onset, little or no discomfort and an intermittent discharge of pus through a sinus tract; a gutta-percha cone placed through the tract opening and radiographed shows its source.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says radiographically there are typically signs of osseous destruction such as a radiolucency. A periodontal source can mimic an endodontic tract (our caution, not in the source); confirm the tract's origin.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -867,14 +893,15 @@
     "endo"
    ],
    "topic": "endo-apical-diagnosis",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-42",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "Condensing osteitis is a localized diffuse radiopacity around a root apex associated with a low-grade inflammatory stimulus.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. The radiopacity requires a differential diagnosis and is not itself a pulpal diagnosis.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says it is usually seen at the apex and gives a case where it accompanied pulp necrosis with symptomatic apical periodontitis. The radiopacity needs a differential and is not itself a pulpal diagnosis (our caution).",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -968,22 +995,38 @@
   },
   {
    "id": "EN-47",
-   "status": "unverified",
+   "status": "verified",
    "risk": "high",
-   "claim": "A confirmed vertical root fracture in a single-rooted tooth often makes the tooth nonrestorable; management may require extraction, while selected multirooted teeth may be considered for root resection.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Prognosis depends on fracture location, tooth anatomy, periodontal support and restorability; refer complex cases. Risk stays high (extraction decision).",
+   "claim": "A vertical root fracture in a single-rooted tooth generally means the tooth has to be extracted; the AAE says no successful treatment has been developed for these teeth. In a multirooted tooth, removing the fractured root (root resection, root amputation or hemisection) may be offered, and this may need referral to a specialist.",
+   "conditions": "Read in the AAE cracks booklet (2022) and a 2022 review. The booklet is an educational publication, not a guideline, and its survival figures for amputation and hemisection come from older studies: do not key the numbers. The review notes repairs of the fracture reported for single-rooted teeth are case reports and need long-term study: do not key them as accepted treatment. Do not key 'nonrestorable'. Prognosis depends on fracture location, anatomy and periodontal support. Risk stays high (extraction decision).",
    "cites": [
     {
      "src": "aae-cracks-2022",
      "loc": "Treatment",
      "quote": "Single rooted teeth with a vertical root fracture will generally need to be extracted."
+    },
+    {
+     "src": "aae-cracks-2022",
+     "loc": "Conclusions, Vertical Root Fractures",
+     "quote": "Single rooted teeth will need to be extracted, as no successful treatment options have been developed for these teeth."
+    },
+    {
+     "src": "aae-cracks-2022",
+     "loc": "Treatment Options for Vertical Root Fractures",
+     "quote": "multi-rooted teeth have been saved with either a root resection, root amputation, or hemisection procedure"
+    },
+    {
+     "src": "endo-vrf-2022",
+     "loc": "Abstract",
+     "quote": "A vertical root fracture (VRF) is a complex complication that usually leads to tooth extraction."
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-cracks-vrf",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-48",
@@ -1070,10 +1113,10 @@
   },
   {
    "id": "EN-52",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "AAE vital pulp therapy includes indirect and direct pulp capping and partial or complete pulpotomy to preserve pulp vitality after caries, trauma or restorative exposure.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Eligibility depends on examination of the exposed pulp, restorability, asepsis and the patient's circumstances.",
+   "claim": "AAE describes vital pulp therapy as preserving pulp vitality and function after injury from trauma, caries or restorative procedures; its techniques have traditionally included indirect or direct pulp capping and partial or complete pulpotomy.",
+   "conditions": "Read in the full AAE position statement (2021). It adds that VPT can now be considered in mature teeth, including some with irreversible pulpitis, so do not key that VPT is limited to reversible pulpitis or immature teeth. Eligibility depends on diagnosis, exposure assessment, hemorrhage control and restorability; do not key case-selection rules from this record.",
    "cites": [
     {
      "src": "aae-vpt-2021",
@@ -1085,14 +1128,15 @@
     "endo"
    ],
    "topic": "endo-vpt-planning",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-53",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Indirect pulp capping places a protective material over deep dentin without exposing the pulp; the treatment aims to maintain pulp vitality under a sealed restoration.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Use the cited glossary definition and current caries-management guidance before keying treatment selection.",
+   "claim": "The AAE glossary defines an indirect pulp cap as a procedure in which a material is placed on a thin partition of remaining carious dentin that, if removed, might expose the pulp; the glossary words it for immature permanent teeth. The pulp is not uncovered.",
+   "conditions": "Compared word by word with the glossary (10th edition, 2020). The glossary limits the definition to immature permanent teeth; do not key an age limit either way, and do not key 'sealed restoration' or 'deep dentin' from this record. Use current caries-management guidance before keying treatment selection (stepwise or selective caries removal).",
    "cites": [
     {
      "src": "aae-glossary-2020",
@@ -1104,109 +1148,155 @@
     "endo"
    ],
    "topic": "endo-vpt-planning",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-54",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Direct pulp capping places a biocompatible material directly over a small pulp exposure when the pulp is suitable for preservation.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Case selection, contamination, hemostasis and definitive restoration affect the decision and prognosis.",
+   "claim": "The AAE glossary defines a direct pulp cap as a dental material placed directly on a mechanical or traumatic vital pulp exposure; capping a pulp aims to seal the wound so reparative dentin forms and the pulp stays vital.",
+   "conditions": "Compared word by word with the glossary (10th edition, 2020). The glossary names mechanical or traumatic exposure only; do not key that carious exposures are or are not suitable, or exposure size, contamination or hemostasis, from this record. Case selection and restoration affect prognosis.",
    "cites": [
     {
      "src": "aae-glossary-2020",
      "loc": "Direct pulp capping",
      "quote": "A dental material placed directly on a mechanical or traumatic vital pulp exposure."
+    },
+    {
+     "src": "aae-glossary-2020",
+     "loc": "pulp cap",
+     "quote": "to facilitate the formation of reparative dentin and maintenance of a vital pulp"
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-vpt-planning",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-55",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "A partial pulpotomy removes a limited superficial portion of exposed coronal pulp; a complete pulpotomy removes coronal pulp while retaining radicular pulp.",
-   "conditions": "Source (AAE Position Statement on Vital Pulp Therapy, 2021) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Key nothing on definitions of partial vs complete pulpotomy until the AAE statement is read.",
+   "claim": "A pulpotomy removes the coronal portion of a vital pulp to preserve the vitality of the radicular pulp; a partial (shallow or Cvek) pulpotomy removes only a small portion of the vital coronal pulp and preserves the rest of the coronal and radicular pulp. The AAE vital pulp therapy statement lists partial or complete pulpotomy among its techniques.",
+   "conditions": "Definitions are from the AAE glossary (10th edition, 2020); the VPT statement (2021) names the techniques but does not define them. The glossary does not define 'complete pulpotomy' by that name: treat it as the glossary's pulpotomy. Do not key how much pulp to remove; the VPT statement says that depends on tissue assessment.",
    "cites": [
     {
      "src": "aae-vpt-2021",
      "loc": "Vital pulp therapy techniques",
      "quote": "partial or complete pulpotomy"
+    },
+    {
+     "src": "aae-glossary-2020",
+     "loc": "pulpotomy",
+     "quote": "The removal of the coronal portion of a vital pulp as a means of preserving the vitality of the remaining radicular portion"
+    },
+    {
+     "src": "aae-glossary-2020",
+     "loc": "partial pulpotomy",
+     "quote": "The removal of a small portion of the vital coronal pulp as a means of preserving the remaining coronal and radicular pulp tissues."
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-vpt-planning",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-56",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "AAE describes sodium hypochlorite as an antimicrobial solution used during vital pulp therapy for hemostasis and disinfection at the dentin-pulp interface; hemostasis time is commonly 5 to 10 minutes in the statement.",
-   "conditions": "Source (AAE VPT position statement, 2021) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key a hemostasis time or the concentration.",
+   "claim": "The AAE VPT statement describes sodium hypochlorite as an antimicrobial solution that provides hemostasis and disinfects the dentin-pulp interface; hemostasis is typically achieved by bathing the resected pulp in it for 5 to 10 minutes, though recommended durations vary.",
+   "conditions": "Read in the full AAE position statement (2021). The statement says sodium hypochlorite can contact the pulp at concentrations from dilute to full strength: do not key a concentration. Key the 5 to 10 minutes only as 'typical, varies'.",
    "cites": [
     {
      "src": "aae-vpt-2021",
      "loc": "Use of Sodium Hypochlorite",
      "quote": "hemostasis for the pulp tissue is typically achieved"
+    },
+    {
+     "src": "aae-vpt-2021",
+     "loc": "Use of Sodium Hypochlorite",
+     "quote": "Sodium hypochlorite is an antimicrobial solution that provides hemostasis, disinfection of the dentin- pulp interface"
+    },
+    {
+     "src": "aae-vpt-2021",
+     "loc": "Use of Sodium Hypochlorite",
+     "quote": "in sodium hypochlorite for 5 to 10 minutes, although recommended durations may vary"
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-vpt-planning",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-57",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Calcium silicate cements, including MTA, are contemporary vital pulp therapy materials; the AAE statement reports favorable short-term results in selected permanent teeth with pulpitis.",
-   "conditions": "Source (AAE VPT position statement, 2021) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key outcome rates or comparisons of materials.",
+   "claim": "Calcium silicate cements, including MTA, are contemporary vital pulp therapy materials; the AAE statement reports success rates of 85 to 100 percent at 1 to 2 years in permanent teeth with irreversible pulpitis, ahead of calcium hydroxide, glass ionomer and resin materials.",
+   "conditions": "Read in the full AAE position statement (2021), a position statement summarizing studies, not a trial. The figures are 1 to 2 year ranges for selected cases: do not key a rate, a comparison between named materials, or long-term success.",
    "cites": [
     {
      "src": "aae-vpt-2021",
      "loc": "Use of Contemporary Materials in VPT",
      "quote": "MTA is one of many tricalcium silicates"
+    },
+    {
+     "src": "aae-vpt-2021",
+     "loc": "Use of Contemporary Materials in VPT",
+     "quote": "success rates range from 85-100% at 1-2 years"
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-vpt-planning",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-58",
-   "status": "unverified",
+   "status": "verified",
    "risk": "high",
-   "claim": "Symptomatic irreversible pulpitis is managed with definitive local dental treatment for pain, such as appropriate vital pulp therapy, pulpotomy/pulpectomy, root canal treatment or extraction based on diagnosis and restorability; antibiotics do not treat inflamed vital pulp.",
-   "conditions": "Source (AAE Endodontic Diagnosis newsletter, 2013) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key a treatment list or the antibiotic point; the AAE newsletter is from 2013.",
+   "claim": "By AAE's 2013 diagnostic terminology, symptomatic irreversible pulpitis is a vital inflamed pulp that cannot heal, with root canal treatment indicated. The 2021 AAE vital pulp therapy statement adds that this diagnosis is not necessarily an indication for pulpectomy, since more conservative treatment could be considered. AAE also says adjunctive antibiotics are not effective for it once adequate local treatment is done.",
+   "conditions": "Read in the 2013 newsletter, the 2021 VPT statement and the 2017 antibiotic guidance. The newsletter is old and the VPT statement softens it: do not key 'root canal treatment is the only treatment' for irreversible pulpitis. Do not key extraction criteria from these sources. High risk (antibiotic statement).",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
      "loc": "Symptomatic Irreversible Pulpitis",
      "quote": "root canal treatment is indicated"
+    },
+    {
+     "src": "aae-vpt-2021",
+     "loc": "Pulp management",
+     "quote": "A pretreatment diagnosis of irreversible pulpitis is not necessarily an indication for pulpectomy, as more conservative treatment could be considered."
+    },
+    {
+     "src": "aae-antibiotics-2017",
+     "loc": "Use of adjunctive antibiotics",
+     "quote": "are not effective in preventing or ameliorating signs and symptoms in cases with irreversible pulpitis"
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-emergencies-antibiotics",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-59",
-   "status": "unverified",
+   "status": "verified",
    "risk": "high",
-   "claim": "For a localized acute apical abscess, urgent source control is canal debridement and drainage when indicated; systemic antibiotics are not a substitute for local treatment.",
-   "conditions": "Source (AAE antibiotics guidance, 2017) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key antibiotic or drainage statements for acute abscess.",
+   "claim": "AAE says the key to managing an infection of endodontic origin, such as a localized acute apical abscess, is adequate debridement of the infected canal and drainage, with incision and drainage of localized swelling; adjunctive antibiotics are not effective in a localized abscess once adequate local treatment has been done.",
+   "conditions": "Read in the AAE guidance (2017, about nine years old). The guidance does not say what to do when local debridement and drainage cannot be done at the visit: the evidence is unclear. Spreading infections and systemic involvement are handled differently (see the antibiotic records). Do not key antibiotic choice or dose. High risk.",
    "cites": [
     {
      "src": "aae-antibiotics-2017",
@@ -1218,14 +1308,15 @@
     "endo"
    ],
    "topic": "endo-emergencies-antibiotics",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-60",
-   "status": "unverified",
+   "status": "verified",
    "risk": "high",
-   "claim": "AAE states adjunctive antibiotics are not effective for irreversible pulpitis, symptomatic apical periodontitis or localized acute apical abscess once adequate local debridement and drainage have been achieved.",
-   "conditions": "Source (AAE antibiotics guidance, 2017) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key which diagnoses antibiotics are or are not indicated for; high risk (prescribing).",
+   "claim": "AAE says studies show adjunctive antibiotics are not effective in preventing or easing signs and symptoms of irreversible pulpitis, symptomatic apical periodontitis or a localized acute apical abscess once adequate local debridement, medication and drainage (if indicated) have been achieved.",
+   "conditions": "Read in the AAE guidance (2017, about nine years old). Applies only after adequate local treatment, to these three localized diagnoses. It does not cover spreading infection, systemic involvement, immunocompromise or cases where local treatment cannot be done (see EN-61). Do not key a prescribing decision from this record. High risk.",
    "cites": [
     {
      "src": "aae-antibiotics-2017",
@@ -1237,14 +1328,15 @@
     "endo"
    ],
    "topic": "endo-emergencies-antibiotics",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-61",
-   "status": "unverified",
+   "status": "verified",
    "risk": "high",
-   "claim": "AAE reserves therapeutic systemic antibiotics as an adjunct for endodontic infection with systemic involvement, after endodontic disinfection and drainage of swelling when present.",
-   "conditions": "Source (AAE antibiotics guidance, 2017) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key when systemic antibiotics are indicated; high risk (prescribing, immunocompromise).",
+   "claim": "AAE says antibiotics should only be used as adjuncts in cases with evidence of systemic involvement (fever, malaise, cellulitis or lymphadenopathy), after adequate endodontic disinfection and drainage of swelling if present. Spreading infections and immunocompromised patients or those with predisposing conditions are handled separately.",
+   "conditions": "Read in the AAE guidance (2017, about nine years old). The guidance separately says immunocompromised patients or those with predisposing conditions (for example previous endocarditis) should be medicated prophylactically, and that antibiotics with local treatment are the standard of care for spreading infection: do not key 'only with systemic involvement' without these. Do not key a drug, dose or duration. High risk.",
    "cites": [
     {
      "src": "aae-antibiotics-2017",
@@ -1256,14 +1348,15 @@
     "endo"
    ],
    "topic": "endo-emergencies-antibiotics",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-62",
-   "status": "unverified",
+   "status": "verified",
    "risk": "high",
-   "claim": "Trismus, dyspnea or dysphagia with an odontogenic infection can signal spread into deep fascial spaces and warrants urgent escalation for airway and medical assessment.",
-   "conditions": "Source (AAE antibiotics guidance, 2017) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Emergency recognition; do not key until read.",
+   "claim": "AAE's table pairs trismus, dyspnea and dysphagia with possible spread of infection to poorly vascularized fascial spaces (submandibular, sublingual, masseteric, parapharyngeal, retropharyngeal) and lists hospitalization, culture and sensitivity, and IV antibiotics as management.",
+   "conditions": "Read in the AAE guidance (2017, about nine years old), from a table of signs, possible conditions and management strategies. The table lists the three signs together; do not key that any single sign alone means deep space spread, and do not key 'airway' wording, which the source does not use. Emergency recognition: high risk.",
    "cites": [
     {
      "src": "aae-antibiotics-2017",
@@ -1275,14 +1368,15 @@
     "endo"
    ],
    "topic": "endo-emergencies-antibiotics",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-63",
-   "status": "unverified",
+   "status": "verified",
    "risk": "high",
    "claim": "When antibiotics are indicated as an adjunct, AAE advises the shortest effective course, minimizing broad-spectrum use and monitoring the patient closely.",
-   "conditions": "Source (AAE antibiotics guidance, 2017) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key course length or antibiotic choice.",
+   "conditions": "Read in the AAE guidance (2017, about nine years old). The guidance gives no course length or drug here (it lists penicillin VK and amoxicillin as first line elsewhere, penicillin-allergic alternatives later): do not key length, drug or dose from this record. High risk (prescribing).",
    "cites": [
     {
      "src": "aae-antibiotics-2017",
@@ -1454,22 +1548,33 @@
   },
   {
    "id": "EN-72",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Working length is the distance from a coronal reference point to the point at which canal preparation and obturation should end, usually near the apical constriction.",
-   "conditions": "Cited source is abstract only and does not contain the quote or the definition; the claim is unconfirmed against it. Re-cite to endo-imaging-2025 (working length from a coronal reference point to the apical constriction) before keying. The apical constriction is the usual target but is not the radiographic apex.",
+   "claim": "Working length is the distance from a coronal reference point to the point where canal preparation and obturation should end. It is usually set at or near the apical constriction, about 0.5 to 1.0 mm from the anatomical apex, and an electronic apex locator is used with verifying radiographs.",
+   "conditions": "The definition is the AAE glossary's, repeated in a 2010 study on extracted teeth (a small laboratory-type study, not a guideline; its own findings are not needed here). The 0.5 to 1.0 mm figure is from the AAE Treatment Standards executive summary (2019), which says it was established empirically, and the apical constriction is not found reliably on a radiograph (2010 study; imaging review 2025). The apical constriction is not the radiographic apex; with open apices or resorption it may be lost, so a radiograph is used. Do not key a single millimeter distance as exact.",
    "cites": [
     {
      "src": "endo-working-length-2016",
      "loc": "Introduction",
      "quote": "the distance from a coronal reference point to the point at which canal preparation and obturation should terminate"
+    },
+    {
+     "src": "endo-imaging-2025",
+     "loc": "Working length",
+     "quote": "The working length is determined by measuring the distance from the coronal reference point to the apical constriction using an electronic apex locator (EAL)."
+    },
+    {
+     "src": "aae-treatment-standards-summary-2019",
+     "loc": "Standards in Canal Preparation",
+     "quote": "has been established empirically to be 0.5 to 1.0mm from the anatomical apex"
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-access-anatomy",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-73",
@@ -1723,10 +1828,10 @@
   },
   {
    "id": "EN-86",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "A missed canal may retain pulp tissue or infection and is a recognized cause of persistent disease after root canal treatment.",
-   "conditions": "Source (AAE Standards in Endodontic Retreatment, 2019) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key anything about missed canals from this source.",
+   "claim": "AAE lists missed canals, with incomplete treatment, poor obturation and coronal leakage, among the common causes of root canal failure that can be corrected with retreatment.",
+   "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. Do not key why a missed canal causes failure (retained tissue or infection) or how common it is from this record.",
    "cites": [
     {
      "src": "aae-treatment-standards-summary-2019",
@@ -1738,14 +1843,15 @@
     "endo"
    ],
    "topic": "endo-procedural-errors",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-87",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Ledges, canal transportation and perforations can compromise cleaning and sealing; technically complex procedural errors are appropriate reasons for endodontic specialist referral.",
-   "conditions": "Source (AAE retreatment standards, 2019) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key referral advice from this source.",
+   "claim": "AAE says procedural errors that nonsurgical retreatment cannot correct, such as perforation, apical transportation, ledging, loss of length or removal of separated instruments, are best treated surgically by an endodontic specialist; for complex retreatment, referral is preferred over extraction.",
+   "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. Do not key that every ledge or transportation needs referral, or how these errors affect cleaning and sealing. The canal-preparation standard only says to avoid such mishaps.",
    "cites": [
     {
      "src": "aae-treatment-standards-summary-2019",
@@ -1757,26 +1863,28 @@
     "endo"
    ],
    "topic": "endo-procedural-errors",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-88",
-   "status": "unverified",
+   "status": "partial",
    "risk": "medium",
-   "claim": "A separated instrument does not automatically make a tooth hopeless; management considers infection, canal anatomy, fragment location, bypass/removal risk and the overall prognosis.",
-   "conditions": "Source (AAE retreatment standards, 2019) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. The quote does not match the claim; the claim may belong to a different source or sentence.",
+   "claim": "AAE lists removal of separated instruments among procedural errors that, when nonsurgical retreatment cannot correct them, are best treated surgically by an endodontic specialist; the summary does not call such a tooth hopeless.",
+   "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. The original claim (management factors: infection, anatomy, fragment location, bypass or removal risk, prognosis) is not supported by anything read: do not key those factors or any 'not hopeless' rule. Key only the specialist-surgery statement.",
    "cites": [
     {
      "src": "aae-treatment-standards-summary-2019",
      "loc": "Standards in Endodontic Retreatment",
-     "quote": "remaining necrotic tissues, and microbes"
+     "quote": "loss of length, or removal of separated instruments, are best treated surgically by an endodontic specialist"
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-procedural-errors",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-89",
@@ -1799,41 +1907,63 @@
   },
   {
    "id": "EN-90",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Follow-up evaluates symptoms, sinus tract, percussion/palpation, function, restoration integrity and serial periapical healing; an asymptomatic tooth can still require radiographic review.",
-   "conditions": "Source (AAE Endodontic Competency White Paper, 2017) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key a follow-up schedule or examination list.",
+   "claim": "After root canal treatment the dentist assesses healing with clinical measures (signs and symptoms, test results, clinical findings) and radiographic measures (evidence of pathosis, bone regeneration, procedural errors, coronal leakage), and recognizes when referral for retreatment or surgery is indicated. European guidelines, as summarized in a 2025 review, call for an intraoral radiograph each year until periapical healing is complete, or up to four years where lesions persist.",
+   "conditions": "The white paper (2017) lists competencies and what the dentist must understand, not a follow-up protocol. The yearly radiograph schedule is a European (ESE) recommendation reported in a 2025 review: US practice may differ, so do not key the schedule. Do not key sinus tract, percussion, palpation or function as the AAE's required follow-up items.",
    "cites": [
     {
      "src": "aae-competency-2017",
      "loc": "Post-treatment healing",
      "quote": "Evaluate post-treatment healing"
+    },
+    {
+     "src": "aae-competency-2017",
+     "loc": "Outcome assessment",
+     "quote": "radiographic evidence of pathosis; radiographic evidence of osseous regeneration"
+    },
+    {
+     "src": "endo-imaging-2025",
+     "loc": "Follow-up imaging",
+     "quote": "The ESE guidelines 25 recommend that an IOPA is taken annually until complete healing of the periapical tissues, or up to four years where persistent lesions are considered to be associated with post-treatment disease"
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-outcomes",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-91",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Persistent disease after root canal treatment does not automatically require extraction; reassess the cause and consider nonsurgical retreatment, surgery, referral or extraction based on prognosis and patient preference.",
-   "conditions": "Source (AAE retreatment standards, 2019) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key extraction versus retreatment decision rules.",
+   "claim": "Persistent disease after root canal treatment does not necessitate extraction. Find the cause through clinical assessment and imaging; nonsurgical retreatment, surgery or referral to an endodontic specialist (preferred over extraction for complex retreatment) are options, with extraction among them, chosen with the patient's preferences and the prognosis in mind.",
+   "conditions": "The retreatment standards come from the AAE Treatment Standards executive summary (2019); the full Treatment Standards were not read. The list of options and the patient-preference point come from the AAE competency white paper (2017). Do not key decision rules for extraction versus retreatment.",
    "cites": [
     {
      "src": "aae-treatment-standards-summary-2019",
      "loc": "Standards in Endodontic Retreatment",
      "quote": "does not necessitate tooth extraction"
+    },
+    {
+     "src": "aae-competency-2017",
+     "loc": "Outcome assessment",
+     "quote": "hemi-section and root amputation, intentional replantation, extraction, and no treatment"
+    },
+    {
+     "src": "aae-competency-2017",
+     "loc": "Measuring Competence",
+     "quote": "Determine patient preferences for treatment options"
     }
    ],
    "units": [
     "endo"
    ],
    "topic": "endo-outcomes",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-92",
