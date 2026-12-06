@@ -1096,13 +1096,19 @@ function lintBoards(A){
        fixture: the first hub with questions, its page and content rewritten on the way here (in this test only, in a context
        of its own), with { plain: "Core", full: "Deep dive" }, "hy": false, and in one lecture a heading and a <section>
        with ids that its questions name (the heading in As taught only, the section in both levels). */
-    if (!vp.isMobile && firstHub.length) {
-      const hub = firstHub[0], name = `${hub} as a fixture with notes.levels, "hy": false and sections (${label})`;
+    /* The fixture's hub is the first one with a lecture to build it from (Plain English notes, an h4 in As taught, 3
+       questions): among the hubs checked, then the repo's other hubs on the engine. Since pharm was taught (T-18, 2026-12-06)
+       boards has questions, and so comes first, but it has these settings for real (walked above) and no h4 in its notes. */
+    const fixLec = h => { try { const rd = f => JSON.parse(fs.readFileSync(content(h, f), 'utf8')), core = rd('core.json'), Q = rd('questions.json'), N = rd('notes.json');
+      return (core.lectures || []).find(l => (N.plain || {})[l.id] && /<h4\b/.test((N.full || {})[l.id] || '') && Q.filter(q => q.lec === l.id).length >= 3) || null; } catch (e) { return null; } };
+    const fixHub = !vp.isMobile && firstHub.length ? engineHubs.concat(allHubs.filter(h => !engineHubs.includes(h) && fs.existsSync(content(h, 'core.json')))).find(h => qCount(h) && fixLec(h)) : null;
+    if (!vp.isMobile && firstHub.length && !fixHub) notes.push(`notes.levels fixture (${label}): no hub has a lecture with Plain English notes, an h4 and 3 questions to build it from, not walked`);
+    if (fixHub) {
+      const hub = fixHub, name = `${hub} as a fixture with notes.levels, "hy": false and sections (${label})`;
       const rd = f => JSON.parse(fs.readFileSync(content(hub, f), 'utf8'));
       const core = rd('core.json'), Q = rd('questions.json'), N = rd('notes.json');
-      const L = (core.lectures || []).find(l => (N.plain || {})[l.id] && /<h4\b/.test((N.full || {})[l.id] || '') && Q.filter(q => q.lec === l.id).length >= 3);
-      if (!L) problems.push(`${name}: no lecture with Plain English notes, an h4 and 3 questions to build the fixture from`);
-      else {
+      const L = fixLec(hub);
+      {
         const lq = Q.filter(q => q.lec === L.id);
         core.hy = false; core.likelyTopics = []; core.index = (core.index || []).map(x => [x[0], x[1], 0, x[3]]);
         Q.forEach(q => { delete q.likely; });

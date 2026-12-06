@@ -59,6 +59,12 @@ which merged #111, #110, #94, #98 and #99 with their commits, then their fixes f
   to that model itself (no default model; the id is checked against OpenRouter's list first).
 - CI's fast job runs the checker, item sheet and task helper tests ("Boards tools").
 
+**Done 2026-12-06, T-18 (#624):** pharm is `taught`, with 60 checked items (32 standalone, 28 in 7 cases; cog
+6/39/15) through stage 4, stage 5 and four 4b rounds (`verify/pharm-r1` to `pharm-r5`), nothing dropped. The brief's
+outcome has the details. Spot check: `node tools/boards/item-sheet.js pharm --sample 10`. **Left for pharm's growth to
+84 (T-21):** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
+the INR with warfarin at sustained doses (0102 is silent on it).
+
 **Next (each one PR into `claude/boards-hub`; sessions on different units can run at once):**
 
 1. **The October PRs** (`ENGINE_PLAN.md` section 6) have all landed (above): #110, #111, #94, #98 and #99 through #620,
@@ -66,7 +72,8 @@ which merged #111, #110, #94, #98 and #99 with their commits, then their fixes f
    Merging into this branch: **a standing OK** (Sam, 2026-12-05: "Standing merge is good"): when CI is green, the session
    that opened a PR into `claude/boards-hub` merges it (a merge commit, not a squash, when it brings `main` in). `main`
    and PR #70 still wait for Sam's "merge".
-2. **T-20** (finish medcx: #91), **T-18** (pharm items), **T-19** (perio items; #87 is in): one unit a session.
+2. **T-20** (finish medcx: #91), **T-18** (pharm items: done 2026-12-06, below), **T-19** (perio items; #87 is in): one
+   unit a session.
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks): endo and
    anes first (their facts exist, but 40 endo and 5 anes records are still `unverified`: T-21's table), opath and rad
    after the image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.

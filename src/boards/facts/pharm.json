@@ -515,7 +515,7 @@
    "id": "RX-7",
    "status": "verified",
    "risk": "high",
-   "claim": "NSAID cautions: boxed warning for cardiovascular thrombotic events (MI, stroke) and GI bleeding; contraindicated around CABG surgery; ibuprofen can blunt low-dose aspirin's antiplatelet effect; pregnancy limits in PG-6.",
+   "claim": "NSAID cautions: boxed warning for cardiovascular thrombotic events (MI, stroke) and GI bleeding; contraindicated around CABG surgery; ibuprofen can blunt low-dose aspirin's antiplatelet effect; warfarin and NSAIDs together carry a higher risk of serious GI bleeding than either alone; pregnancy limits in PG-6.",
    "cites": [
     {
      "src": "dm-ibuprofen",
@@ -531,6 +531,11 @@
      "src": "dm-ibuprofen",
      "loc": "Clinical Pharmacology, Pharmacodynamics",
      "quote": "showed an interaction with the antiplatelet activity of aspirin"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Precautions, Drug Interactions (Warfarin-type anticoagulants)",
+     "quote": "The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone"
     }
    ],
    "units": [
@@ -870,6 +875,11 @@
    "risk": "high",
    "claim": "Fluconazole (azoles) + warfarin: raised prothrombin time and bleeding events; + sulfonylureas (glipizide, glyburide): clinically significant hypoglycemia; + statins metabolized by CYP3A4 (atorvastatin, simvastatin) or CYP2C9 (fluvastatin): myopathy and rhabdomyolysis; QT prolongation risk, and avoid with erythromycin.",
    "cites": [
+    {
+     "src": "dm-fluconazole",
+     "loc": "Precautions, Drug Interactions (Coumarin-type anticoagulants)",
+     "quote": "bleeding events (bruising, epistaxis, gastrointestinal bleeding, hematuria, and melena) have been reported in association with increases in prothrombin time in patients receiving fluconazole concurrently with warfarin"
+    },
     {
      "src": "dm-fluconazole",
      "loc": "Precautions, Drug Interactions",
