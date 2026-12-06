@@ -19,6 +19,41 @@ them): **"merge, launch all at once. yes to all other recomendations"**, then **
 - **At least 20% level 3, at most 20% level 1** in each unit (`BUILD_SPEC.md` 4.3).
 - **The exam note:** "INBDE · Aug–Oct 2028 (expected)"; the page stays up through October 2028.
 
+**Done 2026-12-06 (#622, T-20: launch step 4, medcx finished):** #91 landed with its commits (T-06's 60 items and 8
+cases), then: `exam` and `ov.adex` out; stage 4a's 44 fixes confirmed applied (`verify/medcx-r2/README.md`); 13 of #91's items
+rewritten to level 3 (4 of them later dropped); the seven medcx benchmark items moved in (`b-medcx-0001` to `0005`, `0008`, `0009`; `0006` and
+`0007` stay in the bench for T-19, which wires them into `c-perio-0010` with `b-perio-0002` and `0003`); stage 4b in three
+rounds of fresh checker agents (`verify/medcx-r2/`). **medcx is `taught`: 55 checked items (31 standalone, 24 in 8
+cases), levels 6/38/11 (level 3 20.0%, level 1 10.9%), 6 negatives;** the build publishes them. Twelve items failed a
+second check after one fix round and were dropped, their ids retired in `tools/question-ids/boards.txt`: `b-medcx-0102`,
+`0103`, `0110`, `0116`, `0117`, `0129`, `0131`, `0132`, `0141`, `0148`, `0152`, `0155`. With boards publishing questions,
+two tests that took "the first hub with questions" now skip a hub that can't serve them: Ask Timmy's test
+(`tools/timmy/test.mjs`: the course checks need questions in two courses, and boards is held only to the content kinds it
+has) and the smoke test's notes-levels fixture (`tools/ci/smoke.js`: medcx's notes have no h4, so the fixture takes a
+lecture from another hub).
+
+**For T-21 when medcx grows to 84 (part B),** from stage 4b:
+- **Write again, new ids, the twelve dropped concepts** (blueprint concept: the dropped item): ie-prophylaxis-high-risk-cardiac-history
+  (0103, case 1), ada-dental-bp-action (0102 case 1, 0110 case 3, 0132 standalone), local-hemostasis (0116, case 4),
+  seizure-first-aid (0129, case 8), history-conditions-and-current-function (0131), doac-dental-management (0141),
+  cirrhosis-hemostasis-and-labs (0148), antiresorptive-risk-and-drug-holiday (0152), pregnancy-dental-care-and-medications
+  (0155), cancer-treatment-blood-counts (0117, case 5). The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short by
+  exactly these. Each failed on a giveaway or a second defensible answer: the round tables in `verify/medcx-r2/` say how,
+  so a rewrite starts from the flag. The BP items: a key that isn't the one cautious option among three "Proceed" or
+  "Treat now" options. 0117: the archived NIDCR 75,000/mm³ line was flagged three times; key a platelet item on a
+  current source or on the consult, not on one number.
+- **Enrich three explanations** (correct as they are; round 3 asked for more): `b-medcx-0126`, say why epinephrine is
+  fine in stable sickle cell disease (SCD-5's conditions: the older advice to avoid vasoconstrictors isn't supported);
+  `b-medcx-0130`, tie the stroke signs to his sickle cell disease and say to tell EMS about the earlier episode;
+  `b-medcx-0118`, rewrite the stem around counts drawn 3 days ago ("today's blood draw" points to "within 24 hours").
+  Each edit is a changed item: one more fresh check.
+- **The blueprint:** the seven benchmark items' concepts aren't in medcx's blueprint (the count check's UNKNOWN-CONCEPT
+  lines); add them. Two overlap #91 items: `b-medcx-0113` with bench `0003`, and `0124` with bench `0009`. Keep one
+  angle each.
+- **The extra refs** the count check lists (0101 ASA-4, 0115 AC-5, 0120 RES-9, 0122 RES-8, 0126 SCD-4, 0128 SYN-3,
+  0140 AC-5) are facts the item's explanation or why lines lean on beyond its blueprint row; add them to the blueprint
+  rows or leave them.
+
 **Done 2026-12-06 (#621, launch step 3's content half):** #87, #103, #104 and #106 landed with their commits. Perio
 is in `config.UNITS` as coming (after pharm and medcx), through the converter, with no `exam` tag and no practice buttons in
 its notes; Session 7's two fixes were already in #87's last commit; its blueprint plans 17 of 60 items at level 3 and 1 at
@@ -66,7 +101,7 @@ which merged #111, #110, #94, #98 and #99 with their commits, then their fixes f
    Merging into this branch: **a standing OK** (Sam, 2026-12-05: "Standing merge is good"): when CI is green, the session
    that opened a PR into `claude/boards-hub` merges it (a merge commit, not a squash, when it brings `main` in). `main`
    and PR #70 still wait for Sam's "merge".
-2. **T-20** (finish medcx: #91), **T-18** (pharm items), **T-19** (perio items; #87 is in): one unit a session.
+2. **T-18** (pharm items), **T-19** (perio items; #87 is in): one unit a session. T-20 (medcx) is done (#622, above).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks): endo and
    anes first (their facts exist, but 40 endo and 5 anes records are still `unverified`: T-21's table), opath and rad
    after the image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
