@@ -1218,5 +1218,368 @@
   "url": "https://openstax.org/books/pharmacology/pages/2-2-pharmacokinetics-and-pharmacodynamics",
   "kind": "html",
   "date": "2024"
+ },
+ "aae-diagnosis-2013": {
+  "title": "Endodontic Diagnosis: ENDODONTICS: Colleagues for Excellence",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/newsletter/endodontic-diagnosis/",
+  "fetch": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2023/12/Fall2013-EndoDiagnosis.pdf",
+  "kind": "pdf",
+  "date": "2013"
+ },
+ "endo-pulp-tests-2010": {
+  "title": "Dental Pulp Testing: A Review",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Chen E, Abbott PV. Int J Dent 2009;2009:365785",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2837315/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2837315/fullTextXML",
+  "kind": "xml",
+  "date": "2009"
+ },
+ "aae-antibiotics-2017": {
+  "title": "AAE Guidance on the Use of Systemic Antibiotics in Endodontics",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2017/06/aae_systemic-antibiotics.pdf",
+  "kind": "pdf",
+  "date": "2017"
+ },
+ "endo-cracked-tooth-2012": {
+  "title": "Diagnosis of cracked tooth syndrome",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3467890/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3467890/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "endo-vrf-2022": {
+  "title": "Vertical Root Fracture in Non-Endodontically and Endodontically Treated Teeth: Current Understanding and Future Challenge",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8707645/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8707645/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "aae-cracks-2022": {
+  "title": "Cracked Teeth and Vertical Root Fractures: A New Look at a Growing Problem",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2022/12/ecfe-2022-edition-FINAL.pdf",
+  "kind": "pdf",
+  "date": "2022"
+ },
+ "endo-nonodontogenic-2013": {
+  "title": "Diagnostic challenges of nonodontogenic toothache",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3569403/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3569403/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "endo-odontogenic-sinusitis-2022": {
+  "title": "Odontogenic sinusitis: A state-of-the-art review",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9126162/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9126162/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "aae-vpt-2021": {
+  "title": "AAE Position Statement on Vital Pulp Therapy",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/wp-content/uploads/2021/05/VitalPulpTherapyPositionStatement_v2.pdf",
+  "kind": "pdf",
+  "date": "2021"
+ },
+ "aae-glossary-2020": {
+  "title": "Glossary of Endodontic Terms, Tenth Edition",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/clinical-resources/glossary-endodontic-terms/",
+  "fetch": "https://www.aae.org/specialty/?wpdmdl=11847",
+  "kind": "pdf",
+  "date": "2020"
+ },
+ "endo-phenotype-anatomy-2021": {
+  "title": "A novel system for classifying tooth root phenotypes",
+  "org": "Peer-reviewed anatomy study (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8570528/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8570528/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "endo-mandibular-incisors-2022": {
+  "title": "Root canal anatomy of human permanent mandibular incisors and mandibular canines: A systematic review",
+  "org": "Peer-reviewed systematic review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9274686/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9274686/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "endo-premolar-anatomy-2024": {
+  "title": "Systematic review and meta-analysis of root morphology and canal configuration of permanent premolars using cone-beam computed tomography",
+  "org": "Peer-reviewed systematic review and meta-analysis (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11149329/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11149329/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "endo-mandibular-premolars-2013": {
+  "title": "Root Anatomy and Root Canal Configuration of Human Permanent Mandibular Premolars: A Systematic Review",
+  "org": "Peer-reviewed systematic review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3881342/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3881342/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "endo-maxillary-first-molar-2022": {
+  "title": "Evaluation of Root Anatomy and Canal Configuration of Human Permanent Maxillary First Molar Using Cone-Beam Computed Tomography: A Systematic Review",
+  "org": "Peer-reviewed systematic review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9408299/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9408299/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "endo-maxillary-molar-mb2-2018": {
+  "title": "Locating the second mesiobuccal canal in maxillary molars: challenges and solutions",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6159800/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6159800/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "endo-mandibular-first-molar-2023": {
+  "title": "Root and canal anatomy of mandibular first molars using micro-computed tomography: a systematic review",
+  "org": "Peer-reviewed systematic review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10228077/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10228077/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "endo-mandibular-second-molar-2022": {
+  "title": "Root anatomy and canal configuration of human permanent mandibular second molar: A systematic review",
+  "org": "Peer-reviewed systematic review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8896125/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8896125/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "endo-working-length-2016": {
+  "title": "Determination of Working Length of Root Canal",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4921252/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4921252/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ },
+ "endo-imaging-2025": {
+  "title": "The role of imaging in endodontics",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991906/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991906/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-irrigation-2024": {
+  "title": "Expert consensus on irrigation and intracanal medication in root canal therapy",
+  "org": "Peer-reviewed expert consensus (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10907616/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10907616/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "endo-obturation-2014": {
+  "title": "Ability of New Obturation Materials to Improve the Seal of the Root Canal System: A Review",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3939610/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3939610/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "endo-resorption-2022": {
+  "title": "Present status and future directions: Root resorption",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9790676/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9790676/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "iadt-fractures-2020": {
+  "title": "IADT Guidelines: Fractures and Luxations of Permanent Teeth",
+  "org": "International Association of Dental Traumatology; endorsed by the American Academy of Pediatric Dentistry",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/e_iadt-fractures.pdf",
+  "kind": "pdf",
+  "date": "2020"
+ },
+ "iadt-avulsion-2020": {
+  "title": "IADT Guidelines: Avulsion of Permanent Teeth",
+  "org": "International Association of Dental Traumatology; endorsed by the American Academy of Pediatric Dentistry",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/e_iadt-avulsion.pdf",
+  "kind": "pdf",
+  "date": "2020"
+ },
+ "aae-retreatment-2019": {
+  "title": "Treatment Standards: Standards in Endodontic Retreatment",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2019/11/TreatmentStandards_2019.pdf",
+  "kind": "pdf",
+  "date": "2019"
+ },
+ "endo-outcomes-cos-2025": {
+  "title": "COS-ENDO: Elevating Evidence-Based Endodontics Through Standardized Outcomes",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/cos-endo-elevating-evidence-based-endodontics-through-standardized-outcomes/",
+  "kind": "html",
+  "date": "2025"
+ },
+ "aae-competency-2017": {
+  "title": "Endodontic Competency White Paper",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2017/09/EndodonticCompetency_WhitePaper_v2.pdf",
+  "kind": "pdf",
+  "date": "2017"
+ },
+ "endo-restoration-2013": {
+  "title": "Impact of the quality of coronal restoration versus the quality of root canal fillings on success of root canal treatment: a systematic review and meta-analysis",
+  "org": "Peer-reviewed systematic review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3815527/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3815527/fullTextXML",
+  "kind": "xml",
+  "date": "2011",
+  "citation": "Gillen BM, et al. J Endod 2011 (doi 10.1016/j.joen.2011.04.002); the PMC copy is the author manuscript"
+ },
+ "aap-mucogingival-2018": {
+  "title": "Mucogingival conditions in the natural dentition: Narrative review, case definitions, and diagnostic considerations",
+  "org": "American Academy of Periodontology (2017 World Workshop report)",
+  "url": "https://aap.onlinelibrary.wiley.com/doi/full/10.1002/JPER.16-0671",
+  "kind": "html",
+  "date": "2018"
+ },
+ "cal-indirect-2022": {
+  "title": "Clinical attachment loss: estimation by direct and indirect methods",
+  "org": "Peer-reviewed observational study",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9376648/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9376648/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ },
+ "efp-peri-implant-s3-2023": {
+  "title": "Prevention and treatment of peri-implant diseases—The EFP S3 level clinical practice guideline",
+  "org": "European Federation of Periodontology",
+  "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+  "kind": "html",
+  "date": "2023"
+ },
+ "europepmc-periodontal-diagnosis-2025": {
+  "title": "Consensus Report of the 20th European Workshop on Periodontology: Contemporary and Emerging Technologies in Periodontal Diagnosis",
+  "org": "20th European Workshop on Periodontology (consensus report)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12286652/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12286652/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "manual-probing-2022": {
+  "title": "Reproducibility of Manual Periodontal Probing Following a Comprehensive Standardization and Calibration Training Program",
+  "org": "Peer-reviewed clinical methods study",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9552317/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9552317/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "local-anesthesia-review": {
+  "title": "Local Anaesthesia in Dentistry: A Review",
+  "org": "Open-access review (Europe PMC)",
+  "citation": "Decloux D, Ouanounou A. Int Dent J. 2021;71(2):87-95. doi:10.1111/idj.12615",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9275172/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9275172/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "topical-anesthetics-review": {
+  "title": "The efficiency of topical anesthetics as antimicrobial agents: A review of use in dentistry",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115368/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6115368/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "ianb-review": {
+  "title": "A basic review on the inferior alveolar nerve block techniques",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173572/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4173572/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "mandibular-block-review": {
+  "title": "Neural Blockade Anaesthesia of the Mandibular Nerve and Its Terminal Branches: Rationale for Different Anaesthetic Techniques Including Their Advantages and Disadvantages",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3119427/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3119427/fullTextXML",
+  "kind": "xml",
+  "date": "2011"
+ },
+ "local-anesthesia-techniques": {
+  "title": "Local Anesthesia Part 2: Technical Considerations",
+  "org": "Open-access review (Europe PMC)",
+  "citation": "Reed KL, Malamed SF, Fonner AM. Anesth Prog. 2012;59(3):127-137.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3468291/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3468291/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "regional-anesthesia-review": {
+  "title": "Regional anesthesia for maxillofacial surgery in developing countries",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5564189/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5564189/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "local-anesthesia-advances": {
+  "title": "Advances in dental local anesthesia techniques and devices: An update",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3800379/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3800379/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "alternative-dental-anesthesia": {
+  "title": "Alternative practices of achieving anaesthesia for dental procedures: a review",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932994/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5932994/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "intravascular-dental": {
+  "title": "Accidental Intravascular Local Anesthetic Injection of the Facial Artery",
+  "org": "Open-access case report (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8033576/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8033576/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "facial-palsy-dental": {
+  "title": "Transient facial nerve palsy following dental local anaesthesia",
+  "org": "Open-access case report (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7478029/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7478029/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "dm-oraverse": {
+  "title": "OraVerse (phentolamine mesylate) injection, solution for submucosal use",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=38be9414-87c4-4a8a-9f17-99be0d0a33fa",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/38be9414-87c4-4a8a-9f17-99be0d0a33fa.xml",
+  "kind": "spl",
+  "date": "2008-05-23"
+ },
+ "ada-sedation-2025": {
+  "title": "Guidelines for the Use of Sedation and General Anesthesia by Dentists",
+  "org": "American Dental Association",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/library/oral-health-topics/ada_sedation_use_guidelines.pdf?hash=12AD34F236D560A8417855F10DFF4FF5&rev=b08b8eb5e859419383ec19fa99248db3",
+  "fetch": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/library/oral-health-topics/ada_sedation_use_guidelines.pdf?hash=12AD34F236D560A8417855F10DFF4FF5&rev=b08b8eb5e859419383ec19fa99248db3",
+  "kind": "pdf",
+  "date": "2025-10",
+  "citation": "Adopted by the ADA House of Delegates, October 2025"
  }
 }
