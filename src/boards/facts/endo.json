@@ -1136,7 +1136,7 @@
    "id": "EN-53",
    "status": "verified",
    "risk": "medium",
-   "claim": "The AAE glossary defines an indirect pulp cap as a procedure in which a material is placed on a thin partition of remaining carious dentin that, if removed, might expose the pulp; the glossary words it for immature permanent teeth. The pulp is not uncovered.",
+   "claim": "The AAE glossary defines an indirect pulp cap as a material set over the thin layer of carious dentin left in place because taking it off could uncover the pulp; the glossary words it for immature permanent teeth.",
    "conditions": "Compared word by word with the glossary (10th edition, 2020). The glossary limits the definition to immature permanent teeth; do not key an age limit either way, and do not key 'sealed restoration' or 'deep dentin' from this record. Use current caries-management guidance before keying treatment selection (stepwise or selective caries removal).",
    "cites": [
     {
@@ -1150,13 +1150,13 @@
    ],
    "topic": "endo-vpt-planning",
    "recorded": "2026-10-13",
-   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source. 2026-12-06: facts round 2 re-check, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-54",
    "status": "verified",
    "risk": "medium",
-   "claim": "The AAE glossary defines a direct pulp cap as a dental material placed directly on a mechanical or traumatic vital pulp exposure; capping a pulp aims to seal the wound so reparative dentin forms and the pulp stays vital.",
+   "claim": "The AAE glossary defines a direct pulp cap as a dental material put straight onto a vital pulp exposed by mechanical or traumatic injury; capping a pulp aims to seal the wound so reparative dentin forms and the pulp stays vital.",
    "conditions": "Compared word by word with the glossary (10th edition, 2020). The glossary names mechanical or traumatic exposure only; do not key that carious exposures are or are not suitable, or exposure size, contamination or hemostasis, from this record. Case selection and restoration affect prognosis.",
    "cites": [
     {
@@ -1175,7 +1175,7 @@
    ],
    "topic": "endo-vpt-planning",
    "recorded": "2026-10-13",
-   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source. 2026-12-06: facts round 2 re-check, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-55",
