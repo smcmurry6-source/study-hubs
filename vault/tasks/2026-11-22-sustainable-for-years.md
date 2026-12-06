@@ -14,7 +14,7 @@ pr:
 
 ## Goal
 
-The boards hub is meant to stay live until about August 2028, and every other hub comes and goes each term. Sam asked
+The boards hub is meant to stay live until about August 2028 (October 2028 since the audit of 2026-12-05), and every other hub comes and goes each term. Sam asked
 whether the GitHub repo, the Pages site and the Supabase database will hold up that long without things running badly,
 and agreed on 2026-11-22 to this plan ("Okay all that is good to me"; [decisions](../decisions.md)). The first two
 packages go before the free database runs out of room, and before Review of Systems' mocks (Thu Dec 3 and Thu Dec 10) if

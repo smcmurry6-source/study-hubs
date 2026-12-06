@@ -15,7 +15,7 @@ pr: https://github.com/smcmurry6-source/study-hubs/pull/532 (the plan), https://
 ## Goal
 
 Sam, 2026-11-22: **"Yes to 2 and 3"**, 2 being the merging session's question "Should boards move onto the hub engine? I
-recommend yes" ([decisions](../decisions.md)). The boards hub (INBDE + ADEX, live until about August 2028) is built on the
+recommend yes" ([decisions](../decisions.md)). The boards hub (the INBDE alone since 2026-11-26, live until about October 2028) is built on the
 same engine as every hub on `main` (`hubs/boards/content/*.json` drawn by `widget/hub.js`), not as the one page
 `tools/build-boards.js` generates today. Then it gets the engine's Home, Notes, Questions and More, the game layer (XP,
 crowns, ranks, Timmy, the shop), Ask Timmy, the service worker and every CI check the other hubs have, and fixes to the

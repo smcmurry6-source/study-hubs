@@ -55,6 +55,12 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
   `<section id>` or an h2 to h4 with an id), gives that section a **Practice this section** button into the bank, filtered
   to the section (`STATE.ui.qsec`). `tools/ci/smoke.js` checks all three on a fixture made from the first hub, and the
   button on any hub whose questions have a `sec`.
+- **INBDE item style** (2026-12-05, the boards hub; Sam: "yes" to boards using only the INBDE's formats): `"itemStyle":
+  "inbde"` in `core.json` keeps a hub's questions to the exam's own format (multiple choice, 3 to 5 options, one best
+  answer; negatives as EXCEPT, NOT or LEAST in capitals). The smoke test skips the special-format minimums for it
+  ([two-statement-and-true-false](../rules/two-statement-and-true-false.md), [numbered-statements](../rules/numbered-statements.md),
+  [which-statement-questions](../rules/which-statement-questions.md)) and fails any other type or format there
+  (`inbdeProblems()` in `tools/ci/smoke.js`, which checks itself on made-up items each run).
 - **The engine owns** the frame, Home ([hub-home-page](../rules/hub-home-page.md)), the question card, the bank and its
   filter panel ([question-bank-filter-panel](../rules/question-bank-filter-panel.md)), Learn and Flashcards, the rewards,
   the mock, More and the settings. A hub never copies or patches them: a change for every hub goes in the engine (the

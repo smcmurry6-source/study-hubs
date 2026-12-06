@@ -172,5 +172,10 @@ edge logs without one failed request.
   finishes the "Item flaws" box (#592, Claude Code, from `/backlog`).
 - 2026-11-30: section 6's small-bugs box split; three of its five fixed in #589 (the package "Widget tidy-up and small
   bugs"), `admin_cache`'s two down hubs and the dead `ANSWERED` branches left open.
+- 2026-12-05: Sam approved four of these through the boards audit ("yes to all other recomendations";
+  [the audit](2026-12-05-boards-audit.md), [decisions](../decisions.md)): **a backup** (section 1), **a recovery code**
+  with `navigator.storage.persist()` (section 1), and from section 7 **a line that the site isn't affiliated with the ADA
+  or the JCNDE and is written with AI from public sources**, and **a handover page**. Their boxes stay open until built;
+  the backup goes before boards launches.
 
 ## Outcome
