@@ -1,3 +1,131 @@
 # Question ids for hubs/boards: every id this hub has ever shipped, one per line, never reused.
 # "<id> retired" marks a question deleted on purpose. Rules: vault/rules/question-ids-are-permanent.md
 # Empty until the first unit is published (tools/build-boards.js publishes only checked items of taught units).
+b-pharm-0101
+b-pharm-0102
+b-pharm-0103
+b-pharm-0104
+b-pharm-0105
+b-pharm-0106
+b-pharm-0107
+b-pharm-0108
+b-pharm-0109
+b-pharm-0110
+b-pharm-0111
+b-pharm-0112
+b-pharm-0113
+b-pharm-0114
+b-pharm-0115
+b-pharm-0116
+b-pharm-0117
+b-pharm-0118
+b-pharm-0119
+b-pharm-0120
+b-pharm-0121
+b-pharm-0122
+b-pharm-0123
+b-pharm-0124
+b-pharm-0125
+b-pharm-0126
+b-pharm-0127
+b-pharm-0128
+b-pharm-0129
+b-pharm-0130
+b-pharm-0131
+b-pharm-0132
+b-pharm-0133
+b-pharm-0134
+b-pharm-0135
+b-pharm-0136
+b-pharm-0137
+b-pharm-0138
+b-pharm-0139
+b-pharm-0140
+b-pharm-0141
+b-pharm-0142
+b-pharm-0143
+b-pharm-0144
+b-pharm-0145
+b-pharm-0146
+b-pharm-0147
+b-pharm-0148
+b-pharm-0149
+b-pharm-0150
+b-pharm-0151
+b-pharm-0152
+b-pharm-0153
+b-pharm-0154
+b-pharm-0155
+b-pharm-0156
+b-pharm-0001
+b-pharm-0002
+b-pharm-0003
+b-pharm-0004
+# Dropped in stage 4b before they shipped (T-20, docs/boards/verify/medcx-r2/): failed a second check after one fix round.
+b-medcx-0103 retired
+b-medcx-0110 retired
+b-medcx-0116 retired
+b-medcx-0129 retired
+b-medcx-0131 retired
+b-medcx-0132 retired
+b-medcx-0141 retired
+b-medcx-0148 retired
+b-medcx-0152 retired
+b-medcx-0155 retired
+b-medcx-0102 retired
+b-medcx-0117 retired
+b-medcx-0101
+b-medcx-0104
+b-medcx-0105
+b-medcx-0106
+b-medcx-0107
+b-medcx-0108
+b-medcx-0109
+b-medcx-0111
+b-medcx-0112
+b-medcx-0113
+b-medcx-0114
+b-medcx-0115
+b-medcx-0118
+b-medcx-0119
+b-medcx-0120
+b-medcx-0121
+b-medcx-0122
+b-medcx-0123
+b-medcx-0124
+b-medcx-0125
+b-medcx-0126
+b-medcx-0127
+b-medcx-0128
+b-medcx-0130
+b-medcx-0133
+b-medcx-0134
+b-medcx-0135
+b-medcx-0136
+b-medcx-0137
+b-medcx-0138
+b-medcx-0139
+b-medcx-0140
+b-medcx-0142
+b-medcx-0143
+b-medcx-0144
+b-medcx-0145
+b-medcx-0146
+b-medcx-0147
+b-medcx-0149
+b-medcx-0150
+b-medcx-0151
+b-medcx-0153
+b-medcx-0154
+b-medcx-0156
+b-medcx-0157
+b-medcx-0158
+b-medcx-0159
+b-medcx-0160
+b-medcx-0001
+b-medcx-0002
+b-medcx-0003
+b-medcx-0004
+b-medcx-0005
+b-medcx-0008
+b-medcx-0009

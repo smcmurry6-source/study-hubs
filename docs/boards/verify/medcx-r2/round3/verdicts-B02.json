@@ -1,0 +1,110 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The key includes epinephrine, but nothing in the explanation or D's why line says why a vasoconstrictor is acceptable in sickle cell disease. Some texts still teach 'avoid vasoconstrictors in sickle cell disease' (SCD-5 flags this older teaching). A student taught that rule will reject D and may pick B, which reads as the vasoconstrictor-free option. The explanation names the trap as 'not knowing the methemoglobinemia risk' and never corrects the more likely misconception.",
+        "suggestion": "Add to the explanation and D's why line: 'Epinephrine 1:100,000 in usual dental amounts is considered safe in stable sickle cell disease; the older advice to avoid vasoconstrictors is not supported.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the longest and most specific option. A, B and D all begin 'A short morning visit', so only C tests the appointment plan, and the item comes down to prilocaine versus lidocaine with epinephrine. B also doesn't say whether the prilocaine is plain or contains epinephrine.",
+        "suggestion": "Make B parallel to D so that only the agent differs: 'A short morning visit, with prilocaine and epinephrine for the injection'. That matches D's length and separates the methemoglobinemia point from the epinephrine question."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A's why line only says that general anesthesia is for highly anxious patients needing extensive treatment. It leaves out that general anesthesia itself carries crisis risks in sickle cell disease (hypoxia, dehydration from fasting, acidosis), which is the stronger reason to reject it.",
+        "suggestion": "Add: 'and general anesthesia brings its own crisis risks (hypoxia, dehydration, acidosis).'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The prilocaine caution comes from AAPD pediatric guidance, and the lidocaine-with-epinephrine preference comes from a single expert-validation study. The patient is a 27-year-old adult.",
+        "suggestion": "Cite an adult dental-management source for the prilocaine caution, or say in the explanation that it is applied from the pediatric guidance."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'A local-anesthetic injection is planned for the restoration' is a plan, not a finding. The box also has no vital signs (blood pressure, pulse), which an epinephrine decision normally rests on.",
+        "suggestion": "Add BP and pulse to Current Findings, and move the planned injection into the R01/R02 stems."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The deciding knowledge is prilocaine's methemoglobinemia risk, which is pharmacology, but the item is tagged FK6 (disease-specific pathology).",
+        "suggestion": "Consider FK8 (pharmacology), or tag both FK6 and FK8."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "Current AHA BLS (2020, carried forward in 2025) has the provider check breathing and the pulse at the same time, within 10 seconds. A BLS-trained student could defend B as part of the same step. The key holds only because the stem anchors to the ADA's P-C-A-B-D order, and the explanation teaches a strictly serial order without saying so.",
+        "suggestion": "Add one sentence to the explanation: 'In BLS the pulse and breathing checks are done together, within 10 seconds; P-C-A-B-D is the order the ADA sequence lists.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem says he 'briefly loses consciousness' but also that he 'is unresponsive' at the decision point. How long he will be out isn't known yet, and 'briefly' hints at syncope before R03 asks for the diagnosis.",
+        "suggestion": "Change to 'loses consciousness' and drop 'briefly'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Recalling the order of a named acronym is cognitive level 1, not 2. FK6 (disease-specific pathology) fits an emergency-sequence item poorly.",
+        "suggestion": "Tag cognitive level 1, and review the FK tag."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Clue words rule out two distractors outright: 'no weakness' in the stem rules out stroke (D), and 'No diabetes' in the box rules out hypoglycemia (C). The why lines just restate those clues. That leaves only the seizure (B) as a real competitor, so difficulty 3 and cognitive level 3 overstate a fairly easy item.",
+        "suggestion": "Tag difficulty 2. Optionally drop 'or weakness', so the student has to reason that a stroke does not present with a prodrome and full recovery in 30 seconds."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Case set: R04 then describes new focal deficits a few minutes later. A student who goes back to R03 may second-guess the key. The key still stands on what R03 gives, but see R04.",
+        "suggestion": "Handle it in R04's explanation (see R04)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation never connects the deficit to the box's central finding, sickle cell disease, which is the main reason a 27-year-old would have a stroke (SCD is a leading cause of stroke in young people). The set also keys vasovagal syncope in R03 and then presents a stroke minutes later, yet nothing tells the student that the earlier episode should not be written off. This misses the case's integrative teaching point and invites anchoring.",
+        "suggestion": "Add: 'Sickle cell disease greatly raises stroke risk, even in young adults. Tell EMS about the earlier episode and the time the new signs began (the T in B.E. F.A.S.T.); don't assume the earlier event was only a faint.'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D's why line is right that a glucose check must not delay the call. But a fingerstick glucose is a reasonable step after calling, because hypoglycemia is a stroke mimic, and the why line reads as if checking glucose were wrong in itself.",
+        "suggestion": "Change D's why line to: 'Call 911 first; a glucose check can be done while waiting for EMS, not before deciding to call.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "A management action (phase tx) is tagged CC1, which is about interpreting patient information, and R02's emergency item is tagged CC8, so the tags are inconsistent. A recognize-and-call item is cognitive level 2, not 3.",
+        "suggestion": "Use the medical-emergency management clinical content area, consistently across R02 to R04, and tag cognitive level 2."
+      }
+    ]
+  }
+]

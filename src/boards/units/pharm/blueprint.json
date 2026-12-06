@@ -1,7 +1,7 @@
 {
   "unit": "pharm",
   "items_total": 60,
-  "case_items": 27,
+  "case_items": 28,
   "sections": [
     { "sec": "pharm-interactions", "standalone": 4, "in_cases": 3, "fk": ["FK8"], "cc": ["CC25", "CC26"] },
     { "sec": "pharm-analgesics", "standalone": 5, "in_cases": 3, "fk": ["FK8"], "cc": ["CC27"] },
@@ -12,7 +12,7 @@
     { "sec": "pharm-drugs-change-care", "standalone": 4, "in_cases": 4, "fk": ["FK8"], "cc": ["CC26"] },
     { "sec": "pharm-oral-effects", "standalone": 1, "in_cases": 1, "fk": ["FK8"], "cc": ["CC25"] },
     { "sec": "pharm-substance-tobacco", "standalone": 1, "in_cases": 1, "fk": ["FK8"], "cc": ["CC27"] },
-    { "sec": "pharm-pregnancy", "standalone": 3, "in_cases": 3, "fk": ["FK8"], "cc": ["CC25"] }
+    { "sec": "pharm-pregnancy", "standalone": 2, "in_cases": 4, "fk": ["FK8"], "cc": ["CC25"] }
   ],
   "concepts": [
     { "concept": "cyp3a-inhibitor-substrate-interactions", "sec": "pharm-interactions", "refs": ["PK-1", "DI-3", "TX-5", "OPI-22"], "hy": "CYP3A inhibitors can raise the levels of several medicines used in dentistry and medical care.", "siblings": 3, "cog": 2, "phase": "plan" },
@@ -177,6 +177,7 @@
       },
       "items": [
         { "phase": "plan", "concept": "dental-care-and-medicine-safety-in-pregnancy", "refs": ["PG-5"] },
+        { "phase": "plan", "concept": "nsaid-timing-in-pregnancy", "refs": ["PG-6"] },
         { "phase": "plan", "concept": "nsaid-timing-in-pregnancy", "refs": ["PG-6"] }
       ]
     }
