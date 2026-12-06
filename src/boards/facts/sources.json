@@ -1464,6 +1464,7 @@
  "cal-indirect-2022": {
   "title": "Clinical attachment loss: estimation by direct and indirect methods",
   "org": "Peer-reviewed observational study",
+  "citation": "Barbosa VL, Angst PDM, Finger Stadler A, Oppermann RV, Gomes SC. Int Dent J. 2016;66(3):144-149. doi:10.1111/idj.12218",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9376648/",
   "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9376648/fullTextXML",
   "kind": "xml",
@@ -1472,6 +1473,7 @@
  "efp-peri-implant-s3-2023": {
   "title": "Prevention and treatment of peri-implant diseases—The EFP S3 level clinical practice guideline",
   "org": "European Federation of Periodontology",
+  "citation": "Herrera D, Berglundh T, Schwarz F, et al. J Clin Periodontol. 2023;50(Suppl 26):4-76. doi:10.1111/jcpe.13823",
   "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
   "kind": "html",
   "date": "2023"
@@ -1561,6 +1563,7 @@
  "intravascular-dental": {
   "title": "Accidental Intravascular Local Anesthetic Injection of the Facial Artery",
   "org": "Open-access case report (Europe PMC)",
+  "citation": "Garcia-Blanco M, Scanlan S. Anesth Prog. 2021;68(1):29-32.",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8033576/",
   "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8033576/fullTextXML",
   "kind": "xml",
@@ -1569,6 +1572,7 @@
  "facial-palsy-dental": {
   "title": "Transient facial nerve palsy following dental local anaesthesia",
   "org": "Open-access case report (Europe PMC)",
+  "citation": "Jenyon T, Panthagani J, Green D. BMJ Case Rep. 2020;13(9):e234753. doi:10.1136/bcr-2020-234753",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7478029/",
   "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7478029/fullTextXML",
   "kind": "xml",
