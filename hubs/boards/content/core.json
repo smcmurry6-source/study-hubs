@@ -1,0 +1,34 @@
+{
+ "hub": "boards",
+ "title": "Boards Hub",
+ "stateKey": "boards-state-v1",
+ "audio": "off",
+ "hy": false,
+ "itemStyle": "inbde",
+ "likelyTopics": [],
+ "exams": [
+  {"id":"inbde","label":"INBDE"}
+ ],
+ "examNote": "INBDE · Aug–Oct 2028 (expected)",
+ "groups": [
+  {"id":"fnd","title":"Foundation knowledge","code":"FK"},
+  {"id":"dtp","title":"Diagnosis and Treatment Planning","code":"D&TP"},
+  {"id":"ohm","title":"Oral Health Management","code":"OHM"},
+  {"id":"pp","title":"Practice and Profession","code":"P&P"}
+ ],
+ "lectures": [
+  {"id":"pharm","num":15,"label":"U15","title":"Pharmacology and therapeutics","short":"Pharm","group":"ohm","status":"upcoming","who":"INBDE","from":"written from primary sources","added":"2026-10-13"},
+  {"id":"medcx","num":16,"label":"U16","title":"Medically complex patients and emergencies","short":"Med cx","group":"dtp","status":"upcoming","who":"INBDE","from":"written from primary sources","added":"2026-10-13"},
+  {"id":"perio","num":7,"label":"U7","title":"Periodontics","short":"Perio","group":"ohm","status":"upcoming","who":"INBDE","from":"written from primary sources","added":"2026-10-13"}
+ ],
+ "cases": [],
+ "mock": {
+  "blueprint": {},
+  "limit": 0,
+  "blocks": {"standalone":{"sec":63},"cases":{"sec":95}}
+ },
+ "srcLabel": {
+  "ref": "Board fact"
+ },
+ "index": []
+}

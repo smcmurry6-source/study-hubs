@@ -734,6 +734,31 @@ function lint(hub, A){
       notes.push(`${hub}: ${Object.keys(REC).length} recording(s) offered${files['timmy-time'] ? ' and Timmy Time' : ''}` + (none.length ? `; not narrated (the device's voice): ${Object.entries(byLevel).map(([l, n]) => l === 'the study guide' ? l : `${n} ${l}`).join(', ')}` : ''));
     }
   }
+  if (hub === 'boards') lintBoards(A);
+}
+
+/* boards hub: the BUILD_SPEC 4.7 item rules on the published data (hubs/boards/content/, written by tools/build-boards.js),
+   through the same checks as the build (tools/boards/lint-core.cjs) and the fact records in src/boards/facts. The converter
+   writes a box as the engine's rows (Patient, Chief complaint, History, Findings, the lists joined by "; "), read back here;
+   Core is notes.json's plain and Deep dive its full (Core alone, when a unit has no Deep dive, is full). */
+function lintBoards(A){
+  const core = require('../boards/lint-core.cjs'), cfg = require('../../src/boards/config.js');
+  const box = rows => { if (!Array.isArray(rows)) return rows; const b = {}, f = { Patient: 'patient', 'Chief complaint': 'cc', History: 'hx', Findings: 'findings' };
+    rows.forEach(([k, v]) => { const n = f[k] || k; b[n] = n === 'hx' || n === 'findings' ? String(v).split('; ') : v; }); return b; };
+  const Q = (A.QUESTIONS || []).map(q => q.pbox ? Object.assign({}, q, { pbox: box(q.pbox) }) : q);
+  const C = ((A.CORE || {}).cases || []).map(c => Object.assign({}, c, { box: box(c.box) })), L = A.LECTURES || [], N = A.NOTES || {};
+  const R = {}, D = {};
+  Object.keys(N.full || {}).forEach(u => { if ((N.plain || {})[u]) { R[u] = N.plain[u]; D[u] = N.full[u]; } else R[u] = N.full[u]; });
+  const secIds = html => [...String(html || '').matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
+  const r = core.lintBoards({ items: Q, cases: C, enabledTypes: cfg.ENABLED_TYPES, lintFactRecords: false,
+    hasSec: (lec, sec) => R[lec] ? secIds(R[lec]).includes(sec) : null });
+  r.errors.forEach(f => problems.push(`boards: ${f.id} [${f.check}] ${f.msg}`));
+  const taught = new Set(L.filter(l => l.status === 'taught').map(l => l.id)), qids = new Set(Q.map(q => q.id));
+  Q.forEach(q => { if (!taught.has(q.lec)) problems.push(`boards: ${q.id} is published but unit ${q.lec} is not taught`); });
+  Object.keys(R).forEach(u => { if (!taught.has(u)) problems.push(`boards: unit ${u}'s notes are published but it is not taught`); });
+  C.forEach(c => (c.items || []).forEach(id => { if (!qids.has(id)) problems.push(`boards: case ${c.id} lists ${id}, which is not published`); }));
+  Object.keys(D).forEach(u => { if (secIds(R[u]).join() !== secIds(D[u]).join()) problems.push(`boards: ${u} Core and Deep dive notes have different section ids`); });
+  notes.push(`boards: lint of the published data: ${L.length} units (${taught.size} taught), ${Q.length} items, ${C.length} cases, ${r.errors.length} errors, ${r.warnings.length} warnings`);
 }
 
 (async () => {

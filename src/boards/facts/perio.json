@@ -1,0 +1,2328 @@
+{
+ "unit": "perio",
+ "note": "Fact records for the boards hub. Schema and rules: src/boards/facts/README.md. Quotes are verified by tools/boards/check-quotes.mjs.",
+ "facts": [
+  {
+   "id": "PH-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Gingival health on an intact periodontium: no attachment loss, probing depths of 3 mm or less (no pseudo pockets), bleeding on probing (BOP) at fewer than 10% of sites, no radiographic bone loss.",
+   "conditions": "Table 1 cells are interleaved by PDF extraction; the prose quote carries the <10% BOP and ≤3 mm rule.",
+   "cites": [
+    {
+     "src": "chapple-2018",
+     "loc": "p. S71",
+     "quote": "gingival health is defined as < 10% bleeding sites"
+    },
+    {
+     "src": "chapple-2018",
+     "loc": "Table 1, p. S74",
+     "quote": "Probing pocket depths (all sites & assuming no pseudo pockets)a ≤4 mm (no site ≥ 4 mm with BOP)b ≤3 mm Bleeding on probinga <10%"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-health-gingivitis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PH-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Plaque-induced gingivitis (intact periodontium or reduced periodontium in a non-periodontitis patient): BOP at 10% of sites or more with probing depths of 3 mm or less and no periodontitis.",
+   "conditions": "Gingivitis = BOP at 10% or more with probing depths ≤3 mm (Chapple p. S73, Table 1); the threshold quote is the health definition's mirror image.",
+   "cites": [
+    {
+     "src": "chapple-2018",
+     "loc": "p. S71",
+     "quote": "gingival health is defined as < 10% bleeding sites"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-health-gingivitis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PH-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Extent of gingivitis: localized = 10% to 30% of sites bleeding; generalized = more than 30%.",
+   "cites": [
+    {
+     "src": "chapple-2018",
+     "loc": "p. S73",
+     "quote": "Localized gingivitis is defined as 10%‐30% bleeding sites"
+    },
+    {
+     "src": "chapple-2018",
+     "loc": "p. S73",
+     "quote": "gingivitis is defined as > 30% bleeding sites"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-health-gingivitis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PH-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Health on a reduced periodontium in a non-periodontitis patient (e.g., recession, after crown lengthening): attachment loss present, probing depths 3 mm or less, BOP under 10%, bone loss possible.",
+   "conditions": "Table 1 text is interleaved by PDF extraction; read the reduced-periodontium columns in the PDF itself before keying a fine point.",
+   "cites": [
+    {
+     "src": "chapple-2018",
+     "loc": "Table 1, p. S74",
+     "quote": "Successfully treated stable periodontitis patient Health Gingivitis in a patient with a history of periodontitis Probing attachment loss Yes Yes"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-health-gingivitis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PH-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Successfully treated, stable periodontitis patient: health = all probing depths 4 mm or less with no site of 4 mm or more that bleeds, BOP under 10%; gingivitis in such a patient = BOP at 10% or more at sites of 3 mm or less. A 4 mm site that bleeds is no longer a \"closed pocket\". The patient remains a periodontitis patient for life.",
+   "cites": [
+    {
+     "src": "chapple-2018",
+     "loc": "Table 1 notes, p. S74",
+     "quote": "Where the probing depth is 4 mm or higher with bleeding, this is no longer a “closed pocket.”"
+    },
+    {
+     "src": "chapple-2018",
+     "loc": "p. S73",
+     "quote": "the treated and stable periodontitis patient with current gingival health remains at increased risk of recurrent periodontitis"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-health-gingivitis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PH-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Table 1 assumes light probing force of 0.2 to 0.25 N.",
+   "cites": [
+    {
+     "src": "chapple-2018",
+     "loc": "Table 1 footnote a, p. S74",
+     "quote": "Assumes a light probing pressure of 0.2 to 0.25 N."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-health-gingivitis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PS-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Three forms of periodontitis are recognized: periodontitis, necrotizing periodontitis, and periodontitis as a direct manifestation of systemic disease; the \"chronic\" vs \"aggressive\" split was dropped.",
+   "cites": [
+    {
+     "src": "efp-2",
+     "loc": "p. 1",
+     "quote": "Three forms of periodontitis have been identified: (1) periodontitis, (2) necrotising periodontitis, (3) periodontitis as a direct manifestation of systemic diseases."
+    },
+    {
+     "src": "efp-2",
+     "loc": "p. 1",
+     "quote": "evidence to support differentiating “chronic” and “aggressive” periodontitis"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PS-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A patient is a periodontitis case when interdental CAL is detectable at 2 or more non-adjacent teeth, or buccal/oral CAL of 3 mm or more with pocketing over 3 mm is found at 2 or more teeth, and the CAL cannot be explained by non-periodontal causes (traumatic recession, cervical caries, distal of a second molar from third-molar malposition or extraction, an endodontic lesion draining through the marginal periodontium, a vertical root fracture).",
+   "cites": [
+    {
+     "src": "efp-2",
+     "loc": "p. 3",
+     "quote": "Interdental CAL is detectable at ≥2 non-adjacent teeth, or • Buccal/oral CAL of ≥3mm with pocketing of >3mm is detectable at ≥2 teeth"
+    },
+    {
+     "src": "efp-2",
+     "loc": "p. 3",
+     "quote": "1. Gingival recession of traumatic origin; 2. Dental caries extending in the cervical area of the tooth; 3. The presence of CAL on the distal aspect of a second molar and associated with malposition or extraction of a third molar"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PS-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Stage is set first by interdental CAL at the site of greatest loss; if CAL is unavailable, use radiographic bone loss (RBL). Tooth loss from periodontitis can modify the stage, and one or more complexity factors can shift the stage higher.",
+   "cites": [
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 1",
+     "quote": "If CAL is not available, radiographic bone loss (RBL) should be used. Tooth loss due to periodontitis may modify stage definition. One or more complexity factors may shift the stage to a higher level."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PS-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Severity by stage: Stage I: CAL 1-2 mm; RBL coronal third (<15%); no tooth loss from periodontitis. Stage II: CAL 3-4 mm; RBL coronal third (15%-33%); no tooth loss. Stage III: CAL 5 mm or more; RBL to the middle third of the root and beyond; tooth loss of 4 teeth or fewer. Stage IV: CAL 5 mm or more; RBL to the middle third and beyond; tooth loss of 5 teeth or more.",
+   "cites": [
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 1, Severity",
+     "quote": "Interdental CAL (at site of greatest loss) 1 – 2 mm 3 – 4 mm ≥5 mm ≥5 mm RBL Coronal third (<15%) Coronal third (15% - 33%) Extending to middle third of root and beyond"
+    },
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 1, Severity",
+     "quote": "Tooth loss (due to periodontitis) No tooth loss ≤4 teeth ≥5 teeth"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PS-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Complexity: Stage I: max probing depth 4 mm or less, mostly horizontal bone loss. Stage II: max probing depth 5 mm or less, mostly horizontal bone loss. Stage III (in addition to stage II complexity): probing depths 6 mm or more; vertical bone loss 3 mm or more; furcation involvement class II or III; moderate ridge defects. Stage IV (in addition to stage III complexity): need for complex rehabilitation because of masticatory dysfunction, secondary occlusal trauma (tooth mobility degree 2 or more), severe ridge defects, bite collapse/drifting/flaring, fewer than 20 remaining teeth (10 opposing pairs).",
+   "conditions": "Chart cells are interleaved by PDF extraction; the quotes confirm the numbers, the stage each belongs to comes from the chart layout.",
+   "cites": [
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 1, Complexity",
+     "quote": "Max. probing depth • Max. probing depth In addition to In addition to ≤4 mm ≤5 mm"
+    },
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 1, Complexity",
+     "quote": "Secondary occlusal trauma Complexity • Furcation involvement (tooth mobility degree ≥2) Class II or III"
+    },
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 1, Complexity",
+     "quote": "< 20 remaining teeth (10 opposing pairs)"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PS-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Extent (added to the stage): localized = fewer than 30% of teeth involved; generalized; or molar/incisor pattern.",
+   "cites": [
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 1, Extent",
+     "quote": "Localized (<30% of teeth involved);"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PS-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Grading estimates rate of progression, response to standard therapy, and possible systemic impact. Start by assuming grade B and look for evidence to move to A or C.",
+   "cites": [
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 2",
+     "quote": "Grading aims to indicate the rate of periodontitis progression, responsiveness to standard therapy, and potential impact on systemic health."
+    },
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 2",
+     "quote": "Clinicians should initially assume grade B disease and seek specific evidence to shift to grade A or C."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PS-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Direct evidence (radiographic bone loss or CAL over 5 years) is used whenever available: A = no loss over 5 years; B = less than 2 mm over 5 years; C = 2 mm or more over 5 years.",
+   "cites": [
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 2",
+     "quote": "Primary criteria No loss over 5 years <2 mm over 5 years ≥2 mm over 5 years"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PS-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Indirect evidence, % bone loss divided by age: A = under 0.25; B = 0.25 to 1.0; C = over 1.0. Case phenotype: A = heavy biofilm with little destruction; B = destruction in line with biofilm; C = destruction exceeds what the biofilm would predict, or patterns suggesting rapid progression or early onset.",
+   "conditions": "The % bone loss / age cut-offs (<0.25, 0.25-1.0, >1.0) are in the chart's grid, which PDF extraction scrambles; quote not yet added.",
+   "cites": [
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 2",
+     "quote": "Heavy biofilm deposits Destruction commensurate Destruction exceeds"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PS-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Grade modifiers: smoking: non-smoker = A, fewer than 10 cigarettes/day = B, 10 or more/day = C. Diabetes: normoglycemic / no diabetes = A, HbA1c under 7.0% in a patient with diabetes = B, HbA1c 7.0% or higher = C.",
+   "cites": [
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 2, Grade modifiers",
+     "quote": "cigarettes/day ≥10 cigarettes/day Normoglycemic/no diagnosis of diabetes HbA1c <7.0% in patients with diabetes HbA1c ≥7.0% in patients with diabetes"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PS-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "\"Biologic width\" is renamed supracrestal tissue attachment (junctional epithelium plus supracrestal connective tissue); placing restoration margins within the supracrestal connective-tissue attachment is associated with inflammation and loss of support.",
+   "cites": [
+    {
+     "src": "efp-3",
+     "loc": "p. 5",
+     "quote": "The term “biologic width” is replaced by “supracrestal tissue attachment”, consisting of junctional-epithelium and supracrestal connective tissue."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PI-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Peri-implant health: no clinical signs of inflammation, no bleeding/suppuration on gentle probing, no increase in probing depth over previous exams, no bone loss (beyond initial remodeling). No range of probing depths defines health, and health can exist around implants with reduced bone support.",
+   "cites": [
+    {
+     "src": "efp-4",
+     "loc": "p. 3",
+     "quote": "Peri-implant health is characterised by the absence of clinical signs of inflammation, such as swelling, redness, and BoP. It is not possible, however, to define a range of probing depths that are compatible with health."
+    },
+    {
+     "src": "efp-4",
+     "loc": "p. 3",
+     "quote": "peri-implant health can exist around implants with reduced bone support"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "peri-implant",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PI-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Peri-implant mucositis: bleeding and/or suppuration on gentle probing with no bone loss beyond initial remodeling; plaque is the cause, and it can resolve when plaque control is restored.",
+   "cites": [
+    {
+     "src": "efp-4",
+     "loc": "Table 1, p. 6",
+     "quote": "Peri-implant health Peri-implant mucositis Peri-implantitis No BoP BoP BoP No bone loss* No bone loss* Bone loss*"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "peri-implant",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PI-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Peri-implantitis: bleeding and/or suppuration on gentle probing, increased probing depth compared with previous exams, and bone loss beyond initial remodeling.",
+   "cites": [
+    {
+     "src": "efp-4",
+     "loc": "p. 6",
+     "quote": "Peri-implantitis sites exhibit clinical signs of inflammation including bleeding on probing and/or suppuration, increased probing depths and/or recession of the mucosal margin, and radiographic bone loss compared to previous examinations."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "peri-implant",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PI-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Without previous exam data, peri-implantitis can be diagnosed from bleeding/suppuration on gentle probing plus probing depths of 6 mm or more plus bone levels 3 mm or more apical to the most coronal part of the intraosseous portion of the implant.",
+   "cites": [
+    {
+     "src": "efp-4",
+     "loc": "p. 6",
+     "quote": "bone levels ≥3mm apical of the most coronal portion of the intra-osseous part of the implant, together with bleeding and/or suppuration on probing, are consistent with the diagnosis of peri-implantitis"
+    },
+    {
+     "src": "wws-berglundh-2018",
+     "loc": "Case definitions (no previous data)",
+     "quote": "Probing depths of ≥6 mm. • Bone levels ≥3 mm apical of the most coronal portion of the in‐ traosseous part of the implant."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "peri-implant",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PI-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Mucositis is assumed to precede peri-implantitis; peri-implantitis progresses faster than periodontitis, in a non-linear, accelerating pattern. Strong evidence links a history of severe periodontitis, poor plaque control and missed maintenance to peri-implantitis; evidence for smoking and diabetes is inconclusive.",
+   "cites": [
+    {
+     "src": "efp-4",
+     "loc": "p. 5",
+     "quote": "The progression of peri-implantitis is faster than that observed in periodontitis and occurs in a non-linear and accelerating pattern."
+    },
+    {
+     "src": "efp-4",
+     "loc": "p. 5",
+     "quote": "an increased risk for peri-implantitis in patients who have a history of severe periodontitis. Data identifying smoking and diabetes as potential risk indicators for peri-implantitis are inconclusive."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "peri-implant",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PI-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Clinicians should record baseline radiographs and probing after the implant prosthesis is completed; epidemiologic bone-loss thresholds should exceed the mean measurement error of 0.5 mm.",
+   "cites": [
+    {
+     "src": "efp-4",
+     "loc": "p. 7",
+     "quote": "Bone loss should be reported using thresholds exceeding the measurement error (mean 0.5mm)."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "peri-implant",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PI-7",
+   "status": "unverified",
+   "risk": "medium",
+   "claim": "For peri-implant mucositis, the EFP recommends self-performed effective oral hygiene along with professional mechanical plaque removal. Evaluate treatment endpoints after 2–3 months; if there are at least two bleeding-on-probing sites, at least one site with profuse bleeding, or suppuration, provide retreatment.",
+   "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. These are the guideline's endpoints for treating peri-implant mucositis. The guideline does not specify one required instrument for professional plaque removal.",
+   "cites": [
+    {
+     "src": "efp-peri-implant-s3-2023",
+     "loc": "R6.1",
+     "quote": "≤1 point of BOP and absence of suppuration"
+    },
+    {
+     "src": "efp-peri-implant-s3-2023",
+     "loc": "R6.1",
+     "quote": "evaluate these end points 2–3 months after the intervention, and in presence of ≥2 BOP sites, or ≥1 sites with profuse BOP, or presence of suppuration, re-treatment should be rendered."
+    },
+    {
+     "src": "efp-peri-implant-s3-2023",
+     "loc": "R6.2",
+     "quote": "we recommend self-performed effective OH along with PMPR"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "peri-implant",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "PI-8",
+   "status": "unverified",
+   "risk": "medium",
+   "claim": "For an individually acceptable implant/prosthesis affected by peri-implantitis, the EFP recommends a first-line attempt to retain it, starting with nonsurgical therapy and then reevaluating before deciding whether to proceed to surgery or supportive peri-implant care.",
+   "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. This is a stepwise treatment recommendation, not a guarantee that an implant can be retained or that lost tissue support can be restored; the next step depends on the treatment outcome.",
+   "cites": [
+    {
+     "src": "efp-peri-implant-s3-2023",
+     "loc": "R7.1",
+     "quote": "we recommend therapy to retain an individually acceptable implant/prosthesis as the first line of treatment. We recommend that peri-implantitis therapy starts with a non-surgical step, followed by re-evaluation and, depending on the outcomes, progress to the surgical step or to SPIC."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "peri-implant",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "PI-9",
+   "status": "unverified",
+   "risk": "medium",
+   "claim": "The EFP's nonsurgical step for peri-implantitis includes oral-hygiene instruction and motivation, risk-factor control, prosthesis cleaning/removal/modification when needed and feasible, supramarginal and submarginal instrumentation, and periodontal therapy when needed.",
+   "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. Prosthesis changes are conditional on need and feasibility; this does not require removal or modification for every patient.",
+   "cites": [
+    {
+     "src": "efp-peri-implant-s3-2023",
+     "loc": "R7.2",
+     "quote": "OH instructions and motivation. Risk factor control. Prosthesis cleaning/removal/modification including controlling biofilm retentive factors and evaluation of the components of the prosthesis, whenever needed and feasible. Supramarginal and sub-marginal instrumentation. Concomitant periodontal therapy as needed."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "peri-implant",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "PI-10",
+   "status": "unverified",
+   "risk": "medium",
+   "claim": "For peri-implantitis, the EFP recommends surgical therapy when nonsurgical treatment endpoints—probing depth of 5 mm or less and bleeding on probing at no more than one point—have not been achieved.",
+   "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. This is a treatment-escalation criterion, not a case definition for diagnosing peri-implantitis or a guarantee of disease resolution.",
+   "cites": [
+    {
+     "src": "efp-peri-implant-s3-2023",
+     "loc": "R8.5",
+     "quote": "In peri-implantitis patients in whom end points of non-surgical therapy (PD ≤5 mm and ≤1 point of BOP) have not been achieved, we recommend performing surgical therapy."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "peri-implant",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "MG-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Gingival phenotype (thickness and width of keratinized gingiva) is now part of the classification; recession is described by recession depth, gingival thickness, keratinized tissue width, whether the CEJ is detectable (class A detectable / B not) and whether a cervical step over 0.5 mm is present (+/-).",
+   "cites": [
+    {
+     "src": "efp-3",
+     "loc": "p. 3",
+     "quote": "Step = root-surface concavity (Class + = presence of a cervical step > 0.5mm. Class – = absence of a cervical step > 0.5mm)"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "mucogingival",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "MG-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Cairo recession types: RT1 = recession with no interproximal attachment loss (interproximal CEJ not visible); RT2 = interproximal attachment loss less than or equal to the buccal attachment loss; RT3 = interproximal attachment loss greater than the buccal attachment loss.",
+   "conditions": "These are clinical classification definitions based on interproximal and buccal attachment measurements. The type alone does not select a surgical procedure or guarantee an individual root-coverage outcome (MG-3). The claim rests on the EFP guidance for clinicians (2019 summary of the 2018 classification; its table credits the recession types to Cairo et al. 2011). The three AAP World Workshop cites could not be read by script and are unconfirmed; the claim does not depend on them.",
+   "cites": [
+    {
+     "src": "efp-3",
+     "loc": "p. 3, Gingival recession: RT1",
+     "quote": "RT1 -- REC with no loss of interproximal CAL -- Interproximal CEJ is not visible"
+    },
+    {
+     "src": "efp-3",
+     "loc": "p. 3, Gingival recession: RT2",
+     "quote": "RT2 -- REC with loss of interproximal CAL -- Interproximal loss of CAL is less than or equal to buccal CAL loss"
+    },
+    {
+     "src": "efp-3",
+     "loc": "p. 3, Gingival recession: RT3",
+     "quote": "RT3 -- REC with loss of interproximal CAL -- Interproximal loss of CAL is greater than loss of buccal CAL"
+    },
+    {
+     "src": "aap-mucogingival-2018",
+     "loc": "Interdental clinical attachment level (CAL)",
+     "quote": "Recession Type 1 (RT1): Gingival recession with no loss of interproximal attachment. Interproximal CEJ is clinically not detectable at both mesial and distal aspects of the tooth."
+    },
+    {
+     "src": "aap-mucogingival-2018",
+     "loc": "Interdental clinical attachment level (CAL)",
+     "quote": "Recession Type 2 (RT2): Gingival recession associated with loss of interproximal attachment. The amount of interproximal attachment loss (measured from the interproximal CEJ to the depth of the interproximal sulcus/pocket) is less than or equal to the buccal attachment loss (measured from the buccal CEJ to the apical end of the buccal sulcus/pocket)."
+    },
+    {
+     "src": "aap-mucogingival-2018",
+     "loc": "Interdental clinical attachment level (CAL)",
+     "quote": "Recession Type 3 (RT3): Gingival recession associated with loss of interproximal attachment. The amount of interproximal attachment loss (measured from the interproximal CEJ to the apical end of the sulcus/pocket) is greater than the buccal attachment loss (measured from the buccal CEJ to the apical end of the buccal sulcus/pocket)."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "mucogingival",
+   "recorded": "2026-10-04",
+   "errata": "2026-12-05: the EFP cite had been cut off mid-word, and PR #104 had replaced it with the AAP paper, which scripts can't read; the EFP cites are back, whole."
+  },
+  {
+   "id": "MG-3",
+   "status": "unverified",
+   "risk": "medium",
+   "claim": "Cairo recession type estimates root-coverage potential: RT1 supports predicting 100% root coverage; for RT2, 100% coverage may be predictable when interproximal attachment loss is limited; RT3 does not permit full root coverage.",
+   "conditions": "Source (AAP 2017 World Workshop report, 2018) could not be read from here, so the quotes are unconfirmed: never key an item on this until the text is checked. These are class-level expectations, not a guarantee for an individual site or a recommendation for a specific procedure. The RT2 expectation depends on the amount of interproximal attachment loss and the procedure; the source cites only some randomized trials for it.",
+   "cites": [
+    {
+     "src": "aap-mucogingival-2018",
+     "loc": "Interdental clinical attachment level (CAL)",
+     "quote": "In the Cairo RT1 (Miller Class I and II) 100% root coverage can be predicted"
+    },
+    {
+     "src": "aap-mucogingival-2018",
+     "loc": "Interdental clinical attachment level (CAL)",
+     "quote": "in the Cairo RT2 (overlapping the Miller class III) some randomized clinical trials indicate the limit of interdental CAL loss within which 100% root coverage is predictable applying different root coverage procedures"
+    },
+    {
+     "src": "aap-mucogingival-2018",
+     "loc": "Interdental clinical attachment level (CAL)",
+     "quote": "in the Cairo RT3 (overlapping the Miller class IV) full root coverage is not achievable"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "mucogingival",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "MG-4",
+   "status": "partial",
+   "risk": "medium",
+   "claim": "In one standardized probing study, probing depth was measured with the probe's long axis parallel to the tooth's long axis. A 20th European Workshop consensus report says full-mouth clinical attachment level assessment uses six sites per tooth, a calibrated examiner and a standard periodontal probe.",
+   "conditions": "Items may key the six-site, calibrated-examiner, standard-probe statement (consensus report, European). The parallel-probe orientation rests on one study's methods section (one examiner, 39 adults, sites with probing depth of 5 mm or more, a UNC-15 probe), not a guideline: do not key it as a rule that a different angle is wrong. The sources do not specify one preferred probe design or an exact insertion force for every setting.",
+   "cites": [
+    {
+     "src": "manual-probing-2022",
+     "loc": "Methods, periodontal probing",
+     "quote": "with the probe inserted with its long axis aligned parallel to the long axis of the tooth"
+    },
+    {
+     "src": "europepmc-periodontal-diagnosis-2025",
+     "loc": "§4.2",
+     "quote": "clinical attachment levels are assessed in a full‐mouth examination involving six sites per tooth at all teeth present by a calibrated examiner using a standard periodontal probe."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "periodontal-examination",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "MG-5",
+   "status": "partial",
+   "risk": "medium",
+   "claim": "When the gingival margin is apical to the CEJ, an indirect estimate of clinical attachment loss is probing depth plus recession. In one observational study, this indirect sum overestimated CAL compared with direct measurement (by about half a millimeter on average), and the authors suggest direct measurement is more appropriate.",
+   "conditions": "Only the abstract of cal-indirect-2022 could be read (publisher allows no full text), so the coronal-margin formula (CAL = probing depth minus the CEJ-to-margin distance) is unconfirmed from this source: items may not key it. Items may key the apical-margin sum and the overestimate finding as one observational study of 75 periodontitis patients, sites with visible recession only (Brazil, 2016). Do not treat the arithmetic as a direct measurement or a diagnosis threshold.",
+   "cites": [
+    {
+     "src": "cal-indirect-2022",
+     "loc": "Introduction",
+     "quote": "in the absence of GR [i.e. when the gingival margin is coronal to the cemento–enamel junction (CEJ)], CAL is commonly measured by subtracting the distance between the CEJ and the free gingival margin (FGM) from the PPD value"
+    },
+    {
+     "src": "cal-indirect-2022",
+     "loc": "Introduction",
+     "quote": "in the presence of GR, although it is still possible to measure the extent of CAL directly"
+    },
+    {
+     "src": "cal-indirect-2022",
+     "loc": "Introduction",
+     "quote": "from the sum of the PPD and GR values"
+    },
+    {
+     "src": "cal-indirect-2022",
+     "loc": "Introduction",
+     "quote": "The indirect method overestimated CAL compared with the direct method"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "periodontal-examination",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "FM-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Glickman (1953) furcation grades: I = incipient, suprabony pocket, slight furcal bone loss; II = loss of interradicular bone with pocketing but part of the bone/PDL remains (cul-de-sac, not through); III = through-and- through; IV = through-and-through with recession so the furcation is clearly visible.",
+   "cites": [
+    {
+     "src": "pilloni-2018",
+     "loc": "Table 1",
+     "quote": "Grade III: Through-and-through lesion. Grade IV: Through-and-through lesion with gingival recession, leading to a clearly visible furcation area."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "furcation-mobility",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "FM-2",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Hamp, Nyman and Lindhe (1975), horizontal attachment loss in the furcation: degree I = under 3 mm; degree II = over 3 mm but not the total width; degree III = through-and-through.",
+   "cites": [
+    {
+     "src": "pilloni-2018",
+     "loc": "Classifications",
+     "quote": "Degree I: horizontal attachment loss < 3 mm of the total width of the furcation area. Degree II: horizontal attachment loss > 3 mm but not encompassing the total width of the furcation area."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "furcation-mobility",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "FM-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Tarnow and Fletcher vertical subclass (from the fornix): A = 3 mm or less; B = 4-6 mm; C = 7 mm or more.",
+   "cites": [
+    {
+     "src": "pilloni-2018",
+     "loc": "Classifications",
+     "quote": "Subclass A: vertical bone loss 3 mm or less. Subclass B: vertical bone loss from 4 to 6 mm. Subclass C: bone loss from the fornix of 7 mm or more."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "furcation-mobility",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "FM-4",
+   "status": "partial",
+   "risk": "low",
+   "claim": "Miller mobility index: 0 = physiologic; 1 = first sign of more-than-normal movement; 2 = up to 1 mm buccolingually; 3 = over 1 mm buccolingually and/or depressible (vertical movement). Grades 1-2 are horizontal only; grade 3 includes vertical movement. Note: the 2017 staging chart uses \"mobility degree 2 or more\" as a stage IV complexity factor (PS-5).",
+   "conditions": "The review's prose says Miller grade 2 may include 'possible vertical or axial displacement', which disagrees with the usual teaching (grades 1-2 horizontal, grade 3 adds vertical/depressible) and its own table. Key only 'grade 3 includes vertical movement'; don't key the 1 mm cut-off or grade 2's direction until a primary source is opened.",
+   "cites": [
+    {
+     "src": "jcm-2023-mobility",
+     "loc": "Text",
+     "quote": "Grade 3 signifies severe mobility, where the tooth exhibits significant movement, both horizontally and vertically"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "furcation-mobility",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "PT-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Step 1 of periodontitis therapy (for every patient, whatever the stage): supragingival biofilm control and risk-factor control, including smoking cessation and diabetes control interventions; it is re-evaluated often.",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Steps of therapy, step 1",
+     "quote": "This first step of therapy should be implemented in all periodontitis patients, irrespective of the stage of their disease"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 1.6",
+     "quote": "We recommend tobacco smoking cessation interventions to be implemented in patients undergoing periodontitis therapy."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 1.7",
+     "quote": "We recommend diabetes control interventions in patients undergoing periodontitis therapy."
+    }
+   ],
+   "units": [
+    "perio",
+    "medcx"
+   ],
+   "topic": "perio-therapy",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PT-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Step 2 (cause-related therapy) is subgingival instrumentation to remove subgingival biofilm and calculus. Hand or powered (sonic/ultrasonic) instruments, alone or combined, are both recommended, and it may be done quadrant by quadrant or as full-mouth delivery within 24 hours.",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Steps of therapy, step 2",
+     "quote": "The second step of therapy (cause‐related therapy) is aimed at controlling (reducing/eliminating) the subgingival biofilm and calculus (subgingival instrumentation)."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.2",
+     "quote": "We recommend that subgingival periodontal instrumentation is performed with hand or powered (sonic/ultrasonic) instruments, either alone or in combination."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.3",
+     "quote": "We suggest that subgingival periodontal instrumentation can be performed with either traditional quadrant‐wise or full mouth delivery within 24 hr."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-therapy",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PT-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Re-evaluation after steps 1-2: the endpoints of therapy are no pockets over 4 mm with bleeding on probing (and no deep pockets of 6 mm or more). If they are not reached, step 3 is considered; if they are, the patient enters supportive periodontal care.",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Steps of therapy, re-evaluation",
+     "quote": "If the endpoints of therapy (no periodontal pockets >4 mm with bleeding on probing or no deep periodontal pockets [≥6 mm]) have not been achieved, the third step of therapy should be considered."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Steps of therapy, re-evaluation",
+     "quote": "If the treatment has been successful in achieving the endpoints of therapy, patients should be placed in a supportive periodontal care (SPC) programme."
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-therapy",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PT-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Step 3: for deep residual pockets (6 mm or more) in stage III periodontitis after steps 1 and 2, access flap surgery is suggested; for moderately deep residual pockets (4-5 mm), repeated subgingival instrumentation.",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 3.1",
+     "quote": "In the presence of deep residual pockets (PPD ≥ 6 mm) in patients with Stage III periodontitis after the first and second steps of periodontal therapy, we suggest performing access flap surgery."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 3.1",
+     "quote": "In the presence of moderately deep residual pockets (4–5 mm), we suggest repe"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-therapy",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PT-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Supportive periodontal care visits are scheduled every 3 months up to a maximum of 12 months, tailored to the patient's risk profile and periodontal condition after active therapy.",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 4.1",
+     "quote": "We recommend that supportive periodontal care visits should be scheduled at intervals of 3 to a maximum of 12 months and ought to be tailored according to patient's risk profile and periodontal conditions after active"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-therapy",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PT-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Adjuncts to subgingival instrumentation that the EFP S3 guideline advises against: lasers, probiotics and sub-antimicrobial-dose doxycycline (suggests not), and systemic or local NSAIDs, local statin gels, omega-3 fatty acids and local metformin gel (recommends not). Locally delivered sustained-release chlorhexidine may be considered.",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.4",
+     "quote": "We suggest not to use lasers as adjuncts to subgingival instrumentation"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.7",
+     "quote": "We suggest not to use probiotics as an adjunct to subgingival instrumentation"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.8",
+     "quote": "We suggest not to use systemic sub‐antimicrobial dose doxycycline (SDD) as an adjunct to subgingival instrumentation."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.10",
+     "quote": "We recommend not to use systemic or local non‐steroidal anti‐inflammatory drugs (NSAIDs) as an adjunct to subgingival instrumentation"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.6",
+     "quote": "We recommend not to use local administration of statin gels (atorvastatin, simvastatin, rosuvastatin) as adjuncts to subgingival instrumentation."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.14",
+     "quote": "Locally administered sustained‐release chlorhexidine as an adjunct to subgingival instrumentation in patients with periodontitis may be considered"
+    }
+   ],
+   "units": [
+    "perio",
+    "pharm"
+   ],
+   "topic": "perio-adjuncts",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PT-7",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Adjunctive systemic antibiotics are not to be used routinely with subgingival instrumentation, because of concerns for the patient's health and for public health; they may be considered for specific patient categories, such as generalized stage III periodontitis in young adults.",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.16",
+     "quote": "Due to concerns about patient's health and the impact of systemic antibiotic use to public health, its routine use as adjunct to su"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.16",
+     "quote": "systemic antibiotics may be considered for specific patient categories (e.g. generalized periodontitis Stage III in young adults)"
+    }
+   ],
+   "units": [
+    "perio",
+    "pharm"
+   ],
+   "topic": "perio-adjuncts",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PA-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A periodontal abscess is an acute lesion with a localized collection of pus in the gingival wall of the pocket or sulcus and rapid tissue destruction, with a risk of systemic spread; most arise in pre-existing periodontal pockets.",
+   "cites": [
+    {
+     "src": "wws-papapanou-2018",
+     "loc": "Abstract",
+     "quote": "Periodontal abscesses are defined as acute lesions characterized by localized accumulation of pus within the gingival wall of the periodontal pocket/sulcus, rapid tissue destruction and are associated with risk for systemic dissemination."
+    },
+    {
+     "src": "wws-herrera-2018",
+     "loc": "Abstract, Conclusions",
+     "quote": "with the most frequent being those occurring in pre‐existing periodontal pockets"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-acute",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PA-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Necrotizing periodontal diseases form a distinct category with three typical features (papilla necrosis, bleeding and pain) and are associated with impaired host immune responses.",
+   "cites": [
+    {
+     "src": "wws-papapanou-2018",
+     "loc": "Abstract",
+     "quote": "papilla necrosis, bleeding, and pain) and are associated with host immune response impairments"
+    }
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-acute",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PA-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An endo-periodontal lesion is a pathological communication between the pulpal and periodontal tissues of a tooth. Lesions with root damage (fractures, perforations) have the worst prognosis.",
+   "cites": [
+    {
+     "src": "wws-papapanou-2018",
+     "loc": "Abstract",
+     "quote": "Endodontic‐periodontal lesions, defined by a pathological communication between the pulpal and periodontal tissues at a given tooth"
+    },
+    {
+     "src": "wws-herrera-2018",
+     "loc": "Abstract, Results",
+     "quote": "Lesions associated with root damage, such as fractures and perforations, had the worst prognosis."
+    }
+   ],
+   "units": [
+    "perio",
+    "endo"
+   ],
+   "topic": "perio-acute",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "GE-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Drugs linked to gingival enlargement: the antiseizure drugs phenytoin and sodium valproate; calcium channel blockers (nifedipine, verapamil, diltiazem, amlodipine, felodipine); cyclosporine; and high-dose oral contraceptives. A drug-influenced enlargement is larger than inflammation alone would produce.",
+   "cites": [
+    {
+     "src": "wws-murakami-2018",
+     "loc": "Drug-influenced gingival enlargement",
+     "quote": "the antiepileptic drugs phenytoin and sodium valproate, certain calcium channel–blocking drugs (e.g., nifedipine, verapamil, diltiazem, amlodipine, felodipine), immunoregulating drugs (e.g., ciclosporine), and high-dose oral contraceptives"
+    },
+    {
+     "src": "wws-murakami-2018",
+     "loc": "Drug-influenced gingival enlargement",
+     "quote": "the size of the gingival unit must be greater than would normally be expected from purely an inflammatory reaction in the gingival tissues"
+    }
+   ],
+   "units": [
+    "perio",
+    "pharm"
+   ],
+   "topic": "drug-gingival-enlargement",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PSY-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "About 42% of dentate US adults aged 30 or older have periodontitis; its attachment and bone loss result from the immune response to the plaque biofilm.",
+   "cites": [
+    {
+     "src": "ada-periodontitis",
+     "loc": "Key Points",
+     "quote": "Roughly 42 percent of all dentate U.S. adults 30 years of age or older have periodontitis"
+    },
+    {
+     "src": "ada-periodontitis",
+     "loc": "Key Points",
+     "quote": "Attachment and bone loss associated with periodontal disease are results of the body's immune response to plaque biofilm"
+    }
+   ],
+   "units": [
+    "perio",
+    "pubh"
+   ],
+   "topic": "perio-systemic",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PSY-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Periodontitis is associated with systemic conditions, especially cardiovascular disease and diabetes, but direct causality has not been shown; the diseases share risk factors such as smoking and poor diet.",
+   "cites": [
+    {
+     "src": "ada-oral-systemic",
+     "loc": "Key Points",
+     "quote": "of systemic diseases have been associated with oral health, particularly cardiovascular diseases and diabetes"
+    },
+    {
+     "src": "ada-oral-systemic",
+     "loc": "Key Points",
+     "quote": "finding direct causality remains elusive. Periodontal and systemic diseases share many common risk factors, including smoking and poor diet."
+    }
+   ],
+   "see": [
+    "DM-7"
+   ],
+   "units": [
+    "perio",
+    "medcx"
+   ],
+   "topic": "perio-systemic",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PR-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Tooth-prognosis systems weigh tooth-level factors, and some also weigh patient-level factors. The conventional categories are good, fair, poor, questionable and hopeless. The McGuire and Nunn (1996) system includes clinical attachment level, furcation involvement, mobility, crown-to-root ratio and root form to assign prognosis. Kwok and Caton (2007) assign one of four categories and add general (patient) factors such as compliance, plaque control, smoking and diabetes to local factors such as probing depth, attachment loss, plaque-retentive anatomy, trauma from occlusion and habits, and mobility.",
+   "conditions": "The quotes do not name Kwok and Caton's four categories, so don't key their category names. The quote listing good/fair/poor/questionable/hopeless calls them the conventional categories without naming a system. Don't key whether the McGuire and Nunn system leaves out patient factors: a 2022 comparison paper says so, but the original 1996 papers (not opened here) also analyzed patient-level parameters such as smoking. Sources: two open-access J Clin Periodontol/Clin Oral Investig studies describing the systems, not the original 1996/2007 papers.",
+   "cites": [
+    {
+     "src": "jcp-prognosis-model-2018",
+     "loc": "Discussion",
+     "quote": "conventional prognostic categories (good, fair, poor, questionable and hopeless)"
+    },
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Discussion",
+     "quote": "includes CAL, FI, mobility, crown‐to‐root ratio and initial root form to assign prognosis"
+    },
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Introduction",
+     "quote": "developed another prognostic system that incorporated several systemic and local factors, assigning one of four prognostic categories to each tooth"
+    },
+    {
+     "src": "cloi-toothloss-tool-2022",
+     "loc": "Discussion",
+     "quote": "A report by Kwok and Caton (2007) considered general (compliance, plaque accumulation, smoking, diabetes, and others) and local factors (PPD, attachment loss, anatomic plaque-retentive factors, trauma from occlusion and habits, mobility)"
+    }
+   ],
+   "see": [
+    "PR-2",
+    "PR-3",
+    "PR-4"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "periodontal-prognosis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PR-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Prognosis systems are better at predicting which teeth will be kept than which will be lost. In a 5-year cohort in supportive periodontal care, teeth in the worst category were lost 14 to 77 times as often as teeth in the best category, yet most teeth labeled hopeless were still retained: specificity and negative predictive value were good, sensitivity and positive predictive value low. Older studies found that a hopeless prognosis wrongly predicted loss in 19.6% to 38% of cases and a questionable prognosis in 37% to 74%, while a prediction that a tooth would not be lost failed only 0.46% to 2% of the time.",
+   "conditions": "Cohort of compliant maintenance patients (97 patients, UK practice) with few teeth in the worst categories; teach the direction (good specificity, low sensitivity: many hopeless teeth survive with maintenance), not the exact multipliers.",
+   "cites": [
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Abstract",
+     "quote": "could identify teeth at higher risk of being lost during 5 years of SPC"
+    },
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Abstract",
+     "quote": "Although specificity and negative predictive values were good, low sensitivity and positive predictive values were detected for all systems."
+    },
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Discussion",
+     "quote": "The risk of tooth loss for teeth in the worst prognostic category was 14–77 times higher than teeth in the best prognostic category"
+    },
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Discussion",
+     "quote": "the majority of “hopeless” teeth were still retained"
+    },
+    {
+     "src": "jcp-prognosis-approach-2018",
+     "loc": "Introduction",
+     "quote": "For hopeless prognosis, tooth loss due to periodontal disease (TLPD) prediction failed, implying a False +, in between 19.6% and 38% of the cases"
+    },
+    {
+     "src": "jcp-prognosis-approach-2018",
+     "loc": "Introduction",
+     "quote": "These percentages were much higher for questionable prognosis: the TLPD prediction failed in between 37% and 74% of cases"
+    },
+    {
+     "src": "jcp-prognosis-approach-2018",
+     "loc": "Introduction",
+     "quote": "This prediction only failed between 0.46% and 2% of times"
+    }
+   ],
+   "see": [
+    "PR-1",
+    "PR-5"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "periodontal-prognosis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PR-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Tooth-level factors that predict tooth loss in treated periodontitis patients: bone loss, furcation involvement, probing depth, mobility, tooth type, crown-to-root ratio, and use of the tooth as an abutment. In a 10-year maintenance cohort, abutment function, diabetes, bone loss, furcation involvement and age predicted tooth loss. Even teeth with very advanced bone loss (over 75%) have been kept for 10 years or more.",
+   "conditions": "Prediction models from cohort studies (Germany, Spain), not guideline statements. The direction of the age effect differs between studies; don't key age.",
+   "cites": [
+    {
+     "src": "cloi-toothloss-tool-2022",
+     "loc": "Introduction",
+     "quote": "variables such as bone loss (BL), furcation involvement (FI), probing pocket depth (PPD), number of teeth lost (due to periodontitis), and patient-related factors such as smoking, age, and diabetes affect tooth retention"
+    },
+    {
+     "src": "jcp-prognosis-model-2018",
+     "loc": "Methods",
+     "quote": "six TRFs: type of tooth, furcation involvement, probing pocket depth, bone loss, mobility and C/R ratio"
+    },
+    {
+     "src": "cloi-toothloss-tool-2022",
+     "loc": "Abstract, Results",
+     "quote": "The risk factors abutment function, diabetes, and the risk indicator BL, FI, and age (≤ 61 vs. > 61) were identified to predict tooth loss."
+    },
+    {
+     "src": "cloi-toothloss-tool-2022",
+     "loc": "Discussion",
+     "quote": "severe periodontal BL (> 75%)"
+    },
+    {
+     "src": "cloi-toothloss-tool-2022",
+     "loc": "Discussion",
+     "quote": "several studies have shown that teeth with such BL can be retained over a long period (10 years and more)"
+    }
+   ],
+   "see": [
+    "PR-4",
+    "PR-6",
+    "FM-1",
+    "FM-4"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "periodontal-prognosis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PR-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Patient-level factors that worsen tooth prognosis: a systematic review (cited by a 2018 prediction-model study) found older age and smoking to be the only patient factors clearly associated with tooth loss from periodontitis during maintenance, and diabetes predicted tooth loss in a 10-year maintenance cohort. A 2018 prediction model also used heavy smoking, bruxism, severe periodontitis and the baseline number of teeth as patient-related predictors; its authors suggest the combined impact of smoking and bruxism may matter more than previously suspected.",
+   "conditions": "The systematic review (Chambrone 2010) is cited by the model paper, not opened here. Age direction differs between studies (older age in the review, younger age in the Martinez-Canut model); don't key age. Smoking and HbA1c also set the periodontitis grade (PS-10).",
+   "cites": [
+    {
+     "src": "jcp-prognosis-model-2018",
+     "loc": "Introduction",
+     "quote": "the only patient‐related factors (PRFs) that are clearly associated with TLPD were older age and smoking"
+    },
+    {
+     "src": "cloi-toothloss-tool-2022",
+     "loc": "Introduction",
+     "quote": "patient-related factors such as smoking, age, and diabetes affect tooth retention"
+    },
+    {
+     "src": "jcp-prognosis-model-2018",
+     "loc": "Methods",
+     "quote": "Five PRFs: age, severe periodontitis, heavy smoking, bruxism and baseline number of teeth"
+    },
+    {
+     "src": "jcp-prognosis-model-2018",
+     "loc": "Discussion",
+     "quote": "The simultaneous impact of smoking and bruxism might be much more relevant than previously suspected"
+    },
+    {
+     "src": "cloi-toothloss-tool-2022",
+     "loc": "Abstract, Results",
+     "quote": "Only a small percentage of teeth was lost during 10 years of supportive periodontal therapy"
+    },
+    {
+     "src": "cloi-toothloss-tool-2022",
+     "loc": "Abstract, Results",
+     "quote": "The risk factors abutment function, diabetes, and the risk indicator BL, FI, and age (≤ 61 vs. > 61) were identified to predict tooth loss."
+    }
+   ],
+   "see": [
+    "PR-3",
+    "PS-10",
+    "PT-1"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "periodontal-prognosis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PR-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "EFP S3 guideline: at any step of periodontal therapy, extraction may be considered for teeth judged to have a hopeless prognosis. The authors of a 2022 cohort study read this as discouraging early extraction of questionable teeth, so telling questionable from hopeless teeth apart is a key prognostic decision.",
+   "conditions": "The sentence on questionable teeth is the cohort authors' reading of the EFP guideline (Sanz 2020), not a verbatim guideline recommendation.",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Introduction, steps of therapy",
+     "quote": "In any of the steps of therapy, tooth extraction may be considered if the affected teeth are considered with a hopeless prognosis."
+    },
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Discussion",
+     "quote": "it is crucial to distinguish between questionable and hopeless teeth, as early extraction of questionable teeth is discouraged, and only “hopeless” teeth should be extracted"
+    }
+   ],
+   "see": [
+    "PR-2",
+    "PT-1"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "periodontal-prognosis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PR-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "EFP S3 guideline (R3.10, grade A): molars with Class II or III furcation involvement and residual pockets should receive periodontal therapy, and furcation involvement is no reason for extraction. After treatment, furcation-involved molars showed reasonable survival over 4 to 30.8 years, better with Class II than Class III involvement. For mandibular molars with residual pockets and Class II furcation involvement, periodontal regenerative surgery is recommended (R3.11).",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "R3.10",
+     "quote": "We recommend that molars with Class II and III furcation involvement and residual pockets receive periodontal therapy."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R3.10",
+     "quote": "Furcation involvement is no reason for extraction."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R3.10, clinical relevance",
+     "quote": "Following treatment, reasonable survival rates were observed over 4–30.8 years. Overall, the observed tooth survival rates were better in Class II furcation involvement than Class III."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R3.11",
+     "quote": "We recommend treating mandibular molars with residual pockets associated with Class II furcation involvement with periodontal regenerative surgery."
+    }
+   ],
+   "see": [
+    "FM-1",
+    "FM-2",
+    "PT-4",
+    "PR-3"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "periodontal-prognosis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "PR-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Tooth prognosis is not fixed. Teeth can move between categories as periodontal and restorative status changes (attachment or bone gain, less mobility or furcation involvement), and patient factors such as motivation, stress or diabetes control can change during maintenance. A questionable tooth in a motivated patient with a good overall prognosis can do better than the same tooth in a noncompliant patient with other risk factors. Non-periodontal factors also decide survival: in one 5-year cohort, only 9 of 31 extracted teeth were lost for periodontal reasons (others: fracture, caries, endodontic pathology), so restorability and endodontic status belong in the prognosis.",
+   "conditions": "The 9-of-31 figure comes from one cohort of compliant patients in supportive care; teach the principle, not the number.",
+   "cites": [
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Discussion",
+     "quote": "the possibility of moving teeth from one prognostic category to another during follow‐up, according to changes in periodontal and restorative status (for example, attachment/bone gain or reduced mobility or FI), should also be considered"
+    },
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Discussion",
+     "quote": "patient factors may also vary during maintenance (e.g., changes in stress levels, motivation or in diabetes control), which could have an unexpected impact on the original prognosis"
+    },
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Discussion",
+     "quote": "a questionable tooth in the mouth of a “good prognosis” and very motivated patient"
+    },
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Discussion",
+     "quote": "can have a better prognosis than in the mouth of a non‐compliant patient with other risk factors"
+    },
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Results",
+     "quote": "Reasons for tooth loss during SPC were progressing periodontal disease ( n = 9), tooth fracture ( n = 7), endodontic pathology ( n = 4), caries ( n = 6)"
+    },
+    {
+     "src": "jcp-prognosis-systems-2022",
+     "loc": "Discussion",
+     "quote": "only 9 of 31 of extracted teeth were lost for periodontal reasons, emphasizing the importance of a 360° look at the conditions of teeth, including restorability, endodontic status"
+    }
+   ],
+   "see": [
+    "PR-2",
+    "PR-4",
+    "PA-3"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "periodontal-prognosis",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-11"
+  },
+  {
+   "id": "BF-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Gingivitis is reversible: treatment that resolves the gingival inflammation returns the site to health. Once gingivitis progresses to periodontitis, the attachment loss is (at present) irreversible.",
+   "conditions": "Consensus statement on the course of the disease. Do not key \"lost attachment can never be regained by any treatment\": regenerative surgery gains some attachment in selected defects (SX-1). A treated, stable periodontitis patient has gingival health on a reduced periodontium but stays a periodontitis patient (PH-5); never key them as healthy on an intact periodontium or as a plain gingivitis case.",
+   "cites": [
+    {
+     "src": "chapple-2018",
+     "loc": "Figure 1",
+     "quote": "The transition from periodontal health to gingivitis is reversible following treatment that resolves gingival inflammation."
+    },
+    {
+     "src": "chapple-2018",
+     "loc": "Figure 1",
+     "quote": "The transition to periodontitis results in attachment loss which, at the present time is irreversible."
+    }
+   ],
+   "see": [
+    "PH-2",
+    "PSY-1"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-biofilm",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "BF-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In the 2017 World Workshop classification, plaque-induced gingivitis can be modified by local (oral) factors that enhance plaque accumulation (prominent subgingival restoration margins, hyposalivation) and by potential systemic modifying factors: sex steroid hormones (puberty, menstrual cycle, pregnancy, oral contraceptives), hyperglycemia, leukemia, smoking and malnutrition. These factors can affect the extent, severity and progression of the gingivitis.",
+   "conditions": "Listed as potential modifying factors, unranked. Current oral contraceptives do not cause the gingival changes reported with the old high-dose pills, and menstrual cycle-associated gingivitis was dropped from the classification because its clinical signs are rarely visible: never key either as a diagnosis or as visible gingivitis. Smoking masks gingival inflammation (BF-3): never key smoking as increasing gingival redness or bleeding. Malnutrition here is mainly vitamin C deficiency. Drug-influenced gingival enlargement is a separate entry (GE-1).",
+   "cites": [
+    {
+     "src": "chapple-2018",
+     "loc": "Text",
+     "quote": "Dental plaque‐induced gingivitis has a variety of clinical signs and symptoms, and both local predisposing factors and systemic modifying factors can affect its extent, severity, and progression."
+    },
+    {
+     "src": "wws-murakami-2018",
+     "loc": "Table",
+     "quote": "Oral factors enhancing plaque accumulation a) Prominent subgingival restoration margins b) Hyposalivation"
+    },
+    {
+     "src": "wws-murakami-2018",
+     "loc": "Table",
+     "quote": "Systemic conditions a) Sex steroid hormones 1) Puberty 2) Menstrual cycle 3) Pregnancy 4) Oral contraceptives b) Hyperglycemia c) Leukemia d) Smoking e) Malnutrition"
+    },
+    {
+     "src": "wws-murakami-2018",
+     "loc": "Sex steroid hormones",
+     "quote": "current formulations of oral contraceptive do not induce the clinical changes in gingiva that were reported with high-dose contraceptives."
+    },
+    {
+     "src": "wws-murakami-2018",
+     "loc": "Sex steroid hormones",
+     "quote": "menstrual cycle–associated gingivitis was discarded because overt, clinical signs of the disease rarely"
+    }
+   ],
+   "see": [
+    "GE-1",
+    "PS-11"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-biofilm",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "BF-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Smoking mutes the gingival inflammatory response to plaque, so a smoker can show less gingival inflammation than the plaque would suggest. In children with poorly controlled type 1 diabetes, gingivitis is a consistent feature, and the level of glycemic control may matter more for its severity than the quality of plaque control.",
+   "conditions": "The muted response is qualitative; do not key a bleeding percentage for smokers. Smoking hides inflammation but does not protect: never key it as protective (BF-4). The diabetes statement is about children with poorly controlled type 1 diabetes and keeps its \"may\".",
+   "cites": [
+    {
+     "src": "wws-murakami-2018",
+     "loc": "Significance of gingival inflammation",
+     "quote": "during cigarette smoking, the gingival inflammatory response to plaque accumulation on teeth will be muted"
+    },
+    {
+     "src": "wws-murakami-2018",
+     "loc": "Hyperglycemia",
+     "quote": "Gingivitis is a consistent feature found in children with poorly controlled type 1 diabetes mellitus, and the level of glycemic control may be more important in determining the severity of gingival inflammation than the quality of plaque control."
+    }
+   ],
+   "see": [
+    "PS-10",
+    "BF-4"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-biofilm",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "BF-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Smoking and diabetes are proven risk factors for periodontitis, two of the main ones, and both are part of its grading. EFP S3 recommends risk-factor control (smoking cessation, better metabolic control of diabetes) as part of the first step of therapy and again in supportive periodontal care. For exercise, dietary counseling and weight loss the guideline says it does not know whether they help periodontitis therapy.",
+   "conditions": "Never key exercise, dietary counseling or weight loss as proven or recommended periodontal interventions (EFP: \"We do not know whether\", Grade 0). Do not key smoking and diabetes as the only risk factors.",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "R4.17 background",
+     "quote": "Smoking and diabetes are two of the main risk factors for periodontitis, and they are currently included in the grading of periodontitis"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R1.5 background",
+     "quote": "Smoking and diabetes are two proven risk factors in the etiopathogenesis of periodontitis"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 1.5",
+     "quote": "We recommend risk factor control interventions in periodontitis patients, as part of the first step of therapy."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 1.6",
+     "quote": "We recommend tobacco smoking cessation interventions to be implemented in patients undergoing periodontitis therapy."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 1.7",
+     "quote": "We recommend diabetes control interventions in patients undergoing periodontitis therapy."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Supportive care",
+     "quote": "We recommend risk factor control interventions in periodontitis patients in supportive periodontal care."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendations 1.8-1.10",
+     "quote": "We do not know whether interventions aimed to increasing the physical exercise (activity) have a positive impact in periodontitis therapy."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendations 1.8-1.10",
+     "quote": "We do not know whether dietary counselling may have a positive impact in periodontitis therapy."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendations 1.8-1.10",
+     "quote": "We do not know whether interventions aimed to weight loss through lifestyle modification may have a positive impact in periodontitis therapy."
+    }
+   ],
+   "see": [
+    "PS-10",
+    "PT-1"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-risk",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "BF-5",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Dental calculus forms when dental plaque mineralizes; a mature plaque biofilm is the platform for mineralization. Calculus has a rough surface that gives good conditions for bacterial adhesion and growth. In the EFP S3 steps, supragingival plaque and calculus (and plaque-retentive factors) are removed by professional mechanical plaque removal in step 1; subgingival biofilm and calculus are removed by subgingival instrumentation in step 2.",
+   "conditions": "The calculus review covers mechanisms: do not key mineral phases, crystal names or supragingival/subgingival differences from it. Do not key calculus itself, rather than the biofilm on it, as the primary cause of periodontitis.",
+   "cites": [
+    {
+     "src": "npj-calculus-2024",
+     "loc": "Bacterial factors",
+     "quote": "Dental calculus forms through the mineralization of dental plaque"
+    },
+    {
+     "src": "npj-calculus-2024",
+     "loc": "Mechanism",
+     "quote": "Mature biofilms provide a platform for mineralization"
+    },
+    {
+     "src": "npj-calculus-2024",
+     "loc": "Introduction",
+     "quote": "Its rough surface provides good conditions for bacteria adhesion and growth."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Definitions",
+     "quote": "Professional mechanical plaque removal (PMPR), which includes the professional interventions aimed at removing supragingival plaque and calculus, as well as possible plaque‐retentive factors that impair oral hygiene practices."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Second step",
+     "quote": "The second step of therapy (cause‐related therapy) is aimed at controlling (reducing/eliminating) the subgingival biofilm and calculus (subgingival instrumentation)."
+    }
+   ],
+   "see": [
+    "PT-8"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-biofilm",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "RAD-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ADA/FDA radiograph selection (2012): for patients with clinical evidence or a history of periodontal disease or treatment, the need for and type of radiographs is a clinical judgment based on the periodontal exam. Imaging may consist of, but is not limited to, selected bitewing and/or periapical images of areas where periodontal disease (other than nonspecific gingivitis) can be identified clinically. The images assess the level of supporting alveolar bone, the interproximal bony crest, root length and shape, bone loss in furcations, and calculus deposits.",
+   "conditions": "The 2012 guide (still the version FDA posts, checked 2026-10-13) sets no fixed interval for periodontal recall radiographs; never key one. Nonspecific gingivitis is not by itself a reason for periodontal images, but it does not rule out radiographs needed for caries or as a new patient. \"Not limited to\": do not key bitewings or periapicals as the only acceptable choice.",
+   "stem_names": [
+    "ADA",
+    "FDA"
+   ],
+   "cites": [
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Recall patient with periodontal disease",
+     "quote": "Structures or conditions to be assessed should include the level of supporting alveolar bone, condition of the interproximal bony crest, length and shape of roots, bone loss in furcations, and calculus deposits."
+    },
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Recall patient with periodontal disease",
+     "quote": "Imaging may consist of, but is not limited to, selected bitewing and/or periapical images of areas where periodontal disease (other than nonspecific gingivitis) can be identified clinically."
+    },
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Recall patient with periodontal disease",
+     "quote": "it is recommended that clinical judgment be used in determining the need for, and type of radiographic images necessary for, evaluation of periodontal disease."
+    }
+   ],
+   "see": [
+    "PS-3",
+    "RAD-2"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-radiographs",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "RAD-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A 2025 systematic review (J Clin Periodontol) concluded that standard 2D radiographs appear to have adequate diagnostic accuracy for periodontitis. For furcations, agreement between clinical measures and 2D radiographs is highly heterogeneous, with a tendency to underestimate the defects. CBCT is highly sensitive and specific for detecting and classifying furcation involvement, but its use should be decided case by case, weighing risk/benefit and cost/benefit. (The review's introduction also notes the classical teaching that radiographs usually underestimate the true amount of bone loss.)",
+   "conditions": "The pooled 2D estimate rests on three studies, and many included studies had unclear or high risk of bias. Radiographic limits cut both ways: the review lists underestimation of initial bone loss and overestimation of severe bone loss, so never key \"radiographs always (or consistently) underestimate bone loss\" or a number of millimeters. Do not key CBCT as routine or standard imaging for periodontitis staging.",
+   "cites": [
+    {
+     "src": "jcp-imaging-accuracy-2025",
+     "loc": "Conclusions",
+     "quote": "Standard 2D radiographs appear to have adequate diagnostic accuracy for periodontitis, while CBCT is highly sensitive and specific to detect and classify furcation involvement."
+    },
+    {
+     "src": "jcp-imaging-accuracy-2025",
+     "loc": "Discussion",
+     "quote": "In the evaluation of furcation areas, the correlation between clinical measures and 2D radiography is highly heterogeneous with a tendency to underestimate the defects."
+    },
+    {
+     "src": "jcp-imaging-accuracy-2025",
+     "loc": "Discussion",
+     "quote": "its use should be considered on a case‐by‐case basis by weighing the risk/benefit and costs/benefit ratios"
+    },
+    {
+     "src": "jcp-imaging-accuracy-2025",
+     "loc": "Introduction",
+     "quote": "Classical literature on radiographic interpretation points out that radiographs usually underestimate the true amount of bone loss"
+    },
+    {
+     "src": "jcp-imaging-accuracy-2025",
+     "loc": "Discussion",
+     "quote": "underestimation of initial alveolar bone loss, overestimation of severe bone loss"
+    }
+   ],
+   "see": [
+    "RAD-1",
+    "FM-1"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-radiographs",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "PT-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Step 1 also includes supragingival professional mechanical plaque removal and control of plaque-retentive factors, plus oral hygiene instruction that engages the patient in behavior change; in supportive care the instruction (including interdental cleaning) is repeated and tailored to the patient.",
+   "conditions": "Expert-consensus recommendations. Do not key motivational interviewing or cognitive behavioral therapy as proven to improve oral hygiene. Step-1 plaque removal is supragingival; subgingival calculus belongs to step 2 (BF-5).",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 1.x",
+     "quote": "We recommend supragingival professional mechanical plaque removal (PMPR) and control of retentive factors, as part of the first step of therapy."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 1.x",
+     "quote": "We recommend emphasizing the importance of oral hygiene and engaging the periodontitis patient in behavioural change for oral hygiene improvement."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 4.x",
+     "quote": "We recommend repeated individually tailored instructions in mechanical oral hygiene, including interdental cleaning, in order to control inflammation and avoid potential damage for patients in periodontal SPC."
+    }
+   ],
+   "see": [
+    "PT-1",
+    "BF-5"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-therapy",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "PT-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "EFP S3 on other adjuncts to subgingival instrumentation: specific locally administered sustained-release antibiotics, and locally administered sustained-release chlorhexidine, may be considered; chlorhexidine mouth rinses may be considered for a limited time in specific cases; locally delivered or systemic bisphosphonates and local metformin gel are recommended against.",
+   "conditions": "\"May be considered\" is a weak recommendation (Grade 0) from studies with a high risk of bias, and the benefit was short term: never key a local antibiotic or chlorhexidine product as required, as the standard of care, or as better in the long term. Chlorhexidine rinses are for a limited time in specific cases, not routine. The recommendations against bisphosphonates and local metformin are strong.",
+   "stem_names": [
+    "EFP"
+   ],
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.x",
+     "quote": "Specific locally administered sustained‐release antibiotics as an adjunct to subgingival instrumentation in patients with periodontitis may be considered"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.x",
+     "quote": "Adjunctive antiseptics may be considered , specifically chlorhexidine mouth rinses for a limited period of time, in periodontitis therapy, as adjuncts to mechanical debridement, in specific cases."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.x",
+     "quote": "We recommend not to use locally delivered bisphosphonate (BP) gels or systemic BPs as an adjunct to subgingival instrumentation."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.x",
+     "quote": "We recommend not to use local administration of metformin gel as adjunct to subgingival instrumentation."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.14",
+     "quote": "Locally administered sustained‐release chlorhexidine as an adjunct to subgingival instrumentation in patients with periodontitis may be considered"
+    }
+   ],
+   "see": [
+    "PT-6",
+    "PT-7",
+    "LD-1",
+    "LD-2"
+   ],
+   "units": [
+    "perio",
+    "pharm"
+   ],
+   "topic": "perio-adjuncts",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "PT-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Periodontal surgery, including implant surgery, is not performed in patients who do not achieve and maintain adequate self-performed oral hygiene.",
+   "conditions": "The recommendation sets no plaque-score number for \"adequate\" hygiene (the background text mentions plaque scores under 20%-25%): never key a fixed plaque-score cutoff from this fact.",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Step 3",
+     "quote": "We recommend not to perform periodontal (including implant) surgery in patients not achieving and maintaining adequate levels of self‐performed oral hygiene."
+    }
+   ],
+   "see": [
+    "PT-4",
+    "SX-1"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-surgery",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "SX-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Regenerative surgery (EFP S3), for pockets remaining after steps 1 and 2: recommended for teeth with residual deep pockets associated with intrabony defects 3 mm or deeper, and for mandibular molars with residual pockets and Class II furcation involvement; suggested for maxillary buccal Class II furcations. For intrabony defects, barrier membranes or enamel matrix derivative, with or without bone-derived grafts, are recommended; enamel matrix derivative and guided tissue regeneration showed no statistically significant difference in CAL gain, and the biomaterial is chosen by defect configuration. Flap designs that preserve the interdental papilla are recommended.",
+   "conditions": "Only for residual pockets after adequate steps 1 and 2: never key regeneration as initial therapy. Class = furcation class as in FM-1/FM-2. The guideline does not say how the 3 mm defect depth is measured; do not key a measuring method. Say \"no significant difference\", not \"equivalent\", for EMD vs GTR. Maxillary buccal Class II is the weaker \"suggest\".",
+   "stem_names": [
+    "EFP"
+   ],
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 3.x",
+     "quote": "We recommend treating teeth with residual deep pockets associated with intrabony defects 3 mm or deeper with periodontal regenerative surgery."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 3.x",
+     "quote": "We recommend treating mandibular molars with residual pockets associated with Class II furcation involvement with periodontal regenerative surgery."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 3.x",
+     "quote": "We suggest treating molars with residual pockets associated with maxillary buccal Class II furcation involvement with periodontal regenerative surgery."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 3.8",
+     "quote": "we recommend the use of either barrier membranes or enamel matrix derivative with or without the addition of bone‐derived grafts"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R3.8 evidence",
+     "quote": "The comparison between EMD versus GTR resulted in no statistically significant difference in CAL gain. The choice of biomaterial or possible combinations should be based on defect configuration."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 3.9",
+     "quote": "We recommend the use of specific flap designs with maximum preservation of interdental soft tissue such as papilla preservation flaps."
+    }
+   ],
+   "see": [
+    "PT-4",
+    "PR-6",
+    "FM-1"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-surgery",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "SX-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For deep residual pockets (6 mm or more) in stage III periodontitis after an adequate second step, resective periodontal surgery is suggested, keeping in mind that it may increase gingival recession. For mandibular Class III furcations, maxillary Class III furcations, or several Class II furcations on one tooth, nonsurgical instrumentation, open flap debridement, tunneling, root separation or root resection may be considered; no tooth-survival advantage of resection, separation or tunneling over scaling and root planing or open flap debridement can be stated.",
+   "conditions": "All of the Class III options are \"may be considered\" (observational evidence): never key one as the single correct treatment. Resective surgery is a \"suggest\" whose advantage over access flaps faded by 3-5 years: never key it as clearly superior. \"Resective periodontal surgery\" (pocket elimination by reshaping tissue) is not root resection. Furcation involvement alone is no reason to extract (PR-6).",
+   "stem_names": [
+    "EFP"
+   ],
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 3.x",
+     "quote": "In cases of deep (PPD ≥ 6 mm) residual pockets in patients with Stage III periodontitis after an adequate second step of periodontal therapy, we suggest using resective periodontal surgery, yet considering the potential increase of gingival recession."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 3.x",
+     "quote": "In mandibular Class III and multiple Class II furcation involvement in the same tooth nonsurgical instrumentation, OFD, tunneling, root separation or root resection may be considered ."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 3.x",
+     "quote": "In maxillary Class III and multiple Class II furcation involvement in the same tooth nonsurgical instrumentation, OFD, tunneling, root separation or root resection may be considered ."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Evidence",
+     "quote": "Regarding tooth survival, a benefit of root amputation/resection, root separation or tunnelling compared to SRP or OFD cannot be currently stated."
+    }
+   ],
+   "see": [
+    "PT-4",
+    "SX-1",
+    "PR-6"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-surgery",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "PT-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Supportive periodontal care (EFP S3): adherence should be strongly promoted because it is crucial for long-term periodontal stability; routine professional mechanical plaque removal is suggested to limit tooth loss and keep the periodontium stable; the guideline suggests not using sub-antimicrobial-dose doxycycline or photodynamic therapy as adjuncts to plaque removal in supportive care, and suggests not replacing conventional plaque removal with Er:YAG laser. A powered toothbrush may be considered as an alternative to a manual one.",
+   "conditions": "The doxycycline, photodynamic and Er:YAG statements are weak recommendations against: never key them as contraindicated or harmful. Never key a powered toothbrush as better than a manual one. Other bodies grade some adjuncts differently (sub-antimicrobial-dose doxycycline in particular), so an item must name EFP.",
+   "stem_names": [
+    "EFP"
+   ],
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 4.x",
+     "quote": "We recommend that adherence to supportive periodontal care should be strongly promoted, since it is crucial for long‐term periodontal stability and potential further improvements in periodontal status."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 4.x",
+     "quote": "We suggest performing routine professional mechanical plaque removal (PMPR) to limit the rate of tooth loss and provide periodontal stability/improvement, as part of a supportive periodontal care program."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 4.x",
+     "quote": "We suggest not to use adjunctive methods (sub‐antimicrobial dose doxycycline, photodynamic therapy) to professional mechanical plaque removal (PMPR) in supportive periodontal care."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 4.x",
+     "quote": "We suggest not to replace conventional professional mechanical plaque removal (PMPR) with the use of alternative methods (Er:YAG laser treatment) in supportive periodontal care."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 4.x",
+     "quote": "The use of a powered toothbrush may be considered as an alternative to manual tooth brushing for periodontal maintenance patients."
+    }
+   ],
+   "see": [
+    "PT-5",
+    "PH-5",
+    "PT-6"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-maintenance",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LD-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Arestin (FDA label): minocycline hydrochloride in bioresorbable microspheres, 1 mg (minocycline free-base equivalent) per unit-dose cartridge, placed subgingivally by the clinician as a sustained-release antibiotic; the total dose varies with the size, shape and number of pockets treated. Indicated as an adjunct to scaling and root planing to reduce pocket depth in adult periodontitis. Contraindicated with known sensitivity to minocycline or tetracyclines. In US trials it was placed in pockets of 5 mm or more, up to 3 treatments at 3-month intervals. Tetracycline-class drugs during tooth development (last half of pregnancy, infancy and childhood to age 8) may permanently discolor teeth, so the label says not to use them in that age group or in pregnant or nursing women unless the benefits outweigh the risks; Arestin has not been clinically tested in pregnant women.",
+   "conditions": "Pregnancy, nursing and age under 8 are warnings (avoid unless benefit outweighs risk), not labeled contraindications: never key pregnancy as an absolute contraindication from this fact, nor as safe. The 1 mg is per cartridge, not per patient. \"Adult periodontitis\" is the label's older term; use the 2017 terms elsewhere in the item. The 5 mm and 3-month numbers describe the US trials, not a labeled minimum pocket depth.",
+   "cites": [
+    {
+     "src": "dm-arestin",
+     "loc": "Description",
+     "quote": "ARESTIN (minocycline hydrochloride) microspheres, 1 mg is a subgingival sustained-release product containing the antibiotic minocycline hydrochloride incorporated into a bioresorbable polymer"
+    },
+    {
+     "src": "dm-arestin",
+     "loc": "Dosage",
+     "quote": "Each unit-dose cartridge delivers minocycline hydrochloride equivalent to 1 mg of minocycline free base."
+    },
+    {
+     "src": "dm-arestin",
+     "loc": "Dosage",
+     "quote": "ARESTIN is a variable dose product, dependent on the size, shape, and number of pockets being treated."
+    },
+    {
+     "src": "dm-arestin",
+     "loc": "Indications",
+     "quote": "ARESTIN is indicated as an adjunct to scaling and root planing procedures for reduction of pocket depth in patients with adult periodontitis."
+    },
+    {
+     "src": "dm-arestin",
+     "loc": "Contraindications",
+     "quote": "ARESTIN should not be used in any patient who has a known sensitivity to minocycline or tetracyclines."
+    },
+    {
+     "src": "dm-arestin",
+     "loc": "Dosage",
+     "quote": "up to 3 treatments, at 3-month intervals, were administered in pockets with pocket depth of 5 mm or greater."
+    },
+    {
+     "src": "dm-arestin",
+     "loc": "Warnings",
+     "quote": "THE USE OF DRUGS OF THE TETRACYCLINE CLASS DURING TOOTH DEVELOPMENT (LAST HALF OF PREGNANCY, INFANCY, AND CHILDHOOD TO THE AGE OF 8 YEARS) MAY CAUSE PERMANENT DISCOLORATION OF THE TEETH"
+    },
+    {
+     "src": "dm-arestin",
+     "loc": "Warnings",
+     "quote": "SHOULD NOT BE USED IN THIS AGE GROUP, OR IN PREGNANT OR NURSING WOMEN, UNLESS THE POTENTIAL BENEFITS ARE CONSIDERED TO OUTWEIGH THE POTENTIAL RISKS."
+    },
+    {
+     "src": "dm-arestin",
+     "loc": "Pregnancy",
+     "quote": "ARESTIN has not been clinically tested in pregnant women."
+    }
+   ],
+   "see": [
+    "PT-9",
+    "LD-2",
+    "AB-1"
+   ],
+   "units": [
+    "perio",
+    "pharm"
+   ],
+   "topic": "perio-local-delivery",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LD-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "PerioChip (FDA label): a biodegradable chip with 2.5 mg chlorhexidine gluconate, indicated as an adjunct to scaling and root planing to reduce pocket depth in adult periodontitis. One chip goes into a pocket with probing depth of 5 mm or more, and treatment is recommended once every three months in pockets still 5 mm or more. The patient avoids flossing that site for 10 days. Contraindicated with known sensitivity to chlorhexidine.",
+   "conditions": "Label effective 2010 (the only PerioChip label on DailyMed as of 2026-10-13). \"Adult periodontitis\" is the label's older term. The no-floss rule is for the treated site only. EFP S3 rates sustained-release chlorhexidine \"may be considered\" (PT-9): never key it as the standard of care. Its use in an acutely abscessed periodontal pocket has not been studied and is not recommended: never key PerioChip for a periodontal abscess.",
+   "cites": [
+    {
+     "src": "dm-periochip",
+     "loc": "Indications",
+     "quote": "PerioChip is indicated as an adjunct to scaling and root planing procedures for reduction of pocket depth in patients with adult periodontitis."
+    },
+    {
+     "src": "dm-periochip",
+     "loc": "Description",
+     "quote": "contains 2.5 mg of chlorhexidine gluconate in a biodegradable matrix of hydrolyzed gelatin"
+    },
+    {
+     "src": "dm-periochip",
+     "loc": "Dosage",
+     "quote": "One PerioChip is inserted into a periodontal pocket with probing pocket depth (PD) ≥ 5 mm."
+    },
+    {
+     "src": "dm-periochip",
+     "loc": "Dosage",
+     "quote": "Treatment is recommended to be administered once every three months in pockets with PD remaining ≥ 5 mm."
+    },
+    {
+     "src": "dm-periochip",
+     "loc": "Patient information",
+     "quote": "Patients should avoid dental floss at the site of PerioChip insertion for 10 days after placement, because flossing might dislodge the chip."
+    },
+    {
+     "src": "dm-periochip",
+     "loc": "Contraindications",
+     "quote": "PerioChip should not be used in any patient who has a known sensitivity to chlorhexidine."
+    },
+    {
+     "src": "dm-periochip",
+     "loc": "Precautions",
+     "quote": "The use of PerioChip in an acutely abscessed periodontal pocket has not been studied and therefore is not recommended."
+    }
+   ],
+   "see": [
+    "PT-6",
+    "LD-1"
+   ],
+   "units": [
+    "perio",
+    "pharm"
+   ],
+   "topic": "perio-local-delivery",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-13"
+  }
+ ]
+}

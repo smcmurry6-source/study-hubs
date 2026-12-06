@@ -1,0 +1,582 @@
+[
+ {
+  "id": "EN-55",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE Position Statement on Vital Pulp Therapy, 2021) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "The quote is only the phrase 'partial or complete pulpotomy'; it cannot support the definitions of what each removes (superficial limited portion vs coronal pulp with radicular pulp retained)."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (AAE Position Statement on Vital Pulp Therapy, 2021) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Key nothing on definitions of partial vs complete pulpotomy until the AAE statement is read.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-56",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE VPT position statement, 2021) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "The claim gives a specific time ('5 to 10 minutes in the statement') that the quote ('hemostasis for the pulp tissue is typically achieved') does not show; the number is unconfirmed."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (AAE VPT position statement, 2021) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key a hemostasis time or the concentration.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-57",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE VPT position statement, 2021) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "'Favorable short-term results in selected permanent teeth with pulpitis' is a result statement that the quote ('MTA is one of many tricalcium silicates') does not show."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (AAE VPT position statement, 2021) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key outcome rates or comparisons of materials.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-58",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE Endodontic Diagnosis newsletter, 2013) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "The quote only says root canal treatment is indicated; the claim also names vital pulp therapy, pulpotomy, pulpectomy and extraction and says antibiotics do not treat inflamed vital pulp, none of which the quote shows.",
+   "A 2013 newsletter on something that has moved toward vital pulp therapy; dated, and not a guideline."
+  ],
+  "status": "unverified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "Source (AAE Endodontic Diagnosis newsletter, 2013) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key a treatment list or the antibiotic point; the AAE newsletter is from 2013.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-59",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE antibiotics guidance, 2017) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "The quote ('adequate debridement and drainage') does not show that antibiotics are not a substitute for local treatment.",
+   "2017 source on a prescribing topic; check for a newer AAE statement."
+  ],
+  "status": "unverified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "Source (AAE antibiotics guidance, 2017) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key antibiotic or drainage statements for acute abscess.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-60",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE antibiotics guidance, 2017) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "The claim names three diagnoses and the phrase 'once adequate local debridement and drainage have been achieved'; the quote shows only the 'not effective' wording, not which diagnoses it covers.",
+   "2017 source on a prescribing topic."
+  ],
+  "status": "unverified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "Source (AAE antibiotics guidance, 2017) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key which diagnoses antibiotics are or are not indicated for; high risk (prescribing).",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-61",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE antibiotics guidance, 2017) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "The quote ('evidence of systemic involvement') does not show the sequence 'after disinfection and drainage' or the 'reserves' wording."
+  ],
+  "status": "unverified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "Source (AAE antibiotics guidance, 2017) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key when systemic antibiotics are indicated; high risk (prescribing, immunocompromise).",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-62",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE antibiotics guidance, 2017) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "The quote is a list of signs; it does not show the claimed meaning (spread into deep fascial spaces) or the management (urgent escalation for airway and medical assessment)."
+  ],
+  "status": "unverified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "Source (AAE antibiotics guidance, 2017) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Emergency recognition; do not key until read.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-63",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE antibiotics guidance, 2017) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "'Minimizing broad-spectrum use' and 'monitoring closely' are not in the quote ('shortest effective course')."
+  ],
+  "status": "unverified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "Source (AAE antibiotics guidance, 2017) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key course length or antibiotic choice.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-64",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "The source (lines 1-12, 361-420) is a primary CT study that builds a root-phenotype classification (n=945), not a review of anatomy reviews: the claim's 'anatomy reviews report...' is wrong.",
+   "Table 4 caption confirms canal counts per tooth, but 'canal merging and apical exits' are not in the cited table or abstract.",
+   "The abstract says root and canal number and morphology are 'highly variable' (supports the first half)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "A CT study of a global sample of human teeth (n=945) found that canal number depends on the tooth: most incisors and canines have one canal, but a minority of mandibular incisors and canines have two.",
+  "conditions": "One primary CT study of a specimen sample, not a clinical series or a guideline; counts come from its Table 4. Do not key a percentage without naming this sample, and do not key canal merging or apical exits from it.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-65",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Lines 4441-4445 (conclusion): the second-canal percentage is higher in lateral incisors; canines occasionally have two roots 'in a relatively low frequency' (0.2% to 12.08% by country).",
+   "'Usually one root and one canal' is supported (Vertucci type I most frequent, single root)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Systematic review (2022) pooling studies from 26 countries with different methods; two-rooted canines ranged from 0.2% to about 12% by population, so 'rarely' is a general statement. Do not key a percentage without naming the population and method; search for a second canal when findings suggest one.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-66",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Abstract/conclusion (lines 8-10): PM1 double canals 87.2%, but roots 46.7% single vs 51.9% double, so the quoted 'predominantly double roots' wording is loose.",
+   "Maxillary PM2 is 51.4% single canal vs 48.3% double (line 8): 'more often one' is barely true.",
+   "'A single root does not guarantee a single canal' is not stated; it follows only from the numbers (87.2% double canals vs 51.9% double roots)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "Maxillary first premolars most often have two canals, while maxillary second premolars are close to evenly split between one and two canals. A tooth with a single root can still have two canals.",
+  "conditions": "Meta-analysis of CBCT studies (2024). Single-rooted, single-canal forms were more common in Asian samples and in women. Do not key 'second premolars have one canal' as a rule (51.4% vs 48.3%) or a root number for first premolars (46.7% single vs 51.9% double). The single-root point is inferred from the pooled numbers, not stated.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "maxillary PM1s predominantly featured double distinct canals (87.2%), with the majority of maxillary PM2s displaying either a single canal (51.4%) or double canals (48.3%)"
+   }
+  ]
+ },
+ {
+  "id": "EN-67",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Conclusions (lines 46-53): first premolar more prone to canal bifurcation (23-30%) than second; Type I 72.6% in first and 83.65% in second.",
+   "Line 22 and 43: first premolars are single-rooted 97%+."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Systematic review (2013) of anatomic studies, with population differences (C-shaped canals up to 24% in Chinese samples; second premolars with multiple canals 14-17% in some groups). Do not apply a pooled percentage to an unnamed population.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-68",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Quote confirmed (line 34): 8223 of 12056 teeth = 68.2%; but the source's range is 30% (Indian study) to 87% (Jordan) (line 41).",
+   "Three roots (MB, DB, palatal) is implied (line 40); the source never states 'three or four canals'.",
+   "'Should be actively sought' is the author's wording; the source says care must be taken in the MB root (line 44)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "Maxillary first molars have three roots (mesiobuccal, distobuccal and palatal). In a pooled CBCT review, a second mesiobuccal canal was found in about two-thirds of teeth (68.2%; individual studies 30% to 87%), so the mesiobuccal root should be searched for a second canal.",
+  "conditions": "Pooled mean of CBCT studies (2022) with different scanners and populations; it is not a clinical rate. Clinical studies under magnification can find more (see the other review). Do not key 68.2% as a fixed rate or a canal total (three or four) from this source.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-69",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Line 22: Zhang et al found 22% MB2 in maxillary second molars; other studies 57.8%, 56.2%, 47.3%; line 23: 31.2% in a North American CBCT study.",
+   "The 22% is one study reported secondhand in a narrative review; it is the low end."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Narrative review (2018) quoting other studies; the 22% is a single CBCT study (Zhang) and the low end of the range (about 22% to 58% in the same passage). Frequency depends on population, CBCT versus clinical detection and magnification. Do not key one percentage.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-70",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "The source includes only double-rooted mandibular first molars (abstract, line 3), so 'commonly have two roots' is not shown by it; three-rooted forms (radix entomolaris) are called not uncommon (line 14).",
+   "Mesial type IV and distal type I most prevalent (abstract): supports two mesial canals and usually one distal; the source says a single canal is most frequent in the distal root (line 802), and 3 or 4 distal canals were reported only in some populations.",
+   "'An extra distal canal is a reason to inspect the chamber floor' is not in the source.",
+   "Quote ('number of canals in the 3D reconstructed images') is a description of what the review assessed, not a finding."
+  ],
+  "status": "partial",
+  "risk": "medium",
+  "claim": "In double-rooted mandibular first molars, a micro-CT review found the mesial root most often has two canals and the distal root most often has one, with a middle mesial canal and extra distal canals in some teeth and some populations.",
+  "conditions": "Systematic review of micro-CT studies (2023) of double-rooted teeth only, with moderate risk of bias and high heterogeneity for middle mesial canals (I2 86%). Key only the mesial-two, distal-one pattern; the root count, 'extra distal canal means inspect the floor' and any percentage are not confirmed.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-71",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Lines 1896-1902: canals ranged 1 to 5; most mandibular second molars two-rooted with three canals (two mesial, one distal); C-shaped canals frequent among the non-Vertucci variants."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Systematic review (2022). Canal number ranged from 1 to 5; most mandibular second molars were two-rooted with three canals. C-shaped canals were the most common non-Vertucci variant and were reported rarely in teeth other than this one. Do not key an exact canal count as invariant.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-72",
+  "quotes": "problem",
+  "supported": "no",
+  "problems": [
+   "Cited source is a 2010 study on extracted teeth comparing an apex locator with radiographs; only the abstract was readable (2867 characters) and the quote 'point of termination for the preparation and obturation' is not in it.",
+   "The abstract does not define working length or say it is 'usually near the apical constriction'; it refers to the minor diameter and cementodentinal junction.",
+   "A better source already in this set, endo-imaging-2025 line 41, says the working length is measured from a coronal reference point to the apical constriction with an electronic apex locator."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Cited source is abstract only and does not contain the quote or the definition; the claim is unconfirmed against it. Re-cite to endo-imaging-2025 (working length from a coronal reference point to the apical constriction) before keying. The apical constriction is the usual target but is not the radiographic apex.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-73",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Line 40: IOPA radiographs are used for working length 'in conjunction with' EALs, and for access angulation, complications, canal assessment after instrumentation and master cone check.",
+   "Lines 41-42: EALs are more accurate than working length radiographs for the apical constriction; when EAL readings are consistent a working length radiograph may not be required. 'Using both can reduce error' is not in the source and is partly contradicted by this.",
+   "'Radiographs assess root morphology' is not stated for periapical films (3D root morphology is attributed to CBCT, line 6)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "An electronic apex locator is more accurate than a working length radiograph for locating the apical constriction. Periapical radiographs are used alongside it during treatment (for example access angulation, complications, canal assessment after instrumentation and master cone fit), and when EAL readings are consistent a working length radiograph may not be needed.",
+  "conditions": "Review from the British Dental Journal (2025), a UK source whose radiograph practice may differ in the US. Do not key that radiographs are always required or never required; EAL readings can be inconsistent in open apices, resorption and complex anatomy (not in the source).",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-74",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Line 17: NaOCl has bactericidal and unique organic tissue-dissolving ability; extrusion from the apical foramen may cause periapical tissue damage.",
+   "Lines 39-40: needle not too tight, 2 mm from working length, no excessive apical force."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "Expert consensus statement (2024, China), not a US guideline; concentration, temperature, volume and time all raise both tissue dissolution and toxicity. Prevent extrusion with a loose-fitting needle, a back-and-forth motion and gentle pressure, about 2 mm short of the working length.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-75",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Lines 17-19: EDTA is a calcium chelator that removes minerals from the smear layer; NaOCl dissolves organic components. 'Does not provide organic dissolution' is the claim's inference, though it matches the division of roles.",
+   "Conditions say 'do not mix with NaOCl because it reduces available chlorine': no source line says this (no mention of chlorine); the source says EDTA is often used with NaOCl."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Expert consensus (2024, China). The source says EDTA is often applied together with NaOCl (at least 2.5%), softens the canal wall without stopping and so should not be the final irrigant. It does not discuss mixing or chlorine loss; do not key mixing rules from it.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-76",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Line 21: CHX has no tissue-dissolving ability and cannot remove the smear layer, 'so it cannot replace NaOCl and EDTA'.",
+   "Lines 30-32: NaOCl and CHX form a brown precipitate; rinse with water first. CHX and EDTA also form a white precipitate."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Expert consensus (2024, China). NaOCl and CHX form a brown precipitate containing para-chloraniline, so rinse with water between them; CHX also forms a precipitate with EDTA. CHX is suited to the final rinse in severely infected canals and retreatment.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-77",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Line 17: extrusion from the apical foramen may cause periapical tissue damage; irritation, causticity and cytotoxicity rise with concentration.",
+   "Lines 39-40: needle not inserted tightly; no excessive apical force."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "Expert consensus (2024, China). The source gives prevention only (loose needle, gentle pressure, rubber dam); it gives no treatment for an accident, so key none from it. Concentration and exposure affect toxicity.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-78",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Lines 12-14: gutta-percha is the historic and still majority solid core material; it lacks adhesion so a sealer must be used with it for a fluid-tight seal.",
+   "Line 15: most teeth still obturated with this classic material.",
+   "Conditions' line 'no obturation technique has been shown to compensate for inadequate cleaning, length control or coronal seal' is not in the source."
+  ],
+  "status": "verified",
+  "risk": "low",
+  "claim": null,
+  "conditions": "Review (2014) of seal quality, mostly in vitro leakage studies, which the review says do not settle which material is best. Do not key claims about sealer or technique superiority; the source stresses a good coronal seal and cleaning matter, but does not state the cleaning, length-control or compensation claim.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-79",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Line 12: internal vs external by location; Table 1 (lines 20-30) lists external surface, cervical, inflammatory and replacement types (and transient apical resorption).",
+   "The cited quote supports only the definition; the subtype list is in Table 1, not in the quote."
+  ],
+  "status": "verified",
+  "risk": "low",
+  "claim": null,
+  "conditions": "Narrative review (2022). Table 1 also lists transient apical resorption (usually resolves within a year), which is separate from the pathologic types; internal resorption has inflammatory and replacement types. Classification names differ across systems.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "Root resorption may occur on the inner aspect of the root canal (internal root resorption) or on the outer aspect of the root (external root resorption)."
+   }
+  ]
+ },
+ {
+  "id": "EN-80",
+  "quotes": "problem",
+  "supported": "yes",
+  "problems": [
+   "The quote 'Internal inflammatory resorption' is only a table heading and does not support the claim.",
+   "Lines 18, 77, 80: internal resorption starts after damage to the odontoblast and predentine layer exposes dentine; lines 19 and 159: external inflammatory resorption follows root surface injury and progresses with infection of the necrotic pulp."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Narrative review (2022). Internal inflammatory resorption starts at the canal wall and requires loss of the predentine and odontoblast layer; external inflammatory resorption follows root-surface injury and keeps going when the pulp is necrotic and infected. Diagnosis and treatment depend on extent, vitality, infection and restorability.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "Initiation of IRR is therefore dependent on the removal and/or damage of the odontoblastic layer and unmineralized predentine"
+   }
+  ]
+ },
+ {
+  "id": "EN-81",
+  "quotes": "problem",
+  "supported": "partly",
+  "problems": [
+   "The quote ('Salient clinical and radiographic features') is a table title.",
+   "Table 1 and lines 90-92: internal resorption is an oval or round ballooning of the canal; parallax views help, the internal defect staying with the canal while the external one shifts.",
+   "Conditions say CBCT is 'considered only when it will change management': the source instead recommends high-resolution small-FOV CBCT to investigate internal lesions (line 93). Advanced external cervical resorption can perforate the canal (Table 1)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "Internal resorption typically appears as an oval or round ballooning of the canal, while external resorption sits on the root surface with the canal outline usually intact. The two can look alike on a flat radiograph, and a second angled (parallax) radiograph helps: an internal defect stays with the canal, an external one shifts.",
+  "conditions": "Narrative review (2022). The source recommends a small-field-of-view CBCT to investigate internal lesions and to confirm the nature of the defect; it does not say CBCT is only used when it changes management. Advanced external cervical resorption can perforate the canal wall, so the canal is not always intact.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "The parallax radiographic technique may be used to help confirm the nature of the resorption"
+   }
+  ]
+ },
+ {
+  "id": "EN-82",
+  "quotes": "problem",
+  "supported": "partly",
+  "problems": [
+   "Line 281 (guideline section 5.1): temporary loss of sensibility is frequent after luxation injuries, so lack of response is 'not conclusive for pulp necrosis'; testing should be done initially and at each follow-up (lines 282-284).",
+   "'Does not support root canal treatment solely because of one negative response' is not stated in the source passage; it is an inference. Also 'IADT recommends serial follow-up' is stated for testing, not as a rule against RCT.",
+   "The quote check was 'loose' because of the hyphenation 'sensi- bility'; the exact text reads 'the lack of a response to pulp sensibility testing is not conclusive for pulp necrosis'.",
+   "Source is the Fractures and Luxations guideline, not a luxation-only one: fine, but say so."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "The IADT fractures and luxations guideline says a temporary loss of response to pulp sensibility testing is common after trauma, especially luxation injuries, so lack of response is not conclusive for pulp necrosis in a traumatized permanent tooth. It advises testing at the first visit and again at each follow-up to watch for change.",
+  "conditions": "IADT 2020 guideline for permanent teeth. It does not itself say never to treat on one negative test; do not key that. Sensibility tests check nerve response, not blood supply; pulse oximetry is described as limited by sensor design.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "the lack of a response to pulp sensibility testing is not conclusive for pulp necrosis"
+   }
+  ]
+ },
+ {
+  "id": "EN-83",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Lines 220, 257, 284 and 505-512: root canal treatment within 2 weeks after replantation for closed-apex teeth; Section 10 says this applies 'when endodontic treatment is indicated (teeth with closed apex)'."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "IADT 2020 avulsion guideline (full text read). Applies to a replanted permanent tooth with a closed apex, where endodontic treatment, when indicated, is begun within 2 weeks; it does not apply to open-apex teeth (see EN-84). The guideline also covers dental dam isolation and calcium hydroxide as the intracanal medicament; this is not a general avulsion protocol.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-84",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Lines 522-526: in open-apex teeth spontaneous revascularization may occur; avoid root canal treatment unless there is clinical or radiographic evidence of necrosis and infection on follow-up; the resorption risk is to be weighed against the chance of revascularization and is very rapid in children."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "IADT 2020 avulsion guideline (full text read). Infection-related (inflammatory) resorption is very rapid in children, so the guideline says to weigh that risk against the chance of revascularization and, if necrosis and infection are diagnosed, to do root canal treatment, apexification or revitalization. Applies to replanted permanent teeth with open apices only.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-85",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Lines 331-336: pulp of an immature permanent tooth has considerable healing capacity; exposures from traumatic injury are amenable to pulp capping, partial pulpotomy (shallow or partial), and cervical pulpotomy, which aim to maintain the pulp and allow continued root development."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "IADT 2020 guideline for fractures and luxations, permanent teeth. The guideline lists pulp capping, shallow or partial pulpotomy and cervical pulpotomy; revascularization is described only as an emerging therapy. Choose therapy after assessing pulp status, exposure, root maturity, restorability and the ability to provide follow-up.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-86",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE Standards in Endodontic Retreatment, 2019) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "The quote is the single word pair 'missed canals'; it does not show the cause of persistent disease or the retained tissue or infection."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (AAE Standards in Endodontic Retreatment, 2019) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key anything about missed canals from this source.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-87",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE retreatment standards, 2019) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "Referral for technically complex procedural errors is not in the quote ('apical transportation, ledging'); it may be the author's own advice."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (AAE retreatment standards, 2019) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key referral advice from this source.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-88",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE retreatment standards, 2019) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "The quote ('remaining necrotic tissues, and microbes') does not mention separated instruments at all; the claim about a separated instrument not making a tooth hopeless is not backed by this quote."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (AAE retreatment standards, 2019) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. The quote does not match the claim; the claim may belong to a different source or sentence.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-89",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (COS-ENDO, AAE 2025) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "The quote names only the first three outcomes; radiographic healing, function, retreatment and adverse events are not in it. Low risk: research outcome domains."
+  ],
+  "status": "unverified",
+  "risk": "low",
+  "claim": null,
+  "conditions": "Source (COS-ENDO, AAE 2025) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Research outcome domains only.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-90",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE Endodontic Competency White Paper, 2017) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "The claim lists many follow-up elements (sinus tract, percussion/palpation, restoration integrity, serial periapical healing) that the quote ('Evaluate post-treatment healing') does not show."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (AAE Endodontic Competency White Paper, 2017) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key a follow-up schedule or examination list.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-91",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "The cited source (AAE retreatment standards, 2019) could not be read from here, so the quote and every part of the claim are unconfirmed.",
+   "The quote shows only that retreatment 'does not necessitate' extraction; the list of options and the role of patient preference are not in it."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (AAE retreatment standards, 2019) could not be read from here, so nothing in this record is confirmed against it. Never key an item on it until the source is read. Do not key extraction versus retreatment decision rules.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-92",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Conclusion (line 9): odds of healing increase with both adequate root canal treatment and adequate restoration; adequate filling with inadequate restoration and the reverse had poorer outcomes expected, with no significant difference between those two."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Meta-analysis of nine observational studies (2011, over 10 years old), with low-quality evidence for causation. Adequate filling with an inadequate restoration did about as well (no significant difference) as an inadequate filling with an adequate restoration, so do not key one as clearly worse. No single restoration design is established.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-93",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Only the coronal seal part is in the source (line 3: restoration is required for function and to prevent coronal leakage; conclusion line 9).",
+   "'Preserve remaining tooth structure' and 'cuspal coverage when structural loss makes fracture risk higher' are not in the source at all (no mention of cusps or fracture risk)."
+  ],
+  "status": "partial",
+  "risk": "medium",
+  "claim": "Restoring an endodontically treated tooth is needed for function and to prevent coronal leakage, and a good coronal restoration is associated with periapical healing.",
+  "conditions": "Only the coronal seal and function parts are supported (meta-analysis of observational studies, 2011). Preserving tooth structure and cuspal coverage when structural loss is high are not in the cited source: do not key them until a restorative source is added.",
+  "quote_fixes": []
+ }
+]

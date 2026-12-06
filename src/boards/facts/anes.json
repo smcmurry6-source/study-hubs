@@ -1,0 +1,2104 @@
+{
+ "unit": "anes",
+ "note": "Fact records for the boards hub. Schema and rules: src/boards/facts/README.md. Quotes are verified by tools/boards/check-quotes.mjs.",
+ "facts": [
+  {
+   "id": "LA-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Adult label maximums and drug content per US dental cartridge. Lidocaine 2% with epinephrine 1:100,000 or 1:50,000: 34 mg per 1.7 mL (20 mg/mL); not over 7 mg/kg (3.2 mg/lb), and keep the total below 500 mg in a healthy adult. Articaine 4% with epinephrine 1:100,000 or 1:200,000: 68 mg per 1.7 mL (40 mg/mL); 7 mg/kg, with no absolute mg cap on the label. Mepivacaine 3% plain (51 mg per 1.7 mL) and 2% with levonordefrin 1:20,000 (34 mg per 1.7 mL): up to 3 mg/lb (6.6 mg/kg), never more than 400 mg per sitting. Prilocaine 4% plain or with epinephrine 1:200,000: 72 mg per 1.8 mL; 8 mg/kg (4 mg/lb) under 70 kg (150 lb), 600 mg (8 cartridges) at 70 kg or more. Bupivacaine 0.5% with epinephrine 1:200,000: 9 mg per 1.8 mL; ordinarily no more than 90 mg per sitting in a healthy adult (ten 1.8 mL cartridges).",
+   "conditions": "US dental lidocaine and mepivacaine cartridges are labeled 1.7 mL; prilocaine and bupivacaine 1.8 mL. Items that say '1.8 mL of 2% lidocaine = 36 mg' follow an older convention: prefer the label's 34 mg per 1.7 mL, or state the volume in the stem.",
+   "data": {
+    "lidocaine_2_epi": {
+     "mg_per_ml": 20,
+     "cart_ml": 1.7,
+     "mg_per_cart": 34,
+     "max_mg_kg": 7,
+     "max_mg": 500
+    },
+    "articaine_4_epi": {
+     "mg_per_ml": 40,
+     "cart_ml": 1.7,
+     "mg_per_cart": 68,
+     "max_mg_kg": 7,
+     "max_mg": null
+    },
+    "mepivacaine_3": {
+     "mg_per_ml": 30,
+     "cart_ml": 1.7,
+     "mg_per_cart": 51,
+     "max_mg_lb": 3,
+     "max_mg_kg": 6.6,
+     "max_mg": 400
+    },
+    "mepivacaine_2_levo": {
+     "mg_per_ml": 20,
+     "cart_ml": 1.7,
+     "mg_per_cart": 34,
+     "max_mg_lb": 3,
+     "max_mg_kg": 6.6,
+     "max_mg": 400
+    },
+    "prilocaine_4": {
+     "mg_per_ml": 40,
+     "cart_ml": 1.8,
+     "mg_per_cart": 72,
+     "max_mg_kg": 8,
+     "max_mg": 600
+    },
+    "bupivacaine_05_epi": {
+     "mg_per_ml": 5,
+     "cart_ml": 1.8,
+     "mg_per_cart": 9,
+     "max_mg": 90
+    }
+   },
+   "cites": [
+    {
+     "src": "dm-xylocaine-dental",
+     "loc": "Dosage and Administration",
+     "quote": "the amount of lidocaine HCI administered should be kept below 500 mg, and in any case, should not exceed 7 mg/kg (3.2 mg/lb) of body weight"
+    },
+    {
+     "src": "dm-xylocaine-dental",
+     "loc": "How Supplied",
+     "quote": "Lidocaine HCl 2% (34 mg/1.7 mL) (20 mg/mL) and Epinephrine 1:100,000"
+    },
+    {
+     "src": "dm-septocaine",
+     "loc": "2.2 Maximum recommended dosages",
+     "quote": "Healthy adults: 7 mg/kg of articaine HCl and 0.0017mg/kg of epineprhine"
+    },
+    {
+     "src": "dm-septocaine",
+     "loc": "3 Dosage forms",
+     "quote": "Articaine hydrochloride 4% (68 mg/1.7mL) (40 mg/mL) and epinephrine 1:100,000"
+    },
+    {
+     "src": "dm-carbocaine",
+     "loc": "Dosage and Administration",
+     "quote": "Each cartridge contains 1.7 mL (34 mg of 2% or 51 mg of 3%)."
+    },
+    {
+     "src": "dm-polocaine",
+     "loc": "Dosage and Administration",
+     "quote": "A dose of up to 3 mg per pound of body weight may be administered. At any single dental sitting the total dose for all injected sites should not exceed 400 mg in adults."
+    },
+    {
+     "src": "dm-citanest-plain",
+     "loc": "Dosage and Administration",
+     "quote": "<150 lb (<70 kg) 4 mg/lb (8 mg/kg) ≥150 lb (≥70 kg) 600 mg (15 mL) or 8 cartridges"
+    },
+    {
+     "src": "dm-citanest-plain",
+     "loc": "How Supplied",
+     "quote": "4% (72 mg/1.8 mL) (40 mg/mL)"
+    },
+    {
+     "src": "dm-vivacaine",
+     "loc": "Dosage and Administration",
+     "quote": "the total dose for all injection sites, spread out over a single dental sitting, should not ordinarily exceed 90 mg for a healthy adult patient (ten 1.8 mL injections of bupivacaine with epinephrine)"
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "local-anesthetics",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "LA-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Mepivacaine labels: 5.3 cartridges (270 mg of 3% or 180 mg of 2%) is usually enough to anesthetize the whole mouth; 1 cartridge usually suffices for an infiltration or block.",
+   "cites": [
+    {
+     "src": "dm-carbocaine",
+     "loc": "Dosage and Administration",
+     "quote": "5.3 cartridges (180 mg of the 2% solution or 270 mg of the 3% solution) are usually adequate to effect anesthesia of the entire oral cavity"
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "local-anesthetics",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "LA-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Septocaine epinephrine ceiling: 0.0017 mg/kg epinephrine; 1:100,000 = 0.018 mg/mL and 1:200,000 = 0.009 mg/mL of epinephrine. Indicated for adults and children 4 years and older; safety below age 4 not established.",
+   "cites": [
+    {
+     "src": "dm-septocaine",
+     "loc": "2.2",
+     "quote": "0.0017mg/kg of epineprhine"
+    },
+    {
+     "src": "dm-septocaine",
+     "loc": "1 Indications and Usage",
+     "quote": "in adults and pediatric patients 4 years of age or older"
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "local-anesthetics",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "LA-4",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Children under 10: rarely more than half a cartridge per procedure for a single tooth. Label pediatric maximums use a weight formula (Clark's rule); for a 5-year-old weighing 50 lb, the lidocaine label example gives 75-100 mg and the prilocaine label 150-200 mg. Mepivacaine pediatric max = child's weight (lb) / 150 x 400 mg.",
+   "cites": [
+    {
+     "src": "dm-xylocaine-dental",
+     "loc": "Dosage and Administration, Pediatric",
+     "quote": "it is rarely necessary to administer more than one-half cartridge (0.9 - 1.0 mL or 18 - 20 mg of lidocaine) per procedure"
+    },
+    {
+     "src": "dm-citanest-plain",
+     "loc": "Dosage and Administration",
+     "quote": "In children under 10 years of age it is rarely necessary to administer more than onehalf cartridge (40 mg)"
+    },
+    {
+     "src": "dm-carbocaine",
+     "loc": "Dosage and Administration",
+     "quote": "Maximum dose for pediatric population = Child's Weight (lbs.) × Maximum Recommended Dose for Adults (400 mg) 150"
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "local-anesthetics",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "LA-5",
+   "status": "verified",
+   "risk": "high",
+   "claim": "AAPD pediatric maximums: lidocaine 4.4 mg/kg (2 mg/lb), articaine 7 mg/kg (3.2 mg/lb), mepivacaine 4.4 mg/kg (2 mg/lb), bupivacaine 1.3 mg/kg (0.6 mg/lb). The AAPD notes the label (manufacturer) maximum for lidocaine is 7 mg/kg. Reduce the amide maximum by 30% in infants under 6 months. Articaine is not recommended under age 4; bupivacaine not under age 12. AAPD's table gives no prilocaine row; no AAPD mg/kg value for prilocaine was verified.",
+   "conditions": "AAPD table text is scrambled by PDF extraction (the quotes are table cells). No AAPD mg/kg value for prilocaine was verified.",
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "Table, p. 408",
+     "quote": "Mepivacaine 120-240 4.4 2"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "Table, p. 408",
+     "quote": "BupivacaineE 180-600 1.3 0.6"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "Table footnote D-E, p. 408",
+     "quote": "Use in pediatric patients under 4 years of age is not recommended."
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 411",
+     "quote": "Doses of amides should be decreased by 30%"
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "local-anesthetics",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "LA-6",
+   "status": "verified",
+   "risk": "high",
+   "claim": "AAPD vasoconstrictor per 1.7 mL cartridge: epi 1:50,000 = 0.034 mg; 1:100,000 = 0.017 mg; 1:200,000 = 0.0085 mg; levonordefrin 1:20,000 = 0.085 mg. Bupivacaine 0.5% = 8.5 mg per 1.7 mL in the AAPD table.",
+   "conditions": "These are per-cartridge amounts for a 1.7 mL cartridge from the AAPD table (adapted from Cote), not patient-specific maximum doses; US cartridges are often labeled 1.8 mL, so label amounts run slightly higher. The bupivacaine row separately lists 8.5 mg anesthetic and 0.0085 mg epinephrine. Do not key a maximum dose from this record.",
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "Table, p. 408",
+     "quote": "2%+1:50,000 epinephrine 34 0.034 mg"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "Table, p. 408",
+     "quote": "2%+1:100,000 epinephrine 34 0.017 mg"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "Table, p. 408",
+     "quote": "4%+1:200,000 epinephrine 68 0.0085 mg"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "Table, p. 408",
+     "quote": "2%+1:20,000 levonordefrin 34 0.085 mg"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "Table, p. 408",
+     "quote": "0.5%+1:200,000 epinephrine 8.5 0.0085 mg"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "Table heading, p. 408",
+     "quote": "1.7 mL cartridge"
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "local-anesthetics",
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "LA-7",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Early CNS toxicity signs: restlessness, anxiety, tinnitus, dizziness, blurred vision, tremors, depression or drowsiness. AAPD: toxicity is biphasic (excitation then depression); early subjective signs are dizziness, anxiety, confusion, then diplopia, tinnitus, drowsiness, circumoral numbness/tingling; objective signs are muscle twitching, tremor, talkativeness, slowed speech, shivering, then a generalized tonic-clonic seizure (the classic overdose reaction), loss of consciousness and respiratory arrest. Cardiovascular: HR and BP may rise at first (epinephrine), then vasodilation, myocardial depression, falling BP, bradycardia and arrest. Most reactions come during the injection or within 5-10 minutes.",
+   "cites": [
+    {
+     "src": "dm-septocaine",
+     "loc": "5.2",
+     "quote": "Restlessness, anxiety, tinnitus, dizziness, blurred vision, tremors, depression, or drowsiness may be early warning signs of central nervous system toxicity."
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 409",
+     "quote": "Most adverse drug reactions develop either during the injection or within 5 to 10 minutes."
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "local-anesthetics",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "LA-8",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Toxicity management: stop the anesthetic, airway and ventilation first; anticonvulsant if seizures persist despite ventilation; CPR if arrest. AAPD: early IV lipid emulsion is a priority in potentially serious LAST; activate EMS by severity. Prevention: aspirate, inject slowly, calculate the maximum by weight. Small dental doses can cause toxic reactions through intra-arterial injection with retrograde flow to the brain.",
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 410",
+     "quote": "Early treatment with intravenous lipid emulsion therapy is a priority in potentially serious cases of LAST."
+    },
+    {
+     "src": "dm-septocaine",
+     "loc": "5.1",
+     "quote": "These reactions may be due to intra-arterial injection of the local anesthetic with retrograde flow to the cerebral circulation."
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "local-anesthetics",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "LA-9",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Methemoglobinemia: any LA can cause it; higher risk with G6PD deficiency, congenital or idiopathic methemoglobinemia, cardiac or pulmonary compromise, infants under 6 months, and other oxidizing drugs. Signs: cyanosis (gray/blue skin, nail beds, lips), abnormally colored blood, headache, tachycardia, shortness of breath, fatigue; can appear immediately or hours later. Treat: stop the drug, oxygen, and for severe cases IV methylene blue 1-2 mg/kg over 5 minutes, exchange transfusion or hyperbaric oxygen. Prilocaine's metabolite o-toluidine forms methemoglobin; prilocaine is contraindicated in congenital or idiopathic methemoglobinemia. AAPD: benzocaine contraindicated with a history of methemoglobinemia and under age 2; prilocaine relatively contraindicated in G6PD deficiency, sickle cell anemia, anemia, very young patients or hypoxia.",
+   "conditions": "The methylene blue dose (1-2 mg/kg IV over 5 minutes) is in the label text but not yet quoted.",
+   "cites": [
+    {
+     "src": "dm-citanest-plain",
+     "loc": "Clinical Pharmacology",
+     "quote": "O-toluidine has been found to produce methemoglobin, both in vitro and in vivo"
+    },
+    {
+     "src": "dm-citanest-plain",
+     "loc": "Contraindications",
+     "quote": "in those rare patients with congenital or idiopathic methemoglobinemia"
+    },
+    {
+     "src": "dm-citanest-forte",
+     "loc": "Overdosage",
+     "quote": "A more severe clinical presentation may require treatment with methylene blue exchange transfusion, or hyperbaric oxygen."
+    },
+    {
+     "src": "dm-carbocaine",
+     "loc": "Warnings",
+     "quote": "The clinical signs of methemoglobinemia are cyanosis of the nail beds and lips, fatigue and weakness."
+    },
+    {
+     "src": "aapd-la",
+     "loc": "pp. 407-408",
+     "quote": "glucose-6-phosphate dehydrogenase deficiency"
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "local-anesthetics",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "LA-10",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Sulfite: dental LA cartridges with epinephrine contain a bisulfite/metabisulfite antioxidant that can cause allergic-type reactions and asthma attacks in sulfite-sensitive people. Plain mepivacaine 3% and plain prilocaine 4% contain no vasoconstrictor.",
+   "cites": [
+    {
+     "src": "dm-septocaine",
+     "loc": "Description / ingredients",
+     "quote": "Sodium metabisulfite"
+    },
+    {
+     "src": "dm-carbocaine",
+     "loc": "Description",
+     "quote": "CARBOCAINE 3% (30 mg/mL) is SULFITE FREE."
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "local-anesthetics",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "LA-11",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Paresthesia is reported more often with 4% solutions (articaine, prilocaine) than with lower concentrations. Phentolamine mesylate, used in patients over age 6 or weighing at least 15 kg (33 lb), shortened soft-tissue anesthesia by about 47% in the maxilla and 67% in the mandible.",
+   "conditions": "The 4% paresthesia statement is on the same page (quote not yet added).",
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 410",
+     "quote": "Use of phentolamine mesylate injections in patients over age 6 years or at least 15 kg has been shown to reduce the duration of effects of local anesthetic by about 47% in the maxilla and 67% in the mandible."
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "local-anesthetics",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "errata": "2026-10-11: the research note said phentolamine was 'not recommended under age 3 or under 15 kg'; the AAPD text says it was studied in patients over age 6 or at least 15 kg. Claim corrected.",
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "LA-12",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Plain prilocaine 4%: about 10 minutes of pulpal anesthesia by maxillary infiltration; by IANB, onset under 3 minutes and soft-tissue anesthesia about 2.5 hours.",
+   "cites": [
+    {
+     "src": "dm-citanest-plain",
+     "loc": "Clinical Pharmacology",
+     "quote": "provides a duration of pulpal anesthesia of approximately 10 minutes in maxillary infiltration injections"
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "local-anesthetics",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "VC-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Cardiac dose ceiling: the healthy-adult maximum of epinephrine in dental anesthesia is commonly given as 0.2 mg, lowered to 0.04 mg for patients with significant cardiovascular disease (ASA III-IV). 0.04 mg = about 2 cartridges of 1:100,000 (0.017-0.018 mg each; see LA-3, LA-6) or about 4 cartridges of 1:200,000. Keep it as \"0.04 mg\"; the cartridge count is a derived teaching number.",
+   "conditions": "0.04 mg is about 2 cartridges of 1:100,000 (derived teaching number; VC-8 gives ADA's own conversion).",
+   "cites": [
+    {
+     "src": "godzieba-2014",
+     "loc": "Background",
+     "quote": "The maximum dose of epinephrine in local anaesthesia for a healthy subject is 0.2 mg, though this can be lowered to 0.04 mg if patient has severe cardiovascular disease (ASA III and IV)"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx",
+    "pharm"
+   ],
+   "topic": "vasoconstrictors",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "VC-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "The same review concluded that up to 4 cartridges of lidocaine with epinephrine 1:100,000 seemed relatively safe in cardiovascular-compromised patients, that most arrhythmias seen were clinically insignificant, and that ECG monitoring should be considered at higher doses. AHA/ADA position cited there: no contraindication to vasoconstrictor if given carefully with aspiration (Background).",
+   "conditions": "Most arrhythmias seen were clinically insignificant (same conclusions). ECG monitoring at higher doses is the review's suggestion.",
+   "cites": [
+    {
+     "src": "godzieba-2014",
+     "loc": "Abstract, Conclusions",
+     "quote": "The use of ≤4 ampules of lignocaine with epinephrine 1:100000 as a dental anaesthetic seems to be relatively safe for cardiovascular compromised patients."
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx",
+    "pharm"
+   ],
+   "topic": "vasoconstrictors",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "VC-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Label interactions (epinephrine-containing dental LAs): with MAO inhibitors, nonselective beta-blockers or tricyclic antidepressants, severe prolonged hypertension can occur; phenothiazines and butyrophenones may reduce or reverse epinephrine's pressor effect; avoid concurrent use, or monitor closely if unavoidable. Xylocaine Dental: with a beta-blocker (propranolol, timolol), dose-dependent hypertension and bradycardia with possible heart block. Vasopressors plus ergot-type oxytocics: severe persistent hypertension or stroke.",
+   "cites": [
+    {
+     "src": "dm-septocaine",
+     "loc": "5 / 7 Drug Interactions",
+     "quote": "monoamine oxidase inhibitors, nonselective beta-adrenergic antagonists, or tricyclic antidepressants may produce severe, prolonged hypertension. Phenothiazines and butyrophenones may reduce or reverse the pressor effect of epinephrine."
+    },
+    {
+     "src": "dm-xylocaine-dental",
+     "loc": "Precautions",
+     "quote": "concurrent use of either with a Beta-adrenergic blocking agent (propranolol, timolol, etc.) may result in dose-dependent hypertension and bradycardia with possible heart block"
+    },
+    {
+     "src": "dm-xylocaine-dental",
+     "loc": "Precautions",
+     "quote": "Concurrent administration of vasopressor drugs and ergot-type oxytocic drugs may cause severe, persistent hypertension or cerebrovascular accidents."
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx",
+    "pharm"
+   ],
+   "topic": "vasoconstrictors",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "VC-4",
+   "status": "partial",
+   "risk": "high",
+   "claim": "Mechanism of the nonselective beta-blocker interaction: with beta-2 vasodilation blocked, epinephrine's alpha-1 vasoconstriction is unopposed, so BP rises and a reflex bradycardia follows. Cardioselective (beta-1) blockers such as metoprolol and atenolol are not named in the labels' warning.",
+   "conditions": "The mechanism (unopposed alpha-1 with beta-2 blocked, reflex bradycardia) is a teaching paraphrase; only the label effect is sourced.",
+   "cites": [
+    {
+     "src": "dm-xylocaine-dental",
+     "loc": "Precautions",
+     "quote": "may result in dose-dependent hypertension and bradycardia with possible heart block"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx",
+    "pharm"
+   ],
+   "topic": "vasoconstrictors",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "VC-5",
+   "status": "verified",
+   "risk": "high",
+   "claim": "TCAs and SNRIs block norepinephrine reuptake, so injected epinephrine and especially levonordefrin (mainly alpha effects, so the effect is mostly on BP) can have exaggerated, prolonged effects; minimize the epinephrine dose and inject slowly. Amphetamines (e.g., Adderall) and atomoxetine share this concern; SSRIs, trazodone, mirtazapine and bupropion do not have significant epinephrine interactions.",
+   "cites": [
+    {
+     "src": "saraghi-2017",
+     "loc": "Drug interactions",
+     "quote": "drugs that inhibit this process (SNRIs and TCAs) also may prolong and exaggerate epinephrine activity"
+    },
+    {
+     "src": "saraghi-2017",
+     "loc": "Drug interactions",
+     "quote": "The SSRIs and other atypical antidepressants (eg, trazadone, mirtazapine, bupropion) do not have significant epinephrine or ephedrine interactions"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx",
+    "pharm"
+   ],
+   "topic": "vasoconstrictors",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "VC-6",
+   "status": "verified",
+   "risk": "high",
+   "claim": "MAOIs: pharmacologically no interaction with direct-acting agents like epinephrine is expected, but the labels still advise caution (VC-3); the dangerous MAOI interaction is with indirect-acting sympathomimetics (ephedrine, pseudoephedrine), which can cause hypertensive crisis and are contraindicated. Don't stop an MAOI without the psychiatrist.",
+   "conditions": "The MAOI / indirect-acting sympathomimetic hypertensive-crisis wording is in the same section (quote not yet added).",
+   "cites": [
+    {
+     "src": "saraghi-2017",
+     "loc": "Drug interactions",
+     "quote": "do not have the same hemodynamic concerns as TCAs, SNRIs, or MAOIs with respect to the concomitant use of direct- or indirect-acting sympathomimetics"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx",
+    "pharm"
+   ],
+   "topic": "vasoconstrictors",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "VC-7",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Cocaine and other stimulants: they are sympathomimetic, so epinephrine-containing LA, epinephrine retraction cord and nitrous oxide may be contraindicated in a patient who has just used cocaine; elective care can usually be done 24 hours after the last stimulant (cocaine, crack, amphetamine) use. Methamphetamine acts for about 8-12 hours.",
+   "cites": [
+    {
+     "src": "perio2000-illegal-drugs",
+     "loc": "Table 4",
+     "quote": "Avoid local anesthetic with epinephrine"
+    },
+    {
+     "src": "perio2000-illegal-drugs",
+     "loc": "Table 4",
+     "quote": "Avoid treatment at least 24 h from last drug use"
+    },
+    {
+     "src": "perio2000-illegal-drugs",
+     "loc": "Section 6.3",
+     "quote": "The average duration of action of methamphetamines is 8‐12 hours."
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx",
+    "pharm"
+   ],
+   "topic": "vasoconstrictors",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "VC-8",
+   "status": "verified",
+   "risk": "high",
+   "claim": "ADA Oral Health Topic \"Hypertension\": when the history calls for caution, a common recommendation is to limit epinephrine to 0.04 mg in adults = 1 cartridge of 1:50,000, 2 of 1:100,000 or 4 of 1:200,000; epinephrine-impregnated retraction cord is discouraged in uncontrolled hypertension. This is the keyed number for the bank.",
+   "cites": [
+    {
+     "src": "ada-hypertension",
+     "loc": "Local Anesthetics with Vasoconstrictors",
+     "quote": "limit the epinephrine dose to 0.04 mg in adults"
+    },
+    {
+     "src": "ada-hypertension",
+     "loc": "Local Anesthetics with Vasoconstrictors",
+     "quote": "cartridge of anesthetic containing 1:50,000 epinephrine; Two cartridges of anesthetic containing 1:100,000 epinephrine; or Four cartridges of anesthetic containing 1:200,000 epinephrine"
+    },
+    {
+     "src": "ada-hypertension",
+     "loc": "Local Anesthetics with Vasoconstrictors",
+     "quote": "their use has been discouraged"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx",
+    "pharm"
+   ],
+   "topic": "vasoconstrictors",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-10-04"
+  },
+  {
+   "id": "LA-13",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Local anesthetics bind sodium channels in nerve cells and block sodium from entering, which prevents depolarization and stops the action potential from traveling on.",
+   "conditions": "The review describes the shared mechanism; it does not rank the clinical effectiveness of individual agents.",
+   "cites": [
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Pharmacology / Mechanism of action",
+     "quote": "they bind to cellular sodium channels and inhibit the influx of sodium into the cell which prevents cell depolarisation and subsequent transmission of the previously propagating action potential"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "local-anesthetic-mechanism",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-14",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Common dental amides include lidocaine, mepivacaine, bupivacaine, prilocaine, and articaine; benzocaine and tetracaine are esters. Articaine is an amide-type agent that also contains an ester linkage.",
+   "conditions": "The AAPD examples include pediatric dental agents; articaine’s additional linkage does not make it a conventional ester-class drug.",
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 407, chemical formulations",
+     "quote": "esters (eg, procaine, benzocaine, tetracaine) and (2) amides"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 408, Injectable local anesthetic agents",
+     "quote": "Amide local anesthetics available for dental usage include lidocaine, mepivacaine, articaine, prilocaine, and bupivacaine"
+    },
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Pharmacology / Chemical structure",
+     "quote": "though there are some amide-type local anaesthetics that also contain an additional ester linkage (articaine)"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "local-anesthetic-classes",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-15",
+   "status": "verified",
+   "risk": "low",
+   "claim": "As a class-level rule, ester local anesthetics are hydrolyzed by plasma esterases, while amide local anesthetics are metabolized mainly in the liver.",
+   "conditions": "This is a class-level rule from a review of topical anesthetics. Articaine is the usual exception: the local-anesthesia review (Decloux 2021) says it is mainly broken down by plasma esterases through its ester linkage. Use the product label for agent-specific pharmacokinetics.",
+   "cites": [
+    {
+     "src": "topical-anesthetics-review",
+     "loc": "Classification of anesthetics and their effectiveness",
+     "quote": "esters are hydrolyzed in blood plasma by plasma esterases, whereas amides are metabolized in the liver"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "local-anesthetic-metabolism",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-16",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A lower local-anesthetic pKa generally supports a faster onset at physiologic pH because a greater fraction is in the lipid-soluble, uncharged form that crosses the nerve membrane.",
+   "conditions": "The review states the general relationship (lipid solubility and pKa determine onset). The cited sentence in the review's Onset section about 'more ionised drug' is internally inconsistent; the supporting text is the sentence on higher pKa and delayed onset. The review does not establish a universal onset time or an agent ranking.",
+   "cites": [
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Pharmacology / Onset",
+     "quote": "the higher the pKa for a local anaesthetic, the fewer molecules are available in their lipid-soluble form and thus the further is the delay in the onset of action"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "local-anesthetic-onset",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-17",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Infected tissue can be harder to anesthetize because its lower pH favors the water-soluble, ionized form of the anesthetic, which does not cross the nerve membrane well.",
+   "conditions": "The pH value is an approximate example in the review, not a universal measurement for every infection or a prediction that anesthesia will always fail.",
+   "cites": [
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Pharmacology / Onset",
+     "quote": "This is why it is harder to anaesthetise a patient with an infection, as the environment pH is much lower (around pH of 5.2) and this favours the water-soluble state"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "local-anesthetic-infection",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-18",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Longer local-anesthetic duration is associated with greater protein binding; local vascularity and redistribution away from the target also affect how long anesthesia lasts.",
+   "conditions": "These are general pharmacologic factors; the review does not give a guaranteed pulpal or soft-tissue duration for every agent and technique.",
+   "cites": [
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Pharmacology / Duration of action",
+     "quote": "the more protein-bound a drug is, the longer the duration of action"
+    },
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Pharmacology / Duration of action",
+     "quote": "Duration of action on dental pulp and soft tissues is contingent almost completely on diffusion away from the site of action"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "local-anesthetic-duration",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-19",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Common topical dental anesthetic agents include 20% benzocaine, 5% lidocaine, and 4% tetracaine; topical application may reduce discomfort from needle penetration.",
+   "conditions": "These examples and concentrations are from the AAPD pediatric reference; the quote does not establish that each formulation is appropriate for every age or patient.",
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 408, Topical anesthetics",
+     "quote": "Single drugs which are often used as topical anesthetics in dentistry include 20% benzocaine, 5% lidocaine, and 4% tetracaine"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "topical-anesthetics",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-20",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Dental topical anesthetics are effective on surface tissue up to about 2 to 3 mm deep, which reduces pain from needle penetration of the oral mucosa.",
+   "conditions": "This statement concerns mucosal penetration discomfort; it does not say topical agents provide pulpal anesthesia.",
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 408, Topical anesthetics",
+     "quote": "Topical anesthetics are effective on surface tissues (up to 2 mm to 3 mm in depth) to reduce pain from needle penetration of the oral mucosa"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "topical-anesthetics",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-21",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Topical anesthetic formulations typically have higher concentrations than injectable solutions, so careful application helps reduce toxicity risk.",
+   "conditions": "The source does not supply one universal topical dose; follow the specific product labeling and patient-specific limits. AAPD also warns that compounded topical anesthetics can contain very high combined levels of anesthetic.",
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 408, Topical anesthetics",
+     "quote": "The concentration of local anesthetics typically is higher in topical formulations than in injectable solutions, and judicious application will reduce potential for toxicity"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "topical-anesthetics",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-22",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Benzocaine and prilocaine are associated with acquired methemoglobinemia risk; AAPD states they are contraindicated in patients with a history of methemoglobinemia.",
+   "conditions": "AAPD names a history of methemoglobinemia as the contraindication for benzocaine and prilocaine. It calls prilocaine (topical and injectable) relatively contraindicated, not absolutely, in patients at risk, such as those with G6PD deficiency, sickle cell anemia, anemia, or very young patients. It does not quantify incidence; see the product labels.",
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 408, Topical anesthetics",
+     "quote": "Benzocaine and prilocaine both have been associated with a risk of acquired methemoglobinemia, and their use is contraindicated in patients with a history of methemoglobinemia"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "methemoglobinemia",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-23",
+   "status": "verified",
+   "risk": "high",
+   "claim": "FDA warns against topical benzocaine products, including over-the-counter teething products, in children younger than 2 years.",
+   "conditions": "This is the AAPD summary of FDA guidance and applies to topical benzocaine products; it is not a general age limit for all local anesthetics.",
+   "stem_names": [
+    "AAPD",
+    "FDA"
+   ],
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 408, Topical anesthetics",
+     "quote": "the US Food and Drug Administration (FDA) warns against use of topical anesthetics (including over-the-counter teething products) containing benzocaine for children younger than 2 years"
+    }
+   ],
+   "units": [
+    "anes",
+    "peds",
+    "medcx"
+   ],
+   "topic": "topical-anesthetics",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-24",
+   "status": "verified",
+   "risk": "high",
+   "claim": "The prolonged soft-tissue effect of bupivacaine may be useful for postoperative pain in adults, but AAPD says its increased soft-tissue injury risk makes it contraindicated for children or intellectually disabled patients.",
+   "conditions": "This is AAPD guidance for pediatric dental care. AAPD also says bupivacaine is not recommended in patients younger than 12 years. The source gives no duration in hours here.",
+   "stem_names": [
+    "AAPD"
+   ],
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 409, patient selection",
+     "quote": "While the prolonged effect of a long-acting local anesthetic (ie, bupivacaine) can be beneficial for postoperative pain in adults, the concomitant increased risk of self-inflicted injury infers that it is contraindicated for children or intellectually disabled patients"
+    }
+   ],
+   "units": [
+    "anes",
+    "peds",
+    "medcx"
+   ],
+   "topic": "long-acting-local-anesthetic",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-25",
+   "status": "verified",
+   "risk": "high",
+   "claim": "When local anesthetic is given with sedative drugs, sedative effects may be enhanced; AAPD says doses of all agents given should be recorded on a time-based record. For young or sedated patients, AAPD also advises documenting body weight and calculating the maximum recommended total dose before treatment, and says that dose should be reduced when other CNS-depressing drugs are given.",
+   "conditions": "The source gives no dose-adjustment formula for this combination; use the individual local anesthetic and sedation guidance. The dose-calculation advice is for patients in whom the maximum dose may be a concern (young or sedated patients), not a rule for every patient.",
+   "stem_names": [
+    "AAPD"
+   ],
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 409, documentation",
+     "quote": "Because there may be enhanced sedative effects when local anesthetics are administered in conjunction with sedative drugs, recording doses of all agents on a time-based record can help ensure patient safety"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 409, documentation",
+     "quote": "documenting the body weight and calculating the maximum recommended total dose preoperatively can help prevent overdosage"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "Recommendations",
+     "quote": "The calculated maximum total dose for local anesthetics should be reduced when administered in conjunction with other medications that depress the CNS"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "topic": "local-anesthetics-and-sedation",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-26",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Citanest Plain 4% label: dental infiltration onset averages under 2 minutes with soft-tissue anesthesia around 2 hours; for an inferior alveolar block, onset averages under 3 minutes and soft-tissue anesthesia around 2.5 hours.",
+   "conditions": "These are label averages for plain prilocaine in the named techniques; they do not establish duration for another concentration or vasoconstrictor formulation.",
+   "cites": [
+    {
+     "src": "dm-citanest-plain",
+     "loc": "Clinical Pharmacology / Onset and Duration of Action",
+     "quote": "When used for infiltration injection in dental patients, the time of onset of anesthesia averages less than 2 minutes with an average duration of soft tissue anesthesia of approximately 2 hours"
+    },
+    {
+     "src": "dm-citanest-plain",
+     "loc": "Clinical Pharmacology / Onset and Duration of Action",
+     "quote": "averages less than three minutes with an average duration of soft tissue anesthesia of approximately 2 1/2 hours"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "prilocaine-onset-duration",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-27",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A conventional inferior alveolar nerve block places the needle near the mandibular foramen, where the inferior alveolar nerve lies before it enters the foramen. The review names the coronoid notch and the pterygomandibular raphe as the most important clinical landmarks.",
+   "conditions": "Anatomic variation affects the foramen and block success; the review reports a 15-20% failure rate for this block and does not guarantee complete anesthesia for every mandibular tooth. The territory of the block is not sourced here; do not key it from this record.",
+   "cites": [
+    {
+     "src": "ianb-review",
+     "loc": "Conventional inferior alveolar nerve block / landmarks",
+     "quote": "The conventional method of blocking the inferior alveolar nerve involves the insertion of the dental needle near the area of the mandibular foramen, where the inferior alveolar nerve is located before it enters the foramen"
+    },
+    {
+     "src": "ianb-review",
+     "loc": "Location of landmarks for conventional IANB",
+     "quote": "The most important clinical landmarks used in the location of the inferior alveolar nerve block are the coronoid notch and the pterygomandibular raphe"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "injection-techniques",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-28",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For extraction of lower posterior teeth, an inferior alveolar block alone may not anesthetize all required soft tissues; the lingual and long buccal nerves may also need anesthesia.",
+   "conditions": "This statement is for extraction of lower posterior teeth and does not say every procedure needs a separate injection to each nerve. The same review says a direct IANB anesthetizes the inferior alveolar nerve, the lingual nerve and the nerve to mylohyoid in most cases, and that a buccal injection or infiltration is given after the block to anesthetize the long buccal nerve. Do not key that an IANB never anesthetizes the lingual nerve.",
+   "cites": [
+    {
+     "src": "mandibular-block-review",
+     "loc": "Direct inferior alveolar nerve block",
+     "quote": "the long buccal nerve and the lingual nerve must be anaesthetised, in addition to the IAN, if lower posterior teeth are to be extracted"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "injection-techniques",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-29",
+   "status": "unverified",
+   "risk": "medium",
+   "claim": "A posterior superior alveolar block anesthetizes maxillary molars except the mesiobuccal aspect of the first molar; the insertion point is in the buccal vestibule just distal to the malar process.",
+   "conditions": "Source (Reed, Malamed, Fonner 2012) could be read as abstract only; the quotes are not in the abstract, so the PSA claim is unconfirmed. Do not key an item on it. Supplementary anesthesia may be needed for the first molar mesiobuccal root.",
+   "cites": [
+    {
+     "src": "local-anesthesia-techniques",
+     "loc": "Techniques / Posterior Superior Alveolar",
+     "quote": "The posterior superior alveolar (PSA) injection will anesthetize the maxillary molars except for the mesiobuccal aspect of the first molar"
+    },
+    {
+     "src": "local-anesthesia-techniques",
+     "loc": "Techniques / Posterior Superior Alveolar",
+     "quote": "the insertion point at the height of the buccal vestibule at a point just distal to the malar process"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "injection-techniques",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-30",
+   "status": "unverified",
+   "risk": "medium",
+   "claim": "A middle superior alveolar block from the buccal vestibule near the maxillary second premolar anesthetizes both premolars and the mesiobuccal aspect of the first molar with adjacent buccal tissues; the MSA nerve may be absent.",
+   "conditions": "Source (Reed, Malamed, Fonner 2012) could be read as abstract only; the quotes and the ASA fallback are not in the abstract, so the claim is unconfirmed. Do not key an item on it. Innervation of the premolar region varies among patients.",
+   "cites": [
+    {
+     "src": "local-anesthesia-techniques",
+     "loc": "Techniques / Middle Superior Alveolar",
+     "quote": "The middle superior alveolar (MSA) injection will anesthetize the mesiobuccal aspect of the maxillary first molar, both premolars"
+    },
+    {
+     "src": "local-anesthesia-techniques",
+     "loc": "Techniques / Middle Superior Alveolar",
+     "quote": "In many patients, the MSA nerve is absent"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "injection-techniques",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-31",
+   "status": "unverified",
+   "risk": "medium",
+   "claim": "An anterior superior alveolar block near the maxillary canine anesthetizes teeth from the canine to the midline and their periodontal ligament, alveolar bone, periosteum, and buccal soft tissues.",
+   "conditions": "Source (Reed, Malamed, Fonner 2012) could be read as abstract only; the quote is not in the abstract, so the claim is unconfirmed. Do not key an item on it. Crossover innervation near the midline can leave incomplete anesthesia.",
+   "cites": [
+    {
+     "src": "local-anesthesia-techniques",
+     "loc": "Techniques / Anterior Superior Alveolar",
+     "quote": "The ASA injection will anesthetize the PDL, alveolar bone, periosteum, buccal soft tissue, and teeth from the canine to the midline"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "injection-techniques",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-32",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An infraorbital nerve block targets the infraorbital nerve where it exits the maxillary bone just below the pupil; the review lists the cheek, nasal sidewall, part of the nasal tip, half of the upper lip, and vestibular mucosa related to the upper teeth as the areas anesthetized.",
+   "conditions": "The source is a 2016 review of regional anesthesia for maxillofacial surgery in developing countries, not a dental text. It describes facial and mucosal territory only; it does not guarantee pulpal anesthesia of any maxillary tooth.",
+   "cites": [
+    {
+     "src": "regional-anesthesia-review",
+     "loc": "Infraorbital nerve",
+     "quote": "the infraorbital nerve exits the maxillary bone at a point several centimeters just below the pupil, and can be targeted with an infraorbital nerve block to anesthetize the cheek, nasal sidewall, a portion of the nasal tip, one half of the upper lip, and vestibular mucosa related to the upper teeth"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "injection-techniques",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-33",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The Gow-Gates mandibular block is an intraoral block aimed at the anterolateral condylar neck, below the lateral pterygoid insertion; its effect reaches a larger distribution than lower-level blocks, anesthetizing the auriculotemporal and long buccal nerves in most cases.",
+   "conditions": "The block has a learning curve and can have a slower onset than a conventional IANB; “most cases” is not universal coverage.",
+   "cites": [
+    {
+     "src": "mandibular-block-review",
+     "loc": "3.4 Gow-Gates Mandibular Block Technique",
+     "quote": "The Gow-Gates mandibular block is often referred to as a true mandibular block as the distribution of its effect is larger than that of lower-level nerve block techniques and it anaesthetises the auriculotemporal and long buccal nerves in most cases"
+    },
+    {
+     "src": "mandibular-block-review",
+     "loc": "3.4 Gow-Gates Mandibular Block Technique",
+     "quote": "the intraoral insertion of a needle through the pterygomandibular space until bony contact is made with the anterolateral condylar neck"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "injection-techniques",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-34",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The Akinosi closed-mouth technique is a mandibular block option for patients with limited mouth opening; the needle goes into the pterygomandibular space without bony contact.",
+   "conditions": "The review lists no bony contact as a disadvantage because the needle-tip location is uncertain. The review calls the technique Akinosi; the name Vazirani-Akinosi is not in it. This fact is not a complete step-by-step injection protocol.",
+   "cites": [
+    {
+     "src": "mandibular-block-review",
+     "loc": "3.5 Akinosi Closed-Mouth Technique",
+     "quote": "The Akinosi closed-mouth mandibular block approach provides an alternate technique for individuals who have limited mouth opening"
+    },
+    {
+     "src": "mandibular-block-review",
+     "loc": "3.5 Akinosi Closed-Mouth Technique",
+     "quote": "This technique does not involve bony contact"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "injection-techniques",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-35",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A periodontal ligament (intraligamentary) injection delivers anesthetic through the PDL to produce pulpal anesthesia for the target tooth, with only localized soft-tissue anesthesia.",
+   "conditions": "The review describes the anesthetized area, not a universal success rate or required volume. It presents the technique as useful for a single tooth and lists difficulty placing the needle and leakage of solution as disadvantages.",
+   "cites": [
+    {
+     "src": "local-anesthesia-advances",
+     "loc": "PDL injection",
+     "quote": "The PDL injection provides pulpal anesthesia to the tooth, with only localized soft tissue anesthesia developing"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "injection-techniques",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-36",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Intraosseous anesthesia deposits local anesthetic into cancellous alveolar bone adjacent to the target tooth and can produce rapid pulpal anesthesia with less soft-tissue anesthesia than a conventional block or infiltration.",
+   "conditions": "The cited review (2018, narrative) reports these advantages from other studies and discusses intraosseous delivery methods; it does not establish a fixed duration or guarantee success for every system.",
+   "cites": [
+    {
+     "src": "alternative-dental-anesthesia",
+     "loc": "Computer-Controlled Intraosseous Anaesthesia System",
+     "quote": "Intraosseous anaesthesia (IA) is a technique whereby an anaesthetic solution is injected into the cancellous alveolar bone supporting the teeth"
+    },
+    {
+     "src": "alternative-dental-anesthesia",
+     "loc": "Computer-Controlled Intraosseous Anaesthesia System",
+     "quote": "rapid onset of profound pulpal anaesthesia"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "injection-techniques",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-37",
+   "status": "unverified",
+   "risk": "high",
+   "claim": "Blood return on aspiration is a positive aspiration. Abort that injection attempt, reposition the needle, and reaspirate before depositing anesthetic.",
+   "conditions": "Source could be read as abstract only (a single case report); the quotes on positive aspiration are not in the abstract, so this is unconfirmed. Do not key an item on it; consider citing local-anesthesia-review (Complications, Intravascular injections), which discusses aspiration and false-negative results. A negative aspiration can be false-negative; aspiration lowers risk but cannot rule out every intravascular injection.",
+   "cites": [
+    {
+     "src": "intravascular-dental",
+     "loc": "Positive aspiration",
+     "quote": "Blood inside the dental cartridge indicates an extravasation of blood from a vessel"
+    },
+    {
+     "src": "intravascular-dental",
+     "loc": "Positive aspiration",
+     "quote": "If a positive aspiration occurs, the injection attempt should be aborted and the needle repositioned"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "injection-techniques",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-38",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A hematoma after a dental local-anesthetic injection can follow puncture of a vessel by the needle and cause facial swelling, soreness, and trismus; the review says to apply pressure right away to help stop the bleeding.",
+   "conditions": "The review says the patient should be dismissed only once bleeding has stopped. It gives no plan for a rapidly expanding hematoma or airway symptoms, which need urgent assessment.",
+   "cites": [
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Complications / Haematoma",
+     "quote": "This can be associated with facial swelling, soreness, and trismus from the expansion of the potential space where the bleeding from the insult occurred"
+    },
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Complications / Haematoma",
+     "quote": "If a haematoma is suspected, a dentist should immediately apply pressure to the area in order to aid in haemostasis of the punctured vessel"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "local-anesthetic-complications",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-39",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Trismus after a dental injection may follow needle passage through a muscle of mastication or a hematoma; acute-phase measures described in the review include analgesics and a soft diet, with gradual return to function and physiotherapy if needed.",
+   "conditions": "The review describes common causes and supportive care; it does not give time to resolution or cover infectious and other causes of restricted opening.",
+   "cites": [
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Complications / Trismus",
+     "quote": "Trismus, a reduction in the range of mandibular motion, can occur after a dental injection"
+    },
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Complications / Trismus",
+     "quote": "Analgesics and a soft diet are mainstay therapies in the acute phase of trismus following a dental injection"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "local-anesthetic-complications",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-40",
+   "status": "unverified",
+   "risk": "medium",
+   "claim": "A mandibular block placed too far posteriorly may deposit local anesthetic in the parotid region and block the facial nerve, causing immediate facial palsy; when caused by local anesthetic, the palsy is expected to last about as long as its anesthetic effect.",
+   "conditions": "Source is a single case report (BMJ Case Reports, 2020) that could be read only as an abstract; the quoted statements about too-posterior placement into the parotid and the palsy lasting as long as the anesthetic are not confirmed in it. The abstract confirms only that facial nerve palsy after an inferior alveolar block is rare, known and probably transient. Do not key an item on the mechanism or duration; incidence is unknown, and a new facial deficit still needs assessment for other causes.",
+   "cites": [
+    {
+     "src": "facial-palsy-dental",
+     "loc": "Discussion / Immediate type",
+     "quote": "we suspect the local anaesthetic may have reached the facial nerve due to the injection being too posterior on this side and entering the parotid gland"
+    },
+    {
+     "src": "facial-palsy-dental",
+     "loc": "Discussion / Immediate type",
+     "quote": "the paralysis would be expected to last as long as the local anaesthetic agent"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "local-anesthetic-complications",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-41",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "AAPD defines paresthesia as persistent anesthesia beyond the expected duration. Nerve trauma, including from the needle during injection, can cause it, and a patient who feels an electric-shock sensation during injection may have persistent anesthesia.",
+   "conditions": "This is AAPD's definition and wording; other sources use paresthesia for any abnormal sensation. The source names possible causes and a warning sign and gives no individual prognosis.",
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 410, Paresthesia",
+     "quote": "Paresthesia is persistent anesthesia beyond the expected duration"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 410, Paresthesia",
+     "quote": "Patients who initially experience an electric shock sensation during injection may have persistent anesthesia"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 409, Complications: paresthesia",
+     "quote": "Trauma to the nerve can result in paresthesia and, among other etiologies, can be caused by the needle during the injection."
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "local-anesthetic-complications",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-42",
+   "status": "verified",
+   "risk": "high",
+   "claim": "OraVerse is labeled to reverse lip and tongue soft-tissue anesthesia and associated functional deficits after an intraoral submucosal injection of local anesthetic containing a vasoconstrictor.",
+   "conditions": "The label indication is soft-tissue anesthesia; it does not claim reversal of pulpal or tooth anesthesia.",
+   "cites": [
+    {
+     "src": "dm-oraverse",
+     "loc": "1 Indications and Usage",
+     "quote": "OraVerse is indicated for reversal of the soft-tissue anesthesia, i.e., anesthesia of the lip and tongue, and the associated functional deficits resulting from an intraoral submucosal injection of a local anesthetic containing a vasoconstrictor"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "reversal-of-soft-tissue-anesthesia",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-43",
+   "status": "verified",
+   "risk": "high",
+   "claim": "The OraVerse label bases the recommended dose on the number of vasoconstrictor-containing local-anesthetic cartridges given and directs administration after the procedure at the same location and by the same technique.",
+   "conditions": "This is the product-label dosing for 1/2, 1 and 2 cartridges of local anesthetic (0.2, 0.4 and 0.8 mg); it does not authorize use outside the label population (see LA-44 for children).",
+   "cites": [
+    {
+     "src": "dm-oraverse",
+     "loc": "2.1 General Dosing Information",
+     "quote": "The recommended dose of OraVerse is based on the number of cartridges of local anesthetic with vasoconstrictor administered"
+    },
+    {
+     "src": "dm-oraverse",
+     "loc": "2.1 General Dosing Information",
+     "quote": "OraVerse should be administered following the dental procedure using the same location(s) and technique(s) (infiltration or block injection) employed for the administration of the local anesthetic"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "reversal-of-soft-tissue-anesthesia",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-44",
+   "status": "verified",
+   "risk": "high",
+   "claim": "OraVerse is not recommended below age 6 or below 15 kg (33 lb); for children weighing 15–30 kg, the labeled maximum is one-half cartridge (0.2 mg), and more than one cartridge has not been studied below age 12.",
+   "conditions": "This is label-specific pediatric evidence; it does not set a dose for other populations.",
+   "stem_names": [
+    "OraVerse"
+   ],
+   "cites": [
+    {
+     "src": "dm-oraverse",
+     "loc": "1 Indications and Usage",
+     "quote": "OraVerse is not recommended for use in children less than 6 years of age or weighing less than 15 kg (33 lbs)"
+    },
+    {
+     "src": "dm-oraverse",
+     "loc": "2.2 Dosing in Special Populations",
+     "quote": "In pediatric patients weighing 15-30 kg, the maximum dose of OraVerse recommended is 1/2 cartridge (0.2 mg)"
+    },
+    {
+     "src": "dm-oraverse",
+     "loc": "2.2 Dosing in Special Populations",
+     "quote": "A dose of more than 1 cartridge [0.4 mg] of OraVerse has not been studied in children less than 12 years of age"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "reversal-of-soft-tissue-anesthesia",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-45",
+   "status": "verified",
+   "risk": "high",
+   "claim": "The OraVerse label says its effect on reversal of local anesthesia of the teeth, mandible, and maxilla has not been assessed.",
+   "conditions": "Absence of assessment is not evidence that pulpal anesthesia is reversed.",
+   "cites": [
+    {
+     "src": "dm-oraverse",
+     "loc": "14 Clinical Studies",
+     "quote": "The efficacy of OraVerse on reversal of local anesthesia of the teeth, mandible and maxilla has not been assessed"
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "reversal-of-soft-tissue-anesthesia",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-46",
+   "status": "verified",
+   "risk": "high",
+   "claim": "The OraVerse label warns that tachycardia and cardiac arrhythmias may occur with phentolamine or other alpha-adrenergic blockers, though they are uncommon after OraVerse; clinicians should watch for these events, especially in patients with prior cardiovascular disease.",
+   "conditions": "The label calls these effects uncommon after OraVerse; do not key that OraVerse commonly causes them. The label's warnings also list myocardial infarction and cerebrovascular events after parenteral phentolamine, which is not part of this record.",
+   "cites": [
+    {
+     "src": "dm-oraverse",
+     "loc": "5.1 Cardiovascular Events",
+     "quote": "Tachycardia and cardiac arrhythmias may occur with the use of phentolamine or other alpha-adrenergic blocking agents"
+    },
+    {
+     "src": "dm-oraverse",
+     "loc": "5.1 Cardiovascular Events",
+     "quote": "clinicians should be alert to the signs and symptoms of these events, particularly in patients with a prior history of cardiovascular disease"
+    },
+    {
+     "src": "dm-oraverse",
+     "loc": "Warnings and Precautions",
+     "quote": "Although such effects are uncommon after administration of OraVerse, clinicians should be alert to the signs and symptoms of these events, particularly in patients with a prior history of cardiovascular disease."
+    }
+   ],
+   "units": [
+    "anes"
+   ],
+   "topic": "reversal-of-soft-tissue-anesthesia",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-47",
+   "status": "verified",
+   "risk": "high",
+   "claim": "During ADA minimal sedation, a qualified dentist or trained individual must monitor the patient continuously. Monitoring includes continual assessment of level of consciousness, pulse-oximetry oxygen saturation, and observing chest excursions and verifying respirations. Blood pressure and heart rate should be checked before and after treatment and during it as necessary.",
+   "conditions": "The ADA minimal-sedation section does not require end-tidal CO2 (compare the moderate-sedation section, LA-49); circulation checks are 'should', and can be skipped if the patient cannot tolerate them. Based on the October 2025 ADA guideline.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.A.4 Monitoring and Documentation",
+     "quote": "Level of sedation (e.g., responsiveness to verbal commands) must be continually assessed"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.A.4 Monitoring and Documentation",
+     "quote": "Oxygen saturation by pulse oximetry"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.A.4 Monitoring and Documentation",
+     "quote": "The qualified dentist and/or appropriately trained individual must observe chest excursions"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "Minimal sedation, monitoring: ventilation",
+     "quote": "The qualified dentist and/or appropriately trained individual must verify respirations."
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "Minimal sedation, monitoring: circulation",
+     "quote": "Blood pressure and heart rate should be evaluated pre-operatively, post-operatively and intraoperatively as necessary (unless the patient is unable to tolerate such monitoring)."
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "topic": "sedation-monitoring",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-48",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Before moderate sedation, ADA calls for review of medical history, medication use, and NPO status; patients with significant medical considerations such as ASA III–IV should have physician or specialist consultation.",
+   "conditions": "This is the ADA moderate-sedation guideline; it does not specify fasting intervals in this passage.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.B.1 Patient History and Evaluation",
+     "quote": "This should consist of at least a review at an appropriate time of their medical history and medication use and NPO (nothing by mouth) status"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.B.1 Patient History and Evaluation",
+     "quote": "patients with significant medical considerations (e.g., ASA III, IV) should also require consultation with their primary care physician or consulting medical specialist"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "topic": "sedation-safety",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-49",
+   "status": "verified",
+   "risk": "high",
+   "claim": "For ADA moderate sedation, the qualified dentist must stay in the operatory to monitor the patient continuously, continually assess level of sedation, evaluate oxygen saturation by pulse oximetry continuously, and monitor ventilation with end-tidal CO2 unless the patient, procedure or equipment precludes or invalidates it.",
+   "conditions": "The end-tidal CO2 exception is explicit in the guideline. The same section also asks for continual chest-excursion observation, respiratory-rate monitoring and (unless precluded) continuous ECG, which this record does not cover.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.B.4 Monitoring and Documentation",
+     "quote": "A qualified dentist administering moderate sedation must remain in the operatory room to monitor the patient continuously"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.B.4 Monitoring and Documentation",
+     "quote": "Oxygen saturation must be evaluated by pulse oximetry continuously"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.B.4 Monitoring and Documentation",
+     "quote": "The dentist must monitor ventilation and/or breathing by monitoring end-tidal CO2 unless precluded or invalidated by the nature of the patient, procedure or equipment"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "topic": "sedation-monitoring",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-50",
+   "status": "verified",
+   "risk": "high",
+   "claim": "If a patient enters a deeper sedation level than the dentist is qualified to provide, ADA directs the dentist to stop dental treatment until the patient returns to the intended level.",
+   "conditions": "This is one immediate ADA instruction; it does not replace separate rescue and emergency-management requirements.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.A.6 Emergency Management",
+     "quote": "If a patient enters a deeper level of sedation than the dentist is qualified to provide, the dentist must stop the dental procedure until the patient returns to the intended level of sedation"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "topic": "sedation-emergencies",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-51",
+   "status": "verified",
+   "risk": "high",
+   "claim": "AAPD describes standard titration of nitrous oxide as 100% oxygen for 1 to 2 minutes, then increases in 10% steps; 30 to 40% nitrous oxide usually gives analgesia/anxiolysis, and the concentration should not routinely exceed 50%.",
+   "conditions": "These are AAPD pediatric dental recommendations; AAPD also lists rapid induction (a fixed percentage without titration) as an accepted technique. Not a direct conversion to an ADA sedation depth or an adult dose.",
+   "stem_names": [
+    "AAPD"
+   ],
+   "cites": [
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Technique of N2O/O2 administration",
+     "quote": "introduction of 100% oxygen for 1 to 2 minutes followed by titration of nitrous oxide in 10% intervals"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Technique of N2O/O2 administration",
+     "quote": "Administration of 30 to 40% nitrous oxide usually can achieve analgesia/anxiolysis"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Technique of N2O/O2 administration",
+     "quote": "the concentration of nitrous oxide should not routinely exceed 50%"
+    }
+   ],
+   "units": [
+    "anes",
+    "peds",
+    "medcx"
+   ],
+   "topic": "nitrous-oxide",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-52",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After nitrous oxide is stopped, AAPD recommends 100% oxygen for at least 5 minutes until the patient returns to pretreatment status; the patient must return to pretreatment responsiveness before discharge.",
+   "conditions": "This is AAPD guidance for pediatric nitrous use; the passage does not define discharge requirements for other sedation methods.",
+   "stem_names": [
+    "AAPD"
+   ],
+   "cites": [
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Recovery",
+     "quote": "Once the nitrous oxide flow is terminated, 100% oxygen should be administered for at least 5 minutes until the patient has returned to pretreatment status"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Recovery",
+     "quote": "The patient must return to pretreatment responsiveness before discharge"
+    }
+   ],
+   "units": [
+    "anes",
+    "peds",
+    "medcx"
+   ],
+   "topic": "nitrous-oxide",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-53",
+   "status": "verified",
+   "risk": "high",
+   "claim": "AAPD says contraindications to nitrous oxide/oxygen inhalation may include chronic obstructive pulmonary disease, current upper respiratory infection, sinusitis or other conditions that inhibit nasal breathing, recent middle ear disturbance or infection, first trimester of pregnancy, bleomycin treatment, and untreated vitamin B12 deficiency.",
+   "conditions": "AAPD says contraindications 'may include' these; the list also has other items (recent ENT surgery, raised intraocular pressure, severe emotional disturbance or drug dependency) not in this record. It is a pediatric dental source, not an automatic rule for every patient.",
+   "stem_names": [
+    "AAPD"
+   ],
+   "cites": [
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Recommendations / Contraindications",
+     "quote": "Contraindications for use of nitrous oxide/oxygen inhalation may include"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Recommendations / Contraindications",
+     "quote": "chronic obstructive pulmonary diseases"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Recommendations / Contraindications",
+     "quote": "untreated cobalamin (vitamin B12) deficiency"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Contraindications",
+     "quote": "conditions (eg, seasonal allergies) that inhibit nasal breathing"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Contraindications",
+     "quote": "recent middle ear disturbance or infection"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Contraindications",
+     "quote": "treatment with bleomycin sulfate"
+    }
+   ],
+   "units": [
+    "anes",
+    "peds",
+    "medcx"
+   ],
+   "topic": "nitrous-oxide",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-54",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "U14 acute-pain overlap: the ADA pharmacologic guideline covers acute pain after tooth extraction and temporary toothache management before definitive care in adolescents, adults, and older adults. Drug recommendations and doses are in pharm facts RX-1 through RX-4, so this record does not duplicate them.",
+   "conditions": "The cited ADA guideline covers adolescents age 12 and older; this record maps the overlapping topic only and adds no medication-selection or dose recommendation.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-pain-2024",
+     "loc": "Guideline scope / first-line therapy",
+     "quote": "nonopioid medications, particularly NSAIDs alone or in combination with acetaminophen, are first-line therapy for the management of acute dental pain after tooth extraction(s) and toothache in adolescents, adults, and older adults"
+    }
+   ],
+   "see": [
+    "RX-1",
+    "RX-2",
+    "RX-3",
+    "RX-4"
+   ],
+   "units": [
+    "anes",
+    "pharm"
+   ],
+   "topic": "acute-dental-pain",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-55",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For local-anesthetic injection planning, AAPD identifies age-appropriate nonthreatening terminology, distraction, topical anesthetic, proper injection technique, and pharmacologic management as ways to support a positive patient experience.",
+   "conditions": "This AAPD statement concerns injection experience in pediatric dentistry; it does not say communication or topical anesthetic alone provides procedural pulpal anesthesia.",
+   "stem_names": [
+    "AAPD"
+   ],
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 407, behavior guidance",
+     "quote": "Age-appropriate nonthreatening terminology, distraction, topical anesthetics, proper injection technique, and pharmacologic management can help the patient have a positive experience"
+    }
+   ],
+   "units": [
+    "anes",
+    "peds"
+   ],
+   "topic": "anxiety-and-pain-control",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-56",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "AAPD lists a fearful or anxious patient and a patient whose strong or hypersensitive gag reflex interferes with care as indications for nitrous oxide/oxygen analgesia/anxiolysis. It reports that nitrous oxide lengthens reaction time and lessens pressure-induced pain, while pulpal sensitivity is unaffected.",
+   "conditions": "This summarizes AAPD pediatric dental guidance. The pulpal-sensitivity statement rests on one double-blind crossover study AAPD cites, so do not key an item on how strong the effect is. Because pulpal sensitivity was not affected in that study, do not key nitrous analgesia/anxiolysis as a substitute for local anesthesia.",
+   "stem_names": [
+    "AAPD"
+   ],
+   "cites": [
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Recommendations / Indications",
+     "quote": "a fearful or anxious patient"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Recommendations / Indications",
+     "quote": "a patient whose strong or hypersensitive gag reflex interferes with dental care"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Mechanisms / Effects",
+     "quote": "it increases reaction time and reduces pressure-induced pain but does not affect pulpal sensitivity"
+    }
+   ],
+   "units": [
+    "anes",
+    "peds"
+   ],
+   "topic": "anxiety-and-pain-control",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-57",
+   "status": "verified",
+   "risk": "high",
+   "claim": "ADA minimal sedation is a pharmacologically produced minimally depressed level of consciousness in which the patient retains a normal response to verbal command, can independently maintain an airway, and has unaffected ventilatory and cardiovascular function.",
+   "conditions": "This is the ADA definition of minimal sedation; it describes the patient's actual response, not a drug or dose. The definition also says cognitive function and coordination may be modestly impaired.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-sedation-2025",
+     "loc": "II. Definitions / Minimal sedation",
+     "quote": "a minimally depressed level of consciousness, produced by a pharmacological method, that retains the patient’s normal response to verbal command"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "II. Definitions / Minimal sedation",
+     "quote": "They will also retain the ability to independently and continuously maintain an airway"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "Definitions: minimal sedation",
+     "quote": "Although cognitive function and coordination may be modestly impaired, ventilatory and cardiovascular functions are unaffected."
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "topic": "sedation-levels",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-58",
+   "status": "verified",
+   "risk": "high",
+   "claim": "ADA moderate sedation is drug-induced depression of consciousness with purposeful response to verbal command, alone or with light tactile stimulation; no airway intervention is required, spontaneous ventilation is adequate, and cardiovascular function is usually maintained.",
+   "conditions": "This is the ADA definition; response to painful stimulus alone does not meet its definition of moderate sedation.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-sedation-2025",
+     "loc": "II. Definitions / Moderate sedation",
+     "quote": "patients respond purposefully to verbal commands, either alone or accompanied by light tactile stimulation"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "II. Definitions / Moderate sedation",
+     "quote": "No interventions are required to maintain a patent airway, and spontaneous ventilation is adequate"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "topic": "sedation-levels",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-59",
+   "status": "verified",
+   "risk": "high",
+   "claim": "For ADA minimal sedation, enteral dosing may be given singly or in divided doses without exceeding the FDA maximum recommended dose for unmonitored home use; exceeding that dose during one appointment is considered moderate sedation and the moderate-sedation guidelines apply.",
+   "conditions": "This definition concerns enteral drug dosing in one appointment; the MRD is the FDA-labeled dose for unmonitored home use.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-sedation-2025",
+     "loc": "II. Definitions / Minimal sedation",
+     "quote": "not to exceed the maximum recommended dose (MRD)"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "II. Definitions / Minimal sedation",
+     "quote": "The administration of an enteral drug exceeding the maximum recommended dose for unmonitored home use during a single appointment is considered to be moderate sedation"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx",
+    "pharm"
+   ],
+   "topic": "sedation-levels",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-60",
+   "status": "verified",
+   "risk": "high",
+   "claim": "In the ADA definitions, nitrous oxide/oxygen used together with sedative agents may produce minimal, moderate or deep sedation, or general anesthesia.",
+   "conditions": "The ADA statement does not assign a fixed sedation level to nitrous oxide alone and gives no concentration-to-level conversion. Do not key an item on a level being fixed by the drug combination.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-sedation-2025",
+     "loc": "II. Definitions / Minimal sedation",
+     "quote": "Nitrous oxide/oxygen when used in combination with sedative agent(s) may produce minimal, moderate, deep sedation or general anesthesia"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "topic": "sedation-levels",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-61",
+   "status": "verified",
+   "risk": "high",
+   "claim": "ADA defines titration, for moderate or deeper sedation, as giving incremental intravenous or inhaled doses until the desired effect is reached. Knowing each drug's onset, peak and duration is essential to avoid over-sedation, and when moderate sedation is intended, the dentist must know the previous dose has taken full effect before adding more.",
+   "conditions": "The guideline gives no fixed waiting period; timing depends on the drug and route.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-sedation-2025",
+     "loc": "II. Definitions / Titration",
+     "quote": "Knowledge of each drug’s time of onset, peak response and duration of action is essential to avoid over sedation"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "II. Definitions / Titration",
+     "quote": "one must know whether the previous dose has taken full effect before administering an additional drug increment"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "topic": "sedation-safety",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-62",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Before minimal sedation, ADA requires a suitable evaluation. For healthy or medically stable ASA I–II patients this includes current medical history and medication use; patients with significant medical considerations such as ASA III–IV may need consultation with a physician or specialist.",
+   "conditions": "The ADA says consultation may be required for significant medical considerations; the passage does not replace individualized assessment.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.A.1 Patient History and Evaluation",
+     "quote": "Patients considered for minimal sedation must be suitably evaluated prior to the start of any sedative procedure"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.A.1 Patient History and Evaluation",
+     "quote": "In healthy or medically stable individuals (ASA I, II) this should consist of a review of their current medical history and medication use"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "topic": "sedation-safety",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "LA-63",
+   "status": "verified",
+   "risk": "high",
+   "claim": "ADA minimal-sedation preparation includes baseline weight, height, BMI, blood pressure, pulse and respiratory rate unless invalidated by the patient, procedure or equipment. At least one additional person trained in BLS must be present besides the dentist, and a positive-pressure oxygen delivery system must be immediately available.",
+   "conditions": "The guideline lists the minimum equipment separately (bag-valve-mask, portable oxygen with regulator, oral airways); requirements differ by sedation depth.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.A.2 Pre-Operative Evaluation and Preparation",
+     "quote": "Baseline vital signs including body weight, height, BMI, blood pressure, pulse rate, and respiration rate must be obtained"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.A.3 Personnel and Equipment Requirements",
+     "quote": "At least one additional person trained in Basic Life Support must be present in addition to the dentist"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.A.3 Personnel and Equipment Requirements",
+     "quote": "A positive-pressure oxygen delivery system suitable for the patient being treated must be immediately available"
+    }
+   ],
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "topic": "sedation-safety",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "VC-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Adding a vasoconstrictor such as epinephrine or levonordefrin slows local-anesthetic absorption into the bloodstream and can lengthen local duration at the target site.",
+   "conditions": "Source is a 2021 narrative review, not a guideline. It describes a general local effect; it also says local anesthetics with vasoconstrictors should be used carefully in patients with hypertension or cardiac irritability.",
+   "cites": [
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Pharmacology / Duration of action",
+     "quote": "the surrounding vascular beds will vasoconstrict, the drug will be more slowly absorbed into the circulating bloodstream, and the duration of action of the local anaesthetic will be increased"
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "vasoconstrictors",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "VC-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Epinephrine-containing local-anesthetic solutions are more acidic to prolong vasoconstrictor shelf life; this acidity may increase injection pain and may slow anesthetic onset.",
+   "conditions": "AAPD says the acidity may activate nociceptors and 'may' slow onset; it does not quantify either effect, and the pH of 4.5 is approximate.",
+   "stem_names": [
+    "AAPD"
+   ],
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 408, Injectable local anesthetic agents",
+     "quote": "Agents that include epinephrine are formulated to an approximate pH of 4.5 in order to prolong the shelf life of the vasoconstrictor, but this may activate acid-sensing nociceptors and lead to increased pain"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 408, Injectable local anesthetic agents",
+     "quote": "The higher acidity of local anesthetics with vasoconstrictor also may slow the onset of the anesthetic"
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm"
+   ],
+   "topic": "vasoconstrictors",
+   "recorded": "2026-10-13"
+  },
+  {
+   "id": "VC-11",
+   "status": "verified",
+   "risk": "high",
+   "claim": "For a patient with bisulfite allergy, AAPD indicates using a local anesthetic without a vasoconstrictor because epinephrine-containing agents may include metabisulfite preservative.",
+   "conditions": "This recommendation concerns bisulfite sensitivity; distinguish it from a true allergy to the local-anesthetic molecule.",
+   "stem_names": [
+    "AAPD"
+   ],
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 410, Allergy to local anesthetics",
+     "quote": "Patients may report an allergy to local anesthetic agents even though they experienced a reaction to the vasoconstrictor, a sensitivity to a preservative (metabisulfite) in agents containing epinephrine"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 410, Allergy to local anesthetics",
+     "quote": "For patients having an allergy to bisulfites, use of a local anesthetic without vasoconstrictor is indicated"
+    }
+   ],
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "vasoconstrictors",
+   "recorded": "2026-10-13"
+  }
+ ]
+}
