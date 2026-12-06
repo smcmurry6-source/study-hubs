@@ -361,9 +361,12 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   without a page rebuild. **T-07 landed 2026-11-25 (#562).** Of the twelve still open, only #111 touches a file T-07 replaced
   (the generated `hubs/boards/index.html`): take `claude/boards-hub`'s settings page and run `node tools/build-boards.js`. Merging any of them is Sam's call ([boards](../hubs/boards.md),
   [the task](2026-11-22-boards-onto-the-engine.md)). **2026-12-06: nine of the ten landed** in `claude/boards-hub` (#620:
-  #94, #98, #99, #110, #111; #621: #87, #103, #104, #106; merging into that branch is a standing OK since 2026-12-05). Left:
-  #91 through T-20 (#622), and #95 and #101 through T-16 and T-17.
-- [ ] **Boards: 50 fact records wait for their sources** (2026-12-06, #621 on `claude/boards-hub`): the verifier couldn't
+  #94, #98, #99, #110, #111; #621: #87, #103, #104, #106; merging into that branch is a standing OK since 2026-12-05), and
+  #91 through T-20 (#622, 2026-12-06). Left: #95 and #101 through T-16 and T-17.
+- [ ] **Boards: 50 fact records wait for their sources** (2026-12-06, #621 on `claude/boards-hub`; **Sam saved most of the
+  PDFs to the Drive folder Boards › Hubs the same day**: the AAE's antibiotics, competency, diagnosis, glossary, treatment
+  standards, vital pulp therapy and ECFE papers, Herrera et al. 2023 (the EFP peri-implant guideline) and a few papers, so a
+  session can read them through the Drive connector and save each as `.local.pdf`): the verifier couldn't
   read them from a cloud session: 40 endo records on aae.org (403), `LA-29` to `LA-31`, `LA-37` and `LA-40` (PMC abstract
   only), `PI-7` to `PI-10` and `MG-3` (Wiley, 403); `MG-4` and `MG-5` are partial. Sam (or a local session) saves those
   PDFs from a browser, as `.local.pdf` (never committed), and a verifier pass promotes them
