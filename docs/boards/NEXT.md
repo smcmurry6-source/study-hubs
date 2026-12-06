@@ -25,7 +25,7 @@ gone); T-09's `home.when` out; `figures: false` on the settings page; the exam n
 4.3 (level shares), 4.8 (the image record) and 8.3 (the single launch); the ADA's Oral Health Topics mapped in
 `research/ada-oral-health-topics.md`; briefs T-18 to T-21.
 
-**Landed 2026-12-05, the October tooling** (launch step 3's tooling half; one PR from `claude/boards-october-tooling`,
+**Landed 2026-12-05, the October tooling** (launch step 3's tooling half; #620, from `claude/boards-october-tooling`,
 which merged #111, #110, #94, #98 and #99 with their commits, then their fixes from `reviews/session-7b.md`):
 
 - **#111** (T-05): the plan core clears a final-review mark when a plan runs while the item is below the last step
