@@ -25,11 +25,37 @@ gone); T-09's `home.when` out; `figures: false` on the settings page; the exam n
 4.3 (level shares), 4.8 (the image record) and 8.3 (the single launch); the ADA's Oral Health Topics mapped in
 `research/ada-oral-health-topics.md`; briefs T-18 to T-21.
 
+**Landed 2026-12-05, the October tooling** (launch step 3's tooling half; #620, from `claude/boards-october-tooling`,
+which merged #111, #110, #94, #98 and #99 with their commits, then their fixes from `reviews/session-7b.md`):
+
+- **#111** (T-05): the plan core clears a final-review mark when a plan runs while the item is below the last step
+  (`finalClear`), with the climb-back test Session 7b asked for. Its old generated page was dropped (the settings page is
+  hand-written since T-07). T-12 carries the core into `widget/plan.js`, and its brief now also drops the mark on a miss
+  in the answer path.
+- **#110**: the Deep notes' "rampant caries, often called meth mouth" (pharm), and the Session 7 history notes.
+- **#94, the review sheets**: `node tools/boards/item-sheet.js <unit>` (default output `.cache/item-sheet/<unit>/`):
+  under each item its fact ids and their status; every cited fact once per file, in full, in a Facts appendix with a
+  numbered Sources list; flags for a missing or unverified ref, an item with no verified ref, a why-line count that
+  doesn't match, an empty why line and a key that is the longest choice. On #91's 60 medcx items: 129 flags became 8 and
+  298 KB became 230 KB (the review's 120 KB target can't be met without cutting claims or quotes, which it also forbids).
+  **For Sam's spot check:** `node tools/boards/item-sheet.js <unit> --sample 10` (the same 10 every time; `--seed` for
+  another draw): one file, about 40 KB.
+- **#98, the task helper**: below ("Starting a brief on Sam's computer").
+- **#99, the checker**, for the Claude-only loop, no key needed:
+  `node tools/boards/check-items.mjs --unit <unit> --passes 2` (or `--ids <changed>` for stage 4b) runs `lint-items`
+  first, then writes batches of about 10 and one `prompt-*.md` per batch to `.cache/boards-check/<unit>-<run>/`; give each
+  prompt to its own fresh-context checker agent (it reads only its batch and writes only its verdicts file), then
+  `node tools/boards/check-items.mjs --collect <dir>` validates and merges the verdicts into `summary.json` (keep that in
+  the PR, under `docs/boards/verify/`). `--bench` does the same on the run-1 benchmark and now scores "flagged the planted
+  defect" apart from "flagged anything". With `OPENROUTER_API_KEY` and a `--model` OpenRouter lists, it sends the batches
+  to that model itself (no default model; the id is checked against OpenRouter's list first).
+- CI's fast job runs the checker, item sheet and task helper tests ("Boards tools").
+
 **Next (each one PR into `claude/boards-hub`; sessions on different units can run at once):**
 
 1. **The October PRs** (`ENGINE_PLAN.md` section 6): #87 (perio notes and blueprint: its one fix from
-   `reviews/session-7.md`), #103, #104, #106 (facts: `check-quotes.mjs --dir` and one verifier pass), #110, #111, #94, #98,
-   #99 (their fixes from `reviews/session-7b.md`). Each brings `claude/boards-hub` in by a merge and reruns the build.
+   `reviews/session-7.md`), #103, #104, #106 (facts: `check-quotes.mjs --dir` and one verifier pass). (#110, #111, #94,
+   #98 and #99 landed 2026-12-05, above.) Each brings `claude/boards-hub` in by a merge and reruns the build.
    Merging into this branch: **a standing OK** (Sam, 2026-12-05: "Standing merge is good"): when CI is green, the session
    that opened a PR into `claude/boards-hub` merges it (a merge commit, not a squash, when it brings `main` in). `main`
    and PR #70 still wait for Sam's "merge".
@@ -39,7 +65,7 @@ gone); T-09's `home.when` out; `figures: false` on the settings page; the exam n
    perio grow to 84.
 4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
    is in), then **Chairside**: T-16 (with #95 and #101) and T-17.
-5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets.
+5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.
 6. **T-15, the wiring**, last (the art shown to Sam first): `hubs.js`, `sw.js` (with `facts.json`), `widget/ranks.js`,
    `review/`, `tools/publish-recap.js`, the budgets, Ask Timmy's exam note, the About page (the hub, Chairside, its source
    chips, EXCEPT / NOT / LEAST, and the line that the hub isn't affiliated with the ADA or the JCNDE and is written with AI
@@ -47,6 +73,11 @@ gone); T-09's `home.when` out; `figures: false` on the settings page; the exam n
 7. **Before the launch, on `main`:** the database backup (the site evaluation's first box, `vault/tasks/2026-11-27-site-evaluation.md`).
 
 **After the launch:** the recovery code and the handover page (on `main`), the yearly outline re-check.
+
+**Starting a brief on Sam's computer** (#98): `node tools/boards/task.mjs T-NN` (`--dry-run` first to see the commands)
+fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for a Claude Code session;
+`--finish` runs the fast checks, pushes and opens the draft PR, for an agent that can't. A cloud session needs only the
+prompt (it pushes its own branch).
 
 
 ## First: the move onto the engine (2026-11-22)
@@ -244,19 +275,17 @@ Sam will set up Codex and opencode later. Until then Claude does every role in `
   hit the account's session limit right after writing their files; 2 passes x 60 items is about the most one session
   can run.
 - **PG-5:** nitrous oxide quote added (ADA, exact), conditions updated.
-- **Not reviewed:** Codex opened #94-#106 (item sheets, game core and art, migration draft v34, task helper, scripted
-  checker, perio chart figure, Exam blocks, endo/anes facts, fact gaps) outside the Session 7 plan. Triage them next.
-  Note: `migration_v34.sql` already exists on main (`get_my_answers`), so #97's v34 must be renumbered.
+- **Merged 2026-10-14:** #80 (before its stale-mark fix; the fix goes in a follow-up PR) and #83 (Deep "meth mouth"
+  leftover fixed on the Session 7 branch).
+- **#94-#106** are Codex tasks Sam asked for, reviewed in Session 7b (below), not here.
 
-## Session 8: merge what's ready, stage 4b, triage the new PRs
+## Session 8: merge what's ready, stage 4b
 
-1. Ask Sam to merge #83. Then the two #83 leftovers on a Claude branch.
-2. Revised #80, #81, #87: check only the fix in `reviews/session-7.md`; merge order #80, #81 (rebuild the page), #87.
-3. Revised #91: rerun lint/build/count check, then **stage 4b**: two fresh checker passes on every changed item only
+1. The #80 follow-up PR (stale `finalReview` fix), revised #81 and #87: check only the fix in `reviews/session-7.md`;
+   merge #80's fix, then #81 (rebuild the page), then #87.
+2. Revised #91: rerun lint/build/count check, then **stage 4b**: two fresh checker passes on every changed item only
    (`bench.mjs render --ids <changed>`; batches of ~10). Items clean in 4a and unchanged are done. Then T-06 can merge.
-4. Triage #94-#106: for each, does it match a brief in `tasks/`? If not, ask Sam whether Sam asked for it before
-   reviewing. Facts PRs (#103, #104, #106) get the usual quote check (`check-quotes.mjs --dir`) and a verifier pass.
-5. Briefs: T-07 `items-pharm` (after #83; add the c-pharm-0005 TX-6 note), `int-notes-home` (after #80 and #81).
+3. Briefs: T-07 `items-pharm` (after #83; add the c-pharm-0005 TX-6 note), `int-notes-home` (after #80 and #81).
    `int-mock` may already be #102: check before writing it.
 
 ## Session 7b (2026-10-14, parallel Claude session; details in `reviews/session-7b.md`)
