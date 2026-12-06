@@ -723,7 +723,7 @@
    "id": "EN-33",
    "status": "verified",
    "risk": "medium",
-   "claim": "Asymptomatic irreversible pulpitis is a clinical category with no reported symptoms and often normal thermal responses despite objective deep caries or likely pulp exposure.",
+   "claim": "Asymptomatic irreversible pulpitis is a clinical category with no reported symptoms and usually normal thermal responses, in a tooth that may have had trauma or deep caries likely to result in pulp exposure.",
    "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Source: 'usually' respond normally to thermal testing and 'may have had' trauma or deep caries likely to result in exposure. Absence of symptoms does not mean healthy pulp.",
    "cites": [
     {
@@ -736,14 +736,15 @@
     "endo"
    ],
    "topic": "endo-pulp-diagnosis",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 re-check, before any item used it: claim corrected to match the source."
   },
   {
    "id": "EN-34",
    "status": "verified",
    "risk": "medium",
    "claim": "Pulp necrosis is death of the pulp and usually gives no response to cold or EPT; apical symptoms require a separate apical diagnosis.",
-   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says necrotic pulp is also asymptomatic, that necrosis alone does not cause apical periodontitis unless the canal is infected, and that calcification, recent trauma or a tooth that is just not responding can give non-responsive results, so testing must be comparative. Cold and EPT are the source's listed pulp tests.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says necrotic pulp is also asymptomatic, that necrosis alone does not cause apical periodontitis unless the canal is infected, and that calcification, recent trauma or a tooth that is just not responding can give non-responsive results, so testing must be comparative. The source's listed pulp tests are cold, electric pulp test and heat.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
