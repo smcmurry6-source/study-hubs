@@ -1,0 +1,11 @@
+[
+{"id":"R01","verdict":"pass","issues":[{"check":"giveaway","severity":"low","detail":"Option B is the longest and the only one naming a second drug; option C is a weak distractor.","suggestion":"Optionally make C 'Switch to cephalexin' or similar for a stronger distractor."}]},
+{"id":"R02","verdict":"pass","issues":[]},
+{"id":"R03","verdict":"pass","issues":[{"check":"giveaway","severity":"low","detail":"Options are a factorial design: D is the only one combining both correct elements, so students can answer by elimination without knowing each element.","suggestion":"Vary the elements so the key is not simply the intersection of the others, e.g. add a distractor with a correct antifungal plus an unneeded steroid change."}]},
+{"id":"R04","verdict":"pass","issues":[{"check":"style","severity":"low","detail":"Albuterol/fluticasone are not options, fine, but the item is very easy (one anticholinergic in a list of non-xerogenic drugs).","suggestion":"Optional: add a plausible distractor such as an antihistamine or a drug with weaker association."}]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"pass","issues":[{"check":"citation","severity":"low","detail":"The boxed-warning quotes come from an acetaminophen/codeine label, not hydrocodone/acetaminophen; class wording is the same.","suggestion":"Cite the hydrocodone label if available."}]},
+{"id":"R08","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"Clarithromycin also raises hydrocodone and clonazepam levels (CYP3A), a relevant interaction in this patient, but only the simvastatin option is offered, so the key is still unambiguous.","suggestion":"Optional: mention it in the explanation."}]},
+{"id":"R09","verdict":"pass","issues":[]}
+]

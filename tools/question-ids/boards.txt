@@ -1,6 +1,66 @@
 # Question ids for hubs/boards: every id this hub has ever shipped, one per line, never reused.
 # "<id> retired" marks a question deleted on purpose. Rules: vault/rules/question-ids-are-permanent.md
 # Empty until the first unit is published (tools/build-boards.js publishes only checked items of taught units).
+b-pharm-0101
+b-pharm-0102
+b-pharm-0103
+b-pharm-0104
+b-pharm-0105
+b-pharm-0106
+b-pharm-0107
+b-pharm-0108
+b-pharm-0109
+b-pharm-0110
+b-pharm-0111
+b-pharm-0112
+b-pharm-0113
+b-pharm-0114
+b-pharm-0115
+b-pharm-0116
+b-pharm-0117
+b-pharm-0118
+b-pharm-0119
+b-pharm-0120
+b-pharm-0121
+b-pharm-0122
+b-pharm-0123
+b-pharm-0124
+b-pharm-0125
+b-pharm-0126
+b-pharm-0127
+b-pharm-0128
+b-pharm-0129
+b-pharm-0130
+b-pharm-0131
+b-pharm-0132
+b-pharm-0133
+b-pharm-0134
+b-pharm-0135
+b-pharm-0136
+b-pharm-0137
+b-pharm-0138
+b-pharm-0139
+b-pharm-0140
+b-pharm-0141
+b-pharm-0142
+b-pharm-0143
+b-pharm-0144
+b-pharm-0145
+b-pharm-0146
+b-pharm-0147
+b-pharm-0148
+b-pharm-0149
+b-pharm-0150
+b-pharm-0151
+b-pharm-0152
+b-pharm-0153
+b-pharm-0154
+b-pharm-0155
+b-pharm-0156
+b-pharm-0001
+b-pharm-0002
+b-pharm-0003
+b-pharm-0004
 # Dropped in stage 4b before they shipped (T-20, docs/boards/verify/medcx-r2/): failed a second check after one fix round.
 b-medcx-0103 retired
 b-medcx-0110 retired

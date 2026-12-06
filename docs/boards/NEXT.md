@@ -26,11 +26,7 @@ rewritten to level 3 (4 of them later dropped); the seven medcx benchmark items 
 rounds of fresh checker agents (`verify/medcx-r2/`). **medcx is `taught`: 55 checked items (31 standalone, 24 in 8
 cases), levels 6/38/11 (level 3 20.0%, level 1 10.9%), 6 negatives;** the build publishes them. Twelve items failed a
 second check after one fix round and were dropped, their ids retired in `tools/question-ids/boards.txt`: `b-medcx-0102`,
-`0103`, `0110`, `0116`, `0117`, `0129`, `0131`, `0132`, `0141`, `0148`, `0152`, `0155`. With boards publishing questions,
-two tests that took "the first hub with questions" now skip a hub that can't serve them: Ask Timmy's test
-(`tools/timmy/test.mjs`: the course checks need questions in two courses, and boards is held only to the content kinds it
-has) and the smoke test's notes-levels fixture (`tools/ci/smoke.js`: medcx's notes have no h4, so the fixture takes a
-lecture from another hub).
+`0103`, `0110`, `0116`, `0117`, `0129`, `0131`, `0132`, `0141`, `0148`, `0152`, `0155`.
 
 **For T-21 when medcx grows to 84 (part B),** from stage 4b:
 - **Write again, new ids, the twelve dropped concepts** (blueprint concept: the dropped item): ie-prophylaxis-high-risk-cardiac-history
@@ -94,6 +90,12 @@ which merged #111, #110, #94, #98 and #99 with their commits, then their fixes f
   to that model itself (no default model; the id is checked against OpenRouter's list first).
 - CI's fast job runs the checker, item sheet and task helper tests ("Boards tools").
 
+**Done 2026-12-06, T-18 (#624):** pharm is `taught`, with 60 checked items (32 standalone, 28 in 7 cases; cog
+6/39/15) through stage 4, stage 5 and four 4b rounds (`verify/pharm-r1` to `pharm-r5`), nothing dropped. The brief's
+outcome has the details. Spot check: `node tools/boards/item-sheet.js pharm --sample 10`. **Left for pharm's growth to
+84 (T-21):** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
+the INR with warfarin at sustained doses (0102 is silent on it).
+
 **Next (each one PR into `claude/boards-hub`; sessions on different units can run at once):**
 
 1. **The October PRs** (`ENGINE_PLAN.md` section 6) have all landed (above): #110, #111, #94, #98 and #99 through #620,
@@ -101,7 +103,8 @@ which merged #111, #110, #94, #98 and #99 with their commits, then their fixes f
    Merging into this branch: **a standing OK** (Sam, 2026-12-05: "Standing merge is good"): when CI is green, the session
    that opened a PR into `claude/boards-hub` merges it (a merge commit, not a squash, when it brings `main` in). `main`
    and PR #70 still wait for Sam's "merge".
-2. **T-18** (pharm items), **T-19** (perio items; #87 is in): one unit a session. T-20 (medcx) is done (#622, above).
+2. **T-19** (perio items; #87 is in): one unit a session. T-18 (pharm, #624: below) and T-20 (medcx, #622: above) are
+   done.
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks): endo and
    anes first (their facts exist, but 40 endo and 5 anes records are still `unverified`: T-21's table), opath and rad
    after the image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
