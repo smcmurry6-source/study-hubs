@@ -18,7 +18,8 @@
  ],
  "lectures": [
   {"id":"pharm","num":15,"label":"U15","title":"Pharmacology and therapeutics","short":"Pharm","group":"ohm","status":"upcoming","who":"INBDE","from":"written from primary sources","added":"2026-10-13"},
-  {"id":"medcx","num":16,"label":"U16","title":"Medically complex patients and emergencies","short":"Med cx","group":"dtp","status":"upcoming","who":"INBDE","from":"written from primary sources","added":"2026-10-13"}
+  {"id":"medcx","num":16,"label":"U16","title":"Medically complex patients and emergencies","short":"Med cx","group":"dtp","status":"upcoming","who":"INBDE","from":"written from primary sources","added":"2026-10-13"},
+  {"id":"perio","num":7,"label":"U7","title":"Periodontics","short":"Perio","group":"ohm","status":"upcoming","who":"INBDE","from":"written from primary sources","added":"2026-10-13"}
  ],
  "cases": [],
  "mock": {

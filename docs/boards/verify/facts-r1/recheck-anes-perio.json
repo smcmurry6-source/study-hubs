@@ -1,0 +1,343 @@
+[
+ {
+  "id": "LA-6",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-13",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-15",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-16",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-17",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-20",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-21",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-22",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-24",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-25",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-27",
+  "verdict": "fix",
+  "problems": [
+   "Conditions cite '(line 15)', a line number in our text extract, which means nothing to a reader of the record."
+  ],
+  "claim": null,
+  "conditions": "Anatomic variation affects the foramen and block success; the review reports a 15-20% failure rate for this block and does not guarantee complete anesthesia for every mandibular tooth. The territory of the block is not sourced here; do not key it from this record.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-28",
+  "verdict": "fix",
+  "problems": [
+   "Conditions say a direct IANB usually reaches the lingual nerve 'by swinging the barrel toward the midline'. In mandibular-block-review.txt line 27 the barrel swing toward the midline belongs to the INDIRECT IANB; the direct IANB sentence (line 25) says only that it anesthetizes the IAN, lingual nerve and nerve to mylohyoid in most cases, with no swinging."
+  ],
+  "claim": null,
+  "conditions": "This statement is for extraction of lower posterior teeth and does not say every procedure needs a separate injection to each nerve. The same review says a direct IANB anesthetizes the inferior alveolar nerve, the lingual nerve and the nerve to mylohyoid in most cases, and that a buccal injection or infiltration is given after the block to anesthetize the long buccal nerve. Do not key that an IANB never anesthetizes the lingual nerve.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-32",
+  "verdict": "fix",
+  "problems": [
+   "Conditions call the source a 2017 review. J Dent Anesth Pain Med 2016;16(4):245-252 (DOI 10.17245/jdapm.2016.16.4.245); 2017 is only the PMC deposit date."
+  ],
+  "claim": null,
+  "conditions": "The source is a 2016 review of regional anesthesia for maxillofacial surgery in developing countries, not a dental text. It describes facial and mucosal territory only; it does not guarantee pulpal anesthesia of any maxillary tooth.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-33",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-34",
+  "verdict": "fix",
+  "problems": [
+   "Claim says 'also called Vazirani-Akinosi', but the review never uses that name (grep finds no 'Vazirani' in mandibular-block-review.txt); the alias is unsupported.",
+   "Conditions say absent bony contact 'removes a tactile endpoint'; the review (line 40) says it leaves uncertainty about where the needle tip is."
+  ],
+  "claim": "The Akinosi closed-mouth technique is a mandibular block option for patients with limited mouth opening; the needle goes into the pterygomandibular space without bony contact.",
+  "conditions": "The review lists no bony contact as a disadvantage because the needle-tip location is uncertain. The review calls the technique Akinosi; the name Vazirani-Akinosi is not in it. This fact is not a complete step-by-step injection protocol.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-35",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-36",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-38",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-41",
+  "verdict": "ok",
+  "problems": [
+   "Cite gap: 'Trauma to the nerve can result in paresthesia ... can be caused by the needle during the injection' (aapd-la.txt 599-601) supports the nerve-trauma part but is not among the cites; add it."
+  ],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-43",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-46",
+  "verdict": "ok",
+  "problems": [
+   "Cite gap: 'Although such effects are uncommon after administration of OraVerse' (dm-oraverse.txt 61) supports the 'uncommon' part but is not quoted; add it."
+  ],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-47",
+  "verdict": "ok",
+  "problems": [
+   "Cite gap (source supports it): add quotes for 'must remain in the operatory ... to monitor the patient continuously', 'must verify respirations' and 'Blood pressure and heart rate should be evaluated pre-operatively, post-operatively and intraoperatively as necessary (unless the patient is unable to tolerate such monitoring)' (ada-sedation-2025.txt 404-420)."
+  ],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-49",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-51",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-53",
+  "verdict": "ok",
+  "problems": [
+   "Cite gap (source supports it): add quotes for current upper respiratory tract infections/sinusitis/conditions that 'inhibit nasal breathing', recent middle ear disturbance or infection, first trimester of pregnancy, and treatment with bleomycin sulfate (aapd-n2o-2023.txt 271-290)."
+  ],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-56",
+  "verdict": "fix",
+  "problems": [
+   "Claim copies 12 consecutive words from AAPD ('increases reaction time and reduces pressure-induced pain but does not affect pulpal sensitivity', aapd-n2o-2023.txt lines 64-65); rule is under 8.",
+   "Conditions say nitrous does not replace local anesthesia: an inference the source does not state; tie it to the source's pulpal-sensitivity finding."
+  ],
+  "claim": "AAPD lists a fearful or anxious patient and a patient whose strong or hypersensitive gag reflex interferes with care as indications for nitrous oxide/oxygen analgesia/anxiolysis. It reports that nitrous oxide lengthens reaction time and lessens pressure-induced pain, while pulpal sensitivity is unaffected.",
+  "conditions": "This summarizes AAPD pediatric dental guidance. The pulpal-sensitivity statement rests on one double-blind crossover study AAPD cites, so do not key an item on how strong the effect is. Because pulpal sensitivity was not affected in that study, do not key nitrous analgesia/anxiolysis as a substitute for local anesthesia.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-57",
+  "verdict": "ok",
+  "problems": [
+   "Cite gap (source supports it): add 'ventilatory and cardiovascular functions are unaffected' (ada-sedation-2025.txt 74-75)."
+  ],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-60",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-61",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-63",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "VC-9",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "VC-10",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "MG-2",
+  "verdict": "fix",
+  "problems": [
+   "Conditions say the AAP paper's quotes are 'confirmed only by their author in a browser', but the cites' check field is 'unread (site refuses scripts)'; no confirmation is on record. The claim rests on efp-3 (p. 3, 'RT1/RT2/RT3 ... (Cairo et al. 2011)'), whose three quotes I confirmed in efp-3.txt lines 133-150, so status verified is right."
+  ],
+  "claim": null,
+  "conditions": "These are clinical classification definitions based on interproximal and buccal attachment measurements. The type alone does not select a surgical procedure or guarantee an individual root-coverage outcome (MG-3). The claim rests on the EFP guidance for clinicians (2019 summary of the 2018 classification; its table credits the recession types to Cairo et al. 2011). The three AAP World Workshop cites could not be read by script and are unconfirmed; the claim does not depend on them.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "MG-4",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "MG-5",
+  "verdict": "fix",
+  "problems": [
+   "Cites 0 and 1 (Introduction sentences on the coronal-margin subtraction and on direct measurement still being possible) are not in cal-indirect-2022.txt, which holds only the abstract, yet their check says 'abstract only'; they should be marked unread or removed. The claim and conditions already avoid relying on them."
+  ],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ }
+]
