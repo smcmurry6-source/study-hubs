@@ -872,6 +872,11 @@
    "cites": [
     {
      "src": "dm-fluconazole",
+     "loc": "Precautions, Drug Interactions (Coumarin-type anticoagulants)",
+     "quote": "bleeding events (bruising, epistaxis, gastrointestinal bleeding, hematuria, and melena) have been reported in association with increases in prothrombin time in patients receiving fluconazole concurrently with warfarin"
+    },
+    {
+     "src": "dm-fluconazole",
      "loc": "Precautions, Drug Interactions",
      "quote": "Clinically significant hypoglycemia may be precipitated by the use of fluconazole with oral hypoglycemic agents"
     },
