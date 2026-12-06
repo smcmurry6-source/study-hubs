@@ -30,4 +30,4 @@ Verdicts: b1 7 pass / 3 fix in each pass; b2 7/3 and 7/3; b3 8/2 and 7/3; b4 6/4
 | b-medcx-0144 | p1 M giveaway: the stem named the 15-15 rule, which gives the numbers | Fixed. "She chews 4 glucose tablets. What should follow?"; the options differ in the wait and the repeat, and the key is "repeat the dose if it is still below 70 mg/dL". |
 | b-medcx-0148 | p1 M giveaway, p2 M giveaway, p2 M ambiguity: the key was a vague hedge without the physician consult LIV-1 names | Fixed. Key "Consult his physician and have local hemostatic measures ready"; distractors are concrete rules (INR as the main guide, correct the INR to 1.5, wait for platelets above 50,000). |
 
-Every fixed item, plus b-medcx-0126 (its case box changed), went through one more fresh pass: [round 2](../round2/).
+Every fixed item, plus b-medcx-0126 (its case box changed), went through one more fresh pass: [round 2](../round2/adjudication.md).
