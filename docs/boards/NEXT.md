@@ -19,7 +19,15 @@ them): **"merge, launch all at once. yes to all other recomendations"**, then **
 - **At least 20% level 3, at most 20% level 1** in each unit (`BUILD_SPEC.md` 4.3).
 - **The exam note:** "INBDE · Aug–Oct 2028 (expected)"; the page stays up through October 2028.
 
-**Done 2026-12-05 (this PR):** `main` merged in (T-08 to T-11 and T-13 are on `main`; their briefs say done); T-08's boards
+**Done 2026-12-06 (#621, launch step 3's content half):** #87, #103, #104 and #106 landed with their commits. Perio
+is in `config.UNITS` as coming (after pharm and medcx), through the converter, with no `exam` tag and no practice buttons in
+its notes; Session 7's two fixes were already in #87's last commit; its blueprint plans 17 of 60 items at level 3 and 1 at
+level 1. The 142 fact records the three fact PRs added or changed went through the quote check, a verifier pass and a
+re-check of every rewrite (`verify/facts-r1/README.md`): 87 verified, 5 partial, 50 unverified, almost all because their
+sources can't be read from a cloud session (aae.org, Wiley, five abstract-only PMC papers). Three source entries got
+their real author or date; `exam` tags are gone from every record touched.
+
+**Done 2026-12-05 (#618):** `main` merged in (T-08 to T-11 and T-13 are on `main`; their briefs say done); T-08's boards
 side (`notes.levels` Core and Deep dive, `"hy": false`, the old practice buttons out of the converted notes, `LIKELY_SKIP`
 gone); T-09's `home.when` out; `figures: false` on the settings page; the exam note; `"itemStyle": "inbde"`; `BUILD_SPEC.md`
 4.3 (level shares), 4.8 (the image record) and 8.3 (the single launch); the ADA's Oral Health Topics mapped in
@@ -27,16 +35,15 @@ gone); T-09's `home.when` out; `figures: false` on the settings page; the exam n
 
 **Next (each one PR into `claude/boards-hub`; sessions on different units can run at once):**
 
-1. **The October PRs** (`ENGINE_PLAN.md` section 6): #87 (perio notes and blueprint: its one fix from
-   `reviews/session-7.md`), #103, #104, #106 (facts: `check-quotes.mjs --dir` and one verifier pass), #110, #111, #94, #98,
-   #99 (their fixes from `reviews/session-7b.md`). Each brings `claude/boards-hub` in by a merge and reruns the build.
+1. **The October PRs** (`ENGINE_PLAN.md` section 6): #110, #111, #94, #98, #99 (their fixes from `reviews/session-7b.md`).
+   #87, #103, #104 and #106 are done (2026-12-06, #621, below). Each brings `claude/boards-hub` in by a merge and reruns the build.
    Merging into this branch: **a standing OK** (Sam, 2026-12-05: "Standing merge is good"): when CI is green, the session
    that opened a PR into `claude/boards-hub` merges it (a merge commit, not a squash, when it brings `main` in). `main`
    and PR #70 still wait for Sam's "merge".
-2. **T-20** (finish medcx: #91), **T-18** (pharm items), **T-19** (perio items; needs #87): one unit a session.
+2. **T-20** (finish medcx: #91), **T-18** (pharm items), **T-19** (perio items; #87 is in): one unit a session.
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks): endo and
-   anes first (their facts exist), opath and rad after the image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and
-   perio grow to 84.
+   anes first (their facts exist, but 40 endo and 5 anes records are still `unverified`: T-21's table), opath and rad
+   after the image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
    is in), then **Chairside**: T-16 (with #95 and #101) and T-17.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets.

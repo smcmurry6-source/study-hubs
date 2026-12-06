@@ -1,0 +1,378 @@
+[
+ {
+  "id": "LA-6",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Table text is scrambled in the extract (aapd-la.txt lines 170-305) but row labels (lines 180-199) and per-cartridge values (274-305) line up: 34/0.034, 34/0.017, 68/0.017, 68/0.0085, 51/-, 34/0.085, 8.5/0.0085; the arithmetic (1.7 mL x mg/mL) agrees. Table adapted from Cote et al.",
+   "Minor: US cartridges are often 1.8 mL, so the 1.7 mL amounts are the AAPD table's, not every label's."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "These are per-cartridge amounts for a 1.7 mL cartridge from the AAPD table (adapted from Cote), not patient-specific maximum doses; US cartridges are often labeled 1.8 mL, so label amounts run slightly higher. The bupivacaine row separately lists 8.5 mg anesthetic and 0.0085 mg epinephrine. Do not key a maximum dose from this record.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-13",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Quote confirmed (local-anesthesia-review.txt line 12). Claim adds 'reversibly' and 'neuronal'; the source says 'cellular sodium channels' and never says reversible (grep found no 'reversib')."
+  ],
+  "status": "verified",
+  "risk": "low",
+  "claim": "Local anesthetics bind sodium channels in nerve cells and block sodium from entering, which prevents depolarization and stops the action potential from traveling on.",
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-14",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quotes confirmed: aapd-la lines 104-105 and 238; local-anesthesia-review line 10. AAPD's list is a pediatric-dentistry source; the review says esters are rarely used for injection and are used more for topicals (line 10)."
+  ],
+  "status": "verified",
+  "risk": "low",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-15",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed (topical-anesthetics-review.txt line 13). The source is a review about topical agents as antimicrobials, a secondary source for this general pharmacology. local-anesthesia-review line 20 says articaine is mainly metabolized by plasma esterases via its ester linkage, which the conditions should say plainly."
+  ],
+  "status": "verified",
+  "risk": "low",
+  "claim": null,
+  "conditions": "This is a class-level rule from a review of topical anesthetics. Articaine is the usual exception: the local-anesthesia review (Decloux 2021) says it is mainly broken down by plasma esterases through its ester linkage. Use the product label for agent-specific pharmacokinetics.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-16",
+  "quotes": "problem",
+  "supported": "yes",
+  "problems": [
+   "The cited quote (local-anesthesia-review line 16) is itself wrong: it says a lower pKa means MORE ionised drug and faster onset. The same review at line 15 states the correct reasoning (higher pKa, fewer lipid-soluble molecules, delayed onset). The claim is correct but the cite should be line 15's sentence."
+  ],
+  "status": "verified",
+  "risk": "low",
+  "claim": null,
+  "conditions": "The review states the general relationship (lipid solubility and pKa determine onset). The cited sentence in the review's Onset section about 'more ionised drug' is internally inconsistent; the supporting text is the sentence on higher pKa and delayed onset. The review does not establish a universal onset time or an agent ranking.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "the higher the pKa for a local anaesthetic, the fewer molecules are available in their lipid-soluble form and thus the further is the delay in the onset of action"
+   }
+  ]
+ },
+ {
+  "id": "LA-17",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Quote confirmed (local-anesthesia-review line 15), but it says 'a patient with an infection'; the claim extends it to 'inflamed' tissue, which the source does not say.",
+   "The source describes the water-soluble state as unable to penetrate the neuron (line 15); 'crosses less readily' is fair."
+  ],
+  "status": "verified",
+  "risk": "low",
+  "claim": "Infected tissue can be harder to anesthetize because its lower pH favors the water-soluble, ionized form of the anesthetic, which does not cross the nerve membrane well.",
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-18",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Both quotes confirmed (local-anesthesia-review line 18). Vascularity and redistribution are in the same paragraph."
+  ],
+  "status": "verified",
+  "risk": "low",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-19",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed (aapd-la lines 151-153); 'may help minimize discomfort' is at lines 148-150."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-20",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Quote confirmed (aapd-la lines 152-155) but says 'up to 2 mm to 3 mm in depth'; the claim says 'approximately 2-3 mm'."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "Dental topical anesthetics are effective on surface tissue up to about 2 to 3 mm deep, which reduces pain from needle penetration of the oral mucosa.",
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-21",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed (aapd-la lines 157-158). Same page also warns compounded topicals can carry very high combined anesthetic levels (around lines 790-795)."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "The source does not supply one universal topical dose; follow the specific product labeling and patient-specific limits. AAPD also warns that compounded topical anesthetics can contain very high combined levels of anesthetic.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-22",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed (aapd-la lines 159-161). AAPD also says prilocaine (topical and injectable) is only relatively contraindicated in patients at risk for methemoglobinemia, e.g. G6PD deficiency, sickle cell anemia, anemia, very young patients (lines 165-169, 347-348); the conditions leave this out."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "AAPD names a history of methemoglobinemia as the contraindication for benzocaine and prilocaine. It calls prilocaine (topical and injectable) relatively contraindicated, not absolutely, in patients at risk, such as those with G6PD deficiency, sickle cell anemia, anemia, or very young patients. It does not quantify incidence; see the product labels.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-23",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed (aapd-la lines 173-178 in the column text). AAPD is relaying the FDA warning, a secondary summary."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-24",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed (aapd-la lines 363-366). AAPD also says bupivacaine is not recommended under age 12 (line 789-790), which the conditions could add."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "This is AAPD guidance for pediatric dental care. AAPD also says bupivacaine is not recommended in patients younger than 12 years. The source gives no duration in hours here.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-25",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Quote confirmed (aapd-la lines 420-422) and says recording doses 'can help ensure patient safety'; the guideline box (line 757-758) says doses 'must be noted on a time-based record'.",
+   "Claim says AAPD advises calculating the maximum total dose before treatment; the source (lines 417-420) says this for patients where maximum dose may be a concern (young patients, those sedated), not as a blanket rule, and the quote does not contain it."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": "When local anesthetic is given with sedative drugs, sedative effects may be enhanced; AAPD says doses of all agents given should be recorded on a time-based record. For young or sedated patients, AAPD also advises documenting body weight and calculating the maximum recommended total dose before treatment, and says that dose should be reduced when other CNS-depressing drugs are given.",
+  "conditions": "The source gives no dose-adjustment formula for this combination; use the individual LA and sedation guidance. Add a cite for the dose-calculation sentence (aapd-la, documentation paragraph) before keying that part.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-26",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Both quotes confirmed in the label (dm-citanest-plain.txt lines 38 and 40) with the 4% plain 72 mg/1.8 mL product named. Label is dated 2021-11-10."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-27",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Both quotes confirmed (ianb-review.txt lines 15 and 17).",
+   "Unsupported: 'the target territory is ipsilateral mandibular teeth to the midline'. ianb-review has no such statement; 'ipsilateral side' appears only in mandibular-block-review line 7 and no 'midline' territory appears in either."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "A conventional inferior alveolar nerve block places the needle near the mandibular foramen, where the inferior alveolar nerve lies before it enters the foramen. The review names the coronoid notch and the pterygomandibular raphe as the most important clinical landmarks.",
+  "conditions": "Anatomic variation affects the foramen and block success; the review reports a 15-20% failure rate for this block (line 15) and does not guarantee complete anesthesia for every mandibular tooth. The territory of the block is not sourced here; do not key it from this record.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-28",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed (mandibular-block-review.txt line 43). Same review (lines 18, 25) says a direct IANB usually also anesthetizes the lingual nerve and the nerve to mylohyoid, so the nerve an IANB commonly misses is the long buccal; claim 'lingual and long buccal may also need anesthesia' is softer than the source and should not be keyed as 'IANB never reaches the lingual nerve'."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "This statement is for extraction of lower posterior teeth and does not say every procedure needs a separate injection to each nerve. The same review says a direct IANB usually also reaches the lingual nerve (swinging the barrel toward the midline) and the nerve to mylohyoid; the long buccal nerve is the one usually needing its own injection. Do not key that an IANB never anesthetizes the lingual nerve.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-29",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "Source file local-anesthesia-techniques.txt is front matter and abstract only (2.8 KB); neither quote is in it. Claim is unconfirmed from the source."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (Reed, Malamed, Fonner 2012) could be read as abstract only; the quotes are not in the abstract, so the PSA claim is unconfirmed. Do not key an item on it. Supplementary anesthesia may be needed for the first molar mesiobuccal root.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-30",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "Source file is abstract only; neither quote is in it. The condition that the ASA block may anesthetize the premolar region when the MSA is absent is also not in the readable text."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (Reed, Malamed, Fonner 2012) could be read as abstract only; the quotes and the ASA fallback are not in the abstract, so the claim is unconfirmed. Do not key an item on it. Innervation of the premolar region varies among patients.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-31",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "Source file is abstract only; the quote is not in it."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (Reed, Malamed, Fonner 2012) could be read as abstract only; the quote is not in the abstract, so the claim is unconfirmed. Do not key an item on it. Crossover innervation near the midline can leave incomplete anesthesia.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-32",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed (regional-anesthesia-review.txt line 5). Claim says 'infraorbital foramen'; the source says only 'exits the maxillary bone'.",
+   "Weak source: 2017 review on regional anesthesia for maxillofacial surgery in developing countries, not a dental anesthesia text."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "An infraorbital nerve block targets the infraorbital nerve where it exits the maxillary bone just below the pupil; the review lists the cheek, nasal sidewall, part of the nasal tip, half of the upper lip, and vestibular mucosa related to the upper teeth as the areas anesthetized.",
+  "conditions": "The source is a 2017 review of regional anesthesia for maxillofacial surgery in developing countries, not a dental text. It describes facial and mucosal territory only; it does not guarantee pulpal anesthesia of any maxillary tooth.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-33",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Both quotes confirmed (mandibular-block-review.txt line 33). 'Below the lateral pterygoid insertion' and 'anterolateral condylar neck' are in line 33; learning curve and slower onset are at lines 36-37. The source never says 'open-mouth' directly; it says limited opening contraindicates the other blocks (line 38) and advises keeping the mouth open after injection (line 33)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "The Gow-Gates mandibular block is an intraoral block aimed at the anterolateral condylar neck, below the lateral pterygoid insertion; its effect reaches a larger distribution than lower-level blocks, anesthetizing the auriculotemporal and long buccal nerves in most cases.",
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-34",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quotes confirmed (mandibular-block-review.txt line 38). The source calls it 'Akinosi'; 'Vazirani-Akinosi' is not in it. Source also says no bony contact makes needle-tip localization uncertain (line 40)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "The Akinosi (also called Vazirani-Akinosi) closed-mouth technique is a mandibular block option for limited mouth opening; the needle goes into the pterygomandibular space without bony contact.",
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-35",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed (local-anesthesia-advances.txt line 55). Same paragraph names disadvantages: hard to place the needle, leakage of solution, high pressure needed. The source says it is useful for a single tooth and, in the mandible, produces no extraoral or lingual anesthesia."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The review describes the anesthetized area, not a universal success rate or required volume. It presents the technique as useful for a single tooth and lists difficulty placing the needle and leakage of solution as disadvantages.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-36",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Both quotes confirmed (alternative-dental-anesthesia.txt line 108). The advantages are the review's attributions to other cited works, and the section concerns computer-controlled systems."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited review (2018, narrative) reports these advantages from other studies and discusses intraosseous delivery methods; it does not establish a fixed duration or guarantee success for every system.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-37",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "intravascular-dental.txt is abstract/front matter only; neither quote is in it. The abstract is of a single case report of a facial artery injection, not a guideline.",
+   "Claim's 'reaspirate before depositing' is not in either quote. Unrelated to the quotes, local-anesthesia-review lines 85-86 does cover aspiration and false negatives, but it is not cited."
+  ],
+  "status": "unverified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "Source could be read as abstract only (a single case report); the quotes on positive aspiration are not in the abstract, so this is unconfirmed. Do not key an item on it; consider citing local-anesthesia-review (Complications, Intravascular injections), which discusses aspiration and false-negative results. A negative aspiration can be false-negative; aspiration lowers risk but cannot rule out every intravascular injection.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-38",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Quotes confirmed (local-anesthesia-review.txt line 89).",
+   "Claim says 'firm pressure'; the source says apply pressure. The conditions say 'and observation'; the source says dismiss the patient only once bleeding has ceased."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "A hematoma after a dental local-anesthetic injection can follow puncture of a vessel by the needle and cause facial swelling, soreness, and trismus; the review says to apply pressure right away to help stop the bleeding.",
+  "conditions": "The review says the patient should be dismissed only once bleeding has stopped. It gives no plan for a rapidly expanding hematoma or airway symptoms, which need urgent assessment.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-39",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Both quotes confirmed (local-anesthesia-review.txt line 84); muscle-of-mastication cause, hematoma cause and physiotherapy are in the same paragraph."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ }
+]
