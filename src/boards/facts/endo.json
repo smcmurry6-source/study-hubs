@@ -178,6 +178,11 @@
      "src": "aae-diagnosis-2013",
      "loc": "Apical Diagnoses: Normal Apical Tissues",
      "quote": "the lamina dura surrounding the root is intact and the periodontal ligament space is uniform"
+    },
+    {
+     "src": "aae-diagnosis-2013",
+     "loc": "Apical Diagnoses: Normal Apical Tissues",
+     "quote": "not sensitive to percussion"
     }
    ],
    "units": [
@@ -769,8 +774,8 @@
    "id": "EN-37",
    "status": "unverified",
    "risk": "medium",
-   "claim": "Normal apical tissues are not tender to percussion or palpation; the lamina dura is intact and the periodontal ligament space is uniform.",
-   "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Compare percussion and palpation with baseline control teeth.",
+   "claim": "Duplicate of EN-8 (normal apical tissues). Cite EN-8.",
+   "conditions": "Duplicate of EN-8: the same claim from the same source. Never key an item on this id; cite EN-8. Kept, unverified, only because fact ids are never reused (2026-12-06, facts round 2).",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -782,7 +787,11 @@
     "endo"
    ],
    "topic": "endo-apical-diagnosis",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "see": [
+    "EN-8"
+   ],
+   "errata": "2026-12-06: facts round 2: folded into EN-8 (its quote, not sensitive to percussion, is now EN-8 cite 1); this id stays unverified."
   },
   {
    "id": "EN-38",
