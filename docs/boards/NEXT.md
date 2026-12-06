@@ -59,7 +59,7 @@ which merged #111, #110, #94, #98 and #99 with their commits, then their fixes f
   to that model itself (no default model; the id is checked against OpenRouter's list first).
 - CI's fast job runs the checker, item sheet and task helper tests ("Boards tools").
 
-**Done 2026-12-06, T-18 (#PR_NUMBER):** pharm is `taught`, with 60 checked items (32 standalone, 28 in 7 cases; cog
+**Done 2026-12-06, T-18 (#624):** pharm is `taught`, with 60 checked items (32 standalone, 28 in 7 cases; cog
 6/39/15) through stage 4, stage 5 and four 4b rounds (`verify/pharm-r1` to `pharm-r5`), nothing dropped. The brief's
 outcome has the details. Spot check: `node tools/boards/item-sheet.js pharm --sample 10`. **Left for pharm's growth to
 84 (T-21):** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
