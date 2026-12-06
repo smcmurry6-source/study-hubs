@@ -1230,11 +1230,11 @@
  "endo-pulp-tests-2010": {
   "title": "Dental Pulp Testing: A Review",
   "org": "Peer-reviewed review (open access, Europe PMC)",
-  "citation": "Jafarzadeh H, Rosenberg PA. Int Endod J 2010;43:738-762",
+  "citation": "Chen E, Abbott PV. Int J Dent 2009;2009:365785",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2837315/",
   "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2837315/fullTextXML",
   "kind": "xml",
-  "date": "2010"
+  "date": "2009"
  },
  "aae-antibiotics-2017": {
   "title": "AAE Guidance on the Use of Systemic Antibiotics in Endodontics",
@@ -1442,7 +1442,8 @@
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3815527/",
   "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3815527/fullTextXML",
   "kind": "xml",
-  "date": "2013"
+  "date": "2011",
+  "citation": "Gillen BM, et al. J Endod 2011 (doi 10.1016/j.joen.2011.04.002); the PMC copy is the author manuscript"
  },
  "aap-mucogingival-2018": {
   "title": "Mucogingival conditions in the natural dentition: Narrative review, case definitions, and diagnostic considerations",
@@ -1457,7 +1458,7 @@
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9376648/",
   "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9376648/fullTextXML",
   "kind": "xml",
-  "date": "2022"
+  "date": "2016"
  },
  "efp-peri-implant-s3-2023": {
   "title": "Prevention and treatment of peri-implant diseases—The EFP S3 level clinical practice guideline",

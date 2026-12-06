@@ -578,7 +578,7 @@
    "status": "unverified",
    "risk": "medium",
    "claim": "For peri-implant mucositis, the EFP recommends self-performed effective oral hygiene along with professional mechanical plaque removal. Evaluate treatment endpoints after 2–3 months; if there are at least two bleeding-on-probing sites, at least one site with profuse bleeding, or suppuration, provide retreatment.",
-   "conditions": "These are the EFP guideline's implant-level treatment endpoints for mucositis. The guideline does not specify one required instrument for professional plaque removal.",
+   "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. These are the guideline's endpoints for treating peri-implant mucositis. The guideline does not specify one required instrument for professional plaque removal.",
    "cites": [
     {
      "src": "efp-peri-implant-s3-2023",
@@ -600,10 +600,6 @@
     "perio"
    ],
    "topic": "peri-implant",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
    "recorded": "2026-10-13"
   },
   {
@@ -611,7 +607,7 @@
    "status": "unverified",
    "risk": "medium",
    "claim": "For an individually acceptable implant/prosthesis affected by peri-implantitis, the EFP recommends a first-line attempt to retain it, starting with nonsurgical therapy and then reevaluating before deciding whether to proceed to surgery or supportive peri-implant care.",
-   "conditions": "This is a stepwise treatment recommendation, not a guarantee that an implant can be retained or that lost tissue support can be restored; the next step depends on the treatment outcome.",
+   "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. This is a stepwise treatment recommendation, not a guarantee that an implant can be retained or that lost tissue support can be restored; the next step depends on the treatment outcome.",
    "cites": [
     {
      "src": "efp-peri-implant-s3-2023",
@@ -623,10 +619,6 @@
     "perio"
    ],
    "topic": "peri-implant",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
    "recorded": "2026-10-13"
   },
   {
@@ -634,7 +626,7 @@
    "status": "unverified",
    "risk": "medium",
    "claim": "The EFP's nonsurgical step for peri-implantitis includes oral-hygiene instruction and motivation, risk-factor control, prosthesis cleaning/removal/modification when needed and feasible, supramarginal and submarginal instrumentation, and periodontal therapy when needed.",
-   "conditions": "Prosthesis changes are conditional on need and feasibility; this recommendation does not require removal or modification for every patient.",
+   "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. Prosthesis changes are conditional on need and feasibility; this does not require removal or modification for every patient.",
    "cites": [
     {
      "src": "efp-peri-implant-s3-2023",
@@ -646,10 +638,6 @@
     "perio"
    ],
    "topic": "peri-implant",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
    "recorded": "2026-10-13"
   },
   {
@@ -657,7 +645,7 @@
    "status": "unverified",
    "risk": "medium",
    "claim": "For peri-implantitis, the EFP recommends surgical therapy when nonsurgical treatment endpoints—probing depth of 5 mm or less and bleeding on probing at no more than one point—have not been achieved.",
-   "conditions": "This is a treatment-escalation criterion, not a case definition for diagnosing peri-implantitis or a guarantee of disease resolution.",
+   "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. This is a treatment-escalation criterion, not a case definition for diagnosing peri-implantitis or a guarantee of disease resolution.",
    "cites": [
     {
      "src": "efp-peri-implant-s3-2023",
@@ -669,10 +657,6 @@
     "perio"
    ],
    "topic": "peri-implant",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
    "recorded": "2026-10-13"
   },
   {
@@ -702,8 +686,23 @@
    "status": "verified",
    "risk": "medium",
    "claim": "Cairo recession types: RT1 = recession with no interproximal attachment loss (interproximal CEJ not visible); RT2 = interproximal attachment loss less than or equal to the buccal attachment loss; RT3 = interproximal attachment loss greater than the buccal attachment loss.",
-   "conditions": "These are clinical classification definitions based on interproximal and buccal attachment measurements. The type alone does not select a surgical procedure or guarantee an individual root-coverage outcome (MG-3).",
+   "conditions": "These are clinical classification definitions based on interproximal and buccal attachment measurements. The type alone does not select a surgical procedure or guarantee an individual root-coverage outcome (MG-3). The EFP guidance for clinicians carries the claim; the AAP World Workshop paper refuses automated reading, so its three quotes are confirmed only by their author in a browser.",
    "cites": [
+    {
+     "src": "efp-3",
+     "loc": "p. 3, Gingival recession: RT1",
+     "quote": "RT1 -- REC with no loss of interproximal CAL -- Interproximal CEJ is not visible"
+    },
+    {
+     "src": "efp-3",
+     "loc": "p. 3, Gingival recession: RT2",
+     "quote": "RT2 -- REC with loss of interproximal CAL -- Interproximal loss of CAL is less than or equal to buccal CAL loss"
+    },
+    {
+     "src": "efp-3",
+     "loc": "p. 3, Gingival recession: RT3",
+     "quote": "RT3 -- REC with loss of interproximal CAL -- Interproximal loss of CAL is greater than loss of buccal CAL"
+    },
     {
      "src": "aap-mucogingival-2018",
      "loc": "Interdental clinical attachment level (CAL)",
@@ -724,18 +723,15 @@
     "perio"
    ],
    "topic": "mucogingival",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
-   "recorded": "2026-10-04"
+   "recorded": "2026-10-04",
+   "errata": "2026-12-05: the EFP cite had been cut off mid-word, and PR #104 had replaced it with the AAP paper, which scripts can't read; the EFP cites are back, whole."
   },
   {
    "id": "MG-3",
    "status": "unverified",
    "risk": "medium",
    "claim": "Cairo recession type estimates root-coverage potential: RT1 supports predicting 100% root coverage; for RT2, 100% coverage may be predictable when interproximal attachment loss is limited; RT3 does not permit full root coverage.",
-   "conditions": "These are class-level expectations, not a guarantee for an individual site or a recommendation for a specific procedure. The RT2 expectation depends on the amount of interproximal attachment loss and the root-coverage procedure.",
+   "conditions": "Source (AAP 2017 World Workshop report, 2018) could not be read from here, so the quotes are unconfirmed: never key an item on this until the text is checked. These are class-level expectations, not a guarantee for an individual site or a recommendation for a specific procedure. The RT2 expectation depends on the amount of interproximal attachment loss and the procedure; the source cites only some randomized trials for it.",
    "cites": [
     {
      "src": "aap-mucogingival-2018",
@@ -757,18 +753,14 @@
     "perio"
    ],
    "topic": "mucogingival",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
    "recorded": "2026-10-13"
   },
   {
    "id": "MG-4",
-   "status": "unverified",
+   "status": "partial",
    "risk": "medium",
-   "claim": "During manual periodontal probing, align the probe parallel to the tooth's long axis when measuring probing depth. A full-mouth clinical attachment level assessment uses a calibrated examiner and standard periodontal probe at six sites per tooth.",
-   "conditions": "The cited sources describe probe orientation in a standardized probing protocol and six-site full-mouth assessment; they do not specify one preferred probe design or an exact insertion force for every clinical setting.",
+   "claim": "In one standardized probing study, probing depth was measured with the probe's long axis parallel to the tooth's long axis. A 20th European Workshop consensus report says full-mouth clinical attachment level assessment uses six sites per tooth, a calibrated examiner and a standard periodontal probe.",
+   "conditions": "Items may key the six-site, calibrated-examiner, standard-probe statement (consensus report, European). The parallel-probe orientation rests on one study's methods section (one examiner, 39 adults, sites with probing depth of 5 mm or more, a UNC-15 probe), not a guideline: do not key it as a rule that a different angle is wrong. The sources do not specify one preferred probe design or an exact insertion force for every setting.",
    "cites": [
     {
      "src": "manual-probing-2022",
@@ -785,18 +777,15 @@
     "perio"
    ],
    "topic": "periodontal-examination",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
    "recorded": "2026-10-13"
   },
   {
    "id": "MG-5",
-   "status": "unverified",
+   "status": "partial",
    "risk": "medium",
-   "claim": "For an indirect calculation, CAL = probing depth + recession when the gingival margin is apical to the CEJ; if the gingival margin is coronal to the CEJ, CAL = probing depth minus the CEJ-to-margin distance.",
-   "conditions": "These are common indirect formulas. The study reports that adding probing depth and recession can overestimate direct CAL because both measurements have error; do not treat the arithmetic as a direct measurement or a diagnosis threshold.",
+   "claim": "When the gingival margin is apical to the CEJ, an indirect estimate of clinical attachment loss is probing depth plus recession. In one observational study, this indirect sum overestimated CAL compared with direct measurement (by about half a millimeter on average), and the authors suggest direct measurement is more appropriate.",
+   "conditions": "Only the abstract of cal-indirect-2022 could be read (publisher allows no full text), so the coronal-margin formula (CAL = probing depth minus the CEJ-to-margin distance) is unconfirmed from this source: items may not key it. Items may key the apical-margin sum and the overestimate finding as one observational study of 75 periodontitis patients, sites with visible recession only (Brazil, 2016). Do not treat the arithmetic as a direct measurement or a diagnosis threshold.",
    "cites": [
     {
      "src": "cal-indirect-2022",
@@ -823,10 +812,7 @@
     "perio"
    ],
    "topic": "periodontal-examination",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
    "recorded": "2026-10-13"
   },
   {
