@@ -515,7 +515,7 @@
    "id": "RX-7",
    "status": "verified",
    "risk": "high",
-   "claim": "NSAID cautions: boxed warning for cardiovascular thrombotic events (MI, stroke) and GI bleeding; contraindicated around CABG surgery; ibuprofen can blunt low-dose aspirin's antiplatelet effect; pregnancy limits in PG-6.",
+   "claim": "NSAID cautions: boxed warning for cardiovascular thrombotic events (MI, stroke) and GI bleeding; contraindicated around CABG surgery; ibuprofen can blunt low-dose aspirin's antiplatelet effect; warfarin and NSAIDs together carry a higher risk of serious GI bleeding than either alone; pregnancy limits in PG-6.",
    "cites": [
     {
      "src": "dm-ibuprofen",
@@ -531,6 +531,11 @@
      "src": "dm-ibuprofen",
      "loc": "Clinical Pharmacology, Pharmacodynamics",
      "quote": "showed an interaction with the antiplatelet activity of aspirin"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Precautions, Drug Interactions (Warfarin-type anticoagulants)",
+     "quote": "The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone"
     }
    ],
    "units": [
