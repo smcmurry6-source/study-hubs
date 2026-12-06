@@ -1241,7 +1241,7 @@
    "id": "LA-37",
    "status": "partial",
    "risk": "high",
-   "claim": "Aspirate before depositing anesthetic. Blood visible in the cartridge means the needle tip may be in a vessel. A negative aspiration can be a false negative, so it lowers but does not remove the risk of intravascular injection.",
+   "claim": "Aspirate before depositing anesthetic. Blood visible in the cartridge means the needle tip may be in a vessel. A negative aspiration can be a false negative, so it does not rule out an intravascular injection.",
    "conditions": "Supported by one narrative review (Decloux and Ouanounou, Int Dent J 2021). Key only: aspirate at the injection site, visible blood suggests a vessel, and false negatives occur (a bevel against the vessel wall or a small-gauge needle). Do not key what to do after a positive aspiration (abort, reposition, reaspirate): no readable source states it. The case report (intravascular-dental) could be read only as an abstract and is dropped. Do not key an item on a specific response to symptoms or toxicity from this record.",
    "cites": [
     {
@@ -1265,7 +1265,7 @@
    ],
    "topic": "injection-techniques",
    "recorded": "2026-10-13",
-   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source. 2026-12-06: facts round 2 re-check, before any item used it: claim corrected to match the source."
   },
   {
    "id": "LA-38",
