@@ -1,0 +1,26 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"Chief complaint says the wisdom teeth are coming out today, but the findings say the surgery is already finished and the stem asks about days after surgery.","suggestion":"Reword the complaint to the post-op state, e.g. 'What can I take for the pain when this wears off?'"},
+{"check":"giveaway","severity":"low","detail":"The key is the only option that combines two nonopioid drugs, so students can spot it as 'the combination' without knowing the guideline.","suggestion":"Optionally add a distractor such as ibuprofen alone with a different wrong feature, or keep as is."}]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"Option D ('the NSAID that is safe in asthma') is partly defensible: EPR-3 lists celecoxib as usually tolerated in aspirin-sensitive asthma. The why line leans on the label contraindication only.","suggestion":"Reword D to something clearly wrong, e.g. 'Celecoxib 200 mg, because COX-2 inhibitors carry no aspirin-sensitivity warning', or state in the why line that celecoxib alone is not the guideline first-line plan."},
+{"check":"giveaway","severity":"low","detail":"Distractors carry absolute or flawed 'because' clauses ('NSAIDs are contraindicated in asthma', 'the NSAID that is safe'); the key is the plain, hedged one. The history also states outright that she tolerates ibuprofen.","suggestion":"Make the distractor reasons more plausible and parallel in length."}]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"citation","severity":"low","detail":"The 2 g/day ceiling rests on narrative reviews, not a guideline, and the stem does not say which source it follows.","suggestion":"Keep the key phrased as 'reduced, about 2 g or less' (as it is) and optionally say 'in cirrhosis' in the stem."}]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"style","severity":"low","detail":"Stand-alone recall item with no patient box (Patient / Chief Complaint / History / Findings).","suggestion":"Fine as a level-1 recall item; add a short box if the set requires one."},
+{"check":"distractor","severity":"low","detail":"Option D (4,000 mg) is the acetaminophen maximum and is an implausible ibuprofen answer.","suggestion":"Replace with 1,800 mg or 3,600 mg for a more plausible distractor."}]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The patient has hypertension and takes an NSAID; the stem does not say that short-term ibuprofen is acceptable with BP 130/82 on amlodipine, though the key and guideline imply it.","suggestion":"Optionally add 'BP controlled' to the history."}]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The key is the only option naming a clinical consequence (respiratory depression) and is the longest.","suggestion":"Add a consequence to a distractor, e.g. 'Lower codeine levels, with weaker pain relief'."},
+{"check":"distractor","severity":"low","detail":"Option A's reasoning is half-true (codeine does use CYP2D6); the why line explains it, but the memory cue says 'azole' while the stem tests a macrolide only.","suggestion":"Keep, or tighten the cue to name erythromycin and clarithromycin."}]},
+{"id":"R08","verdict":"fix","issues":[
+{"check":"ambiguity","severity":"medium","detail":"The case is a surgical extraction, but the CDC sentence behind the key and the 'a few days or less' wording comes from the implementation text for nontraumatic, nonsurgical pain. Applying it to postsurgical pain misstates the source; the ADA 2024 dental guideline (rarely over 3 days) is the dental-specific source.","suggestion":"Change B to 'Only enough for the expected days of severe pain' (drop 'often a few days or less'), or make the stem cite the ADA 2024 guideline (shortest duration, rarely over 3 days) and adjust the explanation and why lines."},
+{"check":"giveaway","severity":"low","detail":"B is the longest, hedged option; C ('a few days' supply') overlaps B apart from the refill.","suggestion":"Make C differ from B in a plainly wrong way, or shorten B."}]},
+{"id":"R09","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"A and B are direct opposites and D uses 'Any', so the pair A/B draws attention; D's absolute wording marks it wrong.","suggestion":"Reword D without 'Any' (e.g. 'An opioid added should be given at lower doses than usual')."}]},
+{"id":"R10","verdict":"pass","issues":[
+{"check":"style","severity":"low","detail":"Pure recall item with no patient box; the half-life figure comes from IV bolus studies in the label.","suggestion":"Optionally say 'can prolong' in A to match the label's 'may be prolonged'."}]}
+]

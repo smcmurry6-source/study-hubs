@@ -1,0 +1,96 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B asks to replace an antifungal with metronidazole, an antibacterial, which is an implausible swap and easy to dismiss.",
+          "suggestion": "Optional: use a plausible azole-alternative framing, or leave as is."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0102",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Acetaminophen can also raise INR with sustained high-dose use on warfarin; the item does not mention a short course or monitoring.",
+          "suggestion": "Optional: add 'for a few days' to the stem or a clause in the explanation noting the INR will be checked anyway."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Explanation states her fluconazole 'is already raising her INR' as fact; the box gives no new INR. Also regular-dose acetaminophen can modestly raise INR on warfarin, which is not acknowledged.",
+          "suggestion": "Say 'fluconazole can raise her INR' and optionally note that the dose is short-term and INR monitoring continues."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The patient is on fluconazole, so azithromycin (the other guideline option) carries QT concern; not needed for the key but a missed teaching point.",
+          "suggestion": "Optional: mention that clindamycin is preferred here partly because azithromycin plus fluconazole adds QT risk."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Hives from 2015 is remote and many allergists would now allow cephalexin; the key depends on following the 2019 ADA table exactly. The stem does say 'under the 2019 ADA guideline', so this is acceptable.",
+          "suggestion": "Optional: note in the explanation that the guideline is conservative about any hives history."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"The AHA caution on cephalosporins names urticaria; the box says 'itchy rash, without hives', which is clear enough but leans on the student reading 'itchy rash' as non-urticarial.","suggestion":"Optional: state 'flat, itchy rash' or 'non-urticarial rash' in the box."}]},
+{"id":"R03","verdict":"pass","issues":[{"check":"giveaway","severity":"low","detail":"Options A and B rest on plainly false premises (label warning is only about MAO inhibitors; propranolol is cardioselective) and both mean 'no change', so D is the only option that sounds like cautious practice.","suggestion":"Make a distractor plausible, e.g. 'Avoid epinephrine entirely and use plain mepivacaine because of the beta-blocker'."}]},
+{"id":"R04","verdict":"pass","issues":[{"check":"giveaway","severity":"low","detail":"B and D rest on myths (no anesthetic, no radiograph) and C on delay; the key is the only conventional plan.","suggestion":"Optional: strengthen distractors, e.g. 'Treat the tooth now only after the second trimester has passed'."}]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[{"check":"rationale","severity":"low","detail":"Her warfarin (with fluconazole) is an equally strong reason to avoid ibuprofen or naproxen (bleeding risk), but the explanation and why lines for A and D cite only kidney risk, so the teaching misses the second reason.","suggestion":"Add that NSAIDs also raise bleeding risk on warfarin to the explanation and the A and D why lines."}]},
+{"id":"R07","verdict":"pass","issues":[]},
+{"id":"R08","verdict":"pass","issues":[{"check":"giveaway","severity":"low","detail":"The key and C both say '3-7 days' while A and B say '7 days', which narrows the choice to two without pharmacology.","suggestion":"Give all options the same duration format."}]}
+]
