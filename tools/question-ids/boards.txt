@@ -12,3 +12,5 @@ b-medcx-0141 retired
 b-medcx-0148 retired
 b-medcx-0152 retired
 b-medcx-0155 retired
+b-medcx-0102 retired
+b-medcx-0117 retired

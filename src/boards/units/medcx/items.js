@@ -19,23 +19,8 @@ const items = [
       'Current smoking is an ASA II example; it does not raise a patient already at ASA III to ASA IV.'],
     cue: 'ASA IV: MI, stroke, TIA or stent within 3 months; older than 3 months is ASA III.',
     refs: ['ASA-3', 'ASA-4', 'ASA-2'], cc: 'CC8', fk: 'FK6', cog: 3, diff: 2,
-    concept: 'asa-status-and-functional-limitation', sec: 'medcx-history-asa' },
-
-  { ...BASE, id: 'b-medcx-0102', case: 'c-medcx-0001', phase: 'plan',
-    stem: 'Her cardiologist’s letter from last month says dental treatment may proceed at readings up to 170/100 mm Hg. Under the ADA guide for adult outpatient dental care, what does her blood pressure call for today?',
-    choices: ['Postpone the extraction and refer her to her physician',
-      'Postpone the extraction until her pressure is below 140/90 mm Hg',
-      'Proceed with the scheduled extraction today',
-      'Give an extra dose of her metoprolol, then proceed'], answer: 2,
-    ex: 'Her confirmed reading of 166/96 mm Hg is above the ADA guide’s 160/100 line, which would normally mean no elective care and a referral. The guide lets care proceed when the reading is within a physician’s written guidance, and her cardiologist’s letter covers readings up to 170/100. The tempting wrong answer is to postpone and refer, applying the 160/100 rule as if the letter did not exist.',
-    why: ['Postponing and referring is the ADA step for a confirmed reading above 160/100 without written guidance; her letter covers this reading.',
-      'The ADA guide sets no 140/90 target for dental care; below 160/100 no change is needed, and her letter covers 166/96.',
-      'Correct. Under the ADA guide, a reading above 160/100 that is within a physician’s written guidance allows care to proceed.',
-      'The dental team does not adjust her blood-pressure medicine; under the ADA guide, the letter already allows care at this reading.'],
-    cue: 'ADA guide above 160/100: proceed only if it comes down on repeat or is within the physician’s written guidance.',
-    refs: ['BP-3'], cc: 'CC8', fk: 'FK6', cog: 3, diff: 2,
-    concept: 'ada-dental-bp-action', sec: 'medcx-vitals-bp',
-    hy: 'A physician’s written guidance changes the ADA dental plan for a reading above 160/100.' },
+    concept: 'asa-status-and-functional-limitation', sec: 'medcx-history-asa',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0104', case: 'c-medcx-0001', phase: 'plan',
     stem: 'Under the AHA recommendations, which oral drug, as a single dose 30 to 60 minutes before the extraction, fits her history?',
@@ -51,7 +36,8 @@ const items = [
     cue: 'No allergy: amoxicillin; penicillin allergy: cephalexin, azithromycin or doxycycline; clindamycin no longer.',
     refs: ['IE-5', 'IE-6'], cc: 'CC1', fk: 'FK8', cog: 2, diff: 2,
     concept: 'ie-prophylaxis-regimen-and-allergy', sec: 'medcx-cardio-ie',
-    hy: 'The timing, drug choice, allergy history, and removal of clindamycin are commonly tested together.' },
+    hy: 'The timing, drug choice, allergy history, and removal of clindamycin are commonly tested together.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0105', case: 'c-medcx-0002', phase: 'dx',
     stem: 'What is the lowest A1C that meets the laboratory criterion for diabetes?',
@@ -63,7 +49,8 @@ const items = [
       'This higher value also indicates diabetes, but it is not the threshold asked for.'],
     cue: 'A1C 6.5% diagnoses diabetes; the treatment goal is individualized.',
     refs: ['DM-1', 'DM-2'], cc: 'CC9', fk: 'FK6', cog: 1, diff: 1,
-    concept: 'diabetes-diagnostic-cutoffs', sec: 'medcx-diabetes' },
+    concept: 'diabetes-diagnostic-cutoffs', sec: 'medcx-diabetes',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0106', case: 'c-medcx-0002', phase: 'tx',
     stem: 'At a glucose of 58 mg/dL, he is awake and able to swallow. Considering his medical history, which treatment is best?',
@@ -79,7 +66,8 @@ const items = [
     cue: 'Awake and swallowing: 15 to 20 g of fast carbohydrate, recheck in 15 minutes; with CKD, avoid orange juice.',
     refs: ['DM-3', 'DM-4'], cc: 'CC9', fk: 'FK6', cog: 3, diff: 2,
     concept: 'conscious-hypoglycemia-15-15', sec: 'medcx-diabetes',
-    hy: 'Recognizing glucose below 70 and choosing oral carbohydrate is a frequent chairside decision.' },
+    hy: 'Recognizing glucose below 70 and choosing oral carbohydrate is a frequent chairside decision.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0107', case: 'c-medcx-0002', phase: 'tx',
     stem: 'After the initial oral-carbohydrate treatment, he becomes less responsive and cannot swallow safely; EMS is being called. Which immediate glucose-raising treatment is appropriate?',
@@ -94,7 +82,8 @@ const items = [
       'A second equal dose is given only if there is no response after 15 minutes.'],
     cue: 'Unable to swallow: nothing by mouth; glucagon 1 mg for 20 kg or more, 0.5 mg under 20 kg.',
     refs: ['DM-5'], cc: 'CC9', fk: 'FK6', cog: 2, diff: 2,
-    concept: 'severe-hypoglycemia-glucagon', sec: 'medcx-diabetes' },
+    concept: 'severe-hypoglycemia-glucagon', sec: 'medcx-diabetes',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0108', case: 'c-medcx-0002', phase: 'tx',
     stem: 'Ten minutes after the glucagon injection, he is awake, answers questions and can swallow again. EMS is still en route. What is the best next step?',
@@ -109,7 +98,8 @@ const items = [
       'Lying flat on the back is not the advised position after severe hypoglycemia; a drowsy patient is turned on his side to prevent choking.'],
     cue: 'After glucagon: give oral carbohydrate once swallowing returns; repeat glucagon only for no response at 15 minutes.',
     refs: ['DM-3', 'DM-5'], cc: 'CC9', fk: 'FK6', cog: 3, diff: 2,
-    concept: 'hypoglycemia-emergency-escalation', sec: 'medcx-emergencies' },
+    concept: 'hypoglycemia-emergency-escalation', sec: 'medcx-emergencies',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
   { ...BASE, id: 'b-medcx-0109', case: 'c-medcx-0003', phase: 'plan',
     stem: 'Under the 2017 ACC/AHA adult categories, how is his repeated pressure of 172/98 mm Hg classified?',
     choices: ['Elevated blood pressure', 'Stage 1 hypertension', 'Stage 2 hypertension', 'Hypertensive crisis'], answer: 2,
@@ -120,7 +110,8 @@ const items = [
       'Crisis is above 180 systolic and/or above 120 diastolic.'],
     cue: 'Use the more severe component; 172 systolic is stage 2.',
     refs: ['BP-1'], cc: 'CC8', fk: 'FK6', cog: 1, diff: 1,
-    concept: 'blood-pressure-categories', sec: 'medcx-vitals-bp' },
+    concept: 'blood-pressure-categories', sec: 'medcx-vitals-bp',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0111', case: 'c-medcx-0003', phase: 'clear',
     stem: 'Given his transcatheter pulmonary valve, for which planned procedure does the AHA suggest antibiotic prophylaxis against infective endocarditis?',
@@ -135,7 +126,8 @@ const items = [
       'An anesthetic injection through noninfected tissue is a listed exception that does not call for prophylaxis.'],
     cue: 'High-risk heart plus gingival, periapical or mucosal manipulation: prophylaxis; radiographs, injections through healthy tissue and removable appliances: none.',
     refs: ['IE-2', 'IE-4'], cc: 'CC1', fk: 'FK8', cog: 2, diff: 2,
-    concept: 'ie-prophylaxis-procedure-indication', sec: 'medcx-cardio-ie' },
+    concept: 'ie-prophylaxis-procedure-indication', sec: 'medcx-cardio-ie',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0112', case: 'c-medcx-0003', phase: 'plan',
     stem: 'Apart from his cardiac history, what does the knee replacement itself call for before a routine dental cleaning?',
@@ -151,7 +143,8 @@ const items = [
     cue: 'A prosthetic joint alone: no routine dental prophylaxis; consider it only after complications, with the orthopedic surgeon.',
     refs: ['PJ-1', 'PJ-2'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
     concept: 'prosthetic-joint-prophylaxis', sec: 'medcx-prosthetic-joints',
-    hy: 'A joint prosthesis is easily confused with the cardiac-valve indication for IE prophylaxis.' },
+    hy: 'A joint prosthesis is easily confused with the cardiac-valve indication for IE prophylaxis.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0113', case: 'c-medcx-0004', phase: 'plan',
     stem: 'Which plan for apixaban best fits this single simple extraction?',
@@ -167,7 +160,8 @@ const items = [
     cue: 'For most dental procedures, continue the prescribed DOAC.',
     refs: ['AC-3'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
     concept: 'doac-dental-management', sec: 'medcx-bleeding',
-    hy: 'Most dental procedures do not require a DOAC change; a higher-risk plan needs the physician.' },
+    hy: 'Most dental procedures do not require a DOAC change; a higher-risk plan needs the physician.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0114', case: 'c-medcx-0004', phase: 'plan',
     stem: 'What should the dental team do with her clopidogrel before this extraction?',
@@ -182,7 +176,8 @@ const items = [
       'Swapping one antiplatelet for another is not a dental decision; after a stent, any change goes through the cardiologist.'],
     cue: 'Antiplatelets continue for dental surgery; after a stent, any change goes through the cardiologist.',
     refs: ['AC-4'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
-    concept: 'antiplatelet-and-coronary-stent', sec: 'medcx-bleeding' },
+    concept: 'antiplatelet-and-coronary-stent', sec: 'medcx-bleeding',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0115', case: 'c-medcx-0004', phase: 'plan',
     stem: 'At the visit, she says her gums bleed when she brushes, and she plans to stop her clopidogrel on her own until the extraction heals. She would keep taking apixaban. What is the most serious risk of that plan?',
@@ -197,23 +192,8 @@ const items = [
       'Correct. Stopping an antiplatelet early after a coronary stent risks stent thrombosis, myocardial infarction and death.'],
     cue: 'Stopping the antiplatelet after a stent: stent thrombosis, MI, death; stopping the anticoagulant: stroke.',
     refs: ['AC-4', 'AC-5'], cc: 'CC8', fk: 'FK8', cog: 3, diff: 3,
-    concept: 'antiplatelet-and-coronary-stent', sec: 'medcx-bleeding' },
-
-  { ...BASE, id: 'b-medcx-0117', case: 'c-medcx-0005', phase: 'plan',
-    stem: 'Using the archived NIDCR guide, how should the extraction of tooth 30 proceed?',
-    choices: ['Proceed: the platelet count is above 50,000/mm³',
-      'Postpone it: the ANC is below 2,000/mm³',
-      'Postpone it: the platelet count is below 75,000/mm³',
-      'Proceed: the ANC is above 1,000/mm³'], answer: 2,
-    ex: 'The archived NIDCR guide postpones invasive dental care during chemotherapy when platelets are under 75,000/mm³ or the ANC is under 1,000/mm³, and the oncologist is consulted. His platelets are 68,000/mm³, below that line, while his ANC of 1,200/mm³ is above it. Published platelet lines vary by source, many lower than 75,000, and the ADA now sets no single number and decides with the oncology team, which is why the stem names the guide. The tempting wrong answer is to proceed because the ANC passes, overlooking the platelet count.',
-    why: ['50,000/mm³ is a line some other sources use; the archived NIDCR guide’s line is 75,000/mm³, and at 68,000/mm³ he is below it.',
-      'The guide’s ANC line is 1,000/mm³; at 1,200/mm³ his ANC alone would not postpone care.',
-      'Correct. The archived NIDCR guide postpones invasive care when platelets are under 75,000/mm³, and his count is 68,000/mm³.',
-      'His ANC of 1,200/mm³ is above the guide’s 1,000/mm³ line, but his platelet count still calls for postponement.'],
-    cue: 'Archived NIDCR guide: postpone invasive care at platelets under 75,000/mm³ or ANC under 1,000/mm³; other sources differ.',
-    refs: ['CH-2', 'CH-7'], cc: 'CC8', fk: 'FK6', cog: 3, diff: 2,
-    concept: 'cancer-treatment-blood-counts', sec: 'medcx-cancer-mronj',
-    hy: 'Numeric blood-count cutoffs differ by source, so source attribution is essential.' },
+    concept: 'antiplatelet-and-coronary-stent', sec: 'medcx-bleeding',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0118', case: 'c-medcx-0005', phase: 'plan',
     stem: 'His counts in the box come from today’s blood draw. Under the archived NIDCR guide, how recent must blood work be before oral surgery during chemotherapy?',
@@ -226,7 +206,8 @@ const items = [
     cue: 'Archived NIDCR guide: blood work within 24 hours before invasive care during chemotherapy.',
     refs: ['CH-2'], cc: 'CC8', fk: 'FK6', cog: 1, diff: 1,
     concept: 'cancer-treatment-blood-counts', sec: 'medcx-cancer-mronj',
-    hy: 'Numeric blood-count cutoffs differ by source, so source attribution is essential.' },
+    hy: 'Numeric blood-count cutoffs differ by source, so source attribution is essential.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0119', case: 'c-medcx-0005', phase: 'plan',
     stem: 'Which analgesic plan after the extraction best fits his kidney disease?',
@@ -241,7 +222,8 @@ const items = [
       'Adding ibuprofen brings back the NSAID kidney risk that acetaminophen alone avoids.'],
     cue: 'In CKD, avoid routine NSAIDs, even at low doses or paired with acetaminophen; acetaminophen alone is the alternative.',
     refs: ['CKD-2', 'CKD-3'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
-    concept: 'ckd-medication-and-analgesic-choice', sec: 'medcx-kidney-liver-endocrine' },
+    concept: 'ckd-medication-and-analgesic-choice', sec: 'medcx-kidney-liver-endocrine',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0120', case: 'c-medcx-0006', phase: 'plan',
     stem: 'She has asthma, and aspirin has caused her wheezing before. Which interpretation of today’s episode is best?',
@@ -256,7 +238,8 @@ const items = [
       'Correct. Bronchospasm with laryngeal swelling is anaphylaxis, not asthma, and the hives and low blood pressure confirm a systemic reaction.'],
     cue: 'Wheezing plus airway swelling, hives or hypotension: anaphylaxis, not asthma.',
     refs: ['RES-1', 'RES-3', 'RES-9'], cc: 'CC9', fk: 'FK5', cog: 3, diff: 2,
-    concept: 'asthma-control-and-appointment', sec: 'medcx-asthma-copd' },
+    concept: 'asthma-control-and-appointment', sec: 'medcx-asthma-copd',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0121', case: 'c-medcx-0006', phase: 'tx',
     stem: 'While the team prepares to treat her, she takes 2 puffs of her own albuterol inhaler. Which statement about albuterol in this episode is best?',
@@ -272,7 +255,8 @@ const items = [
     cue: 'Albuterol relieves bronchospasm; it does not treat airway swelling or hypotension.',
     refs: ['RES-7', 'RES-8', 'RES-9'], cc: 'CC9', fk: 'FK6', cog: 2, diff: 2,
     concept: 'acute-asthma-rescue', sec: 'medcx-asthma-copd',
-    hy: 'Distinguishing a controller from albuterol rescue treatment can change an emergency response.' },
+    hy: 'Distinguishing a controller from albuterol rescue treatment can change an emergency response.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0122', case: 'c-medcx-0006', phase: 'tx',
     stem: 'Which medicine, dose and route should she receive first for this reaction?',
@@ -288,7 +272,8 @@ const items = [
     cue: 'Anaphylaxis: epinephrine IM in the thigh, 0.3 mg at 30 kg or more, 0.15 mg at 15 to 30 kg.',
     refs: ['EM-1', 'RES-9', 'RES-8'], cc: 'CC1', fk: 'FK8', cog: 2, diff: 2,
     concept: 'anaphylaxis-epinephrine-and-escalation', sec: 'medcx-emergencies',
-    hy: 'Early intramuscular epinephrine and EMS activation take priority over antihistamines.' },
+    hy: 'Early intramuscular epinephrine and EMS activation take priority over antihistamines.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0123', case: 'c-medcx-0006', phase: 'tx',
     stem: 'Fifteen minutes after the injection, her wheezing has eased, her blood pressure is 110/70 mm Hg and the hives persist. EMS is on the way. What role does injectable diphenhydramine have now?',
@@ -304,7 +289,8 @@ const items = [
     cue: 'Diphenhydramine is an adjunct after epinephrine, once the acute symptoms are controlled.',
     refs: ['EM-1', 'EM-9'], cc: 'CC1', fk: 'FK8', cog: 3, diff: 2,
     concept: 'anaphylaxis-epinephrine-and-escalation', sec: 'medcx-emergencies',
-    hy: 'Early intramuscular epinephrine and EMS activation take priority over antihistamines.' },
+    hy: 'Early intramuscular epinephrine and EMS activation take priority over antihistamines.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0124', case: 'c-medcx-0007', phase: 'plan',
     stem: 'When should the uncomplicated restorative treatment be provided?',
@@ -317,7 +303,8 @@ const items = [
       'Routine restorative care does not require obstetric clearance in every uncomplicated pregnancy.'],
     cue: 'Pregnancy alone does not delay needed dental care or local anesthesia.',
     refs: ['PG-1', 'PG-4'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
-    concept: 'pregnancy-dental-care-and-medications', sec: 'medcx-pregnancy' },
+    concept: 'pregnancy-dental-care-and-medications', sec: 'medcx-pregnancy',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0125', case: 'c-medcx-0007', phase: 'plan',
     stem: 'What infection-control approach is appropriate for her chronic hepatitis B?',
@@ -332,7 +319,8 @@ const items = [
       'Contact precautions are added isolation measures; hepatitis B needs only standard precautions.'],
     cue: 'Hepatitis B: standard precautions, as for every patient; no added isolation.',
     refs: ['HEP-1'], cc: 'CC1', fk: 'FK5', cog: 2, diff: 1,
-    concept: 'infectious-disease-precautions-and-pep', sec: 'medcx-infectious' },
+    concept: 'infectious-disease-precautions-and-pep', sec: 'medcx-infectious',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
   { ...BASE, id: 'b-medcx-0126', case: 'c-medcx-0008', phase: 'plan',
     stem: 'His hematologist confirms that his sickle cell disease is stable. Which plan best fits the restoration?',
     choices: ['A short morning visit, with lidocaine and epinephrine for the injection',
@@ -346,7 +334,8 @@ const items = [
       'General anesthesia is for highly anxious patients who need extensive treatment, not a single restoration.'],
     cue: 'Stable sickle cell disease: short, low-stress morning visits and hydration; avoid prilocaine.',
     refs: ['SCD-1', 'SCD-3', 'SCD-4', 'SCD-5'], cc: 'CC8', fk: 'FK6', cog: 2, diff: 2,
-    concept: 'sickle-cell-dental-planning', sec: 'medcx-sickle-transplant' },
+    concept: 'sickle-cell-dental-planning', sec: 'medcx-sickle-transplant',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0127', case: 'c-medcx-0008', phase: 'tx',
     stem: 'During the planned local-anesthetic injection, he becomes pale and nauseated, briefly loses consciousness, and has a few arm jerks. He is unresponsive and has been placed supine in the chair. Using the ADA’s basic emergency sequence, which step comes next?',
@@ -361,7 +350,8 @@ const items = [
       'Oxygen comes later; the sequence checks circulation, airway and breathing first.'],
     cue: 'ADA office emergencies: P-C-A-B-D; after positioning, check circulation (pulse).',
     refs: ['EM-4'], cc: 'CC8', fk: 'FK6', cog: 2, diff: 2,
-    concept: 'office-emergency-sequence-and-cpr', sec: 'medcx-emergency-prep' },
+    concept: 'office-emergency-sequence-and-cpr', sec: 'medcx-emergency-prep',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0128', case: 'c-medcx-0008', phase: 'dx',
     stem: 'The episode began during the injection with pallor and nausea. His arm jerks lasted only seconds, he was awake within 30 seconds, and he had no confusion or weakness afterward. Which event best explains it?',
@@ -376,7 +366,8 @@ const items = [
       'Correct. A trigger, a warning phase of pallor and nausea, brief twitching while unconscious and a rapid, complete recovery fit vasovagal syncope.'],
     cue: 'Trigger, pallor and nausea, brief twitching and a quick, clear recovery: vasovagal syncope, not a seizure.',
     refs: ['SYN-1', 'SYN-3', 'SYN-6'], cc: 'CC1', fk: 'FK6', cog: 3, diff: 3,
-    concept: 'vasovagal-syncope-response', sec: 'medcx-emergencies' },
+    concept: 'vasovagal-syncope-response', sec: 'medcx-emergencies',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0130', case: 'c-medcx-0008', phase: 'tx',
     stem: 'A few minutes later, while resting in the chair, he suddenly cannot lift his right arm and his speech is slurred. What is the best response?',
@@ -391,7 +382,8 @@ const items = [
       'A glucose check must not delay the 911 call for sudden one-sided weakness and slurred speech.'],
     cue: 'Sudden one-sided weakness or speech trouble: stroke signs, call 911 now.',
     refs: ['EM-6'], cc: 'CC1', fk: 'FK6', cog: 3, diff: 2,
-    concept: 'stroke-recognition', sec: 'medcx-emergencies' },
+    concept: 'stroke-recognition', sec: 'medcx-emergencies',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0133', phase: 'clear',
     pbox: { patient: 'Male, 70 years old', cc: '"I am here for a cleaning." (routine visit)',
@@ -415,7 +407,8 @@ const items = [
     cue: 'Prior infective endocarditis is one of the AHA high-risk categories.',
     refs: ['IE-1', 'IE-2', 'IE-3'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
     concept: 'ie-prophylaxis-high-risk-cardiac-history', sec: 'medcx-cardio-ie',
-    hy: 'Only four defined cardiac groups qualify, making familiar implants and valve diagnoses important distractors.' },
+    hy: 'Only four defined cardiac groups qualify, making familiar implants and valve diagnoses important distractors.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0134', phase: 'clear',
     stem: 'Each of the following statements matches the AHA dental prophylaxis recommendations for an adult with a prosthetic valve EXCEPT one. Which is the EXCEPTION?',
@@ -431,7 +424,8 @@ const items = [
     cue: 'Clindamycin is no longer an AHA dental prophylaxis option.',
     refs: ['IE-5', 'IE-6', 'IE-7'], cc: 'CC1', fk: 'FK8', cog: 2, diff: 2,
     concept: 'ie-prophylaxis-regimen-and-allergy', sec: 'medcx-cardio-ie',
-    hy: 'The timing, drug choice, allergy history, and removal of clindamycin are commonly tested together.' },
+    hy: 'The timing, drug choice, allergy history, and removal of clindamycin are commonly tested together.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0135', phase: 'plan',
     pbox: { patient: 'Female, 66 years old', cc: '"I need a filling on my back tooth." (1 month)',
@@ -452,7 +446,8 @@ const items = [
     cue: 'Significant cardiovascular disease: keep total dental epinephrine near 0.04 mg.',
     refs: ['VC-1', 'VC-8', 'BP-6'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
     concept: 'cardiovascular-epinephrine-limit', sec: 'medcx-cardio-ie',
-    hy: 'The 0.04 mg teaching limit is easy to confuse with cartridge counts and another review’s observation.' },
+    hy: 'The 0.04 mg teaching limit is easy to confuse with cartridge counts and another review’s observation.',
+    checked: { on: '2026-10-14', by: 'claude checker x2, stage 4a (verify/medcx-r1)', round: 1 } },
 
   { ...BASE, id: 'b-medcx-0136', phase: 'plan',
     pbox: { patient: 'Male, 64 years old', cc: '"The tooth is sensitive when I drink cold water." (2 weeks)',
@@ -473,7 +468,8 @@ const items = [
     cue: 'At 1:100,000, two cartridges are about 0.04 mg.',
     refs: ['VC-1', 'VC-8', 'BP-6'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
     concept: 'cardiovascular-epinephrine-limit', sec: 'medcx-cardio-ie',
-    hy: 'The 0.04 mg teaching limit is easy to confuse with cartridge counts and another review’s observation.' },
+    hy: 'The 0.04 mg teaching limit is easy to confuse with cartridge counts and another review’s observation.',
+    checked: { on: '2026-10-14', by: 'claude checker x2, stage 4a (verify/medcx-r1)', round: 1 } },
 
   { ...BASE, id: 'b-medcx-0137', phase: 'plan',
     pbox: { patient: 'Male, 73 years old', cc: '"My gums bleed when I brush." (3 months)',
@@ -494,7 +490,8 @@ const items = [
       'A standard curing light is not identified as the highest-risk device.'],
     cue: 'Electrosurgery has the highest reported interference risk; piezo scalers may be safer.',
     refs: ['CD-1'], cc: 'CC8', fk: 'FK6', cog: 1, diff: 1,
-    concept: 'cardiac-device-interference', sec: 'medcx-cardio-ie' },
+    concept: 'cardiac-device-interference', sec: 'medcx-cardio-ie',
+    checked: { on: '2026-10-14', by: 'claude checker x2, stage 4a (verify/medcx-r1)', round: 1 } },
 
   { ...BASE, id: 'b-medcx-0138', phase: 'plan',
     pbox: { patient: 'Female, 75 years old', cc: '"I am due for my regular cleaning." (routine visit)',
@@ -517,7 +514,8 @@ const items = [
     cue: 'A prosthetic joint alone does not require routine antibiotics or a fixed delay.',
     refs: ['PJ-1', 'PJ-2', 'PJ-3'], cc: 'CC8', fk: 'FK6', cog: 2, diff: 2,
     concept: 'prosthetic-joint-prophylaxis', sec: 'medcx-prosthetic-joints',
-    hy: 'A joint prosthesis is easily confused with the cardiac-valve indication for IE prophylaxis.' },
+    hy: 'A joint prosthesis is easily confused with the cardiac-valve indication for IE prophylaxis.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0139', phase: 'plan',
     pbox: { patient: 'Male, 68 years old', cc: '"I am ready to have this broken tooth removed." (1 month)',
@@ -541,7 +539,8 @@ const items = [
     cue: 'Simple extraction with INR 3.0 or less: continue warfarin and control bleeding locally.',
     refs: ['AC-1'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
     concept: 'warfarin-simple-extraction', sec: 'medcx-bleeding',
-    hy: 'The INR threshold tests whether students preserve anticoagulation while managing local bleeding.' },
+    hy: 'The INR threshold tests whether students preserve anticoagulation while managing local bleeding.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0140', phase: 'plan',
     pbox: { patient: 'Female, 71 years old', cc: '"This back tooth catches when I chew." (2 weeks)',
@@ -565,7 +564,8 @@ const items = [
     cue: 'Warfarin: extract without stopping at INR 3.5 or less; above it, consult the prescriber first.',
     refs: ['AC-1', 'AC-5'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
     concept: 'warfarin-simple-extraction', sec: 'medcx-bleeding',
-    hy: 'The INR threshold tests whether students preserve anticoagulation while managing local bleeding.' },
+    hy: 'The INR threshold tests whether students preserve anticoagulation while managing local bleeding.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0142', phase: 'plan',
     pbox: { patient: 'Male, 32 years old', cc: '"I need a lower molar removed." (3 weeks)',
@@ -587,7 +587,8 @@ const items = [
       'Buccal infiltration and intraligamentary anesthesia are lower-risk alternatives.'],
     cue: 'Hemophilia plus a deep block: coordinate hemostasis with hematology first.',
     refs: ['BLD-1', 'BLD-2', 'BLD-3'], cc: 'CC8', fk: 'FK6', cog: 2, diff: 2,
-    concept: 'hemophilia-dental-procedure-planning', sec: 'medcx-bleeding' },
+    concept: 'hemophilia-dental-procedure-planning', sec: 'medcx-bleeding',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0143', phase: 'plan',
     pbox: { patient: 'Female, 28 years old', cc: '"My dentist wants to check a small sore spot on my gum." (3 weeks)',
@@ -609,7 +610,8 @@ const items = [
       'Factor concentrate plus tranexamic acid is the other general option for minor procedures; her subgroup is suggested tranexamic acid alone.'],
     cue: 'Type 1 VWD, baseline VWF above 0.30, mild bleeding, minor mucosal procedure: tranexamic acid alone.',
     refs: ['BLD-10', 'BLD-11'], cc: 'CC8', fk: 'FK6', cog: 3, diff: 3,
-    concept: 'von-willebrand-minor-procedure-plan', sec: 'medcx-bleeding' },
+    concept: 'von-willebrand-minor-procedure-plan', sec: 'medcx-bleeding',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0144', phase: 'tx',
     pbox: { patient: 'Female, 53 years old', cc: '"I feel shaky and suddenly very hungry." (during a dental visit)',
@@ -632,7 +634,8 @@ const items = [
     cue: 'Hypoglycemia, awake: 15 to 20 g fast carbohydrate, recheck in 15 minutes, repeat until above 70.',
     refs: ['DM-4'], cc: 'CC9', fk: 'FK6', cog: 2, diff: 2,
     concept: 'conscious-hypoglycemia-15-15', sec: 'medcx-diabetes',
-    hy: 'Recognizing glucose below 70 and choosing oral carbohydrate is a frequent chairside decision.' },
+    hy: 'Recognizing glucose below 70 and choosing oral carbohydrate is a frequent chairside decision.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0145', phase: 'prev',
     pbox: { patient: 'Male, 58 years old', cc: '"My gums bleed when I brush." (6 months)',
@@ -654,7 +657,8 @@ const items = [
       'The cited A1C reductions after scaling and root planing are in type 2 diabetes, which he has.'],
     cue: 'Diabetes and periodontitis affect each other in both directions; periodontal therapy lowers A1C.',
     refs: ['DM-7'], cc: 'CC9', fk: 'FK5', cog: 1, diff: 1,
-    concept: 'diabetes-periodontal-relationship', sec: 'medcx-diabetes' },
+    concept: 'diabetes-periodontal-relationship', sec: 'medcx-diabetes',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0146', phase: 'tx',
     stem: 'Each of the following reflects an appropriate first step for acute asthma bronchospasm in the dental chair EXCEPT one. Which is the EXCEPTION?',
@@ -670,7 +674,8 @@ const items = [
     cue: 'Albuterol is the rescue medicine; fluticasone is a controller.',
     refs: ['RES-7', 'RES-8', 'EM-8'], cc: 'CC9', fk: 'FK6', cog: 2, diff: 2,
     concept: 'acute-asthma-rescue', sec: 'medcx-asthma-copd',
-    hy: 'Distinguishing a controller from albuterol rescue treatment can change an emergency response.' },
+    hy: 'Distinguishing a controller from albuterol rescue treatment can change an emergency response.',
+    checked: { on: '2026-10-14', by: 'claude checker x2, stage 4a (verify/medcx-r1)', round: 1 } },
 
   { ...BASE, id: 'b-medcx-0147', phase: 'tx',
     pbox: { patient: 'Female, 69 years old', cc: '"I am more short of breath than usual." (today)',
@@ -689,7 +694,8 @@ const items = [
       'Oxygen is titrated to a target; it should not be withheld from a hypoxemic patient.'],
     cue: 'BTS: 88–92% initially for hypercapnia risk; titrate rather than withhold oxygen.',
     refs: ['RES-14', 'RES-15', 'RES-16'], cc: 'CC9', fk: 'FK6', cog: 2, diff: 2,
-    concept: 'copd-oxygen-titration', sec: 'medcx-asthma-copd' },
+    concept: 'copd-oxygen-titration', sec: 'medcx-asthma-copd',
+    checked: { on: '2026-10-14', by: 'claude checker x2, stage 4a (verify/medcx-r1)', round: 1 } },
 
   { ...BASE, id: 'b-medcx-0149', phase: 'plan',
     pbox: { patient: 'Female, 48 years old', cc: '"I need a small filling, and I take prednisone." (2 weeks)',
@@ -712,7 +718,8 @@ const items = [
     cue: 'Endocrine Society risk: oral glucocorticoid above physiologic dose for at least 3–4 weeks.',
     refs: ['END-10'], cc: 'CC8', fk: 'FK6', cog: 2, diff: 2,
     concept: 'adrenal-stress-dose-local-anesthesia', sec: 'medcx-kidney-liver-endocrine',
-    hy: 'The Endocrine Society classifies local-anesthetic dental care as minor stress and gives a specific coordinated plan.' },
+    hy: 'The Endocrine Society classifies local-anesthetic dental care as minor stress and gives a specific coordinated plan.',
+    checked: { on: '2026-10-14', by: 'claude checker x2, stage 4a (verify/medcx-r1)', round: 1 } },
 
   { ...BASE, id: 'b-medcx-0150', phase: 'plan',
     pbox: { patient: 'Male, 51 years old', cc: '"I need a filling before my work trip." (1 week)',
@@ -733,7 +740,8 @@ const items = [
     cue: 'On prednisone under 10 mg: raise to 10 mg one hour before local-anesthetic care.',
     refs: ['END-11'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
     concept: 'adrenal-stress-dose-local-anesthesia', sec: 'medcx-kidney-liver-endocrine',
-    hy: 'The Endocrine Society classifies local-anesthetic dental care as minor stress and gives a specific coordinated plan.' },
+    hy: 'The Endocrine Society classifies local-anesthetic dental care as minor stress and gives a specific coordinated plan.',
+    checked: { on: '2026-10-14', by: 'claude checker x2, stage 4a (verify/medcx-r1)', round: 1 } },
 
   { ...BASE, id: 'b-medcx-0151', phase: 'dx',
     pbox: { patient: 'Female, 68 years old', cc: '"There is a rough spot on my lower gum." (10 weeks)',
@@ -755,7 +763,8 @@ const items = [
       'Stage 2 adds infection or inflammation and symptoms.'],
     cue: 'Exposed bone without infection or symptoms is stage 1.',
     refs: ['MR-1', 'MR-2', 'ORN-1'], cc: 'CC1', fk: 'FK6', cog: 2, diff: 2,
-    concept: 'mronj-definition-and-staging', sec: 'medcx-cancer-mronj' },
+    concept: 'mronj-definition-and-staging', sec: 'medcx-cancer-mronj',
+    checked: { on: '2026-10-14', by: 'claude checker x2, stage 4a (verify/medcx-r1)', round: 1 } },
 
   { ...BASE, id: 'b-medcx-0153', phase: 'prev',
     pbox: { patient: 'Female, 52 years old', cc: '"My mouth is sore after treatment." (4 days)',
@@ -775,7 +784,8 @@ const items = [
       'Correct. Chlorhexidine is not recommended to prevent oral mucositis.'],
     cue: 'Mucositis prevention: bland rinses and oral care; chlorhexidine is not a preventive rinse.',
     refs: ['CH-13', 'CH-14'], cc: 'CC1', fk: 'FK5', cog: 1, diff: 2,
-    concept: 'cancer-oral-care-and-mucositis', sec: 'medcx-cancer-mronj' },
+    concept: 'cancer-oral-care-and-mucositis', sec: 'medcx-cancer-mronj',
+    checked: { on: '2026-10-14', by: 'claude checker x2, stage 4a (verify/medcx-r1)', round: 1 } },
 
   { ...BASE, id: 'b-medcx-0154', phase: 'plan',
     pbox: { patient: 'Male, 65 years old', cc: '"A lower tooth broke and is catching my tongue." (1 week)',
@@ -797,7 +807,8 @@ const items = [
       'Correct. Newer evidence does not support prophylactic hyperbaric oxygen as standard care before an extraction; selective use may be considered.'],
     cue: 'Irradiated bone: check the site dose, keep the extraction conservative, daily fluoride; HBO is not standard.',
     refs: ['ORN-2', 'ORN-3', 'ORN-5', 'ORN-9'], cc: 'CC8', fk: 'FK6', cog: 2, diff: 2,
-    concept: 'radiation-and-orn-prevention', sec: 'medcx-cancer-mronj' },
+    concept: 'radiation-and-orn-prevention', sec: 'medcx-cancer-mronj',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0156', phase: 'plan',
     pbox: { patient: 'Female, 35 years old', cc: '"The needle punctured my glove and finger." (6 hours ago)',
@@ -819,7 +830,8 @@ const items = [
       'Waiting for symptoms delays PEP far past the 72-hour window.'],
     cue: 'Occupational HIV exposure: start PEP as soon as possible, within 72 hours.',
     refs: ['HIV-3'], cc: 'CC1', fk: 'FK5', cog: 2, diff: 2,
-    concept: 'infectious-disease-precautions-and-pep', sec: 'medcx-infectious' },
+    concept: 'infectious-disease-precautions-and-pep', sec: 'medcx-infectious',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0157', phase: 'plan',
     pbox: { patient: 'Male, 16 years old', cc: '"I am here for a cleaning and filling." (routine visit)',
@@ -842,7 +854,8 @@ const items = [
       'A 12-month interval is not the AAPD timing for this solid-organ transplant.'],
     cue: 'AAPD pediatric guidance: elective care is best tolerated at least 3 months after solid-organ transplant.',
     refs: ['TX-1', 'TX-2'], cc: 'CC8', fk: 'FK6', cog: 2, diff: 2,
-    concept: 'transplant-dental-timing-and-prophylaxis', sec: 'medcx-sickle-transplant' },
+    concept: 'transplant-dental-timing-and-prophylaxis', sec: 'medcx-sickle-transplant',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0158', phase: 'plan',
     pbox: { patient: 'Female, 49 years old', cc: '"I need an antibiotic for this tooth infection." (2 days)',
@@ -864,7 +877,8 @@ const items = [
       'Separating the doses by a few hours does not remove the metabolic interaction.'],
     cue: 'Clarithromycin can raise tacrolimus; coordinate antimicrobial choices and monitoring.',
     refs: ['TX-5'], cc: 'CC8', fk: 'FK6', cog: 2, diff: 2,
-    concept: 'transplant-drug-interactions', sec: 'medcx-sickle-transplant' },
+    concept: 'transplant-drug-interactions', sec: 'medcx-sickle-transplant',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0159', phase: 'tx',
     pbox: { patient: 'Female, 7 years old, 22 kg',
@@ -887,7 +901,8 @@ const items = [
     cue: 'Auto-injector: 15–30 kg gets 0.15 mg IM in the thigh.',
     refs: ['EM-1', 'EM-9', 'RES-9'], cc: 'CC1', fk: 'FK8', cog: 2, diff: 2,
     concept: 'anaphylaxis-epinephrine-and-escalation', sec: 'medcx-emergencies',
-    hy: 'Early intramuscular epinephrine and EMS activation take priority over antihistamines.' },
+    hy: 'Early intramuscular epinephrine and EMS activation take priority over antihistamines.',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0160', phase: 'tx',
     pbox: { patient: 'Male, 60 years old', cc: '"I have pressure in my chest that is not easing." (15 minutes)',
@@ -909,7 +924,8 @@ const items = [
       'Doubling a dose is not the listed nitroglycerin regimen.'],
     cue: 'Pain after three nitroglycerin tablets in 15 minutes: call 911 and activate EMS.',
     refs: ['EM-2', 'EM-10'], cc: 'CC1', fk: 'FK8', cog: 2, diff: 2,
-    concept: 'angina-nitroglycerin-and-ems', sec: 'medcx-emergencies' },
+    concept: 'angina-nitroglycerin-and-ems', sec: 'medcx-emergencies',
+    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   // Benchmark items (docs/boards/bench/items.js, verified in 2026-10), moved here by T-20 with their ids and checked records.
   { ...BASE, id: 'b-medcx-0001', phase: 'dx',
@@ -962,7 +978,7 @@ const items = [
     cue: '160-180 / 100-109 with pain: treat the emergency, cuff every 10-15 minutes.',
     refs: ['BP-3', 'EM-2'], cc: 'CC8', cc2: ['CC16'], fk: 'FK6', fk2: ['FK8'], cog: 3, diff: 3,
     concept: 'bp-emergency-care-threshold', sec: 'medcx-vitals-bp',
-    added: '2026-10-11', checked: null },
+    added: '2026-10-11', checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { ...BASE, id: 'b-medcx-0003', phase: 'plan',
     pbox: { patient: 'Male, 69 years old', cc: '"These two broken teeth on the bottom need to come out." (3 months)',
@@ -1104,8 +1120,8 @@ const cases = [
       findings: ['Blood pressure 166/96 mm Hg on repeat measurement',
         'Tooth 19 has extensive caries, is asymptomatic, and is planned for extraction',
         'No fever or facial swelling'] },
-    stim: [], items: ['b-medcx-0101', 'b-medcx-0102', 'b-medcx-0104'],
-    beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-medcx-0101', 'b-medcx-0104'],
+    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { id: 'c-medcx-0002', units: ['medcx'],
     box: { patient: 'Male, 67 years old',
@@ -1118,7 +1134,7 @@ const cases = [
         'Initially awake, answers questions, and can swallow',
         'Pulse 104/min; breathing unlabored; weight 86 kg'] },
     stim: [], items: ['b-medcx-0105', 'b-medcx-0106', 'b-medcx-0107', 'b-medcx-0108'],
-    beats: {}, added: ADDED, checked: null },
+    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { id: 'c-medcx-0003', units: ['medcx'],
     box: { patient: 'Male, 72 years old',
@@ -1131,7 +1147,7 @@ const cases = [
         'No oral pain or acute infection',
         'Patient reports comfortable walking and climbing one flight of stairs'] },
     stim: [], items: ['b-medcx-0109', 'b-medcx-0111', 'b-medcx-0112'],
-    beats: {}, added: ADDED, checked: null },
+    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { id: 'c-medcx-0004', units: ['medcx'],
     box: { patient: 'Female, 63 years old',
@@ -1144,7 +1160,7 @@ const cases = [
         'Blood pressure 132/78 mm Hg',
         'No active oral bleeding or infection'] },
     stim: [], items: ['b-medcx-0113', 'b-medcx-0114', 'b-medcx-0115'],
-    beats: {}, added: ADDED, checked: null },
+    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { id: 'c-medcx-0005', units: ['medcx'],
     box: { patient: 'Male, 59 years old',
@@ -1156,8 +1172,8 @@ const cases = [
       findings: ['Platelets 68,000/mm³ and ANC 1,200/mm³ from today’s blood draw',
         'Tooth 30 has a nonrestorable crown and periapical radiolucency',
         'Temperature 37.1°C'] },
-    stim: [], items: ['b-medcx-0117', 'b-medcx-0118', 'b-medcx-0119'],
-    beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-medcx-0118', 'b-medcx-0119'],
+    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { id: 'c-medcx-0006', units: ['medcx'],
     box: { patient: 'Female, 34 years old',
@@ -1170,7 +1186,7 @@ const cases = [
         'Voice is hoarse with visible lip swelling',
         'Blood pressure 88/54 mm Hg; weight 64 kg'] },
     stim: [], items: ['b-medcx-0120', 'b-medcx-0121', 'b-medcx-0122', 'b-medcx-0123'],
-    beats: {}, added: ADDED, checked: null },
+    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { id: 'c-medcx-0007', units: ['medcx'],
     box: { patient: 'Female, 29 years old, 24 weeks pregnant',
@@ -1182,7 +1198,7 @@ const cases = [
       findings: ['Blood pressure 116/72 mm Hg',
         'Broken restoration on tooth 12; no swelling or fever'] },
     stim: [], items: ['b-medcx-0124', 'b-medcx-0125'],
-    beats: {}, added: ADDED, checked: null },
+    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
   { id: 'c-medcx-0008', units: ['medcx'],
     box: { patient: 'Male, 27 years old',
@@ -1194,7 +1210,7 @@ const cases = [
       findings: ['Tooth 19 has a fractured restoration; no acute infection',
         'A local-anesthetic injection is planned for the restoration'] },
     stim: [], items: ['b-medcx-0126', 'b-medcx-0127', 'b-medcx-0128', 'b-medcx-0130'],
-    beats: {}, added: ADDED, checked: null }
+    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } }
 ];
 
 module.exports = { items, cases };

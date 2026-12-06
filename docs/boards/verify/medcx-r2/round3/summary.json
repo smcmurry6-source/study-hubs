@@ -1,0 +1,405 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0117",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The item keys a cutoff (platelets under 75,000/mm3) taken from a document the item itself calls archived, and the explanation admits the ADA now sets no single number. The B why line also admits that 50,000/mm3, the line most current dental texts and board-prep sources teach, is used by 'some other sources'. So under the 50,000 line B would be right, and only the phrase 'archived NIDCR guide' in the stem makes D the key. A student who learned the more common line is marked wrong for current knowledge, and the item teaches recall of one superseded source's number rather than what a general dentist does today, which is to consult the oncology team about counts, timing and platelet support. That option is missing.",
+          "suggestion": "Make the item hold under every source: set the platelets at a value below all published lines (e.g., 40,000/mm3) so that postponing is right whichever source is used, and drop 'archived NIDCR guide' from the stem. Or rebuild it around the current ADA position, keyed 'Postpone and coordinate timing (and platelet support) with the oncology team', with distractors such as 'Extract today because the ANC is above 1,000/mm3'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Tooth 30 is symptomatic with a periapical lesion in a patient on myelosuppressive chemotherapy, so it is an infection source. 'Postpone it' with nothing about managing the acute problem (oncology consult, pain and infection control, extracting when counts recover) is a thin answer for this clinical picture.",
+          "suggestion": "Word the key as 'Postpone it and consult the oncologist: the platelet count is below 75,000/mm3' (or the rebuilt key above), and say in the explanation that the infected tooth is managed with the oncology team in the meantime."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks 'how should the extraction ... proceed?' while two options answer 'Postpone it', which is awkward.",
+          "suggestion": "Ask 'What should be done about extracting tooth 30 today?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0118",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "current",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The first sentence of the stem ('His counts in the box come from today's blood draw') plays no part in a pure recall question, and the box also stresses 'today's blood draw'. Both point at the shortest window, so a student who knows nothing about the guide picks A, 'Within 24 hours', because it matches 'today'. The item also only tests whether today's draw falls inside the window, which the stem has already settled.",
+          "suggestion": "Turn it into an application item: give a box count drawn 3 days ago and ask what the guide calls for before the extraction (key: new counts within 24 hours of the procedure; distractors: proceed on the 3-day-old counts, repeat within 7 days, no counts needed if he is asymptomatic). Or delete the first stem sentence and keep the item as plain recall."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "This is another number recalled from an archived guide, at cognitive level 1. The 24-hour timing is less disputed than the platelet line in R01, but the item still rests on a document the site calls archived.",
+          "suggestion": "Pair the 24-hour rule with the current ADA advice to consult the oncology team about current hematologic status, in the explanation or the memory cue."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The source says blood work '24 hours before oral surgery'; the item says 'within 24 hours'. This is close but not the same.",
+          "suggestion": "Keep 'within 24 hours' and quote the guide's wording in the explanation, or change the option to 'In the 24 hours before the procedure'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "At an eGFR of 38 (G3b), older KDIGO guidance advised against NSAIDs mainly for prolonged use at GFR under 60 and avoided them outright under 30, so a student could defend a 3-day low-dose ibuprofen course (B). The key is still the best answer, and the box gives a second reason against every NSAID option that the explanation never uses: platelets of 68,000/mm3 during chemotherapy (NSAIDs impair platelet function and raise GI bleeding risk).",
+          "suggestion": "Add one sentence to the explanation and to the B and D why lines: his thrombocytopenia during chemotherapy is a further reason to avoid NSAIDs."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three of the four options contain an NSAID and only the key does not, so the odd one out is visible. This is acceptable here because knowing that NSAIDs are nephrotoxic is the content being tested.",
+          "suggestion": "Optionally replace one NSAID distractor with a non-NSAID that is also wrong for him (e.g., 'Acetaminophen with hydrocodone around the clock for 7 days')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "172 systolic and 98 diastolic are each stage 2, so the 'use the more severe component' rule in the explanation and memory cue is never actually tested.",
+          "suggestion": "If the item is meant to test that rule, use values that disagree (e.g., 136/94 mm Hg, which is stage 2 only by its diastolic value), or drop the rule from the memory cue."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The 2025 AHA/ACC hypertension guideline replaced the 2017 one. It keeps the same categories but uses 'severe hypertension' rather than 'hypertensive crisis' for readings above 180 and/or 120. The key is unaffected.",
+          "suggestion": "Add a note to the explanation that the 2025 update keeps these categories."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says 'gingival, periapical or mucosal manipulation'; the AHA wording is manipulation of gingiva or the periapical region, or perforation of the oral mucosa.",
+          "suggestion": "Change the cue to 'gingival or periapical manipulation, or mucosal perforation'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0112",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box gives a confirmed 172/98 mm Hg. Under the ADA guide the site teaches in R08, that means no elective care, and a routine cleaning is elective. This item (and R05) assume the cleaning goes ahead, which may confuse a student who has just learned the 160/100 rule. None of the options offers to postpone, so the key is still clear.",
+          "suggestion": "Either lower the case BP below 160/100 for this set (R04 still works with, e.g., 152/94, stage 2), or add a line saying the physician's written guidance covers today's reading."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The A and B why lines rest on the ASA III example 'history (>3 months) of MI, CVA, TIA or CAD/stents', but the quote printed under ASA-3 stops at 'moderate reduction in ejection fraction' and doesn't contain it. The fact is true, but the evidence shown doesn't support those two lines.",
+          "suggestion": "Add the ASA Table A1 quote for the more-than-3-months history example to ASA-3."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says 'Reports no limitation in routine daily activities', while the ASA III definition is severe systemic disease with substantive functional limitation. The stem settles this by giving the physician's ASA III, and poorly controlled hypertension is a listed ASA III example, but the box reads slightly against it.",
+          "suggestion": "Leave as is, or add a phrase to the explanation saying she is ASA III for poorly controlled hypertension (166/96 mm Hg)."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Matching one event against a 3-month window is closer to cognitive level 2 than 3.",
+          "suggestion": "Retag as cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0102",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The cardiologist's letter, added to the stem, covers her reading (170/100 against 166/96). A student who knows nothing about the ADA guide simply follows the cardiologist and picks A. Only a student who knows the 160/100 rule but not its written-guidance exception is drawn to B, so the item rewards ignorance as much as knowledge and cannot tell the two apart.",
+          "suggestion": "Make the letter not cover the reading, so the student has to know both the rule and the limit of the exception: e.g., letter 'up to 160/100' with today's confirmed 166/96, keyed B (no elective extraction, refer). Or keep this version and add a fourth option that tempts the naive reader, such as 'Proceed, since the ADA guide allows elective care up to 180/110 mm Hg'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Proceed with the scheduled extraction today' doesn't mention that she needs endocarditis prophylaxis first (transcatheter aortic valve). R09 covers that, but the key as written could read as an unconditioned go-ahead.",
+          "suggestion": "Leave as is, or say in the explanation that she proceeds after her amoxicillin dose (R09)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Fits her history' is vague: cephalexin and azithromycin are also drugs on the AHA list, just for a patient with a penicillin allergy. The 'no medication allergies' line in the box decides it, but the stem should ask for the recommended choice.",
+          "suggestion": "Change the stem to '...which oral drug does the AHA recommend for her...' and consider adding the dose to the key ('Amoxicillin 2 g') so the item teaches the full regimen."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Within the case set, 'before the extraction' assumes the extraction goes ahead, which mildly cues R08's key (proceed). The cue is weak, because prophylaxis would apply whenever the extraction is done.",
+          "suggestion": "Change the stem to 'before a dental extraction' or 'before the extraction, whenever it is done'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'C. difficile' is not italicized in the A why line.",
+          "suggestion": "Italicize the organism name if the renderer supports it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0126",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "distractor",
+        "citation",
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The key includes epinephrine, but nothing in the explanation or D's why line says why a vasoconstrictor is acceptable in sickle cell disease. Some texts still teach 'avoid vasoconstrictors in sickle cell disease' (SCD-5 flags this older teaching). A student taught that rule will reject D and may pick B, which reads as the vasoconstrictor-free option. The explanation names the trap as 'not knowing the methemoglobinemia risk' and never corrects the more likely misconception.",
+          "suggestion": "Add to the explanation and D's why line: 'Epinephrine 1:100,000 in usual dental amounts is considered safe in stable sickle cell disease; the older advice to avoid vasoconstrictors is not supported.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the longest and most specific option. A, B and D all begin 'A short morning visit', so only C tests the appointment plan, and the item comes down to prilocaine versus lidocaine with epinephrine. B also doesn't say whether the prilocaine is plain or contains epinephrine.",
+          "suggestion": "Make B parallel to D so that only the agent differs: 'A short morning visit, with prilocaine and epinephrine for the injection'. That matches D's length and separates the methemoglobinemia point from the epinephrine question."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A's why line only says that general anesthesia is for highly anxious patients needing extensive treatment. It leaves out that general anesthesia itself carries crisis risks in sickle cell disease (hypoxia, dehydration from fasting, acidosis), which is the stronger reason to reject it.",
+          "suggestion": "Add: 'and general anesthesia brings its own crisis risks (hypoxia, dehydration, acidosis).'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The prilocaine caution comes from AAPD pediatric guidance, and the lidocaine-with-epinephrine preference comes from a single expert-validation study. The patient is a 27-year-old adult.",
+          "suggestion": "Cite an adult dental-management source for the prilocaine caution, or say in the explanation that it is applied from the pediatric guidance."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'A local-anesthetic injection is planned for the restoration' is a plan, not a finding. The box also has no vital signs (blood pressure, pulse), which an epinephrine decision normally rests on.",
+          "suggestion": "Add BP and pulse to Current Findings, and move the planned injection into the R01/R02 stems."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The deciding knowledge is prilocaine's methemoglobinemia risk, which is pharmacology, but the item is tagged FK6 (disease-specific pathology).",
+          "suggestion": "Consider FK8 (pharmacology), or tag both FK6 and FK8."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0127",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Current AHA BLS (2020, carried forward in 2025) has the provider check breathing and the pulse at the same time, within 10 seconds. A BLS-trained student could defend B as part of the same step. The key holds only because the stem anchors to the ADA's P-C-A-B-D order, and the explanation teaches a strictly serial order without saying so.",
+          "suggestion": "Add one sentence to the explanation: 'In BLS the pulse and breathing checks are done together, within 10 seconds; P-C-A-B-D is the order the ADA sequence lists.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says he 'briefly loses consciousness' but also that he 'is unresponsive' at the decision point. How long he will be out isn't known yet, and 'briefly' hints at syncope before R03 asks for the diagnosis.",
+          "suggestion": "Change to 'loses consciousness' and drop 'briefly'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Recalling the order of a named acronym is cognitive level 1, not 2. FK6 (disease-specific pathology) fits an emergency-sequence item poorly.",
+          "suggestion": "Tag cognitive level 1, and review the FK tag."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0128",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Clue words rule out two distractors outright: 'no weakness' in the stem rules out stroke (D), and 'No diabetes' in the box rules out hypoglycemia (C). The why lines just restate those clues. That leaves only the seizure (B) as a real competitor, so difficulty 3 and cognitive level 3 overstate a fairly easy item.",
+          "suggestion": "Tag difficulty 2. Optionally drop 'or weakness', so the student has to reason that a stroke does not present with a prodrome and full recovery in 30 seconds."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Case set: R04 then describes new focal deficits a few minutes later. A student who goes back to R03 may second-guess the key. The key still stands on what R03 gives, but see R04.",
+          "suggestion": "Handle it in R04's explanation (see R04)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0130",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation never connects the deficit to the box's central finding, sickle cell disease, which is the main reason a 27-year-old would have a stroke (SCD is a leading cause of stroke in young people). The set also keys vasovagal syncope in R03 and then presents a stroke minutes later, yet nothing tells the student that the earlier episode should not be written off. This misses the case's integrative teaching point and invites anchoring.",
+          "suggestion": "Add: 'Sickle cell disease greatly raises stroke risk, even in young adults. Tell EMS about the earlier episode and the time the new signs began (the T in B.E. F.A.S.T.); don't assume the earlier event was only a faint.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D's why line is right that a glucose check must not delay the call. But a fingerstick glucose is a reasonable step after calling, because hypoglycemia is a stroke mimic, and the why line reads as if checking glucose were wrong in itself.",
+          "suggestion": "Change D's why line to: 'Call 911 first; a glucose check can be done while waiting for EMS, not before deciding to call.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A management action (phase tx) is tagged CC1, which is about interpreting patient information, and R02's emergency item is tagged CC8, so the tags are inconsistent. A recognize-and-call item is cognitive level 2, not 3.",
+          "suggestion": "Use the medical-emergency management clinical content area, consistently across R02 to R04, and tag cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
