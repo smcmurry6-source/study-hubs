@@ -1018,7 +1018,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "A conventional inferior alveolar nerve block places the needle near the mandibular foramen, where the inferior alveolar nerve lies before it enters the foramen. The review names the coronoid notch and the pterygomandibular raphe as the most important clinical landmarks.",
-   "conditions": "Anatomic variation affects the foramen and block success; the review reports a 15-20% failure rate for this block (line 15) and does not guarantee complete anesthesia for every mandibular tooth. The territory of the block is not sourced here; do not key it from this record.",
+   "conditions": "Anatomic variation affects the foramen and block success; the review reports a 15-20% failure rate for this block and does not guarantee complete anesthesia for every mandibular tooth. The territory of the block is not sourced here; do not key it from this record.",
    "cites": [
     {
      "src": "ianb-review",
@@ -1043,7 +1043,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "For extraction of lower posterior teeth, an inferior alveolar block alone may not anesthetize all required soft tissues; the lingual and long buccal nerves may also need anesthesia.",
-   "conditions": "This statement is for extraction of lower posterior teeth and does not say every procedure needs a separate injection to each nerve. The same review says a direct IANB usually also reaches the lingual nerve (swinging the barrel toward the midline) and the nerve to mylohyoid; the long buccal nerve is the one usually needing its own injection. Do not key that an IANB never anesthetizes the lingual nerve.",
+   "conditions": "This statement is for extraction of lower posterior teeth and does not say every procedure needs a separate injection to each nerve. The same review says a direct IANB anesthetizes the inferior alveolar nerve, the lingual nerve and the nerve to mylohyoid in most cases, and that a buccal injection or infiltration is given after the block to anesthetize the long buccal nerve. Do not key that an IANB never anesthetizes the lingual nerve.",
    "cites": [
     {
      "src": "mandibular-block-review",
@@ -1129,7 +1129,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "An infraorbital nerve block targets the infraorbital nerve where it exits the maxillary bone just below the pupil; the review lists the cheek, nasal sidewall, part of the nasal tip, half of the upper lip, and vestibular mucosa related to the upper teeth as the areas anesthetized.",
-   "conditions": "The source is a 2017 review of regional anesthesia for maxillofacial surgery in developing countries, not a dental text. It describes facial and mucosal territory only; it does not guarantee pulpal anesthesia of any maxillary tooth.",
+   "conditions": "The source is a 2016 review of regional anesthesia for maxillofacial surgery in developing countries, not a dental text. It describes facial and mucosal territory only; it does not guarantee pulpal anesthesia of any maxillary tooth.",
    "cites": [
     {
      "src": "regional-anesthesia-review",
@@ -1173,8 +1173,8 @@
    "id": "LA-34",
    "status": "verified",
    "risk": "medium",
-   "claim": "The Akinosi (also called Vazirani-Akinosi) closed-mouth technique is a mandibular block option for limited mouth opening; the needle goes into the pterygomandibular space without bony contact.",
-   "conditions": "The review notes that absent bony contact removes a tactile endpoint; this fact is not a complete step-by-step injection protocol.",
+   "claim": "The Akinosi closed-mouth technique is a mandibular block option for patients with limited mouth opening; the needle goes into the pterygomandibular space without bony contact.",
+   "conditions": "The review lists no bony contact as a disadvantage because the needle-tip location is uncertain. The review calls the technique Akinosi; the name Vazirani-Akinosi is not in it. This fact is not a complete step-by-step injection protocol.",
    "cites": [
     {
      "src": "mandibular-block-review",
@@ -1350,6 +1350,11 @@
      "src": "aapd-la",
      "loc": "p. 410, Paresthesia",
      "quote": "Patients who initially experience an electric shock sensation during injection may have persistent anesthesia"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 409, Complications: paresthesia",
+     "quote": "Trauma to the nerve can result in paresthesia and, among other etiologies, can be caused by the needle during the injection."
     }
    ],
    "units": [
@@ -1469,6 +1474,11 @@
      "src": "dm-oraverse",
      "loc": "5.1 Cardiovascular Events",
      "quote": "clinicians should be alert to the signs and symptoms of these events, particularly in patients with a prior history of cardiovascular disease"
+    },
+    {
+     "src": "dm-oraverse",
+     "loc": "Warnings and Precautions",
+     "quote": "Although such effects are uncommon after administration of OraVerse, clinicians should be alert to the signs and symptoms of these events, particularly in patients with a prior history of cardiovascular disease."
     }
    ],
    "units": [
@@ -1502,6 +1512,16 @@
      "src": "ada-sedation-2025",
      "loc": "IV.A.4 Monitoring and Documentation",
      "quote": "The qualified dentist and/or appropriately trained individual must observe chest excursions"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "Minimal sedation, monitoring: ventilation",
+     "quote": "The qualified dentist and/or appropriately trained individual must verify respirations."
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "Minimal sedation, monitoring: circulation",
+     "quote": "Blood pressure and heart rate should be evaluated pre-operatively, post-operatively and intraoperatively as necessary (unless the patient is unable to tolerate such monitoring)."
     }
    ],
    "units": [
@@ -1685,6 +1705,21 @@
      "src": "aapd-n2o-2023",
      "loc": "Recommendations / Contraindications",
      "quote": "untreated cobalamin (vitamin B12) deficiency"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Contraindications",
+     "quote": "conditions (eg, seasonal allergies) that inhibit nasal breathing"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Contraindications",
+     "quote": "recent middle ear disturbance or infection"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Contraindications",
+     "quote": "treatment with bleomycin sulfate"
     }
    ],
    "units": [
@@ -1752,8 +1787,8 @@
    "id": "LA-56",
    "status": "verified",
    "risk": "medium",
-   "claim": "AAPD lists a fearful or anxious patient and a patient whose strong or hypersensitive gag reflex interferes with care as indications for nitrous oxide/oxygen analgesia/anxiolysis. It says nitrous oxide increases reaction time and reduces pressure-induced pain but does not affect pulpal sensitivity.",
-   "conditions": "This summarizes AAPD pediatric dental guidance. The pulpal-sensitivity statement rests on one crossover study AAPD cites, so do not key an item on how strong the effect is. Nitrous analgesia/anxiolysis does not replace local anesthesia when pulpal anesthesia is needed.",
+   "claim": "AAPD lists a fearful or anxious patient and a patient whose strong or hypersensitive gag reflex interferes with care as indications for nitrous oxide/oxygen analgesia/anxiolysis. It reports that nitrous oxide lengthens reaction time and lessens pressure-induced pain, while pulpal sensitivity is unaffected.",
+   "conditions": "This summarizes AAPD pediatric dental guidance. The pulpal-sensitivity statement rests on one double-blind crossover study AAPD cites, so do not key an item on how strong the effect is. Because pulpal sensitivity was not affected in that study, do not key nitrous analgesia/anxiolysis as a substitute for local anesthesia.",
    "stem_names": [
     "AAPD"
    ],
@@ -1801,6 +1836,11 @@
      "src": "ada-sedation-2025",
      "loc": "II. Definitions / Minimal sedation",
      "quote": "They will also retain the ability to independently and continuously maintain an airway"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "Definitions: minimal sedation",
+     "quote": "Although cognitive function and coordination may be modestly impaired, ventilatory and cardiovascular functions are unaffected."
     }
    ],
    "units": [

@@ -686,7 +686,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "Cairo recession types: RT1 = recession with no interproximal attachment loss (interproximal CEJ not visible); RT2 = interproximal attachment loss less than or equal to the buccal attachment loss; RT3 = interproximal attachment loss greater than the buccal attachment loss.",
-   "conditions": "These are clinical classification definitions based on interproximal and buccal attachment measurements. The type alone does not select a surgical procedure or guarantee an individual root-coverage outcome (MG-3). The EFP guidance for clinicians carries the claim; the AAP World Workshop paper refuses automated reading, so its three quotes are confirmed only by their author in a browser.",
+   "conditions": "These are clinical classification definitions based on interproximal and buccal attachment measurements. The type alone does not select a surgical procedure or guarantee an individual root-coverage outcome (MG-3). The claim rests on the EFP guidance for clinicians (2019 summary of the 2018 classification; its table credits the recession types to Cairo et al. 2011). The three AAP World Workshop cites could not be read by script and are unconfirmed; the claim does not depend on them.",
    "cites": [
     {
      "src": "efp-3",
