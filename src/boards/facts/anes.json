@@ -1059,10 +1059,10 @@
   },
   {
    "id": "LA-29",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "A posterior superior alveolar block anesthetizes maxillary molars except the mesiobuccal aspect of the first molar; the insertion point is in the buccal vestibule just distal to the malar process.",
-   "conditions": "Source (Reed, Malamed, Fonner 2012) could be read as abstract only; the quotes are not in the abstract, so the PSA claim is unconfirmed. Do not key an item on it. Supplementary anesthesia may be needed for the first molar mesiobuccal root.",
+   "conditions": "Source is a 2012 narrative continuing-education review (Reed, Malamed, Fonner), read in full. It lists the mesiobuccal aspect of the first molar as the exception, which the middle superior alveolar block covers when that nerve is present. Individual anatomy varies; do not key an item on a PSA block being complete for the first molar.",
    "cites": [
     {
      "src": "local-anesthesia-techniques",
@@ -1083,10 +1083,10 @@
   },
   {
    "id": "LA-30",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "A middle superior alveolar block from the buccal vestibule near the maxillary second premolar anesthetizes both premolars and the mesiobuccal aspect of the first molar with adjacent buccal tissues; the MSA nerve may be absent.",
-   "conditions": "Source (Reed, Malamed, Fonner 2012) could be read as abstract only; the quotes and the ASA fallback are not in the abstract, so the claim is unconfirmed. Do not key an item on it. Innervation of the premolar region varies among patients.",
+   "conditions": "Source is a 2012 narrative continuing-education review, read in full. It says the MSA nerve is absent in many patients; when it is, the anterior superior alveolar injection anesthetizes the premolar region (lines 108-110). Do not key an item on the MSA block always working or on the nerve always being present.",
    "cites": [
     {
      "src": "local-anesthesia-techniques",
@@ -1107,10 +1107,10 @@
   },
   {
    "id": "LA-31",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "An anterior superior alveolar block near the maxillary canine anesthetizes teeth from the canine to the midline and their periodontal ligament, alveolar bone, periosteum, and buccal soft tissues.",
-   "conditions": "Source (Reed, Malamed, Fonner 2012) could be read as abstract only; the quote is not in the abstract, so the claim is unconfirmed. Do not key an item on it. Crossover innervation near the midline can leave incomplete anesthesia.",
+   "conditions": "Source is a 2012 narrative continuing-education review, read in full. It warns that crossover innervation must be considered when anesthesia near the midline is inadequate. Do not key an item on complete midline anesthesia from this block alone.",
    "cites": [
     {
      "src": "local-anesthesia-techniques",
@@ -1239,27 +1239,33 @@
   },
   {
    "id": "LA-37",
-   "status": "unverified",
+   "status": "partial",
    "risk": "high",
-   "claim": "Blood return on aspiration is a positive aspiration. Abort that injection attempt, reposition the needle, and reaspirate before depositing anesthetic.",
-   "conditions": "Source could be read as abstract only (a single case report); the quotes on positive aspiration are not in the abstract, so this is unconfirmed. Do not key an item on it; consider citing local-anesthesia-review (Complications, Intravascular injections), which discusses aspiration and false-negative results. A negative aspiration can be false-negative; aspiration lowers risk but cannot rule out every intravascular injection.",
+   "claim": "Aspirate before depositing anesthetic. Blood visible in the cartridge means the needle tip may be in a vessel. A negative aspiration can be a false negative, so it does not rule out an intravascular injection.",
+   "conditions": "Supported by one narrative review (Decloux and Ouanounou, Int Dent J 2021). Key only: aspirate at the injection site, visible blood suggests a vessel, and false negatives occur (a bevel against the vessel wall or a small-gauge needle). Do not key what to do after a positive aspiration (abort, reposition, reaspirate): no readable source states it. The case report (intravascular-dental) could be read only as an abstract and is dropped. Do not key an item on a specific response to symptoms or toxicity from this record.",
    "cites": [
     {
-     "src": "intravascular-dental",
-     "loc": "Positive aspiration",
-     "quote": "Blood inside the dental cartridge indicates an extravasation of blood from a vessel"
+     "src": "local-anesthesia-review",
+     "loc": "Complications / Intravascular injections",
+     "quote": "it is recommended that, at minimum, one aspiration manoeuvre is performed"
     },
     {
-     "src": "intravascular-dental",
-     "loc": "Positive aspiration",
-     "quote": "If a positive aspiration occurs, the injection attempt should be aborted and the needle repositioned"
+     "src": "local-anesthesia-review",
+     "loc": "Complications / Intravascular injections",
+     "quote": "the negative pressure into the cartridge should in theory draw visible blood into the cartridge and alert the dentist of the needle's tip inside a blood vessel"
+    },
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Complications / Intravascular injections",
+     "quote": "there is a false negative aspiration (that is, no blood is visualised in the cartridge)"
     }
    ],
    "units": [
     "anes"
    ],
    "topic": "injection-techniques",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source. 2026-12-06: facts round 2 re-check, before any item used it: claim corrected to match the source."
   },
   {
    "id": "LA-38",
@@ -1312,10 +1318,10 @@
   },
   {
    "id": "LA-40",
-   "status": "unverified",
+   "status": "partial",
    "risk": "medium",
-   "claim": "A mandibular block placed too far posteriorly may deposit local anesthetic in the parotid region and block the facial nerve, causing immediate facial palsy; when caused by local anesthetic, the palsy is expected to last about as long as its anesthetic effect.",
-   "conditions": "Source is a single case report (BMJ Case Reports, 2020) that could be read only as an abstract; the quoted statements about too-posterior placement into the parotid and the palsy lasting as long as the anesthetic are not confirmed in it. The abstract confirms only that facial nerve palsy after an inferior alveolar block is rare, known and probably transient. Do not key an item on the mechanism or duration; incidence is unknown, and a new facial deficit still needs assessment for other causes.",
+   "claim": "Facial nerve palsy is a rare complication of an inferior alveolar block. It is usually immediate and resolves quickly. When local anesthetic is the cause, it is expected to last about as long as the anesthetic does; epinephrine may prolong it. A needle placed too far posteriorly, so the solution enters the parotid gland, is one suspected mechanism.",
+   "conditions": "Source is a single case report (BMJ Case Reports 2020), read in full, with a short discussion of the literature. The posterior or parotid mechanism is the authors' suspicion for that patient, and they also name an anatomical variant, direct needle trauma, air blast and hematoma. Incidence is unknown. Do not key an item on the parotid mechanism as the proven cause. Delayed-onset palsy with prolonged recovery also occurs; a new facial deficit still needs assessment for other causes and corneal protection until the eyelid closes.",
    "cites": [
     {
      "src": "facial-palsy-dental",
@@ -1332,7 +1338,8 @@
     "anes"
    ],
    "topic": "local-anesthetic-complications",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "LA-41",

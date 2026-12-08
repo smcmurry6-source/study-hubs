@@ -97,3 +97,12 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
 - **A standing OK to merge into `claude/boards-hub`** (Sam: "Standing merge is good"): a PR into this branch merges when
   its CI is green, without asking (Session 7b's per-PR OK is lifted). Use a merge commit for a PR that brings `main` in,
   so the next merge of `main` finds the right base. `main`, and PR #70 (the launch), still need Sam's "merge".
+
+## 2026-12-06
+
+- **The AAE Treatment Standards executive summary is a source of its own** (the orchestrating session, for facts round 2,
+  `verify/facts-r2/README.md`): Sam saved the 2019 Executive Summary, not the full Treatment Standards, so it is its own key,
+  `aae-treatment-standards-summary-2019`, and EN-86 to EN-88 and EN-91 cite it. A claim citing it says only what the summary's
+  own words say; where the summary says less than the record set out to (the full Standards' detail), the record is
+  `partial` and its `conditions` say what is missing. `aae-retreatment-2019` (the full document) stays in `sources.json`,
+  unused, for whoever saves it.
