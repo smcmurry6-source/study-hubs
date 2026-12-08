@@ -598,7 +598,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "Percussion and palpation test response of the apical tissues, not pulp sensibility; a painful response can support symptomatic apical periodontitis.",
-   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Percussion tenderness is not specific to endodontic disease. The source says severe pain to percussion or palpation is highly indicative of a degenerating pulp.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Percussion tenderness is not specific to endodontic disease. The source says severe pain on percussion or palpation strongly suggests a degenerating pulp.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -782,7 +782,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "Previously initiated therapy means partial endodontic treatment has already begun, such as pulpotomy or pulpectomy; pulp-test responses depend on what treatment was done.",
-   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Source: depending on the level of therapy the tooth may or may not respond to pulp testing. Record the prior treatment.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says a tooth may or may not answer pulp tests, depending on how far the earlier treatment went. Record the prior treatment.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -824,7 +824,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "Symptomatic apical periodontitis produces pain to biting, percussion or palpation; radiographs may show a normal-width ligament space early or a periapical radiolucency later.",
-   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Radiographic appearance depends on the stage of disease. The source says severe pain to percussion or palpation is highly indicative of a degenerating pulp.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Radiographic appearance depends on the stage of disease. The source says severe pain on percussion or palpation strongly suggests a degenerating pulp.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -861,7 +861,7 @@
    "id": "EN-40",
    "status": "verified",
    "risk": "high",
-   "claim": "Acute apical abscess is an inflammatory reaction to pulpal infection and necrosis with rapid onset, spontaneous pain, extreme tenderness of the tooth to pressure, pus formation and swelling; there may be no radiographic signs of destruction, and the patient often has malaise, fever and lymphadenopathy.",
+   "claim": "Acute apical abscess: an inflammatory response to an infected, necrotic pulp, with rapid onset, spontaneous pain, severe tenderness to pressure, pus formation and swelling; radiographs may show no bone destruction, and malaise, fever and lymphadenopathy are often present.",
    "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Source adds malaise, fever and lymphadenopathy. The newsletter gives no management steps: do not key antibiotic, drainage or airway decisions from this record.",
    "cites": [
     {
@@ -881,8 +881,8 @@
    "id": "EN-41",
    "status": "verified",
    "risk": "medium",
-   "claim": "Chronic apical abscess is an inflammatory reaction to pulpal infection and necrosis with gradual onset, little or no discomfort and an intermittent discharge of pus through a sinus tract; a gutta-percha cone placed through the tract opening and radiographed shows its source.",
-   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says radiographically there are typically signs of osseous destruction such as a radiolucency. A periodontal source can mimic an endodontic tract (our caution, not in the source); confirm the tract's origin.",
+   "claim": "Chronic apical abscess: an inflammatory response to an infected, necrotic pulp, with gradual onset, little or no discomfort and pus that drains now and then through a sinus tract; a gutta-percha cone threaded into the tract opening and radiographed traces it to its source.",
+   "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says radiographs usually show bone destruction, such as a radiolucency. A periodontal source can mimic an endodontic tract (our caution, not in the source); confirm the tract's origin.",
    "cites": [
     {
      "src": "aae-diagnosis-2013",
@@ -1116,7 +1116,7 @@
    "id": "EN-52",
    "status": "verified",
    "risk": "medium",
-   "claim": "AAE describes vital pulp therapy as preserving pulp vitality and function after injury from trauma, caries or restorative procedures; its techniques have traditionally included indirect or direct pulp capping and partial or complete pulpotomy.",
+   "claim": "AAE describes vital pulp therapy as preserving pulp vitality and function after injury from trauma, caries or restorative procedures; its traditional techniques are indirect and direct pulp capping and pulpotomy, partial or complete.",
    "conditions": "Read in the full AAE position statement (2021). It adds that VPT can now be considered in mature teeth, including some with irreversible pulpitis, so do not key that VPT is limited to reversible pulpitis or immature teeth. Eligibility depends on diagnosis, exposure assessment, hemorrhage control and restorability; do not key case-selection rules from this record.",
    "cites": [
     {
@@ -1181,7 +1181,7 @@
    "id": "EN-55",
    "status": "verified",
    "risk": "medium",
-   "claim": "A pulpotomy removes the coronal portion of a vital pulp to preserve the vitality of the radicular pulp; a partial (shallow or Cvek) pulpotomy removes only a small portion of the vital coronal pulp and preserves the rest of the coronal and radicular pulp. The AAE vital pulp therapy statement lists partial or complete pulpotomy among its techniques.",
+   "claim": "A pulpotomy removes the coronal portion of a vital pulp to preserve the vitality of the radicular pulp; a partial (shallow or Cvek) pulpotomy takes off only a little of the vital coronal pulp and keeps the rest of the coronal and radicular pulp. The AAE vital pulp therapy statement lists partial or complete pulpotomy among its techniques.",
    "conditions": "Definitions are from the AAE glossary (10th edition, 2020); the VPT statement (2021) names the techniques but does not define them. The glossary does not define 'complete pulpotomy' by that name: treat it as the glossary's pulpotomy. Do not key how much pulp to remove; the VPT statement says that depends on tissue assessment.",
    "cites": [
     {
@@ -1211,7 +1211,7 @@
    "id": "EN-56",
    "status": "verified",
    "risk": "medium",
-   "claim": "The AAE VPT statement describes sodium hypochlorite as an antimicrobial solution that provides hemostasis and disinfects the dentin-pulp interface; hemostasis is typically achieved by bathing the resected pulp in it for 5 to 10 minutes, though recommended durations vary.",
+   "claim": "The AAE VPT statement describes sodium hypochlorite as an antimicrobial solution that provides hemostasis and disinfects the dentin-pulp interface; hemostasis usually comes from soaking the cut pulp surface in it for 5 to 10 minutes, though recommended times vary.",
    "conditions": "Read in the full AAE position statement (2021). The statement says sodium hypochlorite can contact the pulp at concentrations from dilute to full strength: do not key a concentration. Key the 5 to 10 minutes only as 'typical, varies'.",
    "cites": [
     {
@@ -1316,7 +1316,7 @@
    "id": "EN-60",
    "status": "verified",
    "risk": "high",
-   "claim": "AAE says studies show adjunctive antibiotics are not effective in preventing or easing signs and symptoms of irreversible pulpitis, symptomatic apical periodontitis or a localized acute apical abscess once adequate local debridement, medication and drainage (if indicated) have been achieved.",
+   "claim": "AAE says studies show adjunctive antibiotics do not prevent or relieve the signs and symptoms of irreversible pulpitis, symptomatic apical periodontitis or a localized acute apical abscess once adequate local debridement, medication and drainage (if indicated) have been achieved.",
    "conditions": "Read in the AAE guidance (2017, about nine years old). Applies only after adequate local treatment, to these three localized diagnoses. It does not cover spreading infection, systemic involvement, immunocompromise or cases where local treatment cannot be done (see EN-61). Do not key a prescribing decision from this record. High risk.",
    "cites": [
     {
@@ -1336,7 +1336,7 @@
    "id": "EN-61",
    "status": "verified",
    "risk": "high",
-   "claim": "AAE says antibiotics should only be used as adjuncts in cases with evidence of systemic involvement (fever, malaise, cellulitis or lymphadenopathy), after adequate endodontic disinfection and drainage of swelling if present. Spreading infections and immunocompromised patients or those with predisposing conditions are handled separately.",
+   "claim": "AAE says antibiotics belong only as adjuncts when there are signs of systemic involvement (fever, malaise, cellulitis or lymphadenopathy), after adequate endodontic disinfection and drainage of any swelling. Spreading infections and immunocompromised patients or those with predisposing conditions are handled separately.",
    "conditions": "Read in the AAE guidance (2017, about nine years old). The guidance separately says immunocompromised patients or those with predisposing conditions (for example previous endocarditis) should be medicated prophylactically, and that antibiotics with local treatment are the standard of care for spreading infection: do not key 'only with systemic involvement' without these. Do not key a drug, dose or duration. High risk.",
    "cites": [
     {
@@ -1551,7 +1551,7 @@
    "id": "EN-72",
    "status": "verified",
    "risk": "medium",
-   "claim": "Working length is the measurement from a coronal reference point to where canal preparation and obturation are meant to end. AAE's Treatment Standards summary gives the ideal apical termination as 0.5 to 1.0 mm from the anatomical apex, a distance it says was established empirically, and recommends an electronic apex locator used with verifying radiographs. A 2025 imaging review describes measuring to the apical constriction with an electronic apex locator, and says a working length radiograph may not be required when consistent readings are obtained.",
+   "claim": "Working length is the measurement from a coronal reference point to where canal preparation and obturation are meant to end. AAE's Treatment Standards summary gives the ideal apical termination as 0.5 to 1.0 mm from the anatomical apex, a distance it says was established empirically, and recommends an electronic apex locator used with verifying radiographs. A 2025 imaging review describes measuring to the apical constriction with an electronic apex locator, and says a working length radiograph may be unnecessary when the readings agree.",
    "conditions": "The definition is the AAE glossary's, repeated in a 2010 study on extracted teeth (a small laboratory-type study, not a guideline; its own findings are not needed here). The 0.5 to 1.0 mm figure is from the AAE Treatment Standards executive summary (2019), which says it was established empirically, and the apical constriction is not found reliably on a radiograph (2010 study; imaging review 2025). The apical constriction is not the radiographic apex; with open apices or resorption it may be lost, so a radiograph is used. Do not key a single millimeter distance as exact.",
    "cites": [
     {
@@ -1829,10 +1829,10 @@
   },
   {
    "id": "EN-86",
-   "status": "verified",
+   "status": "partial",
    "risk": "medium",
    "claim": "AAE's Treatment Standards summary names incomplete treatment, missed canals, poor obturation and coronal leakage as frequent reasons a root canal treatment fails, and says retreatment can correct them.",
-   "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. Do not key why a missed canal causes failure (retained tissue or infection) or how common it is from this record.",
+   "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. Partial: the summary lists missed canals among common causes of failure but does not say why (retained tissue or infection), which this record first claimed; do not key the mechanism or how common it is from this record.",
    "cites": [
     {
      "src": "aae-treatment-standards-summary-2019",
@@ -1849,10 +1849,10 @@
   },
   {
    "id": "EN-87",
-   "status": "verified",
+   "status": "partial",
    "risk": "medium",
    "claim": "AAE says that when procedural errors such as perforation, apical transportation, ledging, loss of length or removal of separated instruments cannot be corrected by nonsurgical retreatment, surgery by an endodontic specialist is the best approach; for complex retreatment, referral to a specialist is preferred over extraction.",
-   "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. Do not key that every ledge or transportation needs referral, or how these errors affect cleaning and sealing. The canal-preparation standard only says to avoid such mishaps.",
+   "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. Partial: the summary does not say how these errors affect cleaning and sealing, which this record first claimed; key only the specialist-surgery and referral statements. Do not key that every ledge or transportation needs referral. The canal-preparation standard only says to avoid such mishaps.",
    "cites": [
     {
      "src": "aae-treatment-standards-summary-2019",
@@ -1869,10 +1869,10 @@
   },
   {
    "id": "EN-88",
-   "status": "verified",
+   "status": "partial",
    "risk": "medium",
    "claim": "AAE lists removal of separated instruments among the procedural errors that, if nonsurgical retreatment cannot correct them, call for surgical treatment by an endodontic specialist as the best approach.",
-   "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. The summary says nothing about management factors (infection, anatomy, fragment location, bypass or removal risk, prognosis): do not key those factors or any 'not hopeless' rule. Key only the specialist-surgery statement.",
+   "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. Partial: the summary says nothing about managing a separated instrument (infection, anatomy, fragment location, bypass or removal risk, prognosis), which this record first claimed: do not key those factors or any 'not hopeless' rule. Key only the specialist-surgery statement.",
    "cites": [
     {
      "src": "aae-treatment-standards-summary-2019",
@@ -1910,7 +1910,7 @@
    "id": "EN-90",
    "status": "verified",
    "risk": "medium",
-   "claim": "After root canal treatment the dentist assesses healing with clinical measures (signs and symptoms, test results, clinical findings) and radiographic measures (evidence of pathosis, bone regeneration, procedural errors, coronal leakage), and recognizes when referral for retreatment or surgery is indicated. European guidelines, as summarized in a 2025 review, call for an intraoral radiograph each year until periapical healing is complete, or up to four years where persistent lesions are considered associated with post-treatment disease.",
+   "claim": "After root canal treatment the dentist assesses healing with clinical measures (signs and symptoms, test results, clinical findings) and radiographic measures (evidence of pathosis, bone regeneration, procedural errors, coronal leakage), and recognizes when referral for retreatment or surgery is indicated. European guidelines, as summarized in a 2025 review, call for an intraoral radiograph each year until periapical healing is complete, or for up to four years when a persistent lesion is thought to reflect post-treatment disease.",
    "conditions": "The white paper (2017) lists competencies and what the dentist must understand, not a follow-up protocol. The yearly radiograph schedule is a European (ESE) recommendation reported in a 2025 review; the guideline it cites is the ESE's 2006 quality guidelines, so it is European and old: US practice may differ, so do not key the schedule. Do not key sinus tract, percussion, palpation or function as the AAE's required follow-up items.",
    "cites": [
     {
