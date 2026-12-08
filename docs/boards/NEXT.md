@@ -53,6 +53,29 @@ sources: 7 ok, 2 fixed (EN-116's "buccal" dentin, EN-120's rigid splint for an a
 - c-endo-0007 has 3 items, all on one concept (trigeminal neuralgia): its siblings are 3; write them as three distinct
   decisions (what it is, why the anesthetic misled, the next step), or the second will look like the first.
 
+**Done 2026-12-08 (T-21 part A, anes):** anes is in `config.UNITS` as `preview` after endo, with `src/boards/units/anes/`:
+`unit.js` (U14), Core notes (3,495 words) and Deep dive (6,941), eight sections (`anes-mechanism`, `-amides-esters`,
+`-vasoconstrictors`, `-max-doses`, `-techniques`, `-complications`, `-nitrous-sedation`, `-anxiety-pain`), and
+`blueprint.json`: 36 items, 13 in 3 cases (c-anes-0001 an adult hot tooth 30, 4 items; c-anes-0002 a 15-year-old with
+nitrous oxide, `anes`+`peds`, 5; c-anes-0003 a 66-year-old's "Novocaine allergy" on nortriptyline, 4), 34 concepts, cog
+2/23/11 (level 3 31%, level 1 6%), 5 negatives (14%). New facts LA-64 to LA-85 (22, all `verified`, 9 high risk, 0 quotes
+missing) and source key `appukuttan-2016`; LA-3 (the bitartrate salt is not the epinephrine base), LA-9 and LA-11
+corrected. Two fresh checker agents read the high-risk records: the first 11 (2 ok, 9 fixed), the second the fixed ones and
+LA-3 (5 ok, 5 small fixes). No published item cites a changed record.
+
+**For T-21 part B (anes items):**
+- Ids: b-anes-0101 on and c-anes-0001 to 0003; `b-anes-0001` to `0003` are the benchmark's (two on `la-max-dose-calc`,
+  one on the beta-blocker interaction). The blueprint's `plan.notes` list the overlaps with published pharm and medcx
+  items (b-pharm-0107, 0111, 0130, 0131; b-medcx-0007, 0135, 0136, 0142, 0150): ask the clinical angle, not their key.
+- Key nothing past the `conditions` the checkers tightened (the blueprint's last plan note): LA-71 (an articaine IANB is
+  second line), LA-72 (no dose), LA-75, LA-76, LA-80, LA-81, LA-9 (name the label or the AAPD) and LA-78 (staff avoidance
+  is the ADA's line, PG-5). `partial`: LA-37 (key only aspiration and false negatives), LA-40, VC-4 (the mechanism is a
+  teaching paraphrase). AAPD records are pediatric: the teen case, or name the AAPD.
+- Sources this cloud session could not read (Europe PMC 503, efetch gives the abstract only): `local-anesthesia-techniques`
+  (LA-29 to LA-31), `facial-palsy-dental` (LA-40), and endo's and perio's `endo-working-length-2016` and `cal-indirect-2022`.
+  Their quotes were checked in facts round 2; `check-quotes` counts them missing until the source answers again. AAPD's
+  table quotes (LA-6, LA-14, LA-23, VC-10) match only when the PDF is read by pypdf, not poppler's `pdftotext` 24.02.
+
 **Done 2026-12-08 (#629, T-19: launch step 5, perio):** perio is `taught`: 58 checked items (27 standalone, 31 in 10
 cases), levels 0/39/19 (level 3 33%, no level 1), 5 negatives. That is 55 new items (`b-perio-0101` to `0160`) in the
 blueprint's 9 cases and 26 standalones, the three benchmark items (`b-perio-0001` to `0003`) and their case
