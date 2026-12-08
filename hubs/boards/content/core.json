@@ -19,7 +19,8 @@
  "lectures": [
   {"id":"pharm","num":15,"label":"U15","title":"Pharmacology and therapeutics","short":"Pharm","group":"ohm","status":"taught","who":"INBDE","from":"written from primary sources","added":"2026-10-13"},
   {"id":"medcx","num":16,"label":"U16","title":"Medically complex patients and emergencies","short":"Med cx","group":"dtp","status":"taught","who":"INBDE","from":"written from primary sources","added":"2026-10-13"},
-  {"id":"perio","num":7,"label":"U7","title":"Periodontics","short":"Perio","group":"ohm","status":"taught","who":"INBDE","from":"written from primary sources","added":"2026-10-13"}
+  {"id":"perio","num":7,"label":"U7","title":"Periodontics","short":"Perio","group":"ohm","status":"taught","who":"INBDE","from":"written from primary sources","added":"2026-10-13"},
+  {"id":"endo","num":8,"label":"U8","title":"Endodontics and dental pain diagnosis","short":"Endo","group":"ohm","status":"upcoming","who":"INBDE","from":"written from primary sources","added":"2026-12-08"}
  ],
  "cases": [
   {"id":"c-pharm-0001","units":["pharm"],"box":[["Patient","Female, 58 years old"],["Chief complaint","\"The back tooth aches when I chew.\" (4 days)"],["History","Stage 3 chronic kidney disease; eGFR 44 mL/min/1.73 m² last month; Atrial fibrillation; Warfarin (Coumadin®) 5 mg daily; INR 2.4 two weeks ago; Hypothyroidism; levothyroxine 75 mcg daily; Fluconazole 150 mg every 3 days for 3 doses, started yesterday by her physician for vaginal candidiasis; Allergy: amoxicillin (hives, 2015); Retired librarian; does not smoke"],["Findings","Temperature 37.0 °C (98.6 °F); BP 132/80, pulse 78, irregular; Tooth 19: deep distal caries; no response to cold; tender to percussion; Localized buccal swelling at tooth 19; No fever, malaise, lymph-node enlargement or fascial-space swelling; Definitive dental treatment is not available for 3 days"]],"stim":[],"items":["b-pharm-0101","b-pharm-0102","b-pharm-0103","b-pharm-0104"],"added":"2026-12-05"},

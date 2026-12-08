@@ -29,6 +29,30 @@ efetch when Europe PMC fails, and a `.local.pdf` wins over a cached copy. **Stil
 aae.org page: save it as a PDF) and `aap-mucogingival-2018` (Wiley), each as `.cache/boards-sources/<key>.local.pdf`, then a
 verifier pass on EN-89 and MG-3; optionally the full `aae-retreatment-2019`, which would let EN-86 to EN-88 lose `partial`.
 
+**Done 2026-12-08 (T-21 part A, endo):** endo is in `config.UNITS` as `preview` (its title shows as coming) with
+`src/boards/units/endo/`: `unit.js`, Core notes (3,235 words) and Deep dive (5,529), twelve sections in the outline's
+order (`endo-biology`, `-tests`, `-pulpal-dx`, `-apical-dx`, `-cracks`, `-nonodontogenic`, `-planning`, `-emergency` (with
+trauma, CC17), `-access`, `-errors`, `-outcomes`, `-restoration`), and `blueprint.json`: 72 items, 36 in 8 cases of 3 to 5,
+45 concepts, cog 7/40/25 (level 3 34.7%, level 1 9.7%), 12 negatives (16.7%). New facts EN-94 to EN-120 (27, all
+`verified`, 0 quotes missing), from seven open BDJ 2025 papers (`endo-*-bdj-2025` keys, one of them the ESE authors'
+summary of their S3 guideline) and the IADT avulsion guideline; a fresh checker agent read the 9 riskiest against their
+sources: 7 ok, 2 fixed (EN-116's "buccal" dentin, EN-120's rigid splint for an alveolar fracture).
+
+**For T-21 part B (endo items):**
+- The blueprint's `note` says how to read it: a concept's `siblings` count all its items, case uses included; `cog` is
+  for its standalone items, a case row's `cog` for that item; `neg` (on a concept) and `fmt` (on a case row) plan the
+  negatives. The count check's QUOTA line reads the sections as planned.
+- Key nothing on EN-37 or EN-89 (`unverified`); EN-2, EN-28, EN-70, EN-86 to EN-88 and EN-93 only within their
+  `conditions`; EN-16 is a `proposal`. AB-3 and AB-5 need "ADA" in the stem (`stem_names`); EN-109 needs "Ng".
+- Stage 4b's lessons, planned around: the cases keep the answer out of the box (c-endo-0001 gives the cold and
+  percussion findings, not the diagnosis; c-endo-0005's CBCT names an unfilled canal but not "MB2" or the treatment;
+  c-endo-0006 says only that the tooth was in milk 40 minutes); the antibiotic items need three options that are each
+  plausibly "cautious", not one cautious key among "prescribe" options; avoid a hedge ("may", "case by case") only in
+  the key, since several new records (EN-100, EN-101, EN-105, EN-113, EN-115) are suggestions, and key them as what
+  the guideline suggests, naming the ESE.
+- c-endo-0007 has 3 items, all on one concept (trigeminal neuralgia): its siblings are 3; write them as three distinct
+  decisions (what it is, why the anesthetic misled, the next step), or the second will look like the first.
+
 **Done 2026-12-08 (#629, T-19: launch step 5, perio):** perio is `taught`: 58 checked items (27 standalone, 31 in 10
 cases), levels 0/39/19 (level 3 33%, no level 1), 5 negatives. That is 55 new items (`b-perio-0101` to `0160`) in the
 blueprint's 9 cases and 26 standalones, the three benchmark items (`b-perio-0001` to `0003`) and their case
