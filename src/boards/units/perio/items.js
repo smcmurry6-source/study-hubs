@@ -1,4 +1,5 @@
-// Periodontics (U7): the 60 items and 9 cases of blueprint.json (T-19), plus the verified benchmark items that belong to
+// Periodontics (U7): 55 of the 60 items and the 9 cases of blueprint.json (T-19; five failed stage 4b and were dropped, their
+// ids retired: docs/boards/verify/perio-r3 and perio-r4), plus the verified benchmark items that belong to
 // perio (docs/boards/bench/items.js; b-perio-0001 to 0003 keep their ids and checked records). Keys follow the 2017
 // AAP/EFP World Workshop classification and the EFP S3 guideline; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-06';
@@ -7,6 +8,13 @@ const BASE = {
   ov: { inbde: 'DoD2018/CG2026' },
   added: ADDED, checked: null
 };
+
+const CHECKED_ON = '2026-12-08';
+const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/perio-r1; not high-risk)', round: 1 };
+const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/perio-r1)', round: 1 };
+const R2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/perio-r2)', round: 2 };
+const R3 = { on: CHECKED_ON, by: 'claude checker, stage 4b (verify/perio-r3)', round: 3 };
+const R4 = { on: CHECKED_ON, by: 'claude checker, stage 4b (verify/perio-r4)', round: 4 };
 
 const HY = {
   gingivitis: 'Health, gingivitis and extent use related but distinct bleeding thresholds.',
@@ -22,8 +30,8 @@ const HY = {
 };
 
 const items = [
-  // ---------- c-perio-0001: stage, grade, extent, radiographic limits ----------
-  { ...BASE, id: 'b-perio-0101', case: 'c-perio-0001', phase: 'dx',
+  // ---------- c-perio-0001: stage, grade, extent ----------
+  { ...BASE, id: 'b-perio-0101', case: 'c-perio-0001', phase: 'dx', checked: R4,
     stem: 'Which stage should be assigned to her periodontitis?',
     choices: ['Stage I', 'Stage II', 'Stage III', 'Stage IV'], answer: 2, fixed: true,
     ex: 'Stage starts from the worst interdental CAL: 5 mm at tooth 3 is stage III or IV severity, and the bone loss there reaches the middle third of the root. No teeth were lost to periodontitis (the orthodontic extractions do not count), and her one complexity finding, a 6 mm pocket, is a stage III factor; she has no stage IV factor. The tempting wrong answer is stage II, reached by reading tooth 14 or the 18% bone loss instead of the worst site.',
@@ -35,7 +43,7 @@ const items = [
     refs: ['PS-3', 'PS-4', 'PS-5'], cc: 'CC22', fk: 'FK6', cog: 3, diff: 2,
     concept: 'stage-severity-and-complexity', sec: 'perio-staging-grading', hy: HY.stage },
 
-  { ...BASE, id: 'b-perio-0102', case: 'c-perio-0001', phase: 'dx',
+  { ...BASE, id: 'b-perio-0102', case: 'c-perio-0001', phase: 'dx', checked: R4,
     stem: 'Which grade should be assigned, and why?',
     choices: ['Grade C: smoking at any level and diabetes each move the grade to C',
       'Grade B: a ratio of 0.7, and both modifiers under the grade C cutoffs',
@@ -51,7 +59,7 @@ const items = [
     refs: ['PS-7', 'PS-8', 'PS-9', 'PS-10'], cc: 'CC22', fk: 'FK6', cog: 3, diff: 3,
     concept: 'grade-evidence-and-modifiers', sec: 'perio-staging-grading', hy: HY.grade },
 
-  { ...BASE, id: 'b-perio-0103', case: 'c-perio-0001', phase: 'dx',
+  { ...BASE, id: 'b-perio-0103', case: 'c-perio-0001', phase: 'dx', checked: R4,
     stem: 'Which statement about the extent of her periodontitis is correct?',
     choices: ['Generalized, because more than 30% of her sites bleed on probing',
       'Localized, because only her back teeth are involved',
@@ -67,24 +75,8 @@ const items = [
     refs: ['PS-6'], cc: 'CC22', fk: 'FK6', cog: 2, diff: 2,
     concept: 'extent-and-periodontitis-forms', sec: 'perio-staging-grading' },
 
-  { ...BASE, id: 'b-perio-0104', case: 'c-perio-0001', phase: 'dx', fmt: 'not',
-    stem: 'She asks whether a cone-beam CT scan is needed to stage her periodontitis. Which statement about imaging her periodontitis is NOT supported?',
-    choices: ['Vertical bone defects, a staging complexity factor, are read on radiographs',
-      'Her % bone loss on the periapical image goes into her grade',
-      'CBCT is needed to stage her, because of her 6 mm pocket at tooth 3',
-      'Whether to add CBCT is weighed case by case for risk, benefit and cost'],
-    answer: 2,
-    ex: 'Her 6 mm pocket is a probing finding, charted as a stage III complexity factor; it is no reason for CBCT, which a 2025 systematic review found very accurate for furcation defects but said should be chosen case by case, weighing risk, benefit and cost, and she has no Class II or III furcation involvement. Her periapical radiographs still matter: vertical bone loss of 3 mm or more, a complexity factor, is read on them, and % bone loss divided by age sets her grade. The tempting wrong answer is the case-by-case statement, which can sound like a reason not to image; it is what the review advises.',
-    why: ['Supported: vertical bone loss of 3 mm or more is a stage III complexity factor, and bone defects are read on radiographs.',
-      'Supported: without earlier records, % bone loss divided by age is the indirect evidence used for grading.',
-      'Correct. Not supported: pocket depth is measured by probing, and CBCT is not routine for staging; it is chosen case by case.',
-      'Supported: the review advises deciding on CBCT case by case, weighing risk and benefit and cost and benefit.'],
-    cue: 'CBCT is a case-by-case extra, not routine for staging; pockets are probed, bone defects read on 2D radiographs.',
-    refs: ['RAD-2', 'PS-5', 'PS-9'], cc: 'CC22', fk: 'FK1', cog: 2, diff: 2,
-    concept: 'radiographic-assessment-limits', sec: 'perio-radiographs' },
-
   // ---------- c-perio-0002: stage IV, grade C, reevaluation, prognosis factors, extent ----------
-  { ...BASE, id: 'b-perio-0105', case: 'c-perio-0002', phase: 'dx',
+  { ...BASE, id: 'b-perio-0105', case: 'c-perio-0002', phase: 'dx', checked: R3,
     stem: 'Which stage fits his periodontitis?',
     choices: ['Stage I', 'Stage II', 'Stage III', 'Stage IV'], answer: 3, fixed: true,
     ex: 'His worst interdental CAL (6 mm at tooth 14) and middle-third bone loss give stage III or IV severity, and tooth loss decides between them: five teeth lost to periodontitis is stage IV (the caries extractions and third molars do not count). His 17 remaining teeth, fewer than 20, are also a stage IV complexity factor. The tempting wrong answer is stage III, chosen because his furcation, vertical defect and ridge defect are stage III factors and no tooth has mobility of degree 2.',
@@ -96,7 +88,7 @@ const items = [
     refs: ['PS-3', 'PS-4', 'PS-5'], cc: 'CC22', fk: 'FK6', cog: 3, diff: 2,
     concept: 'stage-severity-and-complexity', sec: 'perio-staging-grading', hy: HY.stage },
 
-  { ...BASE, id: 'b-perio-0106', case: 'c-perio-0002', phase: 'dx',
+  { ...BASE, id: 'b-perio-0106', case: 'c-perio-0002', phase: 'dx', checked: R3,
     stem: 'No earlier charts or radiographs exist. Which finding in his record, on its own, supports grade C?',
     choices: ['Bone loss of 46% at age 58',
       'Five teeth lost to periodontitis',
@@ -112,7 +104,7 @@ const items = [
     refs: ['PS-7', 'PS-9', 'PS-10', 'PS-4', 'PS-5'], cc: 'CC22', fk: 'FK6', cog: 3, diff: 3,
     concept: 'grade-evidence-and-modifiers', sec: 'perio-staging-grading', hy: HY.grade },
 
-  { ...BASE, id: 'b-perio-0107', case: 'c-perio-0002', phase: 'plan',
+  { ...BASE, id: 'b-perio-0107', case: 'c-perio-0002', phase: 'plan', checked: R3,
     stem: 'Three months after steps 1 and 2, he returns for reevaluation. Which finding calls for step 3 to be considered?',
     choices: ['A 4 mm pocket at tooth 30 that does not bleed',
       'A 5 mm pocket at tooth 21 that bleeds on probing',
@@ -128,7 +120,7 @@ const items = [
     refs: ['PT-3', 'PT-12'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 3, diff: 2,
     concept: 'therapy-sequence-and-reevaluation', sec: 'perio-therapy', hy: HY.reeval },
 
-  { ...BASE, id: 'b-perio-0108', case: 'c-perio-0002', phase: 'dx',
+  { ...BASE, id: 'b-perio-0108', case: 'c-perio-0002', phase: 'dx', checked: R3,
     stem: 'Which of his findings does Kwok and Caton\'s prognosis system weigh as a general factor, rather than a local one, in the prognosis of tooth 14?',
     choices: ['A root concavity that holds plaque',
       'Mobility of degree 1',
@@ -144,7 +136,7 @@ const items = [
     refs: ['PR-1', 'PR-3', 'PR-4'], cc: 'CC22', cc2: ['CC37'], fk: 'FK6', cog: 3, diff: 3,
     concept: 'tooth-and-patient-prognosis-factors', sec: 'perio-prognosis', hy: HY.prognosis },
 
-  { ...BASE, id: 'b-perio-0109', case: 'c-perio-0002', phase: 'dx',
+  { ...BASE, id: 'b-perio-0109', case: 'c-perio-0002', phase: 'dx', checked: R3,
     stem: 'Which statement about the extent of his periodontitis is correct?',
     choices: ['Localized, because only 3 teeth have pockets of 6 mm or more',
       'Generalized, because he has lost 5 teeth to periodontitis',
@@ -161,7 +153,7 @@ const items = [
     concept: 'extent-and-periodontitis-forms', sec: 'perio-staging-grading' },
 
   // ---------- c-perio-0003: periodontal abscess, furcation classes, chlorhexidine chip ----------
-  { ...BASE, id: 'b-perio-0110', case: 'c-perio-0003', phase: 'dx',
+  { ...BASE, id: 'b-perio-0110', case: 'c-perio-0003', phase: 'dx', checked: R3,
     stem: 'Which diagnosis best fits the lesion at tooth 19?',
     choices: ['Periodontal abscess', 'Necrotizing periodontitis', 'Endo-periodontal lesion',
       'Periodontitis as a manifestation of systemic disease'],
@@ -175,7 +167,7 @@ const items = [
     refs: ['PA-1', 'PA-2', 'PA-3', 'PS-1'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 2, diff: 2,
     concept: 'acute-abscess-and-necrotizing-patterns', sec: 'perio-acute', hy: HY.acute },
 
-  { ...BASE, id: 'b-perio-0111', case: 'c-perio-0003', phase: 'dx',
+  { ...BASE, id: 'b-perio-0111', case: 'c-perio-0003', phase: 'dx', checked: R3,
     stem: 'How is the furcation involvement at tooth 19 classified by horizontal degree (Hamp, Nyman and Lindhe) and vertical subclass (Tarnow and Fletcher)?',
     choices: ['Degree I, subclass B', 'Degree II, subclass B', 'Degree II, subclass C', 'Degree I, subclass C'],
     answer: 1,
@@ -188,7 +180,7 @@ const items = [
     refs: ['FM-2', 'FM-3'], cc: 'CC22', cc2: ['CC36'], fk: 'FK6', cog: 2, diff: 2,
     concept: 'furcation-classification', sec: 'perio-exam' },
 
-  { ...BASE, id: 'b-perio-0112', case: 'c-perio-0003', phase: 'tx',
+  { ...BASE, id: 'b-perio-0112', case: 'c-perio-0003', phase: 'tx', checked: R3,
     stem: 'A colleague suggests placing a chlorhexidine gluconate chip in the tooth 19 pocket at today\'s visit. Which response matches the product\'s FDA label?',
     choices: ['Place it today: the label calls for a pocket of 5 mm or more',
       'Hold off: the label does not allow it with his levothyroxine',
@@ -205,7 +197,7 @@ const items = [
     concept: 'local-delivery-labels', sec: 'perio-therapy' },
 
   // ---------- c-perio-0004: gingivitis, calculus, return to health ----------
-  { ...BASE, id: 'b-perio-0113', case: 'c-perio-0004', phase: 'dx',
+  { ...BASE, id: 'b-perio-0113', case: 'c-perio-0004', phase: 'dx', checked: R2,
     stem: 'Which diagnosis best fits her findings?',
     choices: ['Generalized plaque-induced gingivitis',
       'Localized plaque-induced gingivitis',
@@ -221,7 +213,7 @@ const items = [
     refs: ['PH-1', 'PH-2', 'PH-3', 'PS-2'], cc: 'CC22', fk: 'FK5', cog: 2, diff: 1,
     concept: 'intact-health-and-gingivitis', sec: 'perio-health-gingivitis', hy: HY.gingivitis },
 
-  { ...BASE, id: 'b-perio-0114', case: 'c-perio-0004', phase: 'clear', fmt: 'except',
+  { ...BASE, id: 'b-perio-0114', case: 'c-perio-0004', phase: 'clear', fmt: 'except', checked: R2,
     stem: 'Each of the following statements about the calculus on her mandibular incisors is correct EXCEPT one. Which is the EXCEPTION?',
     choices: ['It forms when plaque biofilm mineralizes',
       'Its rough surface favors bacterial adhesion and growth',
@@ -237,7 +229,7 @@ const items = [
     refs: ['BF-5', 'PH-2'], cc: 'CC22', fk: 'FK5', fk2: ['FK7'], cog: 2, diff: 2,
     concept: 'calculus-and-plaque-removal', sec: 'perio-biofilm-risk' },
 
-  { ...BASE, id: 'b-perio-0115', case: 'c-perio-0004', phase: 'fu',
+  { ...BASE, id: 'b-perio-0115', case: 'c-perio-0004', phase: 'fu', checked: R2,
     stem: 'Six weeks after professional plaque and calculus removal and new home-care habits, she bleeds at 6% of sites, all depths are 3 mm or less, and there is still no attachment loss. Which describes her periodontium now?',
     choices: ['Plaque-induced gingivitis in remission',
       'Gingival health on a reduced periodontium',
@@ -254,7 +246,7 @@ const items = [
     concept: 'intact-health-and-gingivitis', sec: 'perio-health-gingivitis', hy: HY.gingivitis },
 
   // ---------- c-perio-0005: residual pocket at a mandibular molar furcation ----------
-  { ...BASE, id: 'b-perio-0116', case: 'c-perio-0005', phase: 'plan',
+  { ...BASE, id: 'b-perio-0116', case: 'c-perio-0005', phase: 'plan', checked: R4,
     stem: 'According to the EFP S3 guideline, which is the most appropriate treatment for the residual pocket at tooth 30?',
     choices: ['Periodontal regenerative surgery',
       'Extraction and an implant',
@@ -270,23 +262,7 @@ const items = [
     refs: ['SX-1', 'PR-6', 'SX-2', 'PT-4'], cc: 'CC22', cc2: ['CC37'], fk: 'FK6', cog: 3, diff: 2,
     concept: 'regenerative-surgery-indications', sec: 'perio-surgery' },
 
-  { ...BASE, id: 'b-perio-0118', case: 'c-perio-0005', phase: 'fu',
-    stem: 'At reevaluation after the surgery at tooth 30, no pocket deeper than 4 mm bleeds and none measures 6 mm or more. According to the EFP S3 guideline, how should his supportive care visits be scheduled?',
-    choices: ['Every 3 months for life, whatever his risk',
-      'Every 6 to 24 months, set by his risk profile',
-      'Every 1 to 6 months, set by his risk profile',
-      'Every 3 to 12 months, set by his risk profile'],
-    answer: 3,
-    ex: 'Once the endpoints of therapy are met, the patient enters supportive periodontal care, with visits from every 3 months up to every 12 months, tailored to his risk profile and periodontal condition, and adherence to them is strongly promoted. The tempting wrong answer is every 3 months for life, which gives everyone the shortest interval instead of tailoring it.',
-    why: ['The interval is tailored to his risk and periodontal condition, from every 3 months up to every 12; a fixed 3-month interval for everyone is not the guideline\'s approach.',
-      'The guideline\'s range is every 3 months up to every 12; its longest interval is 12 months, not 24.',
-      'The guideline\'s range is every 3 months up to every 12; its shortest interval is 3 months, not 1.',
-      'Correct. Supportive care visits run from every 3 months up to every 12 months, tailored to his risk and periodontal condition.'],
-    cue: 'Supportive care: every 3 to 12 months, set by risk.',
-    refs: ['PT-5', 'PT-11'], cc: 'CC22', cc2: ['CC37'], fk: 'FK5', cog: 2, diff: 2,
-    concept: 'supportive-care-interval', sec: 'perio-maintenance', hy: HY.spc },
-
-  { ...BASE, id: 'b-perio-0119', case: 'c-perio-0005', phase: 'dx',
+  { ...BASE, id: 'b-perio-0119', case: 'c-perio-0005', phase: 'dx', checked: R4,
     stem: 'Using the Hamp, Nyman and Lindhe degree and the Tarnow and Fletcher subclass, how should the furcation at tooth 30 be recorded?',
     choices: ['Degree I, subclass A', 'Degree I, subclass B', 'Degree II, subclass A', 'Degree II, subclass B'], answer: 2, fixed: true,
     ex: 'The horizontal degree is how far the probe enters: under 3 mm is degree I, over 3 mm without passing through is degree II. The vertical subclass is measured from the fornix: 3 mm or less is A, 4-6 mm is B. Tooth 30 measures 4 mm horizontally without passing through and 3 mm from the fornix: degree II, subclass A. The tempting wrong answer is subclass B, reached by using the 6 mm pocket depth, which is measured from the gingival margin instead.',
@@ -299,7 +275,7 @@ const items = [
     concept: 'furcation-classification', sec: 'perio-exam' },
 
   // ---------- c-perio-0006: peri-implantitis, radiograph selection, tooth prognosis ----------
-  { ...BASE, id: 'b-perio-0120', case: 'c-perio-0006', phase: 'dx',
+  { ...BASE, id: 'b-perio-0120', case: 'c-perio-0006', phase: 'dx', checked: R4,
     stem: 'Which diagnosis fits the implant at site 19?',
     choices: ['Peri-implant mucositis', 'Peri-implantitis',
       'Peri-implant health with reduced bone support',
@@ -314,7 +290,7 @@ const items = [
     refs: ['PI-1', 'PI-2', 'PI-3'], cc: 'CC22', cc2: ['CC36'], fk: 'FK5', cog: 3, diff: 2,
     concept: 'peri-implant-diagnosis-patterns', sec: 'perio-peri-implant', hy: HY.implantDx },
 
-  { ...BASE, id: 'b-perio-0121', case: 'c-perio-0006', phase: 'plan', fmt: 'not',
+  { ...BASE, id: 'b-perio-0121', case: 'c-perio-0006', phase: 'plan', fmt: 'not', checked: R4,
     stem: 'Which approach to her periodontal radiographs is NOT consistent with the ADA/FDA radiograph selection guide?',
     choices: ['Bitewing images to assess her interproximal bone crests',
       'Selected periapical images of tooth 3 and other sites with findings',
@@ -330,7 +306,7 @@ const items = [
     refs: ['RAD-1'], cc: 'CC22', fk: 'FK1', cog: 2, diff: 2,
     concept: 'periodontal-radiograph-selection', sec: 'perio-radiographs', hy: HY.radSelect },
 
-  { ...BASE, id: 'b-perio-0122', case: 'c-perio-0006', phase: 'dx',
+  { ...BASE, id: 'b-perio-0122', case: 'c-perio-0006', phase: 'dx', checked: R4,
     stem: 'She asks whether tooth 3 is "a lost cause" because of its furcation. Which statement about its prognosis is best supported?',
     choices: ['Her smoking does not change it, and it stays the same while the furcation remains',
       'Her smoking does not change it, but it can improve with treatment and risk control',
@@ -347,7 +323,7 @@ const items = [
     concept: 'tooth-and-patient-prognosis-factors', sec: 'perio-prognosis', hy: HY.prognosis },
 
   // ---------- c-perio-0007: maintenance with uncontrolled risk factors ----------
-  { ...BASE, id: 'b-perio-0123', case: 'c-perio-0007', phase: 'clear',
+  { ...BASE, id: 'b-perio-0123', case: 'c-perio-0007', phase: 'clear', checked: R3,
     stem: 'He asks whether his gum disease caused his diabetes or will cause a heart attack. Which answer is best supported?',
     choices: ['Periodontitis is linked to both, but it has not been shown to cause them',
       'Periodontitis has been shown to cause his diabetes, but not heart attacks',
@@ -363,7 +339,7 @@ const items = [
     refs: ['PSY-2'], cc: 'CC22', fk: 'FK5', cog: 2, diff: 2,
     concept: 'periodontitis-systemic-association', sec: 'perio-systemic' },
 
-  { ...BASE, id: 'b-perio-0124', case: 'c-perio-0007', phase: 'dx',
+  { ...BASE, id: 'b-perio-0124', case: 'c-perio-0007', phase: 'dx', checked: R3,
     stem: 'Which risk-factor step does the EFP S3 guideline recommend making part of his supportive care?',
     choices: ['Weight-loss counseling and an exercise program',
       'Smoking cessation support and better diabetes control',
@@ -379,7 +355,7 @@ const items = [
     refs: ['BF-4'], cc: 'CC22', fk: 'FK5', fk2: ['FK7'], cog: 2, diff: 2,
     concept: 'gingivitis-and-periodontitis-risk-modifiers', sec: 'perio-biofilm-risk', hy: HY.smoking },
 
-  { ...BASE, id: 'b-perio-0125', case: 'c-perio-0007', phase: 'dx',
+  { ...BASE, id: 'b-perio-0125', case: 'c-perio-0007', phase: 'dx', checked: R3,
     stem: 'Using the 2017 classification\'s thresholds, which describes his gingival status at this visit?',
     choices: ['Gingival health on an intact periodontium',
       'Gingivitis in a treated periodontitis patient',
@@ -395,7 +371,7 @@ const items = [
     refs: ['PH-4', 'PH-5'], cc: 'CC22', fk: 'FK5', cog: 2, diff: 2,
     concept: 'health-on-reduced-periodontium', sec: 'perio-health-gingivitis' },
 
-  { ...BASE, id: 'b-perio-0126', case: 'c-perio-0007', phase: 'fu',
+  { ...BASE, id: 'b-perio-0126', case: 'c-perio-0007', phase: 'fu', checked: R3,
     stem: 'He asks whether a medicine could be added to protect his gums. Which plan for his supportive care fits the EFP S3 guideline?',
     choices: ['Daily sub-antimicrobial-dose doxycycline added to his plaque removal',
       'Systemic amoxicillin and metronidazole twice a year',
@@ -412,7 +388,7 @@ const items = [
     concept: 'adjuncts-and-antibiotics', sec: 'perio-therapy' },
 
   // ---------- c-perio-0008: abscess in a treated patient, furcation molar, supportive care ----------
-  { ...BASE, id: 'b-perio-0127', case: 'c-perio-0008', phase: 'dx',
+  { ...BASE, id: 'b-perio-0127', case: 'c-perio-0008', phase: 'dx', checked: R3,
     stem: 'Which assessment of the lesion at tooth 3, and of how soon it needs care, is best supported?',
     choices: ['An endo-periodontal lesion; it can wait for her next visit, since it drains',
       'A periodontal abscess; it can wait for her next visit, since it drains',
@@ -428,7 +404,7 @@ const items = [
     refs: ['PA-1', 'PA-3'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 2, diff: 2,
     concept: 'acute-abscess-and-necrotizing-patterns', sec: 'perio-acute', hy: HY.acute },
 
-  { ...BASE, id: 'b-perio-0128', case: 'c-perio-0008', phase: 'plan',
+  { ...BASE, id: 'b-perio-0128', case: 'c-perio-0008', phase: 'plan', checked: R3,
     stem: 'Once the acute lesion at tooth 3 has resolved, the tooth has a 6 mm residual pocket. She asks whether the tooth should be taken out because of its furcations. Which answer is best supported?',
     choices: ['Yes: two Class II furcations on one molar make it hopeless',
       'No: treat it periodontally; furcation involvement is no reason to extract',
@@ -444,7 +420,7 @@ const items = [
     refs: ['PR-6'], cc: 'CC22', cc2: ['CC37'], fk: 'FK6', cog: 3, diff: 2,
     concept: 'furcation-treatment-not-extraction', sec: 'perio-surgery' },
 
-  { ...BASE, id: 'b-perio-0129', case: 'c-perio-0008', phase: 'fu',
+  { ...BASE, id: 'b-perio-0129', case: 'c-perio-0008', phase: 'fu', checked: R3,
     stem: 'Six months later she says her gums feel fine and she would rather come in only when something hurts. Which answer fits the EFP S3 guideline?',
     choices: ['Visits can stop once every pocket is 4 mm or less',
       'Visits every 18 to 24 months, since she cleans between her teeth daily',
@@ -461,7 +437,7 @@ const items = [
     concept: 'supportive-care-interval', sec: 'perio-maintenance', hy: HY.spc },
 
   // ---------- c-perio-0009: drug-influenced enlargement, recession, endo-perio lesion ----------
-  { ...BASE, id: 'b-perio-0130', case: 'c-perio-0009', phase: 'dx',
+  { ...BASE, id: 'b-perio-0130', case: 'c-perio-0009', phase: 'dx', checked: R2,
     stem: 'Which of his medicines is most likely linked to the gingival enlargement?',
     choices: ['Phenytoin', 'Lisinopril', 'Omeprazole', 'Loratadine'],
     answer: 0,
@@ -474,7 +450,7 @@ const items = [
     refs: ['GE-1'], cc: 'CC22', fk: 'FK5', cog: 2, diff: 1,
     concept: 'drug-influenced-gingival-enlargement', sec: 'perio-systemic' },
 
-  { ...BASE, id: 'b-perio-0131', case: 'c-perio-0009', phase: 'dx',
+  { ...BASE, id: 'b-perio-0131', case: 'c-perio-0009', phase: 'dx', checked: R2,
     stem: 'In the 2017 description of recession, which notation fits the CEJ and the cervical step at tooth 10?',
     choices: ['Class A+', 'Class A-', 'Class B+', 'Class B-'], answer: 0, fixed: true,
     ex: 'The recession description records whether the CEJ can be identified (A, detectable; B, not) and whether a cervical step deeper than 0.5 mm is present (+) or not (-). At tooth 10 the CEJ is identifiable and a 1 mm step is present, so the notation is A+. The tempting wrong answer is B+, from reading the step at the cervical area as a CEJ that cannot be found.',
@@ -486,7 +462,7 @@ const items = [
     refs: ['MG-1'], cc: 'CC22', fk: 'FK1', cog: 2, diff: 2,
     concept: 'recession-and-gingival-phenotype', sec: 'perio-mucogingival' },
 
-  { ...BASE, id: 'b-perio-0132', case: 'c-perio-0009', phase: 'dx',
+  { ...BASE, id: 'b-perio-0132', case: 'c-perio-0009', phase: 'dx', checked: R2,
     stem: 'Under the 2017 classification, which diagnosis and outlook fit tooth 8?',
     choices: ['Periodontitis at tooth 8; its outlook follows his stage and grade',
       'Endo-periodontal lesion without root damage; fair after retreatment',
@@ -503,7 +479,7 @@ const items = [
     concept: 'endo-perio-lesion-prognosis', sec: 'perio-acute' },
 
   // ---------- Standalones (b-perio-0133 to 0160) ----------
-  { ...BASE, id: 'b-perio-0133', phase: 'dx',
+  { ...BASE, id: 'b-perio-0133', phase: 'dx', checked: R3,
     pbox: { patient: 'Female, 41 years old', cc: '"I want to make sure my gums are okay after last year\'s surgery." (recall visit)',
       hx: ['Crown lengthening at teeth 12 and 13 (2025) before new crowns', 'No history of periodontitis',
         'Hypothyroidism; levothyroxine 50 mcg daily', 'No known drug allergies', 'Teacher; never smoked'],
@@ -524,7 +500,7 @@ const items = [
     refs: ['PH-4'], cc: 'CC22', fk: 'FK5', cog: 2, diff: 2,
     concept: 'health-on-reduced-periodontium', sec: 'perio-health-gingivitis' },
 
-  { ...BASE, id: 'b-perio-0134', phase: 'plan',
+  { ...BASE, id: 'b-perio-0134', phase: 'plan', checked: R2,
     pbox: { patient: 'Male, 36 years old', cc: '"My dentist said I have tartar under my gums." (1 month)',
       hx: ['Generalized stage III periodontitis, grade B, diagnosed today', 'Asthma; albuterol inhaler as needed',
         'No known drug allergies', 'Chef; never smoked'],
@@ -542,7 +518,7 @@ const items = [
     refs: ['BF-5', 'PT-1', 'PT-2'], cc: 'CC22', fk: 'FK5', fk2: ['FK7'], cog: 2, diff: 1,
     concept: 'calculus-and-plaque-removal', sec: 'perio-biofilm-risk' },
 
-  { ...BASE, id: 'b-perio-0135', phase: 'dx',
+  { ...BASE, id: 'b-perio-0135', phase: 'dx', checked: R1x1,
     pbox: { patient: 'Male, 47 years old', cc: '"My gums never bleed, but my wife says my breath is bad." (1 year)',
       hx: ['Hyperlipidemia; atorvastatin 20 mg daily', 'No known drug allergies', 'Roofer; smokes 25 cigarettes a day for 30 years'],
       findings: ['Heavy plaque and supragingival calculus on most teeth', 'Probing depths 5-6 mm at the molars; interdental CAL 4-5 mm',
@@ -562,7 +538,7 @@ const items = [
     refs: ['BF-3', 'BF-4'], cc: 'CC22', fk: 'FK5', fk2: ['FK7'], cog: 2, diff: 2,
     concept: 'gingivitis-and-periodontitis-risk-modifiers', sec: 'perio-biofilm-risk', hy: HY.smoking },
 
-  { ...BASE, id: 'b-perio-0136', phase: 'dx',
+  { ...BASE, id: 'b-perio-0136', phase: 'dx', checked: R1x1,
     pbox: { patient: 'Female, 33 years old', cc: '"I\'m due for my checkup." (routine visit)',
       hx: ['Impacted tooth 17 removed (2024)', 'Brushes hard with a medium-bristle brush', 'No medications; no known drug allergies'],
       findings: ['Tooth 3 mesial and tooth 14 mesial: interdental CAL 2 mm, probing depth 4 mm', 'Tooth 18 distal: CAL 3 mm next to the extraction site',
@@ -582,7 +558,7 @@ const items = [
     refs: ['PS-2'], cc: 'CC22', fk: 'FK6', cog: 2, diff: 2,
     concept: 'periodontitis-case-definition', sec: 'perio-exam' },
 
-  { ...BASE, id: 'b-perio-0137', phase: 'clear',
+  { ...BASE, id: 'b-perio-0137', phase: 'clear', checked: R2,
     pbox: { patient: 'Male, 66 years old', cc: '"One of my lower front teeth feels loose." (3 months)',
       hx: ['Generalized periodontitis, treated in 2019; missed supportive care since 2022', 'Atrial fibrillation; apixaban 5 mg twice daily',
         'No known drug allergies', 'Retired mail carrier; quit smoking in 2010'],
@@ -603,7 +579,7 @@ const items = [
     refs: ['FM-4'], cc: 'CC22', cc2: ['CC36'], fk: 'FK6', cog: 2, diff: 2,
     concept: 'mobility-and-probing-limits', sec: 'perio-exam' },
 
-  { ...BASE, id: 'b-perio-0139', phase: 'dx',
+  { ...BASE, id: 'b-perio-0139', phase: 'dx', checked: R3,
     pbox: { patient: 'Female, 45 years old', cc: '"I moved here and need a new dentist." (1 month)',
       hx: ['Records from her previous dentist: probing depths only (deepest 5 mm) and radiographs from last month',
         'No teeth lost to periodontitis', 'Migraine; propranolol 40 mg daily; no known drug allergies'],
@@ -622,7 +598,7 @@ const items = [
     refs: ['PS-3', 'PS-4', 'PS-5'], cc: 'CC22', fk: 'FK1', cog: 2, diff: 2,
     concept: 'radiographic-bone-loss-in-classification', sec: 'perio-radiographs' },
 
-  { ...BASE, id: 'b-perio-0140', phase: 'dx',
+  { ...BASE, id: 'b-perio-0140', phase: 'dx', checked: R2,
     pbox: { patient: 'Male, 44 years old', cc: '"Food keeps getting stuck by my upper right back tooth." (2 months)',
       hx: ['No teeth lost to periodontitis', 'Gout; allopurinol 300 mg daily', 'Never smoked'],
       findings: ['28 teeth present', 'Worst site, tooth 3 mesial: interdental CAL 4 mm, probing depth 5 mm; bone loss 28% of the root length, in the coronal third',
@@ -642,7 +618,7 @@ const items = [
     refs: ['PS-3', 'PS-4', 'PS-5'], cc: 'CC22', fk: 'FK6', cog: 3, diff: 2,
     concept: 'stage-severity-and-complexity', sec: 'perio-staging-grading', hy: HY.stage },
 
-  { ...BASE, id: 'b-perio-0141', phase: 'dx',
+  { ...BASE, id: 'b-perio-0141', phase: 'dx', checked: R1x2,
     pbox: { patient: 'Male, 61 years old', cc: '"My front teeth have spread apart and feel loose." (8 months)',
       hx: ['Teeth 2 and 31 extracted for periodontitis (2023); third molars removed at age 20', 'Type 2 diabetes; HbA1c 6.6% (last month)',
         'Metformin 500 mg twice daily', 'Never smoked'],
@@ -663,7 +639,7 @@ const items = [
     refs: ['PS-4', 'PS-5'], cc: 'CC22', fk: 'FK6', cog: 3, diff: 2,
     concept: 'stage-severity-and-complexity', sec: 'perio-staging-grading', hy: HY.stage },
 
-  { ...BASE, id: 'b-perio-0142', phase: 'dx',
+  { ...BASE, id: 'b-perio-0142', phase: 'dx', checked: R3,
     pbox: { patient: 'Male, 60 years old', cc: '"My gums have been receding." (1 year)',
       hx: ['Treated at this office for 10 years; periapical radiographs of tooth 19 from 5 years ago are on file', 'No diabetes; no medications',
         'Never smoked'],
@@ -684,7 +660,7 @@ const items = [
     refs: ['PS-7', 'PS-8', 'PS-9', 'PS-10'], cc: 'CC22', fk: 'FK6', cog: 3, diff: 3,
     concept: 'grade-evidence-and-modifiers', sec: 'perio-staging-grading', hy: HY.grade },
 
-  { ...BASE, id: 'b-perio-0143', phase: 'dx',
+  { ...BASE, id: 'b-perio-0143', phase: 'dx', checked: R3,
     pbox: { patient: 'Female, 50 years old', cc: '"I haven\'t been to a dentist in years." (new patient)',
       hx: ['No earlier dental records or radiographs', 'No diabetes', 'Osteoarthritis; acetaminophen as needed', 'No known drug allergies', 'Farmer; never smoked'],
       findings: ['Heavy plaque and calculus throughout', 'Worst site, tooth 14 mesial: interdental CAL 2 mm; bone loss 10% of the root length',
@@ -704,7 +680,7 @@ const items = [
     refs: ['PS-7', 'PS-9', 'PS-10', 'PS-4'], cc: 'CC22', fk: 'FK6', cog: 3, diff: 2,
     concept: 'grade-evidence-and-modifiers', sec: 'perio-staging-grading', hy: HY.grade },
 
-  { ...BASE, id: 'b-perio-0144', phase: 'plan',
+  { ...BASE, id: 'b-perio-0144', phase: 'plan', checked: R3,
     pbox: { patient: 'Female, 38 years old', cc: '"The gum around my new front crown stays red and bleeds." (5 months)',
       hx: ['Crown on tooth 9 placed 6 months ago after a fracture; its margin was placed deep below the gingiva', 'Hypothyroidism; levothyroxine 88 mcg daily',
         'No known drug allergies', 'Graphic designer; never smoked'],
@@ -725,7 +701,7 @@ const items = [
     refs: ['PS-11'], cc: 'CC22', fk: 'FK6', cog: 2, diff: 2,
     concept: 'supracrestal-tissue-attachment', sec: 'perio-staging-grading' },
 
-  { ...BASE, id: 'b-perio-0145', phase: 'dx',
+  { ...BASE, id: 'b-perio-0145', phase: 'dx', checked: R1x2,
     pbox: { patient: 'Female, 52 years old', cc: '"There\'s a bad taste around one of my lower back teeth." (3 weeks)',
       hx: ['Large restoration in tooth 30 (2020)', 'No history of periodontitis', 'Asthma; fluticasone inhaler twice daily', 'No known drug allergies', 'Lawyer; never smoked'],
       findings: ['Tooth 30: no response to cold or to the electric pulp test', 'Tooth 30 distal: isolated, narrow 9 mm pocket; all other sites 3 mm or less, with no attachment loss',
@@ -742,7 +718,7 @@ const items = [
     refs: ['PA-3', 'PS-2', 'PA-1', 'PA-2'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 2, diff: 2,
     concept: 'endo-perio-lesion-prognosis', sec: 'perio-acute' },
 
-  { ...BASE, id: 'b-perio-0146', phase: 'dx',
+  { ...BASE, id: 'b-perio-0146', phase: 'dx', checked: R1x1,
     pbox: { patient: 'Female, 31 years old', cc: '"My lower front tooth looks longer than the others." (1 year)',
       hx: ['Orthodontic treatment at age 14', 'No medications', 'No known drug allergies', 'Nurse; never smoked'],
       findings: ['Tooth 24: 2 mm of buccal recession; the CEJ can be identified, with no cervical step', 'Tooth 24: gingival thickness 0.6 mm; keratinized tissue width 1 mm',
@@ -762,7 +738,7 @@ const items = [
     refs: ['MG-1'], cc: 'CC22', fk: 'FK1', cog: 2, diff: 1,
     concept: 'recession-and-gingival-phenotype', sec: 'perio-mucogingival' },
 
-  { ...BASE, id: 'b-perio-0147', phase: 'dx',
+  { ...BASE, id: 'b-perio-0147', phase: 'dx', checked: R3,
     pbox: { patient: 'Male, 54 years old', cc: '"My upper canine looks longer and is sensitive to cold." (6 months)',
       hx: ['Generalized stage III periodontitis, grade B; steps 1 and 2 completed last year', 'Hyperlipidemia; rosuvastatin 10 mg daily',
         'No known drug allergies', 'Mechanic; never smoked'],
@@ -783,7 +759,7 @@ const items = [
     refs: ['MG-2'], cc: 'CC22', fk: 'FK1', cog: 2, diff: 3,
     concept: 'cairo-recession-types', sec: 'perio-mucogingival' },
 
-  { ...BASE, id: 'b-perio-0148', phase: 'dx',
+  { ...BASE, id: 'b-perio-0148', phase: 'dx', checked: R1x1,
     pbox: { patient: 'Male, 67 years old', cc: '"Pus comes out around my implant when I press on it." (2 weeks)',
       hx: ['Implant at site 30 placed at another office 8 years ago; no records or radiographs from then are available',
         'History of stage III periodontitis', 'Type 2 diabetes; HbA1c 6.9% (last month); metformin 1,000 mg twice daily', 'No known drug allergies', 'Retired accountant; never smoked'],
@@ -802,7 +778,7 @@ const items = [
     refs: ['PI-4', 'PI-1', 'PI-2'], cc: 'CC22', cc2: ['CC36'], fk: 'FK5', cog: 3, diff: 2,
     concept: 'peri-implant-diagnosis-patterns', sec: 'perio-peri-implant', hy: HY.implantDx },
 
-  { ...BASE, id: 'b-perio-0149', phase: 'dx', fmt: 'except',
+  { ...BASE, id: 'b-perio-0149', phase: 'dx', fmt: 'except', checked: R2,
     stem: 'The 2017 World Workshop consensus found strong evidence linking each of the following to peri-implantitis EXCEPT one, for which it judged the data inconclusive. Which is the EXCEPTION?',
     choices: ['Smoking', 'A history of severe periodontitis', 'Poor plaque control', 'Irregular maintenance visits'],
     answer: 0,
@@ -815,7 +791,7 @@ const items = [
     refs: ['PI-5', 'BF-4'], cc: 'CC22', cc2: ['CC36'], fk: 'FK5', cog: 2, diff: 2,
     concept: 'peri-implant-progression-risks', sec: 'perio-peri-implant' },
 
-  { ...BASE, id: 'b-perio-0150', phase: 'dx',
+  { ...BASE, id: 'b-perio-0150', phase: 'dx', checked: R2,
     stem: 'A patient with peri-implantitis at one implant asks how fast it will get worse. Compared with periodontitis, how does peri-implantitis usually progress?',
     choices: ['Slower, at a steady, linear rate',
       'At the same rate, in bursts',
@@ -831,7 +807,7 @@ const items = [
     refs: ['PI-5'], cc: 'CC22', cc2: ['CC36'], fk: 'FK5', cog: 2, diff: 2,
     concept: 'peri-implant-progression-risks', sec: 'perio-peri-implant' },
 
-  { ...BASE, id: 'b-perio-0151', phase: 'prev',
+  { ...BASE, id: 'b-perio-0151', phase: 'prev', checked: R2,
     pbox: { patient: 'Female, 58 years old', cc: '"I\'m getting the crown on my implant today." (scheduled visit)',
       hx: ['Implant at site 30 placed 4 months ago', 'History of stage II periodontitis; in supportive care every 6 months', 'Hypertension; amlodipine 5 mg daily',
         'No known drug allergies', 'Librarian; never smoked'],
@@ -852,7 +828,7 @@ const items = [
     refs: ['PI-6'], cc: 'CC22', cc2: ['CC36'], fk: 'FK5', cog: 2, diff: 1,
     concept: 'peri-implant-baseline-monitoring', sec: 'perio-peri-implant' },
 
-  { ...BASE, id: 'b-perio-0152', phase: 'prev',
+  { ...BASE, id: 'b-perio-0152', phase: 'prev', checked: R1x1,
     pbox: { patient: 'Male, 63 years old', cc: '"Just here for my implant checkup." (recall visit)',
       hx: ['Implant at site 8 restored 2 years ago; probing depth 5 mm and a radiograph recorded when the crown was placed', 'Hyperlipidemia; atorvastatin 40 mg daily',
         'No known drug allergies', 'Real estate agent; never smoked'],
@@ -873,7 +849,7 @@ const items = [
     refs: ['PI-6', 'PI-1'], cc: 'CC22', cc2: ['CC36'], fk: 'FK5', cog: 2, diff: 2,
     concept: 'peri-implant-baseline-monitoring', sec: 'perio-peri-implant' },
 
-  { ...BASE, id: 'b-perio-0154', phase: 'plan',
+  { ...BASE, id: 'b-perio-0154', phase: 'plan', checked: R2,
     pbox: { patient: 'Male, 59 years old', cc: '"My dentist said two of my back teeth have bone loss between the roots." (1 month)',
       hx: ['Generalized stage III periodontitis, grade B; steps 1 and 2 completed 3 months ago', 'Hyperlipidemia; simvastatin 20 mg daily',
         'Never smoked'],
@@ -894,7 +870,7 @@ const items = [
     refs: ['PR-5', 'PR-6'], cc: 'CC22', cc2: ['CC37'], fk: 'FK6', cog: 2, diff: 2,
     concept: 'furcation-and-prognosis', sec: 'perio-prognosis' },
 
-  { ...BASE, id: 'b-perio-0155', phase: 'plan',
+  { ...BASE, id: 'b-perio-0155', phase: 'plan', checked: R1x1,
     pbox: { patient: 'Female, 48 years old', cc: '"I\'m back for my recheck after the deep cleanings." (reevaluation)',
       hx: ['Generalized stage III periodontitis, grade B; steps 1 and 2 completed 3 months ago', 'Rheumatoid arthritis; methotrexate 15 mg weekly and folic acid 1 mg daily',
         'Never smoked; cleans between her teeth daily'],
@@ -915,7 +891,7 @@ const items = [
     refs: ['PT-3', 'PT-4', 'SX-1'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 3, diff: 2,
     concept: 'therapy-sequence-and-reevaluation', sec: 'perio-therapy', hy: HY.reeval },
 
-  { ...BASE, id: 'b-perio-0156', phase: 'plan', fmt: 'except',
+  { ...BASE, id: 'b-perio-0156', phase: 'plan', fmt: 'except', checked: R2,
     stem: 'The EFP S3 guideline advises against each of the following as an adjunct to subgingival instrumentation EXCEPT one. Which is the EXCEPTION?',
     choices: ['Local sustained-release chlorhexidine',
       'Systemic sub-antimicrobial-dose doxycycline',
@@ -931,7 +907,7 @@ const items = [
     refs: ['PT-6', 'PT-9'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 2, diff: 2,
     concept: 'adjuncts-and-antibiotics', sec: 'perio-therapy' },
 
-  { ...BASE, id: 'b-perio-0157', phase: 'tx',
+  { ...BASE, id: 'b-perio-0157', phase: 'tx', checked: R1x1,
     pbox: { patient: 'Female, 30 years old', cc: '"My gums are worse since I got pregnant." (3 months)',
       hx: ['Pregnant, 24 weeks', 'Generalized stage III periodontitis, grade B; steps 1 and 2 completed 3 months ago',
         'Her dentist has proposed minocycline microspheres (Arestin®) for the residual pockets', 'Prenatal vitamin daily', 'No known drug allergies', 'Never smoked'],
@@ -951,7 +927,7 @@ const items = [
     refs: ['LD-1'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 2, diff: 3,
     concept: 'local-delivery-labels', sec: 'perio-therapy' },
 
-  { ...BASE, id: 'b-perio-0158', phase: 'plan',
+  { ...BASE, id: 'b-perio-0158', phase: 'plan', checked: R1x2,
     pbox: { patient: 'Male, 52 years old', cc: '"I was told I need surgery on a few spots." (reevaluation)',
       hx: ['Generalized stage III periodontitis, grade B; steps 1 and 2 completed 3 months ago', 'Hypertension; hydrochlorothiazide 25 mg daily',
         'No known drug allergies', 'Pilot; never smoked; plaque on 10% of tooth surfaces'],
@@ -971,7 +947,7 @@ const items = [
     refs: ['SX-1', 'SX-2', 'PR-6'], cc: 'CC22', cc2: ['CC37'], fk: 'FK6', cog: 3, diff: 2,
     concept: 'regenerative-surgery-indications', sec: 'perio-surgery' },
 
-  { ...BASE, id: 'b-perio-0159', phase: 'fu', fmt: 'except',
+  { ...BASE, id: 'b-perio-0159', phase: 'fu', fmt: 'except', checked: R2,
     pbox: { patient: 'Female, 60 years old', cc: '"I\'m here for my three-month gum cleaning." (scheduled visit)',
       hx: ['Generalized stage III periodontitis; in supportive care every 3 months since 2023', 'Osteoporosis; alendronate 70 mg weekly',
         'No known drug allergies', 'Retired teacher; never smoked'],
@@ -991,7 +967,7 @@ const items = [
     refs: ['PT-8', 'PT-11'], cc: 'CC22', cc2: ['CC37'], fk: 'FK5', cog: 2, diff: 2,
     concept: 'maintenance-instruction-and-plaque-removal', sec: 'perio-maintenance' },
 
-  { ...BASE, id: 'b-perio-0160', phase: 'prev',
+  { ...BASE, id: 'b-perio-0160', phase: 'prev', checked: R3,
     pbox: { patient: 'Male, 54 years old', cc: '"My gums bleed and my breath is bad." (3 months)',
       hx: ['Type 2 diabetes since 2019; metformin 1,000 mg twice daily', 'Brought no lab results; says his diabetes is "under control"',
         'Hyperlipidemia; atorvastatin 20 mg daily', 'No known drug allergies', 'Delivery driver; never smoked'],
@@ -1083,7 +1059,7 @@ const cases = [
         'Attachment loss on 8 of the 28 teeth (molars, premolars and canines); bleeding on probing at 34% of sites',
         'Moderate plaque and subgingival calculus throughout',
         'No vertical bone loss of 3 mm or more, no Class II or III furcation involvement and no ridge defect; no mobility; bite stable'] },
-    stim: [], items: ['b-perio-0101', 'b-perio-0102', 'b-perio-0103', 'b-perio-0104'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-perio-0101', 'b-perio-0102', 'b-perio-0103'], beats: {}, added: ADDED, checked: R4 },
 
   { id: 'c-perio-0002', units: ['perio'],
     box: { patient: 'Male, 58 years old', cc: '"My gums bleed and several teeth feel loose." (4 months)',
@@ -1102,7 +1078,7 @@ const cases = [
         'Attachment loss on 13 of the 17 teeth; probing depths of 6 mm or more at 3 teeth',
         'Plaque on 55% of tooth surfaces; bleeding on probing at 26% of sites',
         'Mobility degree 1 at teeth 14 and 30; no tooth with mobility of degree 2 or more; bite stable, with no drifting or flaring'] },
-    stim: [], items: ['b-perio-0105', 'b-perio-0106', 'b-perio-0107', 'b-perio-0108', 'b-perio-0109'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-perio-0105', 'b-perio-0106', 'b-perio-0107', 'b-perio-0108', 'b-perio-0109'], beats: {}, added: ADDED, checked: R3 },
 
   { id: 'c-perio-0003', units: ['perio'],
     box: { patient: 'Male, 43 years old', cc: '"The gum by my lower left back tooth is very sore and swollen." (2 days)',
@@ -1116,7 +1092,7 @@ const cases = [
         'Interdental papillae intact, with no ulceration or necrosis',
         'Tooth 19 buccal furcation: the probe enters 4 mm horizontally and does not pass through to the lingual; vertical depth 5 mm from the fornix',
         'Mobility degree 1 at tooth 19'] },
-    stim: [], items: ['b-perio-0110', 'b-perio-0111', 'b-perio-0112'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-perio-0110', 'b-perio-0111', 'b-perio-0112'], beats: {}, added: ADDED, checked: R3 },
 
   { id: 'c-perio-0004', units: ['perio'],
     box: { patient: 'Female, 29 years old', cc: '"My gums bleed when I brush." (2 weeks)',
@@ -1130,7 +1106,7 @@ const cases = [
         'Plaque along the gingival margins; supragingival calculus on the lingual surfaces of the mandibular incisors',
         'Bleeding on probing at 22% of sites; all probing depths 3 mm or less',
         'No clinical attachment loss at any site; no bone loss on bitewing radiographs'] },
-    stim: [], items: ['b-perio-0113', 'b-perio-0114', 'b-perio-0115'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-perio-0113', 'b-perio-0114', 'b-perio-0115'], beats: {}, added: ADDED, checked: R2 },
 
   { id: 'c-perio-0005', units: ['perio'],
     box: { patient: 'Male, 46 years old', cc: '"I was told one spot on the lower right is still deep after my deep cleanings." (3 weeks)',
@@ -1144,7 +1120,7 @@ const cases = [
         'Tooth 30 buccal furcation: the probe enters 4 mm horizontally and does not pass through; vertical depth 3 mm from the fornix',
         'No intrabony defect on the periapical radiograph of tooth 30; no mobility',
         'All other sites 4 mm or less, none bleeding'] },
-    stim: [], items: ['b-perio-0116', 'b-perio-0118', 'b-perio-0119'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-perio-0116', 'b-perio-0119'], beats: {}, added: ADDED, checked: R4 },
 
   { id: 'c-perio-0006', units: ['perio'],
     box: { patient: 'Female, 62 years old', cc: '"The gum around my implant bleeds when I clean it." (1 month)',
@@ -1158,7 +1134,7 @@ const cases = [
         'Implant 30: no bleeding or suppuration; probing depth 4 mm, unchanged; bone level unchanged from baseline',
         'Tooth 3: probing depth 5 mm, CAL 4 mm, Class II furcation involvement on the buccal',
         'Other teeth: probing depths 2-4 mm; bleeding on probing at 8% of sites'] },
-    stim: [], items: ['b-perio-0120', 'b-perio-0121', 'b-perio-0122'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-perio-0120', 'b-perio-0121', 'b-perio-0122'], beats: {}, added: ADDED, checked: R4 },
 
   { id: 'c-perio-0007', units: ['perio'],
     box: { patient: 'Male, 55 years old', cc: '"I\'m here for my regular gum maintenance visit." (scheduled visit)',
@@ -1173,7 +1149,7 @@ const cases = [
         'Bleeding on probing at 6% of sites',
         'Plaque visible at several interproximal sites',
         'Attachment and bone levels unchanged from last year\'s chart and radiographs'] },
-    stim: [], items: ['b-perio-0123', 'b-perio-0124', 'b-perio-0125', 'b-perio-0126'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-perio-0123', 'b-perio-0124', 'b-perio-0125', 'b-perio-0126'], beats: {}, added: ADDED, checked: R3 },
 
   { id: 'c-perio-0008', units: ['perio'],
     box: { patient: 'Female, 44 years old', cc: '"The gum by my upper right back tooth suddenly got painful and swollen." (1 day)',
@@ -1186,7 +1162,7 @@ const cases = [
         'Tooth 3 responds normally to cold',
         'Tooth 3: Class II furcation involvement at the buccal and mesial entrances',
         'No other pocket of 6 mm or more'] },
-    stim: [], items: ['b-perio-0127', 'b-perio-0128', 'b-perio-0129'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-perio-0127', 'b-perio-0128', 'b-perio-0129'], beats: {}, added: ADDED, checked: R3 },
 
   { id: 'c-perio-0009', units: ['perio'],
     box: { patient: 'Male, 38 years old', cc: '"My front gums look swollen, and one tooth looks longer." (6 months)',
@@ -1201,7 +1177,7 @@ const cases = [
         'Tooth 8: isolated, narrow 9 mm labial pocket, with no swelling or pus; vertical root fracture seen on the periapical radiograph',
         'Tooth 10: 3 mm of buccal recession; the CEJ can be identified, with a 1 mm cervical step (root-surface concavity)',
         'Tooth 10: gingival thickness 0.8 mm, keratinized tissue width 2 mm; interproximal attachment loss 2 mm'] },
-    stim: [], items: ['b-perio-0130', 'b-perio-0131', 'b-perio-0132'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-perio-0130', 'b-perio-0131', 'b-perio-0132'], beats: {}, added: ADDED, checked: R2 },
 
   // The benchmark's case (docs/boards/bench/items.js c-perio-0001, verified 2026-10), renumbered: #87's blueprint took 0001.
   { id: 'c-perio-0010', units: ['perio', 'medcx'],
@@ -1219,7 +1195,9 @@ const cases = [
         'Interdental clinical attachment loss of 5-7 mm on 18 of 25 teeth; greatest loss 7 mm, on tooth 30',
         'Radiographs: horizontal bone loss to the middle third of the roots; 4-mm vertical defect on the mesial of tooth 30; bone loss at the worst site about 50% of the root',
         'Tooth 30: class II furcation involvement; mobility degree 1'] },
-    stim: [], items: ['b-perio-0002', 'b-perio-0003', 'b-medcx-0006', 'b-medcx-0007'], beats: {}, added: '2026-10-11', checked: null },
+    stim: [], items: ['b-perio-0002', 'b-perio-0003', 'b-medcx-0006', 'b-medcx-0007'], beats: {}, added: '2026-10-11',
+    // Read with its four items by the benchmark's checks; the box is the benchmark's, word for word.
+    checked: { on: '2026-10-11', by: 'claude-sonnet subagent x2 (same family as writer), with its four items (bench)', round: 2 } },
 ];
 
 module.exports = { items, cases };
