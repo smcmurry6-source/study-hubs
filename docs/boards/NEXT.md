@@ -29,7 +29,7 @@ efetch when Europe PMC fails, and a `.local.pdf` wins over a cached copy. **Stil
 aae.org page: save it as a PDF) and `aap-mucogingival-2018` (Wiley), each as `.cache/boards-sources/<key>.local.pdf`, then a
 verifier pass on EN-89 and MG-3; optionally the full `aae-retreatment-2019`, which would let EN-86 to EN-88 lose `partial`.
 
-**Done 2026-12-08 (#PR, T-19: launch step 5, perio):** perio is `taught`: 58 checked items (27 standalone, 31 in 10
+**Done 2026-12-08 (#629, T-19: launch step 5, perio):** perio is `taught`: 58 checked items (27 standalone, 31 in 10
 cases), levels 0/39/19 (level 3 33%, no level 1), 5 negatives. That is 55 new items (`b-perio-0101` to `0160`) in the
 blueprint's 9 cases and 26 standalones, the three benchmark items (`b-perio-0001` to `0003`) and their case
 `c-perio-0010`, which also holds `b-medcx-0006` and `0007` (the build publishes those two now). Stage 4 on all 60 (two
@@ -136,7 +136,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    Merging into this branch: **a standing OK** (Sam, 2026-12-05: "Standing merge is good"): when CI is green, the session
    that opened a PR into `claude/boards-hub` merges it (a merge commit, not a squash, when it brings `main` in). `main`
    and PR #70 still wait for Sam's "merge".
-2. **T-18, T-19 and T-20 are done** (pharm #624, perio #PR, medcx #622: above): pharm, perio and medcx are `taught`
+2. **T-18, T-19 and T-20 are done** (pharm #624, perio #629, medcx #622: above): pharm, perio and medcx are `taught`
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks): endo and
    anes first (their facts are checked: facts round 2 left 2 endo records `unverified`, none in anes: T-21's table), opath and rad
