@@ -19,6 +19,16 @@ them): **"merge, launch all at once. yes to all other recomendations"**, then **
 - **At least 20% level 3, at most 20% level 1** in each unit (`BUILD_SPEC.md` 4.3).
 - **The exam note:** "INBDE · Aug–Oct 2028 (expected)"; the page stays up through October 2028.
 
+**Done 2026-12-06 (facts round 2, `claude/boards-facts-r2`):** the 52 records round 1 left `unverified` or `partial`
+(the endo records citing aae.org, LA-29 to LA-31, LA-37, LA-40, PI-7 to PI-10 and MG-3 to MG-5) were read against the PDFs
+Sam saved to Drive ("Boards" › "Hubs"), with the quote check, a verifier pass and a re-check of every rewrite
+(`verify/facts-r2/README.md`, which maps each file to its key): **43 verified, 6 partial (EN-86 to EN-88, LA-37, LA-40, MG-4),
+3 unverified (EN-37, a duplicate of EN-8; EN-89, `endo-outcomes-cos-2025`; MG-3, `aap-mucogingival-2018`)**. The AAE
+Treatment Standards executive summary is its own key (`DECISIONS.md`, 2026-12-06). `check-quotes.mjs` falls back to NCBI's
+efetch when Europe PMC fails, and a `.local.pdf` wins over a cached copy. **Still to read:** `endo-outcomes-cos-2025` (an
+aae.org page: save it as a PDF) and `aap-mucogingival-2018` (Wiley), each as `.cache/boards-sources/<key>.local.pdf`, then a
+verifier pass on EN-89 and MG-3; optionally the full `aae-retreatment-2019`, which would let EN-86 to EN-88 lose `partial`.
+
 **Done 2026-12-06 (#622, T-20: launch step 4, medcx finished):** #91 landed with its commits (T-06's 60 items and 8
 cases), then: `exam` and `ov.adex` out; stage 4a's 44 fixes confirmed applied (`verify/medcx-r2/README.md`); 13 of #91's items
 rewritten to level 3 (4 of them later dropped); the seven medcx benchmark items moved in (`b-medcx-0001` to `0005`, `0008`, `0009`; `0006` and
@@ -106,7 +116,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
 2. **T-19** (perio items; #87 is in): one unit a session. T-18 (pharm, #624: below) and T-20 (medcx, #622: above) are
    done.
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks): endo and
-   anes first (their facts exist, but 40 endo and 5 anes records are still `unverified`: T-21's table), opath and rad
+   anes first (their facts are checked: facts round 2 left 2 endo records `unverified`, none in anes: T-21's table), opath and rad
    after the image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
    is in), then **Chairside**: T-16 (with #95 and #101) and T-17.

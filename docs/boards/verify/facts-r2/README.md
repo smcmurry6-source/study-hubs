@@ -40,11 +40,48 @@ Each journal article's identity was also checked against NCBI's record for its P
 4. **Re-check** (`recheck-prompt.md`): a fresh agent read every rewrite that ended `verified` or `partial`
    (`recheck-*.json`).
 
-RESULTS
+## Results
+
+| | Verified | Partial | Unverified |
+|---|---|---|---|
+| The 52 records, before | 0 | 2 (MG-4, MG-5) | 50 |
+| The 52 records, after | 43 | 6 | 3 |
+| `endo.json` (93), before → after | 48 → 83 | 4 → 7 | 40 → 2 (and 1 `proposal`) |
+| `anes.json` (74) | 68 → 71 | 1 → 3 | 5 → 0 |
+| `perio.json` (71) | 63 → 68 | 3 → 2 | 5 → 1 |
+
+- **Verifiers** (`verdicts-*.json`): endo A 19 verified; endo B 18 verified, 1 partial (EN-88); anes 3 verified, 2 partial
+  (LA-37, LA-40); perio 5 verified. The commit after the verifier pass says "44 verified, 4 partial"; the right count then
+  was 45 and 3.
+- **Re-check** (`recheck-*.json`, five fresh agents on the 48 rewrites that ended `verified` or `partial`): 38 ok, 10 fixed
+  (EN-33, EN-34, EN-53, EN-54, EN-72, EN-86, EN-87, EN-88, EN-90, LA-37). Each fix was a claim that said more than its
+  quotes, cut back to what the source carries; EN-88 went from partial to verified there, and back (next point).
+- **The Executive Summary rule** (`../../DECISIONS.md`, 2026-12-06): a record citing
+  `aae-treatment-standards-summary-2019` says only what the summary's words say, and is `partial` where the summary says less
+  than the record set out to. EN-86 (the summary doesn't say why a missed canal fails), EN-87 (nor how procedural errors
+  affect cleaning and sealing) and EN-88 (nor how a separated instrument is managed) are `partial`, with that in
+  `conditions`; EN-91 is fully carried by the summary and the AAE competency paper and stays `verified`.
+- **No claim copies 8 words running from its source** (a script over every claim and `conditions` line in the 52 against
+  the cited sources' text): nine claims and four `conditions` lines were reworded, meaning and numbers kept. Two remaining
+  runs are lists of named items (EN-86's causes of failure, EN-87's procedural errors).
+- **The final quote check** on the 52: 87 cites, 80 exact, 3 loose, 0 missing, 4 unread (EN-89, MG-3 below).
+  `lint-items`: 0 errors. No item cites any of the 52, so nothing downstream changed.
 
 ## Still unreadable: the PDFs still missing
 
-STILL-MISSING
+| Key | Records | Why it's still unread | What would read it |
+|---|---|---|---|
+| `endo-outcomes-cos-2025` | EN-89 (`unverified`) | an aae.org web page; aae.org refuses scripts, and it wasn't among the saved PDFs | save the page from a browser as a PDF, `.cache/boards-sources/endo-outcomes-cos-2025.local.pdf` |
+| `aap-mucogingival-2018` | MG-3 (`unverified`) | Wiley (J Periodontol) refuses scripts and PMC has no copy | the article's PDF as `aap-mucogingival-2018.local.pdf` |
+| `aae-retreatment-2019` | none now | the full Treatment Standards; only the Executive Summary was saved | optional: with it, EN-86 to EN-88 could go back to the full document and lose `partial` |
+
+Two more are left for reasons other than an unreadable source:
+
+- **EN-37** stays `unverified` on purpose: it repeated EN-8 word for word, so its claim now says to cite EN-8 (ids are never
+  reused, so it isn't deleted).
+- **MG-4** stays `partial` on its content: its probe-angle point comes from one study's method, not a recommendation.
+- `intravascular-dental` (PMC, abstract only by script) no longer backs any record: LA-37 now cites
+  `local-anesthesia-review`, round 1's lead.
 
 ## The tooling
 
