@@ -1,0 +1,109 @@
+{
+  "unit": "anes",
+  "items_total": 36,
+  "case_items": 13,
+  "plan": {
+    "cog": { "1": 2, "2": 23, "3": 11 },
+    "negatives": { "count": 5, "concepts": ["amide-ester-classes", "onset-and-duration-factors", "oraverse-reversal-limits", "minimal-sedation-monitoring", "when-to-choose-pharmacologic-anxiety-control"] },
+    "notes": [
+      "Level 3 is 11 of 36 (31%) and level 1 is 2 of 36 (6%), so the unit stays at or above 20% level 3 if up to three level-3 items are dropped in stage 4b.",
+      "Negatives (fmt except, not or least, in capitals): 5 of 36 (14%); the concept carrying one has fmt. Never 'Which statement is false'.",
+      "Stage 4b lessons from medcx and perio: no key that is the one cautious option among confident ones; no second defensible answer (check every distractor against the fact's conditions); no mirror-pair options (one absolute against one 'case by case'); no hedge ('usually', 'may') only in the key; no case stem or box that names what a later item asks.",
+      "AAPD facts (stem_names AAPD) are pediatric guidance: use them in the teen case or name the AAPD in the stem; never present an AAPD number as the adult rule. ADA sedation facts are for adults (LA-82).",
+      "Overlaps with published items: pharm asks propranolol with epinephrine (b-pharm-0107, VC-3), lidocaine's elimination (b-pharm-0131, PK-6), midazolam with carbamazepine (b-pharm-0130) and opioids with benzodiazepines (b-pharm-0111); medcx asks the 0.04 mg cardiac epinephrine limit and its cartridge count (b-medcx-0135, 0136), hemophilia before an IANB (b-medcx-0142) and steroid stress dosing under local anesthesia (b-medcx-0150). Don't ask those angles again here.",
+      "Benchmark ids b-anes-0001 to 0003 (docs/boards/bench/items.js) are reserved: two use la-max-dose-calc and one the nonselective beta-blocker interaction, which pharm's b-pharm-0107 already asks. Part B writes b-anes-0101 on; cases c-anes-0001 on."
+    ]
+  },
+  "sections": [
+    { "sec": "anes-mechanism", "standalone": 3, "in_cases": 0, "fk": ["FK8", "FK1"], "cc": ["CC19"] },
+    { "sec": "anes-amides-esters", "standalone": 3, "in_cases": 0, "fk": ["FK8"], "cc": ["CC19", "CC27"] },
+    { "sec": "anes-vasoconstrictors", "standalone": 4, "in_cases": 1, "fk": ["FK8"], "cc": ["CC19", "CC27"] },
+    { "sec": "anes-max-doses", "standalone": 2, "in_cases": 2, "fk": ["FK8"], "cc": ["CC19", "CC27"] },
+    { "sec": "anes-techniques", "standalone": 3, "in_cases": 3, "fk": ["FK1"], "cc": ["CC19"] },
+    { "sec": "anes-complications", "standalone": 3, "in_cases": 3, "fk": ["FK8", "FK1"], "cc": ["CC27", "CC19"] },
+    { "sec": "anes-nitrous-sedation", "standalone": 3, "in_cases": 3, "fk": ["FK8"], "cc": ["CC19", "CC27"] },
+    { "sec": "anes-anxiety-pain", "standalone": 2, "in_cases": 1, "fk": ["FK9", "FK8"], "cc": ["CC15", "CC19"] }
+  ],
+  "concepts": [
+    { "concept": "sodium-channel-block", "sec": "anes-mechanism", "refs": ["LA-13"], "hy": null, "siblings": 1, "cog": 1, "phase": "tx" },
+    { "concept": "infected-tissue-and-ionization", "sec": "anes-mechanism", "refs": ["LA-17", "LA-16"], "hy": "Low tissue pH leaves more anesthetic ionized, so less crosses the nerve membrane.", "siblings": 1, "cog": 2, "phase": "tx" },
+    { "concept": "onset-and-duration-factors", "sec": "anes-mechanism", "refs": ["LA-16", "LA-18", "VC-9"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx", "fmt": "except" },
+
+    { "concept": "amide-ester-classes", "sec": "anes-amides-esters", "refs": ["LA-14"], "hy": null, "siblings": 1, "cog": 1, "phase": "tx", "fmt": "except" },
+    { "concept": "articaine-plasma-metabolism", "sec": "anes-amides-esters", "refs": ["LA-64", "LA-15", "LIV-6"], "hy": "Articaine is the amide cleared mostly by plasma esterases.", "siblings": 1, "cog": 2, "phase": "plan" },
+    { "concept": "ester-topical-sensitivity", "sec": "anes-amides-esters", "refs": ["LA-66", "LA-19", "LA-20"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
+
+    { "concept": "tca-vasoconstrictor-choice", "sec": "anes-vasoconstrictors", "refs": ["VC-5", "VC-3"], "hy": "TCAs exaggerate vasoconstrictors, levonordefrin most: minimize epinephrine and inject slowly.", "siblings": 2, "cog": 3, "phase": "plan" },
+    { "concept": "sulfite-sensitivity-plain-anesthetic", "sec": "anes-vasoconstrictors", "refs": ["VC-11", "LA-10"], "hy": "The bisulfite comes with the vasoconstrictor: a plain anesthetic avoids it.", "siblings": 1, "cog": 3, "phase": "plan" },
+    { "concept": "recent-stimulant-use", "sec": "anes-vasoconstrictors", "refs": ["VC-7"], "hy": null, "siblings": 1, "cog": 3, "phase": "plan" },
+    { "concept": "epinephrine-solution-acidity", "sec": "anes-vasoconstrictors", "refs": ["VC-10", "VC-9"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
+
+    { "concept": "la-max-dose-calc", "sec": "anes-max-doses", "refs": ["LA-1"], "hy": "Two limits can apply: mg/kg and an absolute total; the lower wins.", "siblings": 2, "cog": 2, "phase": "tx" },
+    { "concept": "pediatric-aapd-max-dose", "sec": "anes-max-doses", "refs": ["LA-5", "LA-4"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
+    { "concept": "dose-planning-with-sedation", "sec": "anes-max-doses", "refs": ["LA-25", "LA-5"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
+
+    { "concept": "supplemental-anesthesia-hot-tooth", "sec": "anes-techniques", "refs": ["LA-71", "LA-35", "LA-36", "LA-56"], "hy": "Lip numbness does not prove pulpal anesthesia; add articaine infiltration or an intraosseous injection.", "siblings": 1, "cog": 3, "phase": "tx" },
+    { "concept": "psa-msa-first-molar", "sec": "anes-techniques", "refs": ["LA-29", "LA-30"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
+    { "concept": "aspiration-false-negative", "sec": "anes-techniques", "refs": ["LA-37", "LA-8"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
+    { "concept": "ianb-failure-accessory-innervation", "sec": "anes-techniques", "refs": ["LA-67", "LA-27", "LA-28", "LA-68"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
+    { "concept": "limited-opening-mandibular-block", "sec": "anes-techniques", "refs": ["LA-34", "LA-33", "LA-27"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
+    { "concept": "palatal-approach-anterior-blocks", "sec": "anes-techniques", "refs": ["LA-69", "LA-31", "LA-32"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
+
+    { "concept": "paresthesia-definition-and-warning", "sec": "anes-complications", "refs": ["LA-41", "LA-11"], "hy": null, "siblings": 1, "cog": 2, "phase": "fu" },
+    { "concept": "soft-tissue-self-injury", "sec": "anes-complications", "refs": ["LA-73", "LA-24"], "hy": null, "siblings": 1, "cog": 2, "phase": "fu" },
+    { "concept": "allergy-versus-psychogenic-reaction", "sec": "anes-complications", "refs": ["LA-65", "SYN-2"], "hy": "True amide allergy is exceedingly rare; most reactions are psychogenic or to another cartridge component.", "siblings": 1, "cog": 3, "phase": "dx" },
+    { "concept": "systemic-toxicity-recognition-and-response", "sec": "anes-complications", "refs": ["LA-7", "LA-8", "LA-1"], "hy": "Toxicity is excitation then depression; stop the drug and secure airway and ventilation first.", "siblings": 1, "cog": 3, "phase": "tx" },
+    { "concept": "methemoglobinemia-risk-and-signs", "sec": "anes-complications", "refs": ["LA-9", "LA-22", "LA-23"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
+    { "concept": "oraverse-reversal-limits", "sec": "anes-complications", "refs": ["LA-42", "LA-44", "LA-45", "LA-43"], "hy": null, "siblings": 1, "cog": 2, "phase": "fu", "fmt": "except" },
+
+    { "concept": "nitrous-contraindication-screen", "sec": "anes-nitrous-sedation", "refs": ["LA-53", "LA-75", "RES-11", "LA-56"], "hy": "Recent middle-ear infection is on the AAPD list; asthma is not a contraindication.", "siblings": 1, "cog": 3, "phase": "plan" },
+    { "concept": "nitrous-is-not-local-anesthesia", "sec": "anes-nitrous-sedation", "refs": ["LA-56", "LA-74"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
+    { "concept": "post-nitrous-oxygen", "sec": "anes-nitrous-sedation", "refs": ["LA-52", "LA-75"], "hy": null, "siblings": 1, "cog": 2, "phase": "fu" },
+    { "concept": "sedation-level-drift", "sec": "anes-nitrous-sedation", "refs": ["LA-57", "LA-58", "LA-79", "LA-50"], "hy": "Purposeful response to voice marks moderate sedation; needing repeated or painful stimulation is deep.", "siblings": 1, "cog": 3, "phase": "tx" },
+    { "concept": "minimal-sedation-monitoring", "sec": "anes-nitrous-sedation", "refs": ["LA-47", "LA-63", "LA-59", "LA-49"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx", "fmt": "except" },
+    { "concept": "moderate-sedation-fasting-and-preparation", "sec": "anes-nitrous-sedation", "refs": ["LA-80", "LA-48", "LA-81"], "hy": null, "siblings": 1, "cog": 3, "phase": "plan" },
+
+    { "concept": "preemptive-nsaid-in-pulpitis", "sec": "anes-anxiety-pain", "refs": ["LA-72", "RX-1"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
+    { "concept": "anxiety-assessment-and-behavioral-plan", "sec": "anes-anxiety-pain", "refs": ["LA-83", "LA-84", "SYN-8"], "hy": "Measure anxiety with a validated scale; behavioral methods come first for most patients.", "siblings": 1, "cog": 3, "phase": "plan" },
+    { "concept": "when-to-choose-pharmacologic-anxiety-control", "sec": "anes-anxiety-pain", "refs": ["LA-85", "LA-84"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan", "fmt": "least" }
+  ],
+  "cases": [
+    { "id": "c-anes-0001", "units": ["anes"],
+      "outline": "An adult with a painful mandibular molar whose block is incomplete: the next anesthetic step, the visit's lidocaine ceiling, a numb tongue the next day, and a plan for the next visit. Give no pulpal diagnosis in the box or stems (endo asks that). Item 1 must not offer nitrous oxide as a fix that a stem later rules out, and no stem may name articaine before item 1 is answered.",
+      "box": { "patient": "Male, 29 years old, 82 kg (181 lb)",
+        "cc": "\"My lower right back tooth has been throbbing since last night, and cold water makes it ache for a long time.\" (2 days)",
+        "hx": ["No medical conditions; no medications", "No known drug allergies", "Last dental visit 3 years ago", "Works night shifts as a warehouse supervisor; drinks 2-3 beers on weekends"],
+        "findings": ["BP 128/80, pulse 84", "Tooth 30: deep distal caries; cold test pain lasts about 45 seconds after the stimulus is removed", "Tooth 30: mild tenderness to percussion; no swelling or sinus tract", "Teeth 29 and 31: brief response to cold that fades in 2 seconds"] },
+      "items": [
+        { "phase": "tx", "concept": "supplemental-anesthesia-hot-tooth", "refs": ["LA-71", "LA-35", "LA-36"], "stem": "Ten minutes after an inferior alveolar nerve block with 2% lidocaine with epinephrine 1:100,000, his lower lip and tongue are numb, but he has sharp pain as access begins." },
+        { "phase": "tx", "concept": "la-max-dose-calc", "refs": ["LA-1"], "stem": "Asks the most lidocaine, in mg, that the label allows him at this visit." },
+        { "phase": "fu", "concept": "paresthesia-definition-and-warning", "refs": ["LA-41", "LA-11"], "stem": "The next afternoon the right side of his tongue is still numb; he recalls an electric-shock feeling during the block." },
+        { "phase": "plan", "concept": "preemptive-nsaid-in-pulpitis", "refs": ["LA-72"], "stem": "Planning the next appointment, at which treatment of tooth 30 continues." }
+      ] },
+    { "id": "c-anes-0002", "units": ["anes", "peds"],
+      "outline": "An anxious teen with a strong gag reflex for two mandibular restorations with nitrous oxide: AAPD guidance throughout (stems name the AAPD). The box holds one real contraindication and one condition that is not one (asthma). Item 5's key must not be matched by OraVerse, which also shortens soft-tissue numbness at his age and weight.",
+      "box": { "patient": "Male, 15 years old, 50 kg (110 lb)",
+        "cc": "\"I hate the dentist, and the mirror makes me gag.\" (since childhood)",
+        "hx": ["Mild intermittent asthma; albuterol inhaler as needed, last used 3 months ago", "Acute otitis media diagnosed 5 days ago; amoxicillin, day 5 of 10", "No other medications; no known drug allergies", "Plays trumpet in the school band"],
+        "findings": ["BP 112/70, pulse 88", "Teeth 19 and 30: occlusal-buccal caries into dentin; no spontaneous pain; normal response to cold", "Strong gag reflex when the mirror reaches the posterior tongue", "Planned: restore 19 and 30 at one visit with nitrous oxide/oxygen and local anesthesia"] },
+      "items": [
+        { "phase": "plan", "concept": "nitrous-contraindication-screen", "refs": ["LA-53", "LA-75", "RES-11"] },
+        { "phase": "tx", "concept": "nitrous-is-not-local-anesthesia", "refs": ["LA-56", "LA-74"], "stem": "Three weeks later his ear has healed, and nitrous oxide/oxygen is started." },
+        { "phase": "plan", "concept": "dose-planning-with-sedation", "refs": ["LA-25", "LA-5"] },
+        { "phase": "fu", "concept": "post-nitrous-oxygen", "refs": ["LA-52", "LA-75"], "stem": "The restorations are finished and the nitrous oxide is turned off." },
+        { "phase": "fu", "concept": "soft-tissue-self-injury", "refs": ["LA-73"], "stem": "Both mandibular blocks were given at this visit; what to tell him and his mother before they leave." }
+      ] },
+    { "id": "c-anes-0003", "units": ["anes"],
+      "outline": "An older adult who calls herself allergic to 'Novocaine' and takes a tricyclic: what the old reaction most likely was, the anesthetic plan, maxillary molar coverage and what a negative aspiration means. Item 2's stem must not restate item 1's answer, and its options must not include a plain anesthetic as a distractor (defensible with a TCA).",
+      "box": { "patient": "Female, 66 years old, 61 kg (134 lb)",
+        "cc": "\"My upper left back tooth broke on a popcorn kernel.\" (1 week)",
+        "hx": ["Hypertension, controlled; lisinopril 20 mg daily", "Nortriptyline 25 mg at bedtime for nerve pain after shingles", "Osteoarthritis of both knees; acetaminophen as needed", "Says she is allergic to \"Novocaine\": at a dental visit in 1998, right after the injection, her heart pounded and she felt faint and sweaty; no rash, hives, swelling or wheezing; no dental anesthesia since"],
+        "findings": ["BP 138/84, pulse 76", "Tooth 14: fractured mesiopalatal cusp under a large MOD amalgam; brief response to cold; no percussion tenderness", "Planned: crown preparation on tooth 14"] },
+      "items": [
+        { "phase": "dx", "concept": "allergy-versus-psychogenic-reaction", "refs": ["LA-65", "SYN-2"] },
+        { "phase": "plan", "concept": "tca-vasoconstrictor-choice", "refs": ["VC-5", "VC-3"] },
+        { "phase": "tx", "concept": "psa-msa-first-molar", "refs": ["LA-29", "LA-30"] },
+        { "phase": "tx", "concept": "aspiration-false-negative", "refs": ["LA-37"] }
+      ] }
+  ]
+}

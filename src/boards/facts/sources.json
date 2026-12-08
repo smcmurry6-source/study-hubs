@@ -1604,5 +1604,14 @@
   "kind": "pdf",
   "date": "2025-10",
   "citation": "Adopted by the ADA House of Delegates, October 2025"
+ },
+ "appukuttan-2016": {
+  "title": "Strategies to manage patients with dental anxiety and dental phobia: literature review",
+  "org": "Open-access review (Europe PMC)",
+  "citation": "Appukuttan DP. Clin Cosmet Investig Dent. 2016;8:35-50. doi:10.2147/CCIDE.S63626",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4790493/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4790493/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
  }
 }
