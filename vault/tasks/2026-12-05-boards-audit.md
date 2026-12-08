@@ -213,8 +213,11 @@ handover page.
    (#622, merged into `claude/boards-hub` 2026-12-06: medcx taught with 55 checked items and 8 cases, 20% at level 3;
    12 items dropped in stage 4b and their ids retired, their concepts left for T-21. `b-perio-0001` to `0003`,
    `b-medcx-0006` and `0007` and `c-perio-0010` go in with T-19; the pharm and the other units' bench items with theirs.)
-5. [ ] pharm items (T-18) and perio items (T-19): 60 each, through stages 3 to 5 and 4b. (Pharm: #624, merged
-   2026-12-06, 60 checked items and 7 cases, pharm taught. Perio: T-19 at work.)
+5. [x] pharm items (T-18) and perio items (T-19): 60 each, through stages 3 to 5 and 4b. (Pharm: #624, merged
+   2026-12-06, 60 checked items and 7 cases, pharm taught. Perio: #629, merged 2026-12-08, 58 checked items (55 new and
+   the bench's `b-perio-0001` to `0003`) and 10 cases, `c-perio-0010` with `b-medcx-0006` and `0007` in it, levels
+   0/39/19; five items dropped in stage 4b, their ids retired. What perio still needs at 84 is in `NEXT.md` on the branch:
+   more negatives, a third item for `c-perio-0005`, the dropped concepts again.)
 6. [ ] The other 16 units, each end to end (T-21: facts, notes, blueprint, items, checks), and medcx, pharm and perio
    topped up to 84 with sibling items. opath and rad wait for the image record and their first licensed images.
 7. [ ] T-12 (spaced review, Today's 12, readiness) and T-14 (exam blocks, the full-length simulation once all units are in).
@@ -289,5 +292,7 @@ After launch: the recovery code and the handover page (the site evaluation), the
 - 2026-12-07/08: both boards sessions (T-19 and fact check round 2) stopped at the account's weekly limit at 04:55 UTC on
   Dec 7 and were woken when it reset, 06:00 UTC on Dec 8. #627 (fact check round 2) merged into `claude/boards-hub`; two
   records still wait for a source ([the inbox](inbox.md)). T-19 at work.
+- 2026-12-08: #629 (T-19, perio) merged into `claude/boards-hub`: step 5 done. pharm, medcx and perio are taught, with
+  175 checked questions in the hub (with `b-medcx-0006` and `0007`); no boards session is running.
 
 ## Outcome
