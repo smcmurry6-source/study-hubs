@@ -74,6 +74,10 @@ b-medcx-0152 retired
 b-medcx-0155 retired
 b-medcx-0102 retired
 b-medcx-0117 retired
+# Dropped in stage 4b before they shipped (T-19, docs/boards/verify/perio-r3/): failed a second check after one fix round.
+b-perio-0117 retired
+b-perio-0138 retired
+b-perio-0153 retired
 b-medcx-0101
 b-medcx-0104
 b-medcx-0105
