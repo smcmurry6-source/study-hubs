@@ -205,7 +205,8 @@ handover page.
 3. [x] The October PRs finished as `ENGINE_PLAN.md` section 6 says: #87 (perio notes, its one fix), #103, #104 and #106
    (quote check and a verifier pass), #110, #111, #94, #98 and #99; #95 and #101 come in with T-16. (#620, the tooling, and
    #621, the content, both merged into `claude/boards-hub` 2026-12-06; of #621's 142 fact records 87 verified, 5 partial and
-   50 not yet, whose sources block scripts: [the inbox](inbox.md).)
+   50 not yet, whose sources block scripts: [the inbox](inbox.md). #627, fact check round 2 from Sam's PDFs, merged
+   2026-12-08: of those, 43 verified, 6 partial, 3 still waiting for a source.)
 4. [x] medcx (#91, T-20): reasoning-level rewrites to the shares above, the leftover `exam` fields out, stage 4b (two
    fresh checker passes on every changed item), `checked` set. The 20 verified benchmark items move into their units with
    their ids (T-06 reserved them); their case `c-perio-0001` becomes `c-perio-0010`, since #87's blueprint uses `0001`.
@@ -285,5 +286,8 @@ After launch: the recovery code and the handover page (the site evaluation), the
   launch t-19" (perio items, at work), and saved the AAE, EFP and other source PDFs the fact check couldn't fetch to the Drive
   folder Boards › Hubs. While checking its drafts, T-20 served the boards page through `tools/preview/serve.js`. That page
   reached the live database once (the bug log, BUG-210).
+- 2026-12-07/08: both boards sessions (T-19 and fact check round 2) stopped at the account's weekly limit at 04:55 UTC on
+  Dec 7 and were woken when it reset, 06:00 UTC on Dec 8. #627 (fact check round 2) merged into `claude/boards-hub`; two
+  records still wait for a source ([the inbox](inbox.md)). T-19 at work.
 
 ## Outcome
