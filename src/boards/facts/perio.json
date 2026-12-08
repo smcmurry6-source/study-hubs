@@ -561,6 +561,11 @@
      "src": "efp-4",
      "loc": "p. 7",
      "quote": "Bone loss should be reported using thresholds exceeding the measurement error (mean 0.5mm)."
+    },
+    {
+     "src": "efp-4",
+     "loc": "p. 7",
+     "quote": "It is recommended that clinicians obtain baseline radiographic and probing measurements following the completion of the implant-supported prosthesis."
     }
    ],
    "units": [
@@ -2196,6 +2201,38 @@
     "adex"
    ],
    "recorded": "2026-10-13"
+  },
+  {
+   "id": "PT-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "EFP S3 guideline for stage IV periodontitis (2022): stage IV shares the severity and complexity of stage III and adds sequelae (flaring and drifting, bite collapse) that need interventions after active periodontal therapy; the periodontal component of its therapy follows the stage I-III guideline, so that guideline's steps and endpoints of therapy (PT-1 to PT-5) apply to stage IV as well.",
+   "conditions": "Quoted from the abstract; the full text is not open access. The steps and endpoints themselves are PT-1 to PT-5; this fact only says they apply to stage IV too.",
+   "cites": [
+    {
+     "src": "efp-s3-stage4-2022",
+     "loc": "Abstract, Results",
+     "quote": "The periodontal component of therapy should follow the CPG for the treatment of periodontitis in stages I-III."
+    },
+    {
+     "src": "efp-s3-stage4-2022",
+     "loc": "Abstract, Background",
+     "quote": "Stage IV periodontitis shares the severity and complexity characteristics of stage III periodontitis"
+    }
+   ],
+   "see": [
+    "PT-3",
+    "PS-5"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-therapy",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-12-08"
   },
   {
    "id": "LD-1",

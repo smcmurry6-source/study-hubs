@@ -24,7 +24,7 @@
     { "concept": "gingivitis-and-periodontitis-risk-modifiers", "sec": "perio-biofilm-risk", "refs": ["BF-2", "BF-3", "BF-4", "PS-10"], "hy": "Smoking can mute visible inflammation while increasing periodontitis risk.", "siblings": 2, "cog": 2, "phase": "dx" },
     { "concept": "periodontitis-case-definition", "sec": "perio-exam", "refs": ["PS-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
     { "concept": "furcation-classification", "sec": "perio-exam", "refs": ["FM-1", "FM-2", "FM-3"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
-    { "concept": "mobility-and-probing-limits", "sec": "perio-exam", "refs": ["FM-4", "PH-6", "PS-5"], "hy": null, "siblings": 1, "cog": 1, "phase": "clear" },
+    { "concept": "mobility-and-probing-limits", "sec": "perio-exam", "refs": ["FM-4", "PH-6", "PS-5"], "hy": null, "siblings": 1, "cog": 2, "phase": "clear" },
     { "concept": "periodontal-radiograph-selection", "sec": "perio-radiographs", "refs": ["RAD-1"], "hy": "The ADA/FDA selection guide relies on clinical judgment and sets no recall interval.", "siblings": 1, "cog": 2, "phase": "plan" },
     { "concept": "radiographic-assessment-limits", "sec": "perio-radiographs", "refs": ["RAD-2"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
     { "concept": "radiographic-bone-loss-in-classification", "sec": "perio-radiographs", "refs": ["PS-3", "PS-4", "PS-9", "RAD-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
