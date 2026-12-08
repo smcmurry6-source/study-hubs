@@ -11,7 +11,8 @@
       "Stage 4b lessons from medcx and perio: no key that is the one cautious option among confident ones; no second defensible answer (check every distractor against the fact's conditions); no mirror-pair options (one absolute against one 'case by case'); no hedge ('usually', 'may') only in the key; no case stem or box that names what a later item asks.",
       "AAPD facts (stem_names AAPD) are pediatric guidance: use them in the teen case or name the AAPD in the stem; never present an AAPD number as the adult rule. ADA sedation facts are for adults (LA-82).",
       "Overlaps with published items: pharm asks propranolol with epinephrine (b-pharm-0107, VC-3), lidocaine's elimination (b-pharm-0131, PK-6), midazolam with carbamazepine (b-pharm-0130) and opioids with benzodiazepines (b-pharm-0111); medcx asks the 0.04 mg cardiac epinephrine limit and its cartridge count (b-medcx-0135, 0136), hemophilia before an IANB (b-medcx-0142) and steroid stress dosing under local anesthesia (b-medcx-0150). Don't ask those angles again here.",
-      "Benchmark ids b-anes-0001 to 0003 (docs/boards/bench/items.js) are reserved: two use la-max-dose-calc and one the nonselective beta-blocker interaction, which pharm's b-pharm-0107 already asks. Part B writes b-anes-0101 on; cases c-anes-0001 on."
+      "Benchmark ids b-anes-0001 to 0003 (docs/boards/bench/items.js) are reserved: two use la-max-dose-calc and one the nonselective beta-blocker interaction, which pharm's b-pharm-0107 already asks. Part B writes b-anes-0101 on; cases c-anes-0001 on.",
+      "After the two checker passes (2026-12-08), key nothing past these records' conditions: LA-71 (an articaine IANB is a second-line consideration, not the first-line block), LA-72 (no dose; ibuprofen is not the most effective NSAID), LA-75 (gas expansion is not the given reason for the middle-ear contraindication), LA-76 (B12 harm is not an established risk of routine dental nitrous oxide), LA-80 (minimum fasting periods; modifications, not a set longer fast, for GLP-1 agonists), LA-81 (the must-not-leave rule is for moderate sedation and deeper), LA-9 (name the label or the AAPD) and LA-78 (staff avoidance is the ADA's line, PG-5)."
     ]
   },
   "sections": [
@@ -42,7 +43,7 @@
     { "concept": "pediatric-aapd-max-dose", "sec": "anes-max-doses", "refs": ["LA-5", "LA-4"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
     { "concept": "dose-planning-with-sedation", "sec": "anes-max-doses", "refs": ["LA-25", "LA-5"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
 
-    { "concept": "supplemental-anesthesia-hot-tooth", "sec": "anes-techniques", "refs": ["LA-71", "LA-35", "LA-36", "LA-56"], "hy": "Lip numbness does not prove pulpal anesthesia; add articaine infiltration or an intraosseous injection.", "siblings": 1, "cog": 3, "phase": "tx" },
+    { "concept": "supplemental-anesthesia-hot-tooth", "sec": "anes-techniques", "refs": ["LA-71", "LA-35", "LA-36", "LA-56"], "hy": "Anesthesia is harder in acute pulpitis; the 2025 review adds a 4% articaine buccal infiltration to the block first, then supplemental (intraosseous, intraligamentary) injections.", "siblings": 1, "cog": 3, "phase": "tx" },
     { "concept": "psa-msa-first-molar", "sec": "anes-techniques", "refs": ["LA-29", "LA-30"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
     { "concept": "aspiration-false-negative", "sec": "anes-techniques", "refs": ["LA-37", "LA-8"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
     { "concept": "ianb-failure-accessory-innervation", "sec": "anes-techniques", "refs": ["LA-67", "LA-27", "LA-28", "LA-68"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },

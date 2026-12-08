@@ -2004,6 +2004,688 @@
    "topic": "endo-restoration",
    "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
    "recorded": "2026-10-13"
+  },
+  {
+   "id": "EN-94",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Apical periodontitis most often follows infection or injury of the pulp, which leads to pulp necrosis and bacterial colonization of the root canal system; root canal treatment aims to reduce the bacterial load in the canals and prevent reinfection.",
+   "conditions": "A review (BDJ 2025 series). A general statement of cause, not a rule that every apical lesion is infected.",
+   "cites": [
+    {
+     "src": "endo-shaping-bdj-2025",
+     "loc": "Introduction",
+     "quote": "Apical periodontitis is most frequently caused by infection or injury to the pulp tissues leading to pulp necrosis and subsequent bacterial colonisation of the root canal system"
+    },
+    {
+     "src": "endo-shaping-bdj-2025",
+     "loc": "Introduction",
+     "quote": "it is aimed at reducing bacterial load in the root canal system"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-biology",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-95",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Failure of endodontic treatment is most often related to intracanal infection from a persistent microbial biofilm, or to recontamination of the canal system through coronal leakage or a crack.",
+   "conditions": "A review (BDJ 2025 series) summarizing outcome studies.",
+   "cites": [
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Endodontic success rates in the literature",
+     "quote": "Endodontic treatment failure is most often related to intra-canal infection via a persistent microbial biofilm"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-outcomes",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-96",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The ESE S3 guideline suggests cold testing, possibly supplemented by electric pulp testing, to assess the pulp, and combining the pain history (pain now, previous pain, spontaneous pain) with clinical findings (pulp exposure, tenderness to percussion, pain on heat) to judge the pulp's condition; whether inflammatory biomarkers predict pulp inflammation is not known.",
+   "conditions": "ESE S3 (2023), as summarized by the ESE authors in BDJ 2025. A \"suggestion\" (weaker than a recommendation).",
+   "cites": [
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Evidence-based recommendations: diagnosis",
+     "quote": "we suggested the use of cold testing possibly supplemented by electric pulp testing to assess pulp vitality"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Evidence-based recommendations: diagnosis",
+     "quote": "we suggested a combination of pain history (presence of pain, history of previous pain and occurrence of spontaneous pain) with clinical conditions"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-tests",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-97",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For a patient suspected of having apical periodontitis, the ESE S3 guideline strongly recommends periapical radiography as the routine diagnostic image; CBCT may be considered as an additional measure when the diagnosis is in doubt, and radiopaque materials in the canal or periapex can reduce CBCT's accuracy.",
+   "conditions": "ESE S3 (2023), summarized in BDJ 2025. Not a rule for CBCT in every case; see also EN-29.",
+   "cites": [
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Evidence-based recommendations: diagnosis",
+     "quote": "we strongly recommended periapical radiography be routinely used to diagnose apical periodontitis"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Evidence-based recommendations: diagnosis",
+     "quote": "CBCT (cone beam computed tomography) may be considered as an additional diagnostic measure, in cases where there is doubt about the diagnosis"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-tests",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-98",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ESE S3: for a restorable tooth with pulpitis, vital pulp treatment or root canal treatment, with a restoration and supportive care, is preferable to extraction; for a restorable tooth with apical periodontitis, root canal treatment, restoration and supportive care are preferable to extraction.",
+   "conditions": "ESE S3 (2023), summarized in BDJ 2025. Applies to restorable teeth; restorability, the periodontium and the patient's wishes still decide.",
+   "cites": [
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Good practice recommendations",
+     "quote": "For the management of restorable teeth with pulpitis, it was recommended that either vital pulp treatment or root canal treatment"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Good practice recommendations",
+     "quote": "root canal treatment, appropriate restoration and supportive postoperative care, rather than extraction, was preferable"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-vpt-planning",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-99",
+   "status": "verified",
+   "risk": "high",
+   "claim": "ESE S3: for the emergency management of symptomatic pulpitis or apical periodontitis in a restorable tooth, vital pulp treatment or root canal treatment is appropriate, rather than extraction or a systemic antibiotic.",
+   "conditions": "ESE S3 (2023), summarized in BDJ 2025. Agrees with AB-1 and AB-2 (ADA 2019) and EN-60 (AAE). Antibiotics as an adjunct for systemic involvement: EN-61, AB-4.",
+   "cites": [
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Good practice recommendations",
+     "quote": "the emergency management of symptomatic pulpitis or apical periodontitis in a restorable tooth, vital pulp treatment or root canal treatment, rather than extraction or systemic antibiotic prescription, was appropriate"
+    }
+   ],
+   "units": [
+    "endo",
+    "pharm"
+   ],
+   "topic": "endo-emergencies-antibiotics",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-100",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ESE S3, permanent teeth: for pulpitis with no pain or non-spontaneous pain, direct pulp capping or partial or full pulpotomy may be considered; for pulpitis with spontaneous pain, either root canal treatment or full pulpotomy could be effective.",
+   "conditions": "ESE S3 (2023), summarized in BDJ 2025: suggestions on limited evidence. A full pulpotomy for spontaneous pain is one of two acceptable options, not the only one; hemostasis decides at the chair (EN-101).",
+   "cites": [
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Evidence-based recommendations: pulpitis",
+     "quote": "either direct pulp capping or pulpotomy (partial/full) may be considered"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Evidence-based recommendations: pulpitis",
+     "quote": "we suggested either root canal treatment or full pulpotomy could be effective"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-vpt-planning",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-101",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In vital pulp therapy, bleeding is read as a marker of how inflamed the pulp is: hemostasis must be achieved after a partial or full pulpotomy, about five minutes is often recommended, and if hemostasis cannot be achieved (or necrosis is seen) a pulpectomy and root canal treatment should be considered.",
+   "conditions": "A review (BDJ 2025 series). The five minutes is a common recommendation; the review notes time to hemostasis has not been shown to change success rates. Do not key an exact minute count as a hard rule.",
+   "cites": [
+    {
+     "src": "endo-vpt-bdj-2025",
+     "loc": "Symptomatic irreversible pulpitis",
+     "quote": "Haemostasis must be achieved following either a partial or full pulpotomy"
+    },
+    {
+     "src": "endo-vpt-bdj-2025",
+     "loc": "Bleeding and tissue removal",
+     "quote": "A five-minute window is often recommended to achieve haemostasis"
+    },
+    {
+     "src": "endo-vpt-bdj-2025",
+     "loc": "Symptomatic irreversible pulpitis",
+     "quote": "a pulpectomy and RCT should be considered instead"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-vpt-planning",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-102",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ESE S3: root canal treatment of a tooth with a non-vital pulp is suggested as soon as the diagnosis is confirmed. For an immature permanent tooth with pulp necrosis (with or without apical periodontitis), a calcium silicate apical plug or a revitalization procedure may be considered; revitalization is not suggested for mature teeth.",
+   "conditions": "ESE S3 (2023), summarized in BDJ 2025. Immature necrotic teeth and avulsion: see EN-84 (IADT).",
+   "cites": [
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Evidence-based recommendations: pulpitis",
+     "quote": "we suggested that root canal treatment is performed on teeth with non-vital pulps as soon as the diagnosis is confirmed"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Immature teeth",
+     "quote": "the HCSC apical plug technique or revitalisation procedures may be considered"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Mature teeth",
+     "quote": "it was suggested not to use revitalisation techniques"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-vpt-planning",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-103",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ESE S3 good practice: endodontic treatment uses a meticulous aseptic technique and an optimal operating field, including a dental dam (rubber dam), good light and magnification.",
+   "conditions": "ESE S3 (2023), summarized in BDJ 2025; the ESE notes such fundamentals are rarely tested in trials but underpin practice.",
+   "cites": [
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Good practice recommendations",
+     "quote": "a meticulous aseptic technique and optimal surgical field, including the use of dental dam, good light and magnifying devices should be used"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-access-anatomy",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-104",
+   "status": "verified",
+   "risk": "low",
+   "claim": "ESE S3: any tested engine-driven nickel-titanium system may be considered for canal preparation (no system shown better than another), and the canals may be filled with gutta-percha and sealer by any tested technique (cold lateral compaction, warm vertical compaction, carrier-based or single cone) with an epoxy-resin, zinc oxide-eugenol or calcium silicate sealer.",
+   "conditions": "ESE S3 (2023), summarized in BDJ 2025, for teeth with apical periodontitis. Do not key one technique or sealer as superior.",
+   "cites": [
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Evidence-based recommendations: root canal treatment",
+     "quote": "any tested type of engine-driven nickel titanium (NiTi) instruments may be considered for root canal preparation"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Evidence-based recommendations: root canal treatment",
+     "quote": "cold lateral compaction, warm vertical compaction, carrier-based or single cone"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-irrigation-obturation",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-105",
+   "status": "verified",
+   "risk": "low",
+   "claim": "ESE S3 suggests not adding irrigation adjuncts (photoactivated disinfection, laser irradiation, ozone, passive ultrasonic activation) to conventional syringe-and-needle irrigation for teeth with apical periodontitis, since no outcome evidence shows them more effective.",
+   "conditions": "ESE S3 (2023), summarized in BDJ 2025. A suggestion on outcome evidence; it does not say these adjuncts do nothing in the lab.",
+   "cites": [
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Evidence-based recommendations: root canal treatment",
+     "quote": "we suggest not to use adjunct therapy in addition to traditionally (syringe-needle based) delivered irrigants"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-irrigation-obturation",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-106",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Mechanical instrumentation leaves about 43% to 49% of canal walls untouched, so chemical disinfection by irrigation is essential.",
+   "conditions": "A review (BDJ 2025 series) citing laboratory studies; the percentage is from those studies.",
+   "cites": [
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Chemo-mechanical preparation",
+     "quote": "Studies demonstrate 43-49% of the canal walls remain untouched during mechanical instrumentation of the root canal"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-irrigation-obturation",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-107",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The main procedural errors in root canal treatment are perforation, ledge formation or blockage, and instrument separation; they harm outcome by limiting disinfection of the canals and by weakening the tooth. A perforation significantly lowers success, particularly at the coronal or mid-root level, and its size and the timing of repair matter. A blocked or ledged canal is in effect a short root filling, with poorer outcomes from persistent infection.",
+   "conditions": "A review (BDJ 2025 series). Repair materials and techniques are not covered by this record.",
+   "cites": [
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Avoidance of iatrogenic errors",
+     "quote": "The main errors during treatment are perforation, ledge formation or blockage and instrument separation"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Perforation",
+     "quote": "The presence of a perforation significantly affects the success of treatment, particularly when the perforation was at the coronal or mid-root level"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Blocked/ledged canals",
+     "quote": "A short root filling can be considered synonymous with a blocked or ledged canal"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-procedural-errors",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-108",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A separated instrument that is removed or bypassed has no negative effect on outcome; when it can be neither and a periapical lesion is present, the outcome is less predictable.",
+   "conditions": "A review (BDJ 2025 series).",
+   "cites": [
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Instrument separation",
+     "quote": "If the instrument can be successfully removed or bypassed, there is no negative effect on treatment outcome"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Instrument separation",
+     "quote": "the apical microbial infection becomes difficult to access, and so the outcome is less predictable"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-procedural-errors",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-109",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Commonly quoted outcome figures (Ng et al., Eastman group): primary root canal treatment about 75% success by strict criteria and 85% by loose criteria; nonsurgical retreatment about 77%; tooth survival after root canal treatment about 86% at 2-3 years, 93% at 4-5 years and 87% at 8-10 years.",
+   "conditions": "A review (BDJ 2025 series) quoting the Eastman systematic reviews. Name the source (Ng et al.) when a stem uses a number; key orders of magnitude and the contrast between success and survival, not an exact percentage.",
+   "cites": [
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Table 3",
+     "quote": "Root canal treatment Clinical and radiographic success Ng et al. 2007 75% strict criteria 85% loose criteria"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Table 3",
+     "quote": "Root canal retreatment Clinical and radiographic success Ng et al. 2008 77% strict and loose criteria"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-outcomes",
+   "recorded": "2026-12-08",
+   "stem_names": [
+    "Ng"
+   ]
+  },
+  {
+   "id": "EN-110",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Outcome measures differ: tooth survival is retention of the tooth with no further intervention whatever its disease status; clinical success is a functional tooth without signs of persistent disease; radiographic success by strict criteria is complete resolution of the preoperative periapical radiolucency, and by loose criteria either resolution or reduction of it.",
+   "conditions": "A review (BDJ 2025 series), Table 1.",
+   "cites": [
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Table 1",
+     "quote": "The retention of the tooth regardless of disease status with no further intervention"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Table 1",
+     "quote": "Complete resolution of preoperative periapical radiolucency at recall (strict criteria)"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-outcomes",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-111",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A larger preoperative periapical lesion predicts a less favorable outcome: in one prospective study the odds of success fell by 14% for every 1 mm increase in lesion diameter. Patient age and sex have not been shown to affect outcome significantly.",
+   "conditions": "A review (BDJ 2025 series) citing Ng et al. 2011. Name the study if the 14% is used.",
+   "cites": [
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Preoperative lesion",
+     "quote": "the odds of success of treatment were found to decrease by 14% for every 1 mm increase in diameter of the preoperative lesion"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Patient factors",
+     "quote": "Patient-related factors, such as age and sex, have not been shown to have a significant effect on treatment outcome"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-outcomes",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-112",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Guidelines suggest a clinical and radiographic review one year after root canal treatment and then yearly for four years; the ESE S3 guideline recommends monitoring treated cases for a prolonged period, extending the review when healing is uncertain.",
+   "conditions": "A review comparing endodontic and implant treatment (BDJ 2025), citing the ESE quality guidelines; and the ESE S3 summary.",
+   "cites": [
+    {
+     "src": "endo-vs-implant-bdj-2025",
+     "loc": "Outcome",
+     "quote": "clinical and radiographic follow-up should be carried out one year after the completion of treatment, and thereafter, on a yearly basis for four years"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Good practice recommendations",
+     "quote": "cases are monitored for a prolonged period with the review period extended if there is uncertainty about healing"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-outcomes",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-113",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ESE S3: apical surgery and nonsurgical root canal treatment or retreatment showed no difference in effectiveness for teeth with apical periodontitis, so apical surgery may be considered when nonsurgical treatment or retreatment is impractical. Root resection and intentional replantation are not suggested as alternatives to retreatment or apical surgery, though intentional replantation could be considered as a clinical option.",
+   "conditions": "ESE S3 (2023), summarized in BDJ 2025. The ESE adds that complex retreatment and surgery benefit from further postgraduate training.",
+   "cites": [
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Surgical treatment",
+     "quote": "The evidence did not suggest a difference in the effectiveness of apical surgery, compared with non-surgical root canal treatment or retreatment"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Surgical treatment",
+     "quote": "when non-surgical root canal treatment or retreatment are impractical, apical surgery may be considered"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Surgical treatment",
+     "quote": "root resection and intentional replantation techniques were not suggested as an alternative to non-surgical root canal retreatment or apical surgery"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-outcomes",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-114",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A good coronal restoration predicts both periapical healing and tooth survival; a systematic review found the coronal seal as important as the quality of the root canal treatment. The definitive restoration should be placed as soon as possible after treatment, since temporary restorations are linked with more failures.",
+   "conditions": "A review (BDJ 2025 series). See also EN-92 and EN-93.",
+   "cites": [
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Post-treatment factors",
+     "quote": "a good-quality coronal restoration is a positive predictor of both periapical healing"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Post-treatment factors",
+     "quote": "coronal seal was as important as the quality of the endodontic treatment in terms of treatment success"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Post-treatment factors",
+     "quote": "The definitive coronal restoration should be provided as soon as possible upon completion of endodontic treatment"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "topic": "endo-restoration",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-115",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Cuspal coverage restorations significantly improve the survival of root-filled posterior teeth. The decision is made case by case: loss of the proximal walls (marginal ridges) is a strong indication, and tooth position, adjacent contacts and occlusal forces also count; restorations conserve sound tooth tissue, with onlays where appropriate. Posterior root-filled teeth crowned more than four months after treatment were extracted at three times the rate of those crowned within four months (one retrospective study).",
+   "conditions": "A review (BDJ 2025 series) citing the ESE position statement and the British Endodontic Society guide. The four-month figure is one retrospective study (Pratt 2016). No absolute rule that every root-filled tooth needs a crown.",
+   "cites": [
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Post-treatment factors",
+     "quote": "Studies have shown that cuspal coverage restorations significantly improved survival of the root-filled tooth"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Post-treatment factors",
+     "quote": "Loss of proximal walls is a strong indication of the need for cuspal coverage"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Post-treatment factors",
+     "quote": "received a crown four months after endodontic treatment were extracted at three times the rate"
+    }
+   ],
+   "units": [
+    "endo",
+    "pros"
+   ],
+   "topic": "endo-restoration",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-116",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A post does not reinforce a root-treated tooth: removing tooth tissue to place a post weakens the remaining structure, and even adhesively luted posts do not reinforce the root; a post serves to retain a core. A ferrule of at least 1 mm was first advocated for cast posts and cores, and up to 3 mm of retained coronal buccal dentin improved fracture resistance in vitro.",
+   "conditions": "A review (BDJ 2025 series). The same review lists the ferrule's effect on clinical prognosis as inconclusive in a systematic review; remaining coronal tooth structure correlates significantly with prognosis. Do not key an exact ferrule height as a clinical rule.",
+   "cites": [
+    {
+     "src": "endo-restoration-bdj-2025",
+     "loc": "Post-retained restorations",
+     "quote": "removing tooth tissue to retain a post weakens the remaining structure"
+    },
+    {
+     "src": "endo-restoration-bdj-2025",
+     "loc": "Post-retained restorations",
+     "quote": "even adhesively luted posts do not reinforce the root"
+    },
+    {
+     "src": "endo-restoration-bdj-2025",
+     "loc": "Ferrule",
+     "quote": "A minimum of 1 mm ferrule for cast post and cores was advocated initially"
+    },
+    {
+     "src": "endo-restoration-bdj-2025",
+     "loc": "Ferrule",
+     "quote": "up to 3 mm of retained coronal buccal dentine improved in vitro fracture resistance"
+    }
+   ],
+   "units": [
+    "endo",
+    "pros"
+   ],
+   "topic": "endo-restoration",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-117",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After dental trauma the pulp should in most cases be given a chance to heal. Endodontic treatment is part of the acute management for: avulsion of a mature permanent tooth, an immature permanent tooth with an extra-oral dry time over 60 minutes, intruded and severely luxated teeth, and a complicated crown fracture where hemostasis could not be achieved during an attempted pulpotomy.",
+   "conditions": "A review on trauma for primary care (BDJ 2025 series), consistent with the IADT 2020 guidelines (EN-83, EN-84).",
+   "cites": [
+    {
+     "src": "endo-trauma-bdj-2025",
+     "loc": "Management of the pulp following TDIs",
+     "quote": "In most cases, the pulp should be given a chance to heal and survive"
+    },
+    {
+     "src": "endo-trauma-bdj-2025",
+     "loc": "Management of the pulp following TDIs",
+     "quote": "These include avulsion of mature permanent teeth, immature permanent teeth with an extended extra-oral dry time"
+    }
+   ],
+   "units": [
+    "endo",
+    "oms",
+    "peds"
+   ],
+   "topic": "endo-trauma-iadt",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-118",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Signs of pulp necrosis after a traumatic injury include pain, swelling, a sinus tract or localized swelling over the root, discoloration and tenderness to palpation or percussion; radiographic signs are a widened periodontal ligament space and an apical radiolucency. Two or more signs are commonly recorded before diagnosing necrosis.",
+   "conditions": "A review on trauma (BDJ 2025 series). Temporary loss of sensibility after trauma is common (EN-82), so a negative test alone does not prove necrosis.",
+   "cites": [
+    {
+     "src": "endo-trauma-bdj-2025",
+     "loc": "Pulp necrosis",
+     "quote": "Presence of a sinus tract/localised swelling over the root of the tooth Discolouration Tenderness to palpation Tenderness to percussion"
+    },
+    {
+     "src": "endo-trauma-bdj-2025",
+     "loc": "Pulp necrosis",
+     "quote": "It is common practice to record two or more signs or symptoms of pulp necrosis in order to make a diagnosis"
+    }
+   ],
+   "units": [
+    "endo",
+    "oms",
+    "peds"
+   ],
+   "topic": "endo-trauma-iadt",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-119",
+   "status": "verified",
+   "risk": "high",
+   "claim": "IADT 2020, avulsion: immediate replantation at the place of the accident is the best treatment; primary teeth are not replanted. Hold the tooth by the crown, not the root; if it is dirty, rinse it gently in milk, saline or saliva and replant. When replantation is not possible, a storage medium such as milk or HBSS is used. PDL cells are likely non-viable after more than 60 minutes of total extra-oral dry time, whatever the storage.",
+   "conditions": "IADT 2020 avulsion guideline (full text). Prognosis groups and the 60-minute line are the guideline's.",
+   "cites": [
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "First aid for avulsed teeth",
+     "quote": "Immediate replantation of the avulsed tooth is the best treatment at the place of the accident"
+    },
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "First aid for avulsed teeth",
+     "quote": "primary teeth should not be replanted"
+    },
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "Treatment guidelines",
+     "quote": "The total extra-oral dry time has been more than 60 minutes, regardless of the tooth having been stored in a medium or not"
+    }
+   ],
+   "units": [
+    "endo",
+    "oms",
+    "peds"
+   ],
+   "topic": "endo-trauma-iadt",
+   "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-120",
+   "status": "verified",
+   "risk": "high",
+   "claim": "IADT 2020: after replantation, stabilize the avulsed tooth for 2 weeks with a passive, flexible splint (for example, wire up to 0.016 inch or 0.4 mm bonded to the tooth and its neighbors); with an associated alveolar or jawbone fracture, a more rigid splint is left for about 4 weeks.",
+   "conditions": "IADT 2020 avulsion guideline; the 2-week flexible splint is for avulsion (other injuries have their own splint times, not covered here).",
+   "cites": [
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "Treatment guidelines",
+     "quote": "Stabilize the tooth for 2 weeks using a passive flexible splint"
+    },
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "Treatment guidelines",
+     "quote": "a more rigid splint is indicated and should be left in place for about 4 weeks"
+    }
+   ],
+   "units": [
+    "endo",
+    "oms",
+    "peds"
+   ],
+   "topic": "endo-trauma-iadt",
+   "recorded": "2026-12-08"
   }
  ]
 }
