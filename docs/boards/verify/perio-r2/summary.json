@@ -1,0 +1,1210 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box dates the five periodontal extractions to 2019-2024. A student could read five teeth lost in five years as a pattern 'suggestive of periods of rapid progression' (grade C case phenotype) and defend option C. The chart lists no tooth-loss criterion for grade, so D is still the single best answer, but the date range invites the argument.",
+          "suggestion": "Drop the date range from the box (it is not needed for R01), or have C's why line say that tooth loss is not a grading criterion even when it is recent."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says 'No periodontal chart or radiograph from the past five years'. That leaves open records older than five years, which would be direct evidence. The stem then says 'No earlier charts or radiographs exist.' The two statements don't quite agree.",
+          "suggestion": "Make the box say 'No earlier periodontal charts or radiographs are available' so it agrees with the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "He has 17 teeth, and the box names only some of them. Teeth 21 and 24 (options A and B) are never confirmed as present, so a careful student may wonder whether they are among the 10 missing teeth.",
+          "suggestion": "Use teeth the box confirms (for example tooth 14 or 30) or a site the stem names. Another option is to list in the box which teeth are present."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The explanation ('the 2022 stage IV guideline follows for the periodontal part of his care') and the memory cue ('Stage IV starts the same way') state his stage. That spoils R01 when R03 is met first outside the case set.",
+          "suggestion": "Say it neutrally: 'the same endpoints apply at every stage, stage IV included', without tying stage IV to this patient."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem names tooth 14, and options B, C and D are all features of tooth 14. A is the only mouth-wide finding, so 'general = not this tooth' finds the key without knowing Kwok and Caton. Some texts (Carranza) list plaque/calculus as a local factor, so the plaque item is the one real point of discrimination, and the stem's structure gives it away.",
+          "suggestion": "Make one distractor a mouth-wide finding that Kwok and Caton treat as local, or else accept the item as an easy one and retag it."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 and difficulty 3 are too high. The item sorts four findings into local and general (comprehension), and the cue above makes it easy.",
+          "suggestion": "Retag to cognitive level 2, difficulty 1-2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0109",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks 'Which extent should be recorded', and B and C give the same answer to it (Localized). Only one option can be right, so a test-wise student drops both and chooses between A (molar/incisor) and D (generalized). With 13 of 17 teeth in the box, D is then obvious. There are only three extent categories, so in this format the doubled category is always a wrong one.",
+          "suggestion": "Change the stem to judge the whole statement ('Which statement about the extent of his periodontitis is correct?') and balance the conclusions, two Localized and two Generalized, each distractor with a reason that is factually wrong for him (e.g. 'Generalized: bleeding on probing at 26% of sites'). Or replace B or C with a fourth distinct option, such as 'No extent is recorded for stage IV'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box counts teeth with any attachment loss (13 of 17). Some implementation guidance (Tonetti and Sanz 2019) counts teeth involved at the stage-defining severity. The box does not say how many teeth have CAL of 5 mm or more, so under that reading D cannot be checked.",
+          "suggestion": "Add a line such as 'interdental CAL of 5 mm or more at 8 of the 17 teeth' so the case is generalized under either reading."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0103",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The flaw is the same as in R05. A and C both answer 'Generalized' to 'Which extent should be recorded', so a test-wise student drops both. That leaves B (localized) and D (molar/incisor), and D is implausible for a 50-year-old whose box lists premolar and canine involvement. The key can be reached without knowing the 30%-of-teeth rule.",
+          "suggestion": "Balance the conclusions (two Localized, two Generalized) with a stem that judges the whole statement. Keep C (the gingivitis-style bleeding cutoff, the best distractor) and replace A with a Localized option that has a false reason (e.g. 'Localized: only posterior teeth are involved', which is false because canines are involved). Or replace A with a fourth distinct option."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option A says teeth in both arches are involved, but the box names only tooth 3 and tooth 14 (both maxillary) and does not say which arches the other 6 teeth are in. The distractor states a fact the student cannot check.",
+          "suggestion": "Either say in the box that the involved teeth are in both arches, or reword A so that it doesn't assert an unverifiable fact."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "This is nearly the same item as R05, in the second case set, with the same skill and the same option structure.",
+          "suggestion": "Keep both only if the set is meant to repeat. Otherwise vary the skill tested (e.g. one asks for the full diagnostic statement: stage, extent, grade)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The stem asks about staging, but D's why line rests partly on grading ('% bone loss divided by age sets the grade'). It also says RBL is a staging severity measure, yet PS-3 makes RBL the fallback when CAL is not available. The stronger reason that 'probing alone' fails for staging is that complexity factors (vertical bone loss of 3 mm or more, furcation involvement, ridge defects) are judged on radiographs.",
+          "suggestion": "Rewrite D's why line: 'Stage uses CAL first, but complexity factors such as vertical bone loss of 3 mm or more and furcation involvement are judged on radiographs, and the grade needs % bone loss / age.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option with absolute wording ('probing alone', 'no imaging is needed').",
+          "suggestion": "Soften D, e.g. 'No: staging uses probing measurements, so radiographs add nothing'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK1 (molecular/cellular/systems structure and function) does not fit a question about choosing an imaging modality on the evidence.",
+          "suggestion": "Tag FK3 (physics behind technologies, imaging) and/or FK10 (research methodology and evidence), with FK6."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "R01 needs the student to classify the tooth 30 furcation as Class II, which R04 then tests on its own. R04 comes after R01 in the case set, and R01's explanation and why lines say 'Class II' outright. Anywhere the items show feedback one at a time (a card outside the case set), R01's feedback gives away R04.",
+          "suggestion": "Put R04 before R01 in the case set, or have R01's explanation say 'the furcation class (see the classification item)' instead of naming Class II."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint's duration '(3 weeks)' is attached to 'I was told...', which reads oddly as a symptom duration.",
+          "suggestion": "Drop the duration or rephrase it, e.g. 'Told at my re-evaluation 3 weeks ago that one spot on the lower right is still deep.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks for 'a finding at the visit before surgery', but option A describes a pattern over 'his last two visits'.",
+          "suggestion": "Make the stem 'Which finding before surgery would be a reason to postpone it?', or make A 'Plaque on most surfaces at this visit and the one before'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "In the case set, R02's stem ('His surgery at tooth 30 is planned') and the why line for D ('the reason surgery is planned') tell a student who reads ahead that R01's answer is a surgery. That rules out R01's option D (repeated subgingival instrumentation).",
+          "suggestion": "Show the case items strictly one at a time, or reword to 'His next treatment at tooth 30 is planned for next month...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem has the pockets probed 3 months after regenerative surgery. Many protocols avoid probing a regenerated site for about 6 months, so a careful student may find the timing odd.",
+          "suggestion": "Use 'Six months after the surgery at tooth 30...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "This duplicates R09 (same two systems, same stem structure, and the same 4 mm horizontal reading that does not pass through), so the bank tests the degree II band twice and never degree I or III.",
+          "suggestion": "Change one of the two cases to a different horizontal band (e.g. through-and-through for degree III, or 2 mm for degree I), keeping each item's key consistent with its box."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D's truth depends on knowing that the EFP term 'professional mechanical plaque removal' includes supragingival calculus. Read literally ('plaque removal'), a student may think D is false too, giving a second apparent exception. C is still clearly the best answer.",
+          "suggestion": "Word D as 'It is removed by professional scaling' (or 'by professional scaling and plaque removal')."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option with a contrast ('rather than the biofilm on it') and the only one about the cause of her inflammation. Its structure flags it as the contested claim.",
+          "suggestion": "Give another option a similar comparative structure, or reword C as a plain statement, e.g. 'It is the main cause of her gingival inflammation'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The phase tag 'clear' differs from the other items' phases (dx, plan, tx, fu).",
+          "suggestion": "Confirm 'clear' is a defined phase value; otherwise use the intended one (e.g. tx or dx)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key (B) is the longest option, and the only one using the formal 2017 term 'Clinical gingival health'. Its pair D drops 'Clinical', so the formal wording points to B.",
+          "suggestion": "Use the same wording in both: 'Clinical gingival health on an intact periodontium' and 'Clinical gingival health on a reduced periodontium' (or drop 'Clinical' from B)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "If the case items can be read ahead, R07's stem ('after professional plaque and calculus removal') confirms R06 option D. R07's option A ('Plaque-induced gingivitis in remission') also hints at R05's diagnosis and rules out R05's B and D.",
+          "suggestion": "Show the case items strictly one at a time, or replace R07 A with a distractor that does not name her earlier diagnosis (e.g. 'Localized gingivitis, since she bled before treatment')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0110",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 'His papillae are intact, so the necrosis, bleeding and pain of necrotizing disease are absent', but the box says the gum is 'very sore' and the gingiva tender: he does have pain. The next sentence ('The tempting wrong answer is necrotizing periodontitis, chosen for the sudden pain') contradicts it in the same paragraph.",
+          "suggestion": "Rewrite as: 'His papillae are intact, with no necrosis or ulceration, so the triad of necrotizing disease (papilla necrosis, bleeding, pain) is incomplete; pain alone does not make a lesion necrotizing.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option C drops 'direct' from the 2017 term 'periodontitis as a direct manifestation of systemic disease'.",
+          "suggestion": "Use 'Periodontitis as a direct manifestation of systemic disease'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "This is a near duplicate of R04: same systems, same stem structure, and the same 4 mm horizontal reading that does not pass through. A student who just did R04 gets the degree for free.",
+          "suggestion": "Change this tooth's horizontal reading to another band (e.g. through-and-through to the lingual, degree III, which also fits an 8 mm abscessed molar). Update the options and keep the vertical subclass item as is."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The options are not in a logical order (II-B, I-B, I-C, II-C), unlike R04's grid.",
+          "suggestion": "Order them I-B, I-C, II-B, II-C."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0112",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option A (the label forbids it with levothyroxine) is implausible, so most students eliminate it at once and the item is effectively three options.",
+          "suggestion": "Replace A with a more plausible 'hold off' reason that is still wrong, e.g. 'Hold off: the label limits it to pockets of 7 mm or less'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says 'never into an acute abscess', which is stronger than the label's 'has not been studied and therefore is not recommended'.",
+          "suggestion": "Use 'not recommended in an acute abscess (not studied)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0127",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C and D both begin 'A periodontal abscess', so a test-wise student can narrow the item to C/D without knowing the diagnosis (the repeated diagnosis is almost always the key). Between them, 'can wait ... since it drains' is the obviously unsafe choice, so D can be picked from the option pattern alone. The item also tests two things at once (diagnosis and urgency), and only C/D vary on urgency.",
+          "suggestion": "Make the four options four different diagnoses, each with a feature to rule it out, e.g. A endodontic abscess from a necrotic pulp, B necrotizing periodontitis, C endo-periodontal lesion, D periodontal abscess in a pre-existing pocket. Move the 'drainage does not make it harmless, treat now' teaching into the explanation or a separate management item. Or keep the diagnosis + urgency format but give all four options both parts (e.g. 'endodontic abscess: refer for root canal treatment')."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the longest option and the only one with a justification clause after a colon.",
+          "suggestion": "Balance option lengths once the options are rewritten."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0128",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "C's 'furcation involvement is no reason to extract' is nearly the EFP S3 sentence word for word ('Furcation involvement is no reason for extraction'). It is a short guideline phrase, not a prep question, but it is also the only option phrased like a guideline, which helps students who have seen it.",
+          "suggestion": "Paraphrase, e.g. 'No: treat it periodontally; molars with Class II furcations do well enough after treatment to keep.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "A's why line answers 'an implant will outlast the molar' only by citing survival of treated molars. No cited fact compares implant and tooth survival, or mentions her higher peri-implantitis risk as a periodontitis patient.",
+          "suggestion": "Add a fact on implant survival or peri-implantitis risk in periodontitis patients, or reword A's why line to say only what PR-6 supports."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is generous for applying one guideline statement. The item also tests the same point as R10 (a furcation-involved tooth 3 is not doomed) in the same batch.",
+          "suggestion": "Consider cognitive level 2. Make sure R02 and R10 are not served back to back, or move R10 toward patient-factor prognosis only."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem 'Which answer fits the EFP S3 guideline?' does not say what is being answered. Also, for this patient (stage III, a recent abscess, a residual 6 mm pocket, two Class II furcations), A's 'from 3 to 12 months' could be read as allowing her to move to yearly visits, when her risk would keep her near 3 months.",
+          "suggestion": "Stem: 'Which response to her request about supportive care visits fits the EFP S3 guideline?' Key: 'Keep her supportive care visits, at an interval set by her risk (3 to 12 months)'. Add to the explanation that her risk profile points to the short end."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line reasons that because causation has not been shown, no claim about prevention is supported. The more accurate reason is that no trial has shown periodontal treatment prevents heart attacks. PSY-2 does not address treatment trials at all.",
+          "suggestion": "Reword: 'No study has shown that treating periodontitis prevents heart attacks; the link is an association.' Ideally cite a source on intervention trials (e.g. the AHA 2012 scientific statement)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only hedged 'linked to both, but not proven' option. B, C and D each make a firm claim, a familiar test-wise pattern.",
+          "suggestion": "Optional: make one distractor hedged too, e.g. 'Periodontitis is linked to heart disease, but diabetes only causes periodontitis, not the reverse.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The phase is tagged 'dx', but the item is about risk-factor control in supportive care (management or follow-up).",
+          "suggestion": "Retag the phase as 'fu' (or 'plan')."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which risk-factor step' overloads 'step', which in EFP S3 means the steps of therapy (option C uses 'step 1' in that sense).",
+          "suggestion": "Stem: 'Which risk-factor intervention does the EFP S3 guideline recommend continuing in his supportive care?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D both contain 'treated periodontitis patient', which points to the key's pair. B is also slightly the longest option.",
+          "suggestion": "Optional: reword C as 'Health on a reduced periodontium in a non-periodontitis patient' so that three options share the reduced-periodontium frame."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0126",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue ('low-dose doxycycline, photodynamic therapy or routine antibiotics, no') reads as a firm prohibition. PT-11's condition says these are weak recommendations against and must never be taught as contraindicated. The explanation gets this right, but the cue does not.",
+          "suggestion": "Cue: 'Supportive care: plaque removal, yes; EFP suggests not adding low-dose doxycycline or photodynamic therapy, and antibiotics are not routine.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "D's why line cites PT-7, which is about systemic antibiotics as an adjunct to subgingival instrumentation (step 2), not supportive care. The principle carries over, but the source does not state it for supportive care.",
+          "suggestion": "Say in D's why line that the guideline's caution against routine systemic antibiotics comes from active therapy and applies even more in supportive care, or cite a supportive-care statement."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option without a named agent, repeats 'routine'/'routinely', and is slightly the longest.",
+          "suggestion": "Shorten C to 'Professional plaque removal alone, with no routine adjunct'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0121",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A ('basing the need for images on her periodontal exam') and D ('every 3 years, whatever her exam shows') are direct logical opposites, so in a NOT item a test-wise student knows the key is A or D. D also carries the only absolute ('whatever her exam shows'), the classic marker of the false statement. The item can be answered from the option pattern without knowing that the ADA/FDA guide sets no fixed interval for periodontal recall images.",
+          "suggestion": "Replace A with a different consistent statement that does not mirror D, e.g. 'Bitewing images to assess the interproximal bony crests' or 'Images of implant 19 to compare with its baseline'. Drop 'whatever her exam shows' from D, e.g. 'A full-mouth series on a fixed 3-year cycle'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks for an 'approach', but B and C are kinds of images, not approaches, so the options are not parallel. The stem also says 'periodontal radiographs' while the case's main finding is peri-implantitis at implant 19.",
+          "suggestion": "Stem: 'Which plan for her radiographs is NOT consistent with the ADA/FDA selection guide?', and phrase every option as a plan ('Taking images that show ...')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the inclusive, hedged 'both count and it can change' option, while A, B and D each make a single firm claim (one factor decides, likely loss, fixed forever). D is weak: few students would pick 'set now ... whatever she does'.",
+          "suggestion": "Make D more plausible, e.g. 'Its prognosis is poor because her smoking outweighs the tooth's findings' (patient factors only, the mirror of A)."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is high for a principle-recall item. The point overlaps with R02 (a furcation-involved tooth 3 is not hopeless) in the same batch.",
+          "suggestion": "Consider cognitive level 2. Lean the item on her own patient factors (smoking 3 a day, 4-month supportive care) to separate it from R02."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0142",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks only 'Which grade fits his periodontitis?', but two options (B and C) both name grade C. Read literally, C gives the right grade and is defensible; only the reason clause separates it from the key. R08 and R09 handle the same format by asking 'and why?'.",
+          "suggestion": "Change the stem to 'Which grade fits his periodontitis, and why?' so the reason clause is part of what is asked."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box never says he was diagnosed with periodontitis or gives findings at a second non-adjacent tooth (the case definition). It describes only tooth 19, but the stem assumes 'his periodontitis'.",
+          "suggestion": "Add a history line such as 'Generalized periodontitis diagnosed at this office' or a finding at a second tooth."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0139",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Options A-C each spell out their stage's radiographic band (B 'under 15%', C '15%-33%', A 'middle third or beyond'). With '20% ... in the coronal third' in the box, a student who knows nothing about staging can pick C by matching the number to the range printed in the option. The options teach the content the item is meant to test.",
+          "suggestion": "Drop the criteria from the options: 'A. Stage I  B. Stage II  C. Stage III  D. Stage cannot be assigned without CAL'. Or give reasons that don't state the band, e.g. 'Stage II, because radiographic bone loss stands in for CAL'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Two problems with realism and presupposition. Probing depths come only from the previous dentist's records, as though the new dentist did not probe. And if no interdental CAL can be measured, the box never shows how the periodontitis case definition (CAL-based) was met, although the stem assumes 'her periodontitis'. Subgingival crown margins also hide the radiographic CEJ, the reference point for % bone loss.",
+          "suggestion": "Say that today's probing confirms the deepest pocket is 5 mm and that periodontitis was diagnosed from CAL at the anterior teeth. Optionally note that bone loss was measured from the crown margin."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is pure recall of the EFP S3 steps: nothing in the box (asthma, chef, plaque score) is needed to answer, so cognitive level 2 overstates it.",
+          "suggestion": "Tag as cognitive level 1, or make the box matter (e.g. ask which step comes next after step 1 has been re-evaluated in this patient)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Phenytoin is the only drug in the box with a start date ('since 2021'), which draws the eye to the key.",
+          "suggestion": "Give every drug a start date or none of them, e.g. 'lisinopril 10 mg daily since 2020'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B's why line rests on vertical root fracture being excluded from the periodontitis case definition. The PS-2 quote stops at exclusion 3 and leaves out exclusions 4 (endodontic lesion draining through the marginal periodontium) and 5 (vertical root fracture), so the quote does not support the why line, even though the claim is correct.",
+          "suggestion": "Extend the PS-2 quote to include '4. ... endodontic lesion ... 5. vertical root fracture'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A periapical radiograph rarely shows a vertical root fracture line directly. It is usually inferred from a J-shaped or halo radiolucency plus the isolated narrow pocket.",
+          "suggestion": "Consider 'vertical root fracture confirmed (fracture line seen on the periapical radiograph and on flap exploration)', or keep it as written."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0138",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "high",
+          "detail": "B ('Standard 2D radiographs are adequate for diagnosing periodontitis') is defensible as the EXCEPTION for two reasons. (1) The stem limits the statements to 'imaging the furcation at tooth 19', and in that frame B reads as saying 2D is adequate for this furcation, which A's rationale says is false. (2) Standard teaching is that periodontitis is diagnosed clinically (the CAL-based case definition), with radiographs as an adjunct, so 'adequate for diagnosing periodontitis' sounds like an overreach. It rests on one 2025 review's 'appear to have adequate diagnostic accuracy', drawn from three studies with high or unclear risk of bias. The explanation itself calls B the tempting answer. The result is two defensible answers.",
+          "suggestion": "Replace B with a statement that is clearly true and about the furcation, e.g. 'Superimposed roots and bone can hide part of a furcation defect on a 2D image' or 'Horizontal probing with a Nabers probe stays part of the furcation diagnosis'. Or widen the stem to 'about periodontal imaging' and rewrite B as 'Standard 2D radiographs, with the clinical exam, are adequate for diagnosing most periodontitis'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C's why line is clumsy ('weighing risk and benefit and cost and benefit').",
+          "suggestion": "'True: CBCT is chosen case by case, weighing its risks and costs against its benefit.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0137",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "'phase clear' doesn't fit a mobility-grading item; it is a diagnostic assessment, like the other items tagged 'dx'.",
+          "suggestion": "Tag phase dx, unless 'clear' is a defined phase in the tag scheme."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0140",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The last findings line lists the absence of exactly the other stage III complexity factors (no vertical defect of 3 mm or more, no pocket of 6 mm or more, no mobility). That points the student at the complexity column and at the furcation as the one factor present.",
+          "suggestion": "Fold these into ordinary findings, e.g. 'Probing depths 3-5 mm; mostly horizontal bone loss; teeth firm'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0133",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The only PH-4 quote is a scrambled table-header fragment ('Successfully treated stable periodontitis patient Health Gingivitis ... Probing attachment loss Yes Yes'). It supports neither the key's category (a non-periodontitis patient with a reduced periodontium, e.g. after crown lengthening) nor the thresholds the reasoning uses (probing depth 3 mm or less, BOP under 10%, gingivitis at 10% or more). The fact record's own condition says to read the reduced-periodontium columns in the PDF before keying a fine point, and C's elimination rests on exactly that point. The key is correct per Chapple et al. 2018, but the sourcing is incomplete.",
+          "suggestion": "Add verbatim quotes from Chapple et al. 2018 / Trombelli et al. 2018 for 'non-periodontitis patient with reduced periodontium (e.g., recession, crown lengthening)', for probing depth 3 mm or less with BOP under 10% in health, and for BOP of 10% or more as gingivitis."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The history line 'No history of periodontitis' rules out B by reading alone, and its wording is echoed in the key ('in a patient without periodontitis'). That leaves the item close to three options.",
+          "suggestion": "Keep the history but phrase it neutrally (e.g. 'Regular cleanings; no periodontal therapy') so the student has to reason that crown-lengthening loss is not periodontitis."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which describes her periodontal status?' should signal a single best answer.",
+          "suggestion": "'Which best describes her periodontal status?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0149",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "PI-5's quotes support severe periodontitis (strong) and smoking/diabetes (inconclusive), but the strong evidence for poor plaque control (C) and no regular maintenance (D) sits only in the claim text. The quoted fragment begins mid-sentence and leaves out that part of the same consensus sentence.",
+          "suggestion": "Quote the whole consensus sentence: 'strong evidence ... increased risk ... in patients who have a history of severe periodontitis, poor plaque control and no regular maintenance care', so the why lines for C and D are sourced."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Pure recall of a consensus finding is tagged cognitive level 2. Phase 'dx' fits a risk-factor item less well than prevention.",
+          "suggestion": "Consider cognitive level 1 and phase 'prev'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0159",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The case details (alendronate, occupation, BOP 7%) do no work: the item is recall of the EFP supportive-care list. That is acceptable, but the box adds reading load without testing application.",
+          "suggestion": "Optional: keep the box but make one finding matter (e.g., the interproximal molar plaque supports A), or drop the box and ask it as a stand-alone item."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0151",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C ('Only once bleeding is first noticed') is implausible and carries the absolute 'Only', so few students will choose it.",
+          "suggestion": "Replace C with a believable timing, e.g., 'After 3 months of loading, once the soft tissue has matured'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The findings already report 'no bleeding on gentle probing' at the newly restored implant today, and the box says the crown was seated today. That leans the student toward 'Now'.",
+          "suggestion": "Report the peri-implant tissues by inspection only (e.g., 'firm and pink'), and take out the probing result."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "PS-11's only quote covers the renaming of 'biologic width'. The claim that the key depends on (margins within the supracrestal connective tissue attachment are associated with inflammation and/or loss of support) is not quoted.",
+          "suggestion": "Add the workgroup 3 sentence on restoration margins within the supracrestal connective tissue attachment being associated with inflammation and/or loss of periodontal supporting tissue."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The why line for C says 'Nothing shows attachment loss at tooth 9', but the box gives only a 4 mm probing depth. It records no CAL and no crestal bone level, so the student cannot actually rule attachment loss out from the findings.",
+          "suggestion": "Add 'no clinical attachment loss; crestal bone at a normal level' to tooth 9's findings."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The history line 'its margin was placed deep below the gingiva', together with the radiograph note, points straight at A. The item is easy, but its difficulty is tagged 2.",
+          "suggestion": "Shorten the history to 'Crown on tooth 9 placed 6 months ago after a fracture' and let the radiograph carry the margin finding."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0154",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box has no allergy line, which the other boxes in the batch include.",
+          "suggestion": "Add 'No known drug allergies'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0143",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Two options (B and D) both answer 'Grade A', while Grade B and Grade C appear once each. This convergence cue tells a test-wise student the grade is A, and leaves only a choice between reasons. The choice is also muddied because the AAP chart's modifier row lists 'non-smoker' and 'normoglycemic/no diabetes' under the Grade A column (PS-10), so D's reason is partly defensible from the chart.",
+          "suggestion": "Make the duplicated grade a wrong one. For example, change D to 'Grade B, because her destruction is in line with her deposits' (a misread phenotype). Then Grade B appears twice and the cue points away from the key, and only B gives Grade A."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem assumes periodontitis, but the box gives only one site with 2 mm interdental CAL. The 2017 case definition needs interdental CAL of 2 mm or more at two or more non-adjacent teeth (or buccal/oral CAL of 3 mm or more with probing depths over 3 mm at two or more teeth).",
+          "suggestion": "Add 'interdental CAL 1-2 mm at several non-adjacent teeth' (keeping tooth 14 mesial as the worst site)."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key rests on the 0.25 cutoff for % bone loss/age, but PS-9's conditions say that quote has not been added yet. The only quote given is a scrambled fragment of the grid.",
+          "suggestion": "Add a readable source quote for the <0.25 / 0.25-1.0 / >1.0 cutoffs (e.g., from Tonetti, Greenwell and Kornman 2018)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0153",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options A and B contradict each other. If 'many teeth labeled hopeless were still retained', then 'predictions that a tooth would be lost were rarely wrong' cannot also be true. So exactly one of A and B is the exception, and a student with no content knowledge is down to a 50/50 between them.",
+          "suggestion": "Replace A with a true finding that does not negate B, e.g., 'Predictions of loss failed more often for questionable teeth than for hopeless ones' (37-74% vs 19.6-38%, PR-2), or 'Specificity was good for every system tested'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A says the prediction of loss for hopeless teeth was wrong in 'about a fifth to a third of cases', but the source range is 19.6% to 38%, which is nearer two-fifths at the top.",
+          "suggestion": "Write 'about a fifth to two-fifths of cases' or give the numbers."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem's first sentence, 'tested tooth prognosis systems ... against which teeth were later lost', is awkward to parse.",
+          "suggestion": "Reword: 'Studies have compared the prognoses assigned by tooth prognosis systems with which teeth were actually lost during supportive periodontal care.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item tests sensitivity, specificity and predictive values of a prognostic test, which fits research methodology (FK10) at least as well as FK6.",
+          "suggestion": "Consider adding FK10 as a secondary tag."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0150",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is a recall item tagged cognitive level 2 and phase 'dx'. The patient-counseling frame doesn't change what is being tested.",
+          "suggestion": "Consider cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item is about drug adjuncts (doxycycline, chlorhexidine, statins, probiotics) but is tagged FK7 (+FK6). Pharmacology (FK8) is the better fit.",
+          "suggestion": "Tag FK8 as primary, with FK7 secondary if wanted."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0147",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Two options (A and C) both answer 'RT2', while RT1 and RT3 appear once each. The convergence cue points to RT2, and C's reason ('no more than 4 mm') is plainly arbitrary, so a student who doesn't know the Cairo rule can still reach A.",
+          "suggestion": "Make the duplicated type a wrong one. For example, change C to 'RT3, because its interproximal loss (4 mm) is more than its probing depth (2 mm)'. Then RT3 appears twice (C, D) and each RT3 option has a plausible wrong comparison."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0160",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "\"ADA\" is ambiguous in a diabetes item: most readers take it as the American Diabetes Association, while the cited source is the American Dental Association's Oral Health Topics page. The stem also hangs the answer on what one document lists ('Which step ... does the ADA suggest'). That document's health-history list (and dental diabetes guidance in general) also asks about type, duration, medicines and self-monitored glucose readings, so B (a home meter reading) can be argued to be an ADA-suggested step too. The test should be which value shows his control, not which line is on a web page.",
+          "suggestion": "Drop the attribution and ask about the content, e.g. 'Which information from his health history best shows how well his diabetes has been controlled over recent months?' If attribution stays, spell out 'American Dental Association'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option A is wrong only because of the absolute word 'only'. The American Dental Association's own question list includes how long he has had diabetes and which medicines he takes, so a test-wise student drops A because of 'only', not because of anything about A1C. 'Only' appears in no other option.",
+          "suggestion": "Replace A with a plausible wrong option the box sets up, e.g. 'Accept his report that his diabetes is under control'. Its why line: a patient's own word doesn't show his control; the A1C does."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box line 'Brought no lab results' points straight at a lab value (A1C) and away from the meter and fingerstick options.",
+          "suggestion": "Keep only 'says his diabetes is \"under control\"', or write 'No recent records available'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The box gives Stage III periodontitis findings (interdental CAL up to 5 mm, PD 5-6 mm) that the item never uses. The A1C also matters for grading under the 2017 AAP/EFP classification (diabetes with A1C of 7.0% or higher is a grade C modifier; below 7.0% is grade B), which is the clinical reason a dentist needs this number. The explanation leaves that out.",
+          "suggestion": "Add one sentence to the explanation: his A1C sets the grade modifier (7.0% or higher moves him to grade C). This ties the box to the question and makes the item more than recall."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "As written this is recall of what the guidance lists (cognitive level 1), not level 2. FK5 (host defense mechanisms) fits less well than FK6 (pathology to assess patient risk) for weighing a patient's glycemic control at the health history.",
+          "suggestion": "Tag it cognitive level 1 and FK6, or rewrite the stem as suggested and add the grading tie-in to justify level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
