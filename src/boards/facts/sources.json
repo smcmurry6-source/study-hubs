@@ -1604,5 +1604,68 @@
   "kind": "pdf",
   "date": "2025-10",
   "citation": "Adopted by the ADA House of Delegates, October 2025"
+ },
+ "endo-shaping-bdj-2025": {
+  "title": "Non-surgical endodontics: contemporary biomechanical preparation of the root canal system",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Tomson et al. Br Dent J 2025;238:478-486. doi:10.1038/s41415-025-8599-1",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991911/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991911/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-outcomes-bdj-2025": {
+  "title": "Success and failure of endodontic treatment: predictability, complications, challenges and maintenance",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Mehta et al. Br Dent J 2025;238:527-535. doi:10.1038/s41415-025-8453-5",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991907/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991907/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-ese-s3-bdj-2025": {
+  "title": "Endodontic S3-level clinical practice guidelines: the European Society of Endodontology process and recommendations",
+  "org": "European Society of Endodontology authors (peer-reviewed summary of the ESE S3 guideline, open access)",
+  "citation": "Duncan et al. Br Dent J 2025;238:580-586. doi:10.1038/s41415-025-8335-x",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991915/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991915/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-vpt-bdj-2025": {
+  "title": "Vital pulp therapies in permanent teeth: what, when, where, who, why and how?",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Colloc et al. Br Dent J 2025;238:458-468. doi:10.1038/s41415-025-8560-3",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991904/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991904/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-vs-implant-bdj-2025": {
+  "title": "Endodontic and dental implant treatment: key considerations and comparisons",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Bhuva et al. Br Dent J 2025;238:779-791. doi:10.1038/s41415-025-8337-8",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12101971/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12101971/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-restoration-bdj-2025": {
+  "title": "Principles guiding the restoration of the root-filled tooth",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Patel et al. Br Dent J 2025;238:508-516. doi:10.1038/s41415-025-8401-4",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991908/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991908/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-trauma-bdj-2025": {
+  "title": "Endodontic implications of dental trauma: useful tips for primary dental care",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Gartshore et al. Br Dent J 2025;238:545-550. doi:10.1038/s41415-025-8501-1",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991905/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991905/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
  }
 }
