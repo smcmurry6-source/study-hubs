@@ -13,11 +13,14 @@
 //   node tools/boards/check-quotes.mjs --dir <folder>   read sources.json + facts from another folder (drafts)
 //
 // Sources live in src/boards/facts/sources.json; facts in src/boards/facts/<unit>.json. A source's `fetch` URL (a
-// machine-readable copy: DailyMed SPL XML, Europe PMC full text) is read instead of `url` when present. PDFs need
+// machine-readable copy: DailyMed SPL XML, Europe PMC full text) is read instead of `url` when present; when Europe PMC's
+// fullTextXML fails (it answered HTTP 500 for every paper on 2026-12-05 and 06), NCBI's efetch serves the same JATS
+// text (efetch.fcgi?db=pmc&id=<n>), and an article whose publisher allows only the abstract is flagged so. PDFs need
 // `pdftotext` (poppler) or Python with pypdf. Sites that block plain requests are retried with curl (fda.gov answers
 // Node's fetch with 401 but serves curl), then in headless Chromium when
 // Playwright is installed (PLAYWRIGHT_PATH / CHROMIUM_PATH as for tools/ci/smoke.js). For a source marked `blocked`
-// (e.g. aha-ie-2021), save its PDF from a browser as .cache/boards-sources/<key>.local.pdf and the check reads that.
+// (e.g. aha-ie-2021), save its PDF from a browser as .cache/boards-sources/<key>.local.pdf and the check reads that
+// (a .local.pdf wins over a cached copy fetched from the network, so saving one takes effect at once).
 //
 // Match levels: exact (after normalizing case, quotes, dashes and spaces), loose (letters and digits only, so line
 // breaks, hyphenation and symbols don't matter), ordered (every word in order within a short window: table cells
@@ -49,7 +52,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--json') opt.json = argv[++i];
   else if (a === '--dir') opt.dir = path.resolve(argv[++i]);
   else if (a === '--grep') { opt.grep = { src: argv[++i], re: argv[++i] }; }
-  else if (a === '-h' || a === '--help') { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 22).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(0); }
+  else if (a === '-h' || a === '--help') { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 28).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(0); }
   else { console.error('unknown argument: ' + a); process.exit(2); }
 }
 
@@ -106,6 +109,14 @@ function curlFetch(url) {
   } catch (e) { return null; } finally { try { fs.unlinkSync(tmp); } catch (e) { /* none */ } }
 }
 
+// Europe PMC's full-text endpoint -> NCBI's efetch for the same PMC article (the same JATS XML), or null.
+export function efetchUrl(url) {
+  const m = /europepmc\/webservices\/rest\/PMC(\d+)\/fullTextXML/i.exec(url || '');
+  return m ? 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=' + m[1] : null;
+}
+// JATS with no <body>: the publisher lets PMC give scripts only the front matter and abstract.
+export const abstractOnly = xml => /<article[\s>]/.test(xml) && !/<body[\s>]/.test(xml);
+
 async function browserText(url) {
   const req = createRequire(import.meta.url);
   let chromium;
@@ -124,11 +135,14 @@ async function browserText(url) {
 export async function getSourceText(key, src, { refresh = false, offline = false } = {}) {
   fs.mkdirSync(CACHE, { recursive: true });
   const txt = path.join(CACHE, key + '.txt'), meta = path.join(CACHE, key + '.meta.json');
-  if (!refresh && fs.existsSync(txt)) {
-    const age = Date.now() - fs.statSync(txt).mtimeMs;
-    if (offline || age < MAX_AGE_MS) return { text: fs.readFileSync(txt, 'utf8'), meta: fs.existsSync(meta) ? JSON.parse(fs.readFileSync(meta, 'utf8')) : {}, cached: true };
-  }
   const local = path.join(CACHE, key + '.local.pdf');
+  const cachedMeta = () => (fs.existsSync(meta) ? JSON.parse(fs.readFileSync(meta, 'utf8')) : {});
+  // a cached copy fetched from the network (an abstract, say) gives way to a .local.pdf saved after it
+  const staleForLocal = () => fs.existsSync(local) && (cachedMeta().via !== 'local file' || fs.statSync(local).mtimeMs > fs.statSync(txt).mtimeMs);
+  if (!refresh && fs.existsSync(txt) && !staleForLocal()) {
+    const age = Date.now() - fs.statSync(txt).mtimeMs;
+    if (offline || age < MAX_AGE_MS) return { text: fs.readFileSync(txt, 'utf8'), meta: cachedMeta(), cached: true };
+  }
   if (fs.existsSync(local)) {   // a copy saved by hand from a browser, for sources that block scripts
     const text = pdfToText(local), info = { url: local, fetched: new Date().toISOString(), via: 'local file' };
     fs.writeFileSync(txt, text); fs.writeFileSync(meta, JSON.stringify(info, null, 1));
@@ -138,8 +152,13 @@ export async function getSourceText(key, src, { refresh = false, offline = false
   if (src.blocked) throw new Error('blocks scripts; save the PDF from a browser as .cache/boards-sources/' + key + '.local.pdf');
   const url = src.fetch || src.url;
   let text, info = { url, fetched: new Date().toISOString() };
-  let res = await fetch(url, { headers: { 'user-agent': UA, accept: '*/*' }, redirect: 'follow' }).catch(e => ({ ok: false, status: 0, err: e }));
+  let res = await fetch(url, { headers: { 'user-agent': UA, accept: '*/*' }, redirect: 'follow', signal: AbortSignal.timeout(60000) }).catch(e => ({ ok: false, status: 0, err: e }));
   if (!res.ok) { const c = curlFetch(url); if (c) { res = c; info.via = 'curl'; } }   // fda.gov answers Node's fetch with 401 but serves curl
+  const ef = !res.ok && efetchUrl(url);   // Europe PMC's full text failed: NCBI's efetch has the same article
+  if (ef) {
+    const r2 = await fetch(ef, { headers: { 'user-agent': UA, accept: '*/*' }, signal: AbortSignal.timeout(60000) }).catch(e => ({ ok: false, status: 0, err: e }));
+    if (r2.ok) { res = r2; info.url = ef; info.via = 'ncbi efetch'; }
+  }
   if (!res.ok) {
     if (src.kind === 'pdf' || res.status === 0) throw new Error('HTTP ' + (res.status || (res.err && res.err.message)));
     text = await browserText(url); info.via = 'browser';
@@ -153,6 +172,7 @@ export async function getSourceText(key, src, { refresh = false, offline = false
       const m = raw.match(/<effectiveTime value="(\d{8})/); if (m) info.effective = m[1].replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3');
       const v = raw.match(/<versionNumber value="(\d+)"/); if (v) info.version = v[1];
     }
+    if (src.kind === 'xml' && abstractOnly(raw)) info.abstractOnly = true;
     text = markupToText(raw);
     if (text.length < 500 && src.kind === 'html') { text = await browserText(url); info.via = 'browser'; }
   }
@@ -239,7 +259,7 @@ async function main() {
     if (opt.fetchOnly) {
       const m = texts['_meta_' + k] || {};
       console.log((t ? 'ok  ' : 'FAIL') + ' ' + k.padEnd(26) + (t ? String(t.length).padStart(8) + ' chars' : '  ' + failures[k]) +
-        (m.effective ? '  label effective ' + m.effective + (sources[k].date && !m.effective.startsWith(sources[k].date) ? ' (sources.json says ' + (sources[k].date || '?') + ')' : '') : '') + (m.via ? '  via ' + m.via : ''));
+        (m.effective ? '  label effective ' + m.effective + (sources[k].date && !m.effective.startsWith(sources[k].date) ? ' (sources.json says ' + (sources[k].date || '?') + ')' : '') : '') + (m.via ? '  via ' + m.via : '') + (m.abstractOnly ? '  ABSTRACT ONLY (the publisher allows no full text by script)' : ''));
     }
   }
   if (opt.fetchOnly) return;

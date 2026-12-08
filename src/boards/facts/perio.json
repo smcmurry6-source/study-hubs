@@ -575,15 +575,15 @@
   },
   {
    "id": "PI-7",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
-   "claim": "For peri-implant mucositis, the EFP recommends self-performed effective oral hygiene along with professional mechanical plaque removal. Evaluate treatment endpoints after 2–3 months; if there are at least two bleeding-on-probing sites, at least one site with profuse bleeding, or suppuration, provide retreatment.",
-   "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. These are the guideline's endpoints for treating peri-implant mucositis. The guideline does not specify one required instrument for professional plaque removal.",
+   "claim": "For peri-implant mucositis, the EFP's expert-consensus recommendation is self-performed effective oral hygiene along with professional mechanical plaque removal. Treatment end points are at most 1 bleeding-on-probing point and no suppuration, checked 2 to 3 months after treatment. Retreatment is called for with 2 or more BOP sites, 1 or more sites with profuse bleeding, or suppuration.",
+   "conditions": "European guideline (EFP S3, Herrera et al., 2023); US practice may differ. Both parts are expert-consensus recommendations (R6.1, R6.2), not trial-based; the guideline found no clinical studies on oral hygiene plus professional cleaning versus either alone. BOP here means a spot of bleeding rather than profuse bleeding, with gentle probing force (about 0.2 N). The guideline does not specify one required instrument for professional plaque removal. Items must not key the end points as a diagnostic definition of mucositis.",
    "cites": [
     {
      "src": "efp-peri-implant-s3-2023",
      "loc": "R6.1",
-     "quote": "≤1 point of BOP and absence of suppuration"
+     "quote": "use as end point of peri-implant mucositis treatment at implant level: ≤1 point of BOP"
     },
     {
      "src": "efp-peri-implant-s3-2023",
@@ -600,14 +600,15 @@
     "perio"
    ],
    "topic": "peri-implant",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source."
   },
   {
    "id": "PI-8",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "For an individually acceptable implant/prosthesis affected by peri-implantitis, the EFP recommends a first-line attempt to retain it, starting with nonsurgical therapy and then reevaluating before deciding whether to proceed to surgery or supportive peri-implant care.",
-   "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. This is a stepwise treatment recommendation, not a guarantee that an implant can be retained or that lost tissue support can be restored; the next step depends on the treatment outcome.",
+   "conditions": "European guideline (EFP S3, Herrera et al., 2023); US practice may differ. This is an expert-consensus recommendation (R7.1; strong consensus, supported by indirect evidence from 15 RCTs). It is a stepwise treatment recommendation, not a guarantee that an implant can be retained or that lost tissue support can be restored; the next step depends on the outcome of reevaluation.",
    "cites": [
     {
      "src": "efp-peri-implant-s3-2023",
@@ -623,10 +624,10 @@
   },
   {
    "id": "PI-9",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "The EFP's nonsurgical step for peri-implantitis includes oral-hygiene instruction and motivation, risk-factor control, prosthesis cleaning/removal/modification when needed and feasible, supramarginal and submarginal instrumentation, and periodontal therapy when needed.",
-   "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. Prosthesis changes are conditional on need and feasibility; this does not require removal or modification for every patient.",
+   "conditions": "European guideline (EFP S3, Herrera et al., 2023); US practice may differ. Expert-consensus recommendation (R7.2), based on low-quality indirect evidence. Prosthesis cleaning, removal or modification applies only whenever needed and feasible, and periodontal therapy only as needed; it is not required for every patient.",
    "cites": [
     {
      "src": "efp-peri-implant-s3-2023",
@@ -642,10 +643,10 @@
   },
   {
    "id": "PI-10",
-   "status": "unverified",
+   "status": "verified",
    "risk": "medium",
    "claim": "For peri-implantitis, the EFP recommends surgical therapy when nonsurgical treatment endpoints—probing depth of 5 mm or less and bleeding on probing at no more than one point—have not been achieved.",
-   "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. This is a treatment-escalation criterion, not a case definition for diagnosing peri-implantitis or a guarantee of disease resolution.",
+   "conditions": "European guideline (EFP S3, Herrera et al., 2023); US practice may differ. Expert-consensus recommendation (R8.5; consensus, not unanimous). It is a treatment-escalation criterion, not a case definition for diagnosing peri-implantitis or a guarantee of disease resolution.",
    "cites": [
     {
      "src": "efp-peri-implant-s3-2023",
@@ -782,10 +783,10 @@
   },
   {
    "id": "MG-5",
-   "status": "partial",
+   "status": "verified",
    "risk": "medium",
    "claim": "When the gingival margin is apical to the CEJ, an indirect estimate of clinical attachment loss is probing depth plus recession. In one observational study, this indirect sum overestimated CAL compared with direct measurement (by about half a millimeter on average), and the authors suggest direct measurement is more appropriate.",
-   "conditions": "Only the abstract of cal-indirect-2022 could be read (publisher allows no full text), so the coronal-margin formula (CAL = probing depth minus the CEJ-to-margin distance) is unconfirmed from this source: items may not key it. Items may key the apical-margin sum and the overestimate finding as one observational study of 75 periodontitis patients, sites with visible recession only (Brazil, 2016). Do not treat the arithmetic as a direct measurement or a diagnosis threshold.",
+   "conditions": "One observational study of 75 periodontitis patients (Brazil, 2016; the key says 2022 because of the PMC deposit date), analyzing only sites with visible recession. Different examiners made the direct and indirect measurements, which the authors list as a limitation. Items may key the sum PD + recession as the indirect estimate, and that it overestimated CAL by about 0.5 mm on average in this study. When the margin is coronal to the CEJ, CAL is commonly figured by subtracting the CEJ-to-margin distance from probing depth (Introduction); this is stated as common practice, not tested. Do not treat the indirect sum as a direct measurement or a diagnosis threshold, or one study's 0.5 mm as a general rule.",
    "cites": [
     {
      "src": "cal-indirect-2022",
