@@ -91,6 +91,16 @@
      "src": "chapple-2018",
      "loc": "Table 1, p. S74",
      "quote": "Successfully treated stable periodontitis patient Health Gingivitis in a patient with a history of periodontitis Probing attachment loss Yes Yes"
+    },
+    {
+     "src": "chapple-2018",
+     "loc": "Abstract",
+     "quote": "on a reduced periodontium in either a non‐periodontitis patient (e.g. in patients with some form of gingival recession or following crown lengthening surgery)"
+    },
+    {
+     "src": "chapple-2018",
+     "loc": "Table 1, p. S74 (reduced periodontium, non-periodontitis patient columns, as text extraction orders them)",
+     "quote": "Reduced periodontium Non‐periodontitis patient Probing attachment loss a ≤3 mm ≤3 mm Bleeding on probinga <10% Yes (≥ 10%) Radiological bone loss Possible Possible"
     }
    ],
    "units": [
@@ -414,6 +424,11 @@
      "src": "efp-3",
      "loc": "p. 5",
      "quote": "The term “biologic width” is replaced by “supracrestal tissue attachment”, consisting of junctional-epithelium and supracrestal connective tissue."
+    },
+    {
+     "src": "efp-3",
+     "loc": "p. 5",
+     "quote": "An infringement of restorative margins within the supracrestal connective-tissue attachment is associated with inflammation and loss of periodontal supporting tissue."
     }
    ],
    "units": [
