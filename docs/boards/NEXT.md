@@ -29,6 +29,29 @@ efetch when Europe PMC fails, and a `.local.pdf` wins over a cached copy. **Stil
 aae.org page: save it as a PDF) and `aap-mucogingival-2018` (Wiley), each as `.cache/boards-sources/<key>.local.pdf`, then a
 verifier pass on EN-89 and MG-3; optionally the full `aae-retreatment-2019`, which would let EN-86 to EN-88 lose `partial`.
 
+**Done 2026-12-08 (#PR, T-19: launch step 5, perio):** perio is `taught`: 58 checked items (27 standalone, 31 in 10
+cases), levels 0/39/19 (level 3 33%, no level 1), 5 negatives. That is 55 new items (`b-perio-0101` to `0160`) in the
+blueprint's 9 cases and 26 standalones, the three benchmark items (`b-perio-0001` to `0003`) and their case
+`c-perio-0010`, which also holds `b-medcx-0006` and `0007` (the build publishes those two now). Stage 4 on all 60 (two
+readers on the 32 high-risk items), stage 5, and stage 4b in three rounds of fresh checker agents
+(`verify/perio-r1` to `perio-r4`). Five items failed a second check after one fix round and were dropped, their ids
+retired in `tools/question-ids/boards.txt`: `b-perio-0104`, `0117`, `0118`, `0138`, `0153`. New fact PT-12 (the EFP
+stage IV guideline) and quotes on PI-6, PH-4, PS-11 and PS-9. `tasks/T-19.md`'s outcome has the details.
+
+**For T-21 when perio grows to 84 (part B),** from stage 4b:
+- **Write again, new ids, the four dropped concepts** (blueprint concept: the dropped item): surgical-hygiene-readiness
+  (0117, case 5), radiographic-assessment-limits (0104 case 1, 0138 standalone), prognosis-prediction-limits (0153),
+  supportive-care-interval (0118, case 5). The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short by exactly
+  these. The flags, in `verify/perio-r3/` and `perio-r4/`: 0104 a mirror pair in a NOT item (one absolute option against
+  one "case by case"); 0118 a stem that named the surgery 0116 asks about (case items also show one at a time); 0153 "every
+  system" overreach and a sensitivity/predictive-value mix-up; 0138 a hedge only the key had; 0117 a timeline that
+  contradicted 0116's.
+- **`c-perio-0005` has 2 items** (0116, 0119), under IDG p. 21's 3 to 6: give it a third decision that doesn't name the
+  surgery's type.
+- **Negatives:** 5 of 58 (8.6%, lint's 10 to 20%): add at least 4 EXCEPT, NOT or LEAST items as perio grows.
+- **The extra refs** the count check lists (19 lines, in the PR) are facts an item's explanation or why lines lean on
+  beyond its blueprint row; add them to the blueprint rows or leave them.
+
 **Done 2026-12-06 (#622, T-20: launch step 4, medcx finished):** #91 landed with its commits (T-06's 60 items and 8
 cases), then: `exam` and `ov.adex` out; stage 4a's 44 fixes confirmed applied (`verify/medcx-r2/README.md`); 13 of #91's items
 rewritten to level 3 (4 of them later dropped); the seven medcx benchmark items moved in (`b-medcx-0001` to `0005`, `0008`, `0009`; `0006` and
@@ -113,8 +136,8 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    Merging into this branch: **a standing OK** (Sam, 2026-12-05: "Standing merge is good"): when CI is green, the session
    that opened a PR into `claude/boards-hub` merges it (a merge commit, not a squash, when it brings `main` in). `main`
    and PR #70 still wait for Sam's "merge".
-2. **T-19** (perio items; #87 is in): one unit a session. T-18 (pharm, #624: below) and T-20 (medcx, #622: above) are
-   done.
+2. **T-18, T-19 and T-20 are done** (pharm #624, perio #PR, medcx #622: above): pharm, perio and medcx are `taught`
+   (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks): endo and
    anes first (their facts are checked: facts round 2 left 2 endo records `unverified`, none in anes: T-21's table), opath and rad
    after the image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.

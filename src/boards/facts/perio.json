@@ -374,12 +374,17 @@
    "status": "verified",
    "risk": "medium",
    "claim": "Indirect evidence, % bone loss divided by age: A = under 0.25; B = 0.25 to 1.0; C = over 1.0. Case phenotype: A = heavy biofilm with little destruction; B = destruction in line with biofilm; C = destruction exceeds what the biofilm would predict, or patterns suggesting rapid progression or early onset.",
-   "conditions": "The % bone loss / age cut-offs (<0.25, 0.25-1.0, >1.0) are in the chart's grid, which PDF extraction scrambles; quote not yet added.",
+   "conditions": "The % bone loss / age cut-offs (<0.25, 0.25-1.0, >1.0) are in the chart's grid, which PDF extraction scrambles; the second quote is that row as extracted (the cells \"<0.25 0.25 to 1.0 >1.0\" follow the next row's label, \"Case phenotype\").",
    "cites": [
     {
      "src": "aap-staging-chart",
      "loc": "p. 2",
      "quote": "Heavy biofilm deposits Destruction commensurate Destruction exceeds"
+    },
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 2, Indirect evidence of progression, % bone loss / age (grid text as extracted)",
+     "quote": "% bone loss / age available, of progression direct evidence should be used. Case phenotype <0.25 0.25 to 1.0 >1.0"
     }
    ],
    "units": [
