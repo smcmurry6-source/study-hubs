@@ -1,0 +1,175 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option B is ruled out only because the box does not mention papilla necrosis. The box never says the papillae are intact or that there is no ulceration or spontaneous bleeding, and she does have pain, one of the three features. Case set 3 states this pertinent negative; this box does not.",
+        "suggestion": "Add to Current Findings: 'Interdental papillae intact, with no ulceration or necrosis'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option C does not answer the question. It gives no reason to treat promptly, and the box already says she cleans between her teeth daily, so it is easy to rule out. Its why line ('not something left to home care') does not use the box fact that her home care is already good.",
+        "suggestion": "Replace C with a plausible misconception that answers 'why now', for example 'It means her periodontitis is now grade C'. Or keep C and make its why line say that her interdental cleaning is already daily and that an abscess needs drainage and debridement."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem opens with 'Once the abscess is controlled'. That names the diagnosis that R01 depends on. In a case set where students can move between items, it rules out R01's A (pulpal necrosis) and B (necrotizing disease) without any knowledge, which leaves only C and D.",
+        "suggestion": "Reword to 'Once the acute lesion at tooth 3 has resolved, tooth 3 has a 6 mm residual pocket...'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Which answer is best supported?' does not say by what. The key and every why line rest on EFP S3 R3.10.",
+        "suggestion": "'Which answer is best supported by the EFP S3 guideline?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line repeats the survival data but never addresses the claim that an implant will outlast the tooth.",
+        "suggestion": "Make A's why line say that the guideline recommends treating such molars rather than replacing them, with reasonable survival over 4 to 30.8 years, so there is no basis for extracting to place an implant."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 overstates the item. It applies one guideline sentence ('furcation involvement is no reason for extraction'), and option C repeats that sentence almost word for word.",
+        "suggestion": "Tag cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B, C and D all agree that she can skip the visits, and A is the only option that disagrees, so a student can pick it out as the odd one with no knowledge of the guideline. B ('a daily chlorhexidine rinse can replace her visits') and C ('a powered toothbrush makes the visits unnecessary') are implausible to any dental student. As written the item does not discriminate.",
+        "suggestion": "Use distractors that are plausible misconceptions and still keep her in care, for example 'Visits can stop once every pocket is 4 mm or less', 'Visits every 18 to 24 months are enough since she cleans interdentally daily', or 'Home care alone is enough once the furcations are treated'. Alternatively, test a different supportive-care point, such as what each visit should include (professional mechanical plaque removal), which R06 does not cover."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This item covers the same ground as R06 (PT-5 and PT-11, the same '3 to 12 months' memory cue). The bank tests supportive-care adherence twice in one batch.",
+        "suggestion": "Make one of the two test a different supportive-care recommendation."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "Key A ('crucial for long-term stability') is taken almost word for word from EFP S3 Recommendation 4.x. Students who have read the guideline will recognize the phrase rather than reason to the answer.",
+        "suggestion": "Paraphrase, for example 'She needs to keep scheduled maintenance visits even when her gums feel fine'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A (bleeding at the pocket), B (6 mm residual depth) and C (3 months since instrumentation) are all findings already in the box, and all three are the indications for the surgery. D is the only negative finding and the only one that contradicts the box (12% plaque). It is also the longest and the only option with an extra qualifier ('despite repeated coaching'). Common sense picks D without knowing EFP's hygiene requirement.",
+        "suggestion": "Replace A to C with findings students might wrongly think delay surgery: 'His daily atorvastatin', 'A blood pressure of 128/78 mm Hg', 'Degree 1 mobility at tooth 30' (adjust the box to match). Keep D as 'Plaque on most tooth surfaces' and drop the extra qualifier, or give each distractor a qualifier of similar length."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The pocket at tooth 30 was treated with regenerative surgery (R04). Probing that site and judging the outcome 3 months later is earlier than usual: regenerated sites are usually left unprobed and reassessed at about 6 months or later.",
+        "suggestion": "Change the stem to 'Six months after the surgery at tooth 30...'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This item overlaps R03 (same PT-5 fact, same memory cue).",
+        "suggestion": "See R03: keep the interval here and test a different supportive-care point there."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The item has only three options (A to C). The bank's format is single best answer with four options, and the Tarnow and Fletcher scale has only three subclasses, so a fourth option cannot be added as the item stands.",
+        "suggestion": "Make it a four-option combined classification with a balanced 2x2 design so no option is cued by convergence, for example 'Degree II, subclass A' (key), 'Degree II, subclass B', 'Degree I, subclass A' and 'Degree I, subclass B'. Or turn it into a measurement item: 'Which measurement sets the vertical subclass?'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The item comes after R06 ('Three months after the surgery at tooth 30'), so by then the timeline is after regenerative surgery and the furcation's dimensions may have changed. The stem does not say it asks about the pretreatment finding. A diagnosis item placed after the plan, treatment and follow-up items is also out of order.",
+        "suggestion": "Move R07 before R04, or say 'At the reevaluation visit, how is the furcation at tooth 30 classified...'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line does not address the trap the box sets: he has hypothyroidism, which a student may take as the 'systemic disease'. Hypothyroidism is not among the conditions in that category, which are mainly genetic or immune disorders such as Papillon-Lefevre syndrome and leukocyte adhesion deficiency.",
+        "suggestion": "Add to C's why line: 'Treated hypothyroidism is not one of the systemic diseases that cause this form.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The options cue the key by convergence. Degree II appears twice (A, D), and Degree I and Degree III once each. Subclass B appears twice (A, B), and subclass A and subclass C once each. The key A is the only option that pairs the two most frequent parts, so a student who knows neither classification can pick it.",
+        "suggestion": "Use a balanced 2x2 set: 'Degree II, subclass B' (key), 'Degree II, subclass C', 'Degree I, subclass B' and 'Degree I, subclass C'. Each part then appears exactly twice. Rewrite the why lines to match."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The Tarnow and Fletcher subclass is also tested in R07 (case set 2).",
+        "suggestion": "Change one of the two, for example by giving R07 a different focus as suggested there."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Key C says 'an abscessed pocket', which names the answer to R08 ('Which diagnosis best fits the lesion at tooth 19?'). In a case set where students can see or go back to items, R10 hands over R08's key.",
+        "suggestion": "Reword C so it does not name the diagnosis, for example 'Hold off: the label does not recommend it for this pocket in its current state'. Keep the abscess wording in the explanation, which is shown only after the set is answered."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only 'hold off' option, and A, B and D all say to place the chip. A cautious test-taker can pick the one option that does not act.",
+        "suggestion": "Make one distractor a different 'hold off' with a wrong reason, for example 'Hold off: the label limits the chip to pockets of 5 to 7 mm' or 'Hold off: the label contraindicates it with levothyroxine'."
+      }
+    ]
+  }
+]

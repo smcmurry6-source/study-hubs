@@ -1,0 +1,80 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key (A) has the deepest residual pocket of the four (7 mm vs 5, 5 and 6 mm) and is the only option with a measured defect, so a test-wise student who knows nothing about the EFP indications can pick 'deepest pocket with a defect' and be right.",
+        "suggestion": "Equalize the depths so depth carries no signal: e.g. A 'residual 6 mm pocket, 4 mm intrabony defect' and D 'residual 7 mm pocket, Class III furcation'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B (horizontal bone loss) and C (Class I furcation) are weak: few students would choose regeneration for either, so the item comes down to A vs D. The stem asks for the 'strongest' indication, but no option tests the guideline's recommend-vs-suggest gradient, which is what 'strongest' implies.",
+        "suggestion": "Replace C with 'Tooth 3: residual 6 mm pocket, buccal Class II furcation' (maxillary buccal Class II is only a 'suggest' in SX-1), and update C's why line to say regeneration there is suggested, a weaker recommendation than for a 3 mm or deeper intrabony defect. A stays the single best answer."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The memory cue says 'doxycycline ... : no' with no qualifier. That is too broad: EFP S3's recommendation is about sub-antimicrobial-dose doxycycline only. For a US board (INBDE) student it is also misleading without context: SDD (20 mg twice daily) is FDA approved as an adjunct to scaling and root planing, and the ADA's 2015 nonsurgical clinical practice guideline was in favor of it. The explanation only says vaguely that 'other bodies have graded differently', and no cited fact supports even that. A student who learns the cue could miss a US-framed board question.",
+        "suggestion": "Change the cue to 'sub-antimicrobial-dose doxycycline'. In the explanation, state the contrast plainly (the ADA's 2015 guideline favored SDD; EFP S3 suggests not using it; this item asks what EFP S3 says) and add a fact record for the ADA/FDA claim, or delete the 'other bodies' clause."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue's 'local chlorhexidine or antibiotic chips' is inaccurate. The chip product is chlorhexidine; locally delivered sustained-release antibiotics are gels or microspheres (doxycycline gel, minocycline microspheres). The guideline (PT-9) says 'specific locally administered sustained-release antibiotics', not chips.",
+        "suggestion": "Reword to 'sustained-release local chlorhexidine or local antibiotics \"may be considered\"'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Advises against each of the following ... EXCEPT' is a double negative. It adds reading load without testing more content, and NOT/EXCEPT stems should be avoided when a positive stem works.",
+        "suggestion": "Rephrase positively: 'Which adjunct to subgingival instrumentation does the EFP S3 guideline say may be considered?' Keep the same four options and key."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item is pure recall of a guideline's recommendation list, so cognitive level 2 is overstated.",
+        "suggestion": "Tag cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The key can be reached by common sense without the evidence being tested: the more advanced defect (Class III, 'probe passing through') obviously does worse. The box adds a second cue that only tooth 30 has mobility (degree 1), an independent negative prognostic factor, which also confounds a comparison that is supposed to be about furcation class. A, B and C form an exhaustive triad (no difference / 19 better / 30 better), so C ('Class III fares better') draws essentially no one. The item does not discriminate.",
+        "suggestion": "Rebuild the options around the real teaching point of PR-6, that treated furcation molars, Class III included, have reasonable long-term survival and are not extracted for furcation involvement alone. For example, key: 'Both can be kept with reasonable long-term survival, though tooth 30's is likely lower'. Distractors: 'Tooth 30 should be extracted and replaced with an implant, since Class III molars rarely survive'; 'Survival is the same for both once pockets are reduced'; 'Tooth 19 should be extracted because buccal Class II furcations cannot be maintained'. Make mobility the same on both teeth (or remove it) so furcation class is the only variable."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's clause 'since furcation involvement predicts loss' is partly true: furcation involvement does raise the risk of tooth loss. The explanation ('the tempting wrong answer extracts both because furcations predict tooth loss') and D's why line can leave students thinking furcation involvement is not a risk factor. D's why line also says neither tooth is hopeless ('which neither is'), but the box never states a prognosis.",
+        "suggestion": "Why D: 'Furcation involvement raises the risk of tooth loss, but treated furcation molars still show reasonable survival, and furcation involvement alone is no reason for extraction (EFP R3.10).' Either add 'neither tooth judged hopeless' to the box or drop 'which neither is'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The options are not parallel: A to C are survival comparisons, while D is a treatment recommendation with a justification attached.",
+        "suggestion": "Make all four options statements about prognosis or management of the same kind (see the rebuilt options above)."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "As written the item is easy (Class II better than Class III is intuitive), so difficulty 2 is overstated.",
+        "suggestion": "Tag difficulty 1 if the options are kept, or keep 2 once they are rebuilt."
+      }
+    ]
+  }
+]
