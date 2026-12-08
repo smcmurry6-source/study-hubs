@@ -1,0 +1,138 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Two of the three distractors (B, furcation; C, tooth loss) are staging criteria. A student who knows only that grade is not stage drops both at once, so the item comes down to A versus D.",
+        "suggestion": "Replace B with a finding that sounds like grading, e.g. 'Plaque on 55% of tooth surfaces' (case phenotype) or 'Bleeding on probing at 26% of sites', and keep C as the one staging distractor."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line says tooth loss is 'not grading evidence'. A careful student could point out that losing five teeth in 2019-2024 suggests rapid progression. The chart's direct evidence is longitudinal bone loss or CAL, not tooth count, and the why line does not say that.",
+        "suggestion": "Add: 'the grading chart's evidence is bone loss or CAL over time and % bone loss divided by age; tooth count is not a grading criterion'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box gives 17 teeth present but names only tooth 14 and tooth 30 as present (tooth 19 is gone). Options A and B use teeth 21 and 24, and nothing in the box says those teeth are present.",
+        "suggestion": "Add a line to the box listing the teeth present (or the teeth missing), or use teeth the box already shows."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK7 (biology of microorganisms) fits endpoints of therapy and step 3 poorly as the primary foundation area.",
+        "suggestion": "Make FK6 primary, with FK7 secondary if biofilm is the intended link."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Textbook prognosis chapters built on Kwok and Caton (Carranza) list 'plaque and calculus' as a local factor and 'plaque control' as an overall/patient factor. Option A's wording 'Plaque on 55% of tooth surfaces' is a full-mouth score, so it maps to plaque control, but a student taught 'plaque = local' may hesitate. No other option is defensible, so the key stands.",
+        "suggestion": "Make the patient-level reading explicit, e.g. 'Poor plaque control: plaque on 55% of his tooth surfaces' (and lengthen one distractor to match), or say 'full-mouth plaque score' in A's why line."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B, C and D are all features of tooth 14 itself, and A is the only whole-mouth finding. Knowing 'general = patient-level' is enough to answer, and Kwok and Caton's system adds nothing.",
+        "suggestion": "Acceptable as a concept check. To make it harder, add a distractor that is patient-wide but not in the general list (e.g. 'Bleeding on probing at 26% of sites' framed per tooth), or ask for the local factor among patient-level options."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Sorting a finding into general or local is comprehension, not the level-3 application tagged, and naming the system's authors makes it recall.",
+        "suggestion": "Tag cognitive level 2, or drop the author names and ask how each finding bears on tooth 14's prognosis."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Option A works because it borrows the gingivitis extent rule (localized 10-30% BOP, generalized over 30%). The why line does not name that confusion, which is the teaching point.",
+        "suggestion": "A's why: 'Bleeding-site percentages set the extent of gingivitis, not periodontitis; periodontitis extent counts teeth.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the only option with a number taken from the case ('a ratio of 0.7'), and it is slightly the longest. The key does the % bone loss / age arithmetic for the student. 'Grade B' is also the default grade, which test-wise students lean toward.",
+        "suggestion": "Drop the ratio from C ('Grade B: indirect evidence and both modifiers fall in grade B'), or give each distractor an equally specific premise drawn from the case."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's why line leaves out the second reason grade A fails: she smokes, and grade A needs a non-smoker.",
+        "suggestion": "Add 'and grade A also needs a non-smoker; she smokes 5 a day'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option A's premise (teeth in both arches are involved) cannot be checked from the box: the two teeth named (3 and 14) are both maxillary, and the box does not say which arch the other 6 teeth are in. The why line still works, but a student may reject A on its premise rather than on the rule.",
+        "suggestion": "Add the arches to the box line (e.g. 'molars, premolars and canines in both arches') so A is tempting and its premise is true."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "D's why line, and the explanation, rest on 'radiographic bone loss is one of the staging chart's severity measures' and on grading. The chart makes interdental CAL the primary severity measure and uses RBL only 'if CAL is not available' (PS-3). The grade argument does not answer a stem about staging. A student who knows the chart could defend D's claim that severity comes from probing. The real reasons staging needs radiographs are left out: complexity factors such as vertical bone loss of 3 mm or more, furcation and ridge defects are read on radiographs, and the staging workup starts with full-mouth radiographs.",
+        "suggestion": "Rewrite D's why: 'CAL from probing sets severity, but staging still needs radiographs: complexity factors such as vertical bone loss of 3 mm or more and ridge defects are read on them, and RBL confirms severity (and sets the grade).' Make the explanation's 'Imaging is still needed' sentence match."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says 'she has no furcation involvement', but the box says only 'no Class II or III furcation involvement'. A Class I furcation at tooth 3 is not excluded.",
+        "suggestion": "Write 'she has no Class II or III furcation involvement'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK1 (molecular, cellular and systems structure and function) does not fit a question about which imaging to use.",
+        "suggestion": "Tag FK3 (physics and chemistry of technologies and materials, which covers imaging), with FK6 secondary."
+      }
+    ]
+  }
+]

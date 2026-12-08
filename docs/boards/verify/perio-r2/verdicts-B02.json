@@ -1,0 +1,38 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "R01 needs the student to classify the tooth 30 furcation as Class II, which R04 then tests on its own. R04 comes after R01 in the case set, and R01's explanation and why lines say 'Class II' outright. Anywhere the items show feedback one at a time (a card outside the case set), R01's feedback gives away R04.", "suggestion": "Put R04 before R01 in the case set, or have R01's explanation say 'the furcation class (see the classification item)' instead of naming Class II."},
+    {"check": "style", "severity": "low", "detail": "The chief complaint's duration '(3 weeks)' is attached to 'I was told...', which reads oddly as a symptom duration.", "suggestion": "Drop the duration or rephrase it, e.g. 'Told at my re-evaluation 3 weeks ago that one spot on the lower right is still deep.'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The stem asks for 'a finding at the visit before surgery', but option A describes a pattern over 'his last two visits'.", "suggestion": "Make the stem 'Which finding before surgery would be a reason to postpone it?', or make A 'Plaque on most surfaces at this visit and the one before'."},
+    {"check": "giveaway", "severity": "low", "detail": "In the case set, R02's stem ('His surgery at tooth 30 is planned') and the why line for D ('the reason surgery is planned') tell a student who reads ahead that R01's answer is a surgery. That rules out R01's option D (repeated subgingival instrumentation).", "suggestion": "Show the case items strictly one at a time, or reword to 'His next treatment at tooth 30 is planned for next month...'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The stem has the pockets probed 3 months after regenerative surgery. Many protocols avoid probing a regenerated site for about 6 months, so a careful student may find the timing odd.", "suggestion": "Use 'Six months after the surgery at tooth 30...'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "This duplicates R09 (same two systems, same stem structure, and the same 4 mm horizontal reading that does not pass through), so the bank tests the degree II band twice and never degree I or III.", "suggestion": "Change one of the two cases to a different horizontal band (e.g. through-and-through for degree III, or 2 mm for degree I), keeping each item's key consistent with its box."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Option D's truth depends on knowing that the EFP term 'professional mechanical plaque removal' includes supragingival calculus. Read literally ('plaque removal'), a student may think D is false too, giving a second apparent exception. C is still clearly the best answer.", "suggestion": "Word D as 'It is removed by professional scaling' (or 'by professional scaling and plaque removal')."},
+    {"check": "giveaway", "severity": "low", "detail": "C is the only option with a contrast ('rather than the biofilm on it') and the only one about the cause of her inflammation. Its structure flags it as the contested claim.", "suggestion": "Give another option a similar comparative structure, or reword C as a plain statement, e.g. 'It is the main cause of her gingival inflammation'."},
+    {"check": "tags", "severity": "low", "detail": "The phase tag 'clear' differs from the other items' phases (dx, plan, tx, fu).", "suggestion": "Confirm 'clear' is a defined phase value; otherwise use the intended one (e.g. tx or dx)."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The key (B) is the longest option, and the only one using the formal 2017 term 'Clinical gingival health'. Its pair D drops 'Clinical', so the formal wording points to B.", "suggestion": "Use the same wording in both: 'Clinical gingival health on an intact periodontium' and 'Clinical gingival health on a reduced periodontium' (or drop 'Clinical' from B)."},
+    {"check": "giveaway", "severity": "low", "detail": "If the case items can be read ahead, R07's stem ('after professional plaque and calculus removal') confirms R06 option D. R07's option A ('Plaque-induced gingivitis in remission') also hints at R05's diagnosis and rules out R05's B and D.", "suggestion": "Show the case items strictly one at a time, or replace R07 A with a distractor that does not name her earlier diagnosis (e.g. 'Localized gingivitis, since she bled before treatment')."}
+  ]},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The explanation says 'His papillae are intact, so the necrosis, bleeding and pain of necrotizing disease are absent', but the box says the gum is 'very sore' and the gingiva tender: he does have pain. The next sentence ('The tempting wrong answer is necrotizing periodontitis, chosen for the sudden pain') contradicts it in the same paragraph.", "suggestion": "Rewrite as: 'His papillae are intact, with no necrosis or ulceration, so the triad of necrotizing disease (papilla necrosis, bleeding, pain) is incomplete; pain alone does not make a lesion necrotizing.'"},
+    {"check": "style", "severity": "low", "detail": "Option C drops 'direct' from the 2017 term 'periodontitis as a direct manifestation of systemic disease'.", "suggestion": "Use 'Periodontitis as a direct manifestation of systemic disease'."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "This is a near duplicate of R04: same systems, same stem structure, and the same 4 mm horizontal reading that does not pass through. A student who just did R04 gets the degree for free.", "suggestion": "Change this tooth's horizontal reading to another band (e.g. through-and-through to the lingual, degree III, which also fits an 8 mm abscessed molar). Update the options and keep the vertical subclass item as is."},
+    {"check": "style", "severity": "low", "detail": "The options are not in a logical order (II-B, I-B, I-C, II-C), unlike R04's grid.", "suggestion": "Order them I-B, I-C, II-B, II-C."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Option A (the label forbids it with levothyroxine) is implausible, so most students eliminate it at once and the item is effectively three options.", "suggestion": "Replace A with a more plausible 'hold off' reason that is still wrong, e.g. 'Hold off: the label limits it to pockets of 7 mm or less'."},
+    {"check": "rationale", "severity": "low", "detail": "The memory cue says 'never into an acute abscess', which is stronger than the label's 'has not been studied and therefore is not recommended'.", "suggestion": "Use 'not recommended in an acute abscess (not studied)'."}
+  ]}
+]

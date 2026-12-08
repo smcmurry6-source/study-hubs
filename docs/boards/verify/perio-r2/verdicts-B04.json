@@ -1,0 +1,151 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks only 'Which grade fits his periodontitis?', but two options (B and C) both name grade C. Read literally, C gives the right grade and is defensible; only the reason clause separates it from the key. R08 and R09 handle the same format by asking 'and why?'.",
+        "suggestion": "Change the stem to 'Which grade fits his periodontitis, and why?' so the reason clause is part of what is asked."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box never says he was diagnosed with periodontitis or gives findings at a second non-adjacent tooth (the case definition). It describes only tooth 19, but the stem assumes 'his periodontitis'.",
+        "suggestion": "Add a history line such as 'Generalized periodontitis diagnosed at this office' or a finding at a second tooth."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "Options A-C each spell out their stage's radiographic band (B 'under 15%', C '15%-33%', A 'middle third or beyond'). With '20% ... in the coronal third' in the box, a student who knows nothing about staging can pick C by matching the number to the range printed in the option. The options teach the content the item is meant to test.",
+        "suggestion": "Drop the criteria from the options: 'A. Stage I  B. Stage II  C. Stage III  D. Stage cannot be assigned without CAL'. Or give reasons that don't state the band, e.g. 'Stage II, because radiographic bone loss stands in for CAL'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Two problems with realism and presupposition. Probing depths come only from the previous dentist's records, as though the new dentist did not probe. And if no interdental CAL can be measured, the box never shows how the periodontitis case definition (CAL-based) was met, although the stem assumes 'her periodontitis'. Subgingival crown margins also hide the radiographic CEJ, the reference point for % bone loss.",
+        "suggestion": "Say that today's probing confirms the deepest pocket is 5 mm and that periodontitis was diagnosed from CAL at the anterior teeth. Optionally note that bone loss was measured from the crown margin."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is pure recall of the EFP S3 steps: nothing in the box (asthma, chef, plaque score) is needed to answer, so cognitive level 2 overstates it.",
+        "suggestion": "Tag as cognitive level 1, or make the box matter (e.g. ask which step comes next after step 1 has been re-evaluated in this patient)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Phenytoin is the only drug in the box with a start date ('since 2021'), which draws the eye to the key.",
+        "suggestion": "Give every drug a start date or none of them, e.g. 'lisinopril 10 mg daily since 2020'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B's why line rests on vertical root fracture being excluded from the periodontitis case definition. The PS-2 quote stops at exclusion 3 and leaves out exclusions 4 (endodontic lesion draining through the marginal periodontium) and 5 (vertical root fracture), so the quote does not support the why line, even though the claim is correct.",
+        "suggestion": "Extend the PS-2 quote to include '4. ... endodontic lesion ... 5. vertical root fracture'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A periapical radiograph rarely shows a vertical root fracture line directly. It is usually inferred from a J-shaped or halo radiolucency plus the isolated narrow pocket.",
+        "suggestion": "Consider 'vertical root fracture confirmed (fracture line seen on the periapical radiograph and on flap exploration)', or keep it as written."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "high",
+        "detail": "B ('Standard 2D radiographs are adequate for diagnosing periodontitis') is defensible as the EXCEPTION for two reasons. (1) The stem limits the statements to 'imaging the furcation at tooth 19', and in that frame B reads as saying 2D is adequate for this furcation, which A's rationale says is false. (2) Standard teaching is that periodontitis is diagnosed clinically (the CAL-based case definition), with radiographs as an adjunct, so 'adequate for diagnosing periodontitis' sounds like an overreach. It rests on one 2025 review's 'appear to have adequate diagnostic accuracy', drawn from three studies with high or unclear risk of bias. The explanation itself calls B the tempting answer. The result is two defensible answers.",
+        "suggestion": "Replace B with a statement that is clearly true and about the furcation, e.g. 'Superimposed roots and bone can hide part of a furcation defect on a 2D image' or 'Horizontal probing with a Nabers probe stays part of the furcation diagnosis'. Or widen the stem to 'about periodontal imaging' and rewrite B as 'Standard 2D radiographs, with the clinical exam, are adequate for diagnosing most periodontitis'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "C's why line is clumsy ('weighing risk and benefit and cost and benefit').",
+        "suggestion": "'True: CBCT is chosen case by case, weighing its risks and costs against its benefit.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "'phase clear' doesn't fit a mobility-grading item; it is a diagnostic assessment, like the other items tagged 'dx'.",
+        "suggestion": "Tag phase dx, unless 'clear' is a defined phase in the tag scheme."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The last findings line lists the absence of exactly the other stage III complexity factors (no vertical defect of 3 mm or more, no pocket of 6 mm or more, no mobility). That points the student at the complexity column and at the furcation as the one factor present.",
+        "suggestion": "Fold these into ordinary findings, e.g. 'Probing depths 3-5 mm; mostly horizontal bone loss; teeth firm'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The only PH-4 quote is a scrambled table-header fragment ('Successfully treated stable periodontitis patient Health Gingivitis ... Probing attachment loss Yes Yes'). It supports neither the key's category (a non-periodontitis patient with a reduced periodontium, e.g. after crown lengthening) nor the thresholds the reasoning uses (probing depth 3 mm or less, BOP under 10%, gingivitis at 10% or more). The fact record's own condition says to read the reduced-periodontium columns in the PDF before keying a fine point, and C's elimination rests on exactly that point. The key is correct per Chapple et al. 2018, but the sourcing is incomplete.",
+        "suggestion": "Add verbatim quotes from Chapple et al. 2018 / Trombelli et al. 2018 for 'non-periodontitis patient with reduced periodontium (e.g., recession, crown lengthening)', for probing depth 3 mm or less with BOP under 10% in health, and for BOP of 10% or more as gingivitis."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The history line 'No history of periodontitis' rules out B by reading alone, and its wording is echoed in the key ('in a patient without periodontitis'). That leaves the item close to three options.",
+        "suggestion": "Keep the history but phrase it neutrally (e.g. 'Regular cleanings; no periodontal therapy') so the student has to reason that crown-lengthening loss is not periodontitis."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which describes her periodontal status?' should signal a single best answer.",
+        "suggestion": "'Which best describes her periodontal status?'"
+      }
+    ]
+  }
+]

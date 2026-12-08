@@ -1,9 +1,9 @@
 {
   "unit": "perio",
   "items_total": 60,
-  "case_items": 30,
+  "case_items": 32,
   "sections": [
-    { "sec": "perio-health-gingivitis", "standalone": 2, "in_cases": 2, "fk": ["FK5"], "cc": ["CC22"] },
+    { "sec": "perio-health-gingivitis", "standalone": 1, "in_cases": 3, "fk": ["FK5"], "cc": ["CC22"] },
     { "sec": "perio-biofilm-risk", "standalone": 2, "in_cases": 2, "fk": ["FK5", "FK7"], "cc": ["CC22"] },
     { "sec": "perio-exam", "standalone": 2, "in_cases": 2, "fk": ["FK6"], "cc": ["CC22", "CC36"] },
     { "sec": "perio-radiographs", "standalone": 2, "in_cases": 2, "fk": ["FK1"], "cc": ["CC22"] },
@@ -12,7 +12,7 @@
     { "sec": "perio-mucogingival", "standalone": 2, "in_cases": 1, "fk": ["FK1"], "cc": ["CC22"] },
     { "sec": "perio-peri-implant", "standalone": 5, "in_cases": 1, "fk": ["FK5"], "cc": ["CC22", "CC36"] },
     { "sec": "perio-prognosis", "standalone": 2, "in_cases": 2, "fk": ["FK6"], "cc": ["CC22", "CC37"] },
-    { "sec": "perio-therapy", "standalone": 4, "in_cases": 2, "fk": ["FK7", "FK6"], "cc": ["CC22", "CC36"] },
+    { "sec": "perio-therapy", "standalone": 3, "in_cases": 3, "fk": ["FK7", "FK6"], "cc": ["CC22", "CC36"] },
     { "sec": "perio-surgery", "standalone": 1, "in_cases": 3, "fk": ["FK6"], "cc": ["CC22", "CC37"] },
     { "sec": "perio-maintenance", "standalone": 1, "in_cases": 2, "fk": ["FK5"], "cc": ["CC22", "CC37"] },
     { "sec": "perio-systemic", "standalone": 1, "in_cases": 2, "fk": ["FK5"], "cc": ["CC22"] }
@@ -24,7 +24,7 @@
     { "concept": "gingivitis-and-periodontitis-risk-modifiers", "sec": "perio-biofilm-risk", "refs": ["BF-2", "BF-3", "BF-4", "PS-10"], "hy": "Smoking can mute visible inflammation while increasing periodontitis risk.", "siblings": 2, "cog": 2, "phase": "dx" },
     { "concept": "periodontitis-case-definition", "sec": "perio-exam", "refs": ["PS-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
     { "concept": "furcation-classification", "sec": "perio-exam", "refs": ["FM-1", "FM-2", "FM-3"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
-    { "concept": "mobility-and-probing-limits", "sec": "perio-exam", "refs": ["FM-4", "PH-6", "PS-5"], "hy": null, "siblings": 1, "cog": 1, "phase": "clear" },
+    { "concept": "mobility-and-probing-limits", "sec": "perio-exam", "refs": ["FM-4", "PH-6", "PS-5"], "hy": null, "siblings": 1, "cog": 2, "phase": "clear" },
     { "concept": "periodontal-radiograph-selection", "sec": "perio-radiographs", "refs": ["RAD-1"], "hy": "The ADA/FDA selection guide relies on clinical judgment and sets no recall interval.", "siblings": 1, "cog": 2, "phase": "plan" },
     { "concept": "radiographic-assessment-limits", "sec": "perio-radiographs", "refs": ["RAD-2"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
     { "concept": "radiographic-bone-loss-in-classification", "sec": "perio-radiographs", "refs": ["PS-3", "PS-4", "PS-9", "RAD-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
@@ -126,7 +126,8 @@
       },
       "items": [
         { "phase": "dx", "concept": "acute-abscess-and-necrotizing-patterns", "refs": ["PA-1"] },
-        { "phase": "dx", "concept": "furcation-classification", "refs": ["FM-1", "FM-2", "FM-3"] }
+        { "phase": "dx", "concept": "furcation-classification", "refs": ["FM-1", "FM-2", "FM-3"] },
+        { "phase": "tx", "concept": "local-delivery-labels", "refs": ["LD-2"] }
       ]
     },
     {
@@ -147,7 +148,8 @@
       },
       "items": [
         { "phase": "dx", "concept": "intact-health-and-gingivitis", "refs": ["PH-1", "PH-2", "PH-3"] },
-        { "phase": "clear", "concept": "calculus-and-plaque-removal", "refs": ["BF-5"] }
+        { "phase": "clear", "concept": "calculus-and-plaque-removal", "refs": ["BF-5"] },
+        { "phase": "fu", "concept": "intact-health-and-gingivitis", "refs": ["PH-1", "PH-2", "BF-1"] }
       ]
     },
     {

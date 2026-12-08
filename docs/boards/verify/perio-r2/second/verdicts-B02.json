@@ -1,0 +1,132 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint's duration '(3 weeks)' does not fit a complaint that is not a symptom (being told a pocket is still deep at re-evaluation). The box is shared by R01-R04.",
+        "suggestion": "Drop the duration, or tie it to the re-evaluation ('I was told at my checkup 3 weeks ago ...')."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The explanation and the B and C why lines call the furcation 'Class II'. If feedback shows before R04, that gives away R04's horizontal degree (Degree II).",
+        "suggestion": "Move R04 (diagnosis) ahead of R01 in the set, or say 'this furcation' instead of 'Class II' in R01's feedback."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The distractors are not plausible reasons to postpone. D (a residual depth of 6 mm at tooth 30) just restates the box finding that is the indication for surgery. C (bleeding at that pocket) is part of the same indication. B (a non-bleeding 4 mm pocket at another tooth) is plainly benign. A is the only option that describes a deterioration, so a test-wise student picks it without knowing the EFP hygiene prerequisite.",
+        "suggestion": "Replace C and D with findings a student might wrongly think justify postponing, e.g. 'BP 146/92 at that visit' (below the 180/110 level at which elective care is deferred), 'He takes atorvastatin 20 mg daily', or 'Bleeding on probing at a 4 mm site on tooth 3'. Keep A as the key."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem asks about 'the visit before surgery', but A describes 'his last two visits'. Read literally, that could include the current visit, where plaque was 12%.",
+        "suggestion": "Reword A as 'Plaque on most tooth surfaces at that visit and at the one before it' (no plaque-score number, per the PT-10 condition)."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only individualized, hedged option ('set by his risk profile'). B, C and D are each a fixed rule, so a test-wise student leans to A.",
+        "suggestion": "Make one distractor individualized too but wrong, e.g. 'Every 1 to 2 months until his pockets stay shallow for a year'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "This diagnosis item comes after two treatment items (R01, R02) whose feedback already names the furcation 'Class II', which gives away the degree half of the answer. The order (plan before dx) is also illogical.",
+        "suggestion": "Make R04 the first item of the case set."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key C is the only option with a comparative causal claim ('rather than the biofilm on it') and the only one that mentions 'her inflammation'. Its awkward construction marks it as the odd one out.",
+        "suggestion": "Make C a plain declarative like the others, e.g. 'It is the primary cause of her gingival inflammation'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box gives no radiographic finding for tooth 19. Ruling out an endo-periodontal lesion rests on the cold test alone. That is adequate, but a periapical finding (e.g. bone loss into the furcation, with no periapical radiolucency) would complete the picture.",
+        "suggestion": "Add 'Periapical radiograph: bone loss into the furcation; no periapical radiolucency'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The furcation is measured while the site is acutely abscessed. Edematous tissue offers little resistance to the probe, so the readings may overstate the involvement until the abscess resolves. The answer from the given numbers is still unambiguous.",
+        "suggestion": "Say 'Based on today's measurements, how is ...' or note that the readings are to be confirmed after the abscess resolves."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This tests exactly the same knowledge as R04 (Hamp degree plus Tarnow and Fletcher subclass from the same kind of measurements), with near-identical options, in the same batch.",
+        "suggestion": "Keep both only if they sit in different sets. Otherwise make this one hinge on a different cutoff (e.g. a through-and-through probe for Degree III, or 7 mm for subclass C)."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The key says 'acutely infected pocket', while the label and every why line say 'acutely abscessed'. The memory cue's 'never into an acute abscess' is stronger than the label's 'has not been studied and therefore is not recommended'.",
+        "suggestion": "Change C to 'acutely abscessed pocket' and the cue to 'not into an acute abscess'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (levothyroxine as a label contraindication) is implausible and few students would pick it.",
+        "suggestion": "Replace it with something more tempting, e.g. 'Hold off: the label limits it to pockets of 7 mm or less'."
+      }
+    ]
+  }
+]

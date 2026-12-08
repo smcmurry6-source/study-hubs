@@ -523,6 +523,16 @@
   "kind": "xml",
   "date": "2020-07"
  },
+ "efp-s3-stage4-2022": {
+  "title": "Treatment of stage IV periodontitis: the EFP S3 level clinical practice guideline",
+  "org": "EFP",
+  "citation": "Herrera D, Sanz M, Kebschull M, et al. J Clin Periodontol 2022;49 Suppl 24:4-71",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/35688447/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:35688447%20AND%20SRC:MED&format=json&resultType=core",
+  "kind": "html",
+  "date": "2022-06",
+  "note": "Not open access; the quote is from the abstract (PubMed / Europe PMC)."
+ },
  "wws-herrera-2018": {
   "title": "Acute periodontal lesions (periodontal abscesses and necrotizing periodontal diseases) and endo-periodontal lesions",
   "org": "2017 World Workshop (AAP/EFP)",

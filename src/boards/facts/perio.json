@@ -91,6 +91,16 @@
      "src": "chapple-2018",
      "loc": "Table 1, p. S74",
      "quote": "Successfully treated stable periodontitis patient Health Gingivitis in a patient with a history of periodontitis Probing attachment loss Yes Yes"
+    },
+    {
+     "src": "chapple-2018",
+     "loc": "Abstract",
+     "quote": "on a reduced periodontium in either a non‐periodontitis patient (e.g. in patients with some form of gingival recession or following crown lengthening surgery)"
+    },
+    {
+     "src": "chapple-2018",
+     "loc": "Table 1, p. S74 (reduced periodontium, non-periodontitis patient columns, as text extraction orders them)",
+     "quote": "Reduced periodontium Non‐periodontitis patient Probing attachment loss a ≤3 mm ≤3 mm Bleeding on probinga <10% Yes (≥ 10%) Radiological bone loss Possible Possible"
     }
    ],
    "units": [
@@ -364,12 +374,17 @@
    "status": "verified",
    "risk": "medium",
    "claim": "Indirect evidence, % bone loss divided by age: A = under 0.25; B = 0.25 to 1.0; C = over 1.0. Case phenotype: A = heavy biofilm with little destruction; B = destruction in line with biofilm; C = destruction exceeds what the biofilm would predict, or patterns suggesting rapid progression or early onset.",
-   "conditions": "The % bone loss / age cut-offs (<0.25, 0.25-1.0, >1.0) are in the chart's grid, which PDF extraction scrambles; quote not yet added.",
+   "conditions": "The % bone loss / age cut-offs (<0.25, 0.25-1.0, >1.0) are in the chart's grid, which PDF extraction scrambles; the second quote is that row as extracted (the cells \"<0.25 0.25 to 1.0 >1.0\" follow the next row's label, \"Case phenotype\").",
    "cites": [
     {
      "src": "aap-staging-chart",
      "loc": "p. 2",
      "quote": "Heavy biofilm deposits Destruction commensurate Destruction exceeds"
+    },
+    {
+     "src": "aap-staging-chart",
+     "loc": "p. 2, Indirect evidence of progression, % bone loss / age (grid text as extracted)",
+     "quote": "% bone loss / age available, of progression direct evidence should be used. Case phenotype <0.25 0.25 to 1.0 >1.0"
     }
    ],
    "units": [
@@ -414,6 +429,11 @@
      "src": "efp-3",
      "loc": "p. 5",
      "quote": "The term “biologic width” is replaced by “supracrestal tissue attachment”, consisting of junctional-epithelium and supracrestal connective tissue."
+    },
+    {
+     "src": "efp-3",
+     "loc": "p. 5",
+     "quote": "An infringement of restorative margins within the supracrestal connective-tissue attachment is associated with inflammation and loss of periodontal supporting tissue."
     }
    ],
    "units": [
@@ -561,6 +581,11 @@
      "src": "efp-4",
      "loc": "p. 7",
      "quote": "Bone loss should be reported using thresholds exceeding the measurement error (mean 0.5mm)."
+    },
+    {
+     "src": "efp-4",
+     "loc": "p. 7",
+     "quote": "It is recommended that clinicians obtain baseline radiographic and probing measurements following the completion of the implant-supported prosthesis."
     }
    ],
    "units": [
@@ -2197,6 +2222,38 @@
     "adex"
    ],
    "recorded": "2026-10-13"
+  },
+  {
+   "id": "PT-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "EFP S3 guideline for stage IV periodontitis (2022): stage IV shares the severity and complexity of stage III and adds sequelae (flaring and drifting, bite collapse) that need interventions after active periodontal therapy; the periodontal component of its therapy follows the stage I-III guideline, so that guideline's steps and endpoints of therapy (PT-1 to PT-5) apply to stage IV as well.",
+   "conditions": "Quoted from the abstract; the full text is not open access. The steps and endpoints themselves are PT-1 to PT-5; this fact only says they apply to stage IV too.",
+   "cites": [
+    {
+     "src": "efp-s3-stage4-2022",
+     "loc": "Abstract, Results",
+     "quote": "The periodontal component of therapy should follow the CPG for the treatment of periodontitis in stages I-III."
+    },
+    {
+     "src": "efp-s3-stage4-2022",
+     "loc": "Abstract, Background",
+     "quote": "Stage IV periodontitis shares the severity and complexity characteristics of stage III periodontitis"
+    }
+   ],
+   "see": [
+    "PT-3",
+    "PS-5"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-therapy",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-12-08"
   },
   {
    "id": "LD-1",
