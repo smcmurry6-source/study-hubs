@@ -10,6 +10,14 @@ this folder (deleting the line: the note carries it) or just does it, if it's sm
 (`- [x] ... (#123)`); ticked lines are cleared the next time someone goes through the inbox. Anything left to do from a chat
 lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the-vault.md)). See [README](README.md).
 
+- [x] **Mark idea board #12 Shipped once the shorter mocks merge** (#636: Sam, "Merge when ready and mark the idea shipped on the idea board"; set Shipped through `admin_set_idea` right after the merge) (2026-12-09, Sam's call, the idea's PR): the admin page,
+  Idea board, #12 "Could we get practice tests with fewer questions", status Shipped with a line such as "The mock can be any
+  length now, or made from your filters: Test me on these in the Question Bank". That pays its author 500 XP and tells its
+  up-voters (`admin_set_idea`). This session's database connector was refused, so nothing was set.
+- [ ] **Perfect Mock on a 20-question mock: Sam's call** (2026-12-09, the shorter mocks): Perfect Mock (750 XP, once a hub)
+  pays for 20+ questions all right with none left out (`sh_session_finish`), so a 20-question mock can win it now, where Review
+  of Systems' only mock was 200. Keep it (the trophy says "20+" too), or ask for 50+: one number in `sh_session_finish` and
+  the trophies' words in `widget/ranks.js` and the About page, in a migration of its own.
 - [ ] **Take Ask Timmy's mock jobs off after Mock 2** (any day from Fri Dec 11; 2026-12-03, `migration_v109.sql`): `select cron.unschedule('sh-timmy-mock-off'); select cron.unschedule('sh-timmy-mock-on');` through the connector, then check `select enabled from timmy_config` is true. Both do nothing after Dec 10 anyway (each checks the date), so this is tidying. The hub's `SH_HUB.closed` rows can stay or go with it ([hub note](../hubs/review-of-systems.md)).
 - [ ] **The Cram Session video's diagram slides name only the letters Timmy talks through** (2026-12-03, Sam's call): the Study guide lists every letter since 2026-12-03 (`fullKey()` in `tools/cram-video/sheet.mjs`), but the video's slides for nine of the hub's figures (Head & Neck's four, tooth numbering, Radiology's four) still leave some letters unexplained. If Sam wants the video to match, the slide could show the rest of the key dimmed while Timmy names his, and the hn, da and rd chapters be rendered and published again (`tools/cram-video/README.md`).
 - [ ] **The Inbox's hub names are out of date** (2026-12-01, found building the new-idea notice): `HUB_NAME` in
