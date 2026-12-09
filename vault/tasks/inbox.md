@@ -10,7 +10,7 @@ this folder (deleting the line: the note carries it) or just does it, if it's sm
 (`- [x] ... (#123)`); ticked lines are cleared the next time someone goes through the inbox. Anything left to do from a chat
 lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the-vault.md)). See [README](README.md).
 
-- [ ] **Mark idea board #12 Shipped once the shorter mocks merge** (2026-12-09, Sam's call, the idea's PR): the admin page,
+- [x] **Mark idea board #12 Shipped once the shorter mocks merge** (#636: Sam, "Merge when ready and mark the idea shipped on the idea board"; set Shipped through `admin_set_idea` right after the merge) (2026-12-09, Sam's call, the idea's PR): the admin page,
   Idea board, #12 "Could we get practice tests with fewer questions", status Shipped with a line such as "The mock can be any
   length now, or made from your filters: Test me on these in the Question Bank". That pays its author 500 XP and tells its
   up-voters (`admin_set_idea`). This session's database connector was refused, so nothing was set.
