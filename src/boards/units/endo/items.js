@@ -68,7 +68,7 @@ const items = [
       'EPT readings do not measure how inflamed a pulp is or whether it can heal.',
       'EPT tests the pulp, not the apical tissues; percussion tests the apex, and tooth 30 is tender.'],
     cue: 'EPT says the nerves respond; the length of the cold response sorts the pulpal diagnosis.',
-    refs: ['EN-25', 'EN-13', 'EN-18'], cc: 'CC20', cc2: 'CC6', fk: 'FK1', cog: 2, diff: 2,
+    refs: ['EN-25', 'EN-13', 'EN-18'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 2, diff: 2,
     concept: 'cold-and-ept-interpretation', sec: 'endo-tests', hy: HY.coldEpt },
 
   { ...BASE, id: 'b-endo-0104', case: 'c-endo-0001', phase: 'tx',
@@ -84,7 +84,7 @@ const items = [
       'Correct. No antibiotic for symptomatic irreversible pulpitis, even when definitive care has to wait; manage the pain and treat the pulp.',
       'A delayed prescription is suggested for a localized abscess when care is not available, not for irreversible pulpitis.'],
     cue: 'Pulpitis: no antibiotic, even when treatment has to wait.',
-    refs: ['AB-1', 'EN-60', 'EN-99'], cc: 'CC17', cc2: 'CC26', fk: 'FK7', fk2: 'FK8', cog: 3, diff: 2,
+    refs: ['AB-1', 'EN-60', 'EN-99'], cc: 'CC17', cc2: ['CC26'], fk: 'FK7', fk2: ['FK8'], cog: 3, diff: 2,
     concept: 'no-antibiotics-for-pulpitis', sec: 'endo-emergency', hy: HY.noAbx },
 
   { ...BASE, id: 'b-endo-0105', case: 'c-endo-0001', phase: 'tx',
@@ -98,7 +98,7 @@ const items = [
       'Tramadol is an opioid, and opioids are not first-line for toothache.',
       'Correct. An NSAID, alone or with acetaminophen, is first-line for toothache before definitive care.'],
     cue: 'Toothache: NSAID with or without acetaminophen first; opioids rarely.',
-    refs: ['RX-1', 'RX-2', 'RX-3'], cc: 'CC17', cc2: 'CC27', fk: 'FK8', cog: 2, diff: 1,
+    refs: ['RX-1', 'RX-2', 'RX-3'], cc: 'CC17', cc2: ['CC27'], fk: 'FK8', cog: 2, diff: 1,
     concept: 'dental-pain-analgesic', sec: 'endo-emergency' },
 
   // ---------- c-endo-0002: necrosis with a localized acute apical abscess ----------
@@ -141,7 +141,7 @@ const items = [
       'Analgesics and rinses alone leave the infected canal and the pus in place.',
       'Correct. Debriding the infected canal and draining the localized swelling treats the source of the abscess.'],
     cue: 'Localized abscess: debride the canal and drain the swelling at this visit.',
-    refs: ['EN-59', 'AB-7', 'EN-98'], cc: 'CC17', cc2: 'CC20', fk: 'FK7', cog: 2, diff: 2,
+    refs: ['EN-59', 'AB-7', 'EN-98'], cc: 'CC17', cc2: ['CC20'], fk: 'FK7', cog: 2, diff: 2,
     concept: 'abscess-drainage-first', sec: 'endo-emergency' },
 
   { ...BASE, id: 'b-endo-0109', case: 'c-endo-0002', phase: 'tx', fmt: 'except',
@@ -154,7 +154,7 @@ const items = [
       'Malaise is a sign of systemic involvement, which calls for an antibiotic with the definitive treatment.',
       'Spread into a fascial space is systemic involvement, which calls for an antibiotic with the definitive treatment.'],
     cue: 'Localized and drained: no antibiotic. Fever, malaise or fascial space spread: add one.',
-    refs: ['AB-3', 'AB-4', 'EN-60'], cc: 'CC17', cc2: 'CC26', fk: 'FK7', fk2: 'FK8', cog: 3, diff: 2,
+    refs: ['AB-3', 'AB-4', 'EN-60'], cc: 'CC17', cc2: ['CC26'], fk: 'FK7', fk2: ['FK8'], cog: 3, diff: 2,
     concept: 'no-antibiotics-for-pulpitis', sec: 'endo-emergency', hy: HY.noAbx },
 
   { ...BASE, id: 'b-endo-0110', case: 'c-endo-0002', phase: 'dx',
@@ -170,7 +170,7 @@ const items = [
       'Endodontic infections are bacterial, so antibiotics do have a target; the problem is reaching it.',
       'Antibiotics do reach the tissues around the tooth; what they cannot reach is the inside of the necrotic canal.'],
     cue: 'No blood supply in a necrotic canal = no antibiotic inside it; clean and drain the source.',
-    refs: ['EN-20', 'EN-94'], cc: 'CC18', cc2: 'CC20', fk: 'FK7', cog: 2, diff: 2,
+    refs: ['EN-20', 'EN-94'], cc: 'CC18', cc2: ['CC20'], fk: 'FK7', cog: 2, diff: 2,
     concept: 'canal-infection-and-source-control', sec: 'endo-biology', hy: HY.infection },
 
   // ---------- c-endo-0003: spreading abscess with systemic signs, penicillin allergy ----------
@@ -203,7 +203,7 @@ const items = [
       'The antibiotic is an adjunct to source control, not a reason to delay it; debridement should not wait for the fever to break.',
       'Delaying treatment for 3 days leaves the source in place while the infection is spreading beyond the tooth.'],
     cue: 'Fever, malaise or nodes: treat the source now and add an antibiotic.',
-    refs: ['EN-61', 'AB-4', 'EN-59'], cc: 'CC17', cc2: 'CC26', fk: 'FK7', fk2: 'FK8', cog: 3, diff: 2,
+    refs: ['EN-61', 'AB-4', 'EN-59'], cc: 'CC17', cc2: ['CC26'], fk: 'FK7', fk2: ['FK8'], cog: 3, diff: 2,
     concept: 'adjunct-antibiotic-systemic-signs', sec: 'endo-emergency', hy: HY.adjunct },
 
   { ...BASE, id: 'b-endo-0113', case: 'c-endo-0003', phase: 'tx',
@@ -216,7 +216,7 @@ const items = [
       'Penicillin VK is a penicillin, like the amoxicillin that gave him hives.',
       'Correct. With a history of hives, the guideline suggests azithromycin (or clindamycin).'],
     cue: 'Penicillin allergy with hives, angioedema or anaphylaxis: azithromycin or clindamycin; milder history: cephalexin.',
-    refs: ['AB-5'], cc: 'CC17', cc2: 'CC26', fk: 'FK8', cog: 2, diff: 2,
+    refs: ['AB-5'], cc: 'CC17', cc2: ['CC26'], fk: 'FK8', cog: 2, diff: 2,
     concept: 'penicillin-allergy-alternatives', sec: 'endo-emergency' },
 
   { ...BASE, id: 'b-endo-0114', case: 'c-endo-0003', phase: 'tx',
@@ -258,7 +258,7 @@ const items = [
       'CBCT can miss a fine crack, and metal from the amalgam degrades the image.',
       'Percussion of tooth 14 is already normal, and it does not show where a crack is.'],
     cue: 'Find the crack: bite test for the cusp, then light and magnification to see it.',
-    refs: ['EN-44', 'EN-46', 'EN-25'], cc: 'CC20', cc2: 'CC6', fk: 'FK6', cog: 2, diff: 2,
+    refs: ['EN-44', 'EN-46', 'EN-25'], cc: 'CC20', cc2: ['CC6'], fk: 'FK6', cog: 2, diff: 2,
     concept: 'cracked-tooth-diagnosis', sec: 'endo-cracks' },
 
   { ...BASE, id: 'b-endo-0117', case: 'c-endo-0004', phase: 'plan',
@@ -313,7 +313,7 @@ const items = [
       'A chronic apical abscess drains through a sinus tract; tooth 3 has none.',
       'Condensing osteitis is a diffuse radiopacity at the apex; tooth 3 shows a radiolucency.'],
     cue: 'Radiolucency, no tenderness, no sinus tract = asymptomatic apical periodontitis.',
-    refs: ['EN-10', 'EN-39', 'EN-41', 'EN-12'], cc: 'CC20', cc2: 'CC6', fk: 'FK6', cog: 2, diff: 1,
+    refs: ['EN-10', 'EN-39', 'EN-41', 'EN-12'], cc: 'CC20', cc2: ['CC6'], fk: 'FK6', cog: 2, diff: 1,
     concept: 'asymptomatic-ap-and-condensing-osteitis', sec: 'endo-apical-dx' },
 
   { ...BASE, id: 'b-endo-0121', case: 'c-endo-0005', phase: 'dx',
@@ -412,7 +412,7 @@ const items = [
       'Irreversible pulpitis is a vital pulp with lingering pain; a tooth that does not respond at all does not fit it.',
       'A tooth that does not respond cannot be called normal; it needs testing again at each follow-up.'],
     cue: 'After trauma, no response is not necrosis: retest at every follow-up.',
-    refs: ['EN-82', 'EN-26'], cc: 'CC20', cc2: 'CC6', fk: 'FK1', cog: 3, diff: 2,
+    refs: ['EN-82', 'EN-26'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 3, diff: 2,
     concept: 'false-negative-sensibility', sec: 'endo-tests', hy: HY.falseNeg },
 
   { ...BASE, id: 'b-endo-0128', case: 'c-endo-0006', phase: 'fu',
@@ -495,7 +495,7 @@ const items = [
       'Partial pulpotomy is suggested for pulpitis with no pain or non-spontaneous pain; she has spontaneous pain.',
       'Correct. With spontaneous pain, the ESE suggests that root canal treatment or a full pulpotomy could be effective.'],
     cue: 'Spontaneous pain: full pulpotomy or root canal treatment; no or provoked pain: capping or partial pulpotomy too.',
-    refs: ['EN-100', 'EN-58', 'EN-53'], cc: 'CC20', cc2: 'CC28', fk: 'FK6', cog: 3, diff: 3,
+    refs: ['EN-100', 'EN-58', 'EN-53'], cc: 'CC20', cc2: ['CC28'], fk: 'FK6', cog: 3, diff: 3,
     concept: 'vpt-choice-by-symptoms', sec: 'endo-planning', hy: HY.vptChoice },
 
   { ...BASE, id: 'b-endo-0134', case: 'c-endo-0008', phase: 'tx',
@@ -509,7 +509,7 @@ const items = [
       'Antibiotics do not relieve irreversible pulpitis, and leaving a bleeding, inflamed pulp for a week does not fix it.',
       'Calcium hydroxide over a pulp that will not stop bleeding leaves inflamed tissue under the restoration.'],
     cue: 'No hemostasis after pulpotomy = too inflamed: go on to pulpectomy and root canal treatment.',
-    refs: ['EN-101', 'EN-56', 'EN-60'], cc: 'CC20', cc2: 'CC28', fk: 'FK6', cog: 3, diff: 2,
+    refs: ['EN-101', 'EN-56', 'EN-60'], cc: 'CC20', cc2: ['CC28'], fk: 'FK6', cog: 3, diff: 2,
     concept: 'pulpotomy-hemostasis', sec: 'endo-planning' },
 
   { ...BASE, id: 'b-endo-0135', case: 'c-endo-0008', phase: 'tx',
@@ -522,7 +522,7 @@ const items = [
       'Correct. Calcium silicate cements, including MTA, are the contemporary vital pulp therapy materials in the AAE statement.',
       'A resin-modified glass ionomer is not the contemporary material the statement describes for placement on the pulp.'],
     cue: 'Over a vital pulp today: calcium silicate cement (MTA and similar).',
-    refs: ['EN-57', 'EN-55'], cc: 'CC28', fk: 'FK6', fk2: 'FK3', cog: 2, diff: 2,
+    refs: ['EN-57', 'EN-55'], cc: 'CC28', fk: 'FK6', fk2: ['FK3'], cog: 2, diff: 2,
     concept: 'vpt-terms-and-material', sec: 'endo-planning' },
 
   { ...BASE, id: 'b-endo-0136', case: 'c-endo-0008', phase: 'tx',
@@ -552,7 +552,7 @@ const items = [
       'The bone heals once the infection in the canal is controlled; root canal treatment works inside the canal, not on the bone.',
       'Sealing the tooth does not bring antibiotics into a canal with no blood supply; the canal itself is cleaned and disinfected.'],
     cue: 'Root canal treatment = cut the bacterial load and keep it from coming back.',
-    refs: ['EN-94', 'EN-20'], cc: 'CC18', cc2: 'CC20', fk: 'FK7', cog: 2, diff: 1,
+    refs: ['EN-94', 'EN-20'], cc: 'CC18', cc2: ['CC20'], fk: 'FK7', cog: 2, diff: 1,
     concept: 'canal-infection-and-source-control', sec: 'endo-biology', hy: HY.infection },
 
   { ...BASE, id: 'b-endo-0138', phase: 'dx',
@@ -585,7 +585,7 @@ const items = [
       'External inflammatory resorption starts on the root surface and is sustained by an infected necrotic pulp; this pulp responds, and the defect stays with the canal.',
       'External surface resorption is on the root surface; this defect stays centered on the canal when the angle changes.'],
     cue: 'Shift the angle: stays with the canal = internal; moves off it = external.',
-    refs: ['EN-81', 'EN-80', 'EN-79'], cc: 'CC20', cc2: 'CC6', fk: 'FK1', cog: 2, diff: 2,
+    refs: ['EN-81', 'EN-80', 'EN-79'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 2, diff: 2,
     concept: 'resorption-internal-external', sec: 'endo-biology' },
 
   // endo-tests
@@ -600,7 +600,7 @@ const items = [
       'A brief response that fades fits a normal pulp or reversible pulpitis.',
       'Correct. An EPT response shows only that pulp nerve fibers respond; it cannot rule out inflammation.'],
     cue: 'Cold length sorts the pulp; EPT only says the nerves answer.',
-    refs: ['EN-13', 'EN-25', 'EN-34'], cc: 'CC20', cc2: 'CC6', fk: 'FK1', cog: 2, diff: 2,
+    refs: ['EN-13', 'EN-25', 'EN-34'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 2, diff: 2,
     concept: 'cold-and-ept-interpretation', sec: 'endo-tests', hy: HY.coldEpt },
 
   { ...BASE, id: 'b-endo-0141', phase: 'dx',
@@ -614,7 +614,7 @@ const items = [
       'Opposing teeth are not the baseline; the adjacent and contralateral teeth are.',
       'Heavily restored teeth make poor controls; the baseline is the adjacent and contralateral teeth.'],
     cue: 'Test the normal teeth first: adjacent and contralateral set the baseline.',
-    refs: ['EN-23', 'EN-17'], cc: 'CC20', cc2: 'CC6', fk: 'FK1', cog: 1, diff: 1,
+    refs: ['EN-23', 'EN-17'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 1, diff: 1,
     concept: 'test-sequence-and-controls', sec: 'endo-tests' },
 
   { ...BASE, id: 'b-endo-0142', phase: 'dx',
@@ -628,7 +628,7 @@ const items = [
       'Percussion tenderness does not replace imaging; periapical radiography is still the routine image.',
       'Radiopaque root filling material reduces CBCT\'s accuracy; it does not improve it.'],
     cue: 'Periapical first; CBCT only when still in doubt.',
-    refs: ['EN-97', 'EN-29', 'EN-27'], cc: 'CC20', cc2: 'CC6', fk: 'FK1', cog: 2, diff: 1,
+    refs: ['EN-97', 'EN-29', 'EN-27'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 2, diff: 1,
     concept: 'apical-tests-and-imaging', sec: 'endo-tests' },
 
   { ...BASE, id: 'b-endo-0143', phase: 'dx',
@@ -647,7 +647,7 @@ const items = [
       'Correct. With no other sign of disease, a calcified tooth that does not respond is reviewed, not treated.',
       'Repeating the same test does not settle it; a calcified tooth can stay unresponsive while its pulp is vital.'],
     cue: 'Calcified and silent, with normal apical tissues: a negative test alone is not necrosis.',
-    refs: ['EN-26', 'EN-17', 'EN-8', 'EN-10'], cc: 'CC20', cc2: 'CC6', fk: 'FK1', cog: 2, diff: 2,
+    refs: ['EN-26', 'EN-17', 'EN-8', 'EN-10'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 2, diff: 2,
     concept: 'false-negative-sensibility', sec: 'endo-tests', hy: HY.falseNeg },
 
   // endo-pulpal-dx
@@ -758,7 +758,7 @@ const items = [
       'Bonded repairs of vertical root fractures are reported only in case reports and are not an accepted treatment.',
       'Apical surgery treats the root tip; the fracture runs the length of the root and stays.'],
     cue: 'Vertical root fracture: single root, extract; multirooted, the fractured root can go.',
-    refs: ['EN-47', 'EN-46'], cc: 'CC20', cc2: 'CC28', fk: 'FK6', cog: 3, diff: 3,
+    refs: ['EN-47', 'EN-46'], cc: 'CC20', cc2: ['CC28'], fk: 'FK6', cog: 3, diff: 3,
     concept: 'split-tooth-and-vrf-prognosis', sec: 'endo-cracks', hy: HY.splitVrf },
 
   // endo-nonodontogenic
@@ -779,7 +779,7 @@ const items = [
       'Odontogenic sinusitis is most often one-sided, not two-sided.',
       'Dental pain is often absent in odontogenic sinusitis, and the dental evaluation goes together with the sinus findings, not after them.'],
     cue: 'One-sided sinus disease that will not clear: check the maxillary teeth, even if they do not hurt.',
-    refs: ['EN-51', 'EN-34'], cc: 'CC20', cc2: 'CC6', fk: 'FK6', cog: 2, diff: 2,
+    refs: ['EN-51', 'EN-34'], cc: 'CC20', cc2: ['CC6'], fk: 'FK6', cog: 2, diff: 2,
     concept: 'referred-pain-and-sinusitis', sec: 'endo-nonodontogenic' },
 
   { ...BASE, id: 'b-endo-0150', phase: 'dx', fmt: 'except',
@@ -830,7 +830,7 @@ const items = [
       'A partial pulpotomy may be considered, but it removes some coronal pulp, so it is less conservative than direct capping.',
       'A full pulpotomy removes the whole coronal pulp; it is the least conservative of the options here.'],
     cue: 'Non-spontaneous pain and an exposure: direct capping, partial or full pulpotomy may all be considered.',
-    refs: ['EN-100', 'EN-53', 'EN-55'], cc: 'CC20', cc2: 'CC28', fk: 'FK6', cog: 3, diff: 3,
+    refs: ['EN-100', 'EN-53', 'EN-55'], cc: 'CC20', cc2: ['CC28'], fk: 'FK6', cog: 3, diff: 3,
     concept: 'vpt-choice-by-symptoms', sec: 'endo-planning', hy: HY.vptChoice },
 
   { ...BASE, id: 'b-endo-0153', phase: 'tx', fmt: 'except',
@@ -865,7 +865,7 @@ const items = [
       'Correct. For an immature necrotic tooth, a calcium silicate apical plug (or revitalization) may be considered.',
       'The guideline suggests root canal treatment of a tooth with a non-vital pulp, not extraction; tooth 8 can be kept.'],
     cue: 'Immature and necrotic: calcium silicate apical plug or revitalization.',
-    refs: ['EN-102', 'EN-84'], cc: 'CC28', cc2: 'CC17', fk: 'FK6', cog: 2, diff: 2,
+    refs: ['EN-102', 'EN-84'], cc: 'CC28', cc2: ['CC17'], fk: 'FK6', cog: 2, diff: 2,
     concept: 'necrotic-immature-tooth', sec: 'endo-planning' },
 
   // endo-emergency
@@ -880,7 +880,7 @@ const items = [
       'An NSAID with acetaminophen is first-line relief for toothache.',
       'Correct. Antibiotics do not relieve pulpitis and are not recommended for it, even when definitive care is delayed.'],
     cue: 'Pulpitis emergencies: remove the inflamed pulp and give an NSAID; no antibiotic.',
-    refs: ['EN-99', 'AB-1', 'EN-60', 'RX-1'], cc: 'CC17', cc2: 'CC26', fk: 'FK7', fk2: 'FK8', cog: 2, diff: 2,
+    refs: ['EN-99', 'AB-1', 'EN-60', 'RX-1'], cc: 'CC17', cc2: ['CC26'], fk: 'FK7', fk2: ['FK8'], cog: 2, diff: 2,
     concept: 'no-antibiotics-for-pulpitis', sec: 'endo-emergency', hy: HY.noAbx },
 
   { ...BASE, id: 'b-endo-0156', phase: 'tx',
@@ -903,7 +903,7 @@ const items = [
       'An antibiotic does not replace debridement and drainage, which should not wait.',
       'Waiting for a fever ignores the AAE\'s separate advice for immunocompromised patients, who are medicated without waiting for systemic signs.'],
     cue: 'Immunosuppressed patient with an endodontic abscess: drain it and add an antibiotic.',
-    refs: ['EN-61', 'EN-59', 'EN-60'], cc: 'CC17', cc2: 'CC8', fk: 'FK7', fk2: 'FK5', cog: 3, diff: 3,
+    refs: ['EN-61', 'EN-59', 'EN-60'], cc: 'CC17', cc2: ['CC8'], fk: 'FK7', fk2: ['FK5'], cog: 3, diff: 3,
     concept: 'adjunct-antibiotic-systemic-signs', sec: 'endo-emergency', hy: HY.adjunct },
 
   { ...BASE, id: 'b-endo-0157', phase: 'tx', fmt: 'except',
@@ -1082,7 +1082,7 @@ const items = [
       'Smoking does not explain new lesions at both roots of a tooth whose canals have been open to the mouth.',
       'The root filling is of good length, not overextended.'],
     cue: 'Good root filling, lost coronal seal: think reinfection through leakage.',
-    refs: ['EN-95', 'EN-114', 'EN-46'], cc: 'CC28', fk: 'FK6', fk2: 'FK7', cog: 3, diff: 2,
+    refs: ['EN-95', 'EN-114', 'EN-46'], cc: 'CC28', fk: 'FK6', fk2: ['FK7'], cog: 3, diff: 2,
     concept: 'prognostic-factors', sec: 'endo-outcomes' },
 
   { ...BASE, id: 'b-endo-0169', phase: 'fu',
