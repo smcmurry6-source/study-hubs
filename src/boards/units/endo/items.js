@@ -1,9 +1,16 @@
-// Endodontics and dental pain diagnosis (U8): 67 of the 72 items and 7 of the 8 cases of blueprint.json (T-21 part B; five failed
-// stage 4b and were dropped, their ids retired: docs/boards/verify/endo-r3 and endo-r4; c-endo-0007 kept one item, b-endo-0129,
+// Endodontics and dental pain diagnosis (U8): 66 of the 72 items and 7 of the 8 cases of blueprint.json (T-21 part B; six failed
+// stage 4b and were dropped, their ids retired: docs/boards/verify/endo-r3 to endo-r5; c-endo-0007 kept one item, b-endo-0129,
 // now a standalone with the case's box), with the verified benchmark item that belongs to endo (docs/boards/bench/items.js; b-endo-0001 keeps its id and checked record). Keys
 // follow the AAE diagnostic terms, the ESE S3 guideline (2023), the IADT trauma guidelines (2020), the AAE antibiotic
 // guidance (2017) and the ADA's antibiotic (2019) and analgesic guidelines; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-09';
+const CHECKED_ON = '2026-12-09';
+const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/endo-r1; not high-risk)', round: 1 };
+const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/endo-r1)', round: 1 };
+const R2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/endo-r2)', round: 2 };
+const R3 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/endo-r3)', round: 3 };
+const R4 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/endo-r4)', round: 4 };
+const R5 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/endo-r5)', round: 5 };
 const BASE = {
   lec: 'endo', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -30,7 +37,7 @@ const HY = {
 
 const items = [
   // ---------- c-endo-0001: symptomatic irreversible pulpitis, waiting for treatment ----------
-  { ...BASE, id: 'b-endo-0101', case: 'c-endo-0001', phase: 'dx',
+  { ...BASE, id: 'b-endo-0101', case: 'c-endo-0001', phase: 'dx', checked: R2,
     stem: 'Which pulpal diagnosis fits tooth 30?',
     choices: ['Reversible pulpitis', 'Symptomatic irreversible pulpitis', 'Asymptomatic irreversible pulpitis', 'Pulp necrosis'],
     answer: 1,
@@ -43,7 +50,7 @@ const items = [
     refs: ['EN-4', 'EN-13', 'EN-32', 'EN-14'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 1,
     concept: 'symptomatic-irreversible-pulpitis-dx', sec: 'endo-pulpal-dx', hy: HY.sip },
 
-  { ...BASE, id: 'b-endo-0102', case: 'c-endo-0001', phase: 'dx',
+  { ...BASE, id: 'b-endo-0102', case: 'c-endo-0001', phase: 'dx', checked: R2,
     stem: 'Which apical diagnosis fits tooth 30?',
     choices: ['Normal apical tissues', 'Asymptomatic apical periodontitis', 'Symptomatic apical periodontitis', 'Acute apical abscess'],
     answer: 2,
@@ -56,7 +63,7 @@ const items = [
     refs: ['EN-9', 'EN-14', 'EN-21', 'EN-38'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 2,
     concept: 'symptomatic-apical-periodontitis-dx', sec: 'endo-apical-dx', hy: HY.sap },
 
-  { ...BASE, id: 'b-endo-0103', case: 'c-endo-0001', phase: 'dx',
+  { ...BASE, id: 'b-endo-0103', case: 'c-endo-0001', phase: 'dx', checked: R2,
     stem: 'An electric pulp test of tooth 30 gives a response at a reading close to that of the adjacent teeth. What does this result add to the diagnosis?',
     choices: ['Pulp nerve fibers respond, which cannot tell an inflamed pulp from a healthy one',
       'The pulp has an intact blood supply, which confirms that it is healthy',
@@ -72,7 +79,7 @@ const items = [
     refs: ['EN-25', 'EN-13', 'EN-18'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 2, diff: 2,
     concept: 'cold-and-ept-interpretation', sec: 'endo-tests', hy: HY.coldEpt },
 
-  { ...BASE, id: 'b-endo-0104', case: 'c-endo-0001', phase: 'tx',
+  { ...BASE, id: 'b-endo-0104', case: 'c-endo-0001', phase: 'tx', checked: R2,
     stem: 'The first opening for definitive treatment of tooth 30 is in 5 days, and he asks for an antibiotic to get him through until then. Which plan follows the ADA\'s 2019 guideline?',
     choices: ['No antibiotic; cancel the appointment if the pain has settled by then',
       'Amoxicillin until the appointment, then stop once the tooth is treated',
@@ -88,7 +95,7 @@ const items = [
     refs: ['AB-1', 'EN-99', 'EN-4'], cc: 'CC17', cc2: ['CC26'], fk: 'FK7', fk2: ['FK8'], cog: 3, diff: 2,
     concept: 'no-antibiotics-for-pulpitis', sec: 'endo-emergency', hy: HY.noAbx },
 
-  { ...BASE, id: 'b-endo-0105', case: 'c-endo-0001', phase: 'tx',
+  { ...BASE, id: 'b-endo-0105', case: 'c-endo-0001', phase: 'tx', checked: R2,
     stem: 'Which analgesic is the best first choice for him until the appointment?',
     choices: ['Hydrocodone 5 mg with acetaminophen 325 mg', 'Acetaminophen 1,000 mg alone', 'Tramadol 50 mg alone',
       'Ibuprofen 400 mg with acetaminophen 500 mg'],
@@ -103,7 +110,7 @@ const items = [
     concept: 'dental-pain-analgesic', sec: 'endo-emergency' },
 
   // ---------- c-endo-0002: necrosis with a localized acute apical abscess ----------
-  { ...BASE, id: 'b-endo-0106', case: 'c-endo-0002', phase: 'dx',
+  { ...BASE, id: 'b-endo-0106', case: 'c-endo-0002', phase: 'dx', checked: R3,
     stem: 'Which pulpal diagnosis fits tooth 8?',
     choices: ['Normal pulp', 'Symptomatic irreversible pulpitis', 'Asymptomatic irreversible pulpitis', 'Pulp necrosis'],
     answer: 3,
@@ -116,7 +123,7 @@ const items = [
     refs: ['EN-6', 'EN-34', 'EN-13', 'EN-26'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 1,
     concept: 'necrosis-and-treated-categories', sec: 'endo-pulpal-dx' },
 
-  { ...BASE, id: 'b-endo-0107', case: 'c-endo-0002', phase: 'dx',
+  { ...BASE, id: 'b-endo-0107', case: 'c-endo-0002', phase: 'dx', checked: R3,
     stem: 'Which apical diagnosis fits tooth 8?',
     choices: ['Symptomatic apical periodontitis', 'Acute apical abscess', 'Chronic apical abscess', 'Asymptomatic apical periodontitis'],
     answer: 1,
@@ -129,7 +136,7 @@ const items = [
     refs: ['EN-40', 'EN-11', 'EN-14'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 2,
     concept: 'abscess-acute-versus-chronic', sec: 'endo-apical-dx', hy: HY.abscess },
 
-  { ...BASE, id: 'b-endo-0108', case: 'c-endo-0002', phase: 'tx',
+  { ...BASE, id: 'b-endo-0108', case: 'c-endo-0002', phase: 'tx', checked: R3,
     stem: 'Which treatment is most appropriate for tooth 8 at this visit?',
     choices: ['Amoxicillin for 7 days, then root canal treatment once the swelling resolves',
       'Extraction of tooth 8 to remove the source of the infection',
@@ -145,7 +152,7 @@ const items = [
     refs: ['EN-59', 'AB-7', 'EN-98'], cc: 'CC17', cc2: ['CC20'], fk: 'FK7', cog: 2, diff: 2,
     concept: 'abscess-drainage-first', sec: 'endo-emergency' },
 
-  { ...BASE, id: 'b-endo-0110', case: 'c-endo-0002', phase: 'dx',
+  { ...BASE, id: 'b-endo-0110', case: 'c-endo-0002', phase: 'dx', checked: R3,
     stem: 'She asks why an antibiotic alone would not have cleared the infection in tooth 8. Which explanation is accurate?',
     choices: ['Most bacteria in infected root canals are resistant to amoxicillin',
       'The necrotic pulp has no blood supply, so the drug cannot reach the canal',
@@ -162,7 +169,7 @@ const items = [
     concept: 'canal-infection-and-source-control', sec: 'endo-biology', hy: HY.infection },
 
   // ---------- c-endo-0003: spreading abscess with systemic signs, penicillin allergy ----------
-  { ...BASE, id: 'b-endo-0111', case: 'c-endo-0003', phase: 'dx',
+  { ...BASE, id: 'b-endo-0111', case: 'c-endo-0003', phase: 'dx', checked: R4,
     stem: 'Which apical diagnosis of tooth 19, with its reason, is accurate?',
     choices: ['A chronic apical abscess, because the tooth has been broken for months',
       'Symptomatic apical periodontitis, because the tooth is tender to percussion',
@@ -178,7 +185,7 @@ const items = [
     refs: ['EN-40', 'EN-11', 'EN-14'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 2,
     concept: 'abscess-acute-versus-chronic', sec: 'endo-apical-dx', hy: HY.abscess },
 
-  { ...BASE, id: 'b-endo-0112', case: 'c-endo-0003', phase: 'tx',
+  { ...BASE, id: 'b-endo-0112', case: 'c-endo-0003', phase: 'tx', checked: R4,
     stem: 'Which plan is most appropriate today?',
     choices: ['Debride the canal to establish drainage, and add a systemic antibiotic',
       'Debride the canal to establish drainage; an antibiotic adds nothing to it',
@@ -194,7 +201,7 @@ const items = [
     refs: ['EN-61', 'AB-4', 'EN-59'], cc: 'CC17', cc2: ['CC26'], fk: 'FK7', fk2: ['FK8'], cog: 3, diff: 2,
     concept: 'adjunct-antibiotic-systemic-signs', sec: 'endo-emergency', hy: HY.adjunct },
 
-  { ...BASE, id: 'b-endo-0113', case: 'c-endo-0003', phase: 'tx',
+  { ...BASE, id: 'b-endo-0113', case: 'c-endo-0003', phase: 'tx', checked: R4,
     stem: 'If he is given an antibiotic, which one does the ADA\'s 2019 guideline suggest for him?',
     choices: ['Amoxicillin', 'Cephalexin', 'Penicillin VK', 'Azithromycin'],
     answer: 3,
@@ -207,7 +214,7 @@ const items = [
     refs: ['AB-5'], cc: 'CC17', cc2: ['CC26'], fk: 'FK8', cog: 2, diff: 2,
     concept: 'penicillin-allergy-alternatives', sec: 'endo-emergency' },
 
-  { ...BASE, id: 'b-endo-0114', case: 'c-endo-0003', phase: 'tx',
+  { ...BASE, id: 'b-endo-0114', case: 'c-endo-0003', phase: 'tx', checked: R4,
     stem: 'He returns the next day. Which new finding at that visit would most strongly suggest that the infection has spread into the deep fascial spaces?',
     choices: ['Opening down to 15 mm, with difficulty swallowing and breathing', 'A temperature of 39.2 °C (102.6 °F), with chills',
       'A soft, fluctuant swelling over tooth 19, tender to touch', 'Tooth 19 more tender to biting, and now slightly mobile'],
@@ -222,7 +229,7 @@ const items = [
     concept: 'deep-space-spread-signs', sec: 'endo-emergency' },
 
   // ---------- c-endo-0004: cracked tooth ----------
-  { ...BASE, id: 'b-endo-0116', case: 'c-endo-0004', phase: 'dx',
+  { ...BASE, id: 'b-endo-0116', case: 'c-endo-0004', phase: 'dx', checked: R3,
     stem: 'Which added examination would best help show whether tooth 14 has a crack?',
     choices: ['Transillumination with magnification', 'An electric pulp test of tooth 14', 'A small-field CBCT of tooth 14',
       'Percussion of tooth 14 from several directions'],
@@ -236,7 +243,7 @@ const items = [
     refs: ['EN-44', 'EN-46', 'EN-25'], cc: 'CC20', cc2: ['CC6'], fk: 'FK6', cog: 2, diff: 2,
     concept: 'cracked-tooth-diagnosis', sec: 'endo-cracks' },
 
-  { ...BASE, id: 'b-endo-0117', case: 'c-endo-0004', phase: 'plan',
+  { ...BASE, id: 'b-endo-0117', case: 'c-endo-0004', phase: 'plan', checked: R3,
     stem: 'She asks how a worsening crack would show. Which finding at a later visit would most suggest that the crack had split tooth 14?',
     choices: ['A cold response that lingers for a minute', 'New tenderness to percussion and biting', 'An isolated deep probing depth by the crack',
       'A craze line visible in the buccal enamel'],
@@ -250,7 +257,7 @@ const items = [
     refs: ['EN-45', 'EN-44', 'EN-4'], cc: 'CC20', fk: 'FK6', cog: 3, diff: 2,
     concept: 'split-tooth-and-vrf-prognosis', sec: 'endo-cracks', hy: HY.splitVrf },
 
-  { ...BASE, id: 'b-endo-0118', case: 'c-endo-0004', phase: 'tx',
+  { ...BASE, id: 'b-endo-0118', case: 'c-endo-0004', phase: 'tx', checked: R3,
     stem: 'Over the next months the pain becomes spontaneous, and root canal treatment of tooth 14 is completed; the crack stops short of the pulp chamber floor. Which final restoration is most appropriate?',
     choices: ['A bonded MOD composite resin restoration', 'A new MOD amalgam over a glass ionomer base',
       'A crown after 6 months in a temporary restoration', 'A cuspal-coverage onlay placed without delay'],
@@ -265,7 +272,7 @@ const items = [
     concept: 'cuspal-coverage-decision', sec: 'endo-restoration' },
 
   // ---------- c-endo-0005: previously treated tooth 3 with a persistent lesion ----------
-  { ...BASE, id: 'b-endo-0119', case: 'c-endo-0005', phase: 'dx',
+  { ...BASE, id: 'b-endo-0119', case: 'c-endo-0005', phase: 'dx', checked: R3,
     stem: 'Which pulpal diagnosis fits tooth 3?',
     choices: ['Pulp necrosis', 'Previously initiated therapy', 'Previously treated', 'Asymptomatic irreversible pulpitis'],
     answer: 2,
@@ -278,7 +285,7 @@ const items = [
     refs: ['EN-7', 'EN-35', 'EN-36'], cc: 'CC20', fk: 'FK6', cog: 1, diff: 1,
     concept: 'necrosis-and-treated-categories', sec: 'endo-pulpal-dx' },
 
-  { ...BASE, id: 'b-endo-0120', case: 'c-endo-0005', phase: 'dx',
+  { ...BASE, id: 'b-endo-0120', case: 'c-endo-0005', phase: 'dx', checked: R3,
     stem: 'Which apical diagnosis fits tooth 3?',
     choices: ['Asymptomatic apical periodontitis', 'Symptomatic apical periodontitis', 'Chronic apical abscess', 'Normal apical tissues'],
     answer: 0,
@@ -291,7 +298,7 @@ const items = [
     refs: ['EN-10', 'EN-39', 'EN-41', 'EN-8'], cc: 'CC20', cc2: ['CC6'], fk: 'FK6', cog: 2, diff: 1,
     concept: 'asymptomatic-ap-and-condensing-osteitis', sec: 'endo-apical-dx' },
 
-  { ...BASE, id: 'b-endo-0121', case: 'c-endo-0005', phase: 'dx',
+  { ...BASE, id: 'b-endo-0121', case: 'c-endo-0005', phase: 'dx', checked: R3,
     stem: 'Which is the most likely reason the lesion persists at the mesiobuccal root of tooth 3?',
     choices: ['A vertical root fracture of the mesiobuccal root', 'A second mesiobuccal canal left uncleaned and unfilled',
       'Coronal leakage around the crown margins', 'An extra canal in the distobuccal root'],
@@ -305,7 +312,7 @@ const items = [
     refs: ['EN-68', 'EN-86', 'EN-95', 'EN-46'], cc: 'CC28', fk: 'FK1', cog: 3, diff: 2,
     concept: 'canal-anatomy-by-tooth', sec: 'endo-access', hy: HY.anatomy },
 
-  { ...BASE, id: 'b-endo-0122', case: 'c-endo-0005', phase: 'plan',
+  { ...BASE, id: 'b-endo-0122', case: 'c-endo-0005', phase: 'plan', checked: R3,
     stem: 'Which treatment is most appropriate for tooth 3?',
     choices: ['Resection of the mesiobuccal root', 'Intentional replantation of the tooth', 'Nonsurgical retreatment',
       'Extraction and an implant in its place'],
@@ -319,7 +326,7 @@ const items = [
     refs: ['EN-86', 'EN-91', 'EN-113'], cc: 'CC28', fk: 'FK6', cog: 3, diff: 2,
     concept: 'retreatment-or-apical-surgery', sec: 'endo-planning' },
 
-  { ...BASE, id: 'b-endo-0123', case: 'c-endo-0005', phase: 'fu',
+  { ...BASE, id: 'b-endo-0123', case: 'c-endo-0005', phase: 'fu', checked: R3,
     stem: 'He asks what affects whether the lesion will heal after treatment. Which factor is associated with a less favorable outcome?',
     choices: ['His age of 61 at the time of treatment', 'Being male rather than female', 'The intact margins of his crown',
       'A larger lesion before treatment'],
@@ -334,7 +341,7 @@ const items = [
     concept: 'prognostic-factors', sec: 'endo-outcomes' },
 
   // ---------- c-endo-0006: avulsion, and a subluxated neighbor ----------
-  { ...BASE, id: 'b-endo-0124', case: 'c-endo-0006', phase: 'tx',
+  { ...BASE, id: 'b-endo-0124', case: 'c-endo-0006', phase: 'tx', checked: R5,
     stem: 'Which is the most appropriate next step for tooth 8?',
     choices: ['Hold it by the crown, rinse it gently with saline, and replant it', 'Scrub the root surface clean with gauze, then replant it',
       'Let the root air-dry on gauze for a clean field, then replant it', 'Fill its root canal outside the mouth first, then replant it'],
@@ -348,7 +355,7 @@ const items = [
     refs: ['EN-119', 'EN-83'], cc: 'CC17', fk: 'FK6', cog: 2, diff: 1,
     concept: 'avulsion-first-aid-and-dry-time', sec: 'endo-emergency', hy: HY.avulsion },
 
-  { ...BASE, id: 'b-endo-0125', case: 'c-endo-0006', phase: 'tx',
+  { ...BASE, id: 'b-endo-0125', case: 'c-endo-0006', phase: 'tx', checked: R5,
     stem: 'Tooth 8 is replanted. How should it be stabilized?',
     choices: ['A passive, flexible splint for about 2 weeks', 'A rigid splint for about 4 weeks', 'A rigid splint for about 2 weeks',
       'A passive, flexible splint for about 4 weeks'],
@@ -362,7 +369,7 @@ const items = [
     refs: ['EN-120'], cc: 'CC17', fk: 'FK6', cog: 2, diff: 2,
     concept: 'avulsion-splint-and-rct-timing', sec: 'endo-emergency' },
 
-  { ...BASE, id: 'b-endo-0126', case: 'c-endo-0006', phase: 'tx',
+  { ...BASE, id: 'b-endo-0126', case: 'c-endo-0006', phase: 'tx', checked: R5,
     stem: 'When should root canal treatment of tooth 8 begin?',
     choices: ['Only if follow-up shows necrosis, since the pulp may revascularize', 'Within 2 weeks after replantation',
       'Not until a periapical radiolucency appears', 'About 3 months after replantation'],
@@ -376,7 +383,7 @@ const items = [
     refs: ['EN-83', 'EN-84', 'EN-117'], cc: 'CC17', fk: 'FK7', cog: 3, diff: 2,
     concept: 'avulsion-splint-and-rct-timing', sec: 'endo-emergency' },
 
-  { ...BASE, id: 'b-endo-0127', case: 'c-endo-0006', phase: 'dx',
+  { ...BASE, id: 'b-endo-0127', case: 'c-endo-0006', phase: 'dx', checked: R5,
     stem: 'At the 2-week visit, tooth 9 is no longer tender but gives no response to cold or EPT; neither the exam nor the periapical radiograph shows anything else new. What does this result most likely mean?',
     choices: ['A temporary loss of response; retest at each follow-up', 'Pulp necrosis; begin root canal treatment of tooth 9',
       'Irreversible pulpitis from the injury; begin treatment', 'A normal pulp; no further testing is needed'],
@@ -390,7 +397,7 @@ const items = [
     refs: ['EN-82', 'EN-26'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 3, diff: 2,
     concept: 'false-negative-sensibility', sec: 'endo-tests', hy: HY.falseNeg },
 
-  { ...BASE, id: 'b-endo-0128', case: 'c-endo-0006', phase: 'fu',
+  { ...BASE, id: 'b-endo-0128', case: 'c-endo-0006', phase: 'fu', checked: R5,
     stem: 'At the 3-month visit, which set of findings at tooth 9 would most support a diagnosis of pulp necrosis?',
     choices: ['No response to cold or EPT, and a canal narrowing on the radiograph', 'Tenderness to percussion, with no discoloration and a normal PDL space',
       'Gray discoloration and a new apical radiolucency', 'A brief response to cold that fades, and a normal PDL space'],
@@ -405,7 +412,7 @@ const items = [
     concept: 'trauma-necrosis-signs', sec: 'endo-emergency' },
 
   // ---------- trigeminal neuralgia mimicking toothache: a standalone since stage 4b left its case (c-endo-0007) one item ----------
-  { ...BASE, id: 'b-endo-0129', phase: 'dx',
+  { ...BASE, id: 'b-endo-0129', phase: 'dx', checked: R5,
     pbox: { patient: 'Female, 58 years old', cc: '"I get jolts of pain in my upper right teeth when I brush." (4 months)',
       hx: ['Hypothyroidism; levothyroxine 75 mcg daily', 'Osteopenia; calcium and vitamin D',
         'Two restorations on the upper right replaced last month; the pain continued', 'No known drug allergies', 'Librarian; never smoked'],
@@ -426,7 +433,7 @@ const items = [
     concept: 'trigeminal-neuralgia-mimic', sec: 'endo-nonodontogenic', hy: HY.tn },
 
   // ---------- c-endo-0008: symptomatic irreversible pulpitis and vital pulp therapy ----------
-  { ...BASE, id: 'b-endo-0132', case: 'c-endo-0008', phase: 'dx',
+  { ...BASE, id: 'b-endo-0132', case: 'c-endo-0008', phase: 'dx', checked: R5,
     stem: 'Which pair of diagnoses fits tooth 19?',
     choices: ['Symptomatic irreversible pulpitis; symptomatic apical periodontitis', 'Symptomatic irreversible pulpitis; normal apical tissues',
       'Asymptomatic irreversible pulpitis; normal apical tissues', 'Reversible pulpitis; symptomatic apical periodontitis'],
@@ -440,7 +447,7 @@ const items = [
     refs: ['EN-4', 'EN-32', 'EN-3', 'EN-8', 'EN-15'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 1,
     concept: 'symptomatic-irreversible-pulpitis-dx', sec: 'endo-pulpal-dx', hy: HY.sip },
 
-  { ...BASE, id: 'b-endo-0133', case: 'c-endo-0008', phase: 'tx',
+  { ...BASE, id: 'b-endo-0133', case: 'c-endo-0008', phase: 'tx', checked: R5,
     stem: 'She wants to keep tooth 19 vital if that is a sound option. Which treatment is consistent with both the AAE\'s 2021 vital pulp therapy statement and the ESE\'s 2023 S3 guideline?',
     choices: ['Indirect pulp capping, leaving the deepest caries over the pulp', 'Direct pulp capping', 'A revitalization (regenerative) procedure', 'A full pulpotomy'],
     answer: 3,
@@ -452,20 +459,7 @@ const items = [
     cue: 'Spontaneous pain, mature tooth, keep it vital: a full pulpotomy (or root canal treatment).',
     refs: ['EN-100', 'EN-58', 'EN-55', 'EN-53', 'EN-102'], cc: 'CC20', cc2: ['CC28'], fk: 'FK6', cog: 3, diff: 2,
     concept: 'vpt-choice-by-symptoms', sec: 'endo-planning', hy: HY.vptChoice },
-  { ...BASE, id: 'b-endo-0135', case: 'c-endo-0008', phase: 'tx',
-    stem: 'The bleeding from the exposed pulp stops within a few minutes. Which material does the AAE\'s 2021 vital pulp therapy statement describe as a contemporary choice to place over the pulp?',
-    choices: ['A calcium hydroxide liner', 'A bonded resin composite', 'A calcium silicate cement', 'A resin-modified glass ionomer'],
-    answer: 2,
-    ex: 'The AAE\'s 2021 statement describes calcium silicate cements, such as MTA, as contemporary materials for vital pulp therapy, and the studies it summarizes report them ahead of calcium hydroxide, glass ionomer and resin materials. Calcium hydroxide is the traditional capping material. The tempting wrong answer is calcium hydroxide, the material long taught for capping.',
-    why: ['Calcium hydroxide is the traditional pulp-capping material; the statement names calcium silicate cements as the contemporary choice and reports them ahead of it.',
-      'Resin materials over the pulp are among those the statement reports behind calcium silicate cements; resin is not its contemporary choice.',
-      'Correct. Calcium silicate cements, including MTA, are the contemporary vital pulp therapy materials in the AAE statement.',
-      'Glass ionomer materials, resin-modified ones included, are among those the statement reports behind calcium silicate cements.'],
-    cue: 'Over a vital pulp today: calcium silicate cement (MTA and similar).',
-    refs: ['EN-57', 'EN-55'], cc: 'CC28', fk: 'FK6', fk2: ['FK3'], cog: 2, diff: 2,
-    concept: 'vpt-terms-and-material', sec: 'endo-planning' },
-
-  { ...BASE, id: 'b-endo-0136', case: 'c-endo-0008', phase: 'tx',
+  { ...BASE, id: 'b-endo-0136', case: 'c-endo-0008', phase: 'tx', checked: R5,
     stem: 'Fourteen months after vital pulp treatment, tooth 19, restored with an MOD composite, has become tender to biting, and root canal treatment is completed through the composite. Which plan for its final restoration is most appropriate?',
     choices: ['A temporary restoration for 6 months to confirm healing first', 'A post to reinforce the tooth, then a crown once it has healed',
       'A cuspal-coverage restoration placed as soon as practical', 'A bonded composite sealing the access, cusps uncovered'],
@@ -481,7 +475,7 @@ const items = [
 
   // ---------- standalone items ----------
   // endo-biology
-  { ...BASE, id: 'b-endo-0137', phase: 'dx',
+  { ...BASE, id: 'b-endo-0137', phase: 'dx', checked: R1x2,
     stem: 'A patient with apical periodontitis of tooth 30 asks what root canal treatment is meant to do. Which answer is accurate?',
     choices: ['Reduce the bacteria in the canal system and prevent reinfection', 'Restore the blood supply to the necrotic pulp',
       'Remove the inflamed bone around the root tip', 'Seal the tooth so that antibiotics can reach the canal'],
@@ -495,7 +489,7 @@ const items = [
     refs: ['EN-94', 'EN-20'], cc: 'CC18', cc2: ['CC20'], fk: 'FK7', cog: 2, diff: 1,
     concept: 'canal-infection-and-source-control', sec: 'endo-biology', hy: HY.infection },
 
-  { ...BASE, id: 'b-endo-0138', phase: 'dx',
+  { ...BASE, id: 'b-endo-0138', phase: 'dx', checked: R2,
     stem: 'A tooth responds normally to cold and to the electric pulp test. What does that response directly show?',
     choices: ['The pulp has an intact blood supply', 'The pulp is free of inflammation', 'Nerve fibers in the pulp can conduct a stimulus',
       'The apical tissues are healthy'],
@@ -509,7 +503,7 @@ const items = [
     refs: ['EN-18', 'EN-19', 'EN-24', 'EN-27'], cc: 'CC20', fk: 'FK1', cog: 1, diff: 1,
     concept: 'sensibility-versus-vitality', sec: 'endo-biology' },
 
-  { ...BASE, id: 'b-endo-0139', phase: 'dx',
+  { ...BASE, id: 'b-endo-0139', phase: 'dx', checked: R1x1,
     pbox: { patient: 'Male, 35 years old', cc: '"My dentist said something showed up on an X-ray of my front tooth." (1 week)',
       hx: ['No medical conditions; takes no medications', 'Fell from a bicycle 4 years ago and hit tooth 9', 'No known drug allergies',
         'Software developer; does not smoke'],
@@ -529,7 +523,7 @@ const items = [
     concept: 'resorption-internal-external', sec: 'endo-biology' },
 
   // endo-tests
-  { ...BASE, id: 'b-endo-0140', phase: 'dx', fmt: 'except',
+  { ...BASE, id: 'b-endo-0140', phase: 'dx', checked: R3, fmt: 'except',
     stem: 'Each of the following is a correct reading of a pulp test result EXCEPT one. Which is the EXCEPTION?',
     choices: ['A cold response that lingers points to symptomatic irreversible pulpitis', 'No response to cold is the usual finding with pulp necrosis',
       'An electric pulp test may give no response in a vital tooth after recent trauma', 'The electric pulp test reading generally reflects how inflamed the pulp is'],
@@ -543,7 +537,7 @@ const items = [
     refs: ['EN-13', 'EN-25', 'EN-34', 'EN-26'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 2, diff: 2,
     concept: 'cold-and-ept-interpretation', sec: 'endo-tests', hy: HY.coldEpt },
 
-  { ...BASE, id: 'b-endo-0141', phase: 'dx',
+  { ...BASE, id: 'b-endo-0141', phase: 'dx', checked: R2,
     stem: 'A patient reports cold pain in a lower molar. In what order should the cold test be done?',
     choices: ['The suspected tooth first, then the adjacent teeth to confirm', 'Adjacent and contralateral teeth first, then the suspected tooth',
       'The suspected tooth only, to spare the patient discomfort', 'Teeth in the opposing arch first, then the suspected tooth'],
@@ -557,7 +551,7 @@ const items = [
     refs: ['EN-23', 'EN-17'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 1, diff: 1,
     concept: 'test-sequence-and-controls', sec: 'endo-tests' },
 
-  { ...BASE, id: 'b-endo-0142', phase: 'dx',
+  { ...BASE, id: 'b-endo-0142', phase: 'dx', checked: R3,
     stem: 'A patient is suspected of having apical periodontitis of a lower molar. Which imaging approach follows the ESE\'s 2023 S3 guideline?',
     choices: ['Periapical radiography; CBCT only if the diagnosis stays in doubt', 'A small-field CBCT as the first image',
       'A panoramic radiograph first; a periapical only if it shows a lesion', 'Periapical radiography plus a small-field CBCT of the molar'],
@@ -571,7 +565,7 @@ const items = [
     refs: ['EN-97', 'EN-29', 'EN-27'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 2, diff: 1,
     concept: 'apical-tests-and-imaging', sec: 'endo-tests' },
 
-  { ...BASE, id: 'b-endo-0143', phase: 'dx',
+  { ...BASE, id: 'b-endo-0143', phase: 'dx', checked: R3,
     pbox: { patient: 'Male, 72 years old', cc: '"Just here for my cleaning." (recall visit)',
       hx: ['Hypertension; amlodipine 5 mg daily', 'No known drug allergies', 'Retired mail carrier; former smoker'],
       findings: ['Tooth 24: no response to cold or EPT; teeth 23 and 25 respond briefly',
@@ -591,7 +585,7 @@ const items = [
     concept: 'false-negative-sensibility', sec: 'endo-tests', hy: HY.falseNeg },
 
   // endo-pulpal-dx
-  { ...BASE, id: 'b-endo-0144', phase: 'dx',
+  { ...BASE, id: 'b-endo-0144', phase: 'dx', checked: R1x1,
     pbox: { patient: 'Male, 41 years old', cc: '"My upper tooth aches by itself, and cold makes it worse." (4 days)',
       hx: ['Gastroesophageal reflux; omeprazole 20 mg daily', 'Distal caries on tooth 14 found a year ago; not treated', 'No known drug allergies',
         'Bus driver; smokes 5 cigarettes a day'],
@@ -610,7 +604,7 @@ const items = [
     refs: ['EN-4', 'EN-32', 'EN-13', 'EN-3'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 2,
     concept: 'symptomatic-irreversible-pulpitis-dx', sec: 'endo-pulpal-dx', hy: HY.sip },
 
-  { ...BASE, id: 'b-endo-0145', phase: 'dx',
+  { ...BASE, id: 'b-endo-0145', phase: 'dx', checked: R1x1,
     pbox: { patient: 'Female, 30 years old', cc: '"I just want a cleaning; nothing hurts." (recall visit)',
       hx: ['No medical conditions; daily multivitamin', 'Last dental visit 4 years ago', 'No known drug allergies', 'Nurse; does not smoke'],
       findings: ['Tooth 3: brief response to cold that fades, like the adjacent and contralateral teeth; not tender to percussion or palpation',
@@ -627,7 +621,7 @@ const items = [
     refs: ['EN-5', 'EN-33', 'EN-31', 'EN-30'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 2,
     concept: 'reversible-versus-asymptomatic-irreversible', sec: 'endo-pulpal-dx' },
 
-  { ...BASE, id: 'b-endo-0146', phase: 'dx',
+  { ...BASE, id: 'b-endo-0146', phase: 'dx', checked: R2,
     stem: 'A tooth had its pulp removed at an emergency visit 3 months ago, and its canals were never filled. It now has a periapical radiolucency and a sinus tract that drains now and then, with little discomfort. Which pair of AAE diagnoses fits it?',
     choices: ['Previously treated; chronic apical abscess', 'Previously initiated therapy; chronic apical abscess',
       'Previously initiated therapy; asymptomatic apical periodontitis', 'Previously treated; asymptomatic apical periodontitis'],
@@ -662,7 +656,7 @@ const items = [
     concept: 'symptomatic-apical-periodontitis-dx', sec: 'endo-apical-dx', hy: HY.sap,
     added: '2026-10-11', checked: { on: '2026-10-11', by: 'claude-sonnet subagent x2 (same family as writer)', round: 1 } },
 
-  { ...BASE, id: 'b-endo-0147', phase: 'dx',
+  { ...BASE, id: 'b-endo-0147', phase: 'dx', checked: R1x1,
     pbox: { patient: 'Male, 50 years old', cc: '"There\'s a bump on my gum that comes and goes." (3 months)',
       hx: ['Gout; allopurinol 300 mg daily', 'Large restoration on tooth 29, placed 9 years ago', 'No known drug allergies', 'Plumber; smokes 15 cigarettes a day'],
       findings: ['Temperature 36.9 °C (98.4 °F)',
@@ -682,7 +676,7 @@ const items = [
     concept: 'abscess-acute-versus-chronic', sec: 'endo-apical-dx', hy: HY.abscess },
 
   // endo-cracks
-  { ...BASE, id: 'b-endo-0148', phase: 'plan',
+  { ...BASE, id: 'b-endo-0148', phase: 'plan', checked: R1x2,
     pbox: { patient: 'Female, 63 years old', cc: '"My gum by my lower right molar keeps getting a pimple." (2 months)',
       hx: ['Osteoarthritis; acetaminophen as needed', 'Root canal treatment and a crown on tooth 30, 7 years ago', 'No known drug allergies', 'Retired teacher; never smoked'],
       findings: ['Tooth 30: an isolated, narrow 9 mm probing depth on the buccal of the mesial root; other sites 2-3 mm',
@@ -703,7 +697,7 @@ const items = [
     concept: 'split-tooth-and-vrf-prognosis', sec: 'endo-cracks', hy: HY.splitVrf },
 
   // endo-nonodontogenic
-  { ...BASE, id: 'b-endo-0149', phase: 'dx',
+  { ...BASE, id: 'b-endo-0149', phase: 'dx', checked: R2,
     pbox: { patient: 'Male, 45 years old', cc: '"My left sinus has been stuffy and smells bad for weeks." (2 months)',
       hx: ['Seasonal allergies; fluticasone nasal spray', 'Two antibiotic courses for sinusitis from his physician, with no lasting relief',
         'Deep restoration on tooth 14, placed 3 years ago', 'No known drug allergies', 'Sales manager; does not smoke'],
@@ -723,7 +717,7 @@ const items = [
     refs: ['EN-51', 'EN-34'], cc: 'CC20', cc2: ['CC6'], fk: 'FK6', cog: 2, diff: 2,
     concept: 'referred-pain-and-sinusitis', sec: 'endo-nonodontogenic' },
 
-  { ...BASE, id: 'b-endo-0150', phase: 'dx', fmt: 'except',
+  { ...BASE, id: 'b-endo-0150', phase: 'dx', checked: R1x1, fmt: 'except',
     stem: 'A patient is sure that the pain is in tooth 3, but tooth 3 tests normally. Each of the following is a sound step EXCEPT one. Which is the EXCEPTION?',
     choices: ['Testing the lower teeth on the same side as well', 'Comparing tooth 3 with the contralateral tooth',
       'Considering a nondental cause if no tooth explains the pain', 'Treating tooth 3 because the patient points to it'],
@@ -738,7 +732,7 @@ const items = [
     concept: 'referred-pain-and-sinusitis', sec: 'endo-nonodontogenic' },
 
   // endo-planning
-  { ...BASE, id: 'b-endo-0151', phase: 'plan',
+  { ...BASE, id: 'b-endo-0151', phase: 'plan', checked: R2,
     pbox: { patient: 'Female, 39 years old', cc: '"Just pull it and give me an implant; root canals never last." (1 week)',
       hx: ['No medical conditions; takes no medications', 'Large amalgam on tooth 19, placed 15 years ago', 'No known drug allergies', 'Architect; does not smoke'],
       findings: ['Tooth 19: no response to cold or EPT; tender to percussion',
@@ -757,7 +751,7 @@ const items = [
     refs: ['EN-98', 'EN-91', 'EN-99'], cc: 'CC28', fk: 'FK6', cog: 2, diff: 1,
     concept: 'keep-restorable-tooth', sec: 'endo-planning' },
 
-  { ...BASE, id: 'b-endo-0152', phase: 'tx',
+  { ...BASE, id: 'b-endo-0152', phase: 'tx', checked: R2,
     pbox: { patient: 'Male, 27 years old', cc: '"My back tooth hurts when I drink something cold." (3 weeks)',
       hx: ['No medical conditions; takes no medications', 'Deep occlusal caries on tooth 30', 'No known drug allergies', 'Mechanic; does not smoke'],
       findings: ['Tooth 30: cold produces discomfort that lingers a little; no spontaneous pain; not tender to percussion',
@@ -774,7 +768,7 @@ const items = [
     refs: ['EN-100', 'EN-53', 'EN-55'], cc: 'CC20', cc2: ['CC28'], fk: 'FK6', cog: 3, diff: 3,
     concept: 'vpt-choice-by-symptoms', sec: 'endo-planning', hy: HY.vptChoice },
 
-  { ...BASE, id: 'b-endo-0153', phase: 'tx', fmt: 'except',
+  { ...BASE, id: 'b-endo-0153', phase: 'tx', checked: R1x1, fmt: 'except',
     stem: 'Each of the following matches the AAE glossary\'s definition of the term EXCEPT one. Which is the EXCEPTION?',
     choices: ['Indirect pulp cap: material over a thin layer of carious dentin left so the pulp is not exposed',
       'Direct pulp cap: material placed directly on a vital pulp exposed by mechanical or traumatic injury',
@@ -790,7 +784,7 @@ const items = [
     refs: ['EN-53', 'EN-54', 'EN-55'], cc: 'CC28', fk: 'FK6', cog: 2, diff: 2,
     concept: 'vpt-terms-and-material', sec: 'endo-planning' },
 
-  { ...BASE, id: 'b-endo-0154', phase: 'plan',
+  { ...BASE, id: 'b-endo-0154', phase: 'plan', checked: R1x2,
     pbox: { patient: 'Male, 9 years old', cc: '"There\'s a bump on his gum above his front tooth," his mother says. (2 weeks)',
       hx: ['No medical conditions; no medications', 'Fell on the playground 6 months ago and chipped tooth 8; not seen by a dentist', 'No known drug allergies', 'Fourth grader'],
       findings: ['Tooth 8: small enamel-dentin fracture; no response to cold or EPT; teeth 7 and 9 respond',
@@ -810,7 +804,7 @@ const items = [
     concept: 'necrotic-immature-tooth', sec: 'endo-planning' },
 
   // endo-emergency
-  { ...BASE, id: 'b-endo-0155', phase: 'tx', fmt: 'not',
+  { ...BASE, id: 'b-endo-0155', phase: 'tx', checked: R2, fmt: 'not',
     stem: 'For the emergency care of symptomatic irreversible pulpitis in a restorable tooth of a healthy adult, which is NOT appropriate?',
     choices: ['A full pulpotomy at the emergency visit', 'Root canal treatment begun at the emergency visit', 'An NSAID with acetaminophen for the pain',
       'A systemic antibiotic until definitive care'],
@@ -824,7 +818,7 @@ const items = [
     refs: ['EN-99', 'AB-1', 'EN-60', 'RX-1'], cc: 'CC17', cc2: ['CC26'], fk: 'FK7', fk2: ['FK8'], cog: 2, diff: 2,
     concept: 'no-antibiotics-for-pulpitis', sec: 'endo-emergency', hy: HY.noAbx },
 
-  { ...BASE, id: 'b-endo-0156', phase: 'tx',
+  { ...BASE, id: 'b-endo-0156', phase: 'tx', checked: R1x2,
     pbox: { patient: 'Female, 55 years old', cc: '"My gum by my lower tooth swelled up yesterday." (1 day)',
       hx: ['Kidney transplant 3 years ago', 'Tacrolimus 2 mg twice daily; mycophenolate 500 mg twice daily; prednisone 5 mg daily',
         'Large composite on tooth 20, placed 5 years ago', 'No known drug allergies', 'Bank teller; never smoked'],
@@ -847,7 +841,7 @@ const items = [
     refs: ['EN-61', 'EN-59', 'EN-60'], cc: 'CC17', cc2: ['CC8'], fk: 'FK7', fk2: ['FK5'], cog: 3, diff: 3,
     concept: 'adjunct-antibiotic-systemic-signs', sec: 'endo-emergency', hy: HY.adjunct },
 
-  { ...BASE, id: 'b-endo-0157', phase: 'tx', fmt: 'except',
+  { ...BASE, id: 'b-endo-0157', phase: 'tx', checked: R1x2, fmt: 'except',
     stem: 'A parent calls: their 12-year-old\'s permanent front tooth was knocked out 5 minutes ago at a park. Each of the following is correct advice EXCEPT one. Which is the EXCEPTION?',
     choices: ['Hold the tooth by its crown, not by the root', 'Rinse a dirty tooth briefly in milk or saline', 'Replant the tooth right away if the child allows it',
       'Wrap the tooth in a dry tissue to bring it in'],
@@ -862,7 +856,7 @@ const items = [
     concept: 'avulsion-first-aid-and-dry-time', sec: 'endo-emergency', hy: HY.avulsion },
 
   // endo-access
-  { ...BASE, id: 'b-endo-0158', phase: 'tx', fmt: 'except',
+  { ...BASE, id: 'b-endo-0158', phase: 'tx', checked: R1x1, fmt: 'except',
     stem: 'Each of the following statements about root canal anatomy is accurate EXCEPT one. Which is the EXCEPTION?',
     choices: ['Maxillary first premolars most often have two canals', 'Mandibular lateral incisors have a second canal more often than centrals',
       'C-shaped canals are a recognized variation in mandibular second molars', 'Mandibular second premolars usually have two canals'],
@@ -876,7 +870,7 @@ const items = [
     refs: ['EN-66', 'EN-65', 'EN-71', 'EN-67'], cc: 'CC28', fk: 'FK1', cog: 1, diff: 2,
     concept: 'canal-anatomy-by-tooth', sec: 'endo-access', hy: HY.anatomy },
 
-  { ...BASE, id: 'b-endo-0159', phase: 'tx',
+  { ...BASE, id: 'b-endo-0159', phase: 'tx', checked: R1x1,
     stem: 'During access of a two-rooted mandibular first molar, which canal pattern should the dentist expect to find most often?',
     choices: ['One canal in each root', 'Two mesial canals and one distal canal', 'One mesial canal and two distal canals', 'Two canals in each root'],
     answer: 1, fixed: true,
@@ -889,7 +883,7 @@ const items = [
     refs: ['EN-70'], cc: 'CC28', fk: 'FK1', cog: 1, diff: 1,
     concept: 'canal-anatomy-by-tooth', sec: 'endo-access', hy: HY.anatomy },
 
-  { ...BASE, id: 'b-endo-0160', phase: 'tx',
+  { ...BASE, id: 'b-endo-0160', phase: 'tx', checked: R1x1,
     stem: 'Which statement about determining working length is accurate?',
     choices: ['A periapical radiograph shows the apical constriction reliably', 'Canal preparation should end exactly at the radiographic apex',
       'With an apex locator, no radiograph is needed at any stage of treatment', 'An apex locator finds the apical constriction better than a radiograph'],
@@ -903,7 +897,7 @@ const items = [
     refs: ['EN-73', 'EN-72'], cc: 'CC28', fk: 'FK1', cog: 2, diff: 2,
     concept: 'working-length-and-apex-locator', sec: 'endo-access' },
 
-  { ...BASE, id: 'b-endo-0161', phase: 'tx',
+  { ...BASE, id: 'b-endo-0161', phase: 'tx', checked: R2,
     stem: 'A molar\'s canals have been shaped, with sodium hypochlorite used throughout as the irrigant. The dentist now wants to remove the smear layer that the instruments left on the canal walls. Which irrigant is used for that step?',
     choices: ['Sodium hypochlorite at full strength', 'EDTA', 'Chlorhexidine gluconate', 'Sterile saline'],
     answer: 1,
@@ -916,7 +910,7 @@ const items = [
     refs: ['EN-75', 'EN-74', 'EN-76'], cc: 'CC28', fk: 'FK1', cog: 2, diff: 1,
     concept: 'irrigant-roles', sec: 'endo-access', hy: HY.irrigants },
 
-  { ...BASE, id: 'b-endo-0162', phase: 'tx', fmt: 'except',
+  { ...BASE, id: 'b-endo-0162', phase: 'tx', checked: R2, fmt: 'except',
     stem: 'Each of the following statements about irrigating the canals is correct EXCEPT one. Which is the EXCEPTION?',
     choices: ['Instruments leave a large share of the canal walls untouched, so irrigation is essential', 'Sodium hypochlorite dissolves organic tissue',
       'Chlorhexidine dissolves organic tissue as well as sodium hypochlorite does', 'Sodium hypochlorite and chlorhexidine together form a precipitate'],
@@ -930,7 +924,7 @@ const items = [
     refs: ['EN-76', 'EN-106', 'EN-74'], cc: 'CC28', fk: 'FK1', cog: 2, diff: 2,
     concept: 'irrigant-roles', sec: 'endo-access', hy: HY.irrigants },
 
-  { ...BASE, id: 'b-endo-0163', phase: 'tx',
+  { ...BASE, id: 'b-endo-0163', phase: 'tx', checked: R3,
     stem: 'Which irrigation technique best lowers the risk of forcing sodium hypochlorite past the apex?',
     choices: ['A needle bound in the canal at working length, with gentle pressure', 'A loose needle short of working length, with gentle pressure',
       'A loose needle at working length, with firm pressure to flush debris', 'A needle bound in the canal short of working length, with firm pressure'],
@@ -945,7 +939,7 @@ const items = [
     concept: 'hypochlorite-extrusion-prevention', sec: 'endo-access' },
 
   // endo-errors
-  { ...BASE, id: 'b-endo-0164', phase: 'fu',
+  { ...BASE, id: 'b-endo-0164', phase: 'fu', checked: R3,
     stem: 'Each perforation below was repaired at the visit it happened. Which carries the most favorable prognosis?',
     choices: ['A small perforation in the coronal third of the root, at the level of the crestal bone', 'A small perforation in the apical third of the root',
       'A small perforation at the mid-root level', 'A large perforation at the mid-root level'],
@@ -959,7 +953,7 @@ const items = [
     refs: ['EN-107'], cc: 'CC28', fk: 'FK1', cog: 2, diff: 2,
     concept: 'procedural-errors-and-outcome', sec: 'endo-errors' },
 
-  { ...BASE, id: 'b-endo-0165', phase: 'fu', fmt: 'except',
+  { ...BASE, id: 'b-endo-0165', phase: 'fu', checked: R1x1, fmt: 'except',
     stem: 'Each of the following is associated with a poorer outcome of root canal treatment EXCEPT one. Which is the EXCEPTION?',
     choices: ['A ledge that leaves the root filling short of the canal\'s length', 'A perforation of the canal wall at the mid-root level',
       'A perforation that was repaired months after it happened', 'A separated file bypassed, with the canal then fully treated'],
@@ -973,7 +967,7 @@ const items = [
     refs: ['EN-108', 'EN-107'], cc: 'CC28', fk: 'FK1', cog: 2, diff: 2,
     concept: 'procedural-errors-and-outcome', sec: 'endo-errors' },
 
-  { ...BASE, id: 'b-endo-0166', phase: 'plan',
+  { ...BASE, id: 'b-endo-0166', phase: 'plan', checked: R2,
     pbox: { patient: 'Male, 47 years old', cc: '"My dentist says the root canal on my upper tooth still hasn\'t healed." (2 years)',
       hx: ['Hyperlipidemia; rosuvastatin 10 mg daily', 'Root canal treatment of tooth 14, about 2.5 years ago',
         'Nonsurgical retreatment by an endodontist 14 months ago could not get past a ledge in the mesiobuccal canal', 'No known drug allergies', 'Firefighter; does not smoke'],
@@ -993,7 +987,7 @@ const items = [
     concept: 'uncorrectable-error-referral', sec: 'endo-errors' },
 
   // endo-outcomes
-  { ...BASE, id: 'b-endo-0167', phase: 'fu', fmt: 'except',
+  { ...BASE, id: 'b-endo-0167', phase: 'fu', checked: R1x1, fmt: 'except',
     stem: 'Each of the following matches a standard definition of an endodontic outcome measure EXCEPT one. Which is the EXCEPTION?',
     choices: ['Clinical success: a functional tooth with no signs of persistent disease', 'Radiographic success, strict criteria: the lesion has fully resolved',
       'Radiographic success, loose criteria: the lesion has resolved or shrunk', 'Tooth survival: the tooth is retained and its lesion has healed'],
@@ -1007,7 +1001,7 @@ const items = [
     refs: ['EN-110'], cc: 'CC28', fk: 'FK6', cog: 2, diff: 2,
     concept: 'outcome-measures-and-rates', sec: 'endo-outcomes' },
 
-  { ...BASE, id: 'b-endo-0168', phase: 'fu',
+  { ...BASE, id: 'b-endo-0168', phase: 'fu', checked: R1x1,
     pbox: { patient: 'Female, 44 years old', cc: '"My lower tooth that had the root canal is sore again." (3 weeks)',
       hx: ['Migraine; rizatriptan as needed', 'Root canal treatment of tooth 30 three years ago, with a temporary filling; she never returned for the crown',
         'No known drug allergies', 'Hairdresser; smokes 5 cigarettes a day'],
@@ -1026,7 +1020,7 @@ const items = [
     refs: ['EN-95', 'EN-114', 'EN-46'], cc: 'CC28', fk: 'FK6', fk2: ['FK7'], cog: 3, diff: 2,
     concept: 'prognostic-factors', sec: 'endo-outcomes' },
 
-  { ...BASE, id: 'b-endo-0169', phase: 'fu',
+  { ...BASE, id: 'b-endo-0169', phase: 'fu', checked: R1x1,
     pbox: { patient: 'Male, 53 years old', cc: '"I\'m back for my one-year check on the root canal." (recall visit)',
       hx: ['Hypertension; losartan 50 mg daily', 'Root canal treatment of tooth 19 one year ago for pulp necrosis with a 5 mm periapical lesion; crown placed 3 weeks later',
         'No known drug allergies', 'Truck dispatcher; former smoker'],
@@ -1046,7 +1040,7 @@ const items = [
     concept: 'follow-up-schedule', sec: 'endo-outcomes' },
 
   // endo-restoration
-  { ...BASE, id: 'b-endo-0170', phase: 'tx',
+  { ...BASE, id: 'b-endo-0170', phase: 'tx', checked: R2,
     stem: 'Four root-filled premolars are being planned for final restorations. Which one has the strongest indication for cuspal coverage?',
     choices: ['Tooth 5: a conservative access cavity, both marginal ridges intact, light occlusion', 'Tooth 13: an MOD cavity with both marginal ridges lost, light occlusion',
       'Tooth 20: an MO cavity with one marginal ridge lost, light occlusion', 'Tooth 12: a conservative access cavity, both marginal ridges intact, heavy occlusion from bruxism'],
@@ -1060,7 +1054,7 @@ const items = [
     refs: ['EN-115'], cc: 'CC28', fk: 'FK1', cog: 3, diff: 2,
     concept: 'cuspal-coverage-decision', sec: 'endo-restoration' },
 
-  { ...BASE, id: 'b-endo-0171', phase: 'tx', fmt: 'except',
+  { ...BASE, id: 'b-endo-0171', phase: 'tx', checked: R2, fmt: 'except',
     stem: 'Each of the following statements about posts in root-filled teeth is true EXCEPT one. Which is the EXCEPTION?',
     choices: ['A post serves to retain a core', 'Preparing a post space removes tooth tissue and weakens the root',
       'The amount of remaining coronal tooth structure is linked with prognosis', 'An adhesively luted post reinforces the root'],
@@ -1085,7 +1079,7 @@ const cases = [
         'Tooth 30: tender to percussion; palpation normal; probing depths 2-3 mm',
         'Periapical radiograph: deep restoration close to the pulp; slightly widened apical PDL space',
         'No swelling'] },
-    stim: [], items: ['b-endo-0101', 'b-endo-0102', 'b-endo-0103', 'b-endo-0104', 'b-endo-0105'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-endo-0101', 'b-endo-0102', 'b-endo-0103', 'b-endo-0104', 'b-endo-0105'], beats: {}, added: ADDED, checked: R2 },
 
   { id: 'c-endo-0002', units: ['endo'],
     box: { patient: 'Female, 46 years old', cc: '"My gum is swollen above my front tooth, and it throbs." (2 days)',
@@ -1096,7 +1090,7 @@ const cases = [
         'Tooth 8: darker than its neighbors; intact crown with no caries or restorations; no response to cold or EPT; very tender to percussion; probing depths 2-3 mm; not mobile',
         'Teeth 7 and 9: normal brief response to cold; not tender',
         'Periapical radiograph: periapical radiolucency at tooth 8'] },
-    stim: [], items: ['b-endo-0106', 'b-endo-0107', 'b-endo-0108', 'b-endo-0110'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-endo-0106', 'b-endo-0107', 'b-endo-0108', 'b-endo-0110'], beats: {}, added: ADDED, checked: R3 },
 
   { id: 'c-endo-0003', units: ['endo'],
     box: { patient: 'Male, 29 years old', cc: '"My face is swollen, my tooth throbs and I feel sick." (2 days)',
@@ -1107,7 +1101,7 @@ const cases = [
         'Firm swelling of the left lower face; maximal opening 42 mm; swallowing and breathing normal',
         'Tooth 19: carious exposure; no response to cold; tender to percussion',
         'Periapical radiograph: periapical radiolucency at tooth 19'] },
-    stim: [], items: ['b-endo-0111', 'b-endo-0112', 'b-endo-0113', 'b-endo-0114'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-endo-0111', 'b-endo-0112', 'b-endo-0113', 'b-endo-0114'], beats: {}, added: ADDED, checked: R4 },
 
   { id: 'c-endo-0004', units: ['endo'],
     box: { patient: 'Female, 52 years old', cc: '"It hurts when I chew on the left, and sometimes when I let go." (6 weeks)',
@@ -1118,7 +1112,7 @@ const cases = [
         'Biting on one cusp at a time: the pain is reproduced on the mesiopalatal cusp of tooth 14',
         'Probing depths 2-3 mm around tooth 14',
         'Bitewing and periapical radiographs: no caries; no apical change'] },
-    stim: [], items: ['b-endo-0116', 'b-endo-0117', 'b-endo-0118'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-endo-0116', 'b-endo-0117', 'b-endo-0118'], beats: {}, added: ADDED, checked: R3 },
 
   { id: 'c-endo-0005', units: ['endo'],
     box: { patient: 'Male, 61 years old', cc: '"Just here for my checkup; nothing hurts." (recall visit)',
@@ -1127,7 +1121,7 @@ const cases = [
       findings: ['BP 134/82, pulse 70',
         'Tooth 3: no response to cold or EPT; not tender to percussion or palpation; no sinus tract; probing depths 2-3 mm',
         'Periapical radiograph: root filling in three canals, one in each root; a 4 mm periapical radiolucency at the mesiobuccal root'] },
-    stim: [], items: ['b-endo-0119', 'b-endo-0120', 'b-endo-0121', 'b-endo-0122', 'b-endo-0123'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-endo-0119', 'b-endo-0120', 'b-endo-0121', 'b-endo-0122', 'b-endo-0123'], beats: {}, added: ADDED, checked: R3 },
 
   { id: 'c-endo-0006', units: ['endo'],
     box: { patient: 'Male, 17 years old', cc: '"My front tooth got knocked out playing basketball." (40 minutes ago)',
@@ -1137,7 +1131,7 @@ const cases = [
         'The avulsed tooth: intact, with a fully formed root and a closed apex',
         'Tooth 9: in position; not displaced; tender to percussion; slight mobility; brief response to cold',
         'No other injuries'] },
-    stim: [], items: ['b-endo-0124', 'b-endo-0125', 'b-endo-0126', 'b-endo-0127', 'b-endo-0128'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-endo-0124', 'b-endo-0125', 'b-endo-0126', 'b-endo-0127', 'b-endo-0128'], beats: {}, added: ADDED, checked: R5 },
 
   { id: 'c-endo-0008', units: ['endo'],
     box: { patient: 'Female, 24 years old', cc: '"My back tooth throbs on its own." (2 days)',
@@ -1147,7 +1141,7 @@ const cases = [
         'Tooth 19: cold produces pain that lingers; not tender to percussion or palpation; probing depths 2-3 mm',
         'Periapical radiograph: caries reaching the pulp; normal apical PDL space and lamina dura; mature roots with closed apices',
         'Tooth 19: restorable once the caries is removed'] },
-    stim: [], items: ['b-endo-0132', 'b-endo-0133', 'b-endo-0135', 'b-endo-0136'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-endo-0132', 'b-endo-0133', 'b-endo-0136'], beats: {}, added: ADDED, checked: R5 },
 ];
 
 module.exports = { items, cases };

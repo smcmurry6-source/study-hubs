@@ -1,0 +1,119 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Convergence cue: 'Symptomatic irreversible pulpitis' is the only pulpal half that appears twice (A, B), so a test-wise student narrows to A/B without knowing the pulpal categories. Option C is also weak because both of its halves are wrong.",
+        "suggestion": "Balance the halves, e.g., make C 'Asymptomatic irreversible pulpitis; symptomatic apical periodontitis' so that each pulpal and each apical term appears exactly twice (a full 2x2 grid with the key in one cell)."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for B rests only on the radiograph showing 'caries reaching the pulp', and a radiograph can overstate how deep caries goes. The stronger reason is the diagnosis: with spontaneous pain, the ESE does not suggest selective caries removal or indirect capping, which it keeps for teeth with no pain or non-spontaneous pain.",
+        "suggestion": "B: 'An indirect pulp cap leaves carious dentin over the pulp; it is for teeth without spontaneous pain, and her caries already reaches the pulp.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue says 'keep it vital: a full pulpotomy (or root canal treatment)', but root canal treatment does not keep the tooth vital, so the cue contradicts itself.",
+        "suggestion": "'Spontaneous pain, mature tooth: full pulpotomy or root canal treatment; to keep it vital, the full pulpotomy.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why lines for A, B and D, and the explanation, rest on the statement reporting calcium silicate cements 'ahead of' glass ionomer, resin and calcium hydroxide. That comparison is in the record's claim, but neither printed quote contains it, and EN-57's conditions warn against keying a comparison between named materials. The key itself is sound: 'contemporary materials' is in the source.",
+        "suggestion": "Base A, B and D on the 'contemporary materials' framing (e.g., 'not the calcium silicate cement the statement names as contemporary'), or add the quote with the comparison to the record."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item asks for a pulp-capping material, so materials (FK3) should be the primary foundation-knowledge tag rather than FK6.",
+        "suggestion": "Tag fk FK3 (+FK6)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B ('cusps uncovered') is the direct opposite of D ('cuspal-coverage'), so a test-wise student can narrow to that pair. The other cues (A delays, C uses a post) are content, not cueing.",
+        "suggestion": "Optionally reword B without the contrast word, e.g., 'A bonded composite sealing the access, leaving the existing MOD composite in place'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D's why line says 'no tooth is tender', but the box only reports percussion and palpation. A cracked tooth is often normal to percussion and is found with a bite test, and the history (two restorations replaced last month) fits a crack. The lip trigger still excludes it, so the key is safe.",
+        "suggestion": "Add to Findings: 'Bite test on each upper right tooth: no pain on biting or release.'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B (burning mouth syndrome) is weak: continuous burning has nothing in common with jolts lasting seconds, so it is eliminated at once.",
+        "suggestion": "Consider a nondental pain that is closer, e.g., 'Persistent dentoalveolar pain (atypical odontalgia)', which follows dental treatment but is continuous rather than paroxysmal. Rewrite its why line to match."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Key D says the loss of response is 'temporary', which asserts an outcome the stem cannot yet know. 'Most likely' in the stem softens it, but the option still states it as fact.",
+        "suggestion": "D: 'Possibly a temporary loss of response; retest at each follow-up.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue's list of signs leaves out a widened PDL space (and pain), both of which are in the explanation and in EN-118.",
+        "suggestion": "'Trauma necrosis takes two or more signs: color, sinus tract or swelling, tenderness, a widened PDL or a radiolucency.'"
+      }
+    ]
+  }
+]

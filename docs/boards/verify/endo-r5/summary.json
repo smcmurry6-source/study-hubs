@@ -1,0 +1,231 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "\"Which pair of diagnoses\" does not say which two diagnoses are wanted; the options make it clear (pulpal; apical), but the stem should say so.",
+          "suggestion": "Reword the stem: \"Which pulpal and apical diagnoses fit tooth 19?\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0133",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line rules out indirect pulp capping only because the radiograph shows caries reaching the pulp. A radiographic appearance does not prove a clinical exposure. The stronger reason, which both guidelines support, is that selective caries removal and indirect pulp capping are for teeth with no pulpitis or reversible pulpitis. Her spontaneous pain rules that out.",
+          "suggestion": "B: \"An indirect pulp cap is for deep caries in a pulp with no or reversible pulpitis; her spontaneous, lingering pain is irreversible pulpitis, and her caries already reaches the pulp.\""
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem hinges on agreement between two named documents, one of them European (ESE). That makes it partly a recall-the-guideline item, not the clinical judgment the INBDE asks for.",
+          "suggestion": "Consider: \"She wants to keep tooth 19 vital if that is a sound option. Which vital pulp treatment is most appropriate?\" Keep the ESE/AAE reasoning in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0135",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The explanation and the why lines for A, B and D all rest on the AAE statement reporting calcium silicate cements 'ahead of' calcium hydroxide, glass ionomer and resin. EN-57's own conditions say 'do not key ... a comparison between named materials', and none of the quotes printed supports that comparison: the two quotes cover only 'MTA is one of many tricalcium silicates' and the 85-100% range. So the reasons each distractor is wrong are unsupported, and they go against the record's limits.",
+          "suggestion": "Rest the why lines on properties a cited source supports. Resin-modified glass ionomer and bonded composite are not placed directly on a vital pulp: resin monomers are cytotoxic and form no reparative dentin bridge. Calcium hydroxide is the traditional agent, but it dissolves and its dentin bridges have tunnel defects. Add a source for each point, or drop the 'reported behind' wording and say only that the statement names calcium silicate cements as the contemporary materials."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The bleeding from the exposed pulp' does not say what procedure is under way. After R02's key (a full pulpotomy) it would be the radicular pulp stumps. 'Exposed pulp' also tells a student going back to R02 that the pulp was exposed, which rules out option B there.",
+          "suggestion": "\"During the full pulpotomy, bleeding from the radicular pulp stops within a few minutes. Which material should be placed over the pulp?\""
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Choosing a pulp-capping material is a dental materials question (FK3), but FK3 is tagged only as secondary. The item is also mostly recall of a document's wording ('contemporary'): cognitive level 1 rather than 2.",
+          "suggestion": "Tag fk FK3 (+FK6). Set cognitive level 1, or reword the stem clinically (see above) and keep level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line says 'no tooth is tender'. But a cracked tooth is often not tender to percussion, and the box has no bite test. What actually rules out a crack is the trigger on the upper lip, which is outside the mouth.",
+          "suggestion": "Add 'no pain on a bite test of any upper right tooth' to Current Findings. Reword D: \"A cracked tooth hurts on biting or release; her attacks come from touching her lip, and no tooth hurts on a bite test.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line and the explanation separate burning mouth syndrome from her pain by saying it 'goes on for months'. Her pain has also gone on for 4 months, so that is not the difference. The real difference is a steady burning against paroxysmal attacks that last seconds.",
+          "suggestion": "B: \"Burning mouth syndrome is a steady burning of the tongue or other oral mucosa, not seconds-long attacks set off by touch.\""
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The attack description (sharp, seconds long, set off by touching the lip) is history, but it sits under Current Findings.",
+          "suggestion": "Move the attack description to History. Under Findings, put 'Lightly touching the right upper lip during the exam sets off a brief, sharp attack.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (burning mouth syndrome) attracts almost no one: nothing in the box suggests burning. A more tempting nondental or dental option would test the content harder.",
+          "suggestion": "Consider replacing B with 'Postoperative sensitivity from the replaced restorations' (its why line: the pain began before they were replaced and the cold response is normal), or with 'Atypical odontalgia'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (air-dry the root) and D (scrub the root) are plainly harmful, and A is the only gentle option, so the item discriminates little. It is keyed difficulty 1, which fits, but a student who knows little can still answer it.",
+          "suggestion": "Replace B or D with a tempting but wrong plan, for example 'Keep it in the milk and schedule replantation once a splint is made' or 'Soak the root in a topical antibiotic for 5 minutes, then replant it' (with a why line from IADT 2020)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0125",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is straight recall of the IADT splint type and duration, closer to cognitive level 1 than 2.",
+          "suggestion": "Set cognitive level 1, or leave it as is."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0126",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B (wait until follow-up shows necrosis) and D (wait for a periapical radiolucency) are nearly the same plan, since a radiolucency is one of the signs of necrosis. A student can drop both together. R07's key also ends on '2 weeks', which cues A.",
+          "suggestion": "Replace D with a different timing, for example 'About 6 weeks after replantation, once the splint is off and the PDL has healed', and its why line: 'Waiting past 2 weeks risks infection-related resorption; the IADT starts within 2 weeks.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Recall of a single IADT time point is cognitive level 1-2, not 3.",
+          "suggestion": "Set cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D says the loss is 'temporary' as if that were known. At 2 weeks no one can know it yet; the point is that the result is inconclusive.",
+          "suggestion": "D: \"Possibly a temporary loss of response; retest at each follow-up.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0128",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
