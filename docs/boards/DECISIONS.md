@@ -106,3 +106,12 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   own words say; where the summary says less than the record set out to (the full Standards' detail), the record is
   `partial` and its `conditions` say what is missing. `aae-retreatment-2019` (the full document) stays in `sources.json`,
   unused, for whoever saves it.
+
+## 2026-12-09
+
+- **How boards sessions run** (Sam, asked "Is the plan and these sessions token efficient?", then: **"Make those
+  changes"**): boards sessions run at **default effort**, **one at a time**, with a **small main context** (helper agents
+  draft and fix a case or about 10 items each; no big file read whole), and **each session merges its own PR** into
+  `claude/boards-hub` when CI is green, with no orchestrating session. `NEXT.md` was cut to a short handoff and its history
+  moved to `HISTORY.md`. The March 2027 estimate is withdrawn until a unit is measured under these rules (`BUILD_SPEC.md`
+  8.3). The rules: `NEXT.md`, "How a boards session runs".

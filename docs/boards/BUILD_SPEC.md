@@ -937,6 +937,9 @@ update, `--report` lists items by `ov` for the yearly re-check.
 Economies built in: items cite facts of record, so verification opens each source passage once per unit, not once per
 item; one item per line and `--unit` builds keep agent reads small; agents grep and read ranges, never whole large files.
 
+**These counts are the text written and read once, not what a session uses** (measured 2026-12-08 and 09, 8.3): every step
+re-reads the session's whole context, which made output 10 to 20% of the usage and put a unit at several 5-hour windows.
+
 ### 8.2 Release 1 (three drops, about 6.6M tokens in all, +-30%)
 
 | Drop | Contents | Est. tokens | Lands |
@@ -972,6 +975,24 @@ UAB's D4s take the INBDE between August 3 and October 11 (the 2026-27 calendar),
 At about 4M tokens a week (8.2), that is six to seven weeks of the whole budget; with about half of it, a launch around
 **March 2027** (an estimate). Order matters only for dependencies: units with facts first, opath and rad after the image
 record (4.8), T-12 before Chairside.
+
+**Measured, 2026-12-08 and 09** (the platform's usage counts for each session; Sam's question, "Is the plan and these
+sessions token efficient?"). Tokens as the session record counts them:
+
+| Session | Effort | Output | Cache written | Cache read | Context at the end | Usage limit hit |
+|---|---|---|---|---|---|---|
+| endo part A (#631: 27 facts, notes, a 72-item blueprint) | default | 88k | 0.66M | 22M | 335k | once, near the end |
+| anes part A (#632: 22 facts, two checker passes, notes, a 36-item blueprint) | extra-high | 283k | 1.5M | 51M | 378k | no |
+| endo part B, to stage 4b round 1 (72 items drafted, 2 check rounds) | extra-high | 954k | 6.8M | 55M | 310k | three times |
+
+At the usual prices of each kind of token (output 5 times input, a cache write 2 times, a cache read a tenth), output was
+11 to 20% of each session's cost and the context the rest: re-read on every step (23 to 56%) and written again (31 to
+57%), most of it after each stop at the limit, when the idle session's cache expired. Anes part A at extra-high used 2.4
+times endo part A at default for half the items. The orchestrating session that launched and merged them added about a
+tenth. So the "about 25M tokens" above can't predict the usage limit, and **the March 2027 date is withdrawn** until a unit
+is measured under the rules that followed (`NEXT.md`, "How a boards session runs": default effort, one session at a time,
+a main context under about 150,000 tokens with helper agents drafting, the session merging its own PR). Measure anes part B
+that way, in 5-hour windows, then re-date the launch: the parts left times windows a part, over the windows a week leaves.
 
 | Later | What | When |
 |---|---|---|
