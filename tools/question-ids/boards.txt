@@ -80,6 +80,11 @@ b-perio-0138 retired
 b-perio-0153 retired
 b-perio-0104 retired
 b-perio-0118 retired
+# Dropped in stage 4b before they shipped (T-21 part B, docs/boards/verify/endo-r3/): failed a second check after one fix round.
+b-endo-0109 retired
+b-endo-0115 retired
+b-endo-0130 retired
+b-endo-0134 retired
 b-medcx-0101
 b-medcx-0104
 b-medcx-0105

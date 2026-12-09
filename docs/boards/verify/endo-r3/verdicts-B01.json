@@ -1,0 +1,145 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option D ('No apical diagnosis applies once infection spreads past the tooth') is implausible: no student who knows the AAE terms would pick it, so the item is effectively three options. It is also the only option with an absolute claim.",
+        "suggestion": "Replace D with a plausible competitor, e.g. 'It is asymptomatic apical periodontitis, because the radiolucency is the main finding', or 'It is a chronic apical abscess that has become symptomatic (phoenix abscess)' with a why line explaining that he has no sinus-tract history."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B (antibiotic and analgesic, treat in 3 days) and C (antibiotic, debride once the fever resolves) teach the same error, delaying source control behind an antibiotic, so one rule removes both and the item narrows to A vs D.",
+        "suggestion": "Replace B or C with a different error, e.g. 'Debride the canal and incise the firm swelling, with no antibiotic', or 'Refer to the emergency department for IV antibiotics' (wrong here because breathing, swallowing and opening are normal)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "In the case set, R03's stem ('If he is given an antibiotic, which one...') hints that an antibiotic belongs in the plan, if a student can see R03 before answering R02.",
+        "suggestion": "Make sure the case player shows items strictly in order with no look-ahead, or reword R03 to 'Which antibiotic does the ADA's 2019 guideline suggest for him when one is indicated?'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A (penicillin VK) and D (amoxicillin) are both penicillins and fall to the same rule, leaving a two-way choice between cephalexin and azithromycin. The real test is the hives cutoff, so this is acceptable, but it makes the item easier than difficulty 2.",
+        "suggestion": "Optionally replace A with doxycycline or metronidazole alone (neither is a suggested ADA 2019 choice), so every distractor needs separate knowledge."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only option that lists three findings together, and it is the most alarming, so a test-wise student picks it without knowing the AAE table.",
+        "suggestion": "Give a distractor a matching multi-sign profile, e.g. 'Swelling now fluctuant in the buccal vestibule, with enlarged submandibular nodes and a temperature of 38.9 °C (102.0 °F)'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item tests recognizing deep space spread from findings, which is diagnosis, but it is tagged phase tx.",
+        "suggestion": "Tag phase dx (keep CC17 if the blueprint files emergency recognition there)."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The patient box uses 'EPT' without spelling it out.",
+        "suggestion": "Write 'no response to cold or electric pulp test (EPT)' at first use in the box."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option A (normal pulp) is very weak for a darkened, nonresponsive, percussion-tender tooth with a radiolucency and swelling.",
+        "suggestion": "Acceptable at difficulty 1. If a harder item is wanted, replace A with 'Pulp canal obliteration (calcific metamorphosis) with a vital pulp', defeated by the radiolucency and swelling, which the explanation already discusses."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This item tests the same discrimination as R01 in this batch (acute apical abscess vs chronic apical abscess vs symptomatic apical periodontitis), with nearly identical why lines.",
+        "suggestion": "Acceptable across separate case sets. If both stay, consider making one of them turn on a different cue (e.g. no swelling yet, only percussion tenderness, so symptomatic apical periodontitis is keyed)."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem says only 'She returns 2 days later' and never says definitive treatment was done at the first visit. The key and D's why line depend on it ('no antibiotic once definitive care is done'). Under the ADA 2019 guideline, a localized acute apical abscess that has NOT had definitive care can get an antibiotic (conditional, if DCDT is not immediately available), so a student who did not pick D in R07, or who meets this item alone, cannot tell which branch applies.",
+        "suggestion": "State the earlier treatment: 'She returns 2 days after the canal of tooth 8 was debrided and the swelling was incised and drained.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'each of the following findings ... would call for adding a systemic antibiotic EXCEPT one. Which is the EXCEPTION?' says the negative twice and reads awkwardly.",
+        "suggestion": "Use the standard form: 'Under the ADA's 2019 guideline, each of the following findings at that visit would call for adding a systemic antibiotic EXCEPT:'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only finding at the tooth, and A, B and C are all systemic signs, so the odd one out is easy to see without knowing the guideline.",
+        "suggestion": "Acceptable for an EXCEPT item. Optionally make D a plausible local trap, e.g. 'Mild residual labial swelling that is smaller than at the first visit'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line says an oral drug 'does reach the periapical tissues', but the cited source (EN-20) also says pus in an abscess limits blood supply and drug reach. The line overstates and could confuse a student who has read that.",
+        "suggestion": "Reword A's why: 'Bone does not block the drug: the periapical tissues have a blood supply (only pus in the abscess slows its reach). The canal, with no blood supply, is what it cannot reach.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option D says 'The necrotic pulp', which answers R05 (pulp diagnosis) if a student can see R09 before committing R05 in the case set.",
+        "suggestion": "Reword D to 'The canal space no longer has a blood supply, so the drug cannot reach the bacteria inside it', or make sure the case player allows no look-ahead."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item explains why treatment works (patient education on management), but it is tagged phase dx.",
+        "suggestion": "Tag phase tx."
+      }
+    ]
+  }
+]

@@ -1,5 +1,5 @@
-// Endodontics and dental pain diagnosis (U8): the 72 items and 8 cases of blueprint.json (T-21 part B), plus the verified
-// benchmark item that belongs to endo (docs/boards/bench/items.js; b-endo-0001 keeps its id and checked record). Keys
+// Endodontics and dental pain diagnosis (U8): 68 of the 72 items and the 8 cases of blueprint.json (T-21 part B; four failed
+// stage 4b and were dropped, their ids retired: docs/boards/verify/endo-r3), with the verified benchmark item that belongs to endo (docs/boards/bench/items.js; b-endo-0001 keeps its id and checked record). Keys
 // follow the AAE diagnostic terms, the ESE S3 guideline (2023), the IADT trauma guidelines (2020), the AAE antibiotic
 // guidance (2017) and the ADA's antibiotic (2019) and analgesic guidelines; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-09';
@@ -144,19 +144,6 @@ const items = [
     refs: ['EN-59', 'AB-7', 'EN-98'], cc: 'CC17', cc2: ['CC20'], fk: 'FK7', cog: 2, diff: 2,
     concept: 'abscess-drainage-first', sec: 'endo-emergency' },
 
-  { ...BASE, id: 'b-endo-0109', case: 'c-endo-0002', phase: 'tx', fmt: 'except',
-    stem: 'She returns 2 days later. Under the ADA\'s 2019 guideline, each of the following findings at that visit would call for adding a systemic antibiotic EXCEPT one. Which is the EXCEPTION?',
-    choices: ['Tooth 8 still tender to biting', 'A temperature of 38.4 °C (101.1 °F)', 'New malaise and fatigue', 'Swelling spreading into a fascial space'],
-    answer: 0,
-    ex: 'Under the ADA\'s 2019 guideline, a localized abscess that has had definitive care gets no antibiotic, and a tooth still tender to biting 2 days later fits that localized picture. Fever, malaise and spread into a fascial space are signs of systemic involvement, which call for an antibiotic with urgent treatment, and a rapidly spreading swelling or a threat to the airway goes to urgent care or the emergency department. The tempting wrong answer is malaise, which sounds minor but is one of the systemic signs.',
-    why: ['Correct. Tenderness to biting stays within a localized abscess, for which the guideline recommends no antibiotic once definitive care is done.',
-      'A fever is a sign of systemic involvement, which calls for an antibiotic with treatment.',
-      'Malaise is a sign of systemic involvement, which calls for an antibiotic with treatment.',
-      'Spread into a fascial space is systemic involvement: it calls for urgent treatment with an antibiotic, and a rapidly spreading swelling goes to urgent care or the emergency department.'],
-    cue: 'Localized and treated: no antibiotic. Fever, malaise or fascial space spread: add one.',
-    refs: ['AB-3', 'AB-4', 'EN-60'], cc: 'CC17', cc2: ['CC26'], fk: 'FK7', fk2: ['FK8'], cog: 3, diff: 2,
-    concept: 'no-antibiotics-for-pulpitis', sec: 'endo-emergency', hy: HY.noAbx },
-
   { ...BASE, id: 'b-endo-0110', case: 'c-endo-0002', phase: 'dx',
     stem: 'She asks why an antibiotic alone would not have cleared the infection in tooth 8. Which explanation is accurate?',
     choices: ['Most bacteria in infected root canals are resistant to amoxicillin',
@@ -175,17 +162,17 @@ const items = [
 
   // ---------- c-endo-0003: spreading abscess with systemic signs, penicillin allergy ----------
   { ...BASE, id: 'b-endo-0111', case: 'c-endo-0003', phase: 'dx',
-    stem: 'Which statement about the apical diagnosis of tooth 19 is accurate?',
-    choices: ['It is a chronic apical abscess, because the tooth has been broken for months',
-      'It is symptomatic apical periodontitis, because a lesion is present',
-      'It is an acute apical abscess; fever and malaise often come with it',
-      'No apical diagnosis applies once infection spreads past the tooth'],
+    stem: 'Which apical diagnosis of tooth 19, with its reason, is accurate?',
+    choices: ['A chronic apical abscess, because the tooth has been broken for months',
+      'Symptomatic apical periodontitis, because the tooth is tender to percussion',
+      'An acute apical abscess, because of the rapid onset of pain and swelling',
+      'Asymptomatic apical periodontitis, because a periapical radiolucency is present'],
     answer: 2,
     ex: 'A necrotic tooth with throbbing pain, a 2-day swelling, tenderness, fever, malaise and enlarged nodes has an acute apical abscess; the AAE notes that fever, malaise and lymphadenopathy often come with it. How long the tooth has been broken does not make the abscess chronic: that needs gradual onset, little discomfort and a sinus tract. The tempting wrong answer is chronic apical abscess, chosen from the months-long history.',
     why: ['A chronic apical abscess has gradual onset, little or no discomfort and a sinus tract; he has 2 days of painful swelling and fever.',
-      'Symptomatic apical periodontitis is tenderness without the swelling and pus of an abscess; he has a facial swelling.',
+      'He is tender to percussion, but symptomatic apical periodontitis is tenderness without the swelling of an abscess; he has a facial swelling.',
       'Correct. Rapid onset, throbbing pain, tenderness and swelling from a necrotic pulp = acute apical abscess, often with fever, malaise and enlarged nodes.',
-      'The AAE apical terms still apply; an acute apical abscess can come with fever, malaise and enlarged nodes.'],
+      'Asymptomatic apical periodontitis causes no clinical symptoms; he has throbbing pain, tenderness and a swelling.'],
     cue: 'Fast, painful and swollen = acute apical abscess, with or without fever and nodes.',
     refs: ['EN-40', 'EN-11', 'EN-14'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 2,
     concept: 'abscess-acute-versus-chronic', sec: 'endo-apical-dx', hy: HY.abscess },
@@ -234,19 +221,6 @@ const items = [
     concept: 'deep-space-spread-signs', sec: 'endo-emergency' },
 
   // ---------- c-endo-0004: cracked tooth ----------
-  { ...BASE, id: 'b-endo-0115', case: 'c-endo-0004', phase: 'dx',
-    stem: 'Which diagnosis best explains why tooth 14 hurts?',
-    choices: ['Symptomatic apical periodontitis', 'Cracked tooth', 'Reversible pulpitis', 'Myofascial pain from clenching'],
-    answer: 1,
-    ex: 'Pain on chewing and on release, reproduced by biting on one cusp, in a vital tooth with a large old restoration and a clenching habit, points to a cracked tooth. Percussion of the whole tooth is normal and only one cusp hurts, so inflamed apical tissues are not the cause, and the cold response is normal. The tempting wrong answer is symptomatic apical periodontitis, chosen because biting hurts, which can meet its definition; but that term names inflamed apical tissues, and here the pain comes from the crack.',
-    why: ['Biting pain can meet the AAE definition of symptomatic apical periodontitis, but that names inflamed apical tissues, not a cause; here percussion is normal and one cusp hurts, on biting and on release, which points to a crack.',
-      'Correct. Pain on biting or on release, reproduced on one cusp, in a vital tooth = a cracked tooth.',
-      'Reversible pulpitis is brief cold or sweet discomfort; her cold response is normal, and her pain comes from biting on one cusp.',
-      'Pain reproduced by loading a single cusp of one tooth points to that tooth, not to the muscles.'],
-    cue: 'Pain on biting or release that one cusp reproduces = cracked tooth.',
-    refs: ['EN-43', 'EN-28', 'EN-44', 'EN-14'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 2,
-    concept: 'cracked-tooth-diagnosis', sec: 'endo-cracks' },
-
   { ...BASE, id: 'b-endo-0116', case: 'c-endo-0004', phase: 'dx',
     stem: 'Which added examination would best help show whether tooth 14 has a crack?',
     choices: ['Transillumination with magnification', 'An electric pulp test of tooth 14', 'A small-field CBCT of tooth 14',
@@ -417,12 +391,12 @@ const items = [
 
   { ...BASE, id: 'b-endo-0128', case: 'c-endo-0006', phase: 'fu',
     stem: 'At the 3-month visit, which set of findings at tooth 9 would most support a diagnosis of pulp necrosis?',
-    choices: ['No response to cold or EPT, and a canal narrowing on the radiograph', 'Slight mobility unchanged since the injury, and no response to cold',
+    choices: ['No response to cold or EPT, and a canal narrowing on the radiograph', 'Tenderness to percussion, with no discoloration and a normal PDL space',
       'Gray discoloration and a new apical radiolucency', 'A brief response to cold that fades, and a normal PDL space'],
     answer: 2,
     ex: 'Necrosis after trauma is diagnosed from signs that add up, commonly two or more: discoloration, a sinus tract or swelling, tenderness, and on the radiograph a widened PDL space or an apical radiolucency. A lack of response is not one of them on its own, since a recently injured or calcifying tooth can stop responding while its pulp stays vital, and a brief response that fades is a normal response. The tempting wrong answer is the lack of response with a narrowing canal, which can come with a pulp that is still vital.',
     why: ['A calcifying canal can fail to respond while the pulp stays vital, so this pair does not establish necrosis.',
-      'Mobility unchanged since the injury comes from the injury itself, and a lack of response alone is not conclusive after trauma.',
+      'Tenderness is one sign, but with no discoloration and a normal PDL space it stands alone; necrosis is commonly diagnosed from two or more signs.',
       'Correct. Discoloration and a new apical radiolucency are two signs of necrosis after trauma.',
       'A brief response that fades is a normal response, and a normal PDL space shows no apical change; both argue against necrosis.'],
     cue: 'Trauma necrosis takes two or more signs: color, sinus tract, swelling, tenderness, a radiolucency.',
@@ -443,27 +417,13 @@ const items = [
     refs: ['EN-49', 'EN-50', 'EN-43', 'EN-4'], cc: 'CC20', fk: 'FK1', cog: 3, diff: 2,
     concept: 'trigeminal-neuralgia-mimic', sec: 'endo-nonodontogenic', hy: HY.tn },
 
-  { ...BASE, id: 'b-endo-0130', case: 'c-endo-0007', phase: 'dx',
-    stem: 'She says that when her restorations were replaced, the local anesthetic stopped the pain for several hours. What should be concluded from that relief?',
-    choices: ['It makes a neuropathic cause of the pain unlikely', 'It points to one of the restored teeth as the source',
-      'It cannot separate pulp from periodontium, but it places the pain in the teeth', 'It does not show that the pain comes from a tooth'],
-    answer: 3,
-    ex: 'Local anesthetic or dental treatment can stop trigeminal neuralgia for a while and falsely suggest a dental cause, so relief after an injection neither rules it out nor shows where the pain starts. Her normal tests and radiographs still stand. The tempting wrong answer is that the pain starts in a restored tooth, the conclusion that leads to more dental treatment of a nondental pain.',
-    why: ['Local anesthetic or dental treatment can stop a neuropathic pain such as trigeminal neuralgia for a while, so the relief does not make it unlikely.',
-      'Relief from a local anesthetic does not localize the pain to the anesthetized teeth; nondental pain can be relieved too.',
-      'An injection does numb the pulp and the periodontium alike, but nondental pain can be relieved too, so the relief does not place the pain in the teeth.',
-      'Correct. Local anesthetic can relieve trigeminal neuralgia for a time, so the relief does not prove a dental cause.'],
-    cue: 'Numbing it does not prove it: anesthetic relief can mislead in nondental pain.',
-    refs: ['EN-49', 'EN-48'], cc: 'CC20', fk: 'FK1', cog: 3, diff: 3,
-    concept: 'trigeminal-neuralgia-mimic', sec: 'endo-nonodontogenic', hy: HY.tn },
-
   { ...BASE, id: 'b-endo-0131', case: 'c-endo-0007', phase: 'plan',
     stem: 'Which is the most appropriate next step?',
-    choices: ['Root canal treatment of the tooth nearest the trigger zone', 'A desensitizing toothpaste, with a review in 4 weeks',
-      'No further dental treatment; evaluate for a nondental cause', 'Extraction of the upper right tooth that she points to'],
+    choices: ['Root canal treatment of an upper right tooth, to see if the pain stops', 'A desensitizing toothpaste, with a review in 4 weeks',
+      'No further dental treatment; evaluate for a nondental cause', 'Extraction of an upper right tooth, since that is where the pain is felt'],
     answer: 2,
-    ex: 'With normal teeth and a pattern that fits trigeminal neuralgia, the next step is to stop treating teeth and evaluate the nondental cause (in the published case, the patient was referred to oral medicine). Misdiagnosis of a nondental pain leads to unnecessary root canal treatment and extractions, and irreversible treatment needs converging dental findings, which she does not have. The tempting wrong answer is root canal treatment of the tooth nearest the trigger, which treats where the pain is felt rather than where it starts.',
-    why: ['Root canal treatment needs dental findings that point to the tooth; hers test normally, and the pain fits a nondental cause.',
+    ex: 'With normal teeth and a pattern that fits trigeminal neuralgia, the next step is to stop treating teeth and evaluate the nondental cause (in the published case, the patient was referred to oral medicine). Misdiagnosis of a nondental pain leads to unnecessary root canal treatment and extractions, and irreversible treatment needs converging dental findings, which she does not have. The tempting wrong answer is root canal treatment to see if the pain stops, which treats where the pain is felt rather than where it starts.',
+    why: ['Root canal treatment needs dental findings that point to a tooth; hers test normally, and treating to see if the pain stops is how nondental pain leads to needless treatment.',
       'Dentin hypersensitivity gives short, sharp pain on brushing, but she has no exposed root surfaces or cervical lesions, and her attacks are set off by touching the lip.',
       'Correct. Stop dental treatment and evaluate the nondental cause that the pattern points to.',
       'Where she feels the pain need not be where it starts; extracting a tooth that tests normally treats the wrong source.'],
@@ -498,22 +458,8 @@ const items = [
     refs: ['EN-100', 'EN-58', 'EN-53', 'EN-55'], cc: 'CC20', cc2: ['CC28'], fk: 'FK6', cog: 3, diff: 3,
     concept: 'vpt-choice-by-symptoms', sec: 'endo-planning', hy: HY.vptChoice },
 
-  { ...BASE, id: 'b-endo-0134', case: 'c-endo-0008', phase: 'tx',
-    stem: 'Suppose that during vital pulp treatment of tooth 19, bleeding from the exposed pulp cannot be controlled after 10 minutes under a pellet soaked in sodium hypochlorite. Which is the most appropriate next step?',
-    choices: ['Apply ferric sulfate to stop the bleeding, then cap the pulp', 'Go on to pulpectomy and root canal treatment',
-      'Prescribe an antibiotic and finish the treatment next week', 'Cover the bleeding pulp with calcium hydroxide and restore'],
-    answer: 1,
-    ex: 'Bleeding is read as a sign of how inflamed the pulp is. Hemostasis must be reached after a partial or full pulpotomy (about five minutes is a common guide, and hypochlorite soaks of 5 to 10 minutes are typical); if it cannot be, pulpectomy and root canal treatment should be considered. Capping a pulp that will not stop bleeding, or masking the bleeding first, leaves inflamed tissue under the restoration, and an antibiotic does not relieve pulpitis. The tempting wrong answer is calcium hydroxide and a restoration, which leaves an inflamed pulp in place.',
-    why: ['A hemostatic agent can mask the bleeding without changing the inflammation it signals; a pulp that will not stop bleeding is too inflamed to keep.',
-      'Correct. When hemostasis cannot be achieved, even after a partial or full pulpotomy, pulpectomy and root canal treatment should be considered.',
-      'Antibiotics do not relieve irreversible pulpitis, and leaving a bleeding, inflamed pulp for a week does not fix it.',
-      'Calcium hydroxide over a pulp that will not stop bleeding leaves inflamed tissue under the restoration.'],
-    cue: 'No hemostasis after pulpotomy = too inflamed: go on to pulpectomy and root canal treatment.',
-    refs: ['EN-101', 'EN-56', 'EN-60'], cc: 'CC20', cc2: ['CC28'], fk: 'FK6', cog: 3, diff: 2,
-    concept: 'pulpotomy-hemostasis', sec: 'endo-planning' },
-
   { ...BASE, id: 'b-endo-0135', case: 'c-endo-0008', phase: 'tx',
-    stem: 'In fact the bleeding stops within a few minutes. Which material does the AAE\'s 2021 vital pulp therapy statement describe as a contemporary choice to place over the pulp?',
+    stem: 'The bleeding from the exposed pulp stops within a few minutes. Which material does the AAE\'s 2021 vital pulp therapy statement describe as a contemporary choice to place over the pulp?',
     choices: ['A calcium hydroxide liner', 'A bonded resin composite', 'A calcium silicate cement', 'A resin-modified glass ionomer'],
     answer: 2,
     ex: 'The AAE\'s 2021 statement describes calcium silicate cements, such as MTA, as contemporary materials for vital pulp therapy, and the studies it summarizes report them ahead of calcium hydroxide, glass ionomer and resin materials. Calcium hydroxide is the traditional capping material. The tempting wrong answer is calcium hydroxide, the material long taught for capping.',
@@ -1156,7 +1102,7 @@ const cases = [
         'Tooth 8: darker than its neighbors; intact crown with no caries or restorations; no response to cold or EPT; very tender to percussion; probing depths 2-3 mm; not mobile',
         'Teeth 7 and 9: normal brief response to cold; not tender',
         'Periapical radiograph: periapical radiolucency at tooth 8'] },
-    stim: [], items: ['b-endo-0106', 'b-endo-0107', 'b-endo-0108', 'b-endo-0109', 'b-endo-0110'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-endo-0106', 'b-endo-0107', 'b-endo-0108', 'b-endo-0110'], beats: {}, added: ADDED, checked: null },
 
   { id: 'c-endo-0003', units: ['endo'],
     box: { patient: 'Male, 29 years old', cc: '"My face is swollen, my tooth throbs and I feel sick." (2 days)',
@@ -1178,7 +1124,7 @@ const cases = [
         'Biting on one cusp at a time: the pain is reproduced on the mesiopalatal cusp of tooth 14',
         'Probing depths 2-3 mm around tooth 14',
         'Bitewing and periapical radiographs: no caries; no apical change'] },
-    stim: [], items: ['b-endo-0115', 'b-endo-0116', 'b-endo-0117', 'b-endo-0118'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-endo-0116', 'b-endo-0117', 'b-endo-0118'], beats: {}, added: ADDED, checked: null },
 
   { id: 'c-endo-0005', units: ['endo'],
     box: { patient: 'Male, 61 years old', cc: '"Just here for my checkup; nothing hurts." (recall visit)',
@@ -1207,7 +1153,7 @@ const cases = [
         'Each attack is sharp, lasts a few seconds and can be set off by lightly touching her right upper lip',
         'Upper right teeth: brief response to cold that fades, like the left side; not tender to percussion or palpation; probing depths 2-3 mm; no exposed root surfaces or cervical lesions',
         'Bitewing and periapical radiographs: no caries; no apical change; restorations well adapted'] },
-    stim: [], items: ['b-endo-0129', 'b-endo-0130', 'b-endo-0131'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-endo-0129', 'b-endo-0131'], beats: {}, added: ADDED, checked: null },
 
   { id: 'c-endo-0008', units: ['endo'],
     box: { patient: 'Female, 24 years old', cc: '"My back tooth throbs on its own." (2 days)',
@@ -1217,7 +1163,7 @@ const cases = [
         'Tooth 19: cold produces pain that lingers; not tender to percussion or palpation; probing depths 2-3 mm',
         'Periapical radiograph: caries reaching the pulp; normal apical PDL space and lamina dura; mature roots with closed apices',
         'Tooth 19: restorable once the caries is removed'] },
-    stim: [], items: ['b-endo-0132', 'b-endo-0133', 'b-endo-0134', 'b-endo-0135', 'b-endo-0136'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-endo-0132', 'b-endo-0133', 'b-endo-0135', 'b-endo-0136'], beats: {}, added: ADDED, checked: null },
 ];
 
 module.exports = { items, cases };

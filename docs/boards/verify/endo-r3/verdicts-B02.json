@@ -1,0 +1,151 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation and the C why line list 'access' as an example of previously initiated therapy. EN-7's claim includes it, but its verbatim quote names only pulpotomy and pulpectomy, and EN-36 names only those two. The explanation also says 'a pulpotomy or an access', while the C line says 'a pulpotomy, pulpectomy or access', which is a small inconsistency.",
+        "suggestion": "Use the source's examples in both places ('such as a pulpotomy or pulpectomy'), or cite a source that names an access opening."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says 'a lesion at the apex' argues against a vertical root fracture, and the D line says he has no halo-shaped lesion. A VRF halo or J-shaped lesion also takes in the apex, and the box gives only the lesion's size, not its shape, so 'he has none' is inferred rather than stated.",
+        "suggestion": "Describe the lesion in the box (e.g. 'a well-defined, round 4 mm radiolucency confined to the mesiobuccal apex, with no widening along the root'). Then write 'a round lesion confined to the apex, with no lateral extension' in place of 'a lesion at the apex'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem says the lesion 'persists', but the box gives no earlier radiograph showing that it was there before treatment; it could be an emerging lesion. A single straight periapical film also often superimposes MB1 and MB2, so 'one [canal] in each root' is stronger than a straight view can show.",
+        "suggestion": "Add a line such as 'radiograph at completion of treatment 6 years ago: same lesion present' and 'mesially angled view: one canal filled in the mesiobuccal root', or change the stem to 'Which is the most likely cause of the lesion...'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key (B) is the longest and most specific option. C, 'an extra canal in the distobuccal root', is a weak distractor because the lesion is at the mesiobuccal root, so the choice is really between B and D.",
+        "suggestion": "Shorten B (e.g. 'A missed second mesiobuccal canal'). Replace C with a plausible competing cause, e.g. 'Extrusion of sealer beyond the mesiobuccal apex' or 'A short root filling in the palatal canal'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation and the A, B and D why lines take the missed canal as fact, but the stem and box never state it; it is only R03's conclusion. Shown alone (outside the case set), the premise is missing, although A is still the best answer.",
+        "suggestion": "Add to the stem 'A missed second mesiobuccal canal is suspected', or reword the rationale to 'the single filled canal in the mesiobuccal root suggests a missed canal'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Options A, C and D are about this patient ('His age', 'Being male', 'his crown'), but the key, B, is a general factor ('A larger lesion before treatment'). That mismatch in framing makes the key stand out. The memory cue's 'age and sex do not matter' is also stronger than the source's 'have not been shown to have a significant effect'.",
+        "suggestion": "Make B match the others ('The 4 mm size of his lesion before treatment'), or make all four options general. Change the cue to 'age and sex have not been shown to matter'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B (symptomatic apical periodontitis) is technically met: a positive bite test meets the AAE definition ('painful response to biting'), and the B line and the cited fact EN-14 both admit it. 'Best explains why it hurts' saves the key, but a student who knows the terms well could argue for B. The B line also says 'on biting and on release', but the box reports release pain only in the chief complaint, not on the bite test.",
+        "suggestion": "Replace B with a distractor the findings clearly rule out, e.g. 'Symptomatic irreversible pulpitis' (cold response normal, no spontaneous or lingering pain). Alternatively, add 'pain on releasing the bite stick' to the bite-test finding so the B line matches the box."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stems of R07 ('whether tooth 14 has a crack'), R08 and R09 name the crack. If the Cases set lets a student read ahead or go back, R06 can be answered from them.",
+        "suggestion": "Make sure the Cases set locks each answer before showing the next stem (progressive disclosure), or reword R07's stem to 'Which added examination would best help confirm the diagnosis at tooth 14?'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The A line (CBCT misses fine cracks; metal degrades the image) is supported only by EN-46, a review of vertical root fractures, not of coronal cracks.",
+        "suggestion": "Cite a source on crack detection with CBCT (e.g. the AAE/AAOMR CBCT position statement), or soften the line to 'CBCT is unreliable for fine cracks'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "With a large MOD amalgam in place, transillumination is limited. The definitive look is usually after the old restoration is removed (with magnification and dye), and the explanation doesn't say so.",
+        "suggestion": "Add one clause to the explanation: 'removing the old amalgam and inspecting the cavity floor and walls the same way confirms it'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK6 (body defenses) fits poorly for a test that relies on light transmission.",
+        "suggestion": "Consider FK3 (physics and chemistry of technologies and materials)."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key (C) is the only option that repeats the stem's word 'crack' ('by the crack'), and the only one that names a location next to it.",
+        "suggestion": "Drop 'by the crack' from C ('An isolated deep, narrow probing depth on the palatal surface'), or give another option a link to the crack (e.g. A: 'A crack line that now stains with dye')."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Linking a sign to a split tooth is recall and application, so cognitive level 3 is generous. Mobile, separable segments are the defining sign of a split, and neither the explanation nor the options mention them.",
+        "suggestion": "Consider cognitive level 2. Add to the explanation that movable segments confirm a split tooth."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Many sources (AAE on cracked teeth) favor a full crown for a cracked, root-filled molar. The only crown option (A) is tied to a 6-month delay, so the item tests timing more than the choice of restoration. The key's 'placed without delay' also echoes A's flaw.",
+        "suggestion": "Say in the explanation that a crown placed promptly would be equally right and that the error in A is the delay. Optionally word B as 'Cuspal coverage (an onlay or a crown) placed as soon as possible'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation names clenching as a reason for coverage but never mentions protecting the restored tooth with a night guard.",
+        "suggestion": "Add 'and an occlusal guard for her clenching' to the explanation."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK1 fits poorly for choosing a restoration by its biomechanics.",
+        "suggestion": "Consider FK3."
+      }
+    ]
+  }
+]
