@@ -377,6 +377,13 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   and 3 unverified (`EN-37`, a duplicate of `EN-8`, `EN-89` and `MG-3`), with a re-check of every rewrite
   (`docs/boards/verify/facts-r2/README.md` on the branch). The AAE's 2019 Executive Summary became a source of its own,
   `aae-treatment-standards-summary-2019`. What is still missing is the next line.
+- [ ] **Boards: the content will outgrow the build's size limit** (2026-12-09): `tools/build-boards.js` fails when
+  `hubs/boards/content/*.json` passes `SIZE_LIMIT` (3.5 MB raw, in `src/boards/config.js` on `claude/boards-hub`), a limit set
+  for the old single-file page (`BUILD_SPEC.md` 2.2 projected 2 to 3 MB at 1,200 items). At 175 items the content is 651 KB
+  (1.8 KB a question; about 88 KB of notes a unit), which projects to about 4.3 MB at 1,200, so the build would fail at about
+  unit 14. Gzipped it is about a quarter of that (questions 81 KB, notes 73 KB today). Decide before then: a limit on the
+  gzipped size, or questions split by unit (the engine loads `questions.json` whole). Sam's call if it changes what a phone
+  downloads.
 - [ ] **Boards: 2 fact records still need their sources** (2026-12-08, from #627): `EN-89` cites `endo-outcomes-cos-2025`
   (an aae.org page: save it as a PDF), `MG-3` cites `aap-mucogingival-2018` (Wiley). Optional: the AAE's full 2019
   Treatment Standards (`aae-retreatment-2019`) would let `EN-86` to `EN-88` lose `partial`. Sam saves them to the Drive
@@ -397,7 +404,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [x] **Boards: the T-06 brief's `--out` command** (2026-11-25, T-07, #562): `docs/boards/tasks/T-06.md` on `claude/boards-hub`
   still says `--out /tmp/boards-medcx/index.html`; since T-07, `--out` takes a folder (`--out /tmp/boards-medcx`, which gets
   `content/` and `game/`). Fix it in the next PR that touches that brief. Fixed with the INBDE-only change (#574).
-- [ ] **Boards: T-10 (case sets) is on `main`** (2026-11-30, #590): when `main` is next merged into `claude/boards-hub`,
+- [x] **Boards: T-10 (case sets) is on `main`** (2026-11-30, #590; done: #618 marked T-10 done on the branch, and since #622
+  the branch's smoke test walks boards' own published cases, with `checkCases()` passing in the build): when `main` is next merged into `claude/boards-hub`,
   mark T-10 done in `docs/boards/` there (its brief and `NEXT.md`); check that `tools/ci/smoke.js`'s Cases walk comes
   through that branch's merge whole (it picks the first hub with cases, else one with a lecture of three
   multiple-choice questions); and once a unit is published with cases, check that `node tools/build-boards.js` passes the
@@ -409,7 +417,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   Each keeps Review of Systems the same. They come to `main` with the boards merge, or sooner in their own PR. Either way,
   merge them by hand, not by taking one side. (#586, with T-08: merged by hand; `LIKELY_SKIP` and `lintBoards` stay on the
   boards branch, where `"hy": false` takes `LIKELY_SKIP`'s place at its next merge of `main`.)
-- [ ] **Boards: after T-09, on `claude/boards-hub`** (2026-11-30, #585): once `main` is merged into the branch,
+- [x] **Boards: after T-09, on `claude/boards-hub`** (2026-11-30, #585; done in #618: `home.when` is out, T-09 is marked done,
+  and the smoke test's "an exam with no date yet" check came through): once `main` is merged into the branch,
   `hubs/boards/index.html`'s `home.when` ("About August 2028 · dates aren't announced yet") repeats what Home's card now
   says under the note ("Dates aren't announced yet"): drop it, or say something else there. Mark T-09 done in
   `docs/boards/NEXT.md`. The smoke test's new "an exam with no date yet" check takes `firstHub` on `main` since #586, as T-07's
@@ -424,7 +433,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   and `select sh_retention_run()->'counts'->>'answers_folded'` (0: boards isn't on the site). Then, in that PR: append it to
   `supabase/schema.sql`, take it off `supabase/pending-migrations.txt`, and tick package 3's box in
   [the plan for years](2026-11-22-sustainable-for-years.md) and its box in [the engine task](2026-11-22-boards-onto-the-engine.md).
-- [ ] **Boards: after T-13, on `claude/boards-hub`** (2026-11-30, #593): mark T-13 done in `docs/boards/NEXT.md`, with
+- [x] **Boards: after T-13, on `claude/boards-hub`** (2026-11-30, #593; done in #618: `docs/boards/tasks/T-13.md` and `NEXT.md`
+  say done, with the one change): mark T-13 done in `docs/boards/NEXT.md`, with
   its one change from `docs/boards/tasks/T-13.md`: the answer save reads `item_state` and doesn't write it on every answer
   (the nightly fold writes it; [game-server](../reference/game-server.md)). Nothing in the branch's files needs to change
   for it: `rolling_hubs` already lists `boards`.

@@ -52,7 +52,7 @@ engine reach it without a second copy.
       question 1).
 - [x] T-08 on `main`: the reading levels' names, High yield off, Practice this section, with T-07's shared-tool changes
       (2026-11-30, #586).
-- [ ] T-08's boards side, at the next merge of `main` into `claude/boards-hub`: `notes.levels` (`{ plain: "Core", full:
+- [x] T-08's boards side, at the next merge of `main` into `claude/boards-hub` (done in #618, 2026-12-05): `notes.levels` (`{ plain: "Core", full:
       "Deep dive" }`) in `hubs/boards/index.html`, `"hy": false` in the converter's `core.json`, `LIKELY_SKIP` out of
       `tools/ci/smoke.js`, the old `data-practice` buttons out of the converted notes, and the brief
       `docs/boards/tasks/T-08.md` marked done ([the hub note](../hubs/boards.md)).
