@@ -10,10 +10,15 @@ status: building
 A hub for the INBDE licensure exam (roughly August 2028; INBDE only since 2026-11-26, Sam: "Lets do inbde only"): notes, a large question bank written for this site,
 and a game built around the questions (Chairside). It is being built on its own branch, `claude/boards-hub`, in draft
 PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Last worked on
-2026-11-30 (T-09 and T-10 on `main`: the exam card without dates, and case sets).
+2026-12-09 (T-21: endo's and anes' facts, notes and blueprints, #631 and #632; endo's items at work).
 
 ## Before you work on it
 
+- **How a boards session runs** (Sam, 2026-12-09, [decisions](../decisions.md)): default effort, one boards session at a time,
+  a small main context with helper agents drafting and fixing, and the session merges its own PR into `claude/boards-hub`.
+  The rules are in `docs/boards/NEXT.md` on the branch ("How a boards session runs"), now a short handoff; what each session
+  did is in `docs/boards/HISTORY.md` there. Pharm, medcx and perio are taught (175 checked questions); endo and anes have
+  their notes and blueprints.
 - **The audit of 2026-12-05 and Sam's answers** ([the task](../tasks/2026-12-05-boards-audit.md), [decisions](../decisions.md)):
   Sam: "launch all at once. yes to all other recomendations", then "launch all 19 at once with chairside". So **the hub
   goes live once, with all 19 units and Chairside** (about 1,200 checked questions; T-12's daily plan and T-14's exam
