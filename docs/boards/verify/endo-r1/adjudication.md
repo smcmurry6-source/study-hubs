@@ -18,7 +18,9 @@ levels beyond EN-107 for 0164), the fix took another route, noted below.
 
 **Case sets lock each answer** (`widget/case-sets.js`: "Your answer is kept. You can't come back to it."), so a later
 stem that takes an earlier answer as given (0109 after 0108, 0125 after 0124) gives nothing away: the earlier item is
-already answered. Only earlier text that reveals a later key matters, and none does after these fixes.
+already answered. Only earlier text that reveals a later key matters, and none does after these fixes. (Corrected in
+[stage 4b](../endo-r2/adjudication.md): the bank also shows each case item on its own card in its other sets, in any
+order, so a later stem that names an earlier key is a leak there; round 2 fixed the ones it found.)
 
 | Item | Readers | Flag (worst, merged over the readers) | Fix |
 |---|---|---|---|
