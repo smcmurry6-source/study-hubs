@@ -1,0 +1,156 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is straight recall (which irrigant removes the smear layer), but it is tagged cognitive level 2.",
+        "suggestion": "Retag it as cognitive level 1, or turn it into an application item, e.g. a canal about to be obturated with a sealer that needs open tubules, and ask what the final irrigation sequence should be."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says EDTA 'removes the inorganic debris and smear layer' as if EDTA removes the whole smear layer. The smear layer has organic and inorganic parts, and complete removal usually means EDTA alternated with or followed by sodium hypochlorite. The cited record also says EDTA should not be the final irrigant.",
+        "suggestion": "Write: 'EDTA chelates calcium and removes the inorganic part of the smear layer; it is usually alternated with or followed by sodium hypochlorite.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Three options define a kind of 'success' and only C defines 'survival', so a test-wise student can pick the odd category without knowing any definition.",
+        "suggestion": "Make the categories even, e.g. two survival options and two success options: 'Tooth survival: the tooth is retained with no further intervention, whatever its disease status' as a true distractor next to the keyed false survival statement, replacing B or D."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The printed quotes cover only the survival definition and the strict radiographic criteria. Nothing quoted supports option A (clinical success) or option B (loose criteria), though the claim restates them.",
+        "suggestion": "Add the Table 1 quotes for clinical success and for the loose radiographic criteria to EN-110."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Matching a term to its definition is recall, but the item is tagged cognitive level 2.",
+        "suggestion": "Retag it as cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Common sense answers this with no endodontic knowledge. The stem asks how to avoid 'forcing' irrigant, and all three distractors describe forcing it: B 'wedged', C 'firm, steady pressure', D 'bound snugly'. B and D say the same thing (a needle binding in the canal), so one rule eliminates both. A is the only gentle-sounding option, and the only one that says 'short of working length'.",
+        "suggestion": "Replace two distractors with plausible techniques that are wrong for a reason you have to know, e.g. 'An open-ended needle placed to full working length, moved up and down' or 'A side-vented needle held 1 mm short of working length with brisk delivery'. Don't use negative-pressure irrigation, which really does lower extrusion risk. Keep only one binding-needle option."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is recall of a prevention rule, tagged cognitive level 2.",
+        "suggestion": "Retag it as cognitive level 1, or add a clinical scenario such as an open apex or a large periapical lesion."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "In this EXCEPT item, A is the only option with a remedy built in ('bypassed, with the canal then fully treated'), so it reads as the good outcome. The three distractors read as plain complications.",
+        "suggestion": "Give one distractor a remedy that still leaves a poorer outcome, e.g. replace C with 'A mid-root perforation that was sealed at the same visit'. The cited record says any perforation significantly lowers success, especially coronal or mid-root."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is the only option repaired 'months later' (the other three say 'repaired at once'), and it is also large, so it is worst on two features anyone would guess are bad. Students can answer without knowing the one fact that takes real knowledge: which perforation level is worst. The coronal level, which the memory cue calls the worst, isn't among the options.",
+        "suggestion": "Hold size and timing constant and test level, e.g. 'Each perforation below is small and was repaired at the same visit. Which carries the poorest prognosis?' with options at the coronal third near the crestal bone (key), the mid-root, the apical third, and a lateral canal in the apical third. Or build real trade-offs, where no option is worst on every factor."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged cognitive level 3, but as written it ranks options on intuitive factors, which is level 2 at most.",
+        "suggestion": "Retag it as level 2, unless it is rebuilt as a case that needs judgment."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B hinges on the weak modal 'can'. In a patient allergic to sodium hypochlorite, chlorhexidine really is used as the alternative main irrigant, so 'can replace' is literally true in some cases. The key still works because A, C and D are plainly true. But the why line and the memory cue teach 'it cannot stand in for hypochlorite' as an absolute.",
+        "suggestion": "Make B unambiguously false, e.g. 'Chlorhexidine is an equal substitute for sodium hypochlorite because it also dissolves pulp tissue'. Add to the explanation: 'except when the patient is allergic to hypochlorite'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-76 says the NaOCl-CHX precipitate contains para-chloroaniline, which the literature disputes. The item says only 'a precipitate' and 'a brown precipitate', which is safe.",
+        "suggestion": "Leave the item as it is. Don't add para-chloroaniline to the item or its explanation without a qualifier."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The retreatment was only 4 months ago. A periapical lesion is normally judged healed or not at 1 year or later, so a careful student could argue that it is too soon to call the retreatment a failure and the right step is to watch and recall. No option offers that, and the explanation never addresses the short follow-up. The chief complaint's '(1 year)' also fits awkwardly with a retreatment 4 months ago.",
+        "suggestion": "Move the retreatment to 12-14 months ago and the first treatment to about 2.5 years ago. State that the radiolucency is unchanged in size since the retreatment, and set the chief complaint's duration to match."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Crown intact' could mean the natural crown or a full-coverage crown. A molar 18 months after root canal treatment should have cuspal coverage, and whether coronal leakage has been ruled out matters to the reasoning.",
+        "suggestion": "Write 'Tooth 14: full-coverage crown with sealed margins; no recurrent caries'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Under the AAE's Treatment Standards summary' names a document in the stem. That is unusual for the INBDE, and together with the key's 'endodontic specialist' it hints at the answer.",
+        "suggestion": "Ask 'Which is the most appropriate next step?' and keep the AAE source in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The absolute words are only in distractors: A 'exactly', and D 'no radiograph is needed at any stage'. B and C are direct opposites (the radiograph is reliable vs. the apex locator is better). A test-wise student drops A and D, then chooses between the opposite pair.",
+        "suggestion": "Replace D with a plausible, non-absolute distractor, e.g. 'Tactile feel of the file binding locates the apical constriction more reliably than an apex locator'. Drop 'exactly' from A ('Canal preparation should end at the radiographic apex')."
+      }
+    ]
+  }
+]
