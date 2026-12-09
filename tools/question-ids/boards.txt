@@ -80,6 +80,15 @@ b-perio-0138 retired
 b-perio-0153 retired
 b-perio-0104 retired
 b-perio-0118 retired
+# Dropped in stage 4b before they shipped (T-21 part B, docs/boards/verify/endo-r3/): failed a second check after one fix round.
+b-endo-0109 retired
+b-endo-0115 retired
+b-endo-0130 retired
+b-endo-0134 retired
+# Dropped in stage 4b round 3 (T-21 part B, docs/boards/verify/endo-r4/): fixed, then flagged again.
+b-endo-0131 retired
+# Dropped in stage 4b round 4 (T-21 part B, docs/boards/verify/endo-r5/): fixed in stage 5, then flagged again.
+b-endo-0135 retired
 b-medcx-0101
 b-medcx-0104
 b-medcx-0105
@@ -195,3 +204,69 @@ b-perio-0160
 b-perio-0001
 b-perio-0002
 b-perio-0003
+b-endo-0101
+b-endo-0102
+b-endo-0103
+b-endo-0104
+b-endo-0105
+b-endo-0106
+b-endo-0107
+b-endo-0108
+b-endo-0110
+b-endo-0111
+b-endo-0112
+b-endo-0113
+b-endo-0114
+b-endo-0116
+b-endo-0117
+b-endo-0118
+b-endo-0119
+b-endo-0120
+b-endo-0121
+b-endo-0122
+b-endo-0123
+b-endo-0124
+b-endo-0125
+b-endo-0126
+b-endo-0127
+b-endo-0128
+b-endo-0129
+b-endo-0132
+b-endo-0133
+b-endo-0136
+b-endo-0137
+b-endo-0138
+b-endo-0139
+b-endo-0140
+b-endo-0141
+b-endo-0142
+b-endo-0143
+b-endo-0144
+b-endo-0145
+b-endo-0146
+b-endo-0001
+b-endo-0147
+b-endo-0148
+b-endo-0149
+b-endo-0150
+b-endo-0151
+b-endo-0152
+b-endo-0153
+b-endo-0154
+b-endo-0155
+b-endo-0156
+b-endo-0157
+b-endo-0158
+b-endo-0159
+b-endo-0160
+b-endo-0161
+b-endo-0162
+b-endo-0163
+b-endo-0164
+b-endo-0165
+b-endo-0166
+b-endo-0167
+b-endo-0168
+b-endo-0169
+b-endo-0170
+b-endo-0171

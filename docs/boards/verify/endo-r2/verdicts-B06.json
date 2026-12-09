@@ -1,0 +1,92 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Convergence cue: the options vary three attributes (loose/bound, short/at working length, gentle/firm), and each distractor differs from the key in exactly one. A shares two features with every other option and is the intersection of the majority value on each attribute, so a test-wise student picks A without knowing anything about hypochlorite extrusion.",
+        "suggestion": "Rebuild the options so the key is not the intersection of the majority values: make each distractor differ from the key in two attributes (e.g. B: needle bound at working length, gentle pressure; C: loose needle at working length, firm pressure; D: needle bound short of working length, firm pressure), or bring in other real variables (open-ended vs side-vented needle, passive placement and back-and-forth movement, 1-2 mm short) so no option is the mode on every dimension."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The verbatim quotes ('periapical tissue damage'; 'NaOCl can dissolve organic components and eliminate bacteria') do not support the keyed technique. The loose needle, gentle pressure and about 2 mm short appear only in the record's conditions note, not in a quoted line.",
+        "suggestion": "Cite the consensus statement's sentence on the loose-fitting needle, gentle pressure and placement about 2 mm short of working length as the supporting quote."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is a straight recall of the safe irrigation technique, with no case to apply it to; cognitive level 2 overstates it.",
+        "suggestion": "Tag it cognitive level 1, or frame it as a short clinical scenario if level 2 is wanted."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem anchors the item to a document ('Under the AAE's Treatment Standards summary'). Board items ask for the best management, not what a particular summary says, and students won't know which 'summary' is meant.",
+        "suggestion": "Use 'Which is the most appropriate next step?' and keep the AAE source in the explanation."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A periapical lesion that is 'unchanged in size' 14 months after retreatment can be read as uncertain healing that may be monitored for up to 4 years (ESE criteria). The mild tenderness to percussion and the uncorrected short MB filling do make it persistent disease, but the box leans on one soft sign for that.",
+        "suggestion": "Make the persistent disease explicit, e.g. 'persistent tenderness to percussion and biting since the retreatment', or 'the radiolucency is slightly larger than at the retreatment'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation's wording 'it prefers referral to extraction' is awkward and can be misread. The chief complaint's '(2 years)' doesn't line up cleanly with a root canal 2.5 years ago and a retreatment 14 months ago.",
+        "suggestion": "Write 'it prefers referral over extraction', and either drop the duration or make it match the timeline (e.g. 'since the root canal')."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "Option D ('An adhesively luted post reinforces the root') is the source review's sentence ('even adhesively luted posts do not reinforce the root') turned negative, and 'adhesively luted' is the source's British phrasing.",
+        "suggestion": "Reword it in plain American usage, e.g. 'A post bonded with resin cement strengthens the root.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Comparing four described cavities against a single rule (lost marginal ridges) is application, closer to cognitive level 2 than 3.",
+        "suggestion": "Consider cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Convergence cue: the options vary level (mid-root, coronal, apical, apical) and size (small, small, small, large). C is the only option that combines the majority size (small, in three options) with the repeated level (apical, in two options), so it shares the most features with the others. A test-wise student can find it without knowing how level affects perforation prognosis. 'Small is better' is also guessable on common sense.",
+        "suggestion": "Hold size and timing constant (all small, all repaired at once) and vary only the level, e.g. A: at the level of the crestal bone; B: in the furcation; C: mid-root; D: in the apical third. Or make each distractor differ from the key in more than one attribute, so the key is no longer the intersection of the majority values."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Coronal third' is loose. In the Fuss and Trope classification, a perforation coronal to the crestal bone and epithelial attachment has a good prognosis, while one at the crestal level has the poorest. A student who learned that scheme could defend B if 'coronal' is read as above the crest.",
+        "suggestion": "Name the critical zone: 'a small perforation at the level of the crestal bone' (or 'near the furcation'), and make the why line say that perforations near the crest have the poorest prognosis."
+      }
+    ]
+  }
+]

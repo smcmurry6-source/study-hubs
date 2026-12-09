@@ -1,0 +1,127 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B, C and D each add a step that is plainly harmful (air-drying, scrubbing) or plainly extra (extraoral root canal filling), so A is the only option that leaves the root alone; a student can pick it without knowing the 60-minute dry-time line or the storage-medium logic. Difficulty 1 already reflects this.",
+        "suggestion": "Optional: make one distractor a closer miss, e.g. 'Soak it in saline for 20 minutes to rehydrate the PDL, then replant it' or 'Store it in the milk and refer for replantation tomorrow', so the item tests timing as well as handling."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The IADT 2020 rinses the root with a stream of saline only if it is contaminated; option A and the explanation present rinsing as routine. Harmless, but slightly off the guideline's wording.",
+        "suggestion": "In A or the explanation: 'rinse it gently with a stream of saline if it is contaminated, and replant it.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option C says 3 months is 'the first radiographic recall'. That is false: the IADT 2020 avulsion schedule takes a clinical and radiographic exam at 2 weeks (splint removal), 4 weeks, 3 months, 6 months, 1 year and then yearly. The why line for C only says 3 months is past the window, so the false follow-up fact is never corrected and a student can take it away as true.",
+        "suggestion": "Drop the clause ('About 3 months after replantation') or make it true ('At the 3-month recall'), or add to C's why line: 'the IADT's first clinical and radiographic follow-up is at 2 weeks, not 3 months.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key repeats R02's keyed number ('2 weeks'), and R04's stem names 'the 2-week visit'. A test-wise student who remembers R02 or reads ahead can pick B from the number alone.",
+        "suggestion": "Change R04's stem to 'At the 4-week visit' (a real IADT follow-up point) so the case set does not cue the 2-week answers."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'At the 2-week visit' in this stem hints at the 2-week answers of R02 (splint) and R03 (start root canal treatment) if students can see later items in the case set.",
+        "suggestion": "Use 'At the 4-week visit'; a loss of response is just as common there and the reasoning does not change."
+      },
+      {
+        "check": "key",
+        "severity": "low",
+        "detail": "The key states the loss is 'temporary', which cannot be known at 2 weeks. The IADT and EN-82 say only that a lack of response is not conclusive for necrosis. Some trauma texts read a change from a positive to a negative response as a warning sign, so stating it as temporary overstates the evidence. B is still clearly the best answer.",
+        "suggestion": "Reword B as 'Not conclusive for necrosis on its own; retest at each follow-up', or keep it and add to the explanation that a later change from positive to negative is watched for other signs."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says 'A lack of response is not one of them on its own', which reads as if a negative test is not a sign of necrosis at all. Most sources, the IADT included, count it as one finding that adds to others but is not enough alone.",
+        "suggestion": "'A lack of response can add to the picture, but on its own it is not enough, since a recently injured or calcifying tooth can stop responding while its pulp stays vital.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The box says the facial swelling is firm, which clinicians read as cellulitis rather than a fluctuant abscess. A student may wonder whether 'acute apical abscess' still fits. It does, since the AAE apical categories have no separate cellulitis diagnosis, but the explanation doesn't say so.",
+        "suggestion": "Add one clause: 'A firm, spreading swelling is still classed as an acute apical abscess in the AAE terms; the firmness matters for management (R07).'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The ADA 2019 guideline's 'definitive, conservative dental treatment' includes pulpectomy, incision and drainage, or extraction. Tooth 19 has been broken for months and its restorability isn't given, so the explanation's canal-only framing is slightly narrow. This does not change the key, since no option offers extraction.",
+        "suggestion": "Add 'or extraction if the tooth cannot be restored' to the explanation's description of source control."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why line is right per the ADA 2019 guideline. It could also note that cephalexin's side chain is close to amoxicillin's, which is a second, current reason to avoid it after an amoxicillin reaction.",
+        "suggestion": "Optional: add 'and its side chain is close to amoxicillin's' to B's why line."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item asks the student to recognize a complication from new findings, which is a diagnosis or follow-up task, not treatment, yet it is tagged 'phase tx'. Cognitive level 3 and difficulty 2 also seem high, since C is the only option with several severe signs.",
+        "suggestion": "Tag phase dx (or fu); consider difficulty 1."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option that combines several alarming findings, and it is the most dramatic, so a test-wise student picks it by severity alone.",
+        "suggestion": "Optional: make D a closer miss with more than one sign, e.g. 'A temperature of 39.2 °C (102.6 °F), chills and a pulse of 118', so the student has to know which signs point to deep spread."
+      }
+    ]
+  }
+]

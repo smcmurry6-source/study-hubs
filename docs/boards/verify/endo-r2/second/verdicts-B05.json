@@ -1,0 +1,157 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem gives the chronic apical abscess definition almost word for word ('drains now and then, with little discomfort'), so the apical half needs only recognition of the definition, not interpretation of findings.",
+        "suggestion": "Describe findings instead of the definition, e.g. 'a small gingival opening that the patient says leaks a bad taste every few weeks; mild tenderness to percussion'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Options B and D both concern tissue dissolution, and D states plainly that sodium hypochlorite dissolves organic tissue; B is the only comparative claim ('as well as sodium hypochlorite does'), which nudges a test-wise student toward it.",
+        "suggestion": "Make B a stand-alone claim, e.g. 'Chlorhexidine dissolves necrotic pulp tissue', or swap D for a different true statement (e.g. about EDTA and the smear layer)."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue 'dissolves nothing' is broader than the source ('has no tissue-dissolving ability').",
+        "suggestion": "Reword to 'Chlorhexidine kills bacteria but dissolves no tissue'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint is a request, not a symptom, so its duration '(1 week)' attaches to nothing. The box also never says what brought her in (pain? the percussion finding?).",
+        "suggestion": "Use a symptom with a duration, e.g. '\"My lower left tooth aches when I bite. Just pull it and give me an implant; root canals never last.\" (1 week)'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'judged restorable' states the guideline's condition outright, and B and C are both extraction answers, so a student can drop them as a pair. The item is easy (difficulty 1 is tagged), but the box is close to listing only what the key needs.",
+        "suggestion": "Keep the restorability evidence (sound tooth structure, probing 2-3 mm, adequate ferrule) and drop the words 'judged restorable', or make one distractor non-extraction (e.g. 'Pulp capping and observation')."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The absolute word 'every' appears in distractors A ('for every molar') and D ('for every case') but not in the key. A test-wise student drops both, leaving B against an obviously weak panoramic option (C). The item can be answered without knowing the ESE/AAE-AAOMR imaging guidance.",
+        "suggestion": "Remove the absolutes: A 'Periapical radiography plus a small-field CBCT of the molar'; D 'A small-field CBCT as the first image'. Or make C more plausible (e.g. 'Two periapical radiographs at different angles and a bitewing; no further imaging')."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is straight recall of a guideline statement, which is cognitive level 1, not 2.",
+        "suggestion": "Tag cognitive level 1, or turn it into an application item: give a case where the periapical is equivocal and ask for the next step."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D also tests control teeth first. Some texts accept an opposing tooth as a control, so the why line ('Opposing teeth are not the baseline') is stronger than the evidence. C is still clearly best because it matches the AAE wording.",
+        "suggestion": "Reword the why line for D: 'Controls are tested first, but the best baseline is the same tooth type: the adjacent and contralateral teeth, not the opposing arch.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Once the box states the exposure, indirect capping is ruled out, and 'most conservative' among the other three is simple ordering. It is level 2 reasoning, not cognitive level 3 / difficulty 3.",
+        "suggestion": "Tag cognitive level 2, difficulty 2."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'the bleeding stops with gentle pressure' gives no time or method, and hemostasis is what qualifies the pulp for vital pulp treatment.",
+        "suggestion": "Say 'bleeding stops within a few minutes under a cotton pellet moistened with sodium hypochlorite'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for C calls tooth 14 'necrotic', but the box gives only negative cold/EPT. R10 in this batch teaches that negative tests alone do not establish necrosis. Here the radiolucency and the deep restoration do support it, but the wording should say so.",
+        "suggestion": "Write 'a nonresponsive tooth with a periapical lesion (likely necrotic)' in the why line for C and in the explanation."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint says 'for weeks' and the duration says '(2 months)', which is redundant.",
+        "suggestion": "Drop 'for weeks' from the quote."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "This is a cross-item cue, not a case set: R02's explanation ('it does not replace sodium hypochlorite and EDTA') and R09's why lines both pair EDTA with smear-layer removal. A student who sees R02's feedback first gets R09 for free.",
+        "suggestion": "Drop 'and EDTA' from R02's explanation, or keep the two items out of the same session or set."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation says 'one negative test does not establish necrosis', but the box reports no response to both cold and EPT, which is two tests. A student may conclude that a second negative test would establish necrosis, and here it has already been done. The why line for B and the memory cue ('a negative test alone') are closer but still singular.",
+        "suggestion": "Rewrite as: 'A calcified canal often fails to respond to both cold and EPT while the pulp is still vital, so negative sensibility tests alone, without symptoms or radiographic signs, do not establish necrosis.' Match the why line for B to it."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for A says CBCT is 'kept for when the diagnosis is in doubt', but the pulp status here is arguably in doubt. The real reason is that the apical tissues are normal and a CBCT would not change management.",
+        "suggestion": "Reword to: 'The periapical radiograph shows normal apical tissues and nothing calls for treatment, so a CBCT would add radiation without changing management.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem asks for management but the item is tagged phase dx.",
+        "suggestion": "Tag phase plan (or tx)."
+      }
+    ]
+  }
+]

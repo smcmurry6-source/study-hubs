@@ -62,20 +62,24 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
-**For T-21 part B (endo items):**
-- The blueprint's `note` says how to read it: a concept's `siblings` count all its items, case uses included; `cog` is
-  for its standalone items, a case row's `cog` for that item; `neg` (on a concept) and `fmt` (on a case row) plan the
-  negatives. The count check's QUOTA line reads the sections as planned.
-- Key nothing on EN-37 or EN-89 (`unverified`); EN-2, EN-28, EN-70, EN-86 to EN-88 and EN-93 only within their
-  `conditions`; EN-16 is a `proposal`. AB-3 and AB-5 need "ADA" in the stem (`stem_names`); EN-109 needs "Ng".
-- Stage 4b's lessons, planned around: the cases keep the answer out of the box (c-endo-0001 gives the cold and
-  percussion findings, not the diagnosis; c-endo-0005's CBCT names an unfilled canal but not "MB2" or the treatment;
-  c-endo-0006 says only that the tooth was in milk 40 minutes); the antibiotic items need three options that are each
-  plausibly "cautious", not one cautious key among "prescribe" options; avoid a hedge ("may", "case by case") only in
-  the key, since several new records (EN-100, EN-101, EN-105, EN-113, EN-115) are suggestions, and key them as what
-  the guideline suggests, naming the ESE.
-- c-endo-0007 has 3 items, all on one concept (trigeminal neuralgia): its siblings are 3; write them as three distinct
-  decisions (what it is, why the anesthetic misled, the next step), or the second will look like the first.
+**For endo to reach its 72 (`BUILD_SPEC.md` 3.1),** from T-21 part B's stage 4b (#635: 66 checked items, 29 in 7 cases):
+- **Write again, new ids from `b-endo-0172`, the six dropped concepts** (blueprint concept: the dropped item):
+  no-antibiotics-for-pulpitis (0109, case 2, the review-visit EXCEPT item), cracked-tooth-diagnosis (0115, case 4's first
+  item), trigeminal-neuralgia-mimic (0130, the anesthetic relief, and 0131, the next step: case 7), pulpotomy-hemostasis
+  (0134, case 8), vpt-terms-and-material (0135, case 8). The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short
+  by exactly these. The flags (`verify/endo-r3/` to `endo-r5/`): 0109 and 0134 needed a stem fact that gave away an earlier
+  key; later stems in case 4 named 0115's key; 0130's and 0131's distractors gave themselves away (all "dental", or each
+  carrying a faulty reason); 0135's why lines leaned on the material comparison EN-57 rules out, so it needs a verified fact
+  on why resin, glass ionomer and calcium hydroxide don't go over a vital pulp first.
+- **c-endo-0007 is out:** stage 4b left it one item, so b-endo-0129 is a standalone with its box as `pbox` (MISSING-CASE in
+  the count check). The case never shipped: rebuild it under that id with three distinct decisions (what it is, why the
+  anesthetic misled, the next step) and move 0129 back in (a changed item: one more fresh check).
+- **Cases now:** c-endo-0002 has 4 items, c-endo-0004 3 and c-endo-0008 3. c-endo-0005's box has no CBCT line since stage
+  4b (it answered 0121); the blueprint row still has it.
+- **The extra refs** the count check lists (43 lines, in #635) are facts an item's explanation or why lines lean on
+  beyond its blueprint row; add them to the blueprint rows or leave them.
+- Still: key nothing on EN-37 or EN-89; EN-2, EN-28, EN-70, EN-86 to EN-88 and EN-93 only within their `conditions`; EN-16
+  is a `proposal`; AB-3 and AB-5 need "ADA" in the stem, EN-109 "Ng". Negatives are 10 of 66 (15.2%), level 3 27.3%.
 
 **For T-21 part B (anes items):**
 - Ids: b-anes-0101 on and c-anes-0001 to 0003; `b-anes-0001` to `0003` are the benchmark's (two on `la-max-dose-calc`,
@@ -140,7 +144,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
 2. **T-18, T-19 and T-20 are done** (pharm #624, perio #629, medcx #622: above): pharm, perio and medcx are `taught`
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo's
-   and anes' part A are done (#631, #632, 2026-12-08); endo's part B is at work; **anes' part B is next**. Opath and rad
+   and anes' part A are done (#631, #632, 2026-12-08), and endo's part B (#635, 2026-12-09); **anes' part B is next**. Opath and rad
    wait for the image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
    is in), then **Chairside**: T-16 (with #95 and #101) and T-17.

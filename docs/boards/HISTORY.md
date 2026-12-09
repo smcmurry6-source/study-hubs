@@ -3,6 +3,15 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-09 (#635, T-21 part B, endo):** endo is `taught`: 66 checked items (37 standalone, 29 in 7 cases), cog
+6/42/18 (level 3 27.3%, level 1 9.1%), 10 negatives (15.2%), key positions 16/16/15/17. That is 65 new items
+(`b-endo-0101` to `0171`) and the benchmark item `b-endo-0001`, moved in under `symptomatic-apical-periodontitis-dx` with
+its own checked record. Stage 4 on all 71 drafted items (two readers on the high-risk ones), stage 5, and stage 4b in four
+rounds of two fresh readers each (`verify/endo-r1` to `endo-r5`, each with its `adjudication.md`). Six items failed again
+after their one fix and were dropped, their ids retired: `b-endo-0109`, `0115`, `0130`, `0131`, `0134`, `0135`. That
+left c-endo-0007 with one item, so `b-endo-0129` became a standalone with the case's box. `NEXT.md` has what endo needs
+to reach 72.
+
 **Done 2026-12-06 (facts round 2, `claude/boards-facts-r2`):** the 52 records round 1 left `unverified` or `partial`
 (the endo records citing aae.org, LA-29 to LA-31, LA-37, LA-40, PI-7 to PI-10 and MG-3 to MG-5) were read against the PDFs
 Sam saved to Drive ("Boards" › "Hubs"), with the quote check, a verifier pass and a re-check of every rewrite

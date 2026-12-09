@@ -1,0 +1,99 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The shared box uses the abbreviation 'EPT' ('no response to cold or EPT') without ever spelling it out; R08 spells out 'electric pulp test' for the other case.",
+        "suggestion": "In the box write 'no response to cold or the electric pulp test (EPT)' the first time, then EPT after that."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The why line for D and the explanation say only that fascial-space spread 'calls for an antibiotic with treatment' or 'urgent treatment'. Spread from a maxillary central incisor into a fascial space (the canine or infraorbital space, which drains toward the cavernous sinus) is a progressing infection. It needs same-day drainage and referral to an oral surgeon or the emergency department if it is spreading fast or threatens the eye or airway. AB-4 itself says rapidly spreading swelling or airway risk goes to urgent care or the ED. As written, the item teaches that the general dentist just adds an antibiotic.",
+        "suggestion": "Rewrite D's why as: 'Spread into a fascial space is no longer localized: it calls for an antibiotic with same-day drainage, and for referral to an oral surgeon or the emergency department if it is spreading quickly or threatens the eye or airway.' Add the same clause to the explanation."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The ADA 2019 guideline covers the urgent visit (definitive care available or not, with or without systemic involvement). It does not cover a follow-up visit after definitive care. Tying a post-treatment return visit to 'the ADA's 2019 guideline' stretches its scope a little. The key still holds: the AAE guidance (EN-60) covers persistent tenderness after adequate local treatment.",
+        "suggestion": "Change the stem to 'Under current ADA and AAE guidance, each of the following findings at that visit would call for adding a systemic antibiotic EXCEPT one', or say 'signs of systemic involvement as the ADA's 2019 guideline defines them'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "This is the last item in a five-item case set, and its key (C, 'The necrotic pulp has no blood supply') prints R01's key, pulp necrosis. Its stem premise ('why an antibiotic alone would not have cleared the infection') also undercuts R03's tempting distractor D. This only matters if students can read ahead within the set, as they can on the INBDE.",
+        "suggestion": "Reword C without the diagnosis, e.g. 'The infected canal has no blood supply, so the drug cannot reach the bacteria inside it'. Consider 'She asks how well an antibiotic reaches an infection inside a tooth like hers' for the stem."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged 'phase dx', but the item asks why antibiotics fail and source control is needed, which is a treatment rationale.",
+        "suggestion": "Change phase to tx."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "In option D, 'which' has no clear antecedent: 'Pulp nerve fibers respond, which cannot tell an inflamed pulp from a healthy one' reads as if the fibers do the telling.",
+        "suggestion": "'The pulp's nerve fibers respond, but the response cannot tell an inflamed pulp from a healthy one.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A patient with symptomatic irreversible pulpitis who is kept awake by the pain would normally get an emergency pulpotomy or pulpectomy at the visit. The stem gives no reason that cannot happen today, so a careful student may balk at the premise. No option offers same-day treatment, so the key is not affected.",
+        "suggestion": "Give the reason, e.g. 'His dentist cannot treat the tooth today, and the endodontist's first opening is in 5 days.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]
