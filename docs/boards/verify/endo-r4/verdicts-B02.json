@@ -1,0 +1,103 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The key rests entirely on one European guideline's split (ESE S3: partial pulpotomy only for no or non-spontaneous pain). The US standard that the INBDE follows, the AAE 2021 VPT statement, lists partial and complete pulpotomy for irreversible pulpitis without that split, and there are trials of partial pulpotomy in mature molars with symptomatic irreversible pulpitis. Without the ESE label in the stem, C is as defensible as D. So the item tests recall of a foreign document's wording rather than a point US students will be judged on, and a student who reasons from the AAE statement is marked wrong on C. The explanation admits this ('the line drawn here is the ESE's').",
+        "suggestion": "Replace C with a distractor that neither guideline supports for this tooth. For example, 'A regenerative endodontic procedure' or 'Apexification': both are for immature teeth, and the box already says the roots are mature with closed apices. Then the key holds under both the ESE and the AAE. Or keep partial pulpotomy, but then the item must also be correct under the AAE statement, which it currently is not."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The verbatim ESE quotes printed under EN-100 do not contain the words 'spontaneous pain' or 'no pain / non-spontaneous pain'. The symptom split that decides B vs C vs D appears only in the record's claim, not in a quote.",
+        "suggestion": "Add the ESE sentence that names the 'pulpitis with spontaneous pain' condition to the fact record's quotes."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "The stem's 'suggest could be effective' mirrors the guideline's sentence ('we suggested either root canal treatment or full pulpotomy could be effective') and reads awkwardly.",
+        "suggestion": "Rephrase: 'Which vital pulp treatment does the ESE's 2023 S3 guideline support for this tooth?'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why lines for A, B and D, and the explanation, rest on the statement reporting calcium silicate cements 'ahead of' resin, glass ionomer and calcium hydroxide. EN-57's conditions say not to key a comparison between named materials, and no printed quote contains that comparison (the quotes cover only 'MTA is one of many tricalcium silicates' and the 85-100% range).",
+        "suggestion": "Reword the distractor whys so they do not need the comparison, e.g. 'not the material the statement names as contemporary for VPT; calcium silicate cements are'. Or add the quote that makes the comparison."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is choosing a pulp-capping material, which is FK3 (physics and chemistry of materials) first. It is tagged FK6 with FK3 secondary. The item is also mostly recall: cognitive level 1-2.",
+        "suggestion": "Tag FK3 (+FK6)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B stacks two errors (a post 'to reinforce' and a delayed crown), so it is easy to eliminate. Both B and D carry a delay, which leaves A as the only immediate option.",
+        "suggestion": "Make B a single error, e.g. 'A prefabricated post and composite core, then a crown as soon as practical', so only the post is wrong."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK1 fits poorly for choosing a restoration for a root-filled molar. FK3 (materials and technologies) fits better.",
+        "suggestion": "Tag FK3."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why and the explanation set burning mouth syndrome apart because it 'goes on for months'. But her pain has also gone on for 4 months. The real contrast is continuous burning versus seconds-long paroxysms set off by touch.",
+        "suggestion": "Reword: 'Burning mouth syndrome is a continuous burning of the tongue or other oral mucosa, not seconds-long attacks set off by touch.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A ('to see if the pain stops') and B ('since that is where the pain is felt') carry their own faulty reasoning in the option text, so a student can eliminate them without any content knowledge. That leaves C against D. C is then ruled out by the box's line 'no exposed root surfaces or cervical lesions'. The item tests very little.",
+        "suggestion": "Replace A and B with plausible but wrong dental steps without self-refuting reasons. For example: 'Root canal treatment of the upper right tooth most recently restored', 'Occlusal adjustment of the upper right teeth', or 'Replace the two new restorations with crowns'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Case-set leak: if R06's options can be seen before R05 is answered, D's 'evaluate for a nondental cause' tells the student that R05's answer is nondental (B or C).",
+        "suggestion": "Make sure the Cases view shows R06 only after R05 is answered, or word D as 'Stop dental treatment and refer for evaluation of the pain pattern'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Once R05 is answered, R06 is difficulty 1, not 2.",
+        "suggestion": "Set difficulty 1, or keep 2 after the distractors are strengthened."
+      }
+    ]
+  }
+]

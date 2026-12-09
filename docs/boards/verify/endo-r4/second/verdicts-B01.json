@@ -1,0 +1,127 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation ('the root canal treatment of a mature tooth follows replantation') and D's why line ('root canal treatment follows later') tell the student that root canal treatment is planned for tooth 8. That rules out R03's option D ('Only if follow-up shows necrosis') when the items are shown one at a time with feedback in the bank, outside the Cases set.",
+        "suggestion": "Drop the root canal clause from R01's explanation. Make D's why line read 'Extraoral root canal treatment is not done before replanting a tooth kept moist with a short dry time.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A ('Not until a periapical radiolucency appears') and D ('Only if follow-up shows necrosis') are two forms of the same wait-for-necrosis plan, since a radiolucency is a sign of necrosis. A test-wise student can drop both and choose between B and C.",
+        "suggestion": "Replace A with a distractor that differs in kind, for example 'At the time of replantation, before the splint is placed' or 'After the splint is removed, once the tooth is no longer mobile, at about 6 weeks'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for recalling one timing rule from a single finding in the box (closed apex).",
+        "suggestion": "Tag it cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The item is built so that tooth 9 loses a response it had at the first visit. A change from responsive to nonresponsive is itself a recognized warning sign, and the key ('temporary loss of response') stays best only if no other sign of necrosis is present (EN-118: two or more signs). The stem does not say whether there is discoloration, swelling or a sinus tract, or what the 2-week radiograph shows, so the facts the reasoning depends on are not stated.",
+        "suggestion": "Add to the stem: 'There is no discoloration, swelling or sinus tract, and the periapical radiograph is unchanged.'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D ('A normal pulp; no further testing is needed') is barely plausible for a tooth that has just stopped responding. A ('Irreversible pulpitis... begin treatment') is weak too, and it makes the same 'begin treatment' move as C. In practice the item comes down to B against C.",
+        "suggestion": "Replace D with a plausible wrong interpretation, for example 'Pulp canal obliteration has begun; no further testing is needed'. Alternatively, recast A as 'Pulp necrosis is likely; recheck in 1 week and start root canal treatment if there is still no response'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation sentence 'A lack of response is not one of them on its own' is muddled: it can be read as saying a negative test is not a sign at all. The sources only say a negative test alone is not conclusive (EN-82, EN-26).",
+        "suggestion": "Reword it: 'A lack of response alone is not conclusive, since a recently injured or calcifying tooth can stop responding while its pulp stays vital.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "After luxation injuries, discoloration and a periapical radiolucency can both be transient (transient apical breakdown). D is still clearly the best of the four, but the explanation presents the two signs as conclusive.",
+        "suggestion": "Optionally add 'especially when they persist or are joined by other signs' to D's why line."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A 'firm' facial swelling with fever reads clinically as cellulitis rather than a fluctuant abscess. Under the AAE diagnostic terms it is still an acute apical abscess, so the key holds, but a student may hesitate.",
+        "suggestion": "Optionally add one line to the explanation: 'In the AAE terms, a diffuse (cellulitic) swelling from a necrotic tooth is still an acute apical abscess.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "His temperature of 38.6 °C (101.5 °F) is above the 101 °F that Hupp's oral surgery referral criteria list, so a student taught those criteria may look for a referral. No option offers one, so B is still the single best answer, but the box and the teaching are slightly at odds.",
+        "suggestion": "Lower the fever to 38.2 °C (100.8 °F). That keeps systemic involvement and removes the referral question."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and D both give an antibiotic and put off source control, so a test-wise student can drop both and choose between B and C.",
+        "suggestion": "Replace D with a different wrong plan, for example 'Incise and drain the firm facial swelling extraorally today, with no antibiotic'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why line rests only on the guideline's wording. It leaves out the strongest reason cephalexin is a poor choice for him: it shares a side chain with amoxicillin, the drug that gave him hives.",
+        "suggestion": "Optionally add to B's why line: 'and cephalexin shares a side chain with amoxicillin, the drug he reacted to.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The key is the most alarming option, and the box's 'maximal opening 42 mm; swallowing and breathing normal' points toward it. Difficulty 2 is generous.",
+        "suggestion": "Tag it difficulty 1, or make D a closer competitor, for example 'Swelling now extending below the inferior border of the mandible, with a temperature of 39.2 °C'."
+      }
+    ]
+  }
+]

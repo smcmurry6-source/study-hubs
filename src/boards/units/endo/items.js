@@ -1,5 +1,6 @@
-// Endodontics and dental pain diagnosis (U8): 68 of the 72 items and the 8 cases of blueprint.json (T-21 part B; four failed
-// stage 4b and were dropped, their ids retired: docs/boards/verify/endo-r3), with the verified benchmark item that belongs to endo (docs/boards/bench/items.js; b-endo-0001 keeps its id and checked record). Keys
+// Endodontics and dental pain diagnosis (U8): 67 of the 72 items and 7 of the 8 cases of blueprint.json (T-21 part B; five failed
+// stage 4b and were dropped, their ids retired: docs/boards/verify/endo-r3 and endo-r4; c-endo-0007 kept one item, b-endo-0129,
+// now a standalone with the case's box), with the verified benchmark item that belongs to endo (docs/boards/bench/items.js; b-endo-0001 keeps its id and checked record). Keys
 // follow the AAE diagnostic terms, the ESE S3 guideline (2023), the IADT trauma guidelines (2020), the AAE antibiotic
 // guidance (2017) and the ADA's antibiotic (2019) and analgesic guidelines; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-09';
@@ -364,7 +365,7 @@ const items = [
   { ...BASE, id: 'b-endo-0126', case: 'c-endo-0006', phase: 'tx',
     stem: 'When should root canal treatment of tooth 8 begin?',
     choices: ['Only if follow-up shows necrosis, since the pulp may revascularize', 'Within 2 weeks after replantation',
-      'Not until a periapical radiolucency appears', 'About 3 months after replantation, at the first radiographic recall'],
+      'Not until a periapical radiolucency appears', 'About 3 months after replantation'],
     answer: 1,
     ex: 'For a replanted permanent tooth with a closed apex, the IADT recommends starting root canal treatment within 2 weeks of replantation. Waiting for revascularization is the plan for an open apex, which tooth 8 does not have, and waiting for a radiolucency is not the IADT\'s plan for a mature tooth. The tempting wrong answer is waiting for necrosis, which is right only for an immature tooth.',
     why: ['Waiting for signs of necrosis is the plan for an open apex, where revascularization may occur; tooth 8 has a closed apex.',
@@ -376,13 +377,13 @@ const items = [
     concept: 'avulsion-splint-and-rct-timing', sec: 'endo-emergency' },
 
   { ...BASE, id: 'b-endo-0127', case: 'c-endo-0006', phase: 'dx',
-    stem: 'At the 2-week visit, tooth 9 is no longer tender but gives no response to cold or EPT. What does this result most likely mean?',
+    stem: 'At the 2-week visit, tooth 9 is no longer tender but gives no response to cold or EPT; neither the exam nor the periapical radiograph shows anything else new. What does this result most likely mean?',
     choices: ['A temporary loss of response; retest at each follow-up', 'Pulp necrosis; begin root canal treatment of tooth 9',
       'Irreversible pulpitis from the injury; begin treatment', 'A normal pulp; no further testing is needed'],
     answer: 0,
-    ex: 'A temporary loss of response to pulp testing is common after trauma, especially luxation injuries, so the response tooth 9 has lost since the first visit is not conclusive for necrosis. The IADT advises testing at the first visit and again at each follow-up to watch for change. The tempting wrong answer is pulp necrosis, chosen because no response usually means necrosis in a tooth that has not been injured.',
+    ex: 'A temporary loss of response to pulp testing is common after trauma, especially luxation injuries, so with nothing else new on the exam or the radiograph, the response tooth 9 has lost since the first visit is not conclusive for necrosis. The IADT advises testing at the first visit and again at each follow-up to watch for change. The tempting wrong answer is pulp necrosis, chosen because no response usually means necrosis in a tooth that has not been injured.',
     why: ['Correct. Loss of response is common and often temporary after trauma; retest at each follow-up.',
-      'A loss of response after trauma does not establish necrosis; more findings are needed before treatment.',
+      'A loss of response after trauma does not establish necrosis, and tooth 9 shows nothing else new; more findings are needed before treatment.',
       'Irreversible pulpitis is a vital pulp that still responds to testing; tooth 9 has stopped responding since the injury.',
       'A tooth that does not respond cannot be called normal; it needs testing again at each follow-up.'],
     cue: 'After trauma, no response is not necrosis: retest at every follow-up.',
@@ -403,8 +404,15 @@ const items = [
     refs: ['EN-118', 'EN-82', 'EN-26'], cc: 'CC20', fk: 'FK6', cog: 3, diff: 2,
     concept: 'trauma-necrosis-signs', sec: 'endo-emergency' },
 
-  // ---------- c-endo-0007: trigeminal neuralgia mimicking toothache ----------
-  { ...BASE, id: 'b-endo-0129', case: 'c-endo-0007', phase: 'dx',
+  // ---------- trigeminal neuralgia mimicking toothache: a standalone since stage 4b left its case (c-endo-0007) one item ----------
+  { ...BASE, id: 'b-endo-0129', phase: 'dx',
+    pbox: { patient: 'Female, 58 years old', cc: '"I get jolts of pain in my upper right teeth when I brush." (4 months)',
+      hx: ['Hypothyroidism; levothyroxine 75 mcg daily', 'Osteopenia; calcium and vitamin D',
+        'Two restorations on the upper right replaced last month; the pain continued', 'No known drug allergies', 'Librarian; never smoked'],
+      findings: ['BP 126/80, pulse 68',
+        'Each attack is sharp, lasts a few seconds and can be set off by lightly touching her right upper lip',
+        'Upper right teeth: brief response to cold that fades, like the left side; not tender to percussion or palpation; probing depths 2-3 mm; no exposed root surfaces or cervical lesions',
+        'Bitewing and periapical radiographs: no caries; no apical change; restorations well adapted'] },
     stem: 'Which is the most likely cause of her pain?',
     choices: ['Trigeminal neuralgia', 'Burning mouth syndrome', 'Cracked tooth', 'Symptomatic irreversible pulpitis'],
     answer: 0,
@@ -415,20 +423,6 @@ const items = [
       'Symptomatic irreversible pulpitis gives lingering cold pain or spontaneous pain; her cold responses are normal and brief.'],
     cue: 'Seconds-long stabbing pain set off by a light touch, with normal teeth = think trigeminal neuralgia.',
     refs: ['EN-49', 'EN-50', 'EN-43', 'EN-4'], cc: 'CC20', fk: 'FK1', cog: 3, diff: 2,
-    concept: 'trigeminal-neuralgia-mimic', sec: 'endo-nonodontogenic', hy: HY.tn },
-
-  { ...BASE, id: 'b-endo-0131', case: 'c-endo-0007', phase: 'plan',
-    stem: 'Which is the most appropriate next step?',
-    choices: ['Root canal treatment of an upper right tooth, to see if the pain stops', 'A desensitizing toothpaste, with a review in 4 weeks',
-      'No further dental treatment; evaluate for a nondental cause', 'Extraction of an upper right tooth, since that is where the pain is felt'],
-    answer: 2,
-    ex: 'With normal teeth and a pattern that fits trigeminal neuralgia, the next step is to stop treating teeth and evaluate the nondental cause (in the published case, the patient was referred to oral medicine). Misdiagnosis of a nondental pain leads to unnecessary root canal treatment and extractions, and irreversible treatment needs converging dental findings, which she does not have. The tempting wrong answer is root canal treatment to see if the pain stops, which treats where the pain is felt rather than where it starts.',
-    why: ['Root canal treatment needs dental findings that point to a tooth; hers test normally, and treating to see if the pain stops is how nondental pain leads to needless treatment.',
-      'Dentin hypersensitivity gives short, sharp pain on brushing, but she has no exposed root surfaces or cervical lesions, and her attacks are set off by touching the lip.',
-      'Correct. Stop dental treatment and evaluate the nondental cause that the pattern points to.',
-      'Where she feels the pain need not be where it starts; extracting a tooth that tests normally treats the wrong source.'],
-    cue: 'Normal teeth + a neuralgia pattern: stop drilling, evaluate the nondental cause.',
-    refs: ['EN-49', 'EN-48'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 2,
     concept: 'trigeminal-neuralgia-mimic', sec: 'endo-nonodontogenic', hy: HY.tn },
 
   // ---------- c-endo-0008: symptomatic irreversible pulpitis and vital pulp therapy ----------
@@ -447,17 +441,17 @@ const items = [
     concept: 'symptomatic-irreversible-pulpitis-dx', sec: 'endo-pulpal-dx', hy: HY.sip },
 
   { ...BASE, id: 'b-endo-0133', case: 'c-endo-0008', phase: 'tx',
-    stem: 'She wants to keep tooth 19 vital if that is a sound option. Which vital pulp treatment does the ESE\'s 2023 S3 guideline suggest could be effective for it?',
-    choices: ['Indirect pulp capping', 'Direct pulp capping', 'Partial pulpotomy', 'Full pulpotomy'], answer: 3, fixed: true,
-    ex: 'For pulpitis with spontaneous pain in a permanent tooth, the ESE\'s 2023 S3 guideline suggests that either root canal treatment or a full pulpotomy could be effective; direct pulp capping and partial pulpotomy are suggested for pulpitis without pain or with non-spontaneous pain. Indirect capping avoids an exposure, but her caries already reaches the pulp. The AAE\'s 2021 statement lists partial and complete pulpotomy without splitting them by symptoms, so the line drawn here is the ESE\'s. The tempting wrong answer is partial pulpotomy, the most conservative pulpotomy, which the ESE offers for teeth without spontaneous pain.',
-    why: ['Indirect pulp capping is for a pulp that is not exposed; her caries reaches the pulp, and she has spontaneous pain.',
-      'Direct pulp capping is suggested for pulpitis with no pain or non-spontaneous pain; she has spontaneous pain.',
-      'The ESE suggests partial pulpotomy for pulpitis with no pain or non-spontaneous pain; with spontaneous pain it suggests a full pulpotomy (the AAE statement lists both without this split).',
-      'Correct. With spontaneous pain, the ESE suggests that root canal treatment or a full pulpotomy could be effective.'],
-    cue: 'Spontaneous pain: full pulpotomy or root canal treatment; no or provoked pain: capping or partial pulpotomy too.',
-    refs: ['EN-100', 'EN-58', 'EN-53', 'EN-55'], cc: 'CC20', cc2: ['CC28'], fk: 'FK6', cog: 3, diff: 3,
+    stem: 'She wants to keep tooth 19 vital if that is a sound option. Which treatment is consistent with both the AAE\'s 2021 vital pulp therapy statement and the ESE\'s 2023 S3 guideline?',
+    choices: ['Indirect pulp capping, leaving the deepest caries over the pulp', 'Direct pulp capping', 'A revitalization (regenerative) procedure', 'A full pulpotomy'],
+    answer: 3,
+    ex: 'For pulpitis with spontaneous pain in a permanent tooth, the ESE\'s 2023 S3 guideline suggests that either root canal treatment or a full pulpotomy could be effective. The AAE\'s 2021 statement says this diagnosis need not lead to pulpectomy, since more conservative treatment could be considered, and lists complete pulpotomy among its techniques. So a full pulpotomy fits both. The ESE suggests direct pulp capping only for pulpitis with no pain or non-spontaneous pain, an indirect pulp cap is for caries left short of the pulp, and revitalization is for immature teeth whose pulps have died. The tempting wrong answer is direct pulp capping, the least invasive way to treat an exposure.',
+    why: ['An indirect pulp cap is placed over carious dentin left in place so that the pulp is not uncovered; her caries already reaches the pulp.',
+      'The ESE suggests direct pulp capping only for pulpitis with no pain or non-spontaneous pain; with her spontaneous pain it is not consistent with both.',
+      'Revitalization is for an immature tooth whose pulp has died; tooth 19 has a vital pulp and mature roots, and the ESE does not suggest it for mature teeth.',
+      'Correct. The ESE suggests a full pulpotomy (or root canal treatment) could be effective with spontaneous pain, and the AAE says conservative treatment, complete pulpotomy included, could be considered.'],
+    cue: 'Spontaneous pain, mature tooth, keep it vital: a full pulpotomy (or root canal treatment).',
+    refs: ['EN-100', 'EN-58', 'EN-55', 'EN-53', 'EN-102'], cc: 'CC20', cc2: ['CC28'], fk: 'FK6', cog: 3, diff: 2,
     concept: 'vpt-choice-by-symptoms', sec: 'endo-planning', hy: HY.vptChoice },
-
   { ...BASE, id: 'b-endo-0135', case: 'c-endo-0008', phase: 'tx',
     stem: 'The bleeding from the exposed pulp stops within a few minutes. Which material does the AAE\'s 2021 vital pulp therapy statement describe as a contemporary choice to place over the pulp?',
     choices: ['A calcium hydroxide liner', 'A bonded resin composite', 'A calcium silicate cement', 'A resin-modified glass ionomer'],
@@ -1144,16 +1138,6 @@ const cases = [
         'Tooth 9: in position; not displaced; tender to percussion; slight mobility; brief response to cold',
         'No other injuries'] },
     stim: [], items: ['b-endo-0124', 'b-endo-0125', 'b-endo-0126', 'b-endo-0127', 'b-endo-0128'], beats: {}, added: ADDED, checked: null },
-
-  { id: 'c-endo-0007', units: ['endo'],
-    box: { patient: 'Female, 58 years old', cc: '"I get jolts of pain in my upper right teeth when I brush." (4 months)',
-      hx: ['Hypothyroidism; levothyroxine 75 mcg daily', 'Osteopenia; calcium and vitamin D',
-        'Two restorations on the upper right replaced last month; the pain continued', 'No known drug allergies', 'Librarian; never smoked'],
-      findings: ['BP 126/80, pulse 68',
-        'Each attack is sharp, lasts a few seconds and can be set off by lightly touching her right upper lip',
-        'Upper right teeth: brief response to cold that fades, like the left side; not tender to percussion or palpation; probing depths 2-3 mm; no exposed root surfaces or cervical lesions',
-        'Bitewing and periapical radiographs: no caries; no apical change; restorations well adapted'] },
-    stim: [], items: ['b-endo-0129', 'b-endo-0131'], beats: {}, added: ADDED, checked: null },
 
   { id: 'c-endo-0008', units: ['endo'],
     box: { patient: 'Female, 24 years old', cc: '"My back tooth throbs on its own." (2 days)',
