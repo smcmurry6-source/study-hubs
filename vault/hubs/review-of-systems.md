@@ -47,6 +47,12 @@ check-in hours: its entry in `hubs.js`.
 - **The mock:** 200 questions in 200 minutes (`mock.limit` 12000), drawn by course: `mock.blueprint` has one count per course
   and `mock.groups` lists each course's parts. **The spread is this hub's guess** (by the size of each course): the course
   announced no per-course counts. `likelyShare` 0.5.
+  **Any length, or from the filters** (2026-12-09, idea board #12, a classmate after Mock 1; Sam: "implement the idea"): the
+  mock's start asks How many (20, 50, 100, all 200, or any number from 10) and Which questions (every course the blueprint's
+  way, or What the filters pick), timed at a minute a question (`mock.limit` over the blueprint's 200). A shorter one keeps
+  each course's share (`mockCounts()` in `widget/hub-bank.js`: the whole part of each, the leftover slots by chance). The
+  bank's **Test me on these** opens it on the filters. So `mock_scores` now holds mocks of many lengths: read its `total`
+  before comparing scores (the lessons audit, Insights).
 - **No narration** (`"audio": "off"`; Sam: "if we need to we can cut the lecture reading for this hub"): Listen reads in the
   device's voice. Narrating it later, from a separate audio repo, waits for Sam (2026-11-26: "we can handle the review
   of systems recordings later"; [decisions](../decisions.md), the inbox). **No arcade** (Sam, 2026-11-20:
