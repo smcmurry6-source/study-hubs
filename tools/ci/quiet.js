@@ -206,7 +206,7 @@ async function pings(browser, missing){
   const settle = () => page.waitForTimeout(400);   // real time, for the answers to the calls
   const of = name => log.filter(c => c.fn === name);
   // real time until the calls a check counts have come in (at most 3 s): a 404's fallback is a second round trip after the
-  // first answer, and on a busy runner the two took longer than settle()'s 400 ms (2026-12-04, #615's desktop run, BUG-210)
+  // first answer, and on a busy runner the two took longer than settle()'s 400 ms (2026-12-04, #615's desktop run, BUG-211)
   const until = async ok => { for (let end = Date.now() + 3000; !ok() && Date.now() < end; ) await page.waitForTimeout(100); };
   await page.clock.runFor(3000); await settle();
   await until(() => of('record_activity_pings').length >= 1 && (!missing || of('record_activity_ping').length >= 1));

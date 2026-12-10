@@ -753,6 +753,22 @@ font-size: var(--fs-meta); font-weight: var(--w-strong); }
 .mock-intro p { margin-top: 8px; }
 .mock-intro .note { margin-top: 8px; }
 .mock-intro .qc-go { margin-top: 16px; }
+.mk-opts { margin-top: 14px; display: grid; gap: 12px; }
+.mk-opt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.mk-opt > .lab { font-size: var(--fs-label); font-weight: var(--w-head); color: var(--muted); min-width: 120px; }
+.hx .mk-opt .seg .n { margin-left: 2px; opacity: .8; font-weight: var(--w-body); }
+.mk-any { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-label); color: var(--muted); }
+.mk-any input { width: 92px; height: var(--control-h); padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--control); background: var(--row);
+color: var(--text); font: inherit; font-variant-numeric: tabular-nums; }
+.mk-any input:focus-visible { outline: 3px solid var(--hub-text); outline-offset: 2px; }
+.mock-intro .mk-opts .note { margin-top: 0; }
+.mock-intro .btn[disabled] { opacity: .5; cursor: not-allowed; }
+@media (max-width: 640px) {
+.mk-opt > .lab { flex-basis: 100%; min-width: 0; }
+.hx .mk-from { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; border-radius: 22px; }
+.hx .mk-from button { justify-content: space-between; }
+}
+.sumline .mk-test { margin-left: 6px; min-height: 32px; vertical-align: middle; color: var(--hub-text); font-weight: var(--w-strong); }
 .qc { background: var(--panel); border-radius: var(--r-panel); padding: 20px; min-width: 0; }
 .qc.is-retry { background: color-mix(in srgb, var(--hub-soft) 60%, var(--panel)); outline: 2px dashed var(--hub-mid); outline-offset: -2px; }
 .qc-retry { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 12px; padding: 9px 12px; border-radius: var(--r-row); background: var(--hub-soft);

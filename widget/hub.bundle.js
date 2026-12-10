@@ -1740,11 +1740,12 @@ if (qview() !== "questions") { study(); return; }
 var z = qsize(); LIST.size = z === "all" ? Math.max(1, setTotal(LIST)) : z;
 openSet(LIST, firstSet(LIST)); keepSet(LIST); page();
 }
+function panelLive(preset){ return !preset || (preset === "mock" && !(STATE.mock && STATE.mock.ids && STATE.mock.ids.length)); }
 function panelHTML(preset){
-var picked = lecIds(), sum = lecSummary(picked);
+var picked = lecIds(), sum = lecSummary(picked), live = panelLive(preset);
 normShow();
-var lkChip = function(k, lab){ var on = !preset && STATE.ui.qlikely === k; return '<button class="chip chip-tog" type="button" data-lk="' + k + '" aria-pressed="' + on + '"><span class="box" aria-hidden="true">' + icon("check", 14) + "</span>" + esc(lab) + ' <span class="n num">' + filtered({ lk: k }).length + "</span></button>"; };
-var showChip = function(k, lab){ var n = filtered({ st: k }).length; return '<button class="chip" type="button" data-show="' + k + '" aria-pressed="' + (!preset && (STATE.ui.qstatus || "all") === k) + '">' + esc(lab) + ' <span class="n num">' + n + "</span></button>"; };
+var lkChip = function(k, lab){ var on = live && STATE.ui.qlikely === k; return '<button class="chip chip-tog" type="button" data-lk="' + k + '" aria-pressed="' + on + '"><span class="box" aria-hidden="true">' + icon("check", 14) + "</span>" + esc(lab) + ' <span class="n num">' + filtered({ lk: k }).length + "</span></button>"; };
+var showChip = function(k, lab){ var n = filtered({ st: k }).length; return '<button class="chip" type="button" data-show="' + k + '" aria-pressed="' + (live && (STATE.ui.qstatus || "all") === k) + '">' + esc(lab) + ' <span class="n num">' + n + "</span></button>"; };
 var setCount = { drill: "", misses: srsMisses().length, weak: weakList().length, mock: mockTotal(), cases: hasCases() ? HX.CORE.cases.length : "" };
 var setChip = function(k, lab){ return '<a class="chip" href="#questions/' + k + '" data-set="' + k + '"' + (preset === k ? ' aria-current="page"' : "") + ">" + icon(k === "cases" ? "notes" : k, 16) + esc(lab) + (setCount[k] !== "" ? ' <span class="n num">' + setCount[k] + "</span>" : "") + "</a>"; };
 var fmts = fmtList().filter(function(f){ return HX.QS.some(function(q){ return isFmt(q, f[0]); }); });
@@ -1773,7 +1774,8 @@ x.lecs.map(function(l){ var on = picked.indexOf(l.id) > -1; return '<li><label><
 }
 function wirePanel(el, preset){
 var bar = $(".qbar", el), pop = $(".lp-pop", el), btn = $("[data-lp]", el);
-function redraw(k){ if (k) track("bank:" + k); STATE.ui.qset = ""; saveState(); if (preset) go("questions"); else drawQuestions(el, ""); }
+var live = panelLive(preset);
+function redraw(k){ if (k) track("bank:" + k); STATE.ui.qset = ""; saveState(); if (live && preset) drawQuestions(el, preset); else if (preset) go("questions"); else drawQuestions(el, ""); }
 btn.addEventListener("click", function(){ var on = pop.hidden; pop.hidden = !on; btn.setAttribute("aria-expanded", String(on)); });
 document.addEventListener("click", function away(e){ if (!el.isConnected) { document.removeEventListener("click", away); return; } if (!pop.hidden && !e.target.closest(".lp")) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
 pop.addEventListener("change", function(){ var ids = $$("input:checked", pop).map(function(c){ return c.value; }); STATE.ui.qlec = lecValue(ids); STATE.ui.qE1auto = false; saveState(); $("#lpS", el).textContent = lecSummary(ids); clearTimeout(pop.__t); pop.__t = setTimeout(function(){ if (!pop.hidden) { pop.hidden = true; } redraw("lec-pick"); }, 900); });
@@ -1782,7 +1784,7 @@ $$("[data-onlyg]", el).forEach(function(b){ b.addEventListener("click", function
 $("[data-lpall]", el).addEventListener("click", function(){ STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; redraw("lec-all"); });
 $("[data-lpnone]", el).addEventListener("click", function(){ $$("input", pop).forEach(function(c){ c.checked = false; }); STATE.ui.qlec = []; STATE.ui.qE1auto = false; saveState(); $("#lpS", el).textContent = "No lectures"; });
 $$("[data-show]", el).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.qstatus = b.getAttribute("data-show"); redraw("show=" + STATE.ui.qstatus); }); });
-$$("[data-lk]", el).forEach(function(b){ b.addEventListener("click", function(){ var k = b.getAttribute("data-lk"); setLk(!preset && STATE.ui.qlikely === k ? "" : k); redraw("show=" + (STATE.ui.qlikely || k + "-off")); }); });
+$$("[data-lk]", el).forEach(function(b){ b.addEventListener("click", function(){ var k = b.getAttribute("data-lk"); setLk(live && STATE.ui.qlikely === k ? "" : k); redraw("show=" + (STATE.ui.qlikely || k + "-off")); }); });
 $$("[data-order]", el).forEach(function(b){ b.addEventListener("click", function(){ var o = b.getAttribute("data-order"); if (o === "random") STATE.ui.qseed = Math.floor(Math.random() * 2e9) + 1; STATE.ui.qorder = o; redraw("order=" + o); }); });
 $$("[data-qsize]", el).forEach(function(b){ b.addEventListener("click", function(){ var v = b.getAttribute("data-qsize"); STATE.ui.qsize = v === "all" ? "all" : +v; redraw("size=" + v); }); });
 $$("[data-fmt]", el).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.qfmt = b.getAttribute("data-fmt"); STATE.ui.qmore = 1; redraw("type=" + STATE.ui.qfmt); }); });
@@ -1790,7 +1792,9 @@ $$("[data-src]", el).forEach(function(b){ b.addEventListener("click", function()
 $$("[data-set]", el).forEach(function(a){ a.addEventListener("click", function(){ track("bank:set=" + a.getAttribute("data-set")); }); });
 var mf = $(".morefil", el); mf.addEventListener("toggle", function(){ STATE.ui.qmore = mf.open ? 1 : 0; saveState(); if (mf.open) track("bank:more"); });
 var sb = $("[data-search]", el), st = 0;
-sb.addEventListener("input", function(){ bankSearch = sb.value; clearTimeout(st); st = setTimeout(function(){ if (preset) { STATE.ui.qset = ""; go("questions"); return; } fill(el, ""); track("bank:search"); }, 280); });
+sb.addEventListener("input", function(){ bankSearch = sb.value; clearTimeout(st); st = setTimeout(function(){
+if (live && preset === "mock") { var mh = $("#qlist", el); if (mh) { mockIntro(mh, el, mockTotal(), C.mock || {}); track("bank:search"); } return; }
+if (preset) { STATE.ui.qset = ""; go("questions"); return; } fill(el, ""); track("bank:search"); }, 280); });
 }
 function weakList(){
 var rows = HX.LECS.map(lecProgress).filter(function(r){ return r.a >= 3; }).sort(function(a, b){ return a.pct - b.pct; });
@@ -1841,6 +1845,7 @@ LIST.items = list; LIST.all = all;
 sumEl.innerHTML = summaryHTML(list, all);
 $$("[data-tagoff]", sumEl).forEach(function(b){ b.addEventListener("click", function(){ var k = b.getAttribute("data-tagoff"); if (k === "lec") { STATE.ui.qlec = "all"; STATE.ui.qE1auto = false; } if (k === "show") STATE.ui.qstatus = "all"; if (k === "lk") setLk(""); if (k === "fmt") STATE.ui.qfmt = "all"; if (k === "src") STATE.ui.qsrc = "all"; if (k === "sec") { STATE.ui.qsec = ""; STATE.ui.qsecT = ""; } if (k === "search") bankSearch = ""; saveState(); track("bank:tag-off=" + k); drawQuestions(el, ""); }); });
 var ca = $("[data-clearall]", sumEl); if (ca) ca.addEventListener("click", function(){ bankReset(); bankSearch = ""; saveState(); track("bank:clear"); drawQuestions(el, ""); });
+var mt = $("[data-mktest]", sumEl); if (mt) mt.addEventListener("click", function(){ STATE.ui.mockFrom = "filters"; saveState(); track("bank:test"); });
 if (!list.length) { host.innerHTML = emptyHTML("Nothing matches", emptyWhy(), '<button class="btn btn-primary" type="button" data-clearall>Show all ' + all + " questions</button>"); $("[data-clearall]", host).addEventListener("click", function(){ bankReset(); bankSearch = ""; saveState(); track("bank:clear"); drawQuestions(el, ""); }); return; }
 show();
 }
@@ -1856,7 +1861,9 @@ if (STATE.ui.qsec) tags.push(["sec", STATE.ui.qsecT || "One section"]);
 if (bankSearch.trim()) tags.push(["search", "“" + bankSearch.trim() + "”"]);
 var line = !n && nRev ? 'Showing <b class="num">' + nRev + "</b> " + esc(R.count || "review") + " question" + (nRev === 1 ? "" : "s") :
 'Showing <b class="num">' + n + "</b> of " + all + " questions" + (nRev ? ' + <b class="num">' + nRev + "</b> " + esc(R.count || "review") : "");
-return '<p class="sumline">' + line + (STATE.ui.qorder === "random" ? ", in random order" : "") + "</p>" +
+var F = !!mockFormat(), canTest = list.filter(function(q){ return F || q.type === "mcq"; }).length >= MOCK_MIN;
+return '<p class="sumline">' + line + (STATE.ui.qorder === "random" ? ", in random order" : "") +
+(canTest ? ' <a class="btn btn-text mk-test" href="#questions/mock" data-mktest>' + icon("mock", 16) + "Test me on these</a>" : "") + "</p>" +
 (tags.length ? '<span class="tags">' + tags.map(function(t){ return '<button class="tagx" type="button" data-tagoff="' + t[0] + '" aria-label="Remove the filter ' + esc(t[1]) + '">' + esc(t[1]) + icon("close", 14) + "</button>"; }).join("") + '<button class="btn btn-text" type="button" data-clearall>Clear all</button></span>' : "");
 }
 function emptyWhy(){
@@ -1978,9 +1985,16 @@ function wireDrillDone(el){ $$("[data-more]", el).forEach(function(b){ b.addEven
 function mockFormat(){ return (HX.CORE.mock || {}).format || null; }
 function mockTotal(){ var f = mockFormat(); if (f) return f.total; var b = (HX.CORE.mock || {}).blueprint || {}; return Object.keys(b).reduce(function(n, k){ return n + b[k]; }, 0); }
 function mockLecs(k){ return ((HX.CORE.mock || {}).groups || {})[k] || [k]; }
+function mockLecsOf(m){
+var on = {}; (m.ids || []).forEach(function(id){ if (QBY[id]) on[QBY[id].lec] = 1; });
+var a = mockLecIds().filter(function(id){ return on[id]; });
+HX.LECS.forEach(function(l){ if (on[l.id] && a.indexOf(l.id) < 0) a.push(l.id); });
+return a;
+}
 function mockLecIds(){ if (mockFormat()) return HX.LECS.filter(function(l){ return isExamLec(l.id); }).map(function(l){ return l.id; }); var bp = (HX.CORE.mock || {}).blueprint || {}; return Object.keys(bp).reduce(function(a, k){ return a.concat(mockLecs(k)); }, []); }
-function formatMock(){
-var f = mockFormat(), all = HX.IDX.filter(function(r){ return isExamLec(r.lec); }).map(function(r){ return QBY[r.id]; }).filter(Boolean);
+function formatMock(n, pool){
+var f = mockFormat(), all = pool || HX.IDX.filter(function(r){ return isExamLec(r.lec); }).map(function(r){ return QBY[r.id]; }).filter(Boolean);
+var t = Math.min(n || f.total, f.total), sc = t / f.total, k = function(x){ return Math.round((x || 0) * sc); };
 var fresh = function(q){ var r = ansOf(q.id); return !r || r.last === false; };
 function rr(qs, n){
 var by = {}; qs.forEach(function(q){ (by[q.lec] = by[q.lec] || []).push(q); });
@@ -1995,11 +2009,11 @@ var mid = function(q){ var l = LBY[q.lec]; return !!l && l.num <= f.midThrough; 
 var late = rr(qs.filter(function(q){ return !mid(q); }), n - Math.round(n * f.midShare));
 return late.concat(rr(qs.filter(mid), n - late.length));
 }
-var pb = draw(all.filter(function(q){ return q.pbox && q.type === "mcq"; }), f.pbox || 0);
-var mu = draw(all.filter(function(q){ return q.type === "multi" && !q.pbox; }), f.multi || 0);
-var ma = draw(all.filter(function(q){ return q.type === "match" && q.pairs && q.pairs.length > 1; }), f.match || 0);
-var od = draw(all.filter(function(q){ return q.type === "sequence" && q.steps.length > 2; }), f.order || 0);
-var mc = draw(all.filter(function(q){ return q.type === "mcq" && !q.pbox; }), f.total - pb.length - mu.length - ma.length - od.length);
+var pb = draw(all.filter(function(q){ return q.pbox && q.type === "mcq"; }), k(f.pbox));
+var mu = draw(all.filter(function(q){ return q.type === "multi" && !q.pbox; }), k(f.multi));
+var ma = draw(all.filter(function(q){ return q.type === "match" && q.pairs && q.pairs.length > 1; }), k(f.match));
+var od = draw(all.filter(function(q){ return q.type === "sequence" && q.steps.length > 2; }), k(f.order));
+var mc = draw(all.filter(function(q){ return q.type === "mcq" && !q.pbox; }), t - pb.length - mu.length - ma.length - od.length);
 var order = {}, oc = {}, ro = {};
 ma.forEach(function(q){ var ix = q.pairs.map(function(x, k){ return k; }); order[q.id] = shuffled(ix); ro[q.id] = shuffled(ix); });
 pb.concat(mc).forEach(function(q){ order[q.id] = choiceOrder(q); });
@@ -2011,15 +2025,37 @@ shuffled(q.steps.slice(0, -1).map(function(x, i){ var a = q.steps.slice(); a[i] 
 oc[q.id] = { stem: String(q.stem).replace(/^Put /, "Select the right order: ").replace(/ in order(,|\.)/, "$1"), choices: [right].concat(alts), answer: 0 };
 order[q.id] = shuffled(oc[q.id].choices.map(function(c, k){ return k; }));
 });
-STATE.mock = { ids: shuffled(pb.concat(mu, ma, od, mc).map(function(q){ return q.id; })), t0: Date.now(), picks: {}, order: order, oc: oc, ro: ro, res: {}, pts: {}, submitted: false };
-saveNow(); mockSession();
+return { ids: shuffled(pb.concat(mu, ma, od, mc).map(function(q){ return q.id; })), picks: {}, order: order, oc: oc, ro: ro, res: {}, pts: {} };
+}
+var MOCK_MIN = 10;
+function mockMax(){ return Math.min(300, Math.max(mockTotal(), 100)); }
+function mockPace(){ var t = mockTotal(); return t ? (HX.CORE.mock.limit || 0) / t : 60; }
+function mockFrom(){ return STATE.ui.mockFrom === "filters" ? "filters" : "exam"; }
+function mockN(){ var v = STATE.ui.mockN; return typeof v === "number" && v >= MOCK_MIN ? Math.min(v, mockMax()) : mockTotal(); }
+function filterPool(){ var F = !!mockFormat(); return filtered().filter(function(q){ return F || q.type === "mcq"; }); }
+function mockCounts(n){
+var bp = HX.CORE.mock.blueprint || {}, keys = Object.keys(bp), tot = mockTotal(), out = {}, left = n, fr = [];
+if (!n || n >= tot) { keys.forEach(function(k){ out[k] = bp[k]; }); return out; }
+keys.forEach(function(k){ var x = n * bp[k] / tot, b = Math.floor(x); out[k] = b; left -= b; if (x > b) fr.push([k, Math.pow(Math.random(), 1 / (x - b))]); });
+fr.sort(function(a, b){ return b[1] - a[1]; }).slice(0, left).forEach(function(f){ out[f[0]]++; });
+return out;
 }
 function buildMock(){
-if (mockFormat()) return formatMock();
-var ids = [], bp = HX.CORE.mock.blueprint, lo = HX.CORE.mock.likelyOnly || {}, share = +HX.CORE.mock.likelyShare || 0;
+var n = mockN(), from = mockFrom(), full = from === "exam" && n >= mockTotal(), mk;
 var fresh = function(q){ var r = ansOf(q.id); return !r || r.last === false; };
 var freshFirst = function(qs){ var a = shuffled(qs); return a.filter(fresh).concat(a.filter(function(q){ return !fresh(q); })); };
+if (mockFormat()) mk = formatMock(n, from === "filters" ? filterPool() : null);
+else if (from === "filters") { var ids0 = freshFirst(filterPool()).slice(0, n).map(function(q){ return q.id; }), o0 = {}; ids0.forEach(function(id){ o0[id] = choiceOrder(QBY[id]); }); mk = { ids: shuffled(ids0), picks: {}, order: o0, res: {} }; }
+else mk = blueprintMock(n, freshFirst);
+mk.t0 = Date.now(); mk.submitted = false; mk.from = from; mk.full = full;
+mk.lim = full ? (HX.CORE.mock.limit || 0) : Math.round(mk.ids.length * mockPace());
+STATE.mock = mk;
+saveNow(); mockSession();
+}
+function blueprintMock(n, freshFirst){
+var ids = [], bp = mockCounts(n), lo = HX.CORE.mock.likelyOnly || {}, share = +HX.CORE.mock.likelyShare || 0;
 Object.keys(bp).forEach(function(lec){
+if (!bp[lec]) return;
 var pool = mockLecs(lec).reduce(function(a, l){ return a.concat(QBL[l] || []); }, []).map(function(r){ return QBY[r.id]; }).filter(function(q){ return q && q.type === "mcq"; });
 var hl = lo[lec] ? pool.filter(function(q){ return q.likely; }) : [];
 if (hl.length) { shuffled(hl).slice(0, bp[lec]).forEach(function(q){ ids.push(q.id); }); return; }
@@ -2031,8 +2067,7 @@ pick.forEach(function(q){ ids.push(q.id); }); return;
 freshFirst(pool).slice(0, bp[lec]).forEach(function(q){ ids.push(q.id); });
 });
 var order = {}; ids.forEach(function(id){ order[id] = choiceOrder(QBY[id]); });
-STATE.mock = { ids: shuffled(ids), t0: Date.now(), picks: {}, order: order, res: {}, submitted: false };
-saveNow(); mockSession();
+return { ids: shuffled(ids), picks: {}, order: order, res: {} };
 }
 function mockSession(){
 var m = STATE.mock, G = window.shGame;
@@ -2046,15 +2081,56 @@ clearInterval(mockTimer);
 var m = STATE.mock, total = mockTotal(), lim = HX.CORE.mock.limit || 0, X = C.mock || {};
 $(".qsum", el).innerHTML = "";
 if (m && !m.picks) { if (m.ids && Object.keys(m.res || {}).length >= m.ids.length) { m.picks = {}; m.submitted = true; } else STATE.mock = m = null; saveState(); }
-if (!m || !m.ids || !m.ids.length) {
-host.innerHTML = '<div class="panel mock-intro"><h2>' + pl(total, "question") + ", " + Math.round(lim / 60) + " minutes</h2><p>" + esc(X.blurb || "") + '</p><p class="note">' + esc(X.how || "It runs like the exam: pick an answer for every question with no feedback, then submit to see your score by lecture and go over each one.") + " A reload keeps your place.</p>" +
-'<div class="qc-go"><button class="btn btn-primary" type="button" data-mockstart>' + icon("mock", 18) + "Start the mock</button></div></div>";
-$("[data-mockstart]", host).addEventListener("click", function(){ buildMock(); track("mock:start"); drawMock(host, el); });
-return;
-}
+if (!m || !m.ids || !m.ids.length) { mockIntro(host, el, total, X); return; }
 docEl.classList.toggle("sh-mock-on", !m.submitted);
 var need = m.ids.some(function(id){ return needsFig(QBY[id]); });
-(need ? needFigures() : Promise.resolve()).then(function(){ if (host.isConnected) mockList(host, el, m, total, lim); });
+(need ? needFigures() : Promise.resolve()).then(function(){ if (host.isConnected) mockList(host, el, m, total, m.lim || lim); });
+}
+function mockIntro(host, el, total, X){
+var max = mockMax(), pool = filterPool().length, lens = [20, 50, 100].filter(function(n){ return n < total; });
+function mins(n){ var m = Math.round(n * mockPace() / 60); return pl(Math.max(1, m), "minute"); }
+function plan(){
+var n = mockN(), f = mockFrom() === "filters", real = f ? Math.min(n, pool) : n;
+return { n: n, f: f, real: real, full: !f && n >= total };
+}
+host.innerHTML = '<div class="panel mock-intro"><h2 data-mkh></h2><p>' + esc(X.blurb || "") + "</p>" +
+'<div class="mk-opts">' +
+'<div class="mk-opt"><span class="lab" id="mkLenL">How many</span><span class="seg seg-size" role="group" aria-labelledby="mkLenL">' +
+lens.map(function(n){ return '<button type="button" data-mklen="' + n + '" aria-pressed="false">' + n + "</button>"; }).join("") +
+'<button type="button" data-mklen="full" aria-pressed="false">All ' + total + "</button></span>" +
+'<label class="mk-any"><span>Or any number</span><input type="number" inputmode="numeric" min="' + MOCK_MIN + '" max="' + max + '" step="1" placeholder="' + MOCK_MIN + "–" + max + '" data-mkany></label></div>' +
+'<div class="mk-opt"><span class="lab" id="mkFromL">Which questions</span><span class="seg mk-from" role="group" aria-labelledby="mkFromL">' +
+'<button type="button" data-mkfrom="exam" aria-pressed="false">' + esc(HX.GROUPS ? "Every course, like the exam" : "Every lecture, like the exam") + "</button>" +
+'<button type="button" data-mkfrom="filters" aria-pressed="false">What the filters pick <span class="n num">' + pool + "</span></button></span></div>" +
+'<p class="note" data-mknote></p>' +
+"</div>" +
+'<p class="note">' + esc(X.how || "It runs like the exam: pick an answer for every question with no feedback, then submit to see your score by lecture and go over each one.") + " A reload keeps your place.</p>" +
+'<div class="qc-go"><button class="btn btn-primary" type="button" data-mockstart>' + icon("mock", 18) + "Start the mock</button></div></div>";
+var any = $("[data-mkany]", host), go = $("[data-mockstart]", host);
+function paint(){
+var p = plan(), v = STATE.ui.mockN, chip = p.full ? "full" : lens.indexOf(v) > -1 ? String(v) : "";
+$$("[data-mklen]", host).forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-mklen") === chip)); });
+$$("[data-mkfrom]", host).forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-mkfrom") === mockFrom())); });
+if (!chip && document.activeElement !== any) any.value = p.n;
+if (chip && document.activeElement !== any) any.value = "";
+$("[data-mkh]", host).textContent = p.full ? pl(total, "question") + ", " + Math.round((HX.CORE.mock.limit || 0) / 60) + " minutes" : pl(p.real, "question") + ", " + mins(p.real);
+var note = p.f ? (!pool ? "Your filters pick no questions a mock can ask. Change them above: a course or lecture, Not answered yet, Missed last time, Pinned, High yield, a type or a search." :
+(pool < p.n ? "Your filters pick " + pl(pool, "question") + ", so the mock asks all of them" : "From the " + pl(pool, "question") + " your filters pick (the panel above)") + ", unseen and missed ones first, with no feedback until you submit.")
+: p.full ? "The whole mock, spread the way the exam is." : "Spread the way the exam is, at the same pace: a shorter version of the whole mock.";
+$("[data-mknote]", host).textContent = note + (p.real < 20 && p.real ? " Mock Ace and Perfect Mock need 20 or more." : "");
+go.disabled = !p.real;
+}
+$$("[data-mklen]", host).forEach(function(b){ b.addEventListener("click", function(){ var v = b.getAttribute("data-mklen"); STATE.ui.mockN = v === "full" ? "full" : +v; any.value = ""; saveState(); paint(); }); });
+$$("[data-mkfrom]", host).forEach(function(b){ b.addEventListener("click", function(){ STATE.ui.mockFrom = b.getAttribute("data-mkfrom"); saveState(); paint(); }); });
+any.addEventListener("input", function(){ var v = Math.round(+any.value); if (!(v >= MOCK_MIN)) return; STATE.ui.mockN = Math.min(v, max); saveState(); paint(); });
+any.addEventListener("change", function(){ var v = Math.round(+any.value); if (!(v >= 1)) { paint(); return; } STATE.ui.mockN = Math.min(Math.max(v, MOCK_MIN), max); any.value = mockN(); saveState(); paint(); });
+go.addEventListener("click", function(){
+var p = plan(); if (!p.real) return;
+buildMock(); track("mock:start");
+track("mock:len=" + (p.full ? "full" : lens.indexOf(p.n) > -1 ? p.n : "other")); if (p.f) track("mock:from=filters");
+drawMock(host, el);
+});
+paint();
 }
 function mockList(host, el, m, total, lim){
 var F = !!mockFormat(), oc = m.oc || {}, pts = m.pts || {};
@@ -2072,9 +2148,9 @@ var top = '<div class="mock-bar panel"><span class="clock num" data-clock>' + ic
 '<button class="btn" type="button" data-onlymissed aria-pressed="' + !!m.onlyMissed + '">' + (m.onlyMissed ? "Show every question" : "Show only the misses") + "</button>"
 : '<span class="num" data-prog>' + picked + " of " + m.ids.length + ' answered</span><button class="btn btn-primary" type="button" data-submit>Submit the exam</button>') +
 '<button class="btn btn-text" type="button" data-newmock>New mock</button></div>';
-var byLec = m.submitted ? '<div class="panel"><h2>By lecture</h2><div class="tbl-wrap"><table><thead><tr><th scope="col">Lecture</th><th scope="col" class="r">Right</th><th scope="col" class="r">Score</th></tr></thead><tbody>' + mockLecIds().map(function(lec){
+var byLec = m.submitted ? '<div class="panel"><h2>By lecture</h2><div class="tbl-wrap"><table><thead><tr><th scope="col">Lecture</th><th scope="col" class="r">Right</th><th scope="col" class="r">Score</th></tr></thead><tbody>' + mockLecsOf(m).map(function(lec){
 var qs = m.ids.filter(function(id){ return QBY[id] && QBY[id].lec === lec; }), c = F ? qs.reduce(function(n, id){ return n + (pts[id] || 0); }, 0) : qs.filter(function(id){ return m.res[id]; }).length;
-if (F && !qs.length) return "";
+if (!qs.length) return "";
 return '<tr><th scope="row">' + lecDot(lec) + esc(lecName(lec)) + '</th><td class="r num">' + (F ? p1(c) : c) + " of " + qs.length + '</td><td class="r num">' + (qs.length ? Math.round(c / qs.length * 100) : 0) + "%</td></tr>"; }).join("") + "</tbody></table></div></div>" : "";
 host.innerHTML = top + byLec;
 m.ids.forEach(function(id, i){
@@ -2142,7 +2218,7 @@ var seq = oc[id] && q.steps ? q.steps.map(function(x, k){ return ok ? k : k === 
 if (has(id)) HX.recordAnswer(q.id, q.lec, ok, "mock", oc[id] ? null : m.picks[id], null, { session: sid, order: seq });
 });
 var nRight = m.ids.filter(function(id){ return m.res[id]; }).length;
-var byL = mockLecIds().map(function(lec){ var qs = m.ids.filter(function(id){ return QBY[id] && QBY[id].lec === lec; }); return { label: lecName(lec), correct: qs.filter(function(id){ return m.res[id]; }).length, total: qs.length }; });
+var byL = mockLecsOf(m).map(function(lec){ var qs = m.ids.filter(function(id){ return QBY[id] && QBY[id].lec === lec; }); return { label: lecName(lec), correct: qs.filter(function(id){ return m.res[id]; }).length, total: qs.length }; });
 document.dispatchEvent(new CustomEvent("sh:mock-done", { detail: { correct: nRight, total: m.ids.length, byLec: byL, session: sid } }));
 if (sid) window.shGame.finishSession(sid, nRight, m.ids.length);
 saveNow(); HX.paintMeters(); track("mock:submit"); drawMock(host, el); window.scrollTo(0, 0);

@@ -179,7 +179,9 @@ work to a second branch. launch all 19 at once with chairside"** ([decisions](..
    (medcx, pharm and perio first) lasted an afternoon. The launch is when the last of it passes its checks.
    **An estimate:** about 25M tokens of work (±30%; `BUILD_SPEC.md` 8.1: about 0.9M per 60 checked questions with their
    notes, facts research for the 14 units that have none, Chairside's two slices, T-12, T-14, T-15), about six to seven
-   weeks of the whole weekly budget; with half of it, a launch around March 2027.
+   weeks of the whole weekly budget; with half of it, a launch around March 2027. **Withdrawn 2026-12-09:** the sessions
+   measured on 2026-12-08 and 09 used far more of the usage limit than these counts predict (`BUILD_SPEC.md` 8.3 on the
+   branch), so the date waits for anes part B, measured in 5-hour windows under the new session rules (the log, 2026-12-09).
 2. **Formats:** INBDE formats only. `core.json`'s `"itemStyle": "inbde"` (on `main` from this note's second PR) skips the
    special-format minimums and fails true/false, two-statement, numbered-statement and "which is false" items.
 3. **Exam window:** "INBDE · Aug–Oct 2028 (expected)", and the page stays up through October 2028.
@@ -205,13 +207,22 @@ handover page.
 3. [x] The October PRs finished as `ENGINE_PLAN.md` section 6 says: #87 (perio notes, its one fix), #103, #104 and #106
    (quote check and a verifier pass), #110, #111, #94, #98 and #99; #95 and #101 come in with T-16. (#620, the tooling, and
    #621, the content, both merged into `claude/boards-hub` 2026-12-06; of #621's 142 fact records 87 verified, 5 partial and
-   50 not yet, whose sources block scripts: [the inbox](inbox.md).)
-4. [ ] medcx (#91, T-20): reasoning-level rewrites to the shares above, the leftover `exam` fields out, stage 4b (two
+   50 not yet, whose sources block scripts: [the inbox](inbox.md). #627, fact check round 2 from Sam's PDFs, merged
+   2026-12-08: of those, 43 verified, 6 partial, 3 still waiting for a source.)
+4. [x] medcx (#91, T-20): reasoning-level rewrites to the shares above, the leftover `exam` fields out, stage 4b (two
    fresh checker passes on every changed item), `checked` set. The 20 verified benchmark items move into their units with
    their ids (T-06 reserved them); their case `c-perio-0001` becomes `c-perio-0010`, since #87's blueprint uses `0001`.
-5. [ ] pharm items (T-18) and perio items (T-19): 60 each, through stages 3 to 5 and 4b.
+   (#622, merged into `claude/boards-hub` 2026-12-06: medcx taught with 55 checked items and 8 cases, 20% at level 3;
+   12 items dropped in stage 4b and their ids retired, their concepts left for T-21. `b-perio-0001` to `0003`,
+   `b-medcx-0006` and `0007` and `c-perio-0010` go in with T-19; the pharm and the other units' bench items with theirs.)
+5. [x] pharm items (T-18) and perio items (T-19): 60 each, through stages 3 to 5 and 4b. (Pharm: #624, merged
+   2026-12-06, 60 checked items and 7 cases, pharm taught. Perio: #629, merged 2026-12-08, 58 checked items (55 new and
+   the bench's `b-perio-0001` to `0003`) and 10 cases, `c-perio-0010` with `b-medcx-0006` and `0007` in it, levels
+   0/39/19; five items dropped in stage 4b, their ids retired. What perio still needs at 84 is in `NEXT.md` on the branch:
+   more negatives, a third item for `c-perio-0005`, the dropped concepts again.)
 6. [ ] The other 16 units, each end to end (T-21: facts, notes, blueprint, items, checks), and medcx, pharm and perio
    topped up to 84 with sibling items. opath and rad wait for the image record and their first licensed images.
+   (Part A done for endo, #631, and anes, #632, 2026-12-08: facts, notes and blueprint; endo's part B at work.)
 7. [ ] T-12 (spaced review, Today's 12, readiness) and T-14 (exam blocks, the full-length simulation once all units are in).
 8. [ ] Chairside: T-16 (the shift loop, with #95 and #101) and T-17 (the full shift and the two-year frame).
 9. [ ] Sam's spot check: 10 random items a unit, from the review sheets (#94).
@@ -229,11 +240,13 @@ After launch: the recovery code and the handover page (the site evaluation), the
 - [x] Sam answers the questions below (2026-12-05; question 7 dropped with the single launch).
 - [x] The exam window: `config.EXAM_NOTE`, the hub note, `DECISIONS.md` and the storage plan's page-down date say
       August to October 2028 (finding 1; #617, #618).
-- [ ] ADEX wording out of PR #70's title, the engine task's Goal and #91's items; the fact records' `exam` tags dropped as
-      they're next edited (finding 2).
+- [x] ADEX wording out of PR #70's title, the engine task's Goal and #91's items; the fact records' `exam` tags dropped as
+      they're next edited (finding 2). (#618, and #622 for #91's items; #621 dropped the tags on the 142 records it checked.)
 - [x] The format rule for boards decided and in `tools/ci/smoke.js` and the rule notes (finding 3; `"itemStyle": "inbde"`,
       2026-12-05).
-- [ ] A share of reasoning-level items set in `BUILD_SPEC.md` 4.3 and the lint, and #91 meets it (finding 4).
+- [ ] A share of reasoning-level items set in `BUILD_SPEC.md` 4.3 and the lint, and #91 meets it (finding 4). (Set in 4.3,
+      #618; #91 meets it, #622: 11 of 55 at level 3, 6 at level 1; pharm too, #624: 15 and 6. Left: the lint doesn't check
+      the shares yet; `tools/build-boards.js` prints each unit's `cog` tally.)
 - [ ] An image record format and the first openly licensed radiographs before opath and rad (finding 6).
 - [x] `BUILD_SPEC.md` 8.3 rewritten for the single launch (findings 7-9; #618).
 - [x] The pipeline decided and written into `PLAN_V2.md` and `NEXT.md` (finding 11; #618).
@@ -275,5 +288,24 @@ After launch: the recovery code and the handover page (the site evaluation), the
   effort. Handle merging from here too", then "Keep all four running". Four sessions at once (the October content PRs, the
   October tooling PRs, T-20, T-18) share one 5-hour usage allowance and use it up in 20 to 30 minutes, then wait for the
   reset. #620 and #621 merged (step 3); T-20 (#622) and T-18 at work.
+- 2026-12-06: #624 (T-18, pharm) and #622 (T-20, medcx; #91 closed as landed) merged into `claude/boards-hub`. Sam: "You can
+  launch t-19" (perio items, at work), and saved the AAE, EFP and other source PDFs the fact check couldn't fetch to the Drive
+  folder Boards › Hubs. While checking its drafts, T-20 served the boards page through `tools/preview/serve.js`. That page
+  reached the live database once (the bug log, BUG-210).
+- 2026-12-07/08: both boards sessions (T-19 and fact check round 2) stopped at the account's weekly limit at 04:55 UTC on
+  Dec 7 and were woken when it reset, 06:00 UTC on Dec 8. #627 (fact check round 2) merged into `claude/boards-hub`; two
+  records still wait for a source ([the inbox](inbox.md)). T-19 at work.
+- 2026-12-08: #629 (T-19, perio) merged into `claude/boards-hub`: step 5 done. pharm, medcx and perio are taught, with
+  175 checked questions in the hub (with `b-medcx-0006` and `0007`); no boards session is running.
+- 2026-12-08: Sam, in a status session: "You can launch the next session from here and handle merging from here", then
+  "You can start anes at extra high". T-21 part A for endo (#631: 27 facts, notes, a 72-item blueprint) and anes (#632: 22
+  facts, notes, a 36-item blueprint) merged into `claude/boards-hub`. Endo's part B started at extra-high effort and stopped at
+  the 5-hour limit three times by 2026-12-09 10:00 UTC (72 items drafted, two check rounds done).
+- 2026-12-09: Sam: "Is the plan and these sessions token efficient?" No: writing was 10 to 20% of each session's usage, and
+  re-reading and re-caching a 300,000-token context the rest; extra-high effort cost more with no better first check, and the
+  orchestrating session added about a tenth (`BUILD_SPEC.md` 8.3 on the branch). Sam: "Make those changes": boards sessions run
+  at default effort, one at a time, with a small main context (helper agents draft and fix), and merge their own PRs; `NEXT.md`
+  was cut to a short handoff with `HISTORY.md` beside it (#633, into `claude/boards-hub`), and the March 2027 date is withdrawn
+  until anes part B is measured. Next session: anes part B, once endo's part B has merged.
 
 ## Outcome

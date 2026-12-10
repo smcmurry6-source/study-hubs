@@ -10,6 +10,14 @@ this folder (deleting the line: the note carries it) or just does it, if it's sm
 (`- [x] ... (#123)`); ticked lines are cleared the next time someone goes through the inbox. Anything left to do from a chat
 lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the-vault.md)). See [README](README.md).
 
+- [x] **Mark idea board #12 Shipped once the shorter mocks merge** (#636: Sam, "Merge when ready and mark the idea shipped on the idea board"; set Shipped through `admin_set_idea` right after the merge) (2026-12-09, Sam's call, the idea's PR): the admin page,
+  Idea board, #12 "Could we get practice tests with fewer questions", status Shipped with a line such as "The mock can be any
+  length now, or made from your filters: Test me on these in the Question Bank". That pays its author 500 XP and tells its
+  up-voters (`admin_set_idea`). This session's database connector was refused, so nothing was set.
+- [ ] **Perfect Mock on a 20-question mock: Sam's call** (2026-12-09, the shorter mocks): Perfect Mock (750 XP, once a hub)
+  pays for 20+ questions all right with none left out (`sh_session_finish`), so a 20-question mock can win it now, where Review
+  of Systems' only mock was 200. Keep it (the trophy says "20+" too), or ask for 50+: one number in `sh_session_finish` and
+  the trophies' words in `widget/ranks.js` and the About page, in a migration of its own.
 - [ ] **Take Ask Timmy's mock jobs off after Mock 2** (any day from Fri Dec 11; 2026-12-03, `migration_v109.sql`): `select cron.unschedule('sh-timmy-mock-off'); select cron.unschedule('sh-timmy-mock-on');` through the connector, then check `select enabled from timmy_config` is true. Both do nothing after Dec 10 anyway (each checks the date), so this is tidying. The hub's `SH_HUB.closed` rows can stay or go with it ([hub note](../hubs/review-of-systems.md)).
 - [ ] **The Cram Session video's diagram slides name only the letters Timmy talks through** (2026-12-03, Sam's call): the Study guide lists every letter since 2026-12-03 (`fullKey()` in `tools/cram-video/sheet.mjs`), but the video's slides for nine of the hub's figures (Head & Neck's four, tooth numbering, Radiology's four) still leave some letters unexplained. If Sam wants the video to match, the slide could show the rest of the key dimmed while Timmy names his, and the hn, da and rd chapters be rendered and published again (`tools/cram-video/README.md`).
 - [ ] **The Inbox's hub names are out of date** (2026-12-01, found building the new-idea notice): `HUB_NAME` in
@@ -379,17 +387,29 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   without a page rebuild. **T-07 landed 2026-11-25 (#562).** Of the twelve still open, only #111 touches a file T-07 replaced
   (the generated `hubs/boards/index.html`): take `claude/boards-hub`'s settings page and run `node tools/build-boards.js`. Merging any of them is Sam's call ([boards](../hubs/boards.md),
   [the task](2026-11-22-boards-onto-the-engine.md)). **2026-12-06: nine of the ten landed** in `claude/boards-hub` (#620:
-  #94, #98, #99, #110, #111; #621: #87, #103, #104, #106; merging into that branch is a standing OK since 2026-12-05). Left:
-  #91 through T-20 (#622), and #95 and #101 through T-16 and T-17.
-- [ ] **Boards: 50 fact records wait for their sources** (2026-12-06, #621 on `claude/boards-hub`): the verifier couldn't
-  read them from a cloud session: 40 endo records on aae.org (403), `LA-29` to `LA-31`, `LA-37` and `LA-40` (PMC abstract
-  only), `PI-7` to `PI-10` and `MG-3` (Wiley, 403); `MG-4` and `MG-5` are partial. Sam (or a local session) saves those
-  PDFs from a browser, as `.local.pdf` (never committed), and a verifier pass promotes them
-  (`docs/boards/verify/facts-r1/README.md` on the branch). Before T-21's endo and anes items are written from them; the
-  list is in T-21's table and `NEXT.md` item 3 there.
-- [ ] **Boards: `check-quotes.mjs` could fall back to NCBI's efetch** (2026-12-06, #621): Europe PMC's `fullTextXML`
-  answered 500 for every paper on 2026-12-05 and 06; `tools/boards/check-quotes.mjs` (on `claude/boards-hub`) could try
-  `eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc` next. A small tooling change for the next facts session.
+  #94, #98, #99, #110, #111; #621: #87, #103, #104, #106; merging into that branch is a standing OK since 2026-12-05), and
+  #91 through T-20 (#622, 2026-12-06). Left: #95 and #101 through T-16 and T-17.
+- [x] **Boards: 50 fact records wait for their sources** (2026-12-06, #621 on `claude/boards-hub`; Sam saved the PDFs to
+  the Drive folder Boards › Hubs the same day). Done in #627 (fact check round 2, merged into `claude/boards-hub`
+  2026-12-08): of the 52 records left by round 1, 43 verified, 6 partial (`EN-86` to `EN-88`, `LA-37`, `LA-40`, `MG-4`)
+  and 3 unverified (`EN-37`, a duplicate of `EN-8`, `EN-89` and `MG-3`), with a re-check of every rewrite
+  (`docs/boards/verify/facts-r2/README.md` on the branch). The AAE's 2019 Executive Summary became a source of its own,
+  `aae-treatment-standards-summary-2019`. What is still missing is the next line.
+- [ ] **Boards: the content will outgrow the build's size limit** (2026-12-09): `tools/build-boards.js` fails when
+  `hubs/boards/content/*.json` passes `SIZE_LIMIT` (3.5 MB raw, in `src/boards/config.js` on `claude/boards-hub`), a limit set
+  for the old single-file page (`BUILD_SPEC.md` 2.2 projected 2 to 3 MB at 1,200 items). At 175 items the content is 651 KB
+  (1.8 KB a question; about 88 KB of notes a unit), which projects to about 4.3 MB at 1,200, so the build would fail at about
+  unit 14. Gzipped it is about a quarter of that (questions 81 KB, notes 73 KB today). Decide before then: a limit on the
+  gzipped size, or questions split by unit (the engine loads `questions.json` whole). Sam's call if it changes what a phone
+  downloads.
+- [ ] **Boards: 2 fact records still need their sources** (2026-12-08, from #627): `EN-89` cites `endo-outcomes-cos-2025`
+  (an aae.org page: save it as a PDF), `MG-3` cites `aap-mucogingival-2018` (Wiley). Optional: the AAE's full 2019
+  Treatment Standards (`aae-retreatment-2019`) would let `EN-86` to `EN-88` lose `partial`. Sam saves them to the Drive
+  folder Boards › Hubs and a facts session promotes them, as round 2 did. No item may be keyed on them until then; the
+  list is also in `NEXT.md` item 3 and T-21's table on the branch.
+- [x] **Boards: `check-quotes.mjs` could fall back to NCBI's efetch** (2026-12-06, #621): Europe PMC's `fullTextXML`
+  answered 500 for every paper on 2026-12-05 and 06. Done in #627: `tools/boards/check-quotes.mjs` (on
+  `claude/boards-hub`) tries `efetch.fcgi?db=pmc` when Europe PMC fails, and round 2 read two papers that way.
 - [x] **Boards: the High Likelihood check skips boards when its first unit is published** (Sam, 2026-11-21: "I have no idea so
   maybe just take it out for now"): on `claude/boards-hub`, `tools/ci/smoke.js`'s check for a lecture with questions but no
   topics skips the boards hub, and `LIKELY_TOPICS` stays empty ([boards](../hubs/boards.md)). Done in T-07 (#562): `boards` is
@@ -402,7 +422,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [x] **Boards: the T-06 brief's `--out` command** (2026-11-25, T-07, #562): `docs/boards/tasks/T-06.md` on `claude/boards-hub`
   still says `--out /tmp/boards-medcx/index.html`; since T-07, `--out` takes a folder (`--out /tmp/boards-medcx`, which gets
   `content/` and `game/`). Fix it in the next PR that touches that brief. Fixed with the INBDE-only change (#574).
-- [ ] **Boards: T-10 (case sets) is on `main`** (2026-11-30, #590): when `main` is next merged into `claude/boards-hub`,
+- [x] **Boards: T-10 (case sets) is on `main`** (2026-11-30, #590; done: #618 marked T-10 done on the branch, and since #622
+  the branch's smoke test walks boards' own published cases, with `checkCases()` passing in the build): when `main` is next merged into `claude/boards-hub`,
   mark T-10 done in `docs/boards/` there (its brief and `NEXT.md`); check that `tools/ci/smoke.js`'s Cases walk comes
   through that branch's merge whole (it picks the first hub with cases, else one with a lecture of three
   multiple-choice questions); and once a unit is published with cases, check that `node tools/build-boards.js` passes the
@@ -414,7 +435,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   Each keeps Review of Systems the same. They come to `main` with the boards merge, or sooner in their own PR. Either way,
   merge them by hand, not by taking one side. (#586, with T-08: merged by hand; `LIKELY_SKIP` and `lintBoards` stay on the
   boards branch, where `"hy": false` takes `LIKELY_SKIP`'s place at its next merge of `main`.)
-- [ ] **Boards: after T-09, on `claude/boards-hub`** (2026-11-30, #585): once `main` is merged into the branch,
+- [x] **Boards: after T-09, on `claude/boards-hub`** (2026-11-30, #585; done in #618: `home.when` is out, T-09 is marked done,
+  and the smoke test's "an exam with no date yet" check came through): once `main` is merged into the branch,
   `hubs/boards/index.html`'s `home.when` ("About August 2028 · dates aren't announced yet") repeats what Home's card now
   says under the note ("Dates aren't announced yet"): drop it, or say something else there. Mark T-09 done in
   `docs/boards/NEXT.md`. The smoke test's new "an exam with no date yet" check takes `firstHub` on `main` since #586, as T-07's
@@ -429,7 +451,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   and `select sh_retention_run()->'counts'->>'answers_folded'` (0: boards isn't on the site). Then, in that PR: append it to
   `supabase/schema.sql`, take it off `supabase/pending-migrations.txt`, and tick package 3's box in
   [the plan for years](2026-11-22-sustainable-for-years.md) and its box in [the engine task](2026-11-22-boards-onto-the-engine.md).
-- [ ] **Boards: after T-13, on `claude/boards-hub`** (2026-11-30, #593): mark T-13 done in `docs/boards/NEXT.md`, with
+- [x] **Boards: after T-13, on `claude/boards-hub`** (2026-11-30, #593; done in #618: `docs/boards/tasks/T-13.md` and `NEXT.md`
+  say done, with the one change): mark T-13 done in `docs/boards/NEXT.md`, with
   its one change from `docs/boards/tasks/T-13.md`: the answer save reads `item_state` and doesn't write it on every answer
   (the nightly fold writes it; [game-server](../reference/game-server.md)). Nothing in the branch's files needs to change
   for it: `rolling_hubs` already lists `boards`.
