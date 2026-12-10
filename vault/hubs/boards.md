@@ -35,6 +35,10 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   https://github.com/smcmurry6-source/study-hubs/tree/claude/boards-hub/docs/boards
 - **Start at** `docs/boards/NEXT.md` on that branch (the handoff), then `docs/boards/DECISIONS.md` (Sam's boards
   decisions) and `docs/boards/PLAN_V2.md` (the plan Sam approved on 2026-10-11).
+- **Review of Systems' page comes down with the launch** (Sam, 2026-12-10: "Archive now, page later"): it archived after
+  Mock 2, but `hubs/review-of-systems/` stays on `main` because it is the last engine hub there and the engine's page tests run on
+  it. The launch PR (or the one right after) moves those tests onto boards and deletes the page: the steps are on
+  [the inbox](../tasks/inbox.md) ("When the boards hub reaches `main`").
 - **Branches and PRs:** branch from `claude/boards-hub` and open the PR into `claude/boards-hub`, never into `main`.
   It merges once its CI is green, without asking (Sam's standing OK, 2026-12-05; a merge commit when it brings `main`
   in); PR #70, the launch, still waits for Sam's "merge".

@@ -116,6 +116,10 @@ window.SH_DASH_DATA = {
      ]
     }
    ],
+   "archiveOn": {
+    "date": "2026-12-10",
+    "hour": 16
+   },
    "updated": "2026-11-20",
    "desc": "Every course on the two mock board exams (Thu Dec 3 and Thu Dec 10, 8:00 am to noon, 200 questions each): Head & Neck Anatomy, Dental Anatomy & Occlusion, Fundamentals I and II, Oral Microbiology, Neuroscience, Cardio & Respiratory, Renal, Heme & Endo, MSK & GI, Ethics & Professionalism, Evidence-Based Dentistry, Radiology and Emergencies in the Dental Clinic. Each course is a section cut into short parts: high-yield notes with a Plain English version, a cram list, board-style questions with patient boxes and every choice explained, High Likelihood Exam Questions, review tables and a 200-question timed mock.",
    "stateKey": "ros-state-v1"

@@ -1,8 +1,8 @@
 ---
 type: hub
-tags: [hub, live]
+tags: [hub, archived]
 hub: review-of-systems
-status: live
+status: archived
 ---
 
 # Review of Systems
@@ -14,6 +14,19 @@ with Respondus LockDown Browser and Monitor, INBDE style "with images & patient 
 courses" are Cardio & Respiratory, Renal, Heme & Endo and MSK & GI (Sam, 2026-11-19). The syllabus in the same Drive
 folder still has an earlier year's dates (Mon Nov 24 and Wed Dec 3): the intro deck's are this year's. Exam dates and
 check-in hours: its entry in `hubs.js`.
+
+**Archived on 2026-12-10, after Mock 2** (Sam, that afternoon: "no need to fix anything in review of systems, but still look at
+everything in case theres anything to learn. the class is over so you can take the hub down", then, asked how, "Archive now, page
+later"). Its **retrospective** is in `LESSONS.md` ("Hub retrospectives", written that afternoon with Mock 1's 12 check-ins and Mock 2's
+first: later ones go into the next audit) and its **recap** is on the dashboard (featured: `f1-adaptive-24`). What the archiving did
+(the 2026-12-10 lessons audit): `archiveOn` 4 pm in its `hubs.js` entry (its Mock 2 check-in keeps going), the **Cram Session video and
+its Study guide out** (`video` out of `content/core.json`, `content/cram.json` deleted; the audio site drops the video's files two weeks
+later by itself), the hub out of `sw.js`'s `HUBS` and `NO_ARCADE`, and Ask Timmy's two mock-day pg_cron jobs removed. It had no
+narration or Timmy Time to take off. **Its page and content stay in `hubs/review-of-systems/` until the boards hub reaches `main`**:
+it is the last hub on the engine there, and the engine's page tests (the smoke test's engine checks, `tools/ci/quiet.js`,
+`tools/ci/card.js`, `tools/release/admin-ui.js` and the rest) run on it. Taking it down then is a line in
+[the inbox](../tasks/inbox.md). Until then, edit nothing in it (Sam: no fixes), except what a test of the engine needs. The notes
+below describe the hub as it ran.
 
 ## Before you work on it
 
@@ -240,6 +253,6 @@ Open items for this hub are lines in [the inbox](../tasks/inbox.md) tagged Revie
 ## History
 
 Grep the change log (`DEPLOY_NOTES*.md`, its monthly archives included) for `review-of-systems`. Built:
-[the task](../tasks/done/2026-11-19-review-of-systems-hub.md). Retrospective (once archived): `LESSONS.md`.
+[the task](../tasks/done/2026-11-19-review-of-systems-hub.md). Retrospective: `LESSONS.md`, "Hub retrospectives" (2026-12-10).
 
 Related: [home](../home.md) · [build-a-hub](../how-to/build-a-hub.md) · [heme-endo-exam3](heme-endo-exam3.md)
