@@ -189,6 +189,16 @@
      "src": "cdc-dental-summary-2016",
      "loc": "Key Recommendations for Safe Injection Practices (note on local anesthesia)",
      "quote": "When using a dental cartridge syringe to administer local anesthesia, do not use the needle or anesthetic cartridge for more than one patient."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Safe Injection Practices",
+     "quote": "Do not combine the leftover contents of single-use vials for later use."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Safe Injection Practices (note on local anesthesia)",
+     "quote": "Ensure that the dental cartridge syringe is appropriately cleaned and heat sterilized before use on another patient."
     }
    ],
    "units": [
@@ -219,6 +229,16 @@
      "src": "cdc-dental-ic-2003",
      "loc": "Recommendations / Aseptic Technique for Parenteral Medications",
      "quote": "Cleanse the access diaphragm with 70% alcohol before inserting a device into the vial (IA)"
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Safe Injection Practices",
+     "quote": "Dedicate multidose vials to a single patient whenever possible."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Safe Injection Practices",
+     "quote": "restricted to a centralized medication area and should not enter the immediate patient treatment area"
     }
    ],
    "see": [
@@ -835,8 +855,8 @@
    "id": "IP-7",
    "status": "verified",
    "risk": "high",
-   "claim": "Heat-sensitive critical and semicritical items can be sterilized by immersion in an FDA-cleared liquid chemical sterilant, but this needs about 12 hours of immersion, cannot be verified with biological indicators, and the items must be rinsed with sterile water, handled aseptically and not stored as sterile; shorter immersions of 12 to 90 minutes give high-level disinfection only. Ethylene oxide takes 10 to 48 hours, is impractical in private practice and cannot sterilize handpieces. Liquid sterilants/high-level disinfectants (e.g., glutaraldehyde) are toxic and are never used on environmental surfaces.",
-   "conditions": "CDC 2003 background (Other Sterilization Methods) and recommendations VI.A.6 and VI.A.8 (IB, IC). The immersion times are the guideline's approximate figures; the product label governs the actual time. The 2003 guideline discourages heat-sensitive semicritical items that need liquid chemicals at all.",
+   "claim": "Heat-sensitive critical and semicritical items can be sterilized by immersion in an FDA-cleared liquid chemical sterilant, but this can require about 12 hours of complete immersion (so it is almost never used to sterilize instruments), cannot be verified with biological indicators, and the items must be rinsed with sterile water, handled aseptically and not stored as sterile; shorter immersions of 12 to 90 minutes give high-level disinfection only. Ethylene oxide takes 10 to 48 hours, is impractical in private practice and cannot sterilize handpieces. Liquid sterilants/high-level disinfectants (e.g., glutaraldehyde) are toxic and are never used on environmental surfaces.",
+   "conditions": "CDC 2003 background (Other Sterilization Methods) and recommendations VI.A.6 and VI.A.8 (IB, IC). The immersion times are the guideline's approximate figures; the product label governs the actual time. The 2003 guideline discourages heat-sensitive semicritical items that need liquid chemicals at all. Key ~12 h as CDC's approximate figure only; the label sets the time.",
    "cites": [
     {
      "src": "cdc-dental-ic-2003",
@@ -863,6 +883,9 @@
     "infect"
    ],
    "topic": "instrument-processing",
+   "errata": [
+    "2026-12-10: 'needs about 12 hours of immersion' became 'can require about 12 hours of complete immersion (so it is almost never used to sterilize instruments)', CDC's hedged figure (fresh checker pass before publication)"
+   ],
    "recorded": "2026-12-10"
   },
   {
@@ -941,7 +964,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "Biological indicators (spore tests with highly resistant Geobacillus or Bacillus spores) are the most accepted monitor because they test killing directly. CDC recommends a spore test at least once a week for each sterilizer, with an unprocessed control from the same lot that should grow, and a biological indicator in every load that contains an implantable device, with the implant held until the result is known whenever possible.",
-   "conditions": "CDC 2003 recommendations VI.F.6 and VI.F.7 (category IB), restated in the 2016 Summary's checklist. 'At least weekly' is CDC's minimum; ADA notes a state dental board may require more, so a stem keyed on a state rule must say so. In an emergency, quarantining an implant may be impossible (CDC 2003). In-office incubation gives results in about 24-48 hours and mail-in services take about a week (ADA).",
+   "conditions": "CDC 2003 recommendations VI.F.6 and VI.F.7 (category IB), restated in the 2016 Summary's checklist. 'At least weekly' is CDC's minimum; ADA notes a state dental board may have different requirements, so a stem keyed on a state rule must say so. In an emergency, quarantining an implant may be impossible (CDC 2003). In-office incubation gives results in about 24-48 hours and mail-in services take about a week (ADA).",
    "stem_names": [
     "CDC"
    ],
@@ -982,7 +1005,7 @@
    "id": "SM-3",
    "status": "verified",
    "risk": "high",
-   "claim": "After a positive spore test: take the sterilizer out of service, review procedures (loading, packaging, indicators) for operator error, correct what's found and retest with biological, mechanical and chemical indicators; a negative repeat spore test with normal other indicators means the sterilizer returns to service. If the repeat test is also positive, it stays out of service until inspected or repaired, everything run through it after the last negative spore test is recalled and reprocessed where possible, and it must pass spore tests in three consecutive empty-chamber cycles before reuse.",
+   "claim": "After a positive spore test: take the sterilizer out of service, review procedures (loading, packaging, indicators) for operator error, correct what's found and retest with biological, mechanical and chemical indicators; a negative repeat spore test with normal other indicators means the sterilizer returns to service. If the repeat test is also positive, it stays out of service until it is inspected or repaired, or until the exact cause of the positive test is found (and corrected), everything run through it after the last negative spore test is recalled and reprocessed where possible, and it must pass spore tests in three consecutive empty-chamber cycles before reuse.",
    "conditions": "CDC 2003 recommendations VI.F.8-9 (category II), as ADA restates them. After a single positive with normal mechanical and chemical results, items other than implantables need not necessarily be recalled under CDC's approach (common causes: overloading, poor package separation, too much wrapping); a more conservative approach that treats every positive as a failure is always used for methods other than steam (SM-4).",
    "cites": [
     {
@@ -1004,6 +1027,16 @@
      "src": "cdc-dental-ic-2003",
      "loc": "Recommendations / VI. F. Sterilization Monitoring",
      "quote": "rechallenge the sterilizer with biological indicator tests in three consecutive empty chamber sterilization cycles after the cause of the sterilizer failure has been determined and corrected (II)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "Do not use the sterilizer until it has been inspected or repaired or the exact reason for the positive test has been determined (II)"
+    },
+    {
+     "src": "ada-infection-control",
+     "loc": "What to Do When Results Confirm Sterilization Failure",
+     "quote": "the sterilizer should not be used until the reason for failure has been identified and corrected"
     }
    ],
    "see": [
@@ -1014,6 +1047,9 @@
     "infect"
    ],
    "topic": "sterilization-monitoring",
+   "errata": [
+    "2026-12-10: after a repeat positive, 'until inspected or repaired' became 'until it is inspected or repaired, or until the exact cause of the positive test is found (and corrected)' (fresh checker pass before publication)"
+   ],
    "recorded": "2026-12-10"
   },
   {
@@ -1133,7 +1169,7 @@
    "id": "ES-3",
    "status": "verified",
    "risk": "high",
-   "claim": "Housekeeping surfaces are cleaned routinely with either detergent and water or a hospital-grade EPA-registered disinfectant/detergent, and walls, blinds and curtains only when visibly dusty or soiled; cleaning solutions are made fresh each day. A spill of blood or other potentially infectious material on any surface is promptly contained, wiped up with absorbent material, and the surface decontaminated with an EPA-registered hospital disinfectant (low to intermediate level, by spill size and surface porosity); prompt removal and disinfection is required by OSHA. If no registered product is at hand, a 1:100 dilution of household bleach (about 1/4 cup of 5.25% bleach per gallon of water) works.",
+   "claim": "Housekeeping surfaces are cleaned routinely with either detergent and water or a hospital-grade EPA-registered disinfectant/detergent, and walls, blinds and curtains only when visibly dusty or soiled; cleaning solutions are made fresh each day. A spill of blood or other potentially infectious material on any surface is promptly contained, wiped up with absorbent material, and the surface decontaminated with an EPA-registered hospital disinfectant (low to intermediate level, by spill size and surface porosity); prompt removal and disinfection is required by OSHA. If sodium hypochlorite is used, an EPA-registered hypochlorite product is preferred; if none is available, a 1:100 dilution of household bleach (about 1/4 cup of 5.25% bleach per gallon of water) is a cheap and effective disinfectant.",
    "conditions": "CDC 2003 recommendations VII.C and VII.D (IB, IC, II) and background; the duty to clean up blood promptly is an OSHA requirement (Bloodborne Pathogens Standard), the rest are CDC recommendations. ADA's page says housekeeping surfaces should get a low-level disinfectant, where CDC allows detergent and water alone; the 2016 Summary says soap and water, or disinfection if visibly contaminated with blood.",
    "cites": [
     {
@@ -1155,6 +1191,11 @@
      "src": "ada-infection-control",
      "loc": "Disinfection and Sterilization of Patient-Care Items and Environmental Surfaces",
      "quote": "Such surfaces should be cleaned and disinfected with a low-level disinfectant ."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Cleaning and Disinfection Strategies for Blood Spills",
+     "quote": "If sodium hypochlorite is chosen, an EPA-registered sodium hypochlorite product is preferred. However, if such products are unavailable"
     }
    ],
    "see": [
@@ -1164,6 +1205,9 @@
     "infect"
    ],
    "topic": "surfaces-and-barriers",
+   "errata": [
+    "2026-12-10: 'If no registered product is at hand, a 1:100 dilution of household bleach works' became 'If sodium hypochlorite is used, an EPA-registered hypochlorite product is preferred; if none is available, a 1:100 dilution ... is a cheap and effective disinfectant' (fresh checker pass before publication)"
+   ],
    "recorded": "2026-12-10"
   },
   {
@@ -1489,8 +1533,8 @@
    "id": "WL-9",
    "status": "verified",
    "risk": "high",
-   "claim": "When a boil-water advisory is canceled, flush the waterlines the way the local water utility directs. If the utility gives no guidance, flush dental waterlines and faucets for 1 to 5 minutes before patient care, then disinfect the dental waterlines following the dental unit manufacturer's recommendations.",
-   "conditions": "CDC 2003 recommendation VIII.B.2 (flushing category IC; disinfection category II). The 1-5 minute figure applies only when the utility provides no guidance; don't confuse it with the 20-30 second between-patient flush (WL-4).",
+   "claim": "When a boil-water advisory is canceled, flush the waterlines (faucets, waterlines and dental equipment) the way the local water utility directs; if it gives no guidance, flush dental waterlines and faucets for 1 to 5 minutes before patient care. In either case, then disinfect the dental waterlines as the dental unit manufacturer recommends.",
+   "conditions": "CDC 2003 recommendation VIII.B.2 (flushing category IC; disinfection category II). The 1-5 minute figure applies only when the utility provides no guidance (CDC's background notes there is no consensus on duration); disinfection is a separate item that applies either way; don't confuse it with the 20-30 second between-patient flush (WL-4).",
    "cites": [
     {
      "src": "cdc-dental-ic-2003",
@@ -1501,6 +1545,16 @@
      "src": "cdc-dental-ic-2003",
      "loc": "Recommendations / VIII. Dental Unit Waterlines, Biofilm, and Water Quality / B. Boil-Water Advisories",
      "quote": "Disinfect dental waterlines as recommended by the dental unit manufacturer (II)."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Boil-Water Advisories",
+     "quote": "All incoming waterlines from the public water system inside the dental office (e.g., faucets, waterlines, and dental equipment) should be flushed."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Boil-Water Advisories",
+     "quote": "After the incoming public water system lines are flushed, dental unit waterlines should be disinfected according to the manufacturer's instructions"
     }
    ],
    "see": [
@@ -1511,6 +1565,9 @@
     "infect"
    ],
    "topic": "waterlines",
+   "errata": [
+    "2026-12-10: disinfection no longer reads as applying only when the utility gives no guidance: 'If the utility gives no guidance, flush ..., then disinfect' became 'flush as the utility directs (or 1 to 5 minutes without guidance); in either case, then disinfect' (fresh checker pass before publication)"
+   ],
    "recorded": "2026-12-10"
   },
   {
@@ -1614,8 +1671,8 @@
    "id": "AR-4",
    "status": "verified",
    "risk": "high",
-   "claim": "A surgical mask is not a respirator: most are not NIOSH-certified, do not protect the wearer from TB and do not meet OSHA's respiratory protection requirements. When airborne precautions are needed (e.g., a patient with TB), staff wear a NIOSH-certified particulate respirator such as an N95 (N99 and N100 also qualify), used within a respiratory protection program that includes training and fit testing. 'N95' means the filter stops at least 95% of 1-µm particles.",
-   "conditions": "CDC 2003, Masks, Protective Eyewear, Face Shields discussion and the TB section. A surgical N95 is both a surgical mask and a certified respirator. The managing of an active TB patient (postpone care, airborne isolation) is TB-1; this record covers only the mask/respirator distinction. Settings that don't treat active TB patients need no written respiratory protection program.",
+   "claim": "A surgical mask is not a respirator: most are not NIOSH-certified, do not protect the wearer from TB and do not meet OSHA's respiratory protection requirements. When airborne precautions are needed (e.g., a patient with TB), staff wear a NIOSH-certified particulate respirator such as an N95 (N99 and N100 also qualify), used within a respiratory protection program that includes training and fit testing. 'N95' means a filter efficiency of more than 95% for 1-µm particles (unloaded filter, flow under 50 L/min).",
+   "conditions": "CDC 2003, Masks, Protective Eyewear, Face Shields discussion and the TB section. A surgical N95 is both a surgical mask and a certified respirator. The managing of an active TB patient (postpone care, airborne isolation) is TB-1; this record covers only the mask/respirator distinction. Settings that do not treat active TB patients and do not perform cough-inducing procedures on potential active TB patients need no written respiratory protection program. Surgical masks also have >95% bacterial filtration efficiency (CDC 2003): don't key the 95 figure as what distinguishes an N95; certification (NIOSH) and fit do.",
    "cites": [
     {
      "src": "cdc-dental-ic-2003",
@@ -1630,12 +1687,22 @@
     {
      "src": "cdc-dental-ic-2003",
      "loc": "Personal Protective Equipment / Masks, Protective Eyewear, Face Shields",
-     "quote": "N95 refers to the ability to filter 1-µm particles in the unloaded state with a filter efficiency of >95%"
+     "quote": "N95 refers to the ability to filter 1-µm particles in the unloaded state with a filter efficiency of >95% (i.e., filter leakage <5%), given flow rates of <50 L/min"
     },
     {
      "src": "cdc-dental-ic-2003",
      "loc": "Personal Protective Equipment / Masks, Protective Eyewear, Face Shields",
      "quote": "This program should include training and fit testing to ensure an adequate seal between the edges of the respirator and the wearer's face."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Personal Protective Equipment / Masks, Protective Eyewear, Face Shields",
+     "quote": "A surgical mask protects against microorganisms generated by the wearer, with >95% bacterial filtration efficiency"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Special Considerations / Mycobacterium tuberculosis",
+     "quote": "Settings that do not require use of respiratory protection because they do not treat active TB patients and do not perform cough-inducing procedures on potential active TB patients do not need to develop a written respiratory protection program."
     }
    ],
    "see": [
@@ -1646,6 +1713,9 @@
     "micro"
    ],
    "topic": "aerosols",
+   "errata": [
+    "2026-12-10: 'the filter stops at least 95% of 1-µm particles' became 'a filter efficiency of more than 95% for 1-µm particles (unloaded filter, flow under 50 L/min)'; the no-program exception now also requires no cough-inducing procedures on potential active TB patients (fresh checker pass before publication)"
+   ],
    "recorded": "2026-12-10"
   },
   {
@@ -1849,8 +1919,8 @@
    "id": "WA-6",
    "status": "verified",
    "risk": "high",
-   "claim": "The EPA dental effluent rule (40 CFR part 441, published 2017) requires dental offices that send amalgam process wastewater to a publicly owned treatment works (POTW) to remove amalgam solids with amalgam separators (or an equivalent removal device) that meet ANSI/ADA Specification 108 or ISO 11143 and achieve at least 95% removal efficiency. Existing offices had to comply by July 14, 2020. A new source, an office whose first discharge to a POTW came after July 14, 2017, has had to comply from that date on.",
-   "conditions": "Federal regulation (EPA, Clean Water Act pretreatment standard), 40 CFR 441.30(a) and 441.40, current in the 2025-07-01 CFR. The 95% is removal efficiency of amalgam solids; compliance is assessed by an accredited testing laboratory. A removal device other than a separator is allowed if it removes at least 95% of the mass of solids. Separator maintenance is WA-10; the best management practices WA-7; exemptions WA-8; the report WA-9.",
+   "claim": "The EPA dental effluent rule (40 CFR part 441, published 2017) requires dental offices that send amalgam process wastewater to a publicly owned treatment works (POTW) to remove amalgam solids, either with amalgam separators that comply with ANSI/ADA Specification 108 or ISO 11143 (versions requiring at least 95% removal efficiency), or with another amalgam removal device that removes at least 95% of the mass of solids. Existing offices had to comply by July 14, 2020; a new source (first discharge to a POTW after July 14, 2017) has had to comply from the start.",
+   "conditions": "Federal regulation (EPA, Clean Water Act pretreatment standard), 40 CFR 441.30(a) and 441.40, current in the 2025-07-01 CFR. The 95% is removal efficiency of amalgam solids; compliance is assessed by an accredited testing laboratory. A removal device other than a separator is allowed if it removes at least 95% of the mass of solids. Separator maintenance is WA-10; the best management practices WA-7; exemptions WA-8; the report WA-9. The rule does not apply to offices practicing exclusively oral pathology, oral and maxillofacial radiology, oral and maxillofacial surgery, orthodontics, periodontics or prosthodontics, to mobile units, or to offices that discharge no amalgam process wastewater to a POTW (441.10(c)-(e); WA-8).",
    "stem_names": [
     "EPA"
    ],
@@ -1874,6 +1944,11 @@
      "src": "epa-dental-effluent",
      "loc": "40 CFR 441.40 Pretreatment standards for new sources (PSNS)",
      "quote": "As of July 14, 2017, any new source subject to this part must comply with the requirements of § 441.30(a) and (b)"
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.30(a)(2)(i)",
+     "quote": "Removal efficiency of at least 95 percent of the mass of solids from all amalgam process wastewater."
     }
    ],
    "see": [
@@ -1887,6 +1962,9 @@
     "prof"
    ],
    "topic": "waste",
+   "errata": [
+    "2026-12-10: 'amalgam separators (or an equivalent removal device) that meet ANSI/ADA 108 or ISO 11143 and achieve at least 95% removal efficiency' became two paths: separators complying with ANSI/ADA 108 or ISO 11143 (95% versions), or another removal device removing at least 95% of the mass of solids (fresh checker pass before publication)"
+   ],
    "recorded": "2026-12-10"
   },
   {
@@ -2003,8 +2081,8 @@
    "id": "WA-10",
    "status": "verified",
    "risk": "high",
-   "claim": "Under the EPA amalgam rule, separators are inspected as their manufacturer's manual directs, and a separator that is not working properly must be repaired or replaced as soon as possible and within 10 business days of discovering the problem. Its amalgam-retaining unit is replaced on the manufacturer's schedule or when it reaches its maximum fill level, whichever comes first. A separator installed before June 14, 2017 counts as compliant until it is replaced or until June 14, 2027, whichever is sooner.",
-   "conditions": "Federal regulation, 40 CFR 441.30(a)(1)(iii)-(vi). The 10-day limit counts business days, not calendar days.",
+   "claim": "Under the EPA amalgam rule, separators are inspected as their manufacturer's manual directs, and a separator that is not working properly must be repaired or replaced as soon as possible and within 10 business days of discovering the problem. Its amalgam-retaining unit is replaced on the manufacturer's schedule or when it reaches its maximum fill level, whichever comes first. A separator installed before June 14, 2017 is deemed to meet the ANSI/ADA 108 or ISO 11143 standard and the sizing requirement until it is replaced (as after a malfunction) or until June 14, 2027, whichever is sooner. The inspection, repair and replacement rules still apply to it.",
+   "conditions": "Federal regulation, 40 CFR 441.30(a)(1)(iii)-(vi). The 10-day limit counts business days, not calendar days. Don't key grandfathered separators as exempt from inspection or maintenance.",
    "stem_names": [
     "EPA"
    ],
@@ -2038,6 +2116,9 @@
     "prof"
    ],
    "topic": "waste",
+   "errata": [
+    "2026-12-10: 'counts as compliant until it is replaced' became 'is deemed to meet the ANSI/ADA 108 or ISO 11143 standard and the sizing requirement until it is replaced (as after a malfunction)'; inspection, repair and replacement still apply (fresh checker pass before publication)"
+   ],
    "recorded": "2026-12-10"
   },
   {
@@ -2083,8 +2164,8 @@
    "id": "BE-2",
    "status": "verified",
    "risk": "high",
-   "claim": "Risk of infection after one needlestick from an infected source, highest to lowest: HBV, then HCV, then HIV. HBV from a source positive for both HBsAg and HBeAg: 22% to 31% clinical hepatitis (37% to 62% serologic infection); HBeAg-negative source: 1% to 6% clinical hepatitis. HCV: about 0.2% per percutaneous exposure (CDC 2020), about 0% after mucocutaneous exposure. HIV: about 0.3% per percutaneous exposure and about 0.1% after a mucous membrane exposure.",
-   "conditions": "HBV and HIV figures from CDC's 2003 dental guideline (HBV restated in the 2013 HCP guidance); HCV from CDC's 2020 HCP guidance, which replaces the older mean of 1.8% quoted in the 2003 guideline (and in many textbooks as the '30-3-0.3' rule). Key HCV on 0.2% only with the 2020 guidance named; don't put 1.8% in as a wrong choice next to it. HBeAg status, not HBsAg alone, drives the HBV risk.",
+   "claim": "HBV carries by far the highest risk of infection after a needlestick from an infected source. HBV from a source positive for both HBsAg and HBeAg: 22% to 31% clinical hepatitis (37% to 62% serologic infection); HBeAg-negative source: 1% to 6% clinical hepatitis (23% to 37% serologic infection). HCV: about 0.2% per percutaneous exposure (CDC 2020), about 0% after mucocutaneous exposure. HIV: about 0.3% per percutaneous exposure and about 0.1% after a mucous membrane exposure.",
+   "conditions": "HBV and HIV figures from CDC's 2003 dental guideline (HBV restated in the 2013 HCP guidance); HCV from CDC's 2020 HCP guidance, which replaces the older mean of 1.8% quoted in the 2003 guideline (and in many textbooks as the '30-3-0.3' rule). Key HCV on 0.2% only with the 2020 guidance named; don't put 1.8% in as a wrong choice next to it. HBeAg status, not HBsAg alone, drives the HBV risk. Don't key a rank between HCV and HIV: by CDC 2020 HCV (0.2%) is below HIV (0.3%), while the older 30-3-0.3 teaching (HCV 1.8%, CDC 2003) puts it above. An item asking for a rank between them is not keyable on this record.",
    "stem_names": [
     "CDC"
    ],
@@ -2092,7 +2173,7 @@
     {
      "src": "cdc-dental-ic-2003",
      "loc": "Hepatitis B Virus",
-     "quote": "the risk of developing clinical hepatitis if the blood was positive for both HBsAg and HBeAg was 22%--31%; the risk of developing serologic evidence of HBV infection was 37%--62% (19). By comparison, the risk of developing clinical hepatitis from a needle contaminated with HBsAg-positive, HBeAg-negative blood was 1%--6%"
+     "quote": "the risk of developing clinical hepatitis if the blood was positive for both HBsAg and HBeAg was 22%--31%; the risk of developing serologic evidence of HBV infection was 37%--62% (19). By comparison, the risk of developing clinical hepatitis from a needle contaminated with HBsAg-positive, HBeAg-negative blood was 1%--6%, and the risk of developing serologic evidence of HBV infection, 23%--37%"
     },
     {
      "src": "cdc-hcv-hcp-2020",
@@ -2111,6 +2192,9 @@
     "medcx"
    ],
    "topic": "sharps-exposure",
+   "errata": [
+    "2026-12-10: 'highest to lowest: HBV, then HCV, then HIV' became 'HBV carries by far the highest risk' (by the 2020 HCV figure HCV is below HIV); added the HBeAg-negative serologic 23% to 37% (fresh checker pass before publication)"
+   ],
    "recorded": "2026-12-10"
   },
   {
@@ -2127,7 +2211,7 @@
     },
     {
      "src": "cdc-hbv-hcp-2013",
-     "loc": "Testing of HCP Exposed to an HBsAg-Positive or Unknown Source",
+     "loc": "Managing HCP Who Lack Documentation of Vaccination, are Unvaccinated or Incompletely Vaccinated",
      "quote": "If the source patient is HBsAg-positive or has unknown HBsAg status, the HCP should receive 1 dose of HBIG and 1 dose of HepB vaccine administered as soon as possible after the exposure."
     },
     {
@@ -2157,7 +2241,7 @@
    "id": "BE-4",
    "status": "verified",
    "risk": "high",
-   "claim": "Hepatitis C exposure: there is no post-exposure prophylaxis. Test the source and the worker at baseline promptly, ideally within the first 48 hours (the worker for anti-HCV, with an HCV RNA test if positive). If the source is HCV RNA positive or can't be tested, test the worker for HCV RNA at 3 to 6 weeks, then do a final anti-HCV test at 4 to 6 months.",
+   "claim": "Hepatitis C exposure: post-exposure prophylaxis is not recommended (CDC 2020); the strategy is to test and, if infection occurs, treat with direct-acting antivirals. Test the source and the worker at baseline promptly, ideally within the first 48 hours (the worker for anti-HCV, with an HCV RNA test if positive). If the source is HCV RNA positive or can't be tested, test the worker for HCV RNA at 3 to 6 weeks, then do a final anti-HCV test at 4 to 6 months.",
    "conditions": "CDC 2020 HCP guidance (MMWR RR-6), which replaced the 2001 schedule. The strategy is to test, then treat with direct-acting antivirals if infection occurs; they are not given as PEP. For the source, an HCV RNA test is the preferred first test. The final test is at 4 to 6 months; a stem saying '6 months' fits it, but don't key 3 months. No follow-up is needed for a source who is anti-HCV positive but HCV RNA negative.",
    "cites": [
     {
@@ -2179,6 +2263,11 @@
      "src": "cdc-hcv-hcp-2020",
      "loc": "Testing 4–6 Months Postexposure",
      "quote": "For all HCP for whom follow-up testing is recommended, a final test for anti-HCV at 4–6 months with testing for HCV RNA if positive"
+    },
+    {
+     "src": "cdc-hcv-hcp-2020",
+     "loc": "HCV PEP Not Recommended",
+     "quote": "HCV PEP with DAA therapy is not routinely recommended."
     }
    ],
    "see": [
@@ -2189,6 +2278,12 @@
     "medcx"
    ],
    "topic": "sharps-exposure",
+   "stem_names": [
+    "CDC"
+   ],
+   "errata": [
+    "2026-12-10: 'there is no post-exposure prophylaxis' became 'post-exposure prophylaxis is not recommended (CDC 2020); test, and treat with DAAs if infection occurs'; stem_names CDC added (fresh checker pass before publication)"
+   ],
    "recorded": "2026-12-10"
   },
   {
@@ -2297,6 +2392,16 @@
      "src": "cdc-hbv-hcp-2013",
      "loc": "Vaccination",
      "quote": "HCP refusing HepB vaccination can obtain vaccination at a later date at no expense if the HCP is still covered under OSHA's Bloodborne Pathogens Standard."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(f)(1)(ii)",
+     "quote": "(A) Made available at no cost to the employee;"
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(f)(2)(iii)",
+     "quote": "If the employee initially declines hepatitis B vaccination but at a later date while still covered under the standard decides to accept the vaccination, the employer shall make available hepatitis B vaccination at that time."
     }
    ],
    "see": [
@@ -2357,7 +2462,7 @@
    "cites": [
     {
      "src": "cdc-hbv-hcp-2013",
-     "loc": "Testing of HCP Exposed to an HBsAg-Positive or Unknown Source",
+     "loc": "Managing HCP Who Lack Documentation of Vaccination, are Unvaccinated or Incompletely Vaccinated / revaccination of HCP with anti-HBs <10 mIU/mL after the primary series",
      "quote": "administration of a second complete 3-dose series on an appropriate schedule, followed by anti-HBs testing 1–2 months after the third dose, usually is more practical than conducting serologic testing after each additional dose of vaccine."
     },
     {
