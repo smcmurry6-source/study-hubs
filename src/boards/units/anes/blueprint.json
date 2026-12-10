@@ -34,7 +34,7 @@
     { "concept": "articaine-plasma-metabolism", "sec": "anes-amides-esters", "refs": ["LA-64", "LA-15", "LIV-6"], "hy": "Articaine is the amide cleared mostly by plasma esterases.", "siblings": 1, "cog": 2, "phase": "plan" },
     { "concept": "ester-topical-sensitivity", "sec": "anes-amides-esters", "refs": ["LA-66", "LA-19", "LA-20"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
 
-    { "concept": "tca-vasoconstrictor-choice", "sec": "anes-vasoconstrictors", "refs": ["VC-5", "VC-3"], "hy": "TCAs exaggerate vasoconstrictors, levonordefrin most: minimize epinephrine and inject slowly.", "siblings": 2, "cog": 3, "phase": "plan" },
+    { "concept": "tca-vasoconstrictor-choice", "sec": "anes-vasoconstrictors", "refs": ["VC-5", "VC-3"], "hy": "TCAs and SNRIs exaggerate vasoconstrictors: minimize epinephrine and inject slowly.", "siblings": 2, "cog": 3, "phase": "plan" },
     { "concept": "sulfite-sensitivity-plain-anesthetic", "sec": "anes-vasoconstrictors", "refs": ["VC-11", "LA-10"], "hy": "The bisulfite comes with the vasoconstrictor: a plain anesthetic avoids it.", "siblings": 1, "cog": 3, "phase": "plan" },
     { "concept": "recent-stimulant-use", "sec": "anes-vasoconstrictors", "refs": ["VC-7"], "hy": null, "siblings": 1, "cog": 3, "phase": "plan" },
     { "concept": "epinephrine-solution-acidity", "sec": "anes-vasoconstrictors", "refs": ["VC-10", "VC-9"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },

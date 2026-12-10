@@ -628,7 +628,8 @@
    "id": "VC-5",
    "status": "verified",
    "risk": "high",
-   "claim": "TCAs and SNRIs block norepinephrine reuptake, so injected epinephrine and especially levonordefrin (mainly alpha effects, so the effect is mostly on BP) can have exaggerated, prolonged effects; minimize the epinephrine dose and inject slowly. Amphetamines (e.g., Adderall) and atomoxetine share this concern; SSRIs, trazodone, mirtazapine and bupropion do not have significant epinephrine interactions.",
+   "claim": "TCAs and SNRIs block norepinephrine reuptake, so injected epinephrine (and levonordefrin, whose effect is mainly on blood pressure) can have exaggerated, prolonged effects: minimize the epinephrine dose or give it over time, and inject slowly. The effect is likely dose dependent: low TCA doses (10-25 mg, as for chronic pain) may not show it. Amphetamines (e.g., Adderall) and atomoxetine share this concern; SSRIs, trazodone, mirtazapine and bupropion do not have significant epinephrine interactions.",
+   "conditions": "The source does not rank levonordefrin above epinephrine: dog studies found both enhanced with TCAs (a 0.05 mg vasoconstrictor limit was suggested from them), and the authors note the interaction may not occur with chronic dosing. Key nothing on levonordefrin being exaggerated most, and nothing on the 0.05 mg figure as a rule.",
    "cites": [
     {
      "src": "saraghi-2017",
@@ -639,6 +640,26 @@
      "src": "saraghi-2017",
      "loc": "Drug interactions",
      "quote": "The SSRIs and other atypical antidepressants (eg, trazadone, mirtazapine, bupropion) do not have significant epinephrine or ephedrine interactions"
+    },
+    {
+     "src": "saraghi-2017",
+     "loc": "Drug interactions",
+     "quote": "If possible, injected epinephrine in local anesthetic solutions should be minimized or injections given over time to minimize systemic absorption. Slow injection may also help to limit systemic absorption"
+    },
+    {
+     "src": "saraghi-2017",
+     "loc": "Drug interactions",
+     "quote": "Particularly with the TCAs, these effects are likely dose dependent"
+    },
+    {
+     "src": "saraghi-2017",
+     "loc": "Drug interactions",
+     "quote": "the actions of epinephrine and levonordefrin have been enhanced in dogs receiving TCAs and local anesthetic with these vasoconstrictors"
+    },
+    {
+     "src": "saraghi-2017",
+     "loc": "Drug interactions",
+     "quote": "other drugs that exhibit norepinephrine reuptake inhibition, such as the amphetamines (eg, Adderall) and atomoxetine (Strattera) used for attention deficit–hyperactivity disorders, can exhibit the same drug interaction concerns"
     }
    ],
    "units": [
