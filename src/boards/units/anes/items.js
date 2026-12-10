@@ -1,9 +1,16 @@
-// Local anesthesia, sedation and pain control (U14): the items and cases of blueprint.json (T-21 part B, 2026-12-10),
-// drafted by helper agents from the fact records and checked by fresh checker agents (docs/boards/verify/anes-r1 on),
-// with the verified benchmark item that belongs to anes (docs/boards/bench/items.js; b-anes-0003 keeps its id and
+// Local anesthesia, sedation and pain control (U14): 33 of the 36 items and the 3 cases of blueprint.json (T-21 part B,
+// 2026-12-10; three failed stage 4b and were dropped, their ids retired: docs/boards/verify/anes-r3; c-anes-0003 kept two
+// items), drafted by helper agents from the fact records and checked by fresh checker agents (docs/boards/verify/anes-r1 to
+// anes-r5), with the verified benchmark item that belongs to anes (docs/boards/bench/items.js; b-anes-0003 keeps its id and
 // checked record). Keys follow the FDA labels on DailyMed, the ADA's 2025 sedation guideline, the AAPD's local anesthesia
 // and nitrous oxide best practices (named in the stem) and the cited reviews; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-10';
+const CHECKED_ON = '2026-12-10';
+const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/anes-r1; not high-risk)', round: 1 };
+const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/anes-r1)', round: 1 };
+const R2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/anes-r2)', round: 2 };
+const R3 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/anes-r3)', round: 3 };
+const R5 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/anes-r5)', round: 5 };
 const BASE = {
   lec: 'anes', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -13,7 +20,7 @@ const BASE = {
 const items = [
 
   // ---------- c-anes-0001: an adult hot tooth 30 with an incomplete block ----------
-  { ...BASE, id: 'b-anes-0102', case: 'c-anes-0001', phase: 'tx',
+  { ...BASE, id: 'b-anes-0102', case: 'c-anes-0001', phase: 'tx', checked: R3,
     stem: 'Before the first injection, based on the label for 2% lidocaine with epinephrine 1:100,000, what is his upper limit for lidocaine, in mg, at one visit?',
     choices: ['262 mg',
       '361 mg',
@@ -30,7 +37,7 @@ const items = [
     refs: ['LA-1', 'LA-5', 'VC-1'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2,
     concept: 'la-max-dose-calc', sec: 'anes-max-doses', hy: 'Two limits can apply: mg/kg and an absolute total; the lower wins.' },
 
-  { ...BASE, id: 'b-anes-0101', case: 'c-anes-0001', phase: 'tx',
+  { ...BASE, id: 'b-anes-0101', case: 'c-anes-0001', phase: 'tx', checked: R3,
     stem: 'Ten minutes after an inferior alveolar nerve block with 2% lidocaine with epinephrine 1:100,000, his lower lip and tongue are numb, but he feels sharp pain as access to tooth 30 begins. What is the best next step?',
     choices: ['Continue the access, since his numb lip and tongue show that the pulp is numb too',
       'Stop and reschedule, since more injections will not numb a tooth this painful',
@@ -46,7 +53,7 @@ const items = [
     refs: ['LA-71', 'LA-35', 'LA-36'], cc: 'CC19', fk: 'FK1', fk2: ['FK8'], cog: 3, diff: 2,
     concept: 'supplemental-anesthesia-hot-tooth', sec: 'anes-techniques', hy: 'Anesthesia is harder in acute pulpitis; the 2025 review adds a 4% articaine buccal infiltration to the block first, then supplemental (intraosseous, intraligamentary) injections.' },
 
-  { ...BASE, id: 'b-anes-0104', case: 'c-anes-0001', phase: 'plan',
+  { ...BASE, id: 'b-anes-0104', case: 'c-anes-0001', phase: 'plan', checked: R3,
     stem: 'The visit ends before the pulp of tooth 30 is removed, and the tooth still throbs. Which premedication, taken one hour before his next appointment, is most likely to improve the success of his local anesthesia at that visit?',
     choices: ['Acetaminophen',
       'Amoxicillin',
@@ -64,7 +71,7 @@ const items = [
 
 
   // ---------- c-anes-0002: an anxious teen with nitrous oxide/oxygen (AAPD) ----------
-  { ...BASE, id: 'b-anes-0105', case: 'c-anes-0002', phase: 'plan',
+  { ...BASE, id: 'b-anes-0105', case: 'c-anes-0002', phase: 'plan', checked: R3,
     stem: 'Restoring both teeth at one visit with nitrous oxide/oxygen is planned. According to the AAPD, which of the following argues against using the gas at this visit?',
     choices: ['His mild intermittent asthma',
       'His fear of dental visits',
@@ -80,7 +87,7 @@ const items = [
     refs: ['LA-53', 'RES-11', 'LA-56'], cc: 'CC19', fk: 'FK8', cog: 3, diff: 2,
     concept: 'nitrous-contraindication-screen', sec: 'anes-nitrous-sedation', hy: 'Recent middle-ear infection is on the AAPD list; asthma is not a contraindication.' },
 
-  { ...BASE, id: 'b-anes-0106', case: 'c-anes-0002', phase: 'tx',
+  { ...BASE, id: 'b-anes-0106', case: 'c-anes-0002', phase: 'tx', checked: R3,
     stem: 'At a later visit, nitrous oxide/oxygen is started for the two restorations. According to the AAPD, what can the gas be expected to do?',
     choices: ['Calm him and block pulpal pain in teeth 19 and 30',
       'Calm him, leaving pulpal sensitivity unchanged',
@@ -96,7 +103,7 @@ const items = [
     refs: ['LA-56', 'LA-74'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2,
     concept: 'nitrous-is-not-local-anesthesia', sec: 'anes-nitrous-sedation' },
 
-  { ...BASE, id: 'b-anes-0108', case: 'c-anes-0002', phase: 'fu',
+  { ...BASE, id: 'b-anes-0108', case: 'c-anes-0002', phase: 'fu', checked: R3,
     stem: 'The restorations are finished, and the nitrous oxide is turned off. Following the AAPD, what should he breathe next, and for how long?',
     choices: ['100% oxygen for about 2 to 3 minutes',
       '100% oxygen for at least 5 minutes',
@@ -112,7 +119,7 @@ const items = [
     refs: ['LA-52', 'LA-75', 'LA-74'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2,
     concept: 'post-nitrous-oxygen', sec: 'anes-nitrous-sedation' },
 
-  { ...BASE, id: 'b-anes-0109', case: 'c-anes-0002', phase: 'fu',
+  { ...BASE, id: 'b-anes-0109', case: 'c-anes-0002', phase: 'fu', checked: R3,
     stem: 'Both mandibular blocks were given at this visit. Following the AAPD, what should the dentist tell him and his mother before they leave?',
     choices: ['His teeth will stay numb longer than his lip; he should take precautions against biting',
       'His lip will stay numb longer than his teeth; he should take precautions against biting',
@@ -128,7 +135,7 @@ const items = [
     refs: ['LA-73'], cc: 'CC27', fk: 'FK8', cog: 2, diff: 2,
     concept: 'soft-tissue-self-injury', sec: 'anes-complications' },
 
-  { ...BASE, id: 'b-anes-0103', case: 'c-anes-0002', phase: 'fu',
+  { ...BASE, id: 'b-anes-0103', case: 'c-anes-0002', phase: 'fu', checked: R3,
     stem: 'The next afternoon the left side of his tongue is still numb, though all other numbness wore off that evening. He recalls an electric-shock feeling during the left block. Which statement agrees with the AAPD\'s guidance?',
     choices: ['The shock showed the needle was on target, so this numbness is to be expected',
       'The shock he felt during the block was a warning sign of persistent numbness',
@@ -146,7 +153,7 @@ const items = [
 
 
   // ---------- c-anes-0003: an older adult's "Novocaine allergy" on nortriptyline ----------
-  { ...BASE, id: 'b-anes-0111', case: 'c-anes-0003', phase: 'plan',
+  { ...BASE, id: 'b-anes-0111', case: 'c-anes-0003', phase: 'plan', checked: R5,
     stem: 'Her dentist wants a vasoconstrictor in the anesthetic for the crown preparation. Which plan best suits her medications?',
     choices: ['Articaine with epinephrine 1:100,000, since tricyclics interact with lidocaine itself',
       'Lidocaine with epinephrine 1:100,000, staying within the label maximum for her weight',
@@ -162,7 +169,7 @@ const items = [
     refs: ['VC-5', 'VC-3', 'LA-1', 'LA-6'], cc: 'CC19', fk: 'FK8', cog: 3, diff: 2,
     concept: 'tca-vasoconstrictor-choice', sec: 'anes-vasoconstrictors', hy: 'TCAs and SNRIs exaggerate vasoconstrictors: minimize epinephrine and inject slowly.' },
 
-  { ...BASE, id: 'b-anes-0112', case: 'c-anes-0003', phase: 'tx',
+  { ...BASE, id: 'b-anes-0112', case: 'c-anes-0003', phase: 'tx', checked: R5,
     stem: 'For the crown preparation on tooth 14, the palatal soft tissue will be anesthetized separately, and a posterior superior alveolar block is planned for the tooth. With that block alone, which part of the tooth itself is most likely to stay sensitive to the bur?',
     choices: ['The mesiobuccal aspect',
       'The distobuccal aspect',
@@ -180,7 +187,7 @@ const items = [
 
 
   // ---------- standalones ----------
-  { ...BASE, id: 'b-anes-0114', phase: 'tx',
+  { ...BASE, id: 'b-anes-0114', phase: 'tx', checked: R1x1,
     stem: 'A local anesthetic is deposited next to the inferior alveolar nerve. By which action does it stop nerve impulses from traveling past the injection site?',
     choices: ['Opening potassium channels so the membrane hyperpolarizes',
       'Blocking calcium entry into the nerve terminals',
@@ -196,7 +203,7 @@ const items = [
     refs: ['LA-13'], cc: 'CC19', fk: 'FK8', cog: 1, diff: 1,
     concept: 'sodium-channel-block', sec: 'anes-mechanism' },
 
-  { ...BASE, id: 'b-anes-0115', phase: 'tx',
+  { ...BASE, id: 'b-anes-0115', phase: 'tx', checked: R1x1,
     pbox: { patient: 'Male, 41 years old', cc: '"My upper tooth throbs and my gum is swollen." (3 days)',
       hx: ['Hypertension', 'Lisinopril (Zestril®) 10 mg daily', 'No known drug allergies'],
       findings: ['BP 132/84, pulse 88', 'Tooth 12: no response to cold; tender to percussion', 'Fluctuant buccal swelling over the apex of tooth 12'] },
@@ -215,7 +222,7 @@ const items = [
     refs: ['LA-17', 'LA-16'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2,
     concept: 'infected-tissue-and-ionization', sec: 'anes-mechanism', hy: 'Low tissue pH leaves more anesthetic ionized, so less crosses the nerve membrane.' },
 
-  { ...BASE, id: 'b-anes-0116', phase: 'tx', fmt: 'except',
+  { ...BASE, id: 'b-anes-0116', phase: 'tx', fmt: 'except', checked: R1x1,
     stem: 'A dental student lists factors that shape how fast a local anesthetic works and how long it lasts. Each of the following is paired with its usual effect EXCEPT one. Which is the EXCEPTION?',
     choices: ['A lower pKa, which speeds onset',
       'An added vasoconstrictor, which prolongs duration',
@@ -231,7 +238,7 @@ const items = [
     refs: ['LA-16', 'LA-18', 'VC-9'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2,
     concept: 'onset-and-duration-factors', sec: 'anes-mechanism' },
 
-  { ...BASE, id: 'b-anes-0117', phase: 'tx', fmt: 'except',
+  { ...BASE, id: 'b-anes-0117', phase: 'tx', fmt: 'except', checked: R1x2,
     stem: 'A dental student sorts the local anesthetics stocked in the school clinic by their chemical class. Each of the following is an amide EXCEPT one. Which is the EXCEPTION?',
     choices: ['Tetracaine 4% topical',
       'Articaine 4% with epinephrine',
@@ -247,7 +254,7 @@ const items = [
     refs: ['LA-14', 'LA-19', 'LA-1'], cc: 'CC19', fk: 'FK8', cog: 1, diff: 1,
     concept: 'amide-ester-classes', sec: 'anes-amides-esters' },
 
-  { ...BASE, id: 'b-anes-0118', phase: 'plan',
+  { ...BASE, id: 'b-anes-0118', phase: 'plan', checked: R1x2,
     pbox: { patient: 'Female, 58 years old', cc: '"Part of my back tooth broke off." (1 week)',
       hx: ['Cirrhosis from past alcohol use; no alcohol for 5 years', 'Type 2 diabetes, diet controlled', 'Spironolactone (Aldactone®) 50 mg daily', 'No known drug allergies'],
       findings: ['BP 124/78, pulse 74', 'Tooth 13: fractured buccal cusp; no caries; normal response to cold'] },
@@ -266,7 +273,7 @@ const items = [
     refs: ['LA-64', 'LA-15', 'LIV-6'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2,
     concept: 'articaine-plasma-metabolism', sec: 'anes-amides-esters', hy: 'Articaine is the amide cleared mostly by plasma esterases.' },
 
-  { ...BASE, id: 'b-anes-0119', phase: 'plan',
+  { ...BASE, id: 'b-anes-0119', phase: 'plan', checked: R1x1,
     pbox: { patient: 'Female, 27 years old', cc: '"I\'m back to finish my fillings." (2 weeks since the last visit)',
       hx: ['Mild asthma', 'Albuterol (ProAir®) inhaler as needed', 'Last visit: ulcers resembling aphthae at the site where 20% benzocaine was applied, healed within a week', 'No known drug allergies'],
       findings: ['BP 112/70, pulse 68', 'Oral mucosa: no lesions today', 'Tooth 3: occlusal caries into dentin'] },
@@ -285,7 +292,7 @@ const items = [
     refs: ['LA-66', 'LA-14', 'LA-19', 'LA-20'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2,
     concept: 'ester-topical-sensitivity', sec: 'anes-amides-esters' },
 
-  { ...BASE, id: 'b-anes-0120', phase: 'tx',
+  { ...BASE, id: 'b-anes-0120', phase: 'tx', checked: R1x2,
     stem: 'A patient says lidocaine 2% with epinephrine 1:100,000 stung more than the mepivacaine 3% plain she had last time. According to the AAPD, which property of the epinephrine solution may explain the difference?',
     choices: ['Its alkalinity, set to speed the anesthetic onset',
       'Its acidity, set to prolong the epinephrine shelf life',
@@ -301,7 +308,7 @@ const items = [
     refs: ['VC-10', 'VC-9', 'LA-1'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2,
     concept: 'epinephrine-solution-acidity', sec: 'anes-vasoconstrictors' },
 
-  { ...BASE, id: 'b-anes-0121', phase: 'tx',
+  { ...BASE, id: 'b-anes-0121', phase: 'tx', checked: R1x2,
     pbox: { patient: 'Male, 6 years old', cc: 'His mother: "He says his back tooth hurts when he eats candy." (2 weeks)',
       hx: ['No medical conditions', 'Takes no medications', 'First restorative visit', 'No known drug allergies'],
       findings: ['Weight 20 kg (44 lb)', 'Tooth T: deep occlusal caries; no swelling', 'Cooperative with tell-show-do'] },
@@ -340,7 +347,7 @@ const items = [
     refs: ['LA-1'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 3,
     concept: 'la-max-dose-calc', sec: 'anes-max-doses' },
 
-  { ...BASE, id: 'b-anes-0122', phase: 'plan',
+  { ...BASE, id: 'b-anes-0122', phase: 'plan', checked: R3,
     stem: 'A dentist reviews the medication histories of four adults scheduled for crown preparations with 2% lidocaine with epinephrine 1:100,000. Each takes one antidepressant at a usual daily dose. Which of these antidepressants is a reason to minimize the epinephrine dose?',
     choices: ['Trazodone',
       'Duloxetine',
@@ -356,7 +363,7 @@ const items = [
     refs: ['VC-5'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2,
     concept: 'tca-vasoconstrictor-choice', sec: 'anes-vasoconstrictors', hy: 'TCAs and SNRIs exaggerate vasoconstrictors: minimize epinephrine and inject slowly.' },
 
-  { ...BASE, id: 'b-anes-0123', phase: 'plan',
+  { ...BASE, id: 'b-anes-0123', phase: 'plan', checked: R1x2,
     pbox: { patient: 'Male, 15 years old', cc: '"My back tooth hurts when I eat candy." (3 weeks)',
       hx: ['Mild asthma', 'Albuterol inhaler as needed, about once a month', 'Orthodontic braces removed 1 year ago', 'Allergies: sulfites (wheezing); amoxicillin (rash)', 'Plays basketball; does not vape'],
       findings: ['Weight 60 kg (132 lb); BP 112/70, pulse 78', 'Tooth 30: occlusal caries into dentin; brief response to cold', 'Plan: composite restoration of tooth 30 today'] },
@@ -375,7 +382,7 @@ const items = [
     refs: ['VC-11', 'LA-10'], cc: 'CC19', fk: 'FK8', cog: 3, diff: 2,
     concept: 'sulfite-sensitivity-plain-anesthetic', sec: 'anes-vasoconstrictors', hy: 'The bisulfite comes with the vasoconstrictor: a plain anesthetic avoids it.' },
 
-  { ...BASE, id: 'b-anes-0124', phase: 'plan',
+  { ...BASE, id: 'b-anes-0124', phase: 'plan', checked: R1x2,
     pbox: { patient: 'Male, 27 years old', cc: '"My front teeth have dark spots near the gums." (6 months)',
       hx: ['No medical conditions reported', 'Takes no prescription medications', 'Last dental visit 6 years ago', 'No known drug allergies', 'Smokes methamphetamine, last use about 3 hours ago; smokes 10 cigarettes a day'],
       findings: ['BP 150/94, pulse 108, respirations 18', 'Cervical caries on the facial surfaces of teeth 6 through 11; no spontaneous pain', 'Probing depths 2-4 mm; generalized plaque'] },
@@ -394,7 +401,7 @@ const items = [
     refs: ['VC-7'], cc: 'CC19', fk: 'FK8', cog: 3, diff: 2,
     concept: 'recent-stimulant-use', sec: 'anes-vasoconstrictors' },
 
-  { ...BASE, id: 'b-anes-0125', phase: 'tx',
+  { ...BASE, id: 'b-anes-0125', phase: 'tx', checked: R1x1,
     stem: 'A conventional inferior alveolar nerve block, placed with careful technique, leaves tooth 19 numb except that pain is felt as its mesial canals are opened. Which nerve may be carrying accessory sensory fibers to that root?',
     choices: ['Lingual nerve',
       'Mylohyoid nerve',
@@ -410,7 +417,7 @@ const items = [
     refs: ['LA-67', 'LA-68'], cc: 'CC19', fk: 'FK1', cog: 2, diff: 2,
     concept: 'ianb-failure-accessory-innervation', sec: 'anes-techniques' },
 
-  { ...BASE, id: 'b-anes-0126', phase: 'tx',
+  { ...BASE, id: 'b-anes-0126', phase: 'tx', checked: R1x1,
     stem: 'A patient who can open only 18 mm because of a temporomandibular joint disorder needs a restoration on tooth 30. Which mandibular block technique is the alternative designed for limited mouth opening?',
     choices: ['Gow-Gates block',
       'Conventional inferior alveolar nerve block',
@@ -426,7 +433,7 @@ const items = [
     refs: ['LA-34', 'LA-33', 'LA-27', 'LA-68', 'LA-28'], cc: 'CC19', fk: 'FK1', cog: 2, diff: 1,
     concept: 'limited-opening-mandibular-block', sec: 'anes-techniques' },
 
-  { ...BASE, id: 'b-anes-0127', phase: 'tx',
+  { ...BASE, id: 'b-anes-0127', phase: 'tx', checked: R2,
     stem: 'A patient getting veneers on the six maxillary anterior teeth needs pulpal anesthesia of all six from one injection, without numbing the upper lip, so the smile line can be judged. Which injection is designed to provide this?',
     choices: ['Palatal approach anterior superior alveolar block',
       'Anterior middle superior alveolar block',
@@ -442,7 +449,7 @@ const items = [
     refs: ['LA-69', 'LA-31', 'LA-32'], cc: 'CC19', fk: 'FK1', cog: 2, diff: 2,
     concept: 'palatal-approach-anterior-blocks', sec: 'anes-techniques' },
 
-  { ...BASE, id: 'b-anes-0128', phase: 'tx',
+  { ...BASE, id: 'b-anes-0128', phase: 'tx', checked: R1x2,
     pbox: { patient: 'Female, 71 years old', cc: '"My gums bleed when I brush." (2 months)',
       hx: ['Osteoarthritis', 'Acetaminophen as needed', 'Codeine intolerance (nausea)', 'Retired; does not smoke'],
       findings: ['Weight 44 kg (97 lb); BP 128/78, pulse 74 at the start', 'Root planing of three quadrants; the sixth cartridge of 4% articaine with epinephrine 1:100,000 is being given', 'She turns talkative and restless, hears ringing, feels tingling around her mouth; her hands twitch'] },
@@ -461,7 +468,7 @@ const items = [
     refs: ['LA-7', 'LA-8', 'LA-1'], cc: 'CC27', fk: 'FK8', cog: 3, diff: 2,
     concept: 'systemic-toxicity-recognition-and-response', sec: 'anes-complications', hy: 'Toxicity is excitation then depression; stop the drug and secure airway and ventilation first.' },
 
-  { ...BASE, id: 'b-anes-0129', phase: 'dx',
+  { ...BASE, id: 'b-anes-0129', phase: 'dx', checked: R1x2,
     pbox: { patient: 'Male, 26 years old', cc: '"My back tooth is sensitive to cold." (1 month)',
       hx: ['Hypothyroidism', 'Glucose-6-phosphate dehydrogenase (G6PD) deficiency', 'Fainted once during a blood draw (2 years ago)', 'Levothyroxine 50 mcg daily', 'Allergy: penicillin (hives)', 'Graduate student; does not smoke'],
       findings: ['Before treatment: BP 118/76, pulse 70', 'Tooth 19 restored after two cartridges of 4% prilocaine plain', '40 minutes after the injections: gray-blue skin, headache, short of breath, pulse 112; alert and talking'] },
@@ -480,7 +487,7 @@ const items = [
     refs: ['LA-9', 'LA-22'], cc: 'CC27', fk: 'FK8', cog: 2, diff: 2,
     concept: 'methemoglobinemia-risk-and-signs', sec: 'anes-complications' },
 
-  { ...BASE, id: 'b-anes-0130', phase: 'fu', fmt: 'except',
+  { ...BASE, id: 'b-anes-0130', phase: 'fu', fmt: 'except', checked: R2,
     stem: 'After a restoration under lidocaine with epinephrine, a dentist considers phentolamine mesylate (OraVerse) for an adult\'s lingering numbness. Each of the following is supported by its label EXCEPT one. Which is the EXCEPTION?',
     choices: ['It reverses pulpal anesthesia of the treated teeth',
       'Its dose follows the number of cartridges given',
@@ -496,7 +503,7 @@ const items = [
     refs: ['LA-42', 'LA-43', 'LA-44', 'LA-45'], cc: 'CC27', fk: 'FK8', cog: 2, diff: 2,
     concept: 'oraverse-reversal-limits', sec: 'anes-complications' },
 
-  { ...BASE, id: 'b-anes-0131', phase: 'tx',
+  { ...BASE, id: 'b-anes-0131', phase: 'tx', checked: R1x2,
     pbox: { patient: 'Female, 46 years old', cc: '"I need my wisdom teeth out, but I panic in the chair." (6 months)',
       hx: ['Hypertension, controlled', 'Lisinopril 10 mg daily', 'Allergy: codeine (nausea)', 'Accountant; drinks wine on weekends'],
       findings: ['Baseline: BP 128/82, pulse 76, SpO2 99%', 'Incremental sedation for removing teeth 1, 16, 17 and 32; intended level: moderate', 'Now: no reply to her name or to a light tap', 'After repeated loud calls of her name and a shoulder squeeze, she opens her eyes and answers a question', 'Respirations 14/min, SpO2 97%, BP 116/74, pulse 66'] },
@@ -515,7 +522,7 @@ const items = [
     refs: ['LA-57', 'LA-58', 'LA-79', 'LA-50'], cc: 'CC19', fk: 'FK8', cog: 3, diff: 2,
     concept: 'sedation-level-drift', sec: 'anes-nitrous-sedation', hy: 'Purposeful response to voice marks moderate sedation; needing repeated or painful stimulation is deep.' },
 
-  { ...BASE, id: 'b-anes-0132', phase: 'tx', fmt: 'except',
+  { ...BASE, id: 'b-anes-0132', phase: 'tx', fmt: 'except', checked: R1x2,
     stem: 'A healthy adult takes one dose of an oral sedative, within the FDA maximum recommended dose for unmonitored home use, before a restoration. Each of the following is an ADA requirement for this minimal sedation EXCEPT one. Which is the EXCEPTION?',
     choices: ['End-tidal CO2 monitoring throughout the visit',
       'Continual assessment of the level of sedation',
@@ -531,7 +538,7 @@ const items = [
     refs: ['LA-59', 'LA-47', 'LA-63', 'LA-49'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2,
     concept: 'minimal-sedation-monitoring', sec: 'anes-nitrous-sedation' },
 
-  { ...BASE, id: 'b-anes-0133', phase: 'plan',
+  { ...BASE, id: 'b-anes-0133', phase: 'plan', checked: R1x2,
     pbox: { patient: 'Female, 41 years old', cc: '"I want these broken teeth out, but not while awake." (3 months)',
       hx: ['No medical conditions (ASA I)', 'Multivitamin daily', 'Avoided dental care for 6 years', 'Allergy: latex (rash)', 'Pharmacist; does not smoke; drinks socially'],
       findings: ['BP 124/80, pulse 78; BMI 24', 'Teeth 3 and 14: nonrestorable fractured crowns; elective extractions under moderate sedation today', 'This morning: a light meal (dry toast) at 6:00 am; a clear liquid (water) at 9:00 am'] },
@@ -550,7 +557,7 @@ const items = [
     refs: ['LA-80', 'LA-48'], cc: 'CC19', fk: 'FK8', cog: 3, diff: 2,
     concept: 'moderate-sedation-fasting-and-preparation', sec: 'anes-nitrous-sedation' },
 
-  { ...BASE, id: 'b-anes-0134', phase: 'plan',
+  { ...BASE, id: 'b-anes-0134', phase: 'plan', checked: R1x1,
     pbox: { patient: 'Male, 38 years old', cc: '"I chipped my front tooth playing basketball." (1 week)',
       hx: ['Mild intermittent asthma', 'Albuterol inhaler as needed', 'Last dental visit 3 years ago; got through a cleaning with breaks', 'No known drug allergies', 'Firefighter; does not smoke'],
       findings: ['BP 134/84, pulse 94', 'Modified Dental Anxiety Scale completed at intake', 'Says: "The worst part is never knowing what you\'re about to do"; wants to stay awake', 'Tooth 8: incisal enamel-dentin fracture, no pulp exposure; normal response to cold'] },
@@ -569,7 +576,7 @@ const items = [
     refs: ['LA-84', 'LA-83', 'LA-85'], cc: 'CC15', fk: 'FK9', cog: 3, diff: 2,
     concept: 'anxiety-assessment-and-behavioral-plan', sec: 'anes-anxiety-pain', hy: 'Measure anxiety with a validated scale; behavioral methods come first for most patients.' },
 
-  { ...BASE, id: 'b-anes-0135', phase: 'plan', fmt: 'least',
+  { ...BASE, id: 'b-anes-0135', phase: 'plan', fmt: 'least', checked: R2,
     stem: 'For which patient is sedation or general anesthesia for dental anxiety LEAST indicated?',
     choices: ['A dental-phobic adult who needs several extractions',
       'An anxious adult who refuses to try behavioral methods',
@@ -599,7 +606,7 @@ const cases = [
         'Tooth 30: mildly tender to percussion; no swelling or sinus tract',
         'Teeth 29 and 31: brief cold response that fades within 2 seconds',
         'Light plaque; probing depths 2-3 mm'] },
-    stim: [], items: ['b-anes-0102', 'b-anes-0101', 'b-anes-0104'], beats: {  }, added: ADDED, checked: null },
+    stim: [], items: ['b-anes-0102', 'b-anes-0101', 'b-anes-0104'], beats: {}, added: ADDED, checked: R3 },
 
   { id: 'c-anes-0002', units: ['anes', 'peds'],
     box: { patient: 'Male, 15 years old, 50 kg (110 lb)', cc: '"I hate the dentist, and the mirror makes me gag." (since childhood)',
@@ -610,7 +617,7 @@ const cases = [
       findings: ['BP 112/70, pulse 88',
         'Teeth 19 and 30: occlusal-buccal caries into dentin on bitewings; normal response to cold',
         'Strong gag reflex when the mirror reaches the posterior tongue'] },
-    stim: [], items: ['b-anes-0105', 'b-anes-0106', 'b-anes-0108', 'b-anes-0109', 'b-anes-0103'], beats: {  }, added: ADDED, checked: null },
+    stim: [], items: ['b-anes-0105', 'b-anes-0106', 'b-anes-0108', 'b-anes-0109', 'b-anes-0103'], beats: {}, added: ADDED, checked: R3 },
 
   { id: 'c-anes-0003', units: ['anes'],
     box: { patient: 'Female, 66 years old, 61 kg (134 lb)', cc: '"My upper left back tooth broke on a popcorn kernel." (1 week)',
@@ -620,7 +627,7 @@ const cases = [
         'Retired bookkeeper; never smoked'],
       findings: ['BP 128/78, pulse 76',
         'Tooth 14: mesiopalatal cusp fractured under a large MOD amalgam; brief response to cold; not tender to percussion; crown preparation planned'] },
-    stim: [], items: ['b-anes-0111', 'b-anes-0112'], beats: {  }, added: ADDED, checked: null },
+    stim: [], items: ['b-anes-0111', 'b-anes-0112'], beats: {}, added: ADDED, checked: R5 },
 
 ];
 
