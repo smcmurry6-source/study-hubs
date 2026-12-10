@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and C are the same drug and concentration and differ only in the qualifier, and C is the only option with cautious-sounding wording ('keeping the total epinephrine to a minimum'). A and D each carry a stated reason that is plainly false, so a test-wise student who knows nothing about tricyclics can still narrow to B vs C and pick the 'minimum' answer.",
+        "suggestion": "Make B as cautious-sounding as C but wrong for this patient, e.g. 'Lidocaine with epinephrine 1:100,000, limited to the 0.2 mg epinephrine maximum for a patient with controlled hypertension', or replace one false-reason distractor (D) with a plausible plan such as 'Prilocaine with epinephrine 1:200,000, at the label maximum for her weight'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why line says 12 cartridges' 0.2 mg is 'far from the minimum a tricyclic calls for', but no minimum is defined (and the cited fact's conditions forbid treating the 0.05 mg figure as a rule), so the comparison is vague. The explanation's 'may not show the interaction, but it may, so the plan stays the same' is clumsy.",
+        "suggestion": "B: 'Staying within the lidocaine maximum (7 mg/kg, about 12 cartridges, about 0.2 mg of epinephrine for her 61 kg) limits the anesthetic, but does nothing to limit the epinephrine a tricyclic can exaggerate.' Explanation: 'Her low bedtime dose may not show the interaction, but nothing rules it out, so the precautions still apply.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The key (C, mesiobuccal) is right because the stem says 'most likely', but the explanation, the why lines for A, B and D and the memory cue all state as an absolute that the PSA block covers 'the whole first molar except its mesiobuccal aspect'. In most patients the PSA block anesthetizes the entire first molar; the mesiobuccal root is missed only in the minority whose MSA nerve supplies it. The explanation then adds that the MSA nerve 'is absent in many patients', which contradicts the absolute claim (if the MSA nerve is absent, the PSA nerve supplies that root) and leaves students thinking the mesiobuccal aspect cannot be reached in those patients. LA-29's own conditions warn against treating PSA coverage of the first molar as fixed.",
+        "suggestion": "Explanation: 'The posterior superior alveolar block reliably numbs the maxillary molars, but the mesiobuccal aspect of the first molar is supplied in some patients by the middle superior alveolar nerve, so it is the part the block most often misses. An MSA block, given in the buccal vestibule near the second premolar, covers it along with both premolars when that nerve is present.' Why lines A, B, D: 'within the PSA block's coverage; the part it most often misses is the first molar's mesiobuccal aspect.' Memory cue: 'PSA: all maxillary molars, but it may miss the first molar's mesiobuccal part (MSA supply in some patients).' If a buccal infiltration over that root is mentioned as the rescue, add a fact record for it."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "The explanation's first sentence ('The posterior superior alveolar block numbs the maxillary molars except the mesiobuccal aspect of the first molar') is a near-verbatim paraphrase of the source sentence quoted in LA-29.",
+        "suggestion": "Reword in the item's own words when fixing the rationale above (e.g. 'the part a PSA block most often misses on the first molar is its mesiobuccal aspect')."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Aspect' is less precise than the usual textbook term, the mesiobuccal root; 'mesiopalatal aspect' could also be read as including the palatal gingiva, which the PSA block does not cover (the stem's 'the tooth itself' mostly handles this).",
+        "suggestion": "Consider 'The mesiobuccal root' / 'The palatal root' / 'The distobuccal root' style options, or keep 'aspect' but say 'the pulp of which part of the tooth' in the stem."
+      }
+    ]
+  }
+]

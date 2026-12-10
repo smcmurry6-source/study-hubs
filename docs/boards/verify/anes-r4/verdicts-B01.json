@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and C are the same drug and concentration and differ only by opposite qualifiers ('label maximum' vs 'to a minimum'). A test-wise student who spots the pair, then picks the more cautious twin, lands on the key without knowing the tricyclic interaction. A and D also claim a caution, so the cue is weak, but the pairing is still visible.",
+        "suggestion": "Make B a different plan that is wrong for a reason students must know, e.g. 'Lidocaine with epinephrine 1:50,000, so that fewer cartridges are needed' (this doubles the epinephrine per cartridge). Its why line would then say that 1:50,000 carries 0.034 mg per cartridge, twice the 1:100,000 amount."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why line ends 'far from the minimum a tricyclic calls for'. That suggests there is a defined minimum dose, which neither the item nor VC-5 gives (VC-5's conditions say not to treat the 0.05 mg figure as a rule). The point that is really being made is that 0.2 mg is the usual ceiling for a healthy adult.",
+        "suggestion": "Reword it: '...12 cartridges carry about 0.2 mg of it, the ceiling for a healthy adult, not the minimal amount a tricyclic calls for.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation and D's why line say that 'the anesthetic labels' warn of severe, prolonged hypertension with tricyclics. The only TCA label quote printed is Septocaine's (articaine). The keyed drug is lidocaine, and A is about levonordefrin, but neither of those labels' TCA warnings is quoted.",
+        "suggestion": "Add the TCA sentence from the Xylocaine Dental (and Polocaine/Carbocaine with levonordefrin) Precautions to VC-3. If you can't, write 'the epinephrine-containing articaine label warns...'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The lure is the mesiopalatal aspect, where the fracture is. For that option, the explanation and A's why line say only that the PSA block 'covers the whole first molar except its mesiobuccal aspect'. In this case the planned crown preparation will have a palatal margin at the fractured mesiopalatal cusp, and the palatal gingiva and periodontium are supplied by the greater palatine nerve, not the PSA. The stem restricts the question to 'the tooth itself', but nothing tells students why. As written, the item can teach that a PSA block alone is enough for the palatal side of this preparation. A student defending A could also argue that the palatal periodontium at a subgingival margin is the part that stays sensitive.",
+        "suggestion": "Add a sentence to the explanation and to A's why line: 'The PSA covers the pulp of the whole tooth, but the palatal gingiva and periodontium, where this preparation's palatal margin and retraction cord will sit, need a greater palatine block; the stem asks only about the tooth itself.' Optionally make the stem say 'which part of the tooth's pulp' so the scope is explicit."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation, C's why line and the memory cue all present the mesiobuccal exception as universal ('numbs the maxillary molars except the mesiobuccal aspect'). The explanation then says the MSA nerve is 'absent in many patients' without saying what supplies that aspect in those patients. The two statements read as contradictory, and LA-29's conditions warn that anatomy varies. The key ('most likely') is still sound.",
+        "suggestion": "Say that the mesiobuccal root is supplied outside the PSA in a minority of patients (those with an MSA nerve), so it is the part most likely, not certain, to stay sensitive. Change the memory cue to match, e.g. 'PSA: maxillary molars, but the first molar's mesiobuccal part may be missed.'"
+      }
+    ]
+  }
+]
