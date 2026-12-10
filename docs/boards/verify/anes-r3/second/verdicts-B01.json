@@ -1,0 +1,151 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C (fear) and D (gag reflex) are the patient's own chief complaint, the obvious reasons the gas was planned, so a test-wise student drops them at once and the item becomes A vs B. 'At this visit' in the stem also points to the only acute, time-limited problem (B).",
+        "suggestion": "Swap one of C/D for a plausible but wrong concern from the box, e.g. 'His current amoxicillin course' or 'His trumpet playing', so more than one distractor has to be ruled out on knowledge."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is generous: the item applies a recalled AAPD contraindication list to one history line.",
+        "suggestion": "Tag cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B ('not until about 20 minutes in') is implausible to anyone who has seen nitrous used; it does little work beside C and D.",
+        "suggestion": "Replace B with a more tempting misconception, e.g. 'Calm him and let the local anesthetic dose be reduced', which the AAPD's 'does not affect pulpal sensitivity' also rules out."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'At a later visit' tells the student the gas was not used at the first visit, which confirms that something in R01 argued against it. It does not say which option, so the cue is weak.",
+        "suggestion": "Optional: 'Two weeks later, his ear infection resolved, ...' only after R01 is answered, or leave the stem as 'At the restorative visit'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is an umbrella option that contains D: D (7 mg/kg x 50 kg = 350 mg) is itself a way to calculate his maximum total dose from body weight. C can't be wrong whatever mg/kg figure is used, so a student who doesn't know the AAPD's 4.4 mg/kg still picks the general, process-type answer over the specific one. The item never makes students show they know which weight-based figure the AAPD uses, which is what the explanation teaches.",
+        "suggestion": "Make the key specific and parallel to D: C 'Calculate his maximum at 4.4 mg/kg: 220 mg' vs D 'Calculate his maximum at the label's 7 mg/kg: 350 mg', so both are weight-based and only knowing the AAPD's figure separates them."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A is a strawman about charting the gas, not a local-anesthetic step 'before the first injection', and its absolute wording ('only', 'no concentration or times') makes it easy to drop. With A and B (an adult 500-mg cap on a 50-kg teen) both weak, the item is in practice C vs D.",
+        "suggestion": "Replace A with a plausible dosing step that is wrong, e.g. 'Plan a set two cartridges per side, with no weight-based check' or the AAPD table's absolute cap used alone ('Use 300 mg as his limit')."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and D state the lidocaine label numbers outright ('adult total of 500 mg', 'label maximum of 7 mg/kg'), and R07 asks students to apply exactly those two limits. If both are in the same bank session, R03 hands students R07's data.",
+        "suggestion": "In B write 'Use a fixed adult total as his upper limit' without the number, or keep the numbers and accept that R07 becomes recall."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the AAPD's advice is for 'young or sedated patients, and he is both'. At 15 and 50 kg he is a pediatric patient under the AAPD, but 'young' in that passage is about small children whose maximum dose is a real concern; his sedation is the real reason here.",
+        "suggestion": "Say 'he is being sedated with nitrous oxide, and the AAPD advises...' and drop 'he is both'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The second half of A and D ('at 15 he is old enough not to need precautions') is implausible, so the 2x2 grid becomes a one-fact item about which numbness lasts longer.",
+        "suggestion": "Make the wrong second half tempting: e.g. 'once his teeth feel normal, he can eat right away', which is wrong because the lip is still numb then and ties both halves to the same concept."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B is wrong only under the AAPD's (and Malamed's) dental definition of paresthesia as persistent anesthesia; in general medical usage numbness without tingling is hypoesthesia/anesthesia, not paresthesia. The stem's 'agrees with the AAPD's guidance' anchors it, so it is not a second key, but the item rests partly on a terminology point.",
+        "suggestion": "Keep 'the AAPD's guidance' in the stem; consider stating the AAPD definition in B's why line first ('The AAPD defines paresthesia as persistent anesthesia beyond the expected duration, so...')."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "500 mg is the one round, familiar number among the options, and R03 (other case set, same batch) prints 'the adult total of 500 mg' and 'the label maximum of 7 mg/kg' in its options, so a student who met R03 first can answer R07 by recall.",
+        "suggestion": "Remove the numbers from R03's options (see R03), or vary the label limit tested here."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The label says the total 'should be kept below 500 mg'; keying '500 mg' as the upper limit is the usual reading but is not literally the label's wording.",
+        "suggestion": "Optional: stem 'what is the most lidocaine, in mg, the label allows him at one visit?' and in the explanation say 'kept below 500 mg'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's why line rejects a repeat articaine block only because the review tiers it second-line. The more teachable reason is missing: his lip and tongue are already numb, so the block reached the nerve, and repeating it does little for an inflamed pulp; a supplemental technique is what helps.",
+        "suggestion": "Add to D's why line: 'His numb lip and tongue show the block already worked on the nerve; the problem is the inflamed pulp, which a supplemental injection addresses.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Since it outperforms 2% lidocaine for this' in A is vague ('for this').",
+        "suggestion": "'Add a 4% articaine buccal infiltration, which outperforms a 2% lidocaine infiltration in a painful mandibular molar'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem ('the visit ends before the pulp of tooth 30 is removed, and the tooth still throbs') implies the R08 plan did not give enough anesthesia, which undercuts R08's key if a student reviews the set, and it shows an accessed, throbbing tooth dismissed without pulp removal or an analgesic plan.",
+        "suggestion": "Give a neutral reason, e.g. 'He has to leave for his shift before the pulpectomy can be finished; a pulpotomy is done and he is booked for next week', then ask about premedication."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Options are in no logical order (combination opioid, acetaminophen, antibiotic, ibuprofen).",
+        "suggestion": "Order them logically or alphabetically, e.g. acetaminophen, amoxicillin, hydrocodone with acetaminophen, ibuprofen (and rekey)."
+      }
+    ]
+  }
+]
