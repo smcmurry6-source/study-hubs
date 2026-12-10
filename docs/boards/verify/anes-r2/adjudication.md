@@ -44,3 +44,26 @@ sibling:
 Other low notes were left as they are, among them `0105`'s "at this visit" pointing to the only temporary condition; `0106`'s options A and D as
 opposites; `0101`'s first-line wording resting on the one 2025 review (LA-71); `0104`'s NSAID-first answer being reachable
 from the general rule.
+
+## The fixes
+
+Two fixer agents worked from those rulings, one per folder of items; the main session merged them.
+
+- **b-anes-0110:** the paraben option is now "A toxic reaction to an intravascular injection" (LA-7, LA-8, LA-37), ruled
+  out because her symptoms began as the needle went in, before any solution was deposited, and passed lying back with no
+  treatment; the allergy why lines say the same timing; SYN-1 joins the refs (a faint's warning signs). "in Ohio" is out
+  of the box. `cog` stays 3: toxicity against a faint now needs the timing and the course.
+- **b-anes-0113:** all four options are plain statements, none hedged and none absolute; the key is "An intravascular
+  needle tip has not been ruled out", and the old absolute D became "Aspirating before this block was a wasted step".
+- **b-anes-0122:** trazodone in place of bupropion; the cue is VC-5's list ("TCAs and SNRIs exaggerate epinephrine;
+  SSRIs, trazodone, mirtazapine and bupropion do not").
+- **b-anes-0107:** B is "Use the adult total of 500 mg as his upper limit" (LA-1: at 50 kg even 7 mg/kg is lower; the
+  AAPD calculates by weight and its lidocaine maximum is 4.4 mg/kg); C is "Chart the gas only as on or off, with no
+  concentration or times". The fixer's first B ("Skip the maximum-dose calculation") was the key's exact opposite, a
+  pairing cue, so the main session used the fixer's own fallback.
+- **b-anes-0102:** first in its case, asked before the first injection (`phase` stays 'tx'); "if no other local anesthetic
+  is given" is out (first in the case, it hinted at the articaine to come); VC-1's sentence on the epinephrine ceiling is
+  in the explanation. No round distractor: the only round figures in the records are other drugs' caps, and 400 mg sits
+  near the epinephrine-limited dose.
+
+After the merge: lint 0 errors; the count check finds no siblings, quota or case-order problem.
