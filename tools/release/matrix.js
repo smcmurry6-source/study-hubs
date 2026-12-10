@@ -89,8 +89,13 @@ const QUICK = process.argv.includes('--quick');
       /* the dashboard (widget/dash.js): each hub's tab and the class board's two lists */
       {
         const tabs = await page.$$eval('#hubTabs [data-tab]', ts => ts.map(t => t.getAttribute('data-tab')));
-        if (!tabs.length) problems.push(`${tag}: dashboard shows no hub tabs`);
+        /* none between one hub's archiving and the next one's launch (Review of Systems, 2026-12-10) */
+        if (!tabs.length && live.length) problems.push(`${tag}: dashboard shows no hub tabs (${live.length} live)`);
+        if (tabs.length && !live.length) problems.push(`${tag}: dashboard shows hub tabs (${tabs.join(', ')}) with no hub live`);
         for (const t of tabs) { await page.click(`#hubTabs [data-tab="${t}"]`).catch(() => {}); await page.waitForTimeout(250); await sideways(`dashboard · ${t}`); await small(`dashboard · ${t}`); screens++; }
+        /* a hub on the way (hubs.js "soon"): its tab and card */
+        const soon = await page.$$eval('#hubTabs [data-soon]', ts => ts.map(t => t.getAttribute('data-soon')));
+        for (const t of soon) { await page.click(`#hubTabs [data-soon="${t}"]`).catch(() => {}); await page.waitForTimeout(250); await sideways(`dashboard · coming soon · ${t}`); await small(`dashboard · coming soon · ${t}`); screens++; }
         for (const bn of await page.$$('#boardSeg button')) { await bn.click().catch(() => {}); await page.waitForTimeout(350); }
         await sideways('dashboard · class board');
       }
@@ -156,10 +161,13 @@ const QUICK = process.argv.includes('--quick');
       await page.goto(srv.url + 'index.html?persona=returning'); await L.settle(page);
       /* the dashboard shows one hub at a time: its tab first, then the way in */
       await page.click(`#hubTabs [data-tab="${hub}"]`).then(() => page.waitForTimeout(250), () => {});
-      const link = await page.$(`a[href*="hubs/${hub}/"]`);
-      if (!link) problems.push(`history (${label}): no link to ${hub} on the dashboard`);
+      const link = live.length ? await page.$(`a[href*="hubs/${hub}/"]`) : null;
+      if (live.length && !link) problems.push(`history (${label}): no link to ${hub} on the dashboard`);
       else {
-        await Promise.all([page.waitForNavigation(), link.click()]); await L.settle(page);
+        /* with no hub live (between one hub's archiving and the next one's launch, 2026-12-10) the dashboard has no way in:
+           go by the hub's address, as a bookmark does, so Back and Forward are still walked */
+        if (link) await Promise.all([page.waitForNavigation(), link.click()]); else await page.goto(srv.url + `hubs/${hub}/index.html`);
+        await L.settle(page);
         if (!page.url().includes(`hubs/${hub}/`)) problems.push(`history (${label}): the dashboard's link didn't open ${hub}`);
         await page.click('#modeSwitch [data-mode]:nth-child(2)').catch(() => {});
         /* a hub on the engine keeps its views in the address (#notes), so Back walks its views first and then leaves
