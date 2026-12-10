@@ -70,7 +70,7 @@
   ],
   "cases": [
     { "id": "c-anes-0001", "units": ["anes"],
-      "outline": "An adult with a painful mandibular molar whose block is incomplete: the next anesthetic step, the visit's lidocaine ceiling, a numb tongue the next day, and a plan for the next visit. Give no pulpal diagnosis in the box or stems (endo asks that). Item 1 must not offer nitrous oxide as a fix that a stem later rules out, and no stem may name articaine before item 1 is answered.",
+      "outline": "An adult with a painful mandibular molar whose block is incomplete: the next anesthetic step, the visit's lidocaine ceiling and a plan for the next visit. Give no pulpal diagnosis in the box or stems (endo asks that). Item 1 must not offer nitrous oxide as a fix that a stem later rules out, and no stem may name articaine before item 1 is answered.",
       "box": { "patient": "Male, 29 years old, 82 kg (181 lb)",
         "cc": "\"My lower right back tooth has been throbbing since last night, and cold water makes it ache for a long time.\" (2 days)",
         "hx": ["No medical conditions; no medications", "No known drug allergies", "Last dental visit 3 years ago", "Works night shifts as a warehouse supervisor; drinks 2-3 beers on weekends"],
@@ -78,7 +78,6 @@
       "items": [
         { "phase": "tx", "concept": "supplemental-anesthesia-hot-tooth", "refs": ["LA-71", "LA-35", "LA-36"], "stem": "Ten minutes after an inferior alveolar nerve block with 2% lidocaine with epinephrine 1:100,000, his lower lip and tongue are numb, but he has sharp pain as access begins." },
         { "phase": "tx", "concept": "la-max-dose-calc", "refs": ["LA-1"], "stem": "Asks the most lidocaine, in mg, that the label allows him at this visit." },
-        { "phase": "fu", "concept": "paresthesia-definition-and-warning", "refs": ["LA-41", "LA-11"], "stem": "The next afternoon the right side of his tongue is still numb; he recalls an electric-shock feeling during the block." },
         { "phase": "plan", "concept": "preemptive-nsaid-in-pulpitis", "refs": ["LA-72"], "stem": "Planning the next appointment, at which treatment of tooth 30 continues." }
       ] },
     { "id": "c-anes-0002", "units": ["anes", "peds"],
@@ -92,7 +91,8 @@
         { "phase": "tx", "concept": "nitrous-is-not-local-anesthesia", "refs": ["LA-56", "LA-74"], "stem": "Three weeks later his ear has healed, and nitrous oxide/oxygen is started." },
         { "phase": "plan", "concept": "dose-planning-with-sedation", "refs": ["LA-25", "LA-5"] },
         { "phase": "fu", "concept": "post-nitrous-oxygen", "refs": ["LA-52", "LA-75"], "stem": "The restorations are finished and the nitrous oxide is turned off." },
-        { "phase": "fu", "concept": "soft-tissue-self-injury", "refs": ["LA-73"], "stem": "Both mandibular blocks were given at this visit; what to tell him and his mother before they leave." }
+        { "phase": "fu", "concept": "soft-tissue-self-injury", "refs": ["LA-73"], "stem": "Both mandibular blocks were given at this visit; what to tell him and his mother before they leave." },
+        { "phase": "fu", "concept": "paresthesia-definition-and-warning", "refs": ["LA-41", "LA-11"], "stem": "The next afternoon the left side of his tongue is still numb; he recalls an electric-shock feeling during the left block. (Moved here from c-anes-0001 in stage 5: LA-41 and LA-11 are the AAPD's pediatric guidance.)" }
       ] },
     { "id": "c-anes-0003", "units": ["anes"],
       "outline": "An older adult who calls herself allergic to 'Novocaine' and takes a tricyclic: what the old reaction most likely was, the anesthetic plan, maxillary molar coverage and what a negative aspiration means. Item 2's stem must not restate item 1's answer, and its options must not include a plain anesthetic as a distractor (defensible with a TCA).",
