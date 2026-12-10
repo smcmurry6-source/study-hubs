@@ -5,6 +5,11 @@
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const noLeaks = require('./no-leaks.js');
+/* the hubs the dashboard shows as live right now (widget/archive.js's rule, as the release suites read it): none between one
+   hub's archiving and the next hub's launch (Review of Systems, 2026-12-10), when the dashboard's chat sends no hubs and the
+   trophy case has no hub shelf */
+const LIVE_HUBS = (() => { const D = require('../release/lib.js').hubData(), A = require(path.join(__dirname, '..', '..', 'widget', 'archive.js')), F = A.fromData(D), now = new Date();
+  return F.hubs.filter(h => A.resolve(h, null, now, F.options, false).state === 'live').map(h => h.id); })();
 const root = path.resolve(__dirname, '../..');
 const TYPES = { '.html':'text/html', '.js':'application/javascript', '.css':'text/css', '.mp3':'audio/mpeg', '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.mp4':'video/mp4', '.webm':'video/webm', '.json':'application/json' };
 const server = http.createServer((req, res) => {
@@ -155,7 +160,7 @@ async function askCheck(page, name, o){
   await page.waitForSelector('.ska-m.is-tim:not(.is-wait)', { timeout: 8000 }).catch(() => {});
   const b = sent[0];
   if (!b || b.hub !== o.hubId || b.voice !== 'plain' || !/^[A-Za-z0-9_-]{8,64}$/.test(b.request || '') || !b.visitor || b.text !== 'What is a smoke test?' || !b.context || !b.context.view) problems.push(`${name}: the chat's question went out as ${JSON.stringify(b)}`);
-  else if (o.hubId === 'dashboard' && !(Array.isArray(b.hubs) && b.hubs.length)) problems.push(`${name}: the dashboard's chat sent no live hubs`);
+  else if (o.hubId === 'dashboard' && !(Array.isArray(b.hubs) && b.hubs.length === LIVE_HUBS.length)) problems.push(`${name}: the dashboard's chat should send the ${LIVE_HUBS.length} live hub(s) (${JSON.stringify(b.hubs)})`);
   const a1 = await page.evaluate(() => ({ text: (document.querySelector('.ska-m.is-tim .ska-b p') || {}).textContent || '', markup: document.querySelectorAll('.ska-log img').length + (window.__ask ? 1 : 0), w: document.documentElement.scrollWidth - innerWidth }));
   if (!/<img/.test(a1.text) || a1.markup) problems.push(`${name}: Timmy's answer was drawn as markup, or not at all (${JSON.stringify(a1)})`);
   if (a1.w > 1) problems.push(`${name}: the open chat scrolls the page sideways by ${a1.w}px`);
@@ -2514,7 +2519,7 @@ function lint(hub, A){
           const n = await page.$$eval('.dx-dlg .sht-shelf:not(.is-retired):not(.is-hub) [data-sht="trophy"]', b => b.length);
           if (!ok || n !== 27) problems.push(`${name} (${label}): the "you" card should open the case with 27 trophies (${n})`);
           const hs = await page.$$eval('.dx-dlg .sht-shelf.is-hub', ss => ss.map(s => s.querySelectorAll('[data-sht="trophy"]').length));
-          if (!hs.length || hs.some(x => x !== 8)) problems.push(`${name} (${label}): the case on the dashboard should have a shelf of 8 for each hub on the engine (${hs.join(', ') || 'none'})`);
+          if (hs.length !== LIVE_HUBS.length || hs.some(x => x !== 8)) problems.push(`${name} (${label}): the case on the dashboard should have a shelf of 8 for each of the ${LIVE_HUBS.length} live hub(s) (${hs.join(', ') || 'none'})`);
           await page.keyboard.press('Escape');
         }
         errs.forEach(e => problems.push(`${name} (${label}): JavaScript error: ${e}`));
