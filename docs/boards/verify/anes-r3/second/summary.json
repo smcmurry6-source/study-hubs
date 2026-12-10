@@ -1,0 +1,335 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anes-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C (fear) and D (gag reflex) are the patient's own chief complaint, the obvious reasons the gas was planned, so a test-wise student drops them at once and the item becomes A vs B. 'At this visit' in the stem also points to the only acute, time-limited problem (B).",
+          "suggestion": "Swap one of C/D for a plausible but wrong concern from the box, e.g. 'His current amoxicillin course' or 'His trumpet playing', so more than one distractor has to be ruled out on knowledge."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is generous: the item applies a recalled AAPD contraindication list to one history line.",
+          "suggestion": "Tag cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B ('not until about 20 minutes in') is implausible to anyone who has seen nitrous used; it does little work beside C and D.",
+          "suggestion": "Replace B with a more tempting misconception, e.g. 'Calm him and let the local anesthetic dose be reduced', which the AAPD's 'does not affect pulpal sensitivity' also rules out."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'At a later visit' tells the student the gas was not used at the first visit, which confirms that something in R01 argued against it. It does not say which option, so the cue is weak.",
+          "suggestion": "Optional: 'Two weeks later, his ear infection resolved, ...' only after R01 is answered, or leave the stem as 'At the restorative visit'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0107",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is an umbrella option that contains D: D (7 mg/kg x 50 kg = 350 mg) is itself a way to calculate his maximum total dose from body weight. C can't be wrong whatever mg/kg figure is used, so a student who doesn't know the AAPD's 4.4 mg/kg still picks the general, process-type answer over the specific one. The item never makes students show they know which weight-based figure the AAPD uses, which is what the explanation teaches.",
+          "suggestion": "Make the key specific and parallel to D: C 'Calculate his maximum at 4.4 mg/kg: 220 mg' vs D 'Calculate his maximum at the label's 7 mg/kg: 350 mg', so both are weight-based and only knowing the AAPD's figure separates them."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A is a strawman about charting the gas, not a local-anesthetic step 'before the first injection', and its absolute wording ('only', 'no concentration or times') makes it easy to drop. With A and B (an adult 500-mg cap on a 50-kg teen) both weak, the item is in practice C vs D.",
+          "suggestion": "Replace A with a plausible dosing step that is wrong, e.g. 'Plan a set two cartridges per side, with no weight-based check' or the AAPD table's absolute cap used alone ('Use 300 mg as his limit')."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D state the lidocaine label numbers outright ('adult total of 500 mg', 'label maximum of 7 mg/kg'), and R07 asks students to apply exactly those two limits. If both are in the same bank session, R03 hands students R07's data.",
+          "suggestion": "In B write 'Use a fixed adult total as his upper limit' without the number, or keep the numbers and accept that R07 becomes recall."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the AAPD's advice is for 'young or sedated patients, and he is both'. At 15 and 50 kg he is a pediatric patient under the AAPD, but 'young' in that passage is about small children whose maximum dose is a real concern; his sedation is the real reason here.",
+          "suggestion": "Say 'he is being sedated with nitrous oxide, and the AAPD advises...' and drop 'he is both'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The second half of A and D ('at 15 he is old enough not to need precautions') is implausible, so the 2x2 grid becomes a one-fact item about which numbness lasts longer.",
+          "suggestion": "Make the wrong second half tempting: e.g. 'once his teeth feel normal, he can eat right away', which is wrong because the lip is still numb then and ties both halves to the same concept."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B is wrong only under the AAPD's (and Malamed's) dental definition of paresthesia as persistent anesthesia; in general medical usage numbness without tingling is hypoesthesia/anesthesia, not paresthesia. The stem's 'agrees with the AAPD's guidance' anchors it, so it is not a second key, but the item rests partly on a terminology point.",
+          "suggestion": "Keep 'the AAPD's guidance' in the stem; consider stating the AAPD definition in B's why line first ('The AAPD defines paresthesia as persistent anesthesia beyond the expected duration, so...')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0102",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "500 mg is the one round, familiar number among the options, and R03 (other case set, same batch) prints 'the adult total of 500 mg' and 'the label maximum of 7 mg/kg' in its options, so a student who met R03 first can answer R07 by recall.",
+          "suggestion": "Remove the numbers from R03's options (see R03), or vary the label limit tested here."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The label says the total 'should be kept below 500 mg'; keying '500 mg' as the upper limit is the usual reading but is not literally the label's wording.",
+          "suggestion": "Optional: stem 'what is the most lidocaine, in mg, the label allows him at one visit?' and in the explanation say 'kept below 500 mg'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line rejects a repeat articaine block only because the review tiers it second-line. The more teachable reason is missing: his lip and tongue are already numb, so the block reached the nerve, and repeating it does little for an inflamed pulp; a supplemental technique is what helps.",
+          "suggestion": "Add to D's why line: 'His numb lip and tongue show the block already worked on the nerve; the problem is the inflamed pulp, which a supplemental injection addresses.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Since it outperforms 2% lidocaine for this' in A is vague ('for this').",
+          "suggestion": "'Add a 4% articaine buccal infiltration, which outperforms a 2% lidocaine infiltration in a painful mandibular molar'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem ('the visit ends before the pulp of tooth 30 is removed, and the tooth still throbs') implies the R08 plan did not give enough anesthesia, which undercuts R08's key if a student reviews the set, and it shows an accessed, throbbing tooth dismissed without pulp removal or an analgesic plan.",
+          "suggestion": "Give a neutral reason, e.g. 'He has to leave for his shift before the pulpectomy can be finished; a pulpotomy is done and he is booked for next week', then ask about premedication."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Options are in no logical order (combination opioid, acetaminophen, antibiotic, ibuprofen).",
+          "suggestion": "Order them logically or alphabetically, e.g. acetaminophen, amoxicillin, hydrocodone with acetaminophen, ibuprofen (and rekey)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0110",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box says only that the symptoms began 'as the needle went in'. The explanation, the why lines for A, C and D, and the memory cue all treat that as proof that no solution had been deposited ('neither an allergy to the solution nor toxicity from it can start before the solution is deposited'). The box does not say that. Many dentists deposit a few drops as the needle enters the tissue, so this teaches a false equation (needle entry = no solution). The key still holds on the autonomic prodrome and the recovery lying down, but the timing argument rests on a fact the box doesn't give.",
+          "suggestion": "Add the fact to the box, for example: 'as the needle touched her gum, before the dentist had begun to inject'. Or keep the box and rewrite the explanation, the why lines and the cue to argue from the signs (pallor, sweating and nausea are the vasovagal prodrome; no rash, hives, swelling or wheezing; recovered lying down) rather than from 'before any solution'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A uses 'passed within minutes as she lay back, with no treatment' against toxicity. Mild CNS toxicity from a small intravascular dose is also brief and usually ends without treatment, so that point doesn't separate A from B. The early toxicity signs in LA-7 (tinnitus, circumoral numbness or tingling, blurred vision, tremor, talkativeness) are the better contrast with her pallor, sweating and nausea.",
+          "suggestion": "In A's why line, say that her signs were the autonomic prodrome of a faint (pallor, sweating, nausea), not the early CNS signs of toxicity such as tinnitus, circumoral tingling or tremor."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "LA-65 is about amide allergy being exceedingly rare, but the patient's label is 'Novocaine' (procaine, an ester). The item never says that patients use 'Novocaine' for any dental anesthetic, so a careful student may wonder whether the rarity of amide allergy applies.",
+          "suggestion": "Add one clause to the explanation: patients often call any dental anesthetic 'Novocaine', and whatever she was given, the episode's timing and signs point to a faint, not an allergy."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B (up to the lidocaine maximum) and D (1:50,000 to 'overcome blunting', a made-up premise) are easy to eliminate, so the item comes down to A versus C. C is a good distractor, so the item still tests the content (levonordefrin is enhanced too), but it discriminates less than a four-way item.",
+          "suggestion": "Consider replacing B or D with a more tempting wrong plan, for example 'Lidocaine with epinephrine 1:100,000, given rapidly so that less is needed' or 'Mepivacaine 2% with levonordefrin 1:20,000, limited to one cartridge'. Keep the stem's 'wants a vasoconstrictor', which rules out plain mepivacaine."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the MSA nerve 'is absent in many patients' but not what supplies the mesiobuccal aspect then. Usually it is the PSA nerve, so the PSA block would cover it, which is why the stem rightly says 'most likely'. The why lines for A, C and D state an absolute ('covers the whole first molar except its mesiobuccal aspect') that the LA-29 conditions warn against.",
+          "suggestion": "Explanation: 'in patients whose MSA nerve supplies it; where that nerve is absent, the PSA block usually covers it too'. Why lines: 'the one part the PSA block may miss' instead of the absolute wording."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0113",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only hedged, cautious option, and the three distractors are straw men that no clinical student would pick: A (aspiration confirms nerve contact), B ('safe to deposit at a rapid rate'; every student knows to inject slowly) and D ('a wasted step'). A test-wise student picks C without knowing about false-negative aspiration, so the item barely discriminates. The explanation's 'the tempting wrong answer is a rapid deposit' admits there is no real lure.",
+          "suggestion": "Replace at least two distractors with misconceptions students actually hold, each distinct: e.g., 'The needle tip lies outside any blood vessel' (the direct misreading of a clear cartridge) and 'Only an arterial puncture would have drawn blood into the cartridge'. B could stay as the third. Update the why lines and the 'tempting wrong answer' sentence to match, and keep to LA-37's allowed scope (no keying of what to do after a positive aspiration)."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 2 overstates the item with its current distractors; it plays as difficulty 1.",
+          "suggestion": "Keep difficulty 2 only once the distractors are strengthened; otherwise tag it 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

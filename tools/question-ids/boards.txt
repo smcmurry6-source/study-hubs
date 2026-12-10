@@ -89,6 +89,10 @@ b-endo-0134 retired
 b-endo-0131 retired
 # Dropped in stage 4b round 4 (T-21 part B, docs/boards/verify/endo-r5/): fixed in stage 5, then flagged again.
 b-endo-0135 retired
+# Dropped in stage 4b round 2 (T-21 part B, docs/boards/verify/anes-r3/): fixed after round 1, then flagged again.
+b-anes-0107 retired
+b-anes-0110 retired
+b-anes-0113 retired
 b-medcx-0101
 b-medcx-0104
 b-medcx-0105
