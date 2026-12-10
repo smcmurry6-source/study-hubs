@@ -1676,5 +1676,101 @@
   "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4790493/fullTextXML",
   "kind": "xml",
   "date": "2016"
+ },
+ "cdc-dental-ic-2003": {
+  "title": "Guidelines for Infection Control in Dental Health-Care Settings, 2003",
+  "org": "CDC",
+  "citation": "Kohn WG et al. MMWR Recomm Rep 2003;52(RR-17):1-61",
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5217a1.htm",
+  "kind": "html",
+  "date": "2003-12-19"
+ },
+ "cdc-dental-summary-2016": {
+  "title": "Summary of Infection Prevention Practices in Dental Settings: Basic Expectations for Safe Care",
+  "org": "CDC",
+  "citation": "CDC, Division of Oral Health, October 2016; a summary of the 2003 guidelines",
+  "url": "https://www.cdc.gov/dental-infection-control/media/pdfs/2024/07/safe-care2.pdf",
+  "kind": "pdf",
+  "date": "2016-10",
+  "note": "cdc.gov refuses curl and Node fetch for this PDF; a browser download works (Playwright: context.request.get(url) after opening https://www.cdc.gov/dental-infection-control/hcp/summary/index.html). Save it as .cache/boards-sources/cdc-dental-summary-2016.local.pdf."
+ },
+ "cdc-hbv-hcp-2013": {
+  "title": "CDC Guidance for Evaluating Health-Care Personnel for Hepatitis B Virus Protection and for Administering Postexposure Management",
+  "org": "CDC",
+  "citation": "Schillie S et al. MMWR Recomm Rep 2013;62(RR-10):1-19",
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6210a1.htm",
+  "kind": "html",
+  "date": "2013-12-20"
+ },
+ "cdc-hcv-hcp-2020": {
+  "title": "Testing and Clinical Management of Health Care Personnel Potentially Exposed to Hepatitis C Virus: CDC Guidance, United States, 2020",
+  "org": "CDC",
+  "citation": "Moorman AC et al. MMWR Recomm Rep 2020;69(RR-6):1-8",
+  "url": "https://www.cdc.gov/mmwr/volumes/69/rr/rr6906a1.htm",
+  "kind": "html",
+  "date": "2020-07-24"
+ },
+ "acip-hcp-2011": {
+  "title": "Immunization of Health-Care Personnel: Recommendations of the Advisory Committee on Immunization Practices (ACIP)",
+  "org": "CDC (ACIP)",
+  "citation": "MMWR Recomm Rep 2011;60(RR-7):1-45",
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6007a1.htm",
+  "kind": "html",
+  "date": "2011-11-25"
+ },
+ "osha-bbp": {
+  "title": "Bloodborne Pathogens standard, 29 CFR 1910.1030",
+  "org": "OSHA (Code of Federal Regulations)",
+  "citation": "29 CFR 1910.1030, as printed in the CFR, July 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Z/section-1910.1030",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title29-vol6/xml/CFR-2024-title29-vol6-sec1910-1030.xml",
+  "kind": "xml",
+  "date": "2024-07-01"
+ },
+ "osha-hazcom": {
+  "title": "Hazard Communication standard, 29 CFR 1910.1200",
+  "org": "OSHA (Code of Federal Regulations)",
+  "citation": "29 CFR 1910.1200, as printed in the CFR, July 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Z/section-1910.1200",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title29-vol6/xml/CFR-2024-title29-vol6-sec1910-1200.xml",
+  "kind": "xml",
+  "date": "2024-07-01"
+ },
+ "epa-dental-effluent": {
+  "title": "Dental Office Point Source Category, 40 CFR Part 441",
+  "org": "EPA (Code of Federal Regulations)",
+  "citation": "40 CFR Part 441, as printed in the CFR, July 1, 2025 edition",
+  "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-N/part-441",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol32/xml/CFR-2025-title40-vol32-part441.xml",
+  "kind": "xml",
+  "date": "2025-07-01"
+ },
+ "ada-infection-control": {
+  "title": "Infection Control and Sterilization (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/infection-control-and-sterilization",
+  "kind": "html",
+  "date": "2022-10-05"
+ },
+ "ada-waterlines": {
+  "title": "Dental Unit Waterlines (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/dental-unit-waterlines",
+  "kind": "html",
+  "date": "2024-05-31"
+ },
+ "ada-latex": {
+  "title": "Latex Allergy (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/latex-allergy",
+  "kind": "html",
+  "date": "2023-07-31"
+ },
+ "ada-osha": {
+  "title": "Occupational Safety and Health Administration (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/occupational-safety-and-health-administration",
+  "kind": "html",
+  "date": "2022-10-25"
  }
 }
