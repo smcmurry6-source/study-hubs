@@ -3,6 +3,22 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-10 (#638, T-21 part A, infect):** infect is in `config.UNITS` as `preview` after anes, with
+`src/boards/units/infect/`: `unit.js` (U17), Core notes (3,204 words) and Deep dive (6,762), eleven sections
+(`infect-chain`, `-hands-ppe`, `-processing`, `-monitoring`, `-surfaces`, `-waterlines`, `-exposure`, `-vaccination`,
+`-osha`, `-waste`, `-aerosols`), and `blueprint.json`: 36 items, 9 in 3 cases of 3 (c-infect-0001 a dental assistant's
+needlestick from a source with chronic hepatitis C; c-infect-0002 a positive spore test on one of two autoclaves;
+c-infect-0003 first waterline tests over 500 CFU/mL with a surgical extraction booked), 28 concepts, cog 4/21/11 (level 3
+31%, level 1 11%), 5 negatives (14%). New facts `src/boards/facts/infect.json`: 75 records (all `verified`, 26 high risk,
+285 quotes, 0 missing) and 12 source keys (`cdc-dental-ic-2003`, `cdc-dental-summary-2016`, `cdc-hbv-hcp-2013`,
+`cdc-hcv-hcp-2020`, `acip-hcp-2011`, `osha-bbp`, `osha-hazcom`, `epa-dental-effluent`, `ada-infection-control`,
+`ada-waterlines`, `ada-latex`, `ada-osha`; cdc.gov pages read through the browser retry, the 2016 summary PDF only as a
+`.local.pdf`). Four helper agents drafted the records, one per group of sections; two fresh checkers read the 26 high-risk
+ones against their sources (15 pass, 11 fixed, each with an `errata` line: IP-7, SM-2, SM-3, ES-3, WL-9, AR-4, WA-6,
+WA-10, BE-2, BE-4, IM-1; `verify/infect-facts/`), and the notes and blueprint were brought in line with the fixes. The
+first drafts ran long (Core 3,963, Deep 9,425) and were trimmed by helper agents. The session stopped once on the 5-hour
+usage limit and resumed after the reset.
+
 **Done 2026-12-10 (#637, T-21 part B, anes):** anes is `taught`: 33 checked items (23 standalone, 10 in 3 cases), cog
 2/22/9 (level 3 27.3%, level 1 6.1%), 5 negatives (15.2%). That is 32 new items (`b-anes-0101` to `0135`, minus the 3
 dropped) and the benchmark item `b-anes-0003` (the prilocaine maximum), moved in under `la-max-dose-calc` with its own
