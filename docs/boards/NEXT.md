@@ -1,4 +1,4 @@
-# Boards hub: what the next session does (handoff, updated 2026-12-09)
+# Boards hub: what the next session does (handoff, updated 2026-12-10)
 
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
@@ -53,8 +53,8 @@ was the context, 300,000 tokens and more, re-read on every step and written agai
 6. **Write back briefly:** one entry at the top of `HISTORY.md` for what the session did; here, only what the next session
    needs (its unit's open list, the next steps).
 
-**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part B
-for `anes`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
+**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part A
+for `infect`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
 **Starting a brief on Sam's computer** (#98): `node tools/boards/task.mjs T-NN` (`--dry-run` first to see the commands)
 fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for a Claude Code session;
 `--finish` runs the fast checks, pushes and opens the draft PR, for an agent that can't. A cloud session needs only the
@@ -81,18 +81,22 @@ prompt (it pushes its own branch).
 - Still: key nothing on EN-37 or EN-89; EN-2, EN-28, EN-70, EN-86 to EN-88 and EN-93 only within their `conditions`; EN-16
   is a `proposal`; AB-3 and AB-5 need "ADA" in the stem, EN-109 "Ng". Negatives are 10 of 66 (15.2%), level 3 27.3%.
 
-**For T-21 part B (anes items):**
-- Ids: b-anes-0101 on and c-anes-0001 to 0003; `b-anes-0001` to `0003` are the benchmark's (two on `la-max-dose-calc`,
-  one on the beta-blocker interaction). The blueprint's `plan.notes` list the overlaps with published pharm and medcx
-  items (b-pharm-0107, 0111, 0130, 0131; b-medcx-0007, 0135, 0136, 0142, 0150): ask the clinical angle, not their key.
-- Key nothing past the `conditions` the checkers tightened (the blueprint's last plan note): LA-71 (an articaine IANB is
-  second line), LA-72 (no dose), LA-75, LA-76, LA-80, LA-81, LA-9 (name the label or the AAPD) and LA-78 (staff avoidance
-  is the ADA's line, PG-5). `partial`: LA-37 (key only aspiration and false negatives), LA-40, VC-4 (the mechanism is a
-  teaching paraphrase). AAPD records are pediatric: the teen case, or name the AAPD.
-- Sources this cloud session could not read (Europe PMC 503, efetch gives the abstract only): `local-anesthesia-techniques`
-  (LA-29 to LA-31), `facial-palsy-dental` (LA-40), and endo's and perio's `endo-working-length-2016` and `cal-indirect-2022`.
-  Their quotes were checked in facts round 2; `check-quotes` counts them missing until the source answers again. AAPD's
-  table quotes (LA-6, LA-14, LA-23, VC-10) match only when the PDF is read by pypdf, not poppler's `pdftotext` 24.02.
+**For anes to reach its 36 (`BUILD_SPEC.md` 3.1),** from T-21 part B's stage 4b (#637: 33 checked items, 10 in 3 cases):
+- **Write again, new ids from `b-anes-0136`, the three dropped concepts** (blueprint concept: the dropped item and why):
+  dose-planning-with-sedation (0107, c-anes-0002: the key "calculate his maximum from his weight" also covered the
+  7 mg/kg distractor, so it never tested the AAPD's 4.4 mg/kg; put a number in every option), aspiration-false-negative
+  (0113, c-anes-0003: the key was the only cautious statement in every wording tried; LA-37 is `partial`, so ask it
+  another way, within its conditions), allergy-versus-psychogenic-reaction (0110, c-anes-0003: its
+  toxicity distractor was ruled out "before any solution was deposited", which the box's "as the needle went in" doesn't
+  give; say in the box that she reacted before the dentist began to inject, and put the item before 0111, whose
+  all-amide options show that her "Novocaine" allergy doesn't rule out an amide). The count check's SIBLINGS, QUOTA and
+  CASE-ORDER lines are short by exactly these.
+- **c-anes-0003 has 2 items** (0111, 0112), under the guide's 3 to 6; its box keeps the 1998 episode for the rewrite.
+- **The extra refs** the count check lists (10 lines, in #637): add them to the blueprint rows or leave them.
+- Still: key nothing past the `conditions` of LA-71, LA-72, LA-75, LA-76, LA-80, LA-81, LA-9 and LA-78; `partial`: LA-37,
+  LA-40, VC-4; AAPD records are pediatric (the teen case, or name the AAPD); nothing on levonordefrin being exaggerated
+  "most" or the 0.05 mg figure (VC-5). Sources a cloud session can't read: `local-anesthesia-techniques` (LA-29 to LA-31)
+  and `facial-palsy-dental` (LA-40); AAPD's table quotes match only through pypdf.
 
 **For T-21 when perio grows to 84 (part B),** from stage 4b:
 - **Write again, new ids, the four dropped concepts** (blueprint concept: the dropped item): surgical-hygiene-readiness
@@ -143,9 +147,10 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    and reruns the build. Merging: rule 3 above.
 2. **T-18, T-19 and T-20 are done** (pharm #624, perio #629, medcx #622: above): pharm, perio and medcx are `taught`
    (launch steps 4 and 5).
-3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo's
-   and anes' part A are done (#631, #632, 2026-12-08), and endo's part B (#635, 2026-12-09); **anes' part B is next**. Opath and rad
-   wait for the image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
+3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
+   anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10). **Next: part A of
+   another unit**, in any order (T-21's table; `infect`, the smallest, unless Sam names one). Opath and rad wait for the
+   image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
    is in), then **Chairside**: T-16 (with #95 and #101) and T-17.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.

@@ -3,6 +3,18 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-10 (#637, T-21 part B, anes):** anes is `taught`: 33 checked items (23 standalone, 10 in 3 cases), cog
+2/22/9 (level 3 27.3%, level 1 6.1%), 5 negatives (15.2%). That is 32 new items (`b-anes-0101` to `0135`, minus the 3
+dropped) and the benchmark item `b-anes-0003` (the prilocaine maximum), moved in under `la-max-dose-calc` with its own
+checked record; `b-anes-0001` and `0002` stay in the bench. Stage 4 on all 36 drafted items (two readers on the
+high-risk ones), stage 5, and stage 4b in four rounds of two fresh readers each (`verify/anes-r1` to `anes-r5`, each with
+its `adjudication.md`). Three items failed again after their one fix and were dropped, their ids retired: `b-anes-0107`,
+`0110`, `0113`; that left c-anes-0003 with two items. Two fact records were corrected on the way: **VC-5** said
+levonordefrin is exaggerated "especially" with tricyclics, which its source (Saraghi 2017) doesn't say (the claim, four
+new quotes and `conditions` now say what it does; the unit's notes followed), and **LA-42** names OraVerse's drug,
+phentolamine mesylate, from the label. The usage limit stopped the session twice; it resumed from its checkpoints.
+`NEXT.md` has what anes needs to reach 36.
+
 **Done 2026-12-09 (#635, T-21 part B, endo):** endo is `taught`: 66 checked items (37 standalone, 29 in 7 cases), cog
 6/42/18 (level 3 27.3%, level 1 9.1%), 10 negatives (15.2%), key positions 16/16/15/17. That is 65 new items
 (`b-endo-0101` to `0171`) and the benchmark item `b-endo-0001`, moved in under `symptomatic-apical-periodontitis-dx` with
