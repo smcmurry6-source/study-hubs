@@ -1444,13 +1444,23 @@
    "id": "LA-42",
    "status": "verified",
    "risk": "high",
-   "claim": "OraVerse is labeled to reverse lip and tongue soft-tissue anesthesia and associated functional deficits after an intraoral submucosal injection of local anesthetic containing a vasoconstrictor.",
+   "claim": "OraVerse (phentolamine mesylate, a non-specific alpha-adrenergic blocker) is labeled to reverse lip and tongue soft-tissue anesthesia and associated functional deficits after an intraoral submucosal injection of local anesthetic containing a vasoconstrictor.",
    "conditions": "The label indication is soft-tissue anesthesia; it does not claim reversal of pulpal or tooth anesthesia.",
    "cites": [
     {
      "src": "dm-oraverse",
      "loc": "1 Indications and Usage",
      "quote": "OraVerse is indicated for reversal of the soft-tissue anesthesia, i.e., anesthesia of the lip and tongue, and the associated functional deficits resulting from an intraoral submucosal injection of a local anesthetic containing a vasoconstrictor"
+    },
+    {
+     "src": "dm-oraverse",
+     "loc": "11 Description",
+     "quote": "OraVerse (phentolamine mesylate) Injection is a clear, colorless, sterile, non pyrogenic, isotonic, preservative free solution"
+    },
+    {
+     "src": "dm-oraverse",
+     "loc": "11 Description",
+     "quote": "a non-specific alpha adrenergic blocker"
     }
    ],
    "units": [
