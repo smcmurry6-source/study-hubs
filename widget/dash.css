@@ -134,6 +134,23 @@ html.sh-dash { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .dx-tab b { display: block; font-size: var(--fs-body); line-height: 1.2; font-weight: var(--w-head); white-space: nowrap; }
 .dx-tab small { display: block; font-size: var(--fs-meta); line-height: 1.3; color: var(--muted); white-space: nowrap; }
 .dx-tab[aria-selected="true"] small { color: #fff; }
+/* a hub on the way (dash.js renderSoon, hubs.js "soon"; 2026-12-10): a dashed tab, and a card of what's coming in its own indigo */
+.dx-tab-soon { outline: 2px dashed var(--hub-mid); outline-offset: -2px; }
+.dx-tab-soon[aria-selected="true"] { outline-color: transparent; }
+.dx-soon-art { display: block; width: 100%; aspect-ratio: 3 / 1; background: var(--hub-light); overflow: hidden; }
+@media (max-height: 800px) and (min-width: 1001px) { .dx-soon-art { max-height: 300px; } }
+.dx-soon-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; animation: dx-scene-in 500ms var(--ease-out) both; }
+.dx-soon-body { display: grid; gap: 12px; padding: 20px 24px 24px; min-width: 0; }
+.dx-soon-when { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--fs-label); font-weight: var(--w-strong); color: var(--hub-text); }
+.dx-soon-chip { display: inline-flex; align-items: center; min-height: 26px; padding: 0 12px; border-radius: var(--r-pill); background: var(--hub); color: #fff; font-size: var(--fs-meta);
+  letter-spacing: .04em; text-transform: uppercase; }
+.dx-soon-desc { max-width: 62ch; font-size: var(--fs-body); line-height: 1.5; }
+.dx-soon-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.dx-soon-list li { display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 12px 14px; border-radius: var(--r-row); background: color-mix(in srgb, var(--panel) 72%, var(--hub-soft)); font-size: var(--fs-label); line-height: 1.4; }
+.dx-soon-ic { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--hub-soft); color: var(--hub-text); }
+.dx-soon-list li > span:last-child { min-width: 0; overflow-wrap: break-word; padding-top: 7px; }
+.dx-soon-foot { font-size: var(--fs-label); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .dx-soon-art img { animation: none; } }
 
 .dx-hub { display: grid; gap: var(--gap); min-width: 0; }
 /* the open hub's stage: its drawn scene across the top, the exam under it, all on the hub's own color */
@@ -1021,6 +1038,7 @@ html.hx-still .dx .dx-rank.is-gain { animation: none; }
   .dx-cols { grid-template-columns: minmax(0, 1fr); }   /* one column: twelve columns' gaps alone are wider than a phone at the largest text */
   .dx-cols > * { grid-column: auto; }
   .dx-stagebody { gap: 14px; padding: 16px; }
+  .dx-soon-body { gap: 10px; padding: 16px; }
   .dx-go { grid-template-columns: minmax(0, 1fr); }
   .dx-dock { margin: 0 16px 16px; }
   .dx-dock.has-both { grid-template-columns: minmax(0, 1fr); }

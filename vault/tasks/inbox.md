@@ -314,7 +314,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   parts, the preview, Ask Timmy's tests). In the launch PR (or right after it): move each of those onto the boards hub, then
   delete `hubs/review-of-systems/` (git keeps it), drop its figure build from "Check hubs" (`tools/figures/review-of-systems/build.mjs
   --check`) and its a11y baselines and perf budget rows, as #503 did for Heme & Endo Exam 3. The After merge workflow records
-  the day in `hubs_down` and deletes its "Good question?" thumbs by itself.
+  the day in `hubs_down` and deletes its "Good question?" thumbs by itself. **Also take `boards` out of `soon` in `hubs.js`**
+  (the dashboard's "Coming soon" tab, 2026-12-10: it hides itself once a hub called `boards` is live, but the entry should go).
 - [ ] **The Midnight Plaque's HP from the eve's expected crowd. Sam's call** (2026-12-10, the lessons audit): at 3,000 HP it stood
   both nights it ran, 785 down from 17 people on Mock 1's eve (26%) and 222 from 6 on Mock 2's (7%), so it never paid. A class's
   eve lands about 45 right answers a person who hits it (Mock 1's: 785 from 17); HP of about 40 a person expected (for 20 people,

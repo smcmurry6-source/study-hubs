@@ -763,7 +763,20 @@ function lint(hub, A){
       const sideways = async what => { const dw = (page.viewportSize() || {}).width || 0; const w = await page.evaluate(d => Math.max(document.documentElement.scrollWidth, innerWidth) - (d || innerWidth), dw); if (w > 1) problems.push(`${name}: ${what} scrolls sideways by ${w}px`); };
       if (!(await page.$('#dx h1'))) problems.push(`${name}: the page has no title`);
       const tabs = await page.$$eval('#hubTabs [data-tab]', bs => bs.map(b => b.getAttribute('data-tab')));
-      if (!tabs.length && !(await page.$('.dx-empty'))) problems.push(`${name}: no hub tabs and no "no hubs are live" message`);
+      /* a hub on the way (hubs.js "soon", 2026-12-10): its own tab after the live hubs', a card of what's coming and no way in yet */
+      const soon = await page.$$eval('#hubTabs [data-soon]', bs => bs.map(b => b.getAttribute('data-soon')));
+      if (!tabs.length && !soon.length && !(await page.$('.dx-empty'))) problems.push(`${name}: no hub tabs, no "coming soon" tab and no "no hubs are live" message`);
+      { const want = (() => { const w = {}; Function('window', fs.readFileSync(path.join(root, 'hubs.js'), 'utf8'))(w); return ((w.SH_DASH_DATA || {}).soon || []).map(x => x.id).filter(id => !tabs.includes(id)); })();
+        if (want.join() !== soon.join()) problems.push(`${name}: the "coming soon" tabs should be ${want.join(', ') || 'none'} (${soon.join(', ') || 'none'})`); }
+      for (const t of soon) {
+        await page.click(`#hubTabs [data-soon="${t}"]`); await page.waitForTimeout(250);
+        const st = await page.evaluate(() => { const p = document.getElementById('hubPanel'), tab = document.querySelector('#hubTabs [data-soon][aria-selected="true"]');
+          return { soon: p.getAttribute('data-soon'), title: (p.querySelector('.dx-title') || {}).textContent || '', items: p.querySelectorAll('.dx-soon-list li').length, art: !!p.querySelector('.dx-soon-art img'),
+            way: p.querySelectorAll('a[href*="hubs/"], .dx-start').length, labelled: !!tab && p.getAttribute('aria-labelledby') === tab.id }; });
+        if (st.soon !== t || !st.title.trim() || !st.items || !st.art || st.way || !st.labelled) problems.push(`${name}: the ${t} "coming soon" tab should open its card (its title, what's coming, the drawing, no way in yet): ${JSON.stringify(st)}`);
+        await sideways(`the ${t} "coming soon" tab`);
+      }
+      if (soon.length) notes.push(`${name}: the "coming soon" tab${soon.length > 1 ? 's' : ''} (${soon.join(', ')}) open${soon.length > 1 ? '' : 's'} its card`);
       for (const t of tabs) {
         await page.click(`#hubTabs [data-tab="${t}"]`); await page.waitForTimeout(250);
         const st = await page.evaluate(() => { const p = document.getElementById('hubPanel'); return { hub: p.getAttribute('data-hub'), start: !!p.querySelector('a.dx-start[href*="hubs/"]'), title: (p.querySelector('.dx-title') || {}).textContent || '' }; });

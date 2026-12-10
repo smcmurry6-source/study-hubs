@@ -6,6 +6,10 @@
                a hub whose exam has no date yet has "exams": [] and an examNote ("INBDE ~Aug 2028"), which its tab and card
                read, and the dates never archive it
    archived    hubs kept only for their recaps
+   soon        hubs on the way (Sam, 2026-12-10: "a coming soon tab for boards to fill that space"): a tab after the live
+               hubs' (alone when none is live) with a card of what's coming: its id, title, note (the tab's second line),
+               when, desc, points ([icon, text]: an icon from widget/hub-art.js) and foot. It goes by itself once a hub with
+               its id is live; take the entry out when that hub launches
    checkinHour, archiveHour, cardDays, debriefDays   when "Check in" shows on exam day, when a hub archives itself (10 pm
                on its last exam day), how many days it then counts as archived before hidden (the dashboard draws no card for
                either since 2026-11-14), and how long the check-in pop-up still goes out
@@ -466,6 +470,22 @@ window.SH_DASH_DATA = {
     "date": "2026-11-06",
     "hour": 0
    }
+  }
+ ],
+ "soon": [
+  {
+   "id": "boards",
+   "title": "Boards (INBDE)",
+   "note": "Coming soon",
+   "when": "INBDE · about August 2028",
+   "desc": "One hub for the whole INBDE, built the way your course hubs are, and opened all at once when every unit is ready.",
+   "points": [
+    ["questions", "About 1,200 questions written for this site, in the INBDE's own style: one best answer from 3 to 5 choices"],
+    ["notes", "Notes for all 19 units"],
+    ["arcade", "Chairside, a new game played with the questions"],
+    ["calendar", "A daily plan to exam day, and timed exam blocks"]
+   ],
+   "foot": "It opens right here when it's ready. Same link, nothing new to bookmark."
   }
  ],
  "checkinHour": 8,

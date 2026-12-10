@@ -39,6 +39,10 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   Mock 2, but `hubs/review-of-systems/` stays on `main` because it is the last engine hub there and the engine's page tests run on
   it. The launch PR (or the one right after) moves those tests onto boards and deletes the page: the steps are on
   [the inbox](../tasks/inbox.md) ("When the boards hub reaches `main`").
+- **The dashboard already shows it as "Coming soon"** (Sam, 2026-12-10: "You can put and design a coming soon tab for boards to
+  fill that space"): an entry in `hubs.js`'s `soon` on `main` (title, "INBDE · about August 2028", what's coming: about 1,200
+  questions in the INBDE's style, notes for all 19 units, Chairside, the daily plan and exam blocks), drawn by `renderSoon()` in
+  `widget/dash.js`. Keep it true as plans change; the launch PR takes the entry out (the tab hides itself once `boards` is live).
 - **Branches and PRs:** branch from `claude/boards-hub` and open the PR into `claude/boards-hub`, never into `main`.
   It merges once its CI is green, without asking (Sam's standing OK, 2026-12-05; a merge commit when it brings `main`
   in); PR #70, the launch, still waits for Sam's "merge".
