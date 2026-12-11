@@ -3,6 +3,24 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-11 (T-21 part A, prof):** prof is in `config.UNITS` as `preview` after infect, with
+`src/boards/units/prof/`: `unit.js` (U18), Core notes (3,448 words) and Deep dive (6,799), eleven sections (`prof-ethics`,
+`-consent`, `-capacity`, `-privacy`, `-records`, `-abuse`, `-communication`, `-behavior`, `-referral`, `-risk`,
+`-practice`), and `blueprint.json`: 72 items, 22 in 5 cases of 4 to 5 (c-prof-0001 a 15-year-old brought by her
+grandmother for an extraction; c-prof-0002 a 6-year-old with injuries that point to abuse; c-prof-0003 a Spanish-speaking
+patient with limited health literacy refusing an extraction at a practice that takes Medicaid; c-prof-0004 a patient with
+well-controlled HIV and an associate who wants to refer him; c-prof-0005 a fee dispute, ending care and records requests),
+56 concepts, cog 7/45/20 (level 3 27.8%, level 1 9.7%), 9 negatives (12.5%). New facts `src/boards/facts/prof.json`: 174
+records (ETH, ICR, HPA, REC, ABU, COM, BEH, RM, PM, QI; 163 verified, 11 partial, 37 high risk, 560 quotes, 0 missing) and
+80 source keys: the ADA Code (`ada-code-2023`, revised to March 2023), 45 CFR 160/164 and part 92 (HIPAA, Section 1557),
+45 CFR part 60 (NPDB), 21 CFR 1301-1306 (DEA), 28 CFR 36 and Bragdon v. Abbott, 29 CFR 1910.38, CAPTA, the AAPD's consent,
+behavior guidance and recordkeeping best practices and the AAPD/AAP child abuse report, the AMA Code's consent opinions,
+AHRQ, CDC, NIA, NIDCR, CLAS, CMS and open PMC papers. Five helper agents drafted the records, one per group; two fresh
+checkers read the 37 high-risk ones against their sources (9 pass, 28 fixed with an `errata` line; `verify/prof-facts/`).
+Five helpers drafted the notes and one the blueprint; a fresh reviewer read both levels against the records (26 lines
+brought within their records, among them Bragdon v. Abbott: the Court held this patient's HIV a disability, not every
+infection) and trimmed Core. The session stopped once on the 5-hour usage limit and resumed after the reset.
+
 **Done 2026-12-11 (#641, T-21 part B, infect):** infect is `taught` and complete at its 36: 27 standalone, 9 in 3 cases of
 3, cog 4/21/11 (level 3 30.6%, level 1 11.1%), 5 negatives (13.9%), key positions 10/7/9/9; no item dropped. Six helper
 agents drafted (one per case, three for the standalones; `verify/infect-r1/drafter-notes.md`). Stage 4 (two readers on the

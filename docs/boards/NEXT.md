@@ -53,8 +53,8 @@ was the context, 300,000 tokens and more, re-read on every step and written agai
 6. **Write back briefly:** one entry at the top of `HISTORY.md` for what the session did; here, only what the next session
    needs (its unit's open list, the next steps).
 
-**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part A
-for `<unit>`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
+**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part B
+for `prof`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
 **Starting a brief on Sam's computer** (#98): `node tools/boards/task.mjs T-NN` (`--dry-run` first to see the commands)
 fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for a Claude Code session;
 `--finish` runs the fast checks, pushes and opens the draft PR, for an agent that can't. A cloud session needs only the
@@ -139,6 +139,19 @@ blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond
 EXTRA-REF lines: 0104 SM-2, 0117 OS-1, 0125 IM-3, 0130 IM-2 and OS-4, 0132 IM-1): add them to the rows or leave them. The
 readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
 
+**For prof's part B (72 items, 22 in 5 cases),** from part A (this PR):
+- The blueprint's `plan.notes` hold the "key nothing past" list (the 11 `partial` records and every record whose
+  conditions limit it), the stem names (the ADA Code, HIPAA, AMA, AAPD, the Americans with Disabilities Act, DEA, USPSTF,
+  FDI) and the case outlines' giveaway rules. Read them first.
+- Law, a professional code and guidance are tested apart: HIPAA, Section 1557, the Americans with Disabilities Act, DEA,
+  OSHA and CAPTA are law; the ADA Code binds American Dental Association members; AAPD, AHRQ, CLAS and the AMA Code are
+  their bodies' guidance. "ADA" means the American Dental Association: write the disability law out. Key no state-law
+  number (record retention, consent age, statute of limitations, supervision duties, elder or partner abuse reporting).
+- RM-14 (Bragdon v. Abbott): the Court held HIV an impairment and this patient's HIV a disability, and sent the direct-threat
+  question back; never key "HIV is automatically a disability" or "the Court found the dentist liable".
+- hhs.gov answers 403 even in the browser: HPA-8 and HPA-20 rest on the regulation alone (`partial`). No readable source
+  says the dentist owns the record (REC-5 `partial` on that) or covers abandonment as a legal claim (only ETH-17, the Code).
+
 **For T-21 when pharm grows to 84:** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
 the INR with warfarin at sustained doses (0102 is silent on it).
 
@@ -154,7 +167,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11). **Next: part A of another unit** in any order (T-21's table: prof, pubh, oper, pros, ortho, peds, oms, anat, physio, micro, gpath). Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A is done (2026-12-11). **Next: prof part B**, then part A of another unit in any order (T-21's table: pubh, oper, pros, ortho, peds, oms, anat, physio, micro, gpath). Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
    is in), then **Chairside**: T-16 (with #95 and #101) and T-17.
