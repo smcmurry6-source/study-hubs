@@ -16,4 +16,4 @@ issue.** Every keyed answer held up. `drafter-notes.md` holds the drafters' own 
 | `b-infect-0136` | Both readers: the distractors are plainly false facts, so the one true statement is the key without reasoning from the box | Upheld: distractors rewritten as tempting misconceptions tied to the active-TB box |
 
 Low issues (polish) were left unless the fixer could take them cheaply; they are in `summary.json`.
-The four items go to stage 4b (two fresh readers each).
+The three changed items (0105, 0126, 0136) go to stage 4b (two fresh readers each), in `verify/infect-r2`. The fixer's notes: `fixes.md`.
