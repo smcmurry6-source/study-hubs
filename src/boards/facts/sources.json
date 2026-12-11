@@ -2456,5 +2456,988 @@
   "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7379624/fullTextXML",
   "kind": "xml",
   "date": "2019"
+ },
+ "burns-loe-2011": {
+  "title": "The levels of evidence and their role in evidence-based medicine",
+  "org": "Plast Reconstr Surg",
+  "citation": "Burns PB, Rohrich RJ, Chung KC. Plast Reconstr Surg 2011;128(1):305-310.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3124652/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3124652/fullTextXML",
+  "kind": "xml",
+  "date": "2011-07"
+ },
+ "smail-faugeron-2014": {
+  "title": "Comparison of intervention effects in split-mouth and parallel-arm randomized controlled trials: a meta-epidemiological study",
+  "org": "BMC Med Res Methodol",
+  "citation": "Smaïl-Faugeron V, Fron-Chabouis H, Courson F, Durieux P. BMC Med Res Methodol 2014;14:64.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4023173/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4023173/fullTextXML",
+  "kind": "xml",
+  "date": "2014-05-08"
+ },
+ "cdc-ss1978-l1s7": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. Lesson 1, Section 7: Analytic Epidemiology",
+  "org": "CDC",
+  "citation": "CDC. Principles of Epidemiology in Public Health Practice, Third Edition (SS1978), 2012.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section7.html",
+  "kind": "html",
+  "date": "2012"
+ },
+ "cdc-ss1978-l3s5": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. Lesson 3, Section 5: Measures of Association",
+  "org": "CDC",
+  "citation": "CDC. Principles of Epidemiology in Public Health Practice, Third Edition (SS1978), 2012.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section5.html",
+  "kind": "html",
+  "date": "2012"
+ },
+ "cochrane-hb-ch10": {
+  "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 10: Analysing data and undertaking meta-analyses",
+  "org": "Cochrane",
+  "citation": "Deeks JJ, Higgins JPT, Altman DG (eds). Cochrane Handbook v6.5, 2024.",
+  "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10",
+  "kind": "html",
+  "date": "2024"
+ },
+ "cochrane-hb-ch14": {
+  "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 14: Completing 'Summary of findings' tables and grading the certainty of the evidence",
+  "org": "Cochrane",
+  "citation": "Schünemann HJ et al. Cochrane Handbook v6.5, 2024.",
+  "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14",
+  "kind": "html",
+  "date": "2024"
+ },
+ "ada-ebd": {
+  "title": "Evidence-Based Dental Research",
+  "org": "ADA",
+  "citation": "American Dental Association, Science & Research Institute. Evidence-Based Dental Research.",
+  "url": "https://www.ada.org/resources/research/science-and-research-institute/evidence-based-dental-research",
+  "kind": "html",
+  "date": "2025"
+ },
+ "consort-ee-2010": {
+  "title": "CONSORT 2010 explanation and elaboration: updated guidelines for reporting parallel group randomised trials",
+  "org": "BMJ",
+  "citation": "Moher D, Hopewell S, Schulz KF, et al. BMJ 2010;340:c869.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2844943/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2844943/fullTextXML",
+  "kind": "xml",
+  "date": "2010-03-23"
+ },
+ "cochrane-hb-ch15": {
+  "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 15: Interpreting results and drawing conclusions",
+  "org": "Cochrane",
+  "citation": "Schünemann HJ et al. Cochrane Handbook v6.5, 2024.",
+  "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15",
+  "kind": "html",
+  "date": "2024"
+ },
+ "song-chung-2010": {
+  "title": "Observational studies: cohort and case-control studies",
+  "org": "Plast Reconstr Surg",
+  "citation": "Song JW, Chung KC. Plast Reconstr Surg 2010;126(6):2234-2242.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2998589/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2998589/fullTextXML",
+  "kind": "xml",
+  "date": "2010-12"
+ },
+ "fda-clinical-research": {
+  "title": "The Drug Development Process, Step 3: Clinical Research",
+  "org": "FDA",
+  "citation": "U.S. Food and Drug Administration. Step 3: Clinical Research.",
+  "url": "https://www.fda.gov/patients/drug-development-process/step-3-clinical-research",
+  "kind": "html",
+  "date": "2018-01-04"
+ },
+ "jmdh-ebd-2019": {
+  "title": "How to apply evidence-based principles in clinical dentistry",
+  "org": "J Multidiscip Healthc",
+  "citation": "Durr-e-Sadaf. How to apply evidence-based principles in clinical dentistry. J Multidiscip Healthc 2019;12:131-136.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6375114/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6375114/fullTextXML",
+  "kind": "xml",
+  "date": "2019-02"
+ },
+ "ebd-ortho-case-2015": {
+  "title": "Practicing evidence-based Orthodontics: How to critically appraise a randomized controlled trial",
+  "org": "Dental Press J Orthod",
+  "citation": "Cunha-Cruz J. Dental Press J Orthod 2015;20(2):12-15.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4445219/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4445219/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "idrovo-2011": {
+  "title": "Three criteria for ecological fallacy",
+  "org": "Environ Health Perspect",
+  "citation": "Idrovo AJ. Environ Health Perspect 2011;119(8):A332.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3237367/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3237367/fullTextXML",
+  "kind": "xml",
+  "date": "2011-08"
+ },
+ "cochrane-hb-ch01": {
+  "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 1: Starting a review",
+  "org": "Cochrane",
+  "citation": "Lasserson TJ, Thomas J, Higgins JPT. Cochrane Handbook v6.5, 2024.",
+  "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-01",
+  "kind": "html",
+  "date": "2024"
+ },
+ "simundic-bias-2013": {
+  "title": "Bias in research",
+  "org": "Biochemia Medica (Zagreb)",
+  "citation": "Simundic AM. Bias in research. Biochem Med (Zagreb). 2013;23(1):12-15.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900086/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3900086/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "mchugh-kappa-2012": {
+  "title": "Interrater reliability: the kappa statistic",
+  "org": "Biochemia Medica (Zagreb)",
+  "citation": "McHugh ML. Interrater reliability: the kappa statistic. Biochem Med (Zagreb). 2012;22(3):276-282.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3900052/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "banerjee-hypothesis-2009": {
+  "title": "Hypothesis testing, type I and type II errors",
+  "org": "Industrial Psychiatry Journal",
+  "citation": "Banerjee A, Chitnis UB, Jadhav SL, Bhawalkar JS, Chaudhury S. Hypothesis testing, type I and type II errors. Ind Psychiatry J. 2009;18(2):127-131.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2996198/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2996198/fullTextXML",
+  "kind": "xml",
+  "date": "2009"
+ },
+ "mishra-stat-methods-2019": {
+  "title": "Selection of appropriate statistical methods for data analysis",
+  "org": "Annals of Cardiac Anaesthesia",
+  "citation": "Mishra P, Pandey CM, Singh U, Keshri A, Sabaretnam M. Selection of appropriate statistical methods for data analysis. Ann Card Anaesth. 2019;22(3):297-301.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6639881/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6639881/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "mccambridge-hawthorne-2014": {
+  "title": "Systematic review of the Hawthorne effect: new concepts are needed to study research participation effects",
+  "org": "Journal of Clinical Epidemiology",
+  "citation": "McCambridge J, Witton J, Elbourne DR. Systematic review of the Hawthorne effect. J Clin Epidemiol. 2014;67(3):267-277.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3969247/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3969247/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "corraini-effect-mod-2017": {
+  "title": "Effect modification, interaction and mediation: an overview of theoretical insights for clinical investigators",
+  "org": "Clinical Epidemiology",
+  "citation": "Corraini P, Olsen M, Pedersen L, Dekkers OM, Vandenbroucke JP. Effect modification, interaction and mediation. Clin Epidemiol. 2017;9:331-338.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5476432/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5476432/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "pourhoseingholi-confounding-2012": {
+  "title": "How to control confounding effects by statistical analysis",
+  "org": "Gastroenterology and Hepatology from Bed to Bench",
+  "citation": "Pourhoseingholi MA, Baghestani AR, Vahedi M. How to control confounding effects by statistical analysis. Gastroenterol Hepatol Bed Bench. 2012;5(2):79-83.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4017459/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4017459/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "lee-sd-sem-2015": {
+  "title": "Standard deviation and standard error of the mean",
+  "org": "Korean Journal of Anesthesiology",
+  "citation": "Lee DK, In J, Lee S. Standard deviation and standard error of the mean. Korean J Anesthesiol. 2015;68(3):220-223.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4452664/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4452664/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "fedak-hill-2015": {
+  "title": "Applying the Bradford Hill criteria in the 21st century: how data integration has changed causal inference in molecular epidemiology",
+  "org": "Emerging Themes in Epidemiology",
+  "citation": "Fedak KM, Bernal A, Capshaw ZA, Gross S. Applying the Bradford Hill criteria in the 21st century. Emerg Themes Epidemiol. 2015;12:14.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4589117/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4589117/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "kaliyadan-variables-2019": {
+  "title": "Types of variables, descriptive statistics, and sample size",
+  "org": "Indian Dermatology Online Journal",
+  "citation": "Kaliyadan F, Kulkarni V. Types of variables, descriptive statistics, and sample size. Indian Dermatol Online J. 2019;10(1):82-86.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362742/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6362742/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "ranganathan-clinical-sig-2015": {
+  "title": "Common pitfalls in statistical analysis: Clinical versus statistical significance",
+  "org": "Perspectives in Clinical Research",
+  "citation": "Ranganathan P, Pramesh CS, Buyse M. Common pitfalls in statistical analysis: Clinical versus statistical significance. Perspect Clin Res. 2015;6(3):169-170.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4504060/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4504060/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "cdc-ss1978-l2-6": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. (SS1978): Lesson 2, Section 6: Measures of Central Location",
+  "org": "CDC",
+  "citation": "CDC. Principles of Epidemiology in Public Health Practice, Third Edition. An Introduction to Applied Epidemiology and Biostatistics. 2006 (updated 2012). Lesson 2, Section 6: Measures of Central Location.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson2/Section6.html",
+  "kind": "html",
+  "date": "2012"
+ },
+ "cdc-ss1978-l2-7": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. (SS1978): Lesson 2, Section 7: Measures of Spread",
+  "org": "CDC",
+  "citation": "CDC. Principles of Epidemiology in Public Health Practice, Third Edition. An Introduction to Applied Epidemiology and Biostatistics. 2006 (updated 2012). Lesson 2, Section 7: Measures of Spread.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson2/Section7.html",
+  "kind": "html",
+  "date": "2012"
+ },
+ "cdc-ss1978-l2-8": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. (SS1978): Lesson 2, Section 8: Choosing the Right Measure of Central Location and Spread",
+  "org": "CDC",
+  "citation": "CDC. Principles of Epidemiology in Public Health Practice, Third Edition. An Introduction to Applied Epidemiology and Biostatistics. 2006 (updated 2012). Lesson 2, Section 8: Choosing the Right Measure of Central Location and Spread.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson2/section8.html",
+  "kind": "html",
+  "date": "2012"
+ },
+ "nci-screening-stats": {
+  "title": "Cancer Screening Research: What Screening Statistics Mean",
+  "org": "National Cancer Institute (NIH)",
+  "citation": "National Cancer Institute. What screening statistics mean. cancer.gov.",
+  "url": "https://www.cancer.gov/about-cancer/screening/research/what-screening-statistics-mean",
+  "kind": "html",
+  "date": "2022"
+ },
+ "who-oral-surveys-2013": {
+  "title": "Oral health surveys: basic methods, 5th edition",
+  "org": "WHO",
+  "citation": "World Health Organization. Oral health surveys: basic methods, 5th ed. Geneva: WHO; 2013. ISBN 978 92 4 154864 9.",
+  "url": "https://iris.who.int/handle/10665/97035",
+  "kind": "pdf",
+  "date": "2013",
+  "fetch": "https://iris.who.int/server/api/core/bitstreams/b00e659f-ab38-4e61-b786-0152d91b5f1b/content"
+ },
+ "rtm-prepost-2026": {
+  "title": "Accounting for Regression to the Mean When Planning Single-Arm Pre-Post Clinical Studies",
+  "org": "Journal of Evaluation in Clinical Practice",
+  "citation": "Linden A. Accounting for regression to the mean when planning single-arm pre-post clinical studies. J Eval Clin Pract. 2026. doi:10.1111/jep.70769.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13822349/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822349/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "pannucci-bias-2010": {
+  "title": "Identifying and avoiding bias in research",
+  "org": "Plastic and Reconstructive Surgery (NIH author manuscript)",
+  "citation": "Pannucci CJ, Wilkins EG. Identifying and avoiding bias in research. Plast Reconstr Surg. 2010;126(2):619-625.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2917255/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2917255/fullTextXML",
+  "kind": "xml",
+  "date": "2010"
+ },
+ "shah-healthy-worker-2009": {
+  "title": "Healthy worker effect phenomenon",
+  "org": "Indian Journal of Occupational and Environmental Medicine",
+  "citation": "Shah D. Healthy worker effect phenomenon. Indian J Occup Environ Med. 2009;13(2):77-79.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2847330/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2847330/fullTextXML",
+  "kind": "xml",
+  "date": "2009"
+ },
+ "cdc-ss1978-glossary": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. (SS1978): Glossary",
+  "org": "CDC",
+  "citation": "CDC. Principles of Epidemiology in Public Health Practice, Third Edition. 2006 (updated 2012). Glossary.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/glossary.html",
+  "kind": "html",
+  "date": "2012"
+ },
+ "akoglu-correlation-2018": {
+  "title": "User's guide to correlation coefficients",
+  "org": "Turkish Journal of Emergency Medicine",
+  "citation": "Akoglu H. User's guide to correlation coefficients. Turk J Emerg Med. 2018;18(3):91-93.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6107969/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6107969/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "ranganathan-pvalue-ci-2015": {
+  "title": "Common pitfalls in statistical analysis: \"P\" values, statistical significance and confidence intervals",
+  "org": "Perspectives in Clinical Research",
+  "citation": "Ranganathan P, Pramesh CS, Buyse M. Common pitfalls in statistical analysis: \"P\" values, statistical significance and confidence intervals. Perspect Clin Res. 2015;6(2):116-117.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4394578/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4394578/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "cdc-epi-l3-s1": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. Lesson 3: Measures of Risk, Section 1: Frequency Measures",
+  "org": "CDC",
+  "citation": "Centers for Disease Control and Prevention. Principles of Epidemiology in Public Health Practice, Third Edition (SS1978). Atlanta: CDC; 2006 (updated 2012). Lesson 3, Section 1.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section1.html",
+  "kind": "html",
+  "date": "2012-05-18"
+ },
+ "cdc-epi-l3-s2": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. Lesson 3: Measures of Risk, Section 2: Morbidity Frequency Measures",
+  "org": "CDC",
+  "citation": "Centers for Disease Control and Prevention. Principles of Epidemiology in Public Health Practice, Third Edition (SS1978). Atlanta: CDC; 2006 (updated 2012). Lesson 3, Section 2.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html",
+  "kind": "html",
+  "date": "2012-05-18"
+ },
+ "cdc-epi-l3-s3": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. Lesson 3: Measures of Risk, Section 3: Mortality Frequency Measures",
+  "org": "CDC",
+  "citation": "Centers for Disease Control and Prevention. Principles of Epidemiology in Public Health Practice, Third Edition (SS1978). Atlanta: CDC; 2006 (updated 2012). Lesson 3, Section 3.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section3.html",
+  "kind": "html",
+  "date": "2012-05-18"
+ },
+ "cdc-epi-l3-s6": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. Lesson 3: Measures of Risk, Section 6: Measures of Public Health Impact",
+  "org": "CDC",
+  "citation": "Centers for Disease Control and Prevention. Principles of Epidemiology in Public Health Practice, Third Edition (SS1978). Atlanta: CDC; 2006 (updated 2012). Lesson 3, Section 6.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section6.html",
+  "kind": "html",
+  "date": "2012-05-18"
+ },
+ "trevethan-2017": {
+  "title": "Sensitivity, Specificity, and Predictive Values: Foundations, Pliabilities, and Pitfalls in Research and Practice",
+  "org": "Frontiers in Public Health",
+  "citation": "Trevethan R. Sensitivity, Specificity, and Predictive Values: Foundations, Pliabilities, and Pitfalls in Research and Practice. Front Public Health. 2017;5:307. doi:10.3389/fpubh.2017.00307",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5701930/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5701930/fullTextXML",
+  "kind": "xml",
+  "date": "2017-11-20"
+ },
+ "who-wilson-jungner": {
+  "title": "Principles and Practice of Screening for Disease (Public Health Papers No. 34)",
+  "org": "WHO",
+  "citation": "Wilson JMG, Jungner G. Principles and Practice of Screening for Disease. Public Health Papers No. 34. Geneva: World Health Organization; 1968.",
+  "url": "https://iris.who.int/handle/10665/37650",
+  "fetch": "https://iris.who.int/server/api/core/bitstreams/762f0d2f-4225-46df-b060-c39b37b9d76d/content",
+  "kind": "pdf",
+  "date": "1968-01-01"
+ },
+ "bewick-risk-2004": {
+  "title": "Statistics review 11: Assessing risk",
+  "org": "Critical Care",
+  "citation": "Bewick V, Cheek L, Ball J. Statistics review 11: Assessing risk. Crit Care. 2004;8(4):287-291. doi:10.1186/cc2908",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC522855/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC522855/fullTextXML",
+  "kind": "xml",
+  "date": "2004-08-01"
+ },
+ "simundic-2009": {
+  "title": "Measures of Diagnostic Accuracy: Basic Definitions",
+  "org": "EJIFCC",
+  "citation": "Šimundić AM. Measures of Diagnostic Accuracy: Basic Definitions. EJIFCC. 2009;19(4):203-211.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975285/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4975285/fullTextXML",
+  "kind": "xml",
+  "date": "2009-01-20"
+ },
+ "nahm-roc-2022": {
+  "title": "Receiver operating characteristic curve: overview and practical use for clinicians",
+  "org": "Korean Journal of Anesthesiology",
+  "citation": "Nahm FS. Receiver operating characteristic curve: overview and practical use for clinicians. Korean J Anesthesiol. 2022;75(1):25-36. doi:10.4097/kja.21209",
+  "url": "https://ekja.org/m/journal/view.php?number=8778",
+  "fetch": "https://ekja.org/upload/pdf/kja-21209.pdf",
+  "kind": "pdf",
+  "date": "2022-01-18"
+ },
+ "bewick-survival-2004": {
+  "title": "Statistics review 12: Survival analysis",
+  "org": "Critical Care",
+  "citation": "Bewick V, Cheek L, Ball J. Statistics review 12: Survival analysis. Crit Care. 2004;8(5):389-394. doi:10.1186/cc2955",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1065034/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1065034/fullTextXML",
+  "kind": "xml",
+  "date": "2004-09-06"
+ },
+ "monaghan-2021": {
+  "title": "Foundational Statistical Principles in Medical Research: A Tutorial on Odds Ratios, Relative Risk, Absolute Risk, and Number Needed to Treat",
+  "org": "International Journal of Environmental Research and Public Health",
+  "citation": "Monaghan TF, Rahman SN, Agudelo CW, Wein AJ, Lazar JM, Everaert K, Dmochowski RR. Foundational Statistical Principles in Medical Research: A Tutorial on Odds Ratios, Relative Risk, Absolute Risk, and Number Needed to Treat. Int J Environ Res Public Health. 2021;18(11):5669. doi:10.3390/ijerph18115669",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8198228/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8198228/fullTextXML",
+  "kind": "xml",
+  "date": "2021-05-25"
+ },
+ "cdc-ohsr-2024": {
+  "title": "Oral Health Surveillance Report: Dental Caries, Tooth Retention, and Edentulism, United States, 2017-March 2020",
+  "org": "CDC",
+  "citation": "Centers for Disease Control and Prevention. Oral Health Surveillance Report: Dental Caries, Tooth Retention, and Edentulism, United States, 2017-March 2020. Atlanta, GA: US Dept of Health and Human Services; 2024.",
+  "url": "https://www.cdc.gov/oral-health/media/pdfs/2024/10/CS351478-D_OralHealthSurvReprt-28Pgs-91824_Print_FINAL.pdf",
+  "kind": "pdf",
+  "date": "2024"
+ },
+ "eke-2018-jada": {
+  "title": "Periodontitis in US Adults: National Health and Nutrition Examination Survey 2009-2014",
+  "org": "CDC / J Am Dent Assoc",
+  "citation": "Eke PI, Thornton-Evans GO, Wei L, Borgnakke WS, Dye BA, Genco RJ. J Am Dent Assoc. 2018;149(7):576-588.e6.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8094373/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8094373/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "eke-2012-casedef": {
+  "title": "Update of the case definitions for population-based surveillance of periodontitis",
+  "org": "CDC / J Periodontol",
+  "citation": "Eke PI, Page RC, Wei L, Thornton-Evans G, Genco RJ. J Periodontol. 2012;83(12):1449-1454.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6005373/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6005373/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "dj-biofilm-indices-2023": {
+  "title": "Methods for Evaluating the Effectiveness of Home Oral Hygiene Measures - A Narrative Review of Dental Biofilm Indices",
+  "org": "Dent J (Basel)",
+  "citation": "D'Elia G, et al. Dent J (Basel). 2023;11(7):172.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10378657/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10378657/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "nidcr-caries-children": {
+  "title": "Dental Caries (Tooth Decay) in Children Ages 2 to 11 Years",
+  "org": "NIDCR",
+  "citation": "National Institute of Dental and Craniofacial Research. Data & Statistics: Dental Caries in Children.",
+  "url": "https://www.nidcr.nih.gov/research/data-statistics/dental-caries/children",
+  "kind": "html",
+  "date": "2024"
+ },
+ "nidcr-caries-adults": {
+  "title": "Dental Caries (Tooth Decay) in Adults (Ages 20 to 64)",
+  "org": "NIDCR",
+  "citation": "National Institute of Dental and Craniofacial Research. Data & Statistics: Dental Caries in Adults.",
+  "url": "https://www.nidcr.nih.gov/research/data-statistics/dental-caries/adults",
+  "kind": "html",
+  "date": "2024"
+ },
+ "nidcr-caries-seniors": {
+  "title": "Dental Caries (Tooth Decay) in Seniors (Age 65 and Over)",
+  "org": "NIDCR",
+  "citation": "National Institute of Dental and Craniofacial Research. Data & Statistics: Dental Caries in Seniors.",
+  "url": "https://www.nidcr.nih.gov/research/data-statistics/dental-caries/seniors",
+  "kind": "html",
+  "date": "2024"
+ },
+ "nidcr-perio-adults": {
+  "title": "Periodontal Disease in Adults (Age 30 or Older)",
+  "org": "NIDCR",
+  "citation": "National Institute of Dental and Craniofacial Research. Data & Statistics: Periodontal Disease in Adults.",
+  "url": "https://www.nidcr.nih.gov/research/data-statistics/periodontal-disease/adults",
+  "kind": "html",
+  "date": "2024"
+ },
+ "seer-oral-statfacts": {
+  "title": "Cancer Stat Facts: Oral Cavity and Pharynx Cancer",
+  "org": "NCI SEER",
+  "citation": "National Cancer Institute, Surveillance, Epidemiology, and End Results Program. Cancer Stat Facts: Oral Cavity and Pharynx Cancer.",
+  "url": "https://seer.cancer.gov/statfacts/html/oralcav.html",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hp2030-oral": {
+  "title": "Healthy People 2030: Oral Conditions objectives",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030: Oral Conditions.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hp2030-oh-01": {
+  "title": "Healthy People 2030: OH-01 Reduce the proportion of children and adolescents with lifetime tooth decay",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030, objective OH-01.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions/reduce-proportion-children-and-adolescents-lifetime-tooth-decay-oh-01",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hp2030-oh-02": {
+  "title": "Healthy People 2030: OH-02 Reduce the proportion of children and adolescents with active and untreated tooth decay",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030, objective OH-02.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions/reduce-proportion-children-and-adolescents-active-and-untreated-tooth-decay-oh-02",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hp2030-oh-03": {
+  "title": "Healthy People 2030: OH-03 Reduce the proportion of adults with active or untreated tooth decay",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030, objective OH-03.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions/reduce-proportion-adults-active-or-untreated-tooth-decay-oh-03",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hp2030-oh-05": {
+  "title": "Healthy People 2030: OH-05 Reduce the proportion of adults aged 45 years and over who have lost all their teeth",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030, objective OH-05.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions/reduce-proportion-adults-aged-45-years-and-over-who-have-lost-all-their-teeth-oh-05",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hp2030-oh-06": {
+  "title": "Healthy People 2030: OH-06 Reduce the proportion of adults aged 45 years and over with moderate and severe periodontitis",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030, objective OH-06.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions/reduce-proportion-adults-aged-45-years-and-over-moderate-and-severe-periodontitis-oh-06",
+  "kind": "html",
+  "date": "2025"
+ },
+ "nchs-db53-fluorosis": {
+  "title": "Prevalence and Severity of Dental Fluorosis in the United States, 1999-2004 (NCHS Data Brief No. 53)",
+  "org": "CDC / NCHS",
+  "citation": "Beltrán-Aguilar ED, Barker L, Dye BA. NCHS Data Brief No. 53. Hyattsville, MD: National Center for Health Statistics; 2010.",
+  "url": "https://www.cdc.gov/nchs/products/databriefs/db53.htm",
+  "kind": "html",
+  "date": "2010"
+ },
+ "ihs-cpi-guide": {
+  "title": "Protocol: IHS Community Periodontal Index (CPI) Guide",
+  "org": "Indian Health Service",
+  "citation": "Indian Health Service, Division of Oral Health. Protocol - IHS Community Periodontal Index (CPI) Guide.",
+  "url": "https://www.ihs.gov/DOH/documents/perio/Protocol%20-%20IHS%20Community%20Periodontal%20Index%20(CPI)%20Guide.pdf",
+  "kind": "pdf",
+  "date": "undated"
+ },
+ "bmcoh-sic-2011": {
+  "title": "Inequalities of caries experience in Nevada youth expressed by DMFT index vs. Significant Caries Index (SiC) over time",
+  "org": "BMC Oral Health",
+  "citation": "Ditmyer M, Dounis G, Mobley C, Schwarz E. BMC Oral Health. 2011;11:12.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3082236/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3082236/fullTextXML",
+  "kind": "xml",
+  "date": "2011"
+ },
+ "ccid-icdas-2021": {
+  "title": "Ability of Dentists and Students to Detect Caries by Using the International Caries Detection and Assessment System",
+  "org": "Clin Cosmet Investig Dent",
+  "citation": "Clin Cosmet Investig Dent. 2021.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436776/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8436776/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "jcm-perio-screen-2021": {
+  "title": "Accuracy of a 7-Item Patient-Reported Stand-Alone Tool for Periodontitis Screening",
+  "org": "J Clin Med",
+  "citation": "Sekundo C, Bölk T, Kalmus O, et al. J Clin Med. 2021;10(2):287.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7830157/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7830157/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "jisp-indices-2023": {
+  "title": "Comparison of clinical indices with halitosis grading in chronic periodontitis: A randomized control trial",
+  "org": "J Indian Soc Periodontol",
+  "citation": "J Indian Soc Periodontol. 2023 (PMC10431231).",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10431231/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10431231/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "hp2030-oh-04": {
+  "title": "Healthy People 2030: OH-04 Reduce the proportion of older adults with untreated root surface decay",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030, objective OH-04.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions/reduce-proportion-older-adults-untreated-root-surface-decay-oh-04",
+  "kind": "html",
+  "date": "2025"
+ },
+ "ecfr-141-62": {
+  "title": "40 CFR 141.62 Maximum contaminant levels (MCLs) for inorganic contaminants",
+  "org": "eCFR (EPA)",
+  "citation": "40 CFR 141.62",
+  "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-G/section-141.62",
+  "kind": "html",
+  "date": "2026-12-11"
+ },
+ "ecfr-143-3": {
+  "title": "40 CFR 143.3 Secondary maximum contaminant levels",
+  "org": "eCFR (EPA)",
+  "citation": "40 CFR 143.3",
+  "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-143/section-143.3",
+  "kind": "html",
+  "date": "2026-12-11"
+ },
+ "epa-fluoride-dw": {
+  "title": "Fluoride in Drinking Water",
+  "org": "US EPA",
+  "citation": "EPA Safe Drinking Water Act page",
+  "url": "https://www.epa.gov/sdwa/fluoride-drinking-water",
+  "kind": "html",
+  "date": "2026"
+ },
+ "fr-epa-fluoride-2026": {
+  "title": "Fluoride in drinking water: preliminary assessment plan (Federal Register notice)",
+  "org": "US EPA / Federal Register",
+  "citation": "Fed Regist. 2026 Jan 28;91(18), FR Doc. 2026-01657",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-28/html/2026-01657.htm",
+  "kind": "html",
+  "date": "2026-01-28"
+ },
+ "mmwr-fluoridation-1999": {
+  "title": "Achievements in Public Health, 1900-1999: Fluoridation of Drinking Water to Prevent Dental Caries",
+  "org": "CDC",
+  "citation": "MMWR 1999;48(41):933-940",
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm4841a1.htm",
+  "kind": "html",
+  "date": "1999-10-22"
+ },
+ "mmwr-ten-achievements-1999": {
+  "title": "Ten Great Public Health Achievements -- United States, 1900-1999",
+  "org": "CDC",
+  "citation": "MMWR 1999;48(12):241-243",
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00056796.htm",
+  "kind": "html",
+  "date": "1999-04-02"
+ },
+ "cdc-fluoridation-about": {
+  "title": "About Community Water Fluoridation",
+  "org": "CDC",
+  "citation": "CDC Community Water Fluoridation",
+  "url": "https://www.cdc.gov/fluoridation/about/index.html",
+  "kind": "html",
+  "date": "2024-05-15"
+ },
+ "cdc-fluoridation-stats-2022": {
+  "title": "2022 Water Fluoridation Statistics",
+  "org": "CDC",
+  "citation": "CDC Water Fluoridation Data and Statistics",
+  "url": "https://www.cdc.gov/fluoridation/php/statistics/2022-water-fluoridation-statistics.html",
+  "kind": "html",
+  "date": "2024"
+ },
+ "ntp-fluoride-2024": {
+  "title": "NTP Monograph on the State of the Science Concerning Fluoride Exposure and Neurodevelopment and Cognition",
+  "org": "National Toxicology Program (NIEHS)",
+  "citation": "NTP Monograph 08, August 2024",
+  "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/noncancer/completed/fluoride",
+  "kind": "html",
+  "date": "2024-08"
+ },
+ "fda-fluoride-2025": {
+  "title": "FDA Acts to Protect Children from Unapproved Fluoride Drug Products",
+  "org": "US FDA",
+  "citation": "FDA press announcement, 2025-10-31",
+  "url": "https://www.fda.gov/news-events/press-announcements/fda-acts-protect-children-unapproved-fluoride-drug-products",
+  "kind": "html",
+  "date": "2025-10-31"
+ },
+ "uspstf-caries-2021": {
+  "title": "Prevention of Dental Caries in Children Younger Than 5 Years: Screening and Interventions",
+  "org": "US Preventive Services Task Force",
+  "citation": "USPSTF Recommendation Statement, December 2021",
+  "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/prevention-of-dental-caries-in-children-younger-than-age-5-years-screening-and-interventions1",
+  "kind": "html",
+  "date": "2021-12-07"
+ },
+ "mmwr-sealants-2016": {
+  "title": "Vital Signs: Dental Sealant Use and Untreated Tooth Decay Among U.S. School-Aged Children",
+  "org": "CDC",
+  "citation": "MMWR 2016;65(41):1141-1145",
+  "url": "https://www.cdc.gov/mmwr/volumes/65/wr/mm6541e1.htm",
+  "kind": "html",
+  "date": "2016-10-21"
+ },
+ "mmwr-fluoride-2001": {
+  "title": "Recommendations for Using Fluoride to Prevent and Control Dental Caries in the United States",
+  "org": "CDC",
+  "citation": "MMWR Recomm Rep 2001;50(RR-14):1-42",
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5014a1.htm",
+  "kind": "html",
+  "date": "2001-08-17"
+ },
+ "ada-fluoride-supplements": {
+  "title": "Fluoride: Topical and Systemic Supplements",
+  "org": "American Dental Association",
+  "citation": "ADA Oral Health Topics",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/fluoride-topical-and-systemic-supplements",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ada-fluoride-toothpaste": {
+  "title": "Toothpastes",
+  "org": "American Dental Association",
+  "citation": "ADA Oral Health Topics",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/toothpastes",
+  "kind": "html",
+  "date": "2026"
+ },
+ "cochrane-fluoridation-2024": {
+  "title": "Water fluoridation for the prevention of dental caries (plain language summary)",
+  "org": "Cochrane",
+  "citation": "Iheozor-Ejiofor Z et al. Cochrane Database Syst Rev 2024;10:CD010856",
+  "url": "https://www.cochrane.org/CD010856/ORAL_water-fluoridation-prevention-dental-caries",
+  "kind": "html",
+  "date": "2024-10-04"
+ },
+ "utah-hb81-2025": {
+  "title": "H.B. 81 Fluoride Amendments (2025 General Session), enrolled",
+  "org": "Utah State Legislature",
+  "citation": "Utah H.B. 81, 2025",
+  "url": "https://le.utah.gov/~2025/bills/static/HB0081.html",
+  "kind": "html",
+  "date": "2025-03"
+ },
+ "crs-fluoride-2025": {
+  "title": "The Development of Federal Recommendations and Regulations for Fluoride in Drinking Water",
+  "org": "Congressional Research Service",
+  "citation": "CRS Report R48539",
+  "url": "https://www.congress.gov/crs_external_products/R/PDF/R48539/R48539.1.pdf",
+  "kind": "pdf",
+  "date": "2025"
+ },
+ "ca9-fww-2026": {
+  "title": "Food & Water Watch, Inc. v. EPA, No. 25-384 (9th Cir.), memorandum",
+  "org": "US Court of Appeals for the Ninth Circuit",
+  "citation": "No. 25-384 (9th Cir. May 21, 2026) (unpublished)",
+  "url": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2026/05/21/25-384.pdf",
+  "kind": "pdf",
+  "date": "2026-05-21"
+ },
+ "usc-1396d": {
+  "title": "42 U.S.C. 1396d: Definitions (Medicaid)",
+  "org": "U.S. Government Publishing Office (govinfo), United States Code, 2023 edition",
+  "citation": "42 U.S.C. 1396d",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXIX-sec1396d.htm",
+  "kind": "html",
+  "date": "2024"
+ },
+ "usc-1395y": {
+  "title": "42 U.S.C. 1395y: Exclusions from coverage and medicare as secondary payer",
+  "org": "U.S. Government Publishing Office (govinfo), United States Code, 2023 edition",
+  "citation": "42 U.S.C. 1395y",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVIII-partE-sec1395y.htm",
+  "kind": "html",
+  "date": "2024"
+ },
+ "usc-1397cc": {
+  "title": "42 U.S.C. 1397cc: Coverage requirements for children’s health insurance",
+  "org": "U.S. Government Publishing Office (govinfo), United States Code, 2023 edition",
+  "citation": "42 U.S.C. 1397cc",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXXI-sec1397cc.htm",
+  "kind": "html",
+  "date": "2024"
+ },
+ "usc-254b": {
+  "title": "42 U.S.C. 254b: Health centers",
+  "org": "U.S. Government Publishing Office (govinfo), United States Code, 2023 edition",
+  "citation": "42 U.S.C. 254b",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap6A-subchapII-partD-subparti-sec254b.htm",
+  "kind": "html",
+  "date": "2024"
+ },
+ "ecfr-42-5": {
+  "title": "42 CFR Part 5: Designation of Health Professional(s) Shortage Areas",
+  "org": "eCFR, Office of the Federal Register",
+  "citation": "42 CFR part 5 and appendix B",
+  "url": "https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-5",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ecfr-45-156-110": {
+  "title": "45 CFR 156.110: EHB-benchmark plan standards",
+  "org": "eCFR, Office of the Federal Register",
+  "citation": "45 CFR 156.110",
+  "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-156/subpart-B/section-156.110",
+  "kind": "html",
+  "date": "2026"
+ },
+ "medicaid-dental": {
+  "title": "Dental Care (Medicaid benefits)",
+  "org": "Centers for Medicare & Medicaid Services",
+  "citation": "medicaid.gov, Dental Care",
+  "url": "https://www.medicaid.gov/medicaid/benefits/dental-care",
+  "kind": "html",
+  "date": "2026"
+ },
+ "cms-medicare-dental": {
+  "title": "Medicare Dental Coverage",
+  "org": "Centers for Medicare & Medicaid Services",
+  "citation": "cms.gov, Medicare Dental Coverage",
+  "url": "https://www.cms.gov/medicare/coverage/dental",
+  "kind": "html",
+  "date": "2026"
+ },
+ "medicare-gov-dental": {
+  "title": "Dental services (Medicare coverage)",
+  "org": "Centers for Medicare & Medicaid Services",
+  "citation": "medicare.gov, Dental services",
+  "url": "https://www.medicare.gov/coverage/dental-services",
+  "kind": "html",
+  "date": "2026"
+ },
+ "hcgov-dental": {
+  "title": "Dental coverage in the Health Insurance Marketplace",
+  "org": "HealthCare.gov (CMS)",
+  "citation": "HealthCare.gov, Dental coverage",
+  "url": "https://www.healthcare.gov/coverage/dental-coverage/",
+  "kind": "html",
+  "date": "2026"
+ },
+ "nchs-db435": {
+  "title": "Dental Care Utilization Among Adults Aged 18-64: United States, 2019 and 2020 (NCHS Data Brief No. 435)",
+  "org": "CDC, National Center for Health Statistics",
+  "citation": "Cha AE, Cohen RA. NCHS Data Brief No. 435, April 2022",
+  "url": "https://www.cdc.gov/nchs/products/databriefs/db435.htm",
+  "kind": "html",
+  "date": "2022-04"
+ },
+ "nchs-hus-dental": {
+  "title": "Health, United States: Dental Visits",
+  "org": "CDC, National Center for Health Statistics",
+  "citation": "Health, United States, topic page: Dental Visits",
+  "url": "https://www.cdc.gov/nchs/hus/topics/dental-visits.htm",
+  "kind": "html",
+  "date": "2024"
+ },
+ "cms-quality-measures": {
+  "title": "Quality Measures",
+  "org": "Centers for Medicare & Medicaid Services",
+  "citation": "cms.gov, Quality Measures",
+  "url": "https://www.cms.gov/medicare/quality/measures",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ada-hpi-dental-expenses": {
+  "title": "National Dental Expenditures, 2024",
+  "org": "American Dental Association, Health Policy Institute",
+  "citation": "ADA HPI, National Dental Expenditures",
+  "url": "https://www.ada.org/resources/research/health-policy-institute/dental-care-market/national-dental-expenses",
+  "kind": "html",
+  "date": "2026"
+ },
+ "cms-nhe-highlights": {
+  "title": "National Health Expenditures 2024 Highlights",
+  "org": "Centers for Medicare & Medicaid Services, Office of the Actuary",
+  "citation": "CMS NHE highlights",
+  "url": "https://www.cms.gov/files/document/highlights.pdf",
+  "kind": "pdf",
+  "date": "2026-01"
+ },
+ "ada-glossary-admin": {
+  "title": "Glossary of Dental Administrative Terms (CDT)",
+  "org": "American Dental Association",
+  "citation": "ADA CDT Glossary of Dental Administrative Terms",
+  "url": "https://www.ada.org/publications/cdt/glossary-of-dental-administrative-terms",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ada-dental-plan-overview": {
+  "title": "Dental Plan Overview",
+  "org": "American Dental Association",
+  "citation": "ADA, Dental Plan Overview",
+  "url": "https://www.ada.org/resources/practice/dental-insurance/dental-plan-overview",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ada-plan-limitations": {
+  "title": "Typical Dental Plan Benefits and Limitations",
+  "org": "American Dental Association",
+  "citation": "ADA, Typical Dental Plan Benefits and Limitations",
+  "url": "https://www.ada.org/resources/practice/dental-insurance/typical-dental-plan-benefits-and-limitations",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ada-ed-referrals": {
+  "title": "Emergency Department Referrals (Action for Dental Health)",
+  "org": "American Dental Association",
+  "citation": "ADA, Emergency department referrals",
+  "url": "https://www.ada.org/resources/community-initiatives/action-for-dental-health/emergency-department-referrals",
+  "kind": "html",
+  "date": "2026"
+ },
+ "hcup-dental-ed": {
+  "title": "Emergency Department Visits for Dental-Related Conditions (HCUP analysis)",
+  "org": "Agency for Healthcare Research and Quality, HCUP",
+  "citation": "AHRQ HCUP at a glance",
+  "url": "https://hcup-us.ahrq.gov/reports/ataglance/AHRQHCUPanalysisDentalEDvsts.pdf",
+  "kind": "pdf",
+  "date": "2022-07"
+ },
+ "hrsa-hpsa-quarterly": {
+  "title": "Designated Health Professional Shortage Areas Statistics (quarterly report)",
+  "org": "Health Resources and Services Administration",
+  "citation": "data.hrsa.gov HPSA quarterly report",
+  "url": "https://data.hrsa.gov/Default/GenerateHPSAQuarterlyReport",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ada-news-dt-2024": {
+  "title": "ADA opposes new dental therapy model legislation",
+  "org": "American Dental Association (ADA News)",
+  "citation": "ADA News, September 2024",
+  "url": "https://adanews.ada.org/ada-news/2024/september/ada-opposes-new-dental-therapy-model-legislation/",
+  "kind": "html",
+  "date": "2024-09"
+ },
+ "mn-150a105": {
+  "title": "Minnesota Statutes 150A.105: Dental therapist",
+  "org": "Minnesota Office of the Revisor of Statutes",
+  "citation": "Minn. Stat. 150A.105",
+  "url": "https://www.revisor.mn.gov/statutes/cite/150A.105",
+  "kind": "html",
+  "date": "2025"
+ },
+ "pmc-salmond-2017": {
+  "title": "Healthcare Transformation and Changing Roles for Nursing",
+  "org": "Orthopaedic Nursing (peer-reviewed; open access in PMC)",
+  "citation": "Salmond SW, Echevarria M. Orthop Nurs. 2017;36(1):12-25. doi:10.1097/NOR.0000000000000308",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5266427/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5266427/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "dqa-2026-sealant-1": {
+  "title": "Sealant Receipt on Permanent 1st Molars: 2026 measure specifications (program/plan level)",
+  "org": "American Dental Association, Dental Quality Alliance",
+  "citation": "DQA 2026 measure specifications",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/research/dqa/dental-quality-measures/2026/2026_sealant_first_molar_final.pdf",
+  "kind": "pdf",
+  "date": "2026"
+ },
+ "dqa-2026-fluoride-child": {
+  "title": "Topical Fluoride for Children: 2026 measure specifications (program/plan level)",
+  "org": "American Dental Association, Dental Quality Alliance",
+  "citation": "DQA 2026 measure specifications",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/research/dqa/dental-quality-measures/2026/2026_topical_fluoride_d_oh_doh_final.pdf",
+  "kind": "pdf",
+  "date": "2026"
+ },
+ "dqa-2026-util-child": {
+  "title": "Utilization of Services, Dental Services: 2026 measure specifications (program/plan level)",
+  "org": "American Dental Association, Dental Quality Alliance",
+  "citation": "DQA 2026 measure specifications",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/research/dqa/dental-quality-measures/2026/2026_utilization_of_services_child_dental_final.pdf",
+  "kind": "pdf",
+  "date": "2026"
+ },
+ "ada-teledentistry": {
+  "title": "ADA Policy on Teledentistry",
+  "org": "American Dental Association",
+  "citation": "ADA current policies, Policy on Teledentistry",
+  "url": "https://www.ada.org/about/governance/current-policies/ada-policy-on-teledentistry",
+  "kind": "html",
+  "date": "2020"
+ },
+ "nchs-dental-fastats": {
+  "title": "FastStats: Oral and Dental Health",
+  "org": "CDC, National Center for Health Statistics",
+  "citation": "FastStats, Oral and Dental Health",
+  "url": "https://www.cdc.gov/nchs/fastats/dental.htm",
+  "kind": "html",
+  "date": "2026"
  }
 }
