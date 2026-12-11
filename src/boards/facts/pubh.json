@@ -552,8 +552,8 @@
    "id": "DSN-14",
    "status": "verified",
    "risk": "high",
-   "claim": "FDA phases of clinical research: Phase 1, 20-100 healthy volunteers or people with the condition, several months, safety and dosage (cancer drugs are tested in patients from Phase 1); Phase 2, up to several hundred people with the condition, several months to 2 years, efficacy and side effects; Phase 3 ('pivotal'), 300-3,000 people with the condition, 1-4 years, efficacy and monitoring of adverse reactions, and large enough to show less common side effects; Phase 4, after FDA approval, several thousand people, post-market safety monitoring.",
-   "conditions": "Participant numbers are FDA's typical ranges and vary by program; NCI and others give slightly different numbers, so stems should name FDA if a number is keyed. Phase 0 (exploratory microdosing) is not on FDA's page and is not covered here.",
+   "claim": "FDA phases of clinical research: Phase 1, 20-100 healthy volunteers or people with the condition, several months, safety and dosage (cancer drugs are tested in patients from Phase 1); Phase 2, up to several hundred people with the condition, several months to 2 years, efficacy and side effects; Phase 3 ('pivotal'), 300-3,000 people with the condition, 1-4 years, efficacy and monitoring of adverse reactions, and large enough to show less common side effects; Phase 4, after FDA approval, several thousand people with the condition, safety and efficacy (post-market safety monitoring).",
+   "conditions": "Participant numbers are FDA's typical ranges and vary by program; NCI and others give slightly different numbers, so stems should name FDA if a number is keyed. Phase 0 (exploratory microdosing) is not on FDA's page and is not covered here. FDA's text also says Phase 1 is 20 to 80 volunteers in most cases; key Phase 1 only as tens of people, not the exact 100.",
    "stem_names": [
     "FDA"
    ],
@@ -572,7 +572,7 @@
     },
     "phase4": {
      "n": "several thousand",
-     "purpose": "post-approval safety"
+     "purpose": "safety and efficacy, post-approval"
     }
    },
    "cites": [
@@ -605,6 +605,21 @@
      "src": "fda-clinical-research",
      "loc": "Phase 4",
      "quote": "Phase 4 trials are carried out once the drug or device has been approved by FDA during the Post-Market Safety Monitoring"
+    },
+    {
+     "src": "fda-clinical-research",
+     "loc": "Phase 3",
+     "quote": "Sometimes known as pivotal studies, these studies involve 300 to 3,000 participants."
+    },
+    {
+     "src": "fda-clinical-research",
+     "loc": "Phase 4",
+     "quote": "Study Participants: Several thousand volunteers who have the disease/condition"
+    },
+    {
+     "src": "fda-clinical-research",
+     "loc": "Phase 4",
+     "quote": "Purpose: Safety and efficacy"
     }
    ],
    "see": [
@@ -615,7 +630,10 @@
     "pharm"
    ],
    "topic": "clinical-trial-phases",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: quoted Phase 3 'pivotal' and Phase 4's participants and purpose; Phase 4 purpose now safety and efficacy (claim and data); conditions note FDA's 20-80 Phase 1 wording."
+   ]
   },
   {
    "id": "DSN-15",
@@ -2336,13 +2354,13 @@
    "status": "verified",
    "risk": "low",
    "claim": "Standard deviation vs standard error of the mean: the SD describes how spread out the individual observations are; the SEM is the SD of the distribution of sample means and describes how precisely the sample mean estimates the population mean. SEM = SD / square root of n, so it is always smaller than the SD and shrinks as the sample grows. Use the SD to describe the variability of a sample; the SEM's main use is building confidence intervals around a mean. Reporting the SEM as if it showed the data's variability is a recognized misuse.",
-   "conditions": "Example from CDC: SD 9.188, n = 30, SEM = 1.67. The 'misuse' point rests on the title of a paper Lee cites (reference list), not on Lee's own sentence.",
+   "conditions": "Example from CDC: SD 9.188, n = 30, SEM = 9.188/5.477 = 1.68 (1.677; CDC's page truncates to 1.67): items round to two decimals as 1.68 or avoid this example. The 'misuse' point rests on the title of a paper Lee cites (reference list), not on Lee's own sentence.",
    "data": {
     "formula": "SEM = SD/sqrt(n)",
     "example": {
      "SD": 9.188,
      "n": 30,
-     "SEM": 1.67
+     "SEM": 1.68
     }
    },
    "cites": [
@@ -2385,7 +2403,10 @@
     "pubh"
    ],
    "topic": "sd-vs-sem",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: notes writer: SEM example rounded to 1.68 (9.188/sqrt 30 = 1.677)."
+   ]
   },
   {
    "id": "STA-7",
@@ -4365,15 +4386,11 @@
    "id": "MEA-16",
    "status": "verified",
    "risk": "medium",
-   "claim": "Population attributable risk (Bewick calls it simply \"attributable risk\") takes into account both the RR and how common the exposure is: the proportion of all cases in the population that could be prevented if the risk factor were eliminated, = (overall risk in the population - risk in the unexposed)/overall risk. Bewick's example: overall risk 0.030 and unexposed risk 0.005 give 81.6%. A strong risk factor that few people have contributes little population attributable risk.",
-   "conditions": "Terminology varies: Bewick warns that \"attributable risk\" is not used consistently, so stems must give the formula or say \"population\". The last sentence is our reading of \"takes into account both the RR and the prevalence of the risk factor\".",
+   "claim": "Population attributable risk (Bewick calls it simply \"attributable risk\") takes into account both the RR and how common the exposure is: the proportion of all cases in the population that could be prevented if the risk factor were eliminated, = (overall risk in the population - risk in the unexposed)/overall risk. A strong risk factor that few people have contributes little population attributable risk.",
+   "conditions": "Terminology varies: Bewick warns that \"attributable risk\" is not used consistently, so stems must give the formula or say \"population\". The last sentence is our reading of \"takes into account both the RR and the prevalence of the risk factor\". Bewick's worked example prints 81.6% for (0.030 - 0.005)/0.030, which with the rounded risks shown is 83.3%: never key that example or its result; calculation items use their own numbers and the formula.",
    "data": {
     "formula": "(R_total - R_unexposed)/R_total",
-    "example_Bewick": {
-     "R_total": 0.03,
-     "R_unexposed": 0.005,
-     "result": "81.6%"
-    }
+    "note": "Bewick example (0.030, 0.005) prints 0.816; the rounded inputs give 0.833. Not for items."
    },
    "cites": [
     {
@@ -4399,7 +4416,10 @@
     "pubh"
    ],
    "topic": "population-attributable-risk",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: notes writer: the quoted example does not compute from its rounded inputs; example removed from the claim."
+   ]
   },
   {
    "id": "MEA-17",
@@ -4644,6 +4664,11 @@
      "src": "cdc-ohsr-2024",
      "loc": "Selected Findings: permanent teeth",
      "quote": "The prevalence was higher among older adolescents (16–19 years, 12.1%) than younger adolescents (12–15 years, 8.6%)."
+    },
+    {
+     "src": "cdc-ohsr-2024",
+     "loc": "Selected Findings: permanent teeth",
+     "quote": "The prevalence was higher in the high poverty and middle poverty groups combined (13.2%) than in the low poverty group (8.2%)."
     }
    ],
    "see": [
@@ -4655,13 +4680,16 @@
     "peds"
    ],
    "topic": "caries-prevalence-adolescents",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: added the quote for the poverty comparison (13.2% vs 8.2%)."
+   ]
   },
   {
    "id": "OEP-4",
    "status": "verified",
    "risk": "high",
-   "claim": "In NHANES 2017-March 2020, nearly 21% of adults aged 20-64 years had at least one permanent tooth with untreated decay. It was higher among men (22.8%), non-Hispanic Black adults (30.3%), the high-poverty (39.6%) and middle-poverty (30.9%) groups, those with less than a high school education (39.1%), and current smokers (41.4%) than in each reference group. Adults 20-64 with DMFT above 0 averaged 0.7 decayed, 6.0 filled and 2.0 missing (due to disease) teeth.",
+   "claim": "In NHANES 2017-March 2020, nearly 21% of adults aged 20-64 years had at least one permanent tooth with untreated decay. It was higher among men (22.8%), non-Hispanic Black adults (30.3%), the high-poverty (39.6%) and middle-poverty (30.9%) groups, those with a high school education (30.2%) or less (39.1%), and current smokers (41.4%) than in each reference group. Adults 20-64 with DMFT above 0 averaged 0.7 decayed, 6.0 filled and 2.0 missing (due to disease) teeth.",
    "conditions": "CDC Oral Health Surveillance Report 2024, Tables 11-12; age-adjusted. HP2030's OH-03 reports a different figure (19.2%, adults 20-74, 2017-20): name the source and age band.",
    "stem_names": [
     "NHANES",
@@ -4702,7 +4730,7 @@
     {
      "src": "cdc-ohsr-2024",
      "loc": "Selected Findings: permanent teeth",
-     "quote": "had, on average, 0.7 decayed teeth (DT)"
+     "quote": "had, on average, 0.7 decayed teeth (DT), 6.0 ﬁlled teeth (FT), and 2.0 missing teeth due to disease (MT)"
     }
    ],
    "see": [
@@ -4715,7 +4743,10 @@
     "pubh"
    ],
    "topic": "caries-prevalence-adults",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: lengthened the mean DT/FT/MT quote to carry 6.0 filled and 2.0 missing; claim adds the high school education figure (30.2%)."
+   ]
   },
   {
    "id": "OEP-5",
@@ -4746,7 +4777,7 @@
     {
      "src": "cdc-ohsr-2024",
      "loc": "Selected Findings: older adults",
-     "quote": "Adults aged 65 years or older had, on average, 0.2 decayed teeth (DT)"
+     "quote": "Adults aged 65 years or older had, on average, 0.2 decayed teeth (DT), 9.3 ﬁlled teeth (FT), and 6.4 missing teeth due to disease (MT)"
     }
    ],
    "see": [
@@ -4759,7 +4790,10 @@
     "pros"
    ],
    "topic": "caries-prevalence-older-adults",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: lengthened the mean DT/FT/MT quote to carry 9.3 filled and 6.4 missing."
+   ]
   },
   {
    "id": "OEP-6",
@@ -4775,6 +4809,11 @@
     {
      "src": "cdc-ohsr-2024",
      "loc": "Editorial Comment",
+     "quote": "the prevalence of untreated tooth decay in primary teeth was higher among children aged 6–8 years (18%) than among those aged 2–5 years (11%)"
+    },
+    {
+     "src": "cdc-ohsr-2024",
+     "loc": "Editorial Comment",
      "quote": "The prevalence of untreated decay in permanent teeth increased from 3% among children aged 6–11 years to about 22% among adults aged 20–34 years, then decreased to 13% among adults 65 years or older."
     },
     {
@@ -4786,6 +4825,11 @@
      "src": "cdc-ohsr-2024",
      "loc": "Editorial Comment",
      "quote": "In this report, we did not compare estimates from the NHANES 2017–March 2020 prepandemic data"
+    },
+    {
+     "src": "cdc-ohsr-2024",
+     "loc": "Editorial Comment",
+     "quote": "These patterns have remained the same since they were ﬁrst reported in the 2000 Oral Health in America: A Report of the Surgeon General."
     }
    ],
    "see": [
@@ -4798,7 +4842,10 @@
     "pubh"
    ],
    "topic": "oral-health-disparities",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: added quotes for the primary-teeth comparison and the pattern unchanged since the 2000 Surgeon General's report."
+   ]
   },
   {
    "id": "OEP-7",
@@ -5177,8 +5224,18 @@
     },
     {
      "src": "seer-oral-statfacts",
+     "loc": "At a Glance",
+     "quote": "Oral cavity and pharynx cancer represents 2.9% of all new cancer cases in the U.S."
+    },
+    {
+     "src": "seer-oral-statfacts",
      "loc": "Rate of New Cases",
      "quote": "The rate of new cases of oral cavity and pharynx cancer was 11.7 per 100,000 men and women per year."
+    },
+    {
+     "src": "seer-oral-statfacts",
+     "loc": "Rate of New Cases",
+     "quote": "These rates are age-adjusted and based on 2019-2023 cases and 2020-2024 deaths."
     },
     {
      "src": "seer-oral-statfacts",
@@ -5199,6 +5256,11 @@
      "src": "seer-oral-statfacts",
      "loc": "Age",
      "quote": "Oral cavity and pharynx cancer is most frequently diagnosed among people aged 65-74."
+    },
+    {
+     "src": "seer-oral-statfacts",
+     "loc": "Age",
+     "quote": "Median Age At Diagnosis 65 SEER 21 2019-2023"
     }
    ],
    "see": [
@@ -5211,7 +5273,10 @@
     "oms"
    ],
    "topic": "oral-cancer-epidemiology",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: added quotes for the 2.9% share, the incidence's years and age adjustment, and the median age at diagnosis."
+   ]
   },
   {
    "id": "OEP-15",
@@ -5281,7 +5346,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "Healthy People 2030 children's oral health objectives (NHANES, ages 3-19): OH-01 lifetime tooth decay experience, baseline 49.2% (2013-16), target 45.2%, most recent 48.8% (2017-20), little or no detectable change; OH-02 active and untreated tooth decay, baseline 16.0% (2013-16), target 12.5%, most recent 12.4% (2017-20), target met or exceeded.",
-   "conditions": "Status and 'most recent data' change as ODPHP updates the site; the page carries a court-ordered restoration notice (version as of Jan 29, 2025). Key baselines and targets, naming HP2030.",
+   "conditions": "Status and 'most recent data' change as ODPHP updates the site; the page carries a court-ordered restoration notice (version as of Jan 29, 2025). Key baselines and targets, naming HP2030. ODPHP notes the baselines and targets were revised.",
    "stem_names": [
     "Healthy People 2030"
    ],
@@ -5322,6 +5387,21 @@
      "src": "hp2030-oral",
      "loc": "Related Objectives",
      "quote": "Reduce the proportion of children and adolescents with active and untreated tooth decay — OH‑02 Target met or exceeded"
+    },
+    {
+     "src": "hp2030-oh-01",
+     "loc": "Objective OH-01",
+     "quote": "National Status: Little or no detectable change"
+    },
+    {
+     "src": "hp2030-oh-01",
+     "loc": "Objective OH-01",
+     "quote": "Most Recent Data: 48.8 percent (2017-20)"
+    },
+    {
+     "src": "hp2030-oh-02",
+     "loc": "Objective OH-02",
+     "quote": "Most Recent Data: 12.4 percent (2017-20)"
     }
    ],
    "see": [
@@ -5333,7 +5413,10 @@
     "peds"
    ],
    "topic": "healthy-people-2030",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: quoted the most recent figures and OH-01's status; conditions note the revised baselines and targets."
+   ]
   },
   {
    "id": "OEP-17",
@@ -5427,7 +5510,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "NCHS Data Brief 53 (NHANES 1999-2004): less than one-quarter of people aged 6-49 had dental fluorosis, highest in adolescents aged 12-15 (about 41%) and lowest in adults 40-49 (9%); among 12-15-year-olds it rose from 22.6% (1986-1987) to 40.7% (1999-2004). Fluorosis prevalence counts very mild or higher on Dean's index; 'questionable' is excluded. Fluorosis is caused by long-term fluoride ingestion while teeth are forming.",
-   "conditions": "Old data (1999-2004); name NCHS/NHANES and the years. Most of it is very mild or mild (the brief's figures).",
+   "conditions": "Old data (1999-2004); name NCHS/NHANES and the years. Most of it is very mild or mild (16.0% very mild, 4.8% mild, 2.0% moderate, under 1% severe, ages 6-49). The 1986-1987 comparison figure is from the NIDR national survey, not NHANES.",
    "stem_names": [
     "NHANES",
     "NCHS"
@@ -5436,7 +5519,7 @@
     "survey": "NHANES 1999-2004",
     "prevalence_pct": {
      "12-15": 40.6,
-     "40-49": 9
+     "40-49": 8.7
     }
    },
    "cites": [
@@ -5453,6 +5536,16 @@
     {
      "src": "nchs-db53-fluorosis",
      "loc": "Results",
+     "quote": "Adolescents aged 12-15 had the highest prevalence of dental fluorosis (40.6%)"
+    },
+    {
+     "src": "nchs-db53-fluorosis",
+     "loc": "Results",
+     "quote": "The lowest prevalence was among those aged 40-49 (8.7%)."
+    },
+    {
+     "src": "nchs-db53-fluorosis",
+     "loc": "Results",
      "quote": "In 1986-1987, 22.6% of adolescents aged 12-15 had dental fluorosis, whereas in 1999-2004, 40.7% of adolescents aged 12-15 had dental fluorosis"
     },
     {
@@ -5464,6 +5557,11 @@
      "src": "nchs-db53-fluorosis",
      "loc": "Introduction",
      "quote": "Dental fluorosis refers to changes in the appearance of tooth enamel that are caused by long-term ingestion of fluoride during the time teeth are forming"
+    },
+    {
+     "src": "nchs-db53-fluorosis",
+     "loc": "Results",
+     "quote": "Among persons aged 6-49, 16.0% had very mild fluorosis, 4.8% had mild fluorosis, 2.0% had moderate fluorosis, and less than 1% had severe fluorosis"
     }
    ],
    "see": [
@@ -5474,7 +5572,10 @@
     "peds"
    ],
    "topic": "fluorosis-prevalence",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: quoted 40.6% and 8.7% from the Results (data 40-49 set to 8.7) and the severity split; conditions note the 1986-1987 figure is NIDR's."
+   ]
   },
   {
    "id": "IDX-1",
@@ -6158,7 +6259,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "Community water fluoridation is adjusting the fluoride in drinking water to the level recommended for preventing caries. The U.S. Public Health Service (PHS) recommended level, set in 2015, is 0.7 mg/L (the 'optimal level'), chosen as the best balance of caries protection against the risk of dental fluorosis. It is a recommendation, not an enforceable standard: CDC does not mandate fluoridation, no federal law requires it, and the decision is made by state or local governments (sometimes by voters).",
-   "conditions": "0.7 mg/L = 0.7 ppm. Federal status in flux since April 2025 (FLU-19): as of CDC's page read 2026-12-11 the 0.7 mg/L recommendation is still listed. Key 0.7 mg/L as the PHS (2015) recommended level, not as an EPA limit (EPA limits: FLU-3).",
+   "conditions": "0.7 mg/L = 0.7 ppm. Federal status in flux since April 2025 (FLU-19): as of CDC's page read 2026-12-11 the 0.7 mg/L recommendation is still listed. Key 0.7 mg/L as the PHS (2015) recommended level, not as an EPA limit (EPA limits: FLU-3). No federal mandate, but some states require water systems of a certain size to fluoridate (CDC); key only the federal point.",
    "stem_names": [
     "PHS",
     "CDC"
@@ -6197,6 +6298,11 @@
      "src": "cdc-fluoridation-about",
      "loc": "How it works",
      "quote": "State and local governments decide whether to implement water fluoridation. Often, voters themselves make the decision to adjust water fluoride to improve public health."
+    },
+    {
+     "src": "cdc-fluoridation-about",
+     "loc": "How it works",
+     "quote": "Some states have laws that require water systems of a certain size to provide fluoridated water."
     }
    ],
    "see": [
@@ -6208,7 +6314,10 @@
     "pubh"
    ],
    "topic": "water-fluoridation",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: conditions and a cite add that some states require fluoridation by system size; key only the federal point."
+   ]
   },
   {
    "id": "FLU-2",
@@ -6235,6 +6344,11 @@
     {
      "src": "crs-fluoride-2025",
      "loc": "Federal recommendations",
+     "quote": "The rationale for this variable fluoride level was based on the assumption that children’s tap water intake would increase as outdoor air temperature increased"
+    },
+    {
+     "src": "crs-fluoride-2025",
+     "loc": "Federal recommendations",
      "quote": "research demonstrated that outdoor temperature had little to no impact on children’s total water intake"
     },
     {
@@ -6255,7 +6369,10 @@
     "pubh"
    ],
    "topic": "water-fluoridation",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: added the quote for the old range's rationale (more water drunk in warmer climates)."
+   ]
   },
   {
    "id": "FLU-3",
@@ -6477,8 +6594,8 @@
    "id": "FLU-7",
    "status": "verified",
    "risk": "high",
-   "claim": "Cochrane review of water fluoridation (2024 update): all 157 included studies were non-randomized. In studies after 1975 (after fluoride toothpaste became widespread), starting fluoridation may lead to slightly less decay in primary teeth (about a quarter of a dmft, low-certainty evidence, an estimate that includes no benefit) and slightly more caries-free children; the effect on permanent teeth was uncertain. The benefits may be smaller than before fluoride toothpaste. At 0.7 mg/L, about 12% of people may have fluorosis of aesthetic concern and about 40% fluorosis of any level (fluorosis evidence not updated since 2015).",
-   "conditions": "Disputed territory: CDC's ~25% (FLU-6) and Cochrane's small, low-certainty effect come from different evidence sets; don't key one as refuting the other. FDA's 2025 notice cited a Cochrane conclusion that fluoride (supplements) did not reduce caries in baby teeth: a different review.",
+   "claim": "Cochrane review of water fluoridation (2024 update): all 157 included studies were non-randomized. In studies after 1975 (after fluoride toothpaste became widespread), starting fluoridation may lead to slightly less decay in primary teeth (about a quarter of a dmft, low-certainty evidence, an estimate that includes no benefit) and may slightly increase the proportion of caries-free children (low certainty, includes no benefit); the effect on permanent-teeth DMFT was very uncertain. The benefits may be smaller than before fluoride toothpaste. At 0.7 mg/L, about 12% of people may have fluorosis of aesthetic concern and about 40% fluorosis of any level (fluorosis evidence current only to February 2015).",
+   "conditions": "Disputed territory: CDC's ~25% (FLU-6) and Cochrane's small, low-certainty effect come from different evidence sets; don't key one as refuting the other. FDA's 2025 notice cited a Cochrane conclusion that fluoride (supplements) did not reduce caries in baby teeth: a different review. The 12%/40% fluorosis figures are low-certainty evidence from the 2015 version.",
    "stem_names": [
     "Cochrane"
    ],
@@ -6507,6 +6624,16 @@
      "src": "cochrane-fluoridation-2024",
      "loc": "Main results",
      "quote": "If water contains 0.7 mg/L of fluoride, about 12% of people may have dental fluorosis that causes them to be bothered about how their teeth look, and about 40% of people may have dental fluorosis of any level."
+    },
+    {
+     "src": "cochrane-fluoridation-2024",
+     "loc": "Main results",
+     "quote": "Adding fluoride to water may slightly increase the number of children who have no tooth decay in either their baby teeth or permanent teeth."
+    },
+    {
+     "src": "cochrane-fluoridation-2024",
+     "loc": "Background",
+     "quote": "For the association of fluoridated water with dental fluorosis, the review evidence is current to February 2015."
     }
    ],
    "see": [
@@ -6517,7 +6644,10 @@
     "pubh"
    ],
    "topic": "fluoridation-effectiveness",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: quoted the caries-free finding (low certainty, includes no benefit) and the 2015 fluorosis evidence date; permanent-teeth effect narrowed to DMFT, very uncertain."
+   ]
   },
   {
    "id": "FLU-8",
@@ -6752,7 +6882,7 @@
    "id": "FLU-12",
    "status": "verified",
    "risk": "high",
-   "claim": "FDA, October 31, 2025: announced actions to restrict the sale of unapproved ingestible fluoride prescription drug products for children, sending notices to four companies marketing them for children under 3 or older children at low or moderate caries risk. FDA concluded these products should not be used in children under 3 or in older children not at high risk of decay. FDA notes it has never reviewed or approved them, though they have been used since the 1940s, and cited possible gut-microbiome effects and a meta-analysis associating fluoride with lower IQ, which it called preliminary.",
+   "claim": "FDA, October 31, 2025: announced actions to restrict the sale of unapproved ingestible fluoride prescription drug products for children, sending notices to four companies stating its intention to take enforcement action against those marketing them for children under 3 or for older children at low or moderate caries risk. FDA concluded these products should not be used in children under 3 or in older children not at high risk of decay. FDA notes it has never reviewed or approved them, though they have been used since the 1940s, and cited possible gut-microbiome effects and a meta-analysis associating fluoride with lower IQ, which it called preliminary.",
    "conditions": "Restriction, not a ban: products for children 3 and over at high risk were not the target. Applies to ingestible products only (not toothpaste or varnish). Contested by dental organizations (e.g., ADA, AAPD), not sourced here. The May 13, 2025 FDA announcement had spoken of removing the products from the market (CRS); the October action narrowed it.",
    "stem_names": [
     "FDA"
@@ -6762,6 +6892,11 @@
      "src": "fda-fluoride-2025",
      "loc": "News release",
      "quote": "The U.S. Food and Drug Administration today announced actions to restrict the sale of unapproved ingestible fluoride prescription drug products for children."
+    },
+    {
+     "src": "fda-fluoride-2025",
+     "loc": "News release",
+     "quote": "The FDA sent notices to four companies outlining the agency’s intention to take enforcement action against those marketing unapproved fluoride-containing ingestible drugs"
     },
     {
      "src": "fda-fluoride-2025",
@@ -6787,6 +6922,11 @@
      "src": "crs-fluoride-2025",
      "loc": "note 6",
      "quote": "On May 13, 2025, the Food and Drug Administration (FDA) announced plans to phase out concentrated ingestible fluoride prescription drug products for children from the market."
+    },
+    {
+     "src": "fda-fluoride-2025",
+     "loc": "News release",
+     "quote": "it may also alter the gut microbiome, which may have broader health implications."
     }
    ],
    "see": [
@@ -6799,7 +6939,10 @@
     "pharm"
    ],
    "topic": "fluoride-supplements",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: quoted the four companies' notices (an intention to take enforcement action) and the gut-microbiome concern; claim reworded to match."
+   ]
   },
   {
    "id": "FLU-13",
@@ -6861,7 +7004,7 @@
    "id": "FLU-14",
    "status": "verified",
    "risk": "high",
-   "claim": "Food & Water Watch v. EPA (TSCA): on September 24, 2024, a federal district court (N.D. Cal.) found that fluoridation at 0.7 mg/L presented an unreasonable risk of injury to health under the Toxic Substances Control Act and ordered EPA to start a TSCA rulemaking. EPA appealed (January 17, 2025). On May 21, 2026 the Ninth Circuit, in an unpublished memorandum, VACATED that decision and remanded: it held the district court abused its discretion by taking over the case after the first trial, and sent it back to rule on the first trial record alone and to address standing. The appeals court did not decide whether 0.7 mg/L is an unreasonable risk.",
+   "claim": "Food & Water Watch v. EPA (TSCA): on September 24, 2024, a federal district court (N.D. Cal.) found that fluoridation at 0.7 mg/L presented an unreasonable risk of injury to health under the Toxic Substances Control Act and ordered EPA to start a TSCA rulemaking. EPA appealed (January 17, 2025). On May 21, 2026 the Ninth Circuit, in an unpublished memorandum, VACATED that decision and remanded: it held the district court abused its discretion by taking over the case after the first trial, and sent it back to rule on the first trial record alone and to address standing. The memorandum ruled on procedural grounds and reached no conclusion of its own on whether 0.7 mg/L is an unreasonable risk.",
    "conditions": "Status as of 2026-12-11: the 2024 order no longer stands; the case is on remand (a Supreme Court filing for more time to petition was reported in August 2026, not verified here). Never key that a court has ordered EPA to regulate fluoridation as current. The ruling did not ban fluoridation.",
    "stem_names": [
     "EPA"
@@ -6870,7 +7013,7 @@
     {
      "src": "crs-fluoride-2025",
      "loc": "Litigation",
-     "quote": "On September 24, 2024, a federal district court found that, based on a preponderance of the evidence presented at trial, “water fluoridation at the level of 0.7 mg/L—the prescribed optimal level of fluoridation in the United States” constituted “an unreasonable risk of injury to health or the environment” under TSCA"
+     "quote": "On September 24, 2024, a federal district court found that, based on a preponderance of the evidence presented at trial, “water fluoridation at the level of 0.7 mg/L—the prescribed optimal level of fluoridation in the United States” constituted “an unreasonable risk of injury to health or the environment” under TSCA and ordered EPA to initiate a rulemaking pursuant to TSCA Section 6(a)"
     },
     {
      "src": "crs-fluoride-2025",
@@ -6901,6 +7044,16 @@
      "src": "ca9-fww-2026",
      "loc": "Caption",
      "quote": "FILED MAY 21 2026"
+    },
+    {
+     "src": "ca9-fww-2026",
+     "loc": "Caption",
+     "quote": "NOT FOR PUBLICATION"
+    },
+    {
+     "src": "ca9-fww-2026",
+     "loc": "Caption",
+     "quote": "Appeal from the United States District Court for the Northern District of California"
     }
    ],
    "see": [
@@ -6912,13 +7065,16 @@
     "prof"
    ],
    "topic": "fluoride-litigation",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: extended the CRS quote to the rulemaking order; quoted 'NOT FOR PUBLICATION' and the N.D. Cal. caption; last sentence reworded (procedural ruling, no conclusion of its own on the risk)."
+   ]
   },
   {
    "id": "FLU-15",
    "status": "verified",
    "risk": "high",
-   "claim": "EPA's review of fluoride in drinking water (2025-2026): on April 7, 2025 EPA committed to an expedited review of new science on fluoride's health risks. On January 22, 2026 it released a Preliminary Assessment Plan and Literature Survey (Federal Register January 28, 2026; comments to February 27, 2026), and on August 3, 2026 the protocol for a Fluoride Human Health Toxicity Assessment. The plan draws no conclusions about harm; the final assessment will inform possible revision of the drinking-water standard and CDC's recommendations. The normal next review would not have been due until 2030. As of 2026-12-11 the 4.0 mg/L MCL is unchanged.",
+   "claim": "EPA's review of fluoride in drinking water (2025-2026): on April 7, 2025 EPA committed to an expedited review of new science on fluoride's health risks. On January 22, 2026 it released a Preliminary Assessment Plan and Literature Survey (Federal Register January 28, 2026; comments to February 27, 2026), and on August 3, 2026 the protocol for a Fluoride Human Health Toxicity Assessment. The plan draws no conclusions about harm; the final assessment will inform possible revision of the drinking-water standard and CDC's recommendations. The normal next review would not have been due until 2030. As of EPA's page (last updated August 3, 2026), the MCL remains 4.0 mg/L (set 1986, last reviewed 2024).",
    "conditions": "No draft toxicity assessment or proposed rule had been published per EPA's page (last updated 2026-08-03). EPA's standard is a ceiling; EPA does not decide whether communities fluoridate.",
    "stem_names": [
     "EPA"
@@ -6958,6 +7114,26 @@
      "src": "epa-fluoride-dw",
      "loc": "Background",
      "quote": "Under normal SDWA timelines, the next comprehensive analysis of new scientific information on potential health risks of fluoride in drinking water would not be due until 2030"
+    },
+    {
+     "src": "epa-fluoride-dw",
+     "loc": "Background",
+     "quote": "EPA previously set the maximum contaminant level (MCL) for fluoride at 4.0 milligrams per liter"
+    },
+    {
+     "src": "epa-fluoride-dw",
+     "loc": "Background",
+     "quote": "that was set in 1986 and most recently reviewed in 2024"
+    },
+    {
+     "src": "fr-epa-fluoride-2026",
+     "loc": "Header",
+     "quote": "Federal Register Volume 91, Number 18 (Wednesday, January 28, 2026)"
+    },
+    {
+     "src": "fr-epa-fluoride-2026",
+     "loc": "Dates",
+     "quote": "Comments must be received on or before states February 27, 2026"
     }
    ],
    "see": [
@@ -6969,7 +7145,10 @@
     "prof"
    ],
    "topic": "fluoride-standards",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: MCL sentence now dated to EPA's page (last updated August 3, 2026) and quoted (4.0 mg/L, set 1986, reviewed 2024); quoted the Federal Register date and comment deadline."
+   ]
   },
   {
    "id": "FLU-16",
@@ -6997,6 +7176,11 @@
      "quote": "The recommended fluoride concentration in drinking water (also called the optimal level) is 0.7 milligrams of fluoride per liter of water."
     },
     {
+     "src": "cdc-fluoridation-about",
+     "loc": "Notice",
+     "quote": "It is a practical, cost-effective, and equitable way for communities to improve their residents’ oral health regardless of age, education, or income."
+    },
+    {
      "src": "fr-epa-fluoride-2026",
      "loc": "Supplementary information",
      "quote": "The results of this toxicity assessment will also be used to inform Centers for Disease Control and Prevention (CDC) recommendations regarding fluoride in drinking water"
@@ -7011,13 +7195,16 @@
     "prof"
    ],
    "topic": "fluoridation-policy",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: added the quote for 'cost-effective and equitable'; status stays partial."
+   ]
   },
   {
    "id": "FLU-17",
    "status": "verified",
    "risk": "high",
-   "claim": "State bans (2025): Utah was the first state to prohibit adding fluoride to public water systems (H.B. 81, signed March 2025, effective May 7, 2025); it also lets pharmacists prescribe fluoride. Florida followed (signed May 2025), prohibiting local governments from adding fluoride to public drinking water. Elsewhere, fluoridation remains a state or local decision.",
+   "claim": "State bans (2025): Utah prohibited adding fluoride to public water systems (H.B. 81, signed March 2025, effective May 7, 2025) and lets pharmacists prescribe fluoride. In May 2025 Florida enacted a law prohibiting local governments from \"unilaterally\" adding fluoride to public drinking water (CRS). Elsewhere, whether to fluoridate is a state or local decision.",
    "conditions": "Florida's law does it through a definition of permitted 'water quality additives' (CRS summary; the act's text does not name fluoride). Other states' 2026 actions not verified from primary sources.",
    "cites": [
     {
@@ -7044,6 +7231,11 @@
      "src": "utah-hb81-2025",
      "loc": "Section 4",
      "quote": "This bill takes effect on May 7, 2025."
+    },
+    {
+     "src": "crs-fluoride-2025",
+     "loc": "Summary",
+     "quote": "community’s water supply is made by a state or local government"
     }
    ],
    "see": [
@@ -7055,7 +7247,10 @@
     "prof"
    ],
    "topic": "fluoridation-policy",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: dropped 'first state' (no source says so); Florida's law quoted as barring local governments from 'unilaterally' adding fluoride; quoted that the decision is state or local."
+   ]
   },
   {
    "id": "FLU-18",
@@ -7238,7 +7433,7 @@
    "id": "CPG-3",
    "status": "verified",
    "risk": "high",
-   "claim": "Sealant disparities (NHANES 2011-2014 vs 1999-2004, children 6-11): sealant prevalence rose to 38.7% in low-income and 47.8% in higher-income children; about 60% of low-income children (about 6.5 million) had none, and low-income children were 20% less likely to have sealants. Low-income children without sealants had almost three times more decayed or filled first molars than those with sealants; low-income children are twice as likely to have untreated decay.",
+   "claim": "Sealant disparities (NHANES 2011-2014 vs 1999-2004, children 6-11): sealant prevalence rose to 38.7% in low-income and 47.8% in higher-income children; about 60% of low-income children (about 6.5 million) had none, and low-income children were 20% less likely to have sealants. Among low-income children aged 7-11, those without sealants had almost three times more decayed or filled first molars (mean 0.82) than those with sealants; low-income children are twice as likely to have untreated decay.",
    "conditions": "Low-income = at or below 185% of the federal poverty level. Survey years must be named.",
    "stem_names": [
     "NHANES"
@@ -7272,8 +7467,8 @@
     },
     {
      "src": "mmwr-sealants-2016",
-     "loc": "Key points",
-     "quote": "Children without sealants had almost three times more cavities in permanent first molars compared with children with sealants."
+     "loc": "Results",
+     "quote": "Among low-income children aged 7–11 years, the mean DFFM was almost three times higher among children without sealants (0.82) than among children with sealants."
     },
     {
      "src": "mmwr-sealants-2016",
@@ -7289,7 +7484,10 @@
     "peds"
    ],
    "topic": "dental-sealants",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: three-times comparison now quoted from the Results and limited to low-income children aged 7-11 (mean DFFM 0.82)."
+   ]
   },
   {
    "id": "CPG-4",
@@ -7403,7 +7601,7 @@
    "id": "ACD-2",
    "status": "verified",
    "risk": "high",
-   "claim": "A dental Health Professional Shortage Area (HPSA) is designated by HRSA under 42 CFR part 5, appendix B, as a geographic area, a population group, or a facility. A geographic area qualifies when it is a rational service area, its population-to-full-time-equivalent (FTE) dentist ratio is at least 5,000:1 (or more than 4,000:1 with unusually high needs or insufficient capacity of existing dental providers), and dentists in contiguous areas are overused, more than 40 minutes away, or inaccessible. A population group (e.g., low-income or Medicaid-eligible people facing access barriers) qualifies at 4,000:1; a correctional facility at 1,500:1. The shortage size is population/5,000 (or /4,000) minus the number of FTE dentists.",
+   "claim": "A dental Health Professional Shortage Area (HPSA) is designated by HRSA under 42 CFR part 5, appendix B, as a geographic area, a population group, or a facility. A geographic area qualifies when it is a rational service area, its population-to-full-time-equivalent (FTE) dentist ratio is at least 5,000:1 (or more than 4,000:1 with unusually high needs or insufficient capacity of existing dental providers), and dentists in contiguous areas are overused, more than 40 minutes away, or inaccessible. A population group whose access barriers prevent it from using the area's dentists qualifies at 4,000:1; a correctional facility at 1,500:1. The shortage size is population/5,000 (or /4,000) minus the number of FTE dentists.",
    "conditions": "The eCFR text of appendix B, Part I.A.2(a) prints 'less than 5,000:1', evidently an error for 'at least'; HRSA's quarterly report and the regulation's own shortage formula (population/5,000) use 5,000:1 as the threshold. Compare primary care: 3,500:1 (3,000:1 high need). Key the ratios with HRSA named.",
    "stem_names": [
     "HRSA"
@@ -7423,6 +7621,11 @@
     }
    },
    "cites": [
+    {
+     "src": "ecfr-42-5",
+     "loc": "Section 5.1",
+     "quote": "designation of geographic areas, population groups, medical facilities, and other public facilities"
+    },
     {
      "src": "hrsa-hpsa-quarterly",
      "loc": "Endnote 5",
@@ -7447,6 +7650,11 @@
      "src": "ecfr-42-5",
      "loc": "Appendix B, Part II.A.1.c",
      "quote": "The ratio (R) of the number of persons in the population group to the number of dentists practicing in the area and serving the population group is at least 4,000:1."
+    },
+    {
+     "src": "ecfr-42-5",
+     "loc": "Appendix B, Part II",
+     "quote": "Access barriers prevent the population group from use of the area's dental providers."
     }
    ],
    "see": [
@@ -7457,7 +7665,10 @@
     "pubh"
    ],
    "topic": "dental-hpsa",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: population-group example replaced by the regulation's access-barrier test; quoted it and the three designation types."
+   ]
   },
   {
    "id": "ACD-3",
@@ -7629,10 +7840,10 @@
   },
   {
    "id": "ACD-7",
-   "status": "partial",
+   "status": "verified",
    "risk": "high",
-   "claim": "Dental therapists are midlevel providers who perform preventive and some restorative procedures under a dentist's supervision. Minnesota was the first state to license them by statute (2009); there, a dental therapist must practice under a written collaborative management agreement with a Minnesota-licensed dentist (who accepts responsibility for the therapist's services) and primarily in settings serving low-income, uninsured and underserved patients or in a dental HPSA. As of September 2024, ADA News counted 14 states with some form of dental therapy law, though most dental therapists practice in Minnesota, Oregon and Washington. The ADA opposes dental therapy.",
-   "conditions": "partial: the scope sentence ('preventive and some restorative procedures') is not quoted here; the count of states changes (more states, e.g., Massachusetts, were reported to have authorized dental therapy in 2025, not verified from a primary source). Key '14 states' only with ADA and 2024 named; Alaska's dental health aide therapists are a separate tribal model. Supervision levels in general: PM-1 in prof.",
+   "claim": "Dental therapists provide preventive and some restorative care under a dentist's supervision. Minnesota authorized licensed dental therapists by statute in 2009 (Minn. Stat. 150A.105). There, under general supervision a dental therapist may apply topical preventive agents such as fluoride varnish and sealants, and under indirect supervision may restore primary and permanent teeth and extract primary teeth; a dental therapist must practice under a written collaborative management agreement with a Minnesota-licensed dentist (who accepts responsibility for the therapist's services) and primarily in settings serving low-income, uninsured and underserved patients or in a dental HPSA. As of September 2024, ADA News counted 14 states with some form of dental therapy law, though most dental therapists practice in Minnesota, Oregon and Washington. In 2024 the ADA opposed ALEC's model dental therapy legislation, saying dental therapy does not increase access to care in an appropriate, timely and economically feasible way.",
+   "conditions": "The count of states changes (more states, e.g., Massachusetts, were reported to have authorized dental therapy in 2025, not verified from a primary source). Key '14 states' only with ADA and 2024 named; Alaska's dental health aide therapists are a separate tribal model. Supervision levels in general: PM-1 in prof.",
    "stem_names": [
     "ADA"
    ],
@@ -7641,6 +7852,21 @@
      "src": "mn-150a105",
      "loc": "History",
      "quote": "2009 150A.105 New 2009 c 95 art 3 s 24"
+    },
+    {
+     "src": "mn-150a105",
+     "loc": "Subd. 4",
+     "quote": "application of topical preventive or prophylactic agents, including fluoride varnishes and pit and fissure sealants"
+    },
+    {
+     "src": "mn-150a105",
+     "loc": "Subd. 4",
+     "quote": "restoration of primary and permanent teeth"
+    },
+    {
+     "src": "mn-150a105",
+     "loc": "Subd. 4",
+     "quote": "extractions of primary teeth"
     },
     {
      "src": "mn-150a105",
@@ -7666,6 +7892,11 @@
      "src": "ada-news-dt-2024",
      "loc": "Body",
      "quote": "dental therapy does not increase access to care in an appropriate, timely and economically feasible way"
+    },
+    {
+     "src": "ada-news-dt-2024",
+     "loc": "Headline",
+     "quote": "ADA opposes new dental therapy model legislation"
     }
    ],
    "see": [
@@ -7676,7 +7907,10 @@
     "prof"
    ],
    "topic": "dental-workforce",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: dropped 'first state' and 'midlevel'; quoted Minnesota's scope (Subd. 4); ADA sentence narrowed to its 2024 opposition to ALEC's model act; status partial to verified."
+   ]
   },
   {
    "id": "ACD-8",
@@ -7761,6 +7995,11 @@
      "quote": "From 2019 to 2020, the percentage of adults aged 18−64 who had a dental visit in the past 12 months declined overall (from 65.5% to 62.7%) and in both men (61.5% to 59.6%) and women (69.3% to 65.8%)."
     },
     {
+     "src": "nchs-db435",
+     "loc": "Results",
+     "quote": "In both 2019 and 2020, women were more likely than men to have had a dental visit."
+    },
+    {
      "src": "nchs-hus-dental",
      "loc": "Children",
      "quote": "In 2019, 86.9% of children had a dental visit in the past year."
@@ -7783,7 +8022,10 @@
     "pubh"
    ],
    "topic": "dental-utilization",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: added the quote stating women were more likely than men to have a visit."
+   ]
   },
   {
    "id": "ACD-10",
@@ -7849,8 +8091,8 @@
    "id": "ACD-11",
    "status": "verified",
    "risk": "high",
-   "claim": "More than 2 million US emergency department (ED) visits in 2018 involved dental conditions (AHRQ HCUP); 62% of treat-and-release dental ED visits are for non-traumatic dental conditions (e.g., caries, periodontal disease) that are largely preventable and treatable in a dental office, versus 38% for trauma. EDs generally cannot provide definitive dental care, so the ADA promotes referral from EDs to dentists; an ED dental visit costs about three times a dental office visit (ADA).",
-   "conditions": "AHRQ HCUP report (2022) and ADA Action for Dental Health page. The ADA's figure that ED visits average $749 and $1.6 billion a year is older data. Non-traumatic dental ED visits are also a DQA quality measure (QA-5). 'EDs cannot provide definitive care' is our summary of the ADA page's point that ED visits leave the underlying problem untreated.",
+   "claim": "More than 2 million US emergency department (ED) visits in 2018 involved dental conditions (AHRQ HCUP); 62% of treat-and-release dental ED visits are for non-traumatic dental conditions (e.g., caries, periodontitis, gingivitis) that are largely preventable and treatable in a dental office, versus 38% for trauma. ED visits for dental pain often leave the underlying problem untreated; the ADA runs an Emergency Department Referral Program to refer these patients to dentists; an ED dental visit costs about three times a dental office visit (ADA).",
+   "conditions": "AHRQ HCUP report (2022) and ADA Action for Dental Health page. The ADA's figure that ED visits average $749 and $1.6 billion a year is older data. Non-traumatic dental ED visits are also a DQA quality measure (QA-5).",
    "stem_names": [
     "AHRQ"
    ],
@@ -7871,6 +8113,11 @@
      "quote": "While 38 percent of treat-and-release ED visits for dental conditions are for traumatic dental conditions (acute injuries that should be addressed in an emergency care setting), the majority (62%) are for nontraumatic dental conditions easily treated in the dentist office and are largely preventable."
     },
     {
+     "src": "hcup-dental-ed",
+     "loc": "Background",
+     "quote": "ED visits for nontraumatic dental conditions, including dental caries, periodontitis, gingivitis and partial loss of teeth"
+    },
+    {
      "src": "ada-ed-referrals",
      "loc": "Facts",
      "quote": "Emergency department visits for dental health care cost three times as much as a visit to the dentist"
@@ -7879,6 +8126,11 @@
      "src": "ada-ed-referrals",
      "loc": "Facts",
      "quote": "The habit of visiting the ED for dental care often keeps these individuals from choosing a dentist who can treat the complex, underlying problems causing their dental pain"
+    },
+    {
+     "src": "ada-ed-referrals",
+     "loc": "Facts",
+     "quote": "Many of these visits can be referred to local dentists and clinics"
     }
    ],
    "see": [
@@ -7890,19 +8142,32 @@
     "medcx"
    ],
    "topic": "dental-ed-visits",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: dropped 'EDs cannot provide definitive care'; reworded to ED visits leaving the problem untreated and the ADA's ED referral program; quoted the referral point and HCUP's examples (caries, periodontitis, gingivitis)."
+   ]
   },
   {
    "id": "FIN-1",
    "status": "verified",
    "risk": "high",
-   "claim": "Medicaid must cover dental services for children (under 21) as part of the Early and Periodic Screening, Diagnostic and Treatment (EPSDT) benefit. By statute, EPSDT dental services are provided at intervals meeting reasonable standards of dental practice (set by each state after consulting recognized dental organizations) and when medically necessary, and must at a minimum include relief of pain and infections, restoration of teeth, and maintenance of dental health.",
+   "claim": "Medicaid must cover dental services for children (under 21) as part of the Early and Periodic Screening, Diagnostic and Treatment (EPSDT) benefit. By statute, EPSDT dental services are provided at intervals meeting reasonable standards of dental practice (set by each state after consulting recognized dental organizations) and at other intervals indicated as medically necessary to determine whether a suspected illness or condition exists, and must at a minimum include relief of pain and infections, restoration of teeth, and maintenance of dental health.",
    "conditions": "42 USC 1396d(r)(3) (2023 edition) and medicaid.gov, Dental Care (2026). EPSDT covers Medicaid enrollees under 21. States set the dental periodicity schedule (many follow AAPD's).",
    "cites": [
     {
      "src": "usc-1396d",
+     "loc": "(a)(4)(B)",
+     "quote": "for individuals who are eligible under the plan and are under the age of 21"
+    },
+    {
+     "src": "usc-1396d",
      "loc": "(r)(3)",
      "quote": "(i) at intervals which meet reasonable standards of dental practice, as determined by the State after consultation with recognized dental organizations involved in child health care"
+    },
+    {
+     "src": "usc-1396d",
+     "loc": "(r)(3)(A)(ii)",
+     "quote": "(ii) at such other intervals, indicated as medically necessary, to determine the existence of a suspected illness or condition"
     },
     {
      "src": "usc-1396d",
@@ -7931,13 +8196,16 @@
     "prof"
    ],
    "topic": "medicaid-epsdt",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: quoted the under-21 age and the medically necessary interval clause; claim reworded to the statute's 'other intervals' to check for a suspected condition."
+   ]
   },
   {
    "id": "FIN-2",
    "status": "verified",
    "risk": "high",
-   "claim": "Under EPSDT, an oral screening during a physical exam does not substitute for a dental exam by a dentist: a referral to a dentist is required for every child according to the state's dental periodicity schedule (which is separate from the medical one). Dental services for EPSDT children may not be limited to emergency services, and any medically necessary service needed to correct or ameliorate a condition found at screening must be covered even if the state's Medicaid plan does not otherwise cover it.",
+   "claim": "Under EPSDT, an oral screening during a physical exam does not substitute for a dental exam by a dentist: a referral to a dentist is required for every child according to the state's dental periodicity schedule (which is separate from the medical one). Dental services for EPSDT children may not be limited to emergency services, and any necessary service within the Medicaid-coverable categories of section 1905(a) needed to correct or ameliorate a condition found at screening must be covered, even if the state's plan does not otherwise cover it.",
    "conditions": "medicaid.gov, Dental Care (2026); 42 USC 1396d(r)(5). States determine medical necessity.",
    "cites": [
     {
@@ -7958,7 +8226,7 @@
     {
      "src": "usc-1396d",
      "loc": "(r)(5)",
-     "quote": "to correct or ameliorate defects and physical and mental illnesses and conditions discovered by the screening services, whether or not such services are covered under the State plan."
+     "quote": "Such other necessary health care, diagnostic services, treatment, and other measures described in subsection (a) to correct or ameliorate defects and physical and mental illnesses and conditions discovered by the screening services, whether or not such services are covered under the State plan."
     }
    ],
    "see": [
@@ -7969,7 +8237,10 @@
     "peds"
    ],
    "topic": "medicaid-epsdt",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: claim limited to services within the 1905(a) categories; quote extended to carry that limit."
+   ]
   },
   {
    "id": "FIN-3",
@@ -8032,7 +8303,7 @@
    "id": "FIN-5",
    "status": "verified",
    "risk": "high",
-   "claim": "Traditional Medicare (Parts A and B) excludes dental services: by statute (Social Security Act section 1862(a)(12), 42 USC 1395y(a)(12)) it does not pay for the care, treatment, filling, removal or replacement of teeth or structures directly supporting the teeth, so routine cleanings, fillings, extractions, dentures and implants are not covered. One statutory exception: Part A pays for the inpatient hospital stay when a patient's underlying medical condition or the severity of the dental procedure requires hospitalization.",
+   "claim": "Traditional Medicare (Parts A and B) excludes dental services: by statute (Social Security Act section 1862(a)(12), 42 USC 1395y(a)(12)) it does not pay for the care, treatment, filling, removal or replacement of teeth or structures directly supporting the teeth, so in most cases routine cleanings, fillings, extractions, dentures and implants are not covered (exceptions: the inpatient-hospital exception below and services inextricably linked to covered medical care, FIN-6). One statutory exception: Part A pays for the inpatient hospital stay when a patient's underlying medical condition or the severity of the dental procedure requires hospitalization.",
    "conditions": "42 USC 1395y(a)(12), 42 CFR 411.15(i); CMS and medicare.gov pages (2026). The inpatient exception pays the hospital services, not the dentist's fee for the routine dental procedure itself. Exceptions for dental services linked to covered medical care: FIN-6.",
    "cites": [
     {
@@ -8061,14 +8332,17 @@
     "medcx"
    ],
    "topic": "medicare-dental",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: claim now 'in most cases' not covered, naming the exceptions (inpatient stay, FIN-6)."
+   ]
   },
   {
    "id": "FIN-6",
    "status": "verified",
    "risk": "high",
-   "claim": "Since CMS's 2023-2025 physician fee schedule rules, Medicare Parts A and B pay for dental services that are inextricably linked to the clinical success of a covered medical service, e.g., the dental exam and treatment to eliminate an oral or dental infection before or with organ or hematopoietic stem cell/bone marrow transplant, cardiac valve replacement or valvuloplasty, cancer chemotherapy, CAR T-cell therapy or high-dose antiresorptive therapy, and Medicare-covered dialysis for end-stage renal disease; and for head and neck cancer treatment, also care of dental complications afterward. Also covered: ridge reconstruction at the time of tumor removal and splints for a covered condition such as jaw dislocation. Coverage requires documented coordination between the medical and dental providers; since July 1, 2025 such claims must carry the KX modifier. The patient pays Part B's 20% coinsurance after the deductible.",
-   "conditions": "CMS, Medicare Dental Coverage, and medicare.gov (pages read 2026-12-11). The examples are CMS's list ('could include, but aren't limited to'). Dental services to prepare the mouth for dentures (e.g., alveoplasty) remain excluded. The list grew by rulemaking (2023: transplant, valve, head and neck cancer radiation; 2024: chemotherapy, CAR T, antiresorptives; 2025: dialysis): check the CMS page for later changes.",
+   "claim": "Under CMS policy (Medicare Dental Coverage page, read 2026-12-11), Medicare Parts A and B pay for dental services that are inextricably linked to the clinical success of a covered medical service, e.g., the dental exam and treatment to eliminate an oral or dental infection before or with organ or hematopoietic stem cell/bone marrow transplant, cardiac valve replacement or valvuloplasty, cancer chemotherapy, CAR T-cell therapy or high-dose antiresorptive therapy, and Medicare-covered dialysis for end-stage renal disease; and for head and neck cancer treatment, also care of dental complications afterward. Also covered: ridge reconstruction at the time of tumor removal and splints for a covered condition such as jaw dislocation. Coverage requires documented coordination between the medical and dental providers; since July 1, 2025 such claims must carry the KX modifier. The patient pays Part B's 20% coinsurance after the deductible.",
+   "conditions": "CMS, Medicare Dental Coverage, and medicare.gov (pages read 2026-12-11). The examples are CMS's list ('could include, but aren't limited to'). Dental services to prepare the mouth for dentures (e.g., alveoplasty) remain excluded. The list grew through the CY2023-2025 physician fee schedule rules; the year each service was added (e.g., 2023 transplant, valve, head and neck cancer; 2024 chemotherapy, CAR T, antiresorptives; 2025 dialysis) is unverified here, so don't key it. Check the CMS page for later changes.",
    "cites": [
     {
      "src": "cms-medicare-dental",
@@ -8084,6 +8358,11 @@
      "src": "cms-medicare-dental",
      "loc": "Examples",
      "quote": "Cardiac valve replacement"
+    },
+    {
+     "src": "cms-medicare-dental",
+     "loc": "Examples",
+     "quote": "Valvuloplasty procedures"
     },
     {
      "src": "cms-medicare-dental",
@@ -8114,6 +8393,16 @@
      "src": "medicare-gov-dental",
      "loc": "Costs",
      "quote": "For Part B-covered dental services, you pay 20% of the"
+    },
+    {
+     "src": "cms-medicare-dental",
+     "loc": "Examples",
+     "quote": "Dental ridge reconstruction done as a result of and at the same time as surgery to remove a tumor."
+    },
+    {
+     "src": "cms-medicare-dental",
+     "loc": "Examples",
+     "quote": "Dental splints, only when used as part of covered treatment of a covered medical condition such as dislocated jaw joints."
     }
    ],
    "see": [
@@ -8126,7 +8415,10 @@
     "prof"
    ],
    "topic": "medicare-dental",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: opener dated to CMS's page instead of the fee schedule rules; quoted valvuloplasty, ridge reconstruction and splints; year-by-year chronology marked unverified."
+   ]
   },
   {
    "id": "FIN-7",
@@ -8160,7 +8452,7 @@
    "id": "FIN-8",
    "status": "verified",
    "risk": "high",
-   "claim": "Under the Affordable Care Act, pediatric oral care is one of the ten essential health benefit (EHB) categories (45 CFR 156.110: 'pediatric services, including oral and vision care'), so in the Health Insurance Marketplace dental coverage must be available for children (18 and under), either in a health plan or as a stand-alone dental plan, though families need not buy it. Adult dental coverage is not an essential health benefit, and plans do not have to offer it. Stand-alone dental plans can impose waiting periods.",
+   "claim": "Under the Affordable Care Act, pediatric oral care is one of the ten essential health benefit (EHB) categories (45 CFR 156.110: 'pediatric services, including oral and vision care'), so in the Health Insurance Marketplace dental coverage must be available for children (18 and under), either in a health plan or as a stand-alone dental plan, though families need not buy it. Adult dental coverage is not an essential health benefit, and plans do not have to offer it. Stand-alone dental plans can have waiting periods before they cover services for adults (HealthCare.gov).",
    "conditions": "45 CFR 156.110 (eCFR, 2026) and HealthCare.gov (2026). The age (18 and under) is HealthCare.gov's for the federal Marketplace. A state's benchmark plan lacking pediatric oral services is supplemented from FEDVIP dental or the state's CHIP dental plan.",
    "cites": [
     {
@@ -8196,7 +8488,10 @@
     "pubh"
    ],
    "topic": "aca-dental",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: waiting-period sentence limited to adults' services, as the source says."
+   ]
   },
   {
    "id": "FIN-9",
@@ -8445,7 +8740,7 @@
    "id": "FIN-14",
    "status": "verified",
    "risk": "high",
-   "claim": "National Health Expenditure data (CMS): US spending on dental services was $189.2 billion in 2024 (about 4% of national health spending; 3.6% of total health expenditure by ADA HPI's count), up 6.6% from 2023. Out-of-pocket payments and private health insurance together paid 80% of dental spending in 2024, a far larger private share than for health care overall; government programs (Medicaid, Medicare, CHIP and others) paid most of the rest.",
+   "claim": "National Health Expenditure data (CMS): US spending on dental services was $189.2 billion in 2024 (about 4% of national health spending; 3.6% of total health expenditure by ADA HPI's count), up 6.6% from 2023. Out-of-pocket payments and private health insurance together paid 80% of dental spending in 2024; government programs (Medicaid, Medicare, CHIP and others) paid most of the rest.",
    "conditions": "CMS NHE 2024 Highlights (released January 2026) and ADA HPI analysis. The out-of-pocket share alone is not stated in these sources (in 2023 CMS tables it was roughly 39%, computed, not quoted): don't key a single out-of-pocket percentage. 'Government paid most of the rest' is inferred from the 80% figure. Name CMS (NHE) and the year.",
    "stem_names": [
     "CMS"
@@ -8466,7 +8761,7 @@
     {
      "src": "cms-nhe-highlights",
      "loc": "Dental Services",
-     "quote": "Together these two payers accounted for 80 percent of dental spending in 2024."
+     "quote": "Out-of-pocket spending increased 5.8 percent in 2024 following growth of 1.0 percent in 2023 and private health insurance spending increased 4.8 percent in 2024 following growth of 5.1 percent in 2023. Together these two payers accounted for 80 percent of dental spending in 2024."
     },
     {
      "src": "ada-hpi-dental-expenses",
@@ -8486,7 +8781,10 @@
     "pubh"
    ],
    "topic": "dental-spending",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: fresh check: dropped the unquoted comparison with health care overall; extended the 80% quote so it names the two payers."
+   ]
   },
   {
    "id": "QA-1",
