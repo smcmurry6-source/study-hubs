@@ -1,0 +1,33 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Option C (intent to harm) is implausible for a negligence item and is eliminated by anyone who knows negligence is not an intentional tort; the item works as a three-option question.", "suggestion": "Replace C with a real element that is present here, e.g. 'Causation linking the extraction to the numbness', with a why line saying the extraction caused the numbness, so causation is met."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Option C 'Remote' is not one of FDI's three levels, so it is a filler distractor that test-wise students drop at once.", "suggestion": "Acceptable as is; optionally replace with 'Personal' or another term some state acts use, or keep and accept a three-way discrimination."},
+    {"check": "ambiguity", "severity": "low", "detail": "US state practice acts (which the INBDE tests) sometimes add to indirect supervision that the dentist authorizes the procedure and examines the patient; the stem says only that the dentist is available.", "suggestion": "Fine because the stem names FDI's definitions; optionally add 'has authorized the scaling' to the stem so it fits state definitions too."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The example is the medical retained sponge rather than a dental scenario; the INBDE favors dental contexts.", "suggestion": "Optionally keep the sponge (the sourced classic example) but add a dental analog in the explanation only, without keying it."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "The stem lists Ask, Advise, Assess as done, so the answer is recall of the next step in a memorized sequence; cognitive level 2 is generous.", "suggestion": "Tag cognitive level 1, or remove the list of completed steps and describe the conversation so students must recognize which A's have happened."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Options A-C share one pattern ('an OARS skill given at the wrong time'), while D alone names a term and restates the stem's behavior ('directive push to persuade'); combined with 'the patient starts arguing' the key is easy to spot by form.", "suggestion": "Rewrite distractors as named MI concepts in parallel form, e.g. 'Rolling with resistance, siding with the negative', 'An amplified reflection', 'Eliciting change talk'."},
+    {"check": "tags", "severity": "low", "detail": "Cognitive level 3 overstates a recognition item.", "suggestion": "Tag cognitive level 2."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem says the state 'applies a discovery rule' and that she 'could not have discovered it sooner'; only B describes a discovery rule, and C directly contradicts the stem. Students need only match the named rule to its description.", "suggestion": "Drop the phrase naming the rule, e.g. 'Her state's limitation period, counted from treatment, has passed, but the state recognizes the usual exception for harm that could not have been found earlier', and make distractors plausible alternatives (e.g. 'The period restarts from the date of the radiograph for a full new term', 'Only a minor's claim can be delayed')."},
+    {"check": "tags", "severity": "low", "detail": "Cognitive level 3 is too high for the current wording.", "suggestion": "Tag cognitive level 2 unless the stem is reworked as above."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "Option D ('prescribing a controlled substance while holding a DEA registration') is self-evidently permitted and tests nothing; the item is effectively three options.", "suggestion": "Replace D with a sourced permitted action that tempts, e.g. 'Refilling a Schedule IV prescription for the fifth time five months after issue' (why: up to five refills within six months is allowed)."},
+    {"check": "ambiguity", "severity": "low", "detail": "Option A is permitted only when each later prescription carries its earliest fill date and state law permits; as written it omits that, which a careful student could read as not permitted.", "suggestion": "Reword A: 'Issuing several Schedule II prescriptions totaling a 90-day supply, each later one marked with its earliest fill date'."}
+  ]},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "Why line C says flatly 'No cutoff is set'. The MDAS has a widely used score cutoff (19 or more of 25) to flag high anxiety/possible phobia, so this teaches a false absolute; the explanation correctly limits it to 'the review that describes the MDAS sets none', and the two disagree.", "suggestion": "Rewrite C's why: 'The MDAS grades how anxious the patient is; no score by itself requires sedation, which is weighed for patients who cannot or will not cooperate with behavioral approaches, along with their dental needs and other factors.' Keep option C as 'decides when sedation is required'."},
+    {"check": "giveaway", "severity": "low", "detail": "Option A (a pain rating) is unrelated to anxiety and easy to discard.", "suggestion": "Replace with a closer instrument description, e.g. 'A four-item questionnaire on anticipated dental situations' (closer to Corah's scale) with a why line contrasting it."}
+  ]}
+]
