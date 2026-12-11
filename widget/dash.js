@@ -373,32 +373,107 @@
     if (!o.exam) return lastExam(o.hub) ? "Exams finished" : o.hub.examNote || "No exam date yet";
     return (o.exam.label || "Exam") + " " + daysText(o.d);
   }
+  /* ---------- a hub on the way (hubs.js "soon"; Sam, 2026-12-10: "a coming soon tab for boards to fill that space") ----------
+     Its tab comes after the live hubs' (alone when none is live) and opens a card of what's coming, with no way in yet.
+     It goes by itself once a hub with its id is live. Its own indigo, its own drawing: a tooth being built, a crane
+     lowering a question into place, and the sign. */
+  var SOON_TINT = { ink: "#3F4A9A", mid: "#8A93D1", light: "#E6E8F7", dark: "#B9C0F0" };
+  function soonVars(){ var t = SOON_TINT; return "--hub:" + t.ink + ";--hub-mid:" + t.mid + ";--hub-light:" + t.light + ";--hub-dark:" + t.dark + ";"; }
+  function soonList(){ return (D.soon || []).filter(function(x){ return x && x.id && x.title && !HUBS.some(function(h){ return h.id === x.id; }); }); }
+  function tabKey(k){ return "tab-" + String(k).replace(":", "-"); }
+  var SOON_TOOTH = "M250 70C250 50 270 44 285 50C293 53 307 53 315 50C330 44 350 50 350 70C352 95 345 115 340 130L333 174C332 180 322 180 320 174L310 141C306 133 294 133 290 141L280 174C278 180 268 180 267 174L260 130C255 115 248 95 250 70Z";
+  var SOON_ART = (function(){
+    var K = SOON_TINT, ink = "#23264A";
+    function spark(x, y, r, c){ return '<path d="M' + x + " " + (y - r) + "Q" + x + " " + y + " " + (x + r) + " " + y + "Q" + x + " " + y + " " + x + " " + (y + r) + "Q" + x + " " + y + " " + (x - r) + " " + y + "Q" + x + " " + y + " " + x + " " + (y - r) + 'Z" fill="' + c + '"/>'; }
+    var lattice = ""; for (var y = 32; y < 176; y += 16) lattice += '<path d="M146 ' + y + "L154 " + (y + 16) + "M154 " + y + "L146 " + (y + 16) + '" stroke="' + K.mid + '" stroke-width="1.6"/>';
+    return '<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect width="600" height="200" fill="' + K.light + '"/>' +
+      '<circle cx="470" cy="40" r="60" fill="#fff" opacity=".45"/>' +
+      '<g fill="#fff"><ellipse cx="482" cy="58" rx="30" ry="11"/><ellipse cx="500" cy="50" rx="18" ry="12"/><ellipse cx="84" cy="74" rx="24" ry="9"/><ellipse cx="98" cy="67" rx="14" ry="10"/></g>' +
+      spark(410, 34, 7, "#fff") + spark(548, 120, 5, "#fff") + spark(60, 34, 5, "#fff") + spark(372, 92, 6, "#FFD45C") +
+      '<path d="M0 176Q150 164 300 174T600 170V200H0Z" fill="#CFD3EE"/>' +
+      /* the crane: mast, jib, counterweight, the cable and a question card coming down onto the site */
+      '<rect x="144" y="30" width="12" height="146" rx="2" fill="none" stroke="' + ink + '" stroke-width="3"/>' + lattice +
+      '<path d="M112 30H262" stroke="' + ink + '" stroke-width="5" stroke-linecap="round"/><path d="M150 30L176 12L262 30" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<rect x="112" y="33" width="24" height="16" rx="3" fill="' + K.ink + '" stroke="' + ink + '" stroke-width="2.4"/>' +
+      '<path d="M224 32V74" stroke="' + ink + '" stroke-width="2"/><path d="M218 74H230" stroke="' + ink + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<g transform="rotate(-6 224 96)"><rect x="200" y="78" width="48" height="36" rx="6" fill="#fff" stroke="' + ink + '" stroke-width="3"/>' +
+        '<path d="M212 96l8 8 15-17" fill="none" stroke="' + K.ink + '" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+      /* the tooth going up, with its pennant, two windows and the door */
+      '<path d="M300 48V20" stroke="' + ink + '" stroke-width="3" stroke-linecap="round"/><path d="M301 20L326 27L301 34Z" fill="#F07A63" stroke="' + ink + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="' + SOON_TOOTH + '" fill="#FFFDF7" stroke="' + ink + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M262 64Q270 54 282 58" fill="none" stroke="' + K.light + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<rect x="271" y="74" width="16" height="16" rx="4" fill="' + K.mid + '" stroke="' + ink + '" stroke-width="2.6"/><rect x="313" y="74" width="16" height="16" rx="4" fill="' + K.mid + '" stroke="' + ink + '" stroke-width="2.6"/>' +
+      '<path d="M288 129V108A12 12 0 0 1 312 108V129Z" fill="' + K.ink + '" stroke="' + ink + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+      /* scaffolding up its right side */
+      '<path d="M352 60V176M380 60V176M352 84H380M352 114H380M352 144H380M352 84L380 114M380 114L352 144" fill="none" stroke="' + K.mid + '" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M346 84H386M346 144H386" stroke="' + ink + '" stroke-width="3" stroke-linecap="round"/>' +
+      /* the sign */
+      '<path d="M448 150V176M516 150V176" stroke="' + ink + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<g transform="rotate(-3 482 134)"><rect x="404" y="112" width="156" height="44" rx="7" fill="#FFD45C" stroke="' + ink + '" stroke-width="3"/>' +
+        '<path d="M414 119H550" stroke="#fff" stroke-width="2" opacity=".6"/>' +
+        '<text x="482" y="140" text-anchor="middle" textLength="128" lengthAdjust="spacingAndGlyphs" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="800" fill="' + ink + '">COMING SOON</text></g>' +
+      /* a few more questions stacked by the crane, waiting their turn */
+      '<g stroke="' + ink + '" stroke-width="2.4" stroke-linejoin="round"><rect x="186" y="160" width="34" height="16" rx="3" fill="#fff"/><rect x="190" y="146" width="30" height="14" rx="3" fill="' + K.dark + '"/><rect x="222" y="164" width="26" height="12" rx="3" fill="' + K.mid + '"/></g>' +
+      "</svg>";
+  })();
+  /* the tab's emblem: the same tooth, small, on its circle, with the sparkle */
+  var SOON_EMB = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="31" fill="' + SOON_TINT.light + '"/>' +
+    '<g transform="translate(32 33) scale(.34) translate(-300 -112)"><path d="' + SOON_TOOTH + '" fill="#FFFDF7" stroke="#23264A" stroke-width="7" stroke-linejoin="round"/>' +
+    '<path d="M288 129V108A12 12 0 0 1 312 108V129Z" fill="' + SOON_TINT.ink + '"/></g>' +
+    '<path d="M49 10Q49 16 55 16Q49 16 49 22Q49 16 43 16Q49 16 49 10Z" fill="#F5B82E"/></svg>';
+  function soonTabHTML(x){
+    var k = "soon:" + x.id, on = k === selected;
+    return '<button type="button" class="dx-tab dx-tab-soon tinted" role="tab" id="' + esc(tabKey(k)) + '" aria-controls="hubPanel" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-soon="' + esc(x.id) + '" style="' + soonVars() + '">' +
+      img(SOON_EMB, "", "dx-emb") + "<span><b>" + esc(x.title) + "</b><small>" + esc(x.note || "Coming soon") + "</small></span></button>";
+  }
+  function renderSoon(x){
+    var el = $("hubPanel"); if (!x || !el) return;
+    el.className = "dx-hub dx-soon tinted"; el.setAttribute("style", soonVars());
+    el.setAttribute("role", "tabpanel"); el.setAttribute("aria-labelledby", tabKey("soon:" + x.id)); el.removeAttribute("data-hub"); el.setAttribute("data-soon", x.id);
+    el.innerHTML =
+      '<div class="dx-stage">' +
+        '<div class="dx-soon-art">' + img(SOON_ART, "") + "</div>" +
+        '<div class="dx-soon-body">' +
+          '<p class="dx-soon-when"><span class="dx-soon-chip">' + esc(x.note || "Coming soon") + "</span>" + (x.when ? "<span>" + esc(x.when) + "</span>" : "") + "</p>" +
+          '<h3 class="dx-title">' + esc(x.title) + "</h3>" +
+          (x.desc ? '<p class="dx-soon-desc">' + esc(x.desc) + "</p>" : "") +
+          ((x.points || []).length ? '<ul class="dx-soon-list">' + x.points.map(function(pt){
+            return "<li>" + '<span class="dx-soon-ic">' + icon(pt[0] || "check", 22) + "</span><span>" + esc(pt[1] || "") + "</span></li>"; }).join("") + "</ul>" : "") +
+          (x.foot ? '<p class="dx-soon-foot">' + esc(x.foot) + "</p>" : "") +
+        "</div>" +
+      "</div>";
+  }
   function renderTabs(){
-    var order = tabOrder(), el = $("hubTabs");
-    if (!selected || !order.some(function(o){ return o.hub.id === selected; })) selected = defaultTab(order);
-    if (!order.length){
+    var order = tabOrder(), soon = soonList(), el = $("hubTabs");
+    var keys = order.map(function(o){ return o.hub.id; }).concat(soon.map(function(x){ return "soon:" + x.id; }));
+    if (!selected || keys.indexOf(selected) < 0) selected = defaultTab(order) || keys[0] || null;
+    if (!keys.length){
       el.innerHTML = "";
-      $("hubPanel").innerHTML = '<div class="dx-empty panel"><h3>No hubs are live right now</h3><p>New ones appear here as each exam gets close. Same link, nothing to download again.</p></div>';
+      var pe = $("hubPanel"); pe.className = ""; pe.removeAttribute("style"); pe.removeAttribute("data-soon");
+      pe.innerHTML = '<div class="dx-empty panel"><h3>No hubs are live right now</h3><p>New ones appear here as each exam gets close. Same link, nothing to download again.</p></div>';
       return;
     }
     el.innerHTML = '<div class="dx-tabs" role="tablist" aria-label="Hubs">' + order.map(function(o){
       var on = o.hub.id === selected;
       return '<button type="button" class="dx-tab tinted" role="tab" id="tab-' + esc(o.hub.id) + '" aria-controls="hubPanel" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-tab="' + esc(o.hub.id) + '" style="' + tintVars(o.hub.id) + '">' +
         emblem(o.hub.id, "dx-emb") + "<span><b>" + esc(hubName(o.hub)) + "</b><small>" + esc(tabSub(o)) + "</small></span></button>";
-    }).join("") + "</div>";
-    renderPanel();
+    }).join("") + soon.map(soonTabHTML).join("") + "</div>";
+    if (selected.indexOf("soon:") === 0) renderSoon(soon.filter(function(x){ return "soon:" + x.id === selected; })[0]);
+    else { $("hubPanel").removeAttribute("data-soon"); renderPanel(); }
   }
   $("hubTabs").addEventListener("click", function(e){
-    var b = e.target.closest("[data-tab]"); if (!b || b.getAttribute("data-tab") === selected) return;
-    var ids = tabOrder().map(function(o){ return o.hub.id; }), from = ids.indexOf(selected);
-    selected = b.getAttribute("data-tab"); track("dash:tab=" + selected); renderTabs(); var n = $("tab-" + selected); if (n) n.focus();
+    var b = e.target.closest("[data-tab], [data-soon]"); if (!b) return;
+    var to = b.hasAttribute("data-soon") ? "soon:" + b.getAttribute("data-soon") : b.getAttribute("data-tab"); if (to === selected) return;
+    var ids = tabOrder().map(function(o){ return o.hub.id; }).concat(soonList().map(function(x){ return "soon:" + x.id; })), from = ids.indexOf(selected);
+    selected = to; track("dash:tab=" + selected); renderTabs(); var n = $(tabKey(selected)); if (n) n.focus();
     /* the hub's panel slides in from the side its tab is on (widget/hub.css, .is-entering) */
     var pn = $("hubPanel");
     if (pn && !still()) { pn.classList.remove("is-entering"); void pn.offsetWidth; pn.style.setProperty("--from", ids.indexOf(selected) > from ? "22px" : "-22px"); pn.classList.add("is-entering"); }
   });
   $("hubTabs").addEventListener("keydown", function(e){
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
-    var tabs = qa("[data-tab]", $("hubTabs")), i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    var tabs = qa("[data-tab], [data-soon]", $("hubTabs")), i = tabs.indexOf(document.activeElement); if (i < 0) return;
     e.preventDefault();
     var n = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
     tabs[n].click();

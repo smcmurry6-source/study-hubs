@@ -13,11 +13,11 @@
    single-file hubs' pages and the separate widget files they load by name are cached as they are used.
    Not here on purpose: widget/hub-art/outfits.js and the set files in widget/hub-art/place/ (fetched
    only when that outfit or set is drawn). */
-var VERSION = 'sh-v88';
-var HUBS = ['review-of-systems'];
-/* the hubs above with no arcade (Review of Systems, Sam, 2026-11-19): no arcade.js/css to keep. Its drawn figures came
-   with Sam's yes to them (2026-11-29), so its figures.js/css are kept. A hub with neither goes in both lists. */
-var NO_ARCADE = ['review-of-systems'];
+var VERSION = 'sh-v89';
+var HUBS = [];   /* none live since Review of Systems archived (2026-12-10); its page stays until the boards hub reaches main */
+/* the hubs above with no arcade: no arcade.js/css to keep (Review of Systems was one, Sam, 2026-11-19); with no
+   figures, no figures.js/css. A hub with neither goes in both lists. */
+var NO_ARCADE = [];
 var NO_FIGURES = [];
 var PRECACHE = ['./', 'index.html', 'hubs.js', 'manifest.webmanifest', 'assets/icon.svg',
   'widget/site.bundle.css', 'widget/dash.bundle.js', 'widget/hub.bundle.js', 'widget/rest.bundle.js', 'widget/hub-rest.bundle.js',

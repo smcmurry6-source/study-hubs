@@ -4,7 +4,7 @@ Sam's standing rule (2026-09-29): **every time a hub is archived, use all the da
 next hubs.** This file is where that lands. It is shared by every session (Claude Code, Cowork, each hub's Claude
 Project): read it before building or restructuring a hub, and add to it whenever one is archived.
 
-**Last refreshed: 2026-12-02** (9:20 to 10 pm Central, Wednesday, the eve of Review of Systems' Mock 1; one wording fix, report #89's stem, and the open #604's `hn-itf-09` why line carried in; the 731 Alternate review questions' first evening, the eve boss, two mocks started and none handed in yet; the game economy is read too, Sam's rule since 11-18). Sam
+**Last refreshed: 2026-12-10** (3:45 to 5:30 pm Central, Thursday, the afternoon of Review of Systems' Mock 2; Sam: "no need to fix anything in review of systems, but still look at everything in case theres anything to learn. the class is over so you can take the hub down": its retrospective is below, its recap is on the dashboard, and it archived that afternoon with its page kept until the boards hub reaches `main`; no hub is live now). Sam
 runs the lessons refresh by hand (`tools/lessons-refresh.md`): it updates this file from all tracked data, reports and suggestions
 and ships small fixes to the live hubs. **Before building a new hub, if this date isn't today, run steps 1-3 of
 `tools/lessons-refresh.md` first.**
@@ -106,91 +106,62 @@ What each signal tells an author, and what to do with it in the next hub (and in
 
 ## Live signals (rewritten by each refresh)
 
-**2026-12-02, night (data read 9:20 to 10 pm Central, Wednesday, the eve of Review of Systems' Mock 1).** "Since" = the last audit,
-12-01's afternoon pass (data read to about 5 pm; its PR, #604, never merged, so this one carries its `hn-itf-09` fix). Live hub:
-**Review of Systems** alone (two mock boards, Thu Dec 3 and Thu Dec 10, 8 am to noon). **The database is 273 MB** of the Free plan's
-500 MB (313 at the last audit: the night move of 12-02 took the clicks and feature events to study-hubs-2; `personal_answers` 75 MB,
-`xp_seen` 37, `activity_pings` 34, `answer_xp` 32, `xp_awards` 26); **the repo 2.52 GB** as GitHub counts it (2.40 on 12-01: about 120 MB
-in a day, with no binary on the day's branches; most likely the many versions of the hub's 2 to 3 MB content and figure files that
-12-01 and 12-02 pushed, the figures redrawn three times and 731 questions in batches; still under 3 GB); **the site 40 MB** of 1 GB.
-**Data quality** (the admin page's kept copy, 1 am today): no test rows in clicks, events, time or answers. Clicks and events are all on
-study-hubs-2 since the move ([analytics-database](vault/reference/analytics-database.md)).
+**2026-12-10, afternoon (data read 3:45 to 5:30 pm Central, Thursday, after Review of Systems' Mock 2).** "Since" = the last audit,
+12-04 at 1 pm (its PR, #625, never merged: this one carries it). **No hub is live**: Review of Systems archived this afternoon
+(`archiveOn` 4 pm; Sam chose "Archive now, page later": its page stays in `hubs/review-of-systems/` until the boards hub reaches
+`main`, because the engine's page tests run on it; [the inbox](vault/tasks/inbox.md)). Its retrospective is below and its recap
+went on the dashboard at about 4:30 pm. **Sizes:** the database **277 MB** of the Free plan's 500 (274 at the last audit;
+`personal_answers` 76 MB, `xp_seen` 37, `activity_pings` 33, `answer_xp` 33, `xp_awards` 27); **the repo 2.52 GB** as GitHub counts
+it (unchanged); **the site 40 MB** of 1 GB. **Data quality:** `sh_data_quality()` stopped at the 5 s limit at 3:50 pm with the class
+quiet (the admin page's kept copy is from 12-04, nobody having opened it since), so it waits for the quiet hours; read by hand
+instead: no test rows in the week's answers or study time, answers until 7:58 am on mock day, check-ins still arriving. One stray
+row from 12-06's boards preview (BUG-210), a made-up visitor's first-visit badge, counted (exactly one) and taken out by
+`tools/data-fixes/2026-12-10-preview-adopt-row.sql` after this PR merges.
 
-**Review of Systems: the eve.** 73 people ever (69), 230 hours (189), 8 under 5 minutes, 19 on one day only, 45 on 3+ days, a median
-93 minutes each. Tuesday ended at 41 people and 1,738 minutes; **today to 9 pm, 44 people and 1,901 minutes**, 3 of them new. Since the
-last audit the bank had 1,048 minutes (26 people) and the notes 921 (29), then the cram sheet 105 (6), **the Cram Session video 99 (a
-few, from its release at 6:42 pm)**, High-yield points 63 (5), Home 35 (24) and the drill, weak spots and mock under 30 each (a few).
-**1,993 answers since, from 22 people, 70% right (first tries 63% of 1,432)**: half of today's 44 read without answering. **The
-bank-order lean kept easing:** Head & Neck, Dental Anatomy and Fundamentals I took 44% of the answers since (46% the time before, 70% over
-the weekend), and the four systems courses 20% (Cardio & Respiratory 217, MSK & GI 107, Renal 47, Heme & Endo 18). Fundamentals I and II
-led (472 and 299), and the courses lowest on first tries since were Neuroscience (48% of 60) and Renal (50% of 32).
-**The 731 Alternate review questions** (#608, live from 12:40 pm): by 9 pm **791 answers from a few people (7)**, 452 of the 731
-answered at least once, no item yet with more than 5 first tries; **59% of 571 first tries**, against 61% for the rest of the bank in
-the same hours. Retries were 80% right against 94% for the rest, from 3 or 4 people retrying within minutes; the items missed on retry
-were read (`cr-cardiac-75`, `f1-cells-132`, `f1-hyper-133`, `f1-tissues-71`, `ns-sens-71` and the rest): every key is right, most are
-two-statement and numbered items, which renumber their statements on a later try, and the batch has the same mix of formats as the
-rest of the bank. **The 34 picture questions** (#594): 44 of 50 first tries right, from 5 people. **The mock:** two were started today
-(2:50 pm and 8:07 pm) and none handed in by 9:30 pm (the second could still be running): still no score, and BUG-207's retest waits.
-**The eve boss** (the Midnight Plaque, up from 3 pm at 3,000 HP, Sam's call of 11-29): **623 of 3,000 HP from 15 people at 9:22 pm**,
-about 100 right answers an hour, so it will most likely still stand at midnight, with under 1,000 down. Read whether it settled the morning
-after. Mock 2's eve keeps 3,000 too (Sam, 12-03: "keep boss hp").
+**Mock 2's week** (12-04 to 12-10): after Mock 1 the hub went nearly quiet for two days (8 and 5 people), then 14, 17 and 16 a day
+from Sunday to Tuesday, **25 people and 1,730 minutes on the eve** (Mock 1's: 46 and 2,418) and 15 people for 261 minutes on mock
+morning before the 8:00 closing (Mock 1's: 22 and 576). **Nobody was in the hub during the closed window or after it**, and Ask
+Timmy's off and on jobs ran at 8:00 and noon (both now removed). **What the eve used:** the bank 816 minutes (8 people), **the
+Cram Session's written Study guide 738 (15)**, the cram sheet 220 (5), the notes 75 (5), the video 77 (a few). 573 answers on the
+eve from 7 people (Mock 1's eve: 2,022), first tries 57%. **The Midnight Plaque stood again**: 222 of 3,000 HP from 6 people (7%;
+Mock 1's eve 785 from 17), so it never paid out on this hub (Sam's call on its size for the next hub: [the inbox](vault/tasks/inbox.md)).
+**The new any-length mock** (12-09, idea #12): a couple of people started one, and one handed in the hub's only finished mock, 20
+questions on the eve (its answers saved within about 1.3 s); "Test me on these" wasn't used. The full 200-question mock was never
+handed in, so BUG-207's retest moves to the next hub with a long mock.
 
-**Did the last refresh work? Too soon:** 12-01 morning's fixes (live 9:24 am): `f2-virology-25` (report #88's stem) 2 of 3 first tries
-since, `da-posterior-02` 2 of 3 (3 of 10 before), `eb-ask-04` none. The afternoon's `hn-itf-09` never went live (#604 open): 0 of 2 first
-tries since, its retries 3 of 3. `hn-neck-10` 1 of 2, `et-ada-16` none. **The 52 keys fixed on 11-24 still hold:** since the last audit 50%
-of 20 first tries, against 52% of 23 for Head & Neck's other items and 66% of 820 for the rest of the bank's own items (retries 94%, 83%
-and 95%), from 6 people: level with their course.
+**Did the last refresh work? Can't tell, and won't:** 12-04's two why lines (`hn-skull-02`, `f2-autonomic-02`) never went live (its
+PR stayed open), and 12-02's (`f2-autonomic-19`'s stem, `hn-itf-09`'s why line) got 0 first tries since; the other items the audits
+named got 0 to 3. **Every hard item and every question-health flag was read once more** (Sam: no fixes, look for what there is to
+learn): the 29 of question health's 50 flags that no audit had named (among them `f1-adaptive-24`, mRNA vaccines and the genome;
+`f1-molbio-14`, the 2/3 carrier rule; `f1-enzhorm-24`, ΔG‡ and ΔG°′ swapped), and `em-airway-09`, new among the hardest (the
+cricoid swapped for the thyroid cartilage). Every key matches the notes, and every favorite wrong answer has its own why line. Most of
+them are statement items whose false half swaps one word, the standing lesson's trap.
 
-**Every hard item read** (12+ tries, and every item under 42% on 8+ first tries: 53 of them; question health's `qh_report` wasn't run, a
-few seconds of the class's database on a busy exam eve, and nobody rated a question since): every key matches the notes and standard
-references, and every favorite wrong answer has its own why line. **Read for the first time** (no earlier audit named them):
-`f1-adaptive-26` (secretory IgM in IgA deficiency, 5 of 12: 7 picked monomeric IgG), `f1-molbio-11` (the ribozyme against the
-synthetase), `f1-biomol-10` (epimers), `f1-cells-12`, `f2-bacteria-04` (staph's preformed toxin against Salmonella), `f1-innate-02`,
-`-13`, `-21`, `f1-hyper-07`, `-20`, `f1-enzhorm-10`, `-22`, `f2-virology-02` (hairy leukoplakia's EBV against HPV-16),
-`da-posterior-07` (Y, then H, then U), `hn-phx-05` and `hn-phx-13`: all fair and taught. **Fixed in this audit:** report #89's
-`f2-autonomic-19`, whose stem named "β2 receptors and a nonselective β-blocker" over four statements, one of them on a β1-selective
-blocker: now "Which statement about β2 receptors and β-blockers is true?" (wording only; no key, choice or id changed, so the class's
-picks stay right). The bank's other 21 "which statement about X and Y" stems were read: each statement fits its named topic. Still as
-the last audits left them: `hn-itf-15`, `f1-molbio-12`, `hn-face-11`, `hn-itf-05`, `em-airway-09`, `hn-oral-01`, `da-anterior-13`,
-`da-numbering-15`, the eleven re-keyed Head & Neck items the afternoon named and the rest of their lists.
+**Student voice:** no report, suggestion, survey answer or search since the last audit, and none open (22 reports on this hub ever,
+all resolved). **Mock 1's check-ins, 12 people** (two checked in twice; the latest counts): About right 4, Exam asked different things
+4, Hub was harder 3, one left it blank; went better than expected 3, about as expected 8, worse 1; readiness 2 to 5 (median 3); their
+median time in the hub 468 minutes, against the class's 100. The video and the Study guide were each rated by a few (3 to 5 of 5);
+most hadn't used them (the guide arrived the morning of Mock 1). What they asked: "more systems questions (from Dr. Herr's classes)"
+and shorter practice tests without feedback (idea #12, shipped the next day). **Mock 2: one check-in by 2 pm** (About right); the rest
+arrive over the next weeks. A late Perio final check-in (About right).
 
-**Student voice:** report #89 (12-02, 3:45 pm, `f2-autonomic-19`), fixed here and still open, its reply drafted in the PR; no
-suggestion. Check-ins: none since (Review of Systems' open at noon Thursday; Heme & Endo Exam 3 still 25, the Perio final 35). One
-survey answer (the redesign feedback), rating the hubs at the top and naming Learn and Flashcards, Follow along, High yield and Timmy's
-place. Searches: one with no result, "high yield review" (the hub's words are High yield and High-yield points; search reads the notes,
-not the hub's features).
-
-**Read next time:** Mock 1's check-ins against the mock's blueprint and the systems courses (from noon Dec 3,
-[inbox](vault/tasks/inbox.md)); whether the eve boss settled at midnight; the first mocks handed in and how their 200 answers arrived
-(BUG-207's retest); the shop's prices after Mock 1; the Alternate review questions' first tries by item once they have 8 or more;
-`hn-itf-09`'s and `f2-autonomic-19`'s first tries once live; `f2-virology-25`'s and `da-posterior-02`'s.
+**Read next time:** Mock 2's check-ins (the pop-up runs 60 days), `sh_data_quality()` in the quiet hours (1 to 5 am), the After merge
+run of this PR (the stray row's fix, Ask Timmy's site help), and the economy again once the next hub opens.
 
 **The game economy** (Sam's standing rule since 2026-11-18, [earn-rates-stay-enjoyable](vault/rules/earn-rates-stay-enjoyable.md);
-`tools/economy.sql` over 11-24 to 9:30 pm today, the days with today's rules since Learn's typed answers paid, v102; prices unchanged
-since 11-18; the wallet still pays study XP at 5 crowns per 10). **What changed:** nothing in the rules or the bands (Common 100-180,
-Uncommon 250-450, Rare 700-1,200, Epic 1,500-2,800, Legendary 4,000-8,000; 326 pieces). **Skews:** the eve of a mock, and the same heavy
-group earning (56 people, 150 study days, a median 64 minutes).
-- **Earning:** the median study day earned **about 600 crowns** (25th percentile 257, 75th 1,137, 90th 1,786) and 721 XP; per hour
-  **611 crowns and 741 XP** (592 and 729 at the last audit). The class's rhythm (E2, 28 days, 120 people): the median student has 7
-  study days in four weeks (the middle half 1 to 12).
-- **The ladder in median study days** (at 600; a heavy day of 1,137 in brackets): Common 0.2-0.3 (0.1-0.2), Uncommon 0.4-0.7 (0.2-0.4),
-  Rare 1.2-2.0 (0.6-1.1), Epic 2.5-4.7 (1.3-2.5), Legendary 6.6-13 (3.5-7.0); a whole collection 20-24 days. **Every band is still under
-  the yardstick at its low end** (Rare 2-4, Epic 5-10, Legendary 10-20); the cheapest Epic (1,500) at 2.5 days (2.6 at the last audit).
-- **Wallets** (the 56 who answered since 11-24): median **13,610 crowns** (10th percentile 882, 90th 36,190); 37 of 56 could buy the
-  priciest piece (8,000), 50 a Rare. **27% of what they earned has been spent** (25% at the last audit). **Today was the biggest day
-  for buying since 11-24: 23 purchases from 5 people, about 36,850 crowns**, among them the first pieces from the nine collections of
-  12-01 (a few bought outright, a few more from mystery boxes). Since 11-24: 99 purchases, about 118,900 crowns; the shop opened by 12
-  people and the place by 15. All time: 225 purchases from 25 people, about 296,400 crowns; 24 people have dressed their place.
-  **Signs seen: too fast, by the wallet test and at Epic's low end** (as at the last five audits), from the heavy group's long days;
-  **not hoarding** (27%), not "too slow", and **not "nothing to want"**: the new collections found buyers and spending rose.
-- **Ranks** (E6, the 56): 18 at the Handpiece's tier 5 (27,650-49,580 XP), 4 at tier 6, 14 at tier 4, 10 at tier 3, the rest lower; 48
-  of the 56 have moved up since the release.
-- **The leaderboards** (E7a, totals): 50 names. The rank board's top ten hold 42,760-61,630 XP (median 48,900) against everyone's
-  middle half 17,420-39,930 (median 23,690). **Study streaks:** 12 of the 50 keep 3+ days (6 at the last audit), 3 keep 7+. Arcade
-  boards with 5+ players: the same eight, all archived hubs'.
-- **Sam's call stands until after Mock 1** (2026-11-24, "prices are good for now", to be read again after it): #599 put the numbers to
-  Sam (the Epic floor from 1,500 to 2,000 crowns, 3.3 days at 600, moves the 26 of the 82 Epics priced under 2,000; or leave it). Nothing
-  new to ask before Mock 1 ([inbox](vault/tasks/inbox.md)).
+`tools/economy.sql` over 11-24 to today, the same rules and prices since; the week after Mock 1 was light, which pulls the median day
+down). **Earning:** the median study day **about 475 crowns** (25th percentile 211, 75th 1,044, 90th 1,684) and 621 XP; per hour 572
+crowns and 715 XP. The class's rhythm (E2, 28 days, 114 people): the median student 5 study days in four weeks (the middle half 2 to 9).
+**The ladder in median study days** (at 475; a heavy day of 1,044 in brackets): Common 0.2-0.4 (0.1-0.2), Uncommon 0.5-0.9 (0.2-0.4),
+Rare 1.5-2.5 (0.7-1.1), Epic 3.2-5.9 (1.4-2.7), Legendary 8.4-16.8 (3.8-7.7). The cheapest Epic is just over the "too fast" floor of 3
+days now, from the lighter median day, not a change. **Wallets** (the 58 who answered since 11-24): median **13,758 crowns** (10th
+percentile 1,011, 90th 37,972); 38 of 58 could buy the priciest piece (8,000), 52 a Rare; **28% of what was earned has been spent**.
+Since the last audit 40 purchases from a few people (about 32,900 crowns, mostly mystery boxes); since 11-24, 145 from 10 people; all
+time 271 from 25, and 24 people have dressed their place. **Signs: too fast by the wallet test** (eight audits running), **not
+hoarding**, not too slow. **Ranks** (E6): 7 at the Handpiece's tier 6, 15 at tier 5, 15 at tier 4, 11 at tier 3, the rest lower; 50
+of 58 moved up since the release. **The boards:** 50 names; the rank board's top ten hold 44,941-61,653 XP (median 51,632) against
+everyone's middle half 17,558-41,717; study streaks: 4 keep 3+ days, 2 keep 7+; arcade boards with 5+ players: the same eight, all
+archived hubs'. **Sam's price call** (after Mock 1) is still open, with no live hub to hurry it ([the inbox](vault/tasks/inbox.md)).
 
 **Older feature readings (kept for reference; the standing lessons carry what they mean):**
 - Heme & Endo (10-27 to 10-30): "Try it again" reached 63 of its 67 answerers (4,258 retries shown, 79% right); High likelihood order
@@ -233,9 +204,13 @@ group earning (56 people, 150 study days, a median 64 minutes).
   both from the day it arrives.
   **The extras each reach a minority**: across all hubs to 10-19, Listen 23 people ever, mind maps 36, the highlighter 12,
   MSK 4's interactive diagrams 18 of 71, the Timmy Time podcast 20 (a third of the MSK 4 eve crowd; a few heard it all; the Perio
-  final's, made four days out, 20 people and about 650 minutes, the most of any episode, three quarters of its time on exam morning). The widget's
+  final's, made four days out, 20 people and about 650 minutes, the most of any episode, three quarters of its time on exam morning). **A cram video
+  made for the eve is watched on the eve**: Review of Systems' Cram Session (65 minutes, Timmy narrating, live at 6:42 pm the evening
+  before Mock 1) had 11 people for 568 minutes, about 50 minutes each, a quarter of the eve's crowd; from 10 pm to the mock it took more
+  of the hub's time than the bank (431 minutes against 170), and its written Study guide 7 people for 210 minutes. It is watched once: on Mock 2's eve the video got 77 minutes and the Study guide 738 from 15 people. The widget's
   search panel is used least of all (8 searches from 10-01 to 11-04, across every hub), so don't wait on zero-result searches to find
-  missing content. **Both arcades together got 1.4-1.7% of hub time** (MSK 19 people, 3 h;
+  missing content. **A long mock wants a short one beside it**: Review of Systems' 200-question mock was opened by a few and never finished in its
+  three weeks; a 20-question mock was handed in the day after any length shipped. **Both arcades together got 1.4-1.7% of hub time** (MSK 19 people, 3 h;
   perio 30 people, 4 h), and the people who played most were heavy studiers anyway (top 5 arcade players: 31-61 arcade
   minutes each inside 191-631 total). Of 18 arcade games, the most-played had 9 people and 50 runs (MSK Sort Storm);
   only 3 people saved a score in the same game on two different days.
@@ -266,6 +241,10 @@ group earning (56 people, 150 study days, a median 64 minutes).
   **The lag closes by itself when there are days to spare**: PCD Implants' last four lectures went from 7-9 answerers each to 12-16 on
   day two (18% -> 35% of answers), while Home's new "Practiced least" row got no taps ("Where to next" got 2 in two days). Have every
   lecture in the bank from the start; the pointers matter most for a hub that opens 1-3 days out, or a lecture added last.
+  **In a hub of many courses the order decides what gets practiced** (Review of Systems' final reading): the first three courses
+  in its list took 54% of all first tries and the four systems courses 12%, for 29% of the mock's slots, and a check-in asked for
+  "more systems questions". Open such a bank shuffled across courses (or on "Not answered yet"), and list the heaviest-weighted
+  courses first.
   **Final reading, PCD Implants:** on the eve and exam day every lecture had 43-47 answerers (the last four 12-17 before) and the last
   four took the most answers; the quick start's least-practiced button reached 7 people, the row none. The class fixes the lag itself. **Steer
   through what people already tap**: the quick-start row and the bank's own filters (bank order, the lecture picker, "Not answered
@@ -325,7 +304,8 @@ group earning (56 people, 150 study days, a median 64 minutes).
   Occlusion's horizontal envelope had anterior at the top (true from above), Dr. Givan's slide has it at the bottom, and on exam
   day a student wrote that it was confusing because "he's more likely to ask questions from his version" (suggestion #11).
   Before a figure ships, put it next to the slide: same orientation, same sides, same numbering where possible, and say in the
-  caption which way it faces. Fix figures in their build source, never only in the built hub.
+  caption which way it faces. Fix figures in their build source, never only in the built hub. **Ask what a picture shows, not
+  only a letter's name**: Review of Systems' 34 lettered-figure questions were 88% right on first tries, the easiest in its bank.
 - **Dates live in two places; check both.** A hub's own `EXAM_DATE` / `SH_EXPORT.exams` and its dashboard `HUBS` entry
   must agree: the dashboard entry drives the auto-archive (10 pm on the last exam day) and check-ins. On 10-08 a PCD
   date fix moved MSK Exam 4's dashboard date a day early by mistake, which would have archived its card on exam eve
@@ -334,7 +314,8 @@ group earning (56 people, 150 study days, a median 64 minutes).
   2 on 10-02 and 1 on 10-03, with a cumulative final 7 weeks out. Nothing in these hubs pulls people back between exams
   (the Daily Drill reached 17-20 people per hub, 8 of them on 2+ days, all in exam week). A hub meant for steady use
   needs its own reason to return (a short daily set, new content announced, a goal per week), and should expect to be
-  measured by exam-week use regardless. **A cumulative final needs its own push on the old material**: Perio's final (about 15% from
+  measured by exam-week use regardless. **Two mocks a week apart are two exams**: Review of Systems had 46 people and 40 hours on Mock 1's eve, then
+  after the mock (8 am to noon) a few minutes that afternoon and 4 people for 16 minutes the next morning, with Mock 2 six days off. In the end Mock 1 took 77% of the hub's time and Mock 2 23% (its eve 25 people and 29 hours), and for the second the condensed Study guide got more time than the notes (1,064 minutes against 796): build for the first exam, and have the few-page review ready from the start, since the second is studied from it. **A cumulative final needs its own push on the old material**: Perio's final (about 15% from
   the midterm's S1-S4) got practice in proportion (S1-S4 19-27 tries per question, S5-S9 65-72), and seven weeks after the midterm
   S1-S4 had the lowest first tries (67-78% against 77-81%; S3, the risk tools and prognosis systems, the lowest). Put the old
   sessions' High likelihood items in the drill and the cram for the last three days, and say on Home how much of the exam they are.
@@ -356,7 +337,9 @@ group earning (56 people, 150 study days, a median 64 minutes).
   inside a true-sounding sentence is read as true by nearly everyone**: Heme & Endo Exam 3's `hi-2s-immunity` (the cellular arm
   "works through antibodies that mark invaders") was 1 of 29 on first tries, 27 picking "Both statements are true", and 28 of 29 right
   on the second try; the plain MCQ on the same fact, `hi-humoral`, 10 of 12. That tests reading, not the fact: make the swapped word
-  the subject of the statement, and keep the plain MCQ beside it.
+  the subject of the statement, and keep the plain MCQ beside it. The largest bank says the same (Review of Systems, 8,819 first
+  tries): two-statement 51%, numbered 56%, EXCEPT 55%, plain MCQ 63%, true/false 73%, and its hardest items were nearly all one
+  swapped word (`hn-itf-15`'s fossa 9%, `hn-skull-02`'s sinus direction 24%).
 
 - **A report that says the key contradicts the case moves accuracy more than an added sentence.** 10-13 evening: the two
   keys rewritten from reports went 47% -> 14/14 (`ce-isolation`) and 48% -> 70% (`ve-pbox-3`); of five explanations that
@@ -552,6 +535,94 @@ each one is usually a pattern, not a one-off, so fix the pattern across the bank
   item, put the rule in the stem beside it ("normally X, but he sometimes Y") and say in the explanation that the rule still stands.
 
 ## Hub retrospectives
+
+### Review of Systems (`review-of-systems`), Mock 1 2026-12-03 and Mock 2 2026-12-10 (Canvas, 8 am to noon), archived 2026-12-10 (written that afternoon)
+
+The first review hub: 14 courses for two 200-question mock boards (pass/fail on 55% over both), on the engine from the start, the
+first with course groups, no narration and no arcade. It opened 11-19 with 1,369 questions (drafted by 13 sessions; 52 keys one
+choice off until 11-24), took the professors' slides on 11-22, figures and 34 picture questions on 11-30, 731 **Alternate review
+questions** written from the class's practice sets on 12-02, Timmy's **Cram Session** video the evening before Mock 1 and its written
+**Study guide** that morning; the hub closed itself 8 am to noon on both mock mornings, and any-length mocks came on 12-09. 2,219
+questions at the end. **Data: 80 people, 324 h**; 22 came on one day only, 50 on 3+ days, 10 under 5 minutes, median **100 min**.
+**13,572 answers from 59 people** (median 58, 30 answered 50+, 42 on 2+ days), 71% right; **first tries 62% of 8,819, the lowest of
+any hub** (Heme & Endo Exam 3 67%). Recap on the dashboard since 12-10 (featured: `f1-adaptive-24`, vaccines). No audio to take off;
+the video and Study guide came out of `core.json` (the audio site drops the files two weeks later). Its page stays until the boards
+hub reaches `main` (Sam, 12-10: the engine's page tests run on it; [the inbox](vault/tasks/inbox.md)).
+
+**Two mocks, two exams, and the second got a quarter.** Mock 1 took **77% of all the time** (14,914 minutes over 15 days) and Mock 2
+23% (4,516 over 7). Mock 1 built like a final: 600-1,250 minutes a day from 11-23, about 2,000 from 11-29, **15 first visits on 11-30** (43 people), and
+the eve 46 people, 2,418 minutes, 2,022 answers. After it: 8 and 5 people for two days, 14-17 a day for three, and **Mock 2's eve 25
+people, 1,730 minutes, 573 answers**. Mock morning, midnight to 8: 18 people and 566 minutes, then 15 and 261. Nobody studied after
+either mock.
+
+| Section | Minutes | People | For Mock 1 | For Mock 2 |
+|---|---|---|---|---|
+| Question bank | 8,816 | 60 | 6,744 | 2,072 |
+| Lecture notes | 6,930 | 60 | 6,135 | 796 |
+| Cram Session's Study guide | 1,275 | 17 | 210 | **1,064** |
+| Cram Session video | 700 | 14 | 568 | 132 |
+| Cram sheet (and its page view) | 572 | 20 | 218 | 355 |
+| Home | 273 | 74 | 223 | 50 |
+| Daily drill | 268 | 10 | 257 | 11 |
+| Learn | 238 | 5 | 237 | 0 |
+| High-yield points | 197 | 19 | 187 | 10 |
+| Weak spots, misses, flashcards | 84 | a few | 83 | 0 |
+| Mock exam | 34 | 4 | 13 | 21 |
+
+**For the second mock the condensed guide replaced the notes** (1,064 minutes against 796), and the video was watched once (568 of
+its 700 minutes on Mock 1's eve). What people tapped (all run): High yield on the bank 26 people, the one-page sheets 26, random order
+22, reading levels As taught 21, High yield 21, Plain English 13, a course's **Only** button 19, **Alternate review questions** 19,
+"Try it again" shown to 47 (90% right on the retry), Ask Timmy 15 people (21 chats, 62 questions, 59 answered, 2 "not covered", $5.17
+in all, reading one course at a time), Learn 12, Listen in the device's voice 11, the drill 10. **The 200-question mock was never
+handed in** (a few opened it); the one finished mock was a 20-question one on Mock 2's eve, the day the any-length mock shipped. The
+Midnight Plaque (3,000 HP) stood both eves: 785 down from 17 people, then 222 from 6.
+
+| By course (mock slots of 200) | First tries | Number | Retries |
+|---|---|---|---|
+| Neuroscience (14) | **52%** | 200 | 91% |
+| Head & Neck Anatomy (18) | 56% | 1,670 | 87% |
+| MSK & GI (14) | 56% | 211 | 93% |
+| Cardio & Respiratory (16) | 57% | 484 | 83% |
+| Fundamentals I (18) | 58% | 1,824 | 87% |
+| Renal (12) | 59% | 243 | 95% |
+| Evidence-Based Dentistry (10) | 60% | 284 | 84% |
+| Fundamentals II (18) | 61% | 970 | 92% |
+| Dental Anatomy & Occlusion (16) | 67% | 1,243 | 91% |
+| Heme & Endo (16) | 68% | 145 | 95% |
+| Oral Microbiology (14) | 72% | 526 | 96% |
+| Radiology (14) | 73% | 332 | 96% |
+| Emergencies in the Dental Clinic (10) | 75% | 434 | 91% |
+| Ethics & Professionalism (10) | 78% | 253 | 92% |
+
+**Practice followed the list, not the mock**: the first three courses in the hub's order (Head & Neck, Dental Anatomy, Fundamentals I)
+took **54% of all first tries**, the four systems courses (Cardio & Respiratory, Renal, Heme & Endo, MSK & GI) **12%, for 29% of the
+mock's slots**, and among the lowest scores, and one Mock 1 check-in asked for "more systems questions (from Dr. Herr's classes)".
+By format (first tries): **two-statement 51%** (790), EXCEPT 55%, numbered 56%, "which statement" 60%, plain MCQ 63%, true/false 73%,
+and **the picture questions 88%** (73), the easiest in the bank. The Alternate review questions matched the rest (61% against 62%), and
+High likelihood items were no easier (62% both). **Hardest:** `hn-itf-15` (9% of 11 first tries; "True" 91%: the crest's fossa
+swapped), `hn-skull-02` (24% of 29; the petrosal sinuses' direction swapped), `da-anterior-13`, `hn-oral-01`, `hn-phx-03` (8% of 12),
+`f1-adaptive-24` (a third picked the mRNA that "joins the genome"), `em-airway-09` (the membrane under the cricoid instead of above
+it), `da-numbering-15`, `f1-adaptive-26`. Every key was read against the notes, again: all right, every favorite wrong answer answered
+in its why line. Nearly all are statement items with one swapped word.
+
+**Reports:** 22, all resolved: 10 in one day from the 52 shifted keys (11-24), then #87 (an EXCEPT over "unethical"), #88 and #89
+("which statement" stems that named two topics). Searches: 6 in the whole run, one ("isoelectric") only in a notes table, which
+search doesn't read. **Check-ins:** Mock 1, 12 people: About right 4, Exam asked different things 4, Hub was harder 3, one blank;
+went better than expected 3, as expected 8, worse 1; readiness median 3 of 5; their median time in the hub 468
+minutes, against the class's 100. "Hard to tell what will be on it" and "more systems questions"; one asked for short practice
+tests without feedback (shipped the next day). Mock 2: one by 2 pm on mock day (About right); the rest go into the next audit.
+
+What changes because of it: (1) **two exams a week apart are two hubs' worth of studying, and the second gets a quarter**: build for
+the first, and have the condensed review (a Study guide of a few pages) ready from day one, since it is what the second exam was
+studied from; (2) **in a hub of many courses, the bank's order decides what gets practiced**: open it shuffled across courses (or on
+"Not answered yet"), and put the courses the exam weighs most, here the systems, where people start; the lean showed in every audit
+and the check-ins pointed the same way; (3) **statement items with one swapped word are where the misses are** (two-statement 51% on
+first tries, numbered 56%), the standing lesson in its largest bank: keep the plain MCQ beside each; (4) **lettered-figure questions
+that ask a part's name were too easy to teach much** (88%): ask what the finding means; (5) **a long mock wants a short one beside it
+from the start**: no one finished 200 questions, and the 20-question one was used the day it existed; (6) **a 3,000-HP eve boss needs
+a busy eve**: size it to the crowd expected (the inbox); (7) **a cram video is an eve tool, watched once**; its written guide is reread;
+(8) **a bank drafted by many sessions needs its keys read before it ships** (already a standing lesson, from this hub). Cleanup: archived
+by `archiveOn` (4 pm), out of `sw.js`'s `HUBS`, Ask Timmy's mock-day jobs removed; the page waits for the boards hub (the inbox).
 
 ### Heme & Endo Exam 3 (`heme-endo-exam3`), exam 2026-11-20 (8:00-9:30 am, the morning after the Perio final), archived 2026-11-20 (written that morning)
 
