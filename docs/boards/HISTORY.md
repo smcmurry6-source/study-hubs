@@ -3,6 +3,17 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-11 (#641, T-21 part B, infect):** infect is `taught` and complete at its 36: 27 standalone, 9 in 3 cases of
+3, cog 4/21/11 (level 3 30.6%, level 1 11.1%), 5 negatives (13.9%), key positions 10/7/9/9; no item dropped. Six helper
+agents drafted (one per case, three for the standalones; `verify/infect-r1/drafter-notes.md`). Stage 4 (two readers on the
+25 high-risk items): 32 pass, 4 fix, every key held; three upheld (0105 leak, converging options and a wrong sentence; 0126 a
+second defensible option; 0136 plainly false distractors) and fixed by one fixer agent; 0111's flag was a batch-rendering
+artifact. Stage 4b: round 2 passed all three; 0105's explanation got one more correction (CDC's conservative approach is
+required for non-steam methods, optional for steam) and round 3 passed it. Later case stems that move the story on were
+flagged three times and not upheld: the Cases set locks each answer ("You can't come back to it"). `main` was merged in
+(Review of Systems archived 2026-12-10; the smoke test follows the live hubs). The session took about 35 minutes with
+no usage stop: the drafts, the checks and the fixes all went through agents, and the main context stayed small.
+
 **Done 2026-12-10 (#638, T-21 part A, infect):** infect is in `config.UNITS` as `preview` after anes, with
 `src/boards/units/infect/`: `unit.js` (U17), Core notes (3,204 words) and Deep dive (6,762), eleven sections
 (`infect-chain`, `-hands-ppe`, `-processing`, `-monitoring`, `-surfaces`, `-waterlines`, `-exposure`, `-vaccination`,

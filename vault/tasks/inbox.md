@@ -10,8 +10,16 @@ this folder (deleting the line: the note carries it) or just does it, if it's sm
 (`- [x] ... (#123)`); ticked lines are cleared the next time someone goes through the inbox. Anything left to do from a chat
 lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the-vault.md)). See [README](README.md).
 
-- [ ] **Take Ask Timmy's mock jobs off after Mock 2** (any day from Fri Dec 11; 2026-12-03, `migration_v109.sql`): `select cron.unschedule('sh-timmy-mock-off'); select cron.unschedule('sh-timmy-mock-on');` through the connector, then check `select enabled from timmy_config` is true. Both do nothing after Dec 10 anyway (each checks the date), so this is tidying. The hub's `SH_HUB.closed` rows can stay or go with it ([hub note](../hubs/review-of-systems.md)).
-- [ ] **The Cram Session video's diagram slides name only the letters Timmy talks through** (2026-12-03, Sam's call): the Study guide lists every letter since 2026-12-03 (`fullKey()` in `tools/cram-video/sheet.mjs`), but the video's slides for nine of the hub's figures (Head & Neck's four, tooth numbering, Radiology's four) still leave some letters unexplained. If Sam wants the video to match, the slide could show the rest of the key dimmed while Timmy names his, and the hn, da and rd chapters be rendered and published again (`tools/cram-video/README.md`).
+- [x] **Mark idea board #12 Shipped once the shorter mocks merge** (#636: Sam, "Merge when ready and mark the idea shipped on the idea board"; set Shipped through `admin_set_idea` right after the merge) (2026-12-09, Sam's call, the idea's PR): the admin page,
+  Idea board, #12 "Could we get practice tests with fewer questions", status Shipped with a line such as "The mock can be any
+  length now, or made from your filters: Test me on these in the Question Bank". That pays its author 500 XP and tells its
+  up-voters (`admin_set_idea`). This session's database connector was refused, so nothing was set.
+- [ ] **Perfect Mock on a 20-question mock: Sam's call** (2026-12-09, the shorter mocks): Perfect Mock (750 XP, once a hub)
+  pays for 20+ questions all right with none left out (`sh_session_finish`), so a 20-question mock can win it now, where Review
+  of Systems' only mock was 200. Keep it (the trophy says "20+" too), or ask for 50+: one number in `sh_session_finish` and
+  the trophies' words in `widget/ranks.js` and the About page, in a migration of its own.
+- [x] **Take Ask Timmy's mock jobs off after Mock 2** (done 2026-12-10 at about 4:40 pm Central, the lessons audit: both unscheduled through the connector, `timmy_config.enabled` true; the hub's `SH_HUB.closed` rows stay, past and harmless) (any day from Fri Dec 11; 2026-12-03, `migration_v109.sql`): `select cron.unschedule('sh-timmy-mock-off'); select cron.unschedule('sh-timmy-mock-on');` through the connector, then check `select enabled from timmy_config` is true. Both do nothing after Dec 10 anyway (each checks the date), so this is tidying. The hub's `SH_HUB.closed` rows can stay or go with it ([hub note](../hubs/review-of-systems.md)).
+- [x] ~~**The Cram Session video's diagram slides name only the letters Timmy talks through**~~ (dropped 2026-12-10, the lessons audit: the video came off with the archiving; Review of Systems archived after Mock 2, and Sam, 2026-12-10: "no need to fix anything in review of systems") (2026-12-03, Sam's call): the Study guide lists every letter since 2026-12-03 (`fullKey()` in `tools/cram-video/sheet.mjs`), but the video's slides for nine of the hub's figures (Head & Neck's four, tooth numbering, Radiology's four) still leave some letters unexplained. If Sam wants the video to match, the slide could show the rest of the key dimmed while Timmy names his, and the hn, da and rd chapters be rendered and published again (`tools/cram-video/README.md`).
 - [ ] **The Inbox's hub names are out of date** (2026-12-01, found building the new-idea notice): `HUB_NAME` in
   `widget/replies.js` still lists the hubs of September (MSK Exam 3, Perio, GI...), so a reply to a report, a notice for a
   hub or an idea's status note from Review of Systems is labeled `review-of-systems`. Use the page's own names instead (on
@@ -23,18 +31,23 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   `select count(*) mocks, round(avg(n)) answers, percentile_cont(0.5) within group (order by spread) median_s, max(spread) max_s from (select x.session_id, count(*) n, extract(epoch from max(a.answered_at) - min(a.answered_at)) spread from answer_xp x join personal_answers a on a.id = x.answer_id where x.ctx = 'mock' and x.session_id is not null and a.answered_at > '2026-12-01' group by 1 having count(*) >= 100) s`.
   Before the fix the 31 mocks of 40 to 89 answers took a median of 1.2 to 2.1 s (3 s at most). A spread of minutes means
   retries: look for `record_answer_v2` statement timeouts in the Postgres logs that evening, and say so in the bug log's row.
+  **Still none on 12-04** (the lessons audit): the two mocks started on Mock 1's eve were never handed in and sent no answers, and
+  nobody has handed one in since 11-20; read it after Mock 2's week, or on the next hub with a mock.
+  **Still no 200-question mock by the archiving** (2026-12-10, the lessons audit): one mock was handed in, a 20-question one on
+  Mock 2's eve (the any-length option of 12-09), its 20 answers saved within about 1.3 s; the full mock was opened by a few people
+  and never finished. So the retest waits for **the next hub with a long mock** (the boards hub's), with the same query.
 - [ ] **Timmy's place, after the quicker Customize** (2026-11-25): the design system page's customizer mock
   (`tools/preview/design/design.js`) still shows the old dock and drawer; a home, scene or yard pick still draws the whole
   stage once after the tap's frame (the kit could swap the one piece, as an outfit swaps only Timmy:
   [motion-cost](../reference/motion-cost.md)); the launch trailer's place shot (`tools/trailer/shots.mjs`) taps the new tabs
   but hasn't been recorded again to check it.
-- [ ] **Review of Systems' narration, when Sam asks** (2026-11-26, Sam: "we can handle the review of systems recordings later"):
+- [x] ~~**Review of Systems' narration, when Sam asks**~~ (dropped 2026-12-10, the lessons audit: Review of Systems archived 2026-12-10, and an archived hub's audio comes off the site ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md))) (2026-11-26, Sam: "we can handle the review of systems recordings later"):
   the hub has no recordings (`"audio": "off"`), and none can go in this repo ([no-narration-in-the-repo](../rules/no-narration-in-the-repo.md)).
   **The audio site is built** (2026-12-01: `smcmurry6-source/study-hubs-audio`, [publish-recordings](../how-to/publish-recordings.md)),
   so when Sam asks it is only the recording: take `"audio": "off"` out, record the levels Sam picks (the recommendation:
   Plain English and High yield, which High yield's build keeps in step with the notes) and publish them with
   `node tools/audio/push.mjs review-of-systems --wait`. Not before Sam says so ([decisions](../decisions.md)).
-- [ ] **Review of Systems: Sam's calls from the full read of the bank** (2026-11-24, every question vetted). **Changed from
+- [x] ~~**Review of Systems: Sam's calls from the full read of the bank**~~ (dropped 2026-12-10, the lessons audit: Review of Systems archived after Mock 2, and Sam, 2026-12-10: "no need to fix anything in review of systems") (2026-11-24, every question vetted). **Changed from
   current references, say if the course's own wording should come back:** choking is back blows and abdominal thrusts (AHA
   2025; the lecture: abdominal thrusts); the do-not-use list is µg and q.o.d. (the notes had mcg and q.a.d.); `om-caries-15`
   now tests that the caries and periodontal floras antagonize each other (it taught that the two diseases are inversely
@@ -58,18 +71,18 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   first, so #584 ticked its part in the note (`2026-11-27-site-evaluation.md`, section 2) itself. Still open there, as
   boxes of that note: `rd-geometry-02` and `rd-anatomy-08` (Radiology), `rd-biosafety-08` and `om-caries-08` against
   current guidance (those four done in #592), and one human spot-check per guide-sourced course.
-- [ ] **Review of Systems: Ethics and Evidence-Based Dentistry are the thinnest courses for their mock weight now**
+- [x] ~~**Review of Systems: Ethics and Evidence-Based Dentistry are the thinnest courses for their mock weight now**~~ (dropped 2026-12-10, the lessons audit: Review of Systems archived after Mock 2, and Sam, 2026-12-10: "no need to fix anything in review of systems")
   (2026-11-30, #592): 36 questions each for 10 mock slots (3.6 a slot), against about 5 to 13 for the other courses since
   Oral Micro and Radiology went to 85 and 84 (about 6). Bring each to about 60, as the site evaluation's "Depth follows
   what sources there were" box asked for Oral Micro and Radiology ([the note](2026-11-27-site-evaluation.md)), with
   build-a-hub's key read before it ships. **Evidence-Based Dentistry is at 66 since 2026-12-02** (30 Alternate review
   questions, [#608](https://github.com/smcmurry6-source/study-hubs/pull/608)), so only Ethics (36) is left: the practice session's sets had no ethics items.
-- [ ] **Review of Systems: Ask Timmy's course prompt is near its limit** (2026-12-02, the Alternate review questions,
+- [x] ~~**Review of Systems: Ask Timmy's course prompt is near its limit**~~ (dropped 2026-12-10, the lessons audit: Review of Systems archived 2026-12-10, so Timmy no longer reads it; the boards hub gets its own check) (2026-12-02, the Alternate review questions,
   [#608](https://github.com/smcmurry6-source/study-hubs/pull/608)): the biggest course's prompt is about 93,000 tokens, against the 95,000 `tools/timmy/test.mjs` allows
   ([ask-timmy](../reference/ask-timmy.md)). Before adding more to a big course (Fundamentals II, Cardio & Respiratory),
   look at what the course prompt carries (the 311 "From the alternate review questions" notes lines are in it) or how
   it is cut.
-- [ ] **Review of Systems: five Radiology items follow a classmate's practice test closely. Sam's call** (2026-11-30, found
+- [x] ~~**Review of Systems: five Radiology items follow a classmate's practice test closely. Sam's call**~~ (dropped 2026-12-10, the lessons audit: Review of Systems archived after Mock 2, and Sam, 2026-12-10: "no need to fix anything in review of systems" (no rule was broken: a classmate's study material, not a graded quiz)) (2026-11-30, found
   drafting #592): `rd-physics-05`, `-06`, `-07`, `-12` and `rd-biosafety-07`, written when the hub was built, are close to
   items in a classmate's practice test in Sam's Drive. It is a classmate's study material, not a graded quiz, so no rule is
   broken, but the hub's sources are meant to give topics, not items. Reword them in new wording (ids and keys kept), or
@@ -82,19 +95,19 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   dentalcare's panoramic course (CE589) and Peretz 2012 (PMC3296161) say the reverse (chin down: the condyles high or off the
   top; chin up: off the sides). `rdPano` and `rd-anatomy-57`/`-58` follow the notes, by the rule. If Sam says the sources are
   right: the notes' table rows, the two questions' explanations and why-lines, `rdPano`'s condyles and its key, in one PR.
-- [ ] **Review of Systems: where a source differs from the notes, Sam's call** (2026-12-01, moved here from the condyle
+- [x] ~~**Review of Systems: where a source differs from the notes, Sam's call**~~ (dropped 2026-12-10, the lessons audit: Review of Systems archived after Mock 2, and Sam, 2026-12-10: "no need to fix anything in review of systems") (2026-12-01, moved here from the condyle
   signs' line when that was done, 2026-12-02): left as the notes have them unless Sam says otherwise: dilaceration as
   "about 90° or more" (sources: any sharp bend, often 20° or more); the nerve to the mylohyoid "just before" the foramen (a
   review: 13-15 mm above it); the mental foramen "below the second premolar" in the face key (Gray's: between the premolars,
   which the radiology notes also say); the auriculotemporal's territory.
-- [ ] **Review of Systems' figures, after the first set** (2026-12-01, the figures PR): the figures show only under a lecture's
+- [x] ~~**Review of Systems' figures, after the first set**~~ (dropped 2026-12-10, the lessons audit: Review of Systems archived after Mock 2, and Sam, 2026-12-10: "no need to fix anything in review of systems") (2026-12-01, the figures PR): the figures show only under a lecture's
   notes (`figByLec`); none sits inline next to its paragraph yet (`FIG_PLACE`, `PLACE` in
   `tools/figures/review-of-systems/index.mjs`). Each figure has about two picture questions; more could use the same
   drawings (each has three to eight lettered parts). ~~The anomalies figure's molar pulps are thin.~~ (widened with the
   refinement, #601) The Y line of Ennis and
   paralleling against bisecting aren't drawn. The figures aren't anima figures, so the engine's Zoom button doesn't
   reach them: the three molar relationships are small at 390 px.
-- [ ] **Review of Systems' figures: two calls for Sam after the redraw** (2026-12-01, #601; Sam on the redrawn neck: "Looks
+- [x] ~~**Review of Systems' figures: two calls for Sam after the redraw**~~ (dropped 2026-12-10, the lessons audit: Review of Systems archived after Mock 2, and Sam, 2026-12-10: "no need to fix anything in review of systems") (2026-12-01, #601; Sam on the redrawn neck: "Looks
   better"). ~~(1) The same redraw for looks for the rest (the tongue, the face's nerve map, V3, the films and the teeth).~~
   (done 2026-12-02, Sam: "Give the other figures the same treatment"; #606) (2) Whether the cranial base shows its nerves above a question's stem too: today `rsf-contents` hides
   them there, because counting nerves at G and H answers hn-skull-52 and -53, so showing them means rewriting those two.
@@ -144,7 +157,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [ ] **What is left of the shop's opening** (2026-11-24, a lead): on a slowed phone the dialog's opening restyles the page
   behind (about 160 ms, the modal makes it inert) and the first draw of about 25 pieces takes about 770 ms, then its paint
   about 300 ms. If a real phone still feels slow, draw the shelves below the first screen as they come near it.
-- [ ] **Read how the first Midnight Plaque went, the morning of Dec 3** (2026-11-22, idea board #4): `select * from
+- [x] **Read how the first Midnight Plaque went, the morning of Dec 3** (read 2026-12-04, the lessons audit: it stood at midnight with 785 of its 3,000 HP down, 26%, from 17 people, and paid nothing; `sh-eve-boss` ran 66 times that night, none failed, the longest 0.07 s; Sam had already kept 3,000 for Dec 9, 12-03, so nothing to change) (2026-11-22, idea board #4): `select * from
   eve_bosses where day = '2026-12-02'` (fell or not, when, how many people, what it paid), and the pg_cron runs of
   `sh-eve-boss` that night (any over a second, any failed). If it fell before 6 pm (from 3 pm, the past eves' middle one would have fallen about 8 pm) or got away with over a quarter left,
   tell Sam and suggest a new HP for Dec 9 (`eveBoss: <hp>` on mock2 in `hubs.js`, which the After merge step writes before
@@ -232,11 +245,14 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [x] **A key read before any drafted bank ships: Sam's call** (done in #552: Sam, "adding the answer key step is good"; the step is in build-a-hub's Check) (2026-11-24, the lessons audit that found 52 shifted keys in Review of Systems): add a step to [build-a-hub](../how-to/build-a-hub.md) (and the drafting brief for a lecture added later): before the PR, one agent per course of about 200 questions reads every key against its explanation and why lines and lists the ones that disagree (2 to 4 minutes a course; the brief this audit used is in its PR). Proposed in the PR's "For Sam"; write it in once Sam says yes.
 - [x] **Review of Systems: two facts to check against the slides** (fixed in #552 from standard references: Sam, "fix 5") (2026-11-24, the audit's key read; not changed, both may be how the course teaches it): Gold's agar is "MS + 15% sucrose + bacitracin" in `om-viral-01` and the Oral Microbiology notes, where Gold, Jordan and van Houte's recipe (MSB) has 20%; and `f1-innate-12` keys "B cells complete their development in the bone marrow" as true while `f1-hyper-10`'s explanation says naive B cells finish maturing in the spleen and lymph nodes. If a slide settles either, change the question, its why lines and the notes together.
 - [x] **Review of Systems: a notice to the class about the 52 fixed keys? Sam's call** (2026-11-24, #552; sent 2026-11-24 at 20:13 UTC as notice #8, Sam: "You can send the notice"; #555). Draft in #552's description ("Head & Neck in the Review of Systems hub had 51 answer keys that were one choice off ..."); send with `insert into site_notices (hub, title, message)` or the admin page's Inbox → "Tell everyone" only on Sam's yes ([reply-to-reports](../how-to/reply-to-reports.md)).
-- [ ] **Review of Systems: weigh the mock by what Mock 1 asked** (2026-11-19, the hub's build): the hub's 200-question mock
+- [x] ~~**Review of Systems: weigh the mock by what Mock 1 asked**~~ (dropped 2026-12-10, the lessons audit: Mock 2 is over; one of Mock 1's 12 check-ins asked for "more systems questions", in `LESSONS.md`'s retrospective for the next review hub) (2026-11-19, the hub's build): the hub's 200-question mock
   spreads its questions by the size of each course (`core.json` `mock.blueprint`), a guess: the course announced no counts.
   After Mock 1 (Thu Dec 3, noon), read its exam check-ins (which courses felt heavy, what surprised people) and, before Mock 2
   (Dec 10), move the blueprint toward that, and add High likelihood topics for what the check-ins say came up
-  ([hub note](../hubs/review-of-systems.md)).
+  ([hub note](../hubs/review-of-systems.md)). **Read 12-04** (the lessons audit): Mock 1's first check-ins are too few (4, from 3 people)
+  and name no course or topic (Sam left out a "which courses had more questions" step on 12-03), so there is nothing to move the
+  blueprint toward. **Sam's call:** if Sam saw roughly how Mock 1's 200 questions split by course, say so and the blueprint moves before
+  Dec 10; otherwise it stays the hub's guess.
 - [x] **Review of Systems: report #87's reply, once `et-ada-16`'s fix is live** (sent 2026-11-29 at 00:34 UTC, after #579's After merge run passed, Sam: "Merge and send replies"; the follow-up PR) (2026-11-28, #579; Sam, 2026-11-24:
   replies go once the fix is on the site). Draft, Sam picks the wording: "Thanks for flagging this. It was an EXCEPT question, so the
   answer was the one ethical choice, and the wording made that easy to miss. It now says 'each of the following is unethical EXCEPT
@@ -261,11 +277,14 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   joined with " · ") as a Notes entry, with the jump's selector to match, and give the notes' tables the same Cover button.
   Shared code: check the slowed phone's blocking time (Review of Systems' search index is most of it) and that "Open this in the
   notes" still lands on the right passage.
-- [ ] **Review of Systems: a plain question on the infratemporal crest** (2026-12-01, the lessons audit): `hn-itf-15`, a true/false
+- [x] ~~**Review of Systems: a plain question on the infratemporal crest, and one on the petrosal sinuses**~~ (dropped 2026-12-10, the lessons audit: Review of Systems archived after Mock 2, and Sam, 2026-12-10: "no need to fix anything in review of systems") (2026-12-01, the lessons audit; the sinuses added 2026-12-04): `hn-itf-15`, a true/false
   whose false word is "pterygopalatine" (the crest divides the temporal and infratemporal fossae), was 1 of 9 on first tries, the
   one-word-swap trap (`LESSONS.md`, "A false half that swaps one word"); the bank has no plain item on the crest beside it. Write
   one in `hn-itf` (a new id, the key read of [build-a-hub](../how-to/build-a-hub.md)), or leave it: the item is fair and taught.
-- [ ] **The lessons audit after Review of Systems' Mock 1** (2026-11-26, the lessons audit): read the shop's prices again (Sam,
+  The same for `hn-skull-02` (12-04): a two-statement item whose false half sends the petrosal sinuses into the cavernous sinus, the
+  direction swapped, 24% of 29 first tries with "Both statements are true" at 48% (its why lines say the direction plainly since 12-04);
+  the bank has no plain question on which way they run (`hn-skull`). Sam's call: write the two, or leave them.
+- [x] **The lessons audit after Review of Systems' Mock 1** (done 2026-12-04, the lessons audit: the prices read again, the next line; nobody handed in the hub's mock; too few first tries since on the fixed items, which move to `LESSONS.md`'s "Read next time") (2026-11-26, the lessons audit): read the shop's prices again (Sam,
   2026-11-24: "prices are good for now", to be read after Mock 1; Thanksgiving week's long days put the cheapest Epic at 2.8
   median study days on 11-26 and 2.4 on 11-28, under the yardstick's 3, at the same crowns an hour), the course spread (a week out,
   81% of the answers were in the first three of the 14 courses; 70% on 11-28, and the four systems courses under 3%), whether anyone
@@ -275,6 +294,33 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   70% of those since 11-29 (19 new people), still no mock taken, `hn-neck-10` 3 of 11 first tries since its fix and `et-ada-16` one;
   also read `f2-virology-25`'s first tries (its stem reworded on 12-01, report #88). That afternoon: the cheapest Epic 2.6 median study days, the first three courses 46% of the answers since the morning (a few people reached Cardio & Respiratory and Oral Micro), still no mock, and `hn-itf-09`'s why line fixed (read its retries too). On the eve (12-02, 9:30 pm): the cheapest Epic 2.5 median study days, the biggest day for buying since 11-24 (23 purchases, the nine new collections' first buyers), the first three courses 44% of the answers since, the 731 Alternate review questions 59% on first tries from a few people, two mocks started and none handed in yet, the eve boss at 623 of 3,000 HP from 15 people at 9:22 pm, and `f2-autonomic-19`'s stem fixed (report #89: read its first tries). The numbers
   are in `LESSONS.md`'s Live signals; totals only ([learner-data-privacy](../rules/learner-data-privacy.md)).
+- [ ] **The shop's prices after Mock 1. Sam's call** (2026-12-04, the lessons audit; Sam, 2026-11-24: "prices are good for now", to be
+  read again after Mock 1): over 11-24 to 12-04 the median study day earned about 530 crowns, the cheapest Epic (1,500) is 2.8 median
+  study days (the yardstick's floor for "too fast" is 3), and 38 of the 58 people studying could buy the priciest piece (8,000), the
+  wallet test's "too fast" (as at the last six audits); 27% of what was earned has been spent, so not hoarding
+  ([earn-rates-stay-enjoyable](../rules/earn-rates-stay-enjoyable.md), `LESSONS.md`'s Live signals). Numbers to pick from: (a) leave it
+  (Review of Systems, the only live hub, archives on Dec 10, so the next hubs can start under whatever is picked); (b) the Epic floor from 1,500 to 2,000 crowns (moves 26 of the
+  82 Epics; the cheapest at 3.8 days); (c) something for the wallets that can buy anything: a few pieces over 8,000 (10,000 is about 19
+  median study days, inside the Legendary band's 10-20), which needs the Legendary band's check in the database moved (a migration).
+  A rate is never lowered on crowns already earned. Once Sam picks: a migration or `admin_upsert_shop_item`, in its own PR.
+  **Read again 2026-12-10** (the lessons audit, after Mock 2, the same window): the median study day 475 crowns (lighter days since
+  Mock 1), so the cheapest Epic is 3.2 median days, just over the floor; 38 of 58 can still buy the priciest piece and the median
+  wallet is 13,758 (the wallet test's "too fast", now at eight audits); 28% spent. No hub is live until the next one opens, so
+  nothing is lost by deciding before that hub; (a) to (c) stand.
+- [ ] **When the boards hub reaches `main`: take Review of Systems' page down** (2026-12-10, Sam: "Archive now, page later", the
+  lessons audit): Review of Systems archived on 2026-12-10 (`archiveOn` in `hubs.js`), but its page and content stay in
+  `hubs/review-of-systems/` because it is the last hub on the engine on `main`, and the engine's page tests run on it
+  (`tools/ci/smoke.js`'s engine checks, `tools/ci/quiet.js`, `tools/ci/card.js`, `tools/release/admin-ui.js`, `xp.js`'s page
+  parts, the preview, Ask Timmy's tests). In the launch PR (or right after it): move each of those onto the boards hub, then
+  delete `hubs/review-of-systems/` (git keeps it), drop its figure build from "Check hubs" (`tools/figures/review-of-systems/build.mjs
+  --check`) and its a11y baselines and perf budget rows, as #503 did for Heme & Endo Exam 3. The After merge workflow records
+  the day in `hubs_down` and deletes its "Good question?" thumbs by itself. **Also take `boards` out of `soon` in `hubs.js`**
+  (the dashboard's "Coming soon" tab, 2026-12-10: it hides itself once a hub called `boards` is live, but the entry should go).
+- [ ] **The Midnight Plaque's HP from the eve's expected crowd. Sam's call** (2026-12-10, the lessons audit): at 3,000 HP it stood
+  both nights it ran, 785 down from 17 people on Mock 1's eve (26%) and 222 from 6 on Mock 2's (7%), so it never paid. A class's
+  eve lands about 45 right answers a person who hits it (Mock 1's: 785 from 17); HP of about 40 a person expected (for 20 people,
+  800; for 60, 2,400) would make it fall on a busy eve and stand on a quiet one. Set per exam with `eveBoss` in `hubs.js` (no
+  migration), or a rule for the next hub. Leave it at 3,000, or pick a number per eve.
 - [x] **The Midnight Plaque's HP for Mock 2's eve (Wed Dec 9). Sam's call** (#611: Sam, 2026-12-03, "keep boss hp": it stays 3,000, nothing to change; [decisions](../decisions.md)) (2026-12-02, the lessons audit): on Mock 1's eve it had 623 of its 3,000 HP from 15 people by 9:22 pm, about 100 right answers an hour from 3 pm, so it most likely stood at midnight (Sam kept 3,000 on 11-29, before any eve had run: [decisions](../decisions.md)). Read how it ended the morning after (`eve_bosses`, `settled_at`, `paid`). If Sam wants it to fall near midnight, the eve's pace says about 900 HP; 1,200 to 1,500 would need a busier eve than the first. It is `eveBoss` on `mock2` in `hubs.js` (the default stays 3,000). Leave it as it is unless Sam picks a number.
 - [x] **Retest BUG-197 a day after #524 merges** (2026-11-21): count `select count(*) from question_events where qid like 'pq-%'` (read-only, under `statement_timeout = '5s'`); 0 means the guard proxy holds: set BUG-197 to retested. Any rows: add a data fix like `tools/data-fixes/2026-11-20-quiet-test-rows.sql` and look for the path the guard missed. Done 2026-11-24 (#544): 2 rows, both from 12 minutes before #524 merged, none since; BUG-197 retested, and `tools/data-fixes/2026-11-24-bug-197-last-rows.sql` takes the two after the merge.
 - [ ] **The smoke test's game-layer wiring check runs again on the next hub with an arcade** (2026-11-20, Exam 3's page down):
@@ -298,7 +344,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   or the six-word limit on which answers are typed may need to move. Totals only ([learner-data-privacy](../rules/learner-data-privacy.md)).
   **First look, 11-29** (the lessons audit): no typed answers yet. Since #549 one Learn round was started, on any hub, with one
   answer, so nobody has reached the typed step; read it again once Learn has had some use (Review of Systems' Learn had 2 people
-  ever, none since 11-24).
+  ever, none since 11-24). **12-04:** 26 typed answers, from a couple of people (11-30 and 12-01), 21 matched by themselves and 5 marked by
+  hand; too few to judge the match, so read it again on the next hub.
 - [x] **Cut `widget/v3.css` to the rules a hub on the engine draws** (2026-11-21, left from #525's restyle fix): about 20 ms of putting the sheet in is still matching its 789 rules against the page, and much of it styled the old single-file pages. A static check finds almost nothing dead yet, because `widget/v3.js` still draws those old parts; once the game layer's last fallbacks are out of `widget/v3.js` (another session, 2026-11-21), find the rules nothing left can draw, drop them, and diff every element's computed style before and after as #525 did. Small gain: do it with the next v3.js cleanup, not on its own. Done (#548): cut to the rules for something a hub on the engine draws: the old pages' launcher, menu, phone bar and More sheet, Settings panel, name badge, top bars, update banner, streak toast, Daily Drill dialog, inbox ribbon, countdown pill, accent swatches, docked boss, lecture pager, class picks and answer marks came out. 107 to 72 KB, 826 to 543 style rules (928 to 616 selectors), 46 to 31 `@keyframes` (every one left is used); nothing new on `:root`. Putting the sheet in on the slow phone (CPU 4x, median of 8): about 22 to about 15 ms. Computed styles of every element (and its `::before`, `::after`), 130 states (Home, Notes, Questions after an answer, More and its Settings and Stats, the class stats panel, the name editor, search, Suggest, Report, the inbox; laptop and phone; light, dark by the system and dark set on the page; 130 with a pair meant to add an accent metal, which turned out not to turn it on, because the stubbed data has no rank, so the stored tier fell to 0 and the metal was refused; the metal is gone since, the line after next), about 2.67 million compared: the only differences on anything drawn are what two copies of `main` also differ by (running animations), plus two races of the test itself (the notes' three random check questions, and a "+XP" flight its snapshot cancels), neither from CSS (the trimmed copy against itself: none). Everything else that changed is inside what the engine always hides (the Settings panel, the menu, the launcher row, the name badge and the old ribbon's Inbox and Tour buttons). Left: `widget/v3.js` still builds those parts (the next line), and Sam's call on the accent metal (the line after it).
 - [x] **Take the old pages' parts out of `widget/v3.js`** (2026-11-24, left from the line above, #548): v3.js still builds parts that a hub on the engine hides for good or never opens, and since #548 they have no styles. They are the desktop launcher and its menu (`#shstat-menu`, `.shstat-launchrow`), the name badge (`#shname-badge`), the inbox ribbon and its tour button (`body > .sh-ribbon-inbox`), the old Settings panel (`#shstat-settingspanel`) and the Daily Drill dialog (`widget/drill.js`'s `.sh-drill`; `#drill` goes to `#questions/drill`). It also keeps paths for the old pages: the top-bar fitter for `header.hub-header`, the class picks' paint (`.sh-cp`), the lecture pager, `reserveTopClearance` and `#sh-topbar`, and the streak toast and update banner for a page without `shToast`. `widget/fx.js`'s answer marks (`.qcard-choice`) and countdown pill (`#countdownPill`) look for old markup too. `widget/hub.js` clicks three of the hidden launcher pills to open their panels (`#shstat-search-pill`, `#shstat-stats-pill`, `#shstat-suggest-pill`), so give it a direct call first. Then `widget/hub.css`'s rules that hide those parts (`#shstat-menu, .shstat-launchrow, #sh-topbar, #shname-badge, body > .sh-ribbon-inbox`) and its other selectors for parts that are gone (`.sh-update-toast`, `.shstat-streaktoast`) can go too. Diff every element's computed style before and after, as #548 did. Sam, 2026-11-24: "The cleanup sounds good" ([decisions](../decisions.md)). (#568: all of it, with the hub's Search, Class stats and Suggest called straight (`window.shWidgetPanel`) and the stats panel's rank loaded on `sh:stats-open`; the computed styles of every element on the dashboard and the hub's Home, Notes, Questions, an answered question, the drill, More, Settings, Stats, Search, Suggest, Report and the boards, light, dark and the device's dark, phone and laptop, matched `main`'s, apart from what two runs of `main` differ by, the removed `--sh-head-h` (0px) and the rank pictures' gradient ids. Fixed on the way: the mock card's "See what I missed", BUG-202.)
 - [x] **Take the old pages' parts out of the rest of the widget** (2026-11-25, left from #568; done in #589, with the arrival question the old pages asked, which no page asks since Sam cut it on 2026-11-05; both tours run the same, step by step): with v3.js's old parts gone, a few other files still look for them and find nothing, so nothing breaks, but the code is dead. `widget/tour.js` keeps the old single-file hub's steps and their helpers (`launcherOpen()`, the steps for `#sh-ribbon-name`, `.sh-ribbon-inbox` and `#shstat-menu`, `pointAtButton()`'s `#shstat-more-pill`, `#shstat-launch` and `.sh-ribbon-tour`, the `.sh-drill` check), though a hub on the engine gives its own steps (`window.SH_TOUR.steps()`); `widget/linkask.js` waits while `#sh-drill:not([hidden])` is open; `widget/clicks.js` lists `#shstat-settingspanel` among the widget's roots; `widget/eggs.js` looks for `header.hub-header`. `widget/clicks.js`'s daily settings snapshot still records `music` (`sh_pref_music`), a setting nothing has been able to change since 2026-11-05 and nothing plays since #568 (its loops were deleted 2026-11-26); take it out like the font and the metal (its `state:music=…` events; the `state` row in [event-taxonomy](../reference/event-taxonomy.md) names no setting, so it stays as it is). Take them out and check the dashboard's and a hub's tours still run the same, step by step.
@@ -360,7 +407,30 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   checker or quote pass, or read section 6 gives it. None merges `main` in on its own, and once T-07 has landed they merge
   without a page rebuild. **T-07 landed 2026-11-25 (#562).** Of the twelve still open, only #111 touches a file T-07 replaced
   (the generated `hubs/boards/index.html`): take `claude/boards-hub`'s settings page and run `node tools/build-boards.js`. Merging any of them is Sam's call ([boards](../hubs/boards.md),
-  [the task](2026-11-22-boards-onto-the-engine.md)).
+  [the task](2026-11-22-boards-onto-the-engine.md)). **2026-12-06: nine of the ten landed** in `claude/boards-hub` (#620:
+  #94, #98, #99, #110, #111; #621: #87, #103, #104, #106; merging into that branch is a standing OK since 2026-12-05), and
+  #91 through T-20 (#622, 2026-12-06). Left: #95 and #101 through T-16 and T-17.
+- [x] **Boards: 50 fact records wait for their sources** (2026-12-06, #621 on `claude/boards-hub`; Sam saved the PDFs to
+  the Drive folder Boards › Hubs the same day). Done in #627 (fact check round 2, merged into `claude/boards-hub`
+  2026-12-08): of the 52 records left by round 1, 43 verified, 6 partial (`EN-86` to `EN-88`, `LA-37`, `LA-40`, `MG-4`)
+  and 3 unverified (`EN-37`, a duplicate of `EN-8`, `EN-89` and `MG-3`), with a re-check of every rewrite
+  (`docs/boards/verify/facts-r2/README.md` on the branch). The AAE's 2019 Executive Summary became a source of its own,
+  `aae-treatment-standards-summary-2019`. What is still missing is the next line.
+- [ ] **Boards: the content will outgrow the build's size limit** (2026-12-09): `tools/build-boards.js` fails when
+  `hubs/boards/content/*.json` passes `SIZE_LIMIT` (3.5 MB raw, in `src/boards/config.js` on `claude/boards-hub`), a limit set
+  for the old single-file page (`BUILD_SPEC.md` 2.2 projected 2 to 3 MB at 1,200 items). At 175 items the content is 651 KB
+  (1.8 KB a question; about 88 KB of notes a unit), which projects to about 4.3 MB at 1,200, so the build would fail at about
+  unit 14. Gzipped it is about a quarter of that (questions 81 KB, notes 73 KB today). Decide before then: a limit on the
+  gzipped size, or questions split by unit (the engine loads `questions.json` whole). Sam's call if it changes what a phone
+  downloads.
+- [ ] **Boards: 2 fact records still need their sources** (2026-12-08, from #627): `EN-89` cites `endo-outcomes-cos-2025`
+  (an aae.org page: save it as a PDF), `MG-3` cites `aap-mucogingival-2018` (Wiley). Optional: the AAE's full 2019
+  Treatment Standards (`aae-retreatment-2019`) would let `EN-86` to `EN-88` lose `partial`. Sam saves them to the Drive
+  folder Boards › Hubs and a facts session promotes them, as round 2 did. No item may be keyed on them until then; the
+  list is also in `NEXT.md` item 3 and T-21's table on the branch.
+- [x] **Boards: `check-quotes.mjs` could fall back to NCBI's efetch** (2026-12-06, #621): Europe PMC's `fullTextXML`
+  answered 500 for every paper on 2026-12-05 and 06. Done in #627: `tools/boards/check-quotes.mjs` (on
+  `claude/boards-hub`) tries `efetch.fcgi?db=pmc` when Europe PMC fails, and round 2 read two papers that way.
 - [x] **Boards: the High Likelihood check skips boards when its first unit is published** (Sam, 2026-11-21: "I have no idea so
   maybe just take it out for now"): on `claude/boards-hub`, `tools/ci/smoke.js`'s check for a lecture with questions but no
   topics skips the boards hub, and `LIKELY_TOPICS` stays empty ([boards](../hubs/boards.md)). Done in T-07 (#562): `boards` is
@@ -373,7 +443,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [x] **Boards: the T-06 brief's `--out` command** (2026-11-25, T-07, #562): `docs/boards/tasks/T-06.md` on `claude/boards-hub`
   still says `--out /tmp/boards-medcx/index.html`; since T-07, `--out` takes a folder (`--out /tmp/boards-medcx`, which gets
   `content/` and `game/`). Fix it in the next PR that touches that brief. Fixed with the INBDE-only change (#574).
-- [ ] **Boards: T-10 (case sets) is on `main`** (2026-11-30, #590): when `main` is next merged into `claude/boards-hub`,
+- [x] **Boards: T-10 (case sets) is on `main`** (2026-11-30, #590; done: #618 marked T-10 done on the branch, and since #622
+  the branch's smoke test walks boards' own published cases, with `checkCases()` passing in the build): when `main` is next merged into `claude/boards-hub`,
   mark T-10 done in `docs/boards/` there (its brief and `NEXT.md`); check that `tools/ci/smoke.js`'s Cases walk comes
   through that branch's merge whole (it picks the first hub with cases, else one with a lecture of three
   multiple-choice questions); and once a unit is published with cases, check that `node tools/build-boards.js` passes the
@@ -385,7 +456,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   Each keeps Review of Systems the same. They come to `main` with the boards merge, or sooner in their own PR. Either way,
   merge them by hand, not by taking one side. (#586, with T-08: merged by hand; `LIKELY_SKIP` and `lintBoards` stay on the
   boards branch, where `"hy": false` takes `LIKELY_SKIP`'s place at its next merge of `main`.)
-- [ ] **Boards: after T-09, on `claude/boards-hub`** (2026-11-30, #585): once `main` is merged into the branch,
+- [x] **Boards: after T-09, on `claude/boards-hub`** (2026-11-30, #585; done in #618: `home.when` is out, T-09 is marked done,
+  and the smoke test's "an exam with no date yet" check came through): once `main` is merged into the branch,
   `hubs/boards/index.html`'s `home.when` ("About August 2028 · dates aren't announced yet") repeats what Home's card now
   says under the note ("Dates aren't announced yet"): drop it, or say something else there. Mark T-09 done in
   `docs/boards/NEXT.md`. The smoke test's new "an exam with no date yet" check takes `firstHub` on `main` since #586, as T-07's
@@ -400,7 +472,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   and `select sh_retention_run()->'counts'->>'answers_folded'` (0: boards isn't on the site). Then, in that PR: append it to
   `supabase/schema.sql`, take it off `supabase/pending-migrations.txt`, and tick package 3's box in
   [the plan for years](2026-11-22-sustainable-for-years.md) and its box in [the engine task](2026-11-22-boards-onto-the-engine.md).
-- [ ] **Boards: after T-13, on `claude/boards-hub`** (2026-11-30, #593): mark T-13 done in `docs/boards/NEXT.md`, with
+- [x] **Boards: after T-13, on `claude/boards-hub`** (2026-11-30, #593; done in #618: `docs/boards/tasks/T-13.md` and `NEXT.md`
+  say done, with the one change): mark T-13 done in `docs/boards/NEXT.md`, with
   its one change from `docs/boards/tasks/T-13.md`: the answer save reads `item_state` and doesn't write it on every answer
   (the nightly fold writes it; [game-server](../reference/game-server.md)). Nothing in the branch's files needs to change
   for it: `rolling_hubs` already lists `boards`.

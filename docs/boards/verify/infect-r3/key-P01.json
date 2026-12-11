@@ -1,0 +1,23 @@
+{
+ "R01": {
+  "item": "b-infect-0104",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-infect-0105",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": true,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-infect-0106",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ }
+}

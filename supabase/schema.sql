@@ -19232,3 +19232,6 @@ begin
   end if;
 end;
 $cron$;
+-- Both jobs were taken off live on 2026-12-10 at about 4:40 pm Central, after Mock 2 (the lessons audit, through the connector:
+-- cron.unschedule of each; timmy_config.enabled checked true). A database rebuilt from this file gets them back, and they do
+-- nothing on any day but those two.

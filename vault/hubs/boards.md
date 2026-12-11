@@ -10,10 +10,15 @@ status: building
 A hub for the INBDE licensure exam (roughly August 2028; INBDE only since 2026-11-26, Sam: "Lets do inbde only"): notes, a large question bank written for this site,
 and a game built around the questions (Chairside). It is being built on its own branch, `claude/boards-hub`, in draft
 PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Last worked on
-2026-11-30 (T-09 and T-10 on `main`: the exam card without dates, and case sets).
+2026-12-09 (T-21: endo's and anes' facts, notes and blueprints, #631 and #632; endo's items at work).
 
 ## Before you work on it
 
+- **How a boards session runs** (Sam, 2026-12-09, [decisions](../decisions.md)): default effort, one boards session at a time,
+  a small main context with helper agents drafting and fixing, and the session merges its own PR into `claude/boards-hub`.
+  The rules are in `docs/boards/NEXT.md` on the branch ("How a boards session runs"), now a short handoff; what each session
+  did is in `docs/boards/HISTORY.md` there. Pharm, medcx and perio are taught (175 checked questions); endo and anes have
+  their notes and blueprints.
 - **The audit of 2026-12-05 and Sam's answers** ([the task](../tasks/2026-12-05-boards-audit.md), [decisions](../decisions.md)):
   Sam: "launch all at once. yes to all other recomendations", then "launch all 19 at once with chairside". So **the hub
   goes live once, with all 19 units and Chairside** (about 1,200 checked questions; T-12's daily plan and T-14's exam
@@ -30,7 +35,17 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   https://github.com/smcmurry6-source/study-hubs/tree/claude/boards-hub/docs/boards
 - **Start at** `docs/boards/NEXT.md` on that branch (the handoff), then `docs/boards/DECISIONS.md` (Sam's boards
   decisions) and `docs/boards/PLAN_V2.md` (the plan Sam approved on 2026-10-11).
+- **Review of Systems' page comes down with the launch** (Sam, 2026-12-10: "Archive now, page later"): it archived after
+  Mock 2, but `hubs/review-of-systems/` stays on `main` because it is the last engine hub there and the engine's page tests run on
+  it. The launch PR (or the one right after) moves those tests onto boards and deletes the page: the steps are on
+  [the inbox](../tasks/inbox.md) ("When the boards hub reaches `main`").
+- **The dashboard already shows it as "Coming soon"** (Sam, 2026-12-10: "You can put and design a coming soon tab for boards to
+  fill that space"): an entry in `hubs.js`'s `soon` on `main` (title, "INBDE · about August 2028", what's coming: about 1,200
+  questions in the INBDE's style, notes for all 19 units, Chairside, the daily plan and exam blocks), drawn by `renderSoon()` in
+  `widget/dash.js`. Keep it true as plans change; the launch PR takes the entry out (the tab hides itself once `boards` is live).
 - **Branches and PRs:** branch from `claude/boards-hub` and open the PR into `claude/boards-hub`, never into `main`.
+  It merges once its CI is green, without asking (Sam's standing OK, 2026-12-05; a merge commit when it brings `main`
+  in); PR #70, the launch, still waits for Sam's "merge".
   A task brief is `docs/boards/tasks/T-NN.md`; touch only the files your brief names.
 - **Checks**, on top of the repo's: `node tools/boards/lint-items.mjs` on the item files you changed; every fact id
   you cite exists in `src/boards/facts/`; `node tools/build-boards.js --check` (the content matches its sources, laid out

@@ -30,6 +30,12 @@ it, and adds only its own toggles (`SH_HUB.bank.only`). The single-file hubs arc
   until it's closed; the filters stay as they were. Above the panel, **Study as** picks how the chosen questions are asked:
   Questions, Learn or Flashcards (`widget/study-modes.js`; the mock is always questions). In Learn and Flashcards the
   launcher (how far along, Start) comes first and the panel follows under "Which questions" (Sam, 2026-11-13).
+  **The mock's start** (2026-12-09, idea board #12, Sam: "implement the idea"): How many (20, 50, 100, the whole mock or any
+  number from 10, at the exam's pace) and Which questions (every lecture or course the way the exam spreads them, or
+  **What the filters pick**). Before a mock starts the panel above works as the bank's there: its chips show what's on and a
+  change redraws the start instead of going back to the bank (`panelLive()`); during a mock and its results, and on the other
+  sets, a change goes back to the bank as before. Beside "Showing n of N questions", **Test me on these** opens the mock's
+  start on What the filters pick (the no-feedback half of the idea).
 - **Order**: **In order / Random** only (with **At a time** beside it, above) (`STATE.ui.qorder`; In order = by lecture, then bank order; Random shuffles once and keeps that
   order until Random is tapped again). **No "Likely first"** (Sam, 2026-11-03): High likelihood is a filter, either those questions or the whole bank.
 - **More filters** (folded, with a "n on" badge): question type (`STATE.ui.qfmt`, only the formats the bank has, each with its count) and

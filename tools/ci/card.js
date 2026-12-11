@@ -194,6 +194,10 @@ async function browserChecks(){
     await noLeaks(c2);
     if (c2.routeWebSocket) await c2.routeWebSocket(/.*/, ws => ws.close());
     await c2.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => route.fulfill({ status: /supabase\.co/.test(route.request().url()) ? 200 : 204, contentType: 'application/json', body: /supabase\.co/.test(route.request().url()) ? 'null' : '' }));
+    /* an archived hub (Review of Systems since 2026-12-10, its page kept until boards launches) opens "This hub is archived"
+       over the page (widget/v3.js): press "Keep browsing" whenever it comes, as smoke.js does */
+    await c2.addInitScript(() => { try { new MutationObserver(() => { const b = document.querySelector('.sh-archived-stay'); if (b) b.click(); })
+      .observe(document, { childList: true, subtree: true }); } catch (e) {} });
     const p2 = await c2.newPage(), e2 = [];
     p2.on('pageerror', e => e2.push(e.message));
     await p2.goto(BASE() + 'hubs/review-of-systems/index.html#questions');

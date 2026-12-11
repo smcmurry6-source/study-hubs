@@ -5,6 +5,11 @@
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const noLeaks = require('./no-leaks.js');
+/* the hubs the dashboard shows as live right now (widget/archive.js's rule, as the release suites read it): none between one
+   hub's archiving and the next hub's launch (Review of Systems, 2026-12-10), when the dashboard's chat sends no hubs and the
+   trophy case has no hub shelf */
+const LIVE_HUBS = (() => { const D = require('../release/lib.js').hubData(), A = require(path.join(__dirname, '..', '..', 'widget', 'archive.js')), F = A.fromData(D), now = new Date();
+  return F.hubs.filter(h => A.resolve(h, null, now, F.options, false).state === 'live').map(h => h.id); })();
 const root = path.resolve(__dirname, '../..');
 const TYPES = { '.html':'text/html', '.js':'application/javascript', '.css':'text/css', '.mp3':'audio/mpeg', '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.mp4':'video/mp4', '.webm':'video/webm', '.json':'application/json' };
 const server = http.createServer((req, res) => {
@@ -155,7 +160,7 @@ async function askCheck(page, name, o){
   await page.waitForSelector('.ska-m.is-tim:not(.is-wait)', { timeout: 8000 }).catch(() => {});
   const b = sent[0];
   if (!b || b.hub !== o.hubId || b.voice !== 'plain' || !/^[A-Za-z0-9_-]{8,64}$/.test(b.request || '') || !b.visitor || b.text !== 'What is a smoke test?' || !b.context || !b.context.view) problems.push(`${name}: the chat's question went out as ${JSON.stringify(b)}`);
-  else if (o.hubId === 'dashboard' && !(Array.isArray(b.hubs) && b.hubs.length)) problems.push(`${name}: the dashboard's chat sent no live hubs`);
+  else if (o.hubId === 'dashboard' && !(Array.isArray(b.hubs) && b.hubs.length === LIVE_HUBS.length)) problems.push(`${name}: the dashboard's chat should send the ${LIVE_HUBS.length} live hub(s) (${JSON.stringify(b.hubs)})`);
   const a1 = await page.evaluate(() => ({ text: (document.querySelector('.ska-m.is-tim .ska-b p') || {}).textContent || '', markup: document.querySelectorAll('.ska-log img').length + (window.__ask ? 1 : 0), w: document.documentElement.scrollWidth - innerWidth }));
   if (!/<img/.test(a1.text) || a1.markup) problems.push(`${name}: Timmy's answer was drawn as markup, or not at all (${JSON.stringify(a1)})`);
   if (a1.w > 1) problems.push(`${name}: the open chat scrolls the page sideways by ${a1.w}px`);
@@ -783,7 +788,20 @@ function lintBoards(A){
       const sideways = async what => { const dw = (page.viewportSize() || {}).width || 0; const w = await page.evaluate(d => Math.max(document.documentElement.scrollWidth, innerWidth) - (d || innerWidth), dw); if (w > 1) problems.push(`${name}: ${what} scrolls sideways by ${w}px`); };
       if (!(await page.$('#dx h1'))) problems.push(`${name}: the page has no title`);
       const tabs = await page.$$eval('#hubTabs [data-tab]', bs => bs.map(b => b.getAttribute('data-tab')));
-      if (!tabs.length && !(await page.$('.dx-empty'))) problems.push(`${name}: no hub tabs and no "no hubs are live" message`);
+      /* a hub on the way (hubs.js "soon", 2026-12-10): its own tab after the live hubs', a card of what's coming and no way in yet */
+      const soon = await page.$$eval('#hubTabs [data-soon]', bs => bs.map(b => b.getAttribute('data-soon')));
+      if (!tabs.length && !soon.length && !(await page.$('.dx-empty'))) problems.push(`${name}: no hub tabs, no "coming soon" tab and no "no hubs are live" message`);
+      { const want = (() => { const w = {}; Function('window', fs.readFileSync(path.join(root, 'hubs.js'), 'utf8'))(w); return ((w.SH_DASH_DATA || {}).soon || []).map(x => x.id).filter(id => !tabs.includes(id)); })();
+        if (want.join() !== soon.join()) problems.push(`${name}: the "coming soon" tabs should be ${want.join(', ') || 'none'} (${soon.join(', ') || 'none'})`); }
+      for (const t of soon) {
+        await page.click(`#hubTabs [data-soon="${t}"]`); await page.waitForTimeout(250);
+        const st = await page.evaluate(() => { const p = document.getElementById('hubPanel'), tab = document.querySelector('#hubTabs [data-soon][aria-selected="true"]');
+          return { soon: p.getAttribute('data-soon'), title: (p.querySelector('.dx-title') || {}).textContent || '', items: p.querySelectorAll('.dx-soon-list li').length, art: !!p.querySelector('.dx-soon-art img'),
+            way: p.querySelectorAll('a[href*="hubs/"], .dx-start').length, labelled: !!tab && p.getAttribute('aria-labelledby') === tab.id }; });
+        if (st.soon !== t || !st.title.trim() || !st.items || !st.art || st.way || !st.labelled) problems.push(`${name}: the ${t} "coming soon" tab should open its card (its title, what's coming, the drawing, no way in yet): ${JSON.stringify(st)}`);
+        await sideways(`the ${t} "coming soon" tab`);
+      }
+      if (soon.length) notes.push(`${name}: the "coming soon" tab${soon.length > 1 ? 's' : ''} (${soon.join(', ')}) open${soon.length > 1 ? '' : 's'} its card`);
       for (const t of tabs) {
         await page.click(`#hubTabs [data-tab="${t}"]`); await page.waitForTimeout(250);
         const st = await page.evaluate(() => { const p = document.getElementById('hubPanel'); return { hub: p.getAttribute('data-hub'), start: !!p.querySelector('a.dx-start[href*="hubs/"]'), title: (p.querySelector('.dx-title') || {}).textContent || '' }; });
@@ -2545,7 +2563,7 @@ function lintBoards(A){
           const n = await page.$$eval('.dx-dlg .sht-shelf:not(.is-retired):not(.is-hub) [data-sht="trophy"]', b => b.length);
           if (!ok || n !== 27) problems.push(`${name} (${label}): the "you" card should open the case with 27 trophies (${n})`);
           const hs = await page.$$eval('.dx-dlg .sht-shelf.is-hub', ss => ss.map(s => s.querySelectorAll('[data-sht="trophy"]').length));
-          if (!hs.length || hs.some(x => x !== 8)) problems.push(`${name} (${label}): the case on the dashboard should have a shelf of 8 for each hub on the engine (${hs.join(', ') || 'none'})`);
+          if (hs.length !== LIVE_HUBS.length || hs.some(x => x !== 8)) problems.push(`${name} (${label}): the case on the dashboard should have a shelf of 8 for each of the ${LIVE_HUBS.length} live hub(s) (${hs.join(', ') || 'none'})`);
           await page.keyboard.press('Escape');
         }
         errs.forEach(e => problems.push(`${name} (${label}): JavaScript error: ${e}`));

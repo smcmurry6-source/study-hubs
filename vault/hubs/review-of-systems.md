@@ -1,8 +1,8 @@
 ---
 type: hub
-tags: [hub, live]
+tags: [hub, archived]
 hub: review-of-systems
-status: live
+status: archived
 ---
 
 # Review of Systems
@@ -14,6 +14,19 @@ with Respondus LockDown Browser and Monitor, INBDE style "with images & patient 
 courses" are Cardio & Respiratory, Renal, Heme & Endo and MSK & GI (Sam, 2026-11-19). The syllabus in the same Drive
 folder still has an earlier year's dates (Mon Nov 24 and Wed Dec 3): the intro deck's are this year's. Exam dates and
 check-in hours: its entry in `hubs.js`.
+
+**Archived on 2026-12-10, after Mock 2** (Sam, that afternoon: "no need to fix anything in review of systems, but still look at
+everything in case theres anything to learn. the class is over so you can take the hub down", then, asked how, "Archive now, page
+later"). Its **retrospective** is in `LESSONS.md` ("Hub retrospectives", written that afternoon with Mock 1's 12 check-ins and Mock 2's
+first: later ones go into the next audit) and its **recap** is on the dashboard (featured: `f1-adaptive-24`). What the archiving did
+(the 2026-12-10 lessons audit): `archiveOn` 4 pm in its `hubs.js` entry (its Mock 2 check-in keeps going), the **Cram Session video and
+its Study guide out** (`video` out of `content/core.json`, `content/cram.json` deleted; the audio site drops the video's files two weeks
+later by itself), the hub out of `sw.js`'s `HUBS` and `NO_ARCADE`, and Ask Timmy's two mock-day pg_cron jobs removed. It had no
+narration or Timmy Time to take off. **Its page and content stay in `hubs/review-of-systems/` until the boards hub reaches `main`**:
+it is the last hub on the engine there, and the engine's page tests (the smoke test's engine checks, `tools/ci/quiet.js`,
+`tools/ci/card.js`, `tools/release/admin-ui.js` and the rest) run on it. Taking it down then is a line in
+[the inbox](../tasks/inbox.md). Until then, edit nothing in it (Sam: no fixes), except what a test of the engine needs. The notes
+below describe the hub as it ran.
 
 ## Before you work on it
 
@@ -47,6 +60,12 @@ check-in hours: its entry in `hubs.js`.
 - **The mock:** 200 questions in 200 minutes (`mock.limit` 12000), drawn by course: `mock.blueprint` has one count per course
   and `mock.groups` lists each course's parts. **The spread is this hub's guess** (by the size of each course): the course
   announced no per-course counts. `likelyShare` 0.5.
+  **Any length, or from the filters** (2026-12-09, idea board #12, a classmate after Mock 1; Sam: "implement the idea"): the
+  mock's start asks How many (20, 50, 100, all 200, or any number from 10) and Which questions (every course the blueprint's
+  way, or What the filters pick), timed at a minute a question (`mock.limit` over the blueprint's 200). A shorter one keeps
+  each course's share (`mockCounts()` in `widget/hub-bank.js`: the whole part of each, the leftover slots by chance). The
+  bank's **Test me on these** opens it on the filters. So `mock_scores` now holds mocks of many lengths: read its `total`
+  before comparing scores (the lessons audit, Insights).
 - **No narration** (`"audio": "off"`; Sam: "if we need to we can cut the lecture reading for this hub"): Listen reads in the
   device's voice. Narrating it later, from a separate audio repo, waits for Sam (2026-11-26: "we can handle the review
   of systems recordings later"; [decisions](../decisions.md), the inbox). **No arcade** (Sam, 2026-11-20:
@@ -169,7 +188,7 @@ check-in hours: its entry in `hubs.js`.
   grey-purple; one line in `widget/hub.css` (`:root[data-hx-hub="review-of-systems"]`) gives it its violet, the four values
   from `tools/figures/site/style.mjs`. A new hub on the engine needs the same line, or it draws in the default too.
 
-- **Its keys were read in full on 2026-11-24** (the lessons audit, after ten "keyed wrong" reports in a day): 51 of Head & Neck's 68 single-answer items and `f1-biomol-03` pointed one choice past the right answer, from the build; fixed, with `tools/data-fixes/2026-11-24-review-of-systems-keys.sql` recounting their class numbers. Every other course and every fixed-order format was right. A new batch of drafted questions gets the same read before it ships ([build-a-hub](../how-to/build-a-hub.md)'s Check, Sam, 2026-11-24). The same audit settled two facts from standard references (Sam: "fix 5"): Gold's agar is 20% sucrose (`om-viral-01`, the Oral Micro notes' media table), and B cells finish maturing in the spleen (`f1-innate-12`, as `f1-hyper-10` and the notes say). After the merge (#552) the class's numbers on the fixed questions needed a second pass ([BUG-200](../release/bug-log.md): the new keys had set their picks aside), and reports #69-#79 got their replies; #68 (Listen) got its reply on 2026-11-25, once [BUG-199](../release/bug-log.md)'s fix (#561) was live. **Listen reads in the device's voice** here (no recordings): a sentence at a time, with the voice picker and a 1x to 2x speed beside the button (`widget/v3.js`, #561); a headless browser has no voices, so test it with a stubbed `speechSynthesis`. The single-answer choices are shuffled on the card, so where a key sits in `choices` gives nothing away. **Read again on 2026-11-26** (the lessons audit): the 52 fixed keys' first tries rose from 17% to 64%, the bank's level, and every other hard item's key held; `hn-neck-10`'s notes were the trap (the ear's nerves, now said part by part: `LESSONS.md`, "A clue in the stem must be in the key's notes"). **Read again on 2026-11-28**: the 52 keys held (first tries like the rest of Head & Neck); report #87's `et-ada-16`, an EXCEPT over "unethical" read backwards, now ends "EXCEPT one. Which one is allowed?" with a plain key (`LESSONS.md`, "An EXCEPT over a negative reads backwards"). **Read again on 2026-11-29**: no key changed; `hn-neck-02` scores lower since the 11-24 vet took its giveaway ("dry and flushed") out of the stem, which is right (`LESSONS.md`, "A stem that names findings the choices list answers them"). **Read again on 2026-12-01**: no key changed; report #88's `f2-virology-25` now asks about HPV as a whole (its stem named the vaccine when half its statements are about HPV's types), and `da-posterior-02` and `eb-ask-04` no longer cite a classmate's guide (the pattern #584 took out of three others: an explanation gives the fact, not which guide said what). **And again that afternoon**: no key changed; 19 hard items no audit had named were read, eleven of them among the 52 re-keyed Head & Neck items, still low since their fix but fair; `hn-itf-09`'s why line now answers its favorite wrong answer (the lateral pterygoid opens the jaw, but runs above the needle's path). **The notes' tables aren't searched**: search and "Open this in the notes" read the notes' paragraphs and lists, not the 1,486 table rows written into them ([the inbox](../tasks/inbox.md)).
+- **Its keys were read in full on 2026-11-24** (the lessons audit, after ten "keyed wrong" reports in a day): 51 of Head & Neck's 68 single-answer items and `f1-biomol-03` pointed one choice past the right answer, from the build; fixed, with `tools/data-fixes/2026-11-24-review-of-systems-keys.sql` recounting their class numbers. Every other course and every fixed-order format was right. A new batch of drafted questions gets the same read before it ships ([build-a-hub](../how-to/build-a-hub.md)'s Check, Sam, 2026-11-24). The same audit settled two facts from standard references (Sam: "fix 5"): Gold's agar is 20% sucrose (`om-viral-01`, the Oral Micro notes' media table), and B cells finish maturing in the spleen (`f1-innate-12`, as `f1-hyper-10` and the notes say). After the merge (#552) the class's numbers on the fixed questions needed a second pass ([BUG-200](../release/bug-log.md): the new keys had set their picks aside), and reports #69-#79 got their replies; #68 (Listen) got its reply on 2026-11-25, once [BUG-199](../release/bug-log.md)'s fix (#561) was live. **Listen reads in the device's voice** here (no recordings): a sentence at a time, with the voice picker and a 1x to 2x speed beside the button (`widget/v3.js`, #561); a headless browser has no voices, so test it with a stubbed `speechSynthesis`. The single-answer choices are shuffled on the card, so where a key sits in `choices` gives nothing away. **Read again on 2026-11-26** (the lessons audit): the 52 fixed keys' first tries rose from 17% to 64%, the bank's level, and every other hard item's key held; `hn-neck-10`'s notes were the trap (the ear's nerves, now said part by part: `LESSONS.md`, "A clue in the stem must be in the key's notes"). **Read again on 2026-11-28**: the 52 keys held (first tries like the rest of Head & Neck); report #87's `et-ada-16`, an EXCEPT over "unethical" read backwards, now ends "EXCEPT one. Which one is allowed?" with a plain key (`LESSONS.md`, "An EXCEPT over a negative reads backwards"). **Read again on 2026-11-29**: no key changed; `hn-neck-02` scores lower since the 11-24 vet took its giveaway ("dry and flushed") out of the stem, which is right (`LESSONS.md`, "A stem that names findings the choices list answers them"). **Read again on 2026-12-01**: no key changed; report #88's `f2-virology-25` now asks about HPV as a whole (its stem named the vaccine when half its statements are about HPV's types), and `da-posterior-02` and `eb-ask-04` no longer cite a classmate's guide (the pattern #584 took out of three others: an explanation gives the fact, not which guide said what). **And again that afternoon**: no key changed; 19 hard items no audit had named were read, eleven of them among the 52 re-keyed Head & Neck items, still low since their fix but fair; `hn-itf-09`'s why line now answers its favorite wrong answer (the lateral pterygoid opens the jaw, but runs above the needle's path). **Read again on 2026-12-04**, the day after Mock 1: no key changed; `hn-skull-02`'s why lines now say the petrosal sinuses carry blood out of the cavernous sinus, not into it ("drain the cavernous sinus" read either way), and `f2-autonomic-02`'s favorite wrong answer's line says it shares sweating with the poisoning; a plain question beside each of `hn-skull-02` and `hn-itf-15` is Sam's call ([the inbox](../tasks/inbox.md)). **The notes' tables aren't searched**: search and "Open this in the notes" read the notes' paragraphs and lists, not the 1,486 table rows written into them ([the inbox](../tasks/inbox.md)).
 
 - **Every question was vetted on 2026-11-24** (Sam: "Vet all questions, the answer key, and explanations ... for accuracy,
   clarity, effectiveness, completeness"): all 1,369 read in 19 slices, answered cold and checked against the notes and
@@ -234,6 +253,6 @@ Open items for this hub are lines in [the inbox](../tasks/inbox.md) tagged Revie
 ## History
 
 Grep the change log (`DEPLOY_NOTES*.md`, its monthly archives included) for `review-of-systems`. Built:
-[the task](../tasks/done/2026-11-19-review-of-systems-hub.md). Retrospective (once archived): `LESSONS.md`.
+[the task](../tasks/done/2026-11-19-review-of-systems-hub.md). Retrospective: `LESSONS.md`, "Hub retrospectives" (2026-12-10).
 
 Related: [home](../home.md) · [build-a-hub](../how-to/build-a-hub.md) · [heme-endo-exam3](heme-endo-exam3.md)

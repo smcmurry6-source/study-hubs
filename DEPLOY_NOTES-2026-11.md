@@ -6,6 +6,184 @@ Entries of [DEPLOY_NOTES.md](DEPLOY_NOTES.md)'s "Recent major changes" dated Nov
 
 ## Entries
 
+- **2026-11-30 (Boards T-13: the rolling answer store, Claude Code, #593)** — package 3 of the plan for years
+  (`vault/tasks/2026-11-22-sustainable-for-years.md`), so boards' storage grows with people × items, not with time.
+  `migration_v105.sql` (applied 2026-12-01: the entry above): `rolling_hubs` (boards), `item_state` (a row a person a
+  question), `xp_daily` (a row a person a day), `sh_roll_due`/`sh_roll_fold` (the nightly job's new fold step, after the
+  pack: a rolling hub's answers from Central days more than 30 back folded, with one `roll:<hub>:<id>` award row a person,
+  then deleted), the `visitor_links_rolling` trigger, and fourteen readers with the folded part (`sh_answer`,
+  `sh_medal_check`, `get_hub_mastery`, `sh_xp_rebuild`, `sh_xp_replay`, `first_seen`, `get_personal_stats`,
+  `sh_answers_since`, `sh_insights`, `sh_exam_debriefs`, `sh_data_quality`, `timmy_begin`, `sh_pack_answers` refusing a
+  rolling hub, `sh_retention_run`). For every other hub each one answers as before. `widget/v3.js` (and
+  `widget/hub-rest.bundle.js`): a whole history read's `items` and `item_days` start each question's counts and spaced review,
+  kept with the device's copy. Tests: `tools/release/xp.js` section 22, `tools/release/retention.js`. Docs: game-server,
+  analytics-retention, the boards hub note, the About page's "What the hubs record" (and Ask Timmy's site help), the lessons
+  audit's check-in query (adds `xp_daily`). Nothing changes for students until boards goes live.
+- **2026-11-30 (Widget tidy-up and small bugs, Claude Code, #589)** — The package from the to-do list. **Link my devices**
+  (`widget/linkask.js`, and Class stats' rank card in `widget/ranks-hub.js`) tells a call that failed (anon's 3 s, a busy spell,
+  no signal) from a code the server said no to: the first says "The server was slow just now, so nothing changed. Try the
+  same code again in a minute." and counts as `link:busy` / `link-ask:busy` (the whole redeem rolls back, so the code still
+  works); only the second says "That code didn't work". **The old pages' parts out of the rest of the widget:**
+  `widget/tour.js` 483 to 278 lines (the old single-file hub's steps and their helpers, the launcher, the mode and Compendium
+  tab restore, and the question on arrival with its note at the Tour button, which only the old pages asked: Sam cut it on
+  2026-11-05, so `sh_tour` / `sh_tour_hub` are no longer written; both pages' own steps and the hub's tab restore stay),
+  `widget/linkask.js`'s wait for the drill dialog, `widget/clicks.js`'s `#shstat-settingspanel` root and its `state:music`
+  snapshot, `widget/eggs.js`'s dock in an old hub's `header.hub-header` (the boss's band under `#hxBar` / `#hxStrip` is all
+  that's left). Both tours, laptop and phone, step by step on `main` and the branch: the same titles, counts, spotlights,
+  pages and end state. **Small bugs from the evaluation (#578):** `#notes/constructor` (or `toString`, `__proto__`) drew a
+  "Lundefined" lecture: `widget/hub.js`'s lookups by id have no prototype now, so it opens your last lecture, like any
+  unknown id; the hub search's snippet escaped first and marked after, so "gt" or "39" showed `&gt;` and `&#39;`: it marks
+  the words in the text and escapes each piece (`widget/v3.js`); five dialogs that said `aria-modal` let Tab walk out
+  (Link my devices and "Is this your other device?", the inbox, the name window, Timmy's checkup, the mastery medals):
+  each keeps Tab and Shift+Tab on its own controls, takes focus when it opens and gives it back when it closes, and
+  Timmy's checkup is named by its heading. Bundles rebuilt, `sw.js` `sh-v85` (#590 took v84), the About page's Link my devices entry and
+  Ask Timmy's site help. Left, in [the inbox](vault/tasks/inbox.md): two more dialogs with the same bug (the dashboard's
+  name window and Settings, Ask Timmy on a phone), focus after a tour and `#more/arcade` on a hub without one; in [the
+  evaluation](vault/tasks/2026-11-27-site-evaluation.md), its other two small bugs.
+- **2026-11-30 (the engine: case sets, the boards brief T-10, Claude Code, #590)** — INBDE-style case sets on the hub
+  engine, **off by default**: only a hub whose `core.json` has `cases` shows them, and no hub on `main` does yet (the
+  boards hub will be the first; [the task](vault/tasks/2026-11-22-boards-onto-the-engine.md)). A case is one patient box
+  (`box` rows, optional `stim` figures or a drawn `pcase`) and two to six questions that carry `case`
+  ([build-a-hub](vault/how-to/build-a-hub.md); `checkCases()` in `tools/hub-next/build.mjs` refuses a broken one).
+  **On any card** a case's question shows the case's box and "Same patient · n of m" (`pboxHTML` in `widget/hub-bank.js`).
+  **The Cases set** (`#questions/cases`, `widget/case-sets.js` + `.css`, fetched when it first opens, precached by `sw.js`,
+  `VERSION` sh-v84): a list of cases, then one at a time, in order. The card is held (`hold`: a pick, no answer, no
+  feedback), the pick and the card's shown wording, statement order and choice order are kept in `STATE.cases`, and Finish
+  replays every pick through the one answer path (`ctx` `case`, one answered event each, nothing heard or shown before),
+  then shows the score, XP and each question with its explanation. A done case's review records nothing; Do it again starts
+  it fresh. On a phone the box folds to one line from question 2, and the filter panel is off while a case is open (#81's
+  question 1 at 1,300 px is now at about 620). Question health leaves held cards alone and gives a case's answer the held
+  card's reading time (`widget/qhealth.js`); Ask Timmy gets the case's box with the question (`withCaseBox` in
+  `supabase/functions/timmy/core.js`); the section is `compendium/bank/cases` (`sh_surface`: `bank`) and the events
+  `bank:case-*` ([event-taxonomy](vault/reference/event-taxonomy.md)). `tools/ci/smoke.js` walks a case (a made-up one on
+  the first hub until one has its own); the About page has a Cases entry. No migration: `record_answer_v2` took `case`
+  already. T-14 (the mock's case blocks) can start.
+- **2026-11-30 (the question card: source chips, fixed and pinned choices, NOT/LEAST, the cue; boards T-11, Claude Code, #587)** —
+  The boards engine plan's T-11 (`docs/boards/tasks/T-11.md` on `claude/boards-hub`), into `main`, off by default: a hub
+  whose questions don't use the fields draws exactly as before (Review of Systems uses none). **Source chips:** a question's
+  `refs` (fact ids or `https://` links) show under its explanation as chips, the source's short name and year, each a link
+  that opens a new tab (the card, the mock's review, Learn and Flashcards); an element of the notes with `data-ref` gets the
+  same chip, inside a `data-sh-noread` part so Listen, the highlighter and the folds read the notes as before.
+  `content/facts.json` (optional, the shape `tools/build-boards.js` writes, or a plain `{ id: { name, url, date } }`) is
+  fetched only when something cites a fact (`needFacts()`, `refsHTML()`, `notesRefs()` in `widget/hub.js`); a tap counts as
+  `src=card` or `src=notes`, never by source. **The card's order** (`arranged()` in `widget/hub-bank.js`): `fixed: true`
+  keeps the authored order, `pin: [i]` keeps those choices last; one-choice and select-all cards, the mock, Flashcards and the
+  arcade's dealer (`widget/games.js`). The recorded pick is still the authored index, so the answer keys don't change
+  (`tools/xp/keys.js`, tested). **NOT and LEAST** (`fmt: "not"`, `"least"`) work like EXCEPT: the bank's type filter
+  files them under its EXCEPT chip ("EXCEPT / NOT / LEAST" on a hub with a LEAST question) and a stem with the word only in
+  lower case gets its last one capitalized. **The cue** ("Remember it") moved from under the explanation to right under the
+  verdict, after a miss only, and shows in the mock's review too. **Ask Timmy** says when the choices are in a fixed order or
+  one stays last (`questionText()`, tested in `tools/timmy/test.mjs`). **New check:** `node tools/ci/card.js` (in "Check
+  hubs", the desktop smoke job): a made-up hub served from memory, chips, 20 renders of the order, NOT/LEAST, the cue after a
+  miss only, and Review of Systems with no `facts.json` fetched. Bundles rebuilt.
+- **2026-11-30 (Boards T-08 on `main`: the reading levels' names, High yield off, Practice this section, #586, Claude Code)** —
+  The boards plan's first engine brief (`docs/boards/tasks/T-08.md` on `claude/boards-hub`), into `main` and off by default
+  (the plan's question 1), with T-07's shared-tool changes merged by hand (the inbox line). **Three opt-in settings, each a
+  no-op without it:** `SH_HUB.notes.levels` names the reading levels and orders them, a new reader opening on the first
+  (boards: Core, then Deep dive); `core.json`'s `"hy": false` turns High yield off (`tools/hub-next/build.mjs` writes no `hy`
+  or `hyAudio` and refuses `likelyTopics`; the page offers no High yield button, High likelihood toggle or "Most likely
+  questions"); and a notes `<section>` or h2 to h4 whose id is a question's `sec` ends with **Practice this section (n)**,
+  which opens the bank on that section's questions through the panel's own filters (`STATE.ui.qsec`, a removable tag;
+  `notes:practice-section`). **From T-07:** `buildFrom()` in `tools/hub-next/build.mjs` (and a hub with no taught lecture
+  may have no questions), `firstHub` and the SH_EXPORT and Ask Timmy guards in `tools/ci/smoke.js`, a published hub in
+  `tools/timmy/test.mjs`; `LIKELY_SKIP` and `lintBoards` stay on the boards branch (`"hy": false` replaces `LIKELY_SKIP` on
+  `main`). `tools/ci/smoke.js` walks a fixture made from Review of Systems with all three on and checks the button on any
+  hub that has one. Review of Systems draws the same as before (10 screens compared with `main`, the class's data stubbed,
+  time and randomness pinned). Bundles rebuilt; the About page's Notes entry; Ask Timmy's site help rebuilt. Left: the
+  boards side, at the branch's next merge of `main` ([the task](vault/tasks/2026-11-22-boards-onto-the-engine.md)).
+- **2026-11-30 (Review of Systems: Oral Micro and Radiology deepened, Claude Code, #592)** — from `/backlog`, the site
+  evaluation's "Depth follows what sources there were" ([the note](vault/tasks/2026-11-27-site-evaluation.md)). **85 new
+  questions**: Oral Microbiology 40 → 85 (`om-caries-16..30`, `om-perendo-14..28`, `om-viral-13..27`) and Radiology 44 → 84
+  (`rd-physics-14..23`, `rd-biosafety-12..21`, `rd-geometry-10..19`, `rd-anatomy-12..21`), mostly patient boxes with a
+  why for every choice, about 40% High yield (`core.json`'s `likelyTopics`; two topics renamed for the new facts). **Four
+  flawed items fixed in place** (ids and keys kept, no recount): `rd-geometry-02`, `rd-anatomy-08`, `rd-biosafety-08`,
+  `om-caries-08`, and `rd-geometry-07`'s ring choice and `rd-biosafety-10`'s explanation. **Notes, cram lines and
+  questions per current references:** the ADA's 2024 advice against routine thyroid collars and aprons (beside the older
+  teaching), fluoride inhibits lactobacilli's enolase, EBV's ALL link out, the panoramic spine-over-rami error is too far
+  forward, the coronoid moves down and forward on opening, the aiming ring and the PID; and what the new items need
+  (herpetic gingivostomatitis, hairy leukoplakia, 16S sequencing, the bisecting angle's uses, the PSP leftover image, the
+  tube shift, hemin). Key read: two agents, 91 items, no wrong key; one why fixed (`om-perendo-19`). Smoke, the fast
+  checks and Ask Timmy's tests passed; no narration (the hub has none).
+- **2026-11-30 (Review of Systems: the weak items the reads found, Claude Code, #584)** — the backlog's package from the
+  site evaluation (#578) and the full read's "could be better, not wrong" (#560). 17 questions changed, no id added,
+  renamed or retired. **Rewritten:** `em-prevent-09` (the hazardous attitudes, from a list with the professor's name to a
+  dentist's words to name), `em-loc-05` (from how the lecture grades an HbA1c of 11.2% to what to do about it), the
+  throwaway `rn-disease-09` (now bladder-outlet obstruction and both kidneys; `rn-disease-16` already asks the commonest
+  stone) and `em-airway-15` (now the oxygen reserve and the 88-90% cliff, both false), `em-cardiac-17` (the highest INR by
+  current guidance, over 2.5, 3.0, 3.5 and 4.5), `hn-itf-13` and `ns-sens-14` (harder distractors), and the near-duplicates
+  `hn-skull-09` (now the accessory nerve; `ns-anat-13` keeps the uvula) and `da-tmj-16` (now toothbrush abrasion;
+  `da-anomalies-11` keeps bulimia erosion). **Explanations:** `da-numbering-08`, `-15` and `da-anomalies-12` no longer cite
+  a class guide; and where the hub follows a current guideline against a lecture they now give both (`em-prevent-01`,
+  `cr-bp-11`: the wait after an MI; `em-cardiac-17`, `cr-blood-01`: the INR limit; `em-airway-01`, `-02`: choking): the
+  [hub note](vault/hubs/review-of-systems.md). Every changed key was read against its explanation and reasons, and the nine
+  rewritten items were answered cold by a second reader (no key changed from it; two wordings did). Notes unchanged.
+- **2026-11-30 (Boards T-09 on `main`: an exam with no date yet, Claude Code, #585)** — From the boards engine plan
+  (`docs/boards/tasks/T-09.md` on `claude/boards-hub`), shared code, off by default: no hub on the site changes. An exam in
+  `core.json`'s `exams` without `date`, with the hub's `examNote` ("INBDE ~Aug 2028"), shows the note and "Dates aren't
+  announced yet" on Home's card in place of the countdown, with no date line, timer, check-in or exam-eve cap (`widget/v3.js`'s
+  spaced review and `widget/study-modes.js` already skipped an undated exam), and the notes' exam line reads the note.
+  Home leaves the Course timeline out when `core.json` has no `courseDates`, and its progress takes the row
+  (`.home .lecs.is-wide`). The dashboard: a hub in `hubs.js` with `"exams": []` and `examNote` has the note on its tab and on
+  its card, where "No exam ahead in this hub" was (`widget/dash.js`, `.dx-count-note`); a hub whose exams are all undated no
+  longer reads "Exams finished". `widget/archive.js` already never archived it: `tools/ci/archive.js` now tests both shapes
+  through 2029. The smoke test has a check of its own ("an exam with no date yet"): the first hub with its exam's date taken
+  out, on desktop and phone, then the dashboard. Review of Systems looks the same. Bundles rebuilt.
+- **2026-11-29 (migration_v104 applied, Claude Code)** — At about 11:53 UTC (5:53 am Central), through the connector in one call,
+  from the file at dc97e59, once the site served #581's five set files and `sw.js` sh-v83, so no daily pick shows a piece before
+  its drawing. None of the 40 ids were there before; after, 308 catalog rows, eleven collections of 8 (12,670-14,020 crowns for
+  the five new ones), `shop_items_collection_check` valid with the eleven keys, and `sh_collections` lists 26 collections, 25
+  that pay, for a made-up visitor id. Appended to `supabase/schema.sql`, off `supabase/pending-migrations.txt`; [the
+  task](vault/tasks/done/2026-11-29-five-more-collections.md) done.
+- **2026-11-29 (Timmy's shop: five more collections, Claude Code, #581)** — Sam: "Lets make 5 more collections for timmy"
+  ([the task](vault/tasks/done/2026-11-29-five-more-collections.md)). **Railroad, Safari, Rainforest, Toyland and Ballpark**
+  (`COLLECTIONS` in `tools/figures/site/sets.mjs`, one pack each in `tools/figures/site/packs/`, built into
+  `widget/hub-art/place/<k>.js`, fetched only where a place shows one), eight pieces each like the first six, in the everyday
+  rotation, 12,670-14,020 crowns a collection. **The server:** `migration_v104.sql`, 40 rows in `shop_items` with their
+  `collection`, and `shop_items_collection_check` widened to the eleven keys; no function changes, so the Collections view
+  (26 collections now, 25 that pay), the shop, the customizer and the mystery box take them as they are. Applied after the
+  merge, once the drawings were live (the entry above). Tests: `tools/release/xp.js` (88 collection rows in 11 collections), `tools/ci/smoke.js` (the five new
+  set files mustn't load for the desert check). `sw.js` sh-v83; the About page's shop and Collections entries and Ask Timmy's
+  site help. **The art:** each pack drawn by its own agent, then a second agent's polish pass over all five (Sam: "have a
+  second agent go over all the art to polish and refine"): the stilt house's roof lost its stray line (Sam: "The rainforest hut
+  roof looks wonky"; the top outline ran across both front faces and a vine carried the hip line down the wall), the depot's
+  front gable is one slope, the rocking horse has a proper head, the popcorn reads as kernels, the macaws' tails taper, the
+  waterfalls' lips run into the water, the stilt house takes a snow cap, and the outfits' sharp ink corners are rounded.
+- **2026-11-28 (Lessons refresh, Claude Code)** — Read 5 to 6:30 pm Central (the Saturday after Thanksgiving), five days before
+  Review of Systems' Mock 1. **The 52 keys fixed on 11-24 held** (first tries since 11-26 52% of 111, Head & Neck's other items 55%);
+  `hn-neck-10`'s notes fix has too few first tries to read. Every hard item and question-health flag was read against the notes: all
+  keys hold. **Review of Systems: one fix, from report #87.** `et-ada-16` ("Each of the following is unethical under the veracity
+  section of the ADA Code EXCEPT:") read as asking for the unethical choice, and its key gave itself away ("in ads that are not false
+  or misleading"): the stem now ends "EXCEPT one. Which one is allowed?", the key is plain truthful advertising, and the explanation
+  and the key's why say why the other three are unethical. No choice changed meaning, so the class's picks stay right; no notes
+  changed (nothing to narrate). `LESSONS.md`: Live signals rewritten (the bank overtook the notes; the systems courses still barely
+  practiced; nobody has opened the mock; the economy); two standing points (the bank leads from about five days out; an EXCEPT over a
+  negative reads backwards). Inbox: report #87's reply after the merge, and Sam's call on a notice before Mock 1.
+- **2026-11-27 (the week-after reads, and a table cell as a quote, #576, Claude Code)** — Three to-dos. (1) What
+  `migration_v85`'s part saved: 23 turns from about 15 people took it before the hubs it served came down (19 `part`, 2
+  `part+full`, 2 `full`), about 1 in 10 asked again against the eval's 16 in 50, so it stays as it is
+  ([ask-timmy](vault/reference/ask-timmy.md)); Review of Systems' course path had too few people to judge, so its read waits
+  for the next hub (inbox). (2) BUG-193 retested: since v87 the "Is this your other device?" card was shown about once in a
+  week (22 times to 8 people the two weeks before); nobody reached the new Yes screen yet (inbox). (3) Ask Timmy's quote check
+  accepts the whole of one review-table cell ("≥10 cigarettes/day") in the unit cited, so such a cite stays a link
+  (`quoteIn` in `supabase/functions/timmy/core.js`, tests in `tools/timmy/test.mjs`); the After merge workflow deploys it.
+- **2026-11-26 (Lessons refresh, Claude Code)** — Read 6 to 8 pm Central (Thanksgiving), a week before Review of Systems'
+  Mock 1. **The last audit's 52 fixed keys worked**: their first tries went 17% → 64% (154), level with the rest of the bank,
+  and the "keyed wrong" reports stopped. Every hard item and question-health flag was read against the notes: all keys hold.
+  **Review of Systems: one fix.** `hn-neck-10` (the great auricular nerve after a facelift) was 1 of 12 on first tries, half
+  picking the auriculotemporal, because the notes gave the auricle to the auriculotemporal and only the angle of the jaw to the
+  great auricular; the Head & Neck notes (As taught, Plain English, the cram line; High yield rebuilt) now say the great
+  auricular covers the lower ear and earlobe and the auriculotemporal the upper front of the ear, and `hn-neck-10`'s explanation
+  and why and `hn-neck-09`'s explanation name the favorite wrong answer. No choice moved, so the class's picks stay right; the
+  hub has no recordings, so nothing to narrate again. `LESSONS.md`: Live signals rewritten (use, the course spread, check-ins,
+  the economy); two standing points (the key fix's outcome; a clue in the stem must be in the key's notes). A line for the audit
+  after Mock 1 is on [the inbox](vault/tasks/inbox.md).
+- **2026-11-26 (the study-music loops deleted, #572, Claude Code)** — Sam: "Delete study music loops". The five loops in
+  `widget/audio/` (cafe, lo-fi, piano, rain and waves, 9.7 MB) are gone from the site: only the old Settings panel's
+  background music played them, and that came out of `widget/v3.js` in #568, so nothing students see changes (no changelog
+  line). The public-repo check (`tools/release/secrets.js`) no longer allows media in `widget/audio/`; the nuke egg's
+  `widget/sfx/` and `widget/vid/` (2.7 MB) stay ([no-narration-in-the-repo](vault/rules/no-narration-in-the-repo.md), fixed
+  to say so). Git keeps them: `git checkout f5daf2d0 -- widget/audio`, and put `audio` back in `MEDIA_OK`. Left on the
+  inbox: `widget/clicks.js`'s daily settings snapshot still records the music setting.
 - **2026-11-26 (Boards: INBDE only, and the Foundation knowledge group, Claude Code)** — On the boards branch only (nothing on the live site). Sam: "Lets do inbde only. Group name is okay". The hub has one exam: `core.json` holds only the INBDE (`examNote` "INBDE ~Aug 2028"), Home's title is "INBDE" with no ADEX sitting, units carry no `exam` tag (the build notes a unit that still has one), lectures lose `tag` and `exam` (`who` is "INBDE" for the notes' meta line), and a question's `ov` keeps only `inbde`. `tools/boards/lint-core.cjs` no longer requires `exam`, applies the 3-5 options rule to every mcq, requires `ov.inbde` and warns on a leftover ADEX tag (so the open item PRs still build). The four units with no home CC (anat, physio, micro, gpath) are a fourth group, Foundation knowledge, first in `config.GROUPS`. Docs: `DECISIONS.md` has both calls; `ENGINE_PLAN.md`, T-09 (no exam filter), T-06, `NEXT.md`, the checker prompt and `BUILD_SPEC.md` (4.2 dropped, the unit table's tag column out, R5 and R6 without the ADEX track) are INBDE only; `research/adex.md` and the planning docs that assumed ADEX carry a background banner. The fact records keep their unread `exam` tags until next edited.
 - **2026-11-25 (migration_v101 and v103 applied, Claude Code)** — At 2:10 and 2:13 am Central, through the connector in one
   call each, with the class asleep. **v101** (#545: the year-spanning readers read the totals; `insight_cards_kept`,

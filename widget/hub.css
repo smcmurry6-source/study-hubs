@@ -851,6 +851,23 @@ html.hx-fz-open, html.hx-fz-open body { overflow: hidden; }
 .mock-intro p { margin-top: 8px; }
 .mock-intro .note { margin-top: 8px; }
 .mock-intro .qc-go { margin-top: 16px; }
+/* the mock's start: how many and which questions (idea board #12, 2026-12-09) */
+.mk-opts { margin-top: 14px; display: grid; gap: 12px; }
+.mk-opt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.mk-opt > .lab { font-size: var(--fs-label); font-weight: var(--w-head); color: var(--muted); min-width: 120px; }
+.hx .mk-opt .seg .n { margin-left: 2px; opacity: .8; font-weight: var(--w-body); }
+.mk-any { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-label); color: var(--muted); }
+.mk-any input { width: 92px; height: var(--control-h); padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--control); background: var(--row);
+  color: var(--text); font: inherit; font-variant-numeric: tabular-nums; }
+.mk-any input:focus-visible { outline: 3px solid var(--hub-text); outline-offset: 2px; }
+.mock-intro .mk-opts .note { margin-top: 0; }
+.mock-intro .btn[disabled] { opacity: .5; cursor: not-allowed; }
+@media (max-width: 640px) {
+  .mk-opt > .lab { flex-basis: 100%; min-width: 0; }
+  .hx .mk-from { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; border-radius: 22px; }
+  .hx .mk-from button { justify-content: space-between; }
+}
+.sumline .mk-test { margin-left: 6px; min-height: 32px; vertical-align: middle; color: var(--hub-text); font-weight: var(--w-strong); }
 
 /* ---------- the question card ---------- */
 .qc { background: var(--panel); border-radius: var(--r-panel); padding: 20px; min-width: 0; }
