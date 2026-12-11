@@ -1,4 +1,4 @@
-# Boards hub: what the next session does (handoff, updated 2026-12-10)
+# Boards hub: what the next session does (handoff, updated 2026-12-11)
 
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
@@ -53,8 +53,8 @@ was the context, 300,000 tokens and more, re-read on every step and written agai
 6. **Write back briefly:** one entry at the top of `HISTORY.md` for what the session did; here, only what the next session
    needs (its unit's open list, the next steps).
 
-**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part B
-for `infect`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
+**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part A
+for `<unit>`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
 **Starting a brief on Sam's computer** (#98): `node tools/boards/task.mjs T-NN` (`--dry-run` first to see the commands)
 fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for a Claude Code session;
 `--finish` runs the fast checks, pushes and opens the draft PR, for an agent that can't. A cloud session needs only the
@@ -134,16 +134,10 @@ prompt (it pushes its own branch).
   0140 AC-5) are facts the item's explanation or why lines lean on beyond its blueprint row; add them to the blueprint
   rows or leave them.
 
-**For infect's part B (36 items, 9 in 3 cases),** from part A (#638):
-- The blueprint's `plan.notes` hold the "key nothing past" list for every record whose conditions limit it, the stem names
-  (OSHA, EPA, CDC, ACIP) and the overlaps with medcx (HEP-1, HIV-3 and TB-1 only from the worker's side). Read them first.
-- Regulation against recommendation is itself tested: OSHA and EPA rules are law, CDC and ACIP guidance is a
-  recommendation (OS-1). Several records say where the CDC and the ADA differ (IP-2, ES-3, WL-4): name the body.
-- `cdc-dental-summary-2016` (the CDC 2016 summary PDF) refuses curl and Node's fetch: download it in Playwright
-  (`context.request.get(url)` after opening the CDC summary page) and save it as
-  `.cache/boards-sources/cdc-dental-summary-2016.local.pdf` before `check-quotes.mjs` (its `note` in `sources.json`).
-- No record covers CC48 (a catastrophe preparedness plan) beyond the boil-water advisory (WL-8, WL-9); the blueprint
-  uses CC48 only there.
+**Infect is complete at 36** (#641, 2026-12-11: every blueprint item checked, nothing dropped). If it grows, the
+blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond their blueprint row (the count check's
+EXTRA-REF lines: 0104 SM-2, 0117 OS-1, 0125 IM-3, 0130 IM-2 and OS-4, 0132 IM-1): add them to the rows or leave them. The
+readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
 
 **For T-21 when pharm grows to 84:** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
 the INR with warfarin at sustained doses (0102 is silent on it).
@@ -160,7 +154,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10). **Next: infect part B**, then part A of another unit in any order (T-21's table). Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11). **Next: part A of another unit** in any order (T-21's table: prof, pubh, oper, pros, ortho, peds, oms, anat, physio, micro, gpath). Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
    is in), then **Chairside**: T-16 (with #95 and #101) and T-17.
