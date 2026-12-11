@@ -3,6 +3,24 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-11 (T-21 part A, pubh):** pubh is in `config.UNITS` as `preview` after prof, with
+`src/boards/units/pubh/`: `unit.js` (U19), Core notes (3,443 words) and Deep dive (6,697), eleven sections (`pubh-designs`,
+`-bias`, `-stats`, `-tests`, `-measures`, `-oral-epi`, `-indices`, `-fluoride`, `-access`, `-ebd`, `-quality`), and
+`blueprint.json`: 72 items, 18 in 4 cases of 4 to 5 (c-pubh-0001 a 4-year-old whose town stopped fluoridating; c-pubh-0002
+a 66-year-old new to Medicare, also on Medicaid, with root caries; c-pubh-0003 a patient with a news story about a rinse
+trial; c-pubh-0004 a chairside test for oral lesions and its validation counts), 54 concepts, cog 7/45/20 (level 3 28%,
+level 1 10%), 8 negatives (11%), 10 calculation items. New facts `src/boards/facts/pubh.json`: 188 records (DSN, LOE, EBD,
+BIA, STA, SCR, MEA, OEP, IDX, FLU, CPG, ACD, FIN, QA; 181 verified, 7 partial, 46 high risk, 902 quotes, 0 missing) and 118
+source keys; QI-1 to QI-7 in `prof.json` now list pubh. Six helper agents drafted the records, one per group of sections
+(`verify/pubh-notes-draft/brief-facts.md`); two fresh checkers read the 46 high-risk ones against their sources (19 pass,
+27 fixed with an `errata` line; `verify/pubh-facts/`), and the note writers caught three more (MEA-16's source example
+doesn't compute, STA-6's rounding, FLU-18's units). Four helpers drafted the notes and one the blueprint; a fresh reviewer
+read both levels against the records (about a dozen lines brought within their records, among them a Florida line that
+overstated its law and a misread DQA claim) and trimmed Core. Many PMC copies of the classic BMJ Statistics Notes and
+Hill 1965 are scans the quote check can't read, so those topics rest on CDC's course, CONSORT, Cochrane and newer open
+tutorials. The session stopped twice on usage limits (the six parallel drafters used a 5-hour window in about an hour,
+on searching alone) and resumed each time from its pushed checkpoints.
+
 **Done 2026-12-11 (T-21 part B, prof):** prof is `taught`: 69 checked items (49 standalone, 20 in 5 cases of 3 to 5),
 cog 7/45/17 (level 3 24.6%, level 1 10.1%), 9 negatives (13.0%), key positions 15/19/19/16. Eleven helper agents drafted
 the 72 (one per case, six standalone batches of 6 to 11; `verify/prof-r1/drafter-notes.md`); the lint then asked for nine
