@@ -38,3 +38,7 @@ tools/trailer/names.local.json
 
 # The cram video (tools/cram-video/): its working files, recordings and the video are never committed
 tools/cram-video/out/
+# The Semester in Review video (tools/semester-review/): its working files, the video, and the leaderboard names with
+# their per-person facts are never committed (vault/rules/learner-data-privacy.md)
+tools/semester-review/out/
+tools/semester-review/names.local.json
