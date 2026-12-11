@@ -1,0 +1,32 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "Why B says bruises of different colors 'cannot come from one fall'. Dating bruises by color is unreliable (two bruises from the same event can look different colors depending on depth, site and skin), so 'cannot' overstates. The AAPD/AAP report says 'injuries in different stages of healing' should arouse suspicion, not that color proves separate events.", "suggestion": "Reword B's why line and the explanation to 'suggest injuries at different times, which one fall yesterday does not explain', and add that bruises on both cheeks (soft, protected areas) are themselves unusual from a single fall. Soften the memory cue the same way ('Bruises of many colors: think many events')."},
+    {"check": "ambiguity", "severity": "low", "detail": "The box calls the lip laceration 'healing' when the fall was yesterday evening. 'Healing' after one day can read as an older injury, which muddies distractor C (it could become a second 'different stage' finding).", "suggestion": "Write 'fresh 1 cm laceration of the upper lip' so only the bruises carry the different-ages clue."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The stem says 'the AAPD's guidance', but the source is the joint AAPD/AAP clinical report (R01 names it correctly).", "suggestion": "Write 'Using the AAPD/AAP clinical report's guidance on bite marks'."},
+    {"check": "rationale", "severity": "low", "detail": "Why B says cat bites 'also' tear or puncture, but the dog option (C) comes after it, so 'also' has nothing before it to refer to.", "suggestion": "Drop 'also': 'Cat bites puncture or tear flesh rather than leaving opposing rows of compression bruises.'"}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Before he leaves the office' adds a timing condition that the cited facts don't support (ABU-3 says not to key a timing standard), and reporting after he leaves is also lawful.", "suggestion": "Write 'What is the dentist's responsibility regarding these findings?'"}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The absolute words ('only' in A and B, 'No disclosure' in D) are all in distractors, and the key is the only option without a restriction.", "suggestion": "Take 'only' out of one distractor (e.g. A: 'Disclosure to the reporting agency after a court order is obtained')."},
+    {"check": "rationale", "severity": "low", "detail": "Why D says 'a suspected abuser may be refused that role'. Nothing in the box marks the mother as the suspected abuser, so the line implies it.", "suggestion": "Write 'a person the dentist reasonably believes may be abusing the child may be refused that role'."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The key (D) is clearly the longest and most specific option ('cover every element of consent, and document it with a witness'), and it echoes the consent vocabulary of the guideline. Test-wise students can pick it without knowing the custody rule.", "suggestion": "Shorten D to 'Phone her mother and document the consent discussion' and bring the distractors to similar length, e.g. C: 'Phone her father, since either parent may usually consent alone, and document the call'."},
+    {"check": "ambiguity", "severity": "low", "detail": "The box doesn't say whether the chart has a written proxy authorization for the grandmother, who 'drives her to most appointments'. AAPD lists that as a valid route, so a careful student may wonder whether A could be right.", "suggestion": "Add to the box: 'No written authorization for the grandmother is on file.'"}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A and C mean essentially the same thing: both say 'Yes', the signed form on file is enough. A student who sees they can't both be right drops both, leaving a 50/50 between B and D, and D carries the absolute 'federal law requires ... every visit'.", "suggestion": "Replace C with a distinct misconception, e.g. 'No; a general consent form expires after 12 months', which is wrong for the wrong reason, so the item tests why the form fails."},
+    {"check": "citation", "severity": "low", "detail": "The quoted court finding doesn't include the phrase 'any and all treatment deemed necessary'. Only the claim text does, so the exact example wording isn't shown as verbatim from AAPD.", "suggestion": "Add the source sentence that names the blanket wording, or write 'blanket wording like this' without presenting it as the courts' quoted phrase."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "R05's key (the mother must consent) already rules out B and D before a student reaches R07.", "suggestion": "Acceptable if case sets show no feedback until the last item. Otherwise move R07 ahead of R05."}
+  ]},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "The stem's qualifiers ('technique, rehearsed with her before the extraction starts', 'during today's procedure') rule out every distractor without any behavior-guidance knowledge. B is a later visit, C is a course of therapy, and D is a questionnaire, not a coping technique. Only A fits the stem's grammar.", "suggestion": "Replace B to D with techniques used in the same session but less suited to a communicative, anxious 15-year-old, e.g. 'Voice control if she moves during the extraction', 'Protective stabilization by an assistant', 'Asking her mother to stay in the operatory' (the mother is absent: wrong). Avoid nitrous oxide and tell-show-do, which would be defensible too."},
+    {"check": "citation", "severity": "low", "detail": "The explanation says a stop signal 'reduces intraoperative pain', but none of the quoted lines says so (only the claim text). CBT and MDAS come from a 2016 literature review, not AAPD behavior guidance, although the stem says 'Under AAPD behavior guidance'.", "suggestion": "Quote the AAPD line on the stop signal's objectives, or drop the pain claim. If the distractors are replaced, the source mismatch goes away."}
+  ]}
+]

@@ -1,0 +1,28 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The stem uses 'ADA Code' and 'the Americans with Disabilities Act' in the same sentence; 'ADA' means two different things here, and a reader skimming could take 'ADA Code' as the disability statute.", "suggestion": "Write 'the American Dental Association (ADA) Code' on first use in this case set."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The memory cue says 'Pre: not this year', which contradicts the model's cutoff given in the explanation and the cited fact BEH-8: precontemplation is no intention to act in the foreseeable future, conventionally the next 6 months. A smoker intending to quit in 8 months would be precontemplation under the standard definition but contemplation under the cue's 'not this year'.", "suggestion": "Change the cue to 'Pre: not in the next 6 months. Contemplation: within 6 months. Preparation: within 30 days (usually with a plan). Action: changed, under 6 months.'"},
+    {"check": "ambiguity", "severity": "low", "detail": "'Sometime in the next few months' is fine for contemplation, but preparation is also commonly defined by steps already taken (for example a quit date or a call to a quitline); the box says only that no date is picked.", "suggestion": "Optionally add 'has made no attempt or plan to quit' to the box so the stage rests on both criteria."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Earlier in this case set (R02) 'ADA' also refers to the Americans with Disabilities Act; here 'ADA Code' means the American Dental Association's Code.", "suggestion": "Spell out 'the American Dental Association Code' in the stem."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Later items in the same case set (R08 'Through an interpreter', R10 'through the interpreter') confirm that an interpreter is used, though not which one; a student working the set out of order gets a mild hint away from the grandson and receptionist.", "suggestion": "Say 'Through a qualified interpreter' only after R06 in presentation order, or keep the later stems as they are and present R06 first (it already is)."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Convergence cue: every distractor is the key with exactly one element changed (A swaps the extraction's risks and benefits for cost and time, C swaps the alternatives' risks and benefits for the dentist's preference, D drops 'no treatment'). A test-wise student picks B as the option sharing the most parts with the other three, without knowing the elements of informed consent.", "suggestion": "Break the pattern: make at least one distractor differ from the key in two elements (for example 'Diagnosis; the extraction's risks; the dentist's preferred alternative; its cost'), or vary the order and wording of the lists so that B is not the common core of the other three."},
+    {"check": "distractor", "severity": "low", "detail": "C's 'which one the dentist prefers': a recommendation is normally part of the discussion (AMA 2.1.1 speaks of 'recommended interventions'), so a student could see C as defensible apart from its missing risks and benefits. The why line handles it correctly, but the phrase invites argument.", "suggestion": "Replace 'and which one the dentist prefers' with something clearly not required, such as 'and the fee for each', or keep it and note in the why line that a recommendation may be given but does not replace each alternative's risks and benefits."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "B is the only option that names the patient's own abilities; A, C and D are all external factors and are easy to reject, so the item is close to a giveaway. The box offers a better trap (she finished fourth grade) that is not used.", "suggestion": "Replace A or D with 'Her level of formal education, since she finished only fourth grade' or 'A Mini-Mental State Examination score above a set cutoff'."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The stem says the dentist already held 'a full discussion', which would normally include the consequences of no treatment, so 'Explain the consequences of refusing' in A reads slightly redundant as the next step.", "suggestion": "Reword A to 'Make sure she understands the consequences of refusing, and document the informed refusal in her record'."}
+  ]}
+]

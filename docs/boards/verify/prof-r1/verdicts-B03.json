@@ -1,0 +1,30 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Tooth 14 has open, unobturated canals. 'Protecting her oral health' in A carries the whole clinical duty, and the item never says what that means in practice (for example, offering emergency care or finishing tooth 14 during the notice period).","suggestion":"Optionally add to the explanation that protecting her oral health here means arranging emergency care for tooth 14 until she is seen elsewhere. The key does not change."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A is the only option that speaks to the unpaid balance the stem stresses ('whether or not the account is paid'), so it reads as a direct answer to the stem's cue.","suggestion":"Optionally give one distractor a payment clause too, e.g., B 'Send the original chart and radiographs once the balance is resolved', so that clause is not unique to the key."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"current","severity":"low","detail":"The key depends on the 2021 HHS proposal to cut the period to 15 days not being finalized. The fact record checks this only against the October 2024 CFR edition.","suggestion":"Before release, confirm that 45 CFR 164.524(b)(2) still reads 30 + 30. Change 'was not in effect' to 'is not in effect' in the explanation and in A's why line."},
+ {"check":"giveaway","severity":"low","detail":"B is the only option with an absolute ('no extension allowed for any reason'), which marks it as a distractor.","suggestion":"Reword B to '30 days, with no extension permitted'."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The stem never says who is responding. The context implies the new dentist, but 'which response' has no named speaker.","suggestion":"End the stem with '...which response by the new dentist is most appropriate?'"},
+ {"check":"giveaway","severity":"low","detail":"C ('at all') and D (a compound action, 'and tell her it is filed') are extreme, which makes them easy to eliminate.","suggestion":"Trim D to 'Report the first dentist to the reviewing agency for faulty treatment' and C to 'Decline to comment on the first dentist's work and refer her back to him'."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"An 'attorney letter' could be only a records request. The rule in the source applies to a notice letter of a claim (notice of intent to sue).","suggestion":"Say 'a letter from her attorney giving notice of a malpractice claim arrives'."},
+ {"check":"distractor","severity":"low","detail":"B (replace the handwritten notes with a typed version) is implausible and gets few takers.","suggestion":"Consider 'Add a dated addendum today describing the fee discussion' as a stronger distractor. Its why line would say that after a notice letter the chart is secured unchanged. This matches the source and is still not keyed from addendum practice."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"In the batch, R07-R10 sit below the case-set patient box with no closing marker, but they are standalone items with no link to that patient.","suggestion":"Make sure R07-R10 are not attached to the case-set box in the hub (end the case set after R06)."}
+]},
+{"id":"R08","verdict":"pass","issues":[]},
+{"id":"R09","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"C (inability to pay) is the only option that is not a personal, protected-class characteristic. A test-wise student picks it without knowing the Code 4.A list, so the item does not test the content it targets.","suggestion":"Key an omitted personal characteristic instead: C 'The patient's age'. Age is not among the grounds Code 4.A names (race, creed, color, gender, sexual orientation, gender identity, national origin, disability). Rewrite the explanation and the memory cue to match, and note that age discrimination law is separate from the ADA Code."},
+ {"check":"rationale","severity":"low","detail":"'Some students think [gender identity] is missing' is speculation, not a reason grounded in the Code.","suggestion":"Say instead that gender identity was added to 4.A alongside sexual orientation, so an older list may lack it."}
+]},
+{"id":"R10","verdict":"pass","issues":[]}
+]

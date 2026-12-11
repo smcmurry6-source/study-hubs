@@ -53,8 +53,8 @@ was the context, 300,000 tokens and more, re-read on every step and written agai
 6. **Write back briefly:** one entry at the top of `HISTORY.md` for what the session did; here, only what the next session
    needs (its unit's open list, the next steps).
 
-**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part B
-for `prof`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
+**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part A
+for `pubh`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
 **Starting a brief on Sam's computer** (#98): `node tools/boards/task.mjs T-NN` (`--dry-run` first to see the commands)
 fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for a Claude Code session;
 `--finish` runs the fast checks, pushes and opens the draft PR, for an agent that can't. A cloud session needs only the
@@ -139,18 +139,26 @@ blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond
 EXTRA-REF lines: 0104 SM-2, 0117 OS-1, 0125 IM-3, 0130 IM-2 and OS-4, 0132 IM-1): add them to the rows or leave them. The
 readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
 
-**For prof's part B (72 items, 22 in 5 cases),** from part A (this PR):
-- The blueprint's `plan.notes` hold the "key nothing past" list (the 11 `partial` records and every record whose
-  conditions limit it), the stem names (the ADA Code, HIPAA, AMA, AAPD, the Americans with Disabilities Act, DEA, USPSTF,
-  FDI) and the case outlines' giveaway rules. Read them first.
-- Law, a professional code and guidance are tested apart: HIPAA, Section 1557, the Americans with Disabilities Act, DEA,
-  OSHA and CAPTA are law; the ADA Code binds American Dental Association members; AAPD, AHRQ, CLAS and the AMA Code are
-  their bodies' guidance. "ADA" means the American Dental Association: write the disability law out. Key no state-law
-  number (record retention, consent age, statute of limitations, supervision duties, elder or partner abuse reporting).
-- RM-14 (Bragdon v. Abbott): the Court held HIV an impairment and this patient's HIV a disability, and sent the direct-threat
-  question back; never key "HIV is automatically a disability" or "the Court found the dentist liable".
-- hhs.gov answers 403 even in the browser: HPA-8 and HPA-20 rest on the regulation alone (`partial`). No readable source
-  says the dentist owns the record (REC-5 `partial` on that) or covers abandonment as a legal claim (only ETH-17, the Code).
+**For prof to reach its 72 (`BUILD_SPEC.md` 3.1),** from T-21 part B's stage 4b (this PR: 69 checked items, 20 in 5 cases):
+- **Write again, new ids from `b-prof-0173`, the three dropped items** (blueprint concept: the dropped item and why,
+  `verify/prof-r3/adjudication.md`): dental-anxiety-management in c-prof-0001 (0104: name AAPD in the stem only if every
+  why line rests on an AAPD record, not the 2016 review LA-84, and make the box or stem rule out oral sedation for this
+  patient, or ask it another way), disclosure-elements in c-prof-0003 (0110: four-element lists either drift into "one
+  swap from the key" or drop the diagnosis ICR-2 lists; ask for the one element missing from a disclosure instead, and
+  never fault a cost line, which many sources include), dental-neglect-definition, a standalone at cog 3 (0150: the key
+  must not be the only option with all three AAPD elements; give each distractor two of the three, and the mother in
+  the box has now brought the child, so key a long delay after a provider's alert). The count check's SIBLINGS, QUOTA and
+  CASE-ORDER lines are short by exactly these.
+- **Cases now:** c-prof-0001 has 3 items, c-prof-0003 4.
+- **For Sam's spot check:** 0103 (c-prof-0001's assent item): one round-3 reader called the earlier item's explanation
+  (a minor can't consent) a leak into it; not upheld (`verify/prof-r3/adjudication.md`).
+- **The extra refs** the count check lists (0134 ICR-5, 0144 HPA-2, 0163 RM-1 and RM-6, 0164 RM-1, 0168 ETH-27): add
+  them to the blueprint rows or leave them.
+- **Recheck at each yearly review:** HPA-12's 30 plus 30 days (the 2021 proposal to shorten it was never final) and the
+  2024 Section 1557 rule (parts are in court), both raised as low notes.
+- Still from part A: the plan notes' "key nothing past" list; "ADA" is the American Dental Association, the disability
+  law always written out (two stems put "ADA Code" next to "Americans with Disabilities Act", flagged low); no state-law
+  number keyed.
 
 **For T-21 when pharm grows to 84:** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
 the INR with warfarin at sustained doses (0102 is silent on it).
@@ -167,7 +175,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A is done (2026-12-11). **Next: prof part B**, then part A of another unit in any order (T-21's table: pubh, oper, pros, ortho, peds, oms, anat, physio, micro, gpath). Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, 2026-12-11; part B this PR). **Next: part A of another unit** in any order (T-21's table: pubh, oper, pros, ortho, peds, oms, anat, physio, micro, gpath). Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
    is in), then **Chairside**: T-16 (with #95 and #101) and T-17.
