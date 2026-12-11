@@ -3,6 +3,21 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-11 (T-21 part B, prof):** prof is `taught`: 69 checked items (49 standalone, 20 in 5 cases of 3 to 5),
+cog 7/45/17 (level 3 24.6%, level 1 10.1%), 9 negatives (13.0%), key positions 15/19/19/16. Eleven helper agents drafted
+the 72 (one per case, six standalone batches of 6 to 11; `verify/prof-r1/drafter-notes.md`); the lint then asked for nine
+stems to name their source and fewer longest keys (38%, limit 35%). **Stage 4** (`verify/prof-r1`, eleven checkers, two
+readers on the 21 high-risk items): 54 pass, 18 fix, 0 reject, every key held; 16 upheld (mostly giveaways: a key the odd
+one out, the longest or the common core; and bruise color taught as dating, a key past REC-4's conditions, a flat "the
+MDAS has no cutoff"), 2 not (the batch drew two standalones under a case box). Three fixer agents. **Stage 4b** needed two
+reads on every changed item, but `check-items.mjs --passes 2` adds a second pass only for high-risk items, so each round
+copied its first-pass batches as Q01 to Q03 for other checkers (`plan.json`'s note). Round 2: 18 pass, 8 fix (five
+changed items again, and two siblings' real flags: 0107's why line, 0115's cue). Round 3: 0105, 0107, 0115 and 0166
+passed; **0104, 0110 and 0150 failed a third time and were dropped**, their ids retired. One fact record changed: COM-14's
+`stem_names` read "ADA (Americans with Disabilities Act)", which no stem can match (the lint reads it as a regular
+expression) and which the plan notes forbid; it is now "Americans with Disabilities Act". The session stopped once on
+the 5-hour usage limit (four checkers cut off with their files written) and resumed after the reset.
+
 **Done 2026-12-11 (T-21 part A, prof):** prof is in `config.UNITS` as `preview` after infect, with
 `src/boards/units/prof/`: `unit.js` (U18), Core notes (3,448 words) and Deep dive (6,799), eleven sections (`prof-ethics`,
 `-consent`, `-capacity`, `-privacy`, `-records`, `-abuse`, `-communication`, `-behavior`, `-referral`, `-risk`,

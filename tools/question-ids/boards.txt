@@ -93,6 +93,10 @@ b-endo-0135 retired
 b-anes-0107 retired
 b-anes-0110 retired
 b-anes-0113 retired
+# Dropped in stage 4b round 3 (T-21 part B, docs/boards/verify/prof-r3/): fixed twice, then flagged again.
+b-prof-0104 retired
+b-prof-0110 retired
+b-prof-0150 retired
 b-medcx-0101
 b-medcx-0104
 b-medcx-0105
@@ -343,3 +347,72 @@ b-infect-0133
 b-infect-0134
 b-infect-0135
 b-infect-0136
+b-prof-0101
+b-prof-0102
+b-prof-0103
+b-prof-0105
+b-prof-0106
+b-prof-0107
+b-prof-0108
+b-prof-0109
+b-prof-0111
+b-prof-0112
+b-prof-0113
+b-prof-0114
+b-prof-0115
+b-prof-0116
+b-prof-0117
+b-prof-0118
+b-prof-0119
+b-prof-0120
+b-prof-0121
+b-prof-0122
+b-prof-0123
+b-prof-0124
+b-prof-0125
+b-prof-0126
+b-prof-0127
+b-prof-0128
+b-prof-0129
+b-prof-0130
+b-prof-0131
+b-prof-0132
+b-prof-0133
+b-prof-0134
+b-prof-0135
+b-prof-0136
+b-prof-0137
+b-prof-0138
+b-prof-0139
+b-prof-0140
+b-prof-0141
+b-prof-0142
+b-prof-0143
+b-prof-0144
+b-prof-0145
+b-prof-0146
+b-prof-0147
+b-prof-0148
+b-prof-0149
+b-prof-0151
+b-prof-0152
+b-prof-0153
+b-prof-0154
+b-prof-0155
+b-prof-0156
+b-prof-0157
+b-prof-0158
+b-prof-0159
+b-prof-0160
+b-prof-0161
+b-prof-0162
+b-prof-0163
+b-prof-0164
+b-prof-0165
+b-prof-0166
+b-prof-0167
+b-prof-0168
+b-prof-0169
+b-prof-0170
+b-prof-0171
+b-prof-0172
