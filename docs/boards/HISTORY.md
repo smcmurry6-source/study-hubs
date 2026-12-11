@@ -11,8 +11,8 @@ second defensible option; 0136 plainly false distractors) and fixed by one fixer
 artifact. Stage 4b: round 2 passed all three; 0105's explanation got one more correction (CDC's conservative approach is
 required for non-steam methods, optional for steam) and round 3 passed it. Later case stems that move the story on were
 flagged three times and not upheld: the Cases set locks each answer ("You can't come back to it"). `main` was merged in
-(Review of Systems archived 2026-12-10; the smoke test follows the live hubs). The session used about 2 hours, no usage
-stop: the drafts, the checks and the fixes all went through agents, and the main context stayed small.
+(Review of Systems archived 2026-12-10; the smoke test follows the live hubs). The session took about 35 minutes with
+no usage stop: the drafts, the checks and the fixes all went through agents, and the main context stayed small.
 
 **Done 2026-12-10 (#638, T-21 part A, infect):** infect is in `config.UNITS` as `preview` after anes, with
 `src/boards/units/infect/`: `unit.js` (U17), Core notes (3,204 words) and Deep dive (6,762), eleven sections
