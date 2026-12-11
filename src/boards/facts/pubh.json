@@ -6259,7 +6259,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "Community water fluoridation is adjusting the fluoride in drinking water to the level recommended for preventing caries. The U.S. Public Health Service (PHS) recommended level, set in 2015, is 0.7 mg/L (the 'optimal level'), chosen as the best balance of caries protection against the risk of dental fluorosis. It is a recommendation, not an enforceable standard: CDC does not mandate fluoridation, no federal law requires it, and the decision is made by state or local governments (sometimes by voters).",
-   "conditions": "0.7 mg/L = 0.7 ppm. Federal status in flux since April 2025 (FLU-19): as of CDC's page read 2026-12-11 the 0.7 mg/L recommendation is still listed. Key 0.7 mg/L as the PHS (2015) recommended level, not as an EPA limit (EPA limits: FLU-3). No federal mandate, but some states require water systems of a certain size to fluoridate (CDC); key only the federal point.",
+   "conditions": "0.7 mg/L = 0.7 ppm. Federal status in flux since April 2025 (FLU-16): as of CDC's page read 2026-12-11 the 0.7 mg/L recommendation is still listed. Key 0.7 mg/L as the PHS (2015) recommended level, not as an EPA limit (EPA limits: FLU-3). No federal mandate, but some states require water systems of a certain size to fluoridate (CDC); key only the federal point.",
    "stem_names": [
     "PHS",
     "CDC"
@@ -6379,7 +6379,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "EPA's limits for fluoride in public drinking water (set 1986): the enforceable maximum contaminant level (MCL) is 4.0 mg/L, to protect against crippling skeletal fluorosis (derived from 10 mg/L with a margin of safety); the secondary MCL is 2.0 mg/L, non-enforceable, to protect children against dental fluorosis, and systems that exceed it must notify customers. The WHO drinking-water guideline value is 1.5 mg/L. All three are ceilings, distinct from the 0.7 mg/L PHS recommended level for fluoridation.",
-   "conditions": "Look-alike numbers: 0.7 (PHS recommended), 1.5 (WHO guideline), 2.0 (EPA secondary, dental fluorosis, cosmetic), 4.0 (EPA MCL, enforceable, skeletal fluorosis). The 4.0 MCL is under EPA review in 2026 (FLU-18) but unchanged as of EPA's page updated 2026-08-03.",
+   "conditions": "Look-alike numbers: 0.7 (PHS recommended), 1.5 (WHO guideline), 2.0 (EPA secondary, dental fluorosis, cosmetic), 4.0 (EPA MCL, enforceable, skeletal fluorosis). The 4.0 MCL is under EPA review in 2026 (FLU-15) but unchanged as of EPA's page updated 2026-08-03.",
    "stem_names": [
     "EPA"
    ],
@@ -6689,9 +6689,7 @@
      "quote": "as of December 31, 2022"
     }
    ],
-   "see": [
-    "FLU-20"
-   ],
+   "see": [],
    "units": [
     "pubh"
    ],
@@ -7262,8 +7260,8 @@
     "ADA"
    ],
    "data": {
-    "under3": "smear/rice grain ~0.1 g",
-    "age3to6": "pea-size ~0.25 g"
+    "under3": "smear (rice grain) ~0.1 g toothpaste = ~0.1 mg fluoride",
+    "age3to6": "pea-size ~0.25 g toothpaste = ~0.25 mg fluoride"
    },
    "cites": [
     {
@@ -7275,6 +7273,11 @@
      "src": "ada-fluoride-toothpaste",
      "loc": "Children",
      "quote": "a child using a pea-sized amount (approximately 0.25 g toothpaste or 0.25 mg fluoride)"
+    },
+    {
+     "src": "ada-fluoride-toothpaste",
+     "loc": "Fluoride toothpaste",
+     "quote": "using a rice-sized smear of toothpaste (approximately 0.1 gram of toothpaste or 0.1 milligram of fluoride)"
     },
     {
      "src": "ada-fluoride-toothpaste",
@@ -7290,7 +7293,10 @@
     "peds"
    ],
    "topic": "fluoride-toothpaste",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: data in grams of toothpaste and mg of fluoride; the smear figure quoted."
+   ]
   },
   {
    "id": "FLU-19",
@@ -7587,8 +7593,7 @@
    ],
    "see": [
     "ACD-2",
-    "ACD-11",
-    "ACD-12"
+    "ACD-11"
    ],
    "units": [
     "pubh",
