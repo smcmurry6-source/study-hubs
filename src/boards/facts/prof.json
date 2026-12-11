@@ -445,10 +445,23 @@
     {
      "src": "ada-code-2023",
      "loc": "Code 2.E Postexposure, Bloodborne Pathogens",
+     "quote": "providing information concerning the dentist’s own bloodborne pathogen status to the evaluating health care practitioner, if the dentist is the source individual"
+    },
+    {
+     "src": "ada-code-2023",
+     "loc": "Code 2.E Postexposure, Bloodborne Pathogens",
      "quote": "to submitting to testing that will assist in the evaluation of the patient."
+    },
+    {
+     "src": "ada-code-2023",
+     "loc": "Code 2.E Postexposure, Bloodborne Pathogens",
+     "quote": "If a staff member or other third person is the source individual, the dentist should encourage that person to cooperate as needed for the patient’s evaluation."
     }
    ],
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: added quotes for the dentist-as-source disclosure of bloodborne pathogen status and for encouraging a staff or third-person source to cooperate (checker: two claim parts had no quote)."
+   ]
   },
   {
    "id": "ETH-17",
@@ -1938,12 +1951,17 @@
    "id": "ICR-22",
    "status": "verified",
    "risk": "high",
-   "claim": "Protective stabilization (with or without a device; a mouth prop in a compliant child does not count) requires informed consent from a parent, obtained and documented in the record before it is used; separate, detailed written consent forms are advised for protective stabilization, sedation and general anesthesia. The record of stabilization includes its indication, type, the consent, the reason for excluding the parent (if done), its duration, the behavior rating during it, any untoward outcomes such as skin markings, and implications for future visits. For sedation, consent is obtained from the parent and documented before sedation.",
-   "conditions": "AAPD Best Practices, Behavior guidance for the pediatric dental patient (latest revision 2024; Reference Manual 2025) and AAPD Best Practices, Informed consent (latest revision 2023; Reference Manual 2025). AAPD guidance; state rules for sedation consent and documentation vary. Name AAPD when keying.",
+   "claim": "Protective stabilization (with or without a restrictive device; a mouth prop in a compliant child does not count) requires informed consent from a parent, obtained and documented in the record before it is used. AAPD notes that separate, detailed written consent forms for sedation, general anesthesia and protective stabilization increase the parent's awareness of the procedures and their significant risks. The patient's record of stabilization must include its indication, type, the informed consent, the reason for excluding the parent (when applicable), its duration, the behavior rating during it, any untoward outcomes such as skin markings, and the implications for future appointments. For sedation, consent is obtained from the parent and documented before sedation.",
+   "conditions": "AAPD Best Practices, Behavior guidance for the pediatric dental patient (latest revision 2024; Reference Manual 2025) and AAPD Best Practices, Informed consent (latest revision 2023; Reference Manual 2025). AAPD guidance; state rules for sedation consent and documentation vary. Name AAPD when keying. The consent guideline describes what separate written forms do (raise awareness of the procedures and risks); it does not itself require them: never key 'separate written forms are required'.",
    "stem_names": [
     "AAPD"
    ],
    "cites": [
+    {
+     "src": "aapd-behavior",
+     "loc": "Protective stabilization",
+     "quote": "Protective stabilization, with or without a restrictive device, led by the dentist and performed by the dental team requires informed consent from a parent."
+    },
     {
      "src": "aapd-behavior",
      "loc": "Protective stabilization",
@@ -1961,6 +1979,26 @@
     },
     {
      "src": "aapd-behavior",
+     "loc": "Protective stabilization, documentation",
+     "quote": "Documentation: The patient’s record must include"
+    },
+    {
+     "src": "aapd-behavior",
+     "loc": "Protective stabilization, documentation",
+     "quote": "reason for parental exclusion during protective stabilization (when applicable);"
+    },
+    {
+     "src": "aapd-behavior",
+     "loc": "Protective stabilization, documentation",
+     "quote": "any untoward outcomes, such as skin markings; and"
+    },
+    {
+     "src": "aapd-behavior",
+     "loc": "Protective stabilization, documentation",
+     "quote": "management implication for future appointments."
+    },
+    {
+     "src": "aapd-behavior",
      "loc": "Sedation, documentation",
      "quote": "informed consent that is obtained from the parent and documented prior to the use of sedation;"
     }
@@ -1974,7 +2012,10 @@
     "anes"
    ],
    "topic": "behavior-guidance",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: claim no longer says separate written consent forms are 'advised' (the AAPD Background only says they increase awareness); added quotes for parental consent with or without a device and for the stabilization documentation list."
+   ]
   },
   {
    "id": "ICR-23",
@@ -2313,8 +2354,13 @@
    "status": "verified",
    "risk": "high",
    "claim": "HIPAA does not stand in the way of a child abuse report: a covered entity may disclose PHI without the patient's or parent's authorization to a public health authority or other government authority authorized by law to receive reports of child abuse or neglect. The same section permits disclosures to public health authorities for disease, injury and vital-event reporting and surveillance.",
-   "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.512(b)(1)(i)-(ii). The duty to report comes from state law (ABU-2); HIPAA only permits the disclosure. Adult victims follow different conditions (HPA-11).",
+   "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.512(b)(1)(i)-(ii). The duty to report comes from state law (ABU-2); HIPAA only permits the disclosure. Adult victims follow different conditions (HPA-11). Child abuse reports go under (b)(1)(ii), not the adult-victim rules of (c), which begin 'Except for reports of child abuse or neglect permitted by paragraph (b)(1)(ii)'.",
    "cites": [
+    {
+     "src": "cfr-45-164-512",
+     "loc": "45 CFR 164.512 introductory text",
+     "quote": "a covered entity may use or disclose protected health information without the written authorization of the individual, as described in § 164.508, or the opportunity for the individual to agree or object"
+    },
     {
      "src": "cfr-45-164-512",
      "loc": "45 CFR 164.512(b)(1)(ii)",
@@ -2324,6 +2370,11 @@
      "src": "cfr-45-164-512",
      "loc": "45 CFR 164.512(b)(1)(i)",
      "quote": "for the purpose of preventing or controlling disease, injury, or disability, including, but not limited to, the reporting of disease, injury, vital events such as birth or death"
+    },
+    {
+     "src": "cfr-45-164-512",
+     "loc": "45 CFR 164.512(c)(1)",
+     "quote": "Except for reports of child abuse or neglect permitted by paragraph (b)(1)(ii) of this section"
     }
    ],
    "see": [
@@ -2335,14 +2386,17 @@
     "peds"
    ],
    "topic": "hipaa-abuse-reporting",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: added the 164.512 opening-sentence quote that carries 'without authorization', and the (c)(1) carve-out sending child abuse reports to (b)(1)(ii)."
+   ]
   },
   {
    "id": "HPA-11",
    "status": "verified",
    "risk": "high",
-   "claim": "For an adult the provider reasonably believes is a victim of abuse, neglect or domestic violence, HIPAA permits disclosure to a government authority (such as adult protective services) authorized to receive such reports when the report is required by law, when the patient agrees, or, where a statute expressly authorizes it, when the provider judges it necessary to prevent serious harm (or the patient is incapacitated, under conditions). The provider must promptly tell the patient that a report has been or will be made, unless doing so would place the patient at risk of serious harm.",
-   "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.512(c) (October 1, 2024 edition). Whether an adult report is mandatory is state law and varies (elder abuse often is; intimate partner violence often is not); never key a single national rule. Ethics (ADA Code 3.E.1) asks the dentist to respect a competent adult's wish not to report where the law does not require it (ABU-10).",
+   "claim": "For an adult the provider reasonably believes is a victim of abuse, neglect or domestic violence, HIPAA permits disclosure to a government authority (such as adult protective services) authorized to receive such reports when the report is required by law, when the patient agrees, or, where a statute expressly authorizes it, when the provider judges it necessary to prevent serious harm (or the patient is incapacitated, under conditions). The provider must promptly tell the patient that a report has been or will be made, unless the provider believes doing so would place the patient at risk of serious harm, or the person to be told is a personal representative the provider reasonably believes is responsible for the abuse (and telling them would not be in the patient's best interests).",
+   "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.512(c) (October 1, 2024 edition). Whether an adult report is mandatory is state law and varies by state and by victim type; never key a single national rule. Ethics (ADA Code 3.E.1) asks the dentist to respect a competent adult's wish not to report where the law does not require it (ABU-10).",
    "cites": [
     {
      "src": "cfr-45-164-512",
@@ -2358,6 +2412,11 @@
      "src": "cfr-45-164-512",
      "loc": "45 CFR 164.512(c)(2)",
      "quote": "must promptly inform the individual that such a report has been or will be made, except if: (i) The covered entity, in the exercise of professional judgment, believes informing the individual would place the individual at risk of serious harm"
+    },
+    {
+     "src": "cfr-45-164-512",
+     "loc": "45 CFR 164.512(c)(2)(ii)",
+     "quote": "The covered entity would be informing a personal representative, and the covered entity reasonably believes the personal representative is responsible for the abuse, neglect, or other injury"
     }
    ],
    "see": [
@@ -2369,19 +2428,27 @@
     "prof"
    ],
    "topic": "hipaa-abuse-reporting",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: added the second exception to promptly informing the patient (a personal representative believed responsible for the abuse, 164.512(c)(2)(ii)) with its quote; reworded the unsourced elder-abuse/intimate-partner-violence generalization in conditions."
+   ]
   },
   {
    "id": "HPA-12",
    "status": "verified",
    "risk": "high",
-   "claim": "Patients have a right to inspect and obtain a copy of their PHI in the designated record set (psychotherapy notes excluded). The covered entity must act on a request no later than 30 days after receiving it, and may take one extension of no more than 30 more days, only if it gives the patient a written statement of the reason and the expected date within the first 30 days. A request may be required to be in writing if patients are told so.",
+   "claim": "Patients have a right to inspect and obtain a copy of their PHI in the designated record set (except psychotherapy notes and information compiled in reasonable anticipation of, or for use in, a civil, criminal or administrative proceeding). The covered entity must act on a request no later than 30 days after receiving it, and may take one extension of no more than 30 more days, only if it gives the patient a written statement of the reason and the expected date within the first 30 days. A request may be required to be in writing if patients are told so.",
    "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.524(a)(1) and (b)(2) (October 1, 2024 edition). The 30 + 30 days are the federal ceiling; a state may require faster. A 2021 HHS proposal to shorten this to 15 days was not in effect in this edition: don't key 15. HIPAA's own text says nothing about unpaid bills; the ADA Code (REC-5) is the source for releasing records regardless of an unpaid balance.",
    "cites": [
     {
      "src": "cfr-45-164-524",
      "loc": "45 CFR 164.524(a)(1)",
-     "quote": "an individual has a right of access to inspect and obtain a copy of protected health information about the individual in a designated record set, for as long as the protected health information is maintained in the designated record set, except for: (i) Psychotherapy notes"
+     "quote": "an individual has a right of access to inspect and obtain a copy of protected health information about the individual in a designated record set, for as long as the protected health information is maintained in the designated record set, except for: (i) Psychotherapy notes; and (ii) Information compiled in reasonable anticipation of, or for use in, a civil, criminal, or administrative action or proceeding."
+    },
+    {
+     "src": "cfr-45-164-524",
+     "loc": "45 CFR 164.524(b)(1)",
+     "quote": "The covered entity may require individuals to make requests for access in writing, provided that it informs individuals of such a requirement."
     },
     {
      "src": "cfr-45-164-524",
@@ -2392,6 +2459,11 @@
      "src": "cfr-45-164-524",
      "loc": "45 CFR 164.524(b)(2)(ii)",
      "quote": "the covered entity may extend the time for such actions by no more than 30 days"
+    },
+    {
+     "src": "cfr-45-164-524",
+     "loc": "45 CFR 164.524(b)(2)(ii)(A)",
+     "quote": "(A) The covered entity, within the time limit set by paragraph (b)(2)(i) of this section, as applicable, provides the individual with a written statement of the reasons for the delay and the date by which the covered entity will complete its action on the request"
     },
     {
      "src": "cfr-45-164-524",
@@ -2407,7 +2479,10 @@
     "prof"
    ],
    "topic": "hipaa-right-of-access",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: claim now names both exclusions from the right of access (psychotherapy notes and information compiled for legal proceedings); added quotes for the written-request rule (b)(1) and the extension's written-statement condition (b)(2)(ii)(A)."
+   ]
   },
   {
    "id": "HPA-13",
@@ -2423,8 +2498,18 @@
     },
     {
      "src": "cfr-45-164-524",
-     "loc": "45 CFR 164.524(c)(4)(ii)-(iii)",
+     "loc": "45 CFR 164.524(c)(4)(ii)",
+     "quote": "(ii) Supplies for creating the paper copy or electronic media if the individual requests that the electronic copy be provided on portable media;"
+    },
+    {
+     "src": "cfr-45-164-524",
+     "loc": "45 CFR 164.524(c)(4)(iii)",
      "quote": "(iii) Postage, when the individual has requested the copy, or the summary or explanation, be mailed"
+    },
+    {
+     "src": "cfr-45-164-524",
+     "loc": "45 CFR 164.524(c)(4)(iv)",
+     "quote": "(iv) Preparing an explanation or summary of the protected health information, if agreed to by the individual"
     }
    ],
    "see": [
@@ -2434,14 +2519,17 @@
     "prof"
    ],
    "topic": "hipaa-right-of-access",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: quoted all four permitted fee items (added supplies (ii) and summary (iv)); fixed the postage cite's loc to (c)(4)(iii)."
+   ]
   },
   {
    "id": "HPA-14",
    "status": "verified",
    "risk": "high",
-   "claim": "Patients have a right to request amendment of their PHI in the designated record set. The covered entity must act within 60 days (one extension of up to 30 days). It may deny the request if the information is accurate and complete, was not created by it, or is not part of the designated record set; on denial it must say why in writing and let the patient file a statement of disagreement, which travels with future disclosures if requested.",
-   "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.526 (October 1, 2024 edition). Note the different clocks: access 30 days, amendment 60 days, accounting 60 days.",
+   "claim": "Patients have a right to request amendment of their PHI in the designated record set. The covered entity must act within 60 days (one extension of up to 30 days). It may deny the request if the information was not created by it (unless the patient gives a reasonable basis to believe the originator is no longer available to act on it), is not part of the designated record set, would not be available for inspection under the right of access, or is accurate and complete. A denial must be written and give its basis, and the patient may file a written statement of disagreement; once one is filed, it (or an accurate summary) must go with every later disclosure of that information. A patient who files none may ask that the request and the denial go with future disclosures.",
+   "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.526 (October 1, 2024 edition). Note the different clocks: access 30 days, amendment 60 days, accounting 60 days. Don't key the statement of disagreement as going with later disclosures only on request: once filed, it must; 'on request' applies only to the request and denial when no statement was filed.",
    "cites": [
     {
      "src": "cfr-45-164-526",
@@ -2455,13 +2543,48 @@
     },
     {
      "src": "cfr-45-164-526",
+     "loc": "45 CFR 164.526(b)(2)(ii)",
+     "quote": "the covered entity may extend the time for such action by no more than 30 days"
+    },
+    {
+     "src": "cfr-45-164-526",
+     "loc": "45 CFR 164.526(a)(2)(i)",
+     "quote": "(i) Was not created by the covered entity, unless the individual provides a reasonable basis to believe that the originator of protected health information is no longer available to act on the requested amendment;"
+    },
+    {
+     "src": "cfr-45-164-526",
+     "loc": "45 CFR 164.526(a)(2)(ii)-(iii)",
+     "quote": "(ii) Is not part of the designated record set; (iii) Would not be available for inspection under § 164.524; or"
+    },
+    {
+     "src": "cfr-45-164-526",
      "loc": "45 CFR 164.526(a)(2)(iv)",
      "quote": "(iv) Is accurate and complete."
     },
     {
      "src": "cfr-45-164-526",
-     "loc": "45 CFR 164.526(d)",
+     "loc": "45 CFR 164.526(d)(1)",
+     "quote": "The covered entity must provide the individual with a timely, written denial"
+    },
+    {
+     "src": "cfr-45-164-526",
+     "loc": "45 CFR 164.526(d)(1)(i)",
+     "quote": "(i) The basis for the denial, in accordance with paragraph (a)(2) of this section;"
+    },
+    {
+     "src": "cfr-45-164-526",
+     "loc": "45 CFR 164.526(d)(2)",
      "quote": "The covered entity must permit the individual to submit to the covered entity a written statement disagreeing with the denial"
+    },
+    {
+     "src": "cfr-45-164-526",
+     "loc": "45 CFR 164.526(d)(5)(i)",
+     "quote": "If a statement of disagreement has been submitted by the individual, the covered entity must include the material appended"
+    },
+    {
+     "src": "cfr-45-164-526",
+     "loc": "45 CFR 164.526(d)(1)(iii)",
+     "quote": "if the individual does not submit a statement of disagreement, the individual may request that the covered entity provide the individual's request for amendment and the denial with any future disclosures"
     }
    ],
    "see": [
@@ -2472,14 +2595,17 @@
     "prof"
    ],
    "topic": "hipaa-amendment",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: corrected a misreading: a filed statement of disagreement must go with later disclosures (164.526(d)(5)(i)); 'if requested' applies only when no statement is filed ((d)(1)(iii)). Added the 'unless the originator is no longer available' qualifier and the 'not available for inspection' ground; quoted the 30-day extension and the written denial with its basis; fixed the disagreement cite's loc to (d)(2)."
+   ]
   },
   {
    "id": "HPA-15",
    "status": "verified",
    "risk": "high",
-   "claim": "Patients may request an accounting of disclosures of their PHI made in the 6 years before the request. Disclosures for treatment, payment and health care operations, to the patient, under an authorization, and to family or friends involved in care are excluded (so the accounting mainly lists disclosures such as public health or abuse reports). The covered entity must respond within 60 days, and the first accounting in any 12-month period is free; later ones may carry a reasonable, cost-based fee if the patient is told in advance.",
-   "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.528 (October 1, 2024 edition).",
+   "claim": "Patients may request an accounting of disclosures of their PHI made in the 6 years before the request. Disclosures for treatment, payment and health care operations, to the patient, incident to a permitted use or disclosure, under an authorization, for the facility directory or to persons involved in care, and a few others (such as national security, correctional or law enforcement custody, a limited data set, or before the compliance date) are excluded, so the accounting mainly lists disclosures such as public health or abuse reports. The covered entity must respond within 60 days (one extension of up to 30 days), and the first accounting in any 12-month period is free; later ones in that period may carry a reasonable, cost-based fee if the patient is told of it in advance.",
+   "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.528 (October 1, 2024 edition). The 60 days is not absolute: one extension of up to 30 days is allowed with a written statement of the reason and date.",
    "cites": [
     {
      "src": "cfr-45-164-528",
@@ -2488,13 +2614,43 @@
     },
     {
      "src": "cfr-45-164-528",
+     "loc": "45 CFR 164.528(a)(1)(ii)-(iii)",
+     "quote": "(ii) To individuals of protected health information about them as provided in § 164.502; (iii) Incident to a use or disclosure otherwise permitted or required by this subpart"
+    },
+    {
+     "src": "cfr-45-164-528",
+     "loc": "45 CFR 164.528(a)(1)(iv)",
+     "quote": "(iv) Pursuant to an authorization as provided in § 164.508;"
+    },
+    {
+     "src": "cfr-45-164-528",
+     "loc": "45 CFR 164.528(a)(1)(v)",
+     "quote": "(v) For the facility's directory or to persons involved in the individual's care or other notification purposes"
+    },
+    {
+     "src": "cfr-45-164-528",
+     "loc": "45 CFR 164.528(a)(1)(vi)-(ix)",
+     "quote": "(viii) As part of a limited data set in accordance with § 164.514(e); or (ix) That occurred prior to the compliance date for the covered entity."
+    },
+    {
+     "src": "cfr-45-164-528",
      "loc": "45 CFR 164.528(c)(1)",
      "quote": "no later than 60 days after receipt of such a request"
     },
     {
      "src": "cfr-45-164-528",
+     "loc": "45 CFR 164.528(c)(1)(ii)",
+     "quote": "may extend the time to provide the accounting by no more than 30 days"
+    },
+    {
+     "src": "cfr-45-164-528",
      "loc": "45 CFR 164.528(c)(2)",
      "quote": "first accounting to an individual in any 12 month period without charge."
+    },
+    {
+     "src": "cfr-45-164-528",
+     "loc": "45 CFR 164.528(c)(2)",
+     "quote": "may impose a reasonable, cost-based fee for each subsequent request for an accounting by the same individual within the 12 month period, provided that the covered entity informs the individual in advance of the fee"
     }
    ],
    "see": [
@@ -2504,14 +2660,17 @@
     "prof"
    ],
    "topic": "hipaa-accounting",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: quoted the other exclusions (to the patient, incident, authorization, directory/persons involved in care, limited data set, pre-compliance) and widened the claim's list; added the one 30-day extension and the fee rule for later requests, with quotes."
+   ]
   },
   {
    "id": "HPA-16",
    "status": "verified",
    "risk": "high",
-   "claim": "A breach is an impermissible acquisition, access, use or disclosure of PHI that compromises its security or privacy. Any impermissible use or disclosure is presumed to be a breach unless the covered entity shows a low probability that the PHI was compromised, based on a risk assessment of at least four factors: the nature and extent of the PHI, the unauthorized person who received it, whether it was actually acquired or viewed, and how far the risk was mitigated. Narrow exceptions include good-faith unintentional access by a workforce member acting within authority.",
-   "conditions": "Federal law: HIPAA Breach Notification Rule, 45 CFR 164.402 (October 1, 2024 edition). Notification duties apply to unsecured PHI (not rendered unusable or unreadable, e.g., by encryption).",
+   "claim": "A breach is an impermissible acquisition, access, use or disclosure of PHI that compromises its security or privacy. Any impermissible use or disclosure is presumed to be a breach unless the covered entity shows a low probability that the PHI was compromised, based on a risk assessment of at least four factors: the nature and extent of the PHI, the unauthorized person who received it, whether it was actually acquired or viewed, and how far the risk was mitigated. Narrow exceptions include unintentional access or use by a workforce member acting in good faith and within the scope of authority that leads to no further impermissible use or disclosure.",
+   "conditions": "Federal law: HIPAA Breach Notification Rule, 45 CFR 164.402 (October 1, 2024 edition). Notification duties apply to unsecured PHI (not rendered unusable or unreadable, e.g., by encryption). The other two exceptions in the definition are an inadvertent disclosure between persons authorized to access PHI at the same entity, and a disclosure where the entity believes in good faith the recipient could not reasonably have retained the information.",
    "cites": [
     {
      "src": "cfr-45-164-402",
@@ -2525,8 +2684,33 @@
     },
     {
      "src": "cfr-45-164-402",
+     "loc": "45 CFR 164.402, definition of breach, (2)(i)",
+     "quote": "(i) The nature and extent of the protected health information involved"
+    },
+    {
+     "src": "cfr-45-164-402",
+     "loc": "45 CFR 164.402, definition of breach, (2)(ii)",
+     "quote": "(ii) The unauthorized person who used the protected health information or to whom the disclosure was made;"
+    },
+    {
+     "src": "cfr-45-164-402",
+     "loc": "45 CFR 164.402, definition of breach, (2)(iii)",
+     "quote": "(iii) Whether the protected health information was actually acquired or viewed; and"
+    },
+    {
+     "src": "cfr-45-164-402",
+     "loc": "45 CFR 164.402, definition of breach, (2)(iv)",
+     "quote": "(iv) The extent to which the risk to the protected health information has been mitigated."
+    },
+    {
+     "src": "cfr-45-164-402",
+     "loc": "45 CFR 164.402, definition of breach, (1)(i)",
+     "quote": "if such acquisition, access, or use was made in good faith and within the scope of authority and does not result in further use or disclosure"
+    },
+    {
+     "src": "cfr-45-164-402",
      "loc": "45 CFR 164.402, definition of unsecured PHI",
-     "quote": "Unsecured protected health information means protected health information that is not rendered unusable, unreadable, or indecipherable to unauthori"
+     "quote": "Unsecured protected health information means protected health information that is not rendered unusable, unreadable, or indecipherable to unauthorized persons through the use of a technology or methodology specified by the Secretary"
     }
    ],
    "see": [
@@ -2537,7 +2721,10 @@
     "prof"
    ],
    "topic": "hipaa-breach",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: quoted the four risk-assessment factors and the workforce good-faith exception; the exception now carries its 'no further impermissible use or disclosure' condition; the other two exceptions named in conditions; finished the cut-off unsecured-PHI quote."
+   ]
   },
   {
    "id": "HPA-17",
@@ -2571,13 +2758,18 @@
    "id": "HPA-18",
    "status": "verified",
    "risk": "high",
-   "claim": "A breach of unsecured PHI involving more than 500 residents of a state or jurisdiction also requires notice to prominent media outlets serving it, within the same 60-day limit. HHS (the Secretary) is notified of every breach: for 500 or more individuals, at the same time as the individual notices; for fewer than 500, the covered entity keeps a log and reports them to HHS no later than 60 days after the end of the calendar year.",
+   "claim": "A breach of unsecured PHI involving more than 500 residents of a state or jurisdiction also requires notice to prominent media outlets serving it, without unreasonable delay and within the same 60-day limit. HHS (the Secretary) is notified of every breach: for 500 or more individuals, at the same time as the individual notices; for fewer than 500, the covered entity keeps a log and reports them to HHS no later than 60 days after the end of the calendar year.",
    "conditions": "Federal law: 45 CFR 164.406 and 164.408 (October 1, 2024 edition). Note the wording: media notice is for 'more than 500 residents' of a state; the HHS threshold is '500 or more individuals'. Key 'a breach affecting 500 or more' as triggering contemporaneous HHS notice; don't key a small breach as needing no HHS report at all.",
    "cites": [
     {
      "src": "cfr-45-164-406",
      "loc": "45 CFR 164.406(a)",
      "quote": "For a breach of unsecured protected health information involving more than 500 residents of a State or jurisdiction, a covered entity shall, following the discovery of the breach as provided in § 164.404(a)(2), notify prominent media outlets serving the State or jurisdiction."
+    },
+    {
+     "src": "cfr-45-164-406",
+     "loc": "45 CFR 164.406(b)",
+     "quote": "a covered entity shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach."
     },
     {
      "src": "cfr-45-164-408",
@@ -2597,7 +2789,10 @@
     "prof"
    ],
    "topic": "hipaa-breach",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: added the 164.406(b) quote for the media notice's timing (without unreasonable delay, no later than 60 days)."
+   ]
   },
   {
    "id": "HPA-19",
@@ -2839,13 +3034,18 @@
    "id": "REC-4",
    "status": "verified",
    "risk": "high",
-   "claim": "How long dental records must be kept is set by each state (and often differs for minors' records), so the dentist must know the local requirement; when the period ends, records must be destroyed securely so personal information stays protected.",
-   "conditions": "AAPD Best Practices: Recordkeeping (2021). No federal law sets a retention period for clinical dental records: never key a single number of years as national. HIPAA's 6 years applies to its compliance documentation, not the chart (HPA-20). Minors' records are often kept until some years past the age of majority, but the details vary by state.",
+   "claim": "How long records of child patients must be kept varies greatly by jurisdiction, so the dentist must know the local requirement and keep the records safely secured for that period; when it ends, the records must be securely destroyed so all personal information stays protected.",
+   "conditions": "AAPD Best Practices: Recordkeeping (2021). The source speaks of child patients' records and says only that retention varies by jurisdiction: never key a single number of years. Unsourced in this record (teaching points; items must not key on them): that no federal law sets a retention period for the clinical chart (HIPAA's 6 years applies to its compliance documentation, HPA-20, where the chart point is an inference), and that minors' records are often kept until some years past the age of majority.",
    "cites": [
     {
      "src": "aapd-recordkeeping-2021",
      "loc": "Correction of records and records retention",
      "quote": "The length of time for retention of records of child patients varies greatly by jurisdiction."
+    },
+    {
+     "src": "aapd-recordkeeping-2021",
+     "loc": "Correction of records and records retention",
+     "quote": "The clinician should be aware of his specific jurisdiction’s requirements and keep the records safely secured for the specified time."
     },
     {
      "src": "aapd-recordkeeping-2021",
@@ -2861,7 +3061,10 @@
     "peds"
    ],
    "topic": "dental-records",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: narrowed the claim to what AAPD says (retention of child patients' records varies by jurisdiction; know and follow it; destroy securely), dropping 'set by each state for all records' and 'often differs for minors'; marked the federal and age-of-majority points as unsourced; added the 'specific jurisdiction's requirements' quote."
+   ]
   },
   {
    "id": "REC-5",
@@ -2927,12 +3130,22 @@
    "status": "verified",
    "risk": "high",
    "claim": "Every state requires health care providers, dentists included, to report suspected child abuse or neglect; the report goes to child protective services (social services) or law enforcement. CAPTA conditions federal grants on states having mandatory reporting laws. The ADA Code also obliges dentists to know the signs of abuse and neglect and report suspected cases as state law requires.",
-   "conditions": "Federal law requires each state to have mandatory reporting (42 U.S.C. 5106a(b)(2)(B)(i), 2023 edition); the duty itself is state law, and the agency, timing and form of the report vary by state. AAPD/AAP clinical report (2017): 'all 50 states'. ADA Code 3.E (2023) is ethics. A dentist's duty is personal: telling a colleague or office manager is not a substitute where state law requires the dentist to report.",
+   "conditions": "CAPTA makes a state law for mandatory reporting a condition of a state's eligibility for federal grants (a Governor's certification in the state plan; 42 U.S.C. 5106a(b)(1)-(2)(B)(i), 2023 edition); it does not itself require reporting. The duty itself is state law, and the agency, timing and form of the report vary by state. AAPD/AAP clinical report (2017): 'all 50 states'. ADA Code 3.E (2023) is ethics. Telling a colleague or the head of an institution: in many states (17 plus DC and the Virgin Islands, per CWIG 2023) the law says internal policies do not relieve the mandatory reporter of the duty, but in some the institution's head makes the report; don't key a single national rule on institutional reporting.",
    "cites": [
     {
      "src": "aapd-aap-child-abuse-2017",
      "loc": "Abstract",
      "quote": "In all 50 states, health care providers (including dentists) are mandated to report suspected cases of abuse and neglect to social service or law enforcement agencies."
+    },
+    {
+     "src": "capta-5106a",
+     "loc": "42 U.S.C. 5106a(b)(1)(A)",
+     "quote": "To be eligible to receive a grant under this section, a State shall submit to the Secretary a State plan"
+    },
+    {
+     "src": "capta-5106a",
+     "loc": "42 U.S.C. 5106a(b)(2)(B)",
+     "quote": "an assurance in the form of a certification by the Governor of the State that the State has in effect and is enforcing a State law"
     },
     {
      "src": "capta-5106a",
@@ -2943,6 +3156,11 @@
      "src": "ada-code-2023",
      "loc": "Section 3.E, Abuse and Neglect",
      "quote": "Dentists shall be obliged to become familiar with the signs of abuse and neglect and to report suspected cases to the proper authorities, consistent with state laws."
+    },
+    {
+     "src": "cwig-mandatory-reporting-2023",
+     "loc": "Institutional responsibility to report",
+     "quote": "regardless of any policies within the organization, the mandatory reporter is not relieved of their responsibility to report"
     }
    ],
    "see": [
@@ -2955,19 +3173,32 @@
     "peds"
    ],
    "topic": "child-abuse",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: conditions corrected: CAPTA makes mandatory reporting a condition of grant eligibility, not an outright requirement; added the eligibility and Governor-certification quotes. The unsourced 'duty is personal' line was replaced with the CWIG institutional-reporting finding (varies by state), quoted."
+   ]
   },
   {
    "id": "ABU-3",
    "status": "partial",
    "risk": "high",
-   "claim": "The threshold for a mandated report is reasonable suspicion (reason to believe), not proof: the reporter reports the facts and circumstances that led to the suspicion and does not have to prove abuse occurred. Investigation is the job of child protective services or law enforcement, so the dentist reports promptly rather than investigating or confronting the caregiver.",
-   "conditions": "PARTIAL: the suspicion-not-proof standard and reporting for investigation are quoted; 'not investigating or confronting the caregiver' is the standard inference. HHS Child Welfare Information Gateway, Mandatory Reporting of Child Abuse and Neglect (current through May 2023), and the AAPD/AAP clinical report (2017). The exact statutory wording ('reasonable cause to suspect', 'reason to believe') varies by state. 'Not confronting the caregiver' is the standard teaching that follows from leaving investigation to the authorities; it is not quoted here.",
+   "claim": "The usual threshold for a mandated report is suspicion or reason to believe, not proof (the exact standard varies by state): the reporter reports the facts and circumstances that led to the suspicion and does not have to prove abuse occurred. Investigation is the job of child protective services or law enforcement, so the dentist reports rather than investigating or confronting the caregiver.",
+   "conditions": "PARTIAL: the suspicion-not-proof standard, reporting the facts and circumstances, and reporting for investigation are quoted; 'not investigating or confronting the caregiver' is the standard inference from leaving investigation to the authorities and is not quoted, and no cite here gives a timing standard (don't key 'promptly' or a number of hours on this record). HHS Child Welfare Information Gateway, Mandatory Reporting of Child Abuse and Neglect (current through May 2023), and the AAPD/AAP clinical report (2017). The standard varies from state to state: suspicion or reason to believe is the typical one, and another frequently used standard is knowledge or observation of conditions that would reasonably result in harm; statutory wording ('reasonable cause to suspect', 'reason to believe') varies.",
    "cites": [
     {
      "src": "cwig-mandatory-reporting-2023",
      "loc": "Standards for making a report",
+     "quote": "The circumstances under which a mandatory reporter must make a report vary from State to State."
+    },
+    {
+     "src": "cwig-mandatory-reporting-2023",
+     "loc": "Standards for making a report",
      "quote": "Typically, a report must be made when the reporter, in their official capacity, suspects or has reason to believe that a child has been abused or neglected."
+    },
+    {
+     "src": "cwig-mandatory-reporting-2023",
+     "loc": "Standards for making a report",
+     "quote": "Mandatory reporters are required to report the facts and circumstances that led them to suspect that a child has been abused or neglected."
     },
     {
      "src": "cwig-mandatory-reporting-2023",
@@ -2989,19 +3220,32 @@
     "peds"
    ],
    "topic": "child-abuse",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: claim no longer states a single national threshold (CWIG: it varies by state; suspicion is typical) and drops the unsupported 'promptly'; added quotes for the state-to-state variation and for reporting the facts and circumstances."
+   ]
   },
   {
    "id": "ABU-4",
    "status": "partial",
    "risk": "high",
    "claim": "Reporters who make good-faith reports of suspected or known child abuse or neglect are immune from civil or criminal liability: federal law (CAPTA) requires every state to provide this immunity as a condition of its grant. An unfounded report made in good faith does not expose the dentist to liability; failing to report as required can bring penalties under state law.",
-   "conditions": "PARTIAL: good-faith immunity is quoted; penalties for failure to report are not. Federal law: 42 U.S.C. 5106a(b)(2)(B)(vii) (2023 edition; 'immunity from civil or criminal liability' since the 2019 amendment, earlier 'immunity from prosecution'). The immunity itself is written in each state's statute. PARTIAL point: penalties for failure to report exist in state law and vary; they are not quoted here, so don't key a specific penalty.",
+   "conditions": "PARTIAL: good-faith immunity and its place in the State plan a State submits to be eligible for the CAPTA grant are quoted; penalties for failure to report are not. Federal law: 42 U.S.C. 5106a(b)(1)(A) (State plan for eligibility), (b)(2)(B) (the Governor's certification of a State law) and (b)(2)(B)(vii) (2023 edition; 'immunity from civil or criminal liability' since the 2019 amendment, earlier 'immunity from prosecution'). The immunity itself is written in each state's statute. PARTIAL point: penalties for failure to report exist in state law and vary; they are not quoted here, so don't key a specific penalty.",
    "cites": [
     {
      "src": "capta-5106a",
      "loc": "42 U.S.C. 5106a(b)(2)(B)(vii)",
      "quote": "provisions for immunity from civil or criminal liability under State and local laws and regulations for individuals making good faith reports of suspected or known instances of child abuse or neglect"
+    },
+    {
+     "src": "capta-5106a",
+     "loc": "42 U.S.C. 5106a(b)(1)(A)",
+     "quote": "To be eligible to receive a grant under this section, a State shall submit to the Secretary a State plan"
+    },
+    {
+     "src": "capta-5106a",
+     "loc": "42 U.S.C. 5106a(b)(2)(B)",
+     "quote": "an assurance in the form of a certification by the Governor of the State that the State has in effect and is enforcing a State law"
     }
    ],
    "see": [
@@ -3013,13 +3257,16 @@
     "peds"
    ],
    "topic": "child-abuse",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: added the 5106a(b)(1)(A) and (b)(2)(B) quotes that carry the 'condition of the grant' point, which had no quote (checker verdict)."
+   ]
   },
   {
    "id": "ABU-5",
    "status": "verified",
    "risk": "high",
-   "claim": "The head, face, mouth and neck are injured in more than half of child physical abuse cases, so the dentist is well placed to see it. Inflicted oral injuries include contusions, burns or lacerations of the lips, tongue, mucosa, palate, gingiva or frenum, and fractured, displaced or avulsed teeth; the lips are the most common site. A torn frenum in an infant who is not yet mobile is often the result of abuse. Bruises or scarring at the corners of the mouth suggest a gag. Multiple injuries, injuries in different stages of healing, or a history that does not fit the injury or the child's developmental ability should raise suspicion.",
+   "claim": "Craniofacial, head, face and neck injuries occur in more than half of child physical abuse cases, so the dentist is well placed to see them. Inflicted oral injuries include contusions, burns or lacerations of the tongue, lips, buccal mucosa, palate, gingiva, alveolar mucosa or frenum, and fractured, displaced or avulsed teeth; the lips are the most common site. A torn frenum in an infant who is not yet mobile is often the result of abuse. Bruises, lichenification or scarring at the corners of the mouth may result from a gag. Multiple injuries, injuries in different stages of healing, or a history that does not fit the injury or the child's developmental capabilities should raise suspicion.",
    "conditions": "AAPD/AAP clinical report, Oral and Dental Aspects of Child Abuse and Neglect (2017), a professional guideline. Unintentional mouth injuries are common in mobile toddlers: the mismatch between history and injury is the key, not any single finding. Don't key a torn frenum as proof of abuse.",
    "stem_names": [
     "AAPD"
@@ -3029,6 +3276,11 @@
      "src": "aapd-aap-child-abuse-2017",
      "loc": "Physical Abuse",
      "quote": "Craniofacial, head, face, and neck injuries occur in more than half of child abuse cases."
+    },
+    {
+     "src": "aapd-aap-child-abuse-2017",
+     "loc": "Physical Abuse",
+     "quote": "This form of abuse may result in contusions; burns or lacerations of the tongue, lips, buccal mucosa, palate (soft and hard), gingiva, alveolar mucosa, or frenum; fractured, displaced, or avulsed teeth"
     },
     {
      "src": "aapd-aap-child-abuse-2017",
@@ -3044,6 +3296,16 @@
      "src": "aapd-aap-child-abuse-2017",
      "loc": "Physical Abuse",
      "quote": "Multiple injuries, injuries in different stages of healing, or a discrepant history should arouse suspicion for abuse."
+    },
+    {
+     "src": "aapd-aap-child-abuse-2017",
+     "loc": "Physical Abuse",
+     "quote": "Gags applied to the mouth may result in bruises, lichenification, or scarring at the corners of the mouth."
+    },
+    {
+     "src": "aapd-aap-child-abuse-2017",
+     "loc": "Physical Abuse",
+     "quote": "is consistent with the characteristics of the injury and the child’s developmental capabilities."
     }
    ],
    "see": [
@@ -3055,7 +3317,10 @@
     "peds"
    ],
    "topic": "child-abuse-signs",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: claim said 'head, face, mouth and neck'; the source says 'Craniofacial, head, face, and neck', so it now says that. Added quotes for the injury list, the gag sentence and the history-versus-development point, which had none (checker verdict)."
+   ]
   },
   {
    "id": "ABU-6",
@@ -3166,9 +3431,19 @@
    "id": "ABU-9",
    "status": "verified",
    "risk": "high",
-   "claim": "Suspected elder abuse is reported to the local adult protective services agency (or 911 if the person is in urgent danger). Most states require health professionals to report elder mistreatment, but who must report and how differs by state. As with children, the reporter does not have to prove abuse; the agency investigates.",
-   "conditions": "NIA, Elder Abuse (reviewed July 21, 2023). Mandatory reporting of elder abuse is state law and varies: never key a uniform national duty. HIPAA permits the disclosure when required by law or under 164.512(c)'s other conditions (HPA-11).",
+   "claim": "Suspected elder abuse is reported to an authority such as the local adult protective services agency (or 911 if the person is in urgent danger). NIA notes that most states require doctors (and lawyers) to report elder mistreatment; who must report, including whether dentists are named, is state law. The reporter does not have to prove abuse; professionals investigate.",
+   "conditions": "NIA, Elder Abuse (reviewed July 21, 2023). Mandatory reporting of elder abuse is state law and varies: never key a uniform national duty, and don't key that dentists are mandated reporters nationally (NIA names doctors and lawyers, not dentists). APS is the source's example of who helps, not a quoted reporting destination: key 'report to an authority (e.g., APS)'. HIPAA permits the disclosure when required by law or under 164.512(c)'s other conditions (HPA-11).",
    "cites": [
+    {
+     "src": "nia-elder-abuse",
+     "loc": "How can I help?",
+     "quote": "If you think someone is in urgent danger, call 911."
+    },
+    {
+     "src": "nia-elder-abuse",
+     "loc": "How can I help?",
+     "quote": "if you suspect an older person is being abused, report what you see to an authority."
+    },
     {
      "src": "nia-elder-abuse",
      "loc": "How can I help?",
@@ -3193,14 +3468,17 @@
     "prof"
    ],
    "topic": "elder-abuse",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: claim said most states require 'health professionals' to report; NIA says 'doctors and lawyers', so the claim now says that and leaves dentists to state law. Added quotes for 911 and 'report what you see to an authority' (checker verdict)."
+   ]
   },
   {
    "id": "ABU-10",
    "status": "partial",
    "risk": "high",
-   "claim": "Intimate partner violence (IPV) is abuse or aggression in a romantic relationship, current or former, and includes physical violence, sexual violence, stalking and psychological aggression. For a competent adult victim, reporting laws vary by state and often do not require a report, so the dentist's steady duty is to recognize it, document it, and offer resources and referral, respecting the patient's wish not to report where no law mandates one. USPSTF recommends screening women of reproductive age for IPV (grade B) with referral to support; evidence is insufficient (I) for screening older or vulnerable adults for caregiver abuse.",
-   "conditions": "PARTIAL: definition, USPSTF grade B screening and the ADA respect-the-adult's-wishes rule are quoted; 'document and offer resources' and the I statement are not quoted. CDC, About Intimate Partner Violence (page dated August 19, 2026); USPSTF final recommendation (June 24, 2025, consistent with 2018), a clinical guideline addressed to primary care clinicians; ADA Code Advisory Opinion 3.E.1 (2023), ethics. Whether IPV injuries must be reported is state law (some states require reporting of certain injuries such as weapon wounds): never key a national IPV reporting duty. PARTIAL point: 'document' is not in these quotes; it rests on recordkeeping guidance (REC-2).",
+   "claim": "Intimate partner violence (IPV) is abuse or aggression in a romantic relationship, current or former, and includes physical violence, sexual violence, stalking and psychological aggression. For a competent adult victim, whether a report is required is set by state law; the ADA Code asks the dentist to respect the patient's wish not to report where no law mandates one. USPSTF recommends that clinicians screen women of reproductive age for IPV (grade B), with those who screen positive evaluated and provided or referred for evidence-based interventions; evidence is insufficient (I) for screening older or vulnerable adults for caregiver abuse and neglect.",
+   "conditions": "PARTIAL: the definition, USPSTF grade B screening with referral of those who screen positive, the I statement and the ADA respect-the-adult's-wishes rule are quoted. Not quoted: that the dentist should 'document' (recordkeeping guidance, REC-2) and 'offer resources'; don't key them from this record. CDC, About Intimate Partner Violence (page dated August 19, 2026); USPSTF final recommendation (June 24, 2025, consistent with 2018), a clinical guideline addressed to primary care clinicians, so its grades and referral language are USPSTF's, not a dental duty; ADA Code Advisory Opinion 3.E.1 (2023), ethics. Whether IPV injuries must be reported is state law (some states require reporting of certain injuries such as weapon wounds): never key a national IPV reporting duty, and don't key that reporting laws 'often do not require' a report.",
    "cites": [
     {
      "src": "cdc-ipv",
@@ -3221,18 +3499,36 @@
      "src": "uspstf-ipv-2025",
      "loc": "Recommendation Summary",
      "quote": "The USPSTF recommends that clinicians screen for intimate partner violence (IPV) in women of reproductive age, including those who are pregnant and postpartum."
+    },
+    {
+     "src": "uspstf-ipv-2025",
+     "loc": "Recommendation Summary",
+     "quote": "The USPSTF concludes that the current evidence is insufficient to assess the balance of benefits and harms of screening for caregiver abuse and neglect in older or vulnerable adults."
+    },
+    {
+     "src": "uspstf-ipv-2025",
+     "loc": "Importance",
+     "quote": "those who screen positive are evaluated and, if appropriate, are provided or referred for evidence-based interventions that include multiple components and ongoing support."
     }
    ],
    "see": [
     "HPA-11",
-    "ABU-9"
+    "ABU-9",
+    "REC-2"
    ],
    "units": [
     "prof",
     "pubh"
    ],
    "topic": "intimate-partner-violence",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "stem_names": [
+    "USPSTF",
+    "ADA"
+   ],
+   "errata": [
+    "2026-12-11: dropped 'reporting laws ... often do not require a report' and 'the dentist's steady duty is to recognize, document, and offer resources', which no quote carried; added the USPSTF I statement and referral quotes (the conditions had wrongly called the I statement unquoted); added stem_names USPSTF and ADA (checker verdict)."
+   ]
   },
   {
    "id": "COM-1",
@@ -3624,12 +3920,17 @@
    "id": "COM-12",
    "status": "verified",
    "risk": "high",
-   "claim": "Under the Section 1557 rule (45 CFR 92.201), a covered entity must take reasonable steps to give each individual with limited English proficiency (LEP) meaningful access. Language assistance must be free of charge, accurate and timely, and protect the person's privacy and independent decision-making; when interpretation is needed the entity must offer a qualified interpreter. The patient is not required to accept language assistance.",
+   "claim": "Under the Section 1557 rule (45 CFR 92.201), a covered entity must take reasonable steps to provide meaningful access to each individual with limited English proficiency (LEP), including LEP companions. Language assistance must be free of charge, accurate and timely, and protect the person's privacy and independent decision-making; when interpretation is needed the entity must offer a qualified interpreter. The patient is not required to accept language assistance.",
    "conditions": "Federal regulation, 45 CFR 92.201 (2024 rule, CFR edition of 2024-10-01). It binds 'covered entities' as defined in part 92: health programs receiving federal financial assistance (e.g., a dental practice taking Medicaid or CHIP), HHS programs and certain others; it does not reach every private office, so don't key it as binding on all dentists. Title VI of the Civil Rights Act underlies the same duty for federal-funding recipients. Parts of the 2024 Section 1557 rule have been litigated; this section's language-access text is quoted as printed. AAPD's Behavior Guidance (2024) states the same no-cost mandate for facilities receiving federal funding. The same section also requires a qualified translator for translation and human review of machine translation of critical or technical text (92.201(c)(2)-(3), not quoted here).",
    "stem_names": [
     "Section 1557"
    ],
    "cites": [
+    {
+     "src": "cfr-45-92-201",
+     "loc": "45 CFR 92.201(a)",
+     "quote": "A covered entity must take reasonable steps to provide meaningful access to each individual with limited English proficiency (including companions with limited English proficiency)"
+    },
     {
      "src": "cfr-45-92-201",
      "loc": "45 CFR 92.201(b)",
@@ -3661,14 +3962,17 @@
     "peds"
    ],
    "topic": "language-access",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: added the 92.201(a) quote for the reasonable-steps sentence, which had none, and 'including LEP companions' to the claim (checker verdict)."
+   ]
   },
   {
    "id": "COM-13",
    "status": "verified",
    "risk": "high",
-   "claim": "Under 45 CFR 92.201(e), a covered entity must not require an LEP patient to bring or pay for their own interpreter, and must not rely on a minor child to interpret except temporarily in an emergency involving an imminent threat to safety or welfare when no qualified interpreter is immediately available. An accompanying adult who is not a qualified interpreter may be used only in that same kind of emergency, or when the patient, asked in private with a qualified interpreter present, specifically requests it, the adult agrees, the request and agreement are documented, and it is appropriate. Staff other than qualified interpreters, translators or bilingual staff may not be relied on.",
-   "conditions": "Federal regulation (2024 Section 1557 rule), binding covered entities (COM-12). The family-member exception is narrow: the default answer to 'who interprets?' is a qualified interpreter, never the patient's child.",
+   "claim": "Under 45 CFR 92.201(e), a covered entity must not require an LEP patient to bring or pay for their own interpreter, and must not rely on a minor child to interpret except temporarily, while finding a qualified interpreter, in an emergency involving an imminent threat to safety or welfare when no qualified interpreter is immediately available (the qualified interpreter who arrives then confirms or supplements the communication). An accompanying adult who is not a qualified interpreter may be relied on only in that kind of emergency, or when the patient specifically requests it in private, with a qualified interpreter present and the accompanying adult absent, the adult agrees, the request and agreement are documented, and reliance is appropriate. Staff other than qualified interpreters, qualified translators or qualified bilingual/multilingual staff may not be relied on.",
+   "conditions": "Federal regulation (2024 Section 1557 rule), binding covered entities (COM-12). The family-member exception is narrow: the default answer to 'who interprets?' is a qualified interpreter, never the patient's child. The private request is the patient's, made with a qualified interpreter present and the accompanying adult absent; don't key it as the patient being 'asked' in private.",
    "stem_names": [
     "Section 1557"
    ],
@@ -3681,12 +3985,32 @@
     {
      "src": "cfr-45-92-201",
      "loc": "45 CFR 92.201(e)(3)",
-     "quote": "Rely on a minor child to interpret or facilitate communication, except as a temporary measure while finding a qualified interpreter in an emergency involving an imminent threat to the safety or welfare of an individual or the public"
+     "quote": "Rely on a minor child to interpret or facilitate communication, except as a temporary measure while finding a qualified interpreter in an emergency involving an imminent threat to the safety or welfare of an individual or the public where there is no qualified interpreter for the individual with limited English proficiency immediately available"
+    },
+    {
+     "src": "cfr-45-92-201",
+     "loc": "45 CFR 92.201(e)(3)",
+     "quote": "the qualified interpreter that arrives confirms or supplements the initial communications with the minor child"
+    },
+    {
+     "src": "cfr-45-92-201",
+     "loc": "45 CFR 92.201(e)(2)(i)",
+     "quote": "the qualified interpreter that arrives confirms or supplements the initial communications with an initial adult interpreter"
+    },
+    {
+     "src": "cfr-45-92-201",
+     "loc": "45 CFR 92.201(e)(2)(ii)",
+     "quote": "specifically requests, in private with a qualified interpreter present and without an accompanying adult present, that the accompanying adult interpret or facilitate communication"
     },
     {
      "src": "cfr-45-92-201",
      "loc": "45 CFR 92.201(e)(2)(ii)",
      "quote": "the accompanying adult agrees to provide such assistance, the request and agreement by the accompanying adult is documented"
+    },
+    {
+     "src": "cfr-45-92-201",
+     "loc": "45 CFR 92.201(e)(4)",
+     "quote": "Rely on staff other than qualified interpreters, qualified translators, or qualified bilingual/multilingual staff to communicate with individuals with limited English proficiency."
     }
    ],
    "see": [
@@ -3698,18 +4022,26 @@
     "pubh"
    ],
    "topic": "language-access",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: extended the (e)(3) minor-child quote through 'immediately available' and added the arriving interpreter's confirm-or-supplement step; added quotes for the adult emergency exception, the private-request wording and (e)(4) staff; corrected 'asked in private' to the patient's own request in private (checker verdict)."
+   ]
   },
   {
    "id": "COM-14",
    "status": "verified",
    "risk": "high",
    "claim": "The Americans with Disabilities Act requires covered entities (title II: state and local governments; title III: businesses and nonprofits that serve the public) to provide auxiliary aids and services when needed to communicate effectively with people who have communication disabilities; in a doctor's office an interpreter is generally needed for a sign-language user's medical history or a serious diagnosis. They cannot require the person to bring someone to interpret, and the exception that lets an accompanying adult interpret at the person's request never applies to minor children.",
-   "conditions": "Federal law (ADA; DOJ regulations effective March 15, 2011), per DOJ's guidance page (updated 2020-02-28). A private dental office is a title III public accommodation. A companion (adult or minor child) may interpret in an emergency with an imminent threat when no qualified interpreter is available. The aid must suit the person's method of communication (a sign language interpreter helps only someone who signs); title III entities are encouraged to consult the person. An undue-burden limit exists; don't key cost figures.",
+   "conditions": "Federal law (ADA; DOJ regulations effective March 15, 2011), per DOJ's guidance page (updated 2020-02-28). A private dental office serving the public falls under title III (businesses that serve the public); the DOJ page does not name dental offices. A companion (adult or minor child) may interpret in an emergency with an imminent threat when no qualified interpreter is available. The aid must suit the person's method of communication (a sign language interpreter helps only someone who signs); title III entities are encouraged to consult the person. An undue-burden limit exists; don't key cost figures.",
    "stem_names": [
     "ADA (Americans with Disabilities Act)"
    ],
    "cites": [
+    {
+     "src": "doj-effective-communication",
+     "loc": "Overview",
+     "quote": "The ADA requires that title II entities (State and local governments) and title III entities (businesses and nonprofit organizations that serve the public) communicate effectively with people who have communication disabilities."
+    },
     {
      "src": "doj-effective-communication",
      "loc": "Overview",
@@ -3729,6 +4061,11 @@
      "src": "doj-effective-communication",
      "loc": "Auxiliary Aids and Services",
      "quote": "In a doctor’s office, an interpreter generally will be needed for taking the medical history of a patient who uses sign language or for discussing a serious diagnosis and its treatment options."
+    },
+    {
+     "src": "doj-effective-communication",
+     "loc": "Use of Accompanying Adults or Children as Interpreters",
+     "quote": "to interpret or facilitate communication only when a qualified interpreter is not available."
     }
    ],
    "see": [
@@ -3739,7 +4076,10 @@
     "prof"
    ],
    "topic": "special-populations",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: added the DOJ quote defining title II and title III entities, which had none; reworded the conditions' title III line, since the DOJ page does not name dental offices; added the emergency-companion quote (checker verdict)."
+   ]
   },
   {
    "id": "COM-15",
@@ -4806,13 +5146,18 @@
    "id": "RM-6",
    "status": "verified",
    "risk": "high",
-   "claim": "A malpractice suit must be filed within the statute of limitations, which varies by state. Many states apply a discovery rule (the period runs from when the patient discovered, or reasonably should have discovered, the injury, not from the date of treatment) and toll the period for minors until they reach adulthood.",
-   "conditions": "Int Anesthesiol Clin 2025. The source's numbers (2 years from treatment; a minor's period starting at 18) are one state's example (Texas-style rules), not national: never key a number of years. Key only that the period is set by each state and that a discovery rule can delay its start.",
+   "claim": "A malpractice suit must be filed within the statute of limitations, which varies by state and generally runs from the date of treatment. Exceptions can delay its start: a discovery rule (if the basis of the suit could not be discovered in time, suit may be filed within a reasonable time after discovering it) and, for a minor, a period that does not start until adulthood.",
+   "conditions": "Int Anesthesiol Clin 2025. The source's numbers (2 years from treatment; a minor's period starting at 18) are one state's example (Texas-style rules), not national: never key a number of years. The source gives one framework, not a count of states: don't key 'most' or 'many states'. 'Reasonably should have discovered' is not in the source. Key only that the period is set by each state, generally runs from treatment, and that a discovery rule or a patient's minority can delay its start.",
    "cites": [
     {
      "src": "iac-2025-malpractice",
      "loc": "Statute of limitations",
      "quote": "Medical malpractice claims have a statute of limitations, within which a plaintiff must file a lawsuit that varies by state."
+    },
+    {
+     "src": "iac-2025-malpractice",
+     "loc": "Statute of limitations",
+     "quote": "Generally, this period starts from the date of the treatment in question."
     },
     {
      "src": "iac-2025-malpractice",
@@ -4829,7 +5174,10 @@
     "prof"
    ],
    "topic": "malpractice",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: dropped 'many states apply' and 'or reasonably should have discovered', which the source does not say; the claim now follows the source's one framework (generally from treatment; discovery rule and minors as exceptions) and quotes the 'generally' sentence (checker verdict)."
+   ]
   },
   {
    "id": "RM-7",
@@ -4926,8 +5274,8 @@
    "id": "RM-10",
    "status": "verified",
    "risk": "high",
-   "claim": "National Practitioner Data Bank (federal law, 45 CFR part 60): any entity, including an insurance company, that makes a malpractice payment for the benefit of a practitioner, whether a settlement or a judgment and of any amount, must report it to the NPDB and to the state licensing board within 30 days of the payment. A payment does not create a presumption that malpractice occurred.",
-   "conditions": "Federal regulation (45 CFR 60.5, 60.7; CFR Oct 1, 2024). The payer reports, not the dentist. Attaluri 2023 summarizes the reporting criteria as a payment made by an organization (not an individual) on behalf of an individual practitioner, for a written claim, regardless of amount: a dentist paying a patient from personal funds is not the reporting case. Key only from the payer side. Waiving a patient's debt is not a \"payment\". The NPDB was created by Congress in 1986.",
+   "claim": "National Practitioner Data Bank (federal law, 45 CFR part 60): any entity, including an insurance company, that makes a malpractice payment for the benefit of a practitioner, whether in settlement or in satisfaction of a claim or judgment, must report it to the NPDB and to the appropriate state licensing board(s) within 30 days. The waiver of an outstanding debt is not a payment and need not be reported. A payment does not create a presumption that malpractice occurred.",
+   "conditions": "Federal regulation (45 CFR 60.5, 60.7; CFR Oct 1, 2024). The payer reports, not the dentist: key only from the payer side. The rule as quoted sets no minimum amount, but no quote says 'regardless of amount': don't key a threshold either way. Whether a dentist's payment from personal funds is reportable is not sourced here: don't key it. The NPDB was created by Congress in 1986.",
    "stem_names": [
     "NPDB"
    ],
@@ -4935,7 +5283,12 @@
     {
      "src": "cfr-45-60",
      "loc": "§ 60.7(a)",
-     "quote": "Each entity, including an insurance company, which makes a payment under an insurance policy, self-insurance, or otherwise, for the benefit of a health care practitioner in settlement of or in satisfaction in whole or in part of a claim or a judgment against such health care practitioner for medical malpractice, must report"
+     "quote": "Each entity, including an insurance company, which makes a payment under an insurance policy, self-insurance, or otherwise, for the benefit of a health care practitioner in settlement of or in satisfaction in whole or in part of a claim or a judgment against such health care practitioner for medical malpractice, must report information as set forth in paragraph (b) of this section to the NPDB and to the appropriate state licensing board(s)"
+    },
+    {
+     "src": "cfr-45-60",
+     "loc": "§ 60.7(a)",
+     "quote": "the waiver of an outstanding debt is not construed as a “payment” and is not required to be reported."
     },
     {
      "src": "cfr-45-60",
@@ -4961,13 +5314,16 @@
     "prof"
    ],
    "topic": "npdb",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: extended the 60.7(a) quote to carry 'to the NPDB and to the appropriate state licensing board(s)'; added the debt-waiver quote; dropped 'of any amount', which no quote carried; removed the conditions' Attaluri 2023 summary of reporting criteria, which is not in the cached Attaluri text (checker verdict)."
+   ]
   },
   {
    "id": "RM-11",
    "status": "verified",
    "risk": "high",
-   "claim": "State dental (licensing) boards must report to the NPDB licensure actions based on a dentist's professional competence or conduct: revoking, suspending or otherwise restricting a license, and censure, reprimand or probation. These too are reported within 30 days.",
+   "claim": "State dental (licensing) boards must report to the NPDB licensure actions based on a dentist's professional competence or conduct: revoking, suspending or otherwise restricting a license; censure, reprimand or probation; and actions under which a license is surrendered. These too are reported within 30 days.",
    "conditions": "Federal regulation (45 CFR 60.5, 60.8; CFR Oct 1, 2024). 60.8 covers \"Boards of Medical Examiners\", which the rule defines to include the boards that license dentists. Peer review organizations, hospitals (clinical privileges actions) and the DEA also report other adverse actions (60.11, 60.12, 60.16): not keyed here.",
    "stem_names": [
     "NPDB"
@@ -4980,8 +5336,33 @@
     },
     {
      "src": "cfr-45-60",
+     "loc": "§ 60.8(a)(1)",
+     "quote": "Which revokes or suspends (or otherwise restricts) a physician's or dentist's license,"
+    },
+    {
+     "src": "cfr-45-60",
+     "loc": "§ 60.8(a)(2)",
+     "quote": "Which censures, reprimands, or places on probation a physician or dentist, or"
+    },
+    {
+     "src": "cfr-45-60",
+     "loc": "§ 60.8(a)(3)",
+     "quote": "Under which a physician's or dentist's license is surrendered."
+    },
+    {
+     "src": "cfr-45-60",
      "loc": "§ 60.3 Definitions",
      "quote": "means a body or subdivision of such body which is designated by a state for the purpose of licensing, monitoring, and disciplining physicians or dentists."
+    },
+    {
+     "src": "cfr-45-60",
+     "loc": "§ 60.3 Definitions",
+     "quote": "a Board of Dentistry or its subdivision"
+    },
+    {
+     "src": "cfr-45-60",
+     "loc": "§ 60.5",
+     "quote": "Information required under §§ 60.7, 60.8, and 60.12 must be submitted to the NPDB within 30 days following the action to be reported"
     }
    ],
    "see": [
@@ -4992,7 +5373,10 @@
     "prof"
    ],
    "topic": "npdb",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: added quotes for the listed actions in 60.8(a)(1)-(3), the 60.5 thirty-day rule and the 60.3 Board of Dentistry wording, which had none; added license surrender to the claim (checker verdict)."
+   ]
   },
   {
    "id": "RM-12",
@@ -5023,6 +5407,11 @@
      "src": "cfr-45-60",
      "loc": "§ 60.21",
      "quote": "The NPDB will routinely mail or transmit electronically to the subject a copy of the report filed in the NPDB."
+    },
+    {
+     "src": "cfr-45-60",
+     "loc": "§ 60.21",
+     "quote": "The subject of the report or a designated representative may dispute the accuracy of a report"
     }
    ],
    "see": [
@@ -5032,7 +5421,10 @@
     "prof"
    ],
    "topic": "npdb",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: added the 60.21 quote for the subject's right to dispute a report, which had none (checker verdict)."
+   ]
   },
   {
    "id": "RM-13",
@@ -5069,8 +5461,8 @@
    "id": "RM-14",
    "status": "verified",
    "risk": "high",
-   "claim": "Bragdon v. Abbott (U.S. Supreme Court, 1998): a dentist who would fill an HIV-positive patient's cavity only in a hospital was sued under ADA Title III. The Court held that HIV infection is a disability under the ADA from the moment of infection, even before symptoms. Refusing care on the ground of a \"direct threat\" to health or safety must rest on objective, scientific evidence of a significant risk available to the dentist and the profession, not on the dentist's good-faith belief.",
-   "conditions": "Bragdon v. Abbott, 524 U.S. 624 (1998). The Court did not itself decide that this dentist posed no direct threat: it vacated that part and remanded. Don't key \"the Supreme Court found the dentist liable\". The 1991 ADA (American Dental Association) HIV policy was discounted as a professional body's policy, not a public health authority's.",
+   "claim": "Bragdon v. Abbott (U.S. Supreme Court, 1998): a dentist who would fill an HIV-positive patient's cavity only in a hospital was sued under ADA Title III. The Court held that HIV infection is a physical impairment from the moment of infection, and that the patient's asymptomatic HIV was a disability under the ADA because it substantially limited a major life activity (reproduction); it did not decide whether HIV is a per se disability. Refusing care because of a \"direct threat\" must rest on objective, scientific evidence of a significant risk available to the dentist and his profession, not on his good-faith belief.",
+   "conditions": "Bragdon v. Abbott, 524 U.S. 624 (1998). The Court did not decide whether HIV is a per se disability: don't key 'every HIV-positive person is automatically disabled under the ADA'. The major life activity at issue was reproduction. The Court did not itself decide that this dentist posed no direct threat: it vacated that part and remanded. Don't key \"the Supreme Court found the dentist liable\". The 1991 ADA (American Dental Association) HIV policy was discounted as a professional body's policy, not a public health authority's.",
    "stem_names": [
     "Americans with Disabilities Act"
    ],
@@ -5084,6 +5476,16 @@
      "src": "bragdon-1998",
      "loc": "Syllabus, Held 1(b)",
      "quote": "From the moment of infection and throughout every stage of the disease, HIV infection satisfies the statutory and regulatory definition of a \"physical impairment.\""
+    },
+    {
+     "src": "bragdon-1998",
+     "loc": "Opinion of the Court, Part I",
+     "quote": "Respondent's HIV infection is a physical impairment which substantially limits a major life activity, as the ADA defines it."
+    },
+    {
+     "src": "bragdon-1998",
+     "loc": "Opinion of the Court, Part I",
+     "quote": "need not address the second question presented, i.e., whether HIV infection is a per se disability under the ADA."
     },
     {
      "src": "bragdon-1998",
@@ -5103,7 +5505,10 @@
     "prof"
    ],
    "topic": "ada-disability",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: claim said HIV infection is a disability from the moment of infection; the Court held it a physical impairment from infection, held this patient's HIV a disability because it substantially limited reproduction, and declined to decide per se disability. Claim and conditions corrected, with quotes for both points (checker verdict)."
+   ]
   },
   {
    "id": "RM-15",
@@ -5149,8 +5554,8 @@
    "id": "RM-16",
    "status": "partial",
    "risk": "high",
-   "claim": "Federal law (the Controlled Substances Act, DEA regulations) requires every person who dispenses controlled substances to obtain a DEA registration; a dentist who prescribes, administers or dispenses controlled substances must be registered with the DEA.",
-   "conditions": "Federal regulation (21 CFR 1301.11(a); CFR April 1, 2024). Partial: the quote carries the registration duty for anyone who dispenses; that \"dispense\" includes prescribing and administering and administering (21 CFR 1300.01) is not quoted here. Many states also require a separate state controlled-substance registration and set their own limits: state rules vary, so key only the federal DEA registration.",
+   "claim": "Federal law (the Controlled Substances Act, DEA regulations) requires every person who dispenses controlled substances to obtain a DEA registration unless exempted (21 CFR 1301.22-1301.26); a dentist who prescribes, administers or dispenses them ordinarily must be registered.",
+   "conditions": "Federal regulation (21 CFR 1301.11(a); CFR April 1, 2024). Partial: the quote carries the registration duty for anyone who dispenses, and its exemptions; that \"dispense\" includes prescribing and administering (21 CFR 1300.01) is not quoted here. Exemptions (1301.22-1301.26, such as practitioners acting as agents or employees of a registrant) are not quoted or keyed. Many states also require a separate state controlled-substance registration and set their own limits: state rules vary, so key only the federal DEA registration.",
    "stem_names": [
     "DEA"
    ],
@@ -5158,7 +5563,7 @@
     {
      "src": "cfr-21-1301-11",
      "loc": "§ 1301.11(a)",
-     "quote": "Every person who manufactures, distributes, dispenses, imports, or exports any controlled substance or who proposes to engage in the manufacture, distribution, dispensing, importation or exportation of any controlled substance shall obtain a"
+     "quote": "Every person who manufactures, distributes, dispenses, imports, or exports any controlled substance or who proposes to engage in the manufacture, distribution, dispensing, importation or exportation of any controlled substance shall obtain a registration unless exempted by law or pursuant to §§ 1301.22 through 1301.26."
     }
    ],
    "see": [
@@ -5170,14 +5575,17 @@
     "pharm"
    ],
    "topic": "dea",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: extended the 1301.11(a) quote through its exemptions ('unless exempted by law or pursuant to §§ 1301.22 through 1301.26') and softened the claim to 'ordinarily'; fixed the conditions' 'administering and administering' typo (checker verdict)."
+   ]
   },
   {
    "id": "RM-17",
    "status": "verified",
    "risk": "high",
-   "claim": "Schedule II prescriptions: refills are prohibited by federal law. A prescriber may instead issue multiple separate Schedule II prescriptions totaling up to a 90-day supply, each marked with the earliest date it may be filled.",
-   "conditions": "Federal regulation (21 CFR 1306.12; CFR April 1, 2024). Contrast Schedules III and IV (RM-19). Which drug is in which schedule is not sourced here (see the pharm records). States may set stricter limits on quantity or days supplied for opioids: never key a state limit as federal.",
+   "claim": "Schedule II prescriptions: refills are prohibited by federal law. A prescriber may instead issue multiple separate Schedule II prescriptions totaling up to a 90-day supply, each (other than a first prescription meant to be filled immediately) bearing written instructions on the earliest date a pharmacy may fill it, where state law permits.",
+   "conditions": "Federal regulation (21 CFR 1306.12; CFR April 1, 2024). 1306.12(b)(1) also requires a legitimate medical purpose and the practitioner's conclusion that the scheme creates no undue risk of diversion or abuse (not quoted; not keyed). Contrast Schedules III and IV (RM-19). Which drug is in which schedule is not sourced here (see the pharm records). States may set stricter limits on quantity or days supplied for opioids: never key a state limit as federal.",
    "stem_names": [
     "DEA"
    ],
@@ -5191,6 +5599,21 @@
      "src": "cfr-21-1306-12",
      "loc": "§ 1306.12(b)(1)",
      "quote": "An individual practitioner may issue multiple prescriptions authorizing the patient to receive a total of up to a 90-day supply of a Schedule II controlled substance"
+    },
+    {
+     "src": "cfr-21-1306-12",
+     "loc": "§ 1306.12(b)(1)(ii)",
+     "quote": "indicating the earliest date on which a pharmacy may fill each prescription"
+    },
+    {
+     "src": "cfr-21-1306-12",
+     "loc": "§ 1306.12(b)(1)(ii)",
+     "quote": "other than the first prescription, if the prescribing practitioner intends for that prescription to be filled immediately"
+    },
+    {
+     "src": "cfr-21-1306-12",
+     "loc": "§ 1306.12(b)(1)(iv)",
+     "quote": "The issuance of multiple prescriptions as described in this section is permissible under the applicable state laws"
     }
    ],
    "see": [
@@ -5202,7 +5625,10 @@
     "pharm"
    ],
    "topic": "dea",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: 'each marked with the earliest date it may be filled' had no quote and missed the first-prescription exception; claim corrected with quotes for (b)(1)(ii) and the state-law condition (iv) (checker verdict)."
+   ]
   },
   {
    "id": "RM-18",
@@ -5275,8 +5701,8 @@
    "id": "RM-20",
    "status": "verified",
    "risk": "high",
-   "claim": "DEA registrants must keep every required controlled-substance inventory and record for at least 2 years from the date of the inventory or record, available for DEA inspection. This applies to a dentist who keeps and dispenses or administers controlled substances in the office.",
-   "conditions": "Federal regulation (21 CFR 1304.04(a), (g); CFR April 1, 2024). Two years is the federal minimum; some states require longer. Don't confuse with patient dental-record retention (state law, varies) or OSHA's 30-year exposure-record rule (OS-3).",
+   "claim": "DEA registrants must keep every inventory and record required under 21 CFR part 1304 for at least 2 years from its date, available for inspection and copying by DEA. A registered dentist who is required to keep controlled-substance records (for example, for stock dispensed from the office) keeps them this way.",
+   "conditions": "Federal regulation (21 CFR 1304.04(a), (g); CFR April 1, 2024). 1304.04(a) opens with exceptions in (a)(1)-(2) (central storage of some records). Which records an individual practitioner must keep (dispensing versus prescribing or administering) is set by 21 CFR 1304.03, not quoted: don't key that every dentist who administers must keep records. Two years is the federal minimum; some states require longer. Don't confuse with patient dental-record retention (state law, varies) or OSHA's 30-year exposure-record rule (OS-3).",
    "stem_names": [
     "DEA"
    ],
@@ -5284,7 +5710,7 @@
     {
      "src": "cfr-21-1304-04",
      "loc": "§ 1304.04(a)",
-     "quote": "every inventory and other records required to be kept under this part must be kept by the registrant and be available, for at least 2 years from the date of such inventory or"
+     "quote": "every inventory and other records required to be kept under this part must be kept by the registrant and be available, for at least 2 years from the date of such inventory or records, for inspection and copying by authorized employees of the Administration."
     },
     {
      "src": "cfr-21-1304-04",
@@ -5301,7 +5727,10 @@
     "pharm"
    ],
    "topic": "dea",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: 'applies to a dentist who keeps and dispenses or administers' went beyond the quotes (which practitioners keep records is set by 1304.03, not quoted); claim narrowed to registrants required to keep records, and the (a) quote extended through 'for inspection and copying' (checker verdict)."
+   ]
   },
   {
    "id": "PM-1",
@@ -5375,8 +5804,8 @@
    "id": "PM-3",
    "status": "verified",
    "risk": "high",
-   "claim": "OSHA emergency action plan (29 CFR 1910.38): where an OSHA standard requires one, the plan must be written, kept in the workplace and available to employees, except that an employer with 10 or fewer employees may communicate it orally. At minimum it covers reporting a fire or other emergency, evacuation procedures and exit routes, accounting for all employees after evacuation, rescue and medical duties, and whom to contact. The employer reviews it with each employee when the plan is developed or the employee is first assigned, when the employee's duties under it change, and when the plan changes.",
-   "conditions": "Federal regulation (CFR July 1, 2024). The duty applies \"whenever an OSHA standard in this part requires one\" (for example, the fire-extinguisher and fire-prevention rules): don't key \"every dental office must have a written plan\". ADA's page states the threshold as written plans for 11 or more employees, consistent with the oral option at 10 or fewer. ADA also advises updating it at least annually (a recommendation, not in the rule).",
+   "claim": "OSHA emergency action plan (29 CFR 1910.38): where an OSHA standard requires one, the plan must be written, kept in the workplace and available to employees, except that an employer with 10 or fewer employees may communicate it orally. At minimum it covers reporting a fire or other emergency, evacuation procedures and exit routes, accounting for all employees after evacuation, procedures for employees performing rescue or medical duties, and the name or job title of employees to contact for more information about the plan or their duties under it. The employer reviews it with each employee when the plan is developed or the employee is first assigned, when the employee's duties under it change, and when the plan changes.",
+   "conditions": "Federal regulation (CFR July 1, 2024). The duty applies \"whenever an OSHA standard in this part requires one\" (for example, the fire-extinguisher and fire-prevention rules): don't key \"every dental office must have a written plan\". ADA's page states the threshold as written plans for 11 or more employees, consistent with the oral option at 10 or fewer. ADA also advises updating it at least annually (a recommendation, not in the rule). The list here leaves out (c)(3) (critical plant operations) and the rule's alarm and training duties (1910.38(d), (e)): don't key it as the complete rule.",
    "stem_names": [
     "OSHA"
    ],
@@ -5392,6 +5821,16 @@
      "quote": "An emergency action plan must be in writing, kept in the workplace, and available to employees for review. However, an employer with 10 or fewer employees may communicate the plan orally to employees."
     },
     {
+     "src": "osha-eap",
+     "loc": "§ 1910.38(c)(1)-(2)",
+     "quote": "An emergency action plan must include at a minimum: (1) Procedures for reporting a fire or other emergency; (2) Procedures for emergency evacuation, including type of evacuation and exit route assignments;"
+    },
+    {
+     "src": "osha-eap",
+     "loc": "§ 1910.38(c)(4)-(6)",
+     "quote": "Procedures to account for all employees after evacuation; (5) Procedures to be followed by employees performing rescue or medical duties; and (6) The name or job title of every employee who may be contacted by employees who need more information about the plan or an explanation of their duties under the plan."
+    },
+    {
      "src": "ada-emergency-planning",
      "loc": "The basics of an Emergency Action Plan",
      "quote": "OSHA specifically requires employers with 11 or more employees to have a written Emergency Action Plan"
@@ -5400,6 +5839,11 @@
      "src": "osha-eap",
      "loc": "§ 1910.38(f)",
      "quote": "When the plan is developed or the employee is assigned initially to a job; (2) When the employee's responsibilities under the plan change; and (3) When the plan is changed."
+    },
+    {
+     "src": "ada-emergency-planning",
+     "loc": "The basics of an Emergency Action Plan",
+     "quote": "Update the plan at least annually and communicate changes to employees."
     }
    ],
    "see": [
@@ -5411,7 +5855,10 @@
     "infect"
    ],
    "topic": "disaster",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-11: added quotes for the minimum elements in 1910.38(c), which had none; 'whom to contact' misread (c)(6) and now says the name or job title of employees to contact about the plan or their duties; added the ADA annual-update quote (checker verdict)."
+   ]
   },
   {
    "id": "PM-4",
