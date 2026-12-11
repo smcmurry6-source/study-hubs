@@ -1,0 +1,34 @@
+{
+  "_": "Class totals for the Semester in Review, read-only from the class database (thytmzsgymydbzcqdnix) on 2026-12-10: the sums over the 11 published hub_recaps, nuke_launches, egg_events, timmy_messages and ideas. Totals only: anything about one person is in names.local.json, never here.",
+  "hubs": [
+    { "id": "hepatobiliary", "name": "GI Exam 2", "date": "Sep 18" },
+    { "id": "msk-exam3", "name": "MSK Exam 3", "date": "Oct 2" },
+    { "id": "pcd-exam3", "name": "PCD Fixed Pros Exam 3", "date": "Oct 15" },
+    { "id": "msk-exam4", "name": "MSK Exam 4", "date": "Oct 16" },
+    { "id": "heme-endo-exam1", "name": "Heme & Endo Exam 1", "date": "Oct 30" },
+    { "id": "pcd-implants-exam1", "name": "PCD Implants Exam 1", "date": "Nov 6" },
+    { "id": "heme-endo-exam2", "name": "Heme & Endo Exam 2", "date": "Nov 13" },
+    { "id": "occlusion", "name": "Occlusion", "date": "Nov 16" },
+    { "id": "perio", "name": "Periodontology", "date": "Nov 19" },
+    { "id": "heme-endo-exam3", "name": "Heme & Endo Exam 3", "date": "Nov 20" },
+    { "id": "review-of-systems", "name": "Review of Systems", "date": "Dec 10" }
+  ],
+  "answers": 246594,
+  "correct": 201461,
+  "minutes": 229348,
+  "nightBeforeMinutes": 76337,
+  "launches": 11,
+  "launchers": 7,
+  "unlockedNotLaunched": 3,
+  "longestRun": 175,
+  "fairy": 252,
+  "golden": 61,
+  "askedTimmy": 659,
+  "ideasShipped": 6,
+  "comparisons": {
+    "movieMinutes": 100, "movies": 2293, "movieYears": 6.3,
+    "brushMinutesADay": 4, "brushYears": 157,
+    "walkMph": 3, "walkMiles": 11466, "birminghamToPoleMiles": 3900, "roundTrips": 1.47,
+    "sleighMph": 500, "sleighMiles": 1911000, "moonRoundTripMiles": 477800, "moonTrips": 4.0
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "_": "Made-up names in the leaderboard's style, so the tools run without the real file. The video uses names.local.json (same shape, the class's leaderboard names and their per-person facts), which is never committed. 'say' fills the script's {key}s; the rest is drawn.",
+  "say": {
+    "first": "Minty Molar",
+    "multi": "Brave Floss",
+    "multi_quip": "Very brave.",
+    "pair_a": "Lucky Mirror",
+    "pair_b": "Shiny Bicuspid",
+    "u1": "Polished Pulp",
+    "u2": "Gentle Scaler",
+    "u3": "Brave Floss",
+    "run": "Bright Explorer",
+    "top1": "Swift Mandrel",
+    "top2": "Happy Incisor",
+    "top3": "Bright Explorer"
+  },
+  "launches": [
+    {
+      "name": "Minty Molar",
+      "hub": "hepatobiliary",
+      "date": "09-18",
+      "time": "9:41 AM"
+    },
+    {
+      "name": "Brave Floss",
+      "hub": "perio",
+      "date": "09-30"
+    },
+    {
+      "name": "Brave Floss",
+      "hub": "pcd-exam3",
+      "date": "10-15"
+    },
+    {
+      "name": "Lucky Mirror",
+      "hub": "pcd-exam3",
+      "date": "10-15"
+    },
+    {
+      "name": "Calm Canine",
+      "hub": "heme-endo-exam1",
+      "date": "10-29"
+    },
+    {
+      "name": "Rosy Cusp",
+      "hub": "pcd-implants-exam1",
+      "date": "11-05"
+    },
+    {
+      "name": "Brave Floss",
+      "hub": "pcd-implants-exam1",
+      "date": "11-06"
+    },
+    {
+      "name": "Brave Floss",
+      "hub": "occlusion",
+      "date": "11-16"
+    },
+    {
+      "name": "Happy Incisor",
+      "hub": "occlusion",
+      "date": "11-16"
+    },
+    {
+      "name": "Lucky Mirror",
+      "hub": "perio",
+      "date": "11-18"
+    },
+    {
+      "name": "Shiny Bicuspid",
+      "hub": "perio",
+      "date": "11-18"
+    }
+  ],
+  "unlocks": [
+    {
+      "name": "Polished Pulp",
+      "hub": "perio"
+    },
+    {
+      "name": "Gentle Scaler",
+      "hub": "pcd-implants-exam1"
+    },
+    {
+      "name": "Brave Floss",
+      "hub": "perio"
+    }
+  ],
+  "top": [
+    {
+      "name": "Swift Mandrel",
+      "xp": 60000
+    },
+    {
+      "name": "Happy Incisor",
+      "xp": 58000
+    },
+    {
+      "name": "Bright Explorer",
+      "xp": 55000
+    }
+  ],
+  "run": {
+    "name": "Bright Explorer",
+    "n": 175
+  }
+}
