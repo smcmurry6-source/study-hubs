@@ -3,6 +3,22 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-12 (T-21 part B, pubh):** pubh is `taught` and complete at its 72: 54 standalone, 18 in 4 cases of 4 to
+5, cog 7/45/20 (level 3 27.8%, level 1 9.7%), 8 negatives (11.1%), key positions 17/13/15/9 (the key strictly longest in
+1); no item dropped. Eleven helper agents drafted the 72 (one per case, seven standalone batches of 5 to 10;
+`verify/pubh-r1/drafter-notes.md`); the lint then asked for six stems to name their source (FDA, USPSTF, Cochrane, WHO,
+PHS, NHANES: two refs dropped instead) and a few copied runs reworded. Every calculation (case 3's NNT 20, case 4's 2x2,
+the standalone RR, OR, specificity, NPV and DMFT) was worked again by its checker and held. **Stage 4** (`verify/pubh-r1`,
+ten checkers, two reads on the 14 high-risk items): 65 pass, 7 fix, 0 reject, no high issue: the dual-eligible Medicare
+patient (Part B coinsurance), a hedged key, "more children" from a percentage, an undefined "low poverty", common-sense
+distractors, an EPSDT stem only the key echoed, a DMFT cue; and two fact records were wrong: **FLU-19** called the varnish
+"2.26% sodium fluoride" (it is 2.26% fluoride) and **IDX-2** said WHO leaves out every crowned tooth (code 7 is "special
+crown"); both claims corrected with an `errata` line, quotes re-checked (8 exact). Two fixer agents. **Stage 4b** (two
+reads on every changed item, Q copies as in prof): round 2 passed 0104, 0106, 0159, 0163, 0168 and 0170 (its flag was the
+batch drawing a standalone under a case box: not upheld) and flagged 0107, 0109, 0144 again and 0101, a sibling; round 3
+passed all four. The session stopped once on the 5-hour usage limit (all ten stage-4 checkers cut off before writing) and
+reran them after the reset.
+
 **Done 2026-12-11 (T-21 part A, pubh):** pubh is in `config.UNITS` as `preview` after prof, with
 `src/boards/units/pubh/`: `unit.js` (U19), Core notes (3,443 words) and Deep dive (6,697), eleven sections (`pubh-designs`,
 `-bias`, `-stats`, `-tests`, `-measures`, `-oral-epi`, `-indices`, `-fluoride`, `-access`, `-ebd`, `-quality`), and
