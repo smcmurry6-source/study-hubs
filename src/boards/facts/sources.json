@@ -3439,5 +3439,906 @@
   "url": "https://www.cdc.gov/nchs/fastats/dental.htm",
   "kind": "html",
   "date": "2026"
+ },
+ "ada-caries-risk": {
+  "title": "Caries Risk Assessment and Management (Oral Health Topics)",
+  "org": "ADA",
+  "citation": "American Dental Association. Caries Risk Assessment and Management. Oral Health Topics.",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/caries-risk-assessment-and-management",
+  "kind": "html",
+  "date": "2026"
+ },
+ "aapd-cra-2026": {
+  "title": "Caries-risk Assessment and Management for Infants, Children, and Adolescents",
+  "org": "AAPD",
+  "citation": "American Academy of Pediatric Dentistry. Caries-risk assessment and management for infants, children, and adolescents. The Reference Manual of Pediatric Dentistry.",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_cariesriskassessment26.pdf",
+  "kind": "pdf",
+  "date": "2025"
+ },
+ "aapd-xylitol": {
+  "title": "Policy on the Use of Xylitol in Pediatric Dentistry",
+  "org": "AAPD",
+  "citation": "American Academy of Pediatric Dentistry. Policy on the use of xylitol in pediatric dentistry (web page).",
+  "url": "https://www.aapd.org/research/oral-health-policies--recommendations/use-of-xylitol/",
+  "kind": "html",
+  "date": "2025"
+ },
+ "aapd-dietary-2026": {
+  "title": "Policy on Dietary Recommendations for Infants, Children, and Adolescents",
+  "org": "AAPD",
+  "citation": "American Academy of Pediatric Dentistry. Policy on dietary recommendations for infants, children, and adolescents. The Reference Manual of Pediatric Dentistry.",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/p_dietary26.pdf",
+  "kind": "pdf",
+  "date": "2025"
+ },
+ "nyvad-takahashi-2020": {
+  "title": "Integrated hypothesis of dental caries and periodontal diseases",
+  "org": "J Oral Microbiol",
+  "citation": "Nyvad B, Takahashi N. J Oral Microbiol. 2020;12(1):1710953.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6968559/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6968559/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "zhang-microbiome-2022": {
+  "title": "Oral Microbiome and Dental Caries Development",
+  "org": "Dent J (Basel)",
+  "citation": "Zhang JS, Chu CH, Yu OY. Dent J (Basel). 2022;10(10):184.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9601200/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9601200/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "johansson-erosion-2012": {
+  "title": "Dental erosion and its growing importance in clinical practice: from past to present",
+  "org": "Int J Dent",
+  "citation": "Johansson AK, Omar R, Carlsson GE, Johansson A. Int J Dent. 2012;2012:632907.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3312266/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3312266/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "paryag-erosion-2014": {
+  "title": "Dental Erosion and Medical Conditions: An Overview of Aetiology, Diagnosis and Management",
+  "org": "West Indian Med J",
+  "citation": "Paryag A, Rafeek R. West Indian Med J. 2014;63(5):499-502.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4655683/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4655683/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "cochrane-fluorescence-2020": {
+  "title": "Fluorescence devices for the detection of dental caries",
+  "org": "Cochrane",
+  "citation": "Macey R, Walsh T, Riley P, et al. Cochrane Database Syst Rev. 2020;12:CD013811.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8677328/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8677328/fullTextXML",
+  "kind": "xml",
+  "date": "2020-12-14"
+ },
+ "cochrane-imaging-2021": {
+  "title": "Imaging modalities to inform the detection and diagnosis of early caries",
+  "org": "Cochrane",
+  "citation": "Walsh T, Macey R, Riley P, et al. Cochrane Database Syst Rev. 2021;3:CD014545.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441255/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8441255/fullTextXML",
+  "kind": "xml",
+  "date": "2021-03-15"
+ },
+ "cochrane-visual-2021": {
+  "title": "Visual or visual-tactile examination to detect and inform the diagnosis of enamel caries",
+  "org": "Cochrane",
+  "citation": "Macey R, Walsh T, Riley P, et al. Cochrane Database Syst Rev. 2021;6:CD014546.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428329/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8428329/fullTextXML",
+  "kind": "xml",
+  "date": "2021-06-14"
+ },
+ "cochrane-root-caries-2020": {
+  "title": "Tests to detect and inform the diagnosis of root caries",
+  "org": "Cochrane",
+  "citation": "Fee PA, Macey R, Walsh T, et al. Cochrane Database Syst Rev. 2020;12:CD013806.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8676711/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8676711/fullTextXML",
+  "kind": "xml",
+  "date": "2020-12-17"
+ },
+ "eurjdent-caries-2024": {
+  "title": "Caries Etiology and Preventive Measures",
+  "org": "Eur J Dent",
+  "citation": "Eur J Dent. 2024.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11290927/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11290927/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "ijerph-older-caries-2026": {
+  "title": "Dental Caries in Older Adults: A Narrative Review for Non-Dental Providers",
+  "org": "Int J Environ Res Public Health",
+  "citation": "Int J Environ Res Public Health. 2026.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13512720/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13512720/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "ada-cra-forms": {
+  "title": "ADA Caries Risk Assessment Form Completion Instructions and Forms (Age 0-6, Age >6)",
+  "org": "ADA",
+  "citation": "American Dental Association. Caries Risk Assessment Forms (Age 0-6 and Age >6), 2009, 2011, with completion instructions.",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/library/oral-health-topics/ada_caries_risk_assessment.pdf",
+  "kind": "pdf",
+  "date": "2011"
+ },
+ "dentj-enamel-chem-2026": {
+  "title": "Tooth Enamel Demineralization: Caries and Erosion from the Viewpoint of Chemistry",
+  "org": "Dent J (Basel)",
+  "citation": "Dent J (Basel). 2026.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298224/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13298224/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "fcimb-sugar-caries-2026": {
+  "title": "Mechanisms of caries induced by sugars: a narrative review from microbial metabolism to oral ecological imbalance",
+  "org": "Front Cell Infect Microbiol",
+  "citation": "Front Cell Infect Microbiol. 2026.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13337764/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13337764/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "orca-efcd-diagnosis-2024": {
+  "title": "Organization for Caries Research-European Federation of Conservative Dentistry Consensus Report on Clinical Recommendations for Caries Diagnosis Paper II: Caries Lesion Activity and Progression Assessment",
+  "org": "Caries Res (ORCA/EFCD)",
+  "citation": "Neuhaus KW, Kühnisch J, Banerjee A, et al. Caries Res. 2024;58(5):437-446.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11446318/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11446318/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "orca-efcd-detection-2024": {
+  "title": "ORCA-EFCD consensus report on clinical recommendation for caries diagnosis. Paper I: caries lesion detection and depth assessment",
+  "org": "Clin Oral Investig (ORCA/EFCD)",
+  "citation": "Kühnisch J, et al. Clin Oral Investig. 2024;28:227.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957694/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10957694/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "dentj-secondary-caries-2023": {
+  "title": "Fluorescence and Near-Infrared Light for Detection of Secondary Caries: A Systematic Review",
+  "org": "Dent J (Basel)",
+  "citation": "Dent J (Basel). 2023;11(12):274.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10742255/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10742255/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "ada-nrt-chairside-perm": {
+  "title": "Nonrestorative Treatments for Carious Lesions on Permanent Teeth: Chairside Guide",
+  "org": "American Dental Association",
+  "citation": "ADA Center for Evidence-Based Dentistry. Chairside guide to the 2018 evidence-based clinical practice guideline on nonrestorative treatments for caries lesions (permanent teeth).",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/research/chairside_guide_nonrestorative_treatments_for_carious_lesions_on_permanent_teeth.pdf",
+  "kind": "pdf",
+  "date": "2018"
+ },
+ "ada-nrt-chairside-prim": {
+  "title": "Nonrestorative Treatments for Carious Lesions on Primary Teeth: Chairside Guide",
+  "org": "American Dental Association",
+  "citation": "ADA Center for Evidence-Based Dentistry. Chairside guide to the 2018 evidence-based clinical practice guideline on nonrestorative treatments for caries lesions (primary teeth).",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/research/chairside_guide_nonrestorative_treatments_for_carious_lesions_on_primary_teeth.pdf",
+  "kind": "pdf",
+  "date": "2018"
+ },
+ "ada-rst-chairside-perm": {
+  "title": "Restorative Treatments for Caries Lesions on Permanent Teeth: Chairside Guide",
+  "org": "American Dental Association",
+  "citation": "ADA Science & Research Institute. Chairside guide to the 2023 evidence-based clinical practice guideline on restorative treatments for caries lesions (permanent teeth).",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/research/13406_chairside_guide_caries_lesions_permanent_teeth.pdf",
+  "kind": "pdf",
+  "date": "2023"
+ },
+ "ada-rst-chairside-prim": {
+  "title": "Restorative Treatments for Caries Lesions on Primary Teeth: Chairside Guide",
+  "org": "American Dental Association",
+  "citation": "ADA Science & Research Institute. Chairside guide to the 2023 evidence-based clinical practice guideline on restorative treatments for caries lesions (primary teeth).",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/research/13406_chairside_guide_caries_lesions_primary_teeth.pdf",
+  "kind": "pdf",
+  "date": "2023"
+ },
+ "horst-sdf-ucsf": {
+  "title": "UCSF Protocol for Caries Arrest Using Silver Diamine Fluoride: Rationale, Indications, and Consent",
+  "org": "Peer-reviewed (J Calif Dent Assoc), open in PMC",
+  "citation": "Horst JA, Ellenikiotis H, Milgrom PM. J Calif Dent Assoc 2016;44(1):16-28. PMC4778976",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4778976/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4778976/fullTextXML",
+  "kind": "xml",
+  "date": "2016-01"
+ },
+ "aapd-sdf-guideline-2017": {
+  "title": "Use of Silver Diamine Fluoride for Dental Caries Management in Children and Adolescents, Including Those with Special Health Care Needs",
+  "org": "American Academy of Pediatric Dentistry",
+  "citation": "Crystal YO, Marghalani AA, Ureles SD, et al. Pediatr Dent 2017;39(5):E135-E145.",
+  "url": "https://www.aapd.org/globalassets/media/events/g_sdf.pdf",
+  "kind": "pdf",
+  "date": "2017"
+ },
+ "aapd-sdf-policy": {
+  "title": "Policy on the Use of Silver Diamine Fluoride for Pediatric Dental Patients",
+  "org": "American Academy of Pediatric Dentistry",
+  "citation": "American Academy of Pediatric Dentistry. The Reference Manual of Pediatric Dentistry.",
+  "url": "https://www.aapd.org/media/Policies_Guidelines/P_SilverDiamine.pdf",
+  "kind": "pdf",
+  "date": "2026"
+ },
+ "aapd-sdf-chairside": {
+  "title": "Chairside Guide: Silver Diamine Fluoride in the Management of Dental Caries Lesions",
+  "org": "American Academy of Pediatric Dentistry",
+  "citation": "American Academy of Pediatric Dentistry. The Reference Manual of Pediatric Dentistry.",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/r_chairside--guide26.pdf",
+  "kind": "pdf",
+  "date": "2024"
+ },
+ "aapd-sealant-cpg-2016": {
+  "title": "Evidence-based clinical practice guideline for the use of pit-and-fissure sealants: A report of the American Dental Association and the American Academy of Pediatric Dentistry",
+  "org": "American Dental Association and American Academy of Pediatric Dentistry",
+  "citation": "Wright JT, Crall JJ, Fontana M, et al. J Am Dent Assoc 2016;147(8):672-682.e12.",
+  "url": "https://www.aapd.org/globalassets/assets/piis0002817716304731-sealants-cpg.pdf",
+  "kind": "pdf",
+  "date": "2016-08"
+ },
+ "bdj-selective-removal-2023": {
+  "title": "Minimally invasive selective caries removal: a clinical guide",
+  "org": "Peer-reviewed (Br Dent J), open in PMC",
+  "citation": "Br Dent J 2023. PMC9957719",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9957719/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9957719/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "mid-primary-umbrella-2022": {
+  "title": "Minimal intervention dentistry for managing carious lesions into dentine in primary teeth: an umbrella review",
+  "org": "Peer-reviewed (Eur Arch Paediatr Dent), open in PMC",
+  "citation": "Eur Arch Paediatr Dent 2022. PMC9637620",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9637620/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9637620/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "aapd-restorative-bp": {
+  "title": "Pediatric Restorative Dentistry (best practices)",
+  "org": "American Academy of Pediatric Dentistry",
+  "citation": "American Academy of Pediatric Dentistry. The Reference Manual of Pediatric Dentistry.",
+  "url": "https://www.aapd.org/media/Policies_Guidelines/BP_RestorativeDent.pdf",
+  "kind": "pdf",
+  "date": "2024"
+ },
+ "repair-restorations-2014": {
+  "title": "Factors influencing repair of dental restorations with resin composite",
+  "org": "Peer-reviewed (Clin Cosmet Investig Dent), open in PMC",
+  "citation": "Clin Cosmet Investig Dent 2014. PMC4207439",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4207439/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4207439/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "fluoride-toxicity-review-2017": {
+  "title": "Potential fluoride toxicity from oral medicaments: A review",
+  "org": "Peer-reviewed (Iran J Basic Med Sci), open in PMC",
+  "citation": "Iran J Basic Med Sci 2017. PMC5651468",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5651468/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5651468/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "pmc-mi-caries-2026": {
+  "title": "Non-Operative, Micro- and Minimally Invasive Methods for Caries Treatment: A Narrative Review",
+  "org": "J Clin Med",
+  "citation": "J Clin Med 2026",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12941922/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12941922/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "pmc-post-composite-2022": {
+  "title": "Resin Composites in Posterior Teeth: Clinical Performance and Direct Restorative Techniques",
+  "org": "Dent J (Basel)",
+  "citation": "Dent J (Basel) 2022",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9777426/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9777426/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "pmc-tunnel-2022": {
+  "title": "Tunnel Restoration: A Minimally Invasive Dentistry Practice",
+  "org": "Clin Cosmet Investig Dent",
+  "citation": "Clin Cosmet Investig Dent 2022;14",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9296866/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9296866/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "pmc-gvblack-ai-2025": {
+  "title": "CBMNet: G.V. Black type I-III classification",
+  "org": "Sci Rep",
+  "citation": "Sci Rep 2025",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603191/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12603191/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "pmc-deep-caries-2026": {
+  "title": "Managing Deep Carious Lesions Close to the Pulp in Permanent Teeth",
+  "org": "Int J Dent",
+  "citation": "Int J Dent 2026",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13091091/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13091091/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "pmc-liners-sr-2025": {
+  "title": "Efficacy of different cavity liners compared to no cavity lining in managing deep caries in vital permanent teeth: a systematic review",
+  "org": "Clin Oral Investig",
+  "citation": "Clin Oral Investig 2025",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12552239/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12552239/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "cochrane-rubber-dam-2021": {
+  "title": "Rubber dam isolation for restorative treatment in dental patients",
+  "org": "Cochrane Database Syst Rev",
+  "citation": "Miao C et al. Cochrane Database Syst Rev 2021;5:CD009858",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127531/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8127531/fullTextXML",
+  "kind": "xml",
+  "date": "2021-05-17"
+ },
+ "pmc-whitening-carey-2014": {
+  "title": "Tooth Whitening: What We Now Know",
+  "org": "J Evid Based Dent Pract (NIH author manuscript)",
+  "citation": "Carey CM. J Evid Based Dent Pract 2014;14 Suppl:70-76",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4058574/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4058574/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "pmc-walking-bleach-2022": {
+  "title": "Present status and future directions - Managing discoloured teeth",
+  "org": "International Endodontic Journal",
+  "citation": "Kahler B. Int Endod J 2022;55 Suppl 4:922-950",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9790475/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9790475/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "pmc-wsl-sr-2022": {
+  "title": "Systematic Review on White Spot Lesions Treatments",
+  "org": "Eur J Dent",
+  "citation": "Eur J Dent 2022;16(1):41-48",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8890924/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8890924/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "pmc-wsl-resin-inf-2024": {
+  "title": "A Review of White Spot Lesions: Development and Treatment with Resin Infiltration",
+  "org": "PMC",
+  "citation": "2024",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11674204/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11674204/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "ada-whitening": {
+  "title": "Whitening (Oral Health Topics)",
+  "org": "American Dental Association",
+  "citation": "ADA Oral Health Topics: Whitening",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/whitening",
+  "kind": "html",
+  "date": "2024"
+ },
+ "pmc-dam-vs-cotton-2022": {
+  "title": "Use of rubber dam versus cotton roll isolation on composite resin restorations' survival in primary molars: 2-year results",
+  "org": "BMC Oral Health",
+  "citation": "BMC Oral Health 2022",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9552420/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9552420/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "pmc-bonding-review-2026": {
+  "title": "From Classical Enamel/Dentin Bonding to Self-Adhesive Composites: A Narrative Review of Current Clinical Aspects",
+  "org": "Bioengineering (Basel)",
+  "citation": "Bioengineering (Basel) 2026",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13404158/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13404158/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "pmc-dam-endo-bmjopen-2015": {
+  "title": "Discordance between presumed standard of care and actual clinical practice: the example of rubber dam use during root canal treatment",
+  "org": "BMJ Open",
+  "citation": "BMJ Open 2015",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4679916/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4679916/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "pmc-adhesion-conservation-2026": {
+  "title": "Strategic Adhesion and Dental Tissue Conservation: Contemporary Perspectives on Interfacial Bond Longevity and Minimally Invasive Dentistry",
+  "org": "Biomedicines",
+  "citation": "Biomedicines 2026",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13296850/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13296850/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "pmc-amalgam-review-2008": {
+  "title": "Is it the end of the road for dental amalgam? A critical review",
+  "org": "J Conserv Dent",
+  "citation": "J Conserv Dent 2008;11(3):99-107",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2813106/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2813106/fullTextXML",
+  "kind": "xml",
+  "date": "2008"
+ },
+ "pmc-caries-changeover-2010": {
+  "title": "Dental caries: A complete changeover, Part III: Changeover in the treatment decisions and treatments",
+  "org": "J Conserv Dent",
+  "citation": "J Conserv Dent 2010;13(4):209-217",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3010025/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3010025/fullTextXML",
+  "kind": "xml",
+  "date": "2010"
+ },
+ "fda-amalgam-about": {
+  "title": "Dental Amalgam Fillings",
+  "org": "FDA",
+  "citation": "US Food and Drug Administration. About Dental Amalgam Fillings.",
+  "url": "https://www.fda.gov/medical-devices/dental-devices/dental-amalgam-fillings",
+  "kind": "html",
+  "date": "2020-09-24"
+ },
+ "ecfr-872-3070": {
+  "title": "21 CFR 872.3070 Dental amalgam, mercury, and amalgam alloy",
+  "org": "eCFR (FDA)",
+  "citation": "Code of Federal Regulations, Title 21, §872.3070.",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-872/subpart-D/section-872.3070",
+  "kind": "html",
+  "date": "2009-07-28"
+ },
+ "ada-amalgam": {
+  "title": "Amalgam (Oral Health Topics)",
+  "org": "ADA",
+  "citation": "American Dental Association. Oral Health Topics: Amalgam.",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/amalgam",
+  "kind": "html",
+  "date": "2024"
+ },
+ "bharti-amalgam-2010": {
+  "title": "Dental amalgam: An update",
+  "org": "J Conserv Dent",
+  "citation": "Bharti R, Wadhwani KK, Tikku AP, Chandra A. Dental amalgam: An update. J Conserv Dent. 2010;13(4):204-208.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3010024/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3010024/fullTextXML",
+  "kind": "xml",
+  "date": "2010-10"
+ },
+ "nbs-6946": {
+  "title": "Some Tensile Properties of Amalgam (NBS Report 6946)",
+  "org": "National Bureau of Standards (NIST)",
+  "citation": "Rodriguez MS, Oglesby PL, Dickson G. Some Tensile Properties of Amalgam. National Bureau of Standards Report 6946 (progress report; released by NIST 2015).",
+  "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/RPT/nbsreport6946.pdf",
+  "kind": "pdf",
+  "date": "1960"
+ },
+ "cochrane-amalgam-composite-2021": {
+  "title": "Direct composite resin fillings versus amalgam fillings for permanent posterior teeth",
+  "org": "Cochrane Database of Systematic Reviews",
+  "citation": "Worthington HV, Khangura S, Seal K, et al. Direct composite resin fillings versus amalgam fillings for permanent posterior teeth. Cochrane Database Syst Rev. 2021;8:CD005620.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8407050/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8407050/fullTextXML",
+  "kind": "xml",
+  "date": "2021-08-13"
+ },
+ "epa-minamata": {
+  "title": "Minamata Convention on Mercury",
+  "org": "EPA",
+  "citation": "US Environmental Protection Agency. International Cooperation: Minamata Convention on Mercury.",
+  "url": "https://www.epa.gov/international-cooperation/minamata-convention-mercury",
+  "kind": "html",
+  "date": "2024"
+ },
+ "unep-cop6-amalgam": {
+  "title": "Minamata Convention COP-6 agrees to end use of dental amalgam by 2034",
+  "org": "UNEP (Minamata Convention secretariat)",
+  "citation": "UN Environment Programme press release, November 2025.",
+  "url": "https://www.unep.org/news-and-stories/press-release/minamata-convention-cop-6-agrees-end-use-dental-amalgam-2034",
+  "kind": "html",
+  "date": "2025-11-07"
+ },
+ "eu-2024-1849": {
+  "title": "Regulation (EU) 2024/1849 amending Regulation (EU) 2017/852 on mercury (dental amalgam)",
+  "org": "European Parliament and Council (EUR-Lex)",
+  "citation": "Regulation (EU) 2024/1849 of 13 June 2024. OJ L, 2024/1849, 12.7.2024.",
+  "url": "https://eur-lex.europa.eu/eli/reg/2024/1849/oj/eng",
+  "kind": "html",
+  "date": "2024-06-13"
+ },
+ "sidhu-gic-2016": {
+  "title": "A Review of Glass-Ionomer Cements for Clinical Dentistry",
+  "org": "J Funct Biomater",
+  "citation": "Sidhu SK, Nicholson JW. A Review of Glass-Ionomer Cements for Clinical Dentistry. J Funct Biomater. 2016;7(3):16.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5040989/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5040989/fullTextXML",
+  "kind": "xml",
+  "date": "2016-06-28"
+ },
+ "gic-review-pmc11725089": {
+  "title": "Updates on the clinical application of glass ionomer cement in restorative and preventive dentistry",
+  "org": "J Dent Sci",
+  "citation": "Ge KX, Lam WY, Chu CH, Yu OY. Updates on the clinical application of glass ionomer cement in restorative and preventive dentistry. J Dent Sci. 2024;19(Suppl 1):S1-S9.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11725089/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11725089/fullTextXML",
+  "kind": "xml",
+  "date": "2024-07-27"
+ },
+ "gic-mech-pmc5510173": {
+  "title": "Dental Glass Ionomer Cements as Permanent Filling Materials? Properties, Limitations and Future Trends",
+  "org": "Materials (Basel)",
+  "citation": "Lohbauer U. Dental glass ionomer cements as permanent filling materials? Properties, limitations and future trends. Materials. 2010;3(1):76-96.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5510173/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5510173/fullTextXML",
+  "kind": "xml",
+  "date": "2009-12-28"
+ },
+ "nicholson-gic-fluoride-2023": {
+  "title": "Fluoride exchange by glass-ionomer dental cements and its clinical effects: a review",
+  "org": "Biomater Investig Dent",
+  "citation": "Nicholson JW, Sidhu SK, Czarnecka B. Fluoride exchange by glass-ionomer dental cements and its clinical effects: a review. Biomater Investig Dent. 2023;10(1):2244982.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10444020/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10444020/fullTextXML",
+  "kind": "xml",
+  "date": "2023-08"
+ },
+ "cochrane-art-2017": {
+  "title": "Atraumatic restorative treatment versus conventional restorative treatment for managing dental caries",
+  "org": "Cochrane Database of Systematic Reviews",
+  "citation": "Dorri M, Martinez-Zapata MJ, Walsh T, et al. Atraumatic restorative treatment versus conventional restorative treatment for managing dental caries. Cochrane Database Syst Rev. 2017;12:CD008072.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486021/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6486021/fullTextXML",
+  "kind": "xml",
+  "date": "2017-12-28"
+ },
+ "cmp-polymerization-2017": {
+  "title": "Factors affecting polymerization of resin-based composites: A literature review",
+  "org": "PMC (open access)",
+  "citation": "AlShaafi MM. Saudi Dent J. 2017;29(2):48-58.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5411902/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5411902/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "cmp-history-2024": {
+  "title": "A Historical Perspective on Dental Composite Restorative Materials",
+  "org": "PMC (open access)",
+  "citation": "J Funct Biomater. 2024.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11277709/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11277709/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "cmp-lowshrink-2022": {
+  "title": "Low-Shrinkage Resin Matrices in Restorative Dentistry - Narrative Review",
+  "org": "PMC (open access)",
+  "citation": "Materials (Basel). 2022.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9029384/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9029384/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "cmp-photoinit-2021": {
+  "title": "The Photoinitiators Used in Resin Based Dental Composite - A Review and Future Perspectives",
+  "org": "PMC (open access)",
+  "citation": "Polymers (Basel). 2021.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7867280/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7867280/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "curing-ocular-2019": {
+  "title": "Ocular hazards of curing light units used in dental practice - A systematic review",
+  "org": "PMC (open access)",
+  "citation": "Alasiri RA, Algarni HA, Alasiri RA. Saudi Dent J. 2019.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6445451/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6445451/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "opdam-longevity-2014": {
+  "title": "Longevity of posterior composite restorations: a systematic review and meta-analysis",
+  "org": "PMC (open access)",
+  "citation": "Opdam NJ, van de Sande FH, Bronkhorst E, et al. J Dent Res. 2014;93(10):943-949.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4293707/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4293707/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "fleisch-bpa-2010": {
+  "title": "Bisphenol A and related compounds in dental materials",
+  "org": "PMC (open access)",
+  "citation": "Fleisch AF, Sheffield PE, Chinn C, Edelstein BL, Landrigan PJ. Pediatrics. 2010;126(4):760-768.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4139922/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4139922/fullTextXML",
+  "kind": "xml",
+  "date": "2010"
+ },
+ "perdigao-dentin-2020": {
+  "title": "Current perspectives on dental adhesion: (1) Dentin adhesion - not there yet",
+  "org": "PMC (open access)",
+  "citation": "Perdigão J. Jpn Dent Sci Rev. 2020;56:190-207.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8216299/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8216299/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "saikaew-smear-2022": {
+  "title": "Role of the smear layer in adhesive dentistry and the clinical applications to improve bonding performance",
+  "org": "PMC (open access)",
+  "citation": "Saikaew P, et al. Jpn Dent Sci Rev. 2022.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8814382/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8814382/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "mdp-review-2019": {
+  "title": "10-MDP Based Dental Adhesives: Adhesive Interface Characterization and Adhesive Stability - A Systematic Review",
+  "org": "PMC (open access)",
+  "citation": "Materials (Basel). 2019.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6427605/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6427605/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "ada-bpa": {
+  "title": "Bisphenol A (Oral Health Topics)",
+  "org": "American Dental Association",
+  "citation": "ADA Science & Research Institute. Oral Health Topics: Bisphenol A.",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/bisphenol-a",
+  "kind": "html",
+  "date": "2025"
+ },
+ "ada-curing-lights": {
+  "title": "Dental Curing Lights (Oral Health Topics)",
+  "org": "American Dental Association",
+  "citation": "ADA Science & Research Institute. Oral Health Topics: Dental Curing Lights.",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/dental-curing-lights",
+  "kind": "html",
+  "date": "2025"
+ },
+ "schneider-shrinkage-2010": {
+  "title": "Shrinkage Stresses Generated during Resin-Composite Applications: A Review",
+  "org": "PMC (open access)",
+  "citation": "Schneider LF, Cavalcante LM, Silikas N. J Dent Biomech. 2010;2010:131630.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2951111/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2951111/fullTextXML",
+  "kind": "xml",
+  "date": "2010"
+ },
+ "oil-adhesive-2025": {
+  "title": "Effect of Oxygen-Inhibited Layer of Dental Adhesives on Bond Strength: A Systematic Review",
+  "org": "PMC (open access)",
+  "citation": "Patangia A, Mishra L, Kumar M, Saczuk K, Lapinska B. Materials (Basel). 2025.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12786691/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12786691/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "luting-cements-2023": {
+  "title": "Dental Luting Cements: An Updated Comprehensive Review",
+  "org": "peer-reviewed review (PMC)",
+  "citation": "Heboyan A, et al. Molecules. 2023;28(4):1619.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9961919/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9961919/fullTextXML",
+  "kind": "xml",
+  "date": "2023-02-08"
+ },
+ "cement-selection-2021": {
+  "title": "Cement selection criteria for full coverage restorations: A comprehensive review of literature",
+  "org": "peer-reviewed review (PMC)",
+  "citation": "Ghodsi S, et al. J Clin Exp Dent. 2021;13(11):e1154-e1161.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601696/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8601696/fullTextXML",
+  "kind": "xml",
+  "date": "2021-11-01"
+ },
+ "resin-luting-2023": {
+  "title": "A comprehensive review of resin luting agents: Bonding mechanisms and polymerisation reactions",
+  "org": "peer-reviewed review (PMC)",
+  "citation": "Alshabib A, AlDosary K, Algamaiah H. Saudi Dent J. 2024;36(2):234-239.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10897588/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10897588/fullTextXML",
+  "kind": "xml",
+  "date": "2023-11-09"
+ },
+ "zirconia-bond-nma-2024": {
+  "title": "Different surface treatments and adhesive monomers for zirconia-resin bonds: A systematic review and network meta-analysis",
+  "org": "peer-reviewed systematic review and network meta-analysis (PMC)",
+  "citation": "Li X, et al. Jpn Dent Sci Rev. 2024;60:175-189.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11208804/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11208804/fullTextXML",
+  "kind": "xml",
+  "date": "2024-06-07"
+ },
+ "ceramics-review-2018": {
+  "title": "Contemporary Dental Ceramic Materials, A Review: Chemical Composition, Physical and Mechanical Properties, Indications for Use",
+  "org": "peer-reviewed review (PMC)",
+  "citation": "Bajraktarova-Valjakova E, et al. Open Access Maced J Med Sci. 2018;6(9):1742-1755.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6182519/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6182519/fullTextXML",
+  "kind": "xml",
+  "date": "2018-09-24"
+ },
+ "lidi-zirconia-2019": {
+  "title": "Current status on lithium disilicate and zirconia: a narrative review",
+  "org": "peer-reviewed review (PMC)",
+  "citation": "Zarone F, et al. BMC Oral Health. 2019;19:134.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6610968/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6610968/fullTextXML",
+  "kind": "xml",
+  "date": "2019-07-04"
+ },
+ "esthetic-antagonist-2015": {
+  "title": "Esthetic Prosthetic Restorations: Reliability and Effects on Antagonist Dentition",
+  "org": "peer-reviewed review (PMC)",
+  "citation": "Daou EE. Open Dent J. 2015;9:473-481.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4768664/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4768664/fullTextXML",
+  "kind": "xml",
+  "date": "2015-12-31"
+ },
+ "film-thickness-2013": {
+  "title": "Film Thickness and Flow Properties of Resin-Based Cements at Different Temperatures",
+  "org": "peer-reviewed laboratory study (PMC)",
+  "citation": "Bagheri R. J Dent (Shiraz). 2013;14(2):57-63.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3977547/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3977547/fullTextXML",
+  "kind": "xml",
+  "date": "2013-06-01"
+ },
+ "tooth-mechanics-2014": {
+  "title": "Review of research on the mechanical properties of the human tooth",
+  "org": "peer-reviewed review (PMC)",
+  "citation": "Zhang YR, Du W, Zhou XD, Yu HY. Int J Oral Sci. 2014;6(2):61-69.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5130056/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5130056/fullTextXML",
+  "kind": "xml",
+  "date": "2014-06-01"
+ },
+ "bulkfill-margins-2022": {
+  "title": "Marginal Adaptation of Different Bulk-fill Composites: A Microcomputed Tomography Evaluation",
+  "org": "peer-reviewed laboratory study (PMC)",
+  "citation": "Al Sheikh R. Oman Med J. 2022;37(1):e339.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8841017/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8841017/fullTextXML",
+  "kind": "xml",
+  "date": "2022-01-31"
+ },
+ "cavity-bases-2020": {
+  "title": "Cavity Bases Revisited",
+  "org": "peer-reviewed review (PMC)",
+  "citation": "Arandi NZ, Rabi T. Clin Cosmet Investig Dent. 2020;12:305-312.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7386784/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7386784/fullTextXML",
+  "kind": "xml",
+  "date": "2020-07-24"
+ },
+ "biocompat-endo-2022": {
+  "title": "A critical analysis of research methods and experimental models to study biocompatibility of endodontic materials",
+  "org": "peer-reviewed review (PMC)",
+  "citation": "Hosseinpour S, Gaudin A, Peters OA. Int Endod J. 2022;55 Suppl 2:346-369.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9315036/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9315036/fullTextXML",
+  "kind": "xml",
+  "date": "2022-02-28"
+ },
+ "pulp-capping-cyto-2009": {
+  "title": "Cytotoxicity and biocompatibility of direct and indirect pulp capping materials",
+  "org": "peer-reviewed review (PMC)",
+  "citation": "Modena KC, et al. J Appl Oral Sci. 2009;17(6):544-554.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4327511/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4327511/fullTextXML",
+  "kind": "xml",
+  "date": "2009-11-01"
+ },
+ "methacrylates-2026": {
+  "title": "Immunomodulatory and cytotoxic effects of dental methacrylates: a narrative review focusing on 2-hydroxyethyl methacrylate and triethylene glycol dimethacrylate",
+  "org": "peer-reviewed review (PMC)",
+  "citation": "Alizadehgharib S, et al. Front Bioeng Biotechnol. 2026;14:1850156.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13314758/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13314758/fullTextXML",
+  "kind": "xml",
+  "date": "2026-06-16"
+ },
+ "methacrylate-acd-2025": {
+  "title": "Allergic Contact Dermatitis From Dental Bonding Materials Containing Methacrylate: A Report of Two Cases",
+  "org": "peer-reviewed case report (PMC)",
+  "citation": "Aljohani A, et al. Cureus. 2025;17(5):e84395.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12175483/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12175483/fullTextXML",
+  "kind": "xml",
+  "date": "2025-05-19"
+ },
+ "galvanism-2023": {
+  "title": "Oral Galvanism Side Effects: Comparing Alloy Ions and Galvanic Current Effects on the Mucosa-like Model",
+  "org": "peer-reviewed laboratory study (PMC)",
+  "citation": "Chepelova N, et al. J Funct Biomater. 2023;14(12):564.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10744021/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10744021/fullTextXML",
+  "kind": "xml",
+  "date": "2023-12-11"
+ },
+ "niti-review-2021": {
+  "title": "A Critical Appraisal of the Use and Properties of Nickel-Titanium Dental Alloys",
+  "org": "peer-reviewed review (PMC)",
+  "citation": "Mocnik P, Kosec T. Materials (Basel). 2021;14(24):7859.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8703947/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8703947/fullTextXML",
+  "kind": "xml",
+  "date": "2021-12-18"
+ },
+ "cfr-21-872-3060": {
+  "title": "21 CFR 872.3060 Noble metal alloy",
+  "org": "FDA (Code of Federal Regulations)",
+  "citation": "21 CFR 872.3060, as printed in the CFR, April 1, 2025 edition",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-872/subpart-D/section-872.3060",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol8/xml/CFR-2025-title21-vol8-sec872-3060.xml",
+  "kind": "xml",
+  "date": "2025-04-01"
+ },
+ "cfr-21-872-3275": {
+  "title": "21 CFR 872.3275 Dental cement",
+  "org": "FDA (Code of Federal Regulations)",
+  "citation": "21 CFR 872.3275, as printed in the CFR, April 1, 2025 edition",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-872/subpart-D/section-872.3275",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol8/xml/CFR-2025-title21-vol8-sec872-3275.xml",
+  "kind": "xml",
+  "date": "2025-04-01"
+ },
+ "cfr-21-872-3690": {
+  "title": "21 CFR 872.3690 Tooth shade resin material",
+  "org": "FDA (Code of Federal Regulations)",
+  "citation": "21 CFR 872.3690, as printed in the CFR, April 1, 2025 edition",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-872/subpart-D/section-872.3690",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol8/xml/CFR-2025-title21-vol8-sec872-3690.xml",
+  "kind": "xml",
+  "date": "2025-04-01"
+ },
+ "cfr-21-872-3710": {
+  "title": "21 CFR 872.3710 Base metal alloy",
+  "org": "FDA (Code of Federal Regulations)",
+  "citation": "21 CFR 872.3710, as printed in the CFR, April 1, 2025 edition",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-872/subpart-D/section-872.3710",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol8/xml/CFR-2025-title21-vol8-sec872-3710.xml",
+  "kind": "xml",
+  "date": "2025-04-01"
+ },
+ "fda-base-metal-alloys": {
+  "title": "Class II Special Controls Guidance Document: Dental Base Metal Alloys",
+  "org": "FDA (CDRH)",
+  "citation": "FDA guidance for industry and FDA staff, issued August 23, 2004",
+  "url": "https://www.fda.gov/media/71294/download",
+  "kind": "pdf",
+  "date": "2004-08-23"
+ },
+ "fr-2004-dental-alloys": {
+  "title": "Dental Devices; Dental Noble Metal Alloys and Dental Base Metal Alloys; Designation of Special Controls (final rule)",
+  "org": "FDA (Federal Register)",
+  "citation": "69 FR 51765-51766, August 23, 2004 (Docket No. 2003N-0390)",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2004-08-23/pdf/04-19178.pdf",
+  "kind": "pdf",
+  "date": "2004-08-23"
  }
 }
