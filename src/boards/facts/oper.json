@@ -366,9 +366,10 @@
    "id": "CAR-8",
    "status": "verified",
    "risk": "high",
-   "claim": "Xylitol is a non-fermentable sugar alcohol that cariogenic bacteria cannot metabolize; the ADA topic page suggests sugar-free gum with xylitol to promote salivary flow and remineralization. AAPD retired its Policy on the Use of Xylitol in Pediatric Dentistry in July 2025; it is no longer among AAPD's current policies.",
+   "claim": "The ADA topic page encourages chewing sugar-free gum with xylitol, which can promote salivary flow and remineralization and cannot be metabolized by cariogenic bacteria. AAPD retired its Policy on the Use of Xylitol in Pediatric Dentistry in July 2025; it is no longer among AAPD's current policies.",
    "conditions": "The ADA page gives no dose or frequency; don't key a xylitol dose (gram amounts in older AAPD policies are retired). Evidence for xylitol's caries benefit beyond sugar-free gum's salivary effect is weak; don't key xylitol as a proven anticaries agent. Check AAPD's site for changes after 2026-12-12.",
    "stem_names": [
+    "ADA",
     "AAPD"
    ],
    "cites": [
@@ -393,7 +394,8 @@
     "pubh"
    ],
    "topic": "xylitol",
-   "recorded": "2026-12-12"
+   "recorded": "2026-12-12",
+   "errata": "2026-12-12 fact check: 'non-fermentable sugar alcohol' was in no quote; dropped."
   },
   {
    "id": "CAR-9",
@@ -446,7 +448,7 @@
    "id": "CAR-10",
    "status": "verified",
    "risk": "high",
-   "claim": "ADA Caries Risk Assessment forms (2009, 2011): one for ages 0-6 and one for over 6, each sorting factors into Contributing, General Health and Clinical conditions and columns for low, moderate and high risk. Rule: low risk = only low-risk conditions present; moderate = only low and/or moderate conditions; high = one or more high-risk conditions present. The dentist's judgment may raise or lower the result. No fluoride exposure counts as moderate risk. High-risk conditions include: bedtime bottle/sippy cup with anything other than water (0-6) or frequent between-meal sugar (>6); eligibility for WIC, Head Start, Medicaid or SCHIP (0-6); carious lesions in mother/caregiver/siblings in the last 6 months (0-14); special health care needs (0-14); chemo/radiation (>6); cavitated or incipient lesions or restorations in the last 24 months (0-6), or 3 or more in the last 36 months (>6); teeth missing due to caries; severe dry mouth (>6) or visually inadequate salivary flow (0-6).",
+   "claim": "ADA Caries Risk Assessment forms (2009, 2011): one for ages 0-6 and one for over 6, each sorting factors into Contributing, General Health and Clinical conditions and columns for low, moderate and high risk. Rule: low risk = only low-risk conditions present; moderate = only low and/or moderate conditions; high = one or more high-risk conditions present. The dentist's judgment may raise or lower the result. No fluoride exposure counts as moderate risk. High-risk conditions include: bedtime bottle/sippy cup with anything other than water (0-6) or frequent or prolonged between-meal sugar exposures (>6); eligibility for WIC, Head Start, Medicaid or SCHIP (0-6); carious lesions in mother/caregiver/siblings in the last 6 months (0-14); special health care needs (0-14); chemo/radiation (>6); cavitated or incipient lesions or restorations in the last 24 months (0-6), or 3 or more in the last 36 months (>6); any teeth missing due to caries (0-6) or teeth missing due to caries in the past 36 months (>6); severe dry mouth (>6) or visually inadequate salivary flow (0-6).",
    "conditions": "ADA forms and their completion instructions; the high-risk list as given on the ADA topic page. The forms are partly based on expert opinion. Moderate-risk items (e.g., visible plaque, exposed roots, interproximal restorations, appliances, eating disorders, hyposalivatory medications on the >6 form) are table cells on the PDF.",
    "stem_names": [
     "ADA"
@@ -624,6 +626,26 @@
      "src": "orca-efcd-diagnosis-2024",
      "loc": "Recommendation 13",
      "quote": "The recall intervals for visual and radiographic examination need to be adjusted to the presence of active caries lesions and recent caries progression rates."
+    },
+    {
+     "src": "aapd-cra-2026",
+     "loc": "Table 3",
+     "quote": "Radiographs every 6 to 12 months"
+    },
+    {
+     "src": "aapd-cra-2026",
+     "loc": "Table 3",
+     "quote": "Radiographs every 6 months"
+    },
+    {
+     "src": "aapd-cra-2026",
+     "loc": "Table 3",
+     "quote": "Professional topical treatment every 6 months"
+    },
+    {
+     "src": "aapd-cra-2026",
+     "loc": "Table 3",
+     "quote": "Restore cavitated or enlarging caries lesions"
     }
    ],
    "see": [
@@ -1377,7 +1399,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "ADA 2018: to arrest or reverse noncavitated lesions on occlusal surfaces, prioritize sealants plus 5% sodium fluoride varnish (every 3-6 months) or sealants alone over 5% NaF varnish alone, 1.23% acidulated phosphate fluoride (APF) gel (every 3-6 months) or 0.2% sodium fluoride mouthrinse (once a week, at home). For primary teeth the lower-ranked list also includes resin infiltration plus 5% NaF varnish. Strong recommendation, moderate certainty, in both dentitions.",
-   "conditions": "ADA 2018 chairside guides. This is the one noncavitated-lesion recommendation that is strong; the facial/lingual, approximal and root ones are conditional. The 2016 sealant guideline (NRT-10) also recommends sealants on noncavitated occlusal lesions.",
+   "conditions": "ADA 2018 chairside guides. This is the one noncavitated-lesion recommendation that is strong; the facial/lingual, approximal and root ones are conditional. The 2016 sealant guideline (NRT-8) also recommends sealants on noncavitated occlusal lesions.",
    "stem_names": [
     "ADA"
    ],
@@ -1405,7 +1427,7 @@
    ],
    "see": [
     "NRT-1",
-    "NRT-10",
+    "NRT-8",
     "CPG-2"
    ],
    "units": [
@@ -1420,7 +1442,7 @@
    "id": "NRT-4",
    "status": "verified",
    "risk": "high",
-   "claim": "ADA 2018: noncavitated lesions on facial or lingual (smooth) surfaces: use 1.23% APF gel or 5% sodium fluoride varnish, each every 3-6 months (conditional, moderate-to-low certainty). Noncavitated lesions on approximal surfaces: use 5% NaF varnish (every 3-6 months), resin infiltration alone, resin infiltration plus 5% NaF varnish, or sealants alone (conditional, low-to-very-low certainty). The same holds for primary and permanent teeth. Resin infiltration lets a low-viscosity resin penetrate the porous body of an enamel lesion; once polymerized it acts as a barrier to acids.",
+   "claim": "ADA 2018: noncavitated lesions on facial or lingual (smooth) surfaces: use 1.23% APF gel or 5% sodium fluoride varnish, each every 3-6 months (conditional, moderate-to-low certainty). Noncavitated lesions on approximal surfaces: use 5% NaF varnish (every 3-6 months), resin infiltration alone, resin infiltration plus 5% NaF varnish, or sealants alone (conditional, low-to-very-low certainty). The same holds for primary and permanent teeth. Resin infiltration lets a low-viscosity resin penetrate the porous body of an enamel lesion; once polymerized it acts as a barrier to acids. The order listed is the panel's priority ranking: for approximal lesions 5% NaF varnish comes first, and resin infiltration (alone or with varnish) or sealants alone are for when varnish isn't feasible; for facial/lingual lesions APF gel is listed before varnish.",
    "conditions": "ADA 2018 chairside guides; resin infiltration's mechanism from the AAPD best practices on pediatric restorative dentistry, which calls the barrier effect theoretical ('theoretically prevents lesion progression') and notes few long-term RCTs.",
    "stem_names": [
     "ADA"
@@ -1450,6 +1472,11 @@
      "src": "aapd-restorative-bp",
      "loc": "Resin infiltration",
      "quote": "Once polymerized, this resin serves as a barrier to acids and theoretically prevents lesion progression."
+    },
+    {
+     "src": "ada-nrt-chairside-perm",
+     "loc": "footnote",
+     "quote": "The order of treatments included in this recommendation represents a ranking of priority defined by the panel"
     }
    ],
    "see": [
@@ -1531,7 +1558,7 @@
    "id": "NRT-7",
    "status": "verified",
    "risk": "high",
-   "claim": "Professionally applied topical fluoride products (ADA): fluoride varnish as sodium fluoride, 2.26% (22,600 ppm) fluoride; a typical application of 0.2-0.5 mL delivers about 5-11 mg fluoride ion; it sets on contact with saliva and holds a high fluoride concentration against the teeth for several hours, and needs at least 2 applications a year. Gels: acidulated phosphate fluoride (APF) 1.23% (12,300 ppm) fluoride, made acidic (pH about 3.0) because enamel takes up more fluoride in an acidic environment; 2% neutral sodium fluoride (9,000 ppm); sodium fluoride gels or foams 0.9% (9,040 ppm) fluoride. Office gel is applied for 1 to 4 minutes. Prescription home gel: 1.1% sodium fluoride (5,000 ppm). Fluoride varnish is not cleared by FDA as an anticaries agent.",
+   "claim": "Professionally applied topical fluoride products (ADA): fluoride varnish as sodium fluoride, 2.26% (22,600 ppm) fluoride; a typical application of 0.2-0.5 mL delivers about 5-11 mg fluoride ion; it sets on contact with saliva and holds a high fluoride concentration against the teeth for several hours, and needs at least 2 applications a year for sustained benefit. Gels: acidulated phosphate fluoride (APF) 1.23% (12,300 ppm) fluoride, made acidic (pH about 3.0) because enamel takes up more fluoride in an acidic environment; 2% neutral sodium fluoride (9,000 ppm); sodium fluoride gels or foams 0.9% (9,040 ppm) fluoride. Office gel is applied for 1 to 4 minutes. Prescription home gel: 1.1% sodium fluoride (5,000 ppm). Fluoride varnish is not cleared by FDA as an anticaries agent.",
    "conditions": "ADA Oral Health Topics page. Percentages here are % fluoride ion except where 'sodium fluoride' is named: 5% NaF varnish (the ADA 2018 guideline's wording) = 2.26% fluoride (our arithmetic: 5% x 19/42 = 2.26%; not quoted). Who gets which product by age (varnish only under 6; APF gel from 6) is FLU-19, and prophylaxis paste is not an adequate substitute (FLU-19). The 0.9% figure is a fluoride-ion percentage, not 0.9% NaF.",
    "stem_names": [
     "ADA"
@@ -1597,6 +1624,16 @@
      "src": "ada-fluoride-supplements",
      "loc": "Self-applied gels",
      "quote": "self-applied gel formulations of sodium fluoride (1.1% [5,000 ppm] sodium fluoride)"
+    },
+    {
+     "src": "ada-fluoride-supplements",
+     "loc": "Fluoride varnish",
+     "quote": "sets when it comes into contact with saliva"
+    },
+    {
+     "src": "ada-fluoride-supplements",
+     "loc": "Fluoride varnish",
+     "quote": "Varnishes must be reapplied at regular intervals with at least 2 applications per year needed for sustained benefit."
     }
    ],
    "see": [
@@ -1837,8 +1874,8 @@
    "id": "NRT-12",
    "status": "verified",
    "risk": "high",
-   "claim": "SDF case and tooth selection: silver allergy is a contraindication; desquamative gingivitis or mucositis, and stomatitis or ulceration, call for caution (relative contraindication, UCSF). Treat cavitated lesions that are not encroaching on the pulp and have no signs or symptoms of pulpal involvement (unprovoked, lingering or spontaneous pain); SDF should not be placed on exposed pulps. Good candidates (AAPD): high caries risk, behavioral or medical management challenges, multiple restorative visits needed, teeth difficult to restore, or difficulty accessing care.",
-   "conditions": "AAPD chairside guide and 2017 guideline; Horst et al. 2016. Horst notes true silver allergy is rare (distinguish it from nickel or other trace-metal allergy). Sources differ on ulceration: UCSF lists desquamative gingivitis/mucositis as relative contraindications and names stomatitis in its consent; other protocols list ulcers more strictly; don't key ulcers as an absolute contraindication.",
+   "claim": "SDF case and tooth selection: silver allergy is a contraindication (AAPD 2017; UCSF). UCSF lists significant desquamative gingivitis or mucositis as relative contraindications (heightened caution; a protective gingival coating may suffice), and its consent form names stomatitis, with silver allergy, as a contraindication. Treat cavitated lesions that are not encroaching on the pulp and have no signs or symptoms of pulpal involvement (unprovoked, lingering or spontaneous pain); SDF should not be placed on exposed pulps. Good candidates (AAPD): high caries risk, behavioral or medical management challenges, multiple restorative visits needed, teeth difficult to restore, or difficulty accessing care.",
+   "conditions": "AAPD chairside guide and 2017 guideline; Horst et al. 2016. Horst notes true silver allergy is rare (distinguish it from nickel or other trace-metal allergy). Sources differ on ulceration: UCSF lists desquamative gingivitis/mucositis as relative contraindications and names stomatitis in its consent; other protocols list ulcers more strictly; don't key ulcers as an absolute contraindication. Don't key ulcers as an absolute contraindication or as a UCSF relative contraindication.",
    "stem_names": [
     "AAPD"
    ],
@@ -1889,13 +1926,14 @@
     "medcx"
    ],
    "topic": "silver-diamine-fluoride",
-   "recorded": "2026-12-12"
+   "recorded": "2026-12-12",
+   "errata": "2026-12-12 fact check: 'ulceration' unsupported; stomatitis is a contraindication in UCSF's consent form."
   },
   {
    "id": "NRT-13",
    "status": "verified",
    "risk": "high",
-   "claim": "SDF application and follow-up (AAPD chairside guide): remove gross debris, but excavating carious dentin first is not necessary (it may be done for esthetics, since less surface turns black); isolate with cotton rolls; apply for at least 1 minute if possible; remove the excess. One drop holds about 1.7 mg fluoride and 8.5 mg silver, so the child's age and weight and the number of lesions set how many drops are safe in a visit. A single application arrests 47% to 90% of lesions (anterior better than posterior); follow up 2 weeks to 4 months after; reapply if lesions are not dark and hard. Twice-a-year reapplication arrests more than a single application, and 5% NaF varnish up to 4 times a year prevents new lesions.",
+   "claim": "SDF application and follow-up (AAPD chairside guide): remove gross debris, but excavating carious dentin first is not necessary (it may be done for esthetics, since less surface turns black); isolate with cotton rolls; apply for at least 1 minute if possible; remove the excess. One drop holds about 1.7 mg fluoride and 8.5 mg silver, so the child's age and weight and the number of lesions set how many drops are safe in a visit. A single application arrests 47% to 90% of lesions, depending on cavity size, tooth location and plaque (anterior better than posterior); follow up 2 weeks to 4 months after; reapplication may be indicated if lesions do not appear arrested (dark and hard). Twice-a-year reapplication shows a higher arrest rate than a single application, and 5% NaF varnish up to 4 times a year is recommended to prevent new lesions and arrest noncavitated enamel lesions not treated with SDF.",
    "conditions": "AAPD chairside guide (2026 Reference Manual). An umbrella review (2022) gives arrest ranges of 53-91% with twice-yearly vs 31-79% with once-yearly application in primary teeth. Interval wording differs among AAPD, ADA (biannual, NRT-2) and trials.",
    "stem_names": [
     "AAPD"
@@ -1962,7 +2000,8 @@
     "peds"
    ],
    "topic": "silver-diamine-fluoride",
-   "recorded": "2026-12-12"
+   "recorded": "2026-12-12",
+   "errata": "2026-12-12 fact check: varnish 'prevents' was 'is recommended to prevent'; reapplication 'may be indicated'."
   },
   {
    "id": "NRT-14",
@@ -2241,7 +2280,7 @@
    "id": "RST-5",
    "status": "verified",
    "risk": "high",
-   "claim": "ADA 2023 direct materials, vital permanent teeth (moderate or advanced lesions): anterior Class I (lingual pit) and Class V (anterior or posterior): conventional GIC, hybrid resin composite or resin-modified GIC; anterior Class III: nanocomposite or hybrid resin composite; posterior Class I: conventional GIC, amalgam, resin composite or RMGIC prioritized over compomer; posterior Class II: amalgam, resin composite or RMGIC prioritized over conventional GIC; root caries: RMGIC or conventional GIC (low certainty; the rest very low). Glass ionomers may be preferable when isolation can't be achieved, for special health care needs or patients without predictable access to care; conventional GIC when light-curing isn't feasible.",
+   "claim": "ADA 2023 direct materials, vital permanent teeth (moderate or advanced lesions): anterior Class I (lingual pit) and Class V (anterior or posterior): conventional GIC, hybrid resin composite or resin-modified GIC; anterior Class III: nanocomposite or hybrid resin composite; posterior Class I: conventional GIC, amalgam, resin composite or RMGIC prioritized over compomer; posterior Class II: amalgam, resin composite or RMGIC prioritized over conventional GIC; root caries: RMGIC or conventional GIC (low certainty; the rest very low). Conventional or resin-modified GIC may be preferable when isolation can't be achieved, for special health care needs or for patients without predictable access to care (anterior Class I, Class V, posterior Class I); for posterior Class II only resin-modified GIC carries that note. Conventional GIC may be preferable when light-curing isn't feasible (in the classes where it is an option, and root caries).",
    "conditions": "ADA 2023 chairside guide (permanent). All conditional. The ADA also carries FDA's amalgam advice for high-risk groups (RST-6).",
    "stem_names": [
     "ADA"
@@ -2281,6 +2320,11 @@
      "src": "ada-rst-chairside-perm",
      "loc": "Footnote 12",
      "quote": "Conventional GIC may be preferable when light-curing is not feasible."
+    },
+    {
+     "src": "ada-rst-chairside-perm",
+     "loc": "footnote 15",
+     "quote": "Resin-modified GIC may be preferable when tooth isolation cannot be achieved, in patients with special healthcare needs, or in patients lacking predictable access to care."
     }
    ],
    "see": [
@@ -2291,14 +2335,15 @@
     "oper"
    ],
    "topic": "restorative-materials-guideline",
-   "recorded": "2026-12-12"
+   "recorded": "2026-12-12",
+   "errata": "2026-12-12 fact check: the glass ionomer note was scoped to the classes the footnotes name."
   },
   {
    "id": "RST-6",
    "status": "verified",
    "risk": "high",
    "claim": "ADA 2023 direct materials, vital primary teeth: posterior Class I: RMGIC, resin composites, conventional GIC or preformed crowns prioritized over compomer or amalgam; posterior Class II: RMGIC, resin composites or preformed crowns prioritized over compomer, conventional GIC or amalgam; anterior Class III: nanocomposite or hybrid resin composite; Class V: conventional GIC, hybrid resin composite or RMGIC. Good practice statement (both dentitions): FDA recommends avoiding dental amalgam where possible in children (especially under 6), people with pre-existing neurological disease or impaired kidney function, and people allergic to mercury or other amalgam components.",
-   "conditions": "ADA 2023 chairside guide (primary). Note amalgam is ranked lower in primary teeth but sits in the top tier for permanent posterior Class I and II (RST-5). FDA's 2020 amalgam recommendation also names pregnancy and nursing, which the ADA quote leaves out; the amalgam record itself belongs with the materials prefixes.",
+   "conditions": "ADA 2023 chairside guide (primary). Note amalgam is ranked lower in primary teeth but sits in the top tier for permanent posterior Class I and II (RST-5). FDA's 2020 amalgam recommendation also names pregnancy and nursing, which the ADA quote leaves out; the amalgam record itself belongs with the materials prefixes. Preformed crowns = stainless steel or esthetic crowns, reserved for lesions where they are indicated (footnote 17).",
    "stem_names": [
     "ADA"
    ],
@@ -2317,6 +2362,16 @@
      "src": "ada-rst-chairside-perm",
      "loc": "Good practice statement",
      "quote": "The U.S. Food and Drug Administration recommends not using dental amalgam in “children, especially those younger than six years of age; people with pre-existing neurological disease; people with impaired kidney function; [and] people with known heightened sensitivity (allergy) to mercury or other components (silver, copper, tin)” wherever possible."
+    },
+    {
+     "src": "ada-rst-chairside-prim",
+     "loc": "Class III",
+     "quote": "the guideline panel suggests the use of either nanocomposite or hybrid resin composite."
+    },
+    {
+     "src": "ada-rst-chairside-prim",
+     "loc": "Class V",
+     "quote": "the guideline panel suggests the use of either conventional GIC, hybrid resin composite, or resin-modified GIC."
     }
    ],
    "see": [
@@ -3527,8 +3582,8 @@
    "id": "EST-6",
    "status": "verified",
    "risk": "high",
-   "claim": "Bonding right after bleaching is weaker: oxygen released by the peroxide temporarily impairs polymerization and the bond of resin composite to enamel and dentin (and bleaching may roughen enamel and lower shear bond strength to composite or ceramic). Acid-etch composite restorations are therefore deferred for 1-3 weeks after the last bleaching session; optimal bonding returns after about 3 weeks.",
-   "conditions": "Kahler 2022 (Int Endod J review, stated for the access restoration after intracoronal bleaching, citing Cavalli et al.); ADA page for the shear bond strength point. Textbooks often say 'wait 1-2 weeks'; key 'delay bonding' and the sourced 1-3 weeks, not a single exact number.",
+   "claim": "Bonding right after bleaching is weaker: remnants of peroxide and oxygen released by bleaching temporarily inhibit polymerization and reduce the adhesion of resin composite (and glass ionomer) to enamel and dentin. After intracoronal (walking bleach) bleaching, the acid-etch composite restoration of the access is deferred 1-3 weeks; optimal bonding returns after about 3 weeks. (ADA: some research suggests bleaching may also roughen enamel and lower shear bond strength to composite or ceramic.)",
+   "conditions": "Kahler 2022 (Int Endod J review, stated for the access restoration after intracoronal bleaching, citing Cavalli et al.); ADA page for the shear bond strength point. Textbooks often say 'wait 1-2 weeks'; key 'delay bonding' and the sourced 1-3 weeks, not a single exact number. The 1-3 week figure is sourced for nonvital bleaching; for vital bleaching key only 'delay bonding', never a number.",
    "data": {
     "defer_bonding_weeks": [
      1,
@@ -3562,7 +3617,8 @@
     "pros"
    ],
    "topic": "bleaching-bonding-delay",
-   "recorded": "2026-12-12"
+   "recorded": "2026-12-12",
+   "errata": "2026-12-12 fact check: the 1-3 weeks scoped to the access restoration after intracoronal bleaching."
   },
   {
    "id": "EST-7",
@@ -4090,7 +4146,7 @@
    "id": "AMG-8",
    "status": "verified",
    "risk": "high",
-   "claim": "FDA's 2020 recommendations name groups who may be at greater risk from mercury exposure and in whom non-amalgam materials (such as composite resins and glass ionomer cements) are strongly encouraged when appropriate: pregnant women and their developing fetuses; women planning to become pregnant; nursing women and their newborns and infants; children, especially those younger than 6; people with pre-existing neurological disease; people with impaired kidney function; and people with a known allergy or heightened sensitivity to mercury or other amalgam components (silver, copper, tin). FDA does not recommend removing intact amalgam fillings with no decay beneath them, in anyone including these groups, because removal sacrifices healthy tooth structure and briefly increases mercury vapor exposure; someone allergic to amalgam's metals should not get amalgam fillings.",
+   "claim": "FDA's 2020 recommendations name groups who may be at greater risk from mercury exposure and in whom non-amalgam materials (such as composite resins and glass ionomer cements) are strongly encouraged when appropriate: pregnant women and their developing fetuses; women planning to become pregnant; nursing women and their newborns and infants; children, especially those younger than 6; people with pre-existing neurological disease; people with impaired kidney function; and people with a known allergy or heightened sensitivity to mercury or other amalgam components (silver, copper, tin). FDA does not recommend removing or replacing intact amalgam fillings in good condition with no decay beneath them, in anyone including these groups, unless a health care professional considers it medically necessary (for example, documented hypersensitivity to amalgam), because removal sacrifices healthy tooth structure and briefly increases mercury vapor exposure; someone allergic to amalgam's metals should not get amalgam fillings.",
    "conditions": "FDA, September 2020 (the current FDA Dental Amalgam Fillings page carries the list; the 2020 press announcement URL no longer resolves as of 2026-12-12). It is a recommendation, not a ban or contraindication, except that FDA says people allergic to amalgam's metals should not get amalgam. The ADA page phrases the list as groups in whom amalgam should be 'avoided'. The ADA reaffirmed amalgam's safety (AMG-14).",
    "stem_names": [
     "FDA"
@@ -4125,6 +4181,11 @@
      "src": "ada-amalgam",
      "loc": "Regulatory actions",
      "quote": "In 2020, the FDA recommended that amalgam restorations be avoided in the following categories of people:"
+    },
+    {
+     "src": "fda-amalgam-about",
+     "loc": "Recommendations",
+     "quote": "The FDA does not recommend anyone remove or replace existing amalgam fillings in good condition unless it is considered medically necessary by a health care professional (for example, documented hypersensitivity to the amalgam material)."
     }
    ],
    "see": [
@@ -4137,7 +4198,8 @@
     "peds"
    ],
    "topic": "amalgam-fda-2020",
-   "recorded": "2026-12-12"
+   "recorded": "2026-12-12",
+   "errata": "2026-12-12 fact check: added FDA's medically necessary exception."
   },
   {
    "id": "AMG-9",
@@ -4184,8 +4246,8 @@
    "id": "AMG-10",
    "status": "verified",
    "risk": "high",
-   "claim": "Amalgam contains elemental (metallic) mercury and releases low levels of mercury vapor, absorbed mainly through the lungs (up to about 80% of inhaled vapor), especially with chewing; elemental mercury is poorly absorbed from the gut. Fish carry methylmercury (organic), absorbed mainly from the digestive tract. Amalgam releases roughly 0.2 to 0.4 micrograms of mercury vapor per day per amalgam-filled surface, below the EPA reference dose of 0.1 micrograms/kg/day (about 5.8 micrograms/day for a 130-pound person). High occupational vapor exposures are associated with effects on the brain and kidney; the kidney, central nervous system and developing fetus are the most vulnerable.",
-   "conditions": "Numbers are as the ADA Oral Health Topic reports them (WHO tolerable intake 2 micrograms/kg/day, EPA 0.1 micrograms/kg/day, ATSDR chronic inhalation MRL 0.3 micrograms/m3): name the agency in any item using them. Release per surface comes from studies the ADA cites, not a regulatory value.",
+   "claim": "Amalgam contains elemental (metallic) mercury and releases low levels of mercury vapor, absorbed mainly through the lungs (up to about 80% of inhaled vapor), especially with chewing; elemental mercury is poorly absorbed from the gut. Fish carry methylmercury (organic), absorbed mainly from the digestive tract. Amalgam releases roughly 0.2 to 0.4 micrograms of mercury vapor per day per amalgam-filled surface, below the EPA reference dose of 0.1 micrograms/kg/day (about 5.8 micrograms/day for a 130-pound person). High occupational vapor exposures are associated with effects on the brain and kidney; the renal system, central nervous system and developing fetus are particularly vulnerable to mercury toxicity, though the ADA says studies do not support an association between amalgams and renal or CNS effects.",
+   "conditions": "Numbers are as the ADA Oral Health Topic reports them (WHO tolerable intake 2 micrograms/kg/day, EPA 0.1 micrograms/kg/day, ATSDR chronic inhalation MRL 0.3 micrograms/m3): name the agency in any item using them. Release per surface comes from studies the ADA cites, not a regulatory value. The EPA 0.1 microgram/kg/day reference dose is a methylmercury value; comparing it with vapor release per surface is the ADA's. Don't key it as a mercury vapor exposure limit (the vapor benchmark the ADA gives is ATSDR's 0.3 microgram/m3).",
    "stem_names": [
     "ADA",
     "EPA"
@@ -4234,6 +4296,11 @@
      "src": "ada-amalgam",
      "loc": "Biocompatibility and toxicity",
      "quote": "which is below the EPA established reference dose of 0.1 µg/kg/day (about 5.8 µg/day for a 130-pound person)."
+    },
+    {
+     "src": "ada-amalgam",
+     "loc": "Safety",
+     "quote": "scientific studies do not support the association between dental amalgams and effects on the renal and central nervous systems"
     }
    ],
    "see": [
@@ -4246,7 +4313,8 @@
     "pubh"
    ],
    "topic": "amalgam-mercury-exposure",
-   "recorded": "2026-12-12"
+   "recorded": "2026-12-12",
+   "errata": "2026-12-12 fact check: 'most vulnerable' was 'particularly vulnerable'; the EPA figure is a methylmercury dose."
   },
   {
    "id": "AMG-11",
@@ -4313,7 +4381,7 @@
    "id": "AMG-12",
    "status": "verified",
    "risk": "high",
-   "claim": "The Minamata Convention on Mercury (adopted 2013, in force August 2017) requires parties to phase down dental amalgam by adopting at least two of nine listed measures. The United States signed and became a party on November 6, 2013. At COP-6 (Geneva, November 2025) the parties amended Annex A to set a global phase-out of dental amalgam by 2034.",
+   "claim": "The Minamata Convention on Mercury (adopted 2013, in force August 2017) requires parties to phase down dental amalgam by adopting at least two of nine listed measures. The United States signed the Convention and deposited its instrument of acceptance on November 6, 2013 (it has been a party since the Convention entered into force on August 16, 2017). At COP-6 (Geneva, November 2025) the parties amended Annex A to set a global phase-out of dental amalgam by 2034.",
    "conditions": "As of 2026-12-12: the 2034 phase-out is an amendment adopted in November 2025; amendments to the annexes take effect for parties on the treaty's own timetable, which these sources don't state, and we found no source describing US implementation or a US federal ban: don't key that amalgam is banned in the US. The 2023 COP-5 did not set a phase-out date (search summary, not quoted). 'At least two of nine measures' is Cochrane's wording of Annex A Part II.",
    "stem_names": [
     "Minamata Convention"
@@ -4355,7 +4423,8 @@
     "prof"
    ],
    "topic": "minamata-amalgam",
-   "recorded": "2026-12-12"
+   "recorded": "2026-12-12",
+   "errata": "2026-12-12 fact check: the US deposited acceptance in 2013 and became a party at entry into force."
   },
   {
    "id": "AMG-13",
@@ -5738,8 +5807,8 @@
    "id": "CMP-14",
    "status": "verified",
    "risk": "high",
-   "claim": "BPA itself is not an ingredient of dental resins, but monomers such as Bis-GMA, Bis-DMA, Bis-EMA and BADGE are made from it, and trace residual BPA can be present. Bis-DMA can be hydrolyzed to BPA by salivary esterases, while Bis-GMA does not undergo that reaction. After sealant or composite placement, a small, transient rise in BPA can be detected in saliva and urine; the ADA says it typically resolves within 24-48 hours (Fleisch 2010, AAP's Pediatrics: BPA detectable in saliva up to 3 hours).",
-   "conditions": "Two numbers differ by source and measure (ADA: change in saliva/urine resolves within 24-48 h; Fleisch 2010: BPA in saliva up to 3 h): name the source in the stem. The ADA page does not state a blanket safety verdict in the text read; key 'small and transient'. An FDA statement on BPA in dental materials was not found in a linkable source.",
+   "claim": "BPA itself is not an ingredient of dental resins, but monomers such as Bis-GMA, Bis-DMA, Bis-EMA and BADGE are made from it, and trace residual BPA can be present. Bis-DMA can be hydrolyzed to BPA by salivary esterases, while Bis-GMA does not undergo that reaction. After sealant or composite placement, a small, transient rise in BPA can be detected in saliva and urine; the ADA says that after sealant placement the change typically resolves within 24-48 hours, and that longer follow-up found levels back to baseline 2-4 weeks after sealant or composite procedures (Fleisch 2010, AAP's Pediatrics: BPA detectable in saliva up to 3 hours).",
+   "conditions": "Two numbers differ by source and measure (ADA: change in saliva/urine resolves within 24-48 h; Fleisch 2010: BPA in saliva up to 3 h; ADA: baseline 2-4 weeks after sealant or composite procedures): name the source in the stem. The ADA page does not state a blanket safety verdict in the text read; key 'small and transient'. An FDA statement on BPA in dental materials was not found in a linkable source.",
    "stem_names": [
     "ADA",
     "Pediatrics"
@@ -5779,6 +5848,11 @@
      "src": "fleisch-bpa-2010",
      "loc": "Abstract",
      "quote": "BPA is released from dental resins through salivary enzymatic hydrolysis of BPA derivatives, and BPA is detectable in saliva for up to 3 hours after resin placement."
+    },
+    {
+     "src": "ada-bpa",
+     "loc": "Exposure",
+     "quote": "Longer follow-up studies showed salivary or urinary BPA levels back to pre-treatment levels after 2-4 weeks following dental procedures involving sealant or composite restorations."
     }
    ],
    "see": [
@@ -5791,13 +5865,14 @@
     "pubh"
    ],
    "topic": "bpa",
-   "recorded": "2026-12-12"
+   "recorded": "2026-12-12",
+   "errata": "2026-12-12 fact check: the 24-48 h figure is for sealants; the 2-4 week figure added."
   },
   {
    "id": "CMP-15",
    "status": "verified",
    "risk": "high",
-   "claim": "Ways to reduce a patient's BPA exposure from resins (ADA): follow the manufacturer's instructions and ensure the curing light works (higher degree of conversion means less unreacted monomer); use rubber dam isolation; remove the unpolymerized surface layer by washing with the air-water syringe and suction or with pumice/mild abrasive; and have the patient rinse. Fleisch et al. (AAP's Pediatrics, 2010) recommend continued use of resin materials, given their proven benefits and the brevity of exposure, with strict precautionary application techniques.",
+   "claim": "Ways to reduce a patient's BPA exposure from resins (ADA): follow the manufacturer's instructions and ensure the curing light works (higher degree of conversion means less unreacted monomer); use rubber dam isolation; remove the unpolymerized surface layer by washing with the air-water syringe and suction or with pumice/mild abrasive; and have the patient rinse. Fleisch et al. (AAP's Pediatrics, 2010) recommend continued use of resin materials, given their proven benefits and the brevity of exposure, with strict precautionary application techniques. They also advise minimizing use of these materials during pregnancy whenever possible.",
    "conditions": "These are risk-reduction steps, not a finding of harm. Don't key 'avoid sealants because of BPA'.",
    "stem_names": [
     "ADA"
@@ -5827,6 +5902,11 @@
      "src": "fleisch-bpa-2010",
      "loc": "Conclusions",
      "quote": "On the basis of the proven benefits of resin-based dental materials and the brevity of BPA exposure, we recommend continued use with strict adherence to precautionary application techniques."
+    },
+    {
+     "src": "fleisch-bpa-2010",
+     "loc": "Conclusions",
+     "quote": "Use of these materials should be minimized during pregnancy whenever possible."
     }
    ],
    "see": [

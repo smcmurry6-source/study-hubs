@@ -1,0 +1,4 @@
+Glass ceramics (feldspathic, lithium disilicate) are bonded after hydrofluoric acid etching and silane; zirconia has no glass phase, so it is air-abraded with alumina and bonded with a 10-MDP primer or cement. <span class="ref" data-ref="IND-8"></span><span class="ref" data-ref="IND-9"></span>
+Eugenol in zinc oxide-eugenol temporary cement inhibits resin polymerization, so a eugenol-free provisional cement is used before adhesive cementation. <span class="ref" data-ref="IND-16"></span>
+Carbamide peroxide releases about one-third of its content as hydrogen peroxide, and composite bonding is delayed 1-3 weeks after bleaching. <span class="ref" data-ref="EST-1"></span><span class="ref" data-ref="EST-6"></span>
+FDA classes zinc oxide-eugenol cement as a Class I device; other dental cements, resin composite, casting alloys and amalgam are Class II. <span class="ref" data-ref="MAT-8"></span>
