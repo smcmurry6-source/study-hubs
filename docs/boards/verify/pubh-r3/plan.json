@@ -1,0 +1,56 @@
+{
+  "kind": "unit",
+  "unit": "pubh",
+  "itemsFile": "src/boards/units/pubh/items.js",
+  "highRisk": [
+    "b-pubh-0103",
+    "b-pubh-0105",
+    "b-pubh-0106",
+    "b-pubh-0107",
+    "b-pubh-0108",
+    "b-pubh-0109"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "P01",
+      "pass": 2,
+      "batch": "batch-P01.md",
+      "key": "key-P01.json",
+      "prompt": "prompt-P01.md",
+      "verdicts": "verdicts-P01.json",
+      "items": 9,
+      "targets": [
+        "b-pubh-0105",
+        "b-pubh-0106",
+        "b-pubh-0107",
+        "b-pubh-0108",
+        "b-pubh-0109",
+        "b-pubh-0103"
+      ]
+    },
+    {
+      "name": "Q01",
+      "pass": 2,
+      "batch": "batch-Q01.md",
+      "key": "key-Q01.json",
+      "prompt": "prompt-Q01.md",
+      "verdicts": "verdicts-Q01.json",
+      "items": 10,
+      "targets": null
+    }
+  ],
+  "passes": 2,
+  "batchSize": 10,
+  "prepared": "2026-12-12",
+  "note": "Stage 4b round 3: Q01 is a second copy of B01 read by another fresh checker, so every changed item has two passes."
+}
