@@ -5603,7 +5603,7 @@
    "id": "IDX-2",
    "status": "verified",
    "risk": "low",
-   "claim": "WHO Basic Methods (2013) DMFT: D = teeth with caries (code 1) or filled with caries (code 2); M = teeth missing due to caries (code 4) in people under 30, and missing for any reason (codes 4 or 5) from age 30; F = filled with no caries (code 3). The basis is 32 teeth, third molars included; sealed teeth and teeth with crowns, bridge abutments, veneers or implants are not counted. dmft (primary teeth) is calculated the same way; DMFS/dmfs count surfaces instead of teeth.",
+   "claim": "WHO Basic Methods (2013) DMFT: D = teeth with caries (code 1) or filled with caries (code 2); M = teeth missing due to caries (code 4) in people under 30, and missing for any reason (codes 4 or 5) from age 30; F = filled with no caries (code 3). The basis is 32 teeth, third molars included; sealed teeth (code 6) and teeth coded 7 (bridge abutments, special crowns, veneers or implants) are not counted. dmft (primary teeth) is calculated the same way; DMFS/dmfs count surfaces instead of teeth.",
    "conditions": "NHANES (CDC) uses 28 teeth excluding third molars (OEP-10). A tooth counts once in DMFT (decayed and filled = D). The person's DMFT is a count; a population's DMFT is the mean.",
    "stem_names": [
     "WHO"
@@ -5645,7 +5645,10 @@
     "oper"
    ],
    "topic": "dmft-index",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-12: part B stage 4 (verify/pubh-r1, B07): \"teeth with crowns\" was broader than WHO code 7 (\"special crown\"); claim now follows the quote."
+   ]
   },
   {
    "id": "IDX-3",
@@ -7302,7 +7305,7 @@
    "id": "FLU-19",
    "status": "verified",
    "risk": "medium",
-   "claim": "ADA 2013 topical fluoride recommendations for patients at elevated caries risk: 2.26% fluoride varnish or 1.23% APF gel (or prescription home-use 0.5% gel or paste, or 0.09% rinse) for patients 6 or older; only 2.26% fluoride varnish for children under 6. Varnish (sodium fluoride 2.26% = 22,600 ppm) needs at least 2 applications a year for sustained benefit. Fluoride prophylaxis paste alone is not considered effective caries prevention.",
+   "claim": "ADA 2013 topical fluoride recommendations for patients at elevated caries risk: 2.26% fluoride varnish or 1.23% APF gel (or prescription home-use 0.5% gel or paste, or 0.09% rinse) for patients 6 or older; only 2.26% fluoride varnish for children under 6. Varnish (2.26% fluoride = 22,600 ppm) needs at least 2 applications a year for sustained benefit. Fluoride prophylaxis paste alone is not considered effective caries prevention.",
    "conditions": "Professional gel or foam mainly benefits high-risk persons. Varnish is FDA-cleared as a device (for sensitivity), used off-label for caries.",
    "stem_names": [
     "ADA"
@@ -7338,7 +7341,10 @@
     "oper"
    ],
    "topic": "topical-fluoride",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-12: part B stage 4 (verify/pubh-r1, P01): the varnish is 2.26% fluoride, not 2.26% sodium fluoride; claim corrected."
+   ]
   },
   {
    "id": "CPG-1",

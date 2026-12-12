@@ -1,0 +1,17 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "current", "severity": "low", "detail": "The 25% figure and the $20-per-$1 ROI are keyed to CDC's 2024-05-15 page. Federal messaging on fluoridation has been shifting since 2025, and Cochrane 2024 (FLU-7) estimates a smaller benefit today. The stem rightly says 'CDC's account', but the cited page may be revised or withdrawn.", "suggestion": "Keep the attribution to CDC. Re-check the CDC page before release. Consider one clause in the explanation saying that newer reviews estimate a smaller benefit today."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem opens with 'a pediatrician looks in the mouth', and only the key (B) names the pediatrician's screening. A student can match the stem to B without knowing the EPSDT rule.", "suggestion": "Make the stem neutral: 'A 7-year-old boy is enrolled in Medicaid. Each of the following is part of his EPSDT dental benefit EXCEPT one.' Reword B as 'An oral screening during a medical well-child exam in place of a dentist's examination.'"},
+    {"check": "style", "severity": "low", "detail": "C is much longer and more qualified than the other options, which hints that it is true. Because C is a distractor this is a minor cue, but it is uneven.", "suggestion": "Shorten C: 'Needed Medicaid-coverable care for a problem found at screening, even if the state plan omits it' is fine, or trim A and D to a similar length."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The regulation says 'more than 4,000:1' for high-need areas but 'at least 4,000:1' for population groups, and the eCFR text prints 'less than 5,000:1' (an error). The key (at least 5,000:1) agrees with HRSA's quarterly report and with the shortage formula (population/5,000 minus FTE dentists), so the key stands.", "suggestion": "No change to the item. Keep the note in the fact record that the eCFR text has this error."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "A (higher-income schools), B (a lottery) and D (schools where children already have sealants) are all plainly wrong on common sense or fairness, so any student picks C without knowing the CDC/Task Force evidence. That also makes difficulty 2 too high.", "suggestion": "Replace two distractors with plausible but wrong targeting rules, e.g. 'Schools with the largest enrollment, to seal the most teeth per dollar' and 'Middle schools, where second molars are erupting'. Or ask for the evidence instead: what condition makes the programs cost-saving (serving high-risk children; cost-saving after 2 years)."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation says the programs 'pay for themselves when they reach children at high caries risk'. The source says benefits exceed costs for high-risk children and the programs become cost-saving after 2 years. The paraphrase is close but leaves out the time frame.", "suggestion": "Write 'benefits exceed costs when they serve high-risk children, and the programs become cost-saving after 2 years ($11.70 saved per sealed tooth over 4 years)'."},
+    {"check": "tags", "severity": "low", "detail": "As written the item is easy (difficulty 1).", "suggestion": "Set difficulty 1, or keep 2 after the distractors are strengthened."}
+  ]}
+]
