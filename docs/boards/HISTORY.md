@@ -3,6 +3,25 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-12 (T-21 part A, oper):** oper is in `config.UNITS` as `preview` after pubh, with
+`src/boards/units/oper/`: `unit.js` (U9), Core notes (3,702 words) and Deep dive (7,312), twelve sections (`oper-caries`,
+`-detection`, `-prevention`, `-restore`, `-prep`, `-isolation`, `-amalgam`, `-composite`, `-glass-ionomer`, `-indirect`,
+`-materials`, `-esthetics`), and `blueprint.json`: 84 items, 34 in 8 cases of 4 to 5 (c-oper-0001 a 76-year-old with
+hyposalivation and root caries; -0002 a 3-year-old with early childhood caries treated with SDF; -0003 an adult asking for
+whitening; -0004 a failing composite margin next to an old amalgam; -0005 a deep lesion in a vital molar; -0006 a pregnant
+patient's choice of materials; -0007 a teenager after braces; -0008 a lithium disilicate veneer and a zirconia crown), 58
+concepts, 13 hy, cog 8/52/24 (level 3 29%, level 1 10%), 9 negatives (11%). New facts `src/boards/facts/oper.json`: 162
+records (154 verified, 8 partial, 31 high risk, 0 quotes missing) and 103 source keys. Six helper agents drafted the
+records, two outline sections each (`verify/oper-notes-draft/brief-facts.md`, their notes `facts-f1..f6-notes.md`); two
+fresh checkers read the 31 high-risk records (`verify/oper-facts/`: 14 pass, 17 fixed, with `errata` where a claim was
+wrong: the US became a Minamata party in 2017, not 2013; EST-6's 1-3 weeks holds only after nonvital bleaching; the ADA's
+24-48 h BPA figure is for sealants; "ulceration" was no SDF contraindication; FDA's "unless medically necessary" amalgam
+exception). Four helpers wrote the notes, one the blueprint; a fresh reviewer read both levels against the records (31
+problems, 2 serious, all fixed: `verify/oper-notes-draft/review.md`). The JADA guideline articles and the ADA Caries
+Classification System report are blocked to scripts, so the ADA guideline records rest on the ADA's chairside guides and
+CDX-5 (the CCS categories) is `partial`. The session stopped once on the 5-hour usage limit (two checkers and four notes
+writers cut off) and resumed after the reset.
+
 **Done 2026-12-12 (T-21 part B, pubh):** pubh is `taught` and complete at its 72: 54 standalone, 18 in 4 cases of 4 to
 5, cog 7/45/20 (level 3 27.8%, level 1 9.7%), 8 negatives (11.1%), key positions 17/13/15/9 (the key strictly longest in
 1); no item dropped. Eleven helper agents drafted the 72 (one per case, seven standalone batches of 5 to 10;
