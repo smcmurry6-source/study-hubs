@@ -53,8 +53,8 @@ was the context, 300,000 tokens and more, re-read on every step and written agai
 6. **Write back briefly:** one entry at the top of `HISTORY.md` for what the session did; here, only what the next session
    needs (its unit's open list, the next steps).
 
-**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part B
-for `pubh`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
+**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part A
+for `oper`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
 **Starting a brief on Sam's computer** (#98): `node tools/boards/task.mjs T-NN` (`--dry-run` first to see the commands)
 fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for a Claude Code session;
 `--finish` runs the fast checks, pushes and opens the draft PR, for an agent that can't. A cloud session needs only the
@@ -139,24 +139,20 @@ blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond
 EXTRA-REF lines: 0104 SM-2, 0117 OS-1, 0125 IM-3, 0130 IM-2 and OS-4, 0132 IM-1): add them to the rows or leave them. The
 readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
 
-**For pubh's part B (72 items, 18 in 4 cases),** from part A (this PR):
-- The blueprint's `plan.notes` hold the limits: the partial records (BIA-10, MEA-7, IDX-3 keyed only within their conditions;
-  DSN-12, IDX-14, FLU-16 not cited), every record with `stem_names`, and how items may use the facts that changed in
-  2025-26 (state fluoridation bans, FDA's October 2025 supplement action, EPA's review, the Ninth Circuit's May 2026
-  vacatur, Medicare's dental exceptions) and the disputed ones (CDC's 25% against Cochrane 2024).
-- **Ten calculation items** (RR, OR, incidence and prevalence, ARR, NNT, sensitivity, specificity, PPV, NPV, LR+): the lint
-  doesn't recompute them, so a drafter and a checker each work every number. The case numbers (c-pubh-0003: RR 0.75,
-  95% CI 0.49 to 1.15, NNT 20; c-pubh-0004: sensitivity 90%, specificity 80%, PPV 53%, NPV 97%, LR+ 4.5) were worked once
-  in part A; check them again. Never key MEA-16's Bewick example (its printed 81.6% doesn't follow from its rounded risks)
-  or NNT rounding without naming Cochrane (EBD-6 rounds up; MEA-17's sources give no rule).
-- c-pubh-0001 is a 4-year-old at high caries risk, so the ADA 2010 supplement dose doesn't collide with FDA's 2025 action
-  (under 3, or not at high risk); keep it that way.
-- **Fact gaps** the note writers found (no record, so nothing is keyed on them): pre-test to post-test odds with a
-  likelihood ratio, prevalence = incidence x duration (MEA-7 says it in words only), differential vs non-differential
-  misclassification, Berkson bias, the OCEBM 2011 levels, series vs parallel testing, levels of prevention, program
-  planning steps, salt and milk fluoridation, fishbone, Pareto and control charts, the OHI-S calculus criteria, the full PSR
-  asterisk list, the TF index. Part B may add records for any of them (with a fresh check) before keying one.
-- 73 records no blueprint item covers are listed in `plan.notes`: siblings for later, or left as notes-only facts.
+**Pubh is complete at 72** (T-21 part B, 2026-12-12: every blueprint item checked, nothing dropped). If it grows:
+- The blueprint's `plan.notes` still hold the limits (partial records, `stem_names`, the 2025-26 fluoridation and Medicare
+  facts, CDC's 25% against Cochrane 2024). The lint doesn't recompute calculations: a drafter and a checker each work every
+  number.
+- **Fact gaps** part A found (no record, so nothing is keyed on them): post-test odds from a likelihood ratio, prevalence =
+  incidence x duration as a formula, differential misclassification, Berkson bias, OCEBM 2011 levels, series vs parallel
+  testing, levels of prevention, program planning steps, salt and milk fluoridation, quality charts, the OHI-S calculus
+  criteria, the full PSR asterisk list, the TF index. No record covers the QMB rules either (c-pubh-0002's patient is dual
+  eligible, so no item turns on what she owes).
+- Four items lean on a fact beyond their blueprint row (the count check's EXTRA-REF lines: 0108 FIN-7, 0118
+  SCR-4, 0134 BIA-3, BIA-6, BIA-7, 0159 OEP-10): add them to the rows or leave them.
+- Low notes worth a look at the yearly review (`verify/pubh-r3/`): b-pubh-0109's why line for B says varnish is the only
+  professional fluoride the ADA lists under 6, which is b-pubh-0104's key in the case before it; c-pubh-0002's distractors
+  lean on the Part A hospital-stay rule three times. Re-check the CMS dental page (FIN-6, FIN-7) at each release.
 
 **For prof to reach its 72 (`BUILD_SPEC.md` 3.1),** from T-21 part B's stage 4b (#643: 69 checked items, 20 in 5 cases):
 - **Write again, new ids from `b-prof-0173`, the three dropped items** (blueprint concept: the dropped item and why,
@@ -194,7 +190,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A is done (this PR). **Next: pubh's part B**, or part A of another unit in any order (T-21's table: oper, pros, ortho, peds, oms, anat, physio, micro, gpath). Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12). **Next: part A of another unit** in any order (T-21's table: oper, pros, ortho, peds, oms, anat, physio, micro, gpath). Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
    is in), then **Chairside**: T-16 (with #95 and #101) and T-17.
