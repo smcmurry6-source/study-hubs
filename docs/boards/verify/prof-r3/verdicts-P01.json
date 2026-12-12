@@ -1,0 +1,46 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "The stem says \"the ADA Code and the Americans with Disabilities Act\": 'ADA' means two different things in one sentence and the Code is never named in full.", "suggestion": "Write \"the American Dental Association Code of Ethics and the Americans with Disabilities Act\"."},
+  {"check": "ambiguity", "severity": "low", "detail": "The box ends with a finding (he asks who will see his HIV status on the form) that no item in the set uses, and the cue does not point anywhere.", "suggestion": "Drop that finding, or add an item on HIPAA or state HIV-confidentiality rules that uses it."}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "The box's wording ('sometime in the next few months', 'has not picked a date') reads almost like the textbook definition of contemplation, so the item is close to recall.", "suggestion": "Acceptable at difficulty 1. To make it harder, paraphrase it, e.g. 'says he should probably quit this year but isn't ready yet'."}
+ ]},
+ {"id": "R03", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "A glove tear and a cut finger during SRP on an HIV-positive patient is also an occupational exposure for the dentist (urgent PEP evaluation under OSHA and CDC). The stem limits itself to the patient's exposure, but the explanation never says the dentist's own exposure is managed too, which is a gap in what students learn.", "suggestion": "Add one sentence to the explanation saying that the dentist's own exposure is handled separately and urgently under OSHA's Bloodborne Pathogens standard."},
+  {"check": "style", "severity": "low", "detail": "'What does the ADA Code require' calls an ethical obligation binding on members a requirement. That is close enough, but the cited record warns against keying it as a legal duty.", "suggestion": "Write 'what does the ADA Code of Ethics obligate the dentist to do'."}
+ ]},
+ {"id": "R04", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "The explanation could add that HIV information often has stricter state-law confidentiality protection, which reinforces A. As written it is correct.", "suggestion": "Optionally add a clause saying that state law may add protections for HIV-related information."}
+ ]},
+ {"id": "R05", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "The box gives bruise colors (purple vs yellow-green) and option B says 'appear to be of different ages'. That teaches bruise dating by color even though the explanation admits color is unreliable. The point the item really needs is bilateral cheek bruising with a history that doesn't fit.", "suggestion": "Keep the hedge, and tie B more to the bilateral distribution, e.g. 'Bruises on both cheeks, which look to be at different stages of healing'. Also say in the why line that bilateral cheek bruising does not fit one fall even apart from the color."}
+ ]},
+ {"id": "R06", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "The stem cites 'the AAPD's guidance', but the source is the joint AAPD/AAP clinical report (R05 names it that way).", "suggestion": "Write 'Using the AAPD/AAP clinical report'."},
+  {"check": "rationale", "severity": "low", "detail": "The why line for D could say that an older child or adolescent with permanent canines can also pass 3.0 cm, which is why the threshold is a screen ('most likely'), not proof.", "suggestion": "Add 'a screening threshold, not proof' to the explanation."}
+ ]},
+ {"id": "R07", "verdict": "pass", "issues": [
+  {"check": "citation", "severity": "low", "detail": "B's why line ('further questioning is for the agency that investigates') rests on ABU-3, which is marked partial; the inference about not questioning the caregiver is not quoted.", "suggestion": "Soften to 'investigation is the agency's job' (which is quoted), or cite a source that covers not confronting the caregiver."}
+ ]},
+ {"id": "R08", "verdict": "pass", "issues": []},
+ {"id": "R09", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "The box says 'primary maxillary incisors' but names the other teeth by letter.", "suggestion": "Name them as teeth D, E, F and G."},
+  {"check": "giveaway", "severity": "low", "detail": "C is the only option that names the definition's elements (informed by a provider, the treatment, how to get it, coverage), so a student who remembers 'informed + access' can match words without reasoning. That is the content being tested, so it is acceptable.", "suggestion": "Optionally give D or B part of the same detail (e.g. a pediatrician mentioned decay but no treatment or referral) so more than one option sounds informed."}
+ ]},
+ {"id": "R10", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "Option A is permitted federally only where state law allows it. The stem asks about federal rules, so the key holds, but a careful student could stop at the missing state qualifier.", "suggestion": "Add 'in a state that allows it' to option A, or keep the stem's 'under federal DEA rules' and say in A's why line that the state condition is assumed."}
+ ]},
+ {"id": "R11", "verdict": "pass", "issues": []},
+ {"id": "R12", "verdict": "fix", "issues": [
+  {"check": "key", "severity": "medium", "detail": "The stem asks for the list that gives 'everything the dentist must disclose', but key A leaves out the diagnosis, which the cited ICR-2 record itself lists as part of the disclosure. Costs (which B and D include) are also widely taught as part of informed consent (financial informed consent). The absolute 'everything' therefore makes the key technically incomplete, and it marks B and D wrong partly for including fees.", "suggestion": "Reword the stem to 'Which list contains the required elements of the disclosure about the extraction?' (or 'is most complete'), or add 'her diagnosis' to A. Rewrite B's and D's why lines so they fault the missing risks and benefits, not the costs."},
+  {"check": "rationale", "severity": "low", "detail": "The explanation says the other lists 'add items... that do not replace the required elements'. That is fine, but it hints that cost isn't a disclosure item at all.", "suggestion": "Say that cost can be discussed too but does not replace the risks and benefits of each option."}
+ ]},
+ {"id": "R13", "verdict": "pass", "issues": []},
+ {"id": "R14", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "D is the only option that lists a multi-part, framework-sounding set of criteria, so a test-wise student can pick it on form alone.", "suggestion": "Optionally phrase one distractor in a similar multi-part style, e.g. 'Her age, education level and blood glucose control'."}
+ ]},
+ {"id": "R15", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "'Declines the extraction and every alternative' is a little contradictory, since R12 teaches that no treatment is itself one of the alternatives, and that is what she is choosing.", "suggestion": "Write 'declines the extraction and the other treatment options'."}
+ ]}
+]

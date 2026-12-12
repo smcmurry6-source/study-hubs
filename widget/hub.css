@@ -915,6 +915,8 @@ button.likely[aria-expanded="true"] .chev .ic { transform: rotate(90deg); }
 .pbox dl div { display: grid; grid-template-columns: 132px 1fr; gap: 12px; padding: 8px 0; font-size: var(--fs-label); }
 .pbox dl div + div { border-top: 1px solid var(--rule); }
 .pbox dt { color: var(--muted); }
+/* a long word with no break in it ("Hydrocodone/acetaminophen") breaks rather than widening the box past a phone (320px, largest text) */
+.pbox dd { overflow-wrap: anywhere; }
 .pbox-img { margin: 8px 0; }
 .pbox-img svg { max-width: 100%; height: auto; }
 .qfig { margin-top: 12px; display: grid; justify-items: center; padding: 12px; background: var(--row); border-radius: var(--r-row); border: 1px solid var(--border); }
@@ -992,8 +994,9 @@ button.likely[aria-expanded="true"] .chev .ic { transform: rotate(90deg); }
 .src-chip:hover { background: var(--active); }
 .src-chip:focus-visible { outline: 2px solid var(--hub-text); outline-offset: 2px; }
 /* in the notes, right after the sentence it supports */
-.src-refs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 4px; vertical-align: baseline; }
-.src-refs .src-chip { min-height: 24px; padding: 0 8px; font-size: 12px; }
+.src-refs { display: inline-flex; flex-wrap: wrap; gap: 4px; max-width: 100%; margin-left: 4px; vertical-align: baseline; }
+/* min-width 0: a long source name shortens to its ellipsis instead of pushing the line past a phone (320px, largest text) */
+.src-refs .src-chip { min-width: 0; min-height: 24px; padding: 0 8px; font-size: 12px; }
 .qc-order { margin-top: 10px; padding-left: 22px !important; list-style: decimal !important; display: grid; gap: 4px; font-size: var(--fs-label); }
 .qc-pairs { margin-top: 10px; display: grid; gap: 4px; font-size: var(--fs-label); }
 .qc-pairs div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 6px 0; }

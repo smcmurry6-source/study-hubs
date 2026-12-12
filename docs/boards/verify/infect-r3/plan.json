@@ -1,0 +1,39 @@
+{
+  "kind": "unit",
+  "unit": "infect",
+  "itemsFile": "src/boards/units/infect/items.js",
+  "highRisk": [
+    "b-infect-0104",
+    "b-infect-0105",
+    "b-infect-0106"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 3,
+      "targets": null
+    },
+    {
+      "name": "P01",
+      "pass": 2,
+      "batch": "batch-P01.md",
+      "key": "key-P01.json",
+      "prompt": "prompt-P01.md",
+      "verdicts": "verdicts-P01.json",
+      "items": 3,
+      "targets": [
+        "b-infect-0104",
+        "b-infect-0105",
+        "b-infect-0106"
+      ]
+    }
+  ],
+  "passes": 2,
+  "batchSize": 10,
+  "prepared": "2026-12-11"
+}

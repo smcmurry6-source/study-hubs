@@ -1,0 +1,65 @@
+<section id="pubh-stats" data-sec="pubh-stats">
+  <h2>Descriptive and inferential statistics</h2>
+  <p>Scales: nominal is unordered categories, ordinal is ordered categories with unequal steps, interval has equal steps but no true zero, and ratio has equal steps and a true zero. Nominal and ordinal are categorical; interval and ratio are quantitative, either discrete counts or continuous. <span class="ref" data-ref="STA-1"></span></p>
+  <p>Center: the mean is pulled by outliers, the median is not. Report the mean with the SD for normal data and the median with the range or IQR for skewed data. <span class="ref" data-ref="STA-2"></span> If the mean is above the median, the data are skewed right. <span class="ref" data-ref="STA-3"></span> Variance = sum of (x - mean) squared / (n - 1); SD = square root of the variance; IQR = Q3 - Q1. <span class="ref" data-ref="STA-4"></span> In a normal curve about 68%, 95% and 99.7% of values fall within 1, 2 and 3 SD. <span class="ref" data-ref="STA-5"></span></p>
+  <p>SD describes the spread of the observations; SEM = SD / square root of n describes how precise the mean is. <span class="ref" data-ref="STA-6"></span> For a mean, the 95% CI runs from the mean minus 1.96 x SEM to the mean plus 1.96 x SEM. <span class="ref" data-ref="STA-7"></span> A CI that crosses 0 (a difference) or 1 (a ratio) is not significant. <span class="ref" data-ref="STA-8"></span></p>
+  <p>The P value is the chance of a result at least this large if H0 were true; reject H0 when P is below alpha, usually 0.05. A large P does not prove no effect, and a small P does not mean a big effect. <span class="ref" data-ref="STA-10"></span> Type I error (alpha) is a false positive; type II error (beta) is a false negative. <span class="ref" data-ref="STA-11"></span> Power = 1 - beta, usually 0.80; a bigger sample raises it. <span class="ref" data-ref="STA-12"></span> A statistically significant result can still be clinically trivial. <span class="ref" data-ref="STA-13"></span></p>
+  <table class="rt" data-rt="pubh-stats-tests">
+    <caption>Which test?</caption>
+    <thead><tr><th>Comparison</th><th class="rt-hide">Parametric</th><th class="rt-hide">Nonparametric</th></tr></thead>
+    <tbody>
+      <tr><td>Two independent groups</td><td class="rt-hide">Unpaired t-test <span class="ref" data-ref="STA-14"></span></td><td class="rt-hide">Mann-Whitney U <span class="ref" data-ref="STA-15"></span></td></tr>
+      <tr><td>Same subjects twice</td><td class="rt-hide">Paired t-test <span class="ref" data-ref="STA-14"></span></td><td class="rt-hide">Wilcoxon signed-rank <span class="ref" data-ref="STA-15"></span></td></tr>
+      <tr><td>Three or more groups</td><td class="rt-hide">One-way ANOVA <span class="ref" data-ref="STA-14"></span></td><td class="rt-hide">Kruskal-Wallis <span class="ref" data-ref="STA-15"></span></td></tr>
+      <tr><td>Two variables related</td><td class="rt-hide">Pearson r <span class="ref" data-ref="STA-16"></span></td><td class="rt-hide">Spearman rho <span class="ref" data-ref="STA-16"></span></td></tr>
+      <tr><td>Proportions, independent groups</td><td class="rt-hide">Chi-square; Fisher's exact if small <span class="ref" data-ref="STA-14"></span></td><td class="rt-hide">(same) <span class="ref" data-ref="STA-14"></span></td></tr>
+      <tr><td>Paired proportions</td><td class="rt-hide">McNemar <span class="ref" data-ref="STA-14"></span></td><td class="rt-hide">(same) <span class="ref" data-ref="STA-14"></span></td></tr>
+    </tbody>
+  </table>
+  <p>Correlation (r, from -1 to +1) is not causation. <span class="ref" data-ref="STA-16"></span> Regression predicts an outcome: linear for a continuous one, logistic for a binary one. <span class="ref" data-ref="STA-17"></span></p>
+  <footer class="sources">Sources: STA-1, STA-2, STA-3, STA-4, STA-5, STA-6, STA-7, STA-8, STA-10, STA-11, STA-12, STA-13, STA-14, STA-15, STA-16, STA-17</footer>
+</section>
+<section id="pubh-tests" data-sec="pubh-tests">
+  <h2>Sensitivity, specificity and predictive values</h2>
+  <p>A test is judged against a gold standard in a 2x2 table, with rows for the test result and columns for true disease status: a = true positive, b = false positive, c = false negative, d = true negative. <span class="ref" data-ref="SCR-1"></span></p>
+  <table class="rt" data-rt="pubh-tests-formulas">
+    <caption>Test measures from the 2x2 table</caption>
+    <thead><tr><th>Measure</th><th class="rt-hide">Formula</th><th class="rt-hide">Depends on prevalence?</th></tr></thead>
+    <tbody>
+      <tr><td>Sensitivity</td><td class="rt-hide">a / (a + c) <span class="ref" data-ref="SCR-2"></span></td><td class="rt-hide">No <span class="ref" data-ref="SCR-5"></span></td></tr>
+      <tr><td>Specificity</td><td class="rt-hide">d / (b + d) <span class="ref" data-ref="SCR-2"></span></td><td class="rt-hide">No <span class="ref" data-ref="SCR-5"></span></td></tr>
+      <tr><td>PPV</td><td class="rt-hide">a / (a + b) <span class="ref" data-ref="SCR-3"></span></td><td class="rt-hide">Yes, rises with prevalence <span class="ref" data-ref="SCR-5"></span></td></tr>
+      <tr><td>NPV</td><td class="rt-hide">d / (c + d) <span class="ref" data-ref="SCR-3"></span></td><td class="rt-hide">Yes, falls as prevalence rises <span class="ref" data-ref="SCR-5"></span></td></tr>
+      <tr><td>False positive rate</td><td class="rt-hide">b / (b + d) = 1 - specificity <span class="ref" data-ref="SCR-4"></span></td><td class="rt-hide">No <span class="ref" data-ref="SCR-5"></span></td></tr>
+      <tr><td>LR+</td><td class="rt-hide">sensitivity / (1 - specificity) <span class="ref" data-ref="SCR-11"></span></td><td class="rt-hide">No <span class="ref" data-ref="SCR-11"></span></td></tr>
+      <tr><td>LR-</td><td class="rt-hide">(1 - sensitivity) / specificity <span class="ref" data-ref="SCR-11"></span></td><td class="rt-hide">No <span class="ref" data-ref="SCR-11"></span></td></tr>
+      <tr><td>Accuracy</td><td class="rt-hide">(a + d) / (a + b + c + d) <span class="ref" data-ref="SCR-12"></span></td><td class="rt-hide">Yes <span class="ref" data-ref="SCR-12"></span></td></tr>
+    </tbody>
+  </table>
+  <p>Sensitivity and specificity read down the columns; predictive values read across the rows and answer the patient's question. <span class="ref" data-ref="SCR-2"></span><span class="ref" data-ref="SCR-3"></span> SnNout: a highly sensitive test that comes back negative rules disease out. SpPin: a highly specific test that comes back positive rules it in. Never the reverse. <span class="ref" data-ref="SCR-7"></span></p>
+  <p>Example: 1,000 people, 100 with disease, sensitivity 90% and specificity 95% give a = 90, c = 10, d = 855, b = 45. PPV = 90/135 = 67%. <span class="ref" data-ref="SCR-3"></span> The same test in a low-prevalence screening group has a much lower PPV. <span class="ref" data-ref="SCR-5"></span></p>
+  <p>Loosening the cutoff raises sensitivity and lowers specificity. Favor sensitivity for a serious disease you can't afford to miss; favor specificity when follow-up after a positive is costly or risky. <span class="ref" data-ref="SCR-8"></span> An ROC curve plots sensitivity against 1 - specificity; the diagonal is chance. <span class="ref" data-ref="SCR-9"></span> AUC runs from 0.5 (chance) to 1.0 (perfect). <span class="ref" data-ref="SCR-10"></span></p>
+  <p>Screening sorts apparently well people; a positive is referred for diagnosis. <span class="ref" data-ref="SCR-13"></span> Wilson and Jungner (WHO, 1968) listed ten principles, among them an important problem, an accepted treatment, a detectable early stage and an acceptable test. <span class="ref" data-ref="SCR-14"></span> Lead-time and length bias make screened survival look longer without saving lives. <span class="ref" data-ref="BIA-12"></span></p>
+  <footer class="sources">Sources: SCR-1, SCR-2, SCR-3, SCR-4, SCR-5, SCR-7, SCR-8, SCR-9, SCR-10, SCR-11, SCR-12, SCR-13, SCR-14, BIA-12</footer>
+</section>
+<section id="pubh-measures" data-sec="pubh-measures">
+  <h2>Measures of association and risk</h2>
+  <p>A proportion's numerator is part of its denominator; a true rate has time in the denominator. <span class="ref" data-ref="MEA-1"></span> Attack rate, prevalence "rate" and case-fatality rate are really proportions. <span class="ref" data-ref="MEA-2"></span></p>
+  <p>Incidence proportion (risk) = new cases in a period / people at risk at the start. <span class="ref" data-ref="MEA-3"></span> Incidence rate = new cases / person-time at risk. <span class="ref" data-ref="MEA-5"></span> Prevalence = all cases, new and old, / the population at that time. <span class="ref" data-ref="MEA-6"></span> Prevalence rises with incidence and with how long the disease lasts. <span class="ref" data-ref="MEA-7"></span></p>
+  <p>With exposure in rows and disease in columns (a = exposed ill, b = exposed well, c = unexposed ill, d = unexposed well): RR = [a/(a + b)] / [c/(c + d)], from cohort studies and trials, not case-control studies. <span class="ref" data-ref="MEA-10"></span> OR = ad/bc, the measure for case-control studies; it approximates the RR only when the disease is uncommon. <span class="ref" data-ref="MEA-12"></span> With a common outcome the OR sits further from 1 than the RR. <span class="ref" data-ref="MEA-13"></span> For both, 1 means no association, and a CI that includes 1 is not significant. <span class="ref" data-ref="MEA-10"></span><span class="ref" data-ref="STA-8"></span></p>
+  <p>ARR = control risk - treated risk; RRR = 1 - RR. <span class="ref" data-ref="MEA-14"></span> NNT = 1/ARR. <span class="ref" data-ref="MEA-17"></span> The Cochrane approach rounds the NNT up to a whole person. <span class="ref" data-ref="EBD-6"></span></p>
+  <p>Example: a trial gives 24 of 200 treated patients and 40 of 200 controls the event. Risks are 0.12 and 0.20, RR = 0.60, RRR = 40%, ARR = 0.08, NNT = 12.5, rounded up to 13, and OR = (24 x 160)/(176 x 40) = 0.55. <span class="ref" data-ref="MEA-10"></span><span class="ref" data-ref="MEA-12"></span><span class="ref" data-ref="MEA-14"></span><span class="ref" data-ref="EBD-6"></span></p>
+  <table class="rt" data-rt="pubh-measures-look-alikes">
+    <caption>Measures of association: formula and study design</caption>
+    <thead><tr><th>Measure</th><th class="rt-hide">Formula</th><th class="rt-hide">Use or meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Risk ratio (RR)</td><td class="rt-hide">[a/(a + b)] / [c/(c + d)] <span class="ref" data-ref="MEA-10"></span></td><td class="rt-hide">Cohort studies, trials <span class="ref" data-ref="MEA-10"></span></td></tr>
+      <tr><td>Odds ratio (OR)</td><td class="rt-hide">ad / bc <span class="ref" data-ref="MEA-12"></span></td><td class="rt-hide">Case-control studies <span class="ref" data-ref="MEA-12"></span></td></tr>
+      <tr><td>Rate ratio</td><td class="rt-hide">Rate in group / rate in comparison group <span class="ref" data-ref="MEA-11"></span></td><td class="rt-hide">Person-time rates <span class="ref" data-ref="MEA-11"></span></td></tr>
+      <tr><td>Hazard ratio (HR)</td><td class="rt-hide">Hazard in one group / the other <span class="ref" data-ref="MEA-18"></span></td><td class="rt-hide">Survival analysis, Cox regression <span class="ref" data-ref="MEA-18"></span></td></tr>
+      <tr><td>Attributable proportion, exposed</td><td class="rt-hide">(Re - Ru) / Re <span class="ref" data-ref="MEA-15"></span></td><td class="rt-hide">Share of exposed cases due to the exposure <span class="ref" data-ref="MEA-15"></span></td></tr>
+      <tr><td>Population attributable risk</td><td class="rt-hide">(R total - Ru) / R total <span class="ref" data-ref="MEA-16"></span></td><td class="rt-hide">Share of all cases preventable <span class="ref" data-ref="MEA-16"></span></td></tr>
+    </tbody>
+  </table>
+  <footer class="sources">Sources: MEA-1, MEA-2, MEA-3, MEA-5, MEA-6, MEA-7, MEA-10, MEA-11, MEA-12, MEA-13, MEA-14, MEA-15, MEA-16, MEA-17, MEA-18, STA-8, EBD-6</footer>
+</section>

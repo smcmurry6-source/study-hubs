@@ -1,0 +1,221 @@
+# Boards hub: what the next session does (handoff, updated 2026-12-11)
+
+Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
+next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
+
+## Now: one launch with all 19 units and Chairside (2026-12-05)
+
+Sam, on the audit (`vault/tasks/2026-12-05-boards-audit.md` on `main`, which keeps the launch's twelve steps and ticks
+them): **"merge, launch all at once. yes to all other recomendations"**, then **"launch all 19 at once with chairside"**
+(`DECISIONS.md`, 2026-12-05). So:
+
+- The hub goes live **once**, when **all 19 units** have their notes and checked questions and cases (`BUILD_SPEC.md` 3.1's
+  sizes, about 1,200) and **Chairside** works on T-12's daily plan, with T-14's exam blocks. Not one unit at a time.
+  The estimate is counted in 5-hour usage windows since 2026-12-09 (`BUILD_SPEC.md` 8.3).
+- **Claude-only** (`PLAN_V2.md`'s note at the top): Claude drafts; a fresh-context Claude agent checks each batch of about 10
+  with `checker-prompt.md` (two passes on high-risk items; stage 4b, two fresh passes, on every changed item); code checks
+  first; Sam spot-checks 10 items a unit. Give each agent its own scratch folder and forbid it everything else
+  (Session 3's lesson).
+- **INBDE formats only:** `core.json`'s `"itemStyle": "inbde"` (the converter writes it); `tools/ci/smoke.js`'s
+  `inbdeProblems()` on `main` fails a true/false, two-statement, numbered, "which is false" or non-multiple-choice item and
+  fewer than 3 or more than 5 options. The site's format minimums don't apply here.
+- **At least 20% level 3, at most 20% level 1** in each unit (`BUILD_SPEC.md` 4.3).
+- **The exam note:** "INBDE · Aug–Oct 2028 (expected)"; the page stays up through October 2028.
+
+
+## How a boards session runs (Sam, 2026-12-09: "Make those changes")
+
+Measured on 2026-12-08 and 09 (`BUILD_SPEC.md` 8.3): writing items and notes was 10 to 20% of a session's usage. The rest
+was the context, 300,000 tokens and more, re-read on every step and written again after every stop. So:
+
+1. **Default effort.** Don't start a boards session at extra-high or max. Anes part A at extra-high used 2.4 times what
+   endo part A used at default effort, for half the items, and its first check found no fewer problems.
+2. **One boards session at a time,** started soon after a usage reset, so a part fits in one 5-hour window. A stop leaves the
+   session idle until the reset, its cache expires, and the resume writes the whole context again.
+3. **The session merges its own PR** into `claude/boards-hub` when CI is green (the standing OK, 2026-12-05), with a merge
+   commit when it brought `claude/boards-hub` or `main` in. No orchestrating session. `main` and PR #70 still wait for
+   Sam's "merge".
+4. **Keep the main session's context small,** under about 150,000 tokens:
+   - Never read a file over about 20 KB whole: `BUILD_SPEC.md`, `HISTORY.md`, a unit's `items.js`,
+     `src/boards/facts/*.json`. Grep it or read a line range. For an example item, grep one from another unit
+     (`grep -n "id: 'b-pharm-0101'" -A14 src/boards/units/pharm/items.js`), not the file.
+   - Get only the fact records a batch cites (a blueprint concept's or case row's `refs`), from every facts file:
+     `node -e 'const fs=require("fs"),ids=new Set(process.argv.slice(1));for(const f of fs.readdirSync("src/boards/facts").filter(f=>f.endsWith(".json")&&f!=="sources.json")){const d=JSON.parse(fs.readFileSync("src/boards/facts/"+f));for(const r of (Array.isArray(d)?d:d.facts||Object.values(d)))if(ids.has(r.id))console.log(JSON.stringify(r))}' EN-94 AB-3`
+   - **Drafting and fixes go through helper agents,** one per case or per batch of about 10 standalone items. Give each
+     its blueprint rows, those fact records, `BUILD_SPEC.md` 4.1 and 4.4 (line ranges), one example item and the unit's
+     open list below. It writes only its items, to its own scratch file. The main session lints them, puts them into
+     `items.js` and commits. A fix round works the same way, with that batch's verdicts. Checkers already run one per
+     batch (`check-items.mjs`).
+   - Each agent gets its own scratch folder and is forbidden every other path (Session 3's lesson, `HISTORY.md`).
+5. **Checkpoints:** commit and push after the draft and after each checking round. A cloud session also keeps one
+   `send_later` to itself armed about 5 hours 15 minutes ahead ("resume from your last checkpoint if you stopped on a usage
+   limit"), replaced at each checkpoint and deleted at the end.
+6. **Write back briefly:** one entry at the top of `HISTORY.md` for what the session did; here, only what the next session
+   needs (its unit's open list, the next steps).
+
+**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part A
+for `oper`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
+**Starting a brief on Sam's computer** (#98): `node tools/boards/task.mjs T-NN` (`--dry-run` first to see the commands)
+fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for a Claude Code session;
+`--finish` runs the fast checks, pushes and opens the draft PR, for an agent that can't. A cloud session needs only the
+prompt (it pushes its own branch).
+
+## Open lists for the next unit sessions
+
+**For endo to reach its 72 (`BUILD_SPEC.md` 3.1),** from T-21 part B's stage 4b (#635: 66 checked items, 29 in 7 cases):
+- **Write again, new ids from `b-endo-0172`, the six dropped concepts** (blueprint concept: the dropped item):
+  no-antibiotics-for-pulpitis (0109, case 2, the review-visit EXCEPT item), cracked-tooth-diagnosis (0115, case 4's first
+  item), trigeminal-neuralgia-mimic (0130, the anesthetic relief, and 0131, the next step: case 7), pulpotomy-hemostasis
+  (0134, case 8), vpt-terms-and-material (0135, case 8). The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short
+  by exactly these. The flags (`verify/endo-r3/` to `endo-r5/`): 0109 and 0134 needed a stem fact that gave away an earlier
+  key; later stems in case 4 named 0115's key; 0130's and 0131's distractors gave themselves away (all "dental", or each
+  carrying a faulty reason); 0135's why lines leaned on the material comparison EN-57 rules out, so it needs a verified fact
+  on why resin, glass ionomer and calcium hydroxide don't go over a vital pulp first.
+- **c-endo-0007 is out:** stage 4b left it one item, so b-endo-0129 is a standalone with its box as `pbox` (MISSING-CASE in
+  the count check). The case never shipped: rebuild it under that id with three distinct decisions (what it is, why the
+  anesthetic misled, the next step) and move 0129 back in (a changed item: one more fresh check).
+- **Cases now:** c-endo-0002 has 4 items, c-endo-0004 3 and c-endo-0008 3. c-endo-0005's box has no CBCT line since stage
+  4b (it answered 0121); the blueprint row still has it.
+- **The extra refs** the count check lists (43 lines, in #635) are facts an item's explanation or why lines lean on
+  beyond its blueprint row; add them to the blueprint rows or leave them.
+- Still: key nothing on EN-37 or EN-89; EN-2, EN-28, EN-70, EN-86 to EN-88 and EN-93 only within their `conditions`; EN-16
+  is a `proposal`; AB-3 and AB-5 need "ADA" in the stem, EN-109 "Ng". Negatives are 10 of 66 (15.2%), level 3 27.3%.
+
+**For anes to reach its 36 (`BUILD_SPEC.md` 3.1),** from T-21 part B's stage 4b (#637: 33 checked items, 10 in 3 cases):
+- **Write again, new ids from `b-anes-0136`, the three dropped concepts** (blueprint concept: the dropped item and why):
+  dose-planning-with-sedation (0107, c-anes-0002: the key "calculate his maximum from his weight" also covered the
+  7 mg/kg distractor, so it never tested the AAPD's 4.4 mg/kg; put a number in every option), aspiration-false-negative
+  (0113, c-anes-0003: the key was the only cautious statement in every wording tried; LA-37 is `partial`, so ask it
+  another way, within its conditions), allergy-versus-psychogenic-reaction (0110, c-anes-0003: its
+  toxicity distractor was ruled out "before any solution was deposited", which the box's "as the needle went in" doesn't
+  give; say in the box that she reacted before the dentist began to inject, and put the item before 0111, whose
+  all-amide options show that her "Novocaine" allergy doesn't rule out an amide). The count check's SIBLINGS, QUOTA and
+  CASE-ORDER lines are short by exactly these.
+- **c-anes-0003 has 2 items** (0111, 0112), under the guide's 3 to 6; its box keeps the 1998 episode for the rewrite.
+- **The extra refs** the count check lists (10 lines, in #637): add them to the blueprint rows or leave them.
+- Still: key nothing past the `conditions` of LA-71, LA-72, LA-75, LA-76, LA-80, LA-81, LA-9 and LA-78; `partial`: LA-37,
+  LA-40, VC-4; AAPD records are pediatric (the teen case, or name the AAPD); nothing on levonordefrin being exaggerated
+  "most" or the 0.05 mg figure (VC-5). Sources a cloud session can't read: `local-anesthesia-techniques` (LA-29 to LA-31)
+  and `facial-palsy-dental` (LA-40); AAPD's table quotes match only through pypdf.
+
+**For T-21 when perio grows to 84 (part B),** from stage 4b:
+- **Write again, new ids, the four dropped concepts** (blueprint concept: the dropped item): surgical-hygiene-readiness
+  (0117, case 5), radiographic-assessment-limits (0104 case 1, 0138 standalone), prognosis-prediction-limits (0153),
+  supportive-care-interval (0118, case 5). The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short by exactly
+  these. The flags, in `verify/perio-r3/` and `perio-r4/`: 0104 a mirror pair in a NOT item (one absolute option against
+  one "case by case"); 0118 a stem that named the surgery 0116 asks about (case items also show one at a time); 0153 "every
+  system" overreach and a sensitivity/predictive-value mix-up; 0138 a hedge only the key had; 0117 a timeline that
+  contradicted 0116's.
+- **`c-perio-0005` has 2 items** (0116, 0119), under IDG p. 21's 3 to 6: give it a third decision that doesn't name the
+  surgery's type.
+- **Negatives:** 5 of 58 (8.6%, lint's 10 to 20%): add at least 4 EXCEPT, NOT or LEAST items as perio grows.
+- **The extra refs** the count check lists (19 lines, in the PR) are facts an item's explanation or why lines lean on
+  beyond its blueprint row; add them to the blueprint rows or leave them.
+
+**For T-21 when medcx grows to 84 (part B),** from stage 4b:
+- **Write again, new ids, the twelve dropped concepts** (blueprint concept: the dropped item): ie-prophylaxis-high-risk-cardiac-history
+  (0103, case 1), ada-dental-bp-action (0102 case 1, 0110 case 3, 0132 standalone), local-hemostasis (0116, case 4),
+  seizure-first-aid (0129, case 8), history-conditions-and-current-function (0131), doac-dental-management (0141),
+  cirrhosis-hemostasis-and-labs (0148), antiresorptive-risk-and-drug-holiday (0152), pregnancy-dental-care-and-medications
+  (0155), cancer-treatment-blood-counts (0117, case 5). The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short by
+  exactly these. Each failed on a giveaway or a second defensible answer: the round tables in `verify/medcx-r2/` say how,
+  so a rewrite starts from the flag. The BP items: a key that isn't the one cautious option among three "Proceed" or
+  "Treat now" options. 0117: the archived NIDCR 75,000/mm³ line was flagged three times; key a platelet item on a
+  current source or on the consult, not on one number.
+- **Enrich three explanations** (correct as they are; round 3 asked for more): `b-medcx-0126`, say why epinephrine is
+  fine in stable sickle cell disease (SCD-5's conditions: the older advice to avoid vasoconstrictors isn't supported);
+  `b-medcx-0130`, tie the stroke signs to his sickle cell disease and say to tell EMS about the earlier episode;
+  `b-medcx-0118`, rewrite the stem around counts drawn 3 days ago ("today's blood draw" points to "within 24 hours").
+  Each edit is a changed item: one more fresh check.
+- **The blueprint:** the seven benchmark items' concepts aren't in medcx's blueprint (the count check's UNKNOWN-CONCEPT
+  lines); add them. Two overlap #91 items: `b-medcx-0113` with bench `0003`, and `0124` with bench `0009`. Keep one
+  angle each.
+- **The extra refs** the count check lists (0101 ASA-4, 0115 AC-5, 0120 RES-9, 0122 RES-8, 0126 SCD-4, 0128 SYN-3,
+  0140 AC-5) are facts the item's explanation or why lines lean on beyond its blueprint row; add them to the blueprint
+  rows or leave them.
+
+**Infect is complete at 36** (#641, 2026-12-11: every blueprint item checked, nothing dropped). If it grows, the
+blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond their blueprint row (the count check's
+EXTRA-REF lines: 0104 SM-2, 0117 OS-1, 0125 IM-3, 0130 IM-2 and OS-4, 0132 IM-1): add them to the rows or leave them. The
+readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
+
+**Pubh is complete at 72** (T-21 part B, 2026-12-12: every blueprint item checked, nothing dropped). If it grows:
+- The blueprint's `plan.notes` still hold the limits (partial records, `stem_names`, the 2025-26 fluoridation and Medicare
+  facts, CDC's 25% against Cochrane 2024). The lint doesn't recompute calculations: a drafter and a checker each work every
+  number.
+- **Fact gaps** part A found (no record, so nothing is keyed on them): post-test odds from a likelihood ratio, prevalence =
+  incidence x duration as a formula, differential misclassification, Berkson bias, OCEBM 2011 levels, series vs parallel
+  testing, levels of prevention, program planning steps, salt and milk fluoridation, quality charts, the OHI-S calculus
+  criteria, the full PSR asterisk list, the TF index. No record covers the QMB rules either (c-pubh-0002's patient is dual
+  eligible, so no item turns on what she owes).
+- Four items lean on a fact beyond their blueprint row (the count check's EXTRA-REF lines: 0108 FIN-7, 0118
+  SCR-4, 0134 BIA-3, BIA-6, BIA-7, 0159 OEP-10): add them to the rows or leave them.
+- Low notes worth a look at the yearly review (`verify/pubh-r3/`): b-pubh-0109's why line for B says varnish is the only
+  professional fluoride the ADA lists under 6, which is b-pubh-0104's key in the case before it; c-pubh-0002's distractors
+  lean on the Part A hospital-stay rule three times. Re-check the CMS dental page (FIN-6, FIN-7) at each release.
+
+**For prof to reach its 72 (`BUILD_SPEC.md` 3.1),** from T-21 part B's stage 4b (#643: 69 checked items, 20 in 5 cases):
+- **Write again, new ids from `b-prof-0173`, the three dropped items** (blueprint concept: the dropped item and why,
+  `verify/prof-r3/adjudication.md`): dental-anxiety-management in c-prof-0001 (0104: name AAPD in the stem only if every
+  why line rests on an AAPD record, not the 2016 review LA-84, and make the box or stem rule out oral sedation for this
+  patient, or ask it another way), disclosure-elements in c-prof-0003 (0110: four-element lists either drift into "one
+  swap from the key" or drop the diagnosis ICR-2 lists; ask for the one element missing from a disclosure instead, and
+  never fault a cost line, which many sources include), dental-neglect-definition, a standalone at cog 3 (0150: the key
+  must not be the only option with all three AAPD elements; give each distractor two of the three, and the mother in
+  the box has now brought the child, so key a long delay after a provider's alert). The count check's SIBLINGS, QUOTA and
+  CASE-ORDER lines are short by exactly these.
+- **Cases now:** c-prof-0001 has 3 items, c-prof-0003 4.
+- **For Sam's spot check:** 0103 (c-prof-0001's assent item): one round-3 reader called the earlier item's explanation
+  (a minor can't consent) a leak into it; not upheld (`verify/prof-r3/adjudication.md`).
+- **The extra refs** the count check lists (0134 ICR-5, 0144 HPA-2, 0163 RM-1 and RM-6, 0164 RM-1, 0168 ETH-27): add
+  them to the blueprint rows or leave them.
+- **Recheck at each yearly review:** HPA-12's 30 plus 30 days (the 2021 proposal to shorten it was never final) and the
+  2024 Section 1557 rule (parts are in court), both raised as low notes.
+- Still from part A: the plan notes' "key nothing past" list; "ADA" is the American Dental Association, the disability
+  law always written out (two stems put "ADA Code" next to "Americans with Disabilities Act", flagged low); no state-law
+  number keyed.
+
+**For T-21 when pharm grows to 84:** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
+the INR with warfarin at sustained doses (0102 is silent on it).
+
+**Fact sources still to read:** `endo-outcomes-cos-2025` (EN-89) and `aap-mucogingival-2018` (MG-3), saved by Sam as
+`.cache/boards-sources/<key>.local.pdf`, then a verifier pass (the inbox on `main`, T-21's table). Key nothing on them.
+
+## Next (each one PR into `claude/boards-hub`, one session at a time)
+
+1. **The October PRs** (`ENGINE_PLAN.md` section 6) have all landed: #110, #111, #94, #98 and #99 through #620, #87, #103,
+   #104 and #106 through #621. #95 and #101 come in with T-16. Every PR still brings `claude/boards-hub` in by a merge
+   and reruns the build. Merging: rule 3 above.
+2. **T-18, T-19 and T-20 are done** (pharm #624, perio #629, medcx #622: above): pharm, perio and medcx are `taught`
+   (launch steps 4 and 5).
+3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
+   anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12). **Next: part A of another unit** in any order (T-21's table: oper, pros, ortho, peds, oms, anat, physio, micro, gpath). Opath and rad wait for the
+   image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
+4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
+   is in), then **Chairside**: T-16 (with #95 and #101) and T-17.
+5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.
+6. **T-15, the wiring**, last (the art shown to Sam first): `hubs.js`, `sw.js` (with `facts.json`), `widget/ranks.js`,
+   `review/`, `tools/publish-recap.js`, the budgets, Ask Timmy's exam note, the About page (the hub, Chairside, its source
+   chips, EXCEPT / NOT / LEAST, and the line that the hub isn't affiliated with the ADA or the JCNDE and is written with AI
+   from public sources). Then PR #70 out of draft, and Sam's "merge".
+7. **Before the launch, on `main`:** the database backup (the site evaluation's first box, `vault/tasks/2026-11-27-site-evaluation.md`).
+
+**After the launch:** the recovery code and the handover page (on `main`), the yearly outline re-check.
+
+## Tools (details in `HISTORY.md`, "Landed 2026-12-05, the October tooling")
+
+- `node tools/build-boards.js` writes `hubs/boards/content/` from `src/boards/` (`--check` in CI; `--unit <id>` validates
+  one unit; `--include-drafts --out <dir>` for a preview that writes only to a folder). Never serve the page with
+  `tools/preview/serve.js` (BUG-210: it reaches the live database).
+- `node tools/boards/lint-items.mjs`, the item and fact lint; `node tools/boards/check-quotes.mjs`, the fact quotes against
+  their sources (a `.local.pdf` in `.cache/boards-sources/` wins).
+- `node tools/boards/check-items.mjs --unit <unit> --passes 2` (or `--ids <changed>` for stage 4b) writes the checker
+  batches and prompts; `--collect <dir>` merges the verdicts into `summary.json`, kept under `docs/boards/verify/`.
+- `node tools/boards/item-sheet.js <unit> --sample 10`, the review sheet for Sam's spot check (the same 10 every time).
+
+## Still open (ask Sam when it matters, don't block on it)
+
+- UAB course calendar from D2 spring to D4 (unit order, cram windows).
+- A D4 or faculty member willing to look at high-risk questions.
+- Names: "Chairside" and "Boards Hub: INBDE" are the working names.

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Cross-item cue in the case set: R02's stem opens 'At a later visit, nitrous oxide/oxygen is started', which tells a student who can see R02 that the gas was postponed for a temporary problem, pointing to B (acute otitis media) over A (asthma), C (fear) and D (gag reflex), all of which are lasting.",
+        "suggestion": "Reword R02's opener so it does not imply a deferral, e.g. 'When nitrous oxide/oxygen is used for the two restorations...', or state there that his ear infection has cleared (which belongs after R01 is answered)."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A ('leaving pulpal sensitivity unchanged') and D ('block pulpal pain') are direct opposites, so a test-wise student narrows to A/D at once; A also echoes the AAPD's own phrase 'does not affect pulpal sensitivity' nearly word for word.",
+        "suggestion": "Make D a non-mirror distractor (e.g. 'Calm him and let the restorations proceed without local anesthesia') or reword A away from the source phrase."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "LA-56's conditions say the pulpal-sensitivity statement rests on one crossover study and the item should not key how strong the effect is; A keys the effect as nil ('unchanged'), while standard pharmacology teaches nitrous oxide as a weak analgesic. The stem's 'According to the AAPD' protects the key, but the teaching point the record allows is that the gas does not replace local anesthesia.",
+        "suggestion": "Reword A to 'Calm him, but not replace local anesthesia for teeth 19 and 30' and keep the pulpal-sensitivity study in the explanation."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'At a later visit' does not say the otitis media from R01 has resolved, so the case leaves it open whether giving the gas is now appropriate.",
+        "suggestion": "Add 'after his ear infection has cleared' to the stem (this also removes R01's cue if R02 is phrased neutrally)."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B ('Exceed the usual maximum, since the gas clears in minutes') is non-functional: no student would pick exceeding a maximum. A is a charting step that happens during care, so it does not fit 'before the first injection'. The item effectively becomes C vs D, and C is the generic safe step a test-wise student picks.",
+        "suggestion": "Replace B with a plausible wrong planning step, e.g. 'Use the adult label maximum, since he weighs 50 kg' or 'Skip the weight-based calculation, since two cartridges are far below any maximum'; rephrase A as a pre-injection decision."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why ('The AAPD moves the calculated maximum down ... when other drugs that depress the CNS are given') implies minimal nitrous oxide sedation by itself requires a reduced local anesthetic maximum; the AAPD statement is general and the record (LA-25) says the source gives no adjustment for this combination.",
+        "suggestion": "Reword B's why to: 'The quick clearance of the gas is no reason to exceed a maximum; the AAPD warns that sedative effects may be enhanced and lowers, never raises, the maximum when CNS depressants are added.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "D's why and the explanation rest on the AAPD lidocaine row (4.4 mg/kg) and the AAPD's note of the 7 mg/kg label maximum, but LA-5's printed quotes show only the mepivacaine and bupivacaine rows and the age footnote.",
+        "suggestion": "Add the verbatim lidocaine row cell and the footnote naming the 7 mg/kg manufacturer maximum to LA-5's quotes."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "Older AAPD revisions and Malamed teach '100% oxygen for 3 to 5 minutes'; the item keys the current AAPD 'at least 5 minutes'. No option matches 3 to 5, so there is no second defensible answer, but students drilled on 3 to 5 may hesitate.",
+        "suggestion": "Optionally add one clause to the explanation noting that the AAPD's current wording is 'at least 5 minutes' (older sources said 3 to 5)."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The 'at 15 he is old enough not to need precautions' half (A, D) is implausible, so the 2x2 collapses to B vs C on the duration order alone.",
+        "suggestion": "Replace that half with a plausible wrong instruction, e.g. 'he can eat as soon as he leaves, since he is 15' or 'phentolamine is required before he leaves'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem brings in 'his mother', who is not in the patient box.",
+        "suggestion": "Say 'him and his parent' or add 'accompanied by his mother' to the box."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "B ('Despite the shock, numbness without tingling is a different problem from paresthesia') is awkward: 'Despite the shock' does not connect logically to the rest of the clause.",
+        "suggestion": "Reword B to 'Numbness without tingling is not paresthesia, so this is a different problem'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The 'first line' and 'second line' framing in the explanation and in A's and D's why lines comes from one UK narrative review's Table 2 (lidocaine 1:80,000 as comparator), which tiers up-front regimens rather than a rescue after a failed block. The key holds on US evidence too (a supplemental 4% articaine buccal infiltration improves success after IANB failure in mandibular molars; repeating the block after lip numbness adds little), but the rationale leans on a non-US tiering.",
+        "suggestion": "Add one sentence noting that, with the lip already numb, repeating the block rarely helps and a supplemental injection (articaine buccal infiltration, then intraosseous or intraligamentary) is the next step, so the key does not depend on the UK table."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A's 'since it outperforms 2% lidocaine for this' is vague ('for this').",
+        "suggestion": "'...since it outperforms 2% lidocaine in a tooth with irreversible pulpitis'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "500 mg of 2% lidocaine with epinephrine 1:100,000 is about 14.7 cartridges (1.7 mL) carrying about 0.25 mg epinephrine, above the commonly taught 0.2 mg epinephrine ceiling for a healthy adult (about 11 cartridges). The key is correct for the lidocaine label limit the stem asks for, and no option matches the epinephrine-limited figure, but the explanation could leave students thinking about 14 cartridges is acceptable.",
+        "suggestion": "Add one line to the explanation: with 1:100,000 epinephrine the epinephrine ceiling is usually reached first (about 11 cartridges), so 500 mg is the lidocaine limit, not a cartridge target."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The case order is out of step: R07 (keyed answer adds 4% articaine at this visit) comes before R08, whose stem assumes 'no other local anesthetic is given'. The label also says 'kept below 500 mg', not 'up to 500 mg'.",
+        "suggestion": "Move R08 before R07 and frame it as planning ('Before the first injection, ...'), and in the explanation say 'kept below 500 mg'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'The visit ends before the pulp of tooth 30 is removed' follows R07, whose key adds an articaine infiltration; the narrative does not say whether anesthesia failed again or time ran out, which leaves the case story slightly loose (the question itself is unaffected).",
+        "suggestion": "Reword to 'Despite supplemental injections, the pulp of tooth 30 cannot be removed at this visit, and the tooth still throbs.'"
+      }
+    ]
+  }
+]

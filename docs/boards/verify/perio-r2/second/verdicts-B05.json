@@ -1,0 +1,169 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quoted text is cut off. It supports 'history of severe periodontitis' and 'smoking and diabetes inconclusive', but it does not show the words 'strong evidence' that the stem's premise needs, or poor plaque control (C) and missing maintenance (D). The full workshop sentence lists all three.",
+        "suggestion": "Quote the whole sentence: 'There is strong evidence that there is an increased risk for peri-implantitis in patients who have a history of severe periodontitis, poor plaque control and no regular maintenance care after implant therapy.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is straight recall of one consensus statement. Cognitive level 2 overstates it.",
+        "suggestion": "Tag cognitive level 1, or add a short scenario so the item asks for application."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Osteoporosis on alendronate plays no part in the reasoning. It is harmless filler, but it may make students look for an MRONJ angle that the options never test.",
+        "suggestion": "Keep it as realistic history, or swap it for a neutral condition. No change is needed to the key."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem names no guideline. Older implant-success criteria, still widely taught (Albrektsson: bone loss measured from the end of the first year of loading), and the advice to take a further radiograph after the physiologic-remodeling/loading period give some support to D for students trained that way.",
+        "suggestion": "Anchor the stem: 'According to the 2017 World Workshop, when should baseline probing depths and a radiograph be recorded for implant 30?' Soften D's why line so it does not suggest a later remodeling radiograph is pointless (e.g., 'The baseline is set when the prosthesis is completed; a later radiograph does not replace it')."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box sets the visit on crown day ('seated and cemented today') and already reports today's probing ('no bleeding on gentle probing'). Together these point to 'Now'. C ('Only once bleeding is first noticed') is a weak distractor that few would pick.",
+        "suggestion": "Report the peri-implant tissues as 'firm and pink' without mentioning probing. Replace C with a more tempting choice, e.g., 'After 3 months of soft-tissue maturation around the crown'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK5 (microbiology) fits poorly with when a baseline is recorded.",
+        "suggestion": "Consider retagging to the foundation area your scheme uses for clinical measurement and records."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The only quote under PS-11 supports the rename (biologic width to supracrestal tissue attachment). Nothing quoted supports the key's actual claim, that a margin placed within the supracrestal connective tissue attachment is associated with inflammation and loss of support. The claim is correct, but the key has no source behind it.",
+        "suggestion": "Add the workgroup 3 consensus quote: 'Restorative margins placed within the supracrestal connective tissue attachment are associated with inflammation and/or loss of periodontal supporting tissue.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C's why line rests on 'Nothing shows attachment loss', but the box gives no CAL and no crestal-bone level for tooth 9, only a 4 mm probing depth in swollen tissue. A student could read the 4 mm as a true pocket.",
+        "suggestion": "Add a finding such as 'No clinical attachment loss; interproximal crestal bone at normal height' to the tooth 9 findings or the radiograph line."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem asks what best explains the inflammation, which is a diagnosis, but the item is tagged phase plan.",
+        "suggestion": "Tag phase dx, or turn the stem into a treatment-planning question (e.g., the next step to correct it)."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and D both start with 'Both can be kept', so a test-wise student narrows to that pair. It is a mild cue only, because B is clearly contradicted by the class-dependent survival data.",
+        "suggestion": "Reword B so it starts differently, e.g., 'Furcation class has no bearing on survival once both are treated'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "high",
+        "detail": "The stem asks only 'Which grade fits her periodontitis?' Both B and D answer 'Grade A', so D gives the correct grade and is a defensible answer as written. D's reason is also partly supported: the AAP/EFP chart lists 'Non-smoker' and 'Normoglycemic/no diagnosis of diabetes' in the grade A column of the grade modifiers. Two options naming grade A also cue grade A to a test-wise student.",
+        "suggestion": "Replace D with a wrong grade, e.g., 'Grade B, because her bone loss is limited to the coronal third' (mixing up staging and grading) or 'Grade C, because she has gone years without care'. Optionally, change the stem to 'Which grade fits her periodontitis, and on what basis?'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box gives only the worst site (interdental CAL 2 mm at tooth 14 mesial). The 2017 case definition needs interdental CAL at two or more non-adjacent teeth, so the box never establishes that she has periodontitis, which the stem assumes.",
+        "suggestion": "Add a finding such as 'Interdental CAL of 1-2 mm at several non-adjacent teeth', or state 'Stage I periodontitis diagnosed today' in the history."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key depends on the 0.25 cut-off for % bone loss divided by age, but PS-9 has no quote for the cut-offs (the record itself says this). The values are standard and correct.",
+        "suggestion": "Add the quote for the chart's grid, or cite Tonetti et al. 2018 for the <0.25 / 0.25-1.0 / >1.0 thresholds."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A ('many hopeless teeth were still retained') and B ('predictions of loss were rarely wrong') contradict each other, so pure logic narrows the answer to A or B. It does not settle which one, so the cue is partial.",
+        "suggestion": "Acceptable as is. Optionally replace A with a true statement that does not directly oppose B, e.g., 'Questionable teeth were wrongly predicted lost more often than hopeless teeth'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line says the loss prediction for hopeless teeth was wrong in 'about a fifth to a third of cases', but the cited range is 19.6% to 38%, and the top of that range is more than a third.",
+        "suggestion": "Say 'about a fifth to nearly two-fifths of cases', or 'roughly 20% to 38%'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item is about sensitivity, specificity and predictive values of prognosis systems, which is research methodology and diagnostic-test interpretation.",
+        "suggestion": "Add FK9 (research methodology and analysis) as a secondary foundation-knowledge tag."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is recall of one consensus statement. Cognitive level 2 overstates it, and progression and prognosis fit phase dx only loosely.",
+        "suggestion": "Tag cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "RT2 appears in two options (A and C), which cues the type to a test-wise student, who then only has to pick the better reason. The stem's 'and why' makes this acceptable, but the cue is there.",
+        "suggestion": "Change C to a different type with a wrong reason, e.g., 'RT1, because its gingival thickness is under 1 mm', so each type appears no more than twice and is not concentrated on the key."
+      }
+    ]
+  }
+]

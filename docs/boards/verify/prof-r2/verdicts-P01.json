@@ -1,0 +1,33 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"Why line A and the explanation state that HIPAA's 6 years covers only Privacy Rule documentation and not the chart; HPA-20 marks the 'not the clinical chart' point as an unquoted inference.","suggestion":"Keep the why lines worded as 'HIPAA's 6-year rule is for its required documentation' and avoid stating flatly that no federal law sets chart retention."}]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Option D adds 'pulp involvement in every primary molar' and a fistula beside tooth L, but the box lists caries only on A, J, K, S, T, so teeth B, I and L have no caries. The added fact does not fit the box.","suggestion":"Reword D as 'Radiographs showing pulp involvement in teeth A, J, K, S and T and a fistula draining beside tooth S'."},
+ {"check":"style","severity":"low","detail":"'A covered mother' in C is unclear: it could mean dental insurance coverage or something else.","suggestion":"Write 'A mother with dental coverage who never booked after her pediatrician explained...'."},
+ {"check":"giveaway","severity":"low","detail":"C is the longest and most detailed option, and it lists the definition's three elements (condition, treatment, how to get it).","suggestion":"Lengthen A or B a little (for example, give B a detail such as a clinic that was offered) so C doesn't stand out by length."}]},
+{"id":"R03","verdict":"pass","issues":[]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'Sometime in the next few months' is a little vague, but with no date picked it clearly places him in contemplation rather than preparation.","suggestion":"Optional: change the box to 'in the next few months, maybe after the holidays' so the timeline is clearly beyond 30 days."}]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"current","severity":"low","detail":"The rationale rests on bruise color (purple vs yellow-green) showing different times. Current forensic pediatric guidance warns that color cannot reliably date a bruise. The inference still holds broadly, since yellow color generally isn't seen within the first day, but students may come away over-trusting color dating.","suggestion":"In the explanation and why line A, add that color can't precisely date a bruise, but a yellow-green bruise and bruises on both cheeks don't fit a single fall yesterday."}]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Why line A says 'Cat bites also tear or puncture flesh', but 'also' points to the dog option, which comes after A.","suggestion":"Write 'Cat bites puncture or tear flesh rather than leaving opposing rows of compression bruises.'"},
+ {"check":"style","severity":"low","detail":"The stem attributes the guidance to 'the AAPD', but the source is the joint AAPD/AAP clinical report.","suggestion":"Write 'Using the AAPD/AAP clinical report's guidance on bite marks'."}]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'Before he leaves the office' implies a timing requirement that ABU-3 says is not sourced (no timing standard should be keyed).","suggestion":"Write 'What is the dentist's responsibility regarding these findings?' or 'What should the dentist do about these findings?'"}]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Why line A says 'a suspected abuser may be refused that role', which casts the mother as the suspect. The box doesn't name who is suspected (the boyfriend is also in the home).","suggestion":"Write '...and a parent may be refused that role if the dentist reasonably believes the child is being abused or neglected by that person'."}]},
+{"id":"R11","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"A (a federal period) and C (the causation element) are weak distractors that a student who knows malpractice is state tort law rules out at once.","suggestion":"Swap C for a more plausible timing rule, such as 'The continuing-treatment rule' (a real tolling doctrine) only if a source is added. Otherwise keep as is."}]},
+{"id":"R12","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Under 21 CFR 1306.12(b), option B is permitted only where state law allows it. Without that condition, B is conditional rather than plainly permitted. Options A and D also assume the refills were authorized on the prescription.","suggestion":"Add 'where state law allows' to B, and write 'an authorized fifth refill' / 'an authorized second refill' in A and D."}]},
+{"id":"R13","verdict":"pass","issues":[]},
+{"id":"R14","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'Everything the dentist must disclose' is an absolute. The keyed list is the core elements, not literally everything; some sources also add the dentist's recommendation or the cost.","suggestion":"Write 'Which list gives the elements the dentist must disclose...'."}]},
+{"id":"R15","verdict":"pass","issues":[]},
+{"id":"R16","verdict":"pass","issues":[]},
+{"id":"R17","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"'Declines the extraction and every alternative' contradicts itself, since no treatment is one of the alternatives (R14) and declining everything is choosing it.","suggestion":"Write 'she still declines the extraction and every other treatment offered'."}]}
+]

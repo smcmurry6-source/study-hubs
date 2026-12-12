@@ -1,0 +1,103 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, C and D are all hypersensitivity mechanisms (paraben, sulfite, the amide itself), and one clause in the box, 'no rash, hives, swelling or wheezing', rules out all three at once. That makes B the odd one out: a student can pick it without telling syncope apart from any other non-allergic reaction. The why lines for A, C and D all rest on that same clause. Because of this, the claimed cognitive level 3 is overstated.",
+        "suggestion": "Replace one allergy distractor with a non-allergic reaction that only the timing and posture can rule out, e.g. 'A toxic reaction from an intravascular injection' or 'A reaction to the epinephrine in the cartridge'. Both need the solution to have been deposited, while her symptoms began as the needle went in and eased when she lay back. Give it a why line on timing, and keep one allergy distractor (D) as the label trap."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation never addresses the word 'Novocaine' itself. Novocain is procaine, an ester, and a student who knows that esters are more allergenic may find D more tempting than the explanation allows.",
+        "suggestion": "Add one sentence: patients call any dental anesthetic 'Novocaine', and the label rests on a history that shows no allergic signs. Cite a source before adding any date for when procaine cartridges left the market."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and B are an opposite pair on the same drug (keep the epinephrine to a minimum vs. go up to the maximum), and A is the only option worded as caution. A test-wise student can pick it without knowing the tricyclic interaction.",
+        "suggestion": "Make B a wrong reason rather than a mirror image, e.g. 'Lidocaine with epinephrine 1:100,000 at the usual dose, since lisinopril blunts any pressor response'. Its why line: an ACE inhibitor does not offset a tricyclic's effect on epinephrine."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Case set: every R02 option is an amide with a vasoconstrictor, and so with sulfite. If both items are on screen together, R02 tells the student that the 'Novocaine allergy' and a sulfite sensitivity have been set aside, which cues R01 (C and D).",
+        "suggestion": "Show R02 only after R01 has been answered and locked, or keep R01 first and make sure the case-set view does not show later stems in advance."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is the only appropriately hedged option ('could still be'). A ('probably near the nerve') and B ('can now be deposited at a quick rate') overclaim from a negative aspiration, and D uses an absolute ('reveals nothing ... positive or negative'). A test-wise student picks the cautious middle option without knowing that false negatives occur or why. D's wording is also awkward.",
+        "suggestion": "Write all four options with the same level of certainty. Or recast the stem to test the mechanism LA-37 allows you to key: 'Which most likely explains a negative aspiration with the needle tip inside a vessel?' Key: the bevel resting against the vessel wall. Distractors: the epinephrine already constricting the vessel (nothing has been deposited yet), aspirating with a 25-gauge rather than a 27-gauge needle (wider needles aspirate more reliably), the cartridge's solution diluting the blood out of sight. Do not use 'a small-gauge needle' as a distractor: the source names it as a real cause."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Malamed's textbook calls the infraorbital nerve block the 'anterior superior alveolar nerve block', so students trained on it may read A and D as the same injection. Both are still wrong, so the key is unaffected. A's why line also mentions only the one-side limit, although an injection over the canine also reaches buccal soft tissue near the lip.",
+        "suggestion": "Rename A 'Supraperiosteal infiltration over the canine' (or 'Local infiltration at the canine'), and add to its why line that it numbs buccal soft tissue on that side as well as missing the other side's three teeth."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation presents one 2016 review's 'should be sought only when ...' as a general rule for all sedation. In practice, minimal sedation (nitrous oxide and oxygen) is routinely combined with behavioral methods for anxious adults from the first visit, so a student could object that A is not wrong. The LEAST wording still makes A the best answer.",
+        "suggestion": "Narrow the stem to 'moderate sedation or general anesthesia', or qualify the explanation ('in this review's framing; minimal sedation such as nitrous oxide is often combined with behavioral methods')."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The brand name OraVerse appears in the stem and the memory cue; the style rule asks for generic names in stems and options.",
+        "suggestion": "Use 'phentolamine mesylate' alone in the stem and the cue, and keep the brand name in the explanation if it is wanted for recognition."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Bupropion is a norepinephrine-dopamine reuptake inhibitor. The explanation and memory cue teach the rule 'norepinephrine reuptake blockers (TCAs, SNRIs) exaggerate epinephrine', and then list bupropion as an exception, which contradicts the rule. A student who knows bupropion's mechanism can defend C using the item's own logic. The cited source (VC-5) does say bupropion has no significant epinephrine interaction, so D is still the best answer, but C's why line ('not every antidepressant interacts') does not explain the exception.",
+        "suggestion": "Replace C with trazodone, which VC-5 names as having no significant interaction and which is not a norepinephrine reuptake inhibitor. If bupropion is kept, its why line must say that its norepinephrine reuptake inhibition is weak and the source finds no significant interaction, and the memory cue should say 'TCAs and SNRIs' rather than 'norepinephrine reuptake blockers'."
+      }
+    ]
+  }
+]

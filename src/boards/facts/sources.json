@@ -1,0 +1,3443 @@
+{
+ "aha-ie-2021": {
+  "title": "Prevention of Viridans Group Streptococcal Infective Endocarditis: A Scientific Statement From the American Heart Association",
+  "org": "AHA",
+  "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000000969",
+  "kind": "pdf",
+  "date": "2021-04-15",
+  "citation": "Wilson WR et al. Circulation 2021;143:e963-e978. doi:10.1161/CIR.0000000000000969",
+  "blocked": "ahajournals.org blocks automated access; page numbers are the journal's (e963-e978)"
+ },
+ "ada-abx-prophylaxis": {
+  "title": "Antibiotic Prophylaxis Prior to Dental Procedures (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/antibiotic-prophylaxis",
+  "kind": "html",
+  "date": "2026-07-15"
+ },
+ "dm-xylocaine-dental": {
+  "title": "Xylocaine DENTAL (lidocaine HCl 2% and epinephrine 1:50,000 / 1:100,000), Dentsply",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=14b55cf9-f7cd-4bb4-a7c5-aba61abadef1",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/14b55cf9-f7cd-4bb4-a7c5-aba61abadef1.xml",
+  "kind": "spl",
+  "date": "2026-08-13"
+ },
+ "dm-septocaine": {
+  "title": "Septocaine (articaine HCl 4% and epinephrine 1:100,000 / 1:200,000), Septodont",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0eba0bd2-ccb6-4f7e-8d0c-e4b4e6cdce03",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/0eba0bd2-ccb6-4f7e-8d0c-e4b4e6cdce03.xml",
+  "kind": "spl",
+  "date": "2024-10-23"
+ },
+ "dm-carbocaine": {
+  "title": "Carbocaine 3% and 2% with Neo-Cobefrin 1:20,000 (mepivacaine), Septodont",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1f2f9e40-e437-4124-97b7-df67dbafd154",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1f2f9e40-e437-4124-97b7-df67dbafd154.xml",
+  "kind": "spl",
+  "date": "2024-02-21"
+ },
+ "dm-polocaine": {
+  "title": "Polocaine DENTAL 3% and 2% with levonordefrin 1:20,000 (mepivacaine), Dentsply",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=25074a6a-7f67-4ad8-86e0-2afe23ec5d04",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/25074a6a-7f67-4ad8-86e0-2afe23ec5d04.xml",
+  "kind": "spl",
+  "date": "2024-02-21"
+ },
+ "dm-citanest-plain": {
+  "title": "Citanest Plain DENTAL (prilocaine HCl 4%), Dentsply",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=db23a56f-1e41-4843-9220-1b2e3059db41",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/db23a56f-1e41-4843-9220-1b2e3059db41.xml",
+  "kind": "spl",
+  "date": "2021-11-10"
+ },
+ "dm-citanest-forte": {
+  "title": "Citanest Forte DENTAL (prilocaine HCl 4% and epinephrine 1:200,000), Dentsply",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=60c8710b-ae55-4fdf-e053-2991aa0adc75",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/60c8710b-ae55-4fdf-e053-2991aa0adc75.xml",
+  "kind": "spl",
+  "date": "2024-02-29"
+ },
+ "dm-vivacaine": {
+  "title": "Vivacaine (bupivacaine HCl 0.5% and epinephrine 1:200,000), Septodont",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b4c60d8e-e350-45b2-9d6b-5815eeb6c994",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b4c60d8e-e350-45b2-9d6b-5815eeb6c994.xml",
+  "kind": "spl",
+  "date": "2024-02-16"
+ },
+ "aapd-la": {
+  "title": "Use of Local Anesthesia for Pediatric Dental Patients (Best Practices)",
+  "org": "AAPD",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_localanesthesia.pdf",
+  "kind": "pdf",
+  "date": "2023",
+  "citation": "Reference Manual of Pediatric Dentistry 2025, pp. 407-414"
+ },
+ "godzieba-2014": {
+  "title": "Clinical assessment of the safe use local anaesthesia with vasoconstrictor agents in cardiovascular compromised patients: a systematic review",
+  "org": "Peer-reviewed review",
+  "citation": "Godzieba A et al. Med Sci Monit 2014;20:393-398",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3958566/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3958566/fullTextXML",
+  "kind": "xml",
+  "date": "2014-03"
+ },
+ "saraghi-2017": {
+  "title": "Anesthetic Considerations for Patients on Antidepressant Therapy, Part I",
+  "org": "Peer-reviewed review",
+  "citation": "Saraghi M, Golden LR, Hersh EV. Anesth Prog 2017;64(4):253-261",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715313/",
+  "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715313/",
+  "kind": "html",
+  "date": "2017"
+ },
+ "perio2000-illegal-drugs": {
+  "title": "Illegal drugs and periodontal conditions",
+  "org": "Peer-reviewed review",
+  "citation": "Periodontology 2000 (2022/2023)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9828249/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9828249/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "ada-hypertension": {
+  "title": "Hypertension (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/hypertension",
+  "kind": "html",
+  "date": "2022-11-01"
+ },
+ "erbp-2025-bp": {
+  "title": "ERBP commentary on the 2025 AHA/ACC High Blood Pressure Guideline",
+  "org": "Peer-reviewed commentary",
+  "citation": "Kanbay M, Copur S, Sarafidis P et al. Nephrol Dial Transplant 2026;41:1909-1918",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13624793/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13624793/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "ada-anticoag": {
+  "title": "Oral Anticoagulant and Antiplatelet Medications and Dental Procedures (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/oral-anticoagulant-and-antiplatelet-medications-and-dental-procedures",
+  "kind": "html",
+  "date": "2022-09-28"
+ },
+ "niddk-dx": {
+  "title": "Diabetes Tests & Diagnosis",
+  "org": "NIDDK",
+  "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+  "kind": "html",
+  "date": "2022-07"
+ },
+ "niddk-a1c": {
+  "title": "The A1C Test & Diabetes",
+  "org": "NIDDK",
+  "url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test",
+  "kind": "html",
+  "date": "2018-04"
+ },
+ "niddk-hypo": {
+  "title": "Low Blood Glucose (Hypoglycemia)",
+  "org": "NIDDK",
+  "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia",
+  "kind": "html",
+  "date": "2021-07"
+ },
+ "ada-diabetes": {
+  "title": "Diabetes (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/diabetes",
+  "kind": "html",
+  "date": "2022-01-24"
+ },
+ "dm-glucagon": {
+  "title": "Glucagon for Injection emergency kit, Amphastar",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8cc40354-b5ac-45b6-a211-93b44444f2a3",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8cc40354-b5ac-45b6-a211-93b44444f2a3.xml",
+  "kind": "spl",
+  "date": "2026-08-11"
+ },
+ "dm-baqsimi": {
+  "title": "Baqsimi (glucagon) nasal powder, Amphastar",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f1f5df9b-872f-44e5-a18f-f0b68e7e9254",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f1f5df9b-872f-44e5-a18f-f0b68e7e9254.xml",
+  "kind": "spl",
+  "date": "2025-08-06"
+ },
+ "asa-ps-2020": {
+  "title": "ASA Physical Status Classification System (ASA statement, amended Dec 13, 2020), reproduced as Table A1",
+  "org": "ASA (via open-access reproduction)",
+  "citation": "Cancers (Basel) 2024;16:3484, Table A1",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11506449/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11506449/fullTextXML",
+  "kind": "xml",
+  "date": "2020-12-13"
+ },
+ "openanesthesia-asa": {
+  "title": "ASA Physical Status Classification (Horvath and Kloesel)",
+  "org": "OpenAnesthesia",
+  "url": "https://www.openanesthesia.org/keywords/asa-physical-status-classification/",
+  "kind": "html",
+  "date": "2024-06-17"
+ },
+ "aaoms-mronj-2022": {
+  "title": "AAOMS Position Paper on Medication-Related Osteonecrosis of the Jaws, 2022 Update",
+  "org": "AAOMS",
+  "url": "https://aaoms.org/wp-content/uploads/2024/03/mronj_position_paper.pdf",
+  "kind": "pdf",
+  "date": "2022",
+  "citation": "Ruggiero SL et al. J Oral Maxillofac Surg 2022;80:920-943 (page numbers: the PDF's 'PAGE n' footers)"
+ },
+ "nidcr-oncology": {
+  "title": "Oncology Pocket Guide to Oral Health (dental provider version; marked ARCHIVED)",
+  "org": "NIDCR",
+  "url": "https://www.nidcr.nih.gov/sites/default/files/2020-06/oncology-guide-dental-provider.pdf",
+  "kind": "pdf",
+  "date": "2020-06"
+ },
+ "nci-pdq-oral": {
+  "title": "Oral Complications of Chemotherapy and Head/Neck Radiation (PDQ), Health Professional Version",
+  "org": "NCI",
+  "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat/oral-complications-hp-pdq",
+  "kind": "html",
+  "date": "2024-02-16"
+ },
+ "jpm-2026-neutropenia": {
+  "title": "Beyond Oral Health: Personalized Strategies for Managing Oral Infections in Neutropenic Patients",
+  "org": "Peer-reviewed review",
+  "citation": "Duduveche AE et al. J Pers Med 2026;16:53",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12842819/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12842819/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "healthcare-2026-orn": {
+  "title": "Implants after head and neck radiotherapy (review; summarizes the 2024 ISOO-MASCC-ASCO ORN guideline)",
+  "org": "Peer-reviewed review",
+  "citation": "Healthcare (Basel) 2026, doi:10.3390/healthcare14182889",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13606682/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13606682/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "ada-pregnancy": {
+  "title": "Pregnancy (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/pregnancy",
+  "kind": "html",
+  "date": "2025-07-14"
+ },
+ "fda-pllr": {
+  "title": "Pregnancy and Lactation Labeling (Drugs) Final Rule",
+  "org": "FDA",
+  "url": "https://www.fda.gov/drugs/labeling-information-drug-products/pregnancy-and-lactation-labeling-drugs-final-rule",
+  "kind": "html",
+  "date": "2014-12"
+ },
+ "dm-ibuprofen": {
+  "title": "Ibuprofen tablets 400/600/800 mg, Ascend",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=7c7b815b-d6f5-4ce6-b37f-f35d5c9f3254",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/7c7b815b-d6f5-4ce6-b37f-f35d5c9f3254.xml",
+  "kind": "spl",
+  "date": "2026-07-29"
+ },
+ "dm-doxycycline": {
+  "title": "Doxycycline hyclate",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3e7cf78f-3b48-4614-9fa4-c6d1e0c05a35",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/3e7cf78f-3b48-4614-9fa4-c6d1e0c05a35.xml",
+  "kind": "spl",
+  "date": "2026-09-29"
+ },
+ "ada-pain-2024": {
+  "title": "Evidence-based clinical practice guideline for the pharmacologic management of acute dental pain in adolescents, adults, and older adults",
+  "org": "ADA SRI / Pitt / Penn",
+  "citation": "Carrasco-Labra A, Polk DE, Urquhart O, et al. JADA 2024;155(2):102-117.e9",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10919895/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10919895/fullTextXML",
+  "kind": "xml",
+  "date": "2024-02"
+ },
+ "ada-abx-2019": {
+  "title": "Evidence-based clinical practice guideline on antibiotic use for the urgent management of pulpal- and periapical-related dental pain and intraoral swelling",
+  "org": "ADA",
+  "citation": "Lockhart PB, Tampi MP, Abt E, et al. JADA 2019;150(11):906-921.e12",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8270006/",
+  "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8270006/",
+  "kind": "html",
+  "date": "2019-11"
+ },
+ "dm-fluconazole": {
+  "title": "Fluconazole tablets",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b5cfe0a1-f55c-41b1-8ad6-d1d0134a4d1d",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b5cfe0a1-f55c-41b1-8ad6-d1d0134a4d1d.xml",
+  "kind": "spl",
+  "date": "2026-09-21"
+ },
+ "dm-nystatin": {
+  "title": "Nystatin oral suspension 100,000 units/mL",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4a670371-d373-1ba6-e063-6394a90a13b6",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4a670371-d373-1ba6-e063-6394a90a13b6.xml",
+  "kind": "spl",
+  "date": "2026-02-06"
+ },
+ "dm-valacyclovir": {
+  "title": "Valacyclovir tablets",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1ac7a13e-3f30-e140-e063-6394a90aa09d",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1ac7a13e-3f30-e140-e063-6394a90aa09d.xml",
+  "kind": "spl",
+  "date": "2026-09-29"
+ },
+ "dm-metronidazole": {
+  "title": "Metronidazole tablets",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9ed89bfc-ccf3-4e6c-924f-2a14bf82163f",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/9ed89bfc-ccf3-4e6c-924f-2a14bf82163f.xml",
+  "kind": "spl",
+  "date": "2026-09-10"
+ },
+ "dm-clarithromycin": {
+  "title": "Clarithromycin tablets",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d836ae7e-fdbf-4dcb-a90d-ede1dcbc3e67",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d836ae7e-fdbf-4dcb-a90d-ede1dcbc3e67.xml",
+  "kind": "spl",
+  "date": "2026-09-16"
+ },
+ "dm-amoxicillin": {
+  "title": "Amoxicillin",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9b3ab9ea-caee-4186-9068-43ca527c098d",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/9b3ab9ea-caee-4186-9068-43ca527c098d.xml",
+  "kind": "spl",
+  "date": "2026-09-29"
+ },
+ "aap-staging-chart": {
+  "title": "Staging and Grading Periodontitis (chart)",
+  "org": "AAP",
+  "url": "https://www.perio.org/wp-content/uploads/2019/08/Staging-and-Grading-Periodontitis.pdf",
+  "kind": "pdf",
+  "date": "2018",
+  "citation": "Tables from Tonetti, Greenwell, Kornman, J Periodontol 2018;89 Suppl 1:S159-S172"
+ },
+ "chapple-2018": {
+  "title": "Periodontal health and gingival diseases and conditions on an intact and a reduced periodontium: consensus report of workgroup 1",
+  "org": "2017 World Workshop (AAP/EFP)",
+  "url": "https://www.umw.edu.pl/sites/default/files/2022-04/Article2.pdf",
+  "kind": "pdf",
+  "date": "2018",
+  "citation": "Chapple ILC et al. J Clin Periodontol 2018;45(Suppl 20):S68-S77 (university mirror)"
+ },
+ "efp-2": {
+  "title": "Guidance for clinicians: report of workgroup 2 (periodontitis)",
+  "org": "EFP",
+  "url": "https://www.efp.org/publications/projects/new-classification/guidance/report-02.pdf",
+  "kind": "pdf",
+  "date": "2018"
+ },
+ "efp-3": {
+  "title": "Guidance for clinicians: report of workgroup 3 (systemic and other conditions, mucogingival)",
+  "org": "EFP",
+  "url": "https://www.efp.org/publications/projects/new-classification/guidance/report-03.pdf",
+  "kind": "pdf",
+  "date": "2018"
+ },
+ "efp-4": {
+  "title": "Guidance for clinicians: report of workgroup 4 (peri-implant diseases and conditions)",
+  "org": "EFP",
+  "url": "https://www.efp.org/publications/projects/new-classification/guidance/report-04.pdf",
+  "kind": "pdf",
+  "date": "2018",
+  "citation": "Summarizes Berglundh et al., J Clin Periodontol 2018;45 Suppl 20:S286-S291"
+ },
+ "pilloni-2018": {
+  "title": "Furcation involvement classification: a comprehensive review and a new system proposal",
+  "org": "Peer-reviewed review",
+  "citation": "Pilloni A, Rojas MA. Dentistry (Basel) 2018;6(3):34",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6162379/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6162379/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "jcm-2023-mobility": {
+  "title": "Narrative review of tooth-mobility indices",
+  "org": "Peer-reviewed review",
+  "citation": "J Clin Med 2023",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10779763/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10779763/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "iej-2022": {
+  "title": "Diagnosis consensus among endodontic specialists and general practitioners: an international survey and a proposed modification",
+  "org": "Peer-reviewed (reproduces AAE terminology)",
+  "citation": "Azim AA, Merdad K, Peters OA. Int Endod J 2022;55:1202-1211",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9826047/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9826047/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "bdj-2025": {
+  "title": "Symptomatic irreversible pulpitis and other orofacial pain: overcoming challenges in diagnosis and management",
+  "org": "Peer-reviewed review",
+  "citation": "Br Dent J 2025;238:517-",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991903/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991903/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "dm-epipen": {
+  "title": "EpiPen and EpiPen Jr (epinephrine auto-injector), Viatris",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=7560c201-9246-487c-a13b-6295db04274a",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/7560c201-9246-487c-a13b-6295db04274a.xml",
+  "kind": "spl",
+  "date": "2023-02-15"
+ },
+ "dm-nitrostat": {
+  "title": "Nitrostat (nitroglycerin sublingual tablets), Viatris",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9a52da75-d0af-4237-96c0-0b12adfa8636",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/9a52da75-d0af-4237-96c0-0b12adfa8636.xml",
+  "kind": "spl",
+  "date": "2023-02-15"
+ },
+ "dm-narcan": {
+  "title": "Narcan (naloxone HCl) nasal spray 4 mg, Emergent",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0ebc83d-2892-40de-bc0a-775ce90b30db",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a0ebc83d-2892-40de-bc0a-775ce90b30db.xml",
+  "kind": "spl",
+  "date": "2026-08-17"
+ },
+ "ada-emergencies": {
+  "title": "Medical Emergencies in the Dental Office (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/medical-emergencies-in-the-dental-office",
+  "kind": "html",
+  "date": "undated (checked 2026-10-11)"
+ },
+ "ada-hepatitis": {
+  "title": "Hepatitis Viruses (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/hepatitis-viruses",
+  "kind": "html",
+  "date": "2022-04-01"
+ },
+ "ada-hiv": {
+  "title": "HIV (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/hiv",
+  "kind": "html",
+  "date": "2023-08-29"
+ },
+ "ada-tb": {
+  "title": "Tuberculosis: Overview and Dental Treatment Considerations (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/tuberculosis-overview-and-dental-treatment-conside",
+  "kind": "html",
+  "date": "2023-09-06"
+ },
+ "ada-tobacco": {
+  "title": "Tobacco Use and Cessation (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/tobacco-use-and-cessation",
+  "kind": "html",
+  "date": "2022-11-01"
+ },
+ "ada-meth": {
+  "title": "Methamphetamine (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/methamphetamine",
+  "kind": "html",
+  "date": "2023-07-12"
+ },
+ "ada-cannabis": {
+  "title": "Cannabis: Oral Health Effects (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/cannabis-oral-health-effects",
+  "kind": "html",
+  "date": "2023-10-26"
+ },
+ "ada-xerostomia": {
+  "title": "Xerostomia (Dry Mouth) (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/xerostomia",
+  "kind": "html",
+  "date": "2026-03-04"
+ },
+ "ada-stewardship": {
+  "title": "Antibiotic Stewardship (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/antibiotic-stewardship",
+  "kind": "html",
+  "date": "2026-10-01"
+ },
+ "ada-periodontitis": {
+  "title": "Periodontitis (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/periodontitis",
+  "kind": "html",
+  "date": "2022-06-09"
+ },
+ "ada-oral-systemic": {
+  "title": "Oral-Systemic Health (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/oral-systemic-health",
+  "kind": "html",
+  "date": "2023-09-11"
+ },
+ "ada-cardiac-devices": {
+  "title": "Cardiac Implanted Devices and Electronic Dental Instruments (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/cardiac-implanted-devices-and-electronic-dental-instruments",
+  "kind": "html",
+  "date": "2023-02-20"
+ },
+ "ada-cancer-therapies": {
+  "title": "Cancer Therapies and Dental Considerations (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/cancer-therapies-and-dental-considerations",
+  "kind": "html",
+  "date": "2021-07-14"
+ },
+ "efp-s3-2020": {
+  "title": "Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline",
+  "org": "EFP",
+  "citation": "Sanz M, Herrera D, Kebschull M, et al. J Clin Periodontol 2020;47 Suppl 22:4-60",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7891343/fullTextXML",
+  "kind": "xml",
+  "date": "2020-07"
+ },
+ "efp-s3-stage4-2022": {
+  "title": "Treatment of stage IV periodontitis: the EFP S3 level clinical practice guideline",
+  "org": "EFP",
+  "citation": "Herrera D, Sanz M, Kebschull M, et al. J Clin Periodontol 2022;49 Suppl 24:4-71",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/35688447/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:35688447%20AND%20SRC:MED&format=json&resultType=core",
+  "kind": "html",
+  "date": "2022-06",
+  "note": "Not open access; the quote is from the abstract (PubMed / Europe PMC)."
+ },
+ "wws-herrera-2018": {
+  "title": "Acute periodontal lesions (periodontal abscesses and necrotizing periodontal diseases) and endo-periodontal lesions",
+  "org": "2017 World Workshop (AAP/EFP)",
+  "url": "https://www.umw.edu.pl/sites/default/files/2022-04/Article6.pdf",
+  "kind": "pdf",
+  "date": "2018",
+  "citation": "Herrera D, Retamal-Valdes B, Alonso B, Feres M. J Clin Periodontol 2018;45 Suppl 20:S78-S94 (university mirror)"
+ },
+ "wws-tonetti-2018": {
+  "title": "Staging and grading of periodontitis: framework and proposal of a new classification and case definition",
+  "org": "2017 World Workshop (AAP/EFP)",
+  "url": "https://www.umw.edu.pl/sites/default/files/2022-04/Article7.pdf",
+  "kind": "pdf",
+  "date": "2018",
+  "citation": "Tonetti MS, Greenwell H, Kornman KS. J Clin Periodontol 2018;45 Suppl 20:S149-S161 (university mirror)"
+ },
+ "wws-papapanou-2018": {
+  "title": "Periodontitis: consensus report of workgroup 2 of the 2017 World Workshop",
+  "org": "2017 World Workshop (AAP/EFP)",
+  "url": "https://www.umw.edu.pl/sites/default/files/2022-04/Article8.pdf",
+  "kind": "pdf",
+  "date": "2018",
+  "citation": "Papapanou PN, Sanz M, et al. J Clin Periodontol 2018;45 Suppl 20:S162-S170 (university mirror)"
+ },
+ "wws-murakami-2018": {
+  "title": "Dental plaque-induced gingival conditions",
+  "org": "2017 World Workshop (AAP/EFP)",
+  "url": "https://www.umw.edu.pl/sites/default/files/2022-04/Article15.pdf",
+  "kind": "pdf",
+  "date": "2018",
+  "citation": "Murakami S, Mealey BL, Mariotti A, Chapple ILC. J Periodontol 2018;89 Suppl 1:S17-S27 (university mirror)"
+ },
+ "wws-jepsen-2018": {
+  "title": "Periodontal manifestations of systemic diseases and developmental and acquired conditions: consensus report of workgroup 3",
+  "org": "2017 World Workshop (AAP/EFP)",
+  "url": "https://www.umw.edu.pl/sites/default/files/2022-04/Article16.pdf",
+  "kind": "pdf",
+  "date": "2018",
+  "citation": "Jepsen S, Caton JG, et al. J Periodontol 2018;89 Suppl 1:S237-S248 (university mirror)"
+ },
+ "wws-berglundh-2018": {
+  "title": "Peri-implant diseases and conditions: consensus report of workgroup 4",
+  "org": "2017 World Workshop (AAP/EFP)",
+  "url": "https://www.umw.edu.pl/sites/default/files/2022-04/Article12.pdf",
+  "kind": "pdf",
+  "date": "2018",
+  "citation": "Berglundh T, Armitage G, et al. J Clin Periodontol 2018;45 Suppl 20:S286-S291 (university mirror)"
+ },
+ "fda-ddi-table": {
+  "title": "Drug Development and Drug Interactions: Table of Substrates, Inhibitors and Inducers",
+  "org": "FDA",
+  "url": "https://www.fda.gov/drugs/drug-interactions-labeling/healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems",
+  "kind": "html",
+  "date": "undated (checked 2026-10-11)"
+ },
+ "dm-albuterol": {
+  "title": "Albuterol sulfate inhalation aerosol (metered-dose inhaler)",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=52e209ac-7156-4496-ba5a-42ee59d45deb",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/52e209ac-7156-4496-ba5a-42ee59d45deb.xml",
+  "kind": "spl",
+  "date": "2026-10-01"
+ },
+ "dm-diphenhydramine-inj": {
+  "title": "Diphenhydramine hydrochloride injection",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b6f7426f-157a-43c9-a3d3-9501a65c61c5",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b6f7426f-157a-43c9-a3d3-9501a65c61c5.xml",
+  "kind": "spl",
+  "date": "2026-09-28"
+ },
+ "cdc-stroke": {
+  "title": "Signs and Symptoms of Stroke",
+  "org": "CDC",
+  "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+  "kind": "html",
+  "date": "undated (checked 2026-10-11)"
+ },
+ "cdc-seizure": {
+  "title": "First Aid for Seizures",
+  "org": "CDC",
+  "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+  "kind": "html",
+  "date": "2024-05-15"
+ },
+ "redcross-cpr": {
+  "title": "CPR Steps",
+  "org": "American Red Cross",
+  "url": "https://www.redcross.org/take-a-class/cpr/performing-cpr/cpr-steps",
+  "kind": "html",
+  "date": "undated (checked 2026-10-11)"
+ },
+ "nhlbi-heart-attack": {
+  "title": "Heart Attack: Treatment",
+  "org": "NHLBI (NIH)",
+  "url": "https://www.nhlbi.nih.gov/health/heart-attack/treatment",
+  "kind": "html",
+  "date": "undated (checked 2026-10-11)"
+ },
+ "jdapm-syncope-2026": {
+  "title": "Syncope in dentistry: risk factors, preventive strategies, and management",
+  "org": "Journal of Dental Anesthesia and Pain Medicine (peer-reviewed review)",
+  "citation": "Li JX, Ouanounou A. J Dent Anesth Pain Med 2026;26(1):29-40",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12865304/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12865304/fullTextXML",
+  "kind": "xml",
+  "date": "2026-02"
+ },
+ "errev-dysfunctional-breathing-2016": {
+  "title": "Dysfunctional breathing: a review of the literature and proposal for classification",
+  "org": "European Respiratory Review (ERS; peer-reviewed review)",
+  "citation": "Boulding R, Stacey R, Niven R, Fowler SJ. Eur Respir Rev 2016;25(141):287-294",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9487208/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9487208/fullTextXML",
+  "kind": "xml",
+  "date": "2016-09"
+ },
+ "ijcpd-asthma-2021": {
+  "title": "Dental Management of Pediatric Patients with Bronchial Asthma",
+  "org": "International Journal of Clinical Pediatric Dentistry (peer-reviewed narrative review)",
+  "citation": "Chhabra K, Sood S, Sharma N, et al. Int J Clin Pediatr Dent 2021;14(5):715-718",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8645623/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8645623/fullTextXML",
+  "kind": "xml",
+  "date": "2021-09"
+ },
+ "esc-syncope-2009": {
+  "title": "Guidelines for the diagnosis and management of syncope (version 2009)",
+  "org": "European Society of Cardiology",
+  "citation": "Task Force for the Diagnosis and Management of Syncope of the ESC. Eur Heart J 2009;30(21):2631-2671",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3295536/",
+  "kind": "html",
+  "date": "2009-11"
+ },
+ "nhlbi-asthma-epr3-2007": {
+  "title": "Expert Panel Report 3: Guidelines for the Diagnosis and Management of Asthma (Full Report 2007)",
+  "org": "NHLBI (National Asthma Education and Prevention Program)",
+  "url": "https://www.nhlbi.nih.gov/sites/default/files/media/docs/EPR-3_Asthma_Full_Report_2007.pdf",
+  "kind": "pdf",
+  "date": "2007-08"
+ },
+ "ijd-medcompromised-2022": {
+  "title": "Management of Medically Compromised Prosthodontic Patients",
+  "org": "International Journal of Dentistry (peer-reviewed narrative review)",
+  "citation": "Ghimire P, Suwal P, Basnet BB. Int J Dent 2022;2022:7510578",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8767402/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8767402/fullTextXML",
+  "kind": "xml",
+  "date": "2022-01"
+ },
+ "anesthprog-preop-pulm-2009": {
+  "title": "Preoperative medical evaluation: part 2: pulmonary, endocrine, renal, and miscellaneous considerations",
+  "org": "Anesthesia Progress (peer-reviewed CE review)",
+  "citation": "Becker DE. Anesth Prog 2009;56(4):135-144",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2796383/",
+  "kind": "html",
+  "date": "2009"
+ },
+ "bts-oxygen-2017": {
+  "title": "BTS guideline for oxygen use in adults in healthcare and emergency settings",
+  "org": "British Thoracic Society",
+  "citation": "O'Driscoll BR, Howard LS, Earis J, Mak V. BMJ Open Respir Res 2017;4:e000170",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304/",
+  "kind": "html",
+  "date": "2017-05"
+ },
+ "dm-triazolam": {
+  "title": "Triazolam tablets (Mylan)",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5add318e-11b9-42f8-b052-0d8cebb32fcf",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5add318e-11b9-42f8-b052-0d8cebb32fcf.xml",
+  "kind": "spl",
+  "date": "2026-07-10"
+ },
+ "dm-hydrocodone-apap": {
+  "title": "Hydrocodone bitartrate and acetaminophen tablets (SpecGx)",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d621b526-4d9a-48a9-9a3e-d29d6aea2f31",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d621b526-4d9a-48a9-9a3e-d29d6aea2f31.xml",
+  "kind": "spl",
+  "date": "2026-04-30"
+ },
+ "aapd-n2o-2023": {
+  "title": "Use of Nitrous Oxide for Pediatric Dental Patients (Best Practices)",
+  "org": "AAPD",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_useofnitrous25.pdf",
+  "kind": "pdf",
+  "date": "2023",
+  "citation": "The Reference Manual of Pediatric Dentistry 2025, pp. 415-422 (latest revision 2023)"
+ },
+ "anesthprog-sedation-resp-2011": {
+  "title": "Recognition and management of complications during moderate and deep sedation part 1: respiratory considerations",
+  "org": "Anesthesia Progress (peer-reviewed CE review)",
+  "citation": "Becker DE, Haas DA. Anesth Prog 2011;58(2):82-92",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3198131/",
+  "kind": "html",
+  "date": "2011"
+ },
+ "anesthprog-drugkits-2014": {
+  "title": "Emergency drug kits: pharmacological and technical considerations",
+  "org": "Anesthesia Progress (peer-reviewed CE review)",
+  "citation": "Becker DE. Anesth Prog 2014;61(4):171-179",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4269359/",
+  "kind": "html",
+  "date": "2014"
+ },
+ "dm-fluticasone-hfa": {
+  "title": "Fluticasone propionate HFA inhalation aerosol (authorized generic of Flovent HFA)",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=99249b31-bf0a-464f-8335-845279350dbe",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/99249b31-bf0a-464f-8335-845279350dbe.xml",
+  "kind": "spl",
+  "date": "2023-09-28"
+ },
+ "niddk-cirrhosis-tx": {
+  "title": "Treatment for Cirrhosis",
+  "org": "NIDDK (NIH)",
+  "url": "https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis/treatment",
+  "kind": "html",
+  "date": "2023-06 (last reviewed)"
+ },
+ "jgim-2026-cirrhosis-coag": {
+  "title": "Managing Coagulation Abnormalities, Bleeding, and Thrombosis in Patients with Cirrhosis",
+  "org": "Peer-reviewed review",
+  "citation": "Tripodi A, La Mura V, Piscaglia F, et al. J Gen Intern Med 2026;41(10):2937-2946",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13421529/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13421529/fullTextXML",
+  "kind": "xml",
+  "date": "2026-05-07"
+ },
+ "sdj-2024-renal-dental": {
+  "title": "Dental management of patients with renal diseases or undergoing renal transplant",
+  "org": "Peer-reviewed narrative review",
+  "citation": "Albagieh H, Alosimi A, Aldhuhayan A, et al. Saudi Dent J 2024;36(2):270-276",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10897630/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10897630/fullTextXML",
+  "kind": "xml",
+  "date": "2024-01-09"
+ },
+ "dm-cyklokapron": {
+  "title": "Cyklokapron (tranexamic acid) injection",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=6e89a7d9-4da4-42aa-b7f8-c602c24eefe5",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/6e89a7d9-4da4-42aa-b7f8-c602c24eefe5.xml",
+  "kind": "spl",
+  "date": "2025-09-03"
+ },
+ "odis-2026-platelets-sr": {
+  "title": "Platelet Levels Associated With Bleeding Risk for Dental Interventions: A Systematic Review",
+  "org": "Peer-reviewed systematic review",
+  "citation": "Lim GXD, Al Sarraf F, Cho H, Kumar N. Oral Dis 2026;32(6):1506-1517",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13457668/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13457668/fullTextXML",
+  "kind": "xml",
+  "date": "2026-01-29"
+ },
+ "niddk-hemodialysis": {
+  "title": "Hemodialysis",
+  "org": "NIDDK (NIH)",
+  "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis",
+  "kind": "html",
+  "date": "2018-01 (last reviewed)"
+ },
+ "haem-2025-dental-sr": {
+  "title": "Dental Management for People With Congenital Haemophilia: A Systematic Review of the Existing Dental Recommendations",
+  "org": "Peer-reviewed systematic review",
+  "citation": "Kumar M, Badagabettu S, Pai KM, et al. Haemophilia 2025;31(5):830-839",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12462548/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12462548/fullTextXML",
+  "kind": "xml",
+  "date": "2025-08-21"
+ },
+ "wfh-hemophilia-2020": {
+  "title": "WFH Guidelines for the Management of Hemophilia, 3rd edition",
+  "org": "World Federation of Hemophilia",
+  "citation": "Srivastava A, Santagostino E, Dougall A, et al. Haemophilia 2020;26(Suppl 6):1-158. doi:10.1111/hae.14046",
+  "url": "https://www1.wfh.org/publications/files/pdf-1863.pdf",
+  "kind": "pdf",
+  "date": "2020-08"
+ },
+ "dm-ddavp-inj": {
+  "title": "DDAVP (desmopressin acetate) injection",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=651f6fee-a2c7-431b-8d5d-58b156c72244",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/651f6fee-a2c7-431b-8d5d-58b156c72244.xml",
+  "kind": "spl",
+  "date": "2022-09-28"
+ },
+ "nkf-hd-access": {
+  "title": "Hemodialysis Access",
+  "org": "National Kidney Foundation",
+  "url": "https://www.kidney.org/kidney-topics/hemodialysis-access",
+  "kind": "html",
+  "date": "2026-08-20"
+ },
+ "ash-vwd-2021": {
+  "title": "ASH ISTH NHF WFH 2021 guidelines on the management of von Willebrand disease",
+  "org": "ASH / ISTH / NHF / WFH",
+  "citation": "Connell NT, Flood VH, Brignardello-Petersen R, et al. Blood Adv 2021;5(1):301-325",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7805326/",
+  "kind": "html",
+  "date": "2021-01-12"
+ },
+ "chr-2026-cirrhosis-pain": {
+  "title": "Navigating Chronic Pain in Patients with Cirrhosis: Unique Analgesic Considerations and Non-Pharmacologic Options",
+  "org": "Peer-reviewed review",
+  "citation": "Deng LX, Rubin JB. Curr Hepatol Rep 2026;25(1):15",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13135597/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13135597/fullTextXML",
+  "kind": "xml",
+  "date": "2026-05-02"
+ },
+ "niddk-ckd-managing": {
+  "title": "Managing Chronic Kidney Disease",
+  "org": "NIDDK (NIH)",
+  "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/managing",
+  "kind": "html",
+  "date": "2016-10 (last reviewed)"
+ },
+ "hepatmon-2014-analgesics": {
+  "title": "The therapeutic use of analgesics in patients with liver cirrhosis: a literature review and evidence-based recommendations",
+  "org": "Peer-reviewed literature review",
+  "citation": "Imani F, Motavaf M, Safari S, Alavian SM. Hepat Mon 2014;14(10):e23539",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4250965/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4250965/fullTextXML",
+  "kind": "xml",
+  "date": "2014-10-11"
+ },
+ "jcm-2026-ckd-oral": {
+  "title": "The Impact of Chronic Kidney Disease on Oral Health: A Narrative Review",
+  "org": "Peer-reviewed narrative review",
+  "citation": "Kes PM, Krndelj A, Juric S, et al. J Clin Med 2026;15(13):4940",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361670/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13361670/fullTextXML",
+  "kind": "xml",
+  "date": "2026-06-25"
+ },
+ "dm-tylenol-es": {
+  "title": "Tylenol Extra Strength (acetaminophen 500 mg) tablets, OTC Drug Facts label",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/103d109d-f520-409c-8da2-eb6b0fbec891.xml",
+  "kind": "spl",
+  "date": "2026-07-22"
+ },
+ "nhlbi-bleeding-tx": {
+  "title": "Bleeding Disorders: Treatment",
+  "org": "NHLBI (NIH)",
+  "url": "https://www.nhlbi.nih.gov/health/bleeding-disorders/treatment",
+  "kind": "html",
+  "date": "2023-08-07"
+ },
+ "kdigo-ckd-2024": {
+  "title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+  "org": "KDIGO (Kidney Disease: Improving Global Outcomes)",
+  "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+  "kind": "pdf",
+  "date": "2024-04",
+  "citation": "KDIGO CKD Work Group. Kidney Int 2024;105(4S):S117-S314"
+ },
+ "ijcpd-scd-2015": {
+  "title": "Oral and Dental Considerations in Management of Sickle Cell Anemia",
+  "org": "International Journal of Clinical Pediatric Dentistry (case report with review)",
+  "citation": "Acharya S. Int J Clin Pediatr Dent 2015;8(2):141-144",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4562049/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4562049/fullTextXML",
+  "kind": "xml",
+  "date": "2015-05"
+ },
+ "nhlbi-scd-symptoms-2024": {
+  "title": "Sickle Cell Disease: Symptoms",
+  "org": "NHLBI",
+  "url": "https://www.nhlbi.nih.gov/health/sickle-cell-disease/symptoms",
+  "kind": "html",
+  "date": "2024-08-20"
+ },
+ "dm-neoral": {
+  "title": "Neoral (cyclosporine) capsules and oral solution, Novartis",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=94461af3-11f1-4670-95d4-2965b9538ae3",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/94461af3-11f1-4670-95d4-2965b9538ae3.xml",
+  "kind": "spl",
+  "date": "2026-08-10"
+ },
+ "jta-jes-thyroidstorm-2016": {
+  "title": "2016 Guidelines for the management of thyroid storm from The Japan Thyroid Association and Japan Endocrine Society (First edition)",
+  "org": "Japan Thyroid Association and Japan Endocrine Society",
+  "url": "https://www.jstage.jst.go.jp/article/endocrj/63/12/63_EJ16-0336/_article",
+  "fetch": "https://www.jstage.jst.go.jp/article/endocrj/63/12/63_EJ16-0336/_pdf",
+  "kind": "pdf",
+  "date": "2016-12",
+  "citation": "Satoh T, Isozaki O, Suzuki A, et al. Endocr J 2016;63(12):1025-1064"
+ },
+ "dm-prograf": {
+  "title": "Prograf (tacrolimus) capsules, injection and granules, Astellas",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=7f667de1-9dfa-4bd6-8ba0-15ee2d78873b",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/7f667de1-9dfa-4bd6-8ba0-15ee2d78873b.xml",
+  "kind": "spl",
+  "date": "2023-08-25"
+ },
+ "anemia-scd-dental-2021": {
+  "title": "Orofacial Manifestation and Dental Management of Sickle Cell Disease: A Scoping Review",
+  "org": "Anemia (peer-reviewed scoping review)",
+  "citation": "Kakkar M, Holderle K, Sheth M, Arany S, Schiff L, Planerova A. Anemia 2021;2021:5556708",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8556080/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8556080/fullTextXML",
+  "kind": "xml",
+  "date": "2021-10-22"
+ },
+ "aapd-abx-2022": {
+  "title": "Antibiotic Prophylaxis for Dental Patients at Risk for Infection (Best Practices)",
+  "org": "AAPD",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_prophylaxis.pdf",
+  "kind": "pdf",
+  "date": "2022",
+  "citation": "The Reference Manual of Pediatric Dentistry 2025, pp. 564-570 (latest revision 2022)"
+ },
+ "nhlbi-scd-living-2024": {
+  "title": "Sickle Cell Disease: Living With Sickle Cell Disease",
+  "org": "NHLBI",
+  "url": "https://www.nhlbi.nih.gov/health/sickle-cell-disease/living-with",
+  "kind": "html",
+  "date": "2024-08-22"
+ },
+ "bor-scd-2024": {
+  "title": "Validating evidence for the knowledge, management and involvement of dentists in a dental approach to sickle-cell disease",
+  "org": "Brazilian Oral Research (peer-reviewed instrument validation study)",
+  "citation": "Ancillotti LHDSF, Abreu MHNG, Marinho AMCL, Santos MPAD. Braz Oral Res 2024;38:e026",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11376614/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11376614/fullTextXML",
+  "kind": "xml",
+  "date": "2024-04-05"
+ },
+ "dm-synthroid": {
+  "title": "Synthroid (levothyroxine sodium) tablets, AbbVie",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1e11ad30-1041-4520-10b0-8f9d30d30fcc",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1e11ad30-1041-4520-10b0-8f9d30d30fcc.xml",
+  "kind": "spl",
+  "date": "2024-02-20"
+ },
+ "cdc-opioids-2022": {
+  "title": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain - United States, 2022",
+  "org": "CDC",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639433/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9639433/fullTextXML",
+  "kind": "xml",
+  "date": "2022-11-04",
+  "citation": "Dowell D, Ragan KR, Jones CM, Baldwin GT, Chou R. MMWR Recomm Rep 2022;71(No. RR-3):1-95. PMC9639433"
+ },
+ "niddk-hyperthyroid-2021": {
+  "title": "Hyperthyroidism (Overactive Thyroid)",
+  "org": "NIDDK",
+  "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hyperthyroidism",
+  "kind": "html",
+  "date": "2021-08"
+ },
+ "es-pai-2016": {
+  "title": "Diagnosis and Treatment of Primary Adrenal Insufficiency: An Endocrine Society Clinical Practice Guideline",
+  "org": "Endocrine Society",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4880116/",
+  "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4880116/",
+  "kind": "html",
+  "date": "2016-02",
+  "citation": "Bornstein SR, Allolio B, Arlt W, et al. J Clin Endocrinol Metab 2016;101(2):364-389"
+ },
+ "aapd-immunosupp-2022": {
+  "title": "Dental Management of Pediatric Patients Receiving Immunosuppressive Therapy and/or Head and Neck Radiation (Best Practices)",
+  "org": "AAPD",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_chemo.pdf",
+  "kind": "pdf",
+  "date": "2022",
+  "citation": "The Reference Manual of Pediatric Dentistry 2025, pp. 571-579 (latest revision 2022)"
+ },
+ "niddk-hypothyroid-2021": {
+  "title": "Hypothyroidism (Underactive Thyroid)",
+  "org": "NIDDK",
+  "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hypothyroidism",
+  "kind": "html",
+  "date": "2021-03"
+ },
+ "ata-hypothyroid-2014": {
+  "title": "Guidelines for the Treatment of Hypothyroidism: Prepared by the American Thyroid Association Task Force on Thyroid Hormone Replacement",
+  "org": "American Thyroid Association",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4267409/",
+  "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4267409/",
+  "kind": "html",
+  "date": "2014-12",
+  "citation": "Jonklaas J, Bianco AC, Bauer AJ, et al. Thyroid 2014;24(12):1670-1751"
+ },
+ "nhlbi-scd-treatment-2024": {
+  "title": "Sickle Cell Disease: Treatment",
+  "org": "NHLBI",
+  "url": "https://www.nhlbi.nih.gov/health/sickle-cell-disease/treatment",
+  "kind": "html",
+  "date": "2024-09-30"
+ },
+ "ese-es-giai-2024": {
+  "title": "European Society of Endocrinology and Endocrine Society Joint Clinical Guideline: Diagnosis and Therapy of Glucocorticoid-induced Adrenal Insufficiency",
+  "org": "European Society of Endocrinology and Endocrine Society",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11180513/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11180513/fullTextXML",
+  "kind": "xml",
+  "date": "2024-06-01",
+  "citation": "Beuschlein F, Else T, Bancos I, et al. J Clin Endocrinol Metab 2024;109(7):1657-1683"
+ },
+ "dm-apap-codeine": {
+  "title": "Acetaminophen and codeine phosphate tablets (CIII), SpecGx",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=eadc80fa-13c3-471a-a22f-6fe7e1ab290f",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/eadc80fa-13c3-471a-a22f-6fe7e1ab290f.xml",
+  "kind": "spl",
+  "date": "2026-06-12"
+ },
+ "dm-methadone": {
+  "title": "Methadone hydrochloride tablets (CII), SpecGx",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=eddf7077-02fb-4771-9823-31984f4ff2bb",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/eddf7077-02fb-4771-9823-31984f4ff2bb.xml",
+  "kind": "spl",
+  "date": "2026-04-27"
+ },
+ "ada-oral-analgesics": {
+  "title": "Oral Analgesics for Acute Dental Pain (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/oral-analgesics-for-acute-dental-pain",
+  "kind": "html",
+  "date": "2024-02-02"
+ },
+ "ada-sud-guide": {
+  "title": "Helping Dental Professionals Identify and Support Patients with Substance Use",
+  "org": "ADA",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/practice/health-and-wellness/helping_dental_professionals_identify_and_sup.pdf",
+  "kind": "pdf",
+  "date": "2023-08-25"
+ },
+ "dm-tramadol": {
+  "title": "Tramadol hydrochloride tablets (CIV), Teva",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=561f00e5-f69c-4369-ae4d-5eff86c4499f",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/561f00e5-f69c-4369-ae4d-5eff86c4499f.xml",
+  "kind": "spl",
+  "date": "2025-12-31"
+ },
+ "cdc-overdose-response": {
+  "title": "What to Do If You Think Someone Is Overdosing",
+  "org": "CDC",
+  "url": "https://www.cdc.gov/stop-overdose/response/index.html",
+  "kind": "html",
+  "date": "2024-04-02"
+ },
+ "dm-vivitrol": {
+  "title": "Vivitrol (naltrexone for extended-release injectable suspension), Alkermes",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=cd11c435-b0f0-4bb9-ae78-60f101f3703f",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/cd11c435-b0f0-4bb9-ae78-60f101f3703f.xml",
+  "kind": "spl",
+  "date": "2026-05-31"
+ },
+ "dm-naltrexone": {
+  "title": "Naltrexone hydrochloride tablets, SpecGx",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=06ff2d5a-e62b-4fa4-bbdb-01938535bc65",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/06ff2d5a-e62b-4fa4-bbdb-01938535bc65.xml",
+  "kind": "spl",
+  "date": "2026-09-04"
+ },
+ "dm-suboxone": {
+  "title": "Suboxone (buprenorphine and naloxone) sublingual film (CIII), Indivior",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8a5edcf9-828c-4f97-b671-268ab13a8ecd",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8a5edcf9-828c-4f97-b671-268ab13a8ecd.xml",
+  "kind": "spl",
+  "date": "2025-12-22"
+ },
+ "cancers-orn-extraction-2021": {
+  "title": "Osteoradionecrosis of the Jaws Due to Teeth Extractions during and after Radiotherapy: A Systematic Review",
+  "org": "Peer-reviewed systematic review",
+  "citation": "Lajolo C, Rupe C, Gioco G, et al. Cancers (Basel) 2021;13(22):5798",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8616343/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8616343/fullTextXML",
+  "kind": "xml",
+  "date": "2021-11"
+ },
+ "jcp-prognosis-systems-2022": {
+  "title": "Comparison of the efficacy of periodontal prognostic systems in predicting tooth loss",
+  "org": "Peer-reviewed cohort study",
+  "citation": "Saydzai S, Buontempo Z, Patel P, et al. J Clin Periodontol 2022;49(8):740-748",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9543611/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9543611/fullTextXML",
+  "kind": "xml",
+  "date": "2022-08"
+ },
+ "ijrobp-orn-consensus-2025": {
+  "title": "International Expert-Based Consensus Definition, Classification Criteria, and Minimum Data Elements for Osteoradionecrosis of the Jaw: An Interdisciplinary Modified Delphi Study",
+  "org": "Peer-reviewed international consensus (Delphi)",
+  "citation": "Moreno AC, Watson EE, Humbert-Vidan L, et al. Int J Radiat Oncol Biol Phys 2025;122(2):341-354",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12303726/",
+  "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12303726/",
+  "kind": "html",
+  "date": "2025-06"
+ },
+ "bdj-hnc-primarycare-2022": {
+  "title": "The role of primary dental care practitioners in the long-term management of patients treated for head and neck cancer",
+  "org": "Peer-reviewed review (UK consultants in restorative dentistry)",
+  "citation": "Kalsi H, McCaul LK, Rodriguez JM. Br Dent J 2022;233(9):765-768",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9650164/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9650164/fullTextXML",
+  "kind": "xml",
+  "date": "2022-11"
+ },
+ "jcp-prognosis-model-2018": {
+  "title": "Introduction of a prediction model to assigning periodontal prognosis based on survival time",
+  "org": "Peer-reviewed multicenter study",
+  "citation": "Martinez-Canut P, Alcaraz J, Alcaraz J Jr, et al. J Clin Periodontol 2018;45(1):46-55",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5767737/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5767737/fullTextXML",
+  "kind": "xml",
+  "date": "2018-01"
+ },
+ "cloi-toothloss-tool-2022": {
+  "title": "Development of a prognostic tool: based on risk factors for tooth loss after active periodontal therapy",
+  "org": "Peer-reviewed cohort study",
+  "citation": "Rahim-Wostefeld S, Kronsteiner D, ElSayed S, et al. Clin Oral Investig 2022;26(1):813-822",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8791882/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8791882/fullTextXML",
+  "kind": "xml",
+  "date": "2022-01"
+ },
+ "bmcoh-rt-oral-2026": {
+  "title": "Radiation-induced oral side effects in head and neck cancer: a scoping review and interdisciplinary recommendations",
+  "org": "Peer-reviewed scoping review",
+  "citation": "Gerlach T, Brunello G, Tenbrink C, et al. BMC Oral Health 2026;26(1):617",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13064208/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13064208/fullTextXML",
+  "kind": "xml",
+  "date": "2026-03"
+ },
+ "jcp-prognosis-approach-2018": {
+  "title": "A comprehensive approach to assigning periodontal prognosis",
+  "org": "Peer-reviewed case series",
+  "citation": "Martinez-Canut P, Llobell A. J Clin Periodontol 2018;45(4):431-439",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5900888/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5900888/fullTextXML",
+  "kind": "xml",
+  "date": "2018-04"
+ },
+ "dm-arestin": {
+  "title": "ARESTIN (minocycline hydrochloride) microspheres, 1 mg",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8515df41-1936-4f3b-86ba-d2bb2a8441fb",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8515df41-1936-4f3b-86ba-d2bb2a8441fb.xml",
+  "kind": "spl",
+  "date": "2024-05-31"
+ },
+ "dm-periochip": {
+  "title": "PerioChip (chlorhexidine gluconate) 2.5 mg",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c40ab6ac-8987-42d2-a95b-95fbfd3b0162",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/c40ab6ac-8987-42d2-a95b-95fbfd3b0162.xml",
+  "kind": "spl",
+  "date": "2010-03-05"
+ },
+ "ada-fda-radiographs-2012": {
+  "title": "Dental Radiographic Examinations: Recommendations for Patient Selection and Limiting Radiation Exposure",
+  "org": "ADA Council on Scientific Affairs and FDA",
+  "url": "https://www.fda.gov/media/84818/download",
+  "kind": "pdf",
+  "date": "2012"
+ },
+ "jcp-imaging-accuracy-2025": {
+  "title": "Accuracy of ionizing-radiation-based and non-ionizing imaging assessments for the diagnosis of periodontitis: systematic review and meta-analysis",
+  "org": "Peer-reviewed systematic review",
+  "citation": "Discepoli N, De Rubertis I, Wasielewski C, Troiano G, Carra MC. J Clin Periodontol 2025;52 Suppl 29:74-124",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12286653/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12286653/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "npj-calculus-2024": {
+  "title": "Recent advances in the pathogenesis and prevention strategies of dental calculus",
+  "org": "Peer-reviewed review",
+  "citation": "Wei Y, Dang GP, Ren ZY, et al. NPJ Biofilms Microbiomes 2024;10:56",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11246453/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11246453/fullTextXML",
+  "kind": "xml",
+  "date": "2024-07"
+ },
+ "openstax-pharm-2-2": {
+  "title": "Pharmacology (OpenStax), section 2.2 Pharmacokinetics and Pharmacodynamics",
+  "org": "OpenStax, Rice University (open textbook, CC BY-NC-SA 4.0)",
+  "url": "https://openstax.org/books/pharmacology/pages/2-2-pharmacokinetics-and-pharmacodynamics",
+  "kind": "html",
+  "date": "2024"
+ },
+ "aae-diagnosis-2013": {
+  "title": "Endodontic Diagnosis: ENDODONTICS: Colleagues for Excellence",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/newsletter/endodontic-diagnosis/",
+  "fetch": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2023/12/Fall2013-EndoDiagnosis.pdf",
+  "kind": "pdf",
+  "date": "2013"
+ },
+ "endo-pulp-tests-2010": {
+  "title": "Dental Pulp Testing: A Review",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Chen E, Abbott PV. Int J Dent 2009;2009:365785",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2837315/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2837315/fullTextXML",
+  "kind": "xml",
+  "date": "2009"
+ },
+ "aae-antibiotics-2017": {
+  "title": "AAE Guidance on the Use of Systemic Antibiotics in Endodontics",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2017/06/aae_systemic-antibiotics.pdf",
+  "kind": "pdf",
+  "date": "2017"
+ },
+ "endo-cracked-tooth-2012": {
+  "title": "Diagnosis of cracked tooth syndrome",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3467890/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3467890/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "endo-vrf-2022": {
+  "title": "Vertical Root Fracture in Non-Endodontically and Endodontically Treated Teeth: Current Understanding and Future Challenge",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8707645/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8707645/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "aae-cracks-2022": {
+  "title": "Cracked Teeth and Vertical Root Fractures: A New Look at a Growing Problem",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2022/12/ecfe-2022-edition-FINAL.pdf",
+  "kind": "pdf",
+  "date": "2022"
+ },
+ "endo-nonodontogenic-2013": {
+  "title": "Diagnostic challenges of nonodontogenic toothache",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3569403/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3569403/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "endo-odontogenic-sinusitis-2022": {
+  "title": "Odontogenic sinusitis: A state-of-the-art review",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9126162/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9126162/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "aae-vpt-2021": {
+  "title": "AAE Position Statement on Vital Pulp Therapy",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/wp-content/uploads/2021/05/VitalPulpTherapyPositionStatement_v2.pdf",
+  "kind": "pdf",
+  "date": "2021"
+ },
+ "aae-glossary-2020": {
+  "title": "Glossary of Endodontic Terms, Tenth Edition",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/clinical-resources/glossary-endodontic-terms/",
+  "fetch": "https://www.aae.org/specialty/?wpdmdl=11847",
+  "kind": "pdf",
+  "date": "2020"
+ },
+ "endo-phenotype-anatomy-2021": {
+  "title": "A novel system for classifying tooth root phenotypes",
+  "org": "Peer-reviewed anatomy study (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8570528/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8570528/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "endo-mandibular-incisors-2022": {
+  "title": "Root canal anatomy of human permanent mandibular incisors and mandibular canines: A systematic review",
+  "org": "Peer-reviewed systematic review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9274686/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9274686/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "endo-premolar-anatomy-2024": {
+  "title": "Systematic review and meta-analysis of root morphology and canal configuration of permanent premolars using cone-beam computed tomography",
+  "org": "Peer-reviewed systematic review and meta-analysis (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11149329/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11149329/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "endo-mandibular-premolars-2013": {
+  "title": "Root Anatomy and Root Canal Configuration of Human Permanent Mandibular Premolars: A Systematic Review",
+  "org": "Peer-reviewed systematic review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3881342/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3881342/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "endo-maxillary-first-molar-2022": {
+  "title": "Evaluation of Root Anatomy and Canal Configuration of Human Permanent Maxillary First Molar Using Cone-Beam Computed Tomography: A Systematic Review",
+  "org": "Peer-reviewed systematic review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9408299/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9408299/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "endo-maxillary-molar-mb2-2018": {
+  "title": "Locating the second mesiobuccal canal in maxillary molars: challenges and solutions",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6159800/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6159800/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "endo-mandibular-first-molar-2023": {
+  "title": "Root and canal anatomy of mandibular first molars using micro-computed tomography: a systematic review",
+  "org": "Peer-reviewed systematic review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10228077/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10228077/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "endo-mandibular-second-molar-2022": {
+  "title": "Root anatomy and canal configuration of human permanent mandibular second molar: A systematic review",
+  "org": "Peer-reviewed systematic review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8896125/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8896125/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "endo-working-length-2016": {
+  "title": "Determination of Working Length of Root Canal",
+  "org": "Peer-reviewed clinical study (open access, Europe PMC)",
+  "citation": "Sharma MC, Arora V. Med J Armed Forces India. 2010;66(3):231-234.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4921252/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4921252/fullTextXML",
+  "kind": "xml",
+  "date": "2010"
+ },
+ "endo-imaging-2025": {
+  "title": "The role of imaging in endodontics",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991906/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991906/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-irrigation-2024": {
+  "title": "Expert consensus on irrigation and intracanal medication in root canal therapy",
+  "org": "Peer-reviewed expert consensus (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10907616/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10907616/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "endo-obturation-2014": {
+  "title": "Ability of New Obturation Materials to Improve the Seal of the Root Canal System: A Review",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3939610/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3939610/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "endo-resorption-2022": {
+  "title": "Present status and future directions: Root resorption",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9790676/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9790676/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "iadt-fractures-2020": {
+  "title": "IADT Guidelines: Fractures and Luxations of Permanent Teeth",
+  "org": "International Association of Dental Traumatology; endorsed by the American Academy of Pediatric Dentistry",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/e_iadt-fractures.pdf",
+  "kind": "pdf",
+  "date": "2020"
+ },
+ "iadt-avulsion-2020": {
+  "title": "IADT Guidelines: Avulsion of Permanent Teeth",
+  "org": "International Association of Dental Traumatology; endorsed by the American Academy of Pediatric Dentistry",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/e_iadt-avulsion.pdf",
+  "kind": "pdf",
+  "date": "2020"
+ },
+ "aae-retreatment-2019": {
+  "title": "Treatment Standards: Standards in Endodontic Retreatment",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2019/11/TreatmentStandards_2019.pdf",
+  "kind": "pdf",
+  "date": "2019"
+ },
+ "aae-treatment-standards-summary-2019": {
+  "title": "Executive Summary: Treatment Standards",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2019/11/TreatmentStandards_ExecutiveSummary_v1.pdf",
+  "kind": "pdf",
+  "date": "2019",
+  "blocked": "aae.org refuses scripts (HTTP 403); save the PDF from a browser as .local.pdf"
+ },
+ "endo-outcomes-cos-2025": {
+  "title": "COS-ENDO: Elevating Evidence-Based Endodontics Through Standardized Outcomes",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/cos-endo-elevating-evidence-based-endodontics-through-standardized-outcomes/",
+  "kind": "html",
+  "date": "2025"
+ },
+ "aae-competency-2017": {
+  "title": "Endodontic Competency White Paper",
+  "org": "American Association of Endodontists",
+  "url": "https://www.aae.org/specialty/wp-content/uploads/sites/2/2017/09/EndodonticCompetency_WhitePaper_v2.pdf",
+  "kind": "pdf",
+  "date": "2017"
+ },
+ "endo-restoration-2013": {
+  "title": "Impact of the quality of coronal restoration versus the quality of root canal fillings on success of root canal treatment: a systematic review and meta-analysis",
+  "org": "Peer-reviewed systematic review (open access, Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3815527/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3815527/fullTextXML",
+  "kind": "xml",
+  "date": "2011",
+  "citation": "Gillen BM, et al. J Endod 2011 (doi 10.1016/j.joen.2011.04.002); the PMC copy is the author manuscript"
+ },
+ "aap-mucogingival-2018": {
+  "title": "Mucogingival conditions in the natural dentition: Narrative review, case definitions, and diagnostic considerations",
+  "org": "American Academy of Periodontology (2017 World Workshop report)",
+  "url": "https://aap.onlinelibrary.wiley.com/doi/full/10.1002/JPER.16-0671",
+  "kind": "html",
+  "date": "2018"
+ },
+ "cal-indirect-2022": {
+  "title": "Clinical attachment loss: estimation by direct and indirect methods",
+  "org": "Peer-reviewed observational study",
+  "citation": "Barbosa VL, Angst PDM, Finger Stadler A, Oppermann RV, Gomes SC. Int Dent J. 2016;66(3):144-149. doi:10.1111/idj.12218",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9376648/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9376648/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ },
+ "efp-peri-implant-s3-2023": {
+  "title": "Prevention and treatment of peri-implant diseases—The EFP S3 level clinical practice guideline",
+  "org": "European Federation of Periodontology",
+  "citation": "Herrera D, Berglundh T, Schwarz F, et al. J Clin Periodontol. 2023;50(Suppl 26):4-76. doi:10.1111/jcpe.13823",
+  "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcpe.13823",
+  "kind": "html",
+  "date": "2023"
+ },
+ "europepmc-periodontal-diagnosis-2025": {
+  "title": "Consensus Report of the 20th European Workshop on Periodontology: Contemporary and Emerging Technologies in Periodontal Diagnosis",
+  "org": "20th European Workshop on Periodontology (consensus report)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12286652/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12286652/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "manual-probing-2022": {
+  "title": "Reproducibility of Manual Periodontal Probing Following a Comprehensive Standardization and Calibration Training Program",
+  "org": "Peer-reviewed clinical methods study",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9552317/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9552317/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "local-anesthesia-review": {
+  "title": "Local Anaesthesia in Dentistry: A Review",
+  "org": "Open-access review (Europe PMC)",
+  "citation": "Decloux D, Ouanounou A. Int Dent J. 2021;71(2):87-95. doi:10.1111/idj.12615",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9275172/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9275172/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "topical-anesthetics-review": {
+  "title": "The efficiency of topical anesthetics as antimicrobial agents: A review of use in dentistry",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115368/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6115368/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "ianb-review": {
+  "title": "A basic review on the inferior alveolar nerve block techniques",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173572/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4173572/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "mandibular-block-review": {
+  "title": "Neural Blockade Anaesthesia of the Mandibular Nerve and Its Terminal Branches: Rationale for Different Anaesthetic Techniques Including Their Advantages and Disadvantages",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3119427/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3119427/fullTextXML",
+  "kind": "xml",
+  "date": "2011"
+ },
+ "local-anesthesia-techniques": {
+  "title": "Local Anesthesia Part 2: Technical Considerations",
+  "org": "Open-access review (Europe PMC)",
+  "citation": "Reed KL, Malamed SF, Fonner AM. Anesth Prog. 2012;59(3):127-137.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3468291/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3468291/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "regional-anesthesia-review": {
+  "title": "Regional anesthesia for maxillofacial surgery in developing countries",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5564189/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5564189/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "local-anesthesia-advances": {
+  "title": "Advances in dental local anesthesia techniques and devices: An update",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3800379/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3800379/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "alternative-dental-anesthesia": {
+  "title": "Alternative practices of achieving anaesthesia for dental procedures: a review",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932994/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5932994/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "intravascular-dental": {
+  "title": "Accidental Intravascular Local Anesthetic Injection of the Facial Artery",
+  "org": "Open-access case report (Europe PMC)",
+  "citation": "Garcia-Blanco M, Scanlan S. Anesth Prog. 2021;68(1):29-32.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8033576/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8033576/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "facial-palsy-dental": {
+  "title": "Transient facial nerve palsy following dental local anaesthesia",
+  "org": "Open-access case report (Europe PMC)",
+  "citation": "Jenyon T, Panthagani J, Green D. BMJ Case Rep. 2020;13(9):e234753. doi:10.1136/bcr-2020-234753",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7478029/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7478029/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "dm-oraverse": {
+  "title": "OraVerse (phentolamine mesylate) injection, solution for submucosal use",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=38be9414-87c4-4a8a-9f17-99be0d0a33fa",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/38be9414-87c4-4a8a-9f17-99be0d0a33fa.xml",
+  "kind": "spl",
+  "date": "2008-05-23"
+ },
+ "ada-sedation-2025": {
+  "title": "Guidelines for the Use of Sedation and General Anesthesia by Dentists",
+  "org": "American Dental Association",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/library/oral-health-topics/ada_sedation_use_guidelines.pdf?hash=12AD34F236D560A8417855F10DFF4FF5&rev=b08b8eb5e859419383ec19fa99248db3",
+  "fetch": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/library/oral-health-topics/ada_sedation_use_guidelines.pdf?hash=12AD34F236D560A8417855F10DFF4FF5&rev=b08b8eb5e859419383ec19fa99248db3",
+  "kind": "pdf",
+  "date": "2025-10",
+  "citation": "Adopted by the ADA House of Delegates, October 2025"
+ },
+ "endo-shaping-bdj-2025": {
+  "title": "Non-surgical endodontics: contemporary biomechanical preparation of the root canal system",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Tomson et al. Br Dent J 2025;238:478-486. doi:10.1038/s41415-025-8599-1",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991911/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991911/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-outcomes-bdj-2025": {
+  "title": "Success and failure of endodontic treatment: predictability, complications, challenges and maintenance",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Mehta et al. Br Dent J 2025;238:527-535. doi:10.1038/s41415-025-8453-5",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991907/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991907/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-ese-s3-bdj-2025": {
+  "title": "Endodontic S3-level clinical practice guidelines: the European Society of Endodontology process and recommendations",
+  "org": "European Society of Endodontology authors (peer-reviewed summary of the ESE S3 guideline, open access)",
+  "citation": "Duncan et al. Br Dent J 2025;238:580-586. doi:10.1038/s41415-025-8335-x",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991915/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991915/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-vpt-bdj-2025": {
+  "title": "Vital pulp therapies in permanent teeth: what, when, where, who, why and how?",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Colloc et al. Br Dent J 2025;238:458-468. doi:10.1038/s41415-025-8560-3",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991904/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991904/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-vs-implant-bdj-2025": {
+  "title": "Endodontic and dental implant treatment: key considerations and comparisons",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Bhuva et al. Br Dent J 2025;238:779-791. doi:10.1038/s41415-025-8337-8",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12101971/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12101971/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-restoration-bdj-2025": {
+  "title": "Principles guiding the restoration of the root-filled tooth",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Patel et al. Br Dent J 2025;238:508-516. doi:10.1038/s41415-025-8401-4",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991908/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991908/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "endo-trauma-bdj-2025": {
+  "title": "Endodontic implications of dental trauma: useful tips for primary dental care",
+  "org": "Peer-reviewed review (open access, Europe PMC)",
+  "citation": "Gartshore et al. Br Dent J 2025;238:545-550. doi:10.1038/s41415-025-8501-1",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991905/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991905/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "appukuttan-2016": {
+  "title": "Strategies to manage patients with dental anxiety and dental phobia: literature review",
+  "org": "Open-access review (Europe PMC)",
+  "citation": "Appukuttan DP. Clin Cosmet Investig Dent. 2016;8:35-50. doi:10.2147/CCIDE.S63626",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4790493/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4790493/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ },
+ "cdc-dental-ic-2003": {
+  "title": "Guidelines for Infection Control in Dental Health-Care Settings, 2003",
+  "org": "CDC",
+  "citation": "Kohn WG et al. MMWR Recomm Rep 2003;52(RR-17):1-61",
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5217a1.htm",
+  "kind": "html",
+  "date": "2003-12-19"
+ },
+ "cdc-dental-summary-2016": {
+  "title": "Summary of Infection Prevention Practices in Dental Settings: Basic Expectations for Safe Care",
+  "org": "CDC",
+  "citation": "CDC, Division of Oral Health, October 2016; a summary of the 2003 guidelines",
+  "url": "https://www.cdc.gov/dental-infection-control/media/pdfs/2024/07/safe-care2.pdf",
+  "kind": "pdf",
+  "date": "2016-10",
+  "note": "cdc.gov refuses curl and Node fetch for this PDF; a browser download works (Playwright: context.request.get(url) after opening https://www.cdc.gov/dental-infection-control/hcp/summary/index.html). Save it as .cache/boards-sources/cdc-dental-summary-2016.local.pdf."
+ },
+ "cdc-hbv-hcp-2013": {
+  "title": "CDC Guidance for Evaluating Health-Care Personnel for Hepatitis B Virus Protection and for Administering Postexposure Management",
+  "org": "CDC",
+  "citation": "Schillie S et al. MMWR Recomm Rep 2013;62(RR-10):1-19",
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6210a1.htm",
+  "kind": "html",
+  "date": "2013-12-20"
+ },
+ "cdc-hcv-hcp-2020": {
+  "title": "Testing and Clinical Management of Health Care Personnel Potentially Exposed to Hepatitis C Virus: CDC Guidance, United States, 2020",
+  "org": "CDC",
+  "citation": "Moorman AC et al. MMWR Recomm Rep 2020;69(RR-6):1-8",
+  "url": "https://www.cdc.gov/mmwr/volumes/69/rr/rr6906a1.htm",
+  "kind": "html",
+  "date": "2020-07-24"
+ },
+ "acip-hcp-2011": {
+  "title": "Immunization of Health-Care Personnel: Recommendations of the Advisory Committee on Immunization Practices (ACIP)",
+  "org": "CDC (ACIP)",
+  "citation": "MMWR Recomm Rep 2011;60(RR-7):1-45",
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6007a1.htm",
+  "kind": "html",
+  "date": "2011-11-25"
+ },
+ "osha-bbp": {
+  "title": "Bloodborne Pathogens standard, 29 CFR 1910.1030",
+  "org": "OSHA (Code of Federal Regulations)",
+  "citation": "29 CFR 1910.1030, as printed in the CFR, July 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Z/section-1910.1030",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title29-vol6/xml/CFR-2024-title29-vol6-sec1910-1030.xml",
+  "kind": "xml",
+  "date": "2024-07-01"
+ },
+ "osha-hazcom": {
+  "title": "Hazard Communication standard, 29 CFR 1910.1200",
+  "org": "OSHA (Code of Federal Regulations)",
+  "citation": "29 CFR 1910.1200, as printed in the CFR, July 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-Z/section-1910.1200",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title29-vol6/xml/CFR-2024-title29-vol6-sec1910-1200.xml",
+  "kind": "xml",
+  "date": "2024-07-01"
+ },
+ "epa-dental-effluent": {
+  "title": "Dental Office Point Source Category, 40 CFR Part 441",
+  "org": "EPA (Code of Federal Regulations)",
+  "citation": "40 CFR Part 441, as printed in the CFR, July 1, 2025 edition",
+  "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-N/part-441",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol32/xml/CFR-2025-title40-vol32-part441.xml",
+  "kind": "xml",
+  "date": "2025-07-01"
+ },
+ "ada-infection-control": {
+  "title": "Infection Control and Sterilization (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/infection-control-and-sterilization",
+  "kind": "html",
+  "date": "2022-10-05"
+ },
+ "ada-waterlines": {
+  "title": "Dental Unit Waterlines (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/dental-unit-waterlines",
+  "kind": "html",
+  "date": "2024-05-31"
+ },
+ "ada-latex": {
+  "title": "Latex Allergy (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/latex-allergy",
+  "kind": "html",
+  "date": "2023-07-31"
+ },
+ "ada-osha": {
+  "title": "Occupational Safety and Health Administration (Oral Health Topics)",
+  "org": "ADA",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/occupational-safety-and-health-administration",
+  "kind": "html",
+  "date": "2022-10-25"
+ },
+ "ada-code-2023": {
+  "title": "ADA Principles of Ethics and Code of Professional Conduct, with official advisory opinions revised to March 2023",
+  "org": "American Dental Association",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/about/ada_code_of_ethics.pdf",
+  "kind": "pdf",
+  "date": "2023-03",
+  "citation": "American Dental Association. Principles of Ethics and Code of Professional Conduct, with official advisory opinions revised to March 2023. Chicago: ADA; 2023."
+ },
+ "aapd-consent": {
+  "title": "Informed Consent (Best Practices)",
+  "org": "American Academy of Pediatric Dentistry",
+  "url": "https://www.aapd.org/media/Policies_Guidelines/BP_InformedConsent.pdf",
+  "kind": "pdf",
+  "date": "2023",
+  "citation": "American Academy of Pediatric Dentistry. Informed consent (Best Practices; latest revision 2023). The Reference Manual of Pediatric Dentistry. Chicago, IL: AAPD; 2025:580-4."
+ },
+ "aapd-behavior": {
+  "title": "Behavior Guidance for the Pediatric Dental Patient (Best Practices)",
+  "org": "American Academy of Pediatric Dentistry",
+  "url": "https://www.aapd.org/media/Policies_Guidelines/BP_BehavGuide.pdf",
+  "kind": "pdf",
+  "date": "2024",
+  "citation": "American Academy of Pediatric Dentistry. Behavior guidance for the pediatric dental patient (Best Practices; latest revision 2024). The Reference Manual of Pediatric Dentistry. Chicago, IL: AAPD; 2025:379-99."
+ },
+ "ama-2-1-1": {
+  "title": "Code of Medical Ethics Opinion 2.1.1: Informed Consent",
+  "org": "American Medical Association",
+  "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/informed-consent",
+  "kind": "html",
+  "date": "2016",
+  "citation": "American Medical Association. Code of Medical Ethics, Opinion 2.1.1, Informed Consent (Chapter 2: Consent, Communication & Decision Making)."
+ },
+ "ama-2-1-2": {
+  "title": "Code of Medical Ethics Opinion 2.1.2: Decisions for Adult Patients Who Lack Capacity",
+  "org": "American Medical Association",
+  "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/decisions-adult-patients-who-lack-capacity",
+  "kind": "html",
+  "date": "2016",
+  "citation": "American Medical Association. Code of Medical Ethics, Opinion 2.1.2, Decisions for Adult Patients Who Lack Capacity (Chapter 2: Consent, Communication & Decision Making)."
+ },
+ "jpros-consent-2022": {
+  "title": "Informed Consent from a Historical, Societal, Ethical, Legal, and Practical Perspective",
+  "org": "Journal of Prosthodontics (open access, PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541224/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9541224/fullTextXML",
+  "kind": "xml",
+  "date": "2022",
+  "citation": "Jameson LM, Al-Tarawneh SK. Informed consent from a historical, societal, ethical, legal, and practical perspective. J Prosthodont 2022;31(6):464-471. doi:10.1111/jopr.13493"
+ },
+ "aam-dmc-2026": {
+  "title": "Navigating Autonomy: Enhancing Accuracy in Medical Decision-making Capacity Assessment",
+  "org": "Annals of African Medicine (open access review, PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645254/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13645254/fullTextXML",
+  "kind": "xml",
+  "date": "2026",
+  "citation": "Alam MA, Garg A, Agarwal S, Singla A, Singh B, Mcgillen B, Jain R. Navigating autonomy: enhancing accuracy in medical decision-making capacity assessment. Ann Afr Med 2026;25(6):1393-1399. doi:10.4103/aam.aam_415_25"
+ },
+ "jped-minor-consent-2021": {
+  "title": "Adolescent Consent for Human Papillomavirus Vaccine: Ethical, Legal, and Practical Considerations",
+  "org": "Journal of Pediatrics (open access, PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8005441/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8005441/fullTextXML",
+  "kind": "xml",
+  "date": "2021",
+  "citation": "Zimet GD, Silverman RD, Bednarczyk RA, English A. Adolescent consent for human papillomavirus vaccine: ethical, legal, and practical considerations. J Pediatr 2021;231:24-30. doi:10.1016/j.jpeds.2021.01.026"
+ },
+ "aapd-aap-child-abuse-2017": {
+  "title": "Oral and Dental Aspects of Child Abuse and Neglect (clinical report)",
+  "org": "American Academy of Pediatric Dentistry and American Academy of Pediatrics",
+  "url": "https://www.aapd.org/research/oral-health-policies--recommendations/oral-and-dental-aspects-of-child-abuse-and-neglect/",
+  "fetch": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_childabuse.pdf",
+  "kind": "pdf",
+  "date": "2017",
+  "citation": "Fisher-Owens SA, Lukefahr JL, Tate AR; AAPD and AAP. Oral and dental aspects of child abuse and neglect. Pediatr Dent 2017;39(4):278-83 (also Pediatrics 2017;140(2):e20171487), as reprinted in the AAPD Reference Manual."
+ },
+ "aapd-recordkeeping-2021": {
+  "title": "Recordkeeping (Best Practices)",
+  "org": "American Academy of Pediatric Dentistry",
+  "url": "https://www.aapd.org/research/oral-health-policies--recommendations/record-keeping/",
+  "fetch": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_recordkeeping.pdf",
+  "kind": "pdf",
+  "date": "2021",
+  "citation": "American Academy of Pediatric Dentistry. Recordkeeping (latest revision 2021). The Reference Manual of Pediatric Dentistry. Chicago, IL: AAPD; 2025:585-92."
+ },
+ "capta-5106a": {
+  "title": "42 U.S.C. 5106a, Grants to States for child abuse or neglect prevention and treatment programs (Child Abuse Prevention and Treatment Act)",
+  "org": "U.S. Code (govinfo)",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap67-subchapI-sec5106a.htm",
+  "kind": "html",
+  "date": "2023",
+  "citation": "42 U.S.C. 5106a, United States Code, 2023 edition (govinfo)"
+ },
+ "cdc-elder-abuse": {
+  "title": "About Abuse of Older Persons",
+  "org": "CDC",
+  "url": "https://www.cdc.gov/elder-abuse/about/index.html",
+  "kind": "html",
+  "date": "2024-11-07",
+  "citation": "CDC, Abuse of Older Persons: About, cdc.gov"
+ },
+ "cdc-ipv": {
+  "title": "About Intimate Partner Violence",
+  "org": "CDC",
+  "url": "https://www.cdc.gov/intimate-partner-violence/about/index.html",
+  "kind": "html",
+  "date": "2026-08-19",
+  "citation": "CDC, Intimate Partner Violence: About, cdc.gov"
+ },
+ "cfr-45-160-103": {
+  "title": "45 CFR 160.103, Definitions (HIPAA general administrative requirements)",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-160.103",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec160-103.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 160.103, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-304": {
+  "title": "45 CFR 164.304, Definitions (Security Rule)",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.304",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-304.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.304, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-306": {
+  "title": "45 CFR 164.306, Security standards: general rules",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.306",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-306.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.306, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-308": {
+  "title": "45 CFR 164.308, Administrative safeguards",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.308",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-308.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.308, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-402": {
+  "title": "45 CFR 164.402, Definitions (breach notification)",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.402",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-402.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.402, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-404": {
+  "title": "45 CFR 164.404, Notification to individuals",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.404",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-404.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.404, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-406": {
+  "title": "45 CFR 164.406, Notification to the media",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.406",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-406.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.406, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-408": {
+  "title": "45 CFR 164.408, Notification to the Secretary",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.408",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-408.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.408, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-501": {
+  "title": "45 CFR 164.501, Definitions (Privacy Rule)",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.501",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-501.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.501, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-502": {
+  "title": "45 CFR 164.502, Uses and disclosures of protected health information: general rules",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.502",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-502.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.502, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-504": {
+  "title": "45 CFR 164.504, Uses and disclosures: organizational requirements",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.504",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-504.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.504, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-506": {
+  "title": "45 CFR 164.506, Uses and disclosures to carry out treatment, payment, or health care operations",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.506",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-506.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.506, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-508": {
+  "title": "45 CFR 164.508, Uses and disclosures for which an authorization is required",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.508",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-508.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.508, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-510": {
+  "title": "45 CFR 164.510, Uses and disclosures requiring an opportunity for the individual to agree or to object",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.510",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-510.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.510, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-512": {
+  "title": "45 CFR 164.512, Uses and disclosures for which an authorization or opportunity to agree or object is not required",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.512",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-512.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.512, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-520": {
+  "title": "45 CFR 164.520, Notice of privacy practices for protected health information",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.520",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-520.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.520, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-524": {
+  "title": "45 CFR 164.524, Access of individuals to protected health information",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.524",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-524.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.524, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-526": {
+  "title": "45 CFR 164.526, Amendment of protected health information",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.526",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-526.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.526, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-528": {
+  "title": "45 CFR 164.528, Accounting of disclosures of protected health information",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.528",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-528.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.528, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cfr-45-164-530": {
+  "title": "45 CFR 164.530, Administrative requirements",
+  "org": "HHS (Code of Federal Regulations)",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.530",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec164-530.xml",
+  "kind": "xml",
+  "date": "2024-10-01",
+  "citation": "45 CFR 164.530, as printed in the CFR, October 1, 2024 edition"
+ },
+ "cwig-definitions-2022": {
+  "title": "Definitions of Child Abuse and Neglect (State Statutes)",
+  "org": "Child Welfare Information Gateway, HHS Children's Bureau",
+  "url": "https://www.childwelfare.gov/resources/definitions-child-abuse-and-neglect/",
+  "fetch": "https://cwig-prod-prod-drupal-s3fs-us-east-1.s3.amazonaws.com/public/documents/define.pdf",
+  "kind": "pdf",
+  "date": "2022-05",
+  "citation": "Child Welfare Information Gateway. Definitions of child abuse and neglect. State Statutes series, current through May 2022. Washington, DC: HHS, Administration for Children and Families, Children's Bureau."
+ },
+ "cwig-mandatory-reporting-2023": {
+  "title": "Mandatory Reporting of Child Abuse and Neglect (State Statutes)",
+  "org": "Child Welfare Information Gateway, HHS Children's Bureau",
+  "url": "https://www.childwelfare.gov/resources/mandatory-reporting-child-abuse-and-neglect/",
+  "fetch": "https://cwig-prod-prod-drupal-s3fs-us-east-1.s3.amazonaws.com/public/documents/manda.pdf",
+  "kind": "pdf",
+  "date": "2023-05",
+  "citation": "Child Welfare Information Gateway. Mandatory reporting of child abuse and neglect. State Statutes series, current through May 2023. Washington, DC: HHS, Administration for Children and Families, Children's Bureau."
+ },
+ "nia-elder-abuse": {
+  "title": "Elder Abuse",
+  "org": "National Institute on Aging (NIH)",
+  "url": "https://www.nia.nih.gov/health/elder-abuse/elder-abuse",
+  "kind": "html",
+  "date": "2023-07-21",
+  "citation": "National Institute on Aging, Elder Abuse, nia.nih.gov"
+ },
+ "uspstf-ipv-2025": {
+  "title": "Intimate Partner Violence and Caregiver Abuse of Older or Vulnerable Adults: Screening",
+  "org": "U.S. Preventive Services Task Force",
+  "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/intimate-partner-violence-and-abuse-of-elderly-and-vulnerable-adults-screening",
+  "kind": "html",
+  "date": "2025-06-24",
+  "citation": "US Preventive Services Task Force. Intimate partner violence and caregiver abuse of older or vulnerable adults: screening. Final recommendation statement, June 24, 2025."
+ },
+ "hp2030-health-literacy": {
+  "title": "Health Literacy in Healthy People 2030",
+  "org": "HHS Office of Disease Prevention and Health Promotion",
+  "url": "https://odphp.health.gov/healthypeople/priority-areas/health-literacy-healthy-people-2030",
+  "kind": "html",
+  "date": "2020",
+  "citation": "Healthy People 2030 (released August 2020), Health Literacy priority area"
+ },
+ "cdc-health-literacy": {
+  "title": "What Is Health Literacy?",
+  "org": "CDC",
+  "url": "https://www.cdc.gov/health-literacy/php/about/index.html",
+  "kind": "html",
+  "date": "2024-10-16"
+ },
+ "cdc-plain-language": {
+  "title": "Plain Language Materials and Resources",
+  "org": "CDC",
+  "url": "https://www.cdc.gov/health-literacy/php/develop-materials/plain-language.html",
+  "kind": "html",
+  "date": "2025-07-21"
+ },
+ "ahrq-teach-back": {
+  "title": "Use the Teach-Back Method: Tool 5 (Health Literacy Universal Precautions Toolkit, 3rd ed.)",
+  "org": "AHRQ",
+  "url": "https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html",
+  "kind": "html",
+  "date": "2024-04"
+ },
+ "ahrq-hl-toolkit": {
+  "title": "Health Literacy Universal Precautions Toolkit, 3rd Edition",
+  "org": "AHRQ",
+  "url": "https://www.ahrq.gov/health-literacy/improve/precautions/index.html",
+  "kind": "html",
+  "date": "2025-01"
+ },
+ "clas-standards": {
+  "title": "National Standards for Culturally and Linguistically Appropriate Services (CLAS) in Health and Health Care",
+  "org": "HHS Office of Minority Health (Think Cultural Health)",
+  "url": "https://thinkculturalhealth.hhs.gov/clas/standards",
+  "kind": "html",
+  "date": "2013",
+  "citation": "HHS Office of Minority Health. National CLAS Standards (enhanced standards published 2013); Think Cultural Health page as read 2026-12-11"
+ },
+ "cfr-45-92-201": {
+  "title": "Meaningful access for individuals with limited English proficiency, 45 CFR 92.201 (Section 1557 rule)",
+  "org": "HHS (Code of Federal Regulations)",
+  "citation": "45 CFR 92.201 (Section 1557 of the Affordable Care Act final rule, 2024), as printed in the CFR, October 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-92/subpart-C/section-92.201",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol1/xml/CFR-2024-title45-vol1-sec92-201.xml",
+  "kind": "xml",
+  "date": "2024-10-01"
+ },
+ "nia-older-patients": {
+  "title": "Talking With Your Older Patients",
+  "org": "NIA (NIH)",
+  "url": "https://www.nia.nih.gov/health/health-care-professionals-information/talking-your-older-patients",
+  "kind": "html",
+  "date": "2023-01-25"
+ },
+ "mi-dental-2019": {
+  "title": "Brief Motivational Interviewing in Dental Practice",
+  "org": "Open-access review (Europe PMC)",
+  "citation": "Gillam DG, Yusuf H. Brief Motivational Interviewing in Dental Practice. Dent J (Basel). 2019;7(2):51. doi:10.3390/dj7020051",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6631588/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6631588/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "perio-behavior-2023": {
+  "title": "Theory-based behavioral change interventions to improve periodontal health",
+  "org": "Open-access review (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9905735/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9905735/fullTextXML",
+  "kind": "xml",
+  "date": "2023",
+  "citation": "Chan CCK, Chan AKY, Chu CH, Tsang YC. Theory-based behavioral change interventions to improve periodontal health. Front Oral Health. 2023;4:1067092. doi:10.3389/froh.2023.1067092"
+ },
+ "ahrq-5as": {
+  "title": "Five Major Steps to Intervention (The \"5 A's\")",
+  "org": "AHRQ",
+  "url": "https://www.ahrq.gov/prevention/guidelines/tobacco/5steps.html",
+  "kind": "html",
+  "date": "2012-12"
+ },
+ "oma-mi-2022": {
+  "title": "Behavior, motivational interviewing, eating disorders, and obesity management technologies: An Obesity Medicine Association (OMA) Clinical Practice Statement (CPS) 2022",
+  "org": "Open-access clinical practice statement (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10661888/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10661888/fullTextXML",
+  "kind": "xml",
+  "date": "2022",
+  "citation": "Obesity Medicine Association Clinical Practice Statement 2022. Obes Pillars. 2022"
+ },
+ "ahrq-5rs": {
+  "title": "Patients Not Ready To Make a Quit Attempt Now (The \"5 R's\")",
+  "org": "AHRQ",
+  "url": "https://www.ahrq.gov/prevention/guidelines/tobacco/5rs.html",
+  "kind": "html",
+  "date": "2012-12"
+ },
+ "ahrq-communicate-clearly": {
+  "title": "Communicate Clearly: Tool 4 (Health Literacy Universal Precautions Toolkit, 3rd ed.)",
+  "org": "AHRQ",
+  "url": "https://www.ahrq.gov/health-literacy/improve/precautions/tool4.html",
+  "kind": "html",
+  "date": "2024-04"
+ },
+ "doj-effective-communication": {
+  "title": "ADA Requirements: Effective Communication",
+  "org": "U.S. Department of Justice, Civil Rights Division",
+  "url": "https://www.ada.gov/resources/effective-communication/",
+  "kind": "html",
+  "date": "2020-02-28"
+ },
+ "nidcr-autism": {
+  "title": "Practical Oral Care for People With Autism",
+  "org": "NIDCR (NIH)",
+  "url": "https://www.nidcr.nih.gov/sites/default/files/2020-10/practical-oral-care-autism.pdf",
+  "kind": "pdf",
+  "date": "2009",
+  "citation": "NIDCR. Practical Oral Care for People With Autism (Developmental Disabilities and Oral Health series), reprinted July 2009"
+ },
+ "ada-quitline-guide": {
+  "title": "Tobacco & Vaping Cessation: Implementing & Fostering QuitLine Referrals: A Guide",
+  "org": "ADA",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/library/oral-health-topics/adanaqctoolkitimplementingfosteringquitlinereferrals.pdf",
+  "kind": "pdf",
+  "date": "2023"
+ },
+ "gordon-quitline-2010": {
+  "title": "Do faxed quitline referrals add value to dental office-based tobacco-use cessation interventions?",
+  "org": "Open-access article (Europe PMC)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3780769/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3780769/fullTextXML",
+  "kind": "xml",
+  "date": "2010",
+  "citation": "Gordon JS, et al. Do faxed quitline referrals add value to dental office-based tobacco-use cessation interventions? J Am Dent Assoc. 2010;141(8):1000-7"
+ },
+ "attaluri-2023-malpractice": {
+  "title": "The Anatomy of a Malpractice Lawsuit",
+  "org": "Open-access review (Europe PMC)",
+  "citation": "Attaluri PK, Wirth PJ, Moura SP, Shaffrey EC, Rao VK. Aesthet Surg J Open Forum. 2023;5:ojad008. doi:10.1093/asjof/ojad008",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9954963/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9954963/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "cfr-45-60": {
+  "title": "National Practitioner Data Bank, 45 CFR part 60",
+  "org": "HHS/HRSA (Code of Federal Regulations)",
+  "citation": "45 CFR part 60, as printed in the CFR, October 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-60",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol1/xml/CFR-2024-title45-vol1-part60.xml",
+  "kind": "xml",
+  "date": "2024-10-01"
+ },
+ "cfr-28-36-104": {
+  "title": "ADA Title III regulations: definitions, 28 CFR 36.104",
+  "org": "U.S. Department of Justice (Code of Federal Regulations)",
+  "citation": "28 CFR 36.104, as printed in the CFR, July 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-28/chapter-I/part-36/subpart-A/section-36.104",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title28-vol1/xml/CFR-2024-title28-vol1-sec36-104.xml",
+  "kind": "xml",
+  "date": "2024-07-01"
+ },
+ "cfr-28-36-302": {
+  "title": "ADA Title III regulations: modifications in policies, practices, or procedures (service animals), 28 CFR 36.302",
+  "org": "U.S. Department of Justice (Code of Federal Regulations)",
+  "citation": "28 CFR 36.302, as printed in the CFR, July 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-28/chapter-I/part-36/subpart-C/section-36.302",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title28-vol1/xml/CFR-2024-title28-vol1-sec36-302.xml",
+  "kind": "xml",
+  "date": "2024-07-01"
+ },
+ "bragdon-1998": {
+  "title": "Bragdon v. Abbott, 524 U.S. 624 (1998)",
+  "org": "U.S. Supreme Court (U.S. Reports, Library of Congress)",
+  "citation": "Bragdon v. Abbott, 524 U.S. 624 (1998)",
+  "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep524/usrep524624/usrep524624.pdf",
+  "kind": "pdf",
+  "date": "1998-06-25"
+ },
+ "doj-service-animals": {
+  "title": "ADA Requirements: Service Animals",
+  "org": "U.S. Department of Justice, Civil Rights Division (ada.gov)",
+  "citation": "DOJ. ADA Requirements: Service Animals. ada.gov",
+  "url": "https://www.ada.gov/resources/service-animals-2010-requirements/",
+  "kind": "html",
+  "date": "2020-02-24"
+ },
+ "cfr-21-1306-11": {
+  "title": "Requirement of prescription (Schedule II), 21 CFR 1306.11",
+  "org": "DEA (Code of Federal Regulations)",
+  "citation": "21 CFR 1306.11, as printed in the CFR, April 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306/section-1306.11",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title21-vol9/xml/CFR-2024-title21-vol9-sec1306-11.xml",
+  "kind": "xml",
+  "date": "2024-04-01"
+ },
+ "cfr-21-1306-12": {
+  "title": "Refilling prescriptions; issuance of multiple prescriptions (Schedule II), 21 CFR 1306.12",
+  "org": "DEA (Code of Federal Regulations)",
+  "citation": "21 CFR 1306.12, as printed in the CFR, April 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306/section-1306.12",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title21-vol9/xml/CFR-2024-title21-vol9-sec1306-12.xml",
+  "kind": "xml",
+  "date": "2024-04-01"
+ },
+ "cfr-21-1306-22": {
+  "title": "Refilling of prescriptions (Schedules III and IV), 21 CFR 1306.22",
+  "org": "DEA (Code of Federal Regulations)",
+  "citation": "21 CFR 1306.22, as printed in the CFR, April 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1306/section-1306.22",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title21-vol9/xml/CFR-2024-title21-vol9-sec1306-22.xml",
+  "kind": "xml",
+  "date": "2024-04-01"
+ },
+ "cfr-21-1304-04": {
+  "title": "Maintenance of records and inventories, 21 CFR 1304.04",
+  "org": "DEA (Code of Federal Regulations)",
+  "citation": "21 CFR 1304.04, as printed in the CFR, April 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1304/section-1304.04",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title21-vol9/xml/CFR-2024-title21-vol9-sec1304-04.xml",
+  "kind": "xml",
+  "date": "2024-04-01"
+ },
+ "cfr-21-1301-11": {
+  "title": "Persons required to register, 21 CFR 1301.11",
+  "org": "DEA (Code of Federal Regulations)",
+  "citation": "21 CFR 1301.11, as printed in the CFR, April 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1301/section-1301.11",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title21-vol9/xml/CFR-2024-title21-vol9-sec1301-11.xml",
+  "kind": "xml",
+  "date": "2024-04-01"
+ },
+ "fdi-supervision-2025": {
+  "title": "Supervision in Dentistry (FDI policy statement)",
+  "org": "FDI World Dental Federation",
+  "citation": "FDI World Dental Federation. Supervision in Dentistry. Policy statement, 2025",
+  "url": "https://www.fdiworlddental.org/sites/default/files/2025-10/FDPS_Supervision-in-Dentistry_EN_Clean.pdf",
+  "kind": "pdf",
+  "date": "2025"
+ },
+ "ada-emergency-planning": {
+  "title": "Emergency planning and disaster recovery planning in the dental office",
+  "org": "American Dental Association",
+  "citation": "ADA. Emergency planning and disaster recovery planning in the dental office. ada.org",
+  "url": "https://www.ada.org/resources/practice/practice-management/emergency-planning-and-disaster-recovery-planning-in-the-dental-office",
+  "kind": "html",
+  "date": "n.d."
+ },
+ "ada-emergency-action-plans": {
+  "title": "Strong emergency action plans help safeguard dental practices, ensure business continuity",
+  "org": "American Dental Association",
+  "citation": "ADA. Strong emergency action plans help safeguard dental practices, ensure business continuity. ada.org",
+  "url": "https://www.ada.org/resources/practice/practice-management/strong-emergency-action-plans-help-safeguard-dental-practices",
+  "kind": "html",
+  "date": "n.d."
+ },
+ "ahrq-pdsa": {
+  "title": "Plan-Do-Study-Act (PDSA) Directions and Examples",
+  "org": "AHRQ",
+  "citation": "AHRQ Health Literacy Universal Precautions Toolkit, Tool 2B. PDSA Directions and Examples",
+  "url": "https://www.ahrq.gov/health-literacy/improve/precautions/tool2b.html",
+  "kind": "html",
+  "date": "n.d."
+ },
+ "psnet-rca": {
+  "title": "Root Cause Analysis (PSNet primer)",
+  "org": "AHRQ Patient Safety Network",
+  "citation": "AHRQ PSNet. Root Cause Analysis. Patient Safety Primer",
+  "url": "https://psnet.ahrq.gov/primer/root-cause-analysis",
+  "kind": "html",
+  "date": "n.d."
+ },
+ "ada-dqa-measures": {
+  "title": "Dental Quality Measures (Dental Quality Alliance)",
+  "org": "American Dental Association / Dental Quality Alliance",
+  "citation": "ADA Dental Quality Alliance. Dental Quality Measures. ada.org",
+  "url": "https://www.ada.org/resources/research/dental-quality-alliance/dqa-dental-quality-measures",
+  "kind": "html",
+  "date": "n.d."
+ },
+ "ada-dqa": {
+  "title": "Dental Quality Alliance (DQA)",
+  "org": "American Dental Association / Dental Quality Alliance",
+  "citation": "ADA. Dental Quality Alliance. ada.org",
+  "url": "https://www.ada.org/resources/research/dental-quality-alliance",
+  "kind": "html",
+  "date": "n.d."
+ },
+ "jprosthodont-2022-consent": {
+  "title": "Informed Consent from a Historical, Societal, Ethical, Legal, and Practical Perspective",
+  "org": "Open-access review (Europe PMC)",
+  "citation": "Jameson LM, Al-Tarawneh SK. Informed Consent from a Historical, Societal, Ethical, Legal, and Practical Perspective. J Prosthodont. 2022. doi:10.1111/jopr.13493",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541224/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9541224/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "iac-2025-malpractice": {
+  "title": "Medical Malpractice",
+  "org": "Open-access review (Europe PMC)",
+  "citation": "Chambers TA, Chiao F, Joseph V. Medical Malpractice. Int Anesthesiol Clin. 2025. doi:10.1097/AIA.0000000000000495",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12401125/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12401125/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "jlme-2025-psilocybin-malpractice": {
+  "title": "Psychedelic Treatment with Psilocybin: Addressing Medical Malpractice Risk and Physicians’ Concerns",
+  "org": "Open-access review (Europe PMC)",
+  "citation": "Cheung K, Brodie M, Chang SL, et al. Psychedelic Treatment with Psilocybin: Addressing Medical Malpractice Risk and Physicians' Concerns. J Law Med Ethics. 2025. doi:10.1017/jme.2025.10109",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12358238/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12358238/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "osha-eap": {
+  "title": "Emergency action plans, 29 CFR 1910.38",
+  "org": "OSHA (Code of Federal Regulations)",
+  "citation": "29 CFR 1910.38, as printed in the CFR, July 1, 2024 edition",
+  "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-E/section-1910.38",
+  "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title29-vol5/xml/CFR-2024-title29-vol5-sec1910-38.xml",
+  "kind": "xml",
+  "date": "2024-07-01"
+ },
+ "cms-qapi": {
+  "title": "QAPI Description and Background",
+  "org": "CMS",
+  "citation": "Centers for Medicare & Medicaid Services. QAPI Description and Background",
+  "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/qapi/qapidefinition",
+  "kind": "html",
+  "date": "n.d."
+ },
+ "cms-mms-theory": {
+  "title": "Measure Development Theory (Measures Management System Hub)",
+  "org": "CMS",
+  "citation": "Centers for Medicare & Medicaid Services. Measures Management System: Measure Development Theory",
+  "url": "https://mmshub.cms.gov/about-quality/blueprint-measure-lifecycle/theory",
+  "kind": "html",
+  "date": "n.d."
+ },
+ "ada-licensure-maps": {
+  "title": "Dental licensure maps",
+  "org": "American Dental Association",
+  "citation": "ADA. Dental licensure maps. ada.org",
+  "url": "https://www.ada.org/resources/careers/licensure/dental-licensure-by-state-map",
+  "kind": "html",
+  "date": "n.d."
+ },
+ "righolt-2019-dental-measures": {
+  "title": "Quality measures for dental care: A systematic review",
+  "org": "Open-access review (Europe PMC)",
+  "citation": "Righolt AJ, Sidorenkov G, Faggion CM Jr, Listl S, Duijster D. Community Dent Oral Epidemiol. 2019;47(1):12-23. doi:10.1111/cdoe.12429",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7379624/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7379624/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "burns-loe-2011": {
+  "title": "The levels of evidence and their role in evidence-based medicine",
+  "org": "Plast Reconstr Surg",
+  "citation": "Burns PB, Rohrich RJ, Chung KC. Plast Reconstr Surg 2011;128(1):305-310.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3124652/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3124652/fullTextXML",
+  "kind": "xml",
+  "date": "2011-07"
+ },
+ "smail-faugeron-2014": {
+  "title": "Comparison of intervention effects in split-mouth and parallel-arm randomized controlled trials: a meta-epidemiological study",
+  "org": "BMC Med Res Methodol",
+  "citation": "Smaïl-Faugeron V, Fron-Chabouis H, Courson F, Durieux P. BMC Med Res Methodol 2014;14:64.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4023173/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4023173/fullTextXML",
+  "kind": "xml",
+  "date": "2014-05-08"
+ },
+ "cdc-ss1978-l1s7": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. Lesson 1, Section 7: Analytic Epidemiology",
+  "org": "CDC",
+  "citation": "CDC. Principles of Epidemiology in Public Health Practice, Third Edition (SS1978), 2012.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section7.html",
+  "kind": "html",
+  "date": "2012"
+ },
+ "cdc-ss1978-l3s5": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. Lesson 3, Section 5: Measures of Association",
+  "org": "CDC",
+  "citation": "CDC. Principles of Epidemiology in Public Health Practice, Third Edition (SS1978), 2012.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section5.html",
+  "kind": "html",
+  "date": "2012"
+ },
+ "cochrane-hb-ch10": {
+  "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 10: Analysing data and undertaking meta-analyses",
+  "org": "Cochrane",
+  "citation": "Deeks JJ, Higgins JPT, Altman DG (eds). Cochrane Handbook v6.5, 2024.",
+  "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10",
+  "kind": "html",
+  "date": "2024"
+ },
+ "cochrane-hb-ch14": {
+  "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 14: Completing 'Summary of findings' tables and grading the certainty of the evidence",
+  "org": "Cochrane",
+  "citation": "Schünemann HJ et al. Cochrane Handbook v6.5, 2024.",
+  "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14",
+  "kind": "html",
+  "date": "2024"
+ },
+ "ada-ebd": {
+  "title": "Evidence-Based Dental Research",
+  "org": "ADA",
+  "citation": "American Dental Association, Science & Research Institute. Evidence-Based Dental Research.",
+  "url": "https://www.ada.org/resources/research/science-and-research-institute/evidence-based-dental-research",
+  "kind": "html",
+  "date": "2025"
+ },
+ "consort-ee-2010": {
+  "title": "CONSORT 2010 explanation and elaboration: updated guidelines for reporting parallel group randomised trials",
+  "org": "BMJ",
+  "citation": "Moher D, Hopewell S, Schulz KF, et al. BMJ 2010;340:c869.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2844943/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2844943/fullTextXML",
+  "kind": "xml",
+  "date": "2010-03-23"
+ },
+ "cochrane-hb-ch15": {
+  "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 15: Interpreting results and drawing conclusions",
+  "org": "Cochrane",
+  "citation": "Schünemann HJ et al. Cochrane Handbook v6.5, 2024.",
+  "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15",
+  "kind": "html",
+  "date": "2024"
+ },
+ "song-chung-2010": {
+  "title": "Observational studies: cohort and case-control studies",
+  "org": "Plast Reconstr Surg",
+  "citation": "Song JW, Chung KC. Plast Reconstr Surg 2010;126(6):2234-2242.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2998589/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2998589/fullTextXML",
+  "kind": "xml",
+  "date": "2010-12"
+ },
+ "fda-clinical-research": {
+  "title": "The Drug Development Process, Step 3: Clinical Research",
+  "org": "FDA",
+  "citation": "U.S. Food and Drug Administration. Step 3: Clinical Research.",
+  "url": "https://www.fda.gov/patients/drug-development-process/step-3-clinical-research",
+  "kind": "html",
+  "date": "2018-01-04"
+ },
+ "jmdh-ebd-2019": {
+  "title": "How to apply evidence-based principles in clinical dentistry",
+  "org": "J Multidiscip Healthc",
+  "citation": "Durr-e-Sadaf. How to apply evidence-based principles in clinical dentistry. J Multidiscip Healthc 2019;12:131-136.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6375114/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6375114/fullTextXML",
+  "kind": "xml",
+  "date": "2019-02"
+ },
+ "ebd-ortho-case-2015": {
+  "title": "Practicing evidence-based Orthodontics: How to critically appraise a randomized controlled trial",
+  "org": "Dental Press J Orthod",
+  "citation": "Cunha-Cruz J. Dental Press J Orthod 2015;20(2):12-15.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4445219/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4445219/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "idrovo-2011": {
+  "title": "Three criteria for ecological fallacy",
+  "org": "Environ Health Perspect",
+  "citation": "Idrovo AJ. Environ Health Perspect 2011;119(8):A332.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3237367/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3237367/fullTextXML",
+  "kind": "xml",
+  "date": "2011-08"
+ },
+ "cochrane-hb-ch01": {
+  "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 1: Starting a review",
+  "org": "Cochrane",
+  "citation": "Lasserson TJ, Thomas J, Higgins JPT. Cochrane Handbook v6.5, 2024.",
+  "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-01",
+  "kind": "html",
+  "date": "2024"
+ },
+ "simundic-bias-2013": {
+  "title": "Bias in research",
+  "org": "Biochemia Medica (Zagreb)",
+  "citation": "Simundic AM. Bias in research. Biochem Med (Zagreb). 2013;23(1):12-15.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900086/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3900086/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "mchugh-kappa-2012": {
+  "title": "Interrater reliability: the kappa statistic",
+  "org": "Biochemia Medica (Zagreb)",
+  "citation": "McHugh ML. Interrater reliability: the kappa statistic. Biochem Med (Zagreb). 2012;22(3):276-282.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3900052/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "banerjee-hypothesis-2009": {
+  "title": "Hypothesis testing, type I and type II errors",
+  "org": "Industrial Psychiatry Journal",
+  "citation": "Banerjee A, Chitnis UB, Jadhav SL, Bhawalkar JS, Chaudhury S. Hypothesis testing, type I and type II errors. Ind Psychiatry J. 2009;18(2):127-131.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2996198/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2996198/fullTextXML",
+  "kind": "xml",
+  "date": "2009"
+ },
+ "mishra-stat-methods-2019": {
+  "title": "Selection of appropriate statistical methods for data analysis",
+  "org": "Annals of Cardiac Anaesthesia",
+  "citation": "Mishra P, Pandey CM, Singh U, Keshri A, Sabaretnam M. Selection of appropriate statistical methods for data analysis. Ann Card Anaesth. 2019;22(3):297-301.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6639881/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6639881/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "mccambridge-hawthorne-2014": {
+  "title": "Systematic review of the Hawthorne effect: new concepts are needed to study research participation effects",
+  "org": "Journal of Clinical Epidemiology",
+  "citation": "McCambridge J, Witton J, Elbourne DR. Systematic review of the Hawthorne effect. J Clin Epidemiol. 2014;67(3):267-277.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3969247/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3969247/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "corraini-effect-mod-2017": {
+  "title": "Effect modification, interaction and mediation: an overview of theoretical insights for clinical investigators",
+  "org": "Clinical Epidemiology",
+  "citation": "Corraini P, Olsen M, Pedersen L, Dekkers OM, Vandenbroucke JP. Effect modification, interaction and mediation. Clin Epidemiol. 2017;9:331-338.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5476432/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5476432/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "pourhoseingholi-confounding-2012": {
+  "title": "How to control confounding effects by statistical analysis",
+  "org": "Gastroenterology and Hepatology from Bed to Bench",
+  "citation": "Pourhoseingholi MA, Baghestani AR, Vahedi M. How to control confounding effects by statistical analysis. Gastroenterol Hepatol Bed Bench. 2012;5(2):79-83.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4017459/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4017459/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "lee-sd-sem-2015": {
+  "title": "Standard deviation and standard error of the mean",
+  "org": "Korean Journal of Anesthesiology",
+  "citation": "Lee DK, In J, Lee S. Standard deviation and standard error of the mean. Korean J Anesthesiol. 2015;68(3):220-223.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4452664/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4452664/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "fedak-hill-2015": {
+  "title": "Applying the Bradford Hill criteria in the 21st century: how data integration has changed causal inference in molecular epidemiology",
+  "org": "Emerging Themes in Epidemiology",
+  "citation": "Fedak KM, Bernal A, Capshaw ZA, Gross S. Applying the Bradford Hill criteria in the 21st century. Emerg Themes Epidemiol. 2015;12:14.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4589117/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4589117/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "kaliyadan-variables-2019": {
+  "title": "Types of variables, descriptive statistics, and sample size",
+  "org": "Indian Dermatology Online Journal",
+  "citation": "Kaliyadan F, Kulkarni V. Types of variables, descriptive statistics, and sample size. Indian Dermatol Online J. 2019;10(1):82-86.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6362742/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6362742/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "ranganathan-clinical-sig-2015": {
+  "title": "Common pitfalls in statistical analysis: Clinical versus statistical significance",
+  "org": "Perspectives in Clinical Research",
+  "citation": "Ranganathan P, Pramesh CS, Buyse M. Common pitfalls in statistical analysis: Clinical versus statistical significance. Perspect Clin Res. 2015;6(3):169-170.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4504060/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4504060/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "cdc-ss1978-l2-6": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. (SS1978): Lesson 2, Section 6: Measures of Central Location",
+  "org": "CDC",
+  "citation": "CDC. Principles of Epidemiology in Public Health Practice, Third Edition. An Introduction to Applied Epidemiology and Biostatistics. 2006 (updated 2012). Lesson 2, Section 6: Measures of Central Location.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson2/Section6.html",
+  "kind": "html",
+  "date": "2012"
+ },
+ "cdc-ss1978-l2-7": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. (SS1978): Lesson 2, Section 7: Measures of Spread",
+  "org": "CDC",
+  "citation": "CDC. Principles of Epidemiology in Public Health Practice, Third Edition. An Introduction to Applied Epidemiology and Biostatistics. 2006 (updated 2012). Lesson 2, Section 7: Measures of Spread.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson2/Section7.html",
+  "kind": "html",
+  "date": "2012"
+ },
+ "cdc-ss1978-l2-8": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. (SS1978): Lesson 2, Section 8: Choosing the Right Measure of Central Location and Spread",
+  "org": "CDC",
+  "citation": "CDC. Principles of Epidemiology in Public Health Practice, Third Edition. An Introduction to Applied Epidemiology and Biostatistics. 2006 (updated 2012). Lesson 2, Section 8: Choosing the Right Measure of Central Location and Spread.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson2/section8.html",
+  "kind": "html",
+  "date": "2012"
+ },
+ "nci-screening-stats": {
+  "title": "Cancer Screening Research: What Screening Statistics Mean",
+  "org": "National Cancer Institute (NIH)",
+  "citation": "National Cancer Institute. What screening statistics mean. cancer.gov.",
+  "url": "https://www.cancer.gov/about-cancer/screening/research/what-screening-statistics-mean",
+  "kind": "html",
+  "date": "2022"
+ },
+ "who-oral-surveys-2013": {
+  "title": "Oral health surveys: basic methods, 5th edition",
+  "org": "WHO",
+  "citation": "World Health Organization. Oral health surveys: basic methods, 5th ed. Geneva: WHO; 2013. ISBN 978 92 4 154864 9.",
+  "url": "https://iris.who.int/handle/10665/97035",
+  "kind": "pdf",
+  "date": "2013",
+  "fetch": "https://iris.who.int/server/api/core/bitstreams/b00e659f-ab38-4e61-b786-0152d91b5f1b/content"
+ },
+ "rtm-prepost-2026": {
+  "title": "Accounting for Regression to the Mean When Planning Single-Arm Pre-Post Clinical Studies",
+  "org": "Journal of Evaluation in Clinical Practice",
+  "citation": "Linden A. Accounting for regression to the mean when planning single-arm pre-post clinical studies. J Eval Clin Pract. 2026. doi:10.1111/jep.70769.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13822349/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822349/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "pannucci-bias-2010": {
+  "title": "Identifying and avoiding bias in research",
+  "org": "Plastic and Reconstructive Surgery (NIH author manuscript)",
+  "citation": "Pannucci CJ, Wilkins EG. Identifying and avoiding bias in research. Plast Reconstr Surg. 2010;126(2):619-625.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2917255/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2917255/fullTextXML",
+  "kind": "xml",
+  "date": "2010"
+ },
+ "shah-healthy-worker-2009": {
+  "title": "Healthy worker effect phenomenon",
+  "org": "Indian Journal of Occupational and Environmental Medicine",
+  "citation": "Shah D. Healthy worker effect phenomenon. Indian J Occup Environ Med. 2009;13(2):77-79.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2847330/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2847330/fullTextXML",
+  "kind": "xml",
+  "date": "2009"
+ },
+ "cdc-ss1978-glossary": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. (SS1978): Glossary",
+  "org": "CDC",
+  "citation": "CDC. Principles of Epidemiology in Public Health Practice, Third Edition. 2006 (updated 2012). Glossary.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/glossary.html",
+  "kind": "html",
+  "date": "2012"
+ },
+ "akoglu-correlation-2018": {
+  "title": "User's guide to correlation coefficients",
+  "org": "Turkish Journal of Emergency Medicine",
+  "citation": "Akoglu H. User's guide to correlation coefficients. Turk J Emerg Med. 2018;18(3):91-93.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6107969/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6107969/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "ranganathan-pvalue-ci-2015": {
+  "title": "Common pitfalls in statistical analysis: \"P\" values, statistical significance and confidence intervals",
+  "org": "Perspectives in Clinical Research",
+  "citation": "Ranganathan P, Pramesh CS, Buyse M. Common pitfalls in statistical analysis: \"P\" values, statistical significance and confidence intervals. Perspect Clin Res. 2015;6(2):116-117.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4394578/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4394578/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "cdc-epi-l3-s1": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. Lesson 3: Measures of Risk, Section 1: Frequency Measures",
+  "org": "CDC",
+  "citation": "Centers for Disease Control and Prevention. Principles of Epidemiology in Public Health Practice, Third Edition (SS1978). Atlanta: CDC; 2006 (updated 2012). Lesson 3, Section 1.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section1.html",
+  "kind": "html",
+  "date": "2012-05-18"
+ },
+ "cdc-epi-l3-s2": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. Lesson 3: Measures of Risk, Section 2: Morbidity Frequency Measures",
+  "org": "CDC",
+  "citation": "Centers for Disease Control and Prevention. Principles of Epidemiology in Public Health Practice, Third Edition (SS1978). Atlanta: CDC; 2006 (updated 2012). Lesson 3, Section 2.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html",
+  "kind": "html",
+  "date": "2012-05-18"
+ },
+ "cdc-epi-l3-s3": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. Lesson 3: Measures of Risk, Section 3: Mortality Frequency Measures",
+  "org": "CDC",
+  "citation": "Centers for Disease Control and Prevention. Principles of Epidemiology in Public Health Practice, Third Edition (SS1978). Atlanta: CDC; 2006 (updated 2012). Lesson 3, Section 3.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section3.html",
+  "kind": "html",
+  "date": "2012-05-18"
+ },
+ "cdc-epi-l3-s6": {
+  "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. Lesson 3: Measures of Risk, Section 6: Measures of Public Health Impact",
+  "org": "CDC",
+  "citation": "Centers for Disease Control and Prevention. Principles of Epidemiology in Public Health Practice, Third Edition (SS1978). Atlanta: CDC; 2006 (updated 2012). Lesson 3, Section 6.",
+  "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section6.html",
+  "kind": "html",
+  "date": "2012-05-18"
+ },
+ "trevethan-2017": {
+  "title": "Sensitivity, Specificity, and Predictive Values: Foundations, Pliabilities, and Pitfalls in Research and Practice",
+  "org": "Frontiers in Public Health",
+  "citation": "Trevethan R. Sensitivity, Specificity, and Predictive Values: Foundations, Pliabilities, and Pitfalls in Research and Practice. Front Public Health. 2017;5:307. doi:10.3389/fpubh.2017.00307",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5701930/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5701930/fullTextXML",
+  "kind": "xml",
+  "date": "2017-11-20"
+ },
+ "who-wilson-jungner": {
+  "title": "Principles and Practice of Screening for Disease (Public Health Papers No. 34)",
+  "org": "WHO",
+  "citation": "Wilson JMG, Jungner G. Principles and Practice of Screening for Disease. Public Health Papers No. 34. Geneva: World Health Organization; 1968.",
+  "url": "https://iris.who.int/handle/10665/37650",
+  "fetch": "https://iris.who.int/server/api/core/bitstreams/762f0d2f-4225-46df-b060-c39b37b9d76d/content",
+  "kind": "pdf",
+  "date": "1968-01-01"
+ },
+ "bewick-risk-2004": {
+  "title": "Statistics review 11: Assessing risk",
+  "org": "Critical Care",
+  "citation": "Bewick V, Cheek L, Ball J. Statistics review 11: Assessing risk. Crit Care. 2004;8(4):287-291. doi:10.1186/cc2908",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC522855/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC522855/fullTextXML",
+  "kind": "xml",
+  "date": "2004-08-01"
+ },
+ "simundic-2009": {
+  "title": "Measures of Diagnostic Accuracy: Basic Definitions",
+  "org": "EJIFCC",
+  "citation": "Šimundić AM. Measures of Diagnostic Accuracy: Basic Definitions. EJIFCC. 2009;19(4):203-211.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975285/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4975285/fullTextXML",
+  "kind": "xml",
+  "date": "2009-01-20"
+ },
+ "nahm-roc-2022": {
+  "title": "Receiver operating characteristic curve: overview and practical use for clinicians",
+  "org": "Korean Journal of Anesthesiology",
+  "citation": "Nahm FS. Receiver operating characteristic curve: overview and practical use for clinicians. Korean J Anesthesiol. 2022;75(1):25-36. doi:10.4097/kja.21209",
+  "url": "https://ekja.org/m/journal/view.php?number=8778",
+  "fetch": "https://ekja.org/upload/pdf/kja-21209.pdf",
+  "kind": "pdf",
+  "date": "2022-01-18"
+ },
+ "bewick-survival-2004": {
+  "title": "Statistics review 12: Survival analysis",
+  "org": "Critical Care",
+  "citation": "Bewick V, Cheek L, Ball J. Statistics review 12: Survival analysis. Crit Care. 2004;8(5):389-394. doi:10.1186/cc2955",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1065034/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1065034/fullTextXML",
+  "kind": "xml",
+  "date": "2004-09-06"
+ },
+ "monaghan-2021": {
+  "title": "Foundational Statistical Principles in Medical Research: A Tutorial on Odds Ratios, Relative Risk, Absolute Risk, and Number Needed to Treat",
+  "org": "International Journal of Environmental Research and Public Health",
+  "citation": "Monaghan TF, Rahman SN, Agudelo CW, Wein AJ, Lazar JM, Everaert K, Dmochowski RR. Foundational Statistical Principles in Medical Research: A Tutorial on Odds Ratios, Relative Risk, Absolute Risk, and Number Needed to Treat. Int J Environ Res Public Health. 2021;18(11):5669. doi:10.3390/ijerph18115669",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8198228/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8198228/fullTextXML",
+  "kind": "xml",
+  "date": "2021-05-25"
+ },
+ "cdc-ohsr-2024": {
+  "title": "Oral Health Surveillance Report: Dental Caries, Tooth Retention, and Edentulism, United States, 2017-March 2020",
+  "org": "CDC",
+  "citation": "Centers for Disease Control and Prevention. Oral Health Surveillance Report: Dental Caries, Tooth Retention, and Edentulism, United States, 2017-March 2020. Atlanta, GA: US Dept of Health and Human Services; 2024.",
+  "url": "https://www.cdc.gov/oral-health/media/pdfs/2024/10/CS351478-D_OralHealthSurvReprt-28Pgs-91824_Print_FINAL.pdf",
+  "kind": "pdf",
+  "date": "2024"
+ },
+ "eke-2018-jada": {
+  "title": "Periodontitis in US Adults: National Health and Nutrition Examination Survey 2009-2014",
+  "org": "CDC / J Am Dent Assoc",
+  "citation": "Eke PI, Thornton-Evans GO, Wei L, Borgnakke WS, Dye BA, Genco RJ. J Am Dent Assoc. 2018;149(7):576-588.e6.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8094373/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8094373/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "eke-2012-casedef": {
+  "title": "Update of the case definitions for population-based surveillance of periodontitis",
+  "org": "CDC / J Periodontol",
+  "citation": "Eke PI, Page RC, Wei L, Thornton-Evans G, Genco RJ. J Periodontol. 2012;83(12):1449-1454.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6005373/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6005373/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "dj-biofilm-indices-2023": {
+  "title": "Methods for Evaluating the Effectiveness of Home Oral Hygiene Measures - A Narrative Review of Dental Biofilm Indices",
+  "org": "Dent J (Basel)",
+  "citation": "D'Elia G, et al. Dent J (Basel). 2023;11(7):172.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10378657/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10378657/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "nidcr-caries-children": {
+  "title": "Dental Caries (Tooth Decay) in Children Ages 2 to 11 Years",
+  "org": "NIDCR",
+  "citation": "National Institute of Dental and Craniofacial Research. Data & Statistics: Dental Caries in Children.",
+  "url": "https://www.nidcr.nih.gov/research/data-statistics/dental-caries/children",
+  "kind": "html",
+  "date": "2024"
+ },
+ "nidcr-caries-adults": {
+  "title": "Dental Caries (Tooth Decay) in Adults (Ages 20 to 64)",
+  "org": "NIDCR",
+  "citation": "National Institute of Dental and Craniofacial Research. Data & Statistics: Dental Caries in Adults.",
+  "url": "https://www.nidcr.nih.gov/research/data-statistics/dental-caries/adults",
+  "kind": "html",
+  "date": "2024"
+ },
+ "nidcr-caries-seniors": {
+  "title": "Dental Caries (Tooth Decay) in Seniors (Age 65 and Over)",
+  "org": "NIDCR",
+  "citation": "National Institute of Dental and Craniofacial Research. Data & Statistics: Dental Caries in Seniors.",
+  "url": "https://www.nidcr.nih.gov/research/data-statistics/dental-caries/seniors",
+  "kind": "html",
+  "date": "2024"
+ },
+ "nidcr-perio-adults": {
+  "title": "Periodontal Disease in Adults (Age 30 or Older)",
+  "org": "NIDCR",
+  "citation": "National Institute of Dental and Craniofacial Research. Data & Statistics: Periodontal Disease in Adults.",
+  "url": "https://www.nidcr.nih.gov/research/data-statistics/periodontal-disease/adults",
+  "kind": "html",
+  "date": "2024"
+ },
+ "seer-oral-statfacts": {
+  "title": "Cancer Stat Facts: Oral Cavity and Pharynx Cancer",
+  "org": "NCI SEER",
+  "citation": "National Cancer Institute, Surveillance, Epidemiology, and End Results Program. Cancer Stat Facts: Oral Cavity and Pharynx Cancer.",
+  "url": "https://seer.cancer.gov/statfacts/html/oralcav.html",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hp2030-oral": {
+  "title": "Healthy People 2030: Oral Conditions objectives",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030: Oral Conditions.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hp2030-oh-01": {
+  "title": "Healthy People 2030: OH-01 Reduce the proportion of children and adolescents with lifetime tooth decay",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030, objective OH-01.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions/reduce-proportion-children-and-adolescents-lifetime-tooth-decay-oh-01",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hp2030-oh-02": {
+  "title": "Healthy People 2030: OH-02 Reduce the proportion of children and adolescents with active and untreated tooth decay",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030, objective OH-02.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions/reduce-proportion-children-and-adolescents-active-and-untreated-tooth-decay-oh-02",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hp2030-oh-03": {
+  "title": "Healthy People 2030: OH-03 Reduce the proportion of adults with active or untreated tooth decay",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030, objective OH-03.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions/reduce-proportion-adults-active-or-untreated-tooth-decay-oh-03",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hp2030-oh-05": {
+  "title": "Healthy People 2030: OH-05 Reduce the proportion of adults aged 45 years and over who have lost all their teeth",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030, objective OH-05.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions/reduce-proportion-adults-aged-45-years-and-over-who-have-lost-all-their-teeth-oh-05",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hp2030-oh-06": {
+  "title": "Healthy People 2030: OH-06 Reduce the proportion of adults aged 45 years and over with moderate and severe periodontitis",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030, objective OH-06.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions/reduce-proportion-adults-aged-45-years-and-over-moderate-and-severe-periodontitis-oh-06",
+  "kind": "html",
+  "date": "2025"
+ },
+ "nchs-db53-fluorosis": {
+  "title": "Prevalence and Severity of Dental Fluorosis in the United States, 1999-2004 (NCHS Data Brief No. 53)",
+  "org": "CDC / NCHS",
+  "citation": "Beltrán-Aguilar ED, Barker L, Dye BA. NCHS Data Brief No. 53. Hyattsville, MD: National Center for Health Statistics; 2010.",
+  "url": "https://www.cdc.gov/nchs/products/databriefs/db53.htm",
+  "kind": "html",
+  "date": "2010"
+ },
+ "ihs-cpi-guide": {
+  "title": "Protocol: IHS Community Periodontal Index (CPI) Guide",
+  "org": "Indian Health Service",
+  "citation": "Indian Health Service, Division of Oral Health. Protocol - IHS Community Periodontal Index (CPI) Guide.",
+  "url": "https://www.ihs.gov/DOH/documents/perio/Protocol%20-%20IHS%20Community%20Periodontal%20Index%20(CPI)%20Guide.pdf",
+  "kind": "pdf",
+  "date": "undated"
+ },
+ "bmcoh-sic-2011": {
+  "title": "Inequalities of caries experience in Nevada youth expressed by DMFT index vs. Significant Caries Index (SiC) over time",
+  "org": "BMC Oral Health",
+  "citation": "Ditmyer M, Dounis G, Mobley C, Schwarz E. BMC Oral Health. 2011;11:12.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3082236/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3082236/fullTextXML",
+  "kind": "xml",
+  "date": "2011"
+ },
+ "ccid-icdas-2021": {
+  "title": "Ability of Dentists and Students to Detect Caries by Using the International Caries Detection and Assessment System",
+  "org": "Clin Cosmet Investig Dent",
+  "citation": "Clin Cosmet Investig Dent. 2021.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436776/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8436776/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "jcm-perio-screen-2021": {
+  "title": "Accuracy of a 7-Item Patient-Reported Stand-Alone Tool for Periodontitis Screening",
+  "org": "J Clin Med",
+  "citation": "Sekundo C, Bölk T, Kalmus O, et al. J Clin Med. 2021;10(2):287.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7830157/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7830157/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "jisp-indices-2023": {
+  "title": "Comparison of clinical indices with halitosis grading in chronic periodontitis: A randomized control trial",
+  "org": "J Indian Soc Periodontol",
+  "citation": "J Indian Soc Periodontol. 2023 (PMC10431231).",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10431231/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10431231/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "hp2030-oh-04": {
+  "title": "Healthy People 2030: OH-04 Reduce the proportion of older adults with untreated root surface decay",
+  "org": "ODPHP, HHS",
+  "citation": "Office of Disease Prevention and Health Promotion. Healthy People 2030, objective OH-04.",
+  "url": "https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/oral-conditions/reduce-proportion-older-adults-untreated-root-surface-decay-oh-04",
+  "kind": "html",
+  "date": "2025"
+ },
+ "ecfr-141-62": {
+  "title": "40 CFR 141.62 Maximum contaminant levels (MCLs) for inorganic contaminants",
+  "org": "eCFR (EPA)",
+  "citation": "40 CFR 141.62",
+  "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-G/section-141.62",
+  "kind": "html",
+  "date": "2026-12-11"
+ },
+ "ecfr-143-3": {
+  "title": "40 CFR 143.3 Secondary maximum contaminant levels",
+  "org": "eCFR (EPA)",
+  "citation": "40 CFR 143.3",
+  "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-143/section-143.3",
+  "kind": "html",
+  "date": "2026-12-11"
+ },
+ "epa-fluoride-dw": {
+  "title": "Fluoride in Drinking Water",
+  "org": "US EPA",
+  "citation": "EPA Safe Drinking Water Act page",
+  "url": "https://www.epa.gov/sdwa/fluoride-drinking-water",
+  "kind": "html",
+  "date": "2026"
+ },
+ "fr-epa-fluoride-2026": {
+  "title": "Fluoride in drinking water: preliminary assessment plan (Federal Register notice)",
+  "org": "US EPA / Federal Register",
+  "citation": "Fed Regist. 2026 Jan 28;91(18), FR Doc. 2026-01657",
+  "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-28/html/2026-01657.htm",
+  "kind": "html",
+  "date": "2026-01-28"
+ },
+ "mmwr-fluoridation-1999": {
+  "title": "Achievements in Public Health, 1900-1999: Fluoridation of Drinking Water to Prevent Dental Caries",
+  "org": "CDC",
+  "citation": "MMWR 1999;48(41):933-940",
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm4841a1.htm",
+  "kind": "html",
+  "date": "1999-10-22"
+ },
+ "mmwr-ten-achievements-1999": {
+  "title": "Ten Great Public Health Achievements -- United States, 1900-1999",
+  "org": "CDC",
+  "citation": "MMWR 1999;48(12):241-243",
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/00056796.htm",
+  "kind": "html",
+  "date": "1999-04-02"
+ },
+ "cdc-fluoridation-about": {
+  "title": "About Community Water Fluoridation",
+  "org": "CDC",
+  "citation": "CDC Community Water Fluoridation",
+  "url": "https://www.cdc.gov/fluoridation/about/index.html",
+  "kind": "html",
+  "date": "2024-05-15"
+ },
+ "cdc-fluoridation-stats-2022": {
+  "title": "2022 Water Fluoridation Statistics",
+  "org": "CDC",
+  "citation": "CDC Water Fluoridation Data and Statistics",
+  "url": "https://www.cdc.gov/fluoridation/php/statistics/2022-water-fluoridation-statistics.html",
+  "kind": "html",
+  "date": "2024"
+ },
+ "ntp-fluoride-2024": {
+  "title": "NTP Monograph on the State of the Science Concerning Fluoride Exposure and Neurodevelopment and Cognition",
+  "org": "National Toxicology Program (NIEHS)",
+  "citation": "NTP Monograph 08, August 2024",
+  "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/noncancer/completed/fluoride",
+  "kind": "html",
+  "date": "2024-08"
+ },
+ "fda-fluoride-2025": {
+  "title": "FDA Acts to Protect Children from Unapproved Fluoride Drug Products",
+  "org": "US FDA",
+  "citation": "FDA press announcement, 2025-10-31",
+  "url": "https://www.fda.gov/news-events/press-announcements/fda-acts-protect-children-unapproved-fluoride-drug-products",
+  "kind": "html",
+  "date": "2025-10-31"
+ },
+ "uspstf-caries-2021": {
+  "title": "Prevention of Dental Caries in Children Younger Than 5 Years: Screening and Interventions",
+  "org": "US Preventive Services Task Force",
+  "citation": "USPSTF Recommendation Statement, December 2021",
+  "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/prevention-of-dental-caries-in-children-younger-than-age-5-years-screening-and-interventions1",
+  "kind": "html",
+  "date": "2021-12-07"
+ },
+ "mmwr-sealants-2016": {
+  "title": "Vital Signs: Dental Sealant Use and Untreated Tooth Decay Among U.S. School-Aged Children",
+  "org": "CDC",
+  "citation": "MMWR 2016;65(41):1141-1145",
+  "url": "https://www.cdc.gov/mmwr/volumes/65/wr/mm6541e1.htm",
+  "kind": "html",
+  "date": "2016-10-21"
+ },
+ "mmwr-fluoride-2001": {
+  "title": "Recommendations for Using Fluoride to Prevent and Control Dental Caries in the United States",
+  "org": "CDC",
+  "citation": "MMWR Recomm Rep 2001;50(RR-14):1-42",
+  "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5014a1.htm",
+  "kind": "html",
+  "date": "2001-08-17"
+ },
+ "ada-fluoride-supplements": {
+  "title": "Fluoride: Topical and Systemic Supplements",
+  "org": "American Dental Association",
+  "citation": "ADA Oral Health Topics",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/fluoride-topical-and-systemic-supplements",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ada-fluoride-toothpaste": {
+  "title": "Toothpastes",
+  "org": "American Dental Association",
+  "citation": "ADA Oral Health Topics",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/toothpastes",
+  "kind": "html",
+  "date": "2026"
+ },
+ "cochrane-fluoridation-2024": {
+  "title": "Water fluoridation for the prevention of dental caries (plain language summary)",
+  "org": "Cochrane",
+  "citation": "Iheozor-Ejiofor Z et al. Cochrane Database Syst Rev 2024;10:CD010856",
+  "url": "https://www.cochrane.org/CD010856/ORAL_water-fluoridation-prevention-dental-caries",
+  "kind": "html",
+  "date": "2024-10-04"
+ },
+ "utah-hb81-2025": {
+  "title": "H.B. 81 Fluoride Amendments (2025 General Session), enrolled",
+  "org": "Utah State Legislature",
+  "citation": "Utah H.B. 81, 2025",
+  "url": "https://le.utah.gov/~2025/bills/static/HB0081.html",
+  "kind": "html",
+  "date": "2025-03"
+ },
+ "crs-fluoride-2025": {
+  "title": "The Development of Federal Recommendations and Regulations for Fluoride in Drinking Water",
+  "org": "Congressional Research Service",
+  "citation": "CRS Report R48539",
+  "url": "https://www.congress.gov/crs_external_products/R/PDF/R48539/R48539.1.pdf",
+  "kind": "pdf",
+  "date": "2025"
+ },
+ "ca9-fww-2026": {
+  "title": "Food & Water Watch, Inc. v. EPA, No. 25-384 (9th Cir.), memorandum",
+  "org": "US Court of Appeals for the Ninth Circuit",
+  "citation": "No. 25-384 (9th Cir. May 21, 2026) (unpublished)",
+  "url": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2026/05/21/25-384.pdf",
+  "kind": "pdf",
+  "date": "2026-05-21"
+ },
+ "usc-1396d": {
+  "title": "42 U.S.C. 1396d: Definitions (Medicaid)",
+  "org": "U.S. Government Publishing Office (govinfo), United States Code, 2023 edition",
+  "citation": "42 U.S.C. 1396d",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXIX-sec1396d.htm",
+  "kind": "html",
+  "date": "2024"
+ },
+ "usc-1395y": {
+  "title": "42 U.S.C. 1395y: Exclusions from coverage and medicare as secondary payer",
+  "org": "U.S. Government Publishing Office (govinfo), United States Code, 2023 edition",
+  "citation": "42 U.S.C. 1395y",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVIII-partE-sec1395y.htm",
+  "kind": "html",
+  "date": "2024"
+ },
+ "usc-1397cc": {
+  "title": "42 U.S.C. 1397cc: Coverage requirements for children’s health insurance",
+  "org": "U.S. Government Publishing Office (govinfo), United States Code, 2023 edition",
+  "citation": "42 U.S.C. 1397cc",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXXI-sec1397cc.htm",
+  "kind": "html",
+  "date": "2024"
+ },
+ "usc-254b": {
+  "title": "42 U.S.C. 254b: Health centers",
+  "org": "U.S. Government Publishing Office (govinfo), United States Code, 2023 edition",
+  "citation": "42 U.S.C. 254b",
+  "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap6A-subchapII-partD-subparti-sec254b.htm",
+  "kind": "html",
+  "date": "2024"
+ },
+ "ecfr-42-5": {
+  "title": "42 CFR Part 5: Designation of Health Professional(s) Shortage Areas",
+  "org": "eCFR, Office of the Federal Register",
+  "citation": "42 CFR part 5 and appendix B",
+  "url": "https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-5",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ecfr-45-156-110": {
+  "title": "45 CFR 156.110: EHB-benchmark plan standards",
+  "org": "eCFR, Office of the Federal Register",
+  "citation": "45 CFR 156.110",
+  "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-156/subpart-B/section-156.110",
+  "kind": "html",
+  "date": "2026"
+ },
+ "medicaid-dental": {
+  "title": "Dental Care (Medicaid benefits)",
+  "org": "Centers for Medicare & Medicaid Services",
+  "citation": "medicaid.gov, Dental Care",
+  "url": "https://www.medicaid.gov/medicaid/benefits/dental-care",
+  "kind": "html",
+  "date": "2026"
+ },
+ "cms-medicare-dental": {
+  "title": "Medicare Dental Coverage",
+  "org": "Centers for Medicare & Medicaid Services",
+  "citation": "cms.gov, Medicare Dental Coverage",
+  "url": "https://www.cms.gov/medicare/coverage/dental",
+  "kind": "html",
+  "date": "2026"
+ },
+ "medicare-gov-dental": {
+  "title": "Dental services (Medicare coverage)",
+  "org": "Centers for Medicare & Medicaid Services",
+  "citation": "medicare.gov, Dental services",
+  "url": "https://www.medicare.gov/coverage/dental-services",
+  "kind": "html",
+  "date": "2026"
+ },
+ "hcgov-dental": {
+  "title": "Dental coverage in the Health Insurance Marketplace",
+  "org": "HealthCare.gov (CMS)",
+  "citation": "HealthCare.gov, Dental coverage",
+  "url": "https://www.healthcare.gov/coverage/dental-coverage/",
+  "kind": "html",
+  "date": "2026"
+ },
+ "nchs-db435": {
+  "title": "Dental Care Utilization Among Adults Aged 18-64: United States, 2019 and 2020 (NCHS Data Brief No. 435)",
+  "org": "CDC, National Center for Health Statistics",
+  "citation": "Cha AE, Cohen RA. NCHS Data Brief No. 435, April 2022",
+  "url": "https://www.cdc.gov/nchs/products/databriefs/db435.htm",
+  "kind": "html",
+  "date": "2022-04"
+ },
+ "nchs-hus-dental": {
+  "title": "Health, United States: Dental Visits",
+  "org": "CDC, National Center for Health Statistics",
+  "citation": "Health, United States, topic page: Dental Visits",
+  "url": "https://www.cdc.gov/nchs/hus/topics/dental-visits.htm",
+  "kind": "html",
+  "date": "2024"
+ },
+ "cms-quality-measures": {
+  "title": "Quality Measures",
+  "org": "Centers for Medicare & Medicaid Services",
+  "citation": "cms.gov, Quality Measures",
+  "url": "https://www.cms.gov/medicare/quality/measures",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ada-hpi-dental-expenses": {
+  "title": "National Dental Expenditures, 2024",
+  "org": "American Dental Association, Health Policy Institute",
+  "citation": "ADA HPI, National Dental Expenditures",
+  "url": "https://www.ada.org/resources/research/health-policy-institute/dental-care-market/national-dental-expenses",
+  "kind": "html",
+  "date": "2026"
+ },
+ "cms-nhe-highlights": {
+  "title": "National Health Expenditures 2024 Highlights",
+  "org": "Centers for Medicare & Medicaid Services, Office of the Actuary",
+  "citation": "CMS NHE highlights",
+  "url": "https://www.cms.gov/files/document/highlights.pdf",
+  "kind": "pdf",
+  "date": "2026-01"
+ },
+ "ada-glossary-admin": {
+  "title": "Glossary of Dental Administrative Terms (CDT)",
+  "org": "American Dental Association",
+  "citation": "ADA CDT Glossary of Dental Administrative Terms",
+  "url": "https://www.ada.org/publications/cdt/glossary-of-dental-administrative-terms",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ada-dental-plan-overview": {
+  "title": "Dental Plan Overview",
+  "org": "American Dental Association",
+  "citation": "ADA, Dental Plan Overview",
+  "url": "https://www.ada.org/resources/practice/dental-insurance/dental-plan-overview",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ada-plan-limitations": {
+  "title": "Typical Dental Plan Benefits and Limitations",
+  "org": "American Dental Association",
+  "citation": "ADA, Typical Dental Plan Benefits and Limitations",
+  "url": "https://www.ada.org/resources/practice/dental-insurance/typical-dental-plan-benefits-and-limitations",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ada-ed-referrals": {
+  "title": "Emergency Department Referrals (Action for Dental Health)",
+  "org": "American Dental Association",
+  "citation": "ADA, Emergency department referrals",
+  "url": "https://www.ada.org/resources/community-initiatives/action-for-dental-health/emergency-department-referrals",
+  "kind": "html",
+  "date": "2026"
+ },
+ "hcup-dental-ed": {
+  "title": "Emergency Department Visits for Dental-Related Conditions (HCUP analysis)",
+  "org": "Agency for Healthcare Research and Quality, HCUP",
+  "citation": "AHRQ HCUP at a glance",
+  "url": "https://hcup-us.ahrq.gov/reports/ataglance/AHRQHCUPanalysisDentalEDvsts.pdf",
+  "kind": "pdf",
+  "date": "2022-07"
+ },
+ "hrsa-hpsa-quarterly": {
+  "title": "Designated Health Professional Shortage Areas Statistics (quarterly report)",
+  "org": "Health Resources and Services Administration",
+  "citation": "data.hrsa.gov HPSA quarterly report",
+  "url": "https://data.hrsa.gov/Default/GenerateHPSAQuarterlyReport",
+  "kind": "html",
+  "date": "2026"
+ },
+ "ada-news-dt-2024": {
+  "title": "ADA opposes new dental therapy model legislation",
+  "org": "American Dental Association (ADA News)",
+  "citation": "ADA News, September 2024",
+  "url": "https://adanews.ada.org/ada-news/2024/september/ada-opposes-new-dental-therapy-model-legislation/",
+  "kind": "html",
+  "date": "2024-09"
+ },
+ "mn-150a105": {
+  "title": "Minnesota Statutes 150A.105: Dental therapist",
+  "org": "Minnesota Office of the Revisor of Statutes",
+  "citation": "Minn. Stat. 150A.105",
+  "url": "https://www.revisor.mn.gov/statutes/cite/150A.105",
+  "kind": "html",
+  "date": "2025"
+ },
+ "pmc-salmond-2017": {
+  "title": "Healthcare Transformation and Changing Roles for Nursing",
+  "org": "Orthopaedic Nursing (peer-reviewed; open access in PMC)",
+  "citation": "Salmond SW, Echevarria M. Orthop Nurs. 2017;36(1):12-25. doi:10.1097/NOR.0000000000000308",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5266427/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5266427/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "dqa-2026-sealant-1": {
+  "title": "Sealant Receipt on Permanent 1st Molars: 2026 measure specifications (program/plan level)",
+  "org": "American Dental Association, Dental Quality Alliance",
+  "citation": "DQA 2026 measure specifications",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/research/dqa/dental-quality-measures/2026/2026_sealant_first_molar_final.pdf",
+  "kind": "pdf",
+  "date": "2026"
+ },
+ "dqa-2026-fluoride-child": {
+  "title": "Topical Fluoride for Children: 2026 measure specifications (program/plan level)",
+  "org": "American Dental Association, Dental Quality Alliance",
+  "citation": "DQA 2026 measure specifications",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/research/dqa/dental-quality-measures/2026/2026_topical_fluoride_d_oh_doh_final.pdf",
+  "kind": "pdf",
+  "date": "2026"
+ },
+ "dqa-2026-util-child": {
+  "title": "Utilization of Services, Dental Services: 2026 measure specifications (program/plan level)",
+  "org": "American Dental Association, Dental Quality Alliance",
+  "citation": "DQA 2026 measure specifications",
+  "url": "https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/resources/research/dqa/dental-quality-measures/2026/2026_utilization_of_services_child_dental_final.pdf",
+  "kind": "pdf",
+  "date": "2026"
+ },
+ "ada-teledentistry": {
+  "title": "ADA Policy on Teledentistry",
+  "org": "American Dental Association",
+  "citation": "ADA current policies, Policy on Teledentistry",
+  "url": "https://www.ada.org/about/governance/current-policies/ada-policy-on-teledentistry",
+  "kind": "html",
+  "date": "2020"
+ },
+ "nchs-dental-fastats": {
+  "title": "FastStats: Oral and Dental Health",
+  "org": "CDC, National Center for Health Statistics",
+  "citation": "FastStats, Oral and Dental Health",
+  "url": "https://www.cdc.gov/nchs/fastats/dental.htm",
+  "kind": "html",
+  "date": "2026"
+ }
+}

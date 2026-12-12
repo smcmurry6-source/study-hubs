@@ -739,6 +739,31 @@ function lint(hub, A){
       notes.push(`${hub}: ${Object.keys(REC).length} recording(s) offered${files['timmy-time'] ? ' and Timmy Time' : ''}` + (none.length ? `; not narrated (the device's voice): ${Object.entries(byLevel).map(([l, n]) => l === 'the study guide' ? l : `${n} ${l}`).join(', ')}` : ''));
     }
   }
+  if (hub === 'boards') lintBoards(A);
+}
+
+/* boards hub: the BUILD_SPEC 4.7 item rules on the published data (hubs/boards/content/, written by tools/build-boards.js),
+   through the same checks as the build (tools/boards/lint-core.cjs) and the fact records in src/boards/facts. The converter
+   writes a box as the engine's rows (Patient, Chief complaint, History, Findings, the lists joined by "; "), read back here;
+   Core is notes.json's plain and Deep dive its full (Core alone, when a unit has no Deep dive, is full). */
+function lintBoards(A){
+  const core = require('../boards/lint-core.cjs'), cfg = require('../../src/boards/config.js');
+  const box = rows => { if (!Array.isArray(rows)) return rows; const b = {}, f = { Patient: 'patient', 'Chief complaint': 'cc', History: 'hx', Findings: 'findings' };
+    rows.forEach(([k, v]) => { const n = f[k] || k; b[n] = n === 'hx' || n === 'findings' ? String(v).split('; ') : v; }); return b; };
+  const Q = (A.QUESTIONS || []).map(q => q.pbox ? Object.assign({}, q, { pbox: box(q.pbox) }) : q);
+  const C = ((A.CORE || {}).cases || []).map(c => Object.assign({}, c, { box: box(c.box) })), L = A.LECTURES || [], N = A.NOTES || {};
+  const R = {}, D = {};
+  Object.keys(N.full || {}).forEach(u => { if ((N.plain || {})[u]) { R[u] = N.plain[u]; D[u] = N.full[u]; } else R[u] = N.full[u]; });
+  const secIds = html => [...String(html || '').matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
+  const r = core.lintBoards({ items: Q, cases: C, enabledTypes: cfg.ENABLED_TYPES, lintFactRecords: false,
+    hasSec: (lec, sec) => R[lec] ? secIds(R[lec]).includes(sec) : null });
+  r.errors.forEach(f => problems.push(`boards: ${f.id} [${f.check}] ${f.msg}`));
+  const taught = new Set(L.filter(l => l.status === 'taught').map(l => l.id)), qids = new Set(Q.map(q => q.id));
+  Q.forEach(q => { if (!taught.has(q.lec)) problems.push(`boards: ${q.id} is published but unit ${q.lec} is not taught`); });
+  Object.keys(R).forEach(u => { if (!taught.has(u)) problems.push(`boards: unit ${u}'s notes are published but it is not taught`); });
+  C.forEach(c => (c.items || []).forEach(id => { if (!qids.has(id)) problems.push(`boards: case ${c.id} lists ${id}, which is not published`); }));
+  Object.keys(D).forEach(u => { if (secIds(R[u]).join() !== secIds(D[u]).join()) problems.push(`boards: ${u} Core and Deep dive notes have different section ids`); });
+  notes.push(`boards: lint of the published data: ${L.length} units (${taught.size} taught), ${Q.length} items, ${C.length} cases, ${r.errors.length} errors, ${r.warnings.length} warnings`);
 }
 
 (async () => {
@@ -1089,13 +1114,19 @@ function lint(hub, A){
        fixture: the first hub with questions, its page and content rewritten on the way here (in this test only, in a context
        of its own), with { plain: "Core", full: "Deep dive" }, "hy": false, and in one lecture a heading and a <section>
        with ids that its questions name (the heading in As taught only, the section in both levels). */
-    if (!vp.isMobile && firstHub.length) {
-      const hub = firstHub[0], name = `${hub} as a fixture with notes.levels, "hy": false and sections (${label})`;
+    /* The fixture's hub is the first one with a lecture to build it from (Plain English notes, an h4 in As taught, 3
+       questions): among the hubs checked, then the repo's other hubs on the engine. Since pharm was taught (T-18, 2026-12-06)
+       boards has questions, and so comes first, but it has these settings for real (walked above) and no h4 in its notes. */
+    const fixLec = h => { try { const rd = f => JSON.parse(fs.readFileSync(content(h, f), 'utf8')), core = rd('core.json'), Q = rd('questions.json'), N = rd('notes.json');
+      return (core.lectures || []).find(l => (N.plain || {})[l.id] && /<h4\b/.test((N.full || {})[l.id] || '') && Q.filter(q => q.lec === l.id).length >= 3) || null; } catch (e) { return null; } };
+    const fixHub = !vp.isMobile && firstHub.length ? engineHubs.concat(allHubs.filter(h => !engineHubs.includes(h) && fs.existsSync(content(h, 'core.json')))).find(h => qCount(h) && fixLec(h)) : null;
+    if (!vp.isMobile && firstHub.length && !fixHub) notes.push(`notes.levels fixture (${label}): no hub has a lecture with Plain English notes, an h4 and 3 questions to build it from, not walked`);
+    if (fixHub) {
+      const hub = fixHub, name = `${hub} as a fixture with notes.levels, "hy": false and sections (${label})`;
       const rd = f => JSON.parse(fs.readFileSync(content(hub, f), 'utf8'));
       const core = rd('core.json'), Q = rd('questions.json'), N = rd('notes.json');
-      const L = (core.lectures || []).find(l => (N.plain || {})[l.id] && /<h4\b/.test((N.full || {})[l.id] || '') && Q.filter(q => q.lec === l.id).length >= 3);
-      if (!L) problems.push(`${name}: no lecture with Plain English notes, an h4 and 3 questions to build the fixture from`);
-      else {
+      const L = fixLec(hub);
+      {
         const lq = Q.filter(q => q.lec === L.id);
         core.hy = false; core.likelyTopics = []; core.index = (core.index || []).map(x => [x[0], x[1], 0, x[3]]);
         Q.forEach(q => { delete q.likely; });

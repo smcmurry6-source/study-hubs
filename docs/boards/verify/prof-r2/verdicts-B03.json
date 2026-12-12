@@ -1,0 +1,32 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "B ('a discount the plan does not cover') describes the copay waiver itself in different words and overlaps A; both are wrong for the same reason, so the item effectively has one strong distractor (A or B) plus C.", "suggestion": "Replace B with a different plausible misreading, e.g. 'Failing to obtain the patient's written consent to the waiver' or 'Violating the patient's confidentiality by billing the insurer'."},
+    {"check": "giveaway", "severity": "low", "detail": "The stem's 'listing the full fee as the charge' points straight at D's 'misrepresenting ... the fee actually charged'.", "suggestion": "Say 'submits a claim for the procedure at the usual fee' so the misrepresentation must be inferred."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A (federal limitation period) and D (causation element) are weak: D is not a timing rule at all, so only B competes with the key.", "suggestion": "Replace D with a timing-related distractor, e.g. 'The continuing-treatment rule' is real in some states, so prefer something clearly inapplicable such as 'The res ipsa loquitur doctrine' or 'Equitable estoppel from the dentist's assurances' (if no assurances were given)."},
+    {"check": "ambiguity", "severity": "low", "detail": "The why line for B gives her age at treatment (42), which the stem leaves to arithmetic; fine, but the stem could say she was treated as an adult.", "suggestion": "Optional: 'Three years after an extraction at age 42...'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A echoes the stem's 'child patients' ('child records'), the only option that repeats a stem word.", "suggestion": "Reword A to 'Hold off: follow the state's record-retention requirement'."},
+    {"check": "citation", "severity": "low", "detail": "C's why line rests partly on HPA-20, whose 'not the clinical chart' sentence is an inference (partial record); the key itself rests on verified REC-4, so this is acceptable.", "suggestion": "Keep C's why line to the quoted part: HIPAA's 6 years applies to the documentation its Privacy Rule requires."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'actually' in the stem signals that the intuitive answer (the signed form) is wrong; D (dentist decides for the patient) is implausible.", "suggestion": "Drop 'actually'; replace D with e.g. 'The patient's verbal agreement to the procedure the dentist names'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "C describes Corah's Dental Anxiety Scale (four items about anticipated dental situations), which the MDAS modified by adding a local-anesthetic item; the why line misses the teaching point.", "suggestion": "C's why: 'That describes Corah's four-item Dental Anxiety Scale; the MDAS added a fifth item and uses a uniform five-point scale.' (Needs a cited fact if keyed on; otherwise keep as is.)"}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "D contradicts the box: Findings list caries only on primary maxillary incisors and teeth A, J, K, S, T, yet D adds pulp involvement in 'every primary molar' (B, I, L were not listed as carious) and a fistula beside tooth L, a molar with no caries recorded.", "suggestion": "Make D consistent: 'Radiographs showing pulp involvement in teeth A, J, K, S and T and a fistula draining beside tooth K'."},
+    {"check": "style", "severity": "low", "detail": "'A covered mother' is awkward and could be misread; C is also the longest option.", "suggestion": "'A mother with dental coverage who never booked after her pediatrician explained the decay, the treatment and where to get it'; trim C slightly or lengthen another option."},
+    {"check": "ambiguity", "severity": "low", "detail": "The patient box is not needed to answer; the item is a definition question dressed as a case.", "suggestion": "Acceptable; optionally tie an option to the box (e.g. the swelling at tooth S)."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "high", "detail": "D says the later Schedule II prescriptions are 'dated for earliest fill', which reads as postdating. Federal rules require every prescription to be dated the day it is issued (21 CFR 1306.05(a)); 1306.12(b) only allows written instructions giving the earliest fill date. Read literally, D is also not permitted, giving two defensible answers.", "suggestion": "Reword D: 'Writing several Schedule II prescriptions on one day for a 90-day total, each later one marked with the earliest date it may be filled'. Match the why line."},
+    {"check": "giveaway", "severity": "low", "detail": "D is noticeably the longest and most qualified option.", "suggestion": "Shorten D after the rewording."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "In A, 'too sedated' could be sedation the dentist gave, which raises a separate consent question (consent should have been obtained before sedation).", "suggestion": "Make A 'too intoxicated to follow the discussion' or state the sedation was given elsewhere."}
+  ]}
+]

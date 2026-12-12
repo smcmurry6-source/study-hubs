@@ -1,0 +1,62 @@
+[
+ {
+  "id": "PI-7",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quotes confirmed at lines 4365-4375 (R6.1) and 4334 (R6.2). Claim omitted the recommendation strength: both R6.1 and R6.2 are expert-consensus recommendations (Grade A, unanimous; R6.2 notes no clinical studies were identified, line 4340s). Claim also omitted the end points themselves (at most 1 BOP point and no suppuration) and the footnote that BOP should be a spot, not profuse, with gentle force (line 4396)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "For peri-implant mucositis, the EFP's expert-consensus recommendation is self-performed effective oral hygiene along with professional mechanical plaque removal. Treatment end points are at most 1 bleeding-on-probing point and no suppuration, checked 2 to 3 months after treatment. Retreatment is called for with 2 or more BOP sites, 1 or more sites with profuse bleeding, or suppuration.",
+  "conditions": "European guideline (EFP S3, Herrera et al., 2023); US practice may differ. Both parts are expert-consensus recommendations (R6.1, R6.2), not trial-based; the guideline found no clinical studies on oral hygiene plus professional cleaning versus either alone. BOP here means a spot of bleeding rather than profuse bleeding, with gentle probing force (about 0.2 N). The guideline does not specify one required instrument for professional plaque removal. Items must not key the end points as a diagnostic definition of mucositis."
+ },
+ {
+  "id": "PI-8",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed at lines 6066-6072 (R7.1). Claim omits that it is an expert-consensus recommendation (Grade A, strong consensus). SPIC means supportive peri-implant care (line 236); claim wording is fine."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "European guideline (EFP S3, Herrera et al., 2023); US practice may differ. This is an expert-consensus recommendation (R7.1; strong consensus, supported by indirect evidence from 15 RCTs). It is a stepwise treatment recommendation, not a guarantee that an implant can be retained or that lost tissue support can be restored; the next step depends on the outcome of reevaluation."
+ },
+ {
+  "id": "PI-9",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed at lines 6157-6168 (R7.2). Claim matches; the recommendation is expert consensus (low-quality indirect evidence), which the conditions should state."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "European guideline (EFP S3, Herrera et al., 2023); US practice may differ. Expert-consensus recommendation (R7.2), based on low-quality indirect evidence. Prosthesis cleaning, removal or modification applies only whenever needed and feasible, and periodontal therapy only as needed; it is not required for every patient."
+ },
+ {
+  "id": "PI-10",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed at lines 7750-7755 (R8.5). Claim matches; recommendation is expert consensus (Grade A, consensus rather than unanimous), which the conditions should state."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "European guideline (EFP S3, Herrera et al., 2023); US practice may differ. Expert-consensus recommendation (R8.5; consensus, not unanimous). It is a treatment-escalation criterion, not a case definition for diagnosing peri-implantitis or a guarantee of disease resolution."
+ },
+ {
+  "id": "MG-5",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "All four quotes confirmed in the full text (lines 44-50 Introduction; abstract lines 18-21). Intro says indirect CAL is something 'some authors choose' when recession is present, which the claim matches. Overestimate 0.51 mm in abstract, about 0.5 mm in the text (line 248); 75 patients, 4,757 sites with visible recession. The coronal-margin formula is now confirmed as how CAL is 'commonly measured' (lines 44-47), though the paper cites it to other works. Old condition saying only the abstract could be read is out of date."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "One observational study of 75 periodontitis patients (Brazil, 2016; the key says 2022 because of the PMC deposit date), analyzing only sites with visible recession. Different examiners made the direct and indirect measurements, which the authors list as a limitation. Items may key the sum PD + recession as the indirect estimate, and that it overestimated CAL by about 0.5 mm on average in this study. When the margin is coronal to the CEJ, CAL is commonly figured by subtracting the CEJ-to-margin distance from probing depth (Introduction); this is stated as common practice, not tested. Do not treat the indirect sum as a direct measurement or a diagnosis threshold, or one study's 0.5 mm as a general rule."
+ }
+]

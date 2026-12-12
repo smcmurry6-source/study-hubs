@@ -1,0 +1,37 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem defines the measure in its parenthesis ('the share of enrolled children younger than 21 with any dental service') and option C restates that definition ('A larger share of enrolled children used dental services'). A student can match words without knowing that a DQA utilization measure is a use-of-services measure and not a quality or outcome measure.", "suggestion": "Drop the parenthetical definition from the stem (name it only as the DQA Utilization of Services measure), or keep it and reword C so it does not echo the stem, e.g. 'More enrolled children had contact with a dentist during the year.'"},
+    {"check": "distractor", "severity": "low", "detail": "D (sealants by age 10) is weak: nothing in the stem connects to sealants, so it is eliminated by anyone who reads the definition.", "suggestion": "Replace D with a more tempting misreading, e.g. 'The program's unmet dental need fell by 7 percentage points.'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The memory cue lists extractions as excluded by statute without qualification, while R03 (next item) teaches that an extraction to clear infection before valve replacement can be covered.", "suggestion": "Write the cue as 'routine fillings, cleanings, extractions, dentures'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C is A with a qualifier added ('with no records shared by her providers'), so the pair points to A as the base option. D's 'Only' is an absolute word that appears only in a distractor.", "suggestion": "Reword C so it is not A plus a clause, e.g. 'Tooth 30's treatment, billed by the dentist without the cardiologist's involvement', and replace 'Only' in D with 'The hospital stay, but not the dental treatment, ...'."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A is the only hedged option ('may add'); B, C and D are all categorical statements about every plan. Test-wise students pick the hedged option without knowing Part C.", "suggestion": "Make the options parallel in hedging, e.g. A 'Some plans add routine dental care as an extra benefit', B 'Every plan includes the same federally set dental package', C 'Every plan limits dental care to what is tied to a covered surgery', D 'No plan may cover routine dental care'."},
+    {"check": "ambiguity", "severity": "medium", "detail": "D ('Plans keep Original Medicare's exclusion of routine dental care') is true of the MA plans that offer no supplemental dental benefit, so read as a statement about some plans it is defensible. The why line itself concedes it fails only because it 'does not describe them all'.", "suggestion": "Make D explicitly universal ('All plans must keep...' or 'No plan may cover routine dental care') so it is cleanly false."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box says she is 'enrolled in her state's Medicaid program'; a partial dual (Medicare Savings Program only) gets no Medicaid dental benefits at all. The key still holds, but full-benefit status is assumed.", "suggestion": "Write 'enrolled in full Medicaid benefits in her state' in the box."},
+    {"check": "tags", "severity": "low", "detail": "Tagged CC54 while the parallel financing items R02-R04 are CC40.", "suggestion": "Align the content-category tag with the other financing items unless the split is deliberate."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C and D are a near-identical pair (same product, once vs at least twice a year), so test-wise students narrow to C/D; D also carries the qualifier 'at least'. The frequency still has to be known, so it is minor.", "suggestion": "Replace C with a different plausible product at the right frequency mismatch, e.g. '0.09% fluoride mouthrinse used once a month', or replace B (dietary tablets for a 66-year-old, an easy discard) with one."},
+    {"check": "distractor", "severity": "low", "detail": "B (dietary fluoride tablets) is implausible for a 66-year-old and adds little.", "suggestion": "Replace with an over-the-counter 0.05% sodium fluoride rinse, which is not among the ADA 2013 professional/prescription options."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The key D is clearly the longest and most specific option (about 85 characters, with two mechanisms named) against roughly 60 for A-C. C's 'Only' is an absolute word that appears only in a distractor.", "suggestion": "Shorten D to 'Mainly after eruption, acting topically on the enamel surface' and give A-C similar length; change C to 'Mainly in children, by hardening enamel still forming'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box says he brushes with 'a children's toothpaste' without saying whether it has fluoride; many children's toothpastes are fluoride-free. The stem's 'fluoride toothpaste' makes the item answerable, but the box hides a teachable point. The 0.25 mg per pea figure (0.25 g at 1,000 ppm) checks out.", "suggestion": "Write 'a fluoride-free children's toothpaste' in the box, which also strengthens the case."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Computed independently: age 4 falls in the 3-6 row, 0.2 ppm falls in the <0.3 column, so the dose is 0.50 mg fluoride ion a day (about 1.1 mg sodium fluoride). The key and every why line agree. One gap: before prescribing, all of the child's water sources should be considered, and he spends 4 days a week at preschool, whose water source is not stated.", "suggestion": "Add to the box 'preschool is in the same town, on the same water supply' (or 'all his drinking water is the town supply')."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Tagged CC39 while the rest of this case set is CC54 (and R06, the same topical-fluoride fact, is CC53).", "suggestion": "Align the content-category tag with R06."},
+    {"check": "giveaway", "severity": "low", "detail": "R06's explanation (another case set) says 1.23% APF gel and the home products are for patients 6 or older, which gives away this item if seen first.", "suggestion": "Keep R06 and R10 apart in the bank's order, or drop the age clause from R06's explanation."}
+  ]}
+]
