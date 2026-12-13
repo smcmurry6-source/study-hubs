@@ -488,3 +488,7 @@ b-pubh-0169
 b-pubh-0170
 b-pubh-0171
 b-pubh-0172
+b-oper-0127 retired
+b-oper-0157 retired
+b-oper-0164 retired
+b-oper-0182 retired
