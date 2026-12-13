@@ -1,12 +1,15 @@
 // Operative dentistry, cariology and dental materials (U9): the items and cases of blueprint.json (T-21 part B,
 // 2026-12-12), drafted by helper agents from the fact records and checked by fresh checker agents
-// (docs/boards/verify/oper-r1 on). Every key traces to the fact ids in `refs`.
+// (docs/boards/verify/oper-r1 on). Every key traces to the fact ids in `refs`. 79 of the 84 drafted items passed: 64 in
+// stage 4, the rest after up to three fix rounds (verify/oper-r2 to oper-r4); five were dropped and their ids retired
+// (0102, 0127, 0157, 0164, 0182: verify/oper-r3 and oper-r4).
 const ADDED = '2026-12-12';
 const CHECKED_ON = "2026-12-13";
 const R1x1 = {"on":"2026-12-13","by":"claude checker x1, stage 4 (verify/oper-r1; not high-risk)","round":1};
 const R1x2 = {"on":"2026-12-13","by":"claude checker x2, stage 4 (verify/oper-r1)","round":1};
 const R2 = {"on":"2026-12-13","by":"claude checker x2, stage 4b (verify/oper-r2)","round":2};
 const R3 = {"on":"2026-12-13","by":"claude checker x2, stage 4b (verify/oper-r3)","round":3};
+const R4 = {"on":"2026-12-13","by":"claude checker x2, stage 4b (verify/oper-r4)","round":4};
 
 const BASE = {
   lec: 'oper', type: 'mcq',
@@ -19,7 +22,7 @@ const items = [
     id: "b-oper-0101",
     case: "c-oper-0001",
     phase: "dx",
-    checked: null,
+    checked: R4,
     stem: "Using the ADA caries risk assessment form for patients over 6, which caries-risk category fits her?",
     choices: ["Low risk","Moderate risk","High risk","Unassignable without a culture"],
     answer: 2,
@@ -37,30 +40,10 @@ const items = [
     hy: "Sorting a patient into low, moderate or high risk (ADA form: one high-risk condition makes high risk) and setting recall by that risk (AAPD) drive every caries plan." },
 
   { ...BASE,
-    id: "b-oper-0102",
-    case: "c-oper-0001",
-    phase: "dx",
-    checked: null,
-    stem: "Which comparison best explains why her exposed root surfaces decay more readily than her enamel?",
-    choices: ["Roots begin to demineralize at about pH 6.2-6.7, enamel at about 5.5","Roots begin to demineralize at about pH 5.5, enamel at about 6.2-6.7","Roots begin to demineralize at about pH 7.0-7.5, enamel at about 6.0","Roots begin to demineralize at about pH 4.5, enamel at about 5.0"],
-    answer: 0,
-    fixed: false,
-    ex: "Recession has exposed her root dentin and cementum, which are less mineralized than enamel and begin to dissolve at a higher pH, about 6.2-6.7 against about 5.5 for enamel, so a smaller acid drop after each sugared coffee starts root demineralization. The tempting wrong answer reverses the two values: the higher critical pH belongs to the root, which is why roots are the more vulnerable surface. The other options keep the right direction but give the wrong numbers.",
-    why: ["Correct. Root dentin and cementum demineralize at a higher pH (about 6.2-6.7) than enamel (about 5.5), so milder acid challenges attack them.","This reverses the values: enamel's critical pH is about 5.5, and exposed root dentin and cementum demineralize at the higher pH.","Right direction, wrong numbers: root dentin and cementum demineralize at about pH 6.2-6.7 and enamel at about 5.5; at pH 7.0-7.5 roots would dissolve in ordinary saliva.","Lower values for both, with the root lower, would make roots harder to dissolve than enamel; root dentin and cementum in fact demineralize at a higher pH, about 6.2-6.7 against about 5.5."],
-    cue: "Roots go first: critical pH about 6.2-6.7 for root, about 5.5 for enamel.",
-    refs: ["CAR-4","CAR-9"],
-    cc: "CC21",
-    fk: "FK2",
-    cog: 2,
-    diff: 2,
-    concept: "root-caries-susceptibility",
-    sec: "oper-caries" },
-
-  { ...BASE,
     id: "b-oper-0103",
     case: "c-oper-0001",
     phase: "dx",
-    checked: null,
+    checked: R4,
     stem: "Which of the facial root lesions on teeth 22 and 27, if any, are active?",
     choices: ["The tooth 22 lesion only","Both lesions","Neither lesion","The tooth 27 lesion only"],
     answer: 3,
@@ -81,7 +64,7 @@ const items = [
     id: "b-oper-0104",
     case: "c-oper-0001",
     phase: "prev",
-    checked: null,
+    checked: R4,
     stem: "According to the ADA 2018 guideline on nonrestorative treatments, which regimen is prioritized for arresting root caries lesions in an adult like her?",
     choices: ["5% sodium fluoride varnish every 3 to 6 months","1.1% sodium fluoride (5,000 ppm) toothpaste or gel daily","38% silver diamine fluoride solution once a year","1% chlorhexidine and 1% thymol varnish every 3 to 6 months"],
     answer: 1,
@@ -102,7 +85,7 @@ const items = [
     id: "b-oper-0105",
     case: "c-oper-0001",
     phase: "tx",
-    checked: null,
+    checked: R4,
     stem: "Tooth 11's cavitated distal root lesion is to be restored. Which material does the ADA 2023 restorative guideline suggest for it?",
     choices: ["High-copper dental amalgam","Microfilled resin composite","Resin-modified glass ionomer","Pressed ceramic inlay"],
     answer: 2,
@@ -1613,35 +1596,35 @@ const items = [
 const cases = [
   { id: "c-oper-0001", units: ["oper"],
     box: {"patient":"Female, 76 years old","cc":"\"My teeth keep getting cavities right at the gumline, and my mouth is always dry.\" (2 years)","hx":["Overactive bladder; depression; hypertension; type 2 diabetes (last HbA1c 6.9%)","Oxybutynin 5 mg twice daily; amitriptyline 25 mg at bedtime; lisinopril 20 mg daily; metformin 500 mg twice daily","Two root-surface restorations (teeth 6 and 28) placed 20 months ago at another office; brushes twice daily with an over-the-counter toothpaste; no flossing","No known drug allergies","Widowed, lives alone; drinks coffee with two teaspoons of sugar 4 to 5 times a day; nonsmoker"],"findings":["BP 138/84 mm Hg; pulse 76/min","Unstimulated whole saliva 0.08 mL/min over 10 minutes; mucosa dry, tongue lightly fissured","Generalized facial recession of 2 to 4 mm; probing depths 2 to 3 mm; no mobility","Tooth 27 facial root surface: plaque-covered, matte, soft lesion 3 mm wide; no restoration on tooth 27","Tooth 22 facial root surface: plaque-free, shiny, hard, dark brown lesion 2 mm wide","Tooth 11 distal root surface: cavitated lesion under the contact, food packed in it; tooth vital, no symptoms","Bitewing radiographs: no coronal carious lesions; generalized mild horizontal bone loss"]},
-    stim: [], items: ["b-oper-0101","b-oper-0102","b-oper-0103","b-oper-0104","b-oper-0105"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-oper-0101","b-oper-0103","b-oper-0104","b-oper-0105"], beats: {}, added: ADDED, checked: R4 },
 
   { id: "c-oper-0002", units: ["oper"],
     box: {"patient":"Male, 3 years old","cc":"Mother: \"His front teeth are turning brown and breaking, and he cries when he eats on the right side.\" (4 months)","hx":["No medical conditions; immunizations up to date","No medications","First dental visit 2 months ago at another office: examination attempted, child refused; no treatment","No known drug allergies; no known metal allergies","Attends day care; drinks apple juice from a sippy cup through the day and milk in a bottle at bedtime; parents decline treatment under general anesthesia"],"findings":["Weight 15 kg; afebrile","Knee-to-knee examination; cries but allows examination with cotton-roll isolation","Teeth E and F: cavitated facial and mesial lesions into dentin, soft, no pulp exposure","Teeth K and L: cavitated occlusal lesions into dentin, no pulp exposure","Tooth T: large cavitated occlusal-distal lesion; mother reports pain that wakes him at night twice last week, without any trigger","No swelling, fistula or mobility; gingiva normal"]},
-    stim: [], items: ["b-oper-0106","b-oper-0107","b-oper-0108","b-oper-0109"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-oper-0106","b-oper-0107","b-oper-0108","b-oper-0109"], beats: {}, added: ADDED, checked: R1x2 },
 
   { id: "c-oper-0003", units: ["oper"],
     box: {"patient":"Female, 34 years old","cc":"\"I want my teeth whiter for my wedding in three months.\" (1 year)","hx":["No medical conditions","Norethindrone and ethinyl estradiol (oral contraceptive) daily","Composite restoration on the mesial-incisal of tooth 8 placed 4 years ago; last cleaning 6 months ago","Allergic to sulfa drugs (rash)","Drinks 3 cups of coffee a day; nonsmoker; runs marathons"],"findings":["BP 108/68 mm Hg","Generalized yellow shade, A3 on the shade guide; restoration on tooth 8 matches the adjacent teeth","Tooth 9: small enamel chip at the mesial-incisal edge from a fork last month; no sensitivity; responds normally to cold","No carious lesions; no exposed root surfaces; gingiva pink and firm","Radiographs: no periapical radiolucencies"]},
-    stim: [], items: ["b-oper-0110","b-oper-0111","b-oper-0112","b-oper-0113"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-oper-0110","b-oper-0111","b-oper-0112","b-oper-0113"], beats: {}, added: ADDED, checked: R1x2 },
 
   { id: "c-oper-0004", units: ["oper"],
     box: {"patient":"Male, 58 years old","cc":"\"The filling on my lower right back tooth looks dark at the edge.\" (2 months)","hx":["Hypertension; gastroesophageal reflux disease","Amlodipine 5 mg daily; omeprazole 20 mg daily","MO composite on tooth 30 placed 6 years ago at another office; MOD amalgam on tooth 19 placed about 15 years ago; three new carious lesions restored in the last 2 years","No known drug allergies","Drinks 3 to 4 regular sodas a day; quit smoking 10 years ago; asks whether his \"silver filling\" should come out because of mercury"],"findings":["BP 132/82 mm Hg","Tooth 30: brown, 1 mm ditch at the mesio-occlusal margin, with plaque in it and soft dentin at its base, confined to that margin; rest of the restoration intact, proximal contact tight, no sensitivity","Tooth 19: MOD amalgam with smooth, closed margins; no caries; no cracks","Bitewing radiographs: radiolucency only at the mesio-occlusal margin of tooth 30; no other radiolucencies; bone levels normal","Generalized light plaque; probing depths 2 to 3 mm"]},
-    stim: [], items: ["b-oper-0114","b-oper-0115","b-oper-0116","b-oper-0117"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-oper-0114","b-oper-0115","b-oper-0116","b-oper-0117"], beats: {}, added: ADDED, checked: R3 },
 
   { id: "c-oper-0005", units: ["oper"],
     box: {"patient":"Male, 27 years old","cc":"\"I get a quick, sharp pain in my lower left back tooth when I drink something cold.\" (3 weeks)","hx":["Mild intermittent asthma","Albuterol inhaler as needed (last used a month ago)","Last dental visit 4 years ago; no restorations","Penicillin (hives)","Drinks two energy drinks a day; vapes nicotine daily; works night shifts"],"findings":["BP 124/78 mm Hg; pulse 82/min; SpO2 98%","Tooth 19: cavitated occlusal-distal lesion with soft, dark dentin; no swelling or sinus tract","Cold test on tooth 19: sharp response that disappears within 2 seconds after removal, like tooth 18; percussion and palpation normal","Periapical radiograph: radiolucency into the inner third of dentin, estimated remaining dentin over the distal pulp horn about 0.8 mm; periapex normal","Teeth 3 and 14: noncavitated occlusal lesions"]},
-    stim: [], items: ["b-oper-0118","b-oper-0119","b-oper-0120","b-oper-0121","b-oper-0122"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-oper-0118","b-oper-0119","b-oper-0120","b-oper-0121","b-oper-0122"], beats: {}, added: ADDED, checked: R2 },
 
   { id: "c-oper-0006", units: ["oper"],
     box: {"patient":"Female, 29 years old","cc":"\"My last dentist found some cavities while I was pregnant, and I put off fixing them until after the baby came.\" (8 months)","hx":["Delivered a healthy son 4 months ago (uncomplicated pregnancy); breastfeeding him","Prenatal vitamin daily, continued while breastfeeding; ondansetron for nausea in the first trimester, none since","Sealants as a child; last dental visit 8 months ago","No known drug allergies; no metal allergies","Nonsmoker; drinks lemon water several times a day; brushes hard with a medium-bristle brush"],"findings":["BP 112/70 mm Hg; pulse 88/min","Tooth 3: cavitated mesio-occlusal lesion into the middle third of dentin; tooth responds normally to cold","Tooth 7: cavitated distal lesion; facial and lingual walls and incisal angle intact","Tooth 12: cavitated facial cervical lesion extending 1 mm below the gingival margin; gingiva there red and bleeds on light touch; bleeding stops only briefly after retraction cord with a hemostatic agent, and a rubber dam retainer can't be seated, so isolation is limited to cord and cotton rolls","Tooth 13: noncarious, wedge-shaped facial cervical lesion with glossy, hard dentin; sharp, brief sensitivity to air","Bitewing radiographs: radiolucency in dentin on the mesial of tooth 3; no other lesions"]},
-    stim: [], items: ["b-oper-0123","b-oper-0124","b-oper-0125","b-oper-0126"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-oper-0123","b-oper-0124","b-oper-0125","b-oper-0126"], beats: {}, added: ADDED, checked: R3 },
 
   { id: "c-oper-0007", units: ["oper"],
     box: {"patient":"Male, 15 years old","cc":"\"My braces came off and now there are white marks on my front teeth.\" (2 months)","hx":["Attention-deficit/hyperactivity disorder","Methylphenidate extended-release 36 mg every morning","Orthodontic treatment completed 2 months ago; two occlusal restorations placed last year; brushes once a day","Allergic to amoxicillin (rash)","Plays high school soccer and drinks sports drinks at practice daily; snacks on chips and candy after school; lives with his mother, who had two cavities filled this year"],"findings":["Weight 58 kg; BP 116/72 mm Hg","Teeth 7, 8, 9 and 10: chalky, matte, rough white lesions on the facial surfaces outlining where brackets were, covered with plaque; no cavitation","Tooth 30: distinct white opacity in the occlusal fissures visible when wet; no cavitation","Tooth 14 distal: radiolucency in the outer half of enamel on the bitewing; no cavitation when the teeth are separated","Gingiva red and swollen along the facial margins of the anterior teeth"]},
-    stim: [], items: ["b-oper-0128","b-oper-0129","b-oper-0130"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-oper-0128","b-oper-0129","b-oper-0130"], beats: {}, added: ADDED, checked: R3 },
 
   { id: "c-oper-0008", units: ["oper"],
     box: {"patient":"Female, 47 years old","cc":"\"I want my front tooth to look better and my back tooth fixed properly.\" (6 months)","hx":["Hypothyroidism","Levothyroxine 75 micrograms daily","Clenches at night; wears an occlusal guard occasionally; tooth 9 has had an irregular, pitted facial surface since childhood; MOD amalgam on tooth 30 placed 12 years ago","No known drug allergies","Teacher; drinks two glasses of wine a week; nonsmoker"],"findings":["BP 122/76 mm Hg","Tooth 9: vital; enamel hypoplasia with pits on the facial surface; no caries","Tooth 30: lingual cusp fractured at the gingival third under the amalgam; tooth vital, no caries on radiograph","Wear facets on the canines and molars; masseters firm on palpation","Plan agreed today: lithium disilicate veneer for tooth 9 and monolithic zirconia crown for tooth 30, both cemented with resin cement; provisional restorations for 2 weeks"]},
-    stim: [], items: ["b-oper-0131","b-oper-0132","b-oper-0133","b-oper-0134"], beats: {}, added: ADDED, checked: null }
+    stim: [], items: ["b-oper-0131","b-oper-0132","b-oper-0133","b-oper-0134"], beats: {}, added: ADDED, checked: R1x2 }
 ];
 
 module.exports = { items, cases };
