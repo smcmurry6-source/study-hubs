@@ -1,0 +1,134 @@
+{
+ "gpt-2023": {
+  "title": "The Glossary of Prosthodontic Terms 2023: Tenth Edition (GPT-2023)",
+  "org": "Academy of Prosthodontics",
+  "citation": "Layton DM, Morgano SM, Muller F, et al, eds. The Glossary of Prosthodontic Terms 2023: Tenth Edition. J Prosthet Dent. 2023;130(4 Suppl 1):e1-e126. doi:10.1016/j.prosdent.2023.03.003",
+  "url": "https://archive-ouverte.unige.ch/unige:181660",
+  "fetch": "https://access.archive-ouverte.unige.ch/access/metadata/b0787207-aa2a-42ed-80d0-9c3c8bc57d9c/download",
+  "kind": "pdf",
+  "date": "2023-10"
+ },
+ "york-2009": {
+  "title": "Mandibular two implant-supported overdentures as the first choice standard of care for edentulous patients: the York Consensus Statement",
+  "org": "British Society for the Study of Prosthetic Dentistry (BSSPD)",
+  "citation": "Thomason JM, Feine J, Exley C, et al. Br Dent J. 2009;207(4):185-186. doi:10.1038/sj.bdj.2009.728",
+  "url": "https://www.nature.com/articles/sj.bdj.2009.728.pdf",
+  "kind": "pdf",
+  "date": "2009-08-22"
+ },
+ "mcgill-review-2011": {
+  "title": "Two implant overdenture: the first alternative treatment for patients with complete edentulous mandible",
+  "org": "PMC (open access)",
+  "citation": "Melescanu Imre M, Marin M, Preoteasa E, et al. J Med Life. 2011;4(2):207-209.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3124262/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3124262/fullTextXML",
+  "kind": "xml",
+  "date": "2011-05-15"
+ },
+ "ds-review-2023": {
+  "title": "Management of Chronic Atrophic Candidiasis (Denture Stomatitis): A Narrative Review",
+  "org": "PMC (open access)",
+  "citation": "Abuhajar E, Ali K, Zulfiqar G, et al. Int J Environ Res Public Health. 2023;20(4):3029. doi:10.3390/ijerph20043029",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9967389/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9967389/fullTextXML",
+  "kind": "xml",
+  "date": "2023-02-09"
+ },
+ "vd-review-2024": {
+  "title": "A Literature Review of Vertical Dimension in Prosthodontics Theory and Practice - Part 1: Theoretical Foundations",
+  "org": "PMC (open access)",
+  "citation": "Fayad MI, et al. Cureus. 2024;16(6):e61903. doi:10.7759/cureus.61903",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161034/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11161034/fullTextXML",
+  "kind": "xml",
+  "date": "2024-06"
+ },
+ "vd-review-2025": {
+  "title": "Vertical Dimension in Prosthodontics Theory and Practice (Part II): A Comprehensive Review of Vertical Dimension Determination in Prosthodontics From Classical Methods to Digital Innovation",
+  "org": "PMC (open access)",
+  "citation": "Fayad MI, et al. Cureus. 2025;17(10):e93987. doi:10.7759/cureus.93987",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12501398/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12501398/fullTextXML",
+  "kind": "xml",
+  "date": "2025-10"
+ },
+ "speech-review-2023": {
+  "title": "A Contemporary Review of Clinical Factors Involved in Speech: Perspectives from a Prosthodontist Point of View",
+  "org": "PMC (open access)",
+  "citation": "Budala DG, et al. Medicina (Kaunas). 2023;59(7):1322. doi:10.3390/medicina59071322",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10385982/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10385982/fullTextXML",
+  "kind": "xml",
+  "date": "2023-07-18"
+ },
+ "pps-retention-2014": {
+  "title": "A comparative study of retention of complete denture base with different types of posterior palatal seals: an in vivo study",
+  "org": "PMC (open access)",
+  "citation": "Chandu GS, et al. Clin Cosmet Investig Dent. 2014;6:95-100. doi:10.2147/CCIDE.S73446",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4251571/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4251571/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "buccal-shelf-2022": {
+  "title": "Evaluation of the potential denture covering area in buccal shelf with intraoral scanner",
+  "org": "PMC (open access)",
+  "citation": "Romalee W, et al. J Dent Sci. 2022;17(3):1335-1341. doi:10.1016/j.jds.2022.04.010",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9236950/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9236950/fullTextXML",
+  "kind": "xml",
+  "date": "2022-07"
+ },
+ "selective-pressure-2022": {
+  "title": "Microstrain Analysis of Selective Pressure Techniques for Mandibular Complete Denture Impression: An In Vivo Study",
+  "org": "PMC (open access)",
+  "citation": "Dadarwal A, et al. Cureus. 2022;14(3):e23673. doi:10.7759/cureus.23673",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9060722/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9060722/fullTextXML",
+  "kind": "xml",
+  "date": "2022-03"
+ },
+ "papilla-2016": {
+  "title": "Correlation between the size of the incisive papilla and the distance from the incisive papilla to the maxillary anterior teeth",
+  "org": "PMC (open access)",
+  "citation": "Shin SY, Kim TH. J Dent Sci. 2016;11(2):141-145. doi:10.1016/j.jds.2015.09.005",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6395143/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6395143/fullTextXML",
+  "kind": "xml",
+  "date": "2016-06"
+ },
+ "occlusal-plane-2014": {
+  "title": "Systematic assessment of the various controversies, difficulties, and current trends in the reestablishment of lost occlusal planes in edentulous patients",
+  "org": "PMC (open access)",
+  "citation": "Sahoo S, et al. Ann Med Health Sci Res. 2014;4(3):313-319. doi:10.4103/2141-9248.133450",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4071725/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4071725/fullTextXML",
+  "kind": "xml",
+  "date": "2014-05"
+ },
+ "edentulism-impact-2013": {
+  "title": "The impact of edentulism on oral and general health",
+  "org": "PMC (open access)",
+  "citation": "Emami E, de Souza RF, Kabawat M, Feine JS. Int J Dent. 2013;2013:498305. doi:10.1155/2013/498305",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3664508/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3664508/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "fda-denture-adhesives": {
+  "title": "Denture Adhesives",
+  "org": "US Food and Drug Administration",
+  "citation": "FDA, Medical Devices: Dental Devices, Denture Adhesives (content current as of 09/04/2018)",
+  "url": "https://www.fda.gov/medical-devices/dental-devices/denture-adhesives",
+  "kind": "html",
+  "date": "2018-09-04"
+ },
+ "ada-dentures": {
+  "title": "Denture Care and Maintenance (Oral Health Topics)",
+  "org": "American Dental Association",
+  "citation": "ADA Library & Archives, Oral Health Topics: Denture Care and Maintenance (last updated April 12, 2023)",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/dentures",
+  "kind": "html",
+  "date": "2023-04-12"
+ }
+}

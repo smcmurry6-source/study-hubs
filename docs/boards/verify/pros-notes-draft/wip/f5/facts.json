@@ -1,0 +1,947 @@
+{
+ "unit": "pros",
+ "facts": [
+  {
+   "id": "RPD-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Kennedy classification of partially edentulous arches has four classes: Class I, bilateral edentulous areas posterior to the remaining natural teeth; Class II, a unilateral edentulous area posterior to the remaining teeth; Class III, a unilateral edentulous area with natural teeth both in front of and behind it (a bounded space); Class IV, a single bilateral edentulous area anterior to the remaining natural teeth (so it crosses the midline). Any edentulous areas besides the one that sets the class are modification spaces.",
+   "conditions": "GPT-10 (2023) wording. 'Crosses the midline' is our reading of 'single bilateral edentulous area located anterior'; the glossary does not use the word midline. Kennedy's original is variably dated 1923, 1925 and 1928: don't key a date.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "Kennedy classification of removable partial dentures",
+     "quote": "Class I: bilateral edentulous areas located posterior to the remaining natural teeth; Class II: a unilateral edentulous area located posterior to the remaining natural teeth"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "Kennedy classification of removable partial dentures",
+     "quote": "Class III: a unilateral edentulous area with natural teeth located both anterior and posterior to it; Class IV: a single bilateral edentulous area located anterior to the remaining natural teeth"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "Kennedy classification of removable partial dentures",
+     "quote": "edentulous areas, in addition to those determining the main types, were designated as modification spaces"
+    }
+   ],
+   "see": [
+    "RPD-2",
+    "RPD-3"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "kennedy-classification",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-2",
+   "status": "partial",
+   "risk": "medium",
+   "claim": "Applegate's Rules are the rules, named for O. C. Applegate, that govern how the Kennedy system is applied, chiefly how modification spaces are counted. The glossary names them but does not list them.",
+   "conditions": "UNSUPPORTED (fact gap): the individual rules taught as 'Applegate's eight rules' (classify after any extractions that would change the class; a missing third molar not to be replaced is ignored, one used as an abutment counts; a missing second molar not to be replaced is ignored; the most posterior edentulous area always determines the class; only the number of modification spaces counts, not their extent; Class IV has no modification spaces) were found only in lecture slides and course handouts, never in a PMC review, glossary or ACP source. Don't key an item on a specific rule or rule number from this record; numbering differs between teaching sources. What the glossary carries: the rules exist, are eponymous, and concern modification spaces.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "Applegate's Rules",
+     "quote": "Applegate’s Rules: eponym for rules of modification spaces that govern application of the Kennedy system"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "Kennedy classification of removable partial dentures",
+     "quote": "O. C. Applegate’s Rules govern application of the Kennedy system"
+    }
+   ],
+   "see": [
+    "RPD-1"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "applegate-rules",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A tooth-supported RPD base restores a space with an abutment tooth at each end and depends on the teeth for support; the covered tissue is not used for primary support (Kennedy Class III). An extension-base (distal-extension) RPD is supported and retained by natural teeth anterior to the base, with part of the functional load carried by the residual ridge: a tooth-tissue-supported prosthesis (Kennedy Classes I and II), which is the most common clinical situation.",
+   "conditions": "Mapping the support types to Kennedy classes is our synthesis of the glossary definitions with Takebe 2025 ('extension-base ... (tooth-tissue-supported ...)'); the glossary does not list Kennedy classes under these entries.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "tooth-supported base",
+     "quote": "a removable dental prosthesis base that restores an edentulous region that has abutment teeth at each end for support. The tissue that it covers is not used for primary support"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "tooth-supported",
+     "quote": "a term used to describe a dental prosthesis or part of a prosthesis that depends entirely on the natural teeth for support"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "extension-base removable partial denture",
+     "quote": "denture that is supported and retained by natural teeth anterior to the denture base and in which a portion of the functional force vector of the base is carried by the residual ridge"
+    },
+    {
+     "src": "bmc-rpd-support-bracing-2025",
+     "loc": "Background",
+     "quote": "Most clinical cases of removable partial dentures involve extension-base removable partial dentures (tooth-tissue-supported removable partial dentures)"
+    }
+   ],
+   "see": [
+    "RPD-1",
+    "RPD-4"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "rpd-support-types",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A distal-extension RPD rotates because its support is mixed: the abutment teeth (periodontal ligament) and the residual ridge mucosa compress by different amounts under load, so the base moves tissueward and the denture tends to rotate about the fulcrum line, an imaginary line through the most distal cross-arch occlusal rests. The terminal abutment acts as a cantilever and receives distal torque.",
+   "conditions": "Fulcrum line definition: GPT-10. The differential-compliance mechanism and distal torque on the terminal abutment are from a 2025 review of finite element studies (Zhu, Front Dent Med).",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "fulcrum line, sense 2",
+     "quote": "an imaginary line, connecting occlusal rests, around which a removable partial denture tends to rotate under masticatory forces; the determinants for the fulcrum line are usually the cross-arch occlusal rests on the most distally located abutments"
+    },
+    {
+     "src": "fdm-rpd-fea-2025",
+     "loc": "2 / distal extension",
+     "quote": "The terminal abutment acts as a cantilever under occlusal loading, and the differential compliance between the abutment and the mucosal tissues results in asynchronous deformation."
+    },
+    {
+     "src": "fdm-rpd-fea-2025",
+     "loc": "2 / distal extension",
+     "quote": "producing excessive distal torque on the abutment adjacent to the edentulous area"
+    }
+   ],
+   "see": [
+    "RPD-3",
+    "RPD-5",
+    "RPD-9"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "fulcrum-line",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An indirect retainer helps the direct retainers stop a distal-extension base from lifting away from the tissue (rotating about the fulcrum line, e.g. with sticky food), by lever action on the opposite side of the fulcrum line from the extension base; so it is placed anterior to the fulcrum line, as far from it as practical (typically a rest on an anterior tooth). Indirect retention is needed in Kennedy Class I, II and IV designs. A continuous bar resting on the lingual surfaces of mandibular anterior teeth can act as an indirect retainer.",
+   "conditions": "'As far from the fulcrum line as practical' and 'a rest on an anterior tooth' are the classic placement rule, implied by the lever-action definition but not stated in these words; key placement only as 'on the opposite side of the fulcrum line from the base'. The Class I, II and IV statement is from the introduction of a 2014 survey (Acta Stomatol Croat), not quoted here because its full text is not machine-readable; Takebe 2025 shows a premolar rest used as an indirect retainer.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "indirect retainer",
+     "quote": "assists the direct retainer(s) in preventing displacement of the distal-extension denture base by functioning through lever action on the opposite side of the fulcrum line when the denture base attempts to move away from the tissues in pure rotation around the fulcrum line"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "indirect retention",
+     "quote": "reduces the tendency for a denture base to move in an occlusal direction or in a rotational path about the fulcrum line"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "continuous bar connector",
+     "quote": "bar usually resting on the lingual surfaces of mandibular anterior teeth to aid in their stabilization and act as an indirect retainer in an extension-base removable partial denture"
+    },
+    {
+     "src": "bmc-rpd-support-bracing-2025",
+     "loc": "Case 1",
+     "quote": "A rest was also applied to the left first premolar as an indirect retainer"
+    }
+   ],
+   "see": [
+    "RPD-4",
+    "RPD-6"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "indirect-retainer",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-6",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A direct retainer retains the RPD and resists dislodgment; it is a clasp assembly or a precision attachment. In a clasp assembly, the retentive clasp terminal enters an undercut (below the height of contour) for retention, while a reciprocating (bracing) element stays entirely above the height of contour and counteracts the retentive arm's force as the denture is placed and removed.",
+   "conditions": "GPT-10 definitions of direct retainer, clasp and reciprocal clasp.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "direct retainer",
+     "quote": "that component of a removable partial denture used to retain and prevent dislodgment, consisting of a clasp assembly or precision attachment"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "clasp",
+     "quote": "engages a portion of the tooth surface and either enters an undercut for retention or remains entirely above the height of contour to act as a reciprocating element"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "reciprocal clasp",
+     "quote": "it counteracts the action of the clasp during removal and insertion of a removable partial denture; syn, BRACING ARM, RECIPROCAL ARM"
+    }
+   ],
+   "see": [
+    "RPD-7",
+    "RPD-8",
+    "RPD-9"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "direct-retainer",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-7",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Clasps are suprabulge or infrabulge. A circumferential clasp (the cast Akers clasp is the eponymous one) encircles the tooth by more than 180 degrees, contacts it along its length and approaches the undercut from occlusal, with at least one terminal in an undercut. A bar (infrabulge) clasp arises from the major connector or base, runs next to the soft tissue and approaches the undercut from the gingival (gingivo-occlusal) direction; the I-bar is an infrabulge clasp shaped like an 'I' that meets the facial height of contour roughly perpendicularly.",
+   "conditions": "GPT-10 definitions. Suprabulge = the part of the crown occlusal to the height of contour; infrabulge = the part apical to the survey line.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "circumferential clasp",
+     "quote": "a retainer that encircles a tooth by more than 180 degrees, including opposite angles, and which generally contacts the tooth throughout the extent of the clasp, with at least one terminal located in an undercut area"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "Akers clasp",
+     "quote": "eponym for a cast circumferential clasp"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "bar clasp",
+     "quote": "a clasp retainer whose body extends from a major connector or denture base, passing adjacent to the soft tissues and approaching the tooth from a gingivo-occlusal direction"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "infrabulge clasp",
+     "quote": "retentive clasp that approaches the retentive undercut from a cervical or infrabulge direction"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "I-bar clasp",
+     "quote": "an infrabulge retentive clasp that resembles an “I” as it approaches perpendicular to the facial height of contour"
+    }
+   ],
+   "see": [
+    "RPD-6",
+    "RPD-8",
+    "RPD-9"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "clasp-types",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-8",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A combination clasp is a circumferential retainer with a cast reciprocal arm and a wrought-wire retentive arm. Wrought-wire clasps are more flexible and adjustable than cast clasps, which is why the wrought-wire arm is chosen where flexibility is wanted (e.g. a distal-extension abutment or a mesiobuccal undercut next to the extension).",
+   "conditions": "The example indications in parentheses are the classic teaching rationale, not stated in GPT-10; key only the definition and 'more flexible and adjustable than a cast clasp'.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "combination clasp",
+     "quote": "a circumferential retainer for a removable partial denture that has a cast reciprocal arm and a wrought wire retentive clasp"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "wrought wire clasp",
+     "quote": "it has comparatively more flexibility and adjustability than a cast clasp"
+    }
+   ],
+   "see": [
+    "RPD-7",
+    "RPD-19"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "combination-clasp",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "RPI stands for rest, proximal plate and I-bar, a clasp assembly for distal-extension RPDs. It applies the fail-safe principle: on the abutment next to an unbounded distal-extension base, the retentive element sits closer to the base than the fulcrum, so when the base is pressed down under load the clasp disengages instead of torquing the abutment, which protects the tooth and the clasp from fatigue fracture. RPA is the variant with a rest, proximal plate and Akers (circumferential) retentive arm. I-bar arms are best kept short (both arms about 6 mm or less in a cobalt-chromium FEA model), which suits canines and premolars.",
+   "conditions": "RPA: the expansion is quoted from an FEA study's methods (Jia-mahasap 2022), not a glossary; GPT-10 has no RPA entry. The 6 mm I-bar limit is from finite element modeling cited in a 2025 review: risk is medium, don't key it as a clinical rule. Classic teaching places the RPI's rest mesially on the abutment; not stated in these sources.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "RPI",
+     "quote": "acronym for rest, proximal plate, and I-BAR; the clasp components of one type of removable partial denture clasp assembly"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "fail-safe principle",
+     "quote": "the retentive component of the clasp is designed to be located closer to the unabounded distal extension base than the fulcrum of the removable partial denture enabling the clasp to be disengage when the denture base is depressed under occlusal load"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "fail-safe principle",
+     "quote": "the aim is to protect the abutment tooth and avoid premature fatigue fracture of the clasp; the RPI clasp (rest, proximal plate, I-bar) is an example of the application of this principle"
+    },
+    {
+     "src": "ijd-mdi-rpd-2022",
+     "loc": "Materials and Methods",
+     "quote": "with lingual bar and rest-proximal plate-Akers (RPA) clasp engaged mesial undercut of both first premolar abutment teeth"
+    },
+    {
+     "src": "fdm-rpd-fea-2025",
+     "loc": "3.3 clasp design",
+     "quote": "the optimal design length of both L 1 and L 2 in I-bar clasps should not exceed 6 mm ( 32 ), which makes them more suitable for teeth with smaller mesiodistal dimensions, such as canines and premolars"
+    }
+   ],
+   "see": [
+    "RPD-4",
+    "RPD-7"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "rpi-rpa",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-10",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A rest is a rigid extension of the RPD that contacts the occlusal, incisal, cingulum or lingual surface of a tooth or restoration, usually in a prepared recess (the rest seat). Rests give vertical support: they transmit occlusal forces to the abutment, stabilize the prosthesis and keep it from settling. A cingulum rest sits in a recess prepared in the cingulum of an anterior tooth or crown; an incisal rest contacts the incisal edge.",
+   "conditions": "Definitions: GPT-10. Functions of the occlusal rest: Zhu 2025 review.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "rest, sense 2",
+     "quote": "a rigid extension of a removable partial denture that contacts the occlusal, incisal, cingulum, or lingual surface of a tooth or restoration, the surface of which is commonly prepared to receive it"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "rest seat",
+     "quote": "the prepared recess in a tooth or restoration developed to receive the occlusal, incisal, cingulum, or lingual rest"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "cingulum rest",
+     "quote": "a portion of a removable partial denture that contacts the prepared recess in the cingulum of the tooth or artificial crown"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "incisal rest",
+     "quote": "a rigid extension of a removable partial denture that contacts a tooth at the incisal edge"
+    },
+    {
+     "src": "fdm-rpd-fea-2025",
+     "loc": "3.2 occlusal rest",
+     "quote": "The occlusal rest is an essential component of conventional RPDs, which provides support, transmits occlusal forces, stabilizes the prosthesis, prevents food impaction, and helps restore proper occlusal relationships"
+    }
+   ],
+   "see": [
+    "RPD-11"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "rests-and-rest-seats",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An occlusal rest seat is a rounded triangle with its base on the marginal ridge and apex toward the center of the occlusal surface, with a spoon-shaped (concave) floor and no sharp line angles. Width about one-third of the buccolingual dimension (or half the intercusp distance); length about one-third to one-half of the mesiodistal dimension; depth about 1 to 1.5 mm at the marginal ridge. The floor slopes toward the center of the tooth, so the angle between the rest seat floor and the minor connector is less than 90 degrees, directing force along the long axis of the abutment.",
+   "conditions": "Stated in the introduction and discussion of a 2026 BMC Oral Health education study, citing review literature; textbook versions vary (e.g. 'about 2.5 mm' width for molars and premolars, 1.5 mm depth). Don't key one exact millimeter figure over another within these ranges.",
+   "data": {
+    "width": "1/3 buccolingual",
+    "length": "1/3 to 1/2 mesiodistal",
+    "depth_mm": [
+     1,
+     1.5
+    ],
+    "floor_to_minor_connector_angle": "<90 degrees"
+   },
+   "cites": [
+    {
+     "src": "bmc-rest-seat-2026",
+     "loc": "Introduction",
+     "quote": "the rest seat should exhibit a rounded triangular outline with the apex oriented toward the center of the occlusal surface and the base aligned along the marginal ridge. The floor of the rest seat should be concave or spoon shaped and properly inclined, avoiding sharp edges or line angles."
+    },
+    {
+     "src": "bmc-rest-seat-2026",
+     "loc": "Introduction",
+     "quote": "The angle formed by the rest seat floor and the minor connector should be less than 90 degrees to ensure occlusal forces are transmitted along the vertical axis of the abutment"
+    },
+    {
+     "src": "bmc-rest-seat-2026",
+     "loc": "Discussion",
+     "quote": "The occlusal rest seat width should be approximate one-third of the buccolingual dimension of the occlusal surface or half the inter-cusp distance"
+    },
+    {
+     "src": "bmc-rest-seat-2026",
+     "loc": "Discussion",
+     "quote": "The length of the occlusal rest seat is recommended to be approximately one-third to one-half of the mesiodistal dimension of the occlusal surface"
+    },
+    {
+     "src": "bmc-rest-seat-2026",
+     "loc": "Discussion",
+     "quote": "Literature reviews also recommended an occlusal rest seat depth of 1–1.5 mm at the marginal ridge"
+    }
+   ],
+   "see": [
+    "RPD-10"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "occlusal-rest-seat-dimensions",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-12",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A minor connector links the major connector or denture base to the other parts of the RPD: clasp assemblies, indirect retainers, occlusal rests and cingulum rests.",
+   "conditions": "GPT-10.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "minor connector",
+     "quote": "the connecting link between the major connector or base of a removable partial denture and the other units of the prosthesis, such as the clasp assembly, indirect retainers, occlusal rests, or cingulum rests"
+    }
+   ],
+   "see": [
+    "RPD-13",
+    "RPD-14"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "minor-connector",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Maxillary major connectors: the palatal strap crosses the palate directly or obliquely, is at least 8 mm wide anteroposteriorly and generally lies at the second premolar and first molar; the palatal bar is a narrower half-oval bar, thickest at its center; the palatal plate covers a significant part of the palate (complete palatal coverage); the horseshoe (U-shaped) plate is open in the middle. In finite element models the anteroposterior palatal strap is the most rigid of these, and the horseshoe the least stiff.",
+   "conditions": "Definitions: GPT-10 ('horseshoe plate' is marked obsolete/slang there). Rigidity ranking: FEA evidence cited in Zhu 2025, not a clinical trial. Classic indications (horseshoe for a torus that can't be removed, complete palate for Class I with few teeth) are not stated in these sources: don't key them from this record.",
+   "data": {
+    "palatal_strap_min_AP_width_mm": 8
+   },
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "palatal strap",
+     "quote": "a major connector of a maxillary removable partial denture having an anterioposterior dimension not less than 8 mm that directly or obliquely traverses the palate; it is generally located in the area of the second premolar and first molar"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "palatal bar connector",
+     "quote": "has a characteristic shape that is half-oval anteroposteriorly with its thickest portion at the center of the bar connector"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "palatal plate",
+     "quote": "a major connector of a removable partial denture that covers a significant portion of the palatal surface"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "horseshoe plate",
+     "quote": "a U-shaped major connector for a removable prosthesis"
+    },
+    {
+     "src": "fdm-rpd-fea-2025",
+     "loc": "3.4 major connector",
+     "quote": "For maxillary RPDs, FEA has shown that the anteroposterior palatal strap exhibits greater rigidity compared to the full palatal plate, posterior palatal strap, and horseshoe-shaped palatal plate, with the latter demonstrating the least stiffness"
+    }
+   ],
+   "see": [
+    "RPD-14"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "maxillary-major-connectors",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Mandibular major connectors: the lingual bar lies lingual to the arch, below the gingival margins; the lingual plate (linguoplate) is the part of the major connector that contacts the lingual surfaces of the natural teeth. The choice depends on the distance from the gingival margins to the functional floor of the mouth. With enough room, the lingual bar is the first choice because it self-cleans and leaves the gingival margins uncovered; the lingual plate is chosen when its extra support and bracing matter more (or room is short), in a patient without extensive caries or advanced periodontal disease who can keep it clean. In mandibular Kennedy Class I arches a lingual plate improves stability and stress distribution.",
+   "conditions": "'Or room is short' is the classic indication (insufficient vertical space), implied by the selection rule but not stated in these words; the millimeter threshold is RPD-15. Sources: GPT-10, Takebe 2025, Zhu 2025.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "lingual bar connector",
+     "quote": "a mandibular major connector of a removable partial denture located lingual to the dental arch"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "lingual plate",
+     "quote": "the portion of the major connector of a removable partial denture contacting the lingual surfaces of the natural teeth"
+    },
+    {
+     "src": "bmc-rpd-support-bracing-2025",
+     "loc": "Discussion",
+     "quote": "either the lingual bar or lingual plate should be selected based on the distance from the gingival margin of the remaining tooth to the floor of the mouth"
+    },
+    {
+     "src": "bmc-rpd-support-bracing-2025",
+     "loc": "Discussion",
+     "quote": "the lingual bar, which exhibits excellent self-cleaning action, is considered as the first choice. However, there are many clinical cases in which the superior support and bracing action of the lingual plate are more important"
+    },
+    {
+     "src": "bmc-rpd-support-bracing-2025",
+     "loc": "Discussion",
+     "quote": "it is necessary to ensure that the patient does not have extensive caries or advanced periodontal disease"
+    },
+    {
+     "src": "fdm-rpd-fea-2025",
+     "loc": "3.4 major connector",
+     "quote": "In mandibular Kennedy Class I arches, the use of a lingual plate can improve denture stability and enhance stress distribution"
+    }
+   ],
+   "see": [
+    "RPD-15",
+    "RPD-13",
+    "RPD-23"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "mandibular-major-connectors",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-15",
+   "status": "partial",
+   "risk": "medium",
+   "claim": "A lingual bar needs at least about 8 mm from the lingual gingival margins to the functional depth of the floor of the mouth; with less, a lingual plate is used.",
+   "conditions": "PARTIAL: the 8 mm figure is carried only as a study inclusion criterion (Abd El-Khalik 2016: distance 'not < 8 mm') and a case report that chose a lingual bar because the depth was over 8 mm; no open glossary or review states it as a rule. The usual breakdown (about 3-4 mm clearance from the gingival margin plus about 4-5 mm bar height) is not sourced: don't key the breakdown. Key '8 mm' only with 'about' and with the lingual-plate alternative.",
+   "data": {
+    "min_gingival_margin_to_floor_mm": 8
+   },
+   "cites": [
+    {
+     "src": "jips-rpd-classi-2016",
+     "loc": "Materials and methods",
+     "quote": "distance between the gingival margin of the remaining natural teeth and the functional depth of the floor of the mouth was not < 8 mm"
+    },
+    {
+     "src": "bmc-rpd-support-bracing-2025",
+     "loc": "Discussion",
+     "quote": "either the lingual bar or lingual plate should be selected based on the distance from the gingival margin of the remaining tooth to the floor of the mouth"
+    }
+   ],
+   "see": [
+    "RPD-14"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "lingual-bar-vertical-space",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-16",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The path of placement (path of insertion) is the specific direction in which the prosthesis is seated. Guiding planes are two or more vertically parallel surfaces on abutment teeth (or crowns) that direct the path of placement and removal; they are usually prepared on proximal surfaces facing edentulous spaces and are contacted by the proximal plates/minor connectors. Mutually parallel guide planes give a single path, help the framework fit intimately (no food-trapping gaps), resist lateral movement, and with the proximal plates help maintain clasp retention.",
+   "conditions": "GPT-10 definitions; Mamoun 2015 (J Adv Prosthodont review); Takebe 2025.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "path of placement",
+     "quote": "the specific direction in which a prosthesis is placed on the residual alveolar ridge, abutment teeth, dental implant abutment(s), or attachments; syn, PATH OF INSERTION"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "guiding planes",
+     "quote": "two or more vertically parallel surfaces on abutment teeth and/or fixed dental prostheses oriented so as to contribute to the direction of the path of placement and removal of a removable partial denture"
+    },
+    {
+     "src": "jap-rpd-pop-2015",
+     "loc": "Abstract",
+     "quote": "An optimal RPD path of placement, guided by mutually parallel guide planes, ensures that the RPD flanges fit intimately over edentulous ridge structures and that the framework fits intimately with guide plane surfaces"
+    },
+    {
+     "src": "jap-rpd-pop-2015",
+     "loc": "Guide Planes",
+     "quote": "Guide planes also help to prevent lateral movement of the RPD"
+    },
+    {
+     "src": "bmc-rpd-support-bracing-2025",
+     "loc": "Background",
+     "quote": "it has been reported that the retentive force was maintained when both were well adapted"
+    }
+   ],
+   "see": [
+    "RPD-17",
+    "RPD-18"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "guiding-planes-path-of-placement",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-17",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Surveying locates and outlines the contours and positions of the abutment teeth and related structures before an RPD is designed, using a surveyor (paralleling instrument). The survey line, synonymous with the height of contour, is the line of greatest prominence of a tooth relative to the planned path of placement. The undercut is the part of the surface below the height of contour relative to that path; the suprabulge is occlusal to it and the infrabulge apical to it. Undesirable undercuts on the cast are blocked out with wax, leaving only those the design needs.",
+   "conditions": "GPT-10 definitions. Because the height of contour is relative to the chosen path of placement, tilting the cast changes the survey line.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "survey, sense 4",
+     "quote": "the procedure of locating and delineating the contour and position of the abutment teeth and associated structures before designing a removable partial denture"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "surveyor",
+     "quote": "a paralleling instrument used in making a dental prosthesis to locate and delineate the contours and relative positions of abutment teeth and associated structures"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "survey line",
+     "quote": "a line produced on a cast by a surveyor marking the greatest prominence of contour in relation to the planned path of placement of a restoration; syn, HEIGHT OF CONTOUR"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "undercut, sense 1",
+     "quote": "the portion of the surface of an object that is below the height of contour in relationship to the path of placement"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "block-out",
+     "quote": "the process of applying wax or another similar temporary substance to undercut portions of a cast so as to leave only those undercuts essential to the planned construction of a prosthesis"
+    }
+   ],
+   "see": [
+    "RPD-16",
+    "RPD-18"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "surveying",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-18",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Tripoding (tripod markings): marks drawn on the cast in a single plane perpendicular to the surveyor rod so the cast can be put back on the surveyor at the same, previously chosen tilt (path of placement). The undercut gauge of the surveyor measures how deep an undercut is: the angle of gingival convergence is seen between the tooth surface below the survey line and the analyzing rod or undercut gauge touching the height of contour.",
+   "conditions": "GPT-10. The standard gauge sizes (0.01, 0.02, 0.03 inch) are not in GPT-10; see RPD-19 for undercut depth.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "tripod markings",
+     "quote": "those marks or lines drawn on a cast in a single plane perpendicular to the survey rod to assist with repositioning the cast on a dental surveyor in a previously defined orientation"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "angle of gingival convergence",
+     "quote": "it can be identified by viewing the angle formed by the tooth surface gingival to the survey line and the analyzing rod or undercut gauge of a surveyor as it contacts the height of contour"
+    }
+   ],
+   "see": [
+    "RPD-17",
+    "RPD-19"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "tripoding-undercut-gauge",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-19",
+   "status": "partial",
+   "risk": "medium",
+   "claim": "Retentive clasp tips are placed in a measured undercut relative to the path of placement: about 0.25 to 0.5 mm. A cast cobalt-chromium clasp is commonly designed for a 0.01-inch (about 0.25 mm) undercut; a deeper undercut makes a stiff clasp exert more stress and retention.",
+   "conditions": "PARTIAL: the 0.25-0.5 mm range is from Mamoun 2015; '0.01 inch' appears as the undercut used for cobalt-chromium clasps in laboratory studies (Husseiny 2025) and FEA reviews, not as a stated guideline. The classic pairing (0.01 inch for cast Co-Cr, 0.02 inch for cast gold or Type IV gold, up to 0.03 inch for wrought wire) is NOT carried by any source here: don't key the 0.02 or 0.03 values. 0.01 inch = 0.254 mm.",
+   "data": {
+    "inch_to_mm": 25.4,
+    "0.01_inch_mm": 0.254,
+    "range_mm": [
+     0.25,
+     0.5
+    ]
+   },
+   "cites": [
+    {
+     "src": "jap-rpd-pop-2015",
+     "loc": "Retentive tooth surface undercuts",
+     "quote": "verify that sufficient numbers of 0.25-0.5 mm. undercut surfaces ( Fig. 9 ) exist on periodontally and structurally strong teeth to provide RPD retention"
+    },
+    {
+     "src": "bmc-cocr-clasp-2025",
+     "loc": "Methods",
+     "quote": "the regions of undercut used for clasp retention on the buccal side of the abutment teeth were measured, confirming the necessary undercut depth of 0.01 inch"
+    },
+    {
+     "src": "fdm-rpd-fea-2025",
+     "loc": "Table",
+     "quote": "Rigid materials and deeper undercuts increased clasp stress and enamel risk but improved retention"
+    }
+   ],
+   "see": [
+    "RPD-18",
+    "RPD-7",
+    "RPD-22"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "undercut-depth",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-20",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A stress breaker (GPT-10's preferred term: stress director) is a device or system that relieves specific dental structures, such as a distal-extension abutment, of part or all of the occlusal force and redirects it to other load-bearing structures, such as the residual ridge.",
+   "conditions": "GPT-10. The distal-extension example is ours. Whether stress breakers help is debated; this record carries only the definition.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "stress director",
+     "quote": "a device or system that relieves specific dental structures of part or all of the occlusal forces and redirects those forces to other load bearing structures or regions"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "stress breaker",
+     "quote": "stress breaker:; syn, STRESS DIRECTOR"
+    }
+   ],
+   "see": [
+    "RPD-4",
+    "RPD-9"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "stress-director",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-21",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The altered cast (corrected cast) technique for distal-extension RPDs: after the framework is made, a separate impression of the edentulous ridge is made with tray(s) attached to the framework, and that part of the master cast is replaced before the denture base is processed. Distal-extension bases should be made on an altered cast, to improve base adaptation and force distribution.",
+   "conditions": "GPT-10 definition; the recommendation is from Hussain 2015 (Open Dent J overview). The rationale (recording the ridge in its functional/supporting form) is classic teaching, implied but not stated in these quotes.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "altered cast",
+     "quote": "a final cast that is revised in part before processing a denture base; syn, CORRECTED CAST, MODIFIED CAST"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "altered cast removable partial denture impression",
+     "quote": "a negative likeness of a portion or portions of the edentulous denture bearing area made independent of and after the initial impression of the natural teeth; this technique uses an impression tray(s) attached to the framework of the removable partial denture"
+    },
+    {
+     "src": "odj-rpd-periodontium-2015",
+     "loc": "Splinted versus nonsplinted abutments",
+     "quote": "The framework should be adjusted properly, and distal extension bases should be constructed using an altered cast."
+    },
+    {
+     "src": "odj-rpd-periodontium-2015",
+     "loc": "Conclusion",
+     "quote": "Factors that affect force distribution from the RPD to the abutment teeth and edentulous ridge include denture design, residual ridge inclination, and denture base adaptation."
+    }
+   ],
+   "see": [
+    "RPD-3",
+    "RPD-4"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "altered-cast",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-22",
+   "status": "verified",
+   "risk": "low",
+   "claim": "RPD frameworks are usually cast cobalt-chromium (CoCr): a base-metal alloy of about 60-75% cobalt and up to 30% chromium, with traces such as molybdenum; chromium's passivation gives corrosion resistance. Co-Cr clasps are the stiffest, giving the highest retention but the greatest stress on abutments. Denture bases may be acrylic resin (polymethyl methacrylate) or metal; a Co-Cr framework is more hygienic (holds less plaque) than an all-acrylic partial.",
+   "conditions": "Composition: GPT-10. Stiffness: Zhu 2025 review. Hygiene: Hussain 2015, which also stresses that the patient's oral hygiene matters more than the base material. Alloy properties in general: MAT-* in oper.json.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "cobalt chromium alloy",
+     "quote": "base metal dental casting alloy with prominent dendritic structure, composed from 60% to 75% Cobalt and up to 30% Chromium with trace elements that may include small amounts of Mo, Mn, Si, and N; chromium, by its passivation effect, ensures corrosion resistance of the alloy"
+    },
+    {
+     "src": "fdm-rpd-fea-2025",
+     "loc": "3.5 materials",
+     "quote": "Cobalt-chromium (CoCr) clasps exhibit the highest removal force, stiffness, and overall stability, but also generate the greatest stress on abutment teeth"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "base material",
+     "quote": "denture base may be made, such as acrylic resin, vulcanite, polystyrene, or metal"
+    },
+    {
+     "src": "odj-rpd-periodontium-2015",
+     "loc": "Introduction",
+     "quote": "the ability of a denture to hold plaque is related to the type of denture base; a Co-Cr denture is more hygienic"
+    }
+   ],
+   "see": [
+    "RPD-23"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "rpd-framework-alloys",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-23",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "RPDs hold plaque and change its composition (more spirochetes; more salivary Streptococcus mutans after placement), so without good hygiene they are linked to more caries (including root caries), gingival recession, gingival inflammation and periodontitis around abutments. Tissue-covering components without relief do the most gingival harm, so components are kept away from the gingival margins (5-6 mm proposed) and designs kept simple. Properly designed RPDs in patients with pre-prosthetic periodontal health, meticulous hygiene and frequent recalls show no detrimental periodontal effects or increased mobility over the long term.",
+   "conditions": "Narrative overview (Hussain 2015, Open Dent J), not a systematic review; a systematic review (Ezawi 2017) reaching the same conclusion could not be read. The 5-6 mm figure is one study's proposal. Peri-implant disease is PI-1..PI-10 in perio.json.",
+   "cites": [
+    {
+     "src": "odj-rpd-periodontium-2015",
+     "loc": "Introduction",
+     "quote": "RPDs can upturn the occurrence of caries, damage the periodontium, and increase the amount of trauma on the natural teeth"
+    },
+    {
+     "src": "odj-rpd-periodontium-2015",
+     "loc": "Introduction",
+     "quote": "Accumulation of plaque about and beneath the various components of a partial denture is not only accountable for developing chronic periodontitis but can effect in gingival recession and root caries"
+    },
+    {
+     "src": "odj-rpd-periodontium-2015",
+     "loc": "Effects on plaque",
+     "quote": "the gingival areas that are covered by parts of the RPD without relief showed the most unfavorable periodontal reactions"
+    },
+    {
+     "src": "odj-rpd-periodontium-2015",
+     "loc": "Effects on plaque",
+     "quote": "the proposed distance for all RPD components was 5 to 6 mm away from the gingival margins"
+    },
+    {
+     "src": "odj-rpd-periodontium-2015",
+     "loc": "Conclusion",
+     "quote": "Properly designed and maintained RPDs can endow with long-term clinical service without any detrimental effects on the periodontal condition of the remaining dentition, by establishing pre-prosthetic periodontal health and meticulous oral hygiene"
+    }
+   ],
+   "see": [
+    "RPD-22",
+    "RPD-24",
+    "RPD-14"
+   ],
+   "units": [
+    "pros",
+    "perio"
+   ],
+   "topic": "rpd-outcomes-periodontal-caries",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-24",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "RPD patient instructions (ADA): seat the partial by hand, never by biting it into place (that can bend or break clasps); after the adjustment period, take it out before bed and put it back in the morning, storing it overnight in soaking solution or water so it doesn't dry out and warp; brush it daily with a denture brush or soft toothbrush and a denture cleanser (ADA Seal), or mild soap, not toothpaste or household cleaners, over a towel or water-filled sink; never put dentures in hot or boiling water. The ACP recommends daily cleaning by soaking and brushing with a nonabrasive denture cleanser, and evaluation for replacement when, among other signs, the teeth supporting a partial change or the denture is more than 5 years old.",
+   "conditions": "ADA MouthHealthy (patient page; 'probably recommend' removal at night) and ADA Oral Health Topics (2023), which summarize the ACP's complete-denture care guidelines (Felton 2011/2016) and the ACP's 2015 position statement on denture replacement (reaffirmed 2018). The ACP guideline papers themselves were not read.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "mh-dentures-partial",
+     "loc": "What to expect",
+     "quote": "Never force the partial denture into position by biting down. This could bend or break the clasps."
+    },
+    {
+     "src": "mh-dentures-partial",
+     "loc": "What to expect",
+     "quote": "your dentist will probably recommend that you take the partial denture out of your mouth before going to bed and replace it in the morning"
+    },
+    {
+     "src": "mh-dentures-partial",
+     "loc": "Caring for your dentures",
+     "quote": "Do not use toothpaste since it can be too harsh for cleaning dentures."
+    },
+    {
+     "src": "mh-dentures-partial",
+     "loc": "Caring for your dentures",
+     "quote": "At night, the denture should be placed in soaking solution or water."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "Denture care",
+     "quote": "Dentures should never be placed in hot or boiling water as it could cause them to warp."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "Denture care",
+     "quote": "The American College of Prosthodontists (ACP) recommends that dentures be cleaned daily by soaking and brushing with an effective, nonabrasive denture cleanser"
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "Denture replacement",
+     "quote": "If there is a change in the teeth supporting a removable partial or overdenture. If it has been more than 5 years since the denture was fabricated."
+    }
+   ],
+   "see": [
+    "RPD-23"
+   ],
+   "units": [
+    "pros",
+    "pubh"
+   ],
+   "topic": "rpd-patient-instructions",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "RPD-25",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Combination syndrome: an edentulous maxilla opposed by natural mandibular anterior teeth and a mandibular bilateral distal-extension RPD, with loss of anterior maxillary ridge bone, hyperplasia of the tuberosities, papillary hyperplasia of the palate, supraeruption of the mandibular anterior teeth, and bone loss under the mandibular RPD bases.",
+   "conditions": "GPT-10 (Kelly 1972 named it). Not all features occur in every patient.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "combination syndrome",
+     "quote": "when an edentulous maxillae is opposed by natural mandibular anterior teeth and a mandibular bilateral extension-base removable partial denture, including loss of bone from the anterior portion of the maxillary ridge, hyperplasia of the tuberosities, papillary hyperplasia of the hard palate’s mucosa, supraeruption of the mandibular anterior teeth, and loss of alveolar bone and ridge height beneath the mandibular removable partial"
+    }
+   ],
+   "see": [
+    "RPD-3"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "combination-syndrome",
+   "recorded": "2026-12-13"
+  }
+ ]
+}

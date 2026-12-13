@@ -1,0 +1,98 @@
+{
+ "gpt10-2023": {
+  "title": "The Glossary of Prosthodontic Terms 2023: Tenth Edition",
+  "org": "Academy of Prosthodontics / J Prosthet Dent",
+  "citation": "Layton DM, Morgano SM, et al., eds. The Glossary of Prosthodontic Terms 2023: Tenth Edition. J Prosthet Dent. 2023;130(4 Suppl 1):e1-e126. doi:10.1016/j.prosdent.2023.03.003",
+  "url": "https://access.archive-ouverte.unige.ch/access/metadata/b0787207-aa2a-42ed-80d0-9c3c8bc57d9c/download",
+  "kind": "pdf",
+  "date": "2023-10"
+ },
+ "ada-dentures": {
+  "title": "Oral Health Topics: Dentures",
+  "org": "American Dental Association",
+  "citation": "American Dental Association. Oral Health Topics: Dentures. ada.org.",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/dentures",
+  "kind": "html",
+  "date": "2023"
+ },
+ "odj-rpd-periodontium-2015": {
+  "title": "Iatrogenic Damage to the Periodontium Caused by Removable Prosthodontic Treatment Procedures: An Overview",
+  "org": "The Open Dentistry Journal",
+  "citation": "Hussain KA, et al. Open Dent J. 2015;9(Suppl 1 M3):187-189. doi:10.2174/1874210601509010187",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4541304/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4541304/fullTextXML",
+  "kind": "xml",
+  "date": "2015-06-26"
+ },
+ "bmc-rest-seat-2026": {
+  "title": "Improvement of learner's preclinical skill in occlusal rest seat preparation using digital and conventional training",
+  "org": "BMC Oral Health",
+  "citation": "Nguyen PT, et al. BMC Oral Health. 2026;26:1044. doi:10.1186/s12903-026-08402-7",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270682/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13270682/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "jap-rpd-pop-2015": {
+  "title": "The path of placement of a removable partial denture: a microscope based approach to survey and design",
+  "org": "J Adv Prosthodont",
+  "citation": "Mamoun JS. J Adv Prosthodont. 2015;7(1):76-84. doi:10.4047/jap.2015.7.1.76",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341191/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4341191/fullTextXML",
+  "kind": "xml",
+  "date": "2015-02"
+ },
+ "bmc-rpd-support-bracing-2025": {
+  "title": "A case series on the basic concept and design of removable partial dentures: support and bracing considerations",
+  "org": "BMC Oral Health",
+  "citation": "Takebe J, et al. A case series on the basic concept and design of removable partial dentures: support and bracing considerations. BMC Oral Health. 2025;25:157. doi:10.1186/s12903-025-05553-x",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780901/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11780901/fullTextXML",
+  "kind": "xml",
+  "date": "2025-01-29"
+ },
+ "fdm-rpd-fea-2025": {
+  "title": "Biomechanical considerations in RPD design: application and perspective of finite element method in distal extension removable partial dentures",
+  "org": "Frontiers in Dental Medicine",
+  "citation": "Zhu, et al. Biomechanical considerations in RPD design: application and perspective of finite element method in distal extension removable partial dentures. Front Dent Med. 2025;6:1667504. doi:10.3389/fdmed.2025.1667504",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12531227/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12531227/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "mh-dentures-partial": {
+  "title": "MouthHealthy: Dentures, Partial",
+  "org": "American Dental Association (MouthHealthy)",
+  "citation": "American Dental Association. MouthHealthy: Dentures, Partial. mouthhealthy.org.",
+  "url": "https://www.mouthhealthy.org/all-topics-a-z/dentures-partial",
+  "kind": "html",
+  "date": "accessed 2026-12-13"
+ },
+ "jips-rpd-classi-2016": {
+  "title": "Mandibular Kennedy Class I partial denture management by broad stress distribution philosophy (radiographic assessment)",
+  "org": "J Indian Prosthodont Soc",
+  "citation": "Abd El-Khalik, et al. J Indian Prosthodont Soc. 2016;16(3):282-. doi:10.4103/0972-4052.179263",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5000563/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5000563/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ },
+ "ijd-mdi-rpd-2022": {
+  "title": "Effect of Number and Location on Stress Distribution of Mini Dental Implant-Assisted Mandibular Kennedy Class I Removable Partial Denture: Three-Dimensional Finite Element Analysis",
+  "org": "International Journal of Dentistry",
+  "citation": "Jia-mahasap W, et al. Int J Dent. 2022;2022:4825177. doi:10.1155/2022/4825177",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8976665/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8976665/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "bmc-cocr-clasp-2025": {
+  "title": "Comparison of retentive force and deformation of selective laser melting and conventional cobalt-chromium clasps of removable partial denture",
+  "org": "BMC Oral Health",
+  "citation": "Husseiny, et al. BMC Oral Health. 2025;26:361. doi:10.1186/s12903-025-07397-x",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12930709/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12930709/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ }
+}

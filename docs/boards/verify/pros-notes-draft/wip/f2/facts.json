@@ -1,0 +1,1027 @@
+{
+ "unit": "pros",
+ "facts": [
+  {
+   "id": "OCC-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Centric relation (CR), as the current Glossary of Prosthodontic Terms (GPT-10, 2023) defines it, is a maxillomandibular relationship that does not depend on tooth contact: the condyles sit in the anterior-superior position against the posterior slopes of the articular eminences. In this position the mandible can make only a purely rotary (hinge) movement. It is a clinically useful, repeatable reference position, and from it the patient can make vertical, lateral or protrusive movements. A centric relation record registers the maxillae-to-mandible relationship with the mandible in CR, taken intraorally or extraorally.",
+   "conditions": "GPT-10 wording, unchanged in substance from GPT-9 (2017). Key: CR is a jaw (condylar) relationship, not a tooth position. Distinguish it from MIP and centric occlusion (OCC-3). Vertical dimension terms belong to another group's records.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "centric relation",
+     "quote": "a maxillomandibular relationship, independent of tooth contact, in which the condyles articulate in the anterior-superior position against the posterior slopes of the articular eminences; in this position, the mandible is restricted to a purely rotary movement"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "centric relation",
+     "quote": "from this unstrained, physiologic, maxillomandibular relationship, the patient can make vertical, lateral or protrusive movements; it is a clinically useful, repeatable reference position"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "centric relation record",
+     "quote": "the relationship of the maxillae to the mandible when the mandible is in centric relation. The registration may be obtained either intraorally or extraorally"
+    }
+   ],
+   "see": [
+    "OCC-2",
+    "OCC-3"
+   ],
+   "units": [
+    "pros",
+    "ortho",
+    "anat"
+   ],
+   "topic": "centric-relation",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Over time, the definition of centric relation moved from the condyles' rearmost position to their anterior-superior position. In the 1950s Glossary, CR was the most retruded position of the mandible. Gnathologists (McCollum and Stuart) described a rearmost, uppermost, midmost terminal hinge position. Today's Glossary places the condyles anterior-superior against the posterior slopes of the eminences. Even so, the term is still debated: some clinicians use 'uppermost', some 'anterior-superior' and some 'rearmost uppermost'.",
+   "conditions": "The history rests on one 2024 editorial (J Korean Assoc Oral Maxillofac Surg) that summarizes the Glossary editions, plus the current GPT-10 definition. Don't key the exact edition in which each wording changed (GPT-9 listed several older definitions, which we couldn't read). An item may ask that the old definition was 'most retruded/posterior' and the current one is 'anterior-superior'.",
+   "cites": [
+    {
+     "src": "park-cr-2024",
+     "loc": "Editorial, para 1",
+     "quote": "The Glossary of Prosthodontic Terms is a good reference for discussion of CR 4 , in which CR was considered the most retruded position of the mandible in the 1950s."
+    },
+    {
+     "src": "park-cr-2024",
+     "loc": "Editorial, para 1",
+     "quote": "A rearmost, uppermost, midmost position for CR was stated by McCollum and Stuart 5 as a terminal hinge position of the mandibular condyle."
+    },
+    {
+     "src": "park-cr-2024",
+     "loc": "Editorial, para 2",
+     "quote": "According to the Glossary of Prosthodontic Terms, CR has been changed from rearmost to anterior-superior position relative to the posterior slope of the articular eminence"
+    },
+    {
+     "src": "park-cr-2024",
+     "loc": "Editorial",
+     "quote": "Some authors prefer uppermost, others use anterior-superior, and still others choose rearmost uppermost."
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "centric relation",
+     "quote": "the condyles articulate in the anterior-superior position against the posterior slopes of the articular eminences"
+    }
+   ],
+   "see": [
+    "OCC-1"
+   ],
+   "units": [
+    "pros",
+    "ortho",
+    "oms"
+   ],
+   "topic": "centric-relation",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Maximal intercuspal position (MIP) is the complete intercuspation of the opposing teeth, whatever the condylar position: the 'best fit' of the teeth. Centric occlusion (CO) is the occlusion of the opposing teeth when the mandible is in centric relation. CO may or may not coincide with MIP. MIP is set by the teeth, CR by the joints, and CO is the tooth contact that occurs at CR. The older term 'centric slide' (marked obsolete in the Glossary) is the movement in CR from the first tooth contact into MIP.",
+   "conditions": "GPT-10 definitions. Older texts use 'centric occlusion' loosely for MIP, but the Glossary keeps the two separate (comp, not syn). 'Centric slide' is marked obs (GPT-4); a stem may still describe the slide.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "maximal intercuspal position",
+     "quote": "the complete intercuspation of the opposing teeth independent of condylar position, sometimes referred to as the best fit of the teeth regardless of the condylar position"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "centric occlusion",
+     "quote": "teeth when the mandible is in centric relation; this may or may not coincide with the maximal intercuspal position"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "centric slide",
+     "quote": "the movement of the mandible while in centric relation, from the initial occlusal contact into maximal intercuspal position (GPT-4)"
+    }
+   ],
+   "see": [
+    "OCC-1",
+    "OCC-4"
+   ],
+   "units": [
+    "pros",
+    "ortho"
+   ],
+   "topic": "centric-occlusion-mip",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A discrepancy between CR and MIP (the teeth meet fully somewhere other than where the condyles are in CR) is common. A 2024 editorial says it occurs in more than 90% of normal people and is considered a normal adaptive feature of the dentition, not a disease.",
+   "conditions": "The figure comes from one editorial citing earlier work. Key only 'most people have a CR-MIP discrepancy; it is normal by itself'. Don't key the exact percentage, and don't name a size of slide. Whether to treat in CR or in MIP is a separate decision (an ACP best-evidence consensus statement on CO/MIP exists but isn't open).",
+   "cites": [
+    {
+     "src": "park-cr-2024",
+     "loc": "Editorial",
+     "quote": "More than 90% of normal people have CR-MI discrepancy, which this is considered a normal adaptive feature of dentition"
+    }
+   ],
+   "see": [
+    "OCC-3"
+   ],
+   "units": [
+    "pros",
+    "ortho"
+   ],
+   "topic": "centric-occlusion-mip",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-5",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Border movements are mandibular movements at the limits set by anatomic structures, as seen in a given plane. Together they enclose the envelope of motion, the 3D space within which all unstrained mandibular movement occurs. It is known as Posselt's envelope of motion: Ulf Posselt first demonstrated this space (Denmark, 1952). The envelope of function, used in chewing and speech, lies inside the envelope of motion. The posterior border movement runs along the posterior limit of the envelope.",
+   "conditions": "GPT-10. The classic sagittal 'Posselt figure' details (about 20-25 mm of pure rotation along the posterior border, then translation) aren't in our sources: don't key those numbers.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "border movement",
+     "quote": "the limits dictated by anatomic structures, as viewed in a given plane"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "envelope of motion",
+     "quote": "cumscribed by mandibular border movements within which all unstrained mandibular movement occurs; ENVELOPE OF MOTION is known as Posselt’s Envelope of Motion"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "envelope of function",
+     "quote": "contained within the envelope of motion that deﬁnes mandibular movement during masticatory function and/or phonation"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "posterior border movement",
+     "quote": "movements of the mandible along the posterior limit of the envelope of motion"
+    }
+   ],
+   "see": [
+    "OCC-6"
+   ],
+   "units": [
+    "pros",
+    "ortho",
+    "anat"
+   ],
+   "topic": "mandibular-movement",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-6",
+   "status": "partial",
+   "risk": "medium",
+   "claim": "The determinants of mandibular movement are the anatomic structures that dictate or limit it. The anterior determinant is the dental articulation (anterior/incisal guidance); the posterior determinants are the temporomandibular joints and their associated structures (condylar guidance). Condylar guidance is a fixed controlling factor that the dentist can't change. Incisal guidance is variable and can be controlled by the operator in restorations. The steeper the condylar and incisal guidance, the greater the disocclusion (separation) of the posterior teeth in eccentric movements.",
+   "conditions": "Partial: the classic textbook rules of how each determinant sets posterior cusp height and ridge-and-groove direction (steeper eminence or incisal guidance allows taller cusps; more immediate side shift requires shorter cusps; the farther a tooth is from the rotating condyle, the wider the angle of its grooves) are not stated in any source we could read. Don't key them on this record. What is supported: the definitions, fixed vs variable, and that steeper guidance gives more disocclusion.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "determinants of mandibular movement",
+     "quote": "anatomic structures that dictate or limit the movements of the mandible; the anterior determinant of mandibular movement is the dental articulation; the posterior determinants of mandibular movement are the temporomandibular articulations and their associated structures"
+    },
+    {
+     "src": "sippy-guidance-2021",
+     "loc": "Introduction",
+     "quote": "The incisal guidance contributes to the anterior guiding component, whereas the condylar guidance contributes to the posterior guiding component during eccentric movement."
+    },
+    {
+     "src": "sippy-guidance-2021",
+     "loc": "Introduction",
+     "quote": "Steeper the condylar and incisal guidance more is the amount of disocclusion, which is considered advantageous for correct rehabilitation of occlusion."
+    },
+    {
+     "src": "sippy-guidance-2021",
+     "loc": "Introduction",
+     "quote": "Condylar guidance is a fixed controlling factor during rehabilitation, whereas incisal guidance is variable and can be controlled by the operator."
+    }
+   ],
+   "see": [
+    "OCC-7",
+    "OCC-8",
+    "OCC-11"
+   ],
+   "units": [
+    "pros",
+    "ortho"
+   ],
+   "topic": "determinants-of-occlusion",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-7",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Condylar guidance is the guidance of the mandible produced by the condyle and articular disc moving along the contour of the articular eminence. On an articulator, the condylar guide inclination is the angle of the condylar guide's control surface to a reference plane. Incisal guidance is the influence of the contacting surfaces of the maxillary and mandibular anterior teeth on mandibular movement (on an articulator, the guide pin and guide table). Anterior guidance in sense 3 is building a relationship of the anterior teeth that prevents posterior tooth contact in every eccentric movement. Disclusion (disocclusion) is the separation of opposing teeth during eccentric movements.",
+   "conditions": "GPT-10 definitions.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "condylar guidance 1",
+     "quote": "mandibular guidance generated by the condyle and articular disc traversing the contour of the articular eminence"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "condylar guide inclination",
+     "quote": "angle formed by the inclination of a condylar guide control surface of an articulator and a speciﬁed reference plane"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "incisal guidance",
+     "quote": "the inﬂuence of the contacting surfaces of the mandibular and maxillary anterior teeth on mandibular movements"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "anterior guidance",
+     "quote": "the fabrication of a relationship of the anterior teeth preventing posterior tooth contact in all eccentric mandibular movements"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "disclusion",
+     "quote": "during eccentric movements of the mandible; syn, DISOCCLUSION"
+    }
+   ],
+   "see": [
+    "OCC-6"
+   ],
+   "units": [
+    "pros",
+    "ortho"
+   ],
+   "topic": "determinants-of-occlusion",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-8",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The Bennett angle is the angle between the sagittal plane and the average path of the advancing nonworking-side condyle, seen in the horizontal plane during lateral movement. The Glossary treats 'Bennett movement' as a synonym for laterotrusion and 'Bennett side shift' as a synonym for mandibular lateral translation. Immediate mandibular lateral translation (IMLT; 'immediate side shift' is substandard) is the translatory part of lateral movement in which the nonworking-side condyle moves essentially straight and medially as it leaves CR. Progressive lateral translation occurs in proportion to the nonworking condyle's forward movement. The Glossary notes that a purely immediate horizontal translation has not been demonstrated, though it could occur in theory.",
+   "conditions": "GPT-10. The Bennett angle, the eponyms (Sir Norman Bennett, 1908) and the IMLT/PMLT names are stable. The Glossary itself casts doubt on how real an 'immediate' side shift is, so don't key that it is a proven anatomic movement. Effects of side shift on cusp height: see the gap noted in OCC-6.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "Bennett angle",
+     "quote": "eponym for the angle formed between the sagittal plane and the average path of the advancing nonworking-side condyle as viewed in the horizontal plane during lateral mandibular movements"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "Bennett movement",
+     "quote": "Bennett NG. A contribution to the study of the movements of the mandible. Proc Roy Soc Med (Lond) 1908;1:79-98 (Odont Section); syn, LATEROTRUSION"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "immediate mandibular lateral translation",
+     "quote": "portion of lateral movement in which the nonworking-side condyle appears to move essentially in a straight line and medially, on a 2D tracing, as it leaves the centric relation position"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "progressive mandibular lateral translation",
+     "quote": "portion of mandibular movement as viewed in a speciﬁc body plane that occurs at a rate or amount that is directly proportional to the forward movement of the nonworking-side condyle"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "mandibular translation",
+     "quote": "while this has not been demonstrated to occur as an immediate horizontal movement when viewed in the frontal plane, it could theoretically occur in an essentially pure translatory form"
+    }
+   ],
+   "see": [
+    "OCC-9",
+    "OCC-23"
+   ],
+   "units": [
+    "pros",
+    "ortho",
+    "anat"
+   ],
+   "topic": "mandibular-movement",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-9",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The working side is the side toward which the mandible moves in a lateral excursion; the condyle there is the working-side (laterotrusive) condyle, and laterotrusion is condylar movement on the working side in the horizontal plane. The nonworking side (older term 'balancing side') moves toward the midline; the condyle there is the nonworking-side condyle, and its movement is mediotrusion.",
+   "conditions": "GPT-10 marks 'balancing' terms obsolete and points them to 'nonworking-side'.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "working-side",
+     "quote": "the side toward which the mandible moves in a lateral excursion"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "nonworking-side",
+     "quote": "that side of the mandible that moves toward the medial line in a lateral excursion"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "laterotrusion",
+     "quote": "working-side in the horizontal plane"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "balancing condyle",
+     "quote": "balancing condyle obs; syn, NONWORKING-SIDE CONDYLE"
+    }
+   ],
+   "see": [
+    "OCC-10"
+   ],
+   "units": [
+    "pros",
+    "ortho",
+    "anat"
+   ],
+   "topic": "working-nonworking",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-10",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A nonworking-side (balancing, mediotrusive) occlusal contact is a contact of teeth on the side opposite the direction of laterotrusion. In the natural or fixed-restored dentition, it is an undesirable contact (an interference) when it interferes with anterior guidance or group function on the working side. With removable complete dentures, nonworking-side contacts are desirable when establishing balanced articulation. An occlusal interference is any tooth contact that keeps the rest of the occluding surfaces from stable, harmonious contact, or any undesirable occlusal contact.",
+   "conditions": "GPT-10. The classic pitfall: the same nonworking contact is an interference on natural teeth and a goal on complete dentures.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "nonworking-side occlusal contact",
+     "quote": "an undesirable contact of opposing occlusal surfaces on the nonworking-side when it interferes with anterior guidance or group function on the working-side"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "nonworking-side occlusal contact",
+     "quote": "nonworking-side contacts are desirable with removable complete dentures when establishing balanced articulation"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "occlusal interference",
+     "quote": "contact that inhibits the remaining occluding surfaces from achieving stable and harmonious contacts"
+    }
+   ],
+   "see": [
+    "OCC-9",
+    "OCC-13"
+   ],
+   "units": [
+    "pros",
+    "ortho"
+   ],
+   "topic": "working-nonworking",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-11",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Mutually protected articulation (occlusion) is an occlusal scheme in which the posterior teeth prevent excessive contact of the anterior teeth in MIP, and the anterior teeth disengage the posterior teeth in all mandibular excursive movements. Canine-protected articulation is one form of it: the vertical and horizontal overlap of the canines discludes the posterior teeth in excursions. In a study of natural dentitions, incisal guidance was steeper in canine-guided than in group-function subjects, while condylar guidance was similar.",
+   "conditions": "GPT-10 definitions; the guidance comparison is one axiographic study and is context only, not a rule to key.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "mutually protected articulation",
+     "quote": "an occlusal scheme in which the posterior teeth prevent excessive contact of the anterior teeth in maximal intercuspal position, and the anterior teeth disengage the posterior teeth in all mandibular excursive movements."
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "canine protected articulation",
+     "quote": "a form of mutually protected articulation in which the vertical and horizontal overlap of the canine teeth disclude the posterior teeth in the excursive movements of the mandible"
+    },
+    {
+     "src": "sippy-guidance-2021",
+     "loc": "Abstract, Conclusions",
+     "quote": "condylar guidance was similar in subjects with both schemes of occlusion, whereas steeper incisal guidance was noticed in canine-guided individuals as compared to group function"
+    }
+   ],
+   "see": [
+    "OCC-12",
+    "OCC-6"
+   ],
+   "units": [
+    "pros",
+    "ortho"
+   ],
+   "topic": "occlusal-schemes",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-12",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Group function is several contacts between the maxillary and mandibular teeth on the working side during lateral movement. These teeth contact at the same time and act as a group to distribute the occlusal forces. The nonworking side is still free of contact, so group function is not balanced occlusion (OCC-13).",
+   "conditions": "GPT-10. That the nonworking side stays out of contact follows from OCC-10 (a nonworking contact that interferes with group function is undesirable).",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "group function",
+     "quote": "multiple contact relations between the maxillary and mandibular teeth in lateral movements on the working-side whereby simultaneous contact of several teeth acts as a group to distribute occlusal forces"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "nonworking-side occlusal contact",
+     "quote": "an undesirable contact of opposing occlusal surfaces on the nonworking-side when it interferes with anterior guidance or group function on the working-side"
+    }
+   ],
+   "see": [
+    "OCC-11",
+    "OCC-10"
+   ],
+   "units": [
+    "pros",
+    "ortho"
+   ],
+   "topic": "occlusal-schemes",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-13",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Balanced articulation (bilateral balanced occlusion) is bilateral, simultaneous contact of the anterior and posterior teeth in excursive movements: contacts on both the working (laterotrusive) and nonworking (mediotrusive) sides. The Glossary says this pattern is considered desirable for complete removable dentures because it may help keep the denture from being dislodged during function. Balanced occlusion is particular to complete dentures and does not occur with natural teeth.",
+   "conditions": "GPT-10 plus one review. Whether balance actually improves denture outcomes is disputed (OCC-15). Don't key balance as a goal for natural teeth or fixed restorations.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "balanced articulation",
+     "quote": "the bilateral, simultaneous occlusal contact of the anterior and posterior teeth in excursive movements"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "balanced occlusal concept",
+     "quote": "the tooth contact pattern (dynamic occlusion) where teeth are in contact on both the mediotrusive and laterotrusive sides when moving sideways from and towards maximal intercuspal position"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "balanced occlusal concept",
+     "quote": "the contact pattern is considered desirable for complete removable prostheses, because functional movements may then have the capacity to discourage dislodgement of the prosthesis"
+    },
+    {
+     "src": "rangarajan-occl-concepts-2015",
+     "loc": "Discussion",
+     "quote": "Balanced occlusion in complete dentures is unique, as it does not occur with natural teeth."
+    }
+   ],
+   "see": [
+    "OCC-10",
+    "OCC-14",
+    "OCC-15",
+    "OCC-26"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "complete-denture-occlusion",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-14",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In lingualized occlusion, the maxillary lingual (palatal) cusps articulate with the mandibular occlusal surfaces in centric occlusion and in working and nonworking positions. The mandibular buccal cusps are kept out of contact, so contact is centered on the lingual. Payne described it in 1941, and the term is credited to Earl Pound; Gysi described an earlier version in 1927. Pound paired maxillary cusp angles above 30 degrees with mandibular cusp angles below 20 degrees. The review cited says lingualized occlusion combines esthetics with function and that the mandibular teeth centralize vertical forces.",
+   "conditions": "GPT-10 for the definition and origin; one review (Jpn Dent Sci Rev 2019) for Pound's cusp angles and the advantages. 'Mandibular buccal cusps out of contact' is our wording of 'maxillary lingual cusps ... with the mandibular occlusal surfaces'; key the definition as the Glossary says it.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "lingualized occlusion",
+     "quote": "this form of denture occlusion articulates the maxillary lingual cusps with the mandibular occlusal surfaces in centric occlusion, working and nonworking mandibular positions"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "lingualized occlusion",
+     "quote": "was ﬁrst described by S. Howard Payne, prosthodontist, U.S.A., 1941"
+    },
+    {
+     "src": "sabir-cd-occl-2019",
+     "loc": "3.1.2 Lingualized occlusion",
+     "quote": "He combines maxillary cusp angles (>30°) with mandibular cusp angles (<20°)"
+    },
+    {
+     "src": "sabir-cd-occl-2019",
+     "loc": "3.1.2 Lingualized occlusion",
+     "quote": "That concept was introduced first by GYSI in 1927."
+    },
+    {
+     "src": "sabir-cd-occl-2019",
+     "loc": "3.1.2.1 Advantages",
+     "quote": "Aesthetic and function are combined in that occlusal scheme. - Mandibular teeth centralize vertical forces."
+    }
+   ],
+   "see": [
+    "OCC-13",
+    "OCC-15",
+    "OCC-16"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "complete-denture-occlusion",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-15",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Reviews of complete-denture occlusal schemes do not show that bilateral balanced occlusion is better. A 2019 review concluded that edentulous patients prefer anatomic to non-anatomic teeth; that canine guidance and lingualized occlusion do well for chewing comfort and retention; and that bilateral balanced occlusion does not give better long-term chewing performance or satisfaction. A 2024 trial summarizes earlier meta-analyses as mostly favoring lingualized over balanced occlusion for satisfaction and chewing. It also states that no definitive conclusion exists yet on which scheme is best.",
+   "conditions": "Evidence is from small trials with short follow-up, which both sources say. Key: 'balanced occlusion has not been shown superior; lingualized is well supported for satisfaction'. Don't key that balance is required for denture stability, a teaching held by many prosthodontists that the 2019 review calls an old dogma (Carlsson 2009). A systematic review (Lemos 2018) and the ACP consensus statement (Goldstein 2021) weren't open to read.",
+   "cites": [
+    {
+     "src": "sabir-cd-occl-2019",
+     "loc": "Abstract",
+     "quote": "Within the limitations of this review, it has been concluded that edentulous patients prefer anatomic occlusal schemes to non-anatomic teeth."
+    },
+    {
+     "src": "sabir-cd-occl-2019",
+     "loc": "Abstract",
+     "quote": "Furthermore, canine guidance seems to be efficace in terms of chewing comfort and dentures’ retention, as well as lingualized occlusion."
+    },
+    {
+     "src": "sabir-cd-occl-2019",
+     "loc": "Abstract",
+     "quote": "However, bilateral balanced occlusion does not confer a long-term masticatory performance and satisfaction to edentulous patients."
+    },
+    {
+     "src": "poljak-lo-bbo-2024",
+     "loc": "Discussion",
+     "quote": "concluded that the majority of the studies considered gave preference to LO over BBO in terms of greater patient satisfaction and chewing ability"
+    },
+    {
+     "src": "poljak-lo-bbo-2024",
+     "loc": "Discussion",
+     "quote": "To date, there is no definitive conclusion as to which type of occlusion scheme is best suited for the fabrication of functional complete dentures"
+    }
+   ],
+   "see": [
+    "OCC-13",
+    "OCC-14",
+    "OCC-17"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "complete-denture-occlusion",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For a mandibular two-implant overdenture (the preferred treatment for the edentulous mandible under the McGill consensus statement), lingualized occlusion is a common choice. A six-year clinical trial found that lingualized occlusion on two-implant-retained mandibular overdentures transmitted horizontal loads effectively, with acceptable marginal bone loss. The authors recommend lingualized occlusion for implant overdenture patients with parafunctional habits, because it reduces horizontal forces on the supporting tissues.",
+   "conditions": "Rests on a single trial (Cureus 2023) and its discussion; no open systematic review compares overdenture occlusal schemes. Key at most 'lingualized occlusion is a recommended, acceptable scheme for implant overdentures'. Don't key that it is proven superior. The McGill (2002) and York (2009) consensus statements themselves are another group's records.",
+   "cites": [
+    {
+     "src": "kumari-lo-overdenture-2023",
+     "loc": "Introduction",
+     "quote": "The preferred treatment option for edentulous patients, as per the McGill consensus statement, is mandibular two-implant overdentures"
+    },
+    {
+     "src": "kumari-lo-overdenture-2023",
+     "loc": "Abstract, Conclusion",
+     "quote": "the use of a lingualized occlusal scheme with two implant-retained mandibular complete overdenture effectively transmitted horizontal loads"
+    },
+    {
+     "src": "kumari-lo-overdenture-2023",
+     "loc": "Discussion",
+     "quote": "LO is recommended for patients with implant-supported overdentures who have parafunctional habits, as it reduces the number of horizontal forces exerted on supporting tissues"
+    }
+   ],
+   "see": [
+    "OCC-14",
+    "OCC-15"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "implant-overdenture-occlusion",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-17",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In monoplane occlusion, the posterior teeth have masticatory surfaces with no cusp height (zero-degree, cuspless or nonanatomic teeth), set in a single plane that is flat mediolaterally and anteroposteriorly. Its advantages: a simple technique that is easy to adjust, centralized chewing forces, and easier accurate jaw relation records. That makes it especially indicated for Class II and Class III jaw relationships. Its disadvantages are poor esthetics and possible speech problems. Patients were more satisfied with lingualized and anatomic schemes than with zero-degree teeth.",
+   "conditions": "GPT-10 for the definitions; one review for the indications. The 'Class II/III' indication refers to skeletal jaw relationships in edentulous patients. Balance can be added to monoplane with a compensating curve or ramps (see OCC-26).",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "monoplane occlusion",
+     "quote": "arrangement wherein the posterior teeth have masticatory surfaces that lack any cuspal height"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "monoplane",
+     "quote": "an arrangement of denture teeth in a single plane that is medio-laterally and antero-posteriorly ﬂat"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "cuspless teeth",
+     "quote": "syn, NONANATOMIC TEETH, ZERO-DEGREE TEETH"
+    },
+    {
+     "src": "sabir-cd-occl-2019",
+     "loc": "3.1.1.1 Advantages",
+     "quote": "It facilitates the obtention of accurate jaw relations. So, it is especially indicated in class II and class III."
+    },
+    {
+     "src": "sabir-cd-occl-2019",
+     "loc": "Disadvantages",
+     "quote": "Monoplane teeth are not esthetically accepted."
+    },
+    {
+     "src": "sabir-cd-occl-2019",
+     "loc": "3.2",
+     "quote": "It has been reported that patients were more satisfied with LO and anatomic posterior occlusal schemes than ZDO."
+    }
+   ],
+   "see": [
+    "OCC-15",
+    "OCC-26"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "complete-denture-occlusion",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Osseointegrated implants have no periodontal ligament, so they are more susceptible to bending loads than teeth and lack the ligament's shock-absorbing and proprioceptive feedback. A tooth's axial mobility averages 25 to 100 µm, against 3 to 5 µm for an osseointegrated implant. Signs of overload also differ: on teeth, a widened PDL space, fremitus and mobility; on implants, inflammation and crater-like bone defects have been associated with overload.",
+   "conditions": "One review's summary of the literature (Yuan and Sukotjo 2013), supported by a second (Graves 2016). The mobility numbers are the commonly cited values; name the source if an item asks the numbers.",
+   "data": {
+    "tooth_axial_mobility_um": [
+     25,
+     100
+    ],
+    "implant_axial_displacement_um": [
+     3,
+     5
+    ]
+   },
+   "cites": [
+    {
+     "src": "yuan-implant-occl-2013",
+     "loc": "Introduction",
+     "quote": "Dental implants lack a periodontal ligament (PDL) and are more susceptible to bending loads compared to the natural dentition"
+    },
+    {
+     "src": "yuan-implant-occl-2013",
+     "loc": "Natural tooth vs implant",
+     "quote": "The mean value for axial mobility of the teeth is 25 to 100 µm, whereas the axial displacement of osseointegrated implants is 3 to 5 µm"
+    },
+    {
+     "src": "yuan-implant-occl-2013",
+     "loc": "Natural tooth vs implant",
+     "quote": "Clinical signs of occlusal overloading of teeth include widening of the PDL, fremitus, and mobility of the tooth [ 15 ]. On the other hand, signs of inflammation [ 61 ] and crater-like bone defects [ 62 ] have been associated with the overloading of implants."
+    },
+    {
+     "src": "graves-implant-occl-2016",
+     "loc": "Implant-protected occlusion",
+     "quote": "The periodontal ligament works as a mechanoreceptor through which information is sent to the central nervous system, as a negative feedback mechanism, regulating the occlusal overload."
+    }
+   ],
+   "see": [
+    "OCC-19"
+   ],
+   "units": [
+    "pros",
+    "perio"
+   ],
+   "topic": "implant-occlusion",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-19",
+   "status": "partial",
+   "risk": "high",
+   "claim": "Implant-protected occlusion (Misch and Bidez, 1994) is an occlusal concept for implant prostheses that aims to protect the implants by reducing occlusal force on them. Its usual recommendations are flat fossae and grooves with wide freedom in centric, shallow anatomy, reduced cusp inclination, and a narrow occlusal table (molars 30% to 40% smaller). Its evidence status is weak: little evidence supports any specific occlusal concept or scheme for implant prostheses. Reviews describe the recommendations as cautious expert approaches, report that an evidence-based consensus is still lacking and that the clinical data are controversial, and find that occlusal scheme design has minor or no importance to marginal bone loss.",
+   "conditions": "Partial: the 1994 Misch and Bidez paper isn't open; the concept is known to us only through the reviews' descriptions of it. Commonly taught specifics (light or no contact on the implant crown in light bite, about 30 µm of infraocclusion, avoiding cantilevers, canine guidance) aren't stated as rules in our sources: don't key them. Key: the aim (reduce force on implants), the narrow table and shallow cusps, and that evidence is limited. Peri-implant disease: PI-1..PI-10.",
+   "data": {
+    "molar_occlusal_table_reduction_pct": [
+     30,
+     40
+    ]
+   },
+   "cites": [
+    {
+     "src": "yuan-implant-occl-2013",
+     "loc": "Implant occlusion concepts",
+     "quote": "implant-protected occlusion has been suggested for implant-supported prostheses [ 90 ]. The implant-protected occlusion concept aims at protecting the implants by reducing occlusal force on implant prostheses"
+    },
+    {
+     "src": "yuan-implant-occl-2013",
+     "loc": "Occlusal scheme and morphology",
+     "quote": "General recommendations for occlusal morphology include flat fossa and grooves for wide freedom in centric [ 11 ], shallow occlusal anatomy, a narrow occlusal table, and reduced cuspal inclination [ 15 ]. It is recommended that the size of the occlusal table be 30% to 40% smaller for molars"
+    },
+    {
+     "src": "yuan-implant-occl-2013",
+     "loc": "Introduction",
+     "quote": "In addition, little evidence supports specific occlusal concepts for implant-supported prostheses [ 52 , 55 ]. However, cautionary approaches lead by experts in the field have been practiced with clinically acceptable outcomes"
+    },
+    {
+     "src": "yuan-implant-occl-2013",
+     "loc": "Occlusal scheme and morphology",
+     "quote": "In addition, occlusal scheme design has minor or no importance to marginal bone loss of implant-supported prostheses"
+    },
+    {
+     "src": "yuan-implant-occl-2013",
+     "loc": "Conclusion",
+     "quote": "Evidence-based consensus for managing occlusion for ISFDPs is still lacking. Most of the available clinical data are controversial."
+    },
+    {
+     "src": "graves-implant-occl-2016",
+     "loc": "Abstract",
+     "quote": "Several articles demonstrated that occlusion and occlusion overload could detrimentally affect the peri-implant condition, while other articles did not support these results."
+    }
+   ],
+   "see": [
+    "OCC-18"
+   ],
+   "units": [
+    "pros",
+    "perio"
+   ],
+   "topic": "implant-occlusion",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-20",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Occlusal adjustment (occlusal reshaping, selective grinding) is any change to the occlusion that alters the form of the occlusal surfaces of teeth or restorations. Schuyler's BULL rule (Buccal of the Upper, Lingual of the Lower) applies to a normally related dentition. The supporting cusps that contact in MIP (the mandibular buccal and maxillary lingual cusps) are spared. Adjustment is made on the non-supporting cusps that don't contact in MIP: the maxillary buccal and mandibular lingual cusps.",
+   "conditions": "GPT-10. BULL applies to adjusting eccentric interferences on a normal (not crossbite) dentition. The evidence that occlusal adjustment treats or prevents TMD is weak: the Cochrane review was withdrawn in 2016 as out of date, so don't key it from that review; TMD records belong to another group.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "occlusal reshaping",
+     "quote": "occlusion intended to alter the occlusal surfaces of the teeth or restorations to change their form; syn, OCCLUSAL ADJUSTMENT, SELECTIVE GRINDING"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "BULL",
+     "quote": "acronym for Buccal of the Upper, Lingual of the Lower (cusps); applies to Clyde H. Schuyler’s rules for occlusal adjustment of a normally related dentition in which those cusps contacting in maximal intercuspal position (mandibular buccal and maxillary lingual) are favored by adjustment of those cusps that are not in occlusal contact in maximal intercuspal position (maxillary buccal and mandibular lingual)"
+    }
+   ],
+   "see": [
+    "OCC-10"
+   ],
+   "units": [
+    "pros",
+    "ortho"
+   ],
+   "topic": "occlusal-adjustment",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-21",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The Glossary sorts articulators into four classes. Class I is a simple holding instrument that accepts a single static record (vertical motion only). Class II permits horizontal as well as vertical motion but doesn't orient the motion to the TMJs. Class III simulates condylar pathways with averages or mechanical equivalents, allows the casts to be oriented to the TMJs (with a facebow) and may be arcon or nonarcon; semi-adjustable articulators are Class III. Class IV accepts 3D dynamic registrations and orients the casts to the TMJs; fully adjustable articulators are Class IV and replicate recorded 3D mandibular motion.",
+   "conditions": "GPT-10. The Glossary also lists the 'average value articulator' as Class III. 'Nonadjustable' and 'arbitrary' are often used in teaching for Class I/II instruments; key the class definitions.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "articulator",
+     "quote": "Class I articulator: a simple holding instrument capable of accepting a single static registration; vertical motion is possible; Class II articulator: an instrument that permits horizontal as well as vertical motion but does not orient the motion to the temporomandibular joints"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "articulator",
+     "quote": "Class III articulator: an instrument that simulates condylar pathways by using averages or mechanical equivalents for all or part of the motion"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "articulator",
+     "quote": "Class IV articulator: an instrument that will accept 3D dynamic registrations; these instruments allow for orientation of the casts to the temporomandibular joints and simulation of mandibular movements"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "semi-adjustable articulator",
+     "quote": "articulator that allows adjustment to simulate mandibular movements; syn, Class III articulator"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "fully adjustable articulator",
+     "quote": "articulator that allows replication of 3D movement of recorded mandibular motion; syn Class IV articulator"
+    }
+   ],
+   "see": [
+    "OCC-22",
+    "OCC-23"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "articulators",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-22",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A facebow records the spatial relationship of the maxillary arch to anatomic reference points, usually the transverse horizontal (hinge) axis plus one anterior point, and transfers it to the articulator. This orients the maxillary cast to the articulator's opening axis in the same relationship it has to the patient's. An arbitrary (average axis) facebow estimates the hinge axis from average anatomic landmarks; a kinematic facebow locates the true hinge axis with adjustable caliper ends. Systematic reviews of randomized trials found that facebow transfer gave complete dentures no better results than simplified methods (patient satisfaction, clinical outcomes).",
+   "conditions": "GPT-10 for the definitions, two systematic reviews (J Indian Prosthodont Soc 2020 and 2021) for the evidence. The evidence covers mostly conventional complete dentures; don't extend 'facebow is unnecessary' to all fixed prosthodontics.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "facebow",
+     "quote": "tionship of the maxillary arch to some anatomic reference point or points and then transfer this relationship to an articulator; it orients the dental cast in the same relationship to the opening axis of the articulator"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "average axis facebow",
+     "quote": "relate the maxillary cast to the condylar elements of an articulator by using average anatomic landmarks to estimate the position of the transverse horizontal axis"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "arbitrary facebow",
+     "quote": "arbitrary facebow:; syn, AVERAGE AXIS FACEBOW"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "kinematic facebow",
+     "quote": "adjustable caliper ends used to locate the transverse horizontal axis of the mandible"
+    },
+    {
+     "src": "prakash-facebow-sr-2020",
+     "loc": "Abstract, Conclusion",
+     "quote": "The use of facebow results in fabrication of complete denture prostheses with similar results in terms of clinical efficiency and patient acceptability as compared to simplified techniques using anatomical landmarks."
+    },
+    {
+     "src": "suman-facebow-sr-2021",
+     "loc": "Abstract, Conclusions",
+     "quote": "The use of the face-bow did not yield superior results for the quality of the prosthesis."
+    }
+   ],
+   "see": [
+    "OCC-21",
+    "OCC-23"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "articulators",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-23",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A protrusive interocclusal record registers the mandible relative to the maxillae with both condyles advanced in the glenoid fossae. On a semi-adjustable articulator, the horizontal (sagittal) condylar guidance is set from protrusive (or lateral) interocclusal records. When no lateral record is used, the lateral condylar guidance (Bennett angle) is calculated with Hanau's formula, L = H/8 + 12. Here H is the horizontal condylar guidance from the protrusive record and L the lateral condylar guidance, in degrees. Hanau's formula gives a narrow range (about 14 to 18 degrees), while jaw tracking measures a much wider one.",
+   "conditions": "The formula appears in two clinical studies, each tracing it to Hanau (1930). Worked example: H = 32 degrees gives L = 32/8 + 12 = 16 degrees. Radiographic and clinical condylar guidance values often disagree; don't key one method as the gold standard.",
+   "data": {
+    "formula": "L = H/8 + 12",
+    "units": "degrees",
+    "example": {
+     "H": 32,
+     "L": 16
+    }
+   },
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "protrusive interocclusal record",
+     "quote": "when both condyles are advanced in the glenoid fossa"
+    },
+    {
+     "src": "shreshta-condylar-2012",
+     "loc": "Introduction",
+     "quote": "The condylar guidance inclination in semi-adjustable articulators is set either by protrusive or lateral interocclusal registrations"
+    },
+    {
+     "src": "bhawsar-hanau-2015",
+     "loc": "Introduction",
+     "quote": "Programming semi-adjustable articulators requires two condylar adjustments, the condylar guidance and Bennett angle obtained using interocclusal records and the Hanau's formula, respectively."
+    },
+    {
+     "src": "bhawsar-hanau-2015",
+     "loc": "Introduction",
+     "quote": "Sir Rudolph Hanau in 1930 suggested the use of the Hanau's formula, L = H/8 + 12 to calculate lateral condylar guidance for adjusting his articulators."
+    },
+    {
+     "src": "bhawsar-hanau-2015",
+     "loc": "Abstract, Results",
+     "quote": "The lateral condylar guidance values obtained using the Hanau's formula ranged from 14 to 17° while those obtained using the computerized K7 jaw tracking device ranged from 8 to 40°."
+    }
+   ],
+   "see": [
+    "OCC-21",
+    "OCC-24",
+    "OCC-8"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "articulators",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-24",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The Christensen phenomenon is the space that opens between the opposing posterior occlusal surfaces when the mandible protrudes, as the condyles travel down the articular eminences. With complete dentures (occlusion rims), it is why a protrusive record shows posterior separation. Christensen introduced protrusive wax check bites (1905) as an early way to register horizontal condylar guidance. In denture setups, a compensating curve and balancing ramps are used to close this gap.",
+   "conditions": "GPT-10 for the definition; the 1905 check-bite history comes from one clinical study's introduction. 'Down the eminences' is the standard explanation, not stated in these quotes; key the definition. The compensating curve: OCC-26.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "Christensen phenomenon",
+     "quote": "eponym for the space that occurs between opposing posterior occlusal surfaces during mandibular protrusion"
+    },
+    {
+     "src": "singh-condylar-2017",
+     "loc": "Introduction",
+     "quote": "The earliest methods employed to register the horizontal condylar guidance (HCG) were the “protrusive wax check bites” introduced by Christensen (1905)"
+    }
+   ],
+   "see": [
+    "OCC-23",
+    "OCC-26"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "christensen-phenomenon",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-25",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The curve of Spee (the anteroposterior curve) is the curve of the occlusal alignment projected onto the median (sagittal) plane. It starts at the mandibular canine cusp tip, follows the buccal cusp tips of the premolars and molars, continues through the anterior border of the ramus and ends at the most anterior part of the condyle (Spee, 1890). The curve of Wilson (the mediolateral curve) is the curvature of the cusps seen in the frontal plane: concave in the mandibular arch and convex in the maxillary arch. In orthodontics, an exaggerated curve of Spee is common in deep overbite malocclusions, and leveling it is part of their treatment.",
+   "conditions": "GPT-10 for the definitions; one orthodontic review for deep bite. The 4-inch radius (Bonwill/Monson) is a teaching figure: the review notes that Wilson found only 6% of 300 mandibles agreed with it. Don't key 4 inches as anatomic fact.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "anteroposterior curve",
+     "quote": "curve established by the occlusal alignment of the teeth, as projected onto the median plane, beginning with the cusp tip of the mandibular canine and following the buccal cusp tips of the premolar and molar teeth, continuing through the anterior border of the mandibular ramus, ending with the anterior most portion of the mandibular condyle"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "curve of Wilson",
+     "quote": "the curvature of the cusps as projected on the frontal plane expressed in both arches; the curve in the mandibular arch being concave and the one in the maxillary arch being convex"
+    },
+    {
+     "src": "kumar-spee-2012",
+     "loc": "Abstract",
+     "quote": "Exaggerated curve of Spee is frequently observed in dental malocclusions with deep overbites."
+    },
+    {
+     "src": "kumar-spee-2012",
+     "loc": "Curve of Spee today",
+     "quote": "However, Christensen (1959) reminds us that Wilson, in 1920, after measuring 300 mandibles, found only 6% of them in agreement with the 4-inch radius proposed by Bonwill."
+    }
+   ],
+   "see": [
+    "OCC-26"
+   ],
+   "units": [
+    "pros",
+    "ortho",
+    "anat"
+   ],
+   "topic": "occlusal-curves",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "OCC-26",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In complete dentures, a compensating curve is an arc built into the occlusal alignment of the artificial teeth to offset the opening (separating) effects of condylar and incisal guidance in lateral and protrusive movements. It is one of Hanau's Quint (1926), the five factors of balanced denture articulation: incisal guidance, condylar guidance, cusp height, plane of occlusion and compensating curve. Of these, the condylar guidance is set by the patient (Boucher calls it, with the plane of occlusion and incisal guidance, a fixed factor), while the compensating curve raises the effective cusp height without changing the tooth form.",
+   "conditions": "GPT-10 for the definitions; one review for Boucher's fixed factors and the effect on cusp height. Which factors count as 'fixed' differs between authors (Boucher, Trapozzano); key Hanau's five factors and the purpose of the compensating curve.",
+   "cites": [
+    {
+     "src": "gpt10-2023",
+     "loc": "compensating curve",
+     "quote": "the arc introduced in the construction of complete removable dental prostheses to compensate for the opening inﬂuences produced by the condylar and incisal guidance’s during lateral and protrusive mandibular eccentric movements"
+    },
+    {
+     "src": "gpt10-2023",
+     "loc": "Hanau's Quint",
+     "quote": "rules for balanced denture articulation including incisal guidance, condylar guidance, cusp length, the plane of occlusion, and the compensating curve"
+    },
+    {
+     "src": "rangarajan-occl-concepts-2015",
+     "loc": "Boucher concept",
+     "quote": "There are three fixed factors: The orientation of the occlusal plane, the incisal guidance, and the condylar guidance The angulation of the cusp is more important than the height of the cusp The compensating curve enables one to increase the effective height of the cusps without changing the form of the teeth."
+    }
+   ],
+   "see": [
+    "OCC-13",
+    "OCC-24",
+    "OCC-25"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "complete-denture-occlusion",
+   "recorded": "2026-12-13"
+  }
+ ]
+}

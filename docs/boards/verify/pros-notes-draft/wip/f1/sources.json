@@ -1,0 +1,148 @@
+{
+ "acp-pdi-partial": {
+  "title": "Classification system for partial edentulism (ACP Prosthodontic Diagnostic Index), presentation",
+  "org": "American College of Prosthodontists",
+  "citation": "McGarry TJ, Nimmo A, Skiba JF, Smith CR, Koumjian JH, Ahlstrom RH, Arbree NS. Classification system for partial edentulism. J Prosthodont 2002;11(3):181-193 (ACP's slide version)",
+  "url": "https://www.prosthodontics.org/assets/1/7/ACP_PDI_Partial_Edentulism1.pdf",
+  "kind": "pdf",
+  "date": "2002-09"
+ },
+ "acp-pdi-complete": {
+  "title": "Classification system for complete edentulism (ACP Prosthodontic Diagnostic Index), presentation",
+  "org": "American College of Prosthodontists",
+  "citation": "McGarry TJ, Nimmo A, Skiba JF, Ahlstrom RH, Smith CR, Koumjian JH. Classification system for complete edentulism. J Prosthodont 1999;8(1):27-39 (ACP's slide version)",
+  "url": "https://www.prosthodontics.org/assets/1/7/ACP_PDI_Complete_Edentulism.pdf",
+  "kind": "pdf",
+  "date": "1999-03"
+ },
+ "gpt10-2023": {
+  "title": "The Glossary of Prosthodontic Terms 2023: Tenth Edition",
+  "org": "Academy of Prosthodontics",
+  "citation": "Layton DM, Morgano SM, et al. (eds). J Prosthet Dent 2023;130(4S1):e1-e126. doi:10.1016/j.prosdent.2023.03.003",
+  "url": "https://access.archive-ouverte.unige.ch/access/metadata/b0787207-aa2a-42ed-80d0-9c3c8bc57d9c/download",
+  "kind": "pdf",
+  "date": "2023-10"
+ },
+ "sda-rpd-2013": {
+  "title": "Reappraisal of the removable partial denture as a treatment option for the shortened dental arch",
+  "org": "Eur J Dent",
+  "citation": "Nassani MZ, Tarakji B, Baroudi K, Sakka S. Eur J Dent 2013;7(2):251-256",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4023187/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4023187/fullTextXML",
+  "kind": "xml",
+  "date": "2013-04"
+ },
+ "sda-cohort-2013": {
+  "title": "An observational cohort study on shortened dental arches: clinical course during a period of 27-35 years",
+  "org": "Clin Oral Investig",
+  "citation": "Gerritsen AE, Witter DJ, Bronkhorst EM, Creugers NH. Clin Oral Investig 2013;17(3):859-866",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3607715/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3607715/fullTextXML",
+  "kind": "xml",
+  "date": "2013-04"
+ },
+ "crr-korean-2014": {
+  "title": "Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population",
+  "org": "J Adv Prosthodont",
+  "citation": "Yun HJ, Jeong JS, Pang NS, Kwon IK, Jung BY. J Adv Prosthodont 2014;6(3):171-176",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4085240/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4085240/fullTextXML",
+  "kind": "xml",
+  "date": "2014-06"
+ },
+ "crr-2d3d-2017": {
+  "title": "Inconsistency in the crown-to-root ratios of single-rooted premolars measured by 2D and 3D examinations",
+  "org": "Sci Rep",
+  "citation": "Hong HH, Liu HL, Hong A, Chao P. Sci Rep 2017;7:16484",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5705702/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5705702/fullTextXML",
+  "kind": "xml",
+  "date": "2017-11"
+ },
+ "yi-crossarch-1995": {
+  "title": "Long-term follow-up of cross-arch fixed partial dentures in patients with advanced periodontal destruction: evaluation of the supporting tissues",
+  "org": "Acta Odontologica Scandinavica (Medical Journals Sweden, open archive)",
+  "citation": "Yi SW, Ericsson I, Carlsson GE, Wennstrom JL. Acta Odontol Scand 1995;53(4):242-248",
+  "url": "https://medicaljournalssweden.se/actaodontologica/article/download/39605/44800/97767",
+  "kind": "pdf",
+  "date": "1995"
+ },
+ "pier-fea-2023": {
+  "title": "Stress distribution in 5-unit fixed partial dentures with a pier abutment and rigid and nonrigid connectors with two different occlusal schemes: a three-dimensional finite element analysis",
+  "org": "Int J Dent",
+  "citation": "Ebadian B, Fathi A, Tabatabaei S. Int J Dent 2023;2023:3347197 (corrigendum 2025)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9908362/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9908362/fullTextXML",
+  "kind": "xml",
+  "date": "2023-01"
+ },
+ "fdp-36yr-2024": {
+  "title": "Survival and complication rates of tooth- and implant-supported restorations after an observation period up to 36 years",
+  "org": "Clin Oral Implants Res",
+  "citation": "Bischof F, et al. Clin Oral Implants Res 2024;35(12):1557-1566",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11629436/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11629436/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "acp-lab-position": {
+  "title": "Position statement: Dental Laboratory/Dentist Relationship",
+  "org": "American College of Prosthodontists",
+  "citation": "Driscoll CF, Holloway JA. ACP position statement, approved by the ACP Board June 13, 2015",
+  "url": "https://www.prosthodontics.org/about-acp/position-statement-dental-laboratory-and-dentist-relationship/",
+  "kind": "html",
+  "date": "2015-06-13"
+ },
+ "fl-466-021": {
+  "title": "Florida Statutes 466.021, Employment of unlicensed persons by dentist; penalty",
+  "org": "Florida Legislature",
+  "citation": "Fla. Stat. s. 466.021 (2024)",
+  "url": "https://www.flsenate.gov/Laws/Statutes/2024/0466.021",
+  "kind": "html",
+  "date": "2024"
+ },
+ "cfr-807-65": {
+  "title": "21 CFR 807.65, Exemptions for device establishments",
+  "org": "FDA (eCFR)",
+  "citation": "21 CFR 807.65",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-807/subpart-D/section-807.65",
+  "kind": "html",
+  "date": "2001-11-27"
+ },
+ "shade-review-2022": {
+  "title": "Shade selection in esthetic dentistry: a review",
+  "org": "Cureus",
+  "citation": "Alnusayri MO, Sghaireen MG, Mathew M, Alzarea B, Bandela V. Cureus 2022;14(3):e23331",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015060/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9015060/fullTextXML",
+  "kind": "xml",
+  "date": "2022-03"
+ },
+ "color-dent-2010": {
+  "title": "Color: implications in dentistry",
+  "org": "J Conserv Dent",
+  "citation": "Sikri VK. J Conserv Dent 2010;13(4):249-255",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3010031/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3010031/fullTextXML",
+  "kind": "xml",
+  "date": "2010"
+ },
+ "zls-margin-2024": {
+  "title": "SEM evaluation of the marginal gap of zirconia-reinforced lithium silicate full crowns and the effect of post crystallization: an in vitro study",
+  "org": "Dent J (Basel)",
+  "citation": "Shely A, Lugassy D, Anufriev M, Nissan J, Rauchwerger O, Ben-Izhack G. Dent J (Basel) 2024;12(3):61",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10969533/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10969533/fullTextXML",
+  "kind": "xml",
+  "date": "2024-03"
+ },
+ "ios-fullarch-2025": {
+  "title": "Accuracy of full-arch intraoral scans versus conventional impression: a systematic review with a meta-analysis and a proposal to standardise the analysis of the accuracy",
+  "org": "J Clin Med",
+  "citation": "J Clin Med 2025;14(1):71",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11721843/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11721843/fullTextXML",
+  "kind": "xml",
+  "date": "2025-01"
+ }
+}

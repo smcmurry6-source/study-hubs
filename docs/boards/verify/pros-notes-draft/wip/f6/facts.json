@@ -1,0 +1,1142 @@
+{
+ "unit": "pros",
+ "facts": [
+  {
+   "id": "CDN-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Retention is a denture's resistance to movement away from its tissue foundation, especially vertically (dislodgment). Stability is its resistance to movement on the foundation, especially to horizontal (lateral) or rotational forces. Support (the denture foundation or stress-bearing region) is the part of the mouth whose surfaces resist the forces of function and carry the denture.",
+   "conditions": "GPT-2023 definitions. Classic look-alike trio: retention = vertical/away, stability = horizontal/rotational, support = resistance toward the tissues (the stress-bearing region). GPT-2023 has no stand-alone 'support' entry; it defines the stress-bearing region and denture foundation.",
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "denture retention",
+     "quote": "the resistance in the movement of a denture away from its tissue foundation especially in a vertical direction"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "denture stability",
+     "quote": "especially to lateral (horizontal) forces as opposed to vertical displacement (termed denture retention)"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "stability",
+     "quote": "to resist displacement by functional horizontal or rotational stresses"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "stress-bearing region",
+     "quote": "the portion of the mouth capable of providing support for a denture"
+    }
+   ],
+   "see": [
+    "CDN-2",
+    "CDN-5"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "retention-stability-support",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In the selective-pressure impression philosophy, the areas loaded are the posterolateral slopes of the hard palate in the maxilla and the buccal shelf in the mandible, because dense cortical bone makes them anatomically favorable to withstand pressure. The buccal shelf (bounded medially by the alveolar ridge, laterally by the external oblique ridge, anteriorly by the buccal frenum and posteriorly by the retromolar pad) resists resorption and is the mandible's primary stress-bearing area.",
+   "conditions": "Selective-pressure theory is Boucher's (as the source says). Texts differ on whether the maxillary residual ridge itself is primary or secondary; key 'buccal shelf' for the mandible and 'hard palate (posterolateral slopes)' for the maxilla, and don't key a ranking of the maxillary ridge from these sources.",
+   "cites": [
+    {
+     "src": "selective-pressure-2022",
+     "loc": "Introduction",
+     "quote": "Loaded areas include the posterolateral slopes of the hard palate and the buccal shelf in the mandible, which are anatomically favorable to withstand pressure."
+    },
+    {
+     "src": "selective-pressure-2022",
+     "loc": "Introduction",
+     "quote": "These areas are supported by the dense cortical bone and covered by a variable-thickness mucous membrane."
+    },
+    {
+     "src": "buccal-shelf-2022",
+     "loc": "Introduction",
+     "quote": "It is bounded medially by alveolar bone, laterally by external oblique ridge, anteriorly by buccal frenum, and posteriorly by retromolar pad."
+    },
+    {
+     "src": "buccal-shelf-2022",
+     "loc": "Introduction",
+     "quote": "Accordingly, it is considered as a primary stress bearing area for a denture."
+    }
+   ],
+   "see": [
+    "CDN-1",
+    "CDN-3",
+    "CDN-6"
+   ],
+   "units": [
+    "pros",
+    "anat"
+   ],
+   "topic": "denture-stress-bearing-areas",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-3",
+   "status": "partial",
+   "risk": "medium",
+   "claim": "Areas that tolerate load poorly are relieved in the impression or denture: the rugae, the midline (midpalatal) raphe, the crest of the mandibular residual ridge and movable tissue. Relief means reducing pressure on a specific region under a denture base. The incisive papilla is the soft-tissue elevation over the incisive (nasopalatine) foramen.",
+   "conditions": "Partial: that the incisive papilla is relieved (to spare the nasopalatine nerve and vessels) is standard teaching but is not stated in these sources; GPT-2023 only defines the papilla. Don't key papilla relief on this record alone. The relief list is the selective-pressure source's (Boucher philosophy).",
+   "cites": [
+    {
+     "src": "selective-pressure-2022",
+     "loc": "Introduction",
+     "quote": "The rugae, midline raphe, crest of the mandibular alveolar ridge, and areas of movable tissue are relieved"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "relief",
+     "quote": "pressure or force from a specific region under a denture base"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "incisive papilla",
+     "quote": "the elevation of soft tissue covering the foramen of the incisive or nasopalatine canal"
+    }
+   ],
+   "see": [
+    "CDN-2",
+    "CDN-16"
+   ],
+   "units": [
+    "pros",
+    "anat"
+   ],
+   "topic": "denture-relief-areas",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-4",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The posterior palatal seal is the part of the intaglio at the posterior border of a maxillary complete denture that applies pressure, within physiologic limits, to the soft palate, ensuring intimate contact and improving retention. The posterior palatal seal area is bounded anteriorly by the junction of the hard and soft palates and posteriorly by the demarcation of movable and nonmovable soft-palate tissue. The vibrating line is the imaginary line across the posterior soft palate dividing movable from immovable tissue, identified when the movable tissues function.",
+   "conditions": "GPT-2023 definitions (syn, post dam, postpalatal seal). The hamular (pterygomaxillary) notch is the junction of the maxilla and the pterygoid hamulus; the seal runs through the notches. Exact placement distances vary by technique: don't key one.",
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "posterior palatal seal",
+     "quote": "which places pressure, within physiologic limits, on the"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "posterior palatal seal",
+     "quote": "this seal ensures intimate contact of the denture base to the soft palate and improves"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "posterior palatal seal area",
+     "quote": "the soft tissue area limited posteriorly by the distal demarcation of the movable and nonmovable tissues"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "vibrating line",
+     "quote": "an imaginary line across the posterior part of the soft palate marking the division between the"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "pterygomaxillary notch",
+     "quote": "notch formed by the junction of the maxilla and the pterygoid hamulus of the sphenoid bone"
+    }
+   ],
+   "see": [
+    "CDN-5"
+   ],
+   "units": [
+    "pros",
+    "anat"
+   ],
+   "topic": "posterior-palatal-seal",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The posterior palatal seal enhances the retention and stability of a maxillary complete denture; by keeping intimate contact with the posterior palatal tissue it reduces the gag reflex, and it partly compensates for the palatal discrepancy from acrylic resin curing shrinkage. A loose maxillary denture or gagging therefore points to checking the posterior border and its seal.",
+   "conditions": "The last sentence is our clinical inference from the source's list of functions, not a troubleshooting rule the source states; items may ask which function the seal serves.",
+   "cites": [
+    {
+     "src": "pps-retention-2014",
+     "loc": "Discussion",
+     "quote": "posterior palatal seal plays an important role in enhancing the retention and stability of complete maxillary denture is well recognized"
+    },
+    {
+     "src": "pps-retention-2014",
+     "loc": "Discussion",
+     "quote": "By providing intimate contact with the posterior palatal tissue, it reduces the gagging reflex."
+    },
+    {
+     "src": "pps-retention-2014",
+     "loc": "Discussion",
+     "quote": "it partly compensates for the palatal discrepancy occurring as a result of curing shrinkage of acrylic resins"
+    }
+   ],
+   "see": [
+    "CDN-4",
+    "CDN-20"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "posterior-palatal-seal",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-6",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The retromolar pad is non-keratinized, freely movable mucosa over loose glandular connective tissue, posterior to the retromolar papilla; it differs from the pear-shaped pad, which is the attached keratinized scar tissue at the distal end of the ridge crest left by extraction of the last molar. The retromolar pad bounds the buccal shelf posteriorly and is a landmark for the height of the mandibular occlusal plane.",
+   "conditions": "GPT-2023 definitions; occlusal-plane height relative to the pad is in CDN-17.",
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "retromolar pad",
+     "quote": "non-keratinized mucosa located posterior to the retromolar papilla"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "retromolar pad",
+     "quote": "this freely movable area should be differentiated from the pear-shaped pad"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "pear-shaped pad",
+     "quote": "the most distal extension of attached keratinized mucosa overlying the mandibular ridge crest"
+    }
+   ],
+   "see": [
+    "CDN-2",
+    "CDN-17"
+   ],
+   "units": [
+    "pros",
+    "anat"
+   ],
+   "topic": "retromolar-pad",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-7",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Border molding shapes the border of an impression tray's material by functional or manual manipulation of the adjacent soft tissue, to duplicate the contour and size of the vestibule and set the extension of the prosthesis. Selective-pressure impression (Boucher) places load on the stress-bearing areas and relieves those less able to bear it, based on the histology of the supporting tissues.",
+   "conditions": "Overextended borders hurt retention and stability and cause traumatic lesions; underextended borders reduce retention and support.",
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "border molding",
+     "quote": "or manual manipulation of the soft tissue adjacent to the borders to duplicate the contour and size of the vestibule"
+    },
+    {
+     "src": "selective-pressure-2022",
+     "loc": "Introduction",
+     "quote": "The selective pressure impression technique is based on the selective pressure theory advocated by Carl Boucher"
+    },
+    {
+     "src": "selective-pressure-2022",
+     "loc": "Introduction",
+     "quote": "This philosophy of impression is based on the histological understanding of the supporting tissues."
+    },
+    {
+     "src": "buccal-shelf-2022",
+     "loc": "Introduction",
+     "quote": "Overextended borders could affect the retention and stability of the dentures as well as causing traumatic lesions."
+    },
+    {
+     "src": "buccal-shelf-2022",
+     "loc": "Introduction",
+     "quote": "underextended borders also could affect the retention and support of the dentures"
+    }
+   ],
+   "see": [
+    "CDN-2",
+    "CDN-3"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "border-molding-impressions",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-8",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Vertical dimension of occlusion (occlusal vertical dimension, OVD or VDO) is the distance between two selected points (usually nose tip and chin) with the teeth in maximal intercuspal position. Rest vertical dimension (vertical dimension of rest, physiologic rest position) is the postural position of the mandible when the person sits upright, relaxed, with the associated muscles in minimal contractual activity.",
+   "conditions": "GPT-2023 lists OVD as the main term and VDO as a synonym.",
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "vertical dimension of occlusion",
+     "quote": "selected anatomic or marked points (usually one on the tip of the"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "vertical dimension of occlusion",
+     "quote": "nose and the other on the chin) when in maximal intercuspal position"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "rest vertical dimension",
+     "quote": "the postural position of the mandible when an individual is resting comfortably in an upright position and the associated muscles are in a state of minimal contractual activity"
+    }
+   ],
+   "see": [
+    "CDN-9",
+    "CDN-12",
+    "CDN-13"
+   ],
+   "units": [
+    "pros",
+    "physio"
+   ],
+   "topic": "vertical-dimension",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Interocclusal rest distance (interocclusal rest space; 'freeway space' is an obsolete slang synonym) = rest vertical dimension minus occlusal vertical dimension. Niswonger's figure for it, approximately 2-4 mm, is still used. In the rest-position method, the rest vertical dimension is measured and the freeway space subtracted to give the OVD; the rest position is not fully stable (posture, emotion, time of day, pain).",
+   "conditions": "The 2-4 mm range is a classic average from Niswonger (1930s), reported in the Fayad 2025 review; individuals vary and some sources cite about 2-3 mm. Key '2-4 mm' and 'rest minus occlusion', not an exact value.",
+   "data": {
+    "formula": "interocclusal rest distance = rest vertical dimension - occlusal vertical dimension",
+    "typical_mm": [
+     2,
+     4
+    ],
+    "example": {
+     "rest_vd_mm": 70,
+     "freeway_mm": 3,
+     "ovd_mm": 67
+    }
+   },
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "interocclusal rest distance",
+     "quote": "the difference between the rest vertical dimension and the occlusal vertical dimension"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "freeway space",
+     "quote": "freeway space obs, slang; syn, INTEROCCLUSAL REST DISTANCE"
+    },
+    {
+     "src": "vd-review-2025",
+     "loc": "Introduction",
+     "quote": "the difference between the rest VD and the occlusal VD, called the freeway space, was found to be approximately 2-4 mm, a concept that is still adopted in the modern era"
+    },
+    {
+     "src": "vd-review-2025",
+     "loc": "2.1 Physiological Rest Position",
+     "quote": "From this, the freeway space is subtracted to give the OVD"
+    },
+    {
+     "src": "vd-review-2025",
+     "loc": "2.1 Physiological Rest Position",
+     "quote": "the rest position is not as stable as once thought and can be influenced by factors such as posture, emotional state, time of day, and the presence of pain"
+    }
+   ],
+   "see": [
+    "CDN-8",
+    "CDN-10"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "interocclusal-rest-space",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "No single method of setting VDO is agreed; methods include pre-existing prostheses or records, photographs, phonetics, physiologic rest position, swallowing, and craniometric, radiographic and cephalometric measurement. Phonetics (Silverman's closest speaking space): saying sibilants such as 's' ('sixty-six', 'Mississippi') should leave a minimal clearance of about 1-2 mm between the anterior teeth or occlusion rims. GPT-2023 credits Pound with 1 to 2 mm of incisal clearance on an unconsciously repeated 'S'.",
+   "conditions": "Closest speaking space (about 1-2 mm) is a different measurement from the interocclusal rest distance (2-4 mm, CDN-9): a classic distractor pair.",
+   "cites": [
+    {
+     "src": "vd-review-2024",
+     "loc": "Introduction",
+     "quote": "These include using pre-existing prostheses, photographs, phonetics, physiological rest position, swallowing, craniometric measurements, radiographic images, and cephalometry."
+    },
+    {
+     "src": "vd-review-2025",
+     "loc": "2.3 Phonetic Methods",
+     "quote": "The phonetic method typically involves having the patient pronounce sibilant sounds (such as \"s\" or \"ch\")"
+    },
+    {
+     "src": "vd-review-2025",
+     "loc": "2.3 Phonetic Methods",
+     "quote": "there should be a minimal clearance (about 1-2 mm) between the anterior teeth or occlusal rims"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "closest speaking space",
+     "quote": "Pound, the space should not be more or less than 1 to 2 mm of"
+    }
+   ],
+   "see": [
+    "CDN-9",
+    "CDN-11",
+    "CDN-12"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "vdo-methods-phonetics",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For 'f' and 'v' (labiodental sounds), the incisal edges of the maxillary central incisors contact the vermilion border of the lower lip at the wet-dry line; if the maxillary teeth are too short, 'v' sounds like 'f', and if too long, 'f' sounds like 'v'. These sounds help set the maxillary incisal edge and the occlusal plane. The 'm' sound checks the vertical relation: tight lips or lips that fail to meet suggest the rims contact too soon. Maxillary anteriors set too far labially make the lower lip slide under them and distort 'f'.",
+   "conditions": "Speech-review (Medicina 2023) statements; the 'm' test is described loosely in the source. Don't key exact mm values from these sounds.",
+   "cites": [
+    {
+     "src": "speech-review-2023",
+     "loc": "2.2.2 Teeth",
+     "quote": "the incisal edges of the maxillary central incisors contact the vermillion border of the lower lip at the confluence of the wet and dry mucosa"
+    },
+    {
+     "src": "speech-review-2023",
+     "loc": "2.2.2 Teeth",
+     "quote": "If teeth are too short, “v” will sound like “f” and if teeth are too long, “f” will sound as “v”"
+    },
+    {
+     "src": "speech-review-2023",
+     "loc": "Labiodental",
+     "quote": "When the maxillary front teeth are positioned too far labially, the lower lip slides up beneath the incisors, causing a distortion of “f”."
+    },
+    {
+     "src": "speech-review-2023",
+     "loc": "Speech and occlusion",
+     "quote": "The “f” and “v” sounds of the labiodental group are useful for finding the ideal occlusal plane."
+    },
+    {
+     "src": "speech-review-2023",
+     "loc": "Speech and occlusion",
+     "quote": "If the lips seem tight or do not make contact at all, it might be because the occlusal rims have come into contact too soon."
+    }
+   ],
+   "see": [
+    "CDN-10",
+    "CDN-16",
+    "CDN-20"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "phonetics-f-v-m",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Signs of an excessive VDO (too little interocclusal rest distance): the teeth touch during 'g', 's' and 'z' sounds, causing an audible clicking; difficulty with 'b', 'm', 'p', 'f' and 'v'; and muscle fatigue, speech difficulty, bone resorption (soreness under the bases) and prosthetic instability.",
+   "conditions": "The clicking sign is from the speech review; the fatigue/resorption/instability list is from the Fayad 2025 review. Strain on the TMJ is reported for both too much and too little VD (evidence mixed).",
+   "cites": [
+    {
+     "src": "speech-review-2023",
+     "loc": "Speech and occlusion",
+     "quote": "The dentures will actually make contact when these consonants are created if the vertical dimension of occlusion is too large, resulting in a clicking sound."
+    },
+    {
+     "src": "speech-review-2023",
+     "loc": "Speech and occlusion",
+     "quote": "difficulties pronouncing the sounds “b”, “m”, “p”, “f”, and “v” were most commonly related to an increased vertical dimension"
+    },
+    {
+     "src": "vd-review-2025",
+     "loc": "Introduction",
+     "quote": "excessive VD may cause muscle fatigue, speech difficulties, bone resorption, and prosthetic instability"
+    },
+    {
+     "src": "vd-review-2024",
+     "loc": "TMJ Health",
+     "quote": "Some research indicates that both excessive and insufficient VD can strain the TMJs"
+    }
+   ],
+   "see": [
+    "CDN-9",
+    "CDN-13"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "excessive-vdo",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-13",
+   "status": "partial",
+   "risk": "medium",
+   "claim": "An insufficient VDO (overclosure) is an occluding vertical dimension at a reduced interarch distance, giving excessive interocclusal distance at rest. It gives an aged look: reduced tooth display, a flattened smile arc and deepened perioral wrinkles, and it is linked with impaired function and esthetics, temporomandibular disorders and patient dissatisfaction.",
+   "conditions": "Partial: angular cheilitis at the folded commissures with an overclosed denture is standard teaching but not stated in these sources (GPT-2023 only defines angular cheilitis as inflammation at the modiolus with fissures; the denture-stomatitis review lists it as a lesion that accompanies DS). Don't key angular cheilitis to reduced VDO on this record.",
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "overclosure",
+     "quote": "an occluding vertical dimension at a reduced interarch distance"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "overclosure",
+     "quote": "results in excessive interocclusal distance when the mandible is in the rest position"
+    },
+    {
+     "src": "vd-review-2025",
+     "loc": "Esthetic methods",
+     "quote": "A reduction in VD often results in excessive tooth display loss, flattening of the smile arc, and deepening of perioral wrinkles, thereby creating an aged appearance"
+    },
+    {
+     "src": "vd-review-2025",
+     "loc": "Introduction",
+     "quote": "Inadequate VD can result in compromised esthetics, impaired function, temporomandibular disorders, and patient dissatisfaction"
+    }
+   ],
+   "see": [
+    "CDN-9",
+    "CDN-12",
+    "CDN-24"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "insufficient-vdo",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-14",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Centric relation is a maxillomandibular relationship, independent of tooth contact, with the condyles in the anterior-superior position against the posterior slopes of the articular eminences; the mandible is limited to purely rotary movement there, and it is a clinically useful, repeatable reference position. A centric relation record registers the maxillae to the mandible in centric relation, intraorally or extraorally.",
+   "conditions": "GPT-2023 (tenth edition) wording. Complete dentures are made with maximal intercuspation coinciding with centric relation at the chosen VDO.",
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "centric relation",
+     "quote": "a maxillomandibular relationship, independent of tooth contact, in which"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "centric relation",
+     "quote": "the condyles articulate in the anterior-superior position against the"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "centric relation",
+     "quote": "it is a clinically useful, repeatable reference position"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "centric relation record",
+     "quote": "the relationship of the maxillae to the mandible when the mandible"
+    }
+   ],
+   "see": [
+    "CDN-8"
+   ],
+   "units": [
+    "pros",
+    "anat"
+   ],
+   "topic": "centric-relation",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-15",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The incisive papilla stays relatively constant in position and guides placement of maxillary anterior denture teeth: many studies put the labial surface of the maxillary central incisors 8-10 mm in front of the center of the papilla, and a line joining the canine tips usually passes within about 1 mm of the papilla's center.",
+   "conditions": "Reported ranges vary (McGee 7.7 mm; 5-8 mm in some reports; Shin 2016 measured a mean of 8.67 mm in dentate students). Key 'about 8-10 mm anterior to the papilla' and 'canine line through the papilla'.",
+   "data": {
+    "incisor_to_papilla_center_mm": [
+     8,
+     10
+    ],
+    "shin_2016_mean_CCIP_mm": 8.67
+   },
+   "cites": [
+    {
+     "src": "papilla-2016",
+     "loc": "Abstract",
+     "quote": "The incisive papilla remains relatively constant in position and is frequently used as an anatomic landmark for anterior teeth."
+    },
+    {
+     "src": "papilla-2016",
+     "loc": "Discussion",
+     "quote": "Many studies showed that the incisal edges of the maxillary central incisors were positioned 8–10 mm in front of the center of the incisive papilla."
+    },
+    {
+     "src": "papilla-2016",
+     "loc": "Discussion",
+     "quote": "the line connecting the tips of the maxillary canines was within an area 1 mm anterior and posterior to the center of the incisive papilla"
+    }
+   ],
+   "see": [
+    "CDN-3",
+    "CDN-11",
+    "CDN-16"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "anterior-tooth-position",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The denture occlusal plane is oriented with landmarks such as the upper lip, the corners of the mouth, the lateral borders of the tongue, the buccinator grooves, two-thirds of the height of the retromolar pad, and parallel to Camper's (ala-tragus) plane; Camper's plane is the most widely used, but no single landmark is proven reliable.",
+   "conditions": "Systematic assessment (Sahoo 2014). The 'two-thirds of the retromolar pad' and 'middle third / lower half' rules both appear; don't key one fraction strictly.",
+   "cites": [
+    {
+     "src": "occlusal-plane-2014",
+     "loc": "Introduction",
+     "quote": "These includes are the upper lip, corners of the mouth, lateral margins of the tongue buccinator grooves, two-thirds of the height of the retromolar pad, parallel to the Camper's plane or ala-tragus line"
+    },
+    {
+     "src": "occlusal-plane-2014",
+     "loc": "Abstract",
+     "quote": "Camper's plane and Frankfurt Horizontal plane has gained privileged popularity with this context"
+    },
+    {
+     "src": "occlusal-plane-2014",
+     "loc": "Abstract",
+     "quote": "there is a substantial lack of genuine long term studies and authentic data that could recommend a single reliable landmark"
+    }
+   ],
+   "see": [
+    "CDN-6",
+    "CDN-15"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "occlusal-plane",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-17",
+   "status": "verified",
+   "risk": "low",
+   "claim": "At try-in, the trial denture (a preliminary arrangement of artificial teeth) is evaluated in the mouth for esthetics, phonetics and maxillomandibular relationships. At delivery, pressure-indicating paste (PIP) on the intaglio shows how the base adapts to the tissues, and a remount procedure relates the dentures to an articulator to analyze and plan occlusal equilibration.",
+   "conditions": "GPT-2023 definitions. That a clinical remount corrects processing errors in the occlusion is the usual rationale but GPT only says 'for analysis and/or occlusal equilibration'.",
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "trial denture",
+     "quote": "a preliminary arrangement of artificial teeth that has been prepared for placement into the patient"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "trial denture",
+     "quote": "to evaluate esthetics, phonetics, and maxillomandibular relationships"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "pressure indicating paste",
+     "quote": "any substance applied to a dental prosthesis that when seated"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "remount procedure",
+     "quote": "relate restorations to an articulator for analysis and/or to assist in"
+    }
+   ],
+   "see": [
+    "CDN-14",
+    "CDN-18"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "try-in-delivery",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Post-insertion speech problems with complete dentures: lisping is commonly caused by an overly thick denture base in the anterior palate, while whistling ('s') comes with too deep a tongue groove (thicken the base in the right place) or lower incisors set too far labially. The thickness of the base over the middle of the palate is the main palatal factor in speech, and overlong borders distort 'p', 'b' and 'm' because the lips can't close.",
+   "conditions": "Speech-review (Medicina 2023). Palatograms can locate where to thin or thicken the base.",
+   "cites": [
+    {
+     "src": "speech-review-2023",
+     "loc": "Palatolingual",
+     "quote": "Lisping is commonly brought on by an overly thick denture base at the front of the palate."
+    },
+    {
+     "src": "speech-review-2023",
+     "loc": "Palatolingual",
+     "quote": "Whistling may occur if the patient has a tongue grove that is excessively deep."
+    },
+    {
+     "src": "speech-review-2023",
+     "loc": "Palatolingual",
+     "quote": "if the lower incisors are placed too far labially, the tongue will be overextended anteriorly, causing the groove in the tongue to deepen, and the “s” will whistle"
+    },
+    {
+     "src": "speech-review-2023",
+     "loc": "2.2.3 Palatal Contour",
+     "quote": "the thickness of the denture base covering the middle of the palate is the most important factor"
+    },
+    {
+     "src": "speech-review-2023",
+     "loc": "2.2.3 Palatal Contour",
+     "quote": "when they are too long, bilabial sounds (“p”, “b”, “m”) are warped because the lips do not occlude adequately"
+    }
+   ],
+   "see": [
+    "CDN-11",
+    "CDN-12"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "post-insertion-speech",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "The ACP's 2015 position statement (reaffirmed 2018, summarized by the ADA) lists red flags for evaluating a denture for replacement: chronic irritation under the bases (epulis fissuratum, ulcers, treatment-resistant Candida denture stomatitis); adhesives needed to eat or to keep the dentures in socially, or more than once daily; the patient will not or cannot wear it; a denture that no longer fits, is unstable or is cracked, broken or discolored; changes in teeth supporting a partial or overdenture; or more than 5 years since it was made. Adhesive is no remedy for an ill-fitting denture, which may need relining or replacing; ill-fitting dentures contribute to sores and, with prolonged use, bone loss.",
+   "conditions": "Read through the ADA Oral Health Topic page (updated April 2023); the ACP position statement itself was not read. 'More than 5 years' is one red flag, not an automatic replacement rule.",
+   "stem_names": [
+    "ACP"
+   ],
+   "cites": [
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
+     "quote": "In 2015, the ACP developed a position statement (reaffirmed in 2018) on frequency of denture replacement."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
+     "quote": "If chronic irritation (inflammation) exists beneath the denture bases (including but not limited to epulis fissuratum, oral ulcerations, or treatment-resistant Candida-related denture stomatitis)."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
+     "quote": "or when adhesives must be used more than once daily"
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
+     "quote": "If it has been more than 5 years since the denture was fabricated."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "Key Points",
+     "quote": "Denture adhesives are not a remedy for ill-fitting dentures, which may need to be relined or replaced to prevent oral sores from developing."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "Denture Adhesives",
+     "quote": "Ill-fitting dentures can contribute to the development of mouth sores or, with prolonged use, bone loss."
+    }
+   ],
+   "see": [
+    "CDN-20",
+    "CDN-21",
+    "CDN-25"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "denture-replacement",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-20",
+   "status": "partial",
+   "risk": "high",
+   "claim": "ACP denture-care guidance (Felton et al 2011, as summarized by the ADA): clean dentures daily by soaking and brushing with an effective, nonabrasive denture cleanser; use cleansers only outside the mouth; avoid bleach and powdered household cleansers; store dentures in water or cleanser solution when not worn, and never place them in hot or boiling water (warping). Dentures should not be worn overnight: avoiding nocturnal wear is part of preventing and managing denture stomatitis.",
+   "conditions": "Partial: the Felton 2011 guidelines (J Prosthodont / JADA suppl.) could not be read directly (publisher blocks the checker), so this rests on the ADA summary, which cites them, and the 2023 denture-stomatitis review for night removal. The guidelines' annual professional examination/recall and annual ultrasonic cleaning by a dentist are NOT carried by a readable source here: don't key 'annual recall' on this record. No readable '2016 update' was found.",
+   "stem_names": [
+    "ACP"
+   ],
+   "cites": [
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
+     "quote": "The American College of Prosthodontists (ACP) recommends that dentures be cleaned daily by soaking and brushing with an effective, nonabrasive denture cleanser to reduce levels of biofilm and potentially harmful bacteria and fungi."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "Denture Cleansers",
+     "quote": "It is important to note that denture cleansers are not to be used while dentures are still in the mouth."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "Denture Cleansers",
+     "quote": "denture wearers should avoid using bleach or powdered household cleansers for cleaning their denture"
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
+     "quote": "Dentures should never be placed in hot or boiling water as it could cause them to warp."
+    },
+    {
+     "src": "ds-review-2023",
+     "loc": "Management",
+     "quote": "Patients should be advised on meticulous plaque control and the avoidance of the nocturnal wearing of dentures"
+    }
+   ],
+   "see": [
+    "CDN-19",
+    "CDN-21",
+    "CDN-22"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "denture-care-guidelines",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-21",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Excess zinc can cause nerve damage, especially in the hands and feet (through copper deficiency, per case reports). FDA: case reports linking numbness, tingling and nerve damage to zinc-containing denture adhesives involved chronic overuse of at least two tubes a week, while a 2.4-ounce tube used for upper and lower dentures should last 7-8 weeks; FDA has not found conclusive evidence of harm with use as labeled, and asked makers to add overuse directions, label zinc and consider replacing it. Patients should stop and see a physician if numbness or tingling develops. The ACP recommends avoiding zinc-containing adhesives as a precaution and using only 3-4 pea-sized amounts per denture; adhesive should be removed daily.",
+   "conditions": "FDA page content current as of 09/04/2018 (the 2011 notice to manufacturers). The copper-deficiency mechanism is in the medical case literature, not quoted here: don't key it from this record alone.",
+   "stem_names": [
+    "FDA"
+   ],
+   "data": {
+    "tube_oz": 2.4,
+    "tube_should_last_weeks": [
+     7,
+     8
+    ],
+    "overuse_case_reports_tubes_per_week": ">=2",
+    "adhesive_amount": "3-4 pea-sized per denture"
+   },
+   "cites": [
+    {
+     "src": "fda-denture-adhesives",
+     "loc": "Zinc and Potential Risk",
+     "quote": "excess of zinc in the body can lead to health problems such as nerve damage, especially in the hands and feet"
+    },
+    {
+     "src": "fda-denture-adhesives",
+     "loc": "Reports of Problems",
+     "quote": "The subjects of these case reports used at least two tubes of zinc-containing denture adhesive each week."
+    },
+    {
+     "src": "fda-denture-adhesives",
+     "loc": "Reports of Problems",
+     "quote": "The FDA has not found conclusive evidence that these problems result from using zinc-containing denture adhesive as instructed in the product labeling."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "Denture Adhesives",
+     "quote": "Know that a 2.4-ounce tube of denture adhesive used by a consumer with upper and lower dentures should last seven to eight weeks."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "Denture Adhesives",
+     "quote": "The ACP recommends avoiding zinc-containing denture adhesives as a precautionary measure."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "Denture Adhesives",
+     "quote": "The ACP recommends that denture adhesive be used only in sufficient quantity (i.e., 3 to 4 pea-sized dollops) on each denture"
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "Denture Adhesives",
+     "quote": "The ACP recommends daily removal of denture adhesives from the prosthesis and the oral cavity."
+    }
+   ],
+   "see": [
+    "CDN-19",
+    "CDN-20"
+   ],
+   "units": [
+    "pros",
+    "medcx"
+   ],
+   "topic": "denture-adhesives-zinc",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-22",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Denture stomatitis is inflammation and erythema of the mucosa covered by a removable denture and is considered the most common form of oral candidiasis; Candida albicans is almost always present. Risk factors: poor oral and denture hygiene, continuous (nocturnal) wear, ill-fitting dentures and mucosal trauma, porous acrylic, xerostomia, carbohydrate-rich diet and smoking. It is usually painless and most often on the palate. Newton (1962): type I, localized inflammation (pinpoint), induced by trauma; type II, diffuse erythema of the denture-bearing mucosa; type III, inflammatory papillary hyperplasia with a granular surface.",
+   "conditions": "Prevalence figures vary widely (17-75% of denture wearers in the 2023 review): don't key a number. Newton grades hyperemia but not severity; Barbeau and Schwartz subdivided it.",
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "denture stomatitis",
+     "quote": "is considered the most common form of oral candidiasis"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "denture stomatitis",
+     "quote": "and erythema of the oral mucosal areas covered by the prosthesis"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "denture stomatitis",
+     "quote": "Candida albicans is almost always present"
+    },
+    {
+     "src": "ds-review-2023",
+     "loc": "Abstract",
+     "quote": "the leading cause of DS is the development of oral Candida albicans biofilm, which is facilitated by poor oral and denture hygiene, long-term denture wear, ill-fitting dentures, and the porosity of the acrylic resin in the dentures"
+    },
+    {
+     "src": "ds-review-2023",
+     "loc": "1.2 Classification",
+     "quote": "Type I: manifests as localized mucosal inflammation induced by trauma. Type II: Diffuse involvement of the denture-bearing mucosa"
+    },
+    {
+     "src": "ds-review-2023",
+     "loc": "1.2 Classification",
+     "quote": "Type III: Additionally known as inflammatory papillary hyperplasia, the denture-bearing mucosa shows a granular appearance"
+    },
+    {
+     "src": "ds-review-2023",
+     "loc": "1.2 Classification",
+     "quote": "most patients do not report any soreness"
+    }
+   ],
+   "see": [
+    "CDN-23",
+    "CDN-24",
+    "CDN-20"
+   ],
+   "units": [
+    "pros",
+    "opath",
+    "micro"
+   ],
+   "topic": "denture-stomatitis",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-23",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Management of denture stomatitis: oral and denture hygiene, adjusting or remaking poorly fitting dentures, smoking cessation, no nocturnal denture wear, and topical or systemic antifungals (polyenes such as nystatin; azoles such as fluconazole, itraconazole, miconazole, clotrimazole). Azoles potentiate warfarin, so the physician should be consulted; antifungal courses usually last up to 14 days. Relapse follows poor hygiene, nocturnal wear and failure to replace faulty dentures.",
+   "conditions": "Narrative review (Abuhajar 2023). Fluconazole is fungistatic against C. albicans and resistance occurs; disinfecting the denture (e.g., chlorhexidine or hypochlorite soaks, microwave) is part of treatment but agents and concentrations vary: don't key a specific soak.",
+   "cites": [
+    {
+     "src": "ds-review-2023",
+     "loc": "Abstract",
+     "quote": "Oral and denture hygiene protocols, adjusting or re-fabricating poorly adapting dentures, smoking cessation, avoiding nocturnal denture wear, and the administration of topical or systemic antifungals are the mainstay of management."
+    },
+    {
+     "src": "ds-review-2023",
+     "loc": "Antifungal therapy",
+     "quote": "Polyenes (nystatin and amphotericin B) and Azoles"
+    },
+    {
+     "src": "ds-review-2023",
+     "loc": "Antifungal therapy",
+     "quote": "Azole antifungals potentiate the effects of oral anticoagulant warfarin"
+    },
+    {
+     "src": "ds-review-2023",
+     "loc": "Antifungal therapy",
+     "quote": "The usual duration of antifungal therapy is up to 14 days."
+    },
+    {
+     "src": "ds-review-2023",
+     "loc": "Discussion",
+     "quote": "the nocturnal wear of dentures, and failure to replace old faulty prostheses, contribute to lesion relapse"
+    }
+   ],
+   "see": [
+    "CDN-22",
+    "CDN-20"
+   ],
+   "units": [
+    "pros",
+    "opath",
+    "pharm"
+   ],
+   "topic": "denture-stomatitis-management",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-24",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Epulis fissuratum is an overgrowth of intraoral tissue from chronic irritation, classically from an overextended or ill-fitting denture flange; inflammatory papillary hyperplasia is Newton type III denture stomatitis, a granular palatal mucosa under the denture. Chronic irritation such as epulis fissuratum is a red flag for denture replacement.",
+   "conditions": "'From an overextended flange' and surgical excision plus correcting the denture are standard teaching, not carried by these quotes; the claim keys only the GPT definition and the red-flag listing.",
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "epulis fissuratum",
+     "quote": "overgrowth of intraoral tissue resulting from chronic irritation"
+    },
+    {
+     "src": "ds-review-2023",
+     "loc": "1.2 Classification",
+     "quote": "Type III: Additionally known as inflammatory papillary hyperplasia"
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
+     "quote": "including but not limited to epulis fissuratum, oral ulcerations, or treatment-resistant Candida-related denture stomatitis"
+    }
+   ],
+   "see": [
+    "CDN-19",
+    "CDN-22"
+   ],
+   "units": [
+    "pros",
+    "opath"
+   ],
+   "topic": "denture-hyperplasia",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-25",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Residual ridge resorption is the decrease in quantity and quality of the residual ridge after teeth are extracted (Atwood). Bone loss after tooth loss is ongoing and affects the mandible about four times more than the maxilla; it reduces ridge height and the denture-bearing area and changes face height. Implants greatly reduce bone loss in edentulous jaws.",
+   "conditions": "'Four times' is a classic rule of thumb from Tallgren's 25-year study (1972), cited by Emami 2013; rates vary widely between people. The York statement reports reduced bone loss with implants.",
+   "data": {
+    "mandible_vs_maxilla_resorption_ratio": 4
+   },
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "residual ridge resorption",
+     "quote": "term used for the diminishing quantity and quality of the residual ridge after the teeth are extracted"
+    },
+    {
+     "src": "edentulism-impact-2013",
+     "loc": "2.1 Tooth Loss",
+     "quote": "Bone loss is an ongoing process following tooth loss [ 20 ], affecting the mandible four times more than the maxilla"
+    },
+    {
+     "src": "edentulism-impact-2013",
+     "loc": "2.1 Tooth Loss",
+     "quote": "which leads to a reduction in the height of alveolar bone and the size of the denture bearing area"
+    },
+    {
+     "src": "york-2009",
+     "loc": "Introduction",
+     "quote": "the rate of bone loss in the edentulous jaws is greatly reduced when implants have been placed"
+    }
+   ],
+   "see": [
+    "CDN-26",
+    "CDN-27"
+   ],
+   "units": [
+    "pros",
+    "oms",
+    "anat"
+   ],
+   "topic": "residual-ridge-resorption",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-26",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A reline resurfaces the intaglio of a removable prosthesis with new base material to re-adapt it to the denture foundation; a rebase is the laboratory replacement of the entire denture base on an existing prosthesis. An immediate denture is made before and placed right after extraction of the remaining teeth, so the ridge remodels under it. A tissue conditioner is a resilient liner placed for a short time to let abused tissue heal before a reline or new impression.",
+   "conditions": "GPT-2023 definitions. 'Remodels under it' (need for later relines of immediate dentures) is our gloss, supported by CDN-25's ongoing resorption, not quoted here.",
+   "cites": [
+    {
+     "src": "gpt-2023",
+     "loc": "reline",
+     "quote": "the procedures used to resurface the intaglio of a removable dental prosthesis with new base material"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "rebase",
+     "quote": "the laboratory process of replacing the entire denture base material on an existing prosthesis"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "immediate denture",
+     "quote": "dental prosthesis fabricated for placement immediately following"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "tissue conditioner",
+     "quote": "a resilient denture liner resin placed into a"
+    }
+   ],
+   "see": [
+    "CDN-25",
+    "CDN-19"
+   ],
+   "units": [
+    "pros",
+    "oms"
+   ],
+   "topic": "reline-rebase-immediate",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-27",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The McGill Consensus (2002) and the York Consensus (BSSPD, 2009) hold that a conventional denture is no longer the best first choice for the edentulous mandible: a mandibular overdenture on two implants (interforaminal) should be the minimum offered as the first-choice treatment. Randomized trials show greater satisfaction, retention, stability, comfort, chewing efficiency and quality of life than conventional dentures; using just two implants keeps cost down.",
+   "conditions": "York calls it the minimum standard, not the gold standard of implant care. This is the evidence for the first choice; implant number/spacing and attachment choice are implant-planning facts recorded elsewhere. Peri-implant disease: PI-1..PI-10 (perio.json).",
+   "stem_names": [
+    "McGill",
+    "York"
+   ],
+   "cites": [
+    {
+     "src": "york-2009",
+     "loc": "Conclusions",
+     "quote": "a two-implant supported mandibular overdenture should be the minimum offered to edentulous patients as a first choice of treatment"
+    },
+    {
+     "src": "york-2009",
+     "loc": "Introduction",
+     "quote": "released as a support and follow-up to the McGill Consensus Statement"
+    },
+    {
+     "src": "york-2009",
+     "loc": "Patient-centred outcomes",
+     "quote": "patients’ satisfaction and quality of life with implant-supported mandibular dentures is significantly greater than for conventional dentures"
+    },
+    {
+     "src": "york-2009",
+     "loc": "Cost",
+     "quote": "the use of just two implants can keep the initial cost to a minimum"
+    },
+    {
+     "src": "mcgill-review-2011",
+     "loc": "Discussion",
+     "quote": "two–implant overdenture, placed interforaminal, with the possibility of immediate loading, as the primary treatment for complete mandibular edentulous patients"
+    }
+   ],
+   "see": [
+    "CDN-25"
+   ],
+   "units": [
+    "pros",
+    "oms"
+   ],
+   "topic": "two-implant-overdenture",
+   "recorded": "2026-12-13"
+  }
+ ]
+}

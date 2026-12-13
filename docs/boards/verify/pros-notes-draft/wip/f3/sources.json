@@ -1,0 +1,164 @@
+{
+ "gpt-10-2023": {
+  "title": "The Glossary of Prosthodontic Terms 2023: Tenth Edition (GPT-10)",
+  "org": "Academy of Prosthodontics / J Prosthet Dent",
+  "citation": "Layton DM, Morgano SM, et al. (eds). The Glossary of Prosthodontic Terms 2023: Tenth Edition. J Prosthet Dent. 2023;130(4S1):e1-e126.",
+  "url": "https://archive-ouverte.unige.ch/unige:181660",
+  "fetch": "https://access.archive-ouverte.unige.ch/access/metadata/b0787207-aa2a-42ed-80d0-9c3c8bc57d9c/download",
+  "kind": "pdf",
+  "date": "2023-10"
+ },
+ "conv-angle-students-2022": {
+  "title": "Assessment of Convergence Angle of Tooth Preparations for Complete Crowns Among Dental Students: Typodont vs Simulator",
+  "org": "Int J Dent (Hindawi)",
+  "citation": "Amine M, et al. Int J Dent. 2022;2022:7615892.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9113901/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9113901/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "ferrule-mamoun-2014": {
+  "title": "On the ferrule effect and the biomechanical stability of teeth restored with cores, posts, and crowns",
+  "org": "Eur J Dent",
+  "citation": "Mamoun JS. Eur J Dent. 2014;8(2):281-286.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4054064/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4054064/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "fdp-myths-2021": {
+  "title": "Critical review about two myths in fixed dental prostheses: Full-Coverage vs. Resin-Bonded, non-Cantilever vs. Cantilever",
+  "org": "Jpn Dent Sci Rev",
+  "citation": "Jpn Dent Sci Rev. 2021.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7946345/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7946345/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "rbfdp-anterior-2021": {
+  "title": "Survival Rates of Anterior-Region Resin-Bonded Fixed Dental Prostheses: An Integrative Review",
+  "org": "Eur J Dent",
+  "citation": "Eur J Dent. 2021.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8630935/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8630935/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "zirconia-fpd-review-2012": {
+  "title": "Clinical performance and failures of zirconia-based fixed partial dentures: a review literature",
+  "org": "J Adv Prosthodont",
+  "citation": "Triwatana P, Nagaviroj N, Tulapornchai C. J Adv Prosthodont. 2012;4(2):76-83.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3381206/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3381206/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "emax-survival-2019": {
+  "title": "IPS e.max for All-Ceramic Restorations: Clinical Survival and Success Rates of Full-Coverage Crowns and Fixed Partial Dentures",
+  "org": "Materials (Basel)",
+  "citation": "Materials (Basel). 2019.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6384731/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6384731/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "cadcam-fdp-sr-2021": {
+  "title": "Clinical Performance of CAD/CAM All-Ceramic Tooth-Supported Fixed Dental Prostheses: A Systematic Review and Meta-Analysis",
+  "org": "Materials (Basel)",
+  "citation": "Saravi B, et al. Materials (Basel). 2021;14(10):2672.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8161295/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8161295/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "biologic-width-2012": {
+  "title": "Biologic width and its importance in periodontal and restorative dentistry",
+  "org": "J Conserv Dent",
+  "citation": "Nugala B, Kumar BS, Sahitya S, Krishna PM. J Conserv Dent. 2012;15(1):12-17.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3284004/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3284004/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "cl-vs-dme-2021": {
+  "title": "Treatment Prognosis of Restored Teeth with Crown Lengthening vs. Deep Margin Elevation: A Systematic Review",
+  "org": "Materials (Basel)",
+  "citation": "Materials (Basel). 2021.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8587366/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8587366/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "pontic-survey-2018": {
+  "title": "Different pontic design for porcelain fused to metal fixed dental prosthesis: Contemporary guidelines and practice by general dental practitioners",
+  "org": "Eur J Dent",
+  "citation": "Eur J Dent. 2018.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6089067/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6089067/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "connector-zirconia-2020": {
+  "title": "Effect of connector size and design on the fracture resistance of monolithic zirconia fixed dental prosthesis",
+  "org": "J Dent Res Dent Clin Dent Prospects",
+  "citation": "Hafezeqoran A, et al. J Dent Res Dent Clin Dent Prospects. 2020;14(4):218-222.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7867680/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7867680/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "toc-zls-2019": {
+  "title": "Effect of total occlusal convergence on fit and fracture resistance of zirconia-reinforced lithium silicate crowns",
+  "org": "Clin Cosmet Investig Dent",
+  "citation": "Alammari MR, Abdelnabi MH, Swelem AA. Clin Cosmet Investig Dent. 2019;11:1-8.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6318710/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6318710/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "zirconia-crowns-bdj-2024": {
+  "title": "Emerging trends and clinical recommendations for zirconia ceramic crowns: a concise review",
+  "org": "Br Dent J",
+  "citation": "Br Dent J. 2024.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245382/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11245382/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "root-filled-restoration-iej-2022": {
+  "title": "Present status and future directions: The restoration of root filled teeth",
+  "org": "Int Endod J",
+  "citation": "Int Endod J. 2022.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9796050/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9796050/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "short-abutment-heliyon-2019": {
+  "title": "An auxiliary factor for increasing the retention of short abutments",
+  "org": "Heliyon",
+  "citation": "Heliyon. 2019.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6820267/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6820267/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "zr-fpd-sr-2026": {
+  "title": "Survival and Complication Rates of Tooth-Supported Veneered Zirconia Fixed Partial Dentures: A Systematic Review",
+  "org": "Int J Dent",
+  "citation": "Int J Dent. 2026.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13721897/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13721897/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "ld-review-2016": {
+  "title": "\"Digitally Oriented Materials\": Focus on Lithium Disilicate Ceramics",
+  "org": "Int J Dent",
+  "citation": "Int J Dent. 2016.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5007340/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5007340/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ }
+}
