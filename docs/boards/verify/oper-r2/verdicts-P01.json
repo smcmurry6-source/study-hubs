@@ -1,0 +1,47 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Option C carries its own disqualifier ('without demineralization'), so anyone who notices the soft dentin rules it out without knowing anything about gaps vs. caries.","suggestion":"Use 'Marginal gap from polymerization shrinkage' so the student has to see that soft dentin plus a radiolucency means more than a gap."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Repair only works if the margin can be reached and the lesion is cleansable. The box says the defect is 'confined to that margin' but doesn't say whether the radiolucency stays occlusal or reaches the proximal box, which affects how easy repair is.","suggestion":"Add 'radiolucency limited to the occlusal third of the proximal margin, accessible from the occlusal' or similar."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The why lines for A, B and D only argue that the meta-analysis 'did not identify' these factors. The cited abstract lists only caries risk and the number of surfaces, so this is reasoning from what the abstract leaves out, not a reason each factor fails.","suggestion":"Give a content reason for each, e.g. B: reflux causes erosion of tooth structure, but it was not shown to predict composite failure the way caries risk was; A: a former smoker 10 years out carries little restorative risk."}
+]},
+{"id":"R04","verdict":"pass","issues":[]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Remaining dentin thickness estimated from a periapical radiograph is known to be unreliable (radiographs tend to underestimate lesion depth). The item treats the 0.8 mm figure as exact.","suggestion":"The explanation could note that radiographic RDT is an estimate. Optional."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The ADA defines 'advanced' as ICDAS 5-6. The box implies this (cavitated, soft dentin, inner third) but never says it.","suggestion":"Optionally add 'extensive cavity with visible dentin' to the findings so the advanced-lesion branch is clear."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The stem says 'In the ADA's terms', but the ADA 2023 guideline gives no peripheral end point; that rule comes from the BDJ 2023 guide / ICCC consensus (RST-7). Students may think ADA itself says to take the periphery to hard dentin.","suggestion":"Reword: 'Using the terms soft, firm and hard dentin, to what end point...' and cite the selective-removal consensus in the explanation."},
+ {"check":"giveaway","severity":"low","detail":"The key adds 'sound', and C contains the absolute 'only'. Both are mild cues.","suggestion":"Drop 'sound' from D ('Hard dentin needing a pushing force to engage') and 'only' from C."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"'Covered at once with a material to keep the pulp vital' on an exposed pulp nearly restates the definition of a direct pulp cap.","suggestion":"Say instead 'No pulp tissue is removed; after hemostasis, calcium silicate cement is placed over the exposure.' The student then has to tell capping from pulpotomy."}
+]},
+{"id":"R09","verdict":"pass","issues":[]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Naming 'FDA's 2020 amalgam recommendations' in the stem tells students amalgam is the one to drop. That leaves only the ADA ranking of composite over conventional GIC to know.","suggestion":"Acceptable as a synthesis item. Alternatively, ask 'which direct material is most appropriate' and leave the student to recall that nursing women are an FDA risk group."}
+]},
+{"id":"R11","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The guideline applies to vital teeth, but tooth 7's pulp status isn't stated.","suggestion":"Add 'responds normally to cold' to tooth 7's finding."}
+]},
+{"id":"R12","verdict":"fix","issues":[
+ {"check":"ambiguity","severity":"medium","detail":"The box says the bleeding is 'not controlled with retraction cord'. Keying RMGIC teaches that a restoration can be placed into an actively bleeding field. Blood contamination also ruins glass ionomer and RMGI (and RMGI still needs light-curing). A clinician would first get hemostasis or manage the tissue (hemostatic agent, plaque control, then restore), so a careful student could reject every option.","suggestion":"Change the finding to describe hard but achievable isolation: 'gingiva inflamed; bleeding stopped with a hemostatic agent and cord, but a rubber dam retainer can't be seated, so the field can't be reliably kept dry.' Update the explanation and the why for D to match."}
+]},
+{"id":"R13","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"Some textbooks and studies have suggested longer phosphoric acid etching for sclerotic dentin, so D is not baseless. The clinical evidence for bur roughening is also mixed across trials. B remains the best answer under the cited source.","suggestion":"Make D clearly wrong, e.g. 'Etch the dentin with phosphoric acid for 60 seconds and leave it air-dried', or keep it and soften the explanation to say longer etching does not get through the hypermineralized layer."}
+]},
+{"id":"R14","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"Option C ('Unassignable without a culture') is implausible and no one would pick it, so the item works as a 3-option question.","suggestion":"Replace it with 'Moderate risk, raised to high only after a new lesion at recall' or 'Low risk, since her HbA1c is controlled'."}
+]},
+{"id":"R15","verdict":"pass","issues":[]},
+{"id":"R16","verdict":"pass","issues":[]},
+{"id":"R17","verdict":"pass","issues":[]},
+{"id":"R18","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"Tooth 11 is a maxillary canine. Amalgam (B) on its distal root surface and a pressed ceramic inlay (A) for a root lesion are implausible, and the why for B argues from posterior Class I/II, which doesn't apply to a canine.","suggestion":"Replace A with 'Hybrid resin composite' (ranked for Class V but not root caries), and rewrite the why for B to say amalgam isn't suggested for root caries."}
+]}
+]

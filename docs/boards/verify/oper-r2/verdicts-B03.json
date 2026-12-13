@@ -1,0 +1,38 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Options A and B are both noncavitated-lesion treatments (CPP-ACP, APF gel), so a student who only knows the lesion is cavitated can eliminate two options without knowing the SDF-vs-varnish ranking; the real discrimination is C vs D only.","suggestion":"Replace A or B with a cavitated-lesion alternative, e.g. '5% sodium fluoride varnish every 3 months' or '1.1% sodium fluoride paste at home daily' (the root-caries option), so more options test the ranking."},
+ {"check":"style","severity":"low","detail":"Findings line 'Advanced cavitated coronal lesions (enamel margins, no root surface involved)' is awkward: 'enamel margins' is unclear.","suggestion":"Write 'Advanced cavitated lesions with visible dentin, coronal surfaces only (no root surface involved)'."}
+]},
+{"id":"R02","verdict":"fix","issues":[
+ {"check":"ambiguity","severity":"medium","detail":"Standard operative texts (e.g. Sturdevant) still teach a calcium hydroxide or RMGI liner when remaining dentin is very thin (<0.5 mm) in a 'deep preparation close to the pulp', so A is defensible to a student using common board-prep sources. The key rests on one 2025 systematic review without meta-analysis of mostly low-moderate quality studies. The stem also doesn't say whether removal was selective (soft or firm dentin left) or to hard dentin, which some guidance uses to decide on a liner.","suggestion":"Anchor the stem to the evidence: 'According to randomized trials summarized in a 2025 systematic review, which approach before bonding is supported?' or state the removal approach ('carious tissue removed to firm dentin'). Name the evidence's limits in the explanation."},
+ {"check":"giveaway","severity":"low","detail":"'thick base' in B is a cue that marks it as old-fashioned.","suggestion":"Write 'Place a glass ionomer base to protect the pulp from heat'."}
+]},
+{"id":"R03","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"The stem names the 'ADA/AAPD 2016' guideline, which is the pit-and-fissure sealant guideline; naming it points straight at B, the only non-fluoride option.","suggestion":"Cite only 'the ADA 2018 nonrestorative guideline' in the stem and mention the 2016 sealant guideline in the explanation only."},
+ {"check":"giveaway","severity":"low","detail":"B is the only option that is not a fluoride product, so a 'which one is different' heuristic finds the key.","suggestion":"Consider replacing one fluoride distractor with resin infiltration plus 5% NaF varnish (a lower-ranked option in the primary-teeth list) or 38% SDF twice a year."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"A's why line says CPP-ACP 'is not among the treatments the ADA lists for approximal lesions'; the stronger, cited point is that ADA 2018 suggests against 10% CPP-ACP for noncavitated coronal lesions when fluoride, sealants or resin infiltration are available (NRT-6).","suggestion":"Write: 'ADA 2018 suggests against 10% CPP-ACP paste for noncavitated coronal lesions when fluoride, sealants or resin infiltration are available.'"},
+ {"check":"tags","severity":"low","detail":"Cognitive level 3 is high for recalling a ranked list once the lesion type is read off the box.","suggestion":"Tag cognitive level 2."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The stem gives the risk level, so the case box (sports drinks, snacking, mother's recent caries, active white spot lesions) does no work; the item is pure recall.","suggestion":"Optionally ask the student to judge risk from the box ('Based on his findings, under the AAPD pathway how often should he be recalled?')."},
+ {"check":"distractor","severity":"low","detail":"A (every 1 month) is not a tier in any AAPD pathway and is easily eliminated.","suggestion":"Acceptable as is; could use 'Every 4 months' as a closer distractor."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"'without drilling' in the stem eliminates A on its own reading; A's why line also claims composite veneers remove sound enamel, though no-prep direct veneers exist.","suggestion":"Replace A with a non-drilling distractor such as '10% CPP-ACP paste daily at home' or 'Daily 0.05% sodium fluoride rinse', and drop the enamel-removal reasoning."},
+ {"check":"rationale","severity":"low","detail":"The box shows active lesions covered with plaque and gingivitis 2 months after debonding; the explanation doesn't mention that biofilm control and remineralization come first, which a clinician would expect.","suggestion":"Add a sentence: 'Plaque control and fluoride come first for these active lesions; infiltration masks what remains.'"},
+ {"check":"ambiguity","severity":"low","detail":"'Most effective' rests on one 2022 systematic review with limited RCT evidence.","suggestion":"Write 'Which treatment does current evidence rate most effective for their appearance?'"}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"ADA 2023 prioritizes selective removal and no removal equally; the item relies on 'among these' because selective removal is left out. That is fine, but students may feel uneasy.","suggestion":"Keep 'among these'; the explanation already names selective removal as equally prioritized."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Usual management above 5 mg/kg includes oral calcium (milk) as first aid on the way to the hospital; option A and the explanation say only admission, which could suggest milk is wrong at this dose.","suggestion":"Write A as 'Give milk by mouth and send him for hospital admission', or add to the explanation that oral calcium is also given en route."},
+ {"check":"citation","severity":"low","detail":"The dose tiers come from a single review (Iran J Basic Med Sci 2017); the standard source is Whitford.","suggestion":"Add a Whitford or AAPD fluoride-toxicity citation if available."}
+]},
+{"id":"R09","verdict":"pass","issues":[]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A is the longest option and the only one with a purpose clause ('so plaque cannot attach').","suggestion":"Shorten to 'Dissolving the acquired pellicle'."}
+]}
+]
