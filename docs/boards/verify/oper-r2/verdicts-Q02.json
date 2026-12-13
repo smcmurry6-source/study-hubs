@@ -1,0 +1,25 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"Chief complaint duration '(6 months)' does not match the history: the cavities were found at the last visit 8 months ago.","suggestion":"Change the duration to '(8 months)' or the last visit to 6 months ago."},
+{"check":"distractor","severity":"low","detail":"D (interim zinc oxide-eugenol) is weak: few students would pick an interim material as the most appropriate definitive restoration, so the item is in effect a three-option question.","suggestion":"Replace D with another real definitive option the ADA compared, such as compomer, which the guideline did not prioritize for posterior Class II."},
+{"check":"giveaway","severity":"low","detail":"Naming FDA's 2020 recommendations in the stem tells students amalgam is meant to be ruled out. Some cue is needed, since amalgam is otherwise equally defensible, but this one is heavy.","suggestion":"Acceptable as written. Or ask which material best fits both the ADA ranking and current federal advice for this patient, without naming FDA."}]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The box gives no depth for the tooth 7 lesion. The ADA 2023 guideline covers moderate and advanced lesions (ICDAS 3-6), and 'cavitated' only implies that.","suggestion":"Add a depth, such as 'into the outer third of dentin'."},
+{"check":"rationale","severity":"low","detail":"The explanation and the why lines say the guideline 'ranks only' nanocomposite or hybrid composite. For anterior Class III the guideline 'suggests either' material; it does not rank them.","suggestion":"Say 'suggests only' instead of 'ranks only'."}]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"'Bleeding not controlled' makes any definitive restoration questionable: RMGIC tolerates moisture but not blood contamination, and a careful reader may want to manage the tissue first.","suggestion":"Reword to something like 'bleeding slows with cord, but a dry field can't be kept and a rubber dam retainer can't be seated'."},
+{"check":"distractor","severity":"low","detail":"B (macrofilled composite) repeats R02's distractor, and R02's explanation already teaches that the guideline does not include it.","suggestion":"Use compomer or nanocomposite for B instead."}]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"B (a longer phosphoric acid etch) has been proposed in older teaching for sclerotic dentin, so some students will see it as defensible. The cited source supports C over it, and the B why line explains why.","suggestion":"Keep it as is, or add to the B why line that extended etching has not been shown to overcome the hypermineralized layer."},
+{"check":"tags","severity":"low","detail":"Cognitive level 3 is generous: recognizing sclerotic dentin and recalling roughening is closer to level 2.","suggestion":"Retag as cognitive level 2."}]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"A periapical radiograph cannot measure remaining dentin to a tenth of a millimeter; 'about 0.8 mm' is precise for a radiographic estimate.","suggestion":"Acceptable since it is called an estimate. Or say 'estimated remaining dentin under 1 mm'."}]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation calls the lesion 'advanced' because it reaches the inner third of dentin, but ADA defines advanced as ICDAS 5-6, a clinical code, not a radiographic depth. The key holds either way, since selective removal is prioritized for moderate and advanced lesions alike.","suggestion":"Say that the cavitated lesion with visible dentin and inner-third radiographic depth is an advanced (ICDAS 5-6) lesion, or note that selective removal is prioritized at either depth."}]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"citation","severity":"low","detail":"The stem says 'In the ADA's terms of soft, firm and hard dentin', but the peripheral rule (margins to hard dentin) comes from the BDJ 2023 guide and ICCC, not the ADA chairside guide. Option C also uses 'leathery', not the ADA's 'firm'.","suggestion":"Reword to 'Using the soft, firm (leathery) and hard dentin end points of selective removal...', with no ADA attribution."}]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"A bur extending the occlusal outline into the mesial pit of a young adult's first molar would rarely reach the mesial pulp horn, so the scenario reads as unlikely.","suggestion":"Say 'while the preparation is deepened through sound dentin near the mesial horn' or 'an accidental slip of the bur'."},
+{"check":"giveaway","severity":"low","detail":"'covered at once with a material to keep the pulp vital' closely echoes the AAE glossary definition that the key rests on.","suggestion":"Acceptable, since 'at once' is the discriminator. Or say 'is covered with a pulp-capping material without removing any tissue'."}]},
+{"id":"R09","verdict":"pass","issues":[]}
+]

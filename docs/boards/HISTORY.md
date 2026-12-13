@@ -3,6 +3,21 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-13 (T-21 part B, oper):** oper is `taught` with 79 of its 84 items checked: 47 standalone, 32 in 8
+cases (c-oper-0001 and c-oper-0007 now have 4 and 3), cog 8/50/21 (level 3 26.6%, level 1 10.1%), 9 negatives (11.4%), key
+positions 20/15/15/20. Before drafting, c-oper-0006 became a nursing mother of a 4-month-old instead of a pregnant patient
+(part A's open list: CMP-15's advice to minimize resins in pregnancy would have clashed with a composite key; FDA's AMG-8
+names nursing women). Thirteen helper agents drafted the 84 (one per case, five standalone batches;
+`verify/oper-r1/drafter-notes.md`); the lint then asked for five stems' refs dropped (`stem_names`), two "(the exception)"
+why lines reworded and nine copied runs rewritten. **Stage 4** (`verify/oper-r1`, two reads on the 21 high-risk items): 64
+pass, 20 fix, 0 reject, no high issue. Two fixer agents (`verify/oper-r1/fixes.md`), with the lead's calls: 0150 lost the
+gastric lavage, 0174 got a new stem on the ADA's BPA advice, 0162 and 0173 their option sets. **Stage 4b**: round 2 (34
+read) passed 22 and flagged 12, three of them items that had passed before (0102, 0104, 0130); the lead fixed those directly
+(`verify/oper-r2/fixes.md`; c-oper-0006's tooth 12 now has limited, not failed, isolation). Round 3 (23 read) passed 17 and
+dropped the four stage-5 items that still failed (0127, 0157, 0164, 0182); round 4 (c-oper-0001, its box changed) passed 4
+and dropped 0102. Their ids are retired and NEXT.md lists what to write again. No fact record was found wrong. The session
+stopped three times on the 5-hour usage limit (the drafters, the stage-4 checkers, the round-4 checkers) and resumed them after each reset.
+
 **Done 2026-12-12 (T-21 part A, oper):** oper is in `config.UNITS` as `preview` after pubh, with
 `src/boards/units/oper/`: `unit.js` (U9), Core notes (3,702 words) and Deep dive (7,312), twelve sections (`oper-caries`,
 `-detection`, `-prevention`, `-restore`, `-prep`, `-isolation`, `-amalgam`, `-composite`, `-glass-ionomer`, `-indirect`,

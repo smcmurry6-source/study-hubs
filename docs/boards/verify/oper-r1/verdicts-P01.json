@@ -1,0 +1,48 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Stem says SDF is planned for 'his cavitated lesions', which includes tooth T; the next item (R02) then teaches that T is a poor SDF candidate, so the set briefly contradicts itself.","suggestion":"Write 'The dentist plans 38% silver diamine fluoride for his cavitated lesions without pulpal symptoms' or 'for teeth E, F, K and L' only if R02 is reworded so this does not give its key away."},
+ {"check":"style","severity":"low","detail":"'How often does the ADA 2018 guideline apply it' is awkward: a guideline recommends, it does not apply.","suggestion":"'How often does the ADA 2018 guideline recommend applying it to arrest them?'"},
+ {"check":"tags","severity":"low","detail":"Cognitive level 3 for a pure recall of an application interval.","suggestion":"Tag cognitive level 1."}
+]},
+{"id":"R02","verdict":"pass","issues":[]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"tags","severity":"low","detail":"Cognitive level 2 for recall of a side effect.","suggestion":"Tag cognitive level 1."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"Option A (excavate soft dentin, then reapply) is not wrong, only unnecessary: the AAPD guide allows optional excavation. D is still the better answer, but the why line for A should say A is unnecessary and adds a procedure in an uncooperative 3-year-old, not that it is incorrect.","suggestion":"Reword A's why: 'Excavation is optional, not required, before reapplying; the guide's next step is simply to reapply.' Or change A to 'Place a stainless steel crown on it now'."},
+ {"check":"style","severity":"low","detail":"'reapply it' in A has an unclear referent (the lesion vs the SDF).","suggestion":"'Excavate the soft dentin, then reapply silver diamine fluoride'."}
+]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Option A contains the absolute 'only', which marks it as a distractor.","suggestion":"'It usually needs potassium nitrate gel to resolve'."},
+ {"check":"rationale","severity":"low","detail":"Explanation and A's why argue from potassium nitrate *pretreatment* being unproven, but A is about treating sensitivity after it starts.","suggestion":"Say A is wrong because the sensitivity is transient and resolves on its own; drop the pretreatment point or label it as such."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"R06 (composite keeps its shade) teaches exactly why option B here is wrong, so the case set hands over one distractor. The classic second reason to wait (shade rebound/stabilization over 1-2 weeks) is not mentioned.","suggestion":"Acceptable within the set; optionally add shade stabilization to the explanation and D's why."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Option A excludes itself by wording ('without demineralization') once the box says soft dentin is present.","suggestion":"'Marginal gap from polymerization shrinkage'."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Repair is right for a localized defect, but the box does not say how far the soft dentin and the radiolucency extend along the mesial box; a deep proximal extension could justify replacement (C).","suggestion":"Add 'radiolucency confined to the enamel-dentin junction at the margin' or 'soft dentin limited to the ditch on probing'."}
+]},
+{"id":"R11","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"Key C ('His high caries risk') is a derived judgment while A, B and D are concrete history items, and it echoes 'risk' from the stem ('failure risk'); a student can pick it without knowing the meta-analysis predictors.","suggestion":"Make all four concrete history items: A 'Being 58 years old', B 'Having smoked until 10 years ago', C 'Three new carious lesions in the last 2 years', D 'Taking omeprazole for reflux disease'; keep the explanation tying C to high caries risk."},
+ {"check":"rationale","severity":"low","detail":"Every distractor's why rests on 'not among the predictors the meta-analysis identified', but the source is read from its abstract only; absence from an abstract is not evidence a factor was tested and found null.","suggestion":"Phrase as 'the meta-analysis named high caries risk and number of restored surfaces as predictors; age, former smoking and reflux were not among them'."}
+]},
+{"id":"R12","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Three options begin 'Replace it' and only the key says 'Leave it in place', a mild odd-one-out cue.","suggestion":"Vary: e.g. D 'Leave it, but monitor his urine mercury yearly'."},
+ {"check":"style","severity":"low","detail":"Stem calls it 'his request to replace'; the box says he only asks whether it should come out.","suggestion":"'what should he be told about his question whether to replace the amalgam on tooth 19?'"}
+]},
+{"id":"R13","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"C ('Unassignable without a culture') is implausible and options are in an odd order (High, Moderate, Unassignable, Low).","suggestion":"Replace C with 'Extreme risk' (a CAMBRA category the ADA form lacks) and order Low, Moderate, High, Extreme."}
+]},
+{"id":"R14","verdict":"pass","issues":[]},
+{"id":"R15","verdict":"pass","issues":[]},
+{"id":"R16","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'her root lesions' includes tooth 22 (arrested, needs no arrest therapy) and tooth 11 (to be restored, R17).","suggestion":"'for arresting active root lesions such as tooth 27's'."},
+ {"check":"giveaway","severity":"low","detail":"Key C is the most specific option (two concentrations plus form and frequency).","suggestion":"Give D a parallel detail, e.g. '5% sodium fluoride varnish (22,600 ppm) every 3 to 6 months'."}
+]},
+{"id":"R17","verdict":"pass","issues":[]}
+]

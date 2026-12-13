@@ -1,0 +1,27 @@
+[
+{"id":"R01","verdict":"fix","issues":[
+{"check":"distractor","severity":"medium","detail":"Options C and D overlap: both send him for hospital admission, and C only adds cardiac monitoring and IV calcium. A student who over-treats can argue C is not wrong, because it includes admission. Also, the standard 5-15 mg/kg tier is oral soluble calcium (milk) plus admission for observation. So A's 'give milk' is part of the right care, and D as written ('Send him for hospital admission') leaves out the oral calcium that the same protocols give.","suggestion":"Reword D as 'Give oral calcium (milk) and refer for hospital admission and observation'. Reword A as 'Give milk and observe him at home'. Then the four tiers are home observation, admission, immediate admission with IV calcium and monitoring, and no treatment. Update the why lines to match."},
+{"check":"giveaway","severity":"low","detail":"C is the longest and most specific option, but it is a distractor. This is a mild length cue that runs against the key, and it is fine as long as C stays clearly reserved for doses over 15 mg/kg.","suggestion":"Make D about as long as C (see above)."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The stem names the 'ADA/AAPD 2016' guideline, which is the pit-and-fissure sealant guideline. A student who knows that can pick D without judging the lesion.","suggestion":"Cite only 'current ADA guidance' or 'the ADA 2018 nonrestorative guideline' in the stem, and keep the 2016 sealant guideline in the explanation."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"A's why line says CPP-ACP 'is not among the treatments the ADA lists for approximal lesions'. That is true, but the stronger and more accurate point is that ADA 2018 suggests against 10% CPP-ACP for noncavitated coronal lesions when fluoride, sealants or resin infiltration are accessible (NRT-6, already cited).","suggestion":"Rewrite A's why line as: 'ADA 2018 suggests against 10% CPP-ACP paste for noncavitated coronal lesions when other fluoride agents, sealants or resin infiltration are accessible.'"},
+{"check":"ambiguity","severity":"low","detail":"Only one option (D) is on the ADA approximal list at all, so 'ranked first' tests only whether an option is on the list. The item is still correct.","suggestion":"Optional: replace B with 'resin infiltration alone' so the item truly tests the ranking."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The stem hands over the risk level ('places him at high risk'), so nothing in the case box is needed to answer, and the item is pure recall (difficulty 1).","suggestion":"Optional: ask for the recall interval 'based on his caries-risk factors', so the student must assess risk from the box (several white spot lesions, restorations last year, the mother's recent caries, frequent sugar)."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"D's why line says microabrasion 'mistakes stain removal for masking'. Microabrasion removes the defective surface enamel; it is not mainly stain removal. The rest of the line (removes tooth substance, suits only superficial lesions, masks less) is correct.","suggestion":"Shorten D's why line to: 'Microabrasion removes surface enamel, suits only superficial lesions, and masks less and less durably than resin infiltration.'"},
+{"check":"ambiguity","severity":"low","detail":"The lesions are active (chalky, rough, covered with plaque, gingivitis) 2 months after debonding. Many clinicians first improve hygiene and remineralize before esthetic treatment. The stem asks only what is most effective for appearance, so the key holds, but the explanation does not mention this.","suggestion":"Add one sentence to the explanation: control plaque and give fluoride first, then infiltrate."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The box already labels the lesion 'advanced' and gives its ICDAS code, so the student doesn't have to classify it.","suggestion":"Optional: give only the clinical description and radiograph, and let the student classify the lesion as ICDAS 5 (advanced)."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation says 'Withholding sealants is not an ADA step either'. No option says that; it looks like a leftover from an earlier draft and may confuse students.","suggestion":"Delete that sentence, or move it to the memory cue as 'keep sealing'."}
+]},
+{"id":"R08","verdict":"pass","issues":[]}
+]

@@ -1,4 +1,4 @@
-# Boards hub: what the next session does (handoff, updated 2026-12-12)
+# Boards hub: what the next session does (handoff, updated 2026-12-13)
 
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
@@ -53,8 +53,8 @@ was the context, 300,000 tokens and more, re-read on every step and written agai
 6. **Write back briefly:** one entry at the top of `HISTORY.md` for what the session did; here, only what the next session
    needs (its unit's open list, the next steps).
 
-**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part B
-for `oper`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
+**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part A
+for `pros`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
 **Starting a brief on Sam's computer** (#98): `node tools/boards/task.mjs T-NN` (`--dry-run` first to see the commands)
 fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for a Claude Code session;
 `--finish` runs the fast checks, pushes and opens the draft PR, for an agent that can't. A cloud session needs only the
@@ -175,21 +175,26 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
   law always written out (two stems put "ADA Code" next to "Americans with Disabilities Act", flagged low); no state-law
   number keyed.
 
-**For oper's part B (84 items, 34 in 8 cases),** from part A (2026-12-12):
-- **c-oper-0006 is a pregnant patient:** CMP-15 carries Fleisch 2010 (minimize resin materials in pregnancy whenever
-  possible) next to FDA 2020's advice against amalgam in pregnancy (AMG-8). Item 1 must not key composite as if the pregnancy
-  settled it (blueprint `plan.notes`): put RMGI or glass ionomer among the options and key on the ADA 2023 ranking, or take
-  the pregnancy out of the box.
-- **Partial records:** CDX-5 (the ADA CCS's four categories and descriptors are unquoted: key nothing on them until the JADA
-  2015 report is saved as `.cache/boards-sources/<key>.local.pdf`), RST-7, PRP-8, EST-7, AMG-6, GIC-3, GIC-11, IND-15:
-  each only within its `conditions`. EST-6's 1-3 weeks is only for the access after nonvital bleaching.
-- **Fact gaps** (no record, key nothing on them): the classic amalgam preparation rules (90-degree cavosurface, minimum
-  thickness, retention and resistance form definitions), cusp capping, matrices, polishing, dentin hypersensitivity,
-  shade terms, the eta phase and creep-driven ditching, 2-3% shrinkage, adhesive "generations", in-office peroxide
-  strengths, metal-ceramic and gold alloy types, impression materials. The notes of each fact helper and notes writer
-  (`verify/oper-notes-draft/`) list them.
-- Read `verify/oper-notes-draft/blueprint-notes.md` first: the choices a reviewer may question (SDF named in c-oper-0002
-  item 1's stem; second top-tier options left out of some option sets; c-oper-0007 item 3's stem gives the AAPD risk).
+**For oper to reach its 84 (`BUILD_SPEC.md` 3.1),** from T-21 part B (2026-12-13: 79 checked items, 32 in 8 cases):
+- **Write again, new ids from `b-oper-0185`, the five dropped items** (blueprint concept: what failed; `verify/oper-r3/fixes.md`,
+  `oper-r4/fixes.md`): root-caries-susceptibility in c-oper-0001 (0102: don't say roots "decay more readily" in the stem,
+  and let at least two options put the root higher, with numbers that don't converge on the key), nonrestorative-by-surface
+  in c-oper-0007 (0127: the sealant key must not be the longest option or contain another option), liners-deep-caries
+  (0157: ask what the trials found, not what is "supported"; give more than one "no added step" option; say nothing about
+  bases, which PRP-7's review didn't study), resin-and-nickel-allergy (0164: one latex option only), and
+  white-spot-resin-infiltration (0182: microabrasion is classically best on superficial discoloration, so no option may say
+  otherwise, and the key must not be the only two-part comparison). The count check's SIBLINGS, QUOTA and CASE-ORDER lines
+  are short by exactly these.
+- **Cases now:** c-oper-0001 has 4 items, c-oper-0007 3.
+- **For Sam's spot check:** b-oper-0150 (the fluoride dose tiers rest on one 2017 review, NRT-15; a checker asked for a
+  Whitford or AAPD source, and noted that milk is often given on the way to the hospital, which the key leaves out because
+  NRT-15 doesn't say it); b-oper-0123 (c-oper-0006 is now a nursing mother, not a pregnant patient: the composite key rests
+  on FDA's 2020 advice for nursing women, AMG-8).
+- **The extra refs** the count check lists (25 items, e.g. 0101 CAR-6, 0114 CDX-6 and CMP-5, 0133 IND-10, IND-11 and IND-14,
+  0152 RST-1 and IDX-10): add them to the blueprint rows or leave them.
+- Still from part A: the partial records (CDX-5, RST-7, PRP-8, EST-7, AMG-6, GIC-3, GIC-11, IND-15), each only within its
+  `conditions`, and the fact gaps (amalgam preparation rules, cusp capping, matrices, polishing, hypersensitivity, shade
+  terms, the eta phase, shrinkage figures, adhesive generations, peroxide strengths, alloy types, impression materials).
 
 **For T-21 when pharm grows to 84:** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
 the INR with warfarin at sustained doses (0102 is silent on it).
@@ -206,7 +211,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A is done (2026-12-12). **Next: oper's part B** (its open list above), or part A of another unit in any order (T-21's table: pros, ortho, peds, oms, anat, physio, micro, gpath). Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (2026-12-12, 2026-12-13: 79 of 84, five to write again, its open list above). **Next:** part A of another unit in any order (T-21's table: pros, ortho, peds, oms, anat, physio, micro, gpath). Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
    is in), then **Chairside**: T-16 (with #95 and #101) and T-17.
