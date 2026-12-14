@@ -202,8 +202,19 @@ export function buildFrom(hub, D){
   /* the case sets: checked (the engine draws them as they are) */
   const badCases = checkCases(core, questions);
   if (badCases.length) throw new Error(`hubs/${hub}/content/core.json's cases:\n  ` + badCases.join("\n  "));
-  /* the question index: [id, lecture, High likelihood, source] */
-  core.index = questions.map((q) => [q.id, q.lec, q.likely ? 1 : 0, q.src || ""]);
+  /* Only hubs with a plan need difficulty, sibling and case information before the bank loads. */
+  if (core.srs) {
+    const { steps, fuzz = 0 } = core.srs;
+    if (!Array.isArray(steps) || !steps.length || !steps.every(n => Number.isSafeInteger(n) && n > 0) ||
+        !Number.isFinite(fuzz) || fuzz < 0 || fuzz >= 1) throw new Error(hub + ": invalid spaced review steps or fuzz");
+  }
+  if (core.plan && (!Number.isSafeInteger(core.plan.daily) || core.plan.daily < 1))
+    throw new Error(hub + ": plan.daily must be a positive integer");
+  core.index = questions.map((q) => {
+    const row = [q.id, q.lec, q.likely ? 1 : 0, q.src || ""];
+    if (core.plan) row.push(q.cog || 2, q.concept || "", q.case || "");
+    return row;
+  });
   /* High yield, the third reading level: each lecture's predicted topics with the paragraphs of its notes that teach them */
   let notesOut;
   if (hyOff) { notesOut = Object.assign({}, notes); delete notesOut.hy; }

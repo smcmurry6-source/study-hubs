@@ -91,6 +91,11 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   an empty one, and no `hy` in `notes.json`), and `LIKELY_SKIP` out of `tools/ci/smoke.js` (`"hy": false` does its job;
   `main`'s line reads it), and the converter drops the old app's `<button class="practice" data-practice="...">` from the
   notes, since the engine draws its own button (the box in [the task](../tasks/2026-11-22-boards-onto-the-engine.md)).
+- **T-12 in the shared engine** (2026-12-14, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)). When
+  `main` next comes in, have the converter write `SRS` and `BUDGET` as `core.json`'s `srs` and `plan` and rebuild.
+  [Settings and checks](../how-to/build-a-hub.md). Chairside can use `shDrill.set(cb)` and `shDrill.mark(id, correct)`
+  to share Today's 12. The day’s set, final reviews and monthly refreshers stay on the device. T-13 restores
+  the review steps from answer history and folded item state.
 - **Its storage grows with people × items, not with time** (Sam, 2026-11-22, [decisions](../decisions.md); package 3 of
   [the sustainability task](../tasks/2026-11-22-sustainable-for-years.md)): boards stays live until about October 2028, and
   keeping every attempt for good the way other hubs do could fill the free database on its own. It keeps each person's

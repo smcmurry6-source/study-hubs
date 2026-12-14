@@ -507,6 +507,9 @@ html.hx-still .ql-pod *, html.hx-still .pod-x *, html.hx-still .teeth .tooth { a
 :root[data-theme="dark"] .teeth .tooth:not(.is-on):not(.is-part) path { fill: rgba(255, 255, 255, .07); stroke: rgba(242, 193, 78, .45); }
 :root[data-theme="dark"] .teeth .tooth.is-on path:not(.shine), :root[data-theme="dark"] .teeth .tooth.is-part path { stroke: #1c1b1c; }
 :root[data-theme="dark"] .teeth .t-track { stroke: rgba(242, 193, 78, .18); }
+.today-plan { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; margin-top: 14px; padding: 12px; border-radius: var(--r-row); background: var(--row); text-decoration: none; color: var(--hub-text); }
+.today-plan:hover b { text-decoration: underline; }
+.today-plan span { font-size: var(--fs-label); color: var(--muted); margin-left: auto; }
 .hx .today-stats { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .today-stats li { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--r-row); background: var(--row); min-width: 0; }
 .today-stats .ts-art { width: 28px; height: 32px; display: block; }

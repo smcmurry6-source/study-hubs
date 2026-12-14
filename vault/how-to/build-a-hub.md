@@ -47,6 +47,14 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
   it by hand or with a script, then run `node tools/hub-next/build.mjs`, which rebuilds the question index and each
   lecture's High yield and writes the files in one layout (CI's `--check` fails on a stale one). Its header lists every
   file.
+- **Long-term review and the daily plan** (T-12, optional in `core.json`). Set
+  `"srs": {"steps":[1,3,7,14,30,60,120],"fuzz":0.1,"examCap":false}` for longer gaps. The variation is repeatable
+  for each question and answer date. Without `srs`, the usual gaps are 1, 2, 4 and 7 days with an exam-eve cap.
+  Set `"plan": {"daily":12,"newPerDay":4,"governor":0.8,"retiredSamplePerMonth":4}` for Today's 12 and readiness.
+  The index then includes `cog`, `concept` and `case` after the usual four fields. Rebuild it with the rest of the
+  content. The planner saves a final-review marker when a question at the longest interval comes due in the drill.
+  Getting that review right retires the question at the next plan. A miss clears the marker in any mode.
+  Test both settings with `node tools/ci/plan.test.js`.
 - **Three opt-in settings for the notes** (2026-11-30, for the boards hub, its plan's T-08; a hub without them draws as
   before): `SH_HUB.notes.levels` names the reading levels and orders them (`{ plain: "Core", full: "Deep dive" }`: the
   levels it names come first, in its order, and a new reader opens on the first); `"hy": false` in `core.json` turns High
