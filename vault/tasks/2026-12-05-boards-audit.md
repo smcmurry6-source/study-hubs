@@ -223,7 +223,8 @@ handover page.
 6. [ ] The other 16 units, each end to end (T-21: facts, notes, blueprint, items, checks), and medcx, pharm and perio
    topped up to 84 with sibling items. opath and rad wait for the image record and their first licensed images.
    (Part A done for endo, #631, and anes, #632, 2026-12-08: facts, notes and blueprint; endo's part B at work.)
-7. [ ] Enable T-12 in the boards converter and add T-14 (exam blocks, the full-length simulation once all units are in).
+7. [ ] Enable T-12 in the boards converter and check T-14 after rebuilding. Add the full-length simulation once all units are in.
+   - [x] T-14 timed exam blocks in the shared engine. The [engine task](2026-11-22-boards-onto-the-engine.md) tracks the rebuild.
    - [x] T-12 in the shared engine (spaced review, Today's 12, readiness). The converter step is on the
      [engine task](2026-11-22-boards-onto-the-engine.md).
 8. [ ] Chairside: T-16 (the shift loop, with #95 and #101) and T-17 (the full shift and the two-year frame).

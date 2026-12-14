@@ -851,6 +851,13 @@ html.hx-fz-open, html.hx-fz-open body { overflow: hidden; }
 .mock-bar .clock { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--w-strong); }
 .mock-bar .clock.is-over { color: var(--wrong); }
 .mock-bar .score b { font-size: 20px; }
+.mk-blocks > .note { margin-top: 6px; }
+.mk-block-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; margin-top: 16px; }
+.mk-block { background: var(--row); border-radius: var(--r-row); padding: 16px; }
+.mk-block h3 { font-size: 18px; color: var(--hub-text); margin: 0 0 6px; }
+.mk-block .btn { margin-top: 14px; width: 100%; }
+.mk-block .btn:disabled { opacity: .55; cursor: not-allowed; }
+.mk-block-name { color: var(--hub-text); }
 .mock-intro p { margin-top: 8px; }
 .mock-intro .note { margin-top: 8px; }
 .mock-intro .qc-go { margin-top: 16px; }

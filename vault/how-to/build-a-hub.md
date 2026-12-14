@@ -47,6 +47,13 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
   it by hand or with a script, then run `node tools/hub-next/build.mjs`, which rebuilds the question index and each
   lecture's High yield and writes the files in one layout (CI's `--check` fails on a stale one). Its header lists every
   file.
+- **Timed exam blocks** (T-14). To offer them alongside the usual mock, add `blocks` under `core.json`'s `mock`.
+  For example, `[{"id":"standalone","label":"Standalone block","sec":63,"n":30},{"id":"cases","label":"Case block","sec":95,"n":30}]`.
+  The build also accepts the Boards converter's `{"standalone":{"sec":63},"cases":{"sec":95}}` and writes the list
+  with default labels and a target of 30. Each kind may appear once. Blocks draw multiple-choice questions across
+  exam lectures. The case block includes only complete cases in their original question order and stops after the
+  case that reaches the target. Time is based on the actual count. A hub without `blocks` keeps its usual mock.
+  Test both sizes of screen with `node tools/ci/mock-blocks.js`.
 - **Long-term review and the daily plan** (T-12, optional in `core.json`). Set
   `"srs": {"steps":[1,3,7,14,30,60,120],"fuzz":0.1,"examCap":false}` for longer gaps. The variation is repeatable
   for each question and answer date. Without `srs`, the usual gaps are 1, 2, 4 and 7 days with an exam-eve cap.

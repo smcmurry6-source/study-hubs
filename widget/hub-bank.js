@@ -542,6 +542,7 @@
     /* a case open in Cases: no filter panel above it (it filters nothing there, and on a phone it put the case's first
        question a screen and a half down; #81's finding). The list of cases keeps it, for the other sets */
     var caseOpen = preset === "cases" && !!parse()[1].split("/")[1];
+    var hidePanel = caseOpen || (preset === "mock" && STATE.mock && STATE.mock.block);
     var title = preset ? labelOf(sets(), preset) : "Questions", studying = !always && qview() !== "questions",
       cuspGame = !preset && !studying && !!(C.bank && C.bank.cuspGame);
     el.innerHTML = '<div class="hx-page bank"><div class="bank-head"><h1>' + esc(title) + "</h1></div>" +
@@ -549,12 +550,12 @@
       '<div class="bank-grid"><div class="bank-main' + (studying ? " is-study" : "") + '">' + (always ? "" : viewHTML()) +
         (cuspGame ? '<div class="cg-host" data-cusp-game></div>' : "") +
         (studying ? '<div class="qsum" aria-live="polite"></div><div class="qlist" id="qlist"></div><h2 class="bank-which">Which questions</h2>' + panelHTML(preset)
-          : (caseOpen ? "" : panelHTML(preset)) + '<div class="qsum" aria-live="polite"></div><nav class="qsets" aria-label="Which questions" hidden></nav><div class="qlist" id="qlist"></div>') + "</div>" +
+          : (hidePanel ? "" : panelHTML(preset)) + '<div class="qsum" aria-live="polite"></div><nav class="qsets" aria-label="Which questions" hidden></nav><div class="qlist" id="qlist"></div>') + "</div>" +
       '<aside class="bank-side" aria-label="Today">' + HX.todayPanel() +
         /* on an exam's eve, the Midnight Plaque under Today while you answer (widget/eggs.js fills it; not in a mock) */
         (preset === "mock" ? "" : '<div class="eve-slot" data-eveslot="side" hidden></div>') + "</aside></div></div>";
     if (preset !== "mock" && window.shEggs && window.shEggs.eveSlot) window.shEggs.eveSlot();
-    if (!caseOpen) wirePanel(el, preset);
+    if (!hidePanel) wirePanel(el, preset);
     if (cuspGame) {
       var cgHost = $("[data-cusp-game]", el);
       needFigures().then(function(fig){
@@ -995,6 +996,46 @@
     fr.sort(function(a, b){ return b[1] - a[1]; }).slice(0, left).forEach(function(f){ out[f[0]]++; });
     return out;
   }
+  /* Draw the whole block at setup so the displayed count and time include
+     the last patient's entire case. Only the case order is randomized. */
+  function blockOptions(){
+    return (HX.CORE.mock.blocks || []).map(function(b){
+      var ids = [], patients = 0;
+      function eligible(q){ return q && isExamLec(q.lec) && q.type === "mcq"; }
+      if (b.id === "cases") {
+        shuffled(HX.CORE.cases || []).some(function(c){
+          if (!c.items.every(function(id){ return eligible(QBY[id]); })) return false;
+          ids = ids.concat(c.items); patients++;
+          return ids.length >= b.n;
+        });
+      } else {
+        ids = shuffled(HX.QS.filter(function(q){ return eligible(q) && !q.case; })).slice(0, b.n).map(function(q){ return q.id; });
+      }
+      return { id: b.id, label: b.label, sec: b.sec, ids: ids, patients: patients };
+    });
+  }
+  function clockTime(sec){ return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }
+  function blockOptionsHTML(options){
+    if (!options.length) return "";
+    return '<section class="panel mk-blocks" aria-labelledby="mkBlocks"><h2 id="mkBlocks">Timed exam blocks</h2>' +
+      '<p class="note">Drawn from all exam lectures. The clock keeps running if you leave. At zero, your answers submit automatically.</p>' +
+      '<div class="mk-block-grid">' + options.map(function(b){
+        var n = b.ids.length, detail = pl(n, "question") + (b.patients ? " · " + pl(b.patients, "patient") : "");
+        return '<div class="mk-block"><h3>' + esc(b.label) + '</h3><p>' + (n ? detail : "No questions available") + '</p>' +
+          '<p class="note">' + b.sec + ' seconds per question</p>' +
+          '<button class="btn btn-primary" type="button" data-block="' + esc(b.id) + '" ' +
+          (n ? 'aria-label="Start ' + esc(b.label) + ', ' + clockTime(n * b.sec) + ' total"' : "disabled") + '>' +
+          icon("clock", 18) + (n ? 'Start · ' + clockTime(n * b.sec) : "Unavailable") + '</button></div>';
+      }).join("") + "</div></section>";
+  }
+  function startBlock(b){
+    if (!b.ids.length) return;
+    var order = {};
+    b.ids.forEach(function(id){ order[id] = choiceOrder(QBY[id]); });
+    STATE.mock = { block: b.id, label: b.label, ids: b.ids, order: order, picks: {}, res: {},
+      t0: Date.now(), lim: b.sec * b.ids.length, submitted: false };
+    saveNow(); mockSession();
+  }
   function buildMock(){
     var n = mockN(), from = mockFrom(), full = from === "exam" && n >= mockTotal(), mk;
     var fresh = function(q){ var r = ansOf(q.id); return !r || r.last === false; };
@@ -1048,7 +1089,12 @@
     if (!m || !m.ids || !m.ids.length) { mockIntro(host, el, total, X); return; }
     docEl.classList.toggle("sh-mock-on", !m.submitted);
     var need = m.ids.some(function(id){ return needsFig(QBY[id]); });
-    (need ? needFigures() : Promise.resolve()).then(function(){ if (host.isConnected) mockList(host, el, m, total, m.lim || lim); });
+    /* On a cold reload the block may already be out of time. Give the shared
+       answer listener and saved session a chance to mount before grading it. */
+    var ready = m.block && !m.submitted && !window.shGame ? new Promise(function(resolve){ whenWidget("shGame", resolve); }) : null;
+    Promise.all([need ? needFigures() : null, ready]).then(function(){
+      if (host.isConnected && STATE.mock === m) mockList(host, el, m, total, m.lim || lim);
+    });
   }
   /* the mock's start: how many and which questions, then Start (idea board #12, above mockCounts) */
   function mockIntro(host, el, total, X){
@@ -1058,7 +1104,8 @@
       var n = mockN(), f = mockFrom() === "filters", real = f ? Math.min(n, pool) : n;
       return { n: n, f: f, real: real, full: !f && n >= total };
     }
-    host.innerHTML = '<div class="panel mock-intro"><h2 data-mkh></h2><p>' + esc(X.blurb || "") + "</p>" +
+    var blocks = blockOptions();
+    host.innerHTML = blockOptionsHTML(blocks) + '<div class="panel mock-intro"><h2 data-mkh></h2><p>' + esc(X.blurb || "") + "</p>" +
       '<div class="mk-opts">' +
         '<div class="mk-opt"><span class="lab" id="mkLenL">How many</span><span class="seg seg-size" role="group" aria-labelledby="mkLenL">' +
           lens.map(function(n){ return '<button type="button" data-mklen="' + n + '" aria-pressed="false">' + n + "</button>"; }).join("") +
@@ -1071,6 +1118,17 @@
       "</div>" +
       '<p class="note">' + esc(X.how || "It runs like the exam: pick an answer for every question with no feedback, then submit to see your score by lecture and go over each one.") + " A reload keeps your place.</p>" +
       '<div class="qc-go"><button class="btn btn-primary" type="button" data-mockstart>' + icon("mock", 18) + "Start the mock</button></div></div>";
+    $$("[data-block]", host).forEach(function(btn, i){
+      btn.addEventListener("click", function(){
+        btn.disabled = true;
+        whenWidget("shGame", function(){
+          if (!btn.isConnected || HX.view !== "questions" || STATE.mock) return;
+          startBlock(blocks[i]); track("mock:start");
+          drawQuestions(el, "mock");
+          window.scrollTo(0, 0);
+        });
+      });
+    });
     var any = $("[data-mkany]", host), go = $("[data-mockstart]", host);
     function paint(){
       var p = plan(), v = STATE.ui.mockN, chip = p.full ? "full" : lens.indexOf(v) > -1 ? String(v) : "";
@@ -1098,7 +1156,7 @@
     paint();
   }
   function mockList(host, el, m, total, lim){
-    var F = !!mockFormat(), oc = m.oc || {}, pts = m.pts || {};
+    var F = !m.block && !!mockFormat(), oc = m.oc || {}, pts = m.pts || {};
     var set = function(v){ return v !== undefined && v !== null; };
     var has = function(id){ var p = m.picks[id]; return Array.isArray(p) ? p.some(set) : set(p); };
     /* a matching item is right row by row, by the words (two rows can share an answer) */
@@ -1110,15 +1168,16 @@
     var picked = m.ids.filter(has).length, correct = m.submitted ? m.ids.filter(function(id){ return m.res[id]; }).length : 0;
     /* the format mock scores select-all items with partial credit, so its total is in points */
     var points = m.ids.reduce(function(n, id){ return n + (pts[id] || 0); }, 0), p1 = function(x){ return String(Math.round(x * 10) / 10); };
-    var top = '<div class="mock-bar panel"><span class="clock num" data-clock>' + icon("clock", 18) + "0:00</span>" +
+    var top = '<div class="mock-bar panel">' + (m.block ? '<b class="mk-block-name">' + esc(m.label) + '</b>' : "") + '<span class="clock num" data-clock>' + icon("clock", 18) + "0:00</span>" +
       (m.submitted ? '<span class="score num">' + (F ? "<b>" + p1(points) + " of " + m.ids.length + "</b> points · " + Math.round(points / m.ids.length * 100) + "%" : "<b>" + correct + " of " + m.ids.length + "</b> right · " + Math.round(correct / m.ids.length * 100) + "%") + "</span>" +
         '<button class="btn" type="button" data-onlymissed aria-pressed="' + !!m.onlyMissed + '">' + (m.onlyMissed ? "Show every question" : "Show only the misses") + "</button>"
         : '<span class="num" data-prog>' + picked + " of " + m.ids.length + ' answered</span><button class="btn btn-primary" type="button" data-submit>Submit the exam</button>') +
-      '<button class="btn btn-text" type="button" data-newmock>New mock</button></div>';
+      (m.block && !m.submitted ? "" : '<button class="btn btn-text" type="button" data-newmock>New mock</button>') + '</div>';
     var byLec = m.submitted ? '<div class="panel"><h2>By lecture</h2><div class="tbl-wrap"><table><thead><tr><th scope="col">Lecture</th><th scope="col" class="r">Right</th><th scope="col" class="r">Score</th></tr></thead><tbody>' + mockLecsOf(m).map(function(lec){
       var qs = m.ids.filter(function(id){ return QBY[id] && QBY[id].lec === lec; }), c = F ? qs.reduce(function(n, id){ return n + (pts[id] || 0); }, 0) : qs.filter(function(id){ return m.res[id]; }).length;
       if (!qs.length) return "";
       return '<tr><th scope="row">' + lecDot(lec) + esc(lecName(lec)) + '</th><td class="r num">' + (F ? p1(c) : c) + " of " + qs.length + '</td><td class="r num">' + (qs.length ? Math.round(c / qs.length * 100) : 0) + "%</td></tr>"; }).join("") + "</tbody></table></div></div>" : "";
+    host.toggleAttribute("data-timed-block", !!m.block && !m.submitted);
     host.innerHTML = top + byLec;
     m.ids.forEach(function(id, i){
       var q = QBY[id]; if (!q) return;
@@ -1153,8 +1212,10 @@
       host.appendChild(el2);
     });
     if (!m.submitted) host.appendChild(h('<div class="mock-foot panel"><span class="num" data-prog>' + picked + " of " + m.ids.length + ' answered</span><button class="btn btn-primary" type="button" data-submit>Submit the exam</button></div>'));
+    function expired(){ return m.block && !m.submitted && Date.now() >= m.t0 + lim * 1000; }
     host.onclick = function(e){
       var b = e.target.closest("button"); if (!b) return;
+      if (expired()) { submit(true); return; }
       if (b.hasAttribute("data-mock-pick") && !m.submitted) {
         var c = b.closest(".qcard"), id = c.getAttribute("data-qid"), k = +b.getAttribute("data-mock-pick");
         if (QBY[id] && QBY[id].type === "multi") {
@@ -1166,38 +1227,48 @@
       } else if (b.hasAttribute("data-submit")) {
         var left = m.ids.length - m.ids.filter(has).length;
         if (left > 0 && !b.getAttribute("data-confirm")) { b.setAttribute("data-confirm", "1"); b.textContent = left + " unanswered: submit anyway?"; return; }
-        m.submitted = true; m.tEnd = Date.now(); m.res = {}; m.pts = pts = {};
-        var sid = mockSid(m);
-        m.ids.forEach(function(id){
-          var q = QBY[id]; if (!q) return;
-          if (q.type === "match") {
-            /* the server grades a matching item row by row, as it grades an order: each row sends its own number when it
-               was matched and another row's when it wasn't (an empty row, the next row's) */
-            pts[id] = q.pairs.filter(function(x, k){ return matched(q, k); }).length / q.pairs.length; m.res[id] = pts[id] === 1;
-            var rowsSent = q.pairs.map(function(x, k){ var v = (Array.isArray(m.picks[id]) ? m.picks[id] : [])[k]; return matched(q, k) ? k : set(v) && q.pairs[v] ? v : (k + 1) % q.pairs.length; });
-            if (has(id)) HX.recordAnswer(q.id, q.lec, m.res[id], "mock", null, null, { session: sid, order: rowsSent });
-            return;
-          }
-          if (q.type === "multi") {
-            var pk = Array.isArray(m.picks[id]) ? m.picks[id] : [], hit = pk.filter(function(i){ return q.correct.indexOf(i) > -1; }).length;
-            pts[id] = pk.length ? Math.max(0, (hit - (pk.length - hit)) / q.correct.length) : 0; m.res[id] = pts[id] === 1;
-            if (pk.length) HX.recordAnswer(q.id, q.lec, m.res[id], "mock", null, pk, { session: sid });
-            return;
-          }
-          var ok = has(id) && m.picks[id] === (oc[id] ? oc[id].answer : q.answer); m.res[id] = ok; pts[id] = ok ? 1 : 0;
-          /* an ordering item is one pick among orderings here; the server grades a sequence by its order, so the right
-             pick sends the steps in order and any other pick sends two of them swapped */
-          var seq = oc[id] && q.steps ? q.steps.map(function(x, k){ return ok ? k : k === 0 ? 1 : k === 1 ? 0 : k; }) : null;
-          if (has(id)) HX.recordAnswer(q.id, q.lec, ok, "mock", oc[id] ? null : m.picks[id], null, { session: sid, order: seq });
-        });
-        var nRight = m.ids.filter(function(id){ return m.res[id]; }).length;
-        var byL = mockLecsOf(m).map(function(lec){ var qs = m.ids.filter(function(id){ return QBY[id] && QBY[id].lec === lec; }); return { label: lecName(lec), correct: qs.filter(function(id){ return m.res[id]; }).length, total: qs.length }; });
-        document.dispatchEvent(new CustomEvent("sh:mock-done", { detail: { correct: nRight, total: m.ids.length, byLec: byL, session: sid } }));
-        if (sid) window.shGame.finishSession(sid, nRight, m.ids.length);
-        saveNow(); HX.paintMeters(); track("mock:submit"); drawMock(host, el); window.scrollTo(0, 0);
+        submit(false);
       } else if (b.hasAttribute("data-onlymissed")) { m.onlyMissed = !m.onlyMissed; saveState(); drawMock(host, el); }
-      else if (b.hasAttribute("data-newmock")) { STATE.mock = null; saveState(); drawMock(host, el); }
+      else if (b.hasAttribute("data-newmock")) {
+        STATE.mock = null; saveState();
+        if (m.block) { drawQuestions(el, "mock"); window.scrollTo(0, 0); }
+        else drawMock(host, el);
+      }
     };
+    /* The clock and both submit buttons use one grading and payment path. */
+    function submit(timeout){
+      if (m.submitted || STATE.mock !== m) return;
+      clearInterval(mockTimer);
+      m.submitted = true; m.tEnd = timeout ? m.t0 + lim * 1000 : Date.now(); m.res = {}; m.pts = pts = {};
+      var sid = mockSid(m);
+      m.ids.forEach(function(id){
+        var q = QBY[id]; if (!q) return;
+        if (q.type === "match") {
+          /* the server grades a matching item row by row, as it grades an order: each row sends its own number when it
+             was matched and another row's when it wasn't (an empty row, the next row's) */
+          pts[id] = q.pairs.filter(function(x, k){ return matched(q, k); }).length / q.pairs.length; m.res[id] = pts[id] === 1;
+          var rowsSent = q.pairs.map(function(x, k){ var v = (Array.isArray(m.picks[id]) ? m.picks[id] : [])[k]; return matched(q, k) ? k : set(v) && q.pairs[v] ? v : (k + 1) % q.pairs.length; });
+          if (has(id)) HX.recordAnswer(q.id, q.lec, m.res[id], "mock", null, null, { session: sid, order: rowsSent });
+          return;
+        }
+        if (q.type === "multi") {
+          var pk = Array.isArray(m.picks[id]) ? m.picks[id] : [], hit = pk.filter(function(i){ return q.correct.indexOf(i) > -1; }).length;
+          pts[id] = pk.length ? Math.max(0, (hit - (pk.length - hit)) / q.correct.length) : 0; m.res[id] = pts[id] === 1;
+          if (pk.length) HX.recordAnswer(q.id, q.lec, m.res[id], "mock", null, pk, { session: sid });
+          return;
+        }
+        var ok = has(id) && m.picks[id] === (oc[id] ? oc[id].answer : q.answer); m.res[id] = ok; pts[id] = ok ? 1 : 0;
+        /* an ordering item is one pick among orderings here; the server grades a sequence by its order, so the right
+           pick sends the steps in order and any other pick sends two of them swapped */
+        var seq = oc[id] && q.steps ? q.steps.map(function(x, k){ return ok ? k : k === 0 ? 1 : k === 1 ? 0 : k; }) : null;
+        if (has(id)) HX.recordAnswer(q.id, q.lec, ok, "mock", oc[id] ? null : m.picks[id], null, { session: sid, order: seq });
+      });
+      var nRight = m.ids.filter(function(id){ return m.res[id]; }).length;
+      var byL = mockLecsOf(m).map(function(lec){ var qs = m.ids.filter(function(id){ return QBY[id] && QBY[id].lec === lec; }); return { label: lecName(lec), correct: qs.filter(function(id){ return m.res[id]; }).length, total: qs.length }; });
+      document.dispatchEvent(new CustomEvent("sh:mock-done", { detail: { correct: nRight, total: m.ids.length, byLec: byL, session: sid } }));
+      if (sid) window.shGame.finishSession(sid, nRight, m.ids.length);
+      saveNow(); HX.paintMeters(); track("mock:submit"); drawMock(host, el); if (HX.view === "questions") window.scrollTo(0, 0);
+    }
     /* a matching row's list: the pick is kept by the row's own number, whatever order the rows are shown in */
     host.onchange = function(e){
       var s = e.target && e.target.closest ? e.target.closest("[data-mock-match]") : null; if (!s || m.submitted) return;
@@ -1207,7 +1278,15 @@
       saveState(); prog();
     };
     var clock = $("[data-clock]", host);
-    function tick(){ if (!clock.isConnected) { clearInterval(mockTimer); return; } var sec = Math.floor(((m.tEnd || Date.now()) - m.t0) / 1000); clock.innerHTML = icon("clock", 18) + Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0") + " of " + Math.floor(lim / 60) + ":" + String(lim % 60).padStart(2, "0"); clock.classList.toggle("is-over", sec > lim); }
+    function tick(){
+      if (!clock.isConnected || STATE.mock !== m) { clearInterval(mockTimer); return; }
+      if (expired()) { submit(true); return; }
+      var sec = Math.floor(((m.tEnd || Date.now()) - m.t0) / 1000);
+      var label = m.block && !m.submitted ? clockTime(lim - sec) + " left" : clockTime(sec) + " of " + clockTime(lim);
+      if (m.block && m.submitted && sec >= lim) label = "Time’s up · " + clockTime(lim);
+      clock.innerHTML = icon("clock", 18) + label;
+      clock.classList.toggle("is-over", sec > lim || (m.block && !m.submitted && lim - sec <= 60));
+    }
     tick(); if (!m.submitted) mockTimer = setInterval(tick, 1000);
     if (HX.FIG && HX.FIG.ANIMA) { try { HX.FIG.ANIMA.mount(host); } catch (e) {} }
   }
