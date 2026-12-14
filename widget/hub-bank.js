@@ -520,6 +520,8 @@
     el.innerHTML = '<div class="hx-page bank"><p class="note loading">Loading the questions…</p></div>';
     /* a set's route may name more (#questions/cases/<case>); Cases is a set only on a hub with case sets */
     var set = String(s || "").split("/")[0]; if (set === "cases" && !hasCases()) set = "";
+    /* A plan starts with questions even if the last study session used flashcards. */
+    if (set === "drill" && HX.CORE.plan) STATE.ui.qview = "questions";
     Promise.all([needQuestions(), HX.needVariants ? HX.needVariants() : null]).then(function(){ if (HX.view === "questions") drawQuestions(el, set); }).catch(function(){ el.innerHTML = offlineHTML("the questions"); });
   }
   var LIST = null;
@@ -719,10 +721,11 @@
         if (!D || !D.set) { sumEl.innerHTML = '<p class="note">The drill needs the class connection. Try again in a moment.</p>'; return; }
         D.set(function(s){
           if (!host.isConnected) return;
-          if (!s) { sumEl.innerHTML = '<p class="note">Nothing to drill yet: answer a few questions first.</p>'; return; }
+          if (!s) { sumEl.innerHTML = HX.CORE.plan ? '<p class="note">You’re caught up. Check back tomorrow or practice in the <a href="#questions">question bank</a>.</p>' : '<p class="note">Nothing to drill yet: answer a few questions first.</p>'; return; }
           var items = s.items.slice(s.start || 0).filter(function(it){ return QBY[it.id] && s.res[it.id] !== "x"; });
           var done = items.filter(function(it){ return s.res[it.id] === 1 || s.res[it.id] === 0; }).length;
-          sumEl.innerHTML = '<p class="sumline"><b class="num">' + done + " of " + items.length + "</b> done today. Spaced review first, then your misses and the high-yield ones.</p>";
+          sumEl.innerHTML = '<p class="sumline"><b class="num">' + done + " of " + items.length + "</b> done today. " +
+            (HX.CORE.plan ? "Today’s " + HX.CORE.plan.daily + " starts with reviews. You may have fewer on light days." : "Spaced review first, then your misses and the high-yield ones.") + "</p>";
           items.forEach(function(it){ LIST.notes[it.id] = it.note; });
           LIST.items = (qview() === "questions" ? items.filter(function(it){ return !(s.res[it.id] === 1 || s.res[it.id] === 0); }) : items).map(function(it){ return QBY[it.id]; });
           if (qview() === "questions") LIST.base = done;
@@ -902,6 +905,7 @@
     }
   }
   function drillDoneHTML(){
+    if (HX.CORE.plan) return '<div class="empty panel drill-done"><h2>Daily drill complete</h2><p>That’s your plan for today.</p><a class="btn" href="#questions">Practice more in the bank</a></div>';
     var n = window.shDrill && window.shDrill.streak ? window.shDrill.streak() : 0;
     return '<div class="empty panel drill-done"><h2>That\'s today\'s drill</h2><p>' + (n > 1 ? "Your drill streak is " + pl(n, "day") + ". " : "") + 'Want more? Each set skips what you\'ve already seen today.</p><div class="qc-go">' +
       [10, 20, 30].map(function(n){ return '<button class="btn' + (n === 10 ? " btn-primary" : "") + '" type="button" data-more="' + n + '">' + n + " more</button>"; }).join("") + "</div></div>";

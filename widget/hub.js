@@ -183,6 +183,14 @@
       var lsx = STATE.lecStats[lecId] || { a: 0, c: 0 }; lsx.a++; if (correct) lsx.c++; STATE.lecStats[lecId] = lsx;
       if (STATE.days.indexOf(d) === -1) STATE.days.push(d);
     }
+    if (CORE.plan) {
+      var record = ANSWERED ? STATE.answered[qid] : STATE.seen[qid];
+      if (ansOf(qid).n === 1) record.first = !!correct;
+      record.day = d;
+      /* A miss in any mode invalidates a pending final review, even if the student
+         climbs back to the last step without opening the drill in between. */
+      if (!correct) clearReview(qid);
+    }
     if (correct) { STATE.streak++; if (STATE.streak > STATE.bestStreak) STATE.bestStreak = STATE.streak; } else STATE.streak = 0;
   }
   /* the engine's own part (not in defaultState: it marks when this device first used the new hub, and the merge would
@@ -300,6 +308,15 @@
     if (c.podcast && (AUDIO_OFF || !c.podcast.src)) { c = Object.assign({}, c); delete c.podcast; }
     CORE = c; LECS = c.lectures || []; LECS.forEach(function(l){ LBY[l.id] = l; QBL[l.id] = []; });
     IDX = (c.index || []).map(function(r){ return { id: r[0], lec: r[1], likely: !!r[2], src: r[3] || "" }; });
+    if (c.plan) {
+      IDX.forEach(function(q, i){
+        var row = c.index[i];
+        q.cog = row[4]; q.concept = row[5]; q.case = row[6];
+      });
+      window.SH_DRILL.plan = pickPlan;
+      window.SH_DRILL.loadPlanStats = loadPlanStats;
+      if (!STATE.nx.plan) STATE.nx.plan = { retired: {}, finalReview: {} };
+    }
     IDX.forEach(function(r){ (QBL[r.lec] = QBL[r.lec] || []).push(r); });
     /* the exam the hub counts down to: the page's own (SH_HUB.exam), or else the first one not over yet, then the last
        (a hub with two sittings, such as Review of Systems' two mocks, moves on to the second once the first has closed) */
@@ -748,7 +765,7 @@
         (CORE.video && (CORE.video.parts || []).length ? hp("video", vidCardHTML(CORE.video)) : "") +
         hp("quick", '<nav class="quick' + (pod ? " has-pod" : "") + '" aria-label="Start studying" data-hp="quick">' +
           q("#questions", "questions", "Practice questions", pl(left, "question") + " for the exam you haven't tried", "is-primary") +
-          q("#questions/drill", "drill", "Daily drill", "Misses and high-yield, a few minutes") +
+          q("#questions/drill", "drill", "Daily drill", CORE.plan ? "Today’s " + CORE.plan.daily + " · Review first" : "Misses and high-yield, a few minutes") +
           q("#notes/" + esc(cont.id), "notes", "Notes", lecLabel(cont) + " " + shortTitle(cont)) +
           q("#questions/mock", "mock", "Mock exam", pl(HX.mockTotal(), "question") + ", timed") +
           q("#more/hints", "hints", hintsName(), courses() ? "What each course stressed most" : "What " + (X.prof || "the professor") + " said to know") +
@@ -765,7 +782,7 @@
       '<div class="home-grid">' +
         hp("next", '<section class="panel next" aria-labelledby="hnH" data-hp="next"><h2 id="hnH">Where to next</h2>' + nextHTML(rows, mis, examWeek) + "</section>") +
         today +
-        '<section class="panel lecs' + ((CORE.courseDates || []).length ? "" : " is-wide") + '" aria-labelledby="hlH"><h2 id="hlH">Your progress by lecture</h2>' + hp("lecs-note", '<p class="note" data-hp="lecs-note">How much of each lecture\'s bank you\'ve tried; the solid part is right on your latest try. ' + right + " of " + total + " for the exam right so far.</p>") + lecsHTML(fin.concat(rows.filter(function(r){ return !isExamLec(r.l.id); }))) + "</section>" +
+        '<section class="panel lecs' + ((CORE.courseDates || []).length ? "" : " is-wide") + '" aria-labelledby="hlH"><h2 id="hlH">Your progress by lecture</h2>' + hp("lecs-note", '<p class="note" data-hp="lecs-note">' + (CORE.plan ? "The solid bar shows what you got right last time. Likely right estimates how you’d do now on questions you’ve tried." : 'How much of each lecture\'s bank you\'ve tried; the solid part is right on your latest try. ' + right + " of " + total + " for the exam right so far.") + "</p>") + lecsHTML(fin.concat(rows.filter(function(r){ return !isExamLec(r.l.id); }))) + "</section>" +
         /* the course timeline only with dates to show (core.json's courseDates): a hub without them (boards, whose one exam
            has no date yet) leaves it out, and its progress takes the row */
         ((CORE.courseDates || []).length ? '<div class="home-side">' +
@@ -807,6 +824,12 @@
     if (!out.length) out.push(row("Every lecture started and no misses waiting", "Take the mock to check yourself", "#questions/mock", "Mock exam", true));
     return '<ul class="rows">' + out.slice(0, 3).join("") + "</ul>";
   }
+  function progressText(r){
+    if (!CORE.plan || !r.total) return r.tried + " of " + r.total + " tried" + (r.pct !== null ? " · " + r.pct + "% of answers right" : "");
+    var items = QBL[r.l.id];
+    var ready = window.shPlan.readiness(r.l.id, { items: items, history: planHistory(items), stats: planStats, day: day(0) });
+    return "Seen " + ready.seen + " of " + ready.total + (ready.seen ? " · Likely right " + Math.round(ready.likely * 100) + "%" : "");
+  }
   function lecsHTML(rows){
     var last = null, X = C.home || {};
     return '<ul class="lec-rows">' + rows.map(function(r){
@@ -816,7 +839,7 @@
         head = '<li class="grp' + (GROUPS ? " grp-c" : "") + '">' + esc(gt) + "</li>"; last = grp;
       }
       return head + hp("lec:" + r.l.id, '<li class="' + lc(r.l.id).trim() + '" data-hp="lec:' + esc(r.l.id) + '">' + lecBadge(r.l, "lb-s") + '<div class="lr-main"><p><b><span class="sr">' + esc(lecLabel(r.l)) + " · </span>" + esc(shortTitle(r.l)) + "</b>" + (isRead(r.l.id) ? ' <span class="read-tag">' + icon("check", 14) + "Notes done</span>" : "") + '</p><span class="bar" role="img" aria-label="' + r.tried + " of " + r.total + " tried, " + r.right + ' right"><i class="tried" style="width:' + tw + '%"></i><i class="right" style="width:' + rw + '%"></i></span>' +
-        '<p class="note num">' + r.tried + " of " + r.total + " tried" + (r.pct !== null ? " · " + r.pct + "% of answers right" : "") + "</p></div>" +
+        '<p class="note num">' + progressText(r) + "</p></div>" +
         '<span class="lr-acts"><a class="btn btn-text" href="#notes/' + esc(r.l.id) + '" aria-label="Notes for ' + esc(lecLabel(r.l)) + (isRead(r.l.id) ? ", done" : "") + '">Notes</a><a class="btn btn-text" href="#questions" data-lecq="' + esc(r.l.id) + '" aria-label="Questions for ' + esc(lecLabel(r.l)) + '">Questions</a></span></li>');
     }).join("") + "</ul>";
   }
@@ -2042,6 +2065,8 @@
         var sv = byQid[id], s = ansOf(id) || { n: 0, c: 0, last: null };
         if (sv.n <= s.n) return;
         var dn = sv.n - s.n, dc = Math.max(0, sv.c - s.c);
+        /* Also catch a miss followed by a correction between two syncs. */
+        if (CORE.plan && (!sv.last || (!ANSWERED && dc < dn))) clearReview(id);
         if (!s.n) added++;
         if (ANSWERED) {
           /* as the live Perio merges: more tries win; right once on any device counts once */
@@ -2053,7 +2078,9 @@
           STATE.totalAnswered += dn; STATE.totalCorrect += dc;
           var lsx = STATE.lecStats[lec] || { a: 0, c: 0 }; lsx.a += dn; lsx.c += dc; STATE.lecStats[lec] = lsx;
           STATE.seen[id] = { n: sv.n, c: Math.max(sv.c, s.c), last: sv.last };
+          if (CORE.plan && s.first != null) STATE.seen[id].first = s.first;
         }
+        if (CORE.plan && sv.t) (ANSWERED ? STATE.answered[id] : STATE.seen[id]).day = ymd(new Date(sv.t));
         changed = true;
       });
       (days || []).forEach(function(d){
@@ -2069,6 +2096,55 @@
       else if (Date.now() - LOADED < 8000 && view === "questions" && !HX.SESSION.n && !parse()[1] && !(document.activeElement && document.activeElement.matches("input, textarea"))) route();
     }
   };
+  /* The drill owns today's frozen set and its results. Only the final review and
+     monthly sampling markers need to survive past the end of that day. */
+  function clearReview(id){
+    delete STATE.nx.plan.finalReview[id];
+    delete STATE.nx.plan.retired[id];
+  }
+  function planHistory(items){
+    var history = {};
+    items.forEach(function(q){
+      var a = ansOf(q.id);
+      if (!a) return;
+      var record = ANSWERED ? STATE.answered[q.id] : STATE.seen[q.id];
+      history[q.id] = { n: a.n, lastCorrect: a.last, first: record.first, day: record.day };
+    });
+    return history;
+  }
+  /* Use the same batched, anonymous class totals for the estimate and the drill.
+     Home still opens with the difficulty priors if the request is slow or offline. */
+  var planStats = {}, planReady;
+  function loadPlanStats(){
+    if (!planReady) planReady = new Promise(function(resolve){
+      if (!IDX.length || !window.shGetClassStats) return resolve();
+      window.shGetClassStats(IDX.map(function(q){ return q.id; }), function(byId){
+        Object.keys(byId).forEach(function(id){ if (byId[id].total >= 5) planStats[id] = byId[id]; });
+        resolve();
+        if (view === "home" && Object.keys(planStats).length) refreshHome($('.hx-view[data-view="home"]'));
+      });
+    });
+    return planReady;
+  }
+  function pickPlan(srs){
+    var p = STATE.nx.plan, today = day(0), budget = Object.assign({}, CORE.plan, { steps: CORE.srs ? CORE.srs.steps : [1, 2, 4, 7] });
+    var result = window.shPlan.dailyPlan({
+      day: today, items: IDX, history: planHistory(IDX), stats: planStats, srs: srs,
+      budget: budget, retired: p.retired, finalReview: p.finalReview, lastPlanMonth: p.month
+    });
+    result.finalClear.forEach(clearReview);
+    result.retire.forEach(function(id){ p.retired[id] = today; delete p.finalReview[id]; });
+    result.finalDue.forEach(function(id){ if (!p.finalReview[id]) p.finalReview[id] = today; });
+    p.month = today.slice(0, 7);
+    var items = result.plan.map(function(id){
+      if (p.retired[id]) { clearReview(id); return { id: id, why: "sample", note: "Monthly refresher" }; }
+      if (!srs[id]) return { id: id, why: "fresh", note: "New to you" };
+      if (!srs[id].b) return { id: id, why: "missed", note: "You missed this last time" };
+      return { id: id, why: "due", note: "Due for spaced review" };
+    });
+    saveNow();
+    return items;
+  }
   window.SH_DRILL = {
     pool: function(){ return IDX.filter(function(q){ return isExamLec(q.lec) || isReview(q.lec); }).map(function(q){ var s = ansOf(q.id); return { id: q.id, lec: q.lec, last: s ? !!s.last : null, hy: (CORE.drillHy || {})[q.src] || "" }; }); }
   };
@@ -2112,6 +2188,7 @@
       /* Ask Timmy's chat (widget/ask.js, hub-timmy.js mounts it) comes with the shared widget; so does the shop's
          balance and the rare costume of the day (hub-timmy.js) */
       HX.askStart(); HX.shopStart();
+      if (CORE.plan && (STATE.totalAnswered || STATE.totalSeen)) loadPlanStats();
       /* Report and Pin on every card, as on the live hubs (the class picks are the engine's own: classPicks) */
       if (window.shWireClassStats) window.shWireClassStats(".qcard[data-qid]");
       var boot = window.shBootstrap && window.shBootstrap.ready;
@@ -2182,6 +2259,7 @@
     getJSON("core.json").then(function(c){
       setCore(c);
       window.SH_EXPORT = { lectures: LECS.map(function(l){ return { id: l.id, title: lecLabel(l) + " " + l.title, who: l.who, status: l.status }; }), exams: (c.exams || []).map(function(x){ return { label: x.label, date: x.date }; }), sections: [], hints: [] };
+      if (c.srs) window.SH_EXPORT.srs = c.srs;
       /* review-only questions left out of the mastery medal (widget/ranks.js), as on the live hub */
       if (hasReview()) window.SH_EXPORT.uncounted = function(){ var n = 0, right = 0; IDX.forEach(function(q){ if (!isReview(q.lec)) return; n++; var s = ansOf(q.id); if (s && s.last) right++; }); return { n: n, right: right }; };
       if (CORE.podcast) window.SH_PODCAST = Object.assign({}, CORE.podcast, { src: new URL(CORE.podcast.src, new URL(ASSETS, location.href)).href });
