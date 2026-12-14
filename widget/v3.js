@@ -706,13 +706,19 @@
   /* ---------- spaced review (feeds the Daily Drill, widget/drill.js). Hubs are live for about a week
      before their exam, so the gaps are short: a missed question comes back tomorrow; a right one after
      1, 2, 4, then 7 days, and never later than the day before the hub's next exam (SH_EXPORT.exams).
+     SH_EXPORT.srs can replace these intervals and turn off the exam cap for long-running hubs.
      Only the first right answer of the day moves a question along, so answering it twice in one sitting
      doesn't push it out. Stored per hub on this device: { qid: { b: right answers in a row, due, t: last day } } ---------- */
-  var SRS_KEY = "sh_srs_" + HUB, SRS_STEPS = [1, 2, 4, 7];
+  var SRS_KEY = "sh_srs_" + HUB, SRS = window.SH_EXPORT && window.SH_EXPORT.srs;
+  var SRS_STEPS = SRS ? SRS.steps : [1, 2, 4, 7];
+  function srsGap(qid, day, b){
+    return SRS ? window.shPlan.interval(SRS, qid, day, b) : b ? SRS_STEPS[b - 1] : 1;
+  }
   function srsDay(offset){ var d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + (offset || 0)); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
   function srsLoad(){ try { return JSON.parse(localStorage.getItem(SRS_KEY) || "{}") || {}; } catch (e) { return {}; } }
   /* the day before the next exam still ahead (from tomorrow on), or "" */
   function srsExamEve(){
+    if (SRS && SRS.examCap === false) return "";
     var ex = (window.SH_EXPORT && window.SH_EXPORT.exams) || [], tomorrow = srsDay(1), eve = "";
     ex.forEach(function(x){
       var p = String((x && x.date) || "").split("-").map(Number); if (p.length !== 3 || !p[0]) return;
@@ -726,7 +732,7 @@
     var today = srsDay(0);
     return ((window.SH_EXPORT && window.SH_EXPORT.exams) || []).some(function(x){ return x && x.date === today; });
   }
-  function srsDue(b){ var due = srsDay(b ? SRS_STEPS[b - 1] : 1), eve = srsExamEve(); return eve && due > eve ? eve : due; }
+  function srsDue(b, qid){ var due = srsDay(srsGap(qid, srsDay(0), b)), eve = srsExamEve(); return eve && due > eve ? eve : due; }
   function srsRecord(qid, correct){
     if (!qid) return;
     var all = srsLoad(), r = all[qid] || { b: 0 }, today = srsDay(0);
@@ -734,14 +740,14 @@
       if (r.t === today && r.b) return;
       r.b = Math.min(r.b + 1, SRS_STEPS.length);
     } else r.b = 0;
-    r.due = srsDue(r.b); r.t = today;
+    r.due = srsDue(r.b, qid); r.t = today;
     all[qid] = r;
     try { localStorage.setItem(SRS_KEY, JSON.stringify(all)); } catch (e) {}
   }
   /* once per hub: pull in reviews scheduled under the old 1/3/7/14/30-day gaps */
   (function(){
     try {
-      if (localStorage.getItem(SRS_KEY + "_v") === "2") return;
+      if (SRS || localStorage.getItem(SRS_KEY + "_v") === "2") return;
       var all = srsLoad();
       Object.keys(all).forEach(function(k){
         var r = all[k]; if (!r) return;
@@ -2228,7 +2234,7 @@
         });
         var cur = all[q];
         if (cur && cur.t && cur.t > r.t) return;
-        r.due = addDays(r.t, r.b ? SRS_STEPS[r.b - 1] : 1);
+        r.due = addDays(r.t, srsGap(q, r.t, r.b));
         if (eve && r.due > eve && r.due > srsDay(0)) r.due = eve < srsDay(0) ? srsDay(0) : eve;
         if (!cur || cur.b !== r.b || cur.due !== r.due || cur.t !== r.t) { all[q] = r; changed = true; }
       });
@@ -2283,7 +2289,9 @@
     syncProgressRemote();
   }
   window.shSyncProgress = syncProgress;
-  setTimeout(syncProgress, 300);
+  /* A first drill on a new device needs its synced reviews before it freezes the day. */
+  if (window.SH_DRILL && window.SH_DRILL.plan) syncProgress();
+  else setTimeout(syncProgress, 300);
   document.addEventListener("visibilitychange", function(){
     if (document.visibilityState === "visible" && Date.now() - lastSync > 3 * 60 * 1000) syncProgress();
   });

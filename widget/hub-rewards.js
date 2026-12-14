@@ -547,6 +547,18 @@
       '<span class="tw-txt"><b class="num">' + esc(head) + "</b><small>" + esc(sub) + "</small>" +
       (got ? "" : '<span class="tw-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>') + cls + "</span></a>";
   }
+  function planLink(){
+    var plan = HX.CORE.plan;
+    if (!plan) return "";
+    var set, label = "Review due questions first";
+    try { set = JSON.parse(ls("sh_drill_" + HX.HUB)); } catch (e) {}
+    if (set && set.day === day(0) && set.items) {
+      var done = set.items.filter(function(q){ return set.res[q.id] != null; }).length;
+      label = done + " of " + set.items.length + (set.done ? " complete" : " done");
+    }
+    return '<a class="today-plan" href="#questions/drill">' + icon(set && set.day === day(0) && set.done ? "check" : "drill", 22) +
+      "<b>Today's " + fmt(plan.daily) + "</b><span>" + label + "</span></a>";
+  }
   function todayPanel(){
     var t = todayRec(), g = goal(), n = streakDays(), dn = doneToday(t), left = Math.max(0, g - dn), hp = HX.petHp(), T = AH.tint || { ink: "#6B5A68", light: "#ECE6EA" }, w = HX.wallet ? HX.wallet() : null;
     var cap = dn >= g ? "Goal met for today." : left === g ? "Your goal today: " + g + " questions or flashcards. One keeps your streak going." : left + " more meets today's goal.";
@@ -556,7 +568,7 @@
     return '<div class="panel today" data-today><div class="today-head"><div><h2>Today</h2><p class="today-date">' + esc(dateLabel(day(0), { weekday: "long", month: "long", day: "numeric" })) + "</p></div>" +
         spot("today", { tint: T.ink, light: T.light, line: T.ink }, "today-art") + "</div>" +
       '<div class="big-ring"><div class="teeth-wrap">' + teethRing(dn, g) + '<p class="ring-num"><b class="num">' + fmt(dn) + '</b><span>of ' + g + '</span><span class="sr">' + (t.k ? " questions and flashcards today" : " questions today") + '</span></p></div><p class="ring-cap">' + esc(cap) + "</p></div>" +
-      '<ul class="today-stats">' +
+      planLink() + '<ul class="today-stats">' +
         '<li class="ts-flame">' + flame(n, "ts-art") + '<span><b class="num">' + (n ? pl(n, "day") : "Not yet") + "</b><small>Streak</small></span></li>" +
         '<li class="ts-xp">' + artSvg(A.xp, "0 0 24 24", "ts-art", "") + '<span><b class="num">+' + fmt(t.xp) + "</b><small>XP today</small></span></li>" +
         '<li class="ts-right">' + icon("check", 26) + '<span><b class="num">' + fmt(t.r || 0) + " of " + fmt(t.n) + "</b><small>Right today</small></span></li>" +

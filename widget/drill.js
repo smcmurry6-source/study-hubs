@@ -16,6 +16,7 @@
    The hub supplies the questions and shows the set as a set of its Question Bank (#questions/drill, widget/hub-bank.js;
    the dashboard and #drill link there):
      window.SH_DRILL = {
+       plan(srs): optional daily planner in place of the usual pick, sharing the same saved set
        pool(): [{ id, lec, last: true | false | null (your latest try on this device),
                   hy: "" or why it's high-yield, e.g. "On the class quiz" }]
      }
@@ -115,11 +116,18 @@
     set: function(cb){
       if (!H || !hook()) { cb(null); return; }
       var s = loadSet(); if (s) { cb(s); return; }
-      loadStats(function(){
+      function choose(){
         var s2 = loadSet();
-        if (!s2) { var items = pick(size(), {}); if (items.length) { s2 = { day: today(), items: items, res: {}, start: 0 }; saveSet(s2); } }
+        if (!s2) {
+          var items = hook().plan ? hook().plan(H.srs()) : pick(size(), {});
+          if (items.length) { s2 = { day: today(), items: items, res: {}, start: 0 }; saveSet(s2); }
+        }
         cb(s2 || null);
-      });
+      }
+      if (!hook().plan) return loadStats(choose);
+      /* Wait for synced progress and class totals together, with the same offline fallback as loadStats. */
+      var ready = Promise.all([H.bootstrap, hook().loadPlanStats()]);
+      Promise.race([ready, new Promise(function(resolve){ setTimeout(resolve, 2500); })]).then(choose, choose);
     },
     more: function(n, cb){
       if (!H || !hook()) { cb(null); return; }

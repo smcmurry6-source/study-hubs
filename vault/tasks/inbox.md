@@ -487,3 +487,10 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   hold 30 days. First make the recap and run the retrospective with the folded part added (`xp_daily`, `item_state`), then
   take it off `rolling_hubs` and pack it: `answers_packed` from `item_state` and `xp_daily`, the `roll:` rows renamed
   `pack:`, as `migration_v96` packs a hub ([game-server](../reference/game-server.md)).
+- [ ] **`sh_data_quality()` no longer finishes in 5 s, even with nobody on the site** (2026-12-14, the lessons audit): it stopped at
+  the audit's 5 s limit on 2026-12-10 at 3:50 pm (the class quiet after Mock 2) and again on 2026-12-14 at 9:35 am with no one in a
+  hub since the day before (the error names its first statement). It took 2.8 s at 1:40 am on 2026-11-20, so the live database has
+  outgrown it, or something else was busy both times. The admin page's kept copy (`admin_cache` key `quality`) is from 2026-12-04,
+  since nobody has opened the admin page since. Before the boards hub launches: open the admin page once so the database refreshes its
+  own copy, or time the function's statements on a throwaway copy ([run-sql-on-the-live-database](../how-to/run-sql-on-the-live-database.md))
+  and find the slow one. Never raise the audit's limit for it.

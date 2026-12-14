@@ -81,8 +81,8 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   **Case sets are on `main` since T-10** (2026-11-30, off by default: only a hub whose `core.json` has `cases`
   shows them): the converter's `cases` (`id`, `box`, `stim`, `items`) are what the engine reads, `tools/hub-next/build.mjs`
   checks them (`checkCases()`: 2 to 6 multiple-choice or select-all items, each pointing back, in one case only), and the
-  bank's **Cases** set (`widget/case-sets.js`) asks a case's questions in order with no feedback until the last. The mock
-  still draws case items one by one (its case blocks are T-14). The `units` field is left for the converter; the engine
+  bank's **Cases** set (`widget/case-sets.js`) asks a case's questions in order with no feedback until the last. The regular mock
+  draws individual questions. T-14’s case block keeps each patient’s questions together. The `units` field is left for the converter; the engine
   doesn't read it. The format: [build-a-hub](../how-to/build-a-hub.md).
 - **T-08's engine settings are on `main`** (2026-11-30, #586, with T-07's shared-tool changes, `buildFrom()` and `firstHub`): `SH_HUB.notes.levels`, `core.json`'s `"hy": false`
   and a question's `sec` with "Practice this section" ([build-a-hub](../how-to/build-a-hub.md)). **The next merge of `main`
@@ -91,6 +91,15 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   an empty one, and no `hy` in `notes.json`), and `LIKELY_SKIP` out of `tools/ci/smoke.js` (`"hy": false` does its job;
   `main`'s line reads it), and the converter drops the old app's `<button class="practice" data-practice="...">` from the
   notes, since the engine draws its own button (the box in [the task](../tasks/2026-11-22-boards-onto-the-engine.md)).
+- **T-14 in the shared engine** (2026-12-14). The next merge of `main` and rebuild picks up the converter's
+  `mock.blocks` settings. The default target is 30, at 63 seconds per standalone question or 95 seconds per
+  case question. Check both on the rebuilt branch and mark the brief done there. The full-length simulation
+  still waits for all 19 units ([launch list](../tasks/2026-12-05-boards-audit.md)).
+- **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)). When
+  `main` next comes in, have the converter write `SRS` and `BUDGET` as `core.json`'s `srs` and `plan` and rebuild.
+  [Settings and checks](../how-to/build-a-hub.md). Chairside can use `shDrill.set(cb)` and `shDrill.mark(id, correct)`
+  to share Today's 12. The day’s set, final reviews and monthly refreshers stay on the device. T-13 restores
+  the review steps from answer history and folded item state.
 - **Its storage grows with people × items, not with time** (Sam, 2026-11-22, [decisions](../decisions.md); package 3 of
   [the sustainability task](../tasks/2026-11-22-sustainable-for-years.md)): boards stays live until about October 2028, and
   keeping every attempt for good the way other hubs do could fill the free database on its own. It keeps each person's
