@@ -63,6 +63,9 @@ engine reach it without a second copy.
 - [ ] T-12 on the boards branch when it next brings in `main`. Write `SRS` and `BUDGET` from `src/boards/config.js`
       to `core.json` as `srs` and `plan` in `tools/build-boards.js`. Rebuild the index, check Home and the drill,
       and mark the brief done. Keep the shared planner and tests as the source of truth.
+- [x] T-14 in the shared engine (2026-12-14). Standalone and case blocks, off by default.
+- [ ] When `claude/boards-hub` brings in the T-14 engine changes, rebuild with `node tools/build-boards.js`,
+      check both block types with the converter's `mock.blocks`, and tick T-14 in the branch handoff.
 - [ ] T-15 (boards' wiring) also brings in what T-11 (#587) left for it: `sw.js` precaches `hubs/boards/content/facts.json` with
       the hub's other content (`HUBS` precaches only core, questions, notes and study), and the About page's entry for
       boards names the source chips under an explanation and in the notes, and "Question types" says EXCEPT / NOT / LEAST
@@ -127,7 +130,9 @@ engine reach it without a second copy.
   boards' recap and pack when its page comes down).
 
 - 2026-12-14. T-12 uses the planner from #111 in `widget/plan.js`. Home opens the existing drill with a fixed
-  daily set. The new test exercises both the made-up plan hub and Review of Systems. T-14 can proceed separately.
+  daily set. The new test exercises both the made-up plan hub and Review of Systems. Merged to `main` in #649. The After merge workflow passed.
+- 2026-12-14. T-14 adds timed blocks in the mock. `tools/ci/mock-blocks.js` checks the countdown, complete
+  cases, held feedback, reloads, submission, saved review and the regular mock on desktop and phone.
 
 ## Outcome
 

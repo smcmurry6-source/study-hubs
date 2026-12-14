@@ -32,7 +32,12 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
-- **2026-12-14 (Boards T-12, shared engine, Codex)** — Hubs can opt in to longer spaced review, Today's 12 and
+- **2026-12-14 (Boards T-14, shared engine, Codex)** — Hubs can offer timed standalone and case blocks alongside
+  the usual mock. Each case stays together. The countdown continues across a reload and submits at zero.
+  Updated About and Ask Timmy's help. [Boards integration](vault/tasks/2026-11-22-boards-onto-the-engine.md)
+  follows when the Boards branch takes the engine changes and rebuilds.
+
+- **2026-12-14 (Boards T-12, shared engine, Codex, #649)** — Hubs can opt in to longer spaced review, Today's 12 and
   readiness by lecture. Home and Daily drill share the day's set. Review of Systems keeps its drill and review gaps.
   Added the About entry and rebuilt Ask Timmy's help and the bundles. The [engine task](vault/tasks/2026-11-22-boards-onto-the-engine.md)
   tracks enabling the settings in the Boards converter.

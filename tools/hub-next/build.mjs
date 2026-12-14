@@ -166,6 +166,23 @@ function build(hub){
 }
 /* The same build on content held in memory ({ "core.json": data, ... }, as parsed JSON): what each file should say, laid
    out. tools/build-boards.js uses it to write the boards hub's content from src/boards/ and to check it (--check). */
+/* T-14. Boards' converter supplies the two paces keyed by kind. A hub may also
+   list its own presets. Write one format so the browser can use it directly. */
+function mockBlocks(raw, hub){
+  const names = { standalone: "Standalone block", cases: "Case block" };
+  const list = Array.isArray(raw) ? raw : Object.entries(raw || {}).map(([id, block]) => ({ ...block, id }));
+  const seen = new Set();
+  if (!raw || typeof raw !== "object") throw new Error(hub + ": invalid mock.blocks");
+  return list.map(block => {
+    const { id, sec, n = 30, label = names[id] } = block || {};
+    if (!Object.hasOwn(names, id) || seen.has(id) || !Number.isSafeInteger(sec) || sec <= 0 ||
+        !Number.isSafeInteger(n) || n <= 0 || typeof label !== "string" || !label.trim())
+      throw new Error(hub + ": invalid or duplicate mock.blocks preset " + id);
+    seen.add(id);
+    return { id, label, sec, n };
+  });
+}
+
 export function buildFrom(hub, D){
   const core = D["core.json"], questions = D["questions.json"], notes = D["notes.json"], study = D["study.json"];
   /* a hub with no taught lecture yet (boards, before its first unit is published) may have no questions */
@@ -202,6 +219,7 @@ export function buildFrom(hub, D){
   /* the case sets: checked (the engine draws them as they are) */
   const badCases = checkCases(core, questions);
   if (badCases.length) throw new Error(`hubs/${hub}/content/core.json's cases:\n  ` + badCases.join("\n  "));
+  if (core.mock && core.mock.blocks !== undefined) core.mock.blocks = mockBlocks(core.mock.blocks, hub);
   /* Only hubs with a plan need difficulty, sibling and case information before the bank loads. */
   if (core.srs) {
     const { steps, fuzz = 0 } = core.srs;

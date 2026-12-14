@@ -484,7 +484,7 @@
   function figZoomAdd(root){
     $$(".anima", root || document).forEach(function(an){
       var svg = $(".am-svg", an);
-      if (!svg || an.hasAttribute("data-fz")) return;
+      if (!svg || an.hasAttribute("data-fz") || an.closest("[data-timed-block]")) return;
       an.setAttribute("data-fz", "");
       var b = document.createElement("button"), t = $('[data-corner="title"]', an);
       b.type = "button"; b.className = "hx-fz-btn"; b.hidden = true;
