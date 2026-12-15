@@ -1,0 +1,24 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[
+    {"check":"ambiguity","severity":"low","detail":"A–D use ‘sealing’ without specifying whether carious tissue is removed or what seals the lesion. RST-4 uses this term specifically for no removal under a preformed crown. The crown indication helps, but a sealant is another possible reading.","suggestion":"Define sealing in the stem as placing a preformed crown without excavation."},
+    {"check":"giveaway","severity":"low","detail":"D alone starts with ‘Rank’, echoing the stem, while A–C all start with ‘Prioritize’.","suggestion":"Use parallel options such as ‘Selective removal preferred’, ‘Complete removal preferred’, ‘Selective removal or sealing preferred’, and ‘All three approaches equally ranked’."},
+    {"check":"rationale","severity":"low","detail":"B credits good cooperation for the feasibility of complete removal. Prior tolerance does not establish cooperation today, and the guideline ranking depends on lesion depth.","suggestion":"Say that complete removal is an option for a moderate lesion and receives no priority over selective removal or sealing."}
+  ]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"high","detail":"The stem names ‘interim therapeutic restorations’ and asks for the LEAST consistent use. B alone says ‘long-term definitive care’. A, C and D all describe temporary care, so vocabulary alone identifies B without knowing AAPD guidance or the dentition.","suggestion":"Ask which statement reflects AAPD guidance on high-viscosity glass ionomer. Cross two distinctions in a balanced set of four options. Temporary single-surface use can be described as supported in primary teeth alone or in both dentitions. Long-term use on tooth 19 can be described as supported or lacking sufficient evidence. Key the combination of both dentitions for temporary use and insufficient evidence for long-term use on tooth 19."}
+  ]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"pass","issues":[]},
+  {"id":"R07","verdict":"pass","issues":[]},
+  {"id":"R08","verdict":"fix","issues":[
+    {"check":"rationale","severity":"medium","detail":"B and its explanation are correct, but the memory cue ‘before the six-month mark’ would also allow A at one week or a visit at five months. Both fall outside the 2-week to 4-month window tested here.","suggestion":"Use ‘Check for dark, hard dentin 2 weeks to 4 months after the first application.’"}
+  ]},
+  {"id":"R09","verdict":"pass","issues":[]},
+  {"id":"R10","verdict":"pass","issues":[]},
+  {"id":"R11","verdict":"pass","issues":[]},
+  {"id":"R12","verdict":"fix","issues":[
+    {"check":"rationale","severity":"medium","detail":"D says ‘open the contacts’, but its explanation assumes proximal tooth reduction. Orthodontic separators can open contacts for a Hall crown without cutting tooth structure. Peripheral excavation alone disqualifies D, and the current explanation risks teaching that separation also violates the technique.","suggestion":"Change D to ‘Excavate peripheral decay and reduce the proximal surfaces’ so both actions match the explanation, or explain that excavation rules out D even if separators are used."}
+  ]}
+]
