@@ -1,6 +1,9 @@
 // Orthodontics, occlusion and TMD (U11). See blueprint.json and docs/boards/verify/ortho-r1.
 const ADDED = '2026-12-15';
 const BASE = { lec: 'ortho', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: ADDED };
+const R1x1 = {"on": "2026-12-15", "by": "Codex checker x1, stage 4 (verify/ortho-r1)", "round": 1};
+const R2x2 = {"on": "2026-12-15", "by": "Codex checker x2, stage 4b (verify/ortho-r2)", "round": 2};
+const R3x2 = {"on": "2026-12-15", "by": "Codex checker x2, stage 4b (verify/ortho-r3)", "round": 3};
 
 const items = [
   { ...BASE,
@@ -21,26 +24,7 @@ const items = [
     concept: "growth-record-selection",
     sec: "ortho-growth",
     hy: "Match the clinical question to casts, eruption imaging or cephalometric comparison.",
-    checked: null },
-
-  { ...BASE,
-    id: "b-ortho-0102",
-    case: "c-ortho-0001",
-    phase: "prev",
-    stem: "As her lateral incisors erupt, which timing fits AAPD guidance for palpating for unerupted teeth and assessing arch length?",
-    choices: ["Palpate and assess space now", "Palpate now and assess space at premolar eruption", "Assess space now and palpate at premolar eruption", "Palpate and assess space at premolar eruption"],
-    answer: 0,
-    ex: "Her permanent incisors and first molars alongside primary canines and molars indicate early mixed dentition. The AAPD includes palpation in this exam and allows arch length assessment as incisors erupt. Waiting for premolars to assess space overlooks the opportunity to check it now.",
-    why: ["Correct. Both palpation and an arch length check are appropriate as the permanent incisors come in.", "Palpation is timely, but the dentist can assess arch length during incisor eruption without waiting for premolars.", "Checking space now is reasonable, but delaying palpation skips part of the early mixed dentition exam.", "Later exams focus on the eruption paths of teeth such as premolars. That focus does not justify delaying both checks."],
-    cue: "As incisors emerge, feel for the teeth to come and check the room they have.",
-    refs: ["DEV-1", "DEV-2"],
-    cc: "CC34",
-    fk: "FK1",
-    cog: 2,
-    diff: 2,
-    concept: "mixed-dentition-screen",
-    sec: "ortho-development",
-    checked: null },
+    checked: R3x2 },
 
   { ...BASE,
     id: "b-ortho-0103",
@@ -60,7 +44,7 @@ const items = [
     concept: "functional-shift",
     sec: "ortho-screen",
     hy: "A unilateral appearance can mask bilateral involvement. Follow closure to decide timing.",
-    checked: null },
+    checked: R3x2 },
 
   { ...BASE,
     id: "b-ortho-0104",
@@ -79,7 +63,7 @@ const items = [
     diff: 2,
     concept: "palatal-expansion",
     sec: "ortho-movement",
-    checked: null },
+    checked: R3x2 },
 
   { ...BASE,
     id: "b-ortho-0105",
@@ -99,7 +83,7 @@ const items = [
     concept: "incisor-obstruction",
     sec: "ortho-screen",
     hy: "Investigate a delayed central incisor and localize a possible obstruction.",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0106",
@@ -118,7 +102,7 @@ const items = [
     diff: 2,
     concept: "eruption-follow-up",
     sec: "ortho-screen",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0107",
@@ -137,7 +121,7 @@ const items = [
     diff: 3,
     concept: "post-removal-eruption",
     sec: "ortho-screen",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0108",
@@ -157,7 +141,7 @@ const items = [
     concept: "maintenance-assessment",
     sec: "ortho-space",
     hy: "Use the successor, time since loss and practical risks to individualize the plan.",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0109",
@@ -176,7 +160,7 @@ const items = [
     diff: 2,
     concept: "space-recovery",
     sec: "ortho-space",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0110",
@@ -195,7 +179,7 @@ const items = [
     diff: 1,
     concept: "maintainer-design",
     sec: "ortho-space",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0111",
@@ -214,7 +198,7 @@ const items = [
     diff: 2,
     concept: "appliance-recall",
     sec: "ortho-space",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0112",
@@ -234,7 +218,7 @@ const items = [
     concept: "angle-molar-landmarks",
     sec: "ortho-class",
     hy: "Use the upper cusp relative to the lower groove on each side.",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0113",
@@ -253,7 +237,7 @@ const items = [
     diff: 2,
     concept: "class-two-division",
     sec: "ortho-class",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0114",
@@ -273,7 +257,7 @@ const items = [
     diff: 1,
     concept: "incisor-measurements",
     sec: "ortho-class",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0115",
@@ -292,7 +276,7 @@ const items = [
     diff: 2,
     concept: "growth-prognosis",
     sec: "ortho-growth",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0116",
@@ -311,7 +295,7 @@ const items = [
     diff: 1,
     concept: "pain-history",
     sec: "ortho-pain",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0117",
@@ -331,7 +315,7 @@ const items = [
     concept: "familiar-pain-location",
     sec: "ortho-tmd",
     hy: "Use familiar pain and its location to distinguish joint and muscle pain.",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0118",
@@ -351,7 +335,7 @@ const items = [
     concept: "reversible-care",
     sec: "ortho-tmd",
     hy: "Choose a reversible first step and reassess painful appliances.",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0119",
@@ -370,7 +354,7 @@ const items = [
     diff: 2,
     concept: "atypical-findings",
     sec: "ortho-pain",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0120",
@@ -390,7 +374,7 @@ const items = [
     concept: "growth-record-selection",
     sec: "ortho-growth",
     hy: "Match the clinical question to casts, eruption imaging or cephalometric comparison.",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0121",
@@ -408,7 +392,7 @@ const items = [
     diff: 3,
     concept: "growth-reference-frame",
     sec: "ortho-growth",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0122",
@@ -427,7 +411,7 @@ const items = [
     diff: 2,
     concept: "terminal-plane",
     sec: "ortho-development",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0123",
@@ -446,7 +430,7 @@ const items = [
     diff: 2,
     concept: "incisor-crowding-tradeoff",
     sec: "ortho-development",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0124",
@@ -466,7 +450,7 @@ const items = [
     diff: 2,
     concept: "sustained-habit",
     sec: "ortho-development",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0125",
@@ -486,7 +470,7 @@ const items = [
     concept: "angle-molar-landmarks",
     sec: "ortho-class",
     hy: "Use the upper cusp relative to the lower groove on each side.",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0126",
@@ -505,19 +489,19 @@ const items = [
     diff: 2,
     concept: "class-three-origin",
     sec: "ortho-class",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0127",
     phase: "dx",
-    pbox: {"patient": "Female, 9 years old", "cc": "“One top tooth has been behind my bottom teeth for two months.”", "hx": ["Seasonal allergies", "No history of dental trauma"], "findings": ["Tooth 8 occludes behind tooth 25", "On a lateral view, the incisal edge of tooth 8 lies posterior to its root apex", "Class I molars bilaterally"]},
-    stem: "Which abnormal incisor inclination does the examination demonstrate?",
-    choices: ["Proclination of a mandibular incisor", "Proclination of a maxillary incisor", "Retroclination of a mandibular incisor", "Retroclination of a maxillary incisor"],
+    pbox: {"patient": "Female, 9 years old", "cc": "“One top tooth has been behind my bottom teeth for two months.”", "hx": ["Seasonal allergies", "No history of dental trauma"], "findings": ["One permanent maxillary central incisor in crossbite", "Dental midlines remain aligned during closure"]},
+    stem: "Which additional findings best fit the AAPD description of a simple anterior crossbite of dental origin?",
+    choices: ["Class III molars with normal incisor inclination", "Class III molars with abnormal incisor inclination", "Class I molars with normal incisor inclination", "Class I molars with abnormal incisor inclination"],
     answer: 3,
-    ex: "Tooth 8 is a maxillary central incisor. Its incisal edge lies toward the palate relative to the root apex, indicating retroclination. A proclined lower incisor could also contribute to a crossbite, but the finding here concerns the long axis of the upper tooth.",
-    why: ["The lower tooth lies ahead of its antagonist in occlusion, but that contact alone does not establish lower incisor proclination.", "Proclination would place the edge of tooth 8 anterior to its apex. The edge lies posterior to it.", "The backward tilt involves tooth 8. Tooth 25 is the mandibular incisor, and its root position is unspecified.", "Correct. The crown of the upper central incisor inclines toward the palate, which can explain a dental crossbite with Class I molars."],
-    cue: "Identify the arch, then compare the incisal edge with the root apex.",
-    refs: ["MAL-8", "OSC-12"],
+    ex: "For a single incisor in crossbite, look for a tilt that explains the reversed contact and a Class I molar relationship. A tipped incisor with Class III molars fits the first criterion alone.",
+    why: ["Neither finding fits the simple dental pattern. The expected combination is Class I molars and an incisor tipped into crossbite.", "The incisor tilt could explain the contact, but Class III molars fall outside the Class I pattern described by the AAPD.", "Class I molars fit, but normally inclined incisors give no evidence that tipping caused the crossbite.", "Correct. With Class I molars, abnormal inclination of the affected incisor can account for the crossbite."],
+    cue: "Check the molar relationship behind the tipped incisor.",
+    refs: ["MAL-8"],
     cc: "CC34",
     fk: "FK1",
     cog: 2,
@@ -525,7 +509,7 @@ const items = [
     concept: "anterior-crossbite-origin",
     sec: "ortho-class",
     hy: "Tooth inclination and jaw-base position call for different workups.",
-    checked: null },
+    checked: R3x2 },
 
   { ...BASE,
     id: "b-ortho-0128",
@@ -545,7 +529,7 @@ const items = [
     concept: "anterior-crossbite-origin",
     sec: "ortho-class",
     hy: "Tooth inclination and jaw-base position call for different workups.",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0129",
@@ -564,7 +548,7 @@ const items = [
     diff: 1,
     concept: "evaluation-timing",
     sec: "ortho-screen",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0130",
@@ -584,7 +568,7 @@ const items = [
     concept: "incisor-obstruction",
     sec: "ortho-screen",
     hy: "Investigate a delayed central incisor and localize a possible obstruction.",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0131",
@@ -603,7 +587,7 @@ const items = [
     diff: 3,
     concept: "ectopic-first-molar",
     sec: "ortho-screen",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0132",
@@ -623,7 +607,7 @@ const items = [
     diff: 2,
     concept: "canine-surveillance",
     sec: "ortho-screen",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0133",
@@ -643,7 +627,7 @@ const items = [
     concept: "functional-shift",
     sec: "ortho-screen",
     hy: "A unilateral appearance can mask bilateral involvement. Follow closure to decide timing.",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0134",
@@ -664,7 +648,7 @@ const items = [
     concept: "maintenance-assessment",
     sec: "ortho-space",
     hy: "Use the successor, time since loss and practical risks to individualize the plan.",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0135",
@@ -684,7 +668,7 @@ const items = [
     concept: "ligament-response",
     sec: "ortho-movement",
     hy: "Connect force and local blood flow to the net change in bone.",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0136",
@@ -703,7 +687,7 @@ const items = [
     concept: "ligament-response",
     sec: "ortho-movement",
     hy: "Connect force and local blood flow to the net change in bone.",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0137",
@@ -721,7 +705,7 @@ const items = [
     diff: 3,
     concept: "resorption-route",
     sec: "ortho-movement",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0138",
@@ -739,26 +723,26 @@ const items = [
     diff: 1,
     concept: "fixed-appliance-parts",
     sec: "ortho-movement",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0139",
     phase: "prev",
     pbox: {"patient": "Female, 16 years old", "cc": "\"My teeth have looked straight for two months. Can I stop wearing this now?\"", "hx": ["Braces removed two months ago", "Orthodontist prescribed a removable retainer during sleep each night", "Runs track"], "findings": ["Incisors remain aligned", "Retainer seats fully and comfortably"]},
-    stem: "Which retainer schedule should she follow at present?",
-    choices: ["Wear it on alternate nights", "Wear it day and night", "Resume wear if teeth shift", "Wear it every night"],
+    stem: "What is the main purpose of continuing to wear her retainer?",
+    choices: ["Reduce the risk of root resorption", "Refine the inclination of the incisors", "Increase the width of the dental arch", "Reduce the risk of orthodontic relapse"],
     answer: 3,
-    ex: "Her orthodontist prescribed nightly wear to help prevent relapse after braces. The comfortable fit and straight incisors may make alternate nights seem reasonable, but neither finding establishes that she can reduce wear.",
-    why: ["Switching to alternate nights reduces wear below the prescribed schedule on the basis of current alignment alone.", "Adding daytime wear exceeds the prescription, and the findings give no reason to increase wear.", "Waiting for a visible shift would allow the movement that retention aims to prevent.", "Correct. Nightly wear follows her individual prescription and helps maintain the corrected tooth positions."],
-    cue: "Wear the retainer on schedule while the teeth are aligned.",
-    refs: ["OAP-2"],
+    ex: "Her straight incisors and comfortable retainer fit show that the correction has held so far. The teeth can still drift back, so she should continue wearing the retainer as prescribed. Refining incisor inclination would require further active movement, whereas her goal now is to maintain the result.",
+    why: ["Root resorption is a possible complication of active tooth movement. Her retainer is prescribed to control tooth position after treatment.", "Changing the angle of the incisors would move them away from the positions the retainer is meant to preserve.", "Increasing arch width is an active treatment goal. Her retainer holds them in their corrected positions.", "Correct. Continued wear helps keep the teeth from shifting toward their original positions even while they look straight."],
+    cue: "Retention protects the correction even when the teeth look straight.",
+    refs: ["OAP-2", "OTM-11"],
     cc: "CC34",
     fk: "FK1",
     cog: 2,
     diff: 1,
     concept: "active-care-and-retention",
     sec: "ortho-movement",
-    checked: null },
+    checked: R3x2 },
 
   { ...BASE,
     id: "b-ortho-0140",
@@ -776,7 +760,7 @@ const items = [
     diff: 1,
     concept: "joint-compartments",
     sec: "ortho-joint",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0141",
@@ -795,7 +779,7 @@ const items = [
     diff: 2,
     concept: "opening-muscles",
     sec: "ortho-joint",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0142",
@@ -814,7 +798,7 @@ const items = [
     diff: 2,
     concept: "disc-recapture",
     sec: "ortho-joint",
-    checked: null },
+    checked: R1x1 },
 
   { ...BASE,
     id: "b-ortho-0143",
@@ -834,7 +818,7 @@ const items = [
     diff: 1,
     concept: "painless-click",
     sec: "ortho-tmd",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0144",
@@ -854,7 +838,7 @@ const items = [
     concept: "familiar-pain-location",
     sec: "ortho-tmd",
     hy: "Use familiar pain and its location to distinguish joint and muscle pain.",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0145",
@@ -874,7 +858,7 @@ const items = [
     diff: 2,
     concept: "pediatric-joint-imaging",
     sec: "ortho-tmd",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0146",
@@ -893,17 +877,17 @@ const items = [
     diff: 3,
     concept: "jia-imaging",
     sec: "ortho-tmd",
-    checked: null },
+    checked: R2x2 },
 
   { ...BASE,
     id: "b-ortho-0147",
     phase: "tx",
     pbox: {"patient": "Male, 38 years old", "cc": "\"My jaw has hurt more every time I put in my splint this week.\"", "hx": ["Splint prescribed for TMD pain", "Dental cleaning two months ago"], "findings": ["The added pain subsides when he removes the splint.", "Jaw opening is unrestricted."]},
     stem: "What should he do now?",
-    choices: ["Shorten wear time until the next routine visit", "Stop wear and contact the prescribing dentist", "Continue wear and add gentle jaw exercises", "Alternate nights of wear and switch to soft foods"],
+    choices: ["Continue wearing the splint and call the prescribing dentist", "Stop wearing the splint and call the prescribing dentist", "Stop wearing the splint and try a soft diet at home", "Continue wearing the splint and try a soft diet at home"],
     answer: 1,
-    ex: "The extra pain repeatedly appears with splint use and eases on removal. He should set the splint aside and consult the dentist who prescribed it. Shortening wear time still exposes him to the painful device and delays review.",
-    why: ["Shorter sessions still involve wearing a splint that causes pain.", "Correct. Pain linked to the appliance calls for stopping use and seeking clinical review.", "Gentle exercises can be part of conservative care, but they do not justify continued use of a painful splint.", "Softer foods may ease jaw discomfort. Alternate nights still expose him to the cause of his added pain."],
+    ex: "His jaw hurts more each time he inserts the splint and improves when he removes it. He should stop wearing it and call the prescribing dentist. Continuing to wear it while awaiting advice would keep triggering the pain.",
+    why: ["Calling the dentist is appropriate, but the repeated pain with insertion warrants stopping use now.", "Correct. The splint consistently increases his pain, so he should stop using it and consult the prescriber.", "Stopping wear removes the trigger. Soft foods may help with discomfort, but the dentist still needs to review the problem.", "A soft diet may ease jaw discomfort, but he would still be wearing a painful splint without seeking advice."],
     cue: "If a TMD splint hurts, pause wear and call the prescriber.",
     refs: ["TMD-12", "TMD-13"],
     cc: "CC35",
@@ -913,7 +897,7 @@ const items = [
     concept: "reversible-care",
     sec: "ortho-tmd",
     hy: "Choose a reversible first step and reassess painful appliances.",
-    checked: null },
+    checked: R3x2 },
 
   { ...BASE,
     id: "b-ortho-0148",
@@ -932,29 +916,29 @@ const items = [
     diff: 3,
     concept: "shock-like-pain",
     sec: "ortho-pain",
-    checked: null }
+    checked: R2x2 }
 ];
 
 const cases = [
   { id: "c-ortho-0001", units: ['ortho'],
     box: {"patient": "Female, 8 years old", "cc": "“My teeth slide sideways when I bite.” (4 months)", "hx": ["Healthy. No jaw pain.", "No medications.", "No prior orthodontics."], "findings": ["Permanent incisors and first molars present with primary canines and molars.", "At first contact, midlines coincide and posterior cusps meet tip to tip bilaterally.", "At full closure, the lower midline shifts right. Upper right posterior teeth lie lingual to their antagonists.", "Narrow maxilla with growth remaining."]},
-    stim: [], items: ["b-ortho-0101", "b-ortho-0102", "b-ortho-0103", "b-ortho-0104"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-ortho-0101", "b-ortho-0103", "b-ortho-0104"], beats: {}, added: ADDED, checked: R3x2 },
 
   { id: "c-ortho-0002", units: ['ortho'],
     box: {"patient": "Male, 9 years old", "cc": "“Only one front tooth has come in.” (Parent, eight months)", "hx": ["Healthy.", "No dental trauma or extractions.", "Plays soccer."], "findings": ["Tooth 8 erupted, tooth F retained, tooth 9 unerupted.", "Periapical view shows a small extra tooth near the midline overlapping the eruption path of tooth 9.", "Space available equals the width of tooth 9."]},
-    stim: [], items: ["b-ortho-0105", "b-ortho-0106", "b-ortho-0107"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-ortho-0105", "b-ortho-0106", "b-ortho-0107"], beats: {}, added: ADDED, checked: R2x2 },
 
   { id: "c-ortho-0003", units: ['ortho'],
     box: {"patient": "Female, 10 years old", "cc": "“Can we save room for her new tooth?” (Parent, three months)", "hx": ["Healthy.", "Tooth K extracted for caries eight months ago."], "findings": ["Cooperative. Good oral hygiene.", "Tooth 19 has drifted mesially. Tooth 30 and the primary mandibular canines are present.", "A radiograph shows unerupted tooth 20."]},
-    stim: [], items: ["b-ortho-0108", "b-ortho-0109", "b-ortho-0110", "b-ortho-0111"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-ortho-0108", "b-ortho-0109", "b-ortho-0110", "b-ortho-0111"], beats: {}, added: ADDED, checked: R1x1 },
 
   { id: "c-ortho-0004", units: ['ortho'],
     box: {"patient": "Male, 12 years old", "cc": "“My top teeth stick out.” (Two years)", "hx": ["Healthy.", "No previous orthodontic treatment.", "Plays the clarinet."], "findings": ["On both sides, the lower first permanent molar’s mesiobuccal groove lies distal to the opposing upper molar’s mesiobuccal cusp.", "All four upper incisors are proclined.", "Cephalometric analysis shows mandibular retrusion and a normally positioned maxilla."]},
-    stim: [], items: ["b-ortho-0112", "b-ortho-0113", "b-ortho-0114", "b-ortho-0115"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-ortho-0112", "b-ortho-0113", "b-ortho-0114", "b-ortho-0115"], beats: {}, added: ADDED, checked: R1x1 },
 
   { id: "c-ortho-0005", units: ['ortho'],
     box: {"patient": "Female, 31 years old", "cc": "“My left cheek aches more when I chew.” (3 weeks)", "hx": ["No trauma, fever, numbness, weakness, locking or bite change.", "No analgesic use.", "Chews gum for hours daily."], "findings": ["BP 116/72 mm Hg. No swelling. Full opening.", "Dental examination and radiographs reveal no dental cause.", "On the left, palpation elicits her usual ache within the masseter, unfamiliar soreness in the temporalis and unfamiliar pressure at the jaw joint.", "Joint loading is painless."]},
-    stim: [], items: ["b-ortho-0116", "b-ortho-0117", "b-ortho-0118", "b-ortho-0119"], beats: {}, added: ADDED, checked: null }
+    stim: [], items: ["b-ortho-0116", "b-ortho-0117", "b-ortho-0118", "b-ortho-0119"], beats: {}, added: ADDED, checked: R2x2 }
 ];
 
 module.exports = { items, cases };
