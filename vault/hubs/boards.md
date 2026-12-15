@@ -9,16 +9,16 @@ status: building
 
 A hub for the INBDE licensure exam (roughly August 2028; INBDE only since 2026-11-26, Sam: "Lets do inbde only"): notes, a large question bank written for this site,
 and a game built around the questions (Chairside). It is being built on its own branch, `claude/boards-hub`, in draft
-PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Last worked on
-2026-12-09 (T-21: endo's and anes' facts, notes and blueprints, #631 and #632; endo's items at work).
+PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Orthodontics, occlusion and TMD
+(T-21 Part A, 2026-12-15) is upcoming. Its notes and 90 verified facts are ready for Part B, which will write
+48 questions, 19 across five cases. See the unit’s blueprint and the [session decision](../decisions.md).
 
 ## Before you work on it
 
 - **How a boards session runs** (Sam, 2026-12-09, [decisions](../decisions.md)): default effort, one boards session at a time,
   a small main context with helper agents drafting and fixing, and the session merges its own PR into `claude/boards-hub`.
   The rules are in `docs/boards/NEXT.md` on the branch ("How a boards session runs"), now a short handoff; what each session
-  did is in `docs/boards/HISTORY.md` there. Pharm, medcx and perio are taught (175 checked questions); endo and anes have
-  their notes and blueprints.
+  did is in `docs/boards/HISTORY.md` there. The branch has nine taught units with 530 checked questions.
 - **The audit of 2026-12-05 and Sam's answers** ([the task](../tasks/2026-12-05-boards-audit.md), [decisions](../decisions.md)):
   Sam: "launch all at once. yes to all other recomendations", then "launch all 19 at once with chairside". So **the hub
   goes live once, with all 19 units and Chairside** (about 1,200 checked questions; T-12's daily plan and T-14's exam
@@ -81,8 +81,8 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   **Case sets are on `main` since T-10** (2026-11-30, off by default: only a hub whose `core.json` has `cases`
   shows them): the converter's `cases` (`id`, `box`, `stim`, `items`) are what the engine reads, `tools/hub-next/build.mjs`
   checks them (`checkCases()`: 2 to 6 multiple-choice or select-all items, each pointing back, in one case only), and the
-  bank's **Cases** set (`widget/case-sets.js`) asks a case's questions in order with no feedback until the last. The mock
-  still draws case items one by one (its case blocks are T-14). The `units` field is left for the converter; the engine
+  bank's **Cases** set (`widget/case-sets.js`) asks a case's questions in order with no feedback until the last. The regular mock
+  draws individual questions. T-14’s case block keeps each patient’s questions together. The `units` field is left for the converter; the engine
   doesn't read it. The format: [build-a-hub](../how-to/build-a-hub.md).
 - **T-08's engine settings are on `main`** (2026-11-30, #586, with T-07's shared-tool changes, `buildFrom()` and `firstHub`): `SH_HUB.notes.levels`, `core.json`'s `"hy": false`
   and a question's `sec` with "Practice this section" ([build-a-hub](../how-to/build-a-hub.md)). **The next merge of `main`
@@ -91,6 +91,41 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   an empty one, and no `hy` in `notes.json`), and `LIKELY_SKIP` out of `tools/ci/smoke.js` (`"hy": false` does its job;
   `main`'s line reads it), and the converter drops the old app's `<button class="practice" data-practice="...">` from the
   notes, since the engine draws its own button (the box in [the task](../tasks/2026-11-22-boards-onto-the-engine.md)).
+- **T-14 in the shared engine** (2026-12-14). The next merge of `main` and rebuild picks up the converter's
+  `mock.blocks` settings. The default target is 30, at 63 seconds per standalone question or 95 seconds per
+  case question. Checked both on the rebuilt branch on 2026-12-14. The full-length simulation
+  still waits for all 19 units ([launch list](../tasks/2026-12-05-boards-audit.md)).
+- **Chairside clinic view** (2026-12-15). The game fills the viewport on entry. The expand button requests
+  browser full screen if supported. Escape closes help or Practice record, returns to the clinic or exits to Arcade.
+  Arrow keys move through menus. A through F select answers in display order. Confidence still locks them.
+  The operatory in `scene.js` stays mounted through the session. `gfx/portrait.js` draws fictional patients from
+  the visit seed, age and gender where given in the Patient row. No findings or clinical evidence are drawn.
+  The shift and save formats are unchanged. Rebuild with `node tools/build-boards.js`.
+- **Chairside T-16 and T-17** (2026-12-14). More → Arcade → Chairside, or `#more/arcade/chairside` on Boards.
+  The converter now includes T-12's plan and T-14's two timed block presets (#649 and #650). It builds the skin and
+  one lazy game script from `src/boards/game/`. #95 supplied the state machine and seeded randomness. #101 supplied
+  the portraits, facade and optional synthesized cues. Sound is off until requested in the clinic.
+  Quick visit serves one standalone item. Booked patient uses a whole case, keeping verdicts and Care private until Rounds.
+  The event carries `ctx: "game"` and confidence. The server receives the existing arcade context and no confidence.
+  The device keeps the unfinished visit for the day and the arcade's usual local best and play count. No leaderboard.
+  Check with `node tools/ci/chairside.test.js` and `node tools/ci/game-smoke.js --shots <dir>` (Playwright, blocked network).
+  The policy check compares mixed shifts. No strict win is possible at every fixed accuracy (at 95% honest is always Sure).
+  Half and Full shifts have three or five visits and an attending's case. Full shifts draft protocols before visits
+  one and four. The bonus counts correct answers that cleared the reading guard and were locked Sure or Unsure.
+  Practice weeks use the hub's synced study dates. A week away offers up to six priority visits. The goal and the
+  two site trophies are device-local, like Bowling. Only Today's shift uses a session, with no score sent. Pending
+  migration v110 adds the game id and a Central-time counts-only total for five or more distinct finishers.
+  [Launch list](../tasks/2026-12-05-boards-audit.md).
+- **Chairside exit gate.** In the first lessons audit after four weeks outside exam eves, use aggregate results.
+  At least 25% of Boards visitors should start a shift, 30% of players should return within 14 days, and 85% of
+  Chairside time should be on questions, feedback and Rounds. Compare game and bank accuracy on the same items
+  (within five percentage points). If all pass, consider the social features and bosses. Otherwise keep Today's
+  shift and put the remaining game effort into content.
+- **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).
+  The converter writes `SRS` and `BUDGET` as `core.json`'s `srs` and `plan`.
+  [Settings and checks](../how-to/build-a-hub.md). Chairside can use `shDrill.set(cb)` and `shDrill.mark(id, correct)`
+  to share Today's 12. The day’s set, final reviews and monthly refreshers stay on the device. T-13 restores
+  the review steps from answer history and folded item state.
 - **Its storage grows with people × items, not with time** (Sam, 2026-11-22, [decisions](../decisions.md); package 3 of
   [the sustainability task](../tasks/2026-11-22-sustainable-for-years.md)): boards stays live until about October 2028, and
   keeping every attempt for good the way other hubs do could fill the free database on its own. It keeps each person's

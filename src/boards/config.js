@@ -15,7 +15,7 @@ module.exports = {
   // a 'taught' one has its notes, and its items and cases once verification has set `checked`. All 19 launch together,
   // with Chairside (Sam, 2026-12-05; DECISIONS.md); each unit is added here when its notes land. The engine draws Home and
   // Notes only with a lecture, so pharm and medcx are listed while still 'preview'.
-  UNITS: ['pharm', 'medcx', 'perio', 'endo', 'anes', 'infect', 'prof', 'pubh', 'oper', 'pros'],
+  UNITS: ['pharm', 'medcx', 'perio', 'endo', 'anes', 'infect', 'prof', 'pubh', 'oper', 'pros', 'ortho'],
 
   // The groups of units in Notes, the bank's panel and Home's progress (core.json's groups): the INBDE's three
   // components, each unit under the component of its home CCs (BUILD_SPEC 3.1: D&TP CC1-15, OHM CC16-38, P&P CC39-56),
@@ -41,5 +41,5 @@ module.exports = {
 
   // Size limits: the build fails over these.
   SIZE_LIMIT: 3.5 * 1000 * 1000,                   // hubs/boards/content/*.json together, raw bytes
-  GAME_GZIP_LIMIT: { 'chairside-core': 110 * 1000 }, // gzipped bytes per game bundle
+  GAME_GZIP_LIMIT: { 'chairside': 110 * 1000 }, // gzipped bytes per game bundle
 };

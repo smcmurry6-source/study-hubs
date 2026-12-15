@@ -4,7 +4,7 @@ Sam's standing rule (2026-09-29): **every time a hub is archived, use all the da
 next hubs.** This file is where that lands. It is shared by every session (Claude Code, Cowork, each hub's Claude
 Project): read it before building or restructuring a hub, and add to it whenever one is archived.
 
-**Last refreshed: 2026-12-10** (3:45 to 5:30 pm Central, Thursday, the afternoon of Review of Systems' Mock 2; Sam: "no need to fix anything in review of systems, but still look at everything in case theres anything to learn. the class is over so you can take the hub down": its retrospective is below, its recap is on the dashboard, and it archived that afternoon with its page kept until the boards hub reaches `main`; no hub is live now). Sam
+**Last refreshed: 2026-12-14** (9:30 to 11 am Central, Monday, four days after Review of Systems archived; no hub is live and none has opened since, so this was a quiet audit: the sizes, Mock 2's late check-ins, the last merge's After merge run and the economy; the boards hub is still being built on `claude/boards-hub`). Sam
 runs the lessons refresh by hand (`tools/lessons-refresh.md`): it updates this file from all tracked data, reports and suggestions
 and ships small fixes to the live hubs. **Before building a new hub, if this date isn't today, run steps 1-3 of
 `tools/lessons-refresh.md` first.**
@@ -106,62 +106,37 @@ What each signal tells an author, and what to do with it in the next hub (and in
 
 ## Live signals (rewritten by each refresh)
 
-**2026-12-10, afternoon (data read 3:45 to 5:30 pm Central, Thursday, after Review of Systems' Mock 2).** "Since" = the last audit,
-12-04 at 1 pm (its PR, #625, never merged: this one carries it). **No hub is live**: Review of Systems archived this afternoon
-(`archiveOn` 4 pm; Sam chose "Archive now, page later": its page stays in `hubs/review-of-systems/` until the boards hub reaches
-`main`, because the engine's page tests run on it; [the inbox](vault/tasks/inbox.md)). Its retrospective is below and its recap
-went on the dashboard at about 4:30 pm. **Sizes:** the database **277 MB** of the Free plan's 500 (274 at the last audit;
-`personal_answers` 76 MB, `xp_seen` 37, `activity_pings` 33, `answer_xp` 33, `xp_awards` 27); **the repo 2.52 GB** as GitHub counts
-it (unchanged); **the site 40 MB** of 1 GB. **Data quality:** `sh_data_quality()` stopped at the 5 s limit at 3:50 pm with the class
-quiet (the admin page's kept copy is from 12-04, nobody having opened it since), so it waits for the quiet hours; read by hand
-instead: no test rows in the week's answers or study time, answers until 7:58 am on mock day, check-ins still arriving. One stray
-row from 12-06's boards preview (BUG-210), a made-up visitor's first-visit badge, counted (exactly one) and taken out by
-`tools/data-fixes/2026-12-10-preview-adopt-row.sql` after this PR merges.
+**2026-12-14, morning (data read 9:30 to 11 am Central, Monday).** "Since" = the last audit, 12-10 at 5:30 pm. **No hub is live**,
+and none opens until the boards hub launches (its "Coming soon" card is on the dashboard). **Sizes:** the database **274 MB** of the
+Free plan's 500 (277 at the last audit; `personal_answers` 76 MB, `xp_seen` 37, `answer_xp` 33, `activity_pings` 30, `xp_awards` 27);
+**the repo 2.53 GB** as GitHub counts it (2.52); **the site 40 MB** of 1 GB. **Data quality:** `sh_data_quality()` stopped at the 5 s
+limit again, at 9:35 am **with nobody studying** (no one in a hub since 12-13), so it isn't the class's load that stops it; the admin
+page's kept copy is still from 12-04 because nobody has opened the admin page since ([the inbox](vault/tasks/inbox.md)). Read by hand
+instead: tracking still writes (the last study-time ping 12-13, the last XP 12-12), and nothing looks off.
 
-**Mock 2's week** (12-04 to 12-10): after Mock 1 the hub went nearly quiet for two days (8 and 5 people), then 14, 17 and 16 a day
-from Sunday to Tuesday, **25 people and 1,730 minutes on the eve** (Mock 1's: 46 and 2,418) and 15 people for 261 minutes on mock
-morning before the 8:00 closing (Mock 1's: 22 and 576). **Nobody was in the hub during the closed window or after it**, and Ask
-Timmy's off and on jobs ran at 8:00 and noon (both now removed). **What the eve used:** the bank 816 minutes (8 people), **the
-Cram Session's written Study guide 738 (15)**, the cram sheet 220 (5), the notes 75 (5), the video 77 (a few). 573 answers on the
-eve from 7 people (Mock 1's eve: 2,022), first tries 57%. **The Midnight Plaque stood again**: 222 of 3,000 HP from 6 people (7%;
-Mock 1's eve 785 from 17), so it never paid out on this hub (Sam's call on its size for the next hub: [the inbox](vault/tasks/inbox.md)).
-**The new any-length mock** (12-09, idea #12): a couple of people started one, and one handed in the hub's only finished mock, 20
-questions on the eve (its answers saved within about 1.3 s); "Test me on these" wasn't used. The full 200-question mock was never
-handed in, so BUG-207's retest moves to the next hub with a long mock.
+**The site since 12-10:** nearly silent. One or two people a day opened Review of Systems' closed page for a moment (no study time,
+no answers since mock morning), 9 opened the dashboard, and the only XP paid was one check-in and two daily visits. No report,
+suggestion, survey answer or search since 12-02, and none open. Fewer than 5 people bought anything in the shop, so no totals.
 
-**Did the last refresh work? Can't tell, and won't:** 12-04's two why lines (`hn-skull-02`, `f2-autonomic-02`) never went live (its
-PR stayed open), and 12-02's (`f2-autonomic-19`'s stem, `hn-itf-09`'s why line) got 0 first tries since; the other items the audits
-named got 0 to 3. **Every hard item and every question-health flag was read once more** (Sam: no fixes, look for what there is to
-learn): the 29 of question health's 50 flags that no audit had named (among them `f1-adaptive-24`, mRNA vaccines and the genome;
-`f1-molbio-14`, the 2/3 carrier rule; `f1-enzhorm-24`, ΔG‡ and ΔG°′ swapped), and `em-airway-09`, new among the hardest (the
-cricoid swapped for the thyroid cartilage). Every key matches the notes, and every favorite wrong answer has its own why line. Most of
-them are statement items whose false half swaps one word, the standing lesson's trap.
+**The last merge's After merge run (12-10, #639 with #615) passed:** the stray preview row's fix ran once, Ask Timmy's site help
+went to version 92, Review of Systems' two why lines were logged, and the live pages matched `main`.
 
-**Student voice:** no report, suggestion, survey answer or search since the last audit, and none open (22 reports on this hub ever,
-all resolved). **Mock 1's check-ins, 12 people** (two checked in twice; the latest counts): About right 4, Exam asked different things
-4, Hub was harder 3, one left it blank; went better than expected 3, about as expected 8, worse 1; readiness 2 to 5 (median 3); their
-median time in the hub 468 minutes, against the class's 100. The video and the Study guide were each rated by a few (3 to 5 of 5);
-most hadn't used them (the guide arrived the morning of Mock 1). What they asked: "more systems questions (from Dr. Herr's classes)"
-and shorter practice tests without feedback (idea #12, shipped the next day). **Mock 2: one check-in by 2 pm** (About right); the rest
-arrive over the next weeks. A late Perio final check-in (About right).
+**Did the last refresh work?** Nothing to measure: it changed no live question, and no hub has had a first try since.
 
-**Read next time:** Mock 2's check-ins (the pop-up runs 60 days), `sh_data_quality()` in the quiet hours (1 to 5 am), the After merge
-run of this PR (the stray row's fix, Ask Timmy's site help), and the economy again once the next hub opens.
+**Student voice: Mock 2's check-ins, 2 people** (one by 2 pm on mock day, one that evening, none since): both "About right" and
+"went better than I expected", readiness 2 and 3, the Study guide rated 4 and 5, the video 4 by one (the other hadn't used it). Both
+studied a lot (418 and 980 minutes in the hub, against the class's median of about 100) and both had checked in after Mock 1 too.
+With no hub live, the pop-up only reaches people who come back to the site, so few more are likely (it runs to early February).
+Mock 1 still stands at 12.
 
-**The game economy** (Sam's standing rule since 2026-11-18, [earn-rates-stay-enjoyable](vault/rules/earn-rates-stay-enjoyable.md);
-`tools/economy.sql` over 11-24 to today, the same rules and prices since; the week after Mock 1 was light, which pulls the median day
-down). **Earning:** the median study day **about 475 crowns** (25th percentile 211, 75th 1,044, 90th 1,684) and 621 XP; per hour 572
-crowns and 715 XP. The class's rhythm (E2, 28 days, 114 people): the median student 5 study days in four weeks (the middle half 2 to 9).
-**The ladder in median study days** (at 475; a heavy day of 1,044 in brackets): Common 0.2-0.4 (0.1-0.2), Uncommon 0.5-0.9 (0.2-0.4),
-Rare 1.5-2.5 (0.7-1.1), Epic 3.2-5.9 (1.4-2.7), Legendary 8.4-16.8 (3.8-7.7). The cheapest Epic is just over the "too fast" floor of 3
-days now, from the lighter median day, not a change. **Wallets** (the 58 who answered since 11-24): median **13,758 crowns** (10th
-percentile 1,011, 90th 37,972); 38 of 58 could buy the priciest piece (8,000), 52 a Rare; **28% of what was earned has been spent**.
-Since the last audit 40 purchases from a few people (about 32,900 crowns, mostly mystery boxes); since 11-24, 145 from 10 people; all
-time 271 from 25, and 24 people have dressed their place. **Signs: too fast by the wallet test** (eight audits running), **not
-hoarding**, not too slow. **Ranks** (E6): 7 at the Handpiece's tier 6, 15 at tier 5, 15 at tier 4, 11 at tier 3, the rest lower; 50
-of 58 moved up since the release. **The boards:** 50 names; the rank board's top ten hold 44,941-61,653 XP (median 51,632) against
-everyone's middle half 17,558-41,717; study streaks: 4 keep 3+ days, 2 keep 7+; arcade boards with 5+ players: the same eight, all
-archived hubs'. **Sam's price call** (after Mock 1) is still open, with no live hub to hurry it ([the inbox](vault/tasks/inbox.md)).
+**The game economy** (Sam's standing rule since 2026-11-18, [earn-rates-stay-enjoyable](vault/rules/earn-rates-stay-enjoyable.md)):
+**no new reading**. Nobody has studied since 12-10, so the earning numbers, wallets and boards are the last audit's (median study day
+about 475 crowns; the cheapest Epic 3.2 study days; too fast by the wallet test, not hoarding). The rules and prices are unchanged
+(the wallet still pays study XP at 5 crowns per 10; the bands Common 100-180 to Legendary 4,000-8,000). All time: 286 purchases from 25
+people, and 24 people have dressed their place. **Sam's price call** waits for the next live hub ([the inbox](vault/tasks/inbox.md)).
+
+**Read next time:** the economy, the question health and the check-ins once the boards hub (or any hub) opens; `sh_data_quality()`
+once the inbox's lead on its time is settled.
 
 **Older feature readings (kept for reference; the standing lessons carry what they mean):**
 - Heme & Endo (10-27 to 10-30): "Try it again" reached 63 of its 67 answerers (4,258 retries shown, 79% right); High likelihood order
@@ -374,6 +349,9 @@ archived hubs'. **Sam's price call** (after Mock 1) is still open, with no live 
   **A reward brings many more, from the same people**: after the check-in and survey reward went up (1,000 XP and 1,000 crowns,
   11-17), 30 check-ins came in a day against 8 the day before (the Occlusion final 3 -> 22), and their median was still 775 minutes in
   the hub. Advertise the reward; still read the answers as the heavy users'.
+  **The last exam of a run gets few**: with nothing live after it, the pop-up only reaches people who come back. Review of Systems'
+  Mock 1 had 12 check-ins in a week while the hub stayed open; Mock 2, after which it archived at 4 pm, had 2 in four days, both
+  heavy users who had checked in after Mock 1. To hear from the class about a last exam, ask in the hub on exam day, before it closes.
 - **People decline a tour offered on arrival, but finish one they choose.** Dashboard tour: 12 of 97 shown the prompt
   started it, 8 finished; hub tours 11 of 118, 9 finished (10-21 to 11-04). Teach a feature where it's used (a one-line
   tip), and keep the full tour in the menu.
@@ -610,7 +588,8 @@ in its why line. Nearly all are statement items with one swapped word.
 search doesn't read. **Check-ins:** Mock 1, 12 people: About right 4, Exam asked different things 4, Hub was harder 3, one blank;
 went better than expected 3, as expected 8, worse 1; readiness median 3 of 5; their median time in the hub 468
 minutes, against the class's 100. "Hard to tell what will be on it" and "more systems questions"; one asked for short practice
-tests without feedback (shipped the next day). Mock 2: one by 2 pm on mock day (About right); the rest go into the next audit.
+tests without feedback (shipped the next day). Mock 2, 2 people by 12-14 (both About right and better than expected, readiness 2 and 3, 418 and 980 minutes in the hub, both
+had checked in after Mock 1 too); with no hub live, later ones come only from people who return to the site.
 
 What changes because of it: (1) **two exams a week apart are two hubs' worth of studying, and the second gets a quarter**: build for
 the first, and have the condensed review (a Study guide of a few pages) ready from day one, since it is what the second exam was
