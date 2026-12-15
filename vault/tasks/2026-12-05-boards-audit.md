@@ -223,6 +223,9 @@ handover page.
 6. [ ] The other 16 units, each end to end (T-21: facts, notes, blueprint, items, checks), and medcx, pharm and perio
    topped up to 84 with sibling items. opath and rad wait for the image record and their first licensed images.
    (Part A done for endo, #631, and anes, #632, 2026-12-08: facts, notes and blueprint; endo's part B at work.)
+   - [x] U12 pediatric dentistry Part A on the Boards branch (2026-12-15). Ten sections and a 60-question plan.
+   - [ ] U12 Part B. Recheck the shared sources online, then write and independently check six cases and 36 standalones.
+     See the [Boards handoff](../../docs/boards/NEXT.md) for scope and unsupported topics.
 7. [ ] Add the full-length simulation once all units are in.
    - [x] Enabled T-12 in the converter and checked both T-14 block types on the rebuilt Boards hub (2026-12-14).
    - [x] T-14 timed exam blocks in the shared engine. The [engine task](2026-11-22-boards-onto-the-engine.md) tracks the rebuild.

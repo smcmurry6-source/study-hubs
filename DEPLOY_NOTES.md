@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-15 (Boards branch only, pediatric dentistry)** — Added U12 as upcoming with Core and Deep dive notes
+  and a plan for six cases and 36 standalone questions. The public site is unchanged. [Boards](vault/hubs/boards.md).
 - **2026-12-15 (Boards branch only, Chairside)** — The clinic now fills the viewport. Choose a shift in the
   treatment room, see the same illustrated patient from the day sheet through Rounds and review one question
   at a time. Practice record holds the weekly goal and unit windows. [Boards](vault/hubs/boards.md).

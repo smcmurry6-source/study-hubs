@@ -238,13 +238,10 @@
    "units": [
     "anes",
     "pharm",
-    "medcx"
+    "medcx",
+    "peds"
    ],
    "topic": "local-anesthetics",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
    "recorded": "2026-10-04"
   },
   {

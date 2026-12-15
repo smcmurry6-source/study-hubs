@@ -57,7 +57,7 @@ was the context, 300,000 tokens and more, re-read on every step and written agai
    needs (its unit's open list, the next steps).
 
 **Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part B
-for `pros`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
+for `peds`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
 For ChatGPT, Codex or another agent, add `docs/boards/ANY_AGENT.md` to what it reads first (its section 5 has the prompt).
 **Starting a brief on Sam's computer** (#98): `node tools/boards/task.mjs T-NN` (`--dry-run` first to see the commands)
 fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for the agent (any agent);
@@ -65,6 +65,17 @@ fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints th
 prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
+
+**Peds Part B** (Part A done 2026-12-15). Start at `b-peds-0101` with `c-peds-0001` through `0006` in
+`src/boards/units/peds/blueprint.json`. Six cases of four, then 36 standalones. The plan lists eight standalone
+negatives. Read its scope notes, especially ABU-3 (partial), LA-5 (healthy schoolchildren, AAPD mepivacaine)
+and the limits on pulp therapy. Check every high-risk item twice.
+- Recheck the 92 reused facts with `node tools/boards/check-quotes.mjs` on a network that reaches the sources.
+  All 347 citations were unread here. Check current AAPD guidance, including the LA-5 table, and read the full
+  EN-84 and LA-75 passages before relying on the exceptions. Their saved excerpts are short.
+- No question on primary pulp medicament choice, relative pulp horn dimensions or athletic mouthguard design
+  until sourced. Only the general pulp anatomy, treatment definitions and clinical decisions in the records are covered.
+- Sam said Claude was working on pros Part B. Preserve that session’s handoff when merging.
 
 **Pros Part B** (Part A done 2026-12-15). Use `src/boards/units/pros/blueprint.json` and its plan notes. Start at
 `b-pros-0101` and `c-pros-0001`; 84 items, 42 in 9 cases. Two passes on items citing a high-risk record (24, listed by
@@ -229,7 +240,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (2026-12-12, 2026-12-13: 79 of 84, five to write again, its open list above). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Part A done** (2026-12-15), Part B pending. Remaining Part A choices are peds, oms, anat, physio, micro and gpath. Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (2026-12-12, 2026-12-13: 79 of 84, five to write again, its open list above). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Part A done** (2026-12-15), Part B in progress with Claude. **Peds Part A done** (2026-12-15), Part B next. Remaining Part A choices are oms, anat, physio, micro and gpath. Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
