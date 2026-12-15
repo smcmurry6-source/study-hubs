@@ -14,6 +14,10 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
 
 ## Before you work on it
 
+- **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear
+  for it to use and contribute"; Codex shipped ortho's part A and Chairside before that). Much of `docs/boards/` was written
+  for Claude Code. `docs/boards/ANY_AGENT.md` on the branch says what its Claude-specific steps mean for another agent. The
+  checking bar stays: code checks, fresh-context checkers that never saw the drafting, and Sam's spot check.
 - **How a boards session runs** (Sam, 2026-12-09, [decisions](../decisions.md)): default effort, one boards session at a time,
   a small main context with helper agents drafting and fixing, and the session merges its own PR into `claude/boards-hub`.
   The rules are in `docs/boards/NEXT.md` on the branch ("How a boards session runs"), now a short handoff; what each session

@@ -3,6 +3,9 @@
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
 
+**Not Claude?** (ChatGPT, Codex, Gemini...) Read `ANY_AGENT.md` (this folder) next: it says how the Claude-specific steps
+below (checker agents, helper agents, effort, usage windows, branch names) work in any agent. The quality bar is the same.
+
 ## Now: one launch with all 19 units and Chairside (2026-12-05)
 
 Sam, on the audit (`vault/tasks/2026-12-05-boards-audit.md` on `main`, which keeps the launch's twelve steps and ticks
@@ -12,7 +15,7 @@ them): **"merge, launch all at once. yes to all other recomendations"**, then **
 - The hub goes live **once**, when **all 19 units** have their notes and checked questions and cases (`BUILD_SPEC.md` 3.1's
   sizes, about 1,200) and **Chairside** works on T-12's daily plan, with T-14's exam blocks. Not one unit at a time.
   The estimate is counted in 5-hour usage windows since 2026-12-09 (`BUILD_SPEC.md` 8.3).
-- **Claude-only** (`PLAN_V2.md`'s note at the top): Claude drafts; a fresh-context Claude agent checks each batch of about 10
+- **The pipeline** (`PLAN_V2.md`'s note at the top; any agent since 2026-12-15, `ANY_AGENT.md`): the session drafts; a fresh-context checker agent that never saw the drafting checks each batch of about 10
   with `checker-prompt.md` (two passes on high-risk items; stage 4b, two fresh passes, on every changed item); code checks
   first; Sam spot-checks 10 items a unit. Give each agent its own scratch folder and forbid it everything else
   (Session 3's lesson).
@@ -55,8 +58,9 @@ was the context, 300,000 tokens and more, re-read on every step and written agai
 
 **Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part B
 for `pros`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
+For ChatGPT, Codex or another agent, add `docs/boards/ANY_AGENT.md` to what it reads first (its section 5 has the prompt).
 **Starting a brief on Sam's computer** (#98): `node tools/boards/task.mjs T-NN` (`--dry-run` first to see the commands)
-fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for a Claude Code session;
+fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for the agent (any agent);
 `--finish` runs the fast checks, pushes and opens the draft PR, for an agent that can't. A cloud session needs only the
 prompt (it pushes its own branch).
 
