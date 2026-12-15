@@ -26,6 +26,7 @@
   {"id":"prof","num":18,"label":"U18","title":"Behavioral science, communication, ethics and practice management","short":"Prof","group":"pp","status":"taught","who":"INBDE","from":"written from primary sources","added":"2026-12-11"},
   {"id":"pubh","num":19,"label":"U19","title":"Research, biostatistics, epidemiology and community oral health","short":"Pub health","group":"pp","status":"taught","who":"INBDE","from":"written from primary sources","added":"2026-12-11"},
   {"id":"oper","num":9,"label":"U9","title":"Operative dentistry, cariology and dental materials","short":"Operative","group":"ohm","status":"taught","who":"INBDE","from":"written from primary sources","added":"2026-12-12"},
+  {"id":"pros","num":10,"label":"U10","title":"Prosthodontics: fixed, removable and implants","short":"Prosthodontics","group":"ohm","status":"upcoming","who":"INBDE","from":"written from primary sources","added":"2026-12-15"},
   {"id":"ortho","num":11,"label":"U11","title":"Orthodontics, occlusion and TMD","short":"Ortho","group":"ohm","status":"upcoming","who":"INBDE","from":"written from primary sources","added":"2026-12-15"}
  ],
  "cases": [

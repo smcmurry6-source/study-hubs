@@ -4460,5 +4460,1123 @@
   "url": "https://www.nhs.uk/conditions/trigeminal-neuralgia/",
   "kind": "html",
   "date": "2023-01-27"
+ },
+ "acp-pdi-partial": {
+  "title": "Classification system for partial edentulism (ACP Prosthodontic Diagnostic Index), presentation",
+  "org": "American College of Prosthodontists",
+  "citation": "McGarry TJ, Nimmo A, Skiba JF, Smith CR, Koumjian JH, Ahlstrom RH, Arbree NS. Classification system for partial edentulism. J Prosthodont 2002;11(3):181-193 (ACP's slide version)",
+  "url": "https://www.prosthodontics.org/assets/1/7/ACP_PDI_Partial_Edentulism1.pdf",
+  "kind": "pdf",
+  "date": "2002-09"
+ },
+ "acp-pdi-complete": {
+  "title": "Classification system for complete edentulism (ACP Prosthodontic Diagnostic Index), presentation",
+  "org": "American College of Prosthodontists",
+  "citation": "McGarry TJ, Nimmo A, Skiba JF, Ahlstrom RH, Smith CR, Koumjian JH. Classification system for complete edentulism. J Prosthodont 1999;8(1):27-39 (ACP's slide version)",
+  "url": "https://www.prosthodontics.org/assets/1/7/ACP_PDI_Complete_Edentulism.pdf",
+  "kind": "pdf",
+  "date": "1999-03"
+ },
+ "gpt10-2023": {
+  "title": "The Glossary of Prosthodontic Terms 2023: Tenth Edition",
+  "org": "Academy of Prosthodontics",
+  "citation": "Layton DM, Morgano SM, et al. (eds). J Prosthet Dent 2023;130(4S1):e1-e126. doi:10.1016/j.prosdent.2023.03.003",
+  "url": "https://access.archive-ouverte.unige.ch/access/metadata/b0787207-aa2a-42ed-80d0-9c3c8bc57d9c/download",
+  "kind": "pdf",
+  "date": "2023-10"
+ },
+ "sda-rpd-2013": {
+  "title": "Reappraisal of the removable partial denture as a treatment option for the shortened dental arch",
+  "org": "Eur J Dent",
+  "citation": "Nassani MZ, Tarakji B, Baroudi K, Sakka S. Eur J Dent 2013;7(2):251-256",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4023187/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4023187/fullTextXML",
+  "kind": "xml",
+  "date": "2013-04"
+ },
+ "sda-cohort-2013": {
+  "title": "An observational cohort study on shortened dental arches: clinical course during a period of 27-35 years",
+  "org": "Clin Oral Investig",
+  "citation": "Gerritsen AE, Witter DJ, Bronkhorst EM, Creugers NH. Clin Oral Investig 2013;17(3):859-866",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3607715/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3607715/fullTextXML",
+  "kind": "xml",
+  "date": "2013-04"
+ },
+ "crr-korean-2014": {
+  "title": "Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population",
+  "org": "J Adv Prosthodont",
+  "citation": "Yun HJ, Jeong JS, Pang NS, Kwon IK, Jung BY. J Adv Prosthodont 2014;6(3):171-176",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4085240/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4085240/fullTextXML",
+  "kind": "xml",
+  "date": "2014-06"
+ },
+ "crr-2d3d-2017": {
+  "title": "Inconsistency in the crown-to-root ratios of single-rooted premolars measured by 2D and 3D examinations",
+  "org": "Sci Rep",
+  "citation": "Hong HH, Liu HL, Hong A, Chao P. Sci Rep 2017;7:16484",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5705702/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5705702/fullTextXML",
+  "kind": "xml",
+  "date": "2017-11"
+ },
+ "yi-crossarch-1995": {
+  "title": "Long-term follow-up of cross-arch fixed partial dentures in patients with advanced periodontal destruction: evaluation of the supporting tissues",
+  "org": "Acta Odontologica Scandinavica (Medical Journals Sweden, open archive)",
+  "citation": "Yi SW, Ericsson I, Carlsson GE, Wennstrom JL. Acta Odontol Scand 1995;53(4):242-248",
+  "url": "https://medicaljournalssweden.se/actaodontologica/article/download/39605/44800/97767",
+  "kind": "pdf",
+  "date": "1995"
+ },
+ "pier-fea-2023": {
+  "title": "Stress distribution in 5-unit fixed partial dentures with a pier abutment and rigid and nonrigid connectors with two different occlusal schemes: a three-dimensional finite element analysis",
+  "org": "Int J Dent",
+  "citation": "Ebadian B, Fathi A, Tabatabaei S. Int J Dent 2023;2023:3347197 (corrigendum 2025)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9908362/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9908362/fullTextXML",
+  "kind": "xml",
+  "date": "2023-01"
+ },
+ "fdp-36yr-2024": {
+  "title": "Survival and complication rates of tooth- and implant-supported restorations after an observation period up to 36 years",
+  "org": "Clin Oral Implants Res",
+  "citation": "Bischof F, et al. Clin Oral Implants Res 2024;35(12):1557-1566",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11629436/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11629436/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "acp-lab-position": {
+  "title": "Position statement: Dental Laboratory/Dentist Relationship",
+  "org": "American College of Prosthodontists",
+  "citation": "Driscoll CF, Holloway JA. ACP position statement, approved by the ACP Board June 13, 2015",
+  "url": "https://www.prosthodontics.org/about-acp/position-statement-dental-laboratory-and-dentist-relationship/",
+  "kind": "html",
+  "date": "2015-06-13"
+ },
+ "fl-466-021": {
+  "title": "Florida Statutes 466.021, Employment of unlicensed persons by dentist; penalty",
+  "org": "Florida Legislature",
+  "citation": "Fla. Stat. s. 466.021 (2024)",
+  "url": "https://www.flsenate.gov/Laws/Statutes/2024/0466.021",
+  "kind": "html",
+  "date": "2024"
+ },
+ "cfr-807-65": {
+  "title": "21 CFR 807.65, Exemptions for device establishments",
+  "org": "FDA (eCFR)",
+  "citation": "21 CFR 807.65",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-807/subpart-D/section-807.65",
+  "kind": "html",
+  "date": "2001-11-27"
+ },
+ "shade-review-2022": {
+  "title": "Shade selection in esthetic dentistry: a review",
+  "org": "Cureus",
+  "citation": "Alnusayri MO, Sghaireen MG, Mathew M, Alzarea B, Bandela V. Cureus 2022;14(3):e23331",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015060/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9015060/fullTextXML",
+  "kind": "xml",
+  "date": "2022-03"
+ },
+ "color-dent-2010": {
+  "title": "Color: implications in dentistry",
+  "org": "J Conserv Dent",
+  "citation": "Sikri VK. J Conserv Dent 2010;13(4):249-255",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3010031/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3010031/fullTextXML",
+  "kind": "xml",
+  "date": "2010"
+ },
+ "zls-margin-2024": {
+  "title": "SEM evaluation of the marginal gap of zirconia-reinforced lithium silicate full crowns and the effect of post crystallization: an in vitro study",
+  "org": "Dent J (Basel)",
+  "citation": "Shely A, Lugassy D, Anufriev M, Nissan J, Rauchwerger O, Ben-Izhack G. Dent J (Basel) 2024;12(3):61",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10969533/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10969533/fullTextXML",
+  "kind": "xml",
+  "date": "2024-03"
+ },
+ "ios-fullarch-sr-2024": {
+  "title": "Accuracy of full-arch intraoral scans versus conventional impression: a systematic review with a meta-analysis and a proposal to standardise the analysis of the accuracy",
+  "org": "J Clin Med",
+  "citation": "J Clin Med 2025;14(1):71",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11721843/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11721843/fullTextXML",
+  "kind": "xml",
+  "date": "2025-01"
+ },
+ "park-cr-2024": {
+  "title": "Centric relation (editorial)",
+  "org": "J Korean Assoc Oral Maxillofac Surg",
+  "citation": "Park H. Centric relation. J Korean Assoc Oral Maxillofac Surg 2024;50(4):175-176. doi:10.5125/jkaoms.2024.50.4.175",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11372233/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11372233/fullTextXML",
+  "kind": "xml",
+  "date": "2024-08-31"
+ },
+ "yuan-implant-occl-2013": {
+  "title": "Occlusion for implant-supported fixed dental prostheses in partially edentulous patients: a literature review and current concepts",
+  "org": "J Periodontal Implant Sci",
+  "citation": "Yuan JC, Sukotjo C. J Periodontal Implant Sci 2013;43(2):51-57. doi:10.5051/jpis.2013.43.2.51",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3651937/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3651937/fullTextXML",
+  "kind": "xml",
+  "date": "2013-04-30"
+ },
+ "graves-implant-occl-2016": {
+  "title": "The Role of Occlusion in the Dental Implant and Peri-implant Condition: A Review",
+  "org": "Open Dent J",
+  "citation": "Graves CV, Harrel SK, Rossmann JA, et al. Open Dent J 2016;10:594-601. doi:10.2174/1874210601610010594",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5123128/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5123128/fullTextXML",
+  "kind": "xml",
+  "date": "2016-11-16"
+ },
+ "sabir-cd-occl-2019": {
+  "title": "Maintaining occlusal stability by selecting the most appropriate occlusal scheme in complete removable prosthesis",
+  "org": "Jpn Dent Sci Rev",
+  "citation": "Sabir S, Regragui A, Merzouk N. Jpn Dent Sci Rev 2019;55(1):145-150. doi:10.1016/j.jdsr.2019.09.005",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6920189/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6920189/fullTextXML",
+  "kind": "xml",
+  "date": "2019-11-05"
+ },
+ "rangarajan-occl-concepts-2015": {
+  "title": "Concepts of occlusion in prosthodontics: A literature review, part I",
+  "org": "J Indian Prosthodont Soc",
+  "citation": "Rangarajan V, Gajapathi B, Yogesh PB, et al. J Indian Prosthodont Soc 2015;15(3):200. doi:10.4103/0972-4052.165172",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4762337/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4762337/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "prakash-facebow-sr-2020": {
+  "title": "Utility versus futility of facebow in the fabrication of complete dentures: A systematic review",
+  "org": "J Indian Prosthodont Soc",
+  "citation": "Prakash P, Singh K, Bahri R, Bhandari SK. J Indian Prosthodont Soc 2020;20(3):237. doi:10.4103/jips.jips_402_19",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7654196/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7654196/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "suman-facebow-sr-2021": {
+  "title": "Use of Facebow device in prosthodontics: A systematic review on randomized control trials",
+  "org": "J Indian Prosthodont Soc",
+  "citation": "Suman V, Sonnahalli NK, Chowdhary R. J Indian Prosthodont Soc 2021;21(1):11. doi:10.4103/jips.jips_197_20",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8061434/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8061434/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "kumar-spee-2012": {
+  "title": "Significance of curve of Spee: An orthodontic review",
+  "org": "J Pharm Bioallied Sci",
+  "citation": "Kumar KPS, Tamizharasi S. J Pharm Bioallied Sci 2012;4(Suppl 2):S323-S328. doi:10.4103/0975-7406.100287",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3467870/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3467870/fullTextXML",
+  "kind": "xml",
+  "date": "2012-08"
+ },
+ "sippy-guidance-2021": {
+  "title": "A study to evaluate the influence of condylar and incisal guidance in canine guided and group function occlusal schemes",
+  "org": "J Indian Prosthodont Soc",
+  "citation": "Sippy VR, Hegde C, Shetty G. J Indian Prosthodont Soc 2021;21(3):256. doi:10.4103/jips.jips_183_21",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425366/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8425366/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "shreshta-condylar-2012": {
+  "title": "A comparative study to measure the condylar guidance by the radiographic and clinical methods",
+  "org": "J Adv Prosthodont",
+  "citation": "Shreshta P, Jain V, Bhalla A, Pruthi G. J Adv Prosthodont 2012;4(3):153. doi:10.4047/jap.2012.4.3.153",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3439625/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3439625/fullTextXML",
+  "kind": "xml",
+  "date": "2012-08"
+ },
+ "bhawsar-hanau-2015": {
+  "title": "Evaluation of Hanau's formula in determination of lateral condylar guidance: A clinical research study",
+  "org": "J Indian Prosthodont Soc",
+  "citation": "Bhawsar SV, Marathe AS, Ansari SA. J Indian Prosthodont Soc 2015;15(4):326. doi:10.4103/0972-4052.161566",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4762349/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4762349/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "singh-condylar-2017": {
+  "title": "A comparative study to correlate between clinically and radiographically determined sagittal condylar guidance in participants with different skeletal relationships",
+  "org": "J Indian Prosthodont Soc",
+  "citation": "Singh S, Das S, Bhattacharyya J, et al. J Indian Prosthodont Soc 2017;17(2):175. doi:10.4103/jips.jips_290_16",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5450889/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5450889/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "kumari-lo-overdenture-2023": {
+  "title": "Clinical and Radiographic Evaluation of Marginal Bone Level (BL) in Two Implant-Retained Mandibular Overdenture With Lingualized Occlusion (LO): A Six-Year Clinical Trial",
+  "org": "Cureus",
+  "citation": "Kumari U, Kouser A, Shaik A, et al. Cureus 2023;15(8):e42810. doi:10.7759/cureus.42810",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10473267/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10473267/fullTextXML",
+  "kind": "xml",
+  "date": "2023-08"
+ },
+ "poljak-lo-bbo-2024": {
+  "title": "The Influence of Occlusion Type on Oral Health-Related Quality of Life in Patients with Complete Dentures: Lingualized vs. Bilaterally Balanced Occlusion",
+  "org": "J Pers Med",
+  "citation": "Poljak N, Kovacic I, Petricevic N, et al. J Pers Med 2024;14(9):921. doi:10.3390/jpm14090921",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11433608/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11433608/fullTextXML",
+  "kind": "xml",
+  "date": "2024-08"
+ },
+ "conv-angle-students-2022": {
+  "title": "Assessment of Convergence Angle of Tooth Preparations for Complete Crowns Among Dental Students: Typodont vs Simulator",
+  "org": "Int J Dent (Hindawi)",
+  "citation": "Amine M, et al. Int J Dent. 2022;2022:7615892.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9113901/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9113901/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "ferrule-mamoun-2014": {
+  "title": "On the ferrule effect and the biomechanical stability of teeth restored with cores, posts, and crowns",
+  "org": "Eur J Dent",
+  "citation": "Mamoun JS. Eur J Dent. 2014;8(2):281-286.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4054064/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4054064/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "fdp-myths-2021": {
+  "title": "Critical review about two myths in fixed dental prostheses: Full-Coverage vs. Resin-Bonded, non-Cantilever vs. Cantilever",
+  "org": "Jpn Dent Sci Rev",
+  "citation": "Mine A, Fujisawa M, Miura S, et al. Jpn Dent Sci Rev. 2021.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7946345/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7946345/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "rbfdp-anterior-2021": {
+  "title": "Survival Rates of Anterior-Region Resin-Bonded Fixed Dental Prostheses: An Integrative Review",
+  "org": "Eur J Dent",
+  "citation": "Eur J Dent. 2021.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8630935/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8630935/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "zirconia-fpd-review-2012": {
+  "title": "Clinical performance and failures of zirconia-based fixed partial dentures: a review literature",
+  "org": "J Adv Prosthodont",
+  "citation": "Triwatana P, Nagaviroj N, Tulapornchai C. J Adv Prosthodont. 2012;4(2):76-83.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3381206/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3381206/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "emax-survival-2019": {
+  "title": "IPS e.max for All-Ceramic Restorations: Clinical Survival and Success Rates of Full-Coverage Crowns and Fixed Partial Dentures",
+  "org": "Materials (Basel)",
+  "citation": "Materials (Basel). 2019.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6384731/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6384731/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "cadcam-fdp-sr-2021": {
+  "title": "Clinical Performance of CAD/CAM All-Ceramic Tooth-Supported Fixed Dental Prostheses: A Systematic Review and Meta-Analysis",
+  "org": "Materials (Basel)",
+  "citation": "Saravi B, et al. Materials (Basel). 2021;14(10):2672.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8161295/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8161295/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "biologic-width-2012": {
+  "title": "Biologic width and its importance in periodontal and restorative dentistry",
+  "org": "J Conserv Dent",
+  "citation": "Nugala B, Kumar BS, Sahitya S, Krishna PM. J Conserv Dent. 2012;15(1):12-17.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3284004/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3284004/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "pontic-survey-2018": {
+  "title": "Different pontic design for porcelain fused to metal fixed dental prosthesis: Contemporary guidelines and practice by general dental practitioners",
+  "org": "Eur J Dent",
+  "citation": "Eur J Dent. 2018.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6089067/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6089067/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "connector-zirconia-2020": {
+  "title": "Effect of connector size and design on the fracture resistance of monolithic zirconia fixed dental prosthesis",
+  "org": "J Dent Res Dent Clin Dent Prospects",
+  "citation": "Hafezeqoran A, et al. J Dent Res Dent Clin Dent Prospects. 2020;14(4):218-222.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7867680/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7867680/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "toc-zls-2019": {
+  "title": "Effect of total occlusal convergence on fit and fracture resistance of zirconia-reinforced lithium silicate crowns",
+  "org": "Clin Cosmet Investig Dent",
+  "citation": "Alammari MR, Abdelnabi MH, Swelem AA. Clin Cosmet Investig Dent. 2019;11:1-8.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6318710/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6318710/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "zirconia-crowns-bdj-2024": {
+  "title": "Emerging trends and clinical recommendations for zirconia ceramic crowns: a concise review",
+  "org": "Br Dent J",
+  "citation": "Br Dent J. 2024.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245382/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11245382/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "root-filled-restoration-iej-2022": {
+  "title": "Present status and future directions: The restoration of root filled teeth",
+  "org": "Int Endod J",
+  "citation": "Int Endod J. 2022.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9796050/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9796050/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "short-abutment-heliyon-2019": {
+  "title": "An auxiliary factor for increasing the retention of short abutments",
+  "org": "Heliyon",
+  "citation": "Heliyon. 2019.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6820267/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6820267/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "zr-fpd-sr-2026": {
+  "title": "Survival and Complication Rates of Tooth-Supported Veneered Zirconia Fixed Partial Dentures: A Systematic Review",
+  "org": "Int J Dent",
+  "citation": "Int J Dent. 2026.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13721897/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13721897/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "zr-prep-lab-2021": {
+  "title": "Assessment of Tooth Preparations Submitted to Dental Laboratories for Fabrication of Monolithic Zirconia Crowns",
+  "org": "Dent J (Basel)",
+  "citation": "Sadid-Zadeh R, et al. Dent J (Basel). 2021;9(10):112.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8534446/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8534446/fullTextXML",
+  "kind": "xml",
+  "date": "2021-09-27"
+ },
+ "tooth-removal-3d-2025": {
+  "title": "Quantitative analysis of substance removal during tooth preparation for full ceramic restorations using digitally generated preparations",
+  "org": "Clin Oral Investig",
+  "citation": "Clin Oral Investig. 2025.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12075330/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12075330/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "fdp-perio-review-2022": {
+  "title": "Fixed Prosthetic Restorations and Periodontal Health: A Narrative Review",
+  "org": "J Funct Biomater",
+  "citation": "J Funct Biomater. 2022.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8883934/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8883934/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "mc-prep-depth-2015": {
+  "title": "Evaluation of three different tooth preparation techniques for metal ceramic crowns by comparing preparation depths",
+  "org": "J Indian Prosthodont Soc",
+  "citation": "J Indian Prosthodont Soc. 2015.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4762304/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4762304/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "zr-span-length-2025": {
+  "title": "Influence of Pontic Length on the Structural Integrity of Zirconia Fixed Partial Dentures (FPDs)",
+  "org": "J Funct Biomater",
+  "citation": "J Funct Biomater. 2025.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12027926/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12027926/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "zr-connector-span-sr-2026": {
+  "title": "Connector Design and Pontic Span Length as Determinants of Mechanical Performance in Zirconia Fixed Dental Prostheses: A Systematic Review",
+  "org": "Dent J (Basel)",
+  "citation": "Chauca-Bajana L, et al. Dent J (Basel). 2026.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13511259/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13511259/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "ada-indirect-materials": {
+  "title": "Materials for Indirect Restorations (Oral Health Topics)",
+  "org": "American Dental Association",
+  "citation": "ADA Science & Research Institute, Oral Health Topics: Materials for Indirect Restorations. Last updated November 11, 2025.",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/materials-for-indirect-restorations",
+  "kind": "html",
+  "date": "2025-11-11"
+ },
+ "imp-storage-2007": {
+  "title": "Effect of storage period on the accuracy of elastomeric impressions",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "J Appl Oral Sci 2007 (Universidade de Sao Paulo)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4327466/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4327466/fullTextXML",
+  "kind": "xml",
+  "date": "2007"
+ },
+ "imp-elastomers-time-2020": {
+  "title": "Comparison and evaluation of linear dimensional accuracy of three elastomeric impression materials at different time intervals using vernier caliper: an in vitro study",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "J Int Soc Prev Community Dent 2020",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7791581/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7791581/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "alginate-storage-2021": {
+  "title": "Extended-pour and conventional alginates: effect of storage time on dimensional accuracy and maintenance of details",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Bitencourt SB, et al. Dental Press J Orthod 2021;26(3):e2119251",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8279116/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8279116/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "imp-hydrophilicity-2021": {
+  "title": "Evaluation of Elastomeric Impression Materials' Hydrophilicity: An in vitro Study",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Theocharidou A, et al. Acta Stomatol Croat 2021;55(3):256-263",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8514227/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8514227/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "pvs-latex-2011": {
+  "title": "Effects of sulfur-based hemostatic agents and gingival retraction cords handled with latex gloves on the polymerization of polyvinyl siloxane impression materials",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Machado CEP, Guedes CG. J Appl Oral Sci 2011;19(6). doi:10.1590/S1678-77572011000600014",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3973465/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3973465/fullTextXML",
+  "kind": "xml",
+  "date": "2011"
+ },
+ "retraction-review-2016": {
+  "title": "Gingival Retraction Methods for Fabrication of Fixed Partial Denture: Literature Review",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "J Dent Biomater 2016",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5608053/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5608053/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ },
+ "hemostatic-review-2014": {
+  "title": "A review on common chemical hemostatic agents in restorative dentistry",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Dent Res J (Isfahan) 2014",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163818/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4163818/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "displacement-survey-2023": {
+  "title": "Dentists' knowledge and preference regarding gingival displacement methods",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "BMC Oral Health 2023. doi:10.1186/s12903-023-03218-1",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10429067/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10429067/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "pbrn-crowns-2019": {
+  "title": "Clinical acceptance of single-unit crowns and its association with impression and tissue displacement techniques: Findings from the National Dental Practice-Based Research Network",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "J Prosthet Dent 2019 (NIH-funded National Dental PBRN; PMC author manuscript)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7124984/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7124984/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "putty-wash-2016": {
+  "title": "Accuracy of the One-Stage and Two-Stage Impression Techniques: A Comparative Analysis",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Int J Dent 2016",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5143723/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5143723/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ },
+ "impression-techniques-2023": {
+  "title": "Comparative Analysis of Three Different Impression Techniques for Impression Defects and Dimensional Accuracy Using a Digital Intraoral Scanner for Fixed Partial Dentures: An In Vivo Study",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Cureus 2023",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10234843/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10234843/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "plastic-trays-2020": {
+  "title": "Disposable plastic trays and their effect on polyether and vinyl polysiloxane impression accuracy: an in vitro study",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Clin Oral Investig 2020",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7878258/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7878258/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "ios-umbrella-2025": {
+  "title": "Accuracy and Clinical Performance of Intraoral Scanners Compared to Conventional and Extraoral Impressions: An Umbrella Review",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Cureus 2025",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12553488/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12553488/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "ios-crown-sr-2023": {
+  "title": "Accuracy of single-unit ceramic crown fabrication after digital versus conventional impressions: A systematic review and meta-analysis",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "J Indian Prosthodont Soc 2023",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10262093/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10262093/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "prov-mech-sr-2018": {
+  "title": "Mechanical properties of provisional dental materials: A systematic review and meta-analysis",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "PLoS One 2018",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5830998/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5830998/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "prov-heat-2015": {
+  "title": "Effect of Heat Treatment on the Physical Properties of Provisional Crowns during Polymerization: An in Vitro Study",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Mei ML, So SYC, Li H, Chu CH. Materials (Basel) 2015;8(4):1766-1777",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5507018/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5507018/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "prov-flex-2023": {
+  "title": "Comparative Evaluation of Flexural Strength of Four Different Types of Provisional Restoration Materials: An In Vitro Pilot Study",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Children (Basel) 2023",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9955427/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9955427/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "post-quality-2025": {
+  "title": "Radiographic Assessment of the Quality of Post and Core Restorations and the Effect of the Gap Between the Post and Remaining Gutta-Percha on Apical Status",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Clin Cosmet Investig Dent 2025",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11952063/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11952063/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "fiber-post-length-2023": {
+  "title": "Influence of the Fiber Post Length on the Fracture Strength of Endodontically Treated Teeth",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Medicina (Kaunas) 2023",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10608114/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10608114/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "post-length-2008": {
+  "title": "Evaluation of Different Post Lengths' Effect on Fracture Resistance of a Glass Fiber Post System",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Eur J Dent 2008",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2633150/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2633150/fullTextXML",
+  "kind": "xml",
+  "date": "2008"
+ },
+ "cement-excess-endo-2025": {
+  "title": "Excess cement and peri-implant disease: A cross-sectional clinical endoscopic study",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "J Periodontol 2025",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12447370/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12447370/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "implant-excess-cement-sr-2022": {
+  "title": "A Systematic Review of Cementation Techniques to Minimize Cement Excess in Cement-Retained Implant Restorations",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Reda R, et al. Methods Protoc 2022",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8788496/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8788496/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "cement-margin-2019": {
+  "title": "Influence of margin location and luting material on the amount of undetected cement excess on CAD/CAM implant abutments and cement-retained zirconia crowns: an in-vitro study",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "BMC Oral Health 2019",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6567410/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6567410/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "mc-firings-2018": {
+  "title": "The Effect of Multiple Firings on the Shear Bond Strength of Porcelain to a New Millable Alloy and a Conventional Casting Alloy",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Materials (Basel) 2018",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5951324/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5951324/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "mc-bonding-agents-2020": {
+  "title": "Effects of Bonding Agents on Metal-Ceramic Bond Strength of Co-Cr Alloys Fabricated by Selective Laser Melting",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Materials (Basel) 2020",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7579445/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7579445/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "mc-nicr-coc-2022": {
+  "title": "An In Vitro Study on the Shear Bond Strength of Feldspathic Porcelain to Nickel Chromium Alloy and Cobalt Chromium Alloy after Various Surface Treatments",
+  "org": "Peer-reviewed article (open access, PMC)",
+  "citation": "Int J Dent 2022",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9170503/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9170503/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "ada-dentures": {
+  "title": "Oral Health Topics: Dentures",
+  "org": "American Dental Association",
+  "citation": "American Dental Association. Oral Health Topics: Dentures. ada.org.",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/dentures",
+  "kind": "html",
+  "date": "2023"
+ },
+ "odj-rpd-periodontium-2015": {
+  "title": "Iatrogenic Damage to the Periodontium Caused by Removable Prosthodontic Treatment Procedures: An Overview",
+  "org": "The Open Dentistry Journal",
+  "citation": "Hussain KA, et al. Open Dent J. 2015;9(Suppl 1 M3):187-189. doi:10.2174/1874210601509010187",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4541304/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4541304/fullTextXML",
+  "kind": "xml",
+  "date": "2015-06-26"
+ },
+ "bmc-rest-seat-2026": {
+  "title": "Improvement of learner's preclinical skill in occlusal rest seat preparation using digital and conventional training",
+  "org": "BMC Oral Health",
+  "citation": "Nguyen PT, et al. BMC Oral Health. 2026;26:1044. doi:10.1186/s12903-026-08402-7",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270682/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13270682/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "jap-rpd-pop-2015": {
+  "title": "The path of placement of a removable partial denture: a microscope based approach to survey and design",
+  "org": "J Adv Prosthodont",
+  "citation": "Mamoun JS. J Adv Prosthodont. 2015;7(1):76-84. doi:10.4047/jap.2015.7.1.76",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341191/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4341191/fullTextXML",
+  "kind": "xml",
+  "date": "2015-02"
+ },
+ "bmc-rpd-support-bracing-2025": {
+  "title": "A case series on the basic concept and design of removable partial dentures: support and bracing considerations",
+  "org": "BMC Oral Health",
+  "citation": "Takebe J, et al. A case series on the basic concept and design of removable partial dentures: support and bracing considerations. BMC Oral Health. 2025;25:157. doi:10.1186/s12903-025-05553-x",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780901/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11780901/fullTextXML",
+  "kind": "xml",
+  "date": "2025-01-29"
+ },
+ "fdm-rpd-fea-2025": {
+  "title": "Biomechanical considerations in RPD design: application and perspective of finite element method in distal extension removable partial dentures",
+  "org": "Frontiers in Dental Medicine",
+  "citation": "Zhu, et al. Biomechanical considerations in RPD design: application and perspective of finite element method in distal extension removable partial dentures. Front Dent Med. 2025;6:1667504. doi:10.3389/fdmed.2025.1667504",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12531227/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12531227/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "mh-dentures-partial": {
+  "title": "MouthHealthy: Dentures, Partial",
+  "org": "American Dental Association (MouthHealthy)",
+  "citation": "American Dental Association. MouthHealthy: Dentures, Partial. mouthhealthy.org.",
+  "url": "https://www.mouthhealthy.org/all-topics-a-z/dentures-partial",
+  "kind": "html",
+  "date": "accessed 2026-12-13"
+ },
+ "jips-rpd-classi-2016": {
+  "title": "Mandibular Kennedy Class I partial denture management by broad stress distribution philosophy (radiographic assessment)",
+  "org": "J Indian Prosthodont Soc",
+  "citation": "Abd El-Khalik, et al. J Indian Prosthodont Soc. 2016;16(3):282-. doi:10.4103/0972-4052.179263",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5000563/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5000563/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ },
+ "ijd-mdi-rpd-2022": {
+  "title": "Effect of Number and Location on Stress Distribution of Mini Dental Implant-Assisted Mandibular Kennedy Class I Removable Partial Denture: Three-Dimensional Finite Element Analysis",
+  "org": "International Journal of Dentistry",
+  "citation": "Jia-mahasap W, et al. Int J Dent. 2022;2022:4825177. doi:10.1155/2022/4825177",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8976665/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8976665/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "bmc-cocr-clasp-2025": {
+  "title": "Comparison of retentive force and deformation of selective laser melting and conventional cobalt-chromium clasps of removable partial denture",
+  "org": "BMC Oral Health",
+  "citation": "Husseiny, et al. BMC Oral Health. 2025;26:361. doi:10.1186/s12903-025-07397-x",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12930709/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12930709/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "york-2009": {
+  "title": "Mandibular two implant-supported overdentures as the first choice standard of care for edentulous patients: the York Consensus Statement",
+  "org": "British Society for the Study of Prosthetic Dentistry (BSSPD)",
+  "citation": "Thomason JM, Feine J, Exley C, et al. Br Dent J. 2009;207(4):185-186. doi:10.1038/sj.bdj.2009.728",
+  "url": "https://www.nature.com/articles/sj.bdj.2009.728.pdf",
+  "kind": "pdf",
+  "date": "2009-08-22"
+ },
+ "mcgill-review-2011": {
+  "title": "Two implant overdenture: the first alternative treatment for patients with complete edentulous mandible",
+  "org": "PMC (open access)",
+  "citation": "Melescanu Imre M, Marin M, Preoteasa E, et al. J Med Life. 2011;4(2):207-209.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3124262/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3124262/fullTextXML",
+  "kind": "xml",
+  "date": "2011-05-15"
+ },
+ "ds-review-2023": {
+  "title": "Management of Chronic Atrophic Candidiasis (Denture Stomatitis): A Narrative Review",
+  "org": "PMC (open access)",
+  "citation": "Abuhajar E, Ali K, Zulfiqar G, et al. Int J Environ Res Public Health. 2023;20(4):3029. doi:10.3390/ijerph20043029",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9967389/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9967389/fullTextXML",
+  "kind": "xml",
+  "date": "2023-02-09"
+ },
+ "vd-review-2024": {
+  "title": "A Literature Review of Vertical Dimension in Prosthodontics Theory and Practice - Part 1: Theoretical Foundations",
+  "org": "PMC (open access)",
+  "citation": "Fayad MI, et al. Cureus. 2024;16(6):e61903. doi:10.7759/cureus.61903",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161034/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11161034/fullTextXML",
+  "kind": "xml",
+  "date": "2024-06"
+ },
+ "vd-review-2025": {
+  "title": "Vertical Dimension in Prosthodontics Theory and Practice (Part II): A Comprehensive Review of Vertical Dimension Determination in Prosthodontics From Classical Methods to Digital Innovation",
+  "org": "PMC (open access)",
+  "citation": "Fayad MI, et al. Cureus. 2025;17(10):e93987. doi:10.7759/cureus.93987",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12501398/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12501398/fullTextXML",
+  "kind": "xml",
+  "date": "2025-10"
+ },
+ "speech-review-2023": {
+  "title": "A Contemporary Review of Clinical Factors Involved in Speech: Perspectives from a Prosthodontist Point of View",
+  "org": "PMC (open access)",
+  "citation": "Budala DG, et al. Medicina (Kaunas). 2023;59(7):1322. doi:10.3390/medicina59071322",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10385982/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10385982/fullTextXML",
+  "kind": "xml",
+  "date": "2023-07-18"
+ },
+ "pps-retention-2014": {
+  "title": "A comparative study of retention of complete denture base with different types of posterior palatal seals: an in vivo study",
+  "org": "PMC (open access)",
+  "citation": "Chandu GS, et al. Clin Cosmet Investig Dent. 2014;6:95-100. doi:10.2147/CCIDE.S73446",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4251571/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4251571/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "buccal-shelf-2022": {
+  "title": "Evaluation of the potential denture covering area in buccal shelf with intraoral scanner",
+  "org": "PMC (open access)",
+  "citation": "Romalee W, et al. J Dent Sci. 2022;17(3):1335-1341. doi:10.1016/j.jds.2022.04.010",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9236950/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9236950/fullTextXML",
+  "kind": "xml",
+  "date": "2022-07"
+ },
+ "selective-pressure-2022": {
+  "title": "Microstrain Analysis of Selective Pressure Techniques for Mandibular Complete Denture Impression: An In Vivo Study",
+  "org": "PMC (open access)",
+  "citation": "Dadarwal A, et al. Cureus. 2022;14(3):e23673. doi:10.7759/cureus.23673",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9060722/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9060722/fullTextXML",
+  "kind": "xml",
+  "date": "2022-03"
+ },
+ "papilla-2016": {
+  "title": "Correlation between the size of the incisive papilla and the distance from the incisive papilla to the maxillary anterior teeth",
+  "org": "PMC (open access)",
+  "citation": "Shin SY, Kim TH. J Dent Sci. 2016;11(2):141-145. doi:10.1016/j.jds.2015.09.005",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6395143/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6395143/fullTextXML",
+  "kind": "xml",
+  "date": "2016-06"
+ },
+ "occlusal-plane-2014": {
+  "title": "Systematic assessment of the various controversies, difficulties, and current trends in the reestablishment of lost occlusal planes in edentulous patients",
+  "org": "PMC (open access)",
+  "citation": "Sahoo S, et al. Ann Med Health Sci Res. 2014;4(3):313-319. doi:10.4103/2141-9248.133450",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4071725/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4071725/fullTextXML",
+  "kind": "xml",
+  "date": "2014-05"
+ },
+ "edentulism-impact-2013": {
+  "title": "The impact of edentulism on oral and general health",
+  "org": "PMC (open access)",
+  "citation": "Emami E, de Souza RF, Kabawat M, Feine JS. Int J Dent. 2013;2013:498305. doi:10.1155/2013/498305",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3664508/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3664508/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "fda-denture-adhesives": {
+  "title": "Denture Adhesives",
+  "org": "US Food and Drug Administration",
+  "citation": "FDA, Medical Devices: Dental Devices, Denture Adhesives (content current as of 09/04/2018)",
+  "url": "https://www.fda.gov/medical-devices/dental-devices/denture-adhesives",
+  "kind": "html",
+  "date": "2018-09-04"
+ },
+ "iti-extraction-sockets-2004": {
+  "title": "Consensus statements and recommended clinical procedures regarding the placement of implants in extraction sockets",
+  "org": "International Team for Implantology (ITI), 3rd Consensus Conference",
+  "citation": "Hammerle CHF, Chen ST, Wilson TG Jr. Int J Oral Maxillofac Implants. 2004;19(Suppl):26-28.",
+  "url": "https://academy.iti.org/iti-academy-consensus/CC3_Group1_Haemmerle_et_al.pdf",
+  "kind": "pdf",
+  "date": "2004"
+ },
+ "cochrane-implant-loading-2013": {
+  "title": "Interventions for replacing missing teeth: different times for loading dental implants",
+  "org": "Cochrane",
+  "citation": "Esposito M, Grusovin MG, Maghaireh H, Worthington HV. Cochrane Database Syst Rev. 2013;(3):CD003878.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7156879/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7156879/fullTextXML",
+  "kind": "xml",
+  "date": "2013-03"
+ },
+ "implant-mesiodistal-2023": {
+  "title": "Suggested mesiodistal distance for multiple implant placement based on the natural tooth crown dimension with digital design",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Liu W, Zhu F, Samal A, Wang HL. Suggested mesiodistal distance for multiple implant placement based on the natural tooth crown dimension with digital design. Clin Implant Dent Relat Res. 2023;25(2). doi:10.1111/cid.13135",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10087941/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10087941/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "implant-screw-cement-sr-2019": {
+  "title": "A Systematic Review of Screw versus Cement-Retained Fixed Implant Supported Reconstructions",
+  "org": "Peer-reviewed systematic review (PMC)",
+  "citation": "Hamed MT, Abdullah Mously H, Khalid Alamoudi S, et al. A systematic review of screw versus cement-retained fixed implant supported reconstructions. Clin Cosmet Investig Dent. 2020;12:9-16. doi:10.2147/CCIDE.S231070",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6969698/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6969698/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "ian-safety-distance": {
+  "title": "Inferior alveolar nerve damage related to dental implant placement. A systematic review and meta-analysis",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Pena-Cardelles JF, Markovic J, Akhondi S, Pedrinaci I, Lanis A, Gallucci GO. Med Oral Patol Oral Cir Bucal. 2025. doi:10.4317/medoral.27125",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12221155/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12221155/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "juodzbalys-mental-foramen-2010": {
+  "title": "Anatomy of mandibular vital structures. Part II: mandibular incisive canal, mental foramen and associated neurovascular bundles in relation with dental implantology",
+  "org": "J Oral Maxillofac Res (PMC)",
+  "citation": "Juodzbalys G, Wang HL, Sabalys G. J Oral Maxillofac Res. 2010;1(1):e3.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3886037/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3886037/fullTextXML",
+  "kind": "xml",
+  "date": "2010"
+ },
+ "juodzbalys-bone-quality-2013": {
+  "title": "Clinical and radiological classification of the jawbone anatomy in endosseous dental implant treatment",
+  "org": "J Oral Maxillofac Res (PMC)",
+  "citation": "Juodzbalys G, Kubilius M. J Oral Maxillofac Res. 2013;4(2):e2.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3886111/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3886111/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "acp-implant-imaging": {
+  "title": "Diagnostic Imaging in the Treatment Planning, Surgical, and Prosthodontic Aspects of Implant Dentistry: Position Statement of the American College of Prosthodontists",
+  "org": "American College of Prosthodontists",
+  "citation": "American College of Prosthodontists position statement (page copyright 2019)",
+  "url": "https://www.prosthodontics.org/about-acp/position-statement-diagnostic-imaging-treatment-planning-surgical-prosthodontic-aspects-implant-dentistry/",
+  "kind": "html",
+  "date": "2019"
+ },
+ "iti-placement-loading-2018": {
+  "title": "ITI consensus statement: Implant placement and loading protocols (6th ITI Consensus Conference)",
+  "org": "International Team for Implantology (ITI)",
+  "citation": "Gallucci GO, Hamilton A, Zhou W, Buser D, Chen ST. Implant placement and loading protocols in partially edentulous patients. Clin Oral Implants Res. 2018;29(Suppl 16):106-134; ITI consensus database entry",
+  "url": "https://academy.iti.org/academy/consensus-database/consensus-statement/-/consensus/implant-placement-and-loading-protocols/1802",
+  "kind": "html",
+  "date": "2018"
+ },
+ "pjetursson-iti-2014": {
+  "title": "Improvements in implant dentistry over the last decade: comparison of survival and complication rates in older and newer publications",
+  "org": "ITI 5th Consensus Conference (systematic review)",
+  "citation": "Pjetursson BE, Asgeirsson AG, Zwahlen M, Sailer I. Int J Oral Maxillofac Implants. 2014;29(Suppl):308-324. doi:10.11607/jomi.2014suppl.g5.2",
+  "url": "https://academy.iti.org/iti-academy-consensus/CC5_Group5_2.pdf",
+  "kind": "pdf",
+  "date": "2014"
+ },
+ "implant-success-review-2013": {
+  "title": "Evaluation of implant success: a review of past and present concepts",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Karthik K, Sivakumar, Sivaraj, Thangaswamy V. J Pharm Bioallied Sci. 2013;5(Suppl 1):S117-S119.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3722692/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3722692/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "papilla-5mm-rule": {
+  "title": "A comparative evaluation of papillary reconstruction by modified Beagle's technique with the Beagle's surgical technique: a clinical and radiographic study",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Chaulkar PP, Mali RS, Mali AM. J Indian Soc Periodontol. 2017;21(3):218-223.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5803878/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5803878/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "buccal-bone-cbct-2018": {
+  "title": "Thickness of the buccal bone wall and root angulation in the maxilla and mandible: an approach to cone beam computed tomography",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Lopez-Jarana P, Diaz-Castro CM, Falcao A, et al. BMC Oral Health. 2018;18:194.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6249849/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6249849/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "sinus-augmentation-review-2023": {
+  "title": "Maxillary sinus floor augmentation: a review of current evidence on anatomical factors and a decision tree",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Lyu M, Xu D, Zhang X, Yuan Q. Int J Oral Sci. 2023;15:41.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10504247/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10504247/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "platform-switching-sr-2015": {
+  "title": "Impact of platform switching on marginal peri-implant bone-level changes. A systematic review and meta-analysis",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Strietzel FP, Neumann K, Hertel M. Clin Oral Implants Res. 2015;26(3):342-358.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4340042/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4340042/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "implant-connections-review-2020": {
+  "title": "Review of the mechanical behavior of different implant-abutment connections",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Vinhas AS, Aroso C, Salazar F, et al. Int J Environ Res Public Health. 2020;17(22):8685.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7700386/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7700386/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "screw-preload-sr-2017": {
+  "title": "Preload loss of abutment screws after dynamic fatigue in single implant-supported restorations. A systematic review",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Pardal-Pelaez B, Montero J. J Clin Exp Dent. 2017;9(11):e1355-e1361.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5741850/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5741850/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "passive-fit-review-2014": {
+  "title": "Passive fit in screw retained multi-unit implant prosthesis understanding and achieving: a review of the literature",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Buzayan MM, Yunus NB. J Indian Prosthodont Soc. 2014;14(1):16-23.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3935037/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3935037/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "osseointegration-review-2022": {
+  "title": "Contemporary concepts in osseointegration of dental implants: a review",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Pandey C, Rokaya D, Bhattarai BP. Biomed Res Int. 2022;2022:6170452.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9213185/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9213185/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "smoking-implants-sr-2021": {
+  "title": "Smoking and dental implants: a systematic review and meta-analysis",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Mustapha AD, Salame Z, Chrcanovic BR. Medicina (Kaunas). 2021;58(1):39.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8780868/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8780868/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "implant-risk-factors-ma-2013": {
+  "title": "Smoking, radiotherapy, diabetes and osteoporosis as risk factors for dental implant failure: a meta-analysis",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Chen H, Liu N, Xu X, Qu X, Lu E. PLoS One. 2013;8(8):e71955.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3733795/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3733795/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "perio-history-implants-sr-2016": {
+  "title": "Risk factors for peri-implantitis: effect of history of periodontal disease and smoking habits. A systematic review and meta-analysis",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Stacchi C, Berton F, Perinetti G, et al. J Oral Maxillofac Res. 2016;7(3):e3.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5100643/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5100643/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ },
+ "overdenture-attachments-review-2021": {
+  "title": "Biomechanical aspects of various attachments for implant overdentures: a review",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Mirchandani B, Zhou T, Heboyan A, et al. Polymers (Basel). 2021;13(19):3248.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8512762/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8512762/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "guided-surgery-ma-2024": {
+  "title": "Accuracy of implant placement with computer-aided static, dynamic, and robot-assisted surgery: a systematic review and meta-analysis of clinical trials",
+  "org": "Peer-reviewed article (PMC)",
+  "citation": "Khaohoen A, Powcharoen W, Sornsuwan T, et al. BMC Oral Health. 2024;24:359.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10956322/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10956322/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
  }
 }

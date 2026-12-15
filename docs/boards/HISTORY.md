@@ -3,6 +3,20 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-15 (T-21 part A, pros):** pros is in `config.UNITS` as `preview` (U10, before ortho), with
+`src/boards/units/pros/`: `unit.js`, Core notes and Deep dive in eight sections (`pros-planning`, `-occlusion`, `-fixed-prep`,
+`-fixed-clinical`, `-rpd`, `-complete`, `-implants`, `-lab`; Core 3,128 words, Deep 5,688) and `blueprint.json`:
+84 items, 42 in 9 cases (5/5/5/5/5/5/4/4/4), 55 concepts, 13 hy, cog 8/53/23 (level 3 27%, level 1 10%), 8 negatives.
+New facts `src/boards/facts/pros.json`: 184 records (PDX, LAB, OCC, TPR, FXP, IMR, PRV, PCR, ALY, RPD, CDN, IMP; 171
+verified, 13 partial, 24 high risk; 795 cites, 0 missing) and 126 source keys, the Glossary of Prosthodontic Terms (GPT-10,
+2023, from the Geneva open archive) the most cited. Seven drafters (`verify/pros-notes-draft/brief-facts.md`, their notes in
+`wip/`); three repeats dropped at the merge (FXP-4, IMP-21, CDN-14). Two fresh checkers read the 24 high-risk records
+(`verify/pros-facts/`): 3 pass, 21 fixed (claims beyond their quotes: survival figures credited to reviews that came from
+one cohort, Florida's lab law read as national, implant risk ranked, general nerve-injury recovery applied to implants).
+Four helpers wrote the notes; a fresh reviewer read both levels against the corrected records (33 problems, 5 high, all
+fixed: `verify/pros-notes-draft/review.md`). The blueprint's one item that ranked implant risk factors was reworded. The
+session stopped twice on usage limits (the 5-hour one, then the weekly one) and resumed after each.
+
 **2026-12-15, T-21 Part A, ortho.** Sam asked Codex to take the next unit while Claude worked on pros.
 Nine sections cover growth and occlusion through orofacial pain. All 185 citations for 90 facts matched 15 sources.
 A fresh reader passed both high-risk records (TMD-10 and OFP-3). The two loose matches in OTM-3 and OTM-9 are
