@@ -53,14 +53,25 @@ was the context, 300,000 tokens and more, re-read on every step and written agai
 6. **Write back briefly:** one entry at the top of `HISTORY.md` for what the session did; here, only what the next session
    needs (its unit's open list, the next steps).
 
-**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: after checking the open PRs and the current handoff for pros (already in progress): "Do T-21 part B
-for `ortho`, as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
+**Starting the next session,** from a phone or another session, at default effort, on `claude/boards-hub`: "Do T-21 part B
+for `pros` (or `ortho`), as `docs/boards/NEXT.md` says. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/tasks/T-21.md` first."
 **Starting a brief on Sam's computer** (#98): `node tools/boards/task.mjs T-NN` (`--dry-run` first to see the commands)
 fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints the prompt for a Claude Code session;
 `--finish` runs the fast checks, pushes and opens the draft PR, for an agent that can't. A cloud session needs only the
 prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
+
+**Pros Part B** (Part A done 2026-12-15). Use `src/boards/units/pros/blueprint.json` and its plan notes. Start at
+`b-pros-0101` and `c-pros-0001`; 84 items, 42 in 9 cases. Two passes on items citing a high-risk record (24, listed by
+`node -e` on `risk`). Keep within the partial records' conditions (13; e.g. RPD-15 "about 8 mm" with the lingual plate as the
+alternative, CDN-20 no annual recall and night removal from the stomatitis review, not the ACP, IMP-11, OCC-19, FXP-6);
+never rank implant risk factors (IMP-17); key 2 mm to the canal only as the traditional standard (IMP-9). Fact gaps, so
+nothing is keyed on them: Applegate's individual rules (RPD-2 partial), causes of each denture complaint, try-in order and
+remake criteria, clasp undercut depths by alloy, lithium disilicate connector areas, posterior metal-ceramic and gold
+reduction depths, implant-protected occlusion specifics, ISQ or torque thresholds, 10-year implant survival. Sources a
+cloud session couldn't read: Felton 2011 (ACP denture care), McGill 2002, Albrektsson 1986, Tarnow 1992 (cited through
+later papers).
 
 **Ortho Part B** (Part A done 2026-12-15). Use `src/boards/units/ortho/blueprint.json` and its plan notes.
 Start at `b-ortho-0101`. The 48 include 19 in five cases. Run two passes on items citing TMD-10 or OFP-3.
@@ -215,7 +226,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (2026-12-12, 2026-12-13: 79 of 84, five to write again, its open list above). **Ortho Part A done** (2026-12-15), Part B pending. Claude is working on pros. Remaining Part A choices are peds, oms, anat, physio, micro and gpath. Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (2026-12-12, 2026-12-13: 79 of 84, five to write again, its open list above). **Ortho Part A done** (2026-12-15), Part B pending. **Pros Part A done** (2026-12-15), Part B pending. Remaining Part A choices are peds, oms, anat, physio, micro and gpath. Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
