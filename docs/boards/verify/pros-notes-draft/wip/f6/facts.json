@@ -104,7 +104,7 @@
    ],
    "see": [
     "CDN-2",
-    "CDN-16"
+    "CDN-15"
    ],
    "units": [
     "pros",
@@ -180,8 +180,7 @@
     }
    ],
    "see": [
-    "CDN-4",
-    "CDN-20"
+    "CDN-4"
    ],
    "units": [
     "pros"
@@ -194,7 +193,7 @@
    "status": "verified",
    "risk": "low",
    "claim": "The retromolar pad is non-keratinized, freely movable mucosa over loose glandular connective tissue, posterior to the retromolar papilla; it differs from the pear-shaped pad, which is the attached keratinized scar tissue at the distal end of the ridge crest left by extraction of the last molar. The retromolar pad bounds the buccal shelf posteriorly and is a landmark for the height of the mandibular occlusal plane.",
-   "conditions": "GPT-2023 definitions; occlusal-plane height relative to the pad is in CDN-17.",
+   "conditions": "GPT-2023 definitions; occlusal-plane height relative to the pad is in CDN-16.",
    "cites": [
     {
      "src": "gpt-2023",
@@ -430,8 +429,9 @@
    ],
    "see": [
     "CDN-10",
+    "CDN-15",
     "CDN-16",
-    "CDN-20"
+    "CDN-18"
    ],
    "units": [
     "pros"
@@ -508,7 +508,7 @@
    "see": [
     "CDN-9",
     "CDN-12",
-    "CDN-24"
+    "CDN-22"
    ],
    "units": [
     "pros"

@@ -29,7 +29,7 @@
  "fdp-myths-2021": {
   "title": "Critical review about two myths in fixed dental prostheses: Full-Coverage vs. Resin-Bonded, non-Cantilever vs. Cantilever",
   "org": "Jpn Dent Sci Rev",
-  "citation": "Jpn Dent Sci Rev. 2021.",
+  "citation": "Mine A, Fujisawa M, Miura S, et al. Jpn Dent Sci Rev. 2021.",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7946345/",
   "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7946345/fullTextXML",
   "kind": "xml",
@@ -79,15 +79,6 @@
   "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3284004/fullTextXML",
   "kind": "xml",
   "date": "2012"
- },
- "cl-vs-dme-2021": {
-  "title": "Treatment Prognosis of Restored Teeth with Crown Lengthening vs. Deep Margin Elevation: A Systematic Review",
-  "org": "Materials (Basel)",
-  "citation": "Materials (Basel). 2021.",
-  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8587366/",
-  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8587366/fullTextXML",
-  "kind": "xml",
-  "date": "2021"
  },
  "pontic-survey-2018": {
   "title": "Different pontic design for porcelain fused to metal fixed dental prosthesis: Contemporary guidelines and practice by general dental practitioners",
@@ -152,13 +143,58 @@
   "kind": "xml",
   "date": "2026"
  },
- "ld-review-2016": {
-  "title": "\"Digitally Oriented Materials\": Focus on Lithium Disilicate Ceramics",
-  "org": "Int J Dent",
-  "citation": "Int J Dent. 2016.",
-  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5007340/",
-  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5007340/fullTextXML",
+ "zr-prep-lab-2021": {
+  "title": "Assessment of Tooth Preparations Submitted to Dental Laboratories for Fabrication of Monolithic Zirconia Crowns",
+  "org": "Dent J (Basel)",
+  "citation": "Sadid-Zadeh R, et al. Dent J (Basel). 2021;9(10):112.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8534446/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8534446/fullTextXML",
   "kind": "xml",
-  "date": "2016"
+  "date": "2021-09-27"
+ },
+ "tooth-removal-3d-2025": {
+  "title": "Quantitative analysis of substance removal during tooth preparation for full ceramic restorations using digitally generated preparations",
+  "org": "Clin Oral Investig",
+  "citation": "Clin Oral Investig. 2025.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12075330/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12075330/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "fdp-perio-review-2022": {
+  "title": "Fixed Prosthetic Restorations and Periodontal Health: A Narrative Review",
+  "org": "J Funct Biomater",
+  "citation": "J Funct Biomater. 2022.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8883934/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8883934/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "mc-prep-depth-2015": {
+  "title": "Evaluation of three different tooth preparation techniques for metal ceramic crowns by comparing preparation depths",
+  "org": "J Indian Prosthodont Soc",
+  "citation": "J Indian Prosthodont Soc. 2015.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4762304/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4762304/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "zr-span-length-2025": {
+  "title": "Influence of Pontic Length on the Structural Integrity of Zirconia Fixed Partial Dentures (FPDs)",
+  "org": "J Funct Biomater",
+  "citation": "J Funct Biomater. 2025.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12027926/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12027926/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "zr-connector-span-sr-2026": {
+  "title": "Connector Design and Pontic Span Length as Determinants of Mechanical Performance in Zirconia Fixed Dental Prostheses: A Systematic Review",
+  "org": "Dent J (Basel)",
+  "citation": "Chauca-Bajana L, et al. Dent J (Basel). 2026.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13511259/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13511259/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
  }
 }

@@ -1,1 +1,1089 @@
-{"unit": "pros", "facts": []}
+{
+ "unit": "pros",
+ "facts": [
+  {
+   "id": "TPR-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Retention form is the feature of a tooth preparation that resists dislodgment of a crown vertically, along the path of placement; resistance form is the set of features that keep the restoration stable against dislodgment along any axis other than the path of placement (e.g., tipping under lateral or oblique forces).",
+   "conditions": "GPT-10 (2023) definitions. 'Lateral or oblique forces' is our gloss of 'an axis other than the path of placement'.",
+   "cites": [
+    {
+     "src": "gpt-10-2023",
+     "loc": "retention form",
+     "quote": "the feature of a tooth preparation that resists dislodgment of a crown in a vertical direction or along the path of placement"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "resistance form",
+     "quote": "the features of a tooth preparation that enhance the stability of a restoration and resists dislodgment along an axis other than the path of placement"
+    }
+   ],
+   "see": [
+    "TPR-4",
+    "TPR-6"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "crown-preparation-principles",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Preserving tooth structure is a reason to choose the least extensive preparation that works: full-crown preparations remove far more tooth than partial coverage. By weight, metal-ceramic and ceramic full-crown preparations removed about 67.5-75.6% of the crown versus 35.5-46.7% for partial-crown designs (Edelhoff and Sorensen, as cited); in a 3D model of a maxillary first molar, a lithium disilicate full crown removed 55.3% versus 27.3% for a partial crown and 16.9% for an occlusal onlay. A full-coverage FPD retainer is thought to remove around 70% of the abutment's tooth structure, which is why resin-bonded retainers are called more conservative.",
+   "conditions": "Percentages depend on method (weight vs volume, extracted vs digital teeth): another gravimetric study found only 28.33% for an all-ceramic molar crown. Key 'full crown removes much more than partial coverage', not an exact percentage.",
+   "cites": [
+    {
+     "src": "tooth-removal-3d-2025",
+     "loc": "Discussion",
+     "quote": "Edelhoff and Sorensen reported that full-crown preparations, such as metal-ceramic and ceramic crowns, involve significant tooth substance removal in weight percentages (67.5 to 75.6%), while partial-crown designs require less (35.5 to 46.7%)"
+    },
+    {
+     "src": "tooth-removal-3d-2025",
+     "loc": "Discussion",
+     "quote": "when preparing lithium disilicate restorations with adhesive cementation, full crowns required 55.3% tooth substance removal, whereas partial crowns showed 27.3% and occlusal onlays only 16.9%"
+    },
+    {
+     "src": "tooth-removal-3d-2025",
+     "loc": "Discussion",
+     "quote": "Al-Fouzan et al. used gravimetric analysis on extracted teeth and found 28.33% substance loss for an all-ceramic crown on a maxillary first molar"
+    },
+    {
+     "src": "fdp-myths-2021",
+     "loc": "Introduction",
+     "quote": "around 70% of the retainer tooth structure is thought to be removed in the preparation stage to receive a full-coverage retainer"
+    }
+   ],
+   "see": [
+    "FXP-8"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "crown-preparation-principles",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Terminology: the convergence angle (total occlusal convergence, TOC) is the angle between two opposing axial walls of a preparation; taper is the angle between one axial wall and the path of placement. So a preparation with 3 degrees of taper on each of two opposing walls has a 6-degree convergence angle.",
+   "conditions": "GPT-10 (2023) editorial note on usage. The 3-degrees-per-wall to 6-degrees arithmetic is stated by the TOC paper (Shillingburg's burs give about 3 degrees per wall).",
+   "data": {
+    "formula": "TOC = taper(wall 1) + taper(wall 2)",
+    "example": {
+     "taper_each_wall_deg": 3,
+     "toc_deg": 6
+    }
+   },
+   "cites": [
+    {
+     "src": "gpt-10-2023",
+     "loc": "convergence angle",
+     "quote": "the term total occlusal convergence applies to the angle formed between two opposing axial walls; the term taper applies to the angle formed between an axial wall and the path of placement"
+    },
+    {
+     "src": "conv-angle-students-2022",
+     "loc": "Discussion",
+     "quote": "The optimal convergence angle for maximum retention is approximately 6°, meaning that the axial walls of the restoration are angled at 3° relative to the long axis of the tooth."
+    }
+   ],
+   "see": [
+    "TPR-4"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "preparation-taper",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Retention falls as the convergence angle rises (an inverse relationship): the more parallel the opposing walls, the greater the retention. Textbooks recommend about 6 degrees TOC as the theoretical optimum, but it is hard to achieve, so a range of about 6-16 degrees is accepted as clinically achievable with sufficient retention; under about 6 degrees risks undercuts and seating problems, and over about 16 degrees compromises retention.",
+   "conditions": "Single educational study (Int J Dent 2022) summarizing Weed et al. and prosthodontic manuals. Other sources give different 'acceptable' ranges (10-20 degrees: TPR-5); name the source when a stem keys a number.",
+   "stem_names": [
+    "Weed",
+    "6-16 degrees"
+   ],
+   "cites": [
+    {
+     "src": "conv-angle-students-2022",
+     "loc": "Discussion",
+     "quote": "For Jørgensen, there is an inverse relationship between convergence angle and retention"
+    },
+    {
+     "src": "conv-angle-students-2022",
+     "loc": "Introduction",
+     "quote": "Theoretically, the more parallel the tooth preparation opposing walls are, the greater is the retention."
+    },
+    {
+     "src": "conv-angle-students-2022",
+     "loc": "Introduction",
+     "quote": "A draft value of 6° was recommended initially, but a range extending up to 16° has been accepted according to Weed et al."
+    },
+    {
+     "src": "conv-angle-students-2022",
+     "loc": "Discussion",
+     "quote": "When this convergence is less than 6°, there is an undercut, which leads to an insertion problem, or on the contrary, compromised retention when this angle is greater than 16°."
+    }
+   ],
+   "see": [
+    "TPR-3",
+    "TPR-5"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "preparation-taper",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Recommended versus clinically achieved convergence: Goodacre recommended a TOC of 10-20 degrees, a systematic review (Tiu) found 10-20 degrees achievable, and another review (Contrepois) found 10-22 degrees acceptable; preparations actually made by practitioners often exceed 20 degrees (89% of crown preparations sent to US laboratories for monolithic zirconia had a TOC over 20 degrees). In vitro, raising TOC from 12 to 20 degrees did not worsen the fit of CAD/CAM zirconia-reinforced lithium silicate crowns.",
+   "conditions": "Numbers are per author and differ from the 6-degree teaching ideal (TPR-4); stems should name the source. The 89% figure is from one sample of laboratory casts (Dent J 2021). The 12 vs 20 degree result is one in vitro study.",
+   "stem_names": [
+    "Goodacre",
+    "Tiu"
+   ],
+   "cites": [
+    {
+     "src": "toc-zls-2019",
+     "loc": "Discussion",
+     "quote": "Tiu et al, 33 in a systematic review, reported that the achievable TOC ranges between 10° and 20°."
+    },
+    {
+     "src": "toc-zls-2019",
+     "loc": "Discussion",
+     "quote": "Contrepois et al, 13 in a systematic review, reported that a TOC between 10° and 22° seems acceptable, and Goo-dacre 29 was slightly more conservative and recommended a TOC between 10° and 20°."
+    },
+    {
+     "src": "zr-prep-lab-2021",
+     "loc": "Discussion",
+     "quote": "In this study, 70% of teeth preparations had the minimum recommended occluso-cervical dimension, and 89% of preparations had a TOC of more than 20 degrees."
+    },
+    {
+     "src": "toc-zls-2019",
+     "loc": "Conclusion",
+     "quote": "The increase in TOC from 12° and 20° did not affect the marginal and internal adaptation of ZLS crowns."
+    }
+   ],
+   "see": [
+    "TPR-4",
+    "TPR-6"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "preparation-taper",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Preparation height: a minimum occlusocervical dimension of 3 mm for premolars and incisors and 4 mm for molars, with a TOC of 10-20 degrees, is recommended for retention and resistance. Auxiliary retentive features are indicated for short preparations (under 3 mm anterior, under 4 mm on molars), preparations converging more than 20 degrees, a length-to-diameter ratio of 0.4 or less, and molars prepared as bridge abutments.",
+   "conditions": "Recommendation attributed to Goodacre (ref 7 in the Dent J paper). In that laboratory sample, 77% of first molars and 91% of second molars were under 4 mm. The Heliyon paper says 'length' and 'conversion' for height and convergence.",
+   "data": {
+    "min_oc_mm": {
+     "incisors": 3,
+     "premolars": 3,
+     "molars": 4
+    },
+    "toc_deg": [
+     10,
+     20
+    ],
+    "length_to_diameter_max_for_aux": 0.4
+   },
+   "cites": [
+    {
+     "src": "zr-prep-lab-2021",
+     "loc": "Introduction",
+     "quote": "a TOC range between 10 and 20 degrees with no undercut on the axial wall along with a minimum occluso-cervical dimension of 4 mm for molars and 3 mm for premolars and incisors is recommended"
+    },
+    {
+     "src": "short-abutment-heliyon-2019",
+     "loc": "Introduction",
+     "quote": "Auxiliary retentive methods are used for molars prepared as abutment for bridges, abutments with more than 20 o conversion, teeth less than 3 mm in length to anterior teeth and 4 mm in length to molars, or length-to-diameter ratio of ≤0.4"
+    }
+   ],
+   "see": [
+    "TPR-5",
+    "TPR-7"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "preparation-height",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Auxiliary features (grooves, boxes) are used to improve retention and resistance of short preparations, but they do not rescue an over-tapered preparation: adding setting grooves or boxes to preparations with 20 degrees or more of convergence gave no statistically significant gain in retention. In vitro, conventional setting grooves on a short (3.5 mm, 12-degree) molar die barely changed retention (461 vs 458 N for the control).",
+   "conditions": "In vitro data on copper dies with zinc phosphate cement (Heliyon 2019); the 20-degree finding is cited from earlier studies. Crown lengthening (TPR-16) is the other way to gain height.",
+   "cites": [
+    {
+     "src": "short-abutment-heliyon-2019",
+     "loc": "Introduction",
+     "quote": "Researchers showed that there was no statistical difference in retention when setting grooves or boxes were added to preparations with 20 o or more of conversion"
+    },
+    {
+     "src": "short-abutment-heliyon-2019",
+     "loc": "Abstract",
+     "quote": "The mean retentive values in Newton were as follows: the control group, 457.80; the setting grooves group, 461.07"
+    }
+   ],
+   "see": [
+    "TPR-6"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "preparation-height",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-8",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Monolithic zirconia needs the least reduction of the all-ceramic crowns because of its high flexural strength (900-1600 MPa): manufacturers recommend 0.6 mm or more of reduction for posterior monolithic zirconia crowns, and 0.5 mm thick zirconia has withstood occlusal forces in studies. A BDJ concise review (2024) recommends a more conservative clinical target of at least 1.5 mm incisal/occlusal and 1.0 mm axial reduction at the margin with a 4-6 degree taper, increasing axial reduction to 1.5 mm when esthetics matter most.",
+   "conditions": "Sources disagree on the number (manufacturer minimum vs review recommendation): stems must name which. Layered (veneered) zirconia needs more room; not covered here. Ceramic classes and strengths themselves: oper IND-4, IND-5.",
+   "stem_names": [
+    "manufacturer",
+    "BDJ review"
+   ],
+   "cites": [
+    {
+     "src": "zr-prep-lab-2021",
+     "loc": "Introduction",
+     "quote": "manufacturers recommend tooth reduction of 0.6 mm or more for posterior monolithic zirconia crowns"
+    },
+    {
+     "src": "zr-prep-lab-2021",
+     "loc": "Introduction",
+     "quote": "An additional study confirmed that monolithic zirconia crowns with a 0.5 mm thickness withstand occlusal forces"
+    },
+    {
+     "src": "zirconia-crowns-bdj-2024",
+     "loc": "Tooth preparation",
+     "quote": "The preparation of teeth should involve a reduction of at least 1.5 mm incisal/occlusal and 1.0 mm axial on the margin with a 4-6-degree taper. In cases where aesthetics is of utmost importance, the axial reduction may be increased to 1.5 mm"
+    }
+   ],
+   "see": [
+    "TPR-9",
+    "TPR-10"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "reduction-depths",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-9",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Monolithic lithium disilicate crowns need more reduction than monolithic zirconia: the suggested reduction ranges from 1.5 to 2 mm. Monolithic zirconia at 0.5-0.6 mm thickness has shown fracture loads comparable to or higher than lithium disilicate at 1.5-2 mm.",
+   "conditions": "From the introduction of a laboratory survey paper (Dent J 2021) citing manufacturer and in vitro sources. Axial/margin depth for lithium disilicate is not given in our sources (gap). Lithium disilicate itself: oper IND-3.",
+   "cites": [
+    {
+     "src": "zr-prep-lab-2021",
+     "loc": "Introduction",
+     "quote": "The suggested amount of reduction when using monolithic lithium disilicate crowns ranges from 1.5 mm to 2 mm"
+    },
+    {
+     "src": "zr-prep-lab-2021",
+     "loc": "Introduction",
+     "quote": "A recent study showed that monolithic zirconia crowns with 0.6 mm thickness had a fracture load comparable to monolithic lithium disilicate restorations with 1.5 mm and 2 mm thickness"
+    }
+   ],
+   "see": [
+    "TPR-8"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "reduction-depths",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Metal-ceramic anterior crown preparation: a minimum labial reduction of about 1.5 mm is typically required for optimal appearance (room for metal plus porcelain), and about 2 mm incisal reduction is recommended. The labial finish line is a shoulder (esthetics and marginal stability during porcelain firing), while a chamfer is used palatally/lingually where the margin is metal only, preserving tooth structure.",
+   "conditions": "From the introduction and methods of a clinical comparison of preparation techniques (J Indian Prosthodont Soc 2015). Posterior metal-ceramic and all-metal (cast gold) reduction depths are not in our sources (gap).",
+   "cites": [
+    {
+     "src": "mc-prep-depth-2015",
+     "loc": "Discussion",
+     "quote": "A minimum reduction of 1.5 mm typically is required for optimal appearance."
+    },
+    {
+     "src": "mc-prep-depth-2015",
+     "loc": "Introduction",
+     "quote": "A minimal incisal reduction of 2 mm is recommended to prevent an excessively long crown or a blunt incisal table."
+    },
+    {
+     "src": "mc-prep-depth-2015",
+     "loc": "Introduction",
+     "quote": "The flat shoulder margin provides the required esthetics and marginal stability necessary during porcelain firing, and it is the most suitable for a labial finish line for anterior crowns."
+    },
+    {
+     "src": "mc-prep-depth-2015",
+     "loc": "Introduction",
+     "quote": "A chamfer finish provides the least stress and marginal opening for a metal-only finish and is therefore indicated for the lingual/palatal aspect where esthetics are not a primary concern, allowing for the preservation of tooth structure."
+    }
+   ],
+   "see": [
+    "TPR-11"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "reduction-depths",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-11",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Finish line designs (GPT-10): a chamfer meets the external axial surface at an obtuse angle; a shoulder has a gingival floor meeting the axial surface at approximately a right angle (a beveled shoulder adds a bevel to its cavosurface angle); a knife-edge finish line is a clearly defined junction that lacks a concavity at the gingival termination; a feather-edge is minimal preparation without a defined visible finish line.",
+   "conditions": "Definitions only. 'Heavy chamfer' is not defined in GPT-10. Which design suits which material: TPR-10, TPR-12.",
+   "cites": [
+    {
+     "src": "gpt-10-2023",
+     "loc": "chamfer",
+     "quote": "a finish line design for tooth preparation in which the gingival aspect meets the external axial surface at an obtuse angle"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "shoulder finish line",
+     "quote": "the gingival floor meets the external axial surfaces at approximately a right angle"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "knife-edge finish line",
+     "quote": "a clearly defined junction of prepared and unprepared tooth structure that lacks a concavity at the gingival termination"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "feather-edge finish line",
+     "quote": "the demarcation between prepared and unprepared tooth structure created by minimal tooth preparation without a defined visible line of reference"
+    }
+   ],
+   "see": [
+    "TPR-10",
+    "TPR-12"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "finish-lines",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For monolithic zirconia crowns, chamfer and modified shoulder finish lines both give clinically acceptable marginal adaptation; zirconia tolerates minimal finish lines (feather-edge and 0.4 mm chamfer designs had higher fracture loads than a 0.8 mm chamfer in one study, and chamfer depths of 0.5, 0.7 and 1.0 mm did not differ in fracture load). Sharp internal line angles should be avoided with milled restorations because a 1.0 mm milling tool cannot reproduce them, giving poor marginal and internal fit.",
+   "conditions": "In vitro evidence summarized in a Dent J 2021 paper. In that laboratory sample the chamfer was the most common design (82%). Metal-ceramic: shoulder labially, chamfer for metal margins (TPR-10).",
+   "cites": [
+    {
+     "src": "zr-prep-lab-2021",
+     "loc": "Introduction",
+     "quote": "The data from different studies are conflicting for the selection of a chamfer or modified shoulder; nevertheless, the results from these studies present a clinically acceptable marginal adaptation regardless of finish line design"
+    },
+    {
+     "src": "zr-prep-lab-2021",
+     "loc": "Introduction",
+     "quote": "This study suggested that feather edge and 0.4 mm chamfer finish line designs have a significantly higher fracture load compared to 0.8 mm chamfer finish line designs"
+    },
+    {
+     "src": "zr-prep-lab-2021",
+     "loc": "Introduction",
+     "quote": "A comparative study showed there is no significant difference in the fracture load of zirconia crowns fabricated on a 0.5, 0.7 or 1.0 mm chamfer depth"
+    },
+    {
+     "src": "zr-prep-lab-2021",
+     "loc": "Introduction",
+     "quote": "When utilizing a milling machine that uses a 1.0 mm diameter cutting tool for removing the intaglio surface of the restoration, a sharp line angle form leads to an ill-adapted restoration both at the margin and internally"
+    }
+   ],
+   "see": [
+    "TPR-8",
+    "TPR-11"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "finish-lines",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Margin placement and the periodontium: supragingival margins allow better oral hygiene and are preferred wherever possible (especially with thin tissues prone to recession); subgingival margins are associated with more gingival inflammation and worse clinical parameters, with about twice the risk of bleeding at posterior crown margins. When a subgingival margin is indicated, it should not disturb the junctional epithelium or connective tissue, and Nevins and Skurow suggested limiting subgingival extension to 0.5-1.0 mm.",
+   "conditions": "Narrative review (J Funct Biomater 2022). 'Preferred wherever possible' is our wording of the review's statements.",
+   "cites": [
+    {
+     "src": "fdp-perio-review-2022",
+     "loc": "Margins",
+     "quote": "They also suggested limiting the subgingival margin extension to 0.5–1.0 mm, as it is impossible for the dentist to detect where the sulcular epithelium ends and the junctional epithelium begins."
+    },
+    {
+     "src": "fdp-perio-review-2022",
+     "loc": "Margins",
+     "quote": "The risk of gingival bleeding at the posterior crown margins was approximately twice that seen at the supragingival margins."
+    },
+    {
+     "src": "fdp-perio-review-2022",
+     "loc": "Margins",
+     "quote": "These thin, soft tissues have a higher predisposition toward recession, which necessitates the supragingival placement of restoration margins wherever possible."
+    },
+    {
+     "src": "fdp-perio-review-2022",
+     "loc": "Conclusions",
+     "quote": "Compared to subgingival margins, the supragingival margins offer better oral hygiene, which can be maintained and does not lead to secondary caries or periodontal disease."
+    }
+   ],
+   "see": [
+    "TPR-14",
+    "PS-11"
+   ],
+   "units": [
+    "pros",
+    "perio",
+    "oper"
+   ],
+   "topic": "margin-placement",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Biologic width (renamed supracrestal tissue attachment in the 2017 classification, perio PS-11): Gargiulo (1961) measured a mean sulcus depth of 0.69 mm, epithelial attachment of 0.97 mm and connective tissue attachment of 1.07 mm, so biologic width is commonly stated as 2.04 mm (junctional epithelium plus connective tissue). Keeping about 3 mm between the restoration margin and the alveolar crest (about 1 mm each for connective tissue, junctional epithelium and sulcus) is used to maintain periodontal health; restorations that violate it lead to inflammation and tissue destruction.",
+   "conditions": "Averages from cadaver jaws; individual values vary. The 2017 renaming and the consequence of infringement are already PS-11 (do not duplicate; cite both). The 3 mm rule is the review's statement of a commonly used guide.",
+   "data": {
+    "sulcus_mm": 0.69,
+    "junctional_epithelium_mm": 0.97,
+    "connective_tissue_mm": 1.07,
+    "biologic_width_mm": 2.04
+   },
+   "cites": [
+    {
+     "src": "biologic-width-2012",
+     "loc": "Biologic width",
+     "quote": "They reported the following mean dimensions: A sulcus depth of 0.69 mm, an epithelial attachment of 0.97 mm, and a connective tissue attachment of 1.07 mm."
+    },
+    {
+     "src": "biologic-width-2012",
+     "loc": "Biologic width",
+     "quote": "the biologic width is commonly stated to be 2.04 mm, which represents the sum of the epithelial and connective tissue measurements"
+    },
+    {
+     "src": "biologic-width-2012",
+     "loc": "Biologic width",
+     "quote": "It has been shown that 3 mm between the preparation margin and alveolar bone maintains periodontal health for 4 to 6 months."
+    },
+    {
+     "src": "fdp-perio-review-2022",
+     "loc": "Biologic width",
+     "quote": "an iatrogenic fixed dental prosthesis that is constructed in violation of the biologic width predisposes the development of subgingival caries in the involved teeth"
+    }
+   ],
+   "see": [
+    "PS-11",
+    "TPR-13",
+    "TPR-16"
+   ],
+   "units": [
+    "pros",
+    "perio",
+    "oper"
+   ],
+   "topic": "margin-placement",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-15",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Ferrule: the ferrule tooth structure is the sound tooth structure extending 1.5-2.0 mm occlusally from the margin that the crown encircles; its walls should be at least 1 mm thick to contribute to the ferrule effect. Ideally a root-filled tooth has 4-5 mm of supracrestal tooth structure, enough for a 2 mm ferrule plus a biological width of 2-3 mm; when cervical tooth structure is too short, crown lengthening (or forced eruption) can expose more.",
+   "conditions": "Clinical evidence for the ferrule's effect on survival is variable (IEJ 2022: no firm conclusion; benefit inferred for premolars more than molars). Endo EN-116 already has the 1 mm historical minimum and in vitro data: cite both, don't duplicate. Do not key a single exact ferrule height as proven clinically.",
+   "cites": [
+    {
+     "src": "ferrule-mamoun-2014",
+     "loc": "Definition of the ferrule tooth structure",
+     "quote": "The ‘ferrule tooth structure’ is the tooth structure that extends 1.5-2.0 mm in the occlusal direction from the projected ferrule margin"
+    },
+    {
+     "src": "ferrule-mamoun-2014",
+     "loc": "Ferrule effect",
+     "quote": "The tooth walls that the ferrule encircles should be at least 1 mm thick to be strong enough to contribute to the ferrule effect"
+    },
+    {
+     "src": "ferrule-mamoun-2014",
+     "loc": "Ferrule effect",
+     "quote": "If the cervical tooth structure height is too short, crown lengthening surgery may reveal more tooth structure for the ferrule to encircle."
+    },
+    {
+     "src": "root-filled-restoration-iej-2022",
+     "loc": "Ferrule",
+     "quote": "Ideally, this requires a minimum of 4–5 mm of supracrestal tooth tissue to provide a 2 mm ferrule preparation and secure a biological width of 2–3 mm, however, this is clinically not always available."
+    },
+    {
+     "src": "root-filled-restoration-iej-2022",
+     "loc": "Ferrule effect",
+     "quote": "Due to the difficulties in standardizing prospective research, it is not possible to determine tangible conclusions on the influence of the ferrule effect on the survival of root filled teeth."
+    }
+   ],
+   "see": [
+    "EN-116",
+    "TPR-16"
+   ],
+   "units": [
+    "pros",
+    "endo"
+   ],
+   "topic": "ferrule",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "TPR-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Crown lengthening is surgery that increases the supragingival tooth structure for restorative or esthetic purposes. It is indicated when a margin would violate the biologic width, or when there is too little tooth for retention or a ferrule; as a general rule at least 4 mm of sound tooth structure is exposed above the bone, because the soft tissue regrows coronally over 2-3 mm, leaving 1-2 mm supragingival. Forced (orthodontic) eruption is the alternative where ostectomy would create negative architecture or remove bone from adjacent teeth (e.g., anterior teeth); it is contraindicated with an inadequate crown-to-root ratio.",
+   "conditions": "Indications list combines GPT-10's definition with the reviews (TPR-15 for the ferrule). 'At least 4 mm' is a review's general rule.",
+   "cites": [
+    {
+     "src": "gpt-10-2023",
+     "loc": "crown lengthening",
+     "quote": "a surgical procedure designed to increase the extent of supragingival tooth structure for restorative or esthetic purposes"
+    },
+    {
+     "src": "biologic-width-2012",
+     "loc": "Crown lengthening",
+     "quote": "As a general rule, at least 4 mm of sound tooth structure must be exposed, so that the soft tissue will proliferate coronally to cover 2-3 mm of the root, thereby leaving only 1-2 mm of supragingivally located sound tooth structure."
+    },
+    {
+     "src": "biologic-width-2012",
+     "loc": "Forced eruption",
+     "quote": "Forced eruption should be considered in cases where traditional crown lengthening via ostectomy cannot be accomplished, like in the anterior area, as ostectomy would lead to a negative architecture and also remove bone from the adjacent teeth"
+    },
+    {
+     "src": "biologic-width-2012",
+     "loc": "Forced eruption",
+     "quote": "Some of the contraindications to forced eruption are inadequate crown-to-root ratio, lack of occlusal clearance for the required amount of eruption and any possible periodontal complications."
+    }
+   ],
+   "see": [
+    "TPR-14",
+    "TPR-15",
+    "PS-11"
+   ],
+   "units": [
+    "pros",
+    "perio"
+   ],
+   "topic": "crown-lengthening",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "FXP-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Parts of a fixed partial denture (FPD): the abutment is the tooth (or implant part) that supports and/or retains the prosthesis; the retainer is the part that unites the abutment(s) to the rest of the restoration; the pontic is the artificial tooth replacing the missing tooth; and the connector unites the retainer(s) and pontic(s). An FPD is retained to natural teeth, roots and/or implants and cannot be removed by the patient.",
+   "conditions": "GPT-10 (2023) definitions.",
+   "cites": [
+    {
+     "src": "gpt-10-2023",
+     "loc": "fixed dental prosthesis retainer",
+     "quote": "the part of a fixed partial denture or fixed complete denture that unites the abutment(s) to the remainder of the restoration"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "pontic",
+     "quote": "an artificial tooth on a fixed partial denture that replaces a missing natural tooth"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "connector",
+     "quote": "in fixed prosthodontics, the portion of a fixed partial denture that unites the retainer(s) and pontic(s)"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "abutment",
+     "quote": "a tooth, a portion of a tooth, or that portion of a dental implant that serves to support and/or retain a prosthesis"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "fixed partial denture",
+     "quote": "cannot be removed by the patient"
+    }
+   ],
+   "see": [
+    "FXP-2",
+    "FXP-4"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "fpd-components",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "FXP-2",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Pontic designs by tissue surface (GPT-10): a ridge lap pontic has a concave tissue surface that envelops both the buccal and lingual surfaces of the residual ridge; a modified ridge lap is adapted only to the facial aspect of the ridge; an ovate pontic has an elliptical (convex) tissue surface partly submerged in a surgically prepared soft-tissue depression, so the tooth appears to emerge from the tissue; a hygienic pontic has a convex cervical form and does not contact the ridge ('sanitary pontic' is the obsolete name).",
+   "conditions": "Definitions only; the conical (bullet/spheroid) pontic is not defined in GPT-10 (see FXP-3).",
+   "cites": [
+    {
+     "src": "gpt-10-2023",
+     "loc": "ridge lap",
+     "quote": "the tissue surface of a ridge lap design is concave and envelops both the buccal and lingual surfaces of the residual ridge"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "modified ridge lap",
+     "quote": "a ridge lap surface of a pontic that is adapted only to the facial aspect of the residual ridge"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "ovate pontic",
+     "quote": "a pontic that is elliptically shaped on its tissue surface in two dimensions, typically partially submerged in a surgically prepared, soft-tissue depression"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "hygienic pontic",
+     "quote": "a pontic that is easier to clean because it has a convex-shaped cervical form and does not overlap the edentulous ridge"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "sanitary pontic",
+     "quote": "the name was used occasionaly as a synonym for a hygienic pontic, wherein the pontic does not contact the residual ridge"
+    }
+   ],
+   "see": [
+    "FXP-3"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "pontic-design",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "FXP-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Pontic choice by region: maxillary anterior, ovate (most esthetic; needs atraumatic extraction and a long-term, repeatedly relined provisional to shape the tissue) or modified ridge lap; maxillary posterior, modified ridge lap (premolars) or sanitary/hygienic; mandibular anterior, conical (bullet, spheroid) or modified ridge lap; mandibular posterior, sanitary (hygienic), modified ridge lap or conical. A metal sanitary pontic leaves at least 3 mm between it and the ridge for cleaning. The full ridge lap is unhygienic and may damage the ridge tissues.",
+   "conditions": "Guidelines as summarized in a 2018 survey of general dentists (Eur J Dent), which found many dentists still using the ridge lap. Patients may dislike the feel of a sanitary pontic against cheek and tongue; conical or modified ridge lap are the alternatives.",
+   "cites": [
+    {
+     "src": "pontic-survey-2018",
+     "loc": "Discussion",
+     "quote": "The recommended designs for the anterior maxillary region are ovate and modified ridge lap pontics."
+    },
+    {
+     "src": "pontic-survey-2018",
+     "loc": "Discussion",
+     "quote": "Certain guidelines need to be followed when considering the provision of ovate pontic such as atraumatic extraction, long-term provisional restoration and repeated relining/modification of the provisional restoration."
+    },
+    {
+     "src": "pontic-survey-2018",
+     "loc": "Discussion",
+     "quote": "The recommended designs in the posterior maxillary region are modified ridge lap and sanitary pontics."
+    },
+    {
+     "src": "pontic-survey-2018",
+     "loc": "Discussion",
+     "quote": "The recommended designs in the mandibular anterior region are conical and modified ridge lap pontics."
+    },
+    {
+     "src": "pontic-survey-2018",
+     "loc": "Discussion",
+     "quote": "The recommended designs for the mandibular posterior region are sanitary, modified ridge lap pontic and conical pontics."
+    },
+    {
+     "src": "pontic-survey-2018",
+     "loc": "Discussion",
+     "quote": "In sanitary type, the metallic pontic has at least 3 mm space between the ridge and the pontic to facilitate proper cleaning."
+    },
+    {
+     "src": "pontic-survey-2018",
+     "loc": "Discussion",
+     "quote": "~37% used ridge lap pontic that is highly unhygienic and may damage the ridge tissues"
+    }
+   ],
+   "see": [
+    "FXP-2"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "pontic-design",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "FXP-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Ante's law: the combined pericemental (root surface) area of the abutment teeth supporting an FPD should be equal to or greater than that of the tooth or teeth being replaced. It is an observation (rule of thumb) from 1928, used to judge whether abutments can carry a span.",
+   "conditions": "GPT-10 calls it an eponym for an 'observation'; treat it as a rule of thumb, not a proven law. Crown-root ratio rules are covered by another group's records, not here.",
+   "cites": [
+    {
+     "src": "gpt-10-2023",
+     "loc": "Ante's Law",
+     "quote": "the combined pericemental area of all abutment teeth supporting a fixed partial denture should be equal to or greater in pericemental area compared with the tooth or teeth to be replaced"
+    }
+   ],
+   "see": [
+    "FXP-1",
+    "FXP-7"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "fpd-abutments",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "FXP-5",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Zirconia FPD connectors: the connector of a zirconia framework should be at least 9 mm2 in cross-section to withstand clinical loading in posterior teeth (the manufacturer's recommendation for a 3-unit posterior FDP). In vitro, 12 mm2 connectors were stronger than 9 mm2 regardless of embrasure shape, and at 9 mm2 a rounded gingival embrasure was stronger than a sharp one, so the authors advise caution with 9 mm2.",
+   "conditions": "9 mm2 is a minimum from reviews and manufacturers; 12 mm2 is one in vitro study of monolithic zirconia (2020). Lithium disilicate connector dimensions were not found in a linkable source (gap; see FXP-6).",
+   "data": {
+    "zirconia_min_connector_mm2_posterior": 9,
+    "in_vitro_safer_mm2": 12
+   },
+   "cites": [
+    {
+     "src": "zirconia-fpd-review-2012",
+     "loc": "Connector",
+     "quote": "The connector size of zirconia frameworks should be at least 9 mm 2 to withstand clinical loading in the posterior teeth."
+    },
+    {
+     "src": "connector-zirconia-2020",
+     "loc": "Introduction",
+     "quote": "According to the manufacturer, the appropriate connector area for a 3-unit posterior FDP is 9 mm 2 ."
+    },
+    {
+     "src": "connector-zirconia-2020",
+     "loc": "Conclusion",
+     "quote": "A 12-mm 2 connector size is strong enough for a three-unit monolithic zirconia FDP, irrespective of embrasure design."
+    },
+    {
+     "src": "connector-zirconia-2020",
+     "loc": "Results",
+     "quote": "Mann-Whitney U test indicated a significant difference between the mean failure load of the rounded and sharp embrasure designs in the 9-mm 2 connector size"
+    }
+   ],
+   "see": [
+    "FXP-6",
+    "FXP-7"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "fpd-connectors",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "FXP-6",
+   "status": "partial",
+   "risk": "high",
+   "claim": "Lithium disilicate (IPS e.max Press and CAD) is indicated by its manufacturer for FPDs that do not extend beyond the second premolar (i.e., anterior and premolar 3-unit bridges), unlike zirconia, which can be used for posterior and longer spans.",
+   "conditions": "Verified: the manufacturer's indication limit. NOT verified here: the classic lithium disilicate connector dimensions (often taught as about 12 mm2 anterior and 16 mm2 premolar); no linkable source found, so do not key them on this record. 'Unlike zirconia' rests on FXP-5's sources (zirconia used for posterior FDPs).",
+   "cites": [
+    {
+     "src": "emax-survival-2019",
+     "loc": "Non-Recommended Uses",
+     "quote": "The manufacturer currently recommends IPS e.max Press and IPS e.max CAD for laminate/occlusal veneers, inlays/onlays, partial/full-coverage crowns, hybrid abutments/hybrid abutment crowns and for FPDs not extending beyond second premolars"
+    }
+   ],
+   "see": [
+    "FXP-5",
+    "IND-3"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "fpd-connectors",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "FXP-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Span length and connector height: a longer FPD span reduces fracture resistance (more stress, less rigidity), and in four-unit zirconia bridges failures started at the middle connector between the two pontics, where bending stress was highest. Connector height (occlusogingival) influences fracture resistance and resistance to flexure more than connector width, since increasing a structure's vertical dimension gives a disproportionately greater gain in bending resistance.",
+   "conditions": "In vitro and finite element evidence (zirconia). The classic beam statement that deflection rises with the cube of span length (and falls with the cube of connector height) was NOT found in a linkable source: do not key the exponent on this record.",
+   "cites": [
+    {
+     "src": "zr-span-length-2025",
+     "loc": "Conclusions",
+     "quote": "These findings indicate that increased span length reduces the fracture resistance of zirconia restorations due to higher stress accumulation and reduced rigidity."
+    },
+    {
+     "src": "zr-span-length-2025",
+     "loc": "Results",
+     "quote": "In four-unit bridges, cracks consistently originated at the middle connector, between the two pontics, which was the region subjected to the highest bending stress during load application."
+    },
+    {
+     "src": "zr-connector-span-sr-2026",
+     "loc": "Discussion",
+     "quote": "In particular, connector height appeared to exert a greater influence than width on resistance to flexural deformation."
+    },
+    {
+     "src": "zr-connector-span-sr-2026",
+     "loc": "Discussion",
+     "quote": "These findings are consistent with fundamental engineering principles, whereby increasing the vertical dimension of a structure produces a disproportionately greater enhancement in bending resistance than equivalent increases in width."
+    }
+   ],
+   "see": [
+    "FXP-4",
+    "FXP-5"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "fpd-span",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "FXP-8",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A resin-bonded prosthesis is an FPD luted to tooth structure, mainly etched enamel, for micromechanical retention of the resin luting agent. Early designs (Rochette bridge) had perforated lingual retainers for a mechanical lock; acid etching of the metal retainer (Maryland bridge, Livaditis and Thompson 1982) removed the need for perforations; later, adhesive resins bonding to metal oxides and fiber-reinforced composite frameworks were used.",
+   "conditions": "GPT-10 marks 'Maryland bridge' as nonstandard (use 'resin-bonded prosthesis'). Ceramic resin-bonded FDPs (zirconia, lithium disilicate) are in FXP-9.",
+   "cites": [
+    {
+     "src": "gpt-10-2023",
+     "loc": "resin-bonded prosthesis",
+     "quote": "partial denture that is luted to tooth structures, primarily enamel, which has been etched to provide micro mechanical retention for the resin luting agent"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "resin-bonded prosthesis",
+     "quote": "early designs incorporated perforations on the lingual partial-coverage retainer (ROCHETTE BRIDGE)"
+    },
+    {
+     "src": "gpt-10-2023",
+     "loc": "resin-bonded prosthesis",
+     "quote": "use of acid etching of the metal partial-coverage retainer (MARYLAND BRIDGE or RESIN-BONDED PROSTHESIS) eliminated the need for perforations"
+    }
+   ],
+   "see": [
+    "FXP-9",
+    "TPR-2"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "resin-bonded-fpd",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "FXP-9",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Resin-bonded FDP survival: a 2008 meta-analysis (Pjetursson) estimated 87.7% 5-year survival for metal-framed resin-bonded FDPs; an integrative review of anterior resin-bonded FDPs (2021) estimated 5-year survival of 86.2% for metal frames, 87.9% for zirconia, 93.3% for alumina, 100% for glass ceramic and 81.7% for fiber-reinforced composite. All-ceramic single-retainer (cantilever) resin-bonded FDPs replacing single anterior teeth had 98.2% 10-year survival (Kern 2017). Cantilever designs reduce constraints on the retainers and increase survival time.",
+   "conditions": "Survival = still in place, with or without repair or rebonding; definitions vary between studies. Numbers per review and year: name them in a stem.",
+   "stem_names": [
+    "Pjetursson",
+    "Kern"
+   ],
+   "cites": [
+    {
+     "src": "rbfdp-anterior-2021",
+     "loc": "Introduction",
+     "quote": "A significant meta-analysis conducted by Pjetursson in 2008 estimated an 87.7% 5-year survival rate for RBFDPs with metal frames."
+    },
+    {
+     "src": "rbfdp-anterior-2021",
+     "loc": "Abstract",
+     "quote": "Its statistical analysis estimated the studied prostheses’ 5-year survival rate at 86.2% for metal-framed prostheses, 87.9% for zirconia prostheses, 93.3% for alumina prostheses, 100% for glass or ceramic prostheses, and 81.7% for fiber-reinforced composite restorations."
+    },
+    {
+     "src": "rbfdp-anterior-2021",
+     "loc": "Introduction",
+     "quote": "all-ceramic cantilever RBFDPs provide an excellent minimally invasive treatment alternative to implants and conventional prosthetic methods when single missing anterior teeth need to be replaced” and involve a 10-year survival rate of 98.2%"
+    },
+    {
+     "src": "rbfdp-anterior-2021",
+     "loc": "Abstract",
+     "quote": "Cantilever design tends to limit constraints on the prostheses’ retainers and, thus, increases their survival time."
+    }
+   ],
+   "see": [
+    "FXP-8",
+    "FXP-10"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "resin-bonded-fpd",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "FXP-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A cantilever FDP has its pontic supported on one end only, by one or more abutments. A cantilevered pontic transfers higher tilting forces to the abutment than a pontic fixed between two retainers. Despite that, a 2021 critical review found two-unit, one-retainer cantilever resin-bonded FDPs had the best clinical outcomes of four FDP types (estimated 15-year survival 100% vs 61.6-85.0% for full-coverage three-unit FDPs) and recommends them for missing maxillary lateral incisors and mandibular incisors.",
+   "conditions": "Review of heterogeneous studies; the 15-year numbers are estimated from annual failure rates. Two-retainer resin-bonded FDPs had results comparable to full-coverage three-unit FDPs.",
+   "stem_names": [
+    "2021 review"
+   ],
+   "cites": [
+    {
+     "src": "gpt-10-2023",
+     "loc": "cantilever fixed dental prosthesis",
+     "quote": "a fixed complete or partial denture in which the pontic is cantilevered and retained and supported by one or more abutments"
+    },
+    {
+     "src": "fdp-myths-2021",
+     "loc": "Introduction",
+     "quote": "Compared with those fixed between two retainers, cantilever pontics transfer higher tilting forces to abutment teeth"
+    },
+    {
+     "src": "fdp-myths-2021",
+     "loc": "Results",
+     "quote": "The (estimated) 15-year success/survival rates for full-coverage three-unit FDPs (I), full-coverage cantilever FDPs (II), two-retainer RBFDPs (III), and cantilever RBFDPs (IV) were 59.2/61.6–85.0%, 58.3–60/60.3–75.1%, 20–53.4/57.4–70.0%, and 84.4–100/100%, respectively."
+    },
+    {
+     "src": "fdp-myths-2021",
+     "loc": "Abstract",
+     "quote": "Cantilever RBFDPs can be recommended as defect replacement prostheses for maxillary lateral incisors and mandibular incisor teeth."
+    }
+   ],
+   "see": [
+    "FXP-9",
+    "FXP-4"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "cantilever-fpd",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "FXP-11",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Survival of CAD/CAM all-ceramic tooth-supported FDPs (zirconia and lithium disilicate; Saravi et al. systematic review and meta-analysis, 2021): pooled estimated 5-year survival 89.67-91.1% and 10-year survival 79.33-82.20%. Secondary caries was the most frequent cause of failure, followed by chipping of the veneering ceramic, and veneer chipping was the most common complication needing intervention. Metal-ceramic restorations have been the gold standard for fixed prosthetics.",
+   "conditions": "Survival = still in situ. Prospective studies only, follow-up at least 1 year; few long-term studies. Name the review and year in stems; different reviews give different numbers (FXP-12).",
+   "stem_names": [
+    "Saravi 2021"
+   ],
+   "data": {
+    "survival_5yr_pct": [
+     89.67,
+     91.1
+    ],
+    "survival_10yr_pct": [
+     79.33,
+     82.2
+    ]
+   },
+   "cites": [
+    {
+     "src": "cadcam-fdp-sr-2021",
+     "loc": "Abstract",
+     "quote": "Pooled estimated 1-, 5-, and 10-year survival rates ranged from 93.80% to 94.66%, 89.67% to 91.1%, and 79.33% to 82.20%, respectively."
+    },
+    {
+     "src": "cadcam-fdp-sr-2021",
+     "loc": "Abstract",
+     "quote": "Secondary caries was the most frequent cause of failure, followed by chipping of the veneering."
+    },
+    {
+     "src": "cadcam-fdp-sr-2021",
+     "loc": "Abstract",
+     "quote": "The most common cause of complication excluding failures but requiring intervention was chipping of the veneering."
+    },
+    {
+     "src": "cadcam-fdp-sr-2021",
+     "loc": "Introduction",
+     "quote": "In the past decades, metal-ceramic restorations have represented the gold standard in fixed prosthetics in dentistry."
+    }
+   ],
+   "see": [
+    "FXP-12"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "fpd-survival",
+   "recorded": "2026-12-13"
+  },
+  {
+   "id": "FXP-12",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Veneered zirconia tooth-supported FPDs (systematic review, Int J Dent 2026): pooled survival 92% at 5 years, 86% at 7 years and 83% at 10 years; chipping of the veneering ceramic is the main technical complication, so success rates (no complications) can be much lower than survival. An earlier review (2012) found zirconia FPD survival of 73.9-100% after 2-5 years with veneer fracture rates as high as 25%.",
+   "conditions": "Name the review and year: numbers differ by review, design and follow-up. Monolithic zirconia avoids veneer chipping (oper IND-5).",
+   "stem_names": [
+    "2026 systematic review"
+   ],
+   "data": {
+    "survival_pct": {
+     "5yr": 92,
+     "7yr": 86,
+     "10yr": 83
+    }
+   },
+   "cites": [
+    {
+     "src": "zr-fpd-sr-2026",
+     "loc": "Results",
+     "quote": "The pooled survival rate for veneered zirconia was 92% (95% CI: 90%–94%) at 5 years, 86% (95% CI: 81%–89%) at 7 years, and 83% (95% CI: 71%–91%) at 10 years."
+    },
+    {
+     "src": "zr-fpd-sr-2026",
+     "loc": "Results",
+     "quote": "reported a 97% survival rate but a 75% success rate, primarily because of veneering ceramic chipping"
+    },
+    {
+     "src": "zirconia-fpd-review-2012",
+     "loc": "Abstract",
+     "quote": "The survival rates of zirconia anterior and posterior FPDs ranged between 73.9% - 100% after 2 - 5 years."
+    },
+    {
+     "src": "zirconia-fpd-review-2012",
+     "loc": "Veneer fracture",
+     "quote": "the veneer fracture rate could be as high as 25%"
+    }
+   ],
+   "see": [
+    "FXP-11",
+    "IND-5"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "fpd-survival",
+   "recorded": "2026-12-13"
+  }
+ ]
+}

@@ -6,3 +6,4 @@
 - Gaps: no linkable source for the polysulfide/condensation silicone working details beyond by-products, for the classic exotherm figures of PMMA vs bis-acryl (only PEMA < PMMA heat is quoted), or for "4-5 mm" gutta-percha (the source used says 3-5 mm). Ferrule left to the other group.
 - ADA alloy table (ALY-1) is marked "archived" on the ADA page (last updated 2025-11-11); the classification itself is the 2003 one.
 - Several sources are single in vitro studies' introductions (narrative statements); conditions say so. pbrn-crowns-2019 is the NIH PMC author manuscript.
+- Possible overlap: another group uses source key implant-excess-cement-sr-2022 (residual implant cement); PCR-7 may duplicate their record, so reconcile at merge. Quote check: 141 cites, 141 exact, 0 MISSING.

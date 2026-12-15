@@ -949,12 +949,22 @@
     {
      "src": "gpt-2023",
      "loc": "dental implant abutment",
-     "quote": "a deﬁnitive dental implant abutment (syn,"
+     "quote": "an interim dental implant abutment (syn, healing abutment, temporary abutment)"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "dental implant abutment",
+     "quote": "custom abutment, prefabricated abutment, stock abutment) is used to support and/or retain"
+    },
+    {
+     "src": "gpt-2023",
+     "loc": "dental implant abutment",
+     "quote": "special design factors (i.e., internal hex lock, external hex lock, spline)"
     },
     {
      "src": "gpt-2023",
      "loc": "angulated dental implant abutment",
-     "quote": "any endosteal dental implant abutment that alters the long"
+     "quote": "any endosteal dental implant abutment that alters the long axis angulation"
     }
    ],
    "see": [
@@ -977,7 +987,7 @@
     {
      "src": "gpt-2023",
      "loc": "platform switching",
-     "quote": "a concept of using a dental implant abutment"
+     "quote": "a concept of using a dental implant abutment of smaller diameter than the dental implant"
     },
     {
      "src": "platform-switching-sr-2015",
@@ -1091,7 +1101,7 @@
    "id": "IMP-26",
    "status": "verified",
    "risk": "high",
-   "claim": "Survival and technical complications of implant prostheses (Pjetursson et al., ITI systematic review, 2014; 139 studies): in studies published after 2000, 5-year implant survival was 96.1-98.1% and prosthesis survival 95.8-97.9% (overall 97.1%). Screw-retained prosthesis survival rose from 77.6% (older studies) to 96.8%, cemented from 95.2% to 97.9%. Five-year technical complication rates (newer studies): abutment or screw loosening 3.1-10.8% (highest with screw-retained, lowest with cemented prostheses); abutment or screw fracture 0-5.8%; veneer fracture/chipping 3.2-25.5% (lowest for single crowns, highest for full-arch prostheses). Screw loosening is still one of the most frequent complications; gold screws and defined tightening torques reduced it.",
+   "claim": "Survival and technical complications of implant prostheses (Pjetursson et al., ITI systematic review, 2014; 139 studies): in studies published after 2000, 5-year implant survival was 96.1-98.1% and prosthesis survival 95.8-97.9% (overall 97.1%). Screw-retained prosthesis survival rose from 77.6% (older studies) to 96.8%, cemented from 95.2% to 97.9%. Five-year technical complication rates (newer studies): abutment or screw loosening 3.1-10.8% (highest with screw-retained, lowest with cemented prostheses); abutment or screw fracture 0-5.8%; veneer fracture/chipping 3.2-25.5% (lowest for single crowns, highest for full-arch prostheses; the paper gives 25.5% in one place and 25.3% in another). Screw loosening is still one of the most frequent complications; gold screws and defined tightening torques reduced it.",
    "conditions": "5-year figures; 10-year pooled figures are not in an open source we read (fact gap). Rates differ by prosthesis type: name the review and prosthesis type in a stem. The authors attribute part of the rise in veneer fractures to better reporting of minor complications.",
    "stem_names": [
     "Pjetursson",
@@ -1107,17 +1117,22 @@
     {
      "src": "pjetursson-iti-2014",
      "loc": "Abstract",
-     "quote": "The overall survival rate increased from 93.5% to 97.1%. The survival rate for cemented"
+     "quote": "The overall survival rate increased from 93.5% to 97.1%."
     },
     {
      "src": "pjetursson-iti-2014",
      "loc": "Abstract",
-     "quote": "prostheses increased from 95.2% to 97.9%; for screw-retained reconstruction, from 77.6% to 96.8%"
+     "quote": "increased from 95.2% to 97.9%; for screw-retained reconstruction, from 77.6% to 96.8%"
     },
     {
      "src": "pjetursson-iti-2014",
      "loc": "Results: implant survival",
-     "quote": "The annual failure rates in the newer publications"
+     "quote": "The annual failure rates in the newer publications ranged from 0.39% to 0.81%, translating into a 5-year survival rate of 96.1% to 98.1%"
+    },
+    {
+     "src": "pjetursson-iti-2014",
+     "loc": "Results: prosthesis survival",
+     "quote": "ranged from 0.42% to 0.86%, translating into a 5-year survival rate of 95.8% to 97.9%"
     },
     {
      "src": "pjetursson-iti-2014",
@@ -1127,22 +1142,32 @@
     {
      "src": "pjetursson-iti-2014",
      "loc": "Results: abutment or screw loosening",
-     "quote": "The highest incidence of abutment or screw loosening in the newer"
+     "quote": "The highest incidence of abutment or screw loosening in the newer studies was still seen for screw-retained prostheses and the lowest for cemented prostheses."
+    },
+    {
+     "src": "pjetursson-iti-2014",
+     "loc": "Results: abutment or screw fractures",
+     "quote": "translating into a 5-year complication rate between 0% and 5.8%"
     },
     {
      "src": "pjetursson-iti-2014",
      "loc": "Results: veneer fracture",
-     "quote": "The lowest 5-year"
+     "quote": "translating into a 5-year complication rate ranging between 3.2% and 25.5%"
+    },
+    {
+     "src": "pjetursson-iti-2014",
+     "loc": "Results: veneer fracture",
+     "quote": "The lowest 5-year complication rate (3.2%) was reported for implant-supported SCs, and the highest complication rate (25.3%) was reported for implant-supported FCDs."
     },
     {
      "src": "pjetursson-iti-2014",
      "loc": "Introduction",
-     "quote": "Screw loosening is still one of the"
+     "quote": "Screw loosening is still one of the most frequently reported complications"
     },
     {
      "src": "pjetursson-iti-2014",
      "loc": "Introduction",
-     "quote": "The change of screw material from"
+     "quote": "The change of screw material from titanium to gold and the use of defined screw fixation torques led to significant lowering of the incidence of screw loosening."
     },
     {
      "src": "pjetursson-iti-2014",

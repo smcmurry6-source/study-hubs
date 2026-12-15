@@ -7,3 +7,4 @@
 - ACP PDI partial slides are inconsistent on whether Class II edentulous areas are in one arch or both: PDX-2's conditions say don't key that.
 - No `partial` records. Related existing records not duplicated: perio PI-1..PI-10 (peri-implant), oper IND-*/MAT-* (ceramics, cements).
 - Shared key with other drafts: `gpt10-2023` (same entry as pros-f2/f5).
+- Check: one GPT-10 cite (PDX-10, crown-root ratio definition) matches only "ordered" because the glossary's two-column PDF text is interleaved there; the words are verbatim, eyeball it.
