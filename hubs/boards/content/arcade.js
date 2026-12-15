@@ -3,6 +3,7 @@ window.SH_ARCADE = function(engine){
   let active;
   function stopAll(){
     if (active) active.stopped = true;
+    if (window.BoardsGameSfx && window.BoardsGameSfx.enabled) window.BoardsGameSfx.enable(false);
     active = null;
   }
   function startGame(){
@@ -10,11 +11,11 @@ window.SH_ARCADE = function(engine){
     const root = document.getElementById('panel-arcade');
     const session = active = { stopped: false };
     root.innerHTML = '<p role="status">Opening the clinic…</p>';
-    engine.loadScript('game/chairside.js?v=29fefacbd344').then(() => {
+    engine.loadScript('game/chairside.js?v=9a39e0f266d1').then(() => {
       if (!session.stopped) window.Chairside(root, engine, session);
     }).catch(() => {
       if (!session.stopped) root.innerHTML = '<p>Couldn’t open the clinic. Check your connection and try again.</p><button class="btn" data-back>Back to Arcade</button>';
     });
   }
-  return { arcade: { startGame, stopAll, current: () => active ? 'chairside' : null } };
+  return { arcade: { startGame, stopAll, current: () => active ? 'chairside/' + (active.area || 'home') : null } };
 };

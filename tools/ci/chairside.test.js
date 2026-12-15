@@ -34,12 +34,13 @@ assert.equal(outcome(rows.slice(1)),'Complication');
 // Honest means maximizing immediate expected Care at the current stake. Guess
 // ties Unsure at 1/3. At homogeneous high accuracy, Sure IS the honest policy.
 // Compare on the same seeded mixed shifts, never assert a strict win on a tie.
-function honest(p,flow){
+const {protocols,draft,clinicPool,sheetChoices,attending,attendingBonus,practice} = require('../../src/boards/game/clinic');
+function honest(p,flow,perks){
   if(p<=1/3) return 'guess';
-  const stake = 3 + 1.5*Math.floor(flow/2);
-  return stake*(2*p-1) >= 1.5*p-.5 ? 'sure' : 'unsure';
+  const stake = (perks.includes('conviction')?4:3)*(1+Math.floor(flow/2)/2);
+  return stake*(2*p-1) >= (1.5*p-.5)*(perks.includes('hedge')?1.5:1) ? 'sure' : 'unsure';
 }
-for (const k of [3,4,5]) {
+for (const perks of [[],...Object.keys(protocols).map(k=>[k])]) for (const k of [3,4,5]) {
   const random = rng('chairside-'+k);
   const policies = [honest,()=>'sure',()=>'unsure',()=>'guess'];
   const totals = policies.map(()=>0);
@@ -50,8 +51,8 @@ for (const k of [3,4,5]) {
       const correct = random.next()<p;
       state = transition(state,'LOCK').state;
       policies.forEach((policy,i)=>{
-        const flow = flows[i], conf = policy(p,flow);
-        const r = score({conf,correct,flow});
+        const flow = flows[i], conf = policy(p,flow,perks);
+        const r = score({conf,correct,flow,perks,kind:'Recall'});
         flows[i]=r.flow;
         totals[i]+=r.care;
       });
@@ -61,4 +62,41 @@ for (const k of [3,4,5]) {
   }
   assert(totals.slice(1).every(t=>t<totals[0]), k+' choices: '+totals);
 }
-console.log('Chairside scoring, visits and 30,000 mixed shifts passed');
+assert.equal(score({conf:'sure',correct:false,flow:4,perks:['conviction','recall'],kind:'Recall'}).care,-16);
+assert.equal(score({conf:'unsure',correct:false,flow:4,perks:['hedge']}).care,-.75);
+assert.equal(score({conf:'sure',correct:true,skim:true,flow:4,perks:['conviction','recall'],kind:'Recall'}).care,0);
+const offered = draft('ci',[],rng);
+assert.equal(offered.length,3);
+assert(!draft('ci',[offered[0]],rng).includes(offered[0]));
+const items = require('../../hubs/boards/content/questions.json'), cases = require('../../hubs/boards/content/core.json').cases;
+const unbooked = items.filter(q=>!q.case);
+const first = unbooked[0].id, second = unbooked[1].id;
+const pool=clinicPool(items,cases,{[first]:{total:8,correct:3},[second]:{total:7,correct:1}},[]);
+assert.deepEqual(pool.referrals,[{kind:'Referral',ids:[first]}]);
+assert(!JSON.stringify([...pool.meta.values()]).includes('answer'));
+assert(!JSON.stringify(pool).includes('choices'));
+for(let trial=0;trial<100;trial++){
+  const run={seed:String(trial),visits:[],perks:trial%2?['triage']:[]};
+  for(run.at=0;run.at<5;run.at++){
+    const options=sheetChoices(pool,run,rng);
+    assert.equal(options.length,trial%2?3:2);
+    assert.deepEqual(options,sheetChoices(pool,run,rng));
+    run.visits.push(options[trial%options.length]);
+  }
+  const final=attending(pool,run.visits);
+  assert(final && final.kind==='Attending');
+  const ids=run.visits.flatMap(v=>v.ids).concat(final.ids);
+  assert.equal(new Set(ids).size,ids.length);
+}
+const high=Array.from({length:5},(_,i)=>({correct:i<3,conf:'unsure'}));
+assert.equal(attendingBonus(high),15);
+high[0].conf='guess';assert.equal(attendingBonus(high),0);
+high[0].conf='sure';high[0].skim=true;assert.equal(attendingBonus(high),0);
+const date=n=>new Date(Date.UTC(2026,0,5+n)).toISOString().slice(0,10);
+const days=Array.from({length:16},(_,i)=>i*7).flatMap(n=>[date(n),date(n+1),date(n+3),date(n+5)]);
+assert.equal(practice(days,date(111),4).rest,3);
+const after=practice(days,date(119),4);
+assert.equal(after.streak,16);assert.equal(after.rest,2);assert(after.away);
+assert.equal(practice(days,date(140),4).streak,0);
+assert.equal(practice([date(0),date(0),date(1)],date(1),2).count,2);
+console.log('Chairside visits, six protocols, 210,000 mixed shifts, attending cases and practice weeks passed');

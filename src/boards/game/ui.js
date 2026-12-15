@@ -8,7 +8,7 @@ window.Chairside = function(root, engine, session){
   const esc = engine.esc, key = 'boards-chairside-v1';
   const find = selector => root.querySelector(selector);
   const stopped = () => session.stopped || !root.isConnected;
-  const title = {daily:"Today's shift", quick:'Quick visit', booked:'Booked patient'};
+  const title = {daily:"Today's shift", quick:'Quick visit', booked:'Booked patient',half:'Half shift',full:'Full shift',welcome:'Welcome back'};
   const confidence = {sure:'Sure', unsure:'Unsure', guess:'Guess'};
   let run, daily = [], drill, canSave = true;
   // A stale tab must not record a second lock or overwrite a newer shift.
@@ -21,9 +21,13 @@ window.Chairside = function(root, engine, session){
     try {
       saved = localStorage.getItem(key);
       const r = JSON.parse(saved);
-      if (r && r.day === engine.day(0) && ['ITEM','FEEDBACK','ROUNDS'].includes(r.state) &&
-          r.visits[r.at] && r.visits.every(v => v.ids.every(id => bank.has(id))) &&
-          r.rows.every(a => bank.has(a.id) && bank.get(a.id).choices[a.pick] != null)) return r;
+      const validVisit=v=>['Attending','Booked','Walk-in','Referral','Recall','Callback'].includes(v.kind) &&
+        Array.isArray(v.ids) && v.ids.length && v.ids.every(id=>bank.has(id));
+      if (r && Object.hasOwn(title,r.mode) && Number.isInteger(r.at) && Number.isInteger(r.flow) &&
+          (!r.perks || r.perks.every(k=>Object.hasOwn(protocols,k))) &&
+          r.day === engine.day(0) && ['ITEM','FEEDBACK','ROUNDS','SHEET'].includes(r.state) &&
+          (r.visits[r.at] || (r.state==='SHEET' && r.options?.length && r.options.every(validVisit))) && r.visits.every(validVisit) &&
+          r.rows.every(a => Number.isFinite(a.care) && Object.hasOwn(confidence,a.conf) && bank.has(a.id) && bank.get(a.id).choices[a.pick] != null)) return {perks:[],...r};
       localStorage.removeItem(key);
       saved = null;
     } catch { canSave = false; }
@@ -31,24 +35,130 @@ window.Chairside = function(root, engine, session){
   }
   function save(){
     try {
-      saved = run && JSON.stringify(run);
+      saved = run && JSON.stringify(run,(k,v)=>k==='pending'?undefined:v);
       if (run) localStorage.setItem(key, saved);
       else localStorage.removeItem(key);
     } catch { canSave = false; }
   }
   function step(event, ctx){ run.state = transition(run.state, event, ctx).state; }
-  function show(html){
+  function show(html,area='home'){
+    session.area=area;
     root.innerHTML = '<section class="chairside" aria-label="Chairside" tabindex="-1">' + html + '</section>';
+    const toggle=find('[data-sound]');
+    toggle.onclick=()=>{
+      const on=sound.enable(!sound.enabled);
+      toggle.textContent=on?'Sound on':'Sound off';
+      toggle.setAttribute('aria-pressed',String(on));
+      if(on) sound.play('select');
+    };
     find('.chairside').focus({preventScroll:true});
     root.scrollIntoView({block:'start'});
   }
   const help = `<details class="ch-help"><summary>How to play</summary>
     <p>Pick an answer, then lock it in. Choose Sure when you’re confident, Unsure when you can rule some choices out, and Guess when you can’t.</p>
     <p>Sure earns 3 Care or costs 3. Unsure earns 1 or costs ½. Guess is worth zero either way. Every two Sure wins brighten the light and raise both Sure stakes by 50% of the base, up to triple. A Sure miss resets them.</p>
-    <p>Take time to read. Skimming earns no positive Care. Every answer counts toward your study record. A miss comes back for review. Booked patients get feedback together in Rounds.</p></details>`;
+    <p>Take time to read. Skimming earns no positive Care. Every answer counts toward your study record. A miss comes back for review. Booked patients get feedback together in Rounds.</p>
+    <p>Half and Full shifts end with an attending’s case. Get at least 60% right without guessing or skimming for 15 extra Care. Full shifts offer two protocol choices.</p>
+    <p>Study on any days from Monday through Sunday. Four kept weeks bank a rest week, up to three. A rest week covers a missed week automatically.</p></details>`;
+  const sound = window.BoardsGameSfx;
+  const units = engine.lectures.filter(l=>l.status==='taught');
+  const pool = ()=>clinicPool(engine.questions,available,engine.stats(),daily);
+  const unit = id=>engine.lectureById[bank.get(id).lec];
+  const portrait = seed=>'<div class="ch-face" aria-hidden="true">'+window.BoardsGamePortrait.portraitSvg(seed)+'</div>';
+  const goal = ()=>Math.min(7,Math.max(2,Number(engine.state.nx.clinicGoal)||4));
+  const week = ()=>practice(engine.studyDays(),engine.day(0),goal());
+  function award(id){
+    try {
+      const key = 'sh_boards_'+id;
+      if(localStorage.getItem(key)) return false;
+      localStorage.setItem(key,'1');
+      return true;
+    } catch {return false;}
+  }
+  function progress(){
+    const w = week(), levels = {}, rows = [];
+    if(w.kept) award('cs-week');
+    for(const lec of units){
+      const r=engine.readiness(lec.id);
+      const pct=r.seen ? Math.round(r.likely*100) : 0;
+      levels[lec.id]=pct;
+      rows.push(`<li><a href="#notes/${esc(lec.id)}">${esc(lec.short || lec.title)}</a><span>${r.seen}/${r.total} seen</span><b>${r.seen ? pct+'%' : '—'}</b></li>`);
+    }
+    const days = w.chairs.map((on,i)=>`<span class="${on?'filled':''}" aria-label="${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]} ${on?'practiced':'open'}">
+      <svg viewBox="0 0 30 26" aria-hidden="true"><path d="M4 4q2-2 4 0l6 9h10q4 2 0 5H12q-2 0-3-2L3 8Q2 5 4 4Zm12 14v5m-6 0h13" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${'MTWTFSS'[i]}</span>`).join('');
+    return `<div class="ch-week"><div><b>${w.count} of ${goal()} practice days</b><p>${w.streak} weeks kept · ${w.rest} rest weeks</p></div>
+      <div class="ch-chairs">${days}</div>
+      <label>Weekly goal <select data-goal>${[2,3,4,5,6,7].map(n=>`<option ${n===goal()?'selected':''}>${n}</option>`).join('')}</select></label></div>
+      <details class="ch-wing"><summary>Clinic windows · Readiness by unit</summary>
+        <div><div class="ch-facade">${window.BoardsGameFacade.facadeSvg(units.map(l=>({...l,title:l.short||l.title})),levels)}</div>
+        <div><p>Brighter windows mean you’re more likely to answer questions you’ve seen correctly today.</p><ul>${rows.join('')}</ul></div></div>
+      </details><p class="note" data-reach></p>`;
+  }
+  function wireProgress(){
+    find('[data-goal]').onchange = e=>{
+      engine.state.nx.clinicGoal = Number(e.target.value);
+      engine.save();
+      desk();
+    };
+    const reach=find('[data-reach]');
+    if (window.shGame && window.shGame.ask) window.shGame.ask('get_today_reach',{}).then(n=>{
+      if (reach.isConnected && Number.isInteger(n) && n>=5) reach.textContent = n+" students completed today's shift.";
+    });
+  }
+  function badges(){
+    return run.perks.map(k=>`<span class="ch-tag">${protocols[k][0]}</span>`).join('');
+  }
+  function sheet(){
+    const {at,slots,perks,seed} = run;
+    const drafting = run.mode==='full' && (at===0 && !perks.length || at===3 && perks.length===1);
+    const route = Array.from({length:slots+1},(_,i)=>`<li class="${i<at?'past':i===at?'now':''}" ${i===at?'aria-current="step"':''}><b>${i<at?'✓':i===slots?'★':i+1}</b><span>${i===slots?'Attending':i<at?esc(run.visits[i].kind):'Visit '+(i+1)}</span></li>`).join('');
+    const done = run.visits.map((v,i)=>`<li><span>${i+1}</span> ${esc(v.kind)} · ${esc(unit(v.ids[0]).short)}<b>${outcome(run.rows.filter(r=>v.ids.includes(r.id)))}</b></li>`).join('');
+    const cards = drafting ? draft(seed,perks,rng).map((k,i)=>`<button class="ch-pick" data-perk="${k}"><span class="ch-token">${['I','II','III'][i]}</span><b>${protocols[k][0]}</b><small>${protocols[k][1]}</small></button>`).join('') :
+      run.options.map((v,i)=>`<button class="ch-pick" data-slot="${i}">${portrait(seed+'/'+at+'/'+i)}<b>${esc(v.kind)}</b>
+        <small>${esc(unit(v.ids[0]).title)}</small><span>${v.ids.length} question${v.ids.length===1?'':'s'} →</span></button>`).join('');
+    show(strip(title[run.mode],false)+`<header class="ch-patient"><div><small>Day sheet · ${at} of ${slots} visits complete</small>
+      <h2>${drafting?'Choose a protocol':'Choose your next patient'}</h2></div><strong>${tally(run.rows).care} Care</strong></header>
+      <ol class="ch-route" aria-label="Shift progress">${route}</ol>
+      <div class="ch-tags">${badges()}</div><p>${drafting?'Choose one benefit for the rest of this shift.':'Your attending will bring a final case after these visits.'}</p>
+      <div class="ch-picks">${cards}</div><ol class="ch-log">${done}</ol>`,'sheet');
+    find('[data-desk]').onclick=desk;
+    root.querySelectorAll('[data-perk]').forEach(b=>b.onclick=()=>{
+      if(changed()) return desk();
+      perks.push(b.dataset.perk);
+      sound.play('select');
+      prepareSheet();
+    });
+    root.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{
+      if(changed()) return desk();
+      const v=run.options[Number(b.dataset.slot)];
+      run.visits.push({...v,face:seed+'/'+at+'/'+b.dataset.slot});
+      delete run.options;
+      step('PICK');step('OPEN_ITEM');save();render();
+    });
+  }
+  function prepareSheet(){
+    if(run.at===run.slots){
+      run.visits.push(attending(pool(),run.visits));
+      step('ATTENDING');
+      step('START_CASE');
+    } else run.options=sheetChoices(pool(),run,rng);
+    save();render();
+  }
+  function readingList(rows){
+    const links = new Map();
+    for(const row of rows.filter(r=>!r.correct)){
+      const q=bank.get(row.id), doc=document.createElement('template');
+      doc.innerHTML=engine.readings[q.lec]||'';
+      const section=Array.from(doc.content.querySelectorAll('section')).find(s=>s.dataset.sec===q.sec);
+      const heading=section && section.querySelector('h2');
+      const name=unit(q.id).short+' · '+(heading ? heading.textContent : q.sec || 'Notes');
+      links.set(name,`<li><a href="#notes/${esc(q.lec)}">${esc(name)}</a></li>`);
+    }
+    return links.size ? '<h3>Chart review</h3><ul>'+[...links.values()].join('')+'</ul>' : '';
+  }
   function strip(label, last){
     return `<div class="ch-bar"><button type="button" ${last ? 'data-back' : 'data-desk'}>‹ ${last ? 'Arcade' : 'Clinic'}</button>
-      <span>${label}</span>${help}</div>`;
+      <span>${label}</span><button data-sound aria-pressed="${sound.enabled}">Sound ${sound.enabled?'on':'off'}</button>${help}</div>`;
   }
   function desk(){
     engine.whenWidget('shDrill', d => {
@@ -78,9 +188,13 @@ window.Chairside = function(root, engine, session){
         ${button('daily',daily.length,daily.length ? daily.length + ' left in your daily drill' : !drill ? 'Drill unavailable' : set ? 'Daily drill complete' : 'Nothing due today','M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5')}
         ${button('quick',singles.length,'One walk-in · Instant feedback','M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z')}
         ${button('booked',available.length,'One case · Review in Rounds','M9 5H6a2 2 0 0 0-2 2v13h16V7a2 2 0 0 0-2-2h-3M9 3h6v4H9ZM8 12h8m-8 4h5')}
+        ${button('half',available.length>=4 && singles.length>=6,'Three visits + attending','M12 3a9 9 0 1 0 9 9M12 3v9h9')}
+        ${button('full',available.length>=6 && singles.length>=9,'Five visits + attending','M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M12 6v6l4 2')}
+        ${week().away && daily.length ? button('welcome',true,'Up to six priority visits','M3 11h18M12 2v18M5 5l14 14') : ''}
         </div>`;
       show(strip('Evening clinic',true) + `<header class="ch-hero">${skyline()}<div><small>INBDE &nbsp; / &nbsp; Clinical practice</small>
-        <h2>Chairside</h2><p>See a patient. Make your call. <br>Learn from each decision.</p></div></header>` + intro);
+        <h2>Chairside</h2><p>See a patient. Make your call. <br>Learn from each decision.</p></div></header>` + intro + progress());
+      wireProgress();
       for (const b of root.querySelectorAll('[data-mode-id]')) b.onclick = () => start(b.dataset.modeId);
       if (run) {
         find('[data-resume]').onclick = render;
@@ -97,43 +211,59 @@ window.Chairside = function(root, engine, session){
   function start(mode){
     if (changed()) return desk();
     const seed = Date.now() + '-' + (engine.state.arcade.plays.chairside || 0), random = rng(seed);
-    let visits = daily;
+    const slots=mode==='half'?3:mode==='full'?5:0;
+    let visits = slots ? [] : mode==='welcome' ? daily.slice(0,6) : daily;
     if (mode === 'booked') visits = [{kind:'Booked', ids:random.pick(available).items}];
     if (mode === 'quick') visits = [{kind:'Walk-in', ids:[random.pick(singles).id]}];
-    run = {state:'HOME', day:engine.day(0), seed, mode, visits, at:0, rows:[], flow:0};
-    for (const event of ['START','READY','PICK','OPEN_ITEM']) step(event);
+    run = {state:'HOME', day:engine.day(0), seed, mode, visits, slots, at:0, rows:[], flow:0, perks:[]};
+    step('START');step('READY');
+    if(slots) return prepareSheet();
+    if(mode==='daily' && window.shGame){
+      const active=run;
+      active.pending=window.shGame.startSession('arcade','chairside').then(id=>{
+        if(id && active===run && !stopped() && !changed()){ run.sessionId=id;save(); }
+        return id;
+      });
+    }
+    step('PICK');step('OPEN_ITEM');
     save();
     render();
   }
   function render(){
     if (stopped()) return;
+    if(changed()) return desk();
     if (run.day !== engine.day(0)) { run = null; save(); desk(); return; }
     const {mode, visits, at, rows, state} = run, visit = visits[at];
-    const review = state !== 'ITEM', booked = mode === 'booked';
+    if(state==='SHEET') return sheet();
+    const final=visit.kind==='Attending';
+    const review=state!=='ITEM', booked=final || visit.kind==='Booked';
+    const current=rows.filter(r=>visit.ids.includes(r.id));
 
-    const id = visit.ids[booked && !review ? rows.length : 0];
+    const id = visit.ids[booked && !review ? current.length : 0];
     const q = bank.get(id), c = cases.get(q.case);
-    const portrait = run.seed + '-' + at;
+    const portrait = visit.face || run.seed + '-' + at;
     const name = rng(portrait).pick(['Alex','Casey','Drew','Jordan','Taylor','Sam','Robin','Avery','Morgan','Jamie','Blair','Lee']);
-    const tag = booked ? 'Booked patient' : visit.kind + (c ? ' · Follow-up' : '');
-    const count = booked ? visit.ids.length : visits.length;
-    const index = booked ? Math.min(rows.length + 1,count) : at + 1;
-    const visible = booked && !review ? [] : rows;
-    const result = tally(visible);
-    const chart = !booked ? '' : `<details class="cs-box" ${rows.length && !review ? '' : 'open'}><summary><b>Patient box</b> · ${esc(c.box[0][1])}</summary>
+    const tag = final ? 'Attending’s case' : booked ? 'Booked patient' : visit.kind + (c ? ' · Follow-up' : '');
+    const count = booked ? visit.ids.length : run.slots || visits.length;
+    const index = booked ? Math.min(current.length + 1,count) : at + 1;
+    const visible = booked && !review ? rows.slice(0,rows.length-current.length) : rows;
+    const result = tally(visible), bonus=final && review ? attendingBonus(current) : 0;
+    const chart = !booked ? '' : `<details class="cs-box" ${current.length && !review ? '' : 'open'}><summary><b>Patient box</b> · ${esc(c.box[0][1])}</summary>
       <div class="pbox">${engine.parts.rowsHTML(engine.parts.caseRows(c))}${engine.parts.caseFigsHTML(c)}</div></details>`;
     let status = c ? tag : name + ' · ' + tag;
     if (visit.kind === 'Recall') status = name + (c ? ' · Recall follow-up' : ' · Back for recall');
-    if (review && booked) status = 'Rounds';
-    const subtitle = review && booked ? outcome(rows) + ' · ' + result.right + ' of ' + count + ' right' :
-      (booked ? 'Question ' : 'Patient ') + index + ' of ' + count + (booked && rows.length ? ' · Recorded' : '');
+    if (review && booked) status = final ? 'Attending’s rounds' : 'Rounds';
+    const subtitle = review && booked ? outcome(current) + ' · ' + tally(current).right + ' of ' + count + ' right' :
+      (booked ? 'Question ' : 'Patient ') + index + ' of ' + count + (booked && current.length ? ' · Recorded' : '');
     show(strip(title[mode],false) + `<header class="ch-patient">
       <div class="ch-face" aria-hidden="true">${window.BoardsGamePortrait.portraitSvg(portrait)}</div>
       <div><small>${subtitle}</small><h2>${status}</h2></div>
-      <strong style="--shine:${booked && !review ? 0 : Math.floor(run.flow/2)}">${result.care} Care</strong>
+      <strong style="--shine:${booked && !review ? 0 : Math.floor(run.flow/2)}">${result.care+bonus} Care</strong>
       <progress max="${count}" value="${index}"></progress></header>
+      ${run.perks.length ? '<div class="ch-tags">'+badges()+'</div>' : ''}
+      ${final ? '<p class="ch-bonus">'+(review ? bonus ? '+15 Care · Attending’s bonus' : 'No attending bonus this time' : 'Earn 15 Care for 60% right without guessing or skimming.')+'</p>' : ''}
       <div class="${booked ? 'ch-split' : ''}">${chart}<div class="ch-cards"></div></div>
-      ${canSave ? '' : '<p role="status">Storage unavailable. Keep this tab open to continue.</p>'}`);
+      ${canSave ? '' : '<p role="status">Storage unavailable. Keep this tab open to continue.</p>'}`,review ? booked?'rounds':'feedback' : final?'attending':'item');
     find('[data-desk]').onclick = desk;
     const host = find('.ch-cards');
     if (!review) {
@@ -155,18 +285,19 @@ window.Chairside = function(root, engine, session){
         if (pick == null) return;
         step('LOCK');
         const correct = pick === q.answer, skim = rushed(q, performance.now()-opened);
-        const {care, flow} = score({correct, conf, skim, flow:run.flow});
+        const {care, flow} = score({correct, conf, skim, flow:run.flow, perks:run.perks, kind:visit.kind});
         rows.push({id, pick, fix:card.__fix, correct, conf, skim, care});
         run.flow = flow;
-        step('RECORDED',{booked,patientComplete:rows.length === count});
+        step('RECORDED',{booked,patientComplete:current.length+1 === count});
         save();
-        engine.record(id,q.lec,correct,'game',pick,null,{conf});
-        if (mode === 'daily') drill.mark(id,correct);
+        engine.record(id,q.lec,correct,'game',pick,null,{conf,session:run.sessionId});
+        sound.play(booked ? 'lock' : correct ? 'correct' : 'wrong',{tier:Math.floor(run.flow/2)});
+        if (mode === 'daily' || mode==='welcome') drill.mark(id,correct);
         render();
       };
       return;
     }
-    for (const r of booked ? rows : [rows[at]]) {
+    for (const r of current) {
       const label = document.createElement('div');
       label.className = 'ch-verdict';
       label.textContent = confidence[r.conf] + ' · ' + (r.care > 0 ? '+' : '') + r.care + ' Care' +
@@ -176,18 +307,31 @@ window.Chairside = function(root, engine, session){
       const card = engine.card(bank.get(r.id),{ctx:'game',own:booked,noAgain:true,review:{p:r.pick},fix:r.fix});
       host.append(card);
       card.__play();
+      const cue=bank.get(r.id).cue;
+      if (cue && r.correct && (booked || (r.conf==='unsure' && run.perks.includes('mentor'))))
+        card.querySelector('.qc-result').insertAdjacentHTML('afterbegin','<p class="qc-cue">'+esc(cue)+'</p>');
       if (r.conf === 'sure' && !r.correct && card.querySelector('.why')) card.querySelector('.why').open = true;
     }
-    const last = at + 1 === visits.length;
+    const last = run.slots ? final : at + 1 === visits.length;
     host.insertAdjacentHTML('beforeend',`<button class="ch-main" data-next>${last ? 'Shift summary' : 'Continue'} →</button>`);
     find('[data-next]').onclick = () => {
       if (changed()) return desk();
       if (last) { step('FINISH'); summary(); }
+      else if(run.slots){ step('SHEET'); run.at++; prepareSheet(); }
       else { step('NEXT'); run.at++; step('OPEN_ITEM'); save(); render(); }
     };
   }
   function summary(){
-    const {rows, mode} = run, {care,right} = tally(rows);
+    const {rows,mode,perks,visits}=run, last=visits.at(-1);
+    const bonus=last.kind==='Attending'?attendingBonus(rows.filter(r=>last.ids.includes(r.id))):0;
+    const {right}=tally(rows), care=tally(rows).care+bonus;
+    if(mode==='daily' && window.shGame) Promise.resolve(run.sessionId || run.pending).then(id=>{
+      if(id) window.shGame.finishSession(id,null);
+    });
+    const awards=[];
+    if(award('cs-shift')) awards.push('First Shift');
+    if(week().kept && award('cs-week')) awards.push('Kept Week');
+    sound.play('flow',{tier:Math.floor(run.flow/2)});
     const {best, plays} = engine.state.arcade;
     best.chairside = Math.max(best.chairside || 0, care);
     plays.chairside = (plays.chairside || 0) + 1;
@@ -202,9 +346,11 @@ window.Chairside = function(root, engine, session){
     }).join('');
     show(strip(title[mode],true) + `<header class="ch-hero">${skyline()}<div><small>Shift summary</small>
       <h2>${care} Care</h2><p>${right} of ${rows.length} right${mode === 'daily' ? ' · Daily drill complete' : ''}</p></div></header>
-      <ul class="ch-recap">${recap}</ul>
+      ${awards.length ? '<p class="ch-bonus">Trophy earned · '+awards.join(' · ')+'</p>' : ''}
+      <ul class="ch-recap">${recap}${bonus?'<li><b>Attending’s bonus</b><b>+15 Care</b></li>':''}</ul>
+      ${perks.includes('chart') ? readingList(rows) : ''}
       ${right < rows.length ? '<p>Review your <a href="#questions/missed">missed questions</a> or look for callbacks tomorrow.</p>' : ''}
-      <button class="ch-main" data-again-clinic>Back to clinic →</button>`);
+      <button class="ch-main" data-again-clinic>Back to clinic →</button>`,'summary');
     find('[data-again-clinic]').onclick = desk;
   }
   desk();

@@ -93,18 +93,28 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   notes, since the engine draws its own button (the box in [the task](../tasks/2026-11-22-boards-onto-the-engine.md)).
 - **T-14 in the shared engine** (2026-12-14). The next merge of `main` and rebuild picks up the converter's
   `mock.blocks` settings. The default target is 30, at 63 seconds per standalone question or 95 seconds per
-  case question. Check both on the rebuilt branch and mark the brief done there. The full-length simulation
+  case question. Checked both on the rebuilt branch on 2026-12-14. The full-length simulation
   still waits for all 19 units ([launch list](../tasks/2026-12-05-boards-audit.md)).
-- **Chairside T-16** (2026-12-14). More → Arcade → Chairside, or `#more/arcade/chairside` on Boards.
+- **Chairside T-16 and T-17** (2026-12-14). More → Arcade → Chairside, or `#more/arcade/chairside` on Boards.
   The converter now includes T-12's plan and T-14's two timed block presets (#649 and #650). It builds the skin and
   one lazy game script from `src/boards/game/`. #95 supplied the state machine and seeded randomness. #101 supplied
-  the portraits, with its facade and audio modules left out of the download. Keep play silent.
+  the portraits, facade and optional synthesized cues. Sound is off until requested in the clinic.
   Quick visit serves one standalone item. Booked patient uses a whole case, keeping verdicts and Care private until Rounds.
   The event carries `ctx: "game"` and confidence. The server receives the existing arcade context and no confidence.
   The device keeps the unfinished visit for the day and the arcade's usual local best and play count. No leaderboard.
   Check with `node tools/ci/chairside.test.js` and `node tools/ci/game-smoke.js --shots <dir>` (Playwright, blocked network).
   The policy check compares mixed shifts. No strict win is possible at every fixed accuracy (at 95% honest is always Sure).
-  T-17 and the pending migration are on the [launch list](../tasks/2026-12-05-boards-audit.md).
+  Half and Full shifts have three or five visits and an attending's case. Full shifts draft protocols before visits
+  one and four. The bonus counts correct answers that cleared the reading guard and were locked Sure or Unsure.
+  Practice weeks use the hub's synced study dates. A week away offers up to six priority visits. The goal and the
+  two site trophies are device-local, like Bowling. Only Today's shift uses a session, with no score sent. Pending
+  migration v110 adds the game id and a Central-time counts-only total for five or more distinct finishers.
+  [Launch list](../tasks/2026-12-05-boards-audit.md).
+- **Chairside exit gate.** In the first lessons audit after four weeks outside exam eves, use aggregate results.
+  At least 25% of Boards visitors should start a shift, 30% of players should return within 14 days, and 85% of
+  Chairside time should be on questions, feedback and Rounds. Compare game and bank accuracy on the same items
+  (within five percentage points). If all pass, consider the social features and bosses. Otherwise keep Today's
+  shift and put the remaining game effort into content.
 - **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).
   The converter writes `SRS` and `BUDGET` as `core.json`'s `srs` and `plan`.
   [Settings and checks](../how-to/build-a-hub.md). Chairside can use `shDrill.set(cb)` and `shDrill.mark(id, correct)`

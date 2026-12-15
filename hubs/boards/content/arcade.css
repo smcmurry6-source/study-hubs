@@ -121,3 +121,63 @@
   .ch-scene{aspect-ratio:1.8}
   .ch-option:last-child svg{margin-left:6px}
 }
+/* The day sheet and practice record */
+.ch-week,.ch-wing,.ch-log li,.ch-bonus{background:var(--panel);padding:16px 20px;border-radius:18px;margin:12px 0}
+.ch-week,.ch-chairs,.ch-log li,.ch-picks,.ch-tags{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ch-week{justify-content:space-between}
+.ch-week p,.ch-wing p{margin:4px 0;color:var(--muted)}
+.ch-week select{font:inherit;color:var(--text);background:var(--row);border:1px solid var(--border);padding:9px;border-radius:10px}
+.ch-chairs span{min-width:26px;flex:1;text-align:center;font-weight:800;font-size:.77rem;color:var(--muted)}
+.ch-chairs svg{width:28px;margin:auto;opacity:.36}
+.ch-chairs .filled{background:var(--mint);color:var(--mint-ink);border-radius:8px}
+.ch-chairs .filled svg{opacity:1}
+.ch-wing summary{cursor:pointer;font-weight:800}
+.ch-wing>div{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:20px;margin-top:12px}
+.ch-wing ul{padding:0}
+.ch-wing li{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--border);font-size:.91rem}
+.ch-wing li b{min-width:42px;text-align:right}
+.ch-wing li a{margin-right:auto;font-weight:800}
+.ch-facade{--cs-night:#102b3b;--cs-facade-wall:#245164;--cs-line:#102639;--cs-facade-glass:#365e78;--cs-facade-roof:#678399;--cs-card:#19384a;--cs-ink:#fff5dc;--cs-facade-door:#8ca2ae;--cs-paper:white;--cs-lamp:#ffc56b}
+.ch-facade svg{width:100%}
+.ch-picks{margin-top:14px;align-items:stretch}
+.chairside .ch-pick{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;background:var(--row);border-radius:20px;border:1px solid var(--border);box-shadow:0 6px 15px #132b3c0b;padding:22px;flex:1 1 180px}
+.chairside .ch-pick:hover{border-color:#318c86;box-shadow:0 4px 0 #318c86}
+.ch-pick b{font:540 1.6rem Chairside,Georgia,serif;letter-spacing:-.025em}
+.ch-pick small{font-size:1rem;font-weight:600;color:var(--muted);margin-bottom:auto}
+.ch-pick .ch-face{width:80px;display:block}
+.ch-pick .ch-face svg{width:100%;height:auto}
+.ch-pick .ch-token{display:grid;place-items:center;font:500 1.4rem Chairside,Georgia,serif;background:#183d50;color:#ffe4ab;border:2px solid #f8c970;width:46px;height:46px;border-radius:50%}
+.ch-tag{display:inline-block;margin:0 0 10px;background:var(--mint);color:var(--mint-ink);padding:5px 12px;font-size:.875rem;font-weight:800;border-radius:20px}
+.ch-log{padding:0}
+.ch-log li b{margin-left:auto}
+.ch-bonus{background:var(--sun);color:var(--sun-ink);font-weight:800}
+.ch-bar [data-sound]{margin-left:auto;font-size:.9rem;padding-inline:6px}
+.ch-bar>span{margin-left:auto}
+@container (min-width:881px){
+  .ch-options{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ch-option{grid-column:span 2}
+  .ch-option:nth-child(n+4){grid-column:span 3}
+  .ch-option:nth-child(6){grid-column:span 6}
+}
+@container (max-width:720px){
+  .ch-week,.ch-wing{padding:14px}
+  .ch-chairs{width:100%;gap:3px}
+  .ch-chairs svg{width:24px}
+  .ch-wing>div{grid-template-columns:100%}
+  .ch-bar{gap:5px}
+  .ch-bar button,.ch-help summary{font-size:.82rem;padding:10px 8px}
+  .ch-patient{flex-wrap:wrap}
+  .ch-patient>div:not(.ch-face){flex:1 1 110px}
+  .chairside .ch-pick{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:4px 12px;flex-basis:100%;padding:14px}
+  .ch-pick .ch-face,.ch-pick .ch-token{width:50px;grid-row:1/4}
+  .ch-pick b{font-size:1.3rem}
+  .ch-pick small,.ch-pick span{font-size:.88rem}
+}
+.ch-route{display:flex;list-style:none;justify-content:space-between;padding:0;margin:24px 0;position:relative}
+.ch-route:before{position:absolute;top:17px;left:6%;right:6%;content:"";background:var(--border);height:3px}
+.ch-route li{display:grid;position:relative;justify-items:center;gap:6px;flex:1;font-weight:700;font-size:.85rem;color:var(--muted)}
+.ch-route b{display:grid;place-items:center;background:var(--panel);border:2px solid var(--border);border-radius:50%;width:36px;height:36px}
+.ch-route .past b{background:var(--mint);color:var(--mint-ink);border-color:transparent}
+.ch-route .now b{background:var(--ch-teal);color:white;border-color:var(--ch-teal);box-shadow:0 0 0 4px #86c8bd42}
+.ch-route li:last-child b{background:var(--sun);color:var(--sun-ink)}
+@container (max-width:540px){.ch-route span{display:none}.ch-route b{width:30px;height:30px}.ch-route:before{top:14px}}

@@ -95,6 +95,45 @@ async function walk(browser,width){
     }
     assert.equal((await set()).done,true);
     assert.equal(events.length,1+Number(count)+items.length);
+    assert.equal(await p.evaluate(()=>localStorage.getItem('sh_boards_cs-shift')),'1');
+    await click('[data-again-clinic]');
+    await click('.ch-wing summary');
+    await p.locator('.ch-wing').evaluate(el=>el.scrollIntoView({block:'center'}));
+    await check('windows');
+    await click('[data-sound]');
+    assert.equal(await p.getAttribute('[data-sound]','aria-pressed'),'true');
+    await click('[data-sound]');
+    for (const mode of ['half','full']){
+      const slots=mode==='half'?3:5, before=events.length;
+      await open(mode);
+      for(let at=0;at<slots;at++){
+        if(mode==='full' && (at===0 || at===3)){
+          assert.equal(await p.locator('[data-perk]').count(),3);
+          if(!at) await check('protocols');
+          await click('[data-perk]');
+        }
+        if(mode==='full' && at===0){
+          await p.reload(); await click('[data-resume]');
+          await check('sheet');
+        }
+        const choices=p.locator('[data-slot]');
+        assert([2,3].includes(await choices.count()));
+        const booked=mode==='full' && at===0;
+        await choices.filter({hasText:booked?/Booked/:/Walk-in|Recall|Callback|Referral/}).first().click();
+        while(await p.locator('.chairside [data-hold]').count()) await lock('unsure',at!==1);
+        await next();
+      }
+      assert.match(await p.locator('.ch-patient').innerText(),/Attending/);
+      await check('attending');
+      while(await p.locator('.chairside [data-hold]').count()) await lock('sure');
+      assert.match(await p.locator('.ch-bonus').innerText(),/15 Care/);
+      await next();
+      assert.match(await p.locator('.ch-recap').innerText(),/15 Care/);
+      const ids=events.slice(before).map(a=>a.qid);
+      assert.equal(ids.length,new Set(ids).size);
+      if(mode==='full') await check('full-summary');
+      await click('[data-again-clinic]');
+    }
     await p.goto(base+'#home');
     await p.waitForSelector('.today-plan');
     assert.match(await p.locator('.today-plan').first().innerText(),/complete/);

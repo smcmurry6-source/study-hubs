@@ -32,6 +32,9 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-14 (Boards branch only, Chairside T-17)** — Half and Full shifts end with an attending’s case.
+  Added six protocols, unit windows, practice weeks, optional sound and two on-device trophies. Migration v110
+  is pending. [First audit](vault/hubs/boards.md).
 - **2026-12-14 (Boards branch only, Chairside T-16)** — Today's shift shares the drill. Quick visits give
   immediate feedback and booked cases end in Rounds. Added same-day resume and confidence scoring. The converter
   enables spaced review and both exam blocks. No launch or live database changes. [Boards](vault/hubs/boards.md).

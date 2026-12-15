@@ -1,4 +1,4 @@
--- Chairside. Keep both v64 arcade allowlists in sync. No new grants.
+-- Chairside. Keep both v64 arcade allowlists in sync. Existing grants preserved on the two functions.
 create or replace function public.submit_arcade_score(p_visitor text, p_hub text, p_game text, p_score integer)
 returns void language plpgsql security definer set search_path = public as $$
 begin
@@ -7,7 +7,7 @@ begin
     'sort', 'snake', 'stack', 'match', 'hangman', 'fact', 'blaster', 'search', 'whack',          -- msk-exam3 Bone Zone Arcade
     'flappy', 'crusher', 'probe', 'quadrants', 'perdle', 'planer', 'smile', 'sweeper', 'cross',  -- perio Pocket Arcade
     'board', 'cloze', 'escape',                                                                  -- shared games (widget/games.js, migration_v40)
-    'stage', 'chairside'                                                                                      -- perio Stage & Grade (v64)
+    'stage', 'chairside'  -- Stage & Grade and Chairside
   ) then return; end if;
   if p_score is null or p_score < 1 or p_score > 200000 then return; end if;
   if exists (select 1 from arcade_scores where visitor_id = p_visitor and hub = coalesce(p_hub, '') and game = p_game
@@ -32,3 +32,16 @@ begin
   return sid;
 end;
 $$;
+
+-- Only Today's shift starts a Chairside session. Expose just today's total,
+-- with small groups suppressed. Care and confidence stay off the leaderboard.
+create or replace function public.get_today_reach()
+returns integer language sql stable security definer set search_path = public as $$
+  select case when count(distinct visitor_id) >= 5 then count(distinct visitor_id)::integer end
+  from public.xp_sessions
+  where hub = 'boards' and game = 'chairside' and kind = 'arcade'
+    and finished_at >= date_trunc('day', now() at time zone 'America/Chicago') at time zone 'America/Chicago'
+    and finished_at <= now();
+$$;
+revoke all on function public.get_today_reach() from public;
+grant execute on function public.get_today_reach() to anon, authenticated;
