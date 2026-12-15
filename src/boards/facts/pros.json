@@ -3783,8 +3783,8 @@
    "id": "IMR-11",
    "status": "verified",
    "risk": "high",
-   "claim": "Epinephrine-impregnated retraction cord is discouraged: epinephrine is absorbed through injured sulcular tissue (64-94% from the cord in one report), and a soaked cord can hold 0.2-1 mg, well above the maximum dose cited for healthy patients (0.2 mg) and for cardiovascular patients (0.04 mg, about two cartridges of 1:100,000). Effects add to epinephrine in the local anesthetic. It should not be used in patients with hypertension or cardiovascular disease, on beta-blockers or MAO inhibitors, and use in general should be restricted; aluminum or alum astringents are safer alternatives.",
-   "conditions": "Doses as quoted in one 2016 review (secondary figures). The 0.04 mg cardiac limit is the commonly taught maximum for cardiac patients; see the medcx and anes units for vasoconstrictor limits.",
+   "claim": "Epinephrine-impregnated retraction cord is discouraged: epinephrine absorption depends on gingival health (intact epithelium is an effective barrier; 64-94% absorbed from the cord in one report), and a soaked cord holds 0.2-1 mg, from the full maximum dose for healthy patients (0.2 mg) up to several times it, and far above the maximum for patients with cardiovascular disease (0.04 mg, equivalent to the epinephrine in two cartridges of 1:100,000). Used with a local anesthetic containing a vasoconstrictor, its effects add. It is contraindicated in patients taking beta-blockers or antihypertensive drugs, should not be used in patients with hypertension or depression treated with MAO inhibitors, and its use in general should be restricted. Alum is recommended as a safer substitute with fewer systemic effects, though its retraction and hemostatic abilities are limited.",
+   "conditions": "Doses as quoted in one 2016 review (secondary figures). The review's own multiples (2.5 times the healthy dose, 12 times the cardiovascular dose) don't match its figures (1 mg is 5x and 25x): don't key a multiple. The 0.04 mg cardiac limit is the commonly taught maximum for cardiac patients; see the medcx and anes units for vasoconstrictor limits.",
    "data": {
     "epinephrine_max_mg": {
      "healthy": 0.2,
@@ -3803,7 +3803,17 @@
     {
      "src": "retraction-review-2016",
      "loc": "Epinephrine",
+     "quote": "Epinephrine absorption depends on the gingival health."
+    },
+    {
+     "src": "retraction-review-2016",
+     "loc": "Epinephrine",
      "quote": "Kellam et al . reported that epinephrine absorption from the retraction cord is 64% to 94%"
+    },
+    {
+     "src": "retraction-review-2016",
+     "loc": "Epinephrine",
+     "quote": "intact epithelium is an effective barrier against epinephrine binding to the plasma proteins"
     },
     {
      "src": "retraction-review-2016",
@@ -3813,7 +3823,22 @@
     {
      "src": "retraction-review-2016",
      "loc": "Epinephrine",
+     "quote": "this is equivalent to the epinephrine that is in two local anesthesia cartridges containing epinephrine 1/100000"
+    },
+    {
+     "src": "retraction-review-2016",
+     "loc": "Epinephrine",
      "quote": "a soaked thread contains 0.2 - 1 mg epinephrine depending on its diameter and length"
+    },
+    {
+     "src": "retraction-review-2016",
+     "loc": "Epinephrine",
+     "quote": "If the local anesthesia containing vasoconstrictor and retraction agent containing epinephrine are used simultaneously, additive effects occurs."
+    },
+    {
+     "src": "retraction-review-2016",
+     "loc": "Epinephrine",
+     "quote": "Epinephrine is contraindicated in patients using β-blocker and antihypertensive drugs"
     },
     {
      "src": "retraction-review-2016",
@@ -3828,7 +3853,7 @@
     {
      "src": "hemostatic-review-2014",
      "loc": "Alum",
-     "quote": "alum has been recommended for use as a hemostatic agent as a substitute for epinephrine because it is safer and has fewer systemic effects."
+     "quote": "Although its tissue retraction and hemostatic abilities are limited,[ 27 ] alum has been recommended for use as a hemostatic agent as a substitute for epinephrine because it is safer and has fewer systemic effects."
     }
    ],
    "see": [
@@ -4553,8 +4578,8 @@
    "id": "ALY-3",
    "status": "verified",
    "risk": "high",
-   "claim": "Nickel is a common contact allergen with the highest rate of adverse response among alloy metals; the ADA cites 10-20% of the general population as nickel-sensitive, though oral reactions are rarer and milder. An alloy labeled 'nickel free' must contain less than 0.1% nickel (ANSI/ADA and ISO). Beryllium, added to some base metal (especially nickel-chromium) alloys to improve castability, is a known carcinogen; chronic inhalation of beryllium vapor or dust (a dental laboratory exposure) is linked to pneumoconiosis, and current ANSI/ADA Standard 134 / ISO 22674 cap beryllium at 0.02% by mass.",
-   "conditions": "Nickel prevalence differs between sources: the ADA says 10-20%; MAT-9's review cites 4.5% (8% women, 0.8% men). Name the source in a stem when a number is keyed. The beryllium risk is mainly occupational (lab inhalation) rather than to the patient.",
+   "claim": "Nickel is a common contact allergen with the highest rate of adverse response among alloy metals; the ADA cites 10-20% of the general population as nickel-sensitive, though oral reactions are rarer and milder. An alloy labeled 'nickel free' must contain less than 0.1% nickel (ANSI/ADA and ISO). Beryllium, a known carcinogen, is sometimes added to base metal alloys to improve castability; it may cause inflammation, allergic reactions or other harm, particularly when alloyed with nickel and chromium. Chronic inhalation of beryllium vapor (a dental laboratory exposure) is associated with pneumoconiosis; ANSI/ADA Standard 134 / ISO 22674 cap beryllium at 0.02% (mass fraction).",
+   "conditions": "Nickel prevalence differs between sources: the ADA says 10-20%; MAT-9's review cites 4.5% (8% women, 0.8% men). Name the source in a stem when a number is keyed. The ADA lists beryllium under both patient exposure (inflammation, allergy) and occupational exposure (inhalation in the lab); it doesn't rank one above the other.",
    "stem_names": [
     "ADA"
    ],
@@ -4585,7 +4610,7 @@
     {
      "src": "ada-indirect-materials",
      "loc": "Patient Exposure",
-     "quote": "Beryllium, a known carcinogen, is sometimes added to base metal alloys to improve castability"
+     "quote": "Beryllium, a known carcinogen, is sometimes added to base metal alloys to improve castability, but may induce inflammation, allergic reactions, or other negative consequences, particularly when alloyed with nickel and chromium."
     },
     {
      "src": "ada-indirect-materials",
@@ -4595,7 +4620,7 @@
     {
      "src": "ada-indirect-materials",
      "loc": "Patient Exposure",
-     "quote": "metallic dental materials cannot contain more than 0.02% (mass fraction) of ber"
+     "quote": "metallic dental materials cannot contain more than 0.02% (mass fraction) of beryllium."
     }
    ],
    "see": [
@@ -6286,7 +6311,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "The ACP's 2015 position statement (reaffirmed 2018, summarized by the ADA) lists red flags for evaluating a denture for replacement: chronic irritation under the bases (epulis fissuratum, ulcers, treatment-resistant Candida denture stomatitis); adhesives needed to eat or to keep the dentures in socially, or more than once daily; the patient will not or cannot wear it; a denture that no longer fits, is unstable or is cracked, broken or discolored; changes in teeth supporting a partial or overdenture; or more than 5 years since it was made. Adhesive is no remedy for an ill-fitting denture, which may need relining or replacing; ill-fitting dentures contribute to sores and, with prolonged use, bone loss.",
-   "conditions": "Read through the ADA Oral Health Topic page (updated April 2023); the ACP position statement itself was not read. 'More than 5 years' is one red flag, not an automatic replacement rule.",
+   "conditions": "Read through the ADA Oral Health Topic page (updated April 2023); the ACP position statement itself was not read. The ACP calls the list example red flags, not all-inclusive; a red flag triggers evaluation for replacement, not replacement. 'More than 5 years' is one red flag, not an automatic replacement rule.",
    "stem_names": [
     "ACP"
    ],
@@ -6299,12 +6324,42 @@
     {
      "src": "ada-dentures",
      "loc": "General Denture Care/Maintenance",
+     "quote": "While not all-inclusive, they developed a list of example \"red flags\" signaling that a denture may need to be replaced."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
+     "quote": "They recommend removable complete and partial dentures be evaluated by a dental professional for replacement when at least one of the following conditions occurs"
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
      "quote": "If chronic irritation (inflammation) exists beneath the denture bases (including but not limited to epulis fissuratum, oral ulcerations, or treatment-resistant Candida-related denture stomatitis)."
     },
     {
      "src": "ada-dentures",
      "loc": "General Denture Care/Maintenance",
+     "quote": "If denture adhesives are required to eat, or to retain the dentures socially"
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
      "quote": "or when adhesives must be used more than once daily"
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
+     "quote": "If the patient will not, or cannot, wear the removable prostheses."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
+     "quote": "If the denture has degraded sufficiently so that it is not stable in the mouth, no longer matches the other dentition, no longer fits well or if the denture itself or the prosthetic teeth are discolored, cracked, broken, or missing."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
+     "quote": "If there is a change in the teeth supporting a removable partial or overdenture."
     },
     {
      "src": "ada-dentures",
@@ -6337,8 +6392,8 @@
    "id": "CDN-20",
    "status": "partial",
    "risk": "high",
-   "claim": "ACP denture-care guidance (Felton et al 2011, as summarized by the ADA): clean dentures daily by soaking and brushing with an effective, nonabrasive denture cleanser; use cleansers only outside the mouth; avoid bleach and powdered household cleansers; store dentures in water or cleanser solution when not worn, and never place them in hot or boiling water (warping). Dentures should not be worn overnight: avoiding nocturnal wear is part of preventing and managing denture stomatitis.",
-   "conditions": "Partial: the Felton 2011 guidelines (J Prosthodont / JADA suppl.) could not be read directly (publisher blocks the checker), so this rests on the ADA summary, which cites them, and the 2023 denture-stomatitis review for night removal. The guidelines' annual professional examination/recall and annual ultrasonic cleaning by a dentist are NOT carried by a readable source here: don't key 'annual recall' on this record. No readable '2016 update' was found.",
+   "claim": "ACP denture-care guidance (Felton et al 2011, as summarized by the ADA): clean dentures daily by soaking and brushing with an effective, nonabrasive denture cleanser; use cleansers only outside the mouth; avoid bleach and powdered household cleansers; store dentures in water or a denture cleanser solution when not worn (keeps their shape, keeps them from drying out), and never place them in hot or boiling water (warping). Separately, a 2023 review of denture stomatitis advises avoiding nocturnal denture wear (usually removal for about eight hours a day) as part of preventing and managing denture stomatitis.",
+   "conditions": "Partial: the Felton 2011 guidelines (J Prosthodont / JADA suppl.) could not be read directly (publisher blocks the checker), so this rests on the ADA summary, which cites them, and the 2023 denture-stomatitis review for night removal. Night removal is from the DS review, not the ADA/ACP summary: don't attribute it to the ACP from this record. The guidelines' annual professional examination/recall and annual ultrasonic cleaning by a dentist are NOT carried by a readable source here: don't key 'annual recall' on this record. No readable '2016 update' was found.",
    "stem_names": [
     "ACP"
    ],
@@ -6361,12 +6416,17 @@
     {
      "src": "ada-dentures",
      "loc": "General Denture Care/Maintenance",
+     "quote": "placing dentures in water or a denture cleanser solution when they are not being worn helps the denture retain its shape, remain pliable and keeps it from drying out."
+    },
+    {
+     "src": "ada-dentures",
+     "loc": "General Denture Care/Maintenance",
      "quote": "Dentures should never be placed in hot or boiling water as it could cause them to warp."
     },
     {
      "src": "ds-review-2023",
      "loc": "Management",
-     "quote": "Patients should be advised on meticulous plaque control and the avoidance of the nocturnal wearing of dentures"
+     "quote": "Patients should be advised on meticulous plaque control and the avoidance of the nocturnal wearing of dentures, usually for eight hours per day"
     }
    ],
    "see": [
@@ -6384,8 +6444,8 @@
    "id": "CDN-21",
    "status": "verified",
    "risk": "high",
-   "claim": "Excess zinc can cause nerve damage, especially in the hands and feet (through copper deficiency, per case reports). FDA: case reports linking numbness, tingling and nerve damage to zinc-containing denture adhesives involved chronic overuse of at least two tubes a week, while a 2.4-ounce tube used for upper and lower dentures should last 7-8 weeks; FDA has not found conclusive evidence of harm with use as labeled, and asked makers to add overuse directions, label zinc and consider replacing it. Patients should stop and see a physician if numbness or tingling develops. The ACP recommends avoiding zinc-containing adhesives as a precaution and using only 3-4 pea-sized amounts per denture; adhesive should be removed daily.",
-   "conditions": "FDA page content current as of 09/04/2018 (the 2011 notice to manufacturers). The copper-deficiency mechanism is in the medical case literature, not quoted here: don't key it from this record alone.",
+   "claim": "Excess zinc in the body can cause nerve damage, especially in the hands and feet, appearing slowly over time. FDA: case reports linking nerve damage, numbness and tingling to zinc-containing denture adhesives involved chronic overuse of at least two tubes a week, while a 2.4-ounce tube used for upper and lower dentures should last 7-8 weeks; FDA has not found conclusive evidence of harm with use as labeled, and asked makers to consider overuse directions, labeling zinc as an ingredient and replacing zinc. Stop the adhesive and consult a physician if numbness or tingling develops in the extremities. The ACP recommends avoiding zinc-containing adhesives as a precaution, using only 3-4 pea-sized dollops per denture, and removing adhesive daily.",
+   "conditions": "FDA page content current as of 09/04/2018; it links the FDA's February 23, 2011 letter of notice to denture adhesive manufacturers (not read here). The FDA's requests to makers are things to 'consider', not requirements. The copper-deficiency mechanism is in the medical case literature, not in these sources: don't key it from this record.",
    "stem_names": [
     "FDA"
    ],
@@ -6406,6 +6466,16 @@
     },
     {
      "src": "fda-denture-adhesives",
+     "loc": "Zinc and Potential Risk",
+     "quote": "This damage appears slowly, over an extended period of time."
+    },
+    {
+     "src": "fda-denture-adhesives",
+     "loc": "Reports of Problems",
+     "quote": "linking negative reactions such as nerve damage, numbness or tingling sensations from denture adhesives that contain zinc to chronic overuse of the products."
+    },
+    {
+     "src": "fda-denture-adhesives",
      "loc": "Reports of Problems",
      "quote": "The subjects of these case reports used at least two tubes of zinc-containing denture adhesive each week."
     },
@@ -6413,6 +6483,21 @@
      "src": "fda-denture-adhesives",
      "loc": "Reports of Problems",
      "quote": "The FDA has not found conclusive evidence that these problems result from using zinc-containing denture adhesive as instructed in the product labeling."
+    },
+    {
+     "src": "fda-denture-adhesives",
+     "loc": "Reports of Problems",
+     "quote": "the FDA asked makers of zinc-containing denture adhesives to consider: Including directions that will prevent overuse if zinc is an ingredient."
+    },
+    {
+     "src": "fda-denture-adhesives",
+     "loc": "Reports of Problems",
+     "quote": "Modifying the labeling to specify that the product contains zinc as an ingredient, if appropriate and consider replacing zinc with an ingredient that presents less health risks in situations of overuse."
+    },
+    {
+     "src": "fda-denture-adhesives",
+     "loc": "Consumer advice",
+     "quote": "Stop using the denture adhesive and consult your physician if you experience symptoms such as numbness or tingling sensations in the extremities."
     },
     {
      "src": "ada-dentures",
@@ -7074,10 +7159,16 @@
    "id": "IMP-9",
    "status": "verified",
    "risk": "high",
-   "claim": "Keep about 2 mm of bone between the apex of a mandibular implant and the inferior alveolar (mandibular) canal: this safety distance (Misch and Crawford, later corroborated) remains the standard reference. In a 2025 systematic review, no neurosensory changes were reported with implants 2 mm or more from the canal (or 1-2 mm), but 68% with implants 0-1 mm from it.",
-   "conditions": "The 2 mm margin came from panoramic-based studies and is still the standard even with CBCT; it is a rule of thumb, not a sharp threshold (one included study found no difference). The incidence figures are pooled from a small number of studies.",
+   "claim": "The traditional safety distance between a mandibular implant and the inferior alveolar (mandibular) canal is 2 mm (Misch and Crawford, corroborated by Bartling), and it remains the standard reference even in the CBCT era. A 2025 systematic review and meta-analysis found 0% neurosensory alterations with implants 2 mm or more and 1-2 mm from the canal, 68% at 0-1 mm and 53% for implants intruding into the canal, and concluded that 1 mm might be safe while implants closer than 1 mm show neurosensory alterations.",
+   "conditions": "Key 2 mm as the conventional safety margin; don't key 1 mm as the standard, and don't present the review as setting 2 mm (it reports 2 mm as the historical standard, from panoramic-based studies). Pooled from few studies.",
    "data": {
-    "ian_safety_margin_mm": 2
+    "ian_safety_margin_mm": 2,
+    "review_incidence_pct": {
+     "ge2mm": 0,
+     "1-2mm": 0,
+     "0-1mm": 68,
+     "intruding": 53
+    }
    },
    "cites": [
     {
@@ -7088,7 +7179,7 @@
     {
      "src": "ian-safety-distance",
      "loc": "Introduction",
-     "quote": "the 2 mm safety distance based on panoramic X-ray studies remains a standard reference"
+     "quote": "Although more accurate diagnostic modalities, such as cone-beam computed tomography (CBCT) appeared in this field, the 2 mm safety distance based on panoramic X-ray studies remains a standard reference"
     },
     {
      "src": "ian-safety-distance",
@@ -7098,7 +7189,22 @@
     {
      "src": "ian-safety-distance",
      "loc": "Abstract: results",
+     "quote": "Similarly, for distances between 1-2 mm from the mandibular canal, the incidence remained at 0%."
+    },
+    {
+     "src": "ian-safety-distance",
+     "loc": "Abstract: results",
      "quote": "However, for implants placed at a distance of 0-1 mm from the mandibular canal, the incidence of neurosensory alterations was 68%."
+    },
+    {
+     "src": "ian-safety-distance",
+     "loc": "Abstract: results",
+     "quote": "Additionally, patients with implants that intruded into the canal had an incidence of 53% in the development of neurosensorial alterations."
+    },
+    {
+     "src": "ian-safety-distance",
+     "loc": "Abstract: conclusions",
+     "quote": "A distance of 1 mm from the mandibular canal might be safe. Implants placed at a distance less than 1 mm from the mandibular canal exhibit neurosensory alterations."
     }
    ],
    "see": [
@@ -7139,6 +7245,11 @@
      "src": "juodzbalys-mental-foramen-2010",
      "loc": "Anterior loop: radiographs",
      "quote": "Clinicians should not rely on panoramic radiographs for identifying the anterior loop of the mental nerve during implant treatment planning."
+    },
+    {
+     "src": "juodzbalys-mental-foramen-2010",
+     "loc": "Conclusions",
+     "quote": "A high percentage of false-positive and false-negative occurs when diagnosing the anterior loop with radiographs."
     }
    ],
    "see": [
@@ -7157,8 +7268,8 @@
    "id": "IMP-11",
    "status": "partial",
    "risk": "high",
-   "claim": "After implant-related inferior alveolar nerve injury, most sensory changes resolve: about 80% of cases recover normal sensation within 6 months and 91% by 1 year. For painful neuropathy, a case series found improvement when the implant was removed within 3 months but not when it was removed after 4 months, so early recognition (and early removal of an implant that encroaches on the canal) matters. CBCT is the imaging for a postoperative neurosensory change.",
-   "conditions": "Partial: the recovery figures and the removal-timing finding come from one 2025 systematic review, the timing from a single case series it cites; specific protocols (e.g., removal within 36 hours, steroids) are not in these sources: don't key them. CBCT indication from ACP (IMP-4). OMS management details belong to the oms unit.",
+   "claim": "Most inferior alveolar nerve injuries recover: about 80% regain normal sensation within 6 months and 91% fully recover by 1 year (figures cited for IAN injuries in general). For neuropathic pain after implant placement, one case series of 26 patients found improvement when the implant was removed within three months but not when it was removed after four months, so early recognition matters. CBCT is recommended (ACP) to evaluate postoperative neurosensory impairment.",
+   "conditions": "Partial: the recovery figures are a secondary citation in the 2025 review's introduction, about IAN lesions generally (mainly iatrogenic), not implant-specific; the removal-timing finding is from a single case series the review cites. Specific protocols (e.g., removal within 36 hours, steroids, removing an implant that encroaches on the canal) are not in these sources: don't key them. CBCT indication from ACP (IMP-4). OMS management details belong to the oms unit.",
    "cites": [
     {
      "src": "ian-safety-distance",
@@ -7168,7 +7279,7 @@
     {
      "src": "ian-safety-distance",
      "loc": "Discussion",
-     "quote": "noting that those who had implant removal within three months experienced symptom improvement."
+     "quote": "one case series report observed 26 patients with neuropathic pain, noting that those who had implant removal within three months experienced symptom improvement."
     },
     {
      "src": "ian-safety-distance",
@@ -7424,8 +7535,8 @@
    "id": "IMP-17",
    "status": "verified",
    "risk": "high",
-   "claim": "Smoking is the best-supported patient risk factor for implant failure: a 2021 meta-analysis found failure odds about 2.4 times those of nonsmokers (a 140% higher risk), in both jaws; a 2013 meta-analysis found relative risks of 1.92 for smoking and 2.28 for head and neck radiotherapy, but no significant effect of diabetes (RR 0.90, 5 studies), calling for more study of diabetes and osteoporosis.",
-   "conditions": "Pooled observational data. 'Uncontrolled' diabetes as a relative contraindication is common teaching but not shown by these pooled data (they did not separate glycemic control): don't key diabetes as a proven failure risk. Radiotherapy and osteoradionecrosis: medcx ORN-*. For peri-implantitis risk factors see perio PI-5.",
+   "claim": "Smoking raises implant failure: a 2021 meta-analysis found odds of failure about 2.4 times those of nonsmokers (the authors: a 140.2% higher risk), significant in both the maxilla and the mandible; a 2013 meta-analysis found relative risks of 1.92 for smoking and 2.28 for radiotherapy, with no significant effect of diabetes (RR 0.90, 5 studies) or osteoporosis (RR 1.09, 4 studies), calling for more study of both.",
+   "conditions": "Pooled observational data. Neither source ranks smoking against other risk factors: don't key it as 'the best-supported' or the largest risk (the 2013 radiotherapy RR is higher). 'Uncontrolled' diabetes as a relative contraindication is common teaching but not shown by these pooled data (they did not separate glycemic control): don't key diabetes as a proven failure risk. Radiotherapy and osteoradionecrosis: medcx ORN-*. For peri-implantitis risk factors see perio PI-5.",
    "stem_names": [
     "meta-analysis"
    ],
@@ -7433,13 +7544,19 @@
     "smoking_OR_2021": 2.402,
     "smoking_RR_2013": 1.92,
     "radiotherapy_RR_2013": 2.28,
-    "diabetes_RR_2013": 0.9
+    "diabetes_RR_2013": 0.9,
+    "osteoporosis_RR_2013": 1.09
    },
    "cites": [
     {
      "src": "smoking-implants-sr-2021",
      "loc": "Abstract: results",
      "quote": "implants in smokers had a higher failure risk in comparison with non-smokers (OR 2.402, p"
+    },
+    {
+     "src": "smoking-implants-sr-2021",
+     "loc": "Abstract: results",
+     "quote": "statistically significant in the maxilla (OR 2.910, p < 0.001), as well as in the mandible (OR 2.866"
     },
     {
      "src": "smoking-implants-sr-2021",
@@ -7450,6 +7567,11 @@
      "src": "implant-risk-factors-ma-2013",
      "loc": "Abstract: results",
      "quote": "The pooled RRs showed a direct association between smoking (n = 33; RR = 1.92; 95% CI, 1.67–2.21) and radiotherapy (n = 16; RR = 2.28; 95% CI, 1.49–3.51) and the risk of dental implant failure, whereas no inverse impact of diabetes (n = 5; RR = 0.90; 95% CI, 0.62–1.32) on the risk of dental implant failure was found."
+    },
+    {
+     "src": "implant-risk-factors-ma-2013",
+     "loc": "Abstract: results",
+     "quote": "The influence of osteoporosis on the risk of dental implant failure was direct but not significant (n = 4; RR = 1.09"
     },
     {
      "src": "implant-risk-factors-ma-2013",
@@ -7505,8 +7627,8 @@
    "id": "IMP-19",
    "status": "verified",
    "risk": "high",
-   "claim": "Implants and antiresorptives (AAOMS 2022): avoid placing implants in oncology patients receiving parenteral antiresorptive or antiangiogenic therapy. In osteoporosis patients implants are not contraindicated, but they should be told of the low risks (MRONJ, early and late implant failure); the MRONJ risk after implant placement with denosumab for osteoporosis has been reported at 0.5%. Most implant-related necrosis is late (more than 12 months), often around implants placed before the drug was started, and presents as en bloc failure with the implant still osseointegrated inside the sequestrum.",
-   "conditions": "AAOMS says robust data don't exist and available data conflict; caution is suggested with longer therapy (some reviews: posterior jaw, more than 3 years of bisphosphonate, systemic corticosteroids). The MRONJ case definition and staging are medcx MR-1/MR-2; cancer-patient prevention (MR-6) already records that implants are contraindicated there.",
+   "claim": "Implants and antiresorptives (AAOMS 2022): avoid placing implants in oncology patients receiving parenteral antiresorptive or antiangiogenic therapy. In osteoporosis patients robust data are lacking and conflicting; if implants are placed, informed consent should include the low risk of MRONJ and of early and late implant failure, and the patient should be on a regular long-term recall. The MRONJ risk after implant placement in patients treated with denosumab has been reported at 0.5%. Most implant-related necrosis is late (more than 12 months), often at implants placed before bisphosphonate therapy began, and typically presents as en bloc failure with the implant still osseointegrated within the sequestrum.",
+   "conditions": "AAOMS says robust data don't exist and available data conflict; caution is suggested with longer therapy (some reviews: posterior jaw, more than 3 years of bisphosphonate, systemic corticosteroids). The 0.5% sentence doesn't name the indication: don't key it as osteoporosis-specific. 'Elective dentoalveolar surgery does not appear to be contraindicated' is said of patients on oral bisphosphonates, about dentoalveolar surgery in general, not implants specifically. The late-necrosis data are for bisphosphonates; AAOMS considers RANKL inhibitors and other targeted therapies to carry a similar risk, without prospective studies. The MRONJ case definition and staging are medcx MR-1/MR-2; cancer-patient prevention (MR-6) already records that implants are contraindicated there.",
    "stem_names": [
     "AAOMS"
    ],
@@ -7540,6 +7662,21 @@
      "src": "aaoms-mronj-2022",
      "loc": "Implants in osteoporosis patients",
      "quote": "In summary, robust data do not exist, and available data are conflicting."
+    },
+    {
+     "src": "aaoms-mronj-2022",
+     "loc": "Risk after dentoalveolar surgery (PAGE 8-9)",
+     "quote": "In general, elective dentoalveolar surgery does not appear to be contraindicated in this group."
+    },
+    {
+     "src": "aaoms-mronj-2022",
+     "loc": "Implants in osteoporosis patients",
+     "quote": "AAOMS considers this to have a similar level of risk."
+    },
+    {
+     "src": "aaoms-mronj-2022",
+     "loc": "Implants in osteoporosis patients",
+     "quote": "AAOMS suggests that if dental implants are placed, informed consent should be provided to include the low risk of MRONJ, as well as early and late implant failure. These patients should be placed on a regular long-term recall schedule."
     }
    ],
    "see": [
