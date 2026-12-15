@@ -3,6 +3,19 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-15 (T-21 part B, pros):** pros is `taught` with 80 of its 84 items checked: 41 standalone, 39 in 9 cases
+(c-pros-0006 has 4, c-pros-0009 2), cog 8/50/22 (level 3 27.5%, level 1 10.0%), 7 negatives (8.8%), key positions
+24/18/18/20. Run alongside Codex's ortho part B at Sam's request. Fourteen helper agents drafted the 84 (one per case, five
+standalone batches; `verify/pros-r1/drafter-notes.md`); the lead fixed the lint's errors and copied runs. **Stage 4**
+(`verify/pros-r1`, two reads on the 11 high-risk items): 54 pass, 30 fix, 0 reject, 3 with a high issue (0140, 0142, 0165).
+Six fixer agents (`verify/pros-r1/fixes.md`) changed the 30 and five case boxes, with the lead's calls (three options kept
+for Newton's types and the retention-stability-support triad; no 0.5 mm as zirconia's reduction; no finish-line-only
+pairs). **Stage 4b**: round 2 (`verify/pros-r2`, 41 items, two reads each) passed 38; the lead ruled 0101 and 0159 a pass
+(three options allowed) and dropped 0139 (later stems had to name its key; the plan went into c-pros-0009's box); round 3
+(11 items) passed 8 and dropped 0128, 0142 and 0163. Their ids are retired and NEXT.md lists what to write again. One fact
+fix: CDN-15's claim (and the notes) said "labial surface" where its quote says "incisal edges". The session stopped once on
+the 5-hour usage limit (the stage-4 checkers) and resumed after the reset.
+
 **2026-12-15 · T-21 Part B, orthodontics, occlusion and TMD.** Sam authorized Codex drafting and independent Codex checks
 for this unit. All 48 questions are checked. The 29 standalone items and 19 decisions in five cases cover 39 concepts in nine
 sections. Cognitive levels are 4/30/14, with six negatives. The source checker matched 185 citations against 15 public sources.
