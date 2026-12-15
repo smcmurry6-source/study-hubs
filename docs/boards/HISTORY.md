@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-15, T-21 Part A, ortho.** Sam asked Codex to take the next unit while Claude worked on pros.
+Nine sections cover growth and occlusion through orofacial pain. All 185 citations for 90 facts matched 15 sources.
+A fresh reader passed both high-risk records (TMD-10 and OFP-3). The two loose matches in OTM-3 and OTM-9 are
+subscripts in the oxygen notation, checked by hand. The 48-question blueprint includes 19 decisions in five cases,
+cog 4/30/14 and six negatives. The unit is upcoming with no new items. See the blueprint for limits and Part B.
+
 **Done 2026-12-13 (T-21 part B, oper):** oper is `taught` with 79 of its 84 items checked: 47 standalone, 32 in 8
 cases (c-oper-0001 and c-oper-0007 now have 4 and 3), cog 8/50/21 (level 3 26.6%, level 1 10.1%), 9 negatives (11.4%), key
 positions 20/15/15/20. Before drafting, c-oper-0006 became a nursing mother of a 4-month-old instead of a pregnant patient
