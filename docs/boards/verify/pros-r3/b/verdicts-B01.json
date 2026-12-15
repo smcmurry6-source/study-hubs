@@ -1,0 +1,43 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"tags","severity":"low","detail":"Stem preamble 'Before her diagnostic cast is used to design the cobalt-chromium framework' adds nothing to the classification task.","suggestion":"Trim to 'How is her mandibular arch classified under the Kennedy system?'"}
+]},
+{"id":"R02","verdict":"fix","issues":[
+ {"check":"key","severity":"medium","detail":"Option D says only 'Rest', but the fail-safe action of an RPI depends on a MESIAL rest: with a distal rest (as in option A) the fulcrum sits distal to a midfacial I-bar tip and it would not disengage. As written the key is underspecified and the rationale (which leans on fulcrum position) cannot be applied to it; the cited fact also notes the mesial rest is not in the sources.","suggestion":"Reword D to 'Mesial rest, distal proximal plate and an I-bar in the midfacial undercut' and state the mesial-rest/fulcrum reasoning in the explanation (add a source for the mesial rest)."},
+ {"check":"distractor","severity":"medium","detail":"B and C are both eliminated by the same single box fact ('no distofacial undercut'), so they collapse into one distractor; students need only spot that line, not understand rotation.","suggestion":"Replace one with a distractor that tests the concept, e.g. 'Distal rest and a wrought-wire circumferential arm in the midfacial undercut' or 'Mesial rest and a circumferential arm in the mesiofacial undercut' (and make sure it is clearly inferior), or a back-action/ring clasp."},
+ {"check":"giveaway","severity":"low","detail":"D is the longest and the only three-component option; the box line on vestibular depth/no soft-tissue undercut exists only to clear the I-bar.","suggestion":"Balance option length (e.g. name components in every option) and add a box finding that matters to another option."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"C and D are a mirrored pair, so the answer is one of two; the key also repeats the glossary phrase 'on the opposite side of the fulcrum line' nearly verbatim.","suggestion":"Make it applied: offer specific sites (e.g. rests on the canines 22 and 27; distal rests on 21 and 28; the lingual flange of the bases; the facial undercuts of 21 and 28)."},
+ {"check":"tags","severity":"low","detail":"The case adds nothing: the item is answerable as pure recall without the box.","suggestion":"Tie it to her teeth (choose among named rest sites) to justify cognitive level 2."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"A ('needs less room') and D ('6 mm fits no major connector') are weak; few examinees would pick them.","suggestion":"Consider a lingual bar placed higher to clear the floor of the mouth, or a sublingual bar, as a more plausible distractor."},
+ {"check":"current","severity":"low","detail":"The 8 mm threshold is only partially sourced (study inclusion criterion); some texts cite about 7 mm. The key holds either way at 6 mm.","suggestion":"Keep 'about 8 mm' wording; add a textbook-level source if one can be cited."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"current","severity":"low","detail":"Clinical trials (e.g. Frank et al. 2004) and later reviews have not shown a clear outcome advantage of the altered cast technique over a single impression; it remains standard teaching, so the key stands, but the explanation's 'improves force distribution' is stated more firmly than the evidence.","suggestion":"Soften to 'is the recommended technique to record the ridges in their supporting form' and avoid outcome claims."},
+ {"check":"rationale","severity":"low","detail":"C's why says a new full-arch impression 'records the ridges independent of the framework', but the glossary uses 'independent of' to describe the altered cast impression itself (independent of the initial impression of the teeth), which may confuse.","suggestion":"Reword C's why: 'a new conventional impression does not record the ridges relative to the seated framework.'"},
+ {"check":"giveaway","severity":"low","detail":"D is the only option that mentions the framework the stem just described.","suggestion":"Mention the framework in another option, e.g. 'Pick-up impression of the framework seated in a new full-arch impression'."}
+]},
+{"id":"R06","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"high","detail":"Each option spells out the defining features of its Newton type ('generalized redness over the whole denture-bearing area', 'localized, pinpoint', 'granular, papillary'), so students match the box wording ('entire palatal mucosa... matching the denture's outline', 'smooth') to the option without knowing the Newton classification.","suggestion":"Give options as labels only (e.g. 'Newton type I / II / III') or ask for the description of type II; move the definitions to the why lines."},
+ {"check":"style","severity":"medium","detail":"Only three options; the style requires four single-best-answer options.","suggestion":"Add a fourth plausible option, e.g. 'Not denture stomatitis: contact allergy to the denture base' or 'Erythematous (atrophic) candidiasis unrelated to the denture', or convert the item to ask for the diagnosis plus type."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"Box gives the brand name 'Coumadin®' alongside warfarin.","suggestion":"Use the generic name only."},
+ {"check":"ambiguity","severity":"low","detail":"Nystatin oral suspension contains sucrose, a consideration in a patient with type 2 diabetes; the plan also omits denture disinfection and remaking the ill-fitting dentures (equal across options, so not a key problem).","suggestion":"Optionally specify 'nystatin applied to the denture fitting surface (or pastilles/ointment)' and note in the explanation that the dentures will be remade."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The box does not say whether the 66 mm rest measurement was taken with the dentures in; also an excessive OVD in 9-year-old dentures on resorbed ridges is unusual and only implicitly explained by the outside reline.","suggestion":"Write 'Nose-to-chin with dentures in: 66 mm at rest, 65 mm in occlusion' and optionally note the mandibular reline 'raised the bite' in the history or explanation."},
+ {"check":"giveaway","severity":"low","detail":"C and D are a mirrored pair.","suggestion":"Acceptable; could replace D with 'Anterior teeth set too far labially' as a speech-related distractor."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"current","severity":"low","detail":"The ACP statement is cited as 2015, reaffirmed 2018, read via the ADA page; the year should not be keyed in case it has been reaffirmed again.","suggestion":"Refer to 'the ACP position statement on denture replacement' without dates in student-facing text."},
+ {"check":"rationale","severity":"low","detail":"Explanation omits that a chairside reline over active denture stomatitis is itself inadvisable and that tissue must be treated before new impressions; this strengthens why B is wrong.","suggestion":"Add a clause to B's why and the explanation."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"In the same case set, R09 option C ('Switch her to a zinc-free adhesive') flags zinc as a problem before R10 asks about it.","suggestion":"Change R09 option C to 'Recommend a stronger adhesive applied once a day' or similar without mentioning zinc."},
+ {"check":"rationale","severity":"low","detail":"Her diabetes (and metformin-related B12 deficiency) are competing causes of neuropathy; the key covers them via physician evaluation, but the explanation does not say so.","suggestion":"Add one sentence: diabetes or metformin could also explain it, which is why the physician evaluates, but the cream is stopped regardless."}
+]}
+]
