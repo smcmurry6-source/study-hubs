@@ -279,7 +279,7 @@
 }));
 
 /* ---- gfx/portrait ---- */
-/* Seeded geometric patient portraits. Options: age, skinTone (1-10), hairStyle (0-5), hairTone (1-8), glasses, shirtTone (1-6). */
+// Seeded, layered character illustrations. No diagnostic information is drawn.
 (function () {
   'use strict';
   function clamp(v, a, b) { v = Number(v); return Number.isFinite(v) ? Math.max(a, Math.min(b, Math.round(v))) : a; }
@@ -300,60 +300,130 @@
     };
   }
   function pick(rand, n) { return Math.floor(rand() * n); }
-  function hairShape(style, fill, rand) {
-    var paths = [
-      '<path d="M38 67c-4-19 2-35 15-40 13-6 30-3 38 7 7 8 8 18 4 34l-8-9-3-12c-8 7-22 11-43 11z"/>',
-      '<path d="M38 66c-4-20 2-35 16-41 15-7 34-2 41 12 4 8 3 19 1 29l-9-11c-9 1-18-5-21-13-5 13-15 18-28 24z"/>',
-      '<path d="M39 66c-5-18 1-34 15-41 14-7 31-4 40 7 8 10 7 24 4 34l-9-9-3-12c-10 9-25 11-40 11z"/>',
-      '<path d="M38 66c-5-19 1-35 15-42 15-8 34-2 42 12 5 9 3 21 1 34l-5 23-8 7V58c-9 3-24 3-37-3v46l-8-7z"/>',
-      '<path d="M38 66c-5-19 0-34 14-42 16-9 35-3 44 12 5 8 3 20 1 34l-8-11-3-12c-9 8-22 10-40 9v36l-8-8z"/>',
-      '<path d="M39 63c-4-16 1-30 13-37 13-8 31-6 40 5 7 8 8 19 5 32l-8-8-3-11c-10 7-26 9-39 7z"/>'
-    ];
-    var html = '<g fill="' + fill + '">' + paths[style];
-    if (style === 2 || style === 4) {
-      for (var i = 0; i < 7; i++) html += '<circle cx="' + (43 + i * 7) + '" cy="' + (39 - Math.round(rand() * 4)) + '" r="' + (5 + Math.round(rand() * 2)) + '"/>';
-    }
-    if (style === 3) html += '<path d="M42 82c5 9 12 13 22 13s17-4 22-13v17H42z"/>';
-    return html + '</g>';
+  function portraitSvg(seed, options={}){
+    const random=rng(seed), choose=arr=>arr[pick(random,arr.length)];
+    const age=clamp(options.age??(18+pick(random,62)),0,110);
+    const child=age<14, mature=age>50, older=age>64;
+    const woman=options.female??(random()<.5);
+    const skin=clamp(options.skinTone??(1+pick(random,10)),1,10);
+    const style=clamp(options.hairStyle??choose(woman?[1,2,3,4,3]:[0,0,2,5,0]),0,5);
+    const long=style===3 || style===4 || (woman && style===1);
+    const hair=clamp(options.hairTone??(older?choose([7,8,8,3]):choose([1,1,2,2,3,4,5,6])),1,8);
+    const glasses=options.glasses??(random()<(mature ? .49 : .18));
+    const shirt=clamp(options.shirtTone??1+pick(random,6),1,6);
+    const beard=!woman && age>21 && random()<.43;
+    const base=['#744232','#865441','#a26449','#af7257','#c17d59','#d48f67','#df9975','#e6a783','#f0b69b','#f5c6aa'][skin-1];
+    const locks=['#211b25','#302129','#54352f','#773f2c','#98603d','#bf915f','#555160','#bdb6b2'][hair-1];
+    const cloth=['#276c78','#744259','#3d518c','#985037','#496475','#406455'][shirt-1];
+    const iris=choose(['#71422a','#492d23','#4b696a','#6b6843','#40312d']);
+    const id='cs'+seedValue(seed)+'-';
+    const paint=k=>'url(#'+id+k+')';
+    const shade=(color,amount)=>{
+      const rgb=color.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16));
+      return 'rgb('+rgb.map((v,i)=>Math.round(v+(amount<0?v-[27,12,34][i]:[255,232,200][i]-v)*amount)).join(',')+')';
+    };
+    const swatch=(key,color,radial=false)=>{
+      const tag=radial?'radialGradient':'linearGradient';
+      const coords=radial?'cx=".38" cy=".44" r=".61"':'x2=".93" y2=".35"';
+      return `<${tag} id="${id+key}" ${coords}>
+        <stop stop-color="${shade(color,radial ? .36 : .48)}"/><stop offset=".43" stop-color="${color}"/>
+        <stop offset=".84" stop-color="${shade(color,-.48)}"/><stop offset="1" stop-color="${shade(color,-.75)}"/></${tag}>`;
+    };
+    const shadow=shade(base,-.62), light=shade(base,.71);
+    // Keep separate streams so anatomy stays consistent when accessories change.
+    const shape=rng(seedValue(seed)^0xa4b1da);
+    const cheek=(woman || child?72:77)+pick(shape,7);
+    const chin=(child?239:woman?256:264)+pick(shape,12);
+    const jaw=child?50:43+pick(shape,woman?14:23);
+    const tip=14+pick(shape,woman?11:19);
+    const brow=pick(shape,8)-4;
+    const tilt=pick(shape,13)-6;
+    const spacing=36+pick(shape,7);
+    const openness=(child?1.08:.8+shape()*.28).toFixed(2);
+    const outline=`M0 42 Q88 34 84 132L${cheek} 193Q${cheek-4} 216 ${jaw} ${chin-27} L${tip} ${chin-4} Q0 ${chin+6} -${tip} ${chin-4}L-${jaw} ${chin-27}Q-${cheek-4} 216 -${cheek} 193L-84 132Q-88 34 0 42Z`;
+    const repeat=(count,draw)=>Array.from({length:count},(_,i)=>draw(i)).join('');
+    const both=draw=>[1,-1].map(s=>`<g transform="scale(${s} 1)">${draw(s)}</g>`).join('');
+    const eyeWidth=child?1.1:.93+random()*.14;
+    const smile=2+pick(random,6);
+    const mouthWidth=(child ? .78:.88+random()*.22).toFixed(2);
+    const lips=woman && !child?'#a24045':shade(base,-.35);
+    const headWidth=(.92+random()*.15).toFixed(2);
+    const angle=pick(random,7)-3;
+    return `<svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg" data-age="${age}" data-skin-tone="${skin}" data-hair-style="${style}" data-glasses="${!!glasses}" aria-hidden="true">
+      <defs>${swatch('face',base,true)}${swatch('hair',locks)}${swatch('curl',locks,true)}${swatch('neck',base)}${swatch('cloth',cloth,true)}${swatch('eye',iris,true)}
+        <radialGradient id="${id}blush"><stop stop-color="#ba3234" stop-opacity=".3"/><stop offset="1" stop-color="#ba3234" stop-opacity="0"/></radialGradient>
+        <linearGradient id="${id}reflection" x2=".6" y2="1"><stop stop-color="#beeeff" stop-opacity=".48"/><stop offset=".54" stop-color="#bce8ff" stop-opacity=".04"/></linearGradient>
+        <clipPath id="${id}lid"><path d="M-20 2Q-3-14 20-2Q3 11-20 2"/></clipPath>
+      </defs>
+      <g transform="translate(210 ${child?32:0})">
+        ${long?`<path fill="${paint('hair')}" d="M-91 97Q-73 6 0 32Q94 18 96 115L131 318H-135Z"/>`:''}
+        <path fill="${paint('neck')}" d="M-46 179H47L49 274Q50 300 108 312L0 400-102 314Q-48 291-48 274Z"/>
+        <path fill="${shadow}" opacity=".74" d="M-47 230H48V280Q-8 304-47 256Z"/>
+        <path fill="${paint('cloth')}" stroke="#f4be91" stroke-width="2" d="M-220 458L-204 375Q-198 331-157 320L-65 284Q-49 330 0 339Q47 334 66 284L166 322Q203 334 209 387L220 458Z"/>
+        ${both(()=>`<path fill="${shade(cloth,-.55)}" d="M0 352Q43 337 57 276L79 284Q65 344 0 366M81 298 116 348 72 318 30 359ZM174 350 137 449 130 408Z"/>
+          <path fill="none" stroke="${shade(cloth,.44)}" d="M2 364Q62 337 76 286L110 337M129 312 182 337"/>`)}
+        <g transform="rotate(${angle} 0 235) scale(${headWidth} 1)">
+        ${both(()=>`<path fill="${paint('neck')}" d="M73 147C111 111 101 172 88 188Q69 203 73 147Z"/>
+          <path fill="${shadow}" d="M81 157Q98 131 93 157Q85 151 88 172L78 179Z"/>`)}
+        <path d="${outline}" fill="${paint('face')}" stroke="${shadow}" stroke-width="1.3"/>
+        <path fill="#ffda9c" opacity=".34" d="M-83 132Q-91 59-19 44Q-76 67-77 142L-69 196-77 177Z"/>
+        ${both(s=>`<ellipse cx="51" cy="177" rx="29" ry="25" fill="${paint('blush')}"/>
+          <path fill="${shadow}" opacity=".14" d="M5 121Q37 96 74 124L58 147Q34 163 14 139L10 165Z"/>
+          <path d="M16 119Q46 ${101+brow} 70 ${122+brow}Q51 ${109+brow} 32 117L17 ${woman?122:126}Z" fill="${shade(locks,-.38)}"/>
+          <path fill="none" stroke="${shadow}" stroke-width="1.5" d="M19 136Q35 118 61 ${132+tilt/3}"/>
+          <g transform="translate(${spacing} 140) rotate(${tilt}) scale(${eyeWidth} ${openness})">
+            <g class="ch-eye"><g clip-path="url(#${id}lid)">
+              <rect x="-21" y="-12" width="43" height="24" fill="#ede0cf"/>
+              <circle r="8.5" fill="${paint('eye')}" stroke="#271521"/>
+              <circle cy="-.5" r="4.7" fill="#151121"/><circle cx="${-3*s}" cy="-3" r="2" fill="white"/>
+              <circle cx="${4*s}" cy="2" r=".85" fill="#ffd8a3"/>
+            </g>
+            <path fill="#241522" d="M-20 2Q-4-${woman?19:15} 23-4L19 0Q0-12-20 2"/>
+            <path fill="none" stroke="${shadow}" d="M-14 5Q3 11 16 1"/>
+            </g>
+          </g>
+          <path fill="none" stroke="${shadow}" opacity=".52" d="M19 148Q34 160 54 149"/>
+          <path fill="${light}" opacity=".19" d="M28 155Q45 158 66 147Q60 166 28 155Z"/>
+          ${shape()>.62?repeat(23,()=>`<circle cx="${20+pick(random,43)}" cy="${153+pick(random,25)}" r="${.4+random()}" fill="${shadow}" opacity=".18"/>`):''}
+          ${mature?`<path fill="none" stroke="${shadow}" opacity=".38" stroke-width="1.1" d="M19 187Q35 197 39 222M58 144l13 5M57 145l12 9M18 151Q35 165 54 155M0 100 38 98M0 92 30 91"/>`:''}`)}
+        <g transform="translate(0 ${child?-10:0}) scale(${.75+random()*.55} ${child?.98:1})">
+          <path fill="${shadow}" opacity=".28" d="M9 135Q7 158 16 177Q25 189 10 187L0 192 -17 185Q6 184 7 170Z"/>
+          <path fill="${light}" opacity=".28" d="M-5 136Q-4 167-11 178L3 176Z"/>
+          <path fill="${shadow}" d="M-17 180Q-15 177-10 184Q-2 190 8 184Q17 177 17 184Q4 190 0 191Q-20 187-17 180"/>
+          <path fill="${shade(base,-.88)}" d="M-16 185q2-4 8 1Zm32 0q-2-4-8 1Z"/>
+          <ellipse cx="-4" cy="179" rx="5" ry="2" fill="${light}" opacity=".8"/>
+        </g>
+        ${beard?`<path fill="${paint('hair')}" opacity=".74" d="M-78 162Q-51 226-37 211Q-24 193 0 198Q27 191 39 211Q51 226 78 164L74 203Q75 221 32 257Q0 293-32 257Q-75 219-74 203ZM-31 211Q0 202 31 211L19 231H-21Z" fill-rule="evenodd"/>
+          ${repeat(116,()=>{
+            const x=pick(random,103)-51,y=230+pick(random,24)-Math.abs(x)*.25;
+            return `<path d="M${x} ${y}l${-x/22} 5" stroke="${shade(locks,.34)}" opacity=".33"/>`;
+          })}`:''}
+        <g transform="translate(0 ${child?201:214}) scale(${mouthWidth} ${woman ? .9:.7})">
+          <path fill="${shadow}" opacity=".5" d="M-17 16Q0 26 17 16Q0 19-17 16"/>
+          <path fill="${lips}" d="M-32 -${smile}Q-17-3-9-7L0-5 9-7Q21-3 32 -${smile}Q0 28-32 -${smile}Z"/>
+          <path fill="#3d1923" d="M-34 -${smile}Q-14-2 0 0Q15-2 34 -${smile}Q0 8-34 -${smile}"/>
+          <path stroke="${light}" opacity=".72" fill="none" stroke-width="2" d="M-12 7q7 3 16 0"/>
+        </g>
+        ${glasses?both(()=>`<path fill="${paint('reflection')}" stroke="#231b29" stroke-width="4" d="M6 132Q15 121 72 126L69 145Q65 165 39 164Q11 165 6 132ZM0 134H6M72 131 84 128"/>`):''}
+        ${style===5 && mature?both(()=>`<path fill="${paint('hair')}" d="M81 148Q108 63 37 47Q77 81 69 100Z"/>`):style===2?`<path d="M-85 150Q-115 10 1 26Q109 11 84 152L70 114 61 77Q-5 63-67 86L-76 120Z" fill="${paint('hair')}"/>
+          ${repeat(60,i=>{
+          const x=pick(random,169)-84,y=94-Math.sqrt(1-(x/85)**2)*47;
+          return `<g transform="translate(${x} ${y-pick(random,36)+14}) rotate(${pick(random,120)-60})">
+            <ellipse rx="${10+pick(random,10)}" ry="16" fill="${paint('curl')}"/>
+            <path d="M-12 5Q-14-9-5-11T6-5Q-3-9-12 5" fill="${shade(locks,.42)}" opacity=".5"/>
+          </g>`;
+        })}`:`<path fill="${paint('hair')}" d="M-83 151Q-111 67-67 41Q-29 ${style===0?-2:12} 38 31Q98 33 85 146L74 99Q54 97 37 67${style===5?'Q0 43-46 67L-73 105':'Q5 102-60 96L-40 82Q-72 94-77 111'}Z"/>
+          ${style===1?`<path fill="${paint('hair')}" d="M-81 132Q-93 61-48 41Q18 5 64 57Q83 77 75 112L52 86L60 105L8 83L23 103Q-36 78-40 64Z"/>`:''}
+          ${repeat(17,i=>`<path d="M${-84+i/2} ${110-i*3}Q-${55-i} ${97-i*5} ${35+i} ${50-i*.6}" fill="none" stroke="${shade(locks,.5)}" opacity=".24" stroke-width="${.5+random()}"/>`)}`}
+        ${long?both(()=>`<path fill="${paint('hair')}" d="M63 58Q91 121 72 202T108 321Q95 283 113 256Q125 231 98 138Q102 80 63 58"/>
+          <path d="M81 95Q95 152 82 199T96 295" fill="none" stroke="${shade(locks,.5)}" opacity=".6"/>
+          ${repeat(10,i=>`<path d="M${77+i} 94Q${98+i} 151 ${86+i} 201T${102+i} 291" fill="none" stroke="${shade(locks,.48)}" opacity="${random()*.36}"/>`)}`):''}
+        </g>
+      </g>
+    </svg>`;
   }
-  function portraitSvg(seed, options) {
-    options = options && typeof options === 'object' ? options : {};
-    var rand = rng(seed);
-    var age = options.age == null ? 19 + pick(rand, 62) : clamp(options.age, 18, 85);
-    var skinTone = options.skinTone == null ? 1 + pick(rand, 10) : clamp(options.skinTone, 1, 10);
-    var hairStyle = options.hairStyle == null ? pick(rand, 6) : clamp(options.hairStyle, 0, 5);
-    var hairTone = options.hairTone == null ? 1 + pick(rand, 8) : clamp(options.hairTone, 1, 8);
-    var glasses = options.glasses == null ? rand() < 0.28 : !!options.glasses;
-    var shirtTone = options.shirtTone == null ? 1 + pick(rand, 6) : clamp(options.shirtTone, 1, 6);
-    if (options.hairTone == null && age >= 58 && rand() < 0.58) hairTone = 7 + pick(rand, 2);
-    else if (options.hairTone == null && age >= 42 && rand() < 0.17) hairTone = 7;
-    var skin = 'var(--cs-skin-' + skinTone + ', var(--cs-card))';
-    var hair = 'var(--cs-hair-' + hairTone + ', var(--cs-ink))';
-    var shirt = 'var(--cs-shirt-' + shirtTone + ', var(--cs-flow))';
-    var width = 24 + Math.round(rand() * 4), height = 31 + Math.round(rand() * 4);
-    var wrinkles = age >= 68 ? '.56' : (age >= 48 ? '.32' : '0');
-    var out = [
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 152" role="img" aria-label="Generated patient portrait" data-age="' + age + '" data-skin-tone="' + skinTone + '" data-hair-style="' + hairStyle + '" data-glasses="' + glasses + '">',
-      '<title>Patient portrait, age ' + age + '</title><desc>A friendly, non-clinical geometric portrait generated from a seed.</desc>',
-      '<rect x="3" y="3" width="122" height="146" rx="13" fill="var(--cs-card)"/>',
-      '<path d="M15 149c2-21 18-33 49-33s47 12 49 33" fill="' + shirt + '"/>',
-      '<path d="M51 99v22c4 7 22 7 26 0V99" fill="' + skin + '"/>',
-      hairShape(hairStyle, hair, rand),
-      '<path d="M39 61c-6-2-10 2-9 8 1 6 5 9 10 8m48-16c6-2 10 2 9 8-1 6-5 9-10 8" fill="' + skin + '" stroke="var(--cs-ink)" stroke-width=".8" stroke-opacity=".18"/>',
-      '<ellipse cx="64" cy="66" rx="' + width + '" ry="' + height + '" fill="' + skin + '" stroke="var(--cs-ink)" stroke-width=".8" stroke-opacity=".18"/>',
-      '<path d="M42 58c7-4 13-4 19-1m6 0c7-3 13-3 19 1" fill="none" stroke="' + hair + '" stroke-width="3" stroke-linecap="round"/>',
-      '<ellipse cx="52" cy="69" rx="2" ry="2.8" fill="var(--cs-ink)"/><ellipse cx="76" cy="69" rx="2" ry="2.8" fill="var(--cs-ink)"/>',
-      '<path d="M64 70c-1 7-4 12-2 14 2 2 5 2 7 0m-12 8c4 3 10 3 14 0" fill="none" stroke="var(--cs-ink)" stroke-opacity=".58" stroke-width="1.3" stroke-linecap="round"/>',
-      '<path d="M46 80q5 3 10 0m16 0q5 3 10 0" fill="none" stroke="var(--cs-line)" stroke-width="1" stroke-linecap="round" opacity="' + wrinkles + '"/>'
-    ];
-    if (hairStyle === 3 || hairStyle === 4) out.push('<path d="M39 58v36c1 7 5 11 10 13V65m40-7v36c-1 7-5 11-10 13V65" fill="' + hair + '"/>');
-    if (glasses) out.push('<g fill="none" stroke="var(--cs-ink)" stroke-width="1.7" stroke-opacity=".82"><rect x="43" y="62" width="19" height="14" rx="' + (hairStyle % 2 ? '5' : '3') + '"/><rect x="66" y="62" width="19" height="14" rx="' + (hairStyle % 2 ? '5' : '3') + '"/><path d="M62 67h4m-24-1-4-2m47 2 4-2"/></g>');
-    out.push('<path d="M51 119l13 11 13-11" fill="none" stroke="var(--cs-card)" stroke-width="3" opacity=".9"/>', '</svg>');
-    return out.join('');
-  }
-  var api = { portraitSvg:portraitSvg };
-  if (typeof module === 'object' && module.exports) module.exports = api;
-  if (typeof window !== 'undefined') window.BoardsGamePortrait = api;
+  if (typeof module === 'object' && module.exports) module.exports = {portraitSvg};
+  if (typeof window !== 'undefined') window.BoardsGamePortrait = {portraitSvg};
 }());
 
 /* ---- gfx/facade ---- */
@@ -665,61 +735,163 @@ function tally(rows){
 if (typeof module !== 'undefined') module.exports = {schedule, outcome, tally};
 
 /* ---- scene ---- */
-// A wide elevation for the desk, cropped to the operatory on narrow screens.
+// The view west from the operatory. Draw once per session. Separate glass,
+// lights and equipment layers let the camera reframe for patient visits.
 function skyline(){
-  const rand = window.BoardsGameCore.rng.rng('blue hour');
-  const repeat = (n, draw) => Array.from({length:n}, (_, i) => draw(i)).join('');
-  const tree = (x,y,s) => `<use href="#ch-pine" transform="translate(${x} ${y}) scale(${s})"/>`;
-  const panes = (x,y,n,h) => repeat(n,i => `<g transform="translate(${x+i*32} ${y})">
-    <rect width="29" height="${h}" fill="url(#ch-${rand.next()>.32?'lit':'glass'})"/>
-    <path d="M0 11h29M15 0v${h}" stroke="#254157" stroke-width="1.5"/>
-    <path d="M0 0h23L0 33" fill="#fff" opacity=".11"/>
-    <path d="M0 ${h}v-8h9v-5h9v6h11v7" fill="#1a354b" opacity=".62"/></g>`);
-  return `<svg class="ch-scene" viewBox="0 0 1100 340" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="ch-dusk" x2="0" y2="1"><stop stop-color="#112941"/><stop offset=".38" stop-color="#435c88"/><stop offset=".65" stop-color="#ec998c"/><stop offset="1" stop-color="#ffc581"/></linearGradient>
-    <linearGradient id="ch-lit" x2="0" y2="1"><stop stop-color="#ffb459"/><stop offset=".36" stop-color="#ffeab2"/><stop offset="1" stop-color="#c47752"/></linearGradient>
-    <linearGradient id="ch-glass" x2=".35" y2="1"><stop stop-color="#19374c"/><stop offset="1" stop-color="#74b1c1"/></linearGradient>
-    <linearGradient id="ch-wall" x2=".2" y2="1"><stop stop-color="#c2c7bb"/><stop offset=".7" stop-color="#72859a"/><stop offset="1" stop-color="#475975"/></linearGradient>
-    <linearGradient id="ch-shade"><stop stop-color="#0b2032"/><stop offset=".27" stop-color="#0b2032" stop-opacity=".94"/><stop offset=".63" stop-color="#0b2032" stop-opacity="0"/></linearGradient>
-    <radialGradient id="ch-halo"><stop stop-color="#ffdb90" stop-opacity=".65"/><stop offset="1" stop-color="#ffcc89" stop-opacity="0"/></radialGradient>
-    <g id="ch-pine"><path fill="#102e40" d="M-3 0v-19l-33 5 17-22-11 2 16-24-9 3 14-25-6 1 15-45 14 44-6-2 14 26-8-2 16 25-12-4 18 22-33-4V0Z"/><path fill="#245062" d="M0-124l-15 45 8-5-16 29 10-5-17 26 20-12-26 32 30-11-11 1 15-26-10 4 10-24-7 4 7-20-4 2Z"/></g>
+  const rand = window.BoardsGameCore.rng.rng('last appointment');
+  const n = max=>Math.floor(rand.next()*max);
+  const repeat = (count, draw)=>Array.from({length:count},(_,i)=>draw(i)).join('');
+  const palettes = {
+    dusk:'102345 284e78 8386ae ed9193 ffc079 fff5ae',
+    lake:'f69f7e 865f86 364773 1d3456',
+    floor:'805f65 303452 101d35 081324',
+    steel:'fff6c6 9891a1 314259 60637c 182138 121b30',
+    vinyl:'577895 274563 142943 081530 122c43',
+    wall:'0a1930 263750 151f39 060f1d',
+    lamp:'fffade ffffd1 ffca78 c96a44',
+    frame:'060e20 18283b 080f22 43394b c37653'
+  };
+  const gradients = Object.entries(palettes).map(([key,colors])=>{
+    const steps=colors.split(' ');
+    return `<linearGradient id="ev-${key}" x2="${key==='frame'?1:0}" y2="${key==='frame'?0:1}">
+      ${steps.map((color,i)=>`<stop offset="${i/(steps.length-1)}" stop-color="#${color}"/>`).join('')}</linearGradient>`;
+  }).join('');
+  function blocks(y,depth){
+    let x=0;
+    return repeat(95,()=>{
+      const w=12+n(29), h=14+n(depth);
+      x+=w+1;
+      if(x>1700) return '';
+      return `<path d="M${x-w} ${y}v-${h}h5v-4h7v4h${w-12}v${h}Z"/>`;
+    });
+  }
+  function building(x,y,w,h,tone){
+    // One path per light color rather than a node per window.
+    const panes=['','',''];
+    for(let j=8;j<h;j+=10){
+      for(let i=3;i<w-6;i+=8) panes[n(5)<3?0:n(2)+1]+=`M${i} ${j}h5`;
+    }
+    return `<g transform="translate(${x} ${y})"><path fill="${tone}" d="M0 0h${w}v${h}H0ZM7 0v-9h16v9"/>
+      <path stroke="#ffcc96" d="M0 ${h}V0h${w}"/>
+      ${panes.map((d,i)=>`<path d="${d}" stroke-width="4" stroke="${['#272949','#ffc482','#a6c5cf'][i]}" opacity=".72"/>`).join('')}
+      <path fill="#121936" opacity=".58" d="M${w*.68} 0H${w}v${h}H${w*.68}Z"/></g>`;
+  }
+  function plant(x,y,s){
+    return `<g transform="translate(${x} ${y}) scale(${s})">
+      ${repeat(28,()=>`<path transform="rotate(${n(155)-77}) scale(${.42+n(65)/100})" fill="${rand.pick(['#082330','#0f3541','#142134','#0a1928'])}" stroke="#ab8775" stroke-width=".8" d="M0 0Q-12-107-39-146Q-68-185-45-252C-1-217 8-191-23-144Q-3-81 0 0"/>`)}
+      <path d="M-58 0H58L43 105H-43Z" fill="url(#ev-frame)"/><path d="M-58 0H58" stroke="#f7b98e" stroke-width="3"/></g>`;
+  }
+  return `<svg class="ch-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>${gradients}
+    <radialGradient id="ev-halo"><stop stop-color="#ffffd3"/><stop offset=".14" stop-color="#ffdc7a" stop-opacity=".75"/><stop offset=".47" stop-color="#ff9161" stop-opacity=".36"/><stop offset="1" stop-color="#ff5a51" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ev-ray" x2=".2" y2="1"><stop stop-color="#ffe5a2" stop-opacity=".37"/><stop offset="1" stop-color="#ffe892" stop-opacity="0"/></linearGradient>
+    <pattern id="ev-grid" width="8" height="16" patternUnits="userSpaceOnUse"><rect width="6" height="10" fill="#131a37"/></pattern>
   </defs>
-  <rect width="1100" height="340" fill="url(#ch-dusk)"/>
-  ${repeat(76,()=>`<circle cx="${rand.int(380,1100)}" cy="${rand.int(3,141)}" r="${rand.next()+.4}" fill="#fff5d9" opacity="${rand.next()*.7+.25}"/>`)}
-  <circle cx="959" cy="68" r="79" fill="url(#ch-halo)" opacity=".48"/>
-  <circle cx="959" cy="68" r="29" fill="#fff3d3"/>
-  <path fill="#ffcbaf" opacity=".38" d="M826 88l109-5 62 1 103-4v10ZM380 142l148-14 105 1 64-6-128 16Z"/>
-  <path fill="#565477" d="M300 211L478 143l44 21 70-27 141 74 209-12 85-48 73 25v122H300Z"/>
-  ${repeat(36,i=>{const h=rand.int(33,110);return `<g transform="translate(${390+i*21} ${255-h})"><rect width="24" height="${h}" fill="#394765"/>${repeat(7,()=>`<rect x="${rand.int(1,5)*4}" y="${rand.int(1,5)*5}" width="2.5" height="3" fill="#ffc089"/>`)}</g>`;})}
-  <path fill="#142c40" d="M0 232Q490 217 608 252L1100 212V340H0Z"/>
-  ${repeat(34,i=>tree(395+22*i,273,rand.next()*.6+.34))}
-  <path d="M551 168h434v111H551Z" fill="#335467"/>
-  <path d="M606 110h299v154H606Z" fill="url(#ch-wall)"/>
-  <path d="M595 104h318v12H595Zm-51 63h453v11H544Z" fill="#19364b"/>
-  <path d="M596 115h316M545 177h451" stroke="#ffc685" stroke-width="3"/>
-  <path d="M612 122h286v43H612ZM555 187h426v75H555Z" fill="#1b3448"/>
-  ${panes(614,125,9,39)}${panes(557,190,13,64)}
-  <path fill="#24465a" d="M708 86l30-16h101l27 16v181H708Z"/>
-  <path fill="#163446" d="M839 70l27 16v181h-27Z"/>
-  <path stroke="#477184" stroke-width="95" stroke-dasharray="1 6" d="M720 133h114"/>
-  <circle cx="775" cy="120" r="67" fill="url(#ch-halo)" opacity=".54"/>
-  <g transform="translate(775 120)" fill="none" stroke="#ffe5a6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M0-16c-17-11-25 2-17 16 4 7 3 21 9 21 4 0 3-16 8-16s4 16 8 16c6 0 5-14 9-21 8-14 0-27-17-16l6 3"/>
-    <path d="M23-28v14m-7-7h14" stroke-width="3"/>
+  <rect width="1600" height="505" fill="url(#ev-dusk)"/>
+  ${repeat(100,()=>`<circle cx="${n(1600)}" cy="${n(230)}" r="${.2+n(13)/10}" fill="#f3f6ff" opacity=".7"/>`)}
+  ${repeat(35,()=>`<path transform="translate(${n(1700)} ${78+n(320)}) scale(${.4+n(19)/10} ${.1+n(8)/10})" opacity=".4" fill="${rand.pick(['#ffd4b9','#605d91','#6e6294'])}" d="M-167 0q15-6 68-5 15-9 46-11 54-41 102 0 11-7 39 4l111 10-52 2-76 5-209-4Z"/>`)}
+  <circle cx="899" cy="426" r="380" fill="url(#ev-halo)"/>
+  <circle cx="899" cy="426" r="50" fill="#fffee1"/>
+  <path fill="#ab6b83" d="M0 410 520 405 656 356 694 371 731 361 790 404 826 410 881 452 950 427 994 400 1028 391 1064 370 1110 384 1178 341 1197 346 1258 305 1361 356 1552 290 1600 335V515H0Z"/>
+  <g fill="#78557a">${blocks(494,51)}</g>
+  <g fill="#494669">${blocks(510,63)}</g>
+  <rect y="510" width="1600" height="224" fill="url(#ev-lake)"/>
+  <path d="M855 510h91l136 222H701Z" fill="url(#ev-ray)"/>
+  ${repeat(210,()=>`<path d="M${610+n(1000)} ${511+n(177)}h${2+n(110)}" stroke="${rand.pick(['#ffca79','#473d63','#fff0ba'])}" opacity=".44"/>`)}
+  <g stroke="#393656" fill="none"><path d="M515 549 1313 537" stroke-width="7"/><path d="M610 553Q692 510 764 413Q878 600 1039 405Q1140 523 1280 542" stroke-width="3"/>
+    <path d="M764 566V400M1039 558V396" stroke-width="10"/>
+    ${repeat(16,i=>`<path d="M${773+16*i} 540V${438+71*Math.sin(i/15*Math.PI)}"/>`)}</g>
+  ${repeat(52,i=>`<circle cx="${601+i*13}" cy="${545-i*.2}" r="1.6" fill="#ffe38b"/>`)}
+  ${building(613,310,68,341,'#514966')}
+  ${building(692,423,44,210,'#493554')}
+  ${building(1107,334,76,216,'#453558')}
+  <path d="M1230 487V268h12v-29h12v-29h9V92h4v118h9v29h13v29h9v219Z" fill="#233153" stroke="#ffc098" stroke-width="2"/>
+  <path d="M1237 280h51v190h-51Z" fill="url(#ev-grid)"/>
+  <path d="M1248 246v211m15-240v240m15-211v211" stroke="#ffce87" stroke-width="3"/>
+  <circle class="ch-beacon" cx="1265" cy="92" r="3" fill="#ff734c"/>
+  ${building(1310,310,48,315,'#3f496c')}
+  ${building(1395,238,85,430,'#37466a')}
+  ${repeat(16,i=>{const y=430+n(150);return building(1050+i*38,y,37+n(34),704-y,'#313553');})}
+  <g fill="#101e3a">${blocks(706,84)}</g>
+  <g fill="url(#ev-frame)"><path d="M0 0H545V720H0Z"/><path d="M565 0h35v711h-35Z"/><path d="M1024 0h20v711h-20Z"/><path d="M1380 0h27v711h-27Z"/><path d="M1520 0H1600V789h-80Z"/></g>
+  <path d="M495 0h106L981 703H825ZM624 0h30l341 671Z" fill="#ffffed" opacity=".056"/>
+  <path d="M0 690H1600V797H0Z" fill="url(#ev-wall)"/>
+  <path d="M0 690H1600M0 784H1600" stroke="#feaa73" stroke-width="5"/>
+  <path d="M0 790H1600V1000H0Z" fill="url(#ev-floor)"/>
+  <path d="M814 792 500 1000H0L739 792M1117 793l256 207h-81l-224-207" fill="url(#ev-ray)"/>
+  <path d="M0 826H1600M0 904H1600M835 790 630 1000M1015 790l178 210M1195 790l561 210" stroke="#101832" opacity=".6" stroke-width="3"/>
+  ${plant(605,698,1.25)}
+  <g class="ch-equipment">
+  <path d="M1515 775V409l-127-158L1209 94H1056" fill="none" stroke="#0e172f" stroke-width="38"/>
+  <path d="M1499 775V409l-127-158L1209 110H1056" fill="none" stroke="#89929c" stroke-width="7"/>
+  <path d="M1502 408 1370 255 1208 114H1050" fill="none" stroke="#ffce94" stroke-width="3"/>
+  ${[[1381,251],[1207,92],[1052,98]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="27" fill="url(#ev-steel)"/><circle r="18" fill="#182239"/><circle r="5" fill="#81919e"/></g>`).join('')}
+  <g transform="translate(1048 198) rotate(-20)">
+    <path d="M31-104V-31" stroke="#1a2940" stroke-width="25"/>
+    <path d="M-75 14-250 414H383L84 14" fill="url(#ev-ray)"/>
+    <path d="M-99-9Q-88-60 0-63T99-9L87 22H-87Z" fill="url(#ev-steel)" stroke="#18243c" stroke-width="6"/>
+    <ellipse rx="100" ry="40" fill="url(#ev-steel)"/><ellipse rx="87" ry="32" fill="#151f33"/>
+    <path d="M-89-26Q-153-25-97 13M89-26Q153-25 97 13" fill="none" stroke="#2a3045" stroke-width="10"/>
+    ${repeat(7,i=>`<ellipse cx="${(i-3)*22}" rx="9" ry="${21-Math.abs(i-3)*3}" fill="url(#ev-lamp)"/>`)}
+    <ellipse rx="218" ry="157" fill="url(#ev-halo)" opacity=".65"/>
   </g>
-  <path fill="#10283c" d="M681 176h192l-22 22H700Z"/>
-  <path stroke="#ffdb91" stroke-width="4" d="M681 178h192"/>
-  <rect x="717" y="197" width="117" height="71" fill="url(#ch-lit)"/>
-  <path d="M719 219h113m-58 0v49m-33-71v71m66-71v71" fill="none" stroke="#2b4050" stroke-width="5"/>
-  <path d="M704 181v88m143-88v88" stroke="url(#ch-wall)" stroke-width="12"/>
-  <path fill="#586379" d="M700 268h153l116 72H558Z"/>
-  <path fill="#efae74" opacity=".48" d="M721 268h110l65 72H652Z"/>
-  ${repeat(6,i=>`<path stroke="#22384a" stroke-width="3" d="M${696-i*10} ${270+i*5}h${161+i*19}"/>`)}
-  ${[530,615,678,882,934,1004].map(x=>`<g transform="translate(${x} 273)"><circle r="26" fill="#143449"/><circle r="16" cx="-19" fill="#1f4653"/><circle r="18" cx="21" fill="#1b4252"/></g>`).join('')}
-  ${tree(516,314,1.62)}${tree(1036,320,1.82)}${tree(1098,335,2.4)}${tree(448,330,1.3)}
-  ${[620,903].map(x=>`<g transform="translate(${x} 310)"><path stroke="#10293e" stroke-width="6" d="M0 0v-81"/><circle cy="-85" r="44" fill="url(#ch-halo)"/><circle cy="-85" r="8" fill="#ffe6a3"/></g>`).join('')}
-  <rect class="ch-shade" width="1100" height="340" fill="url(#ch-shade)"/></svg>`;
+  <ellipse cx="1074" cy="912" rx="400" ry="39" fill="#07152a" opacity=".75"/>
+  <g stroke="#0b192f" stroke-width="5" stroke-linejoin="round">
+    <path d="M851 866 931 832H1218L1304 872Q1321 897 1282 910H870Q831 904 851 866Z" fill="url(#ev-steel)"/>
+    <path d="M988 693H1112L1203 836Q1183 867 1098 863L961 725Z" fill="url(#ev-steel)"/>
+    <path d="M1029 711 1156 859M1049 711 1176 851" fill="none" stroke="#121f35" stroke-width="8"/>
+    <path d="M685 779 856 628 1048 639 1203 447 1262 477 1118 707Q1105 739 1063 739L874 710 729 809Z" fill="url(#ev-steel)"/>
+    <path d="M1160 506 1222 397 1255 414 1197 533Z" fill="url(#ev-steel)"/>
+    <path d="M1200 439Q1162 419 1187 383L1224 332Q1247 311 1295 345Q1314 359 1297 388L1250 452Q1239 462 1200 439Z" fill="url(#ev-vinyl)"/>
+    <path d="M1031 596Q1101 469 1165 417Q1180 402 1222 427Q1266 449 1241 493L1113 675 1048 674Z" fill="url(#ev-vinyl)"/>
+    <path d="M1243 466Q1211 427 1195 466L1083 648 1111 673 1233 506Z" fill="url(#ev-vinyl)"/>
+    <path d="M828 601Q844 570 917 585L1050 618Q1127 622 1109 683Q1098 704 1055 697L828 672Q796 653 828 601Z" fill="url(#ev-vinyl)"/>
+    <path d="M832 591Q806 573 778 595L625 730Q611 755 635 769L728 797Q751 798 771 775L866 666Q886 625 832 591Z" fill="url(#ev-vinyl)"/>
+    <path d="M1117 657Q1132 569 1083 568L939 564V547L1098 551Q1175 560 1151 634Z" fill="url(#ev-steel)"/>
+    <path d="M925 556Q904 550 918 529Q930 519 975 525L1092 535Q1120 541 1097 563Z" fill="url(#ev-vinyl)"/>
+  </g>
+  <path d="M623 732 782 596Q801 581 830 594M852 584Q873 572 958 596M1034 590Q1134 439 1166 419M1181 390 1226 332Q1243 317 1269 330M918 530Q940 515 1012 530M856 868h211" fill="none" stroke="#ffda9e" stroke-width="4"/>
+  <path d="M640 765 705 779 851 620M1103 613 1197 463Q1210 439 1230 452" fill="none" stroke="#7893ae" stroke-width="2"/>
+  <path d="M1289 623H1600V966L1289 873Z" fill="url(#ev-wall)"/>
+  <path d="M1269 619 1355 583H1600V661H1269Z" fill="url(#ev-steel)"/>
+  <path d="M1289 644 1600 678M1289 717 1600 764M1289 792 1600 854" stroke="#07152a" stroke-width="5"/>
+  <path d="M1348 692l94 13m-94 65 94 15" stroke="#858695" stroke-width="6"/>
+  ${plant(1469,528,.8)}
+  <path d="M1344 588h62l-5 31h-53Z" fill="url(#ev-steel)"/>
+  <path d="M1365 592l-16-44m40 44 9-62m-23 58v-49" stroke="#fddbaa" stroke-width="4"/>
+  <circle cx="1398" cy="528" r="10" fill="url(#ev-steel)"/>
+  <g fill="#ffebaf" class="ch-motes">${repeat(68,()=>`<circle cx="${600+n(701)}" cy="${231+n(598)}" r="${.3+n(23)/10}" opacity="${.2+n(6)/10}"/>`)}</g>
+  </g>
+  <circle cx="899" cy="433" r="250" fill="url(#ev-halo)" opacity=".46"/>
+  </svg>`;
+}
+
+/* ---- stage ---- */
+// Navigation is drawn over the stage. Keep patient information in the chart.
+const symbols = {
+  back:'M20 12H4m7-7-7 7 7 7',
+  next:'M4 12h16m-7-7 7 7-7 7',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.2',
+  silent:'M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5',
+  sound:'M3 9h4l5-4v14l-5-4H3Zm13-1q4 4 0 8m3-11q7 7 0 14',
+  expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+  close:'M5 5l14 14M5 19 19 5',
+  wings:'M3 21V6h6m6 0h6v15M8 21V3h8v18M1 21h22M11 8h2m-1-1v2m-1 12v-5h2v5',
+  conviction:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM7 11l4 4 6-6',
+  hedge:'M12 3v18m-5 0h10M3 6h18M6 6l-4 8q4 4 8 0zm12 0-4 8q4 4 8 0Z',
+  triage:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z',
+  recall:'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v6l4 2',
+  chart:'M4 3h16v18H4zM8 7h8M8 12h6M8 17h4',
+  mentor:'M3 4q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1ZM12 5v15'
+};
+function glyph(key){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" class="ch-glyph"><path d="'+symbols[key]+'"/></svg>';
+}
+function emblem(){
+  return '<svg class="ch-emblem" viewBox="0 0 54 58" aria-hidden="true"><path d="M27 3 49 15v27L27 55 5 42V15Z M27 18c-11-7-17 1-12 11 4 8 3 12 6 12s2-11 6-11 3 11 6 11 2-4 6-12c5-10-1-18-12-11l4 2"/></svg>';
+}
+function sceneLayer(){
+  return '<div class="ch-world" aria-hidden="true">'+skyline()+'</div>';
 }
 
 /* ---- ui ---- */
@@ -768,28 +940,77 @@ window.Chairside = function(root, engine, session){
   function step(event, ctx){ run.state = transition(run.state, event, ctx).state; }
   function show(html,area='home'){
     session.area=area;
-    root.innerHTML = '<section class="chairside" aria-label="Chairside" tabindex="-1">' + html + '</section>';
+    if(!find('.ch-world')) root.innerHTML=sceneLayer()+'<section class="chairside" aria-label="Chairside" tabindex="-1"></section>';
+    const page=find('.chairside');
+    root.dataset.scene=area;
+    page.innerHTML=html+`<dialog class="ch-dialog" aria-labelledby="ch-heading">
+      <header><h2 id="ch-heading"></h2><button aria-label="Close" data-close>${glyph('close')}</button></header><div class="ch-info"></div></dialog>`;
+    const dialog=find('dialog');
+    const openInfo=(title,content)=>{
+      find('#ch-heading').textContent=title;
+      find('.ch-info').innerHTML=content;
+      dialog.showModal();
+      dialog.scrollTop=0;
+    };
+    find('[data-close]').onclick=()=>dialog.close();
+    find('[data-help]').onclick=()=>openInfo('How to play',help);
+    const stats=find('[data-progress]');
+    if(stats) stats.onclick=()=>{
+      sound.play('window');
+      openInfo('Practice record',progress());
+      wireProgress();
+    };
+    const expand=find('[data-expand]');
+    if(expand) expand.onclick=async()=>{
+      try {
+        if(document.fullscreenElement){
+          await document.exitFullscreen();
+          session.fullscreen=false;
+        }
+        else {
+          await document.documentElement.requestFullscreen();
+          session.fullscreen=true;
+          if(stopped() && document.fullscreenElement) await document.exitFullscreen();
+        }
+      } catch { expand.hidden=true; }
+    };
+    page.onkeydown=e=>{
+      if(dialog.open || e.altKey || e.metaKey || e.ctrlKey) return;
+      const choices=Array.from(page.querySelectorAll('[data-start],.ch-pick'));
+      if(!choices.length || !['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) return;
+      const i=choices.indexOf(document.activeElement);
+      const step=['ArrowDown','ArrowRight'].includes(e.key)?1:-1;
+      e.preventDefault();
+      choices[i<0?0:(i+step+choices.length)%choices.length].focus();
+    };
     const toggle=find('[data-sound]');
     toggle.onclick=()=>{
       const on=sound.enable(!sound.enabled);
-      toggle.textContent=on?'Sound on':'Sound off';
+      toggle.innerHTML=glyph(on?'sound':'silent');
       toggle.setAttribute('aria-pressed',String(on));
       if(on) sound.play('select');
     };
     find('.chairside').focus({preventScroll:true});
-    root.scrollIntoView({block:'start'});
+    root.scrollTop=0;
   }
-  const help = `<details class="ch-help"><summary>How to play</summary>
-    <p>Pick an answer, then lock it in. Choose Sure when you’re confident, Unsure when you can rule some choices out, and Guess when you can’t.</p>
+  const help = `<div class="ch-help">
+    <p>Click an answer or press its letter, then lock it in. Choose Sure when you’re confident, Unsure when you can rule some choices out, and Guess when you can’t.</p>
     <p>Sure earns 3 Care or costs 3. Unsure earns 1 or costs ½. Guess is worth zero either way. Every two Sure wins brighten the light and raise both Sure stakes by 50% of the base, up to triple. A Sure miss resets them.</p>
     <p>Take time to read. Skimming earns no positive Care. Every answer counts toward your study record. A miss comes back for review. Booked patients get feedback together in Rounds.</p>
     <p>Half and Full shifts end with an attending’s case. Get at least 60% right without guessing or skimming for 15 extra Care. Full shifts offer two protocol choices.</p>
-    <p>Study on any days from Monday through Sunday. Four kept weeks bank a rest week, up to three. A rest week covers a missed week automatically.</p></details>`;
+    <p>Study on any days from Monday through Sunday. Four kept weeks bank a rest week, up to three. A rest week covers a missed week automatically.</p></div>`;
   const sound = window.BoardsGameSfx;
   const units = engine.lectures.filter(l=>l.status==='taught');
   const pool = ()=>clinicPool(engine.questions,available,engine.stats(),daily);
   const unit = id=>engine.lectureById[bank.get(id).lec];
-  const portrait = seed=>'<div class="ch-face" aria-hidden="true">'+window.BoardsGamePortrait.portraitSvg(seed)+'</div>';
+  function patientArt(seed,id){
+    const question=bank.get(id);
+    const patient=(cases.get(question.case)?.box || question.pbox || []).find(row=>row[0]==='Patient')?.[1] || '';
+    const age=patient.match(/\b(\d+)[ -]years?[ -]old/i);
+    const gender=patient.match(/\b(female|male)\b/i);
+    const options={age:age?.[1],female:gender?gender[1].toLowerCase()==='female':undefined};
+    return '<span class="ch-face" aria-hidden="true">'+window.BoardsGamePortrait.portraitSvg(seed,options)+'</span>';
+  }
   const goal = ()=>Math.min(7,Math.max(2,Number(engine.state.nx.clinicGoal)||4));
   const week = ()=>practice(engine.studyDays(),engine.day(0),goal());
   function award(id){
@@ -814,7 +1035,7 @@ window.Chairside = function(root, engine, session){
     return `<div class="ch-week"><div><b>${w.count} of ${goal()} practice days</b><p>${w.streak} weeks kept · ${w.rest} rest weeks</p></div>
       <div class="ch-chairs">${days}</div>
       <label>Weekly goal <select data-goal>${[2,3,4,5,6,7].map(n=>`<option ${n===goal()?'selected':''}>${n}</option>`).join('')}</select></label></div>
-      <details class="ch-wing"><summary>Clinic windows · Readiness by unit</summary>
+      <details open class="ch-wing"><summary>Clinic windows · Readiness by unit</summary>
         <div><div class="ch-facade">${window.BoardsGameFacade.facadeSvg(units.map(l=>({...l,title:l.short||l.title})),levels)}</div>
         <div><p>Brighter windows mean you’re more likely to answer questions you’ve seen correctly today.</p><ul>${rows.join('')}</ul></div></div>
       </details><p class="note" data-reach></p>`;
@@ -823,7 +1044,9 @@ window.Chairside = function(root, engine, session){
     find('[data-goal]').onchange = e=>{
       engine.state.nx.clinicGoal = Number(e.target.value);
       engine.save();
-      desk();
+      find('.ch-info').innerHTML=progress();
+      wireProgress();
+      find('[data-goal]').focus();
     };
     const reach=find('[data-reach]');
     if (window.shGame && window.shGame.ask) window.shGame.ask('get_today_reach',{}).then(n=>{
@@ -838,14 +1061,15 @@ window.Chairside = function(root, engine, session){
     const drafting = run.mode==='full' && (at===0 && !perks.length || at===3 && perks.length===1);
     const route = Array.from({length:slots+1},(_,i)=>`<li class="${i<at?'past':i===at?'now':''}" ${i===at?'aria-current="step"':''}><b>${i<at?'✓':i===slots?'★':i+1}</b><span>${i===slots?'Attending':i<at?esc(run.visits[i].kind):'Visit '+(i+1)}</span></li>`).join('');
     const done = run.visits.map((v,i)=>`<li><span>${i+1}</span> ${esc(v.kind)} · ${esc(unit(v.ids[0]).short)}<b>${outcome(run.rows.filter(r=>v.ids.includes(r.id)))}</b></li>`).join('');
-    const cards = drafting ? draft(seed,perks,rng).map((k,i)=>`<button class="ch-pick" data-perk="${k}"><span class="ch-token">${['I','II','III'][i]}</span><b>${protocols[k][0]}</b><small>${protocols[k][1]}</small></button>`).join('') :
-      run.options.map((v,i)=>`<button class="ch-pick" data-slot="${i}">${portrait(seed+'/'+at+'/'+i)}<b>${esc(v.kind)}</b>
+    const cards = drafting ? draft(seed,perks,rng).map(k=>`<button class="ch-pick" data-perk="${k}"><span class="ch-token">${glyph(k)}</span><b>${protocols[k][0]}</b><small>${protocols[k][1]}</small></button>`).join('') :
+      run.options.map((v,i)=>`<button class="ch-pick" data-slot="${i}">${patientArt(seed+'/'+at+'/'+i,v.ids[0])}<b>${esc(v.kind)}</b>
         <small>${esc(unit(v.ids[0]).title)}</small><span>${v.ids.length} question${v.ids.length===1?'':'s'} →</span></button>`).join('');
-    show(strip(title[run.mode],false)+`<header class="ch-patient"><div><small>Day sheet · ${at} of ${slots} visits complete</small>
+    show(strip(title[run.mode],false)+`<div class="ch-sheet"><header class="ch-patient"><div><small>Day sheet · ${at} of ${slots} visits complete</small>
       <h2>${drafting?'Choose a protocol':'Choose your next patient'}</h2></div><strong>${tally(run.rows).care} Care</strong></header>
       <ol class="ch-route" aria-label="Shift progress">${route}</ol>
       <div class="ch-tags">${badges()}</div><p>${drafting?'Choose one benefit for the rest of this shift.':'Your attending will bring a final case after these visits.'}</p>
-      <div class="ch-picks">${cards}</div><ol class="ch-log">${done}</ol>`,'sheet');
+      <div class="ch-picks ${drafting?'ch-perks':''}">${cards}</div>
+      ${done?'<details class="ch-log"><summary>Previous visits</summary><ol>'+done+'</ol></details>':''}</div>`,'sheet');
     find('[data-desk]').onclick=desk;
     root.querySelectorAll('[data-perk]').forEach(b=>b.onclick=()=>{
       if(changed()) return desk();
@@ -855,6 +1079,7 @@ window.Chairside = function(root, engine, session){
     });
     root.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{
       if(changed()) return desk();
+      sound.play('select');
       const v=run.options[Number(b.dataset.slot)];
       run.visits.push({...v,face:seed+'/'+at+'/'+b.dataset.slot});
       delete run.options;
@@ -882,8 +1107,12 @@ window.Chairside = function(root, engine, session){
     return links.size ? '<h3>Chart review</h3><ul>'+[...links.values()].join('')+'</ul>' : '';
   }
   function strip(label, last){
-    return `<div class="ch-bar"><button type="button" ${last ? 'data-back' : 'data-desk'}>‹ ${last ? 'Arcade' : 'Clinic'}</button>
-      <span>${label}</span><button data-sound aria-pressed="${sound.enabled}">Sound ${sound.enabled?'on':'off'}</button>${help}</div>`;
+    return `<nav class="ch-bar" aria-label="Game controls">
+      <button type="button" ${last?'data-back':'data-desk'}>${glyph('back')} ${last?'Arcade':'Clinic'}</button>
+      <span>${emblem()} ${label}</span>
+      <button data-help aria-label="How to play" title="How to play">${glyph('help')}</button>
+      <button data-sound aria-label="Sound" title="Sound" aria-pressed="${sound.enabled}">${glyph(sound.enabled?'sound':'silent')}</button>
+      ${document.fullscreenEnabled?`<button data-expand aria-label="Toggle full screen" title="Toggle full screen">${glyph('expand')}</button>`:''}</nav>`;
   }
   function desk(){
     engine.whenWidget('shDrill', d => {
@@ -906,7 +1135,7 @@ window.Chairside = function(root, engine, session){
       }
       const button = (mode, count, text, path) => `<button type="button" class="ch-option" data-mode-id="${mode}" ${count ? 'data-start' : 'disabled'}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>
-        <span><b>${title[mode]}</b><small>${text}</small></span><span aria-hidden="true">›</span></button>`;
+        <span><b>${title[mode]}</b><small>${text}</small></span>${glyph('next')}</button>`;
       const intro = run ? `<div class="ch-resume"><b>${title[run.mode]}</b><p>${run.rows.length} answered · Saved for today</p>
         <button class="ch-main" data-resume>Resume visit →</button><button data-end>End shift</button></div>` :
         `<div class="ch-options">
@@ -917,9 +1146,10 @@ window.Chairside = function(root, engine, session){
         ${button('full',available.length>=6 && singles.length>=9,'Five visits + attending','M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M12 6v6l4 2')}
         ${week().away && daily.length ? button('welcome',true,'Up to six priority visits','M3 11h18M12 2v18M5 5l14 14') : ''}
         </div>`;
-      show(strip('Evening clinic',true) + `<header class="ch-hero">${skyline()}<div><small>INBDE &nbsp; / &nbsp; Clinical practice</small>
-        <h2>Chairside</h2><p>See a patient. Make your call. <br>Learn from each decision.</p></div></header>` + intro + progress());
-      wireProgress();
+      show(strip('Evening clinic',true) + `<div class="ch-menu"><header class="ch-hero">
+        <small>INBDE &nbsp; / &nbsp; Clinical practice</small><h2>Chairside</h2></header>
+        ${intro}<button data-progress>${glyph('wings')} Practice record ${glyph('next')}</button></div>`);
+      if(week().kept) award('cs-week');
       for (const b of root.querySelectorAll('[data-mode-id]')) b.onclick = () => start(b.dataset.modeId);
       if (run) {
         find('[data-resume]').onclick = render;
@@ -935,6 +1165,7 @@ window.Chairside = function(root, engine, session){
   }
   function start(mode){
     if (changed()) return desk();
+    sound.play('select');
     const seed = Date.now() + '-' + (engine.state.arcade.plays.chairside || 0), random = rng(seed);
     const slots=mode==='half'?3:mode==='full'?5:0;
     let visits = slots ? [] : mode==='welcome' ? daily.slice(0,6) : daily;
@@ -973,21 +1204,22 @@ window.Chairside = function(root, engine, session){
     const index = booked ? Math.min(current.length + 1,count) : at + 1;
     const visible = booked && !review ? rows.slice(0,rows.length-current.length) : rows;
     const result = tally(visible), bonus=final && review ? attendingBonus(current) : 0;
-    const chart = !booked ? '' : `<details class="cs-box" ${current.length && !review ? '' : 'open'}><summary><b>Patient box</b> · ${esc(c.box[0][1])}</summary>
+    const flow=booked && !review ? 0 : Math.floor(run.flow/2);
+    const chart = !booked ? '' : `<details class="cs-box" ${current.length ? '' : 'open'}><summary><b>Patient box</b> · ${esc(c.box[0][1])}</summary>
       <div class="pbox">${engine.parts.rowsHTML(engine.parts.caseRows(c))}${engine.parts.caseFigsHTML(c)}</div></details>`;
     let status = c ? tag : name + ' · ' + tag;
     if (visit.kind === 'Recall') status = name + (c ? ' · Recall follow-up' : ' · Back for recall');
     if (review && booked) status = final ? 'Attending’s rounds' : 'Rounds';
     const subtitle = review && booked ? outcome(current) + ' · ' + tally(current).right + ' of ' + count + ' right' :
       (booked ? 'Question ' : 'Patient ') + index + ' of ' + count + (booked && current.length ? ' · Recorded' : '');
-    show(strip(title[mode],false) + `<header class="ch-patient">
-      <div class="ch-face" aria-hidden="true">${window.BoardsGamePortrait.portraitSvg(portrait)}</div>
+    show(strip(title[mode],false) + `<div class="ch-visit"><div class="ch-sitter" style="--shine:${flow}">
+      ${patientArt(portrait,visit.ids[0])}</div><div class="ch-chart"><header class="ch-patient">
       <div><small>${subtitle}</small><h2>${status}</h2></div>
-      <strong style="--shine:${booked && !review ? 0 : Math.floor(run.flow/2)}">${result.care+bonus} Care</strong>
+      <strong style="--shine:${flow}">${result.care+bonus} Care</strong>
       <progress max="${count}" value="${index}"></progress></header>
       ${run.perks.length ? '<div class="ch-tags">'+badges()+'</div>' : ''}
       ${final ? '<p class="ch-bonus">'+(review ? bonus ? '+15 Care · Attending’s bonus' : 'No attending bonus this time' : 'Earn 15 Care for 60% right without guessing or skimming.')+'</p>' : ''}
-      <div class="${booked ? 'ch-split' : ''}">${chart}<div class="ch-cards"></div></div>
+      ${chart}<div class="ch-cards"></div>
       ${canSave ? '' : '<p role="status">Storage unavailable. Keep this tab open to continue.</p>'}`,review ? booked?'rounds':'feedback' : final?'attending':'item');
     find('[data-desk]').onclick = desk;
     const host = find('.ch-cards');
@@ -997,9 +1229,22 @@ window.Chairside = function(root, engine, session){
       locks.innerHTML = '<b>How sure are you?</b>' + Object.entries(confidence).map(([k,v]) =>
         `<button type="button" id="lock-${k}" disabled>${v}</button>`).join('');
       const card = engine.card(q,{ctx:'game',own:booked,hold:true,onPick(){
+        sound.play('tap');
+        locks.classList.add('ch-ready');
         for (const b of locks.querySelectorAll('button')) b.disabled = false;
       }});
       host.append(card, locks);
+      // Letters select only. Confidence always takes a separate action.
+      find('.chairside').onkeydown=e=>{
+        if(e.altKey || e.ctrlKey || e.metaKey || e.repeat || find('dialog[open]') ||
+           !/^[a-f]$/i.test(e.key) || e.target.matches('input,select,textarea,[contenteditable]')) return;
+        const answer=card.querySelectorAll('.qc-choices [data-i]')[e.key.toUpperCase().charCodeAt(0)-65];
+        if(answer){
+          e.preventDefault();
+          answer.focus();
+          answer.click();
+        }
+      };
       const opened = performance.now();
       locks.onclick = e => {
         const b = e.target.closest('button');
@@ -1022,16 +1267,36 @@ window.Chairside = function(root, engine, session){
       };
       return;
     }
+    if(current.length>1){
+      host.innerHTML=`<nav class="ch-tabs" aria-label="Review questions">${current.map((r,i)=>
+        `<button data-review="${i}" aria-pressed="${!i}" aria-label="Question ${i+1}, ${r.correct?'correct':'incorrect'}">${i+1} ${r.correct?'✓':'×'}</button>`).join('')}</nav>`;
+      for(const tab of host.querySelectorAll('[data-review]')) tab.onclick=()=>{
+        for(const other of host.querySelectorAll('[data-review]')) other.setAttribute('aria-pressed',String(other===tab));
+        host.querySelectorAll('.ch-review').forEach((item,i)=>item.hidden=i!==Number(tab.dataset.review));
+      };
+    }
     for (const r of current) {
+      const item=document.createElement('div');
+      item.className='ch-review';
+      item.hidden=r!==current[0];
+      host.append(item);
       const label = document.createElement('div');
       label.className = 'ch-verdict';
-      label.textContent = confidence[r.conf] + ' · ' + (r.care > 0 ? '+' : '') + r.care + ' Care' +
+      label.textContent = (r.correct?'Correct':'Incorrect') + ' · ' + confidence[r.conf] + ' · ' + (r.care > 0 ? '+' : '') + r.care + ' Care' +
         (r.skim ? ' · Take your time' : '') + (!r.correct && r.conf === 'sure' ? ' · Callback tomorrow' : '');
-      host.append(label);
+      item.append(label);
       if (r === rows.find(a => a.conf === 'guess')) label.insertAdjacentHTML('beforeend',"<p>On the real exam, always answer. Guess when you’d guess.</p>");
       const card = engine.card(bank.get(r.id),{ctx:'game',own:booked,noAgain:true,review:{p:r.pick},fix:r.fix});
-      host.append(card);
+      item.append(card);
       card.__play();
+      const box=card.querySelector('.pbox');
+      if(box){
+        const fold=document.createElement('details');
+        fold.className='cs-box';
+        fold.innerHTML='<summary>Patient box</summary>';
+        box.replaceWith(fold);
+        fold.append(box);
+      }
       const cue=bank.get(r.id).cue;
       if (cue && r.correct && (booked || (r.conf==='unsure' && run.perks.includes('mentor'))))
         card.querySelector('.qc-result').insertAdjacentHTML('afterbegin','<p class="qc-cue">'+esc(cue)+'</p>');
@@ -1069,13 +1334,13 @@ window.Chairside = function(root, engine, session){
       const t = tally(group);
       return `<li><b>${v}</b><span>${t.right} of ${group.length} right</span><b>${t.care} Care</b></li>`;
     }).join('');
-    show(strip(title[mode],true) + `<header class="ch-hero">${skyline()}<div><small>Shift summary</small>
+    show(strip(title[mode],true) + `<div class="ch-menu"><header class="ch-hero"><div><small>Shift summary</small>
       <h2>${care} Care</h2><p>${right} of ${rows.length} right${mode === 'daily' ? ' · Daily drill complete' : ''}</p></div></header>
       ${awards.length ? '<p class="ch-bonus">Trophy earned · '+awards.join(' · ')+'</p>' : ''}
       <ul class="ch-recap">${recap}${bonus?'<li><b>Attending’s bonus</b><b>+15 Care</b></li>':''}</ul>
       ${perks.includes('chart') ? readingList(rows) : ''}
       ${right < rows.length ? '<p>Review your <a href="#questions/missed">missed questions</a> or look for callbacks tomorrow.</p>' : ''}
-      <button class="ch-main" data-again-clinic>Back to clinic →</button>`,'summary');
+      <button class="ch-main" data-again-clinic>Back to clinic →</button></div>`,'summary');
     find('[data-again-clinic]').onclick = desk;
   }
   desk();

@@ -32,6 +32,9 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-15 (Boards branch only, Chairside)** — The clinic now fills the viewport. Choose a shift in the
+  treatment room, see the same illustrated patient from the day sheet through Rounds and review one question
+  at a time. Practice record holds the weekly goal and unit windows. [Boards](vault/hubs/boards.md).
 - **2026-12-14 (Boards branch only, Chairside T-17)** — Half and Full shifts end with an attending’s case.
   Added six protocols, unit windows, practice weeks, optional sound and two on-device trophies. Migration v110
   is pending. [First audit](vault/hubs/boards.md).

@@ -34,6 +34,13 @@ async function walk(browser,width){
     await p.evaluate(()=>document.fonts.ready);
     if (shots && width!==320) await p.screenshot({path:path.join(shots,name+'-'+width+'.png')});
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows at '+width);
+    assert.ok(await p.evaluate(()=>{
+      const stage=document.querySelector('#panel-arcade.ch-live');
+      if(!stage) return false;
+      const rect=stage.getBoundingClientRect();
+      return rect.top===0 && rect.left===0 && rect.width===innerWidth && rect.height===innerHeight &&
+        stage.scrollWidth<=stage.clientWidth+1;
+    }), name+' should fill the viewport without sideways scrolling at '+width);
     assert.deepEqual(errors,[]);
   }
   const click = sel=>p.locator(sel).first().click();
@@ -57,13 +64,33 @@ async function walk(browser,width){
     await p.goto(base+'#more/arcade/chairside');
     await p.waitForSelector('.ch-options');
     await check('clinic');
+    await click('[data-help]');
+    await p.waitForSelector('.ch-dialog[open]');
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('.ch-dialog',{state:'hidden'});
+    if(width===1366 && await p.locator('[data-expand]').count()){
+      await click('[data-expand]');
+      await p.waitForFunction(()=>document.fullscreenElement!==null);
+      await click('[data-expand]');
+      await p.waitForFunction(()=>document.fullscreenElement===null);
+    }
+    await p.keyboard.press('ArrowDown');
+    assert.equal(await p.locator('[data-start]:focus').count(),1);
     await open('quick');
     await check('walk-in');
+    await p.keyboard.press('a');
+    assert.equal(await p.locator('.ch-visit [aria-pressed=true][data-i]').count(),1);
+    await p.keyboard.press('b');
+    assert.equal(events.length,0);
+    await p.keyboard.press("Escape");
+    await click("[data-resume]");
     await lock('sure',false);
+    await check('feedback');
     await next();
     const missed = events[0].qid;
     await click('.chairside a[href="#questions/missed"]');
     await p.waitForSelector('#qlist [data-qid="'+missed+'"]');
+    assert.equal(await p.locator('.ch-live').count(),0);
     await p.goto(base+'#more/arcade/chairside');
     await open('booked');
     const count = await p.locator('.ch-patient progress').getAttribute('max');
@@ -78,6 +105,11 @@ async function walk(browser,width){
     await p.waitForSelector('.chairside .verdict');
     assert.equal(await p.locator('.chairside .verdict').count(),Number(count));
     await check('rounds');
+    if(Number(count)>1){
+      await click('[data-review="1"]');
+      assert.equal(await p.locator('.ch-review:visible').count(),1);
+      assert.equal(await p.locator('.ch-review').nth(1).isVisible(),true);
+    }
     await next();
     await check('summary');
     assert.ok(parseFloat(await p.locator('.ch-hero h2').innerText())>0);
@@ -97,9 +129,11 @@ async function walk(browser,width){
     assert.equal(events.length,1+Number(count)+items.length);
     assert.equal(await p.evaluate(()=>localStorage.getItem('sh_boards_cs-shift')),'1');
     await click('[data-again-clinic]');
-    await click('.ch-wing summary');
-    await p.locator('.ch-wing').evaluate(el=>el.scrollIntoView({block:'center'}));
+    await click('[data-progress]');
+    await p.selectOption('[data-goal]','5');
+    assert.equal(await p.inputValue('[data-goal]'),'5');
     await check('windows');
+    await p.keyboard.press('Escape');
     await click('[data-sound]');
     assert.equal(await p.getAttribute('[data-sound]','aria-pressed'),'true');
     await click('[data-sound]');
@@ -119,7 +153,10 @@ async function walk(browser,width){
         const choices=p.locator('[data-slot]');
         assert([2,3].includes(await choices.count()));
         const booked=mode==='full' && at===0;
-        await choices.filter({hasText:booked?/Booked/:/Walk-in|Recall|Callback|Referral/}).first().click();
+        const choice=choices.filter({hasText:booked?/Booked/:/Walk-in|Recall|Callback|Referral/}).first();
+        const portrait=await choice.locator('.ch-face').innerHTML();
+        await choice.click();
+        assert.equal(await p.locator('.ch-sitter .ch-face').innerHTML(),portrait);
         while(await p.locator('.chairside [data-hold]').count()) await lock('unsure',at!==1);
         await next();
       }
