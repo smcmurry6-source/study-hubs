@@ -382,6 +382,8 @@
     { k: "fullarch",     n: "Full Arch",            d: "Fill all 32 teeth of the arch",        ic: "M4 16c0-7 3.6-11 8-11s8 4 8 11M7 15.5v-2M10 14v-2.5M14 14v-2.5M17 15.5v-2", secret: true, clue: "Every right answer grows a tooth; every miss knocks one out. Adults have how many?" }
   ];
   TROPHIES = TROPHIES.filter(function(t){ return !t.secret; }).concat([
+    { k: "cs-shift", n: "First Shift", d: "Finish a shift in Chairside on Boards", device: "sh_boards_cs-shift", ic: "M3 10h18v11H3zM2 10l10-7 10 7M9 21v-7h6v7" },
+    { k: "cs-week", n: "Kept Week", d: "Meet your weekly practice goal on Boards", device: "sh_boards_cs-week", ic: "M3 5h18v16H3zM8 3v4m8-4v4M7 14l3 3 7-7" },
     { k: "journey-0", n: "Handpiece finished", d: "Reach 125,000 XP: Dark Matter III on the Handpiece", ic: "M3 21l6-6M9 15l8.5-8.5 2.5 2.5L11.5 17.5zM15 5l1.5-1.5 4 4L19 9", scene: true },
     { k: "journey-1", n: "ModuPro finished", d: "Reach 250,000 XP: Dark Matter III on the ModuPro", ic: "M4 5h16v15H4zM4 10h16M4 15h16M10 7.5h4M10 12.5h4M10 17.5h4", scene: true },
     { k: "journey-2", n: "Loupes finished", d: "Reach 375,000 XP: Dark Matter III on the Loupes", ic: "M3 15a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0zM14 15a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0zM10 15h4M4.5 12L7 5h10l2.5 7", scene: true }

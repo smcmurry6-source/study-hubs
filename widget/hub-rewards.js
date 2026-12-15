@@ -101,7 +101,7 @@
     if (ctx === "drill" && window.shDrill && window.shDrill.mark) { try { window.shDrill.mark(qid, correct); } catch (e) {} }
     bowlRun(qid, correct, ctx);
     more = more || {};
-    document.dispatchEvent(new CustomEvent(EVT, { detail: { qid: qid, lec: lecId, correct: !!correct, ctx: ctx || "bank", choice: (typeof choice === "number" ? choice : null), picks: (Array.isArray(picks) && picks.length ? picks.slice() : null),
+    document.dispatchEvent(new CustomEvent(EVT, { detail: { ...(more.conf ? { conf: more.conf } : {}), qid: qid, lec: lecId, correct: !!correct, ctx: ctx || "bank", choice: (typeof choice === "number" ? choice : null), picks: (Array.isArray(picks) && picks.length ? picks.slice() : null),
       self: kind === "self", order: (kind === "order" && Array.isArray(more.order) ? more.order.slice() : null), session: more.session || (ctx === "arcade" ? arcSession() : null) || null } }));
     RANK.local += xp + (first ? 20 : 0);
     return { xp: xp, met: met, dayBonus: first, mult: mult };
@@ -114,7 +114,7 @@
      then (never with the page); it waits behind a rank-up or trophy card. Nothing at all with the eggs off or in Focus
      mode. No XP and nothing on the server (Sam, 2026-11-12). */
   function bowlRun(qid, correct, ctx){
-    if (ctx === "mock" || ctx === "arcade" || ls("sh_pref_eggs") === "off" || ls("sh_pref_focus") === "on") return;
+    if (ctx === "mock" || ctx === "arcade" || ctx === "game" || ls("sh_pref_eggs") === "off" || ls("sh_pref_focus") === "on") return;
     var d = day(0), key = HX.HUB + ":" + qid, t = null;
     try { t = JSON.parse(ls("sh_bowl_today") || "null"); } catch (e) {}
     if (!t || t.d !== d || !Array.isArray(t.q)) t = { d: d, q: [] };
@@ -547,6 +547,18 @@
       '<span class="tw-txt"><b class="num">' + esc(head) + "</b><small>" + esc(sub) + "</small>" +
       (got ? "" : '<span class="tw-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>') + cls + "</span></a>";
   }
+  function planLink(){
+    var plan = HX.CORE.plan;
+    if (!plan) return "";
+    var set, label = "Review due questions first";
+    try { set = JSON.parse(ls("sh_drill_" + HX.HUB)); } catch (e) {}
+    if (set && set.day === day(0) && set.items) {
+      var done = set.items.filter(function(q){ return set.res[q.id] != null; }).length;
+      label = done + " of " + set.items.length + (set.done ? " complete" : " done");
+    }
+    return '<a class="today-plan" href="#questions/drill">' + icon(set && set.day === day(0) && set.done ? "check" : "drill", 22) +
+      "<b>Today's " + fmt(plan.daily) + "</b><span>" + label + "</span></a>";
+  }
   function todayPanel(){
     var t = todayRec(), g = goal(), n = streakDays(), dn = doneToday(t), left = Math.max(0, g - dn), hp = HX.petHp(), T = AH.tint || { ink: "#6B5A68", light: "#ECE6EA" }, w = HX.wallet ? HX.wallet() : null;
     var cap = dn >= g ? "Goal met for today." : left === g ? "Your goal today: " + g + " questions or flashcards. One keeps your streak going." : left + " more meets today's goal.";
@@ -556,7 +568,7 @@
     return '<div class="panel today" data-today><div class="today-head"><div><h2>Today</h2><p class="today-date">' + esc(dateLabel(day(0), { weekday: "long", month: "long", day: "numeric" })) + "</p></div>" +
         spot("today", { tint: T.ink, light: T.light, line: T.ink }, "today-art") + "</div>" +
       '<div class="big-ring"><div class="teeth-wrap">' + teethRing(dn, g) + '<p class="ring-num"><b class="num">' + fmt(dn) + '</b><span>of ' + g + '</span><span class="sr">' + (t.k ? " questions and flashcards today" : " questions today") + '</span></p></div><p class="ring-cap">' + esc(cap) + "</p></div>" +
-      '<ul class="today-stats">' +
+      planLink() + '<ul class="today-stats">' +
         '<li class="ts-flame">' + flame(n, "ts-art") + '<span><b class="num">' + (n ? pl(n, "day") : "Not yet") + "</b><small>Streak</small></span></li>" +
         '<li class="ts-xp">' + artSvg(A.xp, "0 0 24 24", "ts-art", "") + '<span><b class="num">+' + fmt(t.xp) + "</b><small>XP today</small></span></li>" +
         '<li class="ts-right">' + icon("check", 26) + '<span><b class="num">' + fmt(t.r || 0) + " of " + fmt(t.n) + "</b><small>Right today</small></span></li>" +

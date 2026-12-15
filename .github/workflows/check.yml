@@ -57,6 +57,8 @@ jobs:
         run: node tools/build-boards.js --check
       - name: Syntax and merge markers
         run: node tools/ci/syntax.js
+      - name: Chairside game core tests
+        run: node tools/ci/game-core-test.js && node tools/boards/game-art-test.js && node tools/ci/chairside.test.js
       - name: Boards plan logic
         if: ${{ !cancelled() }}
         run: node tools/ci/boards-plan.test.js
@@ -150,6 +152,9 @@ jobs:
           SMOKE_CHANGED_FROM: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
           SMOKE_PART: ${{ matrix.part }}
         run: node tools/ci/smoke.js
+      - name: Chairside shifts, reload, Rounds and shared drill
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/game-smoke.js
       - name: Preview safety (no production requests, noindex, fixtures)
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/preview.js
@@ -159,6 +164,12 @@ jobs:
       - name: The question card's fields on a made-up hub (source chips, fixed and pinned choices, NOT/LEAST, the cue after a miss; the answer keys unchanged)
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/card.js
+      - name: Daily plan, readiness and spaced review on a fixture and an ordinary hub
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/plan.test.js
+      - name: Timed standalone and whole-case exam blocks on desktop and phone
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/mock-blocks.js
 
   # The one result to read: passes when the fast checks passed and both smoke halves passed (or kept an earlier green
   # result because only notes changed).
