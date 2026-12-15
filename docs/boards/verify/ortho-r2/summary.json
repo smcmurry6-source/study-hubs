@@ -1,0 +1,442 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The plural 'which left-sided structures are best supported as sources' suggests a combination (A or D), although C names a single muscle.",
+          "suggestion": "Ask 'Which option best identifies the source or sources of her familiar left-sided pain under adult DC/TMD criteria?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "OSC-4 endorses parallax but stops at naming the rule. The distinction between B and A depends on what the observer compares after the tube shift.",
+          "suggestion": "Add a radiography citation defining parallax as apparent movement of the target relative to a reference structure with a change in projection."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem calls the record 'existing', although the box does not say which of A–D have been obtained.",
+          "suggestion": "Ask 'Which type of diagnostic record best shows arch asymmetry and allows direct measurement of available space?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The word ‘existing’ implies that records have already been obtained, but the box does not say which records are available. A is the best record for the stated task.",
+          "suggestion": "Ask ‘Which record best shows arch asymmetry and allows direct measurement of available space?’"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "D is appropriate, but the stem asks which timing fits guidance. DEV-2 says space analysis 'can be used' at incisor eruption. A includes palpation now and a later space assessment, which the cited guidance does not exclude. The rationale for A establishes that earlier analysis is possible, without establishing that A conflicts with guidance.",
+          "suggestion": "Keep the choices and ask 'Which plan schedules each assessment at the earliest stage supported by the cited AAPD guidance for this child?' Explain that A delays an assessment already appropriate now, while later reassessment can still be useful."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D is supported, but ‘which timing fits’ leaves C open to challenge. DEV-2 says space analysis can be used at incisor eruption. It gives no deadline that would make later assessment inconsistent with guidance. The rationale for C establishes that earlier assessment is possible without explaining why C fails the question as written.",
+          "suggestion": "Ask ‘Which schedule uses the earliest opportunity the AAPD describes for each assessment in mixed dentition?’ Explain that C postpones space analysis beyond the first opportunity described."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only C repeats the word 'shift' from the finding 'the lower midline shifts right', making the label easier to match by wording.",
+          "suggestion": "Describe the observation as 'At full closure, the lower midline lies to the right of the upper midline.' Keep the initial midline relationship."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box says the lower midline ‘shifts right,’ echoing ‘shift’ in A alone. This makes the diagnosis easier to match by wording.",
+          "suggestion": "Describe the final position as ‘At full closure, the lower midline lies to the right of the upper midline.’"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0145",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation links D to possible canine impaction without addressing age. At nine, some radiographic overlap of an erupting canine with the lateral root can be developmental.",
+          "suggestion": "Say that D concerns the canine eruption path and that its significance depends on developmental stage and angulation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says D 'also warrants investigation' for impaction based on unspecified radiographic overlap alone. At age 9 some overlap can occur during normal canine development.",
+          "suggestion": "Qualify D by explaining that the significance of overlap depends on developmental stage, angulation and other clinical findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0128",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "OSP-2 describes arch preservation as the immediate goal. C phrases it as an effectiveness claim in an item testing the distinction between goals and evidence of benefit.",
+          "suggestion": "Word C as ‘Space maintenance aims to preserve the existing arch perimeter.’"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Choosing B requires a single subtraction and recall of a reported effect. The level 3 tag overstates the reasoning required.",
+          "suggestion": "Use cognitive level 2 for this application question."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0143",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0139",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The history gives the entire answer to the schedule question. A student can match ‘during sleep each night’ to C, ‘Wear it every night,’ without understanding retention or relapse.",
+          "suggestion": "Keep the individual prescription and ask why the patient should continue wearing a comfortable, fully seating retainer despite straight incisors. Key the risk of relapse and use plausible competing explanations for the purpose of retention."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The history supplies the exact schedule ('during sleep each night'). A repeats it as 'every night.' A reader can match the two phrases without knowing the purpose of retention or the significance of a good fit.",
+          "suggestion": "Keep the prescribed schedule as context and ask what continued wear accomplishes despite the current alignment. Use relapse prevention as the key with competing orthodontic objectives as distractors."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0133",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "‘Involvement’ in C and D could refer to the crossbite seen in full occlusion or the underlying transverse discrepancy. The former is right-sided and the latter appears bilateral.",
+          "suggestion": "Ask which underlying transverse discrepancy and direction of functional shift the findings suggest."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Involvement' can refer either to the underlying transverse discrepancy (B) or to the observable crossbite in full occlusion (D). The planning context favors B.",
+          "suggestion": "Ask which underlying transverse discrepancy and direction of functional shift best explain the findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0127",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "MAL-8 and OSC-12 repeat the same AAPD passage about abnormal inclination causing crossbite. Neither defines retroclination or proclination, the distinction that determines B versus D. Neither identifies the arch of tooth 8.",
+          "suggestion": "Keep one crossbite reference and add a source defining palatal versus labial crown inclination relative to the root and a Universal numbering reference for teeth 8 and 25."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "MAL-8 and OSC-12 repeat the same passage on dental crossbite. Neither defines retroclination or proclination, the distinction between B and A that the item actually tests.",
+          "suggestion": "Replace one duplicate record with a source defining palatal versus labial inclination of the maxillary incisor crown relative to its root. Retain the crossbite reference for context."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0148",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0147",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only option that stops wear and the only one that seeks clinical advice. A, B and D all continue use despite reproducible pain, with B and D both reducing exposure. A student can pick C as the lone cautious response without distinguishing the two parts of the recommendation.",
+          "suggestion": "Make A 'Continue wearing the splint while arranging a prompt review' and B 'Stop wear until the pain subsides, then retry it without review.' Keep C and D and update the explanations for A and B. This tests whether the patient should both stop and consult the prescriber."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C all continue splint use. D stands out on two counts because it alone stops wear and seeks clinical review. The timing of review gets little testing once a student recognizes the need to stop.",
+          "suggestion": "Change B to 'Pause wear for two nights, then retry the splint at home.' Update its rationale to explain why the patient should contact the prescriber before resuming use."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0146",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
