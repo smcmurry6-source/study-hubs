@@ -16,6 +16,13 @@ pairs). **Stage 4b**: round 2 (`verify/pros-r2`, 41 items, two reads each) passe
 fix: CDN-15's claim (and the notes) said "labial surface" where its quote says "incisal edges". The session stopped once on
 the 5-hour usage limit (the stage-4 checkers) and resumed after the reset.
 
+**2026-12-15 · T-21 Part A, pediatric dentistry.** U12 is upcoming. Core (2,879 words) and Deep dive (5,224)
+share ten sections. The plan allocates 36 standalone and 24 case decisions across 45 concepts, cog 6/34/20.
+The unit reuses 92 existing records from 45 sources. Added the peds tag to 22 of them without changing any claim or quote.
+A fresh reader checked the 30 high-risk records against the notes and scenarios offline. Clarified the schoolchild dose,
+the HIPAA recipient, the flush terminal plane, fluoride arithmetic and SDF amount. The network blocked all 347 citations
+in the live quote check. See `NEXT.md` for scope and follow-up. No new questions or changes to the live site.
+
 **2026-12-15 · T-21 Part B, orthodontics, occlusion and TMD.** Sam authorized Codex drafting and independent Codex checks
 for this unit. All 48 questions are checked. The 29 standalone items and 19 decisions in five cases cover 39 concepts in nine
 sections. Cognitive levels are 4/30/14, with six negatives. The source checker matched 185 citations against 15 public sources.
