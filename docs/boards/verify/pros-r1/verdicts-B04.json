@@ -1,0 +1,30 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Pressure-indicating paste over fresh, open extraction sockets is done with care (some texts use it more at the 24-hour check); the stem's 'right after the extractions' may make a careful student hesitate, though no other option checks base fit.","suggestion":"Optionally say 'at the delivery appointment' or 'at the 24-hour adjustment visit' instead of 'right after the extractions'."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"current","severity":"low","detail":"Combination syndrome as a distinct syndrome is debated in later literature (not all features occur, causation questioned); the item treats it as settled, though 'most at risk for' softens it.","suggestion":"Add a line to the explanation that not every patient shows all features (as the fact record's conditions note)."},
+ {"check":"distractor","severity":"low","detail":"C (bone gain under the denture) is implausible and few students will pick it.","suggestion":"Replace C with a plausible alternative, e.g. 'Uniform resorption across the whole ridge'."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem's 'mucosa is healthy' and 'acrylic base sound' eliminate B and D directly; acceptable for difficulty 2 but makes the item mostly definitional.","suggestion":"None required; optionally drop 'acrylic base' so rebase vs reline rests on knowing the definitions."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"tags","severity":"low","detail":"Recall of a recommendation; cognitive level 2 is generous.","suggestion":"Set cognitive level 1."},
+ {"check":"distractor","severity":"low","detail":"A, C and D each pair two errors, so one wrong half is enough to eliminate them; dilute hypochlorite soaks for all-acrylic dentures have some literature support, but the stem anchors to the ADA/ACP summary, so A is still wrong as asked.","suggestion":"Optionally make each distractor contain a single error."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The box phrases the bone level in the exact words of the case definition ('apical to the most coronal part of the intraosseous portion'), which cues the peri-implantitis criteria.","suggestion":"Optionally state it as 'about 4 mm of bone loss from the implant platform/first thread' or give a measured value without echoing the definition."}
+]},
+{"id":"R06","verdict":"fix","issues":[
+ {"check":"rationale","severity":"medium","detail":"The why line for B (and the explanation) imply screw loosening belongs only to screw-retained crowns ('borrows the screw-retained crown's main complication; hers is cement retained'). A cement-retained crown still sits on a screw-retained abutment, and abutment-screw loosening does occur under cemented crowns. That teaches something false.","suggestion":"Rewrite B's why: 'An abutment screw can loosen under a cemented crown too, but that shows as a mobile crown or open margin; hers is intact and immobile, and a loose screw would not appear as a radiopaque nodule at the margin.' Drop the 'chief drawback of screw-retained crowns' framing from the explanation."},
+ {"check":"giveaway","severity":"low","detail":"Stem's 'Considering the crown's design and the radiographic findings' plus the box's 'cement-retained' points straight at A.","suggestion":"Use a neutral stem: 'Which local factor most likely contributes to the inflammation around the implant at tooth 19?'"}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"B is the longest option and the only one ending in 'then reevaluation', echoing the stepwise language.","suggestion":"Trim B to 'Hygiene instruction, prosthesis cleaning and submarginal instrumentation' or add a sequencing tail to another option."},
+ {"check":"ambiguity","severity":"low","detail":"R06 identifies residual cement; the nonsurgical step here would explicitly include removing it, which B covers only as 'prosthesis cleaning'.","suggestion":"Mention removal of residual cement in the explanation as part of the nonsurgical step."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Only the mesial depth is given at reevaluation; the buccal site (7 mm before) is not reported. The answer is the same either way.","suggestion":"Say 'probes 6 mm at the deepest (mesial) site'."}
+]}
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation, the C line and the memory cue present 0.5 mm as the occlusal reduction for a monolithic zirconia crown. The cited source (IND-5) gives 0.5 mm as the minimum material thickness for monolithic Y-TZP. That is not a preparation depth. Clinical and manufacturer guidance for a posterior monolithic zirconia crown is usually about 0.7-1.0 mm occlusal reduction. Students may learn to prepare a molar to 0.5 mm. The key is still right, because zirconia needs the least reduction of the four.",
+        "suggestion": "Reword the explanation, the C line and the cue as 'can be milled as thin as about 0.5 mm (minimum thickness), so it needs the least occlusal reduction, typically under 1 mm', and keep thickness separate from reduction."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "B's why line supports metal-ceramic with the anterior labial reduction (about 1.5 mm, TPR-10). Tooth 3 is a maxillary molar, so the relevant figure is occlusal reduction on a posterior crown. TPR-10 says posterior depths are a gap in the sources, so B's rationale has no source for this tooth.",
+        "suggestion": "Rewrite B without the anterior labial number, for example 'needs room for a metal coping plus porcelain over it, so occlusal reduction is greater (about 1.5-2 mm)', and add a source for posterior metal-ceramic occlusal reduction, or state the claim qualitatively."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line gives 1.0-1.5 mm total thickness for layered zirconia, which overlaps the 1.5 mm figure for lithium disilicate. Clinically, layered zirconia usually needs about 1.5-2 mm occlusally. The comparison with C still holds, but the figure understates the reduction layered zirconia needs.",
+        "suggestion": "Say 'about 1.5-2 mm occlusally (core plus veneer)', or name the source and say the number is total material thickness."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Two options say 'Monolithic' and two are two-layer restorations, so the stem's 'least reduction' lets students drop A and B on the word 'layered' or 'metal-ceramic' alone. The item then becomes a choice between two ceramics. This is acceptable for difficulty 1.",
+        "suggestion": "Optionally replace B with a monolithic option that is still plausible, such as monolithic leucite-reinforced glass ceramic or feldspathic porcelain, to make the item harder."
+      }
+    ]
+  }
+]

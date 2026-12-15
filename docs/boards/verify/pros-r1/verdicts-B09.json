@@ -1,0 +1,104 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The 1996 sinus consensus categories are presented as fixed; today 8 mm of residual bone is also commonly managed with a short (6-8 mm) implant and no elevation, and transcrestal elevation is used down to 4-6 mm. The stem's 'By the Academy of Osseointegration categories' saves the key, but the explanation calls conventional placement simply wrong.",
+    "suggestion": "Add one sentence to the explanation: the categories are a 1996 framework; short implants and transcrestal elevation at lower heights are current alternatives."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and D are both lateral-window grafts and differ only in timing, so a student can eliminate them as a pair once they know 8 mm is not 'severe'.",
+    "suggestion": "Optional: replace A with a distinct wrong approach such as 'Ridge split with simultaneous implant placement', so the two lateral-window options cannot be eliminated as a pair."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "B (complete palatal plate) is defensible from standard RPD textbook teaching, which describes complete palatal coverage as giving maximal rigidity and support; the key rests on a single FEA statement quoted in one 2025 review. The only thing separating B from D is the phrase 'according to finite element analyses', so a student taught from the textbook is penalized.",
+    "suggestion": "Either cite the textbook ranking as well (AP strap described as very rigid via its L-beam/ring form) or reword the stem: 'In finite element models of a bilateral distal-extension RPD, which major connector showed the greatest rigidity?' and add a sentence acknowledging the plate is also highly rigid."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Horseshoe plate' is marked obsolete in GPT-10; 'U-shaped palatal connector' is the current term. Also 'analyses' (plural) overstates one cited review.",
+    "suggestion": "Use 'U-shaped palatal connector (horseshoe)' and 'In finite element models'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C and D (6 and 7 mm) are both 'past the limit' and fail for the same reason; they add little discrimination.",
+    "suggestion": "Optional: replace one with 4 mm (a plausible 'stricter' guess) so the correct value is not the lowest-but-one of a monotonic run."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "R03's explanation and why line A state the 3 mm inter-implant rule outright, so if these two items appear near each other one gives away the other.",
+    "suggestion": "Keep them apart in sets/quizzes, or drop the 3 mm mention from R03's rationale."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B's why says 'at least about 1.5-2 mm' while the memory cue says '1.5 implant-to-tooth'; consistent enough but the cue drops the range.",
+    "suggestion": "Cue: '1.5-2 implant-to-tooth, 3 implant-to-implant, 5 contact-to-crest'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B and C are both type 1 (immediate) placement; B is just C plus a gap graft. A student can reason that if immediate placement were right, two options would be correct, and eliminate both, leaving a 50/50 between A and D without knowing the ITI rule.",
+    "suggestion": "Replace C with a distinct plausible wrong approach, e.g. 'Place after soft tissue healing with simultaneous guided bone regeneration (type 2)' or 'Socket-shield (partial extraction) with immediate implant', and rewrite its why line."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Box header reads 'Background and/or Patient History' and 'Current Findings' rather than History / Findings; hypertension and lisinopril are unused (fine as realism).",
+    "suggestion": "Use the standard Patient / Chief Complaint / History / Findings labels if the house style requires."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "Options A and B track the source wording closely ('immobile when tested clinically', 'peri-implant radiolucency'); acceptable for a named-criteria recall item but near-verbatim.",
+    "suggestion": "Paraphrase lightly, e.g. 'No clinical mobility' and 'No radiolucency around the implant on a radiograph'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "D says 'Bone loss is under 0.2 mm a year'; the criterion is mean annual bone loss.",
+    "suggestion": "'Mean bone loss under 0.2 mm a year after the first year'."
+   }
+  ]
+ }
+]
