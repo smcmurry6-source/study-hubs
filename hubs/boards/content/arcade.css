@@ -165,11 +165,11 @@ html:has(.ch-live) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
   .ch-option small{font-size:.88rem}
   .chairside .ch-option{gap:14px;padding:9px 12px}
 }
-@media(max-width:760px),(max-aspect-ratio:4/5){
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5){
   .chairside{--bar:55px;--edge:5vw}
   .ch-bar span{display:none}
   .ch-bar{background:#08142899}
-  .ch-world .ch-scene{width:max(100vw,78dvh);right:calc(50% - max(34vw,26.52dvh));top:0;transform:none}
+  .ch-world .ch-scene{width:max(100vw,78dvh);right:min(0px,50vw - 26.52dvh);top:0;transform:none}
   .ch-world:after{background:linear-gradient(#06132936,#06132a07 27dvh,#081528d9 42dvh,#081426 54dvh)}
   .ch-menu{width:auto;margin:0;padding:clamp(96px,29dvh,380px) var(--edge) max(24px,env(safe-area-inset-bottom))}
   .ch-hero small{font-size:.68rem;gap:10px}
@@ -179,7 +179,7 @@ html:has(.ch-live) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
   .ch-option>svg:first-child{width:22px}
   .chairside [data-progress]{margin-top:1.3vh;padding:8px 10px}
   .ch-visit{display:block}
-  .ch-live:has(.ch-visit) .ch-scene{right:-3dvh}
+  .ch-live:has(.ch-visit) .ch-scene{right:clamp(-3dvh,100vw - 78dvh,0px)}
   .ch-live:has(.ch-visit) .ch-world:after{background:linear-gradient(transparent,#091627 41dvh)}
   .ch-sitter{position:relative;height:clamp(155px,28dvh,320px)}
   .ch-sitter .ch-face{width:auto;height:100%}
@@ -198,6 +198,16 @@ html:has(.ch-live) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
   .chairside .ch-perks .ch-pick{grid-template-columns:42px 1fr;padding:12px}
   .ch-token svg{width:36px;height:36px}
   .ch-hero h2,.ch-hero small{text-shadow:0 2px 9px #071427}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .chairside{--bar:50px;--edge:4vw}
+  .ch-menu{width:max(47vw,270px)}
+  .ch-hero h2{font-size:clamp(2.6rem,6.9vw,4rem)}
+  .ch-hero small{font-size:.68rem}
+  .ch-bar span{display:none}
+  .ch-chart{padding-top:10px}
+  .ch-sitter{height:calc(100dvh - var(--bar))}
+  .ch-world:after{background:linear-gradient(90deg,#071428 4%,#071428d6 35%,transparent 68%)}
 }
 @media(max-width:360px){
   .chairside .ch-option{gap:9px;padding:10px}
