@@ -205,7 +205,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
 ## Next (each one PR into `claude/boards-hub`, one session at a time)
 
 1. **The October PRs** (`ENGINE_PLAN.md` section 6) have all landed: #110, #111, #94, #98 and #99 through #620, #87, #103,
-   #104 and #106 through #621. #95 and #101 come in with T-16. Every PR still brings `claude/boards-hub` in by a merge
+   #104 and #106 through #621. #95 and #101 are in T-16. Every PR still brings `claude/boards-hub` in by a merge
    and reruns the build. Merging: rule 3 above.
 2. **T-18, T-19 and T-20 are done** (pharm #624, perio #629, medcx #622: above): pharm, perio and medcx are `taught`
    (launch steps 4 and 5).
@@ -213,8 +213,8 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
    done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (2026-12-12, 2026-12-13: 79 of 84, five to write again, its open list above). **Next:** part A of another unit in any order (T-21's table: pros, ortho, peds, oms, anat, physio, micro, gpath). Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
-4. **T-12** (spaced review, Today's 12, readiness) and **T-14** (exam blocks; the full-length simulation once every unit
-   is in), then **Chairside**: T-16 (with #95 and #101) and T-17.
+4. **T-12, T-14 blocks and T-16 built** (2026-12-14, #95 and #101 included). Next is **T-17**.
+   Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.
 6. **T-15, the wiring**, last (the art shown to Sam first): `hubs.js`, `sw.js` (with `facts.json`), `widget/ranks.js`,
    `review/`, `tools/publish-recap.js`, the budgets, Ask Timmy's exam note, the About page (the hub, Chairside, its source

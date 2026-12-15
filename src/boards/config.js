@@ -41,5 +41,5 @@ module.exports = {
 
   // Size limits: the build fails over these.
   SIZE_LIMIT: 3.5 * 1000 * 1000,                   // hubs/boards/content/*.json together, raw bytes
-  GAME_GZIP_LIMIT: { 'chairside-core': 110 * 1000 }, // gzipped bytes per game bundle
+  GAME_GZIP_LIMIT: { 'chairside': 110 * 1000 }, // gzipped bytes per game bundle
 };

@@ -223,11 +223,15 @@ handover page.
 6. [ ] The other 16 units, each end to end (T-21: facts, notes, blueprint, items, checks), and medcx, pharm and perio
    topped up to 84 with sibling items. opath and rad wait for the image record and their first licensed images.
    (Part A done for endo, #631, and anes, #632, 2026-12-08: facts, notes and blueprint; endo's part B at work.)
-7. [ ] Enable T-12 in the boards converter and check T-14 after rebuilding. Add the full-length simulation once all units are in.
+7. [ ] Add the full-length simulation once all units are in.
+   - [x] Enabled T-12 in the converter and checked both T-14 block types on the rebuilt Boards hub (2026-12-14).
    - [x] T-14 timed exam blocks in the shared engine. The [engine task](2026-11-22-boards-onto-the-engine.md) tracks the rebuild.
    - [x] T-12 in the shared engine (spaced review, Today's 12, readiness). The converter step is on the
      [engine task](2026-11-22-boards-onto-the-engine.md).
-8. [ ] Chairside: T-16 (the shift loop, with #95 and #101) and T-17 (the full shift and the two-year frame).
+8. [ ] Chairside T-17 (full shift, protocols, attending, readiness windows, practice weeks and trophies).
+   - [x] T-16 shift loop, #95 core and #101 art sources (2026-12-14). See the [hub note](../hubs/boards.md).
+   - [ ] Before launch, apply the pending arcade migration, check the new game id on a test session and verify the live answer keys.
+   - [ ] Keep the mixed-shift confidence check for protocols. A uniformly high-accuracy player can tie always-Sure.
 9. [ ] Sam's spot check: 10 random items a unit, from the review sheets (#94).
 10. [ ] T-15, trimmed: the art (emblem, masthead, medals, tint; shown to Sam), `hubs.js` (`"exams": []` and the note),
     `sw.js` (with `facts.json`), `widget/ranks.js`'s names and medal, `review/`, `tools/publish-recap.js`, the budgets, Ask

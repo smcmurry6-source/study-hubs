@@ -95,8 +95,18 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   `mock.blocks` settings. The default target is 30, at 63 seconds per standalone question or 95 seconds per
   case question. Check both on the rebuilt branch and mark the brief done there. The full-length simulation
   still waits for all 19 units ([launch list](../tasks/2026-12-05-boards-audit.md)).
-- **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)). When
-  `main` next comes in, have the converter write `SRS` and `BUDGET` as `core.json`'s `srs` and `plan` and rebuild.
+- **Chairside T-16** (2026-12-14). More → Arcade → Chairside, or `#more/arcade/chairside` on Boards.
+  The converter now includes T-12's plan and T-14's two timed block presets (#649 and #650). It builds the skin and
+  one lazy game script from `src/boards/game/`. #95 supplied the state machine and seeded randomness. #101 supplied
+  the portraits, with its facade and audio modules left out of the download. Keep play silent.
+  Quick visit serves one standalone item. Booked patient uses a whole case, keeping verdicts and Care private until Rounds.
+  The event carries `ctx: "game"` and confidence. The server receives the existing arcade context and no confidence.
+  The device keeps the unfinished visit for the day and the arcade's usual local best and play count. No leaderboard.
+  Check with `node tools/ci/chairside.test.js` and `node tools/ci/game-smoke.js --shots <dir>` (Playwright, blocked network).
+  The policy check compares mixed shifts. No strict win is possible at every fixed accuracy (at 95% honest is always Sure).
+  T-17 and the pending migration are on the [launch list](../tasks/2026-12-05-boards-audit.md).
+- **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).
+  The converter writes `SRS` and `BUDGET` as `core.json`'s `srs` and `plan`.
   [Settings and checks](../how-to/build-a-hub.md). Chairside can use `shDrill.set(cb)` and `shDrill.mark(id, correct)`
   to share Today's 12. The day’s set, final reviews and monthly refreshers stay on the device. T-13 restores
   the review steps from answer history and folded item state.

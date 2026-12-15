@@ -4198,7 +4198,7 @@ p_choice: typeof d.choice === "number" ? d.choice : null,
 p_picks: order || (Array.isArray(d.picks) && d.picks.length ? d.picks : null),
 p_self: d.self ? isCorrect : null,
 p_v: (window.shQH && window.shQH.version && window.shQH.version(qid)) || null,
-p_ctx: d.ctx || null, p_request: gameId(), p_session: d.session || null, p_claim: isCorrect
+p_ctx: d.ctx === "game" ? "arcade" : d.ctx || null, p_request: gameId(), p_session: d.session || null, p_claim: isCorrect
 };
 var slim = { qid: qid, ctx: d.ctx || "", choice: args.p_choice, picks: Array.isArray(d.picks) && d.picks.length ? d.picks : null };
 if (d.session) {

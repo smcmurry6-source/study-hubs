@@ -1195,13 +1195,14 @@ function lintBoards(A){
       if (h.checkin) problems.push(`${name} (${label}): Home offers a check-in for an exam with no date`);
       if (h.dated) problems.push(`${name} (${label}): SH_EXPORT.exams gives the widget a date for an exam that has none`);
       if (h.w > 1) problems.push(`${name} (${label}): Home scrolls sideways by ${h.w}px`);
-      /* spaced review (widget/v3.js): a right answer on a question three in a row comes back in 7 days, with no exam eve to stop at */
+      /* spaced review (widget/v3.js): the fourth right answer uses the configured interval (seven days by default), with no exam eve to stop at */
       const srs = await page.evaluate(() => { const H = window.shEggHooks; if (!H) return null;
         const key = 'sh_srs_' + H.hub, qid = 'smoke-undated-srs', was = localStorage.getItem(key);
         localStorage.setItem(key, JSON.stringify({ [qid]: { b: 3, due: H.day(0), t: H.day(-1) } }));
         document.dispatchEvent(new CustomEvent(H.answeredEvent, { detail: { qid, correct: true, smoke: true } }));
         const r = H.srs()[qid] || {}; if (was === null) localStorage.removeItem(key); else localStorage.setItem(key, was);
-        return { due: r.due, want: H.day(7) }; });
+        const cfg = window.SH_EXPORT.srs;
+        return { due: r.due, want: H.day(cfg ? window.shPlan.interval(cfg,qid,H.day(0),4) : 7) }; });
       if (!srs || srs.due !== srs.want) problems.push(`${name} (${label}): spaced review should send a question three right in a row to ${srs && srs.want} with no exam eve to cap it, not ${srs && srs.due}`);
       /* the notes' list names the exam by its note where a date would be (a hub without groups; with groups each course is named) */
       if (!(core.groups || []).length) {

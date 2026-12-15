@@ -32,6 +32,9 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-14 (Boards branch only, Chairside T-16)** — Today's shift shares the drill. Quick visits give
+  immediate feedback and booked cases end in Rounds. Added same-day resume and confidence scoring. The converter
+  enables spaced review and both exam blocks. No launch or live database changes. [Boards](vault/hubs/boards.md).
 - **2026-12-14 (Boards T-14, shared engine, Codex)** — Hubs can offer timed standalone and case blocks alongside
   the usual mock. Each case stays together. The countdown continues across a reload and submits at zero.
   Updated About and Ask Timmy's help. [Boards integration](vault/tasks/2026-11-22-boards-onto-the-engine.md)
