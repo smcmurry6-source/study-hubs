@@ -1,0 +1,49 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem asks for an existing record, although the box never says which records are on file. C is still the best record type.",
+        "suggestion": "Drop “existing” and ask which record best shows arch asymmetry and allows direct measurement of available space."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The box lists permanent incisors and first molars as already present. A and D include lateral incisors, and B and D include first molars. C is the sole pair left simply by crossing off teeth named in the box, bypassing knowledge of the AAPD screening priorities.",
+        "suggestion": "Describe the initial stage as early mixed dentition with primary canines and molars retained. Revise the explanation and A, B and D rationales to discuss the usual eruption sequence and the late mixed dentition screening priorities without claiming documented eruption at age 8."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The present-tense stem moves from the 8-year-old's initial visit to replacement of the last primary molars without explicitly identifying a later visit.",
+        "suggestion": "Begin with “At a follow-up several years later, premolars are replacing her last primary molars.”"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The box says the lower midline “shifts right,” and only A repeats “shift.” With B and C both proposing delay for unrelated changes, the wording makes it easy to match the finding to A without interpreting the two closure positions.",
+        "suggestion": "Report the two positions neutrally. Keep the coincident midlines at first contact and say “At full closure, the lower midline lies to the right of the upper midline.” Keep the diagnostic term in A."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  }
+]

@@ -15,6 +15,7 @@ changes" in the change log (grep `DEPLOY_NOTES*.md`, the monthly archives includ
 
 | Date | Decision | Applies to | Source |
 |---|---|---|---|
+| 2026-12-15 | Sam extended Codex authorization to orthodontics Part B, including drafting, independent checks and completion on the Boards branch. Keep the launch separate. | Boards T-21, ortho B | Sam in chat, [Boards](hubs/boards.md) |
 | 2026-12-15 | **Boards work is open to any agent, ChatGPT included**: "Im using chatgpt astra 6.3 to work on the boards hub. Be sure the repo instructions for the boards hub are clear for it to use and contribute". The Claude-only pipeline of 2026-12-05 now means any drafter, with the same checks: code checks, fresh-context checkers that never saw the drafting (two passes on high-risk items, stage 4b) and Sam's spot check. | Boards, every unit | `docs/boards/ANY_AGENT.md` on `claude/boards-hub`, [Boards](hubs/boards.md) |
 | 2026-12-15 | Sam authorized Codex to take the next unit while Claude works on prosthodontics. This applies to orthodontics Part A only. Keep the independent high-risk review. | Boards T-21, ortho A | Sam in chat, [Boards](hubs/boards.md) |
 | 2026-12-14 | **Codex can work on shared engine features while Claude writes Boards content.** Sam said "Sounds good" to starting with T-12 while Claude works on T-21 part A for pros. Claude continues drafting and checking the clinical material. | Boards engineering | [Engine task](tasks/2026-11-22-boards-onto-the-engine.md) |

@@ -1,0 +1,113 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A limits the exam to the left side, B explicitly limits it to the right, and C calls a visibly changing midline fixed. D is the only comprehensive assessment. A student can select it on general test-taking grounds without recognizing a functional shift.",
+        "suggestion": "Offer four plausible interpretations of the same closure exam. Vary the side or sides of transverse involvement and the direction of the functional shift, then ask which interpretation should guide planning."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The box gives the synonym for B in “tips palatally” and explicitly rules out A, C and D with “symmetric,” “no mandibular slide” and “normally related jaw bases.” Almost all the diagnostic work is done for the reader.",
+        "suggestion": "Describe the crown of tooth 8 as lying palatal to its root apex. Offer competing directions of maxillary and mandibular incisor inclination alongside the skeletal and functional explanations. Ask which abnormal inclination the exam demonstrates."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "B describes the movement in the box, while A, C and D are excluded by the skeletal findings. The learner is recognizing a single pattern, which is easier than the level 3 tag suggests.",
+        "suggestion": "Use cognitive level 2 for recognition of a functional shift."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "C and D differ only by side, and the right side has both the deeper lock and the greater damage. No competing risk factor complicates prioritization at difficulty 3.",
+        "suggestion": "Consider difficulty 2 for this straightforward application of the risk factors."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "Once simple subtraction eliminates A and B, “tradeoff” gives away C. In a crowded arch only reduced length reads as a cost of better alignment. Students can answer without knowing the observed effect of canine removal.",
+        "suggestion": "Ask which pair describes the current space discrepancy and a reported change in arch length after removal of the primary canines. Keep the tradeoff language in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "The box explicitly accounts for both lateral incisors in A and D. B is contralateral, and its explanation assumes that eruption of tooth 9 excludes retention of tooth F. A successor can erupt while its primary predecessor remains. The options mostly test tooth numbering instead of recognition of a mesiodens.",
+        "suggestion": "Ask which eruption pattern raises suspicion for a mesiodens and use four plausible patterns, with delayed unilateral eruption and a retained primary central as the key. If retaining B, document exfoliation of tooth F or explain why its location makes it unlikely to obstruct tooth 8."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "B is the only choice about bones in a question that explicitly asks for a skeletal basis. A, C and D concern teeth. A reader can match “skeletal” to “jaw bases” without knowing which skeletal relationship produces anterior crossbite.",
+        "suggestion": "Replace D with a Class II relationship of the jaw bases. Explain why that sagittal discrepancy would tend to produce increased positive overjet. Supply a supporting fact for the new distractor."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A gives symmetry and palpability but leaves the location of the bulges unspecified. Bilateral palatal bulges could be symmetric and still indicate ectopic eruption.",
+        "suggestion": "Specify “Symmetric buccal canine bulges in the expected positions” in A."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  }
+]

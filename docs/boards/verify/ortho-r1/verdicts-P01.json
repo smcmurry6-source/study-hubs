@@ -1,0 +1,55 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A is the only plan without a stated imaging target. B, C and D explicitly direct attention to condylar outlines, disc position or bony changes. A student can eliminate these by comparing the stated goals with the rheumatologist’s concern about active inflammation, with little knowledge of the imaging modalities.",
+        "suggestion": "Use parallel plans such as A ‘Obtain contrast-enhanced TMJ MRI’, B ‘Repeat panoramic radiography’, C ‘Obtain noncontrast TMJ MRI’ and D ‘Obtain TMJ CBCT’. Keep each modality’s strengths in the explanations."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem pairs ‘starts’ with ‘pain map’, and A is the only question about where pain goes. The travel metaphor supplies the answer even to a reader unfamiliar with pain history taking.",
+        "suggestion": "Ask ‘Which question best clarifies the distribution of her pain during a typical episode?’ Include a competing location question in B, such as ‘Where else do you have pain between episodes?’ Update the rationale to distinguish distribution during the presenting episode from other pain between episodes."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B’s ‘No joint test reproduced her complaint’ could suggest that all DC/TMD movement tests were negative. The box reports joint palpation and loading, but full opening describes range and does not establish whether movement provoked familiar pain.",
+        "suggestion": "Say ‘Joint palpation produced unfamiliar pressure, and loading was painless.’ The stem appropriately asks which sources the reported findings support."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B, C and D all contain ‘jaw’, making A stand out visually in a question asking for an atypical finding.",
+        "suggestion": "Vary the phrasing, for example B ‘Intermittent locking while chewing’ and D ‘Painful clicking on opening the mouth’."
+      }
+    ]
+  }
+]
