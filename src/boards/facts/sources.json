@@ -4340,5 +4340,125 @@
   "url": "https://www.govinfo.gov/content/pkg/FR-2004-08-23/pdf/04-19178.pdf",
   "kind": "pdf",
   "date": "2004-08-23"
+ },
+ "ortho-dev-sagittal": {
+  "title": "Sagittal and Vertical Growth of the Maxillo–Mandibular Complex in Untreated Children: A Longitudinal Study on Lateral Cephalograms Derived from Cone Beam Computed Tomography",
+  "org": "Sensors (Basel, Switzerland)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8703373/",
+  "kind": "html",
+  "date": "2021-12-20",
+  "citation": "Sensors (Basel, Switzerland) 2021. doi:10.3390/s21248484"
+ },
+ "ortho-dev-transverse": {
+  "title": "Transverse Growth of the Maxillo-Mandibular Complex in Untreated Children: A Longitudinal Cone Beam Computed Tomography Study",
+  "org": "Sensors (Basel, Switzerland)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8512966/",
+  "kind": "html",
+  "date": "2021-09-24",
+  "citation": "Sensors (Basel, Switzerland) 2021. doi:10.3390/s21196378"
+ },
+ "ortho-dev-plane": {
+  "title": "Evolution of the Terminal Plane from Deciduous to Mixed Dentition",
+  "org": "Children",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10605751/",
+  "kind": "html",
+  "date": "2023-10-20",
+  "citation": "Children 2023. doi:10.3390/children10101708"
+ },
+ "ortho-dev-molar": {
+  "title": "Sex-Dependent Prevalence of Sagittal Skeletal, Dental Malocclusions in Romanian Orthodontic Patients: An Observational Study",
+  "org": "Journal of Clinical Medicine",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13257712/",
+  "kind": "html",
+  "date": "2026-05-22",
+  "citation": "Journal of Clinical Medicine 2026. doi:10.3390/jcm15114011"
+ },
+ "ortho-dev-incisors": {
+  "title": "Prevalence and contributing factors of malocclusion in Zhuang children aged 7–8 years in southern China",
+  "org": "Frontiers in Pediatrics",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10822886/",
+  "kind": "html",
+  "date": "2024-01-15",
+  "citation": "Frontiers in Pediatrics 2024. doi:10.3389/fped.2024.1308039"
+ },
+ "ortho-dev-overjet": {
+  "title": "Occlusal features of 5-year-old Greek children: a cross-sectional national study",
+  "org": "BMC Oral Health",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9271253/",
+  "kind": "html",
+  "date": "2022-07-09",
+  "citation": "BMC Oral Health 2022. doi:10.1186/s12903-022-02303-1"
+ },
+ "ortho-aapd": {
+  "title": "Management of the Developing Dentition and Occlusion in Pediatric Dentistry",
+  "org": "American Academy of Pediatric Dentistry",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_developdentition.pdf",
+  "kind": "pdf",
+  "date": "2024",
+  "citation": "The Reference Manual of Pediatric Dentistry. 2025:497–515. Revised 2024."
+ },
+ "ortho-aao": {
+  "title": "The Milestone Visit: Why Age 7 is The Best Age For Orthodontic Treatment",
+  "org": "American Association of Orthodontists",
+  "url": "https://aaoinfo.org/whats-trending/when-should-my-child-see-an-orthodontist/",
+  "kind": "html",
+  "date": "2026-06-24",
+  "citation": "AAO consumer education, June 24, 2026."
+ },
+ "ortho-li-2018": {
+  "title": "Orthodontic tooth movement: The biology and clinical implications",
+  "org": "Kaohsiung Journal of Medical Sciences",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11915602/",
+  "kind": "html",
+  "date": "2018-02-03",
+  "citation": "Li et al. Kaohsiung J Med Sci. 2018;34:207–214. doi:10.1016/j.kjms.2018.01.007."
+ },
+ "ortho-braces": {
+  "title": "Braces",
+  "org": "NHS",
+  "url": "https://www.nhs.uk/tests-and-treatments/braces/",
+  "kind": "html",
+  "date": "2026-06-29",
+  "citation": "NHS patient guidance, reviewed June 29, 2026."
+ },
+ "ortho-mri": {
+  "title": "Imaging of the Temporomandibular Joint",
+  "org": "Diagnostics",
+  "citation": "Gharavi et al. Diagnostics. 2022;12(4):1006. doi:10.3390/diagnostics12041006",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9031630/",
+  "kind": "html",
+  "date": "2022-04-16"
+ },
+ "ortho-aapdtmd": {
+  "title": "Temporomandibular Disorders in Children and Adolescents, Including Those with Special Health Care Needs",
+  "org": "AAPD",
+  "citation": "The Reference Manual of Pediatric Dentistry. 2025:516-526. Revised 2024.",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_tempdisorders.pdf",
+  "kind": "pdf",
+  "date": "2024"
+ },
+ "ortho-nidcr": {
+  "title": "TMD (Temporomandibular Disorders)",
+  "org": "NIDCR",
+  "citation": "NIDCR Health Information, reviewed September 2026.",
+  "url": "https://www.nidcr.nih.gov/health-info/tmd",
+  "kind": "html",
+  "date": "2026-09"
+ },
+ "ortho-dc2": {
+  "title": "Diagnostic Criteria for Temporomandibular Disorders (DC/TMD) for Clinical and Research Applications",
+  "org": "Journal of Oral & Facial Pain and Headache",
+  "citation": "Schiffman et al. J Oral Facial Pain Headache. 2014;28(1):6-27. doi:10.11607/jop.1151",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4478082/",
+  "kind": "html",
+  "date": "2014"
+ },
+ "ortho-tn3": {
+  "title": "Trigeminal neuralgia",
+  "org": "NHS",
+  "citation": "NHS Health A to Z, reviewed January 27, 2023.",
+  "url": "https://www.nhs.uk/conditions/trigeminal-neuralgia/",
+  "kind": "html",
+  "date": "2023-01-27"
  }
 }
