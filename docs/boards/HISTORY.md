@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-15 (instructions for any agent):** Sam is using ChatGPT on boards. `ANY_AGENT.md` translates the
+Claude-specific steps (checker and helper agents, effort, usage windows, branch names, skills, the on-demand rules Claude
+Code loads by itself) and keeps the same checks. `NEXT.md`, `tasks/T-21.md`, `tools/boards/task.mjs`'s prompt, `AGENTS.md`,
+the hub note and both decision logs point to it. No content changed.
+
 **Done 2026-12-15 (T-21 part A, pros):** pros is in `config.UNITS` as `preview` (U10, before ortho), with
 `src/boards/units/pros/`: `unit.js`, Core notes and Deep dive in eight sections (`pros-planning`, `-occlusion`, `-fixed-prep`,
 `-fixed-clinical`, `-rpd`, `-complete`, `-implants`, `-lab`; Core 3,128 words, Deep 5,688) and `blueprint.json`:

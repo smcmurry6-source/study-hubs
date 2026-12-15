@@ -115,3 +115,11 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   `claude/boards-hub` when CI is green, with no orchestrating session. `NEXT.md` was cut to a short handoff and its history
   moved to `HISTORY.md`. The March 2027 estimate is withdrawn until a unit is measured under these rules (`BUILD_SPEC.md`
   8.3). The rules: `NEXT.md`, "How a boards session runs".
+
+## 2026-12-15
+
+- **Any agent can draft and check** (Sam: "Im using chatgpt astra 6.3 to work on the boards hub. Be sure the repo
+  instructions for the boards hub are clear for it to use and contribute"). The 2026-12-05 pipeline holds for whoever
+  drafts: code checks first, fresh-context checkers that never saw the drafting (two passes on high-risk items, stage 4b on
+  every changed item), and Sam's 10-item spot check. A checker from another model family than the drafter is welcome
+  (`PLAN_V2.md` item 1). How a non-Claude agent does each step: `ANY_AGENT.md`.

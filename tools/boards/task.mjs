@@ -102,7 +102,7 @@ function preflight(base) {
 }
 
 export function promptFor(briefPath, base) {
-  return `Read AGENTS.md, vault/hubs/boards.md and docs/boards/NEXT.md first. Complete the task in ${briefPath}, ` +
+  return `Read AGENTS.md, vault/hubs/boards.md, docs/boards/NEXT.md and docs/boards/ANY_AGENT.md first. Complete the task in ${briefPath}, ` +
     `touching only the files it names. Open a draft PR into ${base}, never into main.`;
 }
 
@@ -120,7 +120,7 @@ function startTask({ briefPath, branch, base, dryRun }) {
   } else {
     for (const [command, args] of commands) run(command, args);
   }
-  console.log('\nPrompt for the agent (paste it into a Claude Code session started on this branch):');
+  console.log('\nPrompt for the agent (paste it into a session of any agent, Claude Code, ChatGPT or Codex, started on this branch):');
   console.log(promptFor(briefPath, base));
 }
 
