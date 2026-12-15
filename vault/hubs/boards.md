@@ -95,6 +95,12 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   `mock.blocks` settings. The default target is 30, at 63 seconds per standalone question or 95 seconds per
   case question. Checked both on the rebuilt branch on 2026-12-14. The full-length simulation
   still waits for all 19 units ([launch list](../tasks/2026-12-05-boards-audit.md)).
+- **Chairside clinic view** (2026-12-15). The game fills the viewport on entry. The expand button requests
+  browser full screen if supported. Escape closes help or Practice record, returns to the clinic or exits to Arcade.
+  Arrow keys move through menus. A through F select answers in display order. Confidence still locks them.
+  The operatory in `scene.js` stays mounted through the session. `gfx/portrait.js` draws fictional patients from
+  the visit seed, age and gender where given in the Patient row. No findings or clinical evidence are drawn.
+  The shift and save formats are unchanged. Rebuild with `node tools/build-boards.js`.
 - **Chairside T-16 and T-17** (2026-12-14). More → Arcade → Chairside, or `#more/arcade/chairside` on Boards.
   The converter now includes T-12's plan and T-14's two timed block presets (#649 and #650). It builds the skin and
   one lazy game script from `src/boards/game/`. #95 supplied the state machine and seeded randomness. #101 supplied
