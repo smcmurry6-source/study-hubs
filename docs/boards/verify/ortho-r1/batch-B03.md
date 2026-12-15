@@ -433,4 +433,3 @@ D. Class III on the right and Class I on the left
   - Sex-Dependent Prevalence of Sagittal Skeletal, Dental Malocclusions in Romanian Orthodontic Patients: An Observational Study (Methods, Diagnosis of dental malocclusions): "Class II malocclusion is characterized by a mesial positional relationship of the mesiobuccal cusp of the maxillary first molar relative to the mesiobuccal groove of the mandibular first molar"
 - MAL-3 [verified]: In Class III the same upper cusp lies distal to the lower groove.
   - Sex-Dependent Prevalence of Sagittal Skeletal, Dental Malocclusions in Romanian Orthodontic Patients: An Observational Study (Methods, Diagnosis of dental malocclusions): "Class III malocclusion is defined by a distal positional relationship of the mesiobuccal cusp of the maxillary first permanent molar relative to the mesiobuccal groove of the mandibular first permanent molar"
-

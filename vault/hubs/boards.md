@@ -10,15 +10,14 @@ status: building
 A hub for the INBDE licensure exam (roughly August 2028; INBDE only since 2026-11-26, Sam: "Lets do inbde only"): notes, a large question bank written for this site,
 and a game built around the questions (Chairside). It is being built on its own branch, `claude/boards-hub`, in draft
 PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Orthodontics, occlusion and TMD
-(T-21 Part A, 2026-12-15) is upcoming. Its notes and 90 verified facts are ready for Part B, which will write
-48 questions, 19 across five cases. See the unit’s blueprint and the [session decision](../decisions.md).
+(T-21 Part B, 2026-12-15) has 48 checked questions, 19 across five cases. Question 0102 is retired. The screening decision in the first case now uses 0149. See the unit’s blueprint and the [session decision](../decisions.md).
 
 ## Before you work on it
 
 - **How a boards session runs** (Sam, 2026-12-09, [decisions](../decisions.md)): default effort, one boards session at a time,
   a small main context with helper agents drafting and fixing, and the session merges its own PR into `claude/boards-hub`.
   The rules are in `docs/boards/NEXT.md` on the branch ("How a boards session runs"), now a short handoff; what each session
-  did is in `docs/boards/HISTORY.md` there. The branch has nine taught units with 530 checked questions.
+  did is in `docs/boards/HISTORY.md` there. The branch has ten taught units with 578 checked questions.
 - **The audit of 2026-12-05 and Sam's answers** ([the task](../tasks/2026-12-05-boards-audit.md), [decisions](../decisions.md)):
   Sam: "launch all at once. yes to all other recomendations", then "launch all 19 at once with chairside". So **the hub
   goes live once, with all 19 units and Chairside** (about 1,200 checked questions; T-12's daily plan and T-14's exam

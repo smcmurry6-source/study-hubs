@@ -400,4 +400,3 @@ D. Osteoclasts resorbing bone
 - OTM-10 [verified]: Fluid displacement transmits strain. Bone osteocytes and ligament fibroblasts sense mechanical changes. (Conditions: Pressure-tension model. No exact timing or force prescription.)
   - Orthodontic tooth movement: The biology and clinical implications (Biology of orthodontic movement): "The fluid flow hypothesis focuses on osteocyte and fibroblast response to strain due to fluid displacement in canaliculi"
   - Orthodontic tooth movement: The biology and clinical implications (Biology of orthodontic movement): "Mechanoreceptor cells that detect strain are present in the bone, as osteocytes, and in the PDL, as fibroblasts."
-

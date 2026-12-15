@@ -387,4 +387,3 @@ D. Along socket walls under compression
   - The Milestone Visit: Why Age 7 is The Best Age For Orthodontic Treatment (Palatal expander): "Ideally, a palatal expander is used when a patient is still growing. Expansion occurs when the growth plate or suture in the middle of the palate is stretched, and the two halves are pushed apart. As the two halves are spread, new bone is added."
 - OTM-4 [verified]: Loading triggers sterile inflammation. On balance osteoclasts remove bone at compression sites and osteoblasts lay it down at tension sites. (Conditions: Net changes only.)
   - Orthodontic tooth movement: The biology and clinical implications (Abstract): "Tooth loading causes local hypoxia and fluid flow, initiating an aseptic inflammatory cascade culminating in osteoclast resorption in areas of compression and osteoblast deposition in areas of tension."
-

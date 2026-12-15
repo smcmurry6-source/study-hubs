@@ -185,4 +185,3 @@ D. Painful clicking on jaw opening
 - TMD-1 [verified]: An isolated painless click or pop needs no treatment. Painful noises, stiffness, jaw locking or reduced motion can reflect TMD. (Conditions: An isolated stable sound is different from a new sound with altered function, bite change or suspected joint disease.)
   - TMD (Temporomandibular Disorders) (Symptoms): "clicking or popping sounds in the TMJs, without pain, are common, are considered normal, and do not require treatment."
   - TMD (Temporomandibular Disorders) (Symptoms): "Jaw stiffness Limited movement or locking of the jaw Painful clicking, popping, or grating in the jaw joint"
-

@@ -172,4 +172,3 @@ D. A recent change in occlusion
   - Temporomandibular Disorders in Children and Adolescents, Including Those with Special Health Care Needs (Recommendations, pp. 520-521): "In the presence of a positive history and/or signs and symptoms of TMD, a focused TMD examination (eg, palpation of masticatory and associated muscles and the TMJ’s, documentation of joint sounds, occlusal analysis, and assessment of active and passive range of mandibular opening) should be performed."
 - TMD-7 [verified]: AAPD recommends imaging for a likely joint source of pain, clinical crepitation or a bite change. (Conditions: Children and adolescents. Does not set a mandatory modality.)
   - Temporomandibular Disorders in Children and Adolescents, Including Those with Special Health Care Needs (Recommendations, pp. 520-521): "Joint imaging is recommended when the primary source pain appears to come from the TMJ or when crepitation or bite changes are noted clinically."
-

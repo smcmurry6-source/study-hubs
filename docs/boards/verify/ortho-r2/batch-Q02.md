@@ -459,4 +459,3 @@ D. Retroclination of a mandibular incisor
   - Management of the Developing Dentition and Occlusion in Pediatric Dentistry (p. 506, Crossbites): "Class III skeletal malocclusion where the crossbite is the result of the basal bone position"
 - OSC-12 [verified]: Class I molars plus malinclined incisors may indicate a dental anterior crossbite. Distinguish a skeletal Class III pattern due to the position of the jaw bases.
   - Management of the Developing Dentition and Occlusion in Pediatric Dentistry (p. 506, Crossbites): "A simple anterior crossbite is of dental origin if the molar occlusion is Class I and the malocclusion is the result of an abnormal axial inclination of maxillary and/or mandibular anterior teeth. This condition should be differentiated from a Class III skeletal malocclusion where the crossbite is the result of the basal bone position."
-

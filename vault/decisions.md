@@ -15,6 +15,7 @@ changes" in the change log (grep `DEPLOY_NOTES*.md`, the monthly archives includ
 
 | Date | Decision | Applies to | Source |
 |---|---|---|---|
+| 2026-12-15 | Sam extended Codex authorization to orthodontics Part B, including drafting, independent checks and completion on the Boards branch. Keep the launch separate. | Boards T-21, ortho B | Sam in chat, [Boards](hubs/boards.md) |
 | 2026-12-15 | Sam authorized Codex to take the next unit while Claude works on prosthodontics. This applies to orthodontics Part A only. Keep the independent high-risk review. | Boards T-21, ortho A | Sam in chat, [Boards](hubs/boards.md) |
 | 2026-12-14 | **Codex can work on shared engine features while Claude writes Boards content.** Sam said "Sounds good" to starting with T-12 while Claude works on T-21 part A for pros. Claude continues drafting and checking the clinical material. | Boards engineering | [Engine task](tasks/2026-11-22-boards-onto-the-engine.md) |
 | 2026-12-10 | **A "Coming soon" tab for boards on the dashboard**, while no hub is live: "You can put and design a coming soon tab for boards to fill that space". A hub on the way is an entry in `hubs.js`'s `soon` (its tab after the live hubs', a card of what's coming, no way in), and it goes by itself once a hub with its id is live; Sam also said "Merge when ready" for the PR it rode in. | the dashboard, the boards launch | the 2026-12-10 lessons audit |

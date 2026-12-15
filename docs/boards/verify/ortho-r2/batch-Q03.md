@@ -133,4 +133,3 @@ D. Repeat panoramic radiography
   - Temporomandibular Disorders in Children and Adolescents, Including Those with Special Health Care Needs (Diagnosing TMD, p. 519): "detects bony abnormalities within the TMJ with high sensitivity but exposes a patient to more radiation than the panoramic image."
 - TMD-9 [verified]: For soft tissue assessment, open and closed MRI views show disc position and contour.
   - Temporomandibular Disorders in Children and Adolescents, Including Those with Special Health Care Needs (Diagnosing TMD, p. 519): "Magnetic resonance imaging (MRI) provides visualization of soft tissues, specifically the position and contours of the TMJ disc when opened and closed mouth views are included in the imaging protocol."
-

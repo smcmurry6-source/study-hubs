@@ -3,6 +3,17 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-15 · T-21 Part B, orthodontics, occlusion and TMD.** Sam authorized Codex drafting and independent Codex checks
+for this unit. All 48 questions are checked. The 29 standalone items and 19 decisions in five cases cover 39 concepts in nine
+sections. Cognitive levels are 4/30/14, with six negatives. The source checker matched 185 citations against 15 public sources.
+The two loose matches were oxygen subscripts in OTM-3 and OTM-9, confirmed by hand. No course material was used.
+
+The first review passed 36 and flagged 12, including both high-risk questions (0119 and 0146, two independent reads each).
+Round 2 reviewed 20 changes and five related case items twice, with four fixes. Round 3 passed three of the four revisions.
+Both readers found a timing clue in 0102. Its ID is retired. A new item (0149) covers screening during late mixed dentition.
+Round 4 found clues in the shared box. Round 5 checked the entire revised first case twice. See `verify/ortho-r1` through
+`verify/ortho-r5`. Both clinical risk items passed the repeat checks. The next unused ID is 0150.
+
 **Done 2026-12-15 (T-21 part A, pros):** pros is in `config.UNITS` as `preview` (U10, before ortho), with
 `src/boards/units/pros/`: `unit.js`, Core notes and Deep dive in eight sections (`pros-planning`, `-occlusion`, `-fixed-prep`,
 `-fixed-clinical`, `-rpd`, `-complete`, `-implants`, `-lab`; Core 3,128 words, Deep 5,688) and `blueprint.json`:
