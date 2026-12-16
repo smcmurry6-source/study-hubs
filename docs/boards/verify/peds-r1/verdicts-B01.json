@@ -1,0 +1,111 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "C shows a cement seal failure that may require recementation. OSP-6 distinguishes recementation from repair, while the stem uses repair for both.",
+        "suggestion": "Ask which finding most strongly indicates a need to recement or replace the band."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "D combines the opening shared by B, C and D with the gradual exposure and brief cues shared by A and D. A student can reconstruct D by combining the repeated parts of the options. B also stands out for requiring all sounds at once.",
+        "suggestion": "Balance the choices by crossing familiar versus rotating assistants with gradual sound exposure versus a single sound rehearsal. Keep the instructions to the child equally brief across all four options and revise the corresponding explanations."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A specifies hearing the suction, while the explanation assumes that the boy also sees the tip work. The word “completes” implies a more comprehensive demonstration than the option states.",
+        "suggestion": "Ask which action illustrates the show step and have A say “Let him watch and listen as the tip draws water from a cup.”"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation and A refer to a promised break, but the stem calls the gesture a rehearsed hand signal without saying what it means. His verbal report of pain still supports C.",
+        "suggestion": "Call it the agreed pause signal. Allow the child to point or use words to localize the pain."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The secondary CC14 and FK9 tags suggest a behavior or communication decision. A follows solely from the sound groove, partial eruption and difficult isolation. No option tests an adaptation for this child’s communication needs.",
+        "suggestion": "Keep the primary preventive dentistry tags and remove the secondary behavior tags."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B is the only choice assembled from the repeated first element in A and B and the repeated second element in B and C. D even repeats that same pair in reverse. This makes B conspicuous by option structure alone.",
+        "suggestion": "Replace D with “Fluoridated water and fluoride toothpaste” to balance both columns. Update its rationale to identify both as protective and remove the sentence about reversing the pair."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "B and C prescribe the same intervention for the same child, 5% sodium fluoride varnish, with different justifications. D explicitly waits for advanced decay to worsen. Eliminating the duplicate plans and the delay leaves A without requiring knowledge of the recommended arrest agent.",
+        "suggestion": "Offer four distinct active regimens. For example, cross 38% silver diamine fluoride and 5% sodium fluoride varnish with twice-yearly application and weekly application for three weeks. Ask which regimen the ADA prioritizes for these primary incisors and explain the precise comparison in NRT-2. Retain the AAPD selection rationale."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": []
+  }
+]

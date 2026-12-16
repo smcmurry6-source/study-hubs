@@ -3,6 +3,15 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-15 · T-21 Part B, pediatric dentistry.** U12 now has 60 checked questions covering 45 concepts.
+Six cases account for 24 decisions, with 36 standalone questions. Cognitive levels are 6/34/20, including eight
+negative stems across the standalone set. Round 1 passed 41 of 60, with two independent reads on all 34 high-risk
+questions. Round 2 passed 30 of 35 (27 revisions including one changed case history, plus eight related questions).
+Round 3 passed five revisions and two related questions. Every question in rounds 2 and 3 had two independent reads.
+See `verify/peds-r1` through `peds-r3`. No IDs retired. Item 0157 also cites LA-5 for its drug comparisons.
+The live source check could not reach any of the 45 sites or documents. Readers used the existing claims and
+saved excerpts. See `NEXT.md` for follow-up.
+
 **Done 2026-12-15 (T-21 part B, pros):** pros is `taught` with 80 of its 84 items checked: 41 standalone, 39 in 9 cases
 (c-pros-0006 has 4, c-pros-0009 2), cog 8/50/22 (level 3 27.5%, level 1 10.0%), 7 negatives (8.8%), key positions
 24/18/18/20. Run alongside Codex's ortho part B at Sam's request. Fourteen helper agents drafted the 84 (one per case, five

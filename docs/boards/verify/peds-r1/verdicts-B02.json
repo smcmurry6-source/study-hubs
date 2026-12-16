@@ -1,0 +1,22 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"pass","issues":[
+    {"check":"style","severity":"low","detail":"The reference to two caries risk forms distracts from the counseling task. Neither form determines which opening elicits the teen's own reasons for change in D.","suggestion":"Ask which opening would best elicit his own reasons for cutting back on sports drinks."}
+  ]},
+  {"id":"R05","verdict":"pass","issues":[
+    {"check":"ambiguity","severity":"low","detail":"D assumes the mother's second explanation replaces the first. A collision with a sibling could also have precipitated a stair fall.","suggestion":"Make the contradiction explicit in the box, for example by saying she later denies a fall and attributes the cut to a collision on the playground."}
+  ]},
+  {"id":"R06","verdict":"pass","issues":[]},
+  {"id":"R07","verdict":"pass","issues":[]},
+  {"id":"R08","verdict":"fix","issues":[
+    {"check":"ambiguity","severity":"medium","detail":"C is the strongest choice, but the explanation treats the recommended restoration as necessary to protect the child's health. The box gives only a cavitated molar and the stem establishes counseling without confirming understanding. ABU-7 requires an informed failure to obtain necessary care. Declining a particular recommended restoration can be consistent with pursuing other appropriate care.","suggestion":"Specify that the mother understands the tooth needs treatment to prevent pain or infection and knows how to obtain care. In C, make clear she declines all appropriate treatment for that tooth despite adequate access."}
+  ]},
+  {"id":"R09","verdict":"pass","issues":[]},
+  {"id":"R10","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"medium","detail":"D alone repeats the exact 65-minute dry interval from the box. A, the only other numerical choice, contradicts that history by subtracting time in milk. This cues D through number matching and leaves no competing viability assessment using the correct dry time.","suggestion":"Use the same 65-minute interval in A and D, with A proposing that subsequent milk storage preserves possible viability despite that interval. Update the explanation and A's rationale to address the 60-minute threshold."}
+  ]},
+  {"id":"R11","verdict":"pass","issues":[]},
+  {"id":"R12","verdict":"pass","issues":[]}
+]
