@@ -3,6 +3,15 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-15 · T-21 Part B, pediatric dentistry.** U12 now has 60 checked questions covering 45 concepts.
+Six cases account for 24 decisions, with 36 standalone questions. Cognitive levels are 6/34/20, including eight
+negative stems across the standalone set. Round 1 passed 41 of 60, with two independent reads on all 34 high-risk
+questions. Round 2 passed 30 of 35 (27 revisions including one changed case history, plus eight related questions).
+Round 3 passed five revisions and two related questions. Every question in rounds 2 and 3 had two independent reads.
+See `verify/peds-r1` through `peds-r3`. No IDs retired. Item 0157 also cites LA-5 for its drug comparisons.
+The live source check could not reach any of the 45 sites or documents. Readers used the existing claims and
+saved excerpts. See `NEXT.md` for follow-up.
+
 **2026-12-15 · T-21 Part A, pediatric dentistry.** U12 is upcoming. Core (2,879 words) and Deep dive (5,224)
 share ten sections. The plan allocates 36 standalone and 24 case decisions across 45 concepts, cog 6/34/20.
 The unit reuses 92 existing records from 45 sources. Added the peds tag to 22 of them without changing any claim or quote.

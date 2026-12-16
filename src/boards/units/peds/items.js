@@ -20,7 +20,7 @@ const items = [
     concept: "risk-evidence",
     sec: "peds-prevention",
     hy: "Separate exposures from disease indicators and weigh protection.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0102",
@@ -40,7 +40,7 @@ const items = [
     concept: "silver-selection",
     sec: "peds-restoration",
     hy: "Screen the tooth and the child separately before silver diamine fluoride.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0103",
@@ -61,7 +61,7 @@ const items = [
     concept: "home-fluoride",
     sec: "peds-prevention",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0104",
@@ -82,7 +82,7 @@ const items = [
     concept: "risk-pathway",
     sec: "peds-prevention",
     hy: "Distinguish the intervals for recall, imaging and topical fluoride.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0105",
@@ -102,7 +102,7 @@ const items = [
     concept: "familiar-visit",
     sec: "peds-access",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0106",
@@ -122,7 +122,7 @@ const items = [
     concept: "show-before-doing",
     sec: "peds-behavior",
     hy: "Distinguish a sensory rehearsal from a discussion with the child.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0107",
@@ -142,7 +142,7 @@ const items = [
     concept: "pause-and-listen",
     sec: "peds-behavior",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0108",
@@ -162,7 +162,7 @@ const items = [
     concept: "sealant-selection",
     sec: "peds-prevention",
     hy: "Integrate lesion integrity and the ability to keep the surface dry.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0109",
@@ -182,17 +182,17 @@ const items = [
     concept: "space-assessment",
     sec: "peds-space",
     hy: "Compare remaining space with what is needed and assess the successor.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 3}
   },
   { ...BASE,
     id: "b-peds-0110",
     case: "c-peds-0003",
     phase: "plan",
-    stem: "If a direct restoration is planned for tooth K, which approach does the 2023 ADA guideline favor?",
+    stem: "For an intracoronal filling in tooth K, which approach does the 2023 ADA guideline favor?",
     choices: ["Selective removal of carious tissue", "Stepwise removal of carious tissue", "Nonselective removal of carious tissue", "Sealing without carious tissue removal"],
     answer: 0,
-    ex: "Tooth K is a vital primary molar with an advanced lesion. The ADA conditionally favors selective over stepwise removal for a direct restoration, based on very low certainty evidence. Sealing without excavation is also favored when an indicated preformed metal crown is used, but the planned restoration is direct.",
-    why: ["Correct. Selective removal is the preferred excavation approach for a direct restoration of this advanced lesion.", "Staging the excavation may seem prudent in a deep lesion, but the ADA gives selective removal priority over stepwise removal here.", "Nonselective removal has equal standing with selective removal for moderate lesions. The lesion on tooth K is advanced.", "The option to leave all carious tissue in place applies to sealing under a preformed crown, which falls outside the direct treatment plan."],
+    ex: "Tooth K is a vital primary molar with an advanced lesion. For an intracoronal filling, the ADA conditionally favors selective removal over both stepwise and nonselective removal. The evidence is of very low certainty. Sealing without excavation has equal priority only when an indicated preformed metal crown is used.",
+    why: ["Correct. For an advanced lesion in a vital primary tooth receiving a filling, the ADA suggests selective removal.", "Staging the excavation may seem prudent in a deep lesion, but the ADA gives selective removal priority over stepwise removal here.", "Selective and nonselective removal have equal priority for moderate lesions. For an advanced lesion like the one on tooth K, the ADA favors selective removal over nonselective removal.", "The ADA option to seal without excavation requires an indicated preformed metal crown. The plan calls for an intracoronal filling."],
     cue: "Check lesion depth first, then ask whether the plan includes a crown.",
     refs: ["RST-4", "RST-11"],
     cc: "CC21",
@@ -202,7 +202,7 @@ const items = [
     concept: "removal-depth",
     sec: "peds-restoration",
     hy: "Distinguish advanced from moderate lesions in vital primary teeth.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 3}
   },
   { ...BASE,
     id: "b-peds-0111",
@@ -222,13 +222,13 @@ const items = [
     concept: "pulpotomy-extent",
     sec: "peds-pulp",
     hy: "Identify the tissue preserved by a partial or full pulpotomy.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 3}
   },
   { ...BASE,
     id: "b-peds-0112",
     case: "c-peds-0003",
     phase: "fu",
-    stem: "At recall, which finding most strongly indicates a need to correct a problem with the appliance itself?",
+    stem: "The dentist cemented a banded space maintainer to preserve the space left by tooth T. At recall, which finding most strongly indicates that the appliance itself needs correction?",
     choices: ["Plaque along the buccal band margin", "An open cement seal under the band", "Further root development of tooth 29", "Less bone over the crown of tooth 29"],
     answer: 1,
     ex: "A gap under the band compromises the seal and creates a risk of leakage. Plaque at the band margin also deserves attention, but plaque alone calls for cleaning and hygiene review without establishing a defect in the appliance.",
@@ -242,7 +242,7 @@ const items = [
     concept: "space-follow-up",
     sec: "peds-space",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 3}
   },
   { ...BASE,
     id: "b-peds-0113",
@@ -262,7 +262,7 @@ const items = [
     concept: "avulsion-transport",
     sec: "peds-trauma",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0114",
@@ -282,7 +282,7 @@ const items = [
     concept: "dry-time",
     sec: "peds-trauma",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0115",
@@ -303,7 +303,7 @@ const items = [
     concept: "splint-injury",
     sec: "peds-trauma",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0116",
@@ -323,7 +323,7 @@ const items = [
     concept: "pulp-after-trauma",
     sec: "peds-trauma",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0117",
@@ -343,7 +343,7 @@ const items = [
     concept: "injury-context",
     sec: "peds-protection",
     hy: "Judge the explanation against development and the pattern of injuries.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0118",
@@ -363,7 +363,7 @@ const items = [
     concept: "report-threshold",
     sec: "peds-protection",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0119",
@@ -383,7 +383,7 @@ const items = [
     concept: "permitted-disclosure",
     sec: "peds-protection",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0120",
@@ -403,7 +403,7 @@ const items = [
     concept: "neglect-access",
     sec: "peds-protection",
     hy: "Distinguish access barriers from failure to pursue care after counseling.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0121",
@@ -423,7 +423,7 @@ const items = [
     concept: "proxy-permission",
     sec: "peds-adolescents",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0122",
@@ -443,7 +443,7 @@ const items = [
     concept: "assent-and-authority",
     sec: "peds-adolescents",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0123",
@@ -464,7 +464,7 @@ const items = [
     concept: "nitrous-screen",
     sec: "peds-anesthesia",
     hy: "Weigh an indication against breathing and medical history.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0124",
@@ -484,12 +484,12 @@ const items = [
     concept: "teen-motivation",
     sec: "peds-adolescents",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0125",
     phase: "tx",
-    pbox: {"patient": "Female, 5 years old", "cc": "Mother reports, \"She's been worried about the cleaning all week.\"", "hx": ["First dental cleaning", "Attends kindergarten"], "findings": ["Light stain on the lower incisors", "The dentist explains polishing and runs a slow rubber cup against the child's thumbnail.", "The child smiles and opens wide."]},
+    pbox: {"patient": "Female, 5 years old", "cc": "Mother reports, \"She's been worried about the cleaning all week.\"", "hx": ["First dental cleaning", "Attends kindergarten"], "findings": ["Light stain on the lower incisors", "The dentist explains polishing and runs a slow rubber cup against the child's thumbnail", "The child smiles and opens wide."]},
     stem: "Which next step completes AAPD tell-show-do?",
     choices: ["Ask how the cup felt on her nail", "Explain how the paste removes stains", "Polish with the cup at the same speed", "Polish with a small brush at low speed"],
     answer: 2,
@@ -504,7 +504,7 @@ const items = [
     concept: "show-before-doing",
     sec: "peds-behavior",
     hy: "Distinguish a sensory rehearsal from a discussion with the child.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0126",
@@ -525,7 +525,7 @@ const items = [
     concept: "specific-praise",
     sec: "peds-behavior",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0127",
@@ -544,18 +544,18 @@ const items = [
     concept: "ask-tell-ask",
     sec: "peds-behavior",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0128",
     phase: "dx",
     fmt: "not",
-    pbox: {"patient": "Female, 9 years old", "cc": "“Food has been sticking in my back teeth for two weeks.”", "hx": ["Restoration for caries 2 months ago", "Brushes daily with fluoride toothpaste", "Eats candy between meals on three occasions daily and drinks sweet tea only with lunch"], "findings": ["New noncavitated lesion on tooth 19", "Mild incisor crowding"]},
+    pbox: {"patient": "Female, 5 years old", "cc": "Mother reports, “Food has been getting stuck in her back teeth for two weeks.”", "hx": ["Restoration for caries 2 months ago", "Brushes daily with fluoride toothpaste", "Daily sugar exposures limited to three candy snacks between meals and sweet tea with lunch"], "findings": ["New noncavitated caries lesion on tooth K", "Mild incisor crowding"]},
     stem: "A practice is switching from ADA to AAPD caries risk forms. Which AAPD entry is NOT supported by her history and examination?",
-    choices: ["Recent restoration as a disease indicator", "Between-meal sugar as a high-risk factor", "Daily fluoride toothpaste as a protective factor", "New enamel lesion as a disease indicator"],
+    choices: ["Recent restoration as a disease indicator", "Between-meal sugar as a high-risk factor", "Daily fluoride toothpaste as a protective factor", "New noncavitated lesion as a disease indicator"],
     answer: 1,
-    ex: "The tea contributes to total sugar intake, but the child drinks it with lunch. Only the three candy occasions count toward the AAPD threshold of more than three exposures between meals. The recent restoration still signals disease experience even though the dentist treated the tooth.",
-    why: ["Treatment can obscure past disease on examination, so the recent restoration counts as a disease indicator.", "Correct. Including the lunchtime tea overstates the between-meal count by one.", "A new lesion does not erase the protective contribution of daily brushing with fluoride toothpaste.", "Waiting for a cavity would miss a disease indicator because a new lesion counts even with an intact surface."],
+    ex: "The AAPD form for ages 0–5 flags more than three sugary snacks or drinks between meals per day. Only the three candy snacks count toward that threshold because she drinks the tea with lunch. The new lesion counts as a disease indicator even though its surface is intact.",
+    why: ["Counting only untreated lesions overlooks the recent restoration, which records prior caries.", "Correct. Counting the lunchtime tea as a fourth between-meal exposure would incorrectly trigger the high-risk entry.", "A new lesion does not erase the protective contribution of daily brushing with fluoride toothpaste.", "Waiting for a cavity would miss a disease indicator because a new lesion counts even with an intact surface."],
     cue: "Count sugary snacks and drinks between meals separately from sugar at meals.",
     refs: ["CAR-7", "CAR-11"],
     cc: "CC21",
@@ -565,7 +565,7 @@ const items = [
     concept: "risk-evidence",
     sec: "peds-prevention",
     hy: "Separate exposures from disease indicators and weigh protection.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 3}
   },
   { ...BASE,
     id: "b-peds-0129",
@@ -585,7 +585,7 @@ const items = [
     concept: "risk-form-age",
     sec: "peds-prevention",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0130",
@@ -606,7 +606,7 @@ const items = [
     concept: "risk-pathway",
     sec: "peds-prevention",
     hy: "Distinguish the intervals for recall, imaging and topical fluoride.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0131",
@@ -627,12 +627,12 @@ const items = [
     concept: "office-fluoride",
     sec: "peds-prevention",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0132",
     phase: "prev",
-    pbox: {"patient": "Male, 8 years old", "cc": "Mother reports, \"I've noticed a white line on a back tooth for a month.\"", "hx": ["Restoration on tooth J last year", "Brushes with fluoride toothpaste"], "findings": ["Tooth K has a sound occlusal surface with deep pits.", "Tooth 19 has a noncavitated occlusal caries lesion.", "Both molars can be kept dry."]},
+    pbox: {"patient": "Male, 8 years old", "cc": "Mother reports, \"I've noticed a white line on a back tooth for a month.\"", "hx": ["Restoration on tooth J last year", "Brushes with fluoride toothpaste"], "findings": ["Tooth K has a sound occlusal surface with deep pits", "Tooth 19 has a noncavitated occlusal caries lesion", "Both molars can be kept dry."]},
     stem: "Which plan best reflects the ADA/AAPD recommendations for sealing these occlusal surfaces?",
     choices: ["Seal both molars", "Seal tooth K and monitor tooth 19", "Monitor tooth K and seal tooth 19", "Monitor both molars"],
     answer: 0,
@@ -647,17 +647,17 @@ const items = [
     concept: "sealant-selection",
     sec: "peds-prevention",
     hy: "Integrate lesion integrity and the ability to keep the surface dry.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0133",
     phase: "tx",
     pbox: {"patient": "Female, 10 years old", "cc": "“My front tooth has felt fine since it was fixed three weeks ago.”", "hx": ["Partial pulpotomy on tooth 9 after a skating injury", "Plays the flute"], "findings": ["Restoration intact", "Tooth 9 is comfortable on percussion"]},
-    stem: "Where did the dentist intend to preserve vital pulp in tooth 9?",
-    choices: ["Within the root alone", "In the apical third of the root alone", "Throughout the entire pulp chamber and canal", "In part of the crown and the whole root"],
+    stem: "Which pulp tissue did the dentist intend to keep vital in tooth 9?",
+    choices: ["No coronal pulp and all radicular pulp", "No coronal pulp and only the apical third of the root pulp", "All coronal pulp and all radicular pulp", "Deep coronal pulp and all radicular pulp"],
     answer: 3,
     ex: "The record specifies a partial pulpotomy, so the dentist intended to keep some pulp alive in the crown along with all the pulp in the root. Preserving only the root pulp would describe the goal of a full pulpotomy.",
-    why: ["Leaving pulp only in the root would require clearing the entire chamber, as in a full pulpotomy.", "Leaving just the apical third would require removing root tissue, beyond the scope of a partial pulpotomy.", "An entirely intact chamber would mean that the dentist had removed no coronal pulp.", "Correct. The dentist preserves the deeper coronal pulp and the radicular pulp after removing superficial tissue."],
+    why: ["Preserving all radicular pulp while removing all coronal pulp describes a full pulpotomy.", "Leaving just the apical third would require removing root tissue, beyond the scope of a partial pulpotomy.", "An entirely intact chamber would mean that the dentist had removed no coronal pulp.", "Correct. The dentist preserves the deeper coronal pulp and the radicular pulp after removing superficial tissue."],
     cue: "After a partial pulpotomy, some pulp remains in the crown.",
     refs: ["EN-55"],
     cc: "CC21",
@@ -667,7 +667,7 @@ const items = [
     concept: "pulpotomy-extent",
     sec: "peds-pulp",
     hy: "Identify the tissue preserved by a partial or full pulpotomy.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 3}
   },
   { ...BASE,
     id: "b-peds-0134",
@@ -686,12 +686,12 @@ const items = [
     concept: "cap-location",
     sec: "peds-pulp",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0135",
     phase: "prof",
-    pbox: {"patient": "Male, 5 years old", "cc": "Mother reports, \"Food has been catching in his back tooth for a month.\"", "hx": ["Seasonal rhinitis", "Mother consented to pulp therapy and a crown on tooth S."], "findings": ["During excavation, the dentist finds too little sound structure to restore tooth S.", "The child is comfortable. His mother is present."]},
+    pbox: {"patient": "Male, 5 years old", "cc": "Mother reports, \"Food has been catching in his back tooth for a month.\"", "hx": ["Seasonal rhinitis", "Mother consented to pulp therapy and a crown on tooth S."], "findings": ["During excavation, the dentist finds too little sound structure to restore tooth S", "The child is comfortable. His mother is present."]},
     stem: "How should the dentist handle consent for the proposed extraction?",
     choices: ["Rely on the mother's consent for treating tooth S", "Document the change and seek permission after extraction", "Notify the mother and proceed under the original consent", "Discuss extraction and obtain consent before proceeding"],
     answer: 3,
@@ -706,12 +706,12 @@ const items = [
     concept: "changed-treatment",
     sec: "peds-pulp",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0136",
     phase: "plan",
-    pbox: {"patient": "Female, 5 years old", "cc": "Father reports, \"She has had holes in two back teeth for months.\"", "hx": ["No known allergies", "Family lives two hours away."], "findings": ["Teeth A and J have advanced cavitated coronal lesions.", "Tooth A is asymptomatic with dentin separating decay from the pulp.", "Tooth J has spontaneous pain and decay reaching the pulp."]},
+    pbox: {"patient": "Female, 5 years old", "cc": "Father reports, \"She has had holes in two back teeth for months.\"", "hx": ["No known allergies", "Family lives two hours away."], "findings": ["Teeth A and J have advanced cavitated coronal lesions", "Tooth A is asymptomatic with no clinical or radiographic signs of pulpal disease. Sound dentin clearly separates the lesion from the pulp", "Tooth J has spontaneous pain and decay reaching the pulp."]},
     stem: "Which arrest plan best fits AAPD tooth selection and ADA 2018 priorities?",
     choices: ["38% silver diamine fluoride twice yearly on tooth A", "5% sodium fluoride varnish weekly for three weeks on tooth A", "38% silver diamine fluoride twice yearly on tooth J", "38% silver diamine fluoride twice yearly on both teeth"],
     answer: 0,
@@ -726,12 +726,12 @@ const items = [
     concept: "silver-selection",
     sec: "peds-restoration",
     hy: "Screen the tooth and the child separately before silver diamine fluoride.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 3}
   },
   { ...BASE,
     id: "b-peds-0137",
     phase: "fu",
-    pbox: {"patient": "Male, 4 years old", "cc": "Father reports, \"I noticed a hole in his tooth two weeks ago.\"", "hx": ["First dental visit today"], "findings": ["The dentist applied silver diamine fluoride to a soft cavity on tooth T today.", "The child has mild anterior crowding."]},
+    pbox: {"patient": "Male, 4 years old", "cc": "Father reports, \"I noticed a hole in his tooth two weeks ago.\"", "hx": ["First dental visit today"], "findings": ["The dentist applied silver diamine fluoride to a soft cavity on tooth T today", "The child has mild anterior crowding."]},
     stem: "Which appointment falls within the AAPD window for first assessing whether the lesion has arrested?",
     choices: ["In 1 week", "In 1 month", "In 6 months", "In 12 months"],
     answer: 1,
@@ -747,12 +747,12 @@ const items = [
     concept: "silver-review",
     sec: "peds-restoration",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0138",
     phase: "plan",
-    pbox: {"patient": "Female, 6 years old", "cc": "Mother reports, \"Food has stuck between her teeth for three weeks.\"", "hx": ["Previous restorations tolerated well"], "findings": ["Tooth T has a moderate, active multisurface lesion and a normal pulp.", "A preformed metal crown is indicated. Direct restoration is also feasible.", "Tooth 30 is erupting."]},
+    pbox: {"patient": "Female, 6 years old", "cc": "Mother reports, \"Food has stuck between her teeth for three weeks.\"", "hx": ["Previous restorations tolerated well"], "findings": ["Tooth T has a moderate, active multisurface lesion and a normal pulp", "A preformed metal crown is indicated. Direct restoration is also feasible", "Tooth 30 is erupting."]},
     stem: "How does the 2023 ADA guideline rank selective removal, complete removal and sealing without excavation under a preformed crown for tooth T?",
     choices: ["Selective removal preferred", "Complete removal preferred", "Three approaches equally ranked", "Selective removal or sealing preferred"],
     answer: 2,
@@ -767,12 +767,12 @@ const items = [
     concept: "removal-depth",
     sec: "peds-restoration",
     hy: "Distinguish advanced from moderate lesions in vital primary teeth.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0139",
     phase: "tx",
-    pbox: {"patient": "Male, 5 years old", "cc": "Mother reports, \"He has had a rough spot on a back tooth for a month.\"", "hx": ["No known allergies"], "findings": ["Tooth B has an asymptomatic proximal cavity.", "The dentist has selected a stainless steel crown for the Hall technique.", "The adjacent canine is intact."]},
+    pbox: {"patient": "Male, 5 years old", "cc": "Mother reports, \"He has had a rough spot on a back tooth for a month.\"", "hx": ["No known allergies"], "findings": ["Tooth B has an asymptomatic proximal cavity", "The dentist has selected a stainless steel crown for the Hall technique", "The adjacent canine is intact."]},
     stem: "How should the dentist manage tooth B before cementing the crown?",
     choices: ["Reduce the occlusal surface and retain the decay", "Excavate peripheral decay and reduce proximal surfaces", "Remove soft dentin and preserve the occlusal surface", "Leave the decay and tooth contours intact"],
     answer: 3,
@@ -787,12 +787,12 @@ const items = [
     concept: "hall-procedure",
     sec: "peds-restoration",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0140",
     phase: "plan",
-    pbox: {"patient": "Female, 7 years old", "cc": "Father reports, \"Her floss has been shredding for a week.\"", "hx": ["Sealants placed six months ago"], "findings": ["Tooth L has a cavitated distal lesion extending onto the occlusal surface.", "The pulp is normal and isolation is adequate."]},
+    pbox: {"patient": "Female, 7 years old", "cc": "Father reports, \"Her floss has been shredding for a week.\"", "hx": ["Sealants placed six months ago"], "findings": ["Tooth L has a cavitated distal lesion extending onto the occlusal surface", "The pulp is normal and isolation is adequate."]},
     stem: "Which direct restorative material does the 2023 ADA guideline prioritize for tooth L?",
     choices: ["Conventional glass ionomer", "Dental amalgam", "Hybrid resin composite", "Compomer"],
     answer: 2,
@@ -807,13 +807,13 @@ const items = [
     concept: "primary-materials",
     sec: "peds-restoration",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0141",
     phase: "tx",
     fmt: "not",
-    pbox: {"patient": "Male, 8 years old", "cc": "Mother reports, \"He has been afraid of the drill for a year.\"", "hx": ["Previous restorative visit ended early."], "findings": ["Several primary molars and permanent tooth 19 have open single-surface cavities.", "The child tolerates brief treatment with hand instruments.", "There is mild plaque along the gingival margins."]},
+    pbox: {"patient": "Male, 8 years old", "cc": "Mother reports, \"He has been afraid of the drill for a year.\"", "hx": ["Previous restorative visit ended early."], "findings": ["Several primary molars and permanent tooth 19 have open single-surface cavities", "The child tolerates brief treatment with hand instruments", "There is mild plaque along the gingival margins."]},
     stem: "Which statement about high-viscosity glass ionomer is NOT consistent with AAPD guidance?",
     choices: ["Evidence supports long-term restoration of tooth 19", "Staged caries control can include the primary molars", "Temporary restoration is an option for tooth 19", "Limited cooperation can justify staged caries control"],
     answer: 0,
@@ -828,12 +828,12 @@ const items = [
     concept: "interim-restoration",
     sec: "peds-restoration",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0142",
     phase: "tx",
-    pbox: {"patient": "Female, 4 years old", "cc": "Father reports, \"She knocked out a front tooth five minutes ago.\"", "hx": ["No known allergies"], "findings": ["The dentist at the playground confirms that the recovered tooth is primary tooth E.", "The clean, intact tooth has been dry since the fall. The child is alert."]},
+    pbox: {"patient": "Female, 4 years old", "cc": "Father reports, \"She knocked out a front tooth five minutes ago.\"", "hx": ["No known allergies"], "findings": ["The dentist at the playground confirms that the recovered tooth is primary tooth E", "The clean, intact tooth has been dry since the fall. The child is alert."]},
     stem: "While assessing the injury, which decision and rationale should the dentist use under 2020 IADT guidance?",
     choices: ["Replant because the dry time was brief", "Replant because the primary incisor is intact", "Leave it out because the incisor is primary", "Leave it out because dry storage exceeded the viability window"],
     answer: 2,
@@ -848,12 +848,12 @@ const items = [
     concept: "avulsion-dentition",
     sec: "peds-trauma",
     hy: "Identify the dentition before deciding about replantation.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0143",
     phase: "tx",
-    pbox: {"patient": "Male, 11 years old", "cc": "Father reports, \"He knocked a front tooth out two minutes ago.\"", "hx": ["Seasonal allergies", "Orthodontic records confirm both upper central incisors are permanent."], "findings": ["At the soccer field, the boy is alert and cooperative.", "The right upper central incisor is out of its socket. The tooth is intact and clean."]},
+    pbox: {"patient": "Male, 11 years old", "cc": "Father reports, \"He knocked a front tooth out two minutes ago.\"", "hx": ["Seasonal allergies", "Orthodontic records confirm both upper central incisors are permanent."], "findings": ["At the soccer field, the boy is alert and cooperative", "The right upper central incisor is out of its socket. The tooth is intact and clean."]},
     stem: "What should the dentist at the field do first under the 2020 IADT guidelines?",
     choices: ["Place the tooth in milk for transport", "Grasp the root to guide the tooth back", "Hold the crown and replant the tooth", "Wrap the tooth in dry gauze for transport"],
     answer: 2,
@@ -868,7 +868,7 @@ const items = [
     concept: "avulsion-dentition",
     sec: "peds-trauma",
     hy: "Identify the dentition before deciding about replantation.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0144",
@@ -887,12 +887,12 @@ const items = [
     concept: "dentition-stage",
     sec: "peds-space",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0145",
     phase: "dx",
-    pbox: {"patient": "Female, 5 years old", "cc": "Mother reports, \"I've noticed gaps between her front teeth for six months.\"", "hx": ["No prior restorations"], "findings": ["All 20 primary teeth are present.", "In occlusion, the distal surfaces of teeth A and T line up vertically. The distal surface of tooth K lies behind that of tooth J."]},
+    pbox: {"patient": "Female, 5 years old", "cc": "Mother reports, \"I've noticed gaps between her front teeth for six months.\"", "hx": ["No prior restorations"], "findings": ["All 20 primary teeth are present", "In occlusion, the distal surfaces of teeth A and T line up vertically. The distal surface of tooth K lies behind that of tooth J."]},
     stem: "How should the dentist record the right and left terminal planes?",
     choices: ["Right distal step, left flush", "Right mesial step, left flush", "Right flush, left mesial step", "Right flush, left distal step"],
     answer: 3,
@@ -907,12 +907,12 @@ const items = [
     concept: "terminal-plane",
     sec: "peds-space",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0146",
     phase: "dx",
-    pbox: {"patient": "Male, 7 years old", "cc": "Father reports, \"The back tooth on his left came in four months ago, but the right one is still missing.\"", "hx": ["Sealants on teeth 19 and 30"], "findings": ["Tooth A is intact. Only the distal cusps of tooth 3 are visible.", "The maxillary incisors are erupting."]},
+    pbox: {"patient": "Male, 7 years old", "cc": "Father reports, \"The back tooth on his left came in four months ago, but the right one is still missing.\"", "hx": ["Sealants on teeth 19 and 30"], "findings": ["Tooth A is intact. Only the distal cusps of tooth 3 are visible", "The maxillary incisors are erupting."]},
     stem: "Which bitewing finding would best support ectopic eruption of tooth 3?",
     choices: ["The crown tips distally away from tooth A", "The crown catches under the distal bulge of tooth A", "The crown stands upright just distal to tooth A", "The crown tips mesially but clears the contour of tooth A"],
     answer: 1,
@@ -927,12 +927,12 @@ const items = [
     concept: "ectopic-molar",
     sec: "peds-space",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0147",
     phase: "plan",
-    pbox: {"patient": "Female, 9 years old", "cc": "Mother reports, \"The gap has been getting smaller for months.\"", "hx": ["Tooth K extracted a year ago", "Brushes twice daily"], "findings": ["Tooth 19 has tipped toward tooth L. The gap measures 5 mm.", "The estimated width of tooth 20 is 7 mm. Its crown is still covered by bone.", "Lower incisors overlap."]},
+    pbox: {"patient": "Female, 9 years old", "cc": "Mother reports, \"The gap has been getting smaller for months.\"", "hx": ["Tooth K extracted a year ago", "Brushes twice daily"], "findings": ["Tooth 19 has tipped toward tooth L. The gap measures 5 mm", "The estimated width of tooth 20 is 7 mm. Its crown is still covered by bone", "Lower incisors overlap."]},
     stem: "What is the best next step in planning space management?",
     choices: ["Review growth and arch records to assess space regaining", "Fit a passive maintainer to recover the missing width", "Move tooth 19 distally by the measured shortfall", "Defer space analysis until tooth 20 penetrates the gingiva"],
     answer: 0,
@@ -947,7 +947,7 @@ const items = [
     concept: "space-assessment",
     sec: "peds-space",
     hy: "Compare remaining space with what is needed and assess the successor.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0148",
@@ -966,13 +966,13 @@ const items = [
     concept: "appliance-type",
     sec: "peds-space",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0149",
     phase: "fu",
     fmt: "not",
-    pbox: {"patient": "Male, 8 years old", "cc": "Father reports, \"I first saw a tooth coming through the gap last week.\"", "hx": ["Band and loop placed after early loss of tooth S", "Regular preventive visits"], "findings": ["One cusp of tooth 28 is visible within the loop.", "The band is stable. The loop clears the cusp and adjacent tissues.", "No new caries."]},
+    pbox: {"patient": "Male, 8 years old", "cc": "Father reports, \"I first saw a tooth coming through the gap last week.\"", "hx": ["Band and loop placed after early loss of tooth S", "Regular preventive visits"], "findings": ["One cusp of tooth 28 is visible within the loop", "The band is stable. The loop clears the cusp and adjacent tissues", "No new caries."]},
     stem: "Which follow-up recommendation is NOT appropriate?",
     choices: ["Check the cement seal at the next visit", "Remove the appliance at first cusp emergence", "Track the premolar’s position during eruption", "Adjust the loop if it obstructs the premolar"],
     answer: 1,
@@ -987,7 +987,7 @@ const items = [
     concept: "space-follow-up",
     sec: "peds-space",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0150",
@@ -1007,12 +1007,12 @@ const items = [
     concept: "injury-context",
     sec: "peds-protection",
     hy: "Judge the explanation against development and the pattern of injuries.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0151",
     phase: "dx",
-    pbox: {"patient": "Male, 6 years old", "cc": "Child says, \"My tooth has hurt at night for three weeks.\"", "hx": ["Father initially missed two appointments because of cost.", "A clinic arranged free treatment and transportation.", "Father accurately described the disease, necessary treatment and how to obtain it. He declined the available care and plans to wait for the teeth to fall out."], "findings": ["Several primary molars have deep caries.", "Permanent first molars are present."]},
+    pbox: {"patient": "Male, 6 years old", "cc": "Child says, \"My tooth has hurt at night for three weeks.\"", "hx": ["Father initially missed two appointments because of cost", "A clinic arranged free treatment and transportation", "Father accurately described the disease, necessary treatment and how to obtain it. He declined the available care and plans to wait for the teeth to fall out."], "findings": ["Several primary molars have deep caries", "Permanent first molars are present."]},
     stem: "Which fact most strongly supports dental neglect under the AAPD definition?",
     choices: ["The number of affected primary molars", "Refusal despite help and counseling", "The missed appointments before funding", "The duration of nighttime dental pain"],
     answer: 1,
@@ -1027,7 +1027,7 @@ const items = [
     concept: "neglect-access",
     sec: "peds-protection",
     hy: "Distinguish access barriers from failure to pursue care after counseling.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0152",
@@ -1047,7 +1047,7 @@ const items = [
     concept: "accessible-consent",
     sec: "peds-access",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0153",
@@ -1068,12 +1068,12 @@ const items = [
     concept: "stabilization-record",
     sec: "peds-access",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0154",
     phase: "prof",
-    pbox: {"patient": "Female, 4 years old", "cc": "Father reports, \"Her front tooth has been loose since she fell an hour ago.\"", "hx": ["First dental visit"], "findings": ["Father remained present throughout urgent care.", "Chart documents prior parental informed consent, reason for stabilization, method, duration, behavior rating and a temporary red mark on the arm."]},
+    pbox: {"patient": "Female, 4 years old", "cc": "Father reports, \"Her front tooth has been loose since she fell an hour ago.\"", "hx": ["First dental visit"], "findings": ["Father remained present throughout urgent care", "Chart documents prior parental informed consent, reason for stabilization, method, duration, behavior rating and a temporary red mark on the arm."]},
     stem: "Which additional entry would complete the protective stabilization record under AAPD guidance?",
     choices: ["How her response will affect care at later visits", "Why the father stayed in the treatment room", "How the father rated her behavior after treatment", "When the next dental examination will take place"],
     answer: 0,
@@ -1088,7 +1088,7 @@ const items = [
     concept: "stabilization-record",
     sec: "peds-access",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0155",
@@ -1110,12 +1110,12 @@ const items = [
     concept: "pediatric-maximum",
     sec: "peds-anesthesia",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0156",
     phase: "plan",
-    pbox: {"patient": "Female, 9 years old", "cc": "\"Food has been getting stuck on both sides for two months.\"", "hx": ["Healthy", "No medications", "Wears a removable orthodontic appliance"], "findings": ["Weight 30 kg", "Mepivacaine administered today totals 90 mg. No other anesthetic given.", "The dentist proposes another 54 mg of mepivacaine."]},
+    pbox: {"patient": "Female, 9 years old", "cc": "\"Food has been getting stuck on both sides for two months.\"", "hx": ["Healthy", "No medications", "Wears a removable orthodontic appliance"], "findings": ["Weight 30 kg", "Mepivacaine administered today totals 90 mg. No other anesthetic given", "The dentist proposes another 54 mg of mepivacaine."]},
     stem: "What is the proposed cumulative dose minus the AAPD maximum for her weight?",
     choices: ["-42 mg", "-12 mg", "+12 mg", "+42 mg"],
     answer: 2,
@@ -1132,7 +1132,7 @@ const items = [
     concept: "pediatric-maximum",
     sec: "peds-anesthesia",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0157",
@@ -1153,7 +1153,7 @@ const items = [
     concept: "soft-tissue-risk",
     sec: "peds-anesthesia",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0158",
@@ -1173,7 +1173,7 @@ const items = [
     concept: "teething-warning",
     sec: "peds-anesthesia",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   { ...BASE,
     id: "b-peds-0159",
@@ -1194,7 +1194,7 @@ const items = [
     concept: "nitrous-screen",
     sec: "peds-anesthesia",
     hy: "Weigh an indication against breathing and medical history.",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   },
   { ...BASE,
     id: "b-peds-0160",
@@ -1215,7 +1215,7 @@ const items = [
     concept: "nitrous-recovery",
     sec: "peds-anesthesia",
     hy: null,
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   }
 ];
 
@@ -1223,32 +1223,32 @@ const cases = [
   {
     id: "c-peds-0001",
     units: ["peds"],
-    box: {"patient": "Female, 4 years old", "cc": "Mother says, “I noticed holes near her gums last week.”", "hx": ["Healthy.", "Tolerates only brief dental exams.", "Brushes daily with fluoride toothpaste.", "No known allergies.", "Drinks optimally fluoridated water. Sweet tea between meals four times daily.", "Attends preschool."], "findings": ["New facial cavities on two primary incisors, well clear of the pulp.", "No pain, swelling or sinus tract."]},
+    box: {"patient": "Female, 4 years old", "cc": "Mother says, “I noticed holes near her gums last week.”", "hx": ["Healthy", "Tolerates only brief dental exams", "Brushes daily with fluoride toothpaste", "No known allergies", "Drinks optimally fluoridated water. Sweet tea between meals four times daily", "Attends preschool."], "findings": ["New facial cavities on two primary incisors, well clear of the pulp", "No pain, swelling or sinus tract."]},
     stim: [],
     items: ["b-peds-0101", "b-peds-0102", "b-peds-0103", "b-peds-0104"],
     beats: {},
     added: "2026-12-15",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   {
     id: "c-peds-0002",
     units: ["peds"],
-    box: {"patient": "Male, 8 years old", "cc": "Father says, “The noises have bothered him since his first visit two years ago.”", "hx": ["Autism. Communicates in short phrases and gestures.", "No medications.", "Last exam stopped at suction. Comfortable with a familiar assistant.", "Plays soccer."], "findings": ["Tooth 30 partially erupted. Gingiva overlaps a sound occlusal groove. Dry isolation is difficult."]},
+    box: {"patient": "Male, 8 years old", "cc": "Father says, “The noises have bothered him since his first visit two years ago.”", "hx": ["Autism. Communicates in short phrases and gestures", "No medications", "Last exam stopped at suction. Comfortable with a familiar assistant", "Plays soccer."], "findings": ["Tooth 30 partially erupted. Gingiva overlaps a sound occlusal groove. Dry isolation is difficult."]},
     stim: [],
     items: ["b-peds-0105", "b-peds-0106", "b-peds-0107", "b-peds-0108"],
     beats: {},
     added: "2026-12-15",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   {
     id: "c-peds-0003",
     units: ["peds"],
-    box: {"patient": "Female, 7 years old", "cc": "Father says, “Food has caught on the lower left for a month.”", "hx": ["Healthy", "Tooth T lost prematurely three months ago. Operative note documents full coronal pulpotomy on tooth A.", "No known allergies"], "findings": ["Tooth K shows an advanced cavitated lesion, normal pulp and adequate crown support.", "Mild mandibular crowding. Space at tooth T unchanged since loss.", "Radiograph shows minimal root development and substantial bone over tooth 29."]},
+    box: {"patient": "Female, 7 years old", "cc": "Father says, “Food has caught on the lower left for a month.”", "hx": ["Healthy", "Tooth T lost prematurely three months ago. Operative note documents full coronal pulpotomy on tooth A", "No known allergies"], "findings": ["Tooth K shows an advanced cavitated lesion, normal pulp and adequate crown support", "Mild mandibular crowding. Space at tooth T unchanged since loss", "Radiograph shows minimal root development and substantial bone over tooth 29."]},
     stim: [],
     items: ["b-peds-0109", "b-peds-0110", "b-peds-0111", "b-peds-0112"],
     beats: {},
     added: "2026-12-15",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 3}
   },
   {
     id: "c-peds-0004",
@@ -1258,27 +1258,27 @@ const cases = [
     items: ["b-peds-0113", "b-peds-0114", "b-peds-0115", "b-peds-0116"],
     beats: {},
     added: "2026-12-15",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   {
     id: "c-peds-0005",
     units: ["peds"],
-    box: {"patient": "Female, 5 years old", "cc": "Mother says, “Her mouth started bleeding this morning.”", "hx": ["No known bleeding disorder.", "No medications.", "Loss of transportation delayed a recommended restoration. The mother requested help with rides."], "findings": ["Fresh lower lip laceration and healing facial bruises.", "The mother attributes the cut to a stair fall, then denies the child fell and describes a playground collision.", "One cavitated primary molar."]},
+    box: {"patient": "Female, 5 years old", "cc": "Mother says, “Her mouth started bleeding this morning.”", "hx": ["No known bleeding disorder", "No medications", "Loss of transportation delayed a recommended restoration. The mother requested help with rides."], "findings": ["Fresh lower lip laceration and healing facial bruises", "The mother attributes the cut to a stair fall, then denies the child fell and describes a playground collision", "One cavitated primary molar."]},
     stim: [],
     items: ["b-peds-0117", "b-peds-0118", "b-peds-0119", "b-peds-0120"],
     beats: {},
     added: "2026-12-15",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
   },
   {
     id: "c-peds-0006",
     units: ["peds"],
-    box: {"patient": "Male, 15 years old", "cc": "“I’ve been worried about getting a filling for two weeks.”", "hx": ["Untreated vitamin B12 deficiency", "No medications", "No known allergies", "Lives with his parents. His aunt brought him today.", "Drinks sweetened sports drinks between meals and feels unsure about cutting back."], "findings": ["Vital signs normal", "Weight 54 kg", "Strong gag reflex"]},
+    box: {"patient": "Male, 15 years old", "cc": "“I’ve been worried about getting a filling for two weeks.”", "hx": ["Untreated vitamin B12 deficiency", "No medications", "No known allergies", "Lives with his parents. His aunt brought him today", "Drinks sweetened sports drinks between meals and feels unsure about cutting back."], "findings": ["Vital signs normal", "Weight 54 kg", "Strong gag reflex"]},
     stim: [],
     items: ["b-peds-0121", "b-peds-0122", "b-peds-0123", "b-peds-0124"],
     beats: {},
     added: "2026-12-15",
-    checked: null
+    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
   }
 ];
 

@@ -479,4 +479,3 @@ D. Find out how much detail the child wants
   - Behavior Guidance for the Pediatric Dental Patient (Best Practices) (Appendix 3): "ASK to assess patient’s emotional state and their desire for information. TELL small amounts of information in simple language, and ASK about the patient’s understanding, emotional reactions, and concerns."
   - Behavior Guidance for the Pediatric Dental Patient (Best Practices) (Appendix 3): "Many conversations between clinicians and parents sound like Tell-Tell-Tell, a process known as doctor babble"
   - Behavior Guidance for the Pediatric Dental Patient (Best Practices) (Ask-tell-ask): "Indications: Use with any patient able to dialogue."
-

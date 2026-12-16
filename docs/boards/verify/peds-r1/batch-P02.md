@@ -590,4 +590,3 @@ D. 7 years
   - Caries-risk Assessment and Management for Infants, Children, and Adolescents (Caries-risk assessment): "Two caries risk assessment tools, namely the Cariogram5 and CAMBRA tools6, have been validated in clinical trials and clinical outcomes studies."
   - Caries-risk Assessment and Management for Infants, Children, and Adolescents (Table 2): "Adapted with permission from the California Dental Association, (Featherstone et al.) 34 Copyright © October 2007."
   - Caries-risk Assessment and Management for Infants, Children, and Adolescents (Limitations): "Past caries experience is not particularly useful in young children, and activity of lesions may be more important than number of lesions."
-

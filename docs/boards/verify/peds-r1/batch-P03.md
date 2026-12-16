@@ -421,4 +421,3 @@ D. A dentist uses a wrap to restrict his trunk movement
   - Behavior Guidance for the Pediatric Dental Patient (Best Practices) (Protective stabilization, documentation): "any untoward outcomes, such as skin markings; and"
   - Behavior Guidance for the Pediatric Dental Patient (Best Practices) (Protective stabilization, documentation): "management implication for future appointments."
   - Behavior Guidance for the Pediatric Dental Patient (Best Practices) (Sedation, documentation): "informed consent that is obtained from the parent and documented prior to the use of sedation;"
-

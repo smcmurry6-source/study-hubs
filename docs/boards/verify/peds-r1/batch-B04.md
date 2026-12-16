@@ -455,4 +455,3 @@ D. Excavate peripheral decay and open the contacts
   - Pediatric Restorative Dentistry (best practices) (Preformed metal crowns): "The HT calls for cementation of an SSC over a caries-affected primary molar without local anesthetic, caries removal, or tooth preparation."
   - Pediatric Restorative Dentistry (best practices) (Preformed metal crowns): "HT involves caries control by managing the activity of the biofilm."
   - Minimal intervention dentistry for managing carious lesions into dentine in primary teeth: an umbrella review (Results): "Data on HT were limited and revealed that preformed metal crowns placed using the HT were likely to reduce discomfort at time of treatment, the risk of major failure (pulp treatment or extraction needed) and pain compared to conventional restorations."
-

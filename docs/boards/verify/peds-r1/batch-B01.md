@@ -455,4 +455,3 @@ D. 24 months
   - Caries-risk Assessment and Management for Infants, Children, and Adolescents (Table 3): "Radiographs every 6 months"
   - Caries-risk Assessment and Management for Infants, Children, and Adolescents (Table 3): "Professional topical treatment every 6 months"
   - Caries-risk Assessment and Management for Infants, Children, and Adolescents (Table 3): "Restore cavitated or enlarging caries lesions"
-
