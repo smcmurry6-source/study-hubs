@@ -16,6 +16,10 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
 including 24 decisions in six cases. The 92 shared records still need an online source recheck.
 See [the handoff](../../docs/boards/NEXT.md) for scope and [history](../../docs/boards/HISTORY.md) for review results.
 
+**Operative dentistry** (2026-12-16) has all 84 questions, including 34 in eight cases.
+The five original retired IDs stay retired. The replacements use 0185–0189.
+See [the handoff](../../docs/boards/NEXT.md) for the source and spot checks.
+
 ## Before you work on it
 
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear
