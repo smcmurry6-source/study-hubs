@@ -1,0 +1,25 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A and B are exact mirror images (surface vs below the epithelium), which tells a test-wise student that one of the pair is the key.", "suggestion": "Optionally replace A with a different plausible misconception, e.g. 'It cannot be sent to an oral pathologist, only to a cytology lab'."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A and B are both 'Excisional: the whole patch' with different justifications. If excision were right both would be correct, so a student can strike the pair together and is left choosing between C and D, effectively a two-option item.", "suggestion": "Keep one excisional option and replace the other with a different plausible wrong plan, e.g. 'Brush cytology of the patch, then biopsy only if it is abnormal' or 'Incisional: a sample from the thin white edge away from the ulcer'."},
+    {"check": "ambiguity", "severity": "medium", "detail": "The key says to take the wedge 'from the firm, ulcerated area'. Standard teaching samples the most suspicious, indurated or red tissue and avoids the necrotic center of an ulcer, which can return a nondiagnostic specimen. As written the key could be read as cutting into the ulcer base.", "suggestion": "Reword C to 'Incisional: a wedge from the firm edge of the ulcer and the red part of the patch, leaving the rest', and adjust the explanation and why line to match."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "C ('Holding the sample...') is not parallel with the three 'Cutting the sample with...' options, and B and D share one reason (thermal artifact), so they fall together.", "suggestion": "Optional: replace one thermal option with a different handling error, e.g. 'Placing the specimen in saline for transport'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "D uses the acronym ATLS without expansion, and it is the only option that is not jaw-specific, so a test-wise student may pick it on form alone.", "suggestion": "Spell it out once ('Advanced Trauma Life Support primary survey') or word it as 'A primary survey: airway with cervical spine protection'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The key 'face and jaws' echoes the stem's 'face and jaw'. Also, R05's stem already states that a second fracture is likely, which supports CT here.", "suggestion": "Use 'Computed tomography of the facial bones' or reword the stem to 'assess his injuries'."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": []},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": []},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "current", "severity": "low", "detail": "The stem cites SDCEP, a Scottish guideline whose source says to call 999, while the key says 911. For a US board-style item this mixes jurisdictions, though the answer does not depend on it.", "suggestion": "Drop 'According to SDCEP guidance' (the airway red flags are enough), or say 'Following UK SDCEP guidance, adapted to the US'."}
+  ]}
+]

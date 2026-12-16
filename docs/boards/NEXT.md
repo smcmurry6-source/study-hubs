@@ -66,19 +66,31 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
-**For oms part B (48 items, 24 in 7 cases, `BUILD_SPEC.md` 3.1),** from T-21 part A (2026-12-16; blueprint
-`src/boards/units/oms/blueprint.json`, its choices in `verify/oms-notes-draft/blueprint-notes.md`):
-- Ids from `b-oms-0101`, cases `c-oms-0001` to `0007`. Cog 4/32/12, 6 negatives, 40 concepts (8 `hy`).
-- c-oms-0002 keys azithromycin for a mechanical valve with a hives-type penicillin allergy: no cephalosporin option may look
-  right (IE-7), and no doxycycline option (IE-8 is `partial`, an alternative too). c-oms-0003 keeps tooth 3's roots on MR-6:
-  the box must give a restorable root, and no item stages the MRONJ (its stem would name item 1's key).
-- `partial`: DSO-6 (key irrigation, dressing and analgesia; never curettage either way), PPS-10, PPS-11, MFX-11, ODI-1,
-  BX-6, BX-8, PXB-3, NVI-5. UK sources (NICE TA1 and NG12, SDCEP, RCS) carry `stem_names`.
-- Fact gaps (no record, so nothing keyed): contraindications to extraction, the flap-base rule, maxillary third molar
-  difficulty, the inoculation/cellulitis/abscess table, the mylohyoid line tooth by tooth, canine and masticator spaces by
-  name, a US airway-referral list, formalin 10-20 times, the 2-week biopsy rule (only NICE's 3 weeks), MRONJ treatment
-  by stage, Le Fort and ZMC treatment, a flabby ridge, bone wax. Each writer's list: `verify/oms-notes-draft/n*-notes.md`
-  and `facts-f*-notes.md`.
+**For oms to reach its 48 (`BUILD_SPEC.md` 3.1),** from T-21 part B (2026-12-16: 45 checked items, 23 in 7 cases; verdicts in
+`verify/oms-r1` to `oms-r3`):
+- **Write again, new ids from `b-oms-0149`, the three dropped items** (blueprint concept: what failed): incisional-vs-excisional
+  in c-oms-0007 (0123, its second item: every version left a giveaway, three "Excisional" options against one incisional, then
+  two excisional options a reader could strike as a pair; give four options of four different procedures, and don't key the
+  wedge "from the ulcerated area": readers wanted the indurated edge, not the necrotic center, and no record says where to
+  sample), third-molar-indications (0133, the NICE sibling: three rounds of readers called a 2000 UK appraisal off the US
+  exam; write the second sibling on AAOMS instead, TMX-1/TMX-2, from an angle 0132 doesn't ask, e.g. a high-risk tooth),
+  nerve-injury-classes (0137, the LEAST item: Seddon has only three classes, so three options were flagged, and a fourth
+  description of the same class let readers strike a pair; ask another angle of NVI-4 that takes four distinct options).
+  The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short by exactly these.
+- **c-oms-0007 has 2 items** (0122, 0124), under IDG p. 21's 3 to 6: the rewrite brings it back to 3.
+- **Negatives:** 5 of 45 (11.1%); the 0137 rewrite should stay a LEAST or EXCEPT item. Level 3 is 11 of 45 (24.4%).
+- **c-oms-0006's box changed in round 2** (the fracture moved between teeth 20 and 21 so the lip numbness fits MFX-6; the
+  right-ear tenderness became the chin deviating to the right on opening): no record says the chin deviates toward a
+  fractured condyle, so 0119 rests on MFX-5's pairing alone. Worth a look in Sam's spot check.
+- **The extra refs** the count check lists (0115 and 0116 DSO-1, 0118 MFX-6, 0120 MFX-5 and MFX-1, 0135 OAC-6, 0145
+  MFX-15): add them to the blueprint rows or leave them.
+- **Copy warnings left** (8 or more words shared with a quote, lint warnings only): 0107 PXB-2, 0125 ASA-4, 0131 EXO-6,
+  0132 TMX-1; worth rewording when those items are next touched.
+- Still from part A: the `partial` records and fact gaps (contraindications to extraction, the flap-base rule, the
+  inoculation/cellulitis/abscess table, the mylohyoid line tooth by tooth, canine and masticator spaces, formalin volume,
+  MRONJ treatment by stage, Le Fort and ZMC treatment, bone wax): `verify/oms-notes-draft/`. No record supports clot
+  protection or sinus precautions for a small oroantral communication, so 0135 keys letting it heal (a fact to add).
+- Sam's spot check is due: `node tools/boards/item-sheet.js oms --sample 10`.
 
 **Peds is complete at 60** (2026-12-15). Six cases of four, 36 standalones and eight negatives.
 The next free ID is `b-peds-0161`. See `verify/peds-r1` through `peds-r3` for the checks.

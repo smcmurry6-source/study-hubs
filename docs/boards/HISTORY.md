@@ -3,6 +3,18 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-16 (T-21 part B, oms):** oms is `taught` with 45 of its 48 items checked: 22 standalone, 23 in 7 cases
+(c-oms-0007 has 2), cog 3/31/11 (level 3 24.4%, level 1 6.7%), 5 negatives (11.1%), key positions 12/10/11/10. Ten helper
+agents drafted the 48 (one per case, three standalone batches; `verify/oms-r1/brief-draft.md`, `drafter-notes.md`).
+**Stage 4** (`verify/oms-r1`, two reads on the 28 high-risk items): 31 pass, 17 fix, 0 reject, none high; most flags were
+giveaways (three options sharing a lead against the key, a key the only hedged option) and c-oms-0003's box not saying tooth
+3's crown can't be restored. Five fixers (`verify/oms-r1/fixes.md`, the lead's calls in `brief-fix.md`). **Stage 4b**,
+two fresh reads each: round 2 (`verify/oms-r2`) passed 11 of 17 and flagged c-oms-0006's box (a fracture in front of the
+mental foramen with lip numbness; an ear-tenderness line that gave 0119 away), fixed with 0113, 0123, 0133 and 0137
+(`verify/oms-r2/brief-fix2.md`); round 3 (`verify/oms-r3`) passed 0113 and 0118 to 0121 and dropped 0123, 0133 and 0137
+(ids retired; `NEXT.md` lists what to write again). The session stopped once on the 5-hour usage limit (the stage-5
+fixers) and resumed after the reset.
+
 **Done 2026-12-16 (T-21 part A, oms):** oms is in `config.UNITS` as `preview` (U13, after peds), with
 `src/boards/units/oms/`: `unit.js`, Core notes and Deep dive in ten sections (`oms-preop`, `-exodontia`, `-third-molars`,
 `-complications`, `-infections`, `-biopsy`, `-preprosthetic`, `-trauma`, `-mronj-orn`, `-implants`) and `blueprint.json`: 48
