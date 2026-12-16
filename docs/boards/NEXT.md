@@ -75,18 +75,31 @@ and the limits on pulp therapy. Check every high-risk item twice.
   EN-84 and LA-75 passages before relying on the exceptions. Their saved excerpts are short.
 - No question on primary pulp medicament choice, relative pulp horn dimensions or athletic mouthguard design
   until sourced. Only the general pulp anatomy, treatment definitions and clinical decisions in the records are covered.
-- Sam said Claude was working on pros Part B. Preserve that session’s handoff when merging.
 
-**Pros Part B** (Part A done 2026-12-15). Use `src/boards/units/pros/blueprint.json` and its plan notes. Start at
-`b-pros-0101` and `c-pros-0001`; 84 items, 42 in 9 cases. Two passes on items citing a high-risk record (24, listed by
-`node -e` on `risk`). Keep within the partial records' conditions (13; e.g. RPD-15 "about 8 mm" with the lingual plate as the
-alternative, CDN-20 no annual recall and night removal from the stomatitis review, not the ACP, IMP-11, OCC-19, FXP-6);
-never rank implant risk factors (IMP-17); key 2 mm to the canal only as the traditional standard (IMP-9). Fact gaps, so
-nothing is keyed on them: Applegate's individual rules (RPD-2 partial), causes of each denture complaint, try-in order and
-remake criteria, clasp undercut depths by alloy, lithium disilicate connector areas, posterior metal-ceramic and gold
-reduction depths, implant-protected occlusion specifics, ISQ or torque thresholds, 10-year implant survival. Sources a
-cloud session couldn't read: Felton 2011 (ACP denture care), McGill 2002, Albrektsson 1986, Tarnow 1992 (cited through
-later papers).
+**For pros to reach its 84 (`BUILD_SPEC.md` 3.1),** from T-21 part B (2026-12-15: 80 checked items, 39 in 9 cases; verdicts in
+`verify/pros-r1` to `pros-r3`):
+- **Write again, new ids from `b-pros-0185`, the four dropped items** (blueprint concept: what failed): implant-overdenture in
+  c-pros-0009 (0139: every later stem had to name the two-implant overdenture, its key; the box now states the plan, so
+  ask another angle of CDN-27, e.g. why two implants rather than one or four, without naming McGill's answer in a stem),
+  denture-occlusal-scheme in c-pros-0009 (0142: don't key a scheme on one single-arm trial's recommendation; bilateral
+  balance is still widely taught for bruxers, so key what OCC-15/OCC-16 support and give the options one shared word
+  pattern), elastomeric-impression-materials in c-pros-0006 (0128: latex inhibition; the stem must rule hemostatic
+  residue out by a stated, thorough rinse before the latex contact, within IMR-5's conditions), auxiliary-features-limits
+  (0163, the LEAST item: TPR-6 lists over 20 degrees as an indication while TPR-7 finds grooves add little on a short
+  over-tapered die; define any width or ratio, or ask another LEAST question within TPR-4 to TPR-7). The count check's
+  SIBLINGS, QUOTA and CASE-ORDER lines are short by exactly these.
+- **Cases now:** c-pros-0009 has 2 items (0140, 0141), under IDG p. 21's 3 to 6: the two rewrites above bring it to 4.
+  c-pros-0006 has 4.
+- **Negatives:** 7 of 80 (8.8%, lint's 10 to 20%): 0163's rewrite and at least one more EXCEPT, NOT or LEAST item.
+- **For Sam's spot check** (`verify/pros-r3/adjudication.md`): b-pros-0112's key reads "Rest, proximal plate and an
+  I-bar" without "mesial" (RPD-9's conditions: classic teaching puts it mesially; two round-3 readers flagged it as
+  context); b-pros-0115 keys the altered cast (RPD-21), which one reader called defensible against the master cast;
+  b-pros-0101 and b-pros-0159 keep three options (Newton's three types; retention, stability, support), ruled a pass in
+  `verify/pros-r2/adjudication.md`.
+- **CDN-15 fixed** in this part: its claim now says "incisal edges", as its quote does (the notes too).
+- Still from part A: the partial records' conditions (RPD-15, CDN-20, IMP-11, OCC-19, FXP-6), IMP-17 never ranked, IMP-9's
+  2 mm only as the traditional standard, and the fact gaps in the blueprint's plan notes. Sources a cloud session couldn't
+  read: Felton 2011 (ACP denture care), McGill 2002, Albrektsson 1986, Tarnow 1992 (cited through later papers).
 
 **Ortho is complete at 48** (2026-12-15). The first case uses 0149 in place of retired 0102. The next free ID is `b-ortho-0150`.
 For the yearly source review, check the adult DC/TMD criteria (2014) and NHS trigeminal neuralgia page (reviewed 2023).
@@ -240,7 +253,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (2026-12-12, 2026-12-13: 79 of 84, five to write again, its open list above). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Part A done** (2026-12-15), Part B in progress with Claude. **Peds Part A done** (2026-12-15), Part B next. Remaining Part A choices are oms, anat, physio, micro and gpath. Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (2026-12-12, 2026-12-13: 79 of 84, five to write again, its open list above). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (2026-12-15: 80 of 84, four to write again, its open list above). **Peds Part A done** (2026-12-15), Part B next. Remaining Part A choices are oms, anat, physio, micro and gpath. Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
