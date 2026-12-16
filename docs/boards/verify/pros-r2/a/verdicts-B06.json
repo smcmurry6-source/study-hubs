@@ -1,0 +1,11 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "Option D ('Let the socket heal ungrafted, then place (type 4)') does not say whether augmentation is done at implant placement. A staged contour graft at a type 4 placement is a real approach, so a careful student could defend D.", "suggestion": "Reword D to 'Let the socket heal without any grafting, then place the implant alone (type 4)', or have the explanation say the ITI rule calls for augmentation before or with a delayed placement."},
+  {"check": "giveaway", "severity": "low", "detail": "A is the only option that names two types ('type 3 or 4') and the only one that mentions augmentation, so it looks like the 'complete' answer.", "suggestion": "Give each distractor a matching procedural detail, e.g. C 'Place at extraction with a gap graft (type 1)'."},
+  {"check": "style", "severity": "low", "detail": "The hypertension and lisinopril history is unrelated to the decision. That is acceptable as noise, but the box has no radiographic or biotype detail beyond the missing facial wall.", "suggestion": "Optional: add the soft-tissue phenotype (e.g. thin) so the box reads like a full implant workup."}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "The stem ties the answer to 'finite element models', which tests recall of one review's sentence rather than design knowledge. The board-standard teaching (AP strap = rigid with less coverage) agrees with the key, but the framing is unlike INBDE wording.", "suggestion": "Rephrase as 'Which maxillary major connector gives the greatest rigidity for a Kennedy Class I arch?' and keep the FEA citation in the explanation."},
+  {"check": "distractor", "severity": "low", "detail": "Some textbooks call the complete palatal plate highly rigid too (A), so it is defensible to readers who don't know the FEA ranking. The why line handles this only by appealing to the models.", "suggestion": "Add a line to A's why saying the AP strap's L-beam/ring shape gives rigidity comparable or greater with far less coverage."}
+ ]}
+]

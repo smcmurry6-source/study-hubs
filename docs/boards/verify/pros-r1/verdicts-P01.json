@@ -1,0 +1,333 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Only the key names the intaglio surface, which echoes 'how the base adapts to the tissues'; the stem also reads awkwardly ('which is used to check').",
+    "suggestion": "Reword the stem: 'Which procedure checks the adaptation of the denture base to the tissues?'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "At 4 months the ridge under an immediate denture may still be remodeling; some texts set the definitive reline at about 6 months.",
+    "suggestion": "Optional: 'Six months later' or add 'the ridge has stabilized'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option with a denture-specific product; A, C and D each name an obviously harmful household item or hot water, so test-wise students can pick B without the content.",
+    "suggestion": "Make one distractor a plausible near-miss, e.g. 'Brush it with a soft brush and water only, then store it dry overnight'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Felton 2011 allows short dilute-hypochlorite soaks for all-acrylic dentures; D is wrong mainly because he also wears a metal-framework RPD and per the ADA summary.",
+    "suggestion": "Leave as is, or change the D why line to cite the ADA summary and the metal framework of his partial."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "high",
+    "detail": "The stem asks how far implants 'should stay' anterior to the foramen. 6 mm (D) also stays clear of a loop and matches conservative teaching in some texts (5-6 mm), so D is defensible. Its why line ('goes past the review's guideline') does not make it wrong.",
+    "suggestion": "Name the source and ask for the minimum: 'According to Juodzbalys' review, what minimum safety margin...?' Or replace D with a clearly unsafe figure, e.g. 'Level with the foramen's anterior edge'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The box says she had a CBCT (18 mm between the foramina), yet the loop is judged only on the panoramic image. A student wonders why the CBCT was not used to look for the loop.",
+    "suggestion": "Say 'no anterior loop seen on the panoramic radiograph; the CBCT was not assessed for it', or drop the CBCT line."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "There are only 3 options; the single-best-answer format needs 4.",
+    "suggestion": "Add 'Magnetic attachments on each implant' (low retention, corrosion and wear) as option D, with a why line."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "high",
+    "detail": "B is defensible: classic prosthodontic teaching (e.g. Zarb) recommends nonanatomic or monoplane teeth for parafunction and severely resorbed ridges to cut horizontal forces, and her mandibular ridge is severely resorbed. The B why line (Class II/III, esthetics) does not rule this out. The key rests on one trial (OCC-16 says don't key it as proven superior).",
+    "suggestion": "Tie the stem to the source: 'Which scheme did a six-year trial of two-implant overdentures recommend for patients with parafunction?' Or remove the bruxism and resorption angle and ask for the scheme best supported for patient satisfaction."
+   },
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "There are only 3 options.",
+    "suggestion": "Add a fourth, e.g. 'Canine-guided (mutually protected) occlusion', with a why line."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B and D do not involve the gap at all, so the stem ('How did the wider opening... lead to') rules them out without content. The 120 µm figure is not needed to answer.",
+    "suggestion": "Rewrite B and D as gap-based mechanisms, e.g. 'Overhanging metal at the gap traumatized the gingiva, causing the pain'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation and the D why line call epinephrine cord contraindicated with beta-blockers in general. The notable interaction is with nonselective beta-blockers; metoprolol is cardioselective. Teaching a blanket contraindication is an overstatement.",
+    "suggestion": "Rest D on his elevated BP (148/92) on two antihypertensives, and on the general advice to restrict epinephrine cord: 'avoid with hypertension and cardiovascular drugs; nonselective beta-blockers are the classic interaction'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "'An esthetic try-in follows within days' is vague. The source gives ferric sulfate staining of 1-2 days to 'several days', so at a try-in 4-5 days later A becomes defensible.",
+    "suggestion": "Say 'an esthetic try-in is scheduled for the next day'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The box uses a brand name (Lopressor®).",
+    "suggestion": "Use the generic name only."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The record's own study found no PVS inhibition from retraction cords handled with latex gloves under clinical-like conditions, which is exactly the scenario in the stem. The cited facts only weakly support the key.",
+    "suggestion": "Put the latex in direct contact with the preparation ('the operator's latex-gloved fingers touched the preparation and cord') and cite a source on direct latex contact. Or reword the why line to the general accepted mechanism."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem rules out C and D outright (rinsed, no provisional), leaving only A vs B.",
+    "suggestion": "Acceptable at difficulty 2; optionally make D's exclusion less explicit."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The order depends on the shade system: Munsell and VITA 3D-Master go value first, but the VITA classical guide's instructions pick hue (A-D group) first. So C is defensible as the stem is worded.",
+    "suggestion": "Name the frame: 'Following the Munsell-based order, which dimension is selected first?'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Translucency is not a dimension of color, so A fails the stem's own wording and is a weak distractor.",
+    "suggestion": "Acceptable; or replace it with 'Opacity' or 'Fluorescence' with a why line."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B repeats the stem's phrase 'signed prescription'.",
+    "suggestion": "Change the stem to 'the lab work authorization left the ceramic material blank', or drop 'signed' from B."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "There are only 3 options; the format needs 4.",
+    "suggestion": "Add a non-Newton distractor, e.g. 'Chronic hyperplastic candidiasis (white plaque that does not wipe off)', or 'Angular cheilitis'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The box uses a brand name (Coumadin®).",
+    "suggestion": "Use the generic name only."
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R16",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Her chief complaint is loose dentures on resorbed ridges. Clicking from unstable, poorly retained dentures is a common cause, and old dentures on resorbed ridges usually lose VDO, not gain it. The box gives no reason to expect an excessive VDO other than the 3-year-old reline.",
+    "suggestion": "Add a finding that pins it to VDO, e.g. 'the dentures stay seated while she speaks; facial height looks increased and the lips strain to close', or tie it to the reline ('since the reline 3 years ago')."
+   }
+  ]
+ },
+ {
+  "id": "R17",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A, B and C all start 'Keep both dentures'/'keep both dentures', so the key stands out as the only different action.",
+    "suggestion": "Make one distractor a different action, e.g. 'Reline both dentures chairside and keep them'."
+   }
+  ]
+ },
+ {
+  "id": "R18",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R19",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "This standalone dental-materials item sits inside the 74-year-old edentulous patient's case set and uses nothing from her box.",
+    "suggestion": "Move it out of the case set as a standalone item."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem itself names gold ('at least 40% gold'), so B is eliminated by the stem.",
+    "suggestion": "Replace B with iridium or rhodium."
+   }
+  ]
+ },
+ {
+  "id": "R20",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "A three-unit posterior zirconia FPD question sits inside the case set of a completely edentulous patient, which makes no sense with her box.",
+    "suggestion": "Move it out as a standalone item or into a case with a missing posterior tooth."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B and D decrease strength, so they fail 'most increases' outright; only C competes.",
+    "suggestion": "Replace one with a near-miss, e.g. 'Changing to a layered (veneered) zirconia framework'."
+   }
+  ]
+ },
+ {
+  "id": "R21",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B and D mean the same for this question (a three-unit FPD with full crowns on teeth 29 and 31); only the material differs, so both fall together. That leaves effectively three choices.",
+    "suggestion": "Replace D with a more conservative tooth-borne design, e.g. 'An inlay-retained FPD on teeth 29 and 31' (partial preparations, but still cuts sound teeth)."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "R22's stem ('He chooses an implant') follows and signals the answer if the set is shown together.",
+    "suggestion": "Fine if items are released one at a time; otherwise reword R22 to 'An implant is planned'."
+   }
+  ]
+ },
+ {
+  "id": "R22",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'He chooses an implant' hints at R21's key when the case set is shown at once.",
+    "suggestion": "Order or wording as noted on R21."
+   }
+  ]
+ },
+ {
+  "id": "R23",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Some teach subtracting the drill-tip overshoot as well, which would favor 10 mm. The stem's 'usual safety distance' and the explanation handle this adequately.",
+    "suggestion": "Optional: add 'the 2 mm margin includes the drill tip' in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R24",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem wording 'In meta-analysis evidence' is awkward.",
+    "suggestion": "'According to meta-analyses, which part of his history is significantly associated with implant failure?'"
+   }
+  ]
+ },
+ {
+  "id": "R25",
+  "verdict": "pass",
+  "issues": []
+ }
+]

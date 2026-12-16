@@ -6155,7 +6155,7 @@
    "id": "CDN-15",
    "status": "verified",
    "risk": "medium",
-   "claim": "The incisive papilla stays relatively constant in position and guides placement of maxillary anterior denture teeth: many studies put the labial surface of the maxillary central incisors 8-10 mm in front of the center of the papilla, and a line joining the canine tips usually passes within about 1 mm of the papilla's center.",
+   "claim": "The incisive papilla stays relatively constant in position and guides placement of maxillary anterior denture teeth: many studies put the incisal edges of the maxillary central incisors 8-10 mm in front of the center of the papilla, and a line joining the canine tips usually passes within about 1 mm of the papilla's center.",
    "conditions": "Reported ranges vary (McGee 7.7 mm; 5-8 mm in some reports; Shin 2016 measured a mean of 8.67 mm in dentate students). Key 'about 8-10 mm anterior to the papilla' and 'canine line through the papilla'.",
    "data": {
     "incisor_to_papilla_center_mm": [
