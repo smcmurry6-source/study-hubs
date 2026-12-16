@@ -494,7 +494,7 @@
    "risk": "high",
    "id": "TMX-3",
    "claim": "NICE TA1 (England and Wales, March 2000): prophylactic removal of pathology-free impacted third molars should be discontinued in the NHS, and surgical removal is limited to patients with evidence of pathology: unrestorable caries, untreatable pulpal or periapical pathology, cellulitis, abscess, osteomyelitis, internal or external resorption of the tooth or adjacent teeth, fracture of the tooth, follicle disease including cyst or tumor, a tooth impeding surgery or reconstructive jaw surgery, or a tooth in the field of tumor resection.",
-   "conditions": "UK guidance; the US AAOMS position differs (removal also for teeth at high risk of disease, TMX-1). NICE reviewed TA1 in 2015 and the 2000 recommendations remain the published guidance (the PDF is reissued with a 2024 copyright line); check the NICE page before keying 'current'.",
+   "conditions": "UK guidance; the US AAOMS position differs (removal also for teeth at high risk of disease, TMX-1). The guidance is dated 27 March 2000 (the PDF carries a 2024 copyright line); don't key it as current without checking the NICE page.",
    "stem_names": [
     "NICE"
    ],
@@ -507,7 +507,7 @@
     {
      "src": "nice-ta1",
      "loc": "1.3",
-     "quote": "Surgical removal of impacted third molars should be limited to patients with evidence of pathology. Such pathology includes unrestorable caries, nontreatable pulpal and/or periapical pathology, cellulitis, abscess and osteomyelitis, internal/external resorption of the tooth or adjacent teeth, fracture of tooth, disease of follicle including cyst/tumour"
+     "quote": "Surgical removal of impacted third molars should be limited to patients with evidence of pathology. Such pathology includes unrestorable caries, nontreatable pulpal and/or periapical pathology, cellulitis, abscess and osteomyelitis, internal/external resorption of the tooth or adjacent teeth, fracture of tooth, disease of follicle including cyst/tumour, tooth/teeth impeding surgery or reconstructive jaw surgery, and when a tooth is involved in or within the field of tumour resection."
     }
    ],
    "see": [
@@ -519,14 +519,15 @@
     "pubh"
    ],
    "topic": "third-molar-indications",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: conditions no longer say NICE reviewed TA1 in 2015 (not in the source); the 1.3 quote extended to the end of the list."
   },
   {
    "status": "verified",
    "risk": "high",
    "id": "TMX-4",
    "claim": "NICE TA1: plaque formation is a risk factor but not by itself an indication for third molar surgery. A first episode of pericoronitis, unless particularly severe, is not an indication; a second or subsequent episode is the appropriate indication for removal.",
-   "conditions": "NICE (UK, 2000).",
+   "conditions": "NICE (UK, 2000). NICE adds that the degree to which the severity or recurrence rate of pericoronitis should influence the decision 'remains unclear'.",
    "stem_names": [
     "NICE"
    ],
@@ -540,6 +541,11 @@
      "src": "nice-ta1",
      "loc": "1.4",
      "quote": "The evidence suggests that a first episode of pericoronitis, unless particularly severe, should not be considered an indication for surgery. Second or subsequent episodes should be considered the appropriate indication for surgery."
+    },
+    {
+     "src": "nice-ta1",
+     "loc": "1.4",
+     "quote": "The degree to which the severity or recurrence rate of pericoronitis should influence the decision for surgical removal of a third molar remains unclear."
     }
    ],
    "see": [
@@ -630,10 +636,10 @@
    "status": "verified",
    "risk": "high",
    "id": "TMX-7",
-   "claim": "Mesioangular is the most common angulation of impacted mandibular third molars in most radiographic series (e.g., 60% in a 2020 Delhi-NCR series of 458 teeth, where Class II was the most frequent ramus relationship, 50%), but the order varies by population: some series find vertical most common.",
-   "conditions": "Frequencies vary by series; name the study. Don't key a single percentage as universal.",
+   "claim": "Mesioangular is the most common angulation of impacted mandibular third molars in most radiographic series (e.g., 60% in a 2020 Madurai, India series of 458 radiographs, followed by vertical; Class II was the most frequent ramus relationship, 50%), but the order varies by population: some series find horizontal most common.",
+   "conditions": "Frequencies vary by series; name the study. Don't key a single percentage as universal. The 2020 series counted 458 radiographs (subjects) with impacted mandibular third molars out of 1000 OPGs, not 458 teeth. The horizontal-most-common series (Tantanapornkul 52%, Momin 42%) are reported in the 2018 panoramic-signs paper's discussion.",
    "stem_names": [
-    "Delhi-NCR series (2020)"
+    "Madurai series (2020)"
    ],
    "cites": [
     {
@@ -650,6 +656,21 @@
      "src": "pmc-pano-signs-2018",
      "loc": "Discussion",
      "quote": "Our results showed that mesioangular was the most common angulation (77%) in all patients with panoramic radiographic risk signs"
+    },
+    {
+     "src": "pmc-impaction-2020",
+     "loc": "Results",
+     "quote": "Of 1000 OPGs, 458 radiographs of 260 males and 198 females reported with impacted mandibular third molars"
+    },
+    {
+     "src": "pmc-impaction-2020",
+     "loc": "Conclusion",
+     "quote": "Mesioangular impaction occurs more commonly followed by vertical impaction."
+    },
+    {
+     "src": "pmc-pano-signs-2018",
+     "loc": "Discussion",
+     "quote": "Tantanapornkul et al. 18 reported that the horizontal type was the most common (52%)"
     }
    ],
    "see": [
@@ -661,7 +682,8 @@
     "rad"
    ],
    "topic": "third-molar-classification",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: the 2020 series is a Madurai (Tamil Nadu) population of 458 radiographs, not Delhi-NCR teeth; stem_names changed to 'Madurai series (2020)'; 'some series find vertical most common' corrected to horizontal, with its cite."
   },
   {
    "status": "verified",
@@ -854,8 +876,8 @@
    "status": "verified",
    "risk": "high",
    "id": "TMX-12",
-   "claim": "Coronectomy (partial odontectomy): the crown is removed and the roots near the inferior alveolar nerve are deliberately left. AAOMS: consider it when imaging suggests an intimate root-IAN relationship and the tooth still needs removal; it is an alternative, not a standard of care. Excluded: teeth with acute infection and mobile teeth (the retained roots would act as foreign bodies), and horizontally impacted teeth lying along the canal (sectioning could injure the nerve). Drawbacks: retained roots migrate toward the crest in 14-81%, some need a second operation (about 2-6%), late infection or poor healing.",
-   "conditions": "AAOMS data paper based on five case series; contraindications from Sarikov and Juodzbalys 2014. Antibiotics, closure and lingual retraction vary between series.",
+   "claim": "Coronectomy (partial odontectomy): the crown is removed and the roots near the inferior alveolar nerve are deliberately left. AAOMS: consider it when imaging suggests an intimate root-IAN relationship and the tooth still needs removal; it is an alternative, not a standard of care. Excluded: teeth with acute infection and mobile teeth (the retained roots would act as foreign bodies); horizontally impacted teeth lying along the canal may be unsuitable (sectioning could injure the nerve). Drawbacks: retained roots migrate toward the superior border of the mandible in 14-81%, some need a second operation (2% and 6% in two series), late infection or poor healing.",
+   "conditions": "AAOMS data paper based on five case series; contraindications from Sarikov and Juodzbalys 2014. Antibiotics, closure and lingual retraction vary between series. Don't key horizontal impaction along the canal as an absolute contraindication (the source says 'may be unsuitable').",
    "stem_names": [
     "AAOMS"
    ],
@@ -899,7 +921,8 @@
     "oms"
    ],
    "topic": "coronectomy",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: horizontally impacted teeth along the canal moved from 'excluded' to 'may be unsuitable'; migration 'toward the superior border'; second-operation rates given as 2% and 6% in two series."
   },
   {
    "status": "verified",
@@ -1151,7 +1174,7 @@
    "recorded": "2026-12-16",
    "id": "DSO-4",
    "claim": "Prevention (Cochrane 2022, moderate-certainty evidence): rinsing with chlorhexidine 0.12% or 0.2% before and after extraction, or placing 0.2% chlorhexidine gel in the socket, probably reduces dry socket (rinse vs placebo OR 0.38; gel vs placebo OR 0.44). Gel was not shown superior to rinse. The number needed to treat depends on baseline risk: with chlorhexidine rinse about 162 at 1% baseline, 33 at 5% and 7 at 30%.",
-   "conditions": "Most included trials were third molar extractions by oral surgeons. Rinses cause minor adverse effects (taste change, staining, stomatitis); no adverse events were reported with intrasocket 0.2% gel. Ghosh 2022 cautions that intra-alveolar chlorhexidine has been linked to rare fatal hypersensitivity reactions (see DSO-5). NNT data let an item ask why prevention pays off most in high-risk surgery.",
+   "conditions": "Most included trials were third molar extractions by oral surgeons. Rinses cause minor adverse effects (taste change, staining, stomatitis); no adverse events were reported with intrasocket 0.2% gel. Ghosh 2022 cautions that intra-alveolar chlorhexidine has been linked to rare fatal hypersensitivity reactions (see DSO-5). NNT data let an item ask why prevention pays off most in high-risk surgery. The gel-versus-rinse comparison (gel 0.2% vs rinse 0.12%, RR 0.74, 2 trials) is low-certainty evidence. Cochrane's rinse regimen is before and/or from 24 hours after extraction.",
    "stem_names": [
     "Cochrane"
    ],
@@ -1207,6 +1230,11 @@
      "src": "cochrane-dry-socket-2022",
      "loc": "Plain language summary",
      "quote": "Chlorhexidine rinses cause some minor adverse (unwanted) effects; chlorhexidine intrasocket gels do not appear to cause adverse effects."
+    },
+    {
+     "src": "cochrane-dry-socket-2022",
+     "loc": "Main results",
+     "quote": "(RR 0.74, 95% CI 0.46 to 1.20; P = 0.22; 2 trials, 383 participants; low‐certainty evidence)"
     }
    ],
    "see": [
@@ -1223,23 +1251,23 @@
    ],
    "recorded": "2026-12-16",
    "id": "DSO-5",
-   "claim": "Antibiotics are not indicated to prevent or to treat dry socket in a patient without signs of infection: reviews judge routine antibiotic prescribing for alveolar osteitis inappropriate and a contributor to antimicrobial resistance. Chlorhexidine placed or irrigated directly into the socket carries a small risk of serious (including fatal) hypersensitivity reactions.",
-   "conditions": "Ghosh 2022 scoping review (UK). The Taberner-Vallverdú 2017 review quotes a meta-analysis in which preoperative antibiotics reduced dry socket but 13 patients had to be treated to prevent one case, with doubt about the risk/benefit. Cochrane (DSO-4) still finds chlorhexidine rinse/gel effective; the hypersensitivity caution is about intra-alveolar use. For abscess and spreading infection antibiotic choices see pharm AB-1..AB-7.",
+   "claim": "A 2022 scoping review (Ghosh) judges antibiotics inappropriate to prevent or treat dry socket in a patient without signs of infection, adding to antimicrobial resistance; a meta-analysis found preoperative antibiotics reduce dry socket only at an NNT of 13 (Taberner-Vallverdú 2017, which calls the issue very controversial). Intra-alveolar chlorhexidine has been linked to two fatal hypersensitivity reactions.",
+   "conditions": "Ghosh 2022 scoping review (UK): name it if an item keys the antibiotic stance; other reviews (Taberner-Vallverdú 2017, quoting a meta-analysis) found a small preventive benefit of preoperative antibiotics (NNT 13) with doubt about the risk/benefit. Cochrane (DSO-4) still finds chlorhexidine rinse/gel effective; the hypersensitivity caution is about intra-alveolar use. For abscess and spreading infection antibiotic choices see pharm AB-1..AB-7.",
    "cites": [
     {
      "src": "dso-scoping-2022",
-     "loc": "Discussion",
-     "quote": "review, the use of antibiotics in the prevention or management of AO is inappropriate,"
+     "loc": "Abstract",
+     "quote": "With regards to prevention, the use of prophylactic antibiotics is not supported within the literature."
     },
     {
      "src": "dso-scoping-2022",
-     "loc": "Abstract",
-     "quote": "antibiotics is not supported within the literature."
+     "loc": "Discussion",
+     "quote": "the use of antibiotics in the prevention or management of AO is inappropriate, unjustified and adds to the global threat of anti-microbial resistance"
     },
     {
      "src": "dso-scoping-2022",
      "loc": "Conclusion",
-     "quote": "HA, or ZnOE, as well as the avoidance of antibiotic prescribing in the absence of signs of"
+     "quote": "the avoidance of antibiotic prescribing in the absence of signs of infection"
     },
     {
      "src": "dso-prevention-sr-2017",
@@ -1247,9 +1275,24 @@
      "quote": "in order to avoid 1 case of dry socket, 13 patients have to take antibiotics, thereby increasing resistance and the other drawbacks it entails"
     },
     {
+     "src": "dso-prevention-sr-2017",
+     "loc": "Discussion",
+     "quote": "It is still a very controversial issue."
+    },
+    {
      "src": "dso-scoping-2022",
      "loc": "Discussion",
-     "quote": "given there is a recent history of fatal adverse reactions, the benefits of"
+     "quote": "direct socket irrigation has more recently been associated with two cases of fatal adverse reactions"
+    },
+    {
+     "src": "dso-scoping-2022",
+     "loc": "Discussion",
+     "quote": "exposing patients to serious risk of anaphylaxis"
+    },
+    {
+     "src": "dso-scoping-2022",
+     "loc": "Discussion",
+     "quote": "the benefits of chlorhexidine use do not outweigh the risks of intra-alveolar use"
     }
    ],
    "see": [
@@ -1257,7 +1300,11 @@
     "DSO-6",
     "AB-1"
    ],
-   "topic": "dry-socket-antibiotics"
+   "topic": "dry-socket-antibiotics",
+   "stem_names": [
+    "Ghosh 2022"
+   ],
+   "errata": "2026-12-16: claim attributes the antibiotic judgment to Ghosh 2022 (not 'reviews'), adds the NNT 13 finding and narrows the chlorhexidine risk to intra-alveolar use (two fatal hypersensitivity reactions); quotes replaced with full clauses; stem_names added."
   },
   {
    "status": "partial",
@@ -1611,7 +1658,7 @@
    "recorded": "2026-12-16",
    "id": "OAC-3",
    "claim": "Size decides management: a small OAC (under about 2 mm, some reviews say under 3 mm) without sinus infection can heal spontaneously as the blood clot organizes; larger defects (over about 3-5 mm), or any with infection, need surgical closure, ideally promptly (within 24 hours) to prevent sinusitis and a chronic oroantral fistula.",
-   "conditions": "Thresholds differ: Khandelwal 2017 says smaller than 2 mm may heal and spontaneous closure is at risk above 4 mm; Oliva 2024 says under 3 mm heals and surgery for over 3-5 mm. Key 'under 2 mm heals by itself; large needs closure'; don't key a single upper cutoff without naming the source.",
+   "conditions": "Thresholds differ: Khandelwal 2017 says smaller than 2 mm may heal and spontaneous closure is at risk above 4 mm; Oliva 2024 says under 3 mm heals and surgery for over 3-5 mm. Key 'under 2 mm heals by itself; large needs closure'; don't key a single upper cutoff without naming the source. Oliva's sentence reads '>3–5 mm, in the presence of an infection' (ambiguous whether infection is required); Oliva gives 24-48 hours for timing, Khandelwal 24 hours.",
    "stem_names": [
     "Khandelwal 2017",
     "Oliva 2024"
@@ -1696,8 +1743,8 @@
    ],
    "recorded": "2026-12-16",
    "id": "OAC-5",
-   "claim": "Sinus precautions after an OAC or its closure: no nose blowing, and no sneezing with the mouth closed, for about 2 weeks (cough or sneeze with the mouth open), and avoid strenuous activity that raises sinus pressure. One review gives amoxicillin-clavulanate (or clindamycin) for at least 5 days plus nasal decongestant drops, which shrink the nasal mucosa to keep the ostium open for drainage.",
-   "conditions": "The antibiotic and decongestant regimen (amoxicillin-clavulanate 1 g twice daily or clindamycin 300 mg three times daily, at least 5 days) is one review's protocol (Khandelwal 2017), not a guideline: don't key a specific regimen or dose. ADA antibiotic guidance (AB-*) does not address OAC.",
+   "claim": "Sinus precautions after surgical closure of an OAC or fistula (one review, Khandelwal 2017): no nose blowing, and no sneezing with the mouth closed, for 2 weeks (cough or sneeze with the mouth open), and avoid strenuous activity that raises sinus pressure until healing. The same review gives amoxicillin-clavulanate (or clindamycin) for at least 5 days plus nasal decongestant drops, which shrink the nasal mucosa to keep the antral opening patent for drainage.",
+   "conditions": "The antibiotic and decongestant regimen (amoxicillin-clavulanate 1 g twice daily or clindamycin 300 mg three times daily, at least 5 days) is one review's protocol (Khandelwal 2017), not a guideline: don't key a specific regimen or dose. ADA antibiotic guidance (AB-*) does not address OAC. The source gives these after surgical closure (buccal or palatal flaps); applying them to an OAC left to heal on its own is not quoted here.",
    "stem_names": [
     "Khandelwal 2017"
    ],
@@ -1721,13 +1768,19 @@
      "src": "oac-khandelwal-2017",
      "loc": "Postoperative care",
      "quote": "Nasal decongestants shrink the nasal mucosa and keep the antral opening patent for drainage."
+    },
+    {
+     "src": "oac-khandelwal-2017",
+     "loc": "Postoperative care",
+     "quote": "Strenuous physical activities which can increase the intra-sinusoidal pressure should be avoided until healing occurs."
     }
    ],
    "see": [
     "OAC-3",
     "OAC-4"
    ],
-   "topic": "sinus-precautions"
+   "topic": "sinus-precautions",
+   "errata": "2026-12-16: claim limited to after surgical closure (the source's postoperative management), not any OAC; strenuous-activity quote added."
   },
   {
    "status": "verified",
@@ -1836,7 +1889,7 @@
    "recorded": "2026-12-16",
    "id": "NVI-2",
    "claim": "Lingual nerve injury (LNI) after mandibular third molar surgery: permanent LNI is about 0.04-0.6%. Lingual flap retraction raises temporary LNI (pooled 1.24% without vs 2.39% with retraction and 2.44% with a lingual split) without a proven reduction in permanent injury. Loss lasting over 6 months is considered permanent. LNI can alter touch and taste and impair speech and swallowing.",
-   "conditions": "PLoS One 2023 meta-analysis. Petroni 2021 (69 studies) found flap protection associated with more transitory (2.98% vs 1.92%) but fewer permanent (0.1% vs 0.49%) injuries; the question is open. Key 'retraction raises temporary LNI; patients are warned of LNI'; don't key that retraction prevents permanent injury.",
+   "conditions": "PLoS One 2023 meta-analysis. Petroni 2021 (literature review of 11 studies) found lingual flap protection associated with more transitory (2.98% vs 1.92%) but fewer permanent (0.1% vs 0.49%) injuries; the question is open. Key 'retraction raises temporary LNI; patients are warned of LNI'; don't key that retraction prevents permanent injury.",
    "stem_names": [
     "PLoS One 2023",
     "Petroni 2021"
@@ -1882,13 +1935,19 @@
      "src": "lingual-flap-review-2021",
      "loc": "Abstract, Results",
      "quote": "resulted in a transitory LNI’s mean incidence of 2.98 ± 0.03% and a mean incidence of 0.1 ± 0.003% for permanent LNI"
+    },
+    {
+     "src": "lingual-flap-review-2021",
+     "loc": "Abstract, Results",
+     "quote": "Of 480 articles, 11 studies were included in the review."
     }
    ],
    "see": [
     "NVI-1",
     "NVI-3"
    ],
-   "topic": "lingual-nerve-injury"
+   "topic": "lingual-nerve-injury",
+   "errata": "2026-12-16: conditions: Petroni 2021 included 11 studies, not 69."
   },
   {
    "status": "verified",
@@ -2039,8 +2098,8 @@
    ],
    "recorded": "2026-12-16",
    "id": "NVI-6",
-   "claim": "After a suspected nerve injury: assess and document early with structured neurosensory testing (e.g. brush-stroke direction, two-point discrimination, contact detection, pin-prick, mapping the affected area), refer for specialist evaluation if altered sensation persists beyond about 4 to 6 weeks, and consider microsurgical repair when there is no recovery by about 3 months; dysesthesia or worsening hypoesthesia supports surgery. Microsurgery is not indicated when sensation is improving or hypoesthesia is well tolerated. An IAN injured during root canal treatment (overfill) needs repair ideally within 48 hours.",
-   "conditions": "Tank 2025 narrative review (Cureus), drawing on cited studies; timing thresholds are not a formal guideline. A witnessed transection (neurotmesis) is repaired early, not watched. Key 'early documentation, refer if not resolving, microsurgery around 3 months', not exact weeks.",
+   "claim": "After a suspected nerve injury: assess and document early with structured neurosensory testing (e.g. brush-stroke direction, two-point discrimination, contact detection, pin-prick), refer for specialist evaluation if altered sensation persists beyond about 4 to 6 weeks, and consider microsurgical repair when there is no recovery by about 3 months; dysesthesia or worsening hypoesthesia supports surgery. Microsurgery is not indicated when sensation is improving or hypoesthesia is well tolerated. An IAN compromised during root canal treatment (for example by an overfill) needs repair ideally within 48 hours.",
+   "conditions": "Tank 2025 narrative review (Cureus), drawing on cited studies; timing thresholds are not a formal guideline. Neurotmesis (complete severance) requires surgical repair (Tank 2025, table); the review gives no timing for it. The same review says surgical exploration should be considered if no recovery by 8-12 weeks. Key 'early documentation, refer if not resolving, microsurgery around 3 months', not exact weeks.",
    "stem_names": [
     "Tank 2025"
    ],
@@ -2087,6 +2146,11 @@
      "src": "ian-3m-sarikov-2014",
      "loc": "Results",
      "quote": "Levels A and B tests (two-point discrimination, brush-stroke direction, and contact detection) were altered."
+    },
+    {
+     "src": "tn-injury-review-2025",
+     "loc": "Management",
+     "quote": "if no sensory recovery is noted by 8-12 weeks or symptoms worsen, surgical exploration should be considered"
     }
    ],
    "see": [
@@ -2094,7 +2158,8 @@
     "NVI-4",
     "NVI-5"
    ],
-   "topic": "nerve-injury-assessment-referral"
+   "topic": "nerve-injury-assessment-referral",
+   "errata": "2026-12-16: 'mapping the affected area' dropped (not in a source); conditions no longer say a witnessed transection is repaired early (no timing in the source)."
   },
   {
    "id": "ODI-1",
@@ -2453,7 +2518,7 @@
    "id": "ODI-10",
    "status": "verified",
    "risk": "high",
-   "claim": "Signs of a severe odontogenic infection include trismus, pain, swelling, dysphagia, dysphonia and fever. Airway obstruction is the feared complication; limited mouth opening was associated with difficult airway management, and the airway is usually secured by flexible bronchoscopic intubation or video laryngoscopy. Delay in diagnosis and treatment can be fatal, most often through airway compromise.",
+   "claim": "Signs of a severe odontogenic infection include trismus, pain, swelling, dysphagia, dysphonia and fever. Airway obstruction is the feared complication; limited mouth opening was associated with difficult airway management; flexible bronchoscopy and video-assisted laryngoscopy have improved the ability to establish an airway in these patients. Any delay in diagnosis and treatment can be fatal, most commonly because of airway compromise or multiple organ failure.",
    "conditions": "Biology 2022 and J Taibah 2023 reviews.",
    "cites": [
     {
@@ -2473,8 +2538,8 @@
     },
     {
      "src": "jtumed-odi-50yr-2023",
-     "loc": "Results",
-     "quote": "Any delay in diagnosis and treatment can be fatal,"
+     "loc": "Discussion",
+     "quote": "Any delay in diagnosis and treatment can be fatal, 29 , 30 , 31 most commonly because of airway compromise 32 or multiple organ failure."
     }
    ],
    "see": [
@@ -2488,14 +2553,15 @@
     "medcx"
    ],
    "topic": "airway-red-flags",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: no longer says the airway is 'usually' secured by bronchoscopic intubation or video laryngoscopy (the source says only they improved it); multiple organ failure added as a cause of death, with the full quote."
   },
   {
    "id": "ODI-11",
    "status": "verified",
    "risk": "high",
-   "claim": "Send to hospital as an emergency when there is significant trismus, floor-of-mouth swelling, difficulty breathing, difficulty swallowing, rapidly spreading cellulitis, involvement of deep or high-risk fascial spaces, or any clinical concern in an immunocompromised patient; with airway compromise (e.g. Ludwig's angina) or sepsis, call emergency services and give emergency life support. FGDP/FDS RCS add: signs of septicemia (temperature above 39.5 C, lethargy, tachycardia, tachypnea, hypotension), swellings that may compromise the airway or cause difficulty swallowing or closure of the eye, dehydration, significant trismus, failure of earlier treatment, or a patient unable to cooperate.",
-   "conditions": "SDCEP (Scotland) and FGDP(UK)/FDS RCS England 2020: UK guidance, so the emergency number in the source is 999 (911 in the US). The 39.5 C threshold is the RCS document's: name it if a stem uses the number. Voice change (dysphonia) and drooling as red flags: ODI-9, ODI-10.",
+   "claim": "SDCEP: send to hospital as an emergency when there is significant trismus, floor-of-mouth swelling, difficulty breathing, difficulty swallowing, rapidly spreading cellulitis, involvement of deep or high-risk fascial spaces, or any clinical concern in an immunocompromised patient; with airway compromise (e.g. Ludwig's angina) or sepsis, call emergency services and give emergency life support. FGDP/FDS RCS list reasons for urgent referral to a hospital specialist: signs of septicemia (temperature above 39.5 C, lethargy, tachycardia, tachypnea, hypotension), severe sepsis, spreading cellulitis, swellings that may compromise the airway or cause difficulty swallowing or closure of the eye, dehydration, significant trismus, failure of earlier treatment, or a patient unable to cooperate.",
+   "conditions": "SDCEP (Scotland) and FGDP(UK)/FDS RCS England 2020: UK guidance, so the emergency number in the source is 999 (911 in the US). The 39.5 C threshold is the RCS document's: name it if a stem uses the number. Voice change (dysphonia) and drooling as red flags: ODI-9, ODI-10. The RCS list is for urgent referral to a hospital specialist, not SDCEP's emergency transfer.",
    "stem_names": [
     "SDCEP",
     "RCS"
@@ -2530,6 +2596,31 @@
      "src": "rcs-fds-amp-2020",
      "loc": "3 Assessment of the patient",
      "quote": "Failure of resolution of infection following previous treatment"
+    },
+    {
+     "src": "rcs-fds-amp-2020",
+     "loc": "3 Assessment of the patient",
+     "quote": "referral to a hospital specialist is necessary and urgent"
+    },
+    {
+     "src": "rcs-fds-amp-2020",
+     "loc": "3 Assessment of the patient",
+     "quote": "Signs of severe sepsis or septic shock"
+    },
+    {
+     "src": "rcs-fds-amp-2020",
+     "loc": "3 Assessment of the patient",
+     "quote": "Spreading cellulitis"
+    },
+    {
+     "src": "rcs-fds-amp-2020",
+     "loc": "3 Assessment of the patient",
+     "quote": "Dehydration characterised by lethargy, dizziness and headache"
+    },
+    {
+     "src": "rcs-fds-amp-2020",
+     "loc": "3 Assessment of the patient",
+     "quote": "A patient who is unable to cooperate with necessary and appropriate care"
     }
    ],
    "see": [
@@ -2543,7 +2634,8 @@
     "medcx"
    ],
    "topic": "airway-red-flags",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: the RCS half reworded as reasons for urgent referral to a hospital specialist (not an extension of SDCEP's emergency transfer); severe sepsis and spreading cellulitis added; quotes for the lead-in, dehydration and an uncooperative patient added."
   },
   {
    "id": "ODI-12",
@@ -2666,31 +2758,46 @@
    "id": "ODI-15",
    "status": "verified",
    "risk": "high",
-   "claim": "Necrotizing fasciitis rapidly destroys the muscle fascia and subcutaneous tissue; mortality is about 21%. It must be suspected early, especially with diabetes, immunosuppression or liver cirrhosis, because it resembles cellulitis; early operative debridement with antibiotics improves survival (surgery within 6 hours: 19% mortality vs 32% after 6 hours in one systematic review).",
-   "conditions": "Biology 2022 review; the 6-hour figures are from Nawijn et al.'s systematic review of necrotizing soft tissue infections generally, not only cervicofacial ones.",
+   "claim": "Necrotizing fasciitis rapidly destroys the muscle fascia and subcutaneous tissue; mortality of necrotizing fasciitis overall is about 21% (a systematic review of odontogenic necrotizing fasciitis reported 9.8%). It must be suspected early, especially with diabetes, immunosuppression or liver cirrhosis, because it resembles cellulitis; early operative debridement with antibiotics improves survival (surgery within 6 hours: 19% mortality vs 32% after 6 hours in one systematic review).",
+   "conditions": "Biology 2022 review. The 21.1% and the 6-hour figures are for necrotizing soft tissue infections generally (mostly extremities, trunk, perineum), not cervicofacial ones; don't key 21% as the mortality of odontogenic/cervical necrotizing fasciitis.",
    "stem_names": [
     "Nawijn"
    ],
    "cites": [
     {
      "src": "biology-odi-complications-2022",
-     "loc": "1.6 Necrotizing fasciitis",
+     "loc": "1.7 Necrotizing fasciitis",
      "quote": "Necrotizing fasciitis is an aggressive disease that causes rapid destruction of the muscle fascia and subcutaneous tissues."
     },
     {
      "src": "biology-odi-complications-2022",
-     "loc": "1.6 Necrotizing fasciitis",
+     "loc": "1.7 Necrotizing fasciitis",
      "quote": "with an estimated mortality rate of 21.1%"
     },
     {
      "src": "biology-odi-complications-2022",
-     "loc": "1.6 Necrotizing fasciitis",
+     "loc": "1.7 Necrotizing fasciitis",
      "quote": "Prompt treatment of necrotizing fasciitis requires a high clinical suspicion, especially when patients present with underlying diabetes, immunosuppression, or liver cirrhosis."
     },
     {
      "src": "biology-odi-complications-2022",
-     "loc": "1.6 Necrotizing fasciitis",
+     "loc": "1.7 Necrotizing fasciitis",
      "quote": "patients that received surgical treatment within 6 h of presentation had a mortality rate of 19% compared to 32% in patients with surgical treatment after 6 h"
+    },
+    {
+     "src": "biology-odi-complications-2022",
+     "loc": "1.7 Necrotizing fasciitis",
+     "quote": "Early operative debridement and antibiotic treatment has been shown to improve mortality"
+    },
+    {
+     "src": "biology-odi-complications-2022",
+     "loc": "1.7 Necrotizing fasciitis",
+     "quote": "the clinical similarities to cellulitis and erysipelas"
+    },
+    {
+     "src": "biology-odi-complications-2022",
+     "loc": "Cervical necrotizing fasciitis",
+     "quote": "A recent systematic review of odontogenic necrotizing fasciitis reported a 9.8% mortality rate"
     }
    ],
    "see": [
@@ -2702,14 +2809,15 @@
     "medcx"
    ],
    "topic": "odontogenic-infection-complications",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: the 21% mortality is for necrotizing fasciitis overall (mostly extremities, trunk, perineum); odontogenic NF's 9.8% added; quotes for the cellulitis resemblance and early debridement added; section number corrected to 1.7."
   },
   {
    "id": "BX-1",
    "status": "verified",
    "risk": "high",
-   "claim": "ADA 2017 guideline on potentially malignant disorders: no available adjunct (cytology, autofluorescence, tissue reflectance, vital staining, salivary tests) had enough diagnostic accuracy to support routine use as a triage tool. For a suspicious lesion, immediate biopsy or referral to a specialist is the single most important recommendation. Only in exceptional cases (a patient who declines biopsy, or rural areas with limited access) may cytology start the diagnostic process until a biopsy can be done.",
-   "conditions": "ADA/JADA 2017 (Lingen et al.), abstract. Updated in 2026 by the ADA living guideline (BX-2, BX-3), which keeps biopsy as the reference standard. The list of adjunct types is from the guideline's scope; the quote says 'no available adjuncts'.",
+   "claim": "ADA 2017 guideline on potentially malignant disorders: no available adjunct had enough diagnostic accuracy to support routine use as a triage tool. For a suspicious lesion, immediate biopsy or referral to a specialist is the single most important recommendation. Only in exceptional cases (a patient who declines biopsy, or rural areas with limited access) may cytology start the diagnostic process until a biopsy can be done (conditional recommendation, low-quality evidence).",
+   "conditions": "ADA/JADA 2017 (Lingen et al.), abstract. Updated in 2026 by the ADA living guideline (BX-2, BX-3), which keeps biopsy as the reference standard. Which adjunct types were assessed (cytology, autofluorescence, tissue reflectance, vital staining, salivary tests) is not quoted; don't key them on this record.",
    "stem_names": [
     "ADA"
    ],
@@ -2727,7 +2835,7 @@
     {
      "src": "ada-opmd-2017",
      "loc": "Abstract, Results",
-     "quote": "In exceptional cases, when patients decline a biopsy or live in rural areas with limited access to care, the panel suggested that cytologic testing may be used to initiate the diagnostic process until a biopsy can be performed"
+     "quote": "In exceptional cases, when patients decline a biopsy or live in rural areas with limited access to care, the panel suggested that cytologic testing may be used to initiate the diagnostic process until a biopsy can be performed (conditional recommendation, low-quality evidence)."
     }
    ],
    "see": [
@@ -2741,14 +2849,15 @@
     "pubh"
    ],
    "topic": "oral-cancer-adjuncts",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: the unquoted list of adjunct types moved from the claim to conditions; the cytology exception marked conditional, low-quality evidence."
   },
   {
    "id": "BX-2",
    "status": "verified",
    "risk": "high",
-   "claim": "ADA living guideline, cytology adjuncts (Version 2026 1.0, published March 2026): conditional recommendations against cytology adjuncts (e.g. brush cytology) for adults with and without mucosal abnormalities; reserve them for specific circumstances when a biopsy is not possible or indicated and clinician and patient agree. Biopsy remains the first choice for a definitive diagnosis of an oral potentially malignant disorder or oral squamous cell carcinoma, and every adult should have a clinical oral examination.",
-   "conditions": "Changed in 2026: the living guideline replaces the 2017 ADA recommendations (BX-1) adjunct by adjunct (cytology March 2026, vital staining April 2026, light-based June 2026, salivary September 2026). The direction is unchanged: adjuncts don't replace a scalpel or punch biopsy. Recommendations are conditional, certainty low to very low.",
+   "claim": "ADA living guideline, cytology adjuncts (Version 2026 1.0, published March 2026): conditional recommendations against cytology adjuncts (e.g. brush cytology) for adults with and without mucosal abnormalities; reserve them for specific circumstances among adults with mucosal abnormalities when a biopsy is not possible or indicated and the clinician and patient agree it is the best course. Biopsy remains the first choice for a definitive diagnosis of an oral potentially malignant disorder or oral squamous cell carcinoma, and every adult should have a clinical oral examination.",
+   "conditions": "Changed in 2026: the living guideline replaces the 2017 ADA recommendations (BX-1) adjunct by adjunct (cytology March 2026, vital staining April 2026, light-based June 2026). The direction is unchanged: adjuncts don't replace a biopsy. Recommendations are conditional; the certainty of the evidence is not stated in the cytology abstract.",
    "stem_names": [
     "ADA"
    ],
@@ -2772,6 +2881,11 @@
      "src": "jada-cytology-2026",
      "loc": "Abstract, Results",
      "quote": "clinicians are urged to perform a clinical oral examination in all adult patients."
+    },
+    {
+     "src": "jada-cytology-2026",
+     "loc": "Abstract, Conclusions",
+     "quote": "cytology adjuncts should be reserved for specific situations when the clinician and patient agree it is the best course of action"
     }
    ],
    "see": [
@@ -2785,7 +2899,8 @@
     "pubh"
    ],
    "topic": "oral-cancer-adjuncts",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: claim keeps 'among adults with mucosal abnormalities'; the clinician-patient agreement is quoted; conditions drop the uncited salivary date, 'scalpel or punch' and the certainty level."
   },
   {
    "id": "BX-3",
@@ -3104,7 +3219,7 @@
    "id": "BX-11",
    "status": "verified",
    "risk": "high",
-   "claim": "NICE NG12 (UK) referral for suspected oral cancer: consider a suspected cancer pathway referral for unexplained oral ulceration lasting more than 3 weeks or a persistent unexplained neck lump; dentists should consider urgent referral for a lump on the lip or in the mouth, or a red or red-and-white patch consistent with erythroplakia or erythroleukoplakia.",
+   "claim": "NICE NG12 (UK) referral for suspected oral cancer: consider a suspected cancer pathway referral for unexplained oral ulceration lasting more than 3 weeks or a persistent unexplained neck lump; non-dental clinicians should consider an urgent referral to a dentist for a lump on the lip or in the mouth, or a red or red-and-white patch consistent with erythroplakia or erythroleukoplakia; a dentist who finds such a lump consistent with oral cancer, or such a patch, should consider a suspected cancer pathway referral.",
    "conditions": "NICE NG12 (2015 recommendations, page last updated 2025): UK thresholds. The US teaching 'biopsy a lesion that persists about 2 weeks after removing a possible irritant' was not found in a linkable government, ADA or PMC source: don't key 2 weeks on this record; name NICE if a stem uses 3 weeks.",
    "stem_names": [
     "NICE"
@@ -3119,6 +3234,11 @@
      "src": "nice-ng12",
      "loc": "1.8.3",
      "quote": "Consider an urgent referral for assessment for possible oral cancer by a dentist in people who have either: a lump on the lip or in the oral cavity, or a red or red and white patch in the oral cavity consistent with erythroplakia or erythroleukoplakia."
+    },
+    {
+     "src": "nice-ng12",
+     "loc": "1.8.4",
+     "quote": "Consider a suspected cancer pathway referral by the dentist for oral cancer in people when assessed by a dentist as having either: a lump on the lip or in the oral cavity consistent with oral cancer"
     }
    ],
    "see": [
@@ -3131,7 +3251,8 @@
     "pubh"
    ],
    "topic": "suspected-cancer-referral",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: 1.8.3 is other clinicians' urgent referral to a dentist, not the dentist's referral; the dentist's step (1.8.4) added with its quote."
   },
   {
    "id": "PPS-1",
@@ -3532,8 +3653,8 @@
    "id": "PPS-11",
    "status": "partial",
    "risk": "high",
-   "claim": "Ridge loss after extraction (Tan et al. 2012 systematic review, as cited in a 2023 meta-analysis): within 6 months of extraction the ridge loses 29% to 63% of its width (horizontal) and 11% to 22% of its height (vertical), so width is lost more than height, and the thin buccal (bundle-bone) wall resorbs more than the lingual or palatal wall.",
-   "conditions": "Partial: the numbers come from Feng 2023's citation of Tan WL et al. (Clin Oral Implants Res 2012), whose own text isn't open; name the review in the stem. The usual teaching that most of the change happens in the first 3 to 6 months isn't carried by this quote. Residual ridge resorption as a lifelong process is pros CDN-25.",
+   "claim": "Ridge loss after extraction (Tan et al. 2012 systematic review, as cited in Feng 2023): within 6 months the ridge loses 29% to 63% of its width and 11% to 22% of its height, so width is lost more than height. Separately (Feng 2023, citing other studies), the bundle bone of the buccal/labial wall makes that side resorb more than the lingual/palatal side.",
+   "conditions": "Partial: the numbers come from Feng 2023's citation of Tan WL et al. (Clin Oral Implants Res 2012), whose own text isn't open; name the review in the stem. The usual teaching that most of the change happens in the first 3 to 6 months isn't carried by this quote. Residual ridge resorption as a lifelong process is pros CDN-25. Tan names only the percentages; the buccal-wall statement is Feng 2023's, citing other studies.",
    "stem_names": [
     "Tan"
    ],
@@ -3570,14 +3691,15 @@
     "perio"
    ],
    "topic": "ridge-preservation",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: the bundle-bone/buccal-wall statement no longer attributed to Tan; 'thin' dropped."
   },
   {
    "id": "PPS-12",
    "status": "verified",
    "risk": "high",
-   "claim": "Ridge (socket) preservation: in a systematic review and meta-analysis of randomized trials in nonmolar sites (Avila-Ortiz 2014), filling the socket with a bone graft limited, but did not prevent, post-extraction ridge loss compared with extraction alone: about 1.89 mm more buccolingual width and 2.07 mm more midbuccal height preserved. Flap elevation, a membrane, and a xenograft or allograft were associated with better results.",
-   "conditions": "Effect sizes are pooled differences versus extraction alone (95% CI width 1.41-2.36 mm; midbuccal height 1.03-3.12 mm), nonmolar sites. A 2021 Cochrane review (Atieh) rated the evidence on ARP techniques as very low certainty; don't key that any one graft material is best.",
+   "claim": "Ridge (socket) preservation: in a systematic review and meta-analysis of randomized trials in nonmolar sites (Avila-Ortiz 2014), filling the socket with a bone graft limited, but did not prevent, post-extraction ridge loss compared with extraction alone: about 1.89 mm more buccolingual width and 2.07 mm more midbuccal height preserved. Flap elevation, a membrane, and a xenograft or allograft were associated with better results, particularly for midbuccal and midlingual height.",
+   "conditions": "Effect sizes are pooled differences versus extraction alone (95% CI width 1.41-2.36 mm; midbuccal height 1.03-3.12 mm), nonmolar sites. A 2021 Cochrane review (Atieh) rated the evidence on ARP techniques as very low certainty (not cited in this record); don't key that any one graft material is best. Don't key that flap elevation or a membrane preserves more width: the subgroup benefit is for height.",
    "stem_names": [
     "Avila-Ortiz"
    ],
@@ -3604,7 +3726,7 @@
     {
      "src": "avila-arp-2014",
      "loc": "Abstract",
-     "quote": "Subgroup analyses revealed that flap elevation, the usage of a membrane, and the application of a xenograft or an allograft are associated with superior outcomes"
+     "quote": "Subgroup analyses revealed that flap elevation, the usage of a membrane, and the application of a xenograft or an allograft are associated with superior outcomes, particularly on midbuccal and midlingual height preservation."
     }
    ],
    "see": [
@@ -3617,7 +3739,8 @@
     "pros"
    ],
    "topic": "ridge-preservation",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: the subgroup finding qualified as particularly for midbuccal and midlingual height; quote extended."
   },
   {
    "id": "MFX-1",
@@ -3662,7 +3785,7 @@
    "id": "MFX-2",
    "status": "verified",
    "risk": "high",
-   "claim": "Airway threats specific to facial fractures: bilateral anterior mandible (e.g. bilateral body, 'bucket handle') fractures let the tongue fall back; a midface fracture can displace the maxilla down and back into the nasopharynx; blood, secretions, avulsed teeth and dentures can obstruct. A nasal route for intubation is avoided in midface injury, and a tracheotomy may be needed. Talking normally suggests a patent airway for now; agitation or tachypnea can be early signs of compromise.",
+   "claim": "Airway threats specific to facial fractures: bilateral anterior mandible (e.g. bilateral body, 'bucket handle') fractures let the tongue fall back; a midface fracture can displace the maxilla down and back into the nasopharynx; blood, secretions, avulsed teeth and dentures can obstruct. A nasal route for intubation is avoided in midface injury, and a tracheotomy may be needed. Talking normally suggests a patent airway for now; the early sign of compromise is tachypnea or inability to speak words or sentences, and agitation suggests hypercarbia.",
    "conditions": "Textbook chapter plus a 2021 review. The basilar skull fracture reason for avoiding nasal tubes is standard teaching, not quoted.",
    "cites": [
     {
@@ -3689,6 +3812,16 @@
      "src": "omfs-clin-48",
      "loc": "48.3.3 Airway and Ventilation Are the First Priorities",
      "quote": "The early sign of airway or ventilator compromise is tachypnea or inability to speak words or sentences."
+    },
+    {
+     "src": "panesar-mandible-2021",
+     "loc": "Initial Assessment",
+     "quote": "severe injuries, such as bilateral body fractures (“bucket handle”) can result in airway embarrassment"
+    },
+    {
+     "src": "omfs-clin-48",
+     "loc": "48.3.4 Objective Signs of Airway Obstruction",
+     "quote": "Observe the patient for agitation and obtundation, suggest hypercarbia"
     }
    ],
    "see": [
@@ -3700,7 +3833,8 @@
     "anes"
    ],
    "topic": "trauma-assessment",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: agitation is no longer called an early sign: the early sign is tachypnea or inability to speak; agitation suggests hypercarbia (quoted); the bucket-handle quote added."
   },
   {
    "id": "MFX-3",
@@ -3733,6 +3867,11 @@
      "src": "pickrell-mandible-2017",
      "loc": "Patient Evaluation",
      "quote": "a careful evaluation of the C-spine is required before proceeding with any operative management."
+    },
+    {
+     "src": "panesar-mandible-2021",
+     "loc": "Initial Assessment - Radiographic Examination",
+     "quote": "Most patients with mandible fractures, especially in the setting of polytrauma, present to the emergency room and undergo radiographic assessment with computed tomographic (CT) imaging of the head and cervical spine (C-spine)."
     }
    ],
    "see": [
@@ -4038,7 +4177,7 @@
    "id": "MFX-11",
    "status": "partial",
    "risk": "high",
-   "claim": "Antibiotics: a mandible fracture through a tooth-bearing segment communicates with the mouth and is treated as an open fracture. Infection is the most common complication of treatment (oral flora). Studies summarized in a 2021 review found preoperative antibiotics did not lower postoperative infection, and limiting antibiotics to intraoperative prophylaxis for transoral ORIF of open mandible fractures did not raise infection; a 2017 review notes antibiotic use did not seem to change complication rates. An imaging review advises debridement and prophylactic antibiotics for alveolar process fractures.",
+   "claim": "Antibiotics: a mandible fracture through a tooth-bearing segment communicates with the mouth and is treated as an open fracture. Infection is the most common complication of treatment (oral flora). Numerous studies summarized in a 2021 review found preoperative antibiotics did not lower postoperative infection, and one study (Gaal et al.) found that limiting antibiotics to intraoperative prophylaxis for transoral ORIF of open mandible fractures did not raise infection; a 2017 review notes antibiotic use did not seem to change complication rates. An imaging review advises debridement and prophylactic antibiotics for alveolar process fractures.",
    "conditions": "Partial: the 'open fracture because it communicates with the mouth' statement is standard teaching not carried verbatim by these quotes. No guideline-level antibiotic regimen is quoted: don't key a drug, dose or duration on this record.",
    "cites": [
     {
@@ -4054,7 +4193,7 @@
     {
      "src": "panesar-mandible-2021",
      "loc": "Infection",
-     "quote": "limiting antibiotic exposure only to intraoperative antibiotic prophylaxis for patients undergoing transoral ORIF for treatment of open mandibular fractures was not associated with an increased risk of infection."
+     "quote": "A study by Gaal et al. showed that limiting antibiotic exposure only to intraoperative antibiotic prophylaxis for patients undergoing transoral ORIF for treatment of open mandibular fractures was not associated with an increased risk of infection."
     },
     {
      "src": "pickrell-mandible-2017",
@@ -4077,7 +4216,8 @@
     "infect"
    ],
    "topic": "mandible-fracture",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: the intraoperative-prophylaxis finding attributed to one study (Gaal et al.), not studies in general."
   },
   {
    "id": "MFX-12",
@@ -4253,8 +4393,8 @@
    "id": "MFX-15",
    "status": "verified",
    "risk": "high",
-   "claim": "Orbital blowout fracture: a blow to the globe is transmitted to the thin floor (most often), then the medial wall, displacing it outward while the orbital rim stays intact. The inferior rectus and orbital fat can herniate or be entrapped, giving diplopia with restricted upward (superior) gaze; increased orbital volume gives enophthalmos (and hypophthalmos); infraorbital-nerve injury can follow a floor fracture. Entrapment of an extraocular muscle on CT is a surgical emergency; early enophthalmos is an absolute indication for repair, and a floor defect larger than about 50% a relative one. Coronal CT shows the muscle below the floor.",
-   "conditions": "Imaging review plus textbook chapter. Entrapment is infrequent in adults (the floor comminutes) and common in children's trapdoor fractures (MFX-16).",
+   "claim": "Orbital blowout fracture: a blow to the globe is transmitted to the orbital wall, most often the floor, then the medial wall, displacing it outward while the orbital rim stays intact. The inferior rectus and orbital fat can herniate or be entrapped, giving diplopia with restricted upward (superior) gaze; increased orbital volume gives enophthalmos (and hypophthalmos); infraorbital-nerve injury can follow a floor fracture. Entrapment of an extraocular muscle is a surgical emergency; early enophthalmos is an absolute indication for repair, as is severe restriction of ocular motility with muscle entrapment on CT or MRI, and a floor defect larger than about 50% a relative one.",
+   "conditions": "Imaging review plus textbook chapter. Entrapment is infrequent in adults (the floor comminutes) and common in children's trapdoor fractures (MFX-16). The 'restriction in superior gaze' quote is from a delayed case (fibrosis and adhesion of the inferior rectus to the posterior ledge); the chapter's acute statement of it is under white eye blowout (MFX-16).",
    "cites": [
     {
      "src": "gomez-facial-fx-2020",
@@ -4278,7 +4418,7 @@
     },
     {
      "src": "omfs-clin-57",
-     "loc": "Orbital floor fractures",
+     "loc": "57.6.2.1, case of fibrosis and adhesion of the inferior rectus (delayed)",
      "quote": "producing diplopia and restriction in superior gaze."
     },
     {
@@ -4307,9 +4447,9 @@
      "quote": "Acute injury to the orbit showing evidence of immediate clinical enophthalmos and/or hypophthalmos"
     },
     {
-     "src": "gomez-facial-fx-2020",
-     "loc": "Orbital wall blowout",
-     "quote": "Coronal multidetector CT images show the inferior rectus muscle below the orbital floor"
+     "src": "omfs-clin-57",
+     "loc": "Absolute Indications",
+     "quote": "Severe restriction of ocular motility with CT or MRI evidenced muscle entrapment or incarceration of periorbital soft tissue."
     }
    ],
    "see": [
@@ -4322,14 +4462,15 @@
     "rad"
    ],
    "topic": "orbital-fracture",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: the coronal-CT sentence (Gomez describes it for the trapdoor fracture) moved to MFX-16; 'thin floor' dropped; superior-gaze quote's context noted; the entrapment absolute indication added."
   },
   {
    "id": "MFX-16",
    "status": "verified",
    "risk": "high",
-   "claim": "White-eyed blowout (trapdoor) fracture in children: the elastic orbital floor cracks and snaps back, trapping the inferior rectus; the eye looks quiet (little bruising or swelling) but motility, especially upward gaze, is severely restricted, and the oculocardiac reflex (bradycardia from traction on the trapped muscle) can occur. It is an absolute indication for urgent surgical release; missing it risks muscle ischemia and permanent diplopia.",
-   "conditions": "Textbook chapter plus imaging review. The timing window (within 24 to 48 hours in many reports) isn't carried by these quotes; key 'urgent', not a number.",
+   "claim": "White-eyed blowout (trapdoor) fracture in children and young adults: the fractured floor fragment returns to its original position, trapping the inferior rectus; the eye shows no signs of hemorrhage or ecchymosis, but motility, especially upward gaze, is severely restricted, with or without oculo-vagal responses (the oculocardiac reflex: bradycardia on compression of the eyes; trapdoor incarceration of the inferior rectus is its most common traumatic cause). It is a surgical emergency needing immediate intervention; with severe restriction of motility and vagal symptoms it is an absolute indication for repair. Coronal CT shows the inferior rectus below the orbital floor.",
+   "conditions": "Textbook chapter plus imaging review. The timing window (within 24 to 48 hours in many reports) isn't carried by these quotes; key 'urgent', not a number. Muscle ischemia and permanent diplopia as the cost of a missed trapdoor are standard teaching, not quoted here.",
    "cites": [
     {
      "src": "gomez-facial-fx-2020",
@@ -4339,7 +4480,7 @@
     {
      "src": "omfs-clin-57",
      "loc": "Absolute Indications",
-     "quote": "“White eye blowout” fracture in a child or young adult with severe restriction of ocular motility"
+     "quote": "“White eye blowout” fracture in a child or young adult with severe restriction of ocular motility (Figs. 57.37a, b and 57.38) and vagal symptoms."
     },
     {
      "src": "omfs-clin-57",
@@ -4350,6 +4491,21 @@
      "src": "omfs-clin-57",
      "loc": "57.6.2.4 Oculocardiac Reflex",
      "quote": "oculocardiac reflex is bradycardia on manual compression of the eyes."
+    },
+    {
+     "src": "omfs-clin-57",
+     "loc": "(c) White eye blowout",
+     "quote": "The presence of floor fractures with restriction in superior gaze, with or without oculo-vagal responses and devoid of any physical signs of hemorrhage or ecchymosis in the eye or periorbital region"
+    },
+    {
+     "src": "omfs-clin-57",
+     "loc": "(c) White eye blowout",
+     "quote": "The white eye blowout is considered a surgical emergency and necessitates immediate intervention."
+    },
+    {
+     "src": "gomez-facial-fx-2020",
+     "loc": "Orbital wall blowout",
+     "quote": "Coronal multidetector CT images show the inferior rectus muscle below the orbital floor"
     }
    ],
    "see": [
@@ -4360,7 +4516,8 @@
     "peds"
    ],
    "topic": "orbital-fracture",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": "2026-12-16: dropped the unquoted 'missing it risks muscle ischemia and permanent diplopia' and the 'traction' gloss on the oculocardiac reflex; quotes for the quiet eye, superior gaze and surgical emergency added; absolute-indication quote extended to 'vagal symptoms'; coronal-CT cite moved here from MFX-15."
   },
   {
    "id": "MFX-17",
