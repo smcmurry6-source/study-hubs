@@ -5578,5 +5578,515 @@
   "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10956322/fullTextXML",
   "kind": "xml",
   "date": "2024"
+ },
+ "aaoms-3m-wp-2016": {
+  "title": "Management of Third Molar Teeth (white paper)",
+  "org": "American Association of Oral and Maxillofacial Surgeons (AAOMS)",
+  "citation": "AAOMS. Management of Third Molar Teeth. White paper, 2016; supported by AAO, AAOMP, AAOMR, AAPD, AAP, AAE, ACOMS, BAOMS, BAOS, CAOMS, IAOMS.",
+  "url": "https://aaoms.org/wp-content/uploads/2022/06/management_third_molar_white_paper.pdf",
+  "kind": "pdf",
+  "date": "2016"
+ },
+ "aaoms-3m-data": {
+  "title": "White Paper on Third Molar Data",
+  "org": "American Association of Oral and Maxillofacial Surgeons (AAOMS)",
+  "citation": "AAOMS Third Molar Task Force (convened March 2007). White Paper on Third Molar Data. Posted on aaoms.org (upload 2024-03).",
+  "url": "https://aaoms.org/wp-content/uploads/2024/03/white_paper_third_molar_data.pdf",
+  "kind": "pdf",
+  "date": "2007 (posted 2024)"
+ },
+ "nice-ta1": {
+  "title": "Guidance on the extraction of wisdom teeth (TA1)",
+  "org": "National Institute for Health and Care Excellence (NICE)",
+  "citation": "NICE. Guidance on the extraction of wisdom teeth. Technology appraisal guidance TA1, published 27 March 2000.",
+  "url": "https://www.nice.org.uk/guidance/ta1/resources/guidance-on-the-extraction-of-wisdom-teeth-63732983749",
+  "kind": "pdf",
+  "date": "2000-03-27"
+ },
+ "pmc-elevator-2017": {
+  "title": "Use of elevator instruments when luxating and extracting teeth in dentistry: clinical techniques",
+  "org": "J Korean Assoc Oral Maxillofac Surg",
+  "citation": "Mamoun J. J Korean Assoc Oral Maxillofac Surg 2017;43(3):204-211. doi:10.5125/jkaoms.2017.43.3.204",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5529197/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5529197/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "pmc-ian-review-2014": {
+  "title": "Inferior Alveolar Nerve Injury after Mandibular Third Molar Extraction: a Literature Review",
+  "org": "J Oral Maxillofac Res",
+  "citation": "Sarikov R, Juodzbalys G. J Oral Maxillofac Res 2014;5(4):e1. doi:10.5037/jomr.2014.5401",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306319/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4306319/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "pmc-pano-signs-2018": {
+  "title": "Accuracy of panoramic radiographic predictor signs in the assessment of proximity of impacted third molars with the mandibular canal",
+  "org": "J Taibah Univ Med Sci",
+  "citation": "Elkhateeb SM, Awad SS. J Taibah Univ Med Sci 2018;13(3):254-261. doi:10.1016/j.jtumed.2018.02.006",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6694906/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6694906/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "pmc-impaction-2023": {
+  "title": "Prevalence and pattern of third molars impaction: A retrospective radiographic study",
+  "org": "J Adv Pharm Technol Res",
+  "citation": "Shaari RB et al. J Adv Pharm Technol Res 2023;14(1):46-50. doi:10.4103/japtr.japtr_489_22",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10026324/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10026324/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "pmc-impaction-2020": {
+  "title": "Prevalence and Pattern of Impacted Mandibular Third Molar: An Institution-based Retrospective Study",
+  "org": "J Pharm Bioallied Sci",
+  "citation": "Sundarrajan K, Sappaniapillai G et al. J Pharm Bioallied Sci 2020;12(Suppl 1). doi:10.4103/jpbs.JPBS_140_20",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7595535/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7595535/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "froh-exodontia-2026": {
+  "title": "Minimally invasive tooth extraction: the science and clinical strategies of socket preservation: a comprehensive review",
+  "org": "Frontiers in Oral Health",
+  "citation": "Pujarern P, Srisawan W, Chuenjitkuntaworn B, Thiradilok S, Rokaya D, Suphangul S. Front Oral Health 2026;7:1834419. doi:10.3389/froh.2026.1834419",
+  "url": "https://www.frontiersin.org/journals/oral-health/articles/10.3389/froh.2026.1834419/full",
+  "kind": "html",
+  "date": "2026-08-12"
+ },
+ "pmc-pericoronitis-2021": {
+  "title": "A Review of Evidence-Based Recommendations for Pericoronitis Management and a Systematic Review of Antibiotic Prescribing for Pericoronitis among Dentists",
+  "org": "Int J Environ Res Public Health",
+  "citation": "Schmidt J et al. Int J Environ Res Public Health 2021;18(13):6796. doi:10.3390/ijerph18136796",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8296928/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8296928/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "pmc-flap-meta-2020": {
+  "title": "Patient morbidity after impacted third molar extraction with different flap designs. A systematic review and meta-analysis",
+  "org": "Med Oral Patol Oral Cir Bucal",
+  "citation": "Med Oral Patol Oral Cir Bucal 2020. PMC7103454",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7103454/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7103454/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "pmc-flap-scoping-2021": {
+  "title": "The influence of flap design on patients' experiencing pain, swelling, and trismus after mandibular third molar surgery: a scoping systematic review",
+  "org": "J Appl Oral Sci",
+  "citation": "J Appl Oral Sci 2021. PMC8232931",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8232931/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8232931/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "vdh-postop": {
+  "title": "Post-operative instructions (after an extraction)",
+  "org": "Virginia Department of Health",
+  "citation": "Virginia Department of Health. Post-Operative Instructions (patient handout), 2016.",
+  "url": "https://vdh.es.virginia.gov/content/uploads/sites/30/2016/08/Post-op-instructions-English.pdf",
+  "kind": "pdf",
+  "date": "2016-08"
+ },
+ "bdj-flap-2023": {
+  "title": "Top tips for optimising surgical flap design in primary care",
+  "org": "British Dental Journal",
+  "citation": "Carey J, Davies-House A, McColl E. Br Dent J 2023;234:138-140. doi:10.1038/s41415-023-5537-y",
+  "url": "https://www.nature.com/articles/s41415-023-5537-y",
+  "kind": "html",
+  "date": "2023-02-10"
+ },
+ "pmc-distoangular-2024": {
+  "title": "Mesial Inclination of Bur for the Sectioning of Impacted Distoangular Mandibular Third Molar: A Novel Technique",
+  "org": "Cureus",
+  "citation": "Situt N, Shenoi R, Waghchoure AV, Bang K. Cureus 2024;16(8):e66556. doi:10.7759/cureus.66556",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11385714/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11385714/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "cochrane-dry-socket-2022": {
+  "title": "Local interventions for the management of alveolar osteitis (dry socket)",
+  "org": "Cochrane",
+  "citation": "Daly BJ, Sharif MO, Jones K, Worthington HV, Beattie A. Cochrane Database Syst Rev 2022;9:CD006968",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9511819/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9511819/fullTextXML",
+  "kind": "xml",
+  "date": "2022-09-26"
+ },
+ "dso-treatment-sr-2015": {
+  "title": "Efficacy of different methods used for dry socket management: a systematic review",
+  "org": "Med Oral Patol Oral Cir Bucal",
+  "citation": "Taberner-Vallverdú M, Nazir M, Sánchez-Garcés MÁ, Gay-Escoda C. Med Oral Patol Oral Cir Bucal 2015;20(5):e633-9",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4598935/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4598935/fullTextXML",
+  "kind": "xml",
+  "date": "2015-09-01"
+ },
+ "cochrane-peb-2018": {
+  "title": "Interventions for treating post-extraction bleeding",
+  "org": "Cochrane",
+  "citation": "Kumbargere Nagraj S et al. Cochrane Database Syst Rev 2018;3:CD011930",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494262/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6494262/fullTextXML",
+  "kind": "xml",
+  "date": "2018-03-06"
+ },
+ "oac-khandelwal-2017": {
+  "title": "Management of oro-antral communication and fistula: various surgical options",
+  "org": "World J Plast Surg",
+  "citation": "Khandelwal P, Hajira N. World J Plast Surg 2017;6(1):3-8",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5339603/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5339603/fullTextXML",
+  "kind": "xml",
+  "date": "2017-01-01"
+ },
+ "oac-nma-2024": {
+  "title": "The treatment and management of oroantral communications and fistulas: a systematic review and network meta-analysis",
+  "org": "Dentistry Journal (MDPI)",
+  "citation": "Oliva S, Lorusso F, Scarano A, D'Amario M, Murmura G. Dent J (Basel) 2024;12(5):147",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120370/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11120370/fullTextXML",
+  "kind": "xml",
+  "date": "2024-05"
+ },
+ "ian-3m-sarikov-2014": {
+  "title": "Inferior alveolar nerve injury after mandibular third molar extraction: a literature review",
+  "org": "J Oral Maxillofac Res",
+  "citation": "Sarikov R, Juodzbalys G. J Oral Maxillofac Res 2014;5(4):e1",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306319/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4306319/fullTextXML",
+  "kind": "xml",
+  "date": "2014-12-29"
+ },
+ "ln-retraction-ma-2023": {
+  "title": "Incidence of lingual nerve damage following surgical extraction of mandibular third molars with lingual flap retraction: a systematic review and meta-analysis",
+  "org": "PLoS One",
+  "citation": "PLoS One 2023;18(2):e0282185 (doi 10.1371/journal.pone.0282185)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9970109/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9970109/fullTextXML",
+  "kind": "xml",
+  "date": "2023-02"
+ },
+ "tn-injury-review-2025": {
+  "title": "Evolving paradigms in the management of trigeminal nerve injuries post oral surgery: a comprehensive narrative review",
+  "org": "Cureus",
+  "citation": "Tank S, Patil A, Patil T, et al. Cureus 2025;17:e88631 (doi 10.7759/cureus.88631)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12373939/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12373939/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "hemostasis-oral-surg-2025": {
+  "title": "Biomaterial-based and surgical approaches to local hemostasis in contemporary oral surgery: a narrative review",
+  "org": "Journal of Functional Biomaterials (MDPI)",
+  "citation": "Dinkova A, Petrov P, Shopova D, et al. J Funct Biomater 2025;16(5):190",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12112701/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12112701/fullTextXML",
+  "kind": "xml",
+  "date": "2025-05"
+ },
+ "dso-scoping-2022": {
+  "title": "Aetiology, prevention and management of alveolar osteitis: a scoping review",
+  "org": "Journal of Oral Rehabilitation",
+  "citation": "Ghosh A, Aggarwal VR, Moore R. Aetiology, prevention and management of alveolar osteitis: a scoping review. J Oral Rehabil 2022;49(1):103-113 (accepted manuscript, White Rose Research Online)",
+  "url": "https://eprints.whiterose.ac.uk/178587/10/Aetiology%2C%20Prevention%20and%20Management%20of%20Alveolar%20Osteitis%20%E2%80%93%20A%20Scoping%20Review.pdf",
+  "kind": "pdf",
+  "date": "2022"
+ },
+ "sdcep-anticoag-2022": {
+  "title": "Management of Dental Patients Taking Anticoagulants or Antiplatelet Drugs, 2nd edition",
+  "org": "Scottish Dental Clinical Effectiveness Programme (SDCEP)",
+  "citation": "SDCEP. Management of Dental Patients Taking Anticoagulants or Antiplatelet Drugs. 2nd ed. Dundee: SDCEP; 2022.",
+  "url": "https://www.sdcep.org.uk/media/ypnl2cpz/sdcep-management-of-dental-patients-taking-anticoagulants-or-antiplatelet-drugs-2nd-edition.pdf",
+  "kind": "pdf",
+  "date": "2022-03"
+ },
+ "sdcep-adp-peh": {
+  "title": "Management of Acute Dental Problems: post-extraction haemorrhage",
+  "org": "Scottish Dental Clinical Effectiveness Programme (SDCEP)",
+  "citation": "SDCEP. Management of Acute Dental Problems (MADP), Post-extraction haemorrhage (web guidance).",
+  "url": "https://www.acutedentalproblems.sdcep.org.uk/guidance/management-of-oral-conditions/common-oral-conditions/post-extraction-haemorrhage/",
+  "kind": "html",
+  "date": "2013"
+ },
+ "sinus-root-displacement": {
+  "title": "Accidental dental displacement into the maxillary sinus during extraction maneuvers: a case series",
+  "org": "Med Oral Patol Oral Cir Bucal",
+  "citation": "Toledano-Serrabona J, Cascos-Romero J, Gay-Escoda C. Med Oral Patol Oral Cir Bucal 2021;26(1):e102-7",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7806358/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7806358/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "lingual-flap-review-2021": {
+  "title": "Lingual flap protection during third molar surgery: a literature review",
+  "org": "European Journal of Dentistry",
+  "citation": "Petroni G, Passaretti A, Zaccheo F, et al. Eur J Dent 2021;15(4):776-781",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8630958/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8630958/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "nerve-trauma-menorca-2013": {
+  "title": "Peripheral nerve trauma: mechanisms of injury and recovery",
+  "org": "Hand Clinics (NIH author manuscript)",
+  "citation": "Menorca RMG, Fussell TS, Elfar JC. Hand Clin 2013;29(3):317-30",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408553/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4408553/fullTextXML",
+  "kind": "xml",
+  "date": "2013"
+ },
+ "hypoesthesia-ianb-2012": {
+  "title": "Hypoesthesia after IAN block anesthesia with lidocaine: management of mild to moderate nerve injury",
+  "org": "Restorative Dentistry & Endodontics",
+  "citation": "Moon S, Lee SJ, Kim E, Lee CY. Restor Dent Endod 2012;37(4):232-5",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3568644/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3568644/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "dso-prevention-sr-2017": {
+  "title": "Efficacy of different methods used for dry socket prevention and risk factor analysis: a systematic review",
+  "org": "Med Oral Patol Oral Cir Bucal",
+  "citation": "Taberner-Vallverdú M, Camps-Font O, Gay-Escoda C, Sánchez-Garcés MA. Med Oral Patol Oral Cir Bucal 2017;22(6):e750-8",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5813994/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5813994/fullTextXML",
+  "kind": "xml",
+  "date": "2017-11-01"
+ },
+ "biology-odi-complications-2022": {
+  "title": "Complications of Severe Odontogenic Infections: A Review",
+  "org": "Biology (Basel)",
+  "citation": "Biology (Basel). 2022;11(12):1784. PMC9775288",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9775288/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9775288/fullTextXML",
+  "kind": "xml",
+  "date": "2022-12-08"
+ },
+ "jtumed-odi-50yr-2023": {
+  "title": "Evolution of the treatment of severe odontogenic infections over 50 years: A comprehensive review",
+  "org": "J Taibah Univ Med Sci",
+  "citation": "J Taibah Univ Med Sci. 2023. PMC9926117",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9926117/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9926117/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "hn-ahns-biopsy-2026": {
+  "title": "Biopsy for Suspicious Oral Lesions: A Review From the American Head and Neck Society-Cancer Prevention Service",
+  "org": "Head Neck (AHNS)",
+  "citation": "Head Neck. 2026. PMC12891757",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12891757/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12891757/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "jds-biopsy-2024": {
+  "title": "Oral soft tissue biopsy surgery: Current principles and key tissue stabilization techniques",
+  "org": "J Dent Sci",
+  "citation": "J Dent Sci. 2024. PMC10829751",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10829751/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10829751/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "ada-opmd-2017": {
+  "title": "Evidence-based clinical practice guideline for the evaluation of potentially malignant disorders in the oral cavity: A report of the American Dental Association (abstract)",
+  "org": "ADA (JADA), via PubMed",
+  "citation": "Lingen MW et al. J Am Dent Assoc. 2017;148(10):712-727. PMID 28958308",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28958308/",
+  "kind": "xml",
+  "date": "2017-10",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28958308%20AND%20SRC:MED&resultType=core&format=xml"
+ },
+ "jada-cytology-2026": {
+  "title": "Living evidence-informed guideline on the early detection of oral squamous cell carcinoma and potentially malignant disorders: Cytology adjuncts to determine the need for biopsy, Version 2026 1.0 (abstract)",
+  "org": "ADA (JADA), via PubMed",
+  "citation": "J Am Dent Assoc. 2026. doi:10.1016/j.adaj.2025.12.017. PMID 41781073",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/41781073/",
+  "kind": "xml",
+  "date": "2026-03-01",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41781073%20AND%20SRC:MED&resultType=core&format=xml"
+ },
+ "jada-vitalstain-2026": {
+  "title": "Living evidence-informed guideline on the early detection of oral squamous cell carcinoma and potentially malignant disorders: Vital staining adjuncts to determine the need for biopsy, Version 2026 1.0 (abstract)",
+  "org": "ADA (JADA), via PubMed",
+  "citation": "J Am Dent Assoc. 2026. doi:10.1016/j.adaj.2026.01.014. PMID 41941357",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/41941357/",
+  "kind": "xml",
+  "date": "2026-04-06",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41941357%20AND%20SRC:MED&resultType=core&format=xml"
+ },
+ "jada-lightbased-2026": {
+  "title": "Living evidence-informed guideline on the early detection of oral squamous cell carcinoma and potentially malignant disorders: Light-based adjuncts to determine the need for biopsy, Version 2026 1.0 (abstract)",
+  "org": "ADA (JADA), via PubMed",
+  "citation": "J Am Dent Assoc. 2026. doi:10.1016/j.adaj.2026.04.010. PMID 42227938",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/42227938/",
+  "kind": "xml",
+  "date": "2026-06-02",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42227938%20AND%20SRC:MED&resultType=core&format=xml"
+ },
+ "sdcep-dental-abscess": {
+  "title": "Drug Prescribing for Dentistry: Dental abscess",
+  "org": "SDCEP (Scottish Dental Clinical Effectiveness Programme), NHS Scotland",
+  "citation": "SDCEP Drug Prescribing for Dentistry, 3rd ed. (2016, updated), web edition: Bacterial infections, Dental abscess",
+  "url": "https://www.sdcepdentalprescribing.nhs.scot/guidance/bacterial-infections/dental-abscess/",
+  "kind": "html",
+  "date": "2021"
+ },
+ "rcs-fds-amp-2020": {
+  "title": "Antimicrobial Prescribing in Dentistry: Good Practice Guidelines, 3rd edition",
+  "org": "Faculty of General Dental Practice (UK) and Faculty of Dental Surgery, Royal College of Surgeons of England",
+  "citation": "FGDP(UK)/FDS RCS Eng. Antimicrobial Prescribing in Dentistry, 3rd ed. 2020",
+  "url": "https://www.rcseng.ac.uk/-/media/files/rcs/fds/publications/fds-amp-2020.pdf",
+  "kind": "pdf",
+  "date": "2020"
+ },
+ "ijd-biopsy-request-2024": {
+  "title": "A Retrospective Analysis of Concordance Between Clinical and Histopathologic Diagnoses and Completeness of Oral Biopsy Request Forms",
+  "org": "Int J Dent",
+  "citation": "Int J Dent. 2024. PMC11466534",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11466534/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11466534/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "jlo-uk-hn-pathology-2016": {
+  "title": "Pathological aspects of the assessment of head and neck cancers: United Kingdom National Multidisciplinary Guidelines",
+  "org": "J Laryngol Otol (UK national multidisciplinary guidelines)",
+  "citation": "Helliwell T, Woolgar J. J Laryngol Otol. 2016;130(S2):S59-S65. PMC4873923",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4873923/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4873923/fullTextXML",
+  "kind": "xml",
+  "date": "2016-05"
+ },
+ "nice-ng12": {
+  "title": "Suspected cancer: recognition and referral (NG12), recommendations organised by site of cancer: head and neck cancers",
+  "org": "NICE",
+  "citation": "NICE guideline NG12, 2015, last updated 2025",
+  "url": "https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer",
+  "kind": "html",
+  "date": "2025"
+ },
+ "omfs-clin-17": {
+  "title": "Preprosthetic Surgery",
+  "org": "Association of Oral and Maxillofacial Surgeons of India (Springer open-access textbook)",
+  "citation": "John B. In: Bonanthaya K, Panneerselvam E, Manuel S, Kumar VV, Rai A, eds. Oral and Maxillofacial Surgery for the Clinician. Singapore: Springer; 2021 (open access). Chapter 17.",
+  "url": "https://link.springer.com/content/pdf/10.1007/978-981-15-1346-6_17.pdf",
+  "kind": "pdf",
+  "date": "2021"
+ },
+ "omfs-clin-48": {
+  "title": "Primary Assessment and Care in Maxillofacial Trauma",
+  "org": "Association of Oral and Maxillofacial Surgeons of India (Springer open-access textbook)",
+  "citation": "Saigal S, Khan MM. In: Bonanthaya K, Panneerselvam E, Manuel S, Kumar VV, Rai A, eds. Oral and Maxillofacial Surgery for the Clinician. Singapore: Springer; 2021 (open access). Chapter 48.",
+  "url": "https://link.springer.com/content/pdf/10.1007/978-981-15-1346-6_48.pdf",
+  "kind": "pdf",
+  "date": "2021"
+ },
+ "omfs-clin-52": {
+  "title": "Fractures of the Mandible",
+  "org": "Association of Oral and Maxillofacial Surgeons of India (Springer open-access textbook)",
+  "citation": "Rai A. In: Bonanthaya K, Panneerselvam E, Manuel S, Kumar VV, Rai A, eds. Oral and Maxillofacial Surgery for the Clinician. Singapore: Springer; 2021 (open access). Chapter 52.",
+  "url": "https://link.springer.com/content/pdf/10.1007/978-981-15-1346-6_52.pdf",
+  "kind": "pdf",
+  "date": "2021"
+ },
+ "omfs-clin-55": {
+  "title": "Maxillary Fractures",
+  "org": "Association of Oral and Maxillofacial Surgeons of India (Springer open-access textbook)",
+  "citation": "Jacob OA, Prathap A. In: Bonanthaya K, Panneerselvam E, Manuel S, Kumar VV, Rai A, eds. Oral and Maxillofacial Surgery for the Clinician. Singapore: Springer; 2021 (open access). Chapter 55.",
+  "url": "https://link.springer.com/content/pdf/10.1007/978-981-15-1346-6_55.pdf",
+  "kind": "pdf",
+  "date": "2021"
+ },
+ "omfs-clin-56": {
+  "title": "Fractures of the Zygomaticomaxillary Complex",
+  "org": "Association of Oral and Maxillofacial Surgeons of India (Springer open-access textbook)",
+  "citation": "Panneerselvam E, Ravi P, Sasikala B. In: Bonanthaya K, Panneerselvam E, Manuel S, Kumar VV, Rai A, eds. Oral and Maxillofacial Surgery for the Clinician. Singapore: Springer; 2021 (open access). Chapter 56.",
+  "url": "https://link.springer.com/content/pdf/10.1007/978-981-15-1346-6_56.pdf",
+  "kind": "pdf",
+  "date": "2021"
+ },
+ "omfs-clin-57": {
+  "title": "Orbital Fractures",
+  "org": "Association of Oral and Maxillofacial Surgeons of India (Springer open-access textbook)",
+  "citation": "Parameswaran A, Marimuthu M, Panwar S, Hammer B. In: Bonanthaya K, Panneerselvam E, Manuel S, Kumar VV, Rai A, eds. Oral and Maxillofacial Surgery for the Clinician. Singapore: Springer; 2021 (open access). Chapter 57.",
+  "url": "https://link.springer.com/content/pdf/10.1007/978-981-15-1346-6_57.pdf",
+  "kind": "pdf",
+  "date": "2021"
+ },
+ "aapd-frenulum": {
+  "title": "Policy on Management of the Frenulum in Pediatric Patients",
+  "org": "American Academy of Pediatric Dentistry",
+  "citation": "American Academy of Pediatric Dentistry. Policy on management of the frenulum in pediatric patients (revised 2022). The Reference Manual of Pediatric Dentistry. Chicago, Ill.: AAPD; 2026:85-90.",
+  "url": "https://www.aapd.org/globalassets/media/policies_guidelines/p_mgmt_frenulum26.pdf",
+  "kind": "pdf",
+  "date": "2022"
+ },
+ "avila-arp-2014": {
+  "title": "Effect of Alveolar Ridge Preservation after Tooth Extraction: A Systematic Review and Meta-analysis",
+  "org": "Journal of Dental Research (IADR/AADR)",
+  "citation": "Avila-Ortiz G, Elangovan S, Kramer KWO, Blanchette D, Dawson DV. J Dent Res. 2014;93(10):950-958.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4293706/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4293706/fullTextXML",
+  "kind": "xml",
+  "date": "2014-10"
+ },
+ "feng-arp-2023": {
+  "title": "Efficacy of autogenous particulated dentin graft for alveolar ridge preservation: A systematic review and meta-analysis of randomized controlled trials",
+  "org": "Medicine (Baltimore)",
+  "citation": "Feng Y, Zhao R, Li J, Yuan Z, Xu X, Gong J. Medicine (Baltimore). 2023;102(48):e36391.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10695520/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10695520/fullTextXML",
+  "kind": "xml",
+  "date": "2023-12"
+ },
+ "pamj-epulis-2022": {
+  "title": "Prosthetic and surgical management of a sizeable epulis fissuratum: a case report",
+  "org": "Pan African Medical Journal",
+  "citation": "Pan Afr Med J. 2022;41:49. doi:10.11604/pamj.2022.41.49.31339",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8917454/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8917454/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "oruc-mandible-2016": {
+  "title": "Analysis of Fractured Mandible Over Two Decades",
+  "org": "Journal of Craniofacial Surgery",
+  "citation": "Oruç M, Işik VM, Kankaya Y, et al. J Craniofac Surg. 2016. doi:10.1097/SCS.0000000000002737",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5023768/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5023768/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ },
+ "gomez-facial-fx-2020": {
+  "title": "Facial fractures: classification and highlights for a useful report",
+  "org": "Insights into Imaging (ESR)",
+  "citation": "Gómez Roselló E, Quiles Granado AM, Artajona Garcia M, et al. Insights Imaging. 2020;11. doi:10.1186/s13244-020-00847-w",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082488/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7082488/fullTextXML",
+  "kind": "xml",
+  "date": "2020-03"
+ },
+ "panesar-mandible-2021": {
+  "title": "Mandibular Fractures: Diagnosis and Management",
+  "org": "Seminars in Plastic Surgery (Thieme)",
+  "citation": "Panesar K, Susarla SM. Semin Plast Surg. 2021;35(4):238-249. doi:10.1055/s-0041-1735818",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604616/",
+  "kind": "html",
+  "date": "2021-10"
+ },
+ "pickrell-mandible-2017": {
+  "title": "Mandible Fractures",
+  "org": "Seminars in Plastic Surgery (Thieme)",
+  "citation": "Pickrell BB, Serebrakian AT, Maricevich RS. Semin Plast Surg. 2017;31(2):100-107. doi:10.1055/s-0037-1601374",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5423793/",
+  "kind": "html",
+  "date": "2017-05"
  }
 }
