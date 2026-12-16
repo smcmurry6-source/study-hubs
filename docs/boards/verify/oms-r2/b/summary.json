@@ -1,0 +1,413 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The shared box already lists jaw examination results (step, sublingual ecchymosis, lip numbness, 25 mm opening), which sits oddly with a stem asking which assessment step comes first.",
+          "suggestion": "Frame the box as triage observations or add 'reported by the front desk / on first look' so the findings do not imply the secondary survey is already done."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0119",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box states 'Tenderness in front of the right ear', the only localized sign away from the anterior fracture, so B can be picked by matching the tender spot to an option without knowing the ring/contralateral-condyle pattern the item is meant to test.",
+          "suggestion": "Replace the explicit right preauricular tenderness with a finding that needs interpretation, e.g. 'on opening the mandible deviates to the right; premature contact on the right molars', and keep the 25 mm opening."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line A implies an angle fracture is excluded because retromolar ecchymosis is absent; absence of that sign does not rule out an angle fracture, and the parasymphysis plus contralateral angle is also a recognized pairing.",
+          "suggestion": "Say the absence of retromolar ecchymosis and the preauricular/deviation findings make the angle less likely, not excluded."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The MFX-5 Fig. 12 quote is cut off before naming the contralateral condyle, so the verbatim quotes do not show the body-plus-contralateral-condyle pairing that the key relies on.",
+          "suggestion": "Extend the quote to include the contralateral condyle wording."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'where every kind of imaging is available' signals that the office-style options are wrong; acceptable since it removes the CT-availability ambiguity.",
+          "suggestion": "Optional: say 'in a hospital emergency department' only."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B uses the absolute 'requires it' while the key is hedged ('may help'), a minor test-wise cue.",
+          "suggestion": "Reword B as 'Extract it at reduction to remove a source of contamination in the line'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (skin Staphylococcus) and B (Candida) are weak; C and D are mirror images, so it is effectively a two-option item.",
+          "suggestion": "Consider replacing B with a more plausible bacterial distractor, e.g. 'Mostly anaerobes from the start, with few aerobes in early infection'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Anchoring an INBDE item to SDCEP (Scottish) guidance is unusual, and the key's '911' is not SDCEP's wording (999); the answer is the same under US standards (ADA 2019 sends airway risk to the ED).",
+          "suggestion": "Drop 'According to SDCEP guidance' or name both SDCEP and the ADA 2019 guideline."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box names the brand 'Zometa®' alongside zoledronic acid; style calls for generic names.",
+          "suggestion": "Use 'zoledronic acid 4 mg IV every 4 weeks' alone."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Root retention of a maxillary molar whose caries extends below the bone crest is technically demanding; the box asserts the canals are treatable, which carries the item.",
+          "suggestion": "Optionally add 'caries can be removed to sound tooth structure' to the box."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that does not place an implant, and 'while her current IV therapy continues' implies implants become acceptable once it stops, which AAOMS does not state.",
+          "suggestion": "Reword B as 'Avoid implants, as she is receiving IV antiresorptive therapy for cancer'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0143",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem hinges on recalling a named meta-analysis (Avila-Ortiz). The INBDE does not test author names, and the concept (grafting limits ridge loss but does not prevent it) stands without the citation.",
+          "suggestion": "Reword the stem as 'Compared with extraction alone, how does grafting the socket at extraction affect the ridge?' and keep Avila-Ortiz in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0140",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0133",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options B (age 25, free of pathology) and D (complete bony impaction, no pathology or symptoms) both reduce to 'a pathology-free tooth', so one rule removes both. That leaves a two-way choice between A and C, and the why lines for B and D give the same reason.",
+          "suggestion": "Replace B with a distractor from the same NICE paragraph, for example 'A single mild first episode of pericoronitis', which NICE says is not an indication unless particularly severe. It tests exactly the 'second episode' nuance the key relies on."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item tests a UK guideline (NICE TA1, 2000) on a US board. The stem names it, so the key is right, but the AAOMS position differs (it allows removal of teeth at high risk of disease), and students may carry the NICE rule over as US practice.",
+          "suggestion": "Add one sentence to the explanation saying the AAOMS position in the US also allows removal of teeth at high risk of future disease."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Options B and C are mirror images (surface cells only vs. below the epithelium), a pairing that hints the answer is one of the two.",
+          "suggestion": "Optionally replace C with another plausible misconception, for example 'It is less sensitive than visual examination alone for detecting cancer'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0123",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, B and D all claim to remove the whole patch (punch 'removing the whole patch', excisional, wide excision), so C is the only option that does not. A test-wise student can pick it as the odd one out. Option A is also implausible: a 5 mm punch cannot remove a 2.5 x 1.5 cm patch, which the option text itself makes obvious.",
+          "suggestion": "Replace A with a timing distractor the box makes plausible but wrong, for example 'Re-examine in 2 weeks before deciding whether to biopsy'. The denture was already adjusted 6 weeks ago with no change, so the 2-week rule has already been met. Keep B and D as the excision distractors."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not say where the incisional sample is taken from (the most suspicious area: the red or ulcerated part and its firm base), a practical point students are tested on.",
+          "suggestion": "Add a clause: sample the most suspicious area, such as the red component and the edge of the ulcer, including its firm base."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0137",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The item has only 3 options (A to C), but the format requires single best answer with 4. Seddon has only three classes, so this stem cannot take a fourth option without being reframed.",
+          "suggestion": "Reframe the item to allow 4 options. For example: 'A patient has complete, unchanged lip anesthesia 3 months after third molar surgery; which injury is most likely, and least likely to recover without repair?', with options neurapraxia, axonotmesis with intact endoneurium (Sunderland II), Sunderland III, and neurotmesis. Alternatively, ask which Sunderland grade corresponds to Seddon's neurotmesis (I, II, IV, V). Avoid using Sunderland IV as a distractor for 'needs surgery', because it often needs repair too."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged cc CC18 (infection and complications); the item is pure classification recall at cognitive level 1. The tag is acceptable, but the difficulty of 1 matches recall only.",
+          "suggestion": "Keep the tags if the item is reframed clinically; otherwise leave them as they are."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0135",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem names a source ('Following Khandelwal 2017'). Board items don't ask for author names, and the threshold (under 2 mm, no infection, heals by itself) is the teachable point.",
+          "suggestion": "Reword the stem as 'What is the best management of the communication at the tooth 3 socket?' and cite Khandelwal in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option B and the explanation leave out the usual sinus precautions (no nose blowing, sneezing with the mouth open, no straws or rinsing) that go with letting a small OAC heal. Leaving them out could read as 'do nothing'.",
+          "suggestion": "Add 'with sinus precautions' to the explanation, and optionally to option B."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0142",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only B contains the reassuring qualifiers 'small' and 'causing no symptoms', and only B mentions a dentate patient, which makes the exception easy to spot. That is acceptable at difficulty 1.",
+          "suggestion": "Optionally make B less obviously benign, for example 'A large mandibular torus in a dentate patient with no symptoms or functional problems'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited fact supports why A, C and D are wrong (not between the premolars, sound bone lateral to the defect, avoid foramina), but no source places the incision between teeth 26 and 27. The key rests on standard teaching, not on the record.",
+          "suggestion": "Add a source or condition stating that the anterior release for a mandibular premolar flap goes at the mesial line angle of the canine, or note that it is standard teaching."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Between teeth 26 and 27' could be read as cutting through the papilla. Releasing incisions are usually placed at a line angle, not through the papilla or over a root eminence.",
+          "suggestion": "Reword B as 'At the mesial line angle of tooth 27 (the canine)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
