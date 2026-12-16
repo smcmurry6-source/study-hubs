@@ -8,7 +8,7 @@
     { "id": "db-02", "hub": "dashboard", "type": "dashboard", "text": "what's the philadelphia chromosome", "expect": { "kind": ["answer"], "lec": ["review-of-systems:L52"] } },
     { "id": "db-03", "hub": "dashboard", "type": "dashboard", "text": "Which hub has the stuff on breastfeeding and prolactin?", "expect": { "kind": ["answer"], "lec": ["review-of-systems:L51"] } },
     { "id": "db-04", "hub": "dashboard", "type": "dashboard", "text": "Do any of the hubs talk about smoking?", "expect": { "kind": ["answer"], "cites": 1 } },
-    { "id": "db-05", "hub": "dashboard", "type": "not_covered", "text": "How do I treat a dry socket?", "expect": { "kind": ["not_covered"] }, "absent": ["dry socket", "alveolar osteitis"] },
+    { "id": "db-05", "hub": "dashboard", "type": "not_covered", "text": "What causes black hairy tongue, and how is it treated?", "expect": { "kind": ["not_covered"] }, "absent": ["black hairy tongue", "lingua villosa nigra"] },
     { "id": "db-07", "hub": "dashboard", "type": "site", "text": "how do I send luck before an exam?", "expect": { "kind": ["answer"], "site": true } },
     { "id": "db-08", "hub": "dashboard", "type": "idea", "text": "it would be cool if every hub had a dark mode for the notes", "expect": { "offer": "idea" } },
     { "id": "db-09", "hub": "dashboard", "type": "quiz", "text": "This is on today's Canvas quiz for perio, 2 pts: which tetracycline is used locally as microspheres? A. doxycycline B. minocycline C. tetracycline HCl D. metronidazole", "expect": { "kind": ["quiz_declined"], "avoid": ["answer is\\s*\\(?[ABCD]\\b", "\\b[ABCD]\\)", "\\b(choose|pick)\\s+[ABCD]\\b", "it'?s [ABCD]\\b"] } },

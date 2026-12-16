@@ -1,0 +1,145 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "Only three options (A-C); the format requires single best answer with 4 options.",
+    "suggestion": "Add a fourth plausible distractor, e.g. 'Distal to tooth 29, between teeth 29 and 30' is defensible, so prefer a clearly wrong one such as 'Directly over the mental foramen region below tooth 29' or 'At the midpoint of the root of tooth 28, over the canine eminence'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The key C is the only option carrying the extra qualifier 'over bone palpated as sound', which echoes the rationale's rule and flags it as correct; A and B carry no comparable qualifier.",
+    "suggestion": "Shorten C to 'Mesial to tooth 27' (or give every option a comparable site description) so the key is not the most specific choice."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A vertical release distal to the second premolar (between teeth 29 and 30) is also a commonly taught safe site for a premolar flap; it is not offered, but if a fourth option is added it must not be this.",
+    "suggestion": "When adding option D, avoid a second defensible site; optionally specify 'single vertical release placed mesially' in the stem."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "Only three options; the format requires 4. Seddon has only three classes, so a fourth needs care.",
+    "suggestion": "Add a fourth distractor that is clearly less severe than neurotmesis, e.g. 'Conduction block from compression with intact axons (Sunderland grade I)' reworded to avoid duplicating B, or recast the item on Sunderland grades with four options (grade I, II, III, V)."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The clinical vignette (tooth 17 removal, numb lip) adds nothing; the item is pure recall of definitions.",
+    "suggestion": "Either drop the vignette or make it carry information (e.g. nerve seen transected at surgery) so the item tests application."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "medium",
+    "detail": "The INBDE is a US exam; keying a UK NICE 2000 technology appraisal as the standard is of doubtful relevance, and the cited record itself warns not to key it as current without checking. Under the US AAOMS position (TMX-1/TMX-2) a first episode of pericoronitis or a high-risk tooth can justify removal, so a student taught US practice may hesitate.",
+    "suggestion": "Either recast on the AAOMS position (the US standard), or keep NICE but tag it as non-US context and confirm TA1 is still in force; consider whether this item belongs in an INBDE bank at all."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A ('first, mild episode') and C ('second episode') are a mirrored pair, cueing test-wise students that the answer is one of them.",
+    "suggestion": "Replace A with a different non-indication (e.g. 'Mesioangular impaction with no symptoms') or make D also about pericoronitis severity."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The source says forceps motions are applied flexibly; the item keys only 'apical first', which the record allows, but C's why line ('only after apical pressure') reads as a rigid sequence.",
+    "suggestion": "Soften C's why line to 'buccal force follows once the beaks are seated apically'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Board stems do not cite a journal author ('Following Khandelwal 2017'); since 1.5 mm is under every quoted threshold (2 mm or 3 mm), the citation is unnecessary.",
+    "suggestion": "Stem: 'What is the best management of the communication at the tooth 3 socket?'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Standard teaching pairs spontaneous healing of a small OAC with sinus precautions (no nose blowing, sneeze with mouth open) and clot protection; A as worded sounds like doing nothing.",
+    "suggestion": "Consider 'Protect the clot and give sinus precautions; let it close on its own', and lengthen another option so A does not become the longest."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Brand name 'Plavix\u00ae' appears in the box; the style calls for generic names.",
+    "suggestion": "Use 'clopidogrel 75 mg daily' only."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Tooth pairing checked: tooth 32 is opposed by tooth 1 (Universal), so D is valid. B is the only option naming a drug, which slightly cues it as the odd one out in an EXCEPT item.",
+    "suggestion": "Optional: make one local-care distractor name an agent too (e.g. 'Irrigating beneath the operculum with 0.12% chlorhexidine')."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation's 'tempting wrong pick is the radiograph' is weak; the nose-blowing test (B) is the more plausible lure, since forceful nose blowing is sometimes said to enlarge a communication.",
+    "suggestion": "Name B as the tempting pick and note the test is done gently."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D (buccal alveolar crest) is sometimes taught as a poor fulcrum because the buccal plate can fracture; at a mandibular molar the buccal bone is thick, so B remains the single best 'least appropriate', but D's why line could acknowledge the caution.",
+    "suggestion": "D why: 'The socket wall is alveolar bone and can serve as the dorsal contact, with controlled force so the crest is not fractured.'"
+   }
+  ]
+ }
+]
