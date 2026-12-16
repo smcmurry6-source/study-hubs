@@ -253,6 +253,9 @@ function build(opt) {
     hy: false, itemStyle: 'inbde', likelyTopics: [],
     exams: [{ id: 'inbde', label: 'INBDE' }], examNote: config.EXAM_NOTE,
     groups: (config.GROUPS || []).map(g => pick(g, ['id', 'title', 'code'])),
+    // Ask Timmy reads one unit's notes first, not its group's (Sam, 2026-12-16: OHM's nine units passed the 95,000-token
+    // prompt cap in tools/timmy/test.mjs once pros was taught); he still falls back to the whole content
+    timmyParts: 'lecture',
     lectures, cases, srs: config.SRS, plan: config.BUDGET,
     mock: { blueprint, limit: nMock * ((config.MOCK || {}).standaloneSec || 63),
       blocks: { standalone: { sec: (config.MOCK || {}).standaloneSec }, cases: { sec: (config.MOCK || {}).caseSec } } },

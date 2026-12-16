@@ -123,3 +123,9 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   drafts: code checks first, fresh-context checkers that never saw the drafting (two passes on high-risk items, stage 4b on
   every changed item), and Sam's 10-item spot check. A checker from another model family than the drafter is welcome
   (`PLAN_V2.md` item 1). How a non-Claude agent does each step: `ANY_AGENT.md`.
+
+## 2026-12-16
+
+- **Ask Timmy reads one unit first on boards** (Sam: "Your recommendation is good", on #658, after the INBDE's Oral Health
+  Management group of nine units reached about 103k tokens of first-read prompt, over the 95k cap below Haiku's 100k price
+  step): `core.json`'s `timmyParts: "lecture"`; he still falls back to the whole content. `vault/reference/ask-timmy.md`.
