@@ -9,7 +9,7 @@
    "3": 23
   },
   "negatives": {
-   "count": 8,
+   "count": 9,
    "concepts": [
     "pdi-complete-edentulism",
     "auxiliary-features-limits",
@@ -18,16 +18,17 @@
     "surveying-and-guide-planes",
     "osseointegration-success-criteria",
     "casting-alloy-classification",
-    "metal-ceramic-bond"
+    "metal-ceramic-bond",
+    "denture-occlusal-scheme"
    ]
   },
   "notes": [
    "Level 3 is 23 of 84 (27%) and level 1 is 8 of 84 (10%), so the unit stays at or above 20% level 3 if up to five level-3 items are dropped later (18 of 79, 23%). A concept's siblings count all its items, case uses included; its cog is for its standalone items (for a concept used only in cases, the cog most of its case rows carry), a case row's cog for that item. Level 3 sits in 13 case items (c-pros-0001 item 3; 0002 items 3 and 5; 0003 items 2 and 4; 0004 items 3, 4 and 5; 0005 item 1; 0006 item 2; 0007 item 2; 0008 item 2; 0009 item 3) and 10 standalones (shortened-dental-arch x2, excursive-guidance-schemes x2, denture-occlusal-scheme, auxiliary-features-limits, biologic-width-and-crown-lengthening, ceramic-cementation, resin-bonded-cantilever, implant-placement-timing). Level 1 is pdi-complete-edentulism, antes-law, provisional-materials, retention-stability-support, osseointegration-success-criteria, casting-alloy-classification (standalones) and c-pros-0002 item 1, c-pros-0003 item 1.",
-   "Negatives: 8 of 84 (10%), all standalones on concepts with one item, each with fmt; none in a case. pdi-complete-edentulism (EXCEPT): the four PDI criteria (mandibular bone height, maxillomandibular relationship, maxillary ridge morphology, mandibular muscle attachments), the EXCEPTION maxillary bone height (PDX-5 says it isn't used). auxiliary-features-limits (LEAST): for a preparation converging 20 degrees or more, adding grooves or boxes is LEAST likely to raise retention (TPR-7); the other options (re-preparing to reduce convergence, gaining height) must each be supported by TPR-4 to TPR-6 or TPR-16. provisional-materials (EXCEPT): the PRV-1 functions, the EXCEPTION a role PRV-1 does not give it, worded so it cannot be read as protecting the tooth (for example, serving as the definitive restoration). pontic-design (LEAST hygienic): the full ridge lap (FXP-3: unhygienic, may damage the ridge). surveying-and-guide-planes (EXCEPT): guide-plane functions per RPD-16, the EXCEPTION vertical support (a rest's job, RPD-10). osseointegration-success-criteria (EXCEPT): Albrektsson's four criteria, named (IMP-3), the EXCEPTION a probing-depth limit, which is not among them; never key the first-year allowance as a criterion. casting-alloy-classification (NOT): silver is NOT a noble metal in the ADA scheme (ALY-1; options gold, palladium, platinum, silver; no weight-versus-atomic percent). metal-ceramic-bond (EXCEPT): oxide-layer chemical bond, mechanical retention, van der Waals forces and a slightly higher alloy CTE are the parts of ALY-4; the EXCEPTION an oxide layer made as thick as possible (ALY-4: a too-thick oxide is weak). No double negatives; EXCEPT/NOT/LEAST in capitals.",
+   "Nine negatives include eight standalones and the final decision in case 9 on Pound’s cusp angles (NOT, OCC-14). pdi-complete-edentulism (EXCEPT): the four PDI criteria (mandibular bone height, maxillomandibular relationship, maxillary ridge morphology, mandibular muscle attachments), the EXCEPTION maxillary bone height (PDX-5 says it isn't used). auxiliary-features-limits (LEAST) compares molar height and height-to-diameter ratios at the same convergence (TPR-6). Keep the ratios away from the boundary of 0.40. provisional-materials (EXCEPT): the PRV-1 functions, the EXCEPTION a role PRV-1 does not give it, worded so it cannot be read as protecting the tooth (for example, serving as the definitive restoration). pontic-design (LEAST hygienic): the full ridge lap (FXP-3: unhygienic, may damage the ridge). surveying-and-guide-planes (EXCEPT): guide-plane functions per RPD-16, the EXCEPTION vertical support (a rest's job, RPD-10). osseointegration-success-criteria (EXCEPT): Albrektsson's four criteria, named (IMP-3), the EXCEPTION a probing-depth limit, which is not among them; never key the first-year allowance as a criterion. casting-alloy-classification (NOT): silver is NOT a noble metal in the ADA scheme (ALY-1; options gold, palladium, platinum, silver; no weight-versus-atomic percent). metal-ceramic-bond (EXCEPT): oxide-layer chemical bond, mechanical retention, van der Waals forces and a slightly higher alloy CTE are the parts of ALY-4; the EXCEPTION an oxide layer made as thick as possible (ALY-4: a too-thick oxide is weak). No double negatives; EXCEPT/NOT/LEAST in capitals.",
    "Partial records cited, and only within their conditions: RPD-15 (c-pros-0003 item 4: the lingual bar needs 'about 8 mm'; the key is the lingual plate for her measured 6 mm; never the 3-4 mm plus 4-5 mm breakdown); CDN-20 (c-pros-0008 item 4: daily soaking and brushing with a nonabrasive cleanser outside the mouth, no bleach or powdered household cleansers, never hot water, stored wet; never 'annual recall' or annual ultrasonic cleaning, never a 2016 update); CDN-13 (in vertical-dimension's refs only for a why-line: overclosure gives reduced tooth display and an aged look; never key angular cheilitis to reduced vertical dimension). Partial records NOT cited and how a writer may touch them in a why-line: RPD-2 (Applegate's rules exist and concern modification spaces; no specific rule or rule number is keyed anywhere: every Kennedy item's arch is built so no Applegate rule changes the class: no missing third molar used as an abutment, no extraction pending, no modification-space counting of more than one space); RPD-19 (no undercut depth keyed; 0.01 inch only as 'about 0.25 mm' for cast Co-Cr, never 0.02 or 0.03 inch; c-pros-0003's box gives 0.25 mm as data only); OCC-6 (no cusp-height or groove-direction rules from the determinants); OCC-19 (implant-protected occlusion not covered; never infraocclusion or light-contact rules); FXP-6 (lithium disilicate FPDs only to the second premolar; never connector areas of 12 or 16 mm2); PRV-4 (no advantages of the indirect technique keyed); CDN-3 (relief areas: never key incisive papilla relief); IMP-5 (no 'restoration-driven' or 'top-down' wording keyed, no deviation figures as limits); IMP-11 (no recovery percentages or removal protocols keyed); IMP-25 (passive fit: no gap threshold, no named complication).",
    "Verified records with limits that items must respect: PDX-2 (never key whether Class II spans are one arch or both); PDX-8, PDX-9 (name the study or review; the 3/58/93% figures only with their setting); PDX-10 (watch the ratio's direction: crown:root 2:3 ideal, 1:1 minimum); PDX-12 (Ante's law is an observation: never key 'violates Ante's law, so contraindicated'); PDX-16, FXP-9 to FXP-12, IMP-26 (survival numbers only with the review and year named); TPR-2 (key 'full crowns remove much more than partial coverage', never a percentage); TPR-4, TPR-5 (any convergence number names its source: 6 degrees as the theoretical optimum, Goodacre 10-20 degrees); TPR-8, TPR-9 (name 'manufacturer' or 'BDJ review' with a zirconia number; reduction-by-material keys the ranking, monolithic zirconia least); TPR-15 (no single ferrule height keyed as clinically proven; c-pros-0005 asks how to gain one, not its height); TPR-16 (forced eruption keyed only where an ostectomy would take bone from neighbors and the root is long enough); OCC-4 (no percentage, no slide size); OCC-10, OCC-13 (balance is a goal only for complete dentures); OCC-15, OCC-16 (lingualized keyed as well supported or recommended; never balanced occlusion as required for stability, never lingualized as proven superior); OCC-20 (BULL on a normally related dentition; nothing on TMD); FXP-7 (connector height matters more than width; never the cube law); FXP-10 (name the 2021 review; the cantilever resin-bonded FDP keyed for a missing maxillary lateral incisor); IMR-2, IMR-3 (key the ranking and 'PVS can be poured later or repoured', never a decimal or an hour limit beyond 'about 24 hours' for polyether); IMR-5 (key the latex sulfur mechanism; never 'every hemostatic always prevents setting'); IMR-10, IMR-11 (no concentrations or doses keyed); PCR-2 (gutta-percha as the 3-5 mm range; no rival millimeter inside it); PCR-7 (residual cement is an association; 'screw retention avoids it' only via IMP-20's comparison); RPD-5 (indirect retainer keyed as 'on the opposite side of the fulcrum line from the base', never 'as far as possible' or a named tooth as the rule); RPD-8, RPD-9 (no 6 mm I-bar limit, no mesial-rest rule keyed); RPD-11 (no single millimeter figure); RPD-13 (rigidity ranking is FEA; no horseshoe or complete-palate indications keyed); CDN-9, CDN-10 (rest distance 2-4 mm and closest speaking space 1-2 mm are a distractor pair; keep them apart); CDN-11 (no millimeters from the sounds); CDN-15 (about 8-10 mm); CDN-19 (5 years is one red flag, not an automatic rule); CDN-22 (no prevalence); CDN-23 (no specific soak); IMP-3 (Albrektsson named; less than 0.2 mm a year after the first year); IMP-6, IMP-7 (Tarnow named; 1.5 mm and 3 mm as minimums; no percentages at 6 or 7 mm); IMP-9 (2 mm is a rule of thumb: c-pros-0004 item 3 asks 'the longest implant that keeps the usual safety distance'); IMP-10 (about 4 mm; never rely on a panoramic image for the loop); IMP-12 (sinus-augmentation uses a residual bone height of 1-3 mm or 7-9 mm, never 4-6 mm, where the cutoffs moved); IMP-15 (ITI named; buccal plate lost: augment and place later, types 3 or 4); IMP-17 (diabetes never keyed as a proven failure risk); IMP-27 (the bar is splinted; Locator corrects about 40 degrees); ALY-1 (the ADA 2003 classes; no weight or atomic percent); LAB-7 (never a blue card as the single best answer; no color temperature); LAB-9 (McLean and von Fraunhofer's 120 µm as the widely cited limit, not a consensus).",
-   "Name the body or source in the stem as the records' stem_names say: ACP for CDN-19, CDN-20; ADA for ALY-1 to ALY-3, RPD-24; FDA for CDN-21 (and LAB-4); McGill and York for CDN-27; Albrektsson for IMP-3; Tarnow for IMP-6, IMP-7; ITI for IMP-15 (and IMP-16, IMP-26); ACP and AAOMR for IMP-4; Academy of Osseointegration for IMP-12; Pjetursson, Sailer or 'systematic review' for PDX-16; Kern or Pjetursson for FXP-9; '2021 review' for FXP-10; McLean for LAB-9; Goodacre or Tiu for TPR-5; Weed for TPR-4's 6-16 degrees; 'manufacturer' or 'BDJ review' for TPR-8; Florida for LAB-3; 'shortened dental arch' for PDX-8; Lekholm and Zarb for IMP-14 and Cochrane for IMP-16 if used.",
-   "Siblings: shortened-dental-arch: one patient missing only molars who asks whether they must be replaced (key leave the shortened arch, PDX-7), one on extending an SDA with a free-end saddle RPD (no clear functional gain, PDX-8). centric-relation-vs-mip: one CR as a condylar (jaw) relationship independent of tooth contact, one a CR-MIP discrepancy as a normal finding. excursive-guidance-schemes: one a nonworking-side contact on a patient with fixed restorations (an interference), one the same contact on complete dentures (desired, balanced articulation). retention-resistance-convergence: one retention versus resistance form (TPR-1), one convergence (taper per wall doubled; more convergence, less retention). reduction-by-material: one the material needing the least occlusal reduction (monolithic zirconia), one the metal-ceramic anterior labial reduction and shoulder (TPR-10). elastomeric-impression-materials: one the material that can be poured late or repoured (PVS), one the most hydrophilic and stiff after setting (polyether); latex inhibition in c-pros-0006. post-and-core: all three in c-pros-0005 (purpose, fiber post, gutta-percha left). kennedy-classification: two standalones on arches with a clear class and no modification space (one a Class III bounded space, one a Class IV area crossing the midline) plus c-pros-0003's Class I. rests-and-clasps: one the reciprocal arm's job (stays above the height of contour, counteracts the retentive arm), one the rest seat's floor angle under 90 degrees directing force along the long axis. major-connector-choice: the standalone a maxillary connector (the palatal strap at least 8 mm wide, the anteroposterior strap most rigid in FEA), the case the mandibular lingual plate. distal-extension-design: both in c-pros-0003. denture-stomatitis, vertical-dimension, denture-adhesive-and-replacement, denture-impression-areas, denture-delivery-and-reline: each concept's rows are in its cases (vertical-dimension across c-pros-0001 and 0002). denture-phonetics: the standalone a post-insertion lisp from a thick anterior palatal base (CDN-18), the case the 'f' sounding like 'v'. biologic-width-and-crown-lengthening: the standalone a planned margin 1 mm from the crest (crown lengthening to restore about 3 mm), the case forced eruption. ceramic-cementation: the standalone the cement for a lithium disilicate onlay or veneer (resin cement; RMGI avoided under fragile ceramics), the case the HF and silane treatment. denture-occlusal-scheme: the standalone balanced versus lingualized for conventional dentures (OCC-15), the case the implant overdenture with bruxism. implant-spacing-papilla: one the minimum implant-to-implant distance (3 mm), one Tarnow's 5 mm contact-to-crest rule. nerve-safety-margins, cement-vs-screw-retention, implant-overdenture, peri-implantitis: case rows only. The 13 hy concepts are the ones the drill should repeat.",
+   "Name the body or source in the stem as the records' stem_names say: ACP for CDN-19, CDN-20; ADA for ALY-1 to ALY-3, RPD-24; FDA for CDN-21 (and LAB-4); York for the minimum offer in CDN-27; Albrektsson for IMP-3; Tarnow for IMP-6, IMP-7; ITI for IMP-15 (and IMP-16, IMP-26); ACP and AAOMR for IMP-4; Academy of Osseointegration for IMP-12; Pjetursson, Sailer or 'systematic review' for PDX-16; Kern or Pjetursson for FXP-9; '2021 review' for FXP-10; McLean for LAB-9; Goodacre or Tiu for TPR-5; Weed for TPR-4's 6-16 degrees; 'manufacturer' or 'BDJ review' for TPR-8; Florida for LAB-3; 'shortened dental arch' for PDX-8; Lekholm and Zarb for IMP-14 and Cochrane for IMP-16 if used.",
+   "Siblings: shortened-dental-arch: one patient missing only molars who asks whether they must be replaced (key leave the shortened arch, PDX-7), one on extending an SDA with a free-end saddle RPD (no clear functional gain, PDX-8). centric-relation-vs-mip: one CR as a condylar (jaw) relationship independent of tooth contact, one a CR-MIP discrepancy as a normal finding. excursive-guidance-schemes: one a nonworking-side contact on a patient with fixed restorations (an interference), one the same contact on complete dentures (desired, balanced articulation). retention-resistance-convergence: one retention versus resistance form (TPR-1), one convergence (taper per wall doubled; more convergence, less retention). reduction-by-material: one the material needing the least occlusal reduction (monolithic zirconia), one the metal-ceramic anterior labial reduction and shoulder (TPR-10). elastomeric-impression-materials: one the material that can be poured late or repoured (PVS), one the most hydrophilic and stiff after setting (polyether); latex inhibition in c-pros-0006. post-and-core: all three in c-pros-0005 (purpose, fiber post, gutta-percha left). kennedy-classification: two standalones on arches with a clear class and no modification space (one a Class III bounded space, one a Class IV area crossing the midline) plus c-pros-0003's Class I. rests-and-clasps: one the reciprocal arm's job (stays above the height of contour, counteracts the retentive arm), one the rest seat's floor angle under 90 degrees directing force along the long axis. major-connector-choice: the standalone a maxillary connector (the palatal strap at least 8 mm wide, the anteroposterior strap most rigid in FEA), the case the mandibular lingual plate. distal-extension-design: both in c-pros-0003. denture-stomatitis, vertical-dimension, denture-adhesive-and-replacement, denture-impression-areas, denture-delivery-and-reline: each concept's rows are in its cases (vertical-dimension across c-pros-0001 and 0002). denture-phonetics: the standalone a post-insertion lisp from a thick anterior palatal base (CDN-18), the case the 'f' sounding like 'v'. biologic-width-and-crown-lengthening: the standalone a planned margin 1 mm from the crest (crown lengthening to restore about 3 mm), the case forced eruption. ceramic-cementation: the standalone the cement for a lithium disilicate onlay or veneer (resin cement; RMGI avoided under fragile ceramics), the case the HF and silane treatment. denture-occlusal-scheme: the standalone balanced versus lingualized for conventional dentures (OCC-15), the case a check of prescribed lingualized occlusion at try-in. implant-spacing-papilla: one the minimum implant-to-implant distance (3 mm), one Tarnow's 5 mm contact-to-crest rule. nerve-safety-margins, cement-vs-screw-retention, implant-overdenture, peri-implantitis: case rows only. The 13 hy concepts are the ones the drill should repeat.",
    "Overlaps: oper owns ceramic classes, surface treatment and cement chemistry (IND-1 to IND-16); pros asks the choice for a prosthesis (PCR-5) and cites IND-8, IND-9, IND-13, IND-14 for it. perio owns peri-implant diagnosis and treatment (PI-1 to PI-10); c-pros-0007 cites them inside an implant-complication case and asks the prosthetic contributor (PCR-7). endo owns EN-116 (posts do not reinforce); c-pros-0005 cites it with PCR-1. medcx owns MRONJ and ORN (MR-*, ORN-*); no pros item asks them (c-pros-0009's patient takes no antiresorptive). Vasoconstrictor limits belong to medcx and anes; c-pros-0006 keys only that epinephrine cord is avoided (IMR-11), never a dose.",
    "Fact gaps (INBDE topics no record carries, so no item keys them): Applegate's individual rules (RPD-2 partial; only that the rules exist); the causes of each complete-denture complaint beyond CDN-5 (posterior seal), CDN-12 (excess vertical dimension), CDN-18 (speech) and CDN-22, CDN-24 (stomatitis, epulis): no source for sore spots by location, cheek biting, a denture that drops when the patient opens or a tipping mandibular denture; the try-in order for a fixed prosthesis (contacts, margins, occlusion, esthetics) and explicit remake criteria (LAB-9's conditions); immediate-denture first-24-hours wear; incisive papilla relief (CDN-3); angular cheilitis with overclosure (CDN-13); RPD clasp undercut pairs by alloy (RPD-19); lithium disilicate connector areas (FXP-6) and the deflection cube law (FXP-7); posterior metal-ceramic and cast gold reduction depths (TPR-10) and lithium disilicate axial depth (TPR-9); implant-protected occlusion specifics (OCC-19); the determinants' effect on cusp height (OCC-6); Posselt's figure in millimeters (OCC-5); restoration-driven planning wording (IMP-5); nerve-injury protocols (IMP-11); passive-fit thresholds (IMP-25); cantilever FPD survival or maximum pontics (PDX-14); 10-year implant figures (IMP-26); annual recall for denture wearers (CDN-20); classic maxillary major-connector indications (RPD-13).",
    "Not covered by an item (writers may cite them in why-lines within their conditions): PDX-6, PDX-14, PDX-15, PDX-17, LAB-4, LAB-8, OCC-5, OCC-6, OCC-7, OCC-8, OCC-18, OCC-19, OCC-21, OCC-22, OCC-23, OCC-24, OCC-25, OCC-26, FXP-1, FXP-6, FXP-11, FXP-12, IMR-6, IMR-7, IMR-8, IMR-13, PRV-4, PCR-6, ALY-3, RPD-2, RPD-19, RPD-20, RPD-22, RPD-23, CDN-3, CDN-6, CDN-16, CDN-24, IMP-2, IMP-5, IMP-11, IMP-14, IMP-16, IMP-19, IMP-22, IMP-23, IMP-24, IMP-25. The largest dropped clusters are articulators and records (OCC-21 to OCC-24: a facebow, Hanau's formula, the Christensen phenomenon), digital and alginate impressions (IMR-6, IMR-8, IMR-13), loading protocols (IMP-16) and implant components (IMP-22 to IMP-24); a later revision could swap one of the 2-sibling concepts for one of them.",
@@ -1235,13 +1236,13 @@
    "units": [
     "pros"
    ],
-   "outline": "A 56-year-old man on metoprolol with uncontrolled blood pressure today, whose 11-year-old metal-ceramic crown on tooth 12 has an open distal margin and recurrent caries; the crown is remade. Items: how the open margin led to the findings (key a marginal gap beyond the commonly cited 120 µm lets cement dissolve and plaque collect, causing recurrent caries: LAB-9; no key on a threshold as consensus); the medicament for gingival displacement (key an aluminum chloride cord: epinephrine cord is avoided with hypertension and a beta-blocker, IMR-11, and ferric sulfate stains tissue before an esthetic try-in, IMR-10); with the item 3 stem bringing in latex gloves, why the PVS wash stayed unset against the preparation (key sulfur compounds from latex inhibit the PVS catalyst: IMR-5; no key that hemostatics always prevent setting); the shade dimension chosen first (key value: LAB-6); and, when the lab calls about a blank material field, whose responsibility the material choice is (key the dentist's, written on the signed prescription: LAB-2, LAB-1; no state law keyed). The box gives the margin, the caries, the drugs and the blood pressure but never a gap figure, a medicament, a glove material or a shade order.",
+   "outline": "A 56-year-old man needs a replacement crown on tooth 12. Use the open distal margin, the patient’s medications and his concerns about visible staining. The third decision separates a new latex contact from earlier cord placement. The last two cover shade matching and responsibility for the laboratory order.",
    "box": {
     "patient": "Male, 56 years old",
     "cc": "\"Food catches around my crown and it hurts with cold drinks.\" (4 months)",
     "hx": [
      "Hypertension; gastroesophageal reflux disease",
-     "Metoprolol (Lopressor®) 50 mg twice daily; amlodipine 5 mg daily; omeprazole 20 mg daily",
+     "Metoprolol 50 mg twice daily; amlodipine 5 mg daily; omeprazole 20 mg daily",
      "Metal-ceramic crown on tooth 12 placed 11 years ago; cleanings twice a year",
      "No known drug allergies",
      "Accountant; nonsmoker; two cups of coffee a day"
@@ -1262,36 +1263,40 @@
       "LAB-9"
      ],
      "cog": 2,
-     "stem": "Asks how the open distal margin led to the current findings (key: a marginal gap beyond about 120 µm lets cement dissolve and plaque collect, causing recurrent caries)."
+     "stem": "The distal gap on tooth 12 exceeds McLean's widely cited limit for crown margins. What most likely explains the findings there?"
     },
     {
      "phase": "tx",
      "concept": "gingival-displacement",
      "refs": [
+      "IMR-10",
       "IMR-11",
-      "IMR-10"
+      "IMR-9"
      ],
      "cog": 3,
-     "stem": "Asks the medicament for the displacement cord before the final impression (key: aluminum chloride, not epinephrine with his blood pressure and beta-blocker, nor staining ferric sulfate)."
+     "stem": "After preparation of tooth 12, the distal sulcus oozes slightly. His smile exposes the distal gingiva, and he wants to avoid visible staining at tomorrow's meeting. Which retraction cord is best for the final impression?"
     },
     {
      "phase": "tx",
      "concept": "elastomeric-impression-materials",
      "refs": [
-      "IMR-5"
+      "IMR-5",
+      "IMR-1",
+      "IMR-3"
      ],
      "cog": 2,
-     "stem": "The stem says the cord was placed with latex gloves and the PVS wash stayed unset against the preparation; asks the cause (key: sulfur compounds from latex inhibit the PVS catalyst)."
+     "stem": "After cord removal, the dentist thoroughly rinses away the hemostatic agent from tooth 12 and the sulcus. A latex glove then touches the buccal wall. The polyvinyl siloxane wash sets on all other surfaces but stays sticky there. Which mechanism best explains the defect?"
     },
     {
      "phase": "tx",
      "concept": "shade-selection",
      "refs": [
       "LAB-6",
-      "LAB-7"
+      "LAB-7",
+      "LAB-5"
      ],
      "cog": 2,
-     "stem": "Asks which dimension of color is selected first when matching the new crown to tooth 11 (key: value)."
+     "stem": "Using the Munsell shade-matching sequence described by Sikri, which color dimension should be matched first to tooth 11 for the new crown?"
     },
     {
      "phase": "prof",
@@ -1301,7 +1306,7 @@
       "LAB-1"
      ],
      "cog": 2,
-     "stem": "The laboratory calls because the prescription left the ceramic blank; asks who is responsible for choosing the material (key: the dentist, in the signed prescription)."
+     "stem": "The laboratory calls because the order for the crown on tooth 12 lists the shade but omits the ceramic material. According to the American College of Prosthodontists, who is responsible for selecting the material?"
     }
    ]
   },
@@ -1438,7 +1443,7 @@
    "units": [
     "pros"
    ],
-   "outline": "A 79-year-old edentulous woman whose mandibular denture floats on a severely resorbed ridge and who grinds at night. Items: the treatment the McGill and York statements put first for the edentulous mandible (key an overdenture on two implants: CDN-27, named in the stem); how far anterior to the mental foramen the planned implant should stay (key about 4 mm, because of the anterior loop: IMP-10); with the item 3 stem giving 25 degrees of divergence between the implants, the attachment (key a Locator-type stud attachment, which corrects up to about 40 degrees: IMP-27; ball attachments need roughly parallel implants, and a bar is not indicated in her V-shaped ridge); and the occlusal scheme for the new dentures given her grinding (key lingualized occlusion: OCC-16, keyed as recommended, not proven superior; OCC-14). The box gives her ridge form, bone height, foramen position and the grinding but never an implant number, a margin, an attachment or a scheme.",
+   "outline": "A 79-year-old woman plans a mandibular overdenture on two implants. Interpret the York consensus, assess the panoramic finding, select an attachment for divergent implants in a tapered arch and check a prescribed occlusal scheme. The patient’s grinding does not establish that any scheme is superior.",
    "box": {
     "patient": "Female, 79 years old",
     "cc": "\"My lower denture floats around and I can't chew meat.\" (2 years)",
@@ -1452,8 +1457,9 @@
     "findings": [
      "BP 134/78 mm Hg",
      "Mandibular ridge severely resorbed posteriorly; anterior mandibular arch V-shaped (tapered); mental foramina near the crest in the premolar region",
-     "CBCT: 18 mm of bone height between the foramina; no anterior loop seen on the panoramic radiograph",
-     "Mandibular denture adequately extended but lifts when she opens wide; maxillary denture retentive and stable"
+     "Panoramic radiograph: about 18 mm of bone height between the foramina; no anterior loop seen",
+     "Mandibular denture adequately extended but lifts when she opens wide; maxillary denture retentive and stable",
+     "Plan agreed: a mandibular overdenture on two implants placed between the mental foramina, with a new maxillary complete denture made to oppose it"
     ]
    },
    "items": [
@@ -1464,16 +1470,17 @@
       "CDN-27"
      ],
      "cog": 2,
-     "stem": "Asks the treatment the McGill and York consensus statements put first for her edentulous mandible (key: an overdenture on two implants)."
+     "stem": "How does the York consensus classify her planned lower prosthesis for adults with an edentulous mandible?"
     },
     {
      "phase": "plan",
      "concept": "nerve-safety-margins",
      "refs": [
-      "IMP-10"
+      "IMP-10",
+      "IMP-9"
      ],
      "cog": 2,
-     "stem": "Asks how far anterior to the mental foramen the planned implant should stay (key: about 4 mm, because of the anterior loop)."
+     "stem": "According to the 2010 review by Juodzbalys and colleagues, how should her panoramic finding affect the planned margin anterior to the mental foramen?"
     },
     {
      "phase": "tx",
@@ -1482,17 +1489,17 @@
       "IMP-27"
      ],
      "cog": 3,
-     "stem": "The stem gives 25 degrees of divergence between the two implants; asks the attachment (key: a Locator-type stud attachment, which corrects up to about 40 degrees)."
+     "stem": "Her implants diverge by 25 degrees in total. Which attachment and rationale for her overdenture best agree with the 2021 review by Mirchandani and colleagues?"
     },
     {
      "phase": "tx",
      "concept": "denture-occlusal-scheme",
      "refs": [
-      "OCC-16",
       "OCC-14"
      ],
      "cog": 2,
-     "stem": "Asks the occlusal scheme for the new overdenture and maxillary denture given her nighttime grinding (key: lingualized occlusion)."
+     "stem": "The dentist selects lingualized occlusion with Pound’s cusp angles for her new dentures. Which finding at the wax try-in does NOT fit that prescription?",
+     "fmt": "not"
     }
    ]
   }
