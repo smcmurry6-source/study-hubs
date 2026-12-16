@@ -3,6 +3,15 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-16 · T-21 Part B, operative dentistry follow-up.** Five new questions (0185–0189) bring U9 to
+84 checked, with 50 standalone and 34 across eight cases. Cognitive levels are 8/54/22 with ten negatives.
+Two readers reviewed both complete cases and three standalones in `verify/oper-r5`. All five new questions
+passed. They flagged the risk history in 0101, fluoride units in 0104 and the veneer comparison in 0130.
+The next round also tightened the statistical interpretation in 0187. Two fresh readers passed ten of 12
+in `verify/oper-r6`. Round 7 clarified the overall trend for liners and compared masking against the immediate
+posttreatment appearance. Both questions passed two fresh reads in `verify/oper-r7`. The original five retired IDs remain retired. The case histories and question wording
+in `items.js` take precedence over the planning sketches. See `NEXT.md` for the remaining source checks.
+
 **2026-12-15 · T-21 Part B, pediatric dentistry.** U12 now has 60 checked questions covering 45 concepts.
 Six cases account for 24 decisions, with 36 standalone questions. Cognitive levels are 6/34/20, including eight
 negative stems across the standalone set. Round 1 passed 41 of 60, with two independent reads on all 34 high-risk

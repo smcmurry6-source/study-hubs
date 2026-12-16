@@ -3,6 +3,7 @@
 // (docs/boards/verify/oper-r1 on). Every key traces to the fact ids in `refs`. 79 of the 84 drafted items passed: 64 in
 // stage 4, the rest after up to three fix rounds (verify/oper-r2 to oper-r4); five were dropped and their ids retired
 // (0102, 0127, 0157, 0164, 0182: verify/oper-r3 and oper-r4).
+// Five new items (0185–0189) complete the blueprint. See verify/oper-r5 onward.
 const ADDED = '2026-12-12';
 const CHECKED_ON = "2026-12-13";
 const R1x1 = {"on":"2026-12-13","by":"claude checker x1, stage 4 (verify/oper-r1; not high-risk)","round":1};
@@ -10,6 +11,9 @@ const R1x2 = {"on":"2026-12-13","by":"claude checker x2, stage 4 (verify/oper-r1
 const R2 = {"on":"2026-12-13","by":"claude checker x2, stage 4b (verify/oper-r2)","round":2};
 const R3 = {"on":"2026-12-13","by":"claude checker x2, stage 4b (verify/oper-r3)","round":3};
 const R4 = {"on":"2026-12-13","by":"claude checker x2, stage 4b (verify/oper-r4)","round":4};
+
+const R6 = { on: "2026-12-16", by: "verify", round: 6 };
+const R7 = { on: "2026-12-16", by: "verify", round: 7 };
 
 const BASE = {
   lec: 'oper', type: 'mcq',
@@ -22,7 +26,7 @@ const items = [
     id: "b-oper-0101",
     case: "c-oper-0001",
     phase: "dx",
-    checked: null,
+    checked: R6,
     stem: "Using the ADA caries risk assessment form for patients over 6, which caries-risk category fits her?",
     choices: ["Low risk","Moderate risk","High risk","Unassignable without a culture"],
     answer: 2,
@@ -41,7 +45,7 @@ const items = [
 
   { ...BASE,
     added: "2026-12-16",
-    checked: null,
+    checked: R6,
     id: "b-oper-0185",
     case: "c-oper-0001",
     phase: "dx",
@@ -85,7 +89,7 @@ const items = [
     id: "b-oper-0104",
     case: "c-oper-0001",
     phase: "prev",
-    checked: null,
+    checked: R6,
     stem: "According to the ADA 2018 guideline on nonrestorative treatments, which regimen is prioritized for arresting root caries lesions in an adult like her?",
     choices: ["5% sodium fluoride varnish every 3 to 6 months","1.1% NaF toothpaste or gel (5,000 ppm fluoride ion) daily","38% silver diamine fluoride solution once a year","1% chlorhexidine and 1% thymol varnish every 3 to 6 months"],
     answer: 1,
@@ -552,7 +556,7 @@ const items = [
 
   { ...BASE,
     added: "2026-12-16",
-    checked: null,
+    checked: R6,
     id: "b-oper-0186",
     case: "c-oper-0007",
     phase: "prev",
@@ -569,7 +573,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "nonrestorative-by-surface",
-    sec: "oper-prevention" },
+    sec: "oper-prevention",
+    hy: "The ADA 2018 nonrestorative choice depends on the lesion's surface: sealants on noncavitated occlusal lesions, 5% NaF varnish first on approximal ones, 5,000 ppm fluoride toothpaste on root surfaces." },
 
   { ...BASE,
     id: "b-oper-0128",
@@ -615,7 +620,7 @@ const items = [
     id: "b-oper-0130",
     case: "c-oper-0007",
     phase: "tx",
-    checked: null,
+    checked: R6,
     stem: "His plaque control has improved and his gingivitis has resolved. He wants to mask the white marks on teeth 7 to 10 without drilling or covering the teeth with restorations. Which treatment did a 2022 systematic review favor for this goal?",
     choices: ["Resin infiltration","Enamel microabrasion","In-office vital bleaching","Direct composite veneers"],
     answer: 0,
@@ -1151,21 +1156,21 @@ const items = [
 
   { ...BASE,
     added: "2026-12-16",
-    checked: null,
+    checked: R7,
     id: "b-oper-0187",
     phase: "tx",
     pbox: {"patient":"Male, 46 years old","cc":"\"Food has been catching in a back tooth for a month.\"","hx":["Wears a night guard"],"findings":["Tooth 19 responds normally to cold","A thin layer of dentin covers the pulp after removal of deep caries","Tooth 18 has an intact crown"]},
-    stem: "In trials of vital permanent teeth with deep caries reviewed in 2025, which outcomes showed a statistically significant increase when clinicians omitted the cavity liner?",
+    stem: "According to a 2025 systematic review, which outcomes generally showed a statistically significant increase when clinicians omitted a cavity liner in teeth like tooth 19?",
     choices: ["Both postoperative sensitivity and restoration failure","Restoration failure alone","Neither sensitivity nor restoration failure","Postoperative sensitivity alone"],
     answer: 2,
     fixed: false,
-    ex: "Tooth 19 fits the trial population because it is vital and has a deep lesion with dentin still covering the pulp. The thin dentin might suggest an increase in postoperative sensitivity alone. The trials detected no statistically significant increase in either sensitivity or restoration failure without a liner.",
-    why: ["Depth alone may suggest a benefit on both measures, but neither outcome increased significantly without a liner.","A protective layer might seem to improve longevity, but restorations placed without liners had no significant increase in failures.","Correct. The trials detected no significant difference in either sensitivity or restoration failure between the two groups.","This assumes a liner prevents sensitivity even if it does little for longevity. The trials found no significant reduction in sensitivity."],
-    cue: "Deep but unexposed pulp? Check both sensitivity and failure rates.",
+    ex: "Tooth 19 is vital, with dentin still covering the pulp after treatment of deep caries. That thin layer might suggest a rise in postoperative sensitivity alone, but the trials generally found no significant increase in either sensitivity or restoration failure without a liner. The review described the pattern across individual trials without pooling their results. These findings do not establish equivalence.",
+    why: ["Depth alone can suggest a benefit on both measures, but the trials generally found no significant increase in either outcome without a liner.","A liner might seem to improve longevity, but the trials generally found no significant rise in restoration failures when clinicians omitted it.","Correct. The usual finding across trials was no significant increase in either outcome when clinicians omitted a liner.","Thin dentin may raise concerns about sensitivity, but a significant increase in sensitivity without a liner was not the general pattern."],
+    cue: "For deep caries without exposure, trials generally found no significant rise in sensitivity or failures without a liner.",
     refs: ["PRP-7"],
     cc: "CC30",
     fk: "FK3",
-    cog: 3,
+    cog: 2,
     diff: 2,
     concept: "liners-deep-caries",
     sec: "oper-prep" },
@@ -1289,7 +1294,7 @@ const items = [
 
   { ...BASE,
     added: "2026-12-16",
-    checked: null,
+    checked: R6,
     id: "b-oper-0188",
     phase: "prof",
     fmt: "least",
@@ -1641,17 +1646,17 @@ const items = [
 
   { ...BASE,
     added: "2026-12-16",
-    checked: null,
+    checked: R7,
     id: "b-oper-0189",
     phase: "tx",
     pbox: {"patient":"Female, 20 years old","cc":"\"I've noticed white marks on my front teeth for two years.\"","hx":["Wears a removable retainer"],"findings":["Similar noncavitated facial white spots on teeth 8 and 9","Tooth 8 treated with a paste of silicon carbide and hydrochloric acid","Tooth 9 etched and infiltrated with resin","Both spots improve immediately"]},
-    stem: "Which appearance at 12 months best fits the findings of a 2022 systematic review?",
-    choices: ["Tooth 8 stays improved and tooth 9 shows recurrence","Tooth 8 stays improved and tooth 9 stays improved","Tooth 8 shows recurrence and tooth 9 shows recurrence","Tooth 8 shows recurrence and tooth 9 stays improved"],
+    stem: "Compared with the immediate result, which pattern of masking at 12 months best fits the 2022 systematic review?",
+    choices: ["Masking remains stable on tooth 8 and decreases on tooth 9","Masking remains stable on both teeth","Masking decreases on both teeth","Masking decreases on tooth 8 and remains stable on tooth 9"],
     answer: 3,
     fixed: false,
-    ex: "The acid and abrasive on tooth 8 identify enamel microabrasion, which removes superficial enamel. On tooth 9, resin fills pores and reduces the optical contrast with adjacent enamel. Stable improvement on both teeth seems plausible given the early results, but the review found that masking tended to fade after microabrasion and remained stable at 12 months after infiltration.",
-    why: ["This reverses the reported pattern. The spot treated by microabrasion on tooth 8 is more likely to become visible again.","Similar initial improvement can be misleading. The review found a tendency for white spots to recur after microabrasion.","Expecting both spots to return overlooks the sustained masking seen at 12 months with resin infiltration on tooth 9.","Correct. The review found a tendency toward recurrence after microabrasion on tooth 8 and lasting improvement at one year with infiltration on tooth 9."],
-    cue: "An abrasive removes surface enamel. Resin fills pores for longer-lasting masking.",
+    ex: "The acid and silicon carbide on tooth 8 identify microabrasion, which removes superficial enamel. Resin infiltration on tooth 9 fills pores and reduces the contrast with surrounding enamel. Although both spots improved at first, the review found that masking tended to decrease after microabrasion and remained stable at 12 months after infiltration.",
+    why: ["This reverses the pattern. Masking tended to fade after microabrasion on tooth 8, while infiltration on tooth 9 produced more stable results.","Early improvement in both spots can be misleading. Masking after microabrasion tended to decrease from its initial level.","Expecting both spots to become more visible overlooks the stable masking at 12 months reported for resin infiltration.","Correct. Relative to the immediate result, masking tended to decrease after microabrasion on tooth 8 and remained stable after infiltration on tooth 9."],
+    cue: "At one year, masking can fade after microabrasion and tends to hold after infiltration.",
     refs: ["EST-9","EST-10"],
     cc: "CC38",
     fk: "FK2",
@@ -1702,7 +1707,7 @@ const items = [
 const cases = [
   { id: "c-oper-0001", units: ["oper"],
     box: {"patient":"Female, 76 years old","cc":"\"I keep getting cavities at the gumline, and my dry mouth is severe.\" (2 years)","hx":["Overactive bladder; depression; hypertension; type 2 diabetes (last HbA1c 6.9%)","Oxybutynin 5 mg twice daily; amitriptyline 25 mg at bedtime; lisinopril 20 mg daily; metformin 500 mg twice daily","Records from another office 20 months ago show root caries restored on teeth 6 and 28 and a sound tooth 11. Brushes twice daily with an over-the-counter toothpaste and does not floss.","No known drug allergies","Widowed, lives alone. Drinks coffee with two teaspoons of sugar between meals 4 to 5 times a day. Nonsmoker."],"findings":["BP 138/84 mm Hg; pulse 76/min","Unstimulated whole saliva 0.08 mL/min over 10 minutes; mucosa dry, tongue lightly fissured","Generalized facial recession of 2 to 4 mm; probing depths 2 to 3 mm; no mobility","Tooth 27 facial root surface: plaque-covered, matte, soft lesion 3 mm wide; no restoration on tooth 27","Tooth 22 facial root surface: plaque-free, shiny, hard, dark brown lesion 2 mm wide","Tooth 11 distal root surface: cavitated lesion under the contact, food packed in it; tooth vital, no symptoms","Bitewing radiographs: no coronal carious lesions; generalized mild horizontal bone loss"]},
-    stim: [], items: ["b-oper-0101","b-oper-0185","b-oper-0103","b-oper-0104","b-oper-0105"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-oper-0101","b-oper-0185","b-oper-0103","b-oper-0104","b-oper-0105"], beats: {}, added: ADDED, checked: R6 },
 
   { id: "c-oper-0002", units: ["oper"],
     box: {"patient":"Male, 3 years old","cc":"Mother: \"His front teeth are turning brown and breaking, and he cries when he eats on the right side.\" (4 months)","hx":["No medical conditions; immunizations up to date","No medications","First dental visit 2 months ago at another office: examination attempted, child refused; no treatment","No known drug allergies; no known metal allergies","Attends day care; drinks apple juice from a sippy cup through the day and milk in a bottle at bedtime; parents decline treatment under general anesthesia"],"findings":["Weight 15 kg; afebrile","Knee-to-knee examination; cries but allows examination with cotton-roll isolation","Teeth E and F: cavitated facial and mesial lesions into dentin, soft, no pulp exposure","Teeth K and L: cavitated occlusal lesions into dentin, no pulp exposure","Tooth T: large cavitated occlusal-distal lesion; mother reports pain that wakes him at night twice last week, without any trigger","No swelling, fistula or mobility; gingiva normal"]},
@@ -1726,7 +1731,7 @@ const cases = [
 
   { id: "c-oper-0007", units: ["oper"],
     box: {"patient":"Male, 15 years old","cc":"\"My braces came off and now there are white marks on my front teeth.\" (2 months)","hx":["Attention-deficit/hyperactivity disorder","Methylphenidate extended-release 36 mg every morning","Orthodontic treatment completed 2 months ago; two occlusal restorations placed last year; brushes once a day","Allergic to amoxicillin (rash)","Plays high school soccer and drinks sports drinks at practice daily; snacks on chips and candy after school; lives with his mother, who had two cavities filled this year"],"findings":["Weight 58 kg; BP 116/72 mm Hg","Teeth 7, 8, 9 and 10: chalky, matte, rough white lesions on the facial surfaces outlining where brackets were, covered with plaque; no cavitation","Tooth 30: distinct white opacity in the occlusal fissures visible when wet; no cavitation","Tooth 14 distal: radiolucency in the outer half of enamel on the bitewing; no cavitation when the teeth are separated","Gingiva red and swollen along the facial margins of the anterior teeth"]},
-    stim: [], items: ["b-oper-0186","b-oper-0128","b-oper-0129","b-oper-0130"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-oper-0186","b-oper-0128","b-oper-0129","b-oper-0130"], beats: {}, added: ADDED, checked: R6 },
 
   { id: "c-oper-0008", units: ["oper"],
     box: {"patient":"Female, 47 years old","cc":"\"I want my front tooth to look better and my back tooth fixed properly.\" (6 months)","hx":["Hypothyroidism","Levothyroxine 75 micrograms daily","Clenches at night; wears an occlusal guard occasionally; tooth 9 has had an irregular, pitted facial surface since childhood; MOD amalgam on tooth 30 placed 12 years ago","No known drug allergies","Teacher; drinks two glasses of wine a week; nonsmoker"],"findings":["BP 122/76 mm Hg","Tooth 9: vital; enamel hypoplasia with pits on the facial surface; no caries","Tooth 30: lingual cusp fractured at the gingival third under the amalgam; tooth vital, no caries on radiograph","Wear facets on the canines and molars; masseters firm on palpation","Plan agreed today: lithium disilicate veneer for tooth 9 and monolithic zirconia crown for tooth 30, both cemented with resin cement; provisional restorations for 2 weeks"]},

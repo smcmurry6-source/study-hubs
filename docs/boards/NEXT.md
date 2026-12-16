@@ -216,17 +216,10 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
   law always written out (two stems put "ADA Code" next to "Americans with Disabilities Act", flagged low); no state-law
   number keyed.
 
-**For oper to reach its 84 (`BUILD_SPEC.md` 3.1),** from T-21 part B (2026-12-13: 79 checked items, 32 in 8 cases):
-- **Write again, new ids from `b-oper-0185`, the five dropped items** (blueprint concept: what failed; `verify/oper-r3/fixes.md`,
-  `oper-r4/fixes.md`): root-caries-susceptibility in c-oper-0001 (0102: don't say roots "decay more readily" in the stem,
-  and let at least two options put the root higher, with numbers that don't converge on the key), nonrestorative-by-surface
-  in c-oper-0007 (0127: the sealant key must not be the longest option or contain another option), liners-deep-caries
-  (0157: ask what the trials found, not what is "supported"; give more than one "no added step" option; say nothing about
-  bases, which PRP-7's review didn't study), resin-and-nickel-allergy (0164: one latex option only), and
-  white-spot-resin-infiltration (0182: microabrasion is classically best on superficial discoloration, so no option may say
-  otherwise, and the key must not be the only two-part comparison). The count check's SIBLINGS, QUOTA and CASE-ORDER lines
-  are short by exactly these.
-- **Cases now:** c-oper-0001 has 4 items, c-oper-0007 3.
+**Oper is complete at 84** (2026-12-16). The five replacements use 0185–0189. Cases 0001 and 0007
+have five and four questions respectively. Next free ID is `b-oper-0190`.
+- When updating sources, add excerpts for glutaraldehyde contact allergy in LX-1 (0188) and the adolescent
+  recall table in CAR-12 (0129). Both claims are in the records but the saved excerpts are incomplete.
 - **For Sam's spot check:** b-oper-0150 (the fluoride dose tiers rest on one 2017 review, NRT-15; a checker asked for a
   Whitford or AAPD source, and noted that milk is often given on the way to the hospital, which the key leaves out because
   NRT-15 doesn't say it); b-oper-0123 (c-oper-0006 is now a nursing mother, not a pregnant patient: the composite key rests
@@ -252,7 +245,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (2026-12-12, 2026-12-13: 79 of 84, five to write again, its open list above). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (2026-12-15: 80 of 84, four to write again, its open list above). **Peds Parts A and B done** (2026-12-15), all 60 checked. Remaining Part A choices are oms, anat, physio, micro and gpath. Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (2026-12-15: 80 of 84, four to write again, its open list above). **Peds Parts A and B done** (2026-12-15), all 60 checked. Remaining Part A choices are oms, anat, physio, micro and gpath. Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
