@@ -1,4 +1,4 @@
-# Boards hub: what the next session does (handoff, updated 2026-12-15)
+# Boards hub: what the next session does (handoff, updated 2026-12-16)
 
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
@@ -65,6 +65,20 @@ fetches `claude/boards-hub`, makes a `claude/boards-<slug>` branch and prints th
 prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
+
+**For oms part B (48 items, 24 in 7 cases, `BUILD_SPEC.md` 3.1),** from T-21 part A (2026-12-16; blueprint
+`src/boards/units/oms/blueprint.json`, its choices in `verify/oms-notes-draft/blueprint-notes.md`):
+- Ids from `b-oms-0101`, cases `c-oms-0001` to `0007`. Cog 4/32/12, 6 negatives, 40 concepts (8 `hy`).
+- c-oms-0002 keys azithromycin for a mechanical valve with a hives-type penicillin allergy: no cephalosporin option may look
+  right (IE-7), and no doxycycline option (IE-8 is `partial`, an alternative too). c-oms-0003 keeps tooth 3's roots on MR-6:
+  the box must give a restorable root, and no item stages the MRONJ (its stem would name item 1's key).
+- `partial`: DSO-6 (key irrigation, dressing and analgesia; never curettage either way), PPS-10, PPS-11, MFX-11, ODI-1,
+  BX-6, BX-8, PXB-3, NVI-5. UK sources (NICE TA1 and NG12, SDCEP, RCS) carry `stem_names`.
+- Fact gaps (no record, so nothing keyed): contraindications to extraction, the flap-base rule, maxillary third molar
+  difficulty, the inoculation/cellulitis/abscess table, the mylohyoid line tooth by tooth, canine and masticator spaces by
+  name, a US airway-referral list, formalin 10-20 times, the 2-week biopsy rule (only NICE's 3 weeks), MRONJ treatment
+  by stage, Le Fort and ZMC treatment, a flabby ridge, bone wax. Each writer's list: `verify/oms-notes-draft/n*-notes.md`
+  and `facts-f*-notes.md`.
 
 **Peds is complete at 60** (2026-12-15). Six cases of four, 36 standalones and eight negatives.
 The next free ID is `b-peds-0161`. See `verify/peds-r1` through `peds-r3` for the checks.
@@ -245,7 +259,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (2026-12-15: 80 of 84, four to write again, its open list above). **Peds Parts A and B done** (2026-12-15), all 60 checked. Remaining Part A choices are oms, anat, physio, micro and gpath. Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (2026-12-15: 80 of 84, four to write again, its open list above). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Part A done** (2026-12-16: notes, 107 facts, blueprint of 48; part B next, its open list above). Remaining Part A choices are anat, physio, micro and gpath. Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
