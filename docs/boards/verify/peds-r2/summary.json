@@ -1,0 +1,544 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "peds",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-peds-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0110",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation contrasts B with C but leaves the priority of B over A implicit. The line for A only states the recommendation for moderate lesions.",
+          "suggestion": "Say that for an advanced lesion treated directly, the ADA conditionally prioritizes selective removal over both nonselective and stepwise removal."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B is preferred for a direct filling, but the stem relies on 'direct restoration' to exclude A. A preformed metal crown can also be fitted chairside, and RST-4 explicitly gives sealing under an indicated preformed crown the same priority as selective removal for an advanced lesion. The tooth findings do not exclude that approach.",
+          "suggestion": "Specify an intracoronal filling for tooth K in the stem. That rules out the Hall crown interpretation of A and leaves B as the single preferred approach."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0112",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem refers to ‘the appliance’ although the case only documents loss of tooth T. R01 assesses drift risk and never establishes that a banded space maintainer was placed. Students must infer this intervention from A and C.",
+          "suggestion": "Start R04 with ‘A banded space maintainer was placed at the site of tooth T. At recall, which finding most strongly indicates that the appliance itself needs correction?’ Keep the placement in this item so it does not cue R01."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem refers to 'the appliance' without establishing that one was placed. The case box and R05 establish premature loss and risk of drift only. A and D assume a cemented band at the site.",
+          "suggestion": "Begin this stem with 'A banded space maintainer was subsequently cemented to preserve the space left by tooth T.' Keep the update local to R08 so it does not cue R05."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "BEH-13 summarizes the sensory demonstration supporting A, but the quoted technique passages cover tell and do and omit the show step being tested.",
+          "suggestion": "Include the AAPD passage on demonstrating the sensory aspects of the procedure in BEH-13 so the distinction between A and B can be verified directly."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "BEH-13's summary supports C, but the supplied quotations cover tell and do while omitting the definition of show, the specific step tested.",
+          "suggestion": "Include the AAPD passage on demonstrating the sensory aspects of the procedure in the BEH-13 excerpts."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0102",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0114",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0115",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B says to retest if spontaneous pain develops. That is compatible with scheduled testing in D, although the explanation interprets B as waiting for pain.",
+          "suggestion": "Change B to 'Defer retesting until spontaneous pain develops' to make the competing plan explicit."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D allows retesting if pain develops, which can also be appropriate between scheduled visits. Its rationale assumes testing is deferred until then.",
+          "suggestion": "Change D to “Defer retesting until spontaneous pain develops” to distinguish it from C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0128",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C calls the finding an enamel lesion. The box specifies only a new noncavitated lesion, which describes surface integrity and does not establish depth. In a question asking which entry is NOT supported, C introduces an avoidable second point of uncertainty.",
+          "suggestion": "Use 'New noncavitated caries lesion as a disease indicator' for C and specify a new noncavitated caries lesion on tooth 19 in the findings."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "CAR-7 states the threshold supporting D for both forms, but the quoted numerical cutoff is from Table 1 for ages 0–5. The only Table 2 excerpt in CAR-11 concerns attribution.",
+          "suggestion": "Include the between-meal sugar row from the AAPD form for ages 6 and older to document the cutoff directly for this 9-year-old."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "CAR-7 supports B in its summary, but the quoted frequency threshold comes from AAPD Table 1 for ages 0–5. The patient is 9, and the only quoted line from Table 2 is its attribution.",
+          "suggestion": "Include the sugar-frequency row from the AAPD form for ages 6 and older to document the cutoff for this patient."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0133",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C alone echoes 'partial' in the history with 'part of the crown.' The other options emphasize 'alone' twice and 'entire,' making word matching a strong cue.",
+          "suggestion": "Use parallel anatomical descriptions. For example, A could retain part of the root pulp near the apex, B all root pulp only, C all root pulp and part of the chamber pulp, and D all root and chamber pulp."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B specifies location but leaves extent open. Pulp confined to the apical third in A would also be 'within the root alone.' The rationale assumes B means all radicular pulp.",
+          "suggestion": "Specify 'Throughout the root canal only' in B so it describes the intended full pulpotomy endpoint."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "D, “Within the root alone,” includes B, “In the apical third of the root alone.” D’s rationale assumes preservation of the entire radicular pulp, but the option only specifies location. A also echoes “partial” with “part” while B and D both end in “alone.”",
+          "suggestion": "Use parallel descriptions of the tissue retained. For example, A “Deep coronal pulp and all radicular pulp,” B “Only the apical third of the radicular pulp,” C “All coronal and radicular pulp,” D “All radicular pulp and no coronal pulp.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0117",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0120",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0158",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0141",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0139",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0149",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Eruption of tooth 28 at age 8 is unusually early for a mandibular first premolar. The observed cusp still supports the intended question about D.",
+          "suggestion": "Use age 10 or 11 for a more typical eruption timeline."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0153",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D alone describes voluntary behavior. A, B and C all use conspicuous language about preventing movement or overcoming resistance, so the negative stem makes D stand out.",
+          "suggestion": "Keep the cooperation distinction but use parallel descriptions. For example, contrast a child resting on a bite block with a clinician maintaining jaw opening as the child closes."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0136",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D and its rationale assume there are no signs of pulpal disease in tooth A. Being asymptomatic addresses symptoms only. An advanced lesion can still approach the pulp through a thin band of dentin, and a painless primary molar can have furcation pathology. NRT-12 requires both absence of signs or symptoms and a lesion that does not encroach on the pulp.",
+          "suggestion": "State that tooth A is asymptomatic, clinical and radiographic evaluation shows no signs of pulpal disease, and the lesion is clearly separated from the pulp by sound dentin. Keep D."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0150",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0142",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation for B correctly rejects five minutes as excessive dry time, but the phrase “viability window” could leave students thinking that exceeding 60 minutes would by itself rule out replantation of a permanent incisor.",
+          "suggestion": "Clarify in B’s feedback that dry time predicts periodontal ligament prognosis and that even after prolonged dry time, replantation of a permanent tooth is generally indicated. Keep the primary-tooth distinction central."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation for D correctly identifies a periodontal ligament prognosis threshold, but someone could infer that exceeding 60 minutes would justify leaving an avulsed permanent tooth out.",
+          "suggestion": "Clarify that dry time predicts periodontal healing and that even after more than 60 minutes, replantation of a permanent tooth is generally indicated. B turns on the primary dentition."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0156",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "CAR-7 supports B in its summary, but the quoted frequency threshold comes from AAPD Table 1 for ages 0–5. The patient is 9, and the only quoted line from Table 2 is its attribution.",
+        "suggestion": "Include the sugar-frequency row from the AAPD form for ages 6 and older to document the cutoff for this patient."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D allows retesting if pain develops, which can also be appropriate between scheduled visits. Its rationale assumes testing is deferred until then.",
+        "suggestion": "Change D to “Defer retesting until spontaneous pain develops” to distinguish it from C."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "D, “Within the root alone,” includes B, “In the apical third of the root alone.” D’s rationale assumes preservation of the entire radicular pulp, but the option only specifies location. A also echoes “partial” with “part” while B and D both end in “alone.”",
+        "suggestion": "Use parallel descriptions of the tissue retained. For example, A “Deep coronal pulp and all radicular pulp,” B “Only the apical third of the radicular pulp,” C “All coronal and radicular pulp,” D “All radicular pulp and no coronal pulp.”"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": []
+  }
+]

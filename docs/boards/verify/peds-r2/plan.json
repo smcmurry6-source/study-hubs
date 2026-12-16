@@ -1,0 +1,93 @@
+{
+  "kind": "unit",
+  "unit": "peds",
+  "itemsFile": "src/boards/units/peds/items.js",
+  "highRisk": [
+    "b-peds-0101",
+    "b-peds-0102",
+    "b-peds-0104",
+    "b-peds-0108",
+    "b-peds-0110",
+    "b-peds-0113",
+    "b-peds-0114",
+    "b-peds-0115",
+    "b-peds-0117",
+    "b-peds-0118",
+    "b-peds-0119",
+    "b-peds-0120",
+    "b-peds-0128",
+    "b-peds-0136",
+    "b-peds-0137",
+    "b-peds-0138",
+    "b-peds-0142",
+    "b-peds-0150",
+    "b-peds-0153",
+    "b-peds-0156",
+    "b-peds-0158"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 12,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 12,
+      "targets": null
+    },
+    {
+      "name": "B03",
+      "pass": 1,
+      "batch": "batch-B03.md",
+      "key": "key-B03.json",
+      "prompt": "prompt-B03.md",
+      "verdicts": "verdicts-B03.json",
+      "items": 11,
+      "targets": null
+    },
+    {
+      "name": "Q01",
+      "pass": 2,
+      "batch": "batch-Q01.md",
+      "key": "key-Q01.json",
+      "prompt": "prompt-Q01.md",
+      "verdicts": "verdicts-Q01.json",
+      "items": 12,
+      "targets": null
+    },
+    {
+      "name": "Q02",
+      "pass": 2,
+      "batch": "batch-Q02.md",
+      "key": "key-Q02.json",
+      "prompt": "prompt-Q02.md",
+      "verdicts": "verdicts-Q02.json",
+      "items": 12,
+      "targets": null
+    },
+    {
+      "name": "Q03",
+      "pass": 2,
+      "batch": "batch-Q03.md",
+      "key": "key-Q03.json",
+      "prompt": "prompt-Q03.md",
+      "verdicts": "verdicts-Q03.json",
+      "items": 11,
+      "targets": null
+    }
+  ],
+  "passes": 2,
+  "batchSize": 12,
+  "prepared": "2026-12-15"
+}
