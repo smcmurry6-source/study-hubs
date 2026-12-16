@@ -1,0 +1,10 @@
+# f1 (EXO, TMX) notes
+
+- Covered: EXO-1..12 (reasons for extraction, open vs closed, lever/wedge/wheel-and-axle, five forceps motions, elevator two-point contact and the adjacent-tooth fulcrum, sectioning, flap incisions and the mental bundle, full-thickness flap, envelope vs triangular, suturing, postoperative clot/suction/rinsing, gauze 30 min, ridge resorption). TMX-1..15 (AAOMS 2016 position and age, NICE TA1 recommendations and the pericoronitis rule, Winter, Pell and Gregory, angulation frequency by series, distoangular hardest, Rood and Shehab signs, panoramic PPV/NPV and CBCT, nerve injury rates, coronectomy indications and contraindications, pericoronitis care and danger signs, socket grafting for high-risk second molars).
+- Fact gaps (no open primary source found): local and systemic contraindications to extraction; the order of extraction; "support the alveolus with the other hand"; "flap base broader than its free margin" (EXO-6 says so); the preoperative radiograph for every extraction (only third molar imaging, AAOMS); root tip retrieval; maxillary third molar hardest angulation.
+- No record is `partial`. Weaker sources: Mamoun 2017 (technical note), BDJ 2023 "Top tips" (practice article, free to read, not in PMC), Frontiers in Oral Health 2026 review (open access, not PMC), Cureus 2024 technique paper (TMX-8), Virginia Department of Health handout (EXO-10/11).
+- NICE TA1: the 2000 recommendations are still the published PDF (reissued with a 2024 copyright line); nice.org.uk returned 403 to WebFetch, so whether TA1 is now being updated is unconfirmed (TMX-3 conditions).
+- AAOMS "White Paper on Third Molar Data": task force convened 2007, PDF uploaded 2024; date recorded as such.
+- Rood and Shehab 1990 itself is not open; the signs are quoted from Elkhateeb 2018, the AAOMS data paper and Sarikov 2014.
+- Existing records referred to, not restated: pharm AB-* (antibiotic choice), medcx AC-*/BLD-* (hemostasis), anes LA-40/41 (injection paresthesia).
+- Check: 99 cites: 99 exact, 0 MISSING.

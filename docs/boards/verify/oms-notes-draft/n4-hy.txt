@@ -1,0 +1,4 @@
+<li>Facial trauma starts with ATLS ABCDE, airway first with the neck treated as injured until cleared; fractures wait for the secondary survey. <span class="ref" data-ref="MFX-1"></span></li>
+<li>MRONJ needs all three: antiresorptive or antiangiogenic exposure, exposed or probeable bone beyond 8 weeks, and no jaw radiation or jaw metastasis (radiation means ORN). <span class="ref" data-ref="MR-1"></span><span class="ref" data-ref="ORN-1"></span></li>
+<li>Keep implants 2 mm above the inferior alveolar canal and leave a margin of about 4 mm in front of the mental foramen for the anterior loop. <span class="ref" data-ref="IMP-9"></span><span class="ref" data-ref="IMP-10"></span></li>
+<li>Socket grafting reduces ridge loss after extraction but does not stop it (Avila-Ortiz meta-analysis). <span class="ref" data-ref="PPS-12"></span></li>

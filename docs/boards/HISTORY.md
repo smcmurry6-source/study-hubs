@@ -3,6 +3,19 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-16 (T-21 part A, oms):** oms is in `config.UNITS` as `preview` (U13, after peds), with
+`src/boards/units/oms/`: `unit.js`, Core notes and Deep dive in ten sections (`oms-preop`, `-exodontia`, `-third-molars`,
+`-complications`, `-infections`, `-biopsy`, `-preprosthetic`, `-trauma`, `-mronj-orn`, `-implants`) and `blueprint.json`: 48
+items, 24 in 7 cases (4/3/3/3/4/4/3), 40 concepts, 8 hy, cog 4/32/12 (level 3 25%, level 1 8%), 6 negatives. New facts
+`src/boards/facts/oms.json`: 107 records (98 verified, 9 partial, 37 high risk; 458 cites, 0 missing) and 59 source keys;
+preop, MRONJ, ORN, antibiotics, implants and dental trauma reuse medcx, pharm, pros and endo records. Four drafters
+(`verify/oms-notes-draft/brief-facts.md`, their notes `facts-f*-notes.md`); two fresh checkers read the 37 high-risk
+records (`verify/oms-facts/`): 17 pass, 20 fixed (claims past their quotes: a coronectomy exclusion read as "may be
+unsuitable", the sinus precautions after closure applied to every opening, NICE NG12's referral steps, a series' city and
+count, necrotizing fasciitis figures not specific to odontogenic cases). Four helpers wrote the notes; a fresh reviewer read
+both levels against the corrected records (37 problems, 15 high, all fixed: `verify/oms-notes-draft/review.md`). The
+session stopped once on the 5-hour usage limit (the notes review and blueprint) and resumed after the reset.
+
 **2026-12-16 · T-21 Part B, operative dentistry follow-up.** Five new questions (0185–0189) bring U9 to
 84 checked, with 50 standalone and 34 across eight cases. Cognitive levels are 8/54/22 with ten negatives.
 Two readers reviewed both complete cases and three standalones in `verify/oper-r5`. All five new questions
