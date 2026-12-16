@@ -1,0 +1,37 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"C is the only option that names a framework (ATLS) and includes 'airway', which test-wise students pick on sight; A, B and D are all jaw-exam steps, so C stands out as the odd one.","suggestion":"Make one distractor a non-jaw step too, e.g. 'A Glasgow Coma Scale score to grade his neurologic status' (that is D of ABCDE, so it is wrong because it is not first)."},
+ {"check":"ambiguity","severity":"low","detail":"The box already gives full vitals and 'awake and talking in full sentences', so it reads as though part of the primary survey has been done.","suggestion":"Optionally move the vitals out of the box, or say 'on arrival' in the stem, so 'first' is clear."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"A (right angle) is a classic partner of a parasymphysis fracture too. Here it is ruled out only by the missing retromolar ecchymosis and by where he is tender, which is fair, but the margin is narrow.","suggestion":"Keep it, or add 'no tenderness at either angle' to the box to make the exclusion clean."}
+]},
+{"id":"R03","verdict":"fix","issues":[
+ {"check":"ambiguity","severity":"medium","detail":"He is seen in 'the clinic' (a dental office). Many board review sources and dental-school teaching key the panoramic radiograph (B) as the first image for a suspected mandible fracture in a dental setting, so B is defensible depending on setting. CT is the imaging of choice overall, but the stem does not say whose first choice or where.","suggestion":"Name the frame in the stem, e.g. 'Which imaging is the study of choice to assess his facial and mandibular injuries?' or 'He is referred to the emergency department; which imaging is the first choice there?'. Optionally mention his neck soreness in the explanation as a further reason for CT."}
+]},
+{"id":"R04","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"A, B and D all say 'Extract it' and differ only in timing, while C alone says 'Keep it'. The odd-one-out pattern lets a student answer without knowing the rule.","suggestion":"Replace one extraction option with a plausible 'keep' variant that is wrong, e.g. 'Keep it, but start root canal treatment before fixation to prevent infection' (wrong: it tests vital and has no radiolucency), so there are two keep and two extract options."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"A (ASA II) is two classes off and draws almost no one.","suggestion":"Optionally replace it with ASA V, or leave it as is."},
+ {"check":"style","severity":"low","detail":"In the batch this standalone item (cc CC32, its own patient) sits under the trauma case set's heading, as do R06 and R07.","suggestion":"Make sure R05 to R07 are not linked to the trauma case's patient box in the hub."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The stem's wording is clumsy: 'makes antibiotic prophylaxis against infective endocarditis suggested'.","suggestion":"Reword: 'Under the 2021 AHA guidance, antibiotic prophylaxis against infective endocarditis is suggested before a molar extraction in an adult with each of the following EXCEPT one. Which is the EXCEPTION?'"}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"For D's why line ('very high readings in a patient with symptoms... below 180'), the cited footnote uses >180 systolic and/or >100 diastolic. Her diastolic of 94 stays clear of the zone where the two thresholds disagree, so the key is safe.","suggestion":"None needed. Optionally have D's why line say 'over 180 systolic with symptoms'."}
+]},
+{"id":"R08","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"C is clearly the longest and most complete option, the only one that covers both dysplasia and invasion. It echoes the explanation, so length alone points to it.","suggestion":"Shorten C, e.g. 'It collects only surface cells, so tissue architecture is lost', and bring A, B and D to about the same length."},
+ {"check":"rationale","severity":"medium","detail":"B's why line is muddled. It starts 'Half right' and then says a brush can grade neither dysplasia nor invasion, which contradicts the 'half right' and repeats itself.","suggestion":"Rewrite: 'B: Reversed: invasion is the one thing surface cells can never show; a brush sample lacks the architecture to grade dysplasia or show invasion.'"},
+ {"check":"distractor","severity":"low","detail":"A ('endorses it only for adults who have no mucosal abnormality') is a weak option that turns on a guideline detail. Its why line also quotes a 2026 recommendation that the question is not testing.","suggestion":"Replace it with a plausible wrong mechanism, e.g. 'It yields too few cells for any cytologic reading'."}
+]},
+{"id":"R09","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"A, B and C all start 'Excisional' and D alone is 'Incisional'. The odd-one-out pattern gives the key away without the content.","suggestion":"Make two options incisional and two excisional, e.g. replace B with 'Incisional, taking a sample from the clinically normal margin only' (wrong: sample the most suspicious area, avoiding necrotic center)."},
+ {"check":"ambiguity","severity":"low","detail":"For a lesion this suspicious, many sources say a general dentist should refer for biopsy. The stem asks only which approach, which is fine, but a referral-minded student may hesitate.","suggestion":"Optionally say 'Whoever performs it, which biopsy approach best suits...'."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"A is about holding the specimen and the other three are about cutting it, so the options are not parallel. C and D are both thermal devices, which makes them easy to eliminate as a pair.","suggestion":"Optionally make A 'Cutting the sample with dull scissors after crushing its base' or keep all four as cutting methods."}
+]}
+]
