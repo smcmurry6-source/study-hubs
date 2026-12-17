@@ -1,0 +1,61 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Option D is structurally non-parallel and noticeably more specific and textbook-hedged than options A–C: it is the only option combining both classification ('natal tooth') and tooth identity with a precise statistical hedge ('in at least 90% of cases'), while option C ('classified as a neonatal tooth because dental evaluation occurs within the first 30 postnatal days') can be eliminated on general logic alone without dental knowledge.",
+        "suggestion": "Rewrite options A–D into a parallel two-part structure (e.g., [natal vs. neonatal] crossed with [normal primary tooth vs. supernumerary tooth] and counseling/retention implications for a stable, asymptomatic tooth), and remove the lone 'in at least 90% of cases' cue from option D while keeping the >=90% figure in the explanation."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "In 'Why each option' for B, 'Fewer than 10% of natal and neonatal teeth are supernumerary' is slightly inconsistent mathematically with the keyed statement and cited facts ('at least 90%' / '>=90%' are primary teeth, which leaves 10% or fewer, not strictly fewer than 10%).",
+        "suggestion": "Change 'Fewer than 10%' in the Why B line to 'At most 10%' or '10% or fewer'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Minor wording polish: option D says 'rather than supernumerary' (missing article/noun), option A is redundant ('precocious ... erupting prematurely'), and the Chief Complaint clause 'and it has stayed there for 12 days' sounds artificially inserted to cue distractor C rather than natural parent speech.",
+        "suggestion": "Revise option D to 'rather than a supernumerary tooth', remove 'prematurely' or 'precocious' from option A, and make the Chief Complaint sound natural (e.g., 'Our baby was born with a lower front tooth, and we want to know whether it should be removed.')."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Current Findings states that periapical radiographs show the four premolars 'without clearly separable accessory canals', which conflates accessory canals (small lateral/apical branches off a main canal communicating with the PDL, not normally separable on periapical radiographs) with additional main root canals (the multi-canal anatomy asked about in the stem).",
+        "suggestion": "Replace 'without clearly separable accessory canals' in Current Findings with 'without clearly separable additional root canals' or 'without clearly discernible second root canals'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The Why A line states 'Maxillary first premolars have two separate root canals in roughly 87.2% of teeth (typically Vertucci Type IV)', which slightly overstates cited fact MRP-2: 87.2% is the pooled prevalence of double canals overall (including merging configurations such as Vertucci Type II, not exclusively separate canals from orifice to apex).",
+        "suggestion": "Change 'two separate root canals in roughly 87.2% of teeth (typically Vertucci Type IV)' to 'two root canals in roughly 87.2% of teeth (most commonly Vertucci Type IV)'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The Explanation, Why A/B lines, and Memory cue use 'A-B-D-C-E' notation without stating that it refers to Palmer notation; on the US INBDE (which uses the Universal Numbering System where primary letters A–E represent maxillary right second molar through central incisor), unlabeled 'A-B-D-C-E' can briefly confuse students.",
+        "suggestion": "Add '(Palmer notation)' on first mention of 'A-B-D-C-E' in the Explanation and Memory cue."
+      }
+    ]
+  }
+]

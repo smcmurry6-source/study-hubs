@@ -1,0 +1,61 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option D reads 'represents a normal primary tooth rather than supernumerary in at least 90% of cases,' which omits the article and noun after 'rather than' and creates an awkward parallel between a noun phrase and a bare adjective.",
+        "suggestion": "Revise Option D to 'It is a natal tooth and represents a normal primary tooth rather than a supernumerary tooth in at least 90% of cases.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option A contains redundant wording ('precocious ... erupting prematurely').",
+        "suggestion": "Tighten Option A to 'It is a succedaneous permanent incisor erupting prematurely ahead of the primary mandibular arch.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Current Findings bullet 3 describes periapical radiographs 'without clearly separable accessory canals.' In endodontic terminology, an accessory canal is a minute lateral or apical branch off a main canal (rarely visible on standard 2D periapical radiographs anyway), whereas the stem ('more than one root canal') and rationale concern additional main root canals that may be superimposed buccolingually on a periapical view.",
+        "suggestion": "Replace 'without clearly separable accessory canals' with 'without clearly separable additional root canals' (or 'without clearly distinguishable separate root canals')."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Why A states that maxillary first premolars have 'two separate root canals in roughly 87.2% of teeth (typically Vertucci Type IV),' whereas the cited CBCT meta-analysis (MRP-2) reports 87.2% for all double-canal configurations combined (not exclusively separate canals from orifice to apex as in Type IV).",
+        "suggestion": "Revise Why A to 'Maxillary first premolars have two root canals in roughly 87.2% of teeth (most commonly Vertucci Type IV), making tooth 5 the most likely of the four premolars to harbor multiple canals.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged as cognitive level 2, but all four premolars share identical clinical findings and the options spell out their anatomical names, so the vignette and Universal tooth numbers (4, 5, 20, 21) are not needed to answer—making the item pure recall (cognitive level 1).",
+        "suggestion": "Either list the options by Universal tooth number ('Tooth 5', 'Tooth 4', 'Tooth 21', 'Tooth 20') so students must map the numbers to premolar types, or change the tag to cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation, Why A/B lines, and memory cue use 'A-B-D-C-E' notation without specifying Palmer notation, which could momentarily confuse students accustomed to the US Universal primary tooth letters (where A is the maxillary right second molar and E is the maxillary right central incisor).",
+        "suggestion": "Clarify 'A-B-D-C-E (Palmer notation)' on first mention in the explanation and memory cue."
+      }
+    ]
+  }
+]

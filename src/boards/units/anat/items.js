@@ -4,6 +4,7 @@
 const ADDED = '2026-12-16';
 const R1x1 = {"on":"2026-12-17","by":"checker x1, stage 4 (verify/anat-r1; not high-risk)","round":1};
 const R1x2 = {"on":"2026-12-17","by":"checker x2, stage 4 (verify/anat-r1)","round":1};
+const R2 = {"on":"2026-12-17","by":"checker x2, stage 4b (verify/anat-r2)","round":2};
 const BASE = {
   lec: 'anat', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -29,8 +30,7 @@ const items = [
     diff: 2,
     concept: "sialolithiasis-submandibular",
     sec: "anat-salivary",
-    hy: "Most common major salivary obstruction: 80%-90% occur in Wharton's duct due to its upward course and alkaline mucinous calcium-rich saliva, with ~20% radiolucent on plain radiographs.",
-    checked: R1x2
+    hy: "Most common major salivary obstruction: 80%-90% occur in Wharton's duct due to its upward course and alkaline mucinous calcium-rich saliva, with ~20% radiolucent on plain radiographs."
   },
   { ...BASE,
     id: "b-anat-0102",
@@ -69,7 +69,8 @@ const items = [
     cog: 3,
     diff: 3,
     concept: "chorda-tympani-hitchhike",
-    sec: "anat-cn-v-vii"
+    sec: "anat-cn-v-vii",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0104",
@@ -169,7 +170,8 @@ const items = [
     diff: 2,
     concept: "facial-lingual-artery-landmarks",
     sec: "anat-vessels-lymph",
-    hy: "Key surgical vascular hazards of the lower jaw and tongue: unilateral lingual artery supply with airway-threatening lingual hematoma, and facial artery traversal through the submandibular gland capsule."
+    hy: "Key surgical vascular hazards of the lower jaw and tongue: unilateral lingual artery supply with airway-threatening lingual hematoma, and facial artery traversal through the submandibular gland capsule.",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0109",
@@ -189,7 +191,8 @@ const items = [
     diff: 2,
     concept: "pulpal-nerve-fibers",
     sec: "anat-tooth-dev-hist",
-    hy: "Explains clinical dental pain and pulp testing: superficial A-delta fibers mediate brief sharp outward-flow hydrodynamic pain, whereas deeper C fibers survive hypoxia longer and cause dull lingering pain."
+    hy: "Explains clinical dental pain and pulp testing: superficial A-delta fibers mediate brief sharp outward-flow hydrodynamic pain, whereas deeper C fibers survive hypoxia longer and cause dull lingering pain.",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0110",
@@ -250,7 +253,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "dentin-tubule-permeability",
-    sec: "anat-tooth-dev-hist"
+    sec: "anat-tooth-dev-hist",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0113",
@@ -331,7 +335,8 @@ const items = [
     diff: 2,
     concept: "cleft-lip-vs-palate-embryo",
     sec: "anat-embryo-clefts",
-    hy: "Distinct developmental timing and mechanism: cleft lip reflects failed maxillary-medial nasal fusion (weeks 4-8, male-predominant), whereas isolated cleft palate reflects failed palatal shelf elevation or fusion (weeks 5-12, female-predominant)."
+    hy: "Distinct developmental timing and mechanism: cleft lip reflects failed maxillary-medial nasal fusion (weeks 4-8, male-predominant), whereas isolated cleft palate reflects failed palatal shelf elevation or fusion (weeks 5-12, female-predominant).",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0117",
@@ -350,7 +355,8 @@ const items = [
     cog: 3,
     diff: 2,
     concept: "primary-molar-furcation-pulp",
-    sec: "anat-eruption-morph"
+    sec: "anat-eruption-morph",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0118",
@@ -490,7 +496,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "trigeminal-anastomoses-tn-reflex",
-    sec: "anat-cn-v-vii"
+    sec: "anat-cn-v-vii",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0125",
@@ -510,7 +517,8 @@ const items = [
     diff: 2,
     concept: "tongue-sensory-taste-map",
     sec: "anat-cn-ix-xii-taste",
-    hy: "Classic INBDE innervation grid: anterior two-thirds V3 touch vs CN VII taste, posterior third and circumvallate papillae both CN IX, epiglottis CN X, and filiform papillae lack taste buds."
+    hy: "Classic INBDE innervation grid: anterior two-thirds V3 touch vs CN VII taste, posterior third and circumvallate papillae both CN IX, epiglottis CN X, and filiform papillae lack taste buds.",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0126",
@@ -530,7 +538,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "vagus-motor-and-gag",
-    sec: "anat-cn-ix-xii-taste"
+    sec: "anat-cn-ix-xii-taste",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0127",
@@ -549,7 +558,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "hypoglossal-lmn-lesion",
-    sec: "anat-cn-ix-xii-taste"
+    sec: "anat-cn-ix-xii-taste",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0128",
@@ -568,7 +578,8 @@ const items = [
     cog: 3,
     diff: 3,
     concept: "jugular-foramen-syndromes",
-    sec: "anat-cn-ix-xii-taste"
+    sec: "anat-cn-ix-xii-taste",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0129",
@@ -588,7 +599,8 @@ const items = [
     diff: 2,
     concept: "tmj-disc-displacement",
     sec: "anat-mastication-tmj",
-    hy: "Core TMJ pathomechanics: anterior disc displacement with reduction clicks without restricting opening, whereas progression to non-reducing displacement blocks upper-compartment translation and locks the jaw."
+    hy: "Core TMJ pathomechanics: anterior disc displacement with reduction clicks without restricting opening, whereas progression to non-reducing displacement blocks upper-compartment translation and locks the jaw.",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0130",
@@ -668,7 +680,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "maxillary-artery-course-ppf",
-    sec: "anat-vessels-lymph"
+    sec: "anat-vessels-lymph",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0134",
@@ -687,7 +700,8 @@ const items = [
     cog: 3,
     diff: 3,
     concept: "cavernous-sinus-venous-spread",
-    sec: "anat-vessels-lymph"
+    sec: "anat-vessels-lymph",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0135",
@@ -745,7 +759,8 @@ const items = [
     cog: 3,
     diff: 3,
     concept: "ludwig-angina-bilateral-spaces",
-    sec: "anat-fascial-spaces"
+    sec: "anat-fascial-spaces",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0138",
@@ -765,7 +780,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "parapharyngeal-fascia-compartments",
-    sec: "anat-fascial-spaces"
+    sec: "anat-fascial-spaces",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0139",
@@ -804,7 +820,8 @@ const items = [
     cog: 3,
     diff: 3,
     concept: "parotid-anatomy-and-otic-frey",
-    sec: "anat-salivary"
+    sec: "anat-salivary",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0141",
@@ -924,7 +941,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "congenital-neck-cysts",
-    sec: "anat-embryo-clefts"
+    sec: "anat-embryo-clefts",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0147",
@@ -983,7 +1001,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "reciprocal-induction-and-hers-erm",
-    sec: "anat-tooth-dev-hist"
+    sec: "anat-tooth-dev-hist",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0150",
@@ -1003,7 +1022,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "enamel-amelogenesis-structure",
-    sec: "anat-tooth-dev-hist"
+    sec: "anat-tooth-dev-hist",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0151",
@@ -1022,7 +1042,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "dentin-types-and-hybrid-layer",
-    sec: "anat-tooth-dev-hist"
+    sec: "anat-tooth-dev-hist",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0152",
@@ -1143,7 +1164,8 @@ const items = [
     cog: 1,
     diff: 1,
     concept: "eruption-follicle-and-sequence",
-    sec: "anat-eruption-morph"
+    sec: "anat-eruption-morph",
+    checked: R2
   },
   { ...BASE,
     id: "b-anat-0158",
@@ -1201,7 +1223,8 @@ const items = [
     cog: 2,
     diff: 1,
     concept: "developmental-tooth-anomalies",
-    sec: "anat-eruption-morph"
+    sec: "anat-eruption-morph",
+    checked: R2
   }
 ];
 
@@ -1214,13 +1237,13 @@ const cases = [
     stim: [], items: ["b-anat-0105","b-anat-0106","b-anat-0107","b-anat-0108"], beats: {}, added: ADDED, checked: null },
   { id: "c-anat-0003", units: ["anat"],
     box: {"patient":"Female, 39 years old","cc":"\"My upper right back area has been throbbing at night for three days, and now a specific tooth hurts whenever I bite down.\" (3 days; brief sharp cold sensitivity for 2 months)","hx":["Hypothyroidism","Levothyroxine (Synthroid®) 50 mcg daily","Annual primary care visits; thyroid levels stable 4 months ago","Last dental exam 3 years ago; class I amalgam on tooth 14","No known drug allergies","High school teacher; does not smoke; drinks tea daily"],"findings":["BP 118/74 mmHg, pulse 68/min, temperature 36.6 °C","Tooth 3: deep mesio-occlusal caries; cold test triggers an immediate brief sharp jolt followed by a dull ache lasting 45 seconds","Tooth 3: distinctly tender to vertical percussion and biting; pinpoints tooth 3 immediately; no mobility or sinus tract","Teeth 2, 4, and 5: normal brief cold response, non-tender to percussion; tooth 4 has deep disto-occlusal caries","Periapical radiograph: caries on tooth 3 approaching the pulp chamber with widened apical PDL space around the roots of tooth 3"]},
-    stim: [], items: ["b-anat-0109","b-anat-0110","b-anat-0111","b-anat-0112"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-anat-0109","b-anat-0110","b-anat-0111","b-anat-0112"], beats: {}, added: ADDED, checked: R2 },
   { id: "c-anat-0004", units: ["anat"],
     box: {"patient":"Female, 31 years old","cc":"\"My left jaw used to click when I opened wide, and two days ago it suddenly stopped clicking and won't open all the way.\" (clicking 2 years; limited opening 2 days)","hx":["Generalized anxiety disorder","Sertraline (Zoloft®) 50 mg daily","Reports nighttime jaw clenching during work deadlines; no prior jaw trauma","Routine dental cleanings every 6 months; mild incisal wear","No known drug allergies","Office administrator; never smoked; exercises 4 days a week"],"findings":["BP 116/72 mmHg, pulse 74/min, temperature 36.7 °C","Maximal unassisted interincisal opening 24 mm with deflection of the mandibular midline to the left","Localized tenderness immediately anterior to the left tragus on palpation; no joint click heard or palpated bilaterally","Intact bilateral facial expression, corneal blink reflex, and facial light touch","Complete permanent dentition excluding third molars; no caries or percussion tenderness"]},
     stim: [], items: ["b-anat-0113","b-anat-0114","b-anat-0115"], beats: {}, added: ADDED, checked: R1x1 },
   { id: "c-anat-0005", units: ["anat"],
     box: {"patient":"Female, 8 years old","cc":"Mother reports, \"Her upper front adult teeth came in months ago, but her lower left baby back tooth hurts when she chews and there is a bump on her gums.\" (2 weeks)","hx":["Congenital unilateral left cleft lip repaired surgically at 4 months of age; palate intact","No current medications","Routine pediatric well-child care; normal growth and speech","Last dental exam 18 months ago; lives in a community with fluoridated drinking water","No known drug allergies","Third-grade student; accompanied by her mother"],"findings":["BP 102/64 mmHg, pulse 86/min, temperature 36.8 °C","Well-healed vertical scar on the left upper lip adjacent to the philtrum; hard and soft palate intact","Mixed dentition: permanent first molars and maxillary/mandibular incisors erupted; primary canines and primary molars present","Tooth K: deep occlusal caries with a localized buccal parulis; tooth 19 is intact and caries-free","Periapical radiograph, lower left posterior: radiolucency in the interradicular furcation region of tooth K over the developing crown of tooth 20; tooth 19 exhibits wide, flared apical root walls"]},
-    stim: [], items: ["b-anat-0116","b-anat-0117","b-anat-0118"], beats: {}, added: ADDED, checked: null }
+    stim: [], items: ["b-anat-0116","b-anat-0117","b-anat-0118"], beats: {}, added: ADDED, checked: R2 }
 ];
 
 module.exports = { items, cases };

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option B ('Perforation beneath the lingual frenulum mucosa, routing pus into the paired sublingual spaces') is anatomically awkward for tooth 18 (mandibular second molar), since the lingual frenulum lies at the anterior midline far from the second molar; the stem's word 'below' also lightly echoes Option C ('below') while A/B/D use 'beyond'/'beneath'/'posterior to'.",
+        "suggestion": "Consider tightening Option B to describe lingual cortical perforation superior to the mylohyoid muscle attachment into the sublingual space (or rewording to keep parallel, anatomically plausible second-molar pathways without creating an obvious opposite pair)."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "The 'why' line for Option B states that 'The hypoglossal nerve and lingual artery course together in Béclard's triangle and deep to the hyoglossus.' This is anatomically false and contradicts VAS-5: although both structures pass through Béclard's triangle posterior to the hyoglossus, the hypoglossal nerve (CN XII) courses superficial (lateral) to the hyoglossus muscle, whereas only the lingual artery courses deep (medial) to the hyoglossus. Teaching that CN XII runs deep to the hyoglossus is wrong teaching on a high-yield INBDE anatomy relationship.",
+        "suggestion": "Revise Option B's why line to state that the hypoglossal nerve and lingual artery pass together posteriorly in Béclard's triangle before diverging around the hyoglossus (the lingual artery coursing deep to the hyoglossus and the hypoglossal nerve superficial to it), while the submental artery runs along the inferior mandibular border superficial to the mylohyoid rather than inside the masticator space."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem asks 'Which group of neurovascular structures lies within this same enclosed fascial compartment?', but Option A lists 'Facial nerve (CN VII), Stensen's duct, and intraparotid lymph nodes'—containing a salivary duct and lymph nodes with no blood vessel—allowing test-wise students to eliminate Option A purely on the stem's 'neurovascular' qualifier without knowing parotid versus masticator space anatomy.",
+        "suggestion": "Replace 'neurovascular structures' in the stem with 'anatomic structures' (or 'structures'), or replace Stensen's duct and intraparotid lymph nodes in Option A with vascular structures of the parotid space (such as the transverse facial artery)."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option C writes 'Mandibular nerve (V3)' whereas Option A writes 'Facial nerve (CN VII)' (and R07/R08 use 'CN V3'); Option C also lists both V3 and its own branch (inferior alveolar nerve), which is mildly redundant compared to the three distinct structures in Options A, B, and D.",
+        "suggestion": "Standardize cranial nerve notation to '(CN V3)' across the item and consider noting 'mandibular nerve (CN V3, including the inferior alveolar nerve)' or pairing V3 with another distinct masticator-space structure if desired."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "All three distractors (Options A, B, and D) begin with 'Inferiorly...', whereas only the keyed answer (Option C) begins with 'Through...', creating a minor structural odd-one-out cue.",
+        "suggestion": "Begin Option C with 'Inferiorly through the posterior mediastinum to the diaphragm, risking descending necrotizing mediastinitis' so all four options share the same grammatical opener."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "In the Case Set 2 patient box, Current Findings describes a 'Firm, mildly tender fullness below the right posterior mandibular border that enlarges on bimanual palpation.' A submandibular gland enlarges with salivary stimulation/meals rather than during bimanual palpation (bimanual palpation makes an enlarged gland more readily delineated or prominent).",
+        "suggestion": "Change 'that enlarges on bimanual palpation' in the Case Set 2 patient box to 'that is firm, enlarged, and readily delineated on bimanual palpation.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem states that 'the surgeon plans transoral mucosal dissection along the superior surface of the mylohyoid muscle while protecting the lingual nerve,' which slightly undercuts Option B ('Descends along the inferior surface of the mylohyoid muscle...').",
+        "suggestion": "Shorten the stem to 'the surgeon plans transoral mucosal dissection in the floor of the mouth while protecting the lingual nerve' so Option B is not partially ruled out by the stem wording."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "R08 breaks the case-set timeline and suffers from cross-item cueing from R07: R08 is placed after R07 ('Two weeks after the floor-of-mouth procedure', phase fu) yet jumps backward to 'During the initial diagnostic cranial nerve examination before surgery' (phase dx) and introduces an exam finding not present in the Patient Box's Current Findings. Moreover, R07 immediately prior explicitly links the lingual nerve (CN V3) and CN VII to taste and light touch on the anterior two-thirds of the tongue (and mentions CN X as a distractor) while never mentioning CN IX—undercutting R08's distractors B (CN VII) and D (CN V3, which R08's explanation calls the most tempting distractor) and leaving CN IX as the lone new cranial nerve.",
+        "suggestion": "Separate R08 from Case Set 2 into a standalone item (or move it to a different case with a clinically relevant posterior dorsal tongue finding) so it neither reverses the surgical timeline nor receives cross-item cueing from R07."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Testing isolated taste and light touch on the circumvallate papillae during an initial workup for an anterior floor-of-mouth sialolith is clinically contrived and would typically trigger a gag reflex rather than form part of a routine pre-op sialolith exam.",
+        "suggestion": "Anchor the question to a clinically natural scenario involving the posterior dorsal tongue (such as evaluating a symptomatic or enlarged circumvallate papilla or posterior tongue lesion) when moving it out of Case Set 2."
+      }
+    ]
+  }
+]

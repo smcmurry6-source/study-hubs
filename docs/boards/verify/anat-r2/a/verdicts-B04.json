@@ -1,0 +1,125 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "medium",
+        "detail": "Tagged `fk FK2` (Physics and chemistry to explain normal biology and pathobiology), which does not match a 22q11.2 microdeletion syndrome and pharyngeal pouch maldevelopment question.",
+        "suggestion": "Change `fk FK2` to `fk FK4` (Principles of genetic, congenital, and developmental diseases and conditions)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem asks 'Which genetic locus explains this syndrome', but options A–D list specific genetic alterations ('IRF6 loss-of-function variant', '22q11.2 microdeletion') rather than chromosomal loci.",
+        "suggestion": "Replace 'Which genetic locus' with 'Which genetic alteration' (or 'Which genetic abnormality')."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The verbatim quotes in EMB-10 describe VCFS (cleft/submucosal palate, cardiac anomalies, VPI, developmental disabilities) and EMB-6 lists 3rd/4th pouch derivatives, but neither cited quote explicitly links 22q11.2 deletion (DiGeorge spectrum) to 3rd/4th pouch maldevelopment, thymic hypoplasia, or neonatal hypocalcemia.",
+        "suggestion": "Attach a verified quote explicitly documenting 3rd/4th pharyngeal pouch maldevelopment (thymic and parathyroid hypoplasia) in 22q11.2/DiGeorge syndrome."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "medium",
+        "detail": "Tagged `fk FK4` (Principles of genetic, congenital, and developmental diseases and conditions), which does not fit an acquired pulpitis and pulpal nociceptor neurobiology item.",
+        "suggestion": "Change `fk FK4` to `fk FK1` (systems-level structure and function) or `fk FK6` (disease-specific pathology)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "medium",
+        "detail": "Tagged `fk FK4` (Principles of genetic, congenital, and developmental diseases and conditions), which does not fit an acquired submandibular sialolithiasis and diagnostic imaging item.",
+        "suggestion": "Change `fk FK4` to `fk FK6` (disease-specific pathology) or `fk FK3` (characteristics and use of imaging technologies)."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "In options A and D, 'transoral floor-of-mouth exploration is indicated before further imaging' is easy to dismiss for an unlocalized stone, effectively narrowing the item to options B vs C.",
+        "suggestion": "Replace the surgical exploration half of A and D with a more plausible clinical trap (e.g., concluding sialolithiasis is excluded and initiating empiric antibiotics, or ordering contrast MRI first)."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The 19-year-old patient's chief complaint states his upper front teeth have had white bands 'since they came in 12 years ago' (age 7), whereas Current Findings involve teeth 6 through 11 and maxillary canines (teeth 6 and 11) erupt around ages 11–12.",
+        "suggestion": "Remove '12 years ago' so the chief complaint reads: 'My upper front teeth have had chalky white bands since they came in.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Current Findings states 'Prevertebral fascia remains intact posteriorly without posteromedial extension into the retropharyngeal space', which could be misread as implying the prevertebral fascia separates the parapharyngeal and retropharyngeal spaces; additionally, routine neck CT infers the prestyloid/poststyloid plane from the styloid process rather than directly visualizing the aponeurosis of Zuckerkandl and Testut.",
+        "suggestion": "Separate the two CT negatives clearly ('Prevertebral fascia remains intact posteriorly, and there is no posteromedial extension into the retropharyngeal space') and optionally note 'in the compartment posterior to the styloid plane (aponeurosis of Zuckerkandl and Testut)'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem phrase 'other forms of endogenous dentin' is nonstandard terminology, and options A ('Slow physiological dentin...') and D ('Unmineralized type I collagenous predentin...') name dentin types—with D naming predentin outright—rather than parallel histological features.",
+        "suggestion": "Change 'other forms of endogenous dentin' to 'other forms of dentin', and rephrase options A and D as histological features parallel to B and C without naming 'predentin' in D."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Although supported by the cited source (EDP-6), describing reparative dentin strictly as atubular slightly oversimplifies standard oral histology, where reparative dentin ranges from sparse, irregular, discontinuous tubules to completely atubular osteodentin.",
+        "suggestion": "In the explanation, note that reparative dentin is typically atubular (or contains only sparse, irregular, discontinuous tubules), preserving the clear distinction from reactionary dentin's continuous tubules in option B."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The rationale for option C (CN VII greater petrosal fibers synapsing in the pterygopalatine ganglion to innervate lacrimal, nasal, and palatal glands) is anatomically correct but is not documented in the four cited fact records (CNX-2, SAL-1, FAC-8, SAL-5).",
+        "suggestion": "Add the relevant CN VII/pterygopalatine ganglion fact record to the item's citations."
+      }
+    ]
+  }
+]
