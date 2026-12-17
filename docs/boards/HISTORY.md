@@ -3,6 +3,21 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**Done 2026-12-16 (T-21 part A, anat):** anat is in `config.UNITS` as `preview` (U1, Foundation knowledge), with
+`src/boards/units/anat/`: `unit.js`, Core notes (3,423 words) and Deep dive (6,489 words) in ten sections (`anat-cn-v-vii`,
+`-cn-ix-xii-taste`, `-mastication-tmj`, `-vessels-lymph`, `-fascial-spaces`, `-salivary`, `-embryo-clefts`,
+`-tooth-dev-hist`, `-perio-mucosa`, `-eruption-morph`) and `blueprint.json`: 60 items, 18 in 5 cases (4/4/4/3/3), 50
+concepts, 10 `hy`, cog 6/38/16 (level 3 26.7%, level 1 10.0%), 8 negatives. New facts `src/boards/facts/anat.json`: 146
+records (136 verified, 10 partial, 43 high risk; 670 cites, 670 exact, 0 missing) from 80 new open-access PMC full-text XML
+sources (via NCBI `efetch`) plus reused `endo-*` and `biology-odi-complications-2022` PMC reviews; local anesthesia, TMJ,
+odontogenic infection, nerve injury and developmental basics cross-cite `anes`, `oms`, `ortho`, `pros` and `oper` records.
+Four helpers drafted the facts; two fresh checkers audited all 43 high-risk records (`verify/anat-facts/`): 19 pass, 24
+fixed (including `FAC-6` UMN hemiparesis laterality, `FSP-3` parapharyngeal borders, `VAS-5` Béclard vs. Lesser triangle,
+`EDP-10` animal vs. human hydrodynamic thresholds, `MRP-8` C-shaped vs. non-Vertucci rates, `MRP-10` primary furcation
+sample/conflicting means, and `ERP-7` overlying bone resorption wording; `CN7-*` renamed `FAC-*` to match fact-id schema).
+Four helpers drafted and tightened Core and Deep notes; a fresh reviewer audited both levels against the corrected records
+(57 findings: 5 high, 36 medium including 19 claim copy-guard runs, 16 low — all fixed: `verify/anat-notes-draft/review.md`).
+
 **Done 2026-12-16 (T-21 part B, oms):** oms is `taught` with 45 of its 48 items checked: 22 standalone, 23 in 7 cases
 (c-oms-0007 has 2), cog 3/31/11 (level 3 24.4%, level 1 6.7%), 5 negatives (11.1%), key positions 12/10/11/10. Ten helper
 agents drafted the 48 (one per case, three standalone batches; `verify/oms-r1/brief-draft.md`, `drafter-notes.md`).
