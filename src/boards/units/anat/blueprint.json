@@ -1,0 +1,1192 @@
+{
+ "unit": "anat",
+ "items_total": 60,
+ "case_items": 18,
+ "plan": {
+  "cog": {
+   "1": 6,
+   "2": 38,
+   "3": 16
+  },
+  "negatives": {
+   "count": 8,
+   "concepts": [
+    "v3-motor-and-branching",
+    "vagus-motor-and-gag",
+    "mastication-muscle-actions",
+    "parapharyngeal-fascia-compartments",
+    "neural-crest-vs-non-crest-origins",
+    "enamel-amelogenesis-structure",
+    "oral-mucosa-types-and-permeability",
+    "premolar-canal-morphology"
+   ]
+  },
+  "notes": [
+   "Level 3 is 16 of 60 (26.7%) and level 1 is 6 of 60 (10.0%); level 2 is 38 (63.3%). Up to four level-3 items can be dropped in review and the unit stays at 20% or more (12 of 56 = 21.4%). A concept's siblings count all its items, case uses included; its cog is for its standalone items (for a case-only concept, the cog its case row carries), and a case row's cog is for that case item. Level 3 sits in 9 case items (c-anat-0001 lingual-nerve-floor-course, c-anat-0001 chorda-tympani-hitchhike, c-anat-0002 masticator-space-contents, c-anat-0002 parapharyngeal-danger-spread, c-anat-0003 pdl-fibers-and-mechanoreception, c-anat-0003 molar-root-canal-variants, c-anat-0004 tmj-disc-displacement, c-anat-0005 primary-molar-furcation-pulp, c-anat-0005 hers-root-open-apex) and 7 standalones (umn-vs-lmn-facial-palsy, jugular-foramen-syndromes, cavernous-sinus-venous-spread, ludwig-angina-bilateral-spaces, parotid-anatomy-and-otic-frey, pharyngeal-pouches-and-syndromes, pulpal-nerve-fibers); level 1 is 1 case item (c-anat-0004 trigeminal-proprioception-nuclei) and 5 standalones (trigeminal-divisions-foramina, salivary-glands-autonomic-histology, odontogenesis-stages-and-primordia, cementum-and-alveolar-bone, eruption-follicle-and-sequence).",
+   "Negatives (fmt except or least, in capitals): 8 of 60 (13.3%), all standalones on single-item concepts (siblings 1, none in cases), no 'Which statement is false': v3-motor-and-branching (EXCEPT: buccinator or stylohyoid/posterior digastric, CN7-3; others are first-arch CN V3 motor muscles such as masseter, mylohyoid, anterior belly of digastric, tensor veli palatini, CNV-6); vagus-motor-and-gag (EXCEPT: stylopharyngeus [CN IX] or tensor veli palatini [CN V3], only one of the two among options; others are CN X palatal/pharyngeal muscles levator veli palatini, palatopharyngeus, palatoglossus, CNX-3); mastication-muscle-actions (EXCEPT: lateral pterygoid, which depresses/opens rather than elevates the mandible; others are masseter, temporalis, medial pterygoid, MUS-2, MUS-4, TMJ-5); parapharyngeal-fascia-compartments (EXCEPT: maxillary artery or deep parotid lobe [prestyloid compartment]; others sit in the poststyloid compartment: internal carotid artery, internal jugular vein, cervical sympathetic chain, CN IX-XII, FSP-3); neural-crest-vs-non-crest-origins (EXCEPT: tooth enamel [oral ectoderm] or facial skeletal muscle [paraxial mesoderm], only one among options; others are cranial neural crest derivatives dentin, cementum, periodontal ligament, mandibular body bone, EMB-1, EMB-3); enamel-amelogenesis-structure (EXCEPT: cellular remodeling/regeneration after eruption or type I collagen matrix; others are verified mature enamel features: ~96% hydroxyapatite, keyhole prisms/Hunter-Schreger bands, striae of Retzius/perikymata, outer aprismatic layer, EDP-1, EDP-3); oral-mucosa-types-and-permeability (EXCEPT: hard palate or attached gingiva [keratinized masticatory mucosa, MUC-2]; others are non-keratinized lining mucosa sites such as buccal mucosa, soft palate, ventral tongue, floor of mouth, retromolar pad, MUC-3, CDN-6); premolar-canal-morphology (LEAST likely to contain two root canals among the four permanent premolars: mandibular second premolar [~90.3% single canal, MRP-3], compared with maxillary first premolar [~87.2% two canals, MRP-2], maxillary second premolar [~48.3% two canals, MRP-2], and mandibular first premolar [~78.3% single canal / higher rate of extra canals, MRP-3]).",
+   "Partial records in anat.json (10 total; NONE are cited as refs of any concept or case item, and writers must NEVER key their unverified portions): CN7-9 (do not key the classic overly posterior/deep IANB penetrating the parotid capsule from this record); MUS-6 (classic CN VII innervation of posterior digastric/stylohyoid and C1 via CN XII for geniohyoid are absent here—use verified CN7-3 and CNX-7 instead); JNT-1 (fibrocartilage covering the bony condyle and fossa surfaces is not stated—use verified TMJ-2 for the fibrocartilaginous disc); JNT-2 (central intermediate zone avascularity is not stated); VAS-3 (first-part maxillary artery origin of the inferior alveolar artery is not stated); VAS-6 (retromandibular vein formation inside the parotid and angular-to-ophthalmic continuity are not stated—use verified ODI-14 for valveless ophthalmic and pterygoid plexus spread to the cavernous sinus); LYM-1, LYM-2, LYM-3 (surgical oncology neck-level labels IA, IB, II, V are not printed in the neck triangle review—use verified LYM-4, LYM-5, LYM-6 for lingual/oral tongue drainage); SAL-2 (tympanic nerve/lesser petrosal preganglionic course is absent here—use verified CNX-2 instead, which verifies the full CN IX -> Jacobson's tympanic nerve -> lesser petrosal -> otic ganglion -> auriculotemporal nerve pathway and Frey's syndrome).",
+   "Key nothing past these verified records' conditions: CNV-4 (does not itemize individual PSA/MSA/ASA tooth divisions or the nasopalatine-vs-greater palatine boundary alone; pair with LA-29, LA-30, LA-31); CNV-6 (never cite anat-cranial-nerves-2024 for chin deviation direction—standard lateral pterygoid mechanics are in MUS-4); CNV-12 (do not key exact 7.3x prilocaine or 3.6x articaine multipliers or 60% buccal-mental anastomosis as universal clinical rates without naming the cited review/Won et al.); CN7-3 (ignore the source typo naming masseter under CN VII; masseter is CN V3 per CNV-6); CN7-7 (no topodiagnostic intratemporal canal-localization table; specify CMAJ for 48 h or adult guidelines for 72 h corticosteroids); CN7-8 (no submandibular/Risdon incision landmarks; EMG parotidectomy data are small/retrospective); CNX-1 (only stylopharyngeus is CN IX motor; ignore L21 salpingopharyngeus mention); MUS-2 (pterygomandibular sling and posterior-fiber temporalis retrusion are not worded here); MUS-4 (chin deviation toward the weak side in unilateral V3 palsy is not quoted in this record); SAL-1 (layered traversal of retromandibular vein and ECA deep to CN VII inside parotid is not stated); EMB-4 (posterior belly of digastric omitted in Table 1—use CN7-3 for its CN VII innervation); EMB-6 (inferior 3rd-pouch vs superior 4th-pouch parathyroid naming and parafollicular C-cell ultimobranchial origin are not worded); EMB-9 (secondary palate closes posteriorly from the incisive foramen); TDV-1 (murine embryonic day timings are experimental—key conserved BMP/FGF/SHH/WNT and MSX1/PAX9); TDV-11 (stage mappings for supernumerary/fusion/gemination are not in this record—use MRP-12 for fusion vs gemination and mesiodens); EDP-10 (hydrodynamic flow thresholds ~460/-850 um/s and 3.29/5.75 nL/(s*mm^2) are experimental benchmarks—never key as clinical cutoffs); PDL-3 (no fixed JE turnover day count); PDL-5 (no single invariant PDL mm width); PDL-8 (no single human-to-bone turnover ratio); PDL-9 (cementum mineral weight % varies 45-65% across reviews—key slightly less mineralized than dentin, not one fixed %); MUC-1 (no individual epithelial strata or Langerhans/melanocyte/Merkel cell details); ERP-1 (RANKL is not quoted—key dental follicle and CSF-1 downregulating OPG); ODI-5 and ODI-6 (key the mylohyoid and buccinator principles, never a specific tooth's apex height alone); ODI-7 (names infraorbital space rather than canine space); ODI-9 (no mortality percentage keyed); LA-29 to LA-31 (MSA may be absent; PSA misses MB aspect of maxillary first molar; ASA midline crossover); LA-67 (no single IANB failure percentage); OCC-8 (do not key immediate side shift as a proven anatomic movement).",
+   "Name the source in the stem whenever citing records with stem_names, and honor population/study cautions: CN7-7 requires 'CMAJ' or 'adult guidelines' in the stem (CMAJ 48 h vs adult guidelines 72 h for Bell palsy corticosteroids); VAS-2 requires 'meta-analysis' or 'CTA' in the stem (maxillary artery lateral to lateral pterygoid 79.6% pooled meta-analysis vs 64.2% CTA; medial 19.9% vs 29.6%; intramuscular 0.01% vs 6.2%). If NVI-1 or NVI-2 are ever added as supporting refs, they require 'Sarikov 2014' or 'PLoS One 2023'/'Petroni 2021'. Population and study cautions (never key a single cohort rate or mm figure as universal): ERP-3 (primary eruption timing varies across Romanian/Indian cohorts; key A-B-D-C-E order and broad 4-36 mo span), ERP-4 (permanent emergence varies 0.4-1.8 y by population; key ~6 y onset, girls earlier, mandibular before maxillary), ERP-5 (canine-premolar arch order varies by sex/population; key typical mandibular canine-first vs maxillary PM1-first pattern), ERP-7 (~1 in 2,000 natal teeth, 2.4% palatal canines, 81% ankylosis are single-study figures—key >=90% natal/neonatal teeth are primary mandibular incisors, ectopic maxillary canine resorbing lateral incisor, and interradicular ankylosis in secondary retention), MRP-4 (do not key 68.2% MB2 as a universal rate—key MB2 is frequent in MB root while DB/P are overwhelmingly single-canal), MRP-7 (radix entomolaris prevalence varies strongly by ancestry—key distolingual entomolaris vs mesiobuccal paramolaris), MRP-8 (>20% in Chinese cohorts is all non-Vertucci variation, not C-shaped alone—key mandibular second molar is most common C-shaped tooth from partial HERS fusion), MRP-10 (do not key 0.81 mm or one tooth ranking for primary furcation floor—key thin furcation floor and ~73%-80% furcal accessory canals), EDP-10 (key outward cooling/evaporative flow excites A-delta more strongly than inward heating flow, never experimental flow numbers).",
+   "Siblings (10 high-yield concepts, one per section, each with 1 standalone + 1 case item): lingual-nerve-floor-course (standalone L2: lingual nerve abutting the lingual cortical plate/crest opposite mandibular third molar roots during extraction, CNV-10; case c-anat-0001 L3: lingual nerve looping lateral-inferior-medial around Wharton's duct, CNV-11, SAL-3). tongue-sensory-taste-map (standalone L2: anterior 2/3 V3 general sensation vs CN VII taste and filiform papillae lacking taste buds, CNX-9, CNX-10, CNX-11; case c-anat-0001 L2: circumvallate papillae innervated by CN IX for both taste and general sensation, CNX-10, CNX-9). tmj-disc-displacement (standalone L2: anterior disc displacement with reduction—opening/closing click with preserved ROM from collateral/retrodiscal stretching, JNT-6, TMJ-2, TMJ-6; case c-anat-0004 L3: progression to non-reducing closed lock blocking upper-compartment translation, JNT-6, TMJ-4, TMJ-6). facial-lingual-artery-landmarks (standalone L2: unilateral lingual artery supply across the fibrous lingual septum and airway threat of a traumatic lingual hematoma, VAS-1, VAS-5; case c-anat-0002 L2: facial artery passing through the submandibular gland capsule before crossing the inferior mandibular border, VAS-5, SAL-3). mylohyoid-space-spread (standalone L2: buccinator attachment determining vestibular vs buccal space spread and intraoral sublingual vs extraoral submandibular drainage, ODI-6, FSP-6; case c-anat-0002 L2: lingual cortex perforation below mylohyoid entering submandibular space, ODI-5, FSP-6). sialolithiasis-submandibular (standalone L2: ~20% submandibular vs ~40% parotid stones radiolucent on plain radiographs, ultrasound >90% detection for >2 mm stones, SAL-7, SAL-3; case c-anat-0001 L2: anatomical and salivary reasons 80%-90% of stones form in submandibular gland/Wharton's duct, SAL-7, SAL-3). cleft-lip-vs-palate-embryo (standalone L2: isolated cleft palate weeks 5-12/critical 6-9, posterior fusion from incisive foramen, female predominance, Van der Woude IRF6 lower lip pits and smoking/alcohol risk, EMB-9, EMB-10; case c-anat-0005 L2: unilateral cleft lip from failed maxillary-medial nasal prominence fusion in weeks 4-8, EMB-8, EMB-9). pulpal-nerve-fibers (standalone L3: C fibers surviving pulpal hypoxia longer than A-delta fibers—false-negative cold test with severe instrumentation pain plus outward hydrodynamic flow, EDP-9, EDP-10, EDP-11, EDP-12; case c-anat-0003 L2: superficial A-delta brief sharp cold pain vs deep C-fiber lingering dull pain, EDP-8, EDP-10). pdl-fibers-and-mechanoreception (standalone L2: oblique fibers ~70% resisting vertical intrusive loads, Sharpey's fibers, and orthodontic pressure-resorption/tension-deposition coupling, PDL-5, PDL-6, PDL-7, PDL-8; case c-anat-0003 L3: PDL mechanoreceptors/proprioceptors enabling percussion localization unlike pain-only pulp, PDL-7, EDP-8). molar-root-canal-variants (standalone L2: mandibular first molar radix entomolaris [distolingual] vs paramolaris [mesiobuccal] or mandibular second molar C-shaped 180-degree root from partial HERS fusion, MRP-6, MRP-7, MRP-8; case c-anat-0003 L3: maxillary first molar MB2 canal prevalence vs single-canal DB/palatal roots, MRP-4, MRP-5).",
+   "Lessons from earlier units: Foundation Knowledge on the INBDE is asked inside brief clinical stems, not bare anatomy trivia. No key that is the one cautious option among confident ones; no second defensible answer (verify every distractor against record conditions); no mirror-pair options; no hedge only in the key; no case stem or box that names what a later item asks or echoes what an earlier item keyed; INBDE single-best-answer format only (3-5 options, default 4; no all/none of the above; teeth written 'tooth 30', never '#30'; never 'this patient'; radiographs never called 'film'; American English everywhere).",
+   "Overlaps with clinical units: anes owns local anesthetic pharmacology, vasoconstrictor ceilings, cartridge math, sedation, and full injection protocols—anat asks only the anatomical basis of block territories, accessory innervation (mylohyoid, MSA absence, ASA crossover, infraorbital accessory foramina), and nerve-trunk topography. oms owns extraction technique, third-molar surgical guidelines, infection antibiotics/hospitalization protocols, biopsy, and facial trauma surgical management—anat asks fascial-space boundaries, danger-space continuity, cranial nerve injury pathways, and muscle-pull mechanics. endo owns AAE pulpal/apical diagnoses, root-canal shaping/obturation, and trauma splinting—anat asks pulpal A-delta/C-fiber hypoxia biology, hydrodynamic/odontoblast transduction, dentin tubule gradients, and root-canal morphology. perio owns 2017 staging/grading and periodontal therapy—anat asks junctional epithelium internal basal lamina/hemidesmosomes, PDL fiber architecture, cementum types, and mucosal permeability. ortho owns malocclusion treatment, appliances, and TMD therapy—anat asks TMJ compartment/disc/ligament anatomy, craniofacial embryology, and eruption mechanics. peds owns pediatric caries/pulp therapy and behavior guidance—anat asks primary tooth pulp/furcation anatomy, open-apex HERS maturation, eruption sequences, and natal/ectopic anomalies. pros owns denture and fixed prosthodontic design—anat asks masticatory/lining mucosa, retromolar pad vs pear-shaped pad, and laterotrusion/mediotrusion condylar movement. opath owns oral pathology differentials and histopathologic diagnosis—anat asks embryologic origins of congenital neck cysts (thyroglossal vs branchial cleft), tongue lymphatic drainage, and perineural spread conduits.",
+   "Not covered by an item (in the notes only): anat.json verified records MUS-5 (variable V3 branching to lateral pterygoid) and VAS-7 (external carotid sympathetic plexus and Horner's/Harlequin syndrome); anat.json partial records CN7-9, MUS-6, JNT-1, JNT-2, VAS-3, VAS-6, LYM-1, LYM-2, LYM-3, SAL-2 (never key unverified portions). Cross-unit verified records cited in notes.core.html but not keyed in anat items: LA-27, LA-28, LA-32, LA-33, LA-34, LA-69, NVI-1, NVI-2, NVI-3, NVI-4, OCC-8. Writers may cite verified records above as supporting refs for distractor why-lines within their conditions (respecting stem_names on NVI-1 and NVI-2 if ever cited).",
+   "Fact gaps (classic INBDE head-and-neck anatomy/histology/embryology topics no verified anat record fully covers—do not key): overly posterior IANB penetrating the parotid capsule to anesthetize CN VII (CN7-9 partial); fibrocartilage on bony condyle/glenoid fossa surfaces (JNT-1 partial) and avascular central disc zone (JNT-2 partial); inferior alveolar artery origin from 1st-part maxillary artery (VAS-3 partial); retromandibular vein formation inside parotid and angular-to-ophthalmic vein continuity (VAS-6 partial); surgical neck-level labels IA, IB, II, V (LYM-1 to LYM-3 partial); layered parotid traversal of retromandibular vein and ECA deep to CN VII (SAL-1); exact intratemporal CN VII topodiagnostic table (CN7-7) and submandibular/Risdon incision measurements (CN7-8); classic canine space muscular borders (FSP-7); keratinized vs non-keratinized mucosal epithelial strata and non-keratinocyte cell types (MUC-1); RANKL in eruption (ERP-1); inferior vs superior parathyroid pouch nomenclature and ultimobranchial C-cell origin (EMB-6); flared primary roots and prominent cervical enamel bulge (MRP-10); specific mandibular tooth apex-to-mylohyoid mapping (ODI-5).",
+   "Part B writes ids b-anat-0101 on; cases c-anat-0001 to c-anat-0005. Blueprint dated 2026-12-16."
+  ]
+ },
+ "sections": [
+  {
+   "sec": "anat-cn-v-vii",
+   "standalone": 6,
+   "in_cases": 3,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC3",
+    "CC19",
+    "CC33"
+   ]
+  },
+  {
+   "sec": "anat-cn-ix-xii-taste",
+   "standalone": 4,
+   "in_cases": 1,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC3",
+    "CC5"
+   ]
+  },
+  {
+   "sec": "anat-mastication-tmj",
+   "standalone": 3,
+   "in_cases": 3,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC3",
+    "CC5"
+   ]
+  },
+  {
+   "sec": "anat-vessels-lymph",
+   "standalone": 4,
+   "in_cases": 1,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC3",
+    "CC5",
+    "CC33"
+   ]
+  },
+  {
+   "sec": "anat-fascial-spaces",
+   "standalone": 3,
+   "in_cases": 2,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC5",
+    "CC19",
+    "CC33"
+   ]
+  },
+  {
+   "sec": "anat-salivary",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC3",
+    "CC5"
+   ]
+  },
+  {
+   "sec": "anat-embryo-clefts",
+   "standalone": 5,
+   "in_cases": 1,
+   "fk": [
+    "FK1",
+    "FK2"
+   ],
+   "cc": [
+    "CC3",
+    "CC5"
+   ]
+  },
+  {
+   "sec": "anat-tooth-dev-hist",
+   "standalone": 5,
+   "in_cases": 3,
+   "fk": [
+    "FK1",
+    "FK2",
+    "FK4"
+   ],
+   "cc": [
+    "CC3",
+    "CC5",
+    "CC19"
+   ]
+  },
+  {
+   "sec": "anat-perio-mucosa",
+   "standalone": 4,
+   "in_cases": 1,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC3",
+    "CC5"
+   ]
+  },
+  {
+   "sec": "anat-eruption-morph",
+   "standalone": 5,
+   "in_cases": 2,
+   "fk": [
+    "FK1",
+    "FK2"
+   ],
+   "cc": [
+    "CC3",
+    "CC19",
+    "CC33"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept": "lingual-nerve-floor-course",
+   "sec": "anat-cn-v-vii",
+   "refs": [
+    "CNV-10",
+    "CNV-11",
+    "SAL-3"
+   ],
+   "hy": "Highest-risk surgical nerve in dentistry: hugs the mandibular third-molar lingual plate and crest, then loops lateral, inferior, and medial around Wharton's duct in the oral floor.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "chorda-tympani-hitchhike",
+   "sec": "anat-cn-v-vii",
+   "refs": [
+    "CN7-4",
+    "CNV-11",
+    "CNX-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "fu"
+  },
+  {
+   "concept": "trigeminal-proprioception-nuclei",
+   "sec": "anat-cn-v-vii",
+   "refs": [
+    "CNV-1",
+    "JNT-3",
+    "JNT-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "trigeminal-divisions-foramina",
+   "sec": "anat-cn-v-vii",
+   "refs": [
+    "CNV-2",
+    "CNV-3",
+    "CNV-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "v3-motor-and-branching",
+   "sec": "anat-cn-v-vii",
+   "refs": [
+    "CNV-6",
+    "CNV-7",
+    "CN7-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "fmt": "except"
+  },
+  {
+   "concept": "maxillary-ian-block-anatomy",
+   "sec": "anat-cn-v-vii",
+   "refs": [
+    "CNV-4",
+    "CNV-5",
+    "CNV-9",
+    "LA-29",
+    "LA-30",
+    "LA-31",
+    "LA-67",
+    "LA-68"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "umn-vs-lmn-facial-palsy",
+   "sec": "anat-cn-v-vii",
+   "refs": [
+    "CN7-1",
+    "CN7-2",
+    "CN7-5",
+    "CN7-6",
+    "CN7-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "trigeminal-anastomoses-tn-reflex",
+   "sec": "anat-cn-v-vii",
+   "refs": [
+    "CNV-8",
+    "CNV-12",
+    "CNV-13",
+    "CNV-14",
+    "CNV-15"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "tongue-sensory-taste-map",
+   "sec": "anat-cn-ix-xii-taste",
+   "refs": [
+    "CNX-9",
+    "CNX-10",
+    "CNX-11"
+   ],
+   "hy": "Classic INBDE innervation grid: anterior two-thirds V3 touch vs CN VII taste, posterior third and circumvallate papillae both CN IX, epiglottis CN X, and filiform papillae lack taste buds.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "vagus-motor-and-gag",
+   "sec": "anat-cn-ix-xii-taste",
+   "refs": [
+    "CNX-1",
+    "CNX-3",
+    "CNX-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "fmt": "except"
+  },
+  {
+   "concept": "hypoglossal-lmn-lesion",
+   "sec": "anat-cn-ix-xii-taste",
+   "refs": [
+    "CNX-7",
+    "CNX-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "jugular-foramen-syndromes",
+   "sec": "anat-cn-ix-xii-taste",
+   "refs": [
+    "CNX-1",
+    "CNX-5",
+    "CNX-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "tmj-disc-displacement",
+   "sec": "anat-mastication-tmj",
+   "refs": [
+    "JNT-6",
+    "TMJ-2",
+    "TMJ-4",
+    "TMJ-6"
+   ],
+   "hy": "Core TMJ pathomechanics: anterior disc displacement with reduction clicks without restricting opening, whereas progression to non-reducing displacement blocks upper-compartment translation and locks the jaw.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "masticator-space-contents",
+   "sec": "anat-mastication-tmj",
+   "refs": [
+    "MUS-7",
+    "FSP-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "tmj-sensory-innervation",
+   "sec": "anat-mastication-tmj",
+   "refs": [
+    "JNT-3",
+    "CNV-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "mastication-muscle-actions",
+   "sec": "anat-mastication-tmj",
+   "refs": [
+    "MUS-1",
+    "MUS-2",
+    "MUS-3",
+    "MUS-4",
+    "TMJ-5",
+    "MFX-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "fmt": "except"
+  },
+  {
+   "concept": "tmj-compartments-and-ligaments",
+   "sec": "anat-mastication-tmj",
+   "refs": [
+    "TMJ-2",
+    "TMJ-3",
+    "TMJ-4",
+    "JNT-5",
+    "OCC-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "facial-lingual-artery-landmarks",
+   "sec": "anat-vessels-lymph",
+   "refs": [
+    "VAS-1",
+    "VAS-5",
+    "SAL-3"
+   ],
+   "hy": "Key surgical vascular hazards of the lower jaw and tongue: unilateral lingual artery supply with airway-threatening lingual hematoma, and facial artery traversal through the submandibular gland capsule.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "maxillary-artery-course-ppf",
+   "sec": "anat-vessels-lymph",
+   "refs": [
+    "VAS-2",
+    "VAS-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "cavernous-sinus-venous-spread",
+   "sec": "anat-vessels-lymph",
+   "refs": [
+    "ODI-14",
+    "CNV-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "tongue-lymphatic-drainage",
+   "sec": "anat-vessels-lymph",
+   "refs": [
+    "LYM-4",
+    "LYM-5",
+    "LYM-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "mylohyoid-space-spread",
+   "sec": "anat-fascial-spaces",
+   "refs": [
+    "ODI-5",
+    "ODI-6",
+    "FSP-6"
+   ],
+   "hy": "Fundamental anatomical rule of odontogenic spread: mylohyoid and buccinator attachments direct cortical perforations into sublingual vs submandibular or vestibular vs buccal spaces and govern intraoral vs extraoral drainage.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "parapharyngeal-danger-spread",
+   "sec": "anat-fascial-spaces",
+   "refs": [
+    "FSP-3",
+    "FSP-4",
+    "FSP-5",
+    "ODI-13"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "ludwig-angina-bilateral-spaces",
+   "sec": "anat-fascial-spaces",
+   "refs": [
+    "ODI-9",
+    "FSP-6",
+    "FSP-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "clear"
+  },
+  {
+   "concept": "parapharyngeal-fascia-compartments",
+   "sec": "anat-fascial-spaces",
+   "refs": [
+    "FSP-1",
+    "FSP-3",
+    "FSP-4",
+    "ODI-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "fmt": "except"
+  },
+  {
+   "concept": "sialolithiasis-submandibular",
+   "sec": "anat-salivary",
+   "refs": [
+    "SAL-7",
+    "SAL-3"
+   ],
+   "hy": "Most common major salivary obstruction: 80%-90% occur in Wharton's duct due to its upward course and alkaline mucinous calcium-rich saliva, with ~20% radiolucent on plain radiographs.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "parotid-anatomy-and-otic-frey",
+   "sec": "anat-salivary",
+   "refs": [
+    "SAL-1",
+    "CNX-2",
+    "CN7-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "fu"
+  },
+  {
+   "concept": "salivary-glands-autonomic-histology",
+   "sec": "anat-salivary",
+   "refs": [
+    "SAL-4",
+    "SAL-5",
+    "SAL-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "cleft-lip-vs-palate-embryo",
+   "sec": "anat-embryo-clefts",
+   "refs": [
+    "EMB-8",
+    "EMB-9",
+    "EMB-10"
+   ],
+   "hy": "Distinct developmental timing and mechanism: cleft lip reflects failed maxillary-medial nasal fusion (weeks 4-8, male-predominant), whereas isolated cleft palate reflects failed palatal shelf elevation or fusion (weeks 5-12, female-predominant).",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "neural-crest-vs-non-crest-origins",
+   "sec": "anat-embryo-clefts",
+   "refs": [
+    "EMB-1",
+    "EMB-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "fmt": "except"
+  },
+  {
+   "concept": "pharyngeal-arches-derivatives",
+   "sec": "anat-embryo-clefts",
+   "refs": [
+    "EMB-2",
+    "EMB-3",
+    "EMB-4",
+    "EMB-5",
+    "EMB-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "pharyngeal-pouches-and-syndromes",
+   "sec": "anat-embryo-clefts",
+   "refs": [
+    "EMB-6",
+    "EMB-10",
+    "EMB-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "congenital-neck-cysts",
+   "sec": "anat-embryo-clefts",
+   "refs": [
+    "EMB-12",
+    "EMB-13"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "pulpal-nerve-fibers",
+   "sec": "anat-tooth-dev-hist",
+   "refs": [
+    "EDP-8",
+    "EDP-9",
+    "EDP-10",
+    "EDP-11",
+    "EDP-12"
+   ],
+   "hy": "Explains clinical dental pain and pulp testing: superficial A-delta fibers mediate brief sharp outward-flow hydrodynamic pain, whereas deeper C fibers survive hypoxia longer and cause dull lingering pain.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "dentin-tubule-permeability",
+   "sec": "anat-tooth-dev-hist",
+   "refs": [
+    "EDP-5",
+    "EDP-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "hers-root-open-apex",
+   "sec": "anat-tooth-dev-hist",
+   "refs": [
+    "TDV-8",
+    "ERP-6",
+    "EDP-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "odontogenesis-stages-and-primordia",
+   "sec": "anat-tooth-dev-hist",
+   "refs": [
+    "TDV-1",
+    "TDV-2",
+    "TDV-3",
+    "TDV-4",
+    "TDV-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "reciprocal-induction-and-hers-erm",
+   "sec": "anat-tooth-dev-hist",
+   "refs": [
+    "TDV-6",
+    "TDV-7",
+    "TDV-8",
+    "TDV-9",
+    "TDV-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "enamel-amelogenesis-structure",
+   "sec": "anat-tooth-dev-hist",
+   "refs": [
+    "EDP-1",
+    "EDP-2",
+    "EDP-3",
+    "TDV-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "fmt": "except"
+  },
+  {
+   "concept": "dentin-types-and-hybrid-layer",
+   "sec": "anat-tooth-dev-hist",
+   "refs": [
+    "EDP-4",
+    "EDP-6",
+    "EDP-7",
+    "ADH-4",
+    "TDV-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "pdl-fibers-and-mechanoreception",
+   "sec": "anat-perio-mucosa",
+   "refs": [
+    "PDL-5",
+    "PDL-6",
+    "PDL-7",
+    "PDL-8"
+   ],
+   "hy": "Connects periodontal histology to clinical diagnosis and orthodontics: oblique fibers resist intrusive loads, mechanoreceptors localize percussion pain unlike pulp, and pressure-tension signaling remodels alveolar bone.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "junctional-epithelium-attachment",
+   "sec": "anat-perio-mucosa",
+   "refs": [
+    "PDL-2",
+    "PDL-3",
+    "PDL-4",
+    "TDV-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "cementum-and-alveolar-bone",
+   "sec": "anat-perio-mucosa",
+   "refs": [
+    "PDL-1",
+    "PDL-8",
+    "PDL-9",
+    "PDL-10",
+    "PDL-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "oral-mucosa-types-and-permeability",
+   "sec": "anat-perio-mucosa",
+   "refs": [
+    "MUC-1",
+    "MUC-2",
+    "MUC-3",
+    "MUC-4",
+    "MUC-5",
+    "CDN-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "fmt": "except"
+  },
+  {
+   "concept": "molar-root-canal-variants",
+   "sec": "anat-eruption-morph",
+   "refs": [
+    "MRP-4",
+    "MRP-5",
+    "MRP-6",
+    "MRP-7",
+    "MRP-8"
+   ],
+   "hy": "Highest-yield endodontic root morphology: MB2 in maxillary first molars, distolingual radix entomolaris in mandibular first molars, and C-shaped canals in mandibular second molars.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "primary-molar-furcation-pulp",
+   "sec": "anat-eruption-morph",
+   "refs": [
+    "MRP-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "eruption-follicle-and-sequence",
+   "sec": "anat-eruption-morph",
+   "refs": [
+    "ERP-1",
+    "ERP-2",
+    "ERP-3",
+    "ERP-4",
+    "ERP-5",
+    "DEV-1",
+    "DEV-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "eruption-anomalies-natal-ectopic",
+   "sec": "anat-eruption-morph",
+   "refs": [
+    "ERP-7",
+    "TDV-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "premolar-canal-morphology",
+   "sec": "anat-eruption-morph",
+   "refs": [
+    "MRP-2",
+    "MRP-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan",
+   "fmt": "least"
+  },
+  {
+   "concept": "developmental-tooth-anomalies",
+   "sec": "anat-eruption-morph",
+   "refs": [
+    "MRP-12",
+    "MRP-1",
+    "MRP-9",
+    "MRP-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  }
+ ],
+ "cases": [
+  {
+   "id": "c-anat-0001",
+   "units": [
+    "anat"
+   ],
+   "outline": "A 46-year-old man has recurrent meal-time pain and swelling below his right posterior mandibular border with reduced clear flow from the right sublingual caruncle and a firm calcified mass along the right floor of the mouth; panoramic imaging shows no stone shadow (~20% of submandibular stones are radiolucent). Items: why this gland and duct account for 80%-90% of salivary stones (key long upward antigravity duct carrying more alkaline, viscous, mucinous, calcium- and phosphate-rich saliva, SAL-7, SAL-3); which nerve is directly endangered during transoral floor-of-mouth duct exploration because it descends lateral to the duct, loops beneath it, and ascends medially toward the tongue (key lingual nerve, CNV-11, SAL-3); two weeks after the floor-of-mouth procedure he has decreased tactile sensation and loss of taste on the right anterior two-thirds of the tongue with intact posterior tongue sensation and normal protrusion—which cranial nerve pathway accounts for the taste loss from a single peripheral nerve injury in the oral floor (key chorda tympani fibers of CN VII joining the floor-of-mouth nerve deep to the lateral pterygoid, CN7-4, CNV-11, CNX-10); and during dorsal tongue testing, stimulation of the posterior V-shaped row of large moat-rimmed papillae elicits normal bitter taste and touch—which cranial nerve supplies both modalities there (key glossopharyngeal nerve, CN IX, CNX-10, CNX-9). The box never names sialolithiasis, submandibular gland, Wharton's duct, lingual nerve, chorda tympani, or CN IX. Item 3 never names the lingual nerve (item 2's key); item 4 never repeats chorda tympani or CN VII.",
+   "box": {
+    "patient": "Male, 46 years old",
+    "cc": "\"The area under my right jaw swells up and aches every time I eat.\" (4 months)",
+    "hx": [
+     "Mild intermittent asthma",
+     "Albuterol inhaler as needed, last used 3 months ago",
+     "No prior head or neck surgery",
+     "Routine dental cleanings every 6 months; occlusal composite on tooth 30 placed 5 years ago",
+     "No known drug allergies",
+     "Accountant; never smoked; drinks 1 to 2 cups of coffee daily"
+    ],
+    "findings": [
+     "BP 124/78 mmHg, pulse 72/min, temperature 36.7 °C",
+     "Firm, mildly tender fullness below the right posterior mandibular border that enlarges on bimanual palpation",
+     "Diminished clear salivary flow from the right sublingual caruncle; firm nodule palpated anteriorly along the right floor of the mouth",
+     "Symmetric facial expression and midline tongue protrusion; intact dentition without percussion tenderness",
+     "Panoramic radiograph: no periapical radiolucency and no distinct radiopaque mass along the mandibular body"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "sialolithiasis-submandibular",
+     "refs": [
+      "SAL-7",
+      "SAL-3"
+     ],
+     "cog": 2,
+     "stem": "Asks which anatomical and secretory combination best explains why the affected gland and its duct account for 80%-90% of salivary stones (key: a long, upward antigravity duct carrying more alkaline, viscous, mucinous, calcium- and phosphate-rich saliva)."
+    },
+    {
+     "phase": "plan",
+     "concept": "lingual-nerve-floor-course",
+     "refs": [
+      "CNV-11",
+      "SAL-3"
+     ],
+     "cog": 3,
+     "stem": "Before transoral exploration of the right floor-of-mouth duct to retrieve the stone, asks which nerve is most directly at risk because it typically descends lateral to the duct, loops underneath it, and ascends medially toward the tongue (key: lingual nerve)."
+    },
+    {
+     "phase": "fu",
+     "concept": "chorda-tympani-hitchhike",
+     "refs": [
+      "CN7-4",
+      "CNV-11",
+      "CNX-10"
+     ],
+     "cog": 3,
+     "stem": "Two weeks after the floor-of-mouth procedure, he reports reduced light touch and loss of sweet and salty taste on the right anterior two-thirds of the tongue, while posterior tongue sensation and tongue protrusion remain normal. Asks which neural pathway accounts for the loss of taste from a single peripheral nerve injury in the oral floor (key: chorda tympani fibers of CN VII that merged with the sensory nerve deep to the lateral pterygoid)."
+    },
+    {
+     "phase": "dx",
+     "concept": "tongue-sensory-taste-map",
+     "refs": [
+      "CNX-10",
+      "CNX-9"
+     ],
+     "cog": 2,
+     "stem": "During follow-up sensory testing, stimulation of the posterior inverted-V row of large moat-rimmed papillae produces normal bitter perception and touch sensation. Asks which cranial nerve innervates both taste and general sensation for those papillae (key: glossopharyngeal nerve, CN IX)."
+    }
+   ]
+  },
+  {
+   "id": "c-anat-0002",
+   "units": [
+    "anat"
+   ],
+   "outline": "A 52-year-old man with type 2 diabetes presents 5 days after lower left molar pain with fever, maximal opening of 18 mm, grossly carious tooth 18, firm tender swelling below the left inferior mandibular border, and mild left floor-of-mouth elevation, speaking in full sentences without stridor. Items: why infection perforating the lingual cortex of a posterior mandibular molar collects below the jaw rather than solely beneath the oral floor mucosa (key perforation inferior to the mylohyoid muscle attachment, entering the submandibular space, ODI-5, FSP-6); given trismus and CT fluid tracking along the medial pterygoid and masseter inside the investing deep cervical fascia, which neurovascular structures sit inside that same enclosed compartment alongside the muscles of mastication and ramus (key mandibular nerve V3, inferior alveolar nerve, and maxillary artery, MUS-7, FSP-2); if the deep neck collection spreads medially past the medial pterygoid and breaches the alar fascia into the space immediately anterior to the prevertebral fascia, where that uninterrupted conduit leads (key through the posterior mediastinum to the diaphragm, risking descending necrotizing mediastinitis, FSP-3, FSP-4, FSP-5, ODI-13); and during extraoral drainage below the left mandibular border adjacent to the inferior major salivary gland, which artery passes through that gland's capsule before crossing the lower border of the mandible (key facial artery, VAS-5, SAL-3). The box never names mylohyoid, submandibular, masticator, danger space, mediastinitis, or facial artery. Item 2 never echoes mylohyoid or submandibular (item 1's key); item 3 never repeats masticator contents; item 4 never names submandibular or mylohyoid.",
+   "box": {
+    "patient": "Male, 52 years old",
+    "cc": "\"My lower left back tooth hurt all week, and now my jaw feels tight and the left side of my neck is swollen.\" (5 days)",
+    "hx": [
+     "Type 2 diabetes mellitus; hypertension",
+     "Metformin 1,000 mg twice daily; lisinopril 10 mg daily",
+     "No recent hospital admissions",
+     "Last dental visit 6 years ago; multiple unrestored carious lesions",
+     "No known drug allergies",
+     "Delivery driver; smokes 10 cigarettes daily for 25 years"
+    ],
+    "findings": [
+     "Temperature 38.4 °C, BP 146/88 mmHg, pulse 102/min, respirations 18/min, oxygen saturation 98% on room air",
+     "Speaking in full sentences without stridor or drooling",
+     "Maximal interincisal opening 18 mm; tenderness over the left lateral ramus",
+     "Firm, warm, tender swelling below the left inferior mandibular border extending toward the midline; mild elevation of the left floor of the mouth",
+     "Tooth 18: gross occlusal-lingual caries with severe tenderness to percussion"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "mylohyoid-space-spread",
+     "refs": [
+      "ODI-5",
+      "FSP-6"
+     ],
+     "cog": 2,
+     "stem": "Asks what anatomical relationship explains why pus perforating the lingual cortex of tooth 18 enters the inferior neck compartment below the jaw rather than staying confined beneath the oral floor mucosa (key: cortical perforation occurring inferior to the mylohyoid muscle attachment, entering the submandibular space)."
+    },
+    {
+     "phase": "dx",
+     "concept": "masticator-space-contents",
+     "refs": [
+      "MUS-7",
+      "FSP-2"
+     ],
+     "cog": 3,
+     "stem": "Because restricted opening limits intraoral inspection, contrast CT is obtained and shows fluid tracking around the medial pterygoid and masseter inside the investing layer of deep cervical fascia. Asks which neurovascular structures lie inside this same enclosed compartment alongside the muscles of mastication and mandibular ramus (key: mandibular nerve V3, inferior alveolar nerve, and maxillary artery)."
+    },
+    {
+     "phase": "dx",
+     "concept": "parapharyngeal-danger-spread",
+     "refs": [
+      "FSP-3",
+      "FSP-4",
+      "FSP-5",
+      "ODI-13"
+     ],
+     "cog": 3,
+     "stem": "If the deep collection extends medially past the medial pterygoid and breaches the alar fascia into the potential space bounded posteriorly by the prevertebral fascia, asks where this uninterrupted fascial conduit leads (key: through the posterior mediastinum to the diaphragm, risking descending necrotizing mediastinitis)."
+    },
+    {
+     "phase": "plan",
+     "concept": "facial-lingual-artery-landmarks",
+     "refs": [
+      "VAS-5",
+      "SAL-3"
+     ],
+     "cog": 2,
+     "stem": "During extraoral transcervical drainage below the left mandibular border near the adjacent major salivary gland, asks which artery traverses that gland's capsule before crossing the inferior border of the mandible (key: facial artery)."
+    }
+   ]
+  },
+  {
+   "id": "c-anat-0003",
+   "units": [
+    "anat"
+   ],
+   "outline": "A 39-year-old woman with hypothyroidism had brief sharp sensitivity to cold water on her upper right side for 2 months, then developed spontaneous throbbing pain and pain on biting over the past 3 days. Exam shows deep mesio-occlusal caries on tooth 3 with cold-provoked sharp jolt followed by a 45-second dull ache, pinpoint tenderness to vertical percussion on tooth 3, and periapical widening around the mesiobuccal root. Items: which pulpal nociceptor shift explains brief sharp cold zings giving way to a lingering, dull, poorly localized ache (key superficial myelinated A-delta fibers mediating brief sharp hydrodynamic pain vs deeper unmyelinated C fibers mediating lingering dull pain of deeper pulpal inflammation, EDP-8, EDP-10); why she could not localize the earlier throbbing yet now pinpoints tooth 3 immediately on biting and percussion (key the periodontal ligament contains mechanoreceptors and proprioceptive fibers, whereas dental pulp contains pain fibers without proprioceptors, PDL-7, EDP-8); during endodontic access of tooth 3 after locating three main orifices, which root is most likely to harbor an additional canal based on CBCT anatomy (key mesiobuccal root—MB2 canal—whereas distobuccal and palatal roots are overwhelmingly single-canal, MRP-4, MRP-5; never key 68.2% as a fixed universal rate); and when excavating deep caries close to the pulp on adjacent tooth 4 without exposure, why deep dentin is far more permeable than peripheral dentin near the DEJ (key dentinal tubules widen markedly from 0.6-1.5 um peripherally to 2.5-3.5 um at the pulpal surface, EDP-5, EDP-6). The box never names A-delta/C fibers, PDL proprioception, MB2, or tubule diameters; none of the four stems leak another item's key.",
+   "box": {
+    "patient": "Female, 39 years old",
+    "cc": "\"My upper right back tooth has been throbbing at night for three days and now hurts whenever I bite down.\" (3 days; brief sharp cold zings for 2 months)",
+    "hx": [
+     "Hypothyroidism",
+     "Levothyroxine (Synthroid®) 50 mcg daily",
+     "Annual primary care visits; thyroid levels stable 4 months ago",
+     "Last dental exam 3 years ago; class I amalgam on tooth 14",
+     "No known drug allergies",
+     "High school teacher; does not smoke; drinks tea daily"
+    ],
+    "findings": [
+     "BP 118/74 mmHg, pulse 68/min, temperature 36.6 °C",
+     "Tooth 3: deep mesio-occlusal caries; cold test triggers an immediate brief sharp jolt followed by a dull ache lasting 45 seconds",
+     "Tooth 3: distinctly tender to vertical percussion and biting; patient pinpoints tooth 3 immediately; no mobility or sinus tract",
+     "Teeth 2, 4, and 5: normal brief cold response, non-tender to percussion; tooth 4 has deep disto-occlusal caries",
+     "Periapical radiograph: caries on tooth 3 approaching the mesial pulp horn with widened apical PDL space around the mesiobuccal root"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "pulpal-nerve-fibers",
+     "refs": [
+      "EDP-8",
+      "EDP-10"
+     ],
+     "cog": 2,
+     "stem": "Asks which difference in pulpal innervation explains the transition from earlier brief sharp cold sensitivity to the prolonged dull ache after cold testing on tooth 3 (key: superficial myelinated A-delta fibers mediate brief sharp hydrodynamic pain, whereas deeper unmyelinated C fibers mediate dull lingering pain of deeper pulpal inflammation)."
+    },
+    {
+     "phase": "dx",
+     "concept": "pdl-fibers-and-mechanoreception",
+     "refs": [
+      "PDL-7",
+      "EDP-8"
+     ],
+     "cog": 3,
+     "stem": "Earlier she could not tell which upper right tooth was throbbing, yet she now pinpoints tooth 3 immediately on biting and vertical percussion. Asks which anatomical difference explains this localization (key: the periodontal ligament houses mechanoreceptors and proprioceptive nerve fibers, whereas dental pulp contains pain fibers without proprioceptors)."
+    },
+    {
+     "phase": "plan",
+     "concept": "molar-root-canal-variants",
+     "refs": [
+      "MRP-4",
+      "MRP-5"
+     ],
+     "cog": 3,
+     "stem": "During endodontic access of tooth 3, three canal orifices (mesiobuccal, distobuccal, and palatal) are located. Based on CBCT root anatomy, asks which root is most likely to house a missed additional canal that must be explored (key: the mesiobuccal root, which frequently contains a second mesiobuccal canal)."
+    },
+    {
+     "phase": "tx",
+     "concept": "dentin-tubule-permeability",
+     "refs": [
+      "EDP-5",
+      "EDP-6"
+     ],
+     "cog": 2,
+     "stem": "When excavating deep caries near the pulp on adjacent tooth 4 without pulpal exposure, asks why deep dentin is substantially more permeable to fluid shifts and bacterial products than superficial dentin near the dentinoenamel junction (key: dentinal tubules widen markedly from 0.6-1.5 um peripherally to 2.5-3.5 um at the pulpal surface)."
+    }
+   ]
+  },
+  {
+   "id": "c-anat-0004",
+   "units": [
+    "anat"
+   ],
+   "outline": "A 31-year-old woman with nighttime clenching had a painless left jaw click on opening for 2 years, then two days ago the click stopped and her opening dropped to 24 mm with deflection to the left and localized tenderness directly in front of the left tragus. Items: which structural change explains the shift from chronic clicking with normal opening to sudden loss of clicking and restricted opening (key progression from anterior disc displacement with reduction to non-reducing anterior disc displacement obstructing anterior condylar translation in the upper joint compartment, JNT-6, TMJ-4, TMJ-6); which CN V3 branch primarily supplies sensation to the posterior capsule and retrodiscal region producing her preauricular tenderness (key auriculotemporal nerve, JNT-3, CNV-8); and unlike the general sensory cell bodies in the trigeminal ganglion, where the primary sensory neuron cell bodies conveying jaw and masticatory muscle proprioception uniquely reside (key inside the brainstem in the mesencephalic trigeminal nucleus, CNV-1, JNT-3, JNT-4). The box never names disc displacement, auriculotemporal nerve, or mesencephalic nucleus. Item 2 asks only the peripheral V3 nerve and never mentions brainstem nuclei; item 3 asks only the central proprioceptive cell-body site and never repeats item 1 or item 2.",
+   "box": {
+    "patient": "Female, 31 years old",
+    "cc": "\"My left jaw used to click when I opened wide, and two days ago it suddenly stopped clicking and won't open all the way.\" (clicking 2 years; limited opening 2 days)",
+    "hx": [
+     "Generalized anxiety disorder",
+     "Sertraline (Zoloft®) 50 mg daily",
+     "Reports nighttime jaw clenching during work deadlines; no prior jaw trauma",
+     "Routine dental cleanings every 6 months; mild incisal wear",
+     "No known drug allergies",
+     "Office administrator; never smoked; exercises 4 days a week"
+    ],
+    "findings": [
+     "BP 116/72 mmHg, pulse 74/min, temperature 36.7 °C",
+     "Maximal unassisted interincisal opening 24 mm with deflection of the mandibular midline to the left",
+     "Localized tenderness immediately anterior to the left tragus on palpation; no joint click heard or palpated bilaterally",
+     "Intact bilateral facial expression, corneal blink reflex, and facial light touch",
+     "Complete permanent dentition excluding third molars; no caries or percussion tenderness"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "tmj-disc-displacement",
+     "refs": [
+      "JNT-6",
+      "TMJ-4",
+      "TMJ-6"
+     ],
+     "cog": 3,
+     "stem": "Asks which structural change inside the left joint best explains the sudden loss of clicking paired with restricted opening and left deflection (key: progression from reducing to non-reducing anterior disc displacement blocking forward condylar translation in the upper joint compartment)."
+    },
+    {
+     "phase": "dx",
+     "concept": "tmj-sensory-innervation",
+     "refs": [
+      "JNT-3",
+      "CNV-8"
+     ],
+     "cog": 2,
+     "stem": "Asks which branch of the mandibular nerve (CN V3) primarily conveys sensory innervation from the posterior joint capsule and retrodiscal tissue responsible for her preauricular tenderness (key: auriculotemporal nerve)."
+    },
+    {
+     "phase": "dx",
+     "concept": "trigeminal-proprioception-nuclei",
+     "refs": [
+      "CNV-1",
+      "JNT-3",
+      "JNT-4"
+     ],
+     "cog": 1,
+     "stem": "Unlike general tactile and nociceptive cell bodies housed in the trigeminal ganglion, asks where the primary sensory neuron cell bodies monitoring masticatory muscle and jaw proprioception uniquely reside (key: inside the central nervous system in the mesencephalic trigeminal nucleus)."
+    }
+   ]
+  },
+  {
+   "id": "c-anat-0005",
+   "units": [
+    "anat"
+   ],
+   "outline": "An 8-year-old girl with a history of repaired congenital unilateral left cleft lip (intact palate) presents in mixed dentition with deep caries and a buccal parulis on tooth K; the periapical radiograph shows an interradicular furcation radiolucency under tooth K and wide, flared open root apices on recently erupted tooth 19. Items: which embryonic fusion failure during gestational weeks 4-8 caused her unilateral upper lip defect (key failure of the maxillary prominence to unite with the medial nasal prominence, EMB-8, EMB-9); which primary molar anatomical feature explains why pulpal inflammation in tooth K produced an interradicular furcation radiolucency rather than solely a periapical lesion (key thin furcation floors with abundant furcal accessory canals [~73%-80% of primary molars] communicating with interradicular bone, MRP-10; never key a single study's mm mean); and when tooth 19 shows wide flared apices and fails to respond to an electric pulp test despite an intact crown, what explains both findings in an 8-year-old (key normal immature root development before apical convergence of Hertwig's epithelial root sheath ~2-3 years post-eruption, paired with incomplete maturation of Raschkow's plexus and A-delta fibers causing false-negative EPT, ERP-6, TDV-8, EDP-9). The box states the repaired cleft lip, tooth K furcation radiolucency, and tooth 19 open apices without naming any embryonic prominence, accessory canals, HERS, or Raschkow's plexus; zero leaks across items.",
+   "box": {
+    "patient": "Female, 8 years old",
+    "cc": "Mother reports, \"Her upper front adult teeth came in months ago, but her lower left baby back tooth hurts when she chews and there is a bump on her gums.\" (2 weeks)",
+    "hx": [
+     "Congenital unilateral left cleft lip repaired surgically at 4 months of age; palate intact",
+     "No current medications",
+     "Routine pediatric well-child care; normal growth and speech",
+     "Last dental exam 18 months ago; lives in a community with fluoridated drinking water",
+     "No known drug allergies",
+     "Third-grade student; accompanied by her mother"
+    ],
+    "findings": [
+     "BP 102/64 mmHg, pulse 86/min, temperature 36.8 °C",
+     "Well-healed vertical scar on the left upper lip adjacent to the philtrum; hard and soft palate intact",
+     "Mixed dentition: permanent first molars and maxillary/mandibular incisors erupted; primary canines and primary molars present",
+     "Tooth K: deep occlusal caries with a localized buccal parulis; tooth 19 is intact and caries-free",
+     "Periapical radiograph, lower left posterior: radiolucency in the interradicular furcation region of tooth K over the developing crown of tooth 20; tooth 19 exhibits wide, flared apical root walls"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "cleft-lip-vs-palate-embryo",
+     "refs": [
+      "EMB-8",
+      "EMB-9"
+     ],
+     "cog": 2,
+     "stem": "Asks which embryonic fusion failure during gestational weeks 4-8 produced her unilateral upper lip defect (key: failure of the maxillary prominence to unite with the medial nasal prominence)."
+    },
+    {
+     "phase": "dx",
+     "concept": "primary-molar-furcation-pulp",
+     "refs": [
+      "MRP-10"
+     ],
+     "cog": 3,
+     "stem": "Asks which primary molar anatomical feature best explains why pulpal inflammation in tooth K produced an interradicular furcation radiolucency rather than solely a periapical lesion (key: thin furcation floors containing abundant furcal accessory canals communicating with interradicular bone)."
+    },
+    {
+     "phase": "plan",
+     "concept": "hers-root-open-apex",
+     "refs": [
+      "ERP-6",
+      "TDV-8",
+      "EDP-9"
+     ],
+     "cog": 3,
+     "stem": "Electric pulp testing of intact tooth 19 produces no response, and her mother worries the wide flared root apices indicate root damage. Asks what explains both the radiographic root shape and the negative electric test in this 8-year-old (key: normal immature root formation prior to apical convergence of Hertwig's epithelial root sheath 2-3 years post-eruption, with incomplete maturation of Raschkow's plexus and A-delta fibers making electric pulp testing unreliable)."
+    }
+   ]
+  }
+ ]
+}
