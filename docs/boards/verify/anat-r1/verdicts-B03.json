@@ -1,0 +1,182 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Current Findings bullet 1 says 'endodontic access is planned' in present tense while bullet 3 says sharp sensitivity persists 'during access preparation', creating a minor tense/chronology mismatch.",
+        "suggestion": "Change bullet 1 to 'Tooth 30 has deep distal caries with lingering thermal pain, and endodontic therapy is initiated' (or 'was planned')."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option B ('Isolated hypoglossal canal schwannoma compressing CN XII') is not a clinical syndrome—breaking parallelism with A, C, and D when the stem specifically asks for 'which clinical syndrome and skull-base location'—and its wording ('Isolated... compressing CN XII') directly contradicts the multi-nerve and autonomic deficits in the stem and box, making it a non-functioning distractor.",
+        "suggestion": "Replace Option B with a parallel multi-nerve skull-base syndrome (for example, Collet-Sicard syndrome affecting CN IX–XII at the skull base without sympathetic involvement, or another parallel eponymous multi-cranial-nerve syndrome supported by a fact record)."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem's opening ('Synthesizing all cranial nerve and autonomic deficits...') reads like a test-writer instruction rather than a natural clinical question.",
+        "suggestion": "Reword to 'Based on these clinical findings, which syndrome and skull-base location are most likely?'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Option B ('Painful trigeminal neuropathy with continuous burning pain from peripheral V2 axon injury') inserts the disqualifying symptom clause 'with continuous burning pain'—the only option structured with a symptom phrase—which directly contradicts the box's 'sudden electric jolts... Completely pain-free between attacks' and lets students eliminate the best distractor without knowing how painful trigeminal neuropathy presents.",
+        "suggestion": "Remove the symptom clause so Option B reads 'Painful trigeminal neuropathy from peripheral V2 axon injury', matching the '[Diagnosis] from [mechanism]' structure of Options A, C, and D."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option D specifies 'Classical trigeminal neuralgia' (neurovascular compression), which clinically requires brain MRI to distinguish definitively from idiopathic or secondary trigeminal neuralgia, yet no MRI is listed in the box. Because no other TN subtype is offered and the stem asks what 'best explains' the findings, D remains the single best answer.",
+        "suggestion": "Either add an MRI finding showing neurovascular contact at the right trigeminal root entry zone or phrase Option D as 'Trigeminal neuralgia, most commonly from arterial compression at the nerve root entry zone'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option C ('Malignant numb chin neuropathy from perineural spread along V3 through foramen ovale') slightly muddles causality: numb chin syndrome arises from local jaw or metastatic involvement of the inferior alveolar/mental nerve (which can then spread retrogradely along V3 through foramen ovale), whereas compression at foramen ovale would affect the entire V3 division rather than an isolated numb chin.",
+        "suggestion": "Reword Option C to 'Malignant numb chin neuropathy from neoplastic infiltration of the inferior alveolar or mental nerve'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option C (Stylomastoid foramen) is not an opening of the middle cranial fossa (it exits the temporal bone inferiorly for CN VII), making it slightly easier to eliminate given the stem's 'exit the middle cranial fossa' wording.",
+        "suggestion": "Consider replacing Option C with another middle cranial fossa opening such as foramen spinosum or foramen lacerum."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged as cognitive level 1, though students must first localize the sensory deficits to V2 from the clinical findings before recalling its exit foramen (closer to cognitive level 2).",
+        "suggestion": "Consider updating cognitive level to 2."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem explicitly names 'the damaged vagus nerve', even though the patient box carefully avoids naming CN X and presents diagnostic findings (hoarseness, nasal reflux, left palatal droop, rightward uvula deviation, midline tongue, symmetric shrug) meant to require clinical localization. This makes the entire vignette decorative and drops a tagged level-2 diagnostic item to standalone recall.",
+        "suggestion": "Replace 'the damaged vagus nerve' in the stem with 'the damaged cranial nerve' so students must localize the lesion to CN X from the clinical findings."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Options A ('Palatopharyngeus'), B ('Palatoglossus'), and C ('Levator veli palatini') all contain the lexical root 'palat-', whereas the keyed answer D ('Stylopharyngeus') is the lone option without 'palat-', creating a 3-vs-1 odd-one-out cue.",
+        "suggestion": "Replace one 'palat-' distractor (such as Option A or C) with a non-'palat-' vagal-innervated palatal/pharyngeal muscle like 'Musculus uvulae' or 'Superior pharyngeal constrictor' (avoiding salpingopharyngeus due to the source note in CNX-1)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Current Findings bullet 2 states 'Touching the left posterior pharyngeal wall elicits minimal palatal contraction despite intact tactile awareness.' Because the gag reflex projects bilaterally to motor nuclei, touching the left pharynx with intact left CN IX and an isolated left CN X lesion should still produce brisk right-sided palatal contraction while the left soft palate fails to elevate; omitting laterality implies impaired bilateral contraction.",
+        "suggestion": "Specify 'Touching the left posterior pharyngeal wall elicits minimal left-sided palatal elevation despite intact tactile awareness and brisk right-sided contraction'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option D describes the nerve staying tightly bound 'anteriorly beside the first molar root', which falls outside the region asked by the stem ('around tooth 32... in this region') and allows elimination on anatomic location alone before testing whether the nerve diverges medially.",
+        "suggestion": "Reword Option D to describe an incorrect course in the third molar/retromolar region (e.g., running along the buccal cortex or deep beneath the mylohyoid muscle beside tooth 32)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option A is the only option using hedged phrasing ('can lie'), whereas Options B, C, and D use categorical verbs (with 'throughout' in B). While 'can' is anatomically accurate given the 4.6%–21.0% crest-high incidence, matching phrasing reduces test-wiseness cues.",
+        "suggestion": "Soften categorical phrasing in B (e.g., drop 'throughout') or phrase all options using parallel anatomical descriptors."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Option C is the only option assigning general sensation to CN V3. Because the history explicitly reports radiofrequency lesioning near the left foramen ovale for 'trigeminal neuralgia' followed by loss of general sensation with preserved taste, a student can select C from the first four words ('CN V3 carries general sensation') without knowing CN VII or papillae innervation. Conversely, knowing only that filiform papillae lack taste buds eliminates A and D ('filiform taste'), while Option B includes the absolute cue word 'only' and misassigns CN IX to the anterior tongue.",
+        "suggestion": "Balance the options in a 2x2 structure so at least one distractor also begins with 'CN V3 carries general sensation' while erring on the taste nerve or papillae type (for example, 'CN V3 carries general sensation and filiform input; CN IX carries fungiform taste' or 'CN V3 carries general sensation and fungiform input; CN VII carries filiform taste'), and remove the absolute word 'only' from Option B."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Options A, C, and D all specify a peripheral 'CN VII lesion', whereas the keyed answer B is the sole 'central UMN lesion' option. This creates a 3-vs-1 odd-one-out cue and fails to test contralateral laterality (a student who recognizes a central stroke picks B without needing to know left vs. right). In addition, Option A ('Left peripheral CN VII lesion') is clinically implausible for right-sided facial droop.",
+        "suggestion": "Replace Option A with 'Right central upper motor neuron lesion between the cortex and pontine facial nucleus' so the options form a balanced 2x2 comparison of central vs. peripheral lesions and genuinely test laterality."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem begins 'Before suspending dental treatment and activating emergency medical services...', which awkwardly implies pausing to localize the lesion before stopping treatment and calling EMS during an acute suspected stroke.",
+        "suggestion": "Reword to 'While immediately suspending dental treatment and activating emergency medical services, which anatomical lesion site best accounts for these neurological findings?'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option B uses the undefined abbreviation 'UMN'.",
+        "suggestion": "Spell out 'upper motor neuron' in Option B."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks 'An infranuclear lower motor neuron lesion of which cranial nerve and muscle best explains this tongue deviation?', which grammatically attributes a lower motor neuron lesion to a muscle.",
+        "suggestion": "Reword to 'An infranuclear lower motor neuron lesion of which cranial nerve, weakening which muscle, best explains this tongue deviation?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The 'Why' line for Option C states 'whereas styloglossus elevates the tongue under CN XII control and does not produce left lingual atrophy', awkwardly implying that a muscle produces atrophy.",
+        "suggestion": "Clarify that CN IX provides motor fibers only to stylopharyngeus (not styloglossus, which is innervated by CN XII) and that a CN IX lesion does not produce lingual atrophy."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Both Current Findings bullet 3 ('compressing the right mandibular nerve (CN V3) at foramen ovale') and the stem ('complete lesion of the right mandibular nerve') explicitly name the affected nerve, making the clinical signs decorative and shifting the item toward cognitive level 1 recall rather than cognitive level 2 / phase dx localization.",
+        "suggestion": "To keep cognitive level 2 and phase dx, state in Findings bullet 3 that MRI shows a mass compressing the nerve traversing the right foramen ovale and ask in the stem about 'a complete lesion of this nerve'; otherwise tag as cognitive level 1."
+      }
+    ]
+  }
+]

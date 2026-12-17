@@ -1,7 +1,9 @@
 // Head and neck anatomy, oral histology and embryology (U1): the items and cases of blueprint.json (T-21 part B,
-// 2026-12-16), drafted by helper agents from the fact records and checked by fresh checker agents
+// 2026-12-17), drafted by helper agents from the fact records and checked by fresh checker agents
 // (docs/boards/verify/anat-r1 on). Every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-16';
+const R1x1 = {"on":"2026-12-17","by":"checker x1, stage 4 (verify/anat-r1; not high-risk)","round":1};
+const R1x2 = {"on":"2026-12-17","by":"checker x2, stage 4 (verify/anat-r1)","round":1};
 const BASE = {
   lec: 'anat', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -27,7 +29,8 @@ const items = [
     diff: 2,
     concept: "sialolithiasis-submandibular",
     sec: "anat-salivary",
-    hy: "Most common major salivary obstruction: 80%-90% occur in Wharton's duct due to its upward course and alkaline mucinous calcium-rich saliva, with ~20% radiolucent on plain radiographs."
+    hy: "Most common major salivary obstruction: 80%-90% occur in Wharton's duct due to its upward course and alkaline mucinous calcium-rich saliva, with ~20% radiolucent on plain radiographs.",
+    checked: R1x2
   },
   { ...BASE,
     id: "b-anat-0102",
@@ -106,7 +109,8 @@ const items = [
     diff: 2,
     concept: "mylohyoid-space-spread",
     sec: "anat-fascial-spaces",
-    hy: "Fundamental anatomical rule of odontogenic spread: mylohyoid and buccinator attachments direct cortical perforations into sublingual vs submandibular or vestibular vs buccal spaces and govern intraoral vs extraoral drainage."
+    hy: "Fundamental anatomical rule of odontogenic spread: mylohyoid and buccinator attachments direct cortical perforations into sublingual vs submandibular or vestibular vs buccal spaces and govern intraoral vs extraoral drainage.",
+    checked: R1x2
   },
   { ...BASE,
     id: "b-anat-0106",
@@ -144,7 +148,8 @@ const items = [
     cog: 3,
     diff: 3,
     concept: "parapharyngeal-danger-spread",
-    sec: "anat-fascial-spaces"
+    sec: "anat-fascial-spaces",
+    checked: R1x2
   },
   { ...BASE,
     id: "b-anat-0108",
@@ -204,7 +209,8 @@ const items = [
     diff: 2,
     concept: "pdl-fibers-and-mechanoreception",
     sec: "anat-perio-mucosa",
-    hy: "Connects periodontal histology to clinical diagnosis and orthodontics: oblique fibers resist intrusive loads, mechanoreceptors localize percussion pain unlike pulp, and pressure-tension signaling remodels alveolar bone."
+    hy: "Connects periodontal histology to clinical diagnosis and orthodontics: oblique fibers resist intrusive loads, mechanoreceptors localize percussion pain unlike pulp, and pressure-tension signaling remodels alveolar bone.",
+    checked: R1x2
   },
   { ...BASE,
     id: "b-anat-0111",
@@ -224,7 +230,8 @@ const items = [
     diff: 2,
     concept: "molar-root-canal-variants",
     sec: "anat-eruption-morph",
-    hy: "Highest-yield endodontic root morphology: MB2 in maxillary first molars, distolingual radix entomolaris in mandibular first molars, and C-shaped canals in mandibular second molars."
+    hy: "Highest-yield endodontic root morphology: MB2 in maxillary first molars, distolingual radix entomolaris in mandibular first molars, and C-shaped canals in mandibular second molars.",
+    checked: R1x2
   },
   { ...BASE,
     id: "b-anat-0112",
@@ -263,7 +270,8 @@ const items = [
     diff: 3,
     concept: "tmj-disc-displacement",
     sec: "anat-mastication-tmj",
-    hy: "Core TMJ pathomechanics: anterior disc displacement with reduction clicks without restricting opening, whereas progression to non-reducing displacement blocks upper-compartment translation and locks the jaw."
+    hy: "Core TMJ pathomechanics: anterior disc displacement with reduction clicks without restricting opening, whereas progression to non-reducing displacement blocks upper-compartment translation and locks the jaw.",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0114",
@@ -282,7 +290,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "tmj-sensory-innervation",
-    sec: "anat-mastication-tmj"
+    sec: "anat-mastication-tmj",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0115",
@@ -301,7 +310,8 @@ const items = [
     cog: 1,
     diff: 2,
     concept: "trigeminal-proprioception-nuclei",
-    sec: "anat-cn-v-vii"
+    sec: "anat-cn-v-vii",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0116",
@@ -359,7 +369,8 @@ const items = [
     cog: 3,
     diff: 3,
     concept: "hers-root-open-apex",
-    sec: "anat-tooth-dev-hist"
+    sec: "anat-tooth-dev-hist",
+    checked: R1x2
   },
   { ...BASE,
     id: "b-anat-0119",
@@ -379,7 +390,8 @@ const items = [
     diff: 2,
     concept: "lingual-nerve-floor-course",
     sec: "anat-cn-v-vii",
-    hy: "Highest-risk surgical nerve in dentistry: hugs the mandibular third-molar lingual plate and crest, then loops lateral, inferior, and medial around Wharton's duct in the oral floor."
+    hy: "Highest-risk surgical nerve in dentistry: hugs the mandibular third-molar lingual plate and crest, then loops lateral, inferior, and medial around Wharton's duct in the oral floor.",
+    checked: R1x2
   },
   { ...BASE,
     id: "b-anat-0120",
@@ -398,7 +410,8 @@ const items = [
     cog: 1,
     diff: 1,
     concept: "trigeminal-divisions-foramina",
-    sec: "anat-cn-v-vii"
+    sec: "anat-cn-v-vii",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0121",
@@ -418,7 +431,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "v3-motor-and-branching",
-    sec: "anat-cn-v-vii"
+    sec: "anat-cn-v-vii",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0122",
@@ -437,7 +451,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "maxillary-ian-block-anatomy",
-    sec: "anat-cn-v-vii"
+    sec: "anat-cn-v-vii",
+    checked: R1x2
   },
   { ...BASE,
     id: "b-anat-0123",
@@ -593,7 +608,8 @@ const items = [
     cog: 2,
     diff: 1,
     concept: "mastication-muscle-actions",
-    sec: "anat-mastication-tmj"
+    sec: "anat-mastication-tmj",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0131",
@@ -612,7 +628,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "tmj-compartments-and-ligaments",
-    sec: "anat-mastication-tmj"
+    sec: "anat-mastication-tmj",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0132",
@@ -806,7 +823,8 @@ const items = [
     cog: 1,
     diff: 1,
     concept: "salivary-glands-autonomic-histology",
-    sec: "anat-salivary"
+    sec: "anat-salivary",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0142",
@@ -826,7 +844,8 @@ const items = [
     diff: 2,
     concept: "cleft-lip-vs-palate-embryo",
     sec: "anat-embryo-clefts",
-    hy: "Distinct developmental timing and mechanism: cleft lip reflects failed maxillary-medial nasal fusion (weeks 4-8, male-predominant), whereas isolated cleft palate reflects failed palatal shelf elevation or fusion (weeks 5-12, female-predominant)."
+    hy: "Distinct developmental timing and mechanism: cleft lip reflects failed maxillary-medial nasal fusion (weeks 4-8, male-predominant), whereas isolated cleft palate reflects failed palatal shelf elevation or fusion (weeks 5-12, female-predominant).",
+    checked: R1x2
   },
   { ...BASE,
     id: "b-anat-0143",
@@ -846,7 +865,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "neural-crest-vs-non-crest-origins",
-    sec: "anat-embryo-clefts"
+    sec: "anat-embryo-clefts",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0144",
@@ -865,7 +885,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "pharyngeal-arches-derivatives",
-    sec: "anat-embryo-clefts"
+    sec: "anat-embryo-clefts",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0145",
@@ -942,7 +963,8 @@ const items = [
     cog: 1,
     diff: 1,
     concept: "odontogenesis-stages-and-primordia",
-    sec: "anat-tooth-dev-hist"
+    sec: "anat-tooth-dev-hist",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0149",
@@ -1020,7 +1042,8 @@ const items = [
     diff: 1,
     concept: "pdl-fibers-and-mechanoreception",
     sec: "anat-perio-mucosa",
-    hy: "Connects periodontal histology to clinical diagnosis and orthodontics: oblique fibers resist intrusive loads, mechanoreceptors localize percussion pain unlike pulp, and pressure-tension signaling remodels alveolar bone."
+    hy: "Connects periodontal histology to clinical diagnosis and orthodontics: oblique fibers resist intrusive loads, mechanoreceptors localize percussion pain unlike pulp, and pressure-tension signaling remodels alveolar bone.",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0153",
@@ -1058,7 +1081,8 @@ const items = [
     cog: 1,
     diff: 1,
     concept: "cementum-and-alveolar-bone",
-    sec: "anat-perio-mucosa"
+    sec: "anat-perio-mucosa",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0155",
@@ -1078,7 +1102,8 @@ const items = [
     cog: 2,
     diff: 1,
     concept: "oral-mucosa-types-and-permeability",
-    sec: "anat-perio-mucosa"
+    sec: "anat-perio-mucosa",
+    checked: R1x1
   },
   { ...BASE,
     id: "b-anat-0156",
@@ -1098,7 +1123,8 @@ const items = [
     diff: 2,
     concept: "molar-root-canal-variants",
     sec: "anat-eruption-morph",
-    hy: "Highest-yield endodontic root morphology: MB2 in maxillary first molars, distolingual radix entomolaris in mandibular first molars, and C-shaped canals in mandibular second molars."
+    hy: "Highest-yield endodontic root morphology: MB2 in maxillary first molars, distolingual radix entomolaris in mandibular first molars, and C-shaped canals in mandibular second molars.",
+    checked: R1x2
   },
   { ...BASE,
     id: "b-anat-0157",
@@ -1191,7 +1217,7 @@ const cases = [
     stim: [], items: ["b-anat-0109","b-anat-0110","b-anat-0111","b-anat-0112"], beats: {}, added: ADDED, checked: null },
   { id: "c-anat-0004", units: ["anat"],
     box: {"patient":"Female, 31 years old","cc":"\"My left jaw used to click when I opened wide, and two days ago it suddenly stopped clicking and won't open all the way.\" (clicking 2 years; limited opening 2 days)","hx":["Generalized anxiety disorder","Sertraline (Zoloft®) 50 mg daily","Reports nighttime jaw clenching during work deadlines; no prior jaw trauma","Routine dental cleanings every 6 months; mild incisal wear","No known drug allergies","Office administrator; never smoked; exercises 4 days a week"],"findings":["BP 116/72 mmHg, pulse 74/min, temperature 36.7 °C","Maximal unassisted interincisal opening 24 mm with deflection of the mandibular midline to the left","Localized tenderness immediately anterior to the left tragus on palpation; no joint click heard or palpated bilaterally","Intact bilateral facial expression, corneal blink reflex, and facial light touch","Complete permanent dentition excluding third molars; no caries or percussion tenderness"]},
-    stim: [], items: ["b-anat-0113","b-anat-0114","b-anat-0115"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-anat-0113","b-anat-0114","b-anat-0115"], beats: {}, added: ADDED, checked: R1x1 },
   { id: "c-anat-0005", units: ["anat"],
     box: {"patient":"Female, 8 years old","cc":"Mother reports, \"Her upper front adult teeth came in months ago, but her lower left baby back tooth hurts when she chews and there is a bump on her gums.\" (2 weeks)","hx":["Congenital unilateral left cleft lip repaired surgically at 4 months of age; palate intact","No current medications","Routine pediatric well-child care; normal growth and speech","Last dental exam 18 months ago; lives in a community with fluoridated drinking water","No known drug allergies","Third-grade student; accompanied by her mother"],"findings":["BP 102/64 mmHg, pulse 86/min, temperature 36.8 °C","Well-healed vertical scar on the left upper lip adjacent to the philtrum; hard and soft palate intact","Mixed dentition: permanent first molars and maxillary/mandibular incisors erupted; primary canines and primary molars present","Tooth K: deep occlusal caries with a localized buccal parulis; tooth 19 is intact and caries-free","Periapical radiograph, lower left posterior: radiolucency in the interradicular furcation region of tooth K over the developing crown of tooth 20; tooth 19 exhibits wide, flared apical root walls"]},
     stim: [], items: ["b-anat-0116","b-anat-0117","b-anat-0118"], beats: {}, added: ADDED, checked: null }
