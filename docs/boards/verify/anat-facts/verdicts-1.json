@@ -30,25 +30,25 @@
     "fix": "Attach the supporting quotes from anat-trigem-facial-2026 (Section 4/7.4 for intraparotid auriculotemporal–CN VII connections and Section 7.7 for neural communications as PNTS conduits) and anat-masticator-2013 (MRI sentence citing cavernous sinus and Meckel's cave), trim or quote 'most consistently involving V3', and correct quote [2]'s loc to '7.9. Trigeminal Neuropathy as a Sentinel Sign'."
   },
   {
-    "id": "CN7-6",
+    "id": "FAC-6",
     "verdict": "fix",
-    "problem": "(1) Dangerous laterality ambiguity in claim: shifting the sentence subject to 'a central lesion' makes '(often accompanied by ipsilateral hemiparesis)' read as hemiparesis ipsilateral to the central brain lesion rather than ipsilateral to the facial weakness (contralateral to the lesion). Quote [0] says 'Central facial palsy predominates on the lower part of the face and is more often associated with ipsilateral hemiparesis' (i.e., same side as the palsy, opposite the UMN lesion). (2) 'drooping of the mouth corner' is absent from both quotes attached to CN7-6 (it appears in anat-facial-palsy-2022 outside quote [0]).",
+    "problem": "(1) Dangerous laterality ambiguity in claim: shifting the sentence subject to 'a central lesion' makes '(often accompanied by ipsilateral hemiparesis)' read as hemiparesis ipsilateral to the central brain lesion rather than ipsilateral to the facial weakness (contralateral to the lesion). Quote [0] says 'Central facial palsy predominates on the lower part of the face and is more often associated with ipsilateral hemiparesis' (i.e., same side as the palsy, opposite the UMN lesion). (2) 'drooping of the mouth corner' is absent from both quotes attached to FAC-6 (it appears in anat-facial-palsy-2022 outside quote [0]).",
     "fix": "Rewrite claim unambiguously to state that a central (UMN) lesion above the pontine facial nucleus weakens the contralateral lower face, often accompanied by hemiparesis on the same (contralateral-to-lesion) side of the body; either remove 'drooping of the mouth corner' or attach the Section 1 symptom quote from anat-facial-palsy-2022."
   },
   {
-    "id": "CN7-7",
+    "id": "FAC-7",
     "verdict": "fix",
     "problem": "(1) Missing stem_names despite explicitly contrasting guideline corticosteroid windows (within 48 hours per CMAJ vs within 72 hours per adult/AAO-HNSF guidelines) and warning item authors in conditions to specify the guideline. (2) Claim includes unquoted details: 'in the geniculate ganglion' for Ramsay Hunt syndrome (absent from both cited sources on this record), 'routine lab work and imaging are unwarranted unless atypical, recurrent, progressive, or unimproved' (quote [3] states only 'no tests are indicated unless the presentation is atypical', and 'recurrent' is not listed as a workup/imaging trigger in the attached quotes), and 'night patch' (quote [5] says 'eye patch').",
     "fix": "Add stem_names (e.g., ['CMAJ', 'AAO-HNSF'] or ['CMAJ', 'adult guidelines']) to enforce guideline attribution for the 48-vs-72 h cutoff; either cite anat-trigem-facial-2026 for 'geniculate ganglion' and attach anat-bell-palsy-2022's follow-up investigation sentence ('new symptoms, progressive weakness or incomplete recovery') or trim those unquoted extras (removing 'recurrent' and 'night')."
   },
   {
-    "id": "CN7-8",
+    "id": "FAC-8",
     "verdict": "fix",
     "problem": "(1) Claim adds unquoted details: 'the intraparotid plexus of five terminal branches' is absent from all attached quotes, and 'vestibular schwannoma resection, and cochlear implantation' plus 'helps localize and protect the nerve' lie outside the attached quotes in anat-facial-iatrogenic-2023. (2) Claim states EMG parotidectomy benefits (decreased permanent weakness, palsy severity, surgical duration, and recovery time) categorically without the adjacent limitations in anat-facial-iatrogenic-2023 (only 4 parotidectomy studies, 1 cited study [23] for duration/severity/recovery time, mostly retrospective designs, and Conclusions hedging that EMG 'may reduce' risk and requires additional studies for long-term benefit).",
-    "fix": "Remove 'the intraparotid plexus of five terminal branches' from claim (or cross-reference CN7-3 in conditions), attach the anat-facial-iatrogenic-2023 sentences covering vestibular schwannoma, cochlear implantation, and 'locating and protecting' if retaining them, and hedge the parotidectomy EMG outcomes while noting the small, predominantly retrospective evidence base in conditions."
+    "fix": "Remove 'the intraparotid plexus of five terminal branches' from claim (or cross-reference FAC-3 in conditions), attach the anat-facial-iatrogenic-2023 sentences covering vestibular schwannoma, cochlear implantation, and 'locating and protecting' if retaining them, and hedge the parotidectomy EMG outcomes while noting the small, predominantly retrospective evidence base in conditions."
   },
   {
-    "id": "CN7-9",
+    "id": "FAC-9",
     "verdict": "pass",
     "problem": "",
     "fix": ""

@@ -66,6 +66,27 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
+**For anat part B (60 items, 18 in 5 cases, `BUILD_SPEC.md` 3.1),** from T-21 part A (2026-12-16; blueprint
+`src/boards/units/anat/blueprint.json`, fact fixes `verify/anat-facts/fixes.md`, notes review `verify/anat-notes-draft/review.md`):
+- Ids from `b-anat-0101`, cases `c-anat-0001` to `0005` (4/4/4/3/3 = 18 items; 42 standalones). Cog 6/38/16 (level 3 26.7%,
+  level 1 10.0%), 8 standalone-only negatives (`7 except`, `1 least`), 50 concepts (10 `hy`, 1 per section, `siblings: 2`
+  each). Foundation knowledge asked inside clinical stems (`FK1`, `FK4`, `FK2`; `CC3`, `CC5`, `CC19`, `CC33`).
+- `refs` in `blueprint.json` are 100% `verified` records (zero `partial` records cited). Do **not** key on the 10 `partial`
+  records (`FAC-9`, `MUS-6`, `JNT-1`, `JNT-2`, `VAS-3`, `VAS-6`, `LYM-1`, `LYM-2`, `LYM-3`, `SAL-2`) or past any record's
+  `conditions` (all detailed in `blueprint.json`'s `plan.notes`).
+- `stem_names` required when keying numbers/windows: `FAC-7` (`["CMAJ", "adult guidelines"]` for 48 h vs. 72 h Bell palsy
+  steroids), `VAS-2` (`["meta-analysis", "CTA"]` for maxillary artery lateral/medial/intramuscular rates). Also keep
+  population/study caveats on `EDP-10` (qualitative outward > inward hydrodynamic rule only; never key cat ~460 um/s
+  velocities as human cutoffs), `ERP-3` / `ERP-7` (single-study rates), `MRP-4` (MB2 range), `MRP-8` (separate C-shaped
+  prevalence from >20% all non-Vertucci RCCs in Chinese cohorts), and `MRP-10` (thin primary furcation floor qualitatively;
+  never key 0.81 mm as a universal mean).
+- Fact gaps (no record, so key nothing on them): condylar/fossa fibrocartilage vs. hyaline cartilage (`JNT-1`), explicit
+  avascularity of the intermediate disc zone (`JNT-2`), first-part maxillary origin of the inferior alveolar artery (`VAS-3`),
+  retromandibular vein/ECA layering inside parotid (`SAL-1`, `VAS-6`), surgical neck-level labels `IA`/`IB`/`III–V`
+  (`LYM-1`..`3`), needle penetration into the parotid capsule during IANB (`FAC-9`), individual keratinized/non-keratinized
+  epithelial strata names & Langerhans/Merkel cells (`MUC-1`), flared primary roots/cervical enamel bulge (`MRP-10`),
+  tooth-by-tooth canine-to-canine palatal boundary (`CNV-4`), and morphodifferentiation stage anomalies (`TDV-11`).
+
 **For oms to reach its 48 (`BUILD_SPEC.md` 3.1),** from T-21 part B (2026-12-16: 45 checked items, 23 in 7 cases; verdicts in
 `verify/oms-r1` to `oms-r3`):
 - **Write again, new ids from `b-oms-0149`, the three dropped items** (blueprint concept: what failed): incisional-vs-excisional
@@ -271,7 +292,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (2026-12-15: 80 of 84, four to write again, its open list above). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Part A done** (2026-12-16: notes, 107 facts, blueprint of 48; part B next, its open list above). Remaining Part A choices are anat, physio, micro and gpath. Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (2026-12-15: 80 of 84, four to write again, its open list above). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). Remaining Part A choices are physio, micro and gpath. Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.

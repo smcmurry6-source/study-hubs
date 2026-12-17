@@ -125,7 +125,7 @@
    "see": [
     "CNV-2",
     "CNV-13",
-    "CN7-5"
+    "FAC-5"
    ],
    "units": [
     "anat",
@@ -165,7 +165,7 @@
    "see": [
     "CNV-2",
     "CNV-5",
-    "CN7-5"
+    "FAC-5"
    ],
    "units": [
     "anat",
@@ -333,7 +333,7 @@
    "see": [
     "CNV-7",
     "CNV-11",
-    "CN7-4",
+    "FAC-4",
     "CNX-2"
    ],
    "units": [
@@ -465,7 +465,7 @@
    ],
    "see": [
     "CNV-10",
-    "CN7-4",
+    "FAC-4",
     "CNX-10"
    ],
    "units": [
@@ -570,8 +570,8 @@
    "see": [
     "CNV-1",
     "CNV-3",
-    "CN7-3",
-    "CN7-6"
+    "FAC-3",
+    "FAC-6"
    ],
    "units": [
     "anat",
@@ -689,8 +689,8 @@
    "see": [
     "CNV-5",
     "CNV-9",
-    "CN7-8",
-    "CN7-9"
+    "FAC-8",
+    "FAC-9"
    ],
    "units": [
     "anat",
@@ -706,7 +706,7 @@
    ]
   },
   {
-   "id": "CN7-1",
+   "id": "FAC-1",
    "status": "verified",
    "risk": "low",
    "claim": "The facial nerve (CN VII) is a mixed nerve made up of the motor proper and the nervus intermedius (conveying taste, general sensation from the posterior concha/external auditory canal, and parasympathetics). Exiting at the pontomedullary junction, it crosses the cerebellopontine cistern and enters the internal acoustic meatus anterosuperior to CN VIII ('Seven Up, Coke Down'). Within the petrous temporal bone it courses through the facial canal—divided into labyrinthine, tympanic, and mastoid segments—forming a sharp bend at the geniculate ganglion near the meatal fundus before exiting the skull base via the stylomastoid foramen.",
@@ -734,10 +734,10 @@
     }
    ],
    "see": [
-    "CN7-2",
-    "CN7-3",
-    "CN7-4",
-    "CN7-5"
+    "FAC-2",
+    "FAC-3",
+    "FAC-4",
+    "FAC-5"
    ],
    "units": [
     "anat",
@@ -747,11 +747,11 @@
    "recorded": "2026-12-16"
   },
   {
-   "id": "CN7-2",
+   "id": "FAC-2",
    "status": "verified",
    "risk": "low",
    "claim": "Along its intratemporal course inside the facial canal, CN VII yields three primary branches: at the geniculate ganglion it gives off the greater petrosal nerve (parasympathetics to the lacrimal gland and oral/nasal/pharyngeal mucosa via the pterygopalatine ganglion), and from its mastoid segment it gives off motor fibers to the stapedius muscle along with the chorda tympani (anterior-tongue taste and submandibular/sublingual parasympathetics).",
-   "conditions": "Damage proximal to each branch accounts for classic associated symptoms in peripheral facial palsy (reduced tearing/dry eye with greater petrosal involvement, hyperacusis with stapedius involvement, and impaired anterior-tongue taste with chorda tympani involvement); see CN7-7.",
+   "conditions": "Damage proximal to each branch accounts for classic associated symptoms in peripheral facial palsy (reduced tearing/dry eye with greater petrosal involvement, hyperacusis with stapedius involvement, and impaired anterior-tongue taste with chorda tympani involvement); see FAC-7.",
    "cites": [
     {
      "src": "anat-facial-iatrogenic-2023",
@@ -770,10 +770,10 @@
     }
    ],
    "see": [
-    "CN7-1",
-    "CN7-4",
-    "CN7-5",
-    "CN7-7"
+    "FAC-1",
+    "FAC-4",
+    "FAC-5",
+    "FAC-7"
    ],
    "units": [
     "anat",
@@ -783,11 +783,11 @@
    "recorded": "2026-12-16"
   },
   {
-   "id": "CN7-3",
+   "id": "FAC-3",
    "status": "verified",
    "risk": "low",
    "claim": "Immediately distal to the stylomastoid foramen, CN VII gives off the posterior auricular nerve plus motor twigs to the stylohyoid and posterior digastric belly. Its main motor trunk then penetrates the parotid gland and fans out into five named terminal rami—temporal, zygomatic, buccal, marginal mandibular, and cervical—that power facial expression muscles including orbicularis oris and buccinator (essential for lip seal and preventing oral residue/anterior spill during swallowing) as well as the platysma.",
-   "conditions": "CN VII also innervates the stapedius muscle intratemporally (CN7-2). Do not cite anat-cranial-nerves-2024 L82 for masseter innervation (that sentence mistakenly names masseter alongside buccinator; masseter is innervated by V3, see CNV-6).",
+   "conditions": "CN VII also innervates the stapedius muscle intratemporally (FAC-2). Do not cite anat-cranial-nerves-2024 L82 for masseter innervation (that sentence mistakenly names masseter alongside buccinator; masseter is innervated by V3, see CNV-6).",
    "cites": [
     {
      "src": "anat-facial-palsy-2022",
@@ -816,9 +816,9 @@
     }
    ],
    "see": [
-    "CN7-1",
-    "CN7-2",
-    "CN7-8",
+    "FAC-1",
+    "FAC-2",
+    "FAC-8",
     "CNV-6"
    ],
    "units": [
@@ -829,7 +829,7 @@
    "recorded": "2026-12-16"
   },
   {
-   "id": "CN7-4",
+   "id": "FAC-4",
    "status": "verified",
    "risk": "medium",
    "claim": "The chorda tympani branches from CN VII inside the facial canal, crosses the middle ear, exits the skull through the petrotympanic fissure, and unites with the lingual nerve (V3) deep to the lateral pterygoid muscle. It carries two distinct pathways: special sensory taste afferents from the anterior two-thirds of the tongue (cell bodies in the geniculate ganglion, projecting via nervus intermedius to the nucleus of the solitary tract) and preganglionic parasympathetic secretomotor fibers (arising from the superior salivatory nucleus) that synapse in the submandibular ganglion—situated along the lingual nerve medial to the superior submandibular gland and lateral to the hyoglossus—to stimulate watery salivation from the submandibular and sublingual glands.",
@@ -862,7 +862,7 @@
     }
    ],
    "see": [
-    "CN7-2",
+    "FAC-2",
     "CNV-11",
     "CNX-10"
    ],
@@ -875,7 +875,7 @@
    "recorded": "2026-12-16"
   },
   {
-   "id": "CN7-5",
+   "id": "FAC-5",
    "status": "verified",
    "risk": "medium",
    "claim": "Preganglionic parasympathetic fibers from the superior salivatory nucleus leave CN VII at the geniculate ganglion as the greater petrosal nerve, pass through the pterygoid canal, and synapse in the pterygopalatine ganglion (located in the pterygopalatine fossa posterosuperior to the maxillary sinus). Postganglionic fibers then supply secretomotor innervation to the lacrimal gland—reaching it via V2 zygomaticofacial/zygomatic communicating branches to the V1 lacrimal nerve—and to the mucosa of the nasal cavity, mouth/palate, and pharynx; interrupting this orbital/midface autonomic relay produces ipsilateral dry eye without facial muscle weakness.",
@@ -903,7 +903,7 @@
     }
    ],
    "see": [
-    "CN7-2",
+    "FAC-2",
     "CNV-3",
     "CNV-4"
    ],
@@ -916,7 +916,7 @@
    "recorded": "2026-12-16"
   },
   {
-   "id": "CN7-6",
+   "id": "FAC-6",
    "status": "verified",
    "risk": "high",
    "claim": "Central (upper motor neuron, UMN) and peripheral (lower motor neuron, LMN) facial palsies are distinguished clinically by forehead sparing. Because upper-face motor neurons receive bilateral cortical input, a central lesion above the pontine facial nucleus spares the forehead muscles and weakens only the contralateral lower face, often accompanied by hemiparesis on that same contralateral side of the body (ipsilateral to the facial weakness). In contrast, a peripheral CN VII (LMN) lesion produces ipsilateral weakness across both the upper and lower face—manifesting as loss of forehead wrinkling, incomplete eyelid closure, flattened nasolabial fold, and drooping of the mouth corner.",
@@ -939,8 +939,8 @@
     }
    ],
    "see": [
-    "CN7-3",
-    "CN7-7",
+    "FAC-3",
+    "FAC-7",
     "CNV-13"
    ],
    "units": [
@@ -955,11 +955,11 @@
    ]
   },
   {
-   "id": "CN7-7",
+   "id": "FAC-7",
    "status": "verified",
    "risk": "high",
    "claim": "Bell palsy is an acute idiopathic peripheral (LMN) facial palsy—presumed linked to HSV-1 reactivation producing local myelin injury, nerve edema, and inflammatory compression—causing sudden unilateral upper- and lower-face weakness often accompanied by dry eye, hyperacusis, taste impairment, and periauricular pain. Diagnosis is clinical (no routine testing unless presentation is atypical; further workup for UMN or compressive lesions is considered for new symptoms, progressive weakness, or incomplete recovery); bilateral palsy warrants evaluation for Lyme disease, sarcoidosis, or Guillain-Barré syndrome, while Ramsay Hunt syndrome (VZV reactivation in the geniculate ganglion) adds vesicles in the external auditory canal and concha. Adult management relies on early oral corticosteroids (within 48 hours per CMAJ guidance; within 72 hours per broader adult guidelines) plus routine eye protection (lubricating drops/ointment, eye patch, sunglasses) to prevent corneal abrasion, keratitis, and ulceration.",
-   "conditions": "Corticosteroid initiation cutoffs differ slightly across named guidelines: CMAJ (anat-bell-palsy-2022) advises within 48 hours (450–500 mg prednisone over 10 days), while adult guidelines cited in anat-facial-palsy-2022 advise within 72 hours; specify the clinical guideline or avoid testing the exact 48-vs-72 h boundary. While our sources verify the intratemporal branch order (CN7-2) and Bell palsy symptoms (dry eye, hyperacusis, impaired taste), they do not include an explicit topodiagnostic canal-localization table.",
+   "conditions": "Corticosteroid initiation cutoffs differ slightly across named guidelines: CMAJ (anat-bell-palsy-2022) advises within 48 hours (450–500 mg prednisone over 10 days), while adult guidelines cited in anat-facial-palsy-2022 advise within 72 hours; specify the clinical guideline or avoid testing the exact 48-vs-72 h boundary. While our sources verify the intratemporal branch order (FAC-2) and Bell palsy symptoms (dry eye, hyperacusis, impaired taste), they do not include an explicit topodiagnostic canal-localization table.",
    "cites": [
     {
      "src": "anat-facial-palsy-2022",
@@ -1008,9 +1008,9 @@
     }
    ],
    "see": [
-    "CN7-2",
-    "CN7-6",
-    "CN7-8"
+    "FAC-2",
+    "FAC-6",
+    "FAC-8"
    ],
    "units": [
     "anat",
@@ -1029,11 +1029,11 @@
    ]
   },
   {
-   "id": "CN7-8",
+   "id": "FAC-8",
    "status": "verified",
    "risk": "high",
    "claim": "Iatrogenic facial nerve injury complicates approximately 4%–6% of head and neck surgeries—especially procedures mobilizing or resecting adjacent structures such as parotidectomy (endangering deep intraparotid auriculotemporal–facial communications), vestibular schwannoma resection, and cochlear implantation. Intraoperative facial nerve monitoring with EMG may reduce iatrogenic injury risk by locating and protecting the nerve, and small parotidectomy studies have reported reductions in immediate and permanent postoperative weakness, palsy severity, surgical duration, and recovery time.",
-   "conditions": "Evidence for parotidectomy EMG benefits in anat-facial-iatrogenic-2023 rests on a small, predominantly retrospective review (11 studies total across surgeries, 64% retrospective; 4 parotidectomy studies, with a single cited study reporting duration, severity, and recovery-time reductions), and the authors note mixed parotidectomy evidence and a need for further long-term studies. For the five terminal intraparotid facial branches see CN7-3; assigned sources document head-and-neck surgical risk and the marginal mandibular branch's invariable (100%) communication with the mental nerve (CNV-15), but do not specifically quantify submandibular/Risdon incision landmarks along the inferior mandibular border.",
+   "conditions": "Evidence for parotidectomy EMG benefits in anat-facial-iatrogenic-2023 rests on a small, predominantly retrospective review (11 studies total across surgeries, 64% retrospective; 4 parotidectomy studies, with a single cited study reporting duration, severity, and recovery-time reductions), and the authors note mixed parotidectomy evidence and a need for further long-term studies. For the five terminal intraparotid facial branches see FAC-3; assigned sources document head-and-neck surgical risk and the marginal mandibular branch's invariable (100%) communication with the mental nerve (CNV-15), but do not specifically quantify submandibular/Risdon incision landmarks along the inferior mandibular border.",
    "cites": [
     {
      "src": "anat-facial-iatrogenic-2023",
@@ -1067,8 +1067,8 @@
     }
    ],
    "see": [
-    "CN7-3",
-    "CN7-9",
+    "FAC-3",
+    "FAC-9",
     "CNV-15"
    ],
    "units": [
@@ -1078,11 +1078,11 @@
    "topic": "iatrogenic-facial-nerve-injury-surgery",
    "recorded": "2026-12-16",
    "errata": [
-    "2026-12-16: Removed unquoted 'intraparotid plexus of five terminal branches' (cross-referenced CN7-3), attached Abstract/Discussion/Conclusions quotes for vestibular schwannoma, cochlear implantation, and 'locating and protecting', and hedged parotidectomy EMG outcomes with the small retrospective evidence base in conditions."
+    "2026-12-16: Removed unquoted 'intraparotid plexus of five terminal branches' (cross-referenced FAC-3), attached Abstract/Discussion/Conclusions quotes for vestibular schwannoma, cochlear implantation, and 'locating and protecting', and hedged parotidectomy EMG outcomes with the small retrospective evidence base in conditions."
    ]
   },
   {
-   "id": "CN7-9",
+   "id": "FAC-9",
    "status": "partial",
    "risk": "high",
    "claim": "Local anesthesia in dental and orofacial procedures can cause transient facial nerve paresis or paralysis: facial paralysis has been documented after intraoral injections (with 12 of 18 reviewed cases attributed to anesthetic diffusion along peripheral trigeminal–facial communicating branches), transient facial paralysis occurs in 14%–65% of patients after TMJ intra-articular injections (via auriculotemporal–facial communications), mental nerve blocks can transiently weaken lower-lip depressors via labiomental communications, and iatrogenic extraforaminal CN VII paresis following local anesthetic infiltration has been visualized on MR neurography.",
@@ -1100,8 +1100,8 @@
     }
    ],
    "see": [
-    "CN7-3",
-    "CN7-8",
+    "FAC-3",
+    "FAC-8",
     "CNV-15"
    ],
    "units": [
@@ -1189,7 +1189,7 @@
    "see": [
     "CNX-1",
     "CNV-8",
-    "CN7-8"
+    "FAC-8"
    ],
    "units": [
     "anat",
@@ -1510,7 +1510,7 @@
    "see": [
     "CNV-8",
     "CNV-11",
-    "CN7-4",
+    "FAC-4",
     "CNX-1",
     "CNX-9"
    ],
