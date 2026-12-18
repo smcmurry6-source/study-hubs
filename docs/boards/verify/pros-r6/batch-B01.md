@@ -178,4 +178,3 @@ D. Maxillary palatal cusp contacts on the nonworking side
   - Maintaining occlusal stability by selecting the most appropriate occlusal scheme in complete removable prosthesis (3.1.2 Lingualized occlusion): "He combines maxillary cusp angles (>30°) with mandibular cusp angles (<20°)"
   - Maintaining occlusal stability by selecting the most appropriate occlusal scheme in complete removable prosthesis (3.1.2 Lingualized occlusion): "That concept was introduced first by GYSI in 1927."
   - Maintaining occlusal stability by selecting the most appropriate occlusal scheme in complete removable prosthesis (3.1.2.1 Advantages): "Aesthetic and function are combined in that occlusal scheme. - Mandibular teeth centralize vertical forces."
-

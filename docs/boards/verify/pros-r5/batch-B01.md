@@ -397,4 +397,3 @@ D. The dentist
 - LAB-1 [verified]: A laboratory work authorization (laboratory prescription) is a signed written order from the dentist to the dental laboratory detailing the work to be done; it is part of the patient's dental record and specifies the design and materials to be used. (Conditions: Glossary of Prosthodontic Terms, 10th ed.: 'laboratory prescription' is listed as slang for work authorization.)
   - The Glossary of Prosthodontic Terms 2023: Tenth Edition (laboratory work authorization): "a signed written order provided by the dentist to the dental laboratory detailing the work to be performed; a component of the patient’s dental record specifying the design and materials to be used"
   - The Glossary of Prosthodontic Terms 2023: Tenth Edition (laboratory prescription): "laboratory prescription slang; syn, LABORATORY WORK AUTHORIZATION, WORK AUTHORIZATION"
-

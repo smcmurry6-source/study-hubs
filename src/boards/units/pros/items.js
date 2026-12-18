@@ -7,6 +7,9 @@ const R1x1 = {"on":"2026-12-15","by":"claude checker x1, stage 4 (verify/pros-r1
 const R1x2 = {"on":"2026-12-15","by":"claude checker x2, stage 4 (verify/pros-r1)","round":1};
 const R2 = {"on":"2026-12-15","by":"claude checker x2, stage 4b (verify/pros-r2)","round":2};
 const R3 = {"on":"2026-12-15","by":"claude checker x2, stage 4b (verify/pros-r3)","round":3};
+const R5 = { on: '2026-12-16', by: 'verify', round: 5 };
+const R6 = { on: '2026-12-16', by: 'verify', round: 6 };
+const R8 = { on: '2026-12-18', by: 'verify', round: 8 };
 const BASE = {
   lec: 'pros', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -523,7 +526,7 @@ const items = [
     id: "b-pros-0126",
     case: "c-pros-0006",
     phase: "dx",
-    checked: null,
+    checked: R5,
     stem: "The distal gap on tooth 12 exceeds McLean's widely cited limit for crown margins. What most likely explains the findings there?",
     choices: ["Recurrent caries from plaque retention at the gap","Exposure of sound dentin following loss of cement","Primary root caries associated with medication-induced dry mouth","Erosion of exposed dentin from gastric reflux"],
     answer: 0,
@@ -543,7 +546,7 @@ const items = [
     id: "b-pros-0127",
     case: "c-pros-0006",
     phase: "tx",
-    checked: null,
+    checked: R5,
     stem: "After preparation of tooth 12, the distal sulcus oozes slightly. His smile exposes the distal gingiva, and he wants to avoid visible staining at tomorrow's meeting. Which retraction cord is best for the final impression?",
     choices: ["Cord with ferric sulfate","Cord with racemic epinephrine","Cord without medication","Cord with aluminum chloride"],
     answer: 3,
@@ -563,6 +566,7 @@ const items = [
     id: "b-pros-0187",
     case: "c-pros-0006",
     phase: "tx",
+    checked: R5,
     added: "2026-12-16",
     stem: "After cord removal, the dentist thoroughly rinses away the hemostatic agent from tooth 12 and the sulcus. A latex glove then touches the buccal wall. The polyvinyl siloxane wash sets on all other surfaces but stays sticky there. Which mechanism best explains the defect?",
     choices: ["Alcohol loss during condensation","Catalyst inhibition by a sulfur compound","Hydrogen release from a secondary reaction","Water uptake by the impression material"],
@@ -584,7 +588,7 @@ const items = [
     id: "b-pros-0129",
     case: "c-pros-0006",
     phase: "tx",
-    checked: null,
+    checked: R5,
     stem: "Using the Munsell shade-matching sequence described by Sikri, which color dimension should be matched first to tooth 11 for the new crown?",
     choices: ["Value","Chroma","Hue","Translucency"],
     answer: 0,
@@ -604,7 +608,7 @@ const items = [
     id: "b-pros-0130",
     case: "c-pros-0006",
     phase: "prof",
-    checked: null,
+    checked: R5,
     stem: "The laboratory calls because the order for the crown on tooth 12 lists the shade but omits the ceramic material. According to the American College of Prosthodontists, who is responsible for selecting the material?",
     choices: ["The dentist","The laboratory technician","The patient","The dentist and technician jointly"],
     answer: 0,
@@ -799,13 +803,14 @@ const items = [
     diff: 2,
     concept: "implant-overdenture",
     sec: "pros-implants",
+    checked: R8,
     added: "2026-12-16" },
 
   { ...BASE,
     id: "b-pros-0140",
     case: "c-pros-0009",
     phase: "plan",
-    checked: null,
+    checked: R8,
     stem: "The dentist plans a 4 mm margin ahead of the anterior border of the mental foramen. According to the 2010 review by Juodzbalys and colleagues, how should her panoramic finding alone affect that margin?",
     choices: ["Keep the margin because the image can miss a loop","Reduce the margin because the image rules out a loop","Increase the margin because undetected loops tend to be long","Use 2 mm because the mandibular canal margin applies here"],
     answer: 0,
@@ -825,13 +830,13 @@ const items = [
     id: "b-pros-0141",
     case: "c-pros-0009",
     phase: "tx",
-    checked: null,
-    stem: "The angle between her two implants is 25 degrees. Which attachment design and rationale for her overdenture does the 2021 review by Mirchandani and colleagues support?",
+    checked: R8,
+    stem: "Her two implants are nonparallel. The dentist has verified that the selected attachment components are compatible with the planned path of insertion. Which attachment design and rationale for her overdenture does the 2021 review by Mirchandani and colleagues support?",
     choices: ["Straight ball attachments to accommodate implant angulation","A splinted bar and clip to preserve tongue space in a tapered arch","Magnetic attachments to limit bone loss compared with other systems","Locator studs to aid seating through self-alignment"],
     answer: 3,
     fixed: false,
-    ex: "Her implants are nonparallel, and her anterior ridge is V-shaped. The review identifies self-alignment as the feature that helps Locator studs accommodate implant angulation. Individual studs also avoid the tongue crowding that a bar can cause in a tapered arch.",
-    why: ["A straight ball and O-ring system works best with nearly parallel implants. Her implants diverge by 25 degrees.","Splinting distributes the load, but a bar across her V-shaped ridge can take up tongue space.","The review found similar peri-implant bone loss across attachment types for two-implant overdentures, so it gives magnets no advantage on that measure.","Correct. The review describes how Locator studs self-align as the overdenture seats on angled implants."],
+    ex: "The review describes Locator studs as self-aligning, which helps the patient seat her overdenture. Self-alignment alone does not establish the permitted angle. Here the dentist has already checked the component limits against the planned insertion path. Individual studs also avoid the tongue crowding a bar can cause in her V-shaped arch.",
+    why: ["The review describes straight ball attachments as requiring parallel implants. Her implants are nonparallel.","A bar spanning her V-shaped ridge can encroach on tongue space.","The review found similar peri-implant bone loss across attachment types for two-implant overdentures, so it gives magnets no advantage on that measure.","Correct. Once the dentist has verified angular compatibility, the self-aligning design of Locator studs helps guide the overdenture into place."],
     cue: "Consider how the overdenture seats on nonparallel implants and how a bar would affect tongue space in a tapered arch.",
     refs: ["IMP-27"],
     cc: "CC31",
@@ -860,6 +865,7 @@ const items = [
     diff: 2,
     concept: "denture-occlusal-scheme",
     sec: "pros-occlusion",
+    checked: R8,
     added: "2026-12-16" },
 
   { ...BASE,
@@ -1254,6 +1260,7 @@ const items = [
 
   { ...BASE,
     id: "b-pros-0188",
+    checked: R6,
     added: "2026-12-16",
     phase: "tx",
     fmt: "least",
@@ -1704,7 +1711,7 @@ const cases = [
 
   { id: "c-pros-0006", units: ["pros"],
     box: {"patient":"Male, 56 years old","cc":"\"Food catches around my crown and it hurts with cold drinks.\" (4 months)","hx":["Hypertension; gastroesophageal reflux disease","Metoprolol 50 mg twice daily; amlodipine 5 mg daily; omeprazole 20 mg daily","Metal-ceramic crown on tooth 12 placed 11 years ago; cleanings twice a year","No known drug allergies","Accountant; nonsmoker; two cups of coffee a day"],"findings":["BP 148/92 mm Hg; pulse 62/min","Tooth 12: explorer drops into a visible opening at the distal margin; soft dentin at the distal margin; brief sensitivity to cold","Bitewing radiograph: radiolucency under the distal margin of the crown on tooth 12, not reaching the pulp","Probing depths 2-3 mm; bleeding on probing at the distal of tooth 12; thin gingiva","Tooth 12 shows when he smiles; he wants the new crown to match tooth 11 better"]},
-    stim: [], items: ["b-pros-0126","b-pros-0127","b-pros-0187","b-pros-0129","b-pros-0130"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-pros-0126","b-pros-0127","b-pros-0187","b-pros-0129","b-pros-0130"], beats: {}, added: ADDED, checked: R5 },
 
   { id: "c-pros-0007", units: ["pros"],
     box: {"patient":"Female, 61 years old","cc":"\"My gum bleeds around my implant and there's a bad taste.\" (3 weeks)","hx":["Hypertension","Hydrochlorothiazide 25 mg daily","Implant at tooth 19 with a cement-retained crown placed 5 years ago at another office; no baseline radiographs or probing records available; generalized periodontitis treated 8 years ago, last maintenance visit 3 years ago","Codeine (nausea)","Retired nurse; former smoker, quit 10 years ago"],"findings":["BP 132/84 mm Hg","Implant at tooth 19: probing depths 7 mm mesial and buccal, 4 mm distal and lingual; bleeding and suppuration on gentle probing; no mobility; crown intact with good contacts","Periapical radiograph: bone level 4 mm apical to the most coronal part of the intraosseous portion of the implant; a small radiopaque nodule on the mesial surface at the crown-abutment junction, about 2 mm below the mucosal margin","Remaining teeth: probing depths 2-4 mm; localized plaque on the molars"]},
@@ -1716,7 +1723,7 @@ const cases = [
 
   { id: "c-pros-0009", units: ["pros"],
     box: {"patient":"Female, 79 years old","cc":"\"My lower denture floats around and I can't chew meat.\" (2 years)","hx":["Hypertension; hypothyroidism; osteopenia treated with calcium and vitamin D (no antiresorptive drugs)","Amlodipine 5 mg daily; levothyroxine 50 µg daily; calcium carbonate with vitamin D twice daily","Edentulous for 25 years; current complete dentures 6 years old; maxillary denture satisfactory","No known drug allergies","Widowed, lives with her daughter, who reports nighttime grinding; nonsmoker"],"findings":["BP 134/78 mm Hg","Mandibular ridge severely resorbed posteriorly; anterior mandibular arch V-shaped (tapered); mental foramina near the crest in the premolar region","Panoramic radiograph: about 18 mm of bone height between the foramina; no anterior loop seen","Mandibular denture adequately extended but lifts when she opens wide; maxillary denture retentive and stable","Plan agreed: a mandibular overdenture on two implants placed between the mental foramina, with a new maxillary complete denture made to oppose it"]},
-    stim: [], items: ["b-pros-0185","b-pros-0140","b-pros-0141","b-pros-0186"], beats: {}, added: ADDED, checked: null }
+    stim: [], items: ["b-pros-0185","b-pros-0140","b-pros-0141","b-pros-0186"], beats: {}, added: ADDED, checked: R8 }
 ];
 
 module.exports = { items, cases };

@@ -20,6 +20,9 @@ See [the handoff](../../docs/boards/NEXT.md) for scope and [history](../../docs/
 The five original retired IDs stay retired. The replacements use 0185–0189.
 See [the handoff](../../docs/boards/NEXT.md) for the source and spot checks.
 
+**Prosthodontics** (2026-12-18) has all 84 checked questions, 42 in nine cases. The four replacements
+use 0185–0188. The original IDs remain retired. See [the handoff](../../docs/boards/NEXT.md) for the spot checks.
+
 ## Before you work on it
 
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear
