@@ -1,0 +1,3667 @@
+{
+ "unit": "micro",
+ "note": "Mechanisms and clinical associations for dental students. Source dates identify the pinned OpenStax revision. No treatment protocols.",
+ "facts": [
+  {
+   "id": "OBF-1",
+   "topic": "Oral habitats",
+   "claim": "Teeth and cheeks harbor distinct microbial communities that can include aerobes and anaerobes.",
+   "conditions": "Communities vary by site.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58924",
+     "loc": "Anatomy and Normal Microbiota of the Oral Cavity",
+     "quote": "different structures, such as the teeth or cheeks, host unique communities of both aerobic and anaerobic microbes"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OBF-2",
+   "topic": "Salivary clearance",
+   "claim": "Chewing mixes microbes into saliva and makes it easier to clear them by swallowing or spitting.",
+   "conditions": "Mechanical clearance can coexist with abundant oral microbes.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58924",
+     "loc": "Anatomy and Normal Microbiota of the Oral Cavity",
+     "quote": "chewing allows microbes to mix better with saliva so they can be swallowed or spit out more easily"
+    },
+    {
+     "src": "micro-m58924",
+     "loc": "Anatomy and Normal Microbiota of the Oral Cavity",
+     "quote": "the mouth supports a large microbial community"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OBF-3",
+   "topic": "Salivary lysozyme",
+   "claim": "Lysozyme in saliva can injure bacterial cells by cutting the beta-1,4 bonds that join N-acetylglucosamine (NAG) to N-acetylmuramic acid (NAM) in peptidoglycan.",
+   "conditions": "An innate defense against susceptible cells.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58924",
+     "loc": "Anatomy and Normal Microbiota of the Oral Cavity",
+     "quote": "Saliva also contains enzymes, including lysozyme , which can damage microbial cells"
+    },
+    {
+     "src": "micro-m58924",
+     "loc": "Anatomy and Normal Microbiota of the Oral Cavity",
+     "quote": "lysozyme is part of the first line of defense in the innate immune system"
+    },
+    {
+     "src": "micro-m58924",
+     "loc": "Anatomy and Normal Microbiota of the Oral Cavity",
+     "quote": "cleaves the β-(1,4) glycosidic linkages between N-acetylglucosamine (NAG) and N-acetylmuramic acid (NAM) in bacterial peptidoglycan"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OBF-4",
+   "topic": "Crevicular defenses",
+   "claim": "The gingival crevice lies between gum and tooth. Its fluid contains immunoglobulins and phagocytic cells.",
+   "conditions": "Site and contents only.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58924",
+     "loc": "Anatomy and Normal Microbiota of the Oral Cavity",
+     "quote": "gingival crevice is located between the gums and teeth"
+    },
+    {
+     "src": "micro-m58924",
+     "loc": "Anatomy and Normal Microbiota of the Oral Cavity",
+     "quote": "fluids containing immunoglobulins and phagocytic cells are produced in the gingival spaces"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OBF-5",
+   "topic": "Plaque formation",
+   "claim": "Saliva coats a clean tooth with proteins and carbohydrates. Microbes use this food source and form dental plaque, a biofilm.",
+   "conditions": "The coating precedes the microbial community.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "A layer of proteins and carbohydrates forms when clean teeth come into contact with saliva"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "Microbes are attracted to this food source and form a biofilm called plaque"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OBF-6",
+   "topic": "Biofilm attachment",
+   "claim": "Free-floating planktonic cells can attach reversibly to a coated surface. As matrix production develops, cells adopt an attached or sessile lifestyle.",
+   "conditions": "General model of biofilm development.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "Free-floating microbial cells that live in an aquatic environment are called planktonic cells"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "attachment of planktonic cells to a surface coated with a conditioning film of organic material"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "attachment to the substrate is reversible"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "facilitate the formation of EPS, they transition from a planktonic to a sessile lifestyle"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "sessile (attached to a surface)"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OBF-7",
+   "topic": "Biofilm matrix",
+   "claim": "Biofilm microbes secrete extracellular polymeric substances (EPS). The hydrated matrix around cell clusters is rich in polysaccharides and also contains proteins, nucleic acids and lipids.",
+   "conditions": "The exact composition varies.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Structure",
+     "quote": "clusters of microorganisms embedded in a matrix"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Structure",
+     "quote": "extracellular polymeric substances (EPS) secreted by the organisms in the biofilm"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Structure",
+     "quote": "EPS is a hydrated gel composed primarily of polysaccharides and containing other macromolecules such as proteins, nucleic acids, and lipids"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Structure",
+     "quote": "properties of the EPS vary according to the resident organisms and environmental conditions"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OBF-8",
+   "topic": "Matrix functions",
+   "claim": "Water channels in the matrix carry nutrients, gases and waste. The matrix helps prevent drying and can shield microbes from white blood cells.",
+   "conditions": "Protection is relative.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Structure",
+     "quote": "interspersed with open water channels"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Structure",
+     "quote": "Channels in the EPS allow movement of nutrients, waste, and gases throughout the biofilm"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Structure",
+     "quote": "This keeps the cells hydrated, preventing desiccation"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Structure",
+     "quote": "EPS also shelters organisms in the biofilm from predation by other microbes or cells (e.g., protozoans, white blood cells in the human body)"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OBF-9",
+   "topic": "Biofilm ecology",
+   "claim": "An oral biofilm may contain hundreds of bacterial species. In mixed biofilms, one species can feed on another’s waste. Aerobes can deplete oxygen locally and favor anaerobes.",
+   "conditions": "Possible interactions in mixed communities.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilms",
+     "quote": "Biofilms found in the human mouth may contain hundreds of bacterial species"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "the waste product of one organism becomes the nutrient for another"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "aerobic microorganisms consume oxygen, creating anaerobic regions that promote the growth of anaerobes"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OBF-10",
+   "topic": "Quorum sensing",
+   "claim": "Cells coordinate responses to population density through diffusible signals called autoinducers. In quorum sensing, a threshold signal concentration triggers receptor binding and changes in gene expression.",
+   "conditions": "Can involve different species.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "Quorum sensing—which can occur between cells of different species within a biofilm"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "detect their cell density through the release and binding of small, diffusible molecules called autoinducers"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "binding of the autoinducer to its specific receptor only when a threshold concentration of signaling molecules is reached"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "a cascade of signaling events leads to changes in gene expression"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OBF-11",
+   "topic": "Dispersal",
+   "claim": "Cells at the edge of a mature biofilm may detach, become planktonic again and colonize another site.",
+   "conditions": "Dispersal describes a change in attachment.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "cells on the periphery of the biofilm revert to a planktonic lifestyle"
+    },
+    {
+     "src": "micro-m58828",
+     "loc": "Biofilm Formation",
+     "quote": "sloughing off the mature biofilm to colonize new sites. This stage is referred to as dispersal"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OBF-12",
+   "topic": "Calculus",
+   "claim": "Plaque can thicken and calcify into calculus, also called tartar. Large plaque deposits can contain Streptococcus and Actinomyces species.",
+   "conditions": "Calcification is possible but does not define all plaque.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "the plaque biofilm can become thick and eventually calcify"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "When a heavy plaque deposit becomes hardened in this way, it is called tartar or dental calculus"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "These substantial plaque biofilms can include a variety of bacterial species, including Streptococcus and Actinomyces species"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OMI-1",
+   "topic": "Caries and adhesion",
+   "claim": "Streptococcus mutans is an important caries-associated bacterium in plaque. Its surface adhesin P1 binds salivary agglutinin on teeth.",
+   "conditions": "One adhesion mechanism and one species among many in plaque.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "The most important cariogenic species in these biofilms is Streptococcus mutans"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Healthy Mouth, Healthy Body",
+     "quote": "S. mutans produces a surface adhesin known as P1, which binds to salivary agglutinin on the surface of the tooth"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OMI-2",
+   "topic": "Sucrose and matrix",
+   "claim": "Oral bacteria split dietary sucrose into glucose and fructose. Glucose can contribute to dextran, an extracellular component of plaque.",
+   "conditions": "One fate of sugar in plaque.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "When sucrose , a disaccharide sugar from food, is broken down by bacteria in the mouth, glucose and fructose are produced"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "The glucose is used to make dextran , which is part of the extracellular matrix of the biofilm"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OMI-3",
+   "topic": "Acid production",
+   "claim": "Bacterial fermentation of fructose can yield lactic acid. Organic acids remove mineral from enamel and attack exposed dentin faster.",
+   "conditions": "Relative rate for exposed dentin, with no numerical threshold.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "Fructose is fermented, producing organic acids such as lactic acid"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "These acids dissolve the minerals of the tooth, including enamel"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "The acids work even more quickly on exposed dentin"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OMI-4",
+   "topic": "Deeper decay",
+   "claim": "A carious lesion can extend through enamel into dentin and eventually reach the pulp. A small visible defect can conceal greater internal decay.",
+   "conditions": "Possible progression of a crown lesion.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "the lesion can grow through the outer enamel layer to infect the underlying dentin or even the innermost pulp"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "This tooth shows only a small amount of visible decay"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Dental Caries",
+     "quote": "there is a dark area representing more decay inside the tooth"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OMI-5",
+   "topic": "Gingival ecology",
+   "claim": "As plaque builds up, bacteria colonize the gingival space. Obstruction favors anaerobic conditions, and the community can include Porphyromonas, Actinomyces and Streptococcus.",
+   "conditions": "Mixed community. No species-level attribution.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "When plaque accumulates on the teeth, bacteria colonize the gingival space"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "As this space becomes increasingly blocked, the environment becomes anaerobic"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "This allows a wide variety of microbes to colonize, including Porphyromonas , Streptococcus , and Actinomyces"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OMI-6",
+   "topic": "Bacterial products",
+   "claim": "Bacterial proteases, lipopolysaccharide (LPS) and lipoteichoic acids can provoke gingival inflammation and tissue damage.",
+   "conditions": "Examples across the community. Avoid assigning all products to one organism.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "The bacterial products, which include lipopolysaccharide (LPS), proteases , lipoteichoic acids , and others, cause inflammation and gum damage"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OMI-7",
+   "topic": "Gingival inflammation",
+   "claim": "Gingivitis involves inflamed gums and may cause redness, irritation or bleeding. Persistent gingivitis can progress to periodontitis.",
+   "conditions": "Progression is possible, never assumed from bleeding alone.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "Inflammation of the gums that can lead to irritation and bleeding is called gingivitis"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "Redness and irritation of the gums are evidence of gingivitis"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "chronic gingivitis can develop into the more serious condition of periodontitis"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OMI-8",
+   "topic": "Loss of support",
+   "claim": "Periodontitis can involve multiple microbes. Advanced disease can damage supporting ligaments and jawbone and may lead to tooth loss.",
+   "conditions": "Possible consequences of advanced disease.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "periodontitis can be caused by a mix of microbes"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "In advanced periodontitis, the infection spreads to ligaments and bone tissue supporting the teeth"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "The bones of the jaw can even erode if the infection spreads"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "Tooth loss may occur"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OMI-9",
+   "topic": "Recession",
+   "claim": "Recession in periodontitis uncovers tooth surface below the crown. The newly exposed surface can support bacterial growth and decay.",
+   "conditions": "Recession can increase exposure without guaranteeing caries.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "the gums recede and expose parts of the tooth below the crown"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "bacteria can grow on it and spread underneath the enamel of the crown and cause cavities"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "OMI-10",
+   "topic": "Periodontal attachment",
+   "claim": "Cementum covering the root and the periodontal ligament work together to secure a tooth in the jaw. Damage to cementum may contribute to tooth mobility.",
+   "conditions": "Anatomic function and possible effect of erosion.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58924",
+     "loc": "Anatomy and Normal Microbiota of the Oral Cavity",
+     "quote": "The root of the tooth and some of the crown are covered with cementum"
+    },
+    {
+     "src": "micro-m58924",
+     "loc": "Anatomy and Normal Microbiota of the Oral Cavity",
+     "quote": "works with the periodontal ligament to anchor the tooth in place in the jaw bone"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Periodontal Disease",
+     "quote": "erosion of cementum can lead to the movement or loss of teeth"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCT-1",
+   "topic": "Peptidoglycan structure",
+   "claim": "Peptidoglycan forms a strong mesh in bacterial walls. The sugars NAM (N-acetylmuramic acid) and NAG (N-acetylglucosamine) alternate along each chain. Peptide bridges link NAM units on different chains.",
+   "conditions": "Applies to walls containing peptidoglycan. The exact bridges can vary.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58792",
+     "loc": "Cell Wall",
+     "quote": "The major component of bacterial cell walls is called peptidoglycan"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Cell Wall",
+     "quote": "long chains of alternating molecules of N-acetylglucosamine (NAG) and N-acetylmuramic acid (NAM)"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Cell Wall",
+     "quote": "cross-linked by peptide bridges linking NAM subunits from various glycan chains. This provides the cell wall with tensile strength in two dimensions."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCT-2",
+   "topic": "Gram-positive envelope",
+   "claim": "Typical gram-positive cells have thick peptidoglycan outside the plasma membrane, often with teichoic acids. They lack an outer membrane and stain purple because the wall retains crystal violet.",
+   "conditions": "Typical envelope and staining pattern only.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58792",
+     "loc": "Cell Wall",
+     "quote": "a thick layer of peptidoglycan with embedded teichoic acid external to the plasma membrane"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Cell Wall",
+     "quote": "These peptidoglycan layers are commonly embedded with teichoic acids"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "Chemical and Enzymatic Mediators Found in Body Fluids",
+     "quote": "gram-positive bacteria, which lack the protective outer membrane associated with gram-negative bacteria"
+    },
+    {
+     "src": "micro-m58795",
+     "loc": "Classification by Staining Patterns",
+     "quote": "gram-positive bacteria possess a thick peptidoglycan cell wall that retains the primary stain (crystal violet) during the decolorizing step; they remain purple"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCT-3",
+   "topic": "Gram-negative envelope",
+   "claim": "Typical gram-negative cells have thin peptidoglycan between the plasma and outer membranes. The outer membrane carries lipopolysaccharide (LPS). These cells lose crystal violet and take on the pink or red color of safranin.",
+   "conditions": "Typical envelope and staining pattern only.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58792",
+     "loc": "Cell Wall",
+     "quote": "between the cell wall and the plasma membrane, and there is a second lipid bilayer called the outer membrane , which is external to the peptidoglycan layer"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Cell Wall",
+     "quote": "The outer membrane of a gram-negative bacterial cell contains lipopolysaccharide (LPS)"
+    },
+    {
+     "src": "micro-m58795",
+     "loc": "Classification by Staining Patterns",
+     "quote": "gram-negative bacteria possess a thin peptidoglycan cell wall that does not prevent the crystal violet from washing away"
+    },
+    {
+     "src": "micro-m58795",
+     "loc": "Classification by Staining Patterns",
+     "quote": "they appear light red/pink after staining with the safranin"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCT-5",
+   "topic": "Endotoxin and lipid A",
+   "claim": "Gram-negative outer membrane LPS is endotoxin. The bacteria can release it during division or when a dead cell breaks apart. Its toxic lipid A portion promotes inflammation and fever.",
+   "conditions": "These effects can occur without bacterial death. Fever alone does not establish a cause.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58868",
+     "loc": "Toxins",
+     "quote": "The lipopolysaccharide (LPS) found on the outer membrane of gram-negative bacteria is called endotoxin"
+    },
+    {
+     "src": "micro-m58868",
+     "loc": "Toxins",
+     "quote": "release endotoxin either when the cell dies, resulting in the disintegration of the membrane, or when the bacterium undergoes binary fission"
+    },
+    {
+     "src": "micro-m58868",
+     "loc": "Toxins",
+     "quote": "Lipid A is the toxic component that promotes inflammation and fever."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCT-6",
+   "topic": "Exotoxins",
+   "claim": "Some gram-positive and some gram-negative pathogens make protein exotoxins that act on particular host cells. Endotoxin tends to trigger a more general inflammatory response.",
+   "conditions": "A Gram result alone cannot establish exotoxin production.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58868",
+     "loc": "Toxins",
+     "quote": "protein molecules that are produced by a wide variety of living pathogenic bacteria"
+    },
+    {
+     "src": "micro-m58868",
+     "loc": "Toxins",
+     "quote": "Although some gram-negative pathogens produce exotoxins, the majority are produced by gram-positive pathogens."
+    },
+    {
+     "src": "micro-m58868",
+     "loc": "Toxins",
+     "quote": "endotoxin, which stimulates a general systemic inflammatory response when released, exotoxins are much more specific in their action and the cells they interact with"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCT-7",
+   "topic": "Tetanus and the jaw",
+   "claim": "In generalized tetanus, the exotoxin from Clostridium tetani inhibits release of the inhibitory transmitters glycine and GABA in the central nervous system. Spasms can first involve the jaw and prevent mouth opening.",
+   "conditions": "Mechanism of lockjaw in established generalized tetanus only. Do not infer a diagnosis from limited opening.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "micro-m58868",
+     "loc": "Toxins",
+     "quote": "Another neurotoxin is tetanus toxin , which is produced by the gram-positive bacterium Clostridium tetani"
+    },
+    {
+     "src": "micro-m58941",
+     "loc": "Clostridium -Associated Diseases",
+     "quote": "TeNT, which causes tetanus, is only produced by C. tetani . These powerful neural exotoxins are the primary virulence factors for these pathogens."
+    },
+    {
+     "src": "micro-m58868",
+     "loc": "Toxins",
+     "quote": "Tetanus toxin inhibits the release of glycine and GABA from the interneuron"
+    },
+    {
+     "src": "micro-m58941",
+     "loc": "Tetanus",
+     "quote": "TeNT travels from the site of the wound, usually on an extremity of the body, retrograde (back up) to inhibitory neurons in the CNS."
+    },
+    {
+     "src": "micro-m58941",
+     "loc": "Tetanus",
+     "quote": "There, it prevents the release of gamma aminobutyric acid (GABA), the neurotransmitter responsible for muscle relaxation."
+    },
+    {
+     "src": "micro-m58941",
+     "loc": "Tetanus",
+     "quote": "The resulting muscle spasms often first occur in the jaw muscles, leading to the characteristic symptom of lockjaw (inability to open the mouth)."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCT-8",
+   "topic": "Selective toxicity of cell wall inhibitors",
+   "claim": "Human cells lack peptidoglycan synthesis. Blocking this process in susceptible bacteria weakens the wall, so osmotic pressure can rupture the cell.",
+   "conditions": "Mechanism only. Selectivity does not guarantee safety.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58860",
+     "loc": "Inhibitors of Cell Wall Biosynthesis",
+     "quote": "block steps in the biosynthesis of peptidoglycan , making cells more susceptible to osmotic lysis"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Cell Wall",
+     "quote": "weakening the cell wall and making bacterial cells more susceptible to the effects of osmotic pressure"
+    },
+    {
+     "src": "micro-m58860",
+     "loc": "Inhibitors of Cell Wall Biosynthesis",
+     "quote": "Because human cells do not make peptidoglycan, this mode of action is an excellent example of selective toxicity."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCT-9",
+   "topic": "Beta-lactam target",
+   "claim": "Beta-lactams include cephalosporins and penicillins such as amoxicillin. They inhibit penicillin-binding proteins (PBPs) that cross-link peptides in newly forming peptidoglycan.",
+   "conditions": "Target in susceptible bacteria only. No prescribing or spectrum inference.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58860",
+     "loc": "Inhibitors of Cell Wall Biosynthesis",
+     "quote": "Penicillin, the first antibiotic discovered, is one of several antibacterials within a class called β-lactams"
+    },
+    {
+     "src": "micro-m58860",
+     "loc": "Inhibitors of Cell Wall Biosynthesis",
+     "quote": "aminopenicillins (i.e., ampicillin and amoxicillin )"
+    },
+    {
+     "src": "micro-m58860",
+     "loc": "Inhibitors of Cell Wall Biosynthesis",
+     "quote": "The β-lactam antibacterials block the crosslinking of peptide chains during the biosynthesis of new peptidoglycan"
+    },
+    {
+     "src": "micro-m58860",
+     "loc": "Inhibitors of Cell Wall Biosynthesis",
+     "quote": "the crosslinking transpeptidase enzyme, also known as a penicillin-binding protein (PBP)"
+    },
+    {
+     "src": "micro-m58860",
+     "loc": "Inhibitors of Cell Wall Biosynthesis",
+     "quote": "Similar to the penicillins, cephalosporins contain a β-lactam ring ( ) and block the transpeptidase activity of penicillin-binding proteins."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCT-10",
+   "topic": "Vancomycin and the outer membrane",
+   "claim": "Vancomycin binds peptide ends on wall precursors, obstructing their incorporation into peptidoglycan. The usual gram-negative outer membrane blocks the drug from reaching this target.",
+   "conditions": "Barrier and binding site only. No treatment recommendation.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58860",
+     "loc": "Inhibitors of Cell Wall Biosynthesis",
+     "quote": "vancomycin is a very large, complex molecule that binds to the end of the peptide chain of cell wall precursors"
+    },
+    {
+     "src": "micro-m58860",
+     "loc": "Inhibitors of Cell Wall Biosynthesis",
+     "quote": "creating a structural blockage that prevents the cell wall subunits from being incorporated"
+    },
+    {
+     "src": "micro-m58860",
+     "loc": "Inhibitors of Cell Wall Biosynthesis",
+     "quote": "it is not active against gram-negative bacteria because of its inability to penetrate the protective outer membrane"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCT-11",
+   "topic": "Bacterial ribosome",
+   "claim": "The bacterial 70S ribosome makes proteins and contains a small 30S and large 50S subunit. Structural differences from animal cytoplasmic 80S ribosomes allow selective inhibition.",
+   "conditions": "Comparison concerns cytoplasmic ribosomes.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58792",
+     "loc": "Ribosomes",
+     "quote": "ribosomes, structures responsible for protein synthesis"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Ribosomes",
+     "quote": "Prokaryotic ribosomes (70S) are composed of two subunits: the 30S (small subunit) and the 50S (large subunit)"
+    },
+    {
+     "src": "micro-m58860",
+     "loc": "Inhibitors of Protein Biosynthesis",
+     "quote": "The cytoplasmic ribosomes found in animal cells (80S) are structurally distinct from those found in bacterial cells (70S), making protein biosynthesis a good selective target"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCT-12",
+   "topic": "Tetracycline target",
+   "claim": "Tetracyclines such as doxycycline bind the 30S subunit and impede protein synthesis by preventing transfer RNA from binding to the ribosome. Transfer RNA supplies amino acids for the growing protein.",
+   "conditions": "Class mechanism in susceptible bacteria.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58860",
+     "loc": "Protein Synthesis Inhibitors That Bind the 30S Subunit",
+     "quote": "Another class of antibacterial compounds that bind to the 30S subunit is the tetracyclines"
+    },
+    {
+     "src": "micro-m58860",
+     "loc": "Protein Synthesis Inhibitors That Bind the 30S Subunit",
+     "quote": "inhibit protein synthesis by blocking the association of tRNAs with the ribosome during translation"
+    },
+    {
+     "src": "micro-m58860",
+     "loc": "Protein Synthesis Inhibitors That Bind the 30S Subunit",
+     "quote": "semisynthetic tetracyclines, including doxycycline"
+    },
+    {
+     "src": "micro-m58843",
+     "loc": "Transfer RNAs",
+     "quote": "Transfer RNAs (tRNAs) are structural RNA molecules"
+    },
+    {
+     "src": "micro-m58843",
+     "loc": "Transfer RNAs",
+     "quote": "each tRNA type binds to a specific codon on the mRNA template and adds the corresponding amino acid to the polypeptide chain"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCT-13",
+   "topic": "Macrolide and lincosamide targets",
+   "claim": "Azithromycin is a macrolide and clindamycin a lincosamide. Both classes bind the 50S subunit and can interfere with peptide bond formation during protein synthesis.",
+   "conditions": "Shared target does not imply interchangeable drugs.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58860",
+     "loc": "Protein Synthesis Inhibitors That Bind the 50S Subunit",
+     "quote": "Semisynthetic macrolides include azithromycin"
+    },
+    {
+     "src": "micro-m58860",
+     "loc": "Protein Synthesis Inhibitors That Bind the 50S Subunit",
+     "quote": "The lincosamides include the naturally produced lincomycin and semisynthetic clindamycin"
+    },
+    {
+     "src": "micro-m58860",
+     "loc": "Protein Synthesis Inhibitors That Bind the 50S Subunit",
+     "quote": "lincosamides are similar in their mode of action to the macrolides through binding to the 50S ribosomal subunit and preventing peptide bond formation"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SPO-1",
+   "topic": "Sterilization and asepsis",
+   "claim": "Clinical sterilization eliminates all viruses, vegetative cells and bacterial endospores from an item. Aseptic technique helps keep sterile surfaces free of contamination.",
+   "conditions": "Clinical meaning only. Standard sterilization may leave infectious prions.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58853",
+     "loc": "Sterilization",
+     "quote": "sterilization : the complete removal or killing of all vegetative cells, endospores, and viruses from the targeted item or environment"
+    },
+    {
+     "src": "micro-m58853",
+     "loc": "Sterilization",
+     "quote": "aseptic technique is necessary to prevent contamination of sterile surfaces"
+    },
+    {
+     "src": "micro-m58811",
+     "loc": "Prions",
+     "quote": "Even standard sterilization procedures do not ensure the destruction of these particles."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SPO-2",
+   "topic": "Disinfection and antisepsis",
+   "claim": "Disinfection inactivates most microbes on an object such as a clinical surface. Endospores can persist after vegetative cells die. Antisepsis uses antimicrobial chemicals suited to living tissues.",
+   "conditions": "These terms alone do not establish sterility.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58853",
+     "loc": "Other Methods of Control",
+     "quote": "The process of disinfection inactivates most microbes on the surface of a fomite"
+    },
+    {
+     "src": "micro-m58853",
+     "loc": "Other Methods of Control",
+     "quote": "used to clean nonliving surfaces such as laboratory benches, clinical surfaces, and bathroom sinks"
+    },
+    {
+     "src": "micro-m58853",
+     "loc": "Other Methods of Control",
+     "quote": "endospores tend to survive even when all vegetative cells have been killed"
+    },
+    {
+     "src": "micro-m58853",
+     "loc": "Other Methods of Control",
+     "quote": "antiseptic s are antimicrobial chemicals safe for use on living skin or tissues"
+    },
+    {
+     "src": "micro-m58853",
+     "loc": "Other Methods of Control",
+     "quote": "The process of applying an antiseptic is called antisepsis ."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SPO-3",
+   "topic": "Bacteriostatic and bactericidal effects",
+   "claim": "Bacteriostatic activity arrests bacterial growth. Bactericidal activity kills bacteria. Neither term alone establishes elimination of viruses or spores.",
+   "conditions": "Describes effects against the stated target, without specifying a product or prescribing a method.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58853",
+     "loc": "Measuring Microbial Control",
+     "quote": "Physical and chemical methods of microbial control that kill the targeted microorganism are identified by the suffix -cide (or -cidal )"
+    },
+    {
+     "src": "micro-m58853",
+     "loc": "Measuring Microbial Control",
+     "quote": "bactericide s kill bacteria, viricide s kill or inactivate viruses"
+    },
+    {
+     "src": "micro-m58853",
+     "loc": "Measuring Microbial Control",
+     "quote": "bacteriostatic treatments inhibit the growth of bacteria"
+    },
+    {
+     "src": "micro-m58853",
+     "loc": "Sterilization",
+     "quote": "the complete removal or killing of all vegetative cells, endospores, and viruses"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SPO-4",
+   "topic": "Dormant bacterial endospores",
+   "claim": "Certain bacteria, including members of Bacillus and Clostridium, can enter a dormant state that preserves their genetic material. Vegetative cells can grow and metabolize. Endospores are dehydrated and metabolically inactive.",
+   "conditions": "Survival form in some bacteria. Fungal reproductive spores are distinct.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58792",
+     "loc": "Endospores",
+     "quote": "some genera of bacteria have the ability to form endospores , structures that essentially protect the bacterial genome in a dormant state"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Endospores",
+     "quote": "clinically significant endospore-forming gram-positive bacteria of the genera Bacillus and Clostridium"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Endospores",
+     "quote": "Dehydrated; no metabolic activity"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Endospores",
+     "quote": "Capable of active growth and metabolism"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Endospores",
+     "quote": "Dormant; no growth or metabolic activity"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Endospores",
+     "quote": "Endospores (not to be confused with the reproductive spores formed by fungi)"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SPO-5",
+   "topic": "Sporulation and germination",
+   "claim": "Sporulation forms an endospore with a cortex and a protein coat around the developing core. Germination returns the bacterium to vegetative life, with metabolism, growth and division possible again.",
+   "conditions": "The return to activity is separate from subsequent multiplication.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58792",
+     "loc": "Endospores",
+     "quote": "The process by which vegetative cells transform into endospores is called sporulation"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Endospores",
+     "quote": "The forespore, which will form the core of the endospore"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Endospores",
+     "quote": "The forespore becomes surrounded by a double layer of membrane, a cortex, and a protein coat"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Endospores",
+     "quote": "endospores undergo germination , reentering a vegetative state"
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Endospores",
+     "quote": "After germination, the cell becomes metabolically active again and is able to carry out all of its normal functions, including growth and cell division."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SPO-6",
+   "topic": "Heat and endospore resistance",
+   "claim": "Heat can kill microbes by disrupting membranes and denaturing proteins. Bacterial endospores resist extremes of temperature and some chemical exposures. Moist heat is the basis of autoclave sterilization for surgical equipment.",
+   "conditions": "General principles only. Resistance does not imply that endospores survive effective sterilization.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58854",
+     "loc": "Heat",
+     "quote": "Heat can kill microbes by altering their membranes and denaturing proteins."
+    },
+    {
+     "src": "micro-m58792",
+     "loc": "Endospores",
+     "quote": "as well as exposure to chemicals, extreme temperatures, and even radiation"
+    },
+    {
+     "src": "micro-m58854",
+     "loc": "Autoclaves",
+     "quote": "Autoclaves rely on moist-heat sterilization."
+    },
+    {
+     "src": "micro-m58854",
+     "loc": "Autoclaves",
+     "quote": "sterilize items such as surgical equipment from vegetative cells, viruses, and especially endospores"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SPO-7",
+   "topic": "Contact with microbes",
+   "claim": "Body fluids, tissue remnants or surface biofilms can limit contact between a disinfectant and microbial cells. Susceptibility also influences effectiveness.",
+   "conditions": "Potential barriers to disinfection only.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58853",
+     "loc": "Measuring Microbial Control",
+     "quote": "Effectiveness also depends on the susceptibility of the agent to that disinfecting agent or protocol."
+    },
+    {
+     "src": "micro-m58853",
+     "loc": "Measuring Microbial Control",
+     "quote": "Conditions that limit contact between the agent and the targeted cells cells—for example, the presence of bodily fluids, tissue, organic debris (e.g., mud or feces), or biofilm s on surfaces"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SPO-8",
+   "topic": "Prion propagation",
+   "claim": "A prion is an infectious misfolded protein without a cell, DNA or RNA. It can induce normal host prion protein to adopt the abnormal shape. Misfolded proteins can accumulate in plaques.",
+   "conditions": "The infectious particle itself lacks nucleic acid.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58811",
+     "loc": "Prions",
+     "quote": "proteinaceous infectious particles, or prion s"
+    },
+    {
+     "src": "micro-m58811",
+     "loc": "Prions",
+     "quote": "proteins are acellular and do not contain DNA or RNA"
+    },
+    {
+     "src": "micro-m58811",
+     "loc": "Prions",
+     "quote": "A prion is a misfolded rogue form of a normal protein"
+    },
+    {
+     "src": "micro-m58811",
+     "loc": "Prions",
+     "quote": "stimulating other endogenous normal proteins to become misfolded, forming plaques"
+    },
+    {
+     "src": "micro-m58811",
+     "loc": "Prions",
+     "quote": "Endogenous normal prion protein (PrPc) is converted into the disease-causing form (PrPsc) when it encounters this variant form of the protein."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SPO-9",
+   "topic": "Prion resistance",
+   "claim": "Prions resist chemical agents, heat and radiation. Ordinary sterilization cannot guarantee prion inactivation.",
+   "conditions": "This limitation is specific to prions. No instrument management is addressed.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58811",
+     "loc": "Prions",
+     "quote": "Prions are extremely difficult to destroy because they are resistant to heat, chemicals, and radiation."
+    },
+    {
+     "src": "micro-m58811",
+     "loc": "Prions",
+     "quote": "Even standard sterilization procedures do not ensure the destruction of these particles."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SPO-10",
+   "topic": "Prion disease",
+   "claim": "Abnormal prion protein accumulation can cause loss of brain cells and sponge-like changes in neural tissue. Creutzfeldt-Jakob disease (CJD) exemplifies this degeneration.",
+   "conditions": "Mechanism of tissue damage only. No diagnostic criteria.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58811",
+     "loc": "Prions",
+     "quote": "The accumulation of rogue proteins causes the brain tissue to become sponge-like, killing brain cells and forming holes in the tissue"
+    },
+    {
+     "src": "micro-m58811",
+     "loc": "Prions",
+     "quote": "Creutzfeldt-Jakob disease (CJD) is a fatal disease that causes degeneration of neural tissue."
+    },
+    {
+     "src": "micro-m58811",
+     "loc": "Prions",
+     "quote": "the brain tissue of a CJD patient is full of sponge-like lesions, which result from abnormal formations of prion protein"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "VRL-1",
+   "topic": "Oral herpes simplex",
+   "claim": "Herpes simplex virus type 1 commonly causes cold sores near the lips and can also produce ulcers inside the mouth in acute herpetic gingivostomatitis.",
+   "conditions": "HSV-2 can also infect oral mucosa. Site alone cannot distinguish the two types.",
+   "cites": [
+    {
+     "src": "micro-m58908",
+     "loc": "Oral Herpes",
+     "quote": "Infection by HSV-1 commonly manifests as cold sores or fever blisters, usually on or around the lips"
+    },
+    {
+     "src": "micro-m58908",
+     "loc": "Oral Herpes",
+     "quote": "both HSV-1 and HSV-2 are capable of infecting any mucous membrane"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Herpetic Gingivostomatitis",
+     "quote": "herpes simplex virus type 1 (HSV-1)"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Herpetic Gingivostomatitis",
+     "quote": "HSV-1 can also cause acute herpetic gingivostomatitis"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Herpetic Gingivostomatitis",
+     "quote": "ulcers of the mucous membranes inside the mouth"
+    }
+   ],
+   "risk": "medium",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "VRL-2",
+   "topic": "HSV-1 latency and spread",
+   "claim": "Oral HSV-1 can lie dormant in trigeminal ganglia between outbreaks. Stress can precede recurrence. Blisters may rupture and crust.",
+   "conditions": "Direct contact can transmit the virus even during a symptom-free period.",
+   "cites": [
+    {
+     "src": "micro-m58908",
+     "loc": "Oral Herpes",
+     "quote": "the virus can be latent for long periods, residing in the trigeminal nerve ganglia"
+    },
+    {
+     "src": "micro-m58908",
+     "loc": "Oral Herpes",
+     "quote": "Recurrence can be triggered by stress"
+    },
+    {
+     "src": "micro-m58908",
+     "loc": "Oral Herpes",
+     "quote": "they may blister, break open, and crust"
+    },
+    {
+     "src": "micro-m58908",
+     "loc": "Oral Herpes",
+     "quote": "The virus can be spread through direct contact, even when a patient is asymptomatic"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "VRL-3",
+   "topic": "Varicella and zoster",
+   "claim": "Primary varicella-zoster virus infection causes chickenpox (varicella). After a dormant period in nerve cells, VZV can travel along sensory nerves to the face or trunk and cause painful shingles.",
+   "conditions": "The latent interval can last decades. Nerve pain can outlast the other symptoms.",
+   "cites": [
+    {
+     "src": "micro-m58914",
+     "loc": "Chickenpox and Shingles",
+     "quote": "Chickenpox, also known as varicella"
+    },
+    {
+     "src": "micro-m58914",
+     "loc": "Chickenpox and Shingles",
+     "quote": "The causative agent of chickenpox , the varicella-zoster virus"
+    },
+    {
+     "src": "micro-m58914",
+     "loc": "Chickenpox and Shingles",
+     "quote": "the varicella-zoster virus can become dormant in nerve cells"
+    },
+    {
+     "src": "micro-m58914",
+     "loc": "Chickenpox and Shingles",
+     "quote": "the varicella-zoster virus can remain latent for decades"
+    },
+    {
+     "src": "micro-m58914",
+     "loc": "Chickenpox and Shingles",
+     "quote": "Once reactivated, the virus moves along sensory nerves to the skin of the face or trunk"
+    },
+    {
+     "src": "micro-m58914",
+     "loc": "Chickenpox and Shingles",
+     "quote": "painful lesions in a condition known as shingles"
+    },
+    {
+     "src": "micro-m58914",
+     "loc": "Chickenpox and Shingles",
+     "quote": "Postherpetic neuralgia, pain signals sent from damaged nerves long after the other symptoms have subsided"
+    }
+   ],
+   "risk": "medium",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "VRL-4",
+   "topic": "Transmission from shingles",
+   "claim": "A susceptible contact who acquires varicella-zoster virus from someone with shingles develops chickenpox as the primary disease.",
+   "conditions": "Shingles requires reactivation in the affected person.",
+   "cites": [
+    {
+     "src": "micro-m58914",
+     "loc": "Chickenpox and Shingles",
+     "quote": "A person with shingles lesions can transmit the virus to a nonimmune contact"
+    },
+    {
+     "src": "micro-m58914",
+     "loc": "Chickenpox and Shingles",
+     "quote": "the newly infected individual would develop chickenpox as the primary infection"
+    },
+    {
+     "src": "micro-m58914",
+     "loc": "Chickenpox and Shingles",
+     "quote": "The rash is formed because of the reactivation of a varicella-zoster infection"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "VRL-5",
+   "topic": "Epstein-Barr virus",
+   "claim": "Epstein-Barr virus (EBV) mainly persists in B lymphocytes and can remain latent. Saliva can transmit EBV. A young adult with infectious mononucleosis may have fatigue, fever, an inflamed throat and enlarged lymph nodes.",
+   "conditions": "Applies to EBV-associated mononucleosis. Fatigue may last for months.",
+   "cites": [
+    {
+     "src": "micro-m58937",
+     "loc": "Infectious Mononucleosis and Burkitt Lymphoma",
+     "quote": "Epstein-Barr virus (EBV)"
+    },
+    {
+     "src": "micro-m58937",
+     "loc": "Infectious Mononucleosis and Burkitt Lymphoma",
+     "quote": "The virus primarily resides within B lymphocyte"
+    },
+    {
+     "src": "micro-m58937",
+     "loc": "Infectious Mononucleosis and Burkitt Lymphoma",
+     "quote": "can remain dormant in a latent state for a long time"
+    },
+    {
+     "src": "micro-m58937",
+     "loc": "Infectious Mononucleosis and Burkitt Lymphoma",
+     "quote": "young adults are exposed to EBV, they may experience infectious mononucleosis"
+    },
+    {
+     "src": "micro-m58937",
+     "loc": "Infectious Mononucleosis and Burkitt Lymphoma",
+     "quote": "mainly spread through contact with body fluids (e.g., saliva, blood, and semen)"
+    },
+    {
+     "src": "micro-m58937",
+     "loc": "Infectious Mononucleosis and Burkitt Lymphoma",
+     "quote": "The main symptoms include pharyngitis, fever, fatigue, and lymph node swelling"
+    },
+    {
+     "src": "micro-m58937",
+     "loc": "Infectious Mononucleosis and Burkitt Lymphoma",
+     "quote": "extreme fatigue, can continue for several months"
+    }
+   ],
+   "risk": "medium",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "VRL-6",
+   "topic": "Oral hairy leukoplakia",
+   "claim": "EBV can cause oral hairy leukoplakia in people with AIDS.",
+   "conditions": "An association in some patients. The finding alone does not establish HIV status.",
+   "cites": [
+    {
+     "src": "micro-m58937",
+     "loc": "Infectious Mononucleosis and Burkitt Lymphoma",
+     "quote": "In some patients with AIDS, EBV may induce the formation of malignant B-cell lymphomas or oral hairy leukoplakia"
+    }
+   ],
+   "risk": "high",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "VRL-7",
+   "topic": "HPV and oropharyngeal cancer",
+   "claim": "Human papillomavirus (HPV) has circular double-stranded DNA and lacks an envelope. Cancer-causing types include HPV 16 and can cause oropharyngeal cancer.",
+   "conditions": "HPV types differ. Many infections cause no symptoms and resolve on their own.",
+   "cites": [
+    {
+     "src": "micro-m58920",
+     "loc": "Human Papillomas",
+     "quote": "human papillomavirus (HPV)"
+    },
+    {
+     "src": "micro-m58920",
+     "loc": "Human Papillomas",
+     "quote": "HPV is a small, non-enveloped virus with a circular double-stranded DNA genome"
+    },
+    {
+     "src": "micro-m58920",
+     "loc": "Human Papillomas",
+     "quote": "HPV infection is often asymptomatic and self-limiting"
+    },
+    {
+     "src": "micro-m58920",
+     "loc": "Human Papillomas",
+     "quote": "Oncogenic HPV types can also cause oropharyngeal cancer"
+    },
+    {
+     "src": "micro-m58920",
+     "loc": "Human Papillomas",
+     "quote": "Examples of oncogenic HPV are types 16 and 18"
+    },
+    {
+     "src": "micro-m58920",
+     "loc": "Human Papillomas",
+     "quote": "Most of these cancers are caused by HPV type 16"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "VRL-8",
+   "topic": "HPV and cell division",
+   "claim": "E6 and E7 proteins from oncogenic HPV types can disable tumor suppressors, allowing cells to divide without control.",
+   "conditions": "This mechanism helps explain cancer risk from oncogenic HPV types.",
+   "cites": [
+    {
+     "src": "micro-m58920",
+     "loc": "Human Papillomas",
+     "quote": "proteins (E6 and E7) that are capable of inactivating tumor suppressor proteins"
+    },
+    {
+     "src": "micro-m58920",
+     "loc": "Human Papillomas",
+     "quote": "leading to uncontrolled cell division and the development of cancer"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "VRL-9",
+   "topic": "HIV and CD4 cells",
+   "claim": "Human immunodeficiency virus (HIV) infects CD4 T cells. Progressive depletion of these cells can lead to acquired immunodeficiency syndrome (AIDS) and susceptibility to opportunistic infections.",
+   "conditions": "During clinical latency low-level viral replication can persist even when no symptoms occur.",
+   "cites": [
+    {
+     "src": "micro-m58937",
+     "loc": "Human Immunodeficiency Virus",
+     "quote": "human immunodeficiency virus (HIV)"
+    },
+    {
+     "src": "micro-m58937",
+     "loc": "Human Immunodeficiency Virus",
+     "quote": "the virus persistently infects additional CD4 T cells"
+    },
+    {
+     "src": "micro-m58937",
+     "loc": "Human Immunodeficiency Virus",
+     "quote": "the CD4 T-cell population is devastated, ultimately leading to AIDS"
+    },
+    {
+     "src": "micro-m58937",
+     "loc": "Human Immunodeficiency Virus",
+     "quote": "Acquired immunodeficiency syndrome (AIDS)"
+    },
+    {
+     "src": "micro-m58937",
+     "loc": "Human Immunodeficiency Virus",
+     "quote": "patients often develop rare cancers such as Kaposi’s sarcoma and opportunistic infections"
+    },
+    {
+     "src": "micro-m58937",
+     "loc": "Human Immunodeficiency Virus",
+     "quote": "Stage 2: Clinical latency"
+    },
+    {
+     "src": "micro-m58937",
+     "loc": "Human Immunodeficiency Virus",
+     "quote": "HIV is still active but reproduces at low levels, and patients may not experience any symptoms"
+    }
+   ],
+   "risk": "high",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "VRL-10",
+   "topic": "HIV reverse transcription",
+   "claim": "HIV carries reverse transcriptase, which makes a complementary DNA copy from single-stranded viral RNA. The DNA becomes double-stranded and can integrate into a host chromosome.",
+   "conditions": "Provirus refers to the integrated viral genome.",
+   "cites": [
+    {
+     "src": "micro-m58809",
+     "loc": "Life Cycle of Viruses with Animal Hosts",
+     "quote": "Single-stranded RNA viruses such as HIV carry a special enzyme called reverse transcriptase"
+    },
+    {
+     "src": "micro-m58809",
+     "loc": "Life Cycle of Viruses with Animal Hosts",
+     "quote": "synthesizes a complementary ssDNA (cDNA) copy using the +ssRNA genome as a template"
+    },
+    {
+     "src": "micro-m58809",
+     "loc": "Life Cycle of Viruses with Animal Hosts",
+     "quote": "The ssDNA is then made into dsDNA, which can integrate into the host chromosome"
+    },
+    {
+     "src": "micro-m58809",
+     "loc": "Life Cycle of Viruses with Animal Hosts",
+     "quote": "The integrated viral genome is called a provirus"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "VRL-11",
+   "topic": "Hepatitis exposure patterns",
+   "claim": "Hepatitis means liver inflammation. Hepatitis A and E can spread through ingestion. Exposure to infectious blood can transmit hepatitis B, C or D.",
+   "conditions": "An occupational needlestick is a possible exposure to hepatitis B. Routes here are examples.",
+   "cites": [
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "Hepatitis is a general term meaning inflammation of the liver"
+    },
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "hepatitisviruses A ( HAV ), B ( HBV ), C ( HCV ), D, ( HDV ) and E ( HEV )"
+    },
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "HAV and HEV can be contracted through ingestion"
+    },
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "Although HBV is associated with similar signs and symptoms, transmission and outcomes differ"
+    },
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "generally associated with exposure to infectious blood or body fluids"
+    },
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "Health-care workers are also at risk from needle sticks"
+    },
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "HCV is often undiagnosed"
+    },
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "is transmitted through contact with infected blood"
+    },
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "HDV is transmitted through contact with infected blood"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "VRL-12",
+   "topic": "Hepatitis genomes and dependence",
+   "claim": "Hepatitis B virus (HBV) carries DNA and uses reverse transcriptase. Hepatitis C virus (HCV) carries positive-sense single-stranded RNA. Hepatitis D virus (HDV) depends on HBV to propagate.",
+   "conditions": "HBV and HCV both have envelopes. HBV dependence concerns the complete infectious cycle of HDV.",
+   "cites": [
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "HBV is a dsDNA enveloped virus, replicates using reverse transcriptase"
+    },
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "HCV is an enveloped ssRNA(+) virus"
+    },
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "HDV is an enveloped ssRNA(–) that is circular"
+    },
+    {
+     "src": "micro-m58930",
+     "loc": "Hepatitis",
+     "quote": "This virus can only propagate in the presence of HBV"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "MYC-1",
+   "topic": "Oral Candida",
+   "claim": "Candida yeast can live in a healthy mouth. Other members of the resident microbiota normally limit its growth. Overgrowth can produce thrush, especially with Candida albicans.",
+   "conditions": "Finding Candida alone is compatible with normal carriage.",
+   "cites": [
+    {
+     "src": "micro-m58867",
+     "loc": "Primary Pathogens versus Opportunistic Pathogens",
+     "quote": "Candida is part of the normal microbiota of the skin, mouth"
+    },
+    {
+     "src": "micro-m58867",
+     "loc": "Primary Pathogens versus Opportunistic Pathogens",
+     "quote": "its population is kept in check by other organisms of the microbiota"
+    },
+    {
+     "src": "micro-m58867",
+     "loc": "Primary Pathogens versus Opportunistic Pathogens",
+     "quote": "An overgrowth of Candida can manifest as oral thrush"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Oral Thrush",
+     "quote": "The yeast Candida is part of the normal human microbiota"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Oral Thrush",
+     "quote": "overgrowths, especially of Candida albicans"
+    },
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "C. albicans is associated with vaginal yeast infections, oral thrush"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "MYC-2",
+   "topic": "Thrush and antibacterial drugs",
+   "claim": "Antibacterial drugs may eliminate bacteria that limit Candida growth. The fungus can then multiply and cause oral thrush.",
+   "conditions": "A possible consequence of a change in the microbiota.",
+   "cites": [
+    {
+     "src": "micro-m58867",
+     "loc": "Primary Pathogens versus Opportunistic Pathogens",
+     "quote": "If an individual is taking antibacterial medications"
+    },
+    {
+     "src": "micro-m58867",
+     "loc": "Primary Pathogens versus Opportunistic Pathogens",
+     "quote": "bacteria that would normally inhibit the growth of Candida can be killed off"
+    },
+    {
+     "src": "micro-m58867",
+     "loc": "Primary Pathogens versus Opportunistic Pathogens",
+     "quote": "leading to a sudden growth in the population of Candida"
+    },
+    {
+     "src": "micro-m58867",
+     "loc": "Primary Pathogens versus Opportunistic Pathogens",
+     "quote": "not affected by antibacterial medications because it is a fungus"
+    },
+    {
+     "src": "micro-m58867",
+     "loc": "Primary Pathogens versus Opportunistic Pathogens",
+     "quote": "An overgrowth of Candida can manifest as oral thrush"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "MYC-3",
+   "topic": "Oral thrush findings",
+   "claim": "Oral thrush can produce white patches and pseudomembranes. Bleeding is possible, and Candida overgrowth can affect the tongue or throat.",
+   "conditions": "A compatible pattern. No single feature establishes the cause.",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Oral Thrush",
+     "quote": "Oral thrush is characterized by the appearance of white patches and pseudomembranes in the mouth"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Oral Thrush",
+     "quote": "can be associated with bleeding"
+    },
+    {
+     "src": "micro-m58867",
+     "loc": "Primary Pathogens versus Opportunistic Pathogens",
+     "quote": "oral thrush (growth on mouth, throat, and tongue)"
+    }
+   ],
+   "risk": "medium",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "MYC-4",
+   "topic": "Host defenses and thrush",
+   "claim": "Infants are susceptible to thrush while their immunity and resident microbiota develop. Thrush is also common with immune deficiency, including AIDS.",
+   "conditions": "These are distinct settings for the same fungal infection.",
+   "cites": [
+    {
+     "src": "micro-m58925",
+     "loc": "Oral Thrush",
+     "quote": "Oral thrush is most common in infants"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Oral Thrush",
+     "quote": "they do not yet have well developed immune systems"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Oral Thrush",
+     "quote": "have not acquired the robust normal microbiota that keeps Candida in check in adults"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Oral Thrush",
+     "quote": "Oral thrush is also common in immunodeficient patients"
+    },
+    {
+     "src": "micro-m58925",
+     "loc": "Oral Thrush",
+     "quote": "a common infection in patients with AIDS"
+    }
+   ],
+   "risk": "high",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "MYC-5",
+   "topic": "Fungal walls and membranes",
+   "claim": "Chitin is a fungal cell wall component. Ergosterol is a typical fungal membrane sterol. Animal cell membranes contain cholesterol.",
+   "conditions": "Keep the wall and the membrane separate.",
+   "cites": [
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "Fungal cell walls contain chitin"
+    },
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "animals have cholesterol in their cell membranes"
+    },
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "fungal cell membranes have different sterols called ergosterols"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "MYC-6",
+   "topic": "Budding yeast and pseudohyphae",
+   "claim": "A yeast is a single-celled fungus. Budding produces a smaller daughter cell. Attached cells can form a chain called a pseudohypha.",
+   "conditions": "Budding does not require the cells to remain joined.",
+   "cites": [
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "yeasts are unicellular fungi"
+    },
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "budding off a smaller daughter cell"
+    },
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "the resulting cells may sometimes stick together as a short chain or pseudohypha"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "MYC-7",
+   "topic": "Hyphae and mycelium",
+   "claim": "Molds are multicellular fungi with filaments called hyphae. A network of these filaments forms a mycelium. Septate hyphae have internal partitions.",
+   "conditions": "Hyphae can also lack these partitions.",
+   "cites": [
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "Multicellular fungi (molds) form hyphae, which may be septate or nonseptate"
+    },
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "filaments called hyphae"
+    },
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "Hyphae can form a tangled network called a mycelium"
+    },
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "Hyphae that have walls between the cells are called septate hyphae"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "MYC-8",
+   "topic": "Fungal dimorphism",
+   "claim": "Fungi with different growth forms include Candida albicans and Histoplasma capsulatum. Histoplasma occurs as mold in the environment and budding yeast in human infection.",
+   "conditions": "The environmental mold and tissue yeast example describes Histoplasma specifically.",
+   "cites": [
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "Some fungi are dimorphic, having more than one appearance during their life cycle"
+    },
+    {
+     "src": "micro-m58804",
+     "loc": "Characteristics of Fungi",
+     "quote": "Two examples of dimorphic yeasts are the human pathogens Histoplasma capsulatum and Candida albicans"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Histoplasmosis",
+     "quote": "The causative agent, Histoplasma capsulatum , is a dimorphic fungus"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Histoplasmosis",
+     "quote": "grows as a filamentous mold in the environment but occurs as a budding yeast during human infections"
+    }
+   ],
+   "risk": "low",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "MYC-9",
+   "topic": "Rhinocerebral mucormycosis",
+   "claim": "Molds of the order Mucorales can invade tissue as hyphae. Rhinocerebral mucormycosis involves the sinuses and brain. Tissue death can cause black oral lesions, and facial swelling can occur.",
+   "conditions": "Respiratory mucormycosis primarily affects people with impaired immunity. The color of a lesion alone cannot establish the cause.",
+   "cites": [
+    {
+     "src": "micro-m58915",
+     "loc": "Mucormycosis",
+     "quote": "fungi in the order Mucorales cause mucormycosis"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Mucormycosis",
+     "quote": "These include bread molds, like Rhizopus and Mucor"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Mucormycosis",
+     "quote": "Respiratory mucormycosis primarily affects immunocompromised individuals"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Mucormycosis",
+     "quote": "the fungi grow by extending hyphae into the host’s tissues"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Mucormycosis",
+     "quote": "Rhinocerebral mucormycosis is an infection of the sinuses and brain"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Mucormycosis",
+     "quote": "facial swelling, congestion, and tissue necrosis causing black lesions in the oral cavity"
+    }
+   ],
+   "risk": "high",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "MYC-10",
+   "topic": "Aspergilloma",
+   "claim": "Aspergillus is a mold. Masses of its hyphae can collect in the lungs to form fungal balls called aspergillomas.",
+   "conditions": "Exposure is common, but illness is unusual. Invasive growth can also cause lung bleeding.",
+   "cites": [
+    {
+     "src": "micro-m58915",
+     "loc": "Aspergillosis",
+     "quote": "Aspergillus is a common filamentous fungus"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Aspergillosis",
+     "quote": "Nearly everyone has been exposed to this mold, yet very few people become sick"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Aspergillosis",
+     "quote": "Fungal balls, or aspergilloma, can form when hyphal colonies collect in the lungs"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Aspergillosis",
+     "quote": "The fungal hyphae can invade the host tissues, leading to pulmonary hemorrhage"
+    }
+   ],
+   "risk": "medium",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "MYC-11",
+   "topic": "Pneumocystis pneumonia",
+   "claim": "Pneumocystis jirovecii is a fungus that causes pneumonia in people with AIDS and others with impaired immunity.",
+   "conditions": "Possible findings include cough, fever and shortness of breath.",
+   "cites": [
+    {
+     "src": "micro-m58915",
+     "loc": "Pneumocystis Pneumonia",
+     "quote": "Pneumocystis pneumonia (PCP) is caused by Pneumocystis jirovecii"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Pneumocystis Pneumonia",
+     "quote": "it has been reclassified as a fungus"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Pneumocystis Pneumonia",
+     "quote": "Pneumocystis is a leading cause of pneumonia in patients with acquired immunodeficiency syndrome (AIDS)"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Pneumocystis Pneumonia",
+     "quote": "can be seen in other compromised patients"
+    },
+    {
+     "src": "micro-m58915",
+     "loc": "Pneumocystis Pneumonia",
+     "quote": "Respiratory infection leads to fever, cough, and shortness of breath"
+    }
+   ],
+   "risk": "high",
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "INN-1",
+   "topic": "Access to peptidoglycan",
+   "claim": "Lysozyme generally acts more effectively against gram-positive bacteria because their wall lacks the protective outer membrane of gram-negative organisms.",
+   "conditions": "This comparison describes susceptibility to lysozyme alone.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58878",
+     "loc": "Chemical and Enzymatic Mediators Found in Body Fluids",
+     "quote": "Lysozyme cleaves the bond between NAG and NAM in peptidoglycan"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "Chemical and Enzymatic Mediators Found in Body Fluids",
+     "quote": "It is more effective against gram-positive bacteria, which lack the protective outer membrane associated with gram-negative bacteria"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "INN-2",
+   "topic": "Defensins",
+   "claim": "Epithelial cells, neutrophils and macrophages can make defensins, antimicrobial peptides that damage microbial membranes.",
+   "conditions": "Defensins can act inside cells or after secretion.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58878",
+     "loc": "Antimicrobial Peptides",
+     "quote": "A family of AMPs called defensins can be produced by epithelial cells throughout the body as well as by cellular defenses such as macrophages and neutrophils"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "Antimicrobial Peptides",
+     "quote": "Defensins may be secreted or act inside host cells; they combat microorganisms by damaging their plasma membranes"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "Antimicrobial Peptides",
+     "quote": "The antimicrobial peptides (AMPs) are a special class of nonspecific cell-derived mediators"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "INN-3",
+   "topic": "Pattern recognition",
+   "claim": "Phagocytes use pattern recognition receptors, including Toll-like receptors, to sense structures shared across microbes, called pathogen-associated molecular patterns. Examples include bacterial peptidoglycan and lipopolysaccharide (LPS) in the gram-negative outer membrane.",
+   "conditions": "Recognition can occur without a coating of opsonins.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58880",
+     "loc": "Pathogen Recognition",
+     "quote": "not all pathogen recognition is opsonin dependent"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Pathogen Recognition",
+     "quote": "Phagocytes can also recognize molecular structures that are common to many groups of pathogenic microbes. Such structures are called pathogen-associated molecular patterns (PAMPs)"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Pathogen Recognition",
+     "quote": "peptidoglycan , found in bacterial cell walls"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Pathogen Recognition",
+     "quote": "lipopolysaccharide (LPS) from the outer membrane of gram-negative bacteria"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Pathogen Recognition",
+     "quote": "The structures that allow phagocytic cells to detect PAMPs are called pattern recognition receptors (PRRs) . One group of PRRs is the toll-like receptors (TLRs)"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "INN-4",
+   "topic": "Acute inflammation",
+   "claim": "Histamine from local mast cells widens vessels and increases permeability. More blood flow and movement of fluid into tissue contribute to warmth, redness and swelling after injury.",
+   "conditions": "These are features of acute inflammation after tissue injury.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58881",
+     "loc": "Acute Inflammation",
+     "quote": "vasodilation and increased vascular permeability, as a direct result of the release of histamine from resident mast cells"
+    },
+    {
+     "src": "micro-m58881",
+     "loc": "Acute Inflammation",
+     "quote": "Histamine increases blood flow to the wound site, and increased vascular permeability allows fluid, proteins, phagocytes, and other immune cells to enter infected tissue"
+    },
+    {
+     "src": "micro-m58881",
+     "loc": "Acute Inflammation",
+     "quote": "These events result in the swelling and reddening of the injured site, and the increased blood flow to the injured site causes it to feel warm"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "INN-5",
+   "topic": "Neutrophil recruitment",
+   "claim": "White blood cells (leukocytes) cross vessel walls by diapedesis and follow chemical signals such as C5a toward infection. Neutrophils (PMNs) often arrive within hours of a bacterial infection and can engulf and kill bacteria.",
+   "conditions": "The early timing refers to leukocytes arriving from blood.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58880",
+     "loc": "Extravasation (Diapedesis) of Leukocytes",
+     "quote": "Some phagocytes are leukocytes (WBCs) that normally circulate in the bloodstream"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Extravasation (Diapedesis) of Leukocytes",
+     "quote": "leukocytes must pass through the walls of small capillary blood vessels within tissues. This process, called extravasation , or diapedesis"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Extravasation (Diapedesis) of Leukocytes",
+     "quote": "Leukocytes exit the blood vessel and follow the chemoattractant signal of cytokines and C5a to the site of infection"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Extravasation (Diapedesis) of Leukocytes",
+     "quote": "The first to arrive typically are neutrophils , often within hours of a bacterial infection"
+    },
+    {
+     "src": "micro-m58879",
+     "loc": "Neutrophils (PMNs)",
+     "quote": "Neutrophils (PMNs) are frequently involved in the elimination and destruction of extracellular bacteria"
+    },
+    {
+     "src": "micro-m58879",
+     "loc": "Neutrophils (PMNs)",
+     "quote": "PMN granules contain a variety of defensins and hydrolytic enzymes that help them destroy bacteria through phagocytosis"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "INN-6",
+   "topic": "Pus and macrophages",
+   "claim": "Pus can contain neutrophils, dead cells and tissue fluid. Monocytes can enter tissues from blood and become macrophages, phagocytes that help remove pus.",
+   "conditions": "Macrophages can also reside in tissues before the injury.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58881",
+     "loc": "Acute Inflammation",
+     "quote": "pus forms from the accumulation of neutrophils, dead cells, tissue fluids, and lymph"
+    },
+    {
+     "src": "micro-m58881",
+     "loc": "Acute Inflammation",
+     "quote": "Typically, after a few days, macrophages will help to clear out this pus"
+    },
+    {
+     "src": "micro-m58879",
+     "loc": "Monocytes",
+     "quote": "When monocytes leave the bloodstream and enter a specific body tissue, they differentiate into tissue-specific phagocytes called macrophages and dendritic cells"
+    },
+    {
+     "src": "micro-m58879",
+     "loc": "Monocytes",
+     "quote": "Macrophages and dendritic cells can reside in body tissues for significant lengths of time"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "INN-7",
+   "topic": "Phagocytosis",
+   "claim": "A phagocyte encloses a microbe in a vesicle called a phagosome. Fusion with lysosomes creates the phagolysosome, where enzymes digest the microbe. A respiratory burst generates antibacterial reactive oxygen species.",
+   "conditions": "These mechanisms describe typical intracellular killing by phagocytes.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58880",
+     "loc": "Pathogen Degradation",
+     "quote": "the pathogen is engulfed in a vesicle and brought into the internal compartment of the phagocyte in a process called phagocytosis"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Pathogen Degradation",
+     "quote": "To engulf the pathogen, the phagocyte forms a pseudopod that wraps around the pathogen and then pinches it off into a membrane vesicle called a phagosome"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Pathogen Degradation",
+     "quote": "The phagosome containing the pathogen fuses with one or more lysosomes, forming a phagolysosome"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Pathogen Degradation",
+     "quote": "Lysosomal enzymes such as lysozyme , phospholipase, and proteases digest the pathogen"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Pathogen Degradation",
+     "quote": "The increased oxygen consumption is focused on the production of superoxide anion, hydrogen peroxide, hydroxyl radicals, and other reactive oxygen species that are antibacterial"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Pathogen Degradation",
+     "quote": "reactive oxygen species produced by the respiratory burst"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "INN-8",
+   "topic": "Natural killer cells",
+   "claim": "Natural killer (NK) cells are innate lymphocytes. They can recognize signs of cell stress or abnormality and trigger apoptosis (programmed cell death) in targets such as virus-infected cells.",
+   "conditions": "Recognition depends on signals from the target cell.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58879",
+     "loc": "Agranulocytes",
+     "quote": "Among the lymphocytes are natural killer cells, which play an important role in nonspecific innate immune defenses"
+    },
+    {
+     "src": "micro-m58879",
+     "loc": "Natural Killer Cells",
+     "quote": "stimulate the target cell to undergo apoptosis , or controlled cell suicide"
+    },
+    {
+     "src": "micro-m58879",
+     "loc": "Natural Killer Cells",
+     "quote": "Cancer cells and cells infected with viruses are two examples of cellular abnormalities that are targeted by NK cells"
+    },
+    {
+     "src": "micro-m58879",
+     "loc": "Key Concepts and Summary",
+     "quote": "Natural killer ( NK ) cells are lymphocytes that recognize and kill abnormal or infected cells by releasing proteins that trigger apoptosis"
+    },
+    {
+     "src": "micro-m58886",
+     "loc": "Activation and Differentiation of Cytotoxic T Cells",
+     "quote": "NK cells recognize nonspecific signals of cell stress or abnormality"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "INN-9",
+   "topic": "Complement activation",
+   "claim": "Complement is an innate cascade of plasma proteins. The classical pathway can start with antibody bound to antigen, the lectin pathway when mannose-binding lectin recognizes microbial sugars and the alternative pathway with spontaneous C3 activation. All three generate C3a and C3b.",
+   "conditions": "These are representative triggers for the three routes.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "The complement system is a group of plasma protein mediators that can act as an innate nonspecific defense"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "This process is a cascade that can be triggered by one of three different mechanisms"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "To initiate the classical pathway, a specific antibody must first bind to the pathogen to form an antibody-antigen complex"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "The lectin activation pathway is similar to the classical pathway, but it is triggered by the binding of mannose-binding lectin, an acute-phase protein, to carbohydrates on the microbial surface"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "The alternative pathway is initiated by the spontaneous activation of the complement protein C3"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "all three result in the activation of the complement protein C3, which produces C3a and C3b"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "INN-10",
+   "topic": "Complement fragments",
+   "claim": "C3b coats a microbe and helps phagocytes engulf it, an example of opsonization. C3a and C5a stimulate inflammation through mast cells. C5a also attracts neutrophils by chemotaxis.",
+   "conditions": "These functions overlap. C5a contributes to both inflammation and recruitment.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "The term opsonization refers to the coating of a pathogen by a chemical substance (called an opsonin ) that allows phagocytic cells to recognize, engulf, and destroy it more easily"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "Opsonins from the complement cascade include C1q, C3b, and C4b"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "The complement fragments C3a and C5a are well-characterized anaphylatoxins with potent proinflammatory functions"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "Anaphylatoxins activate mast cells"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "C5a is also one of the most potent chemoattractants for neutrophils and other white blood cells"
+    },
+    {
+     "src": "micro-m58880",
+     "loc": "Extravasation (Diapedesis) of Leukocytes",
+     "quote": "production of the chemotactic and proinflammatory C5a"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "INN-11",
+   "topic": "Membrane attack complex",
+   "claim": "Surface C3b helps split C5 into C5a and C5b. C5b recruits C6 through C9 to assemble a membrane attack complex (MAC). Its pores can lyse susceptible gram-negative bacteria. Thick gram-positive walls hinder MAC penetration, making opsonization especially important.",
+   "conditions": "Pore formation depends on access to a susceptible membrane.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "all three result in the activation of the complement protein C3, which produces C3a and C3b. The latter binds to the surface of the target cell and then works with other complement proteins to cleave C5 into C5a and C5b"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "C5b also binds to the cell surface and then recruits C6 through C9; these molecules form a ring structure called the membrane attack complex (MAC)"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "C9 to polymerize into pores in the membranes of gram-negative bacteria"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "eventually leading to cell lysis and death of the pathogen"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "it cannot penetrate the thick layer of peptidoglycan associated with cell walls of gram-positive bacteria"
+    },
+    {
+     "src": "micro-m58878",
+     "loc": "The Complement System",
+     "quote": "Since the MAC does not pose a lethal threat to gram-positive bacterial pathogens, complement-mediated opsonization is more important for their clearance"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ADP-1",
+   "topic": "Humoral and cellular immunity",
+   "claim": "B cells mature in bone marrow. Their antibody response is called humoral immunity and targets extracellular threats, including toxins. T cells mature in the thymus and provide cellular immunity against infected cells.",
+   "conditions": "These branches interact in adaptive responses.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58884",
+     "loc": "Overview of Specific Adaptive Immunity",
+     "quote": "B cells mature in the bone marrow and are responsible for the production of glycoproteins called antibodies , or immunoglobulins"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Overview of Specific Adaptive Immunity",
+     "quote": "Antibodies are involved in the body’s defense against pathogens and toxins in the extracellular environment"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Overview of Specific Adaptive Immunity",
+     "quote": "Mechanisms of adaptive specific immunity that involve B cells and antibody production are referred to as humoral immunity"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Overview of Specific Adaptive Immunity",
+     "quote": "The maturation of T cells occurs in the thymus"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Overview of Specific Adaptive Immunity",
+     "quote": "They are also responsible for destruction of cells infected with intracellular pathogens"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Overview of Specific Adaptive Immunity",
+     "quote": "The targeting and destruction of intracellular pathogens by T cells is called cell-mediated immunity"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ADP-2",
+   "topic": "Antibody binding",
+   "claim": "An antigen can have multiple binding sites called epitopes. The variable tips of a Y-shaped antibody’s Fab arms bind specific epitopes. The Fc stem of an antibody can interact with complement and phagocytes.",
+   "conditions": "The antibody class affects which interactions occur.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58884",
+     "loc": "Antigens",
+     "quote": "An antigen is a macromolecule that reacts with components of the immune system"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antigens",
+     "quote": "A single antigen may possess several different epitopes"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antigens",
+     "quote": "different antibodies may bind to different epitopes on the same antigen"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibodies",
+     "quote": "The two ‘arms’ of the Y-shaped antibody molecule are known as the Fab region"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibodies",
+     "quote": "The far end of the Fab region is the variable region, which serves as the site of antigen binding"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibodies",
+     "quote": "the specific three-dimensional epitope to which the Fab region is capable of binding"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibodies",
+     "quote": "The trunk of the Y is also called the Fc region , for “fragment of crystallization,” and is the site of complement factor binding and binding to phagocytic cells during antibody-mediated opsonization"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibody Classes",
+     "quote": "Antibody classes also exhibit important differences in abundance in serum, arrangement, body sites of action, functional roles, and size"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ADP-3",
+   "topic": "Cytotoxic T cells and MHC I",
+   "claim": "Nucleated cells usually display major histocompatibility complex (MHC) class I. A virus-infected cell can display a viral fragment on surface MHC I. A matching activated CD8 cytotoxic T cell can induce apoptosis through perforin and granzymes.",
+   "conditions": "This describes recognition of a target by an activated cytotoxic T cell.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58885",
+     "loc": "Key Concepts and Summary",
+     "quote": "Major histocompatibility complex (MHC) is a collection of genes coding for glycoprotein molecules expressed on the surface of all nucleated cells"
+    },
+    {
+     "src": "micro-m58885",
+     "loc": "Antigen Presentation with MHC I Molecules",
+     "quote": "MHC I molecules, found on all normal, healthy, nucleated cells"
+    },
+    {
+     "src": "micro-m58885",
+     "loc": "Antigen Presentation with MHC I Molecules",
+     "quote": "if a cell becomes infected with an intracellular pathogen (e.g., a virus), protein antigens specific to the pathogen are processed in the proteasomes and bind with MHC I molecules for presentation on the cell surface"
+    },
+    {
+     "src": "micro-m58886",
+     "loc": "Classes of T Cells",
+     "quote": "cytotoxic T cells are characterized by the expression of CD8"
+    },
+    {
+     "src": "micro-m58886",
+     "loc": "Activation and Differentiation of Cytotoxic T Cells",
+     "quote": "cytotoxic T cells recognize infected cells through antigen presentation of pathogen-specific epitopes associated with MHC I"
+    },
+    {
+     "src": "micro-m58886",
+     "loc": "Activation and Differentiation of Cytotoxic T Cells",
+     "quote": "Once activated, the CTL releases perforin and granzymes that invade the infected cell and induce controlled cell death, or apoptosis"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ADP-4",
+   "topic": "Helper T cells and MHC II",
+   "claim": "Macrophages, dendritic cells and B cells can present antigen fragments on MHC class II to CD4 helper T cells. Helper T cells coordinate humoral and cellular responses.",
+   "conditions": "This is a typical pathway for an ingested protein antigen.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58885",
+     "loc": "Key Concepts and Summary",
+     "quote": "MHC II molecules are expressed only on the surface of antigen-presenting cells (macrophages, dendritic cells, and B cells)"
+    },
+    {
+     "src": "micro-m58885",
+     "loc": "Key Concepts and Summary",
+     "quote": "process the protein antigens, and select the most antigenic/immunodominant epitopes with MHC II for presentation to T cells"
+    },
+    {
+     "src": "micro-m58886",
+     "loc": "Classes of T Cells",
+     "quote": "Helper T cells and regulatory T cells are characterized by the expression of CD4"
+    },
+    {
+     "src": "micro-m58886",
+     "loc": "Classes of T Cells",
+     "quote": "Helper T cells and regulatory T cells can only be activated by APCs presenting antigens associated with MHC II"
+    },
+    {
+     "src": "micro-m58886",
+     "loc": "Classes of T Cells",
+     "quote": "Orchestrate humoral and cellular immunity"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ADP-5",
+   "topic": "T cell help for B cells",
+   "claim": "A B cell can bind and internalize a protein antigen and present a processed fragment on MHC II to a helper T cell. Cytokines from the helper T cell promote B cell multiplication and formation of antibody-secreting plasma cells and memory B cells.",
+   "conditions": "This mechanism applies to T cell-dependent responses.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58887",
+     "loc": "T Cell-Dependent Activation of B cells",
+     "quote": "The helper T cell interacts with the antigen presented by the B cell, which activates the T cell and stimulates the release of cytokines that then activate the B cell"
+    },
+    {
+     "src": "micro-m58887",
+     "loc": "T Cell-Dependent Activation of B cells",
+     "quote": "Interaction between the BCRs on a naïve mature B cell and a free protein antigen stimulate internalization of the antigen"
+    },
+    {
+     "src": "micro-m58887",
+     "loc": "T Cell-Dependent Activation of B cells",
+     "quote": "Once internalized inside the B cell, the protein antigen is processed and presented with MHC II . The presented antigen is then recognized by helper T cells specific to the same antigen"
+    },
+    {
+     "src": "micro-m58887",
+     "loc": "T Cell-Dependent Activation of B cells",
+     "quote": "cytokines that activate the B cell and cause proliferation into clonal daughter cells"
+    },
+    {
+     "src": "micro-m58887",
+     "loc": "T Cell-Dependent Activation of B cells",
+     "quote": "stimulate the differentiation of activated B cell clones into memory B cells , which will quickly respond to subsequent exposures to the same protein epitope, and plasma cells that lose their membrane BCRs and initially secrete pentameric IgM"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ADP-6",
+   "topic": "IgM and IgD",
+   "claim": "Mature naive B cells carry monomeric IgM and IgD as antigen receptors. IgM appears early in a primary response, typically as a secreted pentamer.",
+   "conditions": "Distinguish the membrane and secreted forms of IgM.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58887",
+     "loc": "B-Cell Receptors",
+     "quote": "B-cell receptors (BCRs) for naïve mature B cells are membrane-bound monomeric forms of IgD and IgM"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibody Classes",
+     "quote": "The secreted form of IgM assembles into a pentamer with five monomers of IgM"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibody Classes",
+     "quote": "IgM is the first antibody produced and secreted by B cells during the primary and secondary immune responses"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ADP-7",
+   "topic": "Class switching",
+   "claim": "Class switching changes the antibody constant region. Antibodies in a B cell clone can shift from IgM to IgG, IgA or IgE while retaining recognition of the same epitope.",
+   "conditions": "Switching alone preserves the variable region.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58887",
+     "loc": "T Cell-Dependent Activation of B cells",
+     "quote": "switch from IgM production to production of IgG , IgA , or IgE"
+    },
+    {
+     "src": "micro-m58887",
+     "loc": "T Cell-Dependent Activation of B cells",
+     "quote": "Class switching is accomplished by genetic rearrangement of gene segments encoding the constant region , which determines an antibody’s class"
+    },
+    {
+     "src": "micro-m58887",
+     "loc": "T Cell-Dependent Activation of B cells",
+     "quote": "The variable region is not changed, so the new class of antibody retains the original epitope specificity"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ADP-8",
+   "topic": "IgG and opsonization",
+   "claim": "IgG predominates in serum and crosses the placenta to provide passive protection to a fetus. It can coat microbes with its Fab arms while phagocyte receptors bind the exposed Fc portions to aid uptake.",
+   "conditions": "This is one mechanism of opsonization.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58884",
+     "loc": "Antibody Classes",
+     "quote": "IgG is a monomer that is by far the most abundant antibody in human blood"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibody Classes",
+     "quote": "the only antibody class with the ability to cross the placental barrier , providing passive immunity to the developing fetus during pregnancy"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antigen-Antibody Interactions",
+     "quote": "IgG antibodies also serve as excellent opsonins, binding their Fab sites to specific epitopes on the surface of pathogens"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antigen-Antibody Interactions",
+     "quote": "Phagocytic cells such as macrophages , dendritic cells , and neutrophils have receptors on their surfaces that recognize and bind to the Fc portion of the IgG molecules"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antigen-Antibody Interactions",
+     "quote": "IgG helps such phagocytes attach to and engulf the pathogens they have bound"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ADP-9",
+   "topic": "Secretory IgA and neutralization",
+   "claim": "IgA occurs in saliva. Secretory IgA typically forms dimers and predominates in mucus, where it can trap microbes. Antibodies such as IgA, IgG and IgM can neutralize targets by blocking attachment to host cells.",
+   "conditions": "The dimer describes secretory IgA. Neutralization can act on pathogens or toxins.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58884",
+     "loc": "Antibody Classes",
+     "quote": "secretory IgA is the most common and abundant antibody class found in the mucus secretions that protect the mucous membranes"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibody Classes",
+     "quote": "IgA can also be found in other secretions such as breast milk , tears , and saliva"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibody Classes",
+     "quote": "Secretory IgA is assembled into a dimeric form with two monomers"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibody Classes",
+     "quote": "One of the important functions of secretory IgA is to trap pathogens in mucus"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antigen-Antibody Interactions",
+     "quote": "Neutralization involves the binding of certain antibodies (IgG, IgM, or IgA) to epitopes on the surface of pathogens or toxins, preventing their attachment to cells"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ADP-10",
+   "topic": "IgE and parasites",
+   "claim": "IgE can bind mast cells and basophils via its Fc region. Recognition of antigen by bound IgE can prompt mediator release and contribute to parasite defense.",
+   "conditions": "Parasite defense is one function of IgE.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58884",
+     "loc": "Antibody Classes",
+     "quote": "The Fc region of IgE binds to basophils and mast cells"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibody Classes",
+     "quote": "The Fab region of the bound IgE then interacts with specific antigen epitopes, causing the cells to release potent pro-inflammatory mediators"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antibody Classes",
+     "quote": "The inflammatory reaction resulting from the activation of mast cells and basophils aids in the defense against parasites"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ADP-11",
+   "topic": "Adaptive memory",
+   "claim": "After a first encounter, memory B and T cells can respond rapidly to the same antigen. A typical secondary antibody response to a protein features a shorter delay, higher and more sustained levels of IgG and stronger binding.",
+   "conditions": "The pattern assumes prior priming with the relevant antigen and a T cell-dependent response.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58884",
+     "loc": "Overview of Specific Adaptive Immunity",
+     "quote": "This programming occurs as a result of the first exposure to a pathogen or vaccine, which triggers a primary response"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Overview of Specific Adaptive Immunity",
+     "quote": "This secondary response, however, is specific to the pathogen in question"
+    },
+    {
+     "src": "micro-m58886",
+     "loc": "Key Concepts and Summary",
+     "quote": "Memory T cells are long-lived cells that can respond quickly to secondary exposures"
+    },
+    {
+     "src": "micro-m58887",
+     "loc": "Primary and Secondary Responses",
+     "quote": "With the first exposure to a protein antigen, a T cell-dependent primary antibody response occurs"
+    },
+    {
+     "src": "micro-m58887",
+     "loc": "Primary and Secondary Responses",
+     "quote": "During the primary response, some of the cloned B cells are differentiated into memory B cells programmed to respond to subsequent exposures"
+    },
+    {
+     "src": "micro-m58887",
+     "loc": "Primary and Secondary Responses",
+     "quote": "the antibodies produced during the secondary response are more effective and bind with higher affinity to the targeted epitopes"
+    },
+    {
+     "src": "micro-m58887",
+     "loc": "Primary and Secondary Responses",
+     "quote": "Compared to the primary response, the secondary antibody response occurs more quickly and produces antibody levels that are higher and more sustained. The secondary response mostly involves IgG"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "HYS-1",
+   "topic": "Penicillin as a hapten",
+   "claim": "Penicillin can act as a hapten. Attachment to a larger carrier, usually a protein, enables a small hapten to trigger an immune response.",
+   "conditions": "This explains one basis for drug allergy. A drug name alone cannot classify a hypersensitivity mechanism.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58884",
+     "loc": "Antigens",
+     "quote": "some molecules are too small to be antigenic by themselves. Such molecules, called haptens"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antigens",
+     "quote": "For a hapten to become antigenic, it must first attach to a larger carrier molecule (usually a protein)"
+    },
+    {
+     "src": "micro-m58884",
+     "loc": "Antigens",
+     "quote": "the hapten penicillin can cause allergic reactions to drugs in the penicillin class"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Hypersensitivities",
+     "quote": "Hypersensitivity reactions are classified by their immune mechanism."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "HYS-2",
+   "topic": "Type I sensitization",
+   "claim": "During type I sensitization, helper T cells of the Th2 subset release IL-4 and IL-13. Allergen-specific B cells can switch from IgM to IgE production. IgE attaches by its Fc region to mast cells and primes them for later exposure.",
+   "conditions": "Sensitization can occur without an apparent allergic reaction.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "Cytokines interleukin (IL)-4 and IL-13 from the T H 2 cells activate B cells specific to the same allergen"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "antibody-class switch from production of IgM to production of IgE"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "The fragment crystallizable (Fc) regions of the IgE antibodies bind to specific receptors on the surface of mast cells"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "there is no allergic reaction, but the mast cells are primed for a subsequent exposure"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "HYS-3",
+   "topic": "Immediate type I response",
+   "claim": "On reexposure, an allergen can link several IgE molecules on a mast cell. Within minutes, the cell can release histamine from its granules. It also releases newly made leukotrienes and prostaglandins.",
+   "conditions": "Requires prior sensitization for this IgE pathway.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "On subsequent exposure, allergens bind to multiple IgE molecules on mast cells"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "Within minutes, this cross-linking of IgE activates the mast cells and triggers degranulation"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "Preformed components that are released from granules include histamine"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "The activated mast cells also release newly formed lipid mediators ( leukotrienes and prostaglandins"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "HYS-4",
+   "topic": "Localized type I effects",
+   "claim": "Drug allergens can provoke hives. Histamine can trigger itching, while mast cell mediators can dilate vessels and cause hives or angioedema involving the lips or tongue.",
+   "conditions": "Examples of possible effects. Symptoms alone do not establish the trigger.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "Localized type I hypersensitivity reactions include hay fever rhinitis , hives"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "Hives (urticaria)"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "Food or drug allergens, insect stings"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "Interaction of histamine with nerve endings causes itching"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "The vasodilation caused by several of the mediators can result in hives, headaches, angioedema (swelling that often affects the lips, throat, and tongue)"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "HYS-5",
+   "topic": "Late phase of type I",
+   "claim": "A second phase of type I can occur 4 to 12 hours after the early reaction. Mast cell signals recruit eosinophils, neutrophils and lymphocytes that can contribute to redness and swelling.",
+   "conditions": "Possible interval after the early phase. Avoid classifying a delayed symptom by time alone.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "Late-phase reactions in type I hypersensitivities may develop 4–12 hours after the early phase"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "eosinophil s, neutrophil s, and lymphocytes that have been recruited by chemotactic factors released from mast cells"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type I Hypersensitivities",
+     "quote": "Activation of these recruited cells leads to the release of more chemical mediators that cause tissue damage and late-phase symptoms of swelling and redness"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "HYS-6",
+   "topic": "Type II targets",
+   "claim": "IgG or IgM in type II hypersensitivity recognizes an antigen fixed to a cell surface or the matrix of a basement membrane. Complement activation can promote inflammation and rupture target cells.",
+   "conditions": "Describes the cytotoxic pathway. Complement need not mediate every type II effect.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58892",
+     "loc": "Type II (Cytotoxic) Hypersensitivities",
+     "quote": "type II hypersensitivities , or cytotoxic hypersensitivities , are mediated by IgG and IgM antibodies binding to cell-surface antigens or matrix-associated antigens on basement membranes"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type II (Cytotoxic) Hypersensitivities",
+     "quote": "These antibodies can either activate complement , resulting in an inflammatory response and lysis of the targeted cells"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "HYS-7",
+   "topic": "Type II red cell example",
+   "claim": "ABO mismatch illustrates type II injury. Anti-A in a type B recipient binds and clumps donor type A red cells. The classical complement pathway can lyse those cells through the membrane attack complex.",
+   "conditions": "Example of the immune mechanism only. No transfusion decisions.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58892",
+     "loc": "ABO Blood Group Incompatibility",
+     "quote": "A transfusion with an incompatible ABO blood type may lead to a strong, potentially lethal type II hypersensitivity cytotoxic response"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "ABO Blood Group Incompatibility",
+     "quote": "if a person with type B blood receives a transfusion of type A blood, their anti-A antibodies will bind to and agglutinate the transfused RBCs"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "ABO Blood Group Incompatibility",
+     "quote": "activation of the classical complement cascade will lead to a strong inflammatory response, and the complement membrane attack complex (MAC) will mediate massive hemolysis of the transfused RBCs"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "HYS-8",
+   "topic": "Type III immune deposits",
+   "claim": "In type III hypersensitivity, antibodies such as IgG can form complexes with soluble antigens. Deposits in tissues activate complement and attract neutrophils. Enzymes released by neutrophils can damage nearby cells.",
+   "conditions": "The local Arthus reaction illustrates this mechanism. The deposits distinguish it from direct binding to a cell antigen.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58892",
+     "loc": "Type III Hypersensitivities",
+     "quote": "Type III hypersensitivities are immune-complex reactions"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type III Hypersensitivities",
+     "quote": "An Arthus reaction occurs when soluble antigens bind with IgG"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type III Hypersensitivities",
+     "quote": "Immune complexes form and deposit in tissue. Complement activation, stimulation of an inflammatory response, and recruitment and activation of neutrophils"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type III Hypersensitivities",
+     "quote": "neutrophil degranulation results in the release of lysosomal enzymes that cause extracellular destruction of the immune complex, damaging localized cells in the process"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type III Hypersensitivities",
+     "quote": "This localized reaction to non-self serum proteins was called an Arthus reaction"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "HYS-9",
+   "topic": "Serum sickness",
+   "claim": "In serum sickness, immune complexes deposit at multiple sites. Certain drugs can participate in this systemic type III reaction, which can injure joints, kidneys and vessels.",
+   "conditions": "Applies to immune complex disease. Avoid inferring serum sickness from a drug exposure alone.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58892",
+     "loc": "Type III Hypersensitivities",
+     "quote": "Systemic type III hypersensitivity ( serum sickness ) occurs when immune complexes deposit in various body sites"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type III Hypersensitivities",
+     "quote": "These immune complexes involve non-self proteins such as antibodies produced in animals for artificial passive immunity (see Vaccines ), certain drugs"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type III Hypersensitivities",
+     "quote": "which causes tissue destruction in areas such as the kidneys, joints, and blood vessels"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "HYS-10",
+   "topic": "Delayed type IV responses",
+   "claim": "In one type IV pathway, antigen presentation activates helper T cells and generates memory Th1 cells. On repeat contact those cells signal macrophages through cytokines. Macrophages can injure tissue. Examples include allergic contact dermatitis after latex exposure and the tuberculin skin reaction.",
+   "conditions": "This applies to the delayed contact reaction. Latex exposure alone does not identify a mechanism.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58892",
+     "loc": "Type IV Hypersensitivities",
+     "quote": "CD4 T H 1-mediated reactions are described as delayed-type hypersensitivities"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type IV Hypersensitivities",
+     "quote": "The APCs activate helper T cells, stimulating clonal proliferation and differentiation into memory T H 1 cells"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type IV Hypersensitivities",
+     "quote": "Upon subsequent exposure to the antigen, these sensitized memory T H 1 cells release cytokines that activate macrophages, and activated macrophages are responsible for much of the tissue damage"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type IV Hypersensitivities",
+     "quote": "Examples of this T H 1-mediated hypersensitivity are observed in tuberculin the Mantoux skin test and contact dermatitis , such as occurs in latex allergy reactions"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "HYS-11",
+   "topic": "Type IV cytotoxic pathway",
+   "claim": "Type IV reactions depend on T cells. In some contact reactions, CD8 cytotoxic T cells trigger apoptosis through granzymes in target cells displaying the antigen with class I MHC.",
+   "conditions": "A second pathway that can contribute to contact dermatitis. Do not restrict type IV to CD8 cells.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58892",
+     "loc": "Type IV Hypersensitivities",
+     "quote": "type IV hypersensitivities are regulated by T cells"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type IV Hypersensitivities",
+     "quote": "CD8 cytotoxic T lymphocyte (CTL)-mediated reactions are associated with tissue transplant rejection and contact dermatitis"
+    },
+    {
+     "src": "micro-m58892",
+     "loc": "Type IV Hypersensitivities",
+     "quote": "The activated CTLs then target and induce granzyme -mediated apoptosis in cells presenting the same antigen with MHC I"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "IDF-1",
+   "topic": "Origin of immunodeficiency",
+   "claim": "An immune defense can be missing or function poorly. An inherited defect may involve innate or adaptive immunity. Primary disorders can increase susceptibility to infection early or later in life. Secondary deficiency is acquired.",
+   "conditions": "The age when infections first appear does not by itself distinguish an inherited defect from an acquired one.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58895",
+     "loc": "Immunodeficiency",
+     "quote": "Immunodeficiencies are inherited (primary) or acquired (secondary) disorders in which elements of host immune defenses are either absent or functionally defective"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Primary Immunodeficiency",
+     "quote": "caused by inherited defects of either nonspecific innate or specific adaptive immune defenses"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Primary Immunodeficiency",
+     "quote": "commonly have an increased susceptibility to infection"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Primary Immunodeficiency",
+     "quote": "This susceptibility can become apparent shortly after birth or in early childhood for some individuals, whereas other patients develop symptoms later in life"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "IDF-2",
+   "topic": "Chronic granulomatous disease",
+   "claim": "In chronic granulomatous disease, defective NADPH oxidase in neutrophils and macrophages impairs superoxide generation and bacterial killing in phagolysosomes. Persistent infection can lead to local inflammation and granulomas.",
+   "conditions": "A defect of phagocyte killing. Avoid assuming that phagocytes are absent.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58895",
+     "loc": "Chronic Granulomatous Disease",
+     "quote": "The causes of chronic granulomatous disease (CGD) are defects in the NADPH oxidase system of phagocytic cells, including neutrophils and macrophages"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Chronic Granulomatous Disease",
+     "quote": "prevent the production of superoxide radicals in phagolysosomes"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Chronic Granulomatous Disease",
+     "quote": "The inability to produce superoxide radicals impairs the antibacterial activity of phagocytes"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Chronic Granulomatous Disease",
+     "quote": "infections in patients with CGD persist longer, leading to a chronic local inflammation called a granuloma"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Primary and Secondary Immunodeficiencies",
+     "quote": "Impaired killing of bacteria within the phagolysosome of neutrophils and macrophages"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "IDF-3",
+   "topic": "X-linked agammaglobulinemia",
+   "claim": "Deficient Bruton tyrosine kinase activity can arrest B cells at the pre-B stage in X-linked agammaglobulinemia. Antibody production falls profoundly while cellular immunity remains intact. Repeated infections with extracellular bacteria such as Streptococcus pneumoniae are typical.",
+   "conditions": "Describes the classic BTK defect. The infection pattern is a tendency.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58895",
+     "loc": "X-Linked Agammaglobulinemia",
+     "quote": "Deficiencies in B cells due to defective differentiation lead to a lack of specific antibody production known as X-linked agammaglobulinemia"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "X-Linked Agammaglobulinemia",
+     "quote": "The defective gene, BTK, in XLA is now known to encode a tyrosine kinase called Bruton tyrosine kinase (Btk)"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "X-Linked Agammaglobulinemia",
+     "quote": "In patients whose B cells are unable to produce sufficient amounts of Btk, the B-cell maturation and differentiation halts at the pre-B-cell stage of growth"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "X-Linked Agammaglobulinemia",
+     "quote": "recurrent infections almost exclusively due to extracellular pathogens that cause pyogenic infections: Haemophilus influenzae , Streptococcus pneumoniae"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "X-Linked Agammaglobulinemia",
+     "quote": "cell-mediated immunity is not impaired"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "IDF-4",
+   "topic": "Selective IgA deficiency",
+   "claim": "In selective IgA deficiency, secretory IgA is deficient despite normal IgG and IgM levels. Pulmonary and gastrointestinal infections are more likely.",
+   "conditions": "Susceptibility does not establish a diagnosis or predict illness in every patient.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58895",
+     "loc": "Selective IgA Deficiency",
+     "quote": "Individuals with selective IgA deficiency produce normal levels of IgG and IgM, but are not able to produce secretory IgA"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Selective IgA Deficiency",
+     "quote": "IgA deficiency predisposes these individuals to lung and gastrointestinal infections"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "IDF-6",
+   "topic": "Combined immune defects",
+   "claim": "Severe combined immunodeficiency (SCID) impairs cellular immunity and antibody responses that require T-cell help. Severe opportunistic infections such as candidiasis may develop in early infancy.",
+   "conditions": "Functional defects in both responses do not specify absolute cell counts.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "micro-m58895",
+     "loc": "Severe Combined Immunodeficiency",
+     "quote": "severe combined immunodeficiency (SCID) have B-cell and T-cell defects that impair T-cell dependent antibody response s as well as cell-mediated immune response s"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Severe Combined Immunodeficiency",
+     "quote": "Patients with SCID are typically diagnosed within the first few months of life after developing severe, often life-threatening, opportunistic infection by Candida spp."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "IDF-7",
+   "topic": "Acquired impairment",
+   "claim": "Severe malnutrition can impair innate and adaptive defenses. Cytotoxic chemotherapy can also cause secondary immunodeficiency. Some acquired defects improve if their cause resolves.",
+   "conditions": "Potential causes and reversibility only. Do not predict recovery for an individual.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "micro-m58895",
+     "loc": "Secondary Immunodeficiency",
+     "quote": "severe malnutrition, which affects both innate and adaptive immunity"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Secondary Immunodeficiency",
+     "quote": "Secondary immunodeficiencies can be caused by"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Secondary Immunodeficiency",
+     "quote": "Immunosuppressive treatments such as cytotoxic chemotherapy"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Secondary Immunodeficiency",
+     "quote": "secondary immunodeficiencies are often reversible if the underlying cause is resolved"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "IDF-8",
+   "topic": "Acquired CD4 loss",
+   "claim": "HIV-associated AIDS exemplifies secondary immunodeficiency with a marked reduction in CD4 T cells.",
+   "conditions": "The profound depletion described here applies to AIDS. No diagnostic thresholds.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "micro-m58895",
+     "loc": "Secondary Immunodeficiency",
+     "quote": "HIV infection and the associated acquired immunodeficiency syndrome (AIDS) are the best-known secondary immunodeficiencies. AIDS is characterized by profound CD4 T-cell lymphopenia"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "IDF-10",
+   "topic": "Functional white cells",
+   "claim": "In chronic myelogenous leukemia, excessive production of abnormal white cells can coexist with too few effective leukocytes. Chemotherapy can further reduce the functional population.",
+   "conditions": "Illustration of secondary immune impairment in the leukemia example. No claim about a particular blood count or treatment.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "micro-m58895",
+     "loc": "An Immunocompromised Host",
+     "quote": "chronic myelogenous leukemia ( CML ), a disease characterized by massive overproduction of nonfunctional, malignant myelocytic leukocytes that crowd out other, healthy leukocytes"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "An Immunocompromised Host",
+     "quote": "CML (and leukemia in general) and corresponding chemotherapy cause a decrease in the number of leukocytes capable of normal function, leading to secondary immunodeficiency"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "IDF-11",
+   "topic": "Opportunistic infection",
+   "claim": "With secondary immunodeficiency, organisms such as Candida or Pneumocystis jirovecii can more readily cause opportunistic infection.",
+   "conditions": "These infections can also occur in primary disorders such as SCID.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "micro-m58895",
+     "loc": "Secondary Immunodeficiency",
+     "quote": "Patients with secondary immunodeficiencies develop an increased susceptibility to an otherwise benign infection by opportunistic pathogens such as Candida spp., P. jirovecii"
+    },
+    {
+     "src": "micro-m58895",
+     "loc": "Severe Combined Immunodeficiency",
+     "quote": "opportunistic infection by Candida spp., Pneumocystis jirovecii"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-18"
+  }
+ ]
+}

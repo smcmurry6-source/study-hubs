@@ -7087,5 +7087,284 @@
     "kind": "xml",
     "date": "2026-11-18",
     "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 18.3 (m46707), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58792": {
+    "title": "Microbiology, 3.3 Unique Characteristics of Prokaryotic Cells",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58792/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 3.3 (m58792), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58795": {
+    "title": "Microbiology, 4.1 Prokaryote Habitats, Relationships, and Microbiomes",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/4-1-prokaryote-habitats-relationships-and-microbiomes",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58795/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 4.1 (m58795), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58804": {
+    "title": "Microbiology, 5.3 Fungi",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/5-3-fungi",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58804/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 5.3 (m58804), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58809": {
+    "title": "Microbiology, 6.2 The Viral Life Cycle",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/6-2-the-viral-life-cycle",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58809/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 6.2 (m58809), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58811": {
+    "title": "Microbiology, 6.4 Viroids, Virusoids, and Prions",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/6-4-viroids-virusoids-and-prions",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58811/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 6.4 (m58811), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58828": {
+    "title": "Microbiology, 9.1 How Microbes Grow",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/9-1-how-microbes-grow",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58828/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 9.1 (m58828), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58843": {
+    "title": "Microbiology, 11.4 Protein Synthesis (Translation)",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/11-4-protein-synthesis-translation",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58843/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 11.4 (m58843), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58853": {
+    "title": "Microbiology, 13.1 Controlling Microbial Growth",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/13-1-controlling-microbial-growth",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58853/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 13.1 (m58853), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58854": {
+    "title": "Microbiology, 13.2 Using Physical Methods to Control Microorganisms",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/13-2-using-physical-methods-to-control-microorganisms",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58854/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 13.2 (m58854), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58860": {
+    "title": "Microbiology, 14.3 Mechanisms of Antibacterial Drugs",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/14-3-mechanisms-of-antibacterial-drugs",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58860/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 14.3 (m58860), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58867": {
+    "title": "Microbiology, 15.2 How Pathogens Cause Disease",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/15-2-how-pathogens-cause-disease",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58867/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 15.2 (m58867), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58868": {
+    "title": "Microbiology, 15.3 Virulence Factors of Bacterial and Viral Pathogens",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/15-3-virulence-factors-of-bacterial-and-viral-pathogens",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58868/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 15.3 (m58868), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58878": {
+    "title": "Microbiology, 17.2 Chemical Defenses",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/17-2-chemical-defenses",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58878/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 17.2 (m58878), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58879": {
+    "title": "Microbiology, 17.3 Cellular Defenses",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/17-3-cellular-defenses",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58879/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 17.3 (m58879), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58880": {
+    "title": "Microbiology, 17.4 Pathogen Recognition and Phagocytosis",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/17-4-pathogen-recognition-and-phagocytosis",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58880/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 17.4 (m58880), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58881": {
+    "title": "Microbiology, 17.5 Inflammation and Fever",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/17-5-inflammation-and-fever",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58881/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 17.5 (m58881), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58884": {
+    "title": "Microbiology, 18.1 Overview of Specific Adaptive Immunity",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/18-1-overview-of-specific-adaptive-immunity",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58884/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 18.1 (m58884), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58885": {
+    "title": "Microbiology, 18.2 Major Histocompatibility Complexes and Antigen-Presenting Cells",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/18-2-major-histocompatibility-complexes-and-antigen-presenting-cells",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58885/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 18.2 (m58885), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58886": {
+    "title": "Microbiology, 18.3 T Lymphocytes and Cellular Immunity",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/18-3-t-lymphocytes-and-cellular-immunity",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58886/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 18.3 (m58886), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58887": {
+    "title": "Microbiology, 18.4 B Lymphocytes and Humoral Immunity",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/18-4-b-lymphocytes-and-humoral-immunity",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58887/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 18.4 (m58887), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58892": {
+    "title": "Microbiology, 19.1 Hypersensitivities",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/19-1-hypersensitivities",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58892/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 19.1 (m58892), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58895": {
+    "title": "Microbiology, 19.4 Immunodeficiency",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/19-4-immunodeficiency",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58895/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 19.4 (m58895), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58908": {
+    "title": "Microbiology, 21.3 Viral Infections of the Skin and Eyes",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/21-3-viral-infections-of-the-skin-and-eyes",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58908/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 21.3 (m58908), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58914": {
+    "title": "Microbiology, 22.3 Viral Infections of the Respiratory Tract",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/22-3-viral-infections-of-the-respiratory-tract",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58914/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 22.3 (m58914), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58915": {
+    "title": "Microbiology, 22.4 Respiratory Mycoses",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/22-4-respiratory-mycoses",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58915/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 22.4 (m58915), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58920": {
+    "title": "Microbiology, 23.4 Viral Infections of the Reproductive System",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/23-4-viral-infections-of-the-reproductive-system",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58920/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 23.4 (m58920), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58924": {
+    "title": "Microbiology, 24.1 Anatomy and Normal Microbiota of the Digestive System",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/24-1-anatomy-and-normal-microbiota-of-the-digestive-system",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58924/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 24.1 (m58924), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58925": {
+    "title": "Microbiology, 24.2 Microbial Diseases of the Mouth and Oral Cavity",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/24-2-microbial-diseases-of-the-mouth-and-oral-cavity",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58925/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 24.2 (m58925), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58930": {
+    "title": "Microbiology, 24.4 Viral Infections of the Gastrointestinal Tract",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/24-4-viral-infections-of-the-gastrointestinal-tract",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58930/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 24.4 (m58930), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58937": {
+    "title": "Microbiology, 25.3 Viral Infections of the Circulatory and Lymphatic Systems",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/25-3-viral-infections-of-the-circulatory-and-lymphatic-systems",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58937/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 25.3 (m58937), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58941": {
+    "title": "Microbiology, 26.2 Bacterial Diseases of the Nervous System",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/26-2-bacterial-diseases-of-the-nervous-system",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58941/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 26.2 (m58941), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
   }
 }
