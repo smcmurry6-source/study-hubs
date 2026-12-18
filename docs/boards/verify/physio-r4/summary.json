@@ -1,0 +1,130 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "physio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-physio-0133",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0137",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B is the best prediction, but the stem asks which activity was reduced as if that had been measured. Fewer deposited fibers can also reflect impaired extracellular collagen assembly despite normal secretion. Equal mineral content alone does not control specimen geometry for the bending comparison.",
+          "suggestion": "Specify otherwise matched specimens with normal fiber assembly and the same bending test. Ask which change in cell activity best explains the finding and which bending response is expected. Specify osteoblast collagen secretion in A and B."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The culture experiment reads as a separate problem in the child’s case set. The stem gives no relationship between the study and the patient.",
+          "suggestion": "Introduce the study as a model of the child’s bone fragility or present it as a standalone item."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C is the best option, but fewer deposited fibers do not establish reduced secretion. Impaired extracellular assembly can also reduce fiber deposition. The bending prediction also assumes comparable specimens.",
+          "suggestion": "Ask which change would best explain the findings and how otherwise matched specimens should compare in bending before fracture."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A correctly describes normal counterregulation. The stem leaves baseline undefined, and the explanation could imply that an ordinary overnight fast routinely causes hypoglycemia in healthy adults.",
+          "suggestion": "Ask how normal secretion would change as glucose falls from a normal fasting level into the hypoglycemic range. Keep the fall hypothetical."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

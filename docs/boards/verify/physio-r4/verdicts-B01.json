@@ -1,0 +1,55 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "B is the best prediction, but the stem asks which activity was reduced as if that had been measured. Fewer deposited fibers can also reflect impaired extracellular collagen assembly despite normal secretion. Equal mineral content alone does not control specimen geometry for the bending comparison.",
+        "suggestion": "Specify otherwise matched specimens with normal fiber assembly and the same bending test. Ask which change in cell activity best explains the finding and which bending response is expected. Specify osteoblast collagen secretion in A and B."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The culture experiment reads as a separate problem in the child\u2019s case set. The stem gives no relationship between the study and the patient.",
+        "suggestion": "Introduce the study as a model of the child\u2019s bone fragility or present it as a standalone item."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]
