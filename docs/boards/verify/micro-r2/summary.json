@@ -1,0 +1,414 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The box supplies both AIDS and a markedly reduced CD4 count. Recognizing CD4 cells as helper T cells largely suffices to choose C, with little need to integrate the immunoglobulin results at cognitive level 3.",
+          "suggestion": "Consider level 2 for this recognition task."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0110",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only pair made from the most frequent term in each position. Chitin appears first in A and C, and peptidoglycan appears second in B and C. D reverses the key while leaving both of its terms unique in their respective positions. This pattern rewards guessing by counting repeats.",
+          "suggestion": "Use a balanced two-by-two set. Keep B and C, use chitin and teichoic acid for A and ergosterol and teichoic acid for D. Update the rationales and cite the distinction between bacterial teichoic acid and peptidoglycan."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only pair made from the most frequent first component (chitin in A and C) and the most frequent second component (peptidoglycan in C and D). B also mirrors C in reverse. These patterns point to C independently of the biology.",
+          "suggestion": "Use all four pairings of chitin or ergosterol first with lipopolysaccharide or peptidoglycan second. Replace A with chitin and lipopolysaccharide and B with ergosterol and lipopolysaccharide. Update their explanations and cite the bacterial outer membrane distinction."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "OMI-2 supports A by identifying glucose as the substrate for dextran. It does not describe the direct enzymatic transfer to a growing chain and simultaneous fructose release in the first sentence of the explanation.",
+          "suggestion": "Cite the glucosyltransferase reaction directly or simplify the sentence to say that plaque bacteria use the glucose portion of sucrose to make dextran."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "C is correct, but OMI-2 says only that bacteria use glucose to make dextran. It does not establish the exclusive glucose repeat asserted in the explanation and D rationale or describe direct enzymatic transfer to a growing chain with release of fructose. OMI-3 covers fermentation.",
+          "suggestion": "Add a source defining dextran as a glucose polymer and describing glucosyl transfer from sucrose with fructose release. Alternatively, ask which portion of sucrose plaque bacteria use to make dextran and limit the explanation to that relationship and fructose fermentation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A is the best answer, but removing plaque does not necessarily strip the underlying acquired pellicle. The stem implies a new coating must form after any plaque removal.",
+          "suggestion": "Start with a freshly polished enamel surface on tooth 30 from which both plaque and the existing pellicle have been removed."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D describes the acquired pellicle. Removing plaque alone can leave an existing pellicle on tooth 30, so the starting surface for the first coating is slightly underspecified.",
+          "suggestion": "Start with a freshly polished enamel surface free of plaque and pellicle. Name the acquired pellicle in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C is correct for the proteins' direct targets. The phrase 'tumor suppressor activity' leaves the target unspecified, which can confuse students familiar with increased p16 expression in HPV-associated carcinoma.",
+          "suggestion": "Ask how E6 and E7 affect the activity of their respective tumor suppressor targets, as described in VRL-8."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D is correct for the respective targets of E6 and E7. The singular “it” could suggest both proteins act on the same tumor suppressor or that all tumor suppressor activity falls uniformly.",
+          "suggestion": "Ask how each viral protein affects the activity of its own tumor suppressor target."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0124",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "B can be reconstructed from the options alone. Dextran is the only repeated first entry (A, B), lactic acid is the only repeated second entry (B, D), and C is the exact reversal of B. The two singleton entries in A and D are the starting sugars named in the stem.",
+          "suggestion": "Balance the combinations. For example, ask which glucose-derived material contributes to plaque structure and which fructose-derived product promotes mineral loss. Cross dextran versus free glucose with lactic acid versus unfermented fructose in all four combinations, omitting the explicit polymer and fermentation-product clues."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0142",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D is intended, but B can also be read as unsupported if 'a yeast growth pattern' means the unicellular yeast form as distinct from the pseudohyphal form in A. The report describes chains without specifying the elongated buds and constricted junctions that help identify pseudohyphae.",
+          "suggestion": "Describe chains of elongated buds with constrictions at the junctions and reword B as 'The budding is characteristic of yeasts.' This preserves D as the single unsupported interpretation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D uses “yeast growth pattern” for a chain of attached buds. In fungal morphology, the unicellular yeast form can be distinguished from the pseudohyphal form. A student using that distinction could select D as unsupported along with B. MYC-6 supports the ability of yeasts to produce the chains.",
+          "suggestion": "Change D to “A budding yeast can produce these structures.” Explain that a yeast can form pseudohyphae when daughter cells remain attached."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0153",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0119",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C proposes one possible local condition covered by D. The stem asks why the proportions 'might' differ, but the rationale dismisses C for lack of evidence about differential clearance. OBF-2 establishes general clearance without resolving the site comparison. D also repeats 'different' from the stem and is the only broad ecological explanation.",
+          "suggestion": "Ask which conclusion the observations best support. Recast C as 'The samples establish that chewing clears more bacteria from enamel' and D as 'Shared salivary exposure is compatible with site-specific microbial communities.' Make A and B parallel conclusions."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The stem asks why the proportions “might” differ. The rationale for A only establishes that preferential clearance from enamel was not measured. That does not rule out differential mechanical clearance as a possible local influence under B. OBF-2 describes clearance in general.",
+          "suggestion": "State that the two samples show different species proportions and ask which conclusion the comparison best supports. Phrase B as “The surfaces provide distinct microbial habitats.” Then the finding supports B without establishing the direction of clearance in A."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0150",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0137",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0154",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0123",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D stands out as the only named protein with an alphanumeric designation. A, B and C are structural or matrix constituents.",
+          "suggestion": "Consider replacing one distractor with another named S. mutans surface protein that has a different documented ligand, and cite its function."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B is difficult to exclude with the broad criterion “binds directly.” Salivary agglutinin (gp340) can also recognize lipoteichoic acid. OMI-1 establishes D as the specific S. mutans adhesin, but OMI-6 only describes inflammation and does not exclude binding by B or address its role on enamel.",
+          "suggestion": "Ask which component is the established S. mutans surface adhesin for tooth-bound salivary agglutinin. Replace B with a component without this binding overlap, or cite evidence distinguishing general gp340 recognition from P1-mediated attachment to the pellicle."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0160",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0157",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The history gives away the direction of the answer with 'Recurrent bacterial infections.' Only A suggests impaired antibacterial defense. B and D suggest increased cell availability, and C suggests compensation. Students can favor A from the infection history without interpreting the differential.",
+          "suggestion": "Remove the recurrent infection history and retain the blast predominance and low absolute neutrophil count so students have to infer the effect on bacterial killing."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The history gives away impaired defense through 'Recurrent bacterial infections.' A is the only option describing a deficit. B and C suggest increased cell availability, and D suggests compensation. A student can pick A from the history alone without interpreting the differential or knowing what blasts do.",
+          "suggestion": "Make B a competing explanation for impaired defense, such as 'Mature neutrophils are abundant but fail to enter infected tissues.' Update its rationale to explain that the low absolute neutrophil count contradicts abundance and the findings do not establish a migration defect."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
