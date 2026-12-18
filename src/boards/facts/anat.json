@@ -3714,7 +3714,8 @@
     "anat",
     "oms",
     "ortho",
-    "medcx"
+    "medcx",
+    "physio"
    ],
    "topic": "orofacial-clefts",
    "recorded": "2026-12-16",
@@ -5152,7 +5153,8 @@
    ],
    "units": [
     "anat",
-    "perio"
+    "perio",
+    "physio"
    ],
    "topic": "pdl-width-composition",
    "recorded": "2026-12-16"
@@ -5203,7 +5205,8 @@
    ],
    "units": [
     "anat",
-    "perio"
+    "perio",
+    "physio"
    ],
    "topic": "pdl-principal-fibers",
    "recorded": "2026-12-16"
@@ -5244,7 +5247,8 @@
    "units": [
     "anat",
     "ortho",
-    "endo"
+    "endo",
+    "physio"
    ],
    "topic": "pdl-mechanoreception-remodeling",
    "recorded": "2026-12-16"
@@ -5290,7 +5294,8 @@
    "units": [
     "anat",
     "perio",
-    "ortho"
+    "ortho",
+    "physio"
    ],
    "topic": "pdl-turnover-mmps",
    "recorded": "2026-12-16"
@@ -5336,7 +5341,8 @@
    ],
    "units": [
     "anat",
-    "perio"
+    "perio",
+    "physio"
    ],
    "topic": "cementum-composition",
    "recorded": "2026-12-16"

@@ -66,6 +66,15 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
+**For physio Part B** (U2, 36 questions). Use `b-physio-0101` onward. Draft cases 0001–0003 first
+(4/4/3), then one standalone per concept. The blueprint counts siblings across both formats. Levels
+1/2/3 total 3/23/10. Four negatives are standalone. Keep basic science in clinical settings.
+- Recheck the 12 shared records online. Run `node tools/boards/check-quotes.mjs --fact PK-3,PK-4,PK-6,EMB-10,PDL-5,PDL-6,PDL-7,PDL-8,PDL-9,CAR-1,CAR-5,CAR-6`.
+  The 74 excerpts were available for review, but the 19 sites or endpoints could not be reached here.
+  PK-6 and EMB-10 are high risk. See [review notes](verify/physio-notes/review.md) for limits.
+- No exact total ATP yield from one glucose, drug dose, lidocaine time estimate or salivary pH cutoff.
+  In case 3 specify both parental genotypes for the transmission question. Never infer inheritance from brittle teeth alone.
+
 **For anat part B (60 items, 18 in 5 cases, `BUILD_SPEC.md` 3.1),** from T-21 part A (2026-12-16; blueprint
 `src/boards/units/anat/blueprint.json`, fact fixes `verify/anat-facts/fixes.md`, notes review `verify/anat-notes-draft/review.md`):
 - Ids from `b-anat-0101`, cases `c-anat-0001` to `0005` (4/4/4/3/3 = 18 items; 42 standalones). Cog 6/38/16 (level 3 26.7%,
@@ -282,7 +291,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). Remaining Part A choices are physio, micro and gpath. Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Part A done** (2026-12-18, see above). Remaining Part A choices are micro and gpath. Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
