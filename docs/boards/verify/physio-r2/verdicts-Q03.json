@@ -1,0 +1,55 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B combines the most frequent first value (25% in B and C) and second value (0% in A, B and D). A student can pick B by matching the repeated numbers without doing either cross.",
+        "suggestion": "Change A to 50% and 25% and revise its rationale to address confusing carrier risk with disease risk in the first couple and assuming two carriers in the second. This balances both columns."
+      }
+    ]
+  },
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The question asks for direct recall of the NAD precursor. The partial denture and intact base have no bearing on the vitamin or the potential deficiency signs.",
+        "suggestion": "Trim the denture details and keep the rash and gingival findings as context for the explanation."
+      }
+    ]
+  },
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C is clear from the affected father's identity, but the stem switches generations between 'each daughter' and 'each son' without explicitly naming whose daughters and sons are being compared.",
+        "suggestion": "Ask for the transmission probabilities from the patient's father to each of his daughters and from the patient to each of her sons, respectively."
+      }
+    ]
+  },
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "C can be selected by recalling that creatinine is secreted and inulin is not. The student need not use the clearance definition or analyze study data to answer, so cognitive level 3 seems high.",
+        "suggestion": "Use cognitive level 2 or provide measured excretion rates and plasma concentrations for interpretation."
+      }
+    ]
+  }
+]

@@ -227,7 +227,8 @@ handover page.
    - [x] U12 Part B. All 60 questions checked, including 24 in six cases (2026-12-15).
    - [ ] U12. Recheck the shared sources online.
    - [x] U2 physiology Part A (2026-12-18). Nine sections, 83 new and 12 shared facts, 36 planned questions.
-   - [ ] U2 Part B. Recheck shared sources, draft and independently check three cases and 25 standalone questions.
+   - [x] U2 Part B (2026-12-18). Independently checked all 25 standalone questions and 11 in three cases.
+   - [ ] U2. Recheck 74 citations in 12 shared records online. The 19 endpoints were unreachable in both parts.
      See the [Boards handoff](../../docs/boards/NEXT.md) for scope and unsupported topics.
 7. [ ] Add the full-length simulation once all units are in.
    - [x] Enabled T-12 in the converter and checked both T-14 block types on the rebuilt Boards hub (2026-12-14).

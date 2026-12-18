@@ -1,0 +1,555 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "physio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-physio-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The rationale for B specifies reduced delivery of both bicarbonate and phosphate. CAR-6 supports reduced overall buffering at low flow, and SFL-7 identifies both buffers, but neither establishes a decrease in each ion's delivery.",
+          "suggestion": "Say that reduced salivary buffering also delays the rise in plaque pH."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0107",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "R03 has only A through C. B is the single best answer, but the required fourth choice and its rationale are missing.",
+          "suggestion": "Add D, vitamin B1, with a cited rationale explaining that thiamine supplies thiamine pyrophosphate and riboflavin supplies the precursor for FAD."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B remains correct given the FAD clue, but eggs and milk are good riboflavin sources. The shared diet makes a dietary B2 deficiency less typical, and a direct measurement of FAD synthesis is unusual in routine care.",
+          "suggestion": "Frame the question as a mechanism, for example, “Which vitamin deficiency could contribute to the lip fissures by impairing FAD synthesis?”"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0108",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "R04 has only A through C. Those choices already cover all three major gland types, so adding a minor gland would make D easy to eliminate from the stem alone.",
+          "suggestion": "Ask for the order of the three samples from most to least viscous. Use four permutations with B as sublingual, submandibular, parotid. Explain each incorrect ordering using SFL-2 and retain the amylase association in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation describes saturation as how much hemoglobin carries oxygen. That can be read as a count of hemoglobin molecules with any oxygen bound. C's rationale gives the more precise definition.",
+          "suggestion": "Use 'Oxygen saturation reports the percentage of available hemoglobin binding sites occupied by oxygen' in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and D overlap somewhat because reticular fibers contain type III collagen. D remains the best explanation of the phenotype, but it names a broad class of defects.",
+          "suggestion": "Specify 'Altered type I collagen production' in D and add a supporting fact for the collagen type, or replace A with a distinct noncollagen defect."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In A–D, 'flexibility' can mean ease of bending under a load. The explanation and COL-6 address how much bending bone tolerates before fracture, which is a different mechanical property.",
+          "suggestion": "Use 'more brittle' and 'less brittle' throughout the choices, retaining B as 'Osteoblasts, less brittle.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0114",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only prediction of a fall and the only option describing loss of function. The combination of weakness and a leak that 'abolishes' a gradient points to A even if the student cannot distinguish ATP synthase from the respiratory chain.",
+          "suggestion": "Replace C with a competing explanation for a fall, such as 'It falls because ATP synthase receives fewer electrons from NADH.' Explain that NADH supplies electrons to the respiratory chain and proton flow powers ATP synthase."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A refers to the entire driving force. 'Proton gradient' alone can be read narrowly as the pH difference across the membrane.",
+          "suggestion": "Call it the 'electrochemical proton gradient' in the findings to include membrane potential."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Each option starts with 'It' and the grammatical subject of the stem's binding clause is ATP. The intended subject of A–D is the myosin head.",
+          "suggestion": "Ask 'What does a masseter myosin head attached to actin do first when ATP binds to it?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0128",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0126",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "C gives the correct direction, but the explanation predicts that secretion raises clearance only 'slightly' in a patient with unspecified chronic kidney disease. At low GFR, secretion can account for a substantial fraction of urinary creatinine. Stable GFR does not establish the size of the bias.",
+          "suggestion": "Drop 'slightly' and explain that secretion raises creatinine clearance above inulin clearance. Leave the magnitude unspecified."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "RCL-5 explicitly covers amounts only. RCL-6 and RCL-7 describe marker handling, but the records omit the relation between urinary excretion rate and plasma concentration needed to compare clearances in C. A larger amount in urine alone would not establish a higher clearance across different markers.",
+          "suggestion": "Cite the renal clearance equation and briefly explain that dividing each marker's excretion rate by its plasma concentration gives GFR for inulin and GFR plus a secretory contribution for creatinine."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The intended normal response in A, C and D assumes a fall in ionized calcium. Low total blood calcium can also reflect low albumin with normal ionized calcium.",
+          "suggestion": "Specify that ionized calcium is below the reference range."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0123",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "medium",
+          "detail": "The history supplies the diagnosis of type 2 diabetes, and C simply states its characteristic insulin resistance. Students can answer by recall without interpreting either lab result or connecting glycosuria to thirst. This does not support the assigned level 3 and difficulty 3.",
+          "suggestion": "Retag as a lower-level, easier item, or omit the diagnosis and offer alternative mechanisms that require interpreting both the glucose and insulin results."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0121",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A alone echoes 'transport' with 'transporter' and mentions a membrane. B, C and D all describe intracellular fuel use or storage. Matching the stem to the only option about crossing a membrane identifies A without knowing insulin's action.",
+          "suggestion": "Ask which event increases postmeal glucose uptake and give parallel membrane-level options, for example insertion of GLUT4 into the cell surface, internalization of GLUT4, increased sodium-coupled glucose uptake and increased affinity of existing surface carriers. Cite the mechanisms used to rule out the revised distractors."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C is the principal group, but 'bears much of the force' leaves the amount unspecified. The explanations for B and D rely on which group contributes most.",
+          "suggestion": "Ask which fiber group provides the main resistance to intrusion of tooth 19 during chewing."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0134",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks about 'transmission' without naming what is transmitted. C gives the chance of inheriting the variant. Under the stated recessive model the father's daughters would all inherit the variant, but none would be expected to have the disorder with a mother who lacks it.",
+          "suggestion": "Ask for the respective probabilities that each daughter inherits the familial variant from the affected father and that each son inherits it from the patient."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0131",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C identifies the two cranial nerves at brainstem exit. The broader verb 'carry' gives B a plausible anatomical defense. The lingual nerve (V3) carries preganglionic salivary fibers after the chorda tympani joins it. The explanation for B never addresses that distinction.",
+          "suggestion": "Ask which two cranial nerves carry preganglionic salivary fibers as they leave the brainstem. Explain that trigeminal branches convey fibers farther along the route, and cite an anatomy source for that detail if added."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Naming pellagra in the history lets a student select D by recognizing the deficiency alone, bypassing the intended NAD association.",
+          "suggestion": "If the target is coenzyme recall, omit the named diagnosis and ask which vitamin is a precursor of NAD."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0133",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only pair with different risks. The stem emphasizes that the parental genotypes differ, so a student expecting any difference can pick B without calculating either risk.",
+          "suggestion": "Change D to '50% and 0%' to test confusion between carrier and disease risk in the first couple. Update D's explanation accordingly."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0132",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "C's claim that a milder presentation can suggest carrier status is unsupported in this case. Both heterozygotes have a characteristic manifestation of the syndrome. Calling the child's milder phenotype a clue to carrier status risks confusing variable expressivity with unaffected recessive carriage.",
+          "suggestion": "Replace C's rationale with 'Both mother and child have lower lip pits with one copy of the pathogenic variant. This fits autosomal dominant Van der Woude syndrome.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -3,6 +3,23 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-18 · T-21 Part B, physiology.** U2 has 36 checked questions across nine sections.
+The three cases ask 4, 4 and 3 questions. The 25 standalones include four negatives. Levels 1/2/3
+total 3/23/10. Every choice has an explanation. U2 is taught on the Boards branch only.
+
+[Round 1](verify/physio-r1/summary.json) passed 26 of 36, with a second reading of 0132 (EMB-10).
+Subsequent rounds used two fresh readers per batch, including whole cases for context.
+[Round 2](verify/physio-r2/summary.json) passed 23 of 27 after changes to patient box punctuation,
+physiologic mechanisms and distractors. [Round 3](verify/physio-r3/summary.json) passed 12 of 13.
+The gland question now compares viscosity and amylase. The inheritance questions balance the
+probabilities and distinguish generations. The timing of the bone experiment remained ambiguous,
+so 0111 was retired. [Round 4](verify/physio-r4/summary.json) passed seven of eight. The new 0137
+now specifies reduced secretion during formation, normal fiber assembly and matching specimens.
+[Round 5](verify/physio-r5/summary.json) passed all three decisions in the third case. Both readers noted that 0137 tests a mechanism within the diagnostic phase.
+
+The source check could not reach the 19 endpoints for 74 citations on the 12 shared records.
+Reviews used the saved excerpts. See [the handoff](NEXT.md) for the recheck and Sam's sample.
+
 **2026-12-18 · T-21 Part A, physiology.** U2 covers all nine outline sections in Core and Deep dive
 (2,593 and 4,707 words including tables and footers). Added 83 basic science records from 31 sections of
 OpenStax Anatomy and Physiology 2e (271 exact excerpts) and used 12 shared records. Three independent
