@@ -1,0 +1,218 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0142",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D identifies the correct sugar residue, but the explanation describes cleavage into two free sugars followed by use of glucose to make dextran. This risks teaching that free glucose is the donor. In plaque glucan synthesis the enzyme transfers the glucosyl portion of sucrose to the growing chain and releases fructose. B is the donor substrate, although it is not a cleavage product.",
+          "suggestion": "Ask which sugar unit from her dietary sucrose is incorporated into extracellular dextran. Retain D and use the wording from the D rationale about the glucose portion of sucrose throughout. Avoid implying a free glucose intermediate."
+        },
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "D identifies the correct sugar residue, but the stem and explanation teach a two-step route in which bacteria release free glucose and fructose and then use that glucose to make dextran. Plaque glucosyltransferase uses intact sucrose (A) as the donor, transferring its glucosyl moiety to the growing glucan and releasing fructose. A is excluded by the phrase 'product of sucrose cleavage' despite being the enzyme substrate.",
+          "suggestion": "Ask 'Which sugar unit from her drink’s sucrose becomes part of extracellular dextran?' Keep D. Explain that glucose units enter the polymer during transfer from sucrose. Revise A to distinguish the donor from the incorporated unit and cite a glucosyltransferase source for the mechanism."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C describes the initial coating correctly, but the explanation misses the standard dental term for it.",
+          "suggestion": "Name the acquired enamel pellicle when explaining C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0123",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "If feedback is shown between items, R04 explicitly names both P1 and its salivary agglutinin target in the explanation. That gives R05 D verbatim in substance.",
+          "suggestion": "End the R04 explanation after the general statement about bacterial adhesins and remove the P1 example from its D feedback, or withhold feedback until both questions are complete."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A and the explanation repeat the potentially misleading free glucose substrate wording from R03. P1 is unrelated to glucan synthesis, but the distractor should describe that process accurately.",
+          "suggestion": "Use “Synthesizing extracellular dextran” for A. Describe dextran as incorporating glucose units from sucrose in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D and the explanation describe dextran synthesis as starting 'from glucose.' OMI-2 supports the identity of the sugar incorporated, but this shorthand can suggest that free glucose is the donor for plaque glucosyltransferase.",
+          "suggestion": "Use 'Synthesizing extracellular glucans' for D and contrast P1-mediated attachment with matrix synthesis. If naming the donor, specify transfer of glucosyl units from sucrose."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0124",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem specifies two derivatives of the named sugars. A, C and D all repeat at least one starting sugar explicitly labeled “free.” B is the only pair containing two changed products. A student can select B without knowing what either product does.",
+          "suggestion": "Remove the precursor names and ask which two substances directly provide plaque matrix structure and demineralize enamel, respectively. Alternatively offer plausible processed products in both positions throughout."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "R03 feedback explicitly teaches both halves of B. Even before feedback, R05 A and B together spell out the two precursor–product pairings tested here.",
+          "suggestion": "Separate R07 from R03 and R05 in the same quiz, or change R05 A and B to general functions and defer R03 feedback until the end."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem asks for two substances derived from glucose and fructose. A, B and C all repeat at least one unchanged free sugar, leaving D as the only pair of transformed products. R04 in this same case already tests the glucose–dextran link, and its explanation supplies both halves of D.",
+          "suggestion": "Move this item out of R04’s case or retain just one of the two items. Give all four options two plausible products, for example by varying the order of dextran and lactic acid and including a second polymer and a nonacidic fermentation product with supporting facts."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The opening 'After plaque bacteria split sucrose' and the A explanation again frame released free glucose as the intermediate for extracellular dextran synthesis. OMI-2 identifies the glucose contribution but does not establish that mechanism.",
+          "suggestion": "Ask which products of sucrose metabolism contribute to plaque structure and enamel demineralization, respectively. Describe the glucosyl portion of sucrose entering dextran and released fructose undergoing fermentation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0157",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
