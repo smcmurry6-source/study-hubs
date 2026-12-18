@@ -1,0 +1,2523 @@
+{
+ "unit": "physio",
+ "note": "Basic physiology from the publisher’s open text. Dates in sources refer to the pinned edition revision. Read conditions before using a fact.",
+ "facts": [
+  {
+   "id": "ATP-1",
+   "claim": "Metabolism includes catabolism, which releases energy by breaking down molecules, and anabolism, which uses energy to build larger molecules such as proteins from smaller units like amino acids.",
+   "conditions": "Overall energy balance of these pathways.",
+   "risk": "low",
+   "topic": "metabolism",
+   "cites": [
+    {
+     "src": "physio-m46489",
+     "loc": "Overview of Metabolic Reactions",
+     "quote": "Metabolism is the sum of all of the chemical reactions that are involved in catabolism and anabolism."
+    },
+    {
+     "src": "physio-m46489",
+     "loc": "Overview of Metabolic Reactions",
+     "quote": "The reactions governing the breakdown of food to obtain energy are called catabolic reactions."
+    },
+    {
+     "src": "physio-m46489",
+     "loc": "Overview of Metabolic Reactions",
+     "quote": "anabolic reactions use the energy produced by catabolic reactions to synthesize larger molecules from smaller ones, such as when the body forms proteins by stringing together amino acids."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ATP-2",
+   "claim": "Cells use energy from fuel breakdown to make adenosine triphosphate (ATP). Splitting ATP into ADP and phosphate releases energy for work such as muscle contraction. Cells reuse ADP and phosphate to make ATP.",
+   "conditions": "ATP hydrolysis to ADP and inorganic phosphate.",
+   "risk": "low",
+   "topic": "atp-cycle",
+   "cites": [
+    {
+     "src": "physio-m46489",
+     "loc": "Catabolic Reactions",
+     "quote": "energy yielded from catabolic reactions is directly transferred to the high-energy molecule adenosine triphosphate (ATP)."
+    },
+    {
+     "src": "physio-m46489",
+     "loc": "Catabolic Reactions",
+     "quote": "The products of this reaction are a molecule of adenosine diphosphate (ADP) and a lone phosphate group"
+    },
+    {
+     "src": "physio-m46489",
+     "loc": "Catabolic Reactions",
+     "quote": "ATP, ADP, and P i are constantly being cycled through reactions that build ATP and store energy, and reactions that break down ATP and release energy."
+    },
+    {
+     "src": "physio-m46489",
+     "loc": "Catabolic Reactions",
+     "quote": "The energy from ATP drives all bodily functions, such as contracting muscles"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ATP-3",
+   "claim": "The masseter raises the jaw during chewing. Muscle fibers need to replenish ATP quickly. ATP binding detaches myosin from actin, and hydrolysis resets the myosin head for another pull. Stored ATP supports only a few seconds of contraction.",
+   "conditions": "Skeletal muscle cross-bridge cycle during contraction.",
+   "risk": "low",
+   "topic": "jaw-muscle",
+   "cites": [
+    {
+     "src": "physio-m46484",
+     "loc": "Muscles That Move the Lower Jaw",
+     "quote": "The masseter muscle is the main muscle used for chewing because it elevates the mandible"
+    },
+    {
+     "src": "physio-m46447",
+     "loc": "ATP and Muscle Contraction",
+     "quote": "myosin heads must pull the actin at the binding sites, detach, re-cock"
+    },
+    {
+     "src": "physio-m46447",
+     "loc": "ATP and Muscle Contraction",
+     "quote": "A new molecule of ATP attaches to the myosin head, causing the cross-bridge to detach."
+    },
+    {
+     "src": "physio-m46447",
+     "loc": "ATP and Muscle Contraction",
+     "quote": "The myosin head hydrolyzes ATP to ADP and phosphate, which returns the myosin to the cocked position."
+    },
+    {
+     "src": "physio-m46447",
+     "loc": "Sources of ATP",
+     "quote": "The amount of ATP stored in muscle is very low, only sufficient to power a few seconds worth of contractions."
+    },
+    {
+     "src": "physio-m46447",
+     "loc": "Sources of ATP",
+     "quote": "ATP must therefore be regenerated and replaced quickly to allow for sustained contraction."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ATP-4",
+   "claim": "Glycolysis occurs in the cytoplasm without a direct need for oxygen. Per glucose, two ATP are spent and four formed for a net two ATP, with two pyruvate and two NADH produced. NADH carries electrons.",
+   "conditions": "Glycolysis alone, starting with free glucose.",
+   "risk": "low",
+   "topic": "glycolysis",
+   "cites": [
+    {
+     "src": "physio-m46451",
+     "loc": "Glycolysis",
+     "quote": "During the energy-consuming phase of glycolysis, two ATPs are consumed"
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Glycolysis",
+     "quote": "During the energy-releasing phase, the phosphates are removed from both three-carbon compounds and used to produce four ATP molecules."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Glycolysis",
+     "quote": "glycolysis uses two ATPs but generates four ATPs, yielding a net gain of two ATPs and two molecules of pyruvate."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Glycolysis",
+     "quote": "one glucose molecule generates two pyruvate molecules, two high-energy ATP molecules, and two electron-carrying NADH molecules."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Krebs Cycle/Citric Acid Cycle/Tricarboxylic Acid Cycle",
+     "quote": "The three-carbon pyruvate molecule generated during glycolysis moves from the cytoplasm into the mitochondrial matrix"
+    },
+    {
+     "src": "physio-m46447",
+     "loc": "Muscle Metabolism",
+     "quote": "Glycolysis is an anaerobic (non-oxygen-dependent) process that breaks down glucose (sugar) to produce ATP"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ATP-5",
+   "claim": "Glycolysis needs the electron acceptor NAD+. When oxygen delivery falls short in active muscle, conversion of pyruvate to lactate recycles NADH to NAD+, allowing glycolysis to keep producing ATP.",
+   "conditions": "Also applies in cells without mitochondria.",
+   "risk": "low",
+   "topic": "lactate",
+   "cites": [
+    {
+     "src": "physio-m46451",
+     "loc": "Glycolysis",
+     "quote": "NAD + (a coenzyme that serves as an electron acceptor)"
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Anaerobic Respiration",
+     "quote": "In these reactions, pyruvate can be converted into lactic acid."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Anaerobic Respiration",
+     "quote": "it oxidizes NADH into the NAD + needed by glycolysis."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Anaerobic Respiration",
+     "quote": "They depend on glycolysis and lactic acid production for rapid ATP production."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Aerobic versus Fermentation",
+     "quote": "fermentation converts glucose into two lactate molecules"
+    },
+    {
+     "src": "physio-m46447",
+     "loc": "Muscle Metabolism",
+     "quote": "This occurs during strenuous exercise when high amounts of energy are needed but oxygen cannot be sufficiently delivered to muscle."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ATP-6",
+   "claim": "Mature red blood cells carry oxygen but lack mitochondria. They rely on glycolysis coupled to lactate production to supply ATP.",
+   "conditions": "Normal mature human erythrocytes.",
+   "risk": "low",
+   "topic": "erythrocytes",
+   "cites": [
+    {
+     "src": "physio-m46451",
+     "loc": "Anaerobic Respiration",
+     "quote": "because erythrocytes (red blood cells) lack mitochondria, they must produce their ATP from fermentation."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Aerobic versus Fermentation",
+     "quote": "The process of fermentation converts glucose into two lactate molecules in the absence of oxygen or within erythrocytes that lack mitochondria."
+    },
+    {
+     "src": "physio-m46707",
+     "loc": "Shape and Structure of Erythrocytes",
+     "quote": "Lacking mitochondria, for example, they rely on anaerobic respiration."
+    },
+    {
+     "src": "physio-m46707",
+     "loc": "Shape and Structure of Erythrocytes",
+     "quote": "they do not utilize any of the oxygen they are transporting"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ATP-7",
+   "claim": "In the mitochondrial matrix, pyruvate dehydrogenase converts three-carbon pyruvate into acetyl CoA with a two-carbon acetyl group, releasing carbon dioxide and forming NADH.",
+   "conditions": "Oxidative processing of pyruvate.",
+   "risk": "low",
+   "topic": "acetyl-coa",
+   "cites": [
+    {
+     "src": "physio-m46451",
+     "loc": "Aerobic Respiration",
+     "quote": "In the presence of oxygen, pyruvate can enter the Krebs cycle"
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Krebs Cycle/Citric Acid Cycle/Tricarboxylic Acid Cycle",
+     "quote": "The three-carbon pyruvate molecule generated during glycolysis moves from the cytoplasm into the mitochondrial matrix, where it is converted by the enzyme pyruvate dehydrogenase into a two-carbon acetyl coenzyme A (acetyl CoA) molecule."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Krebs Cycle/Citric Acid Cycle/Tricarboxylic Acid Cycle",
+     "quote": "releasing carbon dioxide and transferring two electrons that combine with NAD + to form NADH."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ATP-8",
+   "claim": "Acetyl CoA combines with oxaloacetate to form citrate in the Krebs (citric acid) cycle. The cycle regenerates oxaloacetate, releases carbon dioxide and supplies NADH and FADH2 to carry electrons to the respiratory chain.",
+   "conditions": "Mitochondrial citric acid cycle.",
+   "risk": "low",
+   "topic": "citric-acid-cycle",
+   "cites": [
+    {
+     "src": "physio-m46451",
+     "loc": "Krebs Cycle/Citric Acid Cycle/Tricarboxylic Acid Cycle",
+     "quote": "The Krebs cycle is also commonly called the citric acid cycle"
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Krebs Cycle/Citric Acid Cycle/Tricarboxylic Acid Cycle",
+     "quote": "Acetyl CoA enters the Krebs cycle by combining with a four-carbon molecule, oxaloacetate, to form the six-carbon molecule citrate"
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Krebs Cycle/Citric Acid Cycle/Tricarboxylic Acid Cycle",
+     "quote": "ending with oxaloacetate, the beginning of the cycle."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Krebs Cycle/Citric Acid Cycle/Tricarboxylic Acid Cycle",
+     "quote": "two molecules of CO 2 and two NADH molecules are produced"
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Krebs Cycle/Citric Acid Cycle/Tricarboxylic Acid Cycle",
+     "quote": "NADH and FADH 2 then pass electrons through the electron transport chain in the mitochondria"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ATP-9",
+   "claim": "Oxygen accepts electrons at the end of the mitochondrial electron transport chain on the inner membrane, forming water. Electron flow through the chain stops in the absence of oxygen. Protein complexes form the chain.",
+   "conditions": "Aerobic respiration.",
+   "risk": "low",
+   "topic": "oxygen",
+   "cites": [
+    {
+     "src": "physio-m46451",
+     "loc": "Oxidative Phosphorylation and the Electron Transport Chain",
+     "quote": "Electrons from NADH and FADH 2 are transferred through protein complexes embedded in the inner mitochondrial membrane"
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Oxidative Phosphorylation and the Electron Transport Chain",
+     "quote": "The role of molecular oxygen, O 2 , is as the terminal electron acceptor for the ETC."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Oxidative Phosphorylation and the Electron Transport Chain",
+     "quote": "These electrons, O 2 , and H + ions from the matrix combine to form new water molecules."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Oxidative Phosphorylation and the Electron Transport Chain",
+     "quote": "Without oxygen, electron flow through the ETC ceases."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "ATP-10",
+   "claim": "Electron transfer powers proton pumping out of the mitochondrial matrix across the inner membrane. As protons flow back down their gradient through ATP synthase, it makes ATP from ADP and phosphate. Aerobic respiration yields more ATP per glucose than glycolysis alone.",
+   "conditions": "Coupled mitochondrial oxidative phosphorylation. Compare pathways qualitatively. Do not use the textbook’s ATP totals, which depend on accounting conventions and shuttle assumptions.",
+   "risk": "low",
+   "topic": "oxidative-phosphorylation",
+   "cites": [
+    {
+     "src": "physio-m46451",
+     "loc": "Oxidative Phosphorylation and the Electron Transport Chain",
+     "quote": "pump H + ions out of the inner mitochondrial matrix."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Oxidative Phosphorylation and the Electron Transport Chain",
+     "quote": "Each of these reactions releases a small amount of energy, which is used to pump H + ions across the inner membrane."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Oxidative Phosphorylation and the Electron Transport Chain",
+     "quote": "The accumulation of these protons in the space between the membranes creates a proton gradient"
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Oxidative Phosphorylation and the Electron Transport Chain",
+     "quote": "it is a turbine that is powered by the flow of H + ions across the inner membrane down a gradient and into the mitochondrial matrix."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Oxidative Phosphorylation and the Electron Transport Chain",
+     "quote": "This rotation enables other portions of ATP synthase to encourage ADP and P i to create ATP."
+    },
+    {
+     "src": "physio-m46447",
+     "loc": "Muscle Metabolism",
+     "quote": "Aerobic respiration is much more efficient than anaerobic glycolysis, producing approximately 36 ATPs per molecule of glucose versus four from glycolysis."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GLU-1",
+   "claim": "In the fed or absorptive state the body digests food and takes up nutrients. Salivary amylase starts breaking down starch in the mouth. Simple sugars including glucose enter the blood from the small intestine.",
+   "conditions": "Meal containing starch.",
+   "risk": "low",
+   "topic": "fed-state",
+   "cites": [
+    {
+     "src": "physio-m46466",
+     "loc": "The Absorptive State",
+     "quote": "The absorptive state , or the fed state, occurs after a meal when your body is digesting the food and absorbing the nutrients"
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Carbohydrate Metabolism",
+     "quote": "Carbohydrate digestion begins in the mouth with the action of salivary amylase on starches"
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Glycolysis",
+     "quote": "After digestive processes break polysaccharides down into monosaccharides, including glucose, the monosaccharides are transported across the wall of the small intestine and into the circulatory system"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GLU-2",
+   "claim": "Rising blood glucose after a meal promotes insulin release by pancreatic islet beta cells. Insulin lowers blood glucose, and the fall in glucose reduces further insulin release by negative feedback.",
+   "conditions": "Normal postmeal glucose response.",
+   "risk": "low",
+   "topic": "insulin-feedback",
+   "cites": [
+    {
+     "src": "physio-m46685",
+     "loc": "Pancreas illustration caption",
+     "quote": "Its endocrine function involves the secretion of insulin (produced by beta cells) and glucagon (produced by alpha cells) within the pancreatic islets."
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Cells and Secretions of the Pancreatic Islets",
+     "quote": "Elevated blood glucose levels stimulate the release of insulin."
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Insulin",
+     "quote": "Once nutrient absorption occurs, the resulting surge in blood glucose levels further stimulates insulin secretion."
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Insulin",
+     "quote": "Insulin also reduces blood glucose levels by stimulating glycolysis"
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Insulin",
+     "quote": "The secretion of insulin is regulated through a negative feedback mechanism. As blood glucose levels decrease, further insulin release is inhibited."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GLU-3",
+   "claim": "Insulin increases glucose entry into skeletal muscle and fat cells. Vesicles fuse with the cell membrane, adding glucose transporters that allow facilitated diffusion down the glucose concentration gradient.",
+   "conditions": "Glucose uptake response in insulin-sensitive tissues.",
+   "risk": "low",
+   "topic": "glucose-transport",
+   "cites": [
+    {
+     "src": "physio-m46685",
+     "loc": "Insulin",
+     "quote": "The primary function of insulin is to facilitate the uptake of glucose into body cells."
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Insulin",
+     "quote": "skeletal muscle cells and adipose cells are the primary targets of insulin."
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Insulin",
+     "quote": "Insulin triggers the rapid movement of a pool of glucose transporter vesicles to the cell membrane, where they fuse and expose the glucose transporters to the extracellular fluid."
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Insulin",
+     "quote": "The transporters then move glucose by facilitated diffusion into the cell interior."
+    },
+    {
+     "src": "physio-m46466",
+     "loc": "The Absorptive State",
+     "quote": "a concentration gradient is established where glucose levels are higher in the blood than in the cells."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GLU-4",
+   "claim": "Insulin favors glycolysis to generate ATP and promotes glycogen storage in liver and muscle. It inhibits enzymes for glycogen breakdown and new glucose synthesis. Muscle glycogen can fuel glycolysis within muscle.",
+   "conditions": "Fed state with carbohydrate available.",
+   "risk": "low",
+   "topic": "glucose-storage",
+   "cites": [
+    {
+     "src": "physio-m46447",
+     "loc": "Muscle Metabolism",
+     "quote": "Glycolysis is an anaerobic (non-oxygen-dependent) process that breaks down glucose (sugar) to produce ATP"
+    },
+    {
+     "src": "physio-m46466",
+     "loc": "The Absorptive State",
+     "quote": "Insulin also stimulates the storage of glucose as glycogen in the liver and muscle cells"
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Insulin",
+     "quote": "Insulin also reduces blood glucose levels by stimulating glycolysis, the metabolism of glucose for generation of ATP. Moreover, it stimulates the liver to convert excess glucose into glycogen for storage, and it inhibits enzymes involved in glycogenolysis and gluconeogenesis."
+    },
+    {
+     "src": "physio-m46447",
+     "loc": "Muscle Metabolism",
+     "quote": "The sugar used in glycolysis can be provided by blood glucose or by metabolizing glycogen that is stored in the muscle."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GLU-5",
+   "claim": "After meal absorption ends, as in an overnight fast, tissues keep using glucose. As blood glucose falls, insulin falls, storage slows and stored glycogen provides an early fuel source.",
+   "conditions": "Normal early postabsorptive state.",
+   "risk": "low",
+   "topic": "fasting-state",
+   "cites": [
+    {
+     "src": "physio-m46466",
+     "loc": "The Postabsorptive State",
+     "quote": "The postabsorptive state , or the fasting state, occurs when the food has been digested, absorbed, and stored."
+    },
+    {
+     "src": "physio-m46466",
+     "loc": "The Postabsorptive State",
+     "quote": "You commonly fast overnight"
+    },
+    {
+     "src": "physio-m46466",
+     "loc": "The Postabsorptive State",
+     "quote": "During this state, the body must rely initially on stored glycogen"
+    },
+    {
+     "src": "physio-m46466",
+     "loc": "The Postabsorptive State",
+     "quote": "Glucose levels in the blood begin to drop as it is absorbed and used by the cells."
+    },
+    {
+     "src": "physio-m46466",
+     "loc": "The Postabsorptive State",
+     "quote": "In response to the decrease in glucose, insulin levels also drop. Glycogen and triglyceride storage slows."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GLU-6",
+   "claim": "A drop in blood glucose promotes glucagon secretion from alpha cells in pancreatic islets. Glucagon raises blood glucose, and the rise curbs further glucagon release through negative feedback.",
+   "conditions": "Normal response to falling glucose.",
+   "risk": "low",
+   "topic": "glucagon-feedback",
+   "cites": [
+    {
+     "src": "physio-m46685",
+     "loc": "Pancreas illustration caption",
+     "quote": "Its endocrine function involves the secretion of insulin (produced by beta cells) and glucagon (produced by alpha cells) within the pancreatic islets."
+    },
+    {
+     "src": "physio-m46466",
+     "loc": "The Postabsorptive State",
+     "quote": "In response to a drop in blood glucose concentration, the hormone glucagon is released from the alpha cells of the pancreas."
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Glucagon",
+     "quote": "Taken together, these actions increase blood glucose levels."
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Glucagon",
+     "quote": "rising blood glucose levels inhibit further glucagon production and secretion."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GLU-7",
+   "claim": "Glucagon slows hepatic glycogen synthesis and stimulates breakdown of liver glycogen (glycogenolysis). The liver releases glucose into blood for other tissues, including the brain.",
+   "conditions": "When liver glycogen is available.",
+   "risk": "low",
+   "topic": "glycogenolysis",
+   "cites": [
+    {
+     "src": "physio-m46466",
+     "loc": "The Postabsorptive State",
+     "quote": "Glucagon acts upon the liver cells, where it inhibits the synthesis of glycogen and stimulates the breakdown of stored glycogen back into glucose."
+    },
+    {
+     "src": "physio-m46466",
+     "loc": "The Postabsorptive State",
+     "quote": "This glucose is released from the liver to be used by the peripheral tissues and the brain."
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Glucagon",
+     "quote": "It stimulates the liver to convert its stores of glycogen back into glucose. This response is known as glycogenolysis."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GLU-8",
+   "claim": "In fasting the liver makes new glucose by gluconeogenesis from inputs such as lactate, glycerol and some amino acids such as alanine. Glucagon promotes hepatic glucose production from amino acids.",
+   "conditions": "Fasting physiology. No exact time thresholds.",
+   "risk": "low",
+   "topic": "gluconeogenesis",
+   "cites": [
+    {
+     "src": "physio-m46451",
+     "loc": "Gluconeogenesis",
+     "quote": "Gluconeogenesis is the synthesis of new glucose molecules from pyruvate, lactate, glycerol, or the amino acids alanine or glutamine."
+    },
+    {
+     "src": "physio-m46451",
+     "loc": "Gluconeogenesis",
+     "quote": "This process takes place primarily in the liver during periods of low glucose, that is, under conditions of fasting"
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Glucagon",
+     "quote": "In response, the alpha cells of the pancreas secrete the hormone glucagon , which has several effects:"
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Glucagon",
+     "quote": "It stimulates the liver to take up amino acids from the blood and convert them into glucose. This response is known as gluconeogenesis."
+    },
+    {
+     "src": "physio-m46466",
+     "loc": "The Postabsorptive State",
+     "quote": "Gluconeogenesis will also begin in the liver to replace the glucose that has been used by the peripheral tissues."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GLU-9",
+   "claim": "Autoimmune damage to pancreatic beta cells in type 1 diabetes limits insulin production. In type 2 diabetes, cells respond less to insulin. The pancreas can compensate with more insulin, but beta cell function may decline over time.",
+   "conditions": "Typical underlying mechanisms, not diagnostic criteria.",
+   "risk": "low",
+   "topic": "insulin-resistance",
+   "cites": [
+    {
+     "src": "physio-m46685",
+     "loc": "Endocrine System: Diabetes Mellitus",
+     "quote": "Type 1 diabetes is an autoimmune disease affecting the beta cells of the pancreas."
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Endocrine System: Diabetes Mellitus",
+     "quote": "The beta cells of people with type 1 diabetes do not produce insulin"
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Endocrine System: Diabetes Mellitus",
+     "quote": "In type 2 diabetes, cells become resistant to the effects of insulin."
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Endocrine System: Diabetes Mellitus",
+     "quote": "In response, the pancreas increases its insulin secretion, but over time, the beta cells become exhausted."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GLU-10",
+   "claim": "When high blood glucose leads to glucose in urine, glucose draws water with it. Larger urine volumes can lead to dehydration and thirst.",
+   "conditions": "Glucose loss in the urine in diabetes mellitus. Symptoms alone do not establish a diagnosis.",
+   "risk": "low",
+   "topic": "glucose-water-loss",
+   "cites": [
+    {
+     "src": "physio-m46685",
+     "loc": "Endocrine System: Diabetes Mellitus",
+     "quote": "Excessive blood glucose draws water into the urine, and as a result the person eliminates an abnormally large quantity of sweet urine."
+    },
+    {
+     "src": "physio-m46685",
+     "loc": "Endocrine System: Diabetes Mellitus",
+     "quote": "The use of body water to dilute the urine leaves the body dehydrated, and so the person is unusually and continually thirsty."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-1",
+   "claim": "Cardiac output is the volume one ventricle ejects per minute. Multiply heart rate in beats/min by stroke volume in mL/beat to get mL/min.",
+   "conditions": "Use one ventricle and average values over the same interval.",
+   "risk": "low",
+   "topic": "cardiac-output",
+   "cites": [
+    {
+     "src": "physio-m46672",
+     "loc": "Cardiac Physiology",
+     "quote": "Cardiac output (CO) is a measurement of the amount of blood pumped by each ventricle in one minute."
+    },
+    {
+     "src": "physio-m46672",
+     "loc": "Cardiac Physiology",
+     "quote": "To calculate this value, multiply stroke volume (SV) , the amount of blood pumped by each ventricle, by heart rate (HR) , in contractions per minute (or beats per minute, bpm)."
+    },
+    {
+     "src": "physio-m46672",
+     "loc": "Cardiac Physiology",
+     "quote": "CO = HR × SV"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-2",
+   "claim": "An increasing heart rate shortens ventricular filling time. At high rates a fall in stroke volume may offset the rise in heart rate.",
+   "conditions": "The net change in output depends on how both factors change.",
+   "risk": "low",
+   "topic": "cardiac-output",
+   "cites": [
+    {
+     "src": "physio-m46672",
+     "loc": "Cardiac Physiology",
+     "quote": "However, as HR continues to increase, SV gradually decreases due to decreased filling time."
+    },
+    {
+     "src": "physio-m46672",
+     "loc": "Cardiac Physiology",
+     "quote": "CO remains stable, since the increase in rate is offset by decreasing ventricular filling time and, consequently, SV."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-3",
+   "claim": "Systolic pressure reflects ventricular ejection and diastolic pressure reflects ventricular relaxation. Systolic minus diastolic gives pulse pressure.",
+   "conditions": "Systemic arterial measurements, with systolic listed first.",
+   "risk": "low",
+   "topic": "blood-pressure",
+   "cites": [
+    {
+     "src": "physio-m46635",
+     "loc": "Blood Flow, Blood Pressure, and Resistance",
+     "quote": "expressed as systolic pressure over diastolic pressure."
+    },
+    {
+     "src": "physio-m46635",
+     "loc": "Blood Flow, Blood Pressure, and Resistance",
+     "quote": "reflects the arterial pressure resulting from the ejection of blood during ventricular contraction, or systole."
+    },
+    {
+     "src": "physio-m46635",
+     "loc": "Blood Flow, Blood Pressure, and Resistance",
+     "quote": "represents the arterial pressure of blood during ventricular relaxation, or diastole."
+    },
+    {
+     "src": "physio-m46635",
+     "loc": "Blood Flow, Blood Pressure, and Resistance",
+     "quote": "the difference between the systolic pressure and the diastolic pressure is the pulse pressure"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-4",
+   "claim": "Narrowing an arteriole increases resistance and reduces flow through it. Dilation decreases resistance and increases flow.",
+   "conditions": "Compare a single vascular bed at the same pressure difference, other variables fixed.",
+   "risk": "low",
+   "topic": "vascular-resistance",
+   "cites": [
+    {
+     "src": "physio-m46635",
+     "loc": "Blood Flow, Blood Pressure, and Resistance",
+     "quote": "Slight vasodilation greatly decreases resistance and increases flow, whereas slight vasoconstriction greatly increases resistance and decreases flow."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-5",
+   "claim": "Efficient lung gas exchange requires matching alveolar airflow (ventilation) with capillary blood flow (perfusion). Local pulmonary arterioles can constrict to divert blood from poorly ventilated alveoli to better ventilated regions.",
+   "conditions": "Regional changes in the lung with other well-ventilated alveoli available.",
+   "risk": "low",
+   "topic": "ventilation-perfusion",
+   "cites": [
+    {
+     "src": "physio-m46521",
+     "loc": "Gas Exchange",
+     "quote": "Ventilation is the process that moves air into and out of the alveoli, and perfusion affects the flow of blood in the capillaries."
+    },
+    {
+     "src": "physio-m46521",
+     "loc": "Gas Exchange",
+     "quote": "For gas exchange to be efficient, the volumes involved in ventilation and perfusion should be compatible."
+    },
+    {
+     "src": "physio-m46521",
+     "loc": "Gas Exchange",
+     "quote": "This is achieved by constricting the pulmonary arterioles that serves the dysfunctional alveolus, which redirects blood to other alveoli that have sufficient ventilation."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-6",
+   "claim": "Tidal volume measures air moved per quiet breath. Air remaining in the conducting airways occupies anatomical dead space. Ventilated alveoli without effective exchange, as with absent perfusion, contribute alveolar dead space.",
+   "conditions": "Both types of dead space exclude air from gas exchange.",
+   "risk": "low",
+   "topic": "dead-space",
+   "cites": [
+    {
+     "src": "physio-m46549",
+     "loc": "The Process of Breathing",
+     "quote": "Tidal volume (TV) is the amount of air that normally enters the lungs during quiet breathing"
+    },
+    {
+     "src": "physio-m46549",
+     "loc": "The Process of Breathing",
+     "quote": "anatomical dead space , which is air that is present in the airway that never reaches the alveoli and therefore never participates in gas exchange."
+    },
+    {
+     "src": "physio-m46549",
+     "loc": "The Process of Breathing",
+     "quote": "Alveolar dead space involves air found within alveoli that are unable to function, such as those affected by disease or abnormal blood flow."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-7",
+   "claim": "Each gas diffuses down its own partial pressure gradient. Oxygen moves from alveoli into blood and then into tissues. Carbon dioxide follows the reverse path.",
+   "conditions": "Usual net diffusion in functioning pulmonary and tissue capillaries.",
+   "risk": "low",
+   "topic": "gas-exchange",
+   "cites": [
+    {
+     "src": "physio-m46521",
+     "loc": "Gas Exchange",
+     "quote": "A gas will move from an area where its partial pressure is higher to an area where its partial pressure is lower."
+    },
+    {
+     "src": "physio-m46521",
+     "loc": "Gas Exchange",
+     "quote": "oxygen diffuses across the respiratory membrane from the alveolus to the capillary, whereas carbon dioxide diffuses out of the capillary into the alveolus."
+    },
+    {
+     "src": "physio-m46521",
+     "loc": "Gas Exchange",
+     "quote": "Oxygen diffuses out of the capillary and into cells, whereas carbon dioxide diffuses out of cells and into the capillary."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-8",
+   "claim": "Most oxygen travels on red cell hemoglobin, which binds up to four oxygen molecules. Pulse oximetry estimates the percentage of available hemoglobin binding sites carrying oxygen. Equal saturation can represent different quantities of bound oxygen if hemoglobin concentrations differ.",
+   "conditions": "Compare equal volumes of blood with normally functioning hemoglobin.",
+   "risk": "low",
+   "topic": "oxygen-transport",
+   "cites": [
+    {
+     "src": "physio-m46545",
+     "loc": "Transport of Gases",
+     "quote": "A small amount of oxygen does dissolve in the blood and is transported in the bloodstream, but it is only about 1.5% of the total amount."
+    },
+    {
+     "src": "physio-m46545",
+     "loc": "Transport of Gases",
+     "quote": "it also diffuses into the red blood cell and is bound by hemoglobin."
+    },
+    {
+     "src": "physio-m46545",
+     "loc": "Transport of Gases",
+     "quote": "one hemoglobin molecule is capable of carrying up to four molecules of oxygen."
+    },
+    {
+     "src": "physio-m46707",
+     "loc": "Erythrocytes",
+     "quote": "the percentage of hemoglobin sites occupied by oxygen in a patient’s blood."
+    },
+    {
+     "src": "physio-m46707",
+     "loc": "Erythrocytes",
+     "quote": "Percent saturation is normally monitored using a device known as a pulse oximeter"
+    },
+    {
+     "src": "physio-m46707",
+     "loc": "Erythrocytes",
+     "quote": "In patients with insufficient hemoglobin, the tissues may not receive sufficient oxygen"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-9",
+   "claim": "The Bohr effect describes how decreasing pH favors oxygen release from hemoglobin while increasing pH favors retention.",
+   "conditions": "Compare blood at the same oxygen partial pressure with other factors fixed.",
+   "risk": "low",
+   "topic": "bohr-effect",
+   "cites": [
+    {
+     "src": "physio-m46545",
+     "loc": "Transport of Gases",
+     "quote": "The Bohr effect is a phenomenon that arises from the relationship between pH and oxygen’s affinity for hemoglobin"
+    },
+    {
+     "src": "physio-m46545",
+     "loc": "Transport of Gases",
+     "quote": "A lower, more acidic pH promotes oxygen dissociation from hemoglobin."
+    },
+    {
+     "src": "physio-m46545",
+     "loc": "Transport of Gases",
+     "quote": "a higher, or more basic, pH inhibits oxygen dissociation from hemoglobin."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-10",
+   "claim": "Bicarbonate accounts for roughly 70% of carbon dioxide transport. Smaller amounts travel bound to hemoglobin or dissolved in plasma.",
+   "conditions": "Typical transport from tissues to lungs. Fractions are approximate.",
+   "risk": "low",
+   "topic": "carbon-dioxide-transport",
+   "cites": [
+    {
+     "src": "physio-m46545",
+     "loc": "Transport of Gases",
+     "quote": "A large fraction—about 70 percent—of the carbon dioxide molecules that diffuse into the blood is transported to the lungs as bicarbonate."
+    },
+    {
+     "src": "physio-m46545",
+     "loc": "Transport of Gases",
+     "quote": "About 20 percent of carbon dioxide is bound by hemoglobin and is transported to the lungs."
+    },
+    {
+     "src": "physio-m46545",
+     "loc": "Transport of Gases",
+     "quote": "about 7 to 10 percent—of the carbon dioxide that diffuses into the blood from the tissues dissolves in plasma."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-11",
+   "claim": "Intense fear may trigger hyperventilation. Exhaling excess carbon dioxide lowers blood carbon dioxide and can cause respiratory alkalosis.",
+   "conditions": "Primary hyperventilation, without a concurrent metabolic disturbance.",
+   "risk": "low",
+   "topic": "hyperventilation",
+   "cites": [
+    {
+     "src": "physio-m46413",
+     "loc": "Disorders of Acid-Base Balance",
+     "quote": "An elevated respiratory rate leading to hyperventilation can be due to extreme emotional upset or fear"
+    },
+    {
+     "src": "physio-m46413",
+     "loc": "Disorders of Acid-Base Balance",
+     "quote": "This condition usually occurs when too much CO 2 is exhaled from the lungs, as occurs in hyperventilation"
+    },
+    {
+     "src": "physio-m46413",
+     "loc": "Disorders of Acid-Base Balance",
+     "quote": "Respiratory alkalosis occurs when the blood is overly alkaline due to a deficiency in carbonic acid and CO 2 levels in the blood."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-12",
+   "claim": "Blood carbon dioxide combines with water to form carbonic acid. Retaining carbon dioxide increases carbonic acid and lowers pH. Losing carbon dioxide decreases carbonic acid and raises pH.",
+   "conditions": "Immediate direction of change before compensation, other acid–base factors fixed.",
+   "risk": "low",
+   "topic": "respiratory-ph",
+   "cites": [
+    {
+     "src": "physio-m46409",
+     "loc": "Acid-Base Balance",
+     "quote": "CO 2 in the blood readily reacts with water to form carbonic acid"
+    },
+    {
+     "src": "physio-m46409",
+     "loc": "Acid-Base Balance",
+     "quote": "the excess CO 2 reacts with water to form additional carbonic acid, lowering blood pH."
+    },
+    {
+     "src": "physio-m46409",
+     "loc": "Acid-Base Balance",
+     "quote": "The loss of CO 2 from the body reduces blood levels of carbonic acid and thereby adjusts the pH upward"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCM-1",
+   "topic": "mineral-reserve",
+   "claim": "Bone and teeth store calcium phosphate salts. Breakdown of bone can supply both calcium and phosphate to blood.",
+   "conditions": "The mobilizable reserve described here is bone.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46414",
+     "loc": "Phosphate",
+     "quote": "Bone and teeth bind up 85 percent of the body’s phosphate as part of calcium-phosphate salts."
+    },
+    {
+     "src": "physio-m46414",
+     "loc": "Roles of Electrolytes",
+     "quote": "In the event that calcium and phosphate are needed for other functions, bone tissue can be broken down to supply the blood and other tissues with these minerals."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCM-2",
+   "topic": "bone-remodeling",
+   "claim": "Osteoblasts form bone and secrete collagen matrix. Osteoclasts resorb bone. Bone mass falls when breakdown outpaces formation.",
+   "conditions": "Net change over time in remodeling bone.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46281",
+     "loc": "Bone Cells and Tissue",
+     "quote": "Osteoblasts, which do not divide, synthesize and secrete the collagen matrix and calcium salts."
+    },
+    {
+     "src": "physio-m46281",
+     "loc": "Bone Cells and Tissue",
+     "quote": "The cell responsible for bone resorption, or breakdown, is the osteoclast ."
+    },
+    {
+     "src": "physio-m46281",
+     "loc": "Bone Cells and Tissue",
+     "quote": "Osteoclasts are continually breaking down old bone while osteoblasts are continually forming new bone."
+    },
+    {
+     "src": "physio-m46305",
+     "loc": "Hormones and Bone Tissue",
+     "quote": "a decrease in bone mass that occurs when the rate of bone resorption exceeds the rate of bone formation"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCM-3",
+   "topic": "pth-feedback",
+   "claim": "Chief cells of the parathyroids release PTH when blood calcium falls too low. PTH raises blood calcium, which feeds back to reduce further release.",
+   "conditions": "Normal calcium feedback.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46687",
+     "loc": "The Parathyroid Glands",
+     "quote": "The primary functional cells of the parathyroid glands are the chief cells."
+    },
+    {
+     "src": "physio-m46687",
+     "loc": "The Parathyroid Glands",
+     "quote": "These epithelial cells produce and secrete the parathyroid hormone (PTH)"
+    },
+    {
+     "src": "physio-m46687",
+     "loc": "The Parathyroid Glands",
+     "quote": "Parathyroid hormone increases blood calcium levels when they drop too low."
+    },
+    {
+     "src": "physio-m46414",
+     "loc": "Regulation of Calcium and Phosphate",
+     "quote": "PTH is released from the parathyroid gland in response to a decrease in the concentration of blood calcium."
+    },
+    {
+     "src": "physio-m46687",
+     "loc": "The Parathyroid Glands",
+     "quote": "A negative feedback loop regulates the levels of PTH, with rising blood calcium levels inhibiting further release of PTH."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCM-4",
+   "topic": "pth-bone",
+   "claim": "PTH promotes osteoclast-mediated resorption, freeing calcium and phosphate from bone. Excess PTH can reduce bone density.",
+   "conditions": "Net mineral mobilization in the low-calcium response or sustained excess. This describes the outcome without implying direct PTH binding on osteoclasts.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46414",
+     "loc": "Regulation of Calcium and Phosphate",
+     "quote": "The hormone activates osteoclasts to break down bone matrix and release inorganic calcium-phosphate salts."
+    },
+    {
+     "src": "physio-m46687",
+     "loc": "The Parathyroid Glands",
+     "quote": "a disorder caused by an overproduction of PTH that results in excessive calcium reabsorption from bone."
+    },
+    {
+     "src": "physio-m46687",
+     "loc": "The Parathyroid Glands",
+     "quote": "Hyperparathyroidism can significantly decrease bone density"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCM-5",
+   "topic": "pth-calcium",
+   "claim": "PTH increases calcium recovery from filtrate in the distal convoluted tubule by promoting insertion of calcium channels on the side facing the lumen. This limits urinary calcium loss.",
+   "conditions": "Tubular effect at a given filtered load.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46443",
+     "loc": "Reabsorption and Secretion in the Distal Convoluted Tubule",
+     "quote": "Receptors for parathyroid hormone (PTH) are found in DCT cells and when bound to PTH, induce the insertion of calcium channels on their luminal surface."
+    },
+    {
+     "src": "physio-m46443",
+     "loc": "Reabsorption and Secretion in the Distal Convoluted Tubule",
+     "quote": "The channels enhance Ca ++ recovery from the forming urine."
+    },
+    {
+     "src": "physio-m46414",
+     "loc": "Regulation of Calcium and Phosphate",
+     "quote": "PTH raises blood calcium levels by inhibiting the loss of calcium through the kidneys."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCM-6",
+   "topic": "pth-phosphate",
+   "claim": "PTH reduces phosphate recovery in the proximal convoluted tubule, increasing phosphate loss in urine.",
+   "conditions": "Tubular effect with functioning kidneys.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46431",
+     "loc": "Proximal Convoluted Tubule (PCT)",
+     "quote": "Proximal Convoluted Tubule (PCT)"
+    },
+    {
+     "src": "physio-m46424",
+     "loc": "Parathyroid Hormone",
+     "quote": "Among its targets is the PCT"
+    },
+    {
+     "src": "physio-m46424",
+     "loc": "Parathyroid Hormone",
+     "quote": "It also blocks reabsorption of phosphate"
+    },
+    {
+     "src": "physio-m46414",
+     "loc": "Regulation of Calcium and Phosphate",
+     "quote": "PTH also increases the loss of phosphate through the kidneys."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCM-7",
+   "topic": "vitamin-d-activation",
+   "claim": "PTH stimulates the conversion of calcidiol into calcitriol, active vitamin D, in the proximal tubule of the kidney.",
+   "conditions": "Renal activation step.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46424",
+     "loc": "Parathyroid Hormone",
+     "quote": "Among its targets is the PCT, where it stimulates the hydroxylation of calcidiol to calcitriol"
+    },
+    {
+     "src": "physio-m46434",
+     "loc": "Regulation of Ca ++ and Phosphate",
+     "quote": "PTH also stimulates the renal conversion of calcidiol into calcitriol, the active form of vitamin D."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCM-8",
+   "topic": "calcitriol-absorption",
+   "claim": "Calcitriol promotes intestinal absorption of both calcium and phosphate, linking renal vitamin D activation to dietary mineral uptake.",
+   "conditions": "Intestinal action of active vitamin D.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46305",
+     "loc": "Hormones and Bone Tissue",
+     "quote": "calcitriol, the active form of vitamin D, is produced by the kidneys and stimulates the absorption of calcium and phosphate from the digestive tract."
+    },
+    {
+     "src": "physio-m46687",
+     "loc": "The Parathyroid Glands",
+     "quote": "Calcitriol then stimulates increased absorption of dietary calcium by the intestines."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCM-9",
+   "topic": "calcitonin",
+   "claim": "High blood calcium can stimulate thyroid parafollicular cells to secrete calcitonin, which suppresses osteoclast activity.",
+   "conditions": "Direction of effect without assigning relative importance in adults.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46687",
+     "loc": "The Parathyroid Glands",
+     "quote": "When blood calcium levels are high, calcitonin is produced and secreted by the parafollicular cells of the thyroid gland."
+    },
+    {
+     "src": "physio-m46687",
+     "loc": "The Parathyroid Glands",
+     "quote": "calcitonin inhibits the activity of osteoclasts"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "BCM-10",
+   "topic": "calcium-functions",
+   "claim": "Calcium gives bone hardness. Calcium ions also support muscle contraction, neurotransmitter release and blood clotting.",
+   "conditions": "Physiologic roles, without specifying concentrations.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46414",
+     "loc": "Calcium",
+     "quote": "The body contains about 1,200 g of calcium for women and 1,400 g of calcium for men, the majority of which is bound up in bone, which provides hardness to the bone"
+    },
+    {
+     "src": "physio-m46414",
+     "loc": "Calcium",
+     "quote": "Calcium ions, Ca 2+ , are necessary for muscle contraction, enzyme activity, and blood coagulation."
+    },
+    {
+     "src": "physio-m46414",
+     "loc": "Calcium",
+     "quote": "calcium helps to stabilize cell membranes and is essential for the release of neurotransmitters from neurons"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SFL-1",
+   "topic": "salivary-sources",
+   "claim": "Most saliva enters through ducts from the three pairs of major glands. Small glands in the mouth secrete even during sleep. Saliva is mostly water.",
+   "conditions": "Normal secretion, no fixed daily volume.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46511",
+     "loc": "The Major Salivary Glands",
+     "quote": "three pairs of major salivary glands, which secrete the majority of saliva into ducts that open into the mouth"
+    },
+    {
+     "src": "physio-m46511",
+     "loc": "The Salivary Glands",
+     "quote": "These minor exocrine glands are constantly secreting saliva, either directly into the oral cavity or indirectly through ducts, even while you sleep."
+    },
+    {
+     "src": "physio-m46511",
+     "loc": "Saliva",
+     "quote": "Saliva is essentially (99.4 percent) water."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SFL-2",
+   "topic": "gland-secretion",
+   "claim": "Parotid fluid is watery and carries amylase. Submandibular fluid combines amylase with mucus. Sublingual fluid is rich in mucus, thickest and lowest in amylase among the three.",
+   "conditions": "Typical secretions of the major glands.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46511",
+     "loc": "Saliva",
+     "quote": "the parotid glands secrete a watery solution that contains salivary amylase."
+    },
+    {
+     "src": "physio-m46511",
+     "loc": "Saliva",
+     "quote": "saliva secreted by the submandibular glands also contains amylase but in a liquid thickened with mucus."
+    },
+    {
+     "src": "physio-m46511",
+     "loc": "Saliva",
+     "quote": "The sublingual glands contain mostly mucous cells, and they secrete the thickest saliva with the least amount of salivary amylase."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SFL-3",
+   "topic": "salivation-cues",
+   "claim": "Parasympathetic input sustains resting flow. Food cues including sight, smell, taste and even thoughts can increase secretion.",
+   "conditions": "Normal autonomic regulation.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46511",
+     "loc": "Regulation of Salivation",
+     "quote": "In the absence of food, parasympathetic stimulation keeps saliva flowing"
+    },
+    {
+     "src": "physio-m46511",
+     "loc": "Regulation of Salivation",
+     "quote": "Salivation can be stimulated by the sight, smell, and taste of food."
+    },
+    {
+     "src": "physio-m46511",
+     "loc": "Regulation of Salivation",
+     "quote": "It can even be stimulated by thinking about food."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SFL-4",
+   "topic": "salivary-reflex",
+   "claim": "Taste input reaches two brainstem centers, the superior and inferior salivatory nuclei. Parasympathetic output in the facial and glossopharyngeal nerves stimulates secretion.",
+   "conditions": "Taste-evoked salivation, describing the nerves collectively.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46511",
+     "loc": "Regulation of Salivation",
+     "quote": "taste receptors on the tongue, which send impulses to the superior and inferior salivatory nuclei in the brain stem."
+    },
+    {
+     "src": "physio-m46511",
+     "loc": "Regulation of Salivation",
+     "quote": "These two nuclei then send back parasympathetic impulses through fibers in the glossopharyngeal and facial nerves, which stimulate salivation."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SFL-5",
+   "topic": "bolus",
+   "claim": "Salivary mucus lubricates food, helping the tongue gather a bolus for swallowing.",
+   "conditions": "Oral handling of food.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46511",
+     "loc": "Saliva",
+     "quote": "Salivary mucus helps lubricate food, facilitating movement in the mouth, bolus formation, and swallowing."
+    },
+    {
+     "src": "physio-m46511",
+     "loc": "The Tongue",
+     "quote": "the extrinsic muscles of the tongue are the palatoglossus, hyoglossus, styloglossus, and genioglossus muscles."
+    },
+    {
+     "src": "physio-m46511",
+     "loc": "The Tongue",
+     "quote": "the genioglossus pulls it forward. Working in concert, these muscles perform three important digestive functions in the mouth: (1) position food for optimal chewing, (2) gather food into a bolus (rounded mass)"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SFL-6",
+   "topic": "salivary-amylase",
+   "claim": "Salivary amylase starts starch digestion in the mouth and can keep acting after swallowing until stomach acid inactivates it.",
+   "conditions": "Initial starch digestion only.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46511",
+     "loc": "Digestive Functions of the Mouth",
+     "quote": "Salivary amylase breaks down starch"
+    },
+    {
+     "src": "physio-m46511",
+     "loc": "Saliva",
+     "quote": "salivary amylase continues acting until it is inactivated by stomach acids."
+    },
+    {
+     "src": "physio-m46511",
+     "loc": "Saliva",
+     "quote": "the enzyme salivary amylase , which initiates the breakdown of carbohydrates."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SFL-7",
+   "topic": "salivary-buffers",
+   "claim": "Bicarbonate and phosphate in saliva buffer acids and limit changes in pH.",
+   "conditions": "These buffers resist pH shifts without holding pH constant.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46511",
+     "loc": "Saliva",
+     "quote": "Bicarbonate and phosphate ions function as chemical buffers, maintaining saliva at a pH between 6.35 and 6.85."
+    },
+    {
+     "src": "physio-m46434",
+     "loc": "Regulation of H + , Bicarbonate, and pH",
+     "quote": "absorb or release H + as needed to resist a change in pH."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SFL-8",
+   "topic": "salivary-defense",
+   "claim": "Salivary immunoglobulin A helps keep microbes from crossing epithelium. Lysozyme contributes antimicrobial activity.",
+   "conditions": "Local defense in the mouth.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46511",
+     "loc": "Saliva",
+     "quote": "Saliva contains immunoglobulin A, which prevents microbes from penetrating the epithelium, and lysozyme, which makes saliva antimicrobial."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "SFL-9",
+   "topic": "salivary-clearance",
+   "claim": "Increased salivation can continue after a swallow and help wash away, dilute and neutralize residual irritants.",
+   "conditions": "Normal response during eating.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46511",
+     "loc": "Regulation of Salivation",
+     "quote": "Even after you swallow food, salivation is increased to cleanse the mouth and to water down and neutralize any irritating chemical remnants"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "RCL-1",
+   "claim": "Pressure drives filtration at the glomerulus into Bowman’s capsule. Glomerular filtration rate (GFR) measures the combined volume of filtrate the two kidneys produce each minute. Normally about 99% of the fluid returns to the circulation.",
+   "conditions": "The percentage describes typical fluid recovery. It does not predict the percentage of any drug recovered.",
+   "risk": "low",
+   "topic": "renal-drug-handling",
+   "cites": [
+    {
+     "src": "physio-m46433",
+     "loc": "Glomerular Filtration Rate (GFR)",
+     "quote": "the only pressure moving fluid across the capillary wall into the lumen of Bowman’s space is hydrostatic pressure"
+    },
+    {
+     "src": "physio-m46433",
+     "loc": "Glomerular Filtration Rate (GFR)",
+     "quote": "The volume of filtrate formed by both kidneys per minute is termed the glomerular filtration rate (GFR)"
+    },
+    {
+     "src": "physio-m46433",
+     "loc": "Glomerular Filtration Rate (GFR)",
+     "quote": "Ninety-nine percent of this filtrate is returned to the circulation by reabsorption"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "RCL-2",
+   "claim": "Small, unbound drug molecules can enter glomerular filtrate. Large molecules such as heparin and drug molecules attached to plasma proteins are excluded from normal filtration.",
+   "conditions": "Applies to the fraction bound at the time of filtration. Binding does not exclude other routes of removal.",
+   "risk": "low",
+   "topic": "renal-drug-handling",
+   "cites": [
+    {
+     "src": "physio-m46434",
+     "loc": "Elimination of Drugs and Hormones",
+     "quote": "Drugs that are structurally small can be filtered by the glomerulus with the filtrate."
+    },
+    {
+     "src": "physio-m46434",
+     "loc": "Elimination of Drugs and Hormones",
+     "quote": "Large drug molecules such as heparin or those that are bound to plasma proteins cannot be filtered"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "RCL-3",
+   "claim": "During tubular secretion, specific carriers move certain drugs into the tubule lumen. Penicillin is an example of an acidic drug transported this way.",
+   "conditions": "The example illustrates a mechanism, without specifying the fraction excreted by secretion.",
+   "risk": "low",
+   "topic": "renal-drug-handling",
+   "cites": [
+    {
+     "src": "physio-m46434",
+     "loc": "Elimination of Drugs and Hormones",
+     "quote": "Some drugs can be eliminated by carrier proteins that enable secretion of the drug into the tubule lumen."
+    },
+    {
+     "src": "physio-m46434",
+     "loc": "Elimination of Drugs and Hormones",
+     "quote": "There are specific carriers that eliminate basic (such as dopamine or histamine) or acidic drugs (such as penicillin or indomethacin)."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "RCL-4",
+   "claim": "Some filtered drugs can move passively down a concentration gradient out of tubular fluid. Reabsorption returns material to the circulation.",
+   "conditions": "Applies to drugs capable of passive reabsorption when the gradient favors it.",
+   "risk": "low",
+   "topic": "renal-drug-handling",
+   "cites": [
+    {
+     "src": "physio-m46434",
+     "loc": "Elimination of Drugs and Hormones",
+     "quote": "drugs may be both filtered and reabsorbed passively along a concentration gradient."
+    },
+    {
+     "src": "physio-m46443",
+     "loc": "Reabsorption and Secretion in the PCT",
+     "quote": "Water and substances that are reabsorbed are returned to the circulation by the peritubular and vasa recta capillaries."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "RCL-5",
+   "claim": "For a water-soluble drug passing unchanged through the nephron, the amount excreted in urine equals the amount filtered plus the amount secreted minus the amount reabsorbed.",
+   "conditions": "Derived by conservation of mass from the transport directions. Mass balance for the same substance over a common interval at steady flow, without production, breakdown or net retention in the tubule. This gives an amount, not a clearance.",
+   "risk": "low",
+   "topic": "renal-drug-handling",
+   "cites": [
+    {
+     "src": "physio-m46434",
+     "loc": "Elimination of Drugs and Hormones",
+     "quote": "Water-soluble drugs may be excreted in the urine and are influenced by one or all of the following processes: glomerular filtration, tubular secretion, or tubular reabsorption."
+    },
+    {
+     "src": "physio-m46434",
+     "loc": "Elimination of Drugs and Hormones",
+     "quote": "secretion of the drug into the tubule lumen"
+    },
+    {
+     "src": "physio-m46443",
+     "loc": "Reabsorption and Secretion in the PCT",
+     "quote": "Water and substances that are reabsorbed are returned to the circulation by the peritubular and vasa recta capillaries."
+    },
+    {
+     "src": "physio-m46443",
+     "loc": "Reabsorption and Secretion in the PCT",
+     "quote": "the filtrate or forming urine is undergoing modification through secretion and reabsorption before true urine is produced."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "RCL-6",
+   "claim": "Inulin clearance closely estimates GFR because the kidney filters inulin without adding or reclaiming any through tubular transport.",
+   "conditions": "Inulin is an illustrative filtration marker. The same inference does not hold for a substance with substantial tubular transport.",
+   "risk": "low",
+   "topic": "renal-drug-handling",
+   "cites": [
+    {
+     "src": "physio-m46433",
+     "loc": "Glomerular Filtration Rate (GFR)",
+     "quote": "GFR can be estimated closely by intravenous administration of inulin"
+    },
+    {
+     "src": "physio-m46433",
+     "loc": "Glomerular Filtration Rate (GFR)",
+     "quote": "Inulin is a plant polysaccharide that is neither reabsorbed nor secreted by the kidney."
+    },
+    {
+     "src": "physio-m46433",
+     "loc": "Glomerular Filtration Rate (GFR)",
+     "quote": "Its appearance in the urine is directly proportional to the rate at which it is filtered by the renal corpuscle."
+    },
+    {
+     "src": "physio-m46433",
+     "loc": "Glomerular Filtration Rate (GFR)",
+     "quote": "measuring inulin clearance is cumbersome in the clinical setting"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "RCL-7",
+   "claim": "Creatinine comes from muscle metabolism and is commonly used to estimate GFR. The nephron secretes a small amount of creatinine and does not reabsorb it.",
+   "conditions": "Describes typical creatinine handling, without a conversion between creatinine clearance and estimated GFR.",
+   "risk": "low",
+   "topic": "renal-drug-handling",
+   "cites": [
+    {
+     "src": "physio-m46433",
+     "loc": "Glomerular Filtration Rate (GFR)",
+     "quote": "most often, the GFR is estimated by measuring naturally occurring creatinine, a protein-derived molecule produced by muscle metabolism that is not reabsorbed and only slightly secreted by the nephron."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "RCL-8",
+   "claim": "Hepatic portal blood from the small intestine reaches the liver’s sinusoids beside hepatocytes. Blood flows from the sinusoids into central veins and leaves through hepatic veins for the inferior vena cava.",
+   "conditions": "Describes the blood route through the liver. No claim about the fraction of a specific drug metabolized.",
+   "risk": "low",
+   "topic": "hepatic-drug-handling",
+   "cites": [
+    {
+     "src": "physio-m46496",
+     "loc": "The Liver",
+     "quote": "The hepatic portal vein delivers partially deoxygenated blood containing nutrients absorbed from the small intestine"
+    },
+    {
+     "src": "physio-m46496",
+     "loc": "Histology",
+     "quote": "A hepatic sinusoid is an open, porous blood space formed by fenestrated capillaries from nutrient-rich hepatic portal veins and oxygen-rich hepatic arteries."
+    },
+    {
+     "src": "physio-m46496",
+     "loc": "Histology",
+     "quote": "Hepatocytes are tightly packed around the fenestrated endothelium of these spaces, giving them easy access to the blood."
+    },
+    {
+     "src": "physio-m46496",
+     "loc": "Histology",
+     "quote": "The hepatic sinusoids combine and send blood to a central vein . Blood then flows through a hepatic vein into the inferior vena cava."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "NUT-1",
+   "topic": "nutrient-roles",
+   "claim": "Carbohydrates and fats supply fuel for ATP production. Dietary protein supplies amino acids for building tissues. Vitamins and minerals are micronutrients.",
+   "conditions": "Main roles only. Protein can also provide energy.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m45988",
+     "loc": "Nutrients",
+     "quote": "The energy-yielding nutrients are primarily carbohydrates and lipids, while proteins mainly supply the amino acids that are the building blocks of the body itself."
+    },
+    {
+     "src": "physio-m45988",
+     "loc": "Nutrients",
+     "quote": "The breakdown products of carbohydrates and lipids can then be used in the metabolic processes that convert them to ATP."
+    },
+    {
+     "src": "physio-m45988",
+     "loc": "Nutrients",
+     "quote": "micronutrients are vitamins and minerals"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "NUT-2",
+   "topic": "vitamin-solubility",
+   "claim": "A, D, E and K are fat soluble and absorbed with lipids. The B group and C are water soluble.",
+   "conditions": "Do not infer that all water-soluble vitamins lack stores or have identical uptake mechanisms.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46467",
+     "loc": "Vitamins",
+     "quote": "Fat-soluble vitamins A, D, E, and K, are absorbed through the intestinal tract with lipids"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Vitamins",
+     "quote": "Water-soluble vitamins, including the eight B vitamins and vitamin C"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "NUT-3",
+   "topic": "ascorbate-repair",
+   "claim": "Ascorbic acid (C) supports collagen formation and wound repair. Deficiency can cause scurvy with gingivitis, bleeding gingiva, easy bruising and delayed healing. Peppers, citrus and broccoli supply vitamin C.",
+   "conditions": "Associations only. No single oral sign establishes a deficiency. Do not key daily intakes or replacement doses.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, C",
+     "quote": "C ascorbic acid"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, C",
+     "quote": "Citrus fruits, red berries, peppers, tomatoes, broccoli"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, C",
+     "quote": "Necessary to produce collagen for formation of connective tissue and teeth, and for wound healing"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, C",
+     "quote": "gingivitis, bleeding gums, dry and scaly skin, slow wound healing, easy bruising, compromised immunity; can lead to scurvy"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "NUT-4",
+   "topic": "riboflavin-fad",
+   "claim": "Riboflavin (B2) helps make FAD. A deficiency can show up as fissures at the corners of the mouth.",
+   "conditions": "Associations only. No single oral sign establishes a deficiency. Do not key daily intakes or replacement doses.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, B2",
+     "quote": "B 2 riboflavin"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, B2",
+     "quote": "Synthesis of FAD for metabolism"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, B2",
+     "quote": "epithelial problems like cracks in the corners of the mouth"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "NUT-5",
+   "topic": "niacin-nad",
+   "claim": "Niacin (B3) contributes to NAD synthesis. Pellagra from niacin deficiency can involve scaly skin, diarrhea and dementia.",
+   "conditions": "Associations only. No single oral sign establishes a deficiency. Do not key daily intakes or replacement doses.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, B3",
+     "quote": "B 3 niacin"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, B3",
+     "quote": "Synthesis of NAD"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, B3",
+     "quote": "Cracked, scaly skin; dementia; diarrhea; also known as pellagra"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "NUT-6",
+   "topic": "folate-synthesis",
+   "claim": "Folate (B9) supports DNA synthesis. Gingivitis and poor growth are possible findings in deficiency.",
+   "conditions": "Associations only. No single oral sign establishes a deficiency. Do not key daily intakes or replacement doses.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, B9",
+     "quote": "B 9 folic acid"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, B9",
+     "quote": "DNA/protein synthesis"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, B9",
+     "quote": "Poor growth, gingivitis"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "NUT-7",
+   "topic": "cobalamin-uptake",
+   "claim": "Intrinsic factor from the stomach binds B12. The terminal ileum takes up the complex by receptor-mediated endocytosis.",
+   "conditions": "Usual physiologic pathway for dietary B12. No claim that all uptake requires intrinsic factor.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46501",
+     "loc": "Vitamin absorption",
+     "quote": "Intrinsic factor secreted in the stomach binds to vitamin B 12"
+    },
+    {
+     "src": "physio-m46501",
+     "loc": "Vitamin absorption",
+     "quote": "creating a complex that binds to mucosal receptors in the terminal ileum, where it is taken up by endocytosis"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "NUT-8",
+   "topic": "cobalamin-function",
+   "claim": "B12 supports nerve function and red blood cell production. Sources include eggs, dairy, fish and meat.",
+   "conditions": "Associations only. No single oral sign establishes a deficiency. Do not key daily intakes or replacement doses.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, B12",
+     "quote": "B 12 cyanocobalamin"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, B12",
+     "quote": "Fish, meat, poultry, dairy products, eggs"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Water-soluble vitamins, B12",
+     "quote": "nerve cell function, red blood cell production"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "NUT-9",
+   "topic": "vitamin-k-clotting",
+   "claim": "Vitamin K contributes to clotting and bone health. Green leafy vegetables supply it.",
+   "conditions": "Associations only. No single oral sign establishes a deficiency. Do not key daily intakes or replacement doses.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46467",
+     "loc": "Fat-soluble vitamins, K",
+     "quote": "K phylloquinone"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Fat-soluble vitamins, K",
+     "quote": "Dark green leafy vegetables, broccoli, Brussels sprouts, cabbage"
+    },
+    {
+     "src": "physio-m46467",
+     "loc": "Fat-soluble vitamins, K",
+     "quote": "Blood clotting, bone health"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "NUT-10",
+   "topic": "iron-hemoglobin",
+   "claim": "Hemoglobin formation requires iron.",
+   "conditions": "Associations only. No single oral sign establishes a deficiency. Do not key daily intakes or replacement doses.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46467",
+     "loc": "Minerals",
+     "quote": "iron ions are critical to the formation of hemoglobin"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GEN-1",
+   "claim": "At an autosomal locus a child inherits an allele from each parent. The pair describes the genotype at that locus, homozygous if identical and heterozygous if different. Phenotype refers to expressed traits.",
+   "conditions": "Typical diploid inheritance at a single locus on a nonsex chromosome.",
+   "risk": "low",
+   "topic": "genotype-phenotype",
+   "cites": [
+    {
+     "src": "physio-m46311",
+     "loc": "From Genotype to Phenotype",
+     "quote": "An individual’s complete genetic makeup is referred to as their genotype"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "From Genotype to Phenotype",
+     "quote": "The characteristics that the genes express, whether they are physical, behavioral, or biochemical, are a person’s phenotype"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "From Genotype to Phenotype",
+     "quote": "one copy of a gene, an allele , is inherited from each parent"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "From Genotype to Phenotype",
+     "quote": "two identical alleles for a single gene (a homozygous state)"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "From Genotype to Phenotype",
+     "quote": "two different alleles (a heterozygous state)"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "Autosomal Dominant Inheritance",
+     "quote": "22 pairs of autosomes (non-sex chromosomes)"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GEN-2",
+   "claim": "Random segregation gives a heterozygote equal chances of transmitting either allele to each child. A family’s observed counts can differ from the expected proportions.",
+   "conditions": "Simple Mendelian transmission with random fertilization.",
+   "risk": "low",
+   "topic": "mendelian-segregation",
+   "cites": [
+    {
+     "src": "physio-m46311",
+     "loc": "Mendel’s Theory of Inheritance",
+     "quote": "parents are equally likely to pass down either one of their alleles to their offspring in a haploid gamete"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "Mendel’s Theory of Inheritance",
+     "quote": "In real life, however, the influence of chance could change that ratio significantly."
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "Mendel’s Theory of Inheritance",
+     "quote": "For each individual child, the presence or absence of a single gene disorder depends on which alleles that child inherits from their parents."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GEN-3",
+   "claim": "One copy can confer an autosomal dominant trait. With a heterozygous parent (Dd) and a parent lacking the variant (dd), each child has a 50% chance of inheriting D.",
+   "conditions": "Standard single-locus segregation. A 50% chance of showing the trait assumes full penetrance.",
+   "risk": "low",
+   "topic": "autosomal-dominant",
+   "cites": [
+    {
+     "src": "physio-m46311",
+     "loc": "Autosomal Dominant Inheritance",
+     "quote": "When the dominant allele is located on one of the 22 pairs of autosomes (non-sex chromosomes), we refer to its inheritance pattern as autosomal dominant"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "Autosomal Dominant Inheritance",
+     "quote": "The heterozygous parent would have a 50 percent chance of passing the dominant allele for this disorder to their offspring, and the homozygous parent would always pass the normal allele."
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "Autosomal Dominant Inheritance",
+     "quote": "autosomal dominant disorders are expressed by the presence of just one gene"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GEN-4",
+   "claim": "For an autosomal recessive disorder such as cystic fibrosis, two unaffected heterozygotes (Aa × Aa) have per-child probabilities of 25% affected (aa), 50% unaffected carrier (Aa), and 25% unaffected noncarrier (AA).",
+   "conditions": "Single recessive variant a with complete penetrance in aa and no disease in heterozygotes.",
+   "risk": "low",
+   "topic": "autosomal-recessive",
+   "cites": [
+    {
+     "src": "physio-m46311",
+     "loc": "Autosomal Recessive Inheritance",
+     "quote": "Heterozygous individuals will not display symptoms of this disorder, because their unaffected gene will compensate. Such an individual is called a carrier"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "Autosomal Recessive Inheritance",
+     "quote": "An example of an autosomal recessive disorder is cystic fibrosis"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "Autosomal Recessive Inheritance",
+     "quote": "A child born to two CF carriers would have a 25 percent chance of inheriting the disease."
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "Mendel’s Theory of Inheritance",
+     "quote": "AA , Aa , aA (which is the same as Aa ), and aa"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "Mendel’s Theory of Inheritance",
+     "quote": "each offspring has a 25 percent chance of receiving any of these combinations"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "Mendel’s Theory of Inheritance",
+     "quote": "250 (25 percent) of the offspring would be AA ; 500 (50 percent) would be Aa (that is, Aa plus aA ); and 250 (25 percent) would be aa"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GEN-5",
+   "claim": "An autosomal recessive carrier (Aa) and a noncarrier (AA) have a 50% chance of a carrier child and no affected children under this model.",
+   "conditions": "Simple recessive inheritance at one locus, no new variants.",
+   "risk": "low",
+   "topic": "recessive-noncarrier",
+   "cites": [
+    {
+     "src": "physio-m46311",
+     "loc": "Autosomal Recessive Inheritance",
+     "quote": "a child born to a CF carrier and someone with two unaffected alleles would have a 0 percent probability of inheriting CF, but would have a 50 percent chance of being a carrier"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GEN-6",
+   "claim": "A father passes his X to every daughter and his Y to every son. A paternal X-linked dominant variant thus goes to all daughters and no sons.",
+   "conditions": "Conventional XX/XY inheritance outside the shared regions of the sex chromosomes.",
+   "risk": "low",
+   "topic": "x-linked-transmission",
+   "cites": [
+    {
+     "src": "physio-m46311",
+     "loc": "X-linked Dominant or Recessive Inheritance",
+     "quote": "An X-linked transmission pattern involves genes located on the X chromosome"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "X-linked Dominant or Recessive Inheritance",
+     "quote": "When a male transmits a Y chromosome, the child is male, and when a male parent transmits an X chromosome, the child is female."
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "X-linked Dominant or Recessive Inheritance",
+     "quote": "an affected male would pass the disease gene to all of the female offspring, but none of the male offspring"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GEN-7",
+   "claim": "With a heterozygous carrier mother and an unaffected father, an X-linked recessive variant has a 50% chance of causing disease in each son and a 50% chance of making each daughter a carrier.",
+   "conditions": "Classic XX/XY model with fully affected hemizygotes and unaffected carriers. Probabilities are conditional on sex.",
+   "risk": "low",
+   "topic": "x-linked-recessive",
+   "cites": [
+    {
+     "src": "physio-m46311",
+     "loc": "X-linked Dominant or Recessive Inheritance",
+     "quote": "consider parents in which the female is an unaffected carrier and the male is normal"
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "X-linked Dominant or Recessive Inheritance",
+     "quote": "None of the female offspring would have the disease because they receive a normal gene from their male parent."
+    },
+    {
+     "src": "physio-m46311",
+     "loc": "X-linked Dominant or Recessive Inheritance",
+     "quote": "they have a 50 percent chance of receiving the disease gene from their female parent and becoming a carrier. In contrast, 50 percent of the male offspring would be affected"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "GEN-8",
+   "claim": "Osteogenesis imperfecta is a genetic cause of bone fragility linked to altered collagen production. Brittle teeth, blue sclerae and hearing loss can accompany fractures.",
+   "conditions": "Severity and features vary. These associations do not establish an inheritance pattern for a specific family.",
+   "risk": "low",
+   "topic": "osteogenesis-imperfecta",
+   "cites": [
+    {
+     "src": "physio-m46301",
+     "loc": "Skeletal System",
+     "quote": "Osteogenesis imperfecta (OI) is a genetic disease in which bones do not form properly and therefore are fragile and break easily."
+    },
+    {
+     "src": "physio-m46301",
+     "loc": "Skeletal System",
+     "quote": "The genetic mutation that causes OI affects the body’s production of collagen"
+    },
+    {
+     "src": "physio-m46301",
+     "loc": "Skeletal System",
+     "quote": "The severity of the disease can range from mild to severe."
+    },
+    {
+     "src": "physio-m46301",
+     "loc": "Skeletal System",
+     "quote": "people with OI may also experience fragile skin, weak muscles, loose joints, easy bruising, frequent nosebleeds, brittle teeth, blue sclera, and hearing loss."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "COL-1",
+   "claim": "Connective tissue cells sit in extracellular matrix containing fibers and ground substance. Fibroblasts predominate in connective tissue proper and produce both fiber proteins and ground substance components.",
+   "conditions": "Typical connective tissue proper. Specialized tissues have other predominant cells.",
+   "risk": "low",
+   "topic": "extracellular-matrix",
+   "cites": [
+    {
+     "src": "physio-m46049",
+     "loc": "Connective Tissue Supports and Protects",
+     "quote": "connective tissue cells are dispersed in a matrix"
+    },
+    {
+     "src": "physio-m46049",
+     "loc": "Cell Types",
+     "quote": "The most abundant cell in connective tissue proper is the fibroblast"
+    },
+    {
+     "src": "physio-m46049",
+     "loc": "Cell Types",
+     "quote": "Polysaccharides and proteins secreted by fibroblasts combine with extra-cellular fluids to produce a viscous ground substance that, with embedded fibrous proteins, forms the extra-cellular matrix."
+    },
+    {
+     "src": "physio-m46049",
+     "loc": "Connective Tissue Fibers and Ground Substance",
+     "quote": "Three main types of fibers are secreted by fibroblasts: collagen fibers, elastic fibers, and reticular fibers."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "COL-2",
+   "claim": "Collagen fibers combine flexibility with high tensile strength, helping tendons and ligaments resist stretch.",
+   "conditions": "Fibrous connective tissue under tension.",
+   "risk": "low",
+   "topic": "collagen-tension",
+   "cites": [
+    {
+     "src": "physio-m46049",
+     "loc": "Connective Tissue Fibers and Ground Substance",
+     "quote": "Collagen fibers, while flexible, have great tensile strength, resist stretching, and give ligaments and tendons their characteristic resilience and strength."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "COL-3",
+   "claim": "Elastin gives elastic fibers recoil after deformation. Thin, branching reticular fibers form supporting networks in organs such as the spleen and liver.",
+   "conditions": "Distinguishes characteristic mechanical roles and architecture.",
+   "risk": "low",
+   "topic": "elastic-reticular-fibers",
+   "cites": [
+    {
+     "src": "physio-m46049",
+     "loc": "Connective Tissue Fibers and Ground Substance",
+     "quote": "Elastic fiber contains the protein elastin"
+    },
+    {
+     "src": "physio-m46049",
+     "loc": "Connective Tissue Fibers and Ground Substance",
+     "quote": "The main property of elastin is that after being stretched or compressed, it will return to its original shape."
+    },
+    {
+     "src": "physio-m46049",
+     "loc": "Connective Tissue Fibers and Ground Substance",
+     "quote": "these fibers remain narrow and are arrayed in a branching network"
+    },
+    {
+     "src": "physio-m46049",
+     "loc": "Connective Tissue Fibers and Ground Substance",
+     "quote": "most abundant in the reticular tissue of soft organs, such as liver and spleen, where they anchor and provide structural support"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "COL-4",
+   "claim": "Proteoglycans consist of a protein core with polysaccharide branches. They hold water in the viscous ground substance.",
+   "conditions": "Hydrated ground substance of connective tissue proper.",
+   "risk": "low",
+   "topic": "proteoglycans",
+   "cites": [
+    {
+     "src": "physio-m46049",
+     "loc": "Connective Tissue Fibers and Ground Substance",
+     "quote": "a proteoglycan with a protein core and polysaccharide branches"
+    },
+    {
+     "src": "physio-m46049",
+     "loc": "Connective Tissue Fibers and Ground Substance",
+     "quote": "The proteoglycan attracts and traps available moisture forming the clear, viscous, colorless matrix you now know as ground substance."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "COL-5",
+   "claim": "Dense connective tissue has more collagen and resists stretch better than loose tissue. Parallel fibers in dense regular tissue such as tendon resist tension along their length. Dense irregular tissue such as dermis resists pulls from multiple directions.",
+   "conditions": "General pattern of fiber orientation. Ligament bundles can run in different directions.",
+   "risk": "low",
+   "topic": "fiber-orientation",
+   "cites": [
+    {
+     "src": "physio-m46049",
+     "loc": "Dense Connective Tissue",
+     "quote": "Dense connective tissue contains more collagen fibers than does loose connective tissue. As a consequence, it displays greater resistance to stretching."
+    },
+    {
+     "src": "physio-m46049",
+     "loc": "Dense Connective Tissue",
+     "quote": "Dense regular connective tissue fibers are parallel to each other, enhancing tensile strength and resistance to stretching in the direction of the fiber orientations."
+    },
+    {
+     "src": "physio-m46049",
+     "loc": "Dense Connective Tissue",
+     "quote": "Ligaments and tendons are made of dense regular connective tissue, but in ligaments not all fibers are parallel."
+    },
+    {
+     "src": "physio-m46049",
+     "loc": "Dense Connective Tissue",
+     "quote": "In dense irregular connective tissue, the direction of fibers is random. This arrangement gives the tissue greater strength in all directions"
+    },
+    {
+     "src": "physio-m46049",
+     "loc": "Dense Connective Tissue",
+     "quote": "The dermis of the skin is an example of dense irregular connective tissue rich in collagen fibers."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  },
+  {
+   "id": "COL-6",
+   "claim": "Osteoblasts secrete collagen matrix in bone. Hydroxyapatite crystals provide hardness and collagen adds flexibility that limits brittleness.",
+   "conditions": "Describes the complementary roles of mineral and collagen in bone.",
+   "risk": "low",
+   "topic": "bone-collagen",
+   "cites": [
+    {
+     "src": "physio-m46281",
+     "loc": "Bone Cells and Tissue",
+     "quote": "Osteoblasts, which do not divide, synthesize and secrete the collagen matrix and calcium salts."
+    },
+    {
+     "src": "physio-m46281",
+     "loc": "Bone Cells and Tissue",
+     "quote": "The hydroxyapatite crystals give bones their hardness and strength, while the collagen fibers give them flexibility so that they are not brittle."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-18"
+  }
+ ]
+}

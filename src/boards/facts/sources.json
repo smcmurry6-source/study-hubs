@@ -6808,5 +6808,284 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11513440",
     "kind": "xml",
     "date": "2024"
+  },
+  "physio-m45988": {
+    "title": "Anatomy and Physiology 2e, 1.4 Requirements for Human Life",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-4-requirements-for-human-life",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m45988/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 1.4 (m45988), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46049": {
+    "title": "Anatomy and Physiology 2e, 4.3 Connective Tissue Supports and Protects",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46049/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 4.3 (m46049), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46281": {
+    "title": "Anatomy and Physiology 2e, 6.3 Bone Structure",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46281/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 6.3 (m46281), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46301": {
+    "title": "Anatomy and Physiology 2e, 6.4 Bone Formation and Development",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-4-bone-formation-and-development",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46301/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 6.4 (m46301), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46305": {
+    "title": "Anatomy and Physiology 2e, 6.6 Exercise, Nutrition, Hormones, and Bone Tissue",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-6-exercise-nutrition-hormones-and-bone-tissue",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46305/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 6.6 (m46305), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46311": {
+    "title": "Anatomy and Physiology 2e, 28.7 Patterns of Inheritance",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-7-patterns-of-inheritance",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46311/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 28.7 (m46311), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46409": {
+    "title": "Anatomy and Physiology 2e, 26.4 Acid-Base Balance",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-4-acid-base-balance",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46409/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 26.4 (m46409), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46413": {
+    "title": "Anatomy and Physiology 2e, 26.5 Disorders of Acid-Base Balance",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-5-disorders-of-acid-base-balance",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46413/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 26.5 (m46413), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46414": {
+    "title": "Anatomy and Physiology 2e, 26.3 Electrolyte Balance",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-3-electrolyte-balance",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46414/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 26.3 (m46414), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46424": {
+    "title": "Anatomy and Physiology 2e, 25.8 Endocrine Regulation of Kidney Function",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-8-endocrine-regulation-of-kidney-function",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46424/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 25.8 (m46424), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46431": {
+    "title": "Anatomy and Physiology 2e, 25.4 Microscopic Anatomy of the Kidney",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46431/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 25.4 (m46431), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46433": {
+    "title": "Anatomy and Physiology 2e, 25.5 Physiology of Urine Formation",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46433/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 25.5 (m46433), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46434": {
+    "title": "Anatomy and Physiology 2e, 25.9 Regulation of Fluid Volume and Composition",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-9-regulation-of-fluid-volume-and-composition",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46434/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 25.9 (m46434), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46443": {
+    "title": "Anatomy and Physiology 2e, 25.6 Tubular Reabsorption",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46443/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 25.6 (m46443), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46447": {
+    "title": "Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46447/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 10.3 (m46447), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46451": {
+    "title": "Anatomy and Physiology 2e, 24.2 Carbohydrate Metabolism",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-2-carbohydrate-metabolism",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46451/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 24.2 (m46451), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46466": {
+    "title": "Anatomy and Physiology 2e, 24.5 Metabolic States of the Body",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-5-metabolic-states-of-the-body",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46466/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 24.5 (m46466), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46467": {
+    "title": "Anatomy and Physiology 2e, 24.7 Nutrition and Diet",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-7-nutrition-and-diet",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46467/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 24.7 (m46467), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46484": {
+    "title": "Anatomy and Physiology 2e, 11.3 Axial Muscles of the Head, Neck, and Back",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46484/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 11.3 (m46484), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46489": {
+    "title": "Anatomy and Physiology 2e, 24.1 Overview of Metabolic Reactions",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-1-overview-of-metabolic-reactions",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46489/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 24.1 (m46489), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46496": {
+    "title": "Anatomy and Physiology 2e, 23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46496/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 23.6 (m46496), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46501": {
+    "title": "Anatomy and Physiology 2e, 23.7 Chemical Digestion and Absorption: A Closer Look",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46501/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 23.7 (m46501), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46511": {
+    "title": "Anatomy and Physiology 2e, 23.3 The Mouth, Pharynx, and Esophagus",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46511/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 23.3 (m46511), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46521": {
+    "title": "Anatomy and Physiology 2e, 22.4 Gas Exchange",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46521/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 22.4 (m46521), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46545": {
+    "title": "Anatomy and Physiology 2e, 22.5 Transport of Gases",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46545/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 22.5 (m46545), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46549": {
+    "title": "Anatomy and Physiology 2e, 22.3 The Process of Breathing",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46549/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 22.3 (m46549), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46635": {
+    "title": "Anatomy and Physiology 2e, 20.2 Blood Flow, Blood Pressure, and Resistance",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46635/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 20.2 (m46635), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46672": {
+    "title": "Anatomy and Physiology 2e, 19.4 Cardiac Physiology",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46672/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 19.4 (m46672), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46685": {
+    "title": "Anatomy and Physiology 2e, 17.9 The Endocrine Pancreas",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46685/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 17.9 (m46685), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46687": {
+    "title": "Anatomy and Physiology 2e, 17.5 The Parathyroid Glands",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-5-the-parathyroid-glands",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46687/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 17.5 (m46687), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "physio-m46707": {
+    "title": "Anatomy and Physiology 2e, 18.3 Erythrocytes",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46707/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Betts JG et al. Anatomy and Physiology 2e. OpenStax, 2022. Section 18.3 (m46707), publisher source revision f2737623 (CC BY-NC-SA 4.0)."
   }
 }

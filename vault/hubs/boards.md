@@ -23,6 +23,9 @@ See [the handoff](../../docs/boards/NEXT.md) for the source and spot checks.
 **Prosthodontics** (2026-12-18) has all 84 checked questions, 42 in nine cases. The four replacements
 use 0185–0188. The original IDs remain retired. See [the handoff](../../docs/boards/NEXT.md) for the spot checks.
 
+**Physiology** (2026-12-18) has both levels of notes and its 36-question blueprint. See the
+[handoff](../../docs/boards/NEXT.md) for the shared source recheck and Part B.
+
 ## Before you work on it
 
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear
@@ -32,7 +35,7 @@ use 0185–0188. The original IDs remain retired. See [the handoff](../../docs/b
 - **How a boards session runs** (Sam, 2026-12-09, [decisions](../decisions.md)): default effort, one boards session at a time,
   a small main context with helper agents drafting and fixing, and the session merges its own PR into `claude/boards-hub`.
   The rules are in `docs/boards/NEXT.md` on the branch ("How a boards session runs"), now a short handoff; what each session
-  did is in `docs/boards/HISTORY.md` there. The branch has ten taught units with 578 checked questions.
+  did is in `docs/boards/HISTORY.md` there. Run `node tools/build-boards.js --check` for current counts.
 - **The audit of 2026-12-05 and Sam's answers** ([the task](../tasks/2026-12-05-boards-audit.md), [decisions](../decisions.md)):
   Sam: "launch all at once. yes to all other recomendations", then "launch all 19 at once with chairside". So **the hub
   goes live once, with all 19 units and Chairside** (about 1,200 checked questions; T-12's daily plan and T-14's exam

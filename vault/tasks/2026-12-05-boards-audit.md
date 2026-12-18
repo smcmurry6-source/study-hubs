@@ -224,7 +224,10 @@ handover page.
    topped up to 84 with sibling items. opath and rad wait for the image record and their first licensed images.
    (Part A done for endo, #631, and anes, #632, 2026-12-08: facts, notes and blueprint; endo's part B at work.)
    - [x] U12 pediatric dentistry Part A on the Boards branch (2026-12-15). Ten sections and a 60-question plan.
-   - [ ] U12 Part B. Recheck the shared sources online, then write and independently check six cases and 36 standalones.
+   - [x] U12 Part B. All 60 questions checked, including 24 in six cases (2026-12-15).
+   - [ ] U12. Recheck the shared sources online.
+   - [x] U2 physiology Part A (2026-12-18). Nine sections, 83 new and 12 shared facts, 36 planned questions.
+   - [ ] U2 Part B. Recheck shared sources, draft and independently check three cases and 25 standalone questions.
      See the [Boards handoff](../../docs/boards/NEXT.md) for scope and unsupported topics.
 7. [ ] Add the full-length simulation once all units are in.
    - [x] Enabled T-12 in the converter and checked both T-14 block types on the rebuilt Boards hub (2026-12-14).

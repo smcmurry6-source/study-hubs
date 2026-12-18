@@ -3,6 +3,13 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-18 · T-21 Part A, physiology.** U2 covers all nine outline sections in Core and Deep dive
+(2,593 and 4,707 words including tables and footers). Added 83 basic science records from 31 sections of
+OpenStax Anatomy and Physiology 2e (271 exact excerpts) and used 12 shared records. Three independent
+readers checked the notes and evidence. See [review](verify/physio-notes/review.md) for fixes and limits.
+The 36 slots include 11 in three cases, with levels 3/23/10 and four negative standalones.
+U2 stays upcoming until Part B. The existing question and case counts are unchanged.
+
 **2026-12-18 · T-21 Part B, prosthodontics follow-up.** U10 has 84 checked questions, 42 standalone
 and 42 in nine cases, with cognitive levels 8/53/23 and nine negative stems. New IDs 0185–0188 cover
 the York minimum offer, occlusal contacts and cusp angles, latex contamination of the impression and
