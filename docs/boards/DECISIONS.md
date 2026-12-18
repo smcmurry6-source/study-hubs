@@ -129,3 +129,7 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
 - **Ask Timmy reads one unit first on boards** (Sam: "Your recommendation is good", on #658, after the INBDE's Oral Health
   Management group of nine units reached about 103k tokens of first-read prompt, over the 95k cap below Haiku's 100k price
   step): `core.json`'s `timmyParts: "lecture"`; he still falls back to the whole content. `vault/reference/ask-timmy.md`.
+
+## 2026-12-18
+
+- Sam chose “Use a 1.5 MB gzip budget” when Microbiology Part B reached the old raw limit. Measure each content file separately and sum the sizes. Keep the existing downloads and separate game budget.
