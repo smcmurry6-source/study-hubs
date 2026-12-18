@@ -66,6 +66,14 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
+**For micro Part B** (U3, Part A done 2026-12-18). Start at `b-micro-0101`. Write the five cases first
+(3/4/4/3/4), then one standalone per concept. The 42 standalone slots include seven negatives. Levels 5/36/19.
+- Use the [blueprint](../../src/boards/units/micro/blueprint.json) and [review](verify/micro-notes/review.md).
+  Cite only the records needed for each question. Keep the delayed rash and the separate immediate drug allergy
+  distinct in case 0005. Avoid answers that depend on an earlier case explanation.
+- Keep periodontal organisms at the level named in the records. No species-specific complexes, drug choices,
+  emergency care, exposure protocols or sterilizer settings. Oral findings alone cannot establish HIV status.
+
 **Physio Parts A and B complete** (U2, 2026-12-18). All 36 checked, 11 across three cases.
 The third case uses 0137 in place of retired 0111. Next free ID is `b-physio-0138`.
 - Recheck 12 shared records online. Both sessions found all 74 citations unread across 19 endpoints.
@@ -292,7 +300,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). Remaining Part A choices are micro and gpath. Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Part A done** (2026-12-18, Part B next). Gpath is the remaining text-only Part A. Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.

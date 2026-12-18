@@ -230,6 +230,9 @@ handover page.
    - [x] U2 Part B (2026-12-18). Independently checked all 25 standalone questions and 11 in three cases.
    - [ ] U2. Recheck 74 citations in 12 shared records online. The 19 endpoints were unreachable in both parts.
      See the [Boards handoff](../../docs/boards/NEXT.md) for scope and unsupported topics.
+   - [x] U3 microbiology and immunology Part A (2026-12-18). Ten sections, 109 facts and a 60-question blueprint.
+   - [ ] U3 Part B. Draft and independently check 42 standalones and 18 questions in five cases.
+     See the [Boards handoff](../../docs/boards/NEXT.md) for source limits.
 7. [ ] Add the full-length simulation once all units are in.
    - [x] Enabled T-12 in the converter and checked both T-14 block types on the rebuilt Boards hub (2026-12-14).
    - [x] T-14 timed exam blocks in the shared engine. The [engine task](2026-11-22-boards-onto-the-engine.md) tracks the rebuild.

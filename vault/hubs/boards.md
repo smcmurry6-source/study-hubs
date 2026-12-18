@@ -27,6 +27,10 @@ use 0185–0188. The original IDs remain retired. See [the handoff](../../docs/b
 The bone formation question is now 0137. ID 0111 is retired. See the [handoff](../../docs/boards/NEXT.md)
 for the shared source recheck and Sam's spot check.
 
+**Microbiology and immunology** (2026-12-18) is upcoming with ten sections at both reading levels.
+See the [review](../../docs/boards/verify/micro-notes/review.md) and [handoff](../../docs/boards/NEXT.md)
+before writing the 60 questions in Part B.
+
 ## Before you work on it
 
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear
