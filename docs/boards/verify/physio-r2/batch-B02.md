@@ -462,4 +462,3 @@ D. It pulls the actin filament forward
   - Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation (ATP and Muscle Contraction): "The myosin head hydrolyzes ATP to ADP and phosphate, which returns the myosin to the cocked position."
   - Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation (Sources of ATP): "The amount of ATP stored in muscle is very low, only sufficient to power a few seconds worth of contractions."
   - Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation (Sources of ATP): "ATP must therefore be regenerated and replaced quickly to allow for sustained contraction."
-

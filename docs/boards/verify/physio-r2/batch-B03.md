@@ -446,4 +446,3 @@ D. Creatinine clearance is higher because tubules secrete creatinine
   - Anatomy and Physiology 2e, 25.5 Physiology of Urine Formation (Glomerular Filtration Rate (GFR)): "measuring inulin clearance is cumbersome in the clinical setting"
 - RCL-7 [verified]: Creatinine comes from muscle metabolism and is commonly used to estimate GFR. The nephron secretes a small amount of creatinine and does not reabsorb it. (Conditions: Describes typical creatinine handling, without a conversion between creatinine clearance and estimated GFR.)
   - Anatomy and Physiology 2e, 25.5 Physiology of Urine Formation (Glomerular Filtration Rate (GFR)): "most often, the GFR is estimated by measuring naturally occurring creatinine, a protein-derived molecule produced by muscle metabolism that is not reabsorbed and only slightly secreted by the nephron."
-

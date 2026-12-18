@@ -216,4 +216,3 @@ D. Osteoclasts, less brittle
 - COL-6 [verified]: Osteoblasts secrete collagen matrix in bone. Hydroxyapatite crystals provide hardness and collagen adds flexibility that limits brittleness. (Conditions: Describes the complementary roles of mineral and collagen in bone.)
   - Anatomy and Physiology 2e, 6.3 Bone Structure (Bone Cells and Tissue): "Osteoblasts, which do not divide, synthesize and secrete the collagen matrix and calcium salts."
   - Anatomy and Physiology 2e, 6.3 Bone Structure (Bone Cells and Tissue): "The hydroxyapatite crystals give bones their hardness and strength, while the collagen fibers give them flexibility so that they are not brittle."
-

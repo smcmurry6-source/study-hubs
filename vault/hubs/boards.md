@@ -23,8 +23,9 @@ See [the handoff](../../docs/boards/NEXT.md) for the source and spot checks.
 **Prosthodontics** (2026-12-18) has all 84 checked questions, 42 in nine cases. The four replacements
 use 0185–0188. The original IDs remain retired. See [the handoff](../../docs/boards/NEXT.md) for the spot checks.
 
-**Physiology** (2026-12-18) has both levels of notes and its 36-question blueprint. See the
-[handoff](../../docs/boards/NEXT.md) for the shared source recheck and Part B.
+**Physiology** (2026-12-18) has both levels of notes and 36 checked questions, 11 in three cases.
+The bone formation question is now 0137. ID 0111 is retired. See the [handoff](../../docs/boards/NEXT.md)
+for the shared source recheck and Sam's spot check.
 
 ## Before you work on it
 

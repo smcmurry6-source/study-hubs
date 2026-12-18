@@ -400,4 +400,3 @@ D. Blocking mucosal invasion by microbes
   - Recommendations for Using Fluoride to Prevent and Control Dental Caries in the United States (Saliva): "Saliva is a major carrier of topical fluoride."
   - Caries Etiology and Preventive Measures (Saliva): "a reduced salivary flow results in diminished antibacterial effects because of the inefficient dilution of acids, diminished buffering capacity, and lowered remineralizing potential"
   - Dental erosion and its growing importance in clinical practice: from past to present (Saliva): "Studies have shown that the salivary pellicle, depending on its thickness, offers some protection for acid erosion on enamel"
-

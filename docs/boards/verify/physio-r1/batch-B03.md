@@ -493,4 +493,3 @@ D. Activation of enzymes that break down muscle glycogen
   - Anatomy and Physiology 2e, 24.5 Metabolic States of the Body (The Absorptive State): "Insulin also stimulates the storage of glucose as glycogen in the liver and muscle cells"
   - Anatomy and Physiology 2e, 17.9 The Endocrine Pancreas (Insulin): "Insulin also reduces blood glucose levels by stimulating glycolysis, the metabolism of glucose for generation of ATP. Moreover, it stimulates the liver to convert excess glucose into glycogen for storage, and it inhibits enzymes involved in glycogenolysis and gluconeogenesis."
   - Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation (Muscle Metabolism): "The sugar used in glycolysis can be provided by blood glucose or by metabolizing glycogen that is stored in the muscle."
-

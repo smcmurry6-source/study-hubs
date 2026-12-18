@@ -1,6 +1,12 @@
 // Physiology, biochemistry, nutrition and genetics (U2).
 const BASE = { lec: 'physio', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-18' };
 
+const R1 = { on: '2026-12-18', by: 'verify', round: 1 };
+const R2 = { on: '2026-12-18', by: 'verify', round: 2 };
+const R3 = { on: '2026-12-18', by: 'verify', round: 3 };
+const R4 = { on: '2026-12-18', by: 'verify', round: 4 };
+const R5 = { on: '2026-12-18', by: 'verify', round: 5 };
+
 const items = [
   { ...BASE,
     id: "b-physio-0101",
@@ -20,7 +26,7 @@ const items = [
     concept: "fed-fasting",
     sec: "physio-glucose",
     hy: "Connect meal timing with hormone release and the organ responding.",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-physio-0102",
@@ -40,7 +46,7 @@ const items = [
     concept: "carbon-dioxide-ph",
     sec: "physio-flow",
     hy: "Ventilation changes the acid load even when oxygen saturation looks reassuring.",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-physio-0103",
@@ -62,7 +68,7 @@ const items = [
     concept: "cardiac-output",
     sec: "physio-flow",
     hy: "A faster pulse can accompany a smaller stroke volume.",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-physio-0104",
@@ -82,7 +88,7 @@ const items = [
     concept: "glycolysis-redox",
     sec: "physio-energy",
     hy: "Separate oxygen delivery from a cell’s ability to use oxygen.",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-physio-0105",
@@ -102,7 +108,7 @@ const items = [
     concept: "saliva-protection",
     sec: "physio-saliva",
     hy: "Distinguish direct acid buffering from mechanical clearance and antimicrobial defenses.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-physio-0106",
@@ -122,7 +128,7 @@ const items = [
     concept: "repair-nutrients",
     sec: "physio-nutrition",
     hy: "Use extraoral findings to interpret gingival bleeding.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-physio-0107",
@@ -142,7 +148,7 @@ const items = [
     concept: "b-vitamin-products",
     sec: "physio-nutrition",
     hy: "Link an oral or skin clue with the biochemical product.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-physio-0108",
@@ -162,7 +168,7 @@ const items = [
     concept: "saliva-secretion",
     sec: "physio-saliva",
     hy: "Match a meal cue to its salivatory reflex pathway.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-physio-0109",
@@ -182,7 +188,7 @@ const items = [
     concept: "matrix-mechanics",
     sec: "physio-collagen",
     hy: "Connect a material’s organization to its job.",
-    checked: null },
+    checked: R5 },
 
   { ...BASE,
     id: "b-physio-0110",
@@ -204,17 +210,17 @@ const items = [
     concept: "dominant-transmission",
     sec: "physio-inheritance",
     hy: "Separate the chance of transmission from variable expression.",
-    checked: null },
+    checked: R5 },
 
   { ...BASE,
     id: "b-physio-0137",
     case: "c-physio-0003",
     phase: "dx",
-    stem: "In a bone fragility study, cells in culture A deposit fewer matrix fibers than controls throughout bone formation. The final samples have equal mineral content. Which activity was reduced in A, and how much bending should its bone tolerate before fracture compared with the control?",
-    choices: ["Osteoblast secretion, less bending", "Osteoclast resorption, less bending", "Osteoblast secretion, more bending", "Osteoclast resorption, more bending"],
+    stem: "To study fractures like the girl's, researchers reduce organic matrix secretion during bone formation. Fibers assemble normally. Samples with equal mineral content differ only in fiber abundance. Which cells secreted less matrix, and how much bending should the experimental sample tolerate before fracture compared with a control tested identically?",
+    choices: ["Osteoblasts, less bending", "Osteoclasts, less bending", "Osteoblasts, more bending", "Osteoclasts, more bending"],
     answer: 0,
-    ex: "Osteoblasts secrete the fibrous scaffold as bone forms. With equal mineral content, the sample with fewer fibers should be more brittle and break after less bending. Reduced osteoclast resorption would slow the removal of existing bone, leaving the lower rate of fiber deposition unexplained.",
-    why: ["Correct. Lower osteoblast secretion leaves fewer fibers to help the bone bend without breaking.", "Less bending fits the sparser scaffold, but osteoclasts remove existing bone. The study measured a decrease in new fiber deposition.", "Lower osteoblast secretion explains the sparse fibers. Those fibers protect against brittleness, so losing them reduces the bending bone can tolerate.", "Osteoclasts resorb bone, while the deficit occurred during fiber deposition. Fewer fibers also mean less bending before fracture."],
+    ex: "Osteoblasts secrete the organic matrix of new bone. With normal assembly but less material available, fewer fibers form to protect against brittle fracture. The sample should bend less before breaking. Osteoclasts break down existing bone instead of supplying the new scaffold.",
+    why: ["Correct. Reduced osteoblast secretion leaves fewer fibers to help bone bend without breaking.", "Less bending fits the loss of fibers, but osteoclasts break down existing bone. Osteoblasts secrete new matrix.", "Osteoblasts supply the fibers that limit brittleness. Fewer fibers reduce how far bone can bend before it breaks.", "Osteoclasts resorb bone. Reducing the supply of fibers also makes the experimental sample more brittle, limiting bending before fracture."],
     cue: "Follow the fibers from the cells that deposit them to the bending test.",
     refs: ["BCM-2", "COL-6"],
     cc: "CC9",
@@ -224,7 +230,7 @@ const items = [
     concept: "bone-remodeling",
     sec: "physio-minerals",
     hy: "Separate matrix production from resorption.",
-    checked: null },
+    checked: R5 },
 
   { ...BASE,
     id: "b-physio-0112",
@@ -243,7 +249,7 @@ const items = [
     diff: 1,
     concept: "muscle-atp",
     sec: "physio-energy",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0113",
@@ -263,7 +269,7 @@ const items = [
     concept: "glycolysis-redox",
     sec: "physio-energy",
     hy: "Separate oxygen delivery from a cell’s ability to use oxygen.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-physio-0114",
@@ -282,7 +288,7 @@ const items = [
     diff: 3,
     concept: "oxidative-phosphorylation",
     sec: "physio-energy",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0115",
@@ -304,7 +310,7 @@ const items = [
     concept: "cardiac-output",
     sec: "physio-flow",
     hy: "A faster pulse can accompany a smaller stroke volume.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0116",
@@ -324,7 +330,7 @@ const items = [
     concept: "carbon-dioxide-ph",
     sec: "physio-flow",
     hy: "Ventilation changes the acid load even when oxygen saturation looks reassuring.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0117",
@@ -344,7 +350,7 @@ const items = [
     diff: 2,
     concept: "alveolar-exchange",
     sec: "physio-flow",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-physio-0118",
@@ -363,7 +369,7 @@ const items = [
     diff: 3,
     concept: "parathyroid-response",
     sec: "physio-minerals",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0119",
@@ -383,7 +389,7 @@ const items = [
     diff: 2,
     concept: "calcitriol-activation",
     sec: "physio-minerals",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0120",
@@ -403,7 +409,7 @@ const items = [
     concept: "bone-remodeling",
     sec: "physio-minerals",
     hy: "Separate matrix production from resorption.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0121",
@@ -423,7 +429,7 @@ const items = [
     concept: "fed-fasting",
     sec: "physio-glucose",
     hy: "Connect meal timing with hormone release and the organ responding.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0122",
@@ -442,7 +448,7 @@ const items = [
     diff: 1,
     concept: "hepatic-glucose",
     sec: "physio-glucose",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-physio-0123",
@@ -461,7 +467,7 @@ const items = [
     diff: 3,
     concept: "insulin-failure",
     sec: "physio-glucose",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0124",
@@ -480,7 +486,7 @@ const items = [
     diff: 2,
     concept: "first-pass",
     sec: "physio-handling",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-physio-0125",
@@ -500,7 +506,7 @@ const items = [
     diff: 2,
     concept: "tubular-transport",
     sec: "physio-handling",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-physio-0126",
@@ -519,7 +525,7 @@ const items = [
     diff: 3,
     concept: "clearance-markers",
     sec: "physio-handling",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0127",
@@ -539,7 +545,7 @@ const items = [
     concept: "repair-nutrients",
     sec: "physio-nutrition",
     hy: "Use extraoral findings to interpret gingival bleeding.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-physio-0128",
@@ -558,7 +564,7 @@ const items = [
     diff: 2,
     concept: "vitamin-uptake",
     sec: "physio-nutrition",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-physio-0129",
@@ -578,7 +584,7 @@ const items = [
     concept: "b-vitamin-products",
     sec: "physio-nutrition",
     hy: "Link an oral or skin clue with the biochemical product.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0130",
@@ -599,7 +605,7 @@ const items = [
     concept: "saliva-protection",
     sec: "physio-saliva",
     hy: "Distinguish direct acid buffering from mechanical clearance and antimicrobial defenses.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-physio-0131",
@@ -619,7 +625,7 @@ const items = [
     concept: "saliva-secretion",
     sec: "physio-saliva",
     hy: "Match a meal cue to its salivatory reflex pathway.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0132",
@@ -639,7 +645,7 @@ const items = [
     concept: "dominant-transmission",
     sec: "physio-inheritance",
     hy: "Separate the chance of transmission from variable expression.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-physio-0133",
@@ -659,7 +665,7 @@ const items = [
     diff: 2,
     concept: "recessive-pedigree",
     sec: "physio-inheritance",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-physio-0134",
@@ -679,7 +685,7 @@ const items = [
     diff: 2,
     concept: "x-linked-transmission",
     sec: "physio-inheritance",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-physio-0135",
@@ -699,7 +705,7 @@ const items = [
     concept: "matrix-mechanics",
     sec: "physio-collagen",
     hy: "Connect a material’s organization to its job.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-physio-0136",
@@ -718,7 +724,7 @@ const items = [
     diff: 2,
     concept: "ligament-load",
     sec: "physio-collagen",
-    checked: null }
+    checked: R2 }
 ];
 
 const cases = [
@@ -729,7 +735,7 @@ const cases = [
     items: ["b-physio-0101", "b-physio-0102", "b-physio-0103", "b-physio-0104"],
     beats: {},
     added: "2026-12-18",
-    checked: null },
+    checked: R4 },
 
   { id: "c-physio-0002",
     units: ["physio"],
@@ -738,7 +744,7 @@ const cases = [
     items: ["b-physio-0105", "b-physio-0106", "b-physio-0107", "b-physio-0108"],
     beats: {},
     added: "2026-12-18",
-    checked: null },
+    checked: R3 },
 
   { id: "c-physio-0003",
     units: ["physio"],
@@ -747,7 +753,7 @@ const cases = [
     items: ["b-physio-0109", "b-physio-0110", "b-physio-0137"],
     beats: {},
     added: "2026-12-18",
-    checked: null }
+    checked: R5 }
 ];
 
 module.exports = { items, cases };

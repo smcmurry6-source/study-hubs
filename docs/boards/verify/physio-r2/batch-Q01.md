@@ -345,4 +345,3 @@ D. It supplies ATP for early steps in glycolysis.
   - Anatomy and Physiology 2e, 24.2 Carbohydrate Metabolism (Anaerobic Respiration): "They depend on glycolysis and lactic acid production for rapid ATP production."
   - Anatomy and Physiology 2e, 24.2 Carbohydrate Metabolism (Aerobic versus Fermentation): "fermentation converts glucose into two lactate molecules"
   - Anatomy and Physiology 2e, 10.3 Muscle Fiber Contraction and Relaxation (Muscle Metabolism): "This occurs during strenuous exercise when high amounts of energy are needed but oxygen cannot be sufficiently delivered to muscle."
-
