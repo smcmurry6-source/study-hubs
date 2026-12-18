@@ -3,6 +3,20 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-18 · T-21 Part B, prosthodontics follow-up.** U10 has 84 checked questions, 42 standalone
+and 42 in nine cases, with cognitive levels 8/53/23 and nine negative stems. New IDs 0185–0188 cover
+the York minimum offer, occlusal contacts and cusp angles, latex contamination of the impression and
+molar preparation dimensions. Cases 6 and 9 now have five and four decisions. Their blueprint rows
+match the shared histories and the revised questions. The original IDs remain retired.
+
+Two independent readers per round reviewed both cases and the standalone in rounds 4 and 5 (4/10
+and 8/10 passed). They clarified the crown findings, cord selection, shade sequence and lab order.
+Round 6 separated the standalone in the review packet and gave the planned nerve clearance (4/5 passed).
+Round 7 checked all four overdenture questions after 0141 was narrowed to the review’s evidence for
+self-alignment and 0140 distinguished a planning margin from individual anatomy (3/4 passed).
+Round 8 removed the numeric divergence and made component compatibility a given in the case. See `verify/pros-r4`
+through `pros-r8` and the spot checks in [the handoff](NEXT.md).
+
 **Done 2026-12-16 (T-21 part A, anat):** anat is in `config.UNITS` as `preview` (U1, Foundation knowledge), with
 `src/boards/units/anat/`: `unit.js`, Core notes (3,423 words) and Deep dive (6,489 words) in ten sections (`anat-cn-v-vii`,
 `-cn-ix-xii-taste`, `-mastication-tmj`, `-vessels-lymph`, `-fascial-spaces`, `-salivary`, `-embryo-clefts`,

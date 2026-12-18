@@ -1,4 +1,4 @@
-# Boards hub: what the next session does (handoff, updated 2026-12-16)
+# Boards hub: what the next session does (handoff, updated 2026-12-18)
 
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
@@ -122,21 +122,11 @@ The next free ID is `b-peds-0161`. See `verify/peds-r1` through `peds-r3` for th
   dimensions or athletic mouthguard design until sourced. LA-5 is specific to healthy schoolchildren here.
 - Sam's spot check is still due. Use `node tools/boards/item-sheet.js peds --sample 10`.
 
-**For pros to reach its 84 (`BUILD_SPEC.md` 3.1),** from T-21 part B (2026-12-15: 80 checked items, 39 in 9 cases; verdicts in
-`verify/pros-r1` to `pros-r3`):
-- **Write again, new ids from `b-pros-0185`, the four dropped items** (blueprint concept: what failed): implant-overdenture in
-  c-pros-0009 (0139: every later stem had to name the two-implant overdenture, its key; the box now states the plan, so
-  ask another angle of CDN-27, e.g. why two implants rather than one or four, without naming McGill's answer in a stem),
-  denture-occlusal-scheme in c-pros-0009 (0142: don't key a scheme on one single-arm trial's recommendation; bilateral
-  balance is still widely taught for bruxers, so key what OCC-15/OCC-16 support and give the options one shared word
-  pattern), elastomeric-impression-materials in c-pros-0006 (0128: latex inhibition; the stem must rule hemostatic
-  residue out by a stated, thorough rinse before the latex contact, within IMR-5's conditions), auxiliary-features-limits
-  (0163, the LEAST item: TPR-6 lists over 20 degrees as an indication while TPR-7 finds grooves add little on a short
-  over-tapered die; define any width or ratio, or ask another LEAST question within TPR-4 to TPR-7). The count check's
-  SIBLINGS, QUOTA and CASE-ORDER lines are short by exactly these.
-- **Cases now:** c-pros-0009 has 2 items (0140, 0141), under IDG p. 21's 3 to 6: the two rewrites above bring it to 4.
-  c-pros-0006 has 4.
-- **Negatives:** 7 of 80 (8.8%, lint's 10 to 20%): 0163's rewrite and at least one more EXCEPT, NOT or LEAST item.
+**Pros is complete at 84** (2026-12-18). Nine cases cover 42 decisions. The new items are 0185–0188.
+The next free ID is `b-pros-0189`. See `verify/pros-r4` through `pros-r8`.
+- At the source review, keep 0141 about attachment design. IMP-27 does not give individual insert ratings.
+  Keep 0188 away from the disputed boundary of 0.40. For 0127, distinguish the patient’s hypertension
+  from drug interactions specific to nonselective beta blockers. Review 0129’s cognitive level with Sam.
 - **For Sam's spot check** (`verify/pros-r3/adjudication.md`): b-pros-0112's key reads "Rest, proximal plate and an
   I-bar" without "mesial" (RPD-9's conditions: classic teaching puts it mesially; two round-3 readers flagged it as
   context); b-pros-0115 keys the altered cast (RPD-21), which one reader called defensible against the master cast;
@@ -292,7 +282,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (2026-12-15: 80 of 84, four to write again, its open list above). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). Remaining Part A choices are physio, micro and gpath. Opath and rad wait for the
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). Remaining Part A choices are physio, micro and gpath. Opath and rad wait for the
    image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
