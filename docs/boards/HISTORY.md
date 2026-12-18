@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-18 · T-21 Part A, microbiology and immunology.** U3 is upcoming. Ten sections cover the full outline
+in Core and Deep dive (2,924 and 5,175 words including tables and footers). The 109 records have 427 exact
+citations from 31 OpenStax sections. One fresh reader checked the high-risk facts and two reviewed the notes.
+See [review outcomes](verify/micro-notes/review.md). The blueprint calls for 42 standalone questions and
+18 across five cases, levels 5/36/19 with seven negatives. No questions published.
+
 **2026-12-18 · T-21 Part B, physiology.** U2 has 36 checked questions across nine sections.
 The three cases ask 4, 4 and 3 questions. The 25 standalones include four negatives. Levels 1/2/3
 total 3/23/10. Every choice has an explanation. U2 is taught on the Boards branch only.
