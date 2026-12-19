@@ -3,6 +3,13 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-19 · T-21 Part A, general and systemic pathology.** U4 is upcoming. Seven sections cover
+cell death, inflammation, wound repair, hemostasis, neoplasia, hemodynamic disorders and oral signs
+of systemic disease. Core has 2,665 visible words and Deep dive has 4,943. All 187 excerpts for 81 facts
+matched exactly. An independent reader checked 14 high-risk facts and three others reviewed the notes.
+See the [review](verify/gpath-notes/review.md). The plan has 25 standalone questions and 11 in three
+cases, levels 3/23/10 and four negatives. No questions published.
+
 **2026-12-18 · T-21 Part B, microbiology and immunology.** U3 has 60 checked questions in ten sections.
 The five cases have 3, 4, 4, 3 and 4 questions. Seven of the 42 standalone questions use NOT.
 Levels 1/2/3 total 5/36/19. Each answer position occurs 15 times.
