@@ -1,0 +1,24 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation for D correctly identifies hemoglobin as a red cell protein. GPS-4 describes the blood count in iron deficiency anemia but does not directly establish that fact.",
+        "suggestion": "Cite a definition of hemoglobin or revise D to say that bleeding may suggest anemia, but vitamin C deficiency directly impairs collagen formation during wound repair."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  }
+]
