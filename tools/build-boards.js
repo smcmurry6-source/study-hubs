@@ -14,6 +14,9 @@
 //   node tools/build-boards.js --quiet            errors only (no warnings)
 //   --units-dir <dir>   build from another units folder (test fixtures; needs --out); every unit in it, ordered by unit.num
 //   --out <dir>         write the content to <dir>/content/ and game bundles to <dir>/game/ instead of hubs/boards/
+//                       (and the real images its questions show to <dir>/img/)
+// Real images: a file in hubs/boards/img/ with a license record in src/boards/images/ (tools/boards/images.cjs says
+// what a record holds); an item names one in img, a case in stim, and the build writes content/figures.js and .css.
 //
 // hubs/boards/content/ is generated: edit src/boards/ and rebuild, never the JSON. A merge conflict in it is resolved in
 // the sources, then by rebuilding. hubs/boards/index.html is the hand-written settings page (SH_HUB).
@@ -27,6 +30,7 @@ const { pathToFileURL } = require('url');
 const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'src', 'boards');
 const lint = require('./boards/lint-core.cjs');
+const img = require('./boards/images.cjs');
 
 // ---------- args ----------
 function parseArgs(argv) {
@@ -130,6 +134,13 @@ function build(opt) {
     } catch (e) { fail(where, e.message); }
   }
 
+  // real images: a license record in src/boards/images/ for every file in hubs/boards/img/ (BUILD_SPEC 4.8)
+  const imgDir = opt.imgDir || path.join(ROOT, 'hubs', 'boards', 'img');
+  const { images, problems: imgProblems } = img.loadImages({ srcDir: opt.imagesDir || path.join(SRC, 'images'), imgDir, units: lint.UNITS, rel });
+  for (const [w, m] of imgProblems) fail(w, m);
+  for (const k of Object.keys(images)) if (figures[k]) fail(`src/boards/images/${k}.json`, `${k} is also a code-drawn figure in src/boards/figures`);
+  const isFig = k => !!(figures[k] || images[k]);
+
   const synFile = path.join(SRC, 'synonyms.js');
   if (exists(synFile)) {
     try { freshRequire(synFile); note(rel(synFile), 'present but not used yet (the search work unit wires it in)'); } catch (e) { fail(rel(synFile), e.message); }
@@ -151,7 +162,7 @@ function build(opt) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(m.added || '')) fail(where, 'added must be a YYYY-MM-DD date');
     for (const it of u.items) if (it.lec !== u.id) fail(rel(path.join(u.dir, 'items.js')), `${it.id}: lec "${it.lec}" (an item lives in its home unit's items.js)`);
     for (const c of u.cases) if (!String(c.id || '').startsWith(`c-${u.id}-`)) fail(rel(path.join(u.dir, 'items.js')), `${c.id}: a case lives in its home unit (c-${u.id}-NNNN)`);
-    notesByUnit[u.id] = validateNotes(u, { db, figures, fail, note });
+    notesByUnit[u.id] = validateNotes(u, { db, figures, images, fail, note });
   }
   // data-practice="sec:<id>" may point at any unit's section
   const allSecs = new Set(Object.values(notesByUnit).flatMap(n => n ? n.core.sections.map(s => s.id) : []));
@@ -168,8 +179,16 @@ function build(opt) {
     const n = notesByUnit[u.id]; if (!n || !u.items.length || (opt.unit && opt.unit !== u.id)) continue;
     for (const s of n.core.sections) if (!allItems.some(it => it.sec === s.id)) note(rel(path.join(u.dir, 'notes.core.html')), `section ${s.id} has no items yet`);
   }
-  for (const it of allItems) for (const k of it.img ? [it.img] : []) if (!figures[k]) fail(it.id, `img "${k}" is not a figure in src/boards/figures`);
-  for (const c of allCases) for (const k of c.stim || []) if (!figures[k]) fail(c.id, `stim "${k}" is not a figure in src/boards/figures`);
+  for (const it of allItems) for (const k of it.img ? [it.img] : []) if (!isFig(k)) fail(it.id, `img "${k}" is neither a figure in src/boards/figures nor an image in src/boards/images`);
+  for (const c of allCases) for (const k of c.stim || []) if (!isFig(k)) fail(c.id, `stim "${k}" is neither a figure in src/boards/figures nor an image in src/boards/images`);
+  // an image's label, alt text and credit must not name an item's key (a screen reader reads them before the choices)
+  const keyText = it => (it.choices || [])[it.answer];
+  const byIdAll = new Map(allItems.map(it => [it.id, it]));
+  for (const it of allItems) if (images[it.img]) for (const k of img.leaks(images[it.img], [keyText(it)].filter(Boolean))) fail(it.id, `image ${it.img}'s label, alt or credit names the key ("${k}")`);
+  for (const c of allCases) for (const s of c.stim || []) if (images[s]) {
+    const keys = (c.items || []).map(id => byIdAll.get(id)).filter(Boolean).map(keyText).filter(Boolean);
+    for (const k of img.leaks(images[s], keys)) fail(c.id, `image ${s}'s label, alt or credit names a key of the case ("${k}")`);
+  }
   const lintErrors = L.findings.filter(f => f.sev === 'error'), lintWarns = L.findings.filter(f => f.sev === 'warn');
 
   // 3. publish filter: checked items and cases of taught units (all of them with --include-drafts)
@@ -237,10 +256,16 @@ function build(opt) {
   };
   for (const q of questions) (q.refs || []).forEach(cite);
   for (const u of pubUnits) if (full[u.id]) for (const r of notesByUnit[u.id].refs) cite(r);
-  // figures: the engine draws a hub's from content/figures.js, which the boards build doesn't write yet
+  // figures: the engine draws a hub's from content/figures.js (T-22), written below when a published question or case
+  // shows one. Placing figures inside the notes isn't built yet (the engine places them by FIG_PLACE anchors)
   const usedFigs = new Set([...questions.map(q => q.img).filter(Boolean), ...cases.flatMap(c => c.stim || [])]);
-  for (const u of pubUnits) if (full[u.id]) for (const k of notesByUnit[u.id].figs) usedFigs.add(k);
-  if (usedFigs.size) fail('src/boards/figures', `published items or notes use ${[...usedFigs].join(', ')}, and the boards build doesn't write content/figures.js yet`);
+  const noteFigs = new Set();
+  for (const u of pubUnits) if (full[u.id]) for (const k of notesByUnit[u.id].figs) noteFigs.add(k);
+  if (noteFigs.size) fail('src/boards/figures', `published notes use ${[...noteFigs].join(', ')}, and the boards build doesn't place figures in the notes yet (items and cases only)`);
+  if (usedFigs.size && !opt.out) {
+    const page = path.join(ROOT, 'hubs', 'boards', 'index.html');
+    if (exists(page) && /\bfigures:\s*false\b/.test(readText(page))) fail(rel(page), `published questions show figures (${[...usedFigs].join(', ')}): set figures: true in SH_HUB`);
+  }
   // the mock: every published unit's questions, up to 30 each, at the standalone pace, until T-14's exam blocks
   const blueprint = {};
   for (const l of lectures) { const n = questions.filter(q => q.lec === l.id).length; if (n) blueprint[l.id] = Math.min(n, 30); }
@@ -261,6 +286,7 @@ function build(opt) {
       blocks: { standalone: { sec: (config.MOCK || {}).standaloneSec }, cases: { sec: (config.MOCK || {}).caseSec } } },
     srcLabel: { ref: 'Board fact' },
   };
+  const figJS = usedFigs.size ? img.figuresJS(usedFigs, figures, images) : null;
   const D = {
     'core.json': core, 'questions.json': questions, 'notes.json': { full, plain },
     'study.json': { hints: [], cram: {}, review: [], sequences: [], sortSets: [] },
@@ -283,7 +309,8 @@ function build(opt) {
   outputs.set(path.join(gameOut, 'chairside.js'), content);
   outputs.set(path.join(contentDir, 'arcade.js'), banner + readText(path.join(gameSrc, 'arcade.js')).replace('@hash', hash));
   outputs.set(path.join(contentDir, 'arcade.css'), banner + readText(path.join(gameSrc, 'arcade.css')));
-  return { config, units, scope, counts, findings: L.findings, lintErrors, lintWarns, lintItems: res.items, problems, notices, outputs,
+  if (figJS) { outputs.set(path.join(contentDir, 'figures.js'), figJS); outputs.set(path.join(contentDir, 'figures.css'), img.FIGURES_CSS); }
+  return { images, usedFigs, imgDir, config, units, scope, counts, findings: L.findings, lintErrors, lintWarns, lintItems: res.items, problems, notices, outputs,
     contentDir, gameOut, D, facts, pub: { items: pubItems, cases: pubCases, units: lectures } };
 }
 
@@ -346,7 +373,7 @@ function tagBalance(html) {
   return out;
 }
 
-function validateNotes(u, { db, figures, fail, note }) {
+function validateNotes(u, { db, figures, images, fail, note }) {
   if (u.core == null && u.deep == null) return null;
   const fCore = rel(path.join(u.dir, 'notes.core.html')), fDeep = rel(path.join(u.dir, 'notes.deep.html'));
   if (u.core == null) { fail(fCore, 'missing (a unit with Deep dive notes needs Core notes)'); return null; }
@@ -375,7 +402,7 @@ function validateNotes(u, { db, figures, fail, note }) {
       else out.refs.add(r);
     }
     for (const m of html.matchAll(/data-practice="([^"]*)"/g)) out.practice.push(m[1]);
-    for (const m of html.matchAll(/data-fig="([^"]*)"/g)) { if (!figures[m[1]]) fail(file, `data-fig="${m[1]}": no such figure in src/boards/figures`); else out.figs.add(m[1]); }
+    for (const m of html.matchAll(/data-fig="([^"]*)"/g)) { if (!figures[m[1]] && !(images || {})[m[1]]) fail(file, `data-fig="${m[1]}": no such figure in src/boards/figures or image in src/boards/images`); else out.figs.add(m[1]); }
   }
   if (out.deep) {
     const a = out.core.sections.map(s => s.id).join(' '), b = out.deep.sections.map(s => s.id).join(' ');
@@ -446,7 +473,7 @@ async function main() {
   if (opt.unit) { console.log(`\n✓ unit ${opt.unit} is valid (--unit writes nothing)`); return 0; }
 
   // files in the folders this writes that it no longer builds (a game bundle dropped, a content file renamed)
-  const leftovers = () => [[r.contentDir, /\.json$/], [r.gameOut, /\.js$/]].flatMap(([d, re]) =>
+  const leftovers = () => [[r.contentDir, /(\.json|^figures\.(js|css))$/], [r.gameOut, /\.js$/]].flatMap(([d, re]) =>
     exists(d) ? fs.readdirSync(d).filter(f => re.test(f)).map(f => path.join(d, f)).filter(p => !r.outputs.has(p)) : []);
   if (opt.check) {
     const stale = [];
@@ -466,6 +493,11 @@ async function main() {
     if (cur !== content) fs.writeFileSync(p, content);
   }
   for (const p of leftovers()) { fs.unlinkSync(p); console.log(`removed ${rel(p)} (no longer built)`); }
+  // a preview folder gets the real images its questions show (the hub's own are committed in hubs/boards/img/)
+  if (opt.out) for (const k of r.usedFigs) if (r.images[k]) {
+    fs.mkdirSync(path.join(opt.out, 'img'), { recursive: true });
+    fs.copyFileSync(path.join(r.imgDir, r.images[k].file), path.join(opt.out, 'img', r.images[k].file));
+  }
   console.log(`\n✓ wrote ${[...r.outputs.keys()].map(rel).join(', ')}${opt.drafts ? '  (DRAFT PREVIEW: not the hub)' : ''}`);
   return 0;
 }

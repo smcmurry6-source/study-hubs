@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0004",
+  "file": "img-opath-0004.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Right half of a panoramic radiograph (R marker at lower left). A large, well-defined radiolucency with a thin, smooth, curved outer border occupies the posterior body, angle and ramus of the right mandible. Thin bony partitions divide it into several rounded compartments of different sizes. A lower molar sits displaced near its front edge, and the roots of the adjacent first molar look shortened.",
+  "shows": "Basal cell ameloblastoma, right posterior mandible (body, angle, ramus): multilocular radiolucency with root resorption of 46, per the article.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3638548/",
+  "figure": "Figure 3: \"OPG of the female patient showing multilocular radiolucent lesion & root resorption of 46.\"",
+  "title": "Basal Cell Ameloblastoma of Mandible: A Rare Case Report with Review",
+  "author": "Shakya H, Khare V, Pardhe N, et al.",
+  "date": "2013",
+  "license": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "changes": "Cropped about 20 px of white border from each edge; R side marker kept; not resized (556 x 456 px); converted to WebP.",
+  "credit": "Shakya H et al., CC BY 3.0",
+  "sha256": "a1ce657a62a3fc2d799cc0eafd678b4f66d241e5e4d1c497330406e0678699a2",
+  "width": 556,
+  "height": 456
+}
