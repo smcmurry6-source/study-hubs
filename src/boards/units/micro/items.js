@@ -5,6 +5,7 @@ const R2 = { on: '2026-12-18', by: 'verify', round: 2 };
 const R3 = { on: '2026-12-18', by: 'verify', round: 3 };
 const R4 = { on: '2026-12-18', by: 'verify', round: 4 };
 const R5 = { on: '2026-12-19', by: 'verify', round: 5 };
+const R6 = { on: '2026-12-19', by: 'verify', round: 6 };
 
 const items = [
   { ...BASE,
@@ -25,7 +26,7 @@ const items = [
     concept: "hidden-decay",
     sec: "micro-pathogens",
     hy: "Surface size can underestimate internal destruction.",
-    checked: R5 },
+    checked: R6 },
 
   { ...BASE,
     id: "b-micro-0161",
@@ -45,17 +46,17 @@ const items = [
     concept: "sugar-fates",
     sec: "micro-pathogens",
     hy: "Separate the building material for plaque from the acid that attacks enamel.",
-    checked: R5 },
+    checked: R6 },
 
   { ...BASE,
     id: "b-micro-0103",
     case: "c-micro-0001",
     phase: "dx",
-    stem: "After plaque removal, which materials form the initial coating that bacteria bind to on the occlusal enamel of tooth 30?",
+    stem: "After plaque removal, which materials form most of the initial coating on the occlusal enamel of tooth 30?",
     choices: ["Polysaccharides from plaque bacteria", "Proteins from gingival crevicular fluid", "Adhesins on bacterial cell surfaces", "Salivary proteins and carbohydrates"],
     answer: 3,
-    ex: "Saliva coats the clean occlusal enamel with proteins and carbohydrates that provide binding sites for bacteria. Gingival crevicular fluid also contains proteins, but it originates in the narrow space along the gumline. Saliva supplies the main coating on the chewing surface.",
-    why: ["Bacteria secrete polysaccharides as they build the plaque matrix after initial attachment.", "Crevicular fluid contains antibodies at the gumline. Saliva supplies the initial coating on the occlusal surface.", "Adhesins on bacteria recognize binding sites in the coating already on the tooth.", "Correct. Salivary proteins and carbohydrates coat clean enamel before bacteria attach."],
+    ex: "Saliva coats clean enamel with proteins and carbohydrates that provide binding sites for bacteria. Proteins from gingival crevicular fluid may contribute to the coating, but saliva is its main source on the chewing surface.",
+    why: ["Bacteria secrete polysaccharides as they build the plaque matrix after initial attachment.", "Crevicular proteins may contribute to the coating. Salivary proteins and carbohydrates account for most of it.", "Adhesins on bacteria recognize binding sites in the coating already on the tooth.", "Correct. Salivary proteins and carbohydrates coat clean enamel before bacteria attach."],
     cue: "Saliva coats the tooth first. Bacteria bind next.",
     refs: ["OBF-4", "OBF-5", "OBF-6", "OBF-7", "OMI-1"],
     cc: "CC22",
