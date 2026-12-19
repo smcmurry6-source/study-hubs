@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks which step 'the ADA suggests at the health history', so it is testing recall of a list. The American Dental Association's list of health-history questions for diabetes has several entries: type and duration, medications, hypoglycemia episodes, home glucose monitoring and typical readings, and the most recent A1C. B (asking for a home meter reading) is arguably also a step the ADA suggests. A is wrong only because of the word 'only'. As worded, the item doesn't single out D; it relies on the reader assuming the stem means 'to judge his level of control'. The cited fact quotes only the A1C question and doesn't show that the other options are absent from the list.",
+        "suggestion": "Make the stem ask about control directly, for example: 'Which information from the health history best indicates how well his diabetes has been controlled over the past few months?' D is then the one best answer. Keep the ADA citation in the explanation."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'ADA' could mean the American Dental Association, whose Oral Health Topics page is the source, or the American Diabetes Association. The key is the same either way, but the stem should say which.",
+        "suggestion": "Spell it out: 'the American Dental Association'. Or drop the attribution from the stem as suggested above."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box line 'Brought no lab results; says his diabetes is \"under control\"' points straight at asking for a lab value. A is the only option with an absolute word ('only'), which marks it as a distractor. The periodontal findings play no part in the reasoning.",
+        "suggestion": "Reword the history line to something neutral, such as 'Reports his diabetes is well controlled; no recent records available'. Rewrite A without 'only', for example 'Ask how long he has had diabetes and which medicines he takes', once the stem asks about control."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'at the health history' is awkward phrasing.",
+        "suggestion": "Use 'when taking his health history'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK5 (host defense) fits poorly. Assessing a systemic disease's risk to dental care fits FK6 (general and disease-specific pathology to assess patient risk) better. Phase 'prev' is also questionable: taking a health history is assessment or diagnosis. As written, the item is plain recall, which is closer to cognitive level 1 than 2.",
+        "suggestion": "Retag as FK6, phase assessment/diagnosis. Keep cognitive level 2 only if the stem is reframed so that the student has to reason about which value shows long-term control."
+      }
+    ]
+  }
+]

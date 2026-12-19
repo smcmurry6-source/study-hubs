@@ -540,7 +540,21 @@ S["mock-perfect"] = () => {
   return parts;
 };
 
-const KEYS = ["answers-100", "answers-1000", "days-7", "days-30", "run-25", "run-100", "mock90", "arcade-25", "golden", "fairy", "fairy-5", "boss",
+/* Chairside's lit clinic and a week marked on the calendar. */
+S["cs-shift"] = () => [
+  F("M10 26H54V55H10Z", "#548B93", {shade:"M43 26H54V55H43Z",sh:"#35626F"}),
+  F("M5 26L32 7L59 26Z", C.gold, {hi:"M15 23L32 11"}),
+  F("M24 55V35H40V55Z", C.paper, {inner:line("M32 36V54",1.8)}),
+  F("M13 33H20V45H13ZM44 33H51V45H44Z", C.gold, {w:1.6}),
+  L("M6 55H58",3)
+];
+S["cs-week"] = () => [
+  F("M9 13H55V54H9Z", C.paper, {shade:"M9 48H55V54H9Z",sh:C.paperShade}),
+  F("M9 13H55V25H9Z", "#548B93"),
+  L("M19 8V18M45 8V18",4),
+  F("M18 37L23 32L30 39L42 27L47 32L30 49Z", C.gold)
+];
+const KEYS = ["cs-shift", "cs-week", "answers-100", "answers-1000", "days-7", "days-30", "run-25", "run-100", "mock90", "arcade-25", "golden", "fairy", "fairy-5", "boss",
   "owl", "konami", "floss", "prof", "rootcanal", "mirror", "fullarch", "flosschain", "cavity", "holiday", "pet-perfect", "pet-revive", "seen-all", "mock-perfect"];
 export const TROPHIES = {};
 const PARTS = {};

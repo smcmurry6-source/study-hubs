@@ -1,0 +1,13 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[{"check":"giveaway","severity":"low","detail":"C is the only option without the repeated suffix 'space maintainer'. The stem already identifies the appliance class.","suggestion":"Use the short names crown and loop, Hawley-type appliance, lower lingual holding arch, and band and loop."}]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"fix","issues":[{"check":"giveaway","severity":"high","detail":"C is the unique intersection of the method repeated in A, B and C and the interval repeated in C and D. A student can pick the most frequent value on both dimensions without knowing the AAPD recommendation.","suggestion":"Cross two plausible intervals, such as three and six months, with two methods, clinical examination alone and clinical examination with a radiograph. Update the corresponding why lines."}]},
+  {"id":"R07","verdict":"pass","issues":[]},
+  {"id":"R08","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"The stem asks for an 'existing' record, but the case does not say what records are available.","suggestion":"Delete 'existing' so the question asks which type of record best serves the stated purpose."}]},
+  {"id":"R09","verdict":"fix","issues":[{"check":"ambiguity","severity":"medium","detail":"B says 'Defer both' without identifying either assessment in the stem. Students have to infer the referents from other options. D alone spells out what the dentist would palpate for.","suggestion":"Ask when to palpate for unerupted teeth and when to assess arch length. Use parallel timing choices for both assessments, with the same later stage across the options."}]},
+  {"id":"R10","verdict":"pass","issues":[{"check":"giveaway","severity":"low","detail":"The finding 'the lower midline shifts right' repeats the diagnostic term in C alone.","suggestion":"Describe the observation as 'At full closure, the lower midline lies to the right of the upper midline' so the student supplies the interpretation."}]},
+  {"id":"R11","verdict":"pass","issues":[]}
+]

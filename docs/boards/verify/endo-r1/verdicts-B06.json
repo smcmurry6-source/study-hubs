@@ -1,0 +1,212 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Option A makes a factual claim about longevity (an implant lasts longer than a root canal and crown), but its why line only answers with the guideline's ranking ('it does not rank an implant above it'). A student who believes implants outlast root canal treatment is never told that the claim itself is unsupported.",
+        "suggestion": "Either reword A to match what the source refutes ('Extraction and an implant are preferable to root canal treatment for this tooth') or add to A's why line that a restored root canal treated tooth and an implant have comparable survival, so the claim is not a reason to extract."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint is a treatment demand, not a symptom, and its duration '(1 week)' does not fit it; the box never says what brought her in (the tooth is tender to percussion).",
+        "suggestion": "Add a symptom with the duration, e.g. \"It hurts when I bite on my lower left molar. Just pull it and give me an implant; root canals never last.\" (1 week)."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The only guideline cited is the European ESE S3; the INBDE is a US exam, and the AAE holds the same position.",
+        "suggestion": "Add an AAE record (e.g., its position on saving the natural tooth versus implants) so the key does not rest on a European guideline alone."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The verbatim quotes support replantation, the 60-minute line and not replanting primary teeth, but not holding the tooth by the crown or rinsing a dirty tooth in milk, saline or saliva (options A and D), which appear only in the record's claim.",
+        "suggestion": "Add the IADT first-aid quotes for 'pick it up by the crown' and the rinsing instruction to EN-119."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Dry' is a well-known red flag, so the exception is easy to spot; difficulty 1 is accurate.",
+        "suggestion": "Optional: make the exception more tempting, e.g. 'Scrub the root clean before replanting it' or 'Store it in tap water if milk is not at hand'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Matching glossary definitions is recall, not application; cognitive level 2 overstates it.",
+        "suggestion": "Tag cognitive level 1."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The false statement (D) is the only one with an absolute word ('entire'), a cue in an EXCEPT item.",
+        "suggestion": "Reword D without 'entire', e.g. 'Pulpotomy: removal of the coronal and radicular pulp'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option A (mechanical or traumatic exposure only) is the glossary's wording but not current practice (the AAE's 2021 VPT statement accepts direct capping of carious exposures). The item is honest that it tests the glossary wording, but a student may learn that carious exposures cannot be capped.",
+        "suggestion": "Add a sentence to the explanation that current vital pulp therapy guidance also caps carious exposures; the glossary wording is narrower."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "The distractors are weak. A ('needs no evaluation until the sinus disease clears') and C ('a dental source would show up as disease in both sinuses') are implausible to anyone, and D falls as soon as the reader sees that only one sinus is diseased beside a necrotic tooth. A student who knows nothing about odontogenic sinusitis still picks B from the box.",
+        "suggestion": "Replace them with tempting conclusions, e.g. 'Tooth 14 is unlikely to be the source because it is painless and not tender to percussion', 'The radiolucency is likely the opacified sinus superimposed on the apex, not a periapical lesion', 'Sinus surgery should come first; the tooth is treated only if the sinusitis persists afterward'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only hedged option ('likely'); A, C and D are absolute or causal claims.",
+        "suggestion": "Hedge the new distractors the same way ('is unlikely to be', 'is probably')."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The ADA 2019 recommendation (AB-1) is for immunocompetent adults, and R09 in this same batch keys an antibiotic for an immunosuppressed patient. With no patient described, a student could argue B is appropriate for some patients.",
+        "suggestion": "Write 'in a healthy adult' into the stem: 'For the emergency care of symptomatic irreversible pulpitis in a restorable tooth in a healthy adult, which is NOT appropriate?'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Which option can be offered?' is weak: retreatment or apical surgery can technically be offered, they just will not succeed. The stem's 'sound option' carries the meaning, but the question line should too.",
+        "suggestion": "Ask 'Which treatment can keep the tooth with a reasonable prognosis?'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option C says 'Removal of the fractured mesial root (hemisection)'; a hemisection removes the root with its half of the crown, while removing the root alone is root amputation.",
+        "suggestion": "Word it 'Hemisection, removing the mesial root and its half of the crown'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line only says the guideline does not name conventional obturation; it does not teach why: a wide-open apex has no apical stop to condense gutta-percha against, so the filling is extruded or does not seal.",
+        "suggestion": "A: 'A wide-open apex gives no apical stop, so gutta-percha cannot be condensed to it; the guideline names an apical plug or revitalization instead.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line limits spontaneous revascularization to a replanted tooth, but the IADT also expects it after luxation of open-apex teeth; this tooth was not avulsed, so the rationale should rest on the infection, not on replantation.",
+        "suggestion": "C: 'Waiting is for an injured open-apex tooth with no sign of infection; tooth 8 already has necrosis and a sinus tract.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only option naming a specific material, which makes it the most specific choice.",
+        "suggestion": "Make one distractor equally specific, e.g. 'Calcium hydroxide pulpotomy to keep the root growing (apexogenesis)', which is wrong once the pulp is necrotic."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation says a full pulpotomy is 'the option the guideline keeps for spontaneous pain alongside root canal treatment', which contradicts its first sentence and EN-100: for no pain or non-spontaneous pain the guideline lists direct capping OR partial/full pulpotomy. A student is taught that a full pulpotomy is not an option for this tooth, which is wrong. D's why line is correct (least conservative), so the explanation and the why lines disagree.",
+        "suggestion": "Rewrite: 'A full pulpotomy may also be considered here (and is the guideline's vital option when pain is spontaneous), but it removes the most pulp.' Name the real trap instead: indirect pulp capping, the most conservative treatment overall, which is no longer possible once the pulp is exposed."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Cold produces discomfort that lingers a little' reads as symptomatic irreversible pulpitis in AAE terms, which US-trained students will map to root canal treatment. The ESE category (non-spontaneous pain) is what the key needs, and 'no spontaneous pain' covers it, but the mixed signal invites argument.",
+        "suggestion": "Say 'cold produces brief discomfort that fades within seconds of removal' or name the ESE category in the stem ('pulpitis with non-spontaneous pain')."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The scenario models complete caries removal in a deep lesion until exposure. The ESE S3 itself recommends selective or stepwise removal for deep caries in teeth without spontaneous pain, to avoid the exposure in the first place.",
+        "suggestion": "Add one line to the explanation: under the same guideline, selective caries removal would have aimed to avoid this exposure; once it has happened, direct capping is the most conservative choice."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Once A is excluded, the answer follows from the ordering cap < partial < full pulpotomy; cognitive level 3 and difficulty 3 overstate it. The memory cue lists all three options and does not help pick the most conservative one.",
+        "suggestion": "Tag cognitive level 2, difficulty 2; cue: 'Exposed but controllable bleeding, no spontaneous pain: cap first, cut pulp only if needed.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The cited AAE text says immunocompromised patients 'should be medicated prophylactically', while the key and explanation use it for an adjunctive antibiotic alongside drainage of an established abscess. The clinical answer is sound, but 'prophylactically' and 'today, with drainage' are not the same thing, and the explanation blurs them.",
+        "suggestion": "In the explanation, say the AAE treats immunocompromised patients as an exception to 'no antibiotic for a localized abscess', so an adjunctive antibiotic is given with drainage; avoid calling it prophylaxis."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "There is no safety note for a transplant patient on tacrolimus: macrolides (clarithromycin, erythromycin) and metronidazole raise tacrolimus levels, and the transplant team is usually told. The item keys no drug, so it is not unsafe, but it is a missed teaching point that also explains why B's 'consult the physician' is tempting.",
+        "suggestion": "Add to the explanation: drain today and tell her transplant team; check interactions with tacrolimus before choosing the antibiotic (avoid macrolides)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the only option that states a patient-specific reason ('because she is immunosuppressed').",
+        "suggestion": "Give D a matching patient-specific reason, e.g. 'with no antibiotic, since she has no fever or swelling beyond the gingiva'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The exception (treating a tooth that tests normally because the patient points to it) is obvious to anyone; difficulty 2 overstates it.",
+        "suggestion": "Tag difficulty 1, or make the exception tempting: 'Starting root canal treatment on tooth 3 because anesthetizing it stopped the pain' (EN-49 says local anesthetic can falsely suggest a dental cause)."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B's why line says pain can be referred from a tooth in the opposing arch; EN-48 supports referral from 'another tooth or an orofacial structure' but not the opposing arch specifically.",
+        "suggestion": "Add a source for referral between arches on the same side, or soften the why line to 'from another tooth, including teeth in the other arch on that side, which are tested too'."
+      }
+    ]
+  }
+]

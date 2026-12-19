@@ -1747,6 +1747,12 @@
     loadCss(WIDGET + "games.css"); loadCss(BASE + "arcade.css");
     return Promise.all([needQuestions(), needVariants(), needNotes(), needStudy(), loadScript(WIDGET + "games.js"), loadScript(BASE + "arcade.js")]).then(function(){
       if (!ARC && window.SH_ARCADE) ARC = window.SH_ARCADE({ esc: esc, state: STATE, save: saveState, toast: toast, questions: QS, lectures: LECS, lectureById: LBY, shuffled: shuffled,
+        studyDays: studyDayList, stats: function(){ return planStats; },
+        readiness: function(id){
+          var items = QBL[id] || [];
+          return window.shPlan.readiness(id, { items: items, history: planHistory(items), stats: planStats, day: day(0) });
+        },
+        card: HX.card, cases: CORE.cases, parts: HX.qParts, day: day, whenWidget: whenWidget, loadScript: loadScript,
         record: HX.recordAnswer, worded: worded, lecLabel: lecLabel, lc: lc, sortSets: STUDY.sortSets || [], readings: NOTES.full, review: STUDY.review || [], figures: needFigures });
       /* Perio's arcade names them start / stop (Occlusion's and Heme & Endo's: startGame / stopAll) */
       var A0 = ARC && ARC.arcade;
@@ -1773,10 +1779,16 @@
       var art = function(g){ return GA[g.id] ? '<span class="game-pic">' + img(GA[g.id].body, "", "", AH.gamesViewBox) + "</span>" : '<span class="game-art" aria-hidden="true">' + icon(g.icon || "arcade", 30) + "</span>"; };
       var tile = function(g, k){ return '<li class="game c' + (k % 4) + (g.id === first ? " is-first" : "") + (GA[g.id] ? " has-pic" : "") + '">' + art(g) + '<div><h2>' + esc(g.name) + "</h2><p>" + esc(g.desc) + '</p><p class="note num">Your best: ' + fmt(best[g.id] || 0) + " · played " + pl(plays[g.id] || 0, "time") + '</p></div><button class="btn' + (g.id === first ? " btn-primary" : "") + '" type="button" data-game="' + esc(g.id) + '">' + icon("play", 18) + "Play</button></li>"; };
       body.innerHTML = '<div class="arcade-lobby"><ul class="ar-grid">' + games.map(tile).join("") + "</ul>" +
-        '<p class="note">' + esc(X.how || "") + "</p>" + arcadeEarnHTML() + "</div>" +
+        '<p class="note">' + esc(X.how || "") + "</p>" + (X.privateScores ? "" : arcadeEarnHTML()) + "</div>" +
         '<div id="panel-arcade" class="arcade-stage" hidden></div>';
       var stage = $("#panel-arcade", body), lobby = $(".arcade-lobby", body);
-      function back(){ try { ARC.arcade.stopAll(); } catch (e) {} stage.hidden = true; stage.innerHTML = ""; lobby.hidden = false; }
+      function back(){ try { ARC.arcade.stopAll(); } catch (e) {} stage.hidden = true; stage.innerHTML = ""; lobby.hidden = false;
+        // The game may have updated its local record while the lobby was hidden.
+        $$(".game", lobby).forEach(function(row){
+          var id = $("[data-game]", row).getAttribute("data-game");
+          $(".num", row).textContent = "Your best: " + fmt(best[id] || 0) + " · played " + pl(plays[id] || 0, "time");
+        });
+      }
       $$("[data-game]", body).forEach(function(b){ b.addEventListener("click", function(){ lobby.hidden = true; stage.hidden = false; track("arcade:open=" + b.getAttribute("data-game")); ARC.arcade.startGame(b.getAttribute("data-game")); stage.scrollIntoView({ block: "start" }); }); });
       /* the games' own Back buttons go to this lobby, not the live hub's */
       stage.addEventListener("click", function(e){ if (e.target.closest("[data-back]")) { e.stopPropagation(); e.preventDefault(); back(); } }, true);

@@ -1,0 +1,1228 @@
+{
+ "unit": "endo",
+ "items_total": 72,
+ "case_items": 36,
+ "note": "Planned by T-21 part A (2026-12-08). A concept's siblings count all its items, case uses included; its cog is for its standalone items, a case row's cog for that item. neg: how many of a concept's standalone items are EXCEPT, NOT or LEAST; a case row's fmt marks a negative case item.",
+ "sections": [
+  {
+   "sec": "endo-biology",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK1",
+    "FK7"
+   ],
+   "cc": [
+    "CC20",
+    "CC18"
+   ]
+  },
+  {
+   "sec": "endo-tests",
+   "standalone": 4,
+   "in_cases": 2,
+   "fk": [
+    "FK1"
+   ],
+   "cc": [
+    "CC20",
+    "CC6"
+   ]
+  },
+  {
+   "sec": "endo-pulpal-dx",
+   "standalone": 3,
+   "in_cases": 4,
+   "fk": [
+    "FK6"
+   ],
+   "cc": [
+    "CC20"
+   ]
+  },
+  {
+   "sec": "endo-apical-dx",
+   "standalone": 2,
+   "in_cases": 4,
+   "fk": [
+    "FK6",
+    "FK7"
+   ],
+   "cc": [
+    "CC20",
+    "CC6"
+   ]
+  },
+  {
+   "sec": "endo-cracks",
+   "standalone": 1,
+   "in_cases": 3,
+   "fk": [
+    "FK6"
+   ],
+   "cc": [
+    "CC20"
+   ]
+  },
+  {
+   "sec": "endo-nonodontogenic",
+   "standalone": 2,
+   "in_cases": 3,
+   "fk": [
+    "FK1",
+    "FK6"
+   ],
+   "cc": [
+    "CC20"
+   ]
+  },
+  {
+   "sec": "endo-planning",
+   "standalone": 4,
+   "in_cases": 4,
+   "fk": [
+    "FK6"
+   ],
+   "cc": [
+    "CC28"
+   ]
+  },
+  {
+   "sec": "endo-emergency",
+   "standalone": 3,
+   "in_cases": 11,
+   "fk": [
+    "FK7",
+    "FK6"
+   ],
+   "cc": [
+    "CC17",
+    "CC18"
+   ]
+  },
+  {
+   "sec": "endo-access",
+   "standalone": 6,
+   "in_cases": 1,
+   "fk": [
+    "FK1",
+    "FK7"
+   ],
+   "cc": [
+    "CC28"
+   ]
+  },
+  {
+   "sec": "endo-errors",
+   "standalone": 3,
+   "in_cases": 0,
+   "fk": [
+    "FK1"
+   ],
+   "cc": [
+    "CC28"
+   ]
+  },
+  {
+   "sec": "endo-outcomes",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK6"
+   ],
+   "cc": [
+    "CC28"
+   ]
+  },
+  {
+   "sec": "endo-restoration",
+   "standalone": 2,
+   "in_cases": 2,
+   "fk": [
+    "FK1"
+   ],
+   "cc": [
+    "CC28"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept": "canal-infection-and-source-control",
+   "sec": "endo-biology",
+   "refs": [
+    "EN-94",
+    "EN-20"
+   ],
+   "hy": "Explains why drainage and disinfection, not antibiotics, treat endodontic infection.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "sensibility-versus-vitality",
+   "sec": "endo-biology",
+   "refs": [
+    "EN-18",
+    "EN-19",
+    "EN-26"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "resorption-internal-external",
+   "sec": "endo-biology",
+   "refs": [
+    "EN-79",
+    "EN-80",
+    "EN-81"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "cold-and-ept-interpretation",
+   "sec": "endo-tests",
+   "refs": [
+    "EN-13",
+    "EN-24",
+    "EN-25",
+    "EN-96"
+   ],
+   "hy": "Cold duration sorts the pulpal diagnoses; EPT cannot grade inflammation.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "neg": 1
+  },
+  {
+   "concept": "test-sequence-and-controls",
+   "sec": "endo-tests",
+   "refs": [
+    "EN-22",
+    "EN-23",
+    "EN-17"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "apical-tests-and-imaging",
+   "sec": "endo-tests",
+   "refs": [
+    "EN-27",
+    "EN-29",
+    "EN-97"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "false-negative-sensibility",
+   "sec": "endo-tests",
+   "refs": [
+    "EN-26",
+    "EN-82"
+   ],
+   "hy": "A negative test after trauma or calcification is not necrosis.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "symptomatic-irreversible-pulpitis-dx",
+   "sec": "endo-pulpal-dx",
+   "refs": [
+    "EN-4",
+    "EN-13",
+    "EN-32"
+   ],
+   "hy": "The most-tested pulpal diagnosis.",
+   "siblings": 3,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "reversible-versus-asymptomatic-irreversible",
+   "sec": "endo-pulpal-dx",
+   "refs": [
+    "EN-3",
+    "EN-5",
+    "EN-31",
+    "EN-33"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "necrosis-and-treated-categories",
+   "sec": "endo-pulpal-dx",
+   "refs": [
+    "EN-6",
+    "EN-7",
+    "EN-34",
+    "EN-35",
+    "EN-36"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "diagnosis-pair-pulpal-apical",
+   "sec": "endo-pulpal-dx",
+   "refs": [
+    "EN-1",
+    "EN-15",
+    "EN-14"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "neg": 1
+  },
+  {
+   "concept": "symptomatic-apical-periodontitis-dx",
+   "sec": "endo-apical-dx",
+   "refs": [
+    "EN-9",
+    "EN-14",
+    "EN-21",
+    "EN-38"
+   ],
+   "hy": "Percussion pain names the apical diagnosis, not the pulpal one.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "abscess-acute-versus-chronic",
+   "sec": "endo-apical-dx",
+   "refs": [
+    "EN-11",
+    "EN-40",
+    "EN-41"
+   ],
+   "hy": "Pace, swelling and a sinus tract separate the two abscesses.",
+   "siblings": 3,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "asymptomatic-ap-and-condensing-osteitis",
+   "sec": "endo-apical-dx",
+   "refs": [
+    "EN-10",
+    "EN-12",
+    "EN-39",
+    "EN-42"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "cracked-tooth-diagnosis",
+   "sec": "endo-cracks",
+   "refs": [
+    "EN-43",
+    "EN-44",
+    "EN-28"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "split-tooth-and-vrf-prognosis",
+   "sec": "endo-cracks",
+   "refs": [
+    "EN-45",
+    "EN-46",
+    "EN-47"
+   ],
+   "hy": "An isolated deep narrow pocket points to a split tooth or VRF.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "trigeminal-neuralgia-mimic",
+   "sec": "endo-nonodontogenic",
+   "refs": [
+    "EN-49",
+    "EN-48"
+   ],
+   "hy": "Anesthetic relief does not prove a dental cause.",
+   "siblings": 3,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "referred-pain-and-sinusitis",
+   "sec": "endo-nonodontogenic",
+   "refs": [
+    "EN-48",
+    "EN-50",
+    "EN-51"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "neg": 1
+  },
+  {
+   "concept": "keep-restorable-tooth",
+   "sec": "endo-planning",
+   "refs": [
+    "EN-98",
+    "EN-91"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "vpt-choice-by-symptoms",
+   "sec": "endo-planning",
+   "refs": [
+    "EN-100",
+    "EN-58",
+    "EN-52",
+    "EN-55"
+   ],
+   "hy": "Spontaneous pain: full pulpotomy or RCT, not only pulpectomy.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "pulpotomy-hemostasis",
+   "sec": "endo-planning",
+   "refs": [
+    "EN-101",
+    "EN-56"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "vpt-terms-and-material",
+   "sec": "endo-planning",
+   "refs": [
+    "EN-53",
+    "EN-54",
+    "EN-57"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx",
+   "neg": 1
+  },
+  {
+   "concept": "necrotic-immature-tooth",
+   "sec": "endo-planning",
+   "refs": [
+    "EN-102",
+    "EN-84"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "retreatment-or-apical-surgery",
+   "sec": "endo-planning",
+   "refs": [
+    "EN-113",
+    "EN-91",
+    "EN-87"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "no-antibiotics-for-pulpitis",
+   "sec": "endo-emergency",
+   "refs": [
+    "EN-60",
+    "EN-99",
+    "AB-1",
+    "AB-2"
+   ],
+   "hy": "Antibiotics do not relieve pulpitis or symptomatic apical periodontitis.",
+   "siblings": 3,
+   "cog": 2,
+   "phase": "tx",
+   "neg": 1
+  },
+  {
+   "concept": "abscess-drainage-first",
+   "sec": "endo-emergency",
+   "refs": [
+    "EN-59",
+    "AB-3",
+    "AB-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "adjunct-antibiotic-systemic-signs",
+   "sec": "endo-emergency",
+   "refs": [
+    "EN-61",
+    "AB-4",
+    "AB-3",
+    "EN-63"
+   ],
+   "hy": "Fever, malaise or spread changes the antibiotic decision.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "deep-space-spread-signs",
+   "sec": "endo-emergency",
+   "refs": [
+    "EN-62",
+    "AB-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "penicillin-allergy-alternatives",
+   "sec": "endo-emergency",
+   "refs": [
+    "AB-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "dental-pain-analgesic",
+   "sec": "endo-emergency",
+   "refs": [
+    "RX-1",
+    "RX-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "avulsion-first-aid-and-dry-time",
+   "sec": "endo-emergency",
+   "refs": [
+    "EN-119"
+   ],
+   "hy": "Replant at once; 60 minutes dry marks nonviable PDL cells.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx",
+   "neg": 1
+  },
+  {
+   "concept": "avulsion-splint-and-rct-timing",
+   "sec": "endo-emergency",
+   "refs": [
+    "EN-120",
+    "EN-83",
+    "EN-84"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "trauma-necrosis-signs",
+   "sec": "endo-emergency",
+   "refs": [
+    "EN-118",
+    "EN-82",
+    "EN-117"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "fu"
+  },
+  {
+   "concept": "canal-anatomy-by-tooth",
+   "sec": "endo-access",
+   "refs": [
+    "EN-65",
+    "EN-66",
+    "EN-67",
+    "EN-68",
+    "EN-71"
+   ],
+   "hy": "MB2 in the maxillary first molar.",
+   "siblings": 3,
+   "cog": 1,
+   "phase": "tx",
+   "neg": 1
+  },
+  {
+   "concept": "working-length-and-apex-locator",
+   "sec": "endo-access",
+   "refs": [
+    "EN-72",
+    "EN-73"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "irrigant-roles",
+   "sec": "endo-access",
+   "refs": [
+    "EN-74",
+    "EN-75",
+    "EN-76",
+    "EN-106"
+   ],
+   "hy": "Each irrigant has one job the others cannot do.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx",
+   "neg": 1
+  },
+  {
+   "concept": "hypochlorite-extrusion-prevention",
+   "sec": "endo-access",
+   "refs": [
+    "EN-77"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "procedural-errors-and-outcome",
+   "sec": "endo-errors",
+   "refs": [
+    "EN-107",
+    "EN-108"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 3,
+   "phase": "fu",
+   "neg": 1
+  },
+  {
+   "concept": "uncorrectable-error-referral",
+   "sec": "endo-errors",
+   "refs": [
+    "EN-87",
+    "EN-88"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "outcome-measures-and-rates",
+   "sec": "endo-outcomes",
+   "refs": [
+    "EN-109",
+    "EN-110"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "fu",
+   "neg": 1
+  },
+  {
+   "concept": "prognostic-factors",
+   "sec": "endo-outcomes",
+   "refs": [
+    "EN-111",
+    "EN-95"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 3,
+   "phase": "fu"
+  },
+  {
+   "concept": "follow-up-schedule",
+   "sec": "endo-outcomes",
+   "refs": [
+    "EN-112",
+    "EN-90"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "fu"
+  },
+  {
+   "concept": "coronal-seal-and-timing",
+   "sec": "endo-restoration",
+   "refs": [
+    "EN-114",
+    "EN-92"
+   ],
+   "hy": "Coronal seal matters as much as the root filling.",
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "cuspal-coverage-decision",
+   "sec": "endo-restoration",
+   "refs": [
+    "EN-115"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "posts-do-not-reinforce",
+   "sec": "endo-restoration",
+   "refs": [
+    "EN-116"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "tx",
+   "neg": 1
+  }
+ ],
+ "cases": [
+  {
+   "id": "c-endo-0001",
+   "units": [
+    "endo"
+   ],
+   "box": {
+    "patient": "Male, 34 years old",
+    "cc": "\"My lower back tooth keeps me up at night.\" (3 days)",
+    "hx": [
+     "No medical conditions; takes no medications; no allergies",
+     "Large occlusal restoration on tooth 30 placed 2 years ago"
+    ],
+    "findings": [
+     "Tooth 30: cold produces sharp pain that persists well after the stimulus is removed; adjacent and contralateral teeth: brief response that fades",
+     "Tooth 30: tender to percussion; palpation normal; probing depths 2-3 mm",
+     "Periapical radiograph: deep restoration close to the pulp; slightly widened apical PDL space",
+     "No swelling; afebrile"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "symptomatic-irreversible-pulpitis-dx",
+     "refs": [
+      "EN-4",
+      "EN-13",
+      "EN-32"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "dx",
+     "concept": "symptomatic-apical-periodontitis-dx",
+     "refs": [
+      "EN-9",
+      "EN-14",
+      "EN-38"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "dx",
+     "concept": "cold-and-ept-interpretation",
+     "refs": [
+      "EN-25",
+      "EN-13"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "tx",
+     "concept": "no-antibiotics-for-pulpitis",
+     "refs": [
+      "AB-1",
+      "EN-60",
+      "EN-99"
+     ],
+     "cog": 3
+    },
+    {
+     "phase": "tx",
+     "concept": "dental-pain-analgesic",
+     "refs": [
+      "RX-1",
+      "RX-2"
+     ],
+     "cog": 2
+    }
+   ]
+  },
+  {
+   "id": "c-endo-0002",
+   "units": [
+    "endo"
+   ],
+   "box": {
+    "patient": "Female, 46 years old",
+    "cc": "\"My gum is swollen above my front tooth.\" (2 days)",
+    "hx": [
+     "Hypertension controlled with lisinopril; no allergies",
+     "Tooth 8 was hit by a ball years ago and has darkened"
+    ],
+    "findings": [
+     "Localized fluctuant swelling of the labial gingiva over tooth 8; no facial swelling",
+     "Temperature 37.0 C; no lymphadenopathy; opens normally",
+     "Tooth 8: no response to cold or EPT; very tender to percussion",
+     "Periapical radiograph: periapical radiolucency at tooth 8"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "necrosis-and-treated-categories",
+     "refs": [
+      "EN-6",
+      "EN-34"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "dx",
+     "concept": "abscess-acute-versus-chronic",
+     "refs": [
+      "EN-40",
+      "EN-11"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "tx",
+     "concept": "abscess-drainage-first",
+     "refs": [
+      "EN-59",
+      "AB-7"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "tx",
+     "concept": "no-antibiotics-for-pulpitis",
+     "refs": [
+      "AB-3",
+      "EN-60"
+     ],
+     "cog": 3,
+     "fmt": "except"
+    },
+    {
+     "phase": "dx",
+     "concept": "canal-infection-and-source-control",
+     "refs": [
+      "EN-20",
+      "EN-94"
+     ],
+     "cog": 2
+    }
+   ]
+  },
+  {
+   "id": "c-endo-0003",
+   "units": [
+    "endo"
+   ],
+   "box": {
+    "patient": "Male, 29 years old",
+    "cc": "\"My face is swollen and I feel sick.\" (2 days)",
+    "hx": [
+     "No medical conditions; reports hives after amoxicillin as a child",
+     "Has avoided a broken lower molar for months"
+    ],
+    "findings": [
+     "Temperature 38.6 C; malaise; tender submandibular lymph nodes",
+     "Firm swelling of the left lower face; maximal opening 35 mm; swallowing and breathing normal",
+     "Tooth 19: carious exposure; no response to cold; tender to percussion",
+     "Periapical radiograph: periapical radiolucency at tooth 19"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "abscess-acute-versus-chronic",
+     "refs": [
+      "EN-40",
+      "EN-61"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "tx",
+     "concept": "adjunct-antibiotic-systemic-signs",
+     "refs": [
+      "EN-61",
+      "AB-4"
+     ],
+     "cog": 3
+    },
+    {
+     "phase": "tx",
+     "concept": "penicillin-allergy-alternatives",
+     "refs": [
+      "AB-5"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "tx",
+     "concept": "deep-space-spread-signs",
+     "refs": [
+      "EN-62",
+      "AB-4"
+     ],
+     "cog": 3
+    }
+   ]
+  },
+  {
+   "id": "c-endo-0004",
+   "units": [
+    "endo"
+   ],
+   "box": {
+    "patient": "Female, 52 years old",
+    "cc": "\"It hurts when I chew on the left, and sometimes when I let go.\" (6 weeks)",
+    "hx": [
+     "No medical conditions; clenches at night",
+     "Tooth 14 has a large MOD amalgam"
+    ],
+    "findings": [
+     "Tooth 14: cold produces a brief response that fades; percussion normal",
+     "Biting on one cusp of tooth 14 at a time reproduces the pain",
+     "Probing depths 2-3 mm around tooth 14 with no isolated deep site",
+     "Periapical and bitewing radiographs: no apical change"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "cracked-tooth-diagnosis",
+     "refs": [
+      "EN-44",
+      "EN-28"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "dx",
+     "concept": "cracked-tooth-diagnosis",
+     "refs": [
+      "EN-43",
+      "EN-44"
+     ],
+     "cog": 3
+    },
+    {
+     "phase": "plan",
+     "concept": "split-tooth-and-vrf-prognosis",
+     "refs": [
+      "EN-45"
+     ],
+     "cog": 3
+    },
+    {
+     "phase": "tx",
+     "concept": "cuspal-coverage-decision",
+     "refs": [
+      "EN-115"
+     ],
+     "cog": 3
+    }
+   ]
+  },
+  {
+   "id": "c-endo-0005",
+   "units": [
+    "endo"
+   ],
+   "box": {
+    "patient": "Male, 61 years old",
+    "cc": "Routine recall; no complaints",
+    "hx": [
+     "Type 2 diabetes, controlled with metformin",
+     "Root canal treatment of tooth 3 six years ago; crown with intact margins"
+    ],
+    "findings": [
+     "Tooth 3: no response to cold or EPT; not tender to percussion or palpation; no sinus tract",
+     "Periapical radiograph: root filling in three canals; periapical radiolucency at the mesiobuccal root",
+     "CBCT: an unfilled canal in the mesiobuccal root; no root fracture seen"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "necrosis-and-treated-categories",
+     "refs": [
+      "EN-7",
+      "EN-35"
+     ],
+     "cog": 1
+    },
+    {
+     "phase": "dx",
+     "concept": "asymptomatic-ap-and-condensing-osteitis",
+     "refs": [
+      "EN-10",
+      "EN-39"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "dx",
+     "concept": "canal-anatomy-by-tooth",
+     "refs": [
+      "EN-68",
+      "EN-69"
+     ],
+     "cog": 3
+    },
+    {
+     "phase": "plan",
+     "concept": "retreatment-or-apical-surgery",
+     "refs": [
+      "EN-91",
+      "EN-113",
+      "EN-86"
+     ],
+     "cog": 3
+    },
+    {
+     "phase": "fu",
+     "concept": "prognostic-factors",
+     "refs": [
+      "EN-111",
+      "EN-95"
+     ],
+     "cog": 3
+    }
+   ]
+  },
+  {
+   "id": "c-endo-0006",
+   "units": [
+    "endo"
+   ],
+   "box": {
+    "patient": "Male, 17 years old",
+    "cc": "Knocked out a front tooth playing basketball 40 minutes ago",
+    "hx": [
+     "No medical conditions; tetanus immunization up to date",
+     "The coach found the tooth and put it in a cup of milk"
+    ],
+    "findings": [
+     "Tooth 8 is out of its socket; the socket holds a clot; no alveolar fracture felt or seen",
+     "The tooth is intact, with a fully formed root and closed apex",
+     "No other injuries; neurologically normal"
+    ]
+   },
+   "items": [
+    {
+     "phase": "tx",
+     "concept": "avulsion-first-aid-and-dry-time",
+     "refs": [
+      "EN-119"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "tx",
+     "concept": "avulsion-splint-and-rct-timing",
+     "refs": [
+      "EN-120"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "tx",
+     "concept": "avulsion-splint-and-rct-timing",
+     "refs": [
+      "EN-83",
+      "EN-84"
+     ],
+     "cog": 3
+    },
+    {
+     "phase": "dx",
+     "concept": "false-negative-sensibility",
+     "refs": [
+      "EN-82",
+      "EN-26"
+     ],
+     "cog": 3
+    },
+    {
+     "phase": "fu",
+     "concept": "trauma-necrosis-signs",
+     "refs": [
+      "EN-118"
+     ],
+     "cog": 3
+    }
+   ]
+  },
+  {
+   "id": "c-endo-0007",
+   "units": [
+    "endo"
+   ],
+   "box": {
+    "patient": "Female, 58 years old",
+    "cc": "\"Jolts of pain in my upper right teeth when I brush.\" (4 months)",
+    "hx": [
+     "Hypothyroidism treated with levothyroxine",
+     "Two restorations on the upper right were replaced last month; the pain continued"
+    ],
+    "findings": [
+     "Pain lasts a few seconds, is sharp and electric, and is set off by touching the right upper lip",
+     "Upper right teeth: normal brief cold responses; not tender to percussion or palpation; probing normal",
+     "Radiographs: no caries, no apical change"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "trigeminal-neuralgia-mimic",
+     "refs": [
+      "EN-49"
+     ],
+     "cog": 3
+    },
+    {
+     "phase": "dx",
+     "concept": "trigeminal-neuralgia-mimic",
+     "refs": [
+      "EN-49",
+      "EN-48"
+     ],
+     "cog": 3
+    },
+    {
+     "phase": "plan",
+     "concept": "trigeminal-neuralgia-mimic",
+     "refs": [
+      "EN-49",
+      "EN-48"
+     ],
+     "cog": 2
+    }
+   ]
+  },
+  {
+   "id": "c-endo-0008",
+   "units": [
+    "endo"
+   ],
+   "box": {
+    "patient": "Female, 24 years old",
+    "cc": "\"My back tooth throbs on its own.\" (2 days)",
+    "hx": [
+     "No medical conditions; no allergies",
+     "Tooth 19 has deep occlusal-distal caries"
+    ],
+    "findings": [
+     "Tooth 19: spontaneous pain; cold produces pain that lingers; not tender to percussion",
+     "Periapical radiograph: caries reaching the pulp; normal apical PDL space; mature closed apex",
+     "Mesial and distal marginal ridges both lost once caries is removed"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "symptomatic-irreversible-pulpitis-dx",
+     "refs": [
+      "EN-4",
+      "EN-32"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "tx",
+     "concept": "vpt-choice-by-symptoms",
+     "refs": [
+      "EN-100",
+      "EN-58"
+     ],
+     "cog": 3
+    },
+    {
+     "phase": "tx",
+     "concept": "pulpotomy-hemostasis",
+     "refs": [
+      "EN-101"
+     ],
+     "cog": 3
+    },
+    {
+     "phase": "tx",
+     "concept": "vpt-terms-and-material",
+     "refs": [
+      "EN-57"
+     ],
+     "cog": 2
+    },
+    {
+     "phase": "tx",
+     "concept": "coronal-seal-and-timing",
+     "refs": [
+      "EN-114",
+      "EN-115"
+     ],
+     "cog": 3
+    }
+   ]
+  }
+ ]
+}

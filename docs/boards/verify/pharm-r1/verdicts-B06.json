@@ -1,0 +1,12 @@
+[
+{"id":"R01","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"The box says the patient is at a routine recall, yet the lip is already tingling; the stem never names the diagnosis (herpes labialis) and relies on the chief complaint.","suggestion":"Optionally add 'for this cold sore' to the stem. No change needed."}]},
+{"id":"R02","verdict":"pass","issues":[]},
+{"id":"R03","verdict":"pass","issues":[{"check":"distractor","severity":"low","detail":"Option D (INR 3.5 or less) is a warfarin rule and is implausible for a patient on aspirin and clopidogrel, so it is a weak distractor.","suggestion":"Optionally replace with a more tempting option, such as 'Switch clopidogrel to warfarin for 2 weeks'."}]},
+{"id":"R04","verdict":"pass","issues":[]},
+{"id":"R05","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"Options B and C both concern glucagon, so a student can take the key by elimination (the only item not an injection or positioning).","suggestion":"Optional: no change needed."}]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"pass","issues":[{"check":"giveaway","severity":"low","detail":"Clarithromycin is the only macrolide offered, so a student who knows macrolides inhibit CYP3A4 can answer without tacrolimus-specific knowledge. The 'why' lines for A, B and D are identical in form.","suggestion":"Optional: add erythromycin or azithromycin as a distractor, or vary the why lines (for example, doxycycline: no CYP3A4 inhibition)."}]},
+{"id":"R08","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"Option A 'continuing without a change' is correct per the ADA/EHRA source, but many clinicians delay the morning dose; a student could see A as debatable.","suggestion":"Optionally write 'Continuing her apixaban as prescribed' or note that the dose timing may be adjusted only with her physician."}]},
+{"id":"R09","verdict":"pass","issues":[]},
+{"id":"R10","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"Tooth 15 is a maxillary tooth, which is an unusual cause of a cut tongue; 'fractured to the bone' is also odd wording. The finding 'Extraction cannot wait until 10 days after her course ends' hands students the delay rule.","suggestion":"Use a mandibular tooth (for example tooth 20) and 'fractured at the gumline'; optionally move the delay rule into the explanation only."}]}
+]

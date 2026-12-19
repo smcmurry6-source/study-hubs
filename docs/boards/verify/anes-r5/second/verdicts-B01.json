@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and C share the same opening text (\"Lidocaine with epinephrine 1:100,000\") and differ only in the qualifier, so a test-wise student narrows to that pair, and the cautious word \"minimum\" in C reads like the safe choice. A and D also carry their own reasons (\"so that she receives no epinephrine\", \"since tricyclics interact with lidocaine itself\"), and D's reason is plainly false, so D falls without much thought. The item still needs the TCA and levonordefrin knowledge to rule out A, so this is polish only.",
+        "suggestion": "Optionally vary the agent in B (for example, articaine with epinephrine 1:100,000 kept within the label maximum for her weight) so the key is not one of a matched pair, and make D's reason less obviously false (for example, \"since articaine is cleared faster, so the tricyclic interaction does not matter\")."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why line says 12 cartridges are \"far from the minimum a tricyclic calls for\". No minimum is ever defined, so the phrase is vague, and it reads as if a tricyclic calls for some minimum dose. The arithmetic is right: 7 mg/kg x 61 kg = 427 mg, about 12 cartridges of 34 mg, about 0.2 mg of epinephrine. The explanation's \"may not show the interaction, but it may, so the plan stays the same\" is also clumsy.",
+        "suggestion": "Reword B's why line to \"...about 0.2 mg of it, far more than the minimal dose advised with a tricyclic.\" In the explanation, write \"her low 25 mg dose may not show the interaction, but nothing rules it out, so the plan is the same.\""
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "\"Keeping the total epinephrine to a minimum\" is the source's own advice and is the right key. It leaves out the slow injection that the explanation, the C why line and the memory cue all stress, so the option teaches only half of the plan.",
+        "suggestion": "Consider \"Lidocaine with epinephrine 1:100,000, using as little epinephrine as will do and injecting slowly\" and keep the length about the same as the other options. Don't add the 0.05 mg cap: the fact record says not to key it."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item asks for the known gap in a PSA block's coverage, applied to a named tooth. It is close to straight recall, so cognitive level 2 is generous but defensible. The key, the why lines, the memory cue and LA-29/LA-30 all agree. The distractors are symmetric, with no length or wording cue, and the fractured mesiopalatal cusp is a fair lure.",
+        "suggestion": "Leave as is, or set cognitive level 1 if the bank's scale keeps level 2 for interpreting case data."
+      }
+    ]
+  }
+]

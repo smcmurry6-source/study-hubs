@@ -1,0 +1,26 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "current", "severity": "low", "detail": "The box asks students to read healing stage from bruise color (purple vs yellow-green). Forensic pediatric guidance (AAP) warns that bruise color cannot reliably date a bruise. The key still holds because the AAPD/AAP report lists 'injuries in different stages of healing', but the explanation reads as if color dates the bruises precisely.", "suggestion": "In the explanation, add that color only roughly suggests age (yellow is not seen in a fresh bruise), and that bilateral cheek bruising after a single fall is itself out of keeping with the history."},
+    {"check": "giveaway", "severity": "low", "detail": "B is the only plural option and the only finding the box words in two contrasting parts ('purple on the left, yellow-green on the right'), which points to it.", "suggestion": "Optional: describe one of the other findings in two parts too (for example, the frenum tear 'with a small hematoma')."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The stem credits 'the AAPD's guidance' but the source is the joint AAPD/AAP clinical report, which R01 names correctly. The why line for B begins 'Cat bites also tear', and 'also' refers to nothing earlier in that line.", "suggestion": "Say 'the AAPD/AAP clinical report' in the stem. In B's why line, write 'Cat bites puncture or tear flesh, leaving small deep punctures rather than opposing rows of compression bruises.'"}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Before he leaves the office' suggests a timing rule (report before discharge). The cited records explicitly do not support keying any timing, and the stem also raises the unaddressed question of whether he is safe to go home.", "suggestion": "Reword to 'What is the dentist's responsibility regarding these findings?'"}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Case-set cue: every option names 'the reporting agency', so a student who sees R04 while answering R03 learns that a report is being made. That gives away R03's key (C) over the chart-and-recheck and refer-first distractors.", "suggestion": "Make sure the engine shows R04 only after R03 is locked in. If it does not, word R04 without assuming a report, for example: 'A child protective services caseworker asks for his dental records; his mother objects...' with options built around 'the caseworker', and note that R03 must come first."},
+    {"check": "giveaway", "severity": "low", "detail": "Absolute or restrictive words appear only in the distractors ('only' in A and B, 'No disclosure' in D), while the key alone has no qualifier.", "suggestion": "Give the key a qualifier, for example: 'Disclosure to the agency authorized by law to receive child abuse reports, without her authorization'. Or drop 'only' from one distractor."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The key (B) is the longest option, and the only one that restates the general principle (procedure-specific consent).", "suggestion": "Shorten B to 'No; its blanket wording is not specific to the procedure', or lengthen one distractor."},
+    {"check": "copy", "severity": "low", "detail": "The quoted form wording 'any and all treatment deemed necessary' and the key's reasoning closely follow the AAPD Informed Consent best practice's own example.", "suggestion": "Paraphrase the form's wording, for example 'whatever treatment the dentist finds necessary in the future'."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": []},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "D is eliminated by a logistics fact in the box (mother at work), not by behavior-guidance content, so it does no work as a distractor. Its why line tests reading the box rather than AAPD guidance. The grandmother is present, so a reworded version of this option would also need a content-based reason to be wrong.", "suggestion": "Replace D with a content-based distractor, for example 'Voice control to keep her still if she becomes upset' (aversive and not indicated for a cooperative, communicating adolescent) or 'Delaying the extraction to a later desensitization series' (she needs care today). Give it a why line tied to AAPD guidance."},
+    {"check": "giveaway", "severity": "medium", "detail": "A and C are a matched pair that differ only in what the dentist does after the signal, which signals that the key is one of them. B's 'in place of any behavioral approach' is an absolute that is easy to rule out. Together these leave a common-sense choice between A and C.", "suggestion": "Break the pair: make C a different technique, for example 'Telling her the extraction will not hurt so she stays calm' (false reassurance). Remove 'any' from B ('Oral sedation as the first approach'). Then check that difficulty 2 still fits."}
+  ]}
+]

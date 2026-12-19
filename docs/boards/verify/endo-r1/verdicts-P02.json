@@ -1,0 +1,258 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Difficulty 3 is high. Once the flap shows a full-length fracture, the item is close to recall: options B, C and D all leave the fracture in place, and only A removes it.",
+        "suggestion": "Lower the difficulty to 2, or make the item harder by adding a fourth plausible option that also keeps the tooth (for example, 'Extraction and replacement with an implant-supported crown' as the item that does not meet her wish to keep the tooth)."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which option can be offered?' is a weak lead-in. Read literally, extraction could also be offered, and the stem does not say the answer must keep the tooth.",
+        "suggestion": "Reword to 'Which treatment would allow part of tooth 30 to be kept?' or 'Which treatment is most appropriate to keep tooth 30?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line and the explanation never mention what the keyed choice needs to succeed: a sound distal root (given in the box), periodontal support, and a new restoration of the distal half, since the existing crown must be sectioned or replaced.",
+        "suggestion": "Add a short clause to A's why line: 'possible here because the distal root and its support are sound; the distal half then needs its own restoration.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "D is the named tempting answer, and it makes a factual claim about longevity ('last longer'). Its why line answers with the guideline's preference ('it does not rank an implant above it') and never says the claim is false. None of the cited facts covers implant versus root-canal survival, so the misconception the item targets goes uncorrected and unsupported.",
+        "suggestion": "Either add a fact record showing that survival of a restored root-filled tooth and of a single implant is comparable, and say so in D's why line ('studies show similar survival; an implant is not the longer-lasting choice'), or reword D so the guideline rebuts it directly, e.g. 'Extraction and an implant are the preferred treatment for a tooth with a periapical lesion.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint is a treatment demand, not a complaint, and '(1 week)' does not fit it. The symptom that brought her in (tenderness) is only in the findings.",
+        "suggestion": "Use a symptom in her own words, e.g. 'My lower left back tooth hurts when I bite.' (1 week), and move her request ('She asks to have it pulled and replaced with an implant; she says root canals never last.') into the stem."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C ('Extraction alone is best, since the lesion means the tooth is lost') is an absolute, easily eliminated distractor that few students will choose.",
+        "suggestion": "Replace it with something more plausible, e.g. 'Extraction, since a tooth with a periapical lesion has a poor prognosis after root canal treatment.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C ('Seal the tooth so that antibiotics can reach the canal') is not plausible and works as a non-functioning distractor. A sharper distractor would test the 'reduce, not sterilize' point in the key.",
+        "suggestion": "Replace C with 'Sterilize the canal system so that no bacteria remain'. Its why line would be: 'Complete sterilization is not achievable; the aim is to reduce the bacterial load and prevent reinfection.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Phase 'dx' does not fit a question about what treatment is for, and cognitive level 2 is high for pure recall.",
+        "suggestion": "Set phase to 'tx' (or 'plan') and cognitive level to 1."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box says the socket holds a clot. IADT 2020 says to give local anesthesia, irrigate the socket with saline and check it before replanting. B leaves these steps out. It is still the best of the four, but the key reads as incomplete against the box.",
+        "suggestion": "Make B 'Rinse it gently with saline, hold it by the crown, irrigate the socket and replant it', or add one line to the explanation about local anesthesia and irrigating the socket."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Case-set leak: R05's stem opens with 'Tooth 8 is replanted', and R06 asks when root canal treatment should begin. If a student can look ahead or go back, those stems rule out D and A here.",
+        "suggestion": "Keep the set strictly one way (no going back), or have R05 say 'After replantation...' only once R04 has been answered."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "C ('Before replantation, with the tooth out of the mouth') cannot happen in this case: R05's stem has already said the tooth is replanted, and C's own why line admits it ('has been replanted'). It is a dead option, and it repeats R04's option A, so the item is effectively three options.",
+        "suggestion": "Replace C with a plausible timing that is wrong, e.g. 'After the splint comes off and the tooth is firm, about 6 weeks after replantation'. Its why line would be: 'Waiting past 2 weeks risks infection-related resorption; for a closed apex, start within 2 weeks.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for recalling a single guideline interval.",
+        "suggestion": "Set cognitive level to 2."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The key calls this a 'temporary loss of response', but the box never gives tooth 9's pulp test result at the emergency visit, so the student cannot tell whether anything was lost. The stem also does not name tooth 9's injury (the findings fit subluxation).",
+        "suggestion": "Add the emergency-visit result to the box (for example 'Tooth 9: responded to cold at the emergency visit', or 'did not respond'), and make the key 'A lack of response that is often temporary; retest at each follow-up'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (irreversible pulpitis in a tooth with no response and no pain) is weak and rarely chosen.",
+        "suggestion": "Consider 'Internal resorption beginning; take a CBCT', or 'Pulp canal obliteration under way; no further follow-up needed'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem asks for a 'set of findings', and the explanation teaches 'two or more signs'. Only B lists two abnormal findings; A, C and D each give one finding, or a normal one. A test-wise student picks B from its structure alone.",
+        "suggestion": "Make every option a pair. For example: A 'Slight mobility unchanged since the injury and a normal PDL space'; C 'A brief response to cold that fades quickly and normal crown color'; D 'Still no response to cold or EPT, with a normal radiograph'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "As written, difficulty 2 is high: the key stands out without the content.",
+        "suggestion": "Review the difficulty after the options are made parallel."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why line ('not what the guideline names') gives no clinical reason. Students should learn why conventional obturation fails in an open apex: there is no apical constriction to pack against, so it risks extrusion, and it leaves thin, weak walls.",
+        "suggestion": "Make B's why line: 'With a wide-open apex there is no apical stop to obturate against; filling material extrudes, and the thin walls stay weak.'"
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The stem ties the item to the ESE (European) guideline, while US board candidates learn the AAE's regenerative and apexification considerations. The key is the same under both, so nothing is wrong, but the anchor is unusual for the INBDE.",
+        "suggestion": "Optionally reword to 'Which treatment is appropriate for tooth 8?' and cite the AAE considerations alongside the ESE."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The ADA 2019 recommendation in AB-1 covers immunocompetent adults, but the stem names no patient.",
+        "suggestion": "Add 'in a healthy adult' to the stem."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Difficulty 2 is high: A is the only option that is not a pulp procedure or pain relief.",
+        "suggestion": "Set difficulty to 1."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Telling partial from full pulpotomy for spontaneous pain is specific to the ESE guideline. The US source a board candidate learns (the AAE 2021 VPT statement, cited in EN-58) says irreversible pulpitis is 'not necessarily an indication for pulpectomy' and lists 'partial or complete pulpotomy' without that split. A student taught from AAE can defend C as 'could be effective'. The stem's ESE anchor keeps D technically correct, but the item turns on European guideline trivia rather than clinical judgment.",
+        "suggestion": "Replace C with an option that no guideline supports for spontaneous pain, e.g. 'Selective caries removal and a sealed restoration without entering the pulp'. Or keep C and add to its why line that the AAE allows more conservative care, so students know the split is the ESE's."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (indirect pulp capping) is weak, because the box says the caries reaches the pulp. Note that 'reaching the pulp' on a radiograph is not the same as a clinical exposure.",
+        "suggestion": "Make it 'Clinical findings show caries reaching the pulp', or use A for a different conservative option."
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C (calcium hydroxide over the bleeding pulp) and D (resin-modified glass ionomer cap over the bleeding pulp) are the same choice with different materials, and their why lines say the same thing. A student who knows not to cap a bleeding pulp rules both out at once, and A (an antibiotic) is ruled out by the antibiotic teaching elsewhere in the bank (R10), so the item is effectively one option against B.",
+        "suggestion": "Replace D with a tempting, more modern choice: 'Place a calcium silicate cement over the bleeding pulp, since it sets in the presence of blood'. Its why line would be: 'Uncontrolled bleeding marks a pulp too inflamed to keep; the material does not change that.' Optionally replace A with 'Apply ferric sulfate to stop the bleeding, then cap', which masks rather than resolves the inflammation."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Several minutes' is vague. The explanation itself says hypochlorite soaks of 5 to 10 minutes are typical, so after 3 minutes a student could argue for another soak. Which pulpotomy was done (full, per R12) is also only implied.",
+        "suggestion": "Reword to 'If bleeding at the canal orifices continued after 10 minutes under a pellet soaked in sodium hypochlorite during the full pulpotomy...'"
+      }
+    ]
+  },
+  {
+    "id": "R14",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The why lines for B and D are circular: 'is not the material the statement describes for placement on the pulp'. They give no clinical reason, so they break the every-choice-gets-a-why standard and teach nothing. A's why line likewise gives no reason calcium hydroxide falls short.",
+        "suggestion": "B: 'Zinc oxide-eugenol irritates pulp tissue in direct contact and does not support a dentin bridge.' D: 'Resin-modified glass ionomer is cytotoxic in direct contact with the pulp (unpolymerized monomer) and is not used as a direct pulp-capping material.' A: 'Calcium hydroxide dissolves over time and leaves porous (tunnel-defect) bridges; calcium silicate cements seal better and have higher success.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'In fact the bleeding stops...' is awkward, and the item never says where the material goes after a full pulpotomy (over the radicular pulp at the canal orifices).",
+        "suggestion": "Use 'Suppose instead that bleeding stops within a few minutes. Which material should be placed over the radicular pulp at the canal orifices?' and keep the AAE 2021 anchor."
+      }
+    ]
+  },
+  {
+    "id": "R15",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The box never says how tooth 19 was restored after the full pulpotomy 14 months ago. A cuspal-coverage restoration (a crown or onlay) would be standard care then for a molar with MOD caries, and if one is in place, a bonded composite sealing the access (A) is the correct plan and B is wrong. The explanation's 'both marginal ridges lost' is also inferred from 'MOD caries' rather than stated.",
+        "suggestion": "State the current restoration in the stem, e.g. 'Tooth 19 was restored with a large MOD composite after the pulpotomy; both marginal ridges are composite. Fourteen months later...'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C combines two errors ('a post to reinforce' and 'a crown once it has healed'), so it is easy to rule out.",
+        "suggestion": "Simplify it to 'A fiber post to reinforce the tooth under a bonded composite'."
+      }
+    ]
+  }
+]

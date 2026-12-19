@@ -32,6 +32,24 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-19 (Boards branch only, general and systemic pathology)** — Added U4 as upcoming with Core
+  and Deep dive notes for seven sections and a plan for 36 questions. [Boards](vault/hubs/boards.md).
+
+- **2026-12-18 (Boards branch only, microbiology and immunology)** — Added U3 as upcoming with two levels
+  of notes and a plan for 60 questions. The public site is unchanged. [Boards](vault/hubs/boards.md).
+- **2026-12-18 (Boards branch only, physiology)** — Added 36 checked questions with explanations,
+  including three patient cases. The public site is unchanged. [Boards](vault/hubs/boards.md).
+- **2026-12-15 (Boards branch only, pediatric dentistry)** — Added U12 as upcoming with Core and Deep dive notes
+  and a plan for six cases and 36 standalone questions. The public site is unchanged. [Boards](vault/hubs/boards.md).
+- **2026-12-15 (Boards branch only, Chairside)** — The clinic now fills the viewport. Choose a shift in the
+  treatment room, see the same illustrated patient from the day sheet through Rounds and review one question
+  at a time. Practice record holds the weekly goal and unit windows. [Boards](vault/hubs/boards.md).
+- **2026-12-14 (Boards branch only, Chairside T-17)** — Half and Full shifts end with an attending’s case.
+  Added six protocols, unit windows, practice weeks, optional sound and two on-device trophies. Migration v110
+  is pending. [First audit](vault/hubs/boards.md).
+- **2026-12-14 (Boards branch only, Chairside T-16)** — Today's shift shares the drill. Quick visits give
+  immediate feedback and booked cases end in Rounds. Added same-day resume and confidence scoring. The converter
+  enables spaced review and both exam blocks. No launch or live database changes. [Boards](vault/hubs/boards.md).
 - **2026-12-14 (Boards T-14, shared engine, Codex)** — Hubs can offer timed standalone and case blocks alongside
   the usual mock. Each case stays together. The countdown continues across a reload and submits at zero.
   Updated About and Ask Timmy's help. [Boards integration](vault/tasks/2026-11-22-boards-onto-the-engine.md)

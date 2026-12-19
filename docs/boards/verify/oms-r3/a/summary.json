@@ -1,0 +1,239 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and B are mirror images (below the epithelium vs surface cells only); a test-wise student guesses that one of the opposite pair is the key without knowing brush cytology.",
+          "suggestion": "Rewrite A so it is not the exact reverse of B, e.g. 'It cannot be sent to an oral pathologist, only a general laboratory'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0123",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A and B are the same procedure (excise the whole patch) differing only in the stated reason, so a student can eliminate both together and is left choosing between the two incisional options, which then turns on an injection-technique fact rather than biopsy selection.",
+          "suggestion": "Replace B with a different wrong choice, e.g. 'Incisional: a shallow shave of the white surface at the patch's edge' (too superficial to show invasion) or 'Punch: one 3 mm core from the center of the ulcer' (necrotic center, unrepresentative)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'A wedge from the firm, ulcerated area' could be read as sampling the necrotic ulcer base; standard teaching is to sample the most suspicious viable tissue (the indurated ulcer edge, red areas), avoiding necrotic center.",
+          "suggestion": "Word C as 'a wedge from the firm edge of the ulcer, leaving the rest'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option not about the jaw and carries the recognizable 'ATLS primary survey' label; the box's neck soreness and drinking exist mainly to support it.",
+          "suggestion": "Optional: make one distractor a non-jaw step too, e.g. 'Taking a full medical and alcohol history from his friend'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The rationale leans on chin deviation toward the side of a condylar fracture (right), but no cited record states that deviation rule; MFX-5/MFX-6 cover only the ring pattern and trismus.",
+          "suggestion": "Add a fact record stating that the mandible deviates toward the fractured condyle on opening, or soften the deviation reasoning."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0120",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Keep it untreated' could suggest no follow-up; teeth in a fracture line are kept but monitored for vitality, since they can lose vitality later.",
+          "suggestion": "Add to the explanation: keep it and recheck its vitality during healing."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and B are parallel opposites ('anaerobes dominating' vs 'aerobes dominating'), cueing the pair; A is also the longest option.",
+          "suggestion": "Change B to a non-mirrored wrong choice, e.g. 'Gram-negative enteric rods such as Escherichia coli'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The stem cites SDCEP, a Scottish guideline, for a US board item, while the key says 911 (SDCEP says 999); the mismatch is explained only in the rationale.",
+          "suggestion": "Drop 'According to SDCEP guidance' from the stem (the key stands on general standard of care) or say 'UK SDCEP guidance, adapted to the US'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0137",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options A and D are both neurapraxia (conduction block / focal demyelination with axons intact); the why lines label both 'Neurapraxia'. A student who sees they are the same class can drop both, leaving a two-way choice between B and C, and the obvious 'cut through' wording of B decides it.",
+          "suggestion": "Replace D with a distinct grade, e.g. Sunderland III: 'Axons and endoneurium disrupted, perineurium and epineurium intact' (partial spontaneous recovery, often incomplete), with its own why line; keep A as the single neurapraxia option."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key alone carries the absolute 'every connective tissue layer' and the lay phrase 'Cut through', which makes it the most obviously severe option at a glance.",
+          "suggestion": "Word options in parallel by structure affected, e.g. B: 'Transected: axons, endoneurium, perineurium and epineurium all divided'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0133",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "tags",
+        "giveaway",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "medium",
+          "detail": "The item tests a UK guideline (NICE TA1, 2000) on an exam for US dentists; the INBDE frames third molar decisions on the US AAOMS position. As a scored item it teaches a non-US, 25-year-old rule set as if it were board content.",
+          "suggestion": "Either recast as an AAOMS item (e.g. which finding AAOMS treats as disease warranting surgical management) or keep the NICE contrast but tag it as enrichment/low-yield rather than core board content."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's opening sentence ('narrower than the US AAOMS position') tells the student to pick the most pathology-based option, which steers away from B, C and D without knowing the NICE list.",
+          "suggestion": "Drop the first sentence; 'Under the UK NICE guidance (2000), which finding is an indication...' is enough to name the body."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The fact record itself says not to key NICE TA1 as current without checking the NICE page; the stem dates it to 2000, which is adequate, but the explanation speaks of it in the present tense.",
+          "suggestion": "Confirm TA1 is still listed by NICE and keep the year in the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

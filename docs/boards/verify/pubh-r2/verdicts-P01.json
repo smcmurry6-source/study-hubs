@@ -1,0 +1,37 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "D is the only disadvantaged group among the options; A, B and C are all the better-off or reference-type groups, so a student who knows only the general 'decay tracks disadvantage' pattern (which the memory cue states) can pick D without knowing the report. All percentages in the why lines (22.8, 39.6, 30.9, 30.2, 39.1, 41.4) match the cited quote, and 'at least twice the poverty level' correctly equals the report's low-poverty group (200% FPL or more).", "suggestion": "Optionally replace one advantaged distractor with a disadvantaged-sounding group that was NOT higher, or rest on the pattern on purpose and lower the difficulty tag to 1."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B ('Only in children... adults gain little') carries an absolute word found only in a distractor, and B and C both state the pre-eruptive idea, so eliminating one eliminates the other.", "suggestion": "Reword B without 'Only' and make it a distinct mechanism (e.g., 'Mainly by forming a calcium fluoride coat that permanently seals the enamel')."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A (full-length ribbon) and B (no fluoride toothpaste until 6) are weak; only C competes with D. Numbers check out: 0.25 g of a 1,000 ppm paste = 0.25 mg fluoride; 0.1 g = 0.1 mg.", "suggestion": "Replace A or B with a plausible distractor such as 'A pea-sized amount, but only once he can spit reliably' or 'A smear until age 6'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Computed independently: age 4 = 3-6 years row; water 0.2 ppm = <0.3 ppm column; ADA 2010 schedule gives 0.50 mg F/day. Key C is correct; B, D and A why lines also check out, as does the memory cue (each step up in water halves or zeroes the dose). Minor gap: CDC/ADA tell the prescriber to account for all water sources, and he attends preschool 4 days a week with no water source stated for it.", "suggestion": "Add to the box: 'his preschool is in the same town and uses city water' (or similar)."},
+    {"check": "current", "severity": "low", "detail": "The explanation says the FDA October 2025 action 'does not reach a high-risk 4-year-old'; the cited record says FDA acted to restrict unapproved ingestible products, which could affect availability regardless of age.", "suggestion": "Soften to 'FDA's October 2025 action is aimed at children under 3 and older children not at high risk'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'at today's visit' partly eliminates C (a home-use rinse) on wording alone rather than age. Also, R05's explanation and memory cue ('at least twice a year') teach the exact discriminator R12 tests, if both appear in one session.", "suggestion": "Change the stem to 'which fluoride product ... support for him' and keep R05 and R12 apart in sessions, or drop the frequency from R05's cue."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "This community-program item sits under the 4-year-old's case-set patient box but uses nothing from it; students will see a patient box above an unrelated program-planning question. Content is sound: CDC 2016 Vital Signs supports targeting high-risk (free/reduced-price meal) schools, and the $11.70 per sealed tooth over 4 years matches the quote.", "suggestion": "Move R06 out of the case set as a standalone item."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "style", "severity": "medium", "detail": "R07 sits under the case-set box for a 4-year-old boy (who has an 8-year-old sister) but its stem introduces a different patient, 'A 7-year-old boy enrolled in Medicaid'. Students will not know which child is meant, and the box says nothing about Medicaid.", "suggestion": "Make R07 a standalone item outside the case set (or, if kept in the set, rewrite as 'If he were enrolled in Medicaid...' and add Medicaid enrollment to the box)."},
+    {"check": "giveaway", "severity": "low", "detail": "B's 'in place of' signals substitution, which test-wise students read as the odd one out. Content is otherwise correct: A, C and D are all statutory EPSDT elements (42 USC 1396d(r)(3), (r)(5)) and B is the medicaid.gov exception.", "suggestion": "Optional: phrase B neutrally, e.g., 'A pediatrician's oral screening counted as his dental examination'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A is B plus a disqualifying clause ('with no records shared'), so the two pair up and the test-wise student picks the unqualified one. Key B is correct per CMS's inextricably-linked policy (cardiac valve replacement example, documented coordination required).", "suggestion": "Replace A with an independent distractor, e.g., 'Tooth 30's treatment only if done in the hospital's outpatient department'."},
+    {"check": "ambiguity", "severity": "low", "detail": "The box gives no cardiac history (no murmur or valve disease) before a valve replacement appears two weeks later; valve replacement is usually scheduled by a cardiothoracic surgeon, not the cardiologist.", "suggestion": "Add 'aortic stenosis' to the history, and say 'her cardiac surgeon'."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Only the key carries the hedge 'may'; B, C and D are blanket statements about all plans.", "suggestion": "Hedge one distractor too, e.g., C: 'Plans may cover only dental care Original Medicare covers'."}
+  ]},
+  {"id": "R11", "verdict": "pass", "issues": []},
+  {"id": "R12", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B and C are easily dismissed, leaving A vs D, which differ only in frequency; D is the longer option and has 'at least'. Key D is correct (ADA 2013: varnish for elevated-risk patients, at least 2 applications a year). R05 in this batch teaches the same frequency.", "suggestion": "Replace C with a stronger distractor such as '0.05% sodium fluoride over-the-counter rinse as her only added measure', and keep R05 and R12 out of the same session."}
+  ]}
+]

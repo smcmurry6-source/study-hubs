@@ -1,0 +1,20 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[
+    {"check":"rationale","severity":"low","detail":"D and the explanation describe dextran synthesis as starting 'from glucose.' OMI-2 supports the identity of the sugar incorporated, but this shorthand can suggest that free glucose is the donor for plaque glucosyltransferase.","suggestion":"Use 'Synthesizing extracellular glucans' for D and contrast P1-mediated attachment with matrix synthesis. If naming the donor, specify transfer of glucosyl units from sucrose."}
+  ]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"fix","issues":[
+    {"check":"rationale","severity":"high","detail":"D identifies the correct sugar residue, but the stem and explanation teach a two-step route in which bacteria release free glucose and fructose and then use that glucose to make dextran. Plaque glucosyltransferase uses intact sucrose (A) as the donor, transferring its glucosyl moiety to the growing glucan and releasing fructose. A is excluded by the phrase 'product of sucrose cleavage' despite being the enzyme substrate.","suggestion":"Ask 'Which sugar unit from her drink’s sucrose becomes part of extracellular dextran?' Keep D. Explain that glucose units enter the polymer during transfer from sucrose. Revise A to distinguish the donor from the incorporated unit and cite a glucosyltransferase source for the mechanism."}
+  ]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"high","detail":"The stem asks for two substances derived from glucose and fructose. A, B and C all repeat at least one unchanged free sugar, leaving D as the only pair of transformed products. R04 in this same case already tests the glucose–dextran link, and its explanation supplies both halves of D.","suggestion":"Move this item out of R04’s case or retain just one of the two items. Give all four options two plausible products, for example by varying the order of dextran and lactic acid and including a second polymer and a nonacidic fermentation product with supporting facts."},
+    {"check":"rationale","severity":"medium","detail":"The opening 'After plaque bacteria split sucrose' and the A explanation again frame released free glucose as the intermediate for extracellular dextran synthesis. OMI-2 identifies the glucose contribution but does not establish that mechanism.","suggestion":"Ask which products of sucrose metabolism contribute to plaque structure and enamel demineralization, respectively. Describe the glucosyl portion of sucrose entering dextran and released fructose undergoing fermentation."}
+  ]},
+  {"id":"R07","verdict":"pass","issues":[]},
+  {"id":"R08","verdict":"pass","issues":[]},
+  {"id":"R09","verdict":"pass","issues":[]},
+  {"id":"R10","verdict":"pass","issues":[]},
+  {"id":"R11","verdict":"pass","issues":[]}
+]

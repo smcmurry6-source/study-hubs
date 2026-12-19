@@ -1,0 +1,2210 @@
+{
+ "unit": "ortho",
+ "note": "Orthodontics, occlusion and TMD. Read conditions before using a claim. Schema in README.md.",
+ "facts": [
+  {
+   "id": "FGR-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Facial analysis evaluates width and asymmetry, vertical development and anteroposterior (sagittal) growth and dental relationships.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Clinical examination",
+     "quote": "identify adverse transverse growth patterns including asymmetries"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Clinical examination",
+     "quote": "identify adverse vertical growth patterns"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Clinical examination",
+     "quote": "identify adverse sagittal (anteroposterior [AP]) growth patterns and dental AP occlusal disharmonies"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "facial-analysis",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "FGR-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When indicated, dental casts help assess occlusion, space needs and asymmetry. Intraoral or panoramic films can help evaluate dental age and eruption.",
+   "conditions": "Select records by clinical need.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Diagnostic records",
+     "quote": "diagnostic dental casts to"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Diagnostic records",
+     "quote": "assess the occlusal relationship"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Diagnostic records",
+     "quote": "determine arch length requirements for tooth size discrepancies"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Diagnostic records",
+     "quote": "determine location and extent of arch asymmetry"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Diagnostic records",
+     "quote": "intraoral and panoramic radiographs to"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Diagnostic records",
+     "quote": "establish dental age"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Diagnostic records",
+     "quote": "assess eruption problems"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "diagnostic-records",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "FGR-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When indicated, lateral and AP cephalograms help distinguish skeletal and dental contributions, compare maturity measures and document jaw growth over time.",
+   "conditions": "No universal imaging series or interval.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Diagnostic records",
+     "quote": "Prudent judgment is exercised to decide the appropriate records required for diagnosis of the clinical condition."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Diagnostic records",
+     "quote": "lateral and AP cephalograms to"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Diagnostic records",
+     "quote": "analyze the relative dental and skeletal components in the AP, vertical, and transverse dimensions"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Diagnostic records",
+     "quote": "establish a baseline growth record for longitudinal assessment of growth and displacement of the jaws"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 498, Diagnostic records",
+     "quote": "determine dental maturity relative to skeletal maturity and chronological age"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "cephalometric-records",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "FGR-4",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A and B identify concavities along the anterior maxillary and mandibular dentoalveolar contours respectively.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-dev-sagittal",
+     "loc": "Landmarks",
+     "quote": "A-point (A): the most concave point along the maxillary dentoalveolus between the anterior nasal spine and the crestal bone"
+    },
+    {
+     "src": "ortho-dev-sagittal",
+     "loc": "Landmarks",
+     "quote": "B-point (B): the most concave point along the mandibular dentoalveolus between the crestal bone and the pogonion"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "cephalometric-landmarks",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "FGR-5",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In untreated children followed by Yi et al., A and B moved down and forward relative to the cranial base. Sagittal movement varied when each jaw was superimposed on itself.",
+   "conditions": "Observations from Yi et al. in untreated children, not predictions for an individual or indications for imaging.",
+   "cites": [
+    {
+     "src": "ortho-dev-sagittal",
+     "loc": "Abstract",
+     "quote": "From T1 to T2, relative to the cranial base, the nasion, orbitale, A-point, and B-point moved anteriorly and inferiorly."
+    },
+    {
+     "src": "ortho-dev-sagittal",
+     "loc": "Conclusions",
+     "quote": "variable sagittal movement on a maxillary superimposition"
+    },
+    {
+     "src": "ortho-dev-sagittal",
+     "loc": "Conclusions",
+     "quote": "variable sagittal movement on a mandibular superimposition"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "displacement",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "FGR-6",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Most subjects showed forward jaw rotation, anterior condylar growth, remodeling of the lower mandibular border and a smaller gonial angle. The opposite rotation also occurred.",
+   "conditions": "Observations from Yi et al. in untreated children, not predictions for an individual or indications for imaging.",
+   "cites": [
+    {
+     "src": "ortho-dev-sagittal",
+     "loc": "Conclusions",
+     "quote": "Most subjects displayed the forward rotation of the jaws and correlated processes, such as the forward growth of the condyle, the compensatory remodeling of the inferior mandibular border, and the reduction in the gonial angle."
+    },
+    {
+     "src": "ortho-dev-sagittal",
+     "loc": "Conclusions",
+     "quote": "the individual who had backward rotation of the jaws"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "rotation",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "FGR-7",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In the transverse study by Yi et al., both jaws generally widened more posteriorly. Upper dentoalveolar width increased more than lower, yet the first molars remained coordinated.",
+   "conditions": "Observations from Yi et al. in untreated children, not predictions for an individual or indications for imaging.",
+   "cites": [
+    {
+     "src": "ortho-dev-transverse",
+     "loc": "Abstract",
+     "quote": "greater increases in the transverse dimension in the posterior than anterior portions of the maxilla and mandible"
+    },
+    {
+     "src": "ortho-dev-transverse",
+     "loc": "Abstract",
+     "quote": "greater increases were noticed in the maxilla"
+    },
+    {
+     "src": "ortho-dev-transverse",
+     "loc": "Abstract",
+     "quote": "the first molars maintain their coordination with each other despite the differential increase in the maxillary and mandibular dentoalveolar processes"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "transverse-growth",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "FGR-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Class II growth modification shows substantial individual variation and lacks reliable predictors of success. Class III growth may continue longer and be hard to predict. Early care cannot guarantee avoiding surgery.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 507, Class II and Class III malocclusion",
+     "quote": "There is substantial variation in treatment response to growth modification treatments"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 507, Class II and Class III malocclusion",
+     "quote": "no reliable predictors for favorable growth response have been found"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 507, Class II and Class III malocclusion",
+     "quote": "Although interceptive treatment can minimize the malocclusion and potentially eliminate future orthognathic surgery, this is not always possible."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 507, Class II and Class III malocclusion",
+     "quote": "Class III patients tend to grow longer and more unpredictably"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "growth-response",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "DEV-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Primary eruption commonly begins near six months. The mixed stage includes both tooth generations, roughly ages 6–11. Around 11–12 the adolescent stage can begin with permanent teeth through second molars emerging or already present.",
+   "conditions": "Approximate AAPD ranges only. Use the teeth present to recognize the mixed stage.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 499, Stages of development",
+     "quote": "eruption of the first tooth, usually about 6 months of age"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 499, Stages of development",
+     "quote": "mixed dentition: from approximately age 6 to 11 years, primary and permanent teeth are present in the mouth"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 499, Stages of development",
+     "quote": "adolescent dentition: beginning at approximately age 11 to 12 years, all permanent teeth except the third molars may be erupted or erupting"
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "dentition-stages",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "DEV-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Early mixed examination includes palpating for unerupted teeth and can include checking arch length with incisor eruption. Later, pay special attention to ectopic canines, premolars and second permanent molars.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 499, Early and late mixed dentition",
+     "quote": "palpation for unerupted teeth"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 499, Early and late mixed dentition",
+     "quote": "Space analysis can be used to evaluate arch length at the time of incisor eruption."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 499, Early and late mixed dentition",
+     "quote": "evaluation for ectopic tooth positions, especially canines, premolars, and second permanent molars"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "mixed-exam",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "DEV-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Compare the distal faces of the second primary molars in occlusion. Flush means even. A lower face ahead of the upper is a mesial step and one behind is a distal step.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-dev-plane",
+     "loc": "Methods, Terminal plane",
+     "quote": "from the distal surface of the deciduous upper second molar to the distal surface of the deciduous lower second molar, when positioned in occlusion"
+    },
+    {
+     "src": "ortho-dev-plane",
+     "loc": "Methods, Terminal plane",
+     "quote": "form a single posterior plane"
+    },
+    {
+     "src": "ortho-dev-plane",
+     "loc": "Methods, Terminal plane",
+     "quote": "the plane of the deciduous lower second molar lies anterior to the upper second molar"
+    },
+    {
+     "src": "ortho-dev-plane",
+     "loc": "Methods, Terminal plane",
+     "quote": "the plane of the deciduous lower second molar lies behind the upper second molar"
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "terminal-plane",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "DEV-4",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In a longitudinal cohort a flush primary terminal plane preceded both Class I and Class II first permanent molar relationships.",
+   "conditions": "Do not key percentages or predict a single outcome.",
+   "cites": [
+    {
+     "src": "ortho-dev-plane",
+     "loc": "Results, Terminal plane",
+     "quote": "children were seen to evolve from a flush terminal plane to correct anteroposterior molar class I occlusion of the permanent first molars"
+    },
+    {
+     "src": "ortho-dev-plane",
+     "loc": "Results, Terminal plane",
+     "quote": "11% evolved from a flush terminal plane to half cusp molar class II"
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "terminal-plane-outcomes",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "DEV-5",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Compare available arch space with space needed for alignment. Too little indicates crowding and excess space indicates spacing. Incisor crowding is common in early mixed dentition.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 504, Tooth size/arch length discrepancy",
+     "quote": "the space required to align teeth and the space available in each arch"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 504, Tooth size/arch length discrepancy",
+     "quote": "inadequate arch length (crowding), excess arch length (spacing)"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 504, Tooth size/arch length discrepancy",
+     "quote": "incisor crowding is a common occurrence, particularly in the early mixed dentition"
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "arch-space",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "DEV-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Lower incisor crowding often eased in longitudinal observations but sometimes increased. Removing lower primary canines can improve incisor alignment at the cost of arch length.",
+   "conditions": "No extraction recommendation or individual forecast.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Tooth size/arch length discrepancy",
+     "quote": "mandibular incisor crowding tended to decrease over time"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Tooth size/arch length discrepancy",
+     "quote": "several patients showed increased crowding over time"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Tooth size/arch length discrepancy",
+     "quote": "removal of mandibular primary canines to provide permanent incisors more room to align"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Tooth size/arch length discrepancy",
+     "quote": "this comes at the expense of a statistically significant loss in arch length"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "incisor-alignment",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "DEV-7",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A prolonged digit or pacifier habit is linked to anterior open bite and posterior crossbite. Persistence after stopping has been reported.",
+   "conditions": "Association only.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 500, Oral habits",
+     "quote": "Long-term nonnutritive sucking habits (eg, pacifier use, thumb/finger sucking) have been associated with anterior open bite and posterior crossbite."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 500, Oral habits",
+     "quote": "changes resulting from sucking habits persist past the cessation of the habit"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "sucking",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "DEV-8",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Sustained resting pressure has more influence on tooth position than brief contact during swallowing. A forward resting tongue can displace incisors.",
+   "conditions": "Tooth position only.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 500, Oral habits",
+     "quote": "The duration of force is more important than its magnitude"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 500, Oral habits",
+     "quote": "If the resting tongue posture is forward of the normal position, incisor displacement is likely"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 500, Oral habits",
+     "quote": "if resting tongue posture is normal, a tongue thrust swallow has no clinical significance"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "tongue-posture",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "MAL-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Angle Class I molars have the upper first permanent molar mesiobuccal cusp in the lower first permanent molar mesiobuccal groove. Class I can include crowding.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-dev-molar",
+     "loc": "Methods, Diagnosis of dental malocclusions",
+     "quote": "the mesiobuccal cusp of the maxillary first permanent molar with the mesiobuccal groove of the mandibular first permanent molar"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 499, Adolescent dentition",
+     "quote": "orthodontic diagnosis and treatment planning for Class I crowded"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "angle-i",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "MAL-2",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In Class II the upper first molar mesiobuccal cusp lies mesial to the lower first molar mesiobuccal groove.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-dev-molar",
+     "loc": "Methods, Diagnosis of dental malocclusions",
+     "quote": "Class II malocclusion is characterized by a mesial positional relationship of the mesiobuccal cusp of the maxillary first molar relative to the mesiobuccal groove of the mandibular first molar"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "angle-ii",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "MAL-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In Class III the same upper cusp lies distal to the lower groove.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-dev-molar",
+     "loc": "Methods, Diagnosis of dental malocclusions",
+     "quote": "Class III malocclusion is defined by a distal positional relationship of the mesiobuccal cusp of the maxillary first permanent molar relative to the mesiobuccal groove of the mandibular first permanent molar"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "angle-iii",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "MAL-4",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In clear Class II skeletal and dental examples with uniform upper incisor inclination, division 1 shows proclination and division 2 retroclination.",
+   "conditions": "Use the study’s unambiguous examples. No criteria for mixed inclinations or inference of skeletal class.",
+   "cites": [
+    {
+     "src": "ortho-dev-molar",
+     "loc": "Methods, Diagnosis of dental malocclusions",
+     "quote": "Class II Division 1 (skeletal class II anomaly combined with proclined upper incisors), Class II Division 2 (skeletal class II anomaly combined with retroclined upper incisors)"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "class-ii-divisions",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "MAL-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Class II may be unilateral or bilateral, dental or skeletal or both. A retruded mandible and a protrusive maxilla are possible skeletal contributions.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 507, Class II",
+     "quote": "may be unilateral or bilateral"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 507, Class II",
+     "quote": "dental (malposition of the teeth in the arches), skeletal (mandibular retrusion and/or maxillary protrusion), or a combination of dental and skeletal factors"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "class-ii-origin",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "MAL-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Possible Class III contributors include tooth malposition, mandibular prominence, maxillary retrusion, asymmetry and a forward shift on closure.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 507, Class III",
+     "quote": "dental factors (malposition of the teeth in the arches), skeletal factors (asymmetry, mandibular prognathism, and/or maxillary retrognathism), anterior functional shift of the mandible, or a combination of these factors"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "class-iii-origin",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "MAL-7",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Overjet describes front-to-back incisor separation parallel to the occlusal plane. Zero corresponds to edge-to-edge in the cited classification and negative to anterior crossbite. Overbite records vertical overlap. An anterior open bite has vertical separation.",
+   "conditions": "No universal thresholds or measuring landmarks. For edge-to-edge examples, specify contacting incisal edges.",
+   "cites": [
+    {
+     "src": "ortho-dev-overjet",
+     "loc": "Methods, overjet",
+     "quote": "Overjet (mm): measured from the mid-point of the labial surface of the most anterior lower central incisor to the mid-point of the labial surface of the most anterior upper central incisor, parallel to the occlusal plane."
+    },
+    {
+     "src": "ortho-dev-incisors",
+     "loc": "Table 1",
+     "quote": "Edge-to-edge occlusion (=0) anterior crossbite (<0)"
+    },
+    {
+     "src": "ortho-dev-incisors",
+     "loc": "Table 1",
+     "quote": "Recorded the vertical overlap of the upper and lower incisors."
+    },
+    {
+     "src": "ortho-dev-incisors",
+     "loc": "Table 1",
+     "quote": "Recorded the vertically separated distance between the upper and lower incisors."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "incisor-measures",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "MAL-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A simple anterior dental crossbite can arise from incisor inclination with Class I molars. Skeletal Class III crossbite involves the bony bases. A change of midline on closure into crossbite suggests a functional shift.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Crossbites",
+     "quote": "If the midlines undergo a compensatory or habitual shift when the teeth occlude in crossbite, this is termed a functional shift."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Crossbites",
+     "quote": "A simple anterior crossbite is of dental origin if the molar occlusion is Class I and the malocclusion is the result of an abnormal axial inclination of maxillary and/or mandibular anterior teeth."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Crossbites",
+     "quote": "Class III skeletal malocclusion where the crossbite is the result of the basal bone position"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "crossbite-origin",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSC-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The AAO encourages an orthodontic visit by age seven. Evaluation may lead to observation without immediate treatment.",
+   "conditions": "Name AAO. This is a screening target, never a minimum age or treatment deadline.",
+   "cites": [
+    {
+     "src": "ortho-aao",
+     "loc": "Introduction and early treatment",
+     "quote": "encouraging them to take their children to see an orthodontist by age seven"
+    },
+    {
+     "src": "ortho-aao",
+     "loc": "Introduction and early treatment",
+     "quote": "Not all early visits result in orthodontic treatment."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-15",
+   "stem_names": [
+    "AAO"
+   ]
+  },
+  {
+   "id": "OSC-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Recognize and diagnose abnormalities, then manage or refer according to complexity and clinical scope.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 497, Background",
+     "quote": "Dentists have the responsibility to recognize, diagnose, and manage or refer abnormalities in the developing dentition as dictated by the complexity of the problem and the individual clinician’s scope of practice."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSC-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An extra incisor at the midline can block or divert a central incisor. Suspect an extra tooth with delayed, ectopic or asymmetric incisor eruption or a retained primary incisor.",
+   "conditions": "These findings raise suspicion, not certainty.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 501, Supernumerary teeth",
+     "quote": "a permanent supernumerary incisor located at the midline"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 501, Supernumerary teeth",
+     "quote": "Mesiodens can prevent or cause ectopic eruption of a central incisor."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 501, Supernumerary teeth",
+     "quote": "If there is an asymmetric eruption pattern of the maxillary incisors, delayed or ectopic eruption of an incisor, or an over-retained primary incisor, a supernumerary tooth can be suspected."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSC-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Panoramic, occlusal or periapical views can show an extra tooth. Two periapicals or occlusal films with parallax can localize it.",
+   "conditions": "CBCT is another option. Do not make it routine.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 501, Supernumerary teeth",
+     "quote": "Panoramic, occlusal, and periapical radiographs all can reveal a supernumerary tooth. To determine the supernumerary tooth’s position, either a CBCT scan or 2 periapical or occlusal films reviewed by the parallax rule is recommended."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSC-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "After removal, check the incisor clinically and radiographically at six months. If it still has not erupted at 6–12 months despite adequate space, exposure and traction may be necessary.",
+   "conditions": "AAPD guidance. Neither automatic traction nor a guaranteed eruption date.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 502, Supernumerary teeth",
+     "quote": "After removal of the supernumerary tooth, clinical and radiographic follow-up is indicated in 6 months to determine if the normal incisor is erupting. If there is no eruption after 6 to 12 months and sufficient space exists, surgical exposure and orthodontic traction may be needed."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-15",
+   "stem_names": [
+    "AAPD"
+   ]
+  },
+  {
+   "id": "OSC-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A permanent first molar can lock under the distal crown contour of a second primary molar as it erupts mesially. A bitewing or panoramic film can confirm this in early mixed dentition.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 502, Ectopic eruption",
+     "quote": "Ectopic eruption (EE) of permanent first molars occurs due to the molar’s abnormal mesioangular eruption path, resulting in an impaction at the distal prominence of the primary second molar’s crown."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 502, Ectopic eruption",
+     "quote": "EE of permanent molars can be diagnosed from bitewing or panoramic radiographs in the early mixed dentition."
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSC-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Some ectopic first molars free themselves. Greater impaction, more primary root resorption and bilateral involvement favor persistence and may warrant early intervention.",
+   "conditions": "Risk factors, not deterministic.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 502, Ectopic eruption",
+     "quote": "those that self-correct and others that remain impacted"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 502, Ectopic eruption",
+     "quote": "Increased magnitude of impaction, increased resorption of the primary tooth, and bilateral occurrence were positively associated with irreversible ectopic eruption and may indicate the need for early intervention."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSC-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "With a missing maxillary canine bulge, asymmetric eruption or peg laterals, investigate possible canine impaction. Panoramic signs include abnormal angulation and overlap of the lateral root.",
+   "conditions": "Consider developmental stage. Overlap alone does not prove root damage.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "pp. 502–503, Ectopic eruption",
+     "quote": "Maxillary canine impaction should be suspected when the canine bulge is not palpable, asymmetric canine eruption is evident, or peg shaped lateral incisors are present. 84,86-89 Panoramic radiographs may demonstrate that the canine has an abnormal inclination and/or overlaps the lateral incisor root."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSC-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A compensatory midline slide into crossbite represents a functional shift. A unilateral posterior crossbite can conceal bilateral involvement.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Crossbites",
+     "quote": "If the midlines undergo a compensatory or habitual shift when the teeth occlude in crossbite, this is termed a functional shift."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Crossbites",
+     "quote": "Most often, unilateral posterior crossbites are the manifestation of a bilateral crossbite with a functional mandibular shift."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSC-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The AAPD favors prompt correction of a functional shift. Early posterior correction in these cases may improve function and reduce mandibular asymmetry.",
+   "conditions": "Do not promise prevention of TMD or select one appliance without records.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Crossbites",
+     "quote": "Early correction of posterior crossbites with a mandibular functional shift has been shown to improve functional conditions significantly and largely eliminate morphological and positional asymmetries of the mandible."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Crossbites",
+     "quote": "Functional shifts should be eliminated as soon as possible with early correction"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSC-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "With sufficient room a simple anterior dental crossbite can be corrected when detected. Options include an incline plane or a spring appliance. A skeletal Class III pattern or skeletal asymmetry calls for comprehensive care.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Crossbites",
+     "quote": "If enough space is available, a simple anterior crossbite can be aligned as soon as the condition is noted. Treatment options include acrylic incline planes, acrylic retainers with lingual springs, or fixed appliances with springs."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Crossbites",
+     "quote": "Patients with crossbites and concomitant Class III skeletal patterns and/or skeletal asymmetry should receive comprehensive treatment as covered in the Class III malocclusion section."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSC-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Class I molars plus malinclined incisors may indicate a dental anterior crossbite. Distinguish a skeletal Class III pattern due to the position of the jaw bases.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Crossbites",
+     "quote": "A simple anterior crossbite is of dental origin if the molar occlusion is Class I and the malocclusion is the result of an abnormal axial inclination of maxillary and/or mandibular anterior teeth. This condition should be differentiated from a Class III skeletal malocclusion where the crossbite is the result of the basal bone position."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSP-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Early primary tooth loss can cost arch length and worsen crowding, ectopic eruption or rotations. Restore normal primary contour when feasible.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Space maintenance",
+     "quote": "The premature loss of primary teeth due to caries, infection, trauma, ectopic eruption, or crowding deviates from the normal exfoliation pattern and may lead to loss of arch length."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Space maintenance",
+     "quote": "Arch length deficiency can produce or increase the severity of malocclusions with crowding, rotations, ectopic eruption, crossbite, excessive overjet, excessive overbite, and unfavorable molar relationships."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Space maintenance",
+     "quote": "Whenever possible, restoration of carious primary teeth should be attempted to return the tooth to its original morphology"
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "Space management",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSP-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A space maintainer holds the remaining teeth in position to conserve arch dimensions. Consider it after premature loss, although evidence for preventing malocclusion is limited.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Space maintenance",
+     "quote": "The goal of space maintenance is to prevent loss of arch length, width, and perimeter by maintaining the relative position of the existing dentition."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Space maintenance",
+     "quote": "consensus or evidence regarding the effectiveness of space maintainers in preventing or reducing the severity of malocclusion is lacking."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Space maintenance",
+     "quote": "It is prudent to consider space maintenance when primary teeth are lost prematurely."
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "Space management",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSP-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Assess which tooth was lost, elapsed time, occlusion, available space and dental age. Check whether the successor exists, its root stage and bone cover. Consider health, cooperation, habits and hygiene.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Space maintenance",
+     "quote": "Factors to consider include specific tooth lost; time elapsed since tooth loss; occlusion and space assessment; dental age; presence and root development of permanent successor; amount of alveolar bone covering permanent successor; patient’s health history and medical status; patient’s cooperative ability; active oral habits; and oral hygiene."
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "Space management",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSP-4",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Band and loop, crown and loop and distal shoe are unilateral fixed designs. A lower lingual holding arch, Nance or transpalatal arch is fixed bilateral. Hawley designs and partial dentures are removable.",
+   "conditions": "Classification only, not a device prescription.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Space maintenance",
+     "quote": "Space maintainers can be designed as fixed unilateral (band and loop, crown and loop, distal shoe), fixed bilateral (lower lingual holding arch, Nance appliance, transpalatal arch), or removable (partial dentures, Hawley-type appliance)."
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "Space management",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSP-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Complications include plaque retention, decay, breakage or dislodgement, interference with eruption, unwanted movement and soft tissue injury.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Space maintenance",
+     "quote": "Adverse effects associated with space maintainers include dislodged, broken, and lost appliances; plaque accumulation; caries; damage or interference with successor eruption; undesirable tooth movement; inhibition of alveolar growth; soft tissue impingement; and pain."
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "Space management",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSP-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Inspect retention, integrity, band and cement seal and follow the successor. Allow for recementation, repair or replacement as growth and eruption change the fit.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Space maintenance",
+     "quote": "Periodic assessment of appliance integrity and retention as well as monitoring the succedaneous tooth’s eruption help maximize effectiveness. Clinicians should prepare for repair, recementation, or replacement of a space maintainer. If the appliance is cemented, the band and cement should be inspected to prevent problems with leakage due to inadequate seals."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Space maintenance",
+     "quote": "Appliance adjustment or a new appliance may be necessary with continued growth and changes in the developing dentition."
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "Space management",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSP-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Maintain function until the replacement tooth reaches the correct position.",
+   "conditions": "Reassess for adjustment as the tooth erupts.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Space maintenance",
+     "quote": "The appliance should function until the permanent tooth has erupted into the correct position."
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "Space management",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSP-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Before trying to recover space, analyze records for growth, age at loss, missing tooth, space required versus available and other orthodontic problems.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Space regaining",
+     "quote": "If space regaining is planned, a diagnostic analysis including records should be completed prior to any treatment decisions. The clinician should consider dentofacial development, age at time of tooth loss, the tooth that has been lost, the space available, and space needed in addition to other existing orthodontic problems."
+    }
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "Space management",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSP-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Regaining recovers lost arch width or perimeter to aid eruption. Hold the gain until adjacent permanent teeth finish erupting or a comprehensive plan takes over.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Space regaining",
+     "quote": "The goal of space regaining intervention is the recovery of lost arch width and perimeter to improved the eruptive position of succedaneous teeth. Regained space should be maintained until adjacent permanent teeth have erupted completely173 or until a subsequent comprehensive orthodontic treatment plan is initiated."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Space management",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSP-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An active lingual arch or lip bumper can regain space. A removable Hawley with springs or screws can do so as well.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Space regaining",
+     "quote": "Some examples of fixed space regaining appliances are active lingual arches, pendulum appliances, Halterman-type appliances, and lip bumpers. Examples of removable space regaining appliances are Hawley appliance with springs or screws and extraoral appliances such as headgear."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Space management",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OSP-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Site, arch, elapsed time and neighboring teeth influence space loss. The clinical effect depends on baseline crowding or spacing.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 506, Space regaining",
+     "quote": "The degree to which space is affected varies according to the arch, site in the arch, and time elapsed since tooth loss.172 The quantity and incidence of space loss are dependent upon which adjacent teeth are present in the dental arch and their status.18(p470),156 The amount of crowding or spacing in the dental arch will determine the consequence of space loss."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Space management",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OTM-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The periodontal ligament links tooth to alveolar bone. Its collagen bundles, cells, vessels, nerves and fluid support the tooth during chewing.",
+   "conditions": "Normal attachment.",
+   "cites": [
+    {
+     "src": "ortho-li-2018",
+     "loc": "Biology of orthodontic movement",
+     "quote": "The ability of teeth to move through the bone relies on the PDL, which attaches the tooth to the adjacent bone. The PDL is a dense fibrous connective tissue structure that consists of collagenous fiber bundles, cells, neural and vascular components and tissue fluids. Its primary function is to support the teeth in their sockets while allowing teeth to withstand considerable chewing forces."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Orthodontic biology",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OTM-2",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Initial displacement in the ligament space compresses some regions and stretches others.",
+   "conditions": "Pressure-tension model. No exact timing or force prescription.",
+   "cites": [
+    {
+     "src": "ortho-li-2018",
+     "loc": "Biology of orthodontic movement",
+     "quote": "the tooth shifts its position within the PDL space, resulting in PDL compression in some areas and PDL stretch or tension in others"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Orthodontic biology",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OTM-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Compression reduces perfusion. Tension preserves or increases it. Sustained loading alters local oxygen and releases mediators including prostaglandins and cytokines.",
+   "conditions": "Pressure-tension model. No exact timing or force prescription.",
+   "cites": [
+    {
+     "src": "ortho-li-2018",
+     "loc": "Biology of orthodontic movement",
+     "quote": "While blood flow is decreased on the compression side, it is maintained or increased on the tension side. If the loading force is sustained, the alteration in blood flow quickly (in minutes) changes the oxygen tension (O2:CO2 level) and the chemical environment by releasing biologically active agents such as prostaglandins and cytokines"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Orthodontic biology",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OTM-4",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Loading triggers sterile inflammation. On balance osteoclasts remove bone at compression sites and osteoblasts lay it down at tension sites.",
+   "conditions": "Net changes only.",
+   "cites": [
+    {
+     "src": "ortho-li-2018",
+     "loc": "Abstract",
+     "quote": "Tooth loading causes local hypoxia and fluid flow, initiating an aseptic inflammatory cascade culminating in osteoclast resorption in areas of compression and osteoblast deposition in areas of tension."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Orthodontic biology",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OTM-5",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Force strong enough to interrupt perfusion can produce hyalinization, cell death in compressed ligament.",
+   "conditions": "Pressure-tension model. No exact timing or force prescription.",
+   "cites": [
+    {
+     "src": "ortho-li-2018",
+     "loc": "Biology of orthodontic movement",
+     "quote": "Heavy force cuts off blood flow, resulting in cell death under compression (hyalinization)."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Orthodontic biology",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OTM-6",
+   "status": "verified",
+   "risk": "low",
+   "claim": "After vascular occlusion, marrow-derived osteoclasts arrive after a delay and remove adjacent lamina dura by undermining resorption.",
+   "conditions": "Pressure-tension model. No exact timing or force prescription.",
+   "cites": [
+    {
+     "src": "ortho-li-2018",
+     "loc": "Biology of orthodontic movement",
+     "quote": "a delayed recruitment/differentiation of osteoclasts from adjacent bone marrow space is responsible for the “undermining resorption” that removes the lamina dura next to the compressed PDL."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Orthodontic biology",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OTM-7",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Lighter loading permits continued perfusion and earlier osteoclast recruitment locally or through the circulation. Removal at the socket surface is frontal resorption.",
+   "conditions": "Pressure-tension model. No exact timing or force prescription.",
+   "cites": [
+    {
+     "src": "ortho-li-2018",
+     "loc": "Biology of orthodontic movement",
+     "quote": "light force only reduces blood flow, allowing quick recruitment of osteoclasts either locally within the PDL or via blood flow. These osteoclasts remove the lamina dura in the process of “frontal resorption."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Orthodontic biology",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OTM-8",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Clinical movement commonly involves both frontal and undermining mechanisms.",
+   "conditions": "Pressure-tension model. No exact timing or force prescription.",
+   "cites": [
+    {
+     "src": "ortho-li-2018",
+     "loc": "Biology of orthodontic movement",
+     "quote": "Clinically, it is almost impossible to avoid blood vessel occlusion completely, thus hyalinization always occurs to a certain degree and tooth movement is a result of combined undermining and frontal resorption"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Orthodontic biology",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OTM-9",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Low oxygen stabilizes HIF-1. This stimulates VEGF and RANKL expression in ligament fibroblasts and osteoblasts. Osteoclast differentiation increases.",
+   "conditions": "Pressure-tension model. No exact timing or force prescription.",
+   "cites": [
+    {
+     "src": "ortho-li-2018",
+     "loc": "Biology of orthodontic movement",
+     "quote": "The reduction in O2 tension stabilizes hypoxia inducible factor‐1 (HIF‐1), a transcription factor that activates vascular endothelial growth factor (VEGF) and RANKL expression in PDL fibroblasts and osteoblasts; osteoclast differentiation is also increased, favoring resorption in areas of compression"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Orthodontic biology",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OTM-10",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Fluid displacement transmits strain. Bone osteocytes and ligament fibroblasts sense mechanical changes.",
+   "conditions": "Pressure-tension model. No exact timing or force prescription.",
+   "cites": [
+    {
+     "src": "ortho-li-2018",
+     "loc": "Biology of orthodontic movement",
+     "quote": "The fluid flow hypothesis focuses on osteocyte and fibroblast response to strain due to fluid displacement in canaliculi"
+    },
+    {
+     "src": "ortho-li-2018",
+     "loc": "Biology of orthodontic movement",
+     "quote": "Mechanoreceptor cells that detect strain are present in the bone, as osteocytes, and in the PDL, as fibroblasts."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Orthodontic biology",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OTM-11",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Poorly regulated inflammation during movement can contribute to damage including root resorption.",
+   "conditions": "Possible complication. No incidence estimate.",
+   "cites": [
+    {
+     "src": "ortho-li-2018",
+     "loc": "Abstract",
+     "quote": "dysregulated inflammation leads to tissue destruction manifested in orthodontic‐induced root resorption and periodontal disease."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Orthodontic biology",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OAP-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In a conventional ligated fixed appliance, bonded brackets carry a wire that supplies force and elastic modules secure the wire.",
+   "conditions": "NHS example, not all brackets require elastics.",
+   "cites": [
+    {
+     "src": "ortho-braces",
+     "loc": "Fitting braces",
+     "quote": "Metal squares (brackets) are attached to each tooth with dental glue. A wire is used to connect the brackets together and apply a small amount of pressure to your teeth, which over time moves them into the correct position. Small rectangular shaped pieces of elastic (modules) tie the wire to the brackets."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Appliances",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OAP-2",
+   "status": "verified",
+   "risk": "low",
+   "claim": "After active treatment a retainer resists relapse. Follow the orthodontist’s wear instructions.",
+   "conditions": "No universal schedule.",
+   "cites": [
+    {
+     "src": "ortho-braces",
+     "loc": "After braces",
+     "quote": "After your braces are removed, you’ll need to wear a retainer, which is a device that stops your teeth moving back to their original position. The orthodontist will tell you how long you need to wear the retainer for."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Appliances",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OAP-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Use fluoride toothpaste and daily interdental cleaning under the appliance. Limit sugars to reduce decay risk.",
+   "conditions": "General prevention.",
+   "cites": [
+    {
+     "src": "ortho-braces",
+     "loc": "Cleaning",
+     "quote": "brush your teeth using fluoride toothpaste"
+    },
+    {
+     "src": "ortho-braces",
+     "loc": "Cleaning",
+     "quote": "use an interdental brush to clean between your teeth and underneath your braces every day"
+    },
+    {
+     "src": "ortho-braces",
+     "loc": "Cleaning",
+     "quote": "do not eat too much sugary food and drink because it can cause problems like tooth decay"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Appliances",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OAP-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Palatal expansion can widen a narrow upper arch in a growing child by separating the palatal halves at the midline suture, with new bone formation.",
+   "conditions": "Case selection requires orthodontic assessment.",
+   "cites": [
+    {
+     "src": "ortho-aao",
+     "loc": "Palatal expander",
+     "quote": "palatal expansion, which can widen the upper jaw and help reduce crowding in abnormally narrow arches."
+    },
+    {
+     "src": "ortho-aao",
+     "loc": "Palatal expander",
+     "quote": "Ideally, a palatal expander is used when a patient is still growing. Expansion occurs when the growth plate or suture in the middle of the palate is stretched, and the two halves are pushed apart. As the two halves are spread, new bone is added."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "Appliances",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMJ-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "TMJ names the joint, one on either side of the jaw in front of the ear. TMDs include joint disorders, masticatory muscle disorders and associated headaches.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-nidcr",
+     "loc": "Overview",
+     "quote": "“TMDs” refers to the disorders, and “TMJ” refers to the temporomandibular or jaw joint itself. People have two TMJs"
+    },
+    {
+     "src": "ortho-nidcr",
+     "loc": "Overview",
+     "quote": "You can feel them by placing your fingers in front of your ears and opening your mouth."
+    },
+    {
+     "src": "ortho-nidcr",
+     "loc": "Overview",
+     "quote": "Disorders of the joints, including disc disorders Disorders of the muscles used for chewing (masticatory muscles) Headaches associated with a TMD"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-joint",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMJ-2",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The glenoid fossa of the temporal bone and mandibular condyle form a synovial articulation with a biconcave fibrocartilaginous disc, thin in the middle.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-mri",
+     "loc": "2. Normal Anatomy",
+     "quote": "TMJ is a synovial joint between the glenoid fossa of the temporal bone and the mandibular condyle."
+    },
+    {
+     "src": "ortho-mri",
+     "loc": "2. Normal Anatomy",
+     "quote": "The disc is an oval-shaped fibrocartilaginous structure composed of anterior and posterior articular bands and a thinner center, called the intermediate zone."
+    },
+    {
+     "src": "ortho-mri",
+     "loc": "2. Normal Anatomy",
+     "quote": "The intermediate zone gives the disc a biconcave appearance on the sagittal view."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-joint",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMJ-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The compartments share a capsule. The disc lies below the glenoid fossa and above the condyle.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-mri",
+     "loc": "2. Normal Anatomy",
+     "quote": "TMJ has two compartments that function as two small joints within a same capsule."
+    },
+    {
+     "src": "ortho-mri",
+     "loc": "2. Normal Anatomy",
+     "quote": "The superior compartment separates the glenoid fossa of the temporal bone from the disc, while the inferior compartment separates the disc from the mandibular condyle."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-joint",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMJ-4",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Opening starts with lower-compartment rotation and includes anterior translation in the upper compartment as the jaw opens farther.",
+   "conditions": "No fixed transition distance or claim of strictly separate phases.",
+   "cites": [
+    {
+     "src": "ortho-mri",
+     "loc": "2. Normal Anatomy",
+     "quote": "In the initial phase of mouth opening, the condyle rotates in the lower joint compartment. Subsequently, it translates anteriorly in the upper compartment"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-joint",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMJ-5",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Lateral pterygoid helps open the jaw. Medial pterygoid, temporalis and masseter help close it.",
+   "conditions": "Contributors, not exhaustive lists.",
+   "cites": [
+    {
+     "src": "ortho-mri",
+     "loc": "2. Normal Anatomy",
+     "quote": "The lateral pterygoid muscle contributes to jaw opening, and the medial pterygoid, masseter, and temporalis muscles facilitate jaw closure."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-joint",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMJ-6",
+   "status": "verified",
+   "risk": "low",
+   "claim": "With the mouth closed the intermediate zone sits between temporal bone and condyle. During forward travel the disc comes between the eminence and condyle.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-mri",
+     "loc": "2. Normal Anatomy",
+     "quote": "The intermediate zone should be located between the condyle and the temporal bone."
+    },
+    {
+     "src": "ortho-mri",
+     "loc": "2. Normal Anatomy",
+     "quote": "As the condyle translates anteriorly, the disc should move between the condyle and the articular eminence."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-joint",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMJ-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An anteriorly displaced disc in the closed position can return to normal alignment on opening (recapture) or stay displaced.",
+   "conditions": "An imaging distinction. Do not stage a joint on noise or imply inevitable progression.",
+   "cites": [
+    {
+     "src": "ortho-mri",
+     "loc": "4.1. Internal Derangement",
+     "quote": "the disc has a normal biconcave morphology but is anteriorly displaced in the closed mouth position"
+    },
+    {
+     "src": "ortho-mri",
+     "loc": "4.1. Internal Derangement",
+     "quote": "the disc returns to the normal anatomical position or recaptures as the condyle translates anteriorly during mouth opening"
+    },
+    {
+     "src": "ortho-mri",
+     "loc": "4.1. Internal Derangement",
+     "quote": "is displaced in a closed-mouth position, and does not recapture with mouth opening."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-joint",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An isolated painless click or pop needs no treatment. Painful noises, stiffness, jaw locking or reduced motion can reflect TMD.",
+   "conditions": "An isolated stable sound is different from a new sound with altered function, bite change or suspected joint disease.",
+   "cites": [
+    {
+     "src": "ortho-nidcr",
+     "loc": "Symptoms",
+     "quote": "clicking or popping sounds in the TMJs, without pain, are common, are considered normal, and do not require treatment."
+    },
+    {
+     "src": "ortho-nidcr",
+     "loc": "Symptoms",
+     "quote": "Jaw stiffness Limited movement or locking of the jaw Painful clicking, popping, or grating in the jaw joint"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "TMD often has no clear single cause. Stress and pain perception may contribute. Research does not support blaming malocclusion or braces.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-nidcr",
+     "loc": "Causes",
+     "quote": "in most cases, the exact cause is not clear"
+    },
+    {
+     "src": "ortho-nidcr",
+     "loc": "Causes",
+     "quote": "a combination of genes, psychological and life stressors, and how someone perceives pain, may play a part"
+    },
+    {
+     "src": "ortho-nidcr",
+     "loc": "Causes",
+     "quote": "Research does not support the belief that a bad bite or orthodontic treatment (such as braces) causes TMDs."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "AAPD asks about pain, dysfunction and trauma. A positive screen calls for a focused evaluation including muscle and joint palpation, sounds, occlusion and active and passive opening.",
+   "conditions": "Pediatric guidance.",
+   "cites": [
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Recommendations, pp. 520-521",
+     "quote": "Screening questions should address the presence of head and neck pain and mandibular dysfunction, previous orofacial trauma"
+    },
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Recommendations, pp. 520-521",
+     "quote": "In the presence of a positive history and/or signs and symptoms of TMD, a focused TMD examination (eg, palpation of masticatory and associated muscles and the TMJ’s, documentation of joint sounds, occlusal analysis, and assessment of active and passive range of mandibular opening) should be performed."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Pain-related DC/TMD criteria require that jaw activity alter the pain and that provocation reproduce a pain the patient recognizes. Other causes must still be excluded.",
+   "conditions": "Adult DC/TMD. Necessary features, not a complete diagnostic algorithm.",
+   "cites": [
+    {
+     "src": "ortho-dc2",
+     "loc": "DC/TMD pain diagnoses, Table 5 and discussion",
+     "quote": "pain modified— that is, made better or worse—by jaw function, movement, or parafunction is now a requirement for all pain-related TMD diagnoses"
+    },
+    {
+     "src": "ortho-dc2",
+     "loc": "DC/TMD pain diagnoses, Table 5 and discussion",
+     "quote": "Pain from these provocation tests must replicate the patient's pain complaint."
+    },
+    {
+     "src": "ortho-dc2",
+     "loc": "DC/TMD pain diagnoses, Table 5 and discussion",
+     "quote": "the symptom history, or additional assessment, must effectively rule out other competing diagnoses."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For arthralgia, localize the complaint to the joint and look for familiar joint pain on joint palpation or jaw movement, including lateral movement or protrusion.",
+   "conditions": "Adult DC/TMD, apply TMD-4 as well.",
+   "cites": [
+    {
+     "src": "ortho-dc2",
+     "loc": "Table 5 and accompanying text",
+     "quote": "Confirmation of location of pain in the joint"
+    },
+    {
+     "src": "ortho-dc2",
+     "loc": "Table 5 and accompanying text",
+     "quote": "The clinical examination includes provocation tests for TMJ arthralgia of pain with any jaw movement (ie, opening, lateral, and protrusive) and TMJ palpation."
+    },
+    {
+     "src": "ortho-dc2",
+     "loc": "Table 5 and accompanying text",
+     "quote": "Familiar pain with palpation or range of motion"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Myalgia involves masticatory muscle pain. Adult DC/TMD uses opening or palpation of the masseter or temporalis to provoke familiar pain.",
+   "conditions": "Apply TMD-4 as well. Additional muscle sites are not mandatory.",
+   "cites": [
+    {
+     "src": "ortho-dc2",
+     "loc": "Table 5 and accompanying text",
+     "quote": "Confirmation of location of pain in a masticatory muscle"
+    },
+    {
+     "src": "ortho-dc2",
+     "loc": "Table 5 and accompanying text",
+     "quote": "For myalgia, the tests include pain with opening jaw movements and palpation of the temporalis and masseter muscles."
+    },
+    {
+     "src": "ortho-dc2",
+     "loc": "Table 5 and accompanying text",
+     "quote": "Familiar pain with palpation or opening"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "AAPD recommends imaging for a likely joint source of pain, clinical crepitation or a bite change.",
+   "conditions": "Children and adolescents. Does not set a mandatory modality.",
+   "cites": [
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Recommendations, pp. 520-521",
+     "quote": "Joint imaging is recommended when the primary source pain appears to come from the TMJ or when crepitation or bite changes are noted clinically."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Panoramic imaging can show gross osseous changes but cannot exclude degeneration or show the soft tissues. CBCT is sensitive to bony abnormalities and involves more radiation than a panoramic study.",
+   "conditions": "Pediatric comparison. Do not use for an automatic prescription.",
+   "cites": [
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Diagnosing TMD, p. 519",
+     "quote": "Panoramic radiographs detect gross hard tissue changes; however, they are not sensitive enough to rule out signs of degenerative TMJ disease"
+    },
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Diagnosing TMD, p. 519",
+     "quote": "does not permit evaluation of the joint space, soft tissues, or condylar motion"
+    },
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Diagnosing TMD, p. 519",
+     "quote": "detects bony abnormalities within the TMJ with high sensitivity but exposes a patient to more radiation than the panoramic image."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For soft tissue assessment, open and closed MRI views show disc position and contour.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Diagnosing TMD, p. 519",
+     "quote": "Magnetic resonance imaging (MRI) provides visualization of soft tissues, specifically the position and contours of the TMJ disc when opened and closed mouth views are included in the imaging protocol."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-10",
+   "status": "verified",
+   "risk": "high",
+   "claim": "In juvenile idiopathic arthritis (JIA), joint degeneration can occur without pain. AAPD describes contrast-enhanced MRI as the reference study for evaluating TMJ involvement, including active inflammation.",
+   "conditions": "Pediatric JIA. No universal screening interval, contrast eligibility rule or management regimen.",
+   "cites": [
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Systemic factors, p. 518 and Diagnosing TMD, p. 519",
+     "quote": "Imaging studies confirm the majority of children with JIA demonstrate TMJ degeneration, regardless of the presence of pain."
+    },
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Systemic factors, p. 518 and Diagnosing TMD, p. 519",
+     "quote": "Contrast-enhanced MRI detects active hard tissue degeneration and joint inflammation"
+    },
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Systemic factors, p. 518 and Diagnosing TMD, p. 519",
+     "quote": "is considered the gold standard for evaluating patients with JIA."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Many TMDs improve spontaneously. Start conservatively, avoiding permanent bite, tooth or joint changes and surgery as initial therapy.",
+   "conditions": "Uncomplicated TMD. Not an absolute bar on indicated surgery.",
+   "cites": [
+    {
+     "src": "ortho-nidcr",
+     "loc": "Treatment",
+     "quote": "Signs and symptoms of TMD go away without treatment for many people."
+    },
+    {
+     "src": "ortho-nidcr",
+     "loc": "Treatment",
+     "quote": "experts recommend conservative treatments and avoiding treatments that permanently change the jaw joints, teeth, or bite, or involve surgery."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Initial measures can include soft food, heat or cold with gentle jaw exercises and reducing clenching, gum chewing and nail biting.",
+   "conditions": "For uncomplicated jaw joint or muscle discomfort after evaluation.",
+   "cites": [
+    {
+     "src": "ortho-nidcr",
+     "loc": "Nonsurgical Treatments",
+     "quote": "Eat soft foods. Apply heat or cold to the face in combination with exercises to gently stretch and strengthen the jaw muscles."
+    },
+    {
+     "src": "ortho-nidcr",
+     "loc": "Nonsurgical Treatments",
+     "quote": "Reduce habits such as jaw clenching, gum chewing, or nail biting."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Splints have limited evidence for TMD pain. Avoid appliances designed to permanently alter the bite. Pain from the device calls for stopping use and consulting the clinician.",
+   "conditions": "For TMD pain only. Do not extrapolate to unrelated appliance indications.",
+   "cites": [
+    {
+     "src": "ortho-nidcr",
+     "loc": "Intraoral Appliances",
+     "quote": "There is not a lot of evidence on whether they improve TMD pain."
+    },
+    {
+     "src": "ortho-nidcr",
+     "loc": "Intraoral Appliances",
+     "quote": "Make sure it is not designed to permanently change your bite. Stop using it and consult your dentist or doctor if it causes pain."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "TMD-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "AAPD favors reversible care in children. Options include instruction, physical therapy and behavioral care. Avoid irreversible TMD treatment such as occlusal adjustment or orthodontics because evidence of effectiveness is limited.",
+   "conditions": "This concerns orthodontics as treatment for pediatric TMD, not separate occlusal indications.",
+   "cites": [
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Abstract, p. 516",
+     "quote": "Common reversible approaches include patient instruction, physical therapy, behavioral therapy, pharmacotherapy, and occlusal splints."
+    },
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Abstract, p. 516",
+     "quote": "with limited evidence for effectiveness of irreversible therapies (eg, occlusal adjustments, orthodontic treatment, surgery), such approaches should be avoided in children."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OFP-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Tooth, ear and sinus pain, headache, parotid disease and neoplasms can resemble TMD.",
+   "conditions": "Pediatric discussion. Does not diagnose any mimic.",
+   "cites": [
+    {
+     "src": "ortho-aapdtmd",
+     "loc": "Diagnosing TMD, p. 519",
+     "quote": "Dental pain,95 sinus pain,96 ear pain,97 headaches,98 neoplasias,99 parotid diseases,100 cervical dysfunction,101 and Eagle’s syndrome 102 can cause symptoms similar to TMD."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-pain",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OFP-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The DC/TMD description distinguishes pain confined to palpation, pain spreading within the same muscle, and pain extending beyond its boundary (referral).",
+   "conditions": "Adult classification. Require established myalgia first. Do not assume all subtypes have the same validation.",
+   "cites": [
+    {
+     "src": "ortho-dc2",
+     "loc": "Myalgia subtypes, Table 5 discussion",
+     "quote": "local myalgia, defined as pain localized to the site of palpation"
+    },
+    {
+     "src": "ortho-dc2",
+     "loc": "Myalgia subtypes, Table 5 discussion",
+     "quote": "myofascial pain, defined as pain spreading beyond the site of palpation but within the boundary of the muscle being palpated"
+    },
+    {
+     "src": "ortho-dc2",
+     "loc": "Myalgia subtypes, Table 5 discussion",
+     "quote": "myofascial pain with referral, defined as pain at a site beyond the boundary of the muscle being palpated."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-pain",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OFP-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Swelling, heat and redness or a motor or sensory deficit are atypical for TMD and should raise suspicion of other pathology.",
+   "conditions": "A reason to investigate, not a specific diagnosis or a triage timetable.",
+   "cites": [
+    {
+     "src": "ortho-dc2",
+     "loc": "Clinical discussion of differential diagnosis",
+     "quote": "An “unusual” presentation such as swelling, warmth and redness, autonomic signs, or sensory or motor deficiencies warrants high suspicion, since these are not typical TMD signs."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-pain",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OFP-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Consider trigeminal neuralgia when abrupt shock-like pain strikes the jaw, teeth or gums, usually unilaterally, for seconds to about two minutes.",
+   "conditions": "NHS overview, typical pattern only. Not a diagnostic time limit.",
+   "cites": [
+    {
+     "src": "ortho-tn3",
+     "loc": "Overview",
+     "quote": "a sharp shooting pain or like having an electric shock in the jaw, teeth or gums"
+    },
+    {
+     "src": "ortho-tn3",
+     "loc": "Overview",
+     "quote": "short, unpredictable attacks that can last from a few seconds to about 2 minutes"
+    },
+    {
+     "src": "ortho-tn3",
+     "loc": "Overview",
+     "quote": "In most cases, trigeminal neuralgia affects just one side of the face"
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-pain",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OFP-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Light facial contact, eating, toothbrushing or wind may trigger attacks. Some attacks have no obvious trigger.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-tn3",
+     "loc": "What causes trigeminal neuralgia?",
+     "quote": "lightly touching the face, such as washing, eating and brushing the teeth, but they can also be triggered by wind"
+    },
+    {
+     "src": "ortho-tn3",
+     "loc": "What causes trigeminal neuralgia?",
+     "quote": "Sometimes the pain can happen without a trigger."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-pain",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OFP-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Frequent or persistent facial pain warrants medical evaluation, particularly after a dental cause has been excluded and ordinary analgesics have failed.",
+   "conditions": "Do not require an analgesic trial or assume a specific diagnosis.",
+   "cites": [
+    {
+     "src": "ortho-tn3",
+     "loc": "When to seek medical advice",
+     "quote": "See a GP if you experience frequent or persistent facial pain"
+    },
+    {
+     "src": "ortho-tn3",
+     "loc": "When to seek medical advice",
+     "quote": "do not help and a dentist has ruled out any dental causes."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-pain",
+   "recorded": "2026-12-15"
+  },
+  {
+   "id": "OFP-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Ask where and when pain occurs, what changes it, whether it spreads and about other pain conditions. Other causes of facial pain may need exclusion.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ortho-nidcr",
+     "loc": "Diagnosis",
+     "quote": "where and when it occurs, what makes it better or worse, and whether it spreads"
+    },
+    {
+     "src": "ortho-nidcr",
+     "loc": "Diagnosis",
+     "quote": "ask about other pain conditions such as headaches or back pain"
+    },
+    {
+     "src": "ortho-nidcr",
+     "loc": "Diagnosis",
+     "quote": "Your doctor or dentist may have to rule out other conditions before diagnosing a TMD."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-pain",
+   "recorded": "2026-12-15"
+  }
+ ]
+}

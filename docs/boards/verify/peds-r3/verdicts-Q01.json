@@ -1,0 +1,11 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"pass","issues":[
+    {"check":"giveaway","severity":"low","detail":"If learners receive feedback after each question in batch order, R02's explanation of option D explicitly gives the answer to R06 (A). The two items test the same distinction in reverse, although R02 is outside this case set.","suggestion":"Place R02 and R06 in separate practice sessions or withhold feedback until both are answered."}
+  ]},
+  {"id":"R07","verdict":"pass","issues":[]}
+]

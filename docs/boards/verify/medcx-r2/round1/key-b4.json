@@ -1,0 +1,72 @@
+{
+ "R01": {
+  "item": "b-medcx-0142",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-medcx-0124",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": true,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-medcx-0125",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": false
+ },
+ "R04": {
+  "item": "b-medcx-0143",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": false,
+  "changed": true
+ },
+ "R05": {
+  "item": "b-medcx-0141",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": false,
+  "changed": true
+ },
+ "R06": {
+  "item": "b-medcx-0126",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": true,
+  "changed": true
+ },
+ "R07": {
+  "item": "b-medcx-0127",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": false
+ },
+ "R08": {
+  "item": "b-medcx-0128",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": false
+ },
+ "R09": {
+  "item": "b-medcx-0129",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": false
+ },
+ "R10": {
+  "item": "b-medcx-0130",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": false
+ }
+}

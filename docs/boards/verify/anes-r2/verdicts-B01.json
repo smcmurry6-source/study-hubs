@@ -1,0 +1,152 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "\"at this visit\" in the stem points toward the only temporary condition in the box (the otitis media, day 5 of 10 of amoxicillin); asthma, fear and the gag reflex are all lasting traits. The key is correct (AAPD: recent middle ear disturbance or infection; asthma not a contraindication; fear and gag are indications), but a test-wise student can lean on the time cue.",
+        "suggestion": "Drop \"at this visit\" (the key does not change without it), or give a second temporary finding among the options (e.g., replace D with a recent cold that has resolved) so the time cue no longer singles out B."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A (pulpal sensitivity unchanged) and D (blocks pulpal pain) are direct opposites, which tells a test-wise student the key is one of the pair. Content and key are otherwise sound: AAPD says N2O does not affect pulpal sensitivity, onset/recovery 2-3 minutes, no postoperative analgesia.",
+        "suggestion": "Optional: rephrase D so it is not the exact negation of A, e.g., \"Calm him and make local anesthesia unnecessary for the fillings\"."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "B (\"Exceed the usual maximum, since the gas clears in minutes\") is implausible: no student would plan to exceed a maximum dose. A (\"leave the gas off the dose record\") is also weak. The item is effectively a choice between C and D.",
+        "suggestion": "Replace B with a plausible error, e.g., \"Use the adult total of 500 mg as his limit, since he is 15\" or \"Skip the weight-based calculation, since two cartridges are far below any maximum\". Consider strengthening A, e.g., \"Record the gas only as on or off, without its concentration or time\"."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D is itself a weight-based calculation (7 mg/kg x 50 kg), so it is a specific instance of C with the wrong number for the AAPD. A student who does not know the AAPD's 4.4 mg/kg can still pick C as the safe, general option.",
+        "suggestion": "Make D a different step, or make C name the number (\"Calculate his maximum at 4.4 mg/kg, 220 mg at 50 kg\") so the item tests the AAPD figure directly; keep the label 7 mg/kg as the contrasting distractor."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why line and the explanation apply the AAPD's \"reduce the maximum with other CNS-depressing medications\" and \"enhanced sedative effects with sedative drugs\" to nitrous oxide. LA-25 says the source gives no adjustment for this combination, and the AAPD's nitrous guidance does not call for a lower local anesthetic maximum under N2O/O2 alone. As worded, students may learn that N2O requires a reduced lidocaine dose.",
+        "suggestion": "Reword B's why to say only that nothing in the AAPD guidance allows a higher dose, and that the AAPD lowers the maximum, not raises it, when sedative drugs are combined; do not imply a specific reduction for nitrous oxide."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The LA-5 quotes shown are the mepivacaine and bupivacaine rows and age/infant footnotes; none shows the lidocaine 4.4 mg/kg row or the AAPD's note of the 7 mg/kg label maximum that D's why line and the explanation rely on.",
+        "suggestion": "Add the AAPD table's lidocaine cell (4.4 mg/kg, 2 mg/lb) and the manufacturer-maximum footnote to LA-5's quotes."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "Key B matches the verified current AAPD wording (100% oxygen for at least 5 minutes). Many dental sedation texts and older AAPD versions teach \"3 to 5 minutes\", which sits between A (2-3) and B (at least 5) and may confuse students trained on that figure.",
+        "suggestion": "Add one sentence to the explanation: older sources give 3 to 5 minutes; the current AAPD wording is at least 5 minutes, continued until pretreatment status returns."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "In the 2x2 design, the \"at 15 he is old enough not to need precautions\" half is weak (common sense says every patient gets postoperative instructions), so A and D fall quickly and the item becomes a 50/50 between B and C on the lip-versus-teeth order. Key and rationale are correct.",
+        "suggestion": "Replace the weak half with a plausible misconception, e.g., \"precautions are needed only on the side of the first block\", or use the box's trumpet detail (\"he can play his trumpet and eat as soon as his teeth feel normal\")."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "B's opening \"Despite the shock,\" does not connect logically to the rest of the statement (\"numbness without tingling is a different problem from paresthesia\") and reads awkwardly.",
+        "suggestion": "Reword B: \"Numbness without tingling is not paresthesia, so the shock is unrelated to it\"."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's why line rests only on the UK review's tiering (articaine block as a \"second-line consideration\"). The stronger, widely taught reason is missing: his numb lip and tongue show the block already reached the nerve, so repeating the block adds little, and an articaine block has not reliably beaten a lidocaine block in symptomatic irreversible pulpitis.",
+        "suggestion": "Add to D's why: the numb lip and tongue show the block took; repeating it rarely adds pulpal anesthesia, while a supplemental buccal infiltration or intraosseous injection does."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and A's why call the articaine buccal infiltration the review's \"first line\" after a lidocaine block. In the review's Table 2 the first line is an up-front regimen (lidocaine IDB plus lingual block plus articaine buccal infiltration, with a 1:80,000 UK lidocaine), not a rescue step after a failed block.",
+        "suggestion": "Say instead that 4% articaine buccal infiltration is an evidence-supported supplement to a lidocaine block in symptomatic irreversible pulpitis (more effective than 2% lidocaine), with intraosseous or intraligamentary injections next."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "500 mg of 2% lidocaine is 25 mL (about 14.7 cartridges of 1.7 mL), carrying 0.25 mg of epinephrine at 1:100,000, above the 0.2 mg per-visit ceiling commonly taught for a healthy adult. The stem asks only about lidocaine, so the key stands, but students may leave thinking about 14 cartridges is a routine ceiling.",
+        "suggestion": "Add one sentence: the 500-mg figure is the lidocaine limit; the epinephrine in that many cartridges would exceed the commonly taught 0.2 mg healthy-adult limit, so in practice the cartridge count is lower."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The label says the total should be \"kept below 500 mg\", while the key and explanation call 500 mg the upper limit. Minor wording tension.",
+        "suggestion": "In the explanation, say \"kept below 500 mg in all, so 500 mg is the ceiling\" to match the label's wording."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the only round number among the options.",
+        "suggestion": "Optional: make one distractor round too, e.g., 300 mg (the AAPD's pediatric lidocaine total), in place of A or B."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem does not say why the visit ended before pulp removal. Leaving a throbbing tooth with symptomatic irreversible pulpitis without a pulpotomy or pulpectomy is not standard emergency care (C's why line itself says pulp treatment is the emergency care), so the scenario reads as unexplained undertreatment.",
+        "suggestion": "State the reason: \"Despite supplemental injections, pulpal anesthesia is not achieved, and the visit ends before the pulp of tooth 30 can be removed.\""
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A student who knows only that an NSAID is first-line for dental pain (ADA 2024) can pick D without knowing the evidence on premedication and anesthetic success, which is the point of the item.",
+        "suggestion": "Optional: replace B or A with a premedication a student might expect to help the anesthetic, such as triazolam (an anxiolytic that has not been shown to improve block success in symptomatic irreversible pulpitis), so the item turns on the premedication evidence rather than on drug class alone."
+      }
+    ]
+  }
+]

@@ -1,0 +1,206 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "infect",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-infect-0136",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and C both start with 'Postpone'; C's 'only until the staff has been fit-tested' is a weak distractor that only makes A look like the cleaner version of the same choice. Option A's justification also restates the ADA quote ('standard precautions are insufficient to prevent transmission') almost word for word.",
+          "suggestion": "Make C a stronger competitor, e.g. 'Do it today, scheduled as the last patient of the day, with the hygienist in a fit-tested N95'. Paraphrase A's reason (e.g. 'Postpone it until his physician confirms he is noninfectious')."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint duration '(2 months)' does not fit 'I am due for a cleaning', and the BP/pulse line is filler.",
+          "suggestion": "Drop the duration or change it to 'teeth have felt rough for 2 months'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D are both 'postpone' options. D's 'only until' qualifier and B's built-in justification ('since standard precautions cannot prevent TB spread while he is infectious') make B read as the reasoned answer.",
+          "suggestion": "Shorten B to 'Postpone it until his physician confirms he is noninfectious' and give D a similar-length rationale clause."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The vitals (BP 134/86) are irrelevant noise, which is acceptable. The box does say the cleaning is non-urgent ('due for a cleaning'), and the key depends on that, so it is covered.",
+          "suggestion": "None required."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0126",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'bloodborne infection status is unknown' points straight at testing the source, and A is the only option that names specific pathogens (HBV and HIV).",
+          "suggestion": "Remove 'whose bloodborne infection status is unknown' or move it into the scenario so it does not echo the key. Give one distractor equal detail, e.g. 'Testing her blood for HBV, HCV and HIV before offering PEP'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Under 1910.1030(f)(3)(ii), source testing applies unless the source's status is already known or the law does not require consent. 'With consent' is a little loose next to state consent laws.",
+          "suggestion": "Optional: say 'as soon as feasible, after consent is obtained'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line ties the OSHA duty to the 72-hour HIV PEP window, which comes from PHS/ADA guidance rather than the OSHA standard. It is accurate, but it mixes the two sources in an item framed as 'under the OSHA standard'.",
+          "suggestion": "Lead D's why with 'the standard says immediately' and present the 72-hour PEP point as supporting clinical context (as the explanation already does)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only A carries a qualifier ('with consent') that matches the regulation's wording. Test-wise students may pick it as the 'careful' option.",
+          "suggestion": "Add a comparable qualifier to one distractor, e.g. B 'Requiring her to be tested for HIV, without her consent, before an evaluation is offered'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0104",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Case-set leakage: R04's stem ('Autoclave B's repeat spore test also grows') and R05's stem ('Once autoclave B is back in service') show that the next step after the first positive was a retest, not a recall or repair. That gives away C in R03, and it rules out B and D too.",
+          "suggestion": "Show R04 only after R03 is answered and locked. Or reword R04's stem so it does not assume R03's answer, e.g. 'The sterilizer is taken out of service, loading is corrected, and the next spore test also grows.' That still discloses a retest, so locking the item order is the better fix."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue 'Recall waits for a second positive' overstates CDC. CDC also describes a more conservative approach that treats any positive as a failure, and that approach is always used for methods other than steam. Implantables are handled differently in any case.",
+          "suggestion": "Change the cue to: 'Steam, first positive with normal mechanical and chemical results: out of service, look for operator error, retest; recall is not required yet.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Phase 'tx' is an odd tag for an office sterilizer-monitoring decision; other items in this set use 'prev'/'fu'.",
+          "suggestion": "Use 'prev' or 'fu', whichever the set uses for office infection control."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The case-set box's 'Patient' is the infection-control coordinator, not a dental patient. The box structure is kept, but the Patient/Chief Complaint labels are strained.",
+          "suggestion": "Acceptable for an office-management case. Optionally relabel the box as a scenario if the template allows it."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue 'Recall waits for a second positive' leaves out CDC's exception for implantables: items other than implantables need not be recalled after a single positive.",
+          "suggestion": "Memory cue: 'First positive: out of service, look for operator error, retest; recall (except implants) waits for a second positive.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation's last sentence ('Only for methods other than steam does CDC go straight to treating items as nonsterile after a first positive') overstates CDC. CDC 2003 presents the conservative approach as an acceptable option for steam too, and as required for non-steam methods.",
+          "suggestion": "Change it to 'For methods other than steam, CDC always uses the conservative approach of treating items as nonsterile after a first positive.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the longest and most complete option and the only one that names all three CDC elements. D is similarly long, which limits the cue.",
+          "suggestion": "Shorten A slightly (e.g. 'Recall loads since its last negative test, fix the cause, then pass three empty-chamber spore tests in a row')."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Case-set interplay: R04's stem ('Autoclave B's repeat spore test also grows') confirms that a retest was the step taken. If a student can read R04 while still on R03, this points to R03's key A over C (recall and repair without a retest).",
+          "suggestion": "Make sure the case-set player reveals R04's stem only after R03 is answered, or reword it: 'Suppose a second spore test from autoclave B also grows...'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'What must happen' overstates CDC category II recommendations as requirements.",
+          "suggestion": "'Under CDC guidance, what should happen before autoclave B is used for patient instruments again?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Surgery 2 weeks away' and 'hold' in the key line up neatly. This is acceptable because it supplies a needed fact (time for a mail-in result), but it does cue C.",
+          "suggestion": "Optional: also add a timing detail to a distractor, e.g. B 'release it the next day once its chemical indicator changes'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'An implantable device' is vague for a dental office (most dental implants arrive presterilized from the manufacturer).",
+          "suggestion": "Name an item that would plausibly be reprocessed in the office, e.g. 'a reusable titanium bone-fixation screw kit to be implanted', or say 'an implantable device that must be sterilized in the office'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

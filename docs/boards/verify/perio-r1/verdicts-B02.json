@@ -1,0 +1,176 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Later items in the same case set say surgery is planned or done: R02 asks about 'the visit before surgery' and R03 says 'Three months after the surgery at tooth 30'. A student who reads ahead can rule out D (repeated instrumentation alone). B, C and A are all surgical, so it removes one distractor rather than giving the key away.",
+        "suggestion": "Make the later stems neutral, e.g. R02 'At the visit before step 3 treatment at tooth 30' and R03 'Three months after step 3 treatment at tooth 30', or make sure R01 is locked before the later stems can be seen."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B (bleeding at the tooth 30 pocket), C (6 mm residual depth) and D (three months since instrumentation) restate findings already in the box, which is the case for surgery. A is the only option that is new and contradicts the box (12% plaque). A test-wise student picks the one finding that is not in the box without knowing the EFP hygiene precondition. 'despite repeated coaching' also makes A the most specific option.",
+        "suggestion": "Write all four options as new findings at the presurgical visit that the student has to judge, e.g. 'BP 136/86', 'LDL cholesterol 150 mg/dL on atorvastatin', 'Bleeding on probing at the tooth 30 pocket', with the key 'Plaque on most surfaces at his last two visits'. Keep it free of a plaque-score cutoff, as PT-10's condition requires."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The key describes a hypothetical finding that conflicts with the box's current 12% plaque score. The conditional 'would be' carries this, but a careful reader may stop at the contradiction.",
+        "suggestion": "Make the hypothetical explicit: 'If which of the following were found at the presurgical visit, should the surgery be postponed?'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option that individualizes the interval ('set by his risk profile'). Test-wise students favor the 'it depends on the patient' option.",
+        "suggestion": "Give one distractor an individualized but wrong rule, e.g. 'Every 1 to 2 months until no site bleeds, then every 18 months', so A has to be recognized from the 3-to-12-month range."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "Only three options (A-C); the format requires four single-best-answer options. The Tarnow and Fletcher scale has only three subclasses, so a fourth plausible option cannot be added as the item stands.",
+        "suggestion": "Recast it as a combined classification with a balanced grid: 'Degree II, subclass A' (key), 'Degree II, subclass B', 'Degree III, subclass A', 'Degree III, subclass B'. Or drop it, since R09 tests the same scale."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The vertical depth of exactly 3 mm sits on the A/B boundary. The key is right ('3 mm or less'), but a boundary value invites disputes and tests rote recall of the inclusive endpoint more than the concept.",
+        "suggestion": "Use 2 mm in the box, or keep 3 mm and state in the explanation that 3 mm itself is subclass A."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "A diagnosis item (phase dx) sits after the post-surgical follow-up item R03, so the case runs plan, plan, follow-up, diagnosis. It also duplicates R09's Tarnow and Fletcher content and memory cue in another case set.",
+        "suggestion": "Move it to the start of the set (diagnosis, then plan, then follow-up), and keep only one Tarnow and Fletcher item per batch or make the two test different cutoffs."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box for a 29-year-old woman with bleeding gums does not say whether she is pregnant or uses hormonal contraception. Sex-steroid hormones are a modifying factor of plaque-induced gingivitis in the 2017 classification, and a careful student will look for them.",
+        "suggestion": "Add 'Not pregnant; no hormonal contraceptives' to the history."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and C are a pair that differ only in extent, which narrows the choice to two. This is acceptable because the extent cutoff is the point being tested.",
+        "suggestion": "Optional: make B 'Gingival health on an intact periodontium' (the 2017 term) so the health distractor reads as plausibly as the gingivitis pair."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D is true only by the EFP definition, in which professional mechanical plaque removal includes calculus. Students trained on US terms (prophylaxis, scaling) may read 'plaque removal' as excluding calculus and choose D as the false statement.",
+        "suggestion": "Write D as 'It is removed by supragingival scaling during professional mechanical plaque removal'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "C, 'It, rather than the biofilm on it, causes her inflammation', reads awkwardly, and it is the only option with a contrast clause.",
+        "suggestion": "Use 'It is itself the primary cause of her gingival inflammation'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Option A, 'Localized gingivitis in remission', tells anyone who reads ahead that her earlier diagnosis was localized gingivitis. That gives away R05 (key C over A, generalized), and C ('a gingivitis patient for life') confirms gingivitis over health or periodontitis.",
+        "suggestion": "Leave the extent out of R07's options: change A to 'Plaque-induced gingivitis in remission' (or 'Gingivitis in remission')."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation names necrotizing periodontitis as the tempting wrong answer, but the box rules it out plainly (papillae intact). The more tempting distractor is the endo-periodontal lesion: a deep pocket reaching a molar furcation. A single normal cold response on a multirooted tooth makes pulpal involvement unlikely but does not exclude it.",
+        "suggestion": "Name the endo-periodontal lesion as the tempting answer and say why the normal cold response, with no caries or large restoration, points away from it."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "C drops the 2017 wording 'direct'.",
+        "suggestion": "Change C to 'Periodontitis as a direct manifestation of systemic disease'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Convergence cue: the key A (Degree II, subclass B) shares 'Degree II' with D and 'subclass B' with B, and C (Degree III, subclass A) shares nothing. The option made of the most-repeated parts is the key, so a test-wise student can pick A knowing neither scale.",
+        "suggestion": "Use a balanced 2x2 grid so every part appears twice, e.g. 'Degree II, subclass B' (key), 'Degree II, subclass A', 'Degree III, subclass B', 'Degree III, subclass A' (or Degree I/II with subclass B/C)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The furcation is measured during an acute abscess. Inflamed, tender tissue lets the probe penetrate further, so furcation and pocket readings are normally recorded after the acute phase. It also duplicates R04's Tarnow and Fletcher content and memory cue.",
+        "suggestion": "Either accept it, or state that the furcation measurements are from the visit after the abscess resolved; keep only one Tarnow and Fletcher item per batch."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, B and D all say to place the chip today; C alone says to hold off, and C is the only option that repeats the stem's word 'label'. The odd-one-out pattern plus the stem echo lets a student choose C without knowing the label's precaution.",
+        "suggestion": "Balance the options: make two of them 'hold off' with different reasons (e.g. 'Hold off: the label limits it to pockets of 4 to 6 mm') and give the 'place' options label-based reasons too (e.g. 'Place it today: the label's only criterion is a pocket of 5 mm or more')."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The key's wording, 'an abscessed pocket', names the diagnosis that R08 asks for (key B, periodontal abscess). A student who reads ahead gets R08 free.",
+        "suggestion": "Word C without the diagnosis, e.g. 'Hold off: the label does not recommend it in a pocket with acute suppuration', or make sure R08 is locked before R10 is shown."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue says 'never into an acute abscess', which is stronger than the label: 'has not been studied and therefore is not recommended'.",
+        "suggestion": "Change the cue to '... not recommended in an acutely abscessed pocket'."
+      }
+    ]
+  }
+]

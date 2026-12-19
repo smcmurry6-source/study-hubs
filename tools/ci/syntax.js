@@ -1,4 +1,4 @@
-// Static checks: every inline <script> and the widget scripts parse, no leftover merge-conflict markers.
+// Static checks: every inline <script>, the widget scripts and generated game bundles parse; no leftover merge-conflict markers.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), os = require('os');
 const root = path.resolve(__dirname, '../..');
 const pages = ['index.html', 'review/index.html', 'about/index.html', ...fs.readdirSync(path.join(root, 'hubs')).map(h => `hubs/${h}/index.html`)].filter(p => fs.existsSync(path.join(root, p)));
@@ -39,6 +39,11 @@ try {
   const st = hubStatus();
   for (const h of Object.keys(st).filter(h => st[h] === 'live' && !P.HUBS.includes(h))) { failed = true; console.error(`✗ sw.js: ${h} is a live hub and isn't in HUBS (its page and content wouldn't be kept for offline)`); }
 } catch (e) { failed = true; console.error('✗ sw.js: its lists could not be read: ' + e.message); }
+// generated game bundles (boards: hubs/boards/game/<bundle>.js, built by tools/build-boards.js)
+for (const h of fs.readdirSync(path.join(root, 'hubs'))) {
+  const g = path.join(root, 'hubs', h, 'game');
+  if (fs.existsSync(g)) for (const f of fs.readdirSync(g).filter(f => f.endsWith('.js')).sort()) check(path.join(g, f), `hubs/${h}/game/${f}`);
+}
 /* a hub's page says whether it has drawn figures (SH_HUB.figures: false when content/ has no figures.js): without it the
    engine asks for content/figures.js and .css every time a lecture with charts opens, and gets a 404 (2026-12-01); and a
    hub that says false while it has the file would never draw its charts' figures */

@@ -1,0 +1,34 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"All three distractors are practice-wide administrative documents (CE transcript, day schedule, fee schedule) that plainly are not patient-specific, so B is the only clinical option and can be picked without knowing the AAPD list.","suggestion":"Use at least one clinical-sounding distractor that AAPD does not list, e.g. 'A photograph of the patient at every visit' or 'A copy of the patient's insurance card at every visit'."},
+ {"check":"ambiguity","severity":"low","detail":"'A written interpretation of each radiograph taken' is a little stronger than the source wording ('radiographs or other images with their interpretation'); the word 'written' is fine for a paper/EHR record but 'each' is not quoted.","suggestion":"Consider 'The interpretation of the radiographs taken' to mirror the source."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Option A is the only one phrased as a conditional with a process ('unless a risk assessment...'), the hallmark of a legal-standard answer; B, C and D are simple yes/no claims, two of them beginning 'Not a breach'.","suggestion":"Give one distractor a similar conditional form, e.g. 'Not a breach unless the recipient discloses it further'."}
+]},
+{"id":"R03","verdict":"pass","issues":[]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Tell-show-do is the only non-pharmacologic, non-restrictive option, so the odd-one-out is obvious from the option set alone (consistent with difficulty 1).","suggestion":"Optionally swap one distractor for another basic-sounding technique outside communicative guidance, keeping a single communicative option."},
+ {"check":"citation","severity":"low","detail":"B's why line says AAPD 'lists' nitrous oxide/oxygen among techniques needing consent; the quoted text says only 'All other behavior guidance techniques require informed consent' and does not name nitrous explicitly.","suggestion":"Reword B's why: 'Nitrous oxide/oxygen is not communicative guidance, and AAPD says all other techniques require informed consent.'"}
+]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The stem never gives the patient's sex, but option B and the D why line say 'herself'/'her'.","suggestion":"Write 'A 17-year-old girl' in the stem, or make B 'The patient'."},
+ {"check":"giveaway","severity":"low","detail":"The stem states the court order of emancipation outright, which makes the item a recall of one sentence; acceptable at difficulty 1.","suggestion":"None required; optionally compare against a mature-minor or unemancipated scenario in a sibling item."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The key is the only option that carries its own justification ('HIPAA permits this disclosure for treatment') and echoes 'HIPAA' from the stem; the distractors are bare nouns.","suggestion":"Shorten A to 'No signed form or agreement' and leave the reason to the explanation."},
+ {"check":"rationale","severity":"low","detail":"The explanation and A's why line bring in minimum necessary, which the stem does not ask about.","suggestion":"Drop the minimum-necessary clause or move it to the memory cue only."}
+]},
+{"id":"R08","verdict":"fix","issues":[
+ {"check":"citation","severity":"medium","detail":"Key C asserts that chart retention 'is set by state rules, not by HIPAA'. The only verified support (REC-4) says retention of child records 'varies greatly by jurisdiction'; the claim that HIPAA sets no chart-retention period is HPA-20's unquoted inference, and REC-4's conditions say items must not key on it. (Substantively it is true, though some federal programs such as CMS also impose retention periods, so 'state rules' alone is not complete.)","suggestion":"Reword C to what the source supports: 'Hold off: check the jurisdiction's retention requirement for child patients' records first', and change C's and D's why lines to say HIPAA's 6-year rule (quoted in HPA-20) covers HIPAA-required documentation such as Notice acknowledgments."},
+ {"check":"rationale","severity":"low","detail":"B's why says child chart retention 'is set by jurisdiction', and the explanation's last sentence states HIPAA's rule is not a chart-retention period, again leaning on the unquoted inference.","suggestion":"Align with the reworded key; cite the 164.530(j)(2) quote for what the 6 years covers."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A (hand over the full chart) and D ('HIPAA bars telling a spouse', an absolute) are easy to eliminate, leaving B vs C.","suggestion":"Replace A with a subtler over-disclosure, e.g. 'Review his full medical history with both of them before giving the instructions'."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"D is the longest and most complete option (correction, initials and date), matching the textbook phrase.","suggestion":"Lengthen C to a similar detail level, e.g. 'Black out the wrong number and write the right one beside it with initials and date'."},
+ {"check":"rationale","severity":"low","detail":"The explanation says risk-management reviews warn 'any alteration of a chart damages the dentist's defense'; RM-9 is about alterations after a claim or notice letter, and the stem says no claim exists. As written it could suggest proper corrections are harmful.","suggestion":"Say instead that replacing or concealing entries looks like tampering, and that after a complaint or claim no changes should be made at all (REC-3)."}
+]}
+]

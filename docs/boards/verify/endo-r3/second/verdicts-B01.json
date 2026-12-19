@@ -1,0 +1,94 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Only the key repeats the box's systemic findings ('fever and malaise often come with it'), so a student can match B to the box without knowing what defines an acute apical abscess. D also uses an absolute ('No apical diagnosis applies') that no other option uses, which makes it easy to cross out. That leaves the key as the only plausible statement.",
+        "suggestion": "Give every option the same kind of reason, with none restating the box's systemic signs. For example B: 'It is an acute apical abscess, because the onset was rapid with swelling.' Replace D with a plausible category plus a reason, such as 'It is asymptomatic apical periodontitis, because a radiolucency is present.' Keep fever and malaise in the explanation."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C's reason ('because a lesion is present') is a weak lure, because a radiolucency is not what defines symptomatic apical periodontitis.",
+        "suggestion": "Use the tenderness instead: 'It is symptomatic apical periodontitis, because the tooth is tender to percussion.' That is the real trap."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and D are mirror options (debride without an antibiotic vs. debride plus an antibiotic), which tells a test-wise student that one of them is the answer. A's 'adds nothing to it' is also an absolute.",
+        "suggestion": "This is acceptable as written. If you revise, make B or C debride today too, for example 'Debride the canal today and prescribe an antibiotic only if the swelling grows,' so the pair stands out less."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "R06 tests almost the same distinction as R01 in the other case set (acute vs. chronic apical abscess vs. symptomatic apical periodontitis), with nearly the same why lines. The two items overlap in the bank.",
+        "suggestion": "Keep both if the sets are served apart. Otherwise give R06 a different angle, for example a distractor about why a fluctuant swelling without systemic signs is still an acute apical abscess and not cellulitis."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation and D's why line depend on definitive care having been done at the first visit ('once definitive care is done'), but the stem only says 'She returns 2 days later.' Naming the treatment would give away R07's key. The answer stays D either way.",
+        "suggestion": "Use neutral wording that does not reveal R07: 'She returns 2 days after her first-visit treatment.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line says an oral drug 'does reach the periapical tissues'. The cited AAE source also notes that pus in an abscess limits blood supply and drug reach, so the flat statement is slightly too strong.",
+        "suggestion": "Change it to: 'The periapical bone is vascularized, so an oral drug reaches it (though pus limits it); what it cannot reach is the inside of the necrotic canal.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item is tagged phase 'dx', but it asks the student to explain treatment to the patient, not to make a diagnosis.",
+        "suggestion": "Retag the phase as 'tx', or as the bank's patient-education phase if it has one."
+      }
+    ]
+  }
+]

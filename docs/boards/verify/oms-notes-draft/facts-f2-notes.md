@@ -1,0 +1,8 @@
+# f2 (DSO, PXB, OAC, NVI): notes, 2026-12-16
+- 24 records: DSO-1..6 (dry socket), PXB-1..6 (post-extraction bleeding, surgical side), OAC-1..6 (oroantral communication, root in sinus), NVI-1..6 (IAN/lingual nerve injury). check-quotes: 103 cites, 0 missing.
+- Partial: DSO-6 (curettage: the Taberner-Vallverdú 2015 SR recommends curettage + irrigation; "no curettage" teaching has no source here, so don't key it either way), PXB-3 (bone wax and "LA with vasoconstrictor as a step" not sourced; only the vasoconstriction mechanism), NVI-5 (anesthesia and dysesthesia definitions only implied).
+- Gaps: dry socket onset "day 2-4" (sources say 1-3 / 2-3 days); a prior dry socket as a risk factor; bone wax; reactionary bleeding's vasoconstrictor mechanism and the "7-10 day" secondary hemorrhage (Cochrane CD011930 table, unreadable: abstract only); dysesthesia definition; the seven Rood and Shehab signs (NVI-3 has the Sarikov panoramic list; another group may own Rood and Shehab); nose-blowing test cautions beyond "never probe".
+- Disagreements in conditions/stem_names: OAC size cutoffs (Khandelwal <2 mm heals, >4 mm at risk vs Oliva <3 mm, >3-5 mm surgery); lingual flap retraction (PLoS One 2023 vs Petroni 2021); OAC antibiotic/decongestant regimen is one review's protocol.
+- Cochrane sources (dry socket 2022, PEB 2018) are read as abstracts only (publisher blocks full text by script).
+- Existing records relied on, not restated: AC-1..AC-5, BLD-1..BLD-12 (TXA, bleeding disorders), AB-1..AB-7 (antibiotics), LA-41 (AAPD paresthesia).
+- dso-scoping-2022 is the accepted manuscript on White Rose (Leeds) open repository; its PDF text has line numbers, so quotes stay within one line.

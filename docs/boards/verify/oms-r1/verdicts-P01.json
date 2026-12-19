@@ -1,0 +1,45 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The box says tooth 30's crown is fractured to below the bone level with two separate roots, which usually means sectioning or a surgical approach, while the stem calls it an 'uncomplicated extraction'. The key still holds (continue warfarin for minor oral surgery at INR 2.8), but the two descriptions clash a little.","suggestion":"Change the box to 'fractured to the gingival margin' or the stem to 'a simple extraction, sectioning the roots if needed', so the box matches the 'uncomplicated' wording the AC-1 rule depends on."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"He takes warfarin, and azithromycin can raise the INR. A single dose has little clinical effect, but neither the explanation nor option B's why line mentions it.","suggestion":"Add a short clause to the explanation: a single dose of azithromycin has little effect on his INR."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"Because he is on warfarin, SDCEP sends him for emergency care if pressure fails, with no second round of pressure. Option B's why line says this, but the explanation doesn't mention that a patient not on anticoagulants would repeat the pressure once first.","suggestion":"Optional: add 'unlike a patient not on anticoagulants, he does not repeat the pressure before seeking care'."}
+]},
+{"id":"R04","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"The stem says 'Using the AAOMS 2022 case definition'. The only AAOMS 2022 case definition is the one for MRONJ, so the stem names the diagnosis and option D can be picked without reading the box.","suggestion":"Make the stem 'Which is the most likely diagnosis of the unhealed socket of tooth 19?' and keep the AAOMS 2022 criteria in the explanation."},
+{"check":"rationale","severity":"low","detail":"The panoramic radiograph rules out jaw metastasis with no biopsy. That is acceptable for the case definition, but the item could teach that a biopsy is taken when metastasis is suspected.","suggestion":"Optional: add 'a biopsy is taken if metastasis is suspected' to option C's why line."}
+]},
+{"id":"R05","verdict":"fix","issues":[
+{"check":"ambiguity","severity":"medium","detail":"The box says only that caries 'has destroyed most of the crown'. It doesn't say tooth 3 is nonrestorable. If it can be restored, root canal treatment with a post, core and crown also keeps the roots and is arguably better than removing the crown, so the item depends on an unstated fact.","suggestion":"Add 'crown nonrestorable' to tooth 3's line in the box (e.g. 'caries has destroyed most of the crown; not restorable; roots and periodontium sound')."},
+{"check":"giveaway","severity":"medium","detail":"Options B, C and D are all extractions of tooth 3 (forceps, primary closure, surgical). A is the only option that is not an extraction, so a student can pick it as the odd one out without knowing the AAOMS advice.","suggestion":"Swap one extraction distractor for a different kind of option, e.g. 'Extract tooth 3 after a 2-month break from zoledronic acid' (AAOMS doesn't support a drug holiday for cancer-dose therapy) or 'Leave the decayed crown untreated and review at recall'."}
+]},
+{"id":"R06","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"A, C and D all start 'Place one...', and B is the only 'Avoid' option. B also repeats the box's 'IV zoledronic acid for cancer' word for word. The odd one out plus the echoed box wording point to the key.","suggestion":"Vary the distractors' wording and make one of them a non-placement option that is still wrong, e.g. 'Delay the implant 3 months after a break from zoledronic acid'. Shorten B to 'Avoid implants while her current therapy continues'."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The stem restates the key findings (bilateral swelling under the chin and both sides of the mandible, raised floor of the mouth), which makes the item easier than its tagged cognitive level 3.","suggestion":"Make the stem 'Which is the most likely diagnosis?' and let the box carry the findings."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The absolute word 'alone' appears only in distractors B and C, which flags them as wrong.","suggestion":"Drop 'alone' (e.g. 'Streptococcus pyogenes spread down from an infected pharynx') or add a qualifier to D as well."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"B, C and D all end with 'oral amoxicillin', and A is the only option without it.","suggestion":"Take amoxicillin out of one distractor, e.g. make D 'Incise and drain the swelling chairside and review tomorrow'."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The memory cue says 'A at the occlusal plane', but the definition and option A's why line say 'at or above'.","suggestion":"Make the cue 'A at or above the occlusal plane'."}
+]},
+{"id":"R11","verdict":"pass","issues":[
+{"check":"citation","severity":"low","detail":"The stem credits the CBCT step to 'the AAOMS review', but the direct recommendation ('Preoperative CBCT is recommended...') comes from Elkhateeb 2018. The AAOMS white paper only says that knowing the canal's position 'informs the operative approach' and found no evidence that routine CBCT lowers injury.","suggestion":"Make the stem '...which next imaging step is supported before surgery...', or cite both sources in the explanation."},
+{"check":"giveaway","severity":"low","detail":"Key A is slightly the longest and most specific option ('in three planes'), and the why lines repeat that phrase.","suggestion":"Shorten A to 'A cone-beam CT of tooth 17 and the canal'."}
+]},
+{"id":"R12","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"Lingual flap retraction protects the lingual nerve, not the inferior alveolar nerve, so option B's 'to protect the nerve' is anatomically muddled. Option C's 'with no follow-up' is a weak, absolute distractor.","suggestion":"Make B 'Full removal of tooth 17 after sectioning the crown and roots', and C 'Leave tooth 17 in place and review it at recall'."},
+{"check":"ambiguity","severity":"low","detail":"R11's explanation names coronectomy among the planning options, which hints at R12 if explanations are shown between the items of the case set.","suggestion":"Drop 'coronectomy' from R11's explanation, or leave as is if the case set shows no feedback until the last item."}
+]},
+{"id":"R13","verdict":"pass","issues":[
+{"check":"style","severity":"low","detail":"Naming two reviews in the stem ('Following the reviews by Sarikov 2014 and Tank 2025') is unusual for a board-style item, and Tank 2025 is a narrative review in Cureus, a fairly weak source to anchor the key on.","suggestion":"Make the stem 'what is the best next step?' and give the sources in the explanation."}
+]}
+]

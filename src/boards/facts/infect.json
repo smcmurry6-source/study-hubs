@@ -1,0 +1,2756 @@
+{
+ "unit": "infect",
+ "note": "Fact records for the boards hub. Schema and rules: src/boards/facts/README.md. Quotes are verified by tools/boards/check-quotes.mjs.",
+ "facts": [
+  {
+   "id": "SP-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Infection requires every link of the chain of infection: a pathogen of sufficient virulence and number, a reservoir or source where it survives and multiplies, a mode of transmission, a portal of entry, and a susceptible (nonimmune) host. Infection control works by breaking one or more of these links.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; Introduction. The guideline lists the five conditions, not a named six-link model; don't key on a sixth link such as 'portal of exit'.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Introduction",
+     "quote": "a pathogenic organism of sufficient virulence and in adequate numbers to cause disease;"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Introduction",
+     "quote": "a portal of entry through which the pathogen can enter the host; and"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Introduction",
+     "quote": "Effective infection-control strategies prevent disease transmission by interrupting one or more links in the chain."
+    }
+   ],
+   "units": [
+    "infect",
+    "micro"
+   ],
+   "topic": "chain-of-infection",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "SP-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In dental settings, organisms spread four ways: direct contact with a patient's blood, saliva or other materials; indirect contact with contaminated instruments, equipment or surfaces; droplets (spatter) that land on conjunctival, nasal or oral mucosa after traveling a short distance; and inhaled airborne organisms that stay suspended a long time. Handpiece and scaler spray is mostly large-particle spatter that settles quickly; aerosols are the respirable particles under 10 µm that can stay airborne and be inhaled.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; Introduction and the PPE background section. Dental dams and high-velocity evacuation are the work practices the guideline names to limit spatter and aerosols.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Introduction",
+     "quote": "1) direct contact with blood, oral fluids, or other patient materials; 2) indirect contact with contaminated objects (e.g., instruments, equipment, or environmental surfaces);"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Introduction",
+     "quote": "and 4) inhalation of airborne microorganisms that can remain suspended in the air for long periods"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Personal Protective Equipment",
+     "quote": "The spray also might contain certain aerosols (i.e., particles of respirable size, <10 µm)."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Personal Protective Equipment",
+     "quote": "This spatter travels only a short distance and settles out quickly"
+    }
+   ],
+   "units": [
+    "infect",
+    "micro"
+   ],
+   "topic": "transmission-routes",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "SP-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Standard Precautions are the minimum practices used for every patient, whatever the patient's known or suspected infection status. CDC's 2016 list of their elements: hand hygiene, PPE, respiratory hygiene/cough etiquette, sharps safety, safe injection practices, sterile instruments and devices, and clean and disinfected environmental surfaces.",
+   "conditions": "CDC, Summary of Infection Prevention Practices in Dental Settings (2016), which reaffirms the 2003 guideline; 'Standard Precautions' section. The 2003 guideline's recommendation is to use them for all patient encounters (category IA, IC).",
+   "cites": [
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Standard Precautions",
+     "quote": "Standard Precautions are the minimum infection prevention practices that apply to all patient care, regardless of suspected or confirmed infection status of the patient"
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Standard Precautions",
+     "quote": "3. Respiratory hygiene / cough etiquette. 4. Sharps safety (engineering and work practice controls). 5. Safe injection practices (i.e., aseptic technique for parenteral medications)."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Standard Precautions",
+     "quote": "6. Sterile instruments and devices. 7. Clean and disinfected environmental surfaces."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / II. Preventing Transmission of Bloodborne Pathogens",
+     "quote": "Use standard precautions (OSHA's bloodborne pathogen standard retains the term universal precautions) for all patient encounters (IA, IC)"
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "standard-precautions",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "SP-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Universal precautions (blood and blood-contaminated fluids treated as infectious) were expanded by CDC in 1996 into standard precautions, which cover blood; every body fluid, secretion and excretion (sweat excepted), bloody or not; nonintact skin; and mucous membranes. Because saliva has always been treated as potentially infectious in dentistry, the two work the same way in dental practice. OSHA's bloodborne pathogens standard still uses the term universal precautions.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; Introduction and recommendation II. Sweat is the one body fluid excluded.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Introduction",
+     "quote": "in 1996, CDC expanded the concept and changed the term to standard precautions"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Introduction",
+     "quote": "Standard precautions apply to contact with 1) blood; 2) all body fluids, secretions, and excretions (except sweat), regardless of whether they contain blood; 3) nonintact skin; and 4) mucous membranes."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Introduction",
+     "quote": "thus, no operational difference exists in clinical dental practice between universal precautions and standard precautions."
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "standard-precautions",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "SP-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Transmission-Based Precautions are the second tier, used when Standard Precautions alone cannot stop spread of a disease transmitted by contact, droplet or airborne routes; they are always added to Standard Precautions, never used instead of them. Dental offices are not usually built for all of them (e.g., Airborne Precautions for suspected TB, measles or chickenpox), so the office screens patients at entry and puts off non-urgent care until the patient stops being infectious, or refers urgent care to a setting with the right precautions.",
+   "conditions": "CDC, Summary of Infection Prevention Practices in Dental Settings (2016), which reaffirms the 2003 guideline; 'Standard Precautions' section; the 2003 guideline also lists isolation, ventilation, respirators and postponing nonemergency care as possible measures. Active TB specifics are TB-1.",
+   "cites": [
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Standard Precautions",
+     "quote": "When Standard Precautions alone cannot prevent transmission, they are supplemented with Transmission-Based Precautions."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Standard Precautions",
+     "quote": "and are always used in addition to Standard Precautions."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Standard Precautions",
+     "quote": "this includes rescheduling non-urgent dental care until the patient is no longer infectious or referral to a dental setting with appropriate infection prevention precautions when urgent dental treatment is needed."
+    }
+   ],
+   "see": [
+    "TB-1"
+   ],
+   "units": [
+    "infect",
+    "medcx"
+   ],
+   "topic": "transmission-based-precautions",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "SP-6",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Safe injection practices became a formal element of Standard Precautions. A needle or syringe is never used for more than one patient, even if the needle is changed; every entry into a medication container uses a new needle and a new syringe, even for another dose for the same patient. Single-dose vials are preferred, are never used for more than one patient, and their leftovers are never pooled. With a dental cartridge syringe, the needle and the anesthetic cartridge are single-patient, and the syringe is cleaned and heat-sterilized before the next patient.",
+   "conditions": "CDC, Summary of Infection Prevention Practices in Dental Settings (2016), which reaffirms the 2003 guideline; Safe Injection Practices; the 2003 guideline had these under Aseptic Technique for Parenteral Medications (syringe to multiple patients, category IA). 'One needle, one syringe, one patient' is our summary, not CDC's wording.",
+   "cites": [
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Safe Injection Practices",
+     "quote": "CDC now considers safe injection practices to be a formal element of Standard Precautions."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Safe Injection Practices",
+     "quote": "Medication containers (single and multidose vials, ampules, and bags) are entered with a new needle and new syringe, even when obtaining additional doses for the same patient."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / Aseptic Technique for Parenteral Medications",
+     "quote": "Do not administer medication from a syringe to multiple patients, even if the needle on the syringe is changed (IA)"
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Safe Injection Practices (note on local anesthesia)",
+     "quote": "When using a dental cartridge syringe to administer local anesthesia, do not use the needle or anesthetic cartridge for more than one patient."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Safe Injection Practices",
+     "quote": "Do not combine the leftover contents of single-use vials for later use."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Safe Injection Practices (note on local anesthesia)",
+     "quote": "Ensure that the dental cartridge syringe is appropriately cleaned and heat sterilized before use on another patient."
+    }
+   ],
+   "units": [
+    "infect",
+    "oms"
+   ],
+   "topic": "safe-injection",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "SP-7",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Multidose vials: disinfect the rubber septum with alcohol before piercing; dedicate the vial to one patient whenever possible; a vial shared among patients stays in a centralized medication area, out of the operatory; one that enters the operatory becomes single-patient and is discarded right after use. Date it when first opened and discard it within 28 days unless the manufacturer gives a shorter or longer date.",
+   "conditions": "CDC, Summary of Infection Prevention Practices in Dental Settings (2016), which reaffirms the 2003 guideline; Safe Injection Practices, recommendation 8. The 2003 guideline specified 70% alcohol for the access diaphragm (IA); the 28-day rule is from 2016. Single-dose vials are still preferred (SP-6).",
+   "cites": [
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Safe Injection Practices",
+     "quote": "Date multidose vials when first opened and discard within 28 days, unless the manufacturer specifies a shorter or longer date for that opened vial."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Safe Injection Practices",
+     "quote": "If a multidose vial enters the immediate patient treatment area, it should be dedicated for single-patient use and discarded immediately after use."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / Aseptic Technique for Parenteral Medications",
+     "quote": "Cleanse the access diaphragm with 70% alcohol before inserting a device into the vial (IA)"
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Safe Injection Practices",
+     "quote": "Dedicate multidose vials to a single patient whenever possible."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Safe Injection Practices",
+     "quote": "restricted to a centralized medication area and should not enter the immediate patient treatment area"
+    }
+   ],
+   "see": [
+    "SP-6"
+   ],
+   "units": [
+    "infect",
+    "oms"
+   ],
+   "topic": "safe-injection",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "HH-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Hand hygiene is the single most important measure against spreading infection. Perform it when hands are visibly soiled; after touching, barehanded, objects likely contaminated with blood, saliva or respiratory secretions; before and after treating each patient; before putting on gloves; and immediately after taking gloves off.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; recommendation III.A.2 (categories IA to IC); the 2016 summary repeats the same five indications. Gloves never replace hand hygiene.",
+   "cites": [
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Hand Hygiene",
+     "quote": "Hand hygiene is the most important measure to prevent the spread of infections among patients and DHCP."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / III. Hand Hygiene",
+     "quote": "after barehanded touching of inanimate objects likely to be contaminated by blood, saliva, or respiratory secretions"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / III. Hand Hygiene",
+     "quote": "c. before and after treating each patient (IB); d. before donning gloves (IB); and e. immediately after removing gloves (IB, IC)"
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "hand-hygiene",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "HH-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For routine exams and nonsurgical procedures, hands may be cleaned with plain or antimicrobial soap and water, or with an alcohol-based hand rub. When hands are visibly soiled (dirt, blood, body fluids), soap and water is required; the alcohol rub is only for hands that are not visibly soiled.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; recommendation III.A.1 (IA); the 2016 summary says the same. Follow the product's instructions.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / III. Hand Hygiene",
+     "quote": "Perform hand hygiene with either a nonantimicrobial or antimicrobial soap and water when hands are visibly dirty or contaminated with blood or other potentially infectious material. If hands are not visibly soiled, an alcohol-based hand rub can also be used."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Hand Hygiene",
+     "quote": "Use soap and water when hands are visibly soiled (e.g., blood, body fluids); otherwise, an alcohol-based hand rub may be used."
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "hand-hygiene",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "HH-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Before oral surgery, perform surgical hand antisepsis and then put on sterile surgeon's gloves: either antimicrobial soap and water, or soap and water followed by drying and an alcohol-based surgical scrub with persistent activity. It aims to remove transient flora and cut resident flora for as long as the procedure lasts, in case a glove is punctured; persistence matters because microbes multiply in the moist space under gloves.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; recommendation III.A.3 (IB) and the Hand Hygiene background. Oral surgery here means procedures that expose normally sterile tissue (biopsy, periodontal, apical and implant surgery, surgical extractions). Transient flora are removed by routine handwashing; resident flora are harder to remove.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / III. Hand Hygiene",
+     "quote": "For oral surgical procedures, perform surgical hand antisepsis before donning sterile surgeon's gloves."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / III. Hand Hygiene",
+     "quote": "or soap and water followed by drying hands and application of an alcohol-based surgical hand-scrub product with persistent activity (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Hand Hygiene",
+     "quote": "The purpose of surgical hand antisepsis is to eliminate transient flora and reduce resident flora for the duration of a procedure"
+    }
+   ],
+   "units": [
+    "infect",
+    "oms"
+   ],
+   "topic": "hand-hygiene",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "HH-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Keep fingernails short with smooth, filed edges; artificial nails or extenders are not worn when treating high-risk patients and are usually not recommended. Hand or nail jewelry is not worn if it makes gloving harder or compromises glove fit. Lotions prevent dryness, but petroleum or other oil-based lotions weaken latex gloves and raise their permeability, so they are used only at the end of the work day. Soap or lotion dispensers are never topped off.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; recommendations III.A.4 and III.B: short nails and jewelry category II, artificial nails with high-risk patients IA, topping off IA. The ADA's latex page adds that oil-based lotions can solubilize latex proteins.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / III.B Special Considerations for Hand Hygiene and Glove Use",
+     "quote": "Keep fingernails short with smooth, filed edges to allow thorough cleaning and prevent glove tears (II)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / III.B Special Considerations for Hand Hygiene and Glove Use",
+     "quote": "Do not wear hand or nail jewelry if it makes donning gloves more difficult or compromises the fit and integrity of the glove (II)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Hand Hygiene / Lotions",
+     "quote": "petroleum-based lotion formulations can weaken latex gloves and increase permeability. For that reason, lotions that contain petroleum or other oil emollients should only be used at the end of the work day"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / III. Hand Hygiene",
+     "quote": "Do not add soap or lotion to (i.e., top off) a partially empty dispenser (IA)"
+    }
+   ],
+   "see": [
+    "LX-1"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "hand-hygiene",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "PPE-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Wear medical gloves whenever contact with blood, saliva, other potentially infectious material or mucous membranes is possible. Use a new pair for each patient, remove them promptly and wash hands right after. Exam and surgeon's gloves are never washed before use, and never washed, disinfected or sterilized for reuse. A torn, cut or punctured glove comes off as soon as feasible and hands are washed before regloving. Puncture- and chemical-resistant utility gloves are used for instrument cleaning and housekeeping.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; recommendation IV.C (IB, IC); the 2016 summary repeats it. OSHA's bloodborne pathogens standard makes the no-washing rule for disposable gloves a regulation.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IV.C Gloves",
+     "quote": "Wear a new pair of medical gloves for each patient, remove them promptly after use, and wash hands immediately"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IV.C Gloves",
+     "quote": "Do not wash surgeon's or patient examination gloves before use or wash, disinfect, or sterilize gloves for reuse (IB, IC)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IV.C Gloves",
+     "quote": "Remove gloves that are torn, cut, or punctured as soon as feasible and wash hands before regloving (IB, IC)"
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(d)(3)(ix) Gloves",
+     "quote": "Disposable (single use) gloves shall not be washed or decontaminated for re-use."
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "ppe-gloves",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "PPE-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Sterile surgeon's gloves are worn for oral surgical procedures. CDC makes no recommendation on double gloving: it lowers inner-glove perforation and visible blood on the hands, but has not been shown to prevent disease transmission (an unresolved issue).",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; recommendation IV.D (sterile gloves IB; double gloving 'unresolved issue'). Don't key double gloving as recommended or as discouraged.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IV.D Sterile Surgeon's Gloves and Double Gloving",
+     "quote": "Wear sterile surgeon's gloves when performing oral surgical procedures (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IV.D Sterile Surgeon's Gloves and Double Gloving",
+     "quote": "the effectiveness of wearing two pairs of gloves in preventing disease transmission has not been demonstrated (Unresolved issue)."
+    }
+   ],
+   "see": [
+    "HH-3"
+   ],
+   "units": [
+    "infect",
+    "oms"
+   ],
+   "topic": "ppe-gloves",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "PPE-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "During procedures likely to splash or spatter blood or body fluids, wear a surgical mask plus protective eyewear that has solid side shields, or else a face shield. Change the mask between patients, and during treatment if it becomes wet. Reusable eyewear and face shields are cleaned with soap and water between patients, and cleaned and disinfected when visibly soiled. A surgical mask is not a respirator: most do not protect against TB, for which a NIOSH-certified respirator such as an N95 is used.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; recommendation IV.A (mask and eyewear IB, IC; mask change IB; eyewear cleaning II) and the masks background. Active TB management is TB-1.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IV.A Masks, Protective Eyewear, and Face Shields",
+     "quote": "Wear a surgical mask and eye protection with solid side shields or a face shield to protect mucous membranes of the eyes, nose, and mouth during procedures likely to generate splashing or spattering of blood or other body fluids"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IV.A Masks, Protective Eyewear, and Face Shields",
+     "quote": "Change masks between patients or during patient treatment if the mask becomes wet (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Masks, Protective Eyewear, Face Shields",
+     "quote": "The majority of surgical masks are not NIOSH-certified as respirators, do not protect the user adequately from exposure to TB"
+    }
+   ],
+   "see": [
+    "TB-1"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "ppe-face",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "PPE-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Protective clothing (gown, lab coat or uniform) covers personal clothing and skin, such as forearms, likely to be soiled with blood, saliva or other potentially infectious material; change it when visibly soiled, and immediately or as soon as feasible when blood or fluid soaks through. All PPE (gloves, mask, eyewear, gown) is removed before leaving the work area, and hand hygiene is always the last step after removing PPE. Ordinary work clothes such as scrubs are not PPE.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; recommendation IV.B (IB, IC; removal IC) and the PPE background; the 2016 summary adds the hand-hygiene-last line. The work area includes patient care, instrument processing and laboratory areas.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IV.B Protective Clothing",
+     "quote": "change immediately or as soon as feasible if penetrated by blood or other potentially infectious fluids (IB, IC)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IV.B Protective Clothing",
+     "quote": "Remove barrier protection, including gloves, mask, eyewear, and gown before departing work area"
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Personal Protective Equipment",
+     "quote": "Hand hygiene is always the final step after removing and disposing of PPE."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Personal Protective Equipment",
+     "quote": "General work clothes (e.g., uniforms, scrubs, pants, and shirts) are neither intended to protect against a hazard nor considered PPE."
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "ppe-clothing",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "PPE-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Under OSHA's Bloodborne Pathogens standard, PPE is the employer's legal duty: the employer provides appropriate PPE at no cost to the employee, in the right sizes and readily accessible, along with hypoallergenic, powderless or similar alternatives for employees allergic to the usual gloves, and cleans, launders, repairs, replaces and disposes of it at no cost. All PPE must be removed before leaving the work area.",
+   "conditions": "OSHA 29 CFR 1910.1030(d)(3), a federal regulation (CDC's guidance on the same points is a recommendation). The OSHA standard is the source of CDC's IC category for PPE.",
+   "stem_names": [
+    "OSHA"
+   ],
+   "cites": [
+    {
+     "src": "osha-bbp",
+     "loc": "(d)(3)(i) Personal Protective Equipment",
+     "quote": "When there is occupational exposure, the employer shall provide, at no cost to the employee, appropriate personal protective equipment"
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(d)(3)(iii) Accessibility",
+     "quote": "Hypoallergenic gloves, glove liners, powderless gloves, or other similar alternatives shall be readily accessible to those employees who are allergic to the gloves normally provided."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(d)(3)(iv) Cleaning, Laundering, and Disposal",
+     "quote": "The employer shall clean, launder, and dispose of personal protective equipment required by paragraphs (d) and (e) of this standard, at no cost to the employee."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(d)(3)(vii)",
+     "quote": "All personal protective equipment shall be removed prior to leaving the work area."
+    }
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "ppe-osha",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "LX-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Three glove-related skin reactions: irritant contact dermatitis is common and nonallergic (dry, itchy, irritated skin at the contact site); allergic contact dermatitis is type IV (delayed) hypersensitivity to rubber-processing chemicals such as accelerators (in latex, nitrile or neoprene gloves) or to methacrylates and glutaraldehyde, a rash starting hours after contact and confined to the area; true latex allergy is type I (IgE, immediate) hypersensitivity to natural rubber latex proteins, usually within minutes, and can be systemic, up to anaphylaxis. Type IV is diagnosed by patch testing.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; Contact Dermatitis and Latex Hypersensitivity; the ADA's latex page (updated 2023) agrees and adds that nitrile and vinyl lack the latex protein. Prevalence figures differ between the sources (ADA: about 1% of the public and 8-12% of health care workers), so don't key on a percentage.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Contact Dermatitis and Latex Hypersensitivity",
+     "quote": "Irritant contact dermatitis is common, nonallergic, and develops as dry, itchy, irritated areas on the skin around the area of contact."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Contact Dermatitis and Latex Hypersensitivity",
+     "quote": "allergic contact dermatitis (type IV hypersensitivity) can result from exposure to accelerators and other chemicals used in the manufacture of rubber gloves"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Contact Dermatitis and Latex Hypersensitivity",
+     "quote": "Latex allergy (type I hypersensitivity to latex proteins) can be a more serious systemic allergic reaction, usually beginning within minutes of exposure but sometimes occurring hours later"
+    },
+    {
+     "src": "ada-latex",
+     "loc": "Risk Factors for Allergic Reactions to Latex",
+     "quote": "Type IV hypersensitivity is typically diagnosed through the process of patch testing"
+    }
+   ],
+   "see": [
+    "LA-66"
+   ],
+   "units": [
+    "infect",
+    "medcx"
+   ],
+   "topic": "latex",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "LX-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Glove powder carries latex proteins: powdered latex gloves put more protein on the skin and, when put on or taken off, aerosolize it so it is inhaled. Powder-free, reduced-protein latex gloves (or nonlatex nitrile or vinyl) lower exposure, and the FDA banned powdered latex gloves in 2017. Petroleum- or oil-based hand lotions degrade latex gloves.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; Latex background (NIOSH's powder-free advice); the 2017 FDA ban is from the ADA's latex page (2023), not the 2003 guideline.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Contact Dermatitis and Latex Hypersensitivity",
+     "quote": "Natural rubber latex proteins responsible for latex allergy are attached to glove powder."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Contact Dermatitis and Latex Hypersensitivity",
+     "quote": "when powdered latex gloves are donned or removed, latex protein/powder particles become aerosolized and can be inhaled"
+    },
+    {
+     "src": "ada-latex",
+     "loc": "Risk Factors for Allergic Reactions to Latex",
+     "quote": "At that time, the U.S. Food and Drug Administration (FDA) banned powdered latex gloves"
+    },
+    {
+     "src": "ada-latex",
+     "loc": "Key Points",
+     "quote": "Oil-based hand lotions can damage latex gloves and increase the risk of allergic reactions."
+    }
+   ],
+   "see": [
+    "HH-4"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "latex",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "LX-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Ask every patient about latex allergy in the health history, and send suspected cases for a medical consultation. Patients and staff with latex allergy get a latex-safe environment: no direct contact with latex and all latex products removed from their vicinity (latex items that can't be removed are covered or isolated). A latex-allergic patient can be scheduled as the first appointment of the day to limit exposure to airborne latex particles, and latex-free emergency kits are kept available at all times. Risk factors include other allergies, spina bifida, urogenital anomalies, and allergy to foods such as avocado, kiwi, nuts or banana.",
+   "conditions": "CDC, Guidelines for Infection Control in Dental Health-Care Settings, 2003 (MMWR 52 RR-17), still CDC's current dental guideline; recommendation V.A (screening and latex-safe environment IB; latex-free emergency kits II); the first-appointment advice is a 'can be' consideration in the background text, not a numbered recommendation. Hidden latex in dentistry: prophy cups, rubber dams, orthodontic elastics, medication vials.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / V. Contact Dermatitis and Latex Hypersensitivity",
+     "quote": "Screen all patients for latex allergy (e.g., take health history and refer for medical consultation when latex allergy is suspected) (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Contact Dermatitis and Latex Hypersensitivity",
+     "quote": "should be in a latex-safe environment with all latex-containing products removed from their vicinity"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Contact Dermatitis and Latex Hypersensitivity",
+     "quote": "Patients with latex allergy can be scheduled for the first appointment of the day to minimize their inadvertent exposure to airborne latex particles."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Contact Dermatitis and Latex Hypersensitivity",
+     "quote": "a history of spina bifida, urogenital anomalies, or allergies to avocados, kiwis, nuts, or bananas"
+    }
+   ],
+   "see": [
+    "LX-1",
+    "LA-66"
+   ],
+   "units": [
+    "infect",
+    "medcx"
+   ],
+   "topic": "latex",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IP-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Spaulding classes by intended use: a critical item penetrates soft tissue or bone (e.g., surgical instruments, scalpels, periodontal scalers, extraction forceps) and carries the highest infection risk, so it is cleaned and heat-sterilized before every use. A semicritical item contacts mucous membranes or nonintact skin (e.g., mouth mirrors, amalgam condensers, reusable impression trays); because most are heat-tolerant, they are also heat-sterilized. A heat-sensitive semicritical item should be swapped for a heat-tolerant or disposable version, and only if none exists is high-level disinfection the minimum.",
+   "conditions": "CDC Guidelines for Infection Control in Dental Health-Care Settings, 2003 (still CDC's dental guideline), with the 2016 CDC Summary, which restates the classes, adds the dental examples and adds the 'replace it first' step for heat-sensitive semicritical items. Recommendation categories: critical items IA, semicritical items IB. ADA's page also lists periodontal probes and rotary cutting instruments as critical; a stem shouldn't hinge on the class of a probe. These are CDC recommendations, not a federal regulation.",
+   "cites": [
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Sterilization and Disinfection of Patient-Care Items and Devices",
+     "quote": "Critical items, such as surgical instruments and periodontal scalers, are those used to penetrate soft tissue or bone. They have the greatest risk of transmitting infection and should always be sterilized using heat."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Sterilization and Disinfection of Patient-Care Items and Devices",
+     "quote": "Semicritical items (e.g., mouth mirrors, amalgam condensers, reusable dental impression trays) are those that come in contact with mucous membranes or non-intact skin"
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Sterilization and Disinfection of Patient-Care Items and Devices",
+     "quote": "If a semicritical item is heat-sensitive, DHCP should replace it with a heat-tolerant or disposable alternative. If none are available, it should, at a minimum, be processed using high-level disinfection."
+    },
+    {
+     "src": "ada-infection-control",
+     "loc": "Disinfection and Sterilization of Patient-Care Items and Environmental Surfaces",
+     "quote": "Critical patient care items include periodontal probes and scalers, forceps and rotary cutting instruments, scalpels and other instruments that break tissue or contact bone."
+    }
+   ],
+   "units": [
+    "infect",
+    "micro"
+   ],
+   "topic": "instrument-processing",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IP-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A noncritical patient-care item touches only intact skin (e.g., the radiograph tube head or cone, a blood pressure cuff, a facebow) and has the lowest risk. Cleaning is usually enough, or, when it is visibly soiled, cleaning followed by an EPA-registered hospital disinfectant; when it is visibly contaminated with blood, the disinfectant must carry a tuberculocidal claim (intermediate level). A disposable barrier is an acceptable alternative.",
+   "conditions": "CDC 2003 recommendation VI.A.9 (category IB), restated in the 2016 Summary. The sources differ: ADA's Oral Health Topics page (updated 2022) says noncritical items such as light handles, protective eyewear and extraoral radiographic equipment should get an intermediate-level tuberculocidal disinfectant between patients, without CDC's 'visibly contaminated with blood' condition. Key items on the CDC rule and name CDC in the stem.",
+   "stem_names": [
+    "CDC"
+   ],
+   "cites": [
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Sterilization and Disinfection of Patient-Care Items and Devices",
+     "quote": "Noncritical patient-care items (e.g., radiograph head / cone, blood pressure cuff, facebow) are those that only contact intact skin."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. Sterilization and Disinfection of Patient-Care Items / A. General Recommendations",
+     "quote": "Ensure that noncritical patient-care items are barrier-protected or cleaned, or if visibly soiled, cleaned and disinfected after each use with an EPA-registered hospital disinfectant. If visibly contaminated with blood, use an EPA-registered hospital disinfectant with a tuberculocidal claim (i.e., intermediate level) (IB)"
+    },
+    {
+     "src": "ada-infection-control",
+     "loc": "Disinfection and Sterilization of Patient-Care Items and Environmental Surfaces",
+     "quote": "these items may be barrier-protected, and should be disinfected using an intermediate-level tuberculocidal hospital disinfectant between patients."
+    }
+   ],
+   "see": [
+    "ES-2"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "instrument-processing",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IP-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Dental handpieces and their attachments (high- and low-speed handpieces, low-speed motors, reusable prophy angles) are semicritical, but they are always cleaned and heat-sterilized between patients, following the manufacturer's instructions for cleaning, lubrication and sterilization. Surface disinfection, high-level disinfection, liquid chemical sterilants and ethylene oxide are not acceptable for them, because their internal parts can retain patient material.",
+   "conditions": "CDC 2003 recommendations for dental handpieces (categories IB and IC) and the 2016 Summary's note; ADA's page adds CDC's 2018 handpiece statement: a handpiece that can't be heat-sterilized and has no FDA clearance with validated reprocessing instructions should not be used. Don't key a 'semicritical, so high-level disinfection is enough' answer for a handpiece.",
+   "cites": [
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Sterilization and Disinfection of Patient-Care Items and Devices",
+     "quote": "Dental handpieces and associated attachments, including low-speed motors and reusable prophylaxis angles, should always be heat sterilized between patients"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / Dental Handpieces and Other Devices Attached to Air and Waterlines",
+     "quote": "Do not surface-disinfect, use liquid chemical sterilants, or ethylene oxide on handpieces and other intraoral instruments that can be removed from the air and waterlines of dental units (IC)"
+    },
+    {
+     "src": "ada-infection-control",
+     "loc": "Instrument and Equipment Sterilization",
+     "quote": "If a dental handpiece cannot be heat sterilized and does not have FDA clearance with validated instructions for reprocessing, do not use that device."
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "instrument-processing",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IP-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Cleaning always comes before disinfection or sterilization, because leftover blood and debris shield microorganisms and can make the process fail. Automated cleaning (an ultrasonic cleaner or a washer-disinfector) is preferred over hand scrubbing: it cleans better and lowers the worker's exposure to blood. Whoever cleans instruments wears heavy-duty utility gloves that resist punctures and chemicals (plus mask, eyewear and gown when splashing is likely), and a liquid sterilant/high-level disinfectant such as glutaraldehyde is never used as a holding solution.",
+   "conditions": "CDC 2003 recommendations VI.C.1 (IA), VI.C.2 and VI.C.4 (IB), VI.A.8 (IB, IC), and the 2016 Summary. If manual cleaning is delayed, CDC suggests soaking in detergent, disinfectant/detergent or an enzymatic cleaner in a puncture-resistant container.",
+   "cites": [
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Sterilization and Disinfection of Patient-Care Items and Devices",
+     "quote": "Cleaning to remove debris and organic contamination from instruments should always occur before disinfection or sterilization."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. C. Receiving, Cleaning, and Decontamination Work Area",
+     "quote": "Use automated cleaning equipment (e.g., ultrasonic cleaner or washer-disinfector) to remove debris to improve cleaning effectiveness and decrease worker exposure to blood (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. C. Receiving, Cleaning, and Decontamination Work Area",
+     "quote": "Wear puncture- and chemical-resistant/heavy-duty utility gloves for instrument cleaning and decontamination procedures (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Receiving, Cleaning, and Decontamination",
+     "quote": "Use of a liquid chemical sterilant/high-level disinfectant (e.g., glutaraldehyde) as a holding solution is not recommended"
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "instrument-processing",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IP-5",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Heat-tolerant dental instruments are sterilized by one of three methods: steam under pressure (the autoclave, the most widely used, dependable and economical), dry heat, or unsaturated chemical vapor. Dry heat suits items moist heat would damage (e.g., burs, some orthodontic instruments) and does not corrode, but it takes long and its high temperatures don't suit every item. Unsaturated chemical vapor heats a mostly alcohol solution with 0.23% formaldehyde under pressure and corrodes carbon-steel instruments less than steam; instruments must be dry first.",
+   "conditions": "CDC 2003 background (Sterilization Procedures). The guideline gives no cycle times or temperatures: it defers to the sterilizer manufacturer, so don't key specific degrees or minutes on this record. Most tabletop office autoclaves are gravity displacement; prevacuum units need periodic air-removal tests. All sterilizers must be FDA-cleared (recommendation VI.A.1, IB).",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization / Sterilization Procedures",
+     "quote": "Heat-tolerant dental instruments usually are sterilized by 1) steam under pressure (autoclaving), 2) dry heat, or 3) unsaturated chemical vapor."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization / Steam Sterilization",
+     "quote": "steam sterilization, which is dependable and economical, is the most widely used for wrapped and unwrapped critical and semicritical items that are not sensitive to heat and moisture"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization / Unsaturated Chemical-Vapor Sterilization",
+     "quote": "Unsaturated chemical-vapor sterilization involves heating a chemical solution of primarily alcohol with 0.23% formaldehyde in a closed pressurized chamber. Unsaturated chemical vapor sterilization of carbon steel instruments (e.g., dental burs) causes less corrosion than steam sterilization"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization / Dry-Heat Sterilization",
+     "quote": "Dry heat is used to sterilize materials that might be damaged by moist heat (e.g., burs and certain orthodontic instruments)."
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "instrument-processing",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IP-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An unwrapped (flash) sterilization cycle is only for items to be used immediately: the instruments are cleaned and dried first, mechanical monitors are checked and a chemical indicator is used each cycle, and the items are carried aseptically to the point of use. Critical instruments are never stored unwrapped, and implantable devices are never sterilized unwrapped, because an implant should be quarantined until its biological indicator result is known.",
+   "conditions": "CDC 2003 recommendations VI.E (categories IB and II) and background. The 2003 guideline calls it an unwrapped or 'flash' cycle; the newer term 'immediate-use steam sterilization' isn't in these sources, so a stem using it relies on the reader's knowledge.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization / Sterilization of Unwrapped Instruments",
+     "quote": "An unwrapped cycle (sometimes called flash sterilization) is a method for sterilizing unwrapped patient-care items for immediate use."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization / Sterilization of Unwrapped Instruments",
+     "quote": "Because all implantable devices should be quarantined after sterilization until the results of biological monitoring are known, unwrapped or flash sterilization of implantable items is not recommended"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. E. Sterilization of Unwrapped Instruments",
+     "quote": "Do not store critical instruments unwrapped (IB)"
+    }
+   ],
+   "see": [
+    "SM-2"
+   ],
+   "units": [
+    "infect",
+    "oms"
+   ],
+   "topic": "instrument-processing",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IP-7",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Heat-sensitive critical and semicritical items can be sterilized by immersion in an FDA-cleared liquid chemical sterilant, but this can require about 12 hours of complete immersion (so it is almost never used to sterilize instruments), cannot be verified with biological indicators, and the items must be rinsed with sterile water, handled aseptically and not stored as sterile; shorter immersions of 12 to 90 minutes give high-level disinfection only. Ethylene oxide takes 10 to 48 hours, is impractical in private practice and cannot sterilize handpieces. Liquid sterilants/high-level disinfectants (e.g., glutaraldehyde) are toxic and are never used on environmental surfaces.",
+   "conditions": "CDC 2003 background (Other Sterilization Methods) and recommendations VI.A.6 and VI.A.8 (IB, IC). The immersion times are the guideline's approximate figures; the product label governs the actual time. The 2003 guideline discourages heat-sensitive semicritical items that need liquid chemicals at all. Key ~12 h as CDC's approximate figure only; the label sets the time.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization / Other Sterilization Methods",
+     "quote": "the sterilization process with liquid chemical sterilants cannot be verified with biological indicators"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization / Other Sterilization Methods",
+     "quote": "liquid chemical sterilants can require approximately 12 hours of complete immersion, they are almost never used to sterilize instruments. Rather, these chemicals are more often used for high-level disinfection (249). Shorter immersion times (12--90 minutes) are used to achieve high-level disinfection of semicritical instruments or items."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization / Other Sterilization Methods",
+     "quote": "extended sterilization times of 10--48 hours and potential hazards to patients and DHCP requiring stringent health and safety requirements (272--274) make this method impractical for private-practice settings"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. A. General Recommendations",
+     "quote": "Do not use liquid chemical sterilants/high-level disinfectants for environmental surface disinfection or as holding solutions (IB, IC)"
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "instrument-processing",
+   "errata": [
+    "2026-12-10: 'needs about 12 hours of immersion' became 'can require about 12 hours of complete immersion (so it is almost never used to sterilize instruments)', CDC's hedged figure (fresh checker pass before publication)"
+   ],
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IP-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Cleaned, dry instruments are inspected and wrapped or put in FDA-cleared containers (cassettes, pouches, wraps) that suit the sterilization method, with hinged instruments open, and packs are left to dry in the sterilizer before handling. Storage may be date-related or event-related: under event-related shelf life a pack stays sterile until something compromises it (torn, wet, punctured), but even then the pack is labeled with at least the sterilization date and, with more than one sterilizer, which one. A compromised pack is cleaned, repackaged and sterilized again; sterile items go in closed or covered cabinets, never under sinks.",
+   "conditions": "CDC 2003 recommendations VI.D and VI.G (IB and II) and background; the 2016 Summary adds the cycle or load number and, if applicable, an expiration date to the label.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. G. Storage Area for Sterilized Items and Clean Dental Supplies",
+     "quote": "Implement practices on the basis of date- or event-related shelf-life for storage of wrapped, sterilized instruments and devices (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Storage of Sterilized Items and Clean Dental Supplies",
+     "quote": "This approach recognizes that the product should remain sterile indefinitely, unless an event causes it to become contaminated (e.g., torn or wet packaging)"
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Sterilization and Disinfection of Patient-Care Items and Devices",
+     "quote": "Packages should be labeled to show the sterilizer used, the cycle or load number, the date of sterilization, and, if applicable, the expiration date."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. G. Storage Area for Sterilized Items and Clean Dental Supplies",
+     "quote": "Reclean, repack, and resterilize any instrument package that has been compromised (II)."
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "instrument-processing",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "SM-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Sterilization is monitored three ways together: mechanical, chemical and biological. Mechanical monitoring records cycle time, temperature and pressure for every load; a correct reading doesn't prove sterility, but a wrong one may be the first sign of trouble. Chemical indicators react to conditions in the cycle: an internal indicator goes in every package, plus an external one (e.g., indicator tape) when the internal one can't be seen from outside; they don't prove sterilization, and if either mechanical or chemical indicators show a failure, that load is not used until reprocessed.",
+   "conditions": "CDC 2003 recommendations VI.F.1-5 (IB and II) and background, restated in the 2016 Summary. Multiparameter internal indicators (2 or more parameters) are more reliable than single-parameter ones and exist only for steam sterilizers; indicator tape is specific to the sterilizer type (ADA). Only a biological indicator measures killing (SM-2).",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "Monitor each load with mechanical (e.g., time, temperature, and pressure) and chemical indicators (II)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "Place a chemical indicator on the inside of each package. If the internal indicator is not visible from the outside, also place an exterior chemical indicator on the package (II)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization Monitoring",
+     "quote": "Correct readings do not ensure sterilization, but incorrect readings can be the first indication of a problem with the sterilization cycle."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "Do not use instrument packs if mechanical or chemical indicators indicate inadequate processing (IB)"
+    }
+   ],
+   "see": [
+    "SM-2"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "sterilization-monitoring",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "SM-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Biological indicators (spore tests with highly resistant Geobacillus or Bacillus spores) are the most accepted monitor because they test killing directly. CDC recommends a spore test at least once a week for each sterilizer, with an unprocessed control from the same lot that should grow, and a biological indicator in every load that contains an implantable device, with the implant held until the result is known whenever possible.",
+   "conditions": "CDC 2003 recommendations VI.F.6 and VI.F.7 (category IB), restated in the 2016 Summary's checklist. 'At least weekly' is CDC's minimum; ADA notes a state dental board may have different requirements, so a stem keyed on a state rule must say so. In an emergency, quarantining an implant may be impossible (CDC 2003). In-office incubation gives results in about 24-48 hours and mail-in services take about a week (ADA).",
+   "stem_names": [
+    "CDC"
+   ],
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "Monitor sterilizers at least weekly by using a biological indicator with a matching control (i.e., biological indicator and control from same lot number) (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "Use a biological indicator for every sterilizer load that contains an implantable device. Verify results before using the implantable device, whenever possible (IB)"
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Sterilization and Disinfection of Patient-Care Items and Devices",
+     "quote": "Biological indicators, or spore tests, are the most accepted method for monitoring the sterilization process because they assess the sterilization process directly by killing known highly resistant microorganisms (e.g., Geobacillus or Bacillus species)."
+    },
+    {
+     "src": "ada-infection-control",
+     "loc": "Monitoring Sterilizers / Biological Indicators",
+     "quote": "The CDC recommends monitoring sterilizers at least weekly with biological indicators. 2, 3 Check to see whether your state dental board has different requirements."
+    }
+   ],
+   "see": [
+    "SM-3",
+    "IP-6"
+   ],
+   "units": [
+    "infect",
+    "micro"
+   ],
+   "topic": "sterilization-monitoring",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "SM-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After a positive spore test: take the sterilizer out of service, review procedures (loading, packaging, indicators) for operator error, correct what's found and retest with biological, mechanical and chemical indicators; a negative repeat spore test with normal other indicators means the sterilizer returns to service. If the repeat test is also positive, it stays out of service until it is inspected or repaired, or until the exact cause of the positive test is found (and corrected), everything run through it after the last negative spore test is recalled and reprocessed where possible, and it must pass spore tests in three consecutive empty-chamber cycles before reuse.",
+   "conditions": "CDC 2003 recommendations VI.F.8-9 (category II), as ADA restates them. After a single positive with normal mechanical and chemical results, items other than implantables need not necessarily be recalled under CDC's approach (common causes: overloading, poor package separation, too much wrapping); a more conservative approach that treats every positive as a failure is always used for methods other than steam (SM-4).",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "Remove the sterilizer from service and review sterilization procedures (e.g., work practices and use of mechanical and chemical indicators) to determine whether operator error could be responsible (II)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "If the repeat spore test is negative, and mechanical and chemical indicators are within normal limits, put the sterilizer back in service (II)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "Recall, to the extent possible, and reprocess all items processed since the last negative spore test (II)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "rechallenge the sterilizer with biological indicator tests in three consecutive empty chamber sterilization cycles after the cause of the sterilizer failure has been determined and corrected (II)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "Do not use the sterilizer until it has been inspected or repaired or the exact reason for the positive test has been determined (II)"
+    },
+    {
+     "src": "ada-infection-control",
+     "loc": "What to Do When Results Confirm Sterilization Failure",
+     "quote": "the sterilizer should not be used until the reason for failure has been identified and corrected"
+    }
+   ],
+   "see": [
+    "SM-2",
+    "SM-4"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "sterilization-monitoring",
+   "errata": [
+    "2026-12-10: after a repeat positive, 'until inspected or repaired' became 'until it is inspected or repaired, or until the exact cause of the positive test is found (and corrected)' (fresh checker pass before publication)"
+   ],
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "SM-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Sterilization records (mechanical, chemical and biological results) are kept as long as state and local regulations require; CDC sets no number of years. For sterilization methods other than steam (dry heat, unsaturated chemical vapor, ethylene oxide), a positive spore test is always handled the conservative way: everything processed since the last negative biological indicator is treated as nonsterile, retrieved if possible, and reprocessed or quarantined until a repeat test is negative.",
+   "conditions": "CDC 2003 recommendation VI.F.10 (category IB) and background; ADA says to check the state dental board for how long to keep spore-test logs. Record keeping is a CDC recommendation that points to state and local rules, not a federal retention period.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "Maintain sterilization records (i.e., mechanical, chemical, and biological) in compliance with state and local regulations (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization Monitoring",
+     "quote": "This more conservative approach should always be used for sterilization methods other than steam (e.g., dry heat, unsaturated chemical vapor, ETO, or hydrogen peroxide gas plasma)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization Monitoring",
+     "quote": "should be considered nonsterile and retrieved, if possible, and reprocessed or held in quarantine until the results of the repeat BI are known"
+    },
+    {
+     "src": "ada-infection-control",
+     "loc": "Monitoring Sterilizers",
+     "quote": "Check with your state dental board to determine how long you need to keep spore testing records."
+    }
+   ],
+   "see": [
+    "SM-3"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "sterilization-monitoring",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "ES-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Environmental surfaces are of two kinds. Clinical contact surfaces get spray, spatter or gloved-hand contact during care (light handles, switches, radiograph equipment, chairside computers, drawer handles, countertops); housekeeping surfaces (floors, walls, sinks) carry little risk of transmission. Clinical contact surfaces, especially hard-to-clean ones, may be covered with impervious barriers, which are removed while still gloved and replaced between patients; the surface under a barrier needs cleaning and disinfecting only if it was visibly contaminated.",
+   "conditions": "CDC 2003 recommendation VII.B.1 (category II) and background, restated in the 2016 Summary. Clinical contact surfaces are also cleaned and disinfected at the end of the day.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Clinical Contact Surfaces",
+     "quote": "Clinical contact surfaces can be directly contaminated from patient materials either by direct spray or spatter generated during dental procedures or by contact with DHCP's gloved hands."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VII. B. Clinical Contact Surfaces",
+     "quote": "Use surface barriers to protect clinical contact surfaces, particularly those that are difficult to clean (e.g., switches on dental chairs) and change surface barriers between patients (II)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Clinical Contact Surfaces",
+     "quote": "they should be removed and discarded between patients, while DHCP are still gloved. After removing the barrier, examine the surface to make sure it did not become soiled inadvertently. The surface needs to be cleaned and disinfected only if contamination is evident."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Environmental Infection Prevention and Control",
+     "quote": "Housekeeping surfaces, (e.g., floors, walls, sinks) carry less risk of disease transmission"
+    }
+   ],
+   "see": [
+    "ES-2"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "surfaces-and-barriers",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "ES-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Cleaning always comes before disinfection, since soil left on a surface interferes with the disinfectant. A clinical contact surface without a barrier is cleaned and disinfected after each patient with an EPA-registered hospital disinfectant: low level (HIV and HBV label claims) or intermediate level (a tuberculocidal claim), and intermediate level whenever it is visibly contaminated with blood. Disinfection, unlike sterilization, doesn't necessarily kill bacterial spores, and liquid sterilants/high-level disinfectants are never used on any environmental surface.",
+   "conditions": "CDC 2003 recommendations VII.A.2 and VII.B.2 (IB, IC) and the 2016 Summary. EPA registers surface disinfectants and FDA clears sterilants/high-level disinfectants; the label must state the intended use. Don't confuse 'tuberculocidal' with high-level: it marks an intermediate-level product.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VII. B. Clinical Contact Surfaces",
+     "quote": "Clean and disinfect clinical contact surfaces that are not barrier-protected, by using an EPA-registered hospital disinfectant with a low- (i.e., HIV and HBV label claims) to intermediate-level (i.e., tuberculocidal claim) activity after each patient. Use an intermediate-level disinfectant if visibly contaminated with blood (IB)"
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Environmental Infection Prevention and Control",
+     "quote": "Disinfection is generally a less lethal process of microbial inactivation (compared with sterilization) that eliminates virtually all recognized pathogenic microorganisms but not necessarily all microbial forms (e.g., bacterial spores)."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VII. A. General Recommendations",
+     "quote": "Do not use liquid chemical sterilants/high-level disinfectants for disinfection of environmental surfaces (clinical contact or housekeeping) (IB, IC)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control",
+     "quote": "Cleaning is the necessary first step of any disinfection process."
+    }
+   ],
+   "see": [
+    "ES-1",
+    "IP-2"
+   ],
+   "units": [
+    "infect",
+    "micro"
+   ],
+   "topic": "surfaces-and-barriers",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "ES-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Housekeeping surfaces are cleaned routinely with either detergent and water or a hospital-grade EPA-registered disinfectant/detergent, and walls, blinds and curtains only when visibly dusty or soiled; cleaning solutions are made fresh each day. A spill of blood or other potentially infectious material on any surface is promptly contained, wiped up with absorbent material, and the surface decontaminated with an EPA-registered hospital disinfectant (low to intermediate level, by spill size and surface porosity); prompt removal and disinfection is required by OSHA. If sodium hypochlorite is used, an EPA-registered hypochlorite product is preferred; if none is available, a 1:100 dilution of household bleach (about 1/4 cup of 5.25% bleach per gallon of water) is a cheap and effective disinfectant.",
+   "conditions": "CDC 2003 recommendations VII.C and VII.D (IB, IC, II) and background; the duty to clean up blood promptly is an OSHA requirement (Bloodborne Pathogens Standard), the rest are CDC recommendations. ADA's page says housekeeping surfaces should get a low-level disinfectant, where CDC allows detergent and water alone; the 2016 Summary says soap and water, or disinfection if visibly contaminated with blood.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Housekeeping Surfaces",
+     "quote": "The majority of housekeeping surfaces need to be cleaned only with a detergent and water or an EPA-registered hospital disinfectant/detergent, depending on the nature of the surface and the type and degree of contamination."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Housekeeping Surfaces",
+     "quote": "when housekeeping surfaces are visibly contaminated by blood or OPIM, prompt removal and surface disinfection is appropriate infection-control practice and required by OSHA"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Cleaning and Disinfection Strategies for Blood Spills",
+     "quote": "a 1:100 dilution of sodium hypochlorite (e.g., approximately ¼ cup of 5.25% household chlorine bleach to 1 gallon of water) is an inexpensive and effective disinfecting agent"
+    },
+    {
+     "src": "ada-infection-control",
+     "loc": "Disinfection and Sterilization of Patient-Care Items and Environmental Surfaces",
+     "quote": "Such surfaces should be cleaned and disinfected with a low-level disinfectant ."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Cleaning and Disinfection Strategies for Blood Spills",
+     "quote": "If sodium hypochlorite is chosen, an EPA-registered sodium hypochlorite product is preferred. However, if such products are unavailable"
+    }
+   ],
+   "see": [
+    "ES-1"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "surfaces-and-barriers",
+   "errata": [
+    "2026-12-10: 'If no registered product is at hand, a 1:100 dilution of household bleach works' became 'If sodium hypochlorite is used, an EPA-registered hypochlorite product is preferred; if none is available, a 1:100 dilution ... is a cheap and effective disinfectant' (fresh checker pass before publication)"
+   ],
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "ES-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Impressions, prostheses, bite registrations, occlusal rims and extracted teeth are cleaned, disinfected with a hospital disinfectant registered by EPA that is at least intermediate level (tuberculocidal), and rinsed before anyone handles them in the lab or they are sent out, ideally as soon as they leave the mouth; the material's manufacturer is consulted on stability, and the disinfection method goes in writing with a case sent off-site. Heat-tolerant items used in the mouth (metal impression trays, facebow forks) are heat-sterilized; lab items that don't touch the patient (burs, rag wheels, articulators, lathes) follow the manufacturer's instructions, else heat-sterilization or a low- to intermediate-level disinfectant.",
+   "conditions": "CDC 2003 recommendations I.1-6 (dental laboratory; IA, IB, IC, II) and background. PPE is worn in the lab until items are decontaminated. Finished work returned by a lab is disinfected with a low- to intermediate-level product, documented and sent in a tamper-evident container; without that documentation the office does the final disinfection.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / I. Dental Laboratory",
+     "quote": "Before they are handled in the laboratory, clean, disinfect, and rinse all dental prostheses and prosthodontic materials (e.g., impressions, bite registrations, occlusal rims, and extracted teeth) by using an EPA-registered hospital disinfectant having at least an intermediate-level (i.e., tuberculocidal claim) activity (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / I. Dental Laboratory",
+     "quote": "Clean and heat-sterilize heat-tolerant items used in the mouth (e.g., metal impression trays and face-bow forks) (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Laboratory",
+     "quote": "The best time to clean and disinfect impressions, prostheses, or appliances is as soon as possible after removal from the patient's mouth before drying of blood or other bioburden can occur."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / I. Dental Laboratory",
+     "quote": "Include specific information regarding disinfection techniques used (e.g., solution used and duration), when laboratory cases are sent off-site and on their return (II)"
+    }
+   ],
+   "see": [
+    "ES-2"
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "surfaces-and-barriers",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WL-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Water used for routine (nonsurgical) dental treatment should meet a limit of 500 colony-forming units of heterotrophic bacteria per milliliter (500 CFU/mL). That number is not a dental-specific limit: it is the EPA's regulatory standard for safe drinking water.",
+   "conditions": "CDC 2003 Guidelines for Infection Control in Dental Health-Care Settings, recommendation VIII.A.1 (category IB, IC), repeated unchanged in CDC's 2016 Summary of Infection Prevention Practices and on the ADA's waterlines page. The 2003 text prints the limit as '<500 CFU/mL'; the 2016 summary and the ADA write '≤500 CFU/mL': key on the number 500 and the drinking-water origin, never on 'less than' versus 'at or below'. The 2003 discussion adds that counts should be as low as reasonably achievable, 500 being the minimum. Applies to nonsurgical procedures; surgical irrigation is WL-6.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VIII. Dental Unit Waterlines, Biofilm, and Water Quality / A. General Recommendations",
+     "quote": "Use water that meets EPA regulatory standards for drinking water (i.e., <500 CFU/mL of heterotrophic water bacteria) for routine dental treatment output water (IB, IC)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Dental Unit Water Quality",
+     "quote": "the number of bacteria in water used as a coolant/irrigant for nonsurgical dental procedures should be as low as reasonably achievable and, at a minimum, <500 CFU/mL, the regulatory standard for safe drinking water established by EPA and APHA/AWWA"
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Dental Unit Water Quality",
+     "quote": "Use water that meets EPA regulatory standards for drinking water (i.e., ≤ 500 CFU / mL of heterotrophic water bacteria) for routine dental treatment output water."
+    },
+    {
+     "src": "ada-waterlines",
+     "loc": "Key Points",
+     "quote": "the standard set for drinking water by the Environmental Protection Agency (EPA)"
+    }
+   ],
+   "units": [
+    "infect",
+    "micro"
+   ],
+   "topic": "waterlines",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WL-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Dental unit waterlines grow biofilm because the tubing is long and narrow-bore, flow through it is inconsistent, and oral fluids can be drawn back into it. The biofilm seeds free-floating bacteria into the treatment water. An independent reservoir (water-bottle system) by itself does not solve this: filling it with clean water does not remove an uncontrolled biofilm, and removing or inactivating biofilm takes chemical germicides.",
+   "conditions": "CDC 2016 Summary (Dental Unit Water Quality) and CDC 2003 discussion; ADA waterlines page for biofilm as a reservoir. ADA adds that filtration, chemical treatment, anti-retraction valves and separate water sources improve water quality but will not eliminate biofilm. Most organisms recovered from waterlines are common heterotrophic water bacteria of limited pathogenicity for immunocompetent persons (CDC 2003); ADA notes the higher risk for elderly or immunocompromised patients.",
+   "cites": [
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Dental Unit Water Quality",
+     "quote": "promote bacterial growth and development of biofilm due to the presence of long narrow-bore tubing, inconsistent flow rates, and the potential for retraction of oral fluids"
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Dental Unit Water Quality",
+     "quote": "Independent reservoirs—or water-bottle systems—alone are not sufficient."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Strategies To Improve Dental Unit Water Quality",
+     "quote": "Simply using source water containing <500 CFU/mL of bacteria (e.g., tap, distilled, or sterile water) in a self-contained water system will not eliminate bacterial contamination in treatment water if biofilms in the water system are not controlled. Removal or inactivation of dental waterline biofilms requires use of chemical germicides."
+    },
+    {
+     "src": "ada-waterlines",
+     "loc": "Introduction",
+     "quote": "Biofilms can serve as a reservoir, amplifying the numbers of free-floating microorganisms in the water."
+    }
+   ],
+   "units": [
+    "infect",
+    "micro"
+   ],
+   "topic": "waterlines",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WL-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "How to maintain the waterlines and how often to test the water are set by the manufacturer of the dental unit or of the waterline treatment product, not by a fixed CDC interval. Testing can use in-office self-contained kits or a water-testing laboratory. Routine testing for particular organisms such as Legionella or Pseudomonas is not indicated, except when a waterborne outbreak is being investigated.",
+   "conditions": "CDC 2003 recommendations VIII.A.2 and A.3 (category II) and discussion; same in the CDC 2016 Summary; ADA agrees. CDC names no monitoring frequency: an item must not key a specific interval (weekly, monthly). ADA notes some states (e.g., Washington, California) are making waterline testing a legal requirement; that is state law, not CDC.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VIII. Dental Unit Waterlines, Biofilm, and Water Quality / A. General Recommendations",
+     "quote": "Follow recommendations for monitoring water quality provided by the manufacturer of the unit or waterline treatment product (II)."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Maintenance and Monitoring of Dental Unit Water",
+     "quote": "Dentists should consult with the manufacturer of their dental unit or water delivery system to determine the best method for maintaining acceptable water quality (i.e., <500 CFU/mL) and the recommended frequency of monitoring."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Maintenance and Monitoring of Dental Unit Water",
+     "quote": "no rationale exists for routine testing for such specific organisms as Legionella or Pseudomonas, except when investigating a suspected waterborne disease outbreak"
+    },
+    {
+     "src": "ada-waterlines",
+     "loc": "Water Quality Monitoring",
+     "quote": "The only way to ensure effectiveness of a dental unit waterline cleaning regimen is to actually test the water coming out of the unit."
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "waterlines",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WL-4",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After each patient, run water and air for at least 20 to 30 seconds through every handpiece, ultrasonic scaler, air/water syringe or other device on the dental water supply that goes into the mouth. Flushing does not control biofilm: flushing waterlines at the start of the clinic day does not affect the biofilm or reliably bring water to 500 CFU/mL, so water treatment is still needed.",
+   "conditions": "CDC 2003 recommendation VIII.A.4 (category II) and discussion; start-of-day flushing was CDC's 1993 advice, which the 2003 guideline found ineffective against biofilm. The ADA's page restates the flush as 'at least 20 seconds between patients'; an item on the number names CDC (20-30 seconds) or ADA (at least 20). Do not key start-of-day flushing as a way to meet the water standard.",
+   "stem_names": [
+    "CDC",
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VIII. Dental Unit Waterlines, Biofilm, and Water Quality / A. General Recommendations",
+     "quote": "Discharge water and air for a minimum of 20--30 seconds after each patient, from any device connected to the dental water system that enters the patient's mouth (e.g., handpieces, ultrasonic scalers, and air/water syringes) (II)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Strategies To Improve Dental Unit Water Quality",
+     "quote": "studies have demonstrated this practice does not affect biofilm in the waterlines or reliably improve the quality of water used during dental treatment"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Strategies To Improve Dental Unit Water Quality",
+     "quote": "Because the recommended value of <500 CFU/mL cannot be achieved by using this method, other strategies should be employed."
+    },
+    {
+     "src": "ada-waterlines",
+     "loc": "Water Quality Improvement",
+     "quote": "should be connected to the waterline and flushed for at least 20 seconds between patients"
+    }
+   ],
+   "see": [
+    "WL-5"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "waterlines",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WL-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Anti-retraction valves keep oral fluids from being sucked back into the waterlines. Most newer dental units are built to prevent retraction, but older units with anti-retraction valves need periodic maintenance, so consult the manufacturer about testing or maintaining them. Having the valves does not replace the between-patient flush.",
+   "conditions": "CDC 2003 recommendation VIII.A.5 (category IB) and discussion. ADA lists anti-retraction valves among measures that improve water quality without eliminating biofilm, and as a way to limit entry of microorganisms from patients' mouths.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VIII. Dental Unit Waterlines, Biofilm, and Water Quality / A. General Recommendations",
+     "quote": "Consult with the dental unit manufacturer on the need for periodic maintenance of antiretraction mechanisms (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Strategies To Improve Dental Unit Water Quality",
+     "quote": "The majority of recently manufactured dental units are engineered to prevent retraction of oral fluids, but some older dental units are equipped with antiretraction valves that require periodic maintenance."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Strategies To Improve Dental Unit Water Quality",
+     "quote": "Even with antiretraction valves, flushing devices for a minimum of 20--30 seconds after each patient is recommended."
+    },
+    {
+     "src": "ada-waterlines",
+     "loc": "Water Quality Improvement",
+     "quote": "Efforts to limit this means of exposure include installation of anti-retraction valves and flushing the lines between patients."
+    }
+   ],
+   "see": [
+    "WL-4"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "waterlines",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WL-6",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Use sterile saline or sterile water as the coolant or irrigant for oral surgical procedures, which CDC defines as cutting, excising or reflecting tissue so that normally sterile parts of the mouth are exposed. CDC's examples include periodontal, apical and implant surgery, biopsy, and surgical extractions (raising a flap, removing bone or sectioning the tooth).",
+   "conditions": "CDC 2003 recommendation IX.F.1.c (category IB), restated in the CDC 2016 Summary and on the ADA page (ADA's examples add gingivectomy, impacted third molar extraction and bone recontouring). Ordinary dental unit water (WL-1) is for nonsurgical procedures. Delivery of the sterile solution is WL-7.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IX. Special Considerations / F. Oral Surgical Procedures",
+     "quote": "Use sterile saline or sterile water as a coolant/irrigatant when performing oral surgical procedures."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Special Considerations / Oral Surgical Procedures",
+     "quote": "Oral surgical procedures involve the incision, excision, or reflection of tissue that exposes the normally sterile areas of the oral cavity. Examples include biopsy, periodontal surgery, apical surgery, implant surgery, and surgical extractions of teeth"
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Dental Unit Water Quality",
+     "quote": "Use sterile saline or sterile water as a coolant / irrigant when performing surgical procedures."
+    }
+   ],
+   "see": [
+    "WL-7"
+   ],
+   "units": [
+    "infect",
+    "oms",
+    "perio"
+   ],
+   "topic": "waterlines",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WL-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A conventional dental unit cannot reliably deliver sterile water, even with an independent reservoir, because its water pathway cannot be reliably sterilized. Sterile irrigant for surgery is delivered by a device made for it: a sterile bulb syringe, a sterile single-use disposable product, or sterile tubing on a surgical handpiece that bypasses the dental unit.",
+   "conditions": "CDC 2003 discussion and recommendation IX.F.1.c (IB); CDC 2016 Summary; ADA page repeats the CDC sentence. Do not key filling the unit's reservoir with sterile water as acceptable for surgery.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Delivery of Sterile Surgical Irrigation",
+     "quote": "Conventional dental units cannot reliably deliver sterile water even when equipped with independent water reservoirs because the water-bearing pathway cannot be reliably sterilized."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Dental Unit Water Quality",
+     "quote": "use only sterile solutions as a coolant / irrigant using an appropriate delivery device, such as a sterile bulb syringe, sterile tubing that bypasses dental unit waterlines, or sterile single-use devices"
+    }
+   ],
+   "see": [
+    "WL-6"
+   ],
+   "units": [
+    "infect",
+    "oms"
+   ],
+   "topic": "waterlines",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WL-8",
+   "status": "verified",
+   "risk": "high",
+   "claim": "While a boil-water advisory is in effect, no water from the public system may reach patients through the dental unit, ultrasonic scaler or other equipment, and public water is not used for treatment, patient rinsing or handwashing. Patients rinse with bottled or distilled water; hands are cleaned with a waterless product such as an alcohol-based hand rub, or, if visibly soiled, with bottled water and soap or an antiseptic towelette. Equipment fed by a water source isolated from the municipal system may still be used.",
+   "conditions": "CDC 2003 recommendations VIII.B.1 (category IB, IC) and discussion (Boil-Water Advisories). What to do when the advisory is lifted is WL-9.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VIII. Dental Unit Waterlines, Biofilm, and Water Quality / B. Boil-Water Advisories",
+     "quote": "Do not use water from the public water system for dental treatment, patient rinsing, or handwashing (IB, IC)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VIII. Dental Unit Waterlines, Biofilm, and Water Quality / B. Boil-Water Advisories",
+     "quote": "For handwashing, use antimicrobial-containing products that do not require water for use (e.g., alcohol-based hand rubs). If hands are visibly contaminated, use bottled water, if available, and soap for handwashing or an antiseptic towelette"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Boil-Water Advisories",
+     "quote": "This restriction does not apply if the water source is isolated from the municipal water system"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Boil-Water Advisories",
+     "quote": "Patients should rinse with bottled or distilled water until the boil-water advisory has been cancelled."
+    }
+   ],
+   "see": [
+    "WL-9"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "waterlines",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WL-9",
+   "status": "verified",
+   "risk": "high",
+   "claim": "When a boil-water advisory is canceled, flush the waterlines (faucets, waterlines and dental equipment) the way the local water utility directs; if it gives no guidance, flush dental waterlines and faucets for 1 to 5 minutes before patient care. In either case, then disinfect the dental waterlines as the dental unit manufacturer recommends.",
+   "conditions": "CDC 2003 recommendation VIII.B.2 (flushing category IC; disinfection category II). The 1-5 minute figure applies only when the utility provides no guidance (CDC's background notes there is no consensus on duration); disinfection is a separate item that applies either way; don't confuse it with the 20-30 second between-patient flush (WL-4).",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VIII. Dental Unit Waterlines, Biofilm, and Water Quality / B. Boil-Water Advisories",
+     "quote": "Follow guidance given by the local water utility regarding adequate flushing of waterlines. If no guidance is provided, flush dental waterlines and faucets for 1--5 minutes before using for patient care (IC)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VIII. Dental Unit Waterlines, Biofilm, and Water Quality / B. Boil-Water Advisories",
+     "quote": "Disinfect dental waterlines as recommended by the dental unit manufacturer (II)."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Boil-Water Advisories",
+     "quote": "All incoming waterlines from the public water system inside the dental office (e.g., faucets, waterlines, and dental equipment) should be flushed."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Unit Waterlines, Biofilm, and Water Quality / Boil-Water Advisories",
+     "quote": "After the incoming public water system lines are flushed, dental unit waterlines should be disinfected according to the manufacturer's instructions"
+    }
+   ],
+   "see": [
+    "WL-8",
+    "WL-4"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "waterlines",
+   "errata": [
+    "2026-12-10: disinfection no longer reads as applying only when the utility gives no guidance: 'If the utility gives no guidance, flush ..., then disinfect' became 'flush as the utility directs (or 1 to 5 minutes without guidance); in either case, then disinfect' (fresh checker pass before publication)"
+   ],
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "AR-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The visible spray from handpieces, ultrasonic scalers and air/water syringes is mostly spatter: large droplets of water, saliva, blood and debris that travel a short distance and settle quickly onto the floor, nearby surfaces, staff or the patient. Aerosols are the smaller, respirable particles (under 10 µm) in that spray, which can stay airborne for long periods and be inhaled. Droplet nuclei (under 5 µm) are what remains when airborne droplets dry out.",
+   "conditions": "CDC 2003, PPE discussion and glossary. The guideline warns not to confuse aerosols with the spatter that makes up most of the spray. Size cutoffs: aerosol <10 µm (PPE discussion), droplet nuclei <5 µm (glossary).",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Personal Protective Equipment",
+     "quote": "This spatter travels only a short distance and settles out quickly, landing on the floor, nearby operatory surfaces, DHCP, or the patient. The spray also might contain certain aerosols (i.e., particles of respirable size, <10 µm)."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Personal Protective Equipment",
+     "quote": "Aerosols can remain airborne for extended periods and can be inhaled. However, they should not be confused with the large-particle spatter that makes up the bulk of the spray"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Glossary",
+     "quote": "Droplet nuclei: Particles <5 µm in diameter formed by dehydration of airborne droplets containing microorganisms that can remain suspended in the air for long periods of time."
+    }
+   ],
+   "units": [
+    "infect",
+    "micro"
+   ],
+   "topic": "aerosols",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "AR-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Work practices that limit spread of droplets, spatter and aerosols are a dental dam (rubber dam) and high-velocity (high-volume) evacuation. Staff protect their eyes, nose and mouth with a surgical mask together with a face shield or protective eyewear that has solid side shields for any procedure likely to splash or spatter blood or body fluids, and change the mask between patients or whenever it becomes wet during treatment.",
+   "conditions": "CDC 2003, PPE discussion and recommendations IV.A.1 (IB, IC) and IV.A.2 (IB); the CDC 2016 Summary repeats the mask and eye protection rule. A surgical mask protects against spatter, not airborne TB (AR-4).",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Personal Protective Equipment",
+     "quote": "Appropriate work practices, including use of dental dams (172) and high-velocity air evacuation, should minimize dissemination of droplets, spatter, and aerosols"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IV. PPE / A. Masks, Protective Eyewear, and Face Shields",
+     "quote": "Wear a surgical mask and eye protection with solid side shields or a face shield to protect mucous membranes of the eyes, nose, and mouth during procedures likely to generate splashing or spattering of blood or other body fluids (IB, IC)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IV. PPE / A. Masks, Protective Eyewear, and Face Shields",
+     "quote": "Change masks between patients or during patient treatment if the mask becomes wet (IB)"
+    }
+   ],
+   "see": [
+    "AR-4"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "aerosols",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "AR-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A preprocedural antimicrobial rinse (chlorhexidine gluconate, essential oils or povidone-iodine) lowers the number of oral microorganisms in the aerosols and spatter of routine procedures, but there is no evidence that it prevents clinical infections in staff or patients. CDC therefore makes no recommendation for or against it (an unresolved issue). It may help most with a prophylaxis cup or ultrasonic scaler, where a rubber dam can't be used.",
+   "conditions": "CDC 2003 recommendation IX.E.1, labeled 'Unresolved issue', and discussion; not updated in the CDC 2016 Summary. The 2003 text also says such rinses can reduce microorganisms entering the bloodstream during invasive procedures, with unclear clinical benefit. Do not key a preprocedural rinse as a CDC-recommended way to prevent infection, nor as useless for reducing aerosol counts.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IX. Special Considerations / E. Preprocedural Mouth Rinses",
+     "quote": "No recommendation is offered regarding use of preprocedural antimicrobial mouth rinses to prevent clinical infections among DHCP or patients."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IX. Special Considerations / E. Preprocedural Mouth Rinses",
+     "quote": "the scientific evidence is inconclusive that using these rinses prevents clinical infections among DHCP or patients"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Special Considerations / Preprocedural Mouth Rinses",
+     "quote": "a preprocedural rinse with an antimicrobial product (e.g., chlorhexidine gluconate, essential oils, or povidone-iodine) can reduce the level of oral microorganisms in aerosols and spatter generated during routine dental procedures"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Special Considerations / Preprocedural Mouth Rinses",
+     "quote": "Preprocedural mouth rinses can be most beneficial before a procedure that requires using a prophylaxis cup or ultrasonic scaler because rubber dams cannot be used to minimize aerosol and spatter generation"
+    }
+   ],
+   "units": [
+    "infect",
+    "perio"
+   ],
+   "topic": "aerosols",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "AR-4",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A surgical mask is not a respirator: most are not NIOSH-certified, do not protect the wearer from TB and do not meet OSHA's respiratory protection requirements. When airborne precautions are needed (e.g., a patient with TB), staff wear a NIOSH-certified particulate respirator such as an N95 (N99 and N100 also qualify), used within a respiratory protection program that includes training and fit testing. 'N95' means a filter efficiency of more than 95% for 1-µm particles (unloaded filter, flow under 50 L/min).",
+   "conditions": "CDC 2003, Masks, Protective Eyewear, Face Shields discussion and the TB section. A surgical N95 is both a surgical mask and a certified respirator. The managing of an active TB patient (postpone care, airborne isolation) is TB-1; this record covers only the mask/respirator distinction. Settings that do not treat active TB patients and do not perform cough-inducing procedures on potential active TB patients need no written respiratory protection program. Surgical masks also have >95% bacterial filtration efficiency (CDC 2003): don't key the 95 figure as what distinguishes an N95; certification (NIOSH) and fit do.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Personal Protective Equipment / Masks, Protective Eyewear, Face Shields",
+     "quote": "When airborne infection isolation precautions (expanded or transmission-based) are necessary (e.g., for TB patients), a National Institute for Occupational Safety and Health (NIOSH)-certified particulate-filter respirator (e.g., N95, N99, or N100) should be used"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Personal Protective Equipment / Masks, Protective Eyewear, Face Shields",
+     "quote": "The majority of surgical masks are not NIOSH-certified as respirators, do not protect the user adequately from exposure to TB, and do not satisfy OSHA requirements for respiratory protection"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Personal Protective Equipment / Masks, Protective Eyewear, Face Shields",
+     "quote": "N95 refers to the ability to filter 1-µm particles in the unloaded state with a filter efficiency of >95% (i.e., filter leakage <5%), given flow rates of <50 L/min"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Personal Protective Equipment / Masks, Protective Eyewear, Face Shields",
+     "quote": "This program should include training and fit testing to ensure an adequate seal between the edges of the respirator and the wearer's face."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Personal Protective Equipment / Masks, Protective Eyewear, Face Shields",
+     "quote": "A surgical mask protects against microorganisms generated by the wearer, with >95% bacterial filtration efficiency"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Special Considerations / Mycobacterium tuberculosis",
+     "quote": "Settings that do not require use of respiratory protection because they do not treat active TB patients and do not perform cough-inducing procedures on potential active TB patients do not need to develop a written respiratory protection program."
+    }
+   ],
+   "see": [
+    "TB-1"
+   ],
+   "units": [
+    "infect",
+    "micro"
+   ],
+   "topic": "aerosols",
+   "errata": [
+    "2026-12-10: 'the filter stops at least 95% of 1-µm particles' became 'a filter efficiency of more than 95% for 1-µm particles (unloaded filter, flow under 50 L/min)'; the no-program exception now also requires no cough-inducing procedures on potential active TB patients (fresh checker pass before publication)"
+   ],
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "AR-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Respiratory hygiene / cough etiquette has been part of Standard Precautions since 2007. In a dental office it means posting signs at entrances that tell patients with respiratory symptoms to cover their mouth and nose when they cough or sneeze, putting hand hygiene supplies in or near the waiting area, offering a mask to coughing or otherwise symptomatic people when they arrive, and seating them as far from others as possible.",
+   "conditions": "CDC 2016 Summary of Infection Prevention Practices in Dental Settings (Respiratory Hygiene / Cough Etiquette), a topic added since the 2003 guideline. A recommendation, not a regulation. The same list adds tissues with no-touch receptacles, hand hygiene after contact with secretions, a separate waiting area when available and staff education; the measures start at the point of entry and also apply to staff who are ill. The masks offered are face masks for the patient; respirators are AR-4.",
+   "cites": [
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Respiratory Hygiene / Cough Etiquette",
+     "quote": "Respiratory hygiene / cough etiquette measures were added to Standard Precautions in 2007."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Respiratory Hygiene / Cough Etiquette",
+     "quote": "Post signs at entrances with instructions to patients with symptoms of respiratory infection to — i. Cover their mouths / noses when coughing or sneezing."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Respiratory Hygiene / Cough Etiquette",
+     "quote": "Provide resources for performing hand hygiene in or near waiting areas. d. Offer masks to coughing patients and other symptomatic persons when they enter the dental setting."
+    },
+    {
+     "src": "cdc-dental-summary-2016",
+     "loc": "Key Recommendations for Respiratory Hygiene / Cough Etiquette",
+     "quote": "Provide space and encourage persons with symptoms of respiratory infections to sit as far away from others as possible."
+    }
+   ],
+   "see": [
+    "AR-4"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "aerosols",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WA-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Most soiled waste in a dental office is general medical waste that goes out with ordinary trash: used gloves, masks and gowns, cotton rolls or gauze that are only lightly soiled, and plastic barriers. Regulated medical waste is the small part (about 1-2% of a dental office's waste) that carries a substantial risk of infection during handling and disposal, such as gauze soaked or saturated with blood or saliva, extracted teeth, surgically removed hard and soft tissue, and contaminated sharps.",
+   "conditions": "CDC 2003, Regulated Medical Waste discussion; CDC points to OSHA's bloodborne pathogens standard for the full definition (WA-2). The 1%-2% figure is for dental offices (9%-15% in hospitals). Regulated medical waste needs special storage, handling and disposal and is covered by federal, state and local rules, which decide which items count.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Regulated Medical Waste",
+     "quote": "The majority of soiled items in dental offices are general medical waste and thus can be disposed of with ordinary waste. Examples include used gloves, masks, gowns, lightly soiled gauze or cotton rolls, and environmental barriers"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Regulated Medical Waste",
+     "quote": "Infectious waste that carries a substantial risk of causing infection during handling and disposal is regulated medical waste."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Regulated Medical Waste",
+     "quote": "9%--15% of total waste in hospitals and 1%--2% of total waste in dental offices"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Regulated Medical Waste",
+     "quote": "Examples of regulated waste found in dental-practice settings are solid waste soaked or saturated with blood or saliva (e.g., gauze saturated with blood after surgery), extracted teeth, surgically removed hard and soft tissues, and contaminated sharp items"
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "waste",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WA-2",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Under OSHA's bloodborne pathogens standard, regulated waste is: blood or other potentially infectious materials (OPIM) in liquid or semi-liquid form; items that would release blood or OPIM in liquid or semi-liquid form if compressed; items caked with dried blood or OPIM that could release it during handling; any contaminated sharp; and pathological or microbiological waste that contains blood or OPIM.",
+   "conditions": "Federal regulation, 29 CFR 1910.1030(b), Definitions. The deciding test for a soiled item is whether it would release blood or OPIM when compressed or handled, not whether it touched blood. Containers for regulated waste carry the biohazard label or are red (WA-3).",
+   "stem_names": [
+    "OSHA"
+   ],
+   "cites": [
+    {
+     "src": "osha-bbp",
+     "loc": "1910.1030(b) Definitions",
+     "quote": "Regulated Waste means liquid or semi-liquid blood or other potentially infectious materials; contaminated items that would release blood or other potentially infectious materials in a liquid or semi-liquid state if compressed; items that are caked with dried blood or other potentially infectious materials and are capable of releasing these materials during handling; contaminated sharps; and pathological and microbiological wastes containing blood or other potentially infectious materials."
+    }
+   ],
+   "see": [
+    "WA-1"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "waste",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WA-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "OSHA requires contaminated sharps to go, immediately or as soon as feasible, into containers that are closable, puncture resistant, leakproof on the sides and bottom, and labeled or color-coded. While in use the container must be easy to reach and as close as feasible to where sharps are used, kept upright, and replaced routinely before it overfills. Biohazard labels are fluorescent orange or orange-red, and red bags or red containers may be used instead of labels.",
+   "conditions": "Federal regulation, 29 CFR 1910.1030(d)(4)(iii)(A) and (g)(1)(i). The standard also requires the container to be closed right before it is moved and placed in a second closable, labeled container if it could leak. CDC 2003 (recommendation VII, category IC) and the 2016 Summary say the same in their own words and add that full sharps containers are disposed of under state and local regulated medical waste rules.",
+   "stem_names": [
+    "OSHA"
+   ],
+   "cites": [
+    {
+     "src": "osha-bbp",
+     "loc": "1910.1030(d)(4)(iii)(A) Contaminated Sharps Discarding and Containment",
+     "quote": "Contaminated sharps shall be discarded immediately or as soon as feasible in containers that are: ( i ) Closable; ( ii ) Puncture resistant; ( iii ) Leakproof on sides and bottom; and ( iv ) Labeled or color-coded"
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "1910.1030(d)(4)(iii)(A) Contaminated Sharps Discarding and Containment",
+     "quote": "( i ) Easily accessible to personnel and located as close as is feasible to the immediate area where sharps are used or can be reasonably anticipated to be found (e.g., laundries); ( ii ) Maintained upright throughout use; and ( iii ) Replaced routinely and not be allowed to overfill."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "1910.1030(g)(1)(i) Labels",
+     "quote": "These labels shall be fluorescent orange or orange-red or predominantly so, with lettering and symbols in a contrasting color."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "1910.1030(g)(1)(i) Labels",
+     "quote": "Red bags or red containers may be substituted for labels."
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "waste",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WA-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Blood, suctioned fluids and other liquid waste may be carefully poured down a drain that leads to a sanitary sewer, provided the local rules for sewage discharge are satisfied and the state accepts this method; staff wear appropriate PPE while doing it. CDC considers discharging limited amounts of blood and body fluids into the sanitary sewer safe, and no bloodborne disease has been shown to spread through contact with sewage.",
+   "conditions": "CDC 2003 recommendation VII (category IC) and discussion (Discharging Blood or Other Body Fluids to Sanitary Sewers or Septic Tanks). The PPE the discussion lists is gloves, gown, mask and protective eyewear. Conditional: state and local rules decide whether pretreatment is needed and how much may be discharged. Alternatively the fluids can be inactivated by a state-approved treatment technology.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VII. Environmental Infection Control / Regulated Medical Waste",
+     "quote": "Pour blood, suctioned fluids or other liquid waste carefully into a drain connected to a sanitary sewer system, if local sewage discharge requirements are met and the state has declared this an acceptable method of disposal. Wear appropriate PPE while performing this task"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Discharging Blood or Other Body Fluids to Sanitary Sewers or Septic Tanks",
+     "quote": "No evidence exists that bloodborne diseases have been transmitted from contact with raw or treated sewage."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control / Discharging Blood or Other Body Fluids to Sanitary Sewers or Septic Tanks",
+     "quote": "the discharge of limited quantities of blood and other body fluids into the sanitary sewer is considered a safe method for disposing of these waste materials"
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "waste",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WA-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Extracted teeth are regulated medical waste unless they are given back to the patient. Teeth containing amalgam must not go into medical waste that is incinerated Teeth sent to a school or laboratory are cleaned and kept hydrated in a leakproof, biohazard-labeled container, and those without amalgam are heat-sterilized before use.",
+   "conditions": "CDC 2003 recommendation IX.H (disposal IC; amalgam-incineration II; heat-sterilize IB) and discussion. Teeth can be returned on request, and then the OSHA standard no longer applies to them; commercial metal recyclers may accept teeth with amalgam.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IX. Special Considerations / H. Handling of Extracted Teeth",
+     "quote": "Dispose of extracted teeth as regulated medical waste unless returned to the patient (IC)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IX. Special Considerations / H. Handling of Extracted Teeth",
+     "quote": "Do not dispose of extracted teeth containing amalgam in regulated medical waste intended for incineration (II)."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IX. Special Considerations / H. Handling of Extracted Teeth",
+     "quote": "Heat-sterilize teeth that do not contain amalgam before they are used for educational purposes (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / IX. Special Considerations / H. Handling of Extracted Teeth",
+     "quote": "Clean and place extracted teeth in a leakproof container, labeled with a biohazard symbol, and maintain hydration for transport to educational institutions or a dental laboratory (IC)"
+    }
+   ],
+   "units": [
+    "infect",
+    "oms"
+   ],
+   "topic": "waste",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WA-6",
+   "status": "verified",
+   "risk": "high",
+   "claim": "The EPA dental effluent rule (40 CFR part 441, published 2017) requires dental offices that send amalgam process wastewater to a publicly owned treatment works (POTW) to remove amalgam solids, either with amalgam separators that comply with ANSI/ADA Specification 108 or ISO 11143 (versions requiring at least 95% removal efficiency), or with another amalgam removal device that removes at least 95% of the mass of solids. Existing offices had to comply by July 14, 2020; a new source (first discharge to a POTW after July 14, 2017) has had to comply from the start.",
+   "conditions": "Federal regulation (EPA, Clean Water Act pretreatment standard), 40 CFR 441.30(a) and 441.40, current in the 2025-07-01 CFR. The 95% is removal efficiency of amalgam solids; compliance is assessed by an accredited testing laboratory. A removal device other than a separator is allowed if it removes at least 95% of the mass of solids. Separator maintenance is WA-10; the best management practices WA-7; exemptions WA-8; the report WA-9. The rule does not apply to offices practicing exclusively oral pathology, oral and maxillofacial radiology, oral and maxillofacial surgery, orthodontics, periodontics or prosthodontics, to mobile units, or to offices that discharge no amalgam process wastewater to a POTW (441.10(c)-(e); WA-8).",
+   "stem_names": [
+    "EPA"
+   ],
+   "cites": [
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.30 Pretreatment standards for existing sources (PSES)",
+     "quote": "No later than July 14, 2020, any existing source subject to this part must achieve the following pretreatment standards:"
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.30 Pretreatment standards for existing sources (PSES)",
+     "quote": "Compliant with either the American National Standards Institute (ANSI) American National Standard/American Dental Association (ADA) Specification 108 for Amalgam Separators (2009) with Technical Addendum (2011) or the International Organization for Standardization (ISO) 11143 Standard (2008) or subsequent versions so long as thatversion requires amalgam separators to achieve at least a 95% removal efficiency."
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.20 General definitions",
+     "quote": "means a dental discharger whose first discharge to a POTW occurs after July 14, 2017."
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.40 Pretreatment standards for new sources (PSNS)",
+     "quote": "As of July 14, 2017, any new source subject to this part must comply with the requirements of § 441.30(a) and (b)"
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.30(a)(2)(i)",
+     "quote": "Removal efficiency of at least 95 percent of the mass of solids from all amalgam process wastewater."
+    }
+   ],
+   "see": [
+    "WA-7",
+    "WA-8",
+    "WA-9",
+    "WA-10"
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "waste",
+   "errata": [
+    "2026-12-10: 'amalgam separators (or an equivalent removal device) that meet ANSI/ADA 108 or ISO 11143 and achieve at least 95% removal efficiency' became two paths: separators complying with ANSI/ADA 108 or ISO 11143 (95% versions), or another removal device removing at least 95% of the mass of solids (fresh checker pass before publication)"
+   ],
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WA-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The EPA rule's two best management practices: waste amalgam (for example what collects in chair-side traps, screens and vacuum pump filters, or on dental tools and in cuspidors) must never be flushed to the sewer; and the waterlines, chair-side traps and vacuum lines that carry amalgam wastewater must not be cleaned with an oxidizing or acidic line cleaner (bleach, chlorine, iodine, peroxide) whose pH is under 6 or over 8.",
+   "conditions": "Federal regulation, 40 CFR 441.30(b). The pH window (6 to 8) is the regulation's own; the rule text gives no reason for it, so don't key an item on why.",
+   "stem_names": [
+    "EPA"
+   ],
+   "cites": [
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.30 Pretreatment standards for existing sources (PSES) / (b) Best management practices",
+     "quote": "Waste amalgam including, but not limited to, dental amalgam from chair-side traps, screens, vacuum pump filters, dental tools, cuspidors, or collection devices, must not be discharged to a POTW."
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.30 Pretreatment standards for existing sources (PSES) / (b) Best management practices",
+     "quote": "must not be cleaned with oxidizing or acidic cleaners, including but not limited to bleach, chlorine, iodine and peroxide that have a pH lower than 6 or greater than 8"
+    }
+   ],
+   "see": [
+    "WA-6"
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "waste",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WA-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The EPA amalgam rule does not apply to offices that practice only one or more of these specialties: orthodontics, periodontics, prosthodontics, oral and maxillofacial surgery, oral pathology, or oral and maxillofacial radiology; to wastewater from mobile units; or to offices that send no amalgam wastewater to a public sewage works. An office that does not place amalgam and removes it only in limited emergency or unplanned circumstances is exempt from the rest of the rule once it certifies that to the Control Authority.",
+   "conditions": "Federal regulation, 40 CFR 441.10. Endodontics, pediatric dentistry and general dentistry are not on the exempt list. The no-placement exemption still requires a one-time certification report (WA-9).",
+   "stem_names": [
+    "EPA"
+   ],
+   "cites": [
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.10 Applicability",
+     "quote": "This part does not apply to dental dischargers that exclusively practice one or more of the following dental specialties: Oral pathology, oral and maxillofacial radiology, oral and maxillofacial surgery, orthodontics, periodontics, or prosthodontics."
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.10 Applicability",
+     "quote": "This part does not apply to wastewater discharges from a mobile unit operated by a dental discharger."
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.10 Applicability",
+     "quote": "This part does not apply to dental dischargers that do not discharge any amalgam process wastewater to a POTW"
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.10 Applicability",
+     "quote": "Dental Dischargers that do not place dental amalgam, and do not remove amalgam except in limited emergency or unplanned, unanticipated circumstances, and that certify such to the Control Authority as required in § 441.50 are exempt from any further requirements of this part."
+    }
+   ],
+   "see": [
+    "WA-6",
+    "WA-9"
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "waste",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WA-9",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Each office covered by the EPA amalgam rule files a One-Time Compliance Report with its Control Authority: existing offices by October 12, 2020, new offices within 90 days of first discharging to the sewer, and a new owner within 90 days of a transfer of ownership. The report is kept for as long as the office operates (or until ownership changes), and records such as the date, inspector and result of each separator inspection are kept for at least 3 years.",
+   "conditions": "Federal regulation, 40 CFR 441.50. The report is signed by a responsible officer, partner/proprietor or duly authorized representative, and states the number of chairs, the separator in use and that the BMPs are followed. The 3-year records also cover container replacements, amalgam pickups or shipments for disposal, and repairs or replacements of the separator; the operating manual is kept too. An office exempt under 441.10(f) files a shorter report certifying that it doesn't place amalgam.",
+   "stem_names": [
+    "EPA"
+   ],
+   "cites": [
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.50 Reporting and recordkeeping requirements / One-Time Compliance Report deadlines",
+     "quote": "For existing sources, a One-Time Compliance Report must be submitted to the Control Authority no later than October 12, 2020, or 90 days after a transfer of ownership. For new sources, a One-Time Compliance Report must be submitted to the Control Authority no later than 90 days following the introduction of wastewater into a POTW."
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.50 Reporting and recordkeeping requirements / Retention period",
+     "quote": "As long as a Dental Discharger subject to this part is in operation, or until ownership is transferred, the Dental Discharger or an agent or representative of the dental discharger must maintain the One-Time Compliance Report"
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.50 Reporting and recordkeeping requirements",
+     "quote": "must maintain and make available for inspection in either physical or electronic form, for a minimum of three years: (1) Documentation of the date, person(s) conducting the inspection, and results of each inspection of the amalgam separator(s)"
+    }
+   ],
+   "see": [
+    "WA-6",
+    "WA-8"
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "waste",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "WA-10",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Under the EPA amalgam rule, separators are inspected as their manufacturer's manual directs, and a separator that is not working properly must be repaired or replaced as soon as possible and within 10 business days of discovering the problem. Its amalgam-retaining unit is replaced on the manufacturer's schedule or when it reaches its maximum fill level, whichever comes first. A separator installed before June 14, 2017 is deemed to meet the ANSI/ADA 108 or ISO 11143 standard and the sizing requirement until it is replaced (as after a malfunction) or until June 14, 2027, whichever is sooner. The inspection, repair and replacement rules still apply to it.",
+   "conditions": "Federal regulation, 40 CFR 441.30(a)(1)(iii)-(vi). The 10-day limit counts business days, not calendar days. Don't key grandfathered separators as exempt from inspection or maintenance.",
+   "stem_names": [
+    "EPA"
+   ],
+   "cites": [
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.30 Pretreatment standards for existing sources (PSES)",
+     "quote": "The amalgam separator(s) must be inspected in accordance with the manufacturer's operating manual"
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.30 Pretreatment standards for existing sources (PSES)",
+     "quote": "as soon as possible, but no later than 10 business days after the malfunction is discovered by the dental discharger"
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.30 Pretreatment standards for existing sources (PSES)",
+     "quote": "The amalgam retaining units must be replaced in accordance with the manufacturer's schedule as specified in the manufacturer's operating manual or when the amalgam retaining unit has reached the maximum level"
+    },
+    {
+     "src": "epa-dental-effluent",
+     "loc": "40 CFR 441.30 Pretreatment standards for existing sources (PSES)",
+     "quote": "operates an amalgam separator that was installed at a dental facility prior to June 14, 2017, satisfies the requirements of paragraphs (a)(1)(i) and (ii) of this section until the existing separator is replaced as described in paragraph (a)(1)(v) of this section or until June 14, 2027, whichever is sooner"
+    }
+   ],
+   "see": [
+    "WA-6"
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "waste",
+   "errata": [
+    "2026-12-10: 'counts as compliant until it is replaced' became 'is deemed to meet the ANSI/ADA 108 or ISO 11143 standard and the sizing requirement until it is replaced (as after a malfunction)'; inspection, repair and replacement still apply (fresh checker pass before publication)"
+   ],
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "BE-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "First aid after a blood exposure: wash a needlestick or other skin wound with soap and water and flush exposed mucous membranes with water. Squeezing (milking) the wound and antiseptics have not been shown to lower the risk; antiseptics are allowed, but bleach or other caustic agents, or injecting antiseptic or disinfectant into the wound, are not recommended. The exposed worker then reports the exposure right away to the designated person (infection-control coordinator), who refers them to a qualified health-care professional.",
+   "conditions": "CDC dental infection-control guideline (2003), restated unchanged for HBV in CDC's 2013 HCP guidance. A recommendation, not an OSHA rule. Don't key 'scrub with bleach' or 'squeeze to make it bleed' as correct; antiseptic use is 'not contraindicated', so don't key it as wrong either. HIV PEP timing is HIV-3.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Postexposure Management and Prophylaxis",
+     "quote": "Puncture wounds and other injuries to the skin should be washed with soap and water; mucous membranes should be flushed with water."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Postexposure Management and Prophylaxis",
+     "quote": "No evidence exists that using antiseptics for wound care or expressing fluid by squeezing the wound further reduces the risk of bloodborne pathogen transmission; however, use of antiseptics is not contraindicated."
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Initial Postexposure Management",
+     "quote": "The application of caustic agents (e.g., bleach) or the injection of antiseptics or disinfectants into the wound is not recommended."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Postexposure Management and Prophylaxis",
+     "quote": "Exposed DHCP should immediately report the exposure to the infection-control coordinator or other designated person, who should initiate referral to the qualified health-care professional and complete necessary reports."
+    }
+   ],
+   "see": [
+    "HIV-3",
+    "BE-5"
+   ],
+   "units": [
+    "infect",
+    "medcx"
+   ],
+   "topic": "sharps-exposure",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "BE-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "HBV carries by far the highest risk of infection after a needlestick from an infected source. HBV from a source positive for both HBsAg and HBeAg: 22% to 31% clinical hepatitis (37% to 62% serologic infection); HBeAg-negative source: 1% to 6% clinical hepatitis (23% to 37% serologic infection). HCV: about 0.2% per percutaneous exposure (CDC 2020), about 0% after mucocutaneous exposure. HIV: about 0.3% per percutaneous exposure and about 0.1% after a mucous membrane exposure.",
+   "conditions": "HBV and HIV figures from CDC's 2003 dental guideline (HBV restated in the 2013 HCP guidance); HCV from CDC's 2020 HCP guidance, which replaces the older mean of 1.8% quoted in the 2003 guideline (and in many textbooks as the '30-3-0.3' rule). Key HCV on 0.2% only with the 2020 guidance named; don't put 1.8% in as a wrong choice next to it. HBeAg status, not HBsAg alone, drives the HBV risk. Don't key a rank between HCV and HIV: by CDC 2020 HCV (0.2%) is below HIV (0.3%), while the older 30-3-0.3 teaching (HCV 1.8%, CDC 2003) puts it above. An item asking for a rank between them is not keyable on this record.",
+   "stem_names": [
+    "CDC"
+   ],
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Hepatitis B Virus",
+     "quote": "the risk of developing clinical hepatitis if the blood was positive for both HBsAg and HBeAg was 22%--31%; the risk of developing serologic evidence of HBV infection was 37%--62% (19). By comparison, the risk of developing clinical hepatitis from a needle contaminated with HBsAg-positive, HBeAg-negative blood was 1%--6%, and the risk of developing serologic evidence of HBV infection, 23%--37%"
+    },
+    {
+     "src": "cdc-hcv-hcp-2020",
+     "loc": "HCV PEP Not Recommended",
+     "quote": "The risk for transmission of HCV from percutaneous exposures (0.2%) and mucocutaneous exposures (0%) is low"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Human Immunodeficiency Virus",
+     "quote": "Prospective studies worldwide indicate the average risk of HIV infection after a single percutaneous exposure to HIV-infected blood is 0.3% (range: 0.2%--0.5%) (94). After an exposure of mucous membranes in the eye, nose, or mouth, the risk is approximately 0.1% (76)."
+    }
+   ],
+   "units": [
+    "infect",
+    "micro",
+    "medcx"
+   ],
+   "topic": "sharps-exposure",
+   "errata": [
+    "2026-12-10: 'highest to lowest: HBV, then HCV, then HIV' became 'HBV carries by far the highest risk' (by the 2020 HCV figure HCV is below HIV); added the HBeAg-negative serologic 23% to 37% (fresh checker pass before publication)"
+   ],
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "BE-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "HBV management after an exposure depends on the worker's vaccine response. A documented responder (3 or more doses, anti-HBs at least 10 mIU/mL) needs nothing, whatever the source's status, and the source need not be tested for HBsAg. An unvaccinated or incompletely vaccinated worker exposed to an HBsAg-positive or unknown source gets 1 dose of HBIG plus 1 dose of HepB vaccine as soon as possible. A known nonresponder (below 10 mIU/mL after two full series) exposed to such a source gets 2 doses of HBIG, the first as soon as possible and the second 1 month later. HBIG's benefit given more than 7 days after the exposure is unknown.",
+   "conditions": "CDC 2013 guidance for HCP (MMWR RR-10). The unvaccinated worker then completes the vaccine series. An unknown source (e.g., a needle in the trash) is managed as if HBsAg-positive. If the source is HBsAg-negative, the nonresponder needs neither HBIG nor vaccine. HBIG and vaccine can be given at the same visit at separate sites. HBIG dose 0.06 mL/kg IM.",
+   "cites": [
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Managing Vaccinated HCP",
+     "quote": "(who have written documentation of a complete, ≥3-dose HepB vaccine series) with subsequent documented anti-HBs ≥10 mIU/mL, testing the source patient for HBsAg is unnecessary. No postexposure management for HBV is necessary, regardless of the source patient's HBsAg status."
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Managing HCP Who Lack Documentation of Vaccination, are Unvaccinated or Incompletely Vaccinated",
+     "quote": "If the source patient is HBsAg-positive or has unknown HBsAg status, the HCP should receive 1 dose of HBIG and 1 dose of HepB vaccine administered as soon as possible after the exposure."
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Managing Vaccinated HCP",
+     "quote": "If the source patient is HBsAg-positive or has unknown HBsAg status, the HCP should receive 2 doses of HBIG (1,11). The first dose should be administered as soon as possible after the exposure, and the second dose should be administered 1 month later."
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Initial Postexposure Management",
+     "quote": "The effectiveness of HBIG when administered >7 days after percutaneous, mucosal, or nonintact skin exposures is unknown."
+    }
+   ],
+   "see": [
+    "IM-2",
+    "IM-3",
+    "HEP-1"
+   ],
+   "units": [
+    "infect",
+    "medcx"
+   ],
+   "topic": "sharps-exposure",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "BE-4",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Hepatitis C exposure: post-exposure prophylaxis is not recommended (CDC 2020); the strategy is to test and, if infection occurs, treat with direct-acting antivirals. Test the source and the worker at baseline promptly, ideally within the first 48 hours (the worker for anti-HCV, with an HCV RNA test if positive). If the source is HCV RNA positive or can't be tested, test the worker for HCV RNA at 3 to 6 weeks, then do a final anti-HCV test at 4 to 6 months.",
+   "conditions": "CDC 2020 HCP guidance (MMWR RR-6), which replaced the 2001 schedule. The strategy is to test, then treat with direct-acting antivirals if infection occurs; they are not given as PEP. For the source, an HCV RNA test is the preferred first test. The final test is at 4 to 6 months; a stem saying '6 months' fits it, but don't key 3 months. No follow-up is needed for a source who is anti-HCV positive but HCV RNA negative.",
+   "cites": [
+    {
+     "src": "cdc-hcv-hcp-2020",
+     "loc": "Postexposure Prophylaxis",
+     "quote": "Postexposure prophylaxis (PEP) of hepatitis C is not recommended for HCP who have occupational exposure to blood and other body fluids"
+    },
+    {
+     "src": "cdc-hcv-hcp-2020",
+     "loc": "Box: Testing of source patients and health care personnel / HCP testing",
+     "quote": "Baseline testing of HCP for anti-HCV with reflex to a NAT if positive should be conducted as soon as possible (preferably within 48 hours) after the exposure and may be simultaneous with source-patient testing."
+    },
+    {
+     "src": "cdc-hcv-hcp-2020",
+     "loc": "Testing 3–6 Weeks Postexposure",
+     "quote": "If the source patient is HCV RNA positive or source-patient testing is not performed or not available, HCP baseline testing should be followed by a NAT for HCV RNA at 3–6 weeks after exposure."
+    },
+    {
+     "src": "cdc-hcv-hcp-2020",
+     "loc": "Testing 4–6 Months Postexposure",
+     "quote": "For all HCP for whom follow-up testing is recommended, a final test for anti-HCV at 4–6 months with testing for HCV RNA if positive"
+    },
+    {
+     "src": "cdc-hcv-hcp-2020",
+     "loc": "HCV PEP Not Recommended",
+     "quote": "HCV PEP with DAA therapy is not routinely recommended."
+    }
+   ],
+   "see": [
+    "BE-2"
+   ],
+   "units": [
+    "infect",
+    "medcx"
+   ],
+   "topic": "sharps-exposure",
+   "stem_names": [
+    "CDC"
+   ],
+   "errata": [
+    "2026-12-10: 'there is no post-exposure prophylaxis' became 'post-exposure prophylaxis is not recommended (CDC 2020); test, and treat with DAAs if infection occurs'; stem_names CDC added (fresh checker pass before publication)"
+   ],
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "BE-5",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Under OSHA's Bloodborne Pathogens standard, once an exposure incident is reported the employer must immediately make available to the employee a confidential medical evaluation and follow-up, at no cost to the employee. It includes testing the source individual's blood for HBV and HIV as soon as feasible after consent, and post-exposure prophylaxis when medically indicated, following U.S. Public Health Service recommendations.",
+   "conditions": "Federal regulation, 29 CFR 1910.1030(f) (2024 CFR text). The other required elements in (f)(3) are documenting the route and circumstances, identifying the source, collecting and testing the employee's blood, counseling, and evaluating reported illnesses. If the employee consents to a baseline draw but not yet to HIV testing, the sample is kept at least 90 days. The standard names HBV and HIV for source testing; HCV testing comes from CDC guidance (BE-4).",
+   "stem_names": [
+    "OSHA"
+   ],
+   "cites": [
+    {
+     "src": "osha-bbp",
+     "loc": "(f)(3) Post-exposure Evaluation and Follow-up",
+     "quote": "Following a report of an exposure incident, the employer shall make immediately available to the exposed employee a confidential medical evaluation and follow-up"
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(f)(1) General",
+     "quote": "(A) Made available at no cost to the employee;"
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(f)(3) Post-exposure Evaluation and Follow-up",
+     "quote": "The source individual's blood shall be tested as soon as feasible and after consent is obtained in order to determine HBV and HIV infectivity."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(f)(3) Post-exposure Evaluation and Follow-up",
+     "quote": "(iv) Post-exposure prophylaxis, when medically indicated, as recommended by the U.S. Public Health Service;"
+    }
+   ],
+   "see": [
+    "BE-1",
+    "OS-3"
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "sharps-exposure",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "BE-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Never recap a used needle with two hands or any technique that points the needle at the body, and don't bend or break needles before disposal. When a needle must be recapped (between injections, or before removing it from a reusable aspirating syringe), use the one-handed scoop technique or a mechanical cap-holding device. Engineering controls (safer device designs) are the primary way to prevent sharps exposures; work-practice controls change how a task is done, and banning two-handed recapping is OSHA's example of one.",
+   "conditions": "CDC 2003 dental guideline recommendations IA/IC (IC: required by federal regulation). OSHA's standard (29 CFR 1910.1030(d)(2)(vii)) allows recapping only when no alternative is feasible or a dental procedure requires it, and then only by a mechanical device or one-handed technique. Safer devices are reviewed yearly (OS-2). Don't key two-handed-recapping bans as an engineering control.",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "B. Preventing Exposures to Blood and OPIM",
+     "quote": "Do not recap used needles by using both hands or any other technique that involves directing the point of a needle toward any part of the body. Do not bend, break, or remove needles before disposal"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "B. Preventing Exposures to Blood and OPIM",
+     "quote": "Use either a one-handed scoop technique or a mechanical device designed for holding the needle cap when recapping needles (e.g., between multiple injections and before removing from a nondisposable aspirating syringe)"
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(b) Definitions",
+     "quote": "means controls that reduce the likelihood of exposure by altering the manner in which a task is performed (e.g., prohibiting recapping of needles by a two-handed technique)."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Exposure Prevention Methods",
+     "quote": "Engineering controls are the primary method to reduce exposures to blood and OPIM from sharp instruments and needles."
+    }
+   ],
+   "units": [
+    "infect",
+    "oms"
+   ],
+   "topic": "sharps-exposure",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IM-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "OSHA requires the employer to make the hepatitis B vaccine series available, at no cost, to every employee with occupational exposure, after bloodborne pathogens training and no later than 10 working days after the employee's initial assignment (unless already vaccinated, immune by antibody test, or medically contraindicated). Prescreening can't be required first. An employee who declines signs OSHA's declination statement and can still get the vaccine free later while covered by the standard.",
+   "conditions": "Federal regulation, 29 CFR 1910.1030(f)(2). The ADA's OSHA page says 'within the first ten days'; the regulation says 10 working days: key 'working days'. HBV is the only vaccine the standard requires employers to offer; influenza and the others are CDC recommendations (IM-4, IM-5).",
+   "stem_names": [
+    "OSHA"
+   ],
+   "cites": [
+    {
+     "src": "osha-bbp",
+     "loc": "(f)(2) Hepatitis B Vaccination",
+     "quote": "Hepatitis B vaccination shall be made available after the employee has received the training required in paragraph (g)(2)(vii)(I) and within 10 working days of initial assignment to all employees who have occupational exposure unless the employee has previously received the complete hepatitis B vaccination series, antibody testing has revealed that the employee is immune, or the vaccine is contraindicated for medical reasons."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(f)(2) Hepatitis B Vaccination",
+     "quote": "The employer shall not make participation in a prescreening program a prerequisite for receiving hepatitis B vaccination."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(f)(2) Hepatitis B Vaccination",
+     "quote": "The employer shall assure that employees who decline to accept hepatitis B vaccination offered by the employer sign the statement in appendix A."
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Vaccination",
+     "quote": "HCP refusing HepB vaccination can obtain vaccination at a later date at no expense if the HCP is still covered under OSHA's Bloodborne Pathogens Standard."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(f)(1)(ii)",
+     "quote": "(A) Made available at no cost to the employee;"
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(f)(2)(iii)",
+     "quote": "If the employee initially declines hepatitis B vaccination but at a later date while still covered under the standard decides to accept the vaccination, the employer shall make available hepatitis B vaccination at that time."
+    }
+   ],
+   "see": [
+    "HEP-1",
+    "IM-2"
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "hcp-vaccination",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IM-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Health-care workers at risk of blood exposure are tested for anti-HBs 1 to 2 months after the last dose of the hepatitis B series. A level of at least 10 mIU/mL after 3 or more doses means the person is a responder and immune; an immunocompetent responder needs no boosters and no further periodic antibody testing.",
+   "conditions": "CDC 2013 HCP guidance (and the 2003 dental guideline, category IA/IC). The test must be quantitative (e.g., ELISA). Routine infant or adolescent vaccination is not followed by testing; a worker vaccinated years ago may be tested at hire (a challenge dose if below 10).",
+   "cites": [
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Postvaccination Serologic Testing",
+     "quote": "Anti-HBs testing should be performed 1–2 months after administration of the last dose of the vaccine series when possible."
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Vaccine Seroprotection",
+     "quote": "Immunocompetent adults and children who have vaccine-induced anti-HBs levels of ≥10 mIU/mL 1–2 months after having received a complete, ≥3-dose HepB vaccine series are considered seroprotected and deemed vaccine responders"
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Postvaccination Serologic Testing",
+     "quote": "Immunocompetent persons have long-term protection and do not need further periodic testing to assess anti-HBs levels."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Hepatitis B Virus",
+     "quote": "Booster doses of vaccine and periodic serologic testing to monitor antibody concentrations after completion of the vaccine series are not necessary for vaccine responders"
+    }
+   ],
+   "see": [
+    "IM-3",
+    "BE-3"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "hcp-vaccination",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IM-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A worker whose anti-HBs is below 10 mIU/mL after the first series is revaccinated, usually with a second complete 3-dose series and anti-HBs testing 1 to 2 months after its last dose (6 doses in all). Someone still below 10 after 6 doses is tested for HBsAg and anti-HBc; if not infected, they are a nonresponder, considered susceptible to HBV, with no work restrictions. More than 6 doses in total is not recommended.",
+   "conditions": "CDC 2013 HCP guidance. The alternative is one extra dose with a retest 1 to 2 months later, then 2 more doses if still below 10. A nonresponder is defined as anti-HBs below 10 mIU/mL after 6 or more doses. The 2003 dental guideline gives the same path (second 3-dose series, then HBsAg testing) and notes about half of nonresponders respond to a second series. A nonresponder's exposure is managed with 2 doses of HBIG (BE-3).",
+   "cites": [
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Managing HCP Who Lack Documentation of Vaccination, are Unvaccinated or Incompletely Vaccinated / revaccination of HCP with anti-HBs <10 mIU/mL after the primary series",
+     "quote": "administration of a second complete 3-dose series on an appropriate schedule, followed by anti-HBs testing 1–2 months after the third dose, usually is more practical than conducting serologic testing after each additional dose of vaccine."
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Vaccine Nonresponders",
+     "quote": "Vaccinated HCP whose anti-HBs remains <10 mIU/mL after revaccination (i.e., after receiving a total of 6 doses) should be tested for HBsAg and anti-HBc to determine infection status."
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Vaccine Nonresponders",
+     "quote": "Those determined not to be HBV infected (vaccine nonresponders) should be considered susceptible to HBV infection. No specific work restrictions are recommended for vaccine nonresponders"
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Revaccination for Vaccine Nonresponse",
+     "quote": "Revaccination with >3 doses (i.e., >6 total doses) is not recommended"
+    }
+   ],
+   "see": [
+    "IM-2",
+    "BE-3"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "hcp-vaccination",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IM-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ACIP recommends influenza vaccine every year for all health-care personnel without a contraindication. Health-care personnel who have never had Tdap get a single dose as soon as feasible, regardless of age or how recently they had Td; because Tdap is licensed for one dose, later tetanus-diphtheria boosters are Td. Influenza vaccine is not an OSHA requirement, though state law may require it.",
+   "conditions": "ACIP 2011 HCP recommendations (MMWR RR-7). Td boosters for adults are every 10 years (same document's adult schedule). Later ACIP updates (e.g., Tdap in each pregnancy, Tdap allowed in place of Td boosters) are not in this source: don't key them from this record. The ADA's OSHA page is the source for influenza vaccine not being OSHA-regulated.",
+   "stem_names": [
+    "ACIP"
+   ],
+   "cites": [
+    {
+     "src": "acip-hcp-2011",
+     "loc": "Influenza / Recommendations / Vaccination",
+     "quote": "Annual influenza vaccination is recommended for all persons aged ≥6 months who have no medical contraindication; therefore, vaccination of all HCP who have no contraindications is recommended."
+    },
+    {
+     "src": "acip-hcp-2011",
+     "loc": "Pertussis / Recommendations / Vaccination",
+     "quote": "Regardless of age, HCP should receive a single dose of Tdap as soon as feasible if they have not previously received Tdap and regardless of the time since their most recent Td vaccination."
+    },
+    {
+     "src": "acip-hcp-2011",
+     "loc": "Pertussis / Recommendations / Vaccination",
+     "quote": "Tdap is not licensed for multiple administrations; therefore, after receipt of Tdap, HCP should receive Td for future booster vaccination against tetanus and diphtheria."
+    },
+    {
+     "src": "ada-osha",
+     "loc": "Staff Immunization Requirements",
+     "quote": "Other vaccinations for health-care personnel that are not regulated by OSHA, but may be required under state law, include the seasonal influenza vaccine"
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "hcp-vaccination",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "IM-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Health-care personnel need documented evidence of immunity to measles, mumps, rubella and varicella. Accepted evidence for measles includes written proof of 2 doses of MMR at least 28 days apart, and most people born before 1957 may be presumed immune; rubella needs only 1 documented dose of MMR. Those without evidence of varicella immunity get 2 doses of varicella vaccine 4 to 8 weeks apart.",
+   "conditions": "ACIP 2011 HCP recommendations. The other accepted evidence is laboratory evidence of immunity or laboratory confirmation of disease (and, for varicella, a provider's diagnosis or verification of varicella or zoster history; a history of rubella is not accepted). Birth before 1957 is presumptive only, subject to state rules: facilities should consider 2 doses of MMR for unvaccinated staff born before 1957 without lab evidence, and it is never accepted for rubella in a woman who could become pregnant. Workers with 2 documented MMR doses are not tested serologically.",
+   "stem_names": [
+    "ACIP"
+   ],
+   "cites": [
+    {
+     "src": "acip-hcp-2011",
+     "loc": "Measles / Recommendations / Vaccination",
+     "quote": "written documentation of vaccination with 2 doses of live measles or MMR vaccine administered at least 28 days apart"
+    },
+    {
+     "src": "acip-hcp-2011",
+     "loc": "Rubella / Recommendations / Vaccination",
+     "quote": "Adequate rubella vaccination for HCP consists of 1 dose of MMR vaccine."
+    },
+    {
+     "src": "acip-hcp-2011",
+     "loc": "Footnotes to the measles recommendations",
+     "quote": "The majority of persons born before 1957 are likely to have been infected naturally and may be presumed immune, depending on current state or local requirements."
+    },
+    {
+     "src": "acip-hcp-2011",
+     "loc": "Varicella / Recommendations / Vaccination",
+     "quote": "HCP without evidence of immunity to varicella should receive 2 doses of varicella vaccine administered 4--8 weeks apart."
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "hcp-vaccination",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "OS-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "OSHA standards (Title 29 of the Code of Federal Regulations) are federal regulations enforced by law; CDC's infection-control guidelines and the ADA's guidance are recommendations. A state can require more, for example a dental board requiring the CDC dental guidelines. OSHA does not regulate sterilization of dental instruments.",
+   "conditions": "ADA Oral Health Topics page on OSHA (2022). Where no specific standard exists, OSHA can enforce through the OSH Act's General Duty Clause (same page). The CDC 2003 guideline marks recommendations that a federal or state rule already mandates as category IC. Key 'regulation' for OSHA, 'recommendation' for CDC.",
+   "cites": [
+    {
+     "src": "ada-osha",
+     "loc": "Regulatory Issues",
+     "quote": "Thus, they are enforced by law, as opposed to guidelines and recommendations set forth by agencies and organizations like the Centers for Disease Control and Prevention (CDC) and the ADA."
+    },
+    {
+     "src": "ada-osha",
+     "loc": "Regulatory Issues",
+     "quote": "For example, a state dental board may require compliance with the CDC's Infection Control Guidelines for Dental Healthcare Settings ."
+    },
+    {
+     "src": "ada-osha",
+     "loc": "Sterilization of Equipment",
+     "quote": "OSHA does not regulate sterilization of dental equipment"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations (rating categories)",
+     "quote": "Category IC. Required for implementation as mandated by federal or state regulation or standard."
+    }
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "osha-standards",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "OS-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "OSHA's Bloodborne Pathogens standard requires a written exposure control plan, reviewed and updated at least once a year (and when tasks or positions change), with a documented yearly consideration of safer medical devices. Bloodborne pathogens training is given at initial assignment to tasks with occupational exposure and then annually, within one year of the previous training.",
+   "conditions": "Federal regulation, 29 CFR 1910.1030(c) and (g)(2). The plan must be accessible to employees; training is at no cost, during working hours, with extra training when tasks change. Compare the Hazard Communication standard (OS-4), whose training is tied to initial assignment and new hazards.",
+   "stem_names": [
+    "OSHA"
+   ],
+   "cites": [
+    {
+     "src": "osha-bbp",
+     "loc": "(c)(1) Exposure Control Plan",
+     "quote": "The Exposure Control Plan shall be reviewed and updated at least annually and whenever necessary to reflect new or modified tasks and procedures which affect occupational exposure"
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(c)(1) Exposure Control Plan",
+     "quote": "Document annually consideration and implementation of appropriate commercially available and effective safer medical devices designed to eliminate or minimize occupational exposure."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(g)(2) Information and Training",
+     "quote": "(A) At the time of initial assignment to tasks where occupational exposure may take place;"
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(g)(2) Information and Training",
+     "quote": "Annual training for all employees shall be provided within one year of their previous training."
+    }
+   ],
+   "see": [
+    "OS-3"
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "osha-standards",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "OS-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Recordkeeping under the Bloodborne Pathogens standard: employee medical records are kept for 30 years past the end of employment, at a minimum; training records are kept 3 years from the training date. The sharps injury log is kept so as to protect the injured employee's confidentiality and lists at least the type and brand of the device involved.",
+   "conditions": "Federal regulation, 29 CFR 1910.1030(h). Don't swap the two periods (employment plus 30 years for medical, 3 years for training). The sharps injury log records percutaneous injuries from contaminated sharps, also lists the work area and how the injury happened, is required of employers who keep an OSHA injury and illness log (29 CFR 1904), and is kept for the period in 29 CFR 1904.33 (not stated in this text).",
+   "stem_names": [
+    "OSHA"
+   ],
+   "cites": [
+    {
+     "src": "osha-bbp",
+     "loc": "(h)(1) Medical Records",
+     "quote": "The employer shall maintain the records required by paragraph (h) for at least the duration of employment plus 30 years in accordance with 29 CFR 1910.1020."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(h)(2) Training Records",
+     "quote": "Training records shall be maintained for 3 years from the date on which the training occurred."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(h)(5) Sharps injury log",
+     "quote": "The information in the sharps injury log shall be recorded and maintained in such manner as to protect the confidentiality of the injured employee."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(h)(5) Sharps injury log",
+     "quote": "(A) The type and brand of device involved in the incident,"
+    }
+   ],
+   "see": [
+    "BE-5"
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "osha-standards",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "OS-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "OSHA's Hazard Communication standard covers hazardous chemicals: the employer keeps a written hazard communication program, keeps a safety data sheet (SDS) for each hazardous chemical readily accessible to employees during every work shift, and trains employees when first assigned and again each time a chemical hazard they haven't been trained on is brought into their area. On labels, the signal word 'Danger' marks the more severe hazards and 'Warning' the less severe.",
+   "conditions": "Federal regulation, 29 CFR 1910.1200 (2024 CFR text), aligned with the Globally Harmonized System since 2012 (SDS, formerly MSDS; new format required from June 1, 2016, per the ADA page). The program includes a list of the chemicals present; SDSs may be kept electronically; the SDS has 16 sections; shipped labels carry product identifier, signal word, hazard statements, pictograms and precautionary statements. A portable container filled for the immediate use of the person who transferred the chemical needs no label. The quoted text sets no yearly training cycle for HazCom (unlike bloodborne pathogens training, OS-2): don't key 'annual' for HazCom training.",
+   "stem_names": [
+    "OSHA"
+   ],
+   "cites": [
+    {
+     "src": "osha-hazcom",
+     "loc": "(e) Written hazard communication program",
+     "quote": "Employers shall develop, implement, and maintain at each workplace, a written hazard communication program"
+    },
+    {
+     "src": "osha-hazcom",
+     "loc": "(g) Safety data sheets",
+     "quote": "The employer shall maintain in the workplace copies of the required safety data sheets for each hazardous chemical, and shall ensure that they are readily accessible during each work shift to employees when they are in their work area(s)."
+    },
+    {
+     "src": "osha-hazcom",
+     "loc": "(h) Employee information and training",
+     "quote": "Employers shall provide employees with effective information and training on hazardous chemicals in their work area at the time of their initial assignment, and whenever a new chemical hazard the employees have not previously been trained about is introduced into their work area."
+    },
+    {
+     "src": "osha-hazcom",
+     "loc": "(c) Definitions / Signal word",
+     "quote": "“Danger” is used for the more severe hazards, while “warning” is used for the less severe."
+    }
+   ],
+   "units": [
+    "infect",
+    "prof"
+   ],
+   "topic": "osha-standards",
+   "recorded": "2026-12-10"
+  },
+  {
+   "id": "OS-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Bloodborne Pathogens standard warning labels (biohazard) are fluorescent orange or orange-red with contrasting lettering and symbols; red bags or red containers may be used in place of labels. Sharps containers must close, resist puncture, not leak through their sides or bottom, be labeled or color-coded, and stay upright while in use.",
+   "conditions": "Federal regulation, 29 CFR 1910.1030(g)(1) (labels) and (d)(2) (sharps containers, as summarized on the ADA's OSHA page). Labels go on containers of regulated waste, refrigerators and freezers holding blood or other potentially infectious material, and containers used to store or ship it. Disposal of regulated medical waste is mostly state and local law. Saliva in dental procedures counts as potentially infectious material.",
+   "stem_names": [
+    "OSHA"
+   ],
+   "cites": [
+    {
+     "src": "osha-bbp",
+     "loc": "(g)(1)(i) Labels",
+     "quote": "These labels shall be fluorescent orange or orange-red or predominantly so, with lettering and symbols in a contrasting color."
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(g)(1)(i) Labels",
+     "quote": "(E) Red bags or red containers may be substituted for labels."
+    },
+    {
+     "src": "ada-osha",
+     "loc": "Sharps Containers",
+     "quote": "Containers for contaminated sharps must be closable, puncture resistant, leakproof on the sides and bottom, appropriately marked or color-coded, and kept upright during use."
+    }
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "osha-standards",
+   "recorded": "2026-12-10"
+  }
+ ]
+}

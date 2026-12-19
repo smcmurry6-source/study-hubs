@@ -1,0 +1,1144 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anes-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"At this visit\" in the stem plus \"acute\" in option B point to the only time-limited condition in the box (asthma, fear and gag reflex are all long-standing), so a test-wise student can lean to B from the wording alone. The key itself is correct (AAPD lists a recent middle ear infection; asthma is not a contraindication; fear and gag reflex are indications).",
+          "suggestion": "Drop \"acute\" from option B (\"His otitis media\") or make another option time-limited too, e.g. A: \"His asthma flare 3 months ago\" if the box is edited to match. Note also R02's stem reveals this key (see R02)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'at this visit' in the stem points to a temporary condition, and A (otitis media, day 5 of 10) is the only acute, time-limited item among the options; C and D also fall together for one reason (both are indications), so the item reduces to A vs B quickly.",
+          "suggestion": "Drop 'at this visit' (the box already dates the infection), or swap one indication distractor for another possible contraindication that does not apply here (e.g., 'His amoxicillin course', which is not a contraindication) so the options are not split into one acute condition plus three chronic or behavioral ones."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is generous: the item applies a listed contraindication to the case (application), with no multi-step analysis.",
+          "suggestion": "Tag cognitive level 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0106",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Case-set leak: R02's stem opens \"Three weeks later his ear has healed, and nitrous oxide/oxygen is started\", which names the exact reason R01 keys (the otitis media). A student who can see or scroll to R02 answers R01 without knowing the AAPD contraindication list.",
+          "suggestion": "Reword the opening to \"At a later visit, nitrous oxide/oxygen is started for the two restorations.\" (or \"Three weeks later, with nothing now arguing against the gas, ...\") so the ear is not named."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R03's stem (\"Both mandibular blocks will use 2% lidocaine ... under the gas\") and R05's stem show that local anesthesia is still given under the gas, which eliminates option D here if the later items are visible. Options A and D are also direct opposites (pulpal sensitivity unchanged vs pulpal pain blocked), a mild cue that one of the pair is the key.",
+          "suggestion": "If the case set lets students move between items, present R02 before any stem mentions the blocks, or phrase R03 as \"The plan includes local anesthesia for both teeth\" only after R02 is locked. Consider replacing D with a non-opposite error, e.g. \"Calm him and lower his blood pressure enough to need monitoring\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B (\"Exceed the usual maximum, since the gas clears in minutes\") is implausible: no student would plan to exceed a maximum dose, so it does no work as a distractor.",
+          "suggestion": "Replace with a plausible error, e.g. \"Use the adult 500-mg total as his limit\" or \"Plan a fixed number of cartridges without reference to his weight\"."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D (use 7 mg/kg as his limit) is itself a weight-based maximum calculation, so it overlaps the key's action and is wrong only because of the rate (AAPD 4.4 mg/kg vs label 7 mg/kg), a second fact the stem does not ask about. C remains the single best answer under \"Following the AAPD\", but the item mixes two teaching points.",
+          "suggestion": "Either keep D and say in the stem that the AAPD's own mg/kg value is being asked about, or swap D for a non-weight-based plan (e.g. \"Use the adult 500-mg label total as his limit\")."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A ('Exceed the usual maximum, since the gas clears in minutes') is non-functional: no student will pick a plan to exceed a maximum dose. With D also sounding like poor charting practice, the item is effectively B vs C.",
+          "suggestion": "Replace A with a plausible wrong plan, e.g., 'Use the adult 500-mg lidocaine total, since he is over 12' (220 mg is his AAPD limit at 50 kg)."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and C's why line rest on the AAPD lidocaine row (4.4 mg/kg) and the AAPD's note of the 7 mg/kg label maximum, but LA-5's printed quotes give only the mepivacaine and bupivacaine table cells; no quote shows the lidocaine figures. The figures themselves are correct.",
+          "suggestion": "Add the AAPD table's lidocaine row (4.4 mg/kg, 2 mg/lb) and its manufacturer-maximum footnote as quotes in LA-5."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0108",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence cue: the key B (100% oxygen, at least 5 minutes) is the only option that combines the two features each spread across the distractors: \"100% oxygen\" also appears only in C, and \"at least 5 minutes\" also appears only in D. A test-wise student picks the option sharing the most elements and gets B without knowing the AAPD recovery step. B also carries the extra hedge \"until back to baseline\".",
+          "suggestion": "Vary the features so the key is not the intersection, e.g. A: \"Room air right away, since the gas clears in 2 to 3 minutes\"; C: \"100% oxygen for 1 minute, then room air\"; D: \"50% oxygen for 10 minutes, then discharge home\"; or give two distractors 5-minute durations with different gases and two with 100% oxygen for different durations."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D's \"50% oxygen\" does not say what the other 50% is; on a nitrous machine a 50% oxygen setting implies 50% nitrous oxide is still flowing, which conflicts with the stem's \"the nitrous oxide is turned off\".",
+          "suggestion": "Write \"oxygen-enriched room air (about 50% oxygen)\" or another unambiguous mix."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Phase 'fu' for recovery oxygen given in the chair right after the restorations; this is still the treatment visit.",
+          "suggestion": "Tag phase tx (or whatever phase the bank uses for recovery and discharge at the same visit)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0109",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Two of the three distractors are implausible: B uses an absolute (\"any lip bite ... will need an antibiotic\") and D claims two blocks carry less risk than one, which no student believes. That leaves A vs C, and C is the generic safety-counseling answer, so the item can be answered by common sense without knowing the AAPD guidance.",
+          "suggestion": "Replace B and D with plausible misconceptions, e.g. \"Tell them that at 15 he is old enough that lip biting is no longer a concern\" and \"Tell them the numbness should be gone within an hour, so he can eat lunch right away\". Avoid phentolamine as an option (it is a defensible AAPD-supported step for this age and weight)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Two of three distractors are non-functional: B ('two lower blocks carry less risk of lip biting than one') is illogical on its face, and C ('any lip bite he gets will need an antibiotic') carries an absolute only a distractor would. D is the only option that is advice rather than a checkable claim and is generic good practice, so a test-wise student picks D without knowing the AAPD guidance; only A tests content.",
+          "suggestion": "Replace B and C with plausible but wrong counseling, e.g., 'Tell them the numbness will be gone within an hour, so no precautions are needed' and 'Tell him to check whether his lip is still numb by biting it gently'. Do not add phentolamine reversal as a distractor: the AAPD allows it at his age and weight, so it would be a second defensible answer."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key and the D why-line rest on a UK narrative review (Br Dent J 2025) whose first-line protocol also includes a lingual block and a 1:80,000 lidocaine formulation not sold in US cartridges; the explanation calls it only \"the 2025 review\". The key is still best among the options (US endodontic evidence also supports a supplemental articaine buccal infiltration after a failed IANB with lip numbness).",
+          "suggestion": "Name the source in the explanation (\"a 2025 UK review\") and add a US-oriented line, e.g. that supplemental articaine buccal infiltration and intraosseous injection are the standard rescues after a lip-numb IANB fails."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why-line argues only from the review's tiering. The stronger reason is clinical: his lip and tongue are numb, so the block reached the nerve, and repeating it adds little pulpal success.",
+          "suggestion": "Add to D's why: \"His numb lip shows the block reached the nerve; repeating it seldom adds pulpal anesthesia.\" Also tighten A's \"for this\" to \"for a tooth in acute pain\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line rests only on the UK review's tiering (articaine block as 'second line'), which a US student cannot be expected to know. The stronger, source-independent reason is missing: his lip and tongue are numb, so the block reached the nerve, and repeating it does little for pulpal anesthesia; a supplemental injection is what is needed.",
+          "suggestion": "Add to C's why: 'His numb lip and tongue show the block took; repeating it adds little, while a supplemental injection targets the pulp.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "B's 'since it outperforms 2% lidocaine for this' is vague ('for this').",
+          "suggestion": "'since it outperforms 2% lidocaine in a mandibular molar with irreversible pulpitis'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0102",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option B (400 mg) is defensible by a route the why-line ignores: with 2% lidocaine and epinephrine 1:100,000 (the solution used in R06), the usual 0.2 mg epinephrine ceiling for a healthy adult is reached at 20 mL, which is exactly 400 mg of lidocaine. A knowledgeable student can argue 400 mg is his real per-visit limit; the why-line explains B only as the mepivacaine ceiling. \"Based on the label\" mostly protects the key, but the coincidence invites a challenge.",
+          "suggestion": "Replace B with a value that has no defensible derivation and tests a real confusion, e.g. 361 mg (4.4 mg/kg x 82 kg, the AAPD/older conventional rate) with a why-line explaining that 4.4 mg/kg is not the label figure."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "\"At this visit\" refers to the R06 visit, where R06 keys adding a 4% articaine infiltration; a second amide given at the same visit lowers the lidocaine that may still be given, so the question's single figure is slightly ill-defined.",
+          "suggestion": "Write \"what is the label's upper limit for lidocaine, in mg, for one visit at which lidocaine is the only local anesthetic?\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'at this visit' follows R06, where the keyed step added a 4% articaine infiltration; a careful student may wonder whether the lidocaine limit should be reduced for the articaine or the lidocaine already given.",
+          "suggestion": "Ask for 'his maximum lidocaine dose for a single visit, by the label' (or 'per sitting'), with no reference to this visit."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0103",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem adds one specific detail, \"He recalls an electric-shock feeling as the block went in\", and only the key (C) mentions it; meanwhile every distractor carries an absolute (A \"ruled out\", B \"does not count\", D \"cannot be called until ... at least a week\") and the key is the only hedged statement. A test-wise student picks C without knowing the AAPD paresthesia guidance.",
+          "suggestion": "Make the distractors engage the shock detail and remove the absolutes, e.g. A: \"The shock showed the needle was placed correctly, so the numbness should be read as normal\"; D: \"The shock means the numbness will clear within a day, so no follow-up is needed\"; keep B as the terminology trap without \"does not count\" phrasing (e.g. \"Numbness without tingling is a different problem from paresthesia\")."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The patient is 29, but the item asks what \"agrees with the AAPD's guidance\", and every cited fact comes from the AAPD's pediatric local anesthesia best practice. Anchoring an adult case to a pediatric guideline is a mismatch students will notice and may distrust.",
+          "suggestion": "Either move the item to a pediatric/adolescent case (e.g. the 15-year-old's case set) or re-source it to an adult local anesthesia reference and drop \"AAPD\" from the stem (\"Which statement is correct?\")."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option B is true under standard neurologic terminology (paresthesia = altered sensation; persistent numbness = anesthesia/hypoesthesia). The item keys it false only because of the AAPD's (and much dental literature's) looser definition; the explanation says so, but the item tests a source-specific definition.",
+          "suggestion": "Keep the source anchor explicit in the stem if B stays, or replace B with a clinical misconception that is not absolute, e.g. \"Tongue numbness the next day is expected after a lidocaine block\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem adds 'He recalls an electric-shock feeling as the block went in', and only the key D uses it ('The shock he felt as the needle went in'): a stem detail echoed only in the key, so students can pick D by the match alone.",
+          "suggestion": "Make one distractor also interpret the shock, wrongly, e.g., replace B with 'The shock he felt only shows the needle was well placed and has no bearing on the numbness'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The patient is 29 years old, but the item is keyed to the AAPD's 'Use of Local Anesthesia for Pediatric Dental Patients'. Asking which statement 'agrees with the AAPD's guidance' for an adult applies a pediatric guideline outside its population, and C's correctness depends on that guideline's definition (in general usage paresthesia is an abnormal sensation, so 'numbness alone is not paresthesia' is defensible without the AAPD qualifier).",
+          "suggestion": "Move the item to the 15-year-old's case set (his blocks included tooth 30, so 'the right side of his tongue' still fits), or keep it here and key it to a source that covers adults and defines paresthesia as persistent anesthesia, citing that source's record."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A's premise ('his block used a 2% rather than a 4% solution') sits awkwardly with R06, whose keyed step added a 4% articaine buccal infiltration at the same visit; students may wonder whether he received a 4% solution.",
+          "suggestion": "Add to A's why that the 4% articaine was a buccal infiltration, away from the lingual nerve, and that the needle itself can injure the nerve whatever the concentration."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0104",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks what will \"help his anesthetic work at that visit\", so options A and B (drugs taken after the appointment) are eliminated by timing logic alone, and the stem's phrase \"With no reason for him to avoid an NSAID\" then points to ibuprofen over hydrocodone. A student can reach D without knowing the premedication evidence.",
+          "suggestion": "Use four pre-appointment options so the content decides, e.g. A: \"Acetaminophen 1,000 mg one hour before\"; B: \"Amoxicillin for 3 days before the visit\"; C: \"Hydrocodone with acetaminophen one hour before\"; D (key): \"Ibuprofen one hour before\". Replace the NSAID phrase in the stem with \"He has no medical reason to avoid any common analgesic.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The set never says what was done for tooth 30 at the first visit. If the pulp was removed then, the next visit is no longer a symptomatic irreversible pulpitis case, and the cited evidence (premedication improves anesthesia in symptomatic irreversible pulpitis) applies less directly.",
+          "suggestion": "Add to the stem, e.g. \"The first visit ended before the pulp could be removed; his tooth still throbs, and treatment of tooth 30 continues at his next appointment.\""
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option A's \"after it ends\" has an unclear pronoun (\"it\" = the appointment) and is not parallel with B's \"as soon as the appointment ends\".",
+          "suggestion": "Write \"after the appointment ends\" (if the option is kept)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The item can be answered by logic alone. A and D (drugs taken after the appointment) cannot 'help his anesthetic work at that visit', as their own why lines say, so they are non-functional; and the stem's 'With no reason for him to avoid an NSAID' points straight to the NSAID, leaving C over B without any knowledge of premedication evidence.",
+          "suggestion": "Make every option a premedication taken one hour before the visit and drop the NSAID cue from the stem (the box already says no medical conditions, no medications, no allergies), e.g., stem: 'Which premedication, taken one hour before that appointment, is most likely to improve his local anesthetic success?' Options: ibuprofen (key), hydrocodone with acetaminophen, amoxicillin, triazolam, each with a cited fact record for its why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line leans on the ADA acute pain guideline (RX-1), which covers pain after extraction and toothache, not premedication to improve anesthesia (LA-72's conditions say so). The reason hydrocodone is wrong here is that the anesthetic benefit was shown for NSAIDs, not opioids.",
+          "suggestion": "Lead B's why with the premedication evidence (NSAIDs, not opioids, improved anesthetic success) and keep the ADA guideline only as a secondary point about first-line pain relief."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The scenario has the dentist infiltrating right next to a fluctuant abscess. The item does not recommend this, but the explanation never says that the usual answer to an infected site is a regional block placed away from the infection, so a student may take the scenario as normal practice.",
+          "suggestion": "Add one clause to the explanation, e.g. 'which is why a regional block placed away from the infected area is usually preferred', but only if a cited fact supports it. Otherwise leave it out."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The history says 'No known drug allergies' right under a line describing a possible benzocaine sensitivity at the last visit. It is technically true (the ulcers are a possible sign, not a proven allergy), but the two lines read as contradictory, and a student could take NKDA as permission to use benzocaine again (option A).",
+          "suggestion": "Change it to 'No drug allergies on record' or 'No other known drug allergies', or drop the line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0110",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Her heart pounded' right after the injection, with faintness and sweating that pass within minutes, is also the textbook picture of a systemic epinephrine response (for example, a small intravascular deposit), the other common non-allergic cause of a reported 'allergy'. No option names it, so C is still the best of the four. But the explanation and the memory cue ('Pounding heart ... fear, not allergy') teach palpitations as a sign of fear, which is misleading. A vasovagal episode usually brings pallor, nausea and a slowing pulse.",
+          "suggestion": "Either rewrite the box to show vasovagal or anxiety features (e.g. 'she felt lightheaded, pale, sweaty and nauseated, and it passed within minutes as she lay back'), or keep 'heart pounded' and add a sentence to the explanation saying that a brief epinephrine response is the other non-allergic explanation. In either case, take 'Pounding heart' out of the memory cue."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and the why line for A rest on 'a true, documented allergy to an amide anesthetic is exceedingly rare', but the patient calls the drug 'Novocaine' (procaine, an ester), and allergy to esters is the more common one. Nothing in the item or the cited facts says the 1998 drug was an amide. As written, the main argument against A does not fit the history.",
+          "suggestion": "Add to the explanation that patients use 'Novocaine' as the everyday name for any dental injection and that US dental cartridges of that era were amides, with a cited fact for it. Or make A's rebuttal rest on the symptom pattern alone (no rash, hives, swelling or wheezing; resolved without treatment), which argues against allergy whatever the drug class."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line rests only on a date (methylparaben out of North American cartridges by 1984), and the box plants 'in Ohio in 1998' to support it. This turns the distractor into a trivia test and leaves out the reason that transfers to other cases: she had no skin or airway signs of allergy.",
+          "suggestion": "Add to D's why line: 'and she had no rash, hives, swelling or wheezing, so no sign of an allergy to any component'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Case-set cue: R04 plans an epinephrine cartridge, and epinephrine cartridges contain sulfite. R05 and R06 go ahead with the injection. Read together, they hint that neither a drug allergy (A) nor a sulfite sensitivity (B) was found, before the student answers R03.",
+          "suggestion": "Acceptable for a case set in which R03 comes first. If the set is shown all at once, consider starting R04 with 'Once a true allergy has been ruled out, ...' so that the later items depend on R03 openly rather than hinting at its answer."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "A pounding heart right after the injection, with sweating and faintness, is the classic picture of an epinephrine response (an intravascular deposit or simple sensitivity), which the AAPD quote in VC-11 lists as a common reason patients report an 'allergy'. It is not among the options, so C survives as the best choice offered, but the explanation, the C why line and the memory cue ('Pounding heart and faintness... fear, not allergy') teach that palpitations after an injection mean a psychogenic reaction and never mention the vasoconstrictor. That will mislead students on items that do offer an epinephrine reaction.",
+          "suggestion": "Either rewrite the 1998 episode as clearly vasovagal/psychogenic (she felt lightheaded, pale, nauseated and sweaty as the needle went in, her pulse was slow, and she recovered lying back) or keep 'heart pounded' and add to the explanation that an epinephrine response is the other common non-allergic cause. Ideally, once the vignette separates the two, add 'a response to the epinephrine in the cartridge' as a distractor."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and D are all allergy or sensitivity options, and the box's explicit 'no rash, hives, swelling or wheezing' removes all three at once, leaving C as the only non-allergic choice.",
+          "suggestion": "Replace one allergy distractor with a non-allergic cause that the vignette rules out on other grounds (e.g. an epinephrine response, excluded by a slow pulse and pallor in the rewritten episode)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line rests only on the 1984 methylparaben date (the box's 'in Ohio in 1998' looks placed just for it) and does not say that D, like A and B, is excluded by the absence of any allergic sign. A's why line speaks of amide allergy, though she named 'Novocaine' (procaine, an ester) and the item never says that patients use that name for any dental anesthetic.",
+          "suggestion": "Add 'and she had no allergic signs' to D's line; in A's line, note that 'Novocaine' is a lay name for any dental injection and a 1998 cartridge was almost surely an amide."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Case set: R06 to R08 go on to plan an epinephrine-containing (sulfite-containing) anesthetic and a PSA block, which tells a student who reads ahead that the dentist has ruled out a drug or sulfite allergy, giving away A and B here.",
+          "suggestion": "Fine if the case set shows R05 before the later stems and does not allow going back; otherwise keep R06 to R08 neutral about the anesthetic until R05 is answered."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0111",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "current",
+        "rationale",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Three options are a graded epinephrine series (1:50,000, 1:100,000, 1:200,000), and the key is its lowest end. The box also lists hypertension. A test-wise student who only knows 'use the least vasoconstrictor in a cardiovascular patient' picks C, and also rejects D because '1:20,000' reads as the most concentrated, without knowing anything about the tricyclic interaction or levonordefrin. The point the item means to test (a TCA exaggerates levonordefrin most) is never needed.",
+          "suggestion": "Reverse the question so that the gradient heuristic fails, e.g. 'With her nortriptyline, which vasoconstrictor is most likely to cause an exaggerated rise in blood pressure?' with options epinephrine 1:200,000, epinephrine 1:100,000, epinephrine 1:50,000 and levonordefrin 1:20,000 (key). A student who knows only the 'most epinephrine' heuristic then picks 1:50,000 and gets it wrong. Rewrite the why lines and the memory cue to match."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The box says 'Hypertension, controlled' with a single reading of 138/84. Under the 2017 ACC/AHA guideline that reading is in the stage 1 range and above the treatment target of <130/80. It doesn't change the key, but it is loose wording on a bank that teaches the 2017 cutoffs.",
+          "suggestion": "Use a reading under 130/80 (e.g. 126/78), or say 'Hypertension, treated' instead of 'controlled'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A to C are an ordered concentration series, so a student who only knows 'less epinephrine is safer' picks the extreme (C) without knowing the tricyclic interaction; only D tests the content.",
+          "suggestion": "Acceptable as written; if revised, replace A or B with a distractor outside the series."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line says 'with a tricyclic the aim is the smallest epinephrine dose', but dose is total milligrams, not concentration: two cartridges of 1:200,000 equal one of 1:100,000. The point is that the needed volume carries half the epinephrine.",
+          "suggestion": "Reword: 'the same volume of 1:200,000 delivers half the epinephrine and anesthetizes about as well for a crown preparation.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "VC-5's quotes support 'exaggerate epinephrine activity' but not 'minimize the epinephrine dose' or 'especially levonordefrin', on which D's why line rests (same gap as R01).",
+          "suggestion": "Add the source sentences for both to VC-5."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Overlaps R01: both teach that a tricyclic exaggerates levonordefrin most, with nearly the same memory cue.",
+          "suggestion": "Accept as deliberate reinforcement, or refocus one item (e.g. this one on the total epinephrine limit for a tricyclic patient)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation names the MSA block as what covers the mesiobuccal aspect, but in practice a supplemental buccal infiltration over the first molar's mesiobuccal root is the usual fix when a PSA leaves it sensitive. A student may come away thinking a second block is required.",
+          "suggestion": "Optionally add 'or a buccal infiltration over the mesiobuccal root', but only if a cited fact supports it. Otherwise leave it as is."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only hedged option ('could still be') and A the only absolute one ('reveals nothing... positive or negative'), a pattern test-wise students exploit.",
+          "suggestion": "Optional: reword A without the absolute, e.g. 'A negative aspiration is less reliable on the PSA block than elsewhere', or another plausible but wrong conclusion."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0117",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Each of the following is an amide EXCEPT one. Which is the EXCEPTION?' is wordy and repeats itself.",
+          "suggestion": "'Each of these local anesthetics is an amide EXCEPT which one?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D (glucuronic acid conjugation in the liver) is partly true for what happens after inactivation: articainic acid is partly glucuronidated before the kidneys excrete it. The why line says only that 'the liver handles a small share', which does not tell the student why D is wrong. The stem also mixes 'cleared' (the hepatologist's question) with 'inactivated' (the question asked).",
+          "suggestion": "D's why line: 'Glucuronidation acts on articainic acid, which plasma carboxyesterase has already made inactive; it is not the inactivating step.' Make the hepatologist's question match, e.g. 'asks how the drug is broken down'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box gives a brand name with a registered mark ('Spironolactone (Aldactone®)'); the bank otherwise uses generic names only.",
+          "suggestion": "Drop '(Aldactone®)'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Carboxyesterase' follows the label's spelling; the usual term is 'carboxylesterase', and texts often say 'plasma esterases'.",
+          "suggestion": "Optional: use 'plasma carboxylesterase' (or 'plasma esterases') in option B and the rationale."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0122",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A (lidocaine with epinephrine 1:100,000) and B (articaine with epinephrine 1:100,000) carry the same vasoconstrictor at the same concentration, so for the question asked (which raises BP the most) they are interchangeable: neither can be the single best answer. C has half the epinephrine, so it cannot be 'the most' either. A test-wise student eliminates A, B and C and lands on D, the only non-epinephrine option, without knowing the tricyclic-levonordefrin interaction.",
+          "suggestion": "Replace B with a distractor that is not a duplicate, e.g. '2% lidocaine with epinephrine 1:50,000' (the highest epinephrine concentration, the most tempting wrong pick), or rephrase the stem to ask which vasoconstrictor's pressor effect amitriptyline exaggerates most and offer four different vasoconstrictor choices."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The key depends on levonordefrin being potentiated more than epinephrine, but none of the verbatim quotes says so: the Becker quote mentions only epinephrine ('prolong and exaggerate epinephrine activity'), and the label quotes concern epinephrine. The 'especially levonordefrin' part of VC-5 is unquoted.",
+          "suggestion": "Add the source sentence that singles out levonordefrin (the antidepressant article's or a mepivacaine/levonordefrin label's TCA warning) to VC-5, or cite a second source for it."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Raise her blood pressure the most' depends on dose; the stem gives no volume, so it is implicitly per cartridge.",
+          "suggestion": "Say 'per cartridge' or 'cartridge for cartridge' in the stem."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is generous: the item recalls one drug interaction once the TCA is recognized.",
+          "suggestion": "Consider cognitive level 2."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options A (4% articaine with epinephrine 1:100,000) and C (2% lidocaine with epinephrine 1:100,000) carry the same epinephrine concentration in the same 1.7-mL cartridge, so for the variable being tested (the vasoconstrictor's interaction with a tricyclic) they are interchangeable. Neither can be the single best answer, so a test-wise student strikes both, drops D as the weaker epinephrine, and is left with B without knowing the levonordefrin fact. The explanation calls C 'the tempting wrong answer' although A is identical for this purpose.",
+          "suggestion": "Replace A with an option that differs in the variable tested, e.g. '3% mepivacaine with no vasoconstrictor' (it tests that the interaction comes from the vasoconstrictor, not the anesthetic, and pairs with B's mepivacaine). Rewrite A's why line to match."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The key rests entirely on a tricyclic exaggerating levonordefrin more than epinephrine. VC-5's printed quotes only say TCAs 'may prolong and exaggerate epinephrine activity', and VC-3's label quotes are about epinephrine; no quoted source mentions levonordefrin or its mainly alpha action. The claim fits standard teaching (TCAs potentiate norepinephrine and levonordefrin more than epinephrine), but the record as printed does not support the key or the B, C and D why lines.",
+          "suggestion": "Add the source sentence on levonordefrin (e.g. from the antidepressant article or a local-anesthesia text on TCA potentiation of norepinephrine and levonordefrin) to VC-5, or re-verify the record before release."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Which of these solutions would be expected to raise her blood pressure the most?' does not say per what amount; A to C are 1.7-mL cartridges and D is 1.8 mL, and the comparison only holds cartridge for cartridge.",
+          "suggestion": "Ask 'Cartridge for cartridge, which of these solutions...' or 'One cartridge of which solution...'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0128",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (reassure her and finish the root planing) is implausible once ringing ears, perioral tingling and twitching are listed; it adds little discrimination.",
+          "suggestion": "Consider a misdiagnosis distractor instead, e.g. 'Have her breathe slowly into cupped hands for hyperventilation' (perioral tingling and twitching overlap with hyperventilation), whose why line explains that the dose already exceeds her maximum."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Secure her airway and ventilation' reads oddly for a conscious, talking patient; the usual first actions are stop the injection, position, support airway and breathing and give oxygen while monitoring.",
+          "suggestion": "Consider 'Stop injecting, give oxygen and support her airway and breathing'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "She is alert and talking, so \"secure her airway and ventilation\" can read as intubation or bag-mask ventilation, which a conscious patient doesn't need. What is meant is stopping the injection, giving oxygen and supporting and monitoring her airway and breathing.",
+          "suggestion": "Change C to \"Stop injecting, give oxygen and support her airway and breathing\", and match the explanation's wording."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option A's why line doesn't say why someone might pick epinephrine or why it is wrong here. Intramuscular epinephrine treats anaphylaxis, and she has no hives, wheeze, swelling or hypotension.",
+          "suggestion": "Change it to: \"Intramuscular epinephrine treats anaphylaxis (hives, wheeze, hypotension), which she does not have; perioral tingling, tinnitus and twitching after an overdose are anesthetic toxicity, which starts with stopping the drug and supporting the airway.\""
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "VC-7 generalizes the source's 'Avoid treatment at least 24 h from last drug use' to all stimulants, including amphetamines; the quote does not show which drug's row of Table 4 it comes from.",
+          "suggestion": "Confirm the 24-hour row applies to amphetamine/methamphetamine (not only cocaine) and quote the row label with it."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The answer is a recalled rule (24 hours after the last stimulant use) placed in a case, so cognitive level 3 is generous.",
+          "suggestion": "Retag it as cognitive level 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0121",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key rests on the AAPD lidocaine row (4.4 mg/kg, 2 mg/lb), but LA-5's verbatim quotes show only the mepivacaine and bupivacaine rows. The value is correct, but the record does not quote it.",
+          "suggestion": "Add the AAPD table's lidocaine row (and the footnote giving the manufacturer's 7 mg/kg) as quotes to LA-5."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "LA-5's quotes show the AAPD's mepivacaine and bupivacaine rows, but no quote shows the lidocaine row (4.4 mg/kg, 2 mg/lb) or the AAPD's note that the label maximum is 7 mg/kg, which are the two numbers the key (B) and the main distractor (D) turn on. The values themselves are correct.",
+          "suggestion": "Add the AAPD table's lidocaine row and the footnote on the manufacturer's 7 mg/kg to LA-5's quotes."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why lines for A and B describe each technique's landmarks or target but never give the actual reason they fail here: both the conventional IANB and the Gow-Gates block need the mouth opened wide (Gow-Gates as wide as possible), which an 18-mm opening does not allow.",
+          "suggestion": "Add to A and B that the technique needs a wide-open mouth to see its landmarks and reach its target, so it is unsuitable at 18 mm (add a cited fact for it if needed)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0120",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B (alkalinity) and D (acidity) are an opposite pair, which cues that one of them is the key, and D echoes 'epinephrine' from the stem.",
+          "suggestion": "Rephrase B so it is not the mirror image of D, e.g. 'Its sodium chloride content, which makes it hypertonic', and drop 'epinephrine' from D ('Its acidity, set to prolong the vasoconstrictor's shelf life')."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "There is no patient box or age, yet the stem invokes the AAPD (a pediatric guideline) for 'a patient', and 'may explain' is weak wording for a single-best-answer stem (several properties 'may' contribute).",
+          "suggestion": "Either make the patient a child ('A 12-year-old says...') or drop 'According to the AAPD' (the pH fact is general pharmacology), and ask 'which property most likely explains the difference?'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and C are a mirror-image pair (acidity set to prolong shelf life vs alkalinity set to speed onset), which cues that one of the two is keyed; the key also repeats 'epinephrine' from the stem.",
+          "suggestion": "Optional: recast C so it is not the exact opposite of A, e.g. 'Its higher osmolality than the plain solution' or another plausible but wrong property."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 2 is generous for what is a recall item (the AAPD's pH statement).",
+          "suggestion": "Tag cognitive level 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line rests only on 'not among the accessory nerves the reviews list'. The stronger reason is that a conventional IANB usually anesthetizes the lingual nerve too, so its fibers would already be blocked. The explanation also never says why the mylohyoid escapes a good block (it leaves the inferior alveolar nerve above the mandibular foramen, above the deposit).",
+          "suggestion": "Add to C that the lingual nerve is usually anesthetized by the same block, and add to the explanation that the mylohyoid branches off above the injection site (with a cited fact)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Numb except that pain is felt as its mesial canals are opened' reads like a hot tooth (irreversible pulpitis), the most common reason for pain on canal entry after a good IANB; the question works only because it asks for an accessory nerve.",
+          "suggestion": "State that the pulp is not inflamed (e.g. the tooth has a necrotic distal root or is being treated electively) or that lip and tongue are numb and the tooth does not respond to cold."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0123",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line says only that levonordefrin is a vasoconstrictor; it does not say that its cartridge contains a bisulfite antioxidant, which is the actual reason it is wrong.",
+          "suggestion": "Add 'and its cartridge contains a bisulfite antioxidant' to C's why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line says only that levonordefrin is a vasoconstrictor; the actual reason it fails is that the mepivacaine-levonordefrin cartridge also carries a bisulfite antioxidant, and no cited quote states that for this product (LA-10 quotes only articaine's metabisulfite and plain 3% mepivacaine being sulfite free).",
+          "suggestion": "Add 'and its cartridge contains a bisulfite antioxidant as well' to C's line, with a label quote for mepivacaine 2% with levonordefrin."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0127",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "D's why line says the infraorbital block's territory is 'facial and mucosal, not the pulps'. That teaches a false fact: an infraorbital (ASA) nerve block gives pulpal anesthesia to the maxillary central incisor through the canine on the injected side, and usually the premolars and the mesiobuccal root of the first molar. The cited record (LA-32, a maxillofacial review) only lists facial territory and its own conditions say it does not address pulps, so it cannot support 'not the pulps'.",
+          "suggestion": "Rewrite D's why line: 'The infraorbital block reaches the anterior pulps on one side only, and it numbs half of the upper lip, which is what the smile-line check must avoid.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "In the standard dental anesthesia text the 'anterior superior alveolar nerve block' is another name for the infraorbital nerve block, so B and D can read as the same injection. The source behind B (LA-31) describes a supraperiosteal injection over the canine.",
+          "suggestion": "Rename B to 'Supraperiosteal infiltration over the canine' (and adjust its why line) so B and D are clearly different techniques."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0003",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Based on the label maximum for patients under 70 kg' tells the student which rule applies, so D (the 600-mg limit at 70 kg or more) is ruled out by the stem rather than by knowledge of the weight threshold.",
+          "suggestion": "Say 'Based on the label maximum' only, and let the 55-kg weight decide which rule applies."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 is high for a one-step mg/kg calculation; R04's equivalent calculation is tagged 2.",
+          "suggestion": "Consider difficulty 2, or keep 3 only if the stem stops naming the under-70-kg rule."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Based on the label maximum for patients under 70 kg' tells the student the label has a separate rule below 70 kg, which disarms D (the 600-mg, 8-cartridge limit for 70 kg or more) without the student having to know the weight cutoff.",
+          "suggestion": "Say 'Based on the prilocaine label maximum' and let the stated weight of 55 kg do the work."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0131",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "History lists 'Allergy: codeine (nausea)'. Nausea is an expected side effect (an intolerance), not an allergy, so the box models a common charting error without saying so.",
+          "suggestion": "Write 'Intolerance: codeine (nausea)' or 'No known drug allergies; codeine causes nausea', or give a true allergic reaction (for example 'codeine (hives)')."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The history lists \"Allergy: codeine (nausea)\". Nausea is an intolerance or side effect, not an allergy, so the box teaches the wrong label (R07 in this batch correctly writes \"Codeine intolerance (nausea)\").",
+          "suggestion": "Change it to \"Codeine intolerance (nausea); no known drug allergies\"."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0135",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Key A answers itself: 'an anxious adult who does well with tell-show-do' is the only patient whose problem is already solved, so a student who knows nothing about the indications for pharmacologic anxiety control still picks A. The item cannot tell apart students who know the review's indications (cannot cooperate, unwilling, phobic) from those who do not.",
+          "suggestion": "Make the key turn on the indications themselves, for example A: 'A moderately anxious adult who has not yet been offered behavioral methods' set against D: 'An adult who refuses to try behavioral methods'. That tests the real distinction (unwilling = indication; untried = not yet indicated) instead of common sense."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and why lines cite 'the review' without naming it, so a student cannot tell what source or how authoritative it is (a 2016 literature review, not a guideline).",
+          "suggestion": "Name it once, for example 'a 2016 literature review on dental anxiety and phobia (Appukuttan)', then 'the review'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0129",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem and key turn on what 'the prilocaine label lists', but the only printed quote naming G6PD deficiency is the AAPD guideline's (pp. 407-408). The Citanest label's own risk-factor sentence (G6PD deficiency, congenital or idiopathic methemoglobinemia, cardiac or pulmonary compromise, infants under 6 months, oxidizing agents) is in the claim but not quoted.",
+          "suggestion": "Add the Citanest Warnings and Precautions / Methemoglobinemia quote naming 'glucose-6-phosphate dehydrogenase deficiency' to LA-9's quotes."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The case shows prilocaine given to a patient with known G6PD deficiency (AAPD: relatively contraindicated) and the explanation never says that was a poor choice. LA-9 also lists IV methylene blue as treatment without the caveat that it can cause hemolysis and may not work in G6PD deficiency, which matters for exactly this patient if a later item or the notes reuse the case.",
+          "suggestion": "Add one sentence: 'With known G6PD deficiency, avoid prilocaine and benzocaine; if treatment is needed, methylene blue may be ineffective and can cause hemolysis in G6PD deficiency, so stop the drug, give oxygen and get emergency care.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Two cartridges of 4% prilocaine (about 144 mg) is a low dose for visible cyanosis in an adult, and no SpO2 is given, so the picture rests on skin color alone.",
+          "suggestion": "Consider adding 'SpO2 86%, unchanged on oxygen' (the classic pulse-oximetry clue) or a weight with a somewhat larger dose still within the label maximum."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem and the key depend on the prilocaine label listing G6PD deficiency as a risk factor, and the D why line quotes the label's whole risk-factor list. But the only verbatim G6PD quote in the cited facts is from the AAPD best practice, not the Citanest label. The label does say this (its methemoglobinemia warning), but the quote that would support it isn't printed.",
+          "suggestion": "Add the Citanest Warnings quote to LA-9: \"patients with glucose-6-phosphate dehydrogenase deficiency, congenital or idiopathic methemoglobinemia, cardiac or pulmonary compromise, infants under 6 months of age, or concurrent exposure to oxidizing agents or their metabolites are more susceptible\"."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0133",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Chief complaint 'but not while awake' suggests she wants to be unconscious, while the plan is moderate sedation, in which she stays conscious and responsive. It does not change the answer (the same ASA table applies) but it is an internal mismatch.",
+          "suggestion": "Use 'I want these broken teeth out, but I'm too nervous to sit through it.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box labels the food 'a light meal (dry toast)', doing the classification for the student and making D (fatty meal, 8 h) an easy eliminate.",
+          "suggestion": "Write 'two slices of dry toast at 6:00 am' and let the student classify it as a light meal."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option A's why line explains 10:00 am only as using the 4-hour breast-milk minimum, which is an unlikely mistake for an adult. It leaves out the plainer reason 10:00 fails: it comes 1 hour after the 9:00 am water, so it also misses the 2-hour clear-liquid minimum.",
+          "suggestion": "Change it to: \"10:00 am is only 1 hour after the water (clear liquids need 2 hours) and 4 hours after the toast (a light meal needs 6); 4 hours is the minimum after breast milk.\""
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0132",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says one oral dose within the MRD 'keeps sedation at the ADA's minimal level'. The MRD rule decides which guideline applies; it does not guarantee the patient stays minimally sedated (the level is defined by response, and the ADA says to stop if the patient goes deeper).",
+          "suggestion": "Reword to 'counts as minimal sedation under the ADA's dosing rule, as long as the patient keeps a normal response to verbal command'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Findings say the Modified Dental Anxiety Scale was completed but give no score. A dangling test result invites the question whether a high score would change the plan (toward sedation), and the explanation's use of it ('a validated anxiety questionnaire') adds nothing.",
+          "suggestion": "Give a score (for example 'MDAS 14 of 25') without keying a cutoff, or drop the line."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "As in R02, the why lines lean on 'the review' without naming it.",
+          "suggestion": "Name the 2016 dental-anxiety literature review once in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0130",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem, options' context, explanation, why lines and memory cue use only the brand name 'OraVerse'; house style requires generic drug names in stems and options. Students who know the drug as phentolamine mesylate (as the INBDE would name it) are disadvantaged.",
+          "suggestion": "Stem: '...a dentist considers phentolamine mesylate (OraVerse) for an adult's lingering lip numbness. Each of the following is supported by its FDA label EXCEPT one.' Use 'phentolamine' in the explanation, why lines and memory cue ('Phentolamine wakes the lip and tongue, not the tooth')."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The drug is named only by its brand, OraVerse, in the stem (and the rationale and memory cue). The style rule calls for generic drug names in stems and options, and the INBDE names drugs generically.",
+          "suggestion": "Name it as \"phentolamine mesylate (OraVerse)\" at first mention in the stem, e.g. \"...considers phentolamine mesylate (OraVerse) for an adult's lingering lip numbness. Each of the following is supported by its label EXCEPT one.\" Use the generic name in the explanation and the memory cue as well."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item recalls label facts. The vignette (lidocaine with epinephrine, an adult, lip numbness) doesn't change the answer, so cognitive level 2 overstates it. The patient is an adult, but option B is about children, so the case adds nothing to the reasoning.",
+          "suggestion": "Retag it as cognitive level 1, or drop the vignette and ask about the label directly."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's \"lip numbness\" points toward soft tissue, and D is the only option about the teeth (pulpal). This is a mild cue toward D as the odd one out.",
+          "suggestion": "Use \"lingering numbness after a restoration\" instead of \"lip numbness\"."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

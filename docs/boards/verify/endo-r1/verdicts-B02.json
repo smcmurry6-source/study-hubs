@@ -1,0 +1,212 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for A says symptomatic apical periodontitis 'makes the tooth tender to percussion', and the explanation says 'Percussion is normal, so the pain is not apical'. The cited AAE definition (EN-14) is 'a painful response to biting and/or percussion or palpation', so pain on biting alone is a criterion for SAP. The rule taught (normal percussion = not apical) is stronger than the source supports. The key still holds, because the pain is limited to one cusp and comes on release.",
+        "suggestion": "Reword the why line for A: 'SAP is apical inflammation, with pain on biting and on percussion of the whole tooth; here percussion is normal and the pain is limited to one cusp and to release, which is the crack pattern.' Soften the explanation's 'so the pain is not apical' in the same way."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is a classic presentation, and the box gives the bite-test result, which nearly states the diagnosis. Difficulty 2 is fine, but the item is close to recognition (cognitive level 1-2).",
+        "suggestion": "Leave as is, or set cognitive level to 1 if the bank calibrates recognition items that way."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The case set's stem says 'whether tooth 14 has a crack', and R03 says 'a worsening crack'. Both give away R01's key if a student can see them, or go back to R01, before R01 is locked.",
+        "suggestion": "Make sure the Cases set locks R01 before R02 is shown. Otherwise rephrase as 'Which added examination would best help confirm the suspected diagnosis in tooth 14?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "With a large MOD amalgam in place, transillumination can only show the remaining walls and marginal ridges, and a crack is often seen for certain only once the restoration is removed and the floor is looked at under magnification (with dye). The explanation doesn't mention this, so students may think transillumination alone settles it.",
+        "suggestion": "Add one clause: 'If the crack is still uncertain, removing the amalgam and inspecting the cavity under magnification is the definitive look.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Options A-C each say 'of tooth 14', but the key D does not, which breaks the parallel phrasing.",
+        "suggestion": "Change D to 'Transillumination of tooth 14 with magnification'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why line for C (CBCT misses fine cracks; amalgam artifact) is backed by EN-46, a record about vertical root fracture, not coronal cracks. It is acceptable support for the CBCT limitation, but only indirect.",
+        "suggestion": "If one is available, cite a record on CBCT and coronal cracks or metal artifact. Otherwise keep it as is."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says 'Lingering cold pain or new percussion tenderness tells of pulpal or apical change, not of a split'. A split tooth often is tender to biting and percussion and often involves the pulp, so 'not of a split' is too absolute. These signs are nonspecific; they don't rule a split out.",
+        "suggestion": "Change it to '... tells of pulpal or apical change and is not specific to a split'. Make the matching why lines for B and D say 'is not specific to a split'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The memory cue says 'Isolated deep, narrow probing depth'. EN-45 (split tooth) doesn't say 'narrow'; its conditions keep 'deep, narrow, isolated pocket' for vertical root fracture (EN-46). The cue mixes the two entities.",
+        "suggestion": "Drop 'narrow': 'Isolated deep probing depth by a crack = suspect a split tooth.'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option C, a craze line in the buccal enamel, is weak: no student would take a craze line as a sign that a tooth has split.",
+        "suggestion": "Replace it with a more tempting wrong finding, for example 'A crack line now visible across the mesial marginal ridge' (still a cracked tooth, not proof of a split)."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'She asks how a worsening crack would show' is an awkward lead-in: a patient's question introduces an examiner's clinical-sign question.",
+        "suggestion": "Use 'At a recall visit, which finding would most suggest that the crack had split tooth 14?'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item is recall of a sign (cognitive level 2, not 3), and it is about diagnosis or prognosis, not planning.",
+        "suggestion": "Set cognitive level 2 and phase dx (or prognosis)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A and B both end in 'cusps uncovered', C is the same idea (no coverage), and D is the only coverage option. D is also written as an inclusive category with examples ('such as an onlay or a crown'), while the distractors are specific restorations. A test-wise student picks the one 'protective' option, which the repeated 'cusps uncovered' points to, so the item doesn't separate students who know the indication from those who don't.",
+        "suggestion": "Drop 'cusps uncovered' from A and B. Make D specific ('A full-coverage crown' or 'A cuspal-coverage onlay'). Replace one no-coverage distractor with a coverage option that is wrong for another reason, for example 'A crown placed after a 6-month wait to confirm the tooth stays comfortable' (EN-115: cuspal coverage should not be delayed), so coverage alone no longer marks the key."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation justifies coverage only by root filling, loss of the marginal ridges and clenching. It doesn't say that the crack itself is an indication: cuspal coverage holds the cusps together and limits the crack's spread, which is the main teaching point for a cracked tooth.",
+        "suggestion": "Add: 'and covering the cusps holds a cracked tooth together and limits the crack's spread.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Over the next months the pain becomes spontaneous' implies a diagnosed cracked tooth was left without protection for months. That teaches poor management by implication, because a diagnosed crack usually gets prompt cuspal coverage or a band.",
+        "suggestion": "Say why: 'She postpones treatment; months later the pain becomes spontaneous...'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Choosing a restoration is closer to FK3 (technologies and materials) than FK1. Applying an indication rule is cognitive level 2 rather than 3.",
+        "suggestion": "Consider FK3 (+FK1) and cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The why line for D says 'Rapid onset, pain, swelling and pus from a necrotic pulp', but the box has no pus (the swelling is firm, not fluctuant, and nothing drains) and no spontaneous pain (the chief complaint is swelling and feeling sick; the only pain finding is tenderness to percussion). R08 then offers 'soft and fluctuant' as a later change, which confirms there is no pus now. Students are told the case contains findings it doesn't.",
+        "suggestion": "Add 'throbbing pain' to the chief complaint or history. Change the why line for D to 'Rapid onset, pain and swelling from a necrotic pulp = acute apical abscess (the AAE term also covers a firm, spreading swelling), often with fever, malaise and enlarged nodes.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and C give plainly faulty reasons ('because the tooth has been broken for months', 'because a lesion is present'). B is an implausible absolute ('No apical diagnosis applies'). The key's added clause ('fever and malaise often come with it') repeats the box's findings. A student can pick D by checking which clause matches the case.",
+        "suggestion": "Give every option a plausible reason, for example B 'It is better called cellulitis, since the swelling is firm and diffuse' and C 'It is symptomatic apical periodontitis, since the tooth is tender to percussion'. Make D's clause about the defining features: 'It is an acute apical abscess, given the rapid-onset swelling from a necrotic pulp'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The options form two pairs (B and C differ only in the antibiotic clause; A and D both delay), and the key is the 'do both' option, which test-wise students favor. C's absolute 'adds nothing' also marks it as a distractor.",
+        "suggestion": "Acceptable as written. If you revise it, word C as 'Debride the canal to establish drainage and reassess in 24 hours before any antibiotic' so the absolute word goes."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The swelling is firm, not fluctuant, so drainage through the canal may not come. The explanation doesn't mention that incision and drainage is added once a swelling becomes fluctuant, or that extraction is the other way to remove the source (the ADA's 'urgent definitive conservative treatment').",
+        "suggestion": "Add one clause: 'source control is canal debridement (or extraction), with incision and drainage once the swelling is fluctuant'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "R07's stem ('Which antibiotic ... suggest for him?') confirms that an antibiotic is indicated, which gives away the B-versus-C choice if a student can go back to R06 after seeing R07.",
+        "suggestion": "Lock R06 before R07 is shown in the Cases set."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The key is correct for the ADA 2019 guideline, which the stem names. Current allergy practice (the 2022 AAAAI/ACAAI drug allergy practice parameter) treats a remote childhood hives history as low risk, suited to allergy evaluation and delabeling. The explanation doesn't mention this, although AB-5's '10% self-report, under 1% truly allergic' is cited.",
+        "suggestion": "Add one line: 'A childhood rash is often not a true allergy; once the infection is treated, refer him for allergy evaluation so the label can be checked.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for C rests only on the guideline's flowchart. A stronger, transferable reason is missing: cephalexin's side chain is closely similar to those of ampicillin and amoxicillin, so it is the cephalosporin most likely to cross-react with an amoxicillin allergy.",
+        "suggestion": "Optionally add to the why line for C: 'and cephalexin's side chain is close to amoxicillin's.' Do this only if a cited record supports it."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem presupposes an antibiotic, which is R06's key (see R06).",
+        "suggestion": "Lock R06 before showing R07."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem asks 'Which change would most strongly suggest...', but A ('nodes that remain tender') and B ('a temperature that is still 38.6 °C') describe no change. A student can rule them out on wording alone, leaving C or D, and D's 'Worsening' fits the stem's 'change'.",
+        "suggestion": "Reword the stem: 'He returns the next day. Which finding at that visit would most strongly suggest spread into the deep fascial spaces, calling for hospital care?' Keep the options."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Worsening trismus' doesn't fit the box: his maximal opening is 42 mm, which is normal, so he has no trismus to worsen.",
+        "suggestion": "Change D to 'New trismus (maximal opening 15 mm), with difficulty swallowing and breathing'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says a persisting fever only 'needs watching'. Common oral surgery referral criteria (for example, temperature above 101 °F with a toxic appearance, or failure to improve) list fever among the reasons to refer. B is still not the best sign of deep space spread, but the wording undersells it.",
+        "suggestion": "Change it to 'a fever that has not yet fallen a day into treatment needs close review and referral if it does not improve, but it does not point to deep space spread the way trismus with dysphagia and dyspnea does.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Recognizing deep fascial space spread relies on anatomy and pathology (FK1/FK6) as much as microbiology (FK7).",
+        "suggestion": "Consider FK7 (+FK1)."
+      }
+    ]
+  }
+]

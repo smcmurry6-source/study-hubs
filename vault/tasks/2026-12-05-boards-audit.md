@@ -223,11 +223,28 @@ handover page.
 6. [ ] The other 16 units, each end to end (T-21: facts, notes, blueprint, items, checks), and medcx, pharm and perio
    topped up to 84 with sibling items. opath and rad wait for the image record and their first licensed images.
    (Part A done for endo, #631, and anes, #632, 2026-12-08: facts, notes and blueprint; endo's part B at work.)
-7. [ ] Enable T-12 in the boards converter and check T-14 after rebuilding. Add the full-length simulation once all units are in.
+   - [x] U12 pediatric dentistry Part A on the Boards branch (2026-12-15). Ten sections and a 60-question plan.
+   - [x] U12 Part B. All 60 questions checked, including 24 in six cases (2026-12-15).
+   - [ ] U12. Recheck the shared sources online.
+   - [x] U2 physiology Part A (2026-12-18). Nine sections, 83 new and 12 shared facts, 36 planned questions.
+   - [x] U2 Part B (2026-12-18). Independently checked all 25 standalone questions and 11 in three cases.
+   - [ ] U2. Recheck 74 citations in 12 shared records online. The 19 endpoints were unreachable in both parts.
+     See the [Boards handoff](../../docs/boards/NEXT.md) for scope and unsupported topics.
+   - [x] U3 microbiology and immunology Part A (2026-12-18). Ten sections, 109 facts and a 60-question blueprint.
+   - [x] U3 Part B (2026-12-18). Independently checked 42 standalones and 18 questions in five cases.
+     See the [Boards handoff](../../docs/boards/NEXT.md) for source limits.
+   - [x] U4 general and systemic pathology Part A (2026-12-19). Seven sections, 81 verified facts and a 36-question blueprint.
+   - [ ] U4 Part B. Write and verify 25 standalone questions and 11 in three cases. See the [handoff](../../docs/boards/NEXT.md).
+7. [ ] Add the full-length simulation once all units are in.
+   - [x] Enabled T-12 in the converter and checked both T-14 block types on the rebuilt Boards hub (2026-12-14).
    - [x] T-14 timed exam blocks in the shared engine. The [engine task](2026-11-22-boards-onto-the-engine.md) tracks the rebuild.
    - [x] T-12 in the shared engine (spaced review, Today's 12, readiness). The converter step is on the
      [engine task](2026-11-22-boards-onto-the-engine.md).
-8. [ ] Chairside: T-16 (the shift loop, with #95 and #101) and T-17 (the full shift and the two-year frame).
+8. [x] Chairside T-17 (full shift, protocols, attending, readiness windows, practice weeks and trophies).
+   - [x] T-16 shift loop, #95 core and #101 art sources (2026-12-14). See the [hub note](../hubs/boards.md).
+   - [ ] Before launch, apply the pending arcade migration, check the new game id on a test session and verify the live answer keys.
+   - [x] Keep the mixed-shift confidence check for protocols. A uniformly high-accuracy player can tie always-Sure.
+   - [ ] Measure the [Chairside exit gate](../hubs/boards.md) after four study weeks outside exam eves.
 9. [ ] Sam's spot check: 10 random items a unit, from the review sheets (#94).
 10. [ ] T-15, trimmed: the art (emblem, masthead, medals, tint; shown to Sam), `hubs.js` (`"exams": []` and the note),
     `sw.js` (with `facts.json`), `widget/ranks.js`'s names and medal, `review/`, `tools/publish-recap.js`, the budgets, Ask

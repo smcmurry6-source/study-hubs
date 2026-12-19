@@ -1,0 +1,128 @@
+[
+ {
+  "id": "PI-7",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "Source efp-peri-implant-s3-2023 has no text file in the source folder (cites are 'unread (site refuses scripts)'), so no quote could be confirmed and the claim cannot be checked."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. These are the guideline's endpoints for treating peri-implant mucositis. The guideline does not specify one required instrument for professional plaque removal.",
+  "quote_fixes": []
+ },
+ {
+  "id": "PI-8",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "Source efp-peri-implant-s3-2023 has no text file in the source folder (cites are 'unread (site refuses scripts)'), so no quote could be confirmed and the claim cannot be checked."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. This is a stepwise treatment recommendation, not a guarantee that an implant can be retained or that lost tissue support can be restored; the next step depends on the treatment outcome.",
+  "quote_fixes": []
+ },
+ {
+  "id": "PI-9",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "Source efp-peri-implant-s3-2023 has no text file in the source folder (cites are 'unread (site refuses scripts)'), so no quote could be confirmed and the claim cannot be checked."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. Prosthesis changes are conditional on need and feasibility; this does not require removal or modification for every patient.",
+  "quote_fixes": []
+ },
+ {
+  "id": "PI-10",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "Source efp-peri-implant-s3-2023 has no text file in the source folder (cites are 'unread (site refuses scripts)'), so no quote could be confirmed and the claim cannot be checked."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (EFP S3 guideline, 2023) could not be read from here, so no quote is confirmed: never key an item on this until the text is checked. European guideline; US practice may differ. This is a treatment-escalation criterion, not a case definition for diagnosing peri-implantitis or a guarantee of disease resolution.",
+  "quote_fixes": []
+ },
+ {
+  "id": "MG-2",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "Source aap-mucogingival-2018 has no text file in the source folder (cites are 'unread (site refuses scripts)'), so no quote could be confirmed and the claim cannot be checked.",
+   "Author marked this 'verified' although every cite is unread; it must be downgraded."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (AAP 2017 World Workshop report on mucogingival conditions, 2018) could not be read from here, so the definitions are unconfirmed: never key an item on this until the text is checked. These are clinical classification definitions based on interproximal and buccal attachment measurements. The type alone does not select a surgical procedure or guarantee an individual root-coverage outcome (MG-3).",
+  "quote_fixes": []
+ },
+ {
+  "id": "MG-3",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "Source aap-mucogingival-2018 has no text file in the source folder (cites are 'unread (site refuses scripts)'), so no quote could be confirmed and the claim cannot be checked."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source (AAP 2017 World Workshop report, 2018) could not be read from here, so the quotes are unconfirmed: never key an item on this until the text is checked. These are class-level expectations, not a guarantee for an individual site or a recommendation for a specific procedure. The RT2 expectation depends on the amount of interproximal attachment loss and the procedure; the source cites only some randomized trials for it.",
+  "quote_fixes": []
+ },
+ {
+  "id": "MG-4",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Probe orientation: manual-probing-2022 line 24 only describes what one study did ('Clinical measurements were assessed at six sites per tooth ... UNC-15 ... probe inserted with its long axis aligned parallel to the long axis of the tooth'). It is a methods description from one periodontist's reproducibility study, not a recommendation or guideline, so the imperative 'align the probe parallel' overstates it.",
+   "Six-site CAL: europepmc-periodontal-diagnosis-2025 line 749 supports the second sentence (full-mouth, six sites per tooth, calibrated examiner, standard probe), as the 2018 classification's approach in a consensus report; this part is fine.",
+   "The claim joins two sources into one 'protocol'; conditions do not name that the orientation cite is a single small study (one examiner, 39 adults, sites with PD >= 5 mm, UNC-15 probe)."
+  ],
+  "status": "partial",
+  "risk": "medium",
+  "claim": "In one standardized probing study, probing depth was measured with the probe's long axis parallel to the tooth's long axis. A 20th European Workshop consensus report says full-mouth clinical attachment level assessment uses six sites per tooth, a calibrated examiner and a standard periodontal probe.",
+  "conditions": "Items may key the six-site, calibrated-examiner, standard-probe statement (consensus report, European). The parallel-probe orientation rests on one study's methods section (one examiner, 39 adults, sites with probing depth of 5 mm or more, a UNC-15 probe), not a guideline: do not key it as a rule that a different angle is wrong. The sources do not specify one preferred probe design or an exact insertion force for every setting.",
+  "quote_fixes": []
+ },
+ {
+  "id": "MG-5",
+  "quotes": "problem",
+  "supported": "partly",
+  "problems": [
+   "cal-indirect-2022.txt holds only the abstract (about 3 KB). Cites 0 and 1 ('in the absence of GR ... subtracting the distance between the CEJ and the free gingival margin', 'in the presence of GR, although it is still possible to measure the extent of CAL directly') are Introduction text and are not in the text I could read, so the coronal-margin formula (PD minus CEJ-to-margin distance) is unconfirmed in this source.",
+   "Confirmed in the abstract (line 1): CAL I = sum of PPD and GR, analysis limited to sites with visible GR (margin apical to the CEJ), 'The indirect method overestimated CAL compared with the direct method' (mean 0.51 mm, 4,757 sites in 75 periodontitis patients, ~50% smokers); the authors conclude direct measurement is more appropriate.",
+   "The study's own wording 'both measurements have error' in the conditions is not in the abstract; the abstract gives overestimation, not that reason.",
+   "The coronal formula is stated in a different, uncited source (manual-probing-2022 line 5: CAL = PD - CEJ-GM), but it does not give the 'coronal margin' framing and is not cited here.",
+   "Single observational study (2016 publication, Brazil); abstract only."
+  ],
+  "status": "partial",
+  "risk": "medium",
+  "claim": "When the gingival margin is apical to the CEJ, an indirect estimate of clinical attachment loss is probing depth plus recession. In one observational study, this indirect sum overestimated CAL compared with direct measurement (by about half a millimeter on average), and the authors suggest direct measurement is more appropriate.",
+  "conditions": "Only the abstract of cal-indirect-2022 could be read (publisher allows no full text), so the coronal-margin formula (CAL = probing depth minus the CEJ-to-margin distance) is unconfirmed from this source: items may not key it. Items may key the apical-margin sum and the overestimate finding as one observational study of 75 periodontitis patients, sites with visible recession only (Brazil, 2016). Do not treat the arithmetic as a direct measurement or a diagnosis threshold.",
+  "quote_fixes": []
+ },
+ {
+  "id": "PG-5",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "All five quotes found in ada-pregnancy.txt (lines 83, 86, 87). Claim matches; 'should avoid' mirrors 'It is recommended ... avoid'.",
+   "Minor: the page (line 83) says nitrous oxide is 'Category C ... risk of fetal harm if administered during pregnancy'; the claim leaves that out, which is fine. The conditions' remark that Category C is the old FDA letter system is outside knowledge (the page cites FDA's 2015 labeling rule, lines 120-122) but is accurate and harmless.",
+   "The page also gives NIOSH's roughly 25 ppm N2O limit with scavenging (line 83); not claimed, so not needed."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ }
+]

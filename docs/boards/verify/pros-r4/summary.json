@@ -1,0 +1,247 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0188",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "D hinges on exactly 0.40. TPR-6's second paper includes equality as an indication for auxiliary retention, but the commonly taught Goodacre minimum height-to-diameter ratio of 0.4 accepts equality. Under that criterion both C and D meet the minima, and the stem names no framework.",
+          "suggestion": "Change D to 4.4 mm and 0.39. Update D's explanation and teach the below-threshold case without making equality a universal indication."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "D has 4.4 mm of height and a ratio of exactly 0.40. The Heliyon paper in TPR-6 includes equality as an indication for auxiliary features, but the commonly taught Goodacre minimum ratio of 0.4 is met at equality. Under that convention both C and D satisfy the stated dimensional criteria. The stem names no convention.",
+          "suggestion": "Change D to 4.4 mm and 0.38. Adjust its rationale and explain that the cited paper uses an inclusive cutoff if retaining that detail in the cue."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "In this batch R05 is still under the shared case heading for a patient edentulous for 25 years. Four natural molar crown preparations cannot belong to that case.",
+          "suggestion": "End the case after R04 and present R05 as a standalone question about four unrelated preparations."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0185",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0140",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The rebuttal to A uses errors in both directions to address the length of undetected loops. False positives and false negatives establish poor detection, but IMP-10 provides no length distribution for missed loops. The cue also drops the qualifier that 4 mm is this review's planning guideline.",
+          "suggestion": "Explain that a negative panoramic image establishes neither absence nor length and gives no basis for A's assumption. Keep 4 mm attributed to the review in the cue and distinguish a planning guideline from individual anatomic assessment."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A's explanation uses false positives and false negatives to infer something about the lengths of missed loops. IMP-10 reports detection errors without stratifying them by length. The memory cue also drops the review-specific qualification on 4 mm.",
+          "suggestion": "Say that the negative film gives no reliable estimate of loop length. Keep the 4 mm figure attributed to the 2010 review in the cue and distinguish it from patient-specific cross-sectional assessment."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0141",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A and the cue give a 40-degree capability to Locator-type studs without specifying the insert. For the conventional Locator system the standard inserts accommodate about 20 degrees total, so the case's 25 degrees requires extended-range inserts. The review gives the maximum without this qualification.",
+          "suggestion": "Specify extended-range Locator inserts in A and conventional straight ball attachments in D. Explain that the stated maximum is total interimplant divergence with appropriate components and a suitable insertion path. Cite the relevant manufacturer's instructions or omit the numeric maximum."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C and the cue generalize the 40-degree limit to Locator-type studs. For the classic system this requires extended-range inserts and a suitable path of insertion. Standard inserts generally accommodate only about 20 degrees of total divergence. The explanation also overstates D by predicting failure of all ball designs at 25 degrees.",
+          "suggestion": "Specify an extended-range self-aligning stud rated for up to 40 degrees of total divergence and a conventional parallel-axis ball/O-ring in D. Describe excessive angulation as a risk for poor seating and wear. Limit the cue to the specified components and cite their instructions."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0186",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0126",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "A and the cue imply a predictable progression from a large gap to recurrent caries. LAB-9 describes increased risk. C's rationale also claims the lesion is the only one and that erosion cannot cause localized radiolucency, neither established by the box or LAB-9.",
+          "suggestion": "Retain A as most likely. Say the gap can promote cement loss and plaque retention. Explain that soft dentin and a radiolucency directly under a plaque-retentive margin favor recurrent caries over reflux erosion, without claiming exclusivity."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and cue turn LAB-9's increased risk into a guaranteed sequence of cement washout and recurrent caries above a marginal gap threshold. A and D also assume findings are confined to this site throughout the mouth. No other surfaces are described.",
+          "suggestion": "Keep B as the most likely mechanism. Say that an open margin can promote cement loss and plaque retention. Explain that soft dentin and a radiolucency adjacent to the restoration favor recurrent caries over erosion or primary root caries, with no reported xerostomia."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0127",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A is discounted on the assumption that the distal gingiva of tooth 12 will show. The box says the tooth shows, which does not establish that this gingival margin is visible. Ferric sulfate is an effective alternative when discoloration is inconsequential.",
+          "suggestion": "State that his smile exposes the affected gingival margin and that he wishes to avoid temporary staining at tomorrow's meeting."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "B's explanation says plain cord gives up bleeding control, although cord pressure can provide hemostasis. IMR-9 supports greater displacement with a combined approach. IMR-10 calls A effective without ranking it the strongest or establishing that staining is inevitable.",
+          "suggestion": "Describe plain cord as providing mechanical pressure without an added hemostatic effect. Describe ferric sulfate as effective with a risk of visible temporary discoloration."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box says tooth 12 shows, but B is excluded on the assumption that the distal gingiva itself is visible and any stain will show at the meeting. These are different smile-line findings. Ferric sulfate is otherwise an effective option for active bleeding.",
+          "suggestion": "Specify mild oozing and visible distal gingiva on smiling, with a patient request to avoid visible staining before the meeting. Say ferric sulfate could leave visible staining."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B calls ferric sulfate the strongest hemostatic without comparative evidence in IMR-10. C implies that plain cord gives up all bleeding control despite mechanical compression.",
+          "suggestion": "Call B an effective hemostatic. Say C offers compression but lacks the added astringent effect of a medicated cord."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0187",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0129",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B is supported for the Munsell-based sequence in LAB-6. The stem does not name a method, and a clinician using a hue-grouped classical shade guide can start with D. Moisture and lighting do not specify a selection sequence.",
+          "suggestion": "Ask which dimension is selected first in the Munsell-based shade-matching sequence described by Sikri. Qualify the explanation and cue accordingly."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "D is correct for the Munsell-based sequence in LAB-6. In a conventional hue-grouped shade guide workflow, B is also a defensible first selection. The viewing conditions do not specify a guide or protocol.",
+          "suggestion": "Ask which dimension is selected first using the Munsell shade-matching sequence described by Sikri. Qualify the explanation and cue accordingly."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "ACP is unexpanded in the stem and the cited statement is specific to a professional body.",
+          "suggestion": "Spell out American College of Prosthodontists on first use."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only C repeats the stem's prescription concept as 'the prescriber,' hinting at the answer through wording.",
+          "suggestion": "Use parallel choices naming the responsible parties only. Keep the reasoning about prescribing in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

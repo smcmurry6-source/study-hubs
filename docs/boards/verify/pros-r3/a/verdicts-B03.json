@@ -1,0 +1,26 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Option C combines two types ('type 3 or 4'), and D also names type 4. Students can tell C from D by the augmentation wording alone, without knowing the type numbers.","suggestion":"Acceptable as written, since the source says '3 or 4'. Optionally make D read 'Wait more than 6 months for full healing without grafting' and leave the type number off D."},
+ {"check":"citation","severity":"low","detail":"Option A's '4-8 weeks' and the 'more than 6 months' for type 4 come from the 2018 ITI wording, but the stem attributes everything to the 2004 consensus.","suggestion":"Either drop the week range from A or change the stem to 'ITI consensus (2004, restated 2018)'."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"tags","severity":"low","detail":"The vignette (age 70, good ridges, Class I) plays no part in the answer: this is recall of what the evidence says, not level-3 application.","suggestion":"Retag as cognitive level 1-2, or drop the vignette and ask the evidence question directly."},
+ {"check":"citation","severity":"low","detail":"The stem says 'recent reviews', but the key rests on a 2024 trial's discussion that summarizes earlier meta-analyses, and the evidence is weak (small trials, no definitive conclusion).","suggestion":"Change the stem to 'best supported by the published trials and reviews' and keep the explanation's caveat that no scheme is proven best."},
+ {"check":"giveaway","severity":"low","detail":"R06 in this batch also keys lingualized occlusion. If both items go into one pool, each hints at the other.","suggestion":"Keep them in different sessions or sets, or vary which scheme is tested."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'Wide' (the diameter in the ratio) is not defined as mesiodistal or buccolingual. Also, the 0.4 ratio rule makes almost any 4 mm molar preparation (molars are about 10-11 mm wide) need auxiliary features, which sits uneasily with the 4 mm 'minimum'. The key holds because B is clearly the least likely, but D's 'why' leans on a weakly sourced criterion.","suggestion":"State 'occlusocervical height' and 'buccolingual width' in the stem, or use a different indication for D (e.g., 4 mm tall with 24-degree convergence)."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"Naming a single 2010 review in the stem tests recall of one paper rather than the principle; board items don't cite authors.","suggestion":"Rephrase: 'A margin of about 4 mm anterior to the mental foramen is commonly advised. How should her panoramic finding of no anterior loop change it?'"}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"'Locator' is a trademark; the item uses 'Locator-type'. Generic wording is preferred.","suggestion":"Use 'self-aligning low-profile stud attachments (Locator type)', or keep it as is if brand-type wording is accepted for attachments."},
+ {"check":"distractor","severity":"low","detail":"The box gives nighttime grinding, and splinting with a bar is sometimes argued for bruxers. A could look defensible until the V-shaped arch is weighed in.","suggestion":"Add a brief clause to A's 'why': the bar's splinting does not outweigh the tongue-space contraindication in a tapered arch."}
+]},
+{"id":"R06","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"Every distractor (A, B, D) contains 'anatomic' / 'fully anatomic teeth'. The key is the only option without it, so test-wise students pick C without knowing the content.","suggestion":"Make the distractors parallel without the shared cue, e.g., A 'Group function', B 'Bilateral balanced occlusion', D 'Canine-guided occlusion', with C 'Lingualized occlusion'. Avoid adding monoplane: classic teaching for bruxers would make it a second defensible answer."},
+ {"check":"citation","severity":"medium","detail":"The key rests on the discussion section of one single-arm Cureus trial that tested only lingualized occlusion, so it never compared schemes. The stem's 'does a six-year trial recommend' tests recall of one paper, and traditional teaching (balanced occlusion for denture stability during parafunction, or monoplane teeth for bruxers) gives B a defensible case outside that paper.","suggestion":"Reword the stem to 'Which scheme is commonly recommended for implant overdenture patients with parafunction because it reduces horizontal forces?' and keep B's 'why' focused on balance not being shown superior. Or retire the item if one trial is judged too thin."},
+ {"check":"rationale","severity":"low","detail":"B's and D's 'why' lines argue from complete-denture reviews (chewing, satisfaction) rather than from parafunction on an overdenture, which is what the stem asks about.","suggestion":"Tie each 'why' to horizontal force under parafunction."}
+]}
+]
