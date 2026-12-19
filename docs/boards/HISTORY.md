@@ -3,6 +3,15 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-19 · T-22, the image record.** Real images now have a license record each (`src/boards/images/`, checked by
+`tools/boards/images.cjs` from the converter: CC0, CC BY or CC BY-SA only, the file's sha256 and size pinned, numbered
+ids, no key in a label, alt or credit), and the converter writes `content/figures.js` and `figures.css` when a published
+question or case shows an image or a code-drawn figure. Tests: `tools/ci/boards-images.test.js` (CI). Online recheck:
+`tools/boards/check-image-licenses.mjs`. A helper agent searched PMC's open-access figures (Open-i, E-utilities; originals
+from the PMC open-data bucket, since article pages refuse scripts); the session read each license in the article's own
+XML and looked at every image. Five kept (opath 0001 to 0004, rad 0001; CC BY 2.5 to 4.0); a bitewing was too faint and
+was left out. Ran in parallel with Codex (gpath part B) and Gemini (oms and anat part B); no unit files touched.
+
 **2026-12-19 · T-21 Part A, general and systemic pathology.** U4 is upcoming. Seven sections cover
 cell death, inflammation, wound repair, hemostasis, neoplasia, hemodynamic disorders and oral signs
 of systemic disease. Core has 2,665 visible words and Deep dive has 4,943. All 187 excerpts for 81 facts

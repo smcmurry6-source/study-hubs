@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0001",
+  "file": "img-rad-0001.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph",
+  "alt": "Periapical film of the upper front teeth. Above the root tips of the incisors sits a large, round, uniformly dark area with a smooth, well-defined border; the root apex of the tooth beneath it projects into its lower edge. The surrounding bone shows normal trabecular pattern; the film's raised orientation dot is at lower left.",
+  "shows": "Periapical radiolucency at the apices of 11 and 12 (maxillary right central and lateral incisors); histopathology called it a dental (periapical) cyst.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12239431/",
+  "figure": "Figure 2A: \"A Periapical radiolucency was seen on intraoral periapical radiograph associated with regions 11 and 12. B Periapical radiolucency was seen on occlusal radiograph associated with regions 11 and 12\"",
+  "title": "An interdisciplinary approach for the management of periapical lesion using regenerative approach: a case report",
+  "author": "Jaiswal P, Kotecha SV, Bhagat S, et al.",
+  "date": "2025",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to panel A of a two-panel figure, inside its frame and rounded film corners; the panel letter (below the panel) is left out by the crop; not resized (224 x 252 px, the panel's native size); converted to WebP.",
+  "credit": "Jaiswal P et al., CC BY 4.0",
+  "sha256": "f51e6d48c93c04455991334f2080276808228eaaace5d6a9870d6447203d52c2",
+  "width": 224,
+  "height": 252
+}
