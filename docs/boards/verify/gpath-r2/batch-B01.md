@@ -397,4 +397,3 @@ D. Normal platelet numbers with faster fibrin breakdown
   - Pharmacology for Nurses, Introduction to Clotting and Coagulation (Blood Coagulation): "a cofactor needed for synthesis of clotting factors II, VII, IX, and X."
   - Pharmacology for Nurses, Introduction to Clotting and Coagulation (Blood Coagulation): "Vitamin K, a vitamin present in foods such as green, leafy vegetables, is a cofactor"
   - Pharmacology for Nurses, Anticoagulants (Warfarin): "Vitamin K is needed for production of clotting factors II, VII, IX, and X. When warfarin is administered, the production of those clotting factors is decreased, which leads to an anticoagulated state."
-

@@ -78,14 +78,12 @@ prompt (it pushes its own branch).
 - Part A plans which images each item reads (an `img` per blueprint row) and adds them the same way: crop, no labels or
   tooth numbers, R/L markers kept, an alt text without the diagnosis (the build fails an alt or credit naming the key).
 
-**Gpath Part A complete** (U4, 2026-12-19). [Review](verify/gpath-notes/review.md).
-- Part B starts at `b-gpath-0101`. Write the cheek wound, anticoagulation and oral tumor cases first
-  (4/3/4), then one standalone per concept. Concept refs cover both siblings. Aim for levels 3/23/10
-  and four negative standalones. Include the clinical context for FK6 and FK5.
-- Keep PT/INR and PTT or anti-Xa in their monitoring contexts. Avoid inferring isolated pathway defects
-  from lab results, drug changes, clearance thresholds or emergency protocols. Use TNM components
-  without assigning a stage group. Treat oral signs as clues. Keep grade distinct from spread.
-- Verify the questions before switching to taught. Sam's ten-question sample follows Part B.
+**Gpath Parts A and B complete** (U4, 2026-12-19). All 36 checked, including 11 across three cases.
+Next free ID is `b-gpath-0140`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
+Keep assay questions in their monitoring contexts. Avoid drug changes, clearance thresholds and
+diagnoses from isolated oral signs. Separate grade from spread and use TNM components without assigning a stage group.
+For coagulation, distinguish factor II (prothrombin) from IIa (thrombin). One excerpt in GHE-4
+conflates them. The record's claim distinguishes them and the questions avoid the source's wording.
 
 **Micro Parts A and B complete** (U3, 2026-12-18). All 60 checked, including 18 across five cases.
 The next available ID is `b-micro-0165`. Keep the [source limits](verify/micro-notes/review.md) in mind for
@@ -317,7 +315,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Part A done** (2026-12-19). Part B is next. **The image record is built** (T-22, 2026-12-19), so opath
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **The image record is built** (T-22, 2026-12-19), so opath
    and rad are next (part A each); then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.

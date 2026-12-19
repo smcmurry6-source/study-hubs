@@ -293,4 +293,3 @@ D. Epithelial regeneration
   - Anatomy and Physiology 2e, Tissue Injury and Aging (Tissue Injury and Repair): "When a large amount of granulation tissue forms and capillaries disappear, a pale scar is often visible in the healed area."
 - GPR-7 [verified]: Regeneration replaces damaged cells with cells of the original type.
   - Anatomy and Physiology 2e, Tissue Injury and Aging (Tissue Injury and Repair): "Regeneration is the addition of new cells of the same type as the ones that were injured"
-

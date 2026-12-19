@@ -632,4 +632,3 @@ D. Reduced synthesis of vitamin K-dependent factors
   - Anatomy and Physiology 2e, Hemostasis (Steps of hemostasis): "First, vascular spasm constricts the flow of blood. Next, a platelet plug forms to temporarily seal small openings in the vessel."
   - Anatomy and Physiology 2e, Hemostasis (Formation of the Platelet Plug): "The platelets begin to clump together, become spiked and sticky, and bind to the exposed collagen and endothelial lining. This process is assisted by a glycoprotein in the blood plasma called von Willebrand factor, which helps stabilize the growing platelet plug."
   - Anatomy and Physiology 2e, Hemostasis (Formation of the Platelet Plug): "adenosine diphosphate (ADP), which helps additional platelets to adhere to the injury site, reinforcing and expanding the platelet plug"
-

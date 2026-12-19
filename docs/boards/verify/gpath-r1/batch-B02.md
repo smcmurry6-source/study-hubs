@@ -503,4 +503,3 @@ D. Antioxidants could limit the oxidative injury
 - GPJ-4 [verified]: Ordinary apoptosis removes cells by a programmed sequence and usually elicits no inflammatory response on its own. (Conditions: Usual physiologic clearance. Absence of inflammation alone cannot identify the form of cell death.)
   - Anatomy and Physiology 2e, Tissue Injury and Aging (Tissue Injury and Repair): "Apoptosis is programmed cell death, a normal step-by-step process that destroys cells no longer needed by the body"
   - Anatomy and Physiology 2e, Tissue Injury and Aging (Tissue Injury and Repair): "apoptosis does not initiate the inflammatory response"
-

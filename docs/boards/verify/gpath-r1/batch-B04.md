@@ -142,4 +142,3 @@ D. Vitamin B12
 - GPS-5 [verified]: Both folate deficiency and vitamin B12 deficiency can cause anemia with enlarged red cells. (Conditions: Cell size alone cannot distinguish these causes.)
   - Nutrition for Nurses, Assess and Analyze the Impact of Nutrition on the Hematological System (Glossary, macrocytic anemia): "macrocytic anemia"
   - Nutrition for Nurses, Assess and Analyze the Impact of Nutrition on the Hematological System (Glossary, macrocytic anemia): "abnormally large red blood cells. Example: Folate and vitamin B 12 deficient anemia"
-

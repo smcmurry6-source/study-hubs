@@ -1,5 +1,10 @@
 // General and systemic pathology (U4).
 const BASE = { lec: 'gpath', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-19' };
+const R1 = { on: '2026-12-19', by: 'verify', round: 1 };
+const R2 = { on: '2026-12-19', by: 'verify', round: 2 };
+const R3 = { on: '2026-12-19', by: 'verify', round: 3 };
+const R4 = { on: '2026-12-19', by: 'verify', round: 4 };
+const R7 = { on: '2026-12-19', by: 'verify', round: 7 };
 
 const items = [
   { ...BASE,
@@ -20,7 +25,7 @@ const items = [
     concept: "diabetes-repair",
     sec: "gpath-systemic",
     hy: "The history can place oral findings in a systemic context.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-gpath-0102",
@@ -40,7 +45,7 @@ const items = [
     concept: "vascular-signs",
     sec: "gpath-inflammation",
     hy: "A red margin and swelling have different vascular explanations.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-gpath-0103",
@@ -60,7 +65,7 @@ const items = [
     concept: "wound-closure",
     sec: "gpath-repair",
     hy: "The distance between wound edges changes the work of repair.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-gpath-0104",
@@ -80,7 +85,7 @@ const items = [
     concept: "vascular-repair",
     sec: "gpath-repair",
     hy: "Vessels and matrix identify the tissue filling a gap.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-gpath-0105",
@@ -100,7 +105,7 @@ const items = [
     concept: "thrombus-route",
     sec: "gpath-hemostasis",
     hy: "Clot origin helps predict the threatened circulation.",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-gpath-0106",
@@ -120,7 +125,7 @@ const items = [
     concept: "monitoring-assay",
     sec: "gpath-hemostasis",
     hy: "A warfarin result needs the correct assay and direction.",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-gpath-0137",
@@ -140,7 +145,7 @@ const items = [
     concept: "platelet-plug",
     sec: "gpath-hemostasis",
     hy: "A platelet count cannot describe factor production.",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-gpath-0108",
@@ -150,7 +155,7 @@ const items = [
     choices: ["Salivary adenocarcinoma", "Sarcoma of fibrous tissue", "Squamous cell carcinoma", "Primary bone sarcoma"],
     answer: 2,
     ex: "The cancer began in the surface epithelium, making it a carcinoma. Keratin production and bridges between cells support a squamous origin. A sarcoma of fibrous tissue would have to arise in the supporting tissue itself.",
-    why: ["Adenocarcinoma would require a glandular origin. The biopsy traces the cancer to the surface lining.", "A fibrous tissue sarcoma begins in connective tissue. The report traces the malignant cells to the surface lining.", "Correct. The lining is epithelial, and the keratin and intercellular bridges point to squamous cells.", "The mandibular bridge offers no evidence that the cancer began in bone. The biopsy places its origin in the oral lining."],
+    why: ["Adenocarcinoma would require a glandular origin. The biopsy traces the cancer to the surface lining.", "A fibrous tissue sarcoma begins in connective tissue. The report traces the malignant cells to the surface lining.", "Correct. The lining is epithelial, and the keratin and intercellular bridges point to squamous cells.", "A primary bone sarcoma arises in bone. The biopsy places the origin of this tumor in the oral lining."],
     cue: "Name the cancer by the cells it came from.",
     refs: ["NEO-3", "NEO-5", "NEO-6", "NEO-10", "NEO-16"],
     cc: "CC4",
@@ -160,7 +165,7 @@ const items = [
     concept: "tumor-origin",
     sec: "gpath-neoplasia",
     hy: "Origin and invaded tissue may differ.",
-    checked: null },
+    checked: R7 },
 
   { ...BASE,
     id: "b-gpath-0109",
@@ -172,7 +177,7 @@ const items = [
     ex: "In carcinoma in situ, malignant cells stay within the epithelium. Finding malignant cells in the surface lining alone would fit either diagnosis. Here the cells have crossed into the connective tissue underneath.",
     why: ["Correct. The tumor has grown beyond the epithelium into the tissue beneath it.", "Malignant cells can occupy the lining even when the lesion is still in situ.", "Keratin production describes what the cells make. It does not show where the cells have grown.", "Bridges link neighboring cells. They give no evidence that cells have crossed the epithelial boundary."],
     cue: "Look for the deepest location of the tumor cells.",
-    refs: ["NEO-3", "NEO-4", "NEO-7", "NEO-16"],
+    refs: ["NEO-3", "NEO-4", "NEO-10", "NEO-16"],
     cc: "CC4",
     fk: "FK6",
     cog: 2,
@@ -180,7 +185,7 @@ const items = [
     concept: "local-invasion",
     sec: "gpath-neoplasia",
     hy: "Invasion and metastasis are distinct findings.",
-    checked: null },
+    checked: R7 },
 
   { ...BASE,
     id: "b-gpath-0110",
@@ -200,12 +205,12 @@ const items = [
     concept: "differentiation",
     sec: "gpath-neoplasia",
     hy: "Microscopic resemblance can coexist with invasion.",
-    checked: null },
+    checked: R7 },
 
   { ...BASE,
     id: "b-gpath-0139",
     case: "c-gpath-0003",
-    phase: "plan",
+    phase: "dx",
     stem: "Pretreatment biopsies confirm deposits from the oral cancer in a regional cervical node and the liver. How should the team incorporate both into the clinical TNM assessment?",
     choices: ["Node under T, liver under T", "Node under T, liver under M", "Node under N, liver under T", "Node under N, liver under M"],
     answer: 3,
@@ -213,14 +218,14 @@ const items = [
     why: ["A common origin does not make both deposits part of the primary tumor’s local extent. One is regional and the other distant.", "The liver deposit is distant, but the cervical deposit lies in a regional node separate from the primary tumor. It belongs under N.", "The node informs N. A separate deposit in the liver represents distant spread from the oral tumor, so it belongs under M.", "Correct. The regional cervical node informs N and the distant liver deposit informs M."],
     cue: "Distinguish direct growth from regional nodal spread and distant deposits.",
     refs: ["NEO-7", "NEO-11", "NEO-12", "NEO-16"],
-    cc: "CC8",
+    cc: "CC4",
     fk: "FK6",
-    cog: 3,
+    cog: 2,
     diff: 2,
     concept: "tnm-extent",
     sec: "gpath-neoplasia",
     hy: "Regional spread has a distinct place in TNM.",
-    checked: null },
+    checked: R7 },
 
   { ...BASE,
     id: "b-gpath-0112",
@@ -239,7 +244,7 @@ const items = [
     diff: 2,
     concept: "death-response",
     sec: "gpath-injury",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0113",
@@ -258,7 +263,7 @@ const items = [
     diff: 1,
     concept: "nk-effector",
     sec: "gpath-injury",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0138",
@@ -278,7 +283,7 @@ const items = [
     diff: 2,
     concept: "oxidative-injury",
     sec: "gpath-injury",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-gpath-0115",
@@ -298,7 +303,7 @@ const items = [
     concept: "vascular-signs",
     sec: "gpath-inflammation",
     hy: "A red margin and swelling have different vascular explanations.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-gpath-0116",
@@ -318,7 +323,7 @@ const items = [
     diff: 2,
     concept: "resolution-signals",
     sec: "gpath-inflammation",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0117",
@@ -337,7 +342,7 @@ const items = [
     diff: 2,
     concept: "persistent-trigger",
     sec: "gpath-inflammation",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-gpath-0118",
@@ -356,7 +361,7 @@ const items = [
     diff: 2,
     concept: "granuloma-repair",
     sec: "gpath-inflammation",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0119",
@@ -376,7 +381,7 @@ const items = [
     concept: "wound-closure",
     sec: "gpath-repair",
     hy: "The distance between wound edges changes the work of repair.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-gpath-0120",
@@ -396,7 +401,7 @@ const items = [
     concept: "vascular-repair",
     sec: "gpath-repair",
     hy: "Vessels and matrix identify the tissue filling a gap.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0121",
@@ -415,7 +420,7 @@ const items = [
     diff: 1,
     concept: "repair-matrix",
     sec: "gpath-repair",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0122",
@@ -435,7 +440,7 @@ const items = [
     concept: "platelet-plug",
     sec: "gpath-hemostasis",
     hy: "A platelet count cannot describe factor production.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-gpath-0123",
@@ -454,7 +459,7 @@ const items = [
     diff: 2,
     concept: "clot-stability",
     sec: "gpath-hemostasis",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-gpath-0124",
@@ -474,7 +479,7 @@ const items = [
     diff: 1,
     concept: "factor-deficit",
     sec: "gpath-hemostasis",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0125",
@@ -494,7 +499,7 @@ const items = [
     concept: "monitoring-assay",
     sec: "gpath-hemostasis",
     hy: "A warfarin result needs the correct assay and direction.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-gpath-0126",
@@ -514,7 +519,7 @@ const items = [
     concept: "thrombus-route",
     sec: "gpath-hemostasis",
     hy: "Clot origin helps predict the threatened circulation.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0127",
@@ -534,7 +539,7 @@ const items = [
     concept: "tumor-origin",
     sec: "gpath-neoplasia",
     hy: "Origin and invaded tissue may differ.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-gpath-0128",
@@ -554,7 +559,7 @@ const items = [
     concept: "local-invasion",
     sec: "gpath-neoplasia",
     hy: "Invasion and metastasis are distinct findings.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0129",
@@ -574,7 +579,7 @@ const items = [
     concept: "differentiation",
     sec: "gpath-neoplasia",
     hy: "Microscopic resemblance can coexist with invasion.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0130",
@@ -595,7 +600,7 @@ const items = [
     concept: "tnm-extent",
     sec: "gpath-neoplasia",
     hy: "Regional spread has a distinct place in TNM.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0131",
@@ -614,7 +619,7 @@ const items = [
     diff: 2,
     concept: "edema-forces",
     sec: "gpath-flow",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0132",
@@ -633,7 +638,7 @@ const items = [
     diff: 2,
     concept: "shock-mechanism",
     sec: "gpath-flow",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0133",
@@ -653,7 +658,7 @@ const items = [
     diff: 2,
     concept: "distributive-shock",
     sec: "gpath-flow",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0134",
@@ -672,7 +677,7 @@ const items = [
     diff: 2,
     concept: "anemia-pattern",
     sec: "gpath-systemic",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0135",
@@ -691,7 +696,7 @@ const items = [
     diff: 1,
     concept: "collagen-deficiency",
     sec: "gpath-systemic",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-gpath-0136",
@@ -711,7 +716,7 @@ const items = [
     concept: "diabetes-repair",
     sec: "gpath-systemic",
     hy: "The history can place oral findings in a systemic context.",
-    checked: null },
+    checked: R1 },
 
 ];
 
@@ -722,21 +727,21 @@ const cases = [
     stim: [],
     items: ["b-gpath-0101", "b-gpath-0102", "b-gpath-0103", "b-gpath-0104"],
     added: "2026-12-19",
-    checked: null },
+    checked: R3 },
   { id: "c-gpath-0002",
     units: ["gpath"],
     box: {"patient": "Male, 71 years old", "cc": "“My gums have bled when I brush for a week.”", "hx": ["Atrial fibrillation", "Warfarin", "Uses a mandibular partial denture"], "findings": ["Localized gingival inflammation near tooth 22", "Medical report lists a platelet count within the reference interval and a higher INR than at the last visit"]},
     stim: [],
     items: ["b-gpath-0105", "b-gpath-0106", "b-gpath-0137"],
     added: "2026-12-19",
-    checked: null },
+    checked: R4 },
   { id: "c-gpath-0003",
     units: ["gpath"],
     box: {"patient": "Female, 62 years old", "cc": "“The sore under my tongue has been there for six weeks.”", "hx": ["No chronic conditions reported", "Mandibular bridge placed last year", "Smokes cigarettes"], "findings": ["Ulcer on the floor of the mouth. Biopsy shows malignant cells arising from the stratified surface lining, extending into underlying connective tissue", "Most tumor cells closely resemble mature surface cells and show abundant keratin formation and prominent intercellular bridges"]},
     stim: [],
     items: ["b-gpath-0108", "b-gpath-0109", "b-gpath-0110", "b-gpath-0139"],
     added: "2026-12-19",
-    checked: null },
+    checked: R7 },
 ];
 
 module.exports = { items, cases };

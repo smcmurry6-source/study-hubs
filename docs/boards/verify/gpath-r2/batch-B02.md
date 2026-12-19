@@ -300,4 +300,3 @@ D. Primary union with little contraction
 - GPR-6 [verified]: A gaping wound needs more time to fill with cells and collagen. Contraction draws the edges together in secondary union. (Conditions: Compare otherwise similar wounds. No timetable for a particular site.)
   - Anatomy and Physiology 2e, Tissue Injury and Aging (Tissue Injury and Repair): "When there is a gaping wound, it takes longer to refill the area with cells and collagen."
   - Anatomy and Physiology 2e, Tissue Injury and Aging (Tissue Injury and Repair): "secondary union occurs as the edges of the wound are pulled together by what is called wound contraction"
-

@@ -159,4 +159,3 @@ D. Node under T, liver under T
 - NEO-16 [verified]: Carcinoma may invade adjacent tissue directly. Cancer cells can also travel through lymphatic channels or the bloodstream. (Conditions: Do not infer a particular route from histologic grade.)
   - Genomic Data Commons Data Dictionary, enumerated values (carcinoma_nos): "Carcinomas invade the surrounding tissues and tend to metastasize to other anatomic sites."
   - Pharmacology for Nurses, Introduction to Cancer and Phases of Cancer Therapy (Cellular Changes): "through direct extension into surrounding tissues, through seeding, and by embolization into the lymph and circulatory systems."
-

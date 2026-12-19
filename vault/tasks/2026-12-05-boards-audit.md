@@ -234,7 +234,7 @@ handover page.
    - [x] U3 Part B (2026-12-18). Independently checked 42 standalones and 18 questions in five cases.
      See the [Boards handoff](../../docs/boards/NEXT.md) for source limits.
    - [x] U4 general and systemic pathology Part A (2026-12-19). Seven sections, 81 verified facts and a 36-question blueprint.
-   - [ ] U4 Part B. Write and verify 25 standalone questions and 11 in three cases. See the [handoff](../../docs/boards/NEXT.md).
+   - [x] U4 Part B (2026-12-19). Verified 25 standalone questions and 11 in three cases. See the [handoff](../../docs/boards/NEXT.md).
 7. [ ] Add the full-length simulation once all units are in.
    - [x] Enabled T-12 in the converter and checked both T-14 block types on the rebuilt Boards hub (2026-12-14).
    - [x] T-14 timed exam blocks in the shared engine. The [engine task](2026-11-22-boards-onto-the-engine.md) tracks the rebuild.
