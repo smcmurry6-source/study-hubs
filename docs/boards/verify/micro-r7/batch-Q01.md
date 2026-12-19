@@ -111,4 +111,3 @@ D. Reversible attachment → Salivary coating → Matrix secretion → Stable at
   - Microbiology, 9.1 How Microbes Grow (Biofilm Structure): "extracellular polymeric substances (EPS) secreted by the organisms in the biofilm"
   - Microbiology, 9.1 How Microbes Grow (Biofilm Structure): "EPS is a hydrated gel composed primarily of polysaccharides and containing other macromolecules such as proteins, nucleic acids, and lipids"
   - Microbiology, 9.1 How Microbes Grow (Biofilm Structure): "properties of the EPS vary according to the resident organisms and environmental conditions"
-

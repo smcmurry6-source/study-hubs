@@ -464,4 +464,3 @@ D. Protein P1
   - Microbiology, 3.3 Unique Characteristics of Prokaryotic Cells (Cell Wall): "cross-linked by peptide bridges linking NAM subunits from various glycan chains. This provides the cell wall with tensile strength in two dimensions."
 - OMI-6 [verified]: Bacterial proteases, lipopolysaccharide (LPS) and lipoteichoic acids can provoke gingival inflammation and tissue damage. (Conditions: Examples across the community. Avoid assigning all products to one organism.)
   - Microbiology, 24.2 Microbial Diseases of the Mouth and Oral Cavity (Periodontal Disease): "The bacterial products, which include lipopolysaccharide (LPS), proteases , lipoteichoic acids , and others, cause inflammation and gum damage"
-

@@ -485,4 +485,3 @@ D. MHC II and a CD8 T cell
   - Microbiology, 18.4 B Lymphocytes and Humoral Immunity (T Cell-Dependent Activation of B cells): "Once internalized inside the B cell, the protein antigen is processed and presented with MHC II . The presented antigen is then recognized by helper T cells specific to the same antigen"
   - Microbiology, 18.4 B Lymphocytes and Humoral Immunity (T Cell-Dependent Activation of B cells): "cytokines that activate the B cell and cause proliferation into clonal daughter cells"
   - Microbiology, 18.4 B Lymphocytes and Humoral Immunity (T Cell-Dependent Activation of B cells): "stimulate the differentiation of activated B cell clones into memory B cells , which will quickly respond to subsequent exposures to the same protein epitope, and plasma cells that lose their membrane BCRs and initially secrete pentameric IgM"
-

@@ -5,7 +5,7 @@ const R2 = { on: '2026-12-18', by: 'verify', round: 2 };
 const R3 = { on: '2026-12-18', by: 'verify', round: 3 };
 const R4 = { on: '2026-12-18', by: 'verify', round: 4 };
 const R5 = { on: '2026-12-19', by: 'verify', round: 5 };
-const R7 = { on: '2026-12-19', by: 'verify', round: 7 };
+const R8 = { on: '2026-12-19', by: 'verify', round: 8 };
 
 const items = [
   { ...BASE,
@@ -26,7 +26,7 @@ const items = [
     concept: "hidden-decay",
     sec: "micro-pathogens",
     hy: "Surface size can underestimate internal destruction.",
-    checked: R7 },
+    checked: R8 },
 
   { ...BASE,
     id: "b-micro-0161",
@@ -46,19 +46,19 @@ const items = [
     concept: "sugar-fates",
     sec: "micro-pathogens",
     hy: "Separate the building material for plaque from the acid that attacks enamel.",
-    checked: R7 },
+    checked: R8 },
 
   { ...BASE,
     id: "b-micro-0164",
     case: "c-micro-0001",
     phase: "dx",
-    stem: "After tooth 30 is cleaned, which sequence best describes how new plaque forms on the enamel?",
-    choices: ["Reversible attachment → Salivary coating → Matrix secretion → Stable attachment", "Salivary coating → Matrix secretion → Reversible attachment → Stable attachment", "Salivary coating → Reversible attachment → Stable attachment → Matrix secretion", "Salivary coating → Reversible attachment → Matrix secretion → Stable attachment"],
+    stem: "Before bacteria reach the freshly cleaned occlusal enamel of tooth 30, which process provides binding sites for them?",
+    choices: ["Mineralization of residual plaque deposits", "Mixing of microbes with saliva during chewing", "Release of antibodies and cells into the gingival sulcus", "Deposition of salivary proteins and carbohydrates"],
     answer: 3,
-    ex: "Saliva coats the clean enamel, and bacteria attach loosely to that coating. As the bacteria secrete a matrix, their attachment becomes more stable. Placing stable attachment before matrix secretion overlooks how the matrix helps cells stay in place.",
-    why: ["Bacteria initially attach to a surface that saliva has already coated.", "Matrix secretion follows the reversible attachment of bacteria to the coating.", "Stable attachment develops as bacteria produce the matrix around them.", "Correct. Saliva coats the enamel first. Bacteria attach reversibly and then secrete a matrix that helps them remain attached."],
-    cue: "Saliva coats the tooth. Bacteria bind loosely, then build a matrix that holds them in place.",
-    refs: ["OBF-5", "OBF-6", "OBF-7"],
+    ex: "Saliva deposits proteins and carbohydrates on clean enamel. This coating provides sites for bacteria to attach. Mineralization hardens existing plaque into calculus, so it cannot explain the initial coating on clean enamel.",
+    why: ["Mineralization changes an existing plaque deposit into calculus. The enamel here has just been cleaned.", "Chewing mixes microbes into saliva and helps clear them by swallowing. This mixing does not lay down the surface coating.", "Antibodies and phagocytic cells in the gingival sulcus help defend the gumline. The question concerns the coating on the chewing surface.", "Correct. Saliva supplies the coating on clean enamel to which arriving bacteria can bind."],
+    cue: "Saliva coats clean enamel before bacteria attach.",
+    refs: ["OBF-2", "OBF-4", "OBF-5", "OBF-6", "OBF-12"],
     cc: "CC22",
     fk: "FK7",
     cog: 2,
@@ -66,7 +66,7 @@ const items = [
     concept: "plaque-attachment",
     sec: "micro-biofilm",
     hy: "Distinguish a surface coating from the cells that attach to it.",
-    checked: null },
+    checked: R8 },
 
   { ...BASE,
     id: "b-micro-0104",
@@ -1228,7 +1228,7 @@ const cases = [
     stim: [],
     items: ["b-micro-0101", "b-micro-0161", "b-micro-0164"],
     added: "2026-12-18",
-    checked: null },
+    checked: R8 },
 
   { id: "c-micro-0002",
     units: ["micro"],

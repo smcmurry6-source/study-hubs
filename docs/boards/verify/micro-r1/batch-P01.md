@@ -489,4 +489,3 @@ D. A protein increases inhibitory transmitter release
   - Microbiology, 26.2 Bacterial Diseases of the Nervous System (Tetanus): "TeNT travels from the site of the wound, usually on an extremity of the body, retrograde (back up) to inhibitory neurons in the CNS."
   - Microbiology, 26.2 Bacterial Diseases of the Nervous System (Tetanus): "There, it prevents the release of gamma aminobutyric acid (GABA), the neurotransmitter responsible for muscle relaxation."
   - Microbiology, 26.2 Bacterial Diseases of the Nervous System (Tetanus): "The resulting muscle spasms often first occur in the jaw muscles, leading to the characteristic symptom of lockjaw (inability to open the mouth)."
-

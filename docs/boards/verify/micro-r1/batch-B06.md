@@ -245,4 +245,3 @@ D. A selective loss of secretory IgA impairs defense.
 - IDF-4 [verified]: In selective IgA deficiency, secretory IgA is deficient despite normal IgG and IgM levels. Pulmonary and gastrointestinal infections are more likely. (Conditions: Susceptibility does not establish a diagnosis or predict illness in every patient.)
   - Microbiology, 19.4 Immunodeficiency (Selective IgA Deficiency): "Individuals with selective IgA deficiency produce normal levels of IgG and IgM, but are not able to produce secretory IgA"
   - Microbiology, 19.4 Immunodeficiency (Selective IgA Deficiency): "IgA deficiency predisposes these individuals to lung and gastrointestinal infections"
-

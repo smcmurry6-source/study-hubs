@@ -150,4 +150,3 @@ D. Salivary proteins and carbohydrates
 - OMI-1 [verified]: Streptococcus mutans is an important caries-associated bacterium in plaque. Its surface adhesin P1 binds salivary agglutinin on teeth. (Conditions: One adhesion mechanism and one species among many in plaque.)
   - Microbiology, 24.2 Microbial Diseases of the Mouth and Oral Cavity (Dental Caries): "The most important cariogenic species in these biofilms is Streptococcus mutans"
   - Microbiology, 24.2 Microbial Diseases of the Mouth and Oral Cavity (Healthy Mouth, Healthy Body): "S. mutans produces a surface adhesin known as P1, which binds to salivary agglutinin on the surface of the tooth"
-

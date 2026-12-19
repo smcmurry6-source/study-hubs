@@ -529,4 +529,3 @@ D. Reduced tumor suppression with more cell division
 - VRL-8 [verified]: E6 and E7 proteins from oncogenic HPV types can disable tumor suppressors, allowing cells to divide without control. (Conditions: This mechanism helps explain cancer risk from oncogenic HPV types.)
   - Microbiology, 23.4 Viral Infections of the Reproductive System (Human Papillomas): "proteins (E6 and E7) that are capable of inactivating tumor suppressor proteins"
   - Microbiology, 23.4 Viral Infections of the Reproductive System (Human Papillomas): "leading to uncontrolled cell division and the development of cancer"
-

@@ -496,4 +496,3 @@ D. Decay spreads widely beneath a small opening
   - Microbiology, 24.2 Microbial Diseases of the Mouth and Oral Cavity (Dental Caries): "the lesion can grow through the outer enamel layer to infect the underlying dentin or even the innermost pulp"
   - Microbiology, 24.2 Microbial Diseases of the Mouth and Oral Cavity (Dental Caries): "This tooth shows only a small amount of visible decay"
   - Microbiology, 24.2 Microbial Diseases of the Mouth and Oral Cavity (Dental Caries): "there is a dark area representing more decay inside the tooth"
-

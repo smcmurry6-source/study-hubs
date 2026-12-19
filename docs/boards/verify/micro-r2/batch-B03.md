@@ -100,4 +100,3 @@ D. More mature neutrophils are available to enter infected tissues.
   - Microbiology, 17.5 Inflammation and Fever (Acute Inflammation): "Typically, after a few days, macrophages will help to clear out this pus"
   - Microbiology, 17.3 Cellular Defenses (Monocytes): "When monocytes leave the bloodstream and enter a specific body tissue, they differentiate into tissue-specific phagocytes called macrophages and dendritic cells"
   - Microbiology, 17.3 Cellular Defenses (Monocytes): "Macrophages and dendritic cells can reside in body tissues for significant lengths of time"
-

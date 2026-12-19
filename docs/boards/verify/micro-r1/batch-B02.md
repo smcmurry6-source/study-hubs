@@ -477,4 +477,3 @@ D. Fab and a different epitope
   - Microbiology, 19.1 Hypersensitivities (Type I Hypersensitivities): "antibody-class switch from production of IgM to production of IgE"
   - Microbiology, 19.1 Hypersensitivities (Type I Hypersensitivities): "The fragment crystallizable (Fc) regions of the IgE antibodies bind to specific receptors on the surface of mast cells"
   - Microbiology, 19.1 Hypersensitivities (Type I Hypersensitivities): "there is no allergic reaction, but the mast cells are primed for a subsequent exposure"
-

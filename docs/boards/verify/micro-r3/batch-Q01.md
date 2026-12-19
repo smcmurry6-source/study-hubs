@@ -479,4 +479,3 @@ D. Fewer CD8 cells recognizing peptide on MHC II
   - Microbiology, 18.4 B Lymphocytes and Humoral Immunity (T Cell-Dependent Activation of B cells): "stimulate the differentiation of activated B cell clones into memory B cells , which will quickly respond to subsequent exposures to the same protein epitope, and plasma cells that lose their membrane BCRs and initially secrete pentameric IgM"
 - IDF-8 [verified]: HIV-associated AIDS exemplifies secondary immunodeficiency with a marked reduction in CD4 T cells. (Conditions: The profound depletion described here applies to AIDS. No diagnostic thresholds.)
   - Microbiology, 19.4 Immunodeficiency (Secondary Immunodeficiency): "HIV infection and the associated acquired immunodeficiency syndrome (AIDS) are the best-known secondary immunodeficiencies. AIDS is characterized by profound CD4 T-cell lymphopenia"
-
