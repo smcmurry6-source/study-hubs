@@ -3,6 +3,8 @@ const BASE = { lec: 'micro', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added
 const R1 = { on: '2026-12-18', by: 'verify', round: 1 };
 const R2 = { on: '2026-12-18', by: 'verify', round: 2 };
 const R3 = { on: '2026-12-18', by: 'verify', round: 3 };
+const R4 = { on: '2026-12-18', by: 'verify', round: 4 };
+const R5 = { on: '2026-12-19', by: 'verify', round: 5 };
 
 const items = [
   { ...BASE,
@@ -23,7 +25,7 @@ const items = [
     concept: "hidden-decay",
     sec: "micro-pathogens",
     hy: "Surface size can underestimate internal destruction.",
-    checked: R3 },
+    checked: R5 },
 
   { ...BASE,
     id: "b-micro-0161",
@@ -43,19 +45,19 @@ const items = [
     concept: "sugar-fates",
     sec: "micro-pathogens",
     hy: "Separate the building material for plaque from the acid that attacks enamel.",
-    checked: null },
+    checked: R5 },
 
   { ...BASE,
     id: "b-micro-0103",
     case: "c-micro-0001",
     phase: "dx",
-    stem: "After the plaque is removed from tooth 30, what forms the first coating that provides binding sites for bacteria?",
-    choices: ["Matrix secreted by attached bacteria", "Cells shed from neighboring biofilms", "Adhesins on bacterial cell surfaces", "Salivary proteins and carbohydrates"],
+    stem: "After plaque removal, which materials form the initial coating that bacteria bind to on the occlusal enamel of tooth 30?",
+    choices: ["Polysaccharides from plaque bacteria", "Proteins from gingival crevicular fluid", "Adhesins on bacterial cell surfaces", "Salivary proteins and carbohydrates"],
     answer: 3,
-    ex: "Saliva deposits proteins and carbohydrates on the cleaned tooth before bacteria attach. Bacterial adhesins bind to components of that coating.",
-    why: ["Matrix production helps bacteria remain attached after the initial coating has formed.", "Dispersed cells can colonize the cleaned tooth, but the coating precedes their attachment.", "An adhesin is the bacterial partner in binding. Its target comes from saliva.", "Correct. Saliva supplies the initial coating, including molecules that bacteria can recognize."],
+    ex: "Saliva coats the clean occlusal enamel with proteins and carbohydrates that provide binding sites for bacteria. Gingival crevicular fluid also contains proteins, but it originates in the narrow space along the gumline. Saliva supplies the main coating on the chewing surface.",
+    why: ["Bacteria secrete polysaccharides as they build the plaque matrix after initial attachment.", "Crevicular fluid contains antibodies at the gumline. Saliva supplies the initial coating on the occlusal surface.", "Adhesins on bacteria recognize binding sites in the coating already on the tooth.", "Correct. Salivary proteins and carbohydrates coat clean enamel before bacteria attach."],
     cue: "Saliva coats the tooth first. Bacteria bind next.",
-    refs: ["OBF-11", "OBF-5", "OBF-6", "OMI-1"],
+    refs: ["OBF-4", "OBF-5", "OBF-6", "OBF-7", "OMI-1"],
     cc: "CC22",
     fk: "FK7",
     cog: 2,
@@ -63,7 +65,7 @@ const items = [
     concept: "plaque-attachment",
     sec: "micro-biofilm",
     hy: "Distinguish a surface coating from the cells that attach to it.",
-    checked: R3 },
+    checked: null },
 
   { ...BASE,
     id: "b-micro-0104",
@@ -362,11 +364,11 @@ const items = [
   { ...BASE,
     id: "b-micro-0119",
     phase: "dx",
-    stem: "Samples from cheek mucosa and adjacent molar enamel show different proportions of bacterial species despite exposure to the same saliva. Which conclusion does this comparison best support?",
-    choices: ["The two surfaces provide distinct microbial habitats", "Chewing removes more bacteria from enamel than from the cheek", "Crevicular antibody levels are higher on the cheek than on enamel", "Anaerobes are more prevalent on the cheek than on enamel"],
+    stem: "At three visits, standardized samples show the same pattern. Species X outnumbers species Y four to one on the cheek. On adjacent molar enamel, Y outnumbers X four to one. Which explanation best fits these findings despite shared saliva?",
+    choices: ["Local conditions favor a different species at each site", "Salivary mixing maintains a common species ratio across sites", "Random sampling accounts for the difference between sites", "Total bacterial counts alone determine the ratio at each site"],
     answer: 0,
-    ex: "The species distribution supports the presence of distinct habitats within the mouth. Chewing mixes microbes into saliva for clearance by swallowing, but comparing species proportions cannot establish which surface loses more bacteria during chewing.",
-    why: ["Correct. Shared saliva is compatible with a characteristic local mix of species on each surface.", "The samples describe which organisms are present in what proportions. They provide no measure of clearance during chewing.", "Fluid in the gingival crevice contains antibodies. The comparison gives no antibody concentrations at either site.", "Both habitats can support aerobes and anaerobes. The reported difference in species proportions gives no counts by oxygen preference."],
+    ex: "Species X consistently outnumbers Y on the cheek, while Y outnumbers X on enamel. Each surface can support a distinct community. Salivary mixing can move bacteria between sites, but a common ratio would not explain the reversal.",
+    why: ["Correct. The consistent reversal suggests that the cheek favors species X and enamel favors species Y.", "Chewing mixes bacteria into saliva, but the opposite ratios show that mixing has not equalized these communities.", "Chance variation is less likely because the same pattern recurs in standardized samples across three visits.", "A larger community can contain more cells of both species without changing their ratio. Total counts alone cannot explain the reversal."],
     cue: "Shared saliva can bathe distinct habitats.",
     refs: ["OBF-1", "OBF-2", "OBF-4"],
     cc: "CC4",
@@ -375,7 +377,7 @@ const items = [
     diff: 2,
     concept: "oral-niches",
     sec: "micro-biofilm",
-    checked: R3 },
+    checked: R5 },
 
   { ...BASE,
     id: "b-micro-0120",
@@ -450,7 +452,7 @@ const items = [
     diff: 2,
     concept: "mutans-adhesion",
     sec: "micro-pathogens",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-micro-0163",
@@ -473,7 +475,7 @@ const items = [
     concept: "sugar-fates",
     sec: "micro-pathogens",
     hy: "Separate the building material for plaque from the acid that attacks enamel.",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-micro-0125",

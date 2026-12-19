@@ -1,0 +1,43 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "OBF-4 concerns gingival crevicular fluid. Neither the cheek versus enamel comparison nor any option uses that fact.",
+        "suggestion": "Remove OBF-4 from R01 and retain OBF-1 and OBF-2."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for C assumes the student paired mannose with glucose. The option names only mannose.",
+        "suggestion": "Explain simply that mannose is not a constituent of sucrose."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "D is the best answer for the main source of the acquired pellicle, but the stem asks which materials form it without specifying predominance. Proteins of crevicular origin (C) can also enter the pellicle via whole saliva. OBF-4 establishes where crevicular fluid originates, not that its proteins stay at the gumline.",
+        "suggestion": "Ask which materials make up most of the initial coating on clean occlusal enamel. Explain that crevicular proteins can contribute but that salivary constituents predominate."
+      }
+    ]
+  }
+]
