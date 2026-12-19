@@ -480,6 +480,14 @@ Items that ask for a diagnostic image to be read use a real one (IDG p. 20); dia
 NLM Open-i, CC BY journal figures. Right/left markers stay, tooth numbers come off (IDG p. 26). The converter refuses an
 image without a record, and the About page lists the credits. Never an AI-made radiograph or photo (`DECISIONS.md`).
 
+**Built in T-22 (2026-12-19):** `tools/boards/images.cjs` checks every record (the fields above plus `kind`, a neutral
+`label`, `shows` for authoring, and the file's `sha256`, `width` and `height`; ids are numbers, `img-<unit>-0001`, because
+the id is the file name), refuses a file without a record, and fails an item whose key appears in its image's label, alt
+or credit. An item's `img` or a case's `stim` names either a code-drawn figure or an image, and the converter writes
+`content/figures.js` and `figures.css` when a published one uses it (`figures: true` in `hubs/boards/index.html` then).
+Under each image: the credit with the license linked and a link to the About page's `#image-credits` (T-15 writes it).
+Placing images inside the notes is not built. How to add one: `src/boards/images/README.md`.
+
 ### 4.4 Schema (`src/boards/units/<unit>/items.js`)
 
 ```js

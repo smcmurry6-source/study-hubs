@@ -14,7 +14,7 @@
 //   shows     what it is, as the source says (authoring only: never published)
 //   source    the https page it came from; figure: which figure, and its caption, briefly (optional)
 //   title, author, date   the source work's title, its authors, its year (attribution: the About page's credits list)
-//   license   { name, url }: CC0 1.0, CC BY n.0 or CC BY-SA n.0 only, with the canonical creativecommons.org URL
+//   license   { name, url }: CC0 1.0, CC BY or CC BY-SA (1.0, 2.0, 2.5, 3.0 or 4.0) only, with the canonical creativecommons.org URL
 //             (nothing non-commercial, no-derivatives, unlicensed or AI-made: DECISIONS.md)
 //   changes   what was changed (cropped, labels removed, resized, converted): CC BY asks for it
 //   credit    the line under the image, ending with the license name
@@ -35,7 +35,7 @@ const MAX_BYTES = 160 * 1024, MAX_EDGE = 1200;
 function licenseUrl(name) {
   let m;
   if (name === 'CC0 1.0') return 'https://creativecommons.org/publicdomain/zero/1.0/';
-  if ((m = /^CC BY(-SA)? ([1-4])\.0$/.exec(name))) return `https://creativecommons.org/licenses/by${m[1] ? '-sa' : ''}/${m[2]}.0/`;
+  if ((m = /^CC BY(-SA)? (1\.0|2\.0|2\.5|3\.0|4\.0)$/.exec(name))) return `https://creativecommons.org/licenses/by${m[1] ? '-sa' : ''}/${m[2]}/`;
   return null;
 }
 
@@ -72,7 +72,7 @@ function loadImages({ srcDir, imgDir, units, rel }) {
     if (r.date && !/^\d{4}(-\d\d(-\d\d)?)?$/.test(String(r.date))) fail(where, 'date must be a year (or yyyy-mm-dd)');
     const lic = r.license || {};
     const want = licenseUrl(lic.name);
-    if (r.license && !want) fail(where, `license "${lic.name}" is not allowed: CC0 1.0, CC BY n.0 or CC BY-SA n.0 only (BUILD_SPEC.md 4.8)`);
+    if (r.license && !want) fail(where, `license "${lic.name}" is not allowed: CC0 1.0, CC BY or CC BY-SA (1.0 to 4.0) only (BUILD_SPEC.md 4.8)`);
     else if (want && lic.url !== want) fail(where, `license url must be ${want}`);
     if (typeof r.credit === 'string' && lic.name && !r.credit.trim().endsWith(lic.name)) fail(where, `credit must end with the license name (${lic.name})`);
     if (/\b(ai[- ]generated|midjourney|dall-?e|stable diffusion|synthetic image)\b/i.test([r.changes, r.shows, r.title].join(' '))) fail(where, 'never an AI-made image (DECISIONS.md)');
@@ -115,7 +115,7 @@ function imageHTML(img) {
   const lic = img.license, who = img.credit.trim().slice(0, -lic.name.length).replace(/[\s,;·-]+$/, '');
   return `<span class="bimg"><img src="img/${escH(img.file)}" alt="${escH(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy" decoding="async">` +
     `<small class="bimg-credit">Image: ${escH(who)}${who ? ', ' : ''}<a href="${escH(lic.url)}" target="_blank" rel="noopener license">${escH(lic.name)}</a>` +
-    ` · <a href="../../about/#image-credits" target="_blank" rel="noopener">Credits</a></small></span>`;
+    ` &middot; <a href="../../about/#image-credits" target="_blank" rel="noopener">Credits</a></small></span>`;
 }
 
 // content/figures.js: the figures the published items and cases use, in key order

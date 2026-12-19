@@ -6,7 +6,7 @@ real one (IDG p. 20): a radiograph, a clinical photo or a photomicrograph. Diagr
 - **The file** is `hubs/boards/img/<id>.webp`; **its record** is `src/boards/images/<id>.json`. `node tools/build-boards.js`
   refuses a file without a record, a record without its file, and a file whose `sha256`, `width` or `height` changed
   without its record. The fields and why each is checked are at the top of `tools/boards/images.cjs`.
-- **Licenses:** CC0 1.0, CC BY n.0 or CC BY-SA n.0, with the canonical creativecommons.org URL. Nothing non-commercial,
+- **Licenses:** CC0 1.0, CC BY or CC BY-SA (versions 1.0 to 4.0, 2.5 included), with the canonical creativecommons.org URL. Nothing non-commercial,
   no-derivatives, "free to read", publisher-only or unlicensed. Read the license on the source itself (for a PMC article,
   the `<license>` element of its JATS XML from E-utilities' `efetch.fcgi?db=pmc&id=<n>&rettype=xml`), never from a search
   result. **Never an AI-made radiograph or photo** (`docs/boards/DECISIONS.md`).

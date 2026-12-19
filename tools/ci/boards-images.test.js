@@ -49,6 +49,8 @@ const problems = (name, recs, extra) => { const o = setup(name, recs); if (extra
 check('a good record passes', () => assert.deepStrictEqual(problems('ok', [good()]), []));
 check('licenses: CC BY, CC BY-SA, CC0 only, with their deeds', () => {
   assert.strictEqual(img.licenseUrl('CC BY-SA 3.0'), 'https://creativecommons.org/licenses/by-sa/3.0/');
+  assert.strictEqual(img.licenseUrl('CC BY 2.5'), 'https://creativecommons.org/licenses/by/2.5/');
+  assert.strictEqual(img.licenseUrl('CC BY 5.0'), null);
   assert.strictEqual(img.licenseUrl('CC0 1.0'), 'https://creativecommons.org/publicdomain/zero/1.0/');
   for (const n of ['CC BY-NC 4.0', 'CC BY-ND 4.0', 'CC BY-NC-SA 4.0', 'Public domain', 'All rights reserved']) assert.strictEqual(img.licenseUrl(n), null, n);
   assert.match(problems('nc', [good({ license: { name: 'CC BY-NC 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/' }, credit: 'Doe J, CC BY-NC 4.0' })]).join('\n'), /not allowed/);

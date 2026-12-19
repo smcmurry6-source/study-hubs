@@ -66,6 +66,18 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
+**The image record is built** (T-22, 2026-12-19; `tasks/T-22.md`): opath and rad can start their part A.
+- How to add an image: `src/boards/images/README.md`. Five starter images, all CC BY from PMC case reports, licenses
+  read in each article's XML and rechecked (`node tools/boards/check-image-licenses.mjs`): `img-opath-0001` (leukoplakia,
+  ventral tongue), `0002` (reticular lichen planus, small: 374 px), `0003` (lower-lip mucocele), `0004` (multilocular
+  radiolucency, right mandible: the article's basal cell ameloblastoma, so a question says "ameloblastoma"), `img-rad-0001`
+  (periapical radiolucency, small and soft: 224 px). What each shows is in its record's `shows`, never published.
+- **Open:** a bitewing with obvious interproximal caries (the starter candidate was too small and faint; CC BY ones
+  are scarce, many carry AI boxes); sharper replacements for 0002 and rad-0001 when part A finds them. Images inside
+  the notes aren't built (items and cases only). T-15 writes the About page's `#image-credits` list from the records.
+- Part A plans which images each item reads (an `img` per blueprint row) and adds them the same way: crop, no labels or
+  tooth numbers, R/L markers kept, an alt text without the diagnosis (the build fails an alt or credit naming the key).
+
 **Gpath Part A complete** (U4, 2026-12-19). [Review](verify/gpath-notes/review.md).
 - Part B starts at `b-gpath-0101`. Write the cheek wound, anticoagulation and oral tumor cases first
   (4/3/4), then one standalone per concept. Concept refs cover both siblings. Aim for levels 3/23/10
@@ -305,8 +317,8 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Part A done** (2026-12-19). Part B is next. Opath and rad wait for the
-   image record (`BUILD_SPEC.md` 4.8); then medcx, pharm and perio grow to 84.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Part A done** (2026-12-19). Part B is next. **The image record is built** (T-22, 2026-12-19), so opath
+   and rad are next (part A each); then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.
