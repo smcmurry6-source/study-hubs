@@ -1,0 +1,340 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 9,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0115",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B combines the most frequent first term (increased blood flow in B and C) with the most frequent second term (nerve sensitization in A and B). D reverses both terms and leaves B as the only choice supported by this pattern.",
+          "suggestion": "Replace D with “Greater vascular permeability and greater vascular permeability” phrased as “Greater vascular permeability for both findings.” Use the same two-by-two layout for all options, ideally with separate redness and pain columns. Explain why leakage best accounts for swelling."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C combines the only first-position mechanism repeated across choices (B and C) and the only second-position mechanism repeated across choices (C and D). A simply reverses C. The option pattern favors C without clinical reasoning.",
+          "suggestion": "Replace A with “Greater vascular permeability and increased tissue pressure” and use increased tissue pressure as the second mechanism in B. This balances both columns. Explain why pressure from edema is a less direct explanation of pain with light touch than nerve sensitization."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The explanation for A treats a prosthetic mandibular bridge as a possible clue to a bone malignancy. The location of the prosthesis has no diagnostic bearing on the tissue of origin.",
+          "suggestion": "Explain directly that a primary bone sarcoma originates in bone, whereas this malignancy arises in the surface lining."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D is the best interpretation, but the box does not say how extensively the tumor resembles normal epithelium. Focal keratinization and bridges can also occur in moderately differentiated tumors.",
+          "suggestion": "Ask which interpretation the findings “most strongly favor,” as the explanation already does, or describe close resemblance and abundant keratin throughout most of the sampled tumor."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A is the best interpretation, but keratin and bridges can persist in moderately differentiated tumors. The explanation appropriately says the features favor a grade, while A states it categorically.",
+          "suggestion": "Ask which interpretation the findings most strongly support, or specify that most tumor cells closely resemble mature squamous cells."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem already identifies the node as regional. Choosing D requires a direct match to the definition of N, with little evidence of level 3 reasoning.",
+          "suggestion": "Use cognitive level 2, or add separate primary and distant findings and ask students to classify all three."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Matching a deposit explicitly identified as a regional node to N in C requires one application of a definition. The level 3 and plan tags overstate the reasoning and treatment planning required.",
+          "suggestion": "Use cognitive level 2 and the diagnostic phase for this staging question."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0114",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A says “DNA damage distinguishes necrosis from apoptosis,” while the explanation specifically rejects inferring necrosis from the mere presence of DNA damage. The unqualified wording could include the pattern of DNA fragmentation, which can help differentiate the processes.",
+          "suggestion": "Write A as “The observed DNA damage establishes necrosis as the mode of death.” This tests the inference from the observations provided."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "GPJ-2 links free radicals separately to DNA injury and apoptosis. GPJ-3 and GPJ-4 compare inflammation. None directly establishes that the presence of DNA injury fails to discriminate the two modes of death, the decisive claim in A.",
+          "suggestion": "Add a pathology source documenting DNA damage in both modes of death, or make A directly contradict GPJ-2 by saying that oxidative stress rules out apoptosis."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "A makes a two-way distinction. Its rationale shows why DNA injury cannot establish necrosis, but does not establish that DNA injury can occur in necrosis as well. GPJ-2 links radicals to DNA injury and apoptosis. GPJ-3 covers inflammation after necrosis only.",
+          "suggestion": "Change A to “The observed DNA damage rules out apoptosis.” Explain that oxidative stress can injure DNA and trigger apoptosis. Alternatively, retain A and cite evidence of DNA injury in both forms of cell death."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The question tests an embolic route, with no medical clearance decision in the stem or options.",
+          "suggestion": "Use the diagnostic phase if clear denotes evaluation for procedural clearance."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0107",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "If answers are shown as students progress, R08 explicitly teaches that the higher INR means clotting takes longer. The box itself excludes A and B by giving a normal platelet count. That leaves C as the only delayed-formation answer, substantially reducing the intended reasoning.",
+          "suggestion": "Defer R08 feedback until the case is submitted or replace R09 with a question about which coagulation factor changes explain the trend."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The GHE-4 quotation calls factor II thrombin. Factor II is prothrombin and its activated form IIa is thrombin. The keyed answer and explanation are sound and do not need this erroneous source wording.",
+          "suggestion": "Omit GHE-4 from this item. GHE-2 supports the fibrin endpoint, and GHE-11 supports the warfarin mechanism."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "If feedback appears after each response, R08 explicitly teaches that the higher INR means slower clot formation. The normal platelet count already eliminates B and C, so that feedback strongly favors D over A.",
+          "suggestion": "Release explanations after the case set, or have R09 test which vitamin K-dependent factors warfarin affects."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The GHE-4 quotation calls factor II thrombin. Factor II is prothrombin and its activated form IIa is thrombin. The summarized claim and D are sound, but the quoted wording could mislead readers.",
+          "suggestion": "Omit GHE-4 here since GHE-2 supports fibrin clot formation, or replace the problematic quotation with a source distinguishing II from IIa."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue 'where it began' could be read as the organ of origin. The distinction between C and B turns on the tissue of origin within the colon.",
+          "suggestion": "Use 'Identify the tissue of origin before looking at what the tumor invaded.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The history of wearing reading glasses has no bearing on the competing interpretations of the chin wound.",
+          "suggestion": "Omit the reading glasses. The surface findings already provide a plausible reason to consider A or C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The finding 'normal plasmin activity' directly negates C, 'Excessive plasmin activity.' Students can discard C without knowing what plasmin does, although they still need to identify the stabilizing factor.",
+          "suggestion": "Describe normal fibrin breakdown in the clot study and keep C. This tests whether students link plasmin to fibrinolysis."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The finding 'normal plasmin activity' directly negates B, 'Excessive plasmin activity.' Students can discard B without understanding fibrinolysis, although they still need to distinguish C from A and D.",
+          "suggestion": "Keep the finding and change B to 'Excessive plasminogen activation.' Explain that this would be expected to increase plasmin activity and fibrin breakdown (GHE-5)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D omits 'functional' from 'Reduced synthesis of vitamin K-dependent factors.' The explanation and GHE-11 correctly qualify the warfarin effect, since undercarboxylated proteins can still be synthesized.",
+          "suggestion": "Word D as 'Reduced production of functional vitamin K-dependent factors.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0125",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A is correct for continuous unfractionated heparin, but the explanation leaves assay calibration implicit. Anti-Xa assays can also be calibrated for other anticoagulants.",
+          "suggestion": "Specify an anti-Xa assay calibrated for unfractionated heparin in the explanation. Keep the option concise."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
