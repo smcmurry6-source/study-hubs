@@ -416,13 +416,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   and 3 unverified (`EN-37`, a duplicate of `EN-8`, `EN-89` and `MG-3`), with a re-check of every rewrite
   (`docs/boards/verify/facts-r2/README.md` on the branch). The AAE's 2019 Executive Summary became a source of its own,
   `aae-treatment-standards-summary-2019`. What is still missing is the next line.
-- [ ] **Boards: the content will outgrow the build's size limit** (2026-12-09): `tools/build-boards.js` fails when
-  `hubs/boards/content/*.json` passes `SIZE_LIMIT` (3.5 MB raw, in `src/boards/config.js` on `claude/boards-hub`), a limit set
-  for the old single-file page (`BUILD_SPEC.md` 2.2 projected 2 to 3 MB at 1,200 items). At 175 items the content is 651 KB
-  (1.8 KB a question; about 88 KB of notes a unit), which projects to about 4.3 MB at 1,200, so the build would fail at about
-  unit 14. Gzipped it is about a quarter of that (questions 81 KB, notes 73 KB today). Decide before then: a limit on the
-  gzipped size, or questions split by unit (the engine loads `questions.json` whole). Sam's call if it changes what a phone
-  downloads.
+- [x] **Boards content size** (2026-12-18, Microbiology Part B). The build checks a combined 1.5 MB gzip budget ([decision](../decisions.md)).
 - [ ] **Boards: 2 fact records still need their sources** (2026-12-08, from #627): `EN-89` cites `endo-outcomes-cos-2025`
   (an aae.org page: save it as a PDF), `MG-3` cites `aap-mucogingival-2018` (Wiley). Optional: the AAE's full 2019
   Treatment Standards (`aae-retreatment-2019`) would let `EN-86` to `EN-88` lose `partial`. Sam saves them to the Drive

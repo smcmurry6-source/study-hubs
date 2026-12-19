@@ -1,0 +1,19 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The history gives away the direction of the answer with 'Recurrent bacterial infections.' Only A suggests impaired antibacterial defense. B and D suggest increased cell availability, and C suggests compensation. Students can favor A from the infection history without interpreting the differential.",
+        "suggestion": "Remove the recurrent infection history and retain the blast predominance and low absolute neutrophil count so students have to infer the effect on bacterial killing."
+      }
+    ]
+  }
+]

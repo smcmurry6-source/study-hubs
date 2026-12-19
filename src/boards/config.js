@@ -40,6 +40,6 @@ module.exports = {
   MOCK: { standaloneSec: 63, caseSec: 95 },
 
   // Size limits: the build fails over these.
-  SIZE_LIMIT: 3.5 * 1000 * 1000,                   // hubs/boards/content/*.json together, raw bytes
+  CONTENT_GZIP_LIMIT: 1_500_000,               // sum of separately gzipped files in content/
   GAME_GZIP_LIMIT: { 'chairside': 110 * 1000 }, // gzipped bytes per game bundle
 };

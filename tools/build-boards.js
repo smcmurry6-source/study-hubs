@@ -295,8 +295,13 @@ async function layOut(r) {
   for (const [name, text] of Object.entries(out)) r.outputs.set(path.join(r.contentDir, name), text);
   const map = m => { const k = Object.keys(m).sort(); return k.length ? '{\n' + k.map(x => '  ' + JSON.stringify(x) + ': ' + JSON.stringify(m[x])).join(',\n') + '\n }' : '{}'; };
   r.outputs.set(path.join(r.contentDir, 'facts.json'), `{\n "facts": ${map(r.facts.facts)},\n "sources": ${map(r.facts.sources)}\n}\n`);
-  const bytes = [...r.outputs].filter(([p]) => p.startsWith(r.contentDir)).reduce((n, [, t]) => n + Buffer.byteLength(t), 0);
-  if (bytes > r.config.SIZE_LIMIT) r.problems.push(`${rel(r.contentDir)}: ${kb(bytes)}, over the ${kb(r.config.SIZE_LIMIT)} limit`);
+  // Each file is a separate response. The game bundle has its own budget.
+  r.contentGzipBytes = 0;
+  for (const [file, text] of r.outputs) {
+    if (path.dirname(file) === r.contentDir) r.contentGzipBytes += zlib.gzipSync(text, { level: 9 }).length;
+  }
+  const limit = r.config.CONTENT_GZIP_LIMIT;
+  if (r.contentGzipBytes > limit) r.problems.push(`${rel(r.contentDir)}: ${r.contentGzipBytes} gzipped bytes, over the ${limit} byte limit`);
   r.sizes = [...r.outputs].map(([p, t]) => [path.basename(p), Buffer.byteLength(t)]);
 }
 
@@ -434,6 +439,7 @@ async function main() {
   console.log(`\nboards: ${r.units.length} units, ${r.pub.items.length} items and ${r.pub.cases.length} cases published${opt.drafts ? ' (DRAFTS INCLUDED)' : ''}\n${unitsLine}`);
   if (opt.report) console.log('\nReport\n' + report(r));
   if (r.sizes) console.log('\nSize: ' + r.sizes.map(([k, n]) => `${k} ${kb(n)}`).join(', '));
+  if (r.sizes) console.log(`Content gzip: ${r.contentGzipBytes} of ${r.config.CONTENT_GZIP_LIMIT} bytes`);
   console.log(`lint: ${r.lintErrors.length} errors, ${r.lintWarns.length} warnings; build: ${r.problems.length} errors, ${r.notices.length} warnings`);
 
   if (r.lintErrors.length || r.problems.length) { console.error('\n✗ build failed: fix the errors above (nothing was written)'); return 1; }

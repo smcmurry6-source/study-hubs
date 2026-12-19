@@ -3,6 +3,24 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-18 · T-21 Part B, microbiology and immunology.** U3 has 60 checked questions in ten sections.
+The five cases have 3, 4, 4, 3 and 4 questions. Seven of the 42 standalone questions use NOT.
+Levels 1/2/3 total 5/36/19. Each answer position occurs 15 times.
+
+[Round 1](verify/micro-r1/summary.json) passed 44 of 60. Eight high-risk questions received two readings.
+Two fresh readers checked each revised batch, including full cases. [Round 2](verify/micro-r2/summary.json)
+passed 17 of 24 and [round 3](verify/micro-r3/summary.json) passed 9 of 12. Retired 0102, 0123 and 0124.
+The new 0161 asks which part of sucrose contributes to dextran without implying a free glucose intermediate.
+0162 asks where attachment occurs and 0163 contrasts fermentation with plaque retention.
+[Round 4](verify/micro-r4/summary.json) covered all three replacements, edits to 0103 and 0119 and case context.
+[Round 5](verify/micro-r5/summary.json) checked the revised distractors for 0103, the site comparison in 0119 and the full first case.
+[Round 6](verify/micro-r6/summary.json) reviewed the first case after 0103 narrowed its question to the main source of the coating.
+The records could not quantify the relative contributions. Retired 0103. [Round 7](verify/micro-r7/summary.json) checked 0164 on the sequence of plaque formation and its full case.
+The reviewers found more than one possible sequence. [Round 8](verify/micro-r8/summary.json) revisited 0164 with an emphasis on the initial coating. Both readers passed all three questions.
+
+The draft crossed the old raw size limit. Sam approved a combined 1.5 MB gzip budget for content.
+The build measures each file separately and keeps the game budget independent. See [decisions](DECISIONS.md).
+
 **2026-12-18 · T-21 Part A, microbiology and immunology.** U3 is upcoming. Ten sections cover the full outline
 in Core and Deep dive (2,924 and 5,175 words including tables and footers). The 109 records have 427 exact
 citations from 31 OpenStax sections. One fresh reader checked the high-risk facts and two reviewed the notes.

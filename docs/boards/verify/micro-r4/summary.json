@@ -1,0 +1,139 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0119",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, B and D all assert a directional difference in an unreported measurement. C alone makes a general inference from the one reported observation. A student can pick C by rejecting every 'more' or 'higher' comparison without knowing oral ecology.",
+          "suggestion": "Give site-specific species data and use four parallel interpretations of those data. For example, show reversed proportions of the same two species across sites and ask whether the pattern supports site-specific enrichment, uniform mixing, complete separation of species or dominance of one species at both sites."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, B and C each assert a directional difference ('more' or 'higher') for an unreported measurement. D alone makes a nondirectional inference from a nondirectional comparison. A student can pick D from the form of the options without knowing oral ecology.",
+          "suggestion": "Use parallel explanations of the observed difference. For example, contrast local selection by surface type with uniform mixing by saliva, random variation in collection and differences in total bacterial load. Specify reproducible site-specific proportions across repeated standardized samples to distinguish local selection from sampling variation."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C refers to crevicular antibody levels on cheek mucosa. OBF-4 locates the gingival crevice between the gingiva and tooth, so the proposed measurement is unclear even apart from the absence of antibody data.",
+          "suggestion": "If retaining an antibody comparison, refer to salivary antibody concentrations at the two sampled surfaces."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0162",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B is best for attachment to enamel, but 'involved in colonization' is broader than direct adhesion. Soluble salivary agglutinin can also aggregate cells, which may bring A to mind.",
+          "suggestion": "Ask where to draw the P1–agglutinin bond during direct attachment of S. mutans to the tooth surface."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A is best for enamel adhesion, but soluble salivary agglutinin can also mediate bacterial aggregation, making D tempting for a biologically valid interaction. 'Involved in colonization' is broader than the direct attachment shown in OMI-1.",
+          "suggestion": "Ask where to draw the P1–agglutinin bond that directly attaches a bacterium to the enamel surface."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Selecting C requires direct recall of the sugar incorporated into dextran. The case adds no reasoning step to justify cognitive level 2.",
+          "suggestion": "Use cognitive level 1 for the current stem."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation for A assumes the student would pair mannose with glucose. A names one sugar and implies no particular partner.",
+          "suggestion": "Say that mannose is absent from sucrose, which contains glucose and fructose."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0103",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only coating candidate independent of bacteria. B explicitly requires attached bacteria, C is on the cells themselves, and D consists of cells. The request for a coating that enables attachment makes A easy to identify by elimination.",
+          "suggestion": "Replace at least one bacterial distractor with a plausible nonbacterial deposit, such as precipitated calcium phosphate salts. Explain why mineral precipitation differs from initial pellicle formation and support that distinction with a citation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
