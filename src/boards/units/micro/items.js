@@ -5,7 +5,7 @@ const R2 = { on: '2026-12-18', by: 'verify', round: 2 };
 const R3 = { on: '2026-12-18', by: 'verify', round: 3 };
 const R4 = { on: '2026-12-18', by: 'verify', round: 4 };
 const R5 = { on: '2026-12-19', by: 'verify', round: 5 };
-const R6 = { on: '2026-12-19', by: 'verify', round: 6 };
+const R7 = { on: '2026-12-19', by: 'verify', round: 7 };
 
 const items = [
   { ...BASE,
@@ -26,7 +26,7 @@ const items = [
     concept: "hidden-decay",
     sec: "micro-pathogens",
     hy: "Surface size can underestimate internal destruction.",
-    checked: R6 },
+    checked: R7 },
 
   { ...BASE,
     id: "b-micro-0161",
@@ -46,19 +46,19 @@ const items = [
     concept: "sugar-fates",
     sec: "micro-pathogens",
     hy: "Separate the building material for plaque from the acid that attacks enamel.",
-    checked: R6 },
+    checked: R7 },
 
   { ...BASE,
-    id: "b-micro-0103",
+    id: "b-micro-0164",
     case: "c-micro-0001",
     phase: "dx",
-    stem: "After plaque removal, which materials form most of the initial coating on the occlusal enamel of tooth 30?",
-    choices: ["Polysaccharides from plaque bacteria", "Proteins from gingival crevicular fluid", "Adhesins on bacterial cell surfaces", "Salivary proteins and carbohydrates"],
+    stem: "After tooth 30 is cleaned, which sequence best describes how new plaque forms on the enamel?",
+    choices: ["Reversible attachment → Salivary coating → Matrix secretion → Stable attachment", "Salivary coating → Matrix secretion → Reversible attachment → Stable attachment", "Salivary coating → Reversible attachment → Stable attachment → Matrix secretion", "Salivary coating → Reversible attachment → Matrix secretion → Stable attachment"],
     answer: 3,
-    ex: "Saliva coats clean enamel with proteins and carbohydrates that provide binding sites for bacteria. Proteins from gingival crevicular fluid may contribute to the coating, but saliva is its main source on the chewing surface.",
-    why: ["Bacteria secrete polysaccharides as they build the plaque matrix after initial attachment.", "Crevicular proteins may contribute to the coating. Salivary proteins and carbohydrates account for most of it.", "Adhesins on bacteria recognize binding sites in the coating already on the tooth.", "Correct. Salivary proteins and carbohydrates coat clean enamel before bacteria attach."],
-    cue: "Saliva coats the tooth first. Bacteria bind next.",
-    refs: ["OBF-4", "OBF-5", "OBF-6", "OBF-7", "OMI-1"],
+    ex: "Saliva coats the clean enamel, and bacteria attach loosely to that coating. As the bacteria secrete a matrix, their attachment becomes more stable. Placing stable attachment before matrix secretion overlooks how the matrix helps cells stay in place.",
+    why: ["Bacteria initially attach to a surface that saliva has already coated.", "Matrix secretion follows the reversible attachment of bacteria to the coating.", "Stable attachment develops as bacteria produce the matrix around them.", "Correct. Saliva coats the enamel first. Bacteria attach reversibly and then secrete a matrix that helps them remain attached."],
+    cue: "Saliva coats the tooth. Bacteria bind loosely, then build a matrix that holds them in place.",
+    refs: ["OBF-5", "OBF-6", "OBF-7"],
     cc: "CC22",
     fk: "FK7",
     cog: 2,
@@ -1226,7 +1226,7 @@ const cases = [
       hx: ["No regular medications", "Orthodontic treatment ended last year", "Sips a sucrose-sweetened drink between classes."],
       findings: ["Visible plaque on posterior teeth", "Small occlusal defect on tooth 30. A bitewing shows a larger radiolucency in the underlying dentin."] },
     stim: [],
-    items: ["b-micro-0101", "b-micro-0161", "b-micro-0103"],
+    items: ["b-micro-0101", "b-micro-0161", "b-micro-0164"],
     added: "2026-12-18",
     checked: null },
 
