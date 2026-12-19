@@ -3,6 +3,20 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-19 · T-21 Part B, general and systemic pathology.** All 36 checked, including 11 questions
+across three patient cases (4/3/4). Four negative standalones. Levels 1/2/3 total 3/24/9.
+[Round 1](verify/gpath-r1/summary.json) passed 26 of 36, including two reviews on each of 11 high-risk items.
+Two fresh readers reviewed each revision with its case. [Round 2](verify/gpath-r2/summary.json) passed 12 of 15.
+[Round 3](verify/gpath-r3/summary.json) included all three cases after cleaning up the patient boxes and passed
+10 of 13. Retired 0107 (assumed bleeding duration) and 0114 (the findings gave away the answer).
+[Round 4](verify/gpath-r4/summary.json) checked the replacements 0137 and 0138, the revised staging question
+0111 and their case context. Seven of eight passed. After balancing the staging choices,
+[round 5](verify/gpath-r5/summary.json) reviewed the four tumor questions again. Two passed. Retired 0111 to avoid implying a formal
+unknown M category. [Round 6](verify/gpath-r6/summary.json) reviewed the revised differentiation question
+and the new 0139 on confirmed deposits. Three passed. [Round 7](verify/gpath-r7/summary.json) checked the
+revised explanations and classification of 0139 as level 2 diagnosis. Both readers passed all four.
+See the [handoff](NEXT.md) for the GHE-4 source caveat.
+
 **2026-12-19 · T-22, the image record.** Real images now have a license record each (`src/boards/images/`, checked by
 `tools/boards/images.cjs` from the converter: CC0, CC BY or CC BY-SA only, the file's sha256 and size pinned, numbered
 ids, no key in a label, alt or credit), and the converter writes `content/figures.js` and `figures.css` when a published

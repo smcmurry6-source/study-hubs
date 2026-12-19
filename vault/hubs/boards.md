@@ -32,8 +32,8 @@ questions, including 18 in five cases. See the [review](../../docs/boards/verify
 and [handoff](../../docs/boards/NEXT.md) for the spot check. The [content budget](../decisions.md)
 is 1.5 MB across the individually gzipped content files.
 
-**General and systemic pathology** (T-21 Part A, 2026-12-19) is upcoming. Seven sections at both levels
-and 81 verified facts support a plan for 36 questions. See the [review](../../docs/boards/verify/gpath-notes/review.md)
+**General and systemic pathology** (T-21 Parts A and B, 2026-12-19) has seven sections, 81 verified
+facts and 36 checked questions. The three cases cover a cheek injury, warfarin and an oral tumor. See the [review](../../docs/boards/verify/gpath-notes/review.md)
 and [Part B handoff](../../docs/boards/NEXT.md).
 
 ## Before you work on it
