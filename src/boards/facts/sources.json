@@ -7366,5 +7366,194 @@
     "kind": "xml",
     "date": "2026-11-18",
     "citation": "Parker N et al. Microbiology. OpenStax. Section 26.2 (m58941), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "gp-gdc-enum": {
+    "title": "Genomic Data Commons Data Dictionary, enumerated values",
+    "org": "National Cancer Institute",
+    "url": "https://github.com/NCI-GDC/gdcdictionary/blob/88d66b0fe361aa638977850c180bd9130d705924/src/gdcdictionary/schemas/_terms_enum.yaml",
+    "fetch": "https://raw.githubusercontent.com/NCI-GDC/gdcdictionary/88d66b0fe361aa638977850c180bd9130d705924/src/gdcdictionary/schemas/_terms_enum.yaml",
+    "kind": "html",
+    "date": "2026-09-18",
+    "citation": "National Cancer Institute. Genomic Data Commons Data Dictionary, enumerated values. _terms_enum.yaml, revision 88d66b0f."
+  },
+  "gp-gdc-terms": {
+    "title": "Genomic Data Commons Data Dictionary, terms",
+    "org": "National Cancer Institute",
+    "url": "https://github.com/NCI-GDC/gdcdictionary/blob/88d66b0fe361aa638977850c180bd9130d705924/src/gdcdictionary/schemas/_terms.yaml",
+    "fetch": "https://raw.githubusercontent.com/NCI-GDC/gdcdictionary/88d66b0fe361aa638977850c180bd9130d705924/src/gdcdictionary/schemas/_terms.yaml",
+    "kind": "html",
+    "date": "2026-09-18",
+    "citation": "National Cancer Institute. Genomic Data Commons Data Dictionary, terms. _terms.yaml, revision 88d66b0f."
+  },
+  "gp-m00040": {
+    "title": "Nutrition for Nurses, Assess and Analyze the Impact of Nutrition on the Hematological System",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00040/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00040/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Nutrition for Nurses, Assess and Analyze the Impact of Nutrition on the Hematological System. m00040, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m00063": {
+    "title": "Nutrition for Nurses, The Impact of Nutrition on Pulmonary Wellness Across the Lifespan",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00063/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00063/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Nutrition for Nurses, The Impact of Nutrition on Pulmonary Wellness Across the Lifespan. m00063, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m00076": {
+    "title": "Nutrition for Nurses, Assess and Analyze the Impact of Nutrition on the Gastrointestinal System",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00076/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00076/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Nutrition for Nurses, Assess and Analyze the Impact of Nutrition on the Gastrointestinal System. m00076, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m00173": {
+    "title": "Population Health for Nurses, Environmental Exposure and Health Outcomes",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00173/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00173/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Population Health for Nurses, Environmental Exposure and Health Outcomes. m00173, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m00239": {
+    "title": "Pharmacology for Nurses, Vitamins, Minerals, and Complementary and Alternative Therapies",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00239/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00239/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Pharmacology for Nurses, Vitamins, Minerals, and Complementary and Alternative Therapies. m00239, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m00243": {
+    "title": "Pharmacology for Nurses, Introduction to the Inflammatory Response and Anti-inflammatory Drugs",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00243/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00243/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Pharmacology for Nurses, Introduction to the Inflammatory Response and Anti-inflammatory Drugs. m00243, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m00250": {
+    "title": "Pharmacology for Nurses, Introduction to Cancer and Phases of Cancer Therapy",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00250/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00250/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Pharmacology for Nurses, Introduction to Cancer and Phases of Cancer Therapy. m00250, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m00251": {
+    "title": "Pharmacology for Nurses, Chemotherapeutic Drugs",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00251/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00251/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Pharmacology for Nurses, Chemotherapeutic Drugs. m00251, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m00294": {
+    "title": "Pharmacology for Nurses, Introduction to Clotting and Coagulation",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00294/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00294/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Pharmacology for Nurses, Introduction to Clotting and Coagulation. m00294, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m00315": {
+    "title": "Pharmacology for Nurses, Anticoagulants",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00315/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00315/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Pharmacology for Nurses, Anticoagulants. m00315, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m00316": {
+    "title": "Pharmacology for Nurses, Antiplatelets",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00316/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00316/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Pharmacology for Nurses, Antiplatelets. m00316, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m00388": {
+    "title": "Pharmacology for Nurses, Introduction to Cardiac Emergencies and Shock",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00388/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00388/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Pharmacology for Nurses, Introduction to Cardiac Emergencies and Shock. m00388, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m00413": {
+    "title": "Pharmacology for Nurses, Introduction to Diabetes",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00413/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-nursing-external-bundle/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00413/index.cnxml",
+    "kind": "xml",
+    "date": "2026-05-05",
+    "citation": "OpenStax, Rice University. Pharmacology for Nurses, Introduction to Diabetes. m00413, revision 128c6c3e (CC BY-NC-SA 4.0)."
+  },
+  "gp-m46058": {
+    "title": "Anatomy and Physiology 2e, Tissue Injury and Aging",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46058/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46058/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "OpenStax, Rice University. Anatomy and Physiology 2e, Tissue Injury and Aging. m46058, revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "gp-m46066": {
+    "title": "Anatomy and Physiology 2e, Diseases, Disorders, and Injuries of the Integumentary System",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46066/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46066/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "OpenStax, Rice University. Anatomy and Physiology 2e, Diseases, Disorders, and Injuries of the Integumentary System. m46066, revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "gp-m46319": {
+    "title": "Anatomy and Physiology 2e, Embryonic Development",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46319/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46319/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "OpenStax, Rice University. Anatomy and Physiology 2e, Embryonic Development. m46319, revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "gp-m46411": {
+    "title": "Anatomy and Physiology 2e, Body Fluids and Fluid Compartments",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46411/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46411/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "OpenStax, Rice University. Anatomy and Physiology 2e, Body Fluids and Fluid Compartments. m46411, revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "gp-m46571": {
+    "title": "Anatomy and Physiology 2e, Barrier Defenses and the Innate Immune Response",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46571/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46571/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "OpenStax, Rice University. Anatomy and Physiology 2e, Barrier Defenses and the Innate Immune Response. m46571, revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "gp-m46705": {
+    "title": "Anatomy and Physiology 2e, Hemostasis",
+    "org": "OpenStax, Rice University",
+    "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46705/index.cnxml",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-anatomy-physiology/f273762340768a5f50e833c876e40b5a9c565da1/modules/m46705/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "OpenStax, Rice University. Anatomy and Physiology 2e, Hemostasis. m46705, revision f2737623 (CC BY-NC-SA 4.0)."
   }
 }

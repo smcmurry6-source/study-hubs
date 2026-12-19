@@ -32,6 +32,9 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-19 (Boards branch only, general and systemic pathology)** — Added U4 as upcoming with Core
+  and Deep dive notes for seven sections and a plan for 36 questions. [Boards](vault/hubs/boards.md).
+
 - **2026-12-18 (Boards branch only, microbiology and immunology)** — Added U3 as upcoming with two levels
   of notes and a plan for 60 questions. The public site is unchanged. [Boards](vault/hubs/boards.md).
 - **2026-12-18 (Boards branch only, physiology)** — Added 36 checked questions with explanations,
