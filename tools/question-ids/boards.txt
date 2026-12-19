@@ -923,3 +923,5 @@ b-micro-0157
 b-micro-0158
 b-micro-0159
 b-micro-0160
+b-gpath-0107 retired
+b-gpath-0114 retired

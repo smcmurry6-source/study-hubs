@@ -1,0 +1,266 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 7,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0107",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem assumes prolonged bleeding. The patient reports bleeding on brushing over a week, which describes recurrence but gives no duration for any episode. Localized gingival inflammation could account for bleeding on brushing even if each episode stops promptly. D is the best mechanism for a possible drug contribution.",
+          "suggestion": "Ask “Given the platelet count, which effect of his medication could contribute to the bleeding he reports?” This keeps D and avoids implying that delayed hemostasis has been observed."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem introduces prolonged bleeding. The patient reports bleeding with brushing for a week, which describes recurrent episodes but gives no duration for any episode. C explains a potential delay in hemostasis, while localized inflammation could account for repeated bleeding with brushing.",
+          "suggestion": "Ask “Which medication effect could prolong bleeding after brushing in this patient?” Alternatively, have the patient report that each episode takes longer than usual to stop."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A and D say “suggests,” while their explanations address whether the findings establish infection or stalled repair. C remains best supported.",
+          "suggestion": "Explain that periodontal disease concerns a separate site and that day-three pain without a trend gives little information about repair. Contrast those weak clues with the month of thirst and frequent urination supporting C."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B says periodontal disease suggests infection, while its explanation only says it does not establish infection. A finding can suggest a diagnosis without establishing it.",
+          "suggestion": "Explain that periodontal disease is a separate finding and the bite itself can explain the redness and swelling. Cite GPI-1 alongside GPS-9 for the trauma explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0114",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "D reverses the exact observation in the box. The only option about DNA says excess oxygen radicals protect it, while the box explicitly pairs increased oxygen radicals with DNA damage. Students can answer the NOT question by matching the words and reversing the effect.",
+          "suggestion": "Describe a culture with increased oxygen radicals and reduced cell viability. Omit the DNA result so students have to predict the effect on DNA, and revise the explanation and A and D rationales to discuss possible mechanisms rather than an observed DNA result."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box gives the sequence of excess oxygen radicals followed by DNA damage. B reverses that observation almost word for word, while A restates it. A student can pick B in the negative stem without knowing a mechanism of oxidative injury.",
+          "suggestion": "Report increased radical levels and reduced cell viability in the culture. Omit the DNA result so students have to evaluate the proposed effects. Update the explanation and A and B rationales to describe DNA damage as a possible outcome."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The C rationale brings a dental bridge into the differential for a primary bone sarcoma. The biopsy alone resolves the tissue of origin.",
+          "suggestion": "Explain that a primary bone sarcoma originates in bone, whereas this tumor arose in surface epithelium. Drop the bridge reference."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "NEO-4 supports the decisive boundary for A and C. The item omits the available source describing B and D as features of squamous differentiation, and NEO-7 concerns metastasis, which no option tests.",
+          "suggestion": "Replace NEO-7 with the case set's NEO-10 to support the discussion of bridges and keratin alongside NEO-4."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "NEO-4 supports B and D. The attached records leave the histologic significance of keratin and intercellular bridges in A and C implicit.",
+          "suggestion": "Add NEO-10 from the same case to support the distinction between features of squamous differentiation and evidence of invasion. NEO-7 on metastasis can be omitted."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B is the best interpretation, but its wording is more categorical than the explanation. Some keratin formation, bridges and resemblance to surface cells can also occur in moderately differentiated tumors. D's stated reason for an intermediate grade is incorrect.",
+          "suggestion": "Ask which interpretation the findings most strongly favor, or specify that most tumor cells closely resemble mature squamous cells and show abundant keratinization with minimal atypia."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C is the best interpretation, but the option states the grade more definitively than the explanation. Keratin and bridges can also occur in moderately differentiated tumors, and the box gives no extent of keratinization or degree of atypia.",
+          "suggestion": "Ask which interpretation the findings most strongly favor, or describe close resemblance to normal squamous epithelium throughout most tumor nests, abundant keratinization and mild nuclear pleomorphism."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0111",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "C correctly classifies this deposit, but the explanation says 'M requires evidence of distant spread.' That describes a positive M category. Clinical M also records the absence of clinical evidence of distant metastasis. This regional biopsy alone cannot establish either status.",
+          "suggestion": "Say that M records whether there is distant spread and that this regional node contributes only to N. Leave the patient's M status unspecified."
+        },
+        {
+          "check": "tags",
+          "severity": "medium",
+          "detail": "The stem already identifies the site as a regional node. Selecting C applies the definition of N in one step. No treatment plan or multistep clinical judgment is requested, despite the level 3 and plan tags.",
+          "suggestion": "Use cognitive level 2 and the diagnostic staging phase. Align the clinical content tag with diagnosis or staging."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "A is correct for this deposit. The explanation says 'M requires evidence of distant spread,' which conflates the M component with a positive M1 designation. Clinical M0 also belongs to the M component.",
+          "suggestion": "Say that M records whether distant metastasis is present and that this regional node supplies evidence for N alone. Leave the patient's M status unspecified."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem explicitly identifies a regional node and asks only for its TNM component. This is a direct application of a definition, with little support for cognitive level 3 or a planning phase.",
+          "suggestion": "Use cognitive level 2 and phase dx for this classification task."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
