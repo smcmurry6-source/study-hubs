@@ -1,0 +1,92 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "C is the only option that repeats a weekday in the dialysis schedule. A, B and D are each exactly one day after a session. The LEAST stem lets students pick the calendar outlier without knowing the scheduling advice.",
+        "suggestion": "Ask which appointment best fits the usual preference for elective care. Offer Monday before dialysis, Wednesday after dialysis, Saturday afternoon and Sunday afternoon. Saturday is the only day immediately after dialysis, and two choices fall on nondialysis days."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B is correct at 172/98. The B rationale uses the correct inclusive stage 2 thresholds, but the printed BP-1 table quote uses >140 or >90 and does not support the boundary values.",
+        "suggestion": "Retain the inclusive thresholds and cite the original 2017 ACC/AHA category table showing ≥140 or ≥90."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The memory cue for D changes oral mucosal perforation to mucosal manipulation. Merely moving or touching intact mucosa does not qualify and could lead to unnecessary antibiotics.",
+        "suggestion": "Use “gingival or periapical manipulation or oral mucosal perforation” and retain the listed exceptions."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "IE-4 lists A, B and C as exceptions in the claim, but its only quotation states the general rule. This leaves the apparent conflict between C and mucosal perforation unexplained in the source excerpts.",
+        "suggestion": "Include the AHA exception list in IE-4, particularly the line on routine anesthetic injections through noninfected tissue."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The C rationale and memory cue say prophylaxis may be considered only after joint surgery complications. PJ-2 says that for patients with such complications undergoing gingival manipulation or mucosal incision, consideration requires consultation. It does not establish complications as the only possible reason for individual assessment.",
+        "suggestion": "Keep B. State that four years since surgery is not an indication. For patients with prior joint surgery complications facing gingival manipulation or mucosal incision, discuss prophylaxis with the patient and orthopedic surgeon before considering it."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C and D both propose prophylaxis for this patient, and the amoxicillin regimen in D could implement the time-based recommendation in C.",
+        "suggestion": "Replace C with a distinct timing error, such as “Postpone routine cleaning until five years after joint replacement.”"
+      }
+    ]
+  }
+]

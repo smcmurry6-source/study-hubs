@@ -1,0 +1,146 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0165",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D says 'latest blood counts.' The latest available counts could still be the three-day-old results in the box. The explanation and CH-7 emphasize whether the results reflect his current status.",
+          "suggestion": "Change D to 'His current blood counts and clinical status' and mention confirming with oncology whether repeat testing is needed."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C says 'latest' even though the latest available counts in the box are already 3 days old during myelosuppression. The explanation rightly calls for current counts.",
+          "suggestion": "Use 'His current blood counts and clinical status' in C to avoid implying that the 3-day-old values suffice."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0188",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C matches the quoted instruction about ordering blood work. The explanation and D's feedback shift to the time of the blood draw, which can differ from the order time.",
+          "suggestion": "Keep the explanation and feedback focused on the guide's stated 24-hour timing for ordering blood work."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation calls C 'the tempting wrong answer' after already explaining the clinical distinction.",
+          "suggestion": "Say directly that alternating acetaminophen with ibuprofen still exposes the kidneys to an NSAID."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0189",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0114",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0115",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 seems high. The history explicitly pairs each drug with its indication, and R05 reinforces the link between clopidogrel and the stent. Choosing D over B requires only one additional inference.",
+          "suggestion": "Consider difficulty 2 for this item in the shared case."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box explicitly pairs apixaban with atrial fibrillation and clopidogrel with the stent. C and D repeat those exact indications, so a student can match the interrupted drug to D by wording alone without knowing the risk of antiplatelet withdrawal.",
+          "suggestion": "Keep the medical history but list the two medications separately from their indications. Remove the repeated indications from the options, for example C 'Cardioembolic ischemic stroke' and D 'Acute myocardial infarction'. Retain the stent thrombosis mechanism in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0164",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The AC-5 claim identifies tranexamic acid as an antifibrinolytic, which supports D. The printed quotation ends at 'antifibrinolytics' before naming the drug, so the drug-class link cannot be checked in the excerpt.",
+          "suggestion": "Include a quotation explicitly identifying tranexamic acid as an antifibrinolytic or describing its effect on fibrinolysis."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

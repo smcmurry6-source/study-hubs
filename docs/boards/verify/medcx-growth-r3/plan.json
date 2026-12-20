@@ -1,0 +1,47 @@
+{
+  "kind": "unit",
+  "unit": "medcx",
+  "itemsFile": "docs/boards/verify/medcx-growth.cjs",
+  "highRisk": [
+    "b-medcx-0113",
+    "b-medcx-0114",
+    "b-medcx-0115",
+    "b-medcx-0164",
+    "b-medcx-0165",
+    "b-medcx-0188",
+    "b-medcx-0119"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 7,
+      "targets": null
+    },
+    {
+      "name": "P01",
+      "pass": 2,
+      "batch": "batch-P01.md",
+      "key": "key-P01.json",
+      "prompt": "prompt-P01.md",
+      "verdicts": "verdicts-P01.json",
+      "items": 7,
+      "targets": [
+        "b-medcx-0165",
+        "b-medcx-0188",
+        "b-medcx-0119",
+        "b-medcx-0113",
+        "b-medcx-0114",
+        "b-medcx-0115",
+        "b-medcx-0164"
+      ]
+    }
+  ],
+  "passes": 2,
+  "batchSize": 12,
+  "prepared": "2026-12-20"
+}

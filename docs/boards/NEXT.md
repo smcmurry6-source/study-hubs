@@ -223,27 +223,10 @@ For the yearly source review, check the adult DC/TMD criteria (2014) and NHS tri
 - **The extra refs** the count check lists (19 lines, in the PR) are facts an item's explanation or why lines lean on
   beyond its blueprint row; add them to the blueprint rows or leave them.
 
-**For T-21 when medcx grows to 84 (part B),** from stage 4b:
-- **Write again, new ids, the twelve dropped concepts** (blueprint concept: the dropped item): ie-prophylaxis-high-risk-cardiac-history
-  (0103, case 1), ada-dental-bp-action (0102 case 1, 0110 case 3, 0132 standalone), local-hemostasis (0116, case 4),
-  seizure-first-aid (0129, case 8), history-conditions-and-current-function (0131), doac-dental-management (0141),
-  cirrhosis-hemostasis-and-labs (0148), antiresorptive-risk-and-drug-holiday (0152), pregnancy-dental-care-and-medications
-  (0155), cancer-treatment-blood-counts (0117, case 5). The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short by
-  exactly these. Each failed on a giveaway or a second defensible answer: the round tables in `verify/medcx-r2/` say how,
-  so a rewrite starts from the flag. The BP items: a key that isn't the one cautious option among three "Proceed" or
-  "Treat now" options. 0117: the archived NIDCR 75,000/mm³ line was flagged three times; key a platelet item on a
-  current source or on the consult, not on one number.
-- **Enrich three explanations** (correct as they are; round 3 asked for more): `b-medcx-0126`, say why epinephrine is
-  fine in stable sickle cell disease (SCD-5's conditions: the older advice to avoid vasoconstrictors isn't supported);
-  `b-medcx-0130`, tie the stroke signs to his sickle cell disease and say to tell EMS about the earlier episode;
-  `b-medcx-0118`, rewrite the stem around counts drawn 3 days ago ("today's blood draw" points to "within 24 hours").
-  Each edit is a changed item: one more fresh check.
-- **The blueprint:** the seven benchmark items' concepts aren't in medcx's blueprint (the count check's UNKNOWN-CONCEPT
-  lines); add them. Two overlap #91 items: `b-medcx-0113` with bench `0003`, and `0124` with bench `0009`. Keep one
-  angle each.
-- **The extra refs** the count check lists (0101 ASA-4, 0115 AC-5, 0120 RES-9, 0122 RES-8, 0126 SCD-4, 0128 SYN-3,
-  0140 AC-5) are facts the item's explanation or why lines lean on beyond its blueprint row; add them to the blueprint
-  rows or leave them.
+**Medcx Part B complete** (2026-12-20). All 84 checked, 42 in cases including the two shared with
+`c-perio-0010`. Keep the shared case in perio. For single-file review of medcx’s own cases use
+`--items docs/boards/verify/medcx-growth.cjs`. Retired 0113, 0115 and 0118. See the
+[review history](HISTORY.md) and use `node tools/boards/item-sheet.js medcx --sample 10` for Sam’s spot check.
 
 **Infect is complete at 36** (#641, 2026-12-11: every blueprint item checked, nothing dropped). If it grows, the
 blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond their blueprint row (the count check's
@@ -315,7 +298,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). Opath Part A is next, with T-22 images available, then medcx, pharm and perio grow to 84.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). Opath Part A is underway with Claude. Gemini is handling the remaining oms and anat work. Medcx is complete at 84. Pharm and perio still need expansion to 84 each, and opath Part B follows its Part A.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.

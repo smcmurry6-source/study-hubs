@@ -342,6 +342,16 @@
    "cites": [
     {
      "src": "ada-anticoag",
+     "loc": "Evidence: Direct-Acting Oral Anticoagulants",
+     "quote": "reduce the risk of stroke and systemic embolism in patients with NVAF. These are dabigatran (Pradaxa®), apixaban (Eliquis®)"
+    },
+    {
+     "src": "ada-anticoag",
+     "loc": "Conclusions",
+     "quote": "timing the dental intervention as late as possible after last dose of anticoagulant"
+    },
+    {
+     "src": "ada-anticoag",
      "loc": "Newer anticoagulants",
      "quote": "consideration may be given, in consultation with and on advice of the patient's physician, to postponing the timing of the daily dose"
     },
@@ -371,8 +381,13 @@
    "id": "AC-4",
    "status": "verified",
    "risk": "high",
-   "claim": "Antiplatelets (aspirin, clopidogrel, prasugrel, ticagrelor, ticlopidine), single or dual: do not stop for dental procedures; bleeding rates after minor oral surgery were clinically similar with dual, single or no antiplatelet therapy and were controlled locally. Patients with coronary stents on dual antiplatelet therapy: talk to the cardiologist before any change; premature stopping risks stent thrombosis, MI and death.",
+   "claim": "Antiplatelets (aspirin, clopidogrel, prasugrel, ticagrelor, ticlopidine), single or dual: do not stop for dental procedures; bleeding rates after minor oral surgery were clinically similar with dual, single or no antiplatelet therapy and were controlled locally. Patients with coronary stents taking antiplatelet medication: talk to the cardiologist before any change; premature stopping risks stent thrombosis, MI and death.",
    "cites": [
+    {
+     "src": "ada-anticoag",
+     "loc": "Antiplatelets",
+     "quote": "Given the importance of antiplatelet medications post-stent implantation in minimizing the risk of stent thrombosis, the medications should not be discontinued prematurely."
+    },
     {
      "src": "ada-anticoag",
      "loc": "Antiplatelets",
