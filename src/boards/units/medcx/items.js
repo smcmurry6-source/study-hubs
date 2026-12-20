@@ -27,7 +27,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-10-13',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 2 },
     id: 'b-medcx-0104',
     case: 'c-medcx-0001',
     phase: 'plan',
@@ -131,7 +131,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-10-13',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 2 },
     id: 'b-medcx-0111',
     case: 'c-medcx-0003',
     phase: 'clear',
@@ -165,7 +165,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-10-13',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 2 },
     id: 'b-medcx-0112',
     case: 'c-medcx-0003',
     phase: 'plan',
@@ -200,7 +200,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-10-13',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 2 },
     id: 'b-medcx-0114',
     case: 'c-medcx-0004',
     phase: 'plan',
@@ -225,40 +225,6 @@ const items = [
     fk: 'FK8',
     cog: 2,
     diff: 2,
-    concept: 'antiplatelet-and-coronary-stent',
-    sec: 'medcx-bleeding'
-  },
-
-  {
-    lec: 'medcx',
-    type: 'mcq',
-    ov: { inbde: 'DoD2018/CG2026' },
-    added: '2026-10-13',
-    checked: null,
-    id: 'b-medcx-0115',
-    case: 'c-medcx-0004',
-    phase: 'plan',
-    stem: 'She plans to stop clopidogrel until the socket heals while continuing apixaban. Which complication is most directly linked to that interruption?',
-    choices: [
-      'An ischemic stroke from her atrial fibrillation',
-      'Excessive bleeding from the extraction socket',
-      'Rebound hypertension during the visit',
-      'Stent thrombosis with a myocardial infarction'
-    ],
-    answer: 3,
-    ex: 'Her coronary stent was placed 5 months ago. Premature withdrawal of clopidogrel can allow a clot to form in the stent and cause a myocardial infarction. Atrial fibrillation makes stroke a plausible concern, but she plans to continue the apixaban she takes for that condition.',
-    why: [
-      'Her atrial fibrillation treatment would remain unchanged. The drug she would interrupt is the antiplatelet used after stenting.',
-      'Withholding clopidogrel does not itself increase socket bleeding. Manage bleeding locally with pressure or sutures.',
-      'Clopidogrel is an antiplatelet drug. Rebound hypertension is not an expected consequence of interrupting it.',
-      'Correct. Prematurely stopping clopidogrel can lead to coronary stent thrombosis and myocardial infarction.'
-    ],
-    cue: 'Match the interrupted drug to its indication. Clopidogrel helps prevent clotting inside the coronary stent.',
-    refs: [ 'AC-4', 'AC-5' ],
-    cc: 'CC8',
-    fk: 'FK8',
-    cog: 3,
-    diff: 3,
     concept: 'antiplatelet-and-coronary-stent',
     sec: 'medcx-bleeding'
   },
@@ -351,7 +317,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-10-13',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0124',
     case: 'c-medcx-0007',
     phase: 'plan',
@@ -400,7 +366,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-10-13',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0126',
     case: 'c-medcx-0008',
     phase: 'plan',
@@ -434,7 +400,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-10-13',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 2 },
     id: 'b-medcx-0127',
     case: 'c-medcx-0008',
     phase: 'tx',
@@ -479,7 +445,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-10-13',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 2 },
     id: 'b-medcx-0130',
     case: 'c-medcx-0008',
     phase: 'tx',
@@ -1269,7 +1235,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0161',
     case: 'c-medcx-0001',
     phase: 'plan',
@@ -1304,7 +1270,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0162',
     case: 'c-medcx-0001',
     phase: 'clear',
@@ -1339,7 +1305,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0163',
     case: 'c-medcx-0003',
     phase: 'plan',
@@ -1374,7 +1340,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0164',
     case: 'c-medcx-0004',
     phase: 'tx',
@@ -1408,7 +1374,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0165',
     case: 'c-medcx-0005',
     phase: 'plan',
@@ -1443,7 +1409,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0166',
     case: 'c-medcx-0008',
     phase: 'tx',
@@ -1499,7 +1465,7 @@ const items = [
     concept: 'hemodialysis-access-arm-protection',
     sec: 'medcx-kidney-liver-endocrine',
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 1 }
   },
 
   {
@@ -1533,7 +1499,7 @@ const items = [
     concept: 'ckd-platelet-function-and-bleeding',
     sec: 'medcx-kidney-liver-endocrine',
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 1 }
   },
 
   {
@@ -1563,7 +1529,7 @@ const items = [
     concept: 'hemodialysis-invasive-care-timing',
     sec: 'medcx-kidney-liver-endocrine',
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 2 }
   },
 
   {
@@ -1598,7 +1564,7 @@ const items = [
     concept: 'hemophilia-dental-procedure-planning',
     sec: 'medcx-bleeding',
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 1 }
   },
 
   {
@@ -1634,7 +1600,7 @@ const items = [
     concept: 'hemophilia-b-hemostatic-adjuncts',
     sec: 'medcx-bleeding',
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 1 }
   },
 
   {
@@ -1664,7 +1630,7 @@ const items = [
     concept: 'hemophilia-analgesic-selection',
     sec: 'medcx-bleeding',
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 1 }
   },
 
   {
@@ -1699,7 +1665,7 @@ const items = [
     concept: 'asthma-control-and-appointment',
     sec: 'medcx-asthma-copd',
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 2 }
   },
 
   {
@@ -1735,7 +1701,7 @@ const items = [
     concept: 'asthma-nsaid-cross-reactivity',
     sec: 'medcx-asthma-copd',
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 1 }
   },
 
   {
@@ -1770,7 +1736,7 @@ const items = [
     concept: 'inhaled-steroid-oral-candidiasis',
     sec: 'medcx-asthma-copd',
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 1 }
   },
 
   {
@@ -1805,7 +1771,7 @@ const items = [
     concept: 'asthma-emergency-transfer',
     sec: 'medcx-emergencies',
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 1 }
   },
 
   {
@@ -1813,7 +1779,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0177',
     phase: 'plan',
     pbox: {
@@ -1862,7 +1828,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0178',
     phase: 'plan',
     pbox: {
@@ -1907,7 +1873,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0179',
     phase: 'plan',
     pbox: {
@@ -1952,7 +1918,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0180',
     phase: 'plan',
     pbox: {
@@ -2000,7 +1966,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0181',
     phase: 'plan',
     pbox: {
@@ -2044,7 +2010,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 2 },
     id: 'b-medcx-0182',
     phase: 'plan',
     pbox: {
@@ -2088,7 +2054,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0183',
     phase: 'plan',
     pbox: {
@@ -2129,7 +2095,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 2 },
     id: 'b-medcx-0184',
     phase: 'plan',
     pbox: {
@@ -2173,7 +2139,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0185',
     phase: 'tx',
     pbox: {
@@ -2217,7 +2183,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 2 },
     id: 'b-medcx-0186',
     phase: 'plan',
     pbox: {
@@ -2264,7 +2230,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 1 },
     id: 'b-medcx-0187',
     phase: 'tx',
     pbox: {
@@ -2309,7 +2275,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 4 },
     id: 'b-medcx-0188',
     case: 'c-medcx-0005',
     phase: 'plan',
@@ -2340,7 +2306,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: null,
+    checked: { on: '2026-12-20', by: 'verify', round: 4 },
     id: 'b-medcx-0189',
     case: 'c-medcx-0004',
     phase: 'plan',
@@ -2364,6 +2330,40 @@ const items = [
     sec: 'medcx-bleeding',
     hy: 'For elevated bleeding risk, the physician may advise scheduling the extraction late in the dosing interval.',
     fixed: true
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: { on: '2026-12-20', by: 'verify', round: 5 },
+    id: 'b-medcx-0190',
+    case: 'c-medcx-0004',
+    phase: 'plan',
+    stem: 'She asks about pausing clopidogrel while continuing apixaban. Which ischemic event is the most direct concern if she does so?',
+    choices: [
+      'Cardioembolic ischemic stroke',
+      'Acute mesenteric ischemia',
+      'Acute lower limb ischemia',
+      'Acute myocardial infarction'
+    ],
+    answer: 3,
+    ex: 'Clopidogrel helps prevent platelet aggregation inside the coronary stent placed 5 months ago. Stopping it prematurely could allow a clot to obstruct blood flow to the heart muscle and cause an acute myocardial infarction. Apixaban would still provide anticoagulation to reduce her risk of cardioembolic stroke from atrial fibrillation, but it cannot replace the antiplatelet effect of clopidogrel.',
+    why: [
+      'Atrial fibrillation raises her risk of cardioembolic stroke, but she would continue taking apixaban for that risk.',
+      'Mesenteric ischemia would involve loss of blood flow to the bowel. Her recent vascular procedure involved a coronary artery.',
+      'An embolus from the heart could obstruct a leg artery, but she would continue anticoagulation. The interrupted therapy protects a vessel supplying the heart.',
+      'Correct. Premature interruption of clopidogrel can lead to thrombosis in the coronary stent and an acute myocardial infarction.'
+    ],
+    cue: 'Identify which vessel loses antiplatelet protection and which tissue it supplies.',
+    refs: [ 'AC-4', 'AC-3', 'AC-5' ],
+    cc: 'CC8',
+    fk: 'FK8',
+    cog: 2,
+    diff: 2,
+    concept: 'antiplatelet-and-coronary-stent',
+    sec: 'medcx-bleeding'
   }
 ];
 
@@ -2380,7 +2380,7 @@ const cases = [
         'Tooth 19 has extensive caries, is asymptomatic, and is planned for extraction',
         'No fever or facial swelling'] },
     stim: [], items: [ 'b-medcx-0101', 'b-medcx-0161', 'b-medcx-0162', 'b-medcx-0104' ],
-    beats: {}, added: ADDED, checked: null },
+    beats: {}, added: ADDED, checked: { on: '2026-12-20', by: 'verify', round: 2 } },
 
   { id: 'c-medcx-0002', units: ['medcx'],
     box: { patient: 'Male, 67 years old',
@@ -2406,7 +2406,7 @@ const cases = [
         'No oral pain or acute infection',
         'Patient reports comfortable walking and climbing one flight of stairs'] },
     stim: [], items: [ 'b-medcx-0109', 'b-medcx-0163', 'b-medcx-0111', 'b-medcx-0112' ],
-    beats: {}, added: ADDED, checked: null },
+    beats: {}, added: ADDED, checked: { on: '2026-12-20', by: 'verify', round: 2 } },
 
   { id: 'c-medcx-0004', units: ['medcx'],
     box: { patient: 'Female, 63 years old',
@@ -2418,8 +2418,8 @@ const cases = [
       findings: ['One simple extraction is planned',
         'Blood pressure 132/78 mm Hg',
         'No active oral bleeding or infection'] },
-    stim: [], items: [ 'b-medcx-0189', 'b-medcx-0114', 'b-medcx-0115', 'b-medcx-0164' ],
-    beats: {}, added: ADDED, checked: null },
+    stim: [], items: [ 'b-medcx-0189', 'b-medcx-0114', 'b-medcx-0190', 'b-medcx-0164' ],
+    beats: {}, added: ADDED, checked: { on: '2026-12-20', by: 'verify', round: 5 } },
 
   { id: 'c-medcx-0005', units: ['medcx'],
     box: { patient: 'Male, 59 years old',
@@ -2432,7 +2432,7 @@ const cases = [
         'Tooth 30 has a nonrestorable crown and periapical radiolucency',
         'Temperature 37.1°C'] },
     stim: [], items: [ 'b-medcx-0165', 'b-medcx-0188', 'b-medcx-0119' ],
-    beats: {}, added: ADDED, checked: null },
+    beats: {}, added: ADDED, checked: { on: '2026-12-20', by: 'verify', round: 4 } },
 
   { id: 'c-medcx-0006', units: ['medcx'],
     box: { patient: 'Female, 34 years old',
@@ -2457,7 +2457,7 @@ const cases = [
       findings: ['Blood pressure 116/72 mm Hg',
         'Broken restoration on tooth 12; no swelling or fever'] },
     stim: [], items: [ 'b-medcx-0124', 'b-medcx-0125' ],
-    beats: {}, added: ADDED, checked: null },
+    beats: {}, added: ADDED, checked: { on: '2026-12-20', by: 'verify', round: 1 } },
 
   { id: 'c-medcx-0008', units: ['medcx'],
     box: { patient: 'Male, 27 years old',
@@ -2469,7 +2469,7 @@ const cases = [
       findings: ['Tooth 19 has a fractured restoration; no acute infection',
         'A local-anesthetic injection is planned for the restoration'] },
     stim: [], items: [ 'b-medcx-0126', 'b-medcx-0127', 'b-medcx-0128', 'b-medcx-0166', 'b-medcx-0130' ],
-    beats: {}, added: ADDED, checked: null },
+    beats: {}, added: ADDED, checked: { on: '2026-12-20', by: 'verify', round: 2 } },
 
   {
     id: 'c-medcx-0009',
@@ -2489,7 +2489,7 @@ const cases = [
     items: [ 'b-medcx-0167', 'b-medcx-0168', 'b-medcx-0169' ],
     beats: {},
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 2 }
   },
 
   {
@@ -2509,7 +2509,7 @@ const cases = [
     items: [ 'b-medcx-0170', 'b-medcx-0171', 'b-medcx-0172' ],
     beats: {},
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 1 }
   },
 
   {
@@ -2529,7 +2529,7 @@ const cases = [
     items: [ 'b-medcx-0173', 'b-medcx-0174', 'b-medcx-0175', 'b-medcx-0176' ],
     beats: {},
     added: '2026-12-20',
-    checked: null
+    checked: { on: '2026-12-20', by: 'verify', round: 2 }
   }
 ];
 

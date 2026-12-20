@@ -256,4 +256,3 @@ D. By limiting fibrin breakdown
 - AC-5 [verified]: Local measures: pressure, Gelfoam or Surgicel, sutures, and antifibrinolytics such as tranexamic acid. The risks of stopping (thromboembolism, stroke, MI) generally outweigh prolonged bleeding.
   - Oral Anticoagulant and Antiplatelet Medications and Dental Procedures (Oral Health Topics) (Conclusions): "which can be controlled with local measures such as mechanical pressure, hemostatic agents (e.g., Gelfoam® or Surgicel®), suturing, and/or antifibrinolytics"
   - Oral Anticoagulant and Antiplatelet Medications and Dental Procedures (Oral Health Topics) (Background): "treatment regimens with these older anticoagulants/antiplatelet agents should not be altered before dental procedures"
-

@@ -405,4 +405,3 @@ D. Saturday at 2 p.m.
   - The Impact of Chronic Kidney Disease on Oral Health: A Narrative Review (3.7.1 Pre-Transplant Dental Evaluation): "Invasive dental procedures are commonly scheduled on non-dialysis days because of concerns regarding residual anticoagulant effects and bleeding risk associated with heparin administration during hemodialysis, although high-quality evidence supporting this practice remains limited"
   - Dental management of patients with renal diseases or undergoing renal transplant (3.14): "Dental care should be avoided on the day of treatment (prefer the day after the hemodialysis)."
   - Dental management of patients with renal diseases or undergoing renal transplant (3.8 Risk of bleeding): "hemodialysis patients should avoid any dental procedure on the first day, and the best way is to consult with the nephrologist before starting any procedure"
-

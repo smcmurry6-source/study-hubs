@@ -169,4 +169,3 @@ D. When signs of upper airway swelling appear
   - Expert Panel Report 3: Guidelines for the Diagnosis and Management of Asthma (Full Report 2007) (Section 5: Home management of asthma exacerbations): "Patients should seek medical help earlier if the exacerbation is severe; treatment does not give rapid, sustained improvement; or there is further deterioration."
   - Expert Panel Report 3: Guidelines for the Diagnosis and Management of Asthma (Full Report 2007) (Section 5: Office and ED management): "Therefore, most severe exacerbations of asthma require prompt transfer to an ED for more complete therapy"
   - Expert Panel Report 3: Guidelines for the Diagnosis and Management of Asthma (Full Report 2007) (Section 5: Prehospital management): "The Expert Panel recommends that emergency medical services (EMS) providers administer supplemental oxygen and SABA to patients who have signs or symptoms of an asthma exacerbation (Evidence A)."
-

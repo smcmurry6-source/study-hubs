@@ -51,9 +51,9 @@
     "issues": [
       {
         "check": "giveaway",
-        "severity": "medium",
-        "detail": "The box explicitly pairs apixaban with atrial fibrillation and clopidogrel with the stent. C and D repeat those exact indications, so a student can match the interrupted drug to D by wording. B is unrelated to either therapy, making this especially weak for difficulty 3.",
-        "suggestion": "Keep the medical history but list the two medications separately from their indications. Ask about the likely consequence without repeating the indication in each option, for example C 'Cardioembolic ischemic stroke' and D 'Acute myocardial infarction'. Retain the stent thrombosis mechanism in the explanation."
+        "severity": "high",
+        "detail": "The box explicitly pairs apixaban with atrial fibrillation and clopidogrel with the stent. C and D repeat those exact indications, so a student can match the interrupted drug to D by wording alone without knowing the risk of antiplatelet withdrawal.",
+        "suggestion": "Keep the medical history but list the two medications separately from their indications. Remove the repeated indications from the options, for example C 'Cardioembolic ischemic stroke' and D 'Acute myocardial infarction'. Retain the stent thrombosis mechanism in the explanation."
       }
     ]
   },

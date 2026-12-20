@@ -526,4 +526,3 @@ D. Interrupt edoxaban for 24–48 hours
   - Oral Anticoagulant and Antiplatelet Medications and Dental Procedures (Oral Health Topics) (Newer anticoagulants): "consideration may be given, in consultation with and on advice of the patient's physician, to postponing the timing of the daily dose"
   - Oral Anticoagulant and Antiplatelet Medications and Dental Procedures (Oral Health Topics) (Conclusions): "temporarily interrupting drug therapy for 24 to 48 hours"
   - Oral Anticoagulant and Antiplatelet Medications and Dental Procedures (Oral Health Topics) (Newer anticoagulants): "interventions not necessarily requiring discontinuation of the newer anticoagulants include extraction of 1 to 3 teeth"
-

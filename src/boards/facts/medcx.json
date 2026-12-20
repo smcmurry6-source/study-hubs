@@ -342,6 +342,11 @@
    "cites": [
     {
      "src": "ada-anticoag",
+     "loc": "Evidence: Direct-Acting Oral Anticoagulants",
+     "quote": "reduce the risk of stroke and systemic embolism in patients with NVAF. These are dabigatran (Pradaxa®), apixaban (Eliquis®)"
+    },
+    {
+     "src": "ada-anticoag",
      "loc": "Conclusions",
      "quote": "timing the dental intervention as late as possible after last dose of anticoagulant"
     },

@@ -1,7 +1,7 @@
 {
   "kind": "unit",
   "unit": "medcx",
-  "itemsFile": "/workspace/scratch/med/cases.cjs",
+  "itemsFile": "docs/boards/verify/medcx-growth.cjs",
   "highRisk": [
     "b-medcx-0113",
     "b-medcx-0114",

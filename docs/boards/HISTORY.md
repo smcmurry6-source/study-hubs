@@ -3,6 +3,21 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-20 · T-21 Part B, medically complex patients and emergencies.** From 57 to 84 checked
+questions. The 42 case questions include 40 in 11 medcx cases plus two in `c-perio-0010`. Levels
+7/52/25, ten negatives. Added hemodialysis, hemophilia B and asthma cases. Filled the twelve open
+slots from T-20 with 0161–0166 and 0177–0182. Replaced 0118, 0113 and 0115 with 0188–0190 after
+repeat findings about timing and answer clues. The blueprint includes all nine benchmark questions.
+Updated Deep dive guidance and two ADA source dates. All 98 excerpts across eleven ADA pages matched.
+
+Fresh reviews include case siblings. The [case review](verify/medcx-growth-r1/summary.json) passed
+22/32 and the [standalone review](verify/medcx-growth-s1/summary.json) passed 8/11. All 40 high-risk
+questions in those batches had two passes. Two independent readers checked each revision.
+[Round 2](verify/medcx-growth-r2/summary.json) passed 28/30, [round 3](verify/medcx-growth-r3/summary.json)
+4/7, [round 4](verify/medcx-growth-r4/summary.json) 6/7 and [round 5](verify/medcx-growth-r5/summary.json)
+4/4. The [single-file review input](verify/medcx-growth.cjs) leaves out only the two unchanged questions
+in perio’s case. Both are included in the unit and site builds.
+
 **2026-12-20 · T-21 Part B, oral radiology and imaging.** All 60 checked, 30 across seven cases.
 Levels 4/36/20, six negatives. Eleven high-risk questions got two initial reviews. Two fresh readers
 checked each revision, including the case boxes after punctuation cleanup. From round 4 the totals

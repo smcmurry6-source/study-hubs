@@ -467,4 +467,3 @@ D. Azithromycin
   - Antibiotic Prophylaxis Prior to Dental Procedures (Oral Health Topics) (Antibiotic regimens): "the AHA recommends cefazolin or ceftriaxone as alternatives"
 - IE-6 [verified]: Clindamycin is no longer recommended (oral or parenteral) for dental prophylaxis: it causes more frequent and severe reactions, including fatal C. difficile infection after a single dose; up to 15% of community-acquired C. difficile may trace to antibiotics prescribed for dental procedures.
   - Antibiotic Prophylaxis Prior to Dental Procedures (Oral Health Topics) (Additional Considerations): "no longer recommends use of clindamycin as an oral or parenteral alternative to amoxicillin or ampicillin in individuals with allergies to these drugs"
-

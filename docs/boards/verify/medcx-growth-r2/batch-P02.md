@@ -414,4 +414,3 @@ D. Ibuprofen alone, at the lowest effective dose for 3 days
   - Managing Chronic Kidney Disease (Be careful about the over-the-counter medicines you take): "especially in those with kidney disease, diabetes, and high blood pressure. Ibuprofen and naproxen are NSAIDs."
   - Ibuprofen tablets 400/600/800 mg, Ascend (Warnings, Advanced Renal Disease): "treatment with ibuprofen tablets is not recommended in these patients with advanced renal disease. If ibuprofen tablet therapy must be initiated, close monitoring of the patients renal function is advisable."
   - KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease (4.1, over-the-counter medicines): "judicious NSAID use, under careful supervision of a nephrologist, may be preferred to other pain medications such as opioids that have stronger associations with adverse events"
-

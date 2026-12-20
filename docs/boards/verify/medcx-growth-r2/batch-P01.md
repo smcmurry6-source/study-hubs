@@ -427,4 +427,3 @@ D. Azithromycin
   - Antibiotic Prophylaxis Prior to Dental Procedures (Oral Health Topics) (Additional Considerations): "no longer recommends use of clindamycin as an oral or parenteral alternative to amoxicillin or ampicillin in individuals with allergies to these drugs"
 - IE-7 [verified]: Do not use a cephalosporin in someone whose penicillin/ampicillin reaction was anaphylaxis, angioedema or urticaria.
   - Antibiotic Prophylaxis Prior to Dental Procedures (Oral Health Topics) (Antibiotic regimens): "cephalosporins should not be used in an individual with a history of anaphylaxis, angioedema, or urticaria with penicillin or ampicillin"
-
