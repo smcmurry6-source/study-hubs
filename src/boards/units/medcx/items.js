@@ -1771,6 +1771,507 @@ const items = [
     sec: 'medcx-emergencies',
     added: '2026-12-20',
     checked: null
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0177',
+    phase: 'plan',
+    pbox: {
+      patient: 'Male, 61 years old',
+      cc: '"My filling chipped." (1 week)',
+      hx: [
+        'COPD stable for 2 years',
+        'Well-controlled hypertension',
+        'Tiotropium daily and lisinopril daily',
+        'Smokes 5 cigarettes daily'
+      ],
+      findings: [
+        'Stops for breath after walking one block on level ground',
+        'Comfortable at rest',
+        'BMI 34 kg/m²',
+        'BP 128/76 mm Hg'
+      ]
+    },
+    stem: 'Which finding most strongly supports ASA III instead of ASA II when planning restorative care?',
+    choices: [
+      'Current smoking pattern',
+      'Limited walking tolerance',
+      'Treated blood pressure',
+      'Body mass index'
+    ],
+    answer: 1,
+    ex: 'Breathlessness limits even a short walk on level ground, consistent with substantial functional impairment from COPD. That supports ASA III. Current smoking increases health risks, but the ASA lists smoking alone under class II.',
+    why: [
+      'Current smoking by itself is an ASA II example, even with daily use.',
+      'Correct. Having to stop after one block shows how much his lung disease limits ordinary activity.',
+      'His hypertension is well controlled, consistent with ASA II when considered alone.',
+      'A BMI of 34 falls in the ASA II obesity range. The ASA III example starts at 40.'
+    ],
+    cue: 'Ask how far the patient can walk before symptoms interrupt the activity.',
+    refs: [ 'ASA-2', 'ASA-3' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 2,
+    diff: 2,
+    concept: 'history-conditions-and-current-function',
+    sec: 'medcx-history-asa'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0178',
+    phase: 'plan',
+    pbox: {
+      patient: 'Female, 56 years old',
+      cc: '"The pain kept me awake all night." (2 days)',
+      hx: [ 'Hypertension', 'Amlodipine daily', 'No known allergies', 'Retired teacher' ],
+      findings: [
+        'BP 188/96 mm Hg, then 186/94 after rest',
+        'Severe spontaneous pain from tooth 30',
+        'No chest pain, dyspnea, headache or visual changes',
+        'No facial swelling'
+      ]
+    },
+    stem: 'Pain may be raising her BP. Under the ADA Practical Guide, how should the dentist manage emergency pulpal treatment?',
+    choices: [
+      'Begin with BP checks every 10–15 minutes',
+      'Wait for a routine visit with her physician',
+      'Consult her physician now before starting',
+      'Perform pulpotomy first and refer afterward'
+    ],
+    answer: 2,
+    ex: 'The repeat systolic pressure is 186 mm Hg, above the ADA consultation threshold even though the diastolic value is 94. Contact her physician promptly before dental intervention. Monitoring every 10–15 minutes during pain relief fits a lower systolic range of 160–180 mm Hg.',
+    why: [
+      'Pain can justify monitored emergency care in the intermediate range, but 186 mm Hg exceeds it.',
+      'The confirmed systolic value calls for prompt referral. Waiting for routine follow-up delays assessment.',
+      'Correct. Systolic pressure remains above 180 mm Hg, so medical consultation precedes emergency dental care.',
+      'Treating the tooth before consultation reverses the recommended sequence at 186/94.'
+    ],
+    cue: 'Above 180 systolic on repeat, consult before emergency dental treatment.',
+    refs: [ 'BP-3' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 3,
+    diff: 2,
+    concept: 'ada-dental-bp-action',
+    sec: 'medcx-vitals-bp',
+    hy: 'The ADA dental guide and the surgical guideline use different thresholds, so the source must be recognized.'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0179',
+    phase: 'plan',
+    pbox: {
+      patient: 'Male, 68 years old',
+      cc: '"My bottom teeth are getting loose." (6 months)',
+      hx: [ 'Atrial fibrillation', 'Edoxaban once daily', 'No previous surgical bleeding', 'Former smoker' ],
+      findings: [
+        'Six mandibular extractions with alveoloplasty planned',
+        'BP 132/82 mm Hg',
+        'Surgeon anticipates increased bleeding risk'
+      ]
+    },
+    stem: 'Which adjustment is NOT among the ADA options to discuss with his prescriber for this surgery?',
+    choices: [
+      'Withhold edoxaban for five days beforehand',
+      'Schedule surgery late in the dosing interval',
+      'Delay a scheduled dose until after surgery',
+      'Interrupt edoxaban for 24–48 hours'
+    ],
+    answer: 0,
+    ex: 'Extensive surgery warrants discussion with the prescriber before changing edoxaban. The ADA describes a brief interruption of 24–48 hours as one option. Delaying a scheduled dose may also be considered, whereas a five-day interruption exceeds the interval described.',
+    why: [
+      'Correct. A five-day hold extends beyond the short interruption the ADA describes for higher bleeding risk.',
+      'Timing surgery well after the prior dose is an option to review with the physician.',
+      'The physician may advise delaying the dose due around the time of surgery.',
+      'The physician can consider a one- to two-day interruption for a procedure with increased bleeding risk.'
+    ],
+    cue: 'Discuss timing first. The ADA describes a possible DOAC hold of 24–48 hours.',
+    refs: [ 'AC-3' ],
+    cc: 'CC8',
+    fk: 'FK8',
+    cog: 2,
+    diff: 2,
+    concept: 'doac-dental-management',
+    sec: 'medcx-bleeding',
+    fmt: 'not',
+    hy: 'Most dental procedures do not require a DOAC change; a higher-risk plan needs the physician.'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0180',
+    phase: 'plan',
+    pbox: {
+      patient: 'Female, 62 years old',
+      cc: '"My cracked tooth hurts when I bite." (4 days)',
+      hx: [
+        'Cirrhosis',
+        'No anticoagulant therapy',
+        'No prior bleeding after dental care',
+        'No alcohol use'
+      ],
+      findings: [
+        'Tooth 14 requires extraction',
+        'Today’s INR 2.1 and platelet count 154,000/µL',
+        'No spontaneous gingival bleeding'
+      ]
+    },
+    stem: 'How should the dentist use these results when discussing extraction with her physician?',
+    choices: [
+      'Use the therapeutic warfarin range to assess safety',
+      'Request correction of the INR to below 1.5',
+      'Use the platelet count to exclude excess bleeding',
+      'Assess liver impairment and plan local hemostasis'
+    ],
+    answer: 3,
+    ex: 'Cirrhosis alters several parts of clotting, and the INR captures only part of that balance. The warfarin range may look reassuring at 2.1, but she takes no anticoagulant and her INR cannot reliably predict surgical bleeding. Review liver function with her physician and prepare measures such as pressure and sutures.',
+    why: [
+      'Warfarin thresholds apply to patients taking that drug. Cirrhosis requires a separate assessment.',
+      'There is no established extraction target of 1.5 in cirrhosis to justify routine correction.',
+      'A preserved platelet count cannot establish the overall bleeding risk in cirrhosis.',
+      'Correct. The physician can assess hepatic impairment, and local measures help control bleeding at the socket.'
+    ],
+    cue: 'An INR of 2.1 has different implications on warfarin and in cirrhosis.',
+    refs: [ 'LIV-1', 'LIV-2', 'AC-1', 'AC-5' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 3,
+    diff: 3,
+    concept: 'cirrhosis-hemostasis-and-labs',
+    sec: 'medcx-kidney-liver-endocrine'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0181',
+    phase: 'plan',
+    pbox: {
+      patient: 'Female, 70 years old',
+      cc: '"A piece of my tooth broke off." (3 days)',
+      hx: [
+        'Osteoporosis with a prior vertebral fracture',
+        'Denosumab every 6 months for 5 years',
+        'No history of cancer',
+        'Walks daily'
+      ],
+      findings: [ 'Nonrestorable tooth 29', 'Intact mucosa without exposed bone', 'BP 124/76 mm Hg' ]
+    },
+    stem: 'Her prescriber asks about interrupting therapy for extraction. Which advice fits the 2022 AAOMS position?',
+    choices: [
+      'Base the interruption on a serum CTX result',
+      'Weigh rebound fracture risk before a pause',
+      'Interrupt therapy after four years of use',
+      'Apply the same risk estimate as in cancer care'
+    ],
+    answer: 1,
+    ex: 'Interrupting denosumab can cause rebound bone loss and more vertebral fractures, a particular concern given her history. AAOMS reached no consensus on routine drug holidays. The familiar four-year trigger came from older advice on oral bisphosphonates and does not govern her denosumab treatment.',
+    why: [
+      'Serum CTX has no validated role in deciding when to interrupt treatment for dental surgery.',
+      'Correct. The potential for vertebral fractures after stopping denosumab matters when weighing an interruption.',
+      'The older four-year criterion concerned oral bisphosphonates and is absent from the 2022 recommendations.',
+      'Jaw osteonecrosis risk is substantially higher with antiresorptive treatment for malignancy than for osteoporosis.'
+    ],
+    cue: 'Ask why the drug was prescribed and what stopping it could cost the patient.',
+    refs: [ 'MR-3', 'MR-5' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 3,
+    diff: 2,
+    concept: 'antiresorptive-risk-and-drug-holiday',
+    sec: 'medcx-cancer-mronj'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0182',
+    phase: 'plan',
+    pbox: {
+      patient: 'Female, 32 years old',
+      cc: '"My jaw still aches where the tooth came out." (2 days)',
+      hx: [
+        'Pregnant at 24 weeks',
+        'Prenatal vitamin',
+        'Uncomplicated extraction 2 days ago',
+        'No known allergies'
+      ],
+      findings: [
+        'Socket healing normally',
+        'BP 118/70 mm Hg',
+        'Obstetrician is reviewing a proposed course of ibuprofen'
+      ]
+    },
+    stem: 'Under the prescription ibuprofen label, continuing treatment beyond what duration at this gestational age warrants considering ultrasound monitoring for oligohydramnios?',
+    choices: [ '12 hours', '24 hours', '48 hours', '72 hours' ],
+    answer: 2,
+    ex: 'At 24 weeks, ibuprofen can impair fetal kidney function and reduce amniotic fluid. If treatment extends past 48 hours, the label advises considering ultrasound monitoring. Waiting until 72 hours would miss the specified point for considering surveillance.',
+    why: [
+      'Twelve hours is earlier than the monitoring interval described in the label.',
+      'One day of therapy falls short of the label’s two-day interval.',
+      'Correct. At this stage of pregnancy, consider checking amniotic fluid if treatment exceeds 48 hours.',
+      'The recommendation applies once treatment continues past two days, before a third full day has elapsed.'
+    ],
+    cue: 'At 20–30 weeks, think about amniotic fluid monitoring beyond two days of NSAID therapy.',
+    refs: [ 'PG-6' ],
+    cc: 'CC8',
+    fk: 'FK8',
+    cog: 2,
+    diff: 2,
+    concept: 'pregnancy-dental-care-and-medications',
+    sec: 'medcx-pregnancy',
+    fixed: true
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0183',
+    phase: 'plan',
+    pbox: {
+      patient: 'Male, 51 years old',
+      cc: '"My loose tooth catches on my lip." (1 month)',
+      hx: [
+        'Previous infective endocarditis',
+        'Takes a daily multivitamin',
+        'Amoxicillin caused hives within an hour',
+        'Nonsmoker'
+      ],
+      findings: [ 'Tooth 8 requires extraction', 'Able to take oral medication', 'BP 122/78 mm Hg' ]
+    },
+    stem: 'Which oral antibiotic is NOT an AHA option for endocarditis prophylaxis given his reaction history?',
+    choices: [ 'Doxycycline', 'Azithromycin', 'Clarithromycin', 'Cephalexin' ],
+    answer: 3,
+    ex: 'His previous endocarditis qualifies him for prophylaxis before extraction. Cephalexin can be used for some penicillin allergies, but the AHA excludes cephalosporins after penicillin-associated hives. Doxycycline remains an oral option despite belonging to a different class from the two macrolides.',
+    why: [
+      'The AHA includes doxycycline among oral alternatives after penicillin allergy.',
+      'Azithromycin is a listed macrolide alternative for someone who developed hives with amoxicillin.',
+      'Clarithromycin is another oral macrolide option in the AHA regimen.',
+      'Correct. Hives indicate urticaria, a reaction that rules out cephalexin under AHA guidance.'
+    ],
+    cue: 'Ask what the allergy looked like. Hives exclude cephalosporins for AHA prophylaxis.',
+    refs: [ 'IE-2', 'IE-4', 'IE-5', 'IE-7' ],
+    cc: 'CC1',
+    fk: 'FK8',
+    cog: 2,
+    diff: 2,
+    concept: 'ie-prophylaxis-regimen-and-allergy',
+    sec: 'medcx-cardio-ie',
+    fmt: 'not',
+    hy: 'The timing, drug choice, allergy history, and removal of clindamycin are commonly tested together.'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0184',
+    phase: 'plan',
+    pbox: {
+      patient: 'Female, 15 years old',
+      cc: '"I want the grooves in my molars sealed." (routine visit)',
+      hx: [
+        'Allogeneic hematopoietic cell transplant 120 days ago',
+        'Chronic graft-versus-host disease',
+        'Prednisone and tacrolimus',
+        'No medication allergies'
+      ],
+      findings: [
+        'Transplant team reports incomplete recovery of immune function',
+        'Fully erupted second molars with deep fissures',
+        'No caries or oral pain'
+      ]
+    },
+    stem: 'Under AAPD guidance, which finding should determine when she can return for elective sealants?',
+    choices: [
+      'Immune recovery confirmed by the transplant team',
+      'Completion of the first 100 days after transplant',
+      'Completion of three months after transplantation',
+      'Absence of oral pain or infection at examination'
+    ],
+    answer: 0,
+    ex: 'She has passed day 100, but her team reports persistent immunodeficiency. The AAPD uses 100 days as a minimum after hematopoietic cell transplantation. Chronic graft-versus-host disease can delay immune recovery beyond that point, even if the mouth feels normal.',
+    why: [
+      'Correct. Her ongoing immune deficit warrants postponing elective care until her transplant team confirms recovery.',
+      'Day 100 is the earliest milestone, and complications can extend the waiting period.',
+      'The three-month guidance applies to solid-organ transplantation, a different procedure.',
+      'An asymptomatic mouth does not establish systemic immune recovery.'
+    ],
+    cue: 'After hematopoietic cell transplantation, check both the day count and immune recovery.',
+    refs: [ 'TX-1', 'TX-2' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 3,
+    diff: 2,
+    concept: 'transplant-dental-timing-and-prophylaxis',
+    sec: 'medcx-sickle-transplant'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0185',
+    phase: 'tx',
+    pbox: {
+      patient: 'Male, 63 years old',
+      cc: '"My crown feels loose." (3 days)',
+      hx: [ 'Coronary artery disease', 'Aspirin daily', 'Former smoker' ],
+      findings: [
+        'Collapses in the waiting room without a pulse or normal breathing',
+        'EMS activated and AED requested',
+        'CPR underway at 110 compressions/min, 1.5 inches deep with full recoil',
+        'Two breaths after every 30 compressions'
+      ]
+    },
+    stem: 'Which change would bring his CPR into line with American Red Cross recommendations?',
+    choices: [
+      'Increase the rate to 130 compressions/min',
+      'Give two breaths after 15 compressions',
+      'Increase the depth to at least 2 inches',
+      'Allow partial recoil between compressions'
+    ],
+    answer: 2,
+    ex: 'His compressions are too shallow for an adult. The team should reach at least 2 inches while maintaining full recoil. Speeding up to 130 per minute would exceed the target rate without correcting the depth.',
+    why: [
+      'The current rate of 110 falls within the recommended range of 100–120 per minute.',
+      'The team is already using the adult ratio of 30 compressions to two breaths.',
+      'Correct. A depth of 1.5 inches falls short of the adult minimum of 2 inches.',
+      'Full chest recoil is appropriate. Limiting recoil would introduce another error.'
+    ],
+    cue: 'Check rate, depth and recoil separately during CPR.',
+    refs: [ 'EM-5' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 2,
+    diff: 2,
+    concept: 'office-emergency-sequence-and-cpr',
+    sec: 'medcx-emergency-prep'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0186',
+    phase: 'plan',
+    pbox: {
+      patient: 'Female, 66 years old',
+      cc: '"My lower jaw has started aching." (3 weeks)',
+      hx: [
+        'Radiation for oropharyngeal carcinoma 4 years ago',
+        'No antiresorptive exposure',
+        'No extractions since radiation',
+        'Former smoker'
+      ],
+      findings: [
+        'Mucosa intact over the right mandible',
+        'Imaging shows bone necrosis within the irradiated field',
+        'Oncology review pending'
+      ]
+    },
+    stem: 'Under the 2025 international consensus definition, which additional finding is essential before diagnosing osteoradionecrosis?',
+    choices: [
+      'Bone exposure lasting at least three months',
+      'Exclusion of active cancer at the site',
+      'A pathologic fracture through the lesion',
+      'Prior surgical trauma to the involved bone'
+    ],
+    answer: 1,
+    ex: 'Imaging can establish bone death beneath intact mucosa in an irradiated area, but the team must exclude active malignancy there. The older three-month exposure criterion is tempting. The 2025 consensus sets no minimum exposure time and permits diagnosis without visible bone.',
+    why: [
+      'Three months of exposed bone belongs to the classic definition. The newer consensus allows radiographic evidence alone to document necrosis.',
+      'Correct. Active cancer at the site of suspected radiation injury must be excluded.',
+      'A fracture is one possible radiographic manifestation. Imaging here already shows necrosis.',
+      'Surgery can trigger osteoradionecrosis, but spontaneous cases also occur.'
+    ],
+    cue: 'Intact mucosa can cover necrotic bone. Check imaging and exclude local cancer.',
+    refs: [ 'ORN-4', 'ORN-5', 'ORN-6' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 3,
+    diff: 3,
+    concept: 'radiation-and-orn-prevention',
+    sec: 'medcx-cancer-mronj'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0187',
+    phase: 'tx',
+    pbox: {
+      patient: 'Male, 26 years old',
+      cc: '"I feel sick to my stomach." (1 minute)',
+      hx: [ 'Dental anxiety', 'No regular medications', 'Prior faint during a blood draw', 'Nonsmoker' ],
+      findings: [
+        'Became pale and sweaty as the syringe was prepared',
+        'Lost consciousness while seated',
+        'Pulse and breathing maintained',
+        'Awoke after 3 minutes despite prompt supine positioning',
+        'Now alert and oriented'
+      ]
+    },
+    stem: 'Which detail most strongly warrants evaluating causes beyond an uncomplicated vasovagal faint?',
+    choices: [
+      'Time taken to regain consciousness',
+      'Nausea before losing consciousness',
+      'Sweating at the sight of the syringe',
+      'Past loss of consciousness during venipuncture'
+    ],
+    answer: 0,
+    ex: 'A needle trigger and nausea favor a vasovagal episode, but three minutes of unconsciousness despite reclining is atypically long. A previous faint with a blood draw fits the same trigger. Delayed awakening warrants evaluation for other causes even though he is now oriented.',
+    why: [
+      'Correct. Remaining unconscious for three minutes despite positioning is a warning sign of delayed recovery.',
+      'Nausea is a common warning symptom before a vasovagal faint.',
+      'Sweating during anticipation of an injection fits a typical vasovagal prodrome.',
+      'The prior episode followed a recognizable trigger, which supports a reflex faint.'
+    ],
+    cue: 'Time the loss of consciousness separately from lingering nausea or fatigue.',
+    refs: [ 'SYN-1', 'SYN-2', 'SYN-3', 'SYN-4', 'SYN-6' ],
+    cc: 'CC9',
+    fk: 'FK5',
+    cog: 3,
+    diff: 2,
+    concept: 'vasovagal-syncope-response',
+    sec: 'medcx-emergencies'
   }
 ];
 
