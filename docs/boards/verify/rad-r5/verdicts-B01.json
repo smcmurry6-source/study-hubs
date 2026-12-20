@@ -1,0 +1,10 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[{"check":"citation","severity":"low","detail":"The explanation for A correctly distinguishes a radiographic impression from a tissue diagnosis. EN-8 describes normal apical tissues, and RXD-2 documents a mimic. Neither addresses the limits of diagnosing a granuloma by imaging.","suggestion":"Add a source on histologic identification of periapical lesions or keep A's explanation focused on the normal examination and intact socket outline."}]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"pass","issues":[{"check":"tags","severity":"low","detail":"Difficulty 3 seems high. D alone addresses visibility of the specified apices, while C explicitly judges the crowns and A and B repeat imaging before review.","suggestion":"Consider difficulty 2 or make A a more plausible competing plan by specifying a new angled periapical view to assess superimposition."},{"check":"citation","severity":"low","detail":"RXS-3 supports justifying exposures. The ADA language specifically recommending use of previous images appears in RXS-5 under R08 and would directly support D here.","suggestion":"Include the previous-image recommendation from RXS-5 among R06's cited facts."}]},
+  {"id":"R07","verdict":"pass","issues":[]},
+  {"id":"R08","verdict":"pass","issues":[]}
+]
