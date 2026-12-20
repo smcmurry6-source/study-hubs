@@ -3,6 +3,20 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-20 · T-21 Part B, oral radiology and imaging.** All 60 checked, 30 across seven cases.
+Levels 4/36/20, six negatives. Eleven high-risk questions got two initial reviews. Two fresh readers
+checked each revision, including the case boxes after punctuation cleanup. From round 4 the totals
+count changed questions, with case siblings included for context.
+[Round 1](verify/rad-r1/summary.json) passed 42 of 60.
+[Round 2](verify/rad-r2/summary.json) passed 33 of 43.
+[Round 3](verify/rad-r3/summary.json) passed 18 of 26.
+[Round 4](verify/rad-r4/summary.json) passed 6 of 8.
+[Round 5](verify/rad-r5/summary.json) passed 3 of 3.
+Retired 0108, 0112, 0117, 0132, 0135 and 0149 after repeated findings. New questions 0161–0166 cover the same slots.
+Enabled figures and linked the radiographs in the checker batches. All six licenses matched the article XML.
+The four ADA sources had 60 exact matches. Updated the caries page date to July 18, 2023.
+See the [handoff](NEXT.md) for the spot check.
+
 **2026-12-19 · T-21 Part A, oral radiology and imaging.** U6 is upcoming. Ten sections, Core 2,879
 words and Deep dive 5,331. The [review](verify/rad-notes/review.md) covers 83 new and 36 shared facts,
 290 exact matches and the independent checks. The blueprint plans 60 questions on 40 concepts,

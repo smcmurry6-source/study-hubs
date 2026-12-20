@@ -94,8 +94,13 @@ check('build-boards writes figures.js for a question that shows an image, and re
   fs.cpSync(path.join(root, 'src/boards/units/infect'), path.join(units, 'infect'), { recursive: true });
   const items = require(path.join(root, 'src/boards/units/infect/items.js'));
   const first = items.items.find(it => it.checked && !it.case);
-  fs.appendFileSync(path.join(units, 'infect', 'items.js'), `\nmodule.exports.items.find(it => it.id === ${JSON.stringify(first.id)}).img = 'img-infect-0001';\n`);
   const o = setup('build', [good()]);
+  // Check the unmodified fixture before adding an image. Other units already use radiographs.
+  const plain = build({ unitsDir: units, out, imagesDir: o.srcDir, imgDir: o.imgDir });
+  assert.deepStrictEqual(plain.problems, []);
+  assert.ok(!plain.outputs.has(path.join(out, 'content', 'figures.js')));
+  assert.ok(!plain.outputs.has(path.join(out, 'content', 'figures.css')));
+  fs.appendFileSync(path.join(units, 'infect', 'items.js'), `\nmodule.exports.items.find(it => it.id === ${JSON.stringify(first.id)}).img = 'img-infect-0001';\n`);
   const r = build({ unitsDir: units, out, imagesDir: o.srcDir, imgDir: o.imgDir });
   assert.deepStrictEqual(r.problems, []);
   const js = r.outputs.get(path.join(out, 'content', 'figures.js'));
@@ -107,9 +112,6 @@ check('build-boards writes figures.js for a question that shows an image, and re
   const o2 = setup('leak', [good({ alt: `Shown here: ${key}, as it looks` })]);
   const r2 = build({ unitsDir: units, out, imagesDir: o2.srcDir, imgDir: o2.imgDir });
   assert.ok(r2.problems.some(p => /names the key/.test(p)), r2.problems.join('\n'));
-  // nothing uses an image: no figures.js
-  const r3 = build({ unitsDir: path.join(root, 'src/boards/units'), out, imagesDir: o.srcDir, imgDir: o.imgDir });
-  assert.ok(!r3.outputs.has(path.join(out, 'content', 'figures.js')));
 });
 
 fs.rmSync(tmp, { recursive: true, force: true });

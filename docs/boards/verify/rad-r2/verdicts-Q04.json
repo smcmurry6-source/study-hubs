@@ -1,0 +1,25 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"high","detail":"The stem explicitly requires a plan for caries risk. D is the only choice that mentions caries or addresses the obscured contact. A and B discuss bone only, and C waits for gingival healing. A reader can match the requested task to D without deciding whether gingivitis warrants periodontal imaging.","suggestion":"Ask which imaging plan is indicated at recall. Include a competing plan to take the targeted bitewing plus selected periapicals for the bleeding sites. That forces the student to apply the historical periodontal guidance."}
+  ]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"pass","issues":[]},
+  {"id":"R07","verdict":"pass","issues":[
+    {"check":"giveaway","severity":"low","detail":"B closely restates both parts of the stem, while D directly contradicts the stated uncertainty about buccolingual position. If R06 feedback appears immediately, its A rationale also explains that limitation.","suggestion":"Show the case explanations after all three responses. Consider an alternative in D that also seeks localization, such as repeating the same panoramic projection to determine which side the canal follows."}
+  ]},
+  {"id":"R08","verdict":"pass","issues":[
+    {"check":"rationale","severity":"low","detail":"D is correct, but 'each tissue’s dose' leaves the input to tissue weighting implicit. Students distinguishing the quantities in A, C and D would benefit from the precise input.","suggestion":"Explain that effective dose is the sum of the tissue equivalent doses multiplied by their respective tissue weighting factors."}
+  ]},
+  {"id":"R09","verdict":"pass","issues":[
+    {"check":"style","severity":"low","detail":"The two cultures are incidental to the keyed risk-model question. A and D concern cellular effects, whereas B and C concern population risk extrapolation.","suggestion":"For a more focused item, ask about the linear hypothesis alone and replace A and D with statements about its assumptions or limits."}
+  ]},
+  {"id":"R10","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"medium","detail":"A combines the two conventional methods listed separately in B and D. C is the sole remaining modality and stands out in a LEAST question, making option grouping a strong clue.","suggestion":"Use four clinical situations and ask which most warrants postoperative CBCT under the ACP statement. Contrast a new sensory deficit with three plausible routine follow-up indications."}
+  ]},
+  {"id":"R11","verdict":"fix","issues":[
+    {"check":"rationale","severity":"medium","detail":"B fits the surviving photon. The stem asks about energy transferred to the electron, and the A and D rationales equate complete photon absorption with the electron taking all the energy. That wording invites the mistaken inference that the photoelectron leaves with the full photon energy as kinetic energy. Binding energy must be accounted for. RXP-6 establishes absorption but does not state that the outgoing electron has that kinetic energy.","suggestion":"Ask what fraction of the incident photon’s energy the original photon loses. Keep B as Compton scattering with partial energy loss. For A and D explain that the original photon disappears in photoelectric absorption and some of its energy is used to free the electron. For B emphasize that a lower-energy photon continues on."}
+  ]}
+]

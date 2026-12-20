@@ -1,0 +1,89 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem names both 2026 and 2012 even though B tests how to use a referral image under current guidance. The older date adds no decision point.",
+        "suggestion": "Open with “Under the 2026 ADA recommendations” and retain the question about the first step."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The opening sentence about the 2012 guide concerns which structures to assess. The question about the direction of measurement error depends on RAD-2.",
+        "suggestion": "Start with the discrepancy at tooth 19. Keep the 2025 review as the basis for A."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The findings report overlap at the contact, but the explanation for A assumes that it prevents assessment of the proximal surfaces. Slight overlap can leave both surfaces diagnostically readable. In that case A could avoid an unnecessary repeat exposure, even with recent caries experience.",
+        "suggestion": "Specify that the recent bitewings show the crests clearly but the overlap obscures the distal surface of tooth 19 and the mesial surface of tooth 18 enough to preclude caries assessment. This establishes the need for C."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Only C and D begin with an indefinite article, visually grouping the two cyst options.",
+        "suggestion": "Remove the leading “A” from C and D so all four options read as diagnostic terms."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The negative lead-in asks for the LEAST reason to escalate imaging. A alone describes a “stable, painless” implant. B, C and D all describe new or overt complications and share the same “after” construction. A student can select the sole reassuring option without knowing the ACP imaging recommendation.",
+        "suggestion": "Put the uncomplicated crestal bone follow-up in the stem and ask which imaging protocol the ACP recommends. Offer four parallel protocols that vary the modalities and when to use them, with periapical and/or panoramic imaging as the key."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "“Continues in a new direction” supplies both parts of B in everyday language. A and D leave a continuing photon with zero energy, and C describes absorption of a photon that continues. The option structure allows a student to solve the item without knowing either interaction.",
+        "suggestion": "Give the interaction name in the stem and ask what the simulation should show in Compton scattering. Use parallel descriptions pairing electron ejection or no ejection with plausible photon outcomes such as disappearance, deflection at unchanged energy, or deflection at reduced energy. Avoid pairing a continuing photon with total energy loss."
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "D is clinically correct, but B and C are mirror-image substitutions using ‘in place of,’ and A limits both measures with ‘only during the first trimester.’ D stands out as the sole unrestricted combination of the two precautions. This pattern rewards choosing the most inclusive answer without distinguishing patient from operator guidance.",
+        "suggestion": "Use parallel options that vary the shielding plan and the monitoring method independently. For example, pair either facility shielding procedures or the clinic’s revised patient shielding policy with either personal dosimetry or an area monitor. Keep D as facility procedures plus personal dosimetry and update the explanations to distinguish individual from area monitoring."
+      }
+    ]
+  }
+]

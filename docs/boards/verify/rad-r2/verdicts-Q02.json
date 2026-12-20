@@ -1,0 +1,70 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's explanation gives the relative positions of the two nerves but leaves the error in parentage implicit. Position alone does not establish which nerve gives off the mental branch.",
+        "suggestion": "Say that the mental nerve branches from the inferior alveolar nerve in the mandibular canal. The lingual nerve runs anterior to that pathway."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation for A treats even width as proof of normal width. A ligament space can be uniformly widened. B remains the best fit for this focal shadow and the other findings.",
+        "suggestion": "Describe the space as uniform and similar in width to that of adjacent healthy teeth."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A is the only option that mentions a nerve. The box already flags the adjacent nerve, R01 links it to lower lip sensation, and R03 names the canal as the unresolved landmark. B through D are unrelated to the sensory complaint. A student can match the symptom to A without knowing the postoperative imaging indication.",
+        "suggestion": "Hold concern for nerve injury constant. Ask which postoperative scenario warrants CBCT, varying whether sensation has recovered as expected and whether conventional images resolve the implant–canal relationship. Key persistent sensory loss with inconclusive lower-exposure imaging."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "C alone asks students to compare the supernumerary tooth with anything. A and D preserve the same viewpoint, and B only magnifies the original image. Students can pick the only option tracking the target tooth without understanding parallax.",
+        "suggestion": "Have all four options compare the supernumerary tooth with the same incisor root. Vary whether the tube is shifted or the projection repeated and whether the reader assesses relative displacement or relative sharpness. Key relative displacement after the tube shift."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]

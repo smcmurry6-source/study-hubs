@@ -1,0 +1,53 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and D explicitly tell an operator to use a patient policy. The role labels make those options easy to eliminate even without knowing what changed in 2024. B versus C still tests personal monitoring.",
+        "suggestion": "Describe the proposed actions in A and D, such as discontinuing the facility’s prescribed protective shielding, without labeling them as patient policy."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D best identifies the lucent centers. RXD-15 also allows the genial tubercles in A to account for opacity surrounding the first lucency, and the stem asks about the entire findings.",
+        "suggestion": "Ask which landmarks best explain the two radiolucencies, in order."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "A and D overlap. A residual periapical cyst is a retained radicular cyst of pulpal origin (RXD-4). Extraction makes D the more specific name, but it does not exclude the origin described in A. Asking which lesion ranks highest in a differential treats these as separate disease processes.",
+        "suggestion": "Ask which diagnostic term most specifically describes the suspected cyst at the former molar site given the extraction history. Explain that A names the broader entity and D specifies its persistence after extraction."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  }
+]

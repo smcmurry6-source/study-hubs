@@ -1,0 +1,104 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A is a broader term for the inflammatory cyst that D describes after extraction. The stem asks which lesion ranks highest, although A and D can refer to the same process. D remains the more precise label given the extraction history.",
+        "suggestion": "Ask which term most specifically describes the suspected cyst at the former apex, and explain that a residual cyst is a radicular cyst retained after extraction."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The finding that conventional imaging can show everything needed effectively endorses A, B and D as a group. C is the only option outside that group, so the question does little to test the postoperative indication for CBCT.",
+        "suggestion": "Replace the final finding with the clinical objective of comparing marginal bone levels with baseline films. Retain the stable implants and normal sensation, then explain the adequacy of conventional views after the answer."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A, C and D each say that one isolated result ‘establishes’ a diagnosis. Only B weighs ‘the findings’ and uses ‘support,’ matching the stem’s request to reconcile the evidence. Students can spot B from the wording alone.",
+        "suggestion": "Use a shared lead-in asking which diagnosis the findings best support and parallel options. For an apical diagnosis question, use acute apical abscess, symptomatic apical periodontitis, asymptomatic apical periodontitis and normal apical tissues. Revise A’s rationale and add the corresponding abscess criteria to the cited facts."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-27’s quoted fragment ‘percussion or palpation testing’ does not itself document the distinction between apical response and pulp sensibility used in A’s rationale. EN-9 and EN-21 do support B.",
+        "suggestion": "If retaining the discussion of pulp sensibility, include the source sentence describing what percussion assesses."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The manufacturer sentence explicitly permits the exact procedure in A and prohibits B. A is the only method singled out as permissible, making word matching a shortcut around the CDC processing rule tested by D.",
+        "suggestion": "State that the heat-sensitive sensor is compatible with both intermediate-level and high-level disinfection. Ask which level CDC requires after cleaning despite an intact barrier, and keep both levels among the options."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The memory cue traces nerve entry at the mandibular foramen and exit at the mental foramen. In that order it recalls D, while the first landmark in C is the median lingual foramen, which is outside that nerve route.",
+        "suggestion": "Use a cue tied to both keyed landmarks, such as ‘Look for the median lingual foramen below the central incisors and the mental foramen near the premolars.’"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C alone combines the most repeated first and second entries. ‘Midline’ also strongly cues ‘median’ in A and C.",
+        "suggestion": "Balance how often each landmark appears in each position. For example, use the mandibular foramen as the first entry in B and D, and the same alternative to the mental foramen as the second entry in A and B. Update the rationales accordingly."
+      }
+    ]
+  }
+]
