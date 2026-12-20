@@ -275,7 +275,8 @@
     }
    ],
    "units": [
-    "infect"
+    "infect",
+    "rad"
    ],
    "topic": "hand-hygiene",
    "recorded": "2026-12-10"
@@ -1121,7 +1122,8 @@
     "ES-2"
    ],
    "units": [
-    "infect"
+    "infect",
+    "rad"
    ],
    "topic": "surfaces-and-barriers",
    "recorded": "2026-12-10"
@@ -1160,7 +1162,8 @@
    ],
    "units": [
     "infect",
-    "micro"
+    "micro",
+    "rad"
    ],
    "topic": "surfaces-and-barriers",
    "recorded": "2026-12-10"

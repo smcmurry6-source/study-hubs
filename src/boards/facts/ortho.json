@@ -771,7 +771,8 @@
     }
    ],
    "units": [
-    "ortho"
+    "ortho",
+    "rad"
    ],
    "topic": "Screening and referral",
    "recorded": "2026-12-15"
@@ -1855,7 +1856,8 @@
     }
    ],
    "units": [
-    "ortho"
+    "ortho",
+    "rad"
    ],
    "topic": "ortho-tmd",
    "recorded": "2026-12-15"
@@ -1884,7 +1886,8 @@
     }
    ],
    "units": [
-    "ortho"
+    "ortho",
+    "rad"
    ],
    "topic": "ortho-tmd",
    "recorded": "2026-12-15"

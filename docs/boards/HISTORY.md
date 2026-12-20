@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-19 · T-21 Part A, oral radiology and imaging.** U6 is upcoming. Ten sections, Core 2,879
+words and Deep dive 5,331. The [review](verify/rad-notes/review.md) covers 83 new and 36 shared facts,
+290 exact matches and the independent checks. The blueprint plans 60 questions on 40 concepts,
+30 in seven cases, levels 4/36/20 and six negatives. Added five CC BY radiographs, including the
+bitewing and a clearer periapical example. All ten image licenses matched. No items written.
+
 **2026-12-19 · T-21 Part B, general and systemic pathology.** All 36 checked, including 11 questions
 across three patient cases (4/3/4). Four negative standalones. Levels 1/2/3 total 3/24/9.
 [Round 1](verify/gpath-r1/summary.json) passed 26 of 36, including two reviews on each of 11 high-risk items.

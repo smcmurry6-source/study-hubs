@@ -229,7 +229,8 @@
     }
    ],
    "units": [
-    "perio"
+    "perio",
+    "rad"
    ],
    "topic": "perio-staging-grading",
    "exam": [
@@ -256,7 +257,8 @@
     }
    ],
    "units": [
-    "perio"
+    "perio",
+    "rad"
    ],
    "topic": "perio-staging-grading",
    "exam": [
@@ -289,7 +291,8 @@
     }
    ],
    "units": [
-    "perio"
+    "perio",
+    "rad"
    ],
    "topic": "perio-staging-grading",
    "exam": [
@@ -1897,7 +1900,8 @@
     "RAD-2"
    ],
    "units": [
-    "perio"
+    "perio",
+    "rad"
    ],
    "topic": "perio-radiographs",
    "exam": [
@@ -1944,7 +1948,8 @@
     "FM-1"
    ],
    "units": [
-    "perio"
+    "perio",
+    "rad"
    ],
    "topic": "perio-radiographs",
    "exam": [

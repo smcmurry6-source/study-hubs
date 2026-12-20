@@ -2526,7 +2526,8 @@
    ],
    "units": [
     "oper",
-    "peds"
+    "peds",
+    "rad"
    ],
    "topic": "when-to-restore",
    "recorded": "2026-12-12"

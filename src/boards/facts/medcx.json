@@ -1205,7 +1205,8 @@
    ],
    "units": [
     "medcx",
-    "pharm"
+    "pharm",
+    "rad"
    ],
    "topic": "pregnancy",
    "exam": [
@@ -1318,7 +1319,8 @@
    ],
    "units": [
     "medcx",
-    "pharm"
+    "pharm",
+    "rad"
    ],
    "topic": "pregnancy",
    "recorded": "2026-10-04"
