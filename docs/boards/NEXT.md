@@ -66,17 +66,17 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
-**The image record is built** (T-22, 2026-12-19; `tasks/T-22.md`): opath and rad can start their part A.
-- How to add an image: `src/boards/images/README.md`. Five starter images, all CC BY from PMC case reports, licenses
-  read in each article's XML and rechecked (`node tools/boards/check-image-licenses.mjs`): `img-opath-0001` (leukoplakia,
-  ventral tongue), `0002` (reticular lichen planus, small: 374 px), `0003` (lower-lip mucocele), `0004` (multilocular
-  radiolucency, right mandible: the article's basal cell ameloblastoma, so a question says "ameloblastoma"), `img-rad-0001`
-  (periapical radiolucency, small and soft: 224 px). What each shows is in its record's `shows`, never published.
-- **Open:** a bitewing with obvious interproximal caries (the starter candidate was too small and faint; CC BY ones
-  are scarce, many carry AI boxes); sharper replacements for 0002 and rad-0001 when part A finds them. Images inside
-  the notes aren't built (items and cases only). T-15 writes the About page's `#image-credits` list from the records.
-- Part A plans which images each item reads (an `img` per blueprint row) and adds them the same way: crop, no labels or
-  tooth numbers, R/L markers kept, an alt text without the diagnosis (the build fails an alt or credit naming the key).
+**Rad Part A done** (U6, 2026-12-19). [Review](verify/rad-notes/review.md). Part B starts at `b-rad-0101`.
+- Write the 30 standalone slots and seven cases (4/5/4/4/4/5/4) in the blueprint. Use each slot's own
+  `cog`, `phase` and `refs`. Six negative standalones. Use named guidance and keep the 2012 example historical.
+- The three image cases use `img-rad-0002` through `0004`. Standalones use `0005`, `0006` and `img-opath-0004`.
+  Keep the real views. No unmarked laterality, cavitation from a bitewing, or definitive tissue diagnosis.
+  Enable `figures: true` when publishing the first illustrated item and check credits and answer leakage.
+
+**Image records built** (T-22). See `src/boards/images/README.md`. Rad supplied a caries bitewing and
+a sharper alternative to `img-rad-0001`. The original remains available. Opath can use its four starter
+images and should look for a sharper `img-opath-0002`. Images in notes are not supported.
+T-15 writes the About page's `#image-credits` list.
 
 **Gpath Parts A and B complete** (U4, 2026-12-19). All 36 checked, including 11 across three cases.
 Next free ID is `b-gpath-0140`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
@@ -315,8 +315,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **The image record is built** (T-22, 2026-12-19), so opath
-   and rad are next (part A each); then medcx, pharm and perio grow to 84.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Part A done** (2026-12-19). Rad Part B and opath Part A are next, with T-22 images available, then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.

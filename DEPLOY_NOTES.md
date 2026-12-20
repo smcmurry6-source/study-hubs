@@ -32,6 +32,9 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-19 (Boards branch only, oral radiology and imaging)** — Added U6 as upcoming with
+  two levels of notes, five licensed radiographs and a plan for 60 questions. [Boards](vault/hubs/boards.md).
+
 - **2026-12-19 (Boards branch only, general and systemic pathology)** — Added 36 checked questions
   with explanations for every option, including 11 in three cases. [Boards](vault/hubs/boards.md).
 

@@ -186,7 +186,8 @@
     }
    ],
    "units": [
-    "endo"
+    "endo",
+    "rad"
    ],
    "topic": "endo-diagnosis",
    "recorded": "2026-10-04"
@@ -204,7 +205,8 @@
     }
    ],
    "units": [
-    "endo"
+    "endo",
+    "rad"
    ],
    "topic": "endo-diagnosis",
    "exam": [
@@ -226,7 +228,8 @@
     }
    ],
    "units": [
-    "endo"
+    "endo",
+    "rad"
    ],
    "topic": "endo-diagnosis",
    "exam": [
@@ -275,7 +278,8 @@
     }
    ],
    "units": [
-    "endo"
+    "endo",
+    "rad"
    ],
    "topic": "endo-diagnosis",
    "exam": [
@@ -401,7 +405,8 @@
     }
    ],
    "units": [
-    "endo"
+    "endo",
+    "rad"
    ],
    "topic": "endo-diagnosis",
    "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
@@ -484,7 +489,8 @@
     }
    ],
    "units": [
-    "endo"
+    "endo",
+    "rad"
    ],
    "topic": "endo-biology",
    "recorded": "2026-10-13",
@@ -588,7 +594,8 @@
     }
    ],
    "units": [
-    "endo"
+    "endo",
+    "rad"
    ],
    "topic": "endo-tests",
    "recorded": "2026-10-13"
@@ -607,7 +614,8 @@
     }
    ],
    "units": [
-    "endo"
+    "endo",
+    "rad"
    ],
    "topic": "endo-tests",
    "recorded": "2026-10-13"
@@ -989,7 +997,8 @@
     }
    ],
    "units": [
-    "endo"
+    "endo",
+    "rad"
    ],
    "topic": "endo-cracks-vrf",
    "recorded": "2026-10-13"
@@ -1748,7 +1757,8 @@
     }
    ],
    "units": [
-    "endo"
+    "endo",
+    "rad"
    ],
    "topic": "endo-irrigation-obturation",
    "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
@@ -2099,7 +2109,8 @@
     }
    ],
    "units": [
-    "endo"
+    "endo",
+    "rad"
    ],
    "topic": "endo-tests",
    "recorded": "2026-12-08"

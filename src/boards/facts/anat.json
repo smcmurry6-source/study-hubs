@@ -375,7 +375,8 @@
    "units": [
     "anat",
     "anes",
-    "oms"
+    "oms",
+    "rad"
    ],
    "topic": "inferior-alveolar-mylohyoid-mental",
    "recorded": "2026-12-16"
@@ -3581,7 +3582,8 @@
    "units": [
     "anat",
     "ortho",
-    "oms"
+    "oms",
+    "rad"
    ],
    "topic": "craniofacial-embryology",
    "recorded": "2026-12-16"
@@ -5427,7 +5429,8 @@
    ],
    "units": [
     "anat",
-    "perio"
+    "perio",
+    "rad"
    ],
    "topic": "alveolar-bone-structure",
    "recorded": "2026-12-16"
