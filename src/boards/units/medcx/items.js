@@ -204,17 +204,17 @@ const items = [
     id: 'b-medcx-0113',
     case: 'c-medcx-0004',
     phase: 'plan',
-    stem: 'She takes apixaban at 9 a.m. and 9 p.m. Her physician recommends using appointment timing alone to reduce bleeding risk. Which extraction time best fits that plan?',
+    stem: 'Given her elevated bleeding risk, her physician recommends timing the extraction around her usual 9 a.m. and 9 p.m. apixaban doses. Which appointment best follows that advice?',
     choices: [ '8 a.m.', '10 a.m.', 'Noon', '2 p.m.' ],
     answer: 0,
-    ex: 'When the physician recommends scheduling to reduce bleeding risk, aim for the end of a dosing interval. At 8 a.m., 11 hours have passed since the evening dose. The 2 p.m. slot is later in the day, but only 5 hours after her morning dose.',
+    ex: 'Her physician’s scheduling strategy favors the end of an apixaban dosing interval. At 8 a.m., 11 hours have passed since her evening dose. Although 2 p.m. is the latest appointment, it falls just 5 hours after her morning dose.',
     why: [
-      'Correct. The 8 a.m. slot gives the longest interval since her last dose without changing her regimen.',
-      'The 10 a.m. slot is just 1 hour after the morning dose, near the start of a new interval.',
-      'By noon only 3 hours have passed since the morning dose, compared with 11 hours at 8 a.m.',
-      'Counting from the evening dose overlooks the morning dose, which she takes 5 hours before this slot.'
+      'Correct. At 8 a.m., she is 11 hours past her evening dose and 1 hour from her next dose.',
+      'The 10 a.m. visit falls just 1 hour into the new dosing interval.',
+      'Noon is 3 hours after her morning dose, well before the end of the 12-hour interval.',
+      'At 2 p.m., count from the 9 a.m. dose. The elapsed time is only 5 hours.'
     ],
-    cue: 'Count back to the most recent dose, including any dose due before the appointment.',
+    cue: 'For each appointment, count the hours since the most recent apixaban dose.',
     refs: [ 'AC-3' ],
     cc: 'CC8',
     fk: 'FK8',
@@ -292,37 +292,6 @@ const items = [
     diff: 3,
     concept: 'antiplatelet-and-coronary-stent',
     sec: 'medcx-bleeding'
-  },
-
-  {
-    lec: 'medcx',
-    type: 'mcq',
-    ov: { inbde: 'DoD2018/CG2026' },
-    added: '2026-10-13',
-    checked: null,
-    id: 'b-medcx-0118',
-    case: 'c-medcx-0005',
-    phase: 'plan',
-    stem: 'Extraction is tentatively scheduled for Friday at 10 a.m. Which time for repeat blood work matches the interval specified in the archived NIDCR guide?',
-    choices: [ 'Wednesday at 10 a.m.', 'Thursday at 10 a.m.', 'Thursday at 4 p.m.', 'Friday at 8 a.m.' ],
-    answer: 1,
-    fixed: true,
-    ex: 'During chemotherapy, the archived NIDCR guide calls for blood work 24 hours before surgery. Counting back one day from Friday at 10 a.m. gives Thursday at 10 a.m. A Thursday afternoon draw would leave only 18 hours.',
-    why: [
-      'Wednesday at 10 a.m. leaves 48 hours, twice the interval the guide specifies.',
-      'Correct. Thursday at 10 a.m. is exactly 24 hours before the extraction.',
-      'Thursday at 4 p.m. leaves 18 hours, 6 hours short of the stated interval.',
-      'Friday at 8 a.m. leaves just 2 hours, well short of the specified 24 hours.'
-    ],
-    cue: 'The archived NIDCR guide specifies blood work 24 hours before surgery.',
-    refs: [ 'CH-2' ],
-    cc: 'CC8',
-    fk: 'FK6',
-    cog: 2,
-    diff: 2,
-    concept: 'cancer-treatment-blood-counts',
-    sec: 'medcx-cancer-mronj',
-    hy: 'Distinguish the archived NIDCR timing recommendation from current individualized treatment decisions.'
   },
 
   { ...BASE, id: 'b-medcx-0119', case: 'c-medcx-0005', phase: 'plan',
@@ -2364,6 +2333,37 @@ const items = [
     diff: 2,
     concept: 'vasovagal-syncope-response',
     sec: 'medcx-emergencies'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0188',
+    case: 'c-medcx-0005',
+    phase: 'plan',
+    stem: 'His counts are 3 days old. If extraction is tentatively planned for Friday at 9 a.m., which repeat blood draw fits the archived NIDCR guide?',
+    choices: [ 'Monday at 9 a.m.', 'Tuesday at 9 a.m.', 'Wednesday at 9 a.m.', 'Thursday at 9 a.m.' ],
+    answer: 3,
+    fixed: true,
+    ex: 'His platelet count and ANC are already 3 days old. The archived NIDCR guide calls for oncology to arrange blood work within 24 hours of the planned surgery during chemotherapy. A Wednesday draw would be 48 hours old by Friday morning, while a Thursday draw at 9 a.m. meets the timing recommendation.',
+    why: [
+      'Monday’s results would be 96 hours old at extraction, outside the guide’s 24-hour window.',
+      'Tuesday’s draw would leave the team with 3-day-old counts again, beyond the recommended 24 hours.',
+      'Wednesday’s results would be 48 hours old by surgery, twice the recommended window.',
+      'Correct. Thursday at 9 a.m. falls exactly 24 hours before the planned Friday extraction.'
+    ],
+    cue: 'Count back 24 hours from the proposed surgery time to find the start of the archived guide’s testing window.',
+    refs: [ 'CH-2' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 2,
+    diff: 2,
+    concept: 'cancer-treatment-blood-counts',
+    sec: 'medcx-cancer-mronj',
+    hy: 'The archived NIDCR recommendation concerns how recent the counts are. Review the results with oncology before proceeding.'
   }
 ];
 
@@ -2431,7 +2431,7 @@ const cases = [
       findings: ['Platelets 68,000/mm³ and ANC 1,200/mm³ from a blood draw 3 days ago',
         'Tooth 30 has a nonrestorable crown and periapical radiolucency',
         'Temperature 37.1°C'] },
-    stim: [], items: [ 'b-medcx-0165', 'b-medcx-0118', 'b-medcx-0119' ],
+    stim: [], items: [ 'b-medcx-0165', 'b-medcx-0188', 'b-medcx-0119' ],
     beats: {}, added: ADDED, checked: null },
 
   { id: 'c-medcx-0006', units: ['medcx'],

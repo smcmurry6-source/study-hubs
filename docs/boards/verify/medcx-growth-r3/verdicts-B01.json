@@ -1,0 +1,71 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "D is the freshest draw offered. Under the explanation’s ‘within’ rule, any window that accepts A, B or C also accepts D. A student can pick D without knowing the NIDCR interval.",
+        "suggestion": "Ask how far in advance the archived guide specifically directs oncology to order blood work. Offer 6, 12, 24 and 48 hours, and key 24 hours."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The CH-2 quote says ‘24 hours before.’ The explanation and cue extend that wording to a testing window with a defined start.",
+        "suggestion": "Use ‘24 hours before’ throughout to match the quoted guidance."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation calls B ‘the tempting wrong answer,’ which adds test-taking commentary to the clinical reasoning.",
+        "suggestion": "Say that alternating acetaminophen with ibuprofen still exposes the patient to an NSAID."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A is best for minimizing bleeding risk on the usual schedule. The phrase ‘timing the extraction around’ does not explicitly distinguish scheduling alone from the dose delay also described in AC-3.",
+        "suggestion": "Specify that she will take both doses at their usual times and ask which appointment best minimizes anticoagulant effect at extraction."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "AC-4 states the specific risk in D, but the supplied verbatim excerpts support cardiology consultation and general MI risk without explicitly mentioning stent thrombosis.",
+        "suggestion": "Include a source excerpt directly linking premature antiplatelet interruption with stent thrombosis."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  }
+]
