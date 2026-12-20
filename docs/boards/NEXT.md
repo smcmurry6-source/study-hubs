@@ -1,4 +1,4 @@
-# Boards hub: what the next session does (handoff, updated 2026-12-19)
+# Boards hub: what the next session does (handoff, updated 2026-12-20)
 
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
@@ -66,12 +66,12 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
-**Rad Part A done** (U6, 2026-12-19). [Review](verify/rad-notes/review.md). Part B starts at `b-rad-0101`.
-- Write the 30 standalone slots and seven cases (4/5/4/4/4/5/4) in the blueprint. Use each slot's own
-  `cog`, `phase` and `refs`. Six negative standalones. Use named guidance and keep the 2012 example historical.
-- The three image cases use `img-rad-0002` through `0004`. Standalones use `0005`, `0006` and `img-opath-0004`.
-  Keep the real views. No unmarked laterality, cavitation from a bitewing, or definitive tissue diagnosis.
-  Enable `figures: true` when publishing the first illustrated item and check credits and answer leakage.
+**Rad Parts A and B complete** (U6, 2026-12-20). All 60 checked, 30 in seven cases.
+For Sam's sample, keep the [source limits](verify/rad-notes/review.md). Review 0166 for persistent numbness
+after implant placement and 0163 for the historical 2012 periodontal example. Figures are on.
+The first three cases and questions 0145, 0147 and 0156 use six licensed radiographs.
+At the next source review, add a direct citation for 0115 on why shape alone cannot identify a granuloma.
+Next free ID is `b-rad-0167`.
 
 **Image records built** (T-22). See `src/boards/images/README.md`. Rad supplied a caries bitewing and
 a sharper alternative to `img-rad-0001`. The original remains available. Opath can use its four starter
@@ -315,7 +315,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Part A done** (2026-12-19). Rad Part B and opath Part A are next, with T-22 images available, then medcx, pharm and perio grow to 84.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). Opath Part A is next, with T-22 images available, then medcx, pharm and perio grow to 84.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.

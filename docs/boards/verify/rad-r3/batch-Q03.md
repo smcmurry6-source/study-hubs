@@ -374,4 +374,3 @@ D. Photoelectric absorption with partial loss of photon energy
   - College Physics 2e, 29.2 The Photoelectric Effect (29.2, properties of the photoelectric effect): "As soon as an individual photon of a sufficiently high frequency is absorbed by an individual electron, the electron is ejected."
 - RXP-7 [verified]: In Compton scattering an x-ray transfers some energy to an outer electron, ejecting it. The scattered photon carries less energy.
   - College Physics 2e, 30.4 X Rays: Atomic Origins and Applications (30.4, Compton effect): "the x ray scatters from an outer electron shell of the atom, giving the ejected electron some kinetic energy while losing energy itself."
-

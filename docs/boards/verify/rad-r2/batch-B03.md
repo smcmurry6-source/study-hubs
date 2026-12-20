@@ -353,4 +353,3 @@ D. The image appears paler and smoother.
   - Determination and classification of intraoral phosphor storage plate artifacts and errors (Discussion): "These electrons cause noisy and whiter image views."
 - RXQ-8 [verified]: Incomplete erasure of a PSP can leave an image from its previous use on the next study.
   - Determination and classification of intraoral phosphor storage plate artifacts and errors (Discussion): "An inadequate erasing process causes a ghost image of the previous exposure to appear on the image."
-

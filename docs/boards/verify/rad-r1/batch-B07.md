@@ -38,4 +38,3 @@ D. Follow facility shielding procedures and wear a dosimeter.
   - X-Rays/Radiographs (Oral Health Topics) (Dental Imaging Safety): "thyroid collars (shields) are no longer recommended for any imaging procedures in dentistry"
   - X-Rays/Radiographs (Oral Health Topics) (Dental Imaging Safety): "Thyroid collars and other shielding, such as lead aprons, can block the primary X-ray beam, which may result in the need for additional radiographs being taken."
   - X-Rays/Radiographs (Oral Health Topics) (Dental Imaging Safety): "Adhering to all applicable federal, state and local regulations on radiation safety"
-

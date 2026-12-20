@@ -1,5 +1,10 @@
 // Oral radiology and imaging (U6).
 const BASE = { lec: 'rad', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-20' };
+const R1 = { on: '2026-12-20', by: 'verify', round: 1 };
+const R2 = { on: '2026-12-20', by: 'verify', round: 2 };
+const R3 = { on: '2026-12-20', by: 'verify', round: 3 };
+const R4 = { on: '2026-12-20', by: 'verify', round: 4 };
+const R5 = { on: '2026-12-20', by: 'verify', round: 5 };
 
 const items = [
   { ...BASE,
@@ -19,7 +24,7 @@ const items = [
     diff: 2,
     concept: "proximal-site",
     sec: "rad-reading",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0102",
@@ -39,7 +44,7 @@ const items = [
     concept: "early-caries",
     sec: "rad-reading",
     hy: "Detection and treatment thresholds differ.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0103",
@@ -59,7 +64,7 @@ const items = [
     concept: "contact-overlap",
     sec: "rad-intraoral",
     hy: "Separate beam angle from placement.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0104",
@@ -78,7 +83,7 @@ const items = [
     diff: 2,
     concept: "recall-timing",
     sec: "rad-selection",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0105",
@@ -97,7 +102,7 @@ const items = [
     diff: 2,
     concept: "root-displacement",
     sec: "rad-reading",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0106",
@@ -117,7 +122,7 @@ const items = [
     concept: "apical-correlation",
     sec: "rad-reading",
     hy: "Clinical and radiographic findings can diverge.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0107",
@@ -137,7 +142,7 @@ const items = [
     concept: "apical-pattern",
     sec: "rad-lesions",
     hy: "Relate density to tooth status.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0161",
@@ -156,7 +161,7 @@ const items = [
     diff: 3,
     concept: "additional-view",
     sec: "rad-cbct",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-rad-0109",
@@ -175,7 +180,7 @@ const items = [
     diff: 1,
     concept: "holder-processing",
     sec: "rad-safety",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-rad-0110",
@@ -194,7 +199,7 @@ const items = [
     diff: 2,
     concept: "palatal-air",
     sec: "rad-pano",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0111",
@@ -213,7 +218,7 @@ const items = [
     diff: 3,
     concept: "diagnostic-utility",
     sec: "rad-pano",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0165",
@@ -232,7 +237,7 @@ const items = [
     diff: 2,
     concept: "localization",
     sec: "rad-intraoral",
-    checked: null },
+    checked: R5 },
 
   { ...BASE,
     id: "b-rad-0113",
@@ -252,7 +257,7 @@ const items = [
     concept: "limit-beam",
     sec: "rad-selection",
     hy: "Distinguish field size from exposure time.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0114",
@@ -271,7 +276,7 @@ const items = [
     diff: 2,
     concept: "nerve-course",
     sec: "rad-landmarks",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0115",
@@ -290,7 +295,7 @@ const items = [
     diff: 2,
     concept: "foramen-mimic",
     sec: "rad-landmarks",
-    checked: null },
+    checked: R5 },
 
   { ...BASE,
     id: "b-rad-0116",
@@ -310,7 +315,7 @@ const items = [
     concept: "implant-phase",
     sec: "rad-cbct",
     hy: "The indication changes with the stage of care.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0166",
@@ -330,7 +335,7 @@ const items = [
     concept: "implant-phase",
     sec: "rad-cbct",
     hy: "The indication changes with the stage of care.",
-    checked: null },
+    checked: R5 },
 
   { ...BASE,
     id: "b-rad-0118",
@@ -350,7 +355,7 @@ const items = [
     concept: "pregnancy-role",
     sec: "rad-safety",
     hy: "Separate patient advice from staff protection.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0119",
@@ -370,7 +375,7 @@ const items = [
     concept: "justify-view",
     sec: "rad-selection",
     hy: "Use the clinical question to judge whether earlier views suffice.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0120",
@@ -389,7 +394,7 @@ const items = [
     diff: 2,
     concept: "beam-axis",
     sec: "rad-intraoral",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0121",
@@ -409,7 +414,7 @@ const items = [
     concept: "plate-artifact",
     sec: "rad-receptors",
     hy: "Recognize avoidable loss of stored information.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0122",
@@ -429,7 +434,7 @@ const items = [
     concept: "justify-view",
     sec: "rad-selection",
     hy: "Use the clinical question to judge whether earlier views suffice.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0123",
@@ -449,7 +454,7 @@ const items = [
     concept: "bone-severity",
     sec: "rad-reading",
     hy: "Use attachment data when available.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0124",
@@ -468,7 +473,7 @@ const items = [
     diff: 3,
     concept: "furcation-limits",
     sec: "rad-reading",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0125",
@@ -488,7 +493,7 @@ const items = [
     concept: "scan-benefit",
     sec: "rad-cbct",
     hy: "Weigh the added information against exposure.",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-rad-0126",
@@ -507,7 +512,7 @@ const items = [
     diff: 2,
     concept: "switch-turnover",
     sec: "rad-safety",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0127",
@@ -526,7 +531,7 @@ const items = [
     diff: 2,
     concept: "ghost-geometry",
     sec: "rad-pano",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0128",
@@ -545,7 +550,7 @@ const items = [
     diff: 2,
     concept: "canal-warning",
     sec: "rad-cbct",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0129",
@@ -565,7 +570,7 @@ const items = [
     concept: "scan-benefit",
     sec: "rad-cbct",
     hy: "Weigh the added information against exposure.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0130",
@@ -584,7 +589,7 @@ const items = [
     diff: 2,
     concept: "dose-quantity",
     sec: "rad-physics",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0131",
@@ -602,7 +607,7 @@ const items = [
     diff: 1,
     concept: "tube-spectrum",
     sec: "rad-physics",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0162",
@@ -620,7 +625,7 @@ const items = [
     diff: 2,
     concept: "photon-fate",
     sec: "rad-physics",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-rad-0133",
@@ -639,7 +644,7 @@ const items = [
     diff: 2,
     concept: "cell-response",
     sec: "rad-physics",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0134",
@@ -658,7 +663,7 @@ const items = [
     diff: 2,
     concept: "dose-quantity",
     sec: "rad-physics",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0163",
@@ -678,7 +683,7 @@ const items = [
     concept: "justify-view",
     sec: "rad-selection",
     hy: "Use the clinical question to judge whether earlier views suffice.",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-rad-0136",
@@ -698,7 +703,7 @@ const items = [
     concept: "limit-beam",
     sec: "rad-selection",
     hy: "Distinguish field size from exposure time.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0137",
@@ -718,7 +723,7 @@ const items = [
     diff: 2,
     concept: "recall-timing",
     sec: "rad-selection",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0138",
@@ -736,7 +741,7 @@ const items = [
     diff: 1,
     concept: "capture-method",
     sec: "rad-receptors",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0139",
@@ -755,7 +760,7 @@ const items = [
     concept: "plate-artifact",
     sec: "rad-receptors",
     hy: "Recognize avoidable loss of stored information.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0140",
@@ -774,7 +779,7 @@ const items = [
     diff: 2,
     concept: "display-limits",
     sec: "rad-receptors",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0141",
@@ -793,7 +798,7 @@ const items = [
     diff: 2,
     concept: "beam-axis",
     sec: "rad-intraoral",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0142",
@@ -812,7 +817,7 @@ const items = [
     concept: "contact-overlap",
     sec: "rad-intraoral",
     hy: "Separate beam angle from placement.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0143",
@@ -830,7 +835,7 @@ const items = [
     diff: 3,
     concept: "coverage-loss",
     sec: "rad-intraoral",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0144",
@@ -848,7 +853,7 @@ const items = [
     diff: 2,
     concept: "trough-position",
     sec: "rad-pano",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0145",
@@ -867,7 +872,7 @@ const items = [
     diff: 2,
     concept: "chin-angle",
     sec: "rad-pano",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0146",
@@ -885,7 +890,7 @@ const items = [
     diff: 3,
     concept: "ghost-geometry",
     sec: "rad-pano",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0147",
@@ -904,7 +909,7 @@ const items = [
     diff: 2,
     concept: "spine-shadow",
     sec: "rad-pano",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0148",
@@ -924,7 +929,7 @@ const items = [
     concept: "scan-benefit",
     sec: "rad-cbct",
     hy: "Weigh the added information against exposure.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0164",
@@ -945,7 +950,7 @@ const items = [
     concept: "implant-phase",
     sec: "rad-cbct",
     hy: "The indication changes with the stage of care.",
-    checked: null },
+    checked: R4 },
 
   { ...BASE,
     id: "b-rad-0150",
@@ -963,7 +968,7 @@ const items = [
     diff: 1,
     concept: "socket-outline",
     sec: "rad-landmarks",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0151",
@@ -982,7 +987,7 @@ const items = [
     diff: 2,
     concept: "foramen-mimic",
     sec: "rad-landmarks",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0152",
@@ -1002,7 +1007,7 @@ const items = [
     concept: "early-caries",
     sec: "rad-reading",
     hy: "Detection and treatment thresholds differ.",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0153",
@@ -1023,7 +1028,7 @@ const items = [
     concept: "bone-severity",
     sec: "rad-reading",
     hy: "Use attachment data when available.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0154",
@@ -1043,7 +1048,7 @@ const items = [
     concept: "apical-correlation",
     sec: "rad-reading",
     hy: "Clinical and radiographic findings can diverge.",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0155",
@@ -1063,7 +1068,7 @@ const items = [
     concept: "apical-pattern",
     sec: "rad-lesions",
     hy: "Relate density to tooth status.",
-    checked: null },
+    checked: R3 },
 
   { ...BASE,
     id: "b-rad-0156",
@@ -1083,7 +1088,7 @@ const items = [
     diff: 3,
     concept: "jaw-pattern",
     sec: "rad-lesions",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0157",
@@ -1102,7 +1107,7 @@ const items = [
     diff: 2,
     concept: "opaque-mass",
     sec: "rad-lesions",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0158",
@@ -1120,7 +1125,7 @@ const items = [
     diff: 2,
     concept: "sensor-turnover",
     sec: "rad-safety",
-    checked: null },
+    checked: R2 },
 
   { ...BASE,
     id: "b-rad-0159",
@@ -1139,7 +1144,7 @@ const items = [
     diff: 2,
     concept: "switch-turnover",
     sec: "rad-safety",
-    checked: null },
+    checked: R1 },
 
   { ...BASE,
     id: "b-rad-0160",
@@ -1158,20 +1163,20 @@ const items = [
     concept: "pregnancy-role",
     sec: "rad-safety",
     hy: "Separate patient advice from staff protection.",
-    checked: null },
+    checked: R2 },
 ];
 
 const cases = [
-  { 
+  {
     id: "c-rad-0001",
     units: ["rad"],
     box: {"patient": "Female, 16 years old", "cc": "\"Food gets stuck on the upper right.\" (2 months)", "hx": ["Seasonal allergic rhinitis", "High caries risk per AAPD assessment", "Last caries review with images six months ago"], "findings": ["Blood pressure 110/68 mm Hg", "Posterior contacts are closed", "No spontaneous pain"]},
     stim: ["img-rad-0002"],
     items: ["b-rad-0101", "b-rad-0102", "b-rad-0103", "b-rad-0104"],
     added: "2026-12-20",
-    checked: null },
+    checked: R3 },
 
-  { 
+  {
     id: "c-rad-0002",
     units: ["rad"],
     box: {"patient": "Male, 33 years old", "cc": "\"My front teeth have moved.\" (8 months)", "hx": ["Seasonal allergic rhinitis", "Remote injury to lower incisors"], "findings": ["Blood pressure 118/74 mm Hg", "Neither lower central incisor responds to repeated cold or electric testing", "Adjacent teeth respond normally", "No tenderness to percussion or palpation", "No spontaneous pain or pain on biting"]},
@@ -1179,52 +1184,52 @@ const cases = [
     items: ["b-rad-0105", "b-rad-0106", "b-rad-0107", "b-rad-0161", "b-rad-0109"],
     beats: {},
     added: "2026-12-20",
-    checked: null },
+    checked: R4 },
 
-  { 
+  {
     id: "c-rad-0003",
     units: ["rad"],
     box: {"patient": "Female, 59 years old", "cc": "\"I need my missing teeth replaced.\" (1 year)", "hx": ["Seasonal allergic rhinitis", "Several implants and fixed restorations"], "findings": ["Blood pressure 122/76 mm Hg", "Upper posterior edentulous space", "The referring clinician also suspects an extra unerupted tooth near the upper incisors"]},
     stim: ["img-rad-0004"],
     items: ["b-rad-0110", "b-rad-0111", "b-rad-0165", "b-rad-0113"],
     added: "2026-12-20",
-    checked: null },
+    checked: R5 },
 
-  { 
+  {
     id: "c-rad-0004",
     units: ["rad"],
     box: {"patient": "Male, 57 years old", "cc": "\"I want an implant.\" (Lower premolar lost 2 years ago)", "hx": ["Seasonal allergic rhinitis", "No prior implant surgery"], "findings": ["Blood pressure 124/78 mm Hg", "Healed mandibular premolar site", "Initial panoramic study leaves the course of the adjacent nerve uncertain"]},
     stim: [],
     items: ["b-rad-0114", "b-rad-0115", "b-rad-0116", "b-rad-0166"],
     added: "2026-12-20",
-    checked: null },
+    checked: R5 },
 
-  { 
+  {
     id: "c-rad-0005",
     units: ["rad"],
     box: {"patient": "Female, 31 years old", "cc": "\"It hurts to bite.\" (3 days)", "hx": ["Pregnant, 10 weeks", "Takes a prenatal vitamin daily"], "findings": ["Pulse 76 beats per minute", "Tooth 30 tender to percussion", "Old bitewing excludes the apices", "The office uses phosphor plates"]},
     stim: [],
     items: ["b-rad-0118", "b-rad-0119", "b-rad-0120", "b-rad-0121"],
     added: "2026-12-20",
-    checked: null },
+    checked: R2 },
 
-  { 
+  {
     id: "c-rad-0006",
     units: ["rad"],
     box: {"patient": "Male, 62 years old", "cc": "\"Food catches by my back tooth.\" (3 months)", "hx": ["Seasonal allergic rhinitis", "Previous periodontal treatment"], "findings": ["Blood pressure 124/76 mm Hg", "Deep distal pocket and clinical furcation involvement at tooth 19", "Interdental attachment measurements are available", "The referral includes a recent diagnostic bitewing"]},
     stim: [],
     items: ["b-rad-0122", "b-rad-0123", "b-rad-0124", "b-rad-0125", "b-rad-0126"],
     added: "2026-12-20",
-    checked: null },
+    checked: R4 },
 
-  { 
+  {
     id: "c-rad-0007",
     units: ["rad"],
     box: {"patient": "Male, 24 years old", "cc": "\"My wisdom tooth aches.\" (1 week)", "hx": ["Seasonal allergic rhinitis", "Referred for third molar assessment"], "findings": ["Blood pressure 116/72 mm Hg", "Impacted mandibular third molar", "Panoramic report describes root darkening and loss of the white canal border", "A second faint image of a single earring appears higher on the opposite side"]},
     stim: [],
     items: ["b-rad-0127", "b-rad-0128", "b-rad-0129", "b-rad-0130"],
     added: "2026-12-20",
-    checked: null },
+    checked: R2 },
 ];
 
 module.exports = { items, cases };

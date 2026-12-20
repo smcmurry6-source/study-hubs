@@ -36,8 +36,9 @@ is 1.5 MB across the individually gzipped content files.
 facts and 36 checked questions. The three cases cover a cheek injury, warfarin and an oral tumor. See the [review](../../docs/boards/verify/gpath-notes/review.md)
 and [Part B handoff](../../docs/boards/NEXT.md).
 
-**Oral radiology and imaging** (U6, 2026-12-19) has Core and Deep dive notes in ten sections.
-The converter lists it as upcoming until Part B. See the [review](../../docs/boards/verify/rad-notes/review.md)
+**Oral radiology and imaging** (U6, 2026-12-20) has ten sections, 60 checked questions and seven cases.
+Six licensed radiographs appear in three cases and three standalones. The hub now loads figures.
+See the [review](../../docs/boards/verify/rad-notes/review.md)
 and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assignments.
 
 ## Before you work on it

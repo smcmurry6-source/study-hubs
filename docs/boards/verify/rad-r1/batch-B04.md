@@ -450,4 +450,3 @@ D. Electrons slowing near nuclei in the target
   - College Physics 2e, 30.4 X Rays: Atomic Origins and Applications (30.4, maximum photon energy): "The highest-energy x ray produced is one for which all of the electron’s energy was converted to photon energy."
   - College Physics 2e, 30.4 X Rays: Atomic Origins and Applications (30.4, maximum photon energy): "a 100-kV accelerating voltage produces x-ray photons with a maximum energy of 100 keV"
   - College Physics 2e, 30.4 X Rays: Atomic Origins and Applications (30.4, maximum photon energy): "an incident electron’s energy is not usually converted entirely into photon energy."
-

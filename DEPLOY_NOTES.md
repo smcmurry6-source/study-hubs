@@ -32,6 +32,10 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-20 (Boards branch only, oral radiology and imaging)** — Added 60 checked questions,
+  including 30 in seven patient cases. Six licensed radiographs appear with credits.
+  Corrected the ADA caries source date. [Boards](vault/hubs/boards.md).
+
 - **2026-12-19 (Boards branch only, oral radiology and imaging)** — Added U6 as upcoming with
   two levels of notes, five licensed radiographs and a plan for 60 questions. [Boards](vault/hubs/boards.md).
 

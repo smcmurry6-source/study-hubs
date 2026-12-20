@@ -269,4 +269,3 @@ D. Stage IV
   - Staging and Grading Periodontitis (chart) (p. 1, Complexity): "Max. probing depth • Max. probing depth In addition to In addition to ≤4 mm ≤5 mm"
   - Staging and Grading Periodontitis (chart) (p. 1, Complexity): "Secondary occlusal trauma Complexity • Furcation involvement (tooth mobility degree ≥2) Class II or III"
   - Staging and Grading Periodontitis (chart) (p. 1, Complexity): "< 20 remaining teeth (10 opposing pairs)"
-

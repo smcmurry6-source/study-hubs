@@ -45,4 +45,3 @@ D. Periapical imaging to compare crestal bone levels at the premolar site
   - X-Rays/Radiographs (Oral Health Topics) (Dental Imaging Safety): "Incorporating CBCT only when lower-exposure options will not provide the necessary diagnostic information"
 - RXS-16 [verified]: For postoperative implant assessment the ACP recommends periapical or panoramic views, or both.
   - Diagnostic Imaging in the Treatment Planning, Surgical, and Prosthodontic Aspects of Implant Dentistry: Position Statement of the American College of Prosthodontists (Imaging for postoperative implant care): "Conventional periapical and/or panoramic radiographs for postoperative assessment of implants are recommended."
-
