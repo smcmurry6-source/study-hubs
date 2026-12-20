@@ -1,0 +1,61 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "R03 dismisses C on the premise that probing can overestimate a defect only if the bitewing depicts it fully. Both methods can err in opposite directions, and repeat probing can reproduce the same error. RAD-2 supports a tendency toward underestimation on 2D imaging, which favors A but cannot establish which measurement is correct in this patient.",
+        "suggestion": "Keep A as the best-supported interpretation. Explain that probing can overestimate involvement, but the case offers no specific evidence of overprobing and the discrepancy fits the documented tendency of 2D images to understate furcation defects."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "R07 B and C differ in timing but both use exactly the same coverage that the box says excludes the apices. This tests the same limitation twice.",
+        "suggestion": "Consider replacing C with a panoramic survey and explain why a targeted periapical view is preferred for a localized apical concern."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]
