@@ -342,6 +342,11 @@
    "cites": [
     {
      "src": "ada-anticoag",
+     "loc": "Conclusions",
+     "quote": "timing the dental intervention as late as possible after last dose of anticoagulant"
+    },
+    {
+     "src": "ada-anticoag",
      "loc": "Newer anticoagulants",
      "quote": "consideration may be given, in consultation with and on advice of the patient's physician, to postponing the timing of the daily dose"
     },
