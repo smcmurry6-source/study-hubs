@@ -146,22 +146,36 @@ const items = [
     hy: 'A joint prosthesis is easily confused with the cardiac-valve indication for IE prophylaxis.',
     checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
-  { ...BASE, id: 'b-medcx-0113', case: 'c-medcx-0004', phase: 'plan',
-    stem: 'Which plan for apixaban best fits this single simple extraction?',
-    choices: ['Continue the prescribed apixaban regimen',
-      'Stop apixaban for a week and bridge with heparin',
-      'Check an INR on the morning of extraction',
-      'Replace apixaban with aspirin for one week'], answer: 0,
-    ex: 'Most dental procedures, including a simple extraction, do not require a DOAC change. The tempting wrong answer is an INR check, which is not used to monitor apixaban.',
-    why: ['Correct. Continue apixaban for most dental procedures.',
-      'A week-long interruption and bridging are not the routine plan for a simple extraction.',
-      'Apixaban is not monitored with an INR.',
-      'Changing to another antithrombotic is not a dental-office substitute for the prescribed regimen.'],
-    cue: 'For most dental procedures, continue the prescribed DOAC.',
-    refs: ['AC-3'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
-    concept: 'doac-dental-management', sec: 'medcx-bleeding',
-    hy: 'Most dental procedures do not require a DOAC change; a higher-risk plan needs the physician.',
-    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-10-13',
+    checked: null,
+    id: 'b-medcx-0113',
+    case: 'c-medcx-0004',
+    phase: 'plan',
+    stem: 'She takes apixaban at 9 a.m. and 9 p.m. Her physician recommends using appointment timing alone to reduce bleeding risk. Which extraction time best fits that plan?',
+    choices: [ '8 a.m.', '10 a.m.', 'Noon', '2 p.m.' ],
+    answer: 0,
+    ex: 'When the physician recommends scheduling to reduce bleeding risk, aim for the end of a dosing interval. At 8 a.m., 11 hours have passed since the evening dose. The 2 p.m. slot is later in the day, but only 5 hours after her morning dose.',
+    why: [
+      'Correct. The 8 a.m. slot gives the longest interval since her last dose without changing her regimen.',
+      'The 10 a.m. slot is just 1 hour after the morning dose, near the start of a new interval.',
+      'By noon only 3 hours have passed since the morning dose, compared with 11 hours at 8 a.m.',
+      'Counting from the evening dose overlooks the morning dose, which she takes 5 hours before this slot.'
+    ],
+    cue: 'Count back to the most recent dose, including any dose due before the appointment.',
+    refs: [ 'AC-3' ],
+    cc: 'CC8',
+    fk: 'FK8',
+    cog: 3,
+    diff: 2,
+    concept: 'doac-dental-management',
+    sec: 'medcx-bleeding',
+    hy: 'For higher bleeding risk, the physician may recommend timing the procedure late in a dosing interval.',
+    fixed: true
+  },
 
   { ...BASE, id: 'b-medcx-0114', case: 'c-medcx-0004', phase: 'plan',
     stem: 'What should the dental team do with her clopidogrel before this extraction?',
@@ -195,19 +209,36 @@ const items = [
     concept: 'antiplatelet-and-coronary-stent', sec: 'medcx-bleeding',
     checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
-  { ...BASE, id: 'b-medcx-0118', case: 'c-medcx-0005', phase: 'plan',
-    stem: 'His counts in the box come from today’s blood draw. Under the archived NIDCR guide, how recent must blood work be before oral surgery during chemotherapy?',
-    choices: ['Within 24 hours', 'Within 72 hours', 'Within 7 days', 'Within 30 days'], answer: 0, fixed: true,
-    ex: 'During chemotherapy, the archived NIDCR guide asks for blood work within 24 hours before oral surgery or another invasive procedure, and for a consult with the oncologist before any procedure. His counts from today fall within that window. The tempting wrong answer is 72 hours, which sounds recent but is outside it.',
-    why: ['Correct. The archived NIDCR guide asks for blood work within 24 hours before oral surgery or another invasive procedure.',
-      'Seventy-two hours is outside the guide’s 24-hour window.',
-      'A week-old count is outside the guide’s 24-hour window.',
-      'A month-old count is far outside the guide’s 24-hour window.'],
-    cue: 'Archived NIDCR guide: blood work within 24 hours before invasive care during chemotherapy.',
-    refs: ['CH-2'], cc: 'CC8', fk: 'FK6', cog: 1, diff: 1,
-    concept: 'cancer-treatment-blood-counts', sec: 'medcx-cancer-mronj',
-    hy: 'Numeric blood-count cutoffs differ by source, so source attribution is essential.',
-    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-10-13',
+    checked: null,
+    id: 'b-medcx-0118',
+    case: 'c-medcx-0005',
+    phase: 'plan',
+    stem: 'If extraction is tentatively scheduled for Friday at 10 a.m., when is the earliest repeat blood draw that meets the archived NIDCR guide’s timing recommendation?',
+    choices: [ 'Wednesday at 10 a.m.', 'Thursday at 10 a.m.', 'Thursday at 4 p.m.', 'Friday at 8 a.m.' ],
+    answer: 1,
+    fixed: true,
+    ex: 'His counts from 3 days ago are too old under the archived NIDCR guide. It calls for blood work in the 24 hours preceding invasive care during chemotherapy. Wednesday morning would leave a 48-hour gap, so the window opens Thursday at 10 a.m.',
+    why: [
+      'Wednesday morning is 48 hours before surgery, twice the recommended interval.',
+      'Correct. Thursday at 10 a.m. is exactly 24 hours before the planned extraction.',
+      'Thursday afternoon is within 24 hours of surgery, but the window opens 6 hours earlier.',
+      'A same-day draw meets the timing recommendation, but the guide also allows a draw the previous morning.'
+    ],
+    cue: 'The archived NIDCR guide puts the blood draw in the day before surgery.',
+    refs: [ 'CH-2' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 2,
+    diff: 2,
+    concept: 'cancer-treatment-blood-counts',
+    sec: 'medcx-cancer-mronj',
+    hy: 'Distinguish the archived NIDCR timing recommendation from current individualized treatment decisions.'
+  },
 
   { ...BASE, id: 'b-medcx-0119', case: 'c-medcx-0005', phase: 'plan',
     stem: 'Which analgesic plan after the extraction best fits his kidney disease?',
@@ -292,19 +323,39 @@ const items = [
     hy: 'Early intramuscular epinephrine and EMS activation take priority over antihistamines.',
     checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
-  { ...BASE, id: 'b-medcx-0124', case: 'c-medcx-0007', phase: 'plan',
-    stem: 'When should the uncomplicated restorative treatment be provided?',
-    choices: ['Wait until after delivery to repair the broken restoration', 'Treat it now with routine local anesthesia',
-      'Avoid local anesthesia and complete the restoration without it', 'Request obstetric clearance before routine restorative care'], answer: 1,
-    ex: 'Needed restorative dental care and local anesthesia can be provided throughout pregnancy. The tempting wrong answer turns a comfort convention about elective care into a rule that delays treatment.',
-    why: ['Pregnancy alone does not require postponing restorative care until after delivery.',
-      'Correct. Routine restorative care and local anesthesia are considered safe throughout pregnancy.',
-      'Routine local anesthesia is appropriate for needed restorative treatment during pregnancy.',
-      'Routine restorative care does not require obstetric clearance in every uncomplicated pregnancy.'],
-    cue: 'Pregnancy alone does not delay needed dental care or local anesthesia.',
-    refs: ['PG-1', 'PG-4'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
-    concept: 'pregnancy-dental-care-and-medications', sec: 'medcx-pregnancy',
-    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-10-13',
+    checked: null,
+    id: 'b-medcx-0124',
+    case: 'c-medcx-0007',
+    phase: 'plan',
+    stem: 'She usually receives lidocaine with epinephrine and nitrous oxide sedation. Which change, if any, does the ADA advise because of pregnancy?',
+    choices: [
+      'Omit epinephrine from the local anesthetic',
+      'Omit nitrous oxide sedation',
+      'Omit both epinephrine and nitrous oxide',
+      'Keep the usual anesthetic and sedation'
+    ],
+    answer: 1,
+    ex: 'The ADA advises pregnant patients to avoid nitrous oxide exposure. She can receive lidocaine with epinephrine for the repair. Omitting epinephrine as well would add a restriction the ADA does not recommend.',
+    why: [
+      'Removing epinephrine leaves the nitrous oxide exposure that the ADA advises against.',
+      'Correct. She can receive lidocaine with epinephrine, and the ADA advises avoiding nitrous oxide during pregnancy.',
+      'Plain lidocaine is an option, but pregnancy alone does not require removing epinephrine.',
+      'The usual plan includes nitrous oxide, which the ADA advises avoiding even in the second trimester.'
+    ],
+    cue: 'Lidocaine with epinephrine is acceptable in pregnancy. Skip nitrous oxide.',
+    refs: [ 'PG-1', 'PG-4', 'PG-5' ],
+    cc: 'CC8',
+    fk: 'FK8',
+    cog: 2,
+    diff: 2,
+    concept: 'pregnancy-dental-care-and-medications',
+    sec: 'medcx-pregnancy'
+  },
 
   { ...BASE, id: 'b-medcx-0125', case: 'c-medcx-0007', phase: 'plan',
     stem: 'What infection-control approach is appropriate for her chronic hepatitis B?',
@@ -321,21 +372,39 @@ const items = [
     refs: ['HEP-1'], cc: 'CC1', fk: 'FK5', cog: 2, diff: 1,
     concept: 'infectious-disease-precautions-and-pep', sec: 'medcx-infectious',
     checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
-  { ...BASE, id: 'b-medcx-0126', case: 'c-medcx-0008', phase: 'plan',
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-10-13',
+    checked: null,
+    id: 'b-medcx-0126',
+    case: 'c-medcx-0008',
+    phase: 'plan',
     stem: 'His hematologist confirms that his sickle cell disease is stable. Which plan best fits the restoration?',
-    choices: ['A short morning visit, with lidocaine and epinephrine for the injection',
+    choices: [
+      'A short morning visit, with lidocaine and epinephrine for the injection',
       'A short morning visit, with prilocaine for the injection',
       'One long visit that finishes his remaining dental work',
-      'A short morning visit under general anesthesia, to avoid stress'], answer: 0,
-    ex: 'Stress, dehydration and infection can trigger a sickle cell crisis, so care for a stable patient uses short, stress-free morning appointments, good hydration and prompt treatment of infection. For the injection, prilocaine is relatively contraindicated because of the risk of methemoglobinemia, and lidocaine with epinephrine is a suitable choice. The tempting wrong answer is prilocaine, chosen without knowing that sickle cell disease is a methemoglobinemia risk.',
-    why: ['Correct. Short, low-stress morning visits suit stable sickle cell disease, and lidocaine with epinephrine is a suitable anesthetic; prilocaine is the one to avoid.',
+      'A short morning visit under general anesthesia, to avoid stress'
+    ],
+    answer: 0,
+    ex: 'Stress can trigger a sickle cell crisis, so a short morning visit suits his single restoration. Older advice to avoid vasoconstrictors in sickle cell disease lacks support, and dental experts consider lidocaine with epinephrine appropriate when the disease is stable. Choosing prilocaine to avoid epinephrine overlooks the increased risk of methemoglobinemia, a relative contraindication to prilocaine.',
+    why: [
+      'Correct. Short, low-stress morning visits suit stable sickle cell disease, and lidocaine with epinephrine is a suitable anesthetic; prilocaine is the one to avoid.',
       'Prilocaine is relatively contraindicated in sickle cell disease because of the risk of methemoglobinemia.',
       'Long, complicated procedures are avoided, since stress is a common trigger of a sickle cell crisis.',
-      'General anesthesia is for highly anxious patients who need extensive treatment, not a single restoration.'],
+      'General anesthesia is for highly anxious patients who need extensive treatment, not a single restoration.'
+    ],
     cue: 'Stable sickle cell disease: short, low-stress morning visits and hydration; avoid prilocaine.',
-    refs: ['SCD-1', 'SCD-3', 'SCD-4', 'SCD-5'], cc: 'CC8', fk: 'FK6', cog: 2, diff: 2,
-    concept: 'sickle-cell-dental-planning', sec: 'medcx-sickle-transplant',
-    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
+    refs: [ 'SCD-1', 'SCD-3', 'SCD-4', 'SCD-5' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 2,
+    diff: 2,
+    concept: 'sickle-cell-dental-planning',
+    sec: 'medcx-sickle-transplant'
+  },
 
   { ...BASE, id: 'b-medcx-0127', case: 'c-medcx-0008', phase: 'tx',
     stem: 'During the planned local-anesthetic injection, he becomes pale and nauseated, briefly loses consciousness, and has a few arm jerks. He is unresponsive and has been placed supine in the chair. Using the ADA’s basic emergency sequence, which step comes next?',
@@ -369,21 +438,39 @@ const items = [
     concept: 'vasovagal-syncope-response', sec: 'medcx-emergencies',
     checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
 
-  { ...BASE, id: 'b-medcx-0130', case: 'c-medcx-0008', phase: 'tx',
-    stem: 'A few minutes later, while resting in the chair, he suddenly cannot lift his right arm and his speech is slurred. What is the best response?',
-    choices: ['Raise his legs and wait for him to recover',
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-10-13',
+    checked: null,
+    id: 'b-medcx-0130',
+    case: 'c-medcx-0008',
+    phase: 'tx',
+    stem: 'Minutes after briefly losing consciousness during the injection, he suddenly cannot lift his right arm and his speech is slurred. What should staff do?',
+    choices: [
+      'Raise his legs and wait for him to recover',
       'Call 911 now',
       'Observe him for 15 minutes, then reassess',
-      'Check his glucose, then decide whether to call 911'], answer: 1,
-    ex: 'Sudden weakness of one arm and trouble speaking are stroke warning signs, which B.E. F.A.S.T. screens for, and the response is to call 911 right away. The earlier faint does not explain new one-sided signs. The tempting wrong answer is to watch him and reassess, which loses time.',
-    why: ['Raising the legs is for a faint, and a faint does not cause new one-sided weakness or slurred speech.',
+      'Check his glucose, then decide whether to call 911'
+    ],
+    answer: 1,
+    ex: 'Sudden arm weakness on one side and slurred speech suggest a stroke, even at age 27. Assuming that these new signs are routine effects of his sickle cell disease or the earlier faint could delay care. Call 911 immediately and tell EMS about his sickle cell disease and the brief loss of consciousness with arm jerks. Waiting 15 minutes for another quick recovery costs valuable time.',
+    why: [
+      'Raising the legs is for a faint, and a faint does not cause new one-sided weakness or slurred speech.',
       'Correct. Sudden one-sided arm weakness and slurred speech are stroke warning signs: call 911 right away.',
       'Waiting delays care; sudden one-sided weakness and slurred speech need emergency help now.',
-      'A glucose check must not delay the 911 call for sudden one-sided weakness and slurred speech.'],
+      'A glucose check must not delay the 911 call for sudden one-sided weakness and slurred speech.'
+    ],
     cue: 'Sudden one-sided weakness or speech trouble: stroke signs, call 911 now.',
-    refs: ['EM-6'], cc: 'CC1', fk: 'FK6', cog: 3, diff: 2,
-    concept: 'stroke-recognition', sec: 'medcx-emergencies',
-    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
+    refs: [ 'EM-6' ],
+    cc: 'CC1',
+    fk: 'FK6',
+    cog: 3,
+    diff: 2,
+    concept: 'stroke-recognition',
+    sec: 'medcx-emergencies'
+  },
 
   { ...BASE, id: 'b-medcx-0133', phase: 'clear',
     pbox: { patient: 'Male, 70 years old', cc: '"I am here for a cleaning." (routine visit)',
@@ -1139,7 +1226,552 @@ const items = [
     cue: 'Pregnant with a toothache: treat now. The second-trimester habit is for elective care.',
     refs: ['PG-1', 'PG-4', 'EN-4'], cc: 'CC1', cc2: ['CC20'], fk: 'FK6', cog: 2, diff: 2,
     concept: 'pregnancy-emergency-timing', sec: 'medcx-pregnancy',
-    added: '2026-10-11', checked: { on: '2026-10-13', by: 'claude-sonnet subagent x2 (same family as writer)', round: 2 } }
+    added: '2026-10-11', checked: { on: '2026-10-13', by: 'claude-sonnet subagent x2 (same family as writer)', round: 2 } },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0161',
+    case: 'c-medcx-0001',
+    phase: 'plan',
+    stem: 'At her next visit, BP is 168/96, then 154/92 mm Hg after rest. Which BP plan fits the ADA Practical Guide?',
+    choices: [
+      'Defer until BP falls below 140/90',
+      'Proceed with BP checks every 10–15 minutes',
+      'Defer for written physician guidance',
+      'Proceed with routine monitoring'
+    ],
+    answer: 3,
+    ex: 'The repeat reading of 154/92 is below both ADA dental thresholds, so she can proceed without extra BP measures. Waiting for a reading below 140/90 confuses the 2017 ACC/AHA boundary for stage 2 hypertension with the ADA decision about elective care. Checks every 10–15 minutes apply to certain dental emergencies involving pain.',
+    why: [
+      'The 2017 ACC/AHA stage 2 cutoffs classify BP. The ADA allows routine care at 154/92.',
+      'Frequent checks apply when pain contributes to high BP during a dental emergency. Her extraction is elective.',
+      'Written guidance can allow care despite persistent elevation. Her repeat BP is already below 160/100.',
+      'Correct. On repeat measurement, both systolic and diastolic values fall within the ADA range for routine care.'
+    ],
+    cue: 'Use the repeat BP to plan care, even if the hypertension stage stays the same.',
+    refs: [ 'BP-3', 'BP-1' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 3,
+    diff: 2,
+    concept: 'ada-dental-bp-action',
+    sec: 'medcx-vitals-bp',
+    hy: 'The ADA dental guide and the surgical guideline use different thresholds, so the source must be recognized.'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0162',
+    case: 'c-medcx-0001',
+    phase: 'clear',
+    stem: 'Which procedure in place of her valve replacement 18 months ago would leave the AHA endocarditis prophylaxis decision unchanged?',
+    choices: [
+      'Coronary stent placement',
+      'Dual-chamber pacemaker implantation',
+      'Mitral annuloplasty with a ring',
+      'Complete device closure of a septal defect'
+    ],
+    answer: 2,
+    ex: 'Her transcatheter aortic prosthesis qualifies her for prophylaxis before extraction. A mitral annuloplasty ring also qualifies because the AHA includes prosthetic material used in valve repair. Complete septal closure with a device is tempting, but the six-month period for that repair has passed.',
+    why: [
+      'A coronary stent is a vascular implant and does not qualify on its own.',
+      'An implanted pacemaker is an electronic device outside the AHA high-risk groups.',
+      'Correct. An annuloplasty ring qualifies as prosthetic material used to repair a heart valve.',
+      'With complete closure and no residual defect, the indication for a septal repair device ends after six months.'
+    ],
+    cue: 'A valve repair ring counts alongside a replacement valve.',
+    refs: [ 'IE-1', 'IE-2', 'IE-3', 'IE-4' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 3,
+    diff: 3,
+    concept: 'ie-prophylaxis-high-risk-cardiac-history',
+    sec: 'medcx-cardio-ie',
+    hy: 'Only four defined cardiac groups qualify, making familiar implants and valve diagnoses important distractors.'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0163',
+    case: 'c-medcx-0003',
+    phase: 'plan',
+    stem: 'At a later cleaning, his first BP is 174/94 mm Hg. He feels well. What does the ADA Practical Guide recommend next?',
+    choices: [
+      'Recheck BP before deciding about treatment',
+      'Defer cleaning and refer to his physician',
+      'Start cleaning and check BP every 10–15 minutes',
+      'Begin cleaning with routine monitoring'
+    ],
+    answer: 0,
+    ex: 'The systolic reading exceeds 160 mm Hg even though the diastolic reading is below 100. The ADA calls for another measurement at this visit. Deferring the cleaning and referring him now would treat the first reading as confirmed. His earlier visit does not supply today’s repeat reading.',
+    why: [
+      'Correct. A systolic value of 174 mm Hg warrants a second reading before deciding on elective care.',
+      'Deferral and referral follow persistent elevation without applicable physician guidance. Today’s value has yet to be repeated.',
+      'Frequent BP checks during treatment apply to pain-related dental emergencies. He is here for routine care.',
+      'The 2017 ACC/AHA threshold of 180/110 concerns elective major surgery. The ADA calls for a repeat at 174/94.'
+    ],
+    cue: 'One high component triggers a recheck at the current visit.',
+    refs: [ 'BP-3', 'BP-4' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 2,
+    diff: 2,
+    concept: 'ada-dental-bp-action',
+    sec: 'medcx-vitals-bp',
+    hy: 'The ADA dental guide and the surgical guideline use different thresholds, so the source must be recognized.'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0164',
+    case: 'c-medcx-0004',
+    phase: 'tx',
+    stem: 'How does topical tranexamic acid help control bleeding from the extraction socket?',
+    choices: [
+      'By increasing platelet aggregation',
+      'By accelerating thrombin formation',
+      'By limiting fibrin breakdown',
+      'By promoting fibrin cross-linking'
+    ],
+    answer: 2,
+    ex: 'Tranexamic acid is an antifibrinolytic that helps the socket clot persist. Cross-linking also strengthens a clot, but tranexamic acid protects fibrin that has already formed.',
+    why: [
+      'Platelet aggregation builds the initial plug. Tranexamic acid acts on the breakdown of fibrin.',
+      'Thrombin helps form fibrin. Tranexamic acid slows the loss of fibrin once it forms.',
+      'Correct. Slowing fibrinolysis helps preserve the clot at the extraction site.',
+      'Cross-linking reinforces the fibrin network. Tranexamic acid limits its breakdown instead.'
+    ],
+    cue: 'An antifibrinolytic protects existing fibrin.',
+    refs: [ 'AC-5' ],
+    cc: 'CC8',
+    fk: 'FK8',
+    cog: 1,
+    diff: 2,
+    concept: 'local-hemostasis',
+    sec: 'medcx-bleeding'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0165',
+    case: 'c-medcx-0005',
+    phase: 'plan',
+    stem: 'According to the ADA, which information from oncology best guides the decision to extract tooth 30 during chemotherapy?',
+    choices: [
+      'His current ANC and baseline kidney function',
+      'His latest platelet count and prior recovery time',
+      'His current regimen and expected neutrophil nadir',
+      'His latest blood counts and clinical status'
+    ],
+    answer: 3,
+    ex: 'Both his platelet count and his ANC matter because extraction carries bleeding and infection risks. Published thresholds vary, so the ADA advises reviewing his overall health and blood counts with oncology. Even a new platelet count paired with a history of quick recovery would leave his present infection risk unclear.',
+    why: [
+      'The ANC helps assess infection risk, but baseline kidney function cannot tell the team whether his platelet count has recovered.',
+      'A platelet count and prior recovery time help assess bleeding risk but leave out his current neutrophil status.',
+      'A forecast of neutropenia helps plan future care but leaves his present platelet status unresolved.',
+      'Correct. Oncology can interpret his current counts in light of his overall health and the proposed extraction.'
+    ],
+    cue: 'For invasive care during chemotherapy, review present blood counts and health with oncology.',
+    refs: [ 'CH-7', 'CH-3' ],
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 3,
+    diff: 2,
+    concept: 'cancer-treatment-blood-counts',
+    sec: 'medcx-cancer-mronj',
+    hy: 'Published platelet thresholds vary, so oncology input matters when planning invasive dental care.'
+  },
+
+  {
+    lec: 'medcx',
+    type: 'mcq',
+    ov: { inbde: 'DoD2018/CG2026' },
+    added: '2026-12-20',
+    checked: null,
+    id: 'b-medcx-0166',
+    case: 'c-medcx-0008',
+    phase: 'tx',
+    stem: 'In a separate staff drill about jerking during an injection, an adult with epilepsy has seizures from 9:00 to 9:02 and 9:03 to 9:07. Under CDC guidance, when does timing alone first warrant emergency help?',
+    choices: [ '9:00', '9:03', '9:05', '9:06' ],
+    answer: 1,
+    fixed: true,
+    ex: 'The second seizure starts at 9:03, just one minute after the first ends. That rapid recurrence warrants emergency help even though neither seizure lasts longer than five minutes. Waiting until 9:05 counts the gap as seizure time and misses the earlier reason to act.',
+    why: [
+      'The onset of a single seizure in someone with known epilepsy does not by itself meet a timing criterion.',
+      'Correct. A second seizure begins only one minute after the first ends, meeting the CDC criterion for rapid recurrence.',
+      'Five minutes have passed since onset, but the seizures were interrupted. Recurrence already warranted help at 9:03.',
+      'Adding the two seizure durations gives five minutes at 9:06. The second seizure itself already met the recurrence criterion at 9:03.'
+    ],
+    cue: 'Time each seizure separately. A quick recurrence warrants emergency help on its own.',
+    refs: [ 'EM-7' ],
+    cc: 'CC9',
+    fk: 'FK6',
+    cog: 3,
+    diff: 2,
+    concept: 'seizure-first-aid',
+    sec: 'medcx-emergencies'
+  },
+
+  {
+    id: 'b-medcx-0167',
+    lec: 'medcx',
+    type: 'mcq',
+    case: 'c-medcx-0009',
+    phase: 'clear',
+    stem: 'Her right forearm contains an arteriovenous graft. Which sites should the team use to measure blood pressure and then draw blood?',
+    choices: [
+      'Left upper arm cuff, left hand draw',
+      'Left upper arm cuff, right hand draw',
+      'Right upper arm cuff, left hand draw',
+      'Right upper arm cuff, right hand draw'
+    ],
+    answer: 0,
+    ex: 'Protect the entire right arm because it contains the dialysis graft. Moving the cuff to the left arm but drawing from the right hand still uses the access arm. A blood draw on that side requires approval from the dialysis team.',
+    why: [
+      'Correct. Both procedures use the arm opposite the graft.',
+      'The cuff is on the appropriate side, but a vein below the graft is still in the access limb.',
+      'The left hand is appropriate, but inflating the cuff above the graft still compresses the access arm.',
+      'Sites on either side of the graft still expose the access arm to both cuff pressure and venipuncture.'
+    ],
+    cue: 'Protect the whole access arm, including the hand.',
+    refs: [ 'CKD-8' ],
+    ov: { inbde: 'DoD2018/CG2026' },
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 2,
+    diff: 2,
+    concept: 'hemodialysis-access-arm-protection',
+    sec: 'medcx-kidney-liver-endocrine',
+    added: '2026-12-20',
+    checked: null
+  },
+
+  {
+    id: 'b-medcx-0168',
+    lec: 'medcx',
+    type: 'mcq',
+    case: 'c-medcx-0009',
+    phase: 'clear',
+    stem: 'She reports prolonged oozing from cuts since before her first dialysis session or heparin exposure. Today’s hemoglobin (12.8 g/dL) and platelet count (224,000/mm³) are normal. Which explanation best fits the entire history?',
+    choices: [
+      'Severe anemia from kidney disease',
+      'Platelet dysfunction from kidney disease',
+      'Thrombocytopenia from kidney disease',
+      'Residual anticoagulation from dialysis heparin'
+    ],
+    answer: 1,
+    ex: 'Kidney failure can impair platelet function even when the platelet count is normal. Heparin can contribute to bleeding now, but the prolonged oozing began before her first exposure. Her bleeding history warrants review with the nephrologist before extraction.',
+    why: [
+      'Anemia is common in advanced kidney disease, but a hemoglobin of 12.8 g/dL argues against severe anemia.',
+      'Correct. Platelets can be present in normal numbers yet function poorly enough to prolong bleeding.',
+      'Thrombocytopenia means too few platelets. Her count of 224,000/mm³ is normal.',
+      'Heparin could aggravate the problem, but it cannot explain bleeding that predates its use.'
+    ],
+    cue: 'A platelet count measures quantity. Ask how well the platelets work.',
+    refs: [ 'CKD-9', 'CKD-7' ],
+    ov: { inbde: 'DoD2018/CG2026' },
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 3,
+    diff: 2,
+    concept: 'ckd-platelet-function-and-bleeding',
+    sec: 'medcx-kidney-liver-endocrine',
+    added: '2026-12-20',
+    checked: null
+  },
+
+  {
+    id: 'b-medcx-0169',
+    lec: 'medcx',
+    type: 'mcq',
+    case: 'c-medcx-0009',
+    phase: 'plan',
+    fmt: 'least',
+    stem: 'She receives dialysis on Monday, Wednesday and Friday mornings. Which appointment for elective extraction of tooth 19 is LEAST consistent with common dental scheduling advice?',
+    choices: [ 'Tuesday at 2 p.m.', 'Thursday at 2 p.m.', 'Friday at 2 p.m.', 'Saturday at 2 p.m.' ],
+    answer: 2,
+    fixed: true,
+    ex: 'Friday afternoon follows a heparinized dialysis session that morning. Dental reviews generally favor the following day, such as Saturday, to reduce concern about lingering anticoagulation. Evidence for this timing is limited, so the team should individualize the plan with her nephrologist.',
+    why: [
+      "Tuesday follows Monday's session and fits the usual preference for a day without dialysis.",
+      "Thursday is the day after Wednesday's session, a commonly preferred time.",
+      'Correct. Friday afternoon falls on a dialysis day, when residual heparin may increase bleeding.',
+      "Saturday begins the weekend break, but it is also the day after Friday's treatment and fits the usual advice."
+    ],
+    cue: 'For elective invasive care, look for the day after dialysis.',
+    refs: [ 'CKD-7' ],
+    ov: { inbde: 'DoD2018/CG2026' },
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 2,
+    diff: 2,
+    concept: 'hemodialysis-invasive-care-timing',
+    sec: 'medcx-kidney-liver-endocrine',
+    added: '2026-12-20',
+    checked: null
+  },
+
+  {
+    id: 'b-medcx-0170',
+    lec: 'medcx',
+    type: 'mcq',
+    case: 'c-medcx-0010',
+    phase: 'plan',
+    stem: 'While awaiting a hemostatic plan from his hematologist, which treatment can generally proceed?',
+    choices: [
+      'Extract tooth 19 using buccal infiltration',
+      'Restore tooth 30 using an inferior alveolar nerve block',
+      'Extract tooth 19 using an inferior alveolar nerve block',
+      'Restore tooth 30 using buccal infiltration'
+    ],
+    answer: 3,
+    fixed: false,
+    ex: 'Both the procedure and the injection affect bleeding risk. A routine filling usually requires no factor replacement, and buccal infiltration can provide lower-risk anesthesia for a mandibular molar. An inferior alveolar nerve block for the same filling carries a risk of deep hematoma and calls for systemic hemostatic measures first. Extraction requires a plan with hematology regardless of the injection route.',
+    why: [
+      'Infiltration reduces injection risk, but even a simple extraction requires a plan with hematology.',
+      'The filling is low risk, but a deep block requires systemic hemostatic measures beforehand.',
+      'Both the extraction and the deep block require advance planning with hematology.',
+      'Correct. A routine filling with buccal infiltration avoids both an invasive procedure and a deep injection.'
+    ],
+    cue: 'Assess bleeding risk twice, once for the dental work and once for the injection.',
+    refs: [ 'BLD-2', 'BLD-3' ],
+    ov: { inbde: 'DoD2018/CG2026' },
+    cc: 'CC8',
+    fk: 'FK6',
+    cog: 3,
+    diff: 2,
+    concept: 'hemophilia-dental-procedure-planning',
+    sec: 'medcx-bleeding',
+    added: '2026-12-20',
+    checked: null
+  },
+
+  {
+    id: 'b-medcx-0171',
+    lec: 'medcx',
+    type: 'mcq',
+    case: 'c-medcx-0010',
+    phase: 'plan',
+    fmt: 'not',
+    stem: 'Which adjunct would NOT help control bleeding from the extraction of tooth 19?',
+    choices: [
+      'Oral aminocaproic acid',
+      'Intravenous desmopressin',
+      'Topical tranexamic acid',
+      'Fibrin sealant in the socket'
+    ],
+    answer: 1,
+    fixed: false,
+    ex: 'Hemophilia B results from factor IX deficiency. Desmopressin raises factor VIII and von Willebrand factor but has no effect on factor IX. Oral aminocaproic acid can help even though it does not replace factor IX, because it slows the breakdown of the clot.',
+    why: [
+      'Oral aminocaproic acid can help preserve the clot through systemic antifibrinolytic action.',
+      'Correct. Desmopressin can help some people with hemophilia A, but it cannot raise the factor IX level in hemophilia B.',
+      'Tranexamic acid can act directly at the socket to slow clot breakdown.',
+      'Fibrin sealant provides local bleeding control even in the presence of a clotting factor deficiency.'
+    ],
+    cue: 'Desmopressin raises factor VIII. Hemophilia B involves a deficiency of factor IX.',
+    refs: [ 'BLD-1', 'BLD-4', 'BLD-7' ],
+    ov: { inbde: 'DoD2018/CG2026' },
+    cc: 'CC8',
+    fk: 'FK8',
+    cog: 2,
+    diff: 2,
+    concept: 'hemophilia-b-hemostatic-adjuncts',
+    sec: 'medcx-bleeding',
+    added: '2026-12-20',
+    checked: null
+  },
+
+  {
+    id: 'b-medcx-0172',
+    lec: 'medcx',
+    type: 'mcq',
+    case: 'c-medcx-0010',
+    phase: 'tx',
+    stem: 'After the extraction, which over-the-counter analgesic is most appropriate for mild pain?',
+    choices: [ 'Acetaminophen', 'Ibuprofen', 'Aspirin', 'Naproxen sodium' ],
+    answer: 0,
+    fixed: false,
+    ex: 'Acetaminophen is appropriate for mild postoperative pain in hemophilia. Ibuprofen is a common choice for dental pain, but it belongs to the nonselective NSAIDs that the World Federation of Hemophilia advises avoiding.',
+    why: [
+      'Correct. Acetaminophen can relieve mild dental pain without the added bleeding risk of a nonselective NSAID.',
+      'Ibuprofen has anti-inflammatory effects, but it is a nonselective NSAID and should be avoided in hemophilia.',
+      'Aspirin is also an NSAID that should be avoided for pain relief in hemophilia.',
+      'Naproxen sodium is a nonselective NSAID. The exception for selective COX-2 inhibitors does not apply.'
+    ],
+    cue: 'For mild pain in hemophilia, choose acetaminophen and avoid nonselective NSAIDs.',
+    refs: [ 'BLD-9' ],
+    ov: { inbde: 'DoD2018/CG2026' },
+    cc: 'CC8',
+    fk: 'FK8',
+    cog: 2,
+    diff: 1,
+    concept: 'hemophilia-analgesic-selection',
+    sec: 'medcx-bleeding',
+    added: '2026-12-20',
+    checked: null
+  },
+
+  {
+    id: 'b-medcx-0173',
+    lec: 'medcx',
+    type: 'mcq',
+    case: 'c-medcx-0011',
+    phase: 'plan',
+    stem: "Each week for a month he used albuterol on two days before running and on three other days for wheezing. Which plan is best for today's elective crown preparation?",
+    choices: [
+      'Proceed because his lungs are clear today',
+      'Postpone because he takes a daily controller',
+      'Postpone because of frequent rescue use',
+      'Proceed because some doses were preventive'
+    ],
+    answer: 2,
+    fixed: false,
+    ex: 'Set aside the two days when he took albuterol to prevent symptoms during exercise. He still needed relief on three days each week, which suggests inadequate control and warrants postponing elective care. A clear lung exam today can be reassuring but misses that pattern.',
+    why: [
+      'A clear exam reflects his breathing today. His recent pattern of wheezing still argues against elective care.',
+      'Daily controller therapy can be part of a successful regimen. The reason to defer is frequent breakthrough wheezing.',
+      'Correct. He needed albuterol for symptoms on more than two days each week, a sign of poor control.',
+      'Excluding doses before runs still leaves three separate days of symptomatic use each week.'
+    ],
+    cue: 'Count days of symptom relief. Exclude doses taken just to prevent exercise symptoms.',
+    refs: [ 'RES-1', 'RES-2', 'RES-7' ],
+    ov: { inbde: 'DoD2018/CG2026' },
+    cc: 'CC9',
+    fk: 'FK6',
+    cog: 3,
+    diff: 2,
+    concept: 'asthma-control-and-appointment',
+    sec: 'medcx-asthma-copd',
+    added: '2026-12-20',
+    checked: null
+  },
+
+  {
+    id: 'b-medcx-0174',
+    lec: 'medcx',
+    type: 'mcq',
+    case: 'c-medcx-0011',
+    phase: 'plan',
+    fmt: 'not',
+    stem: 'When reviewing pain control options, which past reaction would NOT by itself contraindicate ibuprofen under its labeling?',
+    choices: [
+      'Nausea after aspirin',
+      'Wheezing after naproxen',
+      'Hives after aspirin',
+      'Lip swelling after naproxen'
+    ],
+    answer: 0,
+    fixed: false,
+    ex: 'Isolated nausea after aspirin does not establish the type of NSAID sensitivity that rules out ibuprofen. Hives can seem less concerning than wheezing, but the label includes hives even when breathing was normal. His asthma still calls for caution.',
+    why: [
+      'Correct. Nausea alone falls outside the respiratory and allergic reactions listed as contraindications.',
+      'Naproxen is another NSAID. Bronchospasm after it raises concern for a serious reaction to ibuprofen as well.',
+      'The label specifically includes aspirin-induced hives, even without an asthma attack.',
+      'Lip swelling suggests an allergic reaction to another NSAID, which also rules out ibuprofen.'
+    ],
+    cue: 'Ask what happened after the NSAID. Hives count even without wheezing.',
+    refs: [ 'RES-3', 'RES-4' ],
+    ov: { inbde: 'DoD2018/CG2026' },
+    cc: 'CC9',
+    fk: 'FK8',
+    cog: 2,
+    diff: 2,
+    concept: 'asthma-nsaid-cross-reactivity',
+    sec: 'medcx-asthma-copd',
+    added: '2026-12-20',
+    checked: null
+  },
+
+  {
+    id: 'b-medcx-0175',
+    lec: 'medcx',
+    type: 'mcq',
+    case: 'c-medcx-0011',
+    phase: 'tx',
+    stem: 'At a follow-up visit he has his first episode of mild oral candidiasis. Which initial plan is most appropriate?',
+    choices: [
+      'Add water rinses alone and continue fluticasone',
+      'Start an antifungal and suspend fluticasone',
+      'Use water rinses alone and suspend fluticasone',
+      'Start an antifungal and continue fluticasone'
+    ],
+    answer: 3,
+    fixed: false,
+    ex: 'Inhaled fluticasone can promote oral candidiasis. Holding the steroid may seem logical because it contributed to the infection, but the usual approach is to treat the thrush with an antifungal while continuing the asthma controller.',
+    why: [
+      'Rinsing with water and spitting after each dose helps prevent thrush. Rinses alone leave the infection untreated.',
+      'An antifungal is appropriate, but routinely stopping the controller for mild thrush is unnecessary.',
+      'This interrupts maintenance therapy and relies on a preventive rinse to treat an established infection.',
+      'Correct. An antifungal treats the candidiasis while continued fluticasone maintains asthma therapy.'
+    ],
+    cue: 'Rinse and spit for prevention. Treat established thrush with an antifungal.',
+    refs: [ 'RES-6', 'RES-7' ],
+    ov: { inbde: 'DoD2018/CG2026' },
+    cc: 'CC9',
+    fk: 'FK8',
+    cog: 2,
+    diff: 2,
+    concept: 'inhaled-steroid-oral-candidiasis',
+    sec: 'medcx-asthma-copd',
+    added: '2026-12-20',
+    checked: null
+  },
+
+  {
+    id: 'b-medcx-0176',
+    lec: 'medcx',
+    type: 'mcq',
+    case: 'c-medcx-0011',
+    phase: 'tx',
+    stem: 'During a later visit, inhaled albuterol and oxygen ease an asthma attack. Two minutes later, wheezing returns and he can speak only a few words at a time. When should the team activate EMS?',
+    choices: [
+      'After another trial of albuterol fails',
+      'Now, while continuing respiratory support',
+      'When he loses the ability to use his inhaler',
+      'When signs of upper airway swelling appear'
+    ],
+    answer: 1,
+    fixed: false,
+    ex: 'The relief lasted just two minutes, and he now struggles to speak. This deterioration warrants immediate emergency help even though he initially responded. Waiting for a second albuterol trial to fail would delay transfer during a severe attack.',
+    why: [
+      'The brief response already shows that relief was unsustained. Further treatment can proceed while help is on the way.',
+      'Correct. Rapid recurrence with difficulty speaking warrants calling EMS now and continuing support.',
+      'Inability to use an inhaler changes drug delivery. Severe or worsening symptoms warrant help before that point.',
+      'Airway swelling would raise concern for anaphylaxis. A worsening asthma attack alone can require emergency transfer.'
+    ],
+    cue: 'Brief improvement followed by worsening is a reason to call EMS.',
+    refs: [ 'RES-8', 'RES-9', 'RES-10' ],
+    ov: { inbde: 'DoD2018/CG2026' },
+    cc: 'CC1',
+    fk: 'FK6',
+    cog: 3,
+    diff: 2,
+    concept: 'asthma-emergency-transfer',
+    sec: 'medcx-emergencies',
+    added: '2026-12-20',
+    checked: null
+  }
 ];
 
 const cases = [
@@ -1154,8 +1786,8 @@ const cases = [
       findings: ['Blood pressure 166/96 mm Hg on repeat measurement',
         'Tooth 19 has extensive caries, is asymptomatic, and is planned for extraction',
         'No fever or facial swelling'] },
-    stim: [], items: ['b-medcx-0101', 'b-medcx-0104'],
-    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
+    stim: [], items: [ 'b-medcx-0101', 'b-medcx-0161', 'b-medcx-0162', 'b-medcx-0104' ],
+    beats: {}, added: ADDED, checked: null },
 
   { id: 'c-medcx-0002', units: ['medcx'],
     box: { patient: 'Male, 67 years old',
@@ -1180,8 +1812,8 @@ const cases = [
       findings: ['Blood pressure 172/98 mm Hg, repeated after rest',
         'No oral pain or acute infection',
         'Patient reports comfortable walking and climbing one flight of stairs'] },
-    stim: [], items: ['b-medcx-0109', 'b-medcx-0111', 'b-medcx-0112'],
-    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
+    stim: [], items: [ 'b-medcx-0109', 'b-medcx-0163', 'b-medcx-0111', 'b-medcx-0112' ],
+    beats: {}, added: ADDED, checked: null },
 
   { id: 'c-medcx-0004', units: ['medcx'],
     box: { patient: 'Female, 63 years old',
@@ -1193,8 +1825,8 @@ const cases = [
       findings: ['One simple extraction is planned',
         'Blood pressure 132/78 mm Hg',
         'No active oral bleeding or infection'] },
-    stim: [], items: ['b-medcx-0113', 'b-medcx-0114', 'b-medcx-0115'],
-    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
+    stim: [], items: [ 'b-medcx-0113', 'b-medcx-0114', 'b-medcx-0115', 'b-medcx-0164' ],
+    beats: {}, added: ADDED, checked: null },
 
   { id: 'c-medcx-0005', units: ['medcx'],
     box: { patient: 'Male, 59 years old',
@@ -1203,11 +1835,11 @@ const cases = [
         'Chronic kidney disease with eGFR 38 mL/min/1.73 m²',
         'Oncology team available for consultation',
         'No anticoagulant use; no known medication allergies'],
-      findings: ['Platelets 68,000/mm³ and ANC 1,200/mm³ from today’s blood draw',
+      findings: ['Platelets 68,000/mm³ and ANC 1,200/mm³ from a blood draw 3 days ago',
         'Tooth 30 has a nonrestorable crown and periapical radiolucency',
         'Temperature 37.1°C'] },
-    stim: [], items: ['b-medcx-0118', 'b-medcx-0119'],
-    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
+    stim: [], items: [ 'b-medcx-0165', 'b-medcx-0118', 'b-medcx-0119' ],
+    beats: {}, added: ADDED, checked: null },
 
   { id: 'c-medcx-0006', units: ['medcx'],
     box: { patient: 'Female, 34 years old',
@@ -1231,8 +1863,8 @@ const cases = [
         'Pregnancy otherwise uncomplicated; works as a teacher'],
       findings: ['Blood pressure 116/72 mm Hg',
         'Broken restoration on tooth 12; no swelling or fever'] },
-    stim: [], items: ['b-medcx-0124', 'b-medcx-0125'],
-    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
+    stim: [], items: [ 'b-medcx-0124', 'b-medcx-0125' ],
+    beats: {}, added: ADDED, checked: null },
 
   { id: 'c-medcx-0008', units: ['medcx'],
     box: { patient: 'Male, 27 years old',
@@ -1243,8 +1875,69 @@ const cases = [
         'Does not smoke; works as an electrician'],
       findings: ['Tooth 19 has a fractured restoration; no acute infection',
         'A local-anesthetic injection is planned for the restoration'] },
-    stim: [], items: ['b-medcx-0126', 'b-medcx-0127', 'b-medcx-0128', 'b-medcx-0130'],
-    beats: {}, added: ADDED, checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } }
+    stim: [], items: [ 'b-medcx-0126', 'b-medcx-0127', 'b-medcx-0128', 'b-medcx-0166', 'b-medcx-0130' ],
+    beats: {}, added: ADDED, checked: null },
+
+  {
+    id: 'c-medcx-0009',
+    units: [ 'medcx' ],
+    box: {
+      patient: 'Female, 58 years old',
+      cc: '"My back tooth broke two weeks ago."',
+      hx: [
+        'Kidney failure, hypertension',
+        'Amlodipine, sevelamer, heparin during dialysis',
+        'Maintenance hemodialysis three times a week',
+        'Wears a maxillary partial denture'
+      ],
+      findings: [ 'Pulse 76/min', 'Tooth 19 is fractured and nonrestorable', 'No facial swelling' ]
+    },
+    stim: [],
+    items: [ 'b-medcx-0167', 'b-medcx-0168', 'b-medcx-0169' ],
+    beats: {},
+    added: '2026-12-20',
+    checked: null
+  },
+
+  {
+    id: 'c-medcx-0010',
+    units: [ 'medcx' ],
+    box: {
+      patient: 'Male, 24 years old',
+      cc: '"A piece of my lower left molar broke off two weeks ago."',
+      hx: [ 'Mild hemophilia B', 'No current medications', 'No drug allergies' ],
+      findings: [
+        'BP 118/72 mm Hg',
+        'Tooth 19 is fractured and requires extraction',
+        'Tooth 30 needs an occlusal filling'
+      ]
+    },
+    stim: [],
+    items: [ 'b-medcx-0170', 'b-medcx-0171', 'b-medcx-0172' ],
+    beats: {},
+    added: '2026-12-20',
+    checked: null
+  },
+
+  {
+    id: 'c-medcx-0011',
+    units: [ 'medcx' ],
+    box: {
+      patient: 'Male, 37 years old',
+      cc: '"A piece of my back tooth broke off two weeks ago."',
+      hx: [
+        'Asthma',
+        'Inhaled fluticasone propionate twice daily, albuterol inhaler as needed',
+        'Runs recreationally'
+      ],
+      findings: [ 'BP 118/74 mm Hg, lungs clear', 'Fractured cusp on tooth 19, no tenderness to percussion' ]
+    },
+    stim: [],
+    items: [ 'b-medcx-0173', 'b-medcx-0174', 'b-medcx-0175', 'b-medcx-0176' ],
+    beats: {},
+    added: '2026-12-20',
+    checked: null
+  }
 ];
 
 module.exports = { items, cases };
