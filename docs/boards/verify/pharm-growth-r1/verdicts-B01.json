@@ -1,0 +1,106 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the longest option and the only one that includes blood pressure monitoring. This makes it stand out as the cautious plan even before considering the interaction.",
+        "suggestion": "Move monitoring into the stem as a planned precaution and ask which vasoconstrictor and injection technique to use."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "D correctly identifies the two oral sialogogues, but the stem and explanation imply broad FDA approval for dry mouth in a case suggesting medication-induced xerostomia. Both have a labeled indication for Sjögren syndrome. Pilocarpine also has an indication after head and neck radiation. Neither is specifically approved for amitriptyline-induced dryness. Her asthma also matters if students infer a prescription, as both are contraindicated in uncontrolled asthma.",
+        "suggestion": "Ask which pair is FDA approved for dry mouth associated with Sjögren syndrome and cite both labels. Clarify that this is drug identification and that asthma control would need assessment before considering either drug for this patient."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanations for A and C identify nystatin as an antifungal for oral candidiasis. AF-1 gives dosing, and RES-6 names the drug class without identifying nystatin.",
+        "suggestion": "Add the indication from the nystatin suspension label to support A and C."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The dx phase tag does not match a question about drugs used to treat dry mouth.",
+        "suggestion": "Use the tx phase tag."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for C says four doses, although the box establishes only four tablets. The total is independent of the dosing schedule.",
+        "suggestion": "Use ‘Four tablets containing 5 mg each supplied 20 mg of oxycodone.’"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "D is the only answer above the daily maximum. A student who suspects the combination product leads to excess dosing can select D without calculating the 300 mg difference.",
+        "suggestion": "Replace B with ‘625 mg above’ and explain that this result counts five combination tablets. This gives two choices on each side of the maximum."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The discussion of A omits the long-term, low-dose qualifiers in the CDC example of a stable benzodiazepine regimen. The stem establishes stability alone.",
+        "suggestion": "Use the full example of severe acute pain in a patient on long-term, stable, low-dose benzodiazepine therapy and keep the distinction that this patient's pain is controlled."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "R09's explanation and its discussion of C explicitly tell students to use a different class from doxycycline. If feedback appears between items, this eliminates A and B here. C and D then differ only by an unexplained delay, so students can select C without knowing the two-hour limit.",
+        "suggestion": "Test the missed-dose window independently. State that an appropriate antibiotic has been selected, ask for the latest permissible administration time after the extraction, and give four plausible elapsed times."
+      }
+    ]
+  }
+]

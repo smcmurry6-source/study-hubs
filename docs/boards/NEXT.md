@@ -1,4 +1,4 @@
-# Boards hub: what the next session does (handoff, updated 2026-12-20)
+# Boards hub: what the next session does (handoff, updated 2026-12-21)
 
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
@@ -283,8 +283,11 @@ have five and four questions respectively. Next free ID is `b-oper-0190`.
   `conditions`, and the fact gaps (amalgam preparation rules, cusp capping, matrices, polishing, hypersensitivity, shade
   terms, the eta phase, shrinkage figures, adhesive generations, peroxide strengths, alloy types, impression materials).
 
-**For T-21 when pharm grows to 84:** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
-the INR with warfarin at sustained doses (0102 is silent on it).
+**Pharm Part B complete** (2026-12-21). All 84 checked, 38 in ten cases. Next ID is
+`b-pharm-0181`. RX-5 now has both missing quotes. DI-4 covers repeated acetaminophen
+doses with warfarin. For Sam’s spot check, compare the adult cephalexin dose in 0158
+with the AHA table (IE-5) and review 0163 on naloxone with concurrent lorazepam.
+The [history](HISTORY.md) links all rounds.
 
 **Fact sources still to read:** `endo-outcomes-cos-2025` (EN-89) and `aap-mucogingival-2018` (MG-3), saved by Sam as
 `.cache/boards-sources/<key>.local.pdf`, then a verifier pass (the inbox on `main`, T-21's table). Key nothing on them.
@@ -298,7 +301,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). Opath Part A is underway with Claude. Gemini is handling the remaining oms and anat work. Medcx is complete at 84. Pharm and perio still need expansion to 84 each, and opath Part B follows its Part A.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). Opath Part A is underway with Claude. Gemini is handling the remaining oms and anat work. Medcx and pharm are complete at 84 each. Perio still needs expansion to 84, and opath Part B follows its Part A.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.

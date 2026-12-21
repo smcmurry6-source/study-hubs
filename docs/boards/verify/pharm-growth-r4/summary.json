@@ -1,0 +1,81 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0176",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0160",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0161",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0162",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0163",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The rationale for A uses the four tablets taken in the past 24 hours to evaluate a prospective naloxone offer. The stem implies continuation at that dose but does not explicitly say so.",
+          "suggestion": "Write “If she continues the same four-tablet daily regimen for severe pain despite nonopioid therapy” to tie option A to the documented 30 MME/day."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R01 establishes 30 MME/day for the same regimen, so students who receive immediate feedback can eliminate C without reassessing the dose. They still need to recognize the benzodiazepine risk to choose B.",
+          "suggestion": "For independent scoring, show the explanations after the whole case set or replace C with a rationale unrelated to the earlier calculation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
