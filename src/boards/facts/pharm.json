@@ -466,22 +466,28 @@
    "status": "verified",
    "risk": "high",
    "claim": "Corticosteroids added to standard analgesia after surgical extraction: suggested against. Long-acting LA after extraction: bupivacaine 0.5% with epi 1:200,000 (block or infiltration) or articaine 4% infiltration before discharge (rec. 3). Toothache: short-acting LA (lidocaine 2% or articaine 4% with 1:100,000) for immediate relief (toothache rec. 1).",
-   "conditions": "The corticosteroid recommendation (1.5) and the toothache local-anesthetic recommendation are from the same guideline; quotes not yet added.",
+   "conditions": "The recommendation against adding corticosteroids is conditional and based on very low certainty evidence.",
    "cites": [
     {
      "src": "ada-pain-2024",
      "loc": "Recommendation 3",
      "quote": "0.5% bupivacaine plus 1:200,000 epinephrine by block or infiltration injection"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Surgical extractions, recommendation 1.5",
+     "quote": "the panel suggests against adding oral, submucosal, or intramuscular corticosteroids"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Toothache, recommendation 1",
+     "quote": "a short-acting local anesthetic (eg, 2% lidocaine plus 1:100,000 epinephrine or 4% articaine plus 1:100,000 epinephrine) for immediate pain relief"
     }
    ],
    "units": [
     "pharm"
    ],
    "topic": "acute-pain",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
    "recorded": "2026-10-04"
   },
   {
@@ -745,6 +751,11 @@
      "src": "dm-nystatin",
      "loc": "Dosage and Administration",
      "quote": "CHILDREN AND ADULTS: 4-6 mL (400,000 to 600,000 units) four times daily (one-half of dose in each side of mouth)."
+    },
+    {
+     "src": "dm-nystatin",
+     "loc": "Dosage and Administration",
+     "quote": "The preparation should be retained in the mouth as long as possible before swallowing."
     }
    ],
    "units": [
@@ -752,10 +763,6 @@
     "opath"
    ],
    "topic": "antifungals",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
    "recorded": "2026-10-04"
   },
   {
@@ -927,6 +934,36 @@
     "adex"
    ],
    "recorded": "2026-10-04"
+  },
+  {
+   "id": "DI-4",
+   "status": "verified",
+   "risk": "high",
+   "claim": "In a randomized trial in adults taking stable warfarin therapy, acetaminophen at 2 or 3 g daily for 10 days increased the INR compared with placebo. The increase was significant by day 3. Monitor the INR closely during such use.",
+   "conditions": "The trial studied repeated daily dosing. It does not establish the effect of a single dose or a safe threshold.",
+   "cites": [
+    {
+     "src": "zhang-warfarin-2011",
+     "loc": "Abstract, Methods",
+     "quote": "received a 10-day regimen of acetaminophen (2 g/day or 3 g/day) or placebo"
+    },
+    {
+     "src": "zhang-warfarin-2011",
+     "loc": "Abstract, Results",
+     "quote": "The INR increase became significant on day 3"
+    },
+    {
+     "src": "zhang-warfarin-2011",
+     "loc": "Abstract, Conclusion",
+     "quote": "Acetaminophen, at 2 g/day or 3 g/day, enhanced the anticoagulant effect of warfarin in stable patients, thus requiring close INR monitoring"
+    }
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "drug-interactions",
+   "recorded": "2026-12-21"
   },
   {
    "id": "TOB-1",

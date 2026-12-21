@@ -259,6 +259,15 @@
     "kind": "spl",
     "date": "2026-09-29"
   },
+  "zhang-warfarin-2011": {
+    "title": "Interaction between acetaminophen and warfarin in adults receiving long-term oral anticoagulants: a randomized controlled trial.",
+    "org": "European Journal of Clinical Pharmacology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21191575/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21191575%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2010-12-30",
+    "citation": "Zhang Q et al. Eur J Clin Pharmacol. 2011;67:309-314. doi:10.1007/s00228-010-0975-2"
+  },
   "ada-pain-2024": {
     "title": "Evidence-based clinical practice guideline for the pharmacologic management of acute dental pain in adolescents, adults, and older adults",
     "org": "ADA SRI / Pitt / Penn",
