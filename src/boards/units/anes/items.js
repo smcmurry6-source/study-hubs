@@ -1,8 +1,5 @@
-// Local anesthesia, sedation and pain control (U14): 33 of the 36 items and the 3 cases of blueprint.json (T-21 part B,
-// 2026-12-10; three failed stage 4b and were dropped, their ids retired: docs/boards/verify/anes-r3; c-anes-0003 kept two
-// items), drafted by helper agents from the fact records and checked by fresh checker agents (docs/boards/verify/anes-r1 to
-// anes-r5), with the verified benchmark item that belongs to anes (docs/boards/bench/items.js; b-anes-0003 keeps its id and
-// checked record). Keys follow the FDA labels on DailyMed, the ADA's 2025 sedation guideline, the AAPD's local anesthesia
+// Local anesthesia, sedation and pain control (U14). Retired IDs remain in the registry.
+// Keys follow the FDA labels on DailyMed, the ADA's 2025 sedation guideline, the AAPD's local anesthesia
 // and nitrous oxide best practices (named in the stem) and the cited reviews; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-10';
 const CHECKED_ON = '2026-12-10';
@@ -103,6 +100,33 @@ const items = [
     refs: ['LA-56', 'LA-74'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2,
     concept: 'nitrous-is-not-local-anesthesia', sec: 'anes-nitrous-sedation' },
 
+  { ...BASE, added: "2026-12-21",
+    id: "b-anes-0136",
+    case: "c-anes-0002",
+    phase: "plan",
+    fixed: true,
+    stem: "A sedative that depresses the CNS is planned for his restorative visit. According to the AAPD, how should the dentist calculate his maximum total dose of mepivacaine?",
+    choices: [
+      "Use 2 mg/kg and retain the calculated limit",
+      "Use 2 mg/kg and lower the calculated limit",
+      "Use 4.4 mg/kg and retain the calculated limit",
+      "Use 4.4 mg/kg and lower the calculated limit"],
+    answer: 3,
+    ex: "Before treatment, the dentist should record his weight and calculate the pediatric mepivacaine limit using 4.4 mg/kg. Keeping that limit unchanged overlooks the possibility that a local anesthetic can deepen sedation. The AAPD advises lowering the calculated total when another drug depresses the CNS but gives no specific percentage for this adjustment.",
+    why: [
+      "The 2 mg figure applies to each pound of body weight. This plan also omits the reduction for the sedative.",
+      "Lowering the total is appropriate, but 2 mg is the limit per pound. His weight in kilograms calls for 4.4 mg/kg before adjustment.",
+      "The 4.4 mg/kg starting point is right, but the planned CNS depressant calls for a lower total.",
+      "Correct. Use 4.4 mg/kg for the initial calculation at 50 kg, then reduce the total because the sedative depresses the CNS."],
+    cue: "Mepivacaine in children starts at a limit of 4.4 mg/kg or 2 mg/lb. A CNS depressant lowers that limit.",
+    refs: ["LA-25", "LA-5"],
+    cc: "CC19",
+    fk: "FK8",
+    cog: 2,
+    diff: 2,
+    concept: "dose-planning-with-sedation",
+    sec: "anes-max-doses" },
+
   { ...BASE, id: 'b-anes-0108', case: 'c-anes-0002', phase: 'fu', checked: R3,
     stem: 'The restorations are finished, and the nitrous oxide is turned off. Following the AAPD, what should he breathe next, and for how long?',
     choices: ['100% oxygen for about 2 to 3 minutes',
@@ -153,6 +177,33 @@ const items = [
 
 
   // ---------- c-anes-0003: an older adult's "Novocaine allergy" on nortriptyline ----------
+  { ...BASE, added: "2026-12-21",
+    id: "b-anes-0137",
+    case: "c-anes-0003",
+    phase: "dx",
+    stem: "What most likely caused her symptoms at the 1998 visit?",
+    choices: [
+      "An allergy to the local anesthetic",
+      "A vasovagal response to the needle",
+      "Toxicity from the local anesthetic",
+      "An allergy to a cartridge additive"],
+    answer: 1,
+    ex: "She became pale, sweaty and lightheaded at needle insertion and recovered quickly when she lay back. A needle can trigger a vasovagal response even before a dental procedure begins. Her report of an anesthetic allergy is less convincing because her symptoms began before the dentist injected any solution.",
+    why: [
+      "Her allergy label suggests a drug reaction, but the symptoms preceded exposure to the injected anesthetic.",
+      "Correct. Needle placement can trigger a vasovagal response, which fits the onset of faintness and pallor before any solution was given.",
+      "The abrupt onset might suggest toxicity, but she had received no dose of anesthetic from the syringe when the symptoms began.",
+      "An additive is another possible allergen, but the timing also rules out exposure to additives from that injection."],
+    cue: "When a patient reports an injection reaction, ask when the first symptom appeared.",
+    refs: ["LA-65", "SYN-2"],
+    cc: "CC27",
+    fk: "FK8",
+    cog: 3,
+    diff: 2,
+    concept: "allergy-versus-psychogenic-reaction",
+    sec: "anes-complications",
+    hy: "True amide allergy is exceedingly rare; most reactions are psychogenic or to another cartridge component." },
+
   { ...BASE, id: 'b-anes-0111', case: 'c-anes-0003', phase: 'plan', checked: R5,
     stem: 'Her dentist wants a vasoconstrictor in the anesthetic for the crown preparation. Which plan best suits her medications?',
     choices: ['Articaine with epinephrine 1:100,000, since tricyclics interact with lidocaine itself',
@@ -185,6 +236,32 @@ const items = [
     refs: ['LA-29', 'LA-30'], cc: 'CC19', fk: 'FK1', cog: 2, diff: 2,
     concept: 'psa-msa-first-molar', sec: 'anes-techniques' },
 
+
+  { ...BASE, added: "2026-12-21",
+    id: "b-anes-0138",
+    case: "c-anes-0003",
+    phase: "tx",
+    stem: "The dentist aspirates before injecting for her nerve block. Which combination of needle tip position and cartridge findings represents a false negative?",
+    choices: [
+      "Tip outside a vessel, blood visible",
+      "Tip inside a vessel, blood visible",
+      "Tip outside a vessel, no blood visible",
+      "Tip inside a vessel, no blood visible"],
+    answer: 3,
+    ex: "Blood in the cartridge suggests that the needle tip is in a vessel. A false negative occurs when aspiration misses that position and no blood appears. An equally clear cartridge with the tip outside a vessel would be a true negative.",
+    why: [
+      "Visible blood makes the result positive. With the tip outside a vessel, that would be a false positive.",
+      "The blood correctly signals a tip in a vessel, making this a true positive.",
+      "No blood appears, but the tip really is outside a vessel. The negative result is accurate.",
+      "Correct. The tip is in a vessel even though aspiration draws no visible blood into the cartridge."],
+    cue: "A negative aspiration can miss a vessel.",
+    refs: ["LA-37"],
+    cc: "CC19",
+    fk: "FK1",
+    cog: 2,
+    diff: 2,
+    concept: "aspiration-false-negative",
+    sec: "anes-techniques" },
 
   // ---------- standalones ----------
   { ...BASE, id: 'b-anes-0114', phase: 'tx', checked: R1x1,
@@ -617,17 +694,17 @@ const cases = [
       findings: ['BP 112/70, pulse 88',
         'Teeth 19 and 30: occlusal-buccal caries into dentin on bitewings; normal response to cold',
         'Strong gag reflex when the mirror reaches the posterior tongue'] },
-    stim: [], items: ['b-anes-0105', 'b-anes-0106', 'b-anes-0108', 'b-anes-0109', 'b-anes-0103'], beats: {}, added: ADDED, checked: R3 },
+    stim: [], items: ["b-anes-0105", "b-anes-0106", "b-anes-0136", "b-anes-0108", "b-anes-0109", "b-anes-0103"], beats: {}, added: ADDED, checked: null },
 
   { id: 'c-anes-0003', units: ['anes'],
     box: { patient: 'Female, 66 years old, 61 kg (134 lb)', cc: '"My upper left back tooth broke on a popcorn kernel." (1 week)',
       hx: ['Hypertension, controlled; nerve pain since shingles; knee osteoarthritis',
         'Lisinopril 20 mg daily; nortriptyline 25 mg at bedtime; acetaminophen as needed',
-        'Says she is allergic to "Novocaine": in 1998, as the needle went in for a dental injection, she felt lightheaded, nauseated and sweaty and turned pale; it passed within minutes as she lay back, with no medication; no rash, hives, swelling or wheezing',
+        'Says she is allergic to "Novocaine": in 1998, as the needle went in, before any solution was injected, she felt lightheaded, nauseated and sweaty and turned pale; it passed within minutes as she lay back, with no medication; no rash, hives, swelling or wheezing',
         'Retired bookkeeper; never smoked'],
       findings: ['BP 128/78, pulse 76',
         'Tooth 14: mesiopalatal cusp fractured under a large MOD amalgam; brief response to cold; not tender to percussion; crown preparation planned'] },
-    stim: [], items: ['b-anes-0111', 'b-anes-0112'], beats: {}, added: ADDED, checked: R5 },
+    stim: [], items: ["b-anes-0137", "b-anes-0111", "b-anes-0112", "b-anes-0138"], beats: {}, added: ADDED, checked: null },
 
 ];
 
