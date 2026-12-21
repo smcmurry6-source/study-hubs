@@ -1,275 +1,750 @@
 {
   "unit": "perio",
-  "items_total": 60,
-  "case_items": 32,
+  "items_total": 84,
+  "case_items": 42,
   "sections": [
-    { "sec": "perio-health-gingivitis", "standalone": 1, "in_cases": 3, "fk": ["FK5"], "cc": ["CC22"] },
-    { "sec": "perio-biofilm-risk", "standalone": 2, "in_cases": 2, "fk": ["FK5", "FK7"], "cc": ["CC22"] },
-    { "sec": "perio-exam", "standalone": 2, "in_cases": 2, "fk": ["FK6"], "cc": ["CC22", "CC36"] },
+    { "sec": "perio-health-gingivitis", "standalone": 2, "in_cases": 4, "fk": ["FK5", "FK6"], "cc": ["CC22", "CC37"] },
+    { "sec": "perio-biofilm-risk", "standalone": 4, "in_cases": 2, "fk": ["FK5", "FK7"], "cc": ["CC22"] },
+    { "sec": "perio-exam", "standalone": 4, "in_cases": 2, "fk": ["FK6"], "cc": ["CC22", "CC36"] },
     { "sec": "perio-radiographs", "standalone": 2, "in_cases": 2, "fk": ["FK1"], "cc": ["CC22"] },
-    { "sec": "perio-staging-grading", "standalone": 5, "in_cases": 6, "fk": ["FK6"], "cc": ["CC22"] },
-    { "sec": "perio-acute", "standalone": 1, "in_cases": 3, "fk": ["FK7", "FK6"], "cc": ["CC22", "CC36"] },
-    { "sec": "perio-mucogingival", "standalone": 2, "in_cases": 1, "fk": ["FK1"], "cc": ["CC22"] },
-    { "sec": "perio-peri-implant", "standalone": 5, "in_cases": 1, "fk": ["FK5"], "cc": ["CC22", "CC36"] },
-    { "sec": "perio-prognosis", "standalone": 2, "in_cases": 2, "fk": ["FK6"], "cc": ["CC22", "CC37"] },
-    { "sec": "perio-therapy", "standalone": 3, "in_cases": 3, "fk": ["FK7", "FK6"], "cc": ["CC22", "CC36"] },
-    { "sec": "perio-surgery", "standalone": 1, "in_cases": 3, "fk": ["FK6"], "cc": ["CC22", "CC37"] },
-    { "sec": "perio-maintenance", "standalone": 1, "in_cases": 2, "fk": ["FK5"], "cc": ["CC22", "CC37"] },
-    { "sec": "perio-systemic", "standalone": 1, "in_cases": 2, "fk": ["FK5"], "cc": ["CC22"] }
+    { "sec": "perio-staging-grading", "standalone": 5, "in_cases": 8, "fk": ["FK6"], "cc": ["CC22"] },
+    { "sec": "perio-acute", "standalone": 2, "in_cases": 3, "fk": ["FK7", "FK6"], "cc": ["CC22", "CC36"] },
+    { "sec": "perio-mucogingival", "standalone": 2, "in_cases": 4, "fk": ["FK1", "FK6"], "cc": ["CC22"] },
+    { "sec": "perio-peri-implant", "standalone": 7, "in_cases": 5, "fk": ["FK5"], "cc": ["CC22", "CC36", "CC37"] },
+    { "sec": "perio-prognosis", "standalone": 3, "in_cases": 2, "fk": ["FK6"], "cc": ["CC22", "CC37"] },
+    { "sec": "perio-therapy", "standalone": 4, "in_cases": 3, "fk": ["FK7", "FK6"], "cc": ["CC22", "CC36"] },
+    { "sec": "perio-surgery", "standalone": 3, "in_cases": 3, "fk": ["FK6"], "cc": ["CC22", "CC37"] },
+    { "sec": "perio-maintenance", "standalone": 2, "in_cases": 2, "fk": ["FK5"], "cc": ["CC22", "CC37"] },
+    { "sec": "perio-systemic", "standalone": 2, "in_cases": 2, "fk": ["FK5"], "cc": ["CC22"] }
   ],
   "concepts": [
-    { "concept": "intact-health-and-gingivitis", "sec": "perio-health-gingivitis", "refs": ["PH-1", "PH-2", "PH-3"], "hy": "Health, gingivitis and extent use related but distinct bleeding thresholds.", "siblings": 2, "cog": 2, "phase": "dx" },
-    { "concept": "health-on-reduced-periodontium", "sec": "perio-health-gingivitis", "refs": ["PH-4", "PH-5", "BF-1"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
-    { "concept": "calculus-and-plaque-removal", "sec": "perio-biofilm-risk", "refs": ["BF-5", "PT-1", "PT-2"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "gingivitis-and-periodontitis-risk-modifiers", "sec": "perio-biofilm-risk", "refs": ["BF-2", "BF-3", "BF-4", "PS-10"], "hy": "Smoking can mute visible inflammation while increasing periodontitis risk.", "siblings": 2, "cog": 2, "phase": "dx" },
+    { "concept": "intact-health-and-gingivitis", "sec": "perio-health-gingivitis", "refs": ["PH-1", "PH-2", "PH-3", "PS-2", "BF-1", "PH-5"], "hy": "Health, gingivitis and extent use related but distinct bleeding thresholds.", "siblings": 2, "cog": 2, "phase": "dx" },
+    { "concept": "health-on-reduced-periodontium", "sec": "perio-health-gingivitis", "refs": ["PH-4", "PH-5", "BF-1", "PH-1", "PH-2", "PH-3", "PS-2"], "hy": null, "siblings": 4, "cog": 2, "phase": "dx" },
+    { "concept": "calculus-and-plaque-removal", "sec": "perio-biofilm-risk", "refs": ["BF-5", "PT-1", "PT-2", "PH-2"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
+    { "concept": "gingivitis-and-periodontitis-risk-modifiers", "sec": "perio-biofilm-risk", "refs": ["BF-2", "BF-3", "BF-4", "PS-10", "PH-2"], "hy": "Smoking can mute visible inflammation while increasing periodontitis risk.", "siblings": 4, "cog": 2, "phase": "dx" },
     { "concept": "periodontitis-case-definition", "sec": "perio-exam", "refs": ["PS-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
-    { "concept": "furcation-classification", "sec": "perio-exam", "refs": ["FM-1", "FM-2", "FM-3"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
-    { "concept": "mobility-and-probing-limits", "sec": "perio-exam", "refs": ["FM-4", "PH-6", "PS-5"], "hy": null, "siblings": 1, "cog": 2, "phase": "clear" },
+    { "concept": "furcation-classification", "sec": "perio-exam", "refs": ["FM-1", "FM-2", "FM-3"], "hy": null, "siblings": 3, "cog": 2, "phase": "dx" },
+    { "concept": "mobility-and-probing-limits", "sec": "perio-exam", "refs": ["FM-4", "PH-6", "PS-5", "PH-2"], "hy": null, "siblings": 2, "cog": 2, "phase": "clear" },
     { "concept": "periodontal-radiograph-selection", "sec": "perio-radiographs", "refs": ["RAD-1"], "hy": "The ADA/FDA selection guide relies on clinical judgment and sets no recall interval.", "siblings": 1, "cog": 2, "phase": "plan" },
     { "concept": "radiographic-assessment-limits", "sec": "perio-radiographs", "refs": ["RAD-2"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
-    { "concept": "radiographic-bone-loss-in-classification", "sec": "perio-radiographs", "refs": ["PS-3", "PS-4", "PS-9", "RAD-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
-    { "concept": "stage-severity-and-complexity", "sec": "perio-staging-grading", "refs": ["PS-2", "PS-3", "PS-4", "PS-5"], "hy": "Stage uses the worst site, tooth loss and complexity factors.", "siblings": 4, "cog": 3, "phase": "dx" },
-    { "concept": "grade-evidence-and-modifiers", "sec": "perio-staging-grading", "refs": ["PS-7", "PS-8", "PS-9", "PS-10"], "hy": "Use longitudinal evidence first, then indirect evidence and smoking or diabetes modifiers.", "siblings": 4, "cog": 3, "phase": "dx" },
-    { "concept": "extent-and-periodontitis-forms", "sec": "perio-staging-grading", "refs": ["PS-1", "PS-6"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
+    { "concept": "radiographic-bone-loss-in-classification", "sec": "perio-radiographs", "refs": ["PS-3", "PS-4", "PS-9", "RAD-2", "PS-5"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
+    { "concept": "stage-severity-and-complexity", "sec": "perio-staging-grading", "refs": ["PS-2", "PS-3", "PS-4", "PS-5", "PS-6"], "hy": "Stage uses the worst site, tooth loss and complexity factors.", "siblings": 5, "cog": 3, "phase": "dx" },
+    { "concept": "grade-evidence-and-modifiers", "sec": "perio-staging-grading", "refs": ["PS-7", "PS-8", "PS-9", "PS-10", "PS-4", "PS-5"], "hy": "Use longitudinal evidence first, then indirect evidence and smoking or diabetes modifiers.", "siblings": 5, "cog": 3, "phase": "dx" },
+    { "concept": "extent-and-periodontitis-forms", "sec": "perio-staging-grading", "refs": ["PS-1", "PS-6", "PS-4"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
     { "concept": "supracrestal-tissue-attachment", "sec": "perio-staging-grading", "refs": ["PS-11"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
-    { "concept": "acute-abscess-and-necrotizing-patterns", "sec": "perio-acute", "refs": ["PA-1", "PA-2"], "hy": "Abscess and necrotizing disease have distinct acute clinical patterns.", "siblings": 2, "cog": 2, "phase": "dx" },
-    { "concept": "endo-perio-lesion-prognosis", "sec": "perio-acute", "refs": ["PA-3"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
-    { "concept": "recession-and-gingival-phenotype", "sec": "perio-mucogingival", "refs": ["MG-1"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
-    { "concept": "cairo-recession-types", "sec": "perio-mucogingival", "refs": ["MG-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
-    { "concept": "peri-implant-diagnosis-patterns", "sec": "perio-peri-implant", "refs": ["PI-1", "PI-2", "PI-3", "PI-4"], "hy": "Baseline comparison and bone changes separate implant health, mucositis and peri-implantitis.", "siblings": 2, "cog": 3, "phase": "dx" },
-    { "concept": "peri-implant-progression-risks", "sec": "perio-peri-implant", "refs": ["PI-5"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
-    { "concept": "peri-implant-baseline-monitoring", "sec": "perio-peri-implant", "refs": ["PI-6"], "hy": null, "siblings": 2, "cog": 2, "phase": "prev" },
-    { "concept": "tooth-and-patient-prognosis-factors", "sec": "perio-prognosis", "refs": ["PR-1", "PR-3", "PR-4", "PR-7"], "hy": "Tooth and patient factors both shape a prognosis that can change.", "siblings": 2, "cog": 3, "phase": "dx" },
+    { "concept": "acute-abscess-and-necrotizing-patterns", "sec": "perio-acute", "refs": ["PA-1", "PA-2", "PA-3", "PS-1"], "hy": "Abscess and necrotizing disease have distinct acute clinical patterns.", "siblings": 2, "cog": 2, "phase": "dx" },
+    { "concept": "endo-perio-lesion-prognosis", "sec": "perio-acute", "refs": ["PA-3", "PS-2", "PA-1", "PA-2"], "hy": null, "siblings": 3, "cog": 2, "phase": "dx" },
+    { "concept": "recession-and-gingival-phenotype", "sec": "perio-mucogingival", "refs": ["MG-1"], "hy": null, "siblings": 3, "cog": 2, "phase": "dx" },
+    { "concept": "cairo-recession-types", "sec": "perio-mucogingival", "refs": ["MG-2"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
+    { "concept": "peri-implant-diagnosis-patterns", "sec": "perio-peri-implant", "refs": ["PI-1", "PI-2", "PI-3", "PI-4"], "hy": "Baseline comparison and bone changes separate implant health, mucositis and peri-implantitis.", "siblings": 3, "cog": 3, "phase": "dx" },
+    { "concept": "peri-implant-progression-risks", "sec": "perio-peri-implant", "refs": ["PI-5", "BF-4"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
+    { "concept": "peri-implant-baseline-monitoring", "sec": "perio-peri-implant", "refs": ["PI-6", "PI-1"], "hy": null, "siblings": 2, "cog": 2, "phase": "prev" },
+    { "concept": "tooth-and-patient-prognosis-factors", "sec": "perio-prognosis", "refs": ["PR-1", "PR-3", "PR-4", "PR-7", "PR-6"], "hy": "Tooth and patient factors both shape a prognosis that can change.", "siblings": 3, "cog": 3, "phase": "dx" },
     { "concept": "prognosis-prediction-limits", "sec": "perio-prognosis", "refs": ["PR-2", "PR-7"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
     { "concept": "furcation-and-prognosis", "sec": "perio-prognosis", "refs": ["PR-5", "PR-6"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
-    { "concept": "therapy-sequence-and-reevaluation", "sec": "perio-therapy", "refs": ["PT-1", "PT-2", "PT-3", "PT-4", "BF-5"], "hy": "Reevaluation determines whether residual pockets need step 3 or supportive care.", "siblings": 2, "cog": 3, "phase": "plan" },
+    { "concept": "therapy-sequence-and-reevaluation", "sec": "perio-therapy", "refs": ["PT-1", "PT-2", "PT-3", "PT-4", "BF-5", "PT-12", "SX-1"], "hy": "Reevaluation determines whether residual pockets need step 3 or supportive care.", "siblings": 3, "cog": 3, "phase": "plan" },
     { "concept": "adjuncts-and-antibiotics", "sec": "perio-therapy", "refs": ["PT-6", "PT-7", "PT-9", "PT-11"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
     { "concept": "local-delivery-labels", "sec": "perio-therapy", "refs": ["LD-1", "LD-2", "PT-9"], "hy": null, "siblings": 2, "cog": 2, "phase": "tx" },
-    { "concept": "surgical-hygiene-readiness", "sec": "perio-surgery", "refs": ["PT-10"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
-    { "concept": "regenerative-surgery-indications", "sec": "perio-surgery", "refs": ["SX-1", "PR-6"], "hy": null, "siblings": 2, "cog": 3, "phase": "plan" },
+    { "concept": "surgical-hygiene-readiness", "sec": "perio-surgery", "refs": ["PT-10", "SX-1", "PT-8"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
+    { "concept": "regenerative-surgery-indications", "sec": "perio-surgery", "refs": ["SX-1", "PR-6", "SX-2", "FM-2", "PT-10"], "hy": null, "siblings": 3, "cog": 3, "phase": "plan" },
     { "concept": "furcation-treatment-not-extraction", "sec": "perio-surgery", "refs": ["PR-6"], "hy": null, "siblings": 1, "cog": 3, "phase": "plan" },
-    { "concept": "supportive-care-interval", "sec": "perio-maintenance", "refs": ["PT-5", "PT-11"], "hy": "Supportive care intervals are individualized within a 3- to 12-month range.", "siblings": 2, "cog": 2, "phase": "fu" },
-    { "concept": "maintenance-instruction-and-plaque-removal", "sec": "perio-maintenance", "refs": ["PT-8", "PT-11"], "hy": null, "siblings": 1, "cog": 2, "phase": "fu" },
-    { "concept": "periodontitis-systemic-association", "sec": "perio-systemic", "refs": ["PSY-1", "PSY-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "clear" },
-    { "concept": "diabetes-periodontal-relationship", "sec": "perio-systemic", "refs": ["DM-7", "PSY-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "prev" },
-    { "concept": "drug-influenced-gingival-enlargement", "sec": "perio-systemic", "refs": ["GE-1", "BF-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" }
+    { "concept": "supportive-care-interval", "sec": "perio-maintenance", "refs": ["PT-5", "PT-11", "PT-3"], "hy": "Supportive care intervals are individualized within a 3- to 12-month range.", "siblings": 2, "cog": 2, "phase": "fu" },
+    { "concept": "maintenance-instruction-and-plaque-removal", "sec": "perio-maintenance", "refs": ["PT-8", "PT-11"], "hy": null, "siblings": 2, "cog": 2, "phase": "fu" },
+    { "concept": "periodontitis-systemic-association", "sec": "perio-systemic", "refs": ["PSY-1", "PSY-2"], "hy": null, "siblings": 2, "cog": 2, "phase": "clear" },
+    { "concept": "diabetes-periodontal-relationship", "sec": "perio-systemic", "refs": ["DM-7", "PSY-2", "DM-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "prev" },
+    { "concept": "drug-influenced-gingival-enlargement", "sec": "perio-systemic", "refs": ["GE-1", "BF-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
+    { "concept": "peri-implant-treatment-sequence", "sec": "perio-peri-implant", "refs": ["PI-3", "PI-8"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
+    { "concept": "peri-implant-prosthesis-access", "sec": "perio-peri-implant", "refs": ["PI-3", "PI-9"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
+    { "concept": "peri-implant-surgical-endpoints", "sec": "perio-peri-implant", "refs": ["PI-3", "PI-8", "PI-10", "PT-10"], "hy": null, "siblings": 1, "cog": 3, "phase": "fu" },
+    { "concept": "indirect-clinical-attachment-loss", "sec": "perio-mucogingival", "refs": ["MG-5"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
+    { "concept": "peri-implant-mucositis-treatment", "sec": "perio-peri-implant", "refs": ["PI-2", "PI-7"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" }
   ],
   "cases": [
     {
       "id": "c-perio-0001",
-      "units": ["perio"],
+      "units": [
+        "perio"
+      ],
       "box": {
         "patient": "Female, 50 years old",
         "cc": "\"My gums bleed when I brush.\" (6 months)",
         "hx": [
-          "Type 2 diabetes; recent HbA1c 6.8%",
-          "Smokes 5 cigarettes per day",
-          "Four teeth were removed for orthodontic treatment; no teeth were lost to periodontitis",
-          "No comparable periodontal charts or images from the prior five years; no medication allergies"
+          "Type 2 diabetes; HbA1c 6.8% (last month)",
+          "Metformin 500 mg twice daily",
+          "Seasonal allergic rhinitis; loratadine 10 mg as needed",
+          "Four premolars extracted for orthodontic treatment at age 13; no teeth lost to periodontitis",
+          "New to the practice; no periodontal charts or radiographs from earlier years are available",
+          "No known drug allergies",
+          "Bank teller; smokes 5 cigarettes a day"
         ],
         "findings": [
-          "Tooth 3 mesiobuccal: PD 6 mm, interdental CAL 5 mm, BOP present, RBL 35% reaching the middle third on a 2D radiograph",
-          "Tooth 14 distal: PD 5 mm, CAL 4 mm, BOP present, RBL 18%",
-          "Eight of 28 present teeth are involved; 28 teeth remain",
-          "No vertical bone loss of 3 mm or more, no Class II or III furcation, no moderate ridge defect, stable bite, no mobility degree 2 or greater",
-          "No prior five-year progression measurement is available"
+          "BP 126/80, pulse 74",
+          "28 teeth present",
+          "Tooth 3 mesial: probing depth 6 mm, greatest interdental CAL 5 mm, bleeding on probing; bone loss into the middle third on a periapical radiograph, measuring 35% of root length (greatest percentage in the dentition)",
+          "Tooth 14 distal: probing depth 5 mm, interdental CAL 4 mm, bleeding on probing; bone loss 18% of the root length",
+          "Attachment loss on 8 of the 28 teeth across both arches (molars, premolars and canines); bleeding on probing at 34% of sites",
+          "Moderate plaque and subgingival calculus throughout",
+          "No vertical bone loss of 3 mm or more, no Class II or III furcation involvement and no ridge defect; no mobility; stable bite and normal chewing function"
         ]
       },
       "items": [
-        { "phase": "dx", "concept": "stage-severity-and-complexity", "refs": ["PS-3", "PS-4", "PS-5"] },
-        { "phase": "dx", "concept": "grade-evidence-and-modifiers", "refs": ["PS-7", "PS-8", "PS-9", "PS-10"] },
-        { "phase": "dx", "concept": "extent-and-periodontitis-forms", "refs": ["PS-6"] },
-        { "phase": "dx", "concept": "radiographic-assessment-limits", "refs": ["RAD-2"] }
+        {
+          "phase": "dx",
+          "concept": "stage-severity-and-complexity",
+          "refs": [
+            "PS-3",
+            "PS-4",
+            "PS-5"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "grade-evidence-and-modifiers",
+          "refs": [
+            "PS-7",
+            "PS-8",
+            "PS-9",
+            "PS-10"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "extent-and-periodontitis-forms",
+          "refs": [
+            "PS-6"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "radiographic-assessment-limits",
+          "refs": [
+            "RAD-2"
+          ]
+        }
       ]
     },
     {
       "id": "c-perio-0002",
-      "units": ["perio"],
+      "units": [
+        "perio"
+      ],
       "box": {
         "patient": "Male, 58 years old",
         "cc": "\"My gums bleed and several teeth feel loose.\" (4 months)",
         "hx": [
-          "Type 2 diabetes; recent HbA1c 7.2%",
-          "Smokes 12 cigarettes per day",
-          "Five teeth have been lost to periodontitis; 17 teeth remain",
-          "No comparable periodontal chart or radiograph from the prior five years"
+          "Type 2 diabetes; HbA1c 7.2% (2 weeks ago)",
+          "Metformin 1,000 mg twice daily",
+          "Hypertension; lisinopril 20 mg daily",
+          "Five teeth extracted for periodontitis (2019-2024), among them tooth 19; six teeth extracted for caries in his 20s; third molars removed at age 18",
+          "No periodontal chart or radiograph from the past five years",
+          "No known drug allergies",
+          "Machinist; smokes 12 cigarettes a day"
         ],
         "findings": [
-          "Tooth 14 mesiobuccal: PD 7 mm, interdental CAL 6 mm, BOP present, RBL 46% reaching the middle third",
-          "Vertical bone loss 3 mm; Class II furcation involvement; moderate ridge defect",
-          "Bite is stable; no complex rehabilitation need or mobility degree 2 or greater documented",
-          "Thirteen of 17 present teeth show periodontitis involvement"
+          "BP 134/84, pulse 80",
+          "17 teeth present",
+          "Tooth 14 mesial: probing depth 7 mm, interdental CAL 6 mm, bleeding on probing; bone loss 46% of the root length, into the middle third",
+          "Tooth 14: 3 mm vertical bone defect and a plaque-retentive root concavity on the mesial; Class II furcation involvement",
+          "Moderate ridge defect at the tooth 19 site",
+          "Attachment loss on 13 of the 17 teeth; probing depths of 6 mm or more at 3 teeth",
+          "Plaque on 55% of tooth surfaces; bleeding on probing at 26% of sites",
+          "Mobility degree 1 at teeth 14 and 30; no tooth with mobility of degree 2 or more; bite stable, with no drifting or flaring"
         ]
       },
       "items": [
-        { "phase": "dx", "concept": "stage-severity-and-complexity", "refs": ["PS-3", "PS-4", "PS-5"] },
-        { "phase": "dx", "concept": "grade-evidence-and-modifiers", "refs": ["PS-7", "PS-9", "PS-10"] },
-        { "phase": "plan", "concept": "therapy-sequence-and-reevaluation", "refs": ["PT-3", "PT-4"] },
-        { "phase": "dx", "concept": "tooth-and-patient-prognosis-factors", "refs": ["PR-1", "PR-3", "PR-4"] },
-        { "phase": "dx", "concept": "extent-and-periodontitis-forms", "refs": ["PS-6"] }
+        {
+          "phase": "dx",
+          "concept": "stage-severity-and-complexity",
+          "refs": [
+            "PS-3",
+            "PS-4",
+            "PS-5"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "grade-evidence-and-modifiers",
+          "refs": [
+            "PS-7",
+            "PS-9",
+            "PS-10",
+            "PS-4",
+            "PS-5"
+          ]
+        },
+        {
+          "phase": "plan",
+          "concept": "therapy-sequence-and-reevaluation",
+          "refs": [
+            "PT-3",
+            "PT-12"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "tooth-and-patient-prognosis-factors",
+          "refs": [
+            "PR-1",
+            "PR-3",
+            "PR-4"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "extent-and-periodontitis-forms",
+          "refs": [
+            "PS-6",
+            "PS-4"
+          ]
+        }
       ]
     },
     {
       "id": "c-perio-0003",
-      "units": ["perio"],
+      "units": [
+        "perio"
+      ],
       "box": {
         "patient": "Male, 43 years old",
-        "cc": "\"The gum by this molar is very sore.\" (2 days)",
+        "cc": "\"The gum by my lower left back tooth is very sore and swollen.\" (2 days)",
         "hx": [
-          "Periodontitis is recorded in the dental history",
-          "No medication allergies; no current fever"
+          "Generalized stage III periodontitis diagnosed in 2024; did not return after his first scaling and root planing visit",
+          "Hypothyroidism; levothyroxine 100 mcg daily",
+          "No known drug allergies",
+          "Sales manager; never smoked; drinks 2 or 3 beers on weekends"
         ],
         "findings": [
-          "Tooth 19 has an established periodontal pocket with localized purulent drainage from the gingival wall",
-          "Tooth 19 furcation: 4 mm horizontal attachment loss without through-and-through passage; vertical subclass depth 5 mm from the fornix"
+          "Temperature 98.8 °F; no swollen lymph nodes",
+          "Tooth 19 buccal: 8 mm pocket; pus drains from it on gentle pressure; the gingiva over it is red, swollen and tender",
+          "Tooth 19 responds normally to cold; no caries or large restoration",
+          "Interdental papillae intact, with no ulceration or necrosis",
+          "Tooth 19 buccal furcation: the probe enters 4 mm horizontally and does not pass through to the lingual; vertical depth 5 mm from the fornix",
+          "Mobility degree 1 at tooth 19"
         ]
       },
       "items": [
-        { "phase": "dx", "concept": "acute-abscess-and-necrotizing-patterns", "refs": ["PA-1"] },
-        { "phase": "dx", "concept": "furcation-classification", "refs": ["FM-1", "FM-2", "FM-3"] },
-        { "phase": "tx", "concept": "local-delivery-labels", "refs": ["LD-2"] }
+        {
+          "phase": "dx",
+          "concept": "acute-abscess-and-necrotizing-patterns",
+          "refs": [
+            "PA-1",
+            "PA-2",
+            "PA-3",
+            "PS-1"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "furcation-classification",
+          "refs": [
+            "FM-2",
+            "FM-3"
+          ]
+        },
+        {
+          "phase": "tx",
+          "concept": "local-delivery-labels",
+          "refs": [
+            "LD-2"
+          ]
+        }
       ]
     },
     {
       "id": "c-perio-0004",
-      "units": ["perio"],
+      "units": [
+        "perio"
+      ],
       "box": {
         "patient": "Female, 29 years old",
         "cc": "\"My gums bleed when I brush.\" (2 weeks)",
         "hx": [
+          "Seasonal allergic rhinitis; cetirizine 10 mg as needed",
           "No history of periodontitis, recession treatment or crown lengthening",
-          "Does not smoke; no medications or known allergies"
+          "Last professional cleaning 3 years ago",
+          "No known drug allergies",
+          "Graduate student; does not smoke; brushes once a day and does not clean between her teeth"
         ],
         "findings": [
-          "Plaque and supragingival calculus are present",
-          "BOP at 22% of sites; all probing depths are 3 mm or less",
-          "No attachment loss or radiographic bone loss"
+          "BP 112/70, pulse 68",
+          "28 teeth present",
+          "Plaque along the gingival margins; supragingival calculus on the lingual surfaces of the mandibular incisors",
+          "Bleeding on probing at 22% of sites; all probing depths 3 mm or less",
+          "No clinical attachment loss at any site; no bone loss on bitewing radiographs"
         ]
       },
       "items": [
-        { "phase": "dx", "concept": "intact-health-and-gingivitis", "refs": ["PH-1", "PH-2", "PH-3"] },
-        { "phase": "clear", "concept": "calculus-and-plaque-removal", "refs": ["BF-5"] },
-        { "phase": "fu", "concept": "intact-health-and-gingivitis", "refs": ["PH-1", "PH-2", "BF-1"] }
+        {
+          "phase": "dx",
+          "concept": "intact-health-and-gingivitis",
+          "refs": [
+            "PH-1",
+            "PH-2",
+            "PH-3",
+            "PS-2"
+          ]
+        },
+        {
+          "phase": "clear",
+          "concept": "calculus-and-plaque-removal",
+          "refs": [
+            "BF-5",
+            "PH-2"
+          ]
+        },
+        {
+          "phase": "fu",
+          "concept": "intact-health-and-gingivitis",
+          "refs": [
+            "PH-1",
+            "PH-2",
+            "BF-1",
+            "PH-5"
+          ]
+        }
       ]
     },
     {
       "id": "c-perio-0005",
-      "units": ["perio"],
+      "units": [
+        "perio"
+      ],
       "box": {
         "patient": "Male, 46 years old",
-        "cc": "\"One area still feels deep after the cleaning visits.\" (3 weeks)",
+        "cc": "\"I was told one spot on the lower right is still deep after my deep cleanings.\" (3 weeks)",
         "hx": [
-          "Stage III periodontitis; completed step 1 and step 2 therapy",
-          "Reports consistent home care and attends follow-up appointments",
-          "No medication allergies"
+          "Stage III periodontitis, grade B; oral hygiene instruction, risk-factor counseling and subgingival instrumentation (steps 1 and 2) completed 3 months ago",
+          "Hyperlipidemia; atorvastatin 20 mg daily",
+          "No known drug allergies",
+          "Electrician; never smoked; brushes twice a day, uses interdental brushes daily and has kept every appointment"
         ],
         "findings": [
-          "Tooth 30 has a residual pocket measuring 6 mm after subgingival instrumentation",
-          "Tooth 30 is a mandibular molar; furcation examination shows 4 mm horizontal loss without through-and-through passage and a 5 mm vertical subclass depth",
-          "No other pocket of 6 mm or more; plaque control has been maintained"
+          "BP 128/78",
+          "Plaque on 12% of tooth surfaces",
+          "Tooth 30: residual 6 mm pocket at the buccal furcation, with bleeding on probing",
+          "Tooth 30 buccal furcation: the probe enters 4 mm horizontally and does not pass through; vertical bone loss of 3 mm from the furcation fornix",
+          "No intrabony defect on the periapical radiograph of tooth 30; no mobility",
+          "All other sites 4 mm or less, none bleeding"
         ]
       },
       "items": [
-        { "phase": "plan", "concept": "regenerative-surgery-indications", "refs": ["SX-1", "PR-6"] },
-        { "phase": "plan", "concept": "surgical-hygiene-readiness", "refs": ["PT-10"] },
-        { "phase": "fu", "concept": "supportive-care-interval", "refs": ["PT-5", "PT-11"], "stem": "Three months after regenerative surgery, reevaluation finds no bleeding pocket deeper than 4 mm and no pocket measuring 6 mm or more." },
-        { "phase": "dx", "concept": "furcation-classification", "refs": ["FM-1", "FM-2", "FM-3"] }
+        {
+          "phase": "dx",
+          "concept": "furcation-classification",
+          "refs": [
+            "FM-2",
+            "FM-3"
+          ]
+        },
+        {
+          "phase": "plan",
+          "concept": "regenerative-surgery-indications",
+          "refs": [
+            "SX-1",
+            "PR-6",
+            "SX-2",
+            "FM-2",
+            "PT-10"
+          ]
+        },
+        {
+          "phase": "plan",
+          "concept": "surgical-hygiene-readiness",
+          "refs": [
+            "PT-10"
+          ]
+        },
+        {
+          "phase": "fu",
+          "concept": "supportive-care-interval",
+          "refs": [
+            "PT-5",
+            "PT-3"
+          ]
+        }
       ]
     },
     {
       "id": "c-perio-0006",
-      "units": ["perio"],
+      "units": [
+        "perio"
+      ],
       "box": {
         "patient": "Female, 62 years old",
-        "cc": "\"The implant area bleeds when I clean it.\" (1 month)",
+        "cc": "\"The gum around my implant bleeds when I clean it.\" (1 month)",
         "hx": [
-          "History of stage III periodontitis; currently in supportive care",
-          "Smokes 3 cigarettes per day",
-          "Implant prosthesis completed three years ago; baseline probing and radiograph were recorded then"
+          "Osteoarthritis of the knees; acetaminophen as needed",
+          "History of stage III periodontitis; in supportive care every 4 months",
+          "Implants at sites 19 and 30, restored 3 years ago; probing depths and radiographs were recorded when the crowns were placed",
+          "No known drug allergies",
+          "Retired nurse; smokes 3 cigarettes a day"
         ],
         "findings": [
-          "Implant at site 19: bleeding on gentle probing, probing depth increased from 4 mm at baseline to 7 mm, bone level is 3 mm more apical than on the baseline radiograph",
-          "Implant at site 30: no bleeding or suppuration, no depth increase, and no bone loss beyond initial remodeling",
-          "Tooth 3: PD 5 mm, CAL 4 mm, Class II furcation involvement"
+          "BP 130/78",
+          "Implant 19: bleeding on gentle probing; probing depth 7 mm, up from 4 mm at baseline; bone level 3 mm more apical than on the baseline radiograph",
+          "Implant 30: no bleeding or suppuration; probing depth 4 mm, unchanged; bone level unchanged from baseline",
+          "Tooth 3: probing depth 5 mm, CAL 4 mm, Class II furcation involvement on the buccal",
+          "Other teeth: probing depths 2-4 mm; bleeding on probing at 8% of sites"
         ]
       },
       "items": [
-        { "phase": "dx", "concept": "peri-implant-diagnosis-patterns", "refs": ["PI-1", "PI-3"] },
-        { "phase": "plan", "concept": "periodontal-radiograph-selection", "refs": ["RAD-1"] },
-        { "phase": "dx", "concept": "tooth-and-patient-prognosis-factors", "refs": ["PR-1", "PR-3", "PR-4"] }
+        {
+          "phase": "dx",
+          "concept": "peri-implant-diagnosis-patterns",
+          "refs": [
+            "PI-1",
+            "PI-2",
+            "PI-3"
+          ]
+        },
+        {
+          "phase": "plan",
+          "concept": "periodontal-radiograph-selection",
+          "refs": [
+            "RAD-1"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "tooth-and-patient-prognosis-factors",
+          "refs": [
+            "PR-1",
+            "PR-4",
+            "PR-7",
+            "PR-6"
+          ]
+        }
       ]
     },
     {
       "id": "c-perio-0007",
-      "units": ["perio"],
+      "units": [
+        "perio"
+      ],
       "box": {
         "patient": "Male, 55 years old",
-        "cc": "\"I am here for my maintenance visit.\" (scheduled visit)",
+        "cc": "\"I'm here for my regular gum maintenance visit.\" (scheduled visit)",
         "hx": [
-          "Successfully treated periodontitis; completed steps 1 and 2",
-          "Type 2 diabetes; recent HbA1c 8.1%",
-          "Smokes 12 cigarettes per day",
-          "Reports taking medicines as prescribed and attends supportive care"
+          "Generalized stage III periodontitis; steps 1 and 2 completed 2 years ago; in supportive care every 3 months since",
+          "Type 2 diabetes; HbA1c 8.1% (last month)",
+          "Metformin 1,000 mg twice daily",
+          "Hypertension; lisinopril 10 mg daily",
+          "No known drug allergies",
+          "Long-haul truck driver, seated most of the day; smokes 12 cigarettes a day"
         ],
         "findings": [
-          "All probing depths are 4 mm or less; no 4 mm site bleeds; BOP at 6% of sites",
-          "Plaque is visible at several sites; no deep residual pocket is recorded",
-          "The patient asks whether an adjunct medicine should be added to maintenance care"
+          "BP 132/84, pulse 76; BMI 32",
+          "All probing depths 4 mm or less; none of the 4 mm sites bleeds",
+          "Bleeding on probing at 6% of sites",
+          "Plaque visible at several interproximal sites",
+          "Attachment and bone levels unchanged from last year's chart and radiographs"
         ]
       },
       "items": [
-        { "phase": "clear", "concept": "periodontitis-systemic-association", "refs": ["PSY-1", "PSY-2"] },
-        { "phase": "dx", "concept": "gingivitis-and-periodontitis-risk-modifiers", "refs": ["BF-3", "BF-4", "PS-10"] },
-        { "phase": "dx", "concept": "health-on-reduced-periodontium", "refs": ["PH-4", "PH-5"] },
-        { "phase": "fu", "concept": "adjuncts-and-antibiotics", "refs": ["PT-7", "PT-11"] }
+        {
+          "phase": "clear",
+          "concept": "periodontitis-systemic-association",
+          "refs": [
+            "PSY-2"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "gingivitis-and-periodontitis-risk-modifiers",
+          "refs": [
+            "BF-4"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "health-on-reduced-periodontium",
+          "refs": [
+            "PH-4",
+            "PH-5"
+          ]
+        },
+        {
+          "phase": "fu",
+          "concept": "adjuncts-and-antibiotics",
+          "refs": [
+            "PT-11",
+            "PT-7"
+          ]
+        }
       ]
     },
     {
       "id": "c-perio-0008",
-      "units": ["perio"],
+      "units": [
+        "perio"
+      ],
       "box": {
         "patient": "Female, 44 years old",
-        "cc": "\"The gum around this tooth suddenly became painful.\" (1 day)",
+        "cc": "\"The gum by my upper right back tooth suddenly got painful and swollen.\" (1 day)",
         "hx": [
-          "Stage III periodontitis; completed step 1 and step 2",
-          "Plaque control has been maintained",
-          "No known medication allergies"
+          "Generalized stage III periodontitis, grade B; steps 1 and 2 completed last year; supportive care every 3 months",
+          "Migraine; sumatriptan as needed",
+          "No known drug allergies",
+          "Office administrator; never smoked; cleans between her teeth daily"
         ],
         "findings": [
-          "A pre-existing pocket at tooth 3, a maxillary molar has localized pus in the gingival wall and rapid tissue change",
-          "Residual pocket at tooth 3 measures 6 mm after the acute lesion has been controlled",
-          "Class II furcation involvement is present at the buccal and mesial sites of tooth 3",
-          "The patient reports reliable home care; no other pocket of 6 mm or more"
+          "Temperature 98.6 °F",
+          "Tooth 3 buccal: red, tender swelling of the gingiva over a pocket that measured 6 mm at her last visit; pus drains from the pocket on gentle pressure",
+          "Tooth 3 responds normally to cold",
+          "Tooth 3: Class II furcation involvement at the buccal and mesial entrances",
+          "No other pocket of 6 mm or more"
         ]
       },
       "items": [
-        { "phase": "dx", "concept": "acute-abscess-and-necrotizing-patterns", "refs": ["PA-1"] },
-        { "phase": "plan", "concept": "furcation-treatment-not-extraction", "refs": ["PR-6"] },
-        { "phase": "fu", "concept": "supportive-care-interval", "refs": ["PT-5", "PT-11"] }
+        {
+          "phase": "dx",
+          "concept": "acute-abscess-and-necrotizing-patterns",
+          "refs": [
+            "PA-1",
+            "PA-3"
+          ]
+        },
+        {
+          "phase": "plan",
+          "concept": "furcation-treatment-not-extraction",
+          "refs": [
+            "PR-6"
+          ]
+        },
+        {
+          "phase": "fu",
+          "concept": "supportive-care-interval",
+          "refs": [
+            "PT-11",
+            "PT-5"
+          ]
+        }
       ]
     },
     {
       "id": "c-perio-0009",
-      "units": ["perio"],
+      "units": [
+        "perio"
+      ],
       "box": {
         "patient": "Male, 38 years old",
-        "cc": "\"The gum looks enlarged and one tooth has receded.\" (6 months)",
+        "cc": "\"My front gums look swollen, and one tooth looks longer.\" (6 months)",
         "hx": [
-          "Takes phenytoin for seizure prevention",
-          "Tooth 8 has been evaluated for pulpal-periodontal communication",
-          "No known medication allergies"
+          "Seizure disorder; phenytoin 100 mg three times daily since 2021",
+          "Hypertension; lisinopril 10 mg daily",
+          "Gastroesophageal reflux; omeprazole 20 mg daily",
+          "Seasonal allergies; loratadine 10 mg as needed",
+          "Root canal treatment of tooth 8 (2019)",
+          "No known drug allergies",
+          "Warehouse supervisor; never smoked"
         ],
         "findings": [
-          "Tooth 8 has a vertical root fracture and a pathologic communication between pulpal and periodontal tissues",
-          "At tooth 10, buccal recession is 3 mm and interproximal attachment loss is 2 mm",
-          "CEJ is detectable; cervical step is 0.6 mm; gingival thickness and keratinized-tissue width are recorded",
-          "Firm gingival enlargement of the anterior papillae, more than the plaque level would explain"
+          "Firm enlargement of the anterior interdental papillae, more than the plaque present would explain",
+          "Tooth 8: isolated, narrow 9 mm labial pocket, with no swelling or pus; vertical root fracture seen on the periapical radiograph",
+          "Tooth 10: 3 mm of buccal recession; the CEJ can be identified, with a 1 mm cervical step (root-surface concavity)",
+          "Tooth 10: gingival thickness 0.8 mm, keratinized tissue width 2 mm; interproximal attachment loss 2 mm"
         ]
       },
       "items": [
-        { "phase": "dx", "concept": "drug-influenced-gingival-enlargement", "refs": ["GE-1"] },
-        { "phase": "dx", "concept": "recession-and-gingival-phenotype", "refs": ["MG-1"] },
-        { "phase": "dx", "concept": "endo-perio-lesion-prognosis", "refs": ["PA-3"] }
+        {
+          "phase": "dx",
+          "concept": "drug-influenced-gingival-enlargement",
+          "refs": [
+            "GE-1"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "recession-and-gingival-phenotype",
+          "refs": [
+            "MG-1"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "endo-perio-lesion-prognosis",
+          "refs": [
+            "PA-3",
+            "PS-2",
+            "PA-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-perio-0010",
+      "units": [
+        "perio",
+        "medcx"
+      ],
+      "box": {
+        "patient": "Male, 58 years old",
+        "cc": "\"My gums bleed when I brush, and a back tooth on the right feels loose.\" (6 months)",
+        "hx": [
+          "Type 2 diabetes; A1C 8.1% three weeks ago",
+          "Metformin 1,000 mg twice daily",
+          "Hypertension",
+          "Lisinopril 20 mg daily",
+          "Allergy: penicillin (rash, 2009)",
+          "Smokes 15 cigarettes a day, for 30 years",
+          "Teeth 3 and 14 extracted for periodontitis (2022); tooth 19 extracted for caries (2015); third molars removed as a teenager"
+        ],
+        "findings": [
+          "BP 138/84, pulse 78",
+          "25 teeth present",
+          "Probing depths of 5-7 mm with bleeding on probing at 64% of sites",
+          "Interdental clinical attachment loss of 5-7 mm on 18 of 25 teeth; greatest loss 7 mm, on tooth 30",
+          "Radiographs: horizontal bone loss to the middle third of the roots; 4-mm vertical defect on the mesial of tooth 30; bone loss at the worst site about 50% of the root",
+          "Tooth 30: class II furcation involvement; mobility degree 1"
+        ]
+      },
+      "items": [
+        {
+          "phase": "dx",
+          "concept": "stage-severity-and-complexity",
+          "refs": [
+            "PS-3",
+            "PS-4",
+            "PS-5",
+            "PS-6"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "grade-evidence-and-modifiers",
+          "refs": [
+            "PS-7",
+            "PS-8",
+            "PS-9",
+            "PS-10"
+          ]
+        },
+        {
+          "phase": "plan",
+          "concept": "diabetes-perio-bidirectional",
+          "refs": [
+            "DM-7"
+          ]
+        },
+        {
+          "phase": "tx",
+          "concept": "bp-elective-deferral",
+          "refs": [
+            "BP-3",
+            "BP-4",
+            "VC-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-perio-0011",
+      "units": [
+        "perio"
+      ],
+      "box": {
+        "patient": "Female, 57 years old",
+        "cc": "\"My gums have bled when I brush for a month.\"",
+        "hx": [
+          "Seasonal allergies",
+          "Implant crown at site 14 placed four years ago"
+        ],
+        "findings": [
+          "Distal probing depth at site 14 increased from 3 to 5 mm with bleeding on gentle probing",
+          "Comparable radiographs show 1.5 mm of distal bone loss since initial remodeling ended"
+        ]
+      },
+      "items": [
+        {
+          "phase": "dx",
+          "concept": "peri-implant-diagnosis-patterns",
+          "refs": [
+            "PI-1",
+            "PI-2",
+            "PI-3",
+            "PI-4"
+          ]
+        },
+        {
+          "phase": "plan",
+          "concept": "peri-implant-treatment-sequence",
+          "refs": [
+            "PI-3",
+            "PI-8"
+          ]
+        },
+        {
+          "phase": "tx",
+          "concept": "peri-implant-prosthesis-access",
+          "refs": [
+            "PI-3",
+            "PI-9"
+          ]
+        },
+        {
+          "phase": "fu",
+          "concept": "peri-implant-surgical-endpoints",
+          "refs": [
+            "PI-3",
+            "PI-8",
+            "PI-10",
+            "PT-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-perio-0012",
+      "units": [
+        "perio"
+      ],
+      "box": {
+        "patient": "Female, 36 years old",
+        "cc": "\"My upper right canine has looked longer for six months.\"",
+        "hx": [
+          "No history of periodontitis",
+          "Crown lengthening at tooth 11 two years ago",
+          "Penicillin allergy"
+        ],
+        "findings": [
+          "Facial recession at teeth 6 and 11",
+          "Attachment loss limited to tooth 6 (facial only) and tooth 11 (facial and interproximal surgical sites)",
+          "Full-mouth probing depths of 1–3 mm"
+        ]
+      },
+      "items": [
+        {
+          "phase": "dx",
+          "concept": "indirect-clinical-attachment-loss",
+          "refs": [
+            "MG-5"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "cairo-recession-types",
+          "refs": [
+            "MG-2"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "recession-and-gingival-phenotype",
+          "refs": [
+            "MG-1"
+          ]
+        },
+        {
+          "phase": "dx",
+          "concept": "health-on-reduced-periodontium",
+          "refs": [
+            "PH-1",
+            "PH-2",
+            "PH-3",
+            "PH-4",
+            "PS-2"
+          ]
+        }
       ]
     }
   ]

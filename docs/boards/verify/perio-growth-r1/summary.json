@@ -1,0 +1,491 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0116",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "A depends on converting 4 mm of horizontal penetration without passage into Class II. SX-1 and PR-6 start with an already classified lesion. None of the attached records supplies that diagnostic criterion.",
+          "suggestion": "Attach FM-2, printed with R02, to support the horizontal classification used to select A."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue for C says furcation involvement is “never the reason to extract.” This can be read as excluding it from a multifactorial prognosis.",
+          "suggestion": "Use “Furcation involvement alone does not justify extraction.”"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "If feedback appears after each item, R01 explicitly identifies this furcation as Class II and gives the horizontal threshold. That eliminates A and B here, although students still need the vertical subclass.",
+          "suggestion": "Show explanations after the case set is complete."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "FM-3 classifies vertical bone loss. The box gives “vertical depth 3 mm from the fornix” without specifying the endpoint for the measurement that distinguishes C from D.",
+          "suggestion": "Specify “vertical bone loss of 3 mm from the furcation fornix.”"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0162",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B alone offers a range and considers two clinical factors. A and D repeat “Set a fixed,” making the intended contrast easy to spot.",
+          "suggestion": "Give a distractor a competing range, for example “Choose 6 to 18 months based on risk and periodontal findings,” and update its rationale."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The explanation for B says grade C “needs” heavy smoking or HbA1c of at least 7.0%. This incorrectly rules out grade C in a nonsmoker without diabetes who has rapid progression. PS-8 and PS-9 allow grade C on progression evidence alone. The keyed C remains correct for this patient.",
+          "suggestion": "Say “Neither modifier raises her grade to C. She smokes fewer than 10 cigarettes daily and her HbA1c is below 7.0%. Her bone-loss/age ratio of 0.7 also supports grade B.”"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C assumes 35% is the maximum radiographic bone loss. Only two of the eight affected teeth have percentages in the box. A different tooth with more than 50% loss at age 50 would put the ratio above 1.0.",
+          "suggestion": "Identify the 35% loss at tooth 3 as the greatest percentage of root length lost anywhere in the dentition."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0103",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "B is correct, but the explanation equates all eight teeth with attachment loss to teeth affected at the stage-defining severity. Tooth 14 has only 4 mm CAL and 18% bone loss at the reported site. The box establishes an upper bound for Stage III involvement, not an exact count of eight at that severity.",
+          "suggestion": "Explain that at most 8 of 28 teeth (28.6%) can be involved at the stage-defining severity, so the extent is localized even if fewer teeth meet that level. Use the same upper bound in the rationale for B."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D assumes involvement of both arches. The only numbered teeth, 3 and 14, are both maxillary, and the other teeth are identified only by type.",
+          "suggestion": "Use “Generalized, because teeth on both sides of the mouth are involved.” The two reported sites establish bilateral involvement."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0161",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only option proposing individual judgment. B asks students to rule out disease with a view already called inconclusive, C calls for routine scanning, and D dismisses CBCT outright. This rewards selecting the cautious answer without evaluating the imaging evidence.",
+          "suggestion": "Give a distractor a plausible conditional indication, for example “Obtain CBCT if the periapical image is equivocal, even when the result would not change treatment.” Tie A to whether the added information would change management enough to justify exposure and cost."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0173",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem states both halves of B. Reversing 'the best prognosis category had a much lower tooth loss rate' eliminates C and D, and 'fewer than half ... were lost' eliminates A. The student can answer without knowing anything about the performance of periodontal prognosis systems.",
+          "suggestion": "Keep the five-year maintenance setting and omit the two results. Ask which pair of outcomes the study reported for teeth rated hopeless compared with teeth in the best category. Alternatively, give the results and ask which inference about using a hopeless rating to predict individual tooth loss is justified."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0168",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0169",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0170",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "MG-1 states the correct Class A definition used in B and C, but its only verbatim excerpt defines the signs and does not document the letter codes.",
+          "suggestion": "Include the Class A and B definitions from the guidance alongside the step definition in MG-1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0171",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0172",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Only A allows uncertainty ('may'). B, C and D each treat one discrepancy as conclusive evidence of an upper limit, a probing error or a mandatory scan. The difference in certainty cues A.",
+          "suggestion": "Ask which interpretation is best supported and phrase all four as judgments of similar strength. For example, contrast likely radiographic underestimation with likely probe misdirection, greater reliability of the radiographic estimate, and a preference for CBCT before accepting the clinical estimate."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0166",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem grants 'full access for cleaning and instrumentation' and A alone proposes a procedure 'for access.' The LEAST appropriate choice follows from the redundant purpose alone, without any knowledge of peri-implantitis care.",
+          "suggestion": "Test the scope of nonsurgical treatment with paired choices. With a cleanable crown, ask which plan the guideline supports, varying retention versus routine removal and supramarginal instrumentation alone versus instrumentation both above and below the margin. Keep oral hygiene instruction common to all plans and revise the option explanations."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0177",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0183",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A alone permits hand scaling, the patient's stated preference. B, C and D all repeat a requirement for a powered scaler. A student can pick the sole permissive answer by matching the preference and avoiding the three absolutes.",
+          "suggestion": "Ask which schedules allow hand instrumentation alone. Offer both schedules, full-mouth only, quadrant only, and a requirement for powered instrumentation on both schedules. Remove the preference or put it in the stem as the reason for asking."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation for D says 'Requiring both changes' and invokes the availability of full-mouth treatment. D requires just one thing, powered scaling, under either schedule. Allowing full-mouth treatment does not refute D.",
+          "suggestion": "Explain that EFP recommendation 2.2 permits hand instruments alone, powered instruments alone or a combination. Neither schedule requires powered instrumentation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0179",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C alone echoes the explicit finding 'Restorability remains uncertain' and offers a process for reassessment. A, B and D instead commit to a rating, with A and B both upgrading it. That structure points to C before the student weighs the competing findings.",
+          "suggestion": "Keep the deep caries finding and omit the explicit statement about restorability. Make all choices parallel decisions about when to change the rating, with C deferring a final rating until the remaining tooth structure is assessed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0175",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "B tests recall of a specified probing force. The initial force and bleeding percentage do not enter the selection, so cognitive level 2 appears generous.",
+          "suggestion": "Consider cognitive level 1 for direct recall, or ask how to interpret the 12% bleeding score obtained with excess force."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0181",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "For B, 'two spots of bleeding' does not specify two distinct probing sites. The rationale assumes two sites, and PI-7 uses the number of bleeding sites per implant as the retreatment threshold.",
+          "suggestion": "Specify 'At implant 14, two separate probing sites each show a single spot of bleeding.' In the memory cue, count bleeding sites per implant and check separately for profuse bleeding and suppuration."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0180",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0182",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0176",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0186",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0185",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C is correct as a statement of the guideline. Asking 'when' a graft is required at tooth 5 could suggest a site-specific decision, although the box gives defect depth alone and SX-1 says configuration guides material selection.",
+          "suggestion": "Ask 'With which approach does the EFP S3 guideline routinely require a bone-derived graft?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0184",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

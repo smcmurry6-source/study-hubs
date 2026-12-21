@@ -3,6 +3,24 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-21 · T-21 Part B, Periodontics.** Added 0161–0186 to the existing 58.
+The 84 checked questions include 42 in 12 cases and 42 standalones. Levels 0/57/27,
+ten negatives. The shared case still has two additional medcx questions. Restored the
+four T-19 concepts with new IDs, clarified the evidence for grade and extent in case 0001,
+and expanded case 0005 to four decisions. Added implant care and recession cases and
+updated both levels of notes. All five retired T-19 IDs remain retired.
+
+[First review](verify/perio-growth-r1/summary.json) covered 26 additions and five siblings.
+21 passed. None of the additions cited a high-risk record. Two independent readers per batch
+checked subsequent revisions, including case siblings. [Round 2](verify/perio-growth-r2/summary.json)
+passed 12/17 and [round 3](verify/perio-growth-r3/summary.json) passed 12/13. Put furcation
+classification before treatment so feedback on the treatment cannot disclose the classification.
+[Round 4](verify/perio-growth-r4/summary.json) passed 3/4. Made the procedure conditional on
+surgical readiness, clarified the implant cue and the limits of periodontal measurements for
+restorability. [Round 5](verify/perio-growth-r5/summary.json) passed 8/9. Clarified the direction of caries at tooth 12. Both readers passed
+0179 in [round 6](verify/perio-growth-r6/summary.json). The
+[handoff](NEXT.md) lists two excerpts to complete at source review.
+
 **2026-12-21 · T-21 Part B, Pharmacology and therapeutics.** Added 0157–0180 to the original
 60. All 84 checked, 46 standalone and 38 in ten cases. Cases 0008–0010 cover valve prophylaxis,
 postoperative medicines and oral effects. Levels 8/53/23, ten negatives. No retirements.

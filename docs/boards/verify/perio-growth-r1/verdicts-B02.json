@@ -1,0 +1,80 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem states both halves of B. Reversing 'the best prognosis category had a much lower tooth loss rate' eliminates C and D, and 'fewer than half ... were lost' eliminates A. The student can answer without knowing anything about the performance of periodontal prognosis systems.",
+        "suggestion": "Keep the five-year maintenance setting and omit the two results. Ask which pair of outcomes the study reported for teeth rated hopeless compared with teeth in the best category. Alternatively, give the results and ask which inference about using a hopeless rating to predict individual tooth loss is justified."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "MG-1 states the correct Class A definition used in B and C, but its only verbatim excerpt defines the signs and does not document the letter codes.",
+        "suggestion": "Include the Class A and B definitions from the guidance alongside the step definition in MG-1."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Only A allows uncertainty ('may'). B, C and D each treat one discrepancy as conclusive evidence of an upper limit, a probing error or a mandatory scan. The difference in certainty cues A.",
+        "suggestion": "Ask which interpretation is best supported and phrase all four as judgments of similar strength. For example, contrast likely radiographic underestimation with likely probe misdirection, greater reliability of the radiographic estimate, and a preference for CBCT before accepting the clinical estimate."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem grants 'full access for cleaning and instrumentation' and A alone proposes a procedure 'for access.' The LEAST appropriate choice follows from the redundant purpose alone, without any knowledge of peri-implantitis care.",
+        "suggestion": "Test the scope of nonsurgical treatment with paired choices. With a cleanable crown, ask which plan the guideline supports, varying retention versus routine removal and supramarginal instrumentation alone versus instrumentation both above and below the margin. Keep oral hygiene instruction common to all plans and revise the option explanations."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]
