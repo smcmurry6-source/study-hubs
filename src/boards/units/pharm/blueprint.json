@@ -227,7 +227,6 @@
           "refs": [
             "IE-2",
             "IE-4",
-            "IE-5",
             "IE-9",
             "IE-10"
           ]
@@ -318,7 +317,7 @@
           ]
         },
         {
-          "phase": "dx",
+          "phase": "tx",
           "concept": "drug-associated-dry-mouth",
           "refs": [
             "XE-1",
