@@ -46,7 +46,7 @@
     { "concept": "adjuncts-and-antibiotics", "sec": "perio-therapy", "refs": ["PT-6", "PT-7", "PT-9", "PT-11"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
     { "concept": "local-delivery-labels", "sec": "perio-therapy", "refs": ["LD-1", "LD-2", "PT-9"], "hy": null, "siblings": 2, "cog": 2, "phase": "tx" },
     { "concept": "surgical-hygiene-readiness", "sec": "perio-surgery", "refs": ["PT-10", "SX-1", "PT-8"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "regenerative-surgery-indications", "sec": "perio-surgery", "refs": ["SX-1", "PR-6", "SX-2", "PT-4", "FM-2"], "hy": null, "siblings": 3, "cog": 3, "phase": "plan" },
+    { "concept": "regenerative-surgery-indications", "sec": "perio-surgery", "refs": ["SX-1", "PR-6", "SX-2", "FM-2", "PT-10"], "hy": null, "siblings": 3, "cog": 3, "phase": "plan" },
     { "concept": "furcation-treatment-not-extraction", "sec": "perio-surgery", "refs": ["PR-6"], "hy": null, "siblings": 1, "cog": 3, "phase": "plan" },
     { "concept": "supportive-care-interval", "sec": "perio-maintenance", "refs": ["PT-5", "PT-11", "PT-3"], "hy": "Supportive care intervals are individualized within a 3- to 12-month range.", "siblings": 2, "cog": 2, "phase": "fu" },
     { "concept": "maintenance-instruction-and-plaque-removal", "sec": "perio-maintenance", "refs": ["PT-8", "PT-11"], "hy": null, "siblings": 2, "cog": 2, "phase": "fu" },
@@ -343,8 +343,8 @@
             "SX-1",
             "PR-6",
             "SX-2",
-            "PT-4",
-            "FM-2"
+            "FM-2",
+            "PT-10"
           ]
         },
         {
