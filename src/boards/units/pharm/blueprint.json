@@ -3,16 +3,16 @@
   "items_total": 84,
   "case_items": 38,
   "sections": [
-    { "sec": "pharm-interactions", "standalone": 8, "in_cases": 3, "fk": ["FK8"], "cc": ["CC25", "CC26"] },
+    { "sec": "pharm-interactions", "standalone": 8, "in_cases": 3, "fk": ["FK8"], "cc": ["CC26", "CC27"] },
     { "sec": "pharm-analgesics", "standalone": 5, "in_cases": 4, "fk": ["FK8"], "cc": ["CC27"] },
-    { "sec": "pharm-opioids", "standalone": 8, "in_cases": 8, "fk": ["FK8"], "cc": ["CC27"] },
+    { "sec": "pharm-opioids", "standalone": 8, "in_cases": 8, "fk": ["FK8"], "cc": ["CC25", "CC27"] },
     { "sec": "pharm-antibiotics", "standalone": 7, "in_cases": 3, "fk": ["FK8"], "cc": ["CC26"] },
     { "sec": "pharm-prophylaxis", "standalone": 3, "in_cases": 6, "fk": ["FK8"], "cc": ["CC26"] },
-    { "sec": "pharm-antifungal-antiviral", "standalone": 4, "in_cases": 2, "fk": ["FK8"], "cc": ["CC25"] },
-    { "sec": "pharm-drugs-change-care", "standalone": 4, "in_cases": 5, "fk": ["FK8"], "cc": ["CC26"] },
-    { "sec": "pharm-oral-effects", "standalone": 1, "in_cases": 2, "fk": ["FK8"], "cc": ["CC25"] },
-    { "sec": "pharm-substance-tobacco", "standalone": 2, "in_cases": 1, "fk": ["FK8"], "cc": ["CC27"] },
-    { "sec": "pharm-pregnancy", "standalone": 4, "in_cases": 4, "fk": ["FK8"], "cc": ["CC25"] }
+    { "sec": "pharm-antifungal-antiviral", "standalone": 4, "in_cases": 2, "fk": ["FK8"], "cc": ["CC25", "CC26", "CC27"] },
+    { "sec": "pharm-drugs-change-care", "standalone": 4, "in_cases": 5, "fk": ["FK8"], "cc": ["CC26", "CC27"] },
+    { "sec": "pharm-oral-effects", "standalone": 1, "in_cases": 2, "fk": ["FK8"], "cc": ["CC25", "CC26"] },
+    { "sec": "pharm-substance-tobacco", "standalone": 2, "in_cases": 1, "fk": ["FK8"], "cc": ["CC25", "CC27"] },
+    { "sec": "pharm-pregnancy", "standalone": 4, "in_cases": 4, "fk": ["FK8"], "cc": ["CC25", "CC26", "CC27"] }
   ],
   "concepts": [
     { "concept": "cyp3a-inhibitor-substrate-interactions", "sec": "pharm-interactions", "refs": ["PK-1", "DI-3", "TX-5", "OPI-22", "PK-2", "DI-1", "DI-2"], "hy": "CYP3A inhibitors can raise the levels of several medicines used in dentistry and medical care.", "siblings": 3, "cog": 2, "phase": "plan" },
@@ -63,7 +63,7 @@
     { "concept": "dental-care-and-medicine-safety-in-pregnancy", "sec": "pharm-pregnancy", "refs": ["PG-1", "PG-4", "PG-5"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
     { "concept": "nsaid-timing-in-pregnancy", "sec": "pharm-pregnancy", "refs": ["PG-6", "RX-4"], "hy": "The NSAID risk changes around 20 and 30 weeks of gestation.", "siblings": 3, "cog": 2, "phase": "plan" },
     { "concept": "tetracycline-effects-on-developing-teeth", "sec": "pharm-pregnancy", "refs": ["PG-7", "PG-6"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
-    { "concept": "pregnancy-lactation-drug-labeling", "sec": "pharm-pregnancy", "refs": ["PG-8", "PG-9"], "hy": null, "siblings": 2, "cog": 1, "phase": "clear" }
+    { "concept": "pregnancy-lactation-drug-labeling", "sec": "pharm-pregnancy", "refs": ["PG-8", "PG-9", "PG-10"], "hy": null, "siblings": 2, "cog": 1, "phase": "clear" }
   ],
   "cases": [
     {

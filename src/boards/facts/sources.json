@@ -259,6 +259,14 @@
     "kind": "spl",
     "date": "2026-09-29"
   },
+  "cfr-21-201-56": {
+    "title": "General requirements on content and format of labeling for human prescription drug and biological products",
+    "org": "FDA",
+    "url": "https://www.law.cornell.edu/cfr/text/21/201.56",
+    "kind": "html",
+    "date": "2014-12-04",
+    "citation": "21 CFR 201.56(d)(1), as amended at 79 FR 72101."
+  },
   "zhang-warfarin-2011": {
     "title": "Interaction between acetaminophen and warfarin in adults receiving long-term oral anticoagulants: a randomized controlled trial.",
     "org": "European Journal of Clinical Pharmacology",

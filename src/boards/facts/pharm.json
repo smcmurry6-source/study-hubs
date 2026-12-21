@@ -966,6 +966,30 @@
    "recorded": "2026-12-21"
   },
   {
+   "id": "PG-10",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Under the FDA prescribing information format, subsection 8.2 covers lactation and 8.4 covers pediatric use.",
+   "conditions": "Applies to prescription labels using the numbered format of 21 CFR 201.56(d). Inapplicable subsections may be omitted.",
+   "cites": [
+    {
+     "src": "cfr-21-201-56",
+     "loc": "201.56(d)(1)",
+     "quote": "8.2 Lactation"
+    },
+    {
+     "src": "cfr-21-201-56",
+     "loc": "201.56(d)(1)",
+     "quote": "8.4 Pediatric use"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "pregnancy",
+   "recorded": "2026-12-21"
+  },
+  {
    "id": "TOB-1",
    "status": "verified",
    "risk": "medium",
