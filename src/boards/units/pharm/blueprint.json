@@ -26,7 +26,7 @@
     { "concept": "nsaid-sensitivity-and-asthma", "sec": "pharm-analgesics", "refs": ["RES-4", "RES-5"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
 
     { "concept": "acute-dental-opioid-reserve-and-duration", "sec": "pharm-opioids", "refs": ["RX-3", "OPI-1", "OPI-3"], "hy": "Opioids are reserved for rare acute dental pain situations when first-line care is insufficient.", "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "opioid-and-cns-depressant-risk", "sec": "pharm-opioids", "refs": ["OPI-6", "RES-12", "OPI-7", "OPI-3", "OPI-4", "RX-2"], "hy": null, "siblings": 3, "cog": 2, "phase": "plan" },
+    { "concept": "opioid-and-cns-depressant-risk", "sec": "pharm-opioids", "refs": ["OPI-6", "RES-12", "OPI-7", "OPI-4"], "hy": null, "siblings": 3, "cog": 2, "phase": "plan" },
     { "concept": "opioid-use-disorder-medication-continuity", "sec": "pharm-opioids", "refs": ["OPI-11", "OPI-13", "OPI-12"], "hy": null, "siblings": 3, "cog": 2, "phase": "plan" },
     { "concept": "overdose-response-and-naloxone", "sec": "pharm-opioids", "refs": ["OPI-17", "OPI-18", "EM-3", "DM-5", "EM-1"], "hy": null, "siblings": 2, "cog": 2, "phase": "tx" },
     { "concept": "opioid-risk-review-and-pdmp", "sec": "pharm-opioids", "refs": ["OPI-4", "OPI-5", "RX-6", "OPI-2"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
@@ -280,10 +280,8 @@
           "concept": "opioid-and-cns-depressant-risk",
           "refs": [
             "OPI-6",
-            "OPI-3",
             "OPI-4",
-            "OPI-7",
-            "RX-2"
+            "OPI-7"
           ]
         }
       ]

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B is the only plan that continues the drug the stem says already controls her pain and the only plan that declines an opioid. A, C and D all add an opioid. This makes the lorazepam history dispensable for a level 3 interaction question.",
+        "suggestion": "Keep B and give a second option that also continues ibuprofen and declines an opioid but uses an incorrect rationale. For example, have both options address whether stable benzodiazepine therapy categorically rules out an opioid if severe pain later proves refractory. Explain the CDC distinction in the feedback."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The first sentence for C mentions failure to wake as the trigger for repeated dosing. A patient can wake and still have inadequate ventilation, as the explanation for B recognizes.",
+        "suggestion": "Explain C directly by saying that she is awake and breathing normally, so scheduled dosing is unnecessary. Mention inadequate or recurrently depressed breathing as a reason to redose and support ventilation."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem names amitriptyline and asks for a pair of possible drug effects. The patient findings and planned monitoring do not change the answer, so level 3 overstates the clinical reasoning required.",
+        "suggestion": "Tag this as level 2 unless the item is revised to require a patient-specific management decision."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]
