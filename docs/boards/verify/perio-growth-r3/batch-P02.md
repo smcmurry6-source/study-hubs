@@ -192,4 +192,3 @@ D. Maximum depth 5 mm, one site bleeding
   - Prevention and treatment of peri-implant diseases—The EFP S3 level clinical practice guideline (R8.5): "In peri-implantitis patients in whom end points of non-surgical therapy (PD ≤5 mm and ≤1 point of BOP) have not been achieved, we recommend performing surgical therapy."
 - PT-10 [verified]: Periodontal surgery, including implant surgery, is not performed in patients who do not achieve and maintain adequate self-performed oral hygiene. (Conditions: The recommendation sets no plaque-score number for "adequate" hygiene (the background text mentions plaque scores under 20%-25%): never key a fixed plaque-score cutoff from this fact.)
   - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Step 3): "We recommend not to perform periodontal (including implant) surgery in patients not achieving and maintaining adequate levels of self‐performed oral hygiene."
-

@@ -149,4 +149,3 @@ D. Choose 3 to 12 months based on risk and periodontal findings
 - PT-3 [verified]: Re-evaluation after steps 1-2: the endpoints of therapy are no pockets over 4 mm with bleeding on probing (and no deep pockets of 6 mm or more). If they are not reached, step 3 is considered; if they are, the patient enters supportive periodontal care.
   - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Steps of therapy, re-evaluation): "If the endpoints of therapy (no periodontal pockets >4 mm with bleeding on probing or no deep periodontal pockets [≥6 mm]) have not been achieved, the third step of therapy should be considered."
   - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Steps of therapy, re-evaluation): "If the treatment has been successful in achieving the endpoints of therapy, patients should be placed in a supportive periodontal care (SPC) programme."
-

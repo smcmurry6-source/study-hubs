@@ -417,4 +417,3 @@ D. Vitamin C deficiency
   - Dental plaque-induced gingival conditions (Hyperglycemia): "Gingivitis is a consistent feature found in children with poorly controlled type 1 diabetes mellitus, and the level of glycemic control may be more important in determining the severity of gingival inflammation than the quality of plaque control."
 - PH-2 [verified]: Plaque-induced gingivitis (intact periodontium or reduced periodontium in a non-periodontitis patient): BOP at 10% of sites or more with probing depths of 3 mm or less and no periodontitis. (Conditions: Gingivitis = BOP at 10% or more with probing depths ≤3 mm (Chapple p. S73, Table 1); the threshold quote is the health definition's mirror image.)
   - Periodontal health and gingival diseases and conditions on an intact and a reduced periodontium: consensus report of workgroup 1 (p. S71): "gingival health is defined as < 10% bleeding sites"
-

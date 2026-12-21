@@ -134,4 +134,3 @@ D. Removal of visible plaque by the hygienist before surgery
   - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Recommendation 1.x): "We recommend supragingival professional mechanical plaque removal (PMPR) and control of retentive factors, as part of the first step of therapy."
   - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Recommendation 1.x): "We recommend emphasizing the importance of oral hygiene and engaging the periodontitis patient in behavioural change for oral hygiene improvement."
   - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Recommendation 4.x): "We recommend repeated individually tailored instructions in mechanical oral hygiene, including interdental cleaning, in order to control inflammation and avoid potential damage for patients in periodontal SPC."
-

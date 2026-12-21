@@ -209,19 +209,14 @@ For the yearly source review, check the adult DC/TMD criteria (2014) and NHS tri
   "most" or the 0.05 mg figure (VC-5). Sources a cloud session can't read: `local-anesthesia-techniques` (LA-29 to LA-31)
   and `facial-palsy-dental` (LA-40); AAPD's table quotes match only through pypdf.
 
-**For T-21 when perio grows to 84 (part B),** from stage 4b:
-- **Write again, new ids, the four dropped concepts** (blueprint concept: the dropped item): surgical-hygiene-readiness
-  (0117, case 5), radiographic-assessment-limits (0104 case 1, 0138 standalone), prognosis-prediction-limits (0153),
-  supportive-care-interval (0118, case 5). The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short by exactly
-  these. The flags, in `verify/perio-r3/` and `perio-r4/`: 0104 a mirror pair in a NOT item (one absolute option against
-  one "case by case"); 0118 a stem that named the surgery 0116 asks about (case items also show one at a time); 0153 "every
-  system" overreach and a sensitivity/predictive-value mix-up; 0138 a hedge only the key had; 0117 a timeline that
-  contradicted 0116's.
-- **`c-perio-0005` has 2 items** (0116, 0119), under IDG p. 21's 3 to 6: give it a third decision that doesn't name the
-  surgery's type.
-- **Negatives:** 5 of 58 (8.6%, lint's 10 to 20%): add at least 4 EXCEPT, NOT or LEAST items as perio grows.
-- **The extra refs** the count check lists (19 lines, in the PR) are facts an item's explanation or why lines lean on
-  beyond its blueprint row; add them to the blueprint rows or leave them.
+**Perio Part B complete** (2026-12-21). All 84 checked, 42 in 12 cases. Next ID is
+`b-perio-0187`. Keep case 0010 in perio. For single-file checks use
+`--items docs/boards/verify/perio-growth.cjs` to include its two medcx questions.
+For Sam’s spot check, review 0102 on grade modifiers, 0167 on the EFP surgical endpoint
+and 0168 on estimated attachment loss. Keep MG-3 and MG-4 out of answer keys.
+At source review, complete the PT-4 excerpt on repeat instrumentation and the MG-1
+excerpt on CEJ visibility. Add a direct citation on how the bone crest affects crown margin
+placement in the explanation for 0179. See the [review history](HISTORY.md).
 
 **Medcx Part B complete** (2026-12-20). All 84 checked, 42 in cases including the two shared with
 `c-perio-0010`. Keep the shared case in perio. For single-file review of medcx’s own cases use
@@ -301,7 +296,7 @@ The [history](HISTORY.md) links all rounds.
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). Opath Part A is underway with Claude. Gemini is handling the remaining oms and anat work. Medcx and pharm are complete at 84 each. Perio still needs expansion to 84, and opath Part B follows its Part A.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). Opath Part A is underway with Claude. Gemini is handling the remaining oms and anat work. Medcx, pharm and perio are complete at 84 each. Opath Part B follows its Part A.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.

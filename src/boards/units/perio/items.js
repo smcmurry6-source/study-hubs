@@ -41,7 +41,7 @@ const items = [
     refs: ['PS-3', 'PS-4', 'PS-5'], cc: 'CC22', fk: 'FK6', cog: 3, diff: 2,
     concept: 'stage-severity-and-complexity', sec: 'perio-staging-grading', hy: HY.stage },
 
-  { ...BASE, id: 'b-perio-0102', case: 'c-perio-0001', phase: 'dx', checked: null,
+  { ...BASE, id: 'b-perio-0102', case: 'c-perio-0001', phase: 'dx', checked: { on: '2026-12-21', by: 'verify', round: 3 },
     stem: 'Using the site with the greatest percentage of bone loss, which ratio and interpretation of her risk factors support the correct grade?',
     choices: [ 'Grade C with a ratio of 0.70 because the modifiers together raise the initial grade',
       'Grade B with a ratio of 0.70 because each modifier supports the initial grade',
@@ -57,7 +57,7 @@ const items = [
     refs: ['PS-7', 'PS-8', 'PS-9', 'PS-10'], cc: 'CC22', fk: 'FK6', cog: 3, diff: 3,
     concept: 'grade-evidence-and-modifiers', sec: 'perio-staging-grading', hy: HY.grade },
 
-  { ...BASE, id: 'b-perio-0103', case: 'c-perio-0001', phase: 'dx', checked: null,
+  { ...BASE, id: 'b-perio-0103', case: 'c-perio-0001', phase: 'dx', checked: { on: '2026-12-21', by: 'verify', round: 3 },
     stem: 'Which statement about the extent of her periodontitis is correct?',
     choices: ['Generalized, because more than 30% of her sites bleed on probing',
       'Localized, because only her back teeth are involved',
@@ -244,7 +244,7 @@ const items = [
     concept: 'intact-health-and-gingivitis', sec: 'perio-health-gingivitis', hy: HY.gingivitis },
 
   // ---------- c-perio-0005: residual pocket at a mandibular molar furcation ----------
-  { ...BASE, id: 'b-perio-0116', case: 'c-perio-0005', phase: 'plan', checked: null,
+  { ...BASE, id: 'b-perio-0116', case: 'c-perio-0005', phase: 'plan', checked: { on: '2026-12-21', by: 'verify', round: 5 },
     stem: 'If he meets the prerequisites for surgery, which procedure does the EFP S3 guideline recommend for the residual pocket at tooth 30?',
     choices: [ 'Periodontal regenerative surgery',
       'Extraction and an implant',
@@ -479,7 +479,7 @@ const items = [
 
 
   // T-21 case questions
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0161',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 3 }, id: 'b-perio-0161',
       case: 'c-perio-0001',
       phase: 'dx',
       stem:
@@ -506,7 +506,7 @@ const items = [
       sec: 'perio-radiographs',
       cc: 'CC22' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0162',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 5 }, id: 'b-perio-0162',
       case: 'c-perio-0005',
       phase: 'plan',
       stem:
@@ -534,7 +534,7 @@ const items = [
       cc: 'CC22',
       cc2: [ 'CC37' ] },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0163',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 5 }, id: 'b-perio-0163',
       case: 'c-perio-0005',
       phase: 'fu',
       stem:
@@ -563,7 +563,7 @@ const items = [
       cc2: [ 'CC37' ],
       hy: 'Supportive care intervals are individualized within a 3- to 12-month range.' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0164',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 5 }, id: 'b-perio-0164',
       case: 'c-perio-0011',
       phase: 'dx',
       sec: 'perio-peri-implant',
@@ -588,7 +588,7 @@ const items = [
       cc: 'CC22',
       hy: 'Baseline comparison and bone changes separate implant health, mucositis and peri-implantitis.' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0165',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 5 }, id: 'b-perio-0165',
       case: 'c-perio-0011',
       phase: 'plan',
       sec: 'perio-peri-implant',
@@ -616,7 +616,7 @@ const items = [
       cc: 'CC22',
       cc2: [ 'CC36' ] },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0166',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 5 }, id: 'b-perio-0166',
       case: 'c-perio-0011',
       phase: 'tx',
       sec: 'perio-peri-implant',
@@ -645,7 +645,7 @@ const items = [
       cc: 'CC22',
       cc2: [ 'CC36' ] },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0167',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 5 }, id: 'b-perio-0167',
       case: 'c-perio-0011',
       phase: 'fu',
       sec: 'perio-peri-implant',
@@ -674,7 +674,7 @@ const items = [
       cc: 'CC22',
       cc2: [ 'CC37' ] },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0168',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0168',
       case: 'c-perio-0012',
       phase: 'dx',
       stem:
@@ -698,7 +698,7 @@ const items = [
       sec: 'perio-mucogingival',
       cc: 'CC22' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0169',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0169',
       case: 'c-perio-0012',
       phase: 'dx',
       stem:
@@ -722,7 +722,7 @@ const items = [
       sec: 'perio-mucogingival',
       cc: 'CC22' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0170',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0170',
       case: 'c-perio-0012',
       phase: 'dx',
       fmt: 'not',
@@ -751,7 +751,7 @@ const items = [
       sec: 'perio-mucogingival',
       cc: 'CC22' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0171',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0171',
       case: 'c-perio-0012',
       phase: 'dx',
       stem: 'Bleeding on probing occurs at 8% of sites. Which full-mouth diagnosis best fits the 2017 classification?',
@@ -1341,7 +1341,7 @@ const items = [
     concept: 'grade-evidence-and-modifiers', sec: 'perio-staging-grading', hy: HY.grade,
     added: '2026-10-11', checked: { on: '2026-10-11', by: 'claude-sonnet subagent x2 (same family as writer)', round: 1 } },
   // T-21 standalones
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0172',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 2 }, id: 'b-perio-0172',
       phase: 'dx',
       pbox:
        { patient: 'Female, 56 years old',
@@ -1375,7 +1375,7 @@ const items = [
       sec: 'perio-radiographs',
       cc: 'CC22' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0173',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 2 }, id: 'b-perio-0173',
       phase: 'dx',
       stem:
        'A patient asks what a hopeless tooth rating means. In a 5-year UK study of patients attending regular supportive periodontal care, how did the loss rate for hopeless teeth compare with that for the best category, and what happened to most hopeless teeth?',
@@ -1403,7 +1403,7 @@ const items = [
       cc: 'CC22',
       cc2: [ 'CC37' ] },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0174',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0174',
       phase: 'dx',
       pbox:
        { patient: 'Male, 61 years old',
@@ -1434,7 +1434,7 @@ const items = [
       cc: 'CC22',
       cc2: [ 'CC36' ] },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0175',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0175',
       phase: 'clear',
       pbox:
        { patient: 'Female, 28 years old',
@@ -1467,7 +1467,7 @@ const items = [
       cc: 'CC22',
       cc2: [ 'CC36' ] },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0176',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0176',
       phase: 'dx',
       fmt: 'not',
       pbox:
@@ -1499,7 +1499,7 @@ const items = [
       cc: 'CC22',
       hy: 'Smoking can mute visible inflammation while increasing periodontitis risk.' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0177',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0177',
       phase: 'dx',
       pbox:
        { patient: 'Female, 43 years old',
@@ -1535,7 +1535,7 @@ const items = [
       cc: 'CC22',
       hy: 'Smoking can mute visible inflammation while increasing periodontitis risk.' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0178',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0178',
       phase: 'clear',
       fmt: 'not',
       stem:
@@ -1563,7 +1563,7 @@ const items = [
       sec: 'perio-systemic',
       cc: 'CC22' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0179',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 6 }, id: 'b-perio-0179',
       phase: 'dx',
       pbox:
        { patient: 'Male, 64 years old',
@@ -1573,7 +1573,9 @@ const items = [
             'Metformin',
             'Regular periodontal maintenance for 3 years',
             'Tooth 12 initially had a questionable prognosis' ],
-         findings: [ 'Tooth 12 has gained attachment and shows less mobility', 'Caries extends deep under the crown margin on tooth 12' ] },
+         findings:
+          [ 'Tooth 12 has gained attachment and shows less mobility',
+            'Caries on tooth 12 extends deep into dentin toward the pulp but remains supragingival' ] },
       stem: 'Which additional assessments most directly address the threat that deep caries poses to the survival of tooth 12?',
       choices:
        [ 'Restorability and crestal bone levels',
@@ -1585,7 +1587,7 @@ const items = [
       ex:
        'Attachment gain, reduced mobility and improved glycemic control favor retention. Deep caries still warrants checking whether the tooth can be restored and assessing the pulp and periapical tissues. Pairing restorability with crestal bone levels leaves the endodontic question open.',
       why:
-       [ 'Bone levels help estimate periodontal support, but pairing them with restorability overlooks possible pulpal involvement.',
+       [ 'Crestal bone levels help guide crown margin placement. The lesion remains supragingival, and bone levels cannot reveal whether decay has affected the pulp.',
          'Assessing endodontic status addresses possible pulpal disease. Probing depths cannot establish whether enough tooth structure remains for restoration.',
          'Correct. Deep caries can compromise the remaining tooth structure and affect the pulp and periapical tissues.',
          'Bone levels can help guide restorative planning, but bone levels and probing depths alone cannot establish restorability or pulp status.' ],
@@ -1600,7 +1602,7 @@ const items = [
       cc2: [ 'CC37' ],
       hy: 'Tooth and patient factors both shape a prognosis that can change.' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0180',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0180',
       phase: 'plan',
       pbox:
        { patient: 'Female, 57 years old',
@@ -1635,7 +1637,7 @@ const items = [
       cc: 'CC22',
       cc2: [ 'CC36' ] },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0181',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 2 }, id: 'b-perio-0181',
       phase: 'fu',
       fmt: 'not',
       pbox:
@@ -1670,7 +1672,7 @@ const items = [
       cc: 'CC22',
       cc2: [ 'CC36' ] },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0182',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0182',
       phase: 'dx',
       pbox:
        { patient: 'Female, 49 years old',
@@ -1701,7 +1703,7 @@ const items = [
       sec: 'perio-acute',
       cc: 'CC22' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0183',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 2 }, id: 'b-perio-0183',
       phase: 'plan',
       pbox:
        { patient: 'Male, 45 years old',
@@ -1734,7 +1736,7 @@ const items = [
       cc2: [ 'CC36' ],
       hy: 'Reevaluation determines whether residual pockets need step 3 or supportive care.' },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0184',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0184',
       phase: 'plan',
       pbox:
        { patient: 'Female, 52 years old',
@@ -1768,7 +1770,7 @@ const items = [
       cc: 'CC22',
       cc2: [ 'CC37' ] },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0185',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0185',
       phase: 'plan',
       pbox:
        { patient: 'Male, 47 years old',
@@ -1801,7 +1803,7 @@ const items = [
       cc: 'CC22',
       cc2: [ 'CC37' ] },
 
-  { ...BASE, added: '2026-12-21', id: 'b-perio-0186',
+  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0186',
       phase: 'fu',
       fmt: 'least',
       pbox:
@@ -1851,7 +1853,7 @@ const cases = [
         'Attachment loss on 8 of the 28 teeth across both arches (molars, premolars and canines); bleeding on probing at 34% of sites',
         'Moderate plaque and subgingival calculus throughout',
         'No vertical bone loss of 3 mm or more, no Class II or III furcation involvement and no ridge defect; no mobility; stable bite and normal chewing function'] },
-    stim: [], items: ['b-perio-0101', 'b-perio-0102', 'b-perio-0103', 'b-perio-0161'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-perio-0101', 'b-perio-0102', 'b-perio-0103', 'b-perio-0161'], beats: {}, added: ADDED, checked: { on: '2026-12-21', by: 'verify', round: 3 } },
 
   { id: 'c-perio-0002', units: ['perio'],
     box: { patient: 'Male, 58 years old', cc: '"My gums bleed and several teeth feel loose." (4 months)',
@@ -1912,7 +1914,7 @@ const cases = [
         'Tooth 30 buccal furcation: the probe enters 4 mm horizontally and does not pass through; vertical bone loss of 3 mm from the furcation fornix',
         'No intrabony defect on the periapical radiograph of tooth 30; no mobility',
         'All other sites 4 mm or less, none bleeding'] },
-    stim: [], items: ['b-perio-0119', 'b-perio-0116', 'b-perio-0162', 'b-perio-0163'], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ['b-perio-0119', 'b-perio-0116', 'b-perio-0162', 'b-perio-0163'], beats: {}, added: ADDED, checked: { on: '2026-12-21', by: 'verify', round: 5 } },
 
   { id: 'c-perio-0006', units: ['perio'],
     box: { patient: 'Female, 62 years old', cc: '"The gum around my implant bleeds when I clean it." (1 month)',
@@ -2003,7 +2005,7 @@ const cases = [
       items: [ 'b-perio-0164', 'b-perio-0165', 'b-perio-0166', 'b-perio-0167' ],
       beats: {},
       added: '2026-12-21',
-      checked: null },
+      checked: { on: '2026-12-21', by: 'verify', round: 5 } },
   { id: 'c-perio-0012',
       units: [ 'perio' ],
       box:
@@ -2018,7 +2020,7 @@ const cases = [
       items: [ 'b-perio-0168', 'b-perio-0169', 'b-perio-0170', 'b-perio-0171' ],
       beats: {},
       added: '2026-12-21',
-      checked: null },
+      checked: { on: '2026-12-21', by: 'verify', round: 1 } },
 ];
 
 module.exports = { items, cases };

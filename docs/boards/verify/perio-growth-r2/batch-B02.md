@@ -345,4 +345,3 @@ D. The radiograph likely gives the better estimate of defect size.
   - Accuracy of ionizing-radiation-based and non-ionizing imaging assessments for the diagnosis of periodontitis: systematic review and meta-analysis (Discussion): "its use should be considered on a case‐by‐case basis by weighing the risk/benefit and costs/benefit ratios"
   - Accuracy of ionizing-radiation-based and non-ionizing imaging assessments for the diagnosis of periodontitis: systematic review and meta-analysis (Introduction): "Classical literature on radiographic interpretation points out that radiographs usually underestimate the true amount of bone loss"
   - Accuracy of ionizing-radiation-based and non-ionizing imaging assessments for the diagnosis of periodontitis: systematic review and meta-analysis (Discussion): "underestimation of initial alveolar bone loss, overestimation of severe bone loss"
-
