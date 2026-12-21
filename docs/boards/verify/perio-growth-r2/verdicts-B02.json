@@ -1,0 +1,61 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B and C refer to 'both sides of the margin' just after the stem discusses the crown. A reader could take this to mean the restorative margin. PI-9 concerns the mucosal margin.",
+        "suggestion": "Use 'above and below the mucosal margin' in B and C and 'above the mucosal margin only' in A and D."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "B identifies the best additional assessment, but 'finalize' and 'once' imply that evaluating remaining tooth structure is sufficient to settle the prognosis. Deep caries also raises a question about pulpal and periapical status. The box gives no endodontic findings, and PR-7 explicitly includes endodontic status alongside restorability.",
+        "suggestion": "Ask which additional assessment most directly addresses the effect of the newly identified caries on tooth survival. Phrase B as 'Assess restorability and pulpal and periapical status' and recast A, C and D as parallel assessment choices."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]
