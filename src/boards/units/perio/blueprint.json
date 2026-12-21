@@ -80,11 +80,11 @@
         "findings": [
           "BP 126/80, pulse 74",
           "28 teeth present",
-          "Tooth 3 mesial: probing depth 6 mm, interdental CAL 5 mm, bleeding on probing; bone loss into the middle third on a periapical radiograph, measuring 35% of root length (greatest percentage in the dentition)",
+          "Tooth 3 mesial: probing depth 6 mm, greatest interdental CAL 5 mm, bleeding on probing; bone loss into the middle third on a periapical radiograph, measuring 35% of root length (greatest percentage in the dentition)",
           "Tooth 14 distal: probing depth 5 mm, interdental CAL 4 mm, bleeding on probing; bone loss 18% of the root length",
           "Attachment loss on 8 of the 28 teeth across both arches (molars, premolars and canines); bleeding on probing at 34% of sites",
           "Moderate plaque and subgingival calculus throughout",
-          "No vertical bone loss of 3 mm or more, no Class II or III furcation involvement and no ridge defect; no mobility; bite stable"
+          "No vertical bone loss of 3 mm or more, no Class II or III furcation involvement and no ridge defect; no mobility; stable bite and normal chewing function"
         ]
       },
       "items": [
@@ -329,6 +329,14 @@
       },
       "items": [
         {
+          "phase": "dx",
+          "concept": "furcation-classification",
+          "refs": [
+            "FM-2",
+            "FM-3"
+          ]
+        },
+        {
           "phase": "plan",
           "concept": "regenerative-surgery-indications",
           "refs": [
@@ -337,14 +345,6 @@
             "SX-2",
             "PT-4",
             "FM-2"
-          ]
-        },
-        {
-          "phase": "dx",
-          "concept": "furcation-classification",
-          "refs": [
-            "FM-2",
-            "FM-3"
           ]
         },
         {
