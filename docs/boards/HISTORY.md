@@ -3,6 +3,18 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-21 · T-21 Part B, Pharmacology and therapeutics.** Added 0157–0180 to the original
+60. All 84 checked, 46 standalone and 38 in ten cases. Cases 0008–0010 cover valve prophylaxis,
+postoperative medicines and oral effects. Levels 8/53/23, ten negatives. No retirements.
+[First review](verify/pharm-growth-r1/summary.json) passed 16/24 with two passes on all 20
+high-risk additions. Rechecks including case siblings passed [12/14](verify/pharm-growth-r2/summary.json),
+[11/13](verify/pharm-growth-r3/summary.json) and [5/5](verify/pharm-growth-r4/summary.json).
+Separate second readers checked the tobacco item in [round 3](verify/pharm-growth-r3-extra/summary.json)
+and [round 4](verify/pharm-growth-r4-extra/summary.json). Updated the blueprint and filled the RX-5
+and AF-1 quote gaps. Added DI-4 for repeated acetaminophen dosing with warfarin and PG-10 for
+FDA label numbering. The quote check matched all 70 excerpts across nine sources. The [AHA wallet card](https://www.heart.org/-/media/Files/Health-Topics/Infective-Endocarditis/Infective-Endocarditis-Wallet-Card.pdf)
+also confirmed the 2 g adult cephalexin dose for 0158. The original 0102 still asks about short-term pain relief until the next appointment.
+
 **2026-12-20 · T-21 Part B, medically complex patients and emergencies.** From 57 to 84 checked
 questions. The 42 case questions include 40 in 11 medcx cases plus two in `c-perio-0010`. Levels
 7/52/25, ten negatives. Added hemodialysis, hemophilia B and asthma cases. Filled the twelve open

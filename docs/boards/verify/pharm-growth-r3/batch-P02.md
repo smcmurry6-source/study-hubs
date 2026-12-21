@@ -82,4 +82,3 @@ D. 8.4
 - PG-10 [verified]: Under the FDA prescribing information format, subsection 8.2 covers lactation and 8.4 covers pediatric use. (Conditions: Applies to prescription labels using the numbered format of 21 CFR 201.56(d). Inapplicable subsections may be omitted.)
   - General requirements on content and format of labeling for human prescription drug and biological products (201.56(d)(1)): "8.2 Lactation"
   - General requirements on content and format of labeling for human prescription drug and biological products (201.56(d)(1)): "8.4 Pediatric use"
-

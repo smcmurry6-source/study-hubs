@@ -416,4 +416,3 @@ D. 11:45 AM
   - Antibiotic Prophylaxis Prior to Dental Procedures (Oral Health Topics) (Additional Considerations): "the dosage may be administered up to 2 hours after the procedure"
 - IE-10 [verified]: Patient already on a short (7-10 day) antibiotic course: pick an antibiotic from a different class; if possible, delay elective care until 10 days after the course ends. Serial appointments: if possible, wait 10 days after the last dose before the next procedure. Patient on parenteral therapy for IE or another infection: the same parenteral antibiotic may cover the procedure. ADA example: on amoxicillin, use azithromycin or clarithromycin. (Conditions: The 10-day waiting periods rest on the AHA statement only (not quote-checked).)
   - Antibiotic Prophylaxis Prior to Dental Procedures (Oral Health Topics) (Additional Considerations): "recommend that the dentist select an antibiotic from a different class than the one the patient is already taking"
-

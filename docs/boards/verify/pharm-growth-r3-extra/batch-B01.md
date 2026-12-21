@@ -36,4 +36,3 @@ D. Bupropion
 - TOB-1 [verified]: First-line drugs for smoking cessation are nicotine replacement therapy, bupropion (an atypical antidepressant) and varenicline (a nicotine receptor partial agonist). Free telephone counseling is available through state quitlines at 1-800-QUIT-NOW.
   - Tobacco Use and Cessation (Oral Health Topics) (Cessation): "Nicotine-replacement therapy, bupropion (an atypical antidepressant), and varenicline (a selective nicotine receptor partial agonist) are first-line pharmacologic therapies to assist with smoking cessation"
   - Tobacco Use and Cessation (Oral Health Topics) (Cessation): "telephone counseling is available free through a system of state-based quitlines accessible with one toll-free number (1-800-QUIT-NOW [784-8669])"
-

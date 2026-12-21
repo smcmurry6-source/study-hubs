@@ -406,4 +406,3 @@ D. It increases by 150%
   - Pharmacology (OpenStax), section 2.2 Pharmacokinetics and Pharmacodynamics (Distribution): "The blood–brain barrier is a protective system that prevents many drugs (and foreign invaders or poisons) from entering the central nervous system."
   - Pharmacology (OpenStax), section 2.2 Pharmacokinetics and Pharmacodynamics (Distribution): "Some drugs readily cross the blood–brain barrier, such as those that are lipid-soluble or poorly bound to proteins"
   - Pharmacology (OpenStax), section 2.2 Pharmacokinetics and Pharmacodynamics (Distribution): "sedatives, anticonvulsants, and antianxiety agents); however, many antimicrobials are ineffective against central nervous system infections because they are unable to cross the blood–brain barrier."
-

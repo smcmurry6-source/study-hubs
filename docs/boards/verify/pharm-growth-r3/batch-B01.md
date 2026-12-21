@@ -450,4 +450,3 @@ D. Use a spacer with the fluticasone inhaler
 - AF-1 [verified]: Nystatin oral suspension 100,000 units/mL: adults and children 4-6 mL (400,000-600,000 units) four times daily, half in each side of the mouth, held as long as possible before swallowing; infants 2 mL (200,000 units) four times daily.
   - Nystatin oral suspension 100,000 units/mL (Dosage and Administration): "CHILDREN AND ADULTS: 4-6 mL (400,000 to 600,000 units) four times daily (one-half of dose in each side of mouth)."
   - Nystatin oral suspension 100,000 units/mL (Dosage and Administration): "The preparation should be retained in the mouth as long as possible before swallowing."
-

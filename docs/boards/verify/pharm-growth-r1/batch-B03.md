@@ -161,4 +161,3 @@ D. Females and Males of Reproductive Potential subsection
   - Pregnancy (Oral Health Topics) (Medication Selection): "with a full compliance date of June 2020"
 - PG-9 [verified]: Lactation: check the label's 8.2 section or NLM LactMed.
   - Pregnancy (Oral Health Topics) (Lactation): "The National Library of Medicine also provides a searchable database ( LactMed ) on this topic."
-

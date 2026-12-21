@@ -1082,7 +1082,8 @@ const items = [
   concept: 'aha-prophylaxis-regimen-and-timing',
   sec: 'pharm-prophylaxis',
   phase: 'prev',
-  hy: 'AHA prophylaxis uses a single preprocedure regimen, with route and allergy history shaping the drug.' },
+  hy: 'AHA prophylaxis uses a single preprocedure regimen, with route and allergy history shaping the drug.',
+  checked: { on: '2026-12-21', by: 'verify', round: 2 } },
 
 { ...base, id: 'b-pharm-0158', added: '2026-12-21',
   case: 'c-pharm-0008',
@@ -1103,7 +1104,8 @@ const items = [
   concept: 'prophylaxis-penicillin-allergy-options',
   sec: 'pharm-prophylaxis',
   phase: 'prev',
-  hy: 'Severe penicillin reactions rule out cephalosporins, and clindamycin is no longer recommended.' },
+  hy: 'Severe penicillin reactions rule out cephalosporins, and clindamycin is no longer recommended.',
+  checked: { on: '2026-12-21', by: 'verify', round: 2 } },
 
 { ...base, id: 'b-pharm-0159', added: '2026-12-21',
   case: 'c-pharm-0008',
@@ -1124,7 +1126,8 @@ const items = [
   concept: 'prophylaxis-with-current-antibiotic-course',
   sec: 'pharm-prophylaxis',
   phase: 'prev',
-  fixed: true },
+  fixed: true,
+  checked: { on: '2026-12-21', by: 'verify', round: 2 } },
 
 { ...base, id: 'b-pharm-0160', added: '2026-12-21',
   case: 'c-pharm-0009',
@@ -1146,7 +1149,8 @@ const items = [
   concept: 'mme-calculation',
   sec: 'pharm-opioids',
   phase: 'plan',
-  calc: 'F["OPI-7"].mme_conversion_factor.oxycodone * 5 * 4' },
+  calc: 'F["OPI-7"].mme_conversion_factor.oxycodone * 5 * 4',
+  checked: { on: '2026-12-21', by: 'verify', round: 4 } },
 
 { ...base, id: 'b-pharm-0161', added: '2026-12-21',
   case: 'c-pharm-0009',
@@ -1167,7 +1171,8 @@ const items = [
   diff: 2,
   concept: 'acute-dental-analgesic-dose-ceilings',
   sec: 'pharm-analgesics',
-  phase: 'tx' },
+  phase: 'tx',
+  checked: { on: '2026-12-21', by: 'verify', round: 4 } },
 
 { ...base, id: 'b-pharm-0162', added: '2026-12-21',
   case: 'c-pharm-0009',
@@ -1191,7 +1196,8 @@ const items = [
   diff: 1,
   concept: 'opioid-risk-review-and-pdmp',
   sec: 'pharm-opioids',
-  phase: 'plan' },
+  phase: 'plan',
+  checked: { on: '2026-12-21', by: 'verify', round: 4 } },
 
 { ...base, id: 'b-pharm-0163', added: '2026-12-21',
   case: 'c-pharm-0009',
@@ -1215,7 +1221,8 @@ const items = [
   diff: 2,
   concept: 'opioid-and-cns-depressant-risk',
   sec: 'pharm-opioids',
-  phase: 'plan' },
+  phase: 'plan',
+  checked: { on: '2026-12-21', by: 'verify', round: 4 } },
 
 { ...base, id: 'b-pharm-0164', added: '2026-12-21',
   case: 'c-pharm-0010',
@@ -1238,7 +1245,8 @@ const items = [
   diff: 3,
   concept: 'vasoconstrictor-drug-interactions',
   sec: 'pharm-drugs-change-care',
-  phase: 'plan' },
+  phase: 'plan',
+  checked: { on: '2026-12-21', by: 'verify', round: 3 } },
 
 { ...base, id: 'b-pharm-0165', added: '2026-12-21',
   case: 'c-pharm-0010',
@@ -1258,7 +1266,8 @@ const items = [
   diff: 2,
   concept: 'drug-associated-dry-mouth',
   sec: 'pharm-oral-effects',
-  phase: 'tx' },
+  phase: 'tx',
+  checked: { on: '2026-12-21', by: 'verify', round: 3 } },
 
 { ...base, id: 'b-pharm-0166', added: '2026-12-21',
   case: 'c-pharm-0010',
@@ -1282,7 +1291,8 @@ const items = [
   diff: 2,
   concept: 'inhaled-steroid-related-candidiasis',
   sec: 'pharm-antifungal-antiviral',
-  phase: 'prev' },
+  phase: 'prev',
+  checked: { on: '2026-12-21', by: 'verify', round: 3 } },
 
 { ...base, id: 'b-pharm-0167', added: '2026-12-21',
   stem: 'After absorption is complete, the serum concentration of an analgesic falls from 16 µg/mL to 2 µg/mL over 6 hours. Assuming first-order elimination and no further doses, what is the elimination half-life?',
@@ -1302,7 +1312,8 @@ const items = [
   diff: 2,
   concept: 'pk-basics',
   sec: 'pharm-interactions',
-  phase: 'plan' },
+  phase: 'plan',
+  checked: { on: '2026-12-21', by: 'verify', round: 1 } },
 
 { ...base, id: 'b-pharm-0168', added: '2026-12-21',
   stem: 'Of a 100 mg oral dose, 80 mg reaches the liver unchanged through the portal vein. The liver metabolizes 20 mg on the first pass, and the rest enters the systemic circulation unchanged. What is the oral bioavailability?',
@@ -1322,7 +1333,8 @@ const items = [
   diff: 2,
   concept: 'pk-basics',
   sec: 'pharm-interactions',
-  phase: 'plan' },
+  phase: 'plan',
+  checked: { on: '2026-12-21', by: 'verify', round: 1 } },
 
 { ...base, id: 'b-pharm-0169', added: '2026-12-21',
   stem: 'Two blood samples taken during sedation show a fall in total plasma drug concentration from 10 to 8 µg/mL. Over the same period, protein binding falls from 90% to 75%. How does the concentration available to act at receptors change?',
@@ -1342,7 +1354,8 @@ const items = [
   diff: 3,
   concept: 'pk-basics',
   sec: 'pharm-interactions',
-  phase: 'plan' },
+  phase: 'plan',
+  checked: { on: '2026-12-21', by: 'verify', round: 1 } },
 
 { ...base, id: 'b-pharm-0170', added: '2026-12-21',
   fmt: 'least',
@@ -1363,7 +1376,8 @@ const items = [
   diff: 2,
   concept: 'cyp3a-inducers-lower-substrate-levels',
   sec: 'pharm-interactions',
-  phase: 'plan' },
+  phase: 'plan',
+  checked: { on: '2026-12-21', by: 'verify', round: 1 } },
 
 { ...base, id: 'b-pharm-0171', added: '2026-12-21',
   pbox: { patient: 'Female, 16 years old',
@@ -1390,7 +1404,8 @@ const items = [
   diff: 2,
   concept: 'codeine-tramadol-cyp2d6-children',
   sec: 'pharm-opioids',
-  phase: 'plan' },
+  phase: 'plan',
+  checked: { on: '2026-12-21', by: 'verify', round: 3 } },
 
 { ...base, id: 'b-pharm-0172', added: '2026-12-21',
   pbox: { patient: 'Male, 38 years old',
@@ -1414,7 +1429,8 @@ const items = [
   diff: 1,
   concept: 'opioid-use-disorder-medication-continuity',
   sec: 'pharm-opioids',
-  phase: 'prev' },
+  phase: 'prev',
+  checked: { on: '2026-12-21', by: 'verify', round: 3 } },
 
 { ...base, id: 'b-pharm-0173', added: '2026-12-21',
   pbox: { patient: 'Female, 47 years old',
@@ -1444,7 +1460,8 @@ const items = [
   diff: 2,
   concept: 'overdose-response-and-naloxone',
   sec: 'pharm-opioids',
-  phase: 'tx' },
+  phase: 'tx',
+  checked: { on: '2026-12-21', by: 'verify', round: 3 } },
 
 { ...base, id: 'b-pharm-0174', added: '2026-12-21',
   fmt: 'not',
@@ -1471,7 +1488,8 @@ const items = [
   diff: 2,
   concept: 'oral-candidiasis-antifungal-regimens',
   sec: 'pharm-antifungal-antiviral',
-  phase: 'tx' },
+  phase: 'tx',
+  checked: { on: '2026-12-21', by: 'verify', round: 2 } },
 
 { ...base, id: 'b-pharm-0175', added: '2026-12-21',
   pbox: { patient: 'Female, 16 years old',
@@ -1494,7 +1512,8 @@ const items = [
   diff: 1,
   concept: 'herpes-labialis-valacyclovir',
   sec: 'pharm-antifungal-antiviral',
-  phase: 'tx' },
+  phase: 'tx',
+  checked: { on: '2026-12-21', by: 'verify', round: 2 } },
 
 { ...base, id: 'b-pharm-0176', added: '2026-12-21',
   pbox: { patient: 'Male, 47 years old',
@@ -1521,7 +1540,8 @@ const items = [
   concept: 'tobacco-cessation-medicines-and-support',
   sec: 'pharm-substance-tobacco',
   hy: 'Medication and quitline support are available options for smoking cessation.',
-  phase: 'prev' },
+  phase: 'prev',
+  checked: { on: '2026-12-21', by: 'verify', round: 4 } },
 
 { ...base, id: 'b-pharm-0177', added: '2026-12-21',
   pbox: { patient: 'Female, 32 years old',
@@ -1544,7 +1564,8 @@ const items = [
   diff: 1,
   concept: 'pregnancy-lactation-drug-labeling',
   sec: 'pharm-pregnancy',
-  phase: 'clear' },
+  phase: 'clear',
+  checked: { on: '2026-12-21', by: 'verify', round: 3 } },
 
 { ...base, id: 'b-pharm-0178', added: '2026-12-21',
   pbox: { patient: 'Female, 29 years old',
@@ -1574,7 +1595,8 @@ const items = [
   concept: 'nsaid-timing-in-pregnancy',
   sec: 'pharm-pregnancy',
   hy: 'The NSAID risk changes around 20 and 30 weeks of gestation.',
-  phase: 'plan' },
+  phase: 'plan',
+  checked: { on: '2026-12-21', by: 'verify', round: 3 } },
 
 { ...base, id: 'b-pharm-0179', added: '2026-12-21',
   pbox: { patient: 'Male, 41 years old',
@@ -1601,7 +1623,8 @@ const items = [
   diff: 2,
   concept: 'antibiotic-reassessment-and-stop-timing',
   sec: 'pharm-antibiotics',
-  phase: 'fu' },
+  phase: 'fu',
+  checked: { on: '2026-12-21', by: 'verify', round: 1 } },
 
 { ...base, id: 'b-pharm-0180', added: '2026-12-21',
   pbox: { patient: 'Female, 35 years old',
@@ -1628,7 +1651,8 @@ const items = [
   concept: 'pulpitis-and-apical-periodontitis-antibiotic-stewardship',
   sec: 'pharm-antibiotics',
   hy: 'Pulpitis and symptomatic apical periodontitis do not become antibiotic indications merely because care is delayed.',
-  phase: 'plan' },
+  phase: 'plan',
+  checked: { on: '2026-12-21', by: 'verify', round: 1 } },
 ];
 
 const caseBase = { units: ['pharm'], stim: [], beats: {}, added: ADDED, checked: null };
@@ -1726,7 +1750,7 @@ const cases = [
      'b-pharm-0158': 'She asks how her past reaction affects the choice of antibiotic.',
      'b-pharm-0159': 'The team reviews the medication record after the visit.' },
   added: '2026-12-21',
-  checked: null },
+  checked: { on: '2026-12-21', by: 'verify', round: 2 } },
 
 { id: 'c-pharm-0009',
   units: [ 'pharm' ],
@@ -1742,7 +1766,7 @@ const cases = [
   stim: [],
   items: [ 'b-pharm-0160', 'b-pharm-0161', 'b-pharm-0162', 'b-pharm-0163' ],
   added: '2026-12-21',
-  checked: null },
+  checked: { on: '2026-12-21', by: 'verify', round: 4 } },
 
 { id: 'c-pharm-0010',
   units: [ 'pharm' ],
@@ -1764,7 +1788,7 @@ const cases = [
      'b-pharm-0165': 'She asks what might help with the dryness.',
      'b-pharm-0166': 'She wants to review her medication instructions before leaving.' },
   added: '2026-12-21',
-  checked: null },
+  checked: { on: '2026-12-21', by: 'verify', round: 3 } },
 ];
 
 module.exports = { items, cases };

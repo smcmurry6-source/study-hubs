@@ -156,4 +156,3 @@ D. Faster M1 formation and weaker binding by M1 than by tramadol
   - Tramadol hydrochloride tablets (CIV), Teva (5.6 Ultra-rapid Metabolism of Tramadol): "Therefore, individuals who are ultra-rapid metabolizers should not use tramadol hydrochloride tablets."
   - Tramadol hydrochloride tablets (CIV), Teva (4 Contraindications): "all children younger than 12 years of age"
   - Tramadol hydrochloride tablets (CIV), Teva (4 Contraindications): "postoperative management in children younger than 18 years of age following tonsillectomy and/or adenoidectomy"
-

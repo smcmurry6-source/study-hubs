@@ -435,4 +435,3 @@ D. 90 minutes
   - Suboxone (buprenorphine and naloxone) sublingual film (CIII), Indivior (5.11 Risk of Overdose in Opioid Naive Patients): "SUBOXONE sublingual film is not appropriate as an analgesic."
   - CDC Clinical Practice Guideline for Prescribing Opioids for Pain - United States, 2022 (Pain Management for Patients with Opioid Use Disorder): "For severe acute pain (e.g., from trauma or unplanned major surgery) in patients receiving buprenorphine for opioid use disorder, clinicians can consider additional as-needed doses of buprenorphine."
   - CDC Clinical Practice Guideline for Prescribing Opioids for Pain - United States, 2022 (Pain Management for Patients with Opioid Use Disorder): "if a decision is made to discontinue buprenorphine to allow for more µ -opioid receptor availability, patients should be monitored closely"
-
