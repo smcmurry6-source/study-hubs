@@ -1,0 +1,182 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The radiolucency also reaches the roots of the decayed primary molar, so a radicular (or inflammatory follicular) cyst of the primary tooth enveloping the premolar is a real differential. It is not an option, so D stays the single best answer, but the explanation only hints at it ('could also be a source of disease in the bone').",
+        "suggestion": "Add one sentence to the explanation naming the radicular or inflammatory cyst from the primary molar as the other thing to exclude."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A and B are weak once the image shows a tooth crown inside the lucency, so the item is close to pure pattern recognition (fits difficulty 1).",
+        "suggestion": "No change needed; optionally swap A for a stronger pericoronal entity such as odontogenic keratocyst."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Convergence cue: D combines the features repeated across options ('lifelong' in C and D, 'whole mouth' in B and D, 'new biopsy' in A and D, 'close checks' in B, C and D), so a test-wise student can assemble the key.",
+        "suggestion": "Vary the distractors, for example give C 'whole mouth' wording with a fixed end point, or give A or B 'lifelong'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The history spells out an exclusion for each distractor (never on lip border, gums or hard palate; no blisters; no scars; heals in under 2 weeks; same small size), so the item is easier than difficulty 2 suggests.",
+        "suggestion": "Trim one or two pertinent negatives, such as the explicit list of sites he never gets sores."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Allergic to penicillin' plays no part in the question; it is harmless as background noise.",
+        "suggestion": "Keep or delete."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The wipe finding in the box eliminates A and B at once, and 'red surface that bleeds' eliminates C, so the photograph is barely needed.",
+        "suggestion": "Acceptable at difficulty 1; a wipeable distractor that leaves a raw surface (chemical burn slough) would be stronger than plaque-type lichen planus."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The later case item R06 lists three antifungals, which reveals that the condition is fungal if students can go back.",
+        "suggestion": "Acceptable if the case set locks earlier answers; otherwise note it."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Convergence cue: fluticasone appears in A and C, and amoxicillin with clavulanate in C and D, while metoprolol, salmeterol, warfarin and acetaminophen appear once each. C is the only pair built from the two repeated drugs, so it can be picked without knowing any predisposing factor.",
+        "suggestion": "Make each drug appear equally often: A. Fluticasone and warfarin; B. Salmeterol and amoxicillin with clavulanate; C. Fluticasone and amoxicillin with clavulanate (key); D. Salmeterol and warfarin. Rewrite the why lines for A, B and D and the explanation's 'two pairs that name only one of them' sentence to match."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation keeps fluticasone going (long-term medicines unchanged) but never says to rinse after each inhaler dose, which the box flags as not being done and which drives recurrence.",
+        "suggestion": "Add one sentence: also have him rinse after each inhaler use."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The warfarin-azole interaction is supported only by a denture stomatitis narrative review (CDN-23); no drug label is cited.",
+        "suggestion": "Add the miconazole buccal or fluconazole label warfarin warning to the fact record."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Key B ('chronic, adherent') restates the stem ('there for months', 'stays in place when wiped'), and D is ruled out by the stem itself ('No sharp tooth or biting habit').",
+        "suggestion": "Word B as 'The hyperplastic form of the infection'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'The same organism' relies on an organism the case never names or tests for. Option A says 'the first sample' although only one biopsy of this plaque is described.",
+        "suggestion": "Say 'the organism responsible for the palatal patches' and change A to 'An early dysplasia that the biopsy missed'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A nodular, speckled Candida-associated plaque carries raised malignant potential (WRL-9), but the explanation does not say to keep following the site after it clears.",
+        "suggestion": "Add a sentence advising review of the commissure for recurrence and re-biopsy if it returns."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B and C use 'now low risk' and 'now cured', and A is contradicted by the negative repeat smear, so D is the only cautious choice and is fairly easy to spot.",
+        "suggestion": "Make one distractor more plausible, such as 'Leukoplakia with dysplasia: recheck after 6 months without tobacco'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (mucous membrane pemphigoid) is implausible for an acute febrile drug reaction in a 33-year-old.",
+        "suggestion": "Consider 'Primary herpetic gingivostomatitis' or 'Pemphigus vulgaris' in its place."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is direct recall of one sentence from the NCI summary, not application, so cognitive level 2 overstates it.",
+        "suggestion": "Tag as cognitive level 1."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the only option that goes beyond both the additive and multiplicative models, so it stands out as the most emphatic choice.",
+        "suggestion": "Acceptable; optionally recast around a patient who smokes and drinks heavily and ask how the combined risk behaves."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C ('less than the two relative risks added together') is very unlikely to be chosen, and adding relative risks is not the usual epidemiologic additive model.",
+        "suggestion": "Replace with 'About equal to the larger of the two relative risks alone'."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option describing a white 'plaque' in a young patient with two abnormal extraoral findings that are classically taught together, so it may draw attention; the other options' extraoral details are obvious noise.",
+        "suggestion": "Acceptable; no change required."
+      }
+    ]
+  }
+]
