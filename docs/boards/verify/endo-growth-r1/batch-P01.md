@@ -375,4 +375,3 @@ D. The necrotic pulp has no blood supply, so the drug cannot reach the canal
 - EN-94 [verified]: Apical periodontitis most often follows infection or injury of the pulp, which leads to pulp necrosis and bacterial colonization of the root canal system; root canal treatment aims to reduce the bacterial load in the canals and prevent reinfection. (Conditions: A review (BDJ 2025 series). A general statement of cause, not a rule that every apical lesion is infected.)
   - Non-surgical endodontics: contemporary biomechanical preparation of the root canal system (Introduction): "Apical periodontitis is most frequently caused by infection or injury to the pulp tissues leading to pulp necrosis and subsequent bacterial colonisation of the root canal system"
   - Non-surgical endodontics: contemporary biomechanical preparation of the root canal system (Introduction): "it is aimed at reducing bacterial load in the root canal system"
-

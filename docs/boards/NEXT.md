@@ -196,41 +196,20 @@ The next free ID is `b-pros-0189`. See `verify/pros-r4` through `pros-r8`.
 **Ortho is complete at 48** (2026-12-15). The first case uses 0149 in place of retired 0102. The next free ID is `b-ortho-0150`.
 For the yearly source review, check the adult DC/TMD criteria (2014) and NHS trigeminal neuralgia page (reviewed 2023).
 
-**For endo to reach its 72 (`BUILD_SPEC.md` 3.1),** from T-21 part B's stage 4b (#635: 66 checked items, 29 in 7 cases):
-- **Write again, new ids from `b-endo-0172`, the six dropped concepts** (blueprint concept: the dropped item):
-  no-antibiotics-for-pulpitis (0109, case 2, the review-visit EXCEPT item), cracked-tooth-diagnosis (0115, case 4's first
-  item), trigeminal-neuralgia-mimic (0130, the anesthetic relief, and 0131, the next step: case 7), pulpotomy-hemostasis
-  (0134, case 8), vpt-terms-and-material (0135, case 8). The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short
-  by exactly these. The flags (`verify/endo-r3/` to `endo-r5/`): 0109 and 0134 needed a stem fact that gave away an earlier
-  key; later stems in case 4 named 0115's key; 0130's and 0131's distractors gave themselves away (all "dental", or each
-  carrying a faulty reason); 0135's why lines leaned on the material comparison EN-57 rules out, so it needs a verified fact
-  on why resin, glass ionomer and calcium hydroxide don't go over a vital pulp first.
-- **c-endo-0007 is out:** stage 4b left it one item, so b-endo-0129 is a standalone with its box as `pbox` (MISSING-CASE in
-  the count check). The case never shipped: rebuild it under that id with three distinct decisions (what it is, why the
-  anesthetic misled, the next step) and move 0129 back in (a changed item: one more fresh check).
-- **Cases now:** c-endo-0002 has 4 items, c-endo-0004 3 and c-endo-0008 3. c-endo-0005's box has no CBCT line since stage
-  4b (it answered 0121); the blueprint row still has it.
-- **The extra refs** the count check lists (43 lines, in #635) are facts an item's explanation or why lines lean on
-  beyond its blueprint row; add them to the blueprint rows or leave them.
-- Still: key nothing on EN-37 or EN-89; EN-2, EN-28, EN-70, EN-86 to EN-88 and EN-93 only within their `conditions`; EN-16
-  is a `proposal`; AB-3 and AB-5 need "ADA" in the stem, EN-109 "Ng". Negatives are 10 of 66 (15.2%), level 3 27.3%.
+**Endodontics Part B complete** (2026-12-22). All 72 checked, 36 across eight cases.
+Next ID is `b-endo-0178`. Case 0007 again includes 0129 with two new decisions. For Sam's
+spot check, look at 0173 (EN-28 supports localization only), 0174 (EN-49 is a case report)
+and 0176 (hemostasis, no fixed cutoff). Review the bite-test wording in 0173, the distinction
+between seal and coverage in 0136 and the material tag on 0177. Keep EN-37 and EN-89 out
+of keys. Use EN-2, EN-28, EN-70, EN-86 to EN-88 and EN-93 within their conditions. EN-16 is
+a proposal. Name ADA for AB-3 and AB-5 and Ng for EN-109.
 
-**For anes to reach its 36 (`BUILD_SPEC.md` 3.1),** from T-21 part B's stage 4b (#637: 33 checked items, 10 in 3 cases):
-- **Write again, new ids from `b-anes-0136`, the three dropped concepts** (blueprint concept: the dropped item and why):
-  dose-planning-with-sedation (0107, c-anes-0002: the key "calculate his maximum from his weight" also covered the
-  7 mg/kg distractor, so it never tested the AAPD's 4.4 mg/kg; put a number in every option), aspiration-false-negative
-  (0113, c-anes-0003: the key was the only cautious statement in every wording tried; LA-37 is `partial`, so ask it
-  another way, within its conditions), allergy-versus-psychogenic-reaction (0110, c-anes-0003: its
-  toxicity distractor was ruled out "before any solution was deposited", which the box's "as the needle went in" doesn't
-  give; say in the box that she reacted before the dentist began to inject, and put the item before 0111, whose
-  all-amide options show that her "Novocaine" allergy doesn't rule out an amide). The count check's SIBLINGS, QUOTA and
-  CASE-ORDER lines are short by exactly these.
-- **c-anes-0003 has 2 items** (0111, 0112), under the guide's 3 to 6; its box keeps the 1998 episode for the rewrite.
-- **The extra refs** the count check lists (10 lines, in #637): add them to the blueprint rows or leave them.
-- Still: key nothing past the `conditions` of LA-71, LA-72, LA-75, LA-76, LA-80, LA-81, LA-9 and LA-78; `partial`: LA-37,
-  LA-40, VC-4; AAPD records are pediatric (the teen case, or name the AAPD); nothing on levonordefrin being exaggerated
-  "most" or the 0.05 mg figure (VC-5). Sources a cloud session can't read: `local-anesthesia-techniques` (LA-29 to LA-31)
-  and `facial-palsy-dental` (LA-40); AAPD's table quotes match only through pypdf.
+**Anesthesia Part B complete** (2026-12-22). All 36 checked, 13 across three cases.
+Next ID is `b-anes-0139`. For Sam's spot check, review the low-dose tricyclic caveat in
+0111, the two palatal distractors in 0112 and the 220 mg starting calculation in 0136.
+Do not use 220 mg as the adjusted maximum. Keep LA-37, LA-40 and VC-4 within their partial
+records. At source review recheck LA-29 through LA-31 and LA-40 online and use pypdf for
+the AAPD tables. Do not rank levonordefrin or key the 0.05 mg proposal in VC-5.
 
 **Perio Part B complete** (2026-12-21). All 84 checked, 42 in 12 cases. Next ID is
 `b-perio-0187`. Keep case 0010 in perio. For single-file checks use
@@ -266,26 +245,11 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
   professional fluoride the ADA lists under 6, which is b-pubh-0104's key in the case before it; c-pubh-0002's distractors
   lean on the Part A hospital-stay rule three times. Re-check the CMS dental page (FIN-6, FIN-7) at each release.
 
-**For prof to reach its 72 (`BUILD_SPEC.md` 3.1),** from T-21 part B's stage 4b (#643: 69 checked items, 20 in 5 cases):
-- **Write again, new ids from `b-prof-0173`, the three dropped items** (blueprint concept: the dropped item and why,
-  `verify/prof-r3/adjudication.md`): dental-anxiety-management in c-prof-0001 (0104: name AAPD in the stem only if every
-  why line rests on an AAPD record, not the 2016 review LA-84, and make the box or stem rule out oral sedation for this
-  patient, or ask it another way), disclosure-elements in c-prof-0003 (0110: four-element lists either drift into "one
-  swap from the key" or drop the diagnosis ICR-2 lists; ask for the one element missing from a disclosure instead, and
-  never fault a cost line, which many sources include), dental-neglect-definition, a standalone at cog 3 (0150: the key
-  must not be the only option with all three AAPD elements; give each distractor two of the three, and the mother in
-  the box has now brought the child, so key a long delay after a provider's alert). The count check's SIBLINGS, QUOTA and
-  CASE-ORDER lines are short by exactly these.
-- **Cases now:** c-prof-0001 has 3 items, c-prof-0003 4.
-- **For Sam's spot check:** 0103 (c-prof-0001's assent item): one round-3 reader called the earlier item's explanation
-  (a minor can't consent) a leak into it; not upheld (`verify/prof-r3/adjudication.md`).
-- **The extra refs** the count check lists (0134 ICR-5, 0144 HPA-2, 0163 RM-1 and RM-6, 0164 RM-1, 0168 ETH-27): add
-  them to the blueprint rows or leave them.
-- **Recheck at each yearly review:** HPA-12's 30 plus 30 days (the 2021 proposal to shorten it was never final) and the
-  2024 Section 1557 rule (parts are in court), both raised as low notes.
-- Still from part A: the plan notes' "key nothing past" list; "ADA" is the American Dental Association, the disability
-  law always written out (two stems put "ADA Code" next to "Americans with Disabilities Act", flagged low); no state-law
-  number keyed.
+**Professionalism Part B complete** (2026-12-22). All 72 checked, 22 across five cases.
+Next ID is `b-prof-0176`. For Sam's sample, review 0103 on assent, the cognitive level of
+0112, the distinction between capacity and competence in 0113 and access to care in 0175.
+At yearly review, recheck the HIPAA access deadlines in HPA-12 and the status of Section 1557.
+Keep the disability law written out and state-specific limits out of keys.
 
 **Oper is complete at 84** (2026-12-16). The five replacements use 0185–0189. Cases 0001 and 0007
 have five and four questions respectively. Next free ID is `b-oper-0190`.
@@ -319,7 +283,7 @@ The [history](HISTORY.md) links all rounds.
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). **Opath Part A done** (2026-12-22, #677: 201 facts, notes, blueprint of 86; part B next, its open list above). Gemini is handling the remaining oms and anat work. Medcx, pharm and perio are complete at 84 each.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). **Opath Part A done** (2026-12-22, #677: 201 facts, notes, blueprint of 86; part B next, its open list above). Gemini is handling the remaining oms and anat work. Medcx, pharm and perio are complete at 84 each. Endo, anes and prof are complete at 72, 36 and 72.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.

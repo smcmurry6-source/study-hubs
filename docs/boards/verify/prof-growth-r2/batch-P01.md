@@ -182,4 +182,3 @@ D. Extract the tooth anyway, because the abscess threatens her health
   - Informed Consent (Best Practices) (Background): "An informed refusal, however, does not release the dentist from the responsibility of providing a standard of care."
   - Behavior Guidance for the Pediatric Dental Patient (Best Practices) (Informed consent): "obtaining an informed refusal form that is signed by the parent and retained in the patient’s record is prudent."
   - Informed Consent (Best Practices) (Background): "If dental neglect is suspected, health care providers are obligated to report such to the appropriate authorities."
-

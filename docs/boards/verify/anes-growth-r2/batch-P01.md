@@ -400,4 +400,3 @@ D. Despite the shock, numbness without tingling is a different problem from pare
   - Use of Local Anesthesia for Pediatric Dental Patients (Best Practices) (p. 410): "Use of phentolamine mesylate injections in patients over age 6 years or at least 15 kg has been shown to reduce the duration of effects of local anesthetic by about 47% in the maxilla and 67% in the mandible."
   - Use of Local Anesthesia for Pediatric Dental Patients (Best Practices) (Complications / Paresthesia): "Paresthesia has been reported to be more common with 4% solutions such as articaine and prilocaine compared to those of lower concentrations"
   - Use of Local Anesthesia for Pediatric Dental Patients (Best Practices) (p. 410): "Use of phentolamine mesylate is not recommended for patients who are younger than 3 years of age or weigh less than 15 kg (33 pounds)"
-

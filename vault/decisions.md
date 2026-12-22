@@ -15,6 +15,7 @@ changes" in the change log (grep `DEPLOY_NOTES*.md`, the monthly archives includ
 
 | Date | Decision | Applies to | Source |
 |---|---|---|---|
+| 2026-12-21 | Complete the three available Part B expansions together with independent checks and a checkpoint per unit. | [Boards](hubs/boards.md) | Sam in chat, Endodontics, Anesthesia and Professionalism |
 | 2026-12-18 | “Use a 1.5 MB gzip budget” for the combined content files. | [Boards](hubs/boards.md) | Microbiology Part B chat |
 | 2026-12-15 | Sam extended Codex authorization to orthodontics Part B, including drafting, independent checks and completion on the Boards branch. Keep the launch separate. | Boards T-21, ortho B | Sam in chat, [Boards](hubs/boards.md) |
 | 2026-12-15 | **Boards work is open to any agent, ChatGPT included**: "Im using chatgpt astra 6.3 to work on the boards hub. Be sure the repo instructions for the boards hub are clear for it to use and contribute". The Claude-only pipeline of 2026-12-05 now means any drafter, with the same checks: code checks, fresh-context checkers that never saw the drafting (two passes on high-risk items, stage 4b) and Sam's spot check. | Boards, every unit | `docs/boards/ANY_AGENT.md` on `claude/boards-hub`, [Boards](hubs/boards.md) |

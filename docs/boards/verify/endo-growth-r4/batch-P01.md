@@ -200,4 +200,3 @@ D. Pulp in the root canal
 - EN-14 [verified]: Percussion/bite tenderness points to the apical diagnosis (symptomatic apical periodontitis), not the pulp diagnosis; a radiolucency with no tenderness = asymptomatic apical periodontitis; a sinus tract = chronic apical abscess; swelling with rapid onset = acute apical abscess.
   - Diagnosis consensus among endodontic specialists and general practitioners: an international survey and a proposed modification (Table 3): "a painful response to biting and/or percussion or palpation"
   - Diagnosis consensus among endodontic specialists and general practitioners: an international survey and a proposed modification (Table 3): "intermittent discharge of pus through an associated sinus tract"
-

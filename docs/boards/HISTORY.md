@@ -3,6 +3,32 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-22 · T-21 Part B, Endodontics, Anesthesia and Professionalism.** Replaced
+12 retired questions with new IDs. Restored case c-endo-0007 by moving 0129's patient
+box into the case and adding decisions about anesthetic relief and unnecessary treatment.
+The source check for EN-49 matched both quotes exactly, including the new trigger zone excerpt.
+The three units now have 72, 36 and 72 checked questions. All previously retired IDs stay retired.
+
+Each batch went to two independent readers, including every case sibling. The second
+pass included the entire case and additional shuffled batches for questions without
+high-risk references. The counts below include the siblings reviewed in that round.
+
+- Endodontics passed [9/17](verify/endo-growth-r1/summary.json),
+  [15/17](verify/endo-growth-r2/summary.json), [8/9](verify/endo-growth-r3/summary.json)
+  and [5/5](verify/endo-growth-r4/summary.json). Corrected the vitality cue in 0133.
+  The crack question distinguishes a heavy contact from a painful cusp. The antibiotic
+  question in 0110 now asks about delivery by tissue instead of resistance rates.
+- Anesthesia passed [7/10](verify/anes-growth-r1/summary.json),
+  [8/10](verify/anes-growth-r2/summary.json) and [10/10](verify/anes-growth-r3/summary.json).
+  Clarified the timing of presyncope, precautions with a tricyclic antidepressant and
+  dose planning with a sedative. The later visit no longer names the earlier contraindication.
+- Professionalism passed [5/10](verify/prof-growth-r1/summary.json) and
+  [9/9](verify/prof-growth-r2/summary.json). The standalone on dental neglect passed
+  both initial checks. The cases distinguish a phone conversation from permission and
+  address interpreter access and disclosure of risks.
+
+See the [handoff](NEXT.md) for Sam's sample and source limits.
+
 **2026-12-22 · T-21 Part A, oral pathology and oral medicine.** U5 is upcoming (`preview`), the last unit of the
 nineteen to get its facts and notes. Twelve sections, Core about 4,270 words and Deep dive about 7,420, tables and headings
 counted (over the 3,500 and 7,000 guides: the unit is mostly comparison tables). 201 new facts (195 verified, 6

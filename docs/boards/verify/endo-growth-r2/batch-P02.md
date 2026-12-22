@@ -259,4 +259,3 @@ D. A cuspal-coverage onlay placed without delay
   - Success and failure of endodontic treatment: predictability, complications, challenges and maintenance (Post-treatment factors): "a good-quality coronal restoration is a positive predictor of both periapical healing"
   - Success and failure of endodontic treatment: predictability, complications, challenges and maintenance (Post-treatment factors): "coronal seal was as important as the quality of the endodontic treatment in terms of treatment success"
   - Success and failure of endodontic treatment: predictability, complications, challenges and maintenance (Post-treatment factors): "The definitive coronal restoration should be provided as soon as possible upon completion of endodontic treatment"
-

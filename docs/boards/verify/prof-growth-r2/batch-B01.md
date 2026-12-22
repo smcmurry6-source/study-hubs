@@ -327,4 +327,3 @@ D. She raises a hand and the dentist offers reassurance while continuing to work
   - Behavior Guidance for the Pediatric Dental Patient (Best Practices) (Enhancing control): "The dentist provides the patient a signal (eg, raising a hand) to use if he becomes uncomfortable or needs to briefly interrupt care."
   - Behavior Guidance for the Pediatric Dental Patient (Best Practices) (Enhancing control): "When the patient employs the signal during dental procedures, the dentist should quickly respond with a pause in treatment and acknowledge the patient’s concern."
   - Behavior Guidance for the Pediatric Dental Patient (Best Practices) (Enhancing control): "Contraindications: None, but if used prematurely, fear may increase due to an implied concern about the impending procedure."
-

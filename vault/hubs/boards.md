@@ -12,6 +12,11 @@ and a game built around the questions (Chairside). It is being built on its own 
 PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Orthodontics, occlusion and TMD
 (T-21 Part B, 2026-12-15) has 48 checked questions, 19 across five cases. Question 0102 is retired. The screening decision in the first case now uses 0149. See the unit’s blueprint and the [session decision](../decisions.md).
 
+**Endodontics, Anesthesia and Professionalism** (T-21 Part B, 2026-12-22) have
+72, 36 and 72 checked questions respectively. The restored facial pain case uses
+the original 0129 and two new decisions. See the [reviews](../../docs/boards/HISTORY.md)
+and [spot check notes](../../docs/boards/NEXT.md).
+
 **Periodontics** (T-21 Part B, 2026-12-21) has 84 checked questions, including 42 across
 12 cases. The shared case still includes two questions counted under medcx. See the
 [review history](../../docs/boards/HISTORY.md) and [handoff](../../docs/boards/NEXT.md).

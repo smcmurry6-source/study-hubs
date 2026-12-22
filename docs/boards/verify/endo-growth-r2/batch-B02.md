@@ -312,4 +312,3 @@ D. Treat tooth 4 and reassess the attacks afterward
   - Diagnostic challenges of nonodontogenic toothache (Trigeminal neuralgia): "Local anesthetic placed in the trigger zone reduces the pain."
 - EN-48 [verified]: Pain perceived in one tooth can be referred from another tooth or an orofacial structure, so location reported by the patient may not identify the source. (Conditions: Source is a 2012 case report of two patients (Restor Dent Endod), not a review or guideline. A mismatch between the tooth the patient points to and the true source is the lesson; the source says misdiagnosis leads to unnecessary treatment. Do not key irreversible treatment without converging findings.)
   - Diagnostic challenges of nonodontogenic toothache (Introduction): "pain felt in one tooth may be referred"
-
