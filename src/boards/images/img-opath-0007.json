@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0007",
+  "file": "img-opath-0007.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Cheek lining held out with gloved fingers, upper and lower back teeth at the right. On the inner cheek there is a single small, smooth, dome-shaped, pink nodule with a broad base, the same color as the surrounding lining and with an intact, shiny surface.",
+  "shows": "Traumatic (irritation) fibroma of the buccal mucosa (article's own caption: \"Pre-operative view of traumatic fibroma associated with buccal mucosa\").",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10676737/",
+  "figure": "Figure 4: \"Pre-operative view of traumatic fibroma associated with buccal mucosa.\"",
+  "title": "Conventional Scalpel and Diode Laser Approach for the Management of Traumatic Fibroma",
+  "author": "Diwan B, Shirbhate U, Bajaj P, et al.",
+  "date": "2023",
+  "license": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "changes": "Cropped 100 px from the left edge to remove facial hair at the edge (to 650 x 651 px); no text or labels present; not resized; converted to WebP.",
+  "credit": "Diwan B et al., CC BY 3.0",
+  "sha256": "23b2287339362c2b82e58867e4b839043df8407a1d154cc29af295d965c7808c",
+  "width": 650,
+  "height": 651
+}
