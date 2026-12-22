@@ -133,3 +133,9 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
 ## 2026-12-18
 
 - Sam chose “Use a 1.5 MB gzip budget” when Microbiology Part B reached the old raw limit. Measure each content file separately and sum the sizes. Keep the existing downloads and separate game budget.
+
+## 2026-12-22
+
+- **Oral pathology grows to 86 questions.** The blueprint had no item on tobacco and alcohol as cancer risks or on the oral
+  cancer screening exam, and the session proposed swapping out two smaller ones. Sam: "You can add those questions without
+  removing any".

@@ -1,11 +1,11 @@
 {
  "unit": "opath",
- "items_total": 84,
+ "items_total": 86,
  "case_items": 42,
  "plan": {
   "cog": {
    "1": 8,
-   "2": 54,
+   "2": 56,
    "3": 22
   },
   "negatives": {
@@ -24,8 +24,8 @@
    ]
   },
   "notes": [
-   "Level 3 is 22 of 84 (26%), level 2 is 54 and level 1 is 8 (10%). A concept's siblings count all its items, case uses included; its cog is for its standalone items, a case row's cog for that item (a case-only concept takes the highest cog of its rows). Level 3 in cases (14): c-opath-0001 persistent-lesion-next-step, c-opath-0001 leukoplakia-risk-features, c-opath-0002 lichenoid-contact-vs-olp, c-opath-0002 olp-management, c-opath-0004 persistent-lesion-next-step, c-opath-0004 oscc-depth-of-invasion, c-opath-0005 ameloblastoma-vs-okc, c-opath-0006 adenoid-cystic-carcinoma, c-opath-0007 sjogren-diagnosis, c-opath-0007 sjogren-lymphoma, c-opath-0008 cemento-osseous-dysplasia, c-opath-0009 candidiasis-drug-choice, c-opath-0009 hyperplastic-candidiasis, c-opath-0010 em-vs-sjs. Level 3 standalones (8): lingual-thyroid, addison-pigmentation, men2b-mucosal-neuromas, granular-cell-tumor-pitfall, proliferative-verrucous-leukoplakia, ameloblastoma-vs-okc, giant-cell-lesion-workup, dif-specimen. Level 1: c-opath-0002 olp-histology, c-opath-0003 pemphigus-antigen, c-opath-0005 ameloblastoma-histology, lesion-base-and-surface, wipe-test, hairy-leukoplakia-virus, hpv-oral-lesions, compound-odontoma.",
-   "Negatives: 10 of 84 (12%), all standalones on one-item concepts, EXCEPT or LEAST in capitals: wipe-test, normal-variants, lowest-cancer-risk-white-lesion, systemic-aphthous-like-ulcers, diascopy-blanching, hpv-oral-lesions, salivary-malignancy-signs, biopsy-specimen-care, vital-tooth-radiolucencies, multilocular-radiolucencies. Each concept's focus gives the key and the three other options. No negative in any case item, no NOT form and no \"Which statement is false\".",
+   "Level 3 is 22 of 86 (26%), level 2 is 56 and level 1 is 8 (9%). A concept's siblings count all its items, case uses included; its cog is for its standalone items, a case row's cog for that item (a case-only concept takes the highest cog of its rows). Level 3 in cases (14): c-opath-0001 persistent-lesion-next-step, c-opath-0001 leukoplakia-risk-features, c-opath-0002 lichenoid-contact-vs-olp, c-opath-0002 olp-management, c-opath-0004 persistent-lesion-next-step, c-opath-0004 oscc-depth-of-invasion, c-opath-0005 ameloblastoma-vs-okc, c-opath-0006 adenoid-cystic-carcinoma, c-opath-0007 sjogren-diagnosis, c-opath-0007 sjogren-lymphoma, c-opath-0008 cemento-osseous-dysplasia, c-opath-0009 candidiasis-drug-choice, c-opath-0009 hyperplastic-candidiasis, c-opath-0010 em-vs-sjs. Level 3 standalones (8): lingual-thyroid, addison-pigmentation, men2b-mucosal-neuromas, granular-cell-tumor-pitfall, proliferative-verrucous-leukoplakia, ameloblastoma-vs-okc, giant-cell-lesion-workup, dif-specimen. Level 1: c-opath-0002 olp-histology, c-opath-0003 pemphigus-antigen, c-opath-0005 ameloblastoma-histology, lesion-base-and-surface, wipe-test, hairy-leukoplakia-virus, hpv-oral-lesions, compound-odontoma.",
+   "Negatives: 10 of 86 (12%), all standalones on one-item concepts, EXCEPT or LEAST in capitals: wipe-test, normal-variants, lowest-cancer-risk-white-lesion, systemic-aphthous-like-ulcers, diascopy-blanching, hpv-oral-lesions, salivary-malignancy-signs, biopsy-specimen-care, vital-tooth-radiolucencies, multilocular-radiolucencies. Each concept's focus gives the key and the three other options. No negative in any case item, no NOT form and no \"Which statement is false\".",
    "focus says what each standalone asks, its key and the options that fit the records; \"Case only\" means every use is in a case, whose item stem lines carry the plan. Two standalones on one concept are lettered (a) and (b).",
    "Images: 11 items, one for each of the eleven images: img-opath-0001 c-opath-0001 leukoplakia-diagnosis-of-exclusion; img-opath-0002 c-opath-0002 olp-recognition; img-opath-0003 mucocele; img-opath-0004 c-opath-0005 ameloblastoma-vs-okc; img-opath-0005 c-opath-0009 candidiasis-recognition; img-opath-0006 aphthous-vs-herpes; img-opath-0007 irritation-fibroma; img-opath-0009 dentigerous-cyst; img-opath-0010 ameloblastoma-vs-okc; img-opath-0011 geographic-tongue; img-opath-0012 dif-specimen. The image reads the finding; the stem or box gives what it cannot show (wipe result, duration, firmness, sensation, blanching). img-opath-0002 (374 px) is used only to recognize lacy white lines, and img-opath-0012 (426 px) only to see bright red gingiva, named in the stem as the pattern. img-opath-0012's patient had lichen planus, so its item asks for the test, never for pemphigoid or pemphigus. img-opath-0006 shows braces: no traumatic ulcer option. img-opath-0011's tongue is also fissured: no fissured tongue option. img-opath-0009's source calls the cyst inflammatory in origin: never call it developmental in that item. img-opath-0008 does not exist. No image exists for oral cancer, erythroplakia, an amalgam tattoo or cemento-osseous dysplasia: those are described in words.",
    "Partial records cited (DVC-6, OCA-6, FOB-9, SGL-14), only within their conditions. DVC-6: the site, the red atrophic look and the link with Candida; never \"developmental anomaly\" as key or wrong answer. OCA-6: only the first-station node list, with LYM-4 carrying the tongue drainage; never \"firm, fixed, painless\". SGL-14: only that a lateral palatal swelling is suspected to be a minor gland tumor, with the site and malignancy figures from SGL-7. FOB-9: only to rule out Paget disease by age and cotton-wool look; never alkaline phosphatase. Not cited: OPM-2, OBR-7, BX-6, BX-8, PPS-10, LYM-1 to LYM-3, and AF-3, which is unverified and is never offered as an option.",
@@ -35,10 +35,11 @@
    "Lessons from earlier units: the key is never the one cautious option among rash ones, nor the longest; no mirror-pair options; no hedge only in the key; no later stem or box line names an earlier key (each outline says which words to keep out); INBDE format only (single best answer, 3 to 5 options, no all or none of the above; teeth as \"tooth 30\"; radiographs, never \"film\"); no \"this patient\" in a stem. Ancestry appears only in c-opath-0008, where it bears on the diagnosis.",
    "Sources: every ref is homed in opath or lists opath in its units. The micro records VRL-* and MYC-*, HIV-1, TOB-1, ORN-* and GE-1 do not list opath today, so none is cited; ULV-8 to ULV-11, WRL-6 to WRL-9 and PGL-10 carry the same points. Add opath to those records' units if a writer needs one.",
    "Overlaps: oms owns biopsy choice and technique in its case 0007 (incisional, brush versus scalpel), tori and preprosthetic surgery; opath asks when to biopsy, the immunofluorescence sample and one item on specimen care. medcx owns osteonecrosis and dental care around radiation; micro owns virus and Candida biology; pharm owns antifungal and antiviral doses (candidiasis-drug-choice asks the choice, never the dose); pros owns denture stomatitis; rad owns technique and general description of radiographs; pubh owns SEER figures and screening bias.",
-   "Records of this unit not cited by an item (in the notes only; a writer may cite one for a distractor within its conditions): LSN-1, LSN-4, LSN-7, DVC-4, DVC-7, DVC-8, DVC-9, DVC-12, DVC-13, DVC-14, WRL-5, WRL-17, ULV-11, ULV-19, ULV-21, PGL-11, STM-1, STM-13, STM-18, OPM-1, OPM-2, OPM-16, OPM-18, OPM-19, OCA-4, OCA-5, OCA-9, OCA-14, OCA-15, OCA-16, OBR-3, OBR-4, OBR-7, OCY-3, OCY-5, OCY-8, OCY-9, OCY-11, OCY-13, OCY-15, OCY-18, OTU-5, OTU-8, OTU-10, FOB-13.",
-   "Topics with a record but no item, for a later round: oral melanoma sites and Kaposi sarcoma (PGL-9, PGL-10), Peutz-Jeghers syndrome (PGL-7), smoker's melanosis (PGL-4, cited only as a look-alike), necrotizing sialometaplasia (ULV-19), herpes zoster (ULV-11), syphilis (ULV-20, cited only as a look-alike), tuberculosis (ULV-21), neurofibromatosis (STM-12, look-alike only), epithelial dysplasia grades (OPM-16, support only), verrucous carcinoma (OCA-14), the visual and tactile exam (OCA-15), tobacco and alcohol together as the main risk factors (OCA-2, support only), Langerhans cell histiocytosis (FOB-13), osteosarcoma (FOB-12, look-alike only) and Warthin tumor (SGL-9, look-alike only).",
+   "Records of this unit not cited by an item (in the notes only; a writer may cite one for a distractor within its conditions): LSN-1, LSN-4, LSN-7, DVC-4, DVC-7, DVC-8, DVC-9, DVC-12, DVC-13, DVC-14, WRL-5, WRL-17, ULV-11, ULV-19, ULV-21, PGL-11, STM-1, STM-13, STM-18, OPM-1, OPM-2, OPM-16, OPM-18, OPM-19, OCA-4, OCA-5, OCA-9, OCA-14, OCA-16, OBR-3, OBR-4, OBR-7, OCY-3, OCY-5, OCY-8, OCY-9, OCY-11, OCY-13, OCY-15, OCY-18, OTU-5, OTU-8, OTU-10, FOB-13.",
+   "Topics with a record but no item, for a later round: oral melanoma sites and Kaposi sarcoma (PGL-9, PGL-10), Peutz-Jeghers syndrome (PGL-7), smoker's melanosis (PGL-4, cited only as a look-alike), necrotizing sialometaplasia (ULV-19), herpes zoster (ULV-11), syphilis (ULV-20, cited only as a look-alike), tuberculosis (ULV-21), neurofibromatosis (STM-12, look-alike only), epithelial dysplasia grades (OPM-16, support only), verrucous carcinoma (OCA-14), Langerhans cell histiocytosis (FOB-13), osteosarcoma (FOB-12, look-alike only) and Warthin tumor (SGL-9, look-alike only).",
    "Fact gaps (INBDE topics no record covers): acute bacterial sialadenitis; burning mouth syndrome; erosion against ulcer; Tzanck cells (ULV-12); eye referral for mucous membrane pemphigoid (ULV-14); urgent hospital referral for Stevens-Johnson syndrome as a quoted step (ULV-18); the recall interval after cancer treatment (OBR-6); telling the patient and documenting a suspicious lesion (OBR-7); the classic malignant node (OCA-6); the two-thirds rule of the adenomatoid odontogenic tumor (OTU-6); keratocyst recurrence as a number (OCY-7); alkaline phosphatase in Paget disease (FOB-9); aspirating a jaw lucency before opening it (BX-10); a margin of normal tissue in an incisional biopsy (BX-6); epulis fissuratum treatment beyond PPS-10.",
-   "Part B writes ids b-opath-0101 on; cases c-opath-0001 to c-opath-0010. Blueprint dated 2026-12-22."
+   "Part B writes ids b-opath-0101 on; cases c-opath-0001 to c-opath-0010. Blueprint dated 2026-12-22.",
+   "86 items, two more than BUILD_SPEC 3.1 first gave the unit: Sam added oral-cancer-risk-factors and visual-tactile-exam on 2026-12-22 without taking any out. Both are standalones."
   ]
  },
  "sections": [
@@ -121,7 +122,7 @@
   },
   {
    "sec": "opath-cancer",
-   "standalone": 7,
+   "standalone": 9,
    "in_cases": 7,
    "fk": [
     "FK6",
@@ -839,6 +840,33 @@
    "cog": 2,
    "phase": "fu",
    "focus": "Case only: why the mouth and throat are examined for life."
+  },
+  {
+   "concept": "oral-cancer-risk-factors",
+   "sec": "opath-cancer",
+   "refs": [
+    "OCA-2",
+    "OCA-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "focus": "Four 60-year-old patients with sound mouths are described by their habits. Asks who has the highest risk of oral cavity cancer (key: the one who has both smoked and drunk heavily for decades, because the two together raise the risk more than each alone multiplied). Distractors: a heavy smoker who never drinks, a heavy drinker who never smoked, a smoker who quit 15 years ago and rarely drinks. Keep the amounts alike across the options so only the combination differs. No betel quid or HPV option, and no fold figure (the 5- to 14-fold range covers throat and larynx too)."
+  },
+  {
+   "concept": "visual-tactile-exam",
+   "sec": "opath-cancer",
+   "refs": [
+    "OCA-15",
+    "OCA-17",
+    "BX-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A new patient who smokes is having a routine head and neck exam. Asks how best to examine the back of the sides of the tongue (key: hold the tip with gauze, draw the tongue forward, then look at and feel each border). Distractors: look from the front while the tongue rests in the mouth, use a light-based device in place of the exam, examine it only if the patient reports a sore. Do not ask whether screening lowers deaths: the evidence is inadequate (OCA-16), and that is about mass screening."
   },
   {
    "concept": "dentigerous-cyst",
