@@ -138,7 +138,7 @@
    "id": "OPM-5",
    "status": "verified",
    "risk": "high",
-   "claim": "Malignant transformation of oral leukoplakia: the 2025 systematic review and meta-analysis by Pimenta-Barros et al. (55 studies, 41,231 patients) found a pooled transformation proportion of 6.64%, with no significant change over time periods; the AHNS 2025 review cites a meta-analysis with an overall rate of 9.5% (9.5%-9.8% lifetime for all subtypes grouped). Most leukoplakias will not become cancer.",
+   "claim": "Malignant transformation of oral leukoplakia: the 2025 systematic review and meta-analysis by Pimenta-Barros et al. (55 studies, 41,231 patients) found a pooled transformation proportion of 6.64%, with no significant change over time periods; the AHNS 2025 review cites one meta-analysis with an overall rate of 9.5% and gives 9.5%-9.8% as the pooled lifetime rate across reviews when all subtypes are grouped. Most leukoplakias will not become cancer.",
    "conditions": "Figures differ by study: name the study in a stem. Leukoplakia's worldwide prevalence is 1.36%-2.60% in the three published meta-analyses (Pimenta-Barros) and about 1.39% in the AHNS review; OPMDs overall about 4.5%. 'Most will not progress' is the ADA's wording.",
    "stem_names": [
     "Pimenta-Barros",
@@ -179,6 +179,11 @@
      "src": "ada-hn-cancer",
      "loc": "Signs and Symptoms",
      "quote": "Although there is a known potential for malignant transformation, the majority of leukoplakias will not progress to cancer."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Introduction",
+     "quote": "An overall pooled incidence of 9.5%–9.8% lifetime MT rate is noted when all subtypes of OL are grouped together"
     }
    ],
    "see": [
@@ -190,14 +195,17 @@
     "pubh"
    ],
    "topic": "leukoplakia-transformation",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: the 9.5%-9.8% range was tied to a single meta-analysis"
+   ]
   },
   {
    "id": "OPM-6",
    "status": "verified",
    "risk": "high",
-   "claim": "Higher-risk features for malignant transformation of leukoplakia (Pimenta-Barros 2025 meta-analysis): non-homogeneous type (RR 4.23; 21.88% of non-homogeneous lesions transformed), larger size (RR 2.08, at either a 200 or 400 mm2 cut-off), tongue location (12.71%, the highest; the lateral border specifically, RR 2.09), then lips (5.99%) and floor of mouth (5.32%), female sex (RR 1.39), smoking (RR 1.64) and epithelial dysplasia (RR 2.75). The AHNS review adds erythroplakia, multifocality, ulceration, induration, bleeding and advanced age as reasons to re-biopsy or excise.",
-   "conditions": "Relative risks are from one meta-analysis: name it if a stem uses a number. Older teaching also lists the floor of mouth and ventral tongue as the top-risk sites; in this meta-analysis the floor of mouth was below the tongue and the lips. On smoking see OPM-7.",
+   "claim": "Higher-risk features for malignant transformation of leukoplakia (Pimenta-Barros 2025 meta-analysis): non-homogeneous type (RR 4.23 versus homogeneous; 21.88% of non-homogeneous lesions transformed), larger size (pooled RR 2.08, significant whether the cut-off was 200 or 400 mm2), tongue location (12.71%, the highest; the lateral border specifically, RR 2.09), then lips (5.99%) and floor of mouth (5.32%), female sex (RR 1.39), smoking (RR 1.64) and epithelial dysplasia (RR 2.75). The AHNS review adds erythroplakia, multifocality, ulceration, induration, bleeding and advanced age as reasons to re-biopsy or excise.",
+   "conditions": "Relative risks are from one meta-analysis: name it if a stem uses a number. Older teaching also lists the floor of mouth and ventral tongue as the top-risk sites; in this meta-analysis the floor of mouth was below the tongue and the lips. On smoking see OPM-7. The intervals for lips (95% CI 0.12-16.49) and floor of mouth (2.81-8.34) overlap: don't key their order.",
    "stem_names": [
     "Pimenta-Barros"
    ],
@@ -260,13 +268,16 @@
     "oms"
    ],
    "topic": "leukoplakia-transformation",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: RR 2.08 is the pooled size estimate, not the value at each cut-off"
+   ]
   },
   {
    "id": "OPM-7",
    "status": "verified",
    "risk": "high",
-   "claim": "Smoking and leukoplakia risk is a classic pitfall. Tobacco, alcohol and areca nut/betel quid are the most frequent causes of leukoplakia, and in the 2025 meta-analysis leukoplakia in tobacco users transformed more often than in non-users (RR 1.64). The authors note that this differs from the commonly cited idea that idiopathic leukoplakia (in a non-smoker) has the higher malignancy rate. Either way, a patient with leukoplakia who uses tobacco should quit; cessation counseling is the first step of management.",
+   "claim": "Smoking and leukoplakia risk is a classic pitfall. Tobacco, alcohol and areca nut/betel quid are the most frequent causes of leukoplakia, and in the 2025 meta-analysis (Pimenta-Barros) leukoplakia in tobacco users transformed more often than in non-users (RR 1.64). The authors note that this differs from the commonly cited idea that idiopathic leukoplakia (in a non-smoker) has the higher malignancy rate. Either way, a patient with leukoplakia who uses tobacco should quit; cessation counseling is the first step of definitive management.",
    "conditions": "Older textbooks teach 'leukoplakia in a non-smoker is more worrying'. Don't key 'non-smokers have the higher transformation rate' as fact; if an item uses it, it must name the older teaching and accept that the 2025 meta-analysis found the opposite.",
    "cites": [
     {
@@ -283,6 +294,11 @@
      "src": "hn-ahns-leuk-2025",
      "loc": "Clinical Management: Definitive Treatment",
      "quote": "The first step in definitive management should involve counseling and treatment for cessation of alcohol, tobacco, betel quid, marijuana, vaping, and any other potential etiologies of OL."
+    },
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Discussion",
+     "quote": "had a significantly higher probability of developing cancer ( p  < 0.001) compared to OL in non‐users (RR = 1.64, 95% CI = 1.25–2.15)"
     }
    ],
    "see": [
@@ -294,7 +310,17 @@
     "pubh"
    ],
    "topic": "leukoplakia-transformation",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "stem_names": [
+    "Pimenta-Barros"
+   ],
+   "data": {
+    "RR_tobacco_users_vs_nonusers": 1.64,
+    "ci95": [
+     1.25,
+     2.15
+    ]
+   }
   },
   {
    "id": "OPM-8",
@@ -443,18 +469,36 @@
    "id": "OPM-11",
    "status": "verified",
    "risk": "high",
-   "claim": "Erythroplakia is classically the OPMD with the highest malignant potential. In the 2022 meta-analysis by Lorenzo-Pouso et al. (10 studies, 441 patients), 42.8% of erythroplakias were already squamous cell carcinoma at the first biopsy; the overall malignant development rate was 19.9% in the meta-analysis (mean 12.7% across studies, mean follow-up 6.66 years). The buccal mucosa was the most frequent location but the floor of mouth the most common site of malignant development, and every lesion that became malignant had shown epithelial dysplasia on the first biopsy. The AHNS review gives a roughly 33% lifetime risk. Any erythroplakia is biopsied.",
-   "conditions": "Rates vary by study (the abstract itself gives 12.7% as the mean and 19.9% as the meta-analytic rate): name the study. 'Any erythroplakia is biopsied' is our summary of the ADA/NIDCR advice (OBR-1) and the risk; NICE NG12 (BX-11) refers red or red-and-white patches.",
+   "claim": "Erythroplakia is classically considered the OPMD with the highest malignant potential. In the 2022 review by Lorenzo-Pouso et al. (10 studies, 441 patients), 42.8% of the erythroplakias with an initial biopsy result (107 of 250) were already squamous cell carcinoma; the pooled malignant development rate was 19.9% (3 studies, 237 patients; very wide confidence interval), and the mean was 12.7% in the 5 studies with stated follow-up (mean 6.66 years). The buccal mucosa was the most frequent location but the floor of the mouth the most common site of malignant development; where the initial histology of transformed cases was reported (one study, 17 patients), all had shown dysplasia. The AHNS review gives a roughly 33% lifetime risk. Any erythroplakia is biopsied.",
+   "conditions": "Rates vary by study (the abstract itself gives 12.7% as the mean and 19.9% as the meta-analytic rate): name the study. 'Any erythroplakia is biopsied' is our summary of the ADA/NIDCR advice (OBR-1) and the risk; NICE NG12 (BX-11) refers red or red-and-white patches. The authors question whether erythroplakia really ranks highest once lesions already cancer at the first biopsy are set aside: key the classic teaching, not a ranking. The 19.9% has a 95% CI of -1.6 to 41.4.",
    "stem_names": [
     "Lorenzo-Pouso",
     "AHNS"
    ],
    "data": {
-    "already_scc_at_first_biopsy_percent": 42.8,
-    "md_rate_meta_percent": 19.9,
-    "md_rate_mean_percent": 12.7,
-    "studies": 10,
-    "patients": 441
+    "review": {
+     "studies": 10,
+     "patients": 441
+    },
+    "already_scc_at_first_biopsy": {
+     "n": 107,
+     "of": 250,
+     "pct": 42.8
+    },
+    "pooled_malignant_development": {
+     "pct": 19.9,
+     "ci95": [
+      -1.6,
+      41.4
+     ],
+     "studies": 3,
+     "patients": 237
+    },
+    "mean_malignant_development": {
+     "pct": 12.7,
+     "studies": 5,
+     "mean_followup_years": 6.66
+    }
    },
    "cites": [
     {
@@ -492,7 +536,10 @@
     "opath"
    ],
    "topic": "erythroplakia",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: rates were paired with the whole review’s 10 studies and 441 patients"
+   ]
   },
   {
    "id": "OPM-12",
@@ -782,8 +829,8 @@
    "id": "OPM-19",
    "status": "verified",
    "risk": "high",
-   "claim": "Epithelial dysplasia is the strongest single predictor of malignant transformation of an OPMD. A 2015 meta-analysis gave a pooled transformation rate of 10.5% across all grades; Mehanna et al. reported 10.3% for mild and moderate and 24.1% for severe dysplasia, and the consensus is that severe dysplasia carries a double-digit rate (mean time to transformation of dysplastic leukoplakia about 3.3-3.8 years). Dysplasia almost triples the transformation of leukoplakia (RR 2.75), and in erythroplakia its presence at the first biopsy is the worst prognostic factor.",
-   "conditions": "'Strongest' is the classic teaching and our summary of these sources (none ranks every factor head to head); dysplasia is also on the WHO-OPMD consensus as a risk marker. Figures are from the studies named: name them in a stem.",
+   "claim": "Epithelial dysplasia on biopsy is a major predictor of malignant transformation of an OPMD, and risk rises with its grade. A 2015 meta-analysis gave a pooled transformation rate of 10.5% across all grades; Mehanna et al. reported 10.3% for mild and moderate and 24.1% for severe dysplasia (both as reported in the AHNS 2025 review), and the consensus is that severe dysplasia carries a double-digit rate (mean time to transformation of dysplastic leukoplakia about 3.3-3.8 years). Dysplasia almost triples the transformation of leukoplakia (RR 2.75), and in erythroplakia its presence at the first biopsy is the worst prognostic factor.",
+   "conditions": "Don't key dysplasia as the single strongest predictor: in Pimenta-Barros non-homogeneous type had a higher RR (4.23, OPM-6). Figures are from the studies named: name them in a stem.",
    "stem_names": [
     "Mehanna",
     "Pimenta-Barros"
@@ -823,6 +870,11 @@
      "src": "jopm-erythro-2022",
      "loc": "Abstract, Conclusion",
      "quote": "The presence of epithelial dysplasia in the initial biopsy remains the worst prognostic factor."
+    },
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Results",
+     "quote": "with a malignant transformation proportion that progressively increases with the grade of epithelial dysplasia"
     }
    ],
    "see": [
@@ -835,7 +887,10 @@
     "oms"
    ],
    "topic": "epithelial-dysplasia",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: \"strongest single predictor\" removed: contradicted by its own source"
+   ]
   },
   {
    "id": "OPM-20",
@@ -1777,8 +1832,8 @@
    "id": "OBR-1",
    "status": "verified",
    "risk": "high",
-   "claim": "US rule of thumb (NIDCR, quoted by the ADA): any white or red lesion that does not resolve in 2 weeks should be reevaluated and considered for biopsy; signs and symptoms such as a lump, numbness or difficulty swallowing that persist for more than 2 weeks need a thorough exam and tests as necessary, and referral to a specialist if a diagnosis cannot be obtained. In practice: remove a suspected cause (e.g. a sharp tooth or denture), review at about 2 weeks, and biopsy or refer if it persists.",
-   "conditions": "The 2-week window is NIDCR/ADA. UK NICE NG12 uses 3 weeks for unexplained ulceration before a suspected cancer pathway referral (BX-11): name the source when a stem uses a number. 'Remove a suspected cause first' is our gloss; NIDCR doesn't say it.",
+   "claim": "US rule of thumb (NIDCR, quoted by the ADA): any white or red lesion that does not resolve in 2 weeks should be reevaluated and considered for biopsy; signs and symptoms such as a lump, numbness or difficulty swallowing that persist for more than 2 weeks need a thorough exam and tests as necessary, and referral to a specialist if a diagnosis cannot be obtained.",
+   "conditions": "The 2-week window is NIDCR/ADA. UK NICE NG12 uses 3 weeks for unexplained ulceration before a suspected cancer pathway referral (BX-11): name the source when a stem uses a number. Removing a suspected cause (sharp tooth, denture) first is common teaching that neither the NIDCR nor the ADA page states: don't key it from this record.",
    "stem_names": [
     "NIDCR",
     "ADA"
@@ -1810,7 +1865,10 @@
     "oms"
    ],
    "topic": "biopsy-when",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: an unsourced practice sentence removed"
+   ]
   },
   {
    "id": "OBR-2",
@@ -2129,7 +2187,7 @@
    "status": "verified",
    "risk": "low",
    "claim": "The radicular (periapical) cyst is the most common cyst of the jaws (about 60% of odontogenic cysts per the WHO 2022 summary). It arises from periapical inflammation after the tooth's pulp dies: caries spreads to the pulp, a periapical granuloma or abscess forms, and epithelial rests of Malassez line the cavity. So the associated tooth is nonvital. The lining is nonkeratinized stratified squamous epithelium. On a radiograph it is a well-defined unilocular radiolucency at the apex of a nonvital tooth (classically a maxillary lateral incisor) with a thin sclerotic rim, which helps tell it from apical periodontitis.",
-   "conditions": "A periapical granuloma and a radicular cyst cannot be told apart reliably by radiograph alone; the sclerotic rim is a clue, not proof (our reading). Vitality testing is the key clinical step: a vital tooth argues against a radicular cyst. Frequency varies by series: 48% of 322 jaw cysts in a Jordanian surgical series (OCY-18).",
+   "conditions": "A periapical granuloma and a radicular cyst cannot be told apart reliably by radiograph alone; the sclerotic rim is a clue, not proof (our reading). Vitality testing is the key clinical step: a vital tooth argues against a radicular cyst. Frequency varies by series: 48% of 322 jaw cysts in an Israeli surgical series (OCY-18).",
    "stem_names": [
     "WHO"
    ],
@@ -2820,7 +2878,7 @@
    "id": "OCY-18",
    "status": "verified",
    "risk": "high",
-   "claim": "Relative frequency of jaw cysts in one surgical series (322 patients, Jordan, Int J Med Sci 2012): radicular 48%, dentigerous 25%, odontogenic keratocyst 7%, eruption cyst 6%, traumatic bone cyst 5%, nonodontogenic 9%. In the children in that series (n=95), dentigerous cysts were most common (44%).",
+   "claim": "Relative frequency of jaw cysts in one surgical series (322 patients, Israel, Int J Med Sci 2012): radicular 48%, dentigerous 25%, odontogenic keratocyst 7%, eruption cyst 6%, traumatic bone cyst 5%, nonodontogenic 9%. In the children in that series (n=95, 1 month to 16 years), dentigerous cysts were most common (44%).",
    "conditions": "One institution's series; the WHO 2022 summary gives radicular about 60% of odontogenic cysts. Name the series when keying a percentage.",
    "stem_names": [
     "322 cases",
@@ -2856,7 +2914,10 @@
     "pubh"
    ],
    "topic": "jaw-cyst-frequency",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: the series is from Israel (Soroka / Ben-Gurion), not Jordan"
+   ]
   },
   {
    "id": "OCY-19",
@@ -2994,8 +3055,8 @@
    "id": "OTU-3",
    "status": "verified",
    "risk": "high",
-   "claim": "Ameloblastoma recurs often after conservative surgery. In a 2021 meta-analysis (Front Oncol; 20 studies, 942 intraosseous ameloblastomas), pooled recurrence was 30% after conservative treatment (enucleation, curettage, marsupialization) versus 12% after aggressive treatment (resection); multicystic (conventional) tumors recurred more than unicystic ones. Long follow-up is needed.",
-   "conditions": "Pooled estimates with 95% CI 0.23-0.39 (conservative) and 0.09-0.16 (aggressive). Name the meta-analysis when keying numbers.",
+   "claim": "Ameloblastoma recurs often after conservative surgery. In a 2021 meta-analysis (Front Oncol; 20 studies, 942 intraosseous ameloblastomas), pooled recurrence was 30% after conservative treatment (enucleation, curettage, marsupialization) versus 12% after aggressive treatment (mainly resection); tumors reported as multicystic recurred more than solid or unicystic ones. Long follow-up is needed.",
+   "conditions": "Pooled estimates with 95% CI 0.23-0.39 (conservative) and 0.09-0.16 (aggressive). Name the meta-analysis when keying numbers. The included studies used older WHO classes: don't equate 'multicystic' with today's conventional type.",
    "stem_names": [
     "meta-analysis",
     "Front Oncol 2021"
@@ -3028,7 +3089,7 @@
     {
      "src": "fo-ameloblastoma-recur-2021",
      "loc": "Abstract: Results",
-     "quote": "multicystic ameloblastoma presented a much higher recurrence rate th"
+     "quote": "multicystic ameloblastoma presented a much higher recurrence rate than solid and unicystic ameloblastomas"
     },
     {
      "src": "ijri-radiolucent-jaw-2021",
@@ -3045,7 +3106,10 @@
     "oms"
    ],
    "topic": "ameloblastoma-recurrence",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: multicystic compared with both solid and unicystic"
+   ]
   },
   {
    "id": "OTU-4",
@@ -3989,10 +4053,10 @@
   },
   {
    "id": "FOB-12",
-   "status": "partial",
+   "status": "verified",
    "risk": "high",
-   "claim": "Osteosarcoma of the jaws makes up up to 10% of osteosarcomas, occurs in an older group than long-bone osteosarcoma (peak 3rd-4th decades; 30-39 years in one review), most often in the posterior mandible, and has fewer metastases and a better prognosis. Presenting complaints: pain, swelling, paresthesia and ulceration. Radiographs: lytic, sclerotic or mixed with poorly defined margins and cortical destruction; the 'sunburst' periosteal reaction may occur but is not pathognomonic for the jaws. It can follow head and neck radiation.",
-   "conditions": "Symmetric widening of the periodontal ligament space as an early sign is classic teaching that none of our sources state; don't key it from this record.",
+   "claim": "Osteosarcoma of the jaws makes up up to 10% of osteosarcomas, occurs in an older group than long-bone osteosarcoma (peak 3rd-4th decades; 30-39 years in one review), most often in the posterior mandible, and is generally reported to have fewer metastases and a better prognosis. Presenting complaints: pain, swelling, paresthesia and ulceration. Radiographs: lytic, sclerotic or mixed with poorly defined margins and cortical destruction; the 'sunburst' periosteal reaction may occur but is not pathognomonic for the jaws. It can follow head and neck radiation. Symmetric widening of the periodontal ligament space may be the earliest radiographic sign.",
+   "conditions": "Better prognosis rests on case reports and small series; some larger cohorts found it equivalent to long-bone osteosarcoma: don’t key prognosis.",
    "cites": [
     {
      "src": "rxd-8034399",
@@ -4023,6 +4087,21 @@
      "src": "rxd-8034399",
      "loc": "Osteosarcoma",
      "quote": "Typical features are poorly defined margins, cortex destruction, and aggressive periosteal reaction"
+    },
+    {
+     "src": "ijri-peds-jaw-2021",
+     "loc": "Osteosarcoma",
+     "quote": "symmetrical widening of the periodontal membrane may be the earliest radiographic finding of osteosarcoma"
+    },
+    {
+     "src": "ijri-radiolucent-jaw-2021",
+     "loc": "Sarcomas",
+     "quote": "On imaging, it may appear as a lytic, sclerotic, or mixed lesion."
+    },
+    {
+     "src": "ijri-radiolucent-jaw-2021",
+     "loc": "Sarcomas",
+     "quote": "The sclerotic and mixed forms may have the characteristic “sunburst” periosteal reaction with cortical destruction"
     }
    ],
    "see": [
@@ -4140,6 +4219,16 @@
      "src": "rxd-8034399",
      "loc": "Metastases",
      "quote": "Sclerotic mandibular metastases may be either ill- or well-defined as is the case elsewhere in the body"
+    },
+    {
+     "src": "ijri-radiolucent-jaw-2021",
+     "loc": "Metastases",
+     "quote": "On imaging, ill-defined lytic lesions are usually seen with no accompanying periosteal reaction. Sclerotic metastases may be seen with prostate carcinoma."
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Figure 9",
+     "quote": "metastases of prostate cancer (a) and breast cancer (b)"
     }
    ],
    "see": [
@@ -4509,7 +4598,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "Sjogren syndrome carries the highest lymphoma risk among systemic autoimmune diseases: B-cell non-Hodgkin lymphoma develops in about 5% of patients (7 to 19 times the general population), mostly mucosa-associated lymphoid tissue (MALT) lymphoma of the salivary glands. Persistent salivary gland enlargement is among the warning signs that warrant follow-up.",
-   "conditions": "'Salivary gland enlargement' as a predictor is from the study's risk factors (abbreviation list shows SGE); the claim's last sentence is partly our framing.",
+   "conditions": "Persistent gland enlargement is a reported predictor of lymphoma; that it warrants follow-up is our wording.",
    "stem_names": [
     "Medicine 2016"
    ],
@@ -4528,6 +4617,11 @@
      "src": "med-sjogren-lymphoma-2016",
      "loc": "Introduction",
      "quote": "Although mucosa associated lymphoid tissue (MALT) mainly in the salivary glands is the prominent histological lymphoma type"
+    },
+    {
+     "src": "med-sjogren-lymphoma-2016",
+     "loc": "Introduction",
+     "quote": "clinical features at disease presentation, such as persistent salivary gland enlargement (SGE)"
     }
    ],
    "see": [
