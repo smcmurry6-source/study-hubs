@@ -1,0 +1,218 @@
+{
+ "hn-ahns-leuk-2025": {
+  "title": "Clinical Management Update of Oral Leukoplakia: A Review From the American Head and Neck Society Cancer Prevention Service",
+  "org": "Head Neck (AHNS)",
+  "citation": "Head Neck. 2025. PMC11717973",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11717973/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11717973/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "odi-leuk-mt-2025": {
+  "title": "Malignant transformation of oral leukoplakia: Systematic review and comprehensive meta-analysis",
+  "org": "Oral Dis",
+  "citation": "Oral Dis. 2025. PMC11808172",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11808172/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11808172/fullTextXML",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "bdj-pvl-2024": {
+  "title": "Proliferative verrucous leukoplakia: a general dental practitioner-focused clinical review",
+  "org": "Br Dent J",
+  "citation": "Br Dent J. 2024. PMC10883885",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10883885/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10883885/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ },
+ "jopm-erythro-2022": {
+  "title": "Critical update, systematic review, and meta-analysis of oral erythroplakia as an oral potentially malignant disorder",
+  "org": "J Oral Pathol Med",
+  "citation": "J Oral Pathol Med. 2022. PMC9545979",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9545979/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9545979/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "bmcoh-osmf-2023": {
+  "title": "Drug treatment for oral submucous fibrosis: an update",
+  "org": "BMC Oral Health",
+  "citation": "BMC Oral Health. 2023. PMC10568776",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10568776/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10568776/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "jomfp-osmf-2017": {
+  "title": "Oral submucous fibrosis: An update",
+  "org": "J Oral Maxillofac Pathol",
+  "citation": "J Oral Maxillofac Pathol. 2017. PMC5763850",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5763850/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5763850/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "cancers-ac-2021": {
+  "title": "Treatment Options and Post-Treatment Malignant Transformation Rate of Actinic Cheilitis: A Systematic Review",
+  "org": "Cancers (Basel)",
+  "citation": "Cancers (Basel). 2021. PMC8268797",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8268797/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8268797/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "jced-ac-2019": {
+  "title": "Actinic cheilitis and lip squamous cell carcinoma: Literature review and new data from Brazil",
+  "org": "J Clin Exp Dent",
+  "citation": "J Clin Exp Dent. 2019. PMC6343992",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6343992/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6343992/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "jlo-uk-oral-2016": {
+  "title": "Oral cavity and lip cancer: United Kingdom National Multidisciplinary Guidelines",
+  "org": "J Laryngol Otol (UK national multidisciplinary guidelines)",
+  "citation": "Kerawala C et al. J Laryngol Otol. 2016;130(S2):S83-S89. PMC4873943",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4873943/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4873943/fullTextXML",
+  "kind": "xml",
+  "date": "2016-05"
+ },
+ "ams-vc-2023": {
+  "title": "Protocol for Treatment of Oral Verrucous Carcinoma - A Systematic Review and Meta-Analysis",
+  "org": "Ann Maxillofac Surg",
+  "citation": "Ann Maxillofac Surg. 2023. PMC10499276",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10499276/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10499276/fullTextXML",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "odi-opmd-2021": {
+  "title": "Oral potentially malignant disorders: A consensus report from an international seminar on nomenclature and classification, convened by the WHO Collaborating Centre for Oral Cancer (abstract)",
+  "org": "Oral Dis (WHO Collaborating Centre for Oral Cancer), via PubMed",
+  "citation": "Warnakulasuriya S et al. Oral Dis. 2021;27(8):1862-1880. PMID 33128420",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/33128420/",
+  "kind": "xml",
+  "date": "2021-11",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33128420%20AND%20SRC:MED&resultType=core&format=xml"
+ },
+ "nci-pdq-lip-oral": {
+  "title": "Lip and Oral Cavity Cancer Treatment (PDQ), Health Professional Version",
+  "org": "NCI",
+  "citation": "PDQ Adult Treatment Editorial Board. Lip and Oral Cavity Cancer Treatment (PDQ), Health Professional Version. National Cancer Institute.",
+  "url": "https://www.cancer.gov/types/head-and-neck/hp/adult/lip-mouth-treatment-pdq",
+  "kind": "html",
+  "date": "2025"
+ },
+ "seer-oral-statfacts": {
+  "title": "Cancer Stat Facts: Oral Cavity and Pharynx Cancer",
+  "org": "NCI SEER",
+  "citation": "National Cancer Institute, Surveillance, Epidemiology, and End Results Program. Cancer Stat Facts: Oral Cavity and Pharynx Cancer.",
+  "url": "https://seer.cancer.gov/statfacts/html/oralcav.html",
+  "kind": "html",
+  "date": "2025"
+ },
+ "nice-ng12": {
+  "title": "Suspected cancer: recognition and referral (NG12), recommendations organised by site of cancer: head and neck cancers",
+  "org": "NICE",
+  "citation": "NICE guideline NG12, 2015, last updated 2025",
+  "url": "https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer",
+  "kind": "html",
+  "date": "2025"
+ },
+ "hn-ahns-biopsy-2026": {
+  "title": "Biopsy for Suspicious Oral Lesions: A Review From the American Head and Neck Society-Cancer Prevention Service",
+  "org": "Head Neck (AHNS)",
+  "citation": "Head Neck. 2026. PMC12891757",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12891757/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12891757/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "ada-opmd-2017": {
+  "title": "Evidence-based clinical practice guideline for the evaluation of potentially malignant disorders in the oral cavity: A report of the American Dental Association (abstract)",
+  "org": "ADA (JADA), via PubMed",
+  "citation": "Lingen MW et al. J Am Dent Assoc. 2017;148(10):712-727. PMID 28958308",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28958308/",
+  "kind": "xml",
+  "date": "2017-10",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28958308%20AND%20SRC:MED&resultType=core&format=xml"
+ },
+ "jomfp-oed-grading-2015": {
+  "title": "Grading of oral epithelial dysplasia: Points to ponder",
+  "org": "J Oral Maxillofac Pathol",
+  "citation": "J Oral Maxillofac Pathol. 2015;19(2):198-204. PMC4611929",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4611929/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4611929/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "bmcoh-oed-binary-2026": {
+  "title": "Oral epithelial dysplasia grading and risk stratification: a systematic review of binary vs. three-tier systems and prognostic biomarkers",
+  "org": "BMC Oral Health",
+  "citation": "BMC Oral Health. 2026. PMC13822264",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13822264/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822264/fullTextXML",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "cdc-hpv-opc": {
+  "title": "HPV and Oropharyngeal Cancer",
+  "org": "CDC",
+  "citation": "Centers for Disease Control and Prevention. HPV and Oropharyngeal Cancer.",
+  "url": "https://www.cdc.gov/cancer/hpv/oropharyngeal-cancer.html",
+  "kind": "html",
+  "date": "2024"
+ },
+ "nci-pdq-oral-screening": {
+  "title": "Oral Cavity, Pharyngeal, and Laryngeal Cancer Screening (PDQ), Health Professional Version",
+  "org": "NCI",
+  "citation": "PDQ Screening and Prevention Editorial Board. Oral Cavity, Pharyngeal, and Laryngeal Cancer Screening (PDQ), Health Professional Version. National Cancer Institute.",
+  "url": "https://www.cancer.gov/types/head-and-neck/hp/oral-screening-pdq",
+  "kind": "html",
+  "date": "2025"
+ },
+ "nci-pdq-oral-prevention": {
+  "title": "Oral Cavity, Pharyngeal, and Laryngeal Cancer Prevention (PDQ), Health Professional Version",
+  "org": "NCI",
+  "citation": "PDQ Screening and Prevention Editorial Board. Oral Cavity, Pharyngeal, and Laryngeal Cancer Prevention (PDQ), Health Professional Version. National Cancer Institute.",
+  "url": "https://www.cancer.gov/types/head-and-neck/hp/oral-prevention-pdq",
+  "kind": "html",
+  "date": "2025"
+ },
+ "ada-hn-cancer": {
+  "title": "Cancer (Head and Neck) (Oral Health Topics)",
+  "org": "ADA",
+  "citation": "American Dental Association. Cancer (Head and Neck). Oral Health Topics.",
+  "url": "https://www.ada.org/resources/ada-library/oral-health-topics/cancer-head-and-neck",
+  "kind": "html",
+  "date": "2026"
+ },
+ "nci-pdq-oropharyngeal": {
+  "title": "Oropharyngeal Cancer Treatment (PDQ), Health Professional Version",
+  "org": "NCI",
+  "citation": "PDQ Adult Treatment Editorial Board. Oropharyngeal Cancer Treatment (PDQ), Health Professional Version. National Cancer Institute.",
+  "url": "https://www.cancer.gov/types/head-and-neck/hp/adult/oropharyngeal-treatment-pdq",
+  "kind": "html",
+  "date": "2025"
+ },
+ "nidcr-detecting-oc": {
+  "title": "Detecting Oral Cancer: A Guide for Health Care Professionals",
+  "org": "NIDCR",
+  "citation": "National Institute of Dental and Craniofacial Research. Detecting Oral Cancer: A Guide for Health Care Professionals.",
+  "url": "https://www.nidcr.nih.gov/sites/default/files/2026-05/Detecting%20Oral%20Cancer_022125.pdf",
+  "kind": "pdf",
+  "date": "2025-02"
+ },
+ "jds-biopsy-2024": {
+  "title": "Oral soft tissue biopsy surgery: Current principles and key tissue stabilization techniques",
+  "org": "J Dent Sci",
+  "citation": "J Dent Sci. 2024. PMC10829751",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10829751/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10829751/fullTextXML",
+  "kind": "xml",
+  "date": "2024"
+ }
+}

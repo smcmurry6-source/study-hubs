@@ -1,0 +1,2078 @@
+{
+ "unit": "opath",
+ "facts": [
+  {
+   "id": "OPM-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Oral potentially malignant disorders (OPMDs) are disorders associated with an increased risk of cancer of the lip or oral cavity. The term replaced 'potentially malignant disorders of the oral mucosa' from the 2005 WHO Collaborating Centre workshop, whose list included leukoplakia, erythroplakia, proliferative verrucous leukoplakia, oral lichen planus, oral submucous fibrosis, palatal lesions in reverse smokers, lupus erythematosus, epidermolysis bullosa and dyskeratosis congenita. The 2020 seminar (published 2021) kept most entities, added oral lichenoid lesions and oral manifestations of chronic graft-versus-host disease, judged the evidence insufficient for chronic hyperplastic candidosis and oral exophytic verrucous hyperplasia, and moved epidermolysis bullosa to the limited-evidence category. A diagnosis of an OPMD means increased risk, not that cancer will develop.",
+   "conditions": "Warnakulasuriya et al., Oral Dis 2021 (WHO Collaborating Centre for Oral Cancer), abstract only. Actinic cheilitis (actinic keratosis of the lip) is on the full list but not named in the abstract; it is sourced in OPM-14. 'Not everyone with an OPMD develops cancer' is from the BDJ 2024 PVL review.",
+   "cites": [
+    {
+     "src": "odi-opmd-2021",
+     "loc": "Abstract",
+     "quote": "Oral potentially malignant disorders (OPMDs) are associated with an increased risk of occurrence of cancers of the lip or oral cavity."
+    },
+    {
+     "src": "odi-opmd-2021",
+     "loc": "Abstract",
+     "quote": "including leukoplakia, erythroplakia, proliferative verrucous leukoplakia, oral lichen planus, oral submucous fibrosis, palatal lesions in reverse smokers, lupus erythematosus, epidermolysis bullosa, and dyskeratosis congenita"
+    },
+    {
+     "src": "odi-opmd-2021",
+     "loc": "Abstract",
+     "quote": "These have now been added to the list of OPMDs. There is, to date, insufficient evidence concerning the malignant potential of chronic hyperplastic candidosis and of oral exophytic verrucous hyperplasia to consider these conditions as OPMDs."
+    },
+    {
+     "src": "odi-opmd-2021",
+     "loc": "Abstract",
+     "quote": "due to lack of clear evidence of an OPMD in epidermolysis bullosa this was moved to the category with limited evidence"
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "Introduction",
+     "quote": "It is important to emphasise that not all patients with one of the OPMD will develop an oral malignancy; however, the diagnosis implies an increased risk compared to patients with clinically normal oral mucosal tissues."
+    }
+   ],
+   "see": [
+    "OPM-2",
+    "OPM-14",
+    "NEO-4"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "opmd-classification",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-2",
+   "status": "partial",
+   "risk": "medium",
+   "claim": "Oral lichen planus has been on the WHO Collaborating Centre's OPMD list since 2005 and was kept in the 2020 update; the 2020 seminar also added oral lichenoid lesions, finding sufficient evidence of an increased oral cancer risk in patients with them. So a board item should treat oral lichen planus as an OPMD with a small, debated risk, warranting follow-up, not as a benign lesion with no risk.",
+   "conditions": "Abstract only: the consensus's transformation figures for lichen planus are not quoted here, and 'small, debated risk' and 'warranting follow-up' are our reading, not a quote. The lichen planus records themselves (look, histology, management) are F1's: cite them for the lesion, not this record. Don't key a percentage on this record.",
+   "cites": [
+    {
+     "src": "odi-opmd-2021",
+     "loc": "Abstract",
+     "quote": "most entities were retained with minor changes to their definition"
+    },
+    {
+     "src": "odi-opmd-2021",
+     "loc": "Abstract",
+     "quote": "There is sufficient evidence for an increased risk of oral cancer among patients diagnosed with \"oral lichenoid lesions\" and among those diagnosed with oral manifestations of 'chronic graft-versus-host disease'."
+    }
+   ],
+   "see": [
+    "OPM-1"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "opmd-lichen-planus",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Leukoplakia is a clinical term: a predominantly white plaque of questionable risk, diagnosed only after other known diseases or disorders that carry no increased cancer risk have been excluded (candidiasis, lichen planus, leukoedema and others must be ruled out). It has no specific histologic meaning; under the microscope a leukoplakia can be anything from hyperkeratosis to early invasive carcinoma, so its significance depends on the biopsy.",
+   "conditions": "Definition from the 2020 WHO Collaborating Centre seminar as quoted in Pimenta-Barros 2025; NCI PDQ quotes the older WHO wording ('a white patch or plaque that cannot be characterized clinically or pathologically as any other disease').",
+   "cites": [
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Introduction",
+     "quote": "defined OL as a predominantly white plaque of questionable risk having excluded (other) known diseases or disorders that carry no increased risk for cancer"
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "General Information, Histopathology",
+     "quote": "The diagnosis of leukoplakia is one of exclusion; conditions such as candidiasis, lichen planus, leukoedema, and others must be ruled out before a diagnosis of leukoplakia can be made."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Cellular Classification",
+     "quote": "Leukoplakia can range from hyperkeratosis to an early invasive carcinoma, or it may represent a fungal infection, lichen planus, or other benign oral disease."
+    }
+   ],
+   "see": [
+    "OPM-4",
+    "OPM-5"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "leukoplakia",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-4",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Leukoplakia is classified by its clinical look into homogeneous and non-homogeneous; non-homogeneous is subdivided into speckled (erythroleukoplakia), nodular and verrucous. Lesions with both red and white areas are called erythroleukoplakia, speckled leukoplakia or speckled erythroplakia. Non-homogeneous lesions carry the higher cancer risk (OPM-6).",
+   "conditions": "AHNS 2025 review (citing Warnakulasuriya) and the ADA Oral Health Topic.",
+   "cites": [
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Introduction",
+     "quote": "classify OL as homogenous and nonhomogenous. They further subdivided nonhomogenous into speckled (erythroleukoplakia), nodular, and verrucous."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Signs and Symptoms",
+     "quote": "Some oral lesions will show a combination of red and white features, termed erythroleukoplakia, speckled leukoplakia, or speckled erythroplakia."
+    }
+   ],
+   "see": [
+    "OPM-3",
+    "OPM-6"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "leukoplakia",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-5",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Malignant transformation of oral leukoplakia: the 2025 systematic review and meta-analysis by Pimenta-Barros et al. (55 studies, 41,231 patients) found a pooled transformation proportion of 6.64%, with no significant change over time periods; the AHNS 2025 review cites a meta-analysis with an overall rate of 9.5% (9.5%-9.8% lifetime for all subtypes grouped). Most leukoplakias will not become cancer.",
+   "conditions": "Figures differ by study: name the study in a stem. Leukoplakia's worldwide prevalence is 1.36%-2.60% in the three published meta-analyses (Pimenta-Barros) and about 1.39% in the AHNS review; OPMDs overall about 4.5%. 'Most will not progress' is the ADA's wording.",
+   "stem_names": [
+    "Pimenta-Barros",
+    "AHNS"
+   ],
+   "data": {
+    "pooled_mt_percent": 6.64,
+    "ci95": [
+     5.21,
+     8.21
+    ],
+    "studies": 55,
+    "patients": 41231,
+    "ahns_cited_overall_percent": 9.5
+   },
+   "cites": [
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Abstract, Results",
+     "quote": "Fifty‐five studies (41,231 with OL) were included. The pooled malignant transformation proportion for OL was 6.64% (95% CI = 5.21–8.21)."
+    },
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Abstract, Results",
+     "quote": "The malignant transformation did not significantly vary by time periods"
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Introduction",
+     "quote": "A recent meta‐analysis reported an overall malignant transformation (MT) rate for OL of 9.5%"
+    },
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Introduction",
+     "quote": "worldwide prevalence ranging from 1.36% to 2.60% in the general population"
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Signs and Symptoms",
+     "quote": "Although there is a known potential for malignant transformation, the majority of leukoplakias will not progress to cancer."
+    }
+   ],
+   "see": [
+    "OPM-6",
+    "OPM-7"
+   ],
+   "units": [
+    "opath",
+    "pubh"
+   ],
+   "topic": "leukoplakia-transformation",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-6",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Higher-risk features for malignant transformation of leukoplakia (Pimenta-Barros 2025 meta-analysis): non-homogeneous type (RR 4.23; 21.88% of non-homogeneous lesions transformed), larger size (RR 2.08, at either a 200 or 400 mm2 cut-off), tongue location (12.71%, the highest; the lateral border specifically, RR 2.09), then lips (5.99%) and floor of mouth (5.32%), female sex (RR 1.39), smoking (RR 1.64) and epithelial dysplasia (RR 2.75). The AHNS review adds erythroplakia, multifocality, ulceration, induration, bleeding and advanced age as reasons to re-biopsy or excise.",
+   "conditions": "Relative risks are from one meta-analysis: name it if a stem uses a number. Older teaching also lists the floor of mouth and ventral tongue as the top-risk sites; in this meta-analysis the floor of mouth was below the tongue and the lips. On smoking see OPM-7.",
+   "stem_names": [
+    "Pimenta-Barros"
+   ],
+   "data": {
+    "RR_nonhomogeneous": 4.23,
+    "RR_size": 2.08,
+    "RR_lateral_tongue": 2.09,
+    "RR_female": 1.39,
+    "RR_smoking": 1.64,
+    "RR_dysplasia": 2.75,
+    "PP_nonhomogeneous": 21.88,
+    "PP_tongue": 12.71,
+    "PP_lips": 5.99,
+    "PP_floor_of_mouth": 5.32
+   },
+   "cites": [
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Results",
+     "quote": "According to clinical types, the non‐homogeneous leukoplakias harbored a higher malignant transformation (RR = 4.23, 95% CI = 3.31–5.39, p  < 0.001; non‐homogeneous: PP = 21.88, 95% CI = 16.44–27.81)."
+    },
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Results",
+     "quote": "The malignant transformation was also significantly higher in larger size OL (RR = 2.08, 1.45–2.96, p  < 0.001), regardless of the cut‐off point applied (200 mm 2 : p  = 0.003; 400 mm 2 : p  = 0.005)."
+    },
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Results",
+     "quote": "lingual location showed the highest malignancy proportion; tongue: PP = 12.71%, 95% CI = 8.09–18.07), followed by lips (PP = 5.99%, 95% CI = 0.12–16.49) and floor of mouth (PP = 5.32%, 95% CI = 2.81–8.34)"
+    },
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Abstract, Results",
+     "quote": "leukoplakia located on the lateral border of tongue (malignant transformation = 12.71%; RR = 2.09, 95% CI = 1.48–2.95, p  < 0.001)"
+    },
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Results",
+     "quote": "significantly higher among smokers (RR = 1.64, 95% CI = 1.25–2.15, p  < 0.001) and females (RR = 1.39, 95% CI = 1.19–1.62, p  < 0.001)"
+    },
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Abstract, Results",
+     "quote": "the presence of epithelial dysplasia (RR = 2.75, 95% CI = 2.26–3.35, p  < 0.001)"
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Biopsy",
+     "quote": "Other published high‐risk factors that warrant consideration for repeat of initial diagnostic biopsy or upfront lesion excision include erythroplakia, large lesional surface area, advanced age, female gender, multifocal nature, ulceration, induration and bleeding, and presence of moderate‐to‐severe dysplasia"
+    }
+   ],
+   "see": [
+    "OPM-5",
+    "OPM-7",
+    "OPM-20"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "leukoplakia-transformation",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-7",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Smoking and leukoplakia risk is a classic pitfall. Tobacco, alcohol and areca nut/betel quid are the most frequent causes of leukoplakia, and in the 2025 meta-analysis leukoplakia in tobacco users transformed more often than in non-users (RR 1.64). The authors note that this differs from the commonly cited idea that idiopathic leukoplakia (in a non-smoker) has the higher malignancy rate. Either way, a patient with leukoplakia who uses tobacco should quit; cessation counseling is the first step of management.",
+   "conditions": "Older textbooks teach 'leukoplakia in a non-smoker is more worrying'. Don't key 'non-smokers have the higher transformation rate' as fact; if an item uses it, it must name the older teaching and accept that the 2025 meta-analysis found the opposite.",
+   "cites": [
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Introduction",
+     "quote": "Behavioral determinants, including tobacco, alcohol, and areca nut/betel quid use, are the most frequent causative agents in OL of all subtypes"
+    },
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Discussion",
+     "quote": "This is relevant not only because this observation differs from the commonly cited legend that idiopathic OL has a higher malignancy ratio, but also because it points out that patients with OL who use tobacco should necessarily quit as a preventive measure to reduce the probability of a future malignancy."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Definitive Treatment",
+     "quote": "The first step in definitive management should involve counseling and treatment for cessation of alcohol, tobacco, betel quid, marijuana, vaping, and any other potential etiologies of OL."
+    }
+   ],
+   "see": [
+    "OPM-6",
+    "TOB-1"
+   ],
+   "units": [
+    "opath",
+    "pubh"
+   ],
+   "topic": "leukoplakia-transformation",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Proliferative verrucous leukoplakia (PVL; Hansen 1985) is a distinct type of leukoplakia: 'proliferative' because it enlarges or develops new areas and tends to recur after excision, 'verrucous' for its rough, warty surface in some areas. It is usually diagnosed from the fifth decade on, is more common in women, and most often involves the gingiva, then buccal mucosa and lateral tongue. Its link to tobacco and alcohol is weaker than for ordinary leukoplakia. Diagnosis is clinical with histology (findings are non-specific: hyperkeratosis, verrucous hyperplasia, dysplasia); clues are multifocal leukoplakia in more than two sites, a verrucous area and spread over time.",
+   "conditions": "BDJ 2024 GDP-focused review, citing proposed criteria (three major criteria, or two major plus two minor). The full criteria table is not keyed here.",
+   "cites": [
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "Introduction",
+     "quote": "The term ‘proliferative' describes the potential to enlarge or develop new areas of leukoplakia coupled with a tendency to recur following surgical excision."
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "Introduction",
+     "quote": "The term ‘verrucous' refers to the rough, warty surface texture that is often encountered in some areas of PVL."
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "Introduction",
+     "quote": "PVL presents or at least tends to be diagnosed from the fifth decade onwards and is more common in female patients."
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "Introduction",
+     "quote": "The most frequent sites involved tend to be gingivae, followed by buccal mucosa and lateral border of tongue."
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "Aetiology of PVL",
+     "quote": "in comparison to OL, the evidence linking consumption of tobacco and alcohol seems to be weaker"
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "Diagnosis of PVL",
+     "quote": "The histological picture is generally non-specific with a range of findings, such as hyperkeratosis, verrucous hyperplasia and dysplasia being the most common findings."
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "Diagnosis of PVL",
+     "quote": "a leukoplakia with a verrucous surface involving more than two different oral sites, lesions which have spread"
+    }
+   ],
+   "see": [
+    "OPM-9",
+    "OPM-4"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "pvl",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-9",
+   "status": "verified",
+   "risk": "high",
+   "claim": "PVL carries the highest transformation risk of the leukoplakias: a systematic review estimated a yearly rate of 9.3% and an overall rate of 49.5% (against 7.9% for all OPMDs), and another meta-analysis found 44.5% (211 of 474) transformed. PVL can become squamous cell carcinoma or verrucous carcinoma; cancers in PVL arise most often on the gingiva (unlike ordinary leukoplakia, where the lateral tongue is the highest-risk site), and clinically normal mucosa is also at increased risk (field cancerization). Long-term follow-up is required.",
+   "conditions": "The AHNS 2025 review gives 9.5% yearly and 49.5% lifetime for PVL: yearly figures differ slightly by source (name the review if a stem uses one). PVL-derived carcinomas have better outcomes than conventional OSCC per the BDJ review.",
+   "stem_names": [
+    "BDJ 2024 PVL review",
+    "AHNS"
+   ],
+   "cites": [
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "PVL and malignancy",
+     "quote": "Another systematic review reinforces the high rate of MT with an estimated yearly MT rate of 9.3% and an overall MT of 49.5%."
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "PVL and malignancy",
+     "quote": "among 474 individuals with PVL, 211 (44.5%) underwent MT"
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "PVL and malignancy",
+     "quote": "PVL can transform into either an oral squamous cell carcinoma (OSCC) or an oral verrucous carcinoma (OVC)."
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "PVL and malignancy",
+     "quote": "In terms of site, the gingivae are the most common site where OSCC develops in pre-existing PVL, followed by the buccal mucosa and thereafter, lateral border of tongue."
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "PVL and malignancy",
+     "quote": "indicates that there is an additional increased risk of developing a malignancy in clinically normal oral mucosal tissue"
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "Key points",
+     "quote": "Long-term follow-up is required for patients with PVL."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Introduction",
+     "quote": "PVL is the condition which confers the greatest yearly (9.5%) and lifetime (49.5%) risk of MT"
+    }
+   ],
+   "see": [
+    "OPM-8",
+    "OCA-15",
+    "OBR-6"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "pvl",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-10",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Erythroplakia is the red counterpart of leukoplakia, defined by the WHO Collaborating Centre as a predominantly fiery red patch that cannot be characterized clinically or pathologically as any other definable disease. It is rare (much less common than leukoplakia). The differential includes erythroleukoplakia, oral lichen planus and other red disorders such as candidiasis, lupus and fixed drug eruptions.",
+   "conditions": "Lorenzo-Pouso 2022 (J Oral Pathol Med) and NCI PDQ.",
+   "cites": [
+    {
+     "src": "jopm-erythro-2022",
+     "loc": "Introduction",
+     "quote": "OE represents the red counterpart of oral leukoplakia (OL), and it is defined as “a predominantly fiery red patch that cannot be characterized clinically or pathologically as any other definable disease.”"
+    },
+    {
+     "src": "jopm-erythro-2022",
+     "loc": "Introduction",
+     "quote": "it is very important to perform a good differential diagnosis of this pathology with other OPMD like erythroleukoplakia and oral lichen planus, and other “red disorders” of the oral mucosa, such as candidiasis, lupus, and fixed drug eruptions"
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "General Information, Histopathology",
+     "quote": "Although erythroplakia is not as common as leukoplakia, it is much more likely to be associated with dysplasia or carcinoma."
+    }
+   ],
+   "see": [
+    "OPM-11"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "erythroplakia",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-11",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Erythroplakia is classically the OPMD with the highest malignant potential. In the 2022 meta-analysis by Lorenzo-Pouso et al. (10 studies, 441 patients), 42.8% of erythroplakias were already squamous cell carcinoma at the first biopsy; the overall malignant development rate was 19.9% in the meta-analysis (mean 12.7% across studies, mean follow-up 6.66 years). The buccal mucosa was the most frequent location but the floor of mouth the most common site of malignant development, and every lesion that became malignant had shown epithelial dysplasia on the first biopsy. The AHNS review gives a roughly 33% lifetime risk. Any erythroplakia is biopsied.",
+   "conditions": "Rates vary by study (the abstract itself gives 12.7% as the mean and 19.9% as the meta-analytic rate): name the study. 'Any erythroplakia is biopsied' is our summary of the ADA/NIDCR advice (OBR-1) and the risk; NICE NG12 (BX-11) refers red or red-and-white patches.",
+   "stem_names": [
+    "Lorenzo-Pouso",
+    "AHNS"
+   ],
+   "data": {
+    "already_scc_at_first_biopsy_percent": 42.8,
+    "md_rate_meta_percent": 19.9,
+    "md_rate_mean_percent": 12.7,
+    "studies": 10,
+    "patients": 441
+   },
+   "cites": [
+    {
+     "src": "jopm-erythro-2022",
+     "loc": "Abstract, Results",
+     "quote": "Ten observational studies with 441 patients met the inclusion criteria, whose mean malignant development rate was 12.7% and with a mean follow-up period of patients of 6.66 years. In the initial biopsy, 42.8% of oral erythroplakia were already squamous cell carcinoma."
+    },
+    {
+     "src": "jopm-erythro-2022",
+     "loc": "Abstract, Results",
+     "quote": "The buccal mucosa was the most frequent location of oral erythroplakia, but the floor of the mouth was the most common site of malignant development. All patients who underwent malignant development showed epithelial dysplasia on the initial diagnostic biopsy."
+    },
+    {
+     "src": "jopm-erythro-2022",
+     "loc": "Abstract, Conclusion",
+     "quote": "Overall malignant development rate of OE in the meta‐analysis was 19.9%."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Introduction",
+     "quote": "A clinical diagnosis of erythroplakia, which is often associated with the presence of high‐grade dysplasia, confers a roughly 33% risk of lifetime MT rate"
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Signs and Symptoms",
+     "quote": "Although less common than leukoplakia, erythroplakia and lesions with erythroplakic components have a much greater potential for becoming cancerous."
+    }
+   ],
+   "see": [
+    "OPM-10",
+    "OBR-1",
+    "BX-11"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "erythroplakia",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Mixed red-and-white lesions: the red areas of non-homogeneous (speckled) leukoplakia, especially erythroleukoplakia, can correspond to severe dysplasia, which is why these lesions transform more often. Candida can colonize them: NIDCR's example of an erythroleukoplakia with mild dysplasia and Candida notes that a 2-3 week course of antifungal treatment may turn it into a homogeneous leukoplakia, after which the lesion is reassessed rather than dismissed.",
+   "conditions": "'Reassessed rather than dismissed' is our reading of NIDCR's 'follow-up to make sure a definitive diagnosis is obtained' (OBR-8). Chronic hyperplastic candidosis itself is not an OPMD (OPM-1).",
+   "cites": [
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Discussion",
+     "quote": "non‐homogeneous leukoplakia, especially erythroleukoplakia, harbor red areas that in some cases could correspond to severe dysplasia"
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "Oral lesions suspicious for oral cancer",
+     "quote": "Erythroleukoplakia in left commissure and buccal mucosa. Biopsy showed mild epithelial dysplasia and presence of candida infection. A 2-3 week course of anti-fungal treatment may turn this type of lesion into a homogeneous leukoplakia."
+    }
+   ],
+   "see": [
+    "OPM-4",
+    "OPM-6",
+    "OBR-8",
+    "MYC-3"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "erythroleukoplakia",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Oral submucous fibrosis (OSF/OSMF) is a chronic, insidious OPMD caused by areca nut chewing (betel quid, pan masala, gutkha); areca nut is a Group I human carcinogen. It starts with inflammation, then loss of blood vessels and visible fibrosis, with blanching of the mucosa in a marble-like pattern; late disease shows dense fibrosis into the muscles and fibrous bands in the buccal mucosa, lip or palate, giving progressive restriction of mouth opening (trismus), with burning sensation. Reported malignant transformation is 4.2%. Stopping areca nut chewing is the best prevention.",
+   "conditions": "BMC Oral Health 2023 drug-treatment review and JOMFP 2017 editorial. The transformation figure is one cited rate: name the review if a stem uses it.",
+   "stem_names": [
+    "BMC Oral Health 2023"
+   ],
+   "cites": [
+    {
+     "src": "bmcoh-osmf-2023",
+     "loc": "Introduction",
+     "quote": "It is a potentially malignant disorder of the oral mucosa with a malignant transformation rate of 4.2% [ 1 ]. The initial manifestation of OSF is inflammation, followed by loss of blood vessels and fibrosis visible, and blanching of the oral mucosa with a marble-like appearance"
+    },
+    {
+     "src": "bmcoh-osmf-2023",
+     "loc": "Introduction",
+     "quote": "fibrous bands in the buccal mucosa, lip, or palate leading to progressive restriction of maximum mouth opening (MMO)"
+    },
+    {
+     "src": "bmcoh-osmf-2023",
+     "loc": "Methods",
+     "quote": "The main outcomes were the improvement of maximum mouth opening, burning sensation, cheek flexibility, and tongue protrusion."
+    },
+    {
+     "src": "jomfp-osmf-2017",
+     "loc": "Editorial",
+     "quote": "Areca nut being the most important constituent of these products has been identified as an independent group I human carcinogen"
+    },
+    {
+     "src": "bmcoh-osmf-2023",
+     "loc": "Discussion",
+     "quote": "abstaining from betel nut chewing is the best strategy to prevent OSF"
+    }
+   ],
+   "see": [
+    "OPM-1",
+    "OCA-2"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "osmf",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Actinic cheilitis is the most important potentially malignant lesion of the lip, caused by long-term sun (UV) exposure. It mainly affects the lower lip (97% in one systematic review) of fair-skinned men over 40-50, often outdoor workers. Clinically: dryness, atrophy, scaling, erythema, ulceration and a poorly demarcated (indistinct) vermilion border. In a Brazilian biopsy series, 60.5% showed some epithelial dysplasia, and lesions called actinic cheilitis clinically were sometimes already carcinoma, so biopsy is advised.",
+   "conditions": "Lower-lip share (97.03%) from the Cancers 2021 systematic review (36 studies, 699 patients); dysplasia share from one Brazilian service (J Clin Exp Dent 2019).",
+   "cites": [
+    {
+     "src": "jced-ac-2019",
+     "loc": "Introduction",
+     "quote": "The most important LPML is actinic cheilitis (AC), characterized by variable degrees of alterations in the epithelial lining of the lips, caused mainly by long-term and chronic exposition to sunlight"
+    },
+    {
+     "src": "cancers-ac-2021",
+     "loc": "Introduction",
+     "quote": "It primarily affects the lower lip of male individuals over the age of 50, and its clinical features include dryness, atrophy, scaling, erythema, ulceration, and a poorly demarcated border"
+    },
+    {
+     "src": "cancers-ac-2021",
+     "loc": "Results",
+     "quote": "with the lower lip being the most predominant site in 556 cases (97.03%)"
+    },
+    {
+     "src": "jced-ac-2019",
+     "loc": "Abstract",
+     "quote": "Furthermore, 18 articles were selected from the literature, showing that the lower lip was predominantly affected and that most individuals were males, fair-skinned, and older than 40 years."
+    },
+    {
+     "src": "jced-ac-2019",
+     "loc": "Abstract",
+     "quote": "124 cases (3.91%) were included, 75 (60.5%) had some degree of epithelial dysplasia and 31 (25.0%) were LSCC."
+    },
+    {
+     "src": "jced-ac-2019",
+     "loc": "Abstract",
+     "quote": "Since most of the cases diagnosed clinically as AC presented some degree of epithelial dysplasia, it is important to emphasize the value of biopsy and the histological evaluation of this lesion."
+    }
+   ],
+   "see": [
+    "OPM-15",
+    "OCA-11"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "actinic-cheilitis",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-15",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Actinic cheilitis transforms to squamous cell carcinoma in a reported 10% to 30%, and about 95% of lip SCCs arise on pre-existing actinic cheilitis. There is no consensus on management; in a 2021 systematic review laser ablation and vermilionectomy (the most commonly used surgery) gave the best outcomes with few recurrences, while photodynamic therapy relapsed more often.",
+   "conditions": "Cancers 2021 systematic review (36 studies, 699 patients); the transformation range is cited from earlier literature.",
+   "cites": [
+    {
+     "src": "cancers-ac-2021",
+     "loc": "Introduction",
+     "quote": "The rate of malignant transformation of AC into SCC varies between 10 and 30%, while it is reported that 95% of SCCs on the lip occur on the ground of preexisting ACs"
+    },
+    {
+     "src": "cancers-ac-2021",
+     "loc": "Introduction",
+     "quote": "to date, no consensus on the proper management of AC exists. Surgical removal techniques exist, with vermilionectomy being the most commonly employed"
+    },
+    {
+     "src": "cancers-ac-2021",
+     "loc": "Abstract",
+     "quote": "Laser ablation and vermilionectomy provided the best clinical and aesthetic outcomes with few recurrences, while photodynamic therapy was linked to more relapses."
+    }
+   ],
+   "see": [
+    "OPM-14",
+    "OCA-11"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "actinic-cheilitis",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-16",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Oral epithelial dysplasia, WHO three-tier grading (as defined in the WHO 1978 report): mild dysplasia shows slight nuclear abnormalities most marked in the basal third of the epithelium, with maturation and stratification above; moderate dysplasia has changes most marked in the basal two-thirds, with maturation still evident in the upper layers; severe dysplasia has marked nuclear abnormalities and loss of maturation in more than two-thirds of the epithelium, with abnormal mitoses possibly in the upper layers. Carcinoma in situ is the noninvasive end of the spectrum (the WHO three-tier system places it with severe dysplasia).",
+   "conditions": "Grading definitions from the JOMFP 2015 review quoting the WHO; 'severe (including carcinoma in situ)' from the AHNS 2025 review. Carcinoma in situ as a general term: NEO-4.",
+   "cites": [
+    {
+     "src": "jomfp-oed-grading-2015",
+     "loc": "World Health Organization grading system",
+     "quote": "Slight nuclear abnormalities, most marked in the basal third of the epithelial thickness and minimal in the upper layers, where the cells show maturation and stratification."
+    },
+    {
+     "src": "jomfp-oed-grading-2015",
+     "loc": "World Health Organization grading system",
+     "quote": "changes most marked in the basal two-third of the epithelium, nuclear abnormalities may persist up to the surface, but cell maturation and stratification are evident in the upper layers"
+    },
+    {
+     "src": "jomfp-oed-grading-2015",
+     "loc": "World Health Organization grading system",
+     "quote": "Marked nuclear abnormalities and loss of maturation involve more than two-third of the epithelium with some stratification of the most superficial layers. Mitoses some of which are abnormal may be present in the upper layers."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Introduction",
+     "quote": "The WHO supports a three‐tiered classification of dysplasia including mild, moderate, and severe (including carcinoma in situ)"
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Cellular Classification",
+     "quote": "Specimens removed from the lesions may show the carcinomas to be noninvasive, in which case the term carcinoma in situ is applied."
+    }
+   ],
+   "see": [
+    "OPM-17",
+    "OPM-18",
+    "NEO-4"
+   ],
+   "units": [
+    "opath",
+    "gpath"
+   ],
+   "topic": "epithelial-dysplasia",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-17",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Histologic features of epithelial dysplasia in the WHO list include loss of polarity of basal cells, more than one layer of basaloid cells, increased nuclear-cytoplasmic ratio, drop-shaped rete pegs, irregular epithelial stratification, increased and abnormal mitoses, mitoses in the superficial half, cellular pleomorphism, nuclear hyperchromatism, enlarged nucleoli, reduced cellular cohesion and keratinization of single cells or groups in the prickle cell layer.",
+   "conditions": "The 1978 WHO list of 12 features as quoted in the JOMFP 2015 review; later WHO editions regroup them into architectural and cytologic features (not quoted here).",
+   "cites": [
+    {
+     "src": "jomfp-oed-grading-2015",
+     "loc": "World Health Organization grading system",
+     "quote": "In its report in 1978, WHO listed out 12 histologic characteristics that characterized the epithelial dysplasia:"
+    },
+    {
+     "src": "jomfp-oed-grading-2015",
+     "loc": "World Health Organization grading system",
+     "quote": "Loss of polarity of basal cells"
+    },
+    {
+     "src": "jomfp-oed-grading-2015",
+     "loc": "World Health Organization grading system",
+     "quote": "Drop shaped rete-pegs"
+    },
+    {
+     "src": "jomfp-oed-grading-2015",
+     "loc": "World Health Organization grading system",
+     "quote": "Presence of mitotic figures in the superficial half of epithelium"
+    },
+    {
+     "src": "jomfp-oed-grading-2015",
+     "loc": "World Health Organization grading system",
+     "quote": "Keratinization of single cells or cell groups in the prickle cell layer."
+    }
+   ],
+   "see": [
+    "OPM-16"
+   ],
+   "units": [
+    "opath",
+    "gpath"
+   ],
+   "topic": "epithelial-dysplasia",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A binary system (low-grade versus high-grade dysplasia) has been proposed as an alternative to the WHO mild/moderate/severe grades, mainly because the three-tier system has poor inter-observer agreement, especially for 'moderate'. Evidence is mixed: a 2026 systematic review found larger, more recent cohorts showed the WHO system with comparable or better reproducibility and prediction, and favored using both systems together rather than replacing the WHO grades. The three-grade system remains the most used.",
+   "conditions": "BMC Oral Health 2026 systematic review (16 studies) and AHNS 2025. Don't key 'the binary system is now the WHO standard'.",
+   "cites": [
+    {
+     "src": "bmcoh-oed-binary-2026",
+     "loc": "Introduction",
+     "quote": "proposed a simplified binary grading system (low-grade vs. high-grade dysplasia)"
+    },
+    {
+     "src": "bmcoh-oed-binary-2026",
+     "loc": "Abstract, Background",
+     "quote": "The conventional three-tier World Health Organization (WHO) grading system is limited by significant inter-observer variability, particularly in the moderate category, prompting proposals for an alternative binary grading system."
+    },
+    {
+     "src": "bmcoh-oed-binary-2026",
+     "loc": "Abstract, Conclusion",
+     "quote": "Rather than supporting replacement of the WHO classification, these findings favor a combined-systems approach"
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Introduction",
+     "quote": "While the three‐grade system remains the most used, a binary grading system (low‐risk and high‐risk) has also been proposed."
+    }
+   ],
+   "see": [
+    "OPM-16",
+    "OPM-19"
+   ],
+   "units": [
+    "opath",
+    "gpath"
+   ],
+   "topic": "epithelial-dysplasia",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Epithelial dysplasia is the strongest single predictor of malignant transformation of an OPMD. A 2015 meta-analysis gave a pooled transformation rate of 10.5% across all grades; Mehanna et al. reported 10.3% for mild and moderate and 24.1% for severe dysplasia, and the consensus is that severe dysplasia carries a double-digit rate (mean time to transformation of dysplastic leukoplakia about 3.3-3.8 years). Dysplasia almost triples the transformation of leukoplakia (RR 2.75), and in erythroplakia its presence at the first biopsy is the worst prognostic factor.",
+   "conditions": "'Strongest' is the classic teaching and our summary of these sources (none ranks every factor head to head); dysplasia is also on the WHO-OPMD consensus as a risk marker. Figures are from the studies named: name them in a stem.",
+   "stem_names": [
+    "Mehanna",
+    "Pimenta-Barros"
+   ],
+   "data": {
+    "pooled_mt_all_grades_percent": 10.5,
+    "mehanna_mild_moderate_percent": 10.3,
+    "mehanna_severe_percent": 24.1
+   },
+   "cites": [
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Introduction",
+     "quote": "A recent meta‐analysis of studies on oral epithelial dysplasia (OED) from 2015 reports a pooled MT rate of 10.5% when all degrees of dysplasia are grouped together"
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Introduction",
+     "quote": "Mehanna et al. [ 31 ] report a 10.3% MT rate for mild and moderate dysplasia and 24.1% MT rate for severe dysplasia."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Introduction",
+     "quote": "the consensus is that severe dysplasia confers double digit MT rate"
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Introduction",
+     "quote": "report mean time to MT of dysplastic OL of 3.8 and 3.3 years respectively"
+    },
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Discussion",
+     "quote": "The presence of epithelial dysplasia significantly increases the malignant transformation, which almost triples (RR = 2.75, 95% CI = 2.26–3.35; p  < 0.001)."
+    },
+    {
+     "src": "jopm-erythro-2022",
+     "loc": "Abstract, Conclusion",
+     "quote": "The presence of epithelial dysplasia in the initial biopsy remains the worst prognostic factor."
+    }
+   ],
+   "see": [
+    "OPM-6",
+    "OPM-11",
+    "OPM-16"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "epithelial-dysplasia",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OPM-20",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Treating leukoplakia: first stop the cause (tobacco, alcohol, betel quid and others). Options are observation, scalpel or laser excision, laser ablation and chemoprevention, chosen by size and features (a small well-defined lesion can be excised). Excision margins of 2-5 mm in depth and width are considered appropriate. Excision does not abolish risk: in a 2023 pooled analysis leukoplakia recurred in 29.5% after scalpel and 32.2% after laser excision, and transformation was 8.9% after scalpel excision, 6% after laser and 10.2% with observation, without significant difference. A 2016 Cochrane review found no chemopreventive agent with durable efficacy without side effects. So close follow-up is needed whatever the treatment.",
+   "conditions": "AHNS 2025 review. Laser ablation is controversial because margins can't be assessed.",
+   "stem_names": [
+    "AHNS"
+   ],
+   "data": {
+    "recurrence_scalpel_percent": 29.5,
+    "recurrence_laser_percent": 32.2,
+    "mt_scalpel_percent": 8.9,
+    "mt_laser_percent": 6,
+    "mt_observation_percent": 10.2
+   },
+   "cites": [
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Definitive Treatment",
+     "quote": "Treatment options for OL include observation, surgical or laser excision, laser ablation, and chemoprevention. Often, treatment depends upon the size and characteristics of the lesion."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Definitive Treatment",
+     "quote": "Appropriate surgical margins for excision of OL are in the range of 2–5 mm in depth and width"
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Definitive Treatment",
+     "quote": "showed a 29.5% recurrence after scalpel excision and a 32.2% recurrence after laser excision. For patients with OL, the pooled rate of MT was 8.9% for scalpel excision, 6% for laser, and 10.2% for clinical observation, without statistically significant difference"
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Definitive Treatment",
+     "quote": "Laser ablation is controversial as compared to laser excision, as thoroughness of removal and margin status cannot be adequately assessed."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Chemoprevention and Field Cancerization",
+     "quote": "The conclusion was that no single agent demonstrated durable efficacy without side effect."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Definitive Treatment",
+     "quote": "This demonstrates the need for close follow‐up regardless of treatment provided"
+    }
+   ],
+   "see": [
+    "OPM-7",
+    "OBR-5"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "leukoplakia-management",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Squamous cell carcinoma is the most common malignancy of the oral cavity and oropharynx, accounting for about 90% of head and neck cancers (excluding non-melanoma skin cancer). The overwhelming majority of oral cavity cancers are SCCs; non-squamous tumors are mainly of salivary gland origin. Oral SCC can arise de novo or from a dysplastic lesion seen clinically as leukoplakia, erythroplakia or both.",
+   "conditions": "ADA Oral Health Topic and the UK national guideline (Kerawala 2016). Incidence and survival figures: OEP-14, OEP-15.",
+   "cites": [
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Incidence and Mortality",
+     "quote": "Squamous cell carcinoma (SCC) is the most common malignancy in the oral cavity and pharynx, accounting for 90% of cancers of the head and neck, after excluding non-melanoma skin cancers."
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Introduction",
+     "quote": "The overwhelming majority of oral cavity cancers are squamous cell carcinomas (SCCs). Non-squamous cell tumours are predominantly of salivary gland origin"
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Pathology",
+     "quote": "Carcinoma of the oral cavity may develop de novo or from a pre-malignant dysplastic lesion that appears clinically as leukoplakia, erythroplakia or a combination of the two."
+    }
+   ],
+   "see": [
+    "OCA-2",
+    "OEP-14",
+    "NEO-5"
+   ],
+   "units": [
+    "opath",
+    "gpath"
+   ],
+   "topic": "oscc",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Major risk factors for oral cavity and oropharyngeal SCC are tobacco in any form (cigarettes, cigars, pipes, smokeless), alcohol, and above all both together: the combined risk is greater than multiplicative, about 5- to 14-fold for heavy smokers who drink heavily compared with people who never smoked or drank. Chewing betel quid, with or without tobacco, raises the risk; of its components (betel leaf, areca nut, lime) only the areca nut is considered carcinogenic. Smoking risk is dose dependent and falls after quitting, approaching that of nonsmokers after 10 or more years; about 37% of oral cavity and pharyngeal cancers have been attributed to alcohol. Lip cancer is linked to sun exposure.",
+   "conditions": "NCI PDQ prevention summary and ADA Oral Health Topic. HPV is a risk factor mainly for oropharyngeal, not oral cavity, cancer (OCA-12).",
+   "data": {
+    "combined_heavy_smoke_drink_RR_range": [
+     5,
+     14
+    ],
+    "alcohol_attributable_percent": 37
+   },
+   "cites": [
+    {
+     "src": "nci-pdq-oral-prevention",
+     "loc": "Risk factors",
+     "quote": "People who use tobacco in any of the commonly available forms (cigarettes, cigars, pipes, and smokeless tobacco) or have a high alcohol intake are at elevated risk of oral cavity, oropharyngeal, hypopharyngeal, and laryngeal cancers; they are at particularly high risk if they use both tobacco and alcohol."
+    },
+    {
+     "src": "nci-pdq-oral-prevention",
+     "loc": "Alcohol and tobacco combined",
+     "quote": "When both risk factors are present, the risk of cancer is greater than a simple multiplicative effect of the two individual risks."
+    },
+    {
+     "src": "nci-pdq-oral-prevention",
+     "loc": "Alcohol and tobacco combined",
+     "quote": "with risks for persons who both smoke and drink heavily approximately 5- to 14-fold that of persons who both never smoke and never drink"
+    },
+    {
+     "src": "nci-pdq-oral-prevention",
+     "loc": "Betel quid",
+     "quote": "Of the three primary components of betel quid (betel leaf, areca nut, and lime), the areca nut is the only one considered to be carcinogenic when chewed."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Risk Factors",
+     "quote": "For patients who quit smoking, the risk for OC-SCC and OP-SCC declines over time and may approach that of nonsmokers after 10 or more years of cessation."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Risk Factors",
+     "quote": "A 2016 study reported that nearly 37 percent of oral cavity and pharyngeal cancer cases are attributable to alcohol consumption"
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "Risk factors",
+     "quote": "Cancer of the lip can be caused by sun exposure."
+    }
+   ],
+   "see": [
+    "OCA-1",
+    "OCA-12",
+    "OPM-13",
+    "TOB-1",
+    "NEO-13"
+   ],
+   "units": [
+    "opath",
+    "pubh",
+    "medcx"
+   ],
+   "topic": "oscc-risk",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Oral cavity vs oropharynx: the oral cavity runs from the vermilion of the lips to the junction of the hard and soft palate above and the circumvallate papillae below. It includes the lips, buccal and labial mucosa, anterior two-thirds of the tongue, floor of mouth, gingiva and alveolar ridges, retromolar trigone and hard palate. The oropharynx includes the soft palate, palatine tonsils, base of tongue (posterior third), valleculae and posterior pharyngeal wall. The distinction matters because HPV-related cancer is mainly oropharyngeal.",
+   "conditions": "NCI PDQ and ADA Oral Health Topic (anatomic table).",
+   "cites": [
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "General Information, Anatomy",
+     "quote": "The oral cavity extends from the skin-vermilion junctions of the anterior lips to the junction of the hard and soft palates above and to the line of circumvallate papillae below"
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Key Points",
+     "quote": "Although they border each other, the oral cavity (OC) and oropharynx (OP) are separate, non-overlapping anatomic regions."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Table",
+     "quote": "Posterior one-third of the tongue (i.e., base of the tongue)"
+    }
+   ],
+   "see": [
+    "OCA-4",
+    "OCA-12"
+   ],
+   "units": [
+    "opath",
+    "anat"
+   ],
+   "topic": "oscc-sites",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Sites of oral cavity cancer in decreasing order of frequency (UK national guideline): anterior two-thirds of the tongue, floor of mouth, buccal mucosa, retromolar trigone, hard palate and gingivae. In the US the tongue is the most common subsite (41.7% of oral cavity SCC in a 2022 study), and oral tongue SCC incidence has been rising, including in women. Floor-of-mouth cancer has a poor 5-year survival (52.1%).",
+   "conditions": "Order from the UK guideline; US subsite share from the ADA page; floor-of-mouth survival from NCI PDQ prevention (5-year survival by site, compared with 73.8% for oropharynx and tonsil). Classic teaching 'lateral/ventral tongue and floor of mouth are the high-risk sites' agrees.",
+   "cites": [
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Introduction",
+     "quote": "In order of decreasing frequency, malignant tumours of the oral cavity affect the anterior two-thirds of the tongue, floor of mouth, buccal mucosa, retromolar trigone, hard palate and gingivae."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Incidence and Mortality",
+     "quote": "the most common subsite of OC-SCC in the U.S. is the tongue (41.7%), and the overall incidence of oral tongue SCC has steadily increased among American men and women of all ages"
+    },
+    {
+     "src": "nci-pdq-oral-prevention",
+     "loc": "Incidence and Mortality",
+     "quote": "the 5-year survival rate varies greatly by cancer site, with 52.1% survival among patients with cancer on the floor of the mouth and 73.8% survival among patients with cancer in the oropharynx and tonsil"
+    }
+   ],
+   "see": [
+    "OCA-3",
+    "OPM-6",
+    "LYM-4"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "oscc-sites",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "How oral SCC looks: more than 95% present as an ulcer or a mass, and a non-healing ulcer is the most common presentation; early lesions can be subtle flat discolored areas (leukoplakia or erythroplakia). Induration, ulceration and bleeding in a white lesion are high-risk signs. Advanced tumors invade neighboring structures, causing tooth mobility, trismus, sensory change (numbness), referred ear pain (otalgia) and neck masses; patients may also report a lump or thickening, difficulty chewing or swallowing, or dentures that no longer fit.",
+   "conditions": "UK guideline, AHNS 2025 (induration etc. as high-risk features) and NIDCR. 'Fixation' to deeper tissues is classic teaching not quoted in these sources.",
+   "cites": [
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Clinical presentation",
+     "quote": "The majority of SCCs (>95 per cent) of the oral cavity are presented as ulcers or masses. Early lesions can be subtle and appear as flat, discoloured areas (leukoplakia or erythroplakia)."
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Clinical presentation",
+     "quote": "A non-healing ulcer is the most common presentation. Advanced tumours can present with invasion of neighbouring structures causing tooth mobility, trismus, sensory change, referred otalgia and neck masses."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Biopsy",
+     "quote": "multifocal nature, ulceration, induration and bleeding"
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "Warning signs",
+     "quote": "swelling of the jaw—in patients with dentures, swelling may produce a complaint that dentures have become ill-fitting or uncomfortable"
+    }
+   ],
+   "see": [
+    "OCA-4",
+    "OBR-1"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "oscc-presentation",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-6",
+   "status": "partial",
+   "risk": "medium",
+   "claim": "Oral cancer spreads first to the cervical lymph nodes. The first-station nodes are the buccinator, jugulodigastric, submandibular and submental nodes; sites near the midline often drain to both sides; second-station nodes include the parotid, jugular and upper and lower posterior cervical nodes. In the exam, the regional node areas are palpated on both sides and any enlarged node is assessed for mobility and consistency. A persistent unexplained neck lump calls for referral.",
+   "conditions": "Partial: the classic board descriptors of a metastatic node (firm or hard, fixed, painless) and of a reactive node (tender, mobile) are not stated in the sources read here; NIDCR says only that mobility and consistency are assessed. Don't key 'firm, fixed, painless' on this record. Referral for a neck lump: NICE NG12 (BX-11). Tongue drainage: LYM-4, LYM-5.",
+   "cites": [
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "General Information, Histopathology",
+     "quote": "The main routes of lymph node drainage are into the first station nodes (i.e., buccinator, jugulodigastric, submandibular, and submental). Sites close to the midline often drain bilaterally. Second station nodes include the parotid, jugular, and the upper and lower posterior cervical nodes."
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "Exam review, Extraoral examination",
+     "quote": "The regional lymph node areas are bilaterally palpated to detect any enlarged nodes, and if detected, their mobility and consistency."
+    }
+   ],
+   "see": [
+    "LYM-4",
+    "LYM-5",
+    "BX-11",
+    "OCA-7"
+   ],
+   "units": [
+    "opath",
+    "anat",
+    "oms"
+   ],
+   "topic": "oscc-nodes",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Depth matters more than grade in oral SCC. A tumor depth of more than 5 mm or a positive margin significantly raises the risk of local recurrence, and the risk of occult nodal metastasis rises with depth of invasion (DOI); in oral tongue SCC a thickness over 4 mm is considered a more than 20% risk of cervical node involvement. DOI was therefore added to the T category in the AJCC 8th edition. Extranodal (extracapsular) extension in a node is a significant adverse factor and was added to the AJCC 8th edition N category. Grade (well, moderately, poorly differentiated, Broder G1-G4) has limited prognostic value, while vascular and perineural invasion and a non-cohesive invasive front predict worse outcomes.",
+   "conditions": "NCI PDQ (05/2025) and UK guideline (2016). DOI is depth of invasion, not tumor thickness (the AJCC note); the UK guideline's 4 mm figure is for thickness.",
+   "data": {
+    "doi_local_recurrence_threshold_mm": 5,
+    "tongue_thickness_nodal_threshold_mm": 4,
+    "tongue_thickness_nodal_risk_percent": 20
+   },
+   "cites": [
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Prognostic Factors",
+     "quote": "A positive surgical margin or a tumor depth of more than 5 mm significantly increases the risk of local recurrence."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Prognostic Factors",
+     "quote": "The risk of occult nodal metastases increases based on depth of invasion of the primary tumor. Depth of invasion holds prognostic significance and was included in tumor staging definitions in the American Joint Committee on Cancer (AJCC) 8th edition staging classification."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Prognostic Factors",
+     "quote": "Extranodal extension in a lymph node is a significant adverse prognostic factor and was incorporated into the 8th edition AJCC staging system."
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Pathology",
+     "quote": "Oral tongue SCC of greater than 4 mm tumour thickness is considered to represent a >20 per cent risk of cervical lymph node metastatic involvement."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Cellular Classification",
+     "quote": "No statistically significant correlation between degree of differentiation and the biological behavior of the cancer exists; however, vascular invasion is a negative prognostic factor."
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Pathology",
+     "quote": "those cancers that have a non-cohesive invasive front and/or peri-neurial invasion appear to be associated with an increased risk of loco-regional relapse"
+    }
+   ],
+   "see": [
+    "OCA-8",
+    "NEO-8",
+    "NEO-12"
+   ],
+   "units": [
+    "opath",
+    "gpath",
+    "oms"
+   ],
+   "topic": "oscc-staging",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "AJCC 8th edition T categories for lip and oral cavity cancer (clinical and pathological DOI used with size): Tis, carcinoma in situ; T1, 2 cm or less with DOI 5 mm or less; T2, 2 cm or less with DOI over 5 mm, or over 2 cm to 4 cm with DOI 10 mm or less; T3, over 2 cm to 4 cm with DOI over 10 mm, or over 4 cm with DOI 10 mm or less; T4a, over 4 cm with DOI over 10 mm or invading adjacent structures (through cortical bone of the mandible or maxilla, the maxillary sinus or facial skin); T4b, invading the masticator space, pterygoid plates or skull base or encasing the internal carotid. Superficial erosion of bone or a tooth socket by a gingival primary alone is not T4. M0/M1 is no/any distant metastasis; stage 0 is Tis N0 M0, stage I T1 N0 M0, stage II T2 N0 M0, and any M1 is stage IVC.",
+   "conditions": "NCI PDQ reprinting AJCC 8th ed (2017). The staging covers the lip mucosa, not the external (dry) lip. The older 7th-edition T (size only), as in the UK 2016 guideline, has no DOI: don't mix them. N categories with ENE: see the PDQ tables (pathological N shown there); not keyed here beyond OCA-7.",
+   "data": {
+    "T1": {
+     "size_cm_max": 2,
+     "doi_mm_max": 5
+    },
+    "T2": [
+     {
+      "size_cm_max": 2,
+      "doi_mm_gt": 5
+     },
+     {
+      "size_cm": [
+       2,
+       4
+      ],
+      "doi_mm_max": 10
+     }
+    ],
+    "T3": [
+     {
+      "size_cm": [
+       2,
+       4
+      ],
+      "doi_mm_gt": 10
+     },
+     {
+      "size_cm_gt": 4,
+      "doi_mm_max": 10
+     }
+    ]
+   },
+   "cites": [
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Table 1, Definition of Primary Tumor (T)",
+     "quote": "Clinical and pathological DOI are now used in conjunction with size to determine the T category."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Table 1",
+     "quote": "T1 Tumor ≤2 cm with DOI c ≤5 mm."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Table 1",
+     "quote": "T2 Tumor ≤2 cm with DOI c >5 mm or tumor >2 cm and ≤4 cm with DOI c ≤10 mm."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Table 1",
+     "quote": "T3 Tumor >2 cm and ≤4 cm with DOI c >10 mm or tumor >4 cm with DOI c ≤10 mm."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Table 1",
+     "quote": "Tumor >4 cm with DOI c >10 mm or tumor invades adjacent structures only (e.g., through cortical bone of the mandible or maxilla or involves the maxillary sinus or skin of the face)."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Table 1",
+     "quote": "Very advanced local disease. Tumor invades masticator space, pterygoid plates, or skull base and/or encases the internal carotid artery."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Table 1, note d",
+     "quote": "Superficial erosion of bone/tooth socket (alone) by a gingival primary is not sufficient to classify a tumor as T4."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Table 5",
+     "quote": "I T1, N0, M0"
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Stage tables",
+     "quote": "IVC Any T, Any N, M1"
+    }
+   ],
+   "see": [
+    "OCA-7",
+    "NEO-11",
+    "NEO-12"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "oscc-staging",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Treatment in broad terms: lip and oral cavity cancer is treated with surgery alone, radiation alone, or both, chosen by the site and extent of the tumor and the nodes. Early cancers (stage I-II) are highly curable by surgery or radiation, the choice depending on the expected function and appearance; most stage III-IV cancers need surgery combined with radiation. Surgery is the mainstay for the oral cavity, aiming at about 1 cm clinical clearance; a histologic margin under 5 mm is 'close' and leads to more surgery or radiation, and elective neck treatment is offered for oral cavity tumors. Before head and neck radiation the patient needs a dental evaluation and any extractions done in time (ORN-2, ORN-8).",
+   "conditions": "NCI PDQ and UK guideline (UK recommendations: 1 cm clearance, elective neck). Dental care before and after radiation is medcx's (ORN-*): cite those, not this record, for timing.",
+   "cites": [
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Treatment Option Overview",
+     "quote": "Some options for treatment of this cancer include:[ 1 - 5 ] Surgery alone. Radiation therapy alone. A combination of the surgery and radiation therapy."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Prognostic Factors",
+     "quote": "Early cancers (stage I and stage II) of the lip and oral cavity are highly curable by surgery or radiation therapy."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Prognostic Factors",
+     "quote": "Most patients with stage III or stage IV tumors are candidates for treatment by a combination of surgery and radiation therapy."
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Recommendations",
+     "quote": "Surgery remains the mainstay of management for oral cavity tumours. (R)"
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Surgery",
+     "quote": "The primary aim of surgery in oral cavity cancer is tumour resection with a clinical clearance of ideally 1 cm (vital structures permitting). ‘Close’ margins (defined as a histopathological margin of less than 5 mm) mean further surgery or adjuvant radiotherapy (RT)"
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Recommendations",
+     "quote": "Elective neck treatment should be offered for all oral cavity tumours. (R)"
+    }
+   ],
+   "see": [
+    "ORN-2",
+    "ORN-8",
+    "OCA-7"
+   ],
+   "units": [
+    "opath",
+    "oms",
+    "medcx"
+   ],
+   "topic": "oscc-treatment",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Lip cancer behaves like skin cancer and is treated separately from oral cavity cancer. About 90% arise on the lower lip, 7% on the upper lip and 3% at the commissure; squamous cell carcinoma is the most common type, then basal cell carcinoma. Factors include sun exposure, smoking and viruses. It usually appears as an exophytic, crusted lesion, often with actinic damage of the adjacent lip. Early lip cancer is treated equally well by surgery or radiation and is highly curable (cure rates of 90% to 100% for early lesions). Minor salivary gland tumors of the lip, unlike mucosal lip cancer, favor the upper lip.",
+   "conditions": "UK guideline and NCI PDQ. HPV is not known to cause lip cancer (CDC, OCA-12).",
+   "data": {
+    "lower_lip_percent": 90,
+    "upper_lip_percent": 7,
+    "commissure_percent": 3
+   },
+   "cites": [
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Pathology, Lip",
+     "quote": "Its clinical behaviour is similar to that of skin cancer."
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Pathology, Lip",
+     "quote": "The factors commonly cited as important in lip cancer are solar radiation, tobacco smoking and viruses. About 90 per cent of tumours arise in the lower lip with 7 per cent occurring in the upper lip and 3 per cent at the oral commissure."
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Pathology, Lip",
+     "quote": "Squamous cell carcinoma is the commonest histological tumour type in lip cancers, followed by basal cell carcinoma."
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Clinical presentation",
+     "quote": "The clinical presentation of cancer of the lip is usually that of an exophytic, crusted lesion with variable invasion into underlying muscle"
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Recommendations",
+     "quote": "Early stage lip cancer can be treated equally well by surgery or radiation therapy. (R)"
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Survival",
+     "quote": "Most patients present with early cancers of the lip, which are highly curable by surgery or by radiation therapy with cure rates of 90% to 100%."
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Pathology, Lip",
+     "quote": "with in converse to mucosal lip cancer the upper lip being more commonly involved than the lower"
+    }
+   ],
+   "see": [
+    "OPM-14",
+    "OPM-15",
+    "OCA-12"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "lip-cancer",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "HPV and head and neck cancer: oncogenic HPV, especially HPV-16, causes oropharyngeal cancer (base of tongue and tonsils), not oral cavity cancer as such. CDC estimates HPV causes 60%-70% of oropharyngeal cancers in the US; the ADA cites about 71% each year (over 11,000 cases), with over 90% of HPV-positive cases due to HPV-16. HPV is not known to cause cancers of the larynx, lip, nose or salivary glands. Oropharyngeal cancer is now the most common HPV-caused cancer in the US, and it is often found later than oral cancer, commonly presenting as a neck mass, sore throat or dysphagia.",
+   "conditions": "Percentages vary by source and year: name CDC or ADA. Viral biology: VRL-7, VRL-8.",
+   "stem_names": [
+    "CDC",
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "cdc-hpv-opc",
+     "loc": "What is HPV?",
+     "quote": "It usually takes years after being infected with HPV for cancers to develop in the oropharynx (back of the throat, including the base of the tongue and tonsils). This is called oropharyngeal cancer. HPV is thought to cause 60% to 70% of oropharyngeal cancers in the United States. HPV is not known to cause other head and neck cancers, including those in the larynx, lip, nose, or salivary glands."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Focus on HPV",
+     "quote": "Oncogenic oral HPV infection is a major risk factor for oropharyngeal cancer, rather than oral cancer, per se."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Focus on HPV",
+     "quote": "an estimated 71% of OP-SCC each year-or over 11,000 cases-are associated with HPV infection. 39, 40 The vast majority (over 90%) of HPV-positive OP-SCC are associated with HPV-16"
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Focus on HPV",
+     "quote": "Oropharyngeal cancer is now considered the most common cancer caused by HPV in the United States"
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Signs and Symptoms",
+     "quote": "OP-SCC tumors are thought to present at a more advanced stage than OC-SCC because of their ability to grow undetected (i.e., without overt symptoms) and their propensity for metastasis. 2 The most common chief complaints are presence of a neck mass (from metastatic disease), sore throat, and dysphagia."
+    }
+   ],
+   "see": [
+    "OCA-12",
+    "OCA-13",
+    "VRL-7",
+    "VRL-8",
+    "OCA-3"
+   ],
+   "units": [
+    "opath",
+    "micro",
+    "pubh"
+   ],
+   "topic": "hpv-oropharyngeal",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "HPV-positive oropharyngeal cancer is a distinct disease with a better prognosis than HPV-negative (tobacco-related) cancer; because of this, the AJCC 8th edition stages oropharyngeal cancer separately by HPV status, and biopsy includes p16 testing for HPV status. HPV-positive tumors arise mainly in the palatine and lingual tonsils, are more often poorly differentiated, nonkeratinizing and basaloid, and less often carry TP53 variants. HPV-negative oropharyngeal cancer has fallen with less smoking while HPV-positive has risen (SEER 1988-2004: -50% vs +225%). The classic patient is younger and a nonsmoker, but the median age of HPV-associated oropharyngeal SCC in the US has risen to about 58. HPV is found far less often in oral cavity cancers (12%) than in oropharyngeal ones (57%), and in the oral cavity it seems to improve prognosis less.",
+   "conditions": "NCI PDQ oropharyngeal treatment, ADA and UK guideline. 'Younger nonsmoker' is classic teaching; the UK guideline says HPV/p16 oral cavity cancers in non-smokers tend to occur in younger patients; ADA notes the rising age. Don't key a fixed age.",
+   "cites": [
+    {
+     "src": "nci-pdq-oropharyngeal",
+     "loc": "HPV infection",
+     "quote": "HPV-positive oropharyngeal cancers may represent a distinct disease entity that is caused by HPV infection and associated with an improved prognosis."
+    },
+    {
+     "src": "nci-pdq-oropharyngeal",
+     "loc": "HPV infection",
+     "quote": "Due to the prognostic impact of the HPV status in oropharyngeal cancer, the American Joint Committee on Cancer 8th edition staging separates oropharyngeal staging by HPV status."
+    },
+    {
+     "src": "nci-pdq-oropharyngeal",
+     "loc": "Diagnostic evaluation",
+     "quote": "Biopsy and p16 testing to assess for HPV status."
+    },
+    {
+     "src": "nci-pdq-oropharyngeal",
+     "loc": "Cellular classification",
+     "quote": "Compared with HPV-negative tumors, HPV-positive tumors are more frequently poorly differentiated and nonkeratinizing. They are strongly associated with basaloid morphology and less likely to have TP53 variants."
+    },
+    {
+     "src": "nci-pdq-oropharyngeal",
+     "loc": "HPV infection",
+     "quote": "the prevalence of HPV-negative oropharyngeal cancer declined by 50%, while HPV-positive oropharyngeal cancers increased by 225%"
+    },
+    {
+     "src": "nci-pdq-oropharyngeal",
+     "loc": "HPV infection",
+     "quote": "Oropharyngeal tumors are more likely to be HPV positive (57%) than oral cavity (12%) tumor sites and non-oropharyngeal (14%) sites. HPV-positive oropharyngeal cancers predominantly arise in the palatine or lingual tonsils."
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Pathology",
+     "quote": "The presence of human papilloma virus (HPV) that expresses the p16 oncoprotein in oral cavity carcinoma in non-smokers is of significant importance as the cancers tend to occur in younger patients. However, HPV-related disease does not appear as frequently in the oral cavity as it does in the oropharynx and appears not to proffer as much of an improvement in prognosis."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Focus on HPV",
+     "quote": "the median age of individuals diagnosed with HPV-associated OP-SCC in the U.S. has increased to about 58 years of age"
+    }
+   ],
+   "see": [
+    "OCA-11",
+    "OCA-13"
+   ],
+   "units": [
+    "opath",
+    "micro"
+   ],
+   "topic": "hpv-oropharyngeal",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-13",
+   "status": "verified",
+   "risk": "high",
+   "claim": "HPV vaccination and oral health: CDC recommends HPV vaccination at 11-12 years and for everyone through age 26 if not already vaccinated; some adults 27-45 may choose it after talking with their doctor. The vaccine protects against the HPV types that cause oropharyngeal cancer, so it may also prevent those cancers, but this has not yet been shown. The ADA (2018 policy) calls HPV vaccination safe and effective at decreasing oral and oropharyngeal HPV infection and urges dentists to support it; NIDCR asks dentists to talk to patients about the vaccine.",
+   "conditions": "CDC page updated 2024-09-17; ADA page 2026. Recommendations change: check CDC/ACIP before keying ages. Gardasil 9 is FDA-approved for ages 9 through 45 (ADA page).",
+   "stem_names": [
+    "CDC"
+   ],
+   "cites": [
+    {
+     "src": "cdc-hpv-opc",
+     "loc": "The HPV vaccine and oropharyngeal cancers",
+     "quote": "CDC recommends HPV vaccination for 11- to 12-year-olds. CDC also recommends HPV vaccination for everyone through age 26, if not vaccinated already."
+    },
+    {
+     "src": "cdc-hpv-opc",
+     "loc": "The HPV vaccine and oropharyngeal cancers",
+     "quote": "some adults age 27 through 45 who are not already vaccinated may decide to get the HPV vaccine after speaking with their doctor"
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Risk Factors",
+     "quote": "The vaccine protects against the types of HPV that can cause oropharyngeal cancers, so it may also prevent oropharyngeal cancers; however, studies have not been done to show this."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "ADA Policy on HPV Vaccination",
+     "quote": "HPV vaccination, as recommended by the CDC Advisory Committee on Immunization Practices, is a safe and effective intervention to decrease the burden of oral and oropharyngeal HPV infection"
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "What you can do",
+     "quote": "TALK to your patients about the HPV vaccine for themselves and their children (depending on their age)"
+    }
+   ],
+   "see": [
+    "OCA-11",
+    "VRL-7"
+   ],
+   "units": [
+    "opath",
+    "pubh",
+    "peds"
+   ],
+   "topic": "hpv-vaccine",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Verrucous carcinoma (Ackerman tumor, 1948) is a low-grade, locally aggressive variant of squamous cell carcinoma with a low tendency to metastasize. Clinically it is proliferative and warty with a cauliflower-like surface; histologically broad 'pushing' epithelial pegs extend into the connective tissue, usually with an intact basement membrane. Pure verrucous carcinoma does not metastasize unless it contains foci of conventional SCC (hybrid tumor), so surgery is the preferred treatment and neck dissection adds only morbidity; enlarged nodes in these cases were negative for metastasis. Misdiagnosis is common (23.3% wrong histopathologic diagnosis in one meta-analysis). It has a better prognosis than conventional SCC, and PVL can progress to it.",
+   "conditions": "Ann Maxillofac Surg 2023 systematic review (13 studies, 630 cases); 'better prognosis' from the UK guideline. The WHO 5th edition gives verrucous carcinoma its own section; the oral cavity is its most common head and neck site (abstract of the WHO 5th edition oral cavity update, not quoted). Its classic link to smokeless tobacco is not stated in these sources.",
+   "cites": [
+    {
+     "src": "ams-vc-2023",
+     "loc": "Introduction",
+     "quote": "Oral verrucous carcinoma (OVC) is a low-grade, locally aggressive variant of squamous cell carcinoma (SCC) with a low propensity to metastasise locally or distantly. It was also known as the Ackerman tumour after its discoverer in 1948."
+    },
+    {
+     "src": "ams-vc-2023",
+     "loc": "Introduction",
+     "quote": "Clinically, VC is proliferative and warty with a cauliflower-like appearance and histologically pushing epithelial pegs deep into connective tissue with an intact basement membrane."
+    },
+    {
+     "src": "ams-vc-2023",
+     "loc": "Abstract",
+     "quote": "Irrespective of size VC does not metastasise until there are no foci of SCC."
+    },
+    {
+     "src": "ams-vc-2023",
+     "loc": "Abstract",
+     "quote": "Despite being enlarged, the lymph node was negative for metastasis. So, in OVC cases neck dissection adds only unnecessary morbidity to patients."
+    },
+    {
+     "src": "ams-vc-2023",
+     "loc": "Abstract",
+     "quote": "23.3% of cases reported wrong histopathology diagnosis."
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Pathology",
+     "quote": "several histological subtypes exist with different prognoses such as verrucous (better prognosis) and basaloid (worse prognosis) carcinomas"
+    }
+   ],
+   "see": [
+    "OPM-9",
+    "OCA-1"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "verrucous-carcinoma",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-15",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The conventional oral cancer screening exam is visual and tactile. The ADA (2019 policy) supports routine visual and tactile examinations for all patients, and NIDCR's head and neck exam, based on the WHO standardized method, needs only light, a mouth mirror, two 2x2 gauze squares and gloves and takes about 5 minutes: extraoral inspection and bilateral node palpation, then lips, labial mucosa, buccal mucosa, gingiva, tongue (dorsum, lateral borders using gauze to pull it forward, ventral surface, palpation), floor of mouth (with bimanual palpation) and palate and oropharynx. Be especially vigilant with tobacco and heavy alcohol users. The CDT periodic (D0120) and comprehensive (D0150) evaluations include an oral cancer evaluation where indicated.",
+   "conditions": "ADA Oral Health Topic and NIDCR guide.",
+   "cites": [
+    {
+     "src": "ada-hn-cancer",
+     "loc": "ADA Policy on Early Detection",
+     "quote": "supports routine visual and tactile examinations for all patients"
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "The exam",
+     "quote": "This exam is abstracted from the standardized oral examination method recommended by the World Health Organization."
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "The exam",
+     "quote": "It requires adequate lighting, a dental mouth mirror, two 2 x 2 gauze squares, and gloves; it should take no longer than 5 minutes."
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "Exam review, Tongue",
+     "quote": "Grasping the tip of the tongue with a piece of gauze will assist full protrusion and will aid examination of the more posterior aspects of the tongue’s lateral borders."
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "Exam review, Palate",
+     "quote": "Bimanually palpate the ﬂoor of the mouth for any abnormalities."
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "What you can do",
+     "quote": "Clinicians should be particularly vigilant in checking those who use tobacco or excessive amounts of alcohol."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Disease Detection",
+     "quote": "ADA Current Dental Terminology (CDT) code D0120 for “periodic oral evaluation” (established patient) includes “an oral cancer evaluation … where indicated.”"
+    }
+   ],
+   "see": [
+    "OCA-16",
+    "OCA-17",
+    "OCA-6"
+   ],
+   "units": [
+    "opath",
+    "pubh",
+    "oms"
+   ],
+   "topic": "oral-cancer-screening",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Population screening evidence: NCI judges the evidence inadequate to show that screening lowers oral cancer mortality. The only randomized trial (Kerala, India; visual screening by trained health workers every 3 years, four rounds) found no significant reduction in oral cancer deaths overall (15.4 vs 17.1 per 100,000 person-years; RR 0.88, 95% CI 0.69-1.12), a reduction only in a subgroup of tobacco or alcohol users (RR 0.76), and serious methodological weaknesses. Harms of routine screening include overdiagnosis, false positives and biopsy misreadings. The USPSTF (2013) found the evidence insufficient for screening asymptomatic adults in primary care, explicitly not addressing dentists, who may examine the mouth during care.",
+   "conditions": "NCI PDQ screening (updated 04/2025) and the USPSTF statement as quoted on the ADA page. This is about mass screening; it doesn't weaken the dentist's routine exam (OCA-15). Screening biases: BIA-12.",
+   "stem_names": [
+    "NCI",
+    "USPSTF"
+   ],
+   "data": {
+    "kerala_RR": 0.88,
+    "kerala_ci95": [
+     0.69,
+     1.12
+    ],
+    "screen_rate_per100k_py": 15.4,
+    "control_rate_per100k_py": 17.1,
+    "tobacco_alcohol_subgroup_RR": 0.76
+   },
+   "cites": [
+    {
+     "src": "nci-pdq-oral-screening",
+     "loc": "Overview, Benefits",
+     "quote": "There is inadequate evidence to establish whether screening would result in a decrease in mortality from oral cavity and nasopharyngeal cancers."
+    },
+    {
+     "src": "nci-pdq-oral-screening",
+     "loc": "Evidence of Benefit",
+     "quote": "there were 138 deaths from oral cancer in the screening group, with a cause-specific mortality rate of 15.4 per 100,000 person-years, and 154 deaths in the control group, with a mortality rate of 17.1 per 100,000 person-years (relative risk [RR], 0.88; 95% confidence interval [CI], 0.69–1.12)"
+    },
+    {
+     "src": "nci-pdq-oral-screening",
+     "loc": "Evidence of Benefit",
+     "quote": "In a subset analysis restricted to tobacco or alcohol users, the mortality rates were 30 and 39 per 100,000 person-years, respectively (RR, 0.76; 95% CI, 0.60–0.97)."
+    },
+    {
+     "src": "nci-pdq-oral-screening",
+     "loc": "Overview, Harms",
+     "quote": "Unnecessary treatment associated with overdiagnosis. Psychological consequences of false-positive tests. Misdiagnosis because of variability in assessment of biopsies."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Disease Detection",
+     "quote": "“current evidence is insufficient to assess the balance of benefits and harms of screening for oral cancer in asymptomatic adults,”"
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Disease Detection",
+     "quote": "“This recommendation is intended for primary care providers and does not pertain to dental providers or otolaryngologists."
+    }
+   ],
+   "see": [
+    "OCA-15",
+    "BIA-12",
+    "SCR-15"
+   ],
+   "units": [
+    "opath",
+    "pubh"
+   ],
+   "topic": "oral-cancer-screening",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OCA-17",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Adjuncts to the oral exam (brush cytology, toluidine blue, light-based devices such as autofluorescence, salivary tests) cannot replace the exam or a biopsy. In the ADA living guideline (2026), salivary adjunct tests are for research settings only; cytology is offered only when a biopsy is not possible, advisable or indicated, and if a lesion persists or progresses the clinician biopsies or refers despite a negative cytology result. Autofluorescence has a low positive predictive value (51.3%) with a higher negative predictive value (81.1%) in a 2021 meta-analysis, and its reading depends on the operator: a negative result does not clear a suspicious lesion.",
+   "conditions": "ADA page (2026) summarizing the living guideline; the guideline's cytology, vital staining and light-based recommendations themselves are BX-2 and BX-3 (cite those); this record adds the salivary and the persistence points. Autofluorescence figures: Moffa 2021, as cited in AHNS 2025.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Disease Detection, Salivary adjunct tests",
+     "quote": "Salivary adjunct tests should only be used in research settings to determine the need for biopsy or a referral among adult patients with any mucosal abnormality in the oral cavity or on the lip."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Disease Detection, Cytology adjuncts",
+     "quote": "If the clinician detects persistence or progression of the mucosal abnormality, clinicians should perform a biopsy or refer the patient to a specialist, despite negative cytology test results."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Diagnostic Adjuncts",
+     "quote": "show a low pooled positive predictive value (PPV) of 51.3% but a higher NPV of 81.1%"
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Diagnostic Adjuncts",
+     "quote": "interpretation of AF is dependent upon operator skill and experience and clinical exam is still critical to avoid relying on false‐negative result which can lead to missed diagnosis and treatment delay"
+    }
+   ],
+   "see": [
+    "BX-1",
+    "BX-2",
+    "BX-3",
+    "BX-4",
+    "OCA-15"
+   ],
+   "units": [
+    "opath",
+    "oms",
+    "pubh"
+   ],
+   "topic": "oral-cancer-adjuncts",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OBR-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "US rule of thumb (NIDCR, quoted by the ADA): any white or red lesion that does not resolve in 2 weeks should be reevaluated and considered for biopsy; signs and symptoms such as a lump, numbness or difficulty swallowing that persist for more than 2 weeks need a thorough exam and tests as necessary, and referral to a specialist if a diagnosis cannot be obtained. In practice: remove a suspected cause (e.g. a sharp tooth or denture), review at about 2 weeks, and biopsy or refer if it persists.",
+   "conditions": "The 2-week window is NIDCR/ADA. UK NICE NG12 uses 3 weeks for unexplained ulceration before a suspected cancer pathway referral (BX-11): name the source when a stem uses a number. 'Remove a suspected cause first' is our gloss; NIDCR doesn't say it.",
+   "stem_names": [
+    "NIDCR",
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "Warning signs",
+     "quote": "Any white or red lesion that does not resolve itself in 2 weeks should be reevaluated and considered for biopsy to obtain a definitive diagnosis."
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "Warning signs",
+     "quote": "If the above problems persist for more than 2 weeks, a thorough clinical examination and laboratory tests, as necessary, should be performed to obtain a deﬁnitive diagnosis. If a diagnosis cannot be obtained, referral to the appropriate specialist is indicated."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Signs and Symptoms",
+     "quote": "Any white or red patch/lesion that does not resolve in two weeks should be reevaluated and considered for biopsy to obtain a definitive diagnosis."
+    }
+   ],
+   "see": [
+    "BX-11",
+    "OBR-2",
+    "BX-5"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "biopsy-when",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OBR-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Biopsy now or watch briefly: for a lesion suspicious for malignancy or an OPMD, the ADA recommends a biopsy, or referral for one, at the time it is recognized. A seemingly innocuous lesion that isn't suspicious can be watched at a short interval; if it does not resolve and an OPMD can't be ruled out, it is biopsied or referred. Erythroplakia and red-and-white lesions are treated as suspicious from the start.",
+   "conditions": "AHNS 2025 summarizing the ADA 2017 guideline (BX-1). The last sentence is our reading of OPM-11 and BX-11.",
+   "cites": [
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Biopsy",
+     "quote": "The American Dental Association's (ADA) recommendation is for short interval surveillance for seemingly innocuous lesions that are not suspicious of malignancy."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Biopsy",
+     "quote": "if the lesion does not resolve and the clinical diagnosis of a potentially malignant disorder cannot be ruled out, then clinicians should perform a biopsy of the lesion or refer the patient to a specialist for biopsy. For suspicious lesions or OPMDs, they recommend formal tissue biopsy or referral for one at the time of recognition"
+    }
+   ],
+   "see": [
+    "BX-1",
+    "OBR-1",
+    "OPM-11"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "biopsy-when",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OBR-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An incisional biopsy can under-call a leukoplakia: in one surveillance program incisional biopsy underdiagnosed dysplasia in 29% of lesions later excised, and 12% of 200 incisional biopsies were found to harbor carcinoma on excision; underdiagnosis is most frequent with severe dysplasia. So when the clinical picture and the histology disagree, take biopsies from more than one site or excise. But excising a whole lesion that proves to be high-grade dysplasia or carcinoma can make re-excision harder (scarring), and excisional biopsies by clinicians who don't do oncologic surgery may give the cancer team less information, so a lesion suspicious for cancer is better sampled by incisional biopsy or referred.",
+   "conditions": "AHNS 2025 review (Archibald 2021 program; Schemel 2024). Technique and site selection basics are BX-5, BX-6 (avoid necrotic areas): cite those for technique.",
+   "cites": [
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Biopsy",
+     "quote": "found incisional biopsy underdiagnosed dysplasia in 29% of lesions that were then subsequently excised. In fact, they report 12% of 200 incisional biopsies were subsequently identified to harbor malignancy on excisional biopsy."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Biopsy",
+     "quote": "found to occur most often in the setting of severe dysplasia"
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Biopsy",
+     "quote": "advocate multisite biopsy or lesion excision when the clinical and histologic findings are discrepant"
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Biopsy",
+     "quote": "if the biopsy removes the entire lesion with primary closure of the biopsy site and high‐grade dysplasia or OSCCa is identified, there may be greater difficulty in re‐excision due to inflammatory changes and scarring"
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Clinical Management: Biopsy",
+     "quote": "excisional biopsies performed by practitioners who do not perform oncologic surgery may provide less pathologic information to oncologic care providers"
+    }
+   ],
+   "see": [
+    "BX-5",
+    "BX-6",
+    "OPM-6"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "biopsy-choice",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OBR-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Follow-up of leukoplakia: there are no prospective consensus guidelines for surveillance of dysplasia. A randomized trial supports clinical surveillance every 6 months for white nondysplastic lesions (transformation equal to excision; mean time to cancer 49.5 months). One active-surveillance protocol (Archibald) sees mild dysplasia or hyperkeratosis every 6-12 months and moderate or severe dysplasia every 3 months, re-biopsies at least every 2 years for mild, 12-18 months for moderate and 3-9 months for severe dysplasia, and continues for at least 5 years. Shared patient-doctor decisions take precedence over any protocol.",
+   "conditions": "AHNS 2025 review. These are one trial and one institutional protocol, not a guideline: name AHNS (or the study) in a stem. Long-term risk: OBR-5.",
+   "stem_names": [
+    "AHNS"
+   ],
+   "data": {
+    "nondysplastic_interval_months": 6,
+    "mild_interval_months": [
+     6,
+     12
+    ],
+    "moderate_severe_interval_months": 3,
+    "rebiopsy_mild_months_max": 24,
+    "rebiopsy_moderate_months": [
+     12,
+     18
+    ],
+    "rebiopsy_severe_months": [
+     3,
+     9
+    ],
+    "min_surveillance_years": 5
+   },
+   "cites": [
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Prognosis/Long-Term Management",
+     "quote": "A recent randomized trial shows efficacy of clinical surveillance every 6 months for white nondysplastic lesions as compared to surgical excision, with equivalent transformation rates in the two groups, and mean time to conversion of 49.5 months."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Prognosis/Long-Term Management",
+     "quote": "There are no prospective, consensus guidelines for the surveillance of patients with dysplasia."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Prognosis/Long-Term Management",
+     "quote": "For mild dysplasia or hyperkeratosis, patients returned every 6–12 months; for moderate and severe dysplasia, they returned every 3 months for exam."
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Prognosis/Long-Term Management",
+     "quote": "at least every 2 years for mild dysplasia, 12–18 months for moderate dysplasia, and 3–9 months for severe dysplasia unless there is obvious clinical progression. For all these conditions, they recommend active surveillance for at least 5 years of duration"
+    },
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Prognosis/Long-Term Management",
+     "quote": "ultimately joint patient–doctor decision‐making supercedes any guidelines"
+    }
+   ],
+   "see": [
+    "OBR-5",
+    "OPM-20"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "opmd-follow-up",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OBR-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "OPMD risk is long-lasting: all white and red lesions of the mouth carry some risk of transformation; most cancers are found within 3-5 years of the diagnosis of a premalignant lesion, but the risk continues for at least 10-15 years. Patients with PVL need long-term follow-up, since cancer can arise in clinically normal mucosa too.",
+   "conditions": "AHNS 2025 and BDJ 2024.",
+   "cites": [
+    {
+     "src": "hn-ahns-leuk-2025",
+     "loc": "Prognosis/Long-Term Management",
+     "quote": "All white and red lesions of the mouth have some risk of MT [ 5 ]. Most cancers are detected within 3–5 years of diagnosis of a premalignant lesion; however, the risk of MT continues for at least 10–15 years"
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "Introduction",
+     "quote": "This has implications in terms of close monitoring over the longer term"
+    }
+   ],
+   "see": [
+    "OBR-4",
+    "OPM-9"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "opmd-follow-up",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OBR-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "After treatment for head and neck cancer, patients have an increased chance of a second primary tumor of the upper aerodigestive tract, estimated at 3% to 7% per year, so they need lifelong surveillance; continued smoking and drinking after treatment are linked to second primaries, and patients may need counseling to stop. The routine dental exam is part of surveillance after treatment.",
+   "conditions": "NCI PDQ (oropharyngeal and lip/oral cavity summaries); UK guideline for clinical examination in surveillance. Exact recall intervals after cancer treatment are set by the treating team and are not given in these sources: don't key an interval. Dental care after radiation: ORN-9.",
+   "data": {
+    "second_primary_percent_per_year": [
+     3,
+     7
+    ]
+   },
+   "cites": [
+    {
+     "src": "nci-pdq-oropharyngeal",
+     "loc": "Personal history of head and neck cancer",
+     "quote": "The risk of developing a second primary tumor in patients with tumors of the upper aerodigestive tract has been estimated to be 3% to 7% per year.[ 18 , 19 ] Because of this risk, patients require lifelong surveillance."
+    },
+    {
+     "src": "nci-pdq-oropharyngeal",
+     "loc": "Personal history of head and neck cancer",
+     "quote": "Smoking and alcohol consumption after treatment are associated with the development of second primary tumors of the aerodigestive tract.[ 20 - 22 ] Patients may need counseling to discontinue smoking and alcohol consumption."
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Survival",
+     "quote": "Patients with head and neck cancers have an increased chance of developing a second primary tumor of the upper aerodigestive tract."
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Clinical examination",
+     "quote": "Clinical examination is useful in identifying new tumours and for surveillance after treatment."
+    }
+   ],
+   "see": [
+    "ORN-9",
+    "OBR-5",
+    "TOB-1"
+   ],
+   "units": [
+    "opath",
+    "oms",
+    "medcx"
+   ],
+   "topic": "cancer-follow-up",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "OBR-7",
+   "status": "partial",
+   "risk": "medium",
+   "claim": "The dentist's duties with a possible oral cancer: take a history of tobacco and alcohol use, tell patients how tobacco and alcohol relate to oral cancer, and follow up to make sure a definitive diagnosis is obtained for any possible sign or symptom (a referral is not the end of the dentist's responsibility). The treatment intention, curative or palliative, is communicated clearly, and the plan is reached by consensus with the patient and carers. A longer delay from first symptom to referral is a risk factor for advanced stage and death from oral cancer.",
+   "conditions": "Partial: the duty to tell the patient about a suspicious finding and to document the lesion, the plan and the referral is standard professional and legal practice, but none of the sources read here states it in those words; don't key specific documentation elements on this record (see the prof unit's records on records and informed consent). '(a referral is not the end...)' is our reading of NIDCR's follow-up point.",
+   "cites": [
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "What you can do",
+     "quote": "OBTAIN A HISTORY of their alcohol and tobacco use"
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "What you can do",
+     "quote": "INFORM your patients of the association between tobacco use, alcohol use, and oral cancer"
+    },
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "What you can do",
+     "quote": "FOLLOW-UP to make sure a definitive diagnosis is obtained on any possible signs/symptoms"
+    },
+    {
+     "src": "jlo-uk-oral-2016",
+     "loc": "Introduction",
+     "quote": "treatment options should be considered by a multidisciplinary team before reaching a final plan through consensus with the patient and carers. The overall treatment intention, whether curative or palliative, should be clearly communicated at the outset."
+    },
+    {
+     "src": "ada-hn-cancer",
+     "loc": "Disease Detection",
+     "quote": "found that a longer time interval from a patient’s first symptom to referral for diagnosis was a “risk factor for advanced stage and mortality of oral cancer.”"
+    }
+   ],
+   "see": [
+    "OBR-1",
+    "BX-9",
+    "BX-11"
+   ],
+   "units": [
+    "opath",
+    "oms",
+    "prof"
+   ],
+   "topic": "referral-duties",
+   "recorded": "2026-12-19"
+  }
+ ]
+}

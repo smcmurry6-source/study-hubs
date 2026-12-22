@@ -1,0 +1,229 @@
+{
+ "tpd-who5-odonto-2023": {
+  "title": "The World Health Organization Classification of Odontogenic Lesions: A Summary of the Changes of the 2022 (5th) Edition",
+  "org": "Turkish Journal of Pathology",
+  "citation": "Soluk-Tekkesin M, Wright JM. Turk Patoloji Derg. 2022;38(2):168-184.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9999699/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9999699/fullTextXML",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "hnp-who5-salivary-2022": {
+  "title": "Update from the 5th Edition of the World Health Organization Classification of Head and Neck Tumors: Salivary Glands",
+  "org": "Head and Neck Pathology",
+  "citation": "Skalova A, Hyrcza MD, Leivo I. Head Neck Pathol. 2022;16(1):40-53.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9018948/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9018948/fullTextXML",
+  "kind": "xml",
+  "date": "2022-03-21"
+ },
+ "nci-pdq-salivary-hp": {
+  "title": "Salivary Gland Cancer Treatment (PDQ), Health Professional Version",
+  "org": "National Cancer Institute",
+  "citation": "PDQ Adult Treatment Editorial Board. Salivary Gland Cancer Treatment (PDQ)-Health Professional Version. NCI.",
+  "url": "https://www.cancer.gov/types/head-and-neck/hp/adult/salivary-gland-treatment-pdq",
+  "kind": "html",
+  "date": "2025"
+ },
+ "ijri-radiolucent-jaw-2021": {
+  "title": "Radiolucent Jaw Lesions: Imaging Approach",
+  "org": "Indian Journal of Radiology and Imaging",
+  "citation": "Indian J Radiol Imaging. 2021;31(1).",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8299495/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8299495/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "jbsr-sclerotic-jaw-2021": {
+  "title": "Sclerotic Lesions of the Jaw: A Pictorial Review",
+  "org": "Journal of the Belgian Society of Radiology",
+  "citation": "J Belg Soc Radiol. 2021;105(1):16.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034399/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8034399/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "ijms-jaw-cysts-2012": {
+  "title": "Cystic lesions of the jaws - a clinicopathological study of 322 cases and review of the literature",
+  "org": "International Journal of Medical Sciences",
+  "citation": "Int J Med Sci. 2012;9(1):20-26.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3222086/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3222086/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "ijri-peds-jaw-2021": {
+  "title": "A Pattern-based Imaging Approach to Pediatric Jaw Lesions",
+  "org": "Indian Journal of Radiology and Imaging",
+  "citation": "Indian J Radiol Imaging. 2021;31(1).",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8299508/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8299508/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "fo-ameloblastoma-recur-2021": {
+  "title": "Recurrence Rates of Intraosseous Ameloblastoma Cases With Conservative or Aggressive Treatment: A Systematic Review and Meta-Analysis",
+  "org": "Frontiers in Oncology",
+  "citation": "Front Oncol. 2021;11:647200.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170394/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8170394/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "kjp-ceot-2014": {
+  "title": "Current Concepts and Occurrence of Epithelial Odontogenic Tumors: II. Calcifying Epithelial Odontogenic Tumor Versus Ghost Cell Odontogenic Tumors Derived from Calcifying Odontogenic Cyst",
+  "org": "Korean Journal of Pathology",
+  "citation": "Korean J Pathol. 2014;48(3):175-187.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4087130/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4087130/fullTextXML",
+  "kind": "xml",
+  "date": "2014"
+ },
+ "hfm-aot-2005": {
+  "title": "Adenomatoid odontogenic tumor of the mandible: review of the literature and report of a rare case",
+  "org": "Head & Face Medicine",
+  "citation": "Head Face Med. 2005;1:3.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1266042/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1266042/fullTextXML",
+  "kind": "xml",
+  "date": "2005"
+ },
+ "wjso-numb-chin-2006": {
+  "title": "Numb chin syndrome--a reflection of systemic malignancy",
+  "org": "World Journal of Surgical Oncology",
+  "citation": "World J Surg Oncol. 2006;4:52.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1557855/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1557855/fullTextXML",
+  "kind": "xml",
+  "date": "2006"
+ },
+ "wjso-jaw-osteosarcoma-2012": {
+  "title": "Osteosarcoma of the jaws: a review of literature and a case report on synchronous multicentric osteosarcomas",
+  "org": "World Journal of Surgical Oncology",
+  "citation": "World J Surg Oncol. 2012;10:240.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3502285/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3502285/fullTextXML",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "aol-paget-jaws-2021": {
+  "title": "Paget's disease of the jaws: Histopathological features of a series of 31 cases",
+  "org": "Acta Odontologica Latinoamericana",
+  "citation": "Acta Odontol Latinoam. 2021;34(3).",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10315073/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10315073/fullTextXML",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "jced-fcod-2018": {
+  "title": "Management of symptomatic florid cemento-osseous dysplasia: Literature review and a case report",
+  "org": "Journal of Clinical and Experimental Dentistry",
+  "citation": "J Clin Exp Dent. 2018;10(3):e291-e295.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5923893/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5923893/fullTextXML",
+  "kind": "xml",
+  "date": "2018"
+ },
+ "wjs-ranula-2017": {
+  "title": "Ranula: Current Concept of Pathophysiologic Basis and Surgical Management Options",
+  "org": "World Journal of Surgery",
+  "citation": "World J Surg. 2017;41(6):1452-1459.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5422487/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5422487/fullTextXML",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "jpbs-mucocele-2015": {
+  "title": "Oral mucocele: Review of literature and a case report",
+  "org": "Journal of Pharmacy and Bioallied Sciences",
+  "citation": "J Pharm Bioallied Sci. 2015;7(Suppl 2):S731-S733.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4606697/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4606697/fullTextXML",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "ijcpd-pleomorphic-2020": {
+  "title": "Pleomorphic Adenoma: A Systematic Review",
+  "org": "International Journal of Clinical Pediatric Dentistry",
+  "citation": "Int J Clin Pediatr Dent. 2020;13(3):251-257.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7450192/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7450192/fullTextXML",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "johns-warthin-2019": {
+  "title": "Utility of clinical features with fine needle aspiration biopsy for diagnosis of Warthin tumor",
+  "org": "Journal of Otolaryngology - Head & Neck Surgery",
+  "citation": "J Otolaryngol Head Neck Surg. 2019;48:43.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6716907/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6716907/fullTextXML",
+  "kind": "xml",
+  "date": "2019"
+ },
+ "medlineplus-gorlin": {
+  "title": "Gorlin syndrome",
+  "org": "MedlinePlus Genetics, National Library of Medicine",
+  "citation": "MedlinePlus Genetics: Gorlin syndrome.",
+  "url": "https://medlineplus.gov/genetics/condition/gorlin-syndrome/",
+  "kind": "html",
+  "date": "2025"
+ },
+ "medlineplus-mas": {
+  "title": "McCune-Albright syndrome",
+  "org": "MedlinePlus Genetics, National Library of Medicine",
+  "citation": "MedlinePlus Genetics: McCune-Albright syndrome.",
+  "url": "https://medlineplus.gov/genetics/condition/mccune-albright-syndrome/",
+  "kind": "html",
+  "date": "2025"
+ },
+ "medlineplus-cherubism": {
+  "title": "Cherubism",
+  "org": "MedlinePlus Genetics, National Library of Medicine",
+  "citation": "MedlinePlus Genetics: Cherubism.",
+  "url": "https://medlineplus.gov/genetics/condition/cherubism/",
+  "kind": "html",
+  "date": "2025"
+ },
+ "medlineplus-fap": {
+  "title": "Familial adenomatous polyposis",
+  "org": "MedlinePlus Genetics, National Library of Medicine",
+  "citation": "MedlinePlus Genetics: Familial adenomatous polyposis.",
+  "url": "https://medlineplus.gov/genetics/condition/familial-adenomatous-polyposis/",
+  "kind": "html",
+  "date": "2025"
+ },
+ "nidcr-sjogren": {
+  "title": "Sjogren's Disease",
+  "org": "National Institute of Dental and Craniofacial Research (NIH)",
+  "citation": "NIDCR: Sjogren's Disease.",
+  "url": "https://www.nidcr.nih.gov/health-info/sjogrens-disease",
+  "kind": "html",
+  "date": "2025"
+ },
+ "cdc-mumps-clinical": {
+  "title": "Clinical Overview of Mumps",
+  "org": "Centers for Disease Control and Prevention",
+  "citation": "CDC: Mumps, Clinical Overview.",
+  "url": "https://www.cdc.gov/mumps/hcp/clinical-overview/index.html",
+  "kind": "html",
+  "date": "2025"
+ },
+ "ar-sjogren-criteria-2016": {
+  "title": "2016 American College of Rheumatology/European League Against Rheumatism Classification Criteria for Primary Sjogren's Syndrome",
+  "org": "Arthritis & Rheumatology",
+  "citation": "Shiboski CH, et al. Arthritis Rheumatol. 2017;69(1):35-45.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5650478/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5650478/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ },
+ "med-sjogren-lymphoma-2016": {
+  "title": "Predicting the risk for lymphoma development in Sjogren syndrome: An easy tool for clinical use",
+  "org": "Medicine (Baltimore)",
+  "citation": "Fragkioudaki S, et al. Medicine (Baltimore). 2016;95(25):e3766.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4998301/",
+  "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4998301/fullTextXML",
+  "kind": "xml",
+  "date": "2016"
+ }
+}
