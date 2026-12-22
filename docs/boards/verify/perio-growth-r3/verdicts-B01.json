@@ -1,0 +1,56 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The PT-4 claim supports the explanation for B, but the quotation for 4–5 mm pockets stops at “we suggest repe” before naming the procedure.",
+        "suggestion": "Complete the quotation from recommendation 3.1 through the reference to repeated subgingival instrumentation."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "If feedback appears after each answer, R01's explanation gives the horizontal cutoff and explicitly classifies this same furcation as Class II. That eliminates A and B before the student applies Hamp's classification, leaving only the vertical subclass to decide between C and D.",
+        "suggestion": "Hold R01 feedback until the case is complete, or ask R02 first. Its explanation can teach the classification without disclosing the treatment recommended in R01."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]

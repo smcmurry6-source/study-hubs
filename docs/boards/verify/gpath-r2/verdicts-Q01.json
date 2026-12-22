@@ -1,0 +1,95 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A is the best interpretation, but keratin and bridges can persist in moderately differentiated tumors. The explanation appropriately says the features favor a grade, while A states it categorically.",
+        "suggestion": "Ask which interpretation the findings most strongly support, or specify that most tumor cells closely resemble mature squamous cells."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Matching a deposit explicitly identified as a regional node to N in C requires one application of a definition. The level 3 and plan tags overstate the reasoning and treatment planning required.",
+        "suggestion": "Use cognitive level 2 and the diagnostic phase for this staging question."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "A makes a two-way distinction. Its rationale shows why DNA injury cannot establish necrosis, but does not establish that DNA injury can occur in necrosis as well. GPJ-2 links radicals to DNA injury and apoptosis. GPJ-3 covers inflammation after necrosis only.",
+        "suggestion": "Change A to \u201cThe observed DNA damage rules out apoptosis.\u201d Explain that oxidative stress can injure DNA and trigger apoptosis. Alternatively, retain A and cite evidence of DNA injury in both forms of cell death."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C combines the only first-position mechanism repeated across choices (B and C) and the only second-position mechanism repeated across choices (C and D). A simply reverses C. The option pattern favors C without clinical reasoning.",
+        "suggestion": "Replace A with \u201cGreater vascular permeability and increased tissue pressure\u201d and use increased tissue pressure as the second mechanism in B. This balances both columns. Explain why pressure from edema is a less direct explanation of pain with light touch than nerve sensitization."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The question tests an embolic route, with no medical clearance decision in the stem or options.",
+        "suggestion": "Use the diagnostic phase if clear denotes evaluation for procedural clearance."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "If feedback appears after each response, R08 explicitly teaches that the higher INR means slower clot formation. The normal platelet count already eliminates B and C, so that feedback strongly favors D over A.",
+        "suggestion": "Release explanations after the case set, or have R09 test which vitamin K-dependent factors warfarin affects."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The GHE-4 quotation calls factor II thrombin. Factor II is prothrombin and its activated form IIa is thrombin. The summarized claim and D are sound, but the quoted wording could mislead readers.",
+        "suggestion": "Omit GHE-4 here since GHE-2 supports fibrin clot formation, or replace the problematic quotation with a source distinguishing II from IIa."
+      }
+    ]
+  }
+]

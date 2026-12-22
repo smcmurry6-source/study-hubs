@@ -32,6 +32,20 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-21 (Boards branch only, Periodontics)** — Added 26 checked questions for a total of 84.
+  Two new cases cover implant care and recession. The notes explain how to estimate attachment loss
+  and reassess implant treatment. [Review history](docs/boards/HISTORY.md).
+
+- **2026-12-20 (Boards branch only, oral radiology and imaging)** — Added 60 checked questions,
+  including 30 in seven patient cases. Six licensed radiographs appear with credits.
+  Corrected the ADA caries source date. [Boards](vault/hubs/boards.md).
+
+- **2026-12-19 (Boards branch only, oral radiology and imaging)** — Added U6 as upcoming with
+  two levels of notes, five licensed radiographs and a plan for 60 questions. [Boards](vault/hubs/boards.md).
+
+- **2026-12-19 (Boards branch only, general and systemic pathology)** — Added 36 checked questions
+  with explanations for every option, including 11 in three cases. [Boards](vault/hubs/boards.md).
+
 - **2026-12-19 (Boards branch only, general and systemic pathology)** — Added U4 as upcoming with Core
   and Deep dive notes for seven sections and a plan for 36 questions. [Boards](vault/hubs/boards.md).
 

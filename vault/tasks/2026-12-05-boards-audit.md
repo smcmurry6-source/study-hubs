@@ -218,10 +218,9 @@ handover page.
 5. [x] pharm items (T-18) and perio items (T-19): 60 each, through stages 3 to 5 and 4b. (Pharm: #624, merged
    2026-12-06, 60 checked items and 7 cases, pharm taught. Perio: #629, merged 2026-12-08, 58 checked items (55 new and
    the bench's `b-perio-0001` to `0003`) and 10 cases, `c-perio-0010` with `b-medcx-0006` and `0007` in it, levels
-   0/39/19; five items dropped in stage 4b, their ids retired. What perio still needs at 84 is in `NEXT.md` on the branch:
-   more negatives, a third item for `c-perio-0005`, the dropped concepts again.)
+   0/39/19; five items dropped in stage 4b, their ids retired. Step 6 covers the remaining work from this review.)
 6. [ ] The other 16 units, each end to end (T-21: facts, notes, blueprint, items, checks), and medcx, pharm and perio
-   topped up to 84 with sibling items. opath and rad wait for the image record and their first licensed images.
+   topped up to 84 with sibling items. T-22 supplied the image records and starter images for opath and rad.
    (Part A done for endo, #631, and anes, #632, 2026-12-08: facts, notes and blueprint; endo's part B at work.)
    - [x] U12 pediatric dentistry Part A on the Boards branch (2026-12-15). Ten sections and a 60-question plan.
    - [x] U12 Part B. All 60 questions checked, including 24 in six cases (2026-12-15).
@@ -234,7 +233,14 @@ handover page.
    - [x] U3 Part B (2026-12-18). Independently checked 42 standalones and 18 questions in five cases.
      See the [Boards handoff](../../docs/boards/NEXT.md) for source limits.
    - [x] U4 general and systemic pathology Part A (2026-12-19). Seven sections, 81 verified facts and a 36-question blueprint.
-   - [ ] U4 Part B. Write and verify 25 standalone questions and 11 in three cases. See the [handoff](../../docs/boards/NEXT.md).
+   - [x] U4 Part B (2026-12-19). Verified 25 standalone questions and 11 in three cases. See the [handoff](../../docs/boards/NEXT.md).
+   - [x] U6 oral radiology Part A (2026-12-19). Ten sections, 83 new facts, five additional licensed images and a 60-question plan.
+   - [x] U6 Part B. All 60 questions checked, 30 in seven cases (2026-12-20).
+   - [x] Medcx and pharm Part B expansions. Both have 84 checked questions.
+   - [x] U7 Periodontics Part B (2026-12-21). All 84 checked, 42 across 12 cases.
+   - [ ] U7 source review. Complete PT-4 on repeat instrumentation and MG-1 on CEJ visibility.
+     Add a direct source for the crown margin explanation in 0179.
+     See the [handoff](../../docs/boards/NEXT.md).
 7. [ ] Add the full-length simulation once all units are in.
    - [x] Enabled T-12 in the converter and checked both T-14 block types on the rebuilt Boards hub (2026-12-14).
    - [x] T-14 timed exam blocks in the shared engine. The [engine task](2026-11-22-boards-onto-the-engine.md) tracks the rebuild.
@@ -267,7 +273,7 @@ After launch: the recovery code and the handover page (the site evaluation), the
 - [ ] A share of reasoning-level items set in `BUILD_SPEC.md` 4.3 and the lint, and #91 meets it (finding 4). (Set in 4.3,
       #618; #91 meets it, #622: 11 of 55 at level 3, 6 at level 1; pharm too, #624: 15 and 6. Left: the lint doesn't check
       the shares yet; `tools/build-boards.js` prints each unit's `cog` tally.)
-- [ ] An image record format and the first openly licensed radiographs before opath and rad (finding 6).
+- [x] An image record format and the first openly licensed radiographs before opath and rad (finding 6, T-22).
 - [x] `BUILD_SPEC.md` 8.3 rewritten for the single launch (findings 7-9; #618).
 - [x] The pipeline decided and written into `PLAN_V2.md` and `NEXT.md` (finding 11; #618).
 - [x] The ADA topics table in `docs/boards/research/` on the branch, each topic with its unit, CC and primary source to

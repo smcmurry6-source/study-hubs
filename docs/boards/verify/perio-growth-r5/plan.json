@@ -1,0 +1,41 @@
+{
+  "kind": "unit",
+  "unit": "perio",
+  "itemsFile": "docs/boards/verify/perio-growth.cjs",
+  "highRisk": [],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 9,
+      "targets": null
+    },
+    {
+      "name": "P01",
+      "pass": 2,
+      "batch": "batch-P01.md",
+      "key": "key-P01.json",
+      "prompt": "prompt-P01.md",
+      "verdicts": "verdicts-P01.json",
+      "items": 9,
+      "targets": [
+        "b-perio-0179",
+        "b-perio-0164",
+        "b-perio-0165",
+        "b-perio-0166",
+        "b-perio-0167",
+        "b-perio-0119",
+        "b-perio-0116",
+        "b-perio-0162",
+        "b-perio-0163"
+      ]
+    }
+  ],
+  "passes": 2,
+  "batchSize": 10,
+  "prepared": "2026-12-21"
+}

@@ -1,0 +1,18 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[
+    {"check":"ambiguity","severity":"low","detail":"The rationale for A treats even width as proof that the ligament space is not widened. A uniformly wide space could still be enlarged, although the other findings support D.","suggestion":"Specify a periodontal ligament space of normal, uniform width, ideally confirmed on a periapical view."}
+  ]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"fix","issues":[
+    {"check":"rationale","severity":"high","detail":"C is the strongest combination, but the explanation and A's feedback say that apparent clearance on periapical and panoramic films settles implant proximity despite persistent numbness. Two-dimensional projections can miss the three-dimensional relationship to the nerve, particularly near the mental foramen. IMP-4 explicitly lists postoperative neurosensory impairment as an indication for CBCT. Requiring a separate unresolved question could discourage timely investigation.","suggestion":"Keep C and describe A as apparent clearance on conventional views. Explain that both sensory deficits need prompt assessment and may justify CBCT if nerve involvement remains in doubt. C has the additional explicit uncertainty on the initial films. Remove the claim that A requires a separate clinical question."}
+  ]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"pass","issues":[
+    {"check":"citation","severity":"low","detail":"RXS-3 supports D by general justification principles. RXS-5, printed under R08, directly addresses using previously acquired radiographs.","suggestion":"Add RXS-5 to support reviewing the existing periapical image before another exposure."}
+  ]},
+  {"id":"R07","verdict":"fix","issues":[
+    {"check":"citation","severity":"medium","detail":"OSC-4 recommends two films reviewed by parallax but does not explain the maneuver that distinguishes B from A, C and D. RXQ-11 describes standard paralleling geometry, and RXS-7 concerns CBCT selection. Neither establishes the relative movement rule.","suggestion":"Add a source describing tube localization by changing the beam angulation and comparing apparent displacement against a fixed landmark. Specify tube angulation in the options so the intended change is clear."}
+  ]},
+  {"id":"R08","verdict":"pass","issues":[]}
+]

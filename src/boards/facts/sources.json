@@ -259,6 +259,23 @@
     "kind": "spl",
     "date": "2026-09-29"
   },
+  "cfr-21-201-56": {
+    "title": "General requirements on content and format of labeling for human prescription drug and biological products",
+    "org": "FDA",
+    "url": "https://www.law.cornell.edu/cfr/text/21/201.56",
+    "kind": "html",
+    "date": "2014-12-04",
+    "citation": "21 CFR 201.56(d)(1), as amended at 79 FR 72101."
+  },
+  "zhang-warfarin-2011": {
+    "title": "Interaction between acetaminophen and warfarin in adults receiving long-term oral anticoagulants: a randomized controlled trial.",
+    "org": "European Journal of Clinical Pharmacology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21191575/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21191575%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2010-12-30",
+    "citation": "Zhang Q et al. Eur J Clin Pharmacol. 2011;67:309-314. doi:10.1007/s00228-010-0975-2"
+  },
   "ada-pain-2024": {
     "title": "Evidence-based clinical practice guideline for the pharmacologic management of acute dental pain in adolescents, adults, and older adults",
     "org": "ADA SRI / Pitt / Penn",
@@ -428,7 +445,7 @@
     "org": "ADA",
     "url": "https://www.ada.org/resources/ada-library/oral-health-topics/medical-emergencies-in-the-dental-office",
     "kind": "html",
-    "date": "undated (checked 2026-10-11)"
+    "date": "2026-11-20"
   },
   "ada-hepatitis": {
     "title": "Hepatitis Viruses (Oral Health Topics)",
@@ -512,7 +529,7 @@
     "org": "ADA",
     "url": "https://www.ada.org/resources/ada-library/oral-health-topics/cancer-therapies-and-dental-considerations",
     "kind": "html",
-    "date": "2021-07-14"
+    "date": "2026-08"
   },
   "efp-s3-2020": {
     "title": "Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline",
@@ -3446,7 +3463,7 @@
     "citation": "American Dental Association. Caries Risk Assessment and Management. Oral Health Topics.",
     "url": "https://www.ada.org/resources/ada-library/oral-health-topics/caries-risk-assessment-and-management",
     "kind": "html",
-    "date": "2026"
+    "date": "2023-07-18"
   },
   "aapd-cra-2026": {
     "title": "Caries-risk Assessment and Management for Infants, Children, and Adolescents",
@@ -7555,5 +7572,187 @@
     "kind": "xml",
     "date": "2026-11-18",
     "citation": "OpenStax, Rice University. Anatomy and Physiology 2e, Hemostasis. m46705, revision f2737623 (CC BY-NC-SA 4.0)."
+  },
+  "rxp-m42599": {
+    "title": "College Physics 2e, 30.4 X Rays: Atomic Origins and Applications",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/college-physics-2e/pages/30-4-x-rays-atomic-origins-and-applications",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/66fcef29596e3a32818162b837dd0c85b754cbad/modules/m42599/index.cnxml",
+    "kind": "xml",
+    "date": "2026-10-23",
+    "citation": "OpenStax. College Physics 2e. Section 30.4 (m42599), publisher source revision 66fcef29 (CC BY-NC-SA 4.0)."
+  },
+  "rxp-m42558": {
+    "title": "College Physics 2e, 29.2 The Photoelectric Effect",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/college-physics-2e/pages/29-2-the-photoelectric-effect",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/66fcef29596e3a32818162b837dd0c85b754cbad/modules/m42558/index.cnxml",
+    "kind": "xml",
+    "date": "2026-10-23",
+    "citation": "OpenStax. College Physics 2e. Section 29.2 (m42558), publisher source revision 66fcef29 (CC BY-NC-SA 4.0)."
+  },
+  "rxp-m42652": {
+    "title": "College Physics 2e, 32.2 Biological Effects of Ionizing Radiation",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/college-physics-2e/pages/32-2-biological-effects-of-ionizing-radiation",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/66fcef29596e3a32818162b837dd0c85b754cbad/modules/m42652/index.cnxml",
+    "kind": "xml",
+    "date": "2026-10-23",
+    "citation": "OpenStax. College Physics 2e. Section 32.2 (m42652), publisher source revision 66fcef29 (CC BY-NC-SA 4.0)."
+  },
+  "ada-radiographs-2026": {
+    "title": "X-Rays/Radiographs (Oral Health Topics)",
+    "org": "American Dental Association",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/x-rays-radiographs",
+    "kind": "html",
+    "date": "2026-03-26"
+  },
+  "rad-pmc8771371": {
+    "title": "Analysis of photostimulable phosphor image plate artifacts and their prevalence",
+    "org": "World Journal of Clinical Cases",
+    "citation": "Elkhateeb et al. World Journal of Clinical Cases 2022. doi:10.12998/wjcc.v10.i2.437",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8771371/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8771371/fullTextXML",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "rad-pmc6761057": {
+    "title": "Determination and classification of intraoral phosphor storage plate artifacts and errors",
+    "org": "Imaging Science in Dentistry",
+    "citation": "Deniz and Kaya. Imaging Science in Dentistry 2019. doi:10.5624/isd.2019.49.3.219",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761057/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6761057/fullTextXML",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "rad-pmc11966014": {
+    "title": "Impact of an intraoral X-ray cone with positioning laser lights on reducing radiographic errors with the bisecting angle technique: A technical report",
+    "org": "Imaging Science in Dentistry",
+    "citation": "Veerabhadrappa et al. Imaging Science in Dentistry 2025. doi:10.5624/isd.20240196",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11966014/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11966014/fullTextXML",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "rad-pmc12897439": {
+    "title": "Nallan’s Direct Ray: An Innovative Gyroscopic-Guided Radiographic Device for Intraoral Radiography",
+    "org": "Diagnostics",
+    "citation": "Chaitanya et al. Diagnostics 2026. doi:10.3390/diagnostics16030386",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12897439/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12897439/fullTextXML",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "rad-pmc13734376": {
+    "title": "Automated Detection of Positioning Errors in Bitewing Radiographs Using Deep Learning",
+    "org": "Clinical and Experimental Dental Research",
+    "citation": "Rabelo et al. Clinical and Experimental Dental Research 2026. doi:10.1002/cre2.70504",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13734376/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13734376/fullTextXML",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "rad-pmc10378420": {
+    "title": "The Performance of Paralleling Technique and Bisecting Angle Technique for Taking Periapical Radiographs: A Systematic Review",
+    "org": "Dentistry Journal",
+    "citation": "Yen and Yeung. Dentistry Journal 2023. doi:10.3390/dj11070155",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10378420/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10378420/fullTextXML",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "rad-pmc10985519": {
+    "title": "An atypical case involving real, ghost, and pseudo-ghost images on a panoramic radiograph",
+    "org": "Imaging Science in Dentistry",
+    "citation": "Kim and Seo. Imaging Science in Dentistry 2024. doi:10.5624/isd.20230256",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10985519/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10985519/fullTextXML",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "rad-pmc3972400": {
+    "title": "Common positioning errors in panoramic radiography: A review",
+    "org": "Imaging Science in Dentistry",
+    "citation": "Rondon et al. Imaging Science in Dentistry 2014. doi:10.5624/isd.2014.44.1.1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972400/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3972400/fullTextXML",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "rad-pmc3534173": {
+    "title": "Positioning errors and quality assessment in panoramic radiography",
+    "org": "Imaging Science in Dentistry",
+    "citation": "Dhillon et al. Imaging Science in Dentistry 2012. doi:10.5624/isd.2012.42.4.207",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3534173/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3534173/fullTextXML",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "rxd-3948901": {
+    "title": "Radiolucent lesions of the mandible: a pattern-based approach to diagnosis",
+    "org": "Insights into Imaging",
+    "citation": "Avril et al. Insights into Imaging. 2013. doi:10.1007/s13244-013-0298-9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3948901/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3948901/fullTextXML",
+    "kind": "xml",
+    "date": "2013",
+    "blocked": false
+  },
+  "rxd-8034399": {
+    "title": "Sclerotic Lesions of the Jaw: A Pictorial Review",
+    "org": "Journal of the Belgian Society of Radiology",
+    "citation": "Van Hoe et al. Journal of the Belgian Society of Radiology. 2021. doi:10.5334/jbsr.2208",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034399/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8034399/fullTextXML",
+    "kind": "xml",
+    "date": "2021",
+    "blocked": false
+  },
+  "rxd-11803076": {
+    "title": "A Comprehensive Analysis of the Radiographic Characteristics and Bilateral Symmetry of the Mental Foramen",
+    "org": "Clinical and Experimental Dental Research",
+    "citation": "Algabri et al. Clinical and Experimental Dental Research. 2025. doi:10.1002/cre2.70081",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11803076/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11803076/fullTextXML",
+    "kind": "xml",
+    "date": "2025",
+    "blocked": false
+  },
+  "rxd-11994971": {
+    "title": "Lingual foramina on cone beam computed tomography: A retrospective radiographic study",
+    "org": "Journal of Oral Biology and Craniofacial Research",
+    "citation": "Baghele et al. Journal of Oral Biology and Craniofacial Research. 2025. doi:10.1016/j.jobcr.2025.03.015",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11994971/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11994971/fullTextXML",
+    "kind": "xml",
+    "date": "2025",
+    "blocked": false
+  },
+  "rad-image-13099902": {
+    "title": "Bioactive and Ion-releasing materials in minimum intervention dentistry: a clinical pathway from prevention to restorative treatment",
+    "org": "Frontiers in Dental Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099902/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13099902&rettype=xml",
+    "kind": "xml",
+    "date": "2026",
+    "citation": "Tassery H, Sauro S, Slimani A. Frontiers in Dental Medicine. 2026."
+  },
+  "rad-image-10777889": {
+    "title": "Healing and Spontaneous Realignment of Displaced Roots With Periapical Granuloma After Microsurgical Endodontic Treatment (Three Years’ Follow-up): A Case Report",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10777889/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10777889&rettype=xml",
+    "kind": "xml",
+    "date": "2024",
+    "citation": "Alzahrani O, Komo H, Howait M. Cureus. 2024."
+  },
+  "rad-image-13802061": {
+    "title": "Prevalence of Radiographic Errors and Assessment of Diagnostic Image Quality in Panoramic Radiographs: A Retrospective Study",
+    "org": "Diagnostics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13802061/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13802061&rettype=xml",
+    "kind": "xml",
+    "date": "2026",
+    "citation": "Can F, Kalabalık F, Haylaz E, Duman SB. Diagnostics. 2026."
   }
 }

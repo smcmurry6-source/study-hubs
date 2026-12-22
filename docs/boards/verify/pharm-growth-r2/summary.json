@@ -1,0 +1,270 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0164",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The rationale for C calls 126/78 mm Hg normal. The 2017 ACC/AHA category for a systolic reading of 120–129 with diastolic below 80 is elevated. D remains the best answer about possible interactions.",
+          "suggestion": "Change C's rationale to 'Her resting reading of 126/78 mm Hg does not rule out an exaggerated pressor response to either agent.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D correctly describes a possible interaction. VC-5 identifies the evidence for enhancement of both agents as animal data and notes uncertainty with chronic tricyclic use.",
+          "suggestion": "Add that the interaction is a potential risk and its magnitude with long-term amitriptyline is uncertain."
+        },
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The rationale for C calls 126/78 mm Hg normal. Under the 2017 ACC/AHA categories this reading is elevated because systolic pressure is 120–129 mm Hg and diastolic pressure is below 80 mm Hg.",
+          "suggestion": "Replace the first sentence with “Her resting blood pressure of 126/78 mm Hg does not rule out a drug interaction.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0165",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D correctly identifies the drug class. Because the patient has asthma and is asking about treatment, students could mistake class identification for a recommendation to prescribe either drug.",
+          "suggestion": "Consider adding a counseling note with label support that both agents are contraindicated in uncontrolled asthma and require caution in controlled asthma."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "If the case items are visible together, R07 identifies nystatin as thrush treatment and reinforces the inhaled use of fluticasone. Every distractor in R06 contains at least one of those two drugs.",
+          "suggestion": "Use a different antifungal and corticosteroid in A, B and D, or present R07 only after the R06 answer is locked."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C correctly identifies the drug class. Because this patient has asthma, students could benefit from a distinction between identifying these drugs and recommending them for her.",
+          "suggestion": "Keep the classification question. If discussing patient-specific use, cite the labels and note that both drugs are contraindicated in uncontrolled asthma and require caution in controlled asthma."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0166",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0160",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The rationale for C says she took four doses. The history gives four tablets and leaves the number of administrations unspecified. The 30 MME total is correct either way.",
+          "suggestion": "Use 'Four tablets containing 5 mg each supply 20 mg of oxycodone, equivalent to 30 MME.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The rationale for C assumes four separate doses. The history establishes four tablets, which could have been taken in fewer doses.",
+          "suggestion": "Say “Four 5 mg tablets supply 20 mg of oxycodone, equivalent to 30 MME.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0161",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0162",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0163",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation of A shortens the CDC example to a stable benzodiazepine dose. OPI-6 describes long-term, stable, low-dose therapy. Her dose and treatment duration are unspecified.",
+          "suggestion": "Keep the qualifiers in the example and retain the decisive point that her pain is controlled with ibuprofen."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation for B shortens the CDC example to a stable benzodiazepine dose. The cited example specifies long-term, stable, low-dose therapy. The patient’s dose and duration are unknown.",
+          "suggestion": "Retain the low-dose and long-term qualifiers in the example and keep the decision based on adequate pain relief with ibuprofen."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0157",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0158",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "IE-5 supports B's correct 2 g adult dose in the fact record, but the quoted ADA passage confirms only the choice of drug. The record flags the dose table as unavailable to the quote checker.",
+          "suggestion": "Add the adult oral cephalexin dose from AHA Table 5 or its prophylaxis wallet card to the source excerpts."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "IE-5 gives the correct 2 g cephalexin dose for D, but the quoted ADA excerpt confirms the drug choices only. The record itself flags this verification gap.",
+          "suggestion": "Add a direct AHA regimen table excerpt documenting the adult oral doses for A, B and D."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0159",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0177",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The item has only three choices (A–C). B is correct, but the required fourth option and its rationale are missing.",
+          "suggestion": "Add D. 8.4 and cite the FDA subsection heading for Pediatric Use. Explain that 8.4 covers use in pediatric patients, while 8.2 addresses infant exposure through breast milk."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "R03 has only three options (A–C). B is correct, but the required fourth option and its rationale are missing.",
+          "suggestion": "Add D. 8.4. Explain that Pediatric Use addresses giving a drug to pediatric patients, while 8.2 covers infant exposure through breast milk. Include a label reference supporting the scope of 8.4."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0174",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0175",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0171",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

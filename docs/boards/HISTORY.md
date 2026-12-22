@@ -3,6 +3,85 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-21 · T-21 Part B, Periodontics.** Added 0161–0186 to the existing 58.
+The 84 checked questions include 42 in 12 cases and 42 standalones. Levels 0/57/27,
+ten negatives. The shared case still has two additional medcx questions. Restored the
+four T-19 concepts with new IDs, clarified the evidence for grade and extent in case 0001,
+and expanded case 0005 to four decisions. Added implant care and recession cases and
+updated both levels of notes. All five retired T-19 IDs remain retired.
+
+[First review](verify/perio-growth-r1/summary.json) covered 26 additions and five siblings.
+21 passed. None of the additions cited a high-risk record. Two independent readers per batch
+checked subsequent revisions, including case siblings. [Round 2](verify/perio-growth-r2/summary.json)
+passed 12/17 and [round 3](verify/perio-growth-r3/summary.json) passed 12/13. Put furcation
+classification before treatment so feedback on the treatment cannot disclose the classification.
+[Round 4](verify/perio-growth-r4/summary.json) passed 3/4. Made the procedure conditional on
+surgical readiness, clarified the implant cue and the limits of periodontal measurements for
+restorability. [Round 5](verify/perio-growth-r5/summary.json) passed 8/9. Clarified the direction of caries at tooth 12. Both readers passed
+0179 in [round 6](verify/perio-growth-r6/summary.json). The
+[handoff](NEXT.md) lists two excerpts to complete at source review.
+
+**2026-12-21 · T-21 Part B, Pharmacology and therapeutics.** Added 0157–0180 to the original
+60. All 84 checked, 46 standalone and 38 in ten cases. Cases 0008–0010 cover valve prophylaxis,
+postoperative medicines and oral effects. Levels 8/53/23, ten negatives. No retirements.
+[First review](verify/pharm-growth-r1/summary.json) passed 16/24 with two passes on all 20
+high-risk additions. Rechecks including case siblings passed [12/14](verify/pharm-growth-r2/summary.json),
+[11/13](verify/pharm-growth-r3/summary.json) and [5/5](verify/pharm-growth-r4/summary.json).
+Separate second readers checked the tobacco item in [round 3](verify/pharm-growth-r3-extra/summary.json)
+and [round 4](verify/pharm-growth-r4-extra/summary.json). Updated the blueprint and filled the RX-5
+and AF-1 quote gaps. Added DI-4 for repeated acetaminophen dosing with warfarin and PG-10 for
+FDA label numbering. The quote check matched all 70 excerpts across nine sources. The [AHA wallet card](https://www.heart.org/-/media/Files/Health-Topics/Infective-Endocarditis/Infective-Endocarditis-Wallet-Card.pdf)
+also confirmed the 2 g adult cephalexin dose for 0158. The original 0102 still asks about short-term pain relief until the next appointment.
+
+**2026-12-20 · T-21 Part B, medically complex patients and emergencies.** From 57 to 84 checked
+questions. The 42 case questions include 40 in 11 medcx cases plus two in `c-perio-0010`. Levels
+7/52/25, ten negatives. Added hemodialysis, hemophilia B and asthma cases. Filled the twelve open
+slots from T-20 with 0161–0166 and 0177–0182. Replaced 0118, 0113 and 0115 with 0188–0190 after
+repeat findings about timing and answer clues. The blueprint includes all nine benchmark questions.
+Updated Deep dive guidance and two ADA source dates. All 98 excerpts across eleven ADA pages matched.
+
+Fresh reviews include case siblings. The [case review](verify/medcx-growth-r1/summary.json) passed
+22/32 and the [standalone review](verify/medcx-growth-s1/summary.json) passed 8/11. All 40 high-risk
+questions in those batches had two passes. Two independent readers checked each revision.
+[Round 2](verify/medcx-growth-r2/summary.json) passed 28/30, [round 3](verify/medcx-growth-r3/summary.json)
+4/7, [round 4](verify/medcx-growth-r4/summary.json) 6/7 and [round 5](verify/medcx-growth-r5/summary.json)
+4/4. The [single-file review input](verify/medcx-growth.cjs) leaves out only the two unchanged questions
+in perio’s case. Both are included in the unit and site builds.
+
+**2026-12-20 · T-21 Part B, oral radiology and imaging.** All 60 checked, 30 across seven cases.
+Levels 4/36/20, six negatives. Eleven high-risk questions got two initial reviews. Two fresh readers
+checked each revision, including the case boxes after punctuation cleanup. From round 4 the totals
+count changed questions, with case siblings included for context.
+[Round 1](verify/rad-r1/summary.json) passed 42 of 60.
+[Round 2](verify/rad-r2/summary.json) passed 33 of 43.
+[Round 3](verify/rad-r3/summary.json) passed 18 of 26.
+[Round 4](verify/rad-r4/summary.json) passed 6 of 8.
+[Round 5](verify/rad-r5/summary.json) passed 3 of 3.
+Retired 0108, 0112, 0117, 0132, 0135 and 0149 after repeated findings. New questions 0161–0166 cover the same slots.
+Enabled figures and linked the radiographs in the checker batches. All six licenses matched the article XML.
+The four ADA sources had 60 exact matches. Updated the caries page date to July 18, 2023.
+See the [handoff](NEXT.md) for the spot check.
+
+**2026-12-19 · T-21 Part A, oral radiology and imaging.** U6 is upcoming. Ten sections, Core 2,879
+words and Deep dive 5,331. The [review](verify/rad-notes/review.md) covers 83 new and 36 shared facts,
+290 exact matches and the independent checks. The blueprint plans 60 questions on 40 concepts,
+30 in seven cases, levels 4/36/20 and six negatives. Added five CC BY radiographs, including the
+bitewing and a clearer periapical example. All ten image licenses matched. No items written.
+
+**2026-12-19 · T-21 Part B, general and systemic pathology.** All 36 checked, including 11 questions
+across three patient cases (4/3/4). Four negative standalones. Levels 1/2/3 total 3/24/9.
+[Round 1](verify/gpath-r1/summary.json) passed 26 of 36, including two reviews on each of 11 high-risk items.
+Two fresh readers reviewed each revision with its case. [Round 2](verify/gpath-r2/summary.json) passed 12 of 15.
+[Round 3](verify/gpath-r3/summary.json) included all three cases after cleaning up the patient boxes and passed
+10 of 13. Retired 0107 (assumed bleeding duration) and 0114 (the findings gave away the answer).
+[Round 4](verify/gpath-r4/summary.json) checked the replacements 0137 and 0138, the revised staging question
+0111 and their case context. Seven of eight passed. After balancing the staging choices,
+[round 5](verify/gpath-r5/summary.json) reviewed the four tumor questions again. Two passed. Retired 0111 to avoid implying a formal
+unknown M category. [Round 6](verify/gpath-r6/summary.json) reviewed the revised differentiation question
+and the new 0139 on confirmed deposits. Three passed. [Round 7](verify/gpath-r7/summary.json) checked the
+revised explanations and classification of 0139 as level 2 diagnosis. Both readers passed all four.
+See the [handoff](NEXT.md) for the GHE-4 source caveat.
+
 **2026-12-19 · T-22, the image record.** Real images now have a license record each (`src/boards/images/`, checked by
 `tools/boards/images.cjs` from the converter: CC0, CC BY or CC BY-SA only, the file's sha256 and size pinned, numbered
 ids, no key in a label, alt or credit), and the converter writes `content/figures.js` and `figures.css` when a published

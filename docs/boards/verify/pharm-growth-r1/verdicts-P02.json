@@ -1,0 +1,87 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D is the intended 48-hour monitoring recommendation in PG-6. The stem asks broadly about obstetric monitoring, and B is also a recognized fetal NSAID risk.",
+        "suggestion": "Anchor the question to the US ibuprofen prescribing information and its monitoring advice for use beyond 48 hours at this gestational age."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "C is the only heading that means milk production. The repeated breastfeeding and breast milk cues let a reader select C from ordinary vocabulary without knowing the FDA labeling rule. Two distractors even refer to the same pregnancy section.",
+        "suggestion": "Ask which numbered subsection of a PLLR-format label to consult and offer 8.1, 8.2, 8.3 and 8.4. Key 8.2 and explain how pediatric use in 8.4 differs from infant exposure through milk."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A alone repeats “tingling” from both the complaint and findings. The other three options require a visible change, which the box expressly says is absent. The onset in A is also already 30 minutes past.",
+        "suggestion": "Use the symptom once in the case and offer prospective actions such as “Take the first dose now,” “Wait for persistent symptoms for 24 hours,” “Wait for redness” and “Wait for vesicles.”"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "AF-1 states the retention instruction that makes D incorrect, but the printed label quotation stops after the dose and distribution instructions supporting A–C.",
+        "suggestion": "Include the label sentence on retaining the suspension in the mouth before swallowing in the AF-1 excerpt."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The tag line includes an empty secondary competency marker in “CC26 (+)”.",
+        "suggestion": "Omit the empty marker and retain CC26."
+      }
+    ]
+  }
+]

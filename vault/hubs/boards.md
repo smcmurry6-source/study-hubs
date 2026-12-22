@@ -12,6 +12,14 @@ and a game built around the questions (Chairside). It is being built on its own 
 PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Orthodontics, occlusion and TMD
 (T-21 Part B, 2026-12-15) has 48 checked questions, 19 across five cases. Question 0102 is retired. The screening decision in the first case now uses 0149. See the unit’s blueprint and the [session decision](../decisions.md).
 
+**Periodontics** (T-21 Part B, 2026-12-21) has 84 checked questions, including 42 across
+12 cases. The shared case still includes two questions counted under medcx. See the
+[review history](../../docs/boards/HISTORY.md) and [handoff](../../docs/boards/NEXT.md).
+
+**Pharmacology and therapeutics** (T-21 Part B, 2026-12-21) has 84 checked questions,
+including 38 across ten cases. See the [review history](../../docs/boards/HISTORY.md) and
+[spot check notes](../../docs/boards/NEXT.md).
+
 **Pediatric dentistry** (T-21 Parts A and B, 2026-12-15) has 60 checked questions across ten sections,
 including 24 decisions in six cases. The 92 shared records still need an online source recheck.
 See [the handoff](../../docs/boards/NEXT.md) for scope and [history](../../docs/boards/HISTORY.md) for review results.
@@ -32,9 +40,14 @@ questions, including 18 in five cases. See the [review](../../docs/boards/verify
 and [handoff](../../docs/boards/NEXT.md) for the spot check. The [content budget](../decisions.md)
 is 1.5 MB across the individually gzipped content files.
 
-**General and systemic pathology** (T-21 Part A, 2026-12-19) is upcoming. Seven sections at both levels
-and 81 verified facts support a plan for 36 questions. See the [review](../../docs/boards/verify/gpath-notes/review.md)
+**General and systemic pathology** (T-21 Parts A and B, 2026-12-19) has seven sections, 81 verified
+facts and 36 checked questions. The three cases cover a cheek injury, warfarin and an oral tumor. See the [review](../../docs/boards/verify/gpath-notes/review.md)
 and [Part B handoff](../../docs/boards/NEXT.md).
+
+**Oral radiology and imaging** (U6, 2026-12-20) has ten sections, 60 checked questions and seven cases.
+Six licensed radiographs appear in three cases and three standalones. The hub now loads figures.
+See the [review](../../docs/boards/verify/rad-notes/review.md)
+and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assignments.
 
 ## Before you work on it
 

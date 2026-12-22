@@ -1,0 +1,59 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0115",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation for A correctly distinguishes a radiographic impression from a tissue diagnosis. EN-8 describes normal apical tissues, and RXD-2 documents a mimic. Neither addresses the limits of diagnosing a granuloma by imaging.",
+          "suggestion": "Add a source on histologic identification of periapical lesions or keep A's explanation focused on the normal examination and intact socket outline."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited records support superimposition and normal apical tissues. They do not directly address the separate point in A about identifying a granuloma by its radiographic shape.",
+          "suggestion": "Add a reference on the limits of radiographic differentiation of periapical lesions or keep the explanation for A focused on the normal apical findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

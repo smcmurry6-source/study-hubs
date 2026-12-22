@@ -1,0 +1,108 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "A depends on converting 4 mm of horizontal penetration without passage into Class II. SX-1 and PR-6 start with an already classified lesion. None of the attached records supplies that diagnostic criterion.",
+        "suggestion": "Attach FM-2, printed with R02, to support the horizontal classification used to select A."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue for C says furcation involvement is “never the reason to extract.” This can be read as excluding it from a multifactorial prognosis.",
+        "suggestion": "Use “Furcation involvement alone does not justify extraction.”"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "If feedback appears after each item, R01 explicitly identifies this furcation as Class II and gives the horizontal threshold. That eliminates A and B here, although students still need the vertical subclass.",
+        "suggestion": "Show explanations after the case set is complete."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "FM-3 classifies vertical bone loss. The box gives “vertical depth 3 mm from the fornix” without specifying the endpoint for the measurement that distinguishes C from D.",
+        "suggestion": "Specify “vertical bone loss of 3 mm from the furcation fornix.”"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B alone offers a range and considers two clinical factors. A and D repeat “Set a fixed,” making the intended contrast easy to spot.",
+        "suggestion": "Give a distractor a competing range, for example “Choose 6 to 18 months based on risk and periodontal findings,” and update its rationale."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "The explanation for B says grade C “needs” heavy smoking or HbA1c of at least 7.0%. This incorrectly rules out grade C in a nonsmoker without diabetes who has rapid progression. PS-8 and PS-9 allow grade C on progression evidence alone. The keyed C remains correct for this patient.",
+        "suggestion": "Say “Neither modifier raises her grade to C. She smokes fewer than 10 cigarettes daily and her HbA1c is below 7.0%. Her bone-loss/age ratio of 0.7 also supports grade B.”"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "C assumes 35% is the maximum radiographic bone loss. Only two of the eight affected teeth have percentages in the box. A different tooth with more than 50% loss at age 50 would put the ratio above 1.0.",
+        "suggestion": "Identify the 35% loss at tooth 3 as the greatest percentage of root length lost anywhere in the dentition."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "B is correct, but the explanation equates all eight teeth with attachment loss to teeth affected at the stage-defining severity. Tooth 14 has only 4 mm CAL and 18% bone loss at the reported site. The box establishes an upper bound for Stage III involvement, not an exact count of eight at that severity.",
+        "suggestion": "Explain that at most 8 of 28 teeth (28.6%) can be involved at the stage-defining severity, so the extent is localized even if fewer teeth meet that level. Use the same upper bound in the rationale for B."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D assumes involvement of both arches. The only numbered teeth, 3 and 14, are both maxillary, and the other teeth are identified only by type.",
+        "suggestion": "Use “Generalized, because teeth on both sides of the mouth are involved.” The two reported sites establish bilateral involvement."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A is the only option proposing individual judgment. B asks students to rule out disease with a view already called inconclusive, C calls for routine scanning, and D dismisses CBCT outright. This rewards selecting the cautious answer without evaluating the imaging evidence.",
+        "suggestion": "Give a distractor a competing decision rule, for example “Base the need for CBCT on whether bone loss extends into the middle third.” Tie A to whether the added information would change management enough to justify exposure and cost."
+      }
+    ]
+  }
+]

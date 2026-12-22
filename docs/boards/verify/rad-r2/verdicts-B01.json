@@ -1,0 +1,11 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[{"check":"rationale","severity":"low","detail":"B is a reasonable working diagnosis. The explanation for C mentions imperfect sensibility testing but overlooks the conspicuous root displacement and the unseen inferior lesion margin, both reasons to investigate the lesion further.","suggestion":"Add that the extent and origin of this root-displacing lesion warrant further assessment before definitive treatment."}]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"fix","issues":[{"check":"ambiguity","severity":"medium","detail":"The stem asks which study merits consideration. The explanations for B and D say further projections are less promising or could still overlap. That leaves open whether a different lower-exposure projection could answer the question, the condition RXS-7 places on choosing A.","suggestion":"State that after reviewing the adequate conventional views, the dentist determines that further two-dimensional projections will not resolve the relationship. Specify limited-field CBCT in A."}]},
+  {"id":"R05","verdict":"fix","issues":[{"check":"giveaway","severity":"medium","detail":"Only C repeats the conspicuous word 'heat' from 'heat-tolerant' in the stem, so a student can match terms without distinguishing disinfection from sterilization.","suggestion":"Keep the compatibility information and phrase C as 'Clean it and process it in a steam sterilizer.' Use parallel wording for the other methods."}]},
+  {"id":"R06","verdict":"pass","issues":[]},
+  {"id":"R07","verdict":"pass","issues":[]},
+  {"id":"R08","verdict":"pass","issues":[]},
+  {"id":"R09","verdict":"fix","issues":[{"check":"giveaway","severity":"high","detail":"A is the only option with the shortest recall and also has the shortest imaging interval offered. Selecting the most frequent follow-up for the explicitly high-risk patient identifies A without knowing either AAPD interval.","suggestion":"Offer recall and imaging intervals in months of A 3 and 6, B 3 and 3, C 6 and 6, and D 6 and 12. Update the explanations to distinguish a clinical review from an indication for repeat imaging."}]}
+]

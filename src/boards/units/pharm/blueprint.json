@@ -1,69 +1,69 @@
 {
   "unit": "pharm",
-  "items_total": 60,
-  "case_items": 28,
+  "items_total": 84,
+  "case_items": 38,
   "sections": [
-    { "sec": "pharm-interactions", "standalone": 4, "in_cases": 3, "fk": ["FK8"], "cc": ["CC25", "CC26"] },
-    { "sec": "pharm-analgesics", "standalone": 5, "in_cases": 3, "fk": ["FK8"], "cc": ["CC27"] },
-    { "sec": "pharm-opioids", "standalone": 5, "in_cases": 5, "fk": ["FK8"], "cc": ["CC27"] },
-    { "sec": "pharm-antibiotics", "standalone": 5, "in_cases": 3, "fk": ["FK8"], "cc": ["CC26"] },
-    { "sec": "pharm-prophylaxis", "standalone": 3, "in_cases": 3, "fk": ["FK8"], "cc": ["CC26"] },
-    { "sec": "pharm-antifungal-antiviral", "standalone": 2, "in_cases": 1, "fk": ["FK8"], "cc": ["CC25"] },
-    { "sec": "pharm-drugs-change-care", "standalone": 4, "in_cases": 4, "fk": ["FK8"], "cc": ["CC26"] },
-    { "sec": "pharm-oral-effects", "standalone": 1, "in_cases": 1, "fk": ["FK8"], "cc": ["CC25"] },
-    { "sec": "pharm-substance-tobacco", "standalone": 1, "in_cases": 1, "fk": ["FK8"], "cc": ["CC27"] },
-    { "sec": "pharm-pregnancy", "standalone": 2, "in_cases": 4, "fk": ["FK8"], "cc": ["CC25"] }
+    { "sec": "pharm-interactions", "standalone": 8, "in_cases": 3, "fk": ["FK8"], "cc": ["CC26", "CC27"] },
+    { "sec": "pharm-analgesics", "standalone": 5, "in_cases": 4, "fk": ["FK8"], "cc": ["CC27"] },
+    { "sec": "pharm-opioids", "standalone": 8, "in_cases": 8, "fk": ["FK8"], "cc": ["CC25", "CC27"] },
+    { "sec": "pharm-antibiotics", "standalone": 7, "in_cases": 3, "fk": ["FK8"], "cc": ["CC26"] },
+    { "sec": "pharm-prophylaxis", "standalone": 3, "in_cases": 6, "fk": ["FK8"], "cc": ["CC26"] },
+    { "sec": "pharm-antifungal-antiviral", "standalone": 4, "in_cases": 2, "fk": ["FK8"], "cc": ["CC25", "CC26", "CC27"] },
+    { "sec": "pharm-drugs-change-care", "standalone": 4, "in_cases": 5, "fk": ["FK8"], "cc": ["CC26", "CC27"] },
+    { "sec": "pharm-oral-effects", "standalone": 1, "in_cases": 2, "fk": ["FK8"], "cc": ["CC25", "CC26"] },
+    { "sec": "pharm-substance-tobacco", "standalone": 2, "in_cases": 1, "fk": ["FK8"], "cc": ["CC25", "CC27"] },
+    { "sec": "pharm-pregnancy", "standalone": 4, "in_cases": 4, "fk": ["FK8"], "cc": ["CC25", "CC26", "CC27"] }
   ],
   "concepts": [
-    { "concept": "cyp3a-inhibitor-substrate-interactions", "sec": "pharm-interactions", "refs": ["PK-1", "DI-3", "TX-5", "OPI-22"], "hy": "CYP3A inhibitors can raise the levels of several medicines used in dentistry and medical care.", "siblings": 3, "cog": 2, "phase": "plan" },
-    { "concept": "warfarin-antimicrobial-interactions", "sec": "pharm-interactions", "refs": ["DI-1", "DI-2"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "cyp3a-inducers-lower-substrate-levels", "sec": "pharm-interactions", "refs": ["PK-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
-    { "concept": "pk-basics", "sec": "pharm-interactions", "refs": ["PK-3", "PK-4", "PK-5", "PK-6"], "hy": null, "siblings": 1, "cog": 1, "phase": "plan" },
+    { "concept": "cyp3a-inhibitor-substrate-interactions", "sec": "pharm-interactions", "refs": ["PK-1", "DI-3", "TX-5", "OPI-22", "PK-2", "DI-1", "DI-2"], "hy": "CYP3A inhibitors can raise the levels of several medicines used in dentistry and medical care.", "siblings": 3, "cog": 2, "phase": "plan" },
+    { "concept": "warfarin-antimicrobial-interactions", "sec": "pharm-interactions", "refs": ["DI-1", "DI-2", "AB-6"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
+    { "concept": "cyp3a-inducers-lower-substrate-levels", "sec": "pharm-interactions", "refs": ["PK-2", "PK-1"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
+    { "concept": "pk-basics", "sec": "pharm-interactions", "refs": ["PK-3", "PK-4", "PK-5", "PK-6"], "hy": null, "siblings": 4, "cog": 1, "phase": "plan" },
 
-    { "concept": "ada-first-line-acute-dental-pain", "sec": "pharm-analgesics", "refs": ["RX-1", "RX-2"], "hy": "NSAID-based treatment is first-line for acute dental pain in the ADA guideline.", "siblings": 3, "cog": 2, "phase": "plan" },
-    { "concept": "acute-dental-analgesic-dose-ceilings", "sec": "pharm-analgesics", "refs": ["RX-2", "RX-4"], "hy": null, "siblings": 1, "cog": 1, "phase": "tx" },
-    { "concept": "analgesia-in-kidney-and-liver-disease", "sec": "pharm-analgesics", "refs": ["CKD-3", "LIV-5", "RX-2"], "hy": "Kidney and liver disease change the NSAID and acetaminophen plan.", "siblings": 2, "cog": 2, "phase": "plan" },
+    { "concept": "ada-first-line-acute-dental-pain", "sec": "pharm-analgesics", "refs": ["RX-1", "RX-2", "RX-5", "RX-3", "RX-4"], "hy": "NSAID-based treatment is first-line for acute dental pain in the ADA guideline.", "siblings": 3, "cog": 2, "phase": "plan" },
+    { "concept": "acute-dental-analgesic-dose-ceilings", "sec": "pharm-analgesics", "refs": ["RX-2", "RX-4"], "hy": null, "siblings": 2, "cog": 1, "phase": "tx" },
+    { "concept": "analgesia-in-kidney-and-liver-disease", "sec": "pharm-analgesics", "refs": ["CKD-3", "LIV-5", "RX-2", "RX-7", "DI-2", "RX-4"], "hy": "Kidney and liver disease change the NSAID and acetaminophen plan.", "siblings": 2, "cog": 2, "phase": "plan" },
     { "concept": "nsaid-sensitivity-and-asthma", "sec": "pharm-analgesics", "refs": ["RES-4", "RES-5"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
 
     { "concept": "acute-dental-opioid-reserve-and-duration", "sec": "pharm-opioids", "refs": ["RX-3", "OPI-1", "OPI-3"], "hy": "Opioids are reserved for rare acute dental pain situations when first-line care is insufficient.", "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "opioid-and-cns-depressant-risk", "sec": "pharm-opioids", "refs": ["OPI-6", "RES-12"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "opioid-use-disorder-medication-continuity", "sec": "pharm-opioids", "refs": ["OPI-11", "OPI-13"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "overdose-response-and-naloxone", "sec": "pharm-opioids", "refs": ["OPI-17", "OPI-18", "EM-3"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
-    { "concept": "opioid-risk-review-and-pdmp", "sec": "pharm-opioids", "refs": ["OPI-4", "OPI-5", "RX-6"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
-    { "concept": "mme-calculation", "sec": "pharm-opioids", "refs": ["OPI-7"], "hy": null, "siblings": 1, "cog": 1, "phase": "plan" },
-    { "concept": "codeine-tramadol-cyp2d6-children", "sec": "pharm-opioids", "refs": ["OPI-19", "OPI-20", "RX-6"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
+    { "concept": "opioid-and-cns-depressant-risk", "sec": "pharm-opioids", "refs": ["OPI-6", "RES-12", "OPI-7", "OPI-4"], "hy": null, "siblings": 3, "cog": 2, "phase": "plan" },
+    { "concept": "opioid-use-disorder-medication-continuity", "sec": "pharm-opioids", "refs": ["OPI-11", "OPI-13", "OPI-12"], "hy": null, "siblings": 3, "cog": 2, "phase": "plan" },
+    { "concept": "overdose-response-and-naloxone", "sec": "pharm-opioids", "refs": ["OPI-17", "OPI-18", "EM-3", "DM-5", "EM-1"], "hy": null, "siblings": 2, "cog": 2, "phase": "tx" },
+    { "concept": "opioid-risk-review-and-pdmp", "sec": "pharm-opioids", "refs": ["OPI-4", "OPI-5", "RX-6", "OPI-2"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
+    { "concept": "mme-calculation", "sec": "pharm-opioids", "refs": ["OPI-7"], "hy": null, "siblings": 2, "cog": 1, "phase": "plan" },
+    { "concept": "codeine-tramadol-cyp2d6-children", "sec": "pharm-opioids", "refs": ["OPI-19", "OPI-20", "RX-6"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
 
-    { "concept": "pulpitis-and-apical-periodontitis-antibiotic-stewardship", "sec": "pharm-antibiotics", "refs": ["AB-1", "AB-2"], "hy": "Pulpitis and symptomatic apical periodontitis do not become antibiotic indications merely because care is delayed.", "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "apical-abscess-antibiotic-regimens", "sec": "pharm-antibiotics", "refs": ["AB-3", "AB-4", "AB-7"], "hy": "Systemic signs and availability of definitive care change the antibiotic plan.", "siblings": 3, "cog": 3, "phase": "plan" },
-    { "concept": "penicillin-allergy-antibiotic-alternatives", "sec": "pharm-antibiotics", "refs": ["AB-5"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "antibiotic-reassessment-and-stop-timing", "sec": "pharm-antibiotics", "refs": ["AB-6"], "hy": null, "siblings": 1, "cog": 2, "phase": "fu" },
+    { "concept": "pulpitis-and-apical-periodontitis-antibiotic-stewardship", "sec": "pharm-antibiotics", "refs": ["AB-1", "AB-2", "AB-4", "AB-3"], "hy": "Pulpitis and symptomatic apical periodontitis do not become antibiotic indications merely because care is delayed.", "siblings": 3, "cog": 2, "phase": "plan" },
+    { "concept": "apical-abscess-antibiotic-regimens", "sec": "pharm-antibiotics", "refs": ["AB-3", "AB-4", "AB-7", "AB-5"], "hy": "Systemic signs and availability of definitive care change the antibiotic plan.", "siblings": 3, "cog": 3, "phase": "plan" },
+    { "concept": "penicillin-allergy-antibiotic-alternatives", "sec": "pharm-antibiotics", "refs": ["AB-5", "AB-6", "DI-1", "AB-3"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
+    { "concept": "antibiotic-reassessment-and-stop-timing", "sec": "pharm-antibiotics", "refs": ["AB-6", "AB-3", "AB-5", "AB-4"], "hy": null, "siblings": 2, "cog": 2, "phase": "fu" },
 
-    { "concept": "aha-prophylaxis-regimen-and-timing", "sec": "pharm-prophylaxis", "refs": ["IE-5"], "hy": "AHA prophylaxis uses a single preprocedure regimen, with route and allergy history shaping the drug.", "siblings": 2, "cog": 2, "phase": "prev" },
-    { "concept": "prophylaxis-penicillin-allergy-options", "sec": "pharm-prophylaxis", "refs": ["IE-5", "IE-6", "IE-7"], "hy": "Severe penicillin reactions rule out cephalosporins, and clindamycin is no longer recommended.", "siblings": 2, "cog": 2, "phase": "prev" },
-    { "concept": "prophylaxis-with-current-antibiotic-course", "sec": "pharm-prophylaxis", "refs": ["IE-9", "IE-10"], "hy": null, "siblings": 1, "cog": 2, "phase": "prev" },
+    { "concept": "aha-prophylaxis-regimen-and-timing", "sec": "pharm-prophylaxis", "refs": ["IE-5", "IE-2", "IE-4"], "hy": "AHA prophylaxis uses a single preprocedure regimen, with route and allergy history shaping the drug.", "siblings": 3, "cog": 2, "phase": "prev" },
+    { "concept": "prophylaxis-penicillin-allergy-options", "sec": "pharm-prophylaxis", "refs": ["IE-5", "IE-6", "IE-7", "PG-4", "PG-7", "IE-2", "IE-4", "IE-10"], "hy": "Severe penicillin reactions rule out cephalosporins, and clindamycin is no longer recommended.", "siblings": 3, "cog": 2, "phase": "prev" },
+    { "concept": "prophylaxis-with-current-antibiotic-course", "sec": "pharm-prophylaxis", "refs": ["IE-9", "IE-10", "IE-6", "IE-5", "IE-2", "IE-4"], "hy": null, "siblings": 2, "cog": 2, "phase": "prev" },
     { "concept": "prosthetic-joint-prophylaxis-shared-decision", "sec": "pharm-prophylaxis", "refs": ["PJ-1", "PJ-2", "PJ-3"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
 
-    { "concept": "inhaled-steroid-related-candidiasis", "sec": "pharm-antifungal-antiviral", "refs": ["RES-6", "AF-1"], "hy": null, "siblings": 1, "cog": 2, "phase": "prev" },
-    { "concept": "oral-candidiasis-antifungal-regimens", "sec": "pharm-antifungal-antiviral", "refs": ["AF-1", "AF-2"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
-    { "concept": "herpes-labialis-valacyclovir", "sec": "pharm-antifungal-antiviral", "refs": ["AV-1"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
+    { "concept": "inhaled-steroid-related-candidiasis", "sec": "pharm-antifungal-antiviral", "refs": ["RES-6", "AF-1", "AV-1"], "hy": null, "siblings": 2, "cog": 2, "phase": "prev" },
+    { "concept": "oral-candidiasis-antifungal-regimens", "sec": "pharm-antifungal-antiviral", "refs": ["AF-1", "AF-2", "DI-2", "DI-1"], "hy": null, "siblings": 2, "cog": 2, "phase": "tx" },
+    { "concept": "herpes-labialis-valacyclovir", "sec": "pharm-antifungal-antiviral", "refs": ["AV-1"], "hy": null, "siblings": 2, "cog": 2, "phase": "tx" },
 
     { "concept": "anticoagulant-and-antiplatelet-medication-management", "sec": "pharm-drugs-change-care", "refs": ["AC-1", "AC-3", "AC-4", "AC-5"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "calcineurin-inhibitor-dental-drug-interactions", "sec": "pharm-drugs-change-care", "refs": ["TX-5", "TX-6"], "hy": "Macrolides, azoles and NSAIDs can change risk for patients taking cyclosporine or tacrolimus.", "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "vasoconstrictor-drug-interactions", "sec": "pharm-drugs-change-care", "refs": ["VC-3", "VC-5"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
+    { "concept": "calcineurin-inhibitor-dental-drug-interactions", "sec": "pharm-drugs-change-care", "refs": ["TX-5", "TX-6", "GE-1", "PK-1"], "hy": "Macrolides, azoles and NSAIDs can change risk for patients taking cyclosporine or tacrolimus.", "siblings": 2, "cog": 2, "phase": "plan" },
+    { "concept": "vasoconstrictor-drug-interactions", "sec": "pharm-drugs-change-care", "refs": ["VC-3", "VC-5", "PG-4"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
     { "concept": "glucocorticoid-adrenal-risk-and-dental-stress", "sec": "pharm-drugs-change-care", "refs": ["END-10", "END-11"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
-    { "concept": "glucagon-for-severe-hypoglycemia", "sec": "pharm-drugs-change-care", "refs": ["DM-5"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
+    { "concept": "glucagon-for-severe-hypoglycemia", "sec": "pharm-drugs-change-care", "refs": ["DM-5", "DM-4"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
     { "concept": "antiresorptive-mronj-risk", "sec": "pharm-drugs-change-care", "refs": ["MR-3", "MR-5", "MR-6"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
 
-    { "concept": "drug-associated-dry-mouth", "sec": "pharm-oral-effects", "refs": ["XE-1"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
+    { "concept": "drug-associated-dry-mouth", "sec": "pharm-oral-effects", "refs": ["XE-1", "AF-1", "RES-6"], "hy": null, "siblings": 2, "cog": 2, "phase": "dx" },
     { "concept": "drug-associated-gingival-enlargement", "sec": "pharm-oral-effects", "refs": ["GE-1"], "hy": null, "siblings": 1, "cog": 2, "phase": "dx" },
 
-    { "concept": "tobacco-cessation-medicines-and-support", "sec": "pharm-substance-tobacco", "refs": ["TOB-1"], "hy": "Medication and quitline support are available options for smoking cessation.", "siblings": 1, "cog": 2, "phase": "prev" },
-    { "concept": "methamphetamine-associated-oral-findings", "sec": "pharm-substance-tobacco", "refs": ["SU-1"], "hy": null, "siblings": 1, "cog": 1, "phase": "dx" },
+    { "concept": "tobacco-cessation-medicines-and-support", "sec": "pharm-substance-tobacco", "refs": ["TOB-1"], "hy": "Medication and quitline support are available options for smoking cessation.", "siblings": 2, "cog": 2, "phase": "prev" },
+    { "concept": "methamphetamine-associated-oral-findings", "sec": "pharm-substance-tobacco", "refs": ["SU-1", "GE-1"], "hy": null, "siblings": 1, "cog": 1, "phase": "dx" },
 
     { "concept": "dental-care-and-medicine-safety-in-pregnancy", "sec": "pharm-pregnancy", "refs": ["PG-1", "PG-4", "PG-5"], "hy": null, "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "nsaid-timing-in-pregnancy", "sec": "pharm-pregnancy", "refs": ["PG-6"], "hy": "The NSAID risk changes around 20 and 30 weeks of gestation.", "siblings": 2, "cog": 2, "phase": "plan" },
-    { "concept": "tetracycline-effects-on-developing-teeth", "sec": "pharm-pregnancy", "refs": ["PG-7"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
-    { "concept": "pregnancy-lactation-drug-labeling", "sec": "pharm-pregnancy", "refs": ["PG-8", "PG-9"], "hy": null, "siblings": 1, "cog": 1, "phase": "clear" }
+    { "concept": "nsaid-timing-in-pregnancy", "sec": "pharm-pregnancy", "refs": ["PG-6", "RX-4"], "hy": "The NSAID risk changes around 20 and 30 weeks of gestation.", "siblings": 3, "cog": 2, "phase": "plan" },
+    { "concept": "tetracycline-effects-on-developing-teeth", "sec": "pharm-pregnancy", "refs": ["PG-7", "PG-6"], "hy": null, "siblings": 1, "cog": 2, "phase": "plan" },
+    { "concept": "pregnancy-lactation-drug-labeling", "sec": "pharm-pregnancy", "refs": ["PG-8", "PG-9", "PG-10"], "hy": null, "siblings": 2, "cog": 1, "phase": "clear" }
   ],
   "cases": [
     {
@@ -179,6 +179,158 @@
         { "phase": "plan", "concept": "dental-care-and-medicine-safety-in-pregnancy", "refs": ["PG-5"] },
         { "phase": "plan", "concept": "nsaid-timing-in-pregnancy", "refs": ["PG-6"] },
         { "phase": "plan", "concept": "nsaid-timing-in-pregnancy", "refs": ["PG-6"] }
+      ]
+    },
+    {
+      "id": "c-pharm-0008",
+      "units": [
+        "pharm"
+      ],
+      "box": {
+        "patient": "Female, 68 years old",
+        "cc": "\"My upper left tooth has hurt since it broke yesterday.\"",
+        "hx": [
+          "Bioprosthetic aortic valve, sinusitis",
+          "Doxycycline twice daily, day 3 of 7",
+          "Penicillin allergy reported after a mild, flat rash on day 5 without hives, swelling or breathing difficulty"
+        ],
+        "findings": [
+          "Blood pressure 128/76 mm Hg",
+          "Vertical root fracture of tooth 13"
+        ]
+      },
+      "items": [
+        {
+          "phase": "prev",
+          "concept": "aha-prophylaxis-regimen-and-timing",
+          "refs": [
+            "IE-2",
+            "IE-4",
+            "IE-5"
+          ]
+        },
+        {
+          "phase": "prev",
+          "concept": "prophylaxis-penicillin-allergy-options",
+          "refs": [
+            "IE-2",
+            "IE-4",
+            "IE-5",
+            "IE-6",
+            "IE-7",
+            "IE-10"
+          ]
+        },
+        {
+          "phase": "prev",
+          "concept": "prophylaxis-with-current-antibiotic-course",
+          "refs": [
+            "IE-2",
+            "IE-4",
+            "IE-9",
+            "IE-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-pharm-0009",
+      "units": [
+        "pharm"
+      ],
+      "box": {
+        "patient": "Female, 43 years old",
+        "cc": "\"My jaw has ached since surgery two days ago.\"",
+        "hx": [
+          "Hypothyroidism",
+          "Levothyroxine (Synthroid®)",
+          "Oxycodone 5 mg with acetaminophen 325 mg (Percocet®), four tablets in the past 24 hours",
+          "Surgical extraction of tooth 17 two days ago"
+        ],
+        "findings": [
+          "Blood pressure 118/74 mm Hg",
+          "Intact clot at the extraction site"
+        ]
+      },
+      "items": [
+        {
+          "phase": "plan",
+          "concept": "mme-calculation",
+          "refs": [
+            "OPI-7"
+          ]
+        },
+        {
+          "phase": "tx",
+          "concept": "acute-dental-analgesic-dose-ceilings",
+          "refs": [
+            "RX-4"
+          ]
+        },
+        {
+          "phase": "plan",
+          "concept": "opioid-risk-review-and-pdmp",
+          "refs": [
+            "OPI-5",
+            "OPI-4"
+          ]
+        },
+        {
+          "phase": "plan",
+          "concept": "opioid-and-cns-depressant-risk",
+          "refs": [
+            "OPI-6",
+            "OPI-4",
+            "OPI-7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-pharm-0010",
+      "units": [
+        "pharm"
+      ],
+      "box": {
+        "patient": "Female, 68 years old",
+        "cc": "\"My mouth has felt dry for three months and sore for a week.\"",
+        "hx": [
+          "Depression and asthma",
+          "Amitriptyline 75 mg nightly and fluticasone propionate by manually actuated metered-dose inhaler",
+          "Last dental visit eight months ago"
+        ],
+        "findings": [
+          "Blood pressure 126/78 mm Hg",
+          "Scant saliva in the floor of the mouth",
+          "White plaques wipe away from the buccal mucosa, leaving red areas"
+        ]
+      },
+      "items": [
+        {
+          "phase": "plan",
+          "concept": "vasoconstrictor-drug-interactions",
+          "refs": [
+            "VC-3",
+            "VC-5"
+          ]
+        },
+        {
+          "phase": "tx",
+          "concept": "drug-associated-dry-mouth",
+          "refs": [
+            "XE-1",
+            "AF-1",
+            "RES-6"
+          ]
+        },
+        {
+          "phase": "prev",
+          "concept": "inhaled-steroid-related-candidiasis",
+          "refs": [
+            "RES-6",
+            "AF-1"
+          ]
+        }
       ]
     }
   ]

@@ -1,4 +1,4 @@
-# Boards hub: what the next session does (handoff, updated 2026-12-19)
+# Boards hub: what the next session does (handoff, updated 2026-12-21)
 
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
@@ -66,26 +66,24 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
-**The image record is built** (T-22, 2026-12-19; `tasks/T-22.md`): opath and rad can start their part A.
-- How to add an image: `src/boards/images/README.md`. Five starter images, all CC BY from PMC case reports, licenses
-  read in each article's XML and rechecked (`node tools/boards/check-image-licenses.mjs`): `img-opath-0001` (leukoplakia,
-  ventral tongue), `0002` (reticular lichen planus, small: 374 px), `0003` (lower-lip mucocele), `0004` (multilocular
-  radiolucency, right mandible: the article's basal cell ameloblastoma, so a question says "ameloblastoma"), `img-rad-0001`
-  (periapical radiolucency, small and soft: 224 px). What each shows is in its record's `shows`, never published.
-- **Open:** a bitewing with obvious interproximal caries (the starter candidate was too small and faint; CC BY ones
-  are scarce, many carry AI boxes); sharper replacements for 0002 and rad-0001 when part A finds them. Images inside
-  the notes aren't built (items and cases only). T-15 writes the About page's `#image-credits` list from the records.
-- Part A plans which images each item reads (an `img` per blueprint row) and adds them the same way: crop, no labels or
-  tooth numbers, R/L markers kept, an alt text without the diagnosis (the build fails an alt or credit naming the key).
+**Rad Parts A and B complete** (U6, 2026-12-20). All 60 checked, 30 in seven cases.
+For Sam's sample, keep the [source limits](verify/rad-notes/review.md). Review 0166 for persistent numbness
+after implant placement and 0163 for the historical 2012 periodontal example. Figures are on.
+The first three cases and questions 0145, 0147 and 0156 use six licensed radiographs.
+At the next source review, add a direct citation for 0115 on why shape alone cannot identify a granuloma.
+Next free ID is `b-rad-0167`.
 
-**Gpath Part A complete** (U4, 2026-12-19). [Review](verify/gpath-notes/review.md).
-- Part B starts at `b-gpath-0101`. Write the cheek wound, anticoagulation and oral tumor cases first
-  (4/3/4), then one standalone per concept. Concept refs cover both siblings. Aim for levels 3/23/10
-  and four negative standalones. Include the clinical context for FK6 and FK5.
-- Keep PT/INR and PTT or anti-Xa in their monitoring contexts. Avoid inferring isolated pathway defects
-  from lab results, drug changes, clearance thresholds or emergency protocols. Use TNM components
-  without assigning a stage group. Treat oral signs as clues. Keep grade distinct from spread.
-- Verify the questions before switching to taught. Sam's ten-question sample follows Part B.
+**Image records built** (T-22). See `src/boards/images/README.md`. Rad supplied a caries bitewing and
+a sharper alternative to `img-rad-0001`. The original remains available. Opath can use its four starter
+images and should look for a sharper `img-opath-0002`. Images in notes are not supported.
+T-15 writes the About page's `#image-credits` list.
+
+**Gpath Parts A and B complete** (U4, 2026-12-19). All 36 checked, including 11 across three cases.
+Next free ID is `b-gpath-0140`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
+Keep assay questions in their monitoring contexts. Avoid drug changes, clearance thresholds and
+diagnoses from isolated oral signs. Separate grade from spread and use TNM components without assigning a stage group.
+For coagulation, distinguish factor II (prothrombin) from IIa (thrombin). One excerpt in GHE-4
+conflates them. The record's claim distinguishes them and the questions avoid the source's wording.
 
 **Micro Parts A and B complete** (U3, 2026-12-18). All 60 checked, including 18 across five cases.
 The next available ID is `b-micro-0165`. Keep the [source limits](verify/micro-notes/review.md) in mind for
@@ -211,41 +209,19 @@ For the yearly source review, check the adult DC/TMD criteria (2014) and NHS tri
   "most" or the 0.05 mg figure (VC-5). Sources a cloud session can't read: `local-anesthesia-techniques` (LA-29 to LA-31)
   and `facial-palsy-dental` (LA-40); AAPD's table quotes match only through pypdf.
 
-**For T-21 when perio grows to 84 (part B),** from stage 4b:
-- **Write again, new ids, the four dropped concepts** (blueprint concept: the dropped item): surgical-hygiene-readiness
-  (0117, case 5), radiographic-assessment-limits (0104 case 1, 0138 standalone), prognosis-prediction-limits (0153),
-  supportive-care-interval (0118, case 5). The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short by exactly
-  these. The flags, in `verify/perio-r3/` and `perio-r4/`: 0104 a mirror pair in a NOT item (one absolute option against
-  one "case by case"); 0118 a stem that named the surgery 0116 asks about (case items also show one at a time); 0153 "every
-  system" overreach and a sensitivity/predictive-value mix-up; 0138 a hedge only the key had; 0117 a timeline that
-  contradicted 0116's.
-- **`c-perio-0005` has 2 items** (0116, 0119), under IDG p. 21's 3 to 6: give it a third decision that doesn't name the
-  surgery's type.
-- **Negatives:** 5 of 58 (8.6%, lint's 10 to 20%): add at least 4 EXCEPT, NOT or LEAST items as perio grows.
-- **The extra refs** the count check lists (19 lines, in the PR) are facts an item's explanation or why lines lean on
-  beyond its blueprint row; add them to the blueprint rows or leave them.
+**Perio Part B complete** (2026-12-21). All 84 checked, 42 in 12 cases. Next ID is
+`b-perio-0187`. Keep case 0010 in perio. For single-file checks use
+`--items docs/boards/verify/perio-growth.cjs` to include its two medcx questions.
+For Sam’s spot check, review 0102 on grade modifiers, 0167 on the EFP surgical endpoint
+and 0168 on estimated attachment loss. Keep MG-3 and MG-4 out of answer keys.
+At source review, complete the PT-4 excerpt on repeat instrumentation and the MG-1
+excerpt on CEJ visibility. Add a direct citation on how the bone crest affects crown margin
+placement in the explanation for 0179. See the [review history](HISTORY.md).
 
-**For T-21 when medcx grows to 84 (part B),** from stage 4b:
-- **Write again, new ids, the twelve dropped concepts** (blueprint concept: the dropped item): ie-prophylaxis-high-risk-cardiac-history
-  (0103, case 1), ada-dental-bp-action (0102 case 1, 0110 case 3, 0132 standalone), local-hemostasis (0116, case 4),
-  seizure-first-aid (0129, case 8), history-conditions-and-current-function (0131), doac-dental-management (0141),
-  cirrhosis-hemostasis-and-labs (0148), antiresorptive-risk-and-drug-holiday (0152), pregnancy-dental-care-and-medications
-  (0155), cancer-treatment-blood-counts (0117, case 5). The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short by
-  exactly these. Each failed on a giveaway or a second defensible answer: the round tables in `verify/medcx-r2/` say how,
-  so a rewrite starts from the flag. The BP items: a key that isn't the one cautious option among three "Proceed" or
-  "Treat now" options. 0117: the archived NIDCR 75,000/mm³ line was flagged three times; key a platelet item on a
-  current source or on the consult, not on one number.
-- **Enrich three explanations** (correct as they are; round 3 asked for more): `b-medcx-0126`, say why epinephrine is
-  fine in stable sickle cell disease (SCD-5's conditions: the older advice to avoid vasoconstrictors isn't supported);
-  `b-medcx-0130`, tie the stroke signs to his sickle cell disease and say to tell EMS about the earlier episode;
-  `b-medcx-0118`, rewrite the stem around counts drawn 3 days ago ("today's blood draw" points to "within 24 hours").
-  Each edit is a changed item: one more fresh check.
-- **The blueprint:** the seven benchmark items' concepts aren't in medcx's blueprint (the count check's UNKNOWN-CONCEPT
-  lines); add them. Two overlap #91 items: `b-medcx-0113` with bench `0003`, and `0124` with bench `0009`. Keep one
-  angle each.
-- **The extra refs** the count check lists (0101 ASA-4, 0115 AC-5, 0120 RES-9, 0122 RES-8, 0126 SCD-4, 0128 SYN-3,
-  0140 AC-5) are facts the item's explanation or why lines lean on beyond its blueprint row; add them to the blueprint
-  rows or leave them.
+**Medcx Part B complete** (2026-12-20). All 84 checked, 42 in cases including the two shared with
+`c-perio-0010`. Keep the shared case in perio. For single-file review of medcx’s own cases use
+`--items docs/boards/verify/medcx-growth.cjs`. Retired 0113, 0115 and 0118. See the
+[review history](HISTORY.md) and use `node tools/boards/item-sheet.js medcx --sample 10` for Sam’s spot check.
 
 **Infect is complete at 36** (#641, 2026-12-11: every blueprint item checked, nothing dropped). If it grows, the
 blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond their blueprint row (the count check's
@@ -302,8 +278,11 @@ have five and four questions respectively. Next free ID is `b-oper-0190`.
   `conditions`, and the fact gaps (amalgam preparation rules, cusp capping, matrices, polishing, hypersensitivity, shade
   terms, the eta phase, shrinkage figures, adhesive generations, peroxide strengths, alloy types, impression materials).
 
-**For T-21 when pharm grows to 84:** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
-the INR with warfarin at sustained doses (0102 is silent on it).
+**Pharm Part B complete** (2026-12-21). All 84 checked, 38 in ten cases. Next ID is
+`b-pharm-0181`. RX-5 now has both missing quotes. DI-4 covers repeated acetaminophen
+doses with warfarin. For Sam’s spot check, compare the adult cephalexin dose in 0158
+with the AHA table (IE-5) and review 0163 on naloxone with concurrent lorazepam.
+The [history](HISTORY.md) links all rounds.
 
 **Fact sources still to read:** `endo-outcomes-cos-2025` (EN-89) and `aap-mucogingival-2018` (MG-3), saved by Sam as
 `.cache/boards-sources/<key>.local.pdf`, then a verifier pass (the inbox on `main`, T-21's table). Key nothing on them.
@@ -317,8 +296,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Part A done** (2026-12-19). Part B is next. **The image record is built** (T-22, 2026-12-19), so opath
-   and rad are next (part A each); then medcx, pharm and perio grow to 84.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). Opath Part A is underway with Claude. Gemini is handling the remaining oms and anat work. Medcx, pharm and perio are complete at 84 each. Opath Part B follows its Part A.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.
