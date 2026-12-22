@@ -2134,6 +2134,2230 @@
    ]
   },
   {
+   "id": "ULV-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A traumatic oral ulcer should heal within about 2 weeks once the cause is removed (longer in immunocompromised patients). An ulcer that does not heal needs a biopsy (histopathologic examination), because a persistent ulcer, especially an indurated one, can be squamous cell carcinoma.",
+   "conditions": "Source is a 2023 case report whose discussion states the rule; the 2-week figure is a clinical rule of thumb, not a trial result. UK NICE uses 3 weeks for referral of unexplained ulceration (BX-11): name the source if an item keys a number. Biopsy technique: BX-5..BX-7.",
+   "stem_names": [
+    "2 weeks"
+   ],
+   "cites": [
+    {
+     "src": "ijscr-traumatic-ulcer-2023",
+     "loc": "Discussion / Fig. 5 algorithm",
+     "quote": "Traumatic ulcers should heal within 2 weeks of the removal of the injury's factor. This period can be longer, especially in immunologically compromised patients."
+    },
+    {
+     "src": "ijscr-traumatic-ulcer-2023",
+     "loc": "Discussion",
+     "quote": "A persistent ulcer can be a sign of squamous cell carcinoma, particularly when associated with any induration"
+    },
+    {
+     "src": "ijscr-traumatic-ulcer-2023",
+     "loc": "Highlights",
+     "quote": "A non-healing oral ulcer must have a histopathological investigation."
+    }
+   ],
+   "see": [
+    "ULV-2",
+    "BX-5",
+    "BX-11"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "traumatic-ulcer",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-2",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Traumatic ulcerative granuloma with stromal eosinophilia (TUGSE; eosinophilic ulcer) is an uncommon, self-limited solitary ulcer with raised, indurated borders, usually on the tongue, buccal mucosa or lip. It can look like a malignancy, so it is often biopsied; it tends to recur if the trauma persists.",
+   "conditions": "Single case report with brief review. Don't key a recurrence rate.",
+   "cites": [
+    {
+     "src": "njms-eosinophilic-ulcer-2015",
+     "loc": "Discussion",
+     "quote": "Eosinophilic ulcer of the mucosa is an uncommon self-limited oral condition that clinically manifests as a solitary ulceration with elevated indurated borders affecting tongue, buccal mucosa, or lip with pathogenesis still unclear, however, it may resemble malignancies"
+    },
+    {
+     "src": "njms-eosinophilic-ulcer-2015",
+     "loc": "Discussion",
+     "quote": "However, recurrence is common, particularly if there is persistent trauma."
+    }
+   ],
+   "see": [
+    "ULV-1"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "traumatic-ulcer",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Recurrent aphthous stomatitis (RAS) is one of the most common oral mucosal diseases (average prevalence about 20%). Ulcers favor nonkeratinized mucosa (labial and buccal mucosa, floor of mouth, ventral tongue, soft palate) and are uncommon on the gingiva and hard palate. RAS is classified by size, number and morphology into minor, major and herpetiform types.",
+   "conditions": "The 20% figure is an average from a literature review (D'Amario 2025), not a single survey: don't key it as a US prevalence. Keratinized dorsal tongue can be involved occasionally (Elias 2022).",
+   "stem_names": [
+    "about 20%"
+   ],
+   "cites": [
+    {
+     "src": "dj-ras-tx-2025",
+     "loc": "Introduction",
+     "quote": "Recurrent aphthous stomatitis (RAS) is one of the most common conditions affecting the oral mucosa, with an average prevalence of 20% in the population"
+    },
+    {
+     "src": "dpc-ras-2021",
+     "loc": "Clinical features",
+     "quote": "It usually occurs on non-keratinized surfaces, particularly the labial and buccal mucosa and the floor of the mouth, although it is uncommon on the gingiva, palate, or the back of the tongue"
+    },
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Clinical features",
+     "quote": "Aphthous ulcers are also classified based on size, number, and morphology into minor, major, and herpetiform subtypes"
+    }
+   ],
+   "see": [
+    "ULV-4",
+    "ULV-5",
+    "ULV-9"
+   ],
+   "units": [
+    "opath",
+    "medcx"
+   ],
+   "topic": "aphthous-stomatitis",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-4",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Minor aphthae (Mikulicz) are the most common form (about 80% of patients): one to five round or oval ulcers 3-10 mm across with a gray-yellow base and red halo, on nonkeratinized mucosa, healing in about 7-14 days without scarring.",
+   "conditions": "Reviews give 7-10 days (D'Amario) or 7-14 days and 'within 2 weeks' (Elias): key 'within 2 weeks, no scar', not an exact day count.",
+   "cites": [
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Minor RAS",
+     "quote": "The minor form, also known as Mikulicz ulcer, is the most common, accounting for approximately 80% of the patients."
+    },
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Minor RAS",
+     "quote": "They have a predilection for the non-keratinized oral epithelium and usually heal within 2 weeks without scarring"
+    },
+    {
+     "src": "dj-ras-tx-2025",
+     "loc": "Clinical variants",
+     "quote": "Minor aphthous ulcers: These are the most common form, typically presenting with one to five lesions, each 3–10 mm in size, round or oval, with a gray/yellow base, and erythematous edges."
+    }
+   ],
+   "see": [
+    "ULV-3",
+    "ULV-5"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "aphthous-stomatitis",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-5",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Major aphthae (Sutton disease, periadenitis mucosa necrotica recurrens; about 5-10% of RAS) are deeper ulcers generally over 1 cm, often solitary, favoring the lips, soft palate and oropharynx, lasting 2-6 weeks and often healing with scars; they are more frequent in HIV. Herpetiform aphthae are the least common type: crops of many (up to 100) 1-3 mm ulcers that can merge, on nonkeratinized mucosa, to be told apart from primary herpetic gingivostomatitis.",
+   "conditions": "Not everyone agrees herpetiform ulcers are RAS (Baccaglini 2011). Herpetiform aphthae are not caused by HSV; the name describes the look.",
+   "cites": [
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Major RAS",
+     "quote": "The major RAS, also known as periadenitis mucosa necrotica recurrens or Sutton's disease, affects approximately 5–10% of all RAS patients."
+    },
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Major RAS",
+     "quote": "These major aphthae typically form on the lips, soft palate, and oropharynx and often cause scarring."
+    },
+    {
+     "src": "dj-ras-tx-2025",
+     "loc": "Clinical variants",
+     "quote": "Major aphthous ulcers: These ulcers are larger (1–3 cm in diameter), deeper, and take longer to heal (2–6 weeks)."
+    },
+    {
+     "src": "dj-ras-tx-2025",
+     "loc": "Clinical variants",
+     "quote": "Herpetiform ulcers: This variant involves a much higher number of smaller lesions (1–3 mm), with up to 100 ulcers at once."
+    },
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Herpetiform RAS",
+     "quote": "With their herpetiform morphology, they must be differentiated from the ulcers of primary herpetic gingivostomatitis"
+    },
+    {
+     "src": "ijd-ras-2022",
+     "loc": "HIV",
+     "quote": "There is also a higher occurrence of aphthae among HIV patients, particularly major aphthae."
+    }
+   ],
+   "see": [
+    "ULV-4",
+    "ULV-7"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "aphthous-stomatitis",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Aphthous-like ulcers can be a sign of systemic disease, and RAS is a diagnosis made after these are considered: Behcet syndrome (an autoimmune vasculitis with recurrent oral and genital ulcers, uveitis, skin lesions, arthritis), inflammatory bowel disease (Crohn disease, ulcerative colitis), gluten-sensitive enteropathy (celiac disease), hematinic deficiencies (iron, B12, folate), cyclic neutropenia, HIV, MAGIC syndrome and PFAPA. Ulcers with celiac disease may not be true RAS.",
+   "conditions": "Lists from two reviews (Elias 2022; Baccaglini 2011 'Urban Legends'). Baccaglini found complex aphthosis is not a mild form of Behcet disease in North America or Western Europe.",
+   "cites": [
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Systemic associations",
+     "quote": "Behçet's syndrome is an autoimmune vasculitis that gives rise to recurrent oral and genital ulcerations, arthritis, pustular vasculitic cutaneous lesions, uveitis, and retinitis."
+    },
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Systemic associations",
+     "quote": "Another autoimmune condition which may include aphthae as part of the clinical manifestations is inflammatory bowel disease."
+    },
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Systemic associations",
+     "quote": "A hematologic disease that produces oral aphthae is cyclic neutropenia."
+    },
+    {
+     "src": "baccaglini-ras-2011",
+     "loc": "Abstract",
+     "quote": "Oral ulcers may be associated with celiac disease; however, these ulcers may not be RAS"
+    },
+    {
+     "src": "baccaglini-ras-2011",
+     "loc": "Systemic diseases",
+     "quote": "These include celiac disease (CD), vitamin B12 deficiency, iron deficiency anemia, HIV/AIDS, cyclic neutropenia, Reiter’s syndrome etc."
+    },
+    {
+     "src": "baccaglini-ras-2011",
+     "loc": "Abstract",
+     "quote": "Complex aphthosis is not a mild form of BD in North America or Western Europe"
+    }
+   ],
+   "see": [
+    "ULV-3",
+    "ULV-7"
+   ],
+   "units": [
+    "opath",
+    "medcx"
+   ],
+   "topic": "aphthous-stomatitis",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "PFAPA syndrome (periodic fever, aphthous stomatitis, pharyngitis, cervical adenitis) begins in early childhood (fever onset before age 5; commonly ages 1-4) with fevers of 2-7 days recurring with clockwork periodicity, plus aphthae, pharyngitis or cervical adenopathy; cyclic neutropenia must be excluded. It seldom lasts past age 10, and a dose or two of oral corticosteroid ends a flare.",
+   "conditions": "Diagnostic criteria have low specificity (Baccaglini 2011). The aphthae are small (<5 mm), few, and heal in 5-10 days.",
+   "cites": [
+    {
+     "src": "ijd-ras-2022",
+     "loc": "PFAPA",
+     "quote": "Commonly between the ages of 1 and 4 years, PFAPA is first evident with abrupt fevers for 2–7 days, pharyngitis with or without tonsillar exudates, cervical lymphadenopathy, and aphthous ulcers."
+    },
+    {
+     "src": "ijd-ras-2022",
+     "loc": "PFAPA",
+     "quote": "The PFAPA syndrome seldom lasts beyond 10 years of age."
+    },
+    {
+     "src": "baccaglini-ras-2011",
+     "loc": "PFAPA",
+     "quote": "The diagnosis is established on the basis of clinical criteria that require the presence of a recurrent fever of early onset (<5 years) with a clockwork periodicity (usual interval <4 weeks) and ≥1 of the 3 associated symptoms (aphthosis, cervical adenitis, and pharyngitis), in the absence of upper respiratory tract infections and cyclic neutropenia"
+    },
+    {
+     "src": "baccaglini-ras-2011",
+     "loc": "PFAPA",
+     "quote": "just one or two doses of either prednisone or prednisolone (1–2 mg/kg/dose) normally result in rapid resolution of fever and the associated symptoms"
+    }
+   ],
+   "see": [
+    "ULV-6"
+   ],
+   "units": [
+    "opath",
+    "peds"
+   ],
+   "topic": "aphthous-stomatitis",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Primary herpetic gingivostomatitis (PHGS) is the most representative manifestation of primary HSV infection in children (about 13-30% of HSV-related disease). Fever, malaise and lymphadenopathy come first, then vesicles that rupture to ulcers on any oral mucosa plus generalized acute marginal gingivitis (gum swelling and bleeding), the key clinical clue. In a Taiwanese pediatric series the median age was 2 years and fever lasted about 5 days on average.",
+   "conditions": "Series: 282 inpatients under 19 years with culture-confirmed HSV, Chang Gung, 2012-2016 (Huang 2020); ulcers sat equally in anterior and posterior mouth, so posterior lesions alone don't rule it out. Virus biology: VRL-1, VRL-2; antivirals: AV-*.",
+   "stem_names": [
+    "Huang 2020"
+   ],
+   "cites": [
+    {
+     "src": "bmcid-phgs-2020",
+     "loc": "Background",
+     "quote": "Among the HSV-infected related diseases in children, primary herpetic gingivostomatitis (PHGS) is the most representative clinical manifestation in a proportion of around 13–30%"
+    },
+    {
+     "src": "bmcid-phgs-2020",
+     "loc": "Discussion",
+     "quote": "the lesions may extend to the anterior part of the oral cavity with the presentation of gingivitis (as gum swelling/bleeding), which are key features for a clinical diagnosis of PHGS"
+    },
+    {
+     "src": "jfmpc-oral-viral-2020",
+     "loc": "HSV-1",
+     "quote": "Primary herpes infections are usually accompanied by prodromal symptoms or systemic symptoms that include fever, headache, malaise, nausea, vomiting, and lymphadenopathy."
+    },
+    {
+     "src": "jfmpc-oral-viral-2020",
+     "loc": "HSV-1",
+     "quote": "HSV-1 infection of oral cavity included are vesicles as well as ulcerations that appear on the oral mucosa and generalized acute marginal gingivitis, often follows prodromal symptoms."
+    },
+    {
+     "src": "bmcid-phgs-2020",
+     "loc": "Results",
+     "quote": "Median age of the patients was 2 years, ranging from 7 months to 17 years."
+    },
+    {
+     "src": "bmcid-phgs-2020",
+     "loc": "Discussion",
+     "quote": "In this series, we found the oral ulcers in PHGS could be equally resided in both the anterior and posterior parts of oral cavity."
+    }
+   ],
+   "see": [
+    "VRL-1",
+    "VRL-2",
+    "ULV-9",
+    "ULV-10"
+   ],
+   "units": [
+    "opath",
+    "peds",
+    "micro"
+   ],
+   "topic": "herpes-simplex",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-9",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Recurrent HSV infection appears on the lips (herpes labialis) and, intraorally, on keratinized mucosa bound to bone (hard palate, attached gingiva) in an immunocompetent patient. Aphthae favor nonkeratinized mucosa, so site helps separate the two; in an immunocompromised host recurrent intraoral herpes can involve nonkeratinized mucosa too.",
+   "conditions": "Topical acyclovir works best when started in the prodrome (JFMPC 2020); valacyclovir dosing is AV-1.",
+   "cites": [
+    {
+     "src": "jfmpc-oral-viral-2020",
+     "loc": "HSV-1",
+     "quote": "Recurrent HSV infections occur on the lips and keratinized oral mucosal areas such as palate and gingiva."
+    },
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Differential",
+     "quote": "In the immunocompromised host, RIH may involve both keratinized and non-keratinized mucosa rendering differentiation from RAS challenging."
+    },
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Clinical features",
+     "quote": "Ulcers predominantly affect non-keratinized mucosa such as labial or soft palatal mucosa, and ventral tongue."
+    }
+   ],
+   "see": [
+    "ULV-3",
+    "ULV-8",
+    "AV-1"
+   ],
+   "units": [
+    "opath",
+    "micro"
+   ],
+   "topic": "herpes-simplex",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-10",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Herpangina and hand-foot-and-mouth disease are enterovirus infections (coxsackie A viruses most commonly; enterovirus 71) of children. Their oral vesicles and ulcers sit in the posterior mouth (anterior faucial pillars, soft palate, tonsils, uvula), unlike PHGS, which adds anterior ulcers and gingivitis; HFMD adds blisters on the extremities. Enterovirus A71 can cause neurologic complications, and no antiviral is available.",
+   "conditions": "Coxsackievirus A6 causes atypical HFMD with perioral vesicles (Huang 2020).",
+   "cites": [
+    {
+     "src": "bmcid-phgs-2020",
+     "loc": "Discussion",
+     "quote": "On the contrary, the oral lesions of herpangina and HFMD typically located at the posterior oral cavity region, such as the anterior pillars of the fauces, soft palate, tonsils, and uvula, presented as hyperemic vesicles and/or ulcers."
+    },
+    {
+     "src": "children-oral-viral-2023",
+     "loc": "Enteroviruses",
+     "quote": "Among them, coxsackie A virus is the most common cause of hand, foot, and mouth disease, which is characterized by fever and blisters in the mouth and extremities"
+    },
+    {
+     "src": "children-oral-viral-2023",
+     "loc": "Enteroviruses",
+     "quote": "However, Enteroviruses can also cause meningoencephalitis or severe pulmonary disease in children"
+    },
+    {
+     "src": "bmcid-phgs-2020",
+     "loc": "Background",
+     "quote": "In children with NPEV infection, EV-A71 is a more concerning issue since it may rapidly develop neurologic and systemic complications in a small percentage of patients"
+    }
+   ],
+   "see": [
+    "ULV-8"
+   ],
+   "units": [
+    "opath",
+    "peds",
+    "micro"
+   ],
+   "topic": "enterovirus",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-11",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Herpes zoster (shingles) is reactivated varicella-zoster virus: an extremely painful vesicular eruption of skin or mucosa in the area of the affected sensory nerve, strictly unilateral, which separates it from recurrent HSV. Ramsay Hunt syndrome (geniculate ganglion) gives unilateral oral and ear vesicles with facial palsy; zoster sine herpete is nerve pain without lesions.",
+   "conditions": "VZV biology: VRL-3, VRL-4.",
+   "cites": [
+    {
+     "src": "jfmpc-oral-viral-2020",
+     "loc": "Herpes zoster",
+     "quote": "Herpes zoster (HZ) is an acute infectious viral condition which is extremely painful and is associated with vesicular eruptions of the skin or mucous membranes in areas supplied by the affected sensory nerves."
+    },
+    {
+     "src": "jfmpc-oral-viral-2020",
+     "loc": "Herpes zoster",
+     "quote": "Diagnosis of HZ is usually based on typical clinical signs and symptoms, dramatic distribution of unilateral involvement associated with this disease with extreme pain, helping to distinguish it from HSV recurrence."
+    },
+    {
+     "src": "jfmpc-oral-viral-2020",
+     "loc": "Herpes zoster",
+     "quote": "Ramsay Hunt syndrome is typically characterized by unilateral vesicles of oral mucosa and external ear, unilateral facial paralysis"
+    },
+    {
+     "src": "jfmpc-oral-viral-2020",
+     "loc": "Herpes zoster",
+     "quote": "VZV may also cause pain along the course of nerve with no lesions on oral mucosa or external ear; the latter is referred as zoster sine herpete or zoster sine eruption."
+    }
+   ],
+   "see": [
+    "VRL-3",
+    "VRL-4"
+   ],
+   "units": [
+    "opath",
+    "micro"
+   ],
+   "topic": "herpes-zoster",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Pemphigus vulgaris (PV) is an autoimmune blistering disease with autoantibodies to desmoglein 3 (sometimes also desmoglein 1); it blisters within the epithelium (intraepithelial). Histology shows acantholysis with rounded-up keratinocytes and a suprabasilar cleft. Patients often present with oral lesions, with or without skin lesions.",
+   "conditions": "'Tzanck cells' (the rounded acantholytic cells in a smear) are standard teaching; this source says 'acantholysis with rounding up of keratinocytes' and does not use the word Tzanck. 'Oral lesions often come first' is common teaching resting here on 'often present with oral mucosal involvement'; don't key a percentage.",
+   "cites": [
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Pemphigus",
+     "quote": "The two main variants are pemphigus vulgaris (PV) with autoantibodies targeting desmoglein 3 (DSG3) and sometimes desmoglein 1 (DSG1), and pemphigus foliaceus with autoantibodies reactive to DSG1 only."
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Introduction",
+     "quote": "pemphigoid diseases characterized by subepithelial blistering and pemphigus diseases characterized by intra-epithelial blistering"
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Histopathology",
+     "quote": "Characteristic histopathological findings of PV are acantholysis with rounding up of keratinocytes, and a suprabasilar cleft"
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Pemphigus vulgaris",
+     "quote": "Patients with PV often present with oral mucosal involvement, with or without skin lesions"
+    }
+   ],
+   "see": [
+    "ULV-13",
+    "ULV-14",
+    "ULV-16"
+   ],
+   "units": [
+    "opath",
+    "perio",
+    "medcx"
+   ],
+   "topic": "pemphigus",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-13",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Nikolsky sign: sideways friction on normal-looking skin or mucosa produces an erosion (direct sign), or pulling a blister remnant extends the blister well beyond the erosion (indirect sign). On skin it is highly specific for pemphigus, but on the gingiva it is often positive in both mucous membrane pemphigoid and pemphigus, so it does not separate them orally, and testing it can injure the mucosa.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Clinical examination",
+     "quote": "The Nikolsky sign I (or direct Nikolsky sign) can be tested by sideward friction of healthy-looking skin or mucosa, and is positive when the mechanical pressure induces an erosion."
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Clinical examination",
+     "quote": "the Nikolsky sign on the skin may be a useful diagnostic tool with moderate sensitivity; however, a very high specificity for the diagnosis of pemphigus diseases"
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Clinical examination",
+     "quote": "The Nikolsky sign can also be tested on the gingiva in patients with only oral involvement, however, it is often positive in both MMP and pemphigus, and therefore not a useful tool to differentiate between these diseases"
+    }
+   ],
+   "see": [
+    "ULV-12",
+    "ULV-14"
+   ],
+   "units": [
+    "opath",
+    "perio"
+   ],
+   "topic": "pemphigus",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Mucous membrane pemphigoid (MMP) is a group of chronic autoimmune diseases with subepithelial blistering from antibodies to hemidesmosome components (BP180, BP230), mainly in older adults (mean onset mid-60s). The mouth is affected in about 85% and is usually the first site; the eye in about 65%. Oral lesions often heal without scarring, unlike ocular MMP, where conjunctival involvement can bring corneal ulceration and symblepharon.",
+   "conditions": "Referral to an ophthalmologist for eye examination is standard teaching but is not stated in this source; don't key the referral on this record alone. Percentages are site frequencies cited in the review (ref 2), not from one cohort.",
+   "stem_names": [
+    "Rashid 2019"
+   ],
+   "cites": [
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "MMP",
+     "quote": "Mucous membrane pemphigoid is a group of chronic autoimmune diseases characterized by subepithelial blistering and affects mucosal surfaces of various sites."
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "MMP",
+     "quote": "The formation of subepithelial blisters is caused by IgG and/or IgA autoantibodies directed against several components of the hemidesmosome, in particular BP180 and BP230"
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "MMP",
+     "quote": "Mucous membrane pemphigoid occurs predominantly in the elderly with a mean age of onset in the mid-60 s"
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "MMP",
+     "quote": "The oral mucosa is predominantly affected (85%), followed by the ocular (65%), nasal (20–40%)"
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "MMP",
+     "quote": "Oral lesions are usually the initial manifestation in MMP"
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "MMP",
+     "quote": "Oral lesions often heal without scarring unlike other subtypes of MMP such as ocular MMP"
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Ocular involvement",
+     "quote": "The conjunctiva is involved in 70% of the cases, with the presence of corneal ulceration, perforation, melting, or symblepharon"
+    }
+   ],
+   "see": [
+    "ULV-12",
+    "ULV-15",
+    "ULV-16"
+   ],
+   "units": [
+    "opath",
+    "perio",
+    "medcx"
+   ],
+   "topic": "pemphigoid",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-15",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Desquamative gingivitis (red, peeling, eroded attached gingiva) is a clinical pattern, not a diagnosis. It is the most common and often the only oral sign of mucous membrane pemphigoid and is seen in about a quarter of patients with pemphigus vulgaris; linear IgA disease can also cause it. Biopsy with immunofluorescence sorts out the cause.",
+   "conditions": "Oral lichen planus is another classic cause (standard teaching), not carried by this source.",
+   "cites": [
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Desquamative gingivitis",
+     "quote": "Desquamative gingivitis is seen in approximately one fourth of patients with PV, whereas it is the most common (and often the sole) manifestation in patients with MMP"
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Linear IgA disease",
+     "quote": "Oral involvement may consist of painful erosions and ulceration, and in some cases, erosive cheilitis or desquamative gingivitis"
+    }
+   ],
+   "see": [
+    "ULV-14",
+    "ULV-16"
+   ],
+   "units": [
+    "opath",
+    "perio"
+   ],
+   "topic": "desquamative-gingivitis",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Direct immunofluorescence (DIF) is the reference standard: pemphigus shows IgG on the epithelial cell surface (intercellular, 'chicken-wire'), while mucous membrane pemphigoid shows IgG, IgA and/or C3 in a linear band along the epithelial basement membrane zone; linear IgA disease shows IgA alone. The DIF biopsy is taken from intact perilesional mucosa (with only desquamative gingivitis, nonlesional buccal mucosa is recommended); histology of an ulcer is taken from the perilesional erythema. For transport over several days the DIF biopsy can go in Michel's medium, not formalin.",
+   "conditions": "'Chicken-wire' is common teaching, not the source's word. 'Not formalin' is standard teaching (formalin is for routine histology, BX-8). Biopsy technique and specimen handling: BX-*.",
+   "cites": [
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "DIF",
+     "quote": "Direct immunofluorescence microscopy is the reference standard in pemphigus diagnosis, and shows binding of IgG on the epithelial cell surface (ECS)"
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "DIF",
+     "quote": "Direct immunofluorescence of intact perilesional mucosa in MMP shows deposition of IgG, in some cases, IgA autoantibodies and/or complement C3c along the EBMZ."
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "DIF",
+     "quote": "In LAD, DIF is the reference standard for diagnosis, and is characterized by a linear deposition of exclusively IgA along the EBMZ"
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Biopsy",
+     "quote": "In the presence of an ulceration, a biopsy for histopathology should be taken from the perilesional erythema."
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Biopsy",
+     "quote": "A DIF biopsy of non-lesional buccal mucosa in patients with solely desquamative gingivitis is recommended"
+    },
+    {
+     "src": "ajcd-aibd-oral-2019",
+     "loc": "Biopsy",
+     "quote": "For a transportation of several days, the biopsy can be stored in Michel’s medium."
+    }
+   ],
+   "see": [
+    "ULV-12",
+    "ULV-14",
+    "BX-8"
+   ],
+   "units": [
+    "opath",
+    "oms",
+    "perio"
+   ],
+   "topic": "immunofluorescence",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-17",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Erythema multiforme (EM) is an immune-mediated mucocutaneous reaction triggered mostly by infections, above all herpes simplex virus (also Mycoplasma pneumoniae), and less often by drugs. Skin lesions are target (iris) lesions with concentric color rings, typically acral and symmetric; orally it gives crusted, hemorrhagic erosions of the lips and irregular ulcers, with the lips and labial mucosa the most frequent mucosal sites. Recurrent HSV-associated EM is prevented with continuous antiviral therapy.",
+   "conditions": "Typical targets have three rings, atypical two. Oral-only EM is debated (Gungor 2024).",
+   "cites": [
+    {
+     "src": "medicina-em-2021",
+     "loc": "Introduction",
+     "quote": "Erythema multiforme (EM) is a cutaneous, and sometimes mucocutaneous condition that is typically precipitated by viral infections, most commonly herpes simplex virus (HSV), and the use of specific medications"
+    },
+    {
+     "src": "medicina-em-2021",
+     "loc": "Etiology",
+     "quote": "Most acute cases of EM have been reported to stem from infections caused by HSV and Mycoplasma pneumoniae ."
+    },
+    {
+     "src": "medicina-em-2021",
+     "loc": "Clinical",
+     "quote": "It classically presents as numerous targetoid lesions with concentric rings of distinct color variation in an acral distribution"
+    },
+    {
+     "src": "jds-em-2024",
+     "loc": "Figures",
+     "quote": "The initial clinical photographs showing crusted erosions of the lips and irregular erosive and ulcerative lesions on the hard palate and gingivae."
+    },
+    {
+     "src": "jds-em-2024",
+     "loc": "Discussion",
+     "quote": "Consistent with prior research, the labial mucosa and upper and lower lips were detected to be the most frequent sites of mucosal involvement in this study."
+    },
+    {
+     "src": "medicina-em-2021",
+     "loc": "Treatment",
+     "quote": "Continuous antiviral therapy is still a first-line therapy for recurrent EM, especially in HSV-induced EM."
+    }
+   ],
+   "see": [
+    "ULV-18",
+    "ULV-8"
+   ],
+   "units": [
+    "opath",
+    "medcx"
+   ],
+   "topic": "erythema-multiforme",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "EM major is now considered separate from Stevens-Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN), which share mucosal lesions but differ in skin lesions and cause: EM is mainly infection-triggered, SJS/TEN mainly drug-triggered. SJS/TEN are one spectrum graded by body surface area of detachment: SJS under 10%, SJS/TEN overlap 10-30%, TEN over 30%. Common culprits are antiepileptics (lamotrigine, phenytoin, carbamazepine) and antibiotics (TMP-SMX, aminopenicillins); oral mucositis and ulceration occur in up to 100% of cases, and two or more mucosal surfaces in up to 80%.",
+   "conditions": "Allopurinol is another classic culprit (not in the excerpts quoted here). In 15-30% no drug is found. A dentist's role: recognize, stop the suspect drug, refer urgently; not carried by these quotes.",
+   "cites": [
+    {
+     "src": "medicina-em-2021",
+     "loc": "Introduction",
+     "quote": "clinical literature over the past decade has provided significant evidence that supports EM major as a completely separate condition from SJS that share similar mucosal lesions but distinctly different cutaneous lesions"
+    },
+    {
+     "src": "jds-em-2024",
+     "loc": "Introduction",
+     "quote": "others considered EM to be a distinct disorder due to its strong correlation with infections, especially herpes simplex virus (HSV) infections, which is in contrast to the prevailing drug-induced etiology of SJS and TEN"
+    },
+    {
+     "src": "medicina-sjs-ten-2021",
+     "loc": "Table 1",
+     "quote": "SJS <10% SJS/TEN Overlap 10–30% TEN >30%"
+    },
+    {
+     "src": "medicina-sjs-ten-2021",
+     "loc": "Table 2",
+     "quote": "Anti-epileptics Antibiotics ○ Lamotrigine ○ TMP-SMX ○ Phenytoin ○ Aminopenicillins ○ Carbamazepine"
+    },
+    {
+     "src": "medicina-sjs-ten-2021",
+     "loc": "Clinical features",
+     "quote": "Oral involvement is most common, with mucositis and ulceration occurring in up to 100% of cases"
+    },
+    {
+     "src": "medicina-sjs-ten-2021",
+     "loc": "Clinical features",
+     "quote": "The vast majority of patients have mucosal involvement, with two or more mucosal surfaces being involved in up to 80% of cases"
+    }
+   ],
+   "see": [
+    "ULV-17"
+   ],
+   "units": [
+    "opath",
+    "medcx",
+    "pharm"
+   ],
+   "topic": "sjs-ten",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-19",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Necrotizing sialometaplasia (NSM) is a benign, self-limiting lesion of minor salivary glands, usually of the hard palate, that presents as an ulcer or swelling that looks malignant. Histology shows coagulative necrosis (infarction) of gland lobules with preserved lobular architecture and squamous metaplasia of ducts, which can be mistaken for mucoepidermoid or squamous cell carcinoma; a conservative approach avoids overtreatment.",
+   "conditions": "Four-case series (Shin 2020) with review; healing took about 3 months in one case. 'Ischemic' cause is standard teaching; the source calls pathogenesis uncertain.",
+   "cites": [
+    {
+     "src": "bmcoh-nsm-2020",
+     "loc": "Background",
+     "quote": "It is known to involve minor salivary gland tissue of the hard palate."
+    },
+    {
+     "src": "bmcoh-nsm-2020",
+     "loc": "Discussion",
+     "quote": "In the hard palate, NSM usually appears as an ulcerative mass or swelling accompanied by pain and discomfort"
+    },
+    {
+     "src": "bmcoh-nsm-2020",
+     "loc": "Discussion",
+     "quote": "Histological findings are relatively characteristic, showing extensive coagulative necrosis with preserved lobular architectures and squamous metaplasia of the ductal epithelia"
+    },
+    {
+     "src": "bmcoh-nsm-2020",
+     "loc": "Figure",
+     "quote": "However, haphazardly arranged squamous cells and mucous glands causes confusion with mucoepidermoid carcinoma"
+    },
+    {
+     "src": "bmcoh-nsm-2020",
+     "loc": "Conclusion",
+     "quote": "A conservative approach is recommendable for necrotizing lesions of the palate in young adults to avoid unnecessary treatment."
+    }
+   ],
+   "see": [],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "necrotizing-sialometaplasia",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-20",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Oral early syphilis: in a systematic review of 145 adult cases (95 studies), the main single-site forms were ulcerative lesions (65.9%) and mucous patches (27.3%); a solitary ulcer (chancre) mostly meant primary syphilis, while secondary syphilis involved multiple sites in about half of cases, and the tongue was the most affected site. Nontreponemal tests alone miss about 15-25% of primary syphilis.",
+   "conditions": "Case reports and series only (Zhou 2021); percentages describe published cases, not incidence.",
+   "stem_names": [
+    "Zhou 2021"
+   ],
+   "cites": [
+    {
+     "src": "std-oral-syphilis-2021",
+     "loc": "Results",
+     "quote": "A total of 145 cases with the infection, from 95 studies, were identified to include in our review."
+    },
+    {
+     "src": "std-oral-syphilis-2021",
+     "loc": "Results",
+     "quote": "Among the cases with single site involved, 2 main clinical phenotypes appeared to be of particular relevance to oral manifestations: ulcerative lesions (58, 65.9%) and mucous patches (24, 27."
+    },
+    {
+     "src": "std-oral-syphilis-2021",
+     "loc": "Results",
+     "quote": "A solitary ulcer was mostly manifested as the lesion of primary syphilis (91."
+    },
+    {
+     "src": "std-oral-syphilis-2021",
+     "loc": "Results",
+     "quote": "multiple sites were in half of cases with secondary syphilis (49."
+    },
+    {
+     "src": "std-oral-syphilis-2021",
+     "loc": "Discussion",
+     "quote": "A systematic review of case reports and series of oral syphilis found that the most affected anatomical site was the tongue (37."
+    },
+    {
+     "src": "std-oral-syphilis-2021",
+     "loc": "Discussion",
+     "quote": "If only NTP test is used, around 15% to 25% of primary syphilis cases could be missed."
+    }
+   ],
+   "see": [
+    "ULV-21"
+   ],
+   "units": [
+    "opath",
+    "infect",
+    "micro"
+   ],
+   "topic": "syphilis",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "ULV-21",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Oral tuberculosis is uncommon and usually secondary to pulmonary TB. The tongue is the most common site; the secondary lesion is typically a single painful ulcer that resists ordinary treatment, while primary oral TB gives a painless ulcer with regional lymphadenopathy. Clinically it is most often mistaken for squamous cell carcinoma, so biopsy is needed: granulomatous inflammation with Langhans giant cells (noncaseating possible in AIDS), though one biopsy may miss early lesions.",
+   "conditions": "Two narrative reviews (Sharma 2019; Krawiecka 2015). TB biology and dental precautions: other units (infect, medcx).",
+   "cites": [
+    {
+     "src": "jfmpc-oral-tb-2019",
+     "loc": "Introduction",
+     "quote": "Oral tubercular lesions can be either primary or secondary to PTB, with secondary lesions being more prevalent."
+    },
+    {
+     "src": "jfmpc-oral-tb-2019",
+     "loc": "Clinical",
+     "quote": "In case of oral TB, the tongue is the most commonly affected site in various forms, such as ulcers, nodule, fissures, plaques, or vesicles."
+    },
+    {
+     "src": "pdia-oral-tb-2015",
+     "loc": "Clinical",
+     "quote": "Eruptions are usually single, painful and resistant to conventional treatment."
+    },
+    {
+     "src": "pdia-oral-tb-2015",
+     "loc": "Clinical",
+     "quote": "In primary TB, a non-painful ulcer is accompanied by the local (submandibular, submental and cervical) lymph nodes enlargement"
+    },
+    {
+     "src": "jfmpc-oral-tb-2019",
+     "loc": "Diagnosis",
+     "quote": "As reported earlier, the most likely clinical diagnosis is that of squamous cell carcinoma, in which biopsy is mandatory."
+    },
+    {
+     "src": "pdia-oral-tb-2015",
+     "loc": "Diagnosis",
+     "quote": "Histopathological assessment may reveal the presence of granulomatous inflammatory infiltration with Langhans giant cells and lymphocytes."
+    },
+    {
+     "src": "jfmpc-oral-tb-2019",
+     "loc": "Diagnosis",
+     "quote": "a single biopsy may not suffice because the granulomatous changes may not be evident in early lesions"
+    }
+   ],
+   "see": [
+    "ULV-20"
+   ],
+   "units": [
+    "opath",
+    "infect"
+   ],
+   "topic": "tuberculosis",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "PGL-1",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Physiologic (racial, ethnic) pigmentation is the most common cause of multifocal or diffuse oral pigmentation: increased melanocyte activity deposits more melanin in the basal layer, mostly in darker-skinned people. It is brown to black, most often on the attached gingiva (sparing the marginal gingiva), and needs no treatment except for esthetics.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Physiologic pigmentation",
+     "quote": "Physiologic pigmentation is the most common cause of multi-focal or diffuse oral mucosal pigmentation."
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Ethnic pigmentation",
+     "quote": "Racial or ethnic physiological pigmentation refers to the alteration of the typical coral pink pigmentation of the oral mucosa due to increased cellular activity of melanocytes"
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Table",
+     "quote": "Predominantly affects dark-skinned individuals; Manifests as dark brown to black; most affected site is the gingiva."
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Ethnic pigmentation",
+     "quote": "The most affected site is the gingiva, particularly the attached gingiva, excluding the marginal border"
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Ethnic pigmentation",
+     "quote": "ethnic pigmentation does not require any treatment except for aesthetic reasons"
+    }
+   ],
+   "see": [
+    "PGL-2",
+    "PGL-4"
+   ],
+   "units": [
+    "opath",
+    "perio"
+   ],
+   "topic": "oral-pigmentation",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "PGL-2",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The oral melanotic macule is the most common oral lesion of melanocytic origin: a flat, brown, well-defined macule from increased melanin production, very rarely over 1 cm, most often on the lower lip (labial melanotic macule), also buccal mucosa, gingiva and palate. It is harmless, but a solitary one is usually biopsied because mucosal melanoma can look the same.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Melanotic macule",
+     "quote": "Melanotic macules are the most common oral mucosal lesions of melanocytic origin."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Melanotic macule",
+     "quote": "Melanotic macules very rarely, if ever, present larger than one centimeter in diameter."
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Labial melanotic macule",
+     "quote": "These lesions commonly occur on the lower lip with predilection for women."
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Oral melanotic macule",
+     "quote": "The most commonly involved sites are lip, buccal mucosa, gingiva and palate."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Melanotic macule",
+     "quote": "Although these are innocuous lesions, a biopsy is usually warranted for diagnosis since mucosal melanoma can mimic the appearance of a melanotic macule."
+    }
+   ],
+   "see": [
+    "PGL-9",
+    "PGL-10"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "oral-pigmentation",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "PGL-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Amalgam tattoo is one of the most common causes of intraoral pigmentation (about twice as common as melanotic macules and 10 times as common as oral nevi): amalgam particles implanted during dental work give a gray to blue-black macule, classically on the gingiva and alveolar mucosa near amalgam-restored teeth. A radiograph showing radiopaque metal fragments confirms it; if none show, a solitary lesion is biopsied to rule out a nevus or melanoma.",
+   "conditions": "The ratio is one review's figure (JPBS 2015, citing an older series); don't key the multiples without naming the source.",
+   "cites": [
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Amalgam tattoo",
+     "quote": "Amalgam tattoo is one of the most common causes of intraoral pigmentation."
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Amalgam tattoo",
+     "quote": "Amalgam tattoos are twice as common as melanotic macules and 10 times as common as oral nevi."
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Amalgam tattoo",
+     "quote": "The gingiva and alveolar mucosa are most commonly involved. It presents clinically as a localized, blue-gray lesion."
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Amalgam tattoo",
+     "quote": "Amalgam tattoos are a prevalent form of exogenous pigmentation, arising typically from dental procedures where amalgam material is inadvertently embedded in the soft tissues."
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Amalgam tattoo",
+     "quote": "A biopsy is recommended when radiographic examination does not reveal the presence of metal particles, even if clinical suspicion leans towards an amalgam tattoo, particularly in solitary cases, since these lesions enter into differential diagnosis with nevi and melanoma"
+    }
+   ],
+   "see": [
+    "PGL-2",
+    "PGL-9"
+   ],
+   "units": [
+    "opath",
+    "rad",
+    "oper"
+   ],
+   "topic": "amalgam-tattoo",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "PGL-4",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Smoker's melanosis is diffuse, patchy, irregular brown pigmentation of the anterior labial (facial) gingiva and vestibular mucosa in smokers, more often in women on oral contraceptives or hormone therapy. It is not premalignant and fades gradually after smoking stops.",
+   "conditions": "'Up to one of five smokers' is one review's figure (JPBS 2015); don't key it.",
+   "cites": [
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Smoker's melanosis",
+     "quote": "Smoker’s melanosis usually presents as diffuse but patchy and irregular pigmentation of the anterior facial maxillary and mandibular gingivae."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Smoker's melanosis",
+     "quote": "Smoker’s melanosis is not considered a pre-neoplastic condition."
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Smoker's melanosis",
+     "quote": "May occur in up to one of five smokers, especially females taking birth control pills or hormone replacement than in men."
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Smoker's melanosis",
+     "quote": "Notably, cessation of tobacco use is associated with a gradual reduction in melanotic manifestations, highlighting the reversible nature of smoker’s melanosis upon withdrawal"
+    }
+   ],
+   "see": [
+    "PGL-1",
+    "TOB-1"
+   ],
+   "units": [
+    "opath",
+    "perio"
+   ],
+   "topic": "oral-pigmentation",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "PGL-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Drug-induced oral pigmentation: antimalarials (chloroquine, hydroxychloroquine, quinacrine) are prominent causes; also tetracyclines and minocycline (which can also turn teeth bluish gray), chemotherapy agents, antipsychotics such as chlorpromazine, ketoconazole, zidovudine and oral contraceptives. Drugs pigment either by stimulating melanin or by depositing drug or drug-melanin complexes in the tissue.",
+   "conditions": "Diagnosis rests on the drug history; pigment fades slowly after stopping (standard teaching, not quoted).",
+   "cites": [
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Drug-induced",
+     "quote": "Antimalarials such as chloroquine, hydroxychloroquine, and quinacrine are prominently implicated in the development of drug-induced oral pigmentations"
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Drug-induced",
+     "quote": "Additional medications involved include antipsychotics such as chlorpromazine; chemotherapeutics like bleomycin, imatinib, busulfan, fluorouracil; antifungal drugs including ketoconazole; antimicrobial drugs such as tetracycline and minocycline; and antiretroviral drugs such as zidovudine"
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Drug-induced",
+     "quote": "two mechanisms underlie the formation of these pigmentations: (i) directly or indirectly inducing the synthesis and release of melanin by melanocytes, resulting in true pigmentation; (ii) through the deposition of drug precipitates in the submucosa"
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Drug-induced pigmentation",
+     "quote": "a host of medications, including antimalarial drugs, phenothiazines, oral contraceptives and various cytotoxic medications, induce true mucocutaneous pigmentation via induction of melanin"
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Figure 3",
+     "quote": "Tetracycline-induced melanosis of the palate."
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Drug-induced",
+     "quote": "In addition to mucosal changes, teeth in adults and children may be bluish gray owing to minocycline/tetracycline use."
+    }
+   ],
+   "see": [
+    "PGL-1"
+   ],
+   "units": [
+    "opath",
+    "pharm"
+   ],
+   "topic": "oral-pigmentation",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "PGL-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Addison disease (primary adrenal insufficiency, now most often autoimmune) causes skin and mucosal hyperpigmentation in up to 92% of patients, its most specific sign: without cortisol feedback the pituitary oversecretes corticotropin and other pro-opiomelanocortin products (lipotropin), which drive the pigmentation. Oral macules appear diffusely on the buccal mucosa, gingiva, tongue and hard palate.",
+   "conditions": "Diffuse new pigmentation with fatigue or hypotension calls for medical referral (standard teaching).",
+   "cites": [
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Addison disease",
+     "quote": "Hyperpigmentation of the skin and mucosal surfaces, the most specific sign of Addison disease, occurs in up to 92% of patients."
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Addison disease",
+     "quote": "Autoimmune destruction of the adrenal glands, also known as autoimmune adrenalitis, is now the most common cause of Addison disease in both children and adults."
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Addison disease",
+     "quote": "Hyperpigmentation associated with Addison disease presumably occurs secondary to overproduction of the pro-opiomelanocortin byproduct-lipotropin, which is secreted in excess amounts concomitantly with corticotrophin from the pituitary gland because of the lack of feedback inhibition"
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Addison disease",
+     "quote": "The oral hyperpigmented macules of Addison disease can be found diffusely on the tongue, gingiva, buccal mucosa, and hard palate."
+    }
+   ],
+   "see": [
+    "PGL-7"
+   ],
+   "units": [
+    "opath",
+    "medcx",
+    "physio"
+   ],
+   "topic": "oral-pigmentation",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "PGL-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Peutz-Jeghers syndrome is an autosomal dominant disorder from germline STK11 (LKB1) mutations: small dark-brown macules on the lips and perioral skin (also buccal mucosa, gingiva, palate) from childhood, with hamartomatous gastrointestinal polyps (intussusception, obstruction) and a raised cancer risk that needs surveillance. A child with diffuse labial and perioral pigmentation should raise it.",
+   "conditions": "Polyp and cancer details are summarized from the 2024 review's surveillance passage; specific cancer risks are not keyed here.",
+   "cites": [
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Peutz-Jeghers",
+     "quote": "Peutz-Jeghers syndrome is a rare genetic disease associated with germline mutations in the STK11/LKB1 tumor suppressor gene."
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Peutz-Jeghers",
+     "quote": "Peutz-Jeghers syndrome is an autosomal dominant disorder."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Peutz-Jeghers",
+     "quote": "Peutz-Jeghers disease should be given strong consideration as a potential diagnosis in a young child or adolescent who presents with diffuse labial and perioral pigmentation."
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Peutz-Jeghers",
+     "quote": "However, their presence is not restricted to this region alone; presentations on the buccal mucosa, gingiva, hard and soft palates, and the dorsal surface of the tongue have been documented"
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Peutz-Jeghers",
+     "quote": "the primary focus of early endoscopic surveillance is to identify polyps that could lead to intussusception or obstruction rather than for cancer detection, with cancer surveillance becoming a critical component of management as patients age"
+    }
+   ],
+   "see": [
+    "PGL-6",
+    "PGL-2"
+   ],
+   "units": [
+    "opath",
+    "medcx",
+    "peds"
+   ],
+   "topic": "peutz-jeghers",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "PGL-8",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Oral melanocytic nevi are benign proliferations of nevus cells (round, ovoid or spindled, unlike dendritic basal melanocytes). The intramucosal nevus is the most common oral type and the blue nevus second; the hard palate, buccal and labial mucosa and gingiva are typical sites, usually in patients over 30. Because melanoma is in the differential of any focal pigmented lesion, a biopsy is required to diagnose one.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Nevi",
+     "quote": "Among these, the intramucosal nevus is most frequently observed within the oral cavity; the blue nevus is the second most common."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Nevi",
+     "quote": "Any mucosal site may be affected, but the hard palate, buccal and labial mucosae and gingival are most typical."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Nevi",
+     "quote": "Oral nevi are usually identified in patients over the age of thirty."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Nevi",
+     "quote": "Nevus cells tend to be round, ovoid or spindled-shaped while the basal layer melanocytes are dendritic in appearance."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Nevi",
+     "quote": "Since the differential diagnosis of focally pigmented lesions includes malignant melanoma, biopsy is required for accurate diagnosis of an oral melanocytic nevus."
+    }
+   ],
+   "see": [
+    "PGL-2",
+    "PGL-9"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "oral-nevus",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "PGL-9",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Oral mucosal melanoma is rare (under 1% of all melanomas) and aggressive: the hard palate and maxillary gingiva are the most common sites, and 5-year survival is about 15-40%. It has no distinctive look (macule, plaque or mass, sometimes diffuse patchy pigment, sometimes amelanotic), so the skin ABCDE rule cannot rule it out; any persistent unexplained solitary pigmented lesion is biopsied. Diffuse but contiguous pigmentation is more worrying than multifocal noncontiguous pigmentation.",
+   "conditions": "Survival figures are from studies cited in a 2013 review: name the source or keep to 'poor prognosis'. 'ABCDE cannot rule it out' is our inference from 'no distinctive appearance'; the 2015 review lists ABCDE as the clinical criteria for melanoma generally.",
+   "stem_names": [
+    "Alawi 2013"
+   ],
+   "cites": [
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Melanoma",
+     "quote": "Primary oral mucosal melanomas make up less than 1% of total melanoma cases."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Melanoma",
+     "quote": "The most commonly affected sites include the hard palate and maxillary gingiva."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Melanoma",
+     "quote": "Studies have demonstrated 5-year survival rates of 15–40%."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Melanoma",
+     "quote": "Oral melanoma can present as a macule, a plaque or a mass."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Melanoma",
+     "quote": "Oral mucosal melanomas have no defining clinical characteristics."
+    },
+    {
+     "src": "alawi-pigmented-2013",
+     "loc": "Diffuse pigmentation",
+     "quote": "Diffuse but contiguous mucosal pigmentation should elicit more concern for a possible melanoma than would diffuse but non-contiguous pigmentation."
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Amelanotic melanoma",
+     "quote": "Oral amelanotic melanoma predominantly affects the maxillary gingiva, followed by the palate, and infrequently involves the mandibular gingiva"
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Melanoma",
+     "quote": "Criteria for clinical diagnosis of melanoma."
+    }
+   ],
+   "see": [
+    "PGL-2",
+    "PGL-8",
+    "NEO-3"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "oral-melanoma",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "PGL-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Kaposi sarcoma is the malignancy of human herpesvirus 8 (HHV-8, Kaposi sarcoma-associated herpesvirus). Orally it is most common on the posterior hard palate, the gingiva and the dorsal tongue (red, purple or blue macules to nodules). Treatment ranges from watching small asymptomatic lesions to systemic chemotherapy for widespread disease.",
+   "conditions": "The link to HIV/AIDS (AIDS-defining) is standard teaching; this source names it only in its reference titles, so key HIV association on HIV-* or another source. Color descriptors are standard teaching.",
+   "cites": [
+    {
+     "src": "jfmpc-oral-viral-2020",
+     "loc": "HHV-8",
+     "quote": "HHV-8 infection is strongly associated with malignant diseases, which is Kaposi's sarcoma that involves oropharyngeal and gastrointestinal mucosal membranes."
+    },
+    {
+     "src": "jfmpc-oral-viral-2020",
+     "loc": "HHV-8",
+     "quote": "Posterior hard palate, gingivae, and dorsum of tongue are most common sites of oral tissue involvement in Kaposi's sarcoma."
+    },
+    {
+     "src": "jfmpc-oral-viral-2020",
+     "loc": "HHV-8",
+     "quote": "The treatment strategies for oral Kaposi's sarcoma range from monitoring focal, asymptomatic lesions without intervention to initiating systemic chemotherapy for widespread lesions."
+    }
+   ],
+   "see": [
+    "HIV-1",
+    "PGL-12"
+   ],
+   "units": [
+    "opath",
+    "micro",
+    "medcx"
+   ],
+   "topic": "kaposi-sarcoma",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "PGL-11",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Heavy metals in the blood (lead, bismuth, mercury, silver, arsenic, gold) can discolor the oral mucosa; lead poisoning (plumbism) gives a blue-black line along the marginal gingiva, the Burtonian line.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Heavy metals",
+     "quote": "lead, bismuth, mercury, silver, arsenic and gold) in the blood are commonly known to cause oral mucosal discoloration."
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Heavy metals",
+     "quote": "For example, pigmentation due to lead poisoning also called as plumbism appears as a blue-black line along the marginal gingiva known as Burtonian line."
+    }
+   ],
+   "see": [
+    "PGL-3"
+   ],
+   "units": [
+    "opath",
+    "pubh"
+   ],
+   "topic": "oral-pigmentation",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "PGL-12",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Blue-purple look-alikes of pigmented lesions are vascular or blood-derived: oral varices (very common, under the tongue and on the lower lip of older adults), hemangiomas, and hematomas or ecchymoses, where hemosiderin from trauma gives a bluish-black color. Diascopy (pressing a glass slide on the lesion) separates them: blood inside vessels (varix, hemangioma) blanches, while extravasated blood (hematoma, petechiae) and melanin do not.",
+   "conditions": "'Melanin does not blanch' is our inference from the diascopy principle (the 2024 review says diascopy differentiates pigmented from vascular lesions).",
+   "cites": [
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Vascular lesions",
+     "quote": "Oral varices (OV) are one of the most frequent changes in the oral mucosa, typically found under the tongue and in the lower lips in elderly patients."
+    },
+    {
+     "src": "jpbs-pigmentation-2015",
+     "loc": "Hematoma",
+     "quote": "Discoloration that occurs due to hematoma secondary to trauma that leads to hemosiderin deposition, which gives a bluish black discoloration."
+    },
+    {
+     "src": "cancers-pigmented-2024",
+     "loc": "Diascopy",
+     "quote": "This procedure differentiates pigmented from vascular lesions by removing the camouflaging effect of congested blood to reveal the true color of underlying lesions."
+    },
+    {
+     "src": "medoral-hemangioma-2020",
+     "loc": "Diagnosis",
+     "quote": "diascopy can determine whether the color of a lesion is due to blood present in the vessels (as in HEM) or to extravasated blood present in the tissues: the former case will blanch on pressure and the later will not."
+    }
+   ],
+   "see": [
+    "STM-16",
+    "PGL-10"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "vascular-lesions",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The four common reactive hyperplastic lesions of the gingiva and alveolar mucosa are fibrous hyperplasia (irritation fibroma), pyogenic granuloma, peripheral ossifying fibroma and peripheral giant cell lesion (granuloma). In a Brazilian series of 996 biopsies they were, in that order, 47%, 28%, 18% and 7%. They arise from periodontal tissues in response to chronic local irritation (plaque and calculus, poor restorations, appliances, trauma, foreign bodies). Fibroma, pyogenic granuloma and POF favored women (about two-thirds) and the anterior maxillary gingiva; the giant cell lesion showed no sex preference.",
+   "conditions": "Relative frequencies differ between series (another 243-case series found POF most common); name the study when keying an order.",
+   "stem_names": [
+    "Baesso 2023"
+   ],
+   "data": {
+    "series": "Baesso 2023, n=996",
+    "FH": 463,
+    "PG": 280,
+    "POF": 183,
+    "PGCL": 70
+   },
+   "cites": [
+    {
+     "src": "medoral-grhl-996-2023",
+     "loc": "Results",
+     "quote": "final sample was composed of 996 specimens, including 463 FH (47%), 280 PG (28%), 183 POF (18%) and 70 PGCL (7%)."
+    },
+    {
+     "src": "medoral-grhl-996-2023",
+     "loc": "Introduction",
+     "quote": "It is accepted that these disorders arise from the periodontal tissues and that their etiology is directly associated with chronic local irritation due to deficient local hygiene and consequent biofilm and calculus accumulation, ill-fitting restorations, prosthetic and orthodontic appliances, occlusal imbalance/trauma, foreign bodies"
+    },
+    {
+     "src": "medoral-grhl-996-2023",
+     "loc": "Results",
+     "quote": "Females represented 67%, 70% and 66% of the patients affected by, respectively, FH, PG, and POF, in contrast to 49% of the PGCL affected patients"
+    },
+    {
+     "src": "medoral-grhl-996-2023",
+     "loc": "Discussion",
+     "quote": "The gingiva/alveolar mucosa of the upper anterior region is the most common anatomical location for FH, PG and POF, followed by the lower anterior region"
+    }
+   ],
+   "see": [
+    "STM-2",
+    "STM-3",
+    "STM-4",
+    "PPS-10",
+    "GE-1"
+   ],
+   "units": [
+    "opath",
+    "perio"
+   ],
+   "topic": "reactive-gingival-lesions",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Telling the four gingival reactive lesions apart needs histology, because their features overlap. Characteristic findings: pyogenic granuloma, an ulcerated surface over granulation tissue with proliferating small vessels; peripheral ossifying fibroma, a cellular fibroblastic proliferation with mineralized material (bone, cementum-like or dystrophic calcification); peripheral giant cell lesion, vascular hemorrhagic stroma with hemosiderin and multinucleated giant cells; fibrous hyperplasia, dense fibrous tissue under squamous epithelium. Clinically pyogenic granuloma, fibroma and POF were mostly red or normal in color, the giant cell lesion mostly red or purple.",
+   "conditions": "Giant cells appeared focally in 5-10% of the other lesions, and mineralization in about 15% of fibromas and pyogenic granulomas and 30% of giant cell lesions (Baesso 2023): no single feature is exclusive.",
+   "stem_names": [
+    "Baesso 2023"
+   ],
+   "cites": [
+    {
+     "src": "medoral-grhl-996-2023",
+     "loc": "Discussion",
+     "quote": "As expected, the present results showed a high frequency of the most characteristic histological features from each condition, namely vascular proliferation for PG, mineralized material for POF and multinucleated giant cells for PGCL."
+    },
+    {
+     "src": "medoral-grhl-996-2023",
+     "loc": "Figure",
+     "quote": "Pyogenic granuloma showing an ulcerated surface covered by a fibrin membrane"
+    },
+    {
+     "src": "medoral-grhl-996-2023",
+     "loc": "Figure",
+     "quote": "Peripheral giant cell lesion characterized by the presence of a vascularized tissue with deposition of hemosidherin"
+    },
+    {
+     "src": "medoral-grhl-996-2023",
+     "loc": "Discussion",
+     "quote": "Multinucleated giant cells are essential for the diagnosis of PGCL, but they were also focally present in 5 to 10% of the other GRHL from the present sample."
+    },
+    {
+     "src": "medoral-grhl-996-2023",
+     "loc": "Results",
+     "quote": "PG, FH and POF were mostly red or normal mucosal in color, while PGCL were mostly red/purple"
+    },
+    {
+     "src": "ccd-focal-fibrous-2010",
+     "loc": "Discussion",
+     "quote": "Such lesions may show variations in calcified material, ranging from mature lamellar type bone to dystrophic like calcifications which may also resemble globules of cementum"
+    }
+   ],
+   "see": [
+    "STM-1",
+    "STM-3",
+    "STM-4"
+   ],
+   "units": [
+    "opath",
+    "perio"
+   ],
+   "topic": "reactive-gingival-lesions",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-3",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Pyogenic granuloma is a misnomer: it is neither infectious nor a granuloma but a reactive vascular proliferation to low-grade irritation, trauma or hormones. In pregnancy (pregnancy tumor, granuloma gravidarum) raised estrogen and progesterone drive it; it tends to start in the first trimester and increase toward the seventh month. Excision plus removal of local irritants is the treatment, and lesions can recur if irritants persist.",
+   "conditions": "Many pregnancy lesions shrink after delivery (standard teaching, not quoted).",
+   "cites": [
+    {
+     "src": "ccd-focal-fibrous-2010",
+     "loc": "Pyogenic granuloma",
+     "quote": "This term is a misnomer in the real sense because the lesion is unrelated to infection and arises in response to various stimuli such as low-grade local irritation, traumatic injury or hormonal factors."
+    },
+    {
+     "src": "jomfp-reactive-gingival-2017",
+     "loc": "Discussion",
+     "quote": "The cause for the PG in pregnancy is the raised levels of progesterone and estrogen."
+    },
+    {
+     "src": "jomfp-reactive-gingival-2017",
+     "loc": "Discussion",
+     "quote": "Such lesions commonly begin to develop in the first trimester and their occurrence increases onto the 7 th month of pregnancy."
+    },
+    {
+     "src": "jomfp-reactive-gingival-2017",
+     "loc": "Conclusion",
+     "quote": "complete removal of the gingival lesion and addressing the local irritants by means of follow-up care, as well as dental hygiene preservation to stop or take care of recurrence"
+    }
+   ],
+   "see": [
+    "STM-1",
+    "STM-2"
+   ],
+   "units": [
+    "opath",
+    "perio"
+   ],
+   "topic": "reactive-gingival-lesions",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Peripheral ossifying fibroma occurs only on the gingiva, mostly in young women (second decade), and has little vascular component; it shows bone or cementum-like calcifications and can recur, so excision is thorough with close follow-up. Peripheral giant cell granuloma is a gingival lesion with multinucleated giant cells, red-purple clinically, with no clear sex preference in the Baesso series; series disagree on site, some favoring the lower anterior gingiva.",
+   "conditions": "POF recurrence rates vary by series; don't key a number. A central giant cell granuloma (in bone) is a different lesion.",
+   "cites": [
+    {
+     "src": "ccd-focal-fibrous-2010",
+     "loc": "POF",
+     "quote": "Like PG, it is commonly encountered among pregnant women; but unlike PG, this lesion is found exclusively on the gingiva and has minimal vascular component."
+    },
+    {
+     "src": "ccd-focal-fibrous-2010",
+     "loc": "POF",
+     "quote": "It predominantly occurs in the second decade of life in young females, possibly because of vascular effects of female hormones."
+    },
+    {
+     "src": "ccd-focal-fibrous-2010",
+     "loc": "Discussion",
+     "quote": "The extent of excision should depend on the severity of the lesion, as some of these lesions have a tendency for recurrence."
+    },
+    {
+     "src": "jomfp-reactive-gingival-2017",
+     "loc": "Results",
+     "quote": "Foci of cementum and bone calcifications were seen in all the cases of POF with no multinucleated giant cells."
+    },
+    {
+     "src": "medoral-grhl-996-2023",
+     "loc": "Discussion",
+     "quote": "some studies have shown a predilection for the lower anterior region"
+    }
+   ],
+   "see": [
+    "STM-1",
+    "STM-2"
+   ],
+   "units": [
+    "opath",
+    "perio"
+   ],
+   "topic": "reactive-gingival-lesions",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-5",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Reactive hyperplastic lesions (fibroma and the other irritation lesions) mostly do not recur after excision, but frequent recurrence is possible if the source of trauma or irritation persists; removing the irritant is part of treatment.",
+   "conditions": "Single-center survey (Mashhad, Iran).",
+   "cites": [
+    {
+     "src": "joddd-reactive-2011",
+     "loc": "Discussion",
+     "quote": "The majority of RHs will not recur."
+    },
+    {
+     "src": "joddd-reactive-2011",
+     "loc": "Introduction",
+     "quote": "However, if the source of trauma persists, frequent recurrences are possible."
+    }
+   ],
+   "see": [
+    "STM-1",
+    "CDN-24"
+   ],
+   "units": [
+    "opath",
+    "perio"
+   ],
+   "topic": "reactive-gingival-lesions",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-6",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Squamous papilloma is the most common benign epithelial neoplasm of the oral cavity: a solitary, painless exophytic lesion with finger-like or cauliflower-like projections, most often on the soft palate and tongue, attributed to low-risk HPV 6 and 11. Viral DNA is often not detectable (in one PCR study only 17% of 35 papillomas were positive).",
+   "conditions": "Detection rates vary with method (13-35% by ISH, 48-68% by PCR in earlier studies cited).",
+   "cites": [
+    {
+     "src": "jced-papilloma-hpv-2018",
+     "loc": "Introduction",
+     "quote": "Squamous papilloma represents the most common benign epithelial neoplasm of the oral cavity"
+    },
+    {
+     "src": "jced-papilloma-hpv-2018",
+     "loc": "Introduction",
+     "quote": "The clinical presentation is a solitary, asymptomatic, exophytic lesion with either finger-like or cauliflower-like surface projections"
+    },
+    {
+     "src": "jced-papilloma-hpv-2018",
+     "loc": "Introduction",
+     "quote": "The etiology of squamous papilloma has been attributed to infection with low-risk human papillomavirus (HPV) genotypes such as 6 and 11."
+    },
+    {
+     "src": "jced-papilloma-hpv-2018",
+     "loc": "Results",
+     "quote": "The papillomas were harvested from a variety of intraoral areas; soft palate and tongue were the two most frequent locations"
+    },
+    {
+     "src": "jced-papilloma-hpv-2018",
+     "loc": "Results",
+     "quote": "Of the 35 squamous papillomas, 6 (17%) tested positive for HPV DNA; four specimens contained HPV-6 DNA and the other two contained HPV-11 DNA."
+    }
+   ],
+   "see": [
+    "STM-7",
+    "STM-8",
+    "VRL-7"
+   ],
+   "units": [
+    "opath",
+    "micro"
+   ],
+   "topic": "hpv-lesions",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-7",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The benign HPV-associated oral lesions are squamous papilloma, verruca vulgaris, condyloma acuminatum and multifocal (focal) epithelial hyperplasia; low-risk HPV 6/11 are the types most found. Koilocytes (enlarged, hyperchromatic nuclei with a clear perinuclear halo) mark HPV infection and are most common in condyloma and focal epithelial hyperplasia. Verruca vulgaris differs from papilloma by a thick orthokeratin layer, prominent keratohyaline granules and koilocytes; papilloma has sharp finger-like projections usually without koilocytes.",
+   "conditions": "Multicenter series (Pina 2019); its relative frequencies (condyloma 75% of HPV-associated lesions) are not population figures, don't key them.",
+   "cites": [
+    {
+     "src": "medoral-hpv-benign-2019",
+     "loc": "Conclusion",
+     "quote": "low-risk HPV 6/11 are the most common subtypes found in the oral cavity"
+    },
+    {
+     "src": "medoral-hpv-benign-2019",
+     "loc": "Discussion",
+     "quote": "perinuclear clear halo, nuclear enlargement, hyperchromasia, irregular nuclear outlines, and multilobation should be identified"
+    },
+    {
+     "src": "medoral-hpv-benign-2019",
+     "loc": "Results",
+     "quote": "Koilocytes were more commonly observed in condylomas and MFEH, followed by VV"
+    },
+    {
+     "src": "medoral-hpv-benign-2019",
+     "loc": "Discussion",
+     "quote": "Features that help distinguishing VV from SP are a thick layer of orthokeratin, prominent keratohyaline granules and presence of koilocytes."
+    },
+    {
+     "src": "medoral-hpv-benign-2019",
+     "loc": "Discussion",
+     "quote": "Histologically SP show sharp-pointed digitiform projections of the epithelium without evident koilocytes or keratohyaline granules."
+    }
+   ],
+   "see": [
+    "STM-6",
+    "STM-8"
+   ],
+   "units": [
+    "opath",
+    "micro"
+   ],
+   "topic": "hpv-lesions",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-8",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Focal epithelial hyperplasia (Heck disease, multifocal epithelial hyperplasia) is a rare benign oral condition caused by low-risk, non-oncogenic HPV 13 and/or 32, most prevalent in children and young adults; histology shows mitosoid bodies. No malignant transformation has been described.",
+   "conditions": "Classic presentation as multiple soft papules on the lower lip and buccal mucosa, and its ethnic clustering, are standard teaching, not quoted here.",
+   "cites": [
+    {
+     "src": "viruses-feh-2021",
+     "loc": "Introduction",
+     "quote": "Focal epithelial hyperplasia (FEH), also known as Heck’s disease or multifocal epithelial hyperplasia (MEH) is a rare, benign oral condition that is induced by infection with human papillomavirus type 13 (HPV13), 32 (HPV32) or both"
+    },
+    {
+     "src": "viruses-feh-2021",
+     "loc": "Discussion",
+     "quote": "HPV13 and HPV32 are low-risk, non-oncogenic and the most prevalent HPV types found in FEH"
+    },
+    {
+     "src": "viruses-feh-2021",
+     "loc": "Discussion",
+     "quote": "As FEH is most prevalent in children and young adults"
+    },
+    {
+     "src": "viruses-feh-2021",
+     "loc": "Discussion",
+     "quote": "to this end, no case of malignant transformation in FEH has been described."
+    },
+    {
+     "src": "viruses-feh-2021",
+     "loc": "Figure",
+     "quote": "Example of a mitosoid body"
+    }
+   ],
+   "see": [
+    "STM-7"
+   ],
+   "units": [
+    "opath",
+    "micro",
+    "peds"
+   ],
+   "topic": "hpv-lesions",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-9",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Oral lipoma is a benign tumor of mature adipocytes, most often in the buccal mucosa (about 38-40% in literature reviews), then the tongue: a soft, yellowish, encapsulated mass that is easily enucleated. Surgical excision is curative and recurrence is not expected.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "jced-lipoma-2016",
+     "loc": "Introduction",
+     "quote": "Lipomas are benign mesenchymal tumors composed of mature adipocytes."
+    },
+    {
+     "src": "jced-lipoma-2016",
+     "loc": "Discussion",
+     "quote": "revised 450 intraoral lipomas between 1966 and 2009, and the most common site was found to be buccal mucosa (n=174; 38."
+    },
+    {
+     "src": "jced-lipoma-2016",
+     "loc": "Discussion",
+     "quote": "According to the literature,the most common sites of this type of tumor are the buccal mucosa and the tongue"
+    },
+    {
+     "src": "jced-lipoma-2016",
+     "loc": "Case",
+     "quote": "Macroscopically itwas an encapsulated lesion, easily enucleable and yellowish in color"
+    },
+    {
+     "src": "jced-lipoma-2016",
+     "loc": "Discussion",
+     "quote": "In this review all lipomas were treated by surgical excision and none of them showed any recurrence."
+    }
+   ],
+   "see": [
+    "NEO-2"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "lipoma",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Granular cell tumor is a benign soft-tissue neoplasm believed to arise from Schwann cells (S-100 positive), with a preference for the tongue; it was the most common oral neural tumor (38.9%) in a 157-case Greek series. The overlying epithelium often shows pseudoepitheliomatous hyperplasia, which can be mistaken for squamous cell carcinoma. Recurrence is rare even when excision is not radical.",
+   "conditions": "",
+   "stem_names": [
+    "Tamiolakis 2019"
+   ],
+   "cites": [
+    {
+     "src": "medoral-gct-2015",
+     "loc": "Introduction",
+     "quote": "At present, the lesion is believed to arise from Schwann cells."
+    },
+    {
+     "src": "medoral-gct-2015",
+     "loc": "Introduction",
+     "quote": "Granular cell tumors may occur everywhere in the body but do have a preference for the tongue."
+    },
+    {
+     "src": "medoral-gct-2015",
+     "loc": "Results",
+     "quote": "A few cases were stained immunohistochemically with S-100 protein, being positive in all such cases."
+    },
+    {
+     "src": "medoral-gct-2015",
+     "loc": "Discussion",
+     "quote": "A well known phenomenon in GCT is the presence of pseudoepitheliomatous hyperplasia (PEH) of the overlying epithelium."
+    },
+    {
+     "src": "jioh-peh-2015",
+     "loc": "Introduction",
+     "quote": "It is seen as tongue like epithelial proliferation invading the connective tissue and should not be mistaken for squamous cell carcinoma (SCC)."
+    },
+    {
+     "src": "medoral-gct-2015",
+     "loc": "Conclusion",
+     "quote": "Although radicality as assessed by histopathological examination may not be obtained in all cases, recurrences are rare."
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Results",
+     "quote": "In our study, GCT was the most common ONT (38.9%) followed by NF (19."
+    }
+   ],
+   "see": [
+    "STM-11",
+    "STM-12"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "granular-cell-tumor",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-11",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Congenital epulis (congenital granular cell lesion) is a rare non-neoplastic mass seen only in newborns, mostly girls, on the maxillary alveolar ridge lateral to the midline (primary lateral incisor-canine region); it can interfere with feeding and breathing. It resembles a granular cell tumor microscopically, but the adult granular cell tumor (tongue, no sex preference) may show pseudoepitheliomatous hyperplasia; congenital epulis does not recur even after incomplete excision.",
+   "conditions": "One case report with review; another report in PMC (JOMFP 2015) says it 'often recurs': sources disagree, so don't key recurrence.",
+   "cites": [
+    {
+     "src": "ejhs-congenital-epulis-2014",
+     "loc": "Introduction",
+     "quote": "is a rare non-neoplastic lesion seen only in newborns"
+    },
+    {
+     "src": "ejhs-congenital-epulis-2014",
+     "loc": "Discussion",
+     "quote": "CE occurs in neonates predominantly in females on the right side of the maxillary alveolar ridge, whereas, granular cell tumor occurs in adults on the tongue"
+    },
+    {
+     "src": "ejhs-congenital-epulis-2014",
+     "loc": "Discussion",
+     "quote": "CE is usually seen at birth and has a site predilection for the maxillary alveolar process, lateral to the midline in the region of the primary canine and lateral incisor."
+    },
+    {
+     "src": "ejhs-congenital-epulis-2014",
+     "loc": "Abstract",
+     "quote": "Congenital epulis is a rare lesion of the newborn, presenting as mass in the oral cavity which can interfere with respiration and feeding."
+    },
+    {
+     "src": "ejhs-congenital-epulis-2014",
+     "loc": "Discussion",
+     "quote": "Granular cell tumour may show pseudoepitheliomatous hyperplasia often with squamous pearl formation in the epithelium and is less vascular with prominent nerve bundles."
+    },
+    {
+     "src": "ejhs-congenital-epulis-2014",
+     "loc": "Discussion",
+     "quote": "CE has not recurred even after incomplete excision, and has no tendency for malignant transformation."
+    }
+   ],
+   "see": [
+    "STM-10"
+   ],
+   "units": [
+    "opath",
+    "peds"
+   ],
+   "topic": "congenital-epulis",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Oral neurofibroma (19.7% of oral neural tumors in the 157-case series) is a circumscribed but unencapsulated tumor of spindle cells with wavy nuclei in a loose, often myxoid stroma, most often on the tongue and buccal mucosa. About 5-25% of oral neurofibromas arise in neurofibromatosis type 1 (autosomal dominant, neurofibromin gene on 17q11); multiple oral neurofibromas or a plexiform one should raise suspicion of NF1. NF1 can also bring jaw changes such as an enlarged mandibular canal.",
+   "conditions": "Cafe-au-lait spots and malignant peripheral nerve sheath tumor risk are standard NF1 teaching, not carried here.",
+   "stem_names": [
+    "Tamiolakis 2019"
+   ],
+   "cites": [
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Neurofibroma",
+     "quote": "Histopathologically, conventional NF is circumscribed but non-encapsulated and composed of randomly and uniform distributed spindle cells with wavy or serpiginous and hyperchromatic nuclei, in a loose collagenous stroma, which is often myxoid"
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Neurofibroma",
+     "quote": "5% ( 10 ) – 25% ( 21 ) of oral NF arise in the setting of NF1."
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Neurofibroma",
+     "quote": "A suspicion of NF1 may be raised when multiple NFs are noticed in the oral cavity or when NF is of the plexiform variant"
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Neurofibroma",
+     "quote": "NF1 (OMIM #162200) is an autosomal dominant multisystem disorder caused by heterozygous mutations in the neurofibromin gene on chromosome 17q11."
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Neurofibroma",
+     "quote": "enlargement of the mandibular canal"
+    }
+   ],
+   "see": [
+    "STM-13",
+    "STM-10"
+   ],
+   "units": [
+    "opath",
+    "medcx"
+   ],
+   "topic": "neural-tumors",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-13",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Schwannoma (neurilemmoma) is usually an encapsulated Schwann-cell tumor, most common in the head and neck and on the tongue intraorally. Histology shows Antoni A areas (spindle cells in fascicles palisading around acellular Verocay bodies) and looser Antoni B areas; cells are S-100 positive. Most are asymptomatic; pain occurs in up to a third.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Schwannoma",
+     "quote": "Microscopically, conventional SCHs are usually encapsulated tumors"
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Schwannoma",
+     "quote": "the most common Antoni A, characterized by fascicles of spindle-shaped cells streaming around acellular eosinophilic areas known as Verocay bodies"
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Schwannoma",
+     "quote": "The cells in SCH are S-100 and collagen IV positive and the staining is greater in Antoni A compared to Antoni B areas"
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Results",
+     "quote": "GCT, SCH and TNM also more commonly occurred on the tongue."
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Schwannoma",
+     "quote": "Most cases are asymptomatic, but pain has been reported in up to 1/3 of the cases"
+    }
+   ],
+   "see": [
+    "STM-12",
+    "STM-14"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "neural-tumors",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-14",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Traumatic neuroma is a reactive proliferation after nerve injury: an unencapsulated mass of axons, nerve fibers and Schwann cells in dense fibrous stroma. It presents as a smooth non-ulcerated nodule on the tongue, at the mental foramen or on the lip mucosa, and is painful in about 25-30% of oral cases.",
+   "conditions": "In the 157-case series 19% were painful.",
+   "cites": [
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Traumatic neuroma",
+     "quote": "Histopathologically, TN is non encapsulated"
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Traumatic neuroma",
+     "quote": "characterized by numerous bundles of axons, nerve fibers and Schwann cells in a dense fibrous connective tissue stroma"
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Traumatic neuroma",
+     "quote": "Clinically, TN most commonly manifests as non-ulcerated nodule with smooth surface"
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Traumatic neuroma",
+     "quote": "on the tongue, mental foramen and lip mucosa"
+    },
+    {
+     "src": "jced-neural-tumors-2019",
+     "loc": "Traumatic neuroma",
+     "quote": "In 25% - 30% of cases, oral TNs are painful"
+    }
+   ],
+   "see": [
+    "STM-13"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "neural-tumors",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-15",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Multiple endocrine neoplasia type 2B (MEN2B; RET proto-oncogene) is diagnosed by early-onset medullary thyroid carcinoma, pheochromocytoma, marfanoid habitus and mucosal neuromas of the tongue, lips, inner cheeks and inner eyelids, with swollen ('bumpy') lips. Tongue neuromas are almost pathognomonic of MEN2B when MTC is present. A dentist who recognizes them should refer, because prophylactic thyroidectomy is advised very early (before 6 months of age in known carriers).",
+   "conditions": "Case report with review (Majidi 2011). Marfanoid habitus is not always present (it was absent in that patient). Thyroidectomy timing follows endocrine guidelines; don't key it beyond 'early'.",
+   "cites": [
+    {
+     "src": "jmcr-men2b-2011",
+     "loc": "Introduction",
+     "quote": "It is diagnosed by early onset medullary thyroid carcinoma (MTC), pheochromocytoma, marfanoid habitus and mucosal neuromas of the tongue, lips, inner cheeks and inner eyelids."
+    },
+    {
+     "src": "jmcr-men2b-2011",
+     "loc": "Case",
+     "quote": "He, however, had bumpy lips and several neuromas on his upper and lower eyelids, lips and tongue, all characteristic of MEN2B."
+    },
+    {
+     "src": "jmcr-men2b-2011",
+     "loc": "Discussion",
+     "quote": "Mucosal neuromas of the tongue, as reported in our patient's case, are almost pathogonomic of MEN2B in the presence of MTC"
+    },
+    {
+     "src": "jmcr-men2b-2011",
+     "loc": "Discussion",
+     "quote": "After ruling out pheochromocytoma, prophylactic thyroidectomy should be performed before the age of six months to treat MTC in patients with MEN2B"
+    },
+    {
+     "src": "jmcr-men2b-2011",
+     "loc": "Case",
+     "quote": "He had a normal height with no signs of marfanoid habitus."
+    }
+   ],
+   "see": [
+    "STM-12"
+   ],
+   "units": [
+    "opath",
+    "medcx"
+   ],
+   "topic": "men2b",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Vascular anomalies are split (ISSVA) into vascular tumors, true proliferative neoplasms such as infantile hemangioma, and vascular malformations, defects of vessel formation. Infantile hemangioma appears in the first year, proliferates, then involutes (replaced by fibrofatty tissue) and is GLUT-1 positive (congenital hemangiomas are GLUT-1 negative); it is the most common benign vascular tumor of infants and children, most often on the lips, and usually needs no treatment. Venous malformations can contain phleboliths. Lesions with blood inside vessels blanch on diascopy.",
+   "conditions": "'Malformations persist and grow with the child' is standard teaching, not quoted.",
+   "cites": [
+    {
+     "src": "insights-vascular-hn-2020",
+     "loc": "Classification",
+     "quote": "It is important to remember that vascular anomalies of the head and neck can be divided into vascular tumors and vascular malformations; the former representing true proliferative neoplasms and the latter defects of vascular morphogenesis."
+    },
+    {
+     "src": "insights-vascular-hn-2020",
+     "loc": "Infantile hemangioma",
+     "quote": "Infantile hemangiomas are glucose transporter protein-1 (GLUT1) positive while congenital hemangiomas are not."
+    },
+    {
+     "src": "insights-vascular-hn-2020",
+     "loc": "Infantile hemangioma",
+     "quote": "Infantile hemangiomas are usually diagnosed in the first year of life."
+    },
+    {
+     "src": "medoral-hemangioma-2020",
+     "loc": "Introduction",
+     "quote": "During the involuting phase, endothelial cell activity decreases and cellular parenchyma is substituted by fibrofatty tissue"
+    },
+    {
+     "src": "medoral-hemangioma-2020",
+     "loc": "Introduction",
+     "quote": "HEM is the most common benign tumor of the blood vessels in infants and children"
+    },
+    {
+     "src": "medoral-hemangioma-2020",
+     "loc": "Conclusion",
+     "quote": "Hemangiomas are most frequent located in the lips and usually regress spontaneously, thus they do not require any type of treatment in most cases."
+    },
+    {
+     "src": "insights-vascular-hn-2020",
+     "loc": "Venous malformation",
+     "quote": "On MRI, they have low T1 signal and lobulated high T2 signal, often with phleboliths due to abnormal venous vessels."
+    }
+   ],
+   "see": [
+    "PGL-12",
+    "STM-17",
+    "STM-18"
+   ],
+   "units": [
+    "opath",
+    "rad",
+    "peds"
+   ],
+   "topic": "vascular-lesions",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-17",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Sturge-Weber syndrome (encephalotrigeminal angiomatosis) combines a facial port-wine stain (capillary malformation, usually in the V1 and/or V2 distribution of the trigeminal nerve) with leptomeningeal angioma on the same side, often with seizures and glaucoma. Orally there may be ipsilateral vascular hyperplasia of the lip and gingiva that blanches on pressure and bleeds easily, sometimes with antiepileptic-drug gingival overgrowth on top; dentists must plan for bleeding risk.",
+   "conditions": "Two case reports; seizure and glaucoma management are from one of them. Drug-induced enlargement: GE-1.",
+   "cites": [
+    {
+     "src": "jpbs-sws-2012",
+     "loc": "Introduction",
+     "quote": "Encephalotrigeminal angiomatosis (Sturge–Weber syndrome) is a rather uncommon congenital condition characterized by the combination of venous angioma of the leptomeninges over the cerebral cortex with ipsilateral angiomatous lesions of the face, and sometimes the skull, jaws, and oral soft tissues."
+    },
+    {
+     "src": "ejhs-sws-2016",
+     "loc": "Discussion",
+     "quote": "Although port wine stain can occur anywhere in the face, the most common locations in SWS are the V1 and/or V2 areas of the distribution of the trigeminal nerve"
+    },
+    {
+     "src": "jpbs-sws-2012",
+     "loc": "Case",
+     "quote": "Blanching on pressure was noted in the enlarged gingiva, suggesting angiomatous enlargement."
+    },
+    {
+     "src": "jpbs-sws-2012",
+     "loc": "Discussion",
+     "quote": "Dental practitioners and oral surgeons need to be aware of these lesions because they may pose serious bleeding risks."
+    },
+    {
+     "src": "jpbs-sws-2012",
+     "loc": "Discussion",
+     "quote": "Drug-induced gingival enlargement is reported to be often superimposed on the existing hemangioma when the patient is under epileptic medication"
+    },
+    {
+     "src": "ejhs-sws-2016",
+     "loc": "Discussion",
+     "quote": "Antiepileptic treatment for seizure control and the medical, surgical management of glaucoma form the mainstay of the treatment."
+    }
+   ],
+   "see": [
+    "STM-16",
+    "GE-1"
+   ],
+   "units": [
+    "opath",
+    "perio",
+    "medcx"
+   ],
+   "topic": "sturge-weber",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "STM-18",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Lymphangioma (lymphatic malformation) of the tongue shows multiple blister-like (vesicular) nodules on the anterior two-thirds of the dorsal tongue, which becomes enlarged (macroglossia); about half are present at birth and 90% appear by age 2. Histology shows many dilated thin-walled lymphatic spaces lined by endothelium. About three-fourths of lymphatic malformations occur in the head and neck.",
+   "conditions": "Case report with review (Andreadis 2023) and an imaging review.",
+   "cites": [
+    {
+     "src": "cureus-tongue-lymphangioma-2023",
+     "loc": "Discussion",
+     "quote": "Clinically, tongue lymphangiomas consist of multiple blister-like nodules of the anterior two-thirds of the dorsal surface of the tongue, which becomes enlarged."
+    },
+    {
+     "src": "cureus-tongue-lymphangioma-2023",
+     "loc": "Discussion",
+     "quote": "Almost 50% of the cases are observed at birth, and 90% develop by the age of two."
+    },
+    {
+     "src": "cureus-tongue-lymphangioma-2023",
+     "loc": "Case",
+     "quote": "Histological examination of the excised tongue specimen showed an angiomatous lesion of the lamina propria that comprised many wide thin-walled spaces."
+    },
+    {
+     "src": "insights-vascular-hn-2020",
+     "loc": "Lymphatic malformation",
+     "quote": "Lymphatic malformations are overall very rare, but the majority, approximately three-fourth, occur in the head and neck region."
+    }
+   ],
+   "see": [
+    "STM-16"
+   ],
+   "units": [
+    "opath",
+    "peds"
+   ],
+   "topic": "vascular-lesions",
+   "recorded": "2026-12-19"
+  },
+  {
    "id": "OPM-1",
    "status": "verified",
    "risk": "medium",
