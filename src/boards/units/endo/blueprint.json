@@ -859,13 +859,14 @@
      "cog": 3
     },
     {
-     "phase": "dx",
+     "phase": "tx",
      "concept": "canal-infection-and-source-control",
      "refs": [
       "EN-20",
       "EN-94"
      ],
-     "cog": 2
+     "cog": 2,
+     "fmt": "least"
     }
    ]
   },
