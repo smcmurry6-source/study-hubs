@@ -21,6 +21,11 @@
      "src": "kang-febrile-rash-2015",
      "loc": "Table 1",
      "quote": "Plaque Elevation of skin occupying a relatively large area in relation to height Pustule Circumscribed elevation of skin containing purulent fluid of variant character Vesicle Circumscribed, elevated, fluid containing lesion less than 0.5 cm in diameter"
+    },
+    {
+     "src": "kang-febrile-rash-2015",
+     "loc": "Table 1",
+     "quote": "Same as vesicle, except lesion is more than 0.5 cm in gratest diameter"
     }
    ],
    "see": [
@@ -311,6 +316,21 @@
      "src": "mortazavi-white-lesions-2019",
      "loc": "3.1. Leukoedema",
      "quote": "Leukoedema is asymptomatic with no potential for malignant transformation. No treatment is required for this condition"
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "3.1. Leukoedema",
+     "quote": "Leukoedema is a common normal variation of the oral mucosa."
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "3.1. Leukoedema",
+     "quote": "Leukoedema often involves the buccal mucosa and sometimes the lateral borders of the tongue bilaterally."
+    },
+    {
+     "src": "souza-oral-variations-2024",
+     "loc": "Leukoedema",
+     "quote": "A maneuver that facilitates the diagnosis is to make it disappear by stretching the buccal mucosa"
     }
    ],
    "see": [
@@ -401,7 +421,7 @@
    "id": "DVC-5",
    "status": "verified",
    "risk": "low",
-   "claim": "Geographic tongue (benign migratory glossitis, erythema migrans) shows depapillated red areas with slightly raised, whitish-yellow keratotic borders on the dorsal and lateral tongue that change position, so the pattern changes from day to day. Histology of the borders resembles psoriasis. It affects about 1-3% of people, children included; the only symptom may be sensitivity to citrus or spicy food. Similar lesions can occur elsewhere in the mouth (buccal and labial mucosa, palate, ventral tongue).",
+   "claim": "Geographic tongue (benign migratory glossitis, erythema migrans) shows depapillated red areas with slightly raised, yellowish keratotic borders on the dorsal and lateral tongue that change position, so the pattern changes from day to day. Histology of the borders resembles psoriasis. It affects about 1-3% of people, children included; the only symptom may be sensitivity to citrus or spicy food. Similar lesions can occur elsewhere in the mouth (buccal and labial mucosa, palate, ventral tongue).",
    "conditions": "Souza 2024 and Horvat 2022 (1-3%, no survey named). The migration over days is what separates it from a fixed red lesion such as erythroplakia or atrophic candidosis: erythroplakia is an OPMD (F3 group); this record does not restate it.",
    "cites": [
     {
@@ -433,6 +453,11 @@
      "src": "horvat-childhood-lesions-2022",
      "loc": "4.1. Geographic Tongue",
      "quote": "The sides of the tongue are slightly elevated, hyperkeratotic, and yellowish"
+    },
+    {
+     "src": "horvat-childhood-lesions-2022",
+     "loc": "4.1. Geographic Tongue",
+     "quote": "in 1–3% of the population and is not uncommon in children"
     }
    ],
    "see": [
@@ -443,7 +468,10 @@
     "perio"
    ],
    "topic": "tongue-variants",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: \"Whitish-yellow\" borders: the source says only \"yellowish\". \"Children included\" is true in Horvat but has no quote."
+   ]
   },
   {
    "id": "DVC-6",
@@ -476,6 +504,11 @@
      "src": "souza-oral-variations-2024",
      "loc": "Candidiasis",
      "quote": "is a controversial condition that has already been considered a developmental defect and is probably caused by Candida , with improvement not always complete when treated as candidiasis"
+    },
+    {
+     "src": "lu-oral-candidosis-2021",
+     "loc": "5. Classification",
+     "quote": "MRG as a variant of erythematous candidosis can be confirmed by a complete response to antifungal therapy"
     }
    ],
    "see": [
@@ -495,7 +528,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "Median rhomboid glossitis is more common in diabetes: in an Iranian case-control study (Ghabanchi 2011), 13 of 202 diabetic patients (6.43%) had it versus 4 of 261 healthy controls (1.53%), a significant difference; it was not associated with age, sex, duration of diabetes, drugs, fasting glucose or A1C. Lu 2021 notes it often occurs in anemic or diabetic patients.",
-   "conditions": "One clinical study; controls were younger (10-28 years) than the patients (10-86 years). Name the study when keying the numbers.",
+   "conditions": "One clinical study from Shiraz, Iran, with controls matched for age and sex (mean age 56.1 years in the diabetes group, 54.5 in controls). The abstract prints the control age range as 10-28 years; the full text says 10-82, so the abstract is a misprint. MRG was diagnosed clinically. The lack of association with age, sex, duration, drugs, fasting glucose and A1C was tested in the diabetic patients, only 13 of whom had MRG. Name the study when keying the numbers.",
    "stem_names": [
     "Ghabanchi"
    ],
@@ -523,14 +556,19 @@
      "quote": "MRG showed no association with other variables (age, sex, duration of DM, drugs, FBS, A1C)."
     },
     {
-     "src": "ghabanchi-mrg-dm-2011",
-     "loc": "Methods",
-     "quote": "We examined 202 Iranian patients with DM aged 10-86 years and 261 healthy subjects aged 10-28 years"
-    },
-    {
      "src": "lu-oral-candidosis-2021",
      "loc": "5. Classification",
      "quote": "Median rhomboid glossitis (MRG), which often occurs in anemic or diabetic patients"
+    },
+    {
+     "src": "ghabanchi-mrg-dm-2011",
+     "loc": "Materials and Methods",
+     "quote": "Control cases were 261 healthy subjects aged 10-82 years with no signs and symptoms of any disease who were sex and age matched."
+    },
+    {
+     "src": "ghabanchi-mrg-dm-2011",
+     "loc": "Results",
+     "quote": "The mean age of DM group was found to be 56.1±11.2 years and the control group 54.5± 13.4 years."
     }
    ],
    "see": [
@@ -547,8 +585,8 @@
    "id": "DVC-8",
    "status": "verified",
    "risk": "low",
-   "claim": "Tori are common exostoses covered by normal mucosa. Torus palatinus lies along the midline suture of the hard palate, flat, nodular or lobular, usually small (under 2 cm) and asymptomatic. Torus mandibularis lies on the lingual mandible above the mylohyoid line in the premolar region, is bilateral in about 90% of cases and is less prevalent than torus palatinus. Inspection and palpation are enough for the diagnosis.",
-   "conditions": "Souza 2024. When and how tori are removed is PPS-1 and PPS-2 (oms).",
+   "claim": "Tori are common exostoses. Torus palatinus lies along the midline suture of the hard palate under normal mucosa, flat, nodular or lobular, usually small (under 2 cm) and asymptomatic; inspection and palpation are enough to identify it. Torus mandibularis lies on the lingual mandible above the mylohyoid line in the premolar region, is bilateral in about 90% of cases, is less prevalent than torus palatinus and is mostly diagnosed clinically.",
+   "conditions": "Souza 2024. When and how tori are removed is PPS-1 and PPS-2 (oms). The source says \"along the mandible, above the mylohyoid line\"; \"lingual\" follows from the mylohyoid line and is our wording.",
    "cites": [
     {
      "src": "souza-oral-variations-2024",
@@ -569,6 +607,21 @@
      "src": "souza-oral-variations-2024",
      "loc": "Palatine and mandibular torus",
      "quote": "Its prevalence is lower than that of a palatine torus."
+    },
+    {
+     "src": "souza-oral-variations-2024",
+     "loc": "Palatine and mandibular torus",
+     "quote": "Palatine torus (plural form: tori) is a common exostosis that occurs on the roof of the oral cavity."
+    },
+    {
+     "src": "souza-oral-variations-2024",
+     "loc": "Palatine and mandibular torus",
+     "quote": "Torus mandibularis or mandibular torus is a common exostosis"
+    },
+    {
+     "src": "souza-oral-variations-2024",
+     "loc": "Palatine and mandibular torus",
+     "quote": "Most cases are diagnosed clinically."
     }
    ],
    "see": [
@@ -582,7 +635,10 @@
     "anat"
    ],
    "topic": "tori",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: \"Inspection and palpation are enough\" is said of the palatal torus only; for the mandibular torus the source says most cases are diagnosed clinically. Normal mucosa cover is likewise stated for the palatal torus."
+   ]
   },
   {
    "id": "DVC-9",
@@ -673,7 +729,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "Lingual thyroid is ectopic thyroid tissue at the tongue base along the thyroglossal path (foramen cecum). Orthotopic thyroid tissue is absent in 70-80% of patients with a lingual thyroid, so the lingual mass may be the only thyroid tissue and that must be known before it is removed.",
-   "conditions": "Patel and Bhatt 2019. Clinical consequence (do not excise a posterior midline tongue-base mass without imaging and thyroid workup) is our wording from \"important consideration in preoperative planning\".",
+   "conditions": "Patel and Bhatt 2019. The paper says to inspect the thyroid bed closely when removal of a lingual thyroid is planned, and that a patient with little or no thyroid tissue there needs thyroid hormone after surgery; radionuclide imaging can confirm ectopic thyroid tissue. \"Do not excise a posterior midline tongue-base mass without imaging and thyroid workup\" is our wording of that.",
    "cites": [
     {
      "src": "anat-tgdc-mimics-2019",
@@ -684,6 +740,21 @@
      "src": "anat-tgdc-mimics-2019",
      "loc": "Teaching points",
      "quote": "Orthotopic thyroid tissue is absent in 70–80% of patients with lingual thyroid, and therefore, an important consideration in preoperative planning."
+    },
+    {
+     "src": "anat-tgdc-mimics-2019",
+     "loc": "Ectopic thyroid tissue",
+     "quote": "About 90% of reported cases occur at the base of the tongue, and therefore, are called lingual thyroid"
+    },
+    {
+     "src": "anat-tgdc-mimics-2019",
+     "loc": "Ectopic thyroid tissue",
+     "quote": "It is important to closely inspect the thyroid bed in cases of lingual thyroid when surgery is planned for removal, as orthotopic tissue is absent in about 70–80% of cases"
+    },
+    {
+     "src": "anat-tgdc-mimics-2019",
+     "loc": "Ectopic thyroid tissue",
+     "quote": "a patient with little or no thyroid tissue in the expected bed warrants supplemental thyroid hormone after surgery"
     }
    ],
    "see": [
@@ -702,8 +773,8 @@
    "id": "DVC-12",
    "status": "verified",
    "risk": "medium",
-   "claim": "The nasopalatine duct (incisive canal) cyst is the most common non-odontogenic cyst of the jaws in the anterior maxillary midline, about 4% of jaw cysts, arising from remnants of the nasopalatine duct. It is seen mostly in men in the fourth decade, as an asymptomatic or sometimes painful, fluctuant or draining swelling of the anterior palate behind the central incisors. Radiographically it is a well-defined, corticated, inverted-pear or heart-shaped radiolucency between the roots of the maxillary incisors (the teeth are vital). The lining varies (stratified squamous, pseudostratified ciliated columnar, columnar, cuboidal) and the wall may hold neurovascular bundles, mucous glands and cartilage. It is enucleated and rarely recurs.",
-   "conditions": "Sarangi 2024 (case report with literature review). Tooth vitality is from its case description; a periapical cyst from a nonvital incisor is the key look-alike. Radiographic size criteria versus a large incisive foramen are for the F4 group.",
+   "claim": "The nasopalatine duct (incisive canal) cyst is the most common non-odontogenic cyst of the jaws in the anterior maxillary midline, about 4% of jaw cysts, arising from remnants of the nasopalatine duct. It is seen mostly in men in the fourth decade, as an asymptomatic or sometimes painful, fluctuant or draining swelling of the anterior palate behind the central incisors. Radiographically it is a well-defined, corticated, inverted-pear or heart-shaped radiolucency between the roots of the maxillary incisors; the lamina dura and periodontal ligament space of the teeth remain intact. The lining varies (stratified squamous, pseudostratified ciliated columnar, columnar, cuboidal) and the wall may hold neurovascular bundles, mucous glands and cartilage. It is enucleated and rarely recurs.",
+   "conditions": "Sarangi 2024 (two case reports with a short literature review). The source reports vital adjacent teeth in one of its two patients and nothing on vitality in the other; that vital teeth point to this cyst is standard teaching, not a statement of the source. A periapical cyst from a nonvital incisor is the key look-alike (ours). Radiographic size criteria versus a large incisive foramen are for the F4 group.",
    "cites": [
     {
      "src": "sarangi-npdc-2024",
@@ -734,6 +805,21 @@
      "src": "sarangi-npdc-2024",
      "loc": "Case 1",
      "quote": "The adjacent teeth were vital."
+    },
+    {
+     "src": "sarangi-npdc-2024",
+     "loc": "Introduction",
+     "quote": "It is believed to arise from the embryonic remnants of the nasopalatine duct, located within the incisive canalicular space."
+    },
+    {
+     "src": "sarangi-npdc-2024",
+     "loc": "Introduction",
+     "quote": "NPDCs are typically located in the midline of maxillary hard palate, posterior to the central incisor teeth."
+    },
+    {
+     "src": "sarangi-npdc-2024",
+     "loc": "Introduction",
+     "quote": "The lamina dura and periodontal ligament space remain intact."
     }
    ],
    "see": [],
@@ -743,14 +829,17 @@
     "oms"
    ],
    "topic": "nasopalatine-duct-cyst",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: \"The teeth are vital\" is stated as a feature of the cyst, but the source reports it for one patient (Case 1); Case 2 gives no vitality result. Origin from duct remnants and the site behind the central incisors have no quote."
+   ]
   },
   {
    "id": "DVC-13",
    "status": "verified",
    "risk": "medium",
-   "claim": "Dermoid and epidermoid cysts are slow-growing benign developmental cysts of ectodermal origin; only 1.6% of cases are in the oral cavity, where the floor of the mouth is the classic site (the second most common head and neck site after the lateral eyebrow, both embryonic fusion sites). Though congenital, they are usually diagnosed in the second and third decades as painless swellings that may interfere with speech, chewing or swallowing. An epidermoid cyst is lined by keratinized stratified squamous epithelium with no skin appendages in the wall; a dermoid cyst also has appendages (hair follicles, hair, sebaceous and sweat glands).",
-   "conditions": "Santos 2020 (48-year series of 14 dermoid and 13 epidermoid cysts, with review). The review also says these cysts occur in about 60% of cases of familial polyposis/Gardner syndrome, mostly on the face, scalp and limbs: Gardner syndrome itself belongs to another group.",
+   "claim": "Dermoid and epidermoid cysts are slow-growing benign developmental cysts of ectodermal origin that are uncommon in the head and neck (under 7%) and rare in the mouth. In the mouth they mainly affect the floor of the mouth, which is the second most common head and neck site after the lateral eyebrow (both embryonic fusion sites). Though congenital, they are often diagnosed in the second and third decades as painless swellings that may interfere with speech, chewing or swallowing. An epidermoid cyst is lined by keratinized stratified squamous epithelium with no skin appendages in the wall; a dermoid cyst also has appendages (hair follicles, hair, sebaceous and sweat glands).",
+   "conditions": "Santos 2020 (48-year Brazilian series of 14 dermoid and 13 epidermoid oral cysts, with review). Do not key the oral percentage: the paper gives 1.6% as the share of these cysts found in the mouth in one place and 0.01-1.6% of all oral cysts in another. Do not key the age closely: the mean age in its own series was 37.2 (dermoid) and 38.2 years (epidermoid). Traumatic implantation is also proposed for epidermoid cysts. The review also says these cysts can be present in about 60% of cases of familial polyposis/Gardner syndrome, mostly on the face, scalp and limbs: Gardner syndrome itself belongs to another group.",
    "cites": [
     {
      "src": "santos-dermoid-2020",
@@ -776,6 +865,21 @@
      "src": "santos-dermoid-2020",
      "loc": "Introduction",
      "quote": "DCs and ECs can be present in approximately 60% of cases of hereditary familial polyposis and Gardner’s syndrome."
+    },
+    {
+     "src": "santos-dermoid-2020",
+     "loc": "Introduction",
+     "quote": "clinically presenting as painless swellings which, in some cases, may interfere with phonation, chewing or swallowing"
+    },
+    {
+     "src": "santos-dermoid-2020",
+     "loc": "Discussion",
+     "quote": "representing between only 0.01% and 1.6% of all oral cysts"
+    },
+    {
+     "src": "santos-dermoid-2020",
+     "loc": "Discussion",
+     "quote": "DCs and ECs appear as asymptomatic nodules mainly affecting the floor of the mouth but may also affect other regions such as the lips, jugal mucosa and tongue"
     }
    ],
    "see": [
@@ -786,7 +890,10 @@
     "oms"
    ],
    "topic": "soft-tissue-developmental-cysts",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: The 1.6% has an unstable denominator: the paper's abstract and introduction give it as the share of these cysts found in the mouth, its discussion as the top of a 0.01-1.6% range of all oral cysts. \"Classic site\" is not the source's word (it is the most affect"
+   ]
   },
   {
    "id": "DVC-14",
@@ -869,7 +976,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "Dyskeratosis congenita is a rare inherited bone marrow failure syndrome (usually X-linked recessive, so mostly males) caused by defective telomere maintenance. Classic findings are abnormal skin pigmentation, nail dystrophy (about 90%) and oral leukoplakia (about 80%), with a raised risk of squamous cell carcinoma; about 30% of the leukoplakias transform to oral SCC within 10-30 years, so suspicious lesions are monitored and biopsied.",
-   "conditions": "Mortazavi 2019 review figures; the percentages are approximate and come from case literature. Bone marrow failure is the main cause of death.",
+   "conditions": "Mortazavi 2019 review figures; the percentages are approximate and come from case literature. Bone marrow failure is one of the main causes of death. Autosomal dominant and recessive forms also occur. The 30% is of the leukoplakic lesions, not of all patients.",
    "cites": [
     {
      "src": "mortazavi-white-lesions-2019",
@@ -890,6 +997,21 @@
      "src": "mortazavi-white-lesions-2019",
      "loc": "3.3. Dyskeratosis Congenita",
      "quote": "Malignant transformation is reported in approximately 30% of the leukoplakic lesions with a progression to Oral Squamous Cell Carcinoma (OSCC) within 10–30 years."
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "3.3. Dyskeratosis Congenita",
+     "quote": "Infrequent cases of autosomal dominant and autosomal recessive forms have been reported as well"
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "3.3. Dyskeratosis Congenita",
+     "quote": "the physician should schedule frequent monitoring and biopsy taking of suspicious lesions for early diagnosis of potential malignant transformations"
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "3.3. Dyskeratosis Congenita",
+     "quote": "Bone marrow failure is one of the most prevalent and main causes of death"
     }
    ],
    "see": [
@@ -907,7 +1029,7 @@
    "id": "DVC-17",
    "status": "verified",
    "risk": "medium",
-   "claim": "Hereditary hemorrhagic telangiectasia (Osler-Weber-Rendu syndrome) is autosomal dominant: type 1 is caused by ENG mutations, type 2 by ACVRL1, and juvenile polyposis/HHT by SMAD4. Arteries connect directly to veins (arteriovenous malformations); small ones near the surface show as red telangiectases. It affects about 1 in 5,000 to 1 in 10,000 people. Frequent nosebleeds are the most common symptom (about 80%), and telangiectases occur on the lips, tongue, face, ears, nose and hands. Diagnosis needs at least three of: telangiectases (face, hands, mouth), frequent nosebleeds, visceral arteriovenous malformations and family history.",
+   "claim": "Hereditary hemorrhagic telangiectasia (Osler-Weber-Rendu syndrome) is autosomal dominant: type 1 is caused by ENG mutations, type 2 by ACVRL1, and juvenile polyposis/HHT by SMAD4. Some arteries connect directly to veins (arteriovenous malformations); small ones near the surface show as red telangiectases. It affects about 1 in 5,000 to 1 in 10,000 people. Frequent nosebleeds are the most common symptom (about 80%), and telangiectases occur on the lips, tongue, face, ears, nose and hands. Diagnosis needs at least three of: telangiectases (face, hands, mouth), frequent nosebleeds, visceral arteriovenous malformations and family history.",
    "conditions": "MedlinePlus Genetics (genes, inheritance, frequency) and Souza 2024 (80% nosebleeds, the criteria, which are the Curacao criteria though Souza does not name them). Bleeding from oral telangiectases and visceral AVMs matter for dental care; management is not sourced here.",
    "cites": [
     {
@@ -939,6 +1061,11 @@
      "src": "souza-oral-variations-2024",
      "loc": "Hereditary hemorrhagic telangiectasia",
      "quote": "The syndrome is diagnosed by finding at least three of these criteria: telangiectasias of the face, hands, and oral cavity, frequent epistaxis, arteriovenous malformations with visceral involvement, and family history."
+    },
+    {
+     "src": "medlineplus-hht",
+     "loc": "Description",
+     "quote": "When they occur in vessels near the surface of the skin, where they are visible as red markings, they are known as telangiectases"
     }
    ],
    "see": [],
@@ -948,7 +1075,10 @@
     "gpath"
    ],
    "topic": "hereditary-hemorrhagic-telangiectasia",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: \"Arteries connect directly to veins\" drops the source's \"some\", and the telangiectasia definition has no quote. The rest matches."
+   ]
   },
   {
    "id": "DVC-18",
@@ -965,7 +1095,12 @@
     {
      "src": "souza-oral-variations-2024",
      "loc": "Lingual varicose veins",
-     "quote": "Classically, they present as multiple bluish or purplish elevations, most commonly on the ventral tongue."
+     "quote": "Varicose veins are abnormally dilated and tortuous veins"
+    },
+    {
+     "src": "souza-oral-variations-2024",
+     "loc": "Lingual varicose veins",
+     "quote": "Classically, they present as multiple bluish or purplish elevations, most commonly on the ventral part of the tongue."
     }
    ],
    "see": [],
@@ -1054,10 +1189,10 @@
   },
   {
    "id": "WRL-3",
-   "status": "partial",
+   "status": "verified",
    "risk": "medium",
-   "claim": "Smokeless tobacco keratosis is a white, plaque-like mucosal change at the site where the product is held (for example between the lip and gum), whose presence follows how often and how long the product is used. It often regresses partly or completely after the habit stops. Gingival recession at the placement site is the most consistent periodontal finding.",
-   "conditions": "Bogdanska 2025 narrative review (Cureus; used because no stronger open source was found). Classic teaching that the lesion is wrinkled/corrugated, that most resolve within weeks of stopping, and that a lesion persisting after cessation is biopsied, is not carried by this source. Cancer risk differs by product (higher for South Asian products than Swedish snus); do not key a single risk figure here. Tobacco cessation drugs are TOB-1 (pharm).",
+   "claim": "Smokeless tobacco keratosis is a white, plaque-like mucosal change at the site where the product is held (for example between the lip and gum), whose presence follows how often and how long the product is used. The surface can become wrinkled, thickened and corrugated. It often regresses partly or completely after the habit stops; a lesion that does not resolve, or is indurated or ulcerated, is biopsied. Gingival recession at the placement site is the consistent periodontal finding, while links with deeper periodontal destruction are inconsistent.",
+   "conditions": "Bogdanska 2025 narrative review (Cureus; used because no stronger open source was found). \"Most cases resolve completely\" comes from one cohort of snus users it cites; no time to resolution is given, so do not key \"within weeks\". Cancer risk differs by product; do not key a single risk figure here. Tobacco cessation drugs are TOB-1 (pharm).",
    "cites": [
     {
      "src": "bogdanska-slt-2025",
@@ -1073,6 +1208,26 @@
      "src": "bogdanska-slt-2025",
      "loc": "Abstract",
      "quote": "current evidence links SLT with frequent, often reversible local mucosal alterations, consistent placement-site gingival recession, and a possible product-dependent elevation in OSCC risk"
+    },
+    {
+     "src": "bogdanska-slt-2025",
+     "loc": "SLT and oral cancer",
+     "quote": "SLTs have an aggressive effect on the oral mucosa, resulting in its surface becoming diffuse, wrinkled, thickened, and corrugated."
+    },
+    {
+     "src": "bogdanska-slt-2025",
+     "loc": "SLT and oral cancer",
+     "quote": "in most cases, they resolve completely after cessation of product use"
+    },
+    {
+     "src": "bogdanska-slt-2025",
+     "loc": "SLT and oral cancer",
+     "quote": "any lesions in the oral mucosa that do not resolve over a long period or that exhibit features of induration and ulceration should undergo histopathological evaluation to rule out the development of SCC"
+    },
+    {
+     "src": "bogdanska-slt-2025",
+     "loc": "Abstract",
+     "quote": "links with deeper periodontal destruction are inconsistent and often confounded by oral hygiene and concomitant cigarette smoking"
     }
    ],
    "see": [
@@ -1085,7 +1240,10 @@
     "pubh"
    ],
    "topic": "tobacco-lesions",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: The conditions are wrong about the source: its full text does carry the wrinkled, thickened, corrugated surface, resolution in most cases after stopping, and biopsy of lesions that persist. Only the \"within weeks\" timing is absent. With those quotes the record"
+   ]
   },
   {
    "id": "WRL-4",
@@ -1247,8 +1405,8 @@
    "id": "WRL-8",
    "status": "verified",
    "risk": "medium",
-   "claim": "Oral candidosis is more often red than white. Clinical forms include pseudomembranous, erythematous (formerly \"atrophic\": renamed because over 60% of cases show thicker, not thinner, epithelium), angular cheilitis, median rhomboid glossitis, denture stomatitis, cheilocandidosis, hyperplastic and mucocutaneous forms. Forms are often mixed and multifocal. Diagnosis is mainly clinical and supported by response to antifungals; a PAS or silver-stained smear or culture confirms it, but Candida is a commensal, so its presence alone does not prove infection.",
-   "conditions": "Lu 2021 review. Denture stomatitis details are CDN-22/CDN-23 (pros); median rhomboid glossitis DVC-6.",
+   "claim": "Oral candidosis is often red, and several investigators consider red lesions more common than white ones. Clinical forms include pseudomembranous, erythematous (formerly \"atrophic\": renamed because over 60% of cases show thicker, not thinner, epithelium), angular cheilitis, median rhomboid glossitis, denture stomatitis, cheilocandidosis, hyperplastic and mucocutaneous forms. Forms are often mixed and multifocal. Diagnosis is mainly clinical and supported by response to antifungals; a PAS or silver-stained smear or culture confirms it, but Candida is a commensal, so its presence alone does not prove infection.",
+   "conditions": "Lu 2021 review. The red-over-white statement is an observation it reports, with no figures: do not key a proportion. Denture stomatitis details are CDN-22/CDN-23 (pros); median rhomboid glossitis DVC-6.",
    "cites": [
     {
      "src": "lu-oral-candidosis-2021",
@@ -1279,6 +1437,16 @@
      "src": "lu-oral-candidosis-2021",
      "loc": "4. Diagnosis of Oral Candidosis",
      "quote": "the detection of Candida in the oral cavity is not always indicative of infection since it is a common commensal organism in the mouth"
+    },
+    {
+     "src": "lu-oral-candidosis-2021",
+     "loc": "4. Diagnosis of Oral Candidosis",
+     "quote": "The diagnosis of any form of oral candidosis is essentially clinical and based on straightforward recognition of the lesion."
+    },
+    {
+     "src": "lu-oral-candidosis-2021",
+     "loc": "4. Diagnosis of Oral Candidosis",
+     "quote": "The response to antifungals indicates that oral candidosis is the etiology."
     }
    ],
    "see": [
@@ -1295,14 +1463,17 @@
     "pros"
    ],
    "topic": "candidiasis",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: \"More often red than white\" is stated as fact; the source says several investigators have noticed that red \"seems more prevalent\". The clinical-diagnosis and antifungal-response sentences have no quote."
+   ]
   },
   {
    "id": "WRL-9",
    "status": "verified",
    "risk": "high",
    "claim": "Chronic hyperplastic candidosis (candidal leukoplakia) is a white, adherent plaque, homogeneous or nodular/speckled, that cannot be rubbed off, unlike thrush. It is confirmed only by Candida hyphae in the lesion and complete resolution after antifungal therapy. It is biopsied because Candida-infected speckled leukoplakia has a reported malignant transformation rate of 9-40%, against the 2-6% cited for homogeneous leukoplakia in general.",
-   "conditions": "Lu 2021 review; the rates are reported ranges from older series, not a single study. Whether Candida causes the leukoplakia or colonizes a pre-existing one is unsettled. Leukoplakia and its rates as an OPMD belong to the F3 group: cite, do not restate.",
+   "conditions": "Lu 2021 review; the rates are reported ranges from older series, not a single study. The two rates differ in clinical type (speckled versus homogeneous) as well as in Candida infection, so do not subtract one from the other to get the effect of Candida; for that comparison Mortazavi 2019 cites a four to five times higher malignancy risk than leukoplakia without candidal infection. The Lu quote on plaques that cannot be rubbed off is about chronic mucocutaneous candidosis; Mortazavi 6.10 says the same of candidal leukoplakia itself. Whether Candida causes the leukoplakia or colonizes a pre-existing one is unsettled. Leukoplakia and its rates as an OPMD belong to the F3 group: cite, do not restate.",
    "stem_names": [
     "Lu 2021"
    ],
@@ -1326,6 +1497,26 @@
      "src": "lu-oral-candidosis-2021",
      "loc": "5. Classification",
      "quote": "A biopsy is required because a higher malignant transformation rate of 9–40% has been reported in Candida -infected speckled leukoplakia when compared with the 2–6% risk of malignant transformation cited for homogenous leukoplakia in general"
+    },
+    {
+     "src": "lu-oral-candidosis-2021",
+     "loc": "5. Classification",
+     "quote": "there is not agreement whether this lesion should be named Candida -leukoplakia or hyperplastic candidosis and whether Candida infection is the cause of leukoplakia or is an infection superimposed in a pre-existing lesion"
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "6.10. Chronic Hyperplastic Candidiasis",
+     "quote": "presenting as white patches or plaques which cannot be detached upon scraping and cannot be attributed to any other lesions"
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "6.10. Chronic Hyperplastic Candidiasis",
+     "quote": "a four–five times risk of malignancy has been found in comparison to leukoplakia not associated with candidal infection"
+    },
+    {
+     "src": "souza-oral-variations-2024",
+     "loc": "Candidiasis",
+     "quote": "the pseudomembranes can usually be removed with gauze, leaving an erythematous, eroded or ulcerated surface"
     }
    ],
    "see": [
@@ -1430,6 +1621,31 @@
      "src": "souza-oral-variations-2024",
      "loc": "Lichen planus",
      "quote": "It may manifest in patients with hepatitis C."
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "5.2. Oral Lichen Planus",
+     "quote": "Frequently, the striae accompany a surrounding erythematous area."
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "5.2. Oral Lichen Planus",
+     "quote": "The reticular, papular, and plaque-like forms of OLP commonly present without any symptoms, except for a brief roughness."
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "5.2. Oral Lichen Planus",
+     "quote": "Erosive lichen planus often has symptoms such as pain and burning."
+    },
+    {
+     "src": "gururaj-olp-review-2021",
+     "loc": "Clinical features",
+     "quote": "The mean age of onset is the fourth decade of life with a female-to-male ratio of 1.4:1."
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "5.3. Oral Lichen Planus Associated with Underlying Diseases",
+     "quote": "Recent studies have noticed the relationship between OLP and hepatitis C virus in some populations"
     }
    ],
    "see": [
@@ -1536,10 +1752,10 @@
   },
   {
    "id": "WRL-14",
-   "status": "partial",
+   "status": "verified",
    "risk": "high",
-   "claim": "Oral lichen planus is a potentially malignant disorder with a low risk of transformation to squamous cell carcinoma (about 0.2% a year in the review by Mortazavi 2019; in the series Didona cites, 85 of 7,806 OLP patients, 1.09%, versus 4 of 125, 3.2%, with oral lichenoid lesions). Reported risk factors are erosive lesions, tongue involvement, female sex and older age; plaques and erosive sites on the soft palate, lateral and ventral tongue or floor of mouth deserve biopsy. Patients are monitored at least yearly. Symptomless reticular OLP needs no treatment; symptomatic erosive OLP is treated first with a topical corticosteroid, with an antifungal because Candida often superinfects.",
-   "conditions": "Figures differ widely by study (Didona also quotes 12.5% from one series and 1.37 from a systematic review): name the study when keying a number. Malignant transformation rates of OPMDs as a group are the F3 group's records: this record keeps only the OLP-specific side.",
+   "claim": "Oral lichen planus is a potentially malignant disorder with a low risk of transformation to squamous cell carcinoma: about 0.2% a year in the review by Mortazavi 2019; in the systematic review by Fitzpatrick 2014 (as cited by Didona 2022), 85 of 7,806 OLP patients (1.09%) versus 4 of 125 (3.2%) with oral lichenoid lesions. Reported risk factors are erosive lesions, tongue involvement, female sex and older age; biopsy should be considered for plaques and for erosive or ulcerative sites, especially on the soft palate, lateral and ventral tongue or floor of mouth. Patients are monitored yearly. Symptomless reticular OLP needs no treatment; symptomatic erosive OLP is treated first with a topical corticosteroid together with an antifungal, since Candida superinfects some patients.",
+   "conditions": "Figures differ widely by study (Didona also quotes 12.5% from Georgakopoulou and 1.37 from another systematic review): name the study when keying a number. 0.2% is a yearly rate, 1.09% a proportion of patients over follow-up: do not compare them. The lichenoid-lesion figure rests on only 125 patients. Fitzpatrick was read through Didona, not directly. Malignant transformation rates of OPMDs as a group are the F3 group's records: this record keeps only the OLP-specific side.",
    "stem_names": [
     "Fitzpatrick",
     "Mortazavi"
@@ -1574,6 +1790,21 @@
      "src": "mortazavi-white-lesions-2019",
      "loc": "5.2. Oral Lichen Planus",
      "quote": "A topical steroid with concurrent use of antifungal drugs is the first line of management."
+    },
+    {
+     "src": "didona-olp-2022",
+     "loc": "References",
+     "quote": "The malignant transformation of oral lichen planus and oral lichenoid lesions: a systematic review"
+    },
+    {
+     "src": "didona-olp-2022",
+     "loc": "Clinical features",
+     "quote": "an annual monitoring to detect early malignant lesions is strongly recommended"
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "5.2. Oral Lichen Planus",
+     "quote": "In some patients superimposition of Candida species may cause a burning feeling of the oral mucosa, which makes the use of antifungal agents necessary."
     }
    ],
    "see": [
@@ -1586,14 +1817,30 @@
     "pharm"
    ],
    "topic": "oral-lichen-planus",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "data": {
+    "annual_rate_pct_mortazavi": 0.2,
+    "fitzpatrick_olp": {
+     "n": 7806,
+     "oscc": 85,
+     "pct": 1.09
+    },
+    "fitzpatrick_oll": {
+     "n": 125,
+     "oscc": 4,
+     "pct": 3.2
+    }
+   },
+   "errata": [
+    "2026-12-22: 85/7,806 and 4/125 are right, but \"series\" is wrong: Fitzpatrick 2014 is a systematic review (Didona's ref 9). \"Candida often superinfects\" overstates \"in some patients\". \"Monitored at least yearly\" goes past \"annual\". The conditions never say why the status i"
+   ]
   },
   {
    "id": "WRL-15",
    "status": "verified",
    "risk": "medium",
-   "claim": "Oral lichenoid contact reactions are delayed hypersensitivity reactions to restorative materials, most classically amalgam (most patients patch-test positive to mercury). They look like OLP but are confined to mucosa in direct contact with the material, mainly the buccal mucosa and lateral tongue, and are rarely seen on the gingiva, palate, floor of mouth or dorsal tongue. Replacing the restoration in contact cures or clearly improves at least 90% within one to two months; restorations not touching the lesion need not be replaced.",
-   "conditions": "Mortazavi 2019. Amalgam allergy prevalence is AMG-15 (oper). Neither the clinical look nor the histology reliably separates a lichenoid reaction from OLP; distribution and contact decide.",
+   "claim": "Oral lichenoid contact reactions are delayed hypersensitivity reactions to dental restorative materials; most patients patch-test positive to mercury, a component of amalgam. They look like OLP, but most are confined to mucosa in direct contact with the material, such as the buccal mucosa and lateral tongue, and are rarely seen on the gingiva, palate, floor of mouth or dorsal tongue. Replacing the material in contact cures or considerably improves at least 90% within one to two months; restorations not touching the lesion need not be replaced.",
+   "conditions": "Mortazavi 2019. Nearly all restorative materials can be responsible (composite too, on the inner lips); amalgam as the classic cause is common teaching, and here rests on the mercury patch tests. Amalgam allergy prevalence is AMG-15 (oper). Neither the clinical look nor the histology reliably separates a lichenoid reaction from OLP; the extent of the lesions and contact with the material are the most apparent clinical difference.",
    "cites": [
     {
      "src": "mortazavi-white-lesions-2019",
@@ -1619,6 +1866,21 @@
      "src": "mortazavi-white-lesions-2019",
      "loc": "5.1. Lichenoid Reactions",
      "quote": "Neither clinical nor histopathologic features enable the clinicians to discriminate between different lichenoid reactions"
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "5.4. Lichenoid Contact Reactions",
+     "quote": "Clinically, LCRs show the same features as seen in OLP, that is, reticulum, papules, plaques, erythema, and ulcers"
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "5.4. Lichenoid Contact Reactions",
+     "quote": "The most apparent clinical difference between OLP and LCR is the extension of the lesions."
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "5.4. Lichenoid Contact Reactions",
+     "quote": "Nearly all dental restorative materials, except for precious metals such as titanium, palladium, and zirconium might give rise to LCRs"
     }
    ],
    "see": [
@@ -1631,7 +1893,10 @@
     "oper"
    ],
    "topic": "lichenoid-reactions",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: \"Most classically amalgam\" is not in the source, which says nearly all dental restorative materials can cause it and that most patients patch-test positive to mercury. \"Are confined\" drops \"the majority\". The look-alike statement has no quote."
+   ]
   },
   {
    "id": "WRL-16",
@@ -1675,8 +1940,8 @@
    "id": "WRL-17",
    "status": "verified",
    "risk": "medium",
-   "claim": "Oral chronic graft-versus-host disease after allogeneic hematopoietic cell transplantation mimics OLP (lichenoid inflammation, from mild reticulation to painful ulcers) but is more widespread, mainly tongue, buccal mucosa and lips, and comes with skin or liver involvement; oral lesions occur in 25-70% of patients and may be the only sign.",
-   "conditions": "Mortazavi 2019.",
+   "claim": "Oral graft-versus-host disease, a complication of allogeneic hematopoietic cell transplantation, mimics OLP (lichenoid inflammation, from mild reticulation to painful ulcers) but is more widespread, particularly affecting the tongue, buccal mucosa and lips, and may come with involvement of other organs such as skin and liver. Oral findings are reported in 25-70% of patients and may be the only sign.",
+   "conditions": "Mortazavi 2019. The source does not separate acute from chronic GVHD and does not define the denominator of the 25-70% beyond \"the patients\": do not key it as a rate for chronic GVHD or for all transplant recipients. That the lichenoid form is typical of chronic GVHD is standard teaching, not in this source.",
    "cites": [
     {
      "src": "mortazavi-white-lesions-2019",
@@ -1687,6 +1952,21 @@
      "src": "mortazavi-white-lesions-2019",
      "loc": "5.6. Graft-Versus-Host Disease",
      "quote": "It is characterized by lichenoid inflammation that can involve all intraoral sites, but particularly affects the tongue, buccal mucosa and lips."
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "5.6. Graft-Versus-Host Disease",
+     "quote": "Graft-versus-host disease (GVHD) is a major complication of allogeneic hematopoietic cell transplantation."
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "5.6. Graft-Versus-Host Disease",
+     "quote": "Clinical signs ranged from only mild reticulation to more extensive disease with painful ulcerations."
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "Differential text on lichenoid lesions",
+     "quote": "Oral GVHD lesions are more widespread than OLP among patients with a past medical history of hematopoietic stem cell transplantation and sometimes with concomitant involvement of other organs such as skin and"
     }
    ],
    "see": [
@@ -1697,14 +1977,17 @@
     "medcx"
    ],
    "topic": "lichenoid-reactions",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: \"Chronic\" is not in the source: the section and the 25-70% are about oral GVHD without saying acute or chronic. \"Comes with skin or liver involvement\" is too firm (elsewhere the source says \"sometimes\", and the mouth may be the only site). Transplant and sever"
+   ]
   },
   {
    "id": "WRL-18",
    "status": "verified",
    "risk": "medium",
-   "claim": "Lupus erythematosus in the mouth: oral lesions occur in 9-45% of systemic lupus and 3-20% of chronic cutaneous (discoid) lupus, mainly on the palate, buccal mucosa and gingiva, sometimes the lower lip vermilion (lupus cheilitis). They include ulcers (often aphthous-like with a red rim, especially on the hard palate), erythematous areas, and discoid lesions: a central red, atrophic or ulcerated area with white striae radiating from it (\"brush border\"), which can look like OLP or candidiasis, so biopsy is required.",
-   "conditions": "Mortazavi 2019 review figures (ranges from different series).",
+   "claim": "Lupus erythematosus in the mouth: oral lesions occur in 9-45% of systemic lupus and 3-20% of chronic cutaneous (discoid) lupus, mainly on the palate, buccal mucosa and gingiva, sometimes the lower lip vermilion (lupus cheilitis). They include ulcers (often aphthous-like with a red rim, especially on the hard palate), erythematous areas, and discoid lesions, the pattern of the chronic cutaneous form: a central red, atrophic or ulcerated area with white striae radiating from it (\"brush border\"), which can look like OLP or candidiasis, so biopsy is required.",
+   "conditions": "Mortazavi 2019 review figures (ranges as reviewed there). Equating chronic cutaneous with discoid lupus is ours: the source uses \"discoid\" for the lesion pattern.",
    "cites": [
     {
      "src": "mortazavi-white-lesions-2019",
@@ -1725,6 +2008,16 @@
      "src": "mortazavi-white-lesions-2019",
      "loc": "5.7. Lupus Erythematosus",
      "quote": "Occasionally, radiating white striae of oral lesions resemble Wickham’s striae of OLP; Therefore, biopsy is required for definite diagnosis"
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "5.7. Lupus Erythematosus",
+     "quote": "Sometimes, vermilion zone of the lower lip (lupus cheilitis) is also affected"
+    },
+    {
+     "src": "mortazavi-white-lesions-2019",
+     "loc": "5.7. Lupus Erythematosus",
+     "quote": "Oral manifestations of CCLE are similar to erosive OLP with an ulcerated or atrophic, erythematous central area and peripheral white, fine, radiating striae."
     }
    ],
    "see": [
@@ -1735,7 +2028,10 @@
     "medcx"
    ],
    "topic": "lupus-oral",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: Figures and subgroups are right (9-45% SLE, 3-20% CCLE). The atrophic or ulcerated center belongs to CCLE and has no quote; nor does lupus cheilitis. \"(Discoid)\" as a synonym for CCLE is ours."
+   ]
   },
   {
    "id": "OPM-1",
