@@ -2463,7 +2463,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "Proliferative verrucous leukoplakia (PVL; Hansen 1985) is a distinct type of leukoplakia: 'proliferative' because it enlarges or develops new areas and tends to recur after excision, 'verrucous' for its rough, warty surface in some areas. It is usually diagnosed from the fifth decade on, is more common in women, and most often involves the gingiva, then buccal mucosa and lateral tongue. Its link to tobacco and alcohol is weaker than for ordinary leukoplakia. Diagnosis is clinical with histology (findings are non-specific: hyperkeratosis, verrucous hyperplasia, dysplasia); clues are multifocal leukoplakia in more than two sites, a verrucous area and spread over time.",
-   "conditions": "BDJ 2024 GDP-focused review, citing proposed criteria (three major criteria, or two major plus two minor). The full criteria table is not keyed here.",
+   "conditions": "BDJ 2024 GDP-focused review, citing proposed criteria (three major criteria, or two major plus two minor). The full criteria table is not keyed here. Sites differ within the review: its text ranks gingiva, buccal mucosa, lateral tongue, while its criteria table (and the Diagnosis text) lists gingiva, alveolar processes and palate. Key the gingiva; don't use palate or alveolar ridge as a wrong site.",
    "cites": [
     {
      "src": "bdj-pvl-2024",
@@ -2499,6 +2499,11 @@
      "src": "bdj-pvl-2024",
      "loc": "Diagnosis of PVL",
      "quote": "a leukoplakia with a verrucous surface involving more than two different oral sites, lesions which have spread"
+    },
+    {
+     "src": "bdj-pvl-2024",
+     "loc": "Diagnosis of PVL",
+     "quote": "sites typically involving the gingiva, alveolar processes and palate"
     }
    ],
    "see": [
@@ -2681,7 +2686,7 @@
    "id": "OPM-12",
    "status": "verified",
    "risk": "medium",
-   "claim": "Mixed red-and-white lesions: the red areas of non-homogeneous (speckled) leukoplakia, especially erythroleukoplakia, can correspond to severe dysplasia, which is why these lesions transform more often. Candida can colonize them: NIDCR's example of an erythroleukoplakia with mild dysplasia and Candida notes that a 2-3 week course of antifungal treatment may turn it into a homogeneous leukoplakia, after which the lesion is reassessed rather than dismissed.",
+   "claim": "Mixed red-and-white lesions: the red areas of non-homogeneous (speckled) leukoplakia, especially erythroleukoplakia, can correspond to severe dysplasia, which the authors of a 2025 meta-analysis give as the probable reason these lesions transform more often. Candida can colonize them: NIDCR's example of an erythroleukoplakia with mild dysplasia and Candida notes that a 2-3 week course of antifungal treatment may turn it into a homogeneous leukoplakia, after which the lesion is reassessed rather than dismissed.",
    "conditions": "'Reassessed rather than dismissed' is our reading of NIDCR's 'follow-up to make sure a definitive diagnosis is obtained' (OBR-8). Chronic hyperplastic candidosis itself is not an OPMD (OPM-1).",
    "cites": [
     {
@@ -2693,6 +2698,11 @@
      "src": "nidcr-detecting-oc",
      "loc": "Oral lesions suspicious for oral cancer",
      "quote": "Erythroleukoplakia in left commissure and buccal mucosa. Biopsy showed mild epithelial dysplasia and presence of candida infection. A 2-3 week course of anti-fungal treatment may turn this type of lesion into a homogenous leukoplakia."
+    },
+    {
+     "src": "odi-leuk-mt-2025",
+     "loc": "Discussion",
+     "quote": "The rationale for this finding is probably due to the fact that non‐homogeneous leukoplakia"
     }
    ],
    "see": [
@@ -2704,7 +2714,10 @@
     "opath"
    ],
    "topic": "erythroleukoplakia",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: 'Which is why these lesions transform more often' states as fact what the authors offer as a probable explanation ('probably due to')."
+   ]
   },
   {
    "id": "OPM-13",
@@ -3588,8 +3601,8 @@
    "id": "OCA-9",
    "status": "verified",
    "risk": "medium",
-   "claim": "Treatment in broad terms: lip and oral cavity cancer is treated with surgery alone, radiation alone, or both, chosen by the site and extent of the tumor and the nodes. Early cancers (stage I-II) are highly curable by surgery or radiation, the choice depending on the expected function and appearance; most stage III-IV cancers need surgery combined with radiation. Surgery is the mainstay for the oral cavity, aiming at about 1 cm clinical clearance; a histologic margin under 5 mm is 'close' and leads to more surgery or radiation, and elective neck treatment is offered for oral cavity tumors. Before head and neck radiation the patient needs a dental evaluation and any extractions done in time (ORN-2, ORN-8).",
-   "conditions": "NCI PDQ and UK guideline (UK recommendations: 1 cm clearance, elective neck). Dental care before and after radiation is medcx's (ORN-*): cite those, not this record, for timing.",
+   "claim": "Treatment in broad terms: lip and oral cavity cancer is treated with surgery alone, radiation alone, or both, chosen by the site and extent of the tumor and the nodes. Early cancers (stage I-II) are highly curable by surgery or radiation, the choice depending on the expected function and appearance; most patients with stage III-IV tumors are candidates for surgery combined with radiation, though a small T3 with no nodal or distant spread may be treated by either one alone. The UK 2016 guideline calls surgery the mainstay for the oral cavity, aims at about 1 cm clinical clearance (vital structures permitting), treats a histologic margin under 5 mm as close (further surgery or radiation) and offers elective neck treatment for all oral cavity tumors. Before head and neck radiation the patient needs a dental evaluation and any extractions done in time (ORN-2, ORN-8).",
+   "conditions": "NCI PDQ and the UK 2016 guideline. Name the UK guideline when keying the 1 cm clearance, the 5 mm close margin or elective neck treatment for all tumors. Dental care before and after radiation is medcx's (ORN-*): cite those, not this record, for timing.",
    "cites": [
     {
      "src": "nci-pdq-lip-oral",
@@ -3620,6 +3633,11 @@
      "src": "jlo-uk-oral-2016",
      "loc": "Recommendations",
      "quote": "Elective neck treatment should be offered for all oral cavity tumours. (R)"
+    },
+    {
+     "src": "nci-pdq-lip-oral",
+     "loc": "Prognostic Factors",
+     "quote": "The exception is patients with small T3 lesions and no regional lymph node and no distant metastases"
     }
    ],
    "see": [
@@ -3633,7 +3651,10 @@
     "medcx"
    ],
    "topic": "oscc-treatment",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: 'Most stage III-IV cancers need surgery combined with radiation' overstates NCI ('candidates for'), and NCI's exception (small T3 without nodal disease: either alone may do) is left out. The 1 cm clearance, 5 mm 'close' margin and elective neck treatment are U"
+   ]
   },
   {
    "id": "OCA-10",
@@ -4764,8 +4785,8 @@
    "id": "OCY-7",
    "status": "verified",
    "risk": "medium",
-   "claim": "OKC behavior and radiology: most in the posterior mandibular body and ramus (3rd-4th decades, slightly male). It is a well-defined, corticated unilocular or multilocular radiolucency with scalloped margins that grows along the length of the jaw (anteroposterior) with little buccolingual expansion, unlike ameloblastoma. It may surround an unerupted tooth, but when large it envelops the whole tooth, not just the crown. Root resorption is uncommon. It recurs often after surgery (aggressive growth and daughter cysts); enucleation and curettage alone carries a higher recurrence rate.",
-   "conditions": "No recurrence percentage is keyed here (figures vary widely by series and treatment). Multiple OKCs: think nevoid basal cell carcinoma syndrome (OCY-8).",
+   "claim": "OKC behavior and radiology: most in the posterior mandibular body and ramus (3rd-4th decades with a second smaller peak in the elderly, slightly male, in the WHO 2022 summary). It is a well-defined, corticated unilocular or multilocular radiolucency with scalloped margins that grows along the length of the jaw (anteroposterior) with little buccolingual expansion, unlike ameloblastoma. It may surround an unerupted tooth, but when large it envelops the whole tooth, not just the crown. One review calls root resorption uncommon, though tooth displacement and resorption can occur. It recurs often after surgery (aggressive growth and daughter cysts); enucleation and curettage alone carries a higher recurrence rate.",
+   "conditions": "No recurrence percentage is keyed here (figures vary widely by series and treatment). Multiple OKCs: think nevoid basal cell carcinoma syndrome (OCY-8). Sources differ on tooth resorption: don't key 'OKC does not resorb roots'; key the lengthwise growth with little buccolingual expansion instead. The imaging review gives the 2nd-4th decades.",
    "cites": [
     {
      "src": "tpd-who5-odonto-2023",
@@ -4801,6 +4822,16 @@
      "src": "ijri-radiolucent-jaw-2021",
      "loc": "Odontogenic Keratocyst",
      "quote": "Enucleation and curettage may result in a higher recurrence rate."
+    },
+    {
+     "src": "ijri-radiolucent-jaw-2021",
+     "loc": "Odontogenic Keratocyst",
+     "quote": "There may be accompanying cortical thinning and teeth displacement/resorption."
+    },
+    {
+     "src": "tpd-who5-odonto-2023",
+     "loc": "Table 3",
+     "quote": "3rd-4th decades; a second smaller peak in the elderly"
     }
    ],
    "see": [
@@ -4814,7 +4845,10 @@
     "oms"
    ],
    "topic": "okc-behavior",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: Two source conflicts are left out. Root resorption is 'uncommon' in the pediatric review, but the companion review says tooth displacement and resorption may accompany an OKC. Ages differ too (WHO summary 3rd-4th decades with a second small peak in the elderly"
+   ]
   },
   {
    "id": "OCY-8",
@@ -4857,8 +4891,8 @@
    "id": "OCY-9",
    "status": "verified",
    "risk": "low",
-   "claim": "The orthokeratinized odontogenic cyst (OOC) is a separate entity from the OKC: lined by uniform stratified squamous epithelium with orthokeratin, a prominent granular cell layer and bland, non-palisaded basal cells. It is most often in the posterior mandible (angle-ramus), commonly as a unilocular radiolucency around an unerupted third molar, mimicking a dentigerous cyst.",
-   "conditions": "OOC behaves less aggressively than OKC and is not part of Gorlin syndrome (standard teaching; not stated in these sources, don't key).",
+   "claim": "The orthokeratinized odontogenic cyst (OOC) is a separate entity from the OKC: lined by uniform stratified squamous epithelium with orthokeratin, a prominent granular cell layer and bland, non-palisaded basal cells. It is most often in the posterior mandible (angle-ramus), and can appear as a well-circumscribed unilocular radiolucency associated with an unerupted third molar.",
+   "conditions": "OOC behaves less aggressively than OKC and is not part of Gorlin syndrome (standard teaching; not stated in these sources, don't key). The third-molar picture is one illustrated case: don't key how often it occurs. That it can look like a dentigerous cyst is our inference from that picture.",
    "cites": [
     {
      "src": "tpd-who5-odonto-2023",
@@ -4883,7 +4917,10 @@
     "opath"
    ],
    "topic": "orthokeratinized-odontogenic-cyst",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: 'Commonly' around an unerupted third molar rests on one illustrative radiograph (Figure 10A); no source gives a frequency, and none says it mimics a dentigerous cyst."
+   ]
   },
   {
    "id": "OCY-10",
@@ -4929,8 +4966,8 @@
    "id": "OCY-11",
    "status": "verified",
    "risk": "medium",
-   "claim": "Glandular odontogenic cyst: a developmental cyst of older adults (5th-7th decades), favoring the anterior mandible, often large and expansile. The lining varies in thickness, with hobnail cells on the luminal surface in almost all cases plus mucous and clear cells. Its most important differential is intraosseous (central) mucoepidermoid carcinoma, which MAML2 rearrangement helps identify.",
-   "conditions": "Glandular odontogenic cyst tends to recur (standard teaching; not quoted here).",
+   "claim": "Glandular odontogenic cyst: a developmental cyst of older adults (5th-7th decades), favoring the anterior mandible. The essential feature is a lining of varying thickness; hobnail cells on the luminal surface are seen in almost all cases, and mucous and clear cells may be present. Its most important differential is intraosseous (central) mucoepidermoid carcinoma, which MAML2 rearrangement helps identify.",
+   "conditions": "Glandular odontogenic cyst tends to recur (standard teaching; not quoted here). Not every feature is present in every case. MAML2 supports mucoepidermoid carcinoma but isn't absolute: one glandular odontogenic cyst with the rearrangement has been reported. Size and expansion are shown in one illustrated case only: don't key them.",
    "cites": [
     {
      "src": "tpd-who5-odonto-2023",
@@ -4951,6 +4988,16 @@
      "src": "tpd-who5-odonto-2023",
      "loc": "Figure 12",
      "quote": "Hobnail luminal cells with mucous cells and occasional clear cells"
+    },
+    {
+     "src": "tpd-who5-odonto-2023",
+     "loc": "Developmental Odontogenic Cysts",
+     "quote": "one GOC case has been reported with MAML2 rearrangement"
+    },
+    {
+     "src": "tpd-who5-odonto-2023",
+     "loc": "Developmental Odontogenic Cysts",
+     "quote": "the essential criterion is presence of a lining epithelium with varying thickness"
     }
    ],
    "see": [
@@ -4960,7 +5007,10 @@
     "opath"
    ],
    "topic": "glandular-odontogenic-cyst",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: 'Often large and expansile' comes from the figure of a single case (a maxillary one), not from a statement about the lesion. The claim also omits the source's caveat that MAML2 rearrangement has been reported in a glandular odontogenic cyst."
+   ]
   },
   {
    "id": "OCY-12",
@@ -5011,8 +5061,8 @@
    "id": "OCY-13",
    "status": "verified",
    "risk": "low",
-   "claim": "Gingival cysts come in two types. The infant type (gingival cyst of the newborn) occurs on the alveolar ridge of neonates, under 3 months of age. The adult type occurs in the attached gingiva, mostly of the mandibular canine-premolar region, in the 5th-6th decades, with a thin epithelial lining (the soft-tissue counterpart of the lateral periodontal cyst).",
-   "conditions": "Calling the adult gingival cyst the soft-tissue counterpart of the lateral periodontal cyst is standard teaching, not quoted; the site and age are quoted.",
+   "claim": "Gingival cysts come in two types. The infant type (gingival cyst of the newborn) occurs on the alveolar ridge of neonates, under 3 months of age. The adult type occurs in the attached gingiva, mostly of the mandibular canine-premolar region, in the 5th-6th decades, with a thin epithelial lining.",
+   "conditions": "That the adult gingival cyst is the soft-tissue counterpart of the lateral periodontal cyst is standard teaching, not in this source: don't key it from this record.",
    "cites": [
     {
      "src": "tpd-who5-odonto-2023",
@@ -5033,6 +5083,11 @@
      "src": "tpd-who5-odonto-2023",
      "loc": "Table 3",
      "quote": "Thin epithelial lining"
+    },
+    {
+     "src": "tpd-who5-odonto-2023",
+     "loc": "Table 3",
+     "quote": "5th-6th decades for adults"
     }
    ],
    "see": [
@@ -5044,7 +5099,10 @@
     "perio"
    ],
    "topic": "gingival-cysts",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: The claim states that the adult gingival cyst is the soft-tissue counterpart of the lateral periodontal cyst, which no source says (the record's own conditions admit it), so an item could be keyed on it."
+   ]
   },
   {
    "id": "OCY-14",
@@ -5088,8 +5146,8 @@
    "id": "OCY-15",
    "status": "verified",
    "risk": "low",
-   "claim": "The simple (traumatic, hemorrhagic, solitary) bone cyst is a pseudocyst with no epithelial lining, thought to follow intramedullary hemorrhage. It is found incidentally, usually before age 20, most often in the posterior mandible: a well-defined unilocular radiolucency whose upper border scallops up between the roots of adjacent teeth, with the lamina dura preserved and usually no root resorption or tooth displacement. Surgical exploration (curettage) is both diagnostic and the usual treatment.",
-   "conditions": "Teeth are vital; the 'empty cavity' at surgery is standard teaching (the review describes hemorrhagic contents on CT/MR). Female predominance is reported by one review only.",
+   "claim": "The simple (traumatic, hemorrhagic, solitary) bone cyst is a pseudocyst with no epithelial lining, thought to follow intramedullary hemorrhage. It is found incidentally, usually before age 20, most often in the posterior mandible: a well-defined unilocular radiolucency whose upper border scallops up between the roots of adjacent teeth, with the lamina dura preserved and usually no root resorption or tooth displacement. Treatment is usually curettage; surgical exploration may be needed when it can't be told from other cysts such as an OKC.",
+   "conditions": "Not in these sources, so don't key from this record: that the adjacent teeth are vital, and the 'empty cavity' at surgery (the reviews describe hemorrhagic contents on CT/MR). Female predominance is reported by one review only.",
    "cites": [
     {
      "src": "ijri-radiolucent-jaw-2021",
@@ -5126,7 +5184,10 @@
     "rad"
    ],
    "topic": "simple-bone-cyst",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: 'Surgical exploration (curettage) is both diagnostic and the usual treatment' merges two statements: curettage is the usual treatment, and exploration may be needed only when the lesion can't be told from other cysts such as OKC. 'Teeth are vital' is in neithe"
+   ]
   },
   {
    "id": "OCY-16",
@@ -5376,8 +5437,8 @@
    "id": "OTU-2",
    "status": "verified",
    "risk": "medium",
-   "claim": "Ameloblastoma on a radiograph: a radiolucency, unilocular or multilocular, whose septa give a 'soap bubble' or 'honeycomb' look, with marked buccolingual expansion, cortical thinning or breach, tooth displacement and root resorption. Buccolingual expansion and an enhancing solid component distinguish it from the OKC, which grows lengthwise along the jaw with little expansion and rarely resorbs roots.",
-   "conditions": "Multilocular 'soap bubble' lesions also include CGCG, odontogenic myxoma, OKC and intraosseous vascular malformation; biopsy decides.",
+   "claim": "Ameloblastoma on a radiograph: a radiolucency, unilocular or multilocular, whose septa give a 'soap bubble' or 'honeycomb' look, with marked buccolingual expansion, cortical thinning or breach, tooth displacement and root resorption. Buccolingual expansion and an enhancing solid component help distinguish it from the OKC, which grows lengthwise along the jaw with little buccolingual expansion.",
+   "conditions": "Multilocular 'soap bubble' lesions also include CGCG, odontogenic myxoma, OKC and intraosseous vascular malformation; biopsy decides. Root resorption alone doesn't separate the two: one review calls it uncommon in OKC, the other says it may occur (OCY-7).",
    "cites": [
     {
      "src": "ijri-radiolucent-jaw-2021",
@@ -5398,6 +5459,11 @@
      "src": "ijri-radiolucent-jaw-2021",
      "loc": "Ameloblastoma",
      "quote": "Enhancement of the solid component and buccolingual expansion are features that help to differentiate ameloblastoma from OKC"
+    },
+    {
+     "src": "ijri-radiolucent-jaw-2021",
+     "loc": "Odontogenic Keratocyst",
+     "quote": "There may be accompanying cortical thinning and teeth displacement/resorption."
     }
    ],
    "see": [
@@ -5411,7 +5477,10 @@
     "rad"
    ],
    "topic": "ameloblastoma-radiology",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: 'Rarely resorbs roots' for the OKC overstates: one cited review says uncommon, and the other says resorption may occur. An item could be keyed on resorption alone."
+   ]
   },
   {
    "id": "OTU-3",
@@ -5477,8 +5546,8 @@
    "id": "OTU-4",
    "status": "verified",
    "risk": "medium",
-   "claim": "Unicystic ameloblastoma: a single cyst lined by ameloblastoma-like epithelium, in younger patients (2nd decade) in the posterior mandible and ramus, often around an unerupted tooth and mimicking a dentigerous cyst. Three subtypes by where the tumor grows: luminal and intraluminal (can be treated conservatively) and mural (tumor infiltrating the wall, which may need treatment like conventional ameloblastoma). BRAF V600E occurs in all types. Overall it recurs less than conventional ameloblastoma.",
-   "conditions": "The diagnosis is histologic; the imaging alone can't separate it from a dentigerous cyst.",
+   "claim": "Unicystic ameloblastoma: a single cyst lined by ameloblastoma-like epithelium, in younger patients (2nd decade) in the posterior mandible and ramus, as a unilocular well-corticated radiolucency that can involve the crown of an unerupted tooth like a dentigerous cyst; marked buccolingual expansion and a solid enhancing nodule favor ameloblastoma. Three subtypes by where the tumor grows: luminal and intraluminal (can be treated conservatively) and mural (tumor infiltrating the wall, which may need treatment like conventional ameloblastoma). BRAF V600E occurs in all types. Overall it recurs less than conventional ameloblastoma.",
+   "conditions": "The diagnosis is confirmed by histology. Imaging can point to it (expansion, a solid nodule), but some cases show no solid component, so a purely cystic one can look like a dentigerous cyst. How often it surrounds an unerupted tooth isn't sourced. The mural type's recurrence is described as between the conventional and unicystic types.",
    "stem_names": [
     "WHO"
    ],
@@ -5507,6 +5576,26 @@
      "src": "ijri-peds-jaw-2021",
      "loc": "Ameloblastoma",
      "quote": "unicystic forms can be seen in children and adolescent and show lower recurrence rate."
+    },
+    {
+     "src": "ijri-peds-jaw-2021",
+     "loc": "Ameloblastoma",
+     "quote": "unicystic ameloblastoma appears as a unilocular well-corticated lucent lesion with significant buccolingual expansion and solid nodular soft-tissue component"
+    },
+    {
+     "src": "ijri-peds-jaw-2021",
+     "loc": "Ameloblastoma",
+     "quote": "a feature that differentiates it from odontogenic keratocyst and dentigerous cysts"
+    },
+    {
+     "src": "ijri-peds-jaw-2021",
+     "loc": "Figure 5",
+     "quote": "unilocular expansile radiolucent lesion in the left posterior mandible in relation to the crown of an unerupted tooth"
+    },
+    {
+     "src": "ijri-radiolucent-jaw-2021",
+     "loc": "Ameloblastoma",
+     "quote": "it is seen as a cystic lesion with or without luminal or mural solid enhancing component"
     }
    ],
    "see": [
@@ -5520,14 +5609,17 @@
     "peds"
    ],
    "topic": "unicystic-ameloblastoma",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: No source says 'often around an unerupted tooth' (one illustrated case shows it). The conditions say imaging can't separate it from a dentigerous cyst, but the cited pediatric review says expansion and a solid nodular component do differentiate it."
+   ]
   },
   {
    "id": "OTU-5",
    "status": "verified",
    "risk": "low",
-   "claim": "Peripheral (extraosseous) ameloblastoma arises in the gingiva or edentulous alveolar mucosa with no intraosseous component, in older adults (5th-7th decades), with the same histology as conventional ameloblastoma. Metastasizing ameloblastoma is an ameloblastoma that metastasizes (usually from the mandible to the lung) while looking histologically benign in both sites; WHO keeps it among the benign tumors. Ameloblastic carcinoma, by contrast, is a primary odontogenic carcinoma resembling ameloblastoma but with cytologic atypia and features of malignancy (median age 49, male, posterior mandible, poorly defined radiographically).",
-   "conditions": "Metastasizing ameloblastoma vs ameloblastic carcinoma: benign histology vs malignant histology is the distinction.",
+   "claim": "In the WHO 2022 summary, peripheral (extraosseous) ameloblastoma arises in the gingiva or edentulous alveolar mucosa with no intraosseous component, in older adults (5th-7th decades), with the same histology as conventional ameloblastoma. Metastasizing ameloblastoma is an ameloblastoma that metastasizes (usually from the mandible to the lung) while looking histologically benign in both sites; WHO keeps it among the benign tumors. Ameloblastic carcinoma, by contrast, is a primary odontogenic carcinoma resembling ameloblastoma but with cytologic atypia and features of malignancy (median age 49, male, posterior mandible, poorly defined radiographically).",
+   "conditions": "Metastasizing ameloblastoma vs ameloblastic carcinoma: benign histology vs malignant histology is the distinction. An imaging review (IJRI 2021) places peripheral ameloblastoma in the buccal mucosa, lips, palate, floor of mouth or tongue base instead: key the WHO site with WHO named, and don't use those sites as wrong answers without it.",
    "stem_names": [
     "WHO"
    ],
@@ -5561,6 +5653,11 @@
      "src": "tpd-who5-odonto-2023",
      "loc": "Table 2",
      "quote": "Histological resemblance to ameloblastoma with cytological atypia"
+    },
+    {
+     "src": "ijri-radiolucent-jaw-2021",
+     "loc": "Ameloblastoma",
+     "quote": "can be seen involving buccal mucosa, lips, palate, floor of mouth, or tongue base"
     }
    ],
    "see": [
@@ -5571,7 +5668,10 @@
     "oms"
    ],
    "topic": "ameloblastoma-variants",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: A source difference on the peripheral type's site is left out: the WHO summary requires gingiva or edentulous alveolar mucosa, but the cited imaging review lists buccal mucosa, lips, palate, floor of mouth or tongue base."
+   ]
   },
   {
    "id": "OTU-6",
@@ -5770,8 +5870,8 @@
    "id": "OTU-9",
    "status": "verified",
    "risk": "low",
-   "claim": "Odontomas are the most common odontogenic 'tumors' but are hamartomas (developmental anomalies) of enamel, dentin, cementum and pulp, found in children and adolescents, often blocking eruption (about half with an impacted tooth). Compound odontoma: multiple small tooth-like denticles, most often in the anterior maxilla. Complex odontoma: an amorphous radiopaque mass of enamel and dentin, most often in the molar (posterior mandible) region. Both are sharply marginated radiopacities with a radiolucent halo, pericoronal rather than fused to a root (unlike cementoblastoma). Treatment is excision.",
-   "conditions": "WHO classifies odontoma among benign mixed odontogenic tumors while calling it hamartomatous.",
+   "claim": "Odontomas are the most common odontogenic 'tumors' but are hamartomas (developmental anomalies) of enamel, dentin, cementum and pulp, most often found in children and adolescents (2nd-3rd decades in the WHO 2022 summary). They may obstruct eruption, and about half are associated with an impacted tooth. Compound odontoma: multiple small tooth-like denticles, most often in the anterior maxilla. Complex odontoma: an amorphous radiopaque mass of enamel and dentin, most often in the molar (posterior mandible) region, sharply marginated with a radiolucent halo and typically pericoronal, which helps separate it from the periapical, root-fused cementoblastoma. Complex odontoma is treated by surgical excision.",
+   "conditions": "WHO classifies odontoma among benign mixed odontogenic tumors while calling it hamartomatous. Position differs by source: one review calls odontomas pericoronal, the other says they develop between the roots of teeth and that complex ones surround the crown. Don't key 'pericoronal' for a compound odontoma.",
    "stem_names": [
     "WHO"
    ],
@@ -5810,6 +5910,26 @@
      "src": "tpd-who5-odonto-2023",
      "loc": "Benign Mixed Epithelial & Mesenchymal Odontogenic Tumors",
      "quote": "Odontoma is now considered a hamartomatous odontogenic lesion with compound and complex types."
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Odontoma",
+     "quote": "may obstruct tooth eruption"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Odontoma",
+     "quote": "They are typically pericoronal, sharply marginated, and sclerotic, with a low-attenuation halo"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Odontoma",
+     "quote": "Treatment of complex odontomas consists of surgical excision."
+    },
+    {
+     "src": "ijri-peds-jaw-2021",
+     "loc": "Odontomas",
+     "quote": "Odontomas develop between the roots of the teeth and are classified as compound and complex types."
     }
    ],
    "see": [
@@ -5822,14 +5942,17 @@
     "rad"
    ],
    "topic": "odontoma",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: The radiology review's 'typically pericoronal, sharply marginated ... halo' and its excision statement are about complex odontomas; the claim gives them to both types. The pediatric review says odontomas develop between the roots of teeth, a difference left ou"
+   ]
   },
   {
    "id": "OTU-10",
    "status": "verified",
    "risk": "medium",
-   "claim": "Odontogenic myxoma: a locally aggressive, infiltrating benign mesenchymal odontogenic tumor of ages about 10-30 (female in WHO 2022), in tooth-bearing jaw (mandibular premolar-molar region). Radiograph: unilocular or multilocular radiolucency with fine straight criss-crossing septa ('tennis racket' or stepladder), with possible root resorption and tooth displacement. Histology: sparse stellate and spindle cells in loose myxoid stroma, which closely resembles a dental papilla or dental follicle, so clinical and radiographic correlation is essential.",
-   "conditions": "Imaging overlaps with ameloblastoma, CGCG and intraosseous vascular malformation.",
+   "claim": "Odontogenic myxoma: a locally aggressive, infiltrating benign mesenchymal odontogenic tumor of ages about 10-30, in tooth-bearing jaw. The WHO 2022 summary gives a female predilection and the mandibular premolar-molar region; a pediatric imaging review gives equal maxillary and mandibular incidence, with the ramus the most common mandibular site. Radiograph: unilocular or multilocular radiolucency with fine straight criss-crossing septa ('tennis racket'), with possible root resorption and tooth displacement. Histology: sparse stellate and spindle cells in loose myxoid stroma, which closely resembles a dental papilla or dental follicle, so clinical and radiographic correlation is essential.",
+   "conditions": "Imaging overlaps with ameloblastoma, CGCG and intraosseous vascular malformation. Sources disagree on site and jaw: don't key the site without naming WHO. 'Tennis racket' septa are also described in intraosseous venous malformation.",
    "cites": [
     {
      "src": "ijri-peds-jaw-2021",
@@ -5855,6 +5978,16 @@
      "src": "tpd-who5-odonto-2023",
      "loc": "Benign Mesenchymal Odontogenic Tumors",
      "quote": "the most important differential diagnosis of OM is the dental papilla of a developing tooth or a normal/hyperplastic dental follicle that is almost identical histologically to OM"
+    },
+    {
+     "src": "ijri-peds-jaw-2021",
+     "loc": "Odontogenic Myxoma",
+     "quote": "equal incidence in the maxilla and the mandible (ramus being most common mandibular site)"
+    },
+    {
+     "src": "tpd-who5-odonto-2023",
+     "loc": "Table 2",
+     "quote": "Premolar or molar region of mandible"
     }
    ],
    "see": [
@@ -5865,7 +5998,10 @@
     "rad"
    ],
    "topic": "odontogenic-myxoma",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: The site is a source conflict shown as one fact: WHO summary, mandibular premolar-molar region; pediatric review, maxilla and mandible equally, with the ramus the most common mandibular site. 'Stepladder' is in no source."
+   ]
   },
   {
    "id": "OTU-11",
@@ -5950,8 +6086,8 @@
    "id": "OTU-12",
    "status": "verified",
    "risk": "medium",
-   "claim": "Malignant odontogenic tumors are rare: ameloblastic carcinoma, primary intraosseous carcinoma NOS (most arise from odontogenic cysts, especially residual and radicular cysts), sclerosing, clear cell and ghost cell odontogenic carcinomas, odontogenic carcinosarcoma and sarcomas. They mostly affect older men and show ill-defined radiolucency with cortical destruction.",
-   "conditions": "",
+   "claim": "Malignant odontogenic tumors are rare: ameloblastic carcinoma, primary intraosseous carcinoma NOS (most arise from odontogenic cysts, especially residual and radicular cysts), sclerosing, clear cell and ghost cell odontogenic carcinomas, odontogenic carcinosarcoma and sarcomas. One imaging review describes them as more common in men in the 6th-8th decades, but age and sex vary by type. The typical picture is an irregular ill-defined radiolucency; cortical destruction and soft-tissue extension point to malignancy.",
+   "conditions": "Don't key 'older men' for the whole group: in the WHO 2022 summary clear cell odontogenic carcinoma favors women (mean age 53), sclerosing odontogenic carcinoma is slightly female, and odontogenic sarcomas average the upper 3rd decade. Well-defined margins or a sclerotic rim may occasionally be seen.",
    "cites": [
     {
      "src": "ijri-radiolucent-jaw-2021",
@@ -5967,6 +6103,21 @@
      "src": "ijri-radiolucent-jaw-2021",
      "loc": "Malignant Odontogenic Tumors",
      "quote": "Irregular ill-defined radiolucent lesion is the typical presentation."
+    },
+    {
+     "src": "tpd-who5-odonto-2023",
+     "loc": "Table 2",
+     "quote": "- The average age: upper 3rd decade"
+    },
+    {
+     "src": "tpd-who5-odonto-2023",
+     "loc": "Table 2",
+     "quote": "- A mean age: 53 years"
+    },
+    {
+     "src": "ijri-radiolucent-jaw-2021",
+     "loc": "Malignant Odontogenic Tumors",
+     "quote": "Atypical features like well-defined smooth margins or a sclerotic rim may be seen."
     }
    ],
    "see": [
@@ -5978,7 +6129,10 @@
     "oms"
    ],
    "topic": "odontogenic-carcinoma",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: 'They mostly affect older men' is too broad. The WHO table has clear cell odontogenic carcinoma female (mean 53), sclerosing slightly female, and odontogenic sarcomas at an average age in the upper 3rd decade; well-defined margins may also occur."
+   ]
   },
   {
    "id": "FOB-1",
@@ -6024,8 +6178,8 @@
    "id": "FOB-2",
    "status": "verified",
    "risk": "medium",
-   "claim": "COD on radiographs matures from radiolucent (early, mimicking a periapical lesion) to mixed to radiopaque, often with a radiolucent rim surrounded by a thin sclerotic line, and does not fuse to the root (unlike cementoblastoma). The teeth are vital, so they need no root canal treatment. Asymptomatic COD needs no treatment, only follow-up; biopsy or surgery in the dense, poorly vascular bone invites infection (secondary osteomyelitis) that responds poorly to antibiotics.",
-   "conditions": "Misdiagnosis as periapical disease leads to unnecessary endodontics or biopsy. Pulp testing before treating a periapical radiolucency on an anterior mandibular tooth is the practical lesson (our inference).",
+   "claim": "COD on radiographs matures from radiolucent (early, mimicking a periapical lesion) to mixed to radiopaque, often with a radiolucent rim surrounded by a thin sclerotic line, and does not fuse to the root (unlike cementoblastoma). The teeth are vital, so they need no root canal treatment. Asymptomatic COD needs no treatment, only follow-up; a case report on florid COD advises against biopsy or removal in asymptomatic patients, because infection in the densely mineralized tissue responds poorly to antibiotics.",
+   "conditions": "Misdiagnosis as periapical disease leads to unnecessary endodontics or biopsy. Pulp testing before treating a periapical radiolucency on an anterior mandibular tooth is the practical lesson (our inference). The infection warning is from one case report (JCED 2018); that the infection is an osteomyelitis is standard teaching, not in these sources: don't key it from this record.",
    "cites": [
     {
      "src": "rxd-8034399",
@@ -6056,6 +6210,11 @@
      "src": "jced-fcod-2018",
      "loc": "Discussion",
      "quote": "In the asymptomatic cases treatment is unnecessary, the patient should have a regular follow-up to check any changes."
+    },
+    {
+     "src": "jced-fcod-2018",
+     "loc": "Discussion",
+     "quote": "chronic inflammation and infection develop within densely mineralized tissue"
     }
    ],
    "see": [
@@ -6070,7 +6229,10 @@
     "oms"
    ],
    "topic": "cod-management",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: 'Secondary osteomyelitis' is not in either source, which speak of chronic inflammation and infection in densely mineralized tissue. That passage is from a case report on florid COD, so it shouldn't read as established for all types."
+   ]
   },
   {
    "id": "FOB-3",
@@ -6474,8 +6636,8 @@
    "id": "FOB-10",
    "status": "verified",
    "risk": "low",
-   "claim": "Condensing osteitis (focal sclerosing osteomyelitis) is a poorly marginated, nonexpansile radiopacity at the apex of a premolar or molar with an inflamed or necrotic pulp (often a carious or treated tooth), a response to low-grade inflammation. Idiopathic osteosclerosis is a well-defined radiopacity in the posterior alveolar process with no inflammatory cause, no radiolucent rim, and needs no treatment. Neither fuses to the root (cementoblastoma does) nor shows the lucent rim of COD.",
-   "conditions": "Pulp vitality testing separates the two: necrotic or inflamed pulp with condensing osteitis, vital tooth with idiopathic osteosclerosis (our inference from the definitions).",
+   "claim": "Condensing osteitis (focal sclerosing osteomyelitis) is a poorly marginated, nonexpansile radiopacity in the posterior mandible at the apex of a premolar or molar, a response to long-standing low-grade inflammation from an inflamed or necrotic pulp; it is often associated with a carious tooth or a history of root canal therapy, periodontal disease or extraction. It doesn't fuse to the root, unlike a cementoblastoma. Idiopathic osteosclerosis is a well-defined, nonexpansile radiopacity in the posterior alveolar process with no evident cause, no radiolucent rim (unlike COD), and needs no treatment.",
+   "conditions": "Pulp vitality testing separates the two: necrotic or inflamed pulp with condensing osteitis, vital tooth with idiopathic osteosclerosis (our inference from the definitions). The sources state 'no rim' only for idiopathic osteosclerosis and 'not fused to the root' only for condensing osteitis: don't key either for the other lesion.",
    "cites": [
     {
      "src": "rxd-8034399",
@@ -6496,6 +6658,16 @@
      "src": "rxd-8034399",
      "loc": "Idiopathic osteosclerosis",
      "quote": "A low-attenuation rim is not seen. No treatment is required."
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Cementoblastoma",
+     "quote": "which is an important differential diagnostic feature not seen in other periapical lesions such as cemento-osseous dysplasia and condensing osteitis"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Condensing osteitis",
+     "quote": "often associated with a carious tooth or with antecedents of root canal therapy, periodontal disease, or tooth extraction"
     }
    ],
    "see": [
@@ -6509,7 +6681,10 @@
     "rad"
    ],
    "topic": "condensing-osteitis",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: 'Neither fuses to the root nor shows the lucent rim of COD' claims two things no source states: a rim's absence is stated only for idiopathic osteosclerosis, and non-fusion only for condensing osteitis. The location (posterior mandible) and the other associati"
+   ]
   },
   {
    "id": "FOB-11",
@@ -6621,8 +6796,8 @@
    "id": "FOB-13",
    "status": "verified",
    "risk": "medium",
-   "claim": "Langerhans cell histiocytosis (LCH) is a proliferation of Langerhans cells, mostly in children; the localized form (eosinophilic granuloma) is most common. The mandible is the second most common bone after the skull. Oral signs (gingival swelling, loose teeth) may come first. Radiograph: punched-out or 'scooped-out' lytic lesions of the alveolar bone; destruction of the bone and lamina dura around the roots leaves 'floating teeth'.",
-   "conditions": "Form proportions (70/20/10) are from one review and use older nomenclature.",
+   "claim": "Langerhans cell histiocytosis (LCH) is a proliferation of Langerhans cells, mostly in children; the localized form (eosinophilic granuloma) is most common. The skull is commonly involved; in the jaws, the body and angle of the mandible are the typical site. Oral signs (gingival swelling, loose teeth) may come first. Radiograph: punched-out or 'scooped-out' lytic lesions of the alveolar bone; destruction of the bone and lamina dura around the roots leaves 'floating teeth'.",
+   "conditions": "Form proportions (70/20/10) are from one review and use older nomenclature. Don't key the mandible as the 'second most common bone': one review says so, the other gives jaw involvement in 7.9% and lists skull, flat bones, spine and long bones. Borders may be ill-defined early and well-defined or sclerotic later.",
    "cites": [
     {
      "src": "ijri-radiolucent-jaw-2021",
@@ -6648,6 +6823,21 @@
      "src": "ijri-radiolucent-jaw-2021",
      "loc": "Langerhan Cell Histiocytosis",
      "quote": "The three forms of LCH are unifocal or localized form seen in 70% cases, multifocal unisystem or chronic recurring form in 20%, and multifocal multisystem or fulminant form seen in 10%."
+    },
+    {
+     "src": "ijri-peds-jaw-2021",
+     "loc": "Langerhans Cell Histiocytosis",
+     "quote": "Bones commonly involved are skull, flat bones, spine, and long bones."
+    },
+    {
+     "src": "ijri-peds-jaw-2021",
+     "loc": "Langerhans Cell Histiocytosis",
+     "quote": "involvement of the jaw is seen in 7.9% with typical location in the body and angle of the mandible"
+    },
+    {
+     "src": "ijri-radiolucent-jaw-2021",
+     "loc": "Langerhan Cell Histiocytosis",
+     "quote": "the lesion is lytic in nature with ill-defined borders in the early stage to well defined and sclerotic margins in the late phase of the disease"
     }
    ],
    "see": [
@@ -6660,14 +6850,17 @@
     "perio"
    ],
    "topic": "langerhans-cell-histiocytosis",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: 'The mandible is the second most common bone after the skull' is one review's ranking; the other cited review lists skull, flat bones, spine and long bones and puts jaw involvement at 7.9%. Also left out: early lesions can have ill-defined borders."
+   ]
   },
   {
    "id": "FOB-14",
    "status": "verified",
    "risk": "medium",
-   "claim": "Multiple myeloma in the jaws can appear as a single lesion, multiple 'punched-out' radiolucencies without a sclerotic rim, a permeative pattern, or a large destructive area; the skull and spine are usually involved too.",
-   "conditions": "Punched-out lesions without a rim, in an older adult, should prompt a myeloma workup (our inference).",
+   "claim": "Multiple myeloma in the jaws can appear as a single lesion, multiple 'punched-out' radiolucencies without a sclerotic rim, a permeative pattern, or a large destructive area.",
+   "conditions": "Punched-out lesions without a rim, in an older adult, should prompt a myeloma workup (our inference). Skull and spine lesions are shown in one illustrated patient only: don't key how often they accompany jaw lesions.",
    "cites": [
     {
      "src": "ijri-radiolucent-jaw-2021",
@@ -6685,7 +6878,10 @@
     "medcx"
    ],
    "topic": "multiple-myeloma-jaw",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: 'The skull and spine are usually involved too' generalizes from the single patient in Figure 16; the review makes no such statement."
+   ]
   },
   {
    "id": "FOB-15",
@@ -6856,8 +7052,8 @@
    "id": "SGL-1",
    "status": "verified",
    "risk": "low",
-   "claim": "The mucocele is the most common lesion of the oral mucosa from minor salivary glands: a painless, soft, fluctuant, bluish translucent swelling that may burst and refill. The usual (extravasation) type follows trauma such as lip biting, which spills mucus into the tissue; the less common retention type follows duct obstruction. The lower lip is the most common site of the extravasation type. Treatment is surgical removal (with the feeding minor glands), and it tends to recur.",
-   "conditions": "That the extravasation pseudocyst has no epithelial lining while the retention cyst is lined is standard histology, not quoted here.",
+   "claim": "The mucocele is a common lesion of the oral mucosa arising from minor salivary glands: a painless, soft, fluctuant, bluish translucent swelling that may burst and refill. The extravasation type follows trauma such as lip biting, which spills mucus into the tissue; the retention type follows duct obstruction. The lower lip is the most common site of the extravasation type. Treatment is surgical removal, with the involved minor glands; it can recur, notably when removal is incomplete.",
+   "conditions": "That the extravasation pseudocyst has no epithelial lining while the retention cyst is lined is standard histology, not quoted here. Don't key 'the most common lesion of the oral mucosa': the one case report cited says it in its abstract but gives a much lower ranking (17th among salivary gland lesions) in its text. Which type is more common isn't stated in it.",
    "cites": [
     {
      "src": "jpbs-mucocele-2015",
@@ -6883,6 +7079,26 @@
      "src": "jpbs-mucocele-2015",
      "loc": "Abstract",
      "quote": "The treatment of choice is surgical removal of the mucocele."
+    },
+    {
+     "src": "jpbs-mucocele-2015",
+     "loc": "Introduction",
+     "quote": "most common salivary gland lesions seen in the oral cavity"
+    },
+    {
+     "src": "jpbs-mucocele-2015",
+     "loc": "Discussion",
+     "quote": "Mucocele is a common lesion of the oral mucosa, which can affect the general population."
+    },
+    {
+     "src": "jpbs-mucocele-2015",
+     "loc": "Discussion",
+     "quote": "Surgical excision with removal of the involved accessory salivary gland has been suggested as the treatment."
+    },
+    {
+     "src": "jpbs-mucocele-2015",
+     "loc": "Conclusion",
+     "quote": "recurrence has been associated if the lesion removed incompletely"
     }
    ],
    "see": [
@@ -6894,14 +7110,17 @@
     "peds"
    ],
    "topic": "mucocele",
-   "recorded": "2026-12-19"
+   "recorded": "2026-12-19",
+   "errata": [
+    "2026-12-22: The superlative is not safe: the abstract says 'the most common lesion of the oral mucosa', while the same paper's text says the 17th most common salivary gland lesion in the mouth and 'a common lesion'. No quote or passage calls the retention type 'less commo"
+   ]
   },
   {
    "id": "SGL-2",
    "status": "verified",
    "risk": "medium",
    "claim": "A ranula is a mucocele of the floor of the mouth, arising mostly from the sublingual gland (body or ducts of Rivinus) by mucus extravasation after duct trauma. A plunging ranula extends into the neck through a dehiscence in the mylohyoid. In a 12-patient series, aspiration recurred every time and excising the ranula alone recurred in half, while removing the sublingual gland with the ranula had no recurrences; the authors conclude that removing the sublingual gland is key.",
-   "conditions": "Small single-institution series (World J Surg 2017); the direction (remove the source gland) is the keyable point, not the percentages.",
+   "conditions": "Small single-institution series (World J Surg 2017); the direction (remove the source gland) is the keyable point, not the percentages. The paper states there is no consensus on definitive management, and its single marsupialized case (a child) also did not recur: don't key gland removal as the only recurrence-free option in this series.",
    "cites": [
     {
      "src": "wjs-ranula-2017",
@@ -6932,6 +7151,16 @@
      "src": "wjs-ranula-2017",
      "loc": "Abstract: Conclusion",
      "quote": "extirpation of both the sublingual salivary gland and the ranula by a specialist surgeon is key for a successfu"
+    },
+    {
+     "src": "wjs-ranula-2017",
+     "loc": "Discussion",
+     "quote": "There is no consensus opinion on the definitive management of these lesions"
+    },
+    {
+     "src": "wjs-ranula-2017",
+     "loc": "Abstract: Results",
+     "quote": "while marsupialisation in children ( n = 1, 8.3%) had no recurrence"
     }
    ],
    "see": [
