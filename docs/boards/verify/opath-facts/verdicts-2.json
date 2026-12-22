@@ -1,0 +1,814 @@
+[
+ {
+  "id": "OPM-2",
+  "verdict": "fix",
+  "problem": "No quote shows lichen planus was on the 2005 list; the sentence is in the abstract. Status partial stays right.",
+  "fix": "Add the cites only.",
+  "add_cites": [
+   {
+    "src": "odi-opmd-2021",
+    "loc": "Abstract",
+    "quote": "including leukoplakia, erythroplakia, proliferative verrucous leukoplakia, oral lichen planus"
+   }
+  ]
+ },
+ {
+  "id": "OPM-13",
+  "verdict": "fix",
+  "problem": "\"Caused by\" is stronger than the review, which says the etiology is not fully elucidated and that betel nut chewing is closely associated (the mainstream view), with genetics and deficiencies as possible contributors. Burning was cited only from a list of trial outcomes.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Oral submucous fibrosis (OSF/OSMF) is a chronic, insidious OPMD closely associated with areca (betel) nut chewing (betel quid, pan masala, gutkha), its main accepted cause; areca nut is a Group I human carcinogen. It starts with inflammation, then loss of blood vessels and visible fibrosis, with blanching of the mucosa in a marble-like pattern; late disease shows dense fibrosis into the muscles and fibrous bands in the buccal mucosa, lip or palate, giving progressive restriction of mouth opening (trismus), with burning sensation. Reported malignant transformation is 4.2%. Stopping areca nut chewing is the best prevention.",
+   "conditions": "BMC Oral Health 2023 drug-treatment review and JOMFP 2017 editorial. The transformation figure is one cited rate: name the review if a stem uses it. The review says the etiology is not fully elucidated; genetic predisposition and nutritional deficiencies may contribute, so do not key areca nut as the only possible factor."
+  },
+  "add_cites": [
+   {
+    "src": "bmcoh-osmf-2023",
+    "loc": "Introduction",
+    "quote": "The etiology of OSF has not yet been fully elucidated but may be related to betel nut chewing"
+   },
+   {
+    "src": "bmcoh-osmf-2023",
+    "loc": "Introduction",
+    "quote": "The current mainstream view is that betel nut chewing is closely associated with the occurrence of OSF"
+   },
+   {
+    "src": "bmcoh-osmf-2023",
+    "loc": "Discussion",
+    "quote": "Aloe vera is the most effective for relieving the symptoms of severe burning"
+   }
+  ]
+ },
+ {
+  "id": "OPM-14",
+  "verdict": "fix",
+  "problem": "Wrong denominator: 60.5% is 75 of all 124 biopsies, a group that includes 31 lip SCCs. Among the actinic cheilitis cases themselves 80.64% showed dysplasia. The 97.03% is 556 of the 573 patients with a recorded site, not of 699. Outdoor workers and the 8 misjudged cases had no quote.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Actinic cheilitis is the most important potentially malignant lesion of the lip, caused by long-term sun (UV) exposure. It mainly affects the lower lip (97% in one systematic review) of fair-skinned men over 40-50, often outdoor workers. Clinically: dryness, atrophy, scaling, erythema, ulceration and a poorly demarcated (indistinct) vermilion border. In a Brazilian biopsy series (124 cases: actinic cheilitis or lip SCC), about 81% of the actinic cheilitis cases showed some epithelial dysplasia, and 8 lesions called actinic cheilitis clinically were already carcinoma, so the authors stress biopsy.",
+   "conditions": "Lower-lip share (97.03%, 556 of the 573 patients with a recorded site) from the Cancers 2021 systematic review (36 studies, 699 patients); dysplasia share from one Brazilian service (J Clin Exp Dent 2019): 75 of 124 biopsies is 60.5% of the whole series, which includes 31 lip SCCs; do not key 60.5% as the share of actinic cheilitis."
+  },
+  "add_cites": [
+   {
+    "src": "jced-ac-2019",
+    "loc": "Results",
+    "quote": "The majority (80.64%) of AC cases presented some degree of epithelial dysplasia"
+   },
+   {
+    "src": "jced-ac-2019",
+    "loc": "Abstract",
+    "quote": "eight cases clinically reported as AC were histologically diagnosed as LSCC"
+   },
+   {
+    "src": "jced-ac-2019",
+    "loc": "Introduction",
+    "quote": "outdoor workers, such as fisherman and farmers, submitted to long periods of solar exposure are vulnerable to developing LPML and LSCC"
+   }
+  ]
+ },
+ {
+  "id": "OPM-15",
+  "verdict": "pass",
+  "problem": "Figures and wording match; the 10-30% and 95% are quoted from earlier literature, as the conditions say.",
+  "fix": ""
+ },
+ {
+  "id": "OPM-20",
+  "verdict": "fix",
+  "problem": "The recurrence rates pool 13 studies (907 patients) of excised oral precancerous lesions, which the claim calls leukoplakia; only the transformation rates are stated for leukoplakia patients. The source lists cessation as the first step and the small-lesion example, but neither is quoted.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Treating leukoplakia: first stop the cause (tobacco, alcohol, betel quid and others). Options are observation, scalpel or laser excision, laser ablation and chemoprevention, chosen by size and features (a small well-defined lesion can be excised). Excision margins of 2-5 mm in depth and width are considered appropriate. Excision does not abolish risk: in a 2023 pooled analysis oral precancerous lesions recurred in 29.5% after scalpel and 32.2% after laser excision (13 studies, 907 patients), and for leukoplakia transformation was 8.9% after scalpel excision, 6% after laser and 10.2% with observation, without significant difference. A 2016 Cochrane review found no chemopreventive agent with durable efficacy without side effects. So close follow-up is needed whatever the treatment.",
+   "conditions": "AHNS 2025 review. Laser ablation is controversial because margins can't be assessed. Pooled figures are Zhou et al. 2023 as reported by AHNS; its text gives the recurrence rates for excised oral precancerous lesions, its table for leukoplakia treatment."
+  },
+  "add_cites": [
+   {
+    "src": "hn-ahns-leuk-2025",
+    "loc": "Clinical Management: Definitive Treatment",
+    "quote": "The first step in definitive management should involve counseling and treatment for cessation of alcohol, tobacco, betel quid"
+   },
+   {
+    "src": "hn-ahns-leuk-2025",
+    "loc": "Clinical Management: Definitive Treatment",
+    "quote": "a small, well‐defined, localized lesion may be amenable to excision (either surgical or laser removal) with low morbidity"
+   },
+   {
+    "src": "hn-ahns-leuk-2025",
+    "loc": "Clinical Management: Definitive Treatment",
+    "quote": "They found a pooled recurrence rate from 13 studies comprising 907 patients"
+   }
+  ]
+ },
+ {
+  "id": "OCA-1",
+  "verdict": "fix",
+  "problem": "True, but the quote says \"oral cavity and pharynx\"; the page's Key Points carry \"OC and OP\" (oropharynx).",
+  "fix": "Add the cites only.",
+  "add_cites": [
+   {
+    "src": "ada-hn-cancer",
+    "loc": "Key Points",
+    "quote": "Squamous cell carcinoma (SCC) is the most common malignancy in the OC and OP"
+   }
+  ]
+ },
+ {
+  "id": "OCA-2",
+  "verdict": "fix",
+  "problem": "\"Approaching that of nonsmokers\" drops the source's \"may\"; dose dependence has no quote. 5- to 14-fold covers oral cavity, oropharyngeal, hypopharyngeal and laryngeal cancers together.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Major risk factors for oral cavity and oropharyngeal SCC are tobacco in any form (cigarettes, cigars, pipes, smokeless), alcohol, and above all both together: the combined risk is greater than multiplicative, about 5- to 14-fold for heavy smokers who drink heavily compared with people who never smoked or drank. Chewing betel quid, with or without tobacco, raises the risk; of its components (betel leaf, areca nut, lime) only the areca nut is considered carcinogenic. Smoking risk is dose dependent and falls after quitting and may approach that of nonsmokers after 10 or more years; a 2016 study attributed nearly 37% of oral cavity and pharyngeal cancers to alcohol. Lip cancer is linked to sun exposure.",
+   "conditions": "NCI PDQ prevention summary and ADA Oral Health Topic. HPV is a risk factor mainly for oropharyngeal, not oral cavity, cancer (OCA-11, OCA-12). The 5- to 14-fold range is NCI's for oral cavity, oropharyngeal, hypopharyngeal and laryngeal cancers together."
+  },
+  "add_cites": [
+   {
+    "src": "ada-hn-cancer",
+    "loc": "Risk Factors",
+    "quote": "Smoking-associated risk appears to be dose dependent and correlates with daily or cumulative cigarette consumption."
+   }
+  ]
+ },
+ {
+  "id": "OCA-4",
+  "verdict": "pass",
+  "problem": "Order, 41.7%, 52.1% and 73.8% are all tied to the right group.",
+  "fix": ""
+ },
+ {
+  "id": "OCA-5",
+  "verdict": "fix",
+  "problem": "True, but the lump or thickening, difficulty chewing or swallowing, and numbness have no quote.",
+  "fix": "Add the cites only.",
+  "add_cites": [
+   {
+    "src": "nidcr-detecting-oc",
+    "loc": "Warning signs",
+    "quote": "a lump or thickening in the oral soft tissues; a sore throat or a feeling that something is caught in the throat; difficulty chewing, swallowing, or speaking; ear pain; difficulty moving the jaw or tongue; hoarseness; numbness of the tongue or other areas of the mouth"
+   }
+  ]
+ },
+ {
+  "id": "OCA-6",
+  "verdict": "fix",
+  "problem": "Referral for a persistent unexplained neck lump is in the claim without a cite here. Status partial stays right.",
+  "fix": "Add the cites only.",
+  "add_cites": [
+   {
+    "src": "nice-ng12",
+    "loc": "1.8.2 Oral cancer",
+    "quote": "persistent and unexplained lump in the neck"
+   }
+  ]
+ },
+ {
+  "id": "OCA-7",
+  "verdict": "fix",
+  "problem": "Three supported statements lack quotes: DOI sets the T category, DOI is not thickness, grade has limited prognostic value. Broder G4 is undifferentiated, which the parenthesis omits.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Depth matters more than grade in oral SCC. A tumor depth of more than 5 mm or a positive margin significantly raises the risk of local recurrence, and the risk of occult nodal metastasis rises with depth of invasion (DOI); in oral tongue SCC a thickness over 4 mm is considered a more than 20% risk of cervical node involvement. DOI was therefore added to the T category in the AJCC 8th edition. Extranodal (extracapsular) extension in a node is a significant adverse factor and was added to the AJCC 8th edition N category. Grade (Broder G1-G4: well, moderately well, poorly differentiated, undifferentiated) has limited prognostic value, while vascular and perineural invasion and a non-cohesive invasive front predict worse outcomes."
+  },
+  "add_cites": [
+   {
+    "src": "nci-pdq-lip-oral",
+    "loc": "Table 1, Definition of Primary Tumor (T)",
+    "quote": "Clinical and pathological DOI are now used in conjunction with size to determine the T category."
+   },
+   {
+    "src": "nci-pdq-lip-oral",
+    "loc": "Table 1, note c",
+    "quote": "DOI is depth of invasion and not tumor thickness."
+   },
+   {
+    "src": "jlo-uk-oral-2016",
+    "loc": "Pathology",
+    "quote": "tumour grade is of limited prognostic value due to the heterogeneity within a tumour and sampling error"
+   },
+   {
+    "src": "nci-pdq-lip-oral",
+    "loc": "Cellular Classification",
+    "quote": "G1: well differentiated. G2: moderately well differentiated. G3: poorly differentiated. G4: undifferentiated."
+   },
+   {
+    "src": "nci-pdq-lip-oral",
+    "loc": "Table 2, Regional Lymph Nodes",
+    "quote": "N Category N Criteria ENE = extranodal extension."
+   }
+  ]
+ },
+ {
+  "id": "OCA-10",
+  "verdict": "fix",
+  "problem": "The conditions point to OCA-12 for \"HPV is not known to cause lip cancer\", but that CDC quote is in OCA-11. \"Treated separately\" overstates \"require separate consideration\", and that and the actinic damage have no quotes.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Lip cancer behaves like skin cancer and is considered separately from oral cavity cancer because its natural history differs. About 90% arise on the lower lip, 7% on the upper lip and 3% at the commissure; squamous cell carcinoma is the most common type, then basal cell carcinoma. Factors include sun exposure, smoking and viruses. It usually appears as an exophytic, crusted lesion, often with actinic damage of the adjacent lip. Early lip cancer is treated equally well by surgery or radiation and is highly curable (cure rates of 90% to 100% for early lesions). Minor salivary gland tumors of the lip, unlike mucosal lip cancer, favor the upper lip.",
+   "conditions": "UK guideline and NCI PDQ. HPV is not known to cause lip cancer (CDC, OCA-11)."
+  },
+  "add_cites": [
+   {
+    "src": "jlo-uk-oral-2016",
+    "loc": "Introduction",
+    "quote": "Tumours of the lip require separate consideration as their natural history differs from oral cavity disease."
+   },
+   {
+    "src": "jlo-uk-oral-2016",
+    "loc": "Clinical presentation",
+    "quote": "The adjacent lip often shows features of actinic sun damage such as colour change, mucosal thinning and various associated areas of leukoplakia."
+   }
+  ]
+ },
+ {
+  "id": "OCA-11",
+  "verdict": "fix",
+  "problem": "The ADA's 71% is \"associated with HPV infection\", not caused by it. The same ADA page also gives nearly 81% (2007-2015), so \"ADA\" alone does not fix one number.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "HPV and head and neck cancer: oncogenic HPV, especially HPV-16, causes oropharyngeal cancer (base of tongue and tonsils), not oral cavity cancer as such. CDC estimates HPV causes 60%-70% of oropharyngeal cancers in the US; the ADA cites an estimated 71% each year (over 11,000 cases) as HPV-associated, with over 90% of HPV-positive cases due to HPV-16. HPV is not known to cause cancers of the larynx, lip, nose or salivary glands. Oropharyngeal cancer is now the most common HPV-caused cancer in the US, and it is often found later than oral cancer, commonly presenting as a neck mass, sore throat or dysphagia.",
+   "conditions": "Percentages vary by source and year: name CDC or ADA. The ADA page also cites nearly 81% of cases classified as HPV-associated in 2007-2015, so do not offer about 80% as a wrong choice beside 71%. Viral biology: VRL-7, VRL-8."
+  },
+  "add_cites": [
+   {
+    "src": "ada-hn-cancer",
+    "loc": "Focus on HPV",
+    "quote": "with nearly 81 percent of OP-SCC cases classified as HPV-associated (between 2007 and 2015)"
+   }
+  ]
+ },
+ {
+  "id": "OCA-12",
+  "verdict": "fix",
+  "problem": "\"The classic patient is younger and a nonsmoker\" is stated of oropharyngeal cancer, but the only source sentence is about oral cavity cancers. 12% vs 57% come from one 253-patient study and are given as general rates. The link to less smoking has no quote.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "HPV-positive oropharyngeal cancer is a distinct disease with a better prognosis than HPV-negative (tobacco-related) cancer; because of this, the AJCC 8th edition stages oropharyngeal cancer separately by HPV status, and biopsy includes p16 testing for HPV status. HPV-positive tumors arise mainly in the palatine and lingual tonsils, are more often poorly differentiated, nonkeratinizing and basaloid, and less often carry TP53 variants. HPV-negative oropharyngeal cancer has fallen with less smoking while HPV-positive has risen (SEER 1988-2004: -50% vs +225%). The median age of HPV-associated oropharyngeal SCC in the US has risen to about 58. In one prospective study of 253 patients with head and neck SCC, HPV was found far less often in oral cavity cancers (12%) than in oropharyngeal ones (57%), and in the oral cavity it seems to improve prognosis less.",
+   "conditions": "NCI PDQ oropharyngeal treatment, ADA and UK guideline. 'Younger nonsmoker' as the typical HPV-positive oropharyngeal patient is classic teaching, not stated in these sources: don't key it. The UK guideline says only that HPV/p16 oral cavity cancers in non-smokers tend to occur in younger patients, and the ADA notes the rising age. Don't key a fixed age. The 57%/12% figures are one study's (newly diagnosed or recurrent head and neck SCC)."
+  },
+  "add_cites": [
+   {
+    "src": "nci-pdq-oropharyngeal",
+    "loc": "HPV infection",
+    "quote": "Because of the decreased incidence of smoking in the United States, HPV-negative, smoking-related oropharyngeal cancer is decreasing; however, HPV-positive oropharyngeal cancer is increasing."
+   },
+   {
+    "src": "nci-pdq-oropharyngeal",
+    "loc": "HPV infection",
+    "quote": "In a prospective study of 253 patients with newly diagnosed or recurrent head and neck SCC, HPV was detected in 25% of the patients."
+   }
+  ]
+ },
+ {
+  "id": "OCA-14",
+  "verdict": "fix",
+  "problem": "The review contradicts its own abstract on nodes: one included study reported two patients with nodal metastasis, so \"enlarged nodes in these cases were negative\" is not true of the whole review. The 23.3% rests on 6 of the 13 studies (61 cases). Preferred surgery and PVL progression have no quote.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Verrucous carcinoma (Ackerman tumor, 1948) is a low-grade, locally aggressive variant of squamous cell carcinoma with a low tendency to metastasize. Clinically it is proliferative and warty with a cauliflower-like surface; histologically 'pushing' epithelial pegs extend into the connective tissue, usually with an intact basement membrane. Pure verrucous carcinoma does not metastasize unless it contains foci of conventional SCC (hybrid tumor), so surgery is the preferred treatment and neck dissection adds only morbidity; enlarged nodes were nearly always reactive, not metastatic. Misdiagnosis is common (a pooled 23.3% wrong histopathologic diagnosis in one 2023 review, from the 6 studies that compared diagnoses). It has a better prognosis than conventional SCC, and PVL can progress to it.",
+   "conditions": "Ann Maxillofac Surg 2023 systematic review (13 studies, 630 cases; one study reported nodal metastasis in two patients, though the abstract says nodes were negative, so do not key \"never\"); 'better prognosis' from the UK guideline. That the epithelial pegs are broad is classic teaching, not in the quote. Its classic link to smokeless tobacco is not stated in these sources."
+  },
+  "add_cites": [
+   {
+    "src": "ams-vc-2023",
+    "loc": "Results",
+    "quote": "no one reported nodal metastasis except one[ 15 ] in two patients"
+   },
+   {
+    "src": "ams-vc-2023",
+    "loc": "Abstract",
+    "quote": "Statistical analysis revealed surgical treatment as a preferred option."
+   },
+   {
+    "src": "ams-vc-2023",
+    "loc": "Results",
+    "quote": "Sixty-one cases reported a difference in diagnosis, such as hybrid VC and invasive carcinoma."
+   },
+   {
+    "src": "ams-vc-2023",
+    "loc": "Discussion",
+    "quote": "In all patients, lymphadenopathy was due to secondary infection."
+   },
+   {
+    "src": "bdj-pvl-2024",
+    "loc": "PVL and malignancy",
+    "quote": "PVL can transform into either an oral squamous cell carcinoma (OSCC) or an oral verrucous carcinoma (OVC)."
+   }
+  ]
+ },
+ {
+  "id": "OCA-16",
+  "verdict": "fix",
+  "problem": "Numbers are right. \"The only randomized trial\" is too wide: the same page describes a Taiwan RCT (toluidine blue vs placebo). Kerala is the only RCT of screening versus usual care. Trial design, weaknesses and the dentist clause have no quotes.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Population screening evidence: NCI judges the evidence inadequate to show that screening lowers oral cancer mortality. The only randomized trial of screening versus usual care (Kerala, India; 13 geographic clusters; visual screening by trained health workers every 3 years, four rounds) found no significant reduction in oral cancer deaths overall (15.4 vs 17.1 per 100,000 person-years; RR 0.88, 95% CI 0.69-1.12), a reduction only in a subgroup of tobacco or alcohol users (RR 0.76), and serious methodological weaknesses. Harms of routine screening include overdiagnosis, false positives and biopsy misreadings. The USPSTF (2013) found the evidence insufficient for screening asymptomatic adults in primary care, explicitly not addressing dentists, who may examine the mouth during care."
+  },
+  "add_cites": [
+   {
+    "src": "nci-pdq-oral-screening",
+    "loc": "Evidence of Benefit",
+    "quote": "In a single RCT of screening versus usual care, 13 geographic clusters in the Trivandrum district of Kerala, India, were randomly assigned to receive systematic oral visual screening by trained health workers (seven screened clusters, six control clusters) every 3 years for four screening rounds between 1996 and 2008."
+   },
+   {
+    "src": "nci-pdq-oral-screening",
+    "loc": "Evidence of Benefit",
+    "quote": "interpretation of the results is made difficult by serious lacks in methodological detail about the randomization process, allocation concealment, adjustment for clustering effect, and information about treatment"
+   },
+   {
+    "src": "ada-hn-cancer",
+    "loc": "Disease Detection",
+    "quote": "Dental care providers and otolaryngologists may conduct a comprehensive examination of the oral cavity and pharynx during the clinical encounter."
+   }
+  ]
+ },
+ {
+  "id": "OBR-3",
+  "verdict": "fix",
+  "problem": "Figures are right. The closing advice (sample a suspicious lesion incisionally) is not carried by the quotes here, and AHNS also names ulceration, induration, bleeding and erythroplakia as reasons to consider upfront excision. BX-5's sources do carry it.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "conditions": "AHNS 2025 review (Archibald 2021 program; Schemel 2024). Technique and site selection basics are BX-5, BX-6 (avoid necrotic areas): cite those for technique. The closing advice on suspicious lesions rests on BX-5's source. AHNS also lists features such as erythroplakia, ulceration, induration and bleeding as reasons to consider repeat biopsy or upfront excision, so do not key excision by an oncologic surgeon as wrong."
+  },
+  "add_cites": [
+   {
+    "src": "jds-biopsy-2024",
+    "loc": "General principles",
+    "quote": "incisional biopsy is often used for oral lesions with possible malignancy or for the large lesions"
+   },
+   {
+    "src": "jds-biopsy-2024",
+    "loc": "General principles",
+    "quote": "Excisional biopsy should be avoided if oral malignancy is the possible concern"
+   },
+   {
+    "src": "hn-ahns-leuk-2025",
+    "loc": "Clinical Management: Biopsy",
+    "quote": "Other published high‐risk factors that warrant consideration for repeat of initial diagnostic biopsy or upfront lesion excision include erythroplakia"
+   }
+  ]
+ },
+ {
+  "id": "OBR-6",
+  "verdict": "fix",
+  "problem": "\"The routine dental exam is part of surveillance\" is not in the sources: the UK guideline says clinical examination is useful for surveillance after treatment and does not mention the dental exam.",
+  "fix": "Apply \"set\".",
+  "set": {
+   "claim": "After treatment for head and neck cancer, patients have an increased chance of a second primary tumor of the upper aerodigestive tract, estimated at 3% to 7% per year, so they need lifelong surveillance; continued smoking and drinking after treatment are linked to second primaries, and patients may need counseling to stop. Clinical examination is useful for surveillance after treatment.",
+   "conditions": "NCI PDQ (oropharyngeal and lip/oral cavity summaries); UK guideline for clinical examination in surveillance. Exact recall intervals after cancer treatment are set by the treating team and are not given in these sources: don't key an interval. Dental care after radiation: ORN-9. That the dental recall exam contributes to this surveillance is our reading, not a quote."
+  }
+ },
+ {
+  "id": "OBR-7",
+  "verdict": "pass",
+  "problem": "Partial is right, and the conditions flag our reading and the undocumented duties.",
+  "fix": ""
+ },
+ {
+  "id": "OCY-2",
+  "verdict": "fix",
+  "problem": "True, but the caries-to-pulp step and the well-defined unilocular look are not in the quotes (the last one starts mid-sentence).",
+  "fix": "Add the cites only.",
+  "add_cites": [
+   {
+    "src": "ijri-radiolucent-jaw-2021",
+    "loc": "Radicular Cyst",
+    "quote": "Tooth caries lead to infection spreading to the pulp of the tooth which results in the formation of periapical granuloma and abscess."
+   },
+   {
+    "src": "ijri-peds-jaw-2021",
+    "loc": "Radicular (Periapical) Cyst",
+    "quote": "it appears as a unilocular radiolucent periapical lesion with well-defined, sclerotic borders"
+   }
+  ]
+ },
+ {
+  "id": "OCY-19",
+  "verdict": "fix",
+  "problem": "The source puts the cyst above the central incisor roots, not \"between\" them. The bundle in the wall has no quote, and the source calls it a feature of sectioning (a desirable criterion only).",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "The nasopalatine duct cyst is the most common nonodontogenic cyst of the jaws (about 80%). It is a midline radiolucency of the anterior maxilla above the central incisor roots, at the incisive canal (diagnostic size greater than 6 mm), sometimes heart-shaped from the nasal spine superimposed, diverging the roots; the incisors are vital with intact lamina dura. Lining is squamous and/or respiratory epithelium, often with the neurovascular bundle in the wall.",
+   "conditions": "Pulp testing the incisors separates it from a radicular cyst of a nonvital incisor. The neurovascular bundle in the wall reflects sectioning and is a desirable, not an essential, criterion. The about 80% is its share of nonodontogenic jaw cysts, not of all jaw cysts."
+  },
+  "add_cites": [
+   {
+    "src": "tpd-who5-odonto-2023",
+    "loc": "Other Cysts of the Jaws",
+    "quote": "Generally, the neurovascular bundle is seen in the wall of the cyst, but this is a feature of sectioning"
+   },
+   {
+    "src": "ijri-radiolucent-jaw-2021",
+    "loc": "Nasopalatine Duct Cyst",
+    "quote": "the cyst is round to ovoid well-defined corticated lesion above the roots of the central incisors resulting in divergence of these roots"
+   }
+  ]
+ },
+ {
+  "id": "OTU-6",
+  "verdict": "fix",
+  "problem": "\"Rarely recurs\" is cited to \"prognosis is excellent\"; the recurrence sentence is just before it. The figures come from 65 single case reports, so name the review. Every part of the claim is then supported and the unsupported two-thirds rule sits only in the conditions, so partial can go to verified.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "status": "verified",
+   "claim": "Adenomatoid odontogenic tumor (AOT): a benign epithelial tumor of young patients (2nd-3rd decades; mean age about 13 in a 2005 review of 65 single case reports), female predominant (about 2.3:1 in that review), favoring the anterior maxilla (maxilla:mandible about 2.6:1 in that review), usually pericoronal around an unerupted permanent canine. It can mimic a dentigerous cyst but may show internal calcifications. Histology: a fibrous capsule around nodules and rosettes of spindled to columnar cells with duct-like structures. It rarely recurs."
+  },
+  "add_cites": [
+   {
+    "src": "hfm-aot-2005",
+    "loc": "Treatment and prognosis",
+    "quote": "Recurrence of AOT is exceptionally rare."
+   },
+   {
+    "src": "hfm-aot-2005",
+    "loc": "Radiographic features",
+    "quote": "The radiographic findings of AOT frequently resemble other odontogenic lesions such as dentigerous cysts"
+   },
+   {
+    "src": "tpd-who5-odonto-2023",
+    "loc": "Table 2",
+    "quote": "2nd-3rd decades - Female - Anterior maxilla - Pericoronal"
+   }
+  ]
+ },
+ {
+  "id": "OTU-7",
+  "verdict": "fix",
+  "problem": "True, but the sheets, distinct borders, Congo red deposits and local invasion have no quote.",
+  "fix": "Add the cites only.",
+  "add_cites": [
+   {
+    "src": "kjp-ceot-2014",
+    "loc": "Histopathology",
+    "quote": "CEOT mainly presents discrete polyhedral eosinophilic epithelial cell islands, strands, or sheets in a fibrous stroma"
+   },
+   {
+    "src": "kjp-ceot-2014",
+    "loc": "Histopathology",
+    "quote": "The epithelial cellular outlines are distinct, and intercellular bridges may be seen."
+   },
+   {
+    "src": "kjp-ceot-2014",
+    "loc": "Clinical features",
+    "quote": "It usually presents as a slow-growing, painless swelling, and is asymptomatic, but locally invasive."
+   }
+  ]
+ },
+ {
+  "id": "OTU-8",
+  "verdict": "fix",
+  "problem": "True, but age and site have no quote (the table quote starts after them).",
+  "fix": "Add the cites only.",
+  "add_cites": [
+   {
+    "src": "tpd-who5-odonto-2023",
+    "loc": "Table 2",
+    "quote": "Ameloblastic fibroma - 1st-2nd decades - Slightly male - Posterior mandible - A well-defined and corticated radiolucency"
+   }
+  ]
+ },
+ {
+  "id": "OTU-11",
+  "verdict": "fix",
+  "problem": "Root fusion separates it from cemento-osseous dysplasia and condensing osteitis; for odontoma the source's discriminator is position (pericoronal, not periapical). Halo, erupted tooth, pain and osteoblastoma/FOS have no quotes.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Cementoblastoma: a benign mesenchymal odontogenic tumor of young people (about half before age 20, three-quarters before 30), about 90% in the mandibular premolar-molar region (classically the first molar). It is a dense radiopaque mass fused to the root of an erupted tooth, with a thin radiolucent halo; it can resorb and obscure the root outline and expand bone, and may be painful. Fusion to the root is the key feature separating it from cemento-osseous dysplasia and condensing osteitis; a complex odontoma is typically pericoronal, not periapical. Treatment: excision with the tooth."
+  },
+  "add_cites": [
+   {
+    "src": "rxd-8034399",
+    "loc": "Odontoma",
+    "quote": "The pericoronal rather than periapical position allows differentiation of odontomas from cementoblastomas."
+   },
+   {
+    "src": "rxd-8034399",
+    "loc": "Cementoblastoma",
+    "quote": "may cause pain and or swelling of the alveolar ridges"
+   },
+   {
+    "src": "ijri-peds-jaw-2021",
+    "loc": "Cementoblastoma",
+    "quote": "Cementoblastomas are commonly associated with an erupted permanent tooth"
+   },
+   {
+    "src": "ijri-peds-jaw-2021",
+    "loc": "Cementoblastoma",
+    "quote": "sharply marginated sunburst mass attached to the root of the tooth with a low-attenuation thin radiolucent halo"
+   },
+   {
+    "src": "tpd-who5-odonto-2023",
+    "loc": "Benign Mesenchymal Odontogenic Tumors",
+    "quote": "harbors the same FOS rearrangement ( 23 ) as osteoblastoma, a histologic mimicker"
+   }
+  ]
+ },
+ {
+  "id": "FOB-4",
+  "verdict": "fix",
+  "problem": "The record's own sclerotic-lesion review says polyostotic is the more frequent form, yet the claim states 70% monostotic as plain fact. Childhood onset, long-axis expansion and intact cortex have no quote.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Fibrous dysplasia: a developmental disorder in which medullary bone is replaced by fibro-osseous tissue, presenting in childhood or adolescence as painless bony swelling, more often in the maxilla than the mandible and usually unilateral. Monostotic (70%) or polyostotic (30%) in one pediatric imaging review. Radiograph: 'ground glass' opacity with ill-defined margins and a wide transition zone that blends into normal bone, expansion along the bone's length with intact cortex, no displacement of teeth, and crossing of sutures; these features separate it from ossifying fibroma.",
+   "conditions": "Sources conflict on the proportions: the 70/30 split is from one pediatric review (Indian J Radiol Imaging 2021), while the sclerotic-lesion review says the polyostotic form is more frequent. Don't key which form is more common."
+  },
+  "add_cites": [
+   {
+    "src": "rxd-8034399",
+    "loc": "Fibrous dysplasia",
+    "quote": "may occur within a single bone (monostotic form) or, more often in multiple bones (polyostotic form)"
+   },
+   {
+    "src": "ijri-peds-jaw-2021",
+    "loc": "Fibrous dysplasia",
+    "quote": "It usually presents in childhood or in the early adolescence period with predominant involvement of the maxilla."
+   },
+   {
+    "src": "ijri-peds-jaw-2021",
+    "loc": "Fibrous dysplasia",
+    "quote": "bony expansion along the longitudinal axis of the affected bone, cortical thickening or thinning with intact cortex"
+   }
+  ]
+ },
+ {
+  "id": "FOB-5",
+  "verdict": "fix",
+  "problem": "True, but hyperthyroidism, growth hormone excess and one-sided lesions have no quote. The neurofibromatosis link in the conditions is not in the source (\"other disorders\").",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "conditions": "MedlinePlus contrasts these with the smooth 'coast of California' borders of cafe-au-lait spots in 'other disorders'; that this means neurofibromatosis is classic teaching, not in the source."
+  },
+  "add_cites": [
+   {
+    "src": "medlineplus-mas",
+    "loc": "Description",
+    "quote": "About 50 percent of affected individuals produce excessive amounts of thyroid hormone (hyperthyroidism)"
+   },
+   {
+    "src": "medlineplus-mas",
+    "loc": "Description",
+    "quote": "may produce too much growth hormone"
+   },
+   {
+    "src": "medlineplus-mas",
+    "loc": "Description",
+    "quote": "often they are confined to one side of the body"
+   }
+  ]
+ },
+ {
+  "id": "FOB-8",
+  "verdict": "fix",
+  "problem": "\"Displace teeth\" is more specific than the sources (\"dental derangement\", interference with tooth development); the multilocular look and the puberty course have no direct quote.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Cherubism: an autosomal dominant disorder (SH3BP2 mutations in about 80%) of painless, bilateral, fairly symmetric jaw enlargement starting in early childhood, with multilocular radiolucencies (mandibular ramus and maxillary tuberosity, sparing the condyle) that disturb the position and development of teeth. Histology shows giant cells in fibrous stroma. It grows until puberty, then regresses and is gradually replaced by bone, so many adults look normal; the typical picture rarely needs biopsy."
+  },
+  "add_cites": [
+   {
+    "src": "ijri-peds-jaw-2021",
+    "loc": "Cherubism",
+    "quote": "variable-sized multilocular lucent areas with expansile bone remodeling, thinning of cortices, internal bony trabeculations, and dental derangement are seen"
+   },
+   {
+    "src": "ijri-peds-jaw-2021",
+    "loc": "Cherubism",
+    "quote": "Bone expansion starts in early childhood and grows progressively until puberty and shows gradual resolution thereafter."
+   },
+   {
+    "src": "medlineplus-cherubism",
+    "loc": "Description",
+    "quote": "often interfere with normal tooth development"
+   }
+  ]
+ },
+ {
+  "id": "FOB-9",
+  "verdict": "fix",
+  "problem": "Figures are right (13 of 31 = 42%), but the series is one laboratory in Argentina and is not named. The claim gives how the diagnosis is made and omits that the source calls biopsy necessary to confirm it. Loose teeth, rarity and the jigsaw pattern have no quote.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Paget disease of bone in the jaws is uncommon and affects older adults (mean age 61 in a 31-case series from one laboratory in Buenos Aires, Argentina, with the maxilla involved in 42%). Radiographs vary by phase: a dense 'cotton wool' pattern in the intermediate and late phases. Teeth may loosen early and later show hypercementosis with ankylosis. Histology shows a mosaic (jigsaw) pattern of lamellar bone. Diagnosis rests mainly on radiographs, bone scintigraphy and serum bone-turnover markers, with biopsy to confirm it."
+  },
+  "add_cites": [
+   {
+    "src": "aol-paget-jaws-2021",
+    "loc": "Abstract",
+    "quote": "Paget’s disease is infrequent in the jaws"
+   },
+   {
+    "src": "aol-paget-jaws-2021",
+    "loc": "Discussion",
+    "quote": "In the osteolytic phase, varying degrees of tooth mobility and ultimately tooth loss may occur"
+   },
+   {
+    "src": "aol-paget-jaws-2021",
+    "loc": "Discussion",
+    "quote": "the typical mosaic or jigsaw puzzle pattern"
+   },
+   {
+    "src": "aol-paget-jaws-2021",
+    "loc": "Discussion",
+    "quote": "A biopsy is nevertheless necessary not only to confirm diagnosis"
+   }
+  ]
+ },
+ {
+  "id": "FOB-17",
+  "verdict": "fix",
+  "problem": "The last sentence (refer for GI evaluation because of multiple osteomas or supernumerary teeth) is in none of the sources. Osteomas are \"solitary or multiple\". Skin cysts, desmoids and inevitable cancer have no quote.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Gardner syndrome (the familial adenomatous polyposis spectrum, APC gene) links jaw osteomas (well-defined round radiopacities with no lucent halo; solitary or multiple), dental anomalies (impacted/unerupted and supernumerary teeth, missing teeth, dental cysts), skin cysts and desmoid tumors to colonic polyps that almost always become colorectal cancer without colectomy (at least 90% by age 50 in classic FAP). Multiple osteomas may be associated with the syndrome.",
+   "conditions": "MedlinePlus describes FAP generally; 'Gardner syndrome' as the name for the variant with osteomas and soft-tissue tumors is standard terminology (the sclerotic-lesion review uses it). That multiple jaw osteomas or unexplained supernumerary teeth should prompt GI referral is standard teaching, not stated in these sources: don't key it on this record."
+  },
+  "add_cites": [
+   {
+    "src": "medlineplus-fap",
+    "loc": "Description",
+    "quote": "People with FAP can also have benign growths in their bones (osteomas), in their skin (cysts)"
+   },
+   {
+    "src": "medlineplus-fap",
+    "loc": "Description",
+    "quote": "Other benign growths called desmoid tumors develop in 10 to 30 percent of people with FAP."
+   },
+   {
+    "src": "medlineplus-fap",
+    "loc": "Description",
+    "quote": "Unless the colon is removed, one or more of these polyps will become cancerous (malignant)."
+   },
+   {
+    "src": "rxd-8034399",
+    "loc": "Osteoma",
+    "quote": "Multiple osteomas may be associated with Gardner syndrome."
+   }
+  ]
+ },
+ {
+  "id": "SGL-4",
+  "verdict": "fix",
+  "problem": "The source says \"infections in the mouth\" and never names candidiasis. Visits twice a year, fluoride toothpaste, sugar-free products, sips of water and the systemic features have no quote.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Sjogren disease (formerly Sjogren syndrome) is an autoimmune disease in which immune cells destroy the tear and salivary glands, causing dry eyes and dry mouth; the dry mouth raises the risk of caries, tooth loss and oral infections. It may also affect skin, joints, lungs, kidneys and nerves. NIDCR: 1-4 million people in the US, most over 50 at diagnosis, women nine times more often than men. Dental care: dental visits at least twice a year, fluoride (toothpaste, gels, varnish), sugar-free products, sips of water, saliva substitutes and prescription sialogogues.",
+   "conditions": "Sialogogue drugs are pilocarpine and cevimeline (XE-1). The NIDCR page uses the newer name 'Sjogren's disease'. Candidiasis as the typical infection is not named on the NIDCR page: don't key it on this record."
+  },
+  "add_cites": [
+   {
+    "src": "nidcr-sjogren",
+    "loc": "Helpful Tips",
+    "quote": "Visit a dentist at least twice a year to have your teeth examined and cleaned."
+   },
+   {
+    "src": "nidcr-sjogren",
+    "loc": "Helpful Tips",
+    "quote": "Use toothpaste that contains fluoride"
+   },
+   {
+    "src": "nidcr-sjogren",
+    "loc": "Helpful Tips",
+    "quote": "Choose sugar-free gum, candy, and soda."
+   },
+   {
+    "src": "nidcr-sjogren",
+    "loc": "Treatment",
+    "quote": "Simply drinking small sips of water regularly throughout the day may also help."
+   },
+   {
+    "src": "nidcr-sjogren",
+    "loc": "Overview",
+    "quote": "may affect other parts of the body including the kidneys, blood vessels, lungs, liver, pancreas, and brain"
+   },
+   {
+    "src": "nidcr-sjogren",
+    "loc": "Symptoms",
+    "quote": "Joint and muscle pain. Dry skin. Rashes on the skin of hands or feet. Numbness or tingling in the hands or feet."
+   }
+  ]
+ },
+ {
+  "id": "SGL-8",
+  "verdict": "fix",
+  "problem": "Percentages are right. \"Long-standing tumors can turn malignant\" is not in the sources, which say only that a few cases may transform; \"the facial nerve is not involved\" ignores the source's exception (weakness in chronic neglected parotid tumors). Firmness, palate as the main intraoral site and superficial parotidectomy have no quote.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Pleomorphic adenoma (benign mixed tumor) is the most common salivary tumor: about 50% of all salivary tumors and 65% of parotid tumors (NCI PDQ). It is a slow-growing, painless, firm swelling, most often in the parotid, with the palate the main intraoral site (also upper lip and buccal mucosa); the facial nerve is generally not involved. It has an incomplete capsule, so enucleation leaves tumor behind and it recurs; complete excision (superficial parotidectomy preserving the facial nerve) is the treatment. A few turn malignant (carcinoma ex pleomorphic adenoma).",
+   "conditions": "Carcinoma ex pleomorphic adenoma: 4.6% of malignant salivary tumors in AFIP data (NCI). Facial nerve weakness may be found in chronic neglected parotid tumors. That the risk rises with how long the tumor has been present is classic teaching, not in these sources."
+  },
+  "add_cites": [
+   {
+    "src": "ijcpd-pleomorphic-2020",
+    "loc": "Discussion",
+    "quote": "Pleomorphic adenoma in the minor salivary glands mostly occurs in the palate followed by upper lips and buccal mucosa."
+   },
+   {
+    "src": "ijcpd-pleomorphic-2020",
+    "loc": "Discussion",
+    "quote": "a slow-growing, asymptomatic, and unilateral firm mass"
+   },
+   {
+    "src": "ijcpd-pleomorphic-2020",
+    "loc": "Discussion",
+    "quote": "facial nerve weakness may be found in chronic neglected parotid gland tumors"
+   },
+   {
+    "src": "ijcpd-pleomorphic-2020",
+    "loc": "Discussion",
+    "quote": "In PA occurring in the superficial lobe of parotid gland, superficial parotidectomy with facial nerve preservation is done."
+   },
+   {
+    "src": "ijcpd-pleomorphic-2020",
+    "loc": "Discussion",
+    "quote": "A few cases may transform into malignancy."
+   }
+  ]
+ },
+ {
+  "id": "SGL-9",
+  "verdict": "fix",
+  "problem": "\"Occurs almost only in the parotid\" is not in the sources. The rest matches (89% = 157 of 177).",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Warthin tumor (papillary cystadenoma lymphomatosum) is the second most common benign parotid tumor (about 15% of parotid tumors). It occurs in older patients (60s), more often in men and strongly linked to smoking (89% past or present smokers in a 2019 series of 177 patients), and is often multifocal, bilateral, and in the inferior pole (tail) of the parotid. It grows slowly and is rarely malignant.",
+   "conditions": "Male predominance has narrowed over decades as more women smoke (not in our source; don't key a ratio). That it is almost exclusive to the parotid is classic teaching, not stated in these sources: don't key it. The 2019 series included patients diagnosed by fine-needle aspiration or by resection."
+  },
+  "add_cites": [
+   {
+    "src": "johns-warthin-2019",
+    "loc": "Background",
+    "quote": "Several clinical features have been associated with WT, namely advanced age, smoking, and the male sex"
+   }
+  ]
+ },
+ {
+  "id": "SGL-10",
+  "verdict": "fix",
+  "problem": "NCI gives a strong predilection for the lower lip among malignant minor-gland tumors; it says nothing about the palate for mucoepidermoid carcinoma. Grades, 29-34% and radiation have no quote.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Mucoepidermoid carcinoma is the most common salivary malignancy in both major and minor glands (about 29-35% of malignant salivary tumors; about 10% of all salivary neoplasms). It is composed of mucous, epidermoid (squamous) and intermediate cells, often cystic, and is graded low, intermediate or high. Most arise in the parotid; among minor-gland malignancies it shows a strong predilection for the lower lip; it can also arise centrally in the jaws (mandible:maxilla about 3:1). Stage is a better guide to prognosis than grade.",
+   "conditions": "NCI gives 29-34% in one place and about 35% in another; key 'most common', not the exact percentage. Prior ionizing radiation is a risk factor. The palate as a common site is standard teaching, not stated by NCI for this tumor: don't key palate against lower lip."
+  },
+  "add_cites": [
+   {
+    "src": "nci-pdq-salivary-hp",
+    "loc": "Mucoepidermoid carcinoma",
+    "quote": "Mucoepidermoid carcinoma represents 29% to 34% of malignant tumors originating in both major and minor salivary glands."
+   },
+   {
+    "src": "nci-pdq-salivary-hp",
+    "loc": "Mucoepidermoid carcinoma",
+    "quote": "Prior exposure to ionizing radiation appears to substantially increase the risk of developing malignant neoplasms of the major salivary glands"
+   }
+  ]
+ },
+ {
+  "id": "SGL-11",
+  "verdict": "fix",
+  "problem": "The claim still says \"often the lungs\", which its own conditions say is unsourced and must not be keyed. \"Swiss cheese\" is not in the source either.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "claim": "Adenoid cystic carcinoma (formerly cylindroma): slow-growing but aggressive, with three patterns (cribriform, the classic and most common; tubular; solid, the least common and highest grade). It has a high rate of nerve invasion, so pain and facial paralysis are common, and it recurs frequently with late distant metastases; 10-year survival is under 50% for all grades despite slow growth. Peak in the 4th-6th decades.",
+   "conditions": "The lungs as the usual metastatic site and 'Swiss cheese' for the cribriform pattern are common teaching, not in the source (don't key the lungs). Cribriform spaces contain PAS-positive mucopolysaccharide."
+  },
+  "add_cites": [
+   {
+    "src": "nci-pdq-salivary-hp",
+    "loc": "Adenoid cystic carcinoma",
+    "quote": "The lumina of these spaces contain periodic acid-Schiff (PAS)-positive mucopolysaccharide secretions."
+   },
+   {
+    "src": "nci-pdq-salivary-hp",
+    "loc": "Adenoid cystic carcinoma",
+    "quote": "three growth patterns have been described: cribriform, or classic pattern; tubular; and solid, or basaloid pattern"
+   }
+  ]
+ },
+ {
+  "id": "SGL-12",
+  "verdict": "fix",
+  "problem": "Numbers match. The age has no quote, and the same WHO 2022 abstract says it is still controversial whether the cribriform tumor is a separate category, which the record omits.",
+  "fix": "Apply \"set\" and \"add_cites\".",
+  "set": {
+   "conditions": "The 'low grade' qualifier was dropped because behavior is unpredictable (NCI); key the WHO name 'polymorphous adenocarcinoma' when the stem names WHO. The WHO 2022 summary adds that whether the cribriform tumor is a separate category or a variant is still controversial. The site shares are AFIP case files; the 60% is hard and soft palate together."
+  },
+  "add_cites": [
+   {
+    "src": "nci-pdq-salivary-hp",
+    "loc": "PLGA",
+    "quote": "The average age of patients is 59 years, with 70% of patients between the ages of 50 and 79 years."
+   },
+   {
+    "src": "hnp-who5-salivary-2022",
+    "loc": "Abstract",
+    "quote": "Whether CASG is a different diagnostic category or a variant of PAC is still controversial."
+   }
+  ]
+ },
+ {
+  "id": "SGL-14",
+  "verdict": "pass",
+  "problem": "Partial is right: site and malignancy rate are quoted, and the conditions mark the differential as our synthesis.",
+  "fix": ""
+ }
+]

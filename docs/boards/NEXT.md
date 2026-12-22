@@ -1,4 +1,4 @@
-# Boards hub: what the next session does (handoff, updated 2026-12-21)
+# Boards hub: what the next session does (handoff, updated 2026-12-22)
 
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
@@ -66,6 +66,30 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
+**For opath part B (84 items, 42 in 10 cases, `BUILD_SPEC.md` 3.1),** from T-21 part A (2026-12-22; blueprint
+`src/boards/units/opath/blueprint.json`, its limits in `plan.notes`; [fact fixes](verify/opath-facts/fixes.md)):
+- Ids from `b-opath-0101`, cases `c-opath-0001` to `0010` (5/5, then 4 each); 42 standalones. Levels 8/54/22, ten negatives,
+  all standalones. Each concept's `focus` gives the key and safe distractors; each case's `outline` says what its box must not say.
+- **Write from the record's current `claim` and `conditions`, not a textbook.** 130 of 201 were corrected, often to remove
+  what textbooks say. `partial`: DVC-6, OCA-6, FOB-9 and SGL-14 (cited, within their conditions), OPM-2 and OBR-7 (not cited).
+- **Traps:** in the 2025 meta-analysis leukoplakia in smokers transformed more, not less (OPM-7); don't call dysplasia the
+  strongest predictor; sources conflict on root resorption by a keratocyst; a ranula is mainly sublingual (LSN-8); a
+  lichenoid reaction and lichen planus can't be told apart by look or microscope (WRL-16); two sources differ on aphthous
+  prevalence (ULV-3); normal-looking and perilesional mucosa are both right for immunofluorescence (ULV-16).
+- **Images:** eleven, each used once. `0012` shows lichen planus, so ask how to find the cause, never which disease; `0010`
+  and `0004` need the box to settle the diagnosis. None found for oral cancer, erythroplakia, amalgam tattoo or periapical
+  cemento-osseous dysplasia; fibrous dysplasia, torus and intraoral herpes were not searched. `img-opath-0008` doesn't exist.
+- **For Sam:** no item asks about oral melanoma's sites (PGL-9, a high-yield line), tobacco and alcohol as risk factors
+  (OCA-2) or the visual and tactile exam (OCA-15). The swaps to consider are compound-odontoma and lesion-base-and-surface.
+  Biopsy or referral is the key of five items; if that is too many, change the last one of c-opath-0009.
+- **Fact gaps** (no record, so key nothing on them): how a cancerous node feels against a reactive one; removing an irritant and
+  rechecking at 2 weeks; incisional margin and excision size cutoffs; formalin volume; aspirating a lucency; recall after
+  cancer; verrucous carcinoma and smokeless tobacco; N categories and stages III to IVB; erosion against ulcer; Tzanck
+  cells; eye referral in mucous membrane pemphigoid; treatment of aphthae, pemphigus, pemphigoid and primary herpes; the
+  linear IgA antigen; acute bacterial sialadenitis; the maxillary canine for dentigerous cysts; a keratocyst
+  recurrence rate; the two-thirds rule for adenomatoid odontogenic tumor; alkaline phosphatase in Paget disease; the "Swiss
+  cheese" pattern; an overextended flange behind epulis fissuratum; vital teeth beside a simple bone cyst.
+
 **Rad Parts A and B complete** (U6, 2026-12-20). All 60 checked, 30 in seven cases.
 For Sam's sample, keep the [source limits](verify/rad-notes/review.md). Review 0166 for persistent numbness
 after implant placement and 0163 for the historical 2012 periodontal example. Figures are on.
@@ -74,8 +98,8 @@ At the next source review, add a direct citation for 0115 on why shape alone can
 Next free ID is `b-rad-0167`.
 
 **Image records built** (T-22). See `src/boards/images/README.md`. Rad supplied a caries bitewing and
-a sharper alternative to `img-rad-0001`. The original remains available. Opath can use its four starter
-images and should look for a sharper `img-opath-0002`. Images in notes are not supported.
+a sharper alternative to `img-rad-0001`. The original remains available. Opath has eleven;
+`img-opath-0002` is still small (374 px; no sharper one found). Images in notes are not supported.
 T-15 writes the About page's `#image-credits` list.
 
 **Gpath Parts A and B complete** (U4, 2026-12-19). All 36 checked, including 11 across three cases.
@@ -296,7 +320,7 @@ The [history](HISTORY.md) links all rounds.
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). Opath Part A is underway with Claude. Gemini is handling the remaining oms and anat work. Medcx, pharm and perio are complete at 84 each. Opath Part B follows its Part A.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). **Opath Part A done** (2026-12-22, #677: 201 facts, notes, blueprint of 84; part B next, its open list above). Gemini is handling the remaining oms and anat work. Medcx, pharm and perio are complete at 84 each.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.
@@ -321,6 +345,9 @@ The [history](HISTORY.md) links all rounds.
 
 ## Still open (ask Sam when it matters, don't block on it)
 
+- **How every unit's notes look** (seen while drawing opath's, 2026-12-22): each section ends with a "Sources:" line of raw record
+  ids (LSN-2, ...) that mean nothing to a student, and a sub-heading is drawn larger than its section's title. Fix once in the
+  converter or the hub's styles, in T-15.
 - UAB course calendar from D2 spring to D4 (unit order, cram windows).
 - A D4 or faculty member willing to look at high-risk questions.
 - Names: "Chairside" and "Boards Hub: INBDE" are the working names.

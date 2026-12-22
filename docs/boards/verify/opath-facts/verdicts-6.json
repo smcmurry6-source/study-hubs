@@ -1,0 +1,535 @@
+[
+ {
+  "id": "ULV-1",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "ULV-2",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "ULV-3",
+  "verdict": "fix",
+  "problem": "Disagreement left out: the 20% average (D'Amario) sits beside a cached source (Baccaglini 2011) giving about 37% lifetime prevalence. Elias also makes the dorsal-tongue exception for herpetiform ulcers, not for RAS in general. stem_names 'about 20%' would force that figure into every stem that cites the record.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Recurrent aphthous stomatitis (RAS) is one of the most common oral mucosal diseases. Prevalence depends on the measure: one review gives an average of about 20%, another about 37% lifetime prevalence in the general population. Ulcers favor nonkeratinized mucosa (labial and buccal mucosa, floor of mouth, ventral tongue, soft palate) and are uncommon on the gingiva and hard palate. RAS is classified by size, number and morphology into minor, major and herpetiform types.",
+   "conditions": "Don't key a prevalence figure: D'Amario 2025 gives an average of 20%, Baccaglini 2011 about 37% lifetime (citing Kleinman 1994). Site rule: herpetiform ulcers also predominantly affect nonkeratinized mucosa but can involve keratinized tissue such as the dorsal tongue (Elias 2022).",
+   "stem_names": []
+  },
+  "add_cites": [
+   {
+    "src": "baccaglini-ras-2011",
+    "loc": "Celiac disease",
+    "quote": "This can be compared against an approximately 37% lifetime prevalence of RAS in the general population"
+   },
+   {
+    "src": "ijd-ras-2022",
+    "loc": "Introduction",
+    "quote": "Aphthous stomatitis typically occurs on the movable oral mucosa such as labial and buccal mucosa, soft palate, ventral tongue, and floor of the mouth."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-4",
+  "verdict": "fix",
+  "problem": "Size and number are stated as settled, but the record's own second source disagrees: Elias says usually less than 5 mm (table: under 1 cm, 1-10 ulcers) against D'Amario's 3-10 mm and 1-5. Conditions name only the healing-time disagreement.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Minor aphthae (Mikulicz) are the most common form (about 80% of patients): one or a few small, round or oval ulcers, under 1 cm across, with a gray-yellow base and red halo, on nonkeratinized mucosa, usually healing within about 2 weeks without scarring.",
+   "conditions": "Sources differ on size and number: D'Amario gives 1-5 lesions of 3-10 mm; Elias says usually less than 5 mm and multiple (table: under 1 cm, 1-10 ulcers). Healing: 7-10 days (D'Amario), 10-14 days (dpc-ras-2021), 7-14 days or 'within 2 weeks' (Elias). Key 'under 1 cm, about 2 weeks, no scar', not an exact size, count or day. Elias's table gives 80-90% for the share of RAS and calls scarring 'rare', not absent."
+  },
+  "add_cites": [
+   {
+    "src": "ijd-ras-2022",
+    "loc": "Minor RAS",
+    "quote": "These tend to be small, less than 5 mm in diameter, and are usually multiple."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-5",
+  "verdict": "fix",
+  "problem": "Duration is keyed as 2-6 weeks, but Elias says major aphthae may persist for weeks to months (table: 15-60 days). The herpetiform figures mix sources (Elias: 10-100 ulcers of 2-3 mm; D'Amario: 1-3 mm), and Elias's table lists major and herpetiform at the same 5-10%, so 'least common' is not a clean ranking.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Major aphthae (Sutton disease, periadenitis mucosa necrotica recurrens; about 5-10% of RAS) are deeper ulcers generally over 1 cm, often solitary, favoring the lips, soft palate and oropharynx, lasting weeks (2-6 weeks in one review, weeks to months in another) and often healing with scars; aphthae, major ones in particular, are more frequent in HIV. Herpetiform aphthae are an uncommon type: crops of many (up to 100) tiny ulcers, 1-3 mm, that can merge, mainly on nonkeratinized mucosa, to be told apart from primary herpetic gingivostomatitis; HSV does not cause them.",
+   "conditions": "Major duration: 2-6 weeks (D'Amario), weeks to months, 15-60 days in the table (Elias): key 'longer than minor, often scars', not a day count. Elias's text calls herpetiform the least common variant, but its table gives major and herpetiform the same 5-10%, and dpc-ras-2021 gives herpetiform 1-10%: don't key which of the two is rarer. Herpetiform size: 1-3 mm (D'Amario), 2-3 mm (Elias); keratinized tissue such as the dorsal tongue can be involved. Not everyone agrees herpetiform ulcers are RAS (Baccaglini 2011)."
+  },
+  "add_cites": [
+   {
+    "src": "ijd-ras-2022",
+    "loc": "Major RAS",
+    "quote": "They may persist for weeks to months and heal with fibrotic scars."
+   },
+   {
+    "src": "ijd-ras-2022",
+    "loc": "Herpetiform RAS",
+    "quote": "Herpes simplex virus (HSV) does not contribute to the formation of these ulcers."
+   },
+   {
+    "src": "ijd-ras-2022",
+    "loc": "Herpetiform RAS",
+    "quote": "The involvement of keratinized tissues such as the dorsal tongue is also possible."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-6",
+  "verdict": "fix",
+  "problem": "The claim singles out celiac ulcers as possibly not RAS, but Baccaglini says that is controversial for all the listed systemic conditions, and that RAS is rarely associated with B12 deficiency, which the record leaves out while listing B12 as a cause. 'A diagnosis made after these are considered' also overstates Elias, who reserves investigations for positive findings. The Behcet limit omits the source's 'qualified yes' for Asia and the Middle East.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Aphthous-like ulcers can be a sign of systemic disease, so the history and review of systems should screen for it, with tests when findings raise suspicion: Behcet syndrome (a vasculitis with recurrent oral and genital ulcers, uveitis, skin lesions, arthritis), inflammatory bowel disease (Crohn disease, ulcerative colitis), gluten-sensitive enteropathy (celiac disease), hematinic deficiencies (iron, B12, folate), cyclic neutropenia, HIV, MAGIC syndrome and PFAPA. Most RAS is isolated, and whether the ulcers of these systemic conditions are true RAS or only RAS-like is debated.",
+   "conditions": "Lists from two reviews (Elias 2022; Baccaglini 2011 'Urban Legends', whose list is of causes of secondary complex aphthosis). Baccaglini found RAS rarely associated with B12 deficiency (though B12 treatment may help) and that ulcers in celiac disease may not be RAS: don't key B12 deficiency as a common cause of RAS. Complex aphthosis is not a mild form of Behcet disease in North America or Western Europe; for much of Asia and the Middle East the source's answer is a 'qualified yes'."
+  },
+  "add_cites": [
+   {
+    "src": "baccaglini-ras-2011",
+    "loc": "Systemic diseases",
+    "quote": "it is controversial whether the oral ulcerations associated with these systemic conditions are truly RAS or just oral ulcers similar to RAS"
+   },
+   {
+    "src": "baccaglini-ras-2011",
+    "loc": "Abstract",
+    "quote": "RAS is rarely associated with B12 deficiency; nevertheless, B12 treatment may be beneficial"
+   },
+   {
+    "src": "baccaglini-ras-2011",
+    "loc": "Complex aphthosis",
+    "quote": "hematinic deficiencies (iron, vitamins B1, B2, B6, B12, folic acid and zinc), cyclic neutropenia"
+   },
+   {
+    "src": "baccaglini-ras-2011",
+    "loc": "Complex aphthosis",
+    "quote": "MAGIC syndrome, Sweet’s syndrome, PFAPA, gluten-sensitive enteropathy, inflammatory bowel disease including ulcerative colitis and Crohn’s disease"
+   },
+   {
+    "src": "ijd-ras-2022",
+    "loc": "Diagnostic workup",
+    "quote": "When positive findings on history, physical, or review of systems raise the suspicion of systemic conditions with aphthous ulcers rather than isolated RAS, additional investigations are warranted"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-7",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "ULV-8",
+  "verdict": "fix",
+  "problem": "Wrong denominator: the median age, fever and ulcer-site figures come from the 185 children with PHGS, not the 282 inpatients (97 had no oral signs and were excluded). The claim also reads as if PHGS were the usual result of primary infection, while a cached source says primary HSV-1 infection is usually subclinical.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Primary herpetic gingivostomatitis (PHGS) is the characteristic clinical illness of primary HSV infection in children (reported in about 13-30% of HSV-related disease in children), although the primary infection itself is usually subclinical. Fever, malaise and lymphadenopathy come first, then vesicles that rupture to ulcers on any oral mucosa plus generalized acute marginal gingivitis (gum swelling and bleeding), the key clinical clue. In a Taiwanese series of 185 hospitalized children with PHGS the median age was 2 years and fever lasted about 5 days on average.",
+   "conditions": "Series: 282 inpatients under 19 years with culture-confirmed HSV (all HSV-1), Chang Gung, 2012-2016; the 185 with oral signs were analyzed as PHGS and are the denominator of every figure (Huang 2020). Ulcers sat equally in anterior (65.4%) and posterior (63.2%) mouth, so posterior lesions alone don't rule it out; gum swelling or bleeding was seen in 67.6%, so its absence doesn't either. Inpatients only: don't key the percentages as general. Virus biology: VRL-1, VRL-2; antivirals: AV-*."
+  },
+  "add_cites": [
+   {
+    "src": "bmcid-phgs-2020",
+    "loc": "Results",
+    "quote": "After excluding 97 cases without oral manifestations, a total of 185 probable cases of PHGS were included for final analysis."
+   },
+   {
+    "src": "bmcid-phgs-2020",
+    "loc": "Results",
+    "quote": "The mean duration of fever was 5.11 days"
+   },
+   {
+    "src": "children-oral-viral-2023",
+    "loc": "HSV-1",
+    "quote": "Primary infection with herpes simplex virus-1 is generally acquired during early childhood and is usually subclinical or underdiagnosed"
+   },
+   {
+    "src": "ijd-ras-2022",
+    "loc": "Table 1, PHGS location",
+    "quote": "Keratinized and non-keratinized oral mucosa; gingival inflammation is a key feature"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-9",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "ULV-10",
+  "verdict": "fix",
+  "problem": "The posterior-mouth rule is stated without the source's 'typically', and for HFMD it rests on one sentence of one paper, which goes on to except coxsackievirus A6. An item could then wrongly key anterior ulcers as excluding HFMD. 'No antiviral is available' has no quote.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Herpangina and hand-foot-and-mouth disease (HFMD) are enterovirus infections (coxsackie A viruses most commonly; also enterovirus A71), mainly of children. Their oral vesicles and ulcers typically sit in the posterior mouth (anterior faucial pillars, soft palate, tonsils, uvula), whereas PHGS adds anterior ulcers and gingivitis; HFMD adds blisters on the extremities. Enterovirus A71 can cause neurologic complications in a small percentage of patients, and no antiviral is available.",
+   "conditions": "The posterior-site rule is one paper's 'typically' (Huang 2020), and it is safest for herpangina: for HFMD key the hand and foot lesions, not the oral site, and never key anterior lesions as ruling HFMD out. Coxsackievirus A6 causes atypical HFMD with perioral vesicles (Huang 2020). In that series half of the children with PHGS not recognized at admission were first diagnosed with herpangina or HFMD."
+  },
+  "add_cites": [
+   {
+    "src": "children-oral-viral-2023",
+    "loc": "Enteroviruses",
+    "quote": "and no antivirals are currently available"
+   },
+   {
+    "src": "bmcid-phgs-2020",
+    "loc": "Discussion",
+    "quote": "coxsackievirus A6, a specific serotype of enterovirus, could result in so-called atypical HFMD with clinical manifestations of perioral vesicles"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-11",
+  "verdict": "fix",
+  "problem": "'Strictly unilateral' overclaims: the source says diagnosis is usually based on the dramatic unilateral distribution, and the same section says zoster can disseminate.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Herpes zoster (shingles) is reactivated varicella-zoster virus: an extremely painful vesicular eruption of skin or mucosa in the area of the affected sensory nerve, typically unilateral, which helps separate it from recurrent HSV. Ramsay Hunt syndrome (geniculate ganglion of the facial nerve) gives unilateral oral and ear vesicles with unilateral facial paralysis; zoster sine herpete is pain along the nerve without lesions.",
+   "conditions": "Unilateral is the typical pattern, not an absolute: disseminated infection occurs (JFMPC 2020). VZV biology: VRL-3, VRL-4."
+  },
+  "add_cites": [
+   {
+    "src": "jfmpc-oral-viral-2020",
+    "loc": "Herpes zoster",
+    "quote": "HZ may cause large local lesions or disseminated infection"
+   },
+   {
+    "src": "jfmpc-oral-viral-2020",
+    "loc": "Herpes zoster",
+    "quote": "Unilateral vesicles are observed when geniculate ganglion of the facial nerve is involved."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-12",
+  "verdict": "fix",
+  "problem": "The conditions wrongly say the source carries only 'often present with oral mucosal involvement': it states that the oral mucosa is the first site in 50-80% of patients with PV.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Pemphigus vulgaris (PV) is an autoimmune blistering disease with autoantibodies to desmoglein 3 (sometimes also desmoglein 1); it blisters within the epithelium (intraepithelial). Histology shows acantholysis with rounded-up keratinocytes and a suprabasilar cleft. The mouth is the first site involved in about 50-80% of patients, with or without skin lesions.",
+   "conditions": "Key 'the mouth is often the first site', not an exact percentage (50-80% is a range from one review, Rashid 2019). Mucocutaneous PV is more common than mucosal-dominant PV. 'Tzanck cells' (the rounded acantholytic cells in a smear) are standard teaching; this source says 'acantholysis with rounding up of keratinocytes' and does not use the word Tzanck."
+  },
+  "add_cites": [
+   {
+    "src": "ajcd-aibd-oral-2019",
+    "loc": "Pemphigus vulgaris",
+    "quote": "The oral mucosa is the first site to be involved in 50–80% of patients with PV"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-13",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "ULV-14",
+  "verdict": "fix",
+  "problem": "Wrong disease: the quote 'The conjunctiva is involved in 70% of the cases, with the presence of corneal ulceration, perforation, melting, or symblepharon' is from the paraneoplastic pemphigus section, not MMP. For MMP this source supports only that ocular disease, unlike oral, scars.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Mucous membrane pemphigoid (MMP) is a group of chronic autoimmune diseases with subepithelial blistering from antibodies to hemidesmosome components (chiefly BP180 and BP230), mainly in older adults (mean onset mid-60s). The mouth is affected in about 85% and is usually the first site, the gingiva most often; the eye is affected in about 65%. Oral lesions often heal without scarring, unlike other subtypes such as ocular MMP.",
+   "conditions": "Symblepharon and blindness from ocular MMP, and referral to an ophthalmologist, are standard teaching but are not stated for MMP in this source: its sentence on corneal ulceration and symblepharon (conjunctiva in 70%) describes paraneoplastic pemphigus. Don't key them on this record alone. Percentages are site frequencies the review cites from one earlier review (ref 2). Anti-laminin 332 MMP is a rare subtype that often scars."
+  },
+  "add_cites": [
+   {
+    "src": "ajcd-aibd-oral-2019",
+    "loc": "MMP, clinical features",
+    "quote": "The gingiva is most often affected in MMP and may represent the onset of the disease"
+   }
+  ],
+  "drop_quotes": [
+   "The conjunctiva is involved in 70% of the cases, with the presence of corneal ulceration, perforation, melting, or symblepharon"
+  ]
+ },
+ {
+  "id": "ULV-15",
+  "verdict": "fix",
+  "problem": "The conditions wrongly say the source doesn't carry oral lichen planus as a cause: its Figure 1 legend lists desquamative gingivitis in panel m, an oral lichen planus case, and the already-registered Gururaj 2021 says so outright. Left out of the claim, OLP could be keyed as a wrong choice.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Desquamative gingivitis (red, peeling, eroded gingiva) is a clinical pattern shared by several diseases, not a diagnosis. It is the most common and often the only oral sign of mucous membrane pemphigoid, is seen in about a quarter of patients with pemphigus vulgaris, and is also the gingival form of erosive oral lichen planus; linear IgA disease can cause it too. The clinical picture can't separate them, so biopsy with direct immunofluorescence is needed.",
+   "conditions": "Percentages are from one review (Rashid 2019). Oral lichen planus: Gururaj 2021 and the legend of Rashid 2019's Figure 1 (panel m). Never key oral lichen planus as a wrong answer to 'which can cause desquamative gingivitis'."
+  },
+  "add_cites": [
+   {
+    "src": "gururaj-olp-review-2021",
+    "loc": "Erosive OLP",
+    "quote": "when erosive OLP involves the gingiva called desquamative gingivitis"
+   },
+   {
+    "src": "ajcd-aibd-oral-2019",
+    "loc": "Figure 1 legend",
+    "quote": "oral lichen planus demonstrate that oral blistering diseases cannot be differentiated based on clinical presentation. Lesions include desquamative gingivitis"
+   },
+   {
+    "src": "ajcd-aibd-oral-2019",
+    "loc": "Abstract",
+    "quote": "Immunodiagnostic tests are of great importance in differentiating between the different diseases."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-16",
+  "verdict": "fix",
+  "problem": "The source calls DIF the reference standard for pemphigus and for linear IgA disease; for MMP it gives a sensitivity of only 69-83%, so the blanket 'reference standard' overclaims. It also reports comparable sensitivity for normal and perilesional mucosa and prefers saline for the first 24 hours, both left out.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Direct immunofluorescence (DIF) separates the autoimmune blistering diseases and is the reference standard for pemphigus and linear IgA disease. Pemphigus shows IgG on the epithelial cell surface (intercellular, 'chicken-wire'); mucous membrane pemphigoid (MMP) shows IgG, sometimes with IgA and/or C3, in a linear band along the epithelial basement membrane zone; linear IgA disease shows a linear band of IgA alone. The DIF biopsy is taken from intact mucosa, perilesional or normal-looking, not from the ulcer (with only desquamative gingivitis, nonlesional buccal mucosa is recommended); the histology biopsy of an ulcer is taken from the perilesional erythema. For transport over several days the DIF biopsy can go in Michel's medium, not formalin.",
+   "conditions": "In MMP a single DIF is positive in only 69-83%, so a negative result doesn't rule it out: repeat it or sample more than one site. One retrospective analysis found normal and perilesional mucosa equally sensitive: don't key one over the other. The source prefers 0.9% saline for the first 24 hours; Michel's medium is for longer transport. 'Chicken-wire' is common teaching, not the source's word. 'Not formalin' is standard teaching (formalin is for routine histology, BX-8). Biopsy technique and specimen handling: BX-*."
+  },
+  "add_cites": [
+   {
+    "src": "ajcd-aibd-oral-2019",
+    "loc": "DIF",
+    "quote": "The sensitivity of DIF microscopy for the diagnosis of MMP lies between 69 and 83%, and increases when multiple and repeated biopsies are performed"
+   },
+   {
+    "src": "ajcd-aibd-oral-2019",
+    "loc": "DIF",
+    "quote": "A recent retrospective analysis showed comparable sensitivity of a DIF biopsy in normal and perilesional mucosa"
+   },
+   {
+    "src": "ajcd-aibd-oral-2019",
+    "loc": "DIF",
+    "quote": "Biopsies for DIF should preferably be stored in 0.9% sodium chloride for 24 hours"
+   },
+   {
+    "src": "ajcd-aibd-oral-2019",
+    "loc": "DIF",
+    "quote": "Similar to MMP, EBA and anti-p200 pemphigoid show linear depositions of IgG and/or IgA and C3c along the EBMZ."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-17",
+  "verdict": "fix",
+  "problem": "Source disagreement left out: in the cited oral-clinic series (Gungor 2024, 36 patients) infection alone triggered 25%, drugs alone 16.7%, both 41.7% and none 16.7%, with drugs suspected in 58.3% and HSV in 19.4%; the review adds that many cases, and over 60% of recurrent ones in a Mayo series, have no known cause. 'Prevented' overstates antivirals (recurrence is frequent once they stop), and the 'most frequent sites' result is from that series only.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Erythema multiforme (EM) is an acute, usually self-limiting, immune-mediated mucocutaneous reaction. The most commonly identified trigger is infection, above all herpes simplex virus (also Mycoplasma pneumoniae); drugs are another trigger, and in many cases no cause is found. Skin lesions are target (iris) lesions with concentric color rings, typically acral; orally it gives bloodstained crusts and erosions of the lips and irregular ulcers. In a 36-patient oral clinic series the labial mucosa and lips were the most frequent oral sites. For recurrent EM, continuous oral antiviral prophylaxis is first-line and reduces recurrences, especially when HSV is the trigger.",
+   "conditions": "Trigger shares differ by source: Gungor 2024 (36 oral-clinic patients) had infection alone 25%, drugs alone 16.7%, both 41.7%, none 16.7%; drugs were suspected in 58.3% and HSV in 19.4%. In a Mayo series of 48 patients with recurrent EM over 60% were idiopathic (medicina-em-2021). Key HSV as the most common identified trigger, not a percentage. Recurrence is frequent once antivirals are stopped. EM minor is defined differently: no mucosal involvement (medicina-em-2021) or skin with at most one mucosal surface (Gungor 2024): don't key the cutoff. Typical targets have three rings, atypical two. Oral-only EM is debated (Gungor 2024)."
+  },
+  "add_cites": [
+   {
+    "src": "medicina-em-2021",
+    "loc": "Introduction",
+    "quote": "In many cases, however, the inciting factor for the development of EM remains unknown."
+   },
+   {
+    "src": "jds-em-2024",
+    "loc": "Abstract",
+    "quote": "The triggering factor was identified as infection in 25 %, drugs in 16.7 %, infections and drugs in 41.7 %, and none in 16.7 % of the 36 EM patients."
+   },
+   {
+    "src": "jds-em-2024",
+    "loc": "Discussion",
+    "quote": "Many studies have indicated that HSV infection is the most frequently identified triggering factor in the onset of EM, particularly in the recurrent cases."
+   },
+   {
+    "src": "jds-em-2024",
+    "loc": "Results",
+    "quote": "bloodstained crusts on the lips"
+   },
+   {
+    "src": "medicina-em-2021",
+    "loc": "Recurrent EM",
+    "quote": "Recurrence is frequent once antiviral therapy is stopped"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-18",
+  "verdict": "fix",
+  "problem": "Disagreement left out: the cited Gungor 2024 says numerous authors still regard EM, SJS and TEN as one spectrum. The conditions imply the source lacks allopurinol and stopping the drug: allopurinol is in its Table 2, and it calls stopping the causative drug the most important measure. '15-30%' is 'up to 15-30%', and infection (Mycoplasma) as a trigger is omitted.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "EM major is now generally considered separate from Stevens-Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN): the mucosal lesions look similar, but the skin lesions and cause differ. EM is mainly infection-triggered with typical raised three-zone targets on acral skin; SJS/TEN is mainly drug-triggered with flat atypical targets on the trunk that go on to widespread detachment. SJS/TEN is one spectrum graded by body surface area of detachment: SJS under 10%, SJS/TEN overlap 10-30%, TEN over 30%. Common culprits are antiepileptics (lamotrigine, phenytoin, carbamazepine), antibiotics (TMP-SMX, aminopenicillins), allopurinol and NSAIDs. Oral mucositis and ulceration occur in up to 100% of cases, and two or more mucosal surfaces are involved in up to 80%. Stopping the causative drug is the most important step.",
+   "conditions": "Not unanimous: numerous authors still treat EM minor, EM major, SJS and TEN as one continuous spectrum (Gungor 2024): a stem should not ask whether they are 'the same disease' without naming the current view. In up to 15-30% of cases no drug or other agent is found, and infection, most commonly Mycoplasma pneumoniae, is also a trigger. Urgent hospital referral by the dentist is standard practice, not a quote here."
+  },
+  "add_cites": [
+   {
+    "src": "jds-em-2024",
+    "loc": "Introduction",
+    "quote": "EM is regarded by numerous authors to be a component of a continuous spectrum of increasingly severe manifestations of a single disease entity, including EM minor, EM major, Stevens-Johnson syndrome (SJS), and toxic epidermal necrolysis"
+   },
+   {
+    "src": "medicina-sjs-ten-2021",
+    "loc": "Triggers",
+    "quote": "In up to 15–30% of cases, no offending agent can be identified"
+   },
+   {
+    "src": "medicina-sjs-ten-2021",
+    "loc": "Triggers",
+    "quote": "Drugs are the most common trigger of SJS/TEN"
+   },
+   {
+    "src": "medicina-sjs-ten-2021",
+    "loc": "Table 2",
+    "quote": "NSAIDs ○ Nivolumab Allopurinol"
+   },
+   {
+    "src": "medicina-sjs-ten-2021",
+    "loc": "Table 4",
+    "quote": "Typical target lesions: papules with a dark center and 3 well-demarcated, concentric components"
+   },
+   {
+    "src": "medicina-sjs-ten-2021",
+    "loc": "Clinical features",
+    "quote": "erythematous macules or atypical target lesions on the trunk that progress to become confluent areas of erythema with dusky centers, flaccid blisters"
+   },
+   {
+    "src": "medicina-sjs-ten-2021",
+    "loc": "Supportive care",
+    "quote": "identification and cessation of the causative drug is most important"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-19",
+  "verdict": "fix",
+  "problem": "The conditions wrongly suggest the source doesn't carry ischemia: it says ischemia of the gland lobule from vascular injury and physical or chemical trauma has been suggested, though the etiology is uncertain. The 'conservative approach' also leaves out the next sentence of its conclusion, which asks for careful monitoring.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Necrotizing sialometaplasia (NSM) is a rare, benign, self-limiting lesion of minor salivary glands, usually of the hard palate, that presents as an ulcer or swelling that can look malignant. Its cause is uncertain; ischemia of the gland lobule after vascular injury or physical or chemical trauma is the suggested mechanism. Histology shows coagulative necrosis (infarction) of gland lobules with preserved lobular architecture and squamous metaplasia of ducts, which can be mistaken for mucoepidermoid or squamous cell carcinoma; once it is diagnosed, a conservative approach with follow-up avoids overtreatment.",
+   "conditions": "Four-case series in young adults (Shin 2020) with review; healing took about 3 months in one case. Key ischemia as the proposed mechanism, not a proven cause. The authors also advise careful monitoring because premalignant potential is uncertain (one of the four cases had high-grade dysplasia). NSM-like change can also be seen at the edge of a salivary carcinoma, so a small biopsy can mislead."
+  },
+  "add_cites": [
+   {
+    "src": "bmcoh-nsm-2020",
+    "loc": "Discussion",
+    "quote": "ischemia of the salivary gland lobule resulting from vascular injury and physical or chemical trauma have been suggested to be related to the pathogenesis of NSM"
+   },
+   {
+    "src": "bmcoh-nsm-2020",
+    "loc": "Background",
+    "quote": "The most worrisome histologic mimics are mucoepidermoid carcinoma (MEC) and squamous cell carcinoma."
+   },
+   {
+    "src": "bmcoh-nsm-2020",
+    "loc": "Conclusion",
+    "quote": "However, careful monitoring is also required due to uncertainty of premalignant potential."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "ULV-20",
+  "verdict": "fix",
+  "problem": "Inverted statistic: 91.7% is the share of single-site PRIMARY cases that were ulcers (22 of 24), not the share of ulcers that were primary. By Table 1, 23 of the 58 single-site ulcers were secondary syphilis and only 22 primary, so 'a solitary ulcer mostly meant primary syphilis' is false. The 65.9% and 27.3% also need their denominator (88 single-site cases, not 145).",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Oral early syphilis, in a systematic review of 145 published adult cases (95 studies): among the 88 cases with a single oral site, 65.9% were ulcerative lesions and 27.3% mucous patches. Primary syphilis at a single site was nearly always an ulcer (22 of 24, 91.7%), but an ulcer did not prove primary syphilis: half of single-site secondary cases (23 of 46) were ulcers too. Mucous patches pointed to secondary syphilis, which involved multiple oral sites in about half of its cases. The tongue was the most affected site, then the lips. Nontreponemal tests alone miss about 15-25% of primary syphilis.",
+   "conditions": "Case reports and series only (Zhou 2021); percentages describe published cases, not incidence. The abstract's 'A solitary ulcer was mostly manifested as the lesion of primary syphilis (91.7%)' is worded backward: Table 1 shows 22 of 24 primary single-site cases were ulcers, while the 58 ulcers were 22 primary, 23 secondary, 9 unstaged and 4 both. 'Ulcer' there includes chancre and erosive lesions. Tongue: 42.8% of all 145 cases, 37.5% of single-site cases. Tertiary and congenital syphilis were excluded.",
+   "data": {
+    "cases": 145,
+    "studies": 95,
+    "single_site_cases": 88,
+    "single_site_ulcer": 58,
+    "single_site_mucous_patch": 24,
+    "primary_single_site": {
+     "n": 24,
+     "ulcer": 22,
+     "mucous_patch": 2
+    },
+    "secondary_single_site": {
+     "n": 46,
+     "ulcer": 23,
+     "mucous_patch": 18,
+     "nodule": 5
+    }
+   }
+  },
+  "add_cites": [
+   {
+    "src": "std-oral-syphilis-2021",
+    "loc": "Results",
+    "quote": "Single anatomical site was involved in 60.7% (88) cases, and multiple sites were in half of cases with secondary syphilis (49.5%)."
+   },
+   {
+    "src": "std-oral-syphilis-2021",
+    "loc": "Results",
+    "quote": "ulcerative lesions (58, 65.9%) and mucous patches (24, 27.3%)"
+   },
+   {
+    "src": "std-oral-syphilis-2021",
+    "loc": "Table 1, primary",
+    "quote": "Primary 29 (20.0) — — — 24 (27.3) 22 (91.7) 2 (8.3) 0"
+   },
+   {
+    "src": "std-oral-syphilis-2021",
+    "loc": "Table 1, secondary",
+    "quote": "Secondary 91 (62.8) — — — 46 (52.3) 23 (50.0) 18 (39.1) 5 (10.9)"
+   },
+   {
+    "src": "std-oral-syphilis-2021",
+    "loc": "Results",
+    "quote": "patients with secondary syphilis were more likely to have mucous patches"
+   },
+   {
+    "src": "std-oral-syphilis-2021",
+    "loc": "Results",
+    "quote": "Of the 145 reported cases, the tongue was mostly affected (62, 42.8%) followed by lips (58, 40.0%)"
+   }
+  ],
+  "drop_quotes": [
+   "A solitary ulcer was mostly manifested as the lesion of primary syphilis (91.",
+   "multiple sites were in half of cases with secondary syphilis (49.",
+   "Among the cases with single site involved, 2 main clinical phenotypes appeared to be of particular relevance to oral manifestations: ulcerative lesions (58, 65.9%) and mucous patches (24, 27."
+  ]
+ },
+ {
+  "id": "ULV-21",
+  "verdict": "fix",
+  "problem": "The tongue is given as the site for oral TB as a whole, but both sources say primary oral TB predominantly involves the gingiva (or buccal mucosa), and Krawiecka cites a series where buccal lesions were commonest and the tongue last. The usual caseating granuloma is also missing, leaving only the noncaseating exception.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Oral tuberculosis is uncommon and usually secondary to pulmonary TB. Overall the tongue is the most commonly reported site, but primary oral TB mainly involves the gingiva or buccal mucosa. The secondary lesion is typically a single painful, irregular ulcer in a middle-aged or older adult that resists ordinary treatment; primary oral TB, mostly in children, gives a painless ulcer with regional lymphadenopathy. Clinically it is most likely to be taken for squamous cell carcinoma, so biopsy is needed: typically a caseating granuloma with Langhans giant cells (it may be noncaseating in AIDS), though one biopsy may miss early lesions.",
+   "conditions": "Two narrative reviews (Sharma 2019; Krawiecka 2015). Site is not uniform: one series cited by Krawiecka found the buccal mucosa or vestibule most often and the tongue least, so a stem keyed on the tongue should say secondary TB or 'most commonly reported'. Ulcers are usually but not always single. Acid-fast bacilli are sparse in oral lesions, so a negative smear doesn't rule it out (Sharma 2019: about 7.8% positive). TB biology and dental precautions: other units (infect, medcx)."
+  },
+  "add_cites": [
+   {
+    "src": "pdia-oral-tb-2015",
+    "loc": "Clinical",
+    "quote": "primary oral tuberculosis, which is less common, appears predominantly on the gingival or buccal mucosa"
+   },
+   {
+    "src": "pdia-oral-tb-2015",
+    "loc": "Clinical",
+    "quote": "These lesions were most frequently localized on the buccal mucosa/oral cavity vestibule, then in the gingivae, palate, labial mucosa and tongue"
+   },
+   {
+    "src": "pdia-oral-tb-2015",
+    "loc": "Clinical",
+    "quote": "This form of the disease usually appears in children, whereas the secondary form is most commonly observed in the middle-aged and elderly"
+   },
+   {
+    "src": "jfmpc-oral-tb-2019",
+    "loc": "Diagnosis",
+    "quote": "histopathology of the biopsy specimen shows a classical caseating granuloma with central necrosis"
+   },
+   {
+    "src": "jfmpc-oral-tb-2019",
+    "loc": "Diagnosis",
+    "quote": "in immunocompromised conditions such as acquired immunodeficiency syndrome, there may be a noncaseating granuloma"
+   }
+  ],
+  "drop_quotes": []
+ }
+]
