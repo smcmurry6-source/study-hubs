@@ -1,0 +1,208 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anes-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0111",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C alone offers a general safety precaution (slow injection at the lowest effective dose). A explicitly relies on a 'sole' dose limit and B and D both claim a switch avoids an interaction. The options strongly favor C even for someone who cannot identify nortriptyline as a tricyclic.",
+          "suggestion": "Move slow injection and minimum effective dosing into the stem. Ask how nortriptyline may affect the pressor responses to epinephrine and levonordefrin. Give four parallel response pairs crossing 'potentially enhanced' with 'unchanged' for each agent."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D alone offers the routine safety advice to inject slowly and use the lowest effective dose. A advertises a “sole dose limit,” and B and C propose switches. A student can select D on general injection technique without identifying the interaction with nortriptyline.",
+          "suggestion": "Move slow injection and minimum effective dosing into the stem as precautions common to all plans. Ask which adjustment specifically addresses nortriptyline. Contrast limiting lidocaine, replacing lidocaine with articaine, replacing epinephrine with levonordefrin, and limiting epinephrine."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The last sentence says the PSA block usually covers 'the palatal side.' Although the stem specifies pulpal anesthesia, that wording could imply anesthesia of the palatal soft tissue during crown preparation.",
+          "suggestion": "Specify that the PSA block usually covers the pulp of the palatal root. Keep the distinction from palatal gingival anesthesia explicit."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The last sentence calls the “palatal side” covered by a PSA block. That phrase could be read to include palatal soft tissue, although C and the stem concern pulpal anesthesia.",
+          "suggestion": "Say the PSA block usually anesthetizes the pulp in the palatal root. Keep the distinction from the mesiobuccal root explicit."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0105",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "R06 singles out resolution of the otitis media immediately before starting nitrous oxide. If students can see both items or revisit R05, this identifies D as the reason to defer use without knowing the AAPD guidance.",
+          "suggestion": "Open R06 with 'At a later visit, the dentist reassesses him and finds no remaining contraindications to nitrous oxide/oxygen.' Omit the name of the condition that resolved."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "R06 explicitly singles out resolution of the otitis media just before nitrous oxide is started. If students can see both stems or revisit R05, this identifies B as the barrier to treatment without requiring knowledge of the AAPD guidance.",
+          "suggestion": "Open R06 with “At a later visit, reassessment confirms he is a suitable candidate for nitrous oxide/oxygen.” Omit the name of the resolved condition."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "All four options begin 'Calm him' in response to 'what effect should the dentist expect?' They read as instructions to the dentist.",
+          "suggestion": "Ask 'According to the AAPD, what is the nitrous oxide/oxygen mixture expected to do?' so the verb phrases answer the question directly."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0136",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D explains the adjustment correctly but stops short of showing the weight-based calculation for this patient.",
+          "suggestion": "Show 50 kg × 4.4 mg/kg = 220 mg before adjustment, then explicitly lower the ceiling below 220 mg for concurrent midazolam. Preserve the statement that the guidance specifies no percentage."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation and option feedback repeatedly say that 'the AAPD gives' oxygen and discharges the patient, assigning care to the guideline author.",
+          "suggestion": "Use 'The AAPD recommends that the dentist administer 100% oxygen for at least 5 minutes and until the patient returns to baseline.' Use the dentist as the subject for discharge as well."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation and A–D repeatedly say the AAPD “gives” oxygen. The AAPD issues the recommendation and the clinician administers the gas.",
+          "suggestion": "Use “The AAPD recommends 100% oxygen for at least 5 minutes and until baseline status returns.” In the option feedback, refer directly to the gas and duration."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "From the vantage point of “the next afternoon,” “that evening” can momentarily sound like an event still to come.",
+          "suggestion": "Use “The afternoon after treatment, the left side of his tongue is still numb. All other numbness resolved the evening of treatment.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
