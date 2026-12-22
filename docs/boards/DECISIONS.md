@@ -139,3 +139,7 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
 - **Oral pathology grows to 86 questions.** The blueprint had no item on tobacco and alcohol as cancer risks or on the oral
   cancer screening exam, and the session proposed swapping out two smaller ones. Sam: "You can add those questions without
   removing any".
+
+## 2026-12-21
+
+- Sam requested Endodontics to 72, Anesthesia to 36 and Professionalism to 72 in one session with independent review and separate unit checkpoints.

@@ -1,0 +1,54 @@
+{
+  "kind": "unit",
+  "unit": "prof",
+  "itemsFile": "src/boards/units/prof/items.js",
+  "highRisk": [
+    "b-prof-0109"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 9,
+      "targets": null
+    },
+    {
+      "name": "P01",
+      "pass": 2,
+      "batch": "batch-P01.md",
+      "key": "key-P01.json",
+      "prompt": "prompt-P01.md",
+      "verdicts": "verdicts-P01.json",
+      "items": 5,
+      "targets": [
+        "b-prof-0109",
+        "b-prof-0174",
+        "b-prof-0111",
+        "b-prof-0112",
+        "b-prof-0113"
+      ]
+    },
+    {
+      "name": "P02",
+      "batch": "batch-P02.md",
+      "key": "key-P02.json",
+      "prompt": "prompt-P02.md",
+      "verdicts": "verdicts-P02.json",
+      "items": 4,
+      "targets": [
+        "b-prof-0101",
+        "b-prof-0102",
+        "b-prof-0103",
+        "b-prof-0173"
+      ],
+      "pass": 2
+    }
+  ],
+  "passes": 2,
+  "batchSize": 10,
+  "prepared": "2026-12-22"
+}

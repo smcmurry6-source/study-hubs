@@ -1,0 +1,63 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The rationale for A lists biting as a possible independent trigger and then broadly says tooth 19 is not tender. The box reports negative percussion and palpation only. Those findings and the film support C under EN-8.",
+        "suggestion": "Add that biting is painless or limit the explanation for A to the absence of reported bite pain and the negative percussion and palpation findings."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Selecting C tests the chemical classification of a dental material. FK6 describes the underlying pathology in the case, but this item asks only what type of cement MTA is.",
+        "suggestion": "Use the foundation knowledge category for chemistry and dental materials."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The rationale for C says waiting delays the coronal seal. A core or interim restoration can already provide a seal while the crown is pending. EN-114 specifically supports prompt definitive restoration.",
+        "suggestion": "Say that the post retains the core and that waiting for healing delays definitive cuspal coverage."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]

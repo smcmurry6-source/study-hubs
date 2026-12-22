@@ -1,0 +1,86 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation for B rules out tenderness more broadly than the examination documents. EN-9 includes pain on biting even when percussion and palpation are negative. D still best fits the reported findings.",
+        "suggestion": "Add that biting on tooth 19 is painless to the clinical findings."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The rationale for D assumes that waiting for a crown delays the coronal seal. A bonded core could already seal the access while the cusps remain unprotected.",
+        "suggestion": "Keep the point that a post retains a core and explain that waiting delays definitive cuspal coverage."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The rationale for A infers that tooth 8 can be kept. The intact crown and periodontal findings favor retention, but extraction also removes the source and EN-98 makes patient preference relevant.",
+        "suggestion": "State that tooth 8 is restorable and that she prefers to keep it. This makes the reason to prefer D over A explicit."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "A makes a claim about the prevalence of amoxicillin resistance. Neither EN-20 nor EN-94 reports susceptibility data. The observation that susceptible organisms can persist explains D but does not refute the claim that most organisms are resistant.",
+        "suggestion": "Replace A with a mechanism the records address, such as “Oral antibiotics require blood flow inside the pulp to reach the tissues around the root.” Explain that those tissues have their own vascular supply."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D says the drug cannot reach the canal, whereas the explanation says it cannot reliably reach canal bacteria. EN-20 specifically describes advanced liquefaction necrosis, which the case does not directly document.",
+        "suggestion": "Use the more precise wording in D, such as “Loss of pulpal blood flow limits antibiotic delivery to bacteria in the canal.”"
+      }
+    ]
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, B and C all depend on exposure to cartridge contents. The explicit absence of any injection leaves D as the sole preinjection possibility, even without interpreting the pallor, nausea and rapid recovery.",
+        "suggestion": "Consider replacing C with anxiety-induced hyperventilation and explaining why pallor, sweating and improvement on reclining favor vasovagal presyncope."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "high",
+        "detail": "D minimizes epinephrine as VC-5 advises, but the stem establishes only a preference for a vasoconstrictor. VC-3 advises avoiding concurrent use with a tricyclic when possible and close monitoring if unavoidable. Neither D nor the teaching text includes those precautions despite the risk of severe prolonged hypertension.",
+        "suggestion": "Establish that a vasoconstrictor is clinically necessary after considering alternatives and that blood pressure and pulse will be monitored closely. Retain the minimum effective dose and slow injection in D and explain when to avoid concurrent use."
+      },
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "A and D can describe the same injection. Staying within the weight-based lidocaine maximum includes giving the smallest effective dose. The rationale treats A as though it called for giving all 12 cartridges.",
+        "suggestion": "Make A explicitly use the weight-based lidocaine ceiling as the sole dosing constraint with no additional precaution for epinephrine. Describe the 12-cartridge figure as an illustration of why that ceiling alone is inadequate."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C matches the anatomic exception in LA-29. Asking where the bur will cause sensitivity implies precise localization to a crown surface beyond what the cited block coverage establishes.",
+        "suggestion": "Ask which aspect of tooth 14 is most likely to escape pulpal anesthesia from the PSA block alone."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue broadens B from a recent middle ear infection to any ear infection. LA-53 specifies the middle ear.",
+        "suggestion": "Keep “recent middle ear infection” in the cue and refer to his mild, controlled asthma."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "“At a later visit” leaves the status of the recent otitis media in R05 open when nitrous oxide is started. The pharmacologic answer D is unaffected.",
+        "suggestion": "State that his otitis media has resolved and he has been reassessed for nitrous oxide use."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "R06 and R08 frame this same restorative visit around nitrous oxide. R07 introduces an unnamed CNS depressant without saying whether it is the gas, an additional medication or a different sedation plan. Students could read D as specific advice for nitrous oxide alone, while LA-25 gives a general recommendation and no nitrous-specific adjustment.",
+        "suggestion": "Frame R07 as an alternative plan using a named CNS depressant such as midazolam instead of nitrous oxide. This also keeps R08’s nitrous recovery guidance separate from recovery after other sedatives."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

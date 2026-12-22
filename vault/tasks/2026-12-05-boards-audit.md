@@ -221,7 +221,10 @@ handover page.
    0/39/19; five items dropped in stage 4b, their ids retired. Step 6 covers the remaining work from this review.)
 6. [ ] The other 16 units, each end to end (T-21: facts, notes, blueprint, items, checks), and medcx, pharm and perio
    topped up to 84 with sibling items. T-22 supplied the image records and starter images for opath and rad.
-   (Part A done for endo, #631, and anes, #632, 2026-12-08: facts, notes and blueprint; endo's part B at work.)
+   - [x] U8 Endodontics Part B (2026-12-22). All 72 checked, 36 across eight cases.
+   - [x] U14 Anesthesia Part B (2026-12-22). All 36 checked, 13 across three cases.
+   - [x] U18 Professionalism Part B (2026-12-22). All 72 checked, 22 across five cases.
+     See the [handoff](../../docs/boards/NEXT.md) for the ten-question samples and annual source checks.
    - [x] U12 pediatric dentistry Part A on the Boards branch (2026-12-15). Ten sections and a 60-question plan.
    - [x] U12 Part B. All 60 questions checked, including 24 in six cases (2026-12-15).
    - [ ] U12. Recheck the shared sources online.
