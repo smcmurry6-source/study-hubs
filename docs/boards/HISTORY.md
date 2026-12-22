@@ -3,6 +3,19 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-22 · T-21 Part A, oral pathology and oral medicine.** U5 is upcoming (`preview`), the last unit of the
+nineteen to get its facts and notes. Twelve sections, Core about 4,270 words and Deep dive about 7,420, tables and headings
+counted (over the 3,500 and 7,000 guides: the unit is mostly comparison tables). 201 new facts (195 verified, 6
+partial, 24 high risk), 1,273 quotes, all exact. Fresh checkers read **every** record, not only the high-risk ones,
+because the first batches failed so often: [130 of 201 needed a fix](verify/opath-facts/fixes.md), among them four
+quotes about a different disease. Three fresh reviewers then read the notes against the corrected facts and found 47 small
+problems, none high ([1](verify/opath-notes-draft/review-r1.md), [2](verify/opath-notes-draft/review-r2.md),
+[3](verify/opath-notes-draft/review-r3.md)). 46 fixed; the 47th is four table names in salivary without the section's
+prefix, left as they are. Three look-alike tables that repeated other sections came out. The blueprint plans 84 items on 68
+concepts, 42 in ten cases, levels 8/54/22, ten negatives, eleven items with an image. Seven licensed images added
+(`img-opath-0005` to `0012`, without 0008, dropped as ambiguous with a papilloma). No items written.
+Usage limits stopped the helper agents twice; the checkpoints lost nothing.
+
 **2026-12-21 · T-21 Part B, Periodontics.** Added 0161–0186 to the existing 58.
 The 84 checked questions include 42 in 12 cases and 42 standalones. Levels 0/57/27,
 ten negatives. The shared case still has two additional medcx questions. Restored the
