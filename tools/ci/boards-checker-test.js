@@ -28,6 +28,16 @@ async function main() {
   assert.throws(() => parseVerdicts('not JSON', ['Q01']), /no JSON array/);
   assert.throws(() => parseVerdicts(JSON.stringify(canned), ['Q02']), /unexpected verdict id: Q01/);
 
+  // A fact marked stem_names_for "figures" asks for its source's name only when the item uses one of its figures.
+  const { usesFigureOf } = require(path.join(root, 'tools', 'boards', 'lint-core.cjs'));
+  const fact = { claim: 'Rates of 9-40% (2,150 patients, 1.09% a year) were reported in 2021 for HPV-16.' };
+  const says = stem => usesFigureOf({ stem, choices: ['One', 'Two'], why: [] }, fact);
+  assert.equal(says('Up to 40% changed.'), true);
+  assert.equal(says('Of 2,150 patients, some changed.'), true);
+  assert.equal(says('About 1.09% a year.'), true);
+  assert.equal(says('In 2021, HPV-16 was found beside tooth 30.'), false);
+  assert.equal(usesFigureOf({ stem: 'Which is likely?', choices: ['A'], why: ['Up to 9% changed.'] }, fact), true);
+
   // Planted defects: flagging the item is not catching the defect.
   const key = {
     S1: { item: 'a', seeded: true, type: 'wrong-key' },

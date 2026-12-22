@@ -1536,6 +1536,7 @@
    "stem_names": [
     "Lu 2021"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "lu-oral-candidosis-2021",
@@ -1832,6 +1833,7 @@
     "Fitzpatrick",
     "Mortazavi"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "mortazavi-white-lesions-2019",
@@ -2142,6 +2144,7 @@
    "stem_names": [
     "2 weeks"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "ijscr-traumatic-ulcer-2023",
@@ -2477,6 +2480,7 @@
    "stem_names": [
     "Huang 2020"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "bmcid-phgs-2020",
@@ -2777,6 +2781,7 @@
    "stem_names": [
     "Rashid 2019"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "ajcd-aibd-oral-2019",
@@ -3183,6 +3188,7 @@
    "stem_names": [
     "Zhou 2021"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "std-oral-syphilis-2021",
@@ -3804,6 +3810,7 @@
    "stem_names": [
     "Alawi 2013"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "alawi-pigmented-2013",
@@ -4089,6 +4096,7 @@
    "stem_names": [
     "Baesso 2023"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "medoral-grhl-996-2023",
@@ -4585,6 +4593,7 @@
    "stem_names": [
     "Tamiolakis 2019"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "medoral-gct-2015",
@@ -4735,6 +4744,7 @@
    "stem_names": [
     "Tamiolakis 2019"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "jced-neural-tumors-2019",
@@ -5348,6 +5358,7 @@
     "Pimenta-Barros",
     "AHNS"
    ],
+   "stem_names_for": "figures",
    "data": {
     "pooled_mt_percent": 6.64,
     "ci95": [
@@ -5413,6 +5424,7 @@
    "stem_names": [
     "Pimenta-Barros"
    ],
+   "stem_names_for": "figures",
    "data": {
     "RR_nonhomogeneous": 4.23,
     "RR_size": 2.08,
@@ -5594,6 +5606,7 @@
     "BDJ 2024 PVL review",
     "AHNS"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "bdj-pvl-2024",
@@ -5684,6 +5697,7 @@
     "Lorenzo-Pouso",
     "AHNS"
    ],
+   "stem_names_for": "figures",
    "data": {
     "review": {
      "studies": 10,
@@ -5796,6 +5810,7 @@
    "stem_names": [
     "BMC Oral Health 2023"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "bmcoh-osmf-2023",
@@ -6154,6 +6169,7 @@
    "stem_names": [
     "AHNS"
    ],
+   "stem_names_for": "figures",
    "data": {
     "recurrence_scalpel_percent": 29.5,
     "recurrence_laser_percent": 32.2,
@@ -6807,6 +6823,7 @@
     "CDC",
     "ADA"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "cdc-hpv-opc",
@@ -7201,6 +7218,7 @@
    "stem_names": [
     "ADA"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "ada-hn-cancer",
@@ -7248,6 +7266,7 @@
     "NIDCR",
     "ADA"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "nidcr-detecting-oc",
@@ -7619,6 +7638,7 @@
    "stem_names": [
     "WHO"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "tpd-who5-odonto-2023",
@@ -8089,6 +8109,7 @@
    "stem_names": [
     "WHO"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "tpd-who5-odonto-2023",
@@ -8457,6 +8478,7 @@
    "stem_names": [
     "WHO"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "tpd-who5-odonto-2023",
@@ -8560,6 +8582,7 @@
     "meta-analysis",
     "Front Oncol 2021"
    ],
+   "stem_names_for": "figures",
    "data": {
     "recurrence_conservative": 0.3,
     "ci_conservative": [
@@ -8619,6 +8642,7 @@
    "stem_names": [
     "WHO"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "tpd-who5-odonto-2023",
@@ -8826,6 +8850,7 @@
    "stem_names": [
     "Korean J Pathol"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "kjp-ceot-2014",
@@ -8943,6 +8968,7 @@
    "stem_names": [
     "WHO"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "rxd-8034399",
@@ -9311,6 +9337,7 @@
    "stem_names": [
     "WHO"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "tpd-who5-odonto-2023",
@@ -10252,6 +10279,7 @@
    "stem_names": [
     "CDC"
    ],
+   "stem_names_for": "figures",
    "data": {
     "incubation_days_mean": "16-18",
     "incubation_days_range": [
@@ -10318,6 +10346,7 @@
    "stem_names": [
     "NIDCR"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "nidcr-sjogren",
@@ -10457,6 +10486,7 @@
    "stem_names": [
     "Medicine 2016"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "med-sjogren-lymphoma-2016",
@@ -10499,6 +10529,7 @@
    "stem_names": [
     "NCI"
    ],
+   "stem_names_for": "figures",
    "data": {
     "pct_malignant": {
      "parotid": "20-25",
@@ -10545,6 +10576,7 @@
    "stem_names": [
     "NCI"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "nci-pdq-salivary-hp",
@@ -10626,6 +10658,7 @@
    "stem_names": [
     "J Otolaryngol Head Neck Surg 2019"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "johns-warthin-2019",
@@ -10681,6 +10714,7 @@
    "stem_names": [
     "NCI"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "nci-pdq-salivary-hp",
@@ -10747,6 +10781,7 @@
    "stem_names": [
     "NCI"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "nci-pdq-salivary-hp",
@@ -10813,6 +10848,7 @@
     "NCI",
     "WHO"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "nci-pdq-salivary-hp",
@@ -10875,6 +10911,7 @@
    "stem_names": [
     "NCI"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "nci-pdq-salivary-hp",
@@ -10912,6 +10949,7 @@
    "stem_names": [
     "NCI"
    ],
+   "stem_names_for": "figures",
    "cites": [
     {
      "src": "nci-pdq-salivary-hp",

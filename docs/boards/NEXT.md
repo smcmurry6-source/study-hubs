@@ -66,9 +66,9 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
-**For opath part B (86 items, 42 in 10 cases, `BUILD_SPEC.md` 3.1),** from T-21 part A (2026-12-22; blueprint
+**For opath part B (87 items, 42 in 10 cases, `BUILD_SPEC.md` 3.1),** from T-21 part A (2026-12-22; blueprint
 `src/boards/units/opath/blueprint.json`, its limits in `plan.notes`; [fact fixes](verify/opath-facts/fixes.md)):
-- Ids from `b-opath-0101`, cases `c-opath-0001` to `0010` (5/5, then 4 each); 44 standalones. Levels 8/56/22, ten negatives,
+- Ids from `b-opath-0101`, cases `c-opath-0001` to `0010` (5/5, then 4 each); 45 standalones. Levels 9/56/22, ten negatives,
   all standalones. Each concept's `focus` gives the key and safe distractors; each case's `outline` says what its box must not say.
 - **Write from the record's current `claim` and `conditions`, not a textbook.** 130 of 201 were corrected, often to remove
   what textbooks say. `partial`: DVC-6, OCA-6, FOB-9 and SGL-14 (cited, within their conditions), OPM-2 and OBR-7 (not cited).
@@ -79,8 +79,8 @@ prompt (it pushes its own branch).
 - **Images:** eleven, each used once. `0012` shows lichen planus, so ask how to find the cause, never which disease; `0010`
   and `0004` need the box to settle the diagnosis. None found for oral cancer, erythroplakia, amalgam tattoo or periapical
   cemento-osseous dysplasia; fibrous dysplasia, torus and intraoral herpes were not searched. `img-opath-0008` doesn't exist.
-- **Sam added two items** (2026-12-22, "without removing any"): oral-cancer-risk-factors and visual-tactile-exam. No item asks
-  about oral melanoma's sites (PGL-9, a high-yield line). Biopsy or referral is the key of five items; if that is too many, change the last one of c-opath-0009.
+- **Sam added three items** (2026-12-22): oral-cancer-risk-factors, visual-tactile-exam and oral-melanoma-sites. The last item
+  of c-opath-0009 no longer keys biopsy or referral (Sam, the same day), which leaves four that do.
 - **Fact gaps** (no record, so key nothing on them): how a cancerous node feels against a reactive one; removing an irritant and
   rechecking at 2 weeks; incisional margin and excision size cutoffs; formalin volume; aspirating a lucency; recall after
   cancer; verrucous carcinoma and smokeless tobacco; N categories and stages III to IVB; erosion against ulcer; Tzanck
@@ -283,7 +283,7 @@ The [history](HISTORY.md) links all rounds.
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). **Opath Part A done** (2026-12-22, #677: 201 facts, notes, blueprint of 86; part B next, its open list above). Gemini is handling the remaining oms and anat work. Medcx, pharm and perio are complete at 84 each. Endo, anes and prof are complete at 72, 36 and 72.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). **Opath Part A done** (2026-12-22, #677: 201 facts, notes, blueprint of 87; part B next, its open list above). Gemini is handling the remaining oms and anat work. Medcx, pharm and perio are complete at 84 each. Endo, anes and prof are complete at 72, 36 and 72.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.

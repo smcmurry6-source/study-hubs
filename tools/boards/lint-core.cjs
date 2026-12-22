@@ -76,7 +76,17 @@ function lintFacts(L, { sources, facts }) {
     }
     for (const s of f.see || []) if (!facts.has(s)) err(f.id, 'fact-see', `see ${s}: no such fact`);
     if (f.stem_names !== undefined && (!Array.isArray(f.stem_names) || !f.stem_names.length)) err(f.id, 'fact-schema', 'stem_names must be a non-empty array of names');
+    if (f.stem_names_for !== undefined && (f.stem_names_for !== 'figures' || !f.stem_names)) err(f.id, 'fact-schema', 'stem_names_for can only be "figures", beside stem_names');
   }
+}
+
+// The figures a fact's claim states (not years, nor digits inside a name such as HPV-16 or S-100).
+const figuresIn = t => new Set((String(t || '').match(/(?<![A-Za-z]-)(?<![A-Za-z\d.,])\d[\d,]*(?:\.\d+)?(?![A-Za-z\d])/g) || [])
+  .map(n => n.replace(/,/g, '')).filter(n => !/^(19|20)\d\d$/.test(n)));
+// Whether an item says one of its fact's figures anywhere a student reads it (the box is the patient's own numbers).
+function usesFigureOf(it, f) {
+  const said = figuresIn([it.stem, ...(it.choices || []), it.ex, ...(it.why || []), it.cue, it.hy].join(' \n '));
+  return [...figuresIn(f.claim)].some(n => said.has(n));
 }
 
 // ---------- item files ----------
@@ -184,7 +194,7 @@ function lintItems(L, { all, cases }, { facts, sources }, opts = {}) {
       if (f.status === 'proposal' || f.status === 'convention') warn(id, 'refs', `fact ${r} is a ${f.status}: make sure the key does not rest on it`);
       if (f.status === 'partial') warn(id, 'refs', `fact ${r} is partial: ${String(f.conditions || '').slice(0, 140)}`);
       if (!f.cites.some(c => c.quote)) warn(id, 'refs', `fact ${r} has no checked quote yet`);
-      if (f.stem_names && !f.stem_names.some(n => new RegExp('\\b' + n + '\\b', 'i').test(it.stem || ''))) err(id, 'stem-names', `fact ${r} needs the stem to name its source (${f.stem_names.join(' / ')}): other sources give different numbers`);
+      if (f.stem_names && (f.stem_names_for !== 'figures' || usesFigureOf(it, f)) && !f.stem_names.some(n => new RegExp('\\b' + n + '\\b', 'i').test(it.stem || ''))) err(id, 'stem-names', `fact ${r} needs the stem to name its source (${f.stem_names.join(' / ')}): other sources give different numbers`);
       if (f.risk === 'high' || (f.risk === 'medium' && risk === 'low')) risk = f.risk;
       for (const c of f.cites) { const s = sources[c.src]; if (s && s.date && +s.date.slice(0, 4) < new Date().getFullYear() - SOURCE_MAX_AGE_Y) warn(id, 'source-date', `${r} rests on ${c.src} dated ${s.date}`); }
     }
@@ -309,5 +319,5 @@ const formatFinding = f => `${f.sev === 'error' ? 'ERROR' : 'warn '} ${f.id.padE
 
 module.exports = {
   ROOT, FACTS_DIR, ENABLED_TYPES, OV_KNOWN, REQUIRED, UNITS, BRITISH,
-  createLinter, loadFacts, lintFacts, loadItemFiles, lintItems, checkBox, lintBoards, defaultHasSec, formatFinding, words,
+  createLinter, loadFacts, lintFacts, loadItemFiles, lintItems, checkBox, lintBoards, defaultHasSec, formatFinding, words, usesFigureOf,
 };
