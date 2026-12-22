@@ -1,0 +1,10 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"tags","severity":"low","detail":"The stem supplies the muscles and the investing fascia, so the item is mostly recall of masticator space contents after one localization step. Cognitive level 3 is high for that.","suggestion":"Tag cognitive level 2, or remove 'enclosed within the investing deep cervical fascia' from the stem so the student has to identify the space."}]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The why line for D adds that the suprahyoid nodes of Rouviere lie in the true retropharyngeal space. This does not bear on how far down infection tracks and makes the sentence hard to follow.","suggestion":"Cut the clause: 'The alar and visceral fasciae fuse between T1 and T6, which closes the true retropharyngeal space in front of the alar fascia, not the danger space behind it.'"},
+{"check":"citation","severity":"low","detail":"The why line for B says the prevertebral space runs from the skull base to the coccyx. That is correct, but it appears only in the conditions note of FSP-5; none of the printed quotes supports it.","suggestion":"Add a supporting quote on the prevertebral space's lower limit to FSP-5."}]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"The why line for D (ascending pharyngeal artery) lists minor lingual supply and uvulopalatopharyngoplasty bleeding but never says where the vessel runs, which is the reason it is wrong.","suggestion":"Say that it ascends deep along the pharyngeal wall toward the skull base, away from the submandibular gland and the lower mandibular border."}]}
+]

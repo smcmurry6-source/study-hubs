@@ -5,6 +5,11 @@ const ADDED = '2026-12-16';
 const R1x1 = {"on":"2026-12-17","by":"checker x1, stage 4 (verify/anat-r1; not high-risk)","round":1};
 const R1x2 = {"on":"2026-12-17","by":"checker x2, stage 4 (verify/anat-r1)","round":1};
 const R2 = {"on":"2026-12-17","by":"checker x2, stage 4b (verify/anat-r2)","round":2};
+const R3 = {"on":"2026-12-22","by":"claude checker x2, stage 4b (verify/anat-r3)","round":3};
+const R4 = {"on":"2026-12-22","by":"claude checker x2, stage 4b (verify/anat-r4)","round":4};
+const R5 = {"on":"2026-12-22","by":"claude checker x2, stage 4b (verify/anat-r5)","round":5};
+const R6 = {"on":"2026-12-22","by":"claude checker x2, stage 4b (verify/anat-r6)","round":6};
+const R7 = {"on":"2026-12-22","by":"claude checker x2, stage 4b (verify/anat-r7)","round":7};
 const BASE = {
   lec: 'anat', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -25,12 +30,13 @@ const items = [
     cue: "Submandibular sialolithiasis (80%-90%): long upward antigravity Wharton's duct + alkaline, viscous, mucinous, calcium/phosphate-rich saliva (~20% radiolucent).",
     refs: ["SAL-7","SAL-3"],
     cc: "CC3",
-    fk: "FK4",
+    fk: "FK6",
     cog: 2,
     diff: 2,
     concept: "sialolithiasis-submandibular",
     sec: "anat-salivary",
-    hy: "Most common major salivary obstruction: 80%-90% occur in Wharton's duct due to its upward course and alkaline mucinous calcium-rich saliva, with ~20% radiolucent on plain radiographs."
+    hy: "Most common major salivary obstruction: 80%-90% occur in Wharton's duct due to its upward course and alkaline mucinous calcium-rich saliva, with ~20% radiolucent on plain radiographs.",
+    checked: R4
   },
   { ...BASE,
     id: "b-anat-0102",
@@ -50,7 +56,8 @@ const items = [
     diff: 2,
     concept: "lingual-nerve-floor-course",
     sec: "anat-cn-v-vii",
-    hy: "Highest-risk surgical nerve in dentistry: hugs the mandibular third-molar lingual plate and crest, then loops lateral, inferior, and medial around Wharton's duct in the oral floor."
+    hy: "Highest-risk surgical nerve in dentistry: hugs the mandibular third-molar lingual plate and crest, then loops lateral, inferior, and medial around Wharton's duct in the oral floor.",
+    checked: R4
   },
   { ...BASE,
     id: "b-anat-0103",
@@ -70,7 +77,7 @@ const items = [
     diff: 3,
     concept: "chorda-tympani-hitchhike",
     sec: "anat-cn-v-vii",
-    checked: R2
+    checked: R3
   },
   { ...BASE,
     id: "b-anat-0104",
@@ -90,7 +97,8 @@ const items = [
     diff: 2,
     concept: "tongue-sensory-taste-map",
     sec: "anat-cn-ix-xii-taste",
-    hy: "Classic INBDE innervation grid: anterior two-thirds V3 touch vs CN VII taste, posterior third and circumvallate papillae both CN IX, epiglottis CN X, and filiform papillae lack taste buds."
+    hy: "Classic INBDE innervation grid: anterior two-thirds V3 touch vs CN VII taste, posterior third and circumvallate papillae both CN IX, epiglottis CN X, and filiform papillae lack taste buds.",
+    checked: R4
   },
   { ...BASE,
     id: "b-anat-0105",
@@ -110,7 +118,8 @@ const items = [
     diff: 2,
     concept: "mylohyoid-space-spread",
     sec: "anat-fascial-spaces",
-    hy: "Fundamental anatomical rule of odontogenic spread: mylohyoid and buccinator attachments direct cortical perforations into sublingual vs submandibular or vestibular vs buccal spaces and govern intraoral vs extraoral drainage."
+    hy: "Fundamental anatomical rule of odontogenic spread: mylohyoid and buccinator attachments direct cortical perforations into sublingual vs submandibular or vestibular vs buccal spaces and govern intraoral vs extraoral drainage.",
+    checked: R4
   },
   { ...BASE,
     id: "b-anat-0106",
@@ -120,35 +129,37 @@ const items = [
     choices: ["Internal carotid artery, internal jugular vein, and cranial nerves IX through XII","Facial nerve (CN VII), auriculotemporal nerve, and superficial temporal artery","Mandibular nerve (CN V3), inferior alveolar nerve, and maxillary artery","Hypoglossal nerve, lingual artery, and submental artery"],
     answer: 2,
     fixed: false,
-    ex: "Restricted opening (18 mm) combined with CT fluid around the medial pterygoid and masseter within a split of the investing deep cervical fascia localizes the infection to the masticator space. Alongside all four muscles of mastication and the posterior mandibular body and ramus, this suprahyoid compartment houses the mandibular nerve (CN V3, entering via the foramen ovale), the inferior alveolar nerve, and the maxillary artery. The poststyloid parapharyngeal neurovascular bundle (internal carotid artery, internal jugular vein, and cranial nerves IX through XII) is a major distractor because the parapharyngeal space borders the masticator space medially, but those structures sit behind the aponeurosis of Zuckerkandl and Testut outside the masticator fascia.",
-    why: ["The internal carotid artery, internal jugular vein, and cranial nerves IX through XII occupy the poststyloid compartment of the adjacent parapharyngeal space rather than the masticator space.","The facial nerve (CN VII), parasympathetic-carrying terminal branches of the auriculotemporal nerve, and the superficial temporal artery are associated with the adjacent parotid region posterolateral to the masticator space rather than lying inside the investing masticator fascia.","Correct. Enclosed by the investing layer of deep cervical fascia, the masticator space houses the four masticatory muscles, the posterior mandibular body and ramus, and three key neurovascular structures: CN V3, the inferior alveolar nerve, and the maxillary artery.","The hypoglossal nerve and lingual artery pass through Béclard's triangle posteriorly, after which the hypoglossal nerve runs superficial to the hyoglossus while the lingual artery passes deep to it, and the submental artery runs along the inferior mandibular border superficial to the mylohyoid—all lying in the submandibular and oral-floor region outside the masticator space."],
-    cue: "Investing cervical fascia splits around the ramus and four masticatory muscles to encase CN V3 (via foramen ovale), the inferior alveolar nerve, and the maxillary artery.",
+    ex: "Restricted opening (18 mm) combined with CT fluid around the medial pterygoid and masseter within a split of the investing deep cervical fascia localizes the infection to the masticator space. Alongside all four muscles of mastication and the posterior mandibular body and ramus, this suprahyoid compartment houses the mandibular nerve (CN V3, entering via the foramen ovale), the inferior alveolar nerve, and the maxillary artery. The poststyloid parapharyngeal neurovascular bundle (internal carotid artery, internal jugular vein, and cranial nerves IX through XII) is the closest trap because the parapharyngeal space borders the masticator space medially, but those structures sit behind the aponeurosis of Zuckerkandl and Testut outside the masticator fascia.",
+    why: ["The internal carotid artery, internal jugular vein, and cranial nerves IX through XII occupy the poststyloid compartment of the adjacent parapharyngeal space rather than the masticator space.","The auriculotemporal nerve arises from CN V3 inside the masticator space, but the facial nerve and the superficial temporal artery belong to the parotid region behind and lateral to it, so this group does not fit.","Correct. Enclosed by the investing layer of deep cervical fascia, the masticator space houses the four masticatory muscles, the posterior mandibular body and ramus, and three key neurovascular structures: CN V3, the inferior alveolar nerve, and the maxillary artery.","The hypoglossal nerve, lingual artery, and submental artery run through the submandibular region and the floor of the mouth, outside the masticator space."],
+    cue: "Masticator space: the investing cervical fascia splits around the ramus and four masticatory muscles to encase CN V3 (via foramen ovale), the inferior alveolar nerve, and the maxillary artery.",
     refs: ["MUS-7","FSP-2","FSP-3","SAL-1","CNV-8","VAS-1","VAS-5"],
     cc: "CC5",
     fk: "FK1",
     cog: 3,
     diff: 2,
     concept: "masticator-space-contents",
-    sec: "anat-mastication-tmj"
+    sec: "anat-mastication-tmj",
+    checked: R6
   },
   { ...BASE,
     id: "b-anat-0107",
     case: "c-anat-0002",
     phase: "dx",
-    stem: "If this infection spreads medially through the parapharyngeal and retropharyngeal spaces and then breaches the alar fascia, how far can it descend in the space just in front of the prevertebral fascia, and with what main risk?",
-    choices: ["To the greater cornu of the hyoid bone, with compression of the poststyloid nerves and vessels","To the fascial fusion between T1 and T6, with suppuration of the lateral nodes of Rouvière","To the coccyx, with infection tracking along the full length of the vertebral column","To the diaphragm, with descending necrotizing mediastinitis"],
+    stem: "If this infection spreads medially through the parapharyngeal and retropharyngeal spaces and then breaches the alar fascia, how far down can it track within the space it enters?",
+    choices: ["The greater cornu of the hyoid bone","The upper thoracic vertebrae, T1 to T6","The coccyx","The diaphragm"],
     answer: 3,
     fixed: false,
     ex: "Spread medially past the medial pterygoid enters the parapharyngeal space and can reach the retropharyngeal region; once exudate crosses the alar fascia into the potential space immediately anterior to the prevertebral fascia, it enters the danger space. Because the danger space forms a continuous plane extending from the cranial base down through the posterior mediastinum to the diaphragm, mandibular molar infections can descend rapidly into the chest and risk descending necrotizing mediastinitis (carrying a 25–40% mortality rate). Termination at fascial fusion between T1 and T6 is the most tempting wrong choice because that barrier closes only the true retropharyngeal space anterior to the alar fascia, leaving the danger space behind it open to the thorax.",
-    why: ["The greater cornu of the hyoid bone forms the inferior limit of the inverted-pyramid parapharyngeal space, which lies lateral and anterior to the retropharyngeal and alar-fascia planes.","Fusion of the alar and visceral fasciae between T1 and T6 (commonly near T4) terminates the true retropharyngeal space anterior to the alar fascia, where suprahyoid nodes of Rouvière reside, rather than the deeper conduit behind the alar fascia.","The prevertebral space extending from the skull base to the coccyx lies posterior to the prevertebral fascia, whereas the described conduit sits immediately anterior to the prevertebral fascia.","Correct. Breaching the alar fascia enters the danger space (anterior to the prevertebral fascia), which continues through the posterior mediastinum to the diaphragm and risks descending necrotizing mediastinitis."],
+    why: ["The greater cornu of the hyoid bone forms the inferior limit of the inverted-pyramid parapharyngeal space, which lies lateral and anterior to the retropharyngeal and alar-fascia planes.","Fusion of the alar and visceral fasciae between T1 and T6 (commonly near T4) terminates the true retropharyngeal space anterior to the alar fascia, where suprahyoid nodes of Rouvière reside, rather than the danger space behind the alar fascia.","The prevertebral space extending from the skull base to the coccyx lies posterior to the prevertebral fascia, whereas the danger space sits immediately anterior to the prevertebral fascia.","Correct. Breaching the alar fascia enters the danger space (anterior to the prevertebral fascia), which continues through the posterior mediastinum to the diaphragm and risks descending necrotizing mediastinitis."],
     cue: "True retropharyngeal ends at T1–T6 (alar fusion); breaching the alar fascia enters the danger space—running unbroken through the posterior mediastinum to the diaphragm.",
     refs: ["FSP-3","FSP-4","FSP-5","ODI-13"],
     cc: "CC19",
-    fk: "FK4",
-    cog: 3,
+    fk: "FK6",
+    cog: 2,
     diff: 3,
     concept: "parapharyngeal-danger-spread",
-    sec: "anat-fascial-spaces"
+    sec: "anat-fascial-spaces",
+    checked: R7
   },
   { ...BASE,
     id: "b-anat-0108",
@@ -431,7 +442,7 @@ const items = [
     cue: "V3 buccal nerve = sensory cheek; CN VII buccal branch = motor buccinator.",
     refs: ["CNV-6","CNV-7","CNV-8","FAC-3"],
     cc: "CC3",
-    fk: "FK4",
+    fk: "FK1",
     cog: 2,
     diff: 2,
     concept: "v3-motor-and-branching",
@@ -471,11 +482,12 @@ const items = [
     cue: "Forehead spared + same-side hand weakness = contralateral central upper motor neuron lesion (activate EMS immediately).",
     refs: ["FAC-1","FAC-2","FAC-3","FAC-5","FAC-6"],
     cc: "CC3",
-    fk: "FK4",
+    fk: "FK6",
     cog: 3,
     diff: 3,
     concept: "umn-vs-lmn-facial-palsy",
-    sec: "anat-cn-v-vii"
+    sec: "anat-cn-v-vii",
+    checked: R3
   },
   { ...BASE,
     id: "b-anat-0124",
@@ -490,7 +502,7 @@ const items = [
     cue: "TN = brief light-touch electric shocks with normal sensation (arterial compression at root entry); PTN = continuous burning + sensory loss.",
     refs: ["CNV-13","CNV-14","CNV-15","CNX-5"],
     cc: "CC3",
-    fk: "FK4",
+    fk: "FK6",
     cog: 2,
     diff: 2,
     concept: "trigeminal-anastomoses-tn-reflex",
@@ -552,7 +564,7 @@ const items = [
     cue: "CN XII LMN 'licks the lesion'—weak ipsilateral genioglossus lets the intact side push the tongue toward the damaged side.",
     refs: ["CNX-4","CNX-7","CNX-8"],
     cc: "CC3",
-    fk: "FK4",
+    fk: "FK6",
     cog: 2,
     diff: 2,
     concept: "hypoglossal-lmn-lesion",
@@ -572,7 +584,7 @@ const items = [
     cue: "Vernet = IX–XI (jugular foramen); Collet-Sicard = IX–XII (no Horner's); Villaret = IX–XII + Horner's (retroparotid space).",
     refs: ["CNX-1","CNX-4","CNX-5","CNX-6","CNX-8"],
     cc: "CC3",
-    fk: "FK4",
+    fk: "FK6",
     cog: 3,
     diff: 3,
     concept: "jugular-foramen-syndromes",
@@ -592,7 +604,7 @@ const items = [
     cue: "DDWR = stretched collateral/retrodiscal ties + thinned posterior band -> anterior displacement that reduces on opening (clicks, full ROM); DDWoR = click gone + locked upper translation.",
     refs: ["JNT-6","TMJ-2","TMJ-4","TMJ-6"],
     cc: "CC5",
-    fk: "FK4",
+    fk: "FK6",
     cog: 2,
     diff: 2,
     concept: "tmj-disc-displacement",
@@ -659,7 +671,8 @@ const items = [
     diff: 2,
     concept: "facial-lingual-artery-landmarks",
     sec: "anat-vessels-lymph",
-    hy: "Key surgical vascular hazards of the lower jaw and tongue: unilateral lingual artery supply with airway-threatening lingual hematoma, and facial artery traversal through the submandibular gland capsule."
+    hy: "Key surgical vascular hazards of the lower jaw and tongue: unilateral lingual artery supply with airway-threatening lingual hematoma, and facial artery traversal through the submandibular gland capsule.",
+    checked: R3
   },
   { ...BASE,
     id: "b-anat-0133",
@@ -694,7 +707,7 @@ const items = [
     cue: "Cavernous sinus = valveless ophthalmic + pterygoid plexus veins; lateral wall holds III, IV, V1, V2 (VI central), while V3 bypasses via foramen ovale.",
     refs: ["ODI-14","CNV-2"],
     cc: "CC5",
-    fk: "FK4",
+    fk: "FK6",
     cog: 3,
     diff: 3,
     concept: "cavernous-sinus-venous-spread",
@@ -714,11 +727,12 @@ const items = [
     cue: "Arteries stay unilateral, lymph crosses! Tip -> submental; outer 1/3 -> ipsilateral submandibular nodes and jugulodigastric nodes; >5 mm inward or base -> bilateral; invasion depth = top predictor.",
     refs: ["LYM-4","LYM-5","LYM-6"],
     cc: "CC5",
-    fk: "FK4",
+    fk: "FK6",
     cog: 2,
     diff: 2,
     concept: "tongue-lymphatic-drainage",
-    sec: "anat-vessels-lymph"
+    sec: "anat-vessels-lymph",
+    checked: R3
   },
   { ...BASE, added: "2026-12-22",
     id: "b-anat-0161",
@@ -738,7 +752,8 @@ const items = [
     diff: 2,
     concept: "mylohyoid-space-spread",
     sec: "anat-fascial-spaces",
-    hy: "Fundamental anatomical rule of odontogenic spread: mylohyoid and buccinator attachments direct cortical perforations into sublingual vs submandibular or vestibular vs buccal spaces and govern intraoral vs extraoral drainage."
+    hy: "Fundamental anatomical rule of odontogenic spread: mylohyoid and buccinator attachments direct cortical perforations into sublingual vs submandibular or vestibular vs buccal spaces and govern intraoral vs extraoral drainage.",
+    checked: R4
   },
   { ...BASE,
     id: "b-anat-0137",
@@ -753,7 +768,7 @@ const items = [
     cue: "Ludwig's angina = 5 spaces (submental + bilateral submandibular + bilateral sublingual) -> tongue pushed UP and BACK -> airway emergency first.",
     refs: ["ODI-9","FSP-6","FSP-7"],
     cc: "CC19",
-    fk: "FK4",
+    fk: "FK6",
     cog: 3,
     diff: 3,
     concept: "ludwig-angina-bilateral-spaces",
@@ -799,7 +814,8 @@ const items = [
     diff: 2,
     concept: "sialolithiasis-submandibular",
     sec: "anat-salivary",
-    hy: "Most common major salivary obstruction: 80%-90% occur in Wharton's duct due to its upward course and alkaline mucinous calcium-rich saliva, with ~20% radiolucent on plain radiographs."
+    hy: "Most common major salivary obstruction: 80%-90% occur in Wharton's duct due to its upward course and alkaline mucinous calcium-rich saliva, with ~20% radiolucent on plain radiographs.",
+    checked: R3
   },
   { ...BASE,
     id: "b-anat-0140",
@@ -920,7 +936,8 @@ const items = [
     cog: 3,
     diff: 3,
     concept: "pharyngeal-pouches-and-syndromes",
-    sec: "anat-embryo-clefts"
+    sec: "anat-embryo-clefts",
+    checked: R4
   },
   { ...BASE,
     id: "b-anat-0146",
@@ -960,7 +977,8 @@ const items = [
     diff: 3,
     concept: "pulpal-nerve-fibers",
     sec: "anat-tooth-dev-hist",
-    hy: "Explains clinical dental pain and pulp testing: superficial A-delta fibers mediate brief sharp outward-flow hydrodynamic pain, whereas deeper C fibers survive hypoxia longer and cause dull lingering pain."
+    hy: "Explains clinical dental pain and pulp testing: superficial A-delta fibers mediate brief sharp outward-flow hydrodynamic pain, whereas deeper C fibers survive hypoxia longer and cause dull lingering pain.",
+    checked: R5
   },
   { ...BASE,
     id: "b-anat-0148",
@@ -1081,7 +1099,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "junctional-epithelium-attachment",
-    sec: "anat-perio-mucosa"
+    sec: "anat-perio-mucosa",
+    checked: R4
   },
   { ...BASE,
     id: "b-anat-0154",
@@ -1182,7 +1201,8 @@ const items = [
     cog: 2,
     diff: 1,
     concept: "eruption-anomalies-natal-ectopic",
-    sec: "anat-eruption-morph"
+    sec: "anat-eruption-morph",
+    checked: R3
   },
   { ...BASE,
     id: "b-anat-0159",
@@ -1202,7 +1222,8 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "premolar-canal-morphology",
-    sec: "anat-eruption-morph"
+    sec: "anat-eruption-morph",
+    checked: R3
   },
   { ...BASE,
     id: "b-anat-0160",
@@ -1229,10 +1250,10 @@ const items = [
 const cases = [
   { id: "c-anat-0001", units: ["anat"],
     box: {"patient":"Male, 46 years old","cc":"\"The area under my right jaw swells up and aches every time I eat.\" (4 months)","hx":["Mild intermittent asthma","Albuterol inhaler as needed, last used 3 months ago","No prior head or neck surgery","Routine dental cleanings every 6 months; occlusal composite on tooth 30 placed 5 years ago","No known drug allergies","Accountant; never smoked; drinks 1 to 2 cups of coffee daily"],"findings":["BP 124/78 mmHg, pulse 72/min, temperature 36.7 °C","Firm, mildly tender fullness below the right posterior mandibular border that is readily localized on bimanual palpation","Diminished clear salivary flow from the right sublingual caruncle; firm nodule palpated anteriorly along the right floor of the mouth","Symmetric facial expression and midline tongue protrusion; intact dentition without percussion tenderness","Panoramic radiograph: no periapical radiolucency and no distinct radiopaque mass along the mandibular body"]},
-    stim: [], items: ["b-anat-0101","b-anat-0102","b-anat-0103","b-anat-0104"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-anat-0101","b-anat-0102","b-anat-0103","b-anat-0104"], beats: {}, added: ADDED, checked: R3 },
   { id: "c-anat-0002", units: ["anat"],
     box: {"patient":"Male, 52 years old","cc":"\"My lower left back tooth hurt all week, and now my jaw feels tight and the left side of my neck is swollen.\" (5 days)","hx":["Type 2 diabetes mellitus; hypertension","Metformin 1,000 mg twice daily; lisinopril 10 mg daily","No recent hospital admissions","Last dental visit 6 years ago; multiple unrestored carious lesions","No known drug allergies","Delivery driver; smokes 10 cigarettes daily for 25 years"],"findings":["Temperature 38.4 °C, BP 146/88 mmHg, pulse 102/min, respirations 18/min, oxygen saturation 98% on room air","Speaking in full sentences without stridor or drooling","Maximal interincisal opening 18 mm; tenderness over the left lateral ramus","Firm, warm, tender swelling below the left inferior mandibular border extending toward the midline; mild elevation of the left floor of the mouth","Tooth 18: gross occlusal-lingual caries with severe tenderness to percussion"]},
-    stim: [], items: ["b-anat-0105","b-anat-0106","b-anat-0107","b-anat-0108"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-anat-0105","b-anat-0106","b-anat-0107","b-anat-0108"], beats: {}, added: ADDED, checked: R7 },
   { id: "c-anat-0003", units: ["anat"],
     box: {"patient":"Female, 39 years old","cc":"\"My upper right back area has been throbbing at night for three days, and now a specific tooth hurts whenever I bite down.\" (3 days; brief sharp cold sensitivity for 2 months)","hx":["Hypothyroidism","Levothyroxine (Synthroid®) 50 mcg daily","Annual primary care visits; thyroid levels stable 4 months ago","Last dental exam 3 years ago; class I amalgam on tooth 14","No known drug allergies","High school teacher; does not smoke; drinks tea daily"],"findings":["BP 118/74 mmHg, pulse 68/min, temperature 36.6 °C","Tooth 3: deep mesio-occlusal caries; cold test triggers an immediate brief sharp jolt followed by a dull ache lasting 45 seconds","Tooth 3: distinctly tender to vertical percussion and biting; pinpoints tooth 3 immediately; no mobility or sinus tract","Teeth 2, 4, and 5: normal brief cold response, non-tender to percussion; tooth 4 has deep disto-occlusal caries","Periapical radiograph: caries on tooth 3 approaching the pulp chamber with widened apical PDL space around the roots of tooth 3"]},
     stim: [], items: ["b-anat-0109","b-anat-0110","b-anat-0111","b-anat-0112"], beats: {}, added: ADDED, checked: R2 },
