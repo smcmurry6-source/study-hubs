@@ -1,0 +1,110 @@
+[
+ {
+  "id": "OPM-5",
+  "verdict": "fix",
+  "problem": "Pimenta-Barros figures are right (55 studies, 41,231, 6.64%, p = 0.75 across periods). The AHNS part misattributes the range: 9.5% is one cited meta-analysis; '9.5%-9.8% lifetime' is a separate AHNS statement resting on several reviews (its refs 5, 24, 26), and that range has no quote.",
+  "fix": "Claim: '...; the AHNS 2025 review cites one meta-analysis with an overall rate of 9.5% and gives 9.5%-9.8% as the pooled lifetime rate across reviews when all subtypes are grouped. ...' Add cite hn-ahns-leuk-2025, Introduction: \"An overall pooled incidence of 9.5%–9.8% lifetime MT rate is noted when all subtypes of OL are grouped together\"."
+ },
+ {
+  "id": "OPM-6",
+  "verdict": "fix",
+  "problem": "One number is tied to the wrong comparison: RR 2.08 is the pooled larger-vs-smaller estimate over 6 studies, not the value 'at either a 200 or 400 mm2 cut-off'. The table gives RR 2.17 at 200 mm2 and 1.96 at 400 mm2; the source only says the effect was significant whichever cut-off was used. Everything else matches the text and table (non-homogeneous is versus homogeneous, 5.02%).",
+  "fix": "Claim: 'non-homogeneous type (RR 4.23 versus homogeneous; 21.88% of non-homogeneous lesions transformed), larger size (pooled RR 2.08, significant whether the cut-off was 200 or 400 mm2), ...'. Conditions, add: 'Lips (95% CI 0.12-16.49) and floor of mouth (2.81-8.34) overlap: don't key their order.'"
+ },
+ {
+  "id": "OPM-7",
+  "verdict": "fix",
+  "problem": "Direction and number are CORRECT: the numerator is tobacco users, the reference is non-users. Discussion: 'OL in tobacco users ... had a significantly higher probability of developing cancer (p < 0.001) compared to OL in non-users (RR = 1.64, 95% CI = 1.25-2.15)'; the table row is 'Tobacco: Positive versus negative', 12 studies, 10,410 patients; the abstract and conclusion agree. The authors do say this differs from the 'commonly cited legend' about idiopathic leukoplakia. Defects: none of the record's quotes carries RR 1.64 or the direction (the 'This is relevant' quote starts one sentence too late), and stem_names is missing although the teaching conflicts between sources.",
+  "fix": "Keep the claim's direction. Add cite odi-leuk-mt-2025, Discussion: \"had a significantly higher probability of developing cancer ( p  < 0.001) compared to OL in non‐users (RR = 1.64, 95% CI = 1.25–2.15)\". Add stem_names [\"Pimenta-Barros\"] and data {RR_tobacco_users_vs_nonusers: 1.64, ci95: [1.25, 2.15]}. In the claim say 'the 2025 meta-analysis (Pimenta-Barros)' and 'first step of definitive management'."
+ },
+ {
+  "id": "OPM-9",
+  "verdict": "pass",
+  "problem": "All figures match and belong to the right reviews. Optional: the ordinary-leukoplakia contrast (lateral tongue) and the 7.9% for all OPMDs are in the sentences right after the quotes, so extending the quotes would make them explicit.",
+  "fix": ""
+ },
+ {
+  "id": "OPM-11",
+  "verdict": "fix",
+  "problem": "Numbers are assigned to the wrong populations. 10 studies/441 patients is the whole review, but 19.9% pools only 3 studies (237 patients; 95% CI -1.6 to 41.4); 12.7% is the mean of the 5 studies that reported follow-up; 42.8% is 107 of the 250 lesions with an initial histologic diagnosis. 'Every lesion that became malignant had shown dysplasia' comes from the one study reporting it (Feng et al., 17 patients). The review also says its findings 'question whether OE is the OPMD with the highest risk', which the record omits. data pairs the rates with studies 10/patients 441.",
+  "fix": "Claim: 'Erythroplakia is classically considered the OPMD with the highest malignant potential. In the 2022 review by Lorenzo-Pouso et al. (10 studies, 441 patients), 42.8% of the erythroplakias with an initial biopsy result (107 of 250) were already squamous cell carcinoma; the pooled malignant development rate was 19.9% (3 studies, 237 patients; very wide confidence interval), and the mean was 12.7% in the 5 studies with stated follow-up (mean 6.66 years). The buccal mucosa was the most frequent location but the floor of the mouth the most common site of malignant development; where the initial histology of transformed cases was reported (one study, 17 patients) all had shown dysplasia. [AHNS and biopsy sentences unchanged]'. Conditions, add: 'The authors question whether erythroplakia really ranks highest once lesions already cancer at first biopsy are set aside: key classic teaching, not a ranking. 19.9% has 95% CI -1.6 to 41.4.' Put the per-figure denominators in data."
+ },
+ {
+  "id": "OPM-19",
+  "verdict": "fix",
+  "problem": "'Strongest single predictor' is not supported and is contradicted by the record's own source: in Pimenta-Barros, non-homogeneous type has a larger RR (4.23) than dysplasia (2.75). The hedge in conditions doesn't rescue a claim items may key on. The conditions' WHO-OPMD consensus statement has no cite. The figures themselves are right (10.5% is as reported by AHNS; Mehanna 10.3%/24.1%).",
+  "fix": "Claim, first sentence: 'Epithelial dysplasia on biopsy is a major predictor of malignant transformation of an OPMD, and risk rises with its grade.' Rest unchanged, with 'as reported in the AHNS 2025 review' after the 2015 and Mehanna figures. Conditions: 'Don't key dysplasia as the single strongest predictor: in Pimenta-Barros non-homogeneous type had a higher RR (4.23, OPM-6). Figures are from the studies named: name them in a stem.' Drop the WHO consensus sentence or cite it. Optional cite for grade, odi-leuk-mt-2025 Results: \"with a malignant transformation proportion that progressively increases with the grade of epithelial dysplasia\"."
+ },
+ {
+  "id": "OCA-13",
+  "verdict": "pass",
+  "problem": "Ages, the 27-45 caveat and the ADA/NIDCR parts all match. Optional: quote the next ADA resolution ('urges dentists ... to support the use and administration of the HPV vaccine'), which carries that part of the claim.",
+  "fix": ""
+ },
+ {
+  "id": "OCA-17",
+  "verdict": "pass",
+  "problem": "Matches. Optional: add the adjacent ADA bullet that carries the 'only when' part (\"is not possible, advisable, or indicated, clinicians should offer a cytology adjunct to adult patients\").",
+  "fix": ""
+ },
+ {
+  "id": "OBR-1",
+  "verdict": "fix",
+  "problem": "The last sentence ('In practice: remove a suspected cause ..., review at about 2 weeks, and biopsy or refer if it persists') is in no quote or source; conditions admit it is a gloss, but a verified claim is what items key on, and BX-11 also says that teaching was not found in a linkable source. The rest matches NIDCR and the ADA.",
+  "fix": "Delete the 'In practice' sentence from the claim. Conditions: 'Removing a suspected cause (sharp tooth, denture) first is common teaching that neither NIDCR nor the ADA page states: don't key it from this record.'"
+ },
+ {
+  "id": "OBR-2",
+  "verdict": "pass",
+  "problem": "Matches the AHNS summary of the ADA guideline; erythroplakia as an OPMD biopsied at recognition follows from it. Optional: stem_names [\"ADA\"].",
+  "fix": ""
+ },
+ {
+  "id": "OCY-18",
+  "verdict": "fix",
+  "problem": "Wrong country. The series is from Israel (Soroka University Medical Center / Ben-Gurion University, Beer-Sheva; Manor et al.), not Jordan. All percentages match.",
+  "fix": "Claim: '... in one surgical series (322 patients, Israel, Int J Med Sci 2012) ...'; children: '(n=95, 1 month to 16 years)'. Also correct OCY-2's conditions, which say 'a Jordanian surgical series', and check notes or items that copied it."
+ },
+ {
+  "id": "OTU-3",
+  "verdict": "fix",
+  "problem": "Misreads the histologic comparison. The source found multicystic tumors recurred more than BOTH solid and unicystic ones, so 'multicystic (conventional)' is wrong: conventional covers solid/multicystic, and solid was in the lower group. The supporting quote is cut off before 'than solid and unicystic'. Also, the 'aggressive' group was not resection alone (it included enucleation plus peripheral ostectomy). The 30%/12% figures and CIs match.",
+  "fix": "Claim: '... versus 12% after aggressive treatment (mainly resection); tumors reported as multicystic recurred more than solid or unicystic ones. ...' Conditions, add: 'The included studies used older WHO classes; don't equate multicystic with today's conventional type.' Complete the quote: \"multicystic ameloblastoma presented a much higher recurrence rate than solid and unicystic ameloblastomas\"."
+ },
+ {
+  "id": "FOB-12",
+  "verdict": "fix",
+  "problem": "(1) Prognosis is stated without its caveat: the cited paper's next sentences say it rests on case reports and small series, and larger cohorts suggested a prognosis equivalent to long-bone osteosarcoma (a view it calls not widely accepted). (2) The conditions are wrong: a source already in sources.json (ijri-peds-jaw-2021) does state the periodontal ligament sign: 'symmetrical widening of the periodontal membrane may be the earliest radiographic finding of osteosarcoma'. (3) 'Lytic, sclerotic or mixed' and 'sunburst may occur' are true in ijri-radiolucent-jaw-2021 but not quoted.",
+  "fix": "Claim: '... and is generally reported to have fewer metastases and a better prognosis ...'; may add 'symmetric widening of the periodontal ligament space may be the earliest radiographic sign'. Conditions: replace the PDL sentence with 'Better prognosis rests on case reports and small series; some larger cohorts found it equivalent.' Add cites: ijri-peds-jaw-2021 \"symmetrical widening of the periodontal membrane may be the earliest radiographic finding of osteosarcoma\"; ijri-radiolucent-jaw-2021, Sarcomas \"On imaging, it may appear as a lytic, sclerotic, or mixed lesion.\" and \"The sclerotic and mixed forms may have the characteristic “sunburst” periosteal reaction with cortical destruction\". Status can then be verified."
+ },
+ {
+  "id": "FOB-15",
+  "verdict": "fix",
+  "problem": "Quote gap only; the claim is right. 'Most are ill-defined lytic' and 'prostate can be sclerotic' are not in the quotes, and the sclerotic quote names no primary (breast appears only in that paper's Figure 9 caption).",
+  "fix": "Add cite ijri-radiolucent-jaw-2021, Metastases: \"On imaging, ill-defined lytic lesions are usually seen with no accompanying periosteal reaction. Sclerotic metastases may be seen with prostate carcinoma.\" and rxd-8034399, Figure 9: \"metastases of prostate cancer (a) and breast cancer (b)\"."
+ },
+ {
+  "id": "FOB-16",
+  "verdict": "pass",
+  "problem": "Matches; 'purely sensory' and the list of other causes are in the sentences next to the quotes.",
+  "fix": ""
+ },
+ {
+  "id": "SGL-5",
+  "verdict": "pass",
+  "problem": "Weights, cut-offs, threshold and exclusions match Table 3. Worth one line in conditions: the abstract prints the focus score as '1 foci/mm2', an error against the paper's own table notes (per 4 mm2); the claim correctly uses 4 mm2.",
+  "fix": ""
+ },
+ {
+  "id": "SGL-6",
+  "verdict": "fix",
+  "problem": "Quote gap only; the claim is right. The gland-enlargement sentence has no quote, and conditions justify it from an abbreviation list, although the paper states it outright (abstract: an independent predictor; Introduction: persistent enlargement as an adverse predictor in earlier studies).",
+  "fix": "Add cite med-sjogren-lymphoma-2016, Introduction: \"clinical features at disease presentation, such as persistent salivary gland enlargement (SGE)\" (the sentence ends 'identified as adverse predictors'). Conditions: 'Persistent gland enlargement is a reported predictor of lymphoma; that it warrants follow-up is our wording.'"
+ },
+ {
+  "id": "SGL-7",
+  "verdict": "pass",
+  "problem": "All percentages match NCI. 'The smaller the gland, the likelier malignant' is our summary of those figures, not NCI's wording, and the 'other series' ranges in conditions have no cite: don't key them.",
+  "fix": ""
+ }
+]

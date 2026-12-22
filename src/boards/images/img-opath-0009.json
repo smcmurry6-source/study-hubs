@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0009",
+  "file": "img-opath-0009.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph (cropped)",
+  "alt": "Panoramic view of a child's mixed dentition, mostly the tooth-bearing parts of both jaws. In the lower jaw on the right side of the image, an unerupted premolar sits deep in the bone with a large, round, well-defined dark area around its crown, attached at the neck of the tooth; the roots of the neighboring primary molar and first molar border it.",
+  "shows": "Dentigerous cyst (of inflammatory origin) enveloping the unerupted left mandibular second premolar, in a child (article's own caption: \"Panoramic radiograph showing a unilocular radiolucency enveloping the unerupted left mandibular second premolar\").",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4993826/",
+  "figure": "Fig. 3: \"Panoramic radiograph showing a unilocular radiolucency enveloping the unerupted left mandibular second premolar.\"",
+  "title": "Dentigerous Cyst of Inflammatory Origin",
+  "author": "Shetty RM, Dixit U",
+  "date": "2010",
+  "license": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "changes": "No crop needed (the source figure is already a cropped panoramic view); no text, labels or arrows present; not resized (600 x 400 px); kept grayscale; converted to WebP.",
+  "credit": "Shetty RM et al., CC BY 3.0",
+  "sha256": "ee04ec895d2ce915445c69f50325b12062a8193d69b372bceb3c84f0fda498c6",
+  "width": 600,
+  "height": 400
+}

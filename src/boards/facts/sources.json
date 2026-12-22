@@ -7754,5 +7754,890 @@
     "kind": "xml",
     "date": "2026",
     "citation": "Can F, Kalabalık F, Haylaz E, Duman SB. Diagnostics. 2026."
+  },
+  "odi-opmd-2021": {
+    "title": "Oral potentially malignant disorders: A consensus report from an international seminar on nomenclature and classification, convened by the WHO Collaborating Centre for Oral Cancer (abstract)",
+    "org": "Oral Dis (WHO Collaborating Centre for Oral Cancer), via PubMed",
+    "citation": "Warnakulasuriya S et al. Oral Dis. 2021;27(8):1862-1880. PMID 33128420",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33128420/",
+    "kind": "xml",
+    "date": "2021-11",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33128420%20AND%20SRC:MED&resultType=core&format=xml"
+  },
+  "bdj-pvl-2024": {
+    "title": "Proliferative verrucous leukoplakia: a general dental practitioner-focused clinical review",
+    "org": "Br Dent J",
+    "citation": "Br Dent J. 2024. PMC10883885",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10883885/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10883885/fullTextXML",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "odi-leuk-mt-2025": {
+    "title": "Malignant transformation of oral leukoplakia: Systematic review and comprehensive meta-analysis",
+    "org": "Oral Dis",
+    "citation": "Oral Dis. 2025. PMC11808172",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11808172/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11808172/fullTextXML",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "nci-pdq-lip-oral": {
+    "title": "Lip and Oral Cavity Cancer Treatment (PDQ), Health Professional Version",
+    "org": "NCI",
+    "citation": "PDQ Adult Treatment Editorial Board. Lip and Oral Cavity Cancer Treatment (PDQ), Health Professional Version. National Cancer Institute.",
+    "url": "https://www.cancer.gov/types/head-and-neck/hp/adult/lip-mouth-treatment-pdq",
+    "kind": "html",
+    "date": "2025"
+  },
+  "hn-ahns-leuk-2025": {
+    "title": "Clinical Management Update of Oral Leukoplakia: A Review From the American Head and Neck Society Cancer Prevention Service",
+    "org": "Head Neck (AHNS)",
+    "citation": "Head Neck. 2025. PMC11717973",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11717973/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11717973/fullTextXML",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "ada-hn-cancer": {
+    "title": "Cancer (Head and Neck) (Oral Health Topics)",
+    "org": "ADA",
+    "citation": "American Dental Association. Cancer (Head and Neck). Oral Health Topics.",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/cancer-head-and-neck",
+    "kind": "html",
+    "date": "2026"
+  },
+  "jopm-erythro-2022": {
+    "title": "Critical update, systematic review, and meta-analysis of oral erythroplakia as an oral potentially malignant disorder",
+    "org": "J Oral Pathol Med",
+    "citation": "J Oral Pathol Med. 2022. PMC9545979",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9545979/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9545979/fullTextXML",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "nidcr-detecting-oc": {
+    "title": "Detecting Oral Cancer: A Guide for Health Care Professionals",
+    "org": "NIDCR",
+    "citation": "National Institute of Dental and Craniofacial Research. Detecting Oral Cancer: A Guide for Health Care Professionals.",
+    "url": "https://www.nidcr.nih.gov/sites/default/files/2026-05/Detecting%20Oral%20Cancer_022125.pdf",
+    "kind": "pdf",
+    "date": "2025-02"
+  },
+  "bmcoh-osmf-2023": {
+    "title": "Drug treatment for oral submucous fibrosis: an update",
+    "org": "BMC Oral Health",
+    "citation": "BMC Oral Health. 2023. PMC10568776",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10568776/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10568776/fullTextXML",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "jomfp-osmf-2017": {
+    "title": "Oral submucous fibrosis: An update",
+    "org": "J Oral Maxillofac Pathol",
+    "citation": "J Oral Maxillofac Pathol. 2017. PMC5763850",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5763850/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5763850/fullTextXML",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "jced-ac-2019": {
+    "title": "Actinic cheilitis and lip squamous cell carcinoma: Literature review and new data from Brazil",
+    "org": "J Clin Exp Dent",
+    "citation": "J Clin Exp Dent. 2019. PMC6343992",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6343992/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6343992/fullTextXML",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "cancers-ac-2021": {
+    "title": "Treatment Options and Post-Treatment Malignant Transformation Rate of Actinic Cheilitis: A Systematic Review",
+    "org": "Cancers (Basel)",
+    "citation": "Cancers (Basel). 2021. PMC8268797",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8268797/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8268797/fullTextXML",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "jomfp-oed-grading-2015": {
+    "title": "Grading of oral epithelial dysplasia: Points to ponder",
+    "org": "J Oral Maxillofac Pathol",
+    "citation": "J Oral Maxillofac Pathol. 2015;19(2):198-204. PMC4611929",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4611929/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4611929/fullTextXML",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "bmcoh-oed-binary-2026": {
+    "title": "Oral epithelial dysplasia grading and risk stratification: a systematic review of binary vs. three-tier systems and prognostic biomarkers",
+    "org": "BMC Oral Health",
+    "citation": "BMC Oral Health. 2026. PMC13822264",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13822264/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822264/fullTextXML",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "jlo-uk-oral-2016": {
+    "title": "Oral cavity and lip cancer: United Kingdom National Multidisciplinary Guidelines",
+    "org": "J Laryngol Otol (UK national multidisciplinary guidelines)",
+    "citation": "Kerawala C et al. J Laryngol Otol. 2016;130(S2):S83-S89. PMC4873943",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4873943/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4873943/fullTextXML",
+    "kind": "xml",
+    "date": "2016-05"
+  },
+  "nci-pdq-oral-prevention": {
+    "title": "Oral Cavity, Pharyngeal, and Laryngeal Cancer Prevention (PDQ), Health Professional Version",
+    "org": "NCI",
+    "citation": "PDQ Screening and Prevention Editorial Board. Oral Cavity, Pharyngeal, and Laryngeal Cancer Prevention (PDQ), Health Professional Version. National Cancer Institute.",
+    "url": "https://www.cancer.gov/types/head-and-neck/hp/oral-prevention-pdq",
+    "kind": "html",
+    "date": "2025"
+  },
+  "cdc-hpv-opc": {
+    "title": "HPV and Oropharyngeal Cancer",
+    "org": "CDC",
+    "citation": "Centers for Disease Control and Prevention. HPV and Oropharyngeal Cancer.",
+    "url": "https://www.cdc.gov/cancer/hpv/oropharyngeal-cancer.html",
+    "kind": "html",
+    "date": "2024"
+  },
+  "nci-pdq-oropharyngeal": {
+    "title": "Oropharyngeal Cancer Treatment (PDQ), Health Professional Version",
+    "org": "NCI",
+    "citation": "PDQ Adult Treatment Editorial Board. Oropharyngeal Cancer Treatment (PDQ), Health Professional Version. National Cancer Institute.",
+    "url": "https://www.cancer.gov/types/head-and-neck/hp/adult/oropharyngeal-treatment-pdq",
+    "kind": "html",
+    "date": "2025"
+  },
+  "ams-vc-2023": {
+    "title": "Protocol for Treatment of Oral Verrucous Carcinoma - A Systematic Review and Meta-Analysis",
+    "org": "Ann Maxillofac Surg",
+    "citation": "Ann Maxillofac Surg. 2023. PMC10499276",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10499276/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10499276/fullTextXML",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "nci-pdq-oral-screening": {
+    "title": "Oral Cavity, Pharyngeal, and Laryngeal Cancer Screening (PDQ), Health Professional Version",
+    "org": "NCI",
+    "citation": "PDQ Screening and Prevention Editorial Board. Oral Cavity, Pharyngeal, and Laryngeal Cancer Screening (PDQ), Health Professional Version. National Cancer Institute.",
+    "url": "https://www.cancer.gov/types/head-and-neck/hp/oral-screening-pdq",
+    "kind": "html",
+    "date": "2025"
+  },
+  "ijri-radiolucent-jaw-2021": {
+    "title": "Radiolucent Jaw Lesions: Imaging Approach",
+    "org": "Indian Journal of Radiology and Imaging",
+    "citation": "Indian J Radiol Imaging. 2021;31(1).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8299495/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8299495/fullTextXML",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "ijri-peds-jaw-2021": {
+    "title": "A Pattern-based Imaging Approach to Pediatric Jaw Lesions",
+    "org": "Indian Journal of Radiology and Imaging",
+    "citation": "Indian J Radiol Imaging. 2021;31(1).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8299508/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8299508/fullTextXML",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "tpd-who5-odonto-2023": {
+    "title": "The World Health Organization Classification of Odontogenic Lesions: A Summary of the Changes of the 2022 (5th) Edition",
+    "org": "Turkish Journal of Pathology",
+    "citation": "Soluk-Tekkesin M, Wright JM. Turk Patoloji Derg. 2022;38(2):168-184.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9999699/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9999699/fullTextXML",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "medlineplus-gorlin": {
+    "title": "Gorlin syndrome",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "citation": "MedlinePlus Genetics: Gorlin syndrome.",
+    "url": "https://medlineplus.gov/genetics/condition/gorlin-syndrome/",
+    "kind": "html",
+    "date": "2025"
+  },
+  "ijms-jaw-cysts-2012": {
+    "title": "Cystic lesions of the jaws - a clinicopathological study of 322 cases and review of the literature",
+    "org": "International Journal of Medical Sciences",
+    "citation": "Int J Med Sci. 2012;9(1):20-26.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3222086/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3222086/fullTextXML",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "fo-ameloblastoma-recur-2021": {
+    "title": "Recurrence Rates of Intraosseous Ameloblastoma Cases With Conservative or Aggressive Treatment: A Systematic Review and Meta-Analysis",
+    "org": "Frontiers in Oncology",
+    "citation": "Front Oncol. 2021;11:647200.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170394/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8170394/fullTextXML",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "hfm-aot-2005": {
+    "title": "Adenomatoid odontogenic tumor of the mandible: review of the literature and report of a rare case",
+    "org": "Head & Face Medicine",
+    "citation": "Head Face Med. 2005;1:3.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1266042/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1266042/fullTextXML",
+    "kind": "xml",
+    "date": "2005"
+  },
+  "kjp-ceot-2014": {
+    "title": "Current Concepts and Occurrence of Epithelial Odontogenic Tumors: II. Calcifying Epithelial Odontogenic Tumor Versus Ghost Cell Odontogenic Tumors Derived from Calcifying Odontogenic Cyst",
+    "org": "Korean Journal of Pathology",
+    "citation": "Korean J Pathol. 2014;48(3):175-187.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4087130/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4087130/fullTextXML",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "jced-fcod-2018": {
+    "title": "Management of symptomatic florid cemento-osseous dysplasia: Literature review and a case report",
+    "org": "Journal of Clinical and Experimental Dentistry",
+    "citation": "J Clin Exp Dent. 2018;10(3):e291-e295.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5923893/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5923893/fullTextXML",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "medlineplus-mas": {
+    "title": "McCune-Albright syndrome",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "citation": "MedlinePlus Genetics: McCune-Albright syndrome.",
+    "url": "https://medlineplus.gov/genetics/condition/mccune-albright-syndrome/",
+    "kind": "html",
+    "date": "2025"
+  },
+  "medlineplus-cherubism": {
+    "title": "Cherubism",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "citation": "MedlinePlus Genetics: Cherubism.",
+    "url": "https://medlineplus.gov/genetics/condition/cherubism/",
+    "kind": "html",
+    "date": "2025"
+  },
+  "aol-paget-jaws-2021": {
+    "title": "Paget's disease of the jaws: Histopathological features of a series of 31 cases",
+    "org": "Acta Odontologica Latinoamericana",
+    "citation": "Acta Odontol Latinoam. 2021;34(3).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10315073/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10315073/fullTextXML",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "wjso-jaw-osteosarcoma-2012": {
+    "title": "Osteosarcoma of the jaws: a review of literature and a case report on synchronous multicentric osteosarcomas",
+    "org": "World Journal of Surgical Oncology",
+    "citation": "World J Surg Oncol. 2012;10:240.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3502285/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3502285/fullTextXML",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "wjso-numb-chin-2006": {
+    "title": "Numb chin syndrome--a reflection of systemic malignancy",
+    "org": "World Journal of Surgical Oncology",
+    "citation": "World J Surg Oncol. 2006;4:52.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1557855/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1557855/fullTextXML",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "medlineplus-fap": {
+    "title": "Familial adenomatous polyposis",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "citation": "MedlinePlus Genetics: Familial adenomatous polyposis.",
+    "url": "https://medlineplus.gov/genetics/condition/familial-adenomatous-polyposis/",
+    "kind": "html",
+    "date": "2025"
+  },
+  "jpbs-mucocele-2015": {
+    "title": "Oral mucocele: Review of literature and a case report",
+    "org": "Journal of Pharmacy and Bioallied Sciences",
+    "citation": "J Pharm Bioallied Sci. 2015;7(Suppl 2):S731-S733.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4606697/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4606697/fullTextXML",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "wjs-ranula-2017": {
+    "title": "Ranula: Current Concept of Pathophysiologic Basis and Surgical Management Options",
+    "org": "World Journal of Surgery",
+    "citation": "World J Surg. 2017;41(6):1452-1459.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5422487/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5422487/fullTextXML",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "cdc-mumps-clinical": {
+    "title": "Clinical Overview of Mumps",
+    "org": "Centers for Disease Control and Prevention",
+    "citation": "CDC: Mumps, Clinical Overview.",
+    "url": "https://www.cdc.gov/mumps/hcp/clinical-overview/index.html",
+    "kind": "html",
+    "date": "2025"
+  },
+  "nidcr-sjogren": {
+    "title": "Sjogren's Disease",
+    "org": "National Institute of Dental and Craniofacial Research (NIH)",
+    "citation": "NIDCR: Sjogren's Disease.",
+    "url": "https://www.nidcr.nih.gov/health-info/sjogrens-disease",
+    "kind": "html",
+    "date": "2025"
+  },
+  "ar-sjogren-criteria-2016": {
+    "title": "2016 American College of Rheumatology/European League Against Rheumatism Classification Criteria for Primary Sjogren's Syndrome",
+    "org": "Arthritis & Rheumatology",
+    "citation": "Shiboski CH, et al. Arthritis Rheumatol. 2017;69(1):35-45.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5650478/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5650478/fullTextXML",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "med-sjogren-lymphoma-2016": {
+    "title": "Predicting the risk for lymphoma development in Sjogren syndrome: An easy tool for clinical use",
+    "org": "Medicine (Baltimore)",
+    "citation": "Fragkioudaki S, et al. Medicine (Baltimore). 2016;95(25):e3766.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4998301/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4998301/fullTextXML",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "nci-pdq-salivary-hp": {
+    "title": "Salivary Gland Cancer Treatment (PDQ), Health Professional Version",
+    "org": "National Cancer Institute",
+    "citation": "PDQ Adult Treatment Editorial Board. Salivary Gland Cancer Treatment (PDQ)-Health Professional Version. NCI.",
+    "url": "https://www.cancer.gov/types/head-and-neck/hp/adult/salivary-gland-treatment-pdq",
+    "kind": "html",
+    "date": "2025"
+  },
+  "ijcpd-pleomorphic-2020": {
+    "title": "Pleomorphic Adenoma: A Systematic Review",
+    "org": "International Journal of Clinical Pediatric Dentistry",
+    "citation": "Int J Clin Pediatr Dent. 2020;13(3):251-257.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7450192/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7450192/fullTextXML",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "johns-warthin-2019": {
+    "title": "Utility of clinical features with fine needle aspiration biopsy for diagnosis of Warthin tumor",
+    "org": "Journal of Otolaryngology - Head & Neck Surgery",
+    "citation": "J Otolaryngol Head Neck Surg. 2019;48:43.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6716907/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6716907/fullTextXML",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "hnp-who5-salivary-2022": {
+    "title": "Update from the 5th Edition of the World Health Organization Classification of Head and Neck Tumors: Salivary Glands",
+    "org": "Head and Neck Pathology",
+    "citation": "Skalova A, Hyrcza MD, Leivo I. Head Neck Pathol. 2022;16(1):40-53.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9018948/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9018948/fullTextXML",
+    "kind": "xml",
+    "date": "2022-03-21"
+  },
+  "kang-febrile-rash-2015": {
+    "title": "Febrile Illness with Skin Rashes",
+    "org": "Infection and Chemotherapy",
+    "citation": "Kang JH. Infect Chemother. 2015;47(3):155-166.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4607768/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4607768/fullTextXML",
+    "kind": "xml",
+    "date": "2015-09"
+  },
+  "mortazavi-exophytic-2017": {
+    "title": "Peripheral Exophytic Oral Lesions: A Clinical Decision Tree",
+    "org": "International Journal of Dentistry",
+    "citation": "Mortazavi H, Safi Y, Baharvand M, Rahmani S, Jafari S. Int J Dent. 2017;2017:9193831.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5516740/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5516740/fullTextXML",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "mortazavi-white-lesions-2019": {
+    "title": "Oral White Lesions: An Updated Clinical Diagnostic Decision Tree",
+    "org": "Dentistry Journal (MDPI)",
+    "citation": "Mortazavi H, Safi Y, Baharvand M, Jafari S, Anbari F, Rahmani S. Dent J (Basel). 2019;7(1):15.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6473409/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6473409/fullTextXML",
+    "kind": "xml",
+    "date": "2019-02"
+  },
+  "fitzpatrick-oral-ulcers-2019": {
+    "title": "Ulcerated Lesions of the Oral Mucosa: Clinical and Histologic Review",
+    "org": "Head and Neck Pathology",
+    "citation": "Fitzpatrick SG, Cohen DM, Clark AN. Head Neck Pathol. 2019;13(1):91-102.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6405793/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6405793/fullTextXML",
+    "kind": "xml",
+    "date": "2019-03"
+  },
+  "souza-oral-variations-2024": {
+    "title": "Variations of oral anatomy and common oral lesions",
+    "org": "Anais Brasileiros de Dermatologia",
+    "citation": "Souza PRM, Dupont L, Mosena G, Dantas ML, Bulcao LA. An Bras Dermatol. 2024;99(1):3-18.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10964358/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10964358/fullTextXML",
+    "kind": "xml",
+    "date": "2024-01"
+  },
+  "horvat-childhood-lesions-2022": {
+    "title": "Oral Mucosal Lesions in Childhood",
+    "org": "Dentistry Journal (MDPI)",
+    "citation": "Horvat Aleksijevic L, Prpic J, Muhvic Urek M, et al. Dent J (Basel). 2022;10(11):214.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9689283/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9689283/fullTextXML",
+    "kind": "xml",
+    "date": "2022-11"
+  },
+  "lu-oral-candidosis-2021": {
+    "title": "Oral Candidosis: Pathophysiology and Best Practice for Diagnosis, Classification, and Successful Management",
+    "org": "Journal of Fungi (MDPI)",
+    "citation": "Lu SY. J Fungi (Basel). 2021;7(7):555.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8306613/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8306613/fullTextXML",
+    "kind": "xml",
+    "date": "2021-07"
+  },
+  "ghabanchi-mrg-dm-2011": {
+    "title": "The prevalence of median rhomboid glossitis in diabetic patients: a case-control study",
+    "org": "Iranian Red Crescent Medical Journal",
+    "citation": "Ghabanchi J, Andisheh Tadbir A, Darafshi R, Sadegholvad M. Iran Red Crescent Med J. 2011;13(7):503-506.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3371980/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3371980/fullTextXML",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "sarangi-npdc-2024": {
+    "title": "A brief insight regarding Nasopalatine duct cyst - Report of two cases with a review of literature",
+    "org": "Journal of Oral and Maxillofacial Pathology",
+    "citation": "Sarangi S, Ray D, Bhattacharjee T, Ray JG. J Oral Maxillofac Pathol. 2024;28(3):483-.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11633931/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11633931/fullTextXML",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "santos-dermoid-2020": {
+    "title": "Dermoid and epidermoid cysts of the oral cavity: a 48-year retrospective study with focus on clinical and morphological features and review of main topics",
+    "org": "Medicina Oral, Patologia Oral y Cirugia Bucal",
+    "citation": "Santos HBP, Rolim LSA, Barros CCS, et al. Med Oral Patol Oral Cir Bucal. 2020;25(3):e364-e369.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7211364/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7211364/fullTextXML",
+    "kind": "xml",
+    "date": "2020-05"
+  },
+  "sykara-lec-2017": {
+    "title": "Oral lymphoepithelial cyst: A clinicopathological study of 26 cases and review of the literature",
+    "org": "Journal of Clinical and Experimental Dentistry",
+    "citation": "Sykara M, Ntovas P, Kalogirou EM, Tosios KI, Sklavounou A. J Clin Exp Dent. 2017;9(8):e1035-e1043.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5601105/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5601105/fullTextXML",
+    "kind": "xml",
+    "date": "2017-08"
+  },
+  "medlineplus-hht": {
+    "title": "Hereditary hemorrhagic telangiectasia",
+    "org": "MedlinePlus Genetics, US National Library of Medicine",
+    "citation": "MedlinePlus Genetics. Hereditary hemorrhagic telangiectasia.",
+    "url": "https://medlineplus.gov/genetics/condition/hereditary-hemorrhagic-telangiectasia/",
+    "kind": "html",
+    "date": "accessed 2026-12-19"
+  },
+  "bogdanska-slt-2025": {
+    "title": "Oral Health Consequences of Smokeless Tobacco Use: A Narrative Review",
+    "org": "Cureus",
+    "citation": "Bogdanska K, Kubik M, Mazur M, et al. Cureus. 2025.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12535220/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12535220/fullTextXML",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "dashti-nicotine-stomatitis-2024": {
+    "title": "The association between nicotine stomatitis and waterpipe smoking",
+    "org": "Tobacco Induced Diseases",
+    "citation": "Dashti H, Sundaram D. Tob Induc Dis. 2024;22.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11201228/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11201228/fullTextXML",
+    "kind": "xml",
+    "date": "2024-06"
+  },
+  "wu-ohl-2025": {
+    "title": "Oral hairy leukoplakia: The role of Epstein-Barr virus, the occurrence in immunocompetent patients, and the malignant transformation potential",
+    "org": "Journal of Dental Sciences",
+    "citation": "Wu YH, Chiang CP. J Dent Sci. 2025;20(3).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12254734/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12254734/fullTextXML",
+    "kind": "xml",
+    "date": "2025-07"
+  },
+  "gururaj-olp-review-2021": {
+    "title": "Diagnosis and management of oral lichen planus - Review",
+    "org": "Journal of Oral and Maxillofacial Pathology",
+    "citation": "Gururaj N, Hasinidevi P, Janani V, Divynadaniel T. J Oral Maxillofac Pathol. 2021;25(3):383-393.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8859620/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8859620/fullTextXML",
+    "kind": "xml",
+    "date": "2021-12"
+  },
+  "didona-olp-2022": {
+    "title": "Therapeutic strategies for oral lichen planus: State of the art and new insights",
+    "org": "Frontiers in Medicine",
+    "citation": "Didona D, Caposiena Caro RD, Sequeira Santos AM, Solimani F, Hertl M. Front Med (Lausanne). 2022;9:997190.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9578567/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9578567/fullTextXML",
+    "kind": "xml",
+    "date": "2022-10"
+  },
+  "ijscr-traumatic-ulcer-2023": {
+    "title": "Traumatic ulcer of the tongue mimicking a malignant lesion: Case report",
+    "org": "International Journal of Surgery Case Reports",
+    "citation": "Ouaabbou H, Bahbah S, Chbicheb S. Int J Surg Case Rep. 2023;109:108460. doi:10.1016/j.ijscr.2023.108460",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10372728/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10372728/fullTextXML",
+    "kind": "xml",
+    "date": "2023-07"
+  },
+  "njms-eosinophilic-ulcer-2015": {
+    "title": "Oral eosinophilic or traumatic ulcer: A case report and brief review",
+    "org": "National Journal of Maxillofacial Surgery",
+    "citation": "Dhanrajani P, Cropley PW. Natl J Maxillofac Surg. 2015;6(2):237-240. doi:10.4103/0975-5950.183854",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4922241/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4922241/fullTextXML",
+    "kind": "xml",
+    "date": "2015-12"
+  },
+  "dj-ras-tx-2025": {
+    "title": "Treatments for Recurrent Aphthous Stomatitis: A Literature Review",
+    "org": "Dentistry Journal (MDPI)",
+    "citation": "D'Amario M, Foffo G, Grilli F, et al. Dent J (Basel). 2025;13(2):66. doi:10.3390/dj13020066",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11853750/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11853750/fullTextXML",
+    "kind": "xml",
+    "date": "2025-02"
+  },
+  "dpc-ras-2021": {
+    "title": "Recurrent Aphthous Stomatitis: Treatment and Management",
+    "org": "Dermatology Practical & Conceptual",
+    "citation": "Manfredini M, Guida S, Giovani M, et al. Dermatol Pract Concept. 2021;11(4):e2021099. doi:10.5826/dpc.1104a99",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8480451/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8480451/fullTextXML",
+    "kind": "xml",
+    "date": "2021-09"
+  },
+  "ijd-ras-2022": {
+    "title": "Recurrent Aphthous Stomatitis: An Enigmatic Entity and Sign of Systemic Disease",
+    "org": "Indian Journal of Dermatology",
+    "citation": "Elias ML, Fatahzadeh M, Schwartz RA. Indian J Dermatol. 2022;67(6):834. doi:10.4103/ijd.ijd_971_20",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10043713/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10043713/fullTextXML",
+    "kind": "xml",
+    "date": "2022-12"
+  },
+  "baccaglini-ras-2011": {
+    "title": "Urban Legends Series: Recurrent Aphthous Stomatitis",
+    "org": "Oral Diseases (NIH author manuscript)",
+    "citation": "Baccaglini L, Lalla RV, Bruce AJ, et al. Oral Dis. 2011. doi:10.1111/j.1601-0825.2011.01840.x",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3192917/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3192917/fullTextXML",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "bmcid-phgs-2020": {
+    "title": "Clinical features of gingivostomatitis due to primary infection of herpes simplex virus in children",
+    "org": "BMC Infectious Diseases",
+    "citation": "Huang CW, Hsieh CH, Lin MR, Huang YC. BMC Infect Dis. 2020;20:782. doi:10.1186/s12879-020-05509-2",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7573873/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7573873/fullTextXML",
+    "kind": "xml",
+    "date": "2020-10"
+  },
+  "jfmpc-oral-viral-2020": {
+    "title": "Viral infections of oral cavity",
+    "org": "Journal of Family Medicine and Primary Care",
+    "citation": "Santosh ABR, Muddana K. J Family Med Prim Care. 2020;9(1):36-42. doi:10.4103/jfmpc.jfmpc_807_19",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7014888/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7014888/fullTextXML",
+    "kind": "xml",
+    "date": "2020-01"
+  },
+  "children-oral-viral-2023": {
+    "title": "Viral Infections of the Oral Cavity in Children",
+    "org": "Children (MDPI)",
+    "citation": "Amato A. Children (Basel). 2023;10(8):1325. doi:10.3390/children10081325",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10453176/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10453176/fullTextXML",
+    "kind": "xml",
+    "date": "2023-07"
+  },
+  "ajcd-aibd-oral-2019": {
+    "title": "Oral Lesions in Autoimmune Bullous Diseases: An Overview of Clinical Characteristics and Diagnostic Algorithm",
+    "org": "American Journal of Clinical Dermatology",
+    "citation": "Rashid H, Lamberts A, Diercks GFH, et al. Am J Clin Dermatol. 2019;20:847-861. doi:10.1007/s40257-019-00461-7",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6872602/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6872602/fullTextXML",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "medicina-em-2021": {
+    "title": "Recent Updates in the Treatment of Erythema Multiforme",
+    "org": "Medicina (MDPI)",
+    "citation": "Soares A, Sokumbi O. Medicina (Kaunas). 2021;57(9):921. doi:10.3390/medicina57090921",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8467974/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8467974/fullTextXML",
+    "kind": "xml",
+    "date": "2021-09"
+  },
+  "jds-em-2024": {
+    "title": "Erythema multiforme: A retrospective study of etiologies, clinical manifestations, and treatments",
+    "org": "Journal of Dental Sciences",
+    "citation": "Gungor T, Gumru S, Gumru B. J Dent Sci. 2024. doi:10.1016/j.jds.2024.02.023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11437275/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11437275/fullTextXML",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "medicina-sjs-ten-2021": {
+    "title": "Stevens-Johnson Syndrome and Toxic Epidermal Necrolysis: A Review of Diagnosis and Management",
+    "org": "Medicina (MDPI)",
+    "citation": "Frantz R, Huang S, Are A, Motaparthi K. Medicina (Kaunas). 2021;57(9):895. doi:10.3390/medicina57090895",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8472007/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8472007/fullTextXML",
+    "kind": "xml",
+    "date": "2021-09"
+  },
+  "bmcoh-nsm-2020": {
+    "title": "Necrotizing sialometaplasia: a malignant masquerade but questionable precancerous lesion, report of four cases",
+    "org": "BMC Oral Health",
+    "citation": "Shin SA, Na HY, Choe JY, et al. BMC Oral Health. 2020;20:200. doi:10.1186/s12903-020-01189-1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7359558/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7359558/fullTextXML",
+    "kind": "xml",
+    "date": "2020-07"
+  },
+  "std-oral-syphilis-2021": {
+    "title": "Oral Manifestations of Early Syphilis in Adults: A Systematic Review of Case Reports and Series",
+    "org": "Sexually Transmitted Diseases",
+    "citation": "Zhou X, Wu MZ, Jiang TT, Chen XS. Sex Transm Dis. 2021;48(12). doi:10.1097/OLQ.0000000000001538",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8594522/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8594522/fullTextXML",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "jfmpc-oral-tb-2019": {
+    "title": "Oral tuberculosis - Current concepts",
+    "org": "Journal of Family Medicine and Primary Care",
+    "citation": "Sharma S, Bajpai J, Pathak PK, et al. J Family Med Prim Care. 2019;8(4):1308-1312. doi:10.4103/jfmpc.jfmpc_97_19",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6510082/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6510082/fullTextXML",
+    "kind": "xml",
+    "date": "2019-04"
+  },
+  "pdia-oral-tb-2015": {
+    "title": "Tuberculosis of the oral cavity: an uncommon but still a live issue",
+    "org": "Postepy Dermatologii i Alergologii",
+    "citation": "Krawiecka E, Szponar E. Postepy Dermatol Alergol. 2015;32(4):302-306. doi:10.5114/pdia.2014.43284",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4565830/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4565830/fullTextXML",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "alawi-pigmented-2013": {
+    "title": "Pigmented lesions of the oral cavity: An Update",
+    "org": "Dental Clinics of North America (NIH author manuscript)",
+    "citation": "Alawi F. Dent Clin North Am. 2013;57(4):699-710. doi:10.1016/j.cden.2013.07.006",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3775277/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3775277/fullTextXML",
+    "kind": "xml",
+    "date": "2013-10"
+  },
+  "cancers-pigmented-2024": {
+    "title": "Differential Diagnosis of Pigmented Lesions in the Oral Mucosa: A Clinical Based Overview and Narrative Review",
+    "org": "Cancers (MDPI)",
+    "citation": "Abati S, Sandri GF, Finotello L, Polizzi E. Cancers (Basel). 2024;16(13):2487. doi:10.3390/cancers16132487",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11240708/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11240708/fullTextXML",
+    "kind": "xml",
+    "date": "2024-07"
+  },
+  "jpbs-pigmentation-2015": {
+    "title": "Oral pigmentation: A review",
+    "org": "Journal of Pharmacy and Bioallied Sciences",
+    "citation": "Sreeja C, Ramakrishnan K, Vijayalakshmi D, et al. J Pharm Bioallied Sci. 2015;7(Suppl 2):S403-S408. doi:10.4103/0975-7406.163471",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4606629/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4606629/fullTextXML",
+    "kind": "xml",
+    "date": "2015-08"
+  },
+  "medoral-hemangioma-2020": {
+    "title": "Management of the oral hemangiomas in infants and children: Scoping review",
+    "org": "Medicina Oral, Patologia Oral y Cirugia Bucal",
+    "citation": "Barron-Pena A, Martinez-Borras MA, Benitez-Cardenas O, et al. Med Oral Patol Oral Cir Bucal. 2020;25(2):e208-e219. doi:10.4317/medoral.23329",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7103441/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7103441/fullTextXML",
+    "kind": "xml",
+    "date": "2020-03"
+  },
+  "medoral-grhl-996-2023": {
+    "title": "Gingival and alveolar mucosal reactive hyperplastic lesions: a retrospective clinical and histological study of 996 cases",
+    "org": "Medicina Oral, Patologia Oral y Cirugia Bucal",
+    "citation": "Baesso RCP, Azevedo RS, Picciani BLS, Pires FR. Med Oral Patol Oral Cir Bucal. 2023. doi:10.4317/medoral.25766",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10314349/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10314349/fullTextXML",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "ccd-focal-fibrous-2010": {
+    "title": "Focal fibrous overgrowths: A case series and review of literature",
+    "org": "Contemporary Clinical Dentistry",
+    "citation": "Kolte AP, Kolte RA, Shrirao TS. Contemp Clin Dent. 2010;1(4):271-274. doi:10.4103/0976-237X.76400",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3220153/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3220153/fullTextXML",
+    "kind": "xml",
+    "date": "2010-12"
+  },
+  "jomfp-reactive-gingival-2017": {
+    "title": "Assessment of reactive gingival lesions of oral cavity: A histopathological study",
+    "org": "Journal of Oral and Maxillofacial Pathology",
+    "citation": "Hunasgi S, Koneru A, Vanishree M, Manvikar V. J Oral Maxillofac Pathol. 2017;21(1):180. doi:10.4103/jomfp.JOMFP_23_16",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5406807/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5406807/fullTextXML",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "joddd-reactive-2011": {
+    "title": "Survey of Reactive Hyperplastic Lesions of the Oral Cavity in Mashhad, Northeast Iran",
+    "org": "Journal of Dental Research, Dental Clinics, Dental Prospects",
+    "citation": "Amirchaghmaghi M, Mohtasham N, Mosannen Mozafari P, Dalirsani Z. J Dent Res Dent Clin Dent Prospects. 2011. doi:10.5681/joddd.2011.029",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3442435/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3442435/fullTextXML",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "jced-papilloma-hpv-2018": {
+    "title": "Detection of human papillomavirus DNA in formalin-fixed, paraffin-embedded squamous papillomas of the oral cavity",
+    "org": "Journal of Clinical and Experimental Dentistry",
+    "citation": "Daigrepont J, Cameron JE, Wright KL, Cordell KG, Rosebush MS. J Clin Exp Dent. 2018. doi:10.4317/jced.55187",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6203908/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6203908/fullTextXML",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "medoral-hpv-benign-2019": {
+    "title": "Benign epithelial oral lesions - association with human papillomavirus",
+    "org": "Medicina Oral, Patologia Oral y Cirugia Bucal",
+    "citation": "Pina AR, Fonseca FP, Pontes FSC, et al. Med Oral Patol Oral Cir Bucal. 2019. doi:10.4317/medoral.22817",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6530955/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6530955/fullTextXML",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "viruses-feh-2021": {
+    "title": "Focal Epithelial Hyperplasia",
+    "org": "Viruses (MDPI)",
+    "citation": "Bendtsen SK, Jakobsen KK, Carlander ALF, Gronhoj C, von Buchwald C. Viruses. 2021;13(8):1529. doi:10.3390/v13081529",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8402694/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8402694/fullTextXML",
+    "kind": "xml",
+    "date": "2021-08"
+  },
+  "jced-lipoma-2016": {
+    "title": "Intraoral lipomas: Review of literature and report of two clinical cases",
+    "org": "Journal of Clinical and Experimental Dentistry",
+    "citation": "Egido-Moreno S, Lozano-Porras AB, Mishra S, et al. J Clin Exp Dent. 2016. doi:10.4317/jced.52926",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5149098/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5149098/fullTextXML",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "medoral-gct-2015": {
+    "title": "Granular cell tumor of the oral cavity; a case series including a case of metachronous occurrence in the tongue and the lung",
+    "org": "Medicina Oral, Patologia Oral y Cirugia Bucal",
+    "citation": "van de Loo S, Thunnissen E, Postmus P, van der Waal I. Med Oral Patol Oral Cir Bucal. 2015. doi:10.4317/medoral.19867",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4320418/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4320418/fullTextXML",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "jioh-peh-2015": {
+    "title": "Pseudoepitheliomatous Hyperplasia in Oral Lesions: A Review",
+    "org": "Journal of International Oral Health",
+    "citation": "Nayak VN, Uma K, Girish HC, et al. J Int Oral Health. 2015;7(9):148-152",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4589711/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4589711/fullTextXML",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "jced-neural-tumors-2019": {
+    "title": "Oral neural tumors: Clinicopathologic analysis of 157 cases and review of the literature",
+    "org": "Journal of Clinical and Experimental Dentistry",
+    "citation": "Tamiolakis P, Chrysomali E, Sklavounou-Andrikopoulou A, Nikitakis NG. J Clin Exp Dent. 2019. doi:10.4317/jced.55944",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6776406/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6776406/fullTextXML",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "ejhs-congenital-epulis-2014": {
+    "title": "Congenital Epulis in a Newborn: A Case Report, Immunoprofiling and Review of Literature",
+    "org": "Ethiopian Journal of Health Sciences",
+    "citation": "Aparna HG, Jayanth BS, Shashidara R, Jaishankar P. Ethiop J Health Sci. 2014;24(4):359-362. doi:10.4314/ejhs.v24i4.12",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4248036/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4248036/fullTextXML",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "jmcr-men2b-2011": {
+    "title": "A family presenting with multiple endocrine neoplasia type 2B: A case report",
+    "org": "Journal of Medical Case Reports",
+    "citation": "Majidi M, Haghpanah V, Hedayati M, et al. J Med Case Rep. 2011;5:587. doi:10.1186/1752-1947-5-587",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3287411/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3287411/fullTextXML",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "insights-vascular-hn-2020": {
+    "title": "Vascular lesions of the head and neck: an update on classification and imaging review",
+    "org": "Insights into Imaging",
+    "citation": "Brahmbhatt AN, Skalski KA, Bhatt AA. Insights Imaging. 2020;11:19. doi:10.1186/s13244-019-0818-3",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7007481/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7007481/fullTextXML",
+    "kind": "xml",
+    "date": "2020-02"
+  },
+  "jpbs-sws-2012": {
+    "title": "Sturge-Weber syndrome",
+    "org": "Journal of Pharmacy and Bioallied Sciences",
+    "citation": "Manivannan N, Gokulanathan S, Ahathya RS, et al. J Pharm Bioallied Sci. 2012;4(Suppl 2):S349-S352. doi:10.4103/0975-7406.100304",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3467913/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3467913/fullTextXML",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "ejhs-sws-2016": {
+    "title": "Sturge Weber Syndrome: An Unusual Case with Multisystem Manifestations",
+    "org": "Ethiopian Journal of Health Sciences",
+    "citation": "Nidhi C, Anuj C. Ethiop J Health Sci. 2016;26(2):187-192. doi:10.4314/ejhs.v26i2.13",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4864348/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4864348/fullTextXML",
+    "kind": "xml",
+    "date": "2016-03"
+  },
+  "cureus-tongue-lymphangioma-2023": {
+    "title": "Diagnostic and Therapeutic Challenges of a Large Tongue Lymphangioma in a Child: A Case Report",
+    "org": "Cureus",
+    "citation": "Andreadis D, Ndreu A, Tsekos A, Panta P. Cureus. 2023;15(10):e47363. doi:10.7759/cureus.47363",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10657479/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10657479/fullTextXML",
+    "kind": "xml",
+    "date": "2023-10"
   }
 }
