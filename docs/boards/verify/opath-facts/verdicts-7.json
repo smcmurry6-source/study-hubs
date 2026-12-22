@@ -1,0 +1,851 @@
+[
+ {
+  "id": "PGL-1",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "PGL-2",
+  "verdict": "fix",
+  "problem": "Sources disagree on management: Alawi 2013 biopsies any persistent solitary pigmented lesion, while the 2024 review diagnoses most macules clinically, monitors them and biopsies atypical or changing ones. The record hides this.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "conditions": "Biopsy policy differs: Alawi 2013 says a biopsy is always warranted for a persistent solitary pigmented lesion; the 2024 Cancers review relies on the clinical exam and history, monitors, and calls biopsy essential for atypical or changing lesions (its own table lists 'surgical biopsy'). Don't pit 'biopsy' against 'monitor' for a typical, stable macule; key biopsy when the lesion is new, changing, atypical or unexplained. Sources also disagree on whether melanocytes are increased (Alawi and the 2024 review: no; JPBS 2015: yes); don't key the JPBS version."
+  },
+  "add_cites": [
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "2.2 Oral/labial melanotic macules",
+    "quote": "atypical features or documented changes in the lesion’s appearance necessitate additional diagnostic measures"
+   },
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "2.2 Oral/labial melanotic macules",
+    "quote": "Management of oral melanotic macules is generally conservative, prioritizing ongoing surveillance"
+   },
+   {
+    "src": "alawi-pigmented-2013",
+    "loc": "Melanotic macule",
+    "quote": "Importantly, there is no increase in melanocyte number."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "PGL-3",
+  "verdict": "fix",
+  "problem": "The conditions misstate the ratio's origin: JPBS 2015 cites a textbook (its reference 9, Regezi 2009), not an older series. The claim that a radiograph confirms the tattoo also has no quote.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "conditions": "The ratio is one review's figure (JPBS 2015, citing a textbook, Regezi 2009); don't key the multiples. A radiograph helps only when it shows metal: a negative film does not rule out a tattoo, and a biopsy then settles it."
+  },
+  "add_cites": [
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "Table 1, exogenous pigmentation",
+    "quote": "Performed dental works, Can be confirmed by radiograph."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "PGL-4",
+  "verdict": "fix",
+  "problem": "The sources disagree on sites and prevalence and the record does not say so: the 2024 review names the gingiva, hard palate and buccal mucosa, and 20-30% of chronic tobacco users, against JPBS's one in five.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "conditions": "Prevalence differs (up to one in five smokers in JPBS 2015; about 20-30% of chronic tobacco users in the 2024 Cancers review); don't key a number. Sites: Alawi 2013 says the anterior facial gingiva, other sites less often; the 2024 review says the gingiva, hard palate and buccal mucosa in one passage and mainly the anterior vestibular mucosa in another, so don't use palate or buccal mucosa as a wrong answer. If only one site is affected, melanoma stays in the differential (Alawi 2013)."
+  },
+  "add_cites": [
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "2.5 Smoker's melanosis",
+    "quote": "observed in approximately 20–30% of chronic tobacco users"
+   },
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "2.5 Smoker's melanosis",
+    "quote": "This condition predominantly affects the gingiva, hard palate, and buccal mucosa"
+   },
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "2.5 Smoker's melanosis",
+    "quote": "mainly impacting the anterior vestibular mucosa"
+   },
+   {
+    "src": "alawi-pigmented-2013",
+    "loc": "Smoker's melanosis",
+    "quote": "if only one mucosal site is affected, melanoma should be considered in the differential diagnosis"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "PGL-5",
+  "verdict": "fix",
+  "problem": "The conditions treat fading after stopping the drug as unquoted standard teaching, but both main reviews state it (within months).",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "conditions": "Diagnosis rests on a drug history that fits in time; a biopsy is for when no such link is established. The discoloration usually fades within months after the drug is stopped (both reviews). Alawi 2013 uses tetracyclines as its example of drug-metabolite deposits rather than true melanin pigmentation; antimalarials, phenothiazines, oral contraceptives and cytotoxic drugs induce melanin."
+  },
+  "add_cites": [
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "4 Drug-induced",
+    "quote": "In most cases, the discoloration tends to fade within a few months after the drug is discontinued"
+   },
+   {
+    "src": "alawi-pigmented-2013",
+    "loc": "Drug-induced melanosis",
+    "quote": "The discoloration may fade within several months after the medication is discontinued."
+   },
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "4 Drug-induced",
+    "quote": "Clinical diagnosis is simplified if a temporal association is established between drug intake and the onset of pigmentation; otherwise, a diagnostic biopsy is recommended"
+   },
+   {
+    "src": "alawi-pigmented-2013",
+    "loc": "Drug-induced melanosis",
+    "quote": "Drugs of the tetracycline family are representative examples of this phenomenon"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "PGL-6",
+  "verdict": "fix",
+  "problem": "The claim names only lipotropin as the pigment driver (JPBS, \"presumably\"); the two other cited reviews say raised ACTH with alpha-MSH, which stimulates melanocytes. A question keyed on lipotropin would mark the usual answer wrong. The conditions also call fatigue and hypotension unquoted, though Alawi lists them.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Addison disease (primary adrenal insufficiency, now most often autoimmune) causes skin and mucosal hyperpigmentation in up to 92% of patients, its most specific sign: without cortisol feedback the pituitary oversecretes ACTH and, from the same precursor, melanocyte-stimulating hormone (alpha-MSH), which stimulates melanocytes to make melanin. Oral macules appear diffusely on the buccal mucosa, gingiva, tongue and hard palate.",
+   "conditions": "JPBS 2015 names lipotropin, another pro-opiomelanocortin product, as the presumed driver; Alawi 2013 and the 2024 Cancers review name ACTH and MSH. Key ACTH/alpha-MSH and never offer lipotropin as a wrong answer. Pigmentation with hypotension, fatigue or weakness calls for serum cortisol and electrolyte testing (Alawi 2013). Cushing disease (pituitary) can pigment the same way."
+  },
+  "add_cites": [
+   {
+    "src": "alawi-pigmented-2013",
+    "loc": "Hypoadrenocorticism",
+    "quote": "as serum ACTH levels rise, there is a concomitant increase in α-MSH secretion"
+   },
+   {
+    "src": "alawi-pigmented-2013",
+    "loc": "Hypoadrenocorticism",
+    "quote": "α-MSH is thought to directly stimulate melanocytes. This induces the cells to increase melanin production."
+   },
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "5.2 Addison's disease",
+    "quote": "This increased ACTH production stimulates melanocyte-stimulating hormone"
+   },
+   {
+    "src": "alawi-pigmented-2013",
+    "loc": "Hypoadrenocorticism",
+    "quote": "These may include hypotension, easy bruising, fatigue, mood swings, depression, and weakness."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "PGL-7",
+  "verdict": "fix",
+  "problem": "The quote for intraoral sites (\"their presence is not restricted to this region alone...\") is about oral melanotic macules, not Peutz-Jeghers. On intraoral lesions the sources disagree: JPBS says often buccal mucosa, Alawi says inside the mouth is not common. \"Hamartomatous\" is in none of the cited sources.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Peutz-Jeghers syndrome is an autosomal dominant disorder from germline STK11 (LKB1) mutations: small dark, freckle-like macules on the lips and perioral skin, among its earliest signs, with gastrointestinal polyps (which can cause intussusception or obstruction) and a raised cancer risk that needs surveillance. Macules can also occur inside the mouth. A young child or adolescent with diffuse labial and perioral pigmentation should raise it.",
+   "conditions": "How often the mouth is involved is disputed: JPBS 2015 says the macules often involve the buccal mucosa and may reach the gingiva, palate and tongue; Alawi 2013 says pigment inside the mouth is not common. Don't key a frequency. The pattern is distinctive but not pathognomonic (Laugier-Hunziker pigmentation can mimic it). That the polyps are hamartomatous is standard teaching, not in these sources. Specific cancer risks are not keyed here."
+  },
+  "add_cites": [
+   {
+    "src": "jpbs-pigmentation-2015",
+    "loc": "Peutz-Jeghers",
+    "quote": "The macular melanin deposits often involve the lips, buccal mucosa, and fingers. Lesions may also develop on the gingiva, palate, and tongue."
+   },
+   {
+    "src": "alawi-pigmented-2013",
+    "loc": "Peutz-Jeghers",
+    "quote": "Pigmentation may also occur inside the mouth, but this is not common."
+   },
+   {
+    "src": "alawi-pigmented-2013",
+    "loc": "Peutz-Jeghers",
+    "quote": "A highly distinctive pattern of labial, perioral and acral macular pigmentation represents one of the earliest clinical manifestations of this disease"
+   },
+   {
+    "src": "alawi-pigmented-2013",
+    "loc": "Peutz-Jeghers",
+    "quote": "The lip and perioral pigmentation are highly distinctive, although not pathognomonic for this disease"
+   },
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "5.1 Peutz-Jeghers",
+    "quote": "Those with PJS are at a much higher risk of developing several types of cancer, especially in the breast and gastrointestinal regions"
+   }
+  ],
+  "drop_quotes": [
+   "However, their presence is not restricted to this region alone; presentations on the buccal mucosa, gingiva, hard and soft palates, and the dorsal surface of the tongue have been documented"
+  ]
+ },
+ {
+  "id": "PGL-8",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "PGL-9",
+  "verdict": "fix",
+  "problem": "The conditions call the ABCDE limit \"our inference\", but the 2024 review says outright that the skin ABCDEFG scale is not used for oral mucosal lesions. Survival figures also differ: the 2024 review gives about 25% and, elsewhere, 10-20%, which is left out.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Oral mucosal melanoma is rare (about 1% or less of all melanomas) and aggressive: the hard palate and maxillary gingiva are the most common sites, and 5-year survival is poor (15-40% in Alawi 2013). It has no distinctive look (macule, plaque or mass, sometimes diffuse patchy pigment, sometimes amelanotic), so the skin ABCDE rule is not used to clear a pigmented lesion of the oral mucosa; any persistent unexplained solitary pigmented lesion is biopsied. Diffuse but contiguous pigmentation is more worrying than diffuse noncontiguous pigmentation.",
+   "conditions": "Survival differs by source: 15-40% (Alawi 2013), and about 25% and 10-20% in two passages of the 2024 Cancers review. Name the source or keep to 'poor prognosis'. The 2024 review says the ABCDEFG scale for skin nevi is not used in the mouth; the JPBS 2015 review lists ABCDE as the clinical criteria for melanoma generally, so don't key ABCDE as an oral screening rule."
+  },
+  "add_cites": [
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "2.4 Oral melanoma",
+    "quote": "the ABCDEFG diagnostic scale that is normally used to diagnose nevi on the skin is not used for the pigmented lesions of the mouth mucosa"
+   },
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "2.4 Oral melanoma",
+    "quote": "Primary oral melanoma accounts for approximately 1% of all melanomas"
+   },
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "2.4 Oral melanoma",
+    "quote": "The 5-year survival rate is approximately 25%"
+   },
+   {
+    "src": "cancers-pigmented-2024",
+    "loc": "2.4 Oral melanoma",
+    "quote": "with a 5-year survival rate between 10 and 20% and a median survival of 25 months"
+   },
+   {
+    "src": "alawi-pigmented-2013",
+    "loc": "Melanoma",
+    "quote": "biopsy of any persistent solitary pigmented lesion is essentially mandatory"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "PGL-10",
+  "verdict": "fix",
+  "problem": "The conditions are wrong twice: the cited source does tie HHV-8 to malignancy in AIDS patients in its text, and it does give the color (red-purple macules, plaques or nodules). \"Blue\" is not in it.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Kaposi sarcoma is the malignancy strongly associated with human herpesvirus 8 (HHV-8, Kaposi sarcoma-associated herpesvirus), notably in people with AIDS. Orally it is most common on the posterior hard palate, the gingiva and the dorsal tongue, as solitary or multifocal red-purple macules, plaques or nodules. Treatment ranges from watching small asymptomatic lesions to systemic chemotherapy for widespread disease.",
+   "conditions": "Not every case is AIDS-related: the variants are classic, endemic, iatrogenic (mostly after transplant) and AIDS-related. 'AIDS-defining' is not worded in these sources; key that term on HIV-* or another source."
+  },
+  "add_cites": [
+   {
+    "src": "jfmpc-oral-viral-2020",
+    "loc": "HHV-8",
+    "quote": "It is significantly associated with malignant conditions in AIDS patients."
+   },
+   {
+    "src": "jfmpc-oral-viral-2020",
+    "loc": "HHV-8",
+    "quote": "Lesions may be solitary, multifocal, or multicentric red-purple macules, plaques, or nodules of varying size."
+   },
+   {
+    "src": "insights-vascular-hn-2020",
+    "loc": "Kaposi sarcoma",
+    "quote": "KS is divided into four variants: classic, endemic, iatrogenic (most commonly post-transplant), and AIDs related."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "PGL-11",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "PGL-12",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "STM-1",
+  "verdict": "fix",
+  "problem": "The \"243-case series\" in the conditions is not in any cited source, while the disagreement that is in them is missing: Hunasgi 2017 and the Mashhad series rank these lesions differently. \"No sex preference\" for the giant cell lesion holds only for this series.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "The four common reactive hyperplastic lesions of the gingiva and alveolar mucosa are fibrous hyperplasia (irritation fibroma), pyogenic granuloma, peripheral ossifying fibroma and peripheral giant cell lesion (granuloma). In a Brazilian series of 996 biopsies they were, in that order, 47%, 28%, 18% and 7%. They arise from periodontal tissues in response to chronic local irritation (plaque and calculus, poor restorations, appliances, trauma, foreign bodies). In that series fibrous hyperplasia, pyogenic granuloma and POF favored women (about two-thirds) and the anterior maxillary gingiva, while the giant cell lesion was split evenly between the sexes.",
+   "conditions": "The order is not stable: across studies fibrous hyperplasia ranges from 13 to 68%, pyogenic granuloma 10 to 57%, POF 4 to 39% and giant cell lesion 1 to 47%. In Mashhad (2011, 123 oral cases) the giant cell granuloma came second (27.6%); in Raichur, India (Hunasgi 2017) inflammatory gingival hyperplasia (58%) and pyogenic granuloma (27.6%) led irritation fibroma (10%). Name the study when keying an order. Sex for the giant cell lesion also varies (female, equal and male predominance are all reported)."
+  },
+  "add_cites": [
+   {
+    "src": "medoral-grhl-996-2023",
+    "loc": "Discussion",
+    "quote": "FH counting from 13 to 68%, PG counting from 10 to 57%, POF counting from 4 to 39%, and PGCL counting from 1 to 47%"
+   },
+   {
+    "src": "joddd-reactive-2011",
+    "loc": "Results",
+    "quote": "TF was the most common lesion (50 cases, 40.6%) followed by PGCG (34 cases, 27.6 %), PG (31 cases, 25.2%)"
+   },
+   {
+    "src": "jomfp-reactive-gingival-2017",
+    "loc": "Results",
+    "quote": "IGF was the most prevalent lesion ( n = 268, 58%). It was followed by PG ( n = 127, 27.6%), irritation fibroma ( n = 44, 10%)"
+   },
+   {
+    "src": "medoral-grhl-996-2023",
+    "loc": "Discussion",
+    "quote": "PGCL showed a more heterogeneous gender distribution"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "STM-2",
+  "verdict": "fix",
+  "problem": "Hunasgi 2017, cited in this unit, found multinucleated giant cells only in the giant cell granuloma; the record gives only Baesso's 5-10% in other lesions. The POF calcification quote comes from a passage on calcified fibrous lesions in general (a pyogenic granuloma case), not POF.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "conditions": "No single feature is exclusive in Baesso 2023: giant cells appeared focally in 5-10% of the other lesions, and mineralization in about 15% of fibromas and pyogenic granulomas and 30% of giant cell lesions. Hunasgi 2017 found giant cells only in the giant cell granuloma, so give the whole picture (stroma, hemorrhage, hemosiderin), not one isolated finding."
+  },
+  "add_cites": [
+   {
+    "src": "medoral-grhl-996-2023",
+    "loc": "Figure 3",
+    "quote": "a proliferation of mesenchymal spindle cells associated with areas of calcified tissue"
+   },
+   {
+    "src": "medoral-grhl-996-2023",
+    "loc": "Methods",
+    "quote": "mineralized tissue (compatible with bone, cementum or distrophic calcification)"
+   },
+   {
+    "src": "medoral-grhl-996-2023",
+    "loc": "Discussion",
+    "quote": "focal areas of mineralization were found in about 15% of the FH and PG and in 30% of the PGCL"
+   },
+   {
+    "src": "medoral-grhl-996-2023",
+    "loc": "Discussion",
+    "quote": "have encountered multinucleated giant cells only in PGCL"
+   }
+  ],
+  "drop_quotes": [
+   "Such lesions may show variations in calcified material, ranging from mature lamellar type bone to dystrophic like calcifications which may also resemble globules of cementum"
+  ]
+ },
+ {
+  "id": "STM-3",
+  "verdict": "fix",
+  "problem": "Left out: the 2020 vascular-anomaly review cited in this unit classes pyogenic granuloma (lobular capillary hemangioma) as a benign vascular tumor and says recent mutations suggest a true neoplasm, against \"reactive\". An item could wrongly key one against the other.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "conditions": "Classification is disputed: oral pathology sources call it reactive, while a 2020 review using the ISSVA scheme lists it as a benign vascular tumor (lobular capillary hemangioma) and says BRAF, RAS and GNA14 mutations suggest a true neoplasm. Don't make 'benign vascular tumor' a wrong answer. 'Not a true granuloma' and that many pregnancy lesions shrink after delivery are standard teaching, not quoted."
+  },
+  "add_cites": [
+   {
+    "src": "insights-vascular-hn-2020",
+    "loc": "Pyogenic granuloma",
+    "quote": "suggest that this is truly a benign neoplastic process"
+   },
+   {
+    "src": "joddd-reactive-2011",
+    "loc": "Introduction",
+    "quote": "However, if the source of trauma persists, frequent recurrences are possible."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "STM-4",
+  "verdict": "fix",
+  "problem": "The \"second decade, young females\" quote is about pyogenic granuloma in the source, not POF. For POF the cited series disagree on age (average 21 years in Hunasgi 2017; fifth-decade mean in Baesso 2023) and on site.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Peripheral ossifying fibroma occurs only on the gingiva, more often in females, and has little vascular component; it shows bone or cementum-like calcifications and can recur, so excision with removal of irritants is followed by close follow-up. Peripheral giant cell granuloma is a gingival or alveolar mucosal lesion with multinucleated giant cells, mostly red or purple clinically, split evenly between the sexes in the Baesso series; series disagree on site, some favoring the lower anterior gingiva.",
+   "conditions": "POF age and site differ by series: average 21 years and lower anterior gingiva in Hunasgi 2017, but a mean in the fifth decade and the upper anterior gingiva in Baesso 2023, which also notes POF is relatively common in children and adolescents. Name the study or leave age and arch out of the key. POF recurrence rates vary; don't key a number. A central giant cell granuloma (in bone) is a different lesion."
+  },
+  "add_cites": [
+   {
+    "src": "jomfp-reactive-gingival-2017",
+    "loc": "Discussion",
+    "quote": "POF constituted 4% of all the reactive gingival lesions with an average of 21 years. Females were more frequently affected and lower anterior gingiva being most commonly involved."
+   },
+   {
+    "src": "medoral-grhl-996-2023",
+    "loc": "Discussion",
+    "quote": "mean age of the patients affected by FH, PG and POF was in the fifth decade"
+   },
+   {
+    "src": "medoral-grhl-996-2023",
+    "loc": "Discussion",
+    "quote": "POF is a relatively common GRHL in children and adolescents"
+   },
+   {
+    "src": "ccd-focal-fibrous-2010",
+    "loc": "Conclusion",
+    "quote": "Close postoperative follow-up is required as some of the lesions may exhibit recurrence."
+   },
+   {
+    "src": "medoral-grhl-996-2023",
+    "loc": "Results",
+    "quote": "PGCL were mostly red or purple"
+   }
+  ],
+  "drop_quotes": [
+   "It predominantly occurs in the second decade of life in young females, possibly because of vascular effects of female hormones."
+  ]
+ },
+ {
+  "id": "STM-5",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "STM-6",
+  "verdict": "fix",
+  "problem": "The 17% figure is given without the authors' warning that DNA breakdown made it an underestimate (the control gene amplified in only half the samples). The average across studies in the same paper is 34%.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Squamous papilloma is the most common benign epithelial neoplasm of the oral cavity: a solitary, painless exophytic lesion with finger-like or cauliflower-like projections, most often on the palate, tongue and lips, attributed to low-risk HPV 6 and 11. Viral DNA is not detectable in a large share of lesions (found in an average of 34% across studies).",
+   "conditions": "Detection varies with method: 13-35% by ISH and 48-68% by PCR in earlier studies; 17% of 35 by PCR in this one, which its authors call an underestimate because of DNA degradation; 1.9% of papillomas in Pina 2019 (ISH). Don't key a percentage. Whether every papilloma is caused by HPV is unsettled."
+  },
+  "add_cites": [
+   {
+    "src": "jced-papilloma-hpv-2018",
+    "loc": "Introduction",
+    "quote": "The palate, tongue, and lips are most often affected"
+   },
+   {
+    "src": "jced-papilloma-hpv-2018",
+    "loc": "Introduction",
+    "quote": "HPV DNA is detected in an average of 34% of oral squamous papillomas"
+   },
+   {
+    "src": "jced-papilloma-hpv-2018",
+    "loc": "Abstract",
+    "quote": "The results likely represent an underestimation of the true number of HPV-positive specimens in our study."
+   },
+   {
+    "src": "medoral-hpv-benign-2019",
+    "loc": "Abstract",
+    "quote": "The etiology of squamous papilloma remains controversial as HPV was found in 1.9% of the cases."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "STM-7",
+  "verdict": "fix",
+  "problem": "HPV 6/11 is stated for the whole group, but the same source ties verruca vulgaris to HPV 2, 4, 40 and 57 and multifocal epithelial hyperplasia to 13 and 32. Koilocytes \"usually\" absent in papilloma also needs its numbers: 15% in the series, 27-45% elsewhere.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "The benign HPV-associated oral lesions are squamous papilloma and condyloma acuminatum (low-risk HPV 6/11), verruca vulgaris (HPV 2, 4, 40 and 57) and multifocal (focal) epithelial hyperplasia (HPV 13 and 32). Koilocytes (enlarged, hyperchromatic nuclei with a clear perinuclear halo) reflect HPV infection and were most common in condyloma and multifocal epithelial hyperplasia. Verruca vulgaris differs from papilloma by a thick orthokeratin layer, prominent keratohyaline granules and koilocytes; papilloma has sharp finger-like projections, usually without evident koilocytes.",
+   "conditions": "Multicenter series of 83 lesions chosen because they looked HPV-related (Pina 2019); its relative frequencies (condyloma 75% of HPV-positive lesions) are not population figures, don't key them. HPV 6/11 is the most common type in the oral cavity overall, not in every one of these lesions. Koilocytes do not exclude papilloma: they were seen in 15.3% here and in 27-45% in earlier studies."
+  },
+  "add_cites": [
+   {
+    "src": "medoral-hpv-benign-2019",
+    "loc": "Introduction",
+    "quote": "VV is associated with HPV 2, 4, 40 and 57."
+   },
+   {
+    "src": "medoral-hpv-benign-2019",
+    "loc": "Introduction",
+    "quote": "it is associated with HPV 13 and 32"
+   },
+   {
+    "src": "medoral-hpv-benign-2019",
+    "loc": "Introduction",
+    "quote": "Oral CA corresponds to the counterpart of genital condyloma, usually HPV 6/11 positive"
+   },
+   {
+    "src": "medoral-hpv-benign-2019",
+    "loc": "Discussion",
+    "quote": "Koilocytes have been identified in approximately 87% of oral condyloma and in a range from 27% to 45% of oral papilloma"
+   },
+   {
+    "src": "medoral-hpv-benign-2019",
+    "loc": "Discussion",
+    "quote": "in 15.3% of squamous papilloma"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "STM-8",
+  "verdict": "fix",
+  "problem": "The conditions say the papular presentation and ethnic clustering are not in the source, but it states both. Mitosoid bodies are given as the histology without the source's note that they are not needed for the diagnosis.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Focal epithelial hyperplasia (Heck disease, multifocal epithelial hyperplasia) is a rare benign oral condition caused by low-risk, non-oncogenic HPV 13 and/or 32, most prevalent in children and young adults and reported mainly in indigenous populations. It presents as multiple soft, whitish to mucosa-colored papules or nodules that disappear when the mucosa is stretched; histology shows acanthosis, koilocytosis and often mitosoid bodies. No malignant transformation has been described.",
+   "conditions": "Mitosoid bodies support the diagnosis but are not required for it. Reported ages run from 3 to 92 years (mean 23.1), and European cases are rising, so age or ethnicity does not exclude it. The lower lip and buccal mucosa as favored sites are standard teaching, not quoted here."
+  },
+  "add_cites": [
+   {
+    "src": "viruses-feh-2021",
+    "loc": "Introduction",
+    "quote": "whiteish to mucosal-colored, soft papular or nodular, elevated lesions in the oral cavity"
+   },
+   {
+    "src": "viruses-feh-2021",
+    "loc": "Introduction",
+    "quote": "which disappear when the mucosa is stretched"
+   },
+   {
+    "src": "viruses-feh-2021",
+    "loc": "4 Geographical and ethnical distribution",
+    "quote": "FEH was primarily reported in the indigenous populations around the world, but the number of reported cases has been increasing in the European region."
+   },
+   {
+    "src": "viruses-feh-2021",
+    "loc": "3 Transmission and diagnosis",
+    "quote": "the presence of mitosoid bodies in the biopsy material was not necessary to diagnose FEH"
+   },
+   {
+    "src": "viruses-feh-2021",
+    "loc": "Introduction",
+    "quote": "found a wide range of 3–92 years, with a higher reported rate in younger individuals (mean 23.1 years)"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "STM-9",
+  "verdict": "fix",
+  "problem": "\"Then the tongue\" and \"recurrence is not expected\" are overclaimed: the largest review cited (450 cases) put the vestibule second, and the source says infiltrating (non-encapsulated) lipomas can recur after inadequate excision.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Oral lipoma is a benign tumor of mature adipocytes, most often in the buccal mucosa (about 38-41% in literature reviews): a soft, painless, slow-growing, yellowish mass, usually well circumscribed. Surgical excision is the treatment of choice and recurrence is rare.",
+   "conditions": "The second most common site differs: the tongue in two reviews (95 and 207 cases), the vestibule in the 450-case review. Infiltrating lipomas are not encapsulated and may recur if excision is inadequate, so don't key 'never recurs' or 'always encapsulated'."
+  },
+  "add_cites": [
+   {
+    "src": "jced-lipoma-2016",
+    "loc": "Discussion",
+    "quote": "followed by vestibule (n=35; 7.8%)"
+   },
+   {
+    "src": "jced-lipoma-2016",
+    "loc": "Discussion",
+    "quote": "andalso found the buccal mucosa to be the most prominent site (n=84, 40.6%), followed by tongue (n=37, 17.9%)"
+   },
+   {
+    "src": "jced-lipoma-2016",
+    "loc": "Introduction",
+    "quote": "Clinically they are well circumscribed, painless and slow growing tumors"
+   },
+   {
+    "src": "jced-lipoma-2016",
+    "loc": "Discussion",
+    "quote": "it may occur in the case of infiltrating lipomas basically due to an inadequate excision combined with a non-encapsulated lesion"
+   },
+   {
+    "src": "jced-lipoma-2016",
+    "loc": "Introduction",
+    "quote": "Recurrence is rare"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "STM-10",
+  "verdict": "fix",
+  "problem": "Left out: the same paper pools the literature and finds neurofibroma most common (38.2%), with granular cell tumor third (15.4%), so \"most common oral neural tumor\" is true only of its own series. PEH rates also range from 6.5% to 49.2%.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Granular cell tumor is a benign soft-tissue neoplasm believed to arise from Schwann cells (S-100 positive), with a preference for the tongue. It was the most common oral neural tumor (38.9%) in one 157-case Greek series (Tamiolakis 2019), but pooled studies put neurofibroma first. The overlying epithelium can show pseudoepitheliomatous hyperplasia, which can be mistaken for squamous cell carcinoma in a small biopsy. Recurrence is rare even when margins are not clear.",
+   "conditions": "Pooled literature in the same paper: neurofibroma 38.2%, traumatic neuroma 30%, granular cell tumor 15.4%. Never key 'most common oral neural tumor' without naming the series. Pseudoepitheliomatous hyperplasia was seen in 6.5%, 25% and 49.2% of cases in three studies: a common clue, not a requirement. A few oral cases are S-100 negative, and rare malignant granular cell tumors exist outside the mouth."
+  },
+  "add_cites": [
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Discussion",
+    "quote": "the most common ONT is NF (38.2%) followed by TN (30%), GCT (15.4%)"
+   },
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Granular cell tumor",
+    "quote": "found PEH in 6.5% of GCTs"
+   },
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Introduction",
+    "quote": "few cases of oral GCT are S-100 negative"
+   },
+   {
+    "src": "medoral-gct-2015",
+    "loc": "Introduction",
+    "quote": "Such PEH may be misdiagnosed as a squamous cell carcinoma in case of a small biopsy."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "STM-11",
+  "verdict": "fix",
+  "problem": "The claim states flatly that it never recurs while the conditions say sources disagree. \"No sex preference\" for adult granular cell tumor contradicts the source of STM-10, which reports a well-known female predilection (3:1 in its series).",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Congenital epulis (congenital granular cell lesion) is a rare non-neoplastic mass seen only in newborns, mostly girls, on the maxillary alveolar ridge lateral to the midline (primary lateral incisor-canine region); it can interfere with feeding and breathing. It closely resembles a granular cell tumor microscopically, but it is S-100 negative, while the granular cell tumor (typically an adult's tongue) is S-100 positive and may show pseudoepitheliomatous hyperplasia.",
+   "conditions": "One case report with review. Recurrence: this report says it has not recurred even after incomplete excision, while another (JOMFP 2015, PMC4774304) says it 'often recurs', so don't key recurrence. Don't use sex to separate the two lesions: this report gives granular cell tumor no sex predilection, but van der Waal's group (STM-10) reports a female one. The mandibular ridge and tongue are less frequent sites. Small lesions may be watched, since spontaneous regression is reported."
+  },
+  "add_cites": [
+   {
+    "src": "ejhs-congenital-epulis-2014",
+    "loc": "Discussion",
+    "quote": "Immunohistochemical study shows no reactivity of lesional cells to S-100 protien"
+   },
+   {
+    "src": "ejhs-congenital-epulis-2014",
+    "loc": "Discussion",
+    "quote": "Histologically, CE bears a very close resemblance to granular cell tumor."
+   },
+   {
+    "src": "medoral-gct-2015",
+    "loc": "Introduction",
+    "quote": "Apparently, there is a slight female predilection."
+   },
+   {
+    "src": "medoral-gct-2015",
+    "loc": "Introduction",
+    "quote": "The cytoplasm stains positive immunohistochemically for S-100 protein."
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "STM-12",
+  "verdict": "fix",
+  "problem": "The site is wrong: in the cited series neurofibroma was equally common on the tongue and hard palate (23.3% each), and its review names palate, gingiva and tongue, not buccal mucosa. The conditions also wrongly say cafe-au-lait spots and malignant change are not in the source.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Oral neurofibroma (19.7% of oral neural tumors in the 157-case series) is a circumscribed but unencapsulated tumor of spindle cells with wavy nuclei in a loose, often myxoid stroma, most often on the tongue and hard palate (23.3% each in that series). About 5-25% of oral neurofibromas arise in neurofibromatosis type 1 (autosomal dominant, neurofibromin gene on 17q11.2); multiple oral neurofibromas or a plexiform one should raise suspicion of NF1. NF1 can also bring jaw changes such as an enlarged mandibular canal.",
+   "conditions": "The paper's literature review gives palate, gingiva and tongue as the usual sites, and pooled studies make neurofibroma the most common oral neural tumor (38.2%), so name the series when keying 19.7% or a rank. Multiple or plexiform neurofibromas can occur without NF1: suspicion, not proof. The source lists six or more cafe-au-lait macules among the NF1 criteria and says malignant transformation is more likely in NF1 but rarely reported for oral lesions."
+  },
+  "add_cites": [
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Results",
+    "quote": "NF manifested with the same frequency in the tongue (23.3%) and hard palate (23.3%)"
+   },
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Neurofibroma",
+    "quote": "It usually appear in the palate, gingiva and tongue"
+   },
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Neurofibroma",
+    "quote": "However multiple or plexiform NFs may arise in patients without NF1"
+   },
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Neurofibroma",
+    "quote": "Six or more café-au-lait macules"
+   },
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Neurofibroma",
+    "quote": "While NFs in patients with NF1 have a greater chance of malignant transformation, this has rarely been reported for oral or perioral lesions"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "STM-13",
+  "verdict": "fix",
+  "problem": "\"On the tongue intraorally\" is one 157-case series; the same paper's literature review says the most common oral sites are the lips (lower lip) or buccal mucosa. The disagreement is not recorded.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Schwannoma (neurilemmoma) is usually an encapsulated Schwann-cell tumor; the head and neck is its most common region. Histology shows Antoni A areas (fascicles of spindle cells around acellular Verocay bodies) and looser, less cellular Antoni B areas; cells are S-100 positive. Most are asymptomatic; pain is reported in up to a third.",
+   "conditions": "Don't key an oral site: the tongue led in the 157-case Greek series (Tamiolakis 2019), but its literature review gives the lips, especially the lower lip, or the buccal mucosa. Bilateral vestibular schwannomas point to NF2, not NF1; oral schwannomas are rarely syndromic."
+  },
+  "add_cites": [
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Schwannoma",
+    "quote": "Head and neck is the most common site where SCH arise"
+   },
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Schwannoma",
+    "quote": "Its most common sites of manifestation are the lips and specifically the lower lip ( 10 , 11 , 31 ) or the buccal mucosa"
+   },
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Schwannoma",
+    "quote": "the less cellular and less organized Antoni B, where spindle cells are randomly arranged in a loose myxomatous stroma"
+   },
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Schwannoma",
+    "quote": "Bilateral vestibular SCHs in patients <70 years"
+   },
+   {
+    "src": "jced-neural-tumors-2019",
+    "loc": "Schwannoma",
+    "quote": "Oral SCHs are rarely associated with these syndromes"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "STM-14",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "STM-15",
+  "verdict": "fix",
+  "problem": "The claim itself carries the \"before 6 months\" age that its conditions say not to key, and adds \"in known carriers\", which the source does not say. The RET gene has no quote, and the record omits that the reported patient tested negative for RET.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Multiple endocrine neoplasia type 2B (MEN2B; autosomal dominant, usually a germline RET proto-oncogene mutation) is characterized by early-onset medullary thyroid carcinoma, pheochromocytoma, marfanoid habitus and mucosal neuromas of the tongue, lips, inner cheeks and inner eyelids, with swollen ('bumpy') lips. Tongue neuromas are almost pathognomonic of MEN2B when medullary thyroid carcinoma is present. Recognizing them should prompt medical referral, because the thyroid cancer is aggressive and metastasizes early, and prophylactic thyroidectomy is advised very early in life.",
+   "conditions": "Case report with review (Majidi 2011). Marfanoid habitus is not always present (absent in that patient; it usually appears around puberty), and a few patients, this one included, test negative for RET. The report says thyroidectomy before 6 months of age, after ruling out pheochromocytoma; timing follows current endocrine guidelines, so don't key it beyond 'early'. The report addresses physicians; referral by a dentist is our application."
+  },
+  "add_cites": [
+   {
+    "src": "jmcr-men2b-2011",
+    "loc": "Introduction",
+    "quote": "associated with germline mutation of the RET proto-oncogene"
+   },
+   {
+    "src": "jmcr-men2b-2011",
+    "loc": "Introduction",
+    "quote": "is a rare autosomal dominant syndrome"
+   },
+   {
+    "src": "jmcr-men2b-2011",
+    "loc": "Discussion",
+    "quote": "a few MEN2 cases (as our case) have been described to be negative for the RET mutations"
+   },
+   {
+    "src": "jmcr-men2b-2011",
+    "loc": "Discussion",
+    "quote": "Considering the high risk of early metastasis (to the liver and lungs) and the aggressive and life-threatening nature of MTC in MEN2B, it is vital to recognize the condition as soon as possible"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "STM-16",
+  "verdict": "fix",
+  "problem": "The phlebolith quote describes spindle cell hemangioma, not venous malformation; the right passage exists and says more (highly specific). GLUT-1 is also given with no limit, though the source says other vascular lesions can be positive.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "conditions": "GLUT-1 supports infantile hemangioma over a vascular malformation but is not specific: epithelioid hemangioendothelioma, angiosarcoma and angiokeratoma can stain too. 'Usually needs no treatment' has exceptions (airway or vision involvement, ulceration, bleeding, disfigurement, cardiac effects); propranolol is then the mainstay in the 2020 imaging review. Phleboliths are highly specific for venous malformation but also occur in spindle cell hemangioma and mixed venolymphatic malformation. That malformations as a group persist and grow with the child is standard teaching; the source says it only of microcystic lymphatic ones."
+  },
+  "add_cites": [
+   {
+    "src": "insights-vascular-hn-2020",
+    "loc": "Venous malformation",
+    "quote": "One of the most common and highly specific differentiating features is the presence of phleboliths."
+   },
+   {
+    "src": "insights-vascular-hn-2020",
+    "loc": "Infantile hemangioma",
+    "quote": "The mainstay of treatment is beta-blockers, namely propranolol"
+   },
+   {
+    "src": "medoral-hemangioma-2020",
+    "loc": "Histopathology",
+    "quote": "this positive result is also possible for other vascular lesions, including epitheloid hemangioendotheliomas, angiosarcomas, and angiokeratomas"
+   },
+   {
+    "src": "insights-vascular-hn-2020",
+    "loc": "Table 2",
+    "quote": "Grow slowly in proportion to growing child."
+   },
+   {
+    "src": "medoral-hemangioma-2020",
+    "loc": "Diagnosis",
+    "quote": "diascopy can determine whether the color of a lesion is due to blood present in the vessels (as in HEM) or to extravasated blood present in the tissues"
+   }
+  ],
+  "drop_quotes": [
+   "On MRI, they have low T1 signal and lobulated high T2 signal, often with phleboliths due to abnormal venous vessels."
+  ]
+ },
+ {
+  "id": "STM-17",
+  "verdict": "fix",
+  "problem": "\"Often with seizures and glaucoma\" lumps them: the sources give epilepsy in about 80% but any eye involvement in only about 37%. Also missing: without V1 (ophthalmic) skin involvement the brain is usually spared, the point an item would test.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Sturge-Weber syndrome (encephalotrigeminal angiomatosis) is a congenital disorder combining a facial port-wine stain (capillary malformation, usually in the V1 and/or V2 distribution of the trigeminal nerve) with leptomeningeal angioma on the same side. Seizures are common (about 80%), and some patients have eye involvement (about 37%), which can include glaucoma. Orally there may be ipsilateral vascular hyperplasia of the lip and gingiva that blanches on pressure and bleeds easily, sometimes with antiepileptic-drug gingival overgrowth on top; dentists must plan for bleeding risk.",
+   "conditions": "Two case reports with reviews. The brain is usually spared unless the stain includes the area of the ophthalmic branch (V1), so a port-wine stain alone is not the syndrome. The reports call the leptomeningeal lesion an angioma. Drug-induced enlargement: GE-1."
+  },
+  "add_cites": [
+   {
+    "src": "jpbs-sws-2012",
+    "loc": "Introduction",
+    "quote": "epilepsy (80%), dermal angiomas resulting in portwine stains (76%)"
+   },
+   {
+    "src": "jpbs-sws-2012",
+    "loc": "Introduction",
+    "quote": "ocular involvement (37%), and hemiplegia (37%)"
+   },
+   {
+    "src": "ejhs-sws-2016",
+    "loc": "Introduction",
+    "quote": "Ocular involvement is pathognomonic and can result in glaucoma"
+   },
+   {
+    "src": "jpbs-sws-2012",
+    "loc": "Discussion",
+    "quote": "Unless the vascular lesions include the region innervated by the ophthalmic branch of the trigeminal nerve, usually the patient does not have central nervous system involvement."
+   },
+   {
+    "src": "jpbs-sws-2012",
+    "loc": "Introduction",
+    "quote": "Portwine stains or nevus flammeus represent hamartomatous capillary malformations"
+   }
+  ],
+  "drop_quotes": []
+ },
+ {
+  "id": "STM-18",
+  "verdict": "fix",
+  "problem": "The age figures (half at birth, 90% by age 2) are for lymphangiomas in general, but the claim attaches them to tongue lesions; the patient reported here first showed his at 3. The endothelial lining and macroglossia lack quotes.",
+  "fix": "Apply set, add_cites and drop_quotes.",
+  "set": {
+   "claim": "Lymphangioma (lymphatic malformation) of the tongue shows multiple blister-like (vesicular) nodules on the anterior two-thirds of the dorsal tongue, which becomes enlarged; large lesions may cause macroglossia. Histology shows many dilated thin-walled spaces lined by endothelium, just under the epithelium. Of lymphangiomas in general, about half are present at birth and 90% appear by age 2, and about three-fourths occur in the head and neck. Unlike hemangiomas, they rarely regress on their own.",
+   "conditions": "Case report with review (Andreadis 2023) and an imaging review. The age figures are for all lymphangiomas: this report's own patient first showed the tongue swelling at about age 3, so a later onset does not exclude it. The report also gives about 90% for the head and neck in one passage; don't key a finer number than 'most'."
+  },
+  "add_cites": [
+   {
+    "src": "cureus-tongue-lymphangioma-2023",
+    "loc": "Case",
+    "quote": "comprised many wide thin-walled spaces, lined by a row of endothelial cells without atypia"
+   },
+   {
+    "src": "cureus-tongue-lymphangioma-2023",
+    "loc": "Introduction",
+    "quote": "In cases of large lymphangiomas, these lesions may cause macroglossia."
+   },
+   {
+    "src": "cureus-tongue-lymphangioma-2023",
+    "loc": "Discussion",
+    "quote": "In contrast to hemangiomas, spontaneous regression of lymphangiomas is rare"
+   },
+   {
+    "src": "cureus-tongue-lymphangioma-2023",
+    "loc": "Discussion",
+    "quote": "the lymphatic vessels are located immediately under the oral epithelium"
+   },
+   {
+    "src": "cureus-tongue-lymphangioma-2023",
+    "loc": "Case",
+    "quote": "the tongue was apparently normal until the age of three years"
+   }
+  ],
+  "drop_quotes": []
+ }
+]
