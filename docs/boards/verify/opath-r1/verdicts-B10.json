@@ -1,0 +1,10 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation calls central giant cell granuloma (D) the tempting choice because it is sometimes unilocular, but the same is true of ameloblastoma (A), as A's why line and OTU-2 say.", "suggestion": "Say that both ameloblastoma and central giant cell granuloma can be unilocular but are recognized causes of a multilocular lucency."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The distractors carry reassuring qualifiers ('loosely tied' in C, 'sharp' in D), and B is the only option that sounds harmful, so the item is easy to answer from test-taking sense. This is consistent with the difficulty 1 tag.", "suggestion": "Optional: keep as an easy item, or swap D for a less self-evident correct step such as 'Holding the specimen without toothed forceps'."},
+    {"check": "tags", "severity": "low", "detail": "The item is about diagnostic sampling and pathology submission, yet the phase tag is tx.", "suggestion": "Consider phase dx if the tagging scheme treats biopsy as part of diagnosis."}
+  ]}
+]
