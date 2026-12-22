@@ -3,6 +3,15 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-22 · T-21 Part B, Oral surgery's last three.** U13 is complete at its 48: 24 standalone, 24 in seven cases, levels
+4/32/12, six negatives, key positions 12/12/13/11. New questions, with new ids, replace the three retired on 2026-12-16:
+
+- 0149 for 0123 (which biopsy, c-oms-0007): four different procedures, and the key doesn't say where to sample.
+- 0150 for 0133 (third molars): AAOMS instead of NICE. A disease-free tooth 32 blocking tooth 31 comes out.
+- 0151 for 0137 (nerve injury): an EXCEPT item on axonotmesis, so the choices are four different features, not classes.
+- **Checks,** two fresh readers each time: round 4 ([a](verify/oms-r4/a/summary.json), [b](verify/oms-r4/b/summary.json)) passed 0149 and 0151, and flagged an unclear "its" in 0150
+  and 0124's explanations as too close to the source. Both fixed; round 5 ([a](verify/oms-r5/a/summary.json), [b](verify/oms-r5/b/summary.json)) passed 0124, 0149 and 0150.
+
 **2026-12-22 · T-21 Part B, Oral pathology and oral medicine.** U5 is `taught` and complete at its 87: 45 standalone, 42 in ten
 cases, levels 9/57/21, ten negatives, key positions 22/22/20/22 (0124's four percentages stay in number order). Nothing dropped.
 Sam added the oral melanoma question (87) and had c-opath-0009's last key changed from biopsy or referral. Helper agents drafted

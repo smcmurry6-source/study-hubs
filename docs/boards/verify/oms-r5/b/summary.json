@@ -1,0 +1,122 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0150",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option C ('Removal without waiting for disease') echoes the stem's 'free of disease' and is the only option that carries its own rationale, a mild cue to the key.",
+          "suggestion": "Reword C to 'Removal now, before the roots mature' or simply 'Surgical removal now'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D's why line rests on tooth 32 lying in the path of tooth 31, but the stem says only that tooth 32 is keeping tooth 31 from erupting, not where it lies.",
+          "suggestion": "Say in the stem that tooth 32 lies over or against the crown of tooth 31."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "key",
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "Key D and the explanation say a brush collects 'only surface cells'. That matches BX-4, but transepithelial brush kits are designed to sample the deeper epithelial layers too, so the absolute wording can be challenged. The keyed point, lost architecture, holds either way.",
+          "suggestion": "Reword D to 'It collects loose epithelial cells, so tissue architecture is lost' and soften 'only superficial' in the rationale."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem says biopsy is the ADA's first choice for a definitive diagnosis, which helps rule out option B (fine needle aspiration) and weakens option C (reline first) in R03. It does not reveal R03's key, since incisional versus excisional is still open.",
+          "suggestion": "Place R03 before R02, or drop the ADA clause from this stem."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C ('too few cells for a pathologist to read at all') is an overstated absolute that is easy to discard.",
+          "suggestion": "Drop 'at all', e.g. 'It usually yields too few cells for a pathologist to read'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0149",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B (needle aspiration of a flat mucosal patch) is a weak distractor, and R02's stem already names biopsy as the first choice, so the real contest is A versus D.",
+          "suggestion": "Acceptable as is; moving this item ahead of R02 would restore some of B's and C's pull."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In the shared box the patient reports a 'sore spot', while the findings call the area 'not tender'. The two can coexist, but the contrast may read as an inconsistency.",
+          "suggestion": "Write 'not tender to palpation' in the findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key D is the only option with a favorable adjective ('sharp'), which hints at the answer to 'best preserves the specimen'.",
+          "suggestion": "Use 'Cutting the sample with a scalpel blade'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option A is about holding the sample while B, C and D are about cutting it, so the options are not parallel; holding and cutting are not alternatives to each other.",
+          "suggestion": "Make all four cutting methods, or pair a holding and a cutting method in every option."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

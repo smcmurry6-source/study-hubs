@@ -1,0 +1,147 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0151",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The rationale's 'takes months' for axonotmesis is correct and is in the NVI-4 claim, but none of the printed quotes states it; the only recovery times quoted are the 4 to 6 weeks for neurapraxia.",
+          "suggestion": "Add a verbatim quote to NVI-4 for axonal regeneration over months. No change to the item text."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0150",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Tooth 32 is ... impacted against tooth 31, blocking its eruption' has an unclear 'its'. It can be read as tooth 31 blocking the eruption of tooth 32, the usual picture of an impacted third molar. On that reading tooth 32 is simply a disease-free impaction and option B (active surveillance) becomes defensible, so the fact the key depends on is not stated clearly.",
+          "suggestion": "Name the blocked tooth: 'A 16-year-old's tooth 31 has not erupted because impacted tooth 32 is blocking it. Tooth 32 is free of disease, and its developing roots lie well clear of the mandibular canal.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D's 'to help it erupt' also uses a loose pronoun; a student could take it as exposing tooth 31, which is a reasonable treatment for a blocked second molar.",
+          "suggestion": "Write 'Surgical exposure of tooth 32 to help it erupt'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D and the memory cue say a brush collects 'only surface cells'. That matches the cited review, but transepithelial brush systems are designed to sample deeper epithelial layers, so a well-read student may object. The firm limit is that the cells arrive without tissue architecture.",
+          "suggestion": "Consider 'It collects loose epithelial cells, so tissue architecture is lost' for D, and adjust option B and the cue to match."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem says the ADA makes biopsy the first choice, just before R04 asks for the best diagnostic step. This weakens R04's options B and C a little, though it does not separate incisional from excisional biopsy.",
+          "suggestion": "Place this item after R04, which is also the more natural clinical order."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The why line for D ('collects only superficial epithelial cells', 'needed to grade dysplasia and diagnose invasive carcinoma') stays close to the wording of the BX-4 quotes.",
+          "suggestion": "Rephrase, e.g. 'A brush lifts off loose cells, so the pathologist cannot see how the layers are arranged or whether tumor has crossed into the connective tissue.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0149",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem ties the answer to 'the ADA's advice', but the cited ADA records support only prompt biopsy or referral. The choice of incisional over excisional rests on BX-5 (J Dent Sci 2024 and AHNS 2026).",
+          "suggestion": "Drop the ADA phrase from the stem: 'Given his findings, which step is best for diagnosing the patch?'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The why line for A opens with 'Values full sampling over later treatment', which is hard to follow.",
+          "suggestion": "Start with 'Excision minimizes sampling error, but it is avoided when malignancy is a concern ...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0124",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "copy",
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "medium",
+          "detail": "The why line for C, 'A sharp surgical scalpel is required for optimal results, because forceps crush, electrosurgery and laser all cause artifacts', is a near-verbatim lift of the BX-7 quote 'Sharp surgical scalpel is required for optimal biopsy results, because crushing of tissues by tissue forceps, electrosurgery or laser may lead to artifactual tissue alterations'. The why lines for A and B reuse 'artifactual tissue alterations', and D reuses 'voids, tears and compression'.",
+          "suggestion": "Rewrite in original words. C: 'Correct. A sharp blade cuts cleanly, without the heat or crushing that distorts cells and margins.' A and B: 'Heat from the laser (or loop) chars and distorts the cut edge, which can make it hard to read.' D: 'The teeth can puncture, tear and squeeze the sample; ...'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "In the why line for C, 'forceps crush, electrosurgery and laser all cause artifacts' does not parse cleanly.",
+          "suggestion": "Use the rewrite above, or 'forceps crushing, electrosurgery and laser'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Options A to C are ways of cutting the sample, while D is a way of holding it, so the four are not strictly comparable and D stands out.",
+          "suggestion": "Make D a cutting method, or vary the set to two cutting and two holding choices."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
