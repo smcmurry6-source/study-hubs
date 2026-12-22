@@ -3037,7 +3037,7 @@
    "id": "ULV-18",
    "status": "verified",
    "risk": "medium",
-   "claim": "EM major is now generally considered separate from Stevens-Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN): the mucosal lesions look similar, but the skin lesions and cause differ. EM is mainly infection-triggered with typical raised three-zone targets on acral skin; SJS/TEN is mainly drug-triggered with flat atypical targets on the trunk that go on to widespread detachment. SJS/TEN is one spectrum graded by body surface area of detachment: SJS under 10%, SJS/TEN overlap 10-30%, TEN over 30%. Common culprits are antiepileptics (lamotrigine, phenytoin, carbamazepine), antibiotics (TMP-SMX, aminopenicillins), allopurinol and NSAIDs. Oral mucositis and ulceration occur in up to 100% of cases, and two or more mucosal surfaces are involved in up to 80%. Stopping the causative drug is the most important step.",
+   "claim": "EM major is now generally considered separate from Stevens-Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN): the mucosal lesions look similar, but the skin lesions and cause differ. EM is mainly infection-triggered with typical raised three-zone targets on acral skin; SJS/TEN is mainly drug-triggered with flat atypical targets on the trunk that go on to widespread detachment. SJS/TEN is one spectrum graded by body surface area of detachment: SJS under 10%, SJS/TEN overlap 10-30%, TEN over 30%. SJS/TEN is a dermatologic emergency. Common culprits are antiepileptics (lamotrigine, phenytoin, carbamazepine), antibiotics (TMP-SMX, aminopenicillins), allopurinol and NSAIDs. Oral mucositis and ulceration occur in up to 100% of cases, and two or more mucosal surfaces are involved in up to 80%. Stopping the causative drug is the most important step.",
    "conditions": "Not unanimous: numerous authors still treat EM minor, EM major, SJS and TEN as one continuous spectrum (Gungor 2024): a stem should not ask whether they are 'the same disease' without naming the current view. In up to 15-30% of cases no drug or other agent is found, and infection, most commonly Mycoplasma pneumoniae, is also a trigger. Urgent hospital referral by the dentist is standard practice, not a quote here.",
    "cites": [
     {
@@ -3104,6 +3104,11 @@
      "src": "medicina-sjs-ten-2021",
      "loc": "Supportive care",
      "quote": "identification and cessation of the causative drug is most important"
+    },
+    {
+     "src": "medicina-sjs-ten-2021",
+     "loc": "Discussion",
+     "quote": "SJS/TEN is a dermatologic emergency that causes significant morbidity and mortality"
     }
    ],
    "see": [
