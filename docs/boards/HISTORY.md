@@ -3,6 +3,25 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-22 · T-21 Part B, Oral pathology and oral medicine.** U5 is `taught` and complete at its 87: 45 standalone, 42 in ten
+cases, levels 9/57/21, ten negatives, key positions 22/22/20/22 (0124's four percentages stay in number order). Nothing dropped.
+Sam added the oral melanoma question (87) and had c-opath-0009's last key changed from biopsy or referral. Helper agents drafted
+from the records; every quote in the records it cites matched its saved source (1,273 of 1,273).
+
+- **Stage 4** ([round 1](verify/opath-r1/summary.json)): 62 pass, 25 fix, 0 reject, no wrong key. Fixed those and added small points to six more.
+- **Stage 4b**, two fresh readers on every changed question and its case siblings (counts are both readers passing it):
+  round 2 32/49 ([a](verify/opath-r2/summary.json), [b](verify/opath-r2b/summary.json)), round 3 26/33 ([a](verify/opath-r3/summary.json), [b](verify/opath-r3b/summary.json)), round 4 15/20
+  ([a](verify/opath-r4/summary.json), [b](verify/opath-r4b/summary.json)), round 5 10/14 ([a](verify/opath-r5/summary.json), [b](verify/opath-r5b/summary.json)), round 6 13/14 ([a](verify/opath-r6/summary.json), [b](verify/opath-r6b/summary.json)).
+  0105 then took three more tries at one sentence ([round 7](verify/opath-r7/summary.json), [round 8](verify/opath-r8/summary.json), [round 9](verify/opath-r9/summary.json)): say that the patch is
+  evenly white today, without naming red areas, which is the key. A question counts as checked only on a round that passed
+  the exact text (and patient box) it ships with.
+- **What the rounds kept finding:** choices that gave the key away (the only cautious one, or the one made of the parts the
+  others repeat), and a box that claimed more than its photograph shows. c-opath-0002's amalgam is now on tooth 29, outside the
+  photograph: tooth 30 shows no filling.
+- **Facts:** ULV-18 gained "SJS/TEN is a dermatologic emergency" with its quote. 38 records name their source only for figures
+  (`stem_names_for: "figures"`, a new lint flag from the planning step).
+- The work stopped once on the 5-hour usage limit, during round 5, and lost nothing.
+
 **2026-12-22 · T-21 Part B, Endodontics, Anesthesia and Professionalism.** Replaced
 12 retired questions with new IDs. Restored case c-endo-0007 by moving 0129's patient
 box into the case and adding decisions about anesthetic relief and unnecessary treatment.

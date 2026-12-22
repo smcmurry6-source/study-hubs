@@ -66,28 +66,22 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
-**For opath part B (86 items, 42 in 10 cases, `BUILD_SPEC.md` 3.1),** from T-21 part A (2026-12-22; blueprint
-`src/boards/units/opath/blueprint.json`, its limits in `plan.notes`; [fact fixes](verify/opath-facts/fixes.md)):
-- Ids from `b-opath-0101`, cases `c-opath-0001` to `0010` (5/5, then 4 each); 44 standalones. Levels 8/56/22, ten negatives,
-  all standalones. Each concept's `focus` gives the key and safe distractors; each case's `outline` says what its box must not say.
-- **Write from the record's current `claim` and `conditions`, not a textbook.** 130 of 201 were corrected, often to remove
-  what textbooks say. `partial`: DVC-6, OCA-6, FOB-9 and SGL-14 (cited, within their conditions), OPM-2 and OBR-7 (not cited).
-- **Traps:** in the 2025 meta-analysis leukoplakia in smokers transformed more, not less (OPM-7); don't call dysplasia the
-  strongest predictor; sources conflict on root resorption by a keratocyst; a ranula is mainly sublingual (LSN-8); a
-  lichenoid reaction and lichen planus can't be told apart by look or microscope (WRL-16); two sources differ on aphthous
-  prevalence (ULV-3); normal-looking and perilesional mucosa are both right for immunofluorescence (ULV-16).
-- **Images:** eleven, each used once. `0012` shows lichen planus, so ask how to find the cause, never which disease; `0010`
-  and `0004` need the box to settle the diagnosis. None found for oral cancer, erythroplakia, amalgam tattoo or periapical
-  cemento-osseous dysplasia; fibrous dysplasia, torus and intraoral herpes were not searched. `img-opath-0008` doesn't exist.
-- **Sam added two items** (2026-12-22, "without removing any"): oral-cancer-risk-factors and visual-tactile-exam. No item asks
-  about oral melanoma's sites (PGL-9, a high-yield line). Biopsy or referral is the key of five items; if that is too many, change the last one of c-opath-0009.
-- **Fact gaps** (no record, so key nothing on them): how a cancerous node feels against a reactive one; removing an irritant and
+**Opath Parts A and B complete** (U5, 2026-12-22). All 87 checked, 42 in ten cases, nothing dropped ([history](HISTORY.md)). Figures are on.
+- **For Sam's sample,** look at: 0157 (Addison disease: it doesn't warn of adrenal crisis, because no record the unit may cite
+  covers it), 0163 (multiple endocrine neoplasia type 2B: pheochromocytoma is mentioned only for before surgery), 0172 (tobacco with
+  alcohol, on one National Cancer Institute sentence), 0174 (what the radiograph shows) and 0137 (antifungals with warfarin; the
+  line on miconazole buccal tablets rests on the drug class).
+- **At the next source review,** add records for lines that rest on general teaching: 0109 (when prednisone tablets or tacrolimus are
+  used), 0110 (return sooner if a sore appears), 0127 (why hypothyroidism doesn't fit), 0129 (how the listed drugs act on saliva; it
+  doesn't say when pilocarpine is unsafe). `partial` records in use, within their conditions: DVC-6, OCA-6, FOB-9, SGL-14.
+- 25 items cite a fact beyond their blueprint row (the count check's EXTRA-REF lines, mostly for a wrong choice's why). Leave them.
+- **Fact gaps** (no record, so nothing is keyed on them): how a cancerous node feels against a reactive one; removing an irritant and
   rechecking at 2 weeks; incisional margin and excision size cutoffs; formalin volume; aspirating a lucency; recall after
-  cancer; verrucous carcinoma and smokeless tobacco; N categories and stages III to IVB; erosion against ulcer; Tzanck
-  cells; eye referral in mucous membrane pemphigoid; treatment of aphthae, pemphigus, pemphigoid and primary herpes; the
-  linear IgA antigen; acute bacterial sialadenitis; the maxillary canine for dentigerous cysts; a keratocyst
-  recurrence rate; the two-thirds rule for adenomatoid odontogenic tumor; alkaline phosphatase in Paget disease; the "Swiss
-  cheese" pattern; an overextended flange behind epulis fissuratum; vital teeth beside a simple bone cyst.
+  cancer; verrucous carcinoma and smokeless tobacco; N categories and stages III to IVB; Tzanck cells; eye referral in mucous
+  membrane pemphigoid; treatment of aphthae, pemphigus, pemphigoid and primary herpes; acute bacterial sialadenitis; a keratocyst
+  recurrence rate; alkaline phosphatase in Paget disease; an overextended flange behind epulis fissuratum.
+- **Images:** none found for oral cancer, erythroplakia, amalgam tattoo or periapical cemento-osseous dysplasia. `img-opath-0008` doesn't exist.
+- Next free ID is `b-opath-0188`, next case `c-opath-0011`.
 
 **Rad Parts A and B complete** (U6, 2026-12-20). All 60 checked, 30 in seven cases.
 For Sam's sample, keep the [source limits](verify/rad-notes/review.md). Review 0166 for persistent numbness
@@ -283,7 +277,7 @@ The [history](HISTORY.md) links all rounds.
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). **Opath Part A done** (2026-12-22, #677: 201 facts, notes, blueprint of 86; part B next, its open list above). Gemini is handling the remaining oms and anat work. Medcx, pharm and perio are complete at 84 each. Endo, anes and prof are complete at 72, 36 and 72.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). **Opath Parts A and B done** (2026-12-22, all 87 checked). **Anat Part B is the last one left**, then the launch steps. Gemini is handling the remaining oms and anat work. Medcx, pharm and perio are complete at 84 each. Endo, anes and prof are complete at 72, 36 and 72.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.

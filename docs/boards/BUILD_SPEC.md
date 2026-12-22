@@ -295,7 +295,7 @@ their component (D&TP CC1-15, OHM CC16-38, P&P CC39-56); U1-U4 have none and are
 | U2 | `physio` | Physiology, biochemistry, nutrition, genetics | none (CC5, CC8, CC9, CC21) | FK1, FK2, FK4 | 36 | 11 |
 | U3 | `micro` | Microbiology and immunology | none (CC4, CC18, CC22, CC23, CC51) | FK7, FK5 | 60 | 18 |
 | U4 | `gpath` | General and systemic pathology | none (CC4, CC8, CC9) | FK6, FK5 | 36 | 11 |
-| U5 | `opath` | Oral pathology and oral medicine | CC3, CC4, CC5, CC23 (CC10, CC14) | FK6, FK4, FK5, FK7 | 86 | 42 |
+| U5 | `opath` | Oral pathology and oral medicine | CC3, CC4, CC5, CC23 (CC10, CC14) | FK6, FK4, FK5, FK7 | 87 | 42 |
 | U6 | `rad` | Oral radiology and imaging | CC6, CC7, CC10 (CC5) | FK3, FK1, FK10 | 60 | 30 |
 | U7 | `perio` | Periodontics | CC22, CC36, CC37 (CC9, CC52) | FK5, FK7, FK6, FK1 | 84 | 42 |
 | U8 | `endo` | Endodontics and dental pain diagnosis | CC20, CC28, CC17 (CC6, CC18) | FK1, FK6, FK7 | 72 | 36 |
@@ -310,7 +310,7 @@ their component (D&TP CC1-15, OHM CC16-38, P&P CC39-56); U1-U4 have none and are
 | U17 | `infect` | Infection control and occupational safety | CC48, CC51 (CC47) | FK7, FK3 | 36 | 9 |
 | U18 | `prof` | Behavioral science, communication, ethics, law, practice management | CC13, CC15, CC42, CC44-47, CC49, CC50, CC55 | FK9, FK10 | 72 | 22 |
 | U19 | `pubh` | Research, biostatistics, epidemiology, community oral health | CC39-41, CC43, CC53, CC54 | FK10, FK7, FK9 | 72 | 18 |
-| | | **Total** | 56 CCs | | **1,202** | **~493 (41%)** |
+| | | **Total** | 56 CCs | | **1,203** | **~493 (41%)** |
 
 Bank-level quotas (checked by `--report`, enforced at each release for the units released so far): primary FK within
 about 1 point of the TS weights; component shares 36 / 42 / 22% (D&TP CC1-15 / OHM CC16-38 / P&P CC39-56); at least half
@@ -964,7 +964,7 @@ to serve.
 
 ### 8.3 One launch (Sam, 2026-12-05: "launch all 19 at once with chairside")
 
-**Re-planned 2026-12-05.** The hub goes live once, with every unit at its size in 3.1 (1,202 items, about 493 in cases,
+**Re-planned 2026-12-05.** The hub goes live once, with every unit at its size in 3.1 (1,203 items, about 493 in cases,
 every one checked) and Chairside (6.1-6.2, on T-12's daily plan), with T-14's exam blocks and the full-length simulation.
 UAB's D4s take the INBDE between August 3 and October 11 (the 2026-27 calendar), so the page stays up through October
 2028. The earlier release-by-release tables are in git.

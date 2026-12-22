@@ -1,0 +1,158 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B (pseudomembranous) and D (hyperplastic) are a paired Candida contrast, and the name 'pseudomembranous' itself suggests a removable membrane, so the item is very easy. Consistent with its difficulty 1 and level 1 tags.",
+    "suggestion": "Optional: use 'thrush' in the why only, as now, and no change is required."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the longest and most specific option and the only one containing 'gingivo', echoing the gums in the chief complaint and findings. It is the standard disease name, so it can only partly be avoided.",
+    "suggestion": "Optional: key it as 'Primary herpes simplex infection' to drop the echo, or accept as is."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Later stems in the set point back to this answer: R03 'the same virus' recurring as intraoral ulcers removes aphthae and effectively points to herpes.",
+    "suggestion": "If the player lets students see later items before answering, reword R03 (for example, 'The agent of her childhood illness now causes...'). Otherwise no change."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the odd one out: three options are nonkeratinized movable mucosa and only C is bound to bone. A student can spot the outlier, though knowing why still needs the content.",
+    "suggestion": "Optional: replace 'Ventral tongue' with 'Soft palate' so that two options are 'palate'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Raised three-ring targets on the hands is essentially the definition of the key, and the stem also rules out each SJS feature (trunk, peeling, medicines). This is recognition, not level 3.",
+    "suggestion": "Lower to cognitive level 2, or describe the lesions without saying 'three color rings' (for example, 'a dusky center, a pale raised ring and a red outer rim')."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "R05 ('returns five times... each time after a lip sore') confirms an infection-triggered recurrent disease and so points back to erythema multiforme.",
+    "suggestion": "Acceptable if items are answered in order. Otherwise no earlier-item fix is possible short of reordering."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (continuous oral antibiotic) and C (continuous oral antihistamine) are weak, since the stem's lip sore trigger points straight to an antiviral. The difficulty 2 tag is generous.",
+    "suggestion": "Optional: replace A or C with 'Short course of systemic corticosteroid at each attack' or tag difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The options converge on the key: A shares 'pedunculated' with D and 'rough surface, surface epithelium' with B. The pairing of rough with epithelium and smooth with deeper tissue also means only the stalk and the projections, both stated, need to be judged.",
+    "suggestion": "Optional: cross the attributes fully (for example, make C 'Sessile with a smooth surface, suggesting connective tissue' and D 'Pedunculated with a smooth surface, suggesting minor salivary gland', or include one rough/connective option)."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The box says 'no plaque or food debris on the palate', yet the photograph shows white plaques on the palate that the next line says wipe off. 'Plaque' here means dental plaque but reads as a mucosal plaque, so it seems to contradict the image. It also rules out option D (materia alba and food debris) outright before the student reasons about the base left after wiping.",
+    "suggestion": "Delete '; no plaque or food debris on the palate' and keep 'Oral hygiene fair'. Change why D to: 'Materia alba wipes off too, but the mucosa under it looks normal, not red and bleeding.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stated wipe result eliminates A and C and, with the red bleeding base, D, so the photograph is not needed. Later items (antifungal options in R09, 'same organism' in R10) also point back to the key.",
+    "suggestion": "Optional: leave the description of what remains after wiping, but recognize that the photograph is confirmatory only."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A, B and D are clearly irrelevant drug or disease pairs, and the steroid inhaler plus antibiotic can be picked without reading the lesion. B is the only one with any pull.",
+    "suggestion": "Optional: make distractors partly right, such as 'Steroid inhaler and daily warfarin' or 'Past smoking and recent antibiotic'. If so, rewrite the why lines to match."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D (valacyclovir) is an antiviral in a set of antifungal choices and is easily discarded.",
+    "suggestion": "Optional: replace with 'Clotrimazole troches' only if the why explains the azole interaction. That would add a third azole, so an alternative is to keep D as is."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "No cited record speaks to miconazole buccal tablets and warfarin specifically. CDN-23 supports only the class statement that azoles potentiate warfarin. The claim itself is correct per current labeling.",
+    "suggestion": "Optional: add a label fact for miconazole buccal tablets and warfarin."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Explains the whole plaque' nearly states the key: only A describes the whole plaque going away, while D says 'half'. C is the one real trap.",
+    "suggestion": "Optional: reword the stem to 'Which finding at review would best confirm the diagnosis of an infection-only lesion?'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 3 is generous given the cue above.",
+    "suggestion": "Tag difficulty 2."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue 'Gone means infection' could suggest that no further follow-up is needed for a nodular red-and-white lesion in a long-term former smoker.",
+    "suggestion": "Add to the explanation that he should still be followed for recurrence even if it clears."
+   }
+  ]
+ }
+]

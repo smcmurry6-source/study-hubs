@@ -1,12 +1,12 @@
 {
  "unit": "opath",
- "items_total": 86,
+ "items_total": 87,
  "case_items": 42,
  "plan": {
   "cog": {
-   "1": 8,
-   "2": 56,
-   "3": 22
+   "1": 9,
+   "2": 57,
+   "3": 21
   },
   "negatives": {
    "count": 10,
@@ -24,8 +24,8 @@
    ]
   },
   "notes": [
-   "Level 3 is 22 of 86 (26%), level 2 is 56 and level 1 is 8 (9%). A concept's siblings count all its items, case uses included; its cog is for its standalone items, a case row's cog for that item (a case-only concept takes the highest cog of its rows). Level 3 in cases (14): c-opath-0001 persistent-lesion-next-step, c-opath-0001 leukoplakia-risk-features, c-opath-0002 lichenoid-contact-vs-olp, c-opath-0002 olp-management, c-opath-0004 persistent-lesion-next-step, c-opath-0004 oscc-depth-of-invasion, c-opath-0005 ameloblastoma-vs-okc, c-opath-0006 adenoid-cystic-carcinoma, c-opath-0007 sjogren-diagnosis, c-opath-0007 sjogren-lymphoma, c-opath-0008 cemento-osseous-dysplasia, c-opath-0009 candidiasis-drug-choice, c-opath-0009 hyperplastic-candidiasis, c-opath-0010 em-vs-sjs. Level 3 standalones (8): lingual-thyroid, addison-pigmentation, men2b-mucosal-neuromas, granular-cell-tumor-pitfall, proliferative-verrucous-leukoplakia, ameloblastoma-vs-okc, giant-cell-lesion-workup, dif-specimen. Level 1: c-opath-0002 olp-histology, c-opath-0003 pemphigus-antigen, c-opath-0005 ameloblastoma-histology, lesion-base-and-surface, wipe-test, hairy-leukoplakia-virus, hpv-oral-lesions, compound-odontoma.",
-   "Negatives: 10 of 86 (12%), all standalones on one-item concepts, EXCEPT or LEAST in capitals: wipe-test, normal-variants, lowest-cancer-risk-white-lesion, systemic-aphthous-like-ulcers, diascopy-blanching, hpv-oral-lesions, salivary-malignancy-signs, biopsy-specimen-care, vital-tooth-radiolucencies, multilocular-radiolucencies. Each concept's focus gives the key and the three other options. No negative in any case item, no NOT form and no \"Which statement is false\".",
+   "Level 3 is 22 of 87 (25%), level 2 is 56 and level 1 is 9 (10%). A concept's siblings count all its items, case uses included; its cog is for its standalone items, a case row's cog for that item (a case-only concept takes the highest cog of its rows). Level 3 in cases (14): c-opath-0001 persistent-lesion-next-step, c-opath-0001 leukoplakia-risk-features, c-opath-0002 lichenoid-contact-vs-olp, c-opath-0002 olp-management, c-opath-0004 persistent-lesion-next-step, c-opath-0004 oscc-depth-of-invasion, c-opath-0005 ameloblastoma-vs-okc, c-opath-0006 adenoid-cystic-carcinoma, c-opath-0007 sjogren-diagnosis, c-opath-0007 sjogren-lymphoma, c-opath-0008 cemento-osseous-dysplasia, c-opath-0009 candidiasis-drug-choice, c-opath-0009 hyperplastic-candidiasis, c-opath-0010 em-vs-sjs. Level 3 standalones (8): lingual-thyroid, addison-pigmentation, men2b-mucosal-neuromas, granular-cell-tumor-pitfall, proliferative-verrucous-leukoplakia, ameloblastoma-vs-okc, giant-cell-lesion-workup, dif-specimen. Level 1: c-opath-0002 olp-histology, c-opath-0003 pemphigus-antigen, c-opath-0005 ameloblastoma-histology, lesion-base-and-surface, wipe-test, hairy-leukoplakia-virus, oral-melanoma-sites, hpv-oral-lesions, compound-odontoma.",
+   "Negatives: 10 of 87 (11%), all standalones on one-item concepts, EXCEPT or LEAST in capitals: wipe-test, normal-variants, lowest-cancer-risk-white-lesion, systemic-aphthous-like-ulcers, diascopy-blanching, hpv-oral-lesions, salivary-malignancy-signs, biopsy-specimen-care, vital-tooth-radiolucencies, multilocular-radiolucencies. Each concept's focus gives the key and the three other options. No negative in any case item, no NOT form and no \"Which statement is false\".",
    "focus says what each standalone asks, its key and the options that fit the records; \"Case only\" means every use is in a case, whose item stem lines carry the plan. Two standalones on one concept are lettered (a) and (b).",
    "Images: 11 items, one for each of the eleven images: img-opath-0001 c-opath-0001 leukoplakia-diagnosis-of-exclusion; img-opath-0002 c-opath-0002 olp-recognition; img-opath-0003 mucocele; img-opath-0004 c-opath-0005 ameloblastoma-vs-okc; img-opath-0005 c-opath-0009 candidiasis-recognition; img-opath-0006 aphthous-vs-herpes; img-opath-0007 irritation-fibroma; img-opath-0009 dentigerous-cyst; img-opath-0010 ameloblastoma-vs-okc; img-opath-0011 geographic-tongue; img-opath-0012 dif-specimen. The image reads the finding; the stem or box gives what it cannot show (wipe result, duration, firmness, sensation, blanching). img-opath-0002 (374 px) is used only to recognize lacy white lines, and img-opath-0012 (426 px) only to see bright red gingiva, named in the stem as the pattern. img-opath-0012's patient had lichen planus, so its item asks for the test, never for pemphigoid or pemphigus. img-opath-0006 shows braces: no traumatic ulcer option. img-opath-0011's tongue is also fissured: no fissured tongue option. img-opath-0009's source calls the cyst inflammatory in origin: never call it developmental in that item. img-opath-0008 does not exist. No image exists for oral cancer, erythroplakia, an amalgam tattoo or cemento-osseous dysplasia: those are described in words.",
    "Partial records cited (DVC-6, OCA-6, FOB-9, SGL-14), only within their conditions. DVC-6: the site, the red atrophic look and the link with Candida; never \"developmental anomaly\" as key or wrong answer. OCA-6: only the first-station node list, with LYM-4 carrying the tongue drainage; never \"firm, fixed, painless\". SGL-14: only that a lateral palatal swelling is suspected to be a minor gland tumor, with the site and malignancy figures from SGL-7. FOB-9: only to rule out Paget disease by age and cotton-wool look; never alkaline phosphatase. Not cited: OPM-2, OBR-7, BX-6, BX-8, PPS-10, LYM-1 to LYM-3, and AF-3, which is unverified and is never offered as an option.",
@@ -36,10 +36,12 @@
    "Sources: every ref is homed in opath or lists opath in its units. The micro records VRL-* and MYC-*, HIV-1, TOB-1, ORN-* and GE-1 do not list opath today, so none is cited; ULV-8 to ULV-11, WRL-6 to WRL-9 and PGL-10 carry the same points. Add opath to those records' units if a writer needs one.",
    "Overlaps: oms owns biopsy choice and technique in its case 0007 (incisional, brush versus scalpel), tori and preprosthetic surgery; opath asks when to biopsy, the immunofluorescence sample and one item on specimen care. medcx owns osteonecrosis and dental care around radiation; micro owns virus and Candida biology; pharm owns antifungal and antiviral doses (candidiasis-drug-choice asks the choice, never the dose); pros owns denture stomatitis; rad owns technique and general description of radiographs; pubh owns SEER figures and screening bias.",
    "Records of this unit not cited by an item (in the notes only; a writer may cite one for a distractor within its conditions): LSN-1, LSN-4, LSN-7, DVC-4, DVC-7, DVC-8, DVC-9, DVC-12, DVC-13, DVC-14, WRL-5, WRL-17, ULV-11, ULV-19, ULV-21, PGL-11, STM-1, STM-13, STM-18, OPM-1, OPM-2, OPM-16, OPM-18, OPM-19, OCA-4, OCA-5, OCA-9, OCA-14, OCA-16, OBR-3, OBR-4, OBR-7, OCY-3, OCY-5, OCY-8, OCY-9, OCY-11, OCY-13, OCY-15, OCY-18, OTU-5, OTU-8, OTU-10, FOB-13.",
-   "Topics with a record but no item, for a later round: oral melanoma sites and Kaposi sarcoma (PGL-9, PGL-10), Peutz-Jeghers syndrome (PGL-7), smoker's melanosis (PGL-4, cited only as a look-alike), necrotizing sialometaplasia (ULV-19), herpes zoster (ULV-11), syphilis (ULV-20, cited only as a look-alike), tuberculosis (ULV-21), neurofibromatosis (STM-12, look-alike only), epithelial dysplasia grades (OPM-16, support only), verrucous carcinoma (OCA-14), Langerhans cell histiocytosis (FOB-13), osteosarcoma (FOB-12, look-alike only) and Warthin tumor (SGL-9, look-alike only).",
+   "Topics with a record but no item, for a later round: Kaposi sarcoma (PGL-10), Peutz-Jeghers syndrome (PGL-7), smoker's melanosis (PGL-4, cited only as a look-alike), necrotizing sialometaplasia (ULV-19), herpes zoster (ULV-11), syphilis (ULV-20, cited only as a look-alike), tuberculosis (ULV-21), neurofibromatosis (STM-12, look-alike only), epithelial dysplasia grades (OPM-16, support only), verrucous carcinoma (OCA-14), Langerhans cell histiocytosis (FOB-13), osteosarcoma (FOB-12, look-alike only) and Warthin tumor (SGL-9, look-alike only).",
    "Fact gaps (INBDE topics no record covers): acute bacterial sialadenitis; burning mouth syndrome; erosion against ulcer; Tzanck cells (ULV-12); eye referral for mucous membrane pemphigoid (ULV-14); urgent hospital referral for Stevens-Johnson syndrome as a quoted step (ULV-18); the recall interval after cancer treatment (OBR-6); telling the patient and documenting a suspicious lesion (OBR-7); the classic malignant node (OCA-6); the two-thirds rule of the adenomatoid odontogenic tumor (OTU-6); keratocyst recurrence as a number (OCY-7); alkaline phosphatase in Paget disease (FOB-9); aspirating a jaw lucency before opening it (BX-10); a margin of normal tissue in an incisional biopsy (BX-6); epulis fissuratum treatment beyond PPS-10.",
    "Part B writes ids b-opath-0101 on; cases c-opath-0001 to c-opath-0010. Blueprint dated 2026-12-22.",
-   "86 items, two more than BUILD_SPEC 3.1 first gave the unit: Sam added oral-cancer-risk-factors and visual-tactile-exam on 2026-12-22 without taking any out. Both are standalones."
+   "87 items, three more than BUILD_SPEC 3.1 first gave the unit: Sam added oral-cancer-risk-factors, visual-tactile-exam and oral-melanoma-sites on 2026-12-22 without taking any out. All are standalones. The same day Sam asked for the last item of c-opath-0009 to have a key other than biopsy or referral, so that key is left to four items.",
+   "A fact marked stem_names_for \"figures\" (38 of this unit's) makes the stem name its source only when the item uses one of its figures; OPM-7, OCA-13 and SGL-5 always do. PGL-9: key the two sites together, never ranked against each other.",
+   "Part B, 2026-12-22: the review rounds reworded some stems and distractors, so where a row here and items.js differ, items.js is the checked one."
   ]
  },
  "sections": [
@@ -95,7 +97,7 @@
   },
   {
    "sec": "opath-pigmented",
-   "standalone": 4,
+   "standalone": 5,
    "in_cases": 0,
    "fk": [
     "FK6",
@@ -329,14 +331,14 @@
    "refs": [
     "WRL-9",
     "OPM-12",
-    "OBR-2",
+    "WRL-8",
     "WRL-7"
    ],
    "hy": null,
    "siblings": 1,
    "cog": 3,
-   "phase": "plan",
-   "focus": "Case only: a plaque that survives antifungal treatment."
+   "phase": "fu",
+   "focus": "Case only: what result at review would settle the cause of a plaque that survived the first treatment."
   },
   {
    "concept": "hairy-leukoplakia-virus",
@@ -581,6 +583,20 @@
    "cog": 3,
    "phase": "clear",
    "focus": "A 44-year-old nonsmoker taking no drugs has new diffuse brown spots on the cheeks, gingiva and tongue, darkening skin, fatigue, weight loss and BP 92/58. Asks which test to request (key: serum cortisol and electrolytes, through the physician). Never name lipotropin."
+  },
+  {
+   "concept": "oral-melanoma-sites",
+   "sec": "opath-pigmented",
+   "refs": [
+    "PGL-9",
+    "PGL-2",
+    "PGL-10"
+   ],
+   "hy": "Oral melanoma favors the hard palate and maxillary gingiva and has no distinctive look.",
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Asks at which oral sites primary melanoma is found most often (key: the hard palate and maxillary gingiva). Distractors: the lower lip (where melanotic macules are most common, PGL-2), the sides of the tongue and floor of the mouth, the buccal mucosa and retromolar area. Never rank the palate against the gingiva. No survival figure, no ABCDE rule, and no option with the palate or the maxillary gingiva alone."
   },
   {
    "concept": "diascopy-blanching",
@@ -1364,14 +1380,14 @@
    "units": [
     "opath"
    ],
-   "outline": "Bilateral lacy white lines with tongue erosions in a woman with an amalgam, a long-standing ACE inhibitor and no new drug. Items: recognition from the photograph (oral lichen planus); the finding that argues against a contact reaction to the amalgam (the same changes on the left side, where nothing touches); the microscopic picture; treatment of the painful erosions (topical corticosteroid with an antifungal); and what the symptom-free white lines need (no drug, yearly checks). The box never says lacy, reticular, striae, symmetric or lichenoid; it says only that both cheeks look the same. Items 2 to 5 never name the disease. The photograph is small (374 px): the lacy lines are visible, so the item asks only for recognition. Item 3 is asked before any treatment and says \"if a sample were taken\".",
+   "outline": "Bilateral lacy white lines with tongue erosions in a woman with an amalgam, a long-standing ACE inhibitor and no new drug. Items: recognition from the photograph (oral lichen planus); the finding that argues against a contact reaction to the amalgam (the same changes on the left side, where nothing touches); the microscopic picture; treatment of the painful erosions (topical corticosteroid); and what the symptom-free white lines need (no drug, yearly checks). The box never says lacy, reticular, striae, symmetric or lichenoid; it says only that both cheeks look the same. Items 2 to 5 never name the disease. The amalgam is on tooth 29, outside the photograph: reviewers found no filling in view (2026-12-22). The photograph is small (374 px): the lacy lines are visible, so the item asks only for recognition. Item 3 is asked before any treatment and says \"if a sample were taken\".",
    "box": {
     "patient": "Female, 53 years old",
     "cc": "\"My cheeks burn when I eat anything spicy, and the sides of my tongue are sore.\" (8 months)",
     "hx": [
      "Hypothyroidism; hypertension",
      "Levothyroxine 75 mcg daily for 10 years; lisinopril 10 mg daily for 7 years; no new medicines in the past 2 years",
-     "Occlusal amalgam on tooth 30 placed 16 years ago; no restorations in the lower left quadrant",
+     "Amalgam in tooth 29, placed 16 years ago; no restorations on the left side",
      "No history of transplant",
      "Allergy to penicillin (hives)",
      "Never smoked; does not drink alcohol; school librarian"
@@ -1379,9 +1395,10 @@
     "findings": [
      "BP 128/78 mmHg, pulse 70/min",
      "Right cheek: see photograph; the left cheek looks the same; the white changes do not rub off and do not fade on stretching",
-     "Tongue: two shallow, tender erosions on the right and left lateral borders, each edged by fine white lines",
+     "Tongue: two shallow, tender erosions, one on the right and one on the left lateral border, each edged by fine white lines",
      "Gingiva, palate and skin normal",
-     "Tooth 30 amalgam lies against the right cheek; margins intact",
+     "Tooth 29 (outside the photograph): worn amalgam that extends onto the cheek surface, where it touches the right cheek; margins intact to an explorer",
+     "Tooth 31: caries, planned for a filling",
      "No palpable cervical lymph nodes"
     ]
    },
@@ -1409,7 +1426,7 @@
       "WRL-16"
      ],
      "cog": 3,
-     "stem": "Asks which finding argues most strongly against a reaction to the amalgam on tooth 30 as the cause (key: the same changes on the left, where no restoration touches the tissue; distractors the age of the amalgam, its intact margins, the soreness with spicy food)."
+     "stem": "Asks which finding argues most strongly against a reaction to the amalgam on tooth 29 as the cause (key: the same changes on the left, where no restoration touches the tissue; distractors the age of the amalgam, its intact margins, the soreness with spicy food)."
     },
     {
      "phase": "dx",
@@ -1433,7 +1450,7 @@
       "AV-1"
      ],
      "cog": 2,
-     "stem": "Asks the first treatment for the sore tongue areas (key: a topical corticosteroid together with an antifungal; distractors replacing the amalgam, valacyclovir, a systemic antibiotic)."
+     "stem": "Asks the first treatment for the sore tongue areas (key: a corticosteroid gel on the erosions; distractors prednisone tablets, tacrolimus ointment, nystatin alone)."
     },
     {
      "phase": "fu",
@@ -1444,7 +1461,7 @@
       "OBR-5"
      ],
      "cog": 3,
-     "stem": "Four months later nothing is sore and only the white lines remain. Asks the best plan (key: no drug now, with an exam every year because of a small cancer risk; distractors continuing the same drugs for life, surgical removal of the lines, discharge because the condition carries no cancer risk). Offer no biopsy option: sources differ on it (WRL-13)."
+     "stem": "Four months later nothing is sore and only the white lines remain. Asks the best plan (key: stop the gel and examine her mouth every year; distractors pair staying on the gel with yearly checks, and either choice about the gel with a visit only if soreness returns). Offer no biopsy option: sources differ on it (WRL-13)."
     }
    ]
   },
@@ -1710,7 +1727,7 @@
       "WRL-4"
      ],
      "cog": 2,
-     "stem": "Asks the most likely origin of the swelling (key: a minor salivary gland tumor; distractors torus palatinus, periapical abscess from tooth 3, nicotine stomatitis)."
+     "stem": "Asks the most likely origin of the swelling (key: a minor salivary gland tumor; distractors torus palatinus, periapical abscess from tooth 3, nasopalatine duct cyst)."
     },
     {
      "phase": "dx",
@@ -1741,8 +1758,8 @@
       "SGL-11",
       "SGL-13"
      ],
-     "cog": 3,
-     "stem": "She is well 5 years after treatment and asks whether visits can stop. Asks the best answer (key: no, because this slow-growing disease often returns or spreads to distant sites late)."
+     "cog": 2,
+     "stem": "Five years after treatment for adenoid cystic carcinoma she asks why her checkups go on. Asks the usual pattern after treatment (key: frequent return at the first site and late distant spread)."
     }
    ]
   },
@@ -1895,7 +1912,7 @@
    "units": [
     "opath"
    ],
-   "outline": "Creamy patches that wipe off in a man with two predisposing drugs and warfarin. Items: recognition from the photograph and the wipe test (pseudomembranous candidiasis); the items in his history that favor it (inhaled corticosteroid and recent broad-spectrum antibiotic); the antifungal that avoids the warfarin interaction (nystatin suspension); and what to do about a plaque that stays after treatment (biopsy). Items 2 to 4 never name the infection or the drug: item 4 says \"after treatment\". Never offer a clotrimazole troche (AF-3 is unverified) or a caustic burn, which also wipes off (LSN-5).",
+   "outline": "Creamy patches that wipe off in a man with two predisposing drugs and warfarin. Items: recognition from the photograph and the wipe test (pseudomembranous candidiasis); the items in his history that favor it (inhaled corticosteroid and recent broad-spectrum antibiotic); the antifungal that avoids the warfarin interaction (nystatin suspension); and, for a separate plaque that stays after treatment and is biopsied, what result at review would settle its cause (it clears completely). Items 2 to 4 never name the infection or the drug: item 4 says \"the same organism\" and \"after treatment\", never fungus, hyphae, yeast or antifungal. Never offer a clotrimazole troche (AF-3 is unverified) or a caustic burn, which also wipes off (LSN-5).",
    "box": {
     "patient": "Male, 70 years old",
     "cc": "\"The back of my mouth burns and everything tastes bad.\" (10 days)",
@@ -1952,15 +1969,15 @@
      "stem": "Asks which drug best fits his history (key: nystatin oral suspension; distractors fluconazole, miconazole, valacyclovir)."
     },
     {
-     "phase": "plan",
+     "phase": "fu",
      "concept": "hyperplastic-candidiasis",
      "refs": [
       "WRL-9",
-      "OBR-2",
-      "OPM-12"
+      "OPM-12",
+      "WRL-8"
      ],
      "cog": 3,
-     "stem": "Three weeks after treatment the palate is clear, but a nodular white-and-red plaque, first seen today, sits just inside the left corner of the mouth and does not wipe off. Asks the next step (key: biopsy or referral for one; distractors a year of observation, a longer course of the same treatment alone, a softer toothbrush and review at the next cleaning)."
+     "stem": "Three weeks after treatment the palate is clear, but a nodular white-and-red plaque, first seen today, sits just inside the left corner of the mouth and does not wipe off. A biopsy shows the same organism in the surface layer and no dysplasia, and treatment for it is given again. Asks which finding at review would confirm that the infection explains the whole plaque (key: the plaque is completely gone; distractors: it stays but is now evenly white, it stays but is smaller and no longer sore, it stays but a swab no longer grows the organism). The biopsy is given, never the key (Sam, 2026-12-22). A plaque that stays needs its diagnosis settled again: the explanation says so."
     }
    ]
   },

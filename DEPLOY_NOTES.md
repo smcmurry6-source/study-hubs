@@ -32,6 +32,10 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-22 (Boards branch only, oral pathology and oral medicine)** — Added 87 checked questions with explanations for
+  every choice, including 42 in ten patient cases, and eleven licensed images. The public site is unchanged.
+  [Review history](docs/boards/HISTORY.md).
+
 - **2026-12-22 (Boards branch only, T-21)** — Added 12 checked questions. Endodontics now has
   72, Anesthesia 36 and Professionalism 72. Restored a three-question facial pain case and
   clarified drug precautions, consent and interpreter access. [Review history](docs/boards/HISTORY.md).

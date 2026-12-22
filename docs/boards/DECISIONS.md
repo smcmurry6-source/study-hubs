@@ -139,6 +139,9 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
 - **Oral pathology grows to 86 questions.** The blueprint had no item on tobacco and alcohol as cancer risks or on the oral
   cancer screening exam, and the session proposed swapping out two smaller ones. Sam: "You can add those questions without
   removing any".
+- **Oral pathology grows to 87, and one key changes.** Asked about a question on where oral melanoma usually appears, and about
+  biopsy or referral being the answer to five questions, Sam: "You can add the oral melanoma question and the biopsy or
+  referral change". The melanoma question is added with nothing taken out; the last item of `c-opath-0009` gets another key.
 
 ## 2026-12-21
 

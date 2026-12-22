@@ -1,0 +1,37 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The stem asks how the risk compares with 'the risk from each habit alone', but every option compares it with 'the sum of the two risks'. A 'sum' of relative risks is also loosely defined.","suggestion":"Stem: '...how does the risk of oral cavity cancer in people who both smoke and drink heavily compare with the separate risks of the two habits?'"},
+{"check":"giveaway","severity":"low","detail":"A ('Far more than the sum') is the only option with an emphatic magnitude, and synergy is the expected answer to a 'both together' question.","suggestion":"Acceptable. Optionally recast the options around 'about added', 'about multiplied' and 'more than multiplied'."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"D (materia alba and food debris) is implausible as sheets on a soft palate in a dentate patient with fair hygiene. B and C fall to the wipe-off finding alone. The item is easy, which its difficulty 1 tag reflects.","suggestion":"Optionally replace D with another white lesion that comes off the surface, such as the slough of a chemical burn."},
+{"check":"giveaway","severity":"low","detail":"R04 later in the set offers antifungals, which confirms this answer if students can move back through the case.","suggestion":"Acceptable for a case set; no change needed if answers lock in order."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The box says he does not rinse after the inhaler, but no rationale tells the student to advise rinsing, which is the practical lesson.","suggestion":"Add to the explanation that he should rinse and spit after each inhaler use."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"Nystatin oral suspension contains sucrose and he has natural teeth. The explanation does not mention this, or that failure or relapse would call for physician contact and INR monitoring if an azole were ever needed.","suggestion":"Add one short sentence on the sugar content and on coordinating with the physician if nystatin fails."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation does not say that a cleared nodular white-and-red Candida plaque in a 40-year former smoker still needs follow-up and a new biopsy if it returns. The cited WRL-9 record gives this form a raised transformation risk.","suggestion":"Add: 'Keep the site under review and biopsy again if it returns.'"},
+{"check":"giveaway","severity":"low","detail":"The stem gives the organism and complete clearing, which together are the defining criteria, and D is the option that echoes them ('adherent form of the infection'). Difficulty 3 is generous.","suggestion":"Consider difficulty 2."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"A combines the features shared across options ('lifelong' with D, 'whole mouth' with B), so a test-wise student can converge on it. B and C are fairly weak.","suggestion":"Optionally make C a more tempting plan, for example yearly whole-mouth checks with a biopsy only if an ulcer or induration appears."},
+{"check":"ambiguity","severity":"low","detail":"'Close checks' has no interval anywhere in the item or explanation.","suggestion":"Name a usual interval in the explanation only if a cited source supports it."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"A, B and D are each excluded by several box findings (2 years, vital sound teeth, 1 cm off the midline, rubbery rather than bony), so the item is on the easy side of difficulty 2.","suggestion":"Acceptable as the opening item of the case."}
+]},
+{"id":"R08","verdict":"fix","issues":[
+{"check":"ambiguity","severity":"medium","detail":"'Suppose the leading diagnosis is correct' and 'such lesions at this site' never say what is being asked about. The item is answerable only if R07 was answered correctly: a student who chose abscess, cyst or torus gets a meaningless question and loses both marks. It cannot stand alone if shown outside the set.","suggestion":"Name the category without naming R09's tumor: 'The swelling is suspected to be a minor salivary gland tumor. According to National Cancer Institute (NCI) figures, about what share of salivary gland tumors of the palate are malignant?' This confirms R07, so use it only if case answers lock in order. Otherwise replace the item with one that does not depend on R07."},
+{"check":"distractor","severity":"low","detail":"A (about 5%) is not a figure for any major or minor gland and is easy to discard.","suggestion":"Use about 35% (the NCI submandibular figure is 35% to 40%) in place of 5%, and keep the options well separated from 50%."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"'No mucous or squamous cells are seen' is there only to strike out C.","suggestion":"Optionally drop the sentence; the cribriform pattern with nerve invasion already makes A the best of the four."}
+]},
+{"id":"R10","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"C is the only cautious, generically true statement ('can still return or spread'). B argues against itself, D opens with the absolute 'Any', and A is far-fetched. A student can pick C without knowing how adenoid cystic carcinoma behaves.","suggestion":"Use parallel, plausible distractors, for example A: 'It can still return at the original site, but distant spread would have shown by now'; B: 'Five years without disease means the risk now matches that of anyone else'; D: 'It can still spread to the neck nodes, but return at the palate is very unlikely'. Keep C and rewrite the why lines to match."}
+]}
+]

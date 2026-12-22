@@ -1,0 +1,121 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "C and D are non-functional. D (nicotine stomatitis) is not a single swelling and the box says she never smoked. C is ruled out outright by 'not bony hard' and '1 cm off the midline'. That leaves A against B only, and A is the only neoplasm.",
+    "suggestion": "Replace D with a believable non-salivary or reactive cause of a smooth palatal swelling that needs real reasoning to exclude (for example, a soft tissue lesion such as neurofibroma, or a cyst or infection from another source). Consider replacing C as well."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Not bony hard' is an interpretive negative that reads as written only to eliminate torus palatinus.",
+    "suggestion": "Delete it; 'firm, rubbery' already carries the finding."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The share that is malignant rises as the gland gets smaller' (and the cue 'Smaller gland, bigger worry') is contradicted by the cue's own numbers: the sublingual gland is larger than the palatal minor glands but has more than 90% malignancy against about 50%.",
+    "suggestion": "Call it a rough rule across parotid, submandibular and minor glands, with the sublingual gland as a very high outlier."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Naming the National Cancer Institute in the stem and asking for a percentage is source-specific recall. The stem ('share of such lesions... malignant') also shows that R01's answer is something that can be malignant.",
+    "suggestion": "Ask which statement about malignancy risk at this site is most accurate, and keep R01 locked before this item is shown."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is pure recall of a percentage but is tagged cognitive level 2.",
+    "suggestion": "Tag cognitive level 1."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Polymorphous adenocarcinoma, common on the palate (cited in SGL-14), can also show cribriform areas and tumor cells circling nerves. The explanation presents these features as settling adenoid cystic carcinoma without naming this mimic. The key stays the best of the four options offered.",
+    "suggestion": "Add one sentence: polymorphous adenocarcinoma can mimic this; it has bland, uniform nuclei and a mix of growth patterns."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A test-wise student can answer without knowing the tumor. 'Can checkups stop?' after a salivary tumor invites 'No', both 'Yes' options are unsafe on their face, and B (new tumors in other glands as the main risk) is implausible. D is the obvious choice.",
+    "suggestion": "Make all four options plausible follow-up statements and drop the yes/no split, for example: the main late risk is local recurrence or distant (lung) metastasis (key); the main late risk is neck node spread in the first 2 years; recurrence after 5 disease-free years is rare, so yearly self-check is enough; the main late risk is a second primary in the parotid."
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "'The cribriform pattern and nerve invasion identify adenoid cystic carcinoma' is too absolute. Polymorphous adenocarcinoma of the palate can show both and behaves much more indolently, so this teaches an unsafe shortcut.",
+    "suggestion": "State the diagnosis as given (for example, put 'adenoid cystic carcinoma confirmed on pathology' in the explanation or stem) or say the features 'favor' it once the pathologist has excluded polymorphous adenocarcinoma."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The radiograph shows a tooth with its crown inside the lucency, which is the strongest reason a student would pick C. The why line for C argues only from the number of chambers, and the explanation calls it just a 'displaced molar'.",
+    "suggestion": "Add that the lesion engulfs and displaces the tooth and does not form a single sac attached at the cementoenamel junction around the crown."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and C both begin with 'Resection', which narrows a test-wise student to those two or to C. The word 'tumor' in C also hints back that the R05 lesion is a neoplasm, not a cyst.",
+    "suggestion": "Reword A, for example 'Radiation therapy to the lesion', and write C as 'Resection with a margin of surrounding bone'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for C says calcified flecks 'suggest a calcifying epithelial odontogenic tumor, which is benign'. Flecked calcification is not specific and also occurs in some malignant bone and cartilage tumors.",
+    "suggestion": "Say flecks are typical of several mostly benign lesions, such as CEOT, and are less telling than an ill-defined border."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "'Ragged, indistinct border' is the best-known malignancy sign and uses the only alarming wording, so the item is easier than difficulty 2.",
+    "suggestion": "Use neutral wording ('a poorly defined border') or tag difficulty 1."
+   }
+  ]
+ }
+]

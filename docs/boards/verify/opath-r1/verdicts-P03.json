@@ -1,0 +1,110 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Key D is the only option that keeps her under close observation. A ends follow-up, C returns her to routine recall and B treats it as friction, although the box says 'No sharp teeth or appliances'. With 6 years of regrowth, a student can pick D without recognizing proliferative verrucous leukoplakia.",
+    "suggestion": "Make distractors that also follow her: e.g. A 'Excise every plaque with margins, then recheck only if she notices regrowth'; C 'Follow her every 6 months, but biopsy again only if an ulcer or lump appears'. Replace B with a plan not ruled out by one box line, e.g. 'Treat with a topical antifungal and biopsy again only if the plaques persist'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The rationale omits that FDA added prevention of HPV-related oropharyngeal and other head and neck cancers to the Gardasil 9 indication in 2020 under accelerated approval. A student who knows the label could think B is right. This is from reviewer knowledge, not the cited facts.",
+    "suggestion": "Add to why B or the explanation: the FDA indication for throat cancer is an accelerated approval, and confirmation of cancer prevention is still pending."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Three options open 'It is recommended now' or concern timing, and D is the only hedged one. A ('wait until she turns 18') is weak.",
+    "suggestion": "Make A plausible, e.g. 'It is recommended now, but only to prevent genital warts and cervical cancer in girls.' Adjust C so the two do not overlap."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The Chief Complaint is the mother's words, not the patient's.",
+    "suggestion": "Label it, e.g. 'Mother: \"Her doctor brought up...\"'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which finding is most likely to be dysplasia or cancer' is slightly loose wording. C and D describe several patches or bilateral lines although the stem says each adult has one finding.",
+    "suggestion": "'Which finding is most likely to show dysplasia or cancer at its first biopsy?' and 'each have one painless oral condition'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'stays in one spot' in A is redundant with 'present for several months' and reads as a contrast cue against C.",
+    "suggestion": "Shorten A to 'A velvety red patch on the floor of the mouth'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The restrictive word 'only' appears in distractors A and C and not in the key, and A is very weak.",
+    "suggestion": "Reword A as 'Look at each side closely, and palpate it if he reports soreness', or C without 'only' ('feel the areas that turn dark')."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A is nearly dead: the last visit was a cleaning 8 months ago and the numbness is 3 weeks old. C is removed by the vital-teeth line.",
+    "suggestion": "Replace A with another cause of numb chin that needs more reasoning, e.g. 'A primary benign jaw tumor compressing the nerve'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The stem asks what to investigate, which is a diagnosis task rather than planning.",
+    "suggestion": "Consider phase dx."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D is the only option that keeps the lesion under review; A, B and C each dismiss it or contradict the box (C against 'no Candida seen'). D also just restates the finding ('A white lesion remains'), so it can be picked without knowing anything about Candida or dysplasia.",
+    "suggestion": "Add a distractor that also continues care, e.g. 'It is now a low-risk homogeneous leukoplakia, so recheck only if it turns red again', and give the four options a parallel form."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "'Reassess it until the diagnosis is certain' is vague and somewhat misleading. A persistent white patch that does not wipe off, with biopsy-proven mild dysplasia, already has a working diagnosis (leukoplakia with dysplasia). The key, explanation and why D never say what to do: repeat biopsy or referral and continued long-term follow-up. The memory cue 'until it has a name' teaches that it is still unnamed.",
+    "suggestion": "Key, e.g.: 'It is still a leukoplakia with dysplasia, so refer or rebiopsy and keep following it'. Change the cue to 'The yeast left, the patch stayed: it still needs biopsy follow-up.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Candidiasis alone would not leave a white patch once the yeast is gone' is overstated: chronic hyperplastic candidosis can be slow to resolve, and one smear does not exclude hyphae within the epithelium.",
+    "suggestion": "'A patch that persists after treatment with no yeast found cannot be put down to Candida.'"
+   }
+  ]
+ }
+]

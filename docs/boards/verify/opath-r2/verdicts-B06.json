@@ -1,0 +1,9 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem asks about 'the swelling in the photograph', but the history (lip bite, bursts and refills, clear fluid) settles option A without looking at the picture. The photo does match the item (dome-shaped swelling on the lower labial mucosa).", "suggestion": "Acceptable at difficulty 1. To make the photo matter, drop 'Clear fluid came out each time it burst' or make the history less direct."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation says Gardner syndrome's 'jaw lesions are osteomas', and the why for D lists only osteomas and extra or impacted teeth. Cited fact FOB-17 also lists dental cysts, which matters in an item about jaw cysts. D is still clearly wrong: palmar pits and several keratocysts point to Gorlin syndrome.", "suggestion": "Say: 'its characteristic jaw lesions are osteomas, which are radiopaque; it is not linked to multiple keratocysts or palmar pits.'"}
+  ]}
+]

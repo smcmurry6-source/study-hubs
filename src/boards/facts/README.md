@@ -30,6 +30,7 @@ drug-influenced enlargement. Pharmacokinetics basics are `PK-3` onward in `pharm
 | `claim` | The fact in our own words: the exact statement items may rely on. |
 | `conditions` | Qualifiers, exceptions, what not to key, gaps in the sourcing. |
 | `stem_names` | Names a stem must mention when an item cites this fact (`["ADA"]`): for facts whose numbers differ between sources. The lint fails an item that doesn't name one. |
+| `stem_names_for` | Optional, `"figures"`: the stem must name the source only when the item uses one of the claim's figures (in its stem, options, explanation, whys or cue). Leave it out for a contested rule, which always names its source. |
 | `data` | Numbers in structured form, for calculation items (`lint-items.mjs` recomputes an item's `calc` from them). |
 | `cites` | `[{src, loc, quote}]`. `quote` is a short verbatim excerpt from the source (`null` when the source blocks scripts). |
 | `see` | Related fact ids. |

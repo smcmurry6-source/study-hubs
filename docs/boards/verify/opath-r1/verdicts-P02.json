@@ -1,0 +1,181 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Key 'why' (option C) begins with 'Correct.', as does the key 'why' on the other items in this batch; the repo's why-line rule says not to start with Correct/Wrong because the list draws its own marks.",
+    "suggestion": "If that rule applies to this hub, drop the leading 'Correct.' from every key 'why' line in the batch."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that states a plainly mechanical cause ('from cheek chewing'), which points to friction without requiring the student to recognize morsicatio.",
+    "suggestion": "Optionally reword D to 'Shaggy, peeling white patches on both cheeks along the bite line'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only option with findings outside the mouth (distorted nails, patchy dark skin). A student can pick it as 'not a harmless variation' because it is visibly systemic, without knowing dyskeratosis congenita or judging A, C and D.",
+    "suggestion": "Add neutral extraoral or history details to A, C and D (for example, well-controlled hypertension, a few freckles), or make the item a single vignette of the young man that asks for the most appropriate action or the associated risk."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (replace the amalgam) and C (laser vaporization) are weak, so the real choice is between B and D.",
+    "suggestion": "Consider 'Expose a second radiograph at another angle and, if no metal shows, record it as an amalgam tattoo' in place of C."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (parotid duct stones) and D (mumps) do not plausibly explain 2 years of dry eyes and dry mouth, so only B and C compete.",
+    "suggestion": "Consider alternatives such as hypothyroidism-related dryness or IgG4-related disease (with a source)."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'4 points' appears in two options (A and D), and the stem supplies all the weights needed, so the item tests only the threshold plus simple addition; cognitive level 3 is generous.",
+    "suggestion": "Consider cognitive level 2."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation does not mention that pilocarpine needs screening for contraindications (uncontrolled asthma, narrow-angle glaucoma, acute iritis); the box does not address these.",
+    "suggestion": "Add one sentence to the explanation about checking these before prescribing."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only malignancy among the options, and the stem asks which is 'most important to exclude first', so a student can answer without knowing that Sjogren disease raises lymphoma risk. A (stone) and D (mumps) are already ruled out by the stem.",
+    "suggestion": "Replace D (and ideally A) with other malignancies or serious parotid masses, such as mucoepidermoid carcinoma or adenoid cystic carcinoma, and write their 'why' lines."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and D repeat distractors from the first item of this case set.",
+    "suggestion": "Use new options, as above."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Two options are forms of candidiasis, which invites a test-wise student to choose between A and C.",
+    "suggestion": "Optionally replace C with another adherent white lesion such as white sponge nevus (with a source)."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Only the key carries an intensifier ('Aggressive').",
+    "suggestion": "Use 'Medullary thyroid carcinoma'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation omits pheochromocytoma, the other dangerous part of MEN2B, which matters before dental treatment (hypertensive crisis).",
+    "suggestion": "Add a sentence that pheochromocytoma must also be ruled out before elective procedures."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box states the wipe result, so C and D fall at once and the item can be answered without the photograph. The photograph itself fits: creamy curd-like patches on a red soft palate.",
+    "suggestion": "Acceptable as written."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A, B and C contain no plausible predisposing factor, and the box flags 'does not rinse afterward', so the item is very easy.",
+    "suggestion": "Consider a distractor that pairs one real factor with one irrelevant one (for example, former smoking and steroid inhaler)."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R14",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem asks which finding confirms that the infection explains the 'whole plaque', and only C says the whole plaque is gone. It can be answered by wording and logic with no knowledge of hyperplastic candidiasis.",
+    "suggestion": "Turn it into a management decision: at review the plaque is now evenly white but still present; ask for the next step (for example, manage as a potentially malignant lesion with rebiopsy or specialist referral, versus another antifungal course, versus discharge, versus recheck in 12 months)."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A chronic adherent plaque 'first seen today', 3 weeks after antifungal treatment and not recorded at the first visit, is left unexplained.",
+    "suggestion": "Say it was noted at the first visit under the pseudomembranes, or drop 'first seen today'."
+   }
+  ]
+ }
+]
