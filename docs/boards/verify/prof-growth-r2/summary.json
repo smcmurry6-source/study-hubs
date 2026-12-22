@@ -1,0 +1,150 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "D names the four abilities directly. Students can select the capacity criteria without assessing any evidence of how the patient understands or weighs this choice, so cognitive level 3 looks high.",
+          "suggestion": "Use cognitive level 2, or give examples of her reasoning and ask which ability still needs assessment."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "B lists the four abilities outright. Students can recognize the definition of capacity without interpreting the patient's responses, so cognitive level 3 appears high.",
+          "suggestion": "Use a lower cognitive level or give examples of what the patient says and ask which ability needs further assessment."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The stem establishes capacity for this decision. The explanation and the A and C rationales switch to “competent adult,” which blurs the distinction between clinical capacity and legal competence taught in R04’s ICR-14 record.",
+          "suggestion": "Refer to “an adult with capacity for this decision” throughout the explanation and the A and C rationales."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says she declines 'every alternative' even though R02 explicitly includes no treatment among the alternatives. B remains the clear next step.",
+          "suggestion": "Say she 'declines extraction and all other proposed treatments' to make clear that she elects no treatment."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and D use different legal explanations but both let the teen authorize extraction despite a maternal refusal. R06 has already emphasized the mother’s authority, making both easy to discard together.",
+          "suggestion": "Keep D and replace A with “Her mother’s consent also establishes the teen’s assent.” Explain that assent expresses the adolescent’s own agreement."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0173",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

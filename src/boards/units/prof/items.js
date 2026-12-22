@@ -22,7 +22,7 @@ const items = [
     id: "b-prof-0101",
     case: "c-prof-0001",
     phase: "prof",
-    checked: null,
+    checked: { on: '2026-12-22', by: 'verify', round: 2 },
     stem: "State law permits documented telephone consent for this extraction. Under AAPD guidance, how can the dentist obtain permission to extract tooth 19 today?",
     choices: [
       "Have the grandmother sign the consent form, as the adult who brought her",
@@ -49,7 +49,7 @@ const items = [
     id: "b-prof-0102",
     case: "c-prof-0001",
     phase: "prof",
-    checked: null,
+    checked: { on: '2026-12-22', by: 'verify', round: 2 },
     stem: "The grandmother notes that the mother signed the office's general consent form at the new-patient visit, agreeing to \"any and all treatment deemed necessary.\" Under AAPD guidance, does that form cover today's extraction?",
     choices: ["No; consent must be specific to the procedure, and blanket wording is too broad","Yes; the mother's signature already on file covers all necessary care","No; a general consent form expires 12 months after it is signed","No; federal law requires a newly signed consent form at every visit"],
     answer: 0,
@@ -72,7 +72,7 @@ const items = [
     id: "b-prof-0103",
     case: "c-prof-0001",
     phase: "prof",
-    checked: null,
+    checked: { on: '2026-12-22', by: 'verify', round: 2 },
     stem: "According to AAPD guidance, what part does the 15-year-old's own agreement to the extraction play in the decision?",
     choices: ["Her consent is legally valid and makes the mother's permission unnecessary","Her assent is sought, but her mother is the one who gives consent","Her assent is not sought, because the mother's view alone counts","Her assent overrides the mother's decision if the two disagree"],
     answer: 1,
@@ -92,7 +92,7 @@ const items = [
     sec: "prof-capacity" },
 
   { ...BASE, added: "2026-12-21",
-    id: "b-prof-0173",
+    id: "b-prof-0173", checked: { on: '2026-12-22', by: 'verify', round: 2 },
     case: "c-prof-0001",
     phase: "plan",
     fixed: false,
@@ -199,7 +199,7 @@ const items = [
     id: "b-prof-0109",
     case: "c-prof-0003",
     phase: "plan",
-    checked: null,
+    checked: { on: '2026-12-22', by: 'verify', round: 2 },
     stem: "Under Section 1557, which interpretation arrangement must the practice offer for the discussion about removing tooth 30?",
     choices: [
       "Her grandson, who came with her and offers to help",
@@ -223,7 +223,7 @@ const items = [
     sec: "prof-communication" },
 
   { ...BASE, added: "2026-12-21",
-    id: "b-prof-0174",
+    id: "b-prof-0174", checked: { on: '2026-12-22', by: 'verify', round: 2 },
     case: "c-prof-0003",
     phase: "plan",
     stem: "The dentist explains the diagnosis, what removing tooth 30 involves and how it could help her. They also discuss the risks and benefits of each reasonable alternative, including no treatment. Which question must the dentist still address to complete the clinical disclosure?",
@@ -252,7 +252,7 @@ const items = [
     id: "b-prof-0111",
     case: "c-prof-0003",
     phase: "prof",
-    checked: null,
+    checked: { on: '2026-12-22', by: 'verify', round: 2 },
     stem: "Through an interpreter, the dentist has explained why tooth 30 should come out. Following AHRQ's health literacy guidance, what is the best way to check that she understood?",
     choices: [
       "Ask her, \"Do you understand everything I have just explained?\"",
@@ -279,7 +279,7 @@ const items = [
     id: "b-prof-0112",
     case: "c-prof-0003",
     phase: "dx",
-    checked: null,
+    checked: { on: '2026-12-22', by: 'verify', round: 2 },
     stem: "Her daughter phones from another state, says her mother \"can't decide for herself,\" and asks that the tooth be removed anyway. What determines whether she can make this decision herself?",
     choices: [
       "Her daughter's opinion, since family members know her best",
@@ -302,7 +302,7 @@ const items = [
     id: "b-prof-0113",
     case: "c-prof-0003",
     phase: "prof",
-    checked: null,
+    checked: { on: '2026-12-22', by: 'verify', round: 2 },
     stem: "The dentist finds that she can make this decision herself. After a full discussion through the interpreter, she still declines the extraction and every alternative. What should the dentist do next?",
     choices: [
       "Ask her daughter to consent to the extraction by telephone",
@@ -986,7 +986,7 @@ const items = [
     sec: "prof-abuse" },
 
   { ...BASE, added: "2026-12-21",
-    id: "b-prof-0175",
+    id: "b-prof-0175", checked: { on: '2026-12-22', by: 'verify', round: 1 },
     phase: "dx",
     fixed: false,
     pbox: {"patient": "Female, 9 years old", "cc": "\"My tooth has hurt for four months.\"", "hx": ["Seasonal allergies", "Mother brings her today"], "findings": ["Deep caries in tooth 30"]},
@@ -1419,7 +1419,7 @@ const items = [
 const cases = [
   { id: "c-prof-0001", units: ["prof"],
     box: {"patient":"Female, 15 years old","cc":"\"My lower left back tooth has been killing me for four days.\"","hx":["No medical conditions","Ibuprofen 400 mg as needed, bought over the counter, last dose this morning","Last dental visit 14 months ago at this office (new-patient examination)","No known drug allergies","Lives with her mother, who has sole legal custody after a divorce (copy of the custody order in the chart); 10th grade; plays club soccer","Brought today by her maternal grandmother, who drives her to most appointments; no written authorization from the mother for the grandmother is on file"],"findings":["BP 112/70, pulse 92, temperature 98.8 °F","Tooth 19: large carious lesion extending into the furcation; tender to percussion; no swelling","Periapical radiograph, tooth 19: caries reaching the pulp and the furcation; apical radiolucency on the mesial and distal roots","The dentist and the patient agree that tooth 19 is not restorable; the plan is extraction today","The mother is at work and can be reached by phone","The patient says she wants the tooth \"out today\", and that she cried through a filling at another office last year and \"hated every second\""]},
-    stim: [], items: ["b-prof-0101", "b-prof-0102", "b-prof-0103", "b-prof-0173"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-prof-0101", "b-prof-0102", "b-prof-0103", "b-prof-0173"], beats: {}, added: ADDED, checked: { on: '2026-12-22', by: 'verify', round: 2 } },
 
   { id: "c-prof-0002", units: ["prof"],
     box: {"patient":"Male, 6 years old","cc":"Mother: \"He fell off the couch and hit his mouth.\" (yesterday evening)","hx":["Attention-deficit/hyperactivity disorder","Methylphenidate extended-release 18 mg each morning","Missed his last two recall appointments; last seen 11 months ago with no caries","No known drug allergies","Lives with his mother, her boyfriend and a 2-year-old sister; first grade"],"findings":["Brought by his mother; her boyfriend waits in the reception area","Pulse 104; temperature 98.6 °F; quiet, looks at his mother before answering and does not say how he was hurt","Tooth E displaced palatally and mobile; tooth F intact; fresh 1 cm laceration of the upper lip; torn maxillary labial frenum","Bruises on both cheeks: purple on the left, yellow-green on the right","Upper left arm, seen when he takes off his jacket: two opposing curved rows of small bruises forming an oval; intercanine distance measured at 3.5 cm","Asked again later, the mother says he fell at the playground"]},
@@ -1427,7 +1427,7 @@ const cases = [
 
   { id: "c-prof-0003", units: ["prof"],
     box: {"patient":"Female, 68 years old","cc":"\"I don't want you to pull my tooth.\" (in Spanish, as translated by her grandson; lower right pain for 2 weeks)","hx":["Type 2 diabetes; hypertension","Metformin 1,000 mg twice daily; amlodipine 5 mg daily","Last dental visit 6 years ago, in another country","Allergy: sulfa drugs (rash)","Speaks Spanish; reads and speaks little English; finished fourth grade","Lives alone, pays her own bills and takes the bus to her appointments; her daughter lives in another state"],"findings":["BP 142/86, pulse 80, temperature 99.1 °F; random blood glucose by fingerstick 168 mg/dL","Tooth 30: fractured to the gingiva with recurrent caries; tender to percussion; localized buccal swelling, no fever","Periapical radiograph, tooth 30: caries into the pulp chamber; 5 mm apical radiolucency on the distal root","The dentist judges tooth 30 nonrestorable","The practice accepts Medicaid; the front-desk receptionist speaks some Spanish and has no interpreter training","Her 12-year-old grandson came with her and offers to translate"]},
-    stim: [], items: ["b-prof-0109", "b-prof-0174", "b-prof-0111", "b-prof-0112", "b-prof-0113"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-prof-0109", "b-prof-0174", "b-prof-0111", "b-prof-0112", "b-prof-0113"], beats: {}, added: ADDED, checked: { on: '2026-12-22', by: 'verify', round: 2 } },
 
   { id: "c-prof-0004", units: ["prof"],
     box: {"patient":"Male, 44 years old","cc":"\"My gums bleed when I brush, and my old dentist retired.\" (3 months)","hx":["HIV infection, diagnosed 2015; hyperlipidemia","Bictegravir/emtricitabine/tenofovir alafenamide (Biktarvy®) one tablet daily; atorvastatin 20 mg daily","Last dental cleaning 2 years ago","No known drug allergies","Smokes 1 pack a day for 25 years; says he has been \"thinking about quitting sometime in the next few months\" but has not picked a date","Warehouse shift supervisor; lives with his partner"],"findings":["BP 128/82, pulse 76","Labs from his physician last month: HIV viral load undetectable; CD4 count 720 cells/µL; platelets 240,000/µL","Generalized 4-6 mm probing depths with bleeding on probing; heavy subgingival calculus","Radiographs: generalized horizontal bone loss to the middle third of the roots","Plan: scaling and root planing in four quadrants","He wrote his HIV status on the health history form and asks who will see it"]},
