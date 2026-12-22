@@ -6,6 +6,7 @@ const R1x1 = {"on":"2026-12-16","by":"claude checker x1, stage 4 (verify/oms-r1;
 const R1x2 = {"on":"2026-12-16","by":"claude checker x2, stage 4 (verify/oms-r1)","round":1};
 const R2 = {"on":"2026-12-16","by":"claude checker x2, stage 4b (verify/oms-r2)","round":2};
 const R3 = {"on":"2026-12-16","by":"claude checker x2, stage 4b (verify/oms-r3)","round":3};
+const ADDED2 = '2026-12-22'; // the three that replace 0123, 0133 and 0137
 const BASE = {
   lec: 'oms', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -459,6 +460,26 @@ const items = [
     hy: "No adjunct (brush cytology, toluidine blue, autofluorescence) replaces a biopsy of a suspicious lesion: the ADA rule, renewed in its 2026 living guideline."
   },
   { ...BASE,
+    id: "b-oms-0149",
+    case: "c-oms-0007",
+    phase: "plan",
+    added: ADDED2,
+    stem: "Given his findings and the ADA's advice on suspicious oral lesions, which step is best for diagnosing the patch?",
+    choices: ["Excisional biopsy, removing all of the patch","Fine needle aspiration of the patch's firm base","Incisional biopsy, sampling part of the patch","Denture reline, then biopsy if the patch persists"],
+    answer: 2,
+    fixed: false,
+    ex: "A large, firm, ulcerated red-and-white patch in a heavy smoker and drinker may be malignant, and the ADA calls for biopsy or referral without delay. Incisional biopsy suits large or possibly malignant lesions because it leaves the borders that a surgeon would measure a wide resection from. The tempting answer is excisional biopsy, which samples everything and so minimizes sampling error, but it would remove those borders.",
+    why: ["Values full sampling over later treatment: excision minimizes sampling error, but it is avoided when malignancy is a concern because it takes away the borders needed for a definitive resection.","Borrows the test for a neck lump: needle aspiration is used to assess those, and he has no palpable nodes. For a suspicious patch of oral mucosa, tissue biopsy is the first choice.","Correct. Incisional biopsy is used for large or possibly malignant lesions, and it leaves the borders in place for definitive resection.","Blames the denture: the flange does not touch the area and an adjustment 6 weeks ago changed nothing, so a reline only delays the biopsy."],
+    cue: "Large or maybe malignant? Sample a part and leave the borders for the surgeon.",
+    refs: ["BX-5","BX-1","BX-2","BX-10"],
+    cc: "CC32",
+    fk: "FK6",
+    cog: 3,
+    diff: 2,
+    concept: "incisional-vs-excisional",
+    sec: "oms-biopsy"
+  },
+  { ...BASE,
     id: "b-oms-0124",
     case: "c-oms-0007",
     phase: "tx",
@@ -635,6 +656,25 @@ const items = [
     hy: "When to remove a third molar (AAOMS: disease or high risk, decide before about 25; NICE: pathology only, a second pericoronitis) is a standing INBDE question."
   },
   { ...BASE,
+    id: "b-oms-0150",
+    phase: "plan",
+    added: ADDED2,
+    stem: "A 16-year-old's tooth 32 is free of disease but impacted against tooth 31, blocking its eruption. The developing roots of tooth 32 lie well clear of the mandibular canal. Which plan for tooth 32 fits the AAOMS position?",
+    choices: ["Active surveillance until about age 25","Removal without waiting for disease","Coronectomy, leaving the roots in place","Surgical exposure to help it erupt"],
+    answer: 1,
+    fixed: false,
+    ex: "AAOMS favors removing a disease-free third molar in certain situations, and one is a third molar that keeps the second molar from erupting. The tempting answer is surveillance, which suits a disease-free tooth with no such problem; here waiting would leave tooth 31 blocked.",
+    why: ["Applies the rule for a healthy tooth that causes no problem. About 25 is the age to have decided by, not a reason to wait while tooth 31 stays blocked.","Correct. AAOMS favors removal of a disease-free third molar when it prevents the second molar from erupting.","Coronectomy is considered when the roots are intimately related to the canal; these roots lie well clear of it.","Exposure is one of the options AAOMS lists for third molars, but it leaves tooth 32 in the path of tooth 31, which is the problem to solve."],
+    cue: "No disease can still mean remove: a third molar blocking the second molar comes out.",
+    refs: ["TMX-2","TMX-1","TMX-12"],
+    cc: "CC32",
+    fk: "FK1",
+    cog: 2,
+    diff: 2,
+    concept: "third-molar-indications",
+    sec: "oms-third-molars"
+  },
+  { ...BASE,
     id: "b-oms-0134",
     phase: "tx",
     fmt: "except",
@@ -692,6 +732,26 @@ const items = [
     cog: 2,
     diff: 1,
     concept: "oac-diagnosis",
+    sec: "oms-complications"
+  },
+  { ...BASE,
+    id: "b-oms-0151",
+    phase: "dx",
+    fmt: "except",
+    added: ADDED2,
+    stem: "A lingual nerve injury during removal of tooth 17 is classed as axonotmesis. Each of the following fits this class of injury EXCEPT one. Which is the EXCEPTION?",
+    choices: ["The axons of the nerve are disrupted","The nerve trunk remains in continuity","It falls within Sunderland grades II to IV","It typically resolves within 4 to 6 weeks"],
+    answer: 3,
+    fixed: false,
+    ex: "In axonotmesis the axons are broken but the nerve is still continuous, so recovery waits for axons to regrow and takes months. Resolving within 4 to 6 weeks is typical of neurapraxia, where only the myelin is damaged. The tempting choice is continuity, but it is complete transection, neurotmesis, that breaks the nerve's continuity.",
+    why: ["Fits: disrupted axons separate axonotmesis from neurapraxia, in which the axons stay intact.","Fits: the connective tissue still holds the nerve together. Continuity is lost in neurotmesis.","Fits: Sunderland split axonotmesis into grades II to IV by how much connective tissue is damaged; grade I is neurapraxia and grade V is neurotmesis.","Correct. This is the exception: recovery in 4 to 6 weeks is typical of neurapraxia, while axonotmesis recovers over months as the axons regrow."],
+    cue: "Neurapraxia: weeks. Axonotmesis: months. Neurotmesis: needs repair.",
+    refs: ["NVI-4"],
+    cc: "CC18",
+    fk: "FK1",
+    cog: 1,
+    diff: 2,
+    concept: "nerve-injury-classes",
     sec: "oms-complications"
   },
   { ...BASE,
@@ -932,7 +992,7 @@ const cases = [
     stim: [], items: ["b-oms-0118","b-oms-0119","b-oms-0120","b-oms-0121"], beats: {}, added: ADDED, checked: R3 },
   { id: "c-oms-0007", units: ["oms"],
     box: {"patient":"Male, 62 years old","cc":"\"There's a sore spot under my tongue that won't go away.\" (about 2 months)","hx":["Hypertension; gastroesophageal reflux","Amlodipine 5 mg daily; omeprazole 20 mg daily","Lower removable partial denture, 8 years old; clasp and flange adjusted 6 weeks ago with no change in the sore","No known drug allergies","Smokes 20 cigarettes a day for 40 years; drinks 3 to 4 beers a day"],"findings":["BP 142/88 mmHg, pulse 76/min","Left floor of mouth and ventral tongue: 2.5 x 1.5 cm red-and-white patch with a 6 mm central ulcer, firm at its base, not tender","Denture flange does not touch the area","No palpable cervical lymph nodes","Generalized moderate plaque; teeth 18, 19 and 30 replaced by the partial denture"]},
-    stim: [], items: ["b-oms-0122","b-oms-0124"], beats: {}, added: ADDED, checked: R2 }
+    stim: [], items: ["b-oms-0122","b-oms-0149","b-oms-0124"], beats: {}, added: ADDED, checked: R2 }
 ];
 
 module.exports = { items, cases };
