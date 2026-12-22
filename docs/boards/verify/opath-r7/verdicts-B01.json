@@ -1,0 +1,22 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The photograph shows fairly bright red mucosa bordering the white patch, most on the right of the image. A student could read this as a mixed red-and-white lesion. The box says only that there are no 'other' red changes.", "suggestion": "Add to Findings: 'the surrounding mucosa looks like normal floor-of-mouth tissue; the patch itself is evenly white.'"},
+    {"check": "distractor", "severity": "low", "detail": "B (leukoedema) is weak: it is a change of the buccal mucosa and sometimes the lateral tongue, so the site alone removes it, and the box also reports the stretch test.", "suggestion": "Acceptable at this level. A stronger alternative would be another white lesion that can occur on the floor of mouth, such as lichen planus."},
+    {"check": "style", "severity": "low", "detail": "The 'why' line for the keyed option in R01 to R05 starts with 'Correct.'. The repository's why-line rule says not to start with 'Correct' or 'Wrong', because the list draws its own marks.", "suggestion": "Remove the leading 'Correct.' from option C in R01 and R02, A in R03, B in R04 and D in R05."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C is the only option that commits to no finding. B and D each add a 'would have made the patch ...' claim that a test-wise student can reject on form.", "suggestion": "Optionally give one distractor the same open shape as the key, for example 'Only extra keratin is implied; dysplasia has been ruled out clinically'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A is the only direct action with no 'if' step, and the word 'now' stands against B's '6 months'. B is very easy to reject.", "suggestion": "Optionally shorten B's interval to '2 weeks' and explain that the patch has already persisted for months and failed an antifungal trial."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Lower the chance of trouble from the patch' is vague. It does not say whether this means progression to cancer, symptoms or spread of the patch.", "suggestion": "Use 'lower the chance that this patch gets worse or turns into cancer'."},
+    {"check": "distractor", "severity": "low", "detail": "C (switch to smokeless tobacco) is an obvious strawman, so the item is very easy. This matches the difficulty 1 tag.", "suggestion": "Optionally replace C with a more tempting choice, such as having the patch removed and continuing as before."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The stem contradicts itself. It states 'The patch stays evenly white, and he returns for regular checks' and then asks about a later change. The keyed answer D (new speckled red areas) means the patch does not stay evenly white.", "suggestion": "Use 'Suppose the biopsy shows no dysplasia or cancer. The patch is evenly white, and he is placed on regular checks. Which change at a later visit would raise the most concern for cancer?'"},
+    {"check": "ambiguity", "severity": "low", "detail": "'Testing finds no dysplasia or cancer' is vague after R03, which teaches that only a biopsy settles this (cytology or dye would not).", "suggestion": "Say 'the biopsy shows'."},
+    {"check": "citation", "severity": "low", "detail": "The meta-analysis figures compare lesion types and sizes, not changes seen during follow-up. 'The stronger warning sign of the two' extends them to a new change, although the key itself is sound.", "suggestion": "Word it as 'the non-homogeneous type carried a higher relative risk than larger size'."}
+  ]}
+]

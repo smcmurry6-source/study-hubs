@@ -225,6 +225,9 @@ handover page.
    - [x] U14 Anesthesia Part B (2026-12-22). All 36 checked, 13 across three cases.
    - [x] U18 Professionalism Part B (2026-12-22). All 72 checked, 22 across five cases.
      See the [handoff](../../docs/boards/NEXT.md) for the ten-question samples and annual source checks.
+   - [x] U5 oral pathology and oral medicine Part A (2026-12-22, #677). Twelve sections, 201 facts and an 87-question plan.
+   - [x] U5 Part B (2026-12-22). All 87 checked, 42 across ten cases.
+   - [ ] U5 source review. Add records for the lines the [handoff](../../docs/boards/NEXT.md) lists as general teaching.
    - [x] U12 pediatric dentistry Part A on the Boards branch (2026-12-15). Ten sections and a 60-question plan.
    - [x] U12 Part B. All 60 questions checked, including 24 in six cases (2026-12-15).
    - [ ] U12. Recheck the shared sources online.

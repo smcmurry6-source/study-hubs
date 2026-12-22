@@ -5,8 +5,8 @@
  "plan": {
   "cog": {
    "1": 9,
-   "2": 56,
-   "3": 22
+   "2": 57,
+   "3": 21
   },
   "negatives": {
    "count": 10,
@@ -40,7 +40,8 @@
    "Fact gaps (INBDE topics no record covers): acute bacterial sialadenitis; burning mouth syndrome; erosion against ulcer; Tzanck cells (ULV-12); eye referral for mucous membrane pemphigoid (ULV-14); urgent hospital referral for Stevens-Johnson syndrome as a quoted step (ULV-18); the recall interval after cancer treatment (OBR-6); telling the patient and documenting a suspicious lesion (OBR-7); the classic malignant node (OCA-6); the two-thirds rule of the adenomatoid odontogenic tumor (OTU-6); keratocyst recurrence as a number (OCY-7); alkaline phosphatase in Paget disease (FOB-9); aspirating a jaw lucency before opening it (BX-10); a margin of normal tissue in an incisional biopsy (BX-6); epulis fissuratum treatment beyond PPS-10.",
    "Part B writes ids b-opath-0101 on; cases c-opath-0001 to c-opath-0010. Blueprint dated 2026-12-22.",
    "87 items, three more than BUILD_SPEC 3.1 first gave the unit: Sam added oral-cancer-risk-factors, visual-tactile-exam and oral-melanoma-sites on 2026-12-22 without taking any out. All are standalones. The same day Sam asked for the last item of c-opath-0009 to have a key other than biopsy or referral, so that key is left to four items.",
-   "A fact marked stem_names_for \"figures\" (38 of this unit's) makes the stem name its source only when the item uses one of its figures; OPM-7, OCA-13 and SGL-5 always do. PGL-9: key the two sites together, never ranked against each other."
+   "A fact marked stem_names_for \"figures\" (38 of this unit's) makes the stem name its source only when the item uses one of its figures; OPM-7, OCA-13 and SGL-5 always do. PGL-9: key the two sites together, never ranked against each other.",
+   "Part B, 2026-12-22: the review rounds reworded some stems and distractors, so where a row here and items.js differ, items.js is the checked one."
   ]
  },
  "sections": [
@@ -1379,14 +1380,14 @@
    "units": [
     "opath"
    ],
-   "outline": "Bilateral lacy white lines with tongue erosions in a woman with an amalgam, a long-standing ACE inhibitor and no new drug. Items: recognition from the photograph (oral lichen planus); the finding that argues against a contact reaction to the amalgam (the same changes on the left side, where nothing touches); the microscopic picture; treatment of the painful erosions (topical corticosteroid with an antifungal); and what the symptom-free white lines need (no drug, yearly checks). The box never says lacy, reticular, striae, symmetric or lichenoid; it says only that both cheeks look the same. Items 2 to 5 never name the disease. The photograph is small (374 px): the lacy lines are visible, so the item asks only for recognition. Item 3 is asked before any treatment and says \"if a sample were taken\".",
+   "outline": "Bilateral lacy white lines with tongue erosions in a woman with an amalgam, a long-standing ACE inhibitor and no new drug. Items: recognition from the photograph (oral lichen planus); the finding that argues against a contact reaction to the amalgam (the same changes on the left side, where nothing touches); the microscopic picture; treatment of the painful erosions (topical corticosteroid); and what the symptom-free white lines need (no drug, yearly checks). The box never says lacy, reticular, striae, symmetric or lichenoid; it says only that both cheeks look the same. Items 2 to 5 never name the disease. The amalgam is on tooth 29, outside the photograph: reviewers found no filling in view (2026-12-22). The photograph is small (374 px): the lacy lines are visible, so the item asks only for recognition. Item 3 is asked before any treatment and says \"if a sample were taken\".",
    "box": {
     "patient": "Female, 53 years old",
     "cc": "\"My cheeks burn when I eat anything spicy, and the sides of my tongue are sore.\" (8 months)",
     "hx": [
      "Hypothyroidism; hypertension",
      "Levothyroxine 75 mcg daily for 10 years; lisinopril 10 mg daily for 7 years; no new medicines in the past 2 years",
-     "Occlusal amalgam on tooth 30 placed 16 years ago; no restorations in the lower left quadrant",
+     "Amalgam in tooth 29, placed 16 years ago; no restorations on the left side",
      "No history of transplant",
      "Allergy to penicillin (hives)",
      "Never smoked; does not drink alcohol; school librarian"
@@ -1394,9 +1395,10 @@
     "findings": [
      "BP 128/78 mmHg, pulse 70/min",
      "Right cheek: see photograph; the left cheek looks the same; the white changes do not rub off and do not fade on stretching",
-     "Tongue: two shallow, tender erosions on the right and left lateral borders, each edged by fine white lines",
+     "Tongue: two shallow, tender erosions, one on the right and one on the left lateral border, each edged by fine white lines",
      "Gingiva, palate and skin normal",
-     "Tooth 30 amalgam lies against the right cheek; margins intact",
+     "Tooth 29 (outside the photograph): worn amalgam that extends onto the cheek surface, where it touches the right cheek; margins intact to an explorer",
+     "Tooth 31: caries, planned for a filling",
      "No palpable cervical lymph nodes"
     ]
    },
@@ -1424,7 +1426,7 @@
       "WRL-16"
      ],
      "cog": 3,
-     "stem": "Asks which finding argues most strongly against a reaction to the amalgam on tooth 30 as the cause (key: the same changes on the left, where no restoration touches the tissue; distractors the age of the amalgam, its intact margins, the soreness with spicy food)."
+     "stem": "Asks which finding argues most strongly against a reaction to the amalgam on tooth 29 as the cause (key: the same changes on the left, where no restoration touches the tissue; distractors the age of the amalgam, its intact margins, the soreness with spicy food)."
     },
     {
      "phase": "dx",
@@ -1448,7 +1450,7 @@
       "AV-1"
      ],
      "cog": 2,
-     "stem": "Asks the first treatment for the sore tongue areas (key: a topical corticosteroid together with an antifungal; distractors replacing the amalgam, valacyclovir, a systemic antibiotic)."
+     "stem": "Asks the first treatment for the sore tongue areas (key: a corticosteroid gel on the erosions; distractors prednisone tablets, tacrolimus ointment, nystatin alone)."
     },
     {
      "phase": "fu",
@@ -1459,7 +1461,7 @@
       "OBR-5"
      ],
      "cog": 3,
-     "stem": "Four months later nothing is sore and only the white lines remain. Asks the best plan (key: no drug now, with an exam every year because of a small cancer risk; distractors continuing the same drugs for life, surgical removal of the lines, discharge because the condition carries no cancer risk). Offer no biopsy option: sources differ on it (WRL-13)."
+     "stem": "Four months later nothing is sore and only the white lines remain. Asks the best plan (key: stop the gel and examine her mouth every year; distractors pair staying on the gel with yearly checks, and either choice about the gel with a visit only if soreness returns). Offer no biopsy option: sources differ on it (WRL-13)."
     }
    ]
   },
@@ -1725,7 +1727,7 @@
       "WRL-4"
      ],
      "cog": 2,
-     "stem": "Asks the most likely origin of the swelling (key: a minor salivary gland tumor; distractors torus palatinus, periapical abscess from tooth 3, nicotine stomatitis)."
+     "stem": "Asks the most likely origin of the swelling (key: a minor salivary gland tumor; distractors torus palatinus, periapical abscess from tooth 3, nasopalatine duct cyst)."
     },
     {
      "phase": "dx",
@@ -1756,8 +1758,8 @@
       "SGL-11",
       "SGL-13"
      ],
-     "cog": 3,
-     "stem": "She is well 5 years after treatment and asks whether visits can stop. Asks the best answer (key: no, because this slow-growing disease often returns or spreads to distant sites late)."
+     "cog": 2,
+     "stem": "Five years after treatment for adenoid cystic carcinoma she asks why her checkups go on. Asks the usual pattern after treatment (key: frequent return at the first site and late distant spread)."
     }
    ]
   },
