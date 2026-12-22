@@ -1,0 +1,204 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The box already gives the microscopy, then the stem says 'The mass is removed and examined under the microscope', which is redundant and out of order.",
+    "suggestion": "Shorten the stem to 'What is the most likely diagnosis?'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The microscopy line is close to the textbook definition of pyogenic granuloma, and pregnancy plus a bleeding gingival mass already points to it. Acceptable at difficulty 1.",
+    "suggestion": "Optionally describe the histology less definitionally, e.g. 'many small, thin-walled channels lined by endothelium in loose, inflamed tissue'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "No size is given in the box, and the photograph has no scale. Size is the main minor-versus-major criterion, yet the explanation says 'The sores are small' and why C says 'his are small'. The rationale relies on a fact the student never gets.",
+    "suggestion": "Add to Findings, e.g. 'Ulcer 6 mm across; earlier sores were about the same size'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The history supplies every exclusion (never on lip border, gums or hard palate; no blisters; no scars), so the photograph is not needed. D (primary syphilis) is a weak distractor for a tender sore recurring for 9 years.",
+    "suggestion": "Trim one pertinent negative. Consider herpetiform aphthae or a braces-related traumatic ulcer in place of D."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D does not mention the most useful contrast: a chancre is typically painless and firm, and this sore is tender.",
+    "suggestion": "Add 'A chancre is usually painless and firm' to why D."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only option that acts now without a condition. A, C and D all follow the pattern 'biopsy only if/again if ...'. B is also the only option that repeats 'dysplasia' from the box. A test-wise student can pick B without knowing the content.",
+    "suggestion": "Make the options parallel, e.g. give at least one distractor an immediate action (excise the whole patch and discharge; refer for repeat biopsy only to rule out Candida) and have a distractor mention dysplasia."
+   },
+   {
+    "check": "key",
+    "severity": "medium",
+    "detail": "He smokes half a pack a day, and the keyed plan omits tobacco cessation, which the cited OPM-20 calls the first step of definitive management. Only distractor A includes 'help him quit', so a student who rightly wants cessation in the plan is pulled to A.",
+    "suggestion": "Add cessation to B, e.g. 'Leukoplakia with dysplasia: help him quit, biopsy again or refer, and keep following', or put cessation in all four options."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "No why line or explanation says why 'smoking keratosis' is the wrong interpretation.",
+    "suggestion": "Add to why A that a patch with dysplasia cannot be labeled a simple smoking keratosis."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The bite history plus burst-and-refill with clear fluid answers the item without the photograph. Acceptable at difficulty 1.",
+    "suggestion": "Optionally drop 'bit his lower lip' from the history or the fluid detail, so the photograph carries more weight."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The photograph shows a firm-looking pink-red dome rather than the classic bluish translucent mucocele, so students may wonder about color. The explanation mentions 'reddish color' only in passing.",
+    "suggestion": "Add that a mucocele can look pink or red rather than blue, especially after repeated rupture."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A and B hinge on the restrictive word 'only', and C ends follow-up. D is the only open-ended, inclusive plan, so it can be chosen on wording alone.",
+    "suggestion": "Remove 'only' and write equally complete plans, e.g. A 'Remove all the plaques by laser and follow the treated sites closely'; B 'Recheck every 6 months and biopsy again if an ulcer or lump appears'."
+   },
+   {
+    "check": "key",
+    "severity": "low",
+    "detail": "No option mentions specialist involvement. A general dentist would normally co-manage proliferative verrucous leukoplakia with an oral medicine specialist or oral surgeon.",
+    "suggestion": "Word D as 'Refer to a specialist for close lifelong follow-up, with new biopsies of any site that changes', adding referral to some distractors to stay parallel."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Some reviews advise a basic blood screen (CBC, ferritin, folate, B12) for any persistently recurring aphthae, so 'no search' for D is slightly absolute. D is still clearly the best exception.",
+    "suggestion": "Note in the explanation that a basic blood screen may still be reasonable if ulcers are frequent or worsening."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "medium",
+    "detail": "Why C says lingual varices are 'not a sign of systemic disease' (from DVC-18, a single review). Several studies and pooled analyses report an association between sublingual varices and hypertension and age, and this patient is given high blood pressure, so the line teaches a disputed claim as settled.",
+    "suggestion": "Reword why C: 'Dilated veins that are very common in older people; they need no treatment (some studies link them with high blood pressure, but they are not a disease of the mouth).' Or drop the blood pressure from option C."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only 'white plaque'. A, B and C read as descriptions of familiar normal variants, so D can be picked without recognizing dyskeratosis congenita.",
+    "suggestion": "Describe D more neutrally, e.g. 'White patches on the tongue'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "high",
+    "detail": "D is literally B plus C (both exposures) and A is a reduced exposure, so any student picks 'more exposures' without knowing anything about tobacco-alcohol synergy.",
+    "suggestion": "Rewrite to test the content: ask how combined heavy smoking and drinking affect risk compared with each alone (less than additive / additive / multiplicative / greater than multiplicative), or compare patients where no option contains all the others' exposures."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'None has ... any other known risk factor' comes before the options introduce smoking and drinking, so it reads as if nobody has any risk factor.",
+    "suggestion": "Say 'Apart from the tobacco and alcohol histories below, none has ...'."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the only option with an intensifying adjective ('Aggressive'), which signals it as the urgent one.",
+    "suggestion": "Use 'Medullary thyroid carcinoma'."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The panoramic image is blurry. Attachment at the neck of the tooth, which the explanation, why D and the memory cue present as seen, is hard to confirm on it.",
+    "suggestion": "Say the radiolucency surrounds the crown, and give attachment at the cementoenamel junction as the defining feature rather than something visible here."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "An unerupted tooth 20 is normal at age 11, and the deeply carious primary molars raise an inflammatory (radicular or inflammatory follicular) cyst. No radicular cyst option is offered, so the key stands.",
+    "suggestion": "Mention in the explanation that infection from a carious primary molar can also produce an inflammatory dentigerous cyst."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The explanation says 'The most important step is to stop the suspected drug' and nothing about emergency care. A dental student could take it to mean stopping lamotrigine and reviewing later, which is unsafe for Stevens-Johnson syndrome.",
+    "suggestion": "Say: 'Send her to an emergency department immediately and have the suspected drug (lamotrigine) stopped at once.'"
+   }
+  ]
+ }
+]
