@@ -1,0 +1,93 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "All four options contain a dangling participial modifier ('This deep course is the ... path, entering via ...'), making 'course'/'path' rather than the maxillary artery the grammatical subject of 'entering'. In addition, the stem framing ('When interpreting the CTA for endovascular embolization') is outside a general dentist's typical clinical role, and repeating 'This deep course' in all options reduces reliance on the patient findings.",
+        "suggestion": "Rewrite the options so the third segment/artery is the subject of the second clause (e.g., 'This deep course is the less common medial path; the third segment enters via the pterygomaxillary fissure inferior to the maxillary nerve') and optionally reframe the stem around understanding the maxillary artery anatomy relevant to Le Fort I osteotomy hemorrhage."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The memory cue states 'outer 1/3 -> ipsilateral SMG/jugulodigastric', using 'SMG'—the standard head-and-neck abbreviation for the submandibular gland—instead of submandibular lymph nodes (level IB). Although the explanation and option rationales correctly refer to submandibular and jugulodigastric nodes, teaching 'SMG' as a lymphatic drainage site is anatomically inaccurate.",
+        "suggestion": "Change 'ipsilateral SMG/jugulodigastric' in the memory cue to 'ipsilateral submandibular/jugulodigastric nodes'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Options B and D refer to 'bilateral arterial ligation' without specifying 'lingual'. In Option B, where the first clause discusses submental branches of the facial artery, 'bilateral arterial ligation' could be read as bilateral submental artery ligation rather than bilateral lingual artery ligation.",
+        "suggestion": "Change 'bilateral arterial ligation' to 'bilateral lingual artery ligation' in Options B and D."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Options C and D state 'Perforation on the vestibular side of the buccinator enters the buccal space', while Options A and B state 'Perforation beyond the buccinator attachment enters the buccal space'. Naming 'vestibular side' in C and D is a lexical giveaway that directly cues a vestibular abscess rather than an extraoral buccal space infection (especially alongside the findings of extraoral cheek swelling and a shallow buccal vestibule without mucosal fluctuance), letting test-wise students eliminate C and D on wording alone. Moreover, 'beyond the buccinator attachment' is directionally vague compared with standard mandibular anatomy for tooth 30.",
+        "suggestion": "Replace 'beyond / on the vestibular side of the buccinator' with anatomical direction relative to the mandibular buccinator attachment for tooth 30 ('Perforation inferior to the mandibular buccinator attachment enters the buccal space' vs 'Perforation superior to the mandibular buccinator attachment enters the buccal space', adding a supporting standard-anatomy citation if needed)."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The second half of the stem ('with the surgical drainage approach for medial floor-of-mouth abscesses') is tacked onto a clinical vignette of a patient whose oral floor is normal and without submandibular induration, creating a double-barreled anatomy/management item where half the question is disconnected from the case.",
+        "suggestion": "Either focus the entire question on the patient's lateral cortical / buccal space infection (anatomy and clinical management) or revise the patient vignette to involve medial floor-of-mouth spread if testing sublingual vs submandibular surgical drainage."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Option D, the explanation, the Why-D rationale, and the memory cue accurately describe Collet-Sicard syndrome (CN IX–XII palsy at the jugular foramen and hypoglossal canal without Horner's syndrome), but none of the cited fact records (CNX-1, CNX-4, CNX-5, CNX-6, CNX-8) mention Collet-Sicard syndrome.",
+        "suggestion": "Add a verified fact citation covering Collet-Sicard syndrome so every distractor rationale and memory cue claim is backed by the cited facts."
+      }
+    ]
+  }
+]

@@ -1,0 +1,158 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem opens with 'Compared with the peri-implant mucosa at site 30, which molecular arrangement specifically mediates healthy junctional epithelial attachment directly to enamel on tooth 29?', yet Option D ('Laminin-332 enrichment without type IV collagen, linked by Type I hemidesmosomes') contrasts primarily with the external basal lamina (Option B) rather than stating the apical-to-coronal distribution that distinguishes natural-tooth JE from peri-implant JE (since peri-implant JE also forms laminin-332 and hemidesmosomes apically).",
+        "suggestion": "Either drop 'Compared with the peri-implant mucosa at site 30,' from the stem or add 'spanning apically to coronally' to Option D so the comparison in the stem directly mirrors the keyed option."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "medium",
+        "detail": "Option C ('Lesser petrosal fibers from CN IX synapsing in the otic ganglion via the auriculotemporal nerve') garbles the anatomic pathway sequence: preganglionic lesser petrosal fibers do not travel via the auriculotemporal nerve to synapse in the otic ganglion; rather, lesser petrosal fibers synapse in the otic ganglion and postganglionic fibers then travel via the auriculotemporal nerve (CN V3) to the parotid gland.",
+        "suggestion": "Rewrite Option C to state the sequence accurately, e.g., 'CN IX lesser petrosal fibers synapsing in the otic ganglion, with postganglionic branches in the auriculotemporal nerve'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem specifically asks for 'which autonomic pathway', while Option B explicitly labels itself 'Intraparotid CN VII somatic motor branches regenerating into preauricular facial muscles', allowing immediate elimination of B on terminology alone.",
+        "suggestion": "Broaden the stem from 'which autonomic pathway' to 'which nerve pathway' (or 'which neural pathway') and replace Option B with a plausible autonomic or non-self-eliminating parotid/trigeminal distractor."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Option B and its 'Why each option' line refer to CN VII fibers to muscles of facial expression as 'somatic motor', whereas facial expression muscles derive from the second pharyngeal arch and are innervated by branchiomotor (special visceral efferent) fibers rather than general somatic motor fibers.",
+        "suggestion": "Use 'branchiomotor' or 'facial motor' instead of 'somatic motor' in Option B and its rationale."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option A ('Outward dentinal fluid flow from cold activated TRPV1 heat receptors on deep C fibers without reaching the EPT excitation threshold') contradicts the Current Findings, which state that tooth 30 had no response to cold refrigerant or CO2 snow; claiming cold activated C fibers cannot explain a negative cold sensibility test.",
+        "suggestion": "Rewrite Option A so it plausibly attempts to explain both negative cold and EPT responses (e.g., claiming inward fluid flow or elevated deep C-fiber threshold prevented cold and electrical activation while remaining responsive to direct mechanical contact)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Option A contains an overt internal contradiction ('from cold activated TRPV1 heat receptors'), immediately flagging it as incorrect to test-wise students without requiring knowledge of pulpal neurobiology.",
+        "suggestion": "Remove the self-contradictory pairing of 'cold' with 'heat receptors' when revising Option A."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Current Findings states 'Entering the pulp chamber without anesthesia provokes intense pain upon initial file insertion', which may read as normalizing unanesthetized pulp entry in a tooth with 10 days of spontaneous dull aching pain.",
+        "suggestion": "Frame the finding as 'During emergency access initiated without local anesthesia on the assumption of pulp necrosis, initial file insertion provokes intense pain' (or note that pain occurs despite negative sensibility tests when local anesthesia is omitted)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "Multiple converging giveaways allow selection of Option D without knowing the embryology or surgical management: (1) Options A, B, and C are all branchial cleft anomalies (first, second, third), making Option D the lone non-branchial option; (2) because no distractor pairs 'Thyroglossal duct tract' with an inadequate surgical step, the second half of the stem ('and what surgical step minimizes recurrence?') is completely untested; and (3) Current Findings explicitly mentions 'hyoid bone', 'normal orthotopic cervical thyroid gland', and 'No lateral neck masses', directly echoing 'Thyroglossal' and 'hyoid bone' exclusively in Option D (while the stem phrase 'Incomplete involution' also specifically cues a duct tract).",
+        "suggestion": "Convert the options into a balanced 2x2 or include at least one distractor pairing 'Thyroglossal duct tract' with an inadequate surgical step (e.g., simple cyst enucleation preserving the hyoid bone) and another midline neck entity (e.g., midline dermoid cyst), while keeping only one branchial cleft distractor; also rephrase 'Incomplete involution' to 'Persistence of which embryonic structure' if branchial anomalies remain."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item is tagged 'phase dx' even though half of the stem tests definitive surgical management ('what surgical step minimizes recurrence?').",
+        "suggestion": "Consider whether 'phase plan' better reflects the management component once the surgical-step half is actively tested by a paired distractor."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem explicitly asks for 'which embryonic structures and genetic locus', yet Option A ('Second pharyngeal pouch with mechanical tongue obstruction of palatal fusion') names no genetic locus at all, whereas Options B (TCOF1), C (IRF6), and D (22q11.2) all name specific genetic loci—creating a stem-option mismatch that lets students eliminate A on structure alone.",
+        "suggestion": "Either change 'and genetic locus' in the stem to 'and underlying mechanism' (or 'genetic or developmental cause'), or revise Option A to include a parallel genetic locus."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "In Option D, developmental disruption of the third and fourth pharyngeal pouches specifically accounts for the thymic hypoplasia and neonatal hypocalcemia (parathyroid glands), whereas the submucous cleft palate and velopharyngeal insufficiency arise from broader 22q11.2-related pharyngeal arch/palatal shelf disruption rather than the third and fourth pouches alone.",
+        "suggestion": "Tighten the stem slightly (e.g., 'Disruption of which pharyngeal pouches and genetic locus best accounts for the endocrine/immune features of this patient's syndrome?') or clarify in the explanation that the 22q11.2 microdeletion causes the full syndrome while third- and fourth-pouch maldevelopment specifically explains the thymic and parathyroid findings."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A test-wise student can select Option B without knowing the radiolucency rate of submandibular stones or ultrasound sensitivity: Current Findings explicitly identifies enlargement of the 'right submandibular gland' and diminished flow from the 'right sublingual caruncle', yet both Options C and D direct the clinician to investigate the parotid gland / Stensen's duct, while Option A uses absolute dismissive wording ('consistently radiopaque ... rules out'). Option B is the sole hedged ('Roughly 20% ... most'), constructive option focused on the submandibular gland.",
+        "suggestion": "Replace Options C and D with plausible submandibular-focused distractors (for example, recommending immediate transoral surgical exploration without further imaging, or claiming a negative occlusal radiograph indicates a neoplasm/sialadenosis rather than sialolithiasis, or misstating the imaging sensitivity/radiolucency profile of submandibular stones) and soften the absolute phrasing in Option A."
+      },
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option D ('Normal serum calcium levels exclude salivary stone formation, so a parotid duct obstruction should be investigated instead') contains an internal non-sequitur—excluding salivary stones would not justify investigating a parotid duct obstruction, and nothing in the findings implicates the parotid duct.",
+        "suggestion": "If keeping a distractor testing the calcium misconception, pair 'Normal serum calcium levels exclude salivary stone formation' with a logical non-stone submandibular conclusion (e.g., pursuing a submandibular salivary gland neoplasm workup instead of ductal imaging)."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option C refers to 'the primary mesial orifice' (singular), whereas permanent mandibular first molars normally have two mesial canals (mesiobuccal and mesiolingual), as Option A itself states; also 'Pre-operative' in Current Findings is typically unhyphenated ('Preoperative') in American medical style.",
+        "suggestion": "Change Option C to 'Buccal to the mesiobuccal canal orifice' (or 'Mesiobuccal to the primary mesial root') and change 'Pre-operative' to 'Preoperative'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option B ('It is a natal tooth and is a primary mandibular incisor in at least 90% of cases') slightly conflates the cited >=90% rate of true primary teeth (vs. supernumerary teeth) with anatomic site prevalence (~85% mandibular incisors); while clinically true given that the erupted tooth is already observed in the anterior mandible, the phrasing could mislead students into thinking >=90% of all natal teeth are primary mandibular incisors.",
+        "suggestion": "Reword Option B to 'It is a natal tooth and represents a normal primary tooth rather than a supernumerary tooth in at least 90% of cases'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option D ('It reflects hereditary dentinogenesis imperfecta causing premature pulp obliteration') is clinically unrelated to natal tooth eruption and easily eliminated compared with a realistic counseling misconception.",
+        "suggestion": "Consider replacing Option D with a plausible natal-tooth management misconception (such as recommending routine extraction despite minimal mobility to prevent sublingual ulceration)."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option D ends with 'in 22q11.2 deletion' whereas Option C ends with 'in 22q11.2 deletion syndrome'.",
+        "suggestion": "Add 'syndrome' to the end of Option D for parallelism with Options A, B, and C."
+      }
+    ]
+  }
+]
