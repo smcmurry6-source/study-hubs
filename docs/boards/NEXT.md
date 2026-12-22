@@ -116,14 +116,16 @@ The third case uses 0137 in place of retired 0111. Next free ID is `b-physio-013
 - Sam's spot check is due. Run `node tools/boards/item-sheet.js physio --sample 10`. Consider whether
   0126 requires level 3 reasoning and check the clinical context for 0107 (FAD) and 0114 (proton leak).
 
-**For anat part B (60 items, 18 in 5 cases, `BUILD_SPEC.md` 3.1),** from T-21 part A (2026-12-16; blueprint
-`src/boards/units/anat/blueprint.json`, fact fixes `verify/anat-facts/fixes.md`, notes review `verify/anat-notes-draft/review.md`):
-- Ids from `b-anat-0101`, cases `c-anat-0001` to `0005` (4/4/4/3/3 = 18 items; 42 standalones). Cog 6/38/16 (level 3 26.7%,
-  level 1 10.0%), 8 standalone-only negatives (`7 except`, `1 least`), 50 concepts (10 `hy`, 1 per section, `siblings: 2`
-  each). Foundation knowledge asked inside clinical stems (`FK1`, `FK4`, `FK2`; `CC3`, `CC5`, `CC19`, `CC33`).
-- `refs` in `blueprint.json` are 100% `verified` records (zero `partial` records cited). Do **not** key on the 10 `partial`
-  records (`FAC-9`, `MUS-6`, `JNT-1`, `JNT-2`, `VAS-3`, `VAS-6`, `LYM-1`, `LYM-2`, `LYM-3`, `SAL-2`) or past any record's
-  `conditions` (all detailed in `blueprint.json`'s `plan.notes`).
+**Anat Parts A and B complete** (U1, 2026-12-22), the last of the 19 units. All 60 checked, 18 in five cases, levels 6/39/15, eight
+negatives, nothing short ([history](HISTORY.md); `verify/anat-r1` to `anat-r7`). 0161 replaces the retired 0136. Next free ID is `b-anat-0162`.
+- **For Sam's spot check:** `node tools/boards/item-sheet.js anat --sample 10`. Look at 0147 (that electric testing stimulates A-delta fibers
+  directly is standard physiology, but no record says it in so many words), 0145 (EMB-10's quotes don't tie the 22q11.2 deletion to the
+  thymus and low calcium) and 0153 (the implant half rests largely on animal and histological studies, PDL-4).
+- **At the next source review,** add quotes for those three.
+- **FK tags:** ten questions tagged FK4 (genetic, congenital, developmental) became FK6 and one FK1; only 0145 is FK4. The other units'
+  FK4 tags (47) weren't looked at.
+- Do **not** key on the 10 `partial` records (`FAC-9`, `MUS-6`, `JNT-1`, `JNT-2`, `VAS-3`, `VAS-6`, `LYM-1`, `LYM-2`, `LYM-3`, `SAL-2`), or
+  past any record's `conditions` (`blueprint.json`'s `plan.notes`). ODI-6 doesn't spell out which side of the buccinator is the buccal space.
 - `stem_names` required when keying numbers/windows: `FAC-7` (`["CMAJ", "adult guidelines"]` for 48 h vs. 72 h Bell palsy
   steroids), `VAS-2` (`["meta-analysis", "CTA"]` for maxillary artery lateral/medial/intramuscular rates). Also keep
   population/study caveats on `EDP-10` (qualitative outward > inward hydrodynamic rule only; never key cat ~460 um/s
@@ -270,9 +272,9 @@ The [history](HISTORY.md) links all rounds.
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-22, all 48 checked). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). **Opath Parts A and B done** (2026-12-22, all 87 checked). **Anat Part B is the last one left**, then the launch steps. Gemini is handling the remaining anat work. Medcx, pharm and perio are complete at 84 each. Endo, anes and prof are complete at 72, 36 and 72.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-22, all 48 checked). **Anat Parts A and B done** (2026-12-22, all 60 checked). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). **Opath Parts A and B done** (2026-12-22, all 87 checked). **Anat Part B is the last one left**, then the launch steps. Gemini is handling the remaining anat work. Medcx, pharm and perio are complete at 84 each. Endo, anes and prof are complete at 72, 36 and 72.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
-   Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
+   All units are in since 2026-12-22, so the full-length simulation can be built now. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.
 6. **T-15, the wiring**, last (the art shown to Sam first): `hubs.js`, `sw.js` (with `facts.json`), `widget/ranks.js`,
    `review/`, `tools/publish-recap.js`, the budgets, Ask Timmy's exam note, the About page (the hub, Chairside, its source

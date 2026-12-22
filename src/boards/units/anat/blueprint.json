@@ -5,8 +5,8 @@
  "plan": {
   "cog": {
    "1": 6,
-   "2": 38,
-   "3": 16
+   "2": 39,
+   "3": 15
   },
   "negatives": {
    "count": 8,
@@ -22,7 +22,7 @@
    ]
   },
   "notes": [
-   "Level 3 is 16 of 60 (26.7%) and level 1 is 6 of 60 (10.0%); level 2 is 38 (63.3%). Up to four level-3 items can be dropped in review and the unit stays at 20% or more (12 of 56 = 21.4%). A concept's siblings count all its items, case uses included; its cog is for its standalone items (for a case-only concept, the cog its case row carries), and a case row's cog is for that case item. Level 3 sits in 9 case items (c-anat-0001 lingual-nerve-floor-course, c-anat-0001 chorda-tympani-hitchhike, c-anat-0002 masticator-space-contents, c-anat-0002 parapharyngeal-danger-spread, c-anat-0003 pdl-fibers-and-mechanoreception, c-anat-0003 molar-root-canal-variants, c-anat-0004 tmj-disc-displacement, c-anat-0005 primary-molar-furcation-pulp, c-anat-0005 hers-root-open-apex) and 7 standalones (umn-vs-lmn-facial-palsy, jugular-foramen-syndromes, cavernous-sinus-venous-spread, ludwig-angina-bilateral-spaces, parotid-anatomy-and-otic-frey, pharyngeal-pouches-and-syndromes, pulpal-nerve-fibers); level 1 is 1 case item (c-anat-0004 trigeminal-proprioception-nuclei) and 5 standalones (trigeminal-divisions-foramina, salivary-glands-autonomic-histology, odontogenesis-stages-and-primordia, cementum-and-alveolar-bone, eruption-follicle-and-sequence).",
+   "Level 3 is 15 of 60 (25.0%) and level 1 is 6 of 60 (10.0%); level 2 is 39 (65.0%). Up to three level-3 items can be dropped in review and the unit stays at 20% or more (12 of 57 = 21.1%). A concept's siblings count all its items, case uses included; its cog is for its standalone items (for a case-only concept, the cog its case row carries), and a case row's cog is for that case item. Level 3 sits in 8 case items (c-anat-0001 lingual-nerve-floor-course, c-anat-0001 chorda-tympani-hitchhike, c-anat-0002 masticator-space-contents, c-anat-0003 pdl-fibers-and-mechanoreception, c-anat-0003 molar-root-canal-variants, c-anat-0004 tmj-disc-displacement, c-anat-0005 primary-molar-furcation-pulp, c-anat-0005 hers-root-open-apex) and 7 standalones (umn-vs-lmn-facial-palsy, jugular-foramen-syndromes, cavernous-sinus-venous-spread, ludwig-angina-bilateral-spaces, parotid-anatomy-and-otic-frey, pharyngeal-pouches-and-syndromes, pulpal-nerve-fibers); level 1 is 1 case item (c-anat-0004 trigeminal-proprioception-nuclei) and 5 standalones (trigeminal-divisions-foramina, salivary-glands-autonomic-histology, odontogenesis-stages-and-primordia, cementum-and-alveolar-bone, eruption-follicle-and-sequence).",
    "Negatives (fmt except or least, in capitals): 8 of 60 (13.3%), all standalones on single-item concepts (siblings 1, none in cases), no 'Which statement is false': v3-motor-and-branching (EXCEPT: buccinator or stylohyoid/posterior digastric, FAC-3; others are first-arch CN V3 motor muscles such as masseter, mylohyoid, anterior belly of digastric, tensor veli palatini, CNV-6); vagus-motor-and-gag (EXCEPT: stylopharyngeus [CN IX] or tensor veli palatini [CN V3], only one of the two among options; others are CN X palatal/pharyngeal muscles levator veli palatini, palatopharyngeus, palatoglossus, CNX-3); mastication-muscle-actions (EXCEPT: lateral pterygoid, which depresses/opens rather than elevates the mandible; others are masseter, temporalis, medial pterygoid, MUS-2, MUS-4, TMJ-5); parapharyngeal-fascia-compartments (EXCEPT: maxillary artery or deep parotid lobe [prestyloid compartment]; others sit in the poststyloid compartment: internal carotid artery, internal jugular vein, cervical sympathetic chain, CN IX-XII, FSP-3); neural-crest-vs-non-crest-origins (EXCEPT: tooth enamel [oral ectoderm] or facial skeletal muscle [paraxial mesoderm], only one among options; others are cranial neural crest derivatives dentin, cementum, periodontal ligament, mandibular body bone, EMB-1, EMB-3); enamel-amelogenesis-structure (EXCEPT: cellular remodeling/regeneration after eruption or type I collagen matrix; others are verified mature enamel features: ~96% hydroxyapatite, keyhole prisms/Hunter-Schreger bands, striae of Retzius/perikymata, outer aprismatic layer, EDP-1, EDP-3); oral-mucosa-types-and-permeability (EXCEPT: hard palate or attached gingiva [keratinized masticatory mucosa, MUC-2]; others are non-keratinized lining mucosa sites such as buccal mucosa, soft palate, ventral tongue, floor of mouth, retromolar pad, MUC-3, CDN-6); premolar-canal-morphology (LEAST likely to contain two root canals among the four permanent premolars: mandibular second premolar [~90.3% single canal, MRP-3], compared with maxillary first premolar [~87.2% two canals, MRP-2], maxillary second premolar [~48.3% two canals, MRP-2], and mandibular first premolar [~78.3% single canal / higher rate of extra canals, MRP-3]).",
    "Partial records in anat.json (10 total; NONE are cited as refs of any concept or case item, and writers must NEVER key their unverified portions): FAC-9 (do not key the classic overly posterior/deep IANB penetrating the parotid capsule from this record); MUS-6 (classic CN VII innervation of posterior digastric/stylohyoid and C1 via CN XII for geniohyoid are absent here—use verified FAC-3 and CNX-7 instead); JNT-1 (fibrocartilage covering the bony condyle and fossa surfaces is not stated—use verified TMJ-2 for the fibrocartilaginous disc); JNT-2 (central intermediate zone avascularity is not stated); VAS-3 (first-part maxillary artery origin of the inferior alveolar artery is not stated); VAS-6 (retromandibular vein formation inside the parotid and angular-to-ophthalmic continuity are not stated—use verified ODI-14 for valveless ophthalmic and pterygoid plexus spread to the cavernous sinus); LYM-1, LYM-2, LYM-3 (surgical oncology neck-level labels IA, IB, II, V are not printed in the neck triangle review—use verified LYM-4, LYM-5, LYM-6 for lingual/oral tongue drainage); SAL-2 (tympanic nerve/lesser petrosal preganglionic course is absent here—use verified CNX-2 instead, which verifies the full CN IX -> Jacobson's tympanic nerve -> lesser petrosal -> otic ganglion -> auriculotemporal nerve pathway and Frey's syndrome).",
    "Key nothing past these verified records' conditions: CNV-4 (does not itemize individual PSA/MSA/ASA tooth divisions or the nasopalatine-vs-greater palatine boundary alone; pair with LA-29, LA-30, LA-31); CNV-6 (never cite anat-cranial-nerves-2024 for chin deviation direction—standard lateral pterygoid mechanics are in MUS-4); CNV-12 (do not key exact 7.3x prilocaine or 3.6x articaine multipliers or 60% buccal-mental anastomosis as universal clinical rates without naming the cited review/Won et al.); FAC-3 (ignore the source typo naming masseter under CN VII; masseter is CN V3 per CNV-6); FAC-7 (no topodiagnostic intratemporal canal-localization table; specify CMAJ for 48 h or adult guidelines for 72 h corticosteroids); FAC-8 (no submandibular/Risdon incision landmarks; EMG parotidectomy data are small/retrospective); CNX-1 (only stylopharyngeus is CN IX motor; ignore L21 salpingopharyngeus mention); MUS-2 (pterygomandibular sling and posterior-fiber temporalis retrusion are not worded here); MUS-4 (chin deviation toward the weak side in unilateral V3 palsy is not quoted in this record); SAL-1 (layered traversal of retromandibular vein and ECA deep to CN VII inside parotid is not stated); EMB-4 (posterior belly of digastric omitted in Table 1—use FAC-3 for its CN VII innervation); EMB-6 (inferior 3rd-pouch vs superior 4th-pouch parathyroid naming and parafollicular C-cell ultimobranchial origin are not worded); EMB-9 (secondary palate closes posteriorly from the incisive foramen); TDV-1 (murine embryonic day timings are experimental—key conserved BMP/FGF/SHH/WNT and MSX1/PAX9); TDV-11 (stage mappings for supernumerary/fusion/gemination are not in this record—use MRP-12 for fusion vs gemination and mesiodens); EDP-10 (hydrodynamic flow thresholds ~460/-850 um/s and 3.29/5.75 nL/(s*mm^2) are experimental benchmarks—never key as clinical cutoffs); PDL-3 (no fixed JE turnover day count); PDL-5 (no single invariant PDL mm width); PDL-8 (no single human-to-bone turnover ratio); PDL-9 (cementum mineral weight % varies 45-65% across reviews—key slightly less mineralized than dentin, not one fixed %); MUC-1 (no individual epithelial strata or Langerhans/melanocyte/Merkel cell details); ERP-1 (RANKL is not quoted—key dental follicle and CSF-1 downregulating OPG); ODI-5 and ODI-6 (key the mylohyoid and buccinator principles, never a specific tooth's apex height alone); ODI-7 (names infraorbital space rather than canine space); ODI-9 (no mortality percentage keyed); LA-29 to LA-31 (MSA may be absent; PSA misses MB aspect of maxillary first molar; ASA midline crossover); LA-67 (no single IANB failure percentage); OCC-8 (do not key immediate side shift as a proven anatomic movement).",
@@ -42,7 +42,7 @@
    "in_cases": 3,
    "fk": [
     "FK1",
-    "FK4"
+    "FK6"
    ],
    "cc": [
     "CC3",
@@ -56,7 +56,7 @@
    "in_cases": 1,
    "fk": [
     "FK1",
-    "FK4"
+    "FK6"
    ],
    "cc": [
     "CC3",
@@ -69,7 +69,7 @@
    "in_cases": 3,
    "fk": [
     "FK1",
-    "FK4"
+    "FK6"
    ],
    "cc": [
     "CC3",
@@ -82,7 +82,7 @@
    "in_cases": 1,
    "fk": [
     "FK1",
-    "FK4"
+    "FK6"
    ],
    "cc": [
     "CC3",
@@ -96,7 +96,7 @@
    "in_cases": 2,
    "fk": [
     "FK1",
-    "FK4"
+    "FK6"
    ],
    "cc": [
     "CC5",
@@ -110,7 +110,7 @@
    "in_cases": 1,
    "fk": [
     "FK1",
-    "FK4"
+    "FK6"
    ],
    "cc": [
     "CC3",
@@ -987,8 +987,8 @@
       "FSP-5",
       "ODI-13"
      ],
-     "cog": 3,
-     "stem": "If the deep collection extends medially past the medial pterygoid and breaches the alar fascia into the potential space bounded posteriorly by the prevertebral fascia, asks where this uninterrupted fascial conduit leads (key: through the posterior mediastinum to the diaphragm, risking descending necrotizing mediastinitis)."
+     "cog": 2,
+     "stem": "After medial spread through the parapharyngeal and retropharyngeal spaces and a breach of the alar fascia, asks how far down infection can track in the space it enters (key: the diaphragm, by way of the posterior mediastinum). Asks only the extent: naming mediastinitis in one option gave the key away."
     },
     {
      "phase": "plan",

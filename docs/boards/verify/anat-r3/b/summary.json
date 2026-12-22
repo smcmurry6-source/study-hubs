@@ -1,0 +1,434 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anat",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anat-0132",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The patient has active arterial bleeding on warfarin with INR 3.4, yet the stem goes straight to ligation and neither stem nor explanation mentions anticoagulation reversal. The key is unaffected, but a reader could think airway plus ligation is the whole plan.",
+          "suggestion": "Add a clause: 'the team secures the airway, begins warfarin reversal, and prepares for...', and mention reversal in the explanation (add a supporting fact record)."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem spends its first clause teaching the airway decision, which is not tested and repeats the box.",
+          "suggestion": "Shorten to 'After the airway is secured, the surgical team prepares to expose the lingual artery in Lesser's triangle. Which pairing...'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0105",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The stem fixes the exit as the LINGUAL cortex and the collection as BELOW the mandibular border. That removes C (a buccinator/lateral exit) and B (beneath the frenulum, i.e. the oral floor the stem already contrasts against) by reading alone; A names a raphe that is not a cortical-exit landmark. The real contrast, above versus below the mylohyoid attachment, is never offered: D is the only option naming the mylohyoid.",
+          "suggestion": "Change B to 'Perforation above the mylohyoid muscle attachment, routing pus into the sublingual space' and rewrite its why line to match."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "'Below the left inferior mandibular border' in the stem is echoed only by D ('below the mylohyoid... submandibular space'), so word matching finds the key.",
+          "suggestion": "Ask it from the finding without the echo, e.g. 'Which route of spread from tooth 18 best explains the firm extraoral neck swelling?', and drop 'rather than remaining solely beneath the oral floor mucosa'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option B includes the auriculotemporal nerve, which arises from V3 just below the foramen ovale, inside the masticator space (the CNV-8 quote says so). B is still wrong as a group because of CN VII and the superficial temporal artery, but its why line only hints at this with 'terminal branches'.",
+          "suggestion": "Replace the auriculotemporal nerve in B with the retromandibular vein or transverse facial artery, or state in the why line that its origin is in the space while CN VII is not."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0107",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, B and D all open with 'Inferiorly', and only C does not. The stem's 'uninterrupted' also rules out A (ends at the hyoid) and D (ends at a fascial fusion) without anatomy knowledge, since both describe a barrier.",
+          "suggestion": "Give all four the same opening (e.g. 'To the greater cornu of the hyoid...', 'To the coccyx...', 'Through the posterior mediastinum to the diaphragm...', 'To the level of T1 to T6...') and delete 'uninterrupted' from the stem."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for B (prevertebral space runs from skull base to coccyx, behind the prevertebral fascia) rests only on the FSP-5 conditions note; no quoted source text supports it. The anatomy is correct.",
+          "suggestion": "Add a verbatim quote on the prevertebral space's extent to FSP-5."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is single-step recall of an artery's course; the case adds nothing needed to answer.",
+          "suggestion": "Consider cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0123",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Central upper motor neuron lesion' is redundant in B and C.",
+          "suggestion": "Use 'upper motor neuron lesion' in B and C and 'lower motor neuron (facial nerve) lesion' in A and D."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A does not address its 'acidic' and 'low mineral content' claims; it rebuts only by describing the submandibular gland. The 'horizontal' parotid duct in B's why line is also not in the cited quotes.",
+          "suggestion": "State that those features would not favor stones, and support or drop 'horizontal'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0102",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for B calls a superior crossing 'uncommon' and says 'in most patients' the nerve loops underneath. The cited source says only that the typical course is beneath and that superior crossing is a described variation, with no frequency.",
+          "suggestion": "Use 'a described variant; the typical course is beneath the duct'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Crossing superior to the duct or the duct running deep without lingual nerve contact in 7.7% to 11.8%' can be read as applying the percentage to both variants.",
+          "suggestion": "Split the sentence so the figure applies only to the no-contact variant."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item is recall of a nerve's course, not level 3 analysis.",
+          "suggestion": "Set cognitive level to 1 or 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A says the greater petrosal nerve carries parasympathetic fibers, omitting that it also carries taste from the palate. The conclusion (not anterior-tongue taste, does not join the lingual nerve) is right.",
+          "suggestion": "Add 'and palatal taste fibers', with a citation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem names the lingual nerve as the injured nerve, so the student never has to localize the lesion from the findings.",
+          "suggestion": "Optionally end with 'Which neural pathway best accounts for the loss of taste?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the circumvallate papillae are 'drained by' von Ebner's glands. The glands are not a drain for the papillae: their ducts empty into the surrounding trough and rinse it.",
+          "suggestion": "Change to 'whose surrounding troughs are rinsed by serous von Ebner's glands'; correct the same phrase in CNX-9."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The injury is on the right, but the stem does not say which side of the papillary row was tested, and intact left-sided findings would need no explanation.",
+          "suggestion": "Say 'over the right side of the posterior inverted-V row'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0159",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0153",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box is not needed: the stem is pure recall of basal lamina composition and hemidesmosome distribution, although tagged cognitive level 2.",
+          "suggestion": "Tag cognitive level 1, or tie the implant findings to the question (e.g. ask which attachment difference accounts for the weaker seal at site 30)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The peri-implant half of the contrast (sparser, chiefly apical hemidesmosomes) comes largely from animal and histological studies (PDL-4 conditions), but the explanation and cue state it as settled.",
+          "suggestion": "Add 'in largely animal and histologic studies' to the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0139",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and D recommend the same next step (ultrasonography) and differ only in 40% vs 20%, so the final discrimination is one memorized figure that varies between reports and has no effect on care.",
+          "suggestion": "Consider replacing the percentages with the interpretation (a negative film does not exclude a stone vs a negative film makes a stone unlikely), keeping ~20% in the explanation."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint ('Painful swelling under my right jaw occurs every time I eat') does not read like a patient talking.",
+          "suggestion": "Use e.g. 'It swells up and hurts under my right jaw every time I eat. It's been 3 weeks.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks for the best predictor of spread, but the box gives no depth of invasion; '9 mm toward the midline' is medial surface extent and could be misread as depth.",
+          "suggestion": "Say 'extending 9 mm medially along the mucosal surface from the lateral border', and optionally add 'depth of invasion pending on imaging'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0147",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D both place C fibers superficially, and only A and B place the fiber types correctly, so knowing that C fibers are deep removes two options without using the vignette.",
+          "suggestion": "Drop 'superficial' from D ('Inflammatory acidosis silenced C-fiber TRPV1 channels...'); its why line still refutes it because acidosis activates TRPV1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0145",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says symmetric growth and normal ears 'exclude' first- and second-arch disorders such as Treacher Collins syndrome; expression is variable, so 'exclude' is too strong.",
+          "suggestion": "Use 'argue against'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 looks high: the box states the thymic hypoplasia, hypocalcemia, cardiac defect and absence of lip pits, so the classic DiGeorge pattern is fully given.",
+          "suggestion": "Set difficulty to 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0158",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The parents ask whether to remove the tooth, but the item answers only its name and identity. The explanation's 'conservative parent counseling' is not backed by the cited facts and does not say when extraction is considered.",
+          "suggestion": "Add one sourced sentence: keep a stable, symptom-free tooth and monitor; consider removal for marked mobility with aspiration risk or unresolved feeding or tongue-ulcer problems."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'the opening 30 postnatal days' is awkward and appears three times.",
+          "suggestion": "Use 'within the first 30 days of life'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0136",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The second half of the stem is underspecified. A medial perforation can enter the sublingual space (above the mylohyoid, drained intraorally) or the submandibular space (below it, drained extraorally), and the stem does not say which. 'The' typical approach therefore has no single answer, and keyed option D gives only the sublingual half.",
+          "suggestion": "State the level: '...and the typical drainage approach if the infection had instead perforated the medial cortex above the mylohyoid attachment?' and make the option endings 'sublingual space; typically drained intraorally' vs 'submandibular space; typically drained extraorally' or similar."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The key turns on 'inferior to the mandibular buccinator attachment = buccal space'. That is anatomically correct, but ODI-6 says this mapping is not spelled out in its quote and instructs 'keep stems to the principle'. The cited facts do not support the element that separates D from A.",
+          "suggestion": "Add a source that states the inferior/superior mapping for the mandible, or reword the options to the sourced principle (vestibular side of the buccinator attachment vs beyond it)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Buccal vestibule is shallow' suggests vestibular obliteration, which points toward a vestibular abscess and against the keyed buccal space infection.",
+          "suggestion": "Change to 'Mandibular buccal vestibule is not obliterated and has no mucosal fluctuance' and match the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

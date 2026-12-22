@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-22 (Boards branch only, head and neck anatomy)** — Added 60 checked questions with explanations for every choice,
+  including 18 in five patient cases. All 19 boards units now have their checked questions. The public site is unchanged.
 - **2026-12-22 (Boards branch only, oral surgery)** — Added the last 3 checked questions (which biopsy to take, a third molar
   blocking the second molar, axonotmesis), so oral surgery has all 48. Reworded the explanations of one biopsy question.
 - **2026-12-22 (Boards branch only, oral pathology and oral medicine)** — Added 87 checked questions with explanations for

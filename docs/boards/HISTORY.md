@@ -3,6 +3,20 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-22 · T-21 Part B, Head and neck anatomy.** U1 is `taught` and complete at its 60, so all 19 units have their checked
+questions. 42 standalone, 18 in five cases, levels 6/39/15, eight negatives, key positions 14/15/15/16. Gemini drafted the 60 and ran
+rounds 1 and 2 (46 passed) and the round 3 fixes on 2026-12-17 (`antigravity/boards-t21-anat-b`); a Claude session took the branch over.
+
+- **Before round 3,** the 46 marks were compared with their verdict files: all agree. c-anat-0001's box had changed after 0103 passed,
+  so 0103 was read again with the 14.
+- **Round 3** ([a](verify/anat-r3/a/summary.json), [b](verify/anat-r3/b/summary.json)), two fresh readers: 13 of the 14 and 0103 passed. 0136 failed again (it asked for "the" drainage of a
+  medial perforation without the level) and was retired; 0161, a sublingual abscess, replaces it. Reading case 2 as context, they also
+  found flaws in 0105 (the "above the mylohyoid" choice was missing) and 0107 (the key's wording stood out), both passed in round 1.
+- **Rounds 4 to 7** checked those, 0147, 0106's explanations and six small corrections (0101, 0102, 0104, 0145, 0147, 0153). 0107 now asks
+  only how far down infection can track, so it is level 2, not 3.
+- **After the last read,** wording only: two of 0107's why lines say "danger space" where they said "conduit" (a reader's note), and FK tags.
+- **Lesson:** a changed case box un-checks every question in the case, and readers given the whole case find flaws in its passed siblings.
+
 **2026-12-22 · T-21 Part B, Oral surgery's last three.** U13 is complete at its 48: 24 standalone, 24 in seven cases, levels
 4/32/12, six negatives, key positions 12/12/13/11. New questions, with new ids, replace the three retired on 2026-12-16:
 
