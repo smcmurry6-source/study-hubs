@@ -1,0 +1,184 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anes-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and C name different crown aspects but depend on the same palatal root for the pulpal coverage discussed in the explanation. They test the same misconception twice.",
+          "suggestion": "Ask which root's pulp may be spared and offer the palatal, distobuccal and mesiobuccal roots of tooth 14 plus a root of another molar normally covered by the block, such as the mesiobuccal root of tooth 15. Broaden the stem to the maxillary left molars."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and D name different cusp regions, but both test coverage of the same palatal root in a typical maxillary first molar. The explanation correctly identifies C as the exception.",
+          "suggestion": "Ask which root may escape pulpal anesthesia. Offer the three usual roots and a fourth option such as “All three roots are equally likely to escape.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The stem asks about effects during the restorations, while A distinguishes itself by an effect hours after the visit. This makes A easier to discard on timing alone.",
+          "suggestion": "Ask which statement best describes the effects of nitrous oxide/oxygen in this patient, omitting the restriction to the restorative procedure."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B describes hours of pain relief after the visit, while the stem asks about effects during the restorations. The timing makes B easy to dismiss without knowing the recovery profile.",
+          "suggestion": "Ask which effect to expect from nitrous oxide/oxygen for this visit, leaving the timing open so B tests knowledge of postoperative analgesia."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0136",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The later reassessment establishing eligibility for nitrous oxide appears only in R06. Read with the shared box alone, R08 can sound as if the dentist proceeded during the recent middle ear infection flagged in R05.",
+          "suggestion": "Open with 'At the later visit, after reassessment confirms eligibility, the dentist finishes the restorations and turns off the nitrous oxide.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation invokes the bilateral block risk from LA-73, but the stem says 'both mandibular blocks' without explicitly naming the sides. The intended bilateral treatment can be inferred from teeth 19 and 30.",
+          "suggestion": "State that he received a mandibular block on each side at this visit."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The opening phrase 'The afternoon after treatment' could initially be read as later on the treatment day. The following sentence resolves the timing, which matters to B because the numbness must have outlasted the expected block.",
+          "suggestion": "Begin with 'The next afternoon, a day after his restorations, the left side of his tongue is still numb.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "“The afternoon after treatment” can initially read as the same afternoon. The next sentence resolves the chronology, but the interval is important to distinguishing prolonged numbness from the expected block duration.",
+          "suggestion": "Open with “The afternoon of the day after treatment, the left side of his tongue is still numb” or “The next afternoon, the left side of his tongue is still numb.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

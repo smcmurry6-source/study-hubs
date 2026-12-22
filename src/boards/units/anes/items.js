@@ -68,7 +68,7 @@ const items = [
 
 
   // ---------- c-anes-0002: an anxious teen with nitrous oxide/oxygen (AAPD) ----------
-  { ...BASE, id: 'b-anes-0105', case: 'c-anes-0002', phase: 'plan', checked: null,
+  { ...BASE, id: 'b-anes-0105', case: 'c-anes-0002', phase: 'plan', checked: { on: '2026-12-22', by: 'verify', round: 3 },
     stem: 'Restoring both teeth at one visit with nitrous oxide/oxygen is planned. According to the AAPD, which of the following argues against using the gas at this visit?',
     choices: ['His mild intermittent asthma',
       'His fear of dental visits',
@@ -84,7 +84,7 @@ const items = [
     refs: ['LA-53', 'RES-11', 'LA-56'], cc: 'CC19', fk: 'FK8', cog: 3, diff: 2,
     concept: 'nitrous-contraindication-screen', sec: 'anes-nitrous-sedation', hy: 'Recent middle-ear infection is on the AAPD list; asthma is not a contraindication.' },
 
-  { ...BASE, id: 'b-anes-0106', case: 'c-anes-0002', phase: 'tx', checked: null,
+  { ...BASE, id: 'b-anes-0106', case: 'c-anes-0002', phase: 'tx', checked: { on: '2026-12-22', by: 'verify', round: 3 },
     stem: "At a later visit, the dentist reassesses him and finds him eligible for nitrous oxide/oxygen. According to the AAPD, what is the gas expected to do during the restorations?",
     choices: ['Calm him and block pulpal pain in teeth 19 and 30',
       'Calm him, leaving pulpal sensitivity unchanged',
@@ -101,7 +101,7 @@ const items = [
     concept: 'nitrous-is-not-local-anesthesia', sec: 'anes-nitrous-sedation' },
 
   { ...BASE, added: "2026-12-21",
-    id: "b-anes-0136",
+    id: "b-anes-0136", checked: { on: '2026-12-22', by: 'verify', round: 3 },
     case: "c-anes-0002",
     phase: "plan",
     fixed: true,
@@ -127,7 +127,7 @@ const items = [
     concept: "dose-planning-with-sedation",
     sec: "anes-max-doses" },
 
-  { ...BASE, id: 'b-anes-0108', case: 'c-anes-0002', phase: 'fu', checked: null,
+  { ...BASE, id: 'b-anes-0108', case: 'c-anes-0002', phase: 'fu', checked: { on: '2026-12-22', by: 'verify', round: 3 },
     stem: 'The restorations are finished, and the nitrous oxide is turned off. Following the AAPD, what should he breathe next, and for how long?',
     choices: ['100% oxygen for about 2 to 3 minutes',
       '100% oxygen for at least 5 minutes',
@@ -144,7 +144,7 @@ const items = [
     refs: ['LA-52', 'LA-75', 'LA-74'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2,
     concept: 'post-nitrous-oxygen', sec: 'anes-nitrous-sedation' },
 
-  { ...BASE, id: 'b-anes-0109', case: 'c-anes-0002', phase: 'fu', checked: R3,
+  { ...BASE, id: 'b-anes-0109', case: 'c-anes-0002', phase: 'fu', checked: { on: '2026-12-22', by: 'verify', round: 3 },
     stem: 'Both mandibular blocks were given at this visit. Following the AAPD, what should the dentist tell him and his mother before they leave?',
     choices: ['His teeth will stay numb longer than his lip; he should take precautions against biting',
       'His lip will stay numb longer than his teeth; he should take precautions against biting',
@@ -160,7 +160,7 @@ const items = [
     refs: ['LA-73'], cc: 'CC27', fk: 'FK8', cog: 2, diff: 2,
     concept: 'soft-tissue-self-injury', sec: 'anes-complications' },
 
-  { ...BASE, id: 'b-anes-0103', case: 'c-anes-0002', phase: 'fu', checked: null,
+  { ...BASE, id: 'b-anes-0103', case: 'c-anes-0002', phase: 'fu', checked: { on: '2026-12-22', by: 'verify', round: 3 },
     stem: "The afternoon after treatment, the left side of his tongue is still numb. All other numbness wore off the evening of treatment. He recalls an electric-shock feeling during the left block. Which statement agrees with the AAPD's guidance?",
     choices: ['The shock showed the needle was on target, so this numbness is to be expected',
       'The shock he felt during the block was a warning sign of persistent numbness',
@@ -180,7 +180,7 @@ const items = [
 
   // ---------- c-anes-0003: an older adult's "Novocaine allergy" on nortriptyline ----------
   { ...BASE, added: "2026-12-21",
-    id: "b-anes-0137",
+    id: "b-anes-0137", checked: { on: '2026-12-22', by: 'verify', round: 3 },
     case: "c-anes-0003",
     phase: "dx",
     stem: "What most likely caused her symptoms at the 1998 visit?",
@@ -206,7 +206,7 @@ const items = [
     sec: "anes-complications",
     hy: "True amide allergy is exceedingly rare; most reactions are psychogenic or to another cartridge component." },
 
-  { ...BASE, id: 'b-anes-0111', case: 'c-anes-0003', phase: 'plan', checked: null,
+  { ...BASE, id: 'b-anes-0111', case: 'c-anes-0003', phase: 'plan', checked: { on: '2026-12-22', by: 'verify', round: 3 },
     stem: "After weighing alternatives, the dentist determines that a vasoconstrictor is necessary. The dentist will inject the lowest effective dose slowly and monitor blood pressure and pulse closely. Which pattern of risk for an exaggerated blood pressure response should the dentist consider because of her medication history?",
     choices: [
       "Increased for epinephrine, unchanged for levonordefrin",
@@ -224,7 +224,7 @@ const items = [
     refs: ["VC-5", "VC-3"], cc: 'CC19', fk: 'FK8', cog: 3, diff: 2,
     concept: 'tca-vasoconstrictor-choice', sec: 'anes-vasoconstrictors', hy: 'TCAs and SNRIs can amplify vasoconstrictor effects.' },
 
-  { ...BASE, id: 'b-anes-0112', case: 'c-anes-0003', phase: 'tx', checked: null,
+  { ...BASE, id: 'b-anes-0112', case: 'c-anes-0003', phase: 'tx', checked: { on: '2026-12-22', by: 'verify', round: 3 },
     stem: "Which aspect of tooth 14 is most likely to escape pulpal anesthesia after a posterior superior alveolar block alone?",
     choices: ['The mesiobuccal aspect',
       'The distobuccal aspect',
@@ -242,7 +242,7 @@ const items = [
 
 
   { ...BASE, added: "2026-12-21",
-    id: "b-anes-0138",
+    id: "b-anes-0138", checked: { on: '2026-12-22', by: 'verify', round: 3 },
     case: "c-anes-0003",
     phase: "tx",
     stem: "The dentist aspirates before injecting for her nerve block. Which combination of needle tip position and cartridge findings represents a false negative?",
@@ -698,7 +698,7 @@ const cases = [
       findings: ['BP 112/70, pulse 88',
         'Teeth 19 and 30: occlusal-buccal caries into dentin on bitewings; normal response to cold',
         'Strong gag reflex when the mirror reaches the posterior tongue'] },
-    stim: [], items: ["b-anes-0105", "b-anes-0106", "b-anes-0136", "b-anes-0108", "b-anes-0109", "b-anes-0103"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-anes-0105", "b-anes-0106", "b-anes-0136", "b-anes-0108", "b-anes-0109", "b-anes-0103"], beats: {}, added: ADDED, checked: { on: '2026-12-22', by: 'verify', round: 3 } },
 
   { id: 'c-anes-0003', units: ['anes'],
     box: { patient: 'Female, 66 years old, 61 kg (134 lb)', cc: '"My upper left back tooth broke on a popcorn kernel." (1 week)',
@@ -708,7 +708,7 @@ const cases = [
         'Retired bookkeeper; never smoked'],
       findings: ['BP 128/78, pulse 76',
         'Tooth 14: mesiopalatal cusp fractured under a large MOD amalgam; brief response to cold; not tender to percussion; crown preparation planned'] },
-    stim: [], items: ["b-anes-0137", "b-anes-0111", "b-anes-0112", "b-anes-0138"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-anes-0137", "b-anes-0111", "b-anes-0112", "b-anes-0138"], beats: {}, added: ADDED, checked: { on: '2026-12-22', by: 'verify', round: 3 } },
 
 ];
 
