@@ -1,0 +1,156 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0173",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C and its explanation specify pain on loading. The cusp test localizes the pain but does not explicitly distinguish loading from release, and the patient reports both phases. EN-28 allows either.",
+          "suggestion": "Use 'Pain reproduced by testing the mesiopalatal cusp alone' in C and keep the explanation focused on which cusp reproduces the pain."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C specifies pain on loading. The patient reports pain both while chewing and on release, and the bite test identifies the cusp without expressly stating which phase reproduced the pain. The cusp-specific response still makes C the best answer.",
+          "suggestion": "Specify in the findings that loading the mesiopalatal cusp of tooth 14 reproduces her chewing pain."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation for rejecting B refers to pus as if directly observed. Fluctuance strongly suggests a collection, but the case reports no drainage or aspiration.",
+          "suggestion": "Say that percussion tenderness fits B, while the rapid onset of painful fluctuant swelling suggests a collection of pus and favors C."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation treats pus as established and B calls the pain spontaneous. The box reports fluctuant swelling without drainage and throbbing without explicit timing relative to stimuli. These findings strongly support B even without direct confirmation of pus.",
+          "suggestion": "Describe the fluctuant swelling as suggesting a collection of pus and use the reported throbbing in B’s rationale."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0172",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0110",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A says bone blocks delivery, B says IV dosing bypasses the need for blood flow, and C makes resistance necessary. D alone uses a qualified effect ('limits'), so the wording of all three distractors favors D. B also describes a hypothetical alternative treatment instead of directly explaining oral treatment failure.",
+          "suggestion": "Frame the options as parallel proposed mechanisms. For example, use 'Reduced diffusion across apical bone limits delivery to the periodontal ligament' for A, 'Low oral absorption of amoxicillin limits levels in perfused periapical tissues' for B, and 'Persistence in the canal demonstrates resistance to amoxicillin' for C. Retain D and update the explanations and source support for any new claims."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C shifts to a hypothetical intervention with intravenous dosing. It is the only option that does not directly propose a cause of persistence during oral treatment.",
+          "suggestion": "Keep the route misconception but phrase C as a proposed cause, for example, “Oral dosing provides too little circulating drug to reach the tissues around the root.” Match the rationale to the distinction between perfused periapical tissues and the necrotic canal."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
