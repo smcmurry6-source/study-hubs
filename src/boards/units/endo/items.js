@@ -108,7 +108,7 @@ const items = [
     concept: 'dental-pain-analgesic', sec: 'endo-emergency' },
 
   // ---------- c-endo-0002: necrosis with a localized acute apical abscess ----------
-  { ...BASE, id: 'b-endo-0106', case: 'c-endo-0002', phase: 'dx', checked: null,
+  { ...BASE, id: 'b-endo-0106', case: 'c-endo-0002', phase: 'dx', checked: { on: '2026-12-22', by: 'verify', round: 4 },
     stem: 'Which pulpal diagnosis fits tooth 8?',
     choices: ['Normal pulp', 'Symptomatic irreversible pulpitis', 'Asymptomatic irreversible pulpitis', 'Pulp necrosis'],
     answer: 3,
@@ -122,7 +122,7 @@ const items = [
     refs: ["EN-6", "EN-34", "EN-13", "EN-26", "EN-4", "EN-5", "EN-40"], cc: 'CC20', fk: 'FK6', cog: 2, diff: 1,
     concept: 'necrosis-and-treated-categories', sec: 'endo-pulpal-dx' },
 
-  { ...BASE, id: 'b-endo-0107', case: 'c-endo-0002', phase: 'dx', checked: null,
+  { ...BASE, id: 'b-endo-0107', case: 'c-endo-0002', phase: 'dx', checked: { on: '2026-12-22', by: 'verify', round: 4 },
     stem: 'Which apical diagnosis fits tooth 8?',
     choices: ['Symptomatic apical periodontitis', 'Acute apical abscess', 'Chronic apical abscess', 'Asymptomatic apical periodontitis'],
     answer: 1,
@@ -136,7 +136,7 @@ const items = [
     refs: ["EN-40", "EN-11", "EN-14", "EN-10"], cc: 'CC20', fk: 'FK6', cog: 2, diff: 2,
     concept: 'abscess-acute-versus-chronic', sec: 'endo-apical-dx', hy: HY.abscess },
 
-  { ...BASE, id: 'b-endo-0108', case: 'c-endo-0002', phase: 'tx', checked: null,
+  { ...BASE, id: 'b-endo-0108', case: 'c-endo-0002', phase: 'tx', checked: { on: '2026-12-22', by: 'verify', round: 4 },
     stem: "Tooth 8 is restorable, and she wants to keep it. Which treatment is most appropriate at this visit?",
     choices: ['Amoxicillin for 7 days, then root canal treatment once the swelling resolves',
       'Extraction of tooth 8 to remove the source of the infection',
@@ -154,7 +154,7 @@ const items = [
     concept: 'abscess-drainage-first', sec: 'endo-emergency' },
 
   { ...BASE, added: "2026-12-21",
-    id: "b-endo-0172",
+    id: "b-endo-0172", checked: { on: '2026-12-22', by: 'verify', round: 4 },
     case: "c-endo-0002",
     phase: "tx",
     stem: "She is immunocompetent and denies malaise. Under the 2019 ADA guideline, how should access to definitive care affect oral antibiotic use for tooth 8?",
@@ -182,7 +182,7 @@ const items = [
     sec: "endo-emergency",
     hy: "Antibiotics do not relieve pulpitis or symptomatic apical periodontitis." },
 
-  { ...BASE, id: 'b-endo-0110', case: 'c-endo-0002', fmt: "least", phase: "tx", checked: null,
+  { ...BASE, id: 'b-endo-0110', case: 'c-endo-0002', fmt: "least", phase: "tx", checked: { on: '2026-12-22', by: 'verify', round: 4 },
     stem: "If she took amoxicillin by mouth, which tissue at tooth 8 would receive the LEAST drug from the bloodstream?",
     choices: [
       "Periodontal ligament near the apex",
@@ -262,7 +262,7 @@ const items = [
 
   // ---------- c-endo-0004: cracked tooth ----------
   { ...BASE, added: "2026-12-21",
-    id: "b-endo-0173",
+    id: "b-endo-0173", checked: { on: '2026-12-22', by: 'verify', round: 3 },
     case: "c-endo-0004",
     phase: "dx",
     stem: "Which finding best localizes the suspected crack in tooth 14?",
@@ -287,7 +287,7 @@ const items = [
     concept: "cracked-tooth-diagnosis",
     sec: "endo-cracks" },
 
-  { ...BASE, id: 'b-endo-0116', case: 'c-endo-0004', phase: 'dx',
+  { ...BASE, id: 'b-endo-0116', checked: { on: '2026-12-22', by: 'verify', round: 3 }, case: 'c-endo-0004', phase: 'dx',
     stem: 'Which added examination would best help show whether tooth 14 has a crack?',
     choices: [
       "Transillumination with magnification",
@@ -305,7 +305,7 @@ const items = [
     refs: ["EN-44", "EN-46", "EN-25", "EN-14"], cc: 'CC20', cc2: ['CC6'], fk: 'FK6', cog: 2, diff: 2,
     concept: 'cracked-tooth-diagnosis', sec: 'endo-cracks' },
 
-  { ...BASE, id: 'b-endo-0117', case: 'c-endo-0004', phase: "dx", checked: null,
+  { ...BASE, id: 'b-endo-0117', case: 'c-endo-0004', phase: "dx", checked: { on: '2026-12-22', by: 'verify', round: 3 },
     stem: 'She asks how a worsening crack would show. Which finding at a later visit would most suggest that the crack had split tooth 14?',
     choices: [
       "A cold response that lingers for a minute",
@@ -323,7 +323,7 @@ const items = [
     refs: ["EN-45", "EN-44", "EN-4", "EN-14"], cc: 'CC20', fk: 'FK6', cog: 2, diff: 2,
     concept: 'split-tooth-and-vrf-prognosis', sec: 'endo-cracks', hy: HY.splitVrf },
 
-  { ...BASE, id: 'b-endo-0118', case: 'c-endo-0004', phase: 'tx', checked: null,
+  { ...BASE, id: 'b-endo-0118', case: 'c-endo-0004', phase: 'tx', checked: { on: '2026-12-22', by: 'verify', round: 3 },
     stem: "Months later, spontaneous pain develops and tooth 14 undergoes root canal treatment. The crack stops short of the pulp chamber floor. After amalgam removal, the axial walls are sound and the margins are accessible. Which final restoration is most appropriate?",
     choices: [
       "An intracoronal MOD bonded composite restoration",
@@ -482,7 +482,7 @@ const items = [
     concept: 'trauma-necrosis-signs', sec: 'endo-emergency' },
 
   // ---------- c-endo-0007: trigeminal neuralgia mimicking toothache ----------
-  { ...BASE, id: 'b-endo-0129', case: 'c-endo-0007', phase: 'dx',
+  { ...BASE, id: 'b-endo-0129', checked: { on: '2026-12-22', by: 'verify', round: 2 }, case: 'c-endo-0007', phase: 'dx',
     stem: 'Which is the most likely cause of her pain?',
     choices: ['Trigeminal neuralgia', 'Burning mouth syndrome', 'Cracked tooth', 'Symptomatic irreversible pulpitis'],
     answer: 0,
@@ -497,7 +497,7 @@ const items = [
     concept: 'trigeminal-neuralgia-mimic', sec: 'endo-nonodontogenic', hy: HY.tn },
 
   { ...BASE, added: "2026-12-21",
-    id: "b-endo-0174",
+    id: "b-endo-0174", checked: { on: '2026-12-22', by: 'verify', round: 2 },
     case: "c-endo-0007",
     phase: "dx",
     stem: "At the restoration visit, brushing was painless while her upper right teeth and lip were numb. Which effect of local anesthesia best explains the relief?",
@@ -524,7 +524,7 @@ const items = [
     hy: "Anesthetic relief does not prove a dental cause." },
 
   { ...BASE, added: "2026-12-21",
-    id: "b-endo-0175",
+    id: "b-endo-0175", checked: { on: '2026-12-22', by: 'verify', round: 2 },
     case: "c-endo-0007",
     phase: "plan",
     stem: "She now points to tooth 4 and asks for a root canal. Which plan is most appropriate?",
@@ -551,7 +551,7 @@ const items = [
     hy: "Anesthetic relief does not prove a dental cause." },
 
   // ---------- c-endo-0008: symptomatic irreversible pulpitis and vital pulp therapy ----------
-  { ...BASE, id: 'b-endo-0132', case: 'c-endo-0008', phase: 'dx', checked: null,
+  { ...BASE, id: 'b-endo-0132', case: 'c-endo-0008', phase: 'dx', checked: { on: '2026-12-22', by: 'verify', round: 2 },
     stem: 'Which pair of diagnoses fits tooth 19?',
     choices: ['Symptomatic irreversible pulpitis; symptomatic apical periodontitis', 'Symptomatic irreversible pulpitis; normal apical tissues',
       'Asymptomatic irreversible pulpitis; normal apical tissues', 'Reversible pulpitis; symptomatic apical periodontitis'],
@@ -565,7 +565,7 @@ const items = [
     refs: ["EN-4", "EN-32", "EN-3", "EN-8", "EN-15", "EN-5", "EN-9", "EN-14"], cc: 'CC20', fk: 'FK6', cog: 2, diff: 1,
     concept: 'symptomatic-irreversible-pulpitis-dx', sec: 'endo-pulpal-dx', hy: HY.sip },
 
-  { ...BASE, id: 'b-endo-0133', case: 'c-endo-0008', phase: 'tx', checked: null,
+  { ...BASE, id: 'b-endo-0133', case: 'c-endo-0008', phase: 'tx', checked: { on: '2026-12-22', by: 'verify', round: 2 },
     stem: 'She wants to keep tooth 19 vital if that is a sound option. Which treatment is consistent with both the AAE\'s 2021 vital pulp therapy statement and the ESE\'s 2023 S3 guideline?',
     choices: ['Indirect pulp capping, leaving the deepest caries over the pulp', 'Direct pulp capping', 'A revitalization (regenerative) procedure', 'A full pulpotomy'],
     answer: 3,
@@ -579,7 +579,7 @@ const items = [
     refs: ['EN-100', 'EN-58', 'EN-55', 'EN-53', 'EN-102'], cc: 'CC20', cc2: ['CC28'], fk: 'FK6', cog: 3, diff: 2,
     concept: 'vpt-choice-by-symptoms', sec: 'endo-planning', hy: HY.vptChoice },
   { ...BASE, added: "2026-12-21",
-    id: "b-endo-0176",
+    id: "b-endo-0176", checked: { on: '2026-12-22', by: 'verify', round: 2 },
     case: "c-endo-0008",
     phase: "tx",
     stem: "After six minutes of sodium hypochlorite application to the cut pulp of tooth 19, brisk bleeding has slowed to slight oozing. What is the best next step?",
@@ -605,7 +605,7 @@ const items = [
     sec: "endo-planning" },
 
   { ...BASE, added: "2026-12-21",
-    id: "b-endo-0177",
+    id: "b-endo-0177", checked: { on: '2026-12-22', by: 'verify', round: 2 },
     case: "c-endo-0008",
     phase: "tx",
     stem: "The operative note for tooth 19 lists MTA as the material placed over the pulp. Which material class should the dentist enter in the treatment record?",
@@ -630,7 +630,7 @@ const items = [
     concept: "vpt-terms-and-material",
     sec: "endo-planning" },
 
-  { ...BASE, id: 'b-endo-0136', case: 'c-endo-0008', phase: 'tx', checked: null,
+  { ...BASE, id: 'b-endo-0136', case: 'c-endo-0008', phase: 'tx', checked: { on: '2026-12-22', by: 'verify', round: 2 },
     stem: "Fourteen months after vital pulp treatment, the dentist completes root canal treatment through the MOD composite on tooth 19. Which plan for its final restoration is most appropriate?",
     choices: ['A temporary restoration for 6 months to confirm healing first', 'A post to reinforce the tooth, then a crown once it has healed',
       'A cuspal-coverage restoration placed as soon as practical', 'A bonded composite sealing the access, cusps uncovered'],
@@ -1261,7 +1261,7 @@ const cases = [
         'Tooth 8: darker than its neighbors; intact crown with no caries or restorations; no response to cold or EPT; very tender to percussion; probing depths 2-3 mm; not mobile',
         'Teeth 7 and 9: normal brief response to cold; not tender',
         'Periapical radiograph: periapical radiolucency at tooth 8'] },
-    stim: [], items: ["b-endo-0106", "b-endo-0107", "b-endo-0108", "b-endo-0172", "b-endo-0110"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-endo-0106", "b-endo-0107", "b-endo-0108", "b-endo-0172", "b-endo-0110"], beats: {}, added: ADDED, checked: { on: '2026-12-22', by: 'verify', round: 4 } },
 
   { id: 'c-endo-0003', units: ['endo'],
     box: { patient: 'Male, 29 years old', cc: '"My face is swollen, my tooth throbs and I feel sick." (2 days)',
@@ -1284,7 +1284,7 @@ const cases = [
         'A heavy occlusal contact marks the distobuccal cusp of tooth 14',
         'Probing depths 2-3 mm around tooth 14',
         'Bitewing and periapical radiographs: no caries; no apical change'] },
-    stim: [], items: ["b-endo-0173", "b-endo-0116", "b-endo-0117", "b-endo-0118"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-endo-0173", "b-endo-0116", "b-endo-0117", "b-endo-0118"], beats: {}, added: ADDED, checked: { on: '2026-12-22', by: 'verify', round: 3 } },
 
   { id: 'c-endo-0005', units: ['endo'],
     box: { patient: 'Male, 61 years old', cc: '"Just here for my checkup; nothing hurts." (recall visit)',
@@ -1313,7 +1313,7 @@ const cases = [
         'Each attack is sharp, lasts a few seconds and can be set off by lightly touching her right upper lip',
         'Upper right teeth: brief response to cold that fades, like the left side; not tender to percussion or palpation; probing depths 2-3 mm; no exposed root surfaces or cervical lesions',
         'Bitewing and periapical radiographs: no caries; no apical change; restorations well adapted'] },
-    stim: [], items: ["b-endo-0129", "b-endo-0174", "b-endo-0175"], beats: {}, added: '2026-12-21', checked: null },
+    stim: [], items: ["b-endo-0129", "b-endo-0174", "b-endo-0175"], beats: {}, added: '2026-12-21', checked: { on: '2026-12-22', by: 'verify', round: 2 } },
 
   { id: 'c-endo-0008', units: ['endo'],
     box: { patient: 'Female, 24 years old', cc: '"My back tooth throbs on its own." (2 days)',
@@ -1323,7 +1323,7 @@ const cases = [
         'Tooth 19: cold produces pain that lingers; not tender to percussion or palpation; probing depths 2-3 mm',
         'Periapical radiograph: caries reaching the pulp; normal apical PDL space and lamina dura; mature roots with closed apices',
         'Tooth 19: restorable once the caries is removed'] },
-    stim: [], items: ["b-endo-0132", "b-endo-0133", "b-endo-0176", "b-endo-0177", "b-endo-0136"], beats: {}, added: ADDED, checked: null },
+    stim: [], items: ["b-endo-0132", "b-endo-0133", "b-endo-0176", "b-endo-0177", "b-endo-0136"], beats: {}, added: ADDED, checked: { on: '2026-12-22', by: 'verify', round: 2 } },
 ];
 
 module.exports = { items, cases };
