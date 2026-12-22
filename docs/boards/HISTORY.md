@@ -13,7 +13,8 @@ problems, none high ([1](verify/opath-notes-draft/review-r1.md), [2](verify/opat
 [3](verify/opath-notes-draft/review-r3.md)). 46 fixed; the 47th is four table names in salivary without the section's
 prefix, left as they are. Three look-alike tables that repeated other sections came out. The blueprint plans 84 items on 68
 concepts, 42 in ten cases, levels 8/54/22, ten negatives, eleven items with an image. Seven licensed images added
-(`img-opath-0005` to `0012`, without 0008, dropped as ambiguous with a papilloma). No items written.
+(`img-opath-0005` to `0012`, without 0008, dropped as ambiguous with a papilloma). No items written. The same day Sam added two items
+(tobacco and alcohol as risk factors, the screening exam), so the blueprint now plans 86 on 70 concepts, levels 8/56/22.
 Usage limits stopped the helper agents twice; the checkpoints lost nothing.
 
 **2026-12-21 · T-21 Part B, Periodontics.** Added 0161–0186 to the existing 58.
