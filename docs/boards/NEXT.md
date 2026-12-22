@@ -137,24 +137,17 @@ The third case uses 0137 in place of retired 0111. Next free ID is `b-physio-013
   epithelial strata names & Langerhans/Merkel cells (`MUC-1`), flared primary roots/cervical enamel bulge (`MRP-10`),
   tooth-by-tooth canine-to-canine palatal boundary (`CNV-4`), and morphodifferentiation stage anomalies (`TDV-11`).
 
-**For oms to reach its 48 (`BUILD_SPEC.md` 3.1),** from T-21 part B (2026-12-16: 45 checked items, 23 in 7 cases; verdicts in
-`verify/oms-r1` to `oms-r3`):
-- **Write again, new ids from `b-oms-0149`, the three dropped items** (blueprint concept: what failed): incisional-vs-excisional
-  in c-oms-0007 (0123, its second item: every version left a giveaway, three "Excisional" options against one incisional, then
-  two excisional options a reader could strike as a pair; give four options of four different procedures, and don't key the
-  wedge "from the ulcerated area": readers wanted the indurated edge, not the necrotic center, and no record says where to
-  sample), third-molar-indications (0133, the NICE sibling: three rounds of readers called a 2000 UK appraisal off the US
-  exam; write the second sibling on AAOMS instead, TMX-1/TMX-2, from an angle 0132 doesn't ask, e.g. a high-risk tooth),
-  nerve-injury-classes (0137, the LEAST item: Seddon has only three classes, so three options were flagged, and a fourth
-  description of the same class let readers strike a pair; ask another angle of NVI-4 that takes four distinct options).
-  The count check's SIBLINGS, QUOTA and CASE-ORDER lines are short by exactly these.
-- **c-oms-0007 has 2 items** (0122, 0124), under IDG p. 21's 3 to 6: the rewrite brings it back to 3.
-- **Negatives:** 5 of 45 (11.1%); the 0137 rewrite should stay a LEAST or EXCEPT item. Level 3 is 11 of 45 (24.4%).
+**Oms Parts A and B complete** (U13, 2026-12-22). All 48 checked, 24 in seven cases, levels 4/32/12, six negatives. 0149 to 0151
+replace the retired 0123, 0133 and 0137 ([history](HISTORY.md); `verify/oms-r1` to `oms-r5`). Next free ID is `b-oms-0152`.
+- **For Sam's spot check:** 0149 (its stem names the ADA, whose guidance covers prompt biopsy; incisional over excisional rests on
+  BX-5's two reviews) and 0122 (readers' low note: some brushes reach deeper epithelium than "only surface cells" says; the
+  key, lost tissue architecture, holds).
+- **At the next source review,** add a quote to NVI-4 for axonotmesis recovering over months (0151's explanation; the claim has it).
 - **c-oms-0006's box changed in round 2** (the fracture moved between teeth 20 and 21 so the lip numbness fits MFX-6; the
   right-ear tenderness became the chin deviating to the right on opening): no record says the chin deviates toward a
   fractured condyle, so 0119 rests on MFX-5's pairing alone. Worth a look in Sam's spot check.
 - **The extra refs** the count check lists (0115 and 0116 DSO-1, 0118 MFX-6, 0120 MFX-5 and MFX-1, 0135 OAC-6, 0145
-  MFX-15): add them to the blueprint rows or leave them.
+  MFX-15, 0149 BX-1, BX-2 and BX-10, 0150 TMX-12): add them to the blueprint rows or leave them.
 - **Copy warnings left** (8 or more words shared with a quote, lint warnings only): 0107 PXB-2, 0125 ASA-4, 0131 EXO-6,
   0132 TMX-1; worth rewording when those items are next touched.
 - Still from part A: the `partial` records and fact gaps (contraindications to extraction, the flap-base rule, the
@@ -277,7 +270,7 @@ The [history](HISTORY.md) links all rounds.
    (launch steps 4 and 5).
 3. **T-21**, the other 16 units, two sessions each (part A facts, notes and blueprint; part B items and checks). Endo and
    anes are done (part A #631, #632, 2026-12-08; part B #635, 2026-12-09, and #637, 2026-12-10); infect's part A is
-   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-16: 45 of 48, three to write again, its open list above). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). **Opath Parts A and B done** (2026-12-22, all 87 checked). **Anat Part B is the last one left**, then the launch steps. Gemini is handling the remaining oms and anat work. Medcx, pharm and perio are complete at 84 each. Endo, anes and prof are complete at 72, 36 and 72.
+   done (#638, 2026-12-10) and so is its part B (#641, 2026-12-11); prof's part A and part B are done (#642, #643, 2026-12-11); pubh's part A and part B are done (#644, 2026-12-11; part B 2026-12-12); oper's part A and part B are done (all 84 checked as of 2026-12-16). **Ortho Parts A and B done** (2026-12-15), all 48 checked. **Pros Parts A and B done** (all 84 checked as of 2026-12-18). **Peds Parts A and B done** (2026-12-15), all 60 checked. **Oms Parts A and B done** (2026-12-22, all 48 checked). **Anat Part A done** (2026-12-16: notes, 146 facts, blueprint of 60; part B next, its open list above). **Physio Parts A and B done** (2026-12-18, all 36 checked, see above). **Micro Parts A and B done** (2026-12-18, all 60 checked). **Gpath Parts A and B done** (2026-12-19, all 36 checked). **Rad Parts A and B done** (2026-12-20, all 60 checked). **Opath Parts A and B done** (2026-12-22, all 87 checked). **Anat Part B is the last one left**, then the launch steps. Gemini is handling the remaining anat work. Medcx, pharm and perio are complete at 84 each. Endo, anes and prof are complete at 72, 36 and 72.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    Keep the full-length simulation for when all units are in. See `vault/hubs/boards.md` for the game checks.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.

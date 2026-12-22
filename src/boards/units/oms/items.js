@@ -6,6 +6,8 @@ const R1x1 = {"on":"2026-12-16","by":"claude checker x1, stage 4 (verify/oms-r1;
 const R1x2 = {"on":"2026-12-16","by":"claude checker x2, stage 4 (verify/oms-r1)","round":1};
 const R2 = {"on":"2026-12-16","by":"claude checker x2, stage 4b (verify/oms-r2)","round":2};
 const R3 = {"on":"2026-12-16","by":"claude checker x2, stage 4b (verify/oms-r3)","round":3};
+const R4 = {"on":"2026-12-22","by":"claude checker x2, stage 4b (verify/oms-r4)","round":4};
+const R5 = {"on":"2026-12-22","by":"claude checker x2, stage 4b (verify/oms-r5)","round":5};
 const ADDED2 = '2026-12-22'; // the three that replace 0123, 0133 and 0137
 const BASE = {
   lec: 'oms', type: 'mcq',
@@ -463,13 +465,14 @@ const items = [
     id: "b-oms-0149",
     case: "c-oms-0007",
     phase: "plan",
+    checked: R5,
     added: ADDED2,
     stem: "Given his findings and the ADA's advice on suspicious oral lesions, which step is best for diagnosing the patch?",
     choices: ["Excisional biopsy, removing all of the patch","Fine needle aspiration of the patch's firm base","Incisional biopsy, sampling part of the patch","Denture reline, then biopsy if the patch persists"],
     answer: 2,
     fixed: false,
     ex: "A large, firm, ulcerated red-and-white patch in a heavy smoker and drinker may be malignant, and the ADA calls for biopsy or referral without delay. Incisional biopsy suits large or possibly malignant lesions because it leaves the borders that a surgeon would measure a wide resection from. The tempting answer is excisional biopsy, which samples everything and so minimizes sampling error, but it would remove those borders.",
-    why: ["Values full sampling over later treatment: excision minimizes sampling error, but it is avoided when malignancy is a concern because it takes away the borders needed for a definitive resection.","Borrows the test for a neck lump: needle aspiration is used to assess those, and he has no palpable nodes. For a suspicious patch of oral mucosa, tissue biopsy is the first choice.","Correct. Incisional biopsy is used for large or possibly malignant lesions, and it leaves the borders in place for definitive resection.","Blames the denture: the flange does not touch the area and an adjustment 6 weeks ago changed nothing, so a reline only delays the biopsy."],
+    why: ["Excision minimizes sampling error, but it is avoided when malignancy is a concern because it takes away the borders needed for a definitive resection.","Borrows the test for a neck lump: needle aspiration is used to assess those, and he has no palpable nodes. For a suspicious patch of oral mucosa, tissue biopsy is the first choice.","Correct. Incisional biopsy is used for large or possibly malignant lesions, and it leaves the borders in place for definitive resection.","Blames the denture: the flange does not touch the area and an adjustment 6 weeks ago changed nothing, so a reline only delays the biopsy."],
     cue: "Large or maybe malignant? Sample a part and leave the borders for the surgeon.",
     refs: ["BX-5","BX-1","BX-2","BX-10"],
     cc: "CC32",
@@ -483,13 +486,13 @@ const items = [
     id: "b-oms-0124",
     case: "c-oms-0007",
     phase: "tx",
-    checked: R1x2,
+    checked: R5,
     stem: "During the biopsy, which choice best preserves the specimen for the pathologist?",
     choices: ["Cutting the sample with a carbon dioxide laser","Cutting the sample with an electrosurgical loop","Holding the sample with toothed tissue forceps","Cutting the sample with a sharp scalpel blade"],
     answer: 3,
     fixed: false,
     ex: "A sharp scalpel gives the cleanest specimen; laser and electrosurgery alter the tissue with artifacts, and crushing or puncturing it with forceps does the same. The tempting answer is a laser or electrosurgical loop because they control bleeding, but the heat changes the very tissue the pathologist must read.",
-    why: ["Laser cutting causes artifactual tissue alterations that can hamper the pathologist's reading.","Electrosurgery causes artifactual tissue alterations, so it is avoided for cutting the specimen.","Toothed forceps can penetrate the specimen and leave voids, tears and compression; stabilize it with a loosely tied retraction suture, gauze or a chalazion forceps instead.","Correct. A sharp surgical scalpel is required for optimal results, because forceps crush, electrosurgery and laser all cause artifacts."],
+    why: ["A laser may control bleeding, but it leaves artifacts in the sample that make it harder to read.","An electrosurgical loop has the same problem as a laser: the cut itself distorts the tissue to be read.","The teeth puncture and squeeze the sample. Steady it with a loosely tied retraction suture, gauze or a chalazion forceps instead.","Correct. A sharp blade cuts cleanly, without the crushing or artifacts that the other choices bring."],
     cue: "Cold steel, no crush: scalpel, no laser, no cautery, no toothed forceps on the specimen.",
     refs: ["BX-7"],
     cc: "CC32",
@@ -658,9 +661,10 @@ const items = [
   { ...BASE,
     id: "b-oms-0150",
     phase: "plan",
+    checked: R5,
     added: ADDED2,
-    stem: "A 16-year-old's tooth 32 is free of disease but impacted against tooth 31, blocking its eruption. The developing roots of tooth 32 lie well clear of the mandibular canal. Which plan for tooth 32 fits the AAOMS position?",
-    choices: ["Active surveillance until about age 25","Removal without waiting for disease","Coronectomy, leaving the roots in place","Surgical exposure to help it erupt"],
+    stem: "An impacted tooth 32 is keeping a 16-year-old's tooth 31 from erupting. Tooth 32 is free of disease, and its developing roots lie well clear of the mandibular canal. Which plan for tooth 32 fits the AAOMS position?",
+    choices: ["Active surveillance until about age 25","Removal without waiting for disease","Coronectomy, leaving the roots in place","Surgical exposure so tooth 32 can erupt"],
     answer: 1,
     fixed: false,
     ex: "AAOMS favors removing a disease-free third molar in certain situations, and one is a third molar that keeps the second molar from erupting. The tempting answer is surveillance, which suits a disease-free tooth with no such problem; here waiting would leave tooth 31 blocked.",
@@ -738,6 +742,7 @@ const items = [
     id: "b-oms-0151",
     phase: "dx",
     fmt: "except",
+    checked: R4,
     added: ADDED2,
     stem: "A lingual nerve injury during removal of tooth 17 is classed as axonotmesis. Each of the following fits this class of injury EXCEPT one. Which is the EXCEPTION?",
     choices: ["The axons of the nerve are disrupted","The nerve trunk remains in continuity","It falls within Sunderland grades II to IV","It typically resolves within 4 to 6 weeks"],
@@ -992,7 +997,7 @@ const cases = [
     stim: [], items: ["b-oms-0118","b-oms-0119","b-oms-0120","b-oms-0121"], beats: {}, added: ADDED, checked: R3 },
   { id: "c-oms-0007", units: ["oms"],
     box: {"patient":"Male, 62 years old","cc":"\"There's a sore spot under my tongue that won't go away.\" (about 2 months)","hx":["Hypertension; gastroesophageal reflux","Amlodipine 5 mg daily; omeprazole 20 mg daily","Lower removable partial denture, 8 years old; clasp and flange adjusted 6 weeks ago with no change in the sore","No known drug allergies","Smokes 20 cigarettes a day for 40 years; drinks 3 to 4 beers a day"],"findings":["BP 142/88 mmHg, pulse 76/min","Left floor of mouth and ventral tongue: 2.5 x 1.5 cm red-and-white patch with a 6 mm central ulcer, firm at its base, not tender","Denture flange does not touch the area","No palpable cervical lymph nodes","Generalized moderate plaque; teeth 18, 19 and 30 replaced by the partial denture"]},
-    stim: [], items: ["b-oms-0122","b-oms-0149","b-oms-0124"], beats: {}, added: ADDED, checked: R2 }
+    stim: [], items: ["b-oms-0122","b-oms-0149","b-oms-0124"], beats: {}, added: ADDED, checked: R5 }
 ];
 
 module.exports = { items, cases };
