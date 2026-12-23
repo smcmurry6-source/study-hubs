@@ -14,6 +14,8 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
 
 ## Before you work on it
 
+- **Chairside is being replaced** (Sam, 2026-12-23): don't polish it, and ask Sam before launching with it. The new game
+  is Deep Pocket, at the prototype stage: [the task](../tasks/2026-12-23-boards-game-deep-pocket.md).
 - **How a boards session runs** (Sam, 2026-12-09, [decisions](../decisions.md)): default effort, one boards session at a time,
   a small main context with helper agents drafting and fixing, and the session merges its own PR into `claude/boards-hub`.
   The rules are in `docs/boards/NEXT.md` on the branch ("How a boards session runs"), now a short handoff; what each session
