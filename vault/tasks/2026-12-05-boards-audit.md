@@ -198,6 +198,9 @@ handover page.
 
 ## The launch: all 19 units and Chairside at once (each step one PR or more)
 
+**2026-12-23: Deep Pocket replaces Chairside, and the launch waits for it** (Sam: "Boards hub should launch with the game"):
+[the plan](../../docs/boards/game/BUILD.md). Its DP-22 is the launch, with steps 9 to 12 below.
+
 1. [x] Sam's answers recorded, and the `"itemStyle": "inbde"` check on `main` (this note's second PR).
 2. [x] `main` into `claude/boards-hub`, with the boards side (#618): T-08's levels and `"hy": false`, T-09's `home.when` out,
    `"itemStyle": "inbde"` and the new exam note in the converter, `docs/boards/` brought up to date (`DECISIONS.md`,

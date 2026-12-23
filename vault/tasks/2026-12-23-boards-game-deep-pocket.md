@@ -1,11 +1,11 @@
 ---
 type: task
-status: review
+status: in-progress
 hub: boards
 created: 2026-12-23
 requested-by: Sam
 due: 
-waiting-on: Sam (playing the prototype)
+waiting-on: 
 agent: Claude Code
 pr: https://github.com/smcmurry6-source/study-hubs/pull/684
 ---
@@ -43,19 +43,21 @@ the germs out. Only answering boards questions earns anything.
 - **Balance**, from a simulation of the rules: about 41% of fights won at 40% right, 67% at 55%, 80% at 70%, 89% at 85%.
 - Rules that matter most here: [arcade-skins](../rules/arcade-skins.md), [preview-and-release-test](../rules/preview-and-release-test.md)
 
+## The plan
+
+**The whole design and the build order are in [docs/boards/game/](../../docs/boards/game/README.md)** (2026-12-23): the rules, the
+world and story, the clinic, how questions are used and added, art and sound, the technical plan, and 22 briefs
+([BUILD.md](../../docs/boards/game/BUILD.md)). The prototype's source is in its `prototype/` folder. The next session starts
+at the first unticked brief, on `claude/boards-hub`.
+
 ## Done when
 
 - [x] One fight and a glimpse of the practice, playable (the prototype)
-- [ ] Sam has played it and said what to keep and change
-- [ ] Sam's call: does the boards launch wait for this game, launch without a game, or launch with Chairside for now
-      (the decision of 2026-12-05 was "launch all 19 at once with chairside")
-- [ ] Sam's OK for the art's size (about 1 MB, loaded only when the game opens; the limit is 110 KB)
-- [ ] A full run: a map of rooms, instruments and relics to pick up on the way, a boss
-- [ ] The practice, with about five rooms, each changing the runs
-- [ ] More germs, rooms and class features; befriending the germs you clear comes after that
-- [ ] On the engine, into `claude/boards-hub`: the hub's own questions, answers recorded the usual way, progress saved to
-      the student's account, played on a real phone, Chairside taken out, and the dashboard's "Coming soon" card
-      (`hubs.js`'s `soon`, which names Chairside) and the About page updated
+- [x] Sam has played it and said what to keep and change ("I like it"; "Clinic looks good"; "1mb is good")
+- [x] Sam's call on the launch: "Boards hub should launch with the game", with all 8 regions finished
+- [x] The full plan, with Sam's answers
+- [ ] The 22 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
+- [ ] The boards hub live with the game
 
 ## Log
 
@@ -64,5 +66,9 @@ the germs out. Only answering boards questions earns anything.
 - 2026-12-23: the art redone and the clinic's view changed, after Sam's notes; the rules are the same. Played through by
   script again (laptop, phone, keyboard only, a loss, all rooms built) with no errors. Still not tried on a real phone, so
   how smoothly it runs there isn't known.
+- 2026-12-23: Sam liked the second version, played it on a phone (smooth), and asked for the full plan. Sam's answers: all 8
+  regions before launch; music composed for the game; clinic visits, a weekly challenge and a class boss; a real story with
+  a cast; daytime cases plus building; nights of 10 to 15 minutes. Then: "be sure that when i add more questions to the
+  boards hub they can be used easily in the game and it doesnt mess anything up" (LEARNING.md, "Adding questions").
 
 ## Outcome

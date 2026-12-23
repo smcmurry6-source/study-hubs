@@ -1,0 +1,79 @@
+# Deep Pocket: start here
+
+The boards hub's game. By day you run a small dental practice in a snowy harbor town. By night Timmy puts on a headlamp,
+shrinks, and goes down into a patient's mouth to settle the germs. Every turn of every fight is one INBDE question.
+
+Planned with Sam on 2026-12-23. It replaces Chairside. The boards hub launches **with** it.
+
+## Read, by job
+
+| You are doing | Read |
+|---|---|
+| Any session on the game | This file, then your brief in [BUILD.md](BUILD.md) |
+| Fights, instruments, charms, money, difficulty | [RULES.md](RULES.md) |
+| Regions, germs, bosses, the cast, the story | [WORLD.md](WORLD.md) |
+| The practice, daytime cases, staff, decorating, classmates | [CLINIC.md](CLINIC.md) |
+| Which question comes next, what is recorded, **adding questions** | [LEARNING.md](LEARNING.md) |
+| Sprites, lighting, music, sound effects | [ART_AND_SOUND.md](ART_AND_SOUND.md) |
+| Code, saves, the server, budgets, tests | [TECH.md](TECH.md) |
+
+`prototype/` is the one fight Sam approved ("I like it"), with its sprite baker and test scripts. It is the bar for quality
+and the start of the code. The same thing is playable, for Sam only, at
+https://claude.ai/artifact/USTAaojmsJ4qHvuRdFSsGV.
+
+## What Sam decided (2026-12-23)
+
+- "It needs to be fully fledged with lots of details. Quality over quantity, but there needs to be a lot of depth and
+  content/material. Overall just needs to be very thought out and thorough while not overly complicated. You need to be able
+  to play this for years and it not get old. It should be the Gta vi of inbde pixel art games. It should have high quality
+  music and sound effects. Clinic looks good. 1mb is good. Boards hub should launch with the game."
+- "Also be sure that when i add more questions to the boards hub they can be used easily in the game and it doesnt mess
+  anything up." See [LEARNING.md](LEARNING.md), "Adding questions".
+- **All 8 regions** are finished before launch.
+- **Music** is composed for the game and rendered ahead of time with recordings of real instruments. Sam approves tracks.
+- **Classmates:** visit each other's clinics, a weekly challenge, and a class boss. Opt-in names.
+- **A real story with a cast**, chapters and an ending, then endless play.
+- **Daytime:** INBDE cases plus building and decorating. About half the game.
+- **A night takes 10 to 15 minutes.** Stop after any question and pick up on any device.
+- The prototype ran smoothly on Sam's phone. Sam hasn't played enough to judge difficulty, so tune it in playtests.
+
+## The seven promises
+
+Every change is checked against these. If a feature breaks one, the feature goes.
+
+1. **One question, one turn.** Knowing dentistry is the power. Nothing makes a question easier, skippable or timed.
+2. **No two nights alike.** Your instruments, charms, route, helpers and the region's mood combine differently each time.
+3. **A place that is yours.** Every night leaves something behind in the clinic that you can see.
+4. **The world heals.** A region you clear stays healed: lights on, flowers out, people back.
+5. **Depth from combinations, not from rules.** Eight words to learn in the whole game, one kind of money, and one new idea a
+   night. If something needs a paragraph to explain, simplify it.
+6. **Kind.** No streaks to lose, no countdowns, nothing for sale for real money, no random boxes, no guilt. A lost night
+   still pays. Seasonal things come back every year.
+7. **Finished.** Every tap answers with movement and sound. Nothing ships at "good enough for now".
+
+## The whole game on one page
+
+**Night (10 to 15 minutes, 14 to 18 questions).** Pick a patient. Follow a branching path of six stops down through their
+mouth: small fights, a tough one, a camp, a peddler, a strange encounter, then a boss. After each fight, pick one of three new
+instruments. Tough germs drop charms. By the boss you have a build that never existed before. Then the pay, and home.
+
+**Day (as long as you like).** One or two patients in the chair, each a real INBDE case with a patient box and 2 to 6 linked
+questions. Spend your money on rooms, staff and decorations. Talk to the regulars. Feed the germs you befriended.
+
+**Over weeks.** Eight regions and their stories. Six kits that each play differently. Sixty instruments, forty charms and
+twenty-four germ helpers to find.
+
+**Over years.** Twelve Depths of difficulty for each kit, a new weekly challenge, a class boss, seasons, a full almanac, a
+clinic that keeps growing, and new questions that turn up as new patients by themselves.
+
+## Why it should last, and where it might not
+
+- A night combines 6 kits, 8 regions, 16 moods, 60 instruments, 40 charms and 24 helpers. The same build on the same path is
+  very unlikely to come up twice.
+- **Questions are what will run out first.** On 2026-12-23 the bank has 1,203: 710 standalones and 493 in 124 cases. A night
+  uses about 16, so someone who plays every night meets every standalone in about 45 nights. After that the game serves
+  spaced reviews, which is right for learning but feels less new. **543 of the bank's 845 concepts have only one question.**
+  A second question for each is the most useful content to write over the next two years, and nothing in the game changes
+  when it arrives.
+- Past arcades got under 2% of study time ([LESSONS.md](../../../LESSONS.md)). The difference here is that game time *is*
+  study time: the same questions, the same daily plan, the same review schedule. BUILD.md says how we check that it works.

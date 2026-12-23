@@ -1,0 +1,13 @@
+const F=require('./frames.js'),t3=require('./t3.js');const flat=o=>{if(Array.isArray(o))return{frames:o};const frames=[],anims={};for(const k in o){anims[k]=[frames.length,o[k].length];frames.push(...o[k])}return{frames,anims}};
+const J={};for(const k of['timA','timB','timC'])J[k]={name:k,src:['timmy.glsl'],w:124,h:100,ox:62,oy:86,yaw:-.5,pitch:.2,...flat(F[k])};
+for(const k of['gerA','gerB','gerC'])J[k]={name:k,src:['germ.glsl'],w:196,h:140,ox:100,oy:126,yaw:.42,pitch:.2,...flat(F[k])};
+J.baby={name:'baby',src:['germ.glsl'],def:'#define BABY',w:56,h:42,ox:28,oy:36,yaw:-.5,pitch:.2,neps:.5,aos:.25,frames:F.baby};
+J.tools={name:'tools',def:'#define TOOLONLY',src:['timmy.glsl'],w:60,h:60,ox:20,oy:40,yaw:.3,pitch:.1,frames:F.tools};
+J.plates={name:'plates',src:['plates.glsl'],w:44,h:36,ox:22,oy:18,yaw:.3,pitch:.2,frames:F.plates};
+const e=(name,def,o)=>({name,def:'#define '+def,src:['env.glsl'],pitch:.2,near:260,step:.75,frames:[[0]],z0:-200,z1:120,...o});
+J.ground=e('ground','GROUND',{w:760,h:200,ox:380,oy:76});J.far=e('far','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.ceil=e('ceil','CEIL',{w:700,h:190,ox:350,oy:90,pitch:-.12});J.fore=e('fore','FORE',{w:760,h:110,ox:380,oy:70,pitch:.1});J.lamp=e('lamp','LAMP',{w:20,h:36,ox:10,oy:6,yaw:.3});
+for(let i=0;i<4;i++)J['village'+i]=e('village'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
+for(const k of['op','wait','steri','xray','pharm','yard'])J[k]=t3[k];
+const f=(name,def,o)=>({name,def:'#define '+def,src:['clinic.glsl'],yaw:Math.PI/4,pitch:Math.PI/6,near:100,step:.8,neps:.6,aos:.55,...o});
+for(const k of['folk0','folk1','folk2'])J[k]=f(k,'FOLK',{w:42,h:44,ox:21,oy:36,...flat(F[k])});J.cat=f('cat','CAT',{w:30,h:24,ox:15,oy:14,frames:F.cat});J.tims={...f('tims','SMALL .5',{w:52,h:48,ox:26,oy:40,...flat(F.tims)}),src:['timmy.glsl']};
+module.exports=J;if(require.main===module)require('./bake.js')(process.argv[2].split(',').map(k=>J[k]));
