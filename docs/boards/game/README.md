@@ -13,6 +13,7 @@ Planned with Sam on 2026-12-23. It replaces Chairside. The boards hub launches *
 | Fights, instruments, charms, money, difficulty | [RULES.md](RULES.md) |
 | The title, the opening cutscene, the tutorial | [OPENING.md](OPENING.md) |
 | Regions, germs, bosses, the cast, the story | [WORLD.md](WORLD.md) |
+| The town's past, clues and payoffs, callbacks, small details | [LORE.md](LORE.md) |
 | The practice, daytime cases, staff, decorating, classmates | [CLINIC.md](CLINIC.md) |
 | Which question comes next, what is recorded, **adding questions** | [LEARNING.md](LEARNING.md) |
 | What you earn for Timmy, Timmy's place and the trophy case | [REWARDS.md](REWARDS.md) |
@@ -37,7 +38,8 @@ mode `replace`.
 - **All 8 regions** are finished before launch.
 - **Music** is composed for the game and rendered ahead of time with recordings of real instruments. Sam approves tracks.
 - **Classmates:** visit each other's clinics, a weekly challenge, and a class boss. Opt-in names.
-- **A real story with a cast**, chapters and an ending, then endless play.
+- **A real story with a cast**, chapters and an ending, then endless play. "Lots of lore and interesting storytelling, and callbacks", so it's
+  "really interesting and engaging, regardless of the actual studying". See [LORE.md](LORE.md).
 - **Daytime:** INBDE cases plus building and decorating. About half the game.
 - **A night takes 10 to 15 minutes.** Stop after any question and pick up on any device.
 - **The opening:** "I want to be sure that once its built, the game will begin at the practice and have a little intro and tutorial. I want a whole

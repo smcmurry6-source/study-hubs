@@ -1,6 +1,6 @@
 # Building it: the order and the briefs
 
-Twenty-four briefs. The order gets one region perfect first, then everything around it, then the other seven, so a mistake in the
+The briefs, in order. The order gets one region perfect first, then everything around it, then the other seven, so a mistake in the
 recipe is made once. **Each brief is one session and one PR into `claude/boards-hub`,** never `main`. A region may take two sessions.
 
 ## How a session runs
@@ -90,6 +90,10 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   *Seasons are done when:* each one, and the first week of each, looks right at morning, evening and night in screenshots; a test walks every day
   of a year against the site's own seasons; Sam's play link can show any of them (a switch only it has), and Sam has a picture of all four.
 - [ ] **DP-09 Decorations and people.** 120 pieces in ten sets, keepsakes, staff, regulars and their routines, Floss.
+- [ ] **DP-09b The story's bones.** [LORE.md](LORE.md): the whole story as a two-page outline, every thread with the brief that plants, repeats and pays it
+  off; the memory and `data/callbacks.js` with its first 60 lines; The Harbor Molar; Gumwood's wrapper, legend, postcard and details. It comes before
+  the opening because the opening plants half the clues. Send Sam the outline, and go on building.
+  *Done when:* a test shows every callback can come up and none speaks of what hasn't happened; two made-up players with different nights hear different things.
 - [ ] **DP-10 Long play.** Helpers and befriending, the terrarium, kits' outfits, moods and Depths on screen, the almanac, the notice
   board, milestones, "When you say you're sure". The save starts counting what [REWARDS.md](REWARDS.md) needs (its "The save has to count" line lists it;
   a brief before this one that builds a counted thing counts it then).
@@ -105,7 +109,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
 ## Part 3: the world
 
 Each region: its look, five germs, five encounters, its own rule, its person's three nights, its healed version, its two music
-layers and its sounds. Each ends with a contact sheet and a short recording for Sam, who can say "change this" while the next one
+layers and its sounds, and its share of [LORE.md](LORE.md): threads, legend, postcard, staged ending, callbacks and ten small details. Each ends with a contact sheet and a short recording for Sam, who can say "change this" while the next one
 is being built.
 
 - [ ] **DP-11 Enamel Heights**
@@ -116,7 +120,7 @@ is being built.
 - [ ] **DP-16 The Red Line**
 - [ ] **DP-17 The Night Fair** and the Ringmaster
 - [ ] **DP-18 The story whole.** The finale in Linwood's mouth, after the ending, 70 friendship scenes, letters, the
-  radio. Read start to finish by a fresh agent for sense, tone and spelling. **▲ Sam reads the script before it is built.**
+  radio. Every thread in [LORE.md](LORE.md) paid off, and 200 callbacks in all. Read start to finish by a fresh agent for sense, tone, spelling, and whether they wanted to go on. **▲ Sam reads the script before it is built.**
 
 ## Part 4: together, and out the door
 

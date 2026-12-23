@@ -8,7 +8,7 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 
 ## The game is Deep Pocket now (2026-12-23)
 
-Sam replaced Chairside and wants the hub to launch **with** the new game, all eight regions finished. The plan and its 24 briefs are
+Sam replaced Chairside and wants the hub to launch **with** the new game, all eight regions finished. The plan and its briefs are
 in [game/](game/README.md); a game session does the next unticked one in [game/BUILD.md](game/BUILD.md). Where anything here,
 in `BUILD_SPEC.md` 6, `design/` or briefs T-15 to T-17 says Chairside, that plan wins: its code came out in DP-01 (2026-12-23). Unit work, the hub's art, Sam's spot
 checks and the backup don't wait for it. **Most useful content now:** a second question for the 543 concepts that have one.

@@ -154,6 +154,8 @@ very little.
 
 ## The story
 
+The town's past, the clues and where each pays off, and how people remember what you did: [LORE.md](LORE.md).
+
 It begins with Timmy's graduation and the key to Linwood's old practice: [OPENING.md](OPENING.md). After that it is
 told in scenes of two to six lines, always skippable, always readable again in the almanac. Never more than 45 seconds
 between you and a question, except in the opening.
