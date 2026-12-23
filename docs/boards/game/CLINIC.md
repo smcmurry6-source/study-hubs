@@ -11,7 +11,8 @@ You always land in the clinic. Three things are possible, and the first is one t
 2. **See a patient**: someone is in the waiting room, with a case.
 3. **Build**: spend, place, move, talk.
 
-A new game begins with the opening: Timmy graduates, comes to Crown Harbor and unlocks the door of his own practice. The tutorial is played
+A new game begins with the opening: Timmy graduates, comes to Crown Harbor and unlocks the door of his own practice, a boarded-up wreck
+that takes every dollar he has to get working. The tutorial is played
 there, and the first night comes after it, never before (Sam, 2026-12-23: [OPENING.md](OPENING.md)).
 
 ## Daytime patients are INBDE cases
@@ -37,6 +38,10 @@ record, so one you've started missing at night comes back sooner.
 
 Two to start, twelve to buy, three levels each. A room shows its level: better tools, more light, more people, more life.
 Every room changes the night in one way you can feel.
+
+**A room you haven't bought is a ruin:** planks across the door, cobwebs, a bucket under a leak. It's how Timmy found the whole building
+([OPENING.md](OPENING.md)). Buying it plays a short repair, planks off and lights on. The two you start with are patched and plain. From outside, the building
+looks as far along as it is: boarded windows clear one by one, and the sign straightens with the first room.
 
 | Room | First level | Levels 2 and 3 | Price |
 |---|---|---|---|

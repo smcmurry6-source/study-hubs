@@ -87,6 +87,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   in `world/engine.js` is shared by the region and the patients (`people`): the one that's needed is loaded back in.
 - [ ] **DP-08 The practice.** Twelve rooms at three levels, the grid, buying, moving, day and night outside, and the four
   seasons by the real date ([CLINIC.md](CLINIC.md)). From here the game opens in the practice, for everyone, not in Gumwood.
+  Rooms not bought yet are ruins, inside and out, and the two starting rooms have a wrecked state too, in layers that come off one at a time: DP-10b's repairs use them.
   *Seasons are done when:* each one, and the first week of each, looks right at morning, evening and night in screenshots; a test walks every day
   of a year against the site's own seasons; Sam's play link can show any of them (a switch only it has), and Sam has a picture of all four.
 - [ ] **DP-09 Decorations and people.** 120 pieces in ten sets, keepsakes, staff, regulars and their routines, Floss.
@@ -94,7 +95,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   board, milestones, "When you say you're sure". The save starts counting what [REWARDS.md](REWARDS.md) needs (its "The save has to count" line lists it;
   a brief before this one that builds a counted thing counts it then).
 - [ ] **DP-10b The opening.** Everything in [OPENING.md](OPENING.md): the full-screen title with New game and Continue, the cutscene (graduation, the
-  letter, the ferry, the door, the headlamp), the tutorial played in the practice, then the first night. It comes here because it shows
+  letter, the ferry, the door, the headlamp), the wreck and the repairs that take Timmy's last dollar, the tutorial played in the practice, then the first night. It comes here because it shows
   the practice, its people and its days, which have to exist first. Send Sam the script and a picture of each scene as soon as they exist, and go on
   building; the ▲ below is where Sam plays it.
   *Done when:* a new player goes title, cutscene, practice, tutorial, first night, and a returning one always lands in the practice; it can be
