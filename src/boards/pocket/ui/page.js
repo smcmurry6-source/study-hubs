@@ -10,7 +10,7 @@ const HELP = [
   ['What you miss comes back', 'a few questions later. Get it right that time for 4 energy and a charged instrument.'],
   ['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],
   ['By day, patients come in.', 'Read the box, answer all their questions, then go over them together. $25 for each one right, and $60 more when most of them are.'],
-  ['Look around your practice.', 'Drag to move, pinch or scroll to come closer, and tap a room. It has the same season and time of day as you do.'],
+  ['Look around your practice.', 'Drag to move. Pinch, scroll or tap + and − to come closer or see all the way to the harbor. Tap a room to open it. It has the same season and time of day as you do.'],
 ];
 const SHELL = `
 <canvas id="dp-view" aria-hidden="true"></canvas>
@@ -32,11 +32,12 @@ const SHELL = `
 <nav id="dp-home" aria-label="Your practice" hidden></nav>
 <p id="dp-now" hidden></p>
 <div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('close')}</button></div>
+<div id="dp-look" role="group" aria-label="Look around">${[['closer', 'Closer'], ['further', 'Further away'], ['house', 'Back to how it was']].map(([k, t]) => `<button type="button" aria-label="${t}">${icon(k)}</button>`).join('')}</div>
 <dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
   <ul>${HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('')}</ul>
   <h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
   <div id="dp-mix" hidden><h3>Sound</h3>${[['music', 'Music'], ['effects', 'Effects']].map(([k, t]) => `<label class="dp-vol"><span>${t}</span><input type="range" id="dp-${k}" min="0" max="100" step="5"></label>`).join('')}<p id="dp-doing"></p></div>
-  <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice.</p>
+  <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice, + and − come closer and go further, 0 goes back.</p>
   <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
 <dialog id="dp-leave" aria-labelledby="dp-leaveH"><h2 id="dp-leaveH">Stop here for now?</h2>
   <p class="dp-lead">Timmy will wait right here. Open the game again and you carry on from this very moment. Every answer and every dollar is saved.</p>

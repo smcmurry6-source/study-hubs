@@ -80,6 +80,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The boards hub live with the game
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [ ] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, then each region; Sam, 2026-12-23)
+- [x] Pan and zoom at the practice, in and out, with buttons to show it's there (Sam, 2026-12-23)
 - [ ] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and unbought rooms are ruins (DP-08b draws it, DP-10b plays it; Sam, 2026-12-23)
 
 ## Log

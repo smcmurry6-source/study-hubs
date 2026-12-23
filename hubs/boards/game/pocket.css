@@ -22,7 +22,7 @@ html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
 .dp-game #dp-load p{max-width:22em;padding:0 20px;text-align:center}
 
 /* a pixel frame: four hard shadows make a box with its corners knocked off */
-.dp-game .dp-sheet,.dp-game dialog,.dp-game .dp-card,.dp-game #dp-intent,.dp-game #dp-tools button,.dp-game #dp-end,.dp-game .dp-go,.dp-game .dp-lock,.dp-game .dp-big,.dp-game .dp-choice,.dp-game .dp-tag,.dp-game .dp-slot,.dp-game #dp-energy{--c:var(--dark);box-shadow:calc(var(--px)*-1) 0 0 var(--c),var(--px) 0 0 var(--c),0 calc(var(--px)*-1) 0 var(--c),0 var(--px) 0 var(--c)}
+.dp-game .dp-sheet,.dp-game dialog,.dp-game .dp-card,.dp-game #dp-intent,.dp-game #dp-tools button,.dp-game #dp-look button,.dp-game #dp-end,.dp-game .dp-go,.dp-game .dp-lock,.dp-game .dp-big,.dp-game .dp-choice,.dp-game .dp-tag,.dp-game .dp-slot,.dp-game #dp-energy{--c:var(--dark);box-shadow:calc(var(--px)*-1) 0 0 var(--c),var(--px) 0 0 var(--c),0 calc(var(--px)*-1) 0 var(--c),0 var(--px) 0 var(--c)}
 
 .dp-game #dp-hud{position:absolute;z-index:3;top:12px;left:16px;width:min(840px,calc(100vw - min(466px,44vw) - 60px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;max-width:840px;pointer-events:none}
 .dp-game .dp-plate{color:#fff7e6;position:relative;padding-left:78px}
@@ -48,8 +48,8 @@ html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
 .dp-game .dp-chip.dp-set{--s:32px;padding:0;height:32px;margin:-3px 0;background:#3a1638;box-shadow:0 0 0 2px var(--amber)}
 @keyframes dp-pop{0%{transform:scale(.4)}70%{transform:scale(1.12)}}
 .dp-game #dp-tools{position:absolute;z-index:6;top:13px;right:13px;display:flex;gap:10px}
-.dp-game #dp-tools button{width:44px;height:44px;background:var(--paper);font:400 30px/1 var(--pix);display:grid;place-items:center;border-bottom:4px solid var(--line)}
-.dp-game #dp-tools svg{width:26px}
+.dp-game :is(#dp-tools,#dp-look) button{width:44px;height:44px;background:var(--paper);font:400 30px/1 var(--pix);display:grid;place-items:center;border-bottom:4px solid var(--line)}
+.dp-game #dp-tools svg,.dp-game #dp-look svg{width:26px}
 
 .dp-game #dp-intent{position:absolute;z-index:2;left:0;top:0;padding:5px 12px 7px;background:var(--paper);white-space:nowrap;pointer-events:none;text-align:center;font:400 20px/1.1 var(--pix);color:var(--soft)}
 .dp-game #dp-intent strong{display:block;font:400 28px/1.1 var(--pix);color:#b2303f}
@@ -377,6 +377,7 @@ html:has(.dp-game) .hx-toast{pointer-events:none}html:has(.dp-game) .hx-toast :i
 /* the practice with nothing over it: the day and the money, and the three things there are to do */
 .dp-game[data-phase=home] #dp-view{cursor:grab;touch-action:none}.dp-game[data-phase=home] #dp-view:active{cursor:grabbing}
 .dp-game #dp-now{position:absolute;z-index:3;top:13px;left:16px;display:flex;align-items:center;gap:12px;min-height:44px;margin:0;padding:4px 14px 6px;background:var(--dark);color:#fff1d6;font:400 23px/1 var(--pix);pointer-events:none}.dp-game #dp-now b{font:400 30px/1 var(--pix);color:var(--amber)}
+.dp-game #dp-look{display:none;position:absolute;z-index:3;top:73px;right:13px;gap:10px}.dp-game[data-phase=home] #dp-look{display:grid}.dp-game #dp-look [aria-disabled=true] svg{opacity:.3}
 .dp-game #dp-now[hidden],.dp-game #dp-home[hidden]{display:none}
 .dp-game #dp-home{position:absolute;z-index:3;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,320px) minmax(0,220px) minmax(0,220px);justify-content:center;align-items:end;gap:18px;padding:0 20px calc(20px + env(safe-area-inset-bottom));pointer-events:none}
 .dp-game #dp-home button{pointer-events:auto;position:relative;margin:0;min-height:66px;padding:8px 14px 10px;text-align:center;text-decoration:none;font:400 28px/1 var(--pix)}
