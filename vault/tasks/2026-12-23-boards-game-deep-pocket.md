@@ -65,9 +65,9 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] v110's and v111's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
       `submit_arcade_score` or `sh_session_start` would undo v110
 - [ ] Nights in a region other than Gumwood: `main.js`, `world/burrow.js` and `world/index.js` still name Gumwood (DP-11; the list is in ART_AND_SOUND.md)
-- [ ] **Sam merges the audio site's pull request** ([study-hubs-audio #3](https://github.com/smcmurry6-source/study-hubs-audio/pull/3)), which lets it carry the game's sound (DP-06)
-- [ ] After that: render (`tools/pocket/music/README.md`), `node tools/pocket/push.mjs`, and commit what it changes into `claude/boards-hub`. Until then the hub's game is silent; Sam's play link isn't
-- [ ] After that: the picture sheets move from `hubs/boards/game/` to the audio site too, both files of each named in `content/game.json`
+- [x] **Sam merges the audio site's pull request** ([study-hubs-audio #3](https://github.com/smcmurry6-source/study-hubs-audio/pull/3)), which lets it carry the game's sound (DP-06)
+- [x] After that: `node tools/pocket/push.mjs`, and what it changes committed: the sound is on in the hub (2026-12-23)
+- [ ] The picture sheets move from `hubs/boards/game/` to the audio site too, both files of each named in `content/game.json`
 - [ ] Sam heard no sound on the play link (2026-12-23). It plays in Chrome inside the artifact's own frame; not reproduced. Two likely causes answered: silent mode (now said on the title and in the help)
       and a mute kept from the old beeps (now asked again). Tick when Sam hears it; if not, what the help's Sound line says is the clue
 - [ ] The two instrument libraries (FluidR3 GM, MuseScore General, both MIT) credited on the About page (DP-22; the names are in `tools/pocket/music/README.md`)
@@ -103,6 +103,6 @@ at the first unticked brief, on `claude/boards-hub`.
   may. The recipe for the other seven is in ART_AND_SOUND.md. Looked at move by move and at four screen sizes by script; not on a real phone. DP-06 (sound) is next, then Sam plays.
 - 2026-12-23: **DP-06 done**: the music (the main theme, Gumwood, the clinic at three times of day, the boss) and 68 effects, "Play with sound" or "Play quietly" on the title, and
   sliders for each in the help. Measured, not heard: loudness, peaks, clicks, joins and balance, in a real browser. The audio site's pull request waits for Sam's "merge", so only Sam's play link
-  has the sound for now. **Next: Sam plays Gumwood for a few nights (the first ▲ in BUILD.md).**
+  has the sound for now. Then Sam: "Merge the audio and continue", so the sound is on in the hub, and DP-07 is next.
 
 ## Outcome

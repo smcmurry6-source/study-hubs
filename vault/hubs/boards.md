@@ -165,8 +165,8 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   The art is baked by `tools/pocket/bake/` (its README says how). `node tools/pocket/look.js` takes pictures of every move and screen.
 
   **Its sound** (DP-06, 2026-12-23): six songs and 68 effects, made from code in [`tools/pocket/music/`](../../tools/pocket/music/README.md) and played by `sound/player.js`. The rendered
-  files are never committed: they go on the audio site with `node tools/pocket/push.mjs`, once [its pull request](https://github.com/smcmurry6-source/study-hubs-audio/pull/3) has
-  Sam's "merge". Until then the hub's game is silent and has no sound button (`up` in `sound/files.js`); Sam's play link carries the files itself.
+  files are never committed: they are on the audio site, sent with `node tools/pocket/push.mjs` (`up` in `sound/files.js` says they're there; while it's false the game is silent, with no sound button).
+  Sam's play link carries the files itself.
 
   The question on the sheet is the hub's own card, and an answer goes through `engine.record` once, with `ctx: "game"` (the
   server's name for it is `arcade`) and the confidence. It reads Today's set again before every question and marks it, so

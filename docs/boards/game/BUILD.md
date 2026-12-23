@@ -70,10 +70,11 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   effects, the player and the mix. The audio site's change ([TECH.md](TECH.md)).
   *Done 2026-12-23. For the next session:* six songs and 68 effects, written as code in [`tools/pocket/music/`](../../../tools/pocket/music/README.md) (its README says how to
   add a region's), played by `sound/player.js`. **Nobody has heard any of it**: it was measured, so Sam's answers at the ▲ come before more is written.
-  The hub is silent, with no sound button, until Sam merges [the audio site's pull request](https://github.com/smcmurry6-source/study-hubs-audio/pull/3); then `node tools/pocket/push.mjs`
-  uploads the sound and turns it on. Sam's play link has it already. The picture sheets still sit in `hubs/boards/game/`; they can move after that.
+  The sound is on the audio site and on in the hub since 2026-12-23 (Sam: "Merge the audio and continue"; [its pull request](https://github.com/smcmurry6-source/study-hubs-audio/pull/3)). After changing a sound, render and run
+  `node tools/pocket/push.mjs`. The picture sheets still sit in `hubs/boards/game/`; they can move there now.
 - [ ] **▲ Sam plays Gumwood** on a phone, with sound, for a few nights. Is it fun on the third night? Too easy? Is the music good?
-  Change the recipe here, before seven more regions copy it.
+  Change the recipe here, before seven more regions copy it. *Sam said "continue" on 2026-12-23, before answering these, so Part 2 goes on; ask again before DP-11, the first
+  region that copies Gumwood.*
 
 ## Part 2: everything around it
 

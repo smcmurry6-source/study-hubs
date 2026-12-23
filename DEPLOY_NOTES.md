@@ -37,7 +37,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 - **2026-12-23 (Boards branch only, Deep Pocket's sound)** — Deep Pocket has music and sound effects: a main theme, Gumwood's calm and fight music, the
   clinic in the morning, evening and at night, a boss theme, and 68 effects (every instrument, every germ's voice, footsteps, the right-answer note that climbs). The title asks "Play with
   sound" or "Play quietly", the speaker button is always on screen, and the help has a slider each for music and effects. Made from code in `tools/pocket/music/` and never committed: the
-  files go on the audio site once its pull request (study-hubs-audio #3) merges, so in the hub the game stays silent until then. (`src/boards/pocket/sound/`, `tools/pocket/push.mjs`,
+  files are on the audio site (study-hubs-audio #3, merged the same day). (`src/boards/pocket/sound/`, `tools/pocket/push.mjs`,
   `hubs/boards/content/game.json`; checks in `game-data`, `game-save` and `game-play.js --only sound`)
 - **2026-12-23 (Boards branch only, Deep Pocket's Gumwood finished)** — Every germ in Gumwood now has its own look and moves, up to Old Calculus and The Red
   Complex on their raft. There are five people to meet on the way down, Marlo has a story over three nights, and the village heals for good as you clear it, with a
