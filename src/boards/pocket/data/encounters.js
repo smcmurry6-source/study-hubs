@@ -1,4 +1,4 @@
-/* What an encounter can offer, as trades. DP-05 on gives each region its five scenes; a scene is words around two or more of these.
+/* What an encounter can offer, as trades. Who offers them, and in what words, is scenes.js.
    `after`: the lesson it waits for (data/lessons.js), so the first nights offer nothing not met yet. `pic`: its picture. `cost` is taken first. `ask` needs a question: right gives `win`, wrong gives `lose`. */
 'use strict';
 module.exports = {

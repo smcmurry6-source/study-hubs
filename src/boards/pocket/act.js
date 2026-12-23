@@ -24,6 +24,8 @@ module.exports = function acting(page, W, sound) {
   }
   /* it isn't there any more: point at the next one */
   function gone(i) { show.foes[i].gone = true; if (show.at === i) { const k = show.foes.findIndex(f => !f.gone); if (k > -1) { show.at = k; W.aim(k); } } draw(); if (live && !S.over) intents(); }
+  /* the ones left on the raft take it badly */
+  function sulk() { show.foes.forEach((f, i) => { const id = S.foes[i].id; if (!f.gone && (GERM.of(id).of || id) === 'redcomplex') page.popup(at(3.4, i), `Hits ${S.foes[i].n || GERM.of(id).n} harder`, 'note'); }); }
   /* the last one is a bigger moment, and a boss the biggest */
   function finale(i) {
     if (!last(i)) return false; page.quiet(); sound.duck(boss ? 4200 : 2600); sound.play('swell'); if (boss) sound.play('boom', 0, 1.1);
@@ -48,9 +50,9 @@ module.exports = function acting(page, W, sound) {
       const f = show.foes[e.foe]; if ('hp' in e) f.hp = e.hp; if ('tartar' in e) { f.tartar = e.tartar; W.setPlates(e.foe, e.tartar, true); sound.play('rock'); }
       page.popup(at(3.3, e.foe), e.money ? `Took $${e.money}` : e.note[0].toUpperCase() + e.note.slice(1), 'note'); draw(); await W.wait(320);
     },
-    async down(e) { const end = finale(e.foe); if (!end) sound.play('numb'); gone(e.foe); await W.foeDies(e.foe, end); },
+    async down(e) { const end = finale(e.foe); if (!end) sound.play('numb'); gone(e.foe); if (!end) sulk(); await W.foeDies(e.foe, end); },
     async left(e) { sound.play('growl'); gone(e.foe); await W.slipAway(e.foe); },
-    async friend(e) { const end = last(e.foe); page.quiet(); sound.play('built'); page.shout('A new friend!', 'gold'); gone(e.foe); await W.befriend(e.foe, end); },
+    async friend(e) { const end = last(e.foe); page.quiet(); sound.play('built'); page.shout('A new friend!', 'gold'); gone(e.foe); if (!end) sulk(); await W.befriend(e.foe, end); },
     async blown() { sound.play('throw'); page.popup(W.timPos(2.6), 'The wind took one', 'note'); await W.wait(200); },
     async foe(e) {
       page.quiet(); sound.play(e.move.id === 'spit' ? 'spit' : 'growl', e.move.big); const f = show.foes[e.foe];

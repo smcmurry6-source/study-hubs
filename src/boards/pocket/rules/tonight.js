@@ -1,7 +1,7 @@
 /* What's saved of the night in progress, and whether a saved one can still be played: the game may have changed since, and an
    instrument, a charm or a germ it holds may be gone. Then it's dropped, and what it had earned was already paid. */
 'use strict';
-const { DEF } = require('../data/instruments.js'), { GERMS, PARTS } = require('../data/germs.js'), CHARMS = require('../data/charms.js'), TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js'), MOODS = require('../data/moods.js'), { REGIONS } = require('../data/regions.js');
+const { DEF } = require('../data/instruments.js'), { GERMS, PARTS } = require('../data/germs.js'), CHARMS = require('../data/charms.js'), TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js'), MOODS = require('../data/moods.js'), { REGIONS } = require('../data/regions.js'), { scene } = require('../data/scenes.js');
 const fights = require('./fight.js'), nights = require('./night.js'), queue = require('../learn/queue.js');
 const V = 2, isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k), whole = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
 const FIGHT = fights.create(), NIGHT = nights.create(), KINDS = ['germ', 'tough', 'camp', 'peddler', 'encounter', 'boss'];
@@ -26,7 +26,7 @@ const STAGE = {
   charm: n => Array.isArray(n.offer) && n.offer.length > 0 && n.offer.every(c => own(CHARMS, c)),
   camp: () => true,
   peddler: n => isObj(n.shop) && Number.isFinite(n.shop.remove) && Array.isArray(n.shop.goods) && n.shop.goods.every(g => isObj(g) && Number.isFinite(g.price) && (g.what === 'charm' ? own(CHARMS, g.id) : tool(g))),
-  encounter: n => isObj(n.meeting) && Array.isArray(n.meeting.from) && n.meeting.from.length > 0 && n.meeting.from.every(id => own(TRADES, id)) && (!n.meeting.asked || own(TRADES, n.meeting.asked)) && (!n.meeting.owes || isObj(n.meeting.owes)),
+  encounter: n => isObj(n.meeting) && Array.isArray(n.meeting.from) && n.meeting.from.length > 0 && n.meeting.from.every(id => own(TRADES, id)) && [undefined, scene(n.meeting.scene).id].includes(n.meeting.scene) && (!n.meeting.asked || own(TRADES, n.meeting.asked)) && (!n.meeting.owes || isObj(n.meeting.owes)),
 };
 function nightOk(n) {
   if (!like(NIGHT, n) || !own(STAGE, n.stage) || !(n.hp > 0 && n.hp <= n.max) || !own(KITS, n.kit) || (n.mood !== null && !own(MOODS, n.mood)) || !REGIONS.some(r => r.id === n.region)) return false;
@@ -34,7 +34,7 @@ function nightOk(n) {
   const at = n.path && n.path.stops; if (!Array.isArray(at) || !at.length || !whole(n.at, -1, at.length - 1)) return false;
   if (!at.every((stop, i) => Array.isArray(stop) && stop.length && stop.every(s => isObj(s) && KINDS.includes(s.kind) && Array.isArray(s.to) && s.to.every(k => whole(k, 0, (at[i + 1] || []).length - 1))))) return false;
   if (n.at >= 0 && !at[n.at][n.way]) return false;
-  n.pool = n.pool.filter(id => own(DEF, id)); if (!STAGE[n.stage](n)) return false; return Number.isFinite(nights.soFar(n).total);
+  if (n.met !== undefined && n.met !== null && !Array.isArray(n.met)) return false; n.pool = n.pool.filter(id => own(DEF, id)); if (!STAGE[n.stage](n)) return false; return Number.isFinite(nights.soFar(n).total);
 }
 function unpack(raw) {
   if (!isObj(raw) || raw.v !== V || !isObj(raw.night) || /[<>]/.test(JSON.stringify(raw.night))) return null;                    // some of it is drawn as it is

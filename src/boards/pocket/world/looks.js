@@ -23,4 +23,6 @@ const LOOKS = {
   redcomplex: { sheet: 'king', small: 'kinglet', k: 1, w: 1, map: swap(68, 69, 70), goo: C.hot, glow: [1.4, .7, .6], face: [-3, 58, 92], reach: 66, moves: { bite: 'bite', harden: 'harden', chomp: 'chomp', raft: 'rock' } },
   redtan: TANNY,
 };
-module.exports = { of: id => LOOKS[id] || LOOKS.gingi, RAGE, NUMB, LOOKS };
+/* a region's own three ramps, [sore, healed]: ground, moss and what grows on it. gumwood.js and the map swap them */
+const HEALED = [[24, 75], [25, 76], [26, 77]];
+module.exports = { HEALED, of: id => LOOKS[id] || LOOKS.gingi, RAGE, NUMB, LOOKS };

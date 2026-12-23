@@ -3,7 +3,7 @@
    places have ever been cleared). While a pocket is being cleared the rest of it brightens too, for as long as Timmy is there. */
 'use strict';
 const { TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js');
-const HEALED = [[24, 75], [25, 76], [26, 77]], SORE = [1.6, .3, .35], COLORS = ['#f7abad', '#ffecd2', '#ffd977', '#d2c5e8', '#ff9c86'].map(hex);
+const { HEALED } = require('./looks.js'), SORE = [1.6, .3, .35], COLORS = ['#f7abad', '#ffecd2', '#ffd977', '#d2c5e8', '#ff9c86'].map(hex);
 module.exports = function gumwood(w) {
   const FLOWERS = Array.from({ length: 96 }, (_, i) => ({ x: -290 + (i * 37 % 96) * 6 + rand(-5, 5), y: i % 3 ? rand(9, 26) : rand(-9, -2), z: i % 3 ? -8 : 66, s: rand(3.4, 5.6), c: pick(COLORS), d: rand(0, .55), r: rand(0, 6) }));
   const SPOTS = [[-26, -5], [22, -9], [66, -6], [104, -10], [140, -5]], LINES = [[-118, 128, 2], [70, 136, 2], [236, 126, 3], [-268, 122, 3]];

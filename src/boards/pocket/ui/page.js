@@ -17,6 +17,7 @@ const SHELL = `
   <div class="dp-plate dp-foe"><button type="button" class="dp-face" id="dp-aboutBtn"><img id="dp-faceFoe" alt=""></button><b id="dp-foeName"></b><div class="dp-bar dp-bad"><i class="dp-lag"></i><i class="dp-fill"></i><span id="dp-foeHp"></span></div><div class="dp-chips" id="dp-foeChips"></div></div>
 </header>
 <div id="dp-intent" hidden></div>
+<p id="dp-bubble" aria-hidden="true" hidden></p>
 <div id="dp-tags" role="group" aria-label="Which germ your instruments go to" hidden></div>
 <div id="dp-pops" aria-hidden="true"></div>
 <div id="dp-shout" aria-hidden="true"></div>
@@ -58,8 +59,10 @@ module.exports = function page(root, icons) {
   watch.observe($('panel')); watch.observe($('play'));
 
   let held = 0;
+  /* the sheet stays up, but it's done with: nothing on it can be tapped */
+  const hold = on => { $('panel').inert = on; el.classList.toggle('dp-held', on); };
   function sheet(html, label) {
-    const p = $('panel'); p.hidden = true; p.innerHTML = '<div class="dp-sheet">' + html + '</div>'; if (label) p.setAttribute('aria-label', label); else p.removeAttribute('aria-label');
+    const p = $('panel'); p.hidden = true; hold(false); p.innerHTML = '<div class="dp-sheet">' + html + '</div>'; if (label) p.setAttribute('aria-label', label); else p.removeAttribute('aria-label');
     // a double tap on a button would land its second tap on whatever this sheet has there
     p.style.pointerEvents = 'none'; clearTimeout(held); held = setTimeout(() => { p.style.pointerEvents = ''; }, 350);
     void p.offsetWidth; p.hidden = false; $('play').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
@@ -104,10 +107,14 @@ module.exports = function page(root, icons) {
     for (const t of tags) { const { name, moves: [m, after], calm } = list[t.i]; t.el.querySelector('b').textContent = name.replace('The ', ''); t.el.querySelector('strong').innerHTML = (m ? n(m) : '?') + (m && m.tartar ? '<u></u>' : '') + (after ? `<small>${n(after)}</small>` : ''); t.el.classList.toggle('dp-safe', !!calm); t.el.setAttribute('aria-label', `${name}, ${here[t.i] ? here[t.i].hp + ' health, ' : ''}${told(m)}`); t.el.setAttribute('aria-pressed', t.i === at); left(t); }
     box.hidden = false; follow();   // in place at once: a slow machine may not draw for a while
   }
+  /* something said out loud, over whoever says it: gone by itself */
+  let voice = null, spoke = 0;
+  function bubble(at, text, ms) { const n = ++spoke, b = $('bubble'); voice = at; b.textContent = text; b.hidden = false; say(text); follow(); return W.wait(ms).then(() => { if (n === spoke) { b.hidden = true; voice = null; } }); }
   const quiet = () => { $('intent').hidden = true; $('tags').hidden = true; };
   function follow() {
     const right = wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, min = $('hud').offsetTop + $('hud').offsetHeight + 2, e = $('intent');
     if (!e.hidden) { const p = W.project(W.foePos(4.15, lone)), w = e.offsetWidth / 2 + 8; e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${Math.round(Math.max(min, p.y - e.offsetHeight))}px)`; }
+    if (voice) { const b = $('bubble'), p = W.project(voice()), w = b.offsetWidth / 2 + 8; b.style.transform = `translate(${Math.round(Math.max(w, Math.min(el.clientWidth - w, p.x)) - w + 8)}px,${Math.round(Math.max(8, p.y - b.offsetHeight))}px)`; }
     if ($('tags').hidden) return;
     // side by side over their germs, never on top of each other
     const at = tags.filter(t => !t.el.hidden).map(t => { const p = W.project(W.foePos(4.3, t.i)); return { t, x: p.x, y: p.y, w: t.el.offsetWidth }; }).sort((a, b) => a.x - b.x); let edge = right - 5;
@@ -124,7 +131,7 @@ module.exports = function page(root, icons) {
   const say = t => { $('said').textContent = t; };
 
   return {
-    el, $, all, wide, layout, sheet, hud, jolt, intents, quiet, popup, shout, say, up, told,
+    el, $, all, wide, layout, sheet, hold, hud, jolt, intents, quiet, bubble, popup, shout, say, up, told,
     set onAim(f) { onAim = f; },
     phase(p) { el.dataset.phase = p; layout(); },
     world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },
