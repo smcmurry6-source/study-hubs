@@ -1,0 +1,97 @@
+# The day: the practice
+
+The angled view from above that Sam approved ("Clinic looks good"). The day is calm. Nothing runs out, nobody is ever
+unhappy with you, and you can leave at any time.
+
+## Opening the game
+
+You always land in the clinic. Three things are possible, and the first is one tap:
+
+1. **Tonight** (the big button): tonight's patient, their region, mood and what they pay.
+2. **See a patient**: someone is in the waiting room, with a case.
+3. **Build**: spend, place, move, talk.
+
+A new player goes straight into the first fight, then sees the clinic for the first time afterwards, empty and theirs.
+
+## Daytime patients are INBDE cases
+
+The bank has 124 cases with 493 questions: a patient box, then 2 to 6 linked questions. That is a large part of the real exam,
+and it suits a chair better than a dungeon.
+
+- The patient walks in, sits down, and their box opens in the INBDE's layout, always to hand while you answer.
+- **No verdict until the last question,** as on the exam. Then **Rounds**: every question, your answer, why, and the box
+  beside it.
+- 60% or more right: the case is a success, $60 on top of $25 for each right answer, and the patient leaves a small thank-you
+  (a letter, a plant, a drawing for the wall).
+- Under 60%: they're referred and come back another day. Nothing is lost.
+- Two are waiting each day. More come if you want them. A case you've done comes back months later on the review schedule,
+  with a new face and name, so you learn the medicine and not the person.
+
+## Rooms
+
+Two to start, twelve to buy, three levels each. A room shows its level: better tools, more light, more people, more life.
+Every room changes the night in one way you can feel.
+
+| Room | First level | Levels 2 and 3 | Price |
+|---|---|---|---|
+| Waiting room, Operatory | (yours) | More patients a day, a nicer clinic | |
+| Sterilization | Start every fight with Block 8 | 12, 16 | $200 |
+| Hygiene bay | Scaling does 1 more | Offered more often; one free upgrade a night | $300 |
+| X-ray room | See the next two moves of tough germs | Of all germs; of the boss | $450 |
+| Pharmacy | Dose starts 2 higher | 3; one free Medicine a night | $600 |
+| Break room | Rest: start with 4 more health | 8, 12 | $800 |
+| Second operatory | A third patient each day | A fourth; cases pay 25% more | $1,000 |
+| Library | Read a section of the notes first, and its unit's right answers pay $5 more tonight | $8; two units | $1,250 |
+| Dental lab | Upgrade one instrument before you go | Two; choose from three starting instruments | $1,500 |
+| Terrarium | Your helper grows faster | Bring a second helper as a spare; they meet and play | $1,800 |
+| Kids' corner | One reroll of an instrument choice each night | Two, three | $2,100 |
+| Surgery suite | Bosses drop one more charm to choose from | Two; keep one for the next night | $2,500 |
+| Garden | One more encounter on every path | Rarer ones; choose between two | $3,000 |
+
+Level 2 costs twice the first price and level 3 three and a half times. All twelve come to about $100,000: something new
+nearly every night at first, and about 130 days of steady play to finish. Rooms make a night richer; they add at most about 8 points
+to the win rate at the same accuracy (the simulator checks), so a new player isn't far behind.
+
+## Decorating
+
+- **Free placing.** Every room and the yard have a grid. Pick up, turn, put down. Nothing can be placed wrongly for good.
+- **120 pieces at launch,** in ten sets of twelve: Harbor, Bakery, Botanical, Clockwork, Observatory, Carnival, Cabin, Clean
+  Modern, Old Practice, Kids. Wallpaper and floors for each. $50 to $1,200.
+- **Keepsakes,** which can't be bought: something from each boss, each friendship, each Depth 12, each season. The wall of a
+  two-year player tells its own story.
+- Finishing a set changes the music on the radio to that set's tune.
+
+## People
+
+- **Staff** are hired once ($400 to $1,500), have their own desk and routine, and one night perk each: Theo lets you remove an
+  instrument at the start, Ines opens with a full first hand of 6, Wes makes your first Set free, Amara shows the whole path's
+  stops, Kit starts you with a Topical gel, Rosa books a second choice of patient each night.
+- **Regulars** drop in, sit in favorite seats, talk to each other. What they say follows the story and last night.
+- **Helpers** live in the terrarium, wander, nap on the cat.
+- The scene never freezes: patients read, Theo waters the plants, snow slides off the roof, Floss judges you.
+
+## Classmates
+
+Everything here is off until you choose a name, uses the site's existing opt-in and visit keys, and carries no typed messages.
+Fixed choices only.
+
+- **Visit a clinic.** Walk around a classmate's practice as they left it. Leave one of twelve small gifts, which shows up on
+  their doorstep. One gift to a person a day.
+- **Weekly challenge.** Monday to Sunday, everyone gets the same patient, path, kit, mood and the same 16 questions. Your first
+  full try counts. **The score is how many you got right**, then how well "I'm sure" matched reality. Never speed, never
+  number of tries. Everyone who finishes gets that week's stamp, and the board shows the names of people who opted in.
+- **Class boss.** One enormous germ on the edge of town, for a month. Every right answer anyone gives in the boards hub, in
+  the game or in the bank, takes one off its health. Its health is set from the class's own last four weeks, so it is always
+  close. When it falls, everyone who helped gets its statue. If it doesn't, it wanders off and comes back. No one's share is
+  shown, only the total and your own.
+- **In the window.** "Six classmates are down there tonight." A number, never who.
+
+## Goals, without pressure
+
+- **Notice board.** Three small jobs at a time ("clear a night using Bridge twice", "see a pharmacology patient"). No time
+  limit. Swap one a day.
+- **Sixty milestones** with a keepsake or a new instrument. Always a fixed number, never "all of them", so new content can't
+  take one back.
+- **Site trophies:** two in the site's own case: *Night Shift* (finish the story) and *Lights On* (heal all eight regions).
+- **Coming back after a break:** everyone is pleased to see you, the paths are swept, and the first night is a gentle one on
+  what you're most likely to have forgotten.

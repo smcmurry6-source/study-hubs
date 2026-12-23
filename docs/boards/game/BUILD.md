@@ -1,0 +1,107 @@
+# Building it: the order and the briefs
+
+Twenty-two briefs. The order gets one region perfect first, then everything around it, then the other seven, so a mistake in the
+recipe is made once. **Each brief is one session and one PR into `claude/boards-hub`,** never `main`. A region may take two sessions.
+
+## How a session runs
+
+1. Read `AGENTS.md`, `docs/boards/NEXT.md` ("How a boards session runs"), this folder's README, and your brief with the notes it
+   names. Nothing else whole.
+2. Build it. Look at it: screenshots on a phone and a laptop, and moving frames for animation, beside the prototype's.
+   Fix what looks off before showing anyone.
+3. Run the tests your brief names, `node tools/build-boards.js --check`, `node tools/ci/syntax.js`, `node tools/ci/vault.js`, and the
+   smoke test once.
+4. **Update Sam's private play link** (the artifact in README.md) with what now works, and send screenshots.
+5. In the PR: tick the box here, write two or three lines under the brief on what the next session must know, and put
+   anything left over on the to-do list.
+
+**Stop for Sam** at the briefs marked ▲. Everything else merges into `claude/boards-hub` when CI is green (Sam's standing OK of 2026-12-09).
+
+**To start any session:**
+
+> Do the next unticked brief in `docs/boards/game/BUILD.md` on `claude/boards-hub`. Read `AGENTS.md`, `docs/boards/NEXT.md` and
+> `docs/boards/game/README.md` first.
+
+## Part 1: one perfect region
+
+- [ ] **DP-01 Move in.** The prototype becomes `src/boards/pocket/`, split as TECH.md says, built by `tools/build-boards.js` and opened
+  from the hub. Questions come from the hub's bank, through its card and answer path. Chairside comes out.
+  *Done when:* the prototype's fight plays inside the hub on the whole bank, each answer is recorded once, `game-bank.test.js`
+  passes, and nothing in the repo names Chairside except history, the About page and the "Coming soon" card.
+- [ ] **DP-02 The rules.** All of RULES.md with no art: path, 60 instruments, 40 charms, kits, moods, Depths, money, all 40 germs,
+  bosses included, as data, and the simulator. *Done when:* the targets hold and `game-rules.test.js` runs them in CI.
+- [ ] **DP-03 Saves and the server.** The one save, two devices, resume mid-fight, and the migration in full, weekly, boss and gifts included.
+  *Done when:* the database suites pass on a copy. **The migration is applied only after Sam's "merge".**
+- [ ] **DP-04 The night, playable.** Path, picking instruments, camp, peddler, encounters, charms, upgrades, the pay, in Gumwood with
+  the germ we have. The first ten nights' teaching. *Done when:* a whole night takes 10 to 15 minutes and resumes anywhere.
+- [ ] **DP-05 Gumwood, finished.** Trep, Fuso, Old Calculus and The Red Complex drawn and animated, five encounters, Marlo's three
+  nights, the healed village, the map. *This sets the recipe for every region: write it down in ART_AND_SOUND.md.*
+- [ ] **DP-06 Sound.** The score tools, the main theme, Gumwood's two layers, the clinic's three, the boss theme, the first 45
+  effects, the player and the mix. The audio site's change ([TECH.md](TECH.md)).
+- [ ] **▲ Sam plays Gumwood** on a phone, with sound, for a few nights. Is it fun on the third night? Too easy? Is the music good?
+  Change the recipe here, before seven more regions copy it.
+
+## Part 2: everything around it
+
+- [ ] **DP-07 Days.** Case patients, the patient box, Rounds, thank-yous, the waiting room, cases on the review schedule.
+- [ ] **DP-08 The practice.** Twelve rooms at three levels, the grid, buying, moving, day and night outside, four seasons.
+- [ ] **DP-09 Decorations and people.** 120 pieces in ten sets, keepsakes, staff, regulars and their routines, Floss.
+- [ ] **DP-10 Long play.** Helpers and befriending, the terrarium, kits' outfits, moods and Depths on screen, the almanac, the notice
+  board, milestones, "When you say you're sure".
+- [ ] **▲ Sam plays a week:** the clinic, days, helpers, two kits. From here the game is whole, with one region.
+
+## Part 3: the world
+
+Each region: its look, five germs, five encounters, its own rule, its person's three nights, its healed version, its two music
+layers and its sounds. Each ends with a contact sheet and a short recording for Sam, who can say "change this" while the next one
+is being built.
+
+- [ ] **DP-11 Enamel Heights**
+- [ ] **DP-12 The Canals**, and the end of Act 1
+- [ ] **DP-13 Bridgeworks**
+- [ ] **DP-14 Papilla Meadows**
+- [ ] **DP-15 Echo Caverns**, and the end of Act 2
+- [ ] **DP-16 The Red Line**
+- [ ] **DP-17 The Night Fair** and the Ringmaster
+- [ ] **DP-18 The story whole.** The opening, the finale in Linwood's mouth, after the ending, 70 friendship scenes, letters, the
+  radio. Read start to finish by a fresh agent for sense, tone and spelling. **▲ Sam reads the script before it is built.**
+
+## Part 4: together, and out the door
+
+- [ ] **DP-19 Classmates.** Visiting, gifts, the weekly challenge, the class boss, on the server from DP-03.
+- [ ] **DP-20 Balance and feel.** The simulator on the finished game, 20 scripted long-term players over 200 nights, every animation and
+  sound looked at again, the slowest screen made fast, dental facts on cards and germs checked by a fresh-context checker.
+- [ ] **DP-21 Everyone and every phone.** Keyboard, screen reader, reduced motion, 320 px, landscape, simple graphics, a slow phone, a lost
+  connection, a full device. **▲ Sam and a few friends play it on their own phones** for a week, on a preview.
+- [ ] **DP-22 Launch with the hub.** The About page, the "Coming soon" card without Chairside, the two site trophies and their count, Ask
+  Timmy's help, the event list and privacy lines, `prototype/` deleted, and the rest of the
+  [boards launch list](../../../vault/tasks/2026-12-05-boards-audit.md). Sam says "merge".
+
+**What doesn't wait for the game:** Sam's 10-question check of each unit, the hub's own art, the database backup, and writing second questions
+for the 543 concepts that have one. They can happen in other sessions between briefs.
+
+**If the launch ever needs to come sooner:** after DP-12 plus DP-18's opening and DP-19 to DP-22, the game is whole with Act 1, and the other regions could follow as
+updates. Sam chose all eight, so that is only a way out, not the plan.
+
+## After launch
+
+| When | What |
+|---|---|
+| Every week | The weekly challenge makes itself |
+| Every month | A class boss, from a list of twelve drawn at launch |
+| Each season | A small set of decorations, two encounters and a scene. They come back each year |
+| Twice a year, to summer 2028 | A larger update: a mood set, ten instruments, a new germ in each region, whatever players ask for |
+| August to October 2028 | **The Big Night:** the whole town sees the class off to the INBDE, with longer mixed nights at exam pace |
+| Each lessons audit | The four measures in [LEARNING.md](LEARNING.md), and the money against the clinic's prices |
+
+## Risks
+
+| Risk | What we do |
+|---|---|
+| Eight regions is a lot, and the hub waits for them | One recipe, proved in Gumwood; Act 1 is a natural stopping place |
+| It is pretty but not fun | Sam plays at four points, the first before most of the work |
+| It outgrows what one person can follow | Eight words, one kind of money, one new idea a night. A new rule has to replace one |
+| Questions run out for daily players | Second questions for single-question concepts; reviews on the hub's schedule |
+| Phones get hot or slow | Budgets tested at every brief; quality steps down by itself |
+| Music sounds cheap | Real instruments, Sam's ears on the first tracks before the other sixteen |
+| Dental mistakes in jokes and card backs | Facts come from the hub's checked records, and a checker reads every line in DP-20 |

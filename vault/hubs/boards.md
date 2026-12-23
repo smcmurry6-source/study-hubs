@@ -56,6 +56,9 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
 
 ## Before you work on it
 
+- **The game is Deep Pocket, not Chairside** (Sam, 2026-12-23), and the hub launches with it. The plan and the build order:
+  [docs/boards/game](../../docs/boards/game/README.md). Don't polish Chairside: DP-01 takes it out. Adding questions needs
+  nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear
   for it to use and contribute"; Codex shipped ortho's part A and Chairside before that). Much of `docs/boards/` was written
   for Claude Code. `docs/boards/ANY_AGENT.md` on the branch says what its Claude-specific steps mean for another agent. The

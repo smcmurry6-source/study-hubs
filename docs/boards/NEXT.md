@@ -6,7 +6,14 @@ next steps. What each session did is in `HISTORY.md` (this folder; grep it, don'
 **Not Claude?** (ChatGPT, Codex, Gemini...) Read `ANY_AGENT.md` (this folder) next: it says how the Claude-specific steps
 below (checker agents, helper agents, effort, usage windows, branch names) work in any agent. The quality bar is the same.
 
-## Now: one launch with all 19 units and Chairside (2026-12-05)
+## The game is Deep Pocket now (2026-12-23)
+
+Sam replaced Chairside and wants the hub to launch **with** the new game, all eight regions finished. The plan and its 22 briefs are
+in [game/](game/README.md); a game session does the next unticked one in [game/BUILD.md](game/BUILD.md). Where anything here,
+in `BUILD_SPEC.md` 6, `design/` or briefs T-16 and T-17 says Chairside, that plan wins. Unit work, the hub's art, Sam's spot
+checks and the backup don't wait for it. **Most useful content now:** a second question for the 543 concepts that have one.
+
+## One launch with all 19 units and the game (2026-12-05)
 
 Sam, on the audit (`vault/tasks/2026-12-05-boards-audit.md` on `main`, which keeps the launch's twelve steps and ticks
 them): **"merge, launch all at once. yes to all other recomendations"**, then **"launch all 19 at once with chairside"**

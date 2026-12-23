@@ -735,6 +735,8 @@ with `audio:false`, so narrating some units never forces the rest.
 
 ## 6. The game: Chairside (final design after the critique)
 
+> **Replaced 2026-12-23** by Deep Pocket ([game/README.md](game/README.md)). Kept for how Chairside was built until it comes out.
+
 ### 6.1 What it is
 
 **Chairside** is a short-session clinic game in which every action is a board item from the hub's own bank.

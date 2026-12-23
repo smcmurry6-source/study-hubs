@@ -1,0 +1,4 @@
+t/*.png
+bake/out/*
+!bake/out/*.meta
+__pycache__/

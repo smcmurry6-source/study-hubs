@@ -1,0 +1,112 @@
+# How it is built
+
+## Shape
+
+```
+src/boards/pocket/
+  rules/     fights, path, instruments, charms, kits, moods, Depths, money. Pure functions, no page, seeded
+  data/      instruments.js charms.js germs.js regions.js encounters.js story.js rooms.js decor.js  (words and numbers)
+  learn/     which question next, comebacks, "I'm sure" record. Pure functions over the engine's plan
+  world/     the renderer (engine.js), scenes, camera, animation
+  ui/        sheets, hand, path, clinic panels, almanac. Real HTML over the canvas
+  sound/     player, layers, mix
+  save.js    one save, on the device and the server
+  main.js    ties them together, the hub's side of it
+tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, play.js (scripted player), sheet.js (contact sheets)
+```
+
+- **Rules never touch the page.** Every action is a function from state to new state and a list of events; the page acts
+  the events out. The prototype's `logic.js` already works this way. It is what makes the simulator, resuming, and the
+  weekly challenge being the same for everyone possible.
+- **Data is data.** A new instrument, germ, charm, encounter or room is an entry in `data/`, checked by a schema test, and only
+  something truly new needs code. Every entry names its picture and sound; the test fails on a missing one.
+- **Everything playable is HTML** (buttons, cards, text), with the canvas behind it as scenery. Keyboard and screen readers get
+  the whole game that way.
+
+## In the hub
+
+- It is the boards hub's game: More, Arcade, and a card on Home. `SH_HUB.arcade` as Chairside does today; the skin file
+  loads the game on first use, so the hub itself gets no slower.
+- **Questions** are drawn by the engine's own question card inside the game's panel, and recorded through the engine's one answer
+  path (`HX.recordAnswer` with `ctx: "game"`), the way `src/boards/game/ui.js` does.
+- **The plan** comes from `shPlan` and the hub's review schedule; `src/boards/game/` shows how Today's 12 is marked.
+- **Chairside goes** in DP-01: `src/boards/game/`, `hubs/boards/game/chairside.js`, its tests, its two trophies (`cs-shift`,
+  `cs-week`) and its line in `migration_v110.sql`, which hasn't been applied. Grep every use first (`widget/ranks.js`,
+  `widget/v3.js`, `widget/pet.js`, `tools/ci/`, `tools/figures/site/medals.mjs`).
+- Until launch the About page and the dashboard's "Coming soon" card still say Chairside. DP-22 changes both.
+
+## Files that aren't code
+
+Sprite sheets and music would grow this repo with every redraw, and recordings may not be committed here at all
+([no-narration-in-the-repo](../../../vault/rules/no-narration-in-the-repo.md)). They go on **the audio site**, which keeps no history
+and is the same origin:
+
+- `hubs/boards/game/<name>.<hash>.<webp|m4a|json>`, named by a committed `hubs/boards/content/game.json`.
+- The audio repo's `tools/publish.mjs` only accepts recordings and videos today. It needs that folder and those types allowed,
+  and pruning by `game.json`, as its `video/` folder works. That is a pull request into the audio repo's `main` (Sam's "merge").
+- Files are named by their content, so they're cached for good and an update downloads only what changed.
+- `prototype/` holds the first sheets (1 MB, once). It is deleted from the branch at launch.
+
+## Saves
+
+One save for each player, under 24 KB: progress, clinic layout, collection, friendships, settings, and the night in progress.
+
+- **On the device** after every action. **On the server** at the end of each stop, after buying or building, and when
+  the page is hidden, at most once every 20 seconds, never during a quiet spell (`shDb.busy()`).
+- A save has a number that goes up. If another device saved first, the game keeps the one that is further along for anything that
+  only grows (collection, rooms, friendships, story) and the newest for the rest, and never loses money spent or earned.
+- **Link my devices** merges the two saves the same way.
+- A save from any older version always loads: a version number, one small upgrade step for each change, and a test with a real save
+  from every released version.
+
+## Server
+
+One migration, written in DP-03 with the next free number, tested on a throwaway copy (`tools/release/pg.js`, with cases in
+`xp.js`, `rls.js` and `retention.js`), applied late at night after Sam's "merge".
+
+| Table | Holds | Size |
+|---|---|---|
+| `game_saves` | visitor, save, number, time | A class of 100: under 3 MB |
+| `game_weeks`, `game_week_scores` | the week's setup and 16 ids; one row a person a week | Tiny. A year, then a summary |
+| `game_boss` | the month's boss, its health, the total | Tiny. Counted once every few minutes from answers already stored |
+| `game_gifts` | who left which of 12 gifts where | Tiny. 90 days |
+
+- All through functions, no public table access, PL/pgSQL, each under 20 ms, and **nothing added to the answer save**.
+- Visiting returns only the clinic's look and the chosen name, through the visit keys Timmy's place uses.
+- Weekly scores are worked out on the server from the recorded answers, so they can't be typed in. Only the tiebreak (how
+  well "I'm sure" matched) comes from the page, since the answer save doesn't keep it.
+- Game id `deep-pocket` replaces `chairside` in the arcade's lists.
+
+## Budgets
+
+| | Limit |
+|---|---|
+| Code and words, gzipped | 180 KB, loaded when the game opens |
+| First open to playable, on a phone on 4G | 4 seconds, with a drawn loading scene |
+| Added to the hub's own first load | 0 |
+| A region's art / its music | 700 KB / 1.6 MB |
+| Frame rate on a mid-range 2021 phone | 60, never under 40. Drops bloom, then half the lights, then resolution by itself |
+| Graphics memory / decoded sound | 96 MB / 60 MB. A region is let go when you leave it |
+| Battery | 30 frames a second when nothing moves for 5 seconds; stops when the page is hidden |
+
+Old phones without WebGL2, and anyone who chooses **Simple graphics**, get still scenes and the same game.
+
+## For everyone
+
+Keyboard for everything · read aloud in order, with fights described in words · 44 px targets · nothing by color alone ·
+no flash over three a second · reduced motion turns off shake, zoom and weather · text sizes follow the hub · works from
+320 px wide, portrait and landscape · pause anywhere, no clock.
+
+## Tests
+
+| Test | Checks | When |
+|---|---|---|
+| `game-rules.test.js` | Every rule, every instrument and charm, the targets in RULES.md | Every PR on the game, under a minute |
+| `game-bank.test.js` | Adding, changing and retiring questions ([LEARNING.md](LEARNING.md)) | Every PR on the game or questions |
+| `game-save.test.js` | Old saves, two devices, a save cut off halfway | Every PR on the game |
+| `game-data.test.js` | Every entry complete, its picture and sound exist, spelling, no text over its box | Every PR on the game |
+| `game-play.js` | A scripted player: a story night, a case, a purchase, reload mid-fight, on a phone and a laptop | Every PR on the game |
+| `sim.js` | 2,000 nights at each setting, for balance | By hand, after changing numbers |
+
+The scripted player hides nothing from the site and never touches the class's data
+([verify-before-pushing](../../../vault/how-to/verify-before-pushing.md), `tools/ci/no-leaks.js`).
